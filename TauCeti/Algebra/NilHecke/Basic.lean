@@ -10,27 +10,33 @@ public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import Mathlib.Algebra.RingQuot
 
 import TauCeti.Algebra.Algebra.Subalgebra.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The presented nilHecke algebra
 
-The nilHecke algebra on `n` strands over a commutative ring `R` has commuting dot generators
-`x i`, for `i : Fin n`, and crossing generators `d r`, for `r : Fin (n - 1)`. Crossings satisfy
-square-zero, distant commutation and braid relations. Our sign convention is
-`x r * d r = d r * x (r + 1) + 1` and `d r * x r = x (r + 1) * d r + 1`, so the polynomial
-realization sends `d r` to the divided difference `(f - s_r f) / (X r - X (r + 1))`.
+The nilHecke algebra on $`n` strands over a commutative ring $`R` has commuting dot generators
+$`x(i)`, for $`i \in \operatorname{Fin}(n)`, and crossing generators $`d(r)`, for
+$`r \in \operatorname{Fin}(n - 1)`. Crossings satisfy square-zero, distant commutation and braid
+relations. Our sign convention is $`x(r) \cdot d(r) = d(r) \cdot x(r + 1) + 1` and
+$`d(r) \cdot x(r) = x(r + 1) \cdot d(r) + 1`, so the polynomial realization sends $`d(r)` to the
+divided difference $`(f - s_r f) / (X r - X (r + 1))`.
 
-We construct the algebra by generators and relations, independently of its polynomial
-realization. `NilHeckeAlgebra.lift` and `NilHeckeAlgebra.hom_ext` give its universal property;
-`NilHeckeAlgebra.Relations` is the interface for constructing representations. On zero strands
-the algebra is the coefficient ring, and on one strand it is the polynomial ring.
+We construct the algebra by generators and relations, independently of its polynomial realization.
+{forward (full := TauCeti.NilHeckeAlgebra.lift)}`NilHeckeAlgebra.lift` and
+{forward (full := TauCeti.NilHeckeAlgebra.hom_ext)}`NilHeckeAlgebra.hom_ext` give its universal
+property; {forward (full := TauCeti.NilHeckeAlgebra.Relations)}`NilHeckeAlgebra.Relations` is the
+interface for constructing representations. On zero strands the algebra is the coefficient ring, and
+on one strand it is the polynomial ring.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2, for the nilHecke presentation and its polynomial sign convention.
-* The quotient construction follows `RingQuot` and the universal-property pattern of
-  `TauCeti.TypeAHeckeAlgebra`.
+* The quotient construction follows {name}`RingQuot` and the universal-property pattern of
+  {name (scope := "TauCeti.Algebra.TypeAHeckeAlgebra.Finite")}`TauCeti.TypeAHeckeAlgebra`.
 -/
 
 public section
@@ -43,8 +49,8 @@ namespace NilHeckeAlgebra
 
 variable (R : Type*) [CommRing R] (n : ℕ)
 
-/-- The nilHecke relations on the free algebra on dots and crossings. Crossing `r` acts on
-positions `r` and `r + 1`, with positions numbered from zero. -/
+/-- The nilHecke relations on the free algebra on dots and crossings. Crossing $`r` acts on
+positions $`r` and $`r + 1`, with positions numbered from zero. -/
 inductive Rel : FreeAlgebra R (Fin n ⊕ Fin (n - 1)) →
     FreeAlgebra R (Fin n ⊕ Fin (n - 1)) → Prop
   | dots (i j : Fin n) :
@@ -71,7 +77,8 @@ inductive Rel : FreeAlgebra R (Fin n ⊕ Fin (n - 1)) →
 
 end NilHeckeAlgebra
 
-/-- The nilHecke algebra on `n` strands over `R`, presented by its dot and crossing relations. -/
+/-- The nilHecke algebra on {lean}`n` strands over {lean}`R`, presented by its dot and crossing
+relations. -/
 def NilHeckeAlgebra (R : Type*) [CommRing R] (n : ℕ) : Type _ :=
   RingQuot (NilHeckeAlgebra.Rel R n)
 
@@ -89,10 +96,10 @@ variable {R : Type*} [CommRing R] {n : ℕ}
 def mkAlgHom : FreeAlgebra R (Fin n ⊕ Fin (n - 1)) →ₐ[R] NilHeckeAlgebra R n :=
   RingQuot.mkAlgHom R (Rel R n)
 
-/-- The dot on strand `i`. -/
+/-- The dot on strand {lean}`i`. -/
 def x (i : Fin n) : NilHeckeAlgebra R n := mkAlgHom (FreeAlgebra.ι R (.inl i))
 
-/-- The crossing of strands `r` and `r + 1`, with the divided-difference sign convention. -/
+/-- The crossing of strands {lean}`r` and $`r + 1`, with the divided-difference sign convention. -/
 def d (r : Fin (n - 1)) : NilHeckeAlgebra R n := mkAlgHom (FreeAlgebra.ι R (.inr r))
 
 @[simp]
@@ -238,7 +245,7 @@ theorem hom_ext {f g : NilHeckeAlgebra R n →ₐ[R] A}
 
 omit [Algebra R A] in
 /-- Ring maps out of the nilHecke algebra are determined by their values on coefficients,
-dots and crossings. Unlike `hom_ext`, the maps need not preserve a fixed scalar action. -/
+dots and crossings. Unlike {name}`hom_ext`, the maps need not preserve a fixed scalar action. -/
 @[ext high]
 theorem ringHom_ext {f g : NilHeckeAlgebra R n →+* A}
     (hR : ∀ a, f (algebraMap R _ a) = g (algebraMap R _ a))
@@ -320,7 +327,7 @@ def oneStrandAlgHom : NilHeckeAlgebra R 1 →ₐ[R] Polynomial R :=
 theorem oneStrandAlgHom_x (i : Fin 1) : oneStrandAlgHom R (x i) = Polynomial.X :=
   lift_x _ i
 
-/-- The nilHecke algebra on one strand is the polynomial ring, with its dot mapping to `X`. -/
+/-- The nilHecke algebra on one strand is the polynomial ring, with its dot mapping to $`X`. -/
 def oneStrandAlgEquiv : NilHeckeAlgebra R 1 ≃ₐ[R] Polynomial R :=
   AlgEquiv.ofAlgHom (oneStrandAlgHom R) (Polynomial.aeval (x 0))
     (Polynomial.algHom_ext (by simp))

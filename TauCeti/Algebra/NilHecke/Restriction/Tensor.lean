@@ -10,23 +10,25 @@ public import TauCeti.RingTheory.MvPolynomial.Symmetric.Coinvariant.LastStrand
 import TauCeti.Algebra.Algebra.Subalgebra.Lattice
 public import Mathlib.Algebra.Module.TransferInstance
 
+set_option doc.verso true
+
 /-!
 # The last-strand tensor model and the nilHecke action
 
-The tensor product model of the coinvariant algebra on `n + 1` variables intertwines the
-restriction to `NHₙ ⊗ NH₁`. On the first factor `NHₙ` acts by its polynomial representation;
-on the truncated coefficient factor `NH₁ = R[t]` acts by multiplication. The balancing
-relation is `e_r ↦ (-t)^r`, so this is a tensor product over the symmetric polynomials,
-rather than over the coefficient ring.
+The tensor product model of the coinvariant algebra on $`n + 1` variables intertwines the
+restriction to $`\mathrm{NH}_n \otimes \mathrm{NH}_1`. On the first factor $`\mathrm{NH}_n` acts by
+its polynomial representation; on the truncated coefficient factor $`\mathrm{NH}_1 = R[t]` acts by
+multiplication. The balancing relation is $`e_r \mapsto (-t)^r`, so this is a tensor product over
+the symmetric polynomials, rather than over the coefficient ring.
 
 The action formulas hold over every commutative ring, including for an empty first block.
 They give the ungraded realization underlying the last-strand case of Kato's theorem.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
-  §2.2 (background on the coinvariant representation) and Proposition 3.11 (background on
-  restriction). The explicit tensor realization is constructed in `Coinvariant.LastStrand`.
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_, §2.2
+  (background on the coinvariant representation) and Proposition 3.11 (background on restriction).
+  The explicit tensor realization is constructed in the last-strand coinvariant module.
 -/
 
 public section
@@ -107,8 +109,9 @@ theorem blockMap_last_smul_lastStrandTensorEquiv_tmul (b : NilHeckeAlgebra R 1)
   rw [smul_eq_coinvariantRepresentation, h]
   simp [lastStrandTensorEquiv_tmul, mul_left_comm]
 
-/-- **Action of `NHₙ ⊗ NH₁` on the last-strand tensor model.** In this ungraded formula,
-a pure tensor of operators acts on the polynomial and truncated factors separately. -/
+/-- *Action of $`\mathrm{NH}_n \otimes \mathrm{NH}_1` on the last-strand tensor model.* In this
+ungraded formula, a pure tensor of operators acts on the polynomial and truncated factors
+separately. -/
 @[simp↓]
 theorem tmul_smul_lastStrandTensorEquiv_tmul
     (a : NilHeckeAlgebra R n) (b : NilHeckeAlgebra R 1)
@@ -120,7 +123,7 @@ theorem tmul_smul_lastStrandTensorEquiv_tmul
     blockMap_last_smul_lastStrandTensorEquiv_tmul, blockMap_zero_smul_lastStrandTensorEquiv_tmul]
 
 /-- The restricted nilHecke module structure transported to the last-strand tensor model.
-Open the `TauCeti.NilHeckeAlgebra` scope to use this action. -/
+Open the {name}`TauCeti.NilHeckeAlgebra` scope to use this action. -/
 scoped instance (R : Type*) [CommRing R] (n : ℕ) :
     Module (NilHeckeAlgebra R n ⊗[R] NilHeckeAlgebra R 1) (LastStrandModel R n) :=
   (lastStrandTensorEquiv R n).toAddEquiv.module _

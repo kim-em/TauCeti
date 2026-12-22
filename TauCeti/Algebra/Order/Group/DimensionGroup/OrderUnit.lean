@@ -14,39 +14,43 @@ public import Mathlib.Order.Directed
 import Mathlib.Algebra.Order.Archimedean.Basic
 import Mathlib.Data.Finset.Lattice.Fold
 import Mathlib.Data.Fintype.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Order units of preordered additive monoids and groups
 
-An *order unit* (with respect to natural-number multiples) of a preordered additive monoid `G` is a
-nonnegative element `u` such that every element `g : G` satisfies `g ≤ n • u` for some `n : ℕ`.
-In a preordered abelian group `G`, an element `u ≥ 0` is an order unit iff `-(n • u) ≤ g ≤ n • u`
-holds for every `g : G` (for some `n : ℕ`); admitting an order unit forces `G` to be upward
-directed.
+An _order unit_ (with respect to natural-number multiples) of a preordered additive monoid $`G` is a
+nonnegative element $`u` such that every element $`g : G` satisfies $`g \le n \cdot u` for some
+$`n : \mathbb{N}`. In a preordered abelian group $`G`, an element $`u \ge 0` is an order unit iff
+$`-(n \cdot u) \le g \le n \cdot u` holds for every $`g : G` (for some $`n : \mathbb{N}`); admitting
+an order unit forces $`G` to be upward directed.
 
 ## Main definitions
 
-* `TauCeti.IsNatOrderUnit u`: `0 ≤ u` and every element `g` lies below `n • u` for some
-  `n : ℕ`.
+* {forward}`TauCeti.IsNatOrderUnit` of $`u`: $`0 \le u` and every element $`g` lies below
+  $`n \cdot u` for some $`n : \mathbb{N}`.
 
 ## Main results
 
-* `TauCeti.IsNatOrderUnit.exists_neg_nsmul_le_le_nsmul`: symmetric intervals `[-n • u, n • u]`.
-* `TauCeti.IsNatOrderUnit.isDirectedOrder`: a preordered commutative ordered monoid with an
+* {forward}`TauCeti.IsNatOrderUnit.exists_neg_nsmul_le_le_nsmul`: symmetric intervals
+  $`[-n \cdot u, n \cdot u]`.
+* {forward}`TauCeti.IsNatOrderUnit.isDirectedOrder`: a preordered commutative ordered monoid with an
   order unit is upward directed.
-* `TauCeti.isNatOrderUnit_iff_forall_nonneg_exists_le_nsmul`: in a directed group or monoid, it
-  suffices to dominate nonnegative elements.
-* `TauCeti.isNatOrderUnit_iff_pos`: in a nontrivial Archimedean partially ordered abelian group,
-  `IsNatOrderUnit u ↔ 0 < u`.
-* `TauCeti.IsNatOrderUnit.map`: surjective monotone homomorphisms preserve order units.
-* `TauCeti.isNatOrderUnit_int_iff` and `TauCeti.isNatOrderUnit_pi_iff`: characterizations on `ℤ`
-  and finite products.
+* {forward}`TauCeti.isNatOrderUnit_iff_forall_nonneg_exists_le_nsmul`: in a directed group or
+  monoid, it suffices to dominate nonnegative elements.
+* {forward}`TauCeti.isNatOrderUnit_iff_pos`: in a nontrivial Archimedean partially ordered abelian
+  group, {forward_lean (ns := TauCeti.IsNatOrderUnit)}`IsNatOrderUnit u ↔ 0 < u`.
+* {forward}`TauCeti.IsNatOrderUnit.map`: surjective monotone homomorphisms preserve order units.
+* {forward}`TauCeti.isNatOrderUnit_int_iff` and {forward}`TauCeti.isNatOrderUnit_pi_iff`:
+  characterizations on $`\mathbb{Z}` and finite products.
 
 ## References
 
-* K. R. Goodearl, *Partially ordered abelian groups with interpolation*, Mathematical Surveys
+* K. R. Goodearl, _Partially ordered abelian groups with interpolation_, Mathematical Surveys
   and Monographs 20, AMS, 1986, Chapter 1, §1.
-* M. Rørdam, *Classification of nuclear C⋆-algebras*, Encyclopaedia of Mathematical Sciences
+* M. Rørdam, _Classification of nuclear C⋆-algebras_, Encyclopaedia of Mathematical Sciences
   126, Springer, 2002, §1.4.
 -/
 
@@ -58,15 +62,16 @@ section Defs
 
 variable {G : Type*} [AddMonoid G] [LE G]
 
-/-- An *order unit* (by `ℕ`-multiples) of a preordered additive monoid `G` is a nonnegative
-element `u` such that every `g : G` satisfies `g ≤ n • u` for some `n : ℕ`. -/
+/-- An _order unit_ (by $`\mathbb{N}`-multiples) of a preordered additive monoid {lean}`G` is a
+nonnegative element {lean}`u` such that every $`g : G` satisfies $`g \le n \cdot u` for some
+$`n : \mathbb{N}`. -/
 structure IsNatOrderUnit (u : G) : Prop where
   /-- An order unit is nonnegative. -/
   nonneg : 0 ≤ u
   /-- Every element lies below a natural multiple of the order unit. -/
   exists_le_nsmul (g : G) : ∃ n : ℕ, g ≤ n • u
 
-/-- Unfolding lemma for `IsNatOrderUnit`. -/
+/-- Unfolding lemma for {name}`IsNatOrderUnit`. -/
 theorem isNatOrderUnit_iff {u : G} :
     IsNatOrderUnit u ↔ 0 ≤ u ∧ ∀ g : G, ∃ n : ℕ, g ≤ n • u :=
   ⟨fun h ↦ ⟨h.nonneg, h.exists_le_nsmul⟩, fun ⟨h0, h⟩ ↦ ⟨h0, h⟩⟩
@@ -140,8 +145,8 @@ section AddCommGroup
 
 variable {G : Type*} [AddCommGroup G] [Preorder G] [IsOrderedAddMonoid G] {u : G}
 
-/-- In a preordered abelian group, an order unit `u` bounds every element from both sides:
-`-(n • u) ≤ g ≤ n • u` for some `n : ℕ`. -/
+/-- In a preordered abelian group, an order unit {lean}`u` bounds every element from both sides:
+$`-(n \cdot u) \le g \le n \cdot u` for some $`n : \mathbb{N}`. -/
 theorem exists_neg_nsmul_le_le_nsmul (hu : IsNatOrderUnit u) (g : G) :
     ∃ n : ℕ, -(n • u) ≤ g ∧ g ≤ n • u := by
   obtain ⟨m, hm⟩ := hu.exists_le_nsmul (-g)
@@ -164,7 +169,7 @@ section PartialOrder
 
 variable {G : Type*} [AddCommGroup G] [PartialOrder G] [IsOrderedAddMonoid G]
 
-/-- `0` is an order unit of a partially ordered abelian group iff the group is trivial. -/
+/-- $`0` is an order unit of a partially ordered abelian group iff the group is trivial. -/
 theorem _root_.TauCeti.isNatOrderUnit_zero_iff :
     IsNatOrderUnit (0 : G) ↔ Subsingleton G := by
   refine ⟨fun h0 ↦ ⟨fun a b ↦ ?_⟩, fun _ ↦ ⟨le_rfl, fun _ ↦ ⟨0, by simp⟩⟩⟩
@@ -224,7 +229,7 @@ namespace TauCeti
 
 section Examples
 
-/-- In `ℤ`, an integer is an order unit iff it is strictly positive. -/
+/-- In $`\mathbb{Z}`, an integer is an order unit iff it is strictly positive. -/
 @[simp]
 theorem isNatOrderUnit_int_iff {u : ℤ} : IsNatOrderUnit u ↔ 0 < u :=
   isNatOrderUnit_iff_pos

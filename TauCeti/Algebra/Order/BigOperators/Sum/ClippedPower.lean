@@ -11,6 +11,8 @@ import Mathlib.Algebra.Order.Field.GeomSum
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Dyadic bounds for clipped power weights
 
@@ -24,7 +26,8 @@ namespace Finset
 
 variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
 
-/-- Above the lower edge of the `k`-th block, the clipped weight is at most `2 ^ (-k * s)`. -/
+/-- Above the lower edge of the {lean}`k`-th block, the clipped weight is at most $`2^{-k \cdot s}`.
+-/
 private theorem min_div_pow_le_of_dyadic_lt {x y : F} {k s : ℕ} (hy : 0 < y)
     (hx : (2 : F) ^ k * y < x) : min 1 (y / x) ^ s ≤ (((2 : F) ^ k)⁻¹) ^ s := by
   have hx₀ : 0 < x := (by positivity : 0 < (2 : F) ^ k * y).trans hx
@@ -35,8 +38,8 @@ private theorem min_div_pow_le_of_dyadic_lt {x y : F} {k s : ℕ} (hy : 0 < y)
   exact pow_le_pow_left₀ (le_min zero_le_one (div_nonneg hy.le hx₀.le))
     ((min_le_right _ _).trans hdiv) _
 
-/-- If nonnegative mass up to `2 ^ k * y` is at most `A * r ^ k` with `0 ≤ r < 2 ^ s`, then
-its sum weighted by `min 1 (y / x) ^ s` is at most `A + A * r / (1 - r / 2 ^ s)`. -/
+/-- If nonnegative mass up to $`2^k \cdot y` is at most $`A \cdot r^k` with $`0 \le r < 2^s`, then
+its sum weighted by $`\min 1 (y / x)^s` is at most $`A + A \cdot r / (1 - r / 2^s)`. -/
 theorem sum_mul_min_div_pow_le_of_dyadic [Archimedean F] {ι : Type*} (S : Finset ι)
     {x c : ι → F} {A r y : F} {s : ℕ} (hy : 0 < y) (hx : ∀ n ∈ S, 0 ≤ x n)
     (hc : ∀ n ∈ S, 0 ≤ c n) (hr : 0 ≤ r) (hrs : r < (2 : F) ^ s)

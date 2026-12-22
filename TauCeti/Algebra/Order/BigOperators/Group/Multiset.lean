@@ -8,28 +8,35 @@ module
 public import Mathlib.Algebra.Order.BigOperators.Group.Multiset
 import Mathlib.Data.Finset.Max
 import Mathlib.Data.Multiset.Powerset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Order bounds for multiset sums and products
 
 For a multiset in a lattice-ordered additive commutative group, bounding each element in absolute
-value by `B` bounds the absolute value of the sum by `s.card • B`. These are the `Multiset`
-counterparts of `Finset.abs_sum_le_card_nsmul`
-(`TauCeti/Algebra/Order/BigOperators/Group/Finset.lean`).
+value by $`B` bounds the absolute value of the sum by $`\operatorname{card}(s) \cdot B`. These are
+the {name}`Multiset` counterparts of
+{name (scope := "TauCeti.Algebra.Order.BigOperators.Group.Finset")}`Finset.abs_sum_le_card_nsmul`
+({module -checked}`TauCeti.Algebra.Order.BigOperators.Group.Finset`).
 
-For a multiset `D` of elements at most `n` (with `1 ≤ n`) in a linearly ordered commutative monoid
-whose product exceeds `n`, maximizing cardinality among submultisets with product at most `n`
-yields a nonempty submultiset `S` and an element `q` with `q ::ₘ S ≤ D`, `S.prod ≤ n`, and
-`n < q * S.prod` (`Multiset.exists_cons_le_prod_le_and_lt_mul_prod`, and its additive counterpart
-`Multiset.exists_cons_le_sum_le_and_lt_add_sum`).
+For a multiset $`D` of elements at most $`n` (with $`1 \le n`) in a linearly ordered commutative
+monoid whose product exceeds $`n`, maximizing cardinality among submultisets with product at most
+$`n` yields a nonempty submultiset $`S` and an element $`q` with {forward_lean}`q ::ₘ S ≤ D`,
+$`\operatorname{prod}(S) \le n`, and $`n < q \cdot \operatorname{prod}(S)`
+({forward}`Multiset.exists_cons_le_prod_le_and_lt_mul_prod`, and its additive counterpart
+{forward}`Multiset.exists_cons_le_sum_le_and_lt_add_sum`).
 
 ## Main results
 
-* `Multiset.abs_sum_le_card_nsmul`: `|s.sum| ≤ s.card • B` when `∀ x ∈ s, |x| ≤ B`.
-* `Multiset.abs_sum_map_le_card_nsmul`: mapped variant `|(s.map f).sum| ≤ s.card • B`.
-* `Multiset.exists_cons_le_prod_le_and_lt_mul_prod`,
-  `Multiset.exists_cons_le_sum_le_and_lt_add_sum`: maximal submultiset product/sum below a
-  threshold `n`.
+* {forward}`Multiset.abs_sum_le_card_nsmul`:
+  $`|\operatorname{sum}(s)| \le \operatorname{card}(s) \cdot B` when $`\forall x \in s, |x| \le B`.
+* {forward}`Multiset.abs_sum_map_le_card_nsmul`: mapped variant
+  $`|\operatorname{sum}(\operatorname{map}(f, s))| \le \operatorname{card}(s) \cdot B`.
+* {forward}`Multiset.exists_cons_le_prod_le_and_lt_mul_prod`,
+  {forward}`Multiset.exists_cons_le_sum_le_and_lt_add_sum`: maximal submultiset product/sum below a
+  threshold $`n`.
 -/
 
 public section
@@ -38,22 +45,24 @@ namespace Multiset
 
 variable {ι R : Type*} [AddCommGroup R] [Lattice R] [IsOrderedAddMonoid R]
 
-/-- If every element of `s` has absolute value at most `B`, then `|s.sum| ≤ s.card • B`. -/
+/-- If every element of {lean}`s` has absolute value at most {lean}`B`, then
+{lean}`|s.sum| ≤ s.card • B`. -/
 theorem abs_sum_le_card_nsmul (s : Multiset R) {B : R} (h : ∀ x ∈ s, |x| ≤ B) :
     |s.sum| ≤ s.card • B :=
   -- the triangle inequality `|s.sum| ≤ (s.map abs).sum`, valid in any lattice-ordered group
   (le_sum_of_subadditive abs abs_zero.le abs_add_le s).trans <| by
     simpa using sum_le_card_nsmul (s.map abs) B (by simpa using h)
 
-/-- Mapped form of `Multiset.abs_sum_le_card_nsmul`: if `|f x| ≤ B` for every `x ∈ s`, then
-`|(s.map f).sum| ≤ s.card • B`. -/
+/-- Mapped form of {name}`Multiset.abs_sum_le_card_nsmul`: if $`|f x| \le B` for every $`x \in s`,
+then {lean}`|(s.map f).sum| ≤ s.card • B`. -/
 theorem abs_sum_map_le_card_nsmul (s : Multiset ι) (f : ι → R) {B : R}
     (h : ∀ x ∈ s, |f x| ≤ B) : |(s.map f).sum| ≤ s.card • B := by
   simpa using abs_sum_le_card_nsmul (s.map f) (by simpa using h)
 
-/-- If a multiset `D` of elements at most `n` (with `1 ≤ n`) in a linearly ordered commutative
-monoid has product exceeding `n`, then `D` has a nonempty submultiset `S` with `S.prod ≤ n` and an
-element `q` with `q ::ₘ S ≤ D` and `n < q * S.prod`. -/
+/-- If a multiset {lean}`D` of elements at most {lean}`n` (with $`1 \le n`) in a linearly ordered
+commutative monoid has product exceeding {lean}`n`, then {lean}`D` has a nonempty submultiset $`S`
+with $`\operatorname{prod}(S) \le n` and an element $`q` with {forward_lean}`q ::ₘ S ≤ D` and
+$`n < q \cdot \operatorname{prod}(S)`. -/
 @[to_additive
 /-- If a multiset `D` of elements at most `n` (with `0 ≤ n`) in a linearly ordered additive
 commutative monoid has sum exceeding `n`, then `D` has a nonempty submultiset `S` with `S.sum ≤ n`

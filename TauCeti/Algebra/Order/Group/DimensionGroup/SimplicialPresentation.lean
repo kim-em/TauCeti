@@ -12,6 +12,8 @@ public import TauCeti.Algebra.Order.Group.DimensionGroup.Basic
 import Mathlib.Algebra.Order.Group.Basic
 import Mathlib.Basic.Countable.Basic
 
+set_option doc.verso true
+
 /-!
 # Sequential simplicial inductive presentations of dimension groups
 
@@ -45,12 +47,12 @@ admitting a `SimplicialPresentation` is a countable dimension group.
 
 ## References
 
-* E. G. Effros, D. E. Handelman, C.-L. Shen, *Dimension groups and their affine representations*,
-  Amer. J. Math. **102** (1980), 385–407, Theorem 2.2.
+* E. G. Effros, D. E. Handelman, C.-L. Shen, _Dimension groups and their affine representations_,
+  Amer. J. Math. *102* (1980), 385–407, Theorem 2.2.
 * K. R. Goodearl, F. Wehrung, *Representations of distributive semilattices in ideal lattices of
-  various algebraic structures*, Algebra Universalis **45** (2001), 71–102 (arXiv:math/0011083),
+  various algebraic structures*, Algebra Universalis *45* (2001), 71–102 (arXiv:math/0011083),
   Theorem 3.3.
-* M. Rørdam, *Classification of Nuclear C*-Algebras*, Encyclopaedia Math. Sci. **126**,
+* M. Rørdam, _Classification of Nuclear C_-Algebras*, Encyclopaedia Math. Sci. *126*,
   Springer, 2002, §1.4.
 -/
 
@@ -59,28 +61,29 @@ public section
 namespace TauCeti
 
 /-- The composite of the bonding maps of a sequential system of simplicial groups from stage
-`n` to stage `n + k`. -/
+{lean}`n` to stage $`n + k`. -/
 def bondIter {rank : ℕ → ℕ}
     (bond : ∀ n, (Fin (rank n) → ℤ) →+ (Fin (rank (n + 1)) → ℤ)) (n : ℕ) :
     ∀ k : ℕ, (Fin (rank n) → ℤ) →+ (Fin (rank (n + k)) → ℤ)
   | 0 => AddMonoidHom.id _
   | k + 1 => (bond (n + k)).comp (bondIter bond n k)
 
-/-- Zero steps of `bondIter` is the identity homomorphism. -/
+/-- Zero steps of {name}`bondIter` is the identity homomorphism. -/
 @[simp]
 theorem bondIter_zero {rank : ℕ → ℕ}
     (bond : ∀ n, (Fin (rank n) → ℤ) →+ (Fin (rank (n + 1)) → ℤ)) (n : ℕ) :
     bondIter bond n 0 = AddMonoidHom.id _ :=
   (rfl)
 
-/-- `k + 1` steps of `bondIter` composes the `k`-step iterate with `bond (n + k)`. -/
+/-- $`k + 1` steps of {name}`bondIter` composes the {lean}`k`-step iterate with
+{lean}`bond (n + k)`. -/
 @[simp]
 theorem bondIter_succ {rank : ℕ → ℕ}
     (bond : ∀ n, (Fin (rank n) → ℤ) →+ (Fin (rank (n + 1)) → ℤ)) (n k : ℕ) :
     bondIter bond n (k + 1) = (bond (n + k)).comp (bondIter bond n k) :=
   (rfl)
 
-/-- If every bonding map is monotone, so is every composite `bondIter bond n k`. -/
+/-- If every bonding map is monotone, so is every composite {lean}`bondIter bond n k`. -/
 theorem bondIter_mono {rank : ℕ → ℕ}
     {bond : ∀ n, (Fin (rank n) → ℤ) →+ (Fin (rank (n + 1)) → ℤ)}
     (hbond : ∀ n, Monotone (bond n)) (n k : ℕ) :
@@ -89,8 +92,9 @@ theorem bondIter_mono {rank : ℕ → ℕ}
   | zero => exact monotone_id
   | succ k ih => exact (hbond (n + k)).comp ih
 
-/-- Iterating `bond` for `d + l` steps from stage `n` agrees with iterating `d` steps from
-stage `n` and then `l` steps from stage `n + d`, up to `Fin.cast` along `Nat.add_assoc`. -/
+/-- Iterating {lean}`bond` for $`d + l` steps from stage {lean}`n` agrees with iterating {lean}`d`
+steps from stage {lean}`n` and then {lean}`l` steps from stage $`n + d`, up to {name}`Fin.cast`
+along {name}`Nat.add_assoc`. -/
 theorem bondIter_add_apply {rank : ℕ → ℕ}
     (bond : ∀ n, (Fin (rank n) → ℤ) →+ (Fin (rank (n + 1)) → ℤ))
     (n d l : ℕ) (u : Fin (rank n) → ℤ) :
@@ -108,8 +112,8 @@ theorem bondIter_add_apply {rank : ℕ → ℕ}
     simp only [Nat.add_succ, bondIter_succ, AddMonoidHom.comp_apply, ih]
     exact hstep (Nat.add_assoc n d l) _
 
-/-- An inequality between `k`-step iterates of monotone bonding maps persists at every later stage
-`K ≥ k`. -/
+/-- An inequality between {lean}`k`-step iterates of monotone bonding maps persists at every later
+stage $`K \ge k`. -/
 theorem bondIter_le_of_le {rank : ℕ → ℕ}
     {bond : ∀ n, (Fin (rank n) → ℤ) →+ (Fin (rank (n + 1)) → ℤ)}
     (hbond : ∀ n, Monotone (bond n)) (n : ℕ) {k K : ℕ} (hkK : k ≤ K)
@@ -122,18 +126,19 @@ theorem bondIter_le_of_le {rank : ℕ → ℕ}
     rw [bondIter_succ, AddMonoidHom.comp_apply, AddMonoidHom.comp_apply]
     exact hbond (n + K) ih
 
-/-- A presentation of a partially ordered abelian group `G` as the sequential positive
-inductive limit of simplicial groups `(ℤ^{rₙ}, ℕ^{rₙ})`: positive bonding maps (not required to
-be injective), compatible positive maps into `G` whose images exhaust `G` and whose images of
-the positive cones exhaust `G⁺`, and whose kernels are the eventual kernels of the system. -/
+/-- A presentation of a partially ordered abelian group {lean}`G` as the sequential positive
+inductive limit of simplicial groups $`(\mathbb{Z}^{r_n}, \mathbb{N}^{r_n})`: positive bonding maps
+(not required to be injective), compatible positive maps into {lean}`G` whose images exhaust
+{lean}`G` and whose images of the positive cones exhaust $`G^+`, and whose kernels are the eventual
+kernels of the system. -/
 structure SimplicialPresentation (G : Type*) [AddCommGroup G] [PartialOrder G]
     [IsOrderedAddMonoid G] where
-  /-- The rank of the simplicial group at stage `n`. -/
+  /-- The rank of the simplicial group at stage $`n`. -/
   rank : ℕ → ℕ
-  /-- The bonding map from stage `n` to stage `n + 1`. -/
+  /-- The bonding map from stage {lean}`n` to stage $`n + 1`. -/
   bond : ∀ n, (Fin (rank n) → ℤ) →+ (Fin (rank (n + 1)) → ℤ)
   bond_mono : ∀ n, Monotone (bond n)
-  /-- The map from stage `n` to the limit `G`. -/
+  /-- The map from stage {lean}`n` to the limit {lean}`G`. -/
   toLimit : ∀ n, (Fin (rank n) → ℤ) →+ G
   toLimit_mono : ∀ n, Monotone (toLimit n)
   toLimit_comp_bond : ∀ n, (toLimit (n + 1)).comp (bond n) = toLimit n
@@ -145,24 +150,27 @@ namespace SimplicialPresentation
 
 variable {G : Type*} [AddCommGroup G] [PartialOrder G] [IsOrderedAddMonoid G]
 
-/-- Applying `bond n` followed by `toLimit (n + 1)` recovers `toLimit n`. -/
+/-- Applying $`\operatorname{bond}(n)` followed by $`\operatorname{toLimit}(n + 1)` recovers
+$`\operatorname{toLimit}(n)`. -/
 @[simp]
 theorem toLimit_bond_apply (P : SimplicialPresentation G) (n : ℕ) (x : Fin (P.rank n) → ℤ) :
     P.toLimit (n + 1) (P.bond n x) = P.toLimit n x :=
   DFunLike.congr_fun (P.toLimit_comp_bond n) x
 
-/-- Every composite bonding map of a `SimplicialPresentation` is monotone. -/
+/-- Every composite bonding map of a {name}`SimplicialPresentation` is monotone. -/
 theorem bondIter_mono (P : SimplicialPresentation G) (n k : ℕ) :
     Monotone (bondIter P.bond n k) :=
   TauCeti.bondIter_mono P.bond_mono n k
 
-/-- An inequality between `k`-step iterates of `P.bond` persists at every stage `K ≥ k`. -/
+/-- An inequality between {lean}`k`-step iterates of {lean}`P.bond` persists at every stage
+$`K \ge k`. -/
 theorem bondIter_le_of_le (P : SimplicialPresentation G) (n : ℕ) {k K : ℕ} (hkK : k ≤ K)
     {x y : Fin (P.rank n) → ℤ} (hxy : bondIter P.bond n k x ≤ bondIter P.bond n k y) :
     bondIter P.bond n K x ≤ bondIter P.bond n K y :=
   TauCeti.bondIter_le_of_le P.bond_mono n hkK hxy
 
-/-- Composing `toLimit (n + k)` with `bondIter P.bond n k` recovers `toLimit n`. -/
+/-- Composing $`\operatorname{toLimit}(n + k)` with {lean}`bondIter P.bond n k` recovers
+$`\operatorname{toLimit}(n)`. -/
 @[simp]
 theorem toLimit_comp_bondIter (P : SimplicialPresentation G) (n k : ℕ) :
     (P.toLimit (n + k)).comp (bondIter P.bond n k) = P.toLimit n := by
@@ -172,22 +180,23 @@ theorem toLimit_comp_bondIter (P : SimplicialPresentation G) (n k : ℕ) :
     rw [bondIter_succ, ← AddMonoidHom.comp_assoc]
     exact (congrArg (·.comp (bondIter P.bond n k)) (P.toLimit_comp_bond (n + k))).trans ih
 
-/-- Applying `bondIter P.bond n k` followed by `toLimit (n + k)` recovers `toLimit n`. -/
+/-- Applying {lean}`bondIter P.bond n k` followed by $`\operatorname{toLimit}(n + k)` recovers
+$`\operatorname{toLimit}(n)`. -/
 @[simp]
 theorem toLimit_bondIter_apply (P : SimplicialPresentation G) (n k : ℕ)
     (x : Fin (P.rank n) → ℤ) :
     P.toLimit (n + k) (bondIter P.bond n k x) = P.toLimit n x :=
   DFunLike.congr_fun (P.toLimit_comp_bondIter n k) x
 
-/-- Any element represented at stage `m` is also represented at every stage `n ≥ m`. -/
+/-- Any element represented at stage {lean}`m` is also represented at every stage $`n \ge m`. -/
 theorem exists_toLimit_of_le (P : SimplicialPresentation G) {m n : ℕ} (h : m ≤ n) {g : G}
     (hg : ∃ x, P.toLimit m x = g) : ∃ x, P.toLimit n x = g := by
   obtain ⟨x, rfl⟩ := hg
   obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le h
   exact ⟨bondIter P.bond m d x, P.toLimit_bondIter_apply m d x⟩
 
-/-- Any element represented nonnegatively at stage `m` is also represented nonnegatively at
-every stage `n ≥ m`. -/
+/-- Any element represented nonnegatively at stage {lean}`m` is also represented nonnegatively at
+every stage $`n \ge m`. -/
 theorem exists_nonneg_toLimit_of_le (P : SimplicialPresentation G) {m n : ℕ} (h : m ≤ n) {g : G}
     (hg : ∃ x, 0 ≤ x ∧ P.toLimit m x = g) : ∃ x, 0 ≤ x ∧ P.toLimit n x = g := by
   obtain ⟨x, hx0, rfl⟩ := hg
@@ -195,7 +204,8 @@ theorem exists_nonneg_toLimit_of_le (P : SimplicialPresentation G) {m n : ℕ} (
   exact ⟨bondIter P.bond m d x, by simpa using P.bondIter_mono m d hx0,
     P.toLimit_bondIter_apply m d x⟩
 
-/-- Every partially ordered abelian group admitting a `SimplicialPresentation` is countable. -/
+/-- Every partially ordered abelian group admitting a {name}`SimplicialPresentation` is countable.
+-/
 theorem countable (P : SimplicialPresentation G) : Countable G := by
   have : ∀ n, Finite (Fin (P.rank n)) := fun _ => .intro (Equiv.refl _)
   let f : (Σ n : ℕ, Fin (P.rank n) → ℤ) → G := fun p => P.toLimit p.1 p.2
@@ -204,7 +214,7 @@ theorem countable (P : SimplicialPresentation G) : Countable G := by
     ⟨⟨n, x⟩, hx⟩
   exact hf.countable
 
-/-- Every partially ordered abelian group admitting a `SimplicialPresentation` is directed. -/
+/-- Every partially ordered abelian group admitting a {name}`SimplicialPresentation` is directed. -/
 theorem isDirectedOrder (P : SimplicialPresentation G) : IsDirectedOrder G := by
   refine ⟨fun a b => ?_⟩
   obtain ⟨n₁, x₁, hx₁⟩ := P.exhausts a
@@ -214,7 +224,8 @@ theorem isDirectedOrder (P : SimplicialPresentation G) : IsDirectedOrder G := by
   exact ⟨P.toLimit (max n₁ n₂) (y₁ ⊔ y₂),
     P.toLimit_mono _ le_sup_left, P.toLimit_mono _ le_sup_right⟩
 
-/-- Every partially ordered abelian group admitting a `SimplicialPresentation` is unperforated. -/
+/-- Every partially ordered abelian group admitting a {name}`SimplicialPresentation` is
+unperforated. -/
 theorem isUnperforated (P : SimplicialPresentation G) : IsUnperforated G := by
   rw [isUnperforated_iff]
   intro m hm g hg
@@ -233,8 +244,8 @@ theorem isUnperforated (P : SimplicialPresentation G) : IsUnperforated G := by
   rw [← hx, ← P.toLimit_bondIter_apply N k x]
   simpa using P.toLimit_mono (N + k) hx0
 
-/-- Order lifting along a `SimplicialPresentation`: if `P.toLimit n x ≤ P.toLimit n y`, then
-`bondIter P.bond n k x ≤ bondIter P.bond n k y` at some later stage `n + k`. -/
+/-- Order lifting along a {name}`SimplicialPresentation`: if {lean}`P.toLimit n x ≤ P.toLimit n y`,
+then {lean}`∃ k : ℕ, bondIter P.bond n k x ≤ bondIter P.bond n k y` at some later stage $`n + k`. -/
 theorem exists_bondIter_le (P : SimplicialPresentation G) (n : ℕ) {x y : Fin (P.rank n) → ℤ}
     (hxy : P.toLimit n x ≤ P.toLimit n y) :
     ∃ k : ℕ, bondIter P.bond n k x ≤ bondIter P.bond n k y := by
@@ -268,7 +279,7 @@ theorem exists_bondIter_le (P : SimplicialPresentation G) (n : ℕ) {x y : Fin (
     rw [hk]
     simpa using P.bondIter_mono (m + d) k hz'0
 
-/-- Every partially ordered abelian group admitting a `SimplicialPresentation` satisfies Riesz
+/-- Every partially ordered abelian group admitting a {name}`SimplicialPresentation` satisfies Riesz
 interpolation. -/
 theorem hasRieszInterpolation (P : SimplicialPresentation G) : HasRieszInterpolation G := by
   rw [hasRieszInterpolation_iff]
@@ -303,19 +314,19 @@ theorem hasRieszInterpolation (P : SimplicialPresentation G) : HasRieszInterpola
     (P.toLimit_mono (N + K) hz₃).trans_eq (P.toLimit_bondIter_apply N K y₁),
     (P.toLimit_mono (N + K) hz₄).trans_eq (P.toLimit_bondIter_apply N K y₂)⟩
 
-/-- Every partially ordered abelian group admitting a `SimplicialPresentation` is a dimension
+/-- Every partially ordered abelian group admitting a {name}`SimplicialPresentation` is a dimension
 group. -/
 theorem isDimensionGroup (P : SimplicialPresentation G) : IsDimensionGroup G :=
   ⟨P.isDirectedOrder, P.isUnperforated, P.hasRieszInterpolation⟩
 
-/-- An element of stage `n` maps to `0` in `G` if and only if it maps to `0` at some later stage
-`n + k`. -/
+/-- An element of stage {lean}`n` maps to $`0` in {lean}`G` if and only if it maps to $`0` at some
+later stage $`n + k`. -/
 theorem toLimit_eq_zero_iff (P : SimplicialPresentation G) (n : ℕ) (x : Fin (P.rank n) → ℤ) :
     P.toLimit n x = 0 ↔ ∃ k : ℕ, bondIter P.bond n k x = 0 :=
   ⟨P.eventually_zero n x, fun ⟨k, hk⟩ => by rw [← P.toLimit_bondIter_apply n k x, hk, map_zero]⟩
 
-/-- Two elements of stage `n` have the same image in `G` if and only if they become equal at some
-later stage `n + k`. -/
+/-- Two elements of stage {lean}`n` have the same image in {lean}`G` if and only if they become
+equal at some later stage $`n + k`. -/
 theorem toLimit_eq_iff (P : SimplicialPresentation G) (n : ℕ) (x y : Fin (P.rank n) → ℤ) :
     P.toLimit n x = P.toLimit n y ↔ ∃ k : ℕ, bondIter P.bond n k x = bondIter P.bond n k y := by
   refine ⟨fun h => ?_, fun ⟨k, hk⟩ => by
@@ -323,15 +334,15 @@ theorem toLimit_eq_iff (P : SimplicialPresentation G) (n : ℕ) (x y : Fin (P.ra
   obtain ⟨k, hk⟩ := P.eventually_zero n (x - y) (by rw [map_sub, h, sub_self])
   exact ⟨k, sub_eq_zero.mp (by rwa [← map_sub])⟩
 
-/-- Two elements of stage `n` compare in `G` if and only if they compare at some later stage
-`n + k`. -/
+/-- Two elements of stage {lean}`n` compare in {lean}`G` if and only if they compare at some later
+stage $`n + k`. -/
 theorem toLimit_le_iff (P : SimplicialPresentation G) (n : ℕ) (x y : Fin (P.rank n) → ℤ) :
     P.toLimit n x ≤ P.toLimit n y ↔ ∃ k : ℕ, bondIter P.bond n k x ≤ bondIter P.bond n k y :=
   ⟨P.exists_bondIter_le n, fun ⟨k, hk⟩ => by
     simpa only [P.toLimit_bondIter_apply] using P.toLimit_mono (n + k) hk⟩
 
-/-- Two additive homomorphisms out of `G` agree if they agree after composing with every stage
-map `P.toLimit n`. -/
+/-- Two additive homomorphisms out of {lean}`G` agree if they agree after composing with every stage
+map {lean}`P.toLimit` at stage $`n`. -/
 theorem hom_ext (P : SimplicialPresentation G) {H : Type*} [AddZero H]
     {φ ψ : G →+ H} (h : ∀ n, φ.comp (P.toLimit n) = ψ.comp (P.toLimit n)) :
     φ = ψ := by
@@ -364,8 +375,9 @@ private theorem family_eq_of_toLimit_eq (P : SimplicialPresentation G) {H : Type
   · exact hle h₁₂ h
   · exact (hle h₂₁ h.symm).symm
 
-/-- The universal-property homomorphism `G →+ H` induced by a compatible family of homomorphisms
-`f n : (Fin (P.rank n) → ℤ) →+ H` satisfying `(f (n + 1)).comp (P.bond n) = f n`. -/
+/-- The universal-property homomorphism {lean}`G →+ H` induced by a compatible family of
+homomorphisms {lean}`(f : ∀ n, (Fin (P.rank n) → ℤ) →+ H)` satisfying
+{lean}`∀ n, (f (n + 1)).comp (P.bond n) = f n`. -/
 noncomputable def lift (P : SimplicialPresentation G) {H : Type*} [AddZero H]
     (f : ∀ n, (Fin (P.rank n) → ℤ) →+ H) (hf : ∀ n, (f (n + 1)).comp (P.bond n) = f n) :
     G →+ H :=
@@ -386,7 +398,8 @@ noncomputable def lift (P : SimplicialPresentation G) {H : Type*} [AddZero H]
       have hadd : P.toLimit (max n₁ n₂) (y₁ + y₂) = g₁ + g₂ := by rw [map_add, hy₁, hy₂]
       rw [heval hadd, map_add, heval hy₁, heval hy₂] }
 
-/-- Evaluating `P.lift f hf` on an element coming from stage `n` recovers `f n`. -/
+/-- Evaluating {lean}`P.lift f hf` on an element coming from stage {lean}`n` recovers {lean}`f n`.
+-/
 @[simp]
 theorem lift_toLimit (P : SimplicialPresentation G) {H : Type*} [AddZero H]
     (f : ∀ n, (Fin (P.rank n) → ℤ) →+ H) (hf : ∀ n, (f (n + 1)).comp (P.bond n) = f n)
@@ -394,14 +407,15 @@ theorem lift_toLimit (P : SimplicialPresentation G) {H : Type*} [AddZero H]
   P.family_eq_of_toLimit_eq f hf
     (Classical.choose_spec (Classical.choose_spec (P.exhausts (P.toLimit n x))))
 
-/-- Composing `P.lift f hf` with `P.toLimit n` recovers `f n`. -/
+/-- Composing {lean}`P.lift f hf` with {lean}`P.toLimit n` recovers {lean}`f n`. -/
 @[simp]
 theorem lift_comp_toLimit (P : SimplicialPresentation G) {H : Type*} [AddZero H]
     (f : ∀ n, (Fin (P.rank n) → ℤ) →+ H) (hf : ∀ n, (f (n + 1)).comp (P.bond n) = f n) (n : ℕ) :
     (P.lift f hf).comp (P.toLimit n) = f n :=
   DFunLike.ext _ _ fun x => P.lift_toLimit f hf n x
 
-/-- Lifting the restrictions of a homomorphism `φ : G →+ H` to the stages recovers `φ`. -/
+/-- Lifting the restrictions of a homomorphism {lean}`φ : G →+ H` to the stages recovers {lean}`φ`.
+-/
 @[simp]
 theorem lift_comp_toLimit_self (P : SimplicialPresentation G) {H : Type*} [AddZero H]
     (φ : G →+ H) :
@@ -409,23 +423,23 @@ theorem lift_comp_toLimit_self (P : SimplicialPresentation G) {H : Type*} [AddZe
       (fun n => by rw [AddMonoidHom.comp_assoc, P.toLimit_comp_bond]) = φ :=
   P.hom_ext fun n => P.lift_comp_toLimit _ _ n
 
-/-- Lifting the stage maps `P.toLimit` recovers the identity homomorphism on `G`. -/
+/-- Lifting the stage maps {lean}`P.toLimit` recovers the identity homomorphism on {lean}`G`. -/
 @[simp]
 theorem lift_toLimit_eq_id (P : SimplicialPresentation G) :
     P.lift P.toLimit P.toLimit_comp_bond = AddMonoidHom.id G :=
   P.hom_ext fun n => by simp
 
-/-- Universal property of a `SimplicialPresentation`: every compatible family of additive
-homomorphisms `f n : (Fin (P.rank n) → ℤ) →+ H` descends to a unique additive homomorphism
-`G →+ H`. -/
+/-- Universal property of a {name}`SimplicialPresentation`: every compatible family of additive
+homomorphisms {lean}`(f : ∀ n, (Fin (P.rank n) → ℤ) →+ H)` descends to a unique additive
+homomorphism {lean}`G →+ H`. -/
 theorem existsUnique_lift (P : SimplicialPresentation G) {H : Type*} [AddZero H]
     (f : ∀ n, (Fin (P.rank n) → ℤ) →+ H) (hf : ∀ n, (f (n + 1)).comp (P.bond n) = f n) :
     ∃! φ : G →+ H, ∀ n, φ.comp (P.toLimit n) = f n :=
   ⟨P.lift f hf, P.lift_comp_toLimit f hf, fun _ hφ =>
     P.hom_ext fun n => (hφ n).trans (P.lift_comp_toLimit f hf n).symm⟩
 
-/-- If every stage map `f n` is monotone, then the induced homomorphism `P.lift f hf` is
-monotone. -/
+/-- If every stage map {lean}`f` at stage $`n` is monotone, then the induced homomorphism
+{lean}`P.lift f hf` is monotone. -/
 theorem lift_mono (P : SimplicialPresentation G) {H : Type*} [AddZero H] [Preorder H]
     (f : ∀ n, (Fin (P.rank n) → ℤ) →+ H) (hf : ∀ n, (f (n + 1)).comp (P.bond n) = f n)
     (hmono : ∀ n, Monotone (f n)) : Monotone (P.lift f hf) := by
@@ -439,8 +453,8 @@ theorem lift_mono (P : SimplicialPresentation G) {H : Type*} [AddZero H] [Preord
     P.lift_toLimit, P.lift_toLimit]
   exact hmono (max n₁ n₂ + k) hk
 
-/-- The induced homomorphism `P.lift f hf` is monotone if and only if every stage map `f n` is
-monotone. -/
+/-- The induced homomorphism {lean}`P.lift f hf` is monotone if and only if every stage map
+{lean}`f` at stage $`n` is monotone. -/
 theorem monotone_lift_iff (P : SimplicialPresentation G) {H : Type*} [AddZero H] [Preorder H]
     (f : ∀ n, (Fin (P.rank n) → ℤ) →+ H) (hf : ∀ n, (f (n + 1)).comp (P.bond n) = f n) :
     Monotone (P.lift f hf) ↔ ∀ n, Monotone (f n) :=

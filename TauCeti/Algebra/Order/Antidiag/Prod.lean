@@ -9,20 +9,27 @@ public import Mathlib.Algebra.Order.Monoid.Canonical.Defs
 public import Mathlib.Algebra.Order.Sub.Defs
 public import Mathlib.Order.Interval.Finset.Defs
 import Mathlib.Algebra.Order.Sub.Unbundled.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sigma-product bijection for initial intervals under ordered subtraction
 
-In a canonically ordered additive type `α` with ordered subtraction and locally finite initial
-segments, pairs `(b, c) : α × α` with `b + c = a` are parametrized by `b ∈ Finset.Iic a` via
-`c = a - b`. `Finset.sigmaIicEquivProd` packages the resulting bijection `(Σ a : α, Iic a) ≃ α × α`,
-serving as the `Finset.Iic` counterpart of `Finset.HasAntidiagonal.sigmaAntidiagonalEquivProd` for
-types such as `ι → ℕ` that carry no `Finset.HasAntidiagonal` instance.
+In a canonically ordered additive type $`\alpha` with ordered subtraction and locally finite initial
+segments, pairs $`(b, c) : \alpha \times \alpha` with $`b + c = a` are parametrized by $`b` in
+{name}`Finset.Iic` $`a` via $`c = a - b`. {forward}`Finset.sigmaIicEquivProd` packages the resulting
+bijection $`(\Sigma_{a : \alpha} \operatorname{Iic}(a)) \simeq \alpha \times \alpha`, serving as the
+{name}`Finset.Iic` counterpart of
+{name (scope := "Mathlib.Algebra.Order.Antidiag.Prod")}`Finset.HasAntidiagonal.sigmaAntidiagonalEquivProd`
+for types such as $`\iota \to \mathbb{N}` that carry no
+{name (scope := "Mathlib.Algebra.Order.Antidiag.Prod")}`Finset.HasAntidiagonal` instance.
 
 ## Main definitions
 
-* `Finset.sigmaIicEquivProd`: the equivalence `(Σ a : α, Iic a) ≃ α × α` sending `(a, b)` to
-  `(b, a - b)` and `(b, c)` to `(b + c, b)`.
+* {forward}`Finset.sigmaIicEquivProd`: the equivalence
+  $`(\Sigma_{a : \alpha} \operatorname{Iic}(a)) \simeq \alpha \times \alpha` sending $`(a, b)` to
+  $`(b, a - b)` and $`(b, c)` to $`(b + c, b)`.
 -/
 
 public section
@@ -32,8 +39,8 @@ namespace Finset
 variable {α : Type*} [AddCommSemigroup α] [PartialOrder α] [CanonicallyOrderedAdd α]
   [Sub α] [OrderedSub α] [AddLeftReflectLE α] [LocallyFiniteOrderBot α]
 
-/-- Bijection between the sigma type `Σ a, Iic a` of pairs `(a, b)` with `b ≤ a` and `α × α`,
-sending `(a, b)` to `(b, a - b)` and `(b, c)` to `(b + c, b)`. -/
+/-- Bijection between the sigma type {lean}`Σ a : α, Iic a` of pairs $`(a, b)` with $`b \le a` and
+$`\alpha \times \alpha`, sending $`(a, b)` to $`(b, a - b)` and $`(b, c)` to $`(b + c, b)`. -/
 def sigmaIicEquivProd : (Σ a : α, Iic a) ≃ α × α where
   toFun x := (x.2.val, x.1 - x.2.val)
   invFun p := ⟨p.1 + p.2, ⟨p.1, mem_Iic.2 le_self_add⟩⟩

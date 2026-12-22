@@ -17,17 +17,21 @@ set_option doc.verso true
 /-!
 # Units and relative primality between polynomial and Laurent rings
 
-Inverting the variables via `MvPolynomial.toLaurent : MvPolynomial K R →ₐ[R] LaurentRing R K` turns
-every monic monomial {forward_lean (ns := MvPolynomial)}`monomial n 1` into a unit while preserving
-all divisibility relations that are prime to the coordinate hyperplanes $`X_i = 0`. Over a
-commutative semiring $`R` without zero divisors, this file characterizes the polynomials that become
-units in the Laurent ring, establishes descent and unconditional ascent of {name}`IsRelPrime` along
-{name}`MvPolynomial.toLaurent`, and transfers ray relative primality from {name}`AddMonoidAlgebra`
-to both `LaurentRing R K` and `MvPolynomial K R`.
+Inverting the variables via
+{forward_lean (ns := TauCeti.LaurentRing)}`(MvPolynomial.toLaurent : MvPolynomial K R →ₐ[R] LaurentRing R K)`
+turns every monic monomial {forward_lean (ns := MvPolynomial)}`monomial n 1` into a unit while
+preserving all divisibility relations that are prime to the coordinate hyperplanes $`X_i = 0`.
+Over a commutative semiring $`R` without zero divisors, this file characterizes the polynomials
+that become units in the Laurent ring, establishes descent and unconditional ascent of
+{name}`IsRelPrime` along {name}`MvPolynomial.toLaurent`, and transfers ray relative primality
+from {name}`AddMonoidAlgebra` to both $`\operatorname{LaurentRing}(R, K)` and
+$`\operatorname{MvPolynomial}(K, R)`.
 
 In {forward_lean (ns := TauCeti.LaurentRing)}`LaurentRing ℤ (Fin 2)` (and in multivariable
 polynomial or Laurent rings of dimension at least two), {name}`IsRelPrime` is strictly weaker than
-ideal coprimality {name}`IsCoprime`: for instance `1 + X 0` and `1 + X 1` have only unit common
+ideal coprimality {name}`IsCoprime`: for instance
+{forward_lean (ns := TauCeti.LaurentRing)}`(1 + X 0 : LaurentRing ℤ (Fin 2))` and
+{forward_lean (ns := TauCeti.LaurentRing)}`(1 + X 1 : LaurentRing ℤ (Fin 2))` have only unit common
 divisors yet both vanish under evaluation at $`(-1, -1)`, so the ideal they span is proper.
 
 ## Main results
@@ -36,21 +40,23 @@ divisors yet both vanish under evaluation at $`(-1, -1)`, so the ideal they span
   $`\operatorname{toLaurent}(p)` is a unit iff $`p = \operatorname{monomial}(n, r)` with $`r` a
   unit.
 * {forward}`MvPolynomial.isUnit_iff_isUnit_toLaurent_and_forall_not_X_dvd`: $`p` is a unit of
-  `MvPolynomial K R` iff $`\operatorname{toLaurent}(p)` is a unit and no variable $`X_i` divides
-  $`p`.
+  $`\operatorname{MvPolynomial}(K, R)` iff $`\operatorname{toLaurent}(p)` is a unit and no variable
+  $`X_i` divides $`p`.
 * {forward}`MvPolynomial.isRelPrime_of_toLaurent`: if $`\operatorname{toLaurent}(p)` and
   $`\operatorname{toLaurent}(q)` are relatively prime and no variable $`X_i` divides both $`p` and
-  $`q`, then `IsRelPrime p q`.
+  $`q`, then $`\operatorname{IsRelPrime}(p, q)`.
 * {forward}`MvPolynomial.toLaurent_dvd_toLaurent_iff_of_forall_not_X_dvd`: when no variable divides
   $`g`, $`\operatorname{toLaurent}(g) \mid \operatorname{toLaurent}(p) \leftrightarrow g \mid p`.
 * {forward}`MvPolynomial.isRelPrime_toLaurent` and
   {forward}`MvPolynomial.isRelPrime_iff_isRelPrime_toLaurent`: {name}`IsRelPrime` ascends
-  unconditionally along `toLaurent`, giving the full equivalence
-  `IsRelPrime p q ↔ IsRelPrime (toLaurent p) (toLaurent q) ∧ ∀ i, ¬ (X i ∣ p ∧ X i ∣ q)`.
+  unconditionally along {name (full := MvPolynomial.toLaurent)}`toLaurent`, giving the full
+  equivalence
+  $`\operatorname{IsRelPrime}(p, q) \leftrightarrow \operatorname{IsRelPrime}(\operatorname{toLaurent}(p), \operatorname{toLaurent}(q)) \land \forall i, \lnot (X(i) \mid p \land X(i) \mid q)`.
 * {forward}`MvPolynomial.isRelPrime_prod_one_add_monomial` and
   {forward}`TauCeti.LaurentRing.isRelPrime_prod_one_add_smul_X`: relative primality of binomials and
-  finite products of binomials along $`\mathbb{Z}`-linearly independent rays in `MvPolynomial K R`
-  and along distinct variables in `LaurentRing R K`.
+  finite products of binomials along $`\mathbb{Z}`-linearly independent rays in
+  $`\operatorname{MvPolynomial}(K, R)` and along distinct variables in
+  $`\operatorname{LaurentRing}(R, K)`.
 -/
 
 public section
@@ -229,7 +235,8 @@ theorem isRelPrime_one_add_smul_X {i j : K} (hij : i ≠ j) (c d : R) :
   simpa using isRelPrime_prod_one_add_smul_X hij ({()} : Finset Unit) ({()} : Finset Unit)
     (fun _ ↦ c) (fun _ ↦ d)
 
-/-- `1 + X i` and `1 + X j` are relatively prime in {lean}`LaurentRing R K` whenever $`i \ne j`. -/
+/-- {lean}`(1 + X i : LaurentRing R K)` and {lean}`(1 + X j : LaurentRing R K)` are relatively prime
+in {lean}`LaurentRing R K` whenever $`i \ne j`. -/
 theorem isRelPrime_one_add_X {i j : K} (hij : i ≠ j) :
     IsRelPrime (1 + X i : LaurentRing R K) (1 + X j : LaurentRing R K) := by
   simpa using isRelPrime_one_add_smul_X (R := R) hij 1 1

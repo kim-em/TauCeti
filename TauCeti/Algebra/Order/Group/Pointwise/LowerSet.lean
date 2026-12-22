@@ -14,38 +14,43 @@ public import Mathlib.Algebra.Order.UpperLower
 import Mathlib.Algebra.Group.Submonoid.Pointwise
 import Mathlib.Algebra.Order.Monoid.Unbundled.MinMax
 import TauCeti.Order.UpperLower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pointwise monoid of lower sets of an ordered group
 
-For an ordered commutative group `α`, Mathlib makes `LowerSet α` a commutative monoid under the
-pointwise product `s * t = {a * b | a ∈ s, b ∈ t}`, with unit `Set.Iic 1`. A lower set of `α` is
-the initial segment of a cut of `α`, and this product is the left sum of cuts. For a set `M`, the
-cut `M⁺` has the initial segment `lowerClosure M` and the cut `M⁻` has the initial segment
-`(upperClosure M).compl`, the largest lower set disjoint from `M`.
+For an ordered commutative group $`\alpha`, Mathlib makes $`\operatorname{LowerSet}(\alpha)` a
+commutative monoid under the pointwise product $`s * t = \{a * b \mid a \in s, b \in t\}`, with unit
+{lean}`Set.Iic 1`. A lower set of $`\alpha` is the initial segment of a cut of $`\alpha`, and this
+product is the left sum of cuts. For a set $`M`, the cut $`M^+` has the initial segment
+$`\operatorname{lowerClosure}(M)` and the cut $`M^-` has the initial segment {name}`LowerSet.compl`
+of {name}`upperClosure` $`M`, the largest lower set disjoint from $`M`.
 
 This file shows that the product is monotone, gives the idempotent lower sets that come from a
-submonoid, and extends lower sets along a monotone monoid homomorphism `f : α →*o β` by
-`s ↦ lowerClosure (f '' s)`. That extension preserves products, and for an injective `f` on a
-linearly ordered `α` it also preserves and reflects the order.
+submonoid, and extends lower sets along a monotone monoid homomorphism $`f`, an
+{name}`OrderMonoidHom` from $`\alpha` to $`\beta` by $`s \mapsto \operatorname{lowerClosure}(f(s))`.
+That extension preserves products, and for an injective $`f` on a linearly ordered $`\alpha` it also
+preserves and reflects the order.
 
 ## Main definitions
 
-* `OrderMonoidHom.mapLowerSet f`: the monoid homomorphism `LowerSet α →* LowerSet β`,
-  `s ↦ lowerClosure (f '' s)`.
+* {forward}`OrderMonoidHom.mapLowerSet` $`f`: the monoid homomorphism from {name}`LowerSet`
+  $`\alpha` to {name}`LowerSet` $`\beta`, $`s \mapsto \operatorname{lowerClosure}(f(s))`.
 
 ## Main statements
 
-* `LowerSet.instIsOrderedMonoid`: the pointwise product of lower sets is monotone.
-* `TauCeti.isIdempotentElem_lowerClosure`: the lower closure of a submonoid is idempotent.
-* `TauCeti.isIdempotentElem_compl_upperClosure`: if `α` is linearly ordered and each element
-  of `α` is a square, the largest lower set disjoint from a submonoid is idempotent.
-* `LowerSet.mul_notMem_of_isIdempotentElem`: in a linearly ordered group, the complement of an
-  idempotent lower set is closed under products.
-* `OrderMonoidHom.mapLowerSet_lowerClosure`, `OrderMonoidHom.mapLowerSet_Iic`: the extension
-  sends the cut `M⁺` to `(f '' M)⁺` and the principal cut `a⁺` to `(f a)⁺`.
-* `OrderMonoidHom.mapLowerSet_le_mapLowerSet_iff`: for an injective `f` on a linearly ordered
-  `α`, the extension of lower sets preserves and reflects the order.
+* {forward}`LowerSet.instIsOrderedMonoid`: the pointwise product of lower sets is monotone.
+* {forward}`TauCeti.isIdempotentElem_lowerClosure`: the lower closure of a submonoid is idempotent.
+* {forward}`TauCeti.isIdempotentElem_compl_upperClosure`: if $`\alpha` is linearly ordered and each
+  element of $`\alpha` is a square, the largest lower set disjoint from a submonoid is idempotent.
+* {forward}`LowerSet.mul_notMem_of_isIdempotentElem`: in a linearly ordered group, the complement of
+  an idempotent lower set is closed under products.
+* {forward}`OrderMonoidHom.mapLowerSet_lowerClosure`, {forward}`OrderMonoidHom.mapLowerSet_Iic`: the
+  extension sends the cut $`M^+` to $`(f '' M)^+` and the principal cut $`a^+` to $`(f a)^+`.
+* {forward}`OrderMonoidHom.mapLowerSet_le_mapLowerSet_iff`: for an injective $`f` on a linearly
+  ordered $`\alpha`, the extension of lower sets preserves and reflects the order.
 
 ## References
 
@@ -129,9 +134,9 @@ section LinearOrderedCommGroup
 
 variable {α : Type*} [CommGroup α] [LinearOrder α] [IsOrderedMonoid α]
 
-/-- If every element of a linearly ordered commutative group is a square, then the largest lower
-set disjoint from a submonoid `H`, which consists of the elements below every element of `H`, is
-idempotent. -/
+/-- If every element of a linearly ordered commutative group is a square, then the largest lower set
+disjoint from a submonoid {lean}`H`, which consists of the elements below every element of
+{lean}`H`, is idempotent. -/
 theorem isIdempotentElem_compl_upperClosure (hα : ∀ x : α, IsSquare x) {S : Type*} [SetLike S α]
     [SubmonoidClass S α] (H : S) : IsIdempotentElem (upperClosure (H : Set α)).compl := by
   refine le_antisymm (LowerSet.coe_subset_coe.1 fun x hx ↦ ?_)
@@ -159,11 +164,12 @@ section Preorder
 variable {α β : Type*} [CommGroup α] [Preorder α] [IsOrderedMonoid α] [CommGroup β] [Preorder β]
   [IsOrderedMonoid β]
 
-/-- A monotone monoid homomorphism `f : α →*o β` extends lower sets of `α` to lower sets of `β`
-by `s ↦ lowerClosure (f '' s)`, and this extension preserves products. -/
-@[to_additive /-- A monotone additive monoid homomorphism `f : α →+o β` extends
-lower sets of `α` to lower sets of `β` by `s ↦ lowerClosure (f '' s)`, and this extension
-preserves sums. -/]
+/-- A monotone monoid homomorphism {lean}`f : α →*o β` extends lower sets of {lean}`α` to lower sets
+of {lean}`β` by $`s \mapsto \operatorname{lowerClosure}(f(s))`, and this extension preserves
+products. -/
+@[to_additive /-- A monotone additive monoid homomorphism {lean}`f : α →+o β` extends lower sets of
+{lean}`α` to lower sets of {lean}`β` by $`s \mapsto \operatorname{lowerClosure}(f(s))`, and this
+extension preserves sums. -/]
 def mapLowerSet (f : α →*o β) : LowerSet α →* LowerSet β where
   toFun s := lowerClosure (f '' s)
   map_one' := by
@@ -176,22 +182,25 @@ def mapLowerSet (f : α →*o β) : LowerSet α →* LowerSet β where
   map_mul' s t := by
     rw [LowerSet.coe_mul, Set.image_mul, lowerClosure_mul_distrib]
 
-/-- The extension of a lower set `s` along `f` is the lower closure of `f '' s`. -/
-@[to_additive /-- The extension of a lower set `s` along `f` is the lower closure of `f '' s`. -/]
+/-- The extension of a lower set {lean}`s` along {lean}`f` is the lower closure of $`f '' s`. -/
+@[to_additive /-- The extension of a lower set {lean}`s` along {lean}`f` is the lower closure of
+$`f '' s`. -/]
 theorem mapLowerSet_apply (f : α →*o β) (s : LowerSet α) :
     f.mapLowerSet s = lowerClosure (f '' s) :=
   (rfl)
 
-/-- An element `b` is in the extension of `s` along `f` if and only if `b ≤ f a` for an `a ∈ s`. -/
-@[to_additive (attr := simp) /-- An element `b` is in the extension of `s` along `f` if and only
-if `b ≤ f a` for an `a ∈ s`. -/]
+/-- An element {lean}`b` is in the extension of {lean}`s` along {lean}`f` if and only if
+$`b \le f a` for an $`a \in s`. -/
+@[to_additive (attr := simp) /-- An element {lean}`b` is in the extension of {lean}`s` along
+{lean}`f` if and only if $`b \le f a` for an $`a \in s`. -/]
 theorem mem_mapLowerSet {f : α →*o β} {s : LowerSet α} {b : β} :
     b ∈ f.mapLowerSet s ↔ ∃ a ∈ s, b ≤ f a := by
   simp only [mapLowerSet_apply, mem_lowerClosure, Set.exists_mem_image, SetLike.mem_coe]
 
-/-- The extension of the cut `M⁺ = lowerClosure M` along `f` is the cut `(f '' M)⁺`. -/
-@[to_additive (attr := simp) /-- The extension of the cut `M⁺ = lowerClosure M` along `f` is the
-cut `(f '' M)⁺`. -/]
+/-- The extension of the cut $`M^+ = \operatorname{lowerClosure}(M)` along {lean}`f` is the cut
+$`(f '' M)^+`. -/
+@[to_additive (attr := simp) /-- The extension of the cut $`M^+ = \operatorname{lowerClosure}(M)`
+along {lean}`f` is the cut $`(f '' M)^+`. -/]
 theorem mapLowerSet_lowerClosure (f : α →*o β) (M : Set α) :
     f.mapLowerSet (lowerClosure M) = lowerClosure (f '' M) := by
   rw [mapLowerSet_apply]
@@ -201,9 +210,11 @@ theorem mapLowerSet_lowerClosure (f : α →*o β) (M : Set α) :
   obtain ⟨m, hm, ham⟩ := mem_lowerClosure.1 ha
   exact mem_lowerClosure.2 ⟨f m, ⟨m, hm, rfl⟩, f.monotone' ham⟩
 
-/-- The extension of the principal cut `a⁺ = Iic a` along `f` is the principal cut `(f a)⁺`. -/
-@[to_additive (attr := simp) /-- The extension of the principal cut `a⁺ = Iic a` along `f` is
-the principal cut `(f a)⁺`. -/]
+/-- The extension of the principal cut $`a^+ =` {lean}`LowerSet.Iic a` along {lean}`f` is the
+principal cut $`(f a)^+`.
+-/
+@[to_additive (attr := simp) /-- The extension of the principal cut $`a^+ =` {lean}`LowerSet.Iic a`
+along {lean}`f` is the principal cut $`(f a)^+`. -/]
 theorem mapLowerSet_Iic (f : α →*o β) (a : α) :
     f.mapLowerSet (LowerSet.Iic a) = LowerSet.Iic (f a) := by
   rw [← lowerClosure_singleton, mapLowerSet_lowerClosure, Set.image_singleton,
@@ -216,10 +227,10 @@ section LinearOrder
 variable {α β : Type*} [CommGroup α] [LinearOrder α] [IsOrderedMonoid α] [CommGroup β]
   [PartialOrder β] [IsOrderedMonoid β] {f : α →*o β} {s t : LowerSet α}
 
-/-- For an injective monotone monoid homomorphism `f` on a linearly ordered group, the extension
-of lower sets along `f` preserves and reflects the order. -/
-@[to_additive /-- For an injective monotone additive monoid homomorphism `f` on a linearly
-ordered group, the extension of lower sets along `f` preserves and reflects the order. -/]
+/-- For an injective monotone monoid homomorphism {lean}`f` on a linearly ordered group, the
+extension of lower sets along {lean}`f` preserves and reflects the order. -/
+@[to_additive /-- For an injective monotone additive monoid homomorphism {lean}`f` on a linearly
+ordered group, the extension of lower sets along {lean}`f` preserves and reflects the order. -/]
 theorem mapLowerSet_le_mapLowerSet_iff (hf : Function.Injective f) :
     f.mapLowerSet s ≤ f.mapLowerSet t ↔ s ≤ t := by
   rw [mapLowerSet_apply, mapLowerSet_apply]
@@ -229,10 +240,10 @@ theorem mapLowerSet_le_mapLowerSet_iff (hf : Function.Injective f) :
     mem_lowerClosure.1 <| LowerSet.coe_subset_coe.2 h <| subset_lowerClosure ⟨a, ha, rfl⟩
   exact t.lower ((f.monotone'.strictMono_of_injective hf).le_iff_le.1 hab) hb
 
-/-- For an injective monotone monoid homomorphism `f` on a linearly ordered group, the extension
-of lower sets along `f` is injective. -/
-@[to_additive /-- For an injective monotone additive monoid homomorphism `f` on a linearly
-ordered group, the extension of lower sets along `f` is injective. -/]
+/-- For an injective monotone monoid homomorphism {lean}`f` on a linearly ordered group, the
+extension of lower sets along {lean}`f` is injective. -/
+@[to_additive /-- For an injective monotone additive monoid homomorphism {lean}`f` on a linearly
+ordered group, the extension of lower sets along {lean}`f` is injective. -/]
 theorem mapLowerSet_injective (hf : Function.Injective f) : Function.Injective f.mapLowerSet :=
   fun _ _ h ↦ le_antisymm ((mapLowerSet_le_mapLowerSet_iff hf).1 h.le)
     ((mapLowerSet_le_mapLowerSet_iff hf).1 h.ge)

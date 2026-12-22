@@ -17,44 +17,50 @@ import TauCeti.Algebra.MvPolynomial.SumsOfSquares.Basic
 import TauCeti.Algebra.Ring.IsFormallyReal
 import TauCeti.Algebra.Ring.SumsOfSquares
 import TauCeti.Data.Finsupp.Weight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The number of squares in a sum of squares of real polynomials
 
-A real sum of squares of total degree at most `2d` in `n` variables is a sum of `(n + d).choose d`
-squares of polynomials of total degree at most `d` (`IsSumSq.exists_eq_sum_sq_choose`, for any
-finite type of `n` variables).
+A real sum of squares of total degree at most $`2d` in $`n` variables is a sum of
+{forward_lean}`(n + d : ℕ).choose d` squares of polynomials of total degree at most $`d`
+({forward}`IsSumSq.exists_eq_sum_sq_choose`, for any finite type of $`n` variables).
 
-The proof combines the two results on sums of squares proved earlier. By Reznick's theorem on
-Newton polytopes, every polynomial being squared in a representation of `f` has total degree at
-most `d` (`MvPolynomial.two_mul_totalDegree_le_totalDegree_sum_sq`), so its exponents lie in the
-set `M` of exponents of degree at most `d`. By the Gram matrix criterion
-(`MvPolynomial.exists_sum_sq_iff_exists_posSemidef`), `f` has a positive semidefinite Gram matrix
-`Q` indexed by `M`, and `Q = Bᴴ B` for a *square* matrix `B` indexed by `M`
-(`Matrix.posSemidef_iff_eq_conjTranspose_mul_self`); the rows of `B` give a representation of `f`
-by `M.card` squares (`MvPolynomial.exists_eq_sum_sq_of_posSemidef`). Finally `M` has
-`(n + d).choose d` elements (`Finsupp.card_degree_le_eq_choose`).
+The proof combines the two results on sums of squares proved earlier. By Reznick's theorem on Newton
+polytopes, every polynomial being squared in a representation of $`f` has total degree at most $`d`
+({name}`MvPolynomial.two_mul_totalDegree_le_totalDegree_sum_sq`), so its exponents lie in the set
+$`M` of exponents of degree at most $`d`. By the Gram matrix criterion
+({name}`MvPolynomial.exists_sum_sq_iff_exists_posSemidef`), $`f` has a positive semidefinite Gram
+matrix $`Q` indexed by $`M`, and $`Q = B^{\mathsf{H}} B` for a _square_ matrix $`B` indexed by $`M`
+({name (scope := "TauCeti.Analysis.Matrix.GramFactorization")}`Matrix.posSemidef_iff_eq_conjTranspose_mul_self`);
+the rows of $`B` give a representation of $`f` by {name}`Finset.card` of $`M` squares
+({name}`MvPolynomial.exists_eq_sum_sq_of_posSemidef`). Finally $`M` has
+{forward_lean}`(n + d : ℕ).choose d` elements ({name}`Finsupp.card_degree_le_eq_choose`).
 
 Two squares do not suffice in two variables: over a nontrivial formally real commutative ring,
-`x² + y² + 1` is not a sum of two squares of polynomials
-(`MvPolynomial.X_sq_add_X_sq_add_one_ne_sq_add_sq`). If `x² + y² + 1 = a² + b²`, Reznick's theorem
-on Newton polytopes, in the form of its degree bound
-(`MvPolynomial.two_mul_totalDegree_le_totalDegree_sum_sq`), makes `a` and `b` affine; the
-coefficients of `1, x, y` in `a` and `b` then form three orthonormal vectors `(aᵢ, bᵢ)` of the
-plane, and the determinant of their Gram matrix, the identity matrix, would be `0`.
+$`x^2 + y^2 + 1` is not a sum of two squares of polynomials
+({forward}`MvPolynomial.X_sq_add_X_sq_add_one_ne_sq_add_sq`). If $`x^2 + y^2 + 1 = a^2 + b^2`,
+Reznick's theorem on Newton polytopes, in the form of its degree bound
+({name}`MvPolynomial.two_mul_totalDegree_le_totalDegree_sum_sq`), makes $`a` and $`b` affine; the
+coefficients of $`1, x, y` in $`a` and $`b` then form three orthonormal vectors $`(a_i, b_i)` of the
+plane, and the determinant of their Gram matrix, the identity matrix, would be $`0`.
 
 ## Main results
 
-* `IsSumSq.exists_eq_sum_sq_choose`: a sum of squares of total degree at most `2d` in `n`
-  variables is a sum of `(n + d).choose d` squares of polynomials of total degree at most `d`.
-* `MvPolynomial.X_sq_add_X_sq_add_one_ne_sq_add_sq`: `x² + y² + 1` is not a sum of two squares.
+* {forward}`IsSumSq.exists_eq_sum_sq_choose`: a sum of squares of total degree at most $`2d` in $`n`
+  variables is a sum of {forward_lean}`(n + d : ℕ).choose d` squares of polynomials of total degree
+  at most $`d`.
+* {forward}`MvPolynomial.X_sq_add_X_sq_add_one_ne_sq_add_sq`: $`x^2 + y^2 + 1` is not a sum of two
+  squares.
 
 ## References
 
-* M. D. Choi, T. Y. Lam and B. Reznick, *Sums of squares of real polynomials*, in *K-theory and
+* M. D. Choi, T. Y. Lam and B. Reznick, _Sums of squares of real polynomials_, in *K-theory and
   algebraic geometry: connections with quadratic forms and division algebras*, Proc. Sympos. Pure
   Math. 58.2 (1995), 103–126.
-* B. Reznick, *Some concrete aspects of Hilbert's 17th problem*, in *Real algebraic geometry and
+* B. Reznick, _Some concrete aspects of Hilbert's 17th problem_, in *Real algebraic geometry and
   ordered structures*, Contemp. Math. 253 (2000), 251–272, §4a, and §5b, statement (2).
 -/
 
@@ -62,9 +68,10 @@ public section
 
 open Finset MvPolynomial
 
-/-- **The number of squares.** A sum of squares of total degree at most `2d` in `n` real variables
-is a sum of `(n + d).choose d` squares of polynomials of total degree at most `d` (Reznick 2000,
-§5b, statement (2)). Here the variables form any finite type `σ`, and `n = Nat.card σ`. -/
+/-- *The number of squares.* A sum of squares of total degree at most $`2d` in $`n` real variables
+is a sum of {forward_lean}`(n + d : ℕ).choose d` squares of polynomials of total degree at most
+{lean}`d` (Reznick 2000, §5b, statement (2)). Here the variables form any finite type {lean}`σ`, and
+{forward_lean}`n = Nat.card σ`. -/
 theorem IsSumSq.exists_eq_sum_sq_choose {σ : Type*} [Finite σ] {d : ℕ} {f : MvPolynomial σ ℝ}
     (hf : IsSumSq f) (hd : f.totalDegree ≤ 2 * d) :
     ∃ q : Fin ((Nat.card σ + d).choose d) → MvPolynomial σ ℝ,
@@ -103,8 +110,9 @@ section TwoSquares
 
 variable {R : Type*}
 
-/-- **Two squares do not suffice in two variables**: `x² + y² + 1` is not a sum of two squares of
-polynomials over a nontrivial formally real commutative ring, such as `ℤ` or `ℝ`. -/
+/-- *Two squares do not suffice in two variables*: $`x^2 + y^2 + 1` is not a sum of two squares of
+polynomials over a nontrivial formally real commutative ring, such as $`\mathbb{Z}` or
+$`\mathbb{R}`. -/
 theorem X_sq_add_X_sq_add_one_ne_sq_add_sq [CommRing R] [Nontrivial R] [IsFormallyReal R]
     (a b : MvPolynomial (Fin 2) R) : X 0 ^ 2 + X 1 ^ 2 + 1 ≠ a ^ 2 + b ^ 2 := by
   intro hab

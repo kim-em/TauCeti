@@ -13,64 +13,82 @@ import Mathlib.GroupTheory.GroupAction.SubMulAction.OfFixingSubgroup
 import Mathlib.Tactic.FinCases
 import TauCeti.LinearAlgebra.Matrix.CrossProduct
 import TauCeti.Data.ZMod.Two
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The stabilizers of the split quadratic subalgebra of `𝕆`
+# The stabilizers of the split quadratic subalgebra of $`\mathbb{O}`
 
-The diagonal Zorn matrices `⟨a, b, 0, 0⟩` form a subalgebra `R × R` of the split octonions
-`𝕆 = TauCeti.Octonion R`, spanned by the two diagonal idempotents `⟨1, 0, 0, 0⟩` and
-`⟨0, 1, 0, 0⟩`: the split quadratic subalgebra. This file computes its pointwise and setwise
-stabilizers in the automorphism group `Aut(𝕆) = TauCeti.automorphismGroup R (Octonion R)`.
+The diagonal Zorn matrices $`\langle a, b, 0, 0\rangle` form a subalgebra $`R \times R` of the split
+octonions {forward_lean}`𝕆 = TauCeti.Octonion R`, spanned by the two diagonal idempotents
+$`\langle1, 0, 0, 0\rangle` and $`\langle0, 1, 0, 0\rangle`: the split quadratic subalgebra. This
+file computes its pointwise and setwise stabilizers in the automorphism group
+$`\operatorname{Aut}(\mathbb{O})` =
+{forward_lean (ns := TauCeti)}`automorphismGroup R (Octonion R)`.
 
-**The pointwise stabilizer is the long-root `SL₃`.** Over every commutative ring, an automorphism
-of `𝕆` fixing the idempotent `e = ⟨1, 0, 0, 0⟩` is `TauCeti.Octonion.specialLinearAut A` for some
-`A ∈ SL₃(R)`. It preserves the Peirce spaces of `e`: the upper vector matrices `⟨0, 0, v, 0⟩`
-(on which `e` acts by `1` on the left and `0` on the right) and the lower ones `⟨0, 0, 0, w⟩`, so
-it acts on them by matrices `M` and `N`. The products `⟨0, 0, v, 0⟩ * ⟨0, 0, 0, w⟩ = (v ⬝ᵥ w) • e`
-force `Mᵀ * N = 1`, and the products `⟨0, 0, v, 0⟩ * ⟨0, 0, v', 0⟩ = ⟨0, 0, 0, v ⨯₃ v'⟩` together
-with the Cauchy--Binet identity `(M v) ⨯₃ (M v') = (adj M)ᵀ (v ⨯₃ v')` force `det M = 1`.
+*The pointwise stabilizer is the long-root $`\operatorname{SL}_3`.* Over every commutative ring, an
+automorphism of $`\mathbb{O}` fixing the idempotent $`e = \langle1, 0, 0, 0\rangle` is
+{name}`TauCeti.Octonion.specialLinearAut` applied to $`A` for some $`A \in \operatorname{SL}_3(R)`.
+It preserves the Peirce spaces of $`e`: the upper vector matrices $`\langle0, 0, v, 0\rangle` (on
+which $`e` acts by $`1` on the left and $`0` on the right) and the lower ones
+$`\langle0, 0, 0, w\rangle`, so it acts on them by matrices $`M` and $`N`. The products
+$`\langle0, 0, v, 0\rangle \cdot \langle0, 0, 0, w\rangle = (v \cdot w)\, e` force
+$`M^T \cdot N = 1`, and the products
+$`\langle0, 0, v, 0\rangle \cdot \langle0, 0, v', 0\rangle = \langle0, 0, 0, v \times v'\rangle`
+together with the Cauchy--Binet identity
+$`(M v) \times (M v') = (\operatorname{adj} M)^T (v \times v')` force $`\det M = 1`.
 
-**The setwise stabilizer is `SL₃ ⋊ C₂`.** The linear map
-`⟨a, b, v, w⟩ ↦ ⟨b, a, -(Q w), -(Q v)⟩`, where `Q` is the signed reversal matrix
-`TauCeti.typeAGraphConjugator 2 R`, is an involutive automorphism `TauCeti.Octonion.graphAut`
-exchanging the two idempotents. Conjugation by it induces on the long-root `SL₃` the pinned graph
-automorphism `A ↦ Q (A⁻¹)ᵀ Q⁻¹` (`Matrix.SpecialLinearGroup.typeAGraphAutomorphism 2 R`). When
-`R` has no zero divisors, its only idempotents are `0` and `1`, so an automorphism preserving
-`R × R` fixes `e` or exchanges it with `1 - e`; hence `SL₃(R) ⋊ C₂`, with `C₂` acting by the pinned
-graph automorphism, maps onto the setwise stabilizer, isomorphically when `R` is moreover
-nontrivial. The restriction of `graphAut` to `R × R` is its conjugation `(a, b) ↦ (b, a)`, so the
-`C₂` factor is the component group, split by `graphAut`.
+*The setwise stabilizer is $`\operatorname{SL}_3 \rtimes C_2`.* The linear map
+$`\langle a, b, v, w\rangle \mapsto \langle b, a, -(Q w), -(Q v)\rangle`, where $`Q` is the signed
+reversal matrix {name}`TauCeti.typeAGraphConjugator` at $`2` and $`R`, is an involutive automorphism
+{forward}`TauCeti.Octonion.graphAut` exchanging the two idempotents. Conjugation by it induces on
+the long-root $`\operatorname{SL}_3` the pinned graph automorphism $`A \mapsto Q (A^{-1})^T Q^{-1}`
+({name}`Matrix.SpecialLinearGroup.typeAGraphAutomorphism` at $`2` and $`R`). When $`R` has no zero
+divisors, its only idempotents are $`0` and $`1`, so an automorphism preserving $`R \times R` fixes
+$`e` or exchanges it with $`1 - e`; hence $`\operatorname{SL}_3(R) \rtimes C_2`, with $`C_2` acting
+by the pinned graph automorphism, maps onto the setwise stabilizer, isomorphically when $`R` is
+moreover nontrivial. The restriction of {forward (full := TauCeti.Octonion.graphAut)}`graphAut` to
+$`R \times R` is its conjugation $`(a, b) \mapsto (b, a)`, so the $`C_2` factor is the component
+group, split by {forward (full := TauCeti.Octonion.graphAut)}`graphAut`.
 
 ## Main definitions
 
-* `TauCeti.Octonion.diagonalSubalgebra R`: the split quadratic subalgebra `R × R` of `𝕆`.
-* `TauCeti.Octonion.graphAut`: the pinned involution exchanging the two diagonal idempotents.
-* `TauCeti.Octonion.specialLinearSemidirectAut`: the homomorphism `SL₃(R) ⋊ C₂ → Aut(𝕆)`.
-* `TauCeti.Octonion.specialLinearSemidirectEquivStabilizer`: over a domain, its corestriction
-  `SL₃(R) ⋊ C₂ ≃* Stab(R × R)` onto the setwise stabilizer.
+* {forward}`TauCeti.Octonion.diagonalSubalgebra` of $`R`: the split quadratic subalgebra
+  $`R \times R` of $`\mathbb{O}`.
+* {forward}`TauCeti.Octonion.graphAut`: the pinned involution exchanging the two diagonal
+  idempotents.
+* {forward}`TauCeti.Octonion.specialLinearSemidirectAut`: the homomorphism
+  $`\operatorname{SL}_3(R) \rtimes C_2 \to \operatorname{Aut}(\mathbb{O})`.
+* {forward}`TauCeti.Octonion.specialLinearSemidirectEquivStabilizer`: over a domain, its
+  corestriction $`\operatorname{SL}_3(R) \rtimes C_2 \simeq_{*} \operatorname{Stab}(R \times R)`
+  onto the setwise stabilizer.
 
 ## Main results
 
-* `TauCeti.Octonion.mem_range_specialLinearAut_iff`: an automorphism lies in the long-root `SL₃`
-  exactly when it fixes `⟨1, 0, 0, 0⟩`.
-* `TauCeti.Octonion.range_specialLinearAut_eq_stabilizer_diag`: it is also the stabilizer of
-  `⟨c, d, 0, 0⟩` whenever `c - d` is a unit.
-* `TauCeti.Octonion.range_specialLinearAut_eq_fixingSubgroup`: the long-root `SL₃` is the
-  pointwise stabilizer of `R × R`, over every commutative ring.
-* `TauCeti.Octonion.graphAut_mul_specialLinearAut_mul_graphAut`: conjugation by `graphAut`
-  induces the pinned graph automorphism of `SL₃`.
-* `TauCeti.Octonion.range_specialLinearSemidirectAut_le_stabilizer`: over every commutative ring,
-  the image of `SL₃(R) ⋊ C₂` preserves `R × R`.
-* `TauCeti.Octonion.range_specialLinearSemidirectAut_eq_stabilizer`: over a ring without zero
-  divisors, the image of `SL₃(R) ⋊ C₂` is the setwise stabilizer of `R × R`.
-* `TauCeti.Octonion.specialLinearSemidirectAut_injective`: over a nontrivial ring the
-  homomorphism `SL₃(R) ⋊ C₂ → Aut(𝕆)` is injective.
+* {forward}`TauCeti.Octonion.mem_range_specialLinearAut_iff`: an automorphism lies in the long-root
+  $`\operatorname{SL}_3` exactly when it fixes $`\langle1, 0, 0, 0\rangle`.
+* {forward}`TauCeti.Octonion.range_specialLinearAut_eq_stabilizer_diag`: it is also the stabilizer
+  of $`\langle c, d, 0, 0\rangle` whenever $`c - d` is a unit.
+* {forward}`TauCeti.Octonion.range_specialLinearAut_eq_fixingSubgroup`: the long-root
+  $`\operatorname{SL}_3` is the pointwise stabilizer of $`R \times R`, over every commutative ring.
+* {forward}`TauCeti.Octonion.graphAut_mul_specialLinearAut_mul_graphAut`: conjugation by
+  {forward (full := TauCeti.Octonion.graphAut)}`graphAut` induces the pinned graph automorphism of
+  $`\operatorname{SL}_3`.
+* {forward}`TauCeti.Octonion.range_specialLinearSemidirectAut_le_stabilizer`: over every commutative
+  ring, the image of $`\operatorname{SL}_3(R) \rtimes C_2` preserves $`R \times R`.
+* {forward}`TauCeti.Octonion.range_specialLinearSemidirectAut_eq_stabilizer`: over a ring without
+  zero divisors, the image of $`\operatorname{SL}_3(R) \rtimes C_2` is the setwise stabilizer of
+  $`R \times R`.
+* {forward}`TauCeti.Octonion.specialLinearSemidirectAut_injective`: over a nontrivial ring the
+  homomorphism $`\operatorname{SL}_3(R) \rtimes C_2 \to \operatorname{Aut}(\mathbb{O})` is
+  injective.
 
 ## References
 
-* W. T. Gan and G. Savin, *Howe duality and dichotomy for exceptional theta correspondences*,
-  arXiv:2102.00372, §2.5, for the long-root `SL₃` as the stabilizer of the split quadratic
-  subalgebra and its normalizer `SL₃ ⋊ C₂`.
+* W. T. Gan and G. Savin, _Howe duality and dichotomy for exceptional theta correspondences_,
+  arXiv:2102.00372, §2.5, for the long-root $`\operatorname{SL}_3` as the stabilizer of the split
+  quadratic subalgebra and its normalizer $`\operatorname{SL}_3 \rtimes C_2`.
 -/
 
 public section
@@ -86,10 +104,11 @@ variable {R : Type*} [CommRing R]
 /-! ### The split quadratic subalgebra -/
 
 variable (R) in
-/-- **The split quadratic subalgebra `R × R` of `𝕆`**: the diagonal Zorn matrices `⟨a, b, 0, 0⟩`,
-spanned by the two diagonal idempotents `⟨1, 0, 0, 0⟩` and `⟨0, 1, 0, 0⟩`. It contains `1`
-(`TauCeti.Octonion.one_mem_diagonalSubalgebra`); it is bundled as a `NonUnitalSubalgebra` because
-`𝕆` is not associative. -/
+/-- *The split quadratic subalgebra $`R \times R` of $`\mathbb{O}`*: the diagonal Zorn matrices
+$`\langle a, b, 0, 0\rangle`, spanned by the two diagonal idempotents $`\langle1, 0, 0, 0\rangle`
+and $`\langle0, 1, 0, 0\rangle`. It contains $`1`
+({forward}`TauCeti.Octonion.one_mem_diagonalSubalgebra`); it is bundled as a
+{name}`NonUnitalSubalgebra` because $`\mathbb{O}` is not associative. -/
 def diagonalSubalgebra : NonUnitalSubalgebra R (Octonion R) where
   carrier := {x | x.v = 0 ∧ x.w = 0}
   add_mem' hx hy := ⟨by simp [hx.1, hy.1], by simp [hx.2, hy.2]⟩
@@ -107,16 +126,16 @@ theorem one_mem_diagonalSubalgebra : (1 : Octonion R) ∈ diagonalSubalgebra R :
 
 /-! ### The pointwise stabilizer -/
 
-/-- The decomposition of an octonion along the idempotent `e = ⟨1, 0, 0, 0⟩`, its complement
-`1 - e` and the two off-diagonal Peirce spaces of `e`. -/
+/-- The decomposition of an octonion along the idempotent $`e = \langle1, 0, 0, 0\rangle`, its
+complement $`1 - e` and the two off-diagonal Peirce spaces of $`e`. -/
 private theorem eq_peirce_decomposition (x : Octonion R) :
     x = x.a • ⟨1, 0, 0, 0⟩ + x.b • (1 - ⟨1, 0, 0, 0⟩) + ⟨0, 0, x.v, 0⟩ + ⟨0, 0, 0, x.w⟩ := by
   ext <;> simp
 
 variable {g : Octonion R ≃ₗ[R] Octonion R}
 
-/-- An automorphism fixing `⟨1, 0, 0, 0⟩` maps the upper vector matrices to upper vector
-matrices, by the matrix of its upper entry. -/
+/-- An automorphism fixing $`\langle1, 0, 0, 0\rangle` maps the upper vector matrices to upper
+vector matrices, by the matrix of its upper entry. -/
 private theorem map_upper_of_map_eq (hg : g ∈ automorphismGroup R (Octonion R))
     (he : g ⟨1, 0, 0, 0⟩ = ⟨1, 0, 0, 0⟩) (v : Fin 3 → R) :
     g ⟨0, 0, v, 0⟩ =
@@ -136,8 +155,8 @@ private theorem map_upper_of_map_eq (hg : g ∈ automorphismGroup R (Octonion R)
   · simp
   · simpa using hw.symm
 
-/-- An automorphism fixing `⟨1, 0, 0, 0⟩` maps the lower vector matrices to lower vector
-matrices, by the matrix of its lower entry. -/
+/-- An automorphism fixing $`\langle1, 0, 0, 0\rangle` maps the lower vector matrices to lower
+vector matrices, by the matrix of its lower entry. -/
 private theorem map_lower_of_map_eq (hg : g ∈ automorphismGroup R (Octonion R))
     (he : g ⟨1, 0, 0, 0⟩ = ⟨1, 0, 0, 0⟩) (w : Fin 3 → R) :
     g ⟨0, 0, 0, w⟩ =
@@ -157,7 +176,8 @@ private theorem map_lower_of_map_eq (hg : g ∈ automorphismGroup R (Octonion R)
   · simpa using hv.symm
   · simp
 
-/-- **An automorphism of `𝕆` fixing `⟨1, 0, 0, 0⟩` lies in the long-root `SL₃`.** -/
+/-- *An automorphism of $`\mathbb{O}` fixing $`\langle1, 0, 0, 0\rangle` lies in the long-root
+$`\operatorname{SL}_3`.* -/
 private theorem exists_specialLinearAut_eq (hg : g ∈ automorphismGroup R (Octonion R))
     (he : g ⟨1, 0, 0, 0⟩ = ⟨1, 0, 0, 0⟩) :
     ∃ A, (specialLinearAut A).val = g := by
@@ -198,9 +218,10 @@ private theorem exists_specialLinearAut_eq (hg : g ∈ automorphismGroup R (Octo
   conv_rhs => rw [eq_peirce_decomposition x]
   ext <;> simp [map_sub, he, map_one_of_mem_automorphismGroup hg, hu, hl, hN]
 
-/-- **The long-root `SL₃` is the stabilizer of the idempotent `⟨1, 0, 0, 0⟩`**: an automorphism of
-`𝕆` lies in the image of `TauCeti.Octonion.specialLinearAut` exactly when it fixes
-`⟨1, 0, 0, 0⟩`, over every commutative ring. -/
+/-- *The long-root $`\operatorname{SL}_3` is the stabilizer of the idempotent
+$`\langle1, 0, 0, 0\rangle`*: an automorphism of $`\mathbb{O}` lies in the image of
+{name}`TauCeti.Octonion.specialLinearAut` exactly when it fixes $`\langle1, 0, 0, 0\rangle`, over
+every commutative ring. -/
 theorem mem_range_specialLinearAut_iff {g : automorphismGroup R (Octonion R)} :
     g ∈ (specialLinearAut (R := R)).range ↔
       (g : Octonion R ≃ₗ[R] Octonion R) ⟨1, 0, 0, 0⟩ = ⟨1, 0, 0, 0⟩ := by
@@ -210,7 +231,8 @@ theorem mem_range_specialLinearAut_iff {g : automorphismGroup R (Octonion R)} :
   · obtain ⟨A, hA⟩ := exists_specialLinearAut_eq g.property he
     exact ⟨A, Subtype.ext hA⟩
 
-/-- The long-root `SL₃` is the stabilizer of the idempotent `⟨1, 0, 0, 0⟩` in `Aut(𝕆)`. -/
+/-- The long-root $`\operatorname{SL}_3` is the stabilizer of the idempotent
+$`\langle1, 0, 0, 0\rangle` in $`\operatorname{Aut}(\mathbb{O})`. -/
 theorem range_specialLinearAut_eq_stabilizer_diagIdempotent :
     (specialLinearAut (R := R)).range =
       MulAction.stabilizer (automorphismGroup R (Octonion R)) (⟨1, 0, 0, 0⟩ : Octonion R) := by
@@ -218,10 +240,11 @@ theorem range_specialLinearAut_eq_stabilizer_diagIdempotent :
   rw [mem_range_specialLinearAut_iff, MulAction.mem_stabilizer_iff, Subgroup.smul_def,
     LinearEquiv.smul_def]
 
-/-- **The long-root `SL₃` is the stabilizer of every regular diagonal element**: when `c - d` is a
-unit, an automorphism of `𝕆` fixes `⟨c, d, 0, 0⟩ = (c - d) • ⟨1, 0, 0, 0⟩ + d • 1` exactly when it
-fixes `⟨1, 0, 0, 0⟩`. For `c = 1` and `d = -1` this is the imaginary octonion `⟨1, -1, 0, 0⟩`, when
-`2` is a unit. -/
+/-- *The long-root $`\operatorname{SL}_3` is the stabilizer of every regular diagonal element*: when
+$`c - d` is a unit, an automorphism of $`\mathbb{O}` fixes
+$`\langle c, d, 0, 0\rangle = (c - d) \cdot \langle1, 0, 0, 0\rangle + d \cdot 1` exactly when it
+fixes $`\langle1, 0, 0, 0\rangle`. For $`c = 1` and $`d = -1` this is the imaginary octonion
+$`\langle1, -1, 0, 0\rangle`, when $`2` is a unit. -/
 theorem range_specialLinearAut_eq_stabilizer_diag {c d : R} (h : IsUnit (c - d)) :
     (specialLinearAut (R := R)).range =
       MulAction.stabilizer (automorphismGroup R (Octonion R)) (⟨c, d, 0, 0⟩ : Octonion R) := by
@@ -232,8 +255,8 @@ theorem range_specialLinearAut_eq_stabilizer_diag {c d : R} (h : IsUnit (c - d))
     LinearEquiv.smul_def, hcd]
   simp [map_one_of_mem_automorphismGroup g.property, h.smul_left_cancel]
 
-/-- **The long-root `SL₃` is the pointwise stabilizer of the split quadratic subalgebra
-`R × R`**, over every commutative ring. -/
+/-- *The long-root $`\operatorname{SL}_3` is the pointwise stabilizer of the split quadratic
+subalgebra $`R \times R`*, over every commutative ring. -/
 theorem range_specialLinearAut_eq_fixingSubgroup :
     (specialLinearAut (R := R)).range =
       fixingSubgroup (automorphismGroup R (Octonion R))
@@ -248,7 +271,8 @@ theorem range_specialLinearAut_eq_fixingSubgroup :
 
 /-! ### The pinned involution -/
 
-/-- The pinned involution `⟨a, b, v, w⟩ ↦ ⟨b, a, -(Q w), -(Q v)⟩`, as a linear equivalence. -/
+/-- The pinned involution $`\langle a, b, v, w\rangle \mapsto \langle b, a, -(Q w), -(Q v)\rangle`,
+as a linear equivalence. -/
 private def graphEquiv : Octonion R ≃ₗ[R] Octonion R where
   toFun x := ⟨x.b, x.a, -((typeAGraphConjugator 2 R : Matrix (Fin 3) (Fin 3) R) *ᵥ x.w),
     -((typeAGraphConjugator 2 R : Matrix (Fin 3) (Fin 3) R) *ᵥ x.v)⟩
@@ -274,11 +298,12 @@ private theorem graphEquiv_mem_automorphismGroup :
   all_goals fin_cases i <;>
     simp [graphEquiv, coe_typeAGraphConjugator_two_mulVec, vec3_dotProduct, cross_apply] <;> ring
 
-/-- **The pinned involution of `𝕆`** exchanging the two diagonal idempotents:
-`⟨a, b, v, w⟩ ↦ ⟨b, a, -(Q w), -(Q v)⟩`, where `Q` is the signed reversal matrix
-`TauCeti.typeAGraphConjugator 2 R`. It preserves the split quadratic subalgebra `R × R`, acting on
-it by `(a, b) ↦ (b, a)`, and conjugation by it induces the pinned graph automorphism of the
-long-root `SL₃` (`TauCeti.Octonion.graphAut_mul_specialLinearAut_mul_graphAut`). -/
+/-- *The pinned involution of $`\mathbb{O}`* exchanging the two diagonal idempotents:
+$`\langle a, b, v, w\rangle \mapsto \langle b, a, -(Q w), -(Q v)\rangle`, where $`Q` is the signed
+reversal matrix {lean}`TauCeti.typeAGraphConjugator 2 R`. It preserves the split quadratic
+subalgebra $`R \times R`, acting on it by $`(a, b) \mapsto (b, a)`, and conjugation by it induces
+the pinned graph automorphism of the long-root $`\operatorname{SL}_3`
+({forward}`TauCeti.Octonion.graphAut_mul_specialLinearAut_mul_graphAut`). -/
 def graphAut : automorphismGroup R (Octonion R) :=
   ⟨graphEquiv, graphEquiv_mem_automorphismGroup⟩
 
@@ -320,9 +345,12 @@ theorem graphAut_mul_self : (graphAut : automorphismGroup R (Octonion R)) * grap
 theorem graphAut_inv : (graphAut : automorphismGroup R (Octonion R))⁻¹ = graphAut :=
   inv_eq_of_mul_eq_one_right graphAut_mul_self
 
-/-- **Conjugation by the pinned involution induces the pinned graph automorphism** of the
-long-root `SL₃`: `graphAut * specialLinearAut A * graphAut = specialLinearAut (θ A)`, where
-`θ A = Q (A⁻¹)ᵀ Q⁻¹` is `Matrix.SpecialLinearGroup.typeAGraphAutomorphism 2 R A`. -/
+/-- *Conjugation by the pinned involution induces the pinned graph automorphism* of the long-root
+$`\operatorname{SL}_3`:
+$`\operatorname{graphAut} \cdot \operatorname{specialLinearAut}(A) \cdot \operatorname{graphAut} = \operatorname{specialLinearAut}(\theta(A))`,
+where $`\theta A = Q (A^{-1})^T Q^{-1}` is
+{lean}`Matrix.SpecialLinearGroup.typeAGraphAutomorphism 2 R A`.
+-/
 theorem graphAut_mul_specialLinearAut_mul_graphAut (A : SpecialLinearGroup (Fin 3) R) :
     graphAut * specialLinearAut A * graphAut =
       specialLinearAut (SpecialLinearGroup.typeAGraphAutomorphism 2 R A) := by
@@ -345,7 +373,8 @@ theorem graphAut_mul_specialLinearAut_mul_graphAut (A : SpecialLinearGroup (Fin 
 
 /-! ### The setwise stabilizer -/
 
-/-- The homomorphism `C₂ → Aut(𝕆)` sending the generator to the pinned involution. -/
+/-- The homomorphism $`C_2 \to \operatorname{Aut}(\mathbb{O})` sending the generator to the pinned
+involution. -/
 private noncomputable def graphAutHom :
     Multiplicative (ZMod 2) →* automorphismGroup R (Octonion R) :=
   (zmodMonoidHomEquiv 2 _).symm ⟨graphAut, by rw [sq, graphAut_mul_self]⟩
@@ -361,12 +390,13 @@ private theorem graphAutHom_eq_one_or (c : Multiplicative (ZMod 2)) :
   · exact .inl ⟨rfl, map_one _⟩
   · exact .inr ⟨rfl, graphAutHom_ofAdd_one⟩
 
-/-- **The homomorphism `SL₃(R) ⋊ C₂ → Aut(𝕆)`**, `(A, c) ↦ specialLinearAut A * graphAut ^ c`,
-with `C₂` acting on `SL₃` by the pinned graph automorphism
-(`Matrix.SpecialLinearGroup.typeAGraphAction`). Its image is the setwise stabilizer of the split
-quadratic subalgebra over a ring without zero divisors
-(`TauCeti.Octonion.range_specialLinearSemidirectAut_eq_stabilizer`), and it is injective over a
-nontrivial ring (`TauCeti.Octonion.specialLinearSemidirectAut_injective`). -/
+/-- *The homomorphism $`\operatorname{SL}_3(R) \rtimes C_2 \to \operatorname{Aut}(\mathbb{O})`*,
+$`(A, c) \mapsto \operatorname{specialLinearAut}(A) \cdot \operatorname{graphAut}^c`, with $`C_2`
+acting on $`\operatorname{SL}_3` by the pinned graph automorphism
+({name}`Matrix.SpecialLinearGroup.typeAGraphAction`). Its image is the setwise stabilizer of the
+split quadratic subalgebra over a ring without zero divisors
+({forward}`TauCeti.Octonion.range_specialLinearSemidirectAut_eq_stabilizer`), and it is injective
+over a nontrivial ring ({forward}`TauCeti.Octonion.specialLinearSemidirectAut_injective`). -/
 noncomputable def specialLinearSemidirectAut :
     SpecialLinearGroup (Fin 3) R ⋊[SpecialLinearGroup.typeAGraphAction 2 R]
       Multiplicative (ZMod 2) →* automorphismGroup R (Octonion R) :=
@@ -395,29 +425,33 @@ theorem specialLinearSemidirectAut_inr_ofAdd_one :
     specialLinearSemidirectAut (R := R) (.inr (.ofAdd 1)) = graphAut := by
   rw [specialLinearSemidirectAut, SemidirectProduct.lift_inr, graphAutHom_ofAdd_one]
 
-/-- `TauCeti.Octonion.specialLinearSemidirectAut` on an element `(A, 1)` of `SL₃(R) ⋊ C₂`. This is
-not `@[simp]`: `simp` rewrites `⟨A, c⟩` to `inl A * inr c` (`SemidirectProduct.mk_eq_inl_mul_inr`)
-and evaluates it through `specialLinearSemidirectAut_inl`. -/
+/-- {name}`TauCeti.Octonion.specialLinearSemidirectAut` on an element $`(A, 1)` of
+$`\operatorname{SL}_3(R) \rtimes C_2`. This is not {attr}`@[simp]`: {tactic}`simp` rewrites
+$`\langle A, c\rangle` to $`\operatorname{inl}(A) \cdot \operatorname{inr}(c)`
+({name}`SemidirectProduct.mk_eq_inl_mul_inr`) and evaluates it through
+{name}`specialLinearSemidirectAut_inl`. -/
 theorem specialLinearSemidirectAut_mk_one (A : SpecialLinearGroup (Fin 3) R) :
     specialLinearSemidirectAut ⟨A, 1⟩ = specialLinearAut A := by
   simp
 
-/-- `TauCeti.Octonion.specialLinearSemidirectAut` on an element `(A, σ)` of `SL₃(R) ⋊ C₂`, where
-`σ` generates `C₂`. This is not `@[simp]`, for the same reason as
-`TauCeti.Octonion.specialLinearSemidirectAut_mk_one`. -/
+/-- {name}`TauCeti.Octonion.specialLinearSemidirectAut` on an element $`(A, \sigma)` of
+$`\operatorname{SL}_3(R) \rtimes C_2`, where $`\sigma` generates $`C_2`. This is not
+{attr}`@[simp]`, for the same reason as {name}`TauCeti.Octonion.specialLinearSemidirectAut_mk_one`.
+-/
 theorem specialLinearSemidirectAut_mk_ofAdd_one (A : SpecialLinearGroup (Fin 3) R) :
     specialLinearSemidirectAut ⟨A, .ofAdd 1⟩ = specialLinearAut A * graphAut := by
   simp
 
-/-- The two diagonal idempotents `⟨1, 0, 0, 0⟩` and `1 - ⟨1, 0, 0, 0⟩` are exchanged by the pinned
-involution. -/
+/-- The two diagonal idempotents $`\langle1, 0, 0, 0\rangle` and $`1 - \langle1, 0, 0, 0\rangle` are
+exchanged by the pinned involution. -/
 theorem graphAut_apply_diagIdempotent :
     ((graphAut : automorphismGroup R (Octonion R)) : Octonion R ≃ₗ[R] Octonion R) ⟨1, 0, 0, 0⟩ =
       1 - ⟨1, 0, 0, 0⟩ := by
   ext <;> simp
 
-/-- **`SL₃(R) ⋊ C₂` embeds in `Aut(𝕆)`** over every nontrivial commutative ring: the pinned
-involution moves `⟨1, 0, 0, 0⟩`, which the long-root `SL₃` fixes. -/
+/-- *$`\operatorname{SL}_3(R) \rtimes C_2` embeds in $`\operatorname{Aut}(\mathbb{O})`* over every
+nontrivial commutative ring: the pinned involution moves $`\langle1, 0, 0, 0\rangle`, which the
+long-root $`\operatorname{SL}_3` fixes. -/
 theorem specialLinearSemidirectAut_injective [Nontrivial R] :
     Function.Injective (specialLinearSemidirectAut (R := R)) := by
   refine (injective_iff_map_eq_one _).2 fun ⟨A, c⟩ h => ?_
@@ -433,7 +467,7 @@ theorem specialLinearSemidirectAut_injective [Nontrivial R] :
       (LinearEquiv.congr_fun (congrArg Subtype.val h') (⟨1, 0, 0, 0⟩ : Octonion R))
     simp [graphAut_apply_diagIdempotent] at this
 
-/-- The pinned involution preserves the split quadratic subalgebra `R × R` setwise. -/
+/-- The pinned involution preserves the split quadratic subalgebra $`R \times R` setwise. -/
 theorem graphAut_mem_stabilizer_diagonalSubalgebra :
     (graphAut : automorphismGroup R (Octonion R)) ∈
       MulAction.stabilizer (automorphismGroup R (Octonion R))
@@ -447,10 +481,10 @@ theorem graphAut_mem_stabilizer_diagonalSubalgebra :
   · simp_all [Subgroup.smul_def]
   · rw [smul_smul, graphAut_mul_self, one_smul]
 
-/-- **The image of `SL₃(R) ⋊ C₂` lies in the setwise stabilizer of the split quadratic
-subalgebra**, over every commutative ring: the long-root `SL₃` fixes it pointwise and the pinned
-involution preserves it. Over a ring without zero divisors this is an equality
-(`TauCeti.Octonion.range_specialLinearSemidirectAut_eq_stabilizer`). -/
+/-- *The image of $`\operatorname{SL}_3(R) \rtimes C_2` lies in the setwise stabilizer of the split
+quadratic subalgebra*, over every commutative ring: the long-root $`\operatorname{SL}_3` fixes it
+pointwise and the pinned involution preserves it. Over a ring without zero divisors this is an
+equality ({forward}`TauCeti.Octonion.range_specialLinearSemidirectAut_eq_stabilizer`). -/
 theorem range_specialLinearSemidirectAut_le_stabilizer :
     (specialLinearSemidirectAut (R := R)).range ≤
       MulAction.stabilizer (automorphismGroup R (Octonion R))
@@ -467,8 +501,8 @@ theorem range_specialLinearSemidirectAut_le_stabilizer :
   · exact mul_mem hA graphAut_mem_stabilizer_diagonalSubalgebra
 
 /-- An automorphism preserving the split quadratic subalgebra over a ring without zero divisors
-fixes `⟨1, 0, 0, 0⟩` or sends it to `⟨0, 1, 0, 0⟩`: its image is an idempotent of `R × R`
-different from `0` and `1`. -/
+fixes $`\langle1, 0, 0, 0\rangle` or sends it to $`\langle0, 1, 0, 0\rangle`: its image is an
+idempotent of $`R \times R` different from $`0` and $`1`. -/
 private theorem map_idempotent_eq_or [NoZeroDivisors R] {g : automorphismGroup R (Octonion R)}
     (hg : g ∈ MulAction.stabilizer (automorphismGroup R (Octonion R))
       (diagonalSubalgebra R : Set (Octonion R))) :
@@ -507,10 +541,11 @@ private theorem map_idempotent_eq_or [NoZeroDivisors R] {g : automorphismGroup R
   · exact .inl (Octonion.ext ha hb hv hw)
   · exact absurd (Octonion.ext ha hb hv hw) hy1
 
-/-- **The setwise stabilizer of the split quadratic subalgebra is the image of `SL₃(R) ⋊ C₂`**
-over every commutative ring without zero divisors: an automorphism preserving `R × R` either fixes
-it pointwise, and then lies in the long-root `SL₃`, or exchanges its two idempotents, and then
-becomes one after composing with the pinned involution. -/
+/-- *The setwise stabilizer of the split quadratic subalgebra is the image of
+$`\operatorname{SL}_3(R) \rtimes C_2`* over every commutative ring without zero divisors: an
+automorphism preserving $`R \times R` either fixes it pointwise, and then lies in the long-root
+$`\operatorname{SL}_3`, or exchanges its two idempotents, and then becomes one after composing with
+the pinned involution. -/
 theorem range_specialLinearSemidirectAut_eq_stabilizer [NoZeroDivisors R] :
     (specialLinearSemidirectAut (R := R)).range =
       MulAction.stabilizer (automorphismGroup R (Octonion R))
@@ -527,8 +562,9 @@ theorem range_specialLinearSemidirectAut_eq_stabilizer [NoZeroDivisors R] :
     rw [specialLinearSemidirectAut_apply, hA, graphAutHom_ofAdd_one, mul_assoc, graphAut_mul_self,
       mul_one]
 
-/-- **The setwise stabilizer of the split quadratic subalgebra is `SL₃ ⋊ C₂`** over every domain,
-with `C₂` acting on the long-root `SL₃` by the pinned graph automorphism. -/
+/-- *The setwise stabilizer of the split quadratic subalgebra is $`\operatorname{SL}_3 \rtimes C_2`*
+over every domain, with $`C_2` acting on the long-root $`\operatorname{SL}_3` by the pinned graph
+automorphism. -/
 noncomputable def specialLinearSemidirectEquivStabilizer [IsDomain R] :
     SpecialLinearGroup (Fin 3) R ⋊[SpecialLinearGroup.typeAGraphAction 2 R]
       Multiplicative (ZMod 2) ≃*

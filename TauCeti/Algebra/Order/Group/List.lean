@@ -7,14 +7,17 @@ module
 
 public import Mathlib.Algebra.Order.Group.Unbundled.Basic
 public import Mathlib.Data.List.Sort
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaps between consecutive entries of a list
 
-In an ordered group, the quotients of consecutive entries of a strictly increasing list `l`,
-closed up by a strict upper bound `b` of `l`, are all greater than `1`:
-`List.one_lt_of_mem_zipWith_div_tail_append_singleton`, and additively the differences of
-consecutive entries are positive, `List.pos_of_mem_zipWith_sub_tail_append_singleton`.
+In an ordered group, the quotients of consecutive entries of a strictly increasing list $`l`,
+closed up by a strict upper bound $`b` of $`l`, are all greater than $`1`:
+{forward}`List.one_lt_of_mem_zipWith_div_tail_append_singleton`, and additively the differences of
+consecutive entries are positive, {forward}`List.pos_of_mem_zipWith_sub_tail_append_singleton`.
 -/
 
 public section
@@ -23,10 +26,10 @@ namespace List
 
 variable {G : Type*} [Group G] [Preorder G] [MulRightStrictMono G]
 
-/-- The quotients of consecutive entries of a strictly increasing list `l`, closed up by a strict
-upper bound `b` of `l`, are greater than `1`. -/
-@[to_additive /-- The differences of consecutive entries of a strictly increasing list `l`, closed
-up by a strict upper bound `b` of `l`, are positive. -/]
+/-- The quotients of consecutive entries of a strictly increasing list {lean}`l`, closed up by a
+strict upper bound {lean}`b` of {lean}`l`, are greater than $`1`. -/
+@[to_additive /-- The differences of consecutive entries of a strictly increasing list {lean}`l`,
+closed up by a strict upper bound {lean}`b` of {lean}`l`, are positive. -/]
 theorem one_lt_of_mem_zipWith_div_tail_append_singleton {b : G} {l : List G} (hl : l.SortedLT)
     (hb : ∀ x ∈ l, x < b) {g : G} (hg : g ∈ zipWith (· / ·) (l.tail ++ [b]) l) : 1 < g := by
   rw [sortedLT_iff_pairwise] at hl

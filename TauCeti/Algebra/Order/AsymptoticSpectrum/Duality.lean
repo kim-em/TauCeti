@@ -9,6 +9,9 @@ public import TauCeti.Algebra.Order.AsymptoticSpectrum.Extension
 public import TauCeti.Algebra.Order.AsymptoticSpectrum.Spectrum
 import Mathlib.Analysis.SpecificLimits.Basic
 import TauCeti.Analysis.SpecificLimits.NatPowLe
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strassen's duality theorem
@@ -26,14 +29,15 @@ monotone spectral point of the extension distinguishes them.
 
 ## Main results
 
-* `TauCeti.IsStrassenPreorder.asymptoticSpectrum_nonempty` gives a spectral point.
-* `TauCeti.exists_mem_asymptoticSpectrum_lt` separates elements when comparison fails.
-* `TauCeti.asympLE_iff_forall_mem_asymptoticSpectrum` characterizes the asymptotic preorder.
+* {forward}`TauCeti.IsStrassenPreorder.asymptoticSpectrum_nonempty` gives a spectral point.
+* {forward}`TauCeti.exists_mem_asymptoticSpectrum_lt` separates elements when comparison fails.
+* {forward}`TauCeti.asympLE_iff_forall_mem_asymptoticSpectrum` characterizes the asymptotic
+  preorder.
 
 ## References
 
-* V. Strassen, *The asymptotic spectrum of tensors*, J. Reine Angew. Math. 384 (1988), 102–152.
-* J. Zuiddam, *Algebraic complexity, asymptotic spectra and entanglement polytopes*, PhD thesis,
+* V. Strassen, _The asymptotic spectrum of tensors_, J. Reine Angew. Math. 384 (1988), 102–152.
+* J. Zuiddam, _Algebraic complexity, asymptotic spectra and entanglement polytopes_, PhD thesis,
   University of Amsterdam, 2018, Lemmas 2.6–2.11 and Theorem 2.12.
 -/
 
@@ -90,7 +94,7 @@ private theorem exists_nat_bounds (ht : Std.Total le) (x : hP.Classes) :
   refine ⟨sSup s, Nat.sSup_mem hs hb, (total _ _).resolve_right fun h => ?_⟩
   exact (Nat.lt_succ_self _).not_ge (le_csSup hb h)
 
-/-- Lower and upper fractions with denominator `n` converge to the same value. -/
+/-- Lower and upper fractions with denominator $`n` converge to the same value. -/
 private theorem exists_tendsto_div (ht : Std.Total le) (x : hP.Classes) (v : ℝ)
     (hl : ∀ m n : ℕ, 0 < n → (m : hP.Classes) ≤ n * x → (m : ℝ) / n ≤ v)
     (hu : ∀ m n : ℕ, 0 < n → n * x ≤ m → v ≤ (m : ℝ) / n) :
@@ -166,8 +170,8 @@ end IsStrassenPreorder
 
 /-! ### Separation and duality -/
 
-/-- A spectral point preserves asymptotic comparison if `0 + 0` and `0` are equivalent
-for `le`. -/
+/-- A spectral point preserves asymptotic comparison if $`0 + 0` and $`0` are equivalent
+for {lean}`le`. -/
 theorem AsymptoticSpectrum.mono_asympLE {φ : R → ℝ} (hφ : φ ∈ asymptoticSpectrum le)
     (hzero : AntisymmRel le (0 + 0) 0) {a b : R} (hab : asympLE le a b) : φ a ≤ φ b := by
   obtain ⟨f, hf, h⟩ := asympLE_iff.mp hab
@@ -179,8 +183,8 @@ theorem AsymptoticSpectrum.mono_asympLE {φ : R → ℝ} (hφ : φ ∈ asymptoti
 variable (hP : IsStrassenPreorder le)
 include hP
 
-/-- If `a` is not asymptotically below `b`, some spectral point takes a strictly larger
-value at `a` than at `b`. -/
+/-- If {lean}`a` is not asymptotically below {lean}`b`, some spectral point takes a strictly larger
+value at {lean}`a` than at {lean}`b`. -/
 theorem exists_mem_asymptoticSpectrum_lt {a b : R} (hab : ¬ asympLE le a b) :
     ∃ φ ∈ asymptoticSpectrum le, φ b < φ a := by
   -- First amplify the failure so that the extension forces a gap of at least one.

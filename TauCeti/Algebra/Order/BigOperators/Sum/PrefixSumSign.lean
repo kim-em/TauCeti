@@ -12,37 +12,43 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Order.Fin.Basic
 import TauCeti.Algebra.Order.BigOperators.Sum.ByParts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signs of weighted sums through the prefix sums of the weights
 
-Let `w : Fin n → M` be a tuple of signed weights in an ordered module, with prefix sums
-`W k = TauCeti.prefixSum k w` and total `W n = ∑ i, w i`. Summation by parts gives the sign of
-`∑ i, a i • w i` from conditions on the prefix sums alone, with no sign condition on the
-individual weights:
+Let $`w : \operatorname{Fin}(n) \to M` be a tuple of signed weights in an ordered module, with
+prefix sums $`W k = \operatorname{prefixSum}(k, w)` (see {name}`TauCeti.prefixSum`) and total
+$`W n = \sum_i w(i)`. Summation by parts gives the sign of $`\sum_i a(i) \cdot w(i)` from
+conditions on the prefix sums alone, with no sign condition on the individual weights:
 
-* if all `W k` are nonnegative, then `0 ≤ ∑ i, a i • w i` for every nonnegative antitone `a`;
-* if all `W k` are at most the total, then `0 ≤ ∑ i, b i • w i` for every nonnegative monotone
-  `b`;
-* if `0 ≤ W k ≤ W n` for all `k`, then `0 ≤ ∑ i, g i • w i` for every nonnegative `g` that is
-  antitone up to some index and monotone after it, and `∑ i, x i • w i` lies between
-  `c • ∑ i, w i` and `d • ∑ i, w i` for every monotone `x` with values between `c` and `d`.
+* if all $`W k` are nonnegative, then $`0 \le \sum_i a(i) \cdot w(i)` for every nonnegative antitone
+  $`a`;
+* if all $`W k` are at most the total, then $`0 \le \sum_i b(i) \cdot w(i)` for every nonnegative
+  monotone $`b`;
+* if $`0 \le W k \le W n` for all $`k`, then $`0 \le \sum_i g(i) \cdot w(i)` for every nonnegative
+  $`g` that is antitone up to some index and monotone after it, and $`\sum_i x(i) \cdot w(i)` lies
+  between $`c \cdot \sum_i w(i)` and $`d \cdot \sum_i w(i)` for every monotone $`x` with values
+  between $`c` and $`d`.
 
 These are the two summations by parts in the proof of the Jensen–Steffensen inequality.
 
-The first statement is the case `f = 0` of Abel's inequality in its comparison form,
-`TauCeti.sum_range_smul_le_sum_range_smul`, restated for tuples and `TauCeti.prefixSum`; the
-others follow from it by reversing the tuple and by splitting or shifting the coefficients.
+The first statement is the case $`f = 0` of Abel's inequality in its comparison form,
+{name}`TauCeti.sum_range_smul_le_sum_range_smul`, restated for tuples and {name}`TauCeti.prefixSum`;
+the others follow from it by reversing the tuple and by splitting or shifting the coefficients.
 
 ## Main results
 
-* `Antitone.sum_smul_nonneg_of_antitone_of_prefixSum_nonneg`,
-  `Monotone.sum_smul_nonneg_of_monotone_of_prefixSum_le`: the two one-sided statements.
-* `TauCeti.sum_smul_nonneg_of_prefixSum_nonneg_of_prefixSum_le`: the statement for a tuple that
-  satisfies `g j ≤ g i` whenever `i ≤ j` and `p j` (with no restriction on `i`), and
-  `g i ≤ g j` whenever `i ≤ j` and `¬p i`.
-* `Monotone.smul_sum_le_sum_smul_of_monotone`, `Monotone.sum_smul_le_smul_sum_of_monotone`: the
-  bounds for the weighted sum of a monotone tuple.
+* {forward}`Antitone.sum_smul_nonneg_of_antitone_of_prefixSum_nonneg`,
+  {forward}`Monotone.sum_smul_nonneg_of_monotone_of_prefixSum_le`: the two one-sided statements.
+* {forward}`TauCeti.sum_smul_nonneg_of_prefixSum_nonneg_of_prefixSum_le`: the statement for a tuple
+  that satisfies $`g j \le g i` whenever $`i \le j` and $`p(j)` (with no restriction on $`i`), and
+  $`g i \le g j` whenever $`i \le j` and $`\neg p i`.
+* {forward}`Monotone.smul_sum_le_sum_smul_of_monotone`,
+  {forward}`Monotone.sum_smul_le_smul_sum_of_monotone`: the bounds for the weighted sum of a
+  monotone tuple.
 -/
 
 public section
@@ -54,8 +60,8 @@ open Finset
 variable {R M : Type*} [Ring R] [Preorder R] [IsOrderedAddMonoid R] [AddCommGroup M]
   [Preorder M] [IsOrderedAddMonoid M] [Module R M] [PosSMulMono R M] {n : ℕ}
 
-/-- If all prefix sums of the weights `w` are nonnegative, then `0 ≤ ∑ i, a i • w i` for every
-nonnegative antitone tuple `a`. The weights themselves may have any sign. -/
+/-- If all prefix sums of the weights {lean}`w` are nonnegative, then {lean}`0 ≤ ∑ i, a i • w i` for
+every nonnegative antitone tuple {lean}`a`. The weights themselves may have any sign. -/
 theorem _root_.Antitone.sum_smul_nonneg_of_antitone_of_prefixSum_nonneg
     {a : Fin n → R} {w : Fin n → M}
     (ha : Antitone a) (ha0 : ∀ i, 0 ≤ a i) (hw : ∀ k, 0 ≤ prefixSum k w) :
@@ -75,9 +81,9 @@ theorem _root_.Antitone.sum_smul_nonneg_of_antitone_of_prefixSum_nonneg
     exact sum_congr rfl fun i _ ↦ by simp only [A, g, i.isLt, dite_true, Fin.eta]
   simpa only [hsum, Pi.zero_apply, smul_zero, sum_const_zero] using h
 
-/-- If all prefix sums of the weights `w` are at most their total sum, then
-`0 ≤ ∑ i, b i • w i` for every nonnegative monotone tuple `b`. The weights themselves may have any
-sign. -/
+/-- If all prefix sums of the weights {lean}`w` are at most their total sum, then
+{lean}`0 ≤ ∑ i, b i • w i` for every nonnegative monotone tuple {lean}`b`. The weights themselves
+may have any sign. -/
 theorem _root_.Monotone.sum_smul_nonneg_of_monotone_of_prefixSum_le {b : Fin n → R} {w : Fin n → M}
     (hb : Monotone b) (hb0 : ∀ i, 0 ≤ b i) (hw : ∀ k, prefixSum k w ≤ ∑ i, w i) :
     0 ≤ ∑ i, b i • w i := by
@@ -89,10 +95,10 @@ theorem _root_.Monotone.sum_smul_nonneg_of_monotone_of_prefixSum_le {b : Fin n �
     (fun i j hij ↦ hb (Fin.rev_le_rev.2 hij)) (fun i ↦ hb0 _) hrev
   exact h.trans_eq (Equiv.sum_comp Fin.revPerm fun j ↦ b j • w j)
 
-/-- Let the prefix sums of the weights `w` lie between `0` and the total sum. If the nonnegative
-tuple `g` satisfies `g j ≤ g i` whenever `i ≤ j` and `p j`, with no membership restriction on
-`i`, and `g i ≤ g j` whenever `i ≤ j` and `¬p i`, then `0 ≤ ∑ i, g i • w i`. The weights
-themselves may have any sign. -/
+/-- Let the prefix sums of the weights {lean}`w` lie between $`0` and the total sum. If the
+nonnegative tuple {lean}`g` satisfies $`g j \le g i` whenever $`i \le j` and $`p(j)`, with no
+membership restriction on $`i`, and $`g i \le g j` whenever $`i \le j` and $`\neg p i`, then
+{lean}`0 ≤ ∑ i, g i • w i`. The weights themselves may have any sign. -/
 theorem sum_smul_nonneg_of_prefixSum_nonneg_of_prefixSum_le {g : Fin n → R} {w : Fin n → M}
     (p : Fin n → Prop) (hg : ∀ i, 0 ≤ g i) (hanti : ∀ i j, i ≤ j → p j → g j ≤ g i)
     (hmono : ∀ i j, i ≤ j → ¬p i → g i ≤ g j) (hw0 : ∀ k, 0 ≤ prefixSum k w)
@@ -129,8 +135,8 @@ theorem sum_smul_nonneg_of_prefixSum_nonneg_of_prefixSum_le {g : Fin n → R} {w
     split_ifs <;> simp
   simpa only [hsplit, sum_add_distrib] using add_nonneg ha hb
 
-/-- If all prefix sums of the weights `w` are at most their total sum, then the weighted sum of a
-monotone tuple `x` bounded below by `c` is at least `c • ∑ i, w i`. -/
+/-- If all prefix sums of the weights {lean}`w` are at most their total sum, then the weighted sum
+of a monotone tuple {lean}`x` bounded below by {lean}`c` is at least {lean}`c • ∑ i, w i`. -/
 theorem _root_.Monotone.smul_sum_le_sum_smul_of_monotone {x : Fin n → R} {w : Fin n → M} {c : R}
     (hx : Monotone x) (hc : ∀ i, c ≤ x i) (hw : ∀ k, prefixSum k w ≤ ∑ i, w i) :
     c • ∑ i, w i ≤ ∑ i, x i • w i := by
@@ -138,8 +144,8 @@ theorem _root_.Monotone.smul_sum_le_sum_smul_of_monotone {x : Fin n → R} {w : 
     (fun i j hij ↦ sub_le_sub_right (hx hij) c) (fun i ↦ sub_nonneg.2 (hc i)) hw
   simpa only [sub_smul, sum_sub_distrib, ← smul_sum, sub_nonneg] using h
 
-/-- If all prefix sums of the weights `w` are nonnegative, then the weighted sum of a monotone
-tuple `x` bounded above by `c` is at most `c • ∑ i, w i`. -/
+/-- If all prefix sums of the weights {lean}`w` are nonnegative, then the weighted sum of a monotone
+tuple {lean}`x` bounded above by {lean}`c` is at most {lean}`c • ∑ i, w i`. -/
 theorem _root_.Monotone.sum_smul_le_smul_sum_of_monotone {x : Fin n → R} {w : Fin n → M} {c : R}
     (hx : Monotone x) (hc : ∀ i, x i ≤ c) (hw : ∀ k, 0 ≤ prefixSum k w) :
     ∑ i, x i • w i ≤ c • ∑ i, w i := by

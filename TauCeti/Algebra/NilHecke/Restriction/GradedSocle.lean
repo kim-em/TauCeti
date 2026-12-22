@@ -9,24 +9,27 @@ public import TauCeti.Algebra.NilHecke.Coinvariant.PairingGrading
 public import TauCeti.Algebra.NilHecke.Restriction.Duality
 public import TauCeti.Algebra.NilHecke.Restriction.GradedHead
 
+set_option doc.verso true
+
 /-!
 # The graded socle of parabolic nilHecke restriction
 
-The Poincaré transpose of block splitting raises polynomial degree by `2nm` for blocks of
-sizes `n` and `m`. Its image, the simple socle over a field, is therefore homogeneous.
-After shifting the polynomial coinvariants to the normalized modules `L(r)`, the socle of
-the restriction of `L(n + m)` is `(L(n) ⊠ L(m))⟨nm⟩`.
+The Poincaré transpose of block splitting raises polynomial degree by $`2nm` for blocks of
+sizes $`n` and $`m`. Its image, the simple socle over a field, is therefore homogeneous.
+After shifting the polynomial coinvariants to the normalized modules $`L(r)`, the socle of
+the restriction of $`L(n + m)` is $`(L(n) \boxtimes L(m))\langle nm\rangle`.
 
 The degree computation holds over every commutative coefficient ring and includes empty
 blocks. Only identifying the image with the simple socle requires a field.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2 and Proposition 3.11, for Kato's restriction theorem.
-* The dual construction for the head in `TauCeti.Algebra.NilHecke.Restriction.GradedHead`,
-  in particular `quotientJacobsonEquivTensorProduct_mem_normalized_piece_iff`, is the formal
-  model for the socle grading and its normalization.
+* The dual construction for the head in {module}`TauCeti.Algebra.NilHecke.Restriction.GradedHead`,
+  in particular
+  {name (full := TauCeti.NilHeckeAlgebra.quotientJacobsonEquivTensorProduct_mem_normalized_piece_iff)}`quotientJacobsonEquivTensorProduct_mem_normalized_piece_iff`,
+  is the formal model for the socle grading and its normalization.
 -/
 
 public section
@@ -40,7 +43,7 @@ open scoped TensorProduct TauCeti.Algebra.TensorProduct.External
 
 variable {R : Type*} [CommRing R] {n m : ℕ}
 
-/-- The Poincaré transpose of block splitting raises polynomial degree by `2nm`. -/
+/-- The Poincaré transpose of block splitting raises polynomial degree by $`2nm`. -/
 theorem splitBlocksTranspose_mem_coinvariantGrading_piece {d : ℤ}
     {u : PolynomialCoinvariant R (Fin n) ⊗[R] PolynomialCoinvariant R (Fin m)}
     (hu : u ∈ ((coinvariantGrading R n).tensorProduct (coinvariantGrading R m)).piece d) :
@@ -54,7 +57,7 @@ theorem splitBlocksTranspose_mem_coinvariantGrading_piece {d : ℤ}
   exact outerCoinvariantPairing_eq_zero_of_mem_tensorProduct_piece hu
     (splitBlocks_mem_tensorProduct_piece hq) (by rw [hc, mul_assoc] at hde; omega)
 
-/-- The equivariant transpose has degree `2nm` for the two-block polynomial gradings. -/
+/-- The equivariant transpose has degree $`2nm` for the two-block polynomial gradings. -/
 theorem isHomogeneous_splitBlocksTransposeLinearMap :
     LinearMap.IsHomogeneous (splitBlocksTransposeLinearMap R n m)
       ((coinvariantGrading R n).tensorProduct (coinvariantGrading R m)).piece
@@ -94,7 +97,7 @@ theorem mem_parabolicSocleGrading_piece_iff {d : ℤ}
       q.val ∈ (coinvariantGrading K (n + m)).piece d :=
   (coinvariantGrading K (n + m)).mem_submodule_piece _ _
 
-/-- The socle identification preserves and reflects degree, with the polynomial shift `2nm`. -/
+/-- The socle identification preserves and reflects degree, with the polynomial shift $`2nm`. -/
 @[simp]
 theorem socleEquivTensorProduct_mem_piece_iff (d : ℤ)
     (q : socle (NilHeckeAlgebra K n ⊗[K] NilHeckeAlgebra K m)
@@ -109,9 +112,9 @@ theorem socleEquivTensorProduct_mem_piece_iff (d : ℤ)
   · exact (isHomogeneous_splitBlocksTransposeLinearMap (R := K) (n := n) (m := m)).mem_of_injective
       splitBlocksTransposeLinearMap_injective
 
-/-- **The normalized parabolic socle has shift `nm`.** Under the equivariant socle
-identification, the socle of `L(n + m)` is the tensor product of `L(n)` and `L(m)` with degrees
-raised by `nm`. Internal grading shifts have the opposite sign to module shifts. -/
+/-- *The normalized parabolic socle has shift $`nm`.* Under the equivariant socle
+identification, the socle of $`L(n + m)` is the tensor product of $`L(n)` and $`L(m)` with degrees
+raised by $`nm`. Internal grading shifts have the opposite sign to module shifts. -/
 theorem socleEquivTensorProduct_mem_normalized_piece_iff (d : ℤ)
     (q : socle (NilHeckeAlgebra K n ⊗[K] NilHeckeAlgebra K m)
       (PolynomialCoinvariant K (Fin (n + m)))) :

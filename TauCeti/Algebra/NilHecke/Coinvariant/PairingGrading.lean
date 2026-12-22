@@ -10,17 +10,19 @@ public import TauCeti.RingTheory.MvPolynomial.Symmetric.Coinvariant.Duality
 public import TauCeti.Algebra.Module.GradedModule.TensorProduct.Basic
 public import TauCeti.LinearAlgebra.PerfectPairing.GradedTrilinearProduct
 
+set_option doc.verso true
+
 /-!
 # Degrees of the coinvariant Poincaré pairing
 
-With variables in degree two, integration on the coinvariants of `n` variables is supported
-in degree `2 * n.choose 2`. Consequently its perfect Poincaré pairing pairs complementary
-degrees. Orthogonality against all other degrees detects homogeneous coinvariant classes,
-which allows the grading of maps transposed under this pairing to be computed.
+With variables in degree two, integration on the coinvariants of $`n` variables is supported in
+degree {forward_lean (ns := TauCeti)}`2 * (n : ℕ).choose 2`. Consequently its perfect Poincaré
+pairing pairs complementary degrees. Orthogonality against all other degrees detects homogeneous
+coinvariant classes, which allows the grading of maps transposed under this pairing to be computed.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2, for the graded coinvariant representation.
 -/
 
@@ -52,7 +54,7 @@ theorem longestDemazure_mul_eq_zero_of_mem_coinvariantGrading_piece {d e : ℤ}
     PolynomialCoinvariant.longestDemazure R n (p * q) = 0 :=
   longestDemazure_eq_zero_of_mem_coinvariantGrading_piece (SetLike.mul_mem_graded hp hq) hde
 
-/-- A coinvariant class has degree `d` exactly when it pairs to zero with every degree
+/-- A coinvariant class has degree {name}`d` exactly when it pairs to zero with every degree
 other than the complementary degree. -/
 theorem mem_coinvariantGrading_piece_iff_longestDemazure_mul_eq_zero (d : ℤ)
     (p : PolynomialCoinvariant R (Fin n)) :

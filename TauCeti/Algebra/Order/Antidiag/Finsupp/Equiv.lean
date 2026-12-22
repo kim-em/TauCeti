@@ -9,34 +9,40 @@ public import Mathlib.Algebra.Order.Antidiag.FinsuppEquiv
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Data.Set.Card
 import TauCeti.Data.Nat.Choose.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting tuples of natural numbers with bounded sum
 
-The tuples `c : A → ℕ` over a finite type `A` with `∑ a, c a ≤ N` are finitely many, and there
-are exactly `(N + card A).choose (card A)` of them. Adding one coordinate for the slack
-`N - ∑ a, c a` identifies them with the tuples on `Option A` that sum to exactly `N`, which
-Mathlib counts as `Finset.card_finsuppAntidiag_nat_eq_choose`.
+The tuples $`c : A \to \mathbb{N}` over a finite type $`A` with $`\sum_a c(a) \le N` are finitely
+many, and there are exactly {forward_lean (ns := Finset)}`(N + card A).choose (card A)` of them.
+Adding one coordinate for the slack $`N - \sum_a c(a)` identifies them with the tuples on
+{forward_lean}`Option A` that sum to exactly $`N`, which Mathlib counts as
+{name}`Finset.card_finsuppAntidiag_nat_eq_choose`.
 
-For `0 < N`, these tuples label the cells of side `1 / N` of the unit cube that meet the standard
+For $`0 < N`, these tuples label the cells of side $`1 / N` of the unit cube that meet the standard
 simplex, which is how the count enters Mahler's reduction in Diophantine approximation.
 
-In addition, `Finset.card_finsuppAntidiag_le_pow` bounds `#(s.finsuppAntidiag n) ≤ (#s) ^ n` via
-`Nat.multichoose_le_pow`.
+In addition, {forward}`Finset.card_finsuppAntidiag_le_pow` bounds
+$`\#(\operatorname{finsuppAntidiag}(s, n)) \le (\#s)^n` via {name}`Nat.multichoose_le_pow`.
 
 ## Main results
 
-* `Finset.card_finsuppAntidiag_le_pow`: `#(s.finsuppAntidiag n) ≤ (#s) ^ n`.
-* `TauCeti.finite_setOf_sum_le`: the tuples with `∑ a, c a ≤ N` form a finite set.
-* `TauCeti.ncard_setOf_sum_le`: there are `(N + card A).choose (card A)` of them.
+* {forward}`Finset.card_finsuppAntidiag_le_pow`:
+  $`\#(\operatorname{finsuppAntidiag}(s, n)) \le (\#s)^n`.
+* {forward}`TauCeti.finite_setOf_sum_le`: the tuples with $`\sum_a c(a) \le N` form a finite set.
+* {forward}`TauCeti.ncard_setOf_sum_le`: there are
+  {forward_lean (ns := Finset)}`(N + card A).choose (card A)` of them.
 -/
 
 public section
 
 namespace Finset
 
-/-- The number of finitely supported `ℕ`-valued functions supported in `s` with sum `n` is at most
-`(#s) ^ n`. -/
+/-- The number of finitely supported $`\mathbb{N}`-valued functions supported in {lean}`s` with sum
+{lean}`n` is at most {lean}`(#s) ^ n`. -/
 theorem card_finsuppAntidiag_le_pow {σ : Type*} [DecidableEq σ] (s : Finset σ) (n : ℕ) :
     #(s.finsuppAntidiag n) ≤ (#s) ^ n := by
   rw [card_finsuppAntidiag_nat_eq_multichoose]
@@ -48,7 +54,7 @@ open Finset
 
 namespace TauCeti
 
-/-- The tuples `c : A → ℕ` with `∑ a, c a ≤ N` form a finite set. -/
+/-- The tuples $`c : A \to \mathbb{N}` with $`\sum_a c(a) \le N` form a finite set. -/
 theorem finite_setOf_sum_le (A : Type*) [Fintype A] (N : ℕ) :
     {c : A → ℕ | ∑ a, c a ≤ N}.Finite := by
   classical
@@ -57,8 +63,9 @@ theorem finite_setOf_sum_le (A : Type*) [Fintype A] (N : ℕ) :
   exact fun a ↦ Nat.lt_succ_of_le
     ((Finset.single_le_sum (fun _ _ ↦ Nat.zero_le _) (Finset.mem_univ a)).trans hc)
 
-/-- There are `(N + card A).choose (card A)` tuples `c : A → ℕ` with `∑ a, c a ≤ N`: the slack
-`N - ∑ a, c a` as an extra coordinate makes them the tuples on `Option A` summing to `N`. -/
+/-- There are {forward_lean}`(N + card A).choose (card A)` tuples $`c : A \to \mathbb{N}` with
+$`\sum_a c(a) \le N`: the slack $`N - \sum_a c(a)` as an extra coordinate makes them the tuples on
+{lean}`Option A` summing to {lean}`N`. -/
 theorem ncard_setOf_sum_le (A : Type*) [Fintype A] (N : ℕ) :
     {c : A → ℕ | ∑ a, c a ≤ N}.ncard = (N + Fintype.card A).choose (Fintype.card A) := by
   classical

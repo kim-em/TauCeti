@@ -11,41 +11,50 @@ import Mathlib.Analysis.Subadditive
 import Mathlib.Data.Nat.Choose.Sum
 import TauCeti.Analysis.SpecificLimits.NatPowLe
 import TauCeti.Topology.Order.PartialSups
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The asymptotic preorder of a Strassen preorder
 
-The asymptotic preorder `asympLE le` of a preorder `le` puts `a ≲ b` when
-`aⁿ ≤ 2 ^ (f n) * bⁿ` for every `n`, for some `f : ℕ → ℕ` with `f n / n → 0`; powers are
-Mathlib's `npowRec` and the natural number `2 ^ f n` is `Nat.unaryCast (2 ^ f n)`. It is the
-preorder that Strassen's duality theorem characterises by the points of the asymptotic spectrum.
+The asymptotic preorder $`\operatorname{asympLE}(\mathit{le})` of a preorder $`\mathit{le}` puts
+$`a \lesssim b` when $`a^n \le 2^{f n} \cdot b^n` for every $`n`, for some
+$`f : \mathbb{N} \to \mathbb{N}` with $`f n / n \to 0`; powers are Mathlib's {name}`npowRec` and the
+natural number $`2^f n` is {name}`Nat.unaryCast` of $`2^{f n}`. It is the preorder that Strassen's
+duality theorem characterises by the points of the asymptotic spectrum.
 
-For a Strassen preorder `le`, the asymptotic preorder is again a Strassen preorder, it contains
-`le`, and it is closed: the asymptotic preorder of `asympLE le` is `asympLE le` itself. The proofs
-take place in the ordered commutative semiring `IsStrassenPreorder.Classes` of classes, where
-`asympLE le` reads `xⁿ ≤ 2 ^ (f n) * yⁿ`. A key step is `asympLE_of_forall_exists_le`: to prove
-`a ≲ b` it suffices to find, for every `ε > 0`, one exponent `N ≥ 1` and `k ≤ ε N` with
-`aᴺ ≤ 2 ^ k * bᴺ`. Its proof applies Fekete's lemma to the least such `k`, which is subadditive
-in `N`.
+For a Strassen preorder $`\mathit{le}`, the asymptotic preorder is again a Strassen preorder, it
+contains $`\mathit{le}`, and it is closed: the asymptotic preorder of
+$`\operatorname{asympLE}(\mathit{le})` is {forward (full := TauCeti.asympLE)}`asympLE` of
+$`\mathit{le}` itself. The proofs take place in the ordered commutative semiring
+{name (full := TauCeti.IsStrassenPreorder.Classes)}`IsStrassenPreorder.Classes` of classes, where
+{forward (full := TauCeti.asympLE)}`asympLE` of $`\mathit{le}` reads $`x^n \le 2^{f n} \cdot y^n`. A
+key step is {forward (full := TauCeti.asympLE_of_forall_exists_le)}`asympLE_of_forall_exists_le`: to
+prove $`a \lesssim b` it suffices to find, for every $`\varepsilon > 0`, one exponent $`N \ge 1` and
+$`k \le \varepsilon N` with $`a^N \le 2^k \cdot b^N`. Its proof applies Fekete's lemma to the least
+such $`k`, which is subadditive in $`N`.
 
 ## Main definitions
 
-* `TauCeti.asympLE le`: the asymptotic preorder of `le`.
+* {forward}`TauCeti.asympLE` of $`\mathit{le}`: the asymptotic preorder of $`\mathit{le}`.
 
 ## Main results
 
-* `TauCeti.isStrassenPreorder_asympLE`: the asymptotic preorder of a Strassen preorder is a
+* {forward}`TauCeti.isStrassenPreorder_asympLE`: the asymptotic preorder of a Strassen preorder is a
   Strassen preorder.
-* `TauCeti.asympLE_of_le`: it contains the Strassen preorder.
-* `TauCeti.asympLE_zero_iff`: `a ≲ 0` exactly when `a ≤ 0`.
-* `TauCeti.asympLE_asympLE`: it is closed, `asympLE (asympLE le) = asympLE le`.
-* `TauCeti.asympLE_of_forall_exists_le`: one good exponent for every `ε > 0` suffices.
+* {forward}`TauCeti.asympLE_of_le`: it contains the Strassen preorder.
+* {forward}`TauCeti.asympLE_zero_iff`: $`a \lesssim 0` exactly when $`a \le 0`.
+* {forward}`TauCeti.asympLE_asympLE`: it is closed,
+  $`\operatorname{asympLE}(\operatorname{asympLE}(\mathit{le})) = \operatorname{asympLE}(\mathit{le})`.
+* {forward}`TauCeti.asympLE_of_forall_exists_le`: one good exponent for every $`\varepsilon > 0`
+  suffices.
 
 ## References
 
-* J. Zuiddam, *Algebraic complexity, asymptotic spectra and entanglement polytopes*, PhD thesis,
+* J. Zuiddam, _Algebraic complexity, asymptotic spectra and entanglement polytopes_, PhD thesis,
   University of Amsterdam, 2018, Definition 2.1, Lemmas 2.3, 2.4 (iii) and 2.6–2.7.
-* A. Wigderson and J. Zuiddam, *Asymptotic spectra: theory, applications and extensions*, 2022,
+* A. Wigderson and J. Zuiddam, _Asymptotic spectra: theory, applications and extensions_, 2022,
   Definition 3.1, Lemma 3.3 and Lemma 3.5.
 -/
 
@@ -57,8 +66,8 @@ namespace TauCeti
 
 variable {R : Type*} [Zero R] [One R] [Add R] [Mul R]
 
-/-- The asymptotic preorder of `le`: `a ≲ b` when `aⁿ ≤ 2 ^ (f n) * bⁿ` for every `n`, for some
-`f : ℕ → ℕ` with `f n / n → 0`. -/
+/-- The asymptotic preorder of {lean}`le`: $`a \lesssim b` when $`a^n \le 2^{f n} \cdot b^n` for
+every $`n`, for some $`f : \mathbb{N} \to \mathbb{N}` with $`f n / n \to 0`. -/
 def asympLE (le : R → R → Prop) (a b : R) : Prop :=
   ∃ f : ℕ → ℕ, Tendsto (fun n => (f n : ℝ) / n) atTop (𝓝 0) ∧
     ∀ n, le (npowRec n a) (Nat.unaryCast (2 ^ f n) * npowRec n b)
@@ -80,22 +89,23 @@ theorem asympLE_iff_toClasses (hP : IsStrassenPreorder le) {a b : R} :
   simp only [asympLE, ← hP.toClasses_le_toClasses, hP.toClasses_mul, hP.toClasses_unaryCast,
     hP.toClasses_npowRec, Nat.cast_pow, Nat.cast_ofNat]
 
-/-- A class whose power is below `2 ^ k` times the same power of the zero class is zero. -/
+/-- A class whose power is below $`2^k` times the same power of the zero class is zero. -/
 private theorem eq_zero_of_pow_le (hP : IsStrassenPreorder le) {x : hP.Classes} {N k : ℕ}
     (hN : 0 < N) (h : x ^ N ≤ 2 ^ k * 0 ^ N) : x = 0 := by
   rw [zero_pow hN.ne', mul_zero] at h
   exact pow_eq_zero_iff hN.ne' |>.1 (le_antisymm h (hP.zero_le _))
 
-/-- Every power of `x` lies below `2 ^ k` times the same power of a nonzero `y`, for some `k`. -/
+/-- Every power of {lean}`x` lies below $`2^k` times the same power of a nonzero {lean}`y`, for some
+$`k`. -/
 private theorem exists_pow_le (hP : IsStrassenPreorder le) (x : hP.Classes) {y : hP.Classes}
     (hy : y ≠ 0) (n : ℕ) : ∃ k : ℕ, x ^ n ≤ 2 ^ k * y ^ n := by
   obtain ⟨r, hr⟩ := hP.exists_le_natCast_mul (x ^ n) (pow_ne_zero n hy)
   refine ⟨r, hr.trans (mul_le_mul_of_nonneg_right ?_ (hP.zero_le _))⟩
   exact_mod_cast (Nat.lt_two_pow_self (n := r)).le
 
-/-- One good exponent for each `ε > 0` gives the asymptotic preorder, in the classes: the least
-exponent `k` with `xⁿ ≤ 2 ^ k * yⁿ` is subadditive in `n`, so by Fekete's lemma `k / n`
-converges, to its infimum, which the hypothesis makes `0`. -/
+/-- One good exponent for each $`\varepsilon > 0` gives the asymptotic preorder, in the classes: the
+least exponent $`k` with $`x^n \le 2^k \cdot y^n` is subadditive in $`n`, so by Fekete's lemma
+$`k / n` converges, to its infimum, which the hypothesis makes $`0`. -/
 private theorem exists_of_forall_exists_le (hP : IsStrassenPreorder le) {x y : hP.Classes}
     (h : ∀ ε > 0, ∃ N k : ℕ, 0 < N ∧ (k : ℝ) ≤ ε * N ∧ x ^ N ≤ 2 ^ k * y ^ N) :
     ∃ f : ℕ → ℕ, Tendsto (fun n => (f n : ℝ) / n) atTop (𝓝 0) ∧
@@ -160,8 +170,8 @@ theorem asympLE_mul_right (hP : IsStrassenPreorder le) {a b : R} (h : asympLE le
   simp only [hP.toClasses_mul, mul_pow, ← mul_assoc]
   exact mul_le_mul_of_nonneg_right (h n) (hP.zero_le _)
 
-/-- The asymptotic preorder of a Strassen preorder is compatible with addition: `a ≲ b`
-implies `a + c ≲ b + c`. -/
+/-- The asymptotic preorder of a Strassen preorder is compatible with addition: $`a \lesssim b`
+implies $`a + c \lesssim b + c`. -/
 theorem asympLE_add_right (hP : IsStrassenPreorder le) {a b : R} (h : asympLE le a b) (c : R) :
     asympLE le (a + c) (b + c) := by
   rw [asympLE_iff_toClasses hP] at *
@@ -185,7 +195,8 @@ theorem asympLE_add_right (hP : IsStrassenPreorder le) {a b : R} (h : asympLE le
           (mul_le_mul_of_nonneg_right hpow (hP.zero_le _)) (hP.zero_le _)) (hP.zero_le _)
     _ = _ := by ring
 
-/-- The asymptotic preorder of a Strassen preorder orders the natural numbers as `ℕ` does. -/
+/-- The asymptotic preorder of a Strassen preorder orders the natural numbers as $`\mathbb{N}` does.
+-/
 theorem asympLE_unaryCast_iff (hP : IsStrassenPreorder le) {m n : ℕ} :
     asympLE le (Nat.unaryCast m) (Nat.unaryCast n) ↔ m ≤ n := by
   refine ⟨fun h => ?_, fun h => asympLE_of_le hP ((hP.unaryCast_le_iff m n).2 h)⟩
@@ -193,15 +204,15 @@ theorem asympLE_unaryCast_iff (hP : IsStrassenPreorder le) {m n : ℕ} :
   simp only [hP.toClasses_unaryCast] at h
   exact Nat.le_of_forall_pow_le_two_pow_mul hf fun N => by exact_mod_cast h N
 
-/-- An element is asymptotically below `0` exactly when it is below `0`. -/
+/-- An element is asymptotically below $`0` exactly when it is below $`0`. -/
 theorem asympLE_zero_iff (hP : IsStrassenPreorder le) {a : R} : asympLE le a 0 ↔ le a 0 := by
   refine ⟨fun h => ?_, asympLE_of_le hP⟩
   obtain ⟨f, -, h⟩ := (asympLE_iff_toClasses hP).1 h
   rw [← hP.toClasses_le_toClasses, IsStrassenPreorder.toClasses_zero]
   simpa using h 1
 
-/-- To prove `a ≲ b` it suffices to find, for every `ε > 0`, one exponent `N ≥ 1` and some
-`k ≤ ε N` with `aᴺ ≤ 2 ^ k * bᴺ`. -/
+/-- To prove $`a \lesssim b` it suffices to find, for every $`\varepsilon > 0`, one exponent
+$`N \ge 1` and some $`k \le \varepsilon N` with $`a^N \le 2^k \cdot b^N`. -/
 theorem asympLE_of_forall_exists_le (hP : IsStrassenPreorder le) {a b : R}
     (h : ∀ ε > 0, ∃ N k : ℕ, 0 < N ∧ (k : ℝ) ≤ ε * N ∧
       le (npowRec N a) (Nat.unaryCast (2 ^ k) * npowRec N b)) :
@@ -237,7 +248,7 @@ theorem isStrassenPreorder_asympLE (hP : IsStrassenPreorder le) :
     exact ⟨r, asympLE_of_le hP hr⟩
 
 /-- The asymptotic preorder of a Strassen preorder is closed: the asymptotic preorder of
-`asympLE le` is `asympLE le` itself. -/
+{lean}`asympLE le` is {lean}`asympLE le` itself. -/
 theorem asympLE_asympLE (hP : IsStrassenPreorder le) : asympLE (asympLE le) = asympLE le := by
   ext a b
   refine ⟨fun h => ?_, asympLE_of_le (isStrassenPreorder_asympLE hP)⟩

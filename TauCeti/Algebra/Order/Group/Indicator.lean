@@ -9,21 +9,25 @@ public import Mathlib.Algebra.Order.Group.Abs
 public import Mathlib.Algebra.Order.Group.Indicator
 public import Mathlib.Algebra.Order.ZeroLEOne
 public import Mathlib.Order.Interval.Set.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounds on the indicator of a set with value one
 
-In an ordered type with `0 ≤ 1`, the indicator `s.indicator 1` of a set `s` takes values between
-`0` and `1`. This is how a set indicator becomes a function with values in `[0, 1]`, for example
-a probability of membership. For `0 ≤ y ≤ 1`, the deviation `|𝟙_s x - y|` of such an indicator
-from `y` is `1 - y` on `s` and `y` off `s`.
+In an ordered type with $`0 \le 1`, the indicator $`\mathbb{1}_s` of a set $`s` takes values between
+$`0` and $`1`. This is how a set indicator becomes a function with values in $`[0, 1]`, for example
+a probability of membership. For $`0 \le y \le 1`, the deviation $`|𝟙_s x - y|` of such an indicator
+from $`y` is $`1 - y` on $`s` and $`y` off $`s`.
 
 ## Main results
 
-* `Set.indicator_one_nonneg`: `0 ≤ s.indicator 1 a`.
-* `Set.indicator_one_le_one`: `s.indicator 1 a ≤ 1`.
-* `Set.abs_indicator_one_sub_of_mem_Icc`: `|s.indicator 1 x - y| = if x ∈ s then 1 - y else y`
-  for `y ∈ [0, 1]`.
+* {forward}`Set.indicator_one_nonneg`: $`0 \le \mathbb{1}_s(a)`.
+* {forward}`Set.indicator_one_le_one`: $`\mathbb{1}_s(a) \le 1`.
+* {forward}`Set.abs_indicator_one_sub_of_mem_Icc`:
+  $`|\mathbb{1}_s(x) - y| = \begin{cases} 1 - y & x \in s \\ y & x \notin s \end{cases}` for
+  $`y \in [0, 1]`.
 -/
 
 public section
@@ -48,7 +52,7 @@ section AbsSub
 
 variable {α R : Type*} [AddCommGroup R] [LinearOrder R] [IsOrderedAddMonoid R] [One R]
 
-/-- For `0 ≤ y ≤ 1`, `|𝟙_s x - y|` is `1 - y` on `s` and `y` off `s`. -/
+/-- For $`0 \le y \le 1`, $`|𝟙_s x - y|` is $`1 - y` on {lean}`s` and {lean}`y` off {lean}`s`. -/
 theorem abs_indicator_one_sub_of_mem_Icc (s : Set α) (x : α) [Decidable (x ∈ s)] {y : R}
     (hy : y ∈ Icc 0 1) :
     |s.indicator 1 x - y| = if x ∈ s then 1 - y else y := by

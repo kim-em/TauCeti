@@ -17,97 +17,108 @@ import Mathlib.Data.Rat.BigOperators
 import Mathlib.Data.Rat.Cast.CharZero
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sharp lower bounds and equality cases for hyperbolic orbifold signature deficits
 
-An orbifold signature `(g; m₁, …, m_r; c)` consists of a genus `g : ℕ`, a multiset `e` of elliptic
-orders, and a cusp count `c : ℕ`. Its **orbifold deficit** (the negative orbifold Euler
-characteristic) in a division ring `K` is
+An orbifold signature $`(g; m_1, \ldots, m_r; c)` consists of a genus $`g : \mathbb{N}`, a multiset
+$`e` of elliptic orders, and a cusp count $`c : \mathbb{N}`. Its *orbifold deficit* (the negative
+orbifold Euler characteristic) in a division ring $`K` is
 
-`2g - 2 + ∑ᵢ (1 - 1 / mᵢ) + c`,
+$`2g - 2 + \sum_i (1 - 1 / m_i) + c`,
 
-or more generally `-(χ : K) + ∑ᵢ (1 - 1 / mᵢ) + c` for an integer Euler characteristic `χ ≤ 2`
-(with `χ = 2 - 2g` in the orientable surface case). Since
-`-(χ : K) + ∑ᵢ (1 - 1 / mᵢ) + c = -((χ - c : ℤ) : K) + ∑ᵢ (1 - 1 / mᵢ)`, every cusped or general
-orbifold deficit reduces directly to the cuspless Euler-characteristic deficit
-`-(χ' : K) + ∑ᵢ (1 - 1 / mᵢ)` with `χ' = χ - c ≤ 1` (when `1 ≤ c`) or `χ' ≤ 2` (for arbitrary
-`c : ℕ`). For a cofinite Fuchsian group `Γ` of signature `(g; m₁, …, m_r; c)`, the Gauss–Bonnet
-area formula expresses the hyperbolic covolume of `Γ` as `2π` times this deficit, while positivity
-of covolume forces the deficit to be strictly positive; for a finite tame group of automorphisms of
-a function field of genus `g ≥ 2`, Riemann–Hurwitz identifies the cuspless (`c = 0`) deficit with
-`(2g - 2) / |G|`, yielding Hurwitz's `84(g - 1)` bound (`TauCeti.card_le_eighty_four_mul_sub_one`).
+or more generally $`-(\chi : K) + \sum_i (1 - 1 / m_i) + c` for an integer Euler characteristic
+$`\chi \le 2` (with $`\chi = 2 - 2g` in the orientable surface case). Since
+$`-(\chi : K) + \sum_i (1 - 1 / m_i) + c = -((\chi - c : \mathbb{Z}) : K) + \sum_i (1 - 1 / m_i)`,
+every cusped or general orbifold deficit reduces directly to the cuspless Euler-characteristic
+deficit $`-(\chi' : K) + \sum_i (1 - 1 / m_i)` with $`\chi' = \chi - c \le 1` (when $`1 \le c`) or
+$`\chi' \le 2` (for arbitrary $`c : \mathbb{N}`). For a cofinite Fuchsian group $`\Gamma` of
+signature $`(g; m_1, \ldots, m_r; c)`, the Gauss–Bonnet area formula expresses the hyperbolic
+covolume of $`\Gamma` as $`2\pi` times this deficit, while positivity of covolume forces the deficit
+to be strictly positive; for a finite tame group of automorphisms of a function field of genus
+$`g \ge 2`, Riemann–Hurwitz identifies the cuspless ($`c = 0`) deficit with $`(2g - 2) / |G|`,
+yielding Hurwitz's $`84(g - 1)` bound ({forward}`TauCeti.card_le_eighty_four_mul_sub_one`).
 
 This file proves the two sharp positive lower bounds on orbifold deficits and their gaps to the
-second-smallest values in an arbitrary linearly ordered field `K`, together with their exact
-equality characterizations and Hurwitz's `84(g - 1)` bound in any characteristic-zero division
-ring `K`:
+second-smallest values in an arbitrary linearly ordered field $`K`, together with their exact
+equality characterizations and Hurwitz's $`84(g - 1)` bound in any characteristic-zero division
+ring $`K`:
 
-1. **Cusped / `χ ≤ 1` minimum `1/6`**: whenever `χ ≤ 1` (in particular, whenever `χ ≤ 2` and
-   `1 ≤ c`) and the deficit is positive, it is at least `1/6`, attained uniquely (among multisets
-   `e` with `1 ∉ e`) at `χ = 1, e = {2, 3}` (respectively `χ = 2`, `g = 0`, `c = 1`, `e = {2, 3}`,
-   the signature of `PSL(2, ℤ)`). Every other positive deficit with `χ ≤ 1` and `1 ∉ e` is at least
-   `1/4`, attained at `(0; 2, 4; 1)`. The hypothesis `1 ≤ c` is essential for uniqueness: without
-   cusps, `(0; 2, 2, 2, 3; 0)` also has deficit `1/6`.
-2. **Unconditional / `χ ≤ 2` minimum `1/42` (Siegel / Hurwitz)**: whenever `χ ≤ 2` and the deficit
-   is positive, it is at least `1/42`, attained uniquely (among multisets `e` with `1 ∉ e`) at
-   `χ = 2` (`g = 0`), `c = 0` and `e = {2, 3, 7}`. Every other positive deficit with `χ ≤ 2` and
-   `1 ∉ e` is at least `1/24`, attained at `(0; 2, 3, 8; 0)`.
+1. *Cusped / $`\chi \le 1` minimum $`1/6`*: whenever $`\chi \le 1` (in particular, whenever
+   $`\chi \le 2` and $`1 \le c`) and the deficit is positive, it is at least $`1/6`, attained
+   uniquely (among multisets $`e` with $`1 \notin e`) at $`\chi = 1, e = \{2, 3\}` (respectively
+   $`\chi = 2`, $`g = 0`, $`c = 1`, $`e = \{2, 3\}`, the signature of
+   $`\operatorname{PSL}(2, \mathbb{Z})`). Every other positive deficit with $`\chi \le 1` and
+   $`1 \notin e` is at least $`1/4`, attained at $`(0; 2, 4; 1)`. The hypothesis $`1 \le c` is
+   essential for uniqueness: without cusps, $`(0; 2, 2, 2, 3; 0)` also has deficit $`1/6`.
+2. *Unconditional / $`\chi \le 2` minimum $`1/42` (Siegel / Hurwitz)*: whenever $`\chi \le 2` and
+   the deficit is positive, it is at least $`1/42`, attained uniquely (among multisets $`e` with
+   $`1 \notin e`) at $`\chi = 2` ($`g = 0`), $`c = 0` and $`e = \{2, 3, 7\}`. Every other positive
+   deficit with $`\chi \le 2` and $`1 \notin e` is at least $`1/24`, attained at $`(0; 2, 3, 8; 0)`.
 
-Because `1 - 1 / (1 : K) = 0` and `1 - 1 / (0 : K) = 1`
-(`Multiset.sum_one_sub_one_div_eq_sum_filter_add_count_zero`), the lower bounds `1/42` and `1/6`
-(and hence `TauCeti.card_le_eighty_four_mul_sub_one`) hold for all multisets `e : Multiset ℕ` and
-all order maps `f : α → ℕ` without any lower-bound or finiteness assumptions. The multiset
-uniqueness and second-smallest deficit theorems require only `1 ∉ e`. Combining the multiset bounds
-and characterizations with `Set.exists_finsum_mem_comp_eq_multiset_sum_map`,
-`Set.Finite.finsum_mem_comp_eq_multiset_sum_map`, and `Set.Finite.map_toFinset_val_eq_iff` yields
-the unconditional `finsum` lower bounds and, under `hs : s.Finite` and `∀ x ∈ s, f x ≠ 1`, the
-`finsum` equality characterizations over an orbit set `s : Set α` with stabilizer-order function
-`f : α → ℕ`, characterizing the minimal signatures directly via the fibre cardinalities
-`Nat.card {x // x ∈ s ∧ f x = m}`.
+Because $`1 - 1 / (1 : K) = 0` and $`1 - 1 / (0 : K) = 1`
+({forward}`Multiset.sum_one_sub_one_div_eq_sum_filter_add_count_zero`), the lower bounds $`1/42` and
+$`1/6` (and hence {forward}`TauCeti.card_le_eighty_four_mul_sub_one`) hold for all multisets
+{forward_lean (ns := TauCeti)}`(e : Multiset ℕ)` and all order maps $`f : \alpha \to \mathbb{N}`
+without any lower-bound or finiteness assumptions. The multiset uniqueness and second-smallest
+deficit theorems require only $`1 \notin e`. Combining the multiset bounds and characterizations
+with {name}`Set.exists_finsum_mem_comp_eq_multiset_sum_map`,
+{name}`Set.Finite.finsum_mem_comp_eq_multiset_sum_map`, and
+{name}`Set.Finite.map_toFinset_val_eq_iff` yields the unconditional {name}`finsum` lower bounds and,
+under hs : {forward_lean (ns := TauCeti)}`Set.Finite (s : Set α)` and
+{forward_lean (ns := TauCeti)}`∀ x ∈ (s : Set α), (f : α → ℕ) x ≠ 1`, the {name}`finsum` equality
+characterizations over an orbit set {forward_lean (ns := TauCeti)}`(s : Set α)` with
+stabilizer-order function $`f : \alpha \to \mathbb{N}`, characterizing the minimal signatures
+directly via the fibre cardinalities
+{forward_lean (ns := TauCeti)}`Nat.card {x // x ∈ (s : Set α) ∧ (f : α → ℕ) x = m}`.
 
 ## Main results
 
-* `Multiset.sum_one_sub_one_div_nonneg`, `Multiset.sum_one_sub_one_div_le_card`,
-  `Multiset.sum_one_sub_one_div_eq_sum_filter_add_count_zero`,
-  `TauCeti.half_le_one_sub_one_div`, `TauCeti.card_div_two_le_sum_one_sub_one_div`, and
-  `TauCeti.sum_one_sub_one_div_eq_card_div_two`: bounds and identities for elliptic defect sums.
-* `TauCeti.one_div_six_le_neg_intCast_add_sum_one_sub_one_div_of_le_one`,
-  `TauCeti.one_div_four_le_neg_intCast_add_sum_one_sub_one_div_of_le_one_of_ne`,
-  `TauCeti.neg_intCast_add_sum_one_sub_one_div_eq_one_div_six_iff_of_le_one`,
-  `TauCeti.one_div_forty_two_le_neg_intCast_add_sum_one_sub_one_div`,
-  `TauCeti.one_div_twenty_four_le_neg_intCast_add_sum_one_sub_one_div_of_ne`, and
-  `TauCeti.neg_intCast_add_sum_one_sub_one_div_eq_one_div_forty_two_iff`: core cuspless
-  Euler-characteristic bounds, second-smallest gaps, and equality characterizations for `χ ≤ 1` and
-  `χ ≤ 2`.
-* `TauCeti.one_div_forty_two_le_orbifold_deficit`,
-  `TauCeti.one_div_twenty_four_le_orbifold_deficit_of_ne`, and
-  `TauCeti.orbifold_deficit_eq_one_div_forty_two_iff`: Siegel's `1/42` lower bound, the `1/24` gap,
-  and the `(0; 2, 3, 7; 0)` equality characterization, with the cuspless bound
-  `TauCeti.one_div_forty_two_le_hyperbolic_deficit` and Hurwitz's `84(g - 1)` bound
-  `TauCeti.card_le_eighty_four_mul_sub_one`.
-* `TauCeti.one_div_six_le_orbifold_deficit`,
-  `TauCeti.one_div_four_le_orbifold_deficit_of_ne`, and
-  `TauCeti.orbifold_deficit_eq_one_div_six_iff`: the `1/6` lower bound, `1/4` gap, and
-  `(0; 2, 3; 1)` equality characterization for cusped signatures (`1 ≤ c`).
-* `TauCeti.one_div_forty_two_le_orbifold_deficit_finsum`,
-  `TauCeti.orbifold_deficit_finsum_eq_one_div_forty_two_iff`,
-  `TauCeti.one_div_six_le_orbifold_deficit_finsum`, and
-  `TauCeti.orbifold_deficit_finsum_eq_one_div_six_iff`: `finsum` and fibre-count forms (with
-  Euler-characteristic versions
-  `TauCeti.one_div_forty_two_le_neg_intCast_add_finsum_mem_one_sub_inv_add_natCast`,
-  `TauCeti.neg_intCast_add_finsum_mem_one_sub_inv_add_natCast_eq_one_div_forty_two_iff`,
-  `TauCeti.one_div_six_le_neg_intCast_add_finsum_mem_one_sub_inv_add_natCast`, and
-  `TauCeti.neg_intCast_add_finsum_mem_one_sub_inv_add_natCast_eq_one_div_six_iff`).
+* {forward}`Multiset.sum_one_sub_one_div_nonneg`, {forward}`Multiset.sum_one_sub_one_div_le_card`,
+  {forward}`Multiset.sum_one_sub_one_div_eq_sum_filter_add_count_zero`,
+  {forward}`TauCeti.half_le_one_sub_one_div`,
+  {forward}`TauCeti.card_div_two_le_sum_one_sub_one_div`, and
+  {forward}`TauCeti.sum_one_sub_one_div_eq_card_div_two`: bounds and identities for elliptic defect
+  sums.
+* {forward}`TauCeti.one_div_six_le_neg_intCast_add_sum_one_sub_one_div_of_le_one`,
+  {forward}`TauCeti.one_div_four_le_neg_intCast_add_sum_one_sub_one_div_of_le_one_of_ne`,
+  {forward}`TauCeti.neg_intCast_add_sum_one_sub_one_div_eq_one_div_six_iff_of_le_one`,
+  {forward}`TauCeti.one_div_forty_two_le_neg_intCast_add_sum_one_sub_one_div`,
+  {forward}`TauCeti.one_div_twenty_four_le_neg_intCast_add_sum_one_sub_one_div_of_ne`, and
+  {forward}`TauCeti.neg_intCast_add_sum_one_sub_one_div_eq_one_div_forty_two_iff`: core cuspless
+  Euler-characteristic bounds, second-smallest gaps, and equality characterizations for
+  $`\chi \le 1` and $`\chi \le 2`.
+* {forward}`TauCeti.one_div_forty_two_le_orbifold_deficit`,
+  {forward}`TauCeti.one_div_twenty_four_le_orbifold_deficit_of_ne`, and
+  {forward}`TauCeti.orbifold_deficit_eq_one_div_forty_two_iff`: Siegel's $`1/42` lower bound, the
+  $`1/24` gap, and the $`(0; 2, 3, 7; 0)` equality characterization, with the cuspless bound
+  {forward}`TauCeti.one_div_forty_two_le_hyperbolic_deficit` and Hurwitz's $`84(g - 1)` bound
+  {forward}`TauCeti.card_le_eighty_four_mul_sub_one`.
+* {forward}`TauCeti.one_div_six_le_orbifold_deficit`,
+  {forward}`TauCeti.one_div_four_le_orbifold_deficit_of_ne`, and
+  {forward}`TauCeti.orbifold_deficit_eq_one_div_six_iff`: the $`1/6` lower bound, $`1/4` gap, and
+  $`(0; 2, 3; 1)` equality characterization for cusped signatures ($`1 \le c`).
+* {forward}`TauCeti.one_div_forty_two_le_orbifold_deficit_finsum`,
+  {forward}`TauCeti.orbifold_deficit_finsum_eq_one_div_forty_two_iff`,
+  {forward}`TauCeti.one_div_six_le_orbifold_deficit_finsum`, and
+  {forward}`TauCeti.orbifold_deficit_finsum_eq_one_div_six_iff`: {name}`finsum` and fibre-count
+  forms (with Euler-characteristic versions
+  {forward}`TauCeti.one_div_forty_two_le_neg_intCast_add_finsum_mem_one_sub_inv_add_natCast`,
+  {forward}`TauCeti.neg_intCast_add_finsum_mem_one_sub_inv_add_natCast_eq_one_div_forty_two_iff`,
+  {forward}`TauCeti.one_div_six_le_neg_intCast_add_finsum_mem_one_sub_inv_add_natCast`, and
+  {forward}`TauCeti.neg_intCast_add_finsum_mem_one_sub_inv_add_natCast_eq_one_div_six_iff`).
 
 ## References
 
-* C. L. Siegel, *Some remarks on discontinuous groups*, Ann. of Math. (2) 46 (1945), 708–718.
-* G. Martin, *The geometry and arithmetic of Kleinian groups*, Handbook of Group Actions, Vol. III,
+* C. L. Siegel, _Some remarks on discontinuous groups_, Ann. of Math. (2) 46 (1945), 708–718.
+* G. Martin, _The geometry and arithmetic of Kleinian groups_, Handbook of Group Actions, Vol. III,
   ALM 40 (2018), Theorems 2.1–2.2.
-* S. Katok, *Fuchsian Groups*, Chicago Lectures in Mathematics, University of Chicago Press, 1992,
+* S. Katok, _Fuchsian Groups_, Chicago Lectures in Mathematics, University of Chicago Press, 1992,
   §4.3.
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, second edition, Exercise 3.18.
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, second edition, Exercise 3.18.
 -/
 
 public section
@@ -116,8 +127,8 @@ namespace Multiset
 
 variable {K : Type*}
 
-/-- Every term `1 - 1 / n` for `n : ℕ` is nonnegative in a linearly ordered field, so the total
-elliptic defect `(e.map fun n ↦ 1 - 1 / n).sum` is nonnegative. -/
+/-- Every term $`1 - 1 / n` for $`n : \mathbb{N}` is nonnegative in a linearly ordered field, so the
+total elliptic defect {lean}`(e.map fun n ↦ 1 - 1 / n).sum` is nonnegative. -/
 theorem sum_one_sub_one_div_nonneg [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     (e : Multiset ℕ) :
     0 ≤ (e.map fun n : ℕ ↦ 1 - 1 / (n : K)).sum := by
@@ -137,8 +148,8 @@ theorem sum_one_sub_one_div_le_card [Field K] [LinearOrder K] [IsStrictOrderedRi
   have := Multiset.sum_le_card_nsmul _ 1 hhigh
   rwa [hcard, nsmul_eq_mul, mul_one] at this
 
-/-- Separating out `0` and `1` from `(e.map fun n ↦ 1 - 1 / n).sum`: each `1` contributes `0`, while
-each `0` contributes `1 - 1 / 0 = 1`. -/
+/-- Separating out $`0` and $`1` from {lean}`(e.map fun n ↦ 1 - 1 / n).sum`: each $`1` contributes
+$`0`, while each $`0` contributes $`1 - 1 / 0 = 1`. -/
 theorem sum_one_sub_one_div_eq_sum_filter_add_count_zero [DivisionRing K] (e : Multiset ℕ) :
     (e.map fun n : ℕ ↦ 1 - 1 / (n : K)).sum =
       ((e.filter (2 ≤ ·)).map fun n : ℕ ↦ 1 - 1 / (n : K)).sum + e.count 0 := by
@@ -215,14 +226,14 @@ variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-! ### Elementary defect estimates -/
 
-/-- The contribution `1 - 1 / n` of any natural number `n ≠ 1` is at least `1 / 2`. -/
+/-- The contribution $`1 - 1 / n` of any natural number $`n \ne 1` is at least $`1 / 2`. -/
 theorem half_le_one_sub_one_div {n : ℕ} (hn : n ≠ 1) : (1 : K) / 2 ≤ 1 - 1 / n := by
   rcases Nat.eq_zero_or_pos n with rfl | hpos
   · norm_num
   · have hn2 : (2 : K) ≤ n := by exact_mod_cast (by omega : 2 ≤ n)
     linarith [one_div_le_one_div_of_le (by norm_num : (0 : K) < 2) hn2]
 
-/-- Half the number of branch points is at most their total contribution when `1 ∉ e`. -/
+/-- Half the number of branch points is at most their total contribution when $`1 \notin e`. -/
 theorem card_div_two_le_sum_one_sub_one_div {e : Multiset ℕ} (he : 1 ∉ e) :
     (e.card : K) / 2 ≤ (e.map fun n : ℕ ↦ 1 - 1 / (n : K)).sum := by
   have hcard : (e.map fun n : ℕ ↦ 1 - 1 / (n : K)).card = e.card := Multiset.card_map _ _
@@ -234,10 +245,11 @@ theorem card_div_two_le_sum_one_sub_one_div {e : Multiset ℕ} (he : 1 ∉ e) :
   rw [hcard, nsmul_eq_mul] at this
   linarith
 
-/-! ### Core cuspless Euler-characteristic bounds (`χ ≤ 1` and `χ ≤ 2`) -/
+/-! ### Core cuspless Euler-characteristic bounds ($`\chi \le 1` and $`\chi \le 2`) -/
 
-/-- For `χ ≤ 1` and `1 ∉ e`, every positive deficit `-(χ : K) + ∑_{n ∈ e} (1 - 1 / n)` other than
-`(χ, e) = (1, {2, 3})` is at least `1 / 4`, attained at `(1, {2, 4})`. -/
+/-- For $`\chi \le 1` and $`1 \notin e`, every positive deficit
+$`-(\chi : K) + \sum_{n \in e} (1 - 1 / n)` other than {lean}`(χ, e) = (1, {2, 3})` is at least
+$`1 / 4`, attained at $`(1, \{2, 4\})`. -/
 theorem one_div_four_le_neg_intCast_add_sum_one_sub_one_div_of_le_one_of_ne
     {χ : ℤ} {e : Multiset ℕ} (hχ : χ ≤ 1) (he : 1 ∉ e)
     (hpos : 0 < -(χ : K) + (e.map fun n : ℕ ↦ 1 - 1 / (n : K)).sum)
@@ -270,8 +282,8 @@ theorem one_div_four_le_neg_intCast_add_sum_one_sub_one_div_of_le_one_of_ne
     · have hc3' : (3 : K) ≤ e.card := by exact_mod_cast hc3
       linarith
 
-/-- For `χ ≤ 1` and any multiset `e : Multiset ℕ`, a positive deficit
-`-(χ : K) + ∑_{n ∈ e} (1 - 1 / n)` is at least `1 / 6`. -/
+/-- For $`\chi \le 1` and any multiset {lean}`e : Multiset ℕ`, a positive deficit
+$`-(\chi : K) + \sum_{n \in e} (1 - 1 / n)` is at least $`1 / 6`. -/
 theorem one_div_six_le_neg_intCast_add_sum_one_sub_one_div_of_le_one
     {χ : ℤ} {e : Multiset ℕ} (hχ : χ ≤ 1)
     (hpos : 0 < -(χ : K) + (e.map fun n : ℕ ↦ 1 - 1 / (n : K)).sum) :
@@ -285,8 +297,9 @@ theorem one_div_six_le_neg_intCast_add_sum_one_sub_one_div_of_le_one
       (one_div_four_le_neg_intCast_add_sum_one_sub_one_div_of_le_one_of_ne
         (by omega) (by simp) hpos h)
 
-/-- With at least four entries in `e` (`1 ∉ e`) and sum strictly above `2`, the genus-zero deficit
-`-2 + ∑ (1 - 1 / n)` is at least `1 / 6` (attained at `{2, 2, 2, 3}`). -/
+/-- With at least four entries in {lean}`e` ($`1 \notin e`) and sum strictly above $`2`, the
+genus-zero deficit $`-2 + \sum (1 - 1 / n)` is at least $`1 / 6` (attained at
+{lean}`({2, 2, 2, 3} : Multiset ℕ)`). -/
 private theorem one_div_six_le_neg_two_add_sum_of_four_le_card {e : Multiset ℕ}
     (he : 1 ∉ e) (hc4 : 4 ≤ e.card)
     (hsum : 2 < (e.map fun n : ℕ ↦ 1 - 1 / (n : K)).sum) :
@@ -312,8 +325,9 @@ private theorem one_div_six_le_neg_two_add_sum_of_four_le_card {e : Multiset ℕ
     simp only [Multiset.map_cons, Multiset.sum_cons]
     linarith [card_div_two_le_sum_one_sub_one_div (K := K) ht, ht3, hdef]
 
-/-- For `χ ≤ 2` and `1 ∉ e`, every positive deficit `-(χ : K) + ∑_{n ∈ e} (1 - 1 / n)` other than
-`(χ, e) = (2, {2, 3, 7})` is at least `1 / 24`, attained at `(2, {2, 3, 8})`. -/
+/-- For $`\chi \le 2` and $`1 \notin e`, every positive deficit
+$`-(\chi : K) + \sum_{n \in e} (1 - 1 / n)` other than {lean}`(χ, e) = (2, {2, 3, 7})` is at least
+$`1 / 24`, attained at $`(2, \{2, 3, 8\})`. -/
 theorem one_div_twenty_four_le_neg_intCast_add_sum_one_sub_one_div_of_ne
     {χ : ℤ} {e : Multiset ℕ} (hχ : χ ≤ 2) (he : 1 ∉ e)
     (hpos : 0 < -(χ : K) + (e.map fun n : ℕ ↦ 1 - 1 / (n : K)).sum)
@@ -337,8 +351,8 @@ theorem one_div_twenty_four_le_neg_intCast_add_sum_one_sub_one_div_of_ne
       linarith [one_div_twenty_four_le_hyperbolic_triangle_deficit_of_ne hhyper hne7]
     · linarith [one_div_six_le_neg_two_add_sum_of_four_le_card (K := K) he hc4 (by linarith)]
 
-/-- For any integer `χ ≤ 2` and multiset `e : Multiset ℕ`, a positive deficit
-`-(χ : K) + ∑_{n ∈ e} (1 - 1 / n)` is at least `1 / 42`. -/
+/-- For any integer $`\chi \le 2` and multiset {lean}`e : Multiset ℕ`, a positive deficit
+$`-(\chi : K) + \sum_{n \in e} (1 - 1 / n)` is at least $`1 / 42`. -/
 theorem one_div_forty_two_le_neg_intCast_add_sum_one_sub_one_div
     {χ : ℤ} {e : Multiset ℕ} (hχ : χ ≤ 2)
     (hpos : 0 < -(χ : K) + (e.map fun n : ℕ ↦ 1 - 1 / (n : K)).sum) :
@@ -352,11 +366,12 @@ theorem one_div_forty_two_le_neg_intCast_add_sum_one_sub_one_div
       (one_div_twenty_four_le_neg_intCast_add_sum_one_sub_one_div_of_ne
         (by omega) (by simp) hpos h)
 
-/-! ### Cusped orbifold deficits (`1 ≤ c`): `1 / 6` bound and `1 / 4` gap -/
+/-! ### Cusped orbifold deficits ($`1 \le c`): $`1 / 6` bound and $`1 / 4` gap -/
 
-/-- For `χ ≤ 2`, `1 ≤ c`, and `1 ∉ e`, every positive orbifold deficit
-`-(χ : K) + ∑_{n ∈ e} (1 - 1 / n) + c` other than `(χ, c, e) = (2, 1, {2, 3})` is at least `1 / 4`,
-attained at `(2, 1, {2, 4})` (genus `0`, one cusp, and elliptic orders `2, 4`). -/
+/-- For $`\chi \le 2`, $`1 \le c`, and $`1 \notin e`, every positive orbifold deficit
+$`-(\chi : K) + \sum_{n \in e} (1 - 1 / n) + c` other than {lean}`(χ, c, e) = (2, 1, {2, 3})` is at
+least $`1 / 4`, attained at $`(2, 1, \{2, 4\})` (genus $`0`, one cusp, and elliptic orders $`2, 4`).
+-/
 theorem one_div_four_le_neg_intCast_add_sum_one_sub_one_div_add_natCast_of_ne
     {χ : ℤ} {c : ℕ} {e : Multiset ℕ}
     (hχ : χ ≤ 2) (hc : 1 ≤ c) (he : 1 ∉ e)
@@ -367,8 +382,8 @@ theorem one_div_four_le_neg_intCast_add_sum_one_sub_one_div_add_natCast_of_ne
   exact one_div_four_le_neg_intCast_add_sum_one_sub_one_div_of_le_one_of_ne
     (by omega) he hpos fun ⟨_, h23⟩ ↦ hne ⟨by omega, by omega, h23⟩
 
-/-- For `χ ≤ 2`, `1 ≤ c`, and any multiset `e : Multiset ℕ`, a positive orbifold deficit
-`-(χ : K) + ∑_{n ∈ e} (1 - 1 / n) + c` is at least `1 / 6`. -/
+/-- For $`\chi \le 2`, $`1 \le c`, and any multiset {lean}`e : Multiset ℕ`, a positive orbifold
+deficit $`-(\chi : K) + \sum_{n \in e} (1 - 1 / n) + c` is at least $`1 / 6`. -/
 theorem one_div_six_le_neg_intCast_add_sum_one_sub_one_div_add_natCast
     {χ : ℤ} {c : ℕ} {e : Multiset ℕ} (hχ : χ ≤ 2) (hc : 1 ≤ c)
     (hpos : 0 < -(χ : K) + (e.map fun n : ℕ ↦ 1 - 1 / (n : K)).sum + c) :
@@ -376,9 +391,9 @@ theorem one_div_six_le_neg_intCast_add_sum_one_sub_one_div_add_natCast
   rw [neg_intCast_add_sum_one_sub_one_div_add_natCast_eq] at hpos ⊢
   exact one_div_six_le_neg_intCast_add_sum_one_sub_one_div_of_le_one (by omega) hpos
 
-/-- **Second-smallest cusped orbifold deficit**: for `1 ≤ c` and `1 ∉ e`, every positive deficit
-`2g - 2 + ∑_{n ∈ e} (1 - 1 / n) + c` other than `(g, c, e) = (0, 1, {2, 3})` is at least `1 / 4`,
-attained at `(0, 1, {2, 4})`. -/
+/-- *Second-smallest cusped orbifold deficit*: for $`1 \le c` and $`1 \notin e`, every positive
+deficit $`2g - 2 + \sum_{n \in e} (1 - 1 / n) + c` other than {lean}`(g, c, e) = (0, 1, {2, 3})` is
+at least $`1 / 4`, attained at $`(0, 1, \{2, 4\})`. -/
 theorem one_div_four_le_orbifold_deficit_of_ne {g c : ℕ} {e : Multiset ℕ}
     (hc : 1 ≤ c) (he : 1 ∉ e)
     (hpos : 0 < 2 * (g : K) - 2 + (e.map fun n : ℕ ↦ 1 - 1 / (n : K)).sum + c)
@@ -388,8 +403,8 @@ theorem one_div_four_le_orbifold_deficit_of_ne {g c : ℕ} {e : Multiset ℕ}
   exact one_div_four_le_neg_intCast_add_sum_one_sub_one_div_add_natCast_of_ne
     (by omega) hc he hpos fun ⟨_, hc1, he23⟩ ↦ hne ⟨by omega, hc1, he23⟩
 
-/-- **Sharp lower bound for cusped orbifold deficits**: for `1 ≤ c` and any multiset `e`, a
-positive deficit `2g - 2 + ∑_{n ∈ e} (1 - 1 / n) + c` is at least `1 / 6`. -/
+/-- *Sharp lower bound for cusped orbifold deficits*: for $`1 \le c` and any multiset {lean}`e`, a
+positive deficit $`2g - 2 + \sum_{n \in e} (1 - 1 / n) + c` is at least $`1 / 6`. -/
 theorem one_div_six_le_orbifold_deficit {g c : ℕ} {e : Multiset ℕ}
     (hc : 1 ≤ c)
     (hpos : 0 < 2 * (g : K) - 2 + (e.map fun n : ℕ ↦ 1 - 1 / (n : K)).sum + c) :
@@ -397,11 +412,11 @@ theorem one_div_six_le_orbifold_deficit {g c : ℕ} {e : Multiset ℕ}
   rw [← neg_intCast_two_sub_two_mul] at hpos ⊢
   exact one_div_six_le_neg_intCast_add_sum_one_sub_one_div_add_natCast (by omega) hc hpos
 
-/-! ### General orbifold deficits (`c : ℕ`): Siegel's `1 / 42` bound and `1 / 24` gap -/
+/-! ### General orbifold deficits ($`c : \mathbb{N}`): Siegel's $`1 / 42` bound and $`1 / 24` gap -/
 
-/-- For `χ ≤ 2`, arbitrary `c : ℕ`, and `1 ∉ e`, every positive orbifold deficit
-`-(χ : K) + ∑_{n ∈ e} (1 - 1 / n) + c` other than `(χ, c, e) = (2, 0, {2, 3, 7})` is at least
-`1 / 24`, attained at `(2, 0, {2, 3, 8})`. -/
+/-- For $`\chi \le 2`, arbitrary $`c : \mathbb{N}`, and $`1 \notin e`, every positive orbifold
+deficit $`-(\chi : K) + \sum_{n \in e} (1 - 1 / n) + c` other than
+{lean}`(χ, c, e) = (2, 0, {2, 3, 7})` is at least $`1 / 24`, attained at $`(2, 0, \{2, 3, 8\})`. -/
 theorem one_div_twenty_four_le_neg_intCast_add_sum_one_sub_one_div_add_natCast_of_ne
     {χ : ℤ} {c : ℕ} {e : Multiset ℕ}
     (hχ : χ ≤ 2) (he : 1 ∉ e)
@@ -412,9 +427,9 @@ theorem one_div_twenty_four_le_neg_intCast_add_sum_one_sub_one_div_add_natCast_o
   exact one_div_twenty_four_le_neg_intCast_add_sum_one_sub_one_div_of_ne
     (by omega) he hpos fun ⟨_, h7⟩ ↦ hne ⟨by omega, by omega, h7⟩
 
-/-- **Siegel's numerical `1 / 42` bound with cusps (Euler-characteristic form).** For `χ ≤ 2`,
-arbitrary `c : ℕ`, and any multiset `e : Multiset ℕ`, a positive orbifold deficit
-`-(χ : K) + ∑_{n ∈ e} (1 - 1 / n) + c` is at least `1 / 42`. -/
+/-- *Siegel's numerical $`1 / 42` bound with cusps (Euler-characteristic form).* For $`\chi \le 2`,
+arbitrary $`c : \mathbb{N}`, and any multiset {lean}`e : Multiset ℕ`, a positive orbifold deficit
+$`-(\chi : K) + \sum_{n \in e} (1 - 1 / n) + c` is at least $`1 / 42`. -/
 theorem one_div_forty_two_le_neg_intCast_add_sum_one_sub_one_div_add_natCast
     {χ : ℤ} {c : ℕ} {e : Multiset ℕ} (hχ : χ ≤ 2)
     (hpos : 0 < -(χ : K) + (e.map fun n : ℕ ↦ 1 - 1 / (n : K)).sum + c) :
@@ -422,9 +437,9 @@ theorem one_div_forty_two_le_neg_intCast_add_sum_one_sub_one_div_add_natCast
   rw [neg_intCast_add_sum_one_sub_one_div_add_natCast_eq] at hpos ⊢
   exact one_div_forty_two_le_neg_intCast_add_sum_one_sub_one_div (by omega) hpos
 
-/-- **Second-smallest orbifold deficit**: for any `g c : ℕ` and `1 ∉ e`, every positive deficit
-`2g - 2 + ∑_{n ∈ e} (1 - 1 / n) + c` other than `(g, c, e) = (0, 0, {2, 3, 7})` is at least
-`1 / 24`, attained at `(0, 0, {2, 3, 8})`. -/
+/-- *Second-smallest orbifold deficit*: for any $`g c : \mathbb{N}` and $`1 \notin e`, every
+positive deficit $`2g - 2 + \sum_{n \in e} (1 - 1 / n) + c` other than
+{lean}`(g, c, e) = (0, 0, {2, 3, 7})` is at least $`1 / 24`, attained at $`(0, 0, \{2, 3, 8\})`. -/
 theorem one_div_twenty_four_le_orbifold_deficit_of_ne {g c : ℕ} {e : Multiset ℕ}
     (he : 1 ∉ e)
     (hpos : 0 < 2 * (g : K) - 2 + (e.map fun n : ℕ ↦ 1 - 1 / (n : K)).sum + c)
@@ -434,29 +449,31 @@ theorem one_div_twenty_four_le_orbifold_deficit_of_ne {g c : ℕ} {e : Multiset 
   exact one_div_twenty_four_le_neg_intCast_add_sum_one_sub_one_div_add_natCast_of_ne
     (by omega) he hpos fun ⟨_, hc0, he7⟩ ↦ hne ⟨by omega, hc0, he7⟩
 
-/-- **Siegel's numerical `1 / 42` bound for orbifold deficits**: for any genus `g`, cusp count `c`,
-and multiset `e`, a positive deficit `2g - 2 + ∑_{n ∈ e} (1 - 1 / n) + c` is at least `1 / 42`. -/
+/-- *Siegel's numerical $`1 / 42` bound for orbifold deficits*: for any genus {lean}`g`, cusp count
+{lean}`c`, and multiset {lean}`e`, a positive deficit $`2g - 2 + \sum_{n \in e} (1 - 1 / n) + c` is
+at least $`1 / 42`. -/
 theorem one_div_forty_two_le_orbifold_deficit {g c : ℕ} {e : Multiset ℕ}
     (hpos : 0 < 2 * (g : K) - 2 + (e.map fun n : ℕ ↦ 1 - 1 / (n : K)).sum + c) :
     (1 : K) / 42 ≤ 2 * (g : K) - 2 + (e.map fun n : ℕ ↦ 1 - 1 / (n : K)).sum + c := by
   rw [← neg_intCast_two_sub_two_mul] at hpos ⊢
   exact one_div_forty_two_le_neg_intCast_add_sum_one_sub_one_div_add_natCast (by omega) hpos
 
-/-- **The sharp numerical bound for hyperbolic branch data**: for any genus `γ : ℕ` and multiset
-`e : Multiset ℕ`, a positive cuspless deficit `2γ - 2 + ∑_{n ∈ e} (1 - 1 / n)` is at least
-`1 / 42`. -/
+/-- *The sharp numerical bound for hyperbolic branch data*: for any genus $`\gamma : \mathbb{N}` and
+multiset {lean}`e : Multiset ℕ`, a positive cuspless deficit
+$`2\gamma - 2 + \sum_{n \in e} (1 - 1 / n)` is at least $`1 / 42`. -/
 theorem one_div_forty_two_le_hyperbolic_deficit {γ : ℕ} {e : Multiset ℕ}
     (hpos : 0 < 2 * (γ : K) - 2 + (e.map fun n : ℕ ↦ 1 - 1 / (n : K)).sum) :
     (1 : K) / 42 ≤ 2 * (γ : K) - 2 + (e.map fun n : ℕ ↦ 1 - 1 / (n : K)).sum := by
   rw [← neg_intCast_two_sub_two_mul] at hpos ⊢
   exact one_div_forty_two_le_neg_intCast_add_sum_one_sub_one_div (by omega) hpos
 
-/-! ### `finsum` lower bounds for elliptic orbit sets -/
+/-! ### {name}`finsum` lower bounds for elliptic orbit sets -/
 
-/-- **Siegel's `1 / 42` bound in `finsum` form (Euler-characteristic version).** For any `χ ≤ 2`,
-cusp count `c : ℕ`, set `s : Set α`, and map `f : α → ℕ`, if
-`0 < -(χ : K) + (∑ᶠ x ∈ s, (1 - (f x : K)⁻¹)) + c`, then that deficit is at least `1 / 42`. Neither
-finiteness of `s` nor a lower bound on `f` is needed. -/
+/-- *Siegel's $`1 / 42` bound in {name}`finsum` form (Euler-characteristic version).* For any
+$`\chi \le 2`, cusp count $`c : \mathbb{N}`, set {lean}`s : Set α`, and map
+$`f : \alpha \to \mathbb{N}`, if {lean}`0 < -(χ : K) + (∑ᶠ x ∈ s, (1 - (f x : K)⁻¹)) + c`, then that
+deficit is at least $`1 / 42`. Neither finiteness of {lean}`s` nor a lower bound on {lean}`f` is
+needed. -/
 theorem one_div_forty_two_le_neg_intCast_add_finsum_mem_one_sub_inv_add_natCast
     {α : Type*} {s : Set α} {f : α → ℕ} {χ : ℤ} {c : ℕ} (hχ : χ ≤ 2)
     (hpos : 0 < -(χ : K) + (∑ᶠ x ∈ s, (1 - (f x : K)⁻¹)) + c) :
@@ -465,9 +482,10 @@ theorem one_div_forty_two_le_neg_intCast_add_finsum_mem_one_sub_inv_add_natCast
   simp_rw [← one_div, he] at hpos ⊢
   exact one_div_forty_two_le_neg_intCast_add_sum_one_sub_one_div_add_natCast hχ hpos
 
-/-- **Siegel's `1 / 42` bound in `finsum` form (genus version).** For any `g c : ℕ`, set `s : Set α`
-and `f : α → ℕ`, if `0 < 2g - 2 + (∑ᶠ x ∈ s, (1 - (f x : K)⁻¹)) + c`, then
-`1 / 42 ≤ 2g - 2 + (∑ᶠ x ∈ s, (1 - (f x : K)⁻¹)) + c`. -/
+/-- *Siegel's $`1 / 42` bound in {name}`finsum` form (genus version).* For any $`g c : \mathbb{N}`,
+set {lean}`s : Set α` and $`f : \alpha \to \mathbb{N}`, if
+{lean}`0 < 2 * (g : K) - 2 + (∑ᶠ x ∈ s, (1 - (f x : K)⁻¹)) + c`, then
+{lean}`(1 : K) / 42 ≤ 2 * (g : K) - 2 + (∑ᶠ x ∈ s, (1 - (f x : K)⁻¹)) + c`. -/
 theorem one_div_forty_two_le_orbifold_deficit_finsum {α : Type*} {s : Set α}
     {f : α → ℕ} {g c : ℕ}
     (hpos : 0 < 2 * (g : K) - 2 + (∑ᶠ x ∈ s, (1 - (f x : K)⁻¹)) + c) :
@@ -475,9 +493,9 @@ theorem one_div_forty_two_le_orbifold_deficit_finsum {α : Type*} {s : Set α}
   rw [← neg_intCast_two_sub_two_mul] at hpos ⊢
   exact one_div_forty_two_le_neg_intCast_add_finsum_mem_one_sub_inv_add_natCast (by omega) hpos
 
-/-- **Cusped `1 / 6` bound in `finsum` form (Euler-characteristic version).** For `χ ≤ 2`, `1 ≤ c`,
-any set `s : Set α`, and any `f : α → ℕ`, a positive deficit
-`-(χ : K) + (∑ᶠ x ∈ s, (1 - (f x : K)⁻¹)) + c` is at least `1 / 6`. -/
+/-- *Cusped $`1 / 6` bound in {name}`finsum` form (Euler-characteristic version).* For
+$`\chi \le 2`, $`1 \le c`, any set {lean}`s : Set α`, and any $`f : \alpha \to \mathbb{N}`, a
+positive deficit {lean}`-(χ : K) + (∑ᶠ x ∈ s, (1 - (f x : K)⁻¹)) + c` is at least $`1 / 6`. -/
 theorem one_div_six_le_neg_intCast_add_finsum_mem_one_sub_inv_add_natCast
     {α : Type*} {s : Set α} {f : α → ℕ} {χ : ℤ} {c : ℕ} (hχ : χ ≤ 2) (hc : 1 ≤ c)
     (hpos : 0 < -(χ : K) + (∑ᶠ x ∈ s, (1 - (f x : K)⁻¹)) + c) :
@@ -486,9 +504,10 @@ theorem one_div_six_le_neg_intCast_add_finsum_mem_one_sub_inv_add_natCast
   simp_rw [← one_div, he] at hpos ⊢
   exact one_div_six_le_neg_intCast_add_sum_one_sub_one_div_add_natCast hχ hc hpos
 
-/-- **Cusped `1 / 6` bound in `finsum` form (genus version).** For `1 ≤ c`, any set `s : Set α`,
-and any `f : α → ℕ`, if `0 < 2g - 2 + (∑ᶠ x ∈ s, (1 - (f x : K)⁻¹)) + c`, then
-`1 / 6 ≤ 2g - 2 + (∑ᶠ x ∈ s, (1 - (f x : K)⁻¹)) + c`. -/
+/-- *Cusped $`1 / 6` bound in {name}`finsum` form (genus version).* For $`1 \le c`, any set
+{lean}`s : Set α`, and any $`f : \alpha \to \mathbb{N}`, if
+{lean}`0 < 2 * (g : K) - 2 + (∑ᶠ x ∈ s, (1 - (f x : K)⁻¹)) + c`, then
+{lean}`(1 : K) / 6 ≤ 2 * (g : K) - 2 + (∑ᶠ x ∈ s, (1 - (f x : K)⁻¹)) + c`. -/
 theorem one_div_six_le_orbifold_deficit_finsum {α : Type*} {s : Set α}
     {f : α → ℕ} {g c : ℕ} (hc : 1 ≤ c)
     (hpos : 0 < 2 * (g : K) - 2 + (∑ᶠ x ∈ s, (1 - (f x : K)⁻¹)) + c) :
@@ -498,14 +517,14 @@ theorem one_div_six_le_orbifold_deficit_finsum {α : Type*} {s : Set α}
 
 end OrderedField
 
-/-! ### Equality characterizations, Hurwitz's `84(g - 1)` bound, and witness checks -/
+/-! ### Equality characterizations, Hurwitz's $`84(g - 1)` bound, and witness checks -/
 
 section CharZeroEqualities
 
 variable {K : Type*} [DivisionRing K] [CharZero K]
 
-/-- For `χ ≤ 1` and `1 ∉ e`, `-(χ : K) + ∑_{n ∈ e} (1 - 1 / n) = 1 / 6` holds in any
-characteristic-zero division ring if and only if `χ = 1` and `e = {2, 3}`. -/
+/-- For $`\chi \le 1` and $`1 \notin e`, $`-(\chi : K) + \sum_{n \in e} (1 - 1 / n) = 1 / 6` holds
+in any characteristic-zero division ring if and only if $`\chi = 1` and {lean}`e = {2, 3}`. -/
 theorem neg_intCast_add_sum_one_sub_one_div_eq_one_div_six_iff_of_le_one
     {χ : ℤ} {e : Multiset ℕ} (hχ : χ ≤ 1) (he : 1 ∉ e) :
     -(χ : K) + (e.map fun n : ℕ ↦ 1 - 1 / (n : K)).sum = 1 / 6 ↔ χ = 1 ∧ e = {2, 3} := by
@@ -519,8 +538,8 @@ theorem neg_intCast_add_sum_one_sub_one_div_eq_one_div_six_iff_of_le_one
   · rintro ⟨rfl, rfl⟩
     simp; norm_num
 
-/-- For `χ ≤ 2` and `1 ∉ e`, `-(χ : K) + ∑_{n ∈ e} (1 - 1 / n) = 1 / 42` holds in any
-characteristic-zero division ring if and only if `χ = 2` and `e = {2, 3, 7}`. -/
+/-- For $`\chi \le 2` and $`1 \notin e`, $`-(\chi : K) + \sum_{n \in e} (1 - 1 / n) = 1 / 42` holds
+in any characteristic-zero division ring if and only if $`\chi = 2` and {lean}`e = {2, 3, 7}`. -/
 theorem neg_intCast_add_sum_one_sub_one_div_eq_one_div_forty_two_iff
     {χ : ℤ} {e : Multiset ℕ} (hχ : χ ≤ 2) (he : 1 ∉ e) :
     -(χ : K) + (e.map fun n : ℕ ↦ 1 - 1 / (n : K)).sum = 1 / 42 ↔ χ = 2 ∧ e = {2, 3, 7} := by
@@ -534,8 +553,9 @@ theorem neg_intCast_add_sum_one_sub_one_div_eq_one_div_forty_two_iff
   · rintro ⟨rfl, rfl⟩
     simp; norm_num
 
-/-- For `χ ≤ 2`, `1 ≤ c`, and `1 ∉ e`, `-(χ : K) + ∑_{n ∈ e} (1 - 1 / n) + c = 1 / 6` holds in any
-characteristic-zero division ring if and only if `χ = 2`, `c = 1`, and `e = {2, 3}`. -/
+/-- For $`\chi \le 2`, $`1 \le c`, and $`1 \notin e`,
+$`-(\chi : K) + \sum_{n \in e} (1 - 1 / n) + c = 1 / 6` holds in any characteristic-zero division
+ring if and only if $`\chi = 2`, $`c = 1`, and {lean}`e = {2, 3}`. -/
 theorem neg_intCast_add_sum_one_sub_one_div_add_natCast_eq_one_div_six_iff
     {χ : ℤ} {c : ℕ} {e : Multiset ℕ} (hχ : χ ≤ 2) (hc : 1 ≤ c) (he : 1 ∉ e) :
     -(χ : K) + (e.map fun n : ℕ ↦ 1 - 1 / (n : K)).sum + c = 1 / 6 ↔
@@ -544,9 +564,9 @@ theorem neg_intCast_add_sum_one_sub_one_div_add_natCast_eq_one_div_six_iff
     neg_intCast_add_sum_one_sub_one_div_eq_one_div_six_iff_of_le_one (by omega) he]
   exact ⟨fun ⟨_, h23⟩ ↦ ⟨by omega, by omega, h23⟩, fun ⟨_, _, h23⟩ ↦ ⟨by omega, h23⟩⟩
 
-/-- **Equality case for cusped orbifold deficits**: for `1 ≤ c` and `1 ∉ e`, the deficit
-`2g - 2 + ∑_{n ∈ e} (1 - 1 / n) + c` equals `1 / 6` in any characteristic-zero division ring if and
-only if `g = 0`, `c = 1`, and `e = {2, 3}`. -/
+/-- *Equality case for cusped orbifold deficits*: for $`1 \le c` and $`1 \notin e`, the deficit
+$`2g - 2 + \sum_{n \in e} (1 - 1 / n) + c` equals $`1 / 6` in any characteristic-zero division ring
+if and only if $`g = 0`, $`c = 1`, and {lean}`e = {2, 3}`. -/
 theorem orbifold_deficit_eq_one_div_six_iff {g c : ℕ} {e : Multiset ℕ}
     (hc : 1 ≤ c) (he : 1 ∉ e) :
     2 * (g : K) - 2 + (e.map fun n : ℕ ↦ 1 - 1 / (n : K)).sum + c = 1 / 6 ↔
@@ -555,9 +575,9 @@ theorem orbifold_deficit_eq_one_div_six_iff {g c : ℕ} {e : Multiset ℕ}
     neg_intCast_add_sum_one_sub_one_div_add_natCast_eq_one_div_six_iff (by omega) hc he]
   exact and_congr_left' ⟨by omega, by omega⟩
 
-/-- For `χ ≤ 2`, arbitrary `c : ℕ`, and `1 ∉ e`,
-`-(χ : K) + ∑_{n ∈ e} (1 - 1 / n) + c = 1 / 42` holds in any characteristic-zero division ring if
-and only if `χ = 2`, `c = 0`, and `e = {2, 3, 7}`. -/
+/-- For $`\chi \le 2`, arbitrary $`c : \mathbb{N}`, and $`1 \notin e`,
+$`-(\chi : K) + \sum_{n \in e} (1 - 1 / n) + c = 1 / 42` holds in any characteristic-zero division
+ring if and only if $`\chi = 2`, $`c = 0`, and {lean}`e = {2, 3, 7}`. -/
 theorem neg_intCast_add_sum_one_sub_one_div_add_natCast_eq_one_div_forty_two_iff
     {χ : ℤ} {c : ℕ} {e : Multiset ℕ} (hχ : χ ≤ 2) (he : 1 ∉ e) :
     -(χ : K) + (e.map fun n : ℕ ↦ 1 - 1 / (n : K)).sum + c = 1 / 42 ↔
@@ -566,9 +586,9 @@ theorem neg_intCast_add_sum_one_sub_one_div_add_natCast_eq_one_div_forty_two_iff
     neg_intCast_add_sum_one_sub_one_div_eq_one_div_forty_two_iff (by omega) he]
   exact ⟨fun ⟨_, h7⟩ ↦ ⟨by omega, by omega, h7⟩, fun ⟨_, _, h7⟩ ↦ ⟨by omega, h7⟩⟩
 
-/-- **Equality case of Siegel's `1 / 42` bound**: for any genus `g`, cusp count `c`, and `1 ∉ e`,
-`2g - 2 + ∑_{n ∈ e} (1 - 1 / n) + c = 1 / 42` holds in any characteristic-zero division ring if and
-only if `g = 0`, `c = 0`, and `e = {2, 3, 7}`. -/
+/-- *Equality case of Siegel's $`1 / 42` bound*: for any genus {lean}`g`, cusp count {lean}`c`, and
+$`1 \notin e`, $`2g - 2 + \sum_{n \in e} (1 - 1 / n) + c = 1 / 42` holds in any characteristic-zero
+division ring if and only if $`g = 0`, $`c = 0`, and {lean}`e = {2, 3, 7}`. -/
 theorem orbifold_deficit_eq_one_div_forty_two_iff {g c : ℕ} {e : Multiset ℕ}
     (he : 1 ∉ e) :
     2 * (g : K) - 2 + (e.map fun n : ℕ ↦ 1 - 1 / (n : K)).sum + c = 1 / 42 ↔
@@ -577,8 +597,8 @@ theorem orbifold_deficit_eq_one_div_forty_two_iff {g c : ℕ} {e : Multiset ℕ}
     neg_intCast_add_sum_one_sub_one_div_add_natCast_eq_one_div_forty_two_iff (by omega) he]
   exact and_congr_left' ⟨by omega, by omega⟩
 
-/-- **The numerical half of the Hurwitz bound**: if `n * (2γ - 2 + ∑ᵢ (1 - 1 / eᵢ)) = 2g - 2` in a
-characteristic-zero division ring `K` with `g ≥ 2`, then `n ≤ 84 (g - 1)`. -/
+/-- *The numerical half of the Hurwitz bound*: if $`n (2\gamma - 2 + \sum_i (1 - 1 / e_i)) = 2g - 2`
+in a characteristic-zero division ring {lean}`K` with $`g \ge 2`, then $`n \le 84 (g - 1)`. -/
 theorem card_le_eighty_four_mul_sub_one {n g γ : ℕ} {e : Multiset ℕ} (hg : 2 ≤ g)
     (hkey : (n : K) * (2 * (γ : K) - 2 + (e.map fun m : ℕ ↦ 1 - 1 / (m : K)).sum) =
       2 * (g : K) - 2) :
@@ -603,12 +623,13 @@ theorem card_le_eighty_four_mul_sub_one {n g γ : ℕ} {e : Multiset ℕ} (hg : 
     linarith
   exact_mod_cast hnat
 
-/-- **Equality case of Siegel's `1 / 42` bound in `finsum` form (Euler-characteristic version).**
-For a finite set `s : Set α`, `f : α → ℕ` with `∀ x ∈ s, f x ≠ 1`, and `χ ≤ 2`,
-`-(χ : K) + (∑ᶠ x ∈ s, (1 - (f x : K)⁻¹)) + c = 1 / 42` holds in any characteristic-zero division
-ring if and only if `χ = 2`, `c = 0`, and each fibre `{x // x ∈ s ∧ f x = m}` has cardinality
-`Multiset.count m {2, 3, 7}`. Finiteness of `s` is necessary for the converse because `Nat.card`
-vanishes on infinite fibres. -/
+/-- *Equality case of Siegel's $`1 / 42` bound in {name}`finsum` form (Euler-characteristic
+version).* For a finite set {lean}`s : Set α`, $`f : \alpha \to \mathbb{N}` with
+{lean}`∀ x ∈ s, f x ≠ 1`, and $`\chi \le 2`,
+{lean}`-(χ : K) + (∑ᶠ x ∈ s, (1 - (f x : K)⁻¹)) + c = 1 / 42` holds in any characteristic-zero
+division ring if and only if $`\chi = 2`, $`c = 0`, and each fibre $`\{x \in s \mid f(x) = m\}` has
+cardinality {forward_lean}`Multiset.count m {2, 3, 7}`. Finiteness of {lean}`s` is necessary for the
+converse because {name}`Nat.card` vanishes on infinite fibres. -/
 theorem neg_intCast_add_finsum_mem_one_sub_inv_add_natCast_eq_one_div_forty_two_iff
     {α : Type*} {s : Set α} (hs : s.Finite) {f : α → ℕ} {χ : ℤ} {c : ℕ}
     (hχ : χ ≤ 2) (hf : ∀ x ∈ s, f x ≠ 1) :
@@ -620,11 +641,11 @@ theorem neg_intCast_add_finsum_mem_one_sub_inv_add_natCast_eq_one_div_forty_two_
     hs.map_toFinset_val_eq_iff]
   simp_rw [Set.ncard_ofPred]
 
-/-- **Equality case of Siegel's `1 / 42` bound in `finsum` form (genus version).** For a finite set
-`s : Set α` and `f : α → ℕ` with `∀ x ∈ s, f x ≠ 1`,
-`2g - 2 + (∑ᶠ x ∈ s, (1 - (f x : K)⁻¹)) + c = 1 / 42` holds in any characteristic-zero division
-ring if and only if `g = 0`, `c = 0`, and
-`∀ m, Nat.card {x // x ∈ s ∧ f x = m} = Multiset.count m {2, 3, 7}`. -/
+/-- *Equality case of Siegel's $`1 / 42` bound in {name}`finsum` form (genus version).* For a finite
+set {lean}`s : Set α` and $`f : \alpha \to \mathbb{N}` with {lean}`∀ x ∈ s, f x ≠ 1`,
+{lean}`2 * (g : K) - 2 + (∑ᶠ x ∈ s, (1 - (f x : K)⁻¹)) + c = 1 / 42` holds in any
+characteristic-zero division ring if and only if $`g = 0`, $`c = 0`, and
+{lean}`∀ m, Nat.card {x // x ∈ s ∧ f x = m} = Multiset.count m {2, 3, 7}`. -/
 theorem orbifold_deficit_finsum_eq_one_div_forty_two_iff {α : Type*} {s : Set α}
     (hs : s.Finite) {f : α → ℕ} {g c : ℕ} (hf : ∀ x ∈ s, f x ≠ 1) :
     2 * (g : K) - 2 + (∑ᶠ x ∈ s, (1 - (f x : K)⁻¹)) + c = 1 / 42 ↔
@@ -633,11 +654,12 @@ theorem orbifold_deficit_finsum_eq_one_div_forty_two_iff {α : Type*} {s : Set �
     neg_intCast_add_finsum_mem_one_sub_inv_add_natCast_eq_one_div_forty_two_iff hs (by omega) hf]
   exact and_congr_left' ⟨by omega, by omega⟩
 
-/-- **Equality case of the cusped `1 / 6` bound in `finsum` form (Euler-characteristic version).**
-For a finite set `s : Set α`, `f : α → ℕ` with `∀ x ∈ s, f x ≠ 1`, `χ ≤ 2`, and `1 ≤ c`,
-`-(χ : K) + (∑ᶠ x ∈ s, (1 - (f x : K)⁻¹)) + c = 1 / 6` holds in any characteristic-zero division
-ring if and only if `χ = 2`, `c = 1`, and
-`∀ m, Nat.card {x // x ∈ s ∧ f x = m} = Multiset.count m {2, 3}`. -/
+/-- *Equality case of the cusped $`1 / 6` bound in {name}`finsum` form (Euler-characteristic
+version).* For a finite set {lean}`s : Set α`, $`f : \alpha \to \mathbb{N}` with
+{lean}`∀ x ∈ s, f x ≠ 1`, $`\chi \le 2`, and $`1 \le c`,
+{lean}`-(χ : K) + (∑ᶠ x ∈ s, (1 - (f x : K)⁻¹)) + c = 1 / 6` holds in any characteristic-zero
+division ring if and only if $`\chi = 2`, $`c = 1`, and
+{lean}`∀ m, Nat.card {x // x ∈ s ∧ f x = m} = Multiset.count m {2, 3}`. -/
 theorem neg_intCast_add_finsum_mem_one_sub_inv_add_natCast_eq_one_div_six_iff
     {α : Type*} {s : Set α} (hs : s.Finite) {f : α → ℕ} {χ : ℤ} {c : ℕ}
     (hχ : χ ≤ 2) (hc : 1 ≤ c) (hf : ∀ x ∈ s, f x ≠ 1) :
@@ -649,11 +671,11 @@ theorem neg_intCast_add_finsum_mem_one_sub_inv_add_natCast_eq_one_div_six_iff
     hs.map_toFinset_val_eq_iff]
   simp_rw [Set.ncard_ofPred]
 
-/-- **Equality case of the cusped `1 / 6` bound in `finsum` form (genus version).** For a finite
-set `s : Set α`, `f : α → ℕ` with `∀ x ∈ s, f x ≠ 1`, and `1 ≤ c`,
-`2g - 2 + (∑ᶠ x ∈ s, (1 - (f x : K)⁻¹)) + c = 1 / 6` holds in any characteristic-zero division
-ring if and only if `g = 0`, `c = 1`, and
-`∀ m, Nat.card {x // x ∈ s ∧ f x = m} = Multiset.count m {2, 3}`. -/
+/-- *Equality case of the cusped $`1 / 6` bound in {name}`finsum` form (genus version).* For a
+finite set {lean}`s : Set α`, $`f : \alpha \to \mathbb{N}` with {lean}`∀ x ∈ s, f x ≠ 1`, and
+$`1 \le c`, {lean}`2 * (g : K) - 2 + (∑ᶠ x ∈ s, (1 - (f x : K)⁻¹)) + c = 1 / 6` holds in any
+characteristic-zero division ring if and only if $`g = 0`, $`c = 1`, and
+{lean}`∀ m, Nat.card {x // x ∈ s ∧ f x = m} = Multiset.count m {2, 3}`. -/
 theorem orbifold_deficit_finsum_eq_one_div_six_iff {α : Type*} {s : Set α}
     (hs : s.Finite) {f : α → ℕ} {g c : ℕ} (hc : 1 ≤ c) (hf : ∀ x ∈ s, f x ≠ 1) :
     2 * (g : K) - 2 + (∑ᶠ x ∈ s, (1 - (f x : K)⁻¹)) + c = 1 / 6 ↔
@@ -662,8 +684,8 @@ theorem orbifold_deficit_finsum_eq_one_div_six_iff {α : Type*} {s : Set α}
     neg_intCast_add_finsum_mem_one_sub_inv_add_natCast_eq_one_div_six_iff hs (by omega) hc hf]
   exact and_congr_left' ⟨by omega, by omega⟩
 
-/-- The genus-zero branch data `(2, 3, 7)` attains the cuspless bound `1 / 42`, showing that the
-constant in `TauCeti.one_div_forty_two_le_hyperbolic_deficit` is sharp. -/
+/-- The genus-zero branch data $`(2, 3, 7)` attains the cuspless bound $`1 / 42`, showing that the
+constant in {name}`TauCeti.one_div_forty_two_le_hyperbolic_deficit` is sharp. -/
 theorem hyperbolic_deficit_two_three_seven :
     2 * ((0 : ℕ) : K) - 2 +
         (({2, 3, 7} : Multiset ℕ).map fun n : ℕ ↦ 1 - 1 / (n : K)).sum = 1 / 42 := by

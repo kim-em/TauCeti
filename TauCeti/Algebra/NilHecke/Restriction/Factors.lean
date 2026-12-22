@@ -10,22 +10,25 @@ import TauCeti.Algebra.Module.Submodule.Quotient.Basic
 public import TauCeti.Algebra.NilHecke.Restriction.Grading
 public import TauCeti.Algebra.NilHecke.Restriction.GradedHead
 
+set_option doc.verso true
+
 /-!
 # The composition factors of last-strand nilHecke restriction
 
-Over a field, every layer of the last-dot filtration of the coinvariant module on `n + 1`
-strands is the outer tensor product of the coinvariant modules on `n` and on one strand.
+Over a field, every layer of the last-dot filtration of the coinvariant module on $`n + 1`
+strands is the outer tensor product of the coinvariant modules on $`n` and on one strand.
 The equivalence is linear for both nilHecke blocks. Before normalization it lowers polynomial
-degree by `2t` on the layer `xₙᵗ L / xₙᵗ⁺¹ L`.
+degree by $`2t` on the layer $`x_n^t L / x_n^{t+1} L`.
 
-For the normalized modules, this identifies that layer with `(L(n) ⊠ L(1))⟨2t - n⟩`.
-Thus the composition series, read from socle to head, has factors with shifts
-`n, n - 2, …, -n`. This completes the graded identification of the factors in the last-strand
-case of Kato's restriction theorem, using the existing last-dot composition series.
+For the normalized modules, this identifies that layer with
+$`(L(n) \boxtimes L(1))\langle2t - n\rangle`. Thus the composition series, read from socle to head,
+has factors with shifts $`n, n - 2, \ldots, -n`. This completes the graded identification of the
+factors in the last-strand case of Kato's restriction theorem, using the existing last-dot
+composition series.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2 and Proposition 3.11.
 -/
 
@@ -79,7 +82,7 @@ private theorem isHomogeneous_lastDotHeadEquivTensorProduct :
   simpa using splitBlocks_mem_tensorProduct_piece hp
 
 /-- Every nonzero composition layer of last-strand restriction is the outer tensor product.
-Multiplication by `xₙᵗ` gives the inverse comparison from the head layer. -/
+Multiplication by $`x_n^t` gives the inverse comparison from the head layer. -/
 def lastDotLayerEquivTensorProduct (K : Type*) [Field K] (n t : ℕ) (ht : t ≤ n) :
     LastDotLayer K n t ≃ₗ[NilHeckeAlgebra K n ⊗[K] NilHeckeAlgebra K 1]
       PolynomialCoinvariant K (Fin n) ⊗[K] PolynomialCoinvariant K (Fin 1) :=
@@ -95,7 +98,7 @@ private theorem lastDotLayerEquivTensorProduct_quotientMap (t : ℕ) (ht : t ≤
     (lastDotHeadEquivTensorProduct K n).congr_arg
       ((lastDotLayerEquiv K n t ht).symm_apply_apply q)
 
-/-- On representatives obtained by multiplication by `xₙᵗ`, the factor identification
+/-- On representatives obtained by multiplication by $`x_n^t`, the factor identification
 splits the original head-layer representative into its two blocks. -/
 @[simp]
 theorem lastDotLayerEquivTensorProduct_mk (t : ℕ) (ht : t ≤ n)
@@ -110,7 +113,7 @@ theorem lastDotLayerEquivTensorProduct_mk (t : ℕ) (ht : t ≤ n)
     lastDotHeadEquivTensorProduct_mk]
 
 /-- The inverse factor identification lifts a split representative by multiplication
-by `xₙᵗ`, followed by projection to the `t`-th composition layer. -/
+by $`x_n^t`, followed by projection to the {lean}`t`-th composition layer. -/
 @[simp]
 theorem lastDotLayerEquivTensorProduct_symm_splitBlocks (t : ℕ) (ht : t ≤ n)
     (q : lastDotPowSubmodule K n 0) :
@@ -119,7 +122,7 @@ theorem lastDotLayerEquivTensorProduct_symm_splitBlocks (t : ℕ) (ht : t ≤ n)
   rw [LinearEquiv.symm_apply_eq, lastDotLayerEquivTensorProduct_quotientMap,
     lastDotHeadEquivTensorProduct_mk]
 
-/-- The `t`-th layer identification lowers polynomial degree by `2t`. -/
+/-- The {lean}`t`-th layer identification lowers polynomial degree by $`2t`. -/
 @[simp]
 theorem lastDotLayerEquivTensorProduct_mem_piece_iff (t : ℕ) (ht : t ≤ n) (d : ℤ)
     (q : LastDotLayer K n t) :
@@ -131,8 +134,8 @@ theorem lastDotLayerEquivTensorProduct_mem_piece_iff (t : ℕ) (ht : t ≤ n) (d
     isHomogeneous_lastDotHeadEquivTensorProduct.linearEquiv_mem_piece_iff,
     lastDotLayerQuotientMap_mem_piece_iff ht]
 
-/-- **The graded composition factors of last-strand restriction.** In the restriction of
-`L(n + 1)`, the layer `xₙᵗ L / xₙᵗ⁺¹ L` is `(L(n) ⊠ L(1))⟨2t - n⟩`.
+/-- *The graded composition factors of last-strand restriction.* In the restriction of
+$`L(n + 1)`, the layer $`x_n^t L / x_n^{t+1} L` is $`(L(n) \boxtimes L(1))\langle2t - n\rangle`.
 Internal grading shifts have the opposite sign to module shifts. -/
 theorem lastDotLayerEquivTensorProduct_mem_normalized_piece_iff
     (t : ℕ) (ht : t ≤ n) (d : ℤ) (q : LastDotLayer K n t) :

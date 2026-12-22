@@ -11,19 +11,23 @@ public import Mathlib.Algebra.Order.GroupWithZero.Defs
 public import Mathlib.Basic.Finite.Defs
 import Mathlib.Algebra.Order.GroupWithZero.Basic
 import Mathlib.Data.Fintype.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing functions by a maximal coordinate ratio
 
 On a finite nonempty type, every function into a linearly ordered group with zero lies below a
 scalar multiple of a strictly positive function, with equality at a coordinate where the ratio is
-maximal. The order only has to be compatible with multiplication on the right (`MulPosReflectLT`,
-which in a linear order is equivalent to `MulPosMono`), so this covers linearly ordered semifields
-and division rings as well as linearly ordered commutative groups with zero.
+maximal. The order only has to be compatible with multiplication on the right
+({name}`MulPosReflectLT`, which in a linear order is equivalent to {name}`MulPosMono`), so this
+covers linearly ordered semifields and division rings as well as linearly ordered commutative groups
+with zero.
 
 ## Main results
 
-* `TauCeti.exists_le_smul_of_pos`: domination by a scalar multiple of a positive function,
+* {forward}`TauCeti.exists_le_smul_of_pos`: domination by a scalar multiple of a positive function,
   with a coordinate where equality holds.
 -/
 
@@ -31,8 +35,8 @@ public section
 
 namespace TauCeti
 
-/-- On a finite nonempty type, a function `y` lies below `(y i / v i) • v` for a coordinate `i`
-where the ratio `y i / v i` is maximal, and the two agree at `i`. -/
+/-- On a finite nonempty type, a function {lean}`y` lies below $`(y i / v i) \cdot v` for a
+coordinate $`i` where the ratio $`y(i) / v(i)` is maximal, and the two agree at $`i`. -/
 theorem exists_le_smul_of_pos {n K : Type*} [Finite n] [Nonempty n] [GroupWithZero K]
     [LinearOrder K] [MulPosReflectLT K] {v : n → K} (hv : ∀ i, 0 < v i) (y : n → K) :
     ∃ i, y ≤ (y i / v i) • v ∧ y i = y i / v i * v i := by

@@ -8,35 +8,42 @@ module
 public import Mathlib.Algebra.MvPolynomial.Degrees
 public import TauCeti.Algebra.BigOperators.ProperFace
 public import TauCeti.Data.Finsupp.Multiset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Proper-face polynomials
 
-For a finite index type `ι` and coefficients `c : Finset ι → R`, the *proper-face polynomial*
-`∑_{s ⊊ ι} C(c_s) ∏_{i ∈ s} X_i` is the `MvPolynomial` whose evaluation is the proper-face sum
-`TauCeti.properFaceSum c`. Its monomials are the squarefree monomials `∏_{i ∈ s} X_i` for proper
-subsets `s`, so the top monomial `∏_i X_i` is missing.
+For a finite index type $`\iota` and coefficients $`c : \operatorname{Finset}(\iota) \to R`, the
+_proper-face polynomial_ $`\sum_{s \subsetneq \iota} C(c_s) \prod_{i \in s} X_i` is the
+{name}`MvPolynomial` whose evaluation is the proper-face sum {name}`TauCeti.properFaceSum` applied
+to $`c`. Its monomials are the squarefree monomials $`\prod_{i \in s} X_i` for proper subsets $`s`,
+so the top monomial $`\prod_i X_i` is missing.
 
 ## Main definitions
 
-* `TauCeti.properFacePolynomial c`: the proper-face polynomial.
+* {forward}`TauCeti.properFacePolynomial` applied to $`c`: the proper-face polynomial.
 
 ## Main results
 
-* `TauCeti.eval_properFacePolynomial`: evaluation gives the proper-face sum.
-* `TauCeti.properFacePolynomial_eq_properFaceSum`: the polynomial is the proper-face sum of the
-  constants `C (c s)` at the variables `X`; the linearity lemmas below follow from this.
-* `TauCeti.properFacePolynomial_add`, `TauCeti.properFacePolynomial_smul`,
-  `TauCeti.properFacePolynomial_sum`: linearity in the coefficients.
-* `TauCeti.coeff_properFacePolynomial`, `TauCeti.coeff_sum_single_properFacePolynomial`,
-  `TauCeti.coeff_sum_univ_single_properFacePolynomial`: the coefficients; in particular the top
-  monomial has coefficient zero.
-* `TauCeti.totalDegree_properFacePolynomial_le`, `TauCeti.degreeOf_properFacePolynomial_le`:
-  total degree at most `|ι| - 1` and degree at most one in each variable.
+* {forward}`TauCeti.eval_properFacePolynomial`: evaluation gives the proper-face sum.
+* {forward}`TauCeti.properFacePolynomial_eq_properFaceSum`: the polynomial is the proper-face sum of
+  the constants {name}`MvPolynomial.C` applied to $`c(s)` at the variables $`X`; the linearity
+  lemmas below follow from this.
+* {forward}`TauCeti.properFacePolynomial_add`, {forward}`TauCeti.properFacePolynomial_smul`,
+  {forward}`TauCeti.properFacePolynomial_sum`: linearity in the coefficients.
+* {forward}`TauCeti.coeff_properFacePolynomial`,
+  {forward}`TauCeti.coeff_sum_single_properFacePolynomial`,
+  {forward}`TauCeti.coeff_sum_univ_single_properFacePolynomial`: the coefficients; in particular the
+  top monomial has coefficient zero.
+* {forward}`TauCeti.totalDegree_properFacePolynomial_le`,
+  {forward}`TauCeti.degreeOf_properFacePolynomial_le`: total degree at most $`|\iota| - 1` and
+  degree at most one in each variable.
 
 ## References
 
-* Weibo Fu, *Sharp bounds for multiplicities of Bianchi modular forms*, Ann. of Math. 200
+* Weibo Fu, _Sharp bounds for multiplicities of Bianchi modular forms_, Ann. of Math. 200
   (2024), 123–152; arXiv:2201.11190, Theorem 1.2, Theorem 1.4 and §§6–7.
 -/
 
@@ -48,8 +55,8 @@ open Finset MvPolynomial
 
 variable {ι R : Type*} [Fintype ι] [DecidableEq ι] [CommSemiring R]
 
-/-- The `MvPolynomial` `∑_{s ⊊ ι} C(c_s) ∏_{i ∈ s} X_i` whose evaluation is the proper-face sum
-`properFaceSum c`. -/
+/-- The {name}`MvPolynomial` $`\sum_{s \subsetneq \iota} C(c_s) \prod_{i \in s} X_i` whose
+evaluation is the proper-face sum {lean}`properFaceSum c`. -/
 noncomputable def properFacePolynomial (c : Finset ι → R) : MvPolynomial ι R :=
   ∑ s ∈ (univ : Finset ι).ssubsets, C (c s) * ∏ i ∈ s, X i
 
@@ -62,8 +69,8 @@ theorem eval_properFacePolynomial (c : Finset ι → R) (x : ι → R) :
     eval x (properFacePolynomial c) = properFaceSum c x := by
   simp [properFacePolynomial, properFaceSum_def]
 
-/-- The proper-face polynomial is the proper-face sum of the constant coefficients `C (c s)`
-evaluated at the variables `X`. -/
+/-- The proper-face polynomial is the proper-face sum of the constant coefficients
+{name}`MvPolynomial.C` applied to $`c(s)` evaluated at the variables {name}`X`. -/
 theorem properFacePolynomial_eq_properFaceSum (c : Finset ι → R) :
     properFacePolynomial c = properFaceSum (fun s ↦ C (c s)) X := by
   rw [properFacePolynomial_def, properFaceSum_def]
@@ -97,8 +104,8 @@ theorem properFacePolynomial_sum {α : Type*} (t : Finset α) (c : α → Finset
   ext s : 1
   simp
 
-/-- A single coefficient at a proper subset `s` contributes exactly `C a * ∏_{i ∈ s} X_i`; at
-the full subset it contributes nothing. -/
+/-- A single coefficient at a proper subset {lean}`s` contributes exactly
+$`C(a) \prod_{i \in s} X_i`; at the full subset it contributes nothing. -/
 theorem properFacePolynomial_single (s : Finset ι) (a : R) :
     properFacePolynomial (Pi.single s a) = if s = univ then 0 else C a * ∏ i ∈ s, X i := by
   rw [properFacePolynomial_eq_properFaceSum, ← properFaceSum_single]
@@ -116,8 +123,8 @@ theorem properFacePolynomial_update_univ (c : Finset ι → R) (a : R) :
   ext t : 1
   simp only [Function.update_apply, apply_ite C]
 
-/-- The coefficient of a monomial `m` in a proper-face polynomial is the sum of the
-coefficients `c_s` over the proper subsets `s` with `m = ∑_{i ∈ s} e_i`. -/
+/-- The coefficient of a monomial {lean}`m` in a proper-face polynomial is the sum of the
+coefficients $`c_s` over the proper subsets $`s` with $`m = \sum_{i \in s} e_i`. -/
 theorem coeff_properFacePolynomial (m : ι →₀ ℕ) (c : Finset ι → R) :
     (properFacePolynomial c).coeff m =
       ∑ s ∈ (univ : Finset ι).ssubsets with ∑ i ∈ s, Finsupp.single i 1 = m, c s := by
@@ -125,8 +132,8 @@ theorem coeff_properFacePolynomial (m : ι →₀ ℕ) (c : Finset ι → R) :
     sum_filter]
   exact sum_congr rfl fun _ _ ↦ if_congr eq_comm rfl rfl
 
-/-- The coefficient of the squarefree monomial `∏_{i ∈ s} X_i` in a proper-face polynomial is
-`c_s` for a proper subset `s` and zero for `s = univ`. -/
+/-- The coefficient of the squarefree monomial $`\prod_{i \in s} X_i` in a proper-face polynomial is
+$`c_s` for a proper subset {lean}`s` and zero for {lean}`s = univ`. -/
 theorem coeff_sum_single_properFacePolynomial (s : Finset ι) (c : Finset ι → R) :
     (properFacePolynomial c).coeff (∑ i ∈ s, Finsupp.single i 1) =
       if s = univ then 0 else c s := by
@@ -134,13 +141,13 @@ theorem coeff_sum_single_properFacePolynomial (s : Finset ι) (c : Finset ι →
   simp only [Finsupp.sum_single_one_injective.eq_iff, filter_eq', mem_ssubsets, ssubset_univ_iff]
   split_ifs <;> simp_all
 
-/-- The top monomial `∏_i X_i` does not occur in a proper-face polynomial. -/
+/-- The top monomial $`\prod_i X_i` does not occur in a proper-face polynomial. -/
 @[simp]
 theorem coeff_sum_univ_single_properFacePolynomial (c : Finset ι → R) :
     (properFacePolynomial c).coeff (∑ i, Finsupp.single i 1) = 0 := by
   simp [coeff_sum_single_properFacePolynomial]
 
-/-- A proper-face polynomial has total degree at most `|ι| - 1`. -/
+/-- A proper-face polynomial has total degree at most $`|\iota| - 1`. -/
 theorem totalDegree_properFacePolynomial_le (c : Finset ι → R) :
     (properFacePolynomial c).totalDegree ≤ Fintype.card ι - 1 := by
   rcases subsingleton_or_nontrivial R with _ | _

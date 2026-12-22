@@ -13,15 +13,18 @@ public import Mathlib.Data.Int.Cast.Defs
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Algebra.Order.Group.Unbundled.Basic
 import Mathlib.Data.Nat.Cast.Order.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Slicing a number into unit pieces
 
-For `0 ≤ a ≤ k`, the interval `[0, a)` is cut by the unit intervals `[l, l + 1)`, `l < k`, into
-pieces of lengths `max (min 1 (a - l)) 0`, which add up to `a`. This is the length computation
-behind constructions which assign to each of `k` unit offsets the part of `[0, a)` it meets, such
-as the barycentric coordinates of the preimage of a point under the edgewise subdivision
-homeomorphism.
+For $`0 \le a \le k`, the interval $`[0, a)` is cut by the unit intervals $`[l, l + 1)`, $`l < k`,
+into pieces of lengths {forward_lean}`max (min 1 (a - l)) 0`, which add up to $`a`. This is the
+length computation behind constructions which assign to each of $`k` unit offsets the part of
+$`[0, a)` it meets, such as the barycentric coordinates of the preimage of a point under the
+edgewise subdivision homeomorphism.
 -/
 
 public section
@@ -31,8 +34,8 @@ namespace Finset
 variable {R : Type*} [AddCommGroupWithOne R] [LinearOrder R] [IsOrderedAddMonoid R]
   [ZeroLEOneClass R]
 
-/-- For `0 ≤ a ≤ k`, the lengths `max (min 1 (a - l)) 0` of the intersections of `[0, a)` with
-the unit intervals `[l, l + 1)`, `l < k`, add up to `a`. -/
+/-- For $`0 \le a \le k`, the lengths {forward_lean}`max (min 1 (a - l)) 0` of the intersections of
+$`[0, a)` with the unit intervals $`[l, l + 1)`, $`l < k`, add up to {lean}`a`. -/
 theorem sum_range_max_min_one_sub (k : ℕ) {a : R} (h₀ : 0 ≤ a) (h₁ : a ≤ k) :
     ∑ l ∈ range k, max (min 1 (a - l)) 0 = a := by
   induction k generalizing a with

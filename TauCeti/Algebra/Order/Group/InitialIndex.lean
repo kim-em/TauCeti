@@ -14,50 +14,58 @@ import Mathlib.Data.Set.Card
 import TauCeti.Algebra.Order.Group.Cyclic
 import TauCeti.Algebra.Order.Group.Torsion
 import TauCeti.GroupTheory.QuotientGroup.Torsion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The initial index of a subgroup of a linearly ordered group
 
-Let `H` be a subgroup of a linearly ordered commutative group `G`. In additive notation, the
-*initial index* `ε(G | H)` is the number of `γ ∈ G` with `0 ≤ γ < α` for every positive `α ∈ H`.
-We write groups multiplicatively, as Mathlib does for value groups, so these are the `γ ∈ G` with
-`γ ≤ 1` and `α < γ` for every `α ∈ H` with `α < 1` (`Subgroup.initialValues`);
-`Subgroup.initialIndex` is their number.
+Let $`H` be a subgroup of a linearly ordered commutative group $`G`. In additive notation, the
+_initial index_ $`\varepsilon(G | H)` is the number of $`\gamma \in G` with $`0 \le \gamma < \alpha`
+for every positive $`\alpha \in H`. We write groups multiplicatively, as Mathlib does for value
+groups, so these are the $`\gamma \in G` with $`\gamma \le 1` and $`\alpha < \gamma` for every
+$`\alpha \in H` with $`\alpha < 1` ({forward}`Subgroup.initialValues`);
+{forward}`Subgroup.initialIndex` is their number.
 
-Each class of `G / H` contains at most one such element, and it is then the largest element `≤ 1`
-of its class (`Subgroup.le_of_mem_initialValues`). So `1 ≤ ε ≤ [G : H]` when the index is finite,
-and then `ε = [G : H]` exactly when every class has such a representative. The two indices differ
-in general: for `H = ℤ ×ₗ ℤ` and `G = ½ℤ ×ₗ ℤ`, `[G : H] = 2` and `ε = 1`. For value groups of an
-extension of valued fields this is the initial index of the extension
-(`Valuation.initialIndex`).
+Each class of $`G / H` contains at most one such element, and it is then the largest element
+$`\le 1` of its class ({forward}`Subgroup.le_of_mem_initialValues`). So
+$`1 \le \varepsilon \le [G : H]` when the index is finite, and then $`\varepsilon = [G : H]` exactly
+when every class has such a representative. The two indices differ in general: for
+$`H = \mathbb{Z} \times_{\ell} \mathbb{Z}` and
+$`G = \tfrac{1}{2}\mathbb{Z} \times_{\ell} \mathbb{Z}`, $`[G : H] = 2` and $`\varepsilon = 1`. For
+value groups of an extension of valued fields this is the initial index of the extension
+({name (scope := "TauCeti.RingTheory.Valuation.Ramification.InitialIndex")}`Valuation.initialIndex`).
 
 ## Main definitions
 
-* `Subgroup.initialValues`: the elements `γ ≤ 1` of `G` lying above every element `α < 1` of `H`.
-* `Subgroup.initialIndex`: their number `ε(G | H)`, `0` when infinite.
+* {forward}`Subgroup.initialValues`: the elements $`\gamma \le 1` of $`G` lying above every element
+  $`\alpha < 1` of $`H`.
+* {forward}`Subgroup.initialIndex`: their number $`\varepsilon(G | H)`, $`0` when infinite.
 
 ## Main results
 
-* `Subgroup.injOn_mk_initialValues`: distinct initial values lie in distinct classes of `G / H`.
-* `Subgroup.initialIndex_pos` and `Subgroup.initialIndex_le_index`: `1 ≤ ε ≤ [G : H]` when the
-  index is finite.
-* `Subgroup.initialIndex_eq_index_of_forall_exists`: if every class of `G / H` contains an
-  initial value, then `ε = [G : H]`.
-* `Subgroup.initialIndex_eq_index_iff`: when the index is finite, `ε = [G : H]` exactly when every
-  class of `G / H` contains an initial value.
-* `Subgroup.initialIndex_eq_index_iff_exists_finset`: when the index is finite, `ε = [G : H]`
-  exactly when the elements `≤ 1` of `G` are covered by finitely many translates `γᵢ · H_{≤ 1}`
-  with `γᵢ ≤ 1`.
-* `Subgroup.initialIndex_eq_one_of_denselyOrdered`: if `H` is densely ordered (it has no largest
-  element below `1`) and `G / H` is torsion, then `ε = 1`.
-* `Subgroup.initialIndex_eq_index_of_isCyclic`: if `H` is cyclic and `G / H` is torsion, then
-  `ε = [G : H]`.
+* {forward}`Subgroup.injOn_mk_initialValues`: distinct initial values lie in distinct classes of
+  $`G / H`.
+* {forward}`Subgroup.initialIndex_pos` and {forward}`Subgroup.initialIndex_le_index`:
+  $`1 \le \varepsilon \le [G : H]` when the index is finite.
+* {forward}`Subgroup.initialIndex_eq_index_of_forall_exists`: if every class of $`G / H` contains an
+  initial value, then $`\varepsilon = [G : H]`.
+* {forward}`Subgroup.initialIndex_eq_index_iff`: when the index is finite, $`\varepsilon = [G : H]`
+  exactly when every class of $`G / H` contains an initial value.
+* {forward}`Subgroup.initialIndex_eq_index_iff_exists_finset`: when the index is finite,
+  $`\varepsilon = [G : H]` exactly when the elements $`\le 1` of $`G` are covered by finitely many
+  translates $`\gamma_i \cdot H_{\le 1}` with $`\gamma_i \le 1`.
+* {forward}`Subgroup.initialIndex_eq_one_of_denselyOrdered`: if $`H` is densely ordered (it has no
+  largest element below $`1`) and $`G / H` is torsion, then $`\varepsilon = 1`.
+* {forward}`Subgroup.initialIndex_eq_index_of_isCyclic`: if $`H` is cyclic and $`G / H` is torsion,
+  then $`\varepsilon = [G : H]`.
 
 ## References
 
 * S. D. Cutkosky and J. Novacoski, *Essentially finite generation of valuation rings in terms of
   classical invariants*, Math. Nachr. 294 (2021), §1 and Proposition 3.3.
-* O. Endler, *Valuation theory*, Springer, 1972, §18.
+* O. Endler, _Valuation theory_, Springer, 1972, §18.
 -/
 
 public section
@@ -66,18 +74,20 @@ namespace Subgroup
 
 variable {G : Type*} [CommGroup G] [LinearOrder G] (H : Subgroup G)
 
-/-- The **initial values** of a subgroup `H` of a linearly ordered commutative group `G`: the
-elements `γ ∈ G` with `γ ≤ 1` and `α < γ` for every `α ∈ H` with `α < 1`. In additive notation,
-these are the `γ ≥ 0` below every positive element of `H`. -/
+/-- The *initial values* of a subgroup {lean}`H` of a linearly ordered commutative group {lean}`G`:
+the elements $`\gamma \in G` with $`\gamma \le 1` and $`\alpha < \gamma` for every $`\alpha \in H`
+with $`\alpha < 1`. In additive notation, these are the $`\gamma \ge 0` below every positive element
+of {lean}`H`. -/
 def initialValues : Set G :=
   {γ | γ ≤ 1 ∧ ∀ α ∈ H, α < 1 → α < γ}
 
-/-- The **initial index** `ε(G | H)` of a subgroup `H` of a linearly ordered commutative group
-`G`: the number of initial values (`Subgroup.initialValues`), `0` when there are infinitely many. -/
+/-- The *initial index* $`\varepsilon(G | H)` of a subgroup {lean}`H` of a linearly ordered
+commutative group {lean}`G`: the number of initial values ({name}`Subgroup.initialValues`), $`0`
+when there are infinitely many. -/
 noncomputable def initialIndex : ℕ :=
   H.initialValues.ncard
 
-/-- The defining formula of `Subgroup.initialIndex`. -/
+/-- The defining formula of {name}`Subgroup.initialIndex`. -/
 theorem initialIndex_def : H.initialIndex = H.initialValues.ncard := (rfl)
 
 variable {H}
@@ -88,14 +98,14 @@ theorem mem_initialValues_iff {γ : G} :
   Iff.rfl
 
 variable (H) in
-/-- The element `1` is an initial value. -/
+/-- The element $`1` is an initial value. -/
 theorem one_mem_initialValues : 1 ∈ H.initialValues :=
   ⟨le_rfl, fun _ _ h ↦ h⟩
 
 variable [IsOrderedMonoid G]
 
-/-- **An initial value is the largest element `≤ 1` in its class.** If `γ` is an initial value and
-`δ ≤ 1` lies in the same class of `G / H`, then `δ ≤ γ`. -/
+/-- *An initial value is the largest element $`\le 1` in its class.* If {lean}`γ` is an initial
+value and $`\delta \le 1` lies in the same class of $`G / H`, then $`\delta \le \gamma`. -/
 theorem le_of_mem_initialValues {γ δ : G} (hγ : γ ∈ H.initialValues) (hδ : δ ≤ 1)
     (h : (γ : G ⧸ H) = δ) : δ ≤ γ := by
   rw [QuotientGroup.eq] at h
@@ -106,19 +116,19 @@ theorem le_of_mem_initialValues {γ δ : G} (hγ : γ ∈ H.initialValues) (hδ 
   exact hδ.not_gt (by simpa using hα)
 
 variable (H) in
-/-- **Distinct initial values lie in distinct classes of `G / H`.** -/
+/-- *Distinct initial values lie in distinct classes of $`G / H`.* -/
 theorem injOn_mk_initialValues :
     Set.InjOn (QuotientGroup.mk : G → G ⧸ H) H.initialValues :=
   fun _ hγ _ hδ h ↦ le_antisymm (le_of_mem_initialValues hδ hγ.1 h.symm)
     (le_of_mem_initialValues hγ hδ.1 h)
 
-/-- The initial index is the number of classes of `G / H` containing an initial value. -/
+/-- The initial index is the number of classes of $`G / H` containing an initial value. -/
 private theorem initialIndex_eq_ncard_image :
     H.initialIndex = (QuotientGroup.mk '' H.initialValues : Set (G ⧸ H)).ncard :=
   (H.injOn_mk_initialValues).ncard_image.symm
 
-/-- **The initial index is the index when every class has an initial value.** If every class of
-`G / H` contains an initial value, then `ε(G | H) = [G : H]`. -/
+/-- *The initial index is the index when every class has an initial value.* If every class of
+$`G / H` contains an initial value, then $`\varepsilon(G | H) = [G : H]`. -/
 theorem initialIndex_eq_index_of_forall_exists
     (h : ∀ g : G, ∃ γ ∈ H.initialValues, (γ : G ⧸ H) = g) :
     H.initialIndex = H.index := by
@@ -133,25 +143,25 @@ section FiniteIndex
 variable [H.FiniteIndex]
 
 variable (H) in
-/-- If `[G : H]` is finite, then there are finitely many initial values. -/
+/-- If $`[G : H]` is finite, then there are finitely many initial values. -/
 theorem finite_initialValues : H.initialValues.Finite :=
   Set.Finite.of_finite_image (Set.toFinite _) H.injOn_mk_initialValues
 
 variable (H) in
-/-- **The initial index is positive** when `[G : H]` is finite: `1 ≤ ε(G | H)`. -/
+/-- *The initial index is positive* when $`[G : H]` is finite: $`1 \le \varepsilon(G | H)`. -/
 theorem initialIndex_pos : 0 < H.initialIndex :=
   (Set.ncard_pos H.finite_initialValues).2 ⟨1, H.one_mem_initialValues⟩
 
 variable (H) in
-/-- **The initial index is at most the index**: `ε(G | H) ≤ [G : H]` when the latter is
+/-- *The initial index is at most the index*: $`\varepsilon(G | H) \le [G : H]` when the latter is
 finite. -/
 theorem initialIndex_le_index : H.initialIndex ≤ H.index := by
   rw [initialIndex_eq_ncard_image, index_eq_card]
   exact Set.ncard_le_card _
 
-/-- **When the initial index is the index** (Cutkosky–Novacoski, Proposition 3.3). If `[G : H]`
-is finite, then `ε(G | H) = [G : H]` exactly when every class of `G / H` contains an initial
-value. -/
+/-- *When the initial index is the index* (Cutkosky–Novacoski, Proposition 3.3). If $`[G : H]` is
+finite, then $`\varepsilon(G | H) = [G : H]` exactly when every class of $`G / H` contains an
+initial value. -/
 theorem initialIndex_eq_index_iff :
     H.initialIndex = H.index ↔ ∀ g : G, ∃ γ ∈ H.initialValues, (γ : G ⧸ H) = g := by
   refine ⟨fun h g ↦ ?_, initialIndex_eq_index_of_forall_exists⟩
@@ -159,10 +169,11 @@ theorem initialIndex_eq_index_iff :
   have huniv := not_ne_iff.1 fun hne ↦ (Set.ncard_lt_card hne).ne h
   exact (Set.mem_image ..).1 (Set.eq_univ_iff_forall.1 huniv _)
 
-/-- **When the initial index is the index, by covering** (Cutkosky–Novacoski,
-Proposition 3.3(ii)). If `[G : H]` is finite, then `ε(G | H) = [G : H]` exactly when there are
-finitely many elements `γᵢ ≤ 1` of `G` such that every element `γ ≤ 1` of `G` is `γᵢ * α` for
-some `i` and some `α ≤ 1` in `H`. In additive notation, `G_{≥ 0} = ⋃ᵢ (γᵢ + H_{≥ 0})`. -/
+/-- *When the initial index is the index, by covering* (Cutkosky–Novacoski, Proposition 3.3(ii)). If
+$`[G : H]` is finite, then $`\varepsilon(G | H) = [G : H]` exactly when there are finitely many
+elements $`\gamma_i \le 1` of {lean}`G` such that every element $`\gamma \le 1` of {lean}`G` is
+$`\gamma_i \cdot \alpha` for some $`i` and some $`\alpha \le 1` in {lean}`H`. In additive notation,
+$`G_{\ge 0} = \bigcup_i (\gamma_i + H_{\ge 0})`. -/
 theorem initialIndex_eq_index_iff_exists_finset :
     H.initialIndex = H.index ↔
       ∃ s : Finset G, (∀ g ∈ s, g ≤ 1) ∧
@@ -202,9 +213,9 @@ end FiniteIndex
 
 section Torsion
 
-/-- **The initial index over a densely ordered subgroup is `1`.** If `H` is densely ordered, that
-is, has no largest element below `1` (in additive notation, no least positive element), and
-`G / H` is torsion, then `ε(G | H) = 1`. -/
+/-- *The initial index over a densely ordered subgroup is $`1`.* If {lean}`H` is densely ordered,
+that is, has no largest element below $`1` (in additive notation, no least positive element), and
+$`G / H` is torsion, then $`\varepsilon(G | H) = 1`. -/
 theorem initialIndex_eq_one_of_denselyOrdered [DenselyOrdered H] (ht : IsMulTorsion (G ⧸ H)) :
     H.initialIndex = 1 := by
   rw [initialIndex_def, Set.ncard_eq_one]
@@ -222,8 +233,8 @@ theorem initialIndex_eq_one_of_denselyOrdered [DenselyOrdered H] (ht : IsMulTors
   rw [inv_pow, inv_lt] at h1
   exact h1.not_gt h2
 
-/-- **The initial index over a cyclic subgroup is the index.** If `H` is cyclic and `G / H` is
-torsion, then `ε(G | H) = [G : H]`. -/
+/-- *The initial index over a cyclic subgroup is the index.* If {lean}`H` is cyclic and $`G / H` is
+torsion, then $`\varepsilon(G | H) = [G : H]`. -/
 theorem initialIndex_eq_index_of_isCyclic [IsCyclic H] (ht : IsMulTorsion (G ⧸ H)) :
     H.initialIndex = H.index := by
   -- A generator `a ≥ 1` of `H`.

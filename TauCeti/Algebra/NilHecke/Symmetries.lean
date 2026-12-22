@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.NilHecke.Concatenation
 import TauCeti.GroupTheory.SpecificGroups.Braid.Basic
 
+set_option doc.verso true
+
 /-!
 # Diagram reflections of the nilHecke algebra
 
@@ -15,20 +17,22 @@ Reflection across a horizontal line fixes dots and crossings and reverses multip
 It gives an involutive algebra equivalence with the opposite algebra, allowing left and right
 nilHecke module statements to be transported to each other.
 
-Reversing the order of the strands gives a second involution, sending `x i` to `x i.rev`
-and `d r` to `-d r.rev`. Negating crossings compensates for the sign change in the
-dot-crossing relations under index reversal.
-The two reflections commute. Both constructions use the presentation over an arbitrary
-commutative coefficient ring, including zero strands and rings with zero divisors.
+Reversing the order of the strands gives a second involution, sending $`x(i)` to
+$`x(\operatorname{rev}(i))` and $`d(r)` to $`-d(\operatorname{rev}(r))`. Negating crossings
+compensates for the sign change in the dot-crossing relations under index reversal. The two
+reflections commute. Both constructions use the presentation over an arbitrary commutative
+coefficient ring, including zero strands and rings with zero divisors.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.1, for the two commuting diagram reflections, and §2.2, for the nilHecke presentation.
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.2.
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.2.
 * The opposite-algebra and generator-extensionality construction follows the existing
-  `TauCeti.InfiniteTypeAHeckeAlgebra.reverseOpEquiv` and
-  `TauCeti.TypeAHeckeAlgebra.strandRevEquiv` constructions.
+  {name (scope := "TauCeti.Algebra.TypeAHeckeAlgebra.Reverse")}`TauCeti.InfiniteTypeAHeckeAlgebra.reverseOpEquiv`
+  and
+  {name (scope := "TauCeti.Algebra.TypeAHeckeAlgebra.Turnover")}`TauCeti.TypeAHeckeAlgebra.strandRevEquiv`
+  constructions.
 -/
 
 public section

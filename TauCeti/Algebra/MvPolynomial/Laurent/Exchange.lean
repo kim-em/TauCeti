@@ -19,7 +19,7 @@ set_option doc.verso true
 # Regular exchange in a Laurent chart
 
 For a Laurent polynomial $`E` in the variables other than $`i`, the substitution
-`X i ↦ E * (X i)⁻¹` fixes $`E` and is its own inverse after inverting $`E`. If $`E`
+$`X_i \mapsto E \cdot X_i^{-1}` fixes $`E` and is its own inverse after inverting $`E`. If $`E`
 is regular, this gives an involution of the total quotient semiring of the Laurent
 ring. The commutative exchange substitution is used in Berenstein, Fomin and
 Zelevinsky, _Cluster algebras III: Upper bounds and double Bruhat cells_, §4.
@@ -94,7 +94,7 @@ private theorem exchangeAwayHom_comp :
   · rw [exchangeAwayHom_algebraMap, exchangeAwayEval_X_of_ne i E hj,
       exchangeAwayHom_algebraMap, exchangeAwayEval_X_of_ne i E hj]
 
-/-- In the Laurent ring with {lean}`E` inverted, exchanging `X i` with `E * (X i)⁻¹` is an
+/-- In the Laurent ring with {lean}`E` inverted, exchanging $`X_i` with $`E \cdot X_i^{-1}` is an
 involutive algebra automorphism. -/
 noncomputable def exchangeAwayEquiv : A ≃ₐ[R] A :=
   AlgEquiv.ofAlgHom (exchangeAwayHom i E) (exchangeAwayHom i E)

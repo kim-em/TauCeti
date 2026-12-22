@@ -14,41 +14,45 @@ import TauCeti.Algebra.MvPolynomial.NewtonPolytope
 import TauCeti.Algebra.Order.Ring.SchurInequality
 import TauCeti.Algebra.Ring.IsFormallyReal
 import TauCeti.Algebra.Ring.SumsOfSquares
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Robinson's form is not a sum of squares
 
 Robinson's form
-`R(x, y, z) = x⁶ + y⁶ + z⁶ − (x⁴y² + x²y⁴ + x⁴z² + x²z⁴ + y⁴z² + y²z⁴) + 3x²y²z²`
-(`TauCeti.robinson`) is a form of degree `6` in three variables. It is nonnegative over every
-linearly ordered commutative ring, such as `ℝ` (`TauCeti.eval_robinson_nonneg`): with `u = x²`,
-`v = y²`, `w = z²` it is Schur's expression
-`u (u − v)(u − w) + v (v − u)(v − w) + w (w − u)(w − v)`. But it is not a sum of squares of
-polynomials (`TauCeti.not_isSumSq_robinson`).
+$`R(x, y, z) = x^6 + y^6 + z^6 - (x^4y^2 + x^2y^4 + x^4z^2 + x^2z^4 + y^4z^2 + y^2z^4) + 3x^2y^2z^2`
+({forward}`TauCeti.robinson`) is a form of degree $`6` in three variables. It is nonnegative over
+every linearly ordered commutative ring, such as $`\mathbb{R}`
+({forward}`TauCeti.eval_robinson_nonneg`): with $`u = x^2`, $`v = y^2`, $`w = z^2` it is Schur's
+expression $`u (u - v)(u - w) + v (v - u)(v - w) + w (w - u)(w - v)`. But it is not a sum of squares
+of polynomials ({forward}`TauCeti.not_isSumSq_robinson`).
 
-The proof follows Robinson. `R` vanishes on the ten points
-`(1, ±1, ±1)`, `(1, ±1, 0)`, `(1, 0, ±1)` and `(0, 1, ±1)`. If `R = ∑ₖ qₖ²`, every `qₖ` is a form
-of degree `3`, since `R` is a form of degree `6`
-(`MvPolynomial.isHomogeneous_of_isHomogeneous_sum_sq`), and every `qₖ` vanishes at the ten points,
-since a sum of squares vanishes only where each square does. The values of the ten cubic monomials
-at the ten points form a nonsingular matrix, so every `qₖ` is `0`, and then so is `R`, which is
-false. The argument works over every nontrivial formally real coefficient ring, such as `ℚ` or `ℝ`.
+The proof follows Robinson. $`R` vanishes on the ten points $`(1, \pm1, \pm1)`, $`(1, \pm1, 0)`,
+$`(1, 0, \pm1)` and $`(0, 1, \pm1)`. If $`R = \sum_k q_k^2`, every $`q_k` is a form of degree $`3`,
+since $`R` is a form of degree $`6` ({name}`MvPolynomial.isHomogeneous_of_isHomogeneous_sum_sq`),
+and every $`q_k` vanishes at the ten points, since a sum of squares vanishes only where each square
+does. The values of the ten cubic monomials at the ten points form a nonsingular matrix, so every
+$`q_k` is $`0`, and then so is $`R`, which is false. The argument works over every nontrivial
+formally real coefficient ring, such as $`\mathbb{Q}` or $`\mathbb{R}`.
 
 ## Main definitions
 
-* `TauCeti.robinson R`: Robinson's form in `MvPolynomial (Fin 3) R`.
+* {forward}`TauCeti.robinson` applied to $`R`: Robinson's form in
+  $`\operatorname{MvPolynomial}(\operatorname{Fin}(3), R)`.
 
 ## Main results
 
-* `TauCeti.isHomogeneous_robinson`: Robinson's form is a form of degree `6`.
-* `TauCeti.eval_robinson_nonneg`: Robinson's form is nonnegative.
-* `TauCeti.not_isSumSq_robinson`: Robinson's form is not a sum of squares.
+* {forward}`TauCeti.isHomogeneous_robinson`: Robinson's form is a form of degree $`6`.
+* {forward}`TauCeti.eval_robinson_nonneg`: Robinson's form is nonnegative.
+* {forward}`TauCeti.not_isSumSq_robinson`: Robinson's form is not a sum of squares.
 
 ## References
 
-* R. M. Robinson, *Some definite polynomials which are not sums of squares of real polynomials*,
-  in *Selected questions of algebra and logic*, Nauka, Novosibirsk, 1973, 264–282.
-* B. Reznick, *Some concrete aspects of Hilbert's 17th problem*, in *Real algebraic geometry and
+* R. M. Robinson, _Some definite polynomials which are not sums of squares of real polynomials_,
+  in _Selected questions of algebra and logic_, Nauka, Novosibirsk, 1973, 264–282.
+* B. Reznick, _Some concrete aspects of Hilbert's 17th problem_, in *Real algebraic geometry and
   ordered structures*, Contemp. Math. 253 (2000), 251–272, §4b.
 -/
 
@@ -61,8 +65,9 @@ namespace TauCeti
 variable (R : Type*) [CommRing R]
 
 /-- Robinson's form
-`x⁶ + y⁶ + z⁶ − (x⁴y² + x²y⁴ + x⁴z² + x²z⁴ + y⁴z² + y²z⁴) + 3x²y²z²`, in the variables `x = X 0`,
-`y = X 1` and `z = X 2`. -/
+$`x^6 + y^6 + z^6 - (x^4y^2 + x^2y^4 + x^4z^2 + x^2z^4 + y^4z^2 + y^2z^4) + 3x^2y^2z^2`, in the
+variables $`x` = {lean}`(X 0 : MvPolynomial (Fin 3) R)`, $`y` =
+{lean}`(X 1 : MvPolynomial (Fin 3) R)` and $`z` = {lean}`(X 2 : MvPolynomial (Fin 3) R)`. -/
 noncomputable def robinson : MvPolynomial (Fin 3) R :=
   X 0 ^ 6 + X 1 ^ 6 + X 2 ^ 6 - (X 0 ^ 4 * X 1 ^ 2 + X 0 ^ 2 * X 1 ^ 4 + X 0 ^ 4 * X 2 ^ 2 +
     X 0 ^ 2 * X 2 ^ 4 + X 1 ^ 4 * X 2 ^ 2 + X 1 ^ 2 * X 2 ^ 4) + 3 * X 0 ^ 2 * X 1 ^ 2 * X 2 ^ 2
@@ -79,7 +84,7 @@ theorem eval_robinson (x : Fin 3 → R) :
       3 * x 0 ^ 2 * x 1 ^ 2 * x 2 ^ 2 := by
   simp [robinson]
 
-/-- Robinson's form is a form of degree `6`. -/
+/-- Robinson's form is a form of degree $`6`. -/
 theorem isHomogeneous_robinson : (robinson R).IsHomogeneous 6 := by
   have h (a b c : ℕ) : (X 0 ^ a * X 1 ^ b * X 2 ^ c : MvPolynomial (Fin 3) R).IsHomogeneous
       (a + b + c) :=
@@ -92,8 +97,8 @@ theorem isHomogeneous_robinson : (robinson R).IsHomogeneous 6 := by
 
 variable {R}
 
-/-- **Robinson's form is nonnegative.** With `u = x²`, `v = y²`, `w = z²` it is
-`u (u − v)(u − w) + v (v − u)(v − w) + w (w − u)(w − v)`, which is nonnegative by Schur's
+/-- *Robinson's form is nonnegative.* With $`u = x^2`, $`v = y^2`, $`w = z^2` it is
+$`u (u - v)(u - w) + v (v - u)(v - w) + w (w - u)(w - v)`, which is nonnegative by Schur's
 inequality. -/
 theorem eval_robinson_nonneg [LinearOrder R] [IsStrictOrderedRing R] (x : Fin 3 → R) :
     0 ≤ eval x (robinson R) := by
@@ -101,7 +106,7 @@ theorem eval_robinson_nonneg [LinearOrder R] [IsStrictOrderedRing R] (x : Fin 3 
   rw [eval_robinson]
   ring
 
-/-- A form of degree `3` in three variables is a combination of the ten cubic monomials. -/
+/-- A form of degree $`3` in three variables is a combination of the ten cubic monomials. -/
 private theorem exists_eq_of_isHomogeneous_three {q : MvPolynomial (Fin 3) R}
     (hq : q.IsHomogeneous 3) :
     ∃ c : ℕ → ℕ → ℕ → R, q = C (c 3 0 0) * X 0 ^ 3 + C (c 0 3 0) * X 1 ^ 3 +
@@ -145,10 +150,10 @@ private theorem exists_eq_of_isHomogeneous_three {q : MvPolynomial (Fin 3) R}
 
 variable [IsFormallyReal R]
 
-/-- A form of degree `3` in three variables that vanishes wherever Robinson's form does is `0`.
-Robinson's form vanishes at `(1, ±1, 0)`, `(1, 0, ±1)`, `(0, 1, ±1)` and `(1, ±1, ±1)`, and the
-values there of the ten cubic monomials form a nonsingular matrix: four times each coefficient is
-a combination of the ten values. -/
+/-- A form of degree $`3` in three variables that vanishes wherever Robinson's form does is $`0`.
+Robinson's form vanishes at $`(1, \pm1, 0)`, $`(1, 0, \pm1)`, $`(0, 1, \pm1)` and
+$`(1, \pm1, \pm1)`, and the values there of the ten cubic monomials form a nonsingular matrix: four
+times each coefficient is a combination of the ten values. -/
 private theorem eq_zero_of_isHomogeneous_three {q : MvPolynomial (Fin 3) R}
     (hq : q.IsHomogeneous 3) (h : ∀ x, eval x (robinson R) = 0 → eval x q = 0) : q = 0 := by
   obtain ⟨c, rfl⟩ := exists_eq_of_isHomogeneous_three hq
@@ -182,8 +187,8 @@ private theorem eq_zero_of_isHomogeneous_three {q : MvPolynomial (Fin 3) R}
   have h111 := h4 (a := c 1 1 1) (by linear_combination E₇ - E₈ - E₉ + E₁₀)
   simp [h300, h030, h003, h210, h201, h120, h021, h102, h012, h111]
 
-/-- **Robinson's form is not a sum of squares** (Robinson 1973; Reznick 2000, §4b), over any
-nontrivial formally real coefficient ring, such as `ℝ`. -/
+/-- *Robinson's form is not a sum of squares* (Robinson 1973; Reznick 2000, §4b), over any
+nontrivial formally real coefficient ring, such as $`\mathbb{R}`. -/
 theorem not_isSumSq_robinson [Nontrivial R] : ¬ IsSumSq (robinson R) := by
   intro h
   obtain ⟨m, q, hq⟩ := isSumSq_iff_exists_eq_sum_sq.1 h

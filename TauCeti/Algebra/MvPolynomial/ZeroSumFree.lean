@@ -8,15 +8,17 @@ module
 public import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
 public import Mathlib.Algebra.MvPolynomial.Eval
 
+set_option doc.verso true
+
 /-!
 # Evaluating polynomials without cancellation
 
-Let `S` be a commutative semiring in which a sum vanishes only when every summand does, spelled
-`Subsingleton (AddUnits S)`. Evaluating a polynomial at non-zero-divisors of `S` then involves no
-cancellation: the value vanishes only for the zero polynomial, provided the coefficient map
-reflects zero. For natural-coefficient polynomials evaluated at units of a zero-sum-free
-semifield, every nonzero polynomial thus takes a unit value, which is what lets evaluation
-extend to fractions of such polynomials.
+Let $`S` be a commutative semiring in which a sum vanishes only when every summand does, spelled
+{name}`Subsingleton` ({name}`AddUnits` $`S`). Evaluating a polynomial at non-zero-divisors of $`S`
+then involves no cancellation: the value vanishes only for the zero polynomial, provided the
+coefficient map reflects zero. For natural-coefficient polynomials evaluated at units of a
+zero-sum-free semifield, every nonzero polynomial thus takes a unit value, which is what lets
+evaluation extend to fractions of such polynomials.
 -/
 
 public section

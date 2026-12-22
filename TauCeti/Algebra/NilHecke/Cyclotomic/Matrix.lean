@@ -13,6 +13,9 @@ public import Mathlib.RingTheory.Ideal.Quotient.Operations
 
 import TauCeti.RingTheory.Ideal.Operations
 import TauCeti.LinearAlgebra.Matrix.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix reduction of cyclotomic nilHecke algebras
@@ -32,12 +35,12 @@ its quotient over the original coefficients.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2, for the nilHecke matrix algebra.
 * S.-J. Kang and M. Kashiwara, *Categorification of highest weight modules via
   Khovanov–Lauda–Rouquier algebras*, §4, for the cyclotomic quotient.
 
-The ideal correspondence is Mathlib's `TwoSidedIdeal.orderIsoMatrix`.
+The ideal correspondence is Mathlib's {name}`TwoSidedIdeal.orderIsoMatrix`.
 -/
 
 public section
@@ -51,7 +54,7 @@ open MvPolynomial
 variable (R : Type*) [CommRing R] (n ℓ : ℕ)
 
 /-- The ideal of symmetric coefficients of the cyclotomic matrix relation. It is generated
-by the entries of the dot-power matrices, as in `cyclotomicCoefficientIdeal_eq_span`. -/
+by the entries of the dot-power matrices, as in {forward}`cyclotomicCoefficientIdeal_eq_span`. -/
 def cyclotomicCoefficientIdeal : Ideal (symmetricSubalgebra (Fin n) R) :=
   ((TwoSidedIdeal.equivMatrix (n := ArtinExponent n)).symm
     ((matrixAlgEquiv R n).toRingEquiv.mapTwoSidedIdeal (cyclotomicIdeal R n ℓ))).asIdeal

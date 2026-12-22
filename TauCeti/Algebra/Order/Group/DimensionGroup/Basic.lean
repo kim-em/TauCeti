@@ -13,50 +13,54 @@ public import Mathlib.Algebra.Order.Pi
 public import Mathlib.Order.Directed
 import Mathlib.Tactic.Abel
 import TauCeti.Algebra.Order.Monoid.Submonoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riesz interpolation, unperforation and dimension groups
 
-A *dimension group* is a directed, unperforated, partially ordered abelian group with the Riesz
-interpolation property. By the Effros–Handelman–Shen theorem the countable dimension groups
-are exactly the sequential positive inductive limits of the simplicial groups `ℤʳ`; they are
-also exactly the ordered `K₀`-groups of AF C⋆-algebras.
-This file sets up the three defining properties and the equivalent forms of interpolation used
-to manipulate positive elements.
+A _dimension group_ is a directed, unperforated, partially ordered abelian group with the Riesz
+interpolation property. By the Effros–Handelman–Shen theorem the countable dimension groups are
+exactly the sequential positive inductive limits of the simplicial groups $`\mathbb{Z}^r`; they are
+also exactly the ordered $`K_0`-groups of AF C⋆-algebras. This file sets up the three defining
+properties and the equivalent forms of interpolation used to manipulate positive elements.
 
 ## Main definitions
 
-* `TauCeti.HasRieszInterpolation G`: whenever `a₁, a₂ ≤ b₁, b₂` there is `c` with
-  `aᵢ ≤ c ≤ bⱼ` for all `i, j`.
-* `TauCeti.IsUnperforated G`: `0 ≤ n • g` with `n ≠ 0` forces `0 ≤ g`.
-* `TauCeti.IsDimensionGroup G`: directed, unperforated, with Riesz interpolation.
+* {forward}`TauCeti.HasRieszInterpolation` $`G`: whenever $`a_1, a_2 \le b_1, b_2` there is $`c`
+  with $`a_i \le c \le b_j` for all $`i, j`.
+* {forward}`TauCeti.IsUnperforated` $`G`: $`0 \le n \cdot g` with $`n \ne 0` forces $`0 \le g`.
+* {forward}`TauCeti.IsDimensionGroup` $`G`: directed, unperforated, with Riesz interpolation.
 
 ## Main results
 
-* `TauCeti.hasRieszInterpolation_iff_decomposition`: in a preordered abelian group,
-  interpolation is equivalent to the Riesz decomposition property: `0 ≤ g ≤ a + b` with
-  `0 ≤ a, b` splits as `g = g₁ + g₂` with `0 ≤ g₁ ≤ a` and `0 ≤ g₂ ≤ b`.
-* `TauCeti.hasRieszInterpolation_iff_refinement`: both are equivalent to Riesz refinement of
-  equal sums of two positive elements.
-* `TauCeti.HasRieszInterpolation.exists_decomposition_sum`: decomposition below a finite sum.
-* `TauCeti.HasRieszInterpolation.exists_refinement_sum`: common refinement of two equal finite
-  sums of positive elements.
-* `TauCeti.HasRieszInterpolation.mem_addSubmonoidClosure_of_nonneg_of_le`: under Riesz
+* {forward}`TauCeti.hasRieszInterpolation_iff_decomposition`: in a preordered abelian group,
+  interpolation is equivalent to the Riesz decomposition property: $`0 \le g \le a + b` with
+  $`0 \le a, b` splits as $`g = g_1 + g_2` with $`0 \le g_1 \le a` and $`0 \le g_2 \le b`.
+* {forward}`TauCeti.hasRieszInterpolation_iff_refinement`: both are equivalent to Riesz refinement
+  of equal sums of two positive elements.
+* {forward}`TauCeti.HasRieszInterpolation.exists_decomposition_sum`: decomposition below a finite
+  sum.
+* {forward}`TauCeti.HasRieszInterpolation.exists_refinement_sum`: common refinement of two equal
+  finite sums of positive elements.
+* {forward}`TauCeti.HasRieszInterpolation.mem_addSubmonoidClosure_of_nonneg_of_le`: under Riesz
   interpolation, the additive submonoid closure of a hereditary nonnegative set is hereditary.
-* `TauCeti.IsUnperforated.hasUniqueDiv`: an unperforated group is torsion-free.
-* `TauCeti.IsDimensionGroup.of_linearOrder`, `TauCeti.IsDimensionGroup.pi`: linearly ordered
-  groups and their products, in particular the simplicial groups `ℤʳ`, are dimension groups.
+* {forward}`TauCeti.IsUnperforated.hasUniqueDiv`: an unperforated group is torsion-free.
+* {forward}`TauCeti.IsDimensionGroup.of_linearOrder`, {forward}`TauCeti.IsDimensionGroup.pi`:
+  linearly ordered groups and their products, in particular the simplicial groups $`\mathbb{Z}^r`,
+  are dimension groups.
 
 The equivalences of interpolation with decomposition and with refinement hold in every
 preordered abelian group; neither antisymmetry nor directedness is needed.
 
 ## References
 
-* K. R. Goodearl, *Partially ordered abelian groups with interpolation*, Mathematical Surveys
+* K. R. Goodearl, _Partially ordered abelian groups with interpolation_, Mathematical Surveys
   and Monographs 20, AMS, 1986, Chapter 2, Proposition 2.1.
 * E. G. Effros, D. E. Handelman and C.-L. Shen, *Dimension groups and their affine
   representations*, American Journal of Mathematics 102 (1980), 385–407.
-* M. Rørdam, *Classification of nuclear C⋆-algebras*, Encyclopaedia of Mathematical Sciences
+* M. Rørdam, _Classification of nuclear C⋆-algebras_, Encyclopaedia of Mathematical Sciences
   126, Springer, 2002, §1.4.
 -/
 
@@ -66,15 +70,16 @@ namespace TauCeti
 
 section Defs
 
-/-- The Riesz interpolation property of a relation `≤`: whenever `a₁ ≤ b₁`, `a₁ ≤ b₂`,
-`a₂ ≤ b₁` and `a₂ ≤ b₂`, some `c` satisfies `aᵢ ≤ c ≤ bⱼ` for all `i, j`. Every
-join-semilattice has it, but it is strictly weaker than a lattice order. -/
+/-- The Riesz interpolation property of a relation {lean}`((· ≤ ·) : G → G → Prop)`: whenever
+$`a_1 \le b_1`, $`a_1 \le b_2`, $`a_2 \le b_1` and $`a_2 \le b_2`, some $`c` satisfies
+$`a_i \le c \le b_j` for all $`i, j`. Every join-semilattice has it, but it is strictly weaker than
+a lattice order. -/
 def HasRieszInterpolation (G : Type*) [LE G] : Prop :=
   ∀ a₁ a₂ b₁ b₂ : G, a₁ ≤ b₁ → a₁ ≤ b₂ → a₂ ≤ b₁ → a₂ ≤ b₂ →
     ∃ c, a₁ ≤ c ∧ a₂ ≤ c ∧ c ≤ b₁ ∧ c ≤ b₂
 
-/-- A preordered abelian group is unperforated when `0 ≤ n • g` for some `n ≠ 0`
-forces `0 ≤ g`. -/
+/-- A preordered abelian group is unperforated when $`0 \le n \cdot g` for some $`n \ne 0`
+forces $`0 \le g`. -/
 def IsUnperforated (G : Type*) [AddCommGroup G] [Preorder G] : Prop :=
   ∀ ⦃n : ℕ⦄, n ≠ 0 → ∀ ⦃g : G⦄, 0 ≤ n • g → 0 ≤ g
 
@@ -89,14 +94,14 @@ structure IsDimensionGroup (G : Type*) [AddCommGroup G] [PartialOrder G] [IsOrde
   /-- A dimension group has Riesz interpolation. -/
   hasRieszInterpolation : HasRieszInterpolation G
 
-/-- Unfolding lemma for `HasRieszInterpolation`. -/
+/-- Unfolding lemma for {name}`HasRieszInterpolation`. -/
 theorem hasRieszInterpolation_iff (G : Type*) [LE G] :
     HasRieszInterpolation G ↔
       ∀ a₁ a₂ b₁ b₂ : G, a₁ ≤ b₁ → a₁ ≤ b₂ → a₂ ≤ b₁ → a₂ ≤ b₂ →
         ∃ c, a₁ ≤ c ∧ a₂ ≤ c ∧ c ≤ b₁ ∧ c ≤ b₂ :=
   Iff.rfl
 
-/-- Unfolding lemma for `IsUnperforated`. -/
+/-- Unfolding lemma for {name}`IsUnperforated`. -/
 theorem isUnperforated_iff (G : Type*) [AddCommGroup G] [Preorder G] :
     IsUnperforated G ↔ ∀ ⦃n : ℕ⦄, n ≠ 0 → ∀ ⦃g : G⦄, 0 ≤ n • g → 0 ≤ g :=
   Iff.rfl
@@ -115,7 +120,7 @@ theorem exists_ge_ge_le_le (h : HasRieszInterpolation G) {a₁ a₂ b₁ b₂ : 
     ∃ c, a₁ ≤ c ∧ a₂ ≤ c ∧ c ≤ b₁ ∧ c ≤ b₂ :=
   h a₁ a₂ b₁ b₂ h₁₁ h₁₂ h₂₁ h₂₂
 
-/-- A join-semilattice has Riesz interpolation, with interpolant `a₁ ⊔ a₂`. -/
+/-- A join-semilattice has Riesz interpolation, with interpolant $`a_1 \sqcup a_2`. -/
 theorem of_semilatticeSup {G : Type*} [SemilatticeSup G] : HasRieszInterpolation G :=
   fun a₁ a₂ _ _ h₁₁ h₁₂ h₂₁ h₂₂ ↦
     ⟨a₁ ⊔ a₂, le_sup_left, le_sup_right, sup_le h₁₁ h₂₁, sup_le h₁₂ h₂₂⟩
@@ -133,8 +138,8 @@ section OrderedGroup
 
 variable {G : Type*} [AddCommGroup G]
 
-/-- **Riesz decomposition**: under interpolation, `0 ≤ g ≤ a + b` with `0 ≤ a` and `0 ≤ b`
-splits as `g = g₁ + g₂` with `0 ≤ g₁ ≤ a` and `0 ≤ g₂ ≤ b`. -/
+/-- *Riesz decomposition*: under interpolation, $`0 \le g \le a + b` with $`0 \le a` and $`0 \le b`
+splits as $`g = g_1 + g_2` with $`0 \le g_1 \le a` and $`0 \le g_2 \le b`. -/
 theorem exists_decomposition [Preorder G] [IsOrderedAddMonoid G] (h : HasRieszInterpolation G)
     {a b g : G} (ha : 0 ≤ a) (hb : 0 ≤ b) (hg : 0 ≤ g) (hgab : g ≤ a + b) :
     ∃ g₁ g₂, 0 ≤ g₁ ∧ g₁ ≤ a ∧ 0 ≤ g₂ ∧ g₂ ≤ b ∧ g₁ + g₂ = g := by
@@ -142,8 +147,9 @@ theorem exists_decomposition [Preorder G] [IsOrderedAddMonoid G] (h : HasRieszIn
     h.exists_ge_ge_le_le ha hg (sub_le_iff_le_add.2 hgab) (sub_le_self g hb)
   exact ⟨c, g - c, h0c, hca, sub_nonneg.2 hcg, sub_le_comm.1 hc, add_sub_cancel c g⟩
 
-/-- Riesz decomposition below a finite sum: under interpolation, `0 ≤ g ≤ ∑ i ∈ s, a i` with
-every `a i` positive splits as `g = ∑ i ∈ s, f i` with `0 ≤ f i ≤ a i`. -/
+/-- Riesz decomposition below a finite sum: under interpolation, {lean}`0 ≤ g` and
+{lean}`g ≤ ∑ i ∈ s, a i` with every $`a(i)` positive splits as $`g = \sum_{i \in s} f(i)` with
+$`0 \le f i \le a i`. -/
 theorem exists_decomposition_sum [PartialOrder G] [IsOrderedAddMonoid G]
     (h : HasRieszInterpolation G) {ι : Type*} (s : Finset ι)
     {a : ι → G} (ha : ∀ i ∈ s, 0 ≤ a i) {g : G} (hg : 0 ≤ g) (hgs : g ≤ ∑ i ∈ s, a i) :
@@ -166,9 +172,9 @@ theorem exists_decomposition_sum [PartialOrder G] [IsOrderedAddMonoid G]
         exact hf i hi
     · rw [Finset.sum_cons, Finset.sum_update_of_notMem hj, Function.update_self, hfs]
 
-/-- **Riesz refinement of finite sums**: under interpolation, two equal finite sums
-`∑ i ∈ s, u i = ∑ k ∈ t, w k` of positive elements have a common positive refinement `x i k`,
-with `∑ k ∈ t, x i k = u i` and `∑ i ∈ s, x i k = w k`. -/
+/-- *Riesz refinement of finite sums*: under interpolation, two equal finite sums
+{lean}`∑ i ∈ s, u i = ∑ k ∈ t, w k` of positive elements have a common positive refinement
+$`x(i, k)`, with $`\sum_{k \in t} x(i, k) = u(i)` and $`\sum_{i \in s} x(i, k) = w(k)`. -/
 theorem exists_refinement_sum [PartialOrder G] [IsOrderedAddMonoid G]
     (h : HasRieszInterpolation G) {ι κ : Type*} (s : Finset ι) (t : Finset κ) {u : ι → G}
     {w : κ → G} (hu : ∀ i ∈ s, 0 ≤ u i) (hw : ∀ k ∈ t, 0 ≤ w k)
@@ -203,9 +209,9 @@ theorem exists_refinement_sum [PartialOrder G] [IsOrderedAddMonoid G]
         exact hxu i hi
     · rw [Finset.sum_cons, hxs, hxw k hk, Function.update_self, Pi.sub_apply, add_sub_cancel]
 
-/-- Under Riesz interpolation, if `S` is a hereditary set of nonnegative elements containing `0`,
-then any nonnegative element below an element of `AddSubmonoid.closure S` lies in
-`AddSubmonoid.closure S`. -/
+/-- Under Riesz interpolation, if {lean}`S` is a hereditary set of nonnegative elements containing
+$`0`, then any nonnegative element below an element of {lean}`AddSubmonoid.closure S` lies in
+{lean}`AddSubmonoid.closure S`. -/
 theorem mem_addSubmonoidClosure_of_nonneg_of_le_of_zero_mem [Preorder G] [IsOrderedAddMonoid G]
     (h : HasRieszInterpolation G) {S : Set G} (h0 : (0 : G) ∈ S)
     (hnonneg : ∀ ⦃s⦄, s ∈ S → 0 ≤ s) (hher : ∀ ⦃g s⦄, 0 ≤ g → g ≤ s → s ∈ S → g ∈ S)
@@ -220,9 +226,9 @@ theorem mem_addSubmonoidClosure_of_nonneg_of_le_of_zero_mem [Preorder G] [IsOrde
       (AddSubmonoid.nonneg_of_mem_closure hnonneg hy) hg hgx
     exact add_mem (ihx hg₁ hg₁x) (ihy hg₂ hg₂y)
 
-/-- Under Riesz interpolation in a partially ordered abelian group, if `S` is a hereditary set of
-nonnegative elements, then any nonnegative element below an element of `AddSubmonoid.closure S`
-lies in `AddSubmonoid.closure S`. -/
+/-- Under Riesz interpolation in a partially ordered abelian group, if {lean}`S` is a hereditary set
+of nonnegative elements, then any nonnegative element below an element of
+{lean}`AddSubmonoid.closure S` lies in {lean}`AddSubmonoid.closure S`. -/
 theorem mem_addSubmonoidClosure_of_nonneg_of_le [PartialOrder G] [IsOrderedAddMonoid G]
     (h : HasRieszInterpolation G) {S : Set G}
     (hnonneg : ∀ ⦃s⦄, s ∈ S → 0 ≤ s) (hher : ∀ ⦃g s⦄, 0 ≤ g → g ≤ s → s ∈ S → g ∈ S)
@@ -246,8 +252,8 @@ section RieszEquivalences
 
 variable {G : Type*} [AddCommGroup G] [Preorder G] [IsOrderedAddMonoid G]
 
-/-- Riesz decomposition gives Riesz refinement: decompose `x₁ ≤ y₁ + y₂` and take the
-complements in `y₁` and `y₂` as the second row. -/
+/-- Riesz decomposition gives Riesz refinement: decompose $`x_1 \le y_1 + y_2` and take the
+complements in {lean}`y₁` and {lean}`y₂` as the second row. -/
 private theorem exists_refinement_of_decomposition
     (hdec : ∀ a b g : G, 0 ≤ a → 0 ≤ b → 0 ≤ g → g ≤ a + b →
       ∃ g₁ g₂, 0 ≤ g₁ ∧ g₁ ≤ a ∧ 0 ≤ g₂ ∧ g₂ ≤ b ∧ g₁ + g₂ = g)
@@ -262,8 +268,9 @@ private theorem exists_refinement_of_decomposition
   rw [eq_sub_of_add_eq' hxy]
   abel
 
-/-- Riesz refinement gives interpolation: refine `(b₁ - a₁) + (b₂ - a₂) = (b₁ - a₂) + (b₂ - a₁)`
-and take the interpolant `a₁ + z₁₂ = a₂ + z₂₁ = b₁ - z₁₁ = b₂ - z₂₂`. -/
+/-- Riesz refinement gives interpolation: refine
+$`(b_1 - a_1) + (b_2 - a_2) = (b_1 - a_2) + (b_2 - a_1)` and take the interpolant
+$`a_1 + z_{12} = a_2 + z_{21} = b_1 - z_{11} = b_2 - z_{22}`. -/
 private theorem hasRieszInterpolation_of_refinement
     (h : ∀ x₁ x₂ y₁ y₂ : G, 0 ≤ x₁ → 0 ≤ x₂ → 0 ≤ y₁ → 0 ≤ y₂ → x₁ + x₂ = y₁ + y₂ →
       ∃ z₁₁ z₁₂ z₂₁ z₂₂ : G, 0 ≤ z₁₁ ∧ 0 ≤ z₁₂ ∧ 0 ≤ z₂₁ ∧ 0 ≤ z₂₂ ∧
@@ -282,8 +289,8 @@ private theorem hasRieszInterpolation_of_refinement
   exact ⟨a₁ + z₁₂, le_add_of_nonneg_right hz₁₂, c₂ ▸ le_add_of_nonneg_right hz₂₁,
     c₃ ▸ sub_le_self b₁ hz₁₁, c₄ ▸ sub_le_self b₂ hz₂₂⟩
 
-/-- **Riesz refinement**: under interpolation, two equal sums `x₁ + x₂ = y₁ + y₂` of positive
-elements have a common positive refinement `xᵢ = zᵢ₁ + zᵢ₂`, `yⱼ = z₁ⱼ + z₂ⱼ`. -/
+/-- *Riesz refinement*: under interpolation, two equal sums $`x_1 + x_2 = y_1 + y_2` of positive
+elements have a common positive refinement $`x_i = z_{i1} + z_{i2}`, $`y_j = z_{1j} + z_{2j}`. -/
 theorem HasRieszInterpolation.exists_refinement (h : HasRieszInterpolation G)
     {x₁ x₂ y₁ y₂ : G} (hx₁ : 0 ≤ x₁) (hx₂ : 0 ≤ x₂) (hy₁ : 0 ≤ y₁) (hy₂ : 0 ≤ y₂)
     (hxy : x₁ + x₂ = y₁ + y₂) :
@@ -319,12 +326,12 @@ namespace IsUnperforated
 
 variable {G : Type*} [AddCommGroup G]
 
-/-- In an unperforated group, `0 ≤ g` follows from `0 ≤ n • g` for any `n ≠ 0`. -/
+/-- In an unperforated group, $`0 \le g` follows from $`0 \le n \cdot g` for any $`n \ne 0`. -/
 theorem nonneg_of_nsmul_nonneg [Preorder G] (h : IsUnperforated G)
     {n : ℕ} (hn : n ≠ 0) {g : G} (hg : 0 ≤ n • g) : 0 ≤ g :=
   h hn hg
 
-/-- In an unperforated group, `0 ≤ n • g ↔ 0 ≤ g` for `n ≠ 0`. -/
+/-- In an unperforated group, $`0 \le n \cdot g \leftrightarrow 0 \le g` for $`n \ne 0`. -/
 theorem nsmul_nonneg_iff [Preorder G] [IsOrderedAddMonoid G]
     (h : IsUnperforated G) {n : ℕ} (hn : n ≠ 0) {g : G} : 0 ≤ n • g ↔ 0 ≤ g :=
   ⟨h.nonneg_of_nsmul_nonneg hn, fun hg ↦ nsmul_nonneg hg n⟩
@@ -338,8 +345,8 @@ theorem pi {ι : Type*} {G : ι → Type*} [∀ i, AddCommGroup (G i)] [∀ i, P
     (h : ∀ i, IsUnperforated (G i)) : IsUnperforated (∀ i, G i) :=
   fun _ hn _ hg i ↦ (h i).nonneg_of_nsmul_nonneg hn (hg i)
 
-/-- An unperforated partially ordered abelian group is torsion-free: `n • g = n • h` with
-`n ≠ 0` forces `g = h`, since then `0 ≤ g - h` and `0 ≤ h - g`. -/
+/-- An unperforated partially ordered abelian group is torsion-free: $`n \cdot g = n \cdot h` with
+$`n \ne 0` forces $`g = h`, since then $`0 \le g - h` and $`0 \le h - g`. -/
 theorem hasUniqueDiv [PartialOrder G] [IsOrderedAddMonoid G]
     (h : IsUnperforated G) : HasUniqueDiv G where
   nsmul_right_injective n hn a b hab := by
@@ -351,7 +358,8 @@ end IsUnperforated
 
 namespace IsDimensionGroup
 
-/-- A linearly ordered abelian group, for instance `ℤ`, `ℚ` or `ℝ`, is a dimension group. -/
+/-- A linearly ordered abelian group, for instance $`\mathbb{Z}`, $`\mathbb{Q}` or $`\mathbb{R}`, is
+a dimension group. -/
 theorem of_linearOrder {G : Type*} [AddCommGroup G] [LinearOrder G] [IsOrderedAddMonoid G] :
     IsDimensionGroup G where
   isDirectedOrder := inferInstance
@@ -359,7 +367,7 @@ theorem of_linearOrder {G : Type*} [AddCommGroup G] [LinearOrder G] [IsOrderedAd
   hasRieszInterpolation := .of_semilatticeSup
 
 /-- A product of dimension groups, ordered componentwise, is a dimension group. In particular
-the simplicial groups `Fin r → ℤ` are dimension groups. -/
+the simplicial groups {forward_lean}`Fin r → ℤ` are dimension groups. -/
 theorem pi {ι : Type*} {G : ι → Type*} [∀ i, AddCommGroup (G i)] [∀ i, PartialOrder (G i)]
     [∀ i, IsOrderedAddMonoid (G i)] (h : ∀ i, IsDimensionGroup (G i)) :
     IsDimensionGroup (∀ i, G i) where

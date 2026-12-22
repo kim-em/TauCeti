@@ -9,6 +9,8 @@ public import TauCeti.Algebra.NilHecke.Restriction.OuterTensor
 public import TauCeti.Algebra.NilHecke.Coinvariant.Duality
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Coinvariant.Duality
 
+set_option doc.verso true
+
 /-!
 # The socle of a parabolic nilHecke restriction
 
@@ -19,7 +21,7 @@ over arbitrary commutative rings, without dividing by factorials.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2 and Proposition 3.11, for Kato's theorem on parabolic restriction.
 -/
 
@@ -107,7 +109,7 @@ theorem splitBlocksTransposeLinearMap_injective :
 
 variable {K : Type*} [Field K]
 
-/-- **The Poincaré transpose has image the socle.** The image is simple and hence equals
+/-- *The Poincaré transpose has image the socle.* The image is simple and hence equals
 the unique simple submodule of the parabolic restriction. -/
 theorem range_splitBlocksTransposeLinearMap :
     LinearMap.range (splitBlocksTransposeLinearMap K n m) =
@@ -119,7 +121,7 @@ theorem range_splitBlocksTransposeLinearMap :
   exact (isSimpleModule_iff_isAtom.mp (isSimpleModule_socle_tensorProduct (K := K))).le_iff_eq
     (isSimpleModule_iff_isAtom.mp hs).ne_bot |>.mp (le_socle hs)
 
-/-- **The socle of a parabolic nilHecke restriction is the outer tensor product.**
+/-- *The socle of a parabolic nilHecke restriction is the outer tensor product.*
 This is the ungraded identification, with inverse given by the Poincaré transpose of the
 splitting map. -/
 def socleEquivTensorProduct (K : Type*) [Field K] (n m : ℕ) :

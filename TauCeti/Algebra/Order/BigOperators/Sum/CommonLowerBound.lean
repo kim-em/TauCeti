@@ -8,15 +8,19 @@ module
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Algebra.Order.Ring.Abs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contraction of combinations of rows with a common lower bound
 
-Let `β τ`, for `τ ∈ s`, be rows of total mass one on `t`, all dominating one vector `δ` of total
-mass `c` on `t`, and let `a` be weights on `s` with sum zero. In the combination
-`∑ τ, a τ * β τ` the common part `δ` cancels, so its `ℓ¹` norm on `t` is at most `1 - c` times
-the `ℓ¹` norm of `a` (`TauCeti.sum_abs_sum_mul_le`). This is the contraction estimate for
-stochastic matrices satisfying Doeblin's condition.
+Let $`\beta \tau`, for $`\tau \in s`, be rows of total mass one on $`t`, all dominating one vector
+$`\delta` of total mass $`c` on $`t`, and let $`a` be weights on $`s` with sum zero. In the
+combination $`\sum_{\tau} a(\tau) \cdot \beta(\tau)` the common part $`\delta` cancels, so its
+$`\mathcal{l}^1` norm on $`t` is at most $`1 - c` times the $`\mathcal{l}^1` norm of $`a`
+({forward}`TauCeti.sum_abs_sum_mul_le`). This is the contraction estimate for stochastic matrices
+satisfying Doeblin's condition.
 -/
 
 public section
@@ -27,10 +31,11 @@ open Finset
 
 variable {A B R : Type*} [CommRing R] [LinearOrder R] [IsOrderedRing R]
 
-/-- **The contraction estimate under a common lower bound (Doeblin's condition).** Let `a` be
-weights on `s` with sum zero, and let every row `β τ`, `τ ∈ s`, have total mass one on `t` and
-dominate a common vector `δ` of total mass `c` on `t`. Then the `ℓ¹` norm on `t` of
-`∑ τ, a τ β τ` is at most `1 - c` times the `ℓ¹` norm of `a`: the common part `δ` cancels. -/
+/-- *The contraction estimate under a common lower bound (Doeblin's condition).* Let {lean}`a` be
+weights on {lean}`s` with sum zero, and let every row $`\beta \tau`, $`\tau \in s`, have total mass
+one on {lean}`t` and dominate a common vector {lean}`δ` of total mass {lean}`c` on {lean}`t`. Then
+the $`\mathcal{l}^1` norm on {lean}`t` of $`\sum_{\tau} a(\tau) \beta(\tau)` is at most $`1 - c`
+times the $`\mathcal{l}^1` norm of {lean}`a`: the common part {lean}`δ` cancels. -/
 theorem sum_abs_sum_mul_le {s : Finset A} {t : Finset B} {a : A → R} {β : A → B → R}
     {δ : B → R} {c : R} (ha : ∑ τ ∈ s, a τ = 0) (hβδ : ∀ τ ∈ s, ∀ v ∈ t, δ v ≤ β τ v)
     (hβ : ∀ τ ∈ s, ∑ v ∈ t, β τ v = 1) (hδ : ∑ v ∈ t, δ v = c) :

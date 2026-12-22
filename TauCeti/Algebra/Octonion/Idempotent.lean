@@ -8,57 +8,67 @@ module
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.RingTheory.LocalRing.Defs
 public import TauCeti.Algebra.Octonion.Stabilizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The automorphisms of `𝕆` act transitively on its idempotents of trace one
+# The automorphisms of $`\mathbb{O}` act transitively on its idempotents of trace one
 
-An idempotent `e` of the split octonions `𝕆 = TauCeti.Octonion R` satisfies
-`e = e * e = trace e • e - norm e • 1`. Over a ring without zero divisors this forces `e` to be `0`,
-`1`, or of trace one and norm zero, and an idempotent of trace one spans with `1 - e` a copy of the
-split quadratic algebra `R × R`. This file shows that over a local ring all idempotents of trace
-one form a single orbit of `Aut(𝕆) = TauCeti.automorphismGroup R (Octonion R)`, the orbit of the
-diagonal idempotent `⟨1, 0, 0, 0⟩`. Consequently the stabilizer of each of them is a conjugate of
-the long-root `SL₃`, the stabilizer of `⟨1, 0, 0, 0⟩`
-(`TauCeti.Octonion.range_specialLinearAut_eq_stabilizer_diagIdempotent`).
+An idempotent $`e` of the split octonions {forward_lean}`𝕆 = TauCeti.Octonion R` satisfies
+$`e = e \cdot e = \operatorname{trace}(e) \cdot e - \operatorname{norm}(e) \cdot 1`. Over a ring
+without zero divisors this forces $`e` to be $`0`, $`1`, or of trace one and norm zero, and an
+idempotent of trace one spans with $`1 - e` a copy of the split quadratic algebra $`R \times R`.
+This file shows that over a local ring all idempotents of trace one form a single orbit of
+$`\operatorname{Aut}(\mathbb{O})` =
+{forward_lean}`TauCeti.automorphismGroup R (TauCeti.Octonion R)`, the orbit of the diagonal
+idempotent $`\langle1, 0, 0, 0\rangle`. Consequently the stabilizer of each of them is a conjugate
+of the long-root $`\operatorname{SL}_3`, the stabilizer of $`\langle1, 0, 0, 0\rangle`
+({name}`TauCeti.Octonion.range_specialLinearAut_eq_stabilizer_diagIdempotent`).
 
-The automorphism is explicit. Write `e = ⟨a, b, v, w⟩`, so `a + b = 1` and `a * b = v ⬝ᵥ w`. The
-upper vector automorphism `TauCeti.Octonion.upperAut v` sends `⟨1, 0, 0, 0⟩` to `⟨1, 0, v, 0⟩`,
-and when `a` is a unit the lower vector automorphism `TauCeti.Octonion.lowerAut (a⁻¹ • w)` sends
-that to `e`. Over a local ring `a` or `b` is a unit, and when `b` is one the same construction for
-`1 - e` is composed with the pinned involution `TauCeti.Octonion.graphAut`, which exchanges
-`⟨1, 0, 0, 0⟩` and `1 - ⟨1, 0, 0, 0⟩`.
+The automorphism is explicit. Write $`e = \langle a, b, v, w\rangle`, so $`a + b = 1` and
+$`a \cdot b = v \cdot w`. The upper vector automorphism {name}`TauCeti.Octonion.upperAut` of $`v`
+sends $`\langle1, 0, 0, 0\rangle` to $`\langle1, 0, v, 0\rangle`, and when $`a` is a unit the lower
+vector automorphism {forward_lean (ns := TauCeti.Octonion)}`lowerAut (a⁻¹ • w)` sends that to
+$`e`. Over a local ring $`a` or $`b` is a unit, and when $`b` is one the same construction for
+$`1 - e` is composed with the pinned involution {name}`TauCeti.Octonion.graphAut`, which
+exchanges $`\langle1, 0, 0, 0\rangle` and $`1 - \langle1, 0, 0, 0\rangle`.
 
-When `2` is a unit, an imaginary octonion `x` with `norm x = -s ^ 2` for a unit `s` is
-`s • (2 • e - 1)` for the idempotent `e = ⅟2 • (1 + s⁻¹ • x)` of trace one. So `Aut(𝕆)` acts
-transitively on such `x`, and the stabilizer of `x` is a conjugate of the long-root `SL₃`. Over an
-algebraically closed field in which `2 ≠ 0` every nonzero norm is of this form: `Aut(𝕆)` acts
+When $`2` is a unit, an imaginary octonion $`x` with
+{forward_lean (ns := TauCeti.Octonion)}`norm x = -s ^ 2` for a unit $`s` is
+$`s \cdot (2 \cdot e - 1)` for the idempotent $`e = \tfrac{1}{2} \cdot (1 + s^{-1} \cdot x)` of
+trace one. So $`\operatorname{Aut}(\mathbb{O})` acts transitively on such $`x`, and the stabilizer
+of $`x` is a conjugate of the long-root $`\operatorname{SL}_3`. Over an algebraically closed field
+in which $`2 \ne 0` every nonzero norm is of this form: $`\operatorname{Aut}(\mathbb{O})` acts
 transitively on the imaginary octonions of a given nonzero norm, and the stabilizer of a
-nonisotropic imaginary octonion is a conjugate of the long-root `SL₃`. Over `ℂ` this is the
-statement that the stabilizer in `G₂(ℂ)` of a nonisotropic vector of its seven-dimensional
-representation is a conjugate of `SL₃(ℂ)`.
+nonisotropic imaginary octonion is a conjugate of the long-root $`\operatorname{SL}_3`. Over
+$`\mathbb{C}` this is the statement that the stabilizer in $`G_2(\mathbb{C})` of a nonisotropic
+vector of its seven-dimensional representation is a conjugate of $`\operatorname{SL}_3(\mathbb{C})`.
 
 ## Main results
 
-* `TauCeti.Octonion.trace_eq_one_of_isIdempotentElem`: over a ring without zero divisors an
-  idempotent other than `0` and `1` has trace one.
-* `TauCeti.Octonion.exists_map_diagIdempotent_eq` and `TauCeti.Octonion.orbit_diagIdempotent`:
-  over a local ring the idempotents of trace one form the orbit of `⟨1, 0, 0, 0⟩`.
-* `TauCeti.Octonion.exists_stabilizer_eq_map_range_specialLinearAut`: the stabilizer of an
-  idempotent of trace one is a conjugate of the long-root `SL₃`.
-* `TauCeti.Octonion.exists_map_eq_of_norm_eq_neg_sq` and
-  `TauCeti.Octonion.exists_map_eq_of_norm_eq`: transitivity on imaginary octonions of a given
-  norm `-s ^ 2`, respectively of a given nonzero norm over an algebraically closed field.
-* `TauCeti.Octonion.exists_stabilizer_eq_map_range_specialLinearAut_of_norm_eq_neg_sq` and
-  `TauCeti.Octonion.exists_stabilizer_eq_map_range_specialLinearAut_of_norm_ne_zero`: the
-  stabilizer of such an imaginary octonion is a conjugate of the long-root `SL₃`.
+* {forward}`TauCeti.Octonion.trace_eq_one_of_isIdempotentElem`: over a ring without zero divisors an
+  idempotent other than $`0` and $`1` has trace one.
+* {forward}`TauCeti.Octonion.exists_map_diagIdempotent_eq` and
+  {forward}`TauCeti.Octonion.orbit_diagIdempotent`: over a local ring the idempotents of trace one
+  form the orbit of $`\langle1, 0, 0, 0\rangle`.
+* {forward}`TauCeti.Octonion.exists_stabilizer_eq_map_range_specialLinearAut`: the stabilizer of an
+  idempotent of trace one is a conjugate of the long-root $`\operatorname{SL}_3`.
+* {forward}`TauCeti.Octonion.exists_map_eq_of_norm_eq_neg_sq` and
+  {forward}`TauCeti.Octonion.exists_map_eq_of_norm_eq`: transitivity on imaginary octonions of a
+  given norm $`-s^2`, respectively of a given nonzero norm over an algebraically closed field.
+* {forward}`TauCeti.Octonion.exists_stabilizer_eq_map_range_specialLinearAut_of_norm_eq_neg_sq` and
+  {forward}`TauCeti.Octonion.exists_stabilizer_eq_map_range_specialLinearAut_of_norm_ne_zero`: the
+  stabilizer of such an imaginary octonion is a conjugate of the long-root $`\operatorname{SL}_3`.
 
 ## References
 
-* T. A. Springer and F. D. Veldkamp, *Octonions, Jordan Algebras and Exceptional Groups*,
+* T. A. Springer and F. D. Veldkamp, _Octonions, Jordan Algebras and Exceptional Groups_,
   Springer (2000), §1.7, for the extension of isomorphisms between composition subalgebras of an
   octonion algebra to automorphisms, of which this is the case of the split quadratic subalgebra.
-* W. T. Gan and G. Savin, *Howe duality and dichotomy for exceptional theta correspondences*,
-  arXiv:2102.00372, §2.5, for the stabilizers of the quadratic subalgebras of `𝕆` in `G₂`.
+* W. T. Gan and G. Savin, _Howe duality and dichotomy for exceptional theta correspondences_,
+  arXiv:2102.00372, §2.5, for the stabilizers of the quadratic subalgebras of $`\mathbb{O}` in
+  $`G_2`.
 -/
 
 public section
@@ -71,8 +81,8 @@ open Matrix
 
 variable {R : Type*} [CommRing R]
 
-/-- The stabilizer of the image of `x` under an automorphism `g` is the conjugate of the stabilizer
-of `x` by `g`. -/
+/-- The stabilizer of the image of {lean}`x` under an automorphism {lean}`g` is the conjugate of the
+stabilizer of {lean}`x` by {lean}`g`. -/
 private theorem stabilizer_apply_eq_map_conj (g : automorphismGroup R (Octonion R))
     (x : Octonion R) :
     MulAction.stabilizer (automorphismGroup R (Octonion R))
@@ -84,8 +94,8 @@ private theorem stabilizer_apply_eq_map_conj (g : automorphismGroup R (Octonion 
 
 /-! ### Idempotents of trace one -/
 
-/-- **An idempotent of trace one has norm zero**, by the rank-two equation
-`e * e = trace e • e - norm e • 1`. -/
+/-- *An idempotent of trace one has norm zero*, by the rank-two equation
+{lean}`e * e = trace e • e - norm e • 1`. -/
 theorem norm_eq_zero_of_isIdempotentElem {e : Octonion R} (he : IsIdempotentElem e)
     (ht : trace e = 1) : norm e = 0 := by
   have h := congrArg Octonion.a (mul_self e)
@@ -93,9 +103,9 @@ theorem norm_eq_zero_of_isIdempotentElem {e : Octonion R} (he : IsIdempotentElem
   simp only [sub_a, smul_a, one_a, smul_eq_mul, mul_one] at h
   linear_combination h
 
-/-- **An idempotent other than `0` and `1` has trace one**, over a ring without zero divisors. By
-the rank-two equation `(1 - trace e) • e = -norm e • 1`, so if `trace e ≠ 1` then `e` is a scalar,
-and the only idempotent scalars are `0` and `1`. -/
+/-- *An idempotent other than $`0` and $`1` has trace one*, over a ring without zero divisors. By
+the rank-two equation {lean}`(1 - trace e) • e = -norm e • 1`, so if {lean}`trace e ≠ 1` then
+{lean}`e` is a scalar, and the only idempotent scalars are $`0` and $`1`. -/
 theorem trace_eq_one_of_isIdempotentElem [NoZeroDivisors R] {e : Octonion R}
     (he : IsIdempotentElem e) (h0 : e ≠ 0) (h1 : e ≠ 1) : trace e = 1 := by
   by_contra hne
@@ -123,8 +133,9 @@ theorem trace_eq_one_of_isIdempotentElem [NoZeroDivisors R] {e : Octonion R}
   · exact h0 (Octonion.ext ha (hab ▸ ha) hv hw)
   · exact h1 (Octonion.ext ha (hab ▸ ha) hv hw)
 
-/-- An idempotent of trace one whose diagonal entry `a` is a unit is the image of `⟨1, 0, 0, 0⟩`
-under `lowerAut (a⁻¹ • w) * upperAut v`. -/
+/-- An idempotent of trace one whose diagonal entry {name}`a` is a unit is the image of
+$`\langle1, 0, 0, 0\rangle` under
+$`\operatorname{lowerAut}(a^{-1} \cdot w) \cdot \operatorname{upperAut}(v)`. -/
 private theorem exists_map_diagIdempotent_eq_of_isUnit {e : Octonion R}
     (he : IsIdempotentElem e) (ht : trace e = 1) (ha : IsUnit e.a) :
     ∃ g : automorphismGroup R (Octonion R),
@@ -148,8 +159,8 @@ private theorem exists_map_diagIdempotent_eq_of_isUnit {e : Octonion R}
   · simp only [lowerAut_apply_w, hdot]
     linear_combination (norm := module) (-hab) • (c • e.w) + hc • e.w
 
-/-- **`Aut(𝕆)` acts transitively on the idempotents of trace one**, over a local ring: each of
-them is the image of `⟨1, 0, 0, 0⟩` under an automorphism. -/
+/-- *$`\operatorname{Aut}(\mathbb{O})` acts transitively on the idempotents of trace one*, over a
+local ring: each of them is the image of $`\langle1, 0, 0, 0\rangle` under an automorphism. -/
 theorem exists_map_diagIdempotent_eq [IsLocalRing R] {e : Octonion R} (he : IsIdempotentElem e)
     (ht : trace e = 1) :
     ∃ g : automorphismGroup R (Octonion R),
@@ -169,8 +180,8 @@ theorem exists_map_diagIdempotent_eq [IsLocalRing R] {e : Octonion R} (he : IsId
   refine ⟨g * graphAut, ?_⟩
   simp [graphAut_apply_diagIdempotent, map_one_of_mem_automorphismGroup g.property, hg]
 
-/-- **The orbit of `⟨1, 0, 0, 0⟩` under `Aut(𝕆)` is the set of idempotents of trace one**, over a
-local ring. -/
+/-- *The orbit of $`\langle1, 0, 0, 0\rangle` under $`\operatorname{Aut}(\mathbb{O})` is the set of
+idempotents of trace one*, over a local ring. -/
 theorem orbit_diagIdempotent [IsLocalRing R] :
     MulAction.orbit (automorphismGroup R (Octonion R)) (⟨1, 0, 0, 0⟩ : Octonion R) =
       {e | IsIdempotentElem e ∧ trace e = 1} := by
@@ -183,9 +194,9 @@ theorem orbit_diagIdempotent [IsLocalRing R] :
   refine ⟨congrArg _ ?_, by simp [trace_map_of_mem_automorphismGroup g.property]⟩
   ext <;> simp
 
-/-- **The stabilizer of an idempotent of trace one is a conjugate of the long-root `SL₃`**, over a
-local ring: it is the conjugate of `TauCeti.Octonion.specialLinearAut`'s range by some
-automorphism. -/
+/-- *The stabilizer of an idempotent of trace one is a conjugate of the long-root
+$`\operatorname{SL}_3`*, over a local ring: it is the conjugate of
+{name}`TauCeti.Octonion.specialLinearAut`'s range by some automorphism. -/
 theorem exists_stabilizer_eq_map_range_specialLinearAut [IsLocalRing R] {e : Octonion R}
     (he : IsIdempotentElem e) (ht : trace e = 1) :
     ∃ g : automorphismGroup R (Octonion R),
@@ -201,9 +212,10 @@ section Imaginary
 
 variable [IsLocalRing R] [Invertible (2 : R)]
 
-/-- **An imaginary octonion of norm `-s ^ 2`, for a unit `s`, is a conjugate of `⟨s, -s, 0, 0⟩`**,
-over a local ring in which `2` is a unit. It is `s • (2 • e - 1)` for the idempotent
-`e = ⅟2 • (1 + s⁻¹ • x)` of trace one, and `⟨s, -s, 0, 0⟩ = s • (2 • ⟨1, 0, 0, 0⟩ - 1)`. -/
+/-- *An imaginary octonion of norm $`-s^2`, for a unit {lean}`s`, is a conjugate of
+$`\langle s, -s, 0, 0\rangle`*, over a local ring in which $`2` is a unit. It is
+$`s \cdot (2 \cdot e - 1)` for the idempotent $`e = \tfrac{1}{2} \cdot (1 + s^{-1} \cdot x)` of
+trace one, and $`\langle s, -s, 0, 0\rangle = s \cdot (2 \cdot \langle1, 0, 0, 0\rangle - 1)`. -/
 theorem exists_map_diag_eq_of_norm_eq_neg_sq {x : Octonion R} (hx : x ∈ imaginary R) {s : R}
     (hs : IsUnit s) (hn : norm x = -s ^ 2) :
     ∃ g : automorphismGroup R (Octonion R),
@@ -230,8 +242,8 @@ theorem exists_map_diag_eq_of_norm_eq_neg_sq {x : Octonion R} (hx : x ∈ imagin
   simp only [hdiag, map_sub, _root_.map_smul, hg, map_one_of_mem_automorphismGroup g.property]
   linear_combination (norm := module) (s * h2) • (1 + c • x) + hc • x
 
-/-- **`Aut(𝕆)` acts transitively on the imaginary octonions of norm `-s ^ 2`**, for a unit `s`,
-over a local ring in which `2` is a unit. -/
+/-- *$`\operatorname{Aut}(\mathbb{O})` acts transitively on the imaginary octonions of norm
+$`-s^2`*, for a unit {lean}`s`, over a local ring in which $`2` is a unit. -/
 theorem exists_map_eq_of_norm_eq_neg_sq {x y : Octonion R} (hx : x ∈ imaginary R)
     (hy : y ∈ imaginary R) {s : R} (hs : IsUnit s) (hnx : norm x = -s ^ 2)
     (hny : norm y = -s ^ 2) :
@@ -242,8 +254,8 @@ theorem exists_map_eq_of_norm_eq_neg_sq {x y : Octonion R} (hx : x ∈ imaginary
   rw [Subgroup.coe_mul, Subgroup.coe_inv, mul_apply_eq_comp, LinearEquiv.coe_inv,
     LinearEquiv.symm_apply_apply]
 
-/-- **The stabilizer of an imaginary octonion of norm `-s ^ 2` is a conjugate of the long-root
-`SL₃`**, for a unit `s`, over a local ring in which `2` is a unit. -/
+/-- *The stabilizer of an imaginary octonion of norm $`-s^2` is a conjugate of the long-root
+$`\operatorname{SL}_3`*, for a unit {lean}`s`, over a local ring in which $`2` is a unit. -/
 theorem exists_stabilizer_eq_map_range_specialLinearAut_of_norm_eq_neg_sq {x : Octonion R}
     (hx : x ∈ imaginary R) {s : R} (hs : IsUnit s) (hn : norm x = -s ^ 2) :
     ∃ g : automorphismGroup R (Octonion R),
@@ -264,7 +276,7 @@ section IsAlgClosed
 
 variable {K : Type*} [Field K] [IsAlgClosed K]
 
-/-- Over an algebraically closed field, a nonzero norm is `-s ^ 2` for a unit `s`. -/
+/-- Over an algebraically closed field, a nonzero norm is $`-s^2` for a unit $`s`. -/
 private theorem exists_isUnit_norm_eq_neg_sq {x : Octonion K} (h0 : norm x ≠ 0) :
     ∃ s : K, IsUnit s ∧ norm x = -s ^ 2 := by
   obtain ⟨s, hs⟩ := IsAlgClosed.isSquare (-norm x)
@@ -272,8 +284,8 @@ private theorem exists_isUnit_norm_eq_neg_sq {x : Octonion K} (h0 : norm x ≠ 0
   · simpa [hs0] using hs
   · rw [sq, ← hs, neg_neg]
 
-/-- **`Aut(𝕆)` acts transitively on the imaginary octonions of a given nonzero norm**, over an
-algebraically closed field in which `2 ≠ 0`. -/
+/-- *$`\operatorname{Aut}(\mathbb{O})` acts transitively on the imaginary octonions of a given
+nonzero norm*, over an algebraically closed field in which $`2 \ne 0`. -/
 theorem exists_map_eq_of_norm_eq [NeZero (2 : K)] {x y : Octonion K} (hx : x ∈ imaginary K)
     (hy : y ∈ imaginary K) (hxy : norm x = norm y) (h0 : norm x ≠ 0) :
     ∃ g : automorphismGroup K (Octonion K), (g : Octonion K ≃ₗ[K] Octonion K) x = y := by
@@ -281,8 +293,8 @@ theorem exists_map_eq_of_norm_eq [NeZero (2 : K)] {x y : Octonion K} (hx : x ∈
   obtain ⟨s, hs, hn⟩ := exists_isUnit_norm_eq_neg_sq h0
   exact exists_map_eq_of_norm_eq_neg_sq hx hy hs hn (hxy ▸ hn)
 
-/-- **The stabilizer of a nonisotropic imaginary octonion is a conjugate of the long-root `SL₃`**,
-over an algebraically closed field in which `2 ≠ 0`. -/
+/-- *The stabilizer of a nonisotropic imaginary octonion is a conjugate of the long-root
+$`\operatorname{SL}_3`*, over an algebraically closed field in which $`2 \ne 0`. -/
 theorem exists_stabilizer_eq_map_range_specialLinearAut_of_norm_ne_zero [NeZero (2 : K)]
     {x : Octonion K} (hx : x ∈ imaginary K) (h0 : norm x ≠ 0) :
     ∃ g : automorphismGroup K (Octonion K),

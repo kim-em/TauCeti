@@ -8,12 +8,14 @@ module
 public import TauCeti.Algebra.NilHecke.Idempotent
 public import TauCeti.Algebra.NilHecke.Endomorphisms
 
+set_option doc.verso true
+
 /-!
 # The regular nilHecke module as a sum of divided powers
 
-Over every commutative ring, the left regular module of the nilHecke algebra on `n` strands
-is a direct sum of `n!` copies of its polynomial module, and hence of its divided-power
-left ideal `NHₙ eₙ`. The summands are indexed by the Artin exponents, whose number is `n!`.
+Over every commutative ring, the left regular module of the nilHecke algebra on $`n` strands is a
+direct sum of $`n!` copies of its polynomial module, and hence of its divided-power left ideal
+$`\operatorname{NH}_n e_n`. The summands are indexed by the Artin exponents, whose number is $`n!`.
 Since this index type is finite, we express the direct sum as a function module.
 
 The polynomial decomposition sends an operator to its values on the Artin monomial basis
@@ -25,9 +27,9 @@ and the staircase evaluation.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2, for the decomposition of the regular nilHecke module into polynomial modules.
-* R. Rouquier, *2-Kac–Moody algebras*, §4.1.1, for divided powers.
+* R. Rouquier, _2-Kac–Moody algebras_, §4.1.1, for divided powers.
 -/
 
 public section
@@ -41,8 +43,8 @@ open MvPolynomial
 variable {R : Type*} [CommRing R] {n : ℕ}
 
 variable (R n) in
-/-- The left regular nilHecke module is a direct sum of `n!` copies of the divided-power
-left ideal `NHₙ eₙ`. No field, characteristic, or nonzero-ring assumption is needed. -/
+/-- The left regular nilHecke module is a direct sum of $`n!` copies of the divided-power left ideal
+$`\operatorname{NH}_n e_n`. No field, characteristic, or nonzero-ring assumption is needed. -/
 def regularModuleEquivDividedPower :
     NilHeckeAlgebra R n ≃ₗ[NilHeckeAlgebra R n]
       (ArtinExponent n → Submodule.span (NilHeckeAlgebra R n) {dividedPowerIdempotent R n}) :=

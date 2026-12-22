@@ -9,33 +9,40 @@ public import Mathlib.Algebra.Order.Archimedean.Defs
 public import Mathlib.Algebra.Order.Floor.Semifield
 import Mathlib.Algebra.Order.Archimedean.Basic
 import Mathlib.Tactic.FieldSimp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Leading digits of points of `[0, 1)`
+# Leading digits of points of $`[0, 1)`
 
-For `x ≥ 0` in a linearly ordered semifield, `⌊bᵐ x⌋₊` records the first `m` base-`b` digits of
-`x`, and dropping the last `d` of the first `m + d` digits is division by `bᵈ`. In base `2`,
-`⌊2ᵐ x⌋₊ = j` says that `x` lies in the `j`-th dyadic interval `[j 2^{-m}, (j + 1) 2^{-m})`.
-Two points `x < y` of `[0, 1)` in an Archimedean field lie in the two halves of a common dyadic
-interval, `⌊2^{n + 1} x⌋₊ = 2k` and `⌊2^{n + 1} y⌋₊ = 2k + 1`, at exactly one level `n + 1`: the
-first level at which their binary digits differ. This is the indexing of the dyadic Whitney
-decomposition of `{(x, y) | x < y}` in `[0, 1)²`.
+For $`x \ge 0` in a linearly ordered semifield, $`\lfloor b^m x\rfloor_+` records the first $`m`
+base-$`b` digits of $`x`, and dropping the last $`d` of the first $`m + d` digits is division by
+$`b^d`. In base $`2`, $`\lfloor2^m x\rfloor_+ = j` says that $`x` lies in the $`j`-th dyadic
+interval $`[j 2^{-m}, (j + 1) 2^{-m})`. Two points $`x < y` of $`[0, 1)` in an Archimedean field lie
+in the two halves of a common dyadic interval, $`\lfloor2^{n + 1} x\rfloor_+ = 2k` and
+$`\lfloor2^{n + 1} y\rfloor_+ = 2k + 1`, at exactly one level $`n + 1`: the first level at which
+their binary digits differ. This is the indexing of the dyadic Whitney decomposition of
+$`\{(x, y) \mid x < y\}` in $`[0, 1)^2`.
 
 ## Main results
 
-* `TauCeti.floor_pow_mul_eq_div`: `⌊bᵐ x⌋₊ = ⌊b^{m + d} x⌋₊ / bᵈ`.
-* `TauCeti.floor_pow_mul_eq_floor_pow_succ_mul_div`: the one-digit case
-  `⌊bᵐ x⌋₊ = ⌊b^{m + 1} x⌋₊ / b`.
-* `TauCeti.floor_pow_mul_eq_iff_mem_Ico`: `⌊bᵐ x⌋₊ = a` exactly when
-  `x ∈ [a b^{-m}, (a + 1) b^{-m})`.
-* `TauCeti.exists_forall_floor_pow_mul_lt`: points `0 ≤ x < y` have distinct base-`b` digits
-  among the first `m`, for every large `m`.
-* `TauCeti.exists_forall_floor_pow_mul_ne`: the same for any two distinct points `x, y ≥ 0`.
-* `TauCeti.exists_floor_two_pow_mul_eq`: points `0 ≤ x < y < 1` lie in sibling dyadic intervals at
-  some level.
-* `TauCeti.eq_of_floor_two_pow_mul_eq`: that level and the common parent are unique.
-* `TauCeti.disjoint_or_subset_Icc_dyadic`: an open interval containing none of the points
-  `k / 2 ^ m`, `0 ≤ k ≤ 2 ^ m`, misses `(0, 1)` or lies in one dyadic interval of length `2 ^ (-m)`.
+* {forward}`TauCeti.floor_pow_mul_eq_div`:
+  $`\lfloor b^m x\rfloor_+ = \lfloor b^{m + d} x\rfloor_+ / b^d`.
+* {forward}`TauCeti.floor_pow_mul_eq_floor_pow_succ_mul_div`: the one-digit case
+  $`\lfloor b^m x\rfloor_+ = \lfloor b^{m + 1} x\rfloor_+ / b`.
+* {forward}`TauCeti.floor_pow_mul_eq_iff_mem_Ico`: $`\lfloor b^m x\rfloor_+ = a` exactly when
+  $`x \in [a b^{-m}, (a + 1) b^{-m})`.
+* {forward}`TauCeti.exists_forall_floor_pow_mul_lt`: points $`0 \le x < y` have distinct base-$`b`
+  digits among the first $`m`, for every large $`m`.
+* {forward}`TauCeti.exists_forall_floor_pow_mul_ne`: the same for any two distinct points
+  $`x, y \ge 0`.
+* {forward}`TauCeti.exists_floor_two_pow_mul_eq`: points $`0 \le x < y < 1` lie in sibling dyadic
+  intervals at some level.
+* {forward}`TauCeti.eq_of_floor_two_pow_mul_eq`: that level and the common parent are unique.
+* {forward}`TauCeti.disjoint_or_subset_Icc_dyadic`: an open interval containing none of the points
+  $`k / 2^m`, $`0 \le k \le 2^m`, misses $`(0, 1)` or lies in one dyadic interval of length
+  $`2^{-m}`.
 -/
 
 public section
@@ -46,8 +53,8 @@ section Semifield
 
 variable {K : Type*} [Semifield K] [LinearOrder K] [IsStrictOrderedRing K] [FloorSemiring K]
 
-/-- Truncating a base-`b` expansion: the first `m` digits of `x` are the first `m + d` digits with
-the last `d` dropped. -/
+/-- Truncating a base-{lean}`b` expansion: the first {lean}`m` digits of {lean}`x` are the first
+$`m + d` digits with the last {lean}`d` dropped. -/
 theorem floor_pow_mul_eq_div (x : K) {b : ℕ} (hb : b ≠ 0) (m d : ℕ) :
     ⌊(b : K) ^ m * x⌋₊ = ⌊(b : K) ^ (m + d) * x⌋₊ / b ^ d := by
   rw [← Nat.floor_div_natCast]
@@ -56,14 +63,15 @@ theorem floor_pow_mul_eq_div (x : K) {b : ℕ} (hb : b ≠ 0) (m d : ℕ) :
   rw [pow_add]
   field_simp
 
-/-- Dropping the last of the first `m + 1` base-`b` digits of `x`:
-`⌊bᵐ x⌋₊ = ⌊b^{m + 1} x⌋₊ / b`. -/
+/-- Dropping the last of the first $`m + 1` base-{lean}`b` digits of {lean}`x`:
+$`\lfloor b^m x\rfloor_+ = \lfloor b^{m + 1} x\rfloor_+ / b`. -/
 theorem floor_pow_mul_eq_floor_pow_succ_mul_div (x : K) {b : ℕ} (hb : b ≠ 0) (m : ℕ) :
     ⌊(b : K) ^ m * x⌋₊ = ⌊(b : K) ^ (m + 1) * x⌋₊ / b := by
   simpa using floor_pow_mul_eq_div x hb m 1
 
-/-- The first `m` base-`b` digits of `x ≥ 0` are `a`, that is `⌊bᵐ x⌋₊ = a`, exactly when `x` lies
-in the base-`b` interval `[a b^{-m}, (a + 1) b^{-m})`. -/
+/-- The first {lean}`m` base-{lean}`b` digits of $`x \ge 0` are {lean}`a`, that is
+$`\lfloor b^m x\rfloor_+ = a`, exactly when {lean}`x` lies in the base-{lean}`b` interval
+$`[a b^{-m}, (a + 1) b^{-m})`. -/
 theorem floor_pow_mul_eq_iff_mem_Ico {x : K} (hx : 0 ≤ x) {b : ℕ} (hb : b ≠ 0) (m a : ℕ) :
     ⌊(b : K) ^ m * x⌋₊ = a ↔ x ∈ Set.Ico ((a : K) / (b : K) ^ m) (((a : K) + 1) / (b : K) ^ m) := by
   have hbm : (0 : K) < (b : K) ^ m := pow_pos (Nat.cast_pos.2 (Nat.pos_of_ne_zero hb)) m
@@ -101,8 +109,8 @@ section Field
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [FloorSemiring K]
 
-/-- An open interval containing none of the dyadic points `k / 2 ^ m`, `0 ≤ k ≤ 2 ^ m`, either
-misses `(0, 1)` or lies in one dyadic interval `[k / 2 ^ m, (k + 1) / 2 ^ m]` with `k < 2 ^ m`:
+/-- An open interval containing none of the dyadic points $`k / 2^m`, $`0 \le k \le 2^m`, either
+misses $`(0, 1)` or lies in one dyadic interval $`[k / 2^m, (k + 1) / 2^m]` with $`k < 2^m`:
 that of its midpoint. -/
 theorem disjoint_or_subset_Icc_dyadic {m : ℕ} {a b : K}
     (hab : ∀ k : ℕ, k ≤ 2 ^ m → (k : K) / 2 ^ m ∉ Set.Ioo a b) :
@@ -146,8 +154,9 @@ end Field
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [FloorSemiring K]
   [Archimedean K]
 
-/-- Two points `0 ≤ x < y` lie in distinct base-`b` intervals `[j b^{-m}, (j + 1) b^{-m})` of every
-fine enough level `m`: once `bᵐ (y - x) > 1`, the integer parts of `bᵐ x` and `bᵐ y` differ. -/
+/-- Two points $`0 \le x < y` lie in distinct base-{lean}`b` intervals $`[j b^{-m}, (j + 1) b^{-m})`
+of every fine enough level $`m`: once $`b^m (y - x) > 1`, the integer parts of $`b^m x` and $`b^m y`
+differ. -/
 theorem exists_forall_floor_pow_mul_lt {b x y : K} (hb : 1 < b) (hx : 0 ≤ x) (hxy : x < y) :
     ∃ m₀ : ℕ, ∀ m, m₀ ≤ m → ⌊b ^ m * x⌋₊ < ⌊b ^ m * y⌋₊ := by
   obtain ⟨m₀, hm₀⟩ := pow_unbounded_of_one_lt (y - x)⁻¹ hb
@@ -157,8 +166,8 @@ theorem exists_forall_floor_pow_mul_lt {b x y : K} (hb : 1 < b) (hx : 0 ≤ x) (
   rw [Nat.lt_iff_add_one_le, ← Nat.floor_add_one (mul_nonneg (pow_nonneg (by linarith) m) hx)]
   exact Nat.floor_mono (by nlinarith)
 
-/-- Two distinct points `x, y ≥ 0` lie in distinct base-`b` intervals `[j b^{-m}, (j + 1) b^{-m})`
-of every fine enough level `m`. -/
+/-- Two distinct points $`x, y \ge 0` lie in distinct base-{lean}`b` intervals
+$`[j b^{-m}, (j + 1) b^{-m})` of every fine enough level $`m`. -/
 theorem exists_forall_floor_pow_mul_ne {b x y : K} (hb : 1 < b) (hx : 0 ≤ x) (hy : 0 ≤ y)
     (hxy : x ≠ y) : ∃ m₀ : ℕ, ∀ m, m₀ ≤ m → ⌊b ^ m * x⌋₊ ≠ ⌊b ^ m * y⌋₊ := by
   rcases hxy.lt_or_gt with hlt | hlt
@@ -167,8 +176,8 @@ theorem exists_forall_floor_pow_mul_ne {b x y : K} (hb : 1 < b) (hx : 0 ≤ x) (
   · obtain ⟨m₀, hm₀⟩ := exists_forall_floor_pow_mul_lt hb hy hlt
     exact ⟨m₀, fun m hm ↦ (hm₀ m hm).ne'⟩
 
-/-- Two points `x < y` of `[0, 1)` lie in sibling dyadic intervals at some level: the first level
-`n + 1` at which their binary digits differ. -/
+/-- Two points $`x < y` of $`[0, 1)` lie in sibling dyadic intervals at some level: the first level
+$`n + 1` at which their binary digits differ. -/
 theorem exists_floor_two_pow_mul_eq {x y : K} (hx : 0 ≤ x) (hxy : x < y) (hy : y < 1) :
     ∃ n k : ℕ, ⌊2 ^ (n + 1) * x⌋₊ = 2 * k ∧ ⌊2 ^ (n + 1) * y⌋₊ = 2 * k + 1 := by
   have hex : ∃ m : ℕ, ⌊2 ^ m * x⌋₊ ≠ ⌊2 ^ m * y⌋₊ := by

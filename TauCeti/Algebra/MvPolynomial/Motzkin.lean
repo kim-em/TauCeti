@@ -17,50 +17,56 @@ import TauCeti.Algebra.MvPolynomial.NewtonPolytope
 import TauCeti.Algebra.Ring.IsFormallyReal
 import TauCeti.Algebra.Ring.Semireal
 import TauCeti.Algebra.Ring.SumsOfSquares
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Motzkin polynomial is not a sum of squares
 
-The Motzkin polynomial `M(x, y) = x²y²(x² + y² − 3) + 1 = x⁴y² + x²y⁴ − 3x²y² + 1`
-(`TauCeti.motzkin`) is nonnegative on `ℝ²`, by the inequality of the arithmetic and geometric
-means for `x⁴y²`, `x²y⁴` and `1`, but it is not a sum of squares of polynomials
-(`TauCeti.not_isSumSq_motzkin`). It was the first explicit nonnegative polynomial known not to be a
-sum of squares, after Hilbert had shown in 1888 that such polynomials exist. Its nonnegativity is
-proved in Mathlib's `Counterexamples/Motzkin.lean`, outside the library.
+The Motzkin polynomial $`M(x, y) = x^2y^2(x^2 + y^2 - 3) + 1 = x^4y^2 + x^2y^4 - 3x^2y^2 + 1`
+({forward}`TauCeti.motzkin`) is nonnegative on $`\mathbb{R}^2`, by the inequality of the arithmetic
+and geometric means for $`x^4y^2`, $`x^2y^4` and $`1`, but it is not a sum of squares of polynomials
+({forward}`TauCeti.not_isSumSq_motzkin`). It was the first explicit nonnegative polynomial known not
+to be a sum of squares, after Hilbert had shown in 1888 that such polynomials exist. Its
+nonnegativity is proved in Mathlib's Counterexamples/Motzkin.lean, outside the library.
 
-The proof is by term inspection. If `M = ∑ₖ qₖ²`, Reznick's theorem on Newton polytopes
-(`MvPolynomial.two_smul_exponentVector_mem_newtonPolytope`) puts twice every exponent of every `qₖ`
-in the triangle with vertices `(0, 0)`, `(4, 2)`, `(2, 4)` spanned by the exponents of `M`. The
-only exponents `α` of two variables with `2α` in that triangle are `(0, 0)`, `(1, 1)`, `(2, 1)` and
-`(1, 2)`, and among them only `(1, 1) + (1, 1)` adds up to `(2, 2)`. So the coefficient of `x²y²`
-in `∑ₖ qₖ²` is the sum of the squares of the coefficients of `xy` in the `qₖ`, while in `M` it is
-`−3`. The argument works over every nontrivial formally real coefficient ring, such as `ℚ` or `ℝ`.
+The proof is by term inspection. If $`M = \sum_k q_k^2`, Reznick's theorem on Newton polytopes
+({name}`MvPolynomial.two_smul_exponentVector_mem_newtonPolytope`) puts twice every exponent of every
+$`q_k` in the triangle with vertices $`(0, 0)`, $`(4, 2)`, $`(2, 4)` spanned by the exponents of
+$`M`. The only exponents $`\alpha` of two variables with $`2\alpha` in that triangle are $`(0, 0)`,
+$`(1, 1)`, $`(2, 1)` and $`(1, 2)`, and among them only $`(1, 1) + (1, 1)` adds up to $`(2, 2)`. So
+the coefficient of $`x^2y^2` in $`\sum_k q_k^2` is the sum of the squares of the coefficients of
+$`xy` in the $`q_k`, while in $`M` it is $`-3`. The argument works over every nontrivial formally
+real coefficient ring, such as $`\mathbb{Q}` or $`\mathbb{R}`.
 
-The *Motzkin form* `M₃(x, y, z) = x⁴y² + x²y⁴ + z⁶ − 3x²y²z²` (`TauCeti.motzkinForm`) is the
-homogenization of `M`: a form of degree `6` in three variables. It is nonnegative over every
-commutative ring with a compatible linear order, such as `ℝ`, and it is not a sum of squares over
-every nontrivial formally real commutative ring, because its dehomogenization at `z = 1`
-(`TauCeti.dehomogenize_motzkinForm`) is `M` and ring homomorphisms map sums of squares to sums of
-squares. It is the base case in degree `6` of the negative half of Hilbert's 1888 theorem.
+The _Motzkin form_ $`M_3(x, y, z) = x^4y^2 + x^2y^4 + z^6 - 3x^2y^2z^2`
+({forward}`TauCeti.motzkinForm`) is the homogenization of $`M`: a form of degree $`6` in three
+variables. It is nonnegative over every commutative ring with a compatible linear order, such as
+$`\mathbb{R}`, and it is not a sum of squares over every nontrivial formally real commutative ring,
+because its dehomogenization at $`z = 1` ({forward}`TauCeti.dehomogenize_motzkinForm`) is $`M` and
+ring homomorphisms map sums of squares to sums of squares. It is the base case in degree $`6` of the
+negative half of Hilbert's 1888 theorem.
 
 ## Main definitions
 
-* `TauCeti.motzkin R`: the Motzkin polynomial in `MvPolynomial (Fin 2) R`.
-* `TauCeti.motzkinForm R`: the Motzkin form in `MvPolynomial (Fin 3) R`.
+* {forward}`TauCeti.motzkin` $`R`: the Motzkin polynomial in {name}`MvPolynomial` {lean}`Fin 2`
+  $`R`.
+* {forward}`TauCeti.motzkinForm` $`R`: the Motzkin form in {name}`MvPolynomial` {lean}`Fin 3` $`R`.
 
 ## Main results
 
-* `TauCeti.not_isSumSq_motzkin`: the Motzkin polynomial is not a sum of squares.
-* `TauCeti.dehomogenize_motzkinForm`: setting `z = 1` in the Motzkin form gives the Motzkin
-  polynomial.
-* `TauCeti.eval_motzkinForm_nonneg`: the Motzkin form is nonnegative.
-* `TauCeti.not_isSumSq_motzkinForm`: the Motzkin form is not a sum of squares.
+* {forward}`TauCeti.not_isSumSq_motzkin`: the Motzkin polynomial is not a sum of squares.
+* {forward}`TauCeti.dehomogenize_motzkinForm`: setting $`z = 1` in the Motzkin form gives the
+  Motzkin polynomial.
+* {forward}`TauCeti.eval_motzkinForm_nonneg`: the Motzkin form is nonnegative.
+* {forward}`TauCeti.not_isSumSq_motzkinForm`: the Motzkin form is not a sum of squares.
 
 ## References
 
-* T. S. Motzkin, *The arithmetic-geometric inequality*, in *Inequalities* (Proc. Sympos.
+* T. S. Motzkin, _The arithmetic-geometric inequality_, in _Inequalities_ (Proc. Sympos.
   Wright-Patterson Air Force Base, 1965), Academic Press, 1967, 205–224.
-* B. Reznick, *Some concrete aspects of Hilbert's 17th problem*, in *Real algebraic geometry and
+* B. Reznick, _Some concrete aspects of Hilbert's 17th problem_, in *Real algebraic geometry and
   ordered structures*, Contemp. Math. 253 (2000), 251–272, §4a.
 -/
 
@@ -72,12 +78,12 @@ namespace TauCeti
 
 variable (R : Type*) [CommRing R]
 
-/-- The Motzkin polynomial `x²y²(x² + y² − 3) + 1 = x⁴y² + x²y⁴ − 3x²y² + 1`, in the variables
-`x = X 0` and `y = X 1`. -/
+/-- The Motzkin polynomial $`x^2y^2(x^2 + y^2 - 3) + 1 = x^4y^2 + x^2y^4 - 3x^2y^2 + 1`, in the
+variables $`x = X(0)` and $`y = X(1)`. -/
 noncomputable def motzkin : MvPolynomial (Fin 2) R :=
   X 0 ^ 2 * X 1 ^ 2 * (X 0 ^ 2 + X 1 ^ 2 - 3) + 1
 
-/-- The defining factored form `x²y²(x² + y² − 3) + 1` of the Motzkin polynomial. -/
+/-- The defining factored form $`x^2y^2(x^2 + y^2 - 3) + 1` of the Motzkin polynomial. -/
 theorem motzkin_def : motzkin R = X 0 ^ 2 * X 1 ^ 2 * (X 0 ^ 2 + X 1 ^ 2 - 3) + 1 := (rfl)
 
 @[simp]
@@ -95,7 +101,8 @@ theorem motzkin_eq_monomial_add :
   simp only [h, monomial_zero', motzkin, map_neg, map_one, map_ofNat]
   ring
 
-/-- The exponents of the Motzkin polynomial are among `(4, 2)`, `(2, 4)`, `(2, 2)` and `(0, 0)`. -/
+/-- The exponents of the Motzkin polynomial are among $`(4, 2)`, $`(2, 4)`, $`(2, 2)` and $`(0, 0)`.
+-/
 theorem support_motzkin_subset :
     (motzkin R).support ⊆
       {single 0 4 + single 1 2, single 0 2 + single 1 4, single 0 2 + single 1 2, 0} := by
@@ -106,7 +113,7 @@ theorem support_motzkin_subset :
   by_contra! h
   simp [coeff_monomial, coeff_one, h.1, h.2.1, h.2.2.1, h.2.2.2] at hα
 
-/-- The coefficient of `x²y²` in the Motzkin polynomial is `−3`. -/
+/-- The coefficient of $`x^2y^2` in the Motzkin polynomial is $`-3`. -/
 theorem coeff_motzkin_two_two : (motzkin R).coeff (single 0 2 + single 1 2) = -3 := by
   classical
   rw [motzkin_eq_monomial_add]
@@ -114,9 +121,10 @@ theorem coeff_motzkin_two_two : (motzkin R).coeff (single 0 2 + single 1 2) = -3
 
 variable {R}
 
-/-- If the Motzkin polynomial is `∑ i ∈ s, q i ^ 2`, every exponent `α` of every `q k` lies in the
-triangle `α₁ ≤ 2α₀`, `α₀ ≤ 2α₁`, `α₀ + α₁ ≤ 3`: twice that triangle contains the Newton polytope
-of the Motzkin polynomial. -/
+/-- If the Motzkin polynomial is {lean}`∑ i ∈ s, q i ^ 2`, every exponent {lean}`α` of every
+{lean}`q k` lies in the triangle $`\alpha_1 \le 2\alpha_0`, $`\alpha_0 \le 2\alpha_1`,
+$`\alpha_0 + \alpha_1 \le 3`: twice that triangle contains the Newton polytope of the Motzkin
+polynomial. -/
 private theorem mem_triangle_of_motzkin_eq [IsFormallyReal R] {ι : Type*} {s : Finset ι}
     {q : ι → MvPolynomial (Fin 2) R} (h : motzkin R = ∑ i ∈ s, q i ^ 2) {k : ι} (hk : k ∈ s)
     {α : Fin 2 →₀ ℕ} (hα : α ∈ (q k).support) :
@@ -139,8 +147,8 @@ private theorem mem_triangle_of_motzkin_eq [IsFormallyReal R] {ι : Type*} {s : 
   · exact_mod_cast (by linarith : (α 0 : ℝ) ≤ 2 * α 1)
   · exact_mod_cast (by linarith : (α 0 : ℝ) + α 1 ≤ 3)
 
-/-- **The Motzkin polynomial is not a sum of squares** (Motzkin 1967; Reznick 2000, §4a), over any
-nontrivial formally real coefficient ring, such as `ℝ`. -/
+/-- *The Motzkin polynomial is not a sum of squares* (Motzkin 1967; Reznick 2000, §4a), over any
+nontrivial formally real coefficient ring, such as $`\mathbb{R}`. -/
 theorem not_isSumSq_motzkin [IsFormallyReal R] [Nontrivial R] : ¬ IsSumSq (motzkin R) := by
   intro h
   obtain ⟨m, q, hq⟩ := isSumSq_iff_exists_eq_sum_sq.1 h
@@ -169,12 +177,12 @@ theorem not_isSumSq_motzkin [IsFormallyReal R] [Nontrivial R] : ¬ IsSumSq (motz
 
 variable (R)
 
-/-- The Motzkin form `x⁴y² + x²y⁴ + z⁶ − 3x²y²z²`, the homogenization of the Motzkin polynomial,
-in the variables `x = X 0`, `y = X 1` and `z = X 2`. -/
+/-- The Motzkin form $`x^4y^2 + x^2y^4 + z^6 - 3x^2y^2z^2`, the homogenization of the Motzkin
+polynomial, in the variables $`x = X(0)`, $`y = X(1)` and $`z = X(2)`. -/
 noncomputable def motzkinForm : MvPolynomial (Fin 3) R :=
   X 0 ^ 4 * X 1 ^ 2 + X 0 ^ 2 * X 1 ^ 4 + X 2 ^ 6 - 3 * X 0 ^ 2 * X 1 ^ 2 * X 2 ^ 2
 
-/-- The defining expression `x⁴y² + x²y⁴ + z⁶ − 3x²y²z²` of the Motzkin form. -/
+/-- The defining expression $`x^4y^2 + x^2y^4 + z^6 - 3x^2y^2z^2` of the Motzkin form. -/
 theorem motzkinForm_def :
     motzkinForm R =
       X 0 ^ 4 * X 1 ^ 2 + X 0 ^ 2 * X 1 ^ 4 + X 2 ^ 6 - 3 * X 0 ^ 2 * X 1 ^ 2 * X 2 ^ 2 := by
@@ -186,7 +194,7 @@ theorem eval_motzkinForm (x : Fin 3 → R) :
       x 0 ^ 4 * x 1 ^ 2 + x 0 ^ 2 * x 1 ^ 4 + x 2 ^ 6 - 3 * x 0 ^ 2 * x 1 ^ 2 * x 2 ^ 2 := by
   simp [motzkinForm_def]
 
-/-- The Motzkin form is a form of degree `6`. -/
+/-- The Motzkin form is a form of degree $`6`. -/
 theorem isHomogeneous_motzkinForm : (motzkinForm R).IsHomogeneous 6 := by
   have h (a b c : ℕ) : (X 0 ^ a * X 1 ^ b * X 2 ^ c : MvPolynomial (Fin 3) R).IsHomogeneous
       (a + b + c) :=
@@ -195,7 +203,7 @@ theorem isHomogeneous_motzkinForm : (motzkinForm R).IsHomogeneous 6 := by
   simp only [motzkinForm_def, pow_zero, one_mul, map_ofNat]
   ring
 
-/-- Setting `z = 1` in the Motzkin form gives the Motzkin polynomial. -/
+/-- Setting $`z = 1` in the Motzkin form gives the Motzkin polynomial. -/
 @[simp]
 theorem dehomogenize_motzkinForm : dehomogenize 2 (motzkinForm R) = motzkin R := by
   -- The variables `x` and `y` are `(Fin.last 2).succAbove j` for `j = 0, 1`, and are kept.
@@ -212,8 +220,8 @@ theorem dehomogenize_motzkinForm : dehomogenize 2 (motzkinForm R) = motzkin R :=
 
 variable {R}
 
-/-- **The Motzkin form is nonnegative**, over any commutative ring with a compatible linear order,
-such as `ℝ`. -/
+/-- *The Motzkin form is nonnegative*, over any commutative ring with a compatible linear order,
+such as $`\mathbb{R}`. -/
 theorem eval_motzkinForm_nonneg [LinearOrder R] [IsOrderedRing R] (x : Fin 3 → R) :
     0 ≤ eval x (motzkinForm R) := by
   -- By the inequality of the arithmetic and geometric means for `x⁴y²`, `x²y⁴` and `z⁶`: with
@@ -227,8 +235,8 @@ theorem eval_motzkinForm_nonneg [LinearOrder R] [IsOrderedRing R] (x : Fin 3 →
   exact add_nonneg (mul_nonneg (sq_nonneg _) (sq_nonneg _))
     (mul_nonneg (sq_nonneg _) (add_nonneg (mul_nonneg zero_le_two ht) (sq_nonneg _)))
 
-/-- **The Motzkin form is not a sum of squares**, over any nontrivial formally real coefficient
-ring, such as `ℝ`. -/
+/-- *The Motzkin form is not a sum of squares*, over any nontrivial formally real coefficient
+ring, such as $`\mathbb{R}`. -/
 theorem not_isSumSq_motzkinForm [IsFormallyReal R] [Nontrivial R] :
     ¬ IsSumSq (motzkinForm R) := fun h ↦
   -- Its dehomogenization, the Motzkin polynomial, would be a sum of squares.

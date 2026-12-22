@@ -7,42 +7,48 @@ module
 
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear growth of weighted sums under a second-order inequality
 
-Let `d_m(j) ≥ 0` be a family of vectors indexed by `m : ℕ`, and `c` a square matrix, with
+Let $`d_m(j) \ge 0` be a family of vectors indexed by $`m : \mathbb{N}`, and $`c` a square matrix,
+with
 
-```text
+```
 d_1(j) ≥ ∑_i c_{ij} d_0(i),        d_{m+2}(j) + d_m(j) ≥ ∑_i c_{ij} d_{m+1}(i).
 ```
 
-If a nonnegative weight `δ` satisfies `2 δ_i ≤ ∑_j c_{ij} δ_j`, the weighted sums
-`s_m = ∑_j δ_j d_m(j)` satisfy `s_1 ≥ 2 s_0` and `s_{m+2} + s_m ≥ 2 s_{m+1}`, so their successive
-differences never decrease and never fall below `s_0`, whence `s_m ≥ (m + 1) s_0`.
+If a nonnegative weight $`\delta` satisfies $`2 \delta_i \le \sum_j c_{ij} \delta_j`, the weighted
+sums $`s_m = \sum_j \delta_j d_m(j)` satisfy $`s_1 \ge 2 s_0` and $`s_{m+2} + s_m \ge 2 s_{m+1}`, so
+their successive differences never decrease and never fall below $`s_0`, whence
+$`s_m \ge (m + 1) s_0`.
 
-These are the inequalities satisfied by the graded pieces of an algebra with quadratic relations
-in the Golod--Shafarevich/Anick bound, where `c` counts the generators and `δ` witnesses that the
-matrix `2I - c` is not positive definite; see
-`TauCeti.PathAlgebra.not_module_finite_quotient_span_range_of_two_mul_le_sum`.
+These are the inequalities satisfied by the graded pieces of an algebra with quadratic relations in
+the Golod--Shafarevich/Anick bound, where $`c` counts the generators and $`\delta` witnesses that
+the matrix $`2I - c` is not positive definite; see
+{name (scope := "TauCeti.RepresentationTheory.Quiver.PathAlgebra.GolodShafarevich")}`TauCeti.PathAlgebra.not_module_finite_quotient_span_range_of_two_mul_le_sum`.
 
 ## Main results
 
-* `TauCeti.add_one_mul_le_of_two_mul_le_add`: a sequence with `2 s_0 ≤ s_1` and
-  `2 s_{j+1} ≤ s_{j+2} + s_j` up to `n` satisfies `(n + 1) s_0 ≤ s_n`.
-* `TauCeti.two_mul_sum_mul_le_sum_mul_sum_mul`: a weight `δ` with `2 δ_i ≤ ∑_j c_{ij} δ_j` doubles
-  the weighted sum of a nonnegative vector `e` at most up to the weighted sum of `c^T e`.
-* `TauCeti.add_one_mul_sum_mul_le_sum_mul`: under these hypotheses,
-  `(m + 1) ∑_j δ_j d_0(j) ≤ ∑_j δ_j d_m(j)`.
+* {forward}`TauCeti.add_one_mul_le_of_two_mul_le_add`: a sequence with $`2 s_0 \le s_1` and
+  $`2 s_{j+1} \le s_{j+2} + s_j` up to $`n` satisfies $`(n + 1) s_0 \le s_n`.
+* {forward}`TauCeti.two_mul_sum_mul_le_sum_mul_sum_mul`: a weight $`\delta` with
+  $`2 \delta_i \le \sum_j c_{ij} \delta_j` doubles the weighted sum of a nonnegative vector $`e` at
+  most up to the weighted sum of $`c^T e`.
+* {forward}`TauCeti.add_one_mul_sum_mul_le_sum_mul`: under these hypotheses,
+  $`(m + 1) \sum_j \delta_j d_0(j) \le \sum_j \delta_j d_m(j)`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- **Linear growth under a second-order inequality.** A sequence with `2 s_0 ≤ s_1` and
-`2 s_{j+1} ≤ s_{j+2} + s_j` whenever `j + 2 ≤ n` has increments at least `s_0` up to `n`, so
-`(n + 1) s_0 ≤ s_n`. -/
+/-- *Linear growth under a second-order inequality.* A sequence with $`2 s_0 \le s_1` and
+$`2 s_{j+1} \le s_{j+2} + s_j` whenever $`j + 2 \le n` has increments at least $`s_0` up to
+{lean}`n`, so $`(n + 1) s_0 \le s_n`. -/
 theorem add_one_mul_le_of_two_mul_le_add {S : Type*} [NonAssocSemiring S] [PartialOrder S]
     [IsOrderedCancelAddMonoid S] {s : ℕ → S} {n : ℕ} (h1 : 2 * s 0 ≤ s 1)
     (h : ∀ j, j + 2 ≤ n → 2 * s (j + 1) ≤ s (j + 2) + s j) : ((n : S) + 1) * s 0 ≤ s n := by
@@ -62,8 +68,9 @@ theorem add_one_mul_le_of_two_mul_le_add {S : Type*} [NonAssocSemiring S] [Parti
     grw [ih (fun j hj => h j (by omega)) fun j hj => hstep j (by omega)]
     exact hstep n le_rfl
 
-/-- **Weighting by `δ` doubles at most to the weighted transposed sum.** If `2 δ_i ≤ ∑_j c_{ij} δ_j`
-and `e ≥ 0`, then `2 ∑_i δ_i e_i ≤ ∑_j δ_j ∑_i c_{ij} e_i`. -/
+/-- *Weighting by {lean}`δ` doubles at most to the weighted transposed sum.* If
+$`2 \delta_i \le \sum_j c_{ij} \delta_j` and $`e \ge 0`, then
+$`2 \sum_i \delta_i e_i \le \sum_j \delta_j \sum_i c_{ij} e_i`. -/
 theorem two_mul_sum_mul_le_sum_mul_sum_mul {ι : Type*} [Fintype ι] {S : Type*} [CommSemiring S]
     [PartialOrder S] [IsOrderedRing S] (c : ι → ι → S) {δ : ι → S}
     (hδ : ∀ i, 2 * δ i ≤ ∑ j, c i j * δ j) {e : ι → S} (he : 0 ≤ e) :
@@ -76,10 +83,10 @@ theorem two_mul_sum_mul_le_sum_mul_sum_mul {ι : Type*} [Fintype ι] {S : Type*}
         rw [Finset.sum_comm]
         exact Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun i _ => by ring
 
-/-- **Linear growth of weighted sums under a second-order inequality.** If `d_m(j) ≥ 0` satisfy
-`∑_i c_{ij} d_0(i) ≤ d_1(j)` and `∑_i c_{ij} d_{m+1}(i) ≤ d_{m+2}(j) + d_m(j)`, and a
-nonnegative weight `δ` satisfies `2 δ_i ≤ ∑_j c_{ij} δ_j`, then the weighted sums
-`s_m = ∑_j δ_j d_m(j)` grow at least linearly: `(m + 1) s_0 ≤ s_m`. -/
+/-- *Linear growth of weighted sums under a second-order inequality.* If $`d_m(j) \ge 0` satisfy
+$`\sum_i c_{ij} d_0(i) \le d_1(j)` and $`\sum_i c_{ij} d_{m+1}(i) \le d_{m+2}(j) + d_m(j)`, and a
+nonnegative weight {lean}`δ` satisfies $`2 \delta_i \le \sum_j c_{ij} \delta_j`, then the weighted
+sums $`s_m = \sum_j \delta_j d_m(j)` grow at least linearly: $`(m + 1) s_0 \le s_m`. -/
 theorem add_one_mul_sum_mul_le_sum_mul {ι : Type*} [Fintype ι] {S : Type*} [CommSemiring S]
     [PartialOrder S] [IsOrderedRing S] [IsOrderedCancelAddMonoid S] (c : ι → ι → S) {δ : ι → S}
     (hδ0 : 0 ≤ δ) (hδ : ∀ i, 2 * δ i ≤ ∑ j, c i j * δ j) {d : ℕ → ι → S}

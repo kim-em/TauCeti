@@ -44,10 +44,10 @@ base-linear functional to the resulting value is again polynomial in those coord
 
 Evaluating an integer polynomial does not depend on the $`\mathbb{Z}`-algebra structure of the
 target, such as the {name}`MvPolynomial` one on a polynomial ring over $`\mathbb{Z}` next to
-`algebraInt`, and it commutes with every ring homomorphism between the targets. Evaluation at a
-point supported on one coordinate commutes with every algebra homomorphism; in particular,
-evaluating the one-variable restriction $`f(0, \ldots, 0, X, 0, \ldots, 0)` at $`a` gives
-$`f(0, \ldots, 0, a, 0, \ldots, 0)`.
+the canonical {name}`Ring.toIntAlgebra`, and it commutes with every ring homomorphism between the
+targets. Evaluation at a point supported on one coordinate commutes with every algebra homomorphism;
+in particular, evaluating the one-variable restriction $`f(0, \ldots, 0, X, 0, \ldots, 0)` at $`a`
+gives $`f(0, \ldots, 0, a, 0, \ldots, 0)`.
 
 For a predicate on variables, {forward}`MvPolynomial.specializeExcept` keeps the variables
 satisfying it as polynomial variables and specializes the other variables and coefficients along a

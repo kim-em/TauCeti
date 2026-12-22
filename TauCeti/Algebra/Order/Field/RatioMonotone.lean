@@ -9,22 +9,25 @@ public import Mathlib.Algebra.Order.Field.Basic
 public import Mathlib.Order.Monotone.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monotonicity of ratios
 
-Let `b` be a sequence of positive weights in a linearly ordered field. If a sequence `w` satisfies
-`w n ≤ b n / b (n + 1) * w (n + 1)` for every `n`, then the ratios `w n / b n` are nondecreasing,
-so `w m ≤ b m / b n * w n` whenever `m ≤ n` (`TauCeti.le_div_mul_of_forall_le_div_mul_succ`).
-When the weights lie between `1` and `2` and the terms of `w` are nonnegative, every term is
-therefore at most twice any later term.
+Let $`b` be a sequence of positive weights in a linearly ordered field. If a sequence $`w` satisfies
+$`w(n) \le b(n) / b(n + 1) \cdot w(n + 1)` for every $`n`, then the ratios $`w(n) / b(n)` are
+nondecreasing, so $`w(m) \le b(m) / b(n) \cdot w(n)` whenever $`m \le n`
+({forward}`TauCeti.le_div_mul_of_forall_le_div_mul_succ`). When the weights lie between $`1` and
+$`2` and the terms of $`w` are nonnegative, every term is therefore at most twice any later term.
 
 Mazur's construction of basic subsequences uses this comparison with weights decreasing from a
-prescribed basis constant `B > 1` to `1`: the loss `b n / b (n + 1) > 1` allowed at each step of
-the selection multiplies to at most `b 0 / b n ≤ B`.
+prescribed basis constant $`B > 1` to $`1`: the loss $`b(n) / b(n + 1) > 1` allowed at each step of
+the selection multiplies to at most $`b 0 / b n \le B`.
 
-The ratio `x / (c * x - d)^2` is antitone where `|d| < c * x`. This controls a factor in the
-bound for a single nonstationary cutoff Fourier mode.
+The ratio $`x / (c \cdot x - d)^2` is antitone where $`|d| < c \cdot x`. This controls a factor in
+the bound for a single nonstationary cutoff Fourier mode.
 -/
 
 public section
@@ -33,8 +36,8 @@ namespace TauCeti
 
 variable {α : Type*} [Field α] [LinearOrder α] [IsStrictOrderedRing α]
 
-/-- If `w n ≤ b n / b (n + 1) * w (n + 1)` for positive weights `b`, then the ratios `w n / b n`
-are nondecreasing, so `w m ≤ b m / b n * w n` whenever `m ≤ n`. -/
+/-- If {lean}`w n ≤ b n / b (n + 1) * w (n + 1)` for positive weights {lean}`b`, then the ratios
+{lean}`w n / b n` are nondecreasing, so {lean}`w m ≤ b m / b n * w n` whenever $`m \le n`. -/
 theorem le_div_mul_of_forall_le_div_mul_succ {b w : ℕ → α} (hb : ∀ n, 0 < b n)
     (hw : ∀ n, w n ≤ b n / b (n + 1) * w (n + 1)) {m n : ℕ} (hmn : m ≤ n) :
     w m ≤ b m / b n * w n := by
@@ -47,7 +50,7 @@ theorem le_div_mul_of_forall_le_div_mul_succ {b w : ℕ → α} (hb : ∀ n, 0 <
     _ ≤ w n / b n * b m := mul_le_mul_of_nonneg_right (hmono hmn) (hb m).le
     _ = b m / b n * w n := by rw [div_mul_eq_mul_div, div_mul_eq_mul_div, mul_comm]
 
-/-- The ratio `x / (c * x - d)^2` decreases where `|d| < c * x`. -/
+/-- The ratio $`x / (c \cdot x - d)^2` decreases where $`|d| < c \cdot x`. -/
 theorem antitoneOn_div_linear_sq {c d : α} :
     AntitoneOn (fun x : α ↦ x / (c * x - d) ^ 2) {x | |d| < c * x} := by
   intro x hx y hy hxy

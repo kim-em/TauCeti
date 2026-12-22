@@ -15,27 +15,32 @@ import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Data.Multiset.Fintype
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chebyshev and Cauchy–Schwarz inequalities for finite sums
 
-`sq_sum_le_card_mul_sum_sq` bounds the square of a finite sum by the number of terms times the sum
-of the squares. Terms equal to zero contribute to neither sum, so only the nonzero terms need to be
-counted: `(∑ i ∈ s, f i) ^ 2 ≤ #{i ∈ s | f i ≠ 0} * ∑ i ∈ s, f i ^ 2`
-(`sq_sum_le_card_filter_ne_zero_mul_sum_sq`). This is the form used for sums with bounded overlap,
-in which every sum has many terms but at most a fixed number of them are nonzero at each point.
-Combined with `a b² ≤ (a³ + 2 b³) / 3` for `a, b ≥ 0`, it bounds `|a| (∑ i ∈ s, f i) ^ 2` by
-third powers: `|a| (∑ i ∈ s, f i) ^ 2 ≤ #s (#s |a|³ + 2 ∑ i ∈ s, |f i|³) / 3`
-(`abs_mul_sq_sum_le`), the pointwise step in bounding `E[|Xᵢ| (∑_{j ∈ N i} Xⱼ)²]` by third
-moments.
-For a multiset `m` over a linearly ordered semifield, the square of the mean is at most the mean of
-the squares: `(m.sum / card m) ^ 2 ≤ (m.map (· ^ 2)).sum / card m`
-(`Multiset.sum_div_card_sq_le_sum_sq_div_card`).
+{name}`sq_sum_le_card_mul_sum_sq` bounds the square of a finite sum by the number of terms times the
+sum of the squares. Terms equal to zero contribute to neither sum, so only the nonzero terms need to
+be counted:
+$`\left(\sum_{i \in s} f(i)\right)^2 \le \#\{i \in s \mid f(i) \ne 0\} \cdot \sum_{i \in s} f(i)^2`
+({forward (full := TauCeti.sq_sum_le_card_filter_ne_zero_mul_sum_sq)}`sq_sum_le_card_filter_ne_zero_mul_sum_sq`).
+This is the form used for sums with bounded overlap, in which every sum has many terms but at most a
+fixed number of them are nonzero at each point. Combined with $`a b^2 \le (a^3 + 2 b^3) / 3` for
+$`a, b \ge 0`, it bounds $`|a| \left(\sum_{i \in s} f(i)\right)^2` by third powers:
+$`|a| \left(\sum_{i \in s} f(i)\right)^2 \le \#s \left(\#s\, |a|^3 + 2 \sum_{i \in s} |f(i)|^3\right) / 3`
+({forward (full := TauCeti.abs_mul_sq_sum_le)}`abs_mul_sq_sum_le`), the pointwise step in bounding
+$`E[|X_i| (\sum_{j \in N i} X_j)^2]` by third moments. For a multiset $`m` over a linearly ordered
+semifield, the square of the mean is at most the mean of the squares:
+{lean}`∀ {K : Type} [Semifield K] [LinearOrder K] (m : Multiset K), (m.sum / Multiset.card m) ^ 2 ≤ (m.map (· ^ 2)).sum / Multiset.card m`
+({forward}`Multiset.sum_div_card_sq_le_sum_sq_div_card`).
 
-For two functions satisfying `MonovaryOn` on a finset, with nonnegative weights on that finset,
-the product of their weighted sums is bounded by the weighted sum of their pointwise products
-times the total weight (`MonovaryOn.sum_mul_sum_le_sum_mul_sum`). With weights summing to one this
-gives `MonovaryOn.sum_mul_sum_le_sum_mul_of_sum_eq_one`.
+For two functions satisfying {name}`MonovaryOn` on a finset, with nonnegative weights on that
+finset, the product of their weighted sums is bounded by the weighted sum of their pointwise
+products times the total weight ({forward}`MonovaryOn.sum_mul_sum_le_sum_mul_sum`). With weights
+summing to one this gives {forward}`MonovaryOn.sum_mul_sum_le_sum_mul_of_sum_eq_one`.
 -/
 
 public section
@@ -47,7 +52,7 @@ open scoped Finset
 
 variable {ι α : Type*} [Semiring α] [LinearOrder α] [IsStrictOrderedRing α] [ExistsAddOfLE α]
 
-/-- **Cauchy–Schwarz over the nonzero terms.** The square of a sum is at most the number of its
+/-- *Cauchy–Schwarz over the nonzero terms.* The square of a sum is at most the number of its
 nonzero terms times the sum of the squares. -/
 theorem sq_sum_le_card_filter_ne_zero_mul_sum_sq (s : Finset ι) (f : ι → α) :
     (∑ i ∈ s, f i) ^ 2 ≤ #{i ∈ s | f i ≠ 0} * ∑ i ∈ s, f i ^ 2 := by
@@ -55,9 +60,9 @@ theorem sq_sum_le_card_filter_ne_zero_mul_sum_sq (s : Finset ι) (f : ι → α)
     (f := fun i ↦ f i ^ 2) fun i _ hi hf ↦ hi (by rw [hf, zero_pow two_ne_zero])]
   exact sq_sum_le_card_mul_sum_sq
 
-/-- **Cauchy–Schwarz bound by third powers.** `|a| (∑ i ∈ s, f i) ^ 2` is at most
-`#s (#s |a|³ + 2 ∑ i ∈ s, |f i|³) / 3`, by Cauchy–Schwarz and `a b² ≤ (a³ + 2 b³) / 3` for
-`a, b ≥ 0`. -/
+/-- *Cauchy–Schwarz bound by third powers.* $`|a| \left(\sum_{i \in s} f(i)\right)^2` is at most
+$`\#s \left(\#s\, |a|^3 + 2 \sum_{i \in s} |f(i)|^3\right) / 3`, by Cauchy–Schwarz and
+$`a b^2 \le (a^3 + 2 b^3) / 3` for $`a, b \ge 0`. -/
 theorem abs_mul_sq_sum_le {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] (a : K)
     (s : Finset ι) (f : ι → K) :
     |a| * (∑ i ∈ s, f i) ^ 2 ≤ #s * ((#s * |a| ^ 3 + 2 * ∑ i ∈ s, |f i| ^ 3) / 3) := by
@@ -80,8 +85,8 @@ namespace Multiset
 
 variable {α : Type*} [Semifield α] [LinearOrder α] [IsStrictOrderedRing α] [ExistsAddOfLE α]
 
-/-- **Cauchy–Schwarz for the mean of a multiset.** The square of the mean of a multiset is at most
-the mean of the squares. This is the multiset form of `sum_div_card_sq_le_sum_sq_div_card`. -/
+/-- *Cauchy–Schwarz for the mean of a multiset.* The square of the mean of a multiset is at most
+the mean of the squares. This is the multiset form of {name}`sum_div_card_sq_le_sum_sq_div_card`. -/
 theorem sum_div_card_sq_le_sum_sq_div_card (m : Multiset α) :
     (m.sum / card m) ^ 2 ≤ (m.map (· ^ 2)).sum / card m := by
   have h₁ : ∑ i ∈ m.toEnumFinset, i.1 = m.sum := by
@@ -101,7 +106,7 @@ namespace MonovaryOn
 open Finset
 open scoped Finset
 
-/-- **Weighted Chebyshev inequality.** For similarly ordered functions on `s` and nonnegative
+/-- *Weighted Chebyshev inequality.* For similarly ordered functions on {lean}`s` and nonnegative
 weights, the product of the weighted sums is at most the weighted sum of the pointwise products
 times the total weight. -/
 theorem sum_mul_sum_le_sum_mul_sum {s : Finset ι} {w a b : ι → R}
@@ -129,8 +134,8 @@ theorem sum_mul_sum_le_sum_mul_sum {s : Finset ι} {w a b : ι → R}
   simp only [sum_add_distrib, sum_swap, ← sum_mul_sum] at hs
   exact le_of_not_gt fun h ↦ (not_lt_of_ge hs) (add_lt_add h h)
 
-/-- **Weighted Chebyshev inequality for weights summing to one**
-(Hardy–Littlewood–Pólya, *Inequalities*, Theorem 43). For similarly ordered functions on `s`
+/-- *Weighted Chebyshev inequality for weights summing to one*
+(Hardy–Littlewood–Pólya, _Inequalities_, Theorem 43). For similarly ordered functions on {lean}`s`
 with nonnegative weights, the product of their weighted averages is at most the weighted
 average of their pointwise products. -/
 theorem sum_mul_sum_le_sum_mul_of_sum_eq_one {s : Finset ι} {w a b : ι → R}

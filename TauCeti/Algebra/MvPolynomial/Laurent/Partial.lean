@@ -21,10 +21,10 @@ Partially Laurent rings allow a chosen subset of variables to be inverted while 
 variables remain polynomial. They serve as ground rings for cluster algebras when only some
 frozen variables are inverted. The scalar coefficient semiring is denoted by $`R`.
 
-`partiallyLaurent R S` is the subalgebra of the full Laurent ring spanned by monomials whose
-exponents outside $`S` are nonnegative.
-{forward (full := TauCeti.LaurentRing.partiallyLaurentBasis)}`partiallyLaurentBasis` gives unique
-coordinates in these monomials.
+{forward (full := TauCeti.LaurentRing.partiallyLaurent)}`partiallyLaurent` of $`R` and $`S` is the
+subalgebra of the full Laurent ring spanned by monomials whose exponents outside $`S` are
+nonnegative. {forward (full := TauCeti.LaurentRing.partiallyLaurentBasis)}`partiallyLaurentBasis`
+gives unique coordinates in these monomials.
 {forward (full := TauCeti.LaurentRing.toPartiallyLaurent)}`toPartiallyLaurent` embeds polynomials,
 and {forward (full := TauCeti.LaurentRing.partiallyLaurentEmptyEquiv)}`partiallyLaurentEmptyEquiv`
 identifies the case $`S = \emptyset` with the polynomial ring.

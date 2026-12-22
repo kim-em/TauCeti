@@ -15,18 +15,23 @@ import TauCeti.Algebra.BigOperators.Finset.Erase
 import TauCeti.Algebra.Order.BigOperators.Sum.Erase
 import TauCeti.Algebra.Order.BigOperators.Sum.NatSub
 import TauCeti.Order.Chain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Combinations of chains of counting vectors
 
-Let the vectors `C a`, for `a` in a finite set `A`, of natural numbers be distinct and pairwise
-comparable, with each coordinate differing by at most one between any two of them. A combination
-of them with real coefficients `v` summing to zero then has `ℓ¹` norm at least half the `ℓ¹` norm
-of `v`. This is the counting estimate behind the uniform fatness of edgewise subdivisions.
+Let the vectors $`C(a)`, for $`a` in a finite set $`A`, of natural numbers be distinct and pairwise
+comparable, with each coordinate differing by at most one between any two of them. A combination of
+them with real coefficients $`v` summing to zero then has $`\mathcal{l}^1` norm at least half the
+$`\mathcal{l}^1` norm of $`v`. This is the counting estimate behind the uniform fatness of edgewise
+subdivisions.
 
 ## Main results
 
-* `TauCeti.sum_abs_le_two_mul_sum_abs_sum_mul`: `∑ a, |v a| ≤ 2 * ∑ i, |∑ a, v a * C a i|`.
+* {forward}`TauCeti.sum_abs_le_two_mul_sum_abs_sum_mul`:
+  $`\sum_a |v(a)| \le 2 \sum_i \left|\sum_a v(a) \, C(a, i)\right|`.
 -/
 
 public section
@@ -35,8 +40,8 @@ open Finset
 
 namespace TauCeti
 
-/-- Coordinatewise, the vector of the maximum `t` exceeds that of the second largest `t'` by `0`
-or `1`. -/
+/-- Coordinatewise, the vector of the maximum {lean}`t` exceeds that of the second largest
+{lean}`t'` by $`0` or $`1`. -/
 private theorem eq_or_eq_add_one_of_comparable {α β : Type*} {C : α → β → ℕ} {t t' : α}
     (hle : C t' ≤ C t) (hc : (C t ≤ C t' ∧ C t' ≤ C t + 1) ∨ (C t' ≤ C t ∧ C t ≤ C t' + 1))
     (i : β) : C t i = C t' i ∨ C t i = C t' i + 1 := by
@@ -47,7 +52,8 @@ private theorem eq_or_eq_add_one_of_comparable {α β : Type*} {C : α → β �
   · have h₂ : C t i ≤ C t' i + 1 := h.2 i
     omega
 
-/-- Where the maximum `t` exceeds the second largest `t'`, all other vectors agree with `t'`. -/
+/-- Where the maximum {lean}`t` exceeds the second largest {lean}`t'`, all other vectors agree with
+{lean}`t'`. -/
 private theorem forall_erase_eq_of_lt {α β : Type*} [DecidableEq α] {C : α → β → ℕ}
     {A : Finset α} {t t' : α}
     (hC : ∀ a ∈ A, ∀ b ∈ A, (C a ≤ C b ∧ C b ≤ C a + 1) ∨ (C b ≤ C a ∧ C a ≤ C b + 1))
@@ -61,9 +67,9 @@ private theorem forall_erase_eq_of_lt {α β : Type*} [DecidableEq α] {C : α �
   · have h₂ : C t i ≤ C a i := h'.1 i
     omega
 
-/-- Removing the maximum `t` and merging its coefficient into that of `t'` decreases the absolute
-value of the `i`-th coordinate of the combination by `|v t|` times the gap between the `i`-th
-coordinates of `t` and `t'`. -/
+/-- Removing the maximum {lean}`t` and merging its coefficient into that of {lean}`t'` decreases the
+absolute value of the {lean}`i`-th coordinate of the combination by {lean}`|v t|` times the gap
+between the {lean}`i`-th coordinates of {lean}`t` and {lean}`t'`. -/
 private theorem abs_sum_mul_eq {α β : Type*} [DecidableEq α] {C : α → β → ℕ} {A : Finset α}
     {t t' : α}
     (hC : ∀ a ∈ A, ∀ b ∈ A, (C a ≤ C b ∧ C b ≤ C a + 1) ∨ (C b ≤ C a ∧ C a ≤ C b + 1))
@@ -87,9 +93,10 @@ private theorem abs_sum_mul_eq {α β : Type*} [DecidableEq α] {C : α → β �
     congr 1
     linarith
 
-/-- Let the vectors `C a`, for `a ∈ A`, of natural numbers be distinct and pairwise comparable,
+/-- Let the vectors $`C(a)`, for $`a \in A`, of natural numbers be distinct and pairwise comparable,
 with each coordinate differing by at most one between any two of them. Then a combination of them
-with coefficients `v` summing to zero satisfies `∑ a, |v a| ≤ 2 * ∑ i, |∑ a, v a * C a i|`. -/
+with coefficients {lean}`v` summing to zero satisfies
+$`\sum_a |v(a)| \le 2 \sum_i \left|\sum_a v(a) \, C(a, i)\right|`. -/
 theorem sum_abs_le_two_mul_sum_abs_sum_mul {α β : Type*} [Fintype β]
     (C : α → β → ℕ) (A : Finset α)
     (hC : ∀ a ∈ A, ∀ b ∈ A, (C a ≤ C b ∧ C b ≤ C a + 1) ∨ (C b ≤ C a ∧ C a ≤ C b + 1))

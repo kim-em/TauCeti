@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Order.Ring.Defs
 
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # Half-integers in ordered fields
 

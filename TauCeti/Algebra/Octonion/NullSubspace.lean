@@ -13,63 +13,70 @@ import TauCeti.Algebra.Octonion.Stabilizer
 import TauCeti.LinearAlgebra.CrossProduct
 import TauCeti.LinearAlgebra.Dimension.RankNullity
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.NonzeroVectors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Null subspaces of the split octonions
 
-`TauCeti.Octonion.IsNullSubspace` describes submodules of the trace-zero octonions whose
-ordered pairwise products vanish. The quadratic identity `TauCeti.Octonion.mul_self` implies
+{forward}`TauCeti.Octonion.IsNullSubspace` describes submodules of the trace-zero octonions whose
+ordered pairwise products vanish. The quadratic identity {name}`TauCeti.Octonion.mul_self` implies
 that every element of such a submodule has norm zero
-(`TauCeti.Octonion.IsNullSubspace.norm_eq_zero`), and a line is null exactly when it is spanned by
-a trace-zero octonion of norm zero (`TauCeti.Octonion.isNullSubspace_span_singleton_iff`).
-Automorphisms of the split octonions carry null subspaces to null subspaces
-(`TauCeti.Octonion.isNullSubspace_map_iff_of_mem_automorphismGroup`), so that the null lines and the
-null planes are unions of orbits of the group `G₂` of automorphisms. Over a field each of them is a
-single orbit, and so are the incident pairs of a null line and a null plane
-(`TauCeti.Octonion.IsNullSubspace.exists_map_eq_of_finrank_eq` and
-`TauCeti.Octonion.IsNullSubspace.exists_map_eq_and_map_eq_of_le`).
+({forward}`TauCeti.Octonion.IsNullSubspace.norm_eq_zero`), and a line is null exactly when it is
+spanned by a trace-zero octonion of norm zero
+({forward}`TauCeti.Octonion.isNullSubspace_span_singleton_iff`). Automorphisms of the split
+octonions carry null subspaces to null subspaces
+({forward}`TauCeti.Octonion.isNullSubspace_map_iff_of_mem_automorphismGroup`), so that the null
+lines and the null planes are unions of orbits of the group $`G_2` of automorphisms. Over a field
+each of them is a single orbit, and so are the incident pairs of a null line and a null plane
+({forward}`TauCeti.Octonion.IsNullSubspace.exists_map_eq_of_finrank_eq` and
+{forward}`TauCeti.Octonion.IsNullSubspace.exists_map_eq_and_map_eq_of_le`).
 
-Over every field `K`, a null subspace has dimension at most two
-(`TauCeti.Octonion.IsNullSubspace.finrank_le_two`), and the bound is attained, by the span of the
-upper vector matrix of `e₀` and the lower vector matrix of `e₁`. Write an imaginary octonion as
-`⟨a, -a, v, w⟩`. For two elements `x`, `y` of a null subspace `W` with `x.a = y.a = 0`, the
-lower and upper vector entries of `x * y = 0` read `x.v ⨯₃ y.v = 0` and `x.w ⨯₃ y.w = 0`. So on
-the hyperplane `W₀ = {x ∈ W | x.a = 0}` both vector entries take values in subspaces of `K³` on
-which the cross product vanishes, which are at most lines; this bounds the dimension of `W₀` by
-two. If `x.a` vanishes on all of `W` this is the claim. Otherwise some `x ∈ W` has `x.a ≠ 0`, and
-for `y ∈ W₀` with `y.v = 0` the lower vector entry of `x * y = 0` reads `-x.a • y.w = 0`, so
-`y = 0`; then `y ↦ y.v` is injective on `W₀`, which has dimension at most one, and `W` at most two.
+Over every field $`K`, a null subspace has dimension at most two
+({forward}`TauCeti.Octonion.IsNullSubspace.finrank_le_two`), and the bound is attained, by the span
+of the upper vector matrix of $`e_0` and the lower vector matrix of $`e_1`. Write an imaginary
+octonion as $`\langle a, -a, v, w\rangle`. For two elements $`x`, $`y` of a null subspace $`W` with
+$`a(x) = a(y) = 0`, the lower and upper vector entries of $`x \cdot y = 0` read
+$`v(x) \times v(y) = 0` and $`w(x) \times w(y) = 0`. So on the hyperplane
+$`W_0 = \{x \in W \mid a(x) = 0\}` both vector entries take values in subspaces of $`K^3` on which
+the cross product vanishes, which are at most lines; this bounds the dimension of $`W_0` by two. If
+$`a(x)` vanishes on all of $`W` this is the claim. Otherwise some $`x \in W` has $`a(x) \neq 0`, and
+for $`y \in W_0` with $`v(y) = 0` the lower vector entry of $`x \cdot y = 0` reads
+$`-a(x) \cdot w(y) = 0`, so $`y = 0`; then $`y \mapsto v(y)` is injective on $`W_0`, which has
+dimension at most one, and $`W` at most two.
 
 ## Main results
 
-* `TauCeti.Octonion.isNullSubspace_span_iff`: the span of a set is null exactly when the set
-  consists of imaginary octonions whose ordered pairwise products vanish.
-* `TauCeti.Octonion.isNullSubspace_span_singleton_iff`: null lines are the lines spanned by
+* {forward}`TauCeti.Octonion.isNullSubspace_span_iff`: the span of a set is null exactly when the
+  set consists of imaginary octonions whose ordered pairwise products vanish.
+* {forward}`TauCeti.Octonion.isNullSubspace_span_singleton_iff`: null lines are the lines spanned by
   trace-zero octonions of norm zero.
-* `TauCeti.Octonion.isNullSubspace_map_iff_of_mem_automorphismGroup`: automorphisms preserve
-  nullity.
-* `TauCeti.Octonion.IsNullSubspace.finrank_le_two`: over a field, a null subspace has dimension at
-  most two.
-* `TauCeti.Octonion.isNullSubspace_span_upper_lower` and
-  `TauCeti.Octonion.finrank_span_upper_lower`: the span of the upper vector matrix of `e₀` and
-  the lower vector matrix of `e₁` is null, with `Module.finrank` two over a semiring satisfying
-  the strong rank condition.
-* `TauCeti.Octonion.exists_isNullSubspace_finrank_eq_two`: over a nontrivial commutative ring,
-  the Zorn model contains a null subspace of `Module.finrank` two.
-* `TauCeti.Octonion.exists_map_eq_upper_of_norm_eq_zero` and `TauCeti.Octonion.orbit_upper`: over
-  a field, the nonzero octonions of trace zero and norm zero form the orbit of the upper vector
-  matrix of `e₀` under `Aut(𝕆)`.
-* `TauCeti.Octonion.IsNullSubspace.exists_map_eq_of_finrank_eq`: over a field, two null subspaces
-  of the same dimension are conjugate under `Aut(𝕆)`.
-* `TauCeti.Octonion.IsNullSubspace.exists_map_eq_and_map_eq_of_le`: over a field, two null flags
-  `W₁ ≤ W₂` and `W₁' ≤ W₂'` with `dim W₁ = dim W₁'` and `dim W₂ = dim W₂'` are conjugate under a
-  single automorphism.
+* {forward}`TauCeti.Octonion.isNullSubspace_map_iff_of_mem_automorphismGroup`: automorphisms
+  preserve nullity.
+* {forward}`TauCeti.Octonion.IsNullSubspace.finrank_le_two`: over a field, a null subspace has
+  dimension at most two.
+* {forward}`TauCeti.Octonion.isNullSubspace_span_upper_lower` and
+  {forward}`TauCeti.Octonion.finrank_span_upper_lower`: the span of the upper vector matrix of
+  $`e_0` and the lower vector matrix of $`e_1` is null, with {name}`Module.finrank` two over a
+  semiring satisfying the strong rank condition.
+* {forward}`TauCeti.Octonion.exists_isNullSubspace_finrank_eq_two`: over a nontrivial commutative
+  ring, the Zorn model contains a null subspace of {name}`Module.finrank` two.
+* {forward}`TauCeti.Octonion.exists_map_eq_upper_of_norm_eq_zero` and
+  {forward}`TauCeti.Octonion.orbit_upper`: over a field, the nonzero octonions of trace zero and
+  norm zero form the orbit of the upper vector matrix of $`e_0` under
+  $`\operatorname{Aut}(\mathbb{O})`.
+* {forward}`TauCeti.Octonion.IsNullSubspace.exists_map_eq_of_finrank_eq`: over a field, two null
+  subspaces of the same dimension are conjugate under $`\operatorname{Aut}(\mathbb{O})`.
+* {forward}`TauCeti.Octonion.IsNullSubspace.exists_map_eq_and_map_eq_of_le`: over a field, two null
+  flags $`W_1 \le W_2` and $`W_1' \le W_2'` with $`\dim W_1 = \dim W_1'` and $`\dim W_2 = \dim W_2'`
+  are conjugate under a single automorphism.
 
 ## References
 
-* W. T. Gan and G. Savin, *Howe duality and dichotomy for exceptional theta correspondences*,
-  arXiv:2102.00372, §2.4, for null subspaces, their conjugacy under `G₂`, and the two maximal
-  parabolic subgroups of `G₂` they determine.
+* W. T. Gan and G. Savin, _Howe duality and dichotomy for exceptional theta correspondences_,
+  arXiv:2102.00372, §2.4, for null subspaces, their conjugacy under $`G_2`, and the two maximal
+  parabolic subgroups of $`G_2` they determine.
 -/
 
 public section
@@ -80,13 +87,13 @@ open Matrix
 
 variable {R : Type*} [CommRing R]
 
-/-- A submodule `W` is null if it lies in the imaginary octonions and `x * y = 0` for every
-ordered pair of elements of `W`. See [Gan–Savin, §2.4](https://arxiv.org/abs/2102.00372)
+/-- A submodule {lean}`W` is null if it lies in the imaginary octonions and $`x \cdot y = 0` for
+every ordered pair of elements of {lean}`W`. See [Gan–Savin, §2.4](https://arxiv.org/abs/2102.00372)
 for the field case. -/
 structure IsNullSubspace (W : Submodule R (Octonion R)) : Prop where
-  /-- A null subspace lies in `imaginary R`. -/
+  /-- A null subspace lies in {lean}`imaginary R`. -/
   le_imaginary : W ≤ imaginary R
-  /-- The product `x * y` vanishes for any two elements of a null subspace. -/
+  /-- The product $`x \cdot y` vanishes for any two elements of a null subspace. -/
   mul_eq_zero : ∀ ⦃x y : Octonion R⦄, x ∈ W → y ∈ W → x * y = 0
 
 -- Not a simp lemma: simplification should preserve IsNullSubspace as a predicate.
@@ -115,7 +122,7 @@ theorem IsNullSubspace.mono {W W' : Submodule R (Octonion R)} (hW : IsNullSubspa
     intro x y hx hy
     exact hW.mul_eq_zero (hle hx) (hle hy)
 
-/-- Every element `x` of a null subspace has `norm x = 0`. -/
+/-- Every element {lean}`x` of a null subspace has {lean}`norm x = 0`. -/
 theorem IsNullSubspace.norm_eq_zero {W : Submodule R (Octonion R)} (hW : IsNullSubspace W)
     {x : Octonion R} (hx : x ∈ W) : norm x = 0 := by
   have htrace : trace x = 0 := mem_imaginary.mp (hW.le_imaginary hx)
@@ -123,8 +130,8 @@ theorem IsNullSubspace.norm_eq_zero {W : Submodule R (Octonion R)} (hW : IsNullS
 
 /-! ### Spans -/
 
-/-- The span of a set `s` of octonions is null exactly when `s` consists of imaginary octonions
-whose ordered pairwise products vanish. -/
+/-- The span of a set {lean}`s` of octonions is null exactly when {lean}`s` consists of imaginary
+octonions whose ordered pairwise products vanish. -/
 theorem isNullSubspace_span_iff {s : Set (Octonion R)} :
     IsNullSubspace (Submodule.span R s) ↔
       s ⊆ imaginary R ∧ ∀ ⦃x y : Octonion R⦄, x ∈ s → y ∈ s → x * y = 0 := by
@@ -140,8 +147,8 @@ theorem isNullSubspace_span_iff {s : Set (Octonion R)} :
     Submodule.span_le.2 fun x hx => hleft hx hy
   exact fun x y hx hy => hright hy hx
 
-/-- **Null lines.** The line spanned by an octonion `x` is null exactly when `x` has trace zero and
-norm zero. -/
+/-- *Null lines.* The line spanned by an octonion {lean}`x` is null exactly when {lean}`x` has trace
+zero and norm zero. -/
 theorem isNullSubspace_span_singleton_iff {x : Octonion R} :
     IsNullSubspace (R ∙ x) ↔ trace x = 0 ∧ norm x = 0 := by
   rw [isNullSubspace_span_iff, Set.singleton_subset_iff, SetLike.mem_coe, mem_imaginary]
@@ -151,7 +158,7 @@ theorem isNullSubspace_span_singleton_iff {x : Octonion R} :
 
 /-! ### Automorphisms -/
 
-/-- **The image of a null subspace under an automorphism of `𝕆` is null.** -/
+/-- *The image of a null subspace under an automorphism of $`\mathbb{O}` is null.* -/
 theorem IsNullSubspace.map_of_mem_automorphismGroup {W : Submodule R (Octonion R)}
     (hW : IsNullSubspace W) {g : Octonion R ≃ₗ[R] Octonion R}
     (hg : g ∈ automorphismGroup R (Octonion R)) :
@@ -162,8 +169,8 @@ theorem IsNullSubspace.map_of_mem_automorphismGroup {W : Submodule R (Octonion R
     simp only [LinearEquiv.coe_toLinearMap]
     rw [← map_mul_of_mem_automorphismGroup hg, hW.mul_eq_zero hx hy, map_zero]
 
-/-- **Automorphisms of `𝕆` preserve nullity**: the image of a submodule under an automorphism is
-null exactly when the submodule is. -/
+/-- *Automorphisms of $`\mathbb{O}` preserve nullity*: the image of a submodule under an
+automorphism is null exactly when the submodule is. -/
 theorem isNullSubspace_map_iff_of_mem_automorphismGroup {W : Submodule R (Octonion R)}
     {g : Octonion R ≃ₗ[R] Octonion R} (hg : g ∈ automorphismGroup R (Octonion R)) :
     IsNullSubspace (W.map (g : Octonion R →ₗ[R] Octonion R)) ↔ IsNullSubspace W := by
@@ -174,31 +181,31 @@ theorem isNullSubspace_map_iff_of_mem_automorphismGroup {W : Submodule R (Octoni
 
 /-! ### The dimension bound -/
 
-/-- On a null subspace the remaining diagonal entry is `x.b = -x.a`. -/
+/-- On a null subspace the remaining diagonal entry is {lean}`x.b = -x.a`. -/
 private theorem IsNullSubspace.b_eq_neg_a {W : Submodule R (Octonion R)} (hW : IsNullSubspace W)
     {x : Octonion R} (hx : x ∈ W) : x.b = -x.a := by
   have := mem_imaginary.1 (hW.le_imaginary hx)
   rw [trace_apply] at this
   exact eq_neg_of_add_eq_zero_right this
 
-/-- For two elements `x`, `y` of a null subspace with vanishing diagonal, the lower vector entry of
-`x * y` is the cross product `x.v ⨯₃ y.v`. -/
+/-- For two elements {lean}`x`, {lean}`y` of a null subspace with vanishing diagonal, the lower
+vector entry of $`x \cdot y` is the cross product {lean}`x.v ⨯₃ y.v`. -/
 private theorem IsNullSubspace.cross_v_eq_zero {W : Submodule R (Octonion R)}
     (hW : IsNullSubspace W) {x y : Octonion R} (hx : x ∈ W) (hy : y ∈ W) (hxa : x.a = 0)
     (hya : y.a = 0) : x.v ⨯₃ y.v = 0 := by
   have := congrArg Octonion.w (hW.mul_eq_zero hx hy)
   simpa [hya, hW.b_eq_neg_a hx, hxa] using this
 
-/-- For two elements `x`, `y` of a null subspace with vanishing diagonal, the upper vector entry of
-`y * x` is the cross product `x.w ⨯₃ y.w`. -/
+/-- For two elements {lean}`x`, {lean}`y` of a null subspace with vanishing diagonal, the upper
+vector entry of $`y \cdot x` is the cross product {lean}`x.w ⨯₃ y.w`. -/
 private theorem IsNullSubspace.cross_w_eq_zero {W : Submodule R (Octonion R)}
     (hW : IsNullSubspace W) {x y : Octonion R} (hx : x ∈ W) (hy : y ∈ W) (hxa : x.a = 0)
     (hya : y.a = 0) : x.w ⨯₃ y.w = 0 := by
   have := congrArg Octonion.v (hW.mul_eq_zero hy hx)
   simpa [hya, hW.b_eq_neg_a hx, hxa] using this
 
-/-- An element `y` of a null subspace with `y.a = 0`, `y.v = 0` and `y.w = 0` vanishes: its
-remaining entry is `y.b = -y.a`. -/
+/-- An element {lean}`y` of a null subspace with {lean}`y.a = 0`, {lean}`y.v = 0` and
+{lean}`y.w = 0` vanishes: its remaining entry is {lean}`y.b = -y.a`. -/
 private theorem IsNullSubspace.eq_zero_of_a_v_w_eq_zero {W : Submodule R (Octonion R)}
     (hW : IsNullSubspace W) {y : Octonion R} (hy : y ∈ W) (hya : y.a = 0) (hyv : y.v = 0)
     (hyw : y.w = 0) : y = 0 :=
@@ -208,8 +215,9 @@ section Field
 
 variable {K : Type*} [Field K]
 
-/-- If a null subspace contains an element `x` with `x.a ≠ 0`, then its elements `y` with
-`y.a = 0` and `y.v = 0` vanish: the lower vector entry of `x * y` is `-x.a • y.w`. -/
+/-- If a null subspace contains an element {lean}`x` with {lean}`x.a ≠ 0`, then its elements
+{lean}`y` with {lean}`y.a = 0` and {lean}`y.v = 0` vanish: the lower vector entry of $`x \cdot y` is
+{lean}`-x.a • y.w`. -/
 private theorem IsNullSubspace.eq_zero_of_v_eq_zero {W : Submodule K (Octonion K)}
     (hW : IsNullSubspace W) {x y : Octonion K} (hx : x ∈ W) (hxa : x.a ≠ 0) (hy : y ∈ W)
     (hya : y.a = 0) (hyv : y.v = 0) : y = 0 := by
@@ -218,7 +226,7 @@ private theorem IsNullSubspace.eq_zero_of_v_eq_zero {W : Submodule K (Octonion K
     simpa [hya, hyv, hW.b_eq_neg_a hx, hxa] using this
   exact hW.eq_zero_of_a_v_w_eq_zero hy hya hyv hyw
 
-/-- **A null subspace of the split octonions has dimension at most two**, over every field. -/
+/-- *A null subspace of the split octonions has dimension at most two*, over every field. -/
 theorem IsNullSubspace.finrank_le_two {W : Submodule K (Octonion K)} (hW : IsNullSubspace W) :
     Module.finrank K W ≤ 2 := by
   -- On `W` the coordinates `x.a`, `x.v`, `x.w` determine `x`, because `x.b = -x.a`.
@@ -279,7 +287,7 @@ example : IsNullSubspace (R ∙ (⟨0, 0, Pi.single 0 1, 0⟩ : Octonion R)) := 
   rw [isNullSubspace_span_singleton_iff]
   simp [norm_def]
 
-/-- The upper vector matrix of `e₀` and the lower vector matrix of `e₁` span a null subspace. -/
+/-- The upper vector matrix of $`e_0` and the lower vector matrix of $`e_1` span a null subspace. -/
 theorem isNullSubspace_span_upper_lower :
     IsNullSubspace (Submodule.span R
       {⟨0, 0, Pi.single 0 1, 0⟩, (⟨0, 0, 0, Pi.single 1 1⟩ : Octonion R)}) := by
@@ -288,8 +296,8 @@ theorem isNullSubspace_span_upper_lower :
   · simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
     rintro _ _ (rfl | rfl) (rfl | rfl) <;> simp [Octonion.ext_iff, cross_self]
 
-/-- The upper vector matrix of `e₀` and the lower vector matrix of `e₁` span a submodule
-of `Module.finrank` two over a semiring satisfying the strong rank condition. -/
+/-- The upper vector matrix of $`e_0` and the lower vector matrix of $`e_1` span a submodule
+of {name}`Module.finrank` two over a semiring satisfying the strong rank condition. -/
 theorem finrank_span_upper_lower {S : Type*} [Semiring S] [StrongRankCondition S] :
     Module.finrank S (Submodule.span S
       {⟨0, 0, Pi.single 0 1, 0⟩, (⟨0, 0, 0, Pi.single 1 1⟩ : Octonion S)}) = 2 := by
@@ -304,8 +312,8 @@ theorem finrank_span_upper_lower {S : Type*} [Semiring S] [StrongRankCondition S
     (finrank_span_eq_card hind).trans (Fintype.card_fin 2)
 
 /-- The split octonions over any nontrivial commutative ring have a null subspace of
-`Module.finrank` two. In particular, over a field the bound `IsNullSubspace.finrank_le_two`
-is attained. -/
+{name}`Module.finrank` two. In particular, over a field the bound
+{name}`IsNullSubspace.finrank_le_two` is attained. -/
 theorem exists_isNullSubspace_finrank_eq_two [Nontrivial R] :
     ∃ W : Submodule R (Octonion R), IsNullSubspace W ∧ Module.finrank R W = 2 :=
   ⟨_, isNullSubspace_span_upper_lower, finrank_span_upper_lower⟩
@@ -326,22 +334,26 @@ example [Nontrivial R] :
 
 /-! ### Orbits of null vectors, null subspaces and null flags
 
-Over a field, `Aut(𝕆)` acts transitively on the nonzero null vectors: an upper vector automorphism
-makes the diagonal of such a vector vanish, a second one (or the pinned involution
-`TauCeti.Octonion.graphAut`) clears its lower vector entry, and the long-root `SL₃` moves the
-remaining upper vector matrix to `⟨0, 0, e₀, 0⟩`. An imaginary octonion annihilated by
-`⟨0, 0, e₀, 0⟩` lies in the span of `⟨0, 0, e₀, 0⟩` and the lower vector matrices `⟨0, 0, 0, t⟩`
-with `t 0 = 0`, so a null plane through `⟨0, 0, e₀, 0⟩` is the span of `⟨0, 0, e₀, 0⟩` and one such
-`⟨0, 0, 0, t⟩`; an element of the long-root `SL₃` fixing `e₀` moves it to the standard null plane
-spanned by `⟨0, 0, e₀, 0⟩` and `⟨0, 0, 0, e₁⟩`. -/
+Over a field, $`\operatorname{Aut}(\mathbb{O})` acts transitively on the nonzero null vectors: an
+upper vector automorphism makes the diagonal of such a vector vanish, a second one (or the pinned
+involution {name}`TauCeti.Octonion.graphAut`) clears its lower vector entry, and the long-root
+$`\operatorname{SL}_3` moves the remaining upper vector matrix to $`\langle0, 0, e_0, 0\rangle`. An
+imaginary octonion annihilated by $`\langle0, 0, e_0, 0\rangle` lies in the span of
+$`\langle0, 0, e_0, 0\rangle` and the lower vector matrices $`\langle0, 0, 0, t\rangle` with
+$`t(0) = 0`, so a null plane through $`\langle0, 0, e_0, 0\rangle` is the span of
+$`\langle0, 0, e_0, 0\rangle` and one such $`\langle0, 0, 0, t\rangle`; an element of the long-root
+$`\operatorname{SL}_3` fixing $`e_0` moves it to the standard null plane spanned by
+$`\langle0, 0, e_0, 0\rangle` and $`\langle0, 0, 0, e_1\rangle`. -/
 
 section Orbit
 
 variable {K : Type*} [Field K]
 
-/-- An octonion `x` with vanishing diagonal, nonzero upper entry and `x.v ⬝ᵥ x.w = 0` is moved by
-an upper vector automorphism to its upper vector matrix `⟨0, 0, x.v, 0⟩`: for `x.v i ≠ 0` and
-`u = -(x.v i)⁻¹ • (eᵢ ⨯₃ x.w)` one has `u ⬝ᵥ x.w = 0` and `u ⨯₃ x.v = -x.w`. -/
+/-- An octonion {lean}`x` with vanishing diagonal, nonzero upper entry and {lean}`x.v ⬝ᵥ x.w = 0` is
+moved by an upper vector automorphism to its upper vector matrix
+{lean}`(⟨0, 0, x.v, 0⟩ : Octonion K)`: for $`v(x)_i \neq 0` and
+$`u = -v(x)_i^{-1} \cdot (e_i \times w(x))` one has $`u \cdot w(x) = 0` and
+$`u \times v(x) = -w(x)`. -/
 private theorem exists_map_eq_upper_of_a_eq_zero {x : Octonion K} (ha : x.a = 0) (hb : x.b = 0)
     (hv : x.v ≠ 0) (hvw : x.v ⬝ᵥ x.w = 0) :
     ∃ g : automorphismGroup K (Octonion K),
@@ -356,8 +368,8 @@ private theorem exists_map_eq_upper_of_a_eq_zero {x : Octonion K} (ha : x.a = 0)
   refine ⟨upperAut u, ?_⟩
   ext <;> simp [ha, hb, huw, hux]
 
-/-- An upper vector matrix `⟨0, 0, v, 0⟩` with `v ≠ 0` is moved to `⟨0, 0, e₀, 0⟩` by the long-root
-`SL₃`. -/
+/-- An upper vector matrix $`\langle0, 0, v, 0\rangle` with $`v \ne 0` is moved to
+$`\langle0, 0, e_0, 0\rangle` by the long-root $`\operatorname{SL}_3`. -/
 private theorem exists_map_upper_eq_upper {v : Fin 3 → K} (hv : v ≠ 0) :
     ∃ g : automorphismGroup K (Octonion K),
       (g : Octonion K ≃ₗ[K] Octonion K) ⟨0, 0, v, 0⟩ = ⟨0, 0, Pi.single 0 1, 0⟩ := by
@@ -367,9 +379,9 @@ private theorem exists_map_upper_eq_upper {v : Fin 3 → K} (hv : v ≠ 0) :
   refine ⟨specialLinearAut A, ?_⟩
   ext : 1 <;> simp [hA]
 
-/-- An octonion `x ≠ 0` with vanishing diagonal and `x.v ⬝ᵥ x.w = 0` is moved to
-`⟨0, 0, e₀, 0⟩`. When `x.v = 0`, the pinned involution first moves `x = ⟨0, 0, 0, x.w⟩` to an upper
-vector matrix. -/
+/-- An octonion $`x \ne 0` with vanishing diagonal and {lean}`x.v ⬝ᵥ x.w = 0` is moved to
+$`\langle0, 0, e_0, 0\rangle`. When {lean}`x.v = 0`, the pinned involution first moves
+{lean}`x = ⟨0, 0, 0, x.w⟩` to an upper vector matrix. -/
 private theorem exists_map_eq_upper_of_diag_eq_zero {x : Octonion K} (ha : x.a = 0) (hb : x.b = 0)
     (hvw : x.v ⬝ᵥ x.w = 0) (hx : x ≠ 0) :
     ∃ g : automorphismGroup K (Octonion K),
@@ -390,8 +402,9 @@ private theorem exists_map_eq_upper_of_diag_eq_zero {x : Octonion K} (ha : x.a =
     obtain ⟨h, hh⟩ := exists_map_upper_eq_upper hv
     exact ⟨h * g, by rw [Subgroup.coe_mul, mul_apply_eq_comp, hg, hh]⟩
 
-/-- **Nonzero null vectors are conjugate to `⟨0, 0, e₀, 0⟩`**: over a field, every nonzero octonion
-of trace zero and norm zero is moved to the upper vector matrix of `e₀` by an automorphism. -/
+/-- *Nonzero null vectors are conjugate to $`\langle0, 0, e_0, 0\rangle`*: over a field, every
+nonzero octonion of trace zero and norm zero is moved to the upper vector matrix of $`e_0` by an
+automorphism. -/
 theorem exists_map_eq_upper_of_norm_eq_zero {x : Octonion K} (ht : trace x = 0)
     (hn : norm x = 0) (hx : x ≠ 0) :
     ∃ g : automorphismGroup K (Octonion K),
@@ -418,8 +431,9 @@ theorem exists_map_eq_upper_of_norm_eq_zero {x : Octonion K} (ht : trace x = 0)
     ((LinearEquiv.map_ne_zero_iff _).2 hx)
   exact ⟨h * g, by rw [Subgroup.coe_mul, mul_apply_eq_comp, hh]⟩
 
-/-- **The nonzero null vectors form one orbit**: over a field, the orbit of `⟨0, 0, e₀, 0⟩` under
-`Aut(𝕆)` is the set of nonzero octonions of trace zero and norm zero. -/
+/-- *The nonzero null vectors form one orbit*: over a field, the orbit of
+$`\langle0, 0, e_0, 0\rangle` under $`\operatorname{Aut}(\mathbb{O})` is the set of nonzero
+octonions of trace zero and norm zero. -/
 theorem orbit_upper :
     MulAction.orbit (automorphismGroup K (Octonion K)) (⟨0, 0, Pi.single 0 1, 0⟩ : Octonion K) =
       {x | trace x = 0 ∧ norm x = 0 ∧ x ≠ 0} := by
@@ -437,8 +451,9 @@ theorem orbit_upper :
     exact MulAction.mem_orbit_symm.1 (MulAction.mem_orbit_iff.2
       ⟨g, by rw [Subgroup.smul_def, LinearEquiv.smul_def, hg]⟩)
 
-/-- An imaginary octonion `y` annihilated on the left by `⟨0, 0, e₀, 0⟩` is the sum of a multiple of
-`⟨0, 0, e₀, 0⟩` and a lower vector matrix `⟨0, 0, 0, y.w⟩` with `y.w 0 = 0`. -/
+/-- An imaginary octonion {lean}`y` annihilated on the left by $`\langle0, 0, e_0, 0\rangle` is the
+sum of a multiple of $`\langle0, 0, e_0, 0\rangle` and a lower vector matrix
+{lean}`(⟨0, 0, 0, y.w⟩ : Octonion K)` with {lean}`y.w 0 = 0`. -/
 private theorem eq_smul_upper_add_lower_of_upper_mul_eq_zero {y : Octonion K}
     (ht : trace y = 0) (hy : (⟨0, 0, Pi.single 0 1, 0⟩ : Octonion K) * y = 0) :
     y = y.v 0 • (⟨0, 0, Pi.single 0 1, 0⟩ : Octonion K) + ⟨0, 0, 0, y.w⟩ ∧ y.w 0 = 0 := by
@@ -454,9 +469,10 @@ private theorem eq_smul_upper_add_lower_of_upper_mul_eq_zero {y : Octonion K}
   · fin_cases i <;> simp [hw₁, hw₂]
   · simp
 
-/-- A lower vector matrix `⟨0, 0, 0, t⟩` with `t ≠ 0` and `t 0 = 0` is moved to `⟨0, 0, 0, e₁⟩` by
-an element of the long-root `SL₃` fixing `⟨0, 0, e₀, 0⟩`: one whose first column is `e₀` and whose
-second row is `t`, since the long-root `SL₃` acts on lower vector entries through `(Aᵀ)⁻¹`. -/
+/-- A lower vector matrix $`\langle0, 0, 0, t\rangle` with $`t \ne 0` and {lean}`t 0 = 0` is moved
+to $`\langle0, 0, 0, e_1\rangle` by an element of the long-root $`\operatorname{SL}_3` fixing
+$`\langle0, 0, e_0, 0\rangle`: one whose first column is $`e_0` and whose second row is {lean}`t`,
+since the long-root $`\operatorname{SL}_3` acts on lower vector entries through $`(A^T)^{-1}`. -/
 private theorem exists_map_lower_eq_lower {t : Fin 3 → K} (ht : t ≠ 0) (ht₀ : t 0 = 0) :
     ∃ g : automorphismGroup K (Octonion K),
       (g : Octonion K ≃ₗ[K] Octonion K) ⟨0, 0, Pi.single 0 1, 0⟩ = ⟨0, 0, Pi.single 0 1, 0⟩ ∧
@@ -477,8 +493,9 @@ private theorem exists_map_lower_eq_lower {t : Fin 3 → K} (ht : t ≠ 0) (ht�
     simp [-mulVec_single]
   refine ⟨specialLinearAut A, ?_, ?_⟩ <;> ext : 1 <;> simp [hA₀, hw]
 
-/-- A null plane through `⟨0, 0, e₀, 0⟩` is moved onto the span of `⟨0, 0, e₀, 0⟩` and
-`⟨0, 0, 0, e₁⟩` by an automorphism fixing `⟨0, 0, e₀, 0⟩`. -/
+/-- A null plane through $`\langle0, 0, e_0, 0\rangle` is moved onto the span of
+$`\langle0, 0, e_0, 0\rangle` and $`\langle0, 0, 0, e_1\rangle` by an automorphism fixing
+$`\langle0, 0, e_0, 0\rangle`. -/
 private theorem exists_map_eq_span_upper_lower_of_upper_mem {P : Submodule K (Octonion K)}
     (hP : IsNullSubspace P) (h2 : Module.finrank K P = 2)
     (hu : (⟨0, 0, Pi.single 0 1, 0⟩ : Octonion K) ∈ P) :
@@ -517,7 +534,7 @@ private theorem map_coe_mul (h g : automorphismGroup K (Octonion K))
   rw [Subgroup.coe_mul, LinearEquiv.coe_toLinearMap_mul, Module.End.mul_eq_comp,
     Submodule.map_comp]
 
-/-- Two submodules moved onto the same submodule `S` are conjugate. -/
+/-- Two submodules moved onto the same submodule {lean}`S` are conjugate. -/
 private theorem map_inv_mul_eq {W W' S : Submodule K (Octonion K)}
     {g g' : automorphismGroup K (Octonion K)} (h : W.map (g : Octonion K →ₗ[K] Octonion K) = S)
     (h' : W'.map (g' : Octonion K →ₗ[K] Octonion K) = S) :
@@ -525,7 +542,7 @@ private theorem map_inv_mul_eq {W W' S : Submodule K (Octonion K)}
   rw [map_coe_mul, h, ← h', ← map_coe_mul, inv_mul_cancel]
   exact Submodule.map_id W'
 
-/-- A null line is moved onto the line through `⟨0, 0, e₀, 0⟩`. -/
+/-- A null line is moved onto the line through $`\langle0, 0, e_0, 0\rangle`. -/
 private theorem IsNullSubspace.exists_map_eq_span_upper {L : Submodule K (Octonion K)}
     (hL : IsNullSubspace L) (h1 : Module.finrank K L = 1) :
     ∃ g : automorphismGroup K (Octonion K),
@@ -556,7 +573,8 @@ private theorem IsNullSubspace.exists_map_eq_span_upper_and_map_eq_span_upper_lo
       hhu]
   · rw [map_coe_mul, hh]
 
-/-- A null plane is moved onto the span of `⟨0, 0, e₀, 0⟩` and `⟨0, 0, 0, e₁⟩`. -/
+/-- A null plane is moved onto the span of $`\langle0, 0, e_0, 0\rangle` and
+$`\langle0, 0, 0, e_1\rangle`. -/
 private theorem IsNullSubspace.exists_map_eq_span_upper_lower {P : Submodule K (Octonion K)}
     (hP : IsNullSubspace P) (h2 : Module.finrank K P = 2) :
     ∃ g : automorphismGroup K (Octonion K), P.map (g : Octonion K →ₗ[K] Octonion K) =
@@ -567,9 +585,9 @@ private theorem IsNullSubspace.exists_map_eq_span_upper_lower {P : Submodule K (
     ((Submodule.span_singleton_le_iff_mem _ _).2 hxP) (finrank_span_singleton hx) h2
   exact ⟨g, hg⟩
 
-/-- **Null subspaces of the same dimension are conjugate**: over a field, two null subspaces of the
+/-- *Null subspaces of the same dimension are conjugate*: over a field, two null subspaces of the
 split octonions of equal dimension are carried to each other by an automorphism. Thus the null
-lines form a single orbit of `Aut(𝕆)`, and so do the null planes. -/
+lines form a single orbit of $`\operatorname{Aut}(\mathbb{O})`, and so do the null planes. -/
 theorem IsNullSubspace.exists_map_eq_of_finrank_eq {W W' : Submodule K (Octonion K)}
     (hW : IsNullSubspace W) (hW' : IsNullSubspace W')
     (h : Module.finrank K W = Module.finrank K W') :
@@ -585,10 +603,11 @@ theorem IsNullSubspace.exists_map_eq_of_finrank_eq {W W' : Submodule K (Octonion
     obtain ⟨g', hg'⟩ := hW'.exists_map_eq_span_upper_lower h.symm
     exact ⟨_, map_inv_mul_eq hg hg'⟩
 
-/-- **Null flags of the same type are conjugate**: over a field, if `W₁ ≤ W₂` and `W₁' ≤ W₂'` are
-null subspaces of the split octonions with `dim W₁ = dim W₁'` and `dim W₂ = dim W₂'`, a single
-automorphism carries `W₁` to `W₁'` and `W₂` to `W₂'`. In particular the incident pairs of a null
-line and a null plane form a single orbit of `Aut(𝕆)`. -/
+/-- *Null flags of the same type are conjugate*: over a field, if $`W_1 \le W_2` and
+$`W_1' \le W_2'` are null subspaces of the split octonions with $`\dim W_1 = \dim W_1'` and
+$`\dim W_2 = \dim W_2'`, a single automorphism carries {lean}`W₁` to {lean}`W₁'` and {lean}`W₂` to
+{lean}`W₂'`. In particular the incident pairs of a null line and a null plane form a single orbit of
+$`\operatorname{Aut}(\mathbb{O})`. -/
 theorem IsNullSubspace.exists_map_eq_and_map_eq_of_le {W₁ W₂ W₁' W₂' : Submodule K (Octonion K)}
     (hW₂ : IsNullSubspace W₂) (hW₂' : IsNullSubspace W₂') (h : W₁ ≤ W₂) (h' : W₁' ≤ W₂')
     (h₁ : Module.finrank K W₁ = Module.finrank K W₁')

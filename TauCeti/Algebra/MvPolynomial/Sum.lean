@@ -6,31 +6,37 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.MvPolynomial.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomials in two families of variables
 
-`MvPolynomial.eval₂_sumAlgEquiv` evaluates a polynomial after one family of variables
-has been moved into the coefficient ring by Mathlib's `MvPolynomial.sumAlgEquiv`.
-This permits coefficient extraction with respect to one family while retaining polynomial
-dependence on the other. `MvPolynomial.sumAlgEquiv_map` shows that this separation commutes with
-mapping coefficients along a ring homomorphism.
+{forward}`MvPolynomial.eval₂_sumAlgEquiv` evaluates a polynomial after one family of variables has
+been moved into the coefficient ring by Mathlib's {name}`MvPolynomial.sumAlgEquiv`. This permits
+coefficient extraction with respect to one family while retaining polynomial dependence on the
+other. {forward}`MvPolynomial.sumAlgEquiv_map` shows that this separation commutes with mapping
+coefficients along a ring homomorphism.
 
-For a decidable predicate `p` on the variables, `MvPolynomial.sumComplAlgEquiv` moves the
-variables not satisfying `p` into the coefficients, `R[σ] ≃ R[{x // ¬p x}][{x // p x}]`, and
-`MvPolynomial.sumComplAlgEquiv_rename_subtypeCongr` describes renaming by a permutation that
-preserves `p` on both sides.
+For a decidable predicate $`p` on the variables, {forward}`MvPolynomial.sumComplAlgEquiv` moves the
+variables not satisfying $`p` into the coefficients,
+$`R[\sigma] \simeq R[\{x \mid \neg p(x)\}][\{x \mid p(x)\}]`, and
+{forward}`MvPolynomial.sumComplAlgEquiv_rename_subtypeCongr` describes renaming by a permutation
+that preserves $`p` on both sides.
 
-`TauCeti.exists_finite_coefficient_lift` lifts any finite family over an algebra to polynomials
-over the base semiring, using a finite additional family of variables for its coefficients.
+{forward}`TauCeti.exists_finite_coefficient_lift` lifts any finite family over an algebra to
+polynomials over the base semiring, using a finite additional family of variables for its
+coefficients.
 
-A polynomial in variables `σ ⊕ τ` involves only finitely many variables of the second family;
-Mathlib's `MvPolynomial.exists_fin_right_rename` renames it from a polynomial in `σ ⊕ Fin m`
-along an injective map `Fin m → τ`. When the second family is read as existentially quantified
-witnesses, `MvPolynomial.exists_eval_rename_sumMap_eq_zero_iff` shows that renaming the witnesses
-along an injective map does not change which assignments of the first family admit a root.
-Together they reduce an existential polynomial condition with arbitrarily many witness variables
-to one with finitely many, as in the finite normal form of Diophantine sets.
+A polynomial in variables $`\sigma \oplus \tau` involves only finitely many variables of the second
+family; Mathlib's {name}`MvPolynomial.exists_fin_right_rename` renames it from a polynomial in
+{forward_lean}`σ ⊕ Fin m` along an injective map {forward_lean}`Fin m → τ`. When the second family
+is read as existentially quantified witnesses,
+{forward}`MvPolynomial.exists_eval_rename_sumMap_eq_zero_iff` shows that renaming the witnesses
+along an injective map does not change which assignments of the first family admit a root. Together
+they reduce an existential polynomial condition with arbitrarily many witness variables to one with
+finitely many, as in the finite normal form of Diophantine sets.
 -/
 
 public section
@@ -74,9 +80,9 @@ theorem sumAlgEquiv_map (f : R →+* S) (p : MvPolynomial (σ ⊕ τ) R) :
   | add p q hp hq => simp [hp, hq]
   | mul_X p i hp => cases i <;> simp [hp]
 
-/-- Reading the variables of `τ` as existential witnesses with values `c y` for `y : W`,
-renaming them along an injective map `f` does not change which assignments `x` of `σ` admit a
-root. -/
+/-- Reading the variables of {lean}`τ` as existential witnesses with values $`c(y)` for $`y : W`,
+renaming them along an injective map {lean}`f` does not change which assignments {lean}`x` of
+{lean}`σ` admit a root. -/
 theorem exists_eval_rename_sumMap_eq_zero_iff {τ' W : Type*} [Nonempty W] (c : W → R)
     (x : σ → R) {f : τ → τ'} (hf : Function.Injective f) (q : MvPolynomial (σ ⊕ τ) R) :
     (∃ y : τ' → W, eval (Sum.elim x (c ∘ y)) (rename (Sum.map id f) q) = 0) ↔
@@ -91,41 +97,42 @@ section SumCompl
 
 variable (R) (p : σ → Prop) [DecidablePred p]
 
-/-- Moving the variables outside a predicate `p` into the coefficients:
-`R[σ] ≃ R[{x // ¬p x}][{x // p x}]`. -/
+/-- Moving the variables outside a predicate {lean}`p` into the coefficients:
+$`R[\sigma] \simeq R[\{x \mid \neg p(x)\}][\{x \mid p(x)\}]`. -/
 noncomputable def sumComplAlgEquiv :
     MvPolynomial σ R ≃ₐ[R] MvPolynomial {x // p x} (MvPolynomial {x // ¬p x} R) :=
   (renameEquiv R (Equiv.sumCompl p).symm).trans (sumAlgEquiv R _ _)
 
 variable {R p}
 
-/-- A variable satisfying `p` stays a variable. -/
+/-- A variable satisfying {lean}`p` stays a variable. -/
 @[simp]
 theorem sumComplAlgEquiv_X_of_pos {x : σ} (h : p x) :
     sumComplAlgEquiv R p (X x) = X ⟨x, h⟩ := by
   simp [sumComplAlgEquiv, h]
 
-/-- A variable not satisfying `p` becomes a constant coefficient. -/
+/-- A variable not satisfying {lean}`p` becomes a constant coefficient. -/
 @[simp]
 theorem sumComplAlgEquiv_X_of_neg {x : σ} (h : ¬p x) :
     sumComplAlgEquiv R p (X x) = C (X ⟨x, h⟩) := by
   simp [sumComplAlgEquiv, h]
 
-/-- The inverse of `sumComplAlgEquiv` sends a variable satisfying `p` back to itself. -/
+/-- The inverse of {name}`sumComplAlgEquiv` sends a variable satisfying {lean}`p` back to itself. -/
 @[simp]
 theorem sumComplAlgEquiv_symm_X (x : {x // p x}) :
     (sumComplAlgEquiv R p).symm (X x) = X x.val := by
   rw [AlgEquiv.symm_apply_eq, sumComplAlgEquiv_X_of_pos x.property]
 
-/-- The inverse of `sumComplAlgEquiv` sends a constant coefficient `X x`, for a variable `x` not
-satisfying `p`, back to that variable. -/
+/-- The inverse of {name}`sumComplAlgEquiv` sends a constant coefficient
+{lean}`(X x : MvPolynomial {x // ¬p x} R)`, for a variable {lean}`x` not satisfying {lean}`p`, back
+to that variable. -/
 @[simp]
 theorem sumComplAlgEquiv_symm_C_X (x : {x // ¬p x}) :
     (sumComplAlgEquiv R p).symm (C (X x)) = X x.val := by
   rw [AlgEquiv.symm_apply_eq, sumComplAlgEquiv_X_of_neg x.property]
 
-/-- Renaming by a permutation that preserves `p` renames the variables satisfying `p` and,
-in the coefficients, the variables not satisfying `p`. -/
+/-- Renaming by a permutation that preserves {lean}`p` renames the variables satisfying {lean}`p`
+and, in the coefficients, the variables not satisfying {lean}`p`. -/
 theorem sumComplAlgEquiv_rename_subtypeCongr (gA : Equiv.Perm {x // p x})
     (gB : Equiv.Perm {x // ¬p x}) (q : MvPolynomial σ R) :
     sumComplAlgEquiv R p (rename (gA.subtypeCongr gB) q) =
@@ -151,7 +158,7 @@ open MvPolynomial
 
 /-- A finite family of polynomials over a commutative algebra uses only finitely many
 coefficients. It therefore lifts to polynomials over the base semiring after adjoining a finite
-family of coefficient variables, separated by `MvPolynomial.sumAlgEquiv`. -/
+family of coefficient variables, separated by {name}`MvPolynomial.sumAlgEquiv`. -/
 theorem exists_finite_coefficient_lift {k R : Type*} {ι : Type u} {σ : Type v}
     [CommSemiring k] [CommSemiring R] [Algebra k R] [Finite σ]
     (r : σ → MvPolynomial ι R) :

@@ -11,31 +11,34 @@ public import TauCeti.Algebra.Category.GradedModuleCat.Abelian
 
 import TauCeti.Algebra.DirectSum.Module
 import TauCeti.RingTheory.Idempotents.DirectPower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graded regular nilHecke module
 
 The regular nilHecke module decomposes into shifts of the normalized divided-power projective
-`Pₙ`. The summand indexed by an Artin exponent `a` has shift
-`choose n 2 - 2 * ∑ r, a r`. In particular, the two shifts for two strands are `1` and `-1`.
-The decomposition holds over every commutative ring, including the zero ring.
+$`P_n`. The summand indexed by an Artin exponent $`a` has shift
+$`\operatorname{choose}(n, 2) - 2 \sum_r a(r)`. In particular, the two shifts for two strands are
+$`1` and $`-1`. The decomposition holds over every commutative ring, including the zero ring.
 
 The forward map evaluates an operator on each Artin monomial and lifts the resulting polynomial
 through staircase evaluation. The inverse reconstructs the operator from those values. This
 refines the ungraded decomposition without choosing a new decomposition or new idempotents.
 These graded summands give the multiplicities of divided powers in iterated induction.
 
-In elements, the decomposition is a splitting `1 = ∑ₐ gₐ tₐ` with `tₐ g_b = δ_(ab) eₙ`, where
-`gₐ ∈ NHₙeₙ` and `tₐ` are homogeneous of opposite degrees
-(`TauCeti.NilHeckeAlgebra.exists_mul_eq_ite_and_sum_mul_eq_one`). Elements transport along
-algebra maps out of `NHₙ`, which is how the graded decomposition reaches the constant-colour
-blocks of quiver Hecke algebras.
+In elements, the decomposition is a splitting $`1 = \sum_a g_a t_a` with
+$`t_a g_b = \delta_{ab} e_n`, where $`g_a \in \mathrm{NH}_n e_n` and $`t_a` are homogeneous of
+opposite degrees ({forward}`TauCeti.NilHeckeAlgebra.exists_mul_eq_ite_and_sum_mul_eq_one`). Elements
+transport along algebra maps out of $`\mathrm{NH}_n`, which is how the graded decomposition reaches
+the constant-colour blocks of quiver Hecke algebras.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2, for the regular-module decomposition into shifts of the divided-power projective.
-* R. Rouquier, *2-Kac–Moody algebras*, §4.1.1, for divided powers.
+* R. Rouquier, _2-Kac–Moody algebras_, §4.1.1, for divided powers.
 -/
 
 public section
@@ -60,7 +63,7 @@ private def regularEquivSum (R : Type*) [CommRing R] (n : ℕ) :
     (DirectSum.linearEquivFunOnFintype (NilHeckeAlgebra R n) (ArtinExponent n)
       (fun a ↦ summand R n a)).symm
 
-/-- The `a`-th coordinate of `regularEquivSum` is that of the ungraded decomposition. -/
+/-- The {lean}`a`-th coordinate of {name}`regularEquivSum` is that of the ungraded decomposition. -/
 private theorem coe_regularEquivSum_apply (x : NilHeckeAlgebra R n) (a : ArtinExponent n) :
     (regularEquivSum R n x a : NilHeckeAlgebra R n) = regularModuleEquivDividedPower R n x a :=
   congrArg Subtype.val (DirectSum.linearEquivFunOnFintype_symm_apply
@@ -98,7 +101,7 @@ private theorem regularEquivSum_homogeneous :
 
 variable (R n) in
 /-- The regular nilHecke module is the direct sum of normalized divided-power projectives,
-with the summand indexed by `a` shifted by `choose n 2 - 2|a|`. -/
+with the summand indexed by $`a` shifted by $`\operatorname{choose}(n, 2) - 2|a|`. -/
 def regularModuleIsoDividedPower :
     GradedModuleCat.regular (𝒜 := gradedPiece R n) ≅
       GradedModuleCat.directSumObj (fun a : ArtinExponent n ↦
@@ -131,8 +134,9 @@ theorem polynomialRepresentation_regularModuleIsoDividedPower_inv
     LinearEquiv.symm_symm]
   exact polynomialRepresentation_regularModuleEquivDividedPower_symm _
 
-/-- An operator has degree `p` exactly when, for each Artin exponent `a`, its divided-power
-component indexed by `a` has degree `p + 2|a| - 2 choose n 2` in `NHₙ`. -/
+/-- An operator has degree {lean}`p` exactly when, for each Artin exponent $`a`, its divided-power
+component indexed by $`a` has degree $`p + 2|a| - 2 \operatorname{choose}(n, 2)` in
+$`\mathrm{NH}_n`. -/
 theorem mem_gradedPiece_iff_forall_regularModuleEquivDividedPower_mem
     {x : NilHeckeAlgebra R n} {p : ℤ} :
     x ∈ gradedPiece R n p ↔ ∀ a : ArtinExponent n,
@@ -148,10 +152,11 @@ theorem mem_gradedPiece_iff_forall_regularModuleEquivDividedPower_mem
   ring
 
 variable (R n) in
-/-- **The graded divided-power decomposition, in elements.** There are `gₐ ∈ NHₙeₙ` and
-`tₐ ∈ NHₙ`, indexed by the Artin exponents, with `tₐ g_b = δ_(ab) eₙ` and `∑ₐ gₐ tₐ = 1`, where
-`gₐ` is homogeneous of degree `2|a| - 2 choose n 2` and `tₐ` of the opposite degree. They
-transport the graded decomposition of the regular module along homomorphisms out of `NHₙ`. -/
+/-- *The graded divided-power decomposition, in elements.* There are $`g_a \in \mathrm{NH}_n e_n`
+and $`t_a \in \mathrm{NH}_n`, indexed by the Artin exponents, with $`t_a g_b = \delta_{ab} e_n` and
+$`\sum_a g_a t_a = 1`, where $`g_a` is homogeneous of degree $`2|a| - 2 \operatorname{choose}(n, 2)`
+and $`t_a` of the opposite degree. They transport the graded decomposition of the regular module
+along homomorphisms out of $`\mathrm{NH}_n`. -/
 theorem exists_mul_eq_ite_and_sum_mul_eq_one :
     ∃ g t : ArtinExponent n → NilHeckeAlgebra R n,
       (∀ a, g a * dividedPowerIdempotent R n = g a) ∧

@@ -11,19 +11,21 @@ public import TauCeti.Algebra.Category.GradedModuleCat.Idempotent.GradedDimensio
 public import TauCeti.RingTheory.MvPolynomial.Demazure.Staircase
 public import TauCeti.QuantumGroups.QuantumInteger.Factorial
 
+set_option doc.verso true
+
 /-!
 # The normalized nilHecke coinvariant module
 
-The nilHecke module `L(n)` is the polynomial coinvariant module shifted down by `n.choose 2`.
-With variables of degree two, its Artin basis vectors have degrees
-`2 * ∑ i, a i - n.choose 2`. Their degree generating function is the symmetric quantum
-factorial `[n]!`, which is the rank-one character used in restrictions of KLR modules.
-Before the shift, the coinvariant module has graded dimension `q^(n.choose 2) [n]!`.
+The nilHecke module $`L(n)` is the polynomial coinvariant module shifted down by
+{forward_lean (ns := TauCeti.NilHeckeAlgebra)}`(n : ℕ).choose 2`. With variables of degree two, its
+Artin basis vectors have degrees $`2 \sum_i a(i) - \binom{n}{2}`. Their degree generating function
+is the symmetric quantum factorial $`[n]!`, which is the rank-one character used in restrictions of
+KLR modules. Before the shift, the coinvariant module has graded dimension $`q^{\binom{n}{2}} [n]!`.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
-  §2.2, for `L(n)` and its graded dimension.
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
+  §2.2, for $`L(n)` and its graded dimension.
 -/
 
 public section
@@ -90,21 +92,21 @@ theorem basisOfSymmetric_artinMonomialBasis_mem_coinvariantGrading_piece (a : Ar
   simpa [nsmul_eq_mul, ← Finset.sum_mul, mul_comm] using h
 
 variable (R n) in
-/-- The normalized nilHecke coinvariant module `L(n)`, shifted down by `n.choose 2`.
-Over a field it is simple, and its graded dimension is `[n]!`. -/
+/-- The normalized nilHecke coinvariant module $`L(n)`, shifted down by {lean}`n.choose 2`.
+Over a field it is simple, and its graded dimension is $`[n]!`. -/
 abbrev normalizedCoinvariantModule : GradedModuleCat (gradedPiece R n) :=
   (coinvariantModule R n).shiftObj (-(n.choose 2 : ℤ))
 
 variable (R n) in
 /-- The grading of the normalized coinvariant module is the coinvariant grading shifted by
-`n.choose 2`; internal grading shifts have the opposite sign to module shifts. -/
+{lean}`n.choose 2`; internal grading shifts have the opposite sign to module shifts. -/
 theorem normalizedCoinvariantModule_grading :
     (normalizedCoinvariantModule R n).grading =
       (coinvariantGrading R n).shift (n.choose 2 : ℤ) := by
   simp [normalizedCoinvariantModule]
 
-/-- In the normalized coinvariant module the Artin vector of exponent `a` has degree
-`2 * ∑ i, a i - n.choose 2`. -/
+/-- In the normalized coinvariant module the Artin vector of exponent {lean}`a` has degree
+{lean}`2 * ∑ i, a i - n.choose 2`. -/
 theorem basisOfSymmetric_artinMonomialBasis_mem_normalizedCoinvariantModule_grading_piece
     (a : ArtinExponent n) :
     basisOfSymmetric (artinMonomialBasis R n) a ∈
@@ -116,11 +118,11 @@ theorem basisOfSymmetric_artinMonomialBasis_mem_normalizedCoinvariantModule_grad
 
 variable (K : Type*) [Field K] (n : ℕ)
 
-/-- Over a field the normalized coinvariant module `L(n)` is simple. -/
+/-- Over a field the normalized coinvariant module $`L(n)` is simple. -/
 theorem simple_normalizedCoinvariantModule : Simple (normalizedCoinvariantModule K n) :=
   GradedModuleCat.simple_of_isSimpleModule _
 
-/-- The coinvariant module has graded dimension `q^(n.choose 2) [n]!`. -/
+/-- The coinvariant module has graded dimension $`q^{\binom{n}{2}} [n]!`. -/
 @[simp]
 theorem smulGradedDimension_coinvariantModule :
     (coinvariantModule K n).smulGradedDimension 1 =

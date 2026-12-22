@@ -11,43 +11,49 @@ public import TauCeti.RingTheory.MvPolynomial.Demazure.Pairing
 public import Mathlib.Algebra.Central.End
 public import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 public import Mathlib.LinearAlgebra.Matrix.ToLin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The nilHecke algebra as a matrix algebra over symmetric polynomials
 
-Over every commutative ring `R`, the polynomial representation identifies the nilHecke algebra
-`NHₙ` with the algebra of `Λ`-linear endomorphisms of `R[x₁, …, xₙ]`, where `Λ` is the
-symmetric polynomials. Since the polynomial ring is free of rank `n!` over `Λ` on the Artin
-monomials, `NHₙ` is a matrix algebra of size `n!` over `Λ`. Both identifications are
-`Λ`-linear, with `Λ` acting on `NHₙ` through the dots. Consequently `NHₙ` is free of rank
-`(n!)²` over `Λ`, and its centre is exactly `Λ`: the centre of the endomorphism algebra of a
-free module over a commutative ring consists of the scalars.
+Over every commutative ring $`R`, the polynomial representation identifies the nilHecke algebra
+$`\mathrm{NH}_n` with the algebra of $`\Lambda`-linear endomorphisms of $`R[x_1, \ldots, x_n]`,
+where $`\Lambda` is the symmetric polynomials. Since the polynomial ring is free of rank $`n!` over
+$`\Lambda` on the Artin monomials, $`\mathrm{NH}_n` is a matrix algebra of size $`n!` over
+$`\Lambda`. Both identifications are $`\Lambda`-linear, with $`\Lambda` acting on $`\mathrm{NH}_n`
+through the dots. Consequently $`\mathrm{NH}_n` is free of rank $`(n!)^2` over $`\Lambda`, and its
+centre is exactly $`\Lambda`: the centre of the endomorphism algebra of a free module over a
+commutative ring consists of the scalars.
 
-Injectivity is the faithfulness of the polynomial representation. For surjectivity, let `bₐ`
-be the Artin monomials and `bᵃ` the basis dual to them for the perfect pairing
-`(f, g) ↦ ∂_{w₀}(f g)`. Every polynomial is `g = ∑ₐ ∂_{w₀}(g bₐ) bᵃ`, so a `Λ`-linear `φ` is
-`g ↦ ∑ₐ φ(bᵃ) ∂_{w₀}(bₐ g)`, the operator of the nilHecke element
-`∑ₐ φ(bᵃ) ∂_{w₀} bₐ`, with the polynomials acting through the dots.
+Injectivity is the faithfulness of the polynomial representation. For surjectivity, let $`b_a` be
+the Artin monomials and $`b^a` the basis dual to them for the perfect pairing
+$`(f, g) \mapsto \partial_{w_0}(f g)`. Every polynomial is $`g = \sum_a \partial_{w_0}(g b_a) b^a`,
+so a $`\Lambda`-linear $`\varphi` is $`g \mapsto \sum_a \varphi(b^a) \partial_{w_0}(b_a g)`, the
+operator of the nilHecke element $`\sum_a \varphi(b^a) \partial_{w_0} b_a`, with the polynomials
+acting through the dots.
 
 ## Main results
 
-* `TauCeti.NilHeckeAlgebra.polynomialRepresentation_surjective`: every `Λ`-linear endomorphism of
-  the polynomial ring is the action of a nilHecke element.
-* `TauCeti.NilHeckeAlgebra.polynomialRepresentationAlgEquiv`: `NHₙ ≃ End_Λ(R[x₁, …, xₙ])`.
-* `TauCeti.NilHeckeAlgebra.regularModuleEquivPolynomial`: the left regular module is a sum
-  of `n!` polynomial modules, by evaluation on the Artin basis.
-* `TauCeti.NilHeckeAlgebra.matrixAlgEquiv`: `NHₙ` is the algebra of square matrices over `Λ`
-  indexed by the `n!` Artin exponents.
-* `TauCeti.NilHeckeAlgebra.instIsCentralSymmetricSubalgebra`: the centre of `NHₙ` is `Λ`, as an
-  `Algebra.IsCentral` instance.
-* `TauCeti.NilHeckeAlgebra.center_eq_map_symmetricSubalgebra`: the central elements of `NHₙ`
-  are exactly the symmetric polynomials in the dots.
-* `TauCeti.NilHeckeAlgebra.finrank_symmetricSubalgebra`: over a nonzero ring, `NHₙ` is free
-  of rank `(n!)²` over `Λ`.
+* {forward}`TauCeti.NilHeckeAlgebra.polynomialRepresentation_surjective`: every $`\Lambda`-linear
+  endomorphism of the polynomial ring is the action of a nilHecke element.
+* {forward}`TauCeti.NilHeckeAlgebra.polynomialRepresentationAlgEquiv`:
+  $`\mathrm{NH}_n \simeq \operatorname{End}_\Lambda(R[x_1, \ldots, x_n])`.
+* {forward}`TauCeti.NilHeckeAlgebra.regularModuleEquivPolynomial`: the left regular module is a sum
+  of $`n!` polynomial modules, by evaluation on the Artin basis.
+* {forward}`TauCeti.NilHeckeAlgebra.matrixAlgEquiv`: $`\mathrm{NH}_n` is the algebra of square
+  matrices over $`\Lambda` indexed by the $`n!` Artin exponents.
+* {forward}`TauCeti.NilHeckeAlgebra.instIsCentralSymmetricSubalgebra`: the centre of
+  $`\mathrm{NH}_n` is $`\Lambda`, as an {name}`Algebra.IsCentral` instance.
+* {forward}`TauCeti.NilHeckeAlgebra.center_eq_map_symmetricSubalgebra`: the central elements of
+  $`\mathrm{NH}_n` are exactly the symmetric polynomials in the dots.
+* {forward}`TauCeti.NilHeckeAlgebra.finrank_symmetricSubalgebra`: over a nonzero ring,
+  $`\mathrm{NH}_n` is free of rank $`(n!)^2` over $`\Lambda`.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2 (the nilHecke algebra as the endomorphism algebra of polynomials over symmetric
   polynomials, and its centre).
 -/
@@ -62,8 +68,8 @@ open MvPolynomial Module
 
 variable {R : Type*} [CommRing R] {n : ℕ}
 
-/-- **Every endomorphism over symmetric polynomials is nilHecke.** The polynomial representation
-is surjective onto the `Λ`-linear endomorphisms of the polynomial ring, over every commutative
+/-- *Every endomorphism over symmetric polynomials is nilHecke.* The polynomial representation is
+surjective onto the $`\Lambda`-linear endomorphisms of the polynomial ring, over every commutative
 ring. -/
 theorem polynomialRepresentation_surjective :
     Function.Surjective (polynomialRepresentation R n) := by
@@ -77,16 +83,17 @@ theorem polynomialRepresentation_surjective :
   simp only [map_smul]
   simp [B, Subalgebra.smul_def, mul_comm]
 
-/-- The polynomial representation is bijective onto the `Λ`-linear endomorphisms. -/
+/-- The polynomial representation is bijective onto the $`\Lambda`-linear endomorphisms. -/
 theorem polynomialRepresentation_bijective :
     Function.Bijective (polynomialRepresentation R n) :=
   ⟨polynomialRepresentation_injective, polynomialRepresentation_surjective⟩
 
 variable (R n)
 
-/-- **The nilHecke algebra is the endomorphism algebra of polynomials over symmetric
-polynomials**: the polynomial representation as an isomorphism of `Λ`-algebras
-`NHₙ ≃ End_Λ(R[x₁, …, xₙ])`, with `Λ` acting on `NHₙ` through the dots. -/
+/-- *The nilHecke algebra is the endomorphism algebra of polynomials over symmetric polynomials*:
+the polynomial representation as an isomorphism of $`\Lambda`-algebras
+$`\mathrm{NH}_n \simeq \operatorname{End}_\Lambda(R[x_1, \ldots, x_n])`, with $`\Lambda` acting on
+$`\mathrm{NH}_n` through the dots. -/
 def polynomialRepresentationAlgEquiv : NilHeckeAlgebra R n ≃ₐ[symmetricSubalgebra (Fin n) R]
     Module.End (symmetricSubalgebra (Fin n) R) (MvPolynomial (Fin n) R) :=
   AlgEquiv.ofBijective
@@ -94,23 +101,24 @@ def polynomialRepresentationAlgEquiv : NilHeckeAlgebra R n ≃ₐ[symmetricSubal
       commutes' := polynomialRepresentation_algebraMap R n }
     polynomialRepresentation_bijective
 
-/-- **The nilHecke algebra is a matrix algebra over symmetric polynomials**, of size the number
-`n!` of Artin exponents (`TauCeti.card_artinExponent`): a nilHecke element is sent to the matrix
-of its polynomial operator in the Artin monomial basis. -/
+/-- *The nilHecke algebra is a matrix algebra over symmetric polynomials*, of size the number $`n!`
+of Artin exponents ({name}`TauCeti.card_artinExponent`): a nilHecke element is sent to the matrix of
+its polynomial operator in the Artin monomial basis. -/
 def matrixAlgEquiv : NilHeckeAlgebra R n ≃ₐ[symmetricSubalgebra (Fin n) R]
     Matrix (ArtinExponent n) (ArtinExponent n) (symmetricSubalgebra (Fin n) R) :=
   (polynomialRepresentationAlgEquiv R n).trans (LinearMap.toMatrixAlgEquiv (artinMonomialBasis R n))
 
 variable {R n}
 
-/-- The isomorphism `NHₙ ≃ End_Λ(R[x₁, …, xₙ])` is the polynomial representation. -/
+/-- The isomorphism $`\mathrm{NH}_n \simeq \operatorname{End}_\Lambda(R[x_1, \ldots, x_n])` is the
+polynomial representation. -/
 @[simp]
 theorem polynomialRepresentationAlgEquiv_apply (a : NilHeckeAlgebra R n) :
     polynomialRepresentationAlgEquiv R n a = polynomialRepresentation R n a :=
   (rfl)
 
 variable (R n) in
-/-- The left regular nilHecke module is the sum of `n!` polynomial modules. The component
+/-- The left regular nilHecke module is the sum of $`n!` polynomial modules. The component
 indexed by an Artin exponent is evaluation of the polynomial operator at that basis monomial. -/
 def regularModuleEquivPolynomial :
     NilHeckeAlgebra R n ≃ₗ[NilHeckeAlgebra R n]
@@ -156,8 +164,8 @@ theorem matrixAlgEquiv_apply (a : NilHeckeAlgebra R n) :
 
 variable (R n)
 
-/-- **The centre of the nilHecke algebra is the symmetric polynomials**: `NHₙ` is a central
-algebra over `Λ`, over every commutative ring. -/
+/-- *The centre of the nilHecke algebra is the symmetric polynomials*: $`\mathrm{NH}_n` is a central
+algebra over $`\Lambda`, over every commutative ring. -/
 instance instIsCentralSymmetricSubalgebra :
     Algebra.IsCentral (symmetricSubalgebra (Fin n) R) (NilHeckeAlgebra R n) :=
   .of_algEquiv _ _ _ (polynomialRepresentationAlgEquiv R n).symm
@@ -185,7 +193,7 @@ theorem center_eq_map_symmetricSubalgebra :
   · rintro ⟨p, hp, rfl⟩
     exact polynomialMap_mem_center hp
 
-/-- **The rank of the nilHecke algebra over symmetric polynomials** is `(n!)²`, over every
+/-- *The rank of the nilHecke algebra over symmetric polynomials* is $`(n!)^2`, over every
 nonzero commutative ring. -/
 @[simp]
 theorem finrank_symmetricSubalgebra [Nontrivial R] :

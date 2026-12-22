@@ -9,24 +9,26 @@ public import TauCeti.Algebra.NilHecke.Idempotent
 public import TauCeti.Algebra.NilHecke.Polynomial.Grading
 public import TauCeti.Algebra.Category.GradedModuleCat.Ideal
 
+set_option doc.verso true
+
 /-!
 # The graded nilHecke divided-power projective
 
-The divided-power idempotent `eₙ = x₁^(n-1) ⋯ xₙ₋₁ ∂_(w₀)` has degree zero. Its left ideal
-therefore inherits the nilHecke grading. Evaluation at the descending staircase monomial
+The divided-power idempotent $`e_n = x_1^{n-1} \cdots x_{n-1} \partial_{w_0}` has degree zero. Its
+left ideal therefore inherits the nilHecke grading. Evaluation at the descending staircase monomial
 identifies this graded left ideal with the polynomial representation shifted down by
-`2 * choose n 2 = n(n-1)`.
+$`2 \cdot \operatorname{choose}(n, 2) = n(n-1)`.
 
-The normalized divided-power projective is the left ideal shifted up by `choose n 2`.
-Consequently it is the polynomial representation shifted down by `choose n 2`. These shifts
-fix the normalization of divided powers, including the case of zero strands, over every
-commutative coefficient ring.
+The normalized divided-power projective is the left ideal shifted up by
+$`\operatorname{choose}(n, 2)`. Consequently it is the polynomial representation shifted down by
+$`\operatorname{choose}(n, 2)`. These shifts fix the normalization of divided powers, including the
+case of zero strands, over every commutative coefficient ring.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2, for the divided-power projective and its grading shift.
-* R. Rouquier, *2-Kac–Moody algebras*, §4.1.1.
+* R. Rouquier, _2-Kac–Moody algebras_, §4.1.1.
 -/
 
 public section
@@ -39,7 +41,7 @@ open MvPolynomial CategoryTheory
 
 variable {R : Type*} [CommRing R] {n : ℕ}
 
-/-- Evaluation at the staircase shifts degrees up by `n(n-1)`. Its inverse shifts them
+/-- Evaluation at the staircase shifts degrees up by $`n(n-1)`. Its inverse shifts them
 back down, so the equivalence both preserves and reflects the shifted grading. -/
 theorem dividedPowerModuleEquiv_mem_iff
     (z : Submodule.span (NilHeckeAlgebra R n) {dividedPowerIdempotent R n}) (p : ℤ) :
@@ -82,8 +84,8 @@ instance : Projective (dividedPowerIdealModule R n) :=
     (isIdempotentElem_dividedPowerIdempotent R n) _
 
 variable (R n) in
-/-- Evaluation at the staircase is a graded isomorphism from `NHₙeₙ` to the polynomial
-representation shifted down by `n(n-1)`. -/
+/-- Evaluation at the staircase is a graded isomorphism from $`NH_n e_n` to the polynomial
+representation shifted down by $`n(n-1)`. -/
 def dividedPowerIdealModuleIsoPolynomial : dividedPowerIdealModule R n ≅
     (polynomialModule R n).shiftObj (-2 * (n.choose 2 : ℤ)) :=
   GradedModuleCat.isoMk (dividedPowerModuleEquiv R n) fun p z ↦ by
@@ -107,12 +109,13 @@ theorem coe_dividedPowerIdealModuleIsoPolynomial_inv_apply (f : MvPolynomial (Fi
     LinearEquiv.coe_toLinearMap] using coe_dividedPowerModuleEquiv_symm_apply f
 
 variable (R n) in
-/-- The normalized divided-power projective `Pₙ = NHₙeₙ⟨choose n 2⟩`. -/
+/-- The normalized divided-power projective
+$`P_n = NH_n e_n\langle \operatorname{choose}(n, 2)\rangle`. -/
 abbrev dividedPowerModule : GradedModuleCat (gradedPiece R n) :=
   (dividedPowerIdealModule R n).shiftObj (n.choose 2)
 
-/-- An element of the normalized projective has degree `p` when its underlying nilHecke
-element has degree `p - choose n 2`. -/
+/-- An element of the normalized projective has degree {lean}`p` when its underlying nilHecke
+element has degree {lean}`p - (n.choose 2 : ℤ)`. -/
 @[simp]
 theorem mem_dividedPowerModule_piece_iff {z : dividedPowerModule R n} {p : ℤ} :
     z ∈ (dividedPowerModule R n).grading.piece p ↔
@@ -125,7 +128,8 @@ instance : Projective (dividedPowerModule R n) :=
 
 variable (R n) in
 /-- The normalized divided-power projective is the polynomial representation shifted down by
-`choose n 2`. The underlying map evaluates at the descending staircase monomial. -/
+$`\operatorname{choose}(n, 2)`. The underlying map evaluates at the descending staircase monomial.
+-/
 def dividedPowerModuleIsoPolynomial : dividedPowerModule R n ≅
     (polynomialModule R n).shiftObj (-(n.choose 2 : ℤ)) :=
   (GradedModuleCat.shiftFunctor (n.choose 2 : ℤ)).mapIso

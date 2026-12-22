@@ -8,13 +8,15 @@ module
 public import Mathlib.Algebra.MvPolynomial.Rename
 public import Mathlib.Algebra.Exact.Basic
 
+set_option doc.verso true
+
 /-!
 # Exactness of the canonical polynomial presentation
 
-For a commutative `R`-algebra `S`, the two canonical maps `R[R[S]] ⇉ R[S]`
-are evaluation of polynomial variables and renaming by their values in `S`.
+For a commutative $`R`-algebra $`S`, the two canonical maps $`R[R[S]] \rightrightarrows R[S]`
+are evaluation of polynomial variables and renaming by their values in $`S`.
 Their composites with the augmentation agree, and their difference has image
-exactly the augmentation kernel. This is exactness at `R[S]` of the underlying
+exactly the augmentation kernel. This is exactness at $`R[S]` of the underlying
 module complex of the standard polynomial resolution (Stacks Project, Tag 08PM).
 -/
 
@@ -22,7 +24,7 @@ public noncomputable section
 
 namespace MvPolynomial
 
-/-- Evaluation in `S` coequalizes variable renaming by evaluation and evaluation of
+/-- Evaluation in {lean}`S` coequalizes variable renaming by evaluation and evaluation of
 polynomial variables. -/
 lemma aeval_id_comp_rename_aeval_id {R S : Type*} [CommSemiring R] [CommSemiring S]
     [Algebra R S] :

@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.TensorProduct.Maps
 
 import TauCeti.Algebra.Algebra.Subalgebra.Lattice
 
+set_option doc.verso true
+
 /-!
 # Consecutive blocks in the nilHecke algebra
 
@@ -21,7 +23,7 @@ uses only the presentation, independently of the polynomial representation and b
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2 and Proposition 3.11, for consecutive-block nilHecke actions and restriction.
 -/
 
@@ -35,8 +37,8 @@ namespace TauCeti.NilHeckeAlgebra
 
 variable {R : Type*} [CommRing R]
 
-/-- Place a nilHecke algebra on the `n` consecutive strands starting at `a` in `m` strands.
-All strand indices start at zero. -/
+/-- Place a nilHecke algebra on the {lean}`n` consecutive strands starting at {lean}`a` in {lean}`m`
+strands. All strand indices start at zero. -/
 def blockMap (a n m : ℕ) (h : a + n ≤ m) :
     NilHeckeAlgebra R n →ₐ[R] NilHeckeAlgebra R m :=
   lift (fun i ↦ x ⟨a + i, by omega⟩) (fun r ↦ d ⟨a + r, by omega⟩)

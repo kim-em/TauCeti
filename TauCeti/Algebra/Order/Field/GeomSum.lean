@@ -10,19 +10,21 @@ import Mathlib.Algebra.Order.Field.GeomSum
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # Geometric sum bounds in ordered fields
 
 Geometric sums with a small nonnegative ratio admit a uniform first-order upper bound, also in
-the reflected form `∑ j ≤ i, a ^ (i - j)`. Geometric sums with a ratio `x > 1` are at most
-`x ^ n / (x - 1)`.
+the reflected form $`\sum_{j \le i} a^{i - j}`. Geometric sums with a ratio $`x > 1` are at most
+$`x^n / (x - 1)`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- A geometric sum with ratio `0 ≤ a ≤ 1 / 2` is at most `1 + 2 * a`. -/
+/-- A geometric sum with ratio $`0 \le a \le 1 / 2` is at most $`1 + 2 \cdot a`. -/
 theorem geom_sum_le_one_add_two_mul {K : Type*} [Field K] [LinearOrder K]
     [IsStrictOrderedRing K] {a : K} (ha : 0 ≤ a) (ha' : a ≤ 1 / 2) (n : ℕ) :
     ∑ k ∈ Finset.range n, a ^ k ≤ 1 + 2 * a := by
@@ -33,8 +35,8 @@ theorem geom_sum_le_one_add_two_mul {K : Type*} [Field K] [LinearOrder K]
   refine h.trans ((div_le_iff₀ (by linarith)).mpr ?_)
   nlinarith
 
-/-- The reflected geometric sum `∑ j ≤ i, a ^ (i - j)` with ratio `0 ≤ a ≤ 1 / 2` is at most
-`1 + 2 * a`. -/
+/-- The reflected geometric sum {lean}`∑ j ≤ i, a ^ (i - j)` with ratio $`0 \le a \le 1 / 2` is at
+most $`1 + 2 \cdot a`. -/
 theorem sum_pow_sub_le_one_add_two_mul {K : Type*} [Field K] [LinearOrder K]
     [IsStrictOrderedRing K] {a : K} (ha : 0 ≤ a) (ha' : a ≤ 1 / 2) (i : ℕ) :
     ∑ j : Fin (i + 1), a ^ (i - (j : ℕ)) ≤ 1 + 2 * a := by
@@ -43,7 +45,7 @@ theorem sum_pow_sub_le_one_add_two_mul {K : Type*} [Field K] [LinearOrder K]
   rw [Fin.sum_univ_eq_sum_range (fun k => a ^ (i - k)), hr]
   exact geom_sum_le_one_add_two_mul ha ha' _
 
-/-- A finite geometric sum with ratio `x > 1` is at most `x ^ n / (x - 1)`. -/
+/-- A finite geometric sum with ratio $`x > 1` is at most $`x^n / (x - 1)`. -/
 theorem geom_sum_le_pow_div_sub_one {K : Type*} [Field K] [LinearOrder K]
     [IsStrictOrderedRing K] {x : K} (hx : 1 < x) (n : ℕ) :
     ∑ k ∈ Finset.range n, x ^ k ≤ x ^ n / (x - 1) := by

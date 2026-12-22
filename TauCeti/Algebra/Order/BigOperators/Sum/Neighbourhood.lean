@@ -7,23 +7,27 @@ module
 
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import TauCeti.Algebra.BigOperators.Finset.SumComm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sums over symmetric neighbourhoods of bounded size
 
-Let `N : ι → Finset ι` be a symmetric family of neighbourhoods (`j ∈ N i ↔ i ∈ N j`) with at most
-`D` elements each. Summing a nonnegative `a i + a j` over the pairs `(i, j)` with `j ∈ N i` counts
-each `a i` at most `2 D` times: `Finset.sum_sum_add_le_of_symm`. This bounds, for instance, a sum
-over the edges of a dependency graph of per-vertex quantities such as `E Xᵢ⁴ + E Xⱼ⁴` by `2 D`
-times their total.
+Let $`N : \iota \to \operatorname{Finset}(\iota)` be a symmetric family of neighbourhoods
+($`j \in N i \leftrightarrow i \in N j`) with at most $`D` elements each. Summing a nonnegative
+$`a(i) + a(j)` over the pairs $`(i, j)` with $`j \in N i` counts each $`a(i)` at most $`2 D` times:
+{forward}`Finset.sum_sum_add_le_of_symm`. This bounds, for instance, a sum over the edges of a
+dependency graph of per-vertex quantities such as $`E X_i^4 + E X_j^4` by $`2 D` times their total.
 -/
 
 public section
 
 namespace Finset
 
-/-- For symmetric neighbourhoods `N` with at most `D` elements and nonnegative `a`, summing
-`a i + a j` over `i` and `j ∈ N i` gives at most `2 D ∑ i, a i`. -/
+/-- For symmetric neighbourhoods {lean}`N` with at most {lean}`D` elements and nonnegative
+{lean}`a`, summing $`a(i) + a(j)` over $`i` and $`j \in N i` gives at most {lean}`2 * D * ∑ i, a i`.
+-/
 theorem sum_sum_add_le_of_symm {ι R : Type*} [Fintype ι] [CommSemiring R] [PartialOrder R]
     [IsOrderedRing R] {N : ι → Finset ι} (hN : ∀ i j, j ∈ N i ↔ i ∈ N j) {D : ℕ}
     (hD : ∀ i, (N i).card ≤ D) {a : ι → R} (ha : ∀ i, 0 ≤ a i) :

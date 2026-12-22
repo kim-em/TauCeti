@@ -6,16 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Order.AsymptoticSpectrum.Cancellation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending a Strassen preorder by one inequality
 
-Given a relation `le` and elements `a` and `b`, the relation `extendLE le a b` puts `x ≤' y` when
-`x + s * b ≤ y + s * a` for some `s`. When `le` is a Strassen preorder, the extension contains
-`le` and makes `a ≤' b`. If `le` is a closed Strassen preorder (it contains its asymptotic
-preorder) and `b` is not below `a`, then `extendLE le a b` is again a Strassen preorder: the only
-field that needs an argument is that the natural numbers stay ordered as in `ℕ`, and it follows
-from additive and multiplicative cancellation in the closed preorder `le`.
+Given a relation $`\le` and elements $`a` and $`b`, the relation {forward}`TauCeti.extendLE` applied
+to $`\le`, $`a` and $`b` puts $`x \le' y` when $`x + s \cdot b \le y + s \cdot a` for some $`s`.
+When $`\le` is a Strassen preorder, the extension contains $`\le` and makes $`a \le' b`. If $`\le`
+is a closed Strassen preorder (it contains its asymptotic preorder) and $`b` is not below $`a`, then
+{forward}`TauCeti.extendLE` applied to $`\le`, $`a` and $`b` is again a Strassen preorder: the only
+field that needs an argument is that the natural numbers stay ordered as in $`\mathbb{N}`, and it
+follows from additive and multiplicative cancellation in the closed preorder $`\le`.
 
 This is the step by which a Strassen preorder that is not total can be enlarged, and so the
 reason a maximal Strassen preorder is total; with Zorn's lemma it leads to Strassen's duality
@@ -23,20 +27,21 @@ theorem.
 
 ## Main definitions
 
-* `TauCeti.extendLE le a b`: the extension of `le` by the inequality `a ≤ b`.
+* {forward}`TauCeti.extendLE` applied to $`\le`, $`a` and $`b`: the extension of $`\le` by the
+  inequality $`a \le b`.
 
 ## Main results
 
-* `TauCeti.extendLE_of_le`: the extension contains `le`.
-* `TauCeti.extendLE_self`: in the extension, `a ≤' b`.
-* `TauCeti.isStrassenPreorder_extendLE`: the extension of a closed Strassen preorder by `a ≤ b`,
-  where `b` is not below `a`, is a Strassen preorder.
+* {forward}`TauCeti.extendLE_of_le`: the extension contains $`\le`.
+* {forward}`TauCeti.extendLE_self`: in the extension, $`a \le' b`.
+* {forward}`TauCeti.isStrassenPreorder_extendLE`: the extension of a closed Strassen preorder by
+  $`a \le b`, where $`b` is not below $`a`, is a Strassen preorder.
 
 ## References
 
-* J. Zuiddam, *Algebraic complexity, asymptotic spectra and entanglement polytopes*, PhD thesis,
+* J. Zuiddam, _Algebraic complexity, asymptotic spectra and entanglement polytopes_, PhD thesis,
   University of Amsterdam, 2018, Lemmas 2.5–2.7.
-* V. Strassen, *The asymptotic spectrum of tensors*, J. Reine Angew. Math. 384 (1988), 102–152.
+* V. Strassen, _The asymptotic spectrum of tensors_, J. Reine Angew. Math. 384 (1988), 102–152.
 -/
 
 public section
@@ -45,12 +50,12 @@ namespace TauCeti
 
 variable {R : Type*} [Add R] [Mul R] {le : R → R → Prop}
 
-/-- The extension of `le` by the inequality `a ≤ b`: `x` is below `y` when
-`x + s * b ≤ y + s * a` for some `s`. -/
+/-- The extension of {lean}`le` by the inequality $`a \le b`: {lean}`x` is below {lean}`y` when
+$`x + s \cdot b \le y + s \cdot a` for some $`s`. -/
 def extendLE (le : R → R → Prop) (a b x y : R) : Prop :=
   ∃ s, le (x + s * b) (y + s * a)
 
-/-- The defining property of the extension of `le` by `a ≤ b`. -/
+/-- The defining property of the extension of {lean}`le` by $`a \le b`. -/
 theorem extendLE_iff {a b x y : R} : extendLE le a b x y ↔ ∃ s, le (x + s * b) (y + s * a) :=
   Iff.rfl
 
@@ -68,11 +73,11 @@ theorem extendLE_iff_toClasses {a b x y : R} :
     refine ⟨s, hP.toClasses_le_toClasses.1 ?_⟩
     simpa only [IsStrassenPreorder.toClasses_add, IsStrassenPreorder.toClasses_mul] using h
 
-/-- The extension of a Strassen preorder `le` by `a ≤ b` contains `le`. -/
+/-- The extension of a Strassen preorder {lean}`le` by $`a \le b` contains {lean}`le`. -/
 theorem extendLE_of_le {a b x y : R} (h : le x y) : extendLE le a b x y :=
   (extendLE_iff_toClasses hP).2 ⟨0, by simpa using h⟩
 
-/-- In the extension of a Strassen preorder by `a ≤ b`, `a` is below `b`. -/
+/-- In the extension of a Strassen preorder by $`a \le b`, {lean}`a` is below {lean}`b`. -/
 theorem extendLE_self {a b : R} : extendLE le a b a b :=
   (extendLE_iff_toClasses hP).2 ⟨1, by rw [one_mul, one_mul, add_comm]⟩
 
@@ -97,8 +102,8 @@ private theorem extendLE_trans {a b x y z : R} (hxy : extendLE le a b x y)
       _root_.add_le_add ht le_rfl
     _ = hP.toClasses z + (s + t) * hP.toClasses a := by ring
 
-/-- In the extension of a closed Strassen preorder `le` by `a ≤ b`, where `b` is not below `a`,
-the natural numbers are ordered as in `ℕ`. -/
+/-- In the extension of a closed Strassen preorder {lean}`le` by $`a \le b`, where {lean}`b` is not
+below {lean}`a`, the natural numbers are ordered as in $`\mathbb{N}`. -/
 private theorem extendLE_unaryCast_iff (hc : ∀ x y, asympLE le x y → le x y) {a b : R}
     (hba : ¬ le b a) (m n : ℕ) :
     extendLE le a b (Nat.unaryCast m) (Nat.unaryCast n) ↔ m ≤ n := by
@@ -126,8 +131,8 @@ private theorem extendLE_unaryCast_iff (hc : ∀ x y, asympLE le x y → le x y)
   rw [mul_comm _ s, mul_comm _ s]
   exact h₂
 
-/-- The extension of a closed Strassen preorder `le` by `a ≤ b`, where `b` is not below `a`, is a
-Strassen preorder. -/
+/-- The extension of a closed Strassen preorder {lean}`le` by $`a \le b`, where {lean}`b` is not
+below {lean}`a`, is a Strassen preorder. -/
 theorem isStrassenPreorder_extendLE (hc : ∀ x y, asympLE le x y → le x y) {a b : R}
     (hba : ¬ le b a) : IsStrassenPreorder (extendLE le a b) where
   refl_le x := extendLE_of_le hP (hP.refl_le x)

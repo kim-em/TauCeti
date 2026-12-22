@@ -23,38 +23,41 @@ set_option doc.verso true
 /-!
 # Hasse derivatives of multivariate polynomials
 
-For a multi-index $`d`, a finitely supported function $`\sigma \to \mathbb{N}`, the $`d`-th Hasse (divided) partial derivative $`\partial^d` of a
-multivariate polynomial sends the monomial $`X^m` to $`\left(\prod_j \binom{m_j}{d_j}\right) X^{m - d}`, which is
-zero unless $`d \le m`. It is defined over any commutative semiring, so it preserves integrality of
-coefficients, and in a single variable $`k! \cdot \partial^{k e_i}` is the $`k`-th partial derivative in $`X_i`
+For a multi-index $`d`, a finitely supported function $`\sigma \to \mathbb{N}`, the $`d`-th Hasse
+(divided) partial derivative $`\partial^d` of a multivariate polynomial sends the monomial $`X^m` to
+$`\left(\prod_j \binom{m_j}{d_j}\right) X^{m - d}`, which is zero unless $`d \le m`. It is defined
+over any commutative semiring, so it preserves integrality of coefficients, and in a single variable
+$`k! \cdot \partial^{k e_i}` is the $`k`-th partial derivative in $`X_i`
 ({forward}`MvPolynomial.factorial_smul_hasseDeriv_single`).
 
-Hasse derivatives are the Taylor coefficients of a polynomial: $`P(X + Y) = \sum_d (\partial^d P)(X)\, Y^d` (see
+Hasse derivatives are the Taylor coefficients of a polynomial:
+$`P(X + Y) = \sum_d (\partial^d P)(X)\, Y^d` (see
 {module -checked}`TauCeti.RingTheory.MvPolynomial.HasseDeriv.Taylor`). They are the jets used to
 measure the vanishing of auxiliary polynomials at a point, as in the index of a polynomial in the
 proof of Roth's theorem.
 
 ## Main definitions
 
-* {forward}`MvPolynomial.hasseDeriv` $`d`: the $`d`-th Hasse derivative, as an $`R`-linear endomorphism of
-  $`\operatorname{MvPolynomial}(\sigma, R)`.
+* {forward}`MvPolynomial.hasseDeriv` $`d`: the $`d`-th Hasse derivative, as an $`R`-linear
+  endomorphism of $`\operatorname{MvPolynomial}(\sigma, R)`.
 
 ## Main results
 
 * {forward}`MvPolynomial.hasseDeriv_monomial`, {forward}`MvPolynomial.hasseDeriv_coeff`: the values
-  on monomials and the coefficients $`[X^m]\, \partial^d P = \left(\prod_j \binom{m_j + d_j}{d_j}\right) [X^{m + d}]\, P`.
-* {forward}`MvPolynomial.eval_const_hasseDeriv_monomial`: the jet $`\partial^d (a X^m)` at a diagonal point
-  $`(x, \ldots, x)`.
+  on monomials and the coefficients
+  $`[X^m]\, \partial^d P = \left(\prod_j \binom{m_j + d_j}{d_j}\right) [X^{m + d}]\, P`.
+* {forward}`MvPolynomial.eval_const_hasseDeriv_monomial`: the jet $`\partial^d (a X^m)` at a
+  diagonal point $`(x, \ldots, x)`.
 * {forward}`MvPolynomial.abv_coeff_hasseDeriv_le`: for an absolute value $`v`,
-  $`v([X^m]\, \partial^d P) \le 2^{|m + d|}\, v([X^{m + d}]\, P)`; with partial degrees $`\le r_i` the factor is at
-  most $`2^{\sum_i r_i}` ({forward}`MvPolynomial.abv_coeff_hasseDeriv_le_of_degreeOf_le`), with
-  coefficients also bounded by $`B` this is
-  {forward}`MvPolynomial.abv_coeff_hasseDeriv_le_two_pow_mul`, and at a nonarchimedean $`v` the
-  factor $`2^{|m + d|}` disappears
+  $`v([X^m]\, \partial^d P) \le 2^{|m + d|}\, v([X^{m + d}]\, P)`; with partial degrees $`\le r_i`
+  the factor is at most $`2^{\sum_i r_i}`
+  ({forward}`MvPolynomial.abv_coeff_hasseDeriv_le_of_degreeOf_le`), with coefficients also bounded
+  by $`B` this is {forward}`MvPolynomial.abv_coeff_hasseDeriv_le_two_pow_mul`, and at a
+  nonarchimedean $`v` the factor $`2^{|m + d|}` disappears
   ({forward}`MvPolynomial.abv_coeff_hasseDeriv_le_of_isNonarchimedean`).
 * {forward}`MvPolynomial.hasseDeriv_zero`, {forward}`MvPolynomial.hasseDeriv_C`,
-  {forward}`MvPolynomial.hasseDeriv_one`: $`\partial^0` is the identity and every other Hasse derivative
-  kills constants.
+  {forward}`MvPolynomial.hasseDeriv_one`: $`\partial^0` is the identity and every other Hasse
+  derivative kills constants.
 * {forward}`MvPolynomial.hasseDeriv_map`, {forward}`MvPolynomial.hasseDeriv_rename`: Hasse
   derivatives commute with coefficient ring maps and with injective variable renamings.
 * {forward}`MvPolynomial.hasseDeriv_eq_zero_of_degreeOf_lt`,
@@ -64,19 +67,21 @@ proof of Roth's theorem.
   lowers the total degree by $`|d|`, so that
   {forward}`MvPolynomial.hasseDeriv_eq_zero_of_totalDegree_lt` kills $`P` when $`|d|` exceeds its
   total degree.
-* {forward}`MvPolynomial.factorial_smul_hasseDeriv_single`: $`k! \cdot \partial^{k e_i} P = (\partial/\partial X_i)^k P`; so
-  evaluating $`(\partial/\partial X_i)^k P` multiplies $`(\partial^{k e_i} P)(x)` by $`k!`
+* {forward}`MvPolynomial.factorial_smul_hasseDeriv_single`:
+  $`k! \cdot \partial^{k e_i} P = (\partial/\partial X_i)^k P`; so evaluating
+  $`(\partial/\partial X_i)^k P` multiplies $`(\partial^{k e_i} P)(x)` by $`k!`
   ({forward}`MvPolynomial.eval_iterate_pderiv_eq_factorial_mul`), and when $`k!` is a unit (for
   instance $`k < p` in characteristic $`p`), an ordinary jet vanishes exactly when the corresponding
   Hasse jet does ({forward}`MvPolynomial.eval_iterate_pderiv_eq_zero_iff_eval_hasseDeriv_eq_zero`).
 * {forward}`MvPolynomial.hasseDeriv_single_toMvPolynomial`,
   {forward}`MvPolynomial.hasseDeriv_toMvPolynomial_eq_zero`: on a polynomial in the single variable
-  $`X_i`, $`\partial^{k e_i}` is the univariate $`k`-th Hasse derivative, and $`\partial^d` vanishes whenever $`d`
-  differentiates in another variable $`X_j`.
-* {forward}`MvPolynomial.hasseDeriv_comp`: $`\partial^a \circ \partial^b = \left(\prod_j \binom{a_j + b_j}{a_j}\right) \cdot \partial^{a + b}`.
+  $`X_i`, $`\partial^{k e_i}` is the univariate $`k`-th Hasse derivative, and $`\partial^d` vanishes
+  whenever $`d` differentiates in another variable $`X_j`.
+* {forward}`MvPolynomial.hasseDeriv_comp`:
+  $`\partial^a \circ \partial^b = \left(\prod_j \binom{a_j + b_j}{a_j}\right) \cdot \partial^{a + b}`.
 * {forward}`MvPolynomial.hasseDeriv_X`, {forward}`MvPolynomial.hasseDeriv_mul_X`: the value on a
-  variable and the Leibniz rule $`\partial^d (P X_i) = \partial^{d - e_i} P + (\partial^d P) X_i` (the first term only when
-  $`d_i \ne 0`).
+  variable and the Leibniz rule $`\partial^d (P X_i) = \partial^{d - e_i} P + (\partial^d P) X_i`
+  (the first term only when $`d_i \ne 0`).
 
 ## References
 
@@ -84,9 +89,10 @@ proof of Roth's theorem.
   §3.5.3.
 * J.-H. Evertse, _Diophantine Approximation_, lecture notes (2019), ch. 6, p. 117.
 * Mathlib's univariate Hasse derivative {name}`Polynomial.hasseDeriv`
-  ({module}`Mathlib.Algebra.Polynomial.HasseDeriv`, Johan Commelin), whose definition by {name (full := Polynomial.lsum)}`lsum` over
-  monomials and whose statements of {forward (full := MvPolynomial.hasseDeriv_map)}`hasseDeriv_map`
-  and {forward (full := MvPolynomial.hasseDeriv_comp)}`hasseDeriv_comp` this file follows.
+  ({module}`Mathlib.Algebra.Polynomial.HasseDeriv`, Johan Commelin), whose definition by
+  {name (full := Polynomial.lsum)}`lsum` over monomials and whose statements of
+  {forward (full := MvPolynomial.hasseDeriv_map)}`hasseDeriv_map` and
+  {forward (full := MvPolynomial.hasseDeriv_comp)}`hasseDeriv_comp` this file follows.
 -/
 
 public section
@@ -97,15 +103,17 @@ open Finsupp
 
 variable {R σ : Type*} [CommSemiring R]
 
-/-- The {lean}`d`-th Hasse derivative $`\partial^d` of a multivariate polynomial, the linear map sending the
-monomial $`a X^m` to $`\left(\prod_j \binom{m_j}{d_j}\right) a X^{m - d}`. The coefficient vanishes unless $`d \le m`.
+/-- The {lean}`d`-th Hasse derivative $`\partial^d` of a multivariate polynomial, the linear map
+sending the monomial $`a X^m` to $`\left(\prod_j \binom{m_j}{d_j}\right) a X^{m - d}`. The
+coefficient vanishes unless $`d \le m`.
 -/
 noncomputable def hasseDeriv (d : σ →₀ ℕ) : MvPolynomial σ R →ₗ[R] MvPolynomial σ R :=
   Finsupp.lsum ℕ (fun m ↦ monomial (m - d) ∘ₗ
       DistribSMul.toLinearMap R R ((d.prod fun j k ↦ (m j).choose k : ℕ) : R)) ∘ₗ
     (AddMonoidAlgebra.coeffLinearEquiv R).toLinearMap
 
-/-- The Hasse derivative of a monomial: $`\partial^d (a X^m) = \left(\prod_j \binom{m_j}{d_j}\right) a X^{m - d}`. -/
+/-- The Hasse derivative of a monomial:
+$`\partial^d (a X^m) = \left(\prod_j \binom{m_j}{d_j}\right) a X^{m - d}`. -/
 @[simp]
 theorem hasseDeriv_monomial (d m : σ →₀ ℕ) (a : R) :
     hasseDeriv d (monomial m a) =
@@ -144,8 +152,8 @@ theorem hasseDeriv_coeff (d m : σ →₀ ℕ) (P : MvPolynomial σ R) :
       · simp [prod_choose_eq_zero_iff.2 hdn]
   | add p q hp hq => simp [hp, hq, mul_add]
 
-/-- An absolute value of a coefficient of a Hasse derivative is at most $`2^{|m + d|}` times that
-of the coefficient it comes from: $`v([X^m]\, \partial^d P) \le 2^{|m + d|}\, v([X^{m + d}]\, P)`. -/
+/-- An absolute value of a coefficient of a Hasse derivative is at most $`2^{|m + d|}` times that of
+the coefficient it comes from: $`v([X^m]\, \partial^d P) \le 2^{|m + d|}\, v([X^{m + d}]\, P)`. -/
 theorem abv_coeff_hasseDeriv_le {S : Type*} [Semiring S] [PartialOrder S] [IsOrderedRing S]
     (abv : AbsoluteValue R S) (d m : σ →₀ ℕ) (P : MvPolynomial σ R) :
     abv ((hasseDeriv d P).coeff m) ≤ 2 ^ (m + d).degree * abv (P.coeff (m + d)) := by
@@ -253,8 +261,8 @@ theorem degreeOf_hasseDeriv_le_of_le {P : MvPolynomial σ R} {L : σ → ℕ}
     (hL : ∀ i, P.degreeOf i ≤ L i) (d : σ →₀ ℕ) (i : σ) : (hasseDeriv d P).degreeOf i ≤ L i :=
   (degreeOf_hasseDeriv_le d P i).trans ((Nat.sub_le _ _).trans (hL i))
 
-/-- A Hasse derivative $`\partial^d` of order $`|d|` greater than the total degree of {lean}`P` kills
-{lean}`P`. -/
+/-- A Hasse derivative $`\partial^d` of order $`|d|` greater than the total degree of {lean}`P`
+kills {lean}`P`. -/
 theorem hasseDeriv_eq_zero_of_totalDegree_lt {d : σ →₀ ℕ} {P : MvPolynomial σ R}
     (h : P.totalDegree < d.degree) : hasseDeriv d P = 0 := by
   refine MvPolynomial.ext _ _ fun m ↦ ?_
@@ -274,7 +282,8 @@ theorem totalDegree_hasseDeriv_le (d : σ →₀ ℕ) (P : MvPolynomial σ R) :
   rw [map_add] at h
   exact (Nat.le_sub_of_add_le h : m.degree ≤ P.totalDegree - d.degree)
 
-/-- Differentiating $`\partial^{k e_i}` with respect to $`X_i` gives $`(k + 1)\, \partial^{(k + 1) e_i}`. -/
+/-- Differentiating $`\partial^{k e_i}` with respect to $`X_i` gives
+$`(k + 1)\, \partial^{(k + 1) e_i}`. -/
 @[simp]
 theorem pderiv_hasseDeriv_single (i : σ) (k : ℕ) (P : MvPolynomial σ R) :
     pderiv i (hasseDeriv (single i k) P) = (k + 1) • hasseDeriv (single i (k + 1)) P := by
@@ -288,8 +297,8 @@ theorem pderiv_hasseDeriv_single (i : σ) (k : ℕ) (P : MvPolynomial σ R) :
     ring
   | add p q hp hq => simp [hp, hq]
 
-/-- The Hasse derivative $`\partial^{k e_i}` is the {lean}`k`-th partial derivative in $`X_i` divided by
-$`k!`: $`k! \cdot \partial^{k e_i} P = (\partial/\partial X_i)^k P`. -/
+/-- The Hasse derivative $`\partial^{k e_i}` is the {lean}`k`-th partial derivative in $`X_i`
+divided by $`k!`: $`k! \cdot \partial^{k e_i} P = (\partial/\partial X_i)^k P`. -/
 theorem factorial_smul_hasseDeriv_single (i : σ) (k : ℕ) (P : MvPolynomial σ R) :
     k.factorial • hasseDeriv (single i k) P = (pderiv i)^[k] P := by
   induction k with
@@ -305,7 +314,8 @@ theorem aeval_iterate_pderiv_eq_factorial_mul {S : Type*} [CommSemiring S] [Alge
     aeval x ((pderiv i)^[k] P) = (k.factorial : S) * aeval x (hasseDeriv (single i k) P) := by
   rw [← factorial_smul_hasseDeriv_single, map_nsmul, nsmul_eq_mul]
 
-/-- Evaluating $`(\partial/\partial X_i)^k P` at {lean}`x` gives $`k!` times $`(\partial^{k e_i} P)(x)`. -/
+/-- Evaluating $`(\partial/\partial X_i)^k P` at {lean}`x` gives $`k!` times
+$`(\partial^{k e_i} P)(x)`. -/
 theorem eval_iterate_pderiv_eq_factorial_mul (i : σ) (k : ℕ) (x : σ → R) (P : MvPolynomial σ R) :
     eval x ((pderiv i)^[k] P) = (k.factorial : R) * eval x (hasseDeriv (single i k) P) := by
   rw [← factorial_smul_hasseDeriv_single, map_nsmul, nsmul_eq_mul]
@@ -324,8 +334,8 @@ theorem eval_iterate_pderiv_eq_zero_iff_eval_hasseDeriv_eq_zero {k : ℕ}
     eval a ((pderiv i)^[k] P) = 0 ↔ eval a (hasseDeriv (single i k) P) = 0 := by
   rw [eval_iterate_pderiv_eq_factorial_mul, hk.mul_right_eq_zero]
 
-/-- In characteristic {lean}`p`, for $`k < p` the ordinary jet $`(\partial_i^k P)(a)` vanishes exactly when
-the Hasse jet $`(\partial^{k e_i} P)(a)` does. -/
+/-- In characteristic {lean}`p`, for $`k < p` the ordinary jet $`(\partial_i^k P)(a)` vanishes
+exactly when the Hasse jet $`(\partial^{k e_i} P)(a)` does. -/
 theorem eval_iterate_pderiv_eq_zero_iff_eval_hasseDeriv_eq_zero_of_lt {R : Type*} [CommRing R]
     (p : ℕ) [Fact p.Prime] [CharP R p] {k : ℕ} (hk : k < p) (i : σ) (P : MvPolynomial σ R)
     (a : σ → R) : eval a ((pderiv i)^[k] P) = 0 ↔ eval a (hasseDeriv (single i k) P) = 0 :=
@@ -342,8 +352,8 @@ theorem hasseDeriv_single_toMvPolynomial (i : σ) (k : ℕ) (p : Polynomial R) :
   | add p q hp hq => simp [hp, hq]
   | monomial n a => simp [single_tsub]
 
-/-- On a polynomial in the single variable $`X_i`, every Hasse derivative $`\partial^d` that differentiates
-in another variable $`X_j` (that is, $`d_j \ne 0` for some $`j \ne i`) vanishes. -/
+/-- On a polynomial in the single variable $`X_i`, every Hasse derivative $`\partial^d` that
+differentiates in another variable $`X_j` (that is, $`d_j \ne 0` for some $`j \ne i`) vanishes. -/
 theorem hasseDeriv_toMvPolynomial_eq_zero {d : σ →₀ ℕ} {i j : σ} (hij : i ≠ j) (hd : d j ≠ 0)
     (p : Polynomial R) : hasseDeriv d (p.toMvPolynomial i) = 0 := by
   induction p using Polynomial.induction_on' with
@@ -354,7 +364,9 @@ theorem hasseDeriv_toMvPolynomial_eq_zero {d : σ →₀ ℕ} {i j : σ} (hij : 
     · simp
     · simpa [hij, hij.symm] using Finsupp.le_def.1 h j
 
-/-- The composition rule $`\partial^a \circ \partial^b = \left(\prod_j \binom{a_j + b_j}{a_j}\right) \cdot \partial^{a + b}`. -/
+/-- The composition rule
+$`\partial^a \circ \partial^b = \left(\prod_j \binom{a_j + b_j}{a_j}\right) \cdot \partial^{a + b}`.
+-/
 theorem hasseDeriv_comp (a b : σ →₀ ℕ) :
     (hasseDeriv a).comp (hasseDeriv b) =
       (a.prod fun j k ↦ (k + b j).choose k) •
@@ -387,7 +399,8 @@ theorem hasseDeriv_comp (a b : σ →₀ ℕ) :
   linarith
 
 /-- The Leibniz rule for multiplication by a variable:
-$`\partial^d (P X_i) = \partial^{d - e_i} P + (\partial^d P) X_i`, where the first term is present only when $`d_i \ne 0`. -/
+$`\partial^d (P X_i) = \partial^{d - e_i} P + (\partial^d P) X_i`, where the first term is present
+only when $`d_i \ne 0`. -/
 theorem hasseDeriv_mul_X (d : σ →₀ ℕ) (P : MvPolynomial σ R) (i : σ) :
     hasseDeriv d (P * X i) =
       (if d i = 0 then 0 else hasseDeriv (d - single i 1) P) + hasseDeriv d P * X i := by

@@ -14,6 +14,8 @@ import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
+set_option doc.verso true
+
 /-!
 # Disjoint tests for finitely many positive functionals
 
@@ -23,10 +25,10 @@ pairwise disjoint vectors on which each functional nearly attains its value at t
 
 ## References
 
-* P. van den Bosch, *The Grothendieck property of Weak Lp spaces and Marcinkiewicz spaces*,
+* P. van den Bosch, _The Grothendieck property of Weak Lp spaces and Marcinkiewicz spaces_,
   TU Delft master's thesis, 2019, Proposition 2.33.
-* P. van den Bosch, *GrothendieckMarcinkiewicz*, the original finite block proof (Apache-2.0).
-  <https://github.com/pascalvdbosch/GrothendieckMarcinkiewicz/blob/d21e468561467f1c8944006c718fea52ce016e4b/GrothendieckMarcinkiewicz/Lattice/FiniteBlock.lean>
+* P. van den Bosch, _GrothendieckMarcinkiewicz_, the original finite block proof (Apache-2.0).
+  {url}`https://github.com/pascalvdbosch/GrothendieckMarcinkiewicz/blob/d21e468561467f1c8944006c718fea52ce016e4b/GrothendieckMarcinkiewicz/Lattice/FiniteBlock.lean`
 -/
 
 public section
@@ -115,8 +117,8 @@ private theorem trim_finite_near_norming_vectors (f : ι → E →ₚ[ℝ] ℝ)
     linarith [hnorm j]
 
 omit [Fintype ι] in
-/-- If each pair admits complementary cuts at `w` with arbitrarily small combined evaluation,
-the finite family has simultaneous disjoint tests in `[0,w]` with arbitrarily small loss. -/
+/-- If each pair admits complementary cuts at {lean}`w` with arbitrarily small combined evaluation,
+the finite family has simultaneous disjoint tests in $`[0,w]` with arbitrarily small loss. -/
 theorem exists_disjoint_norming_of_forall_exists_complement [Finite ι] (f : ι → E →ₚ[ℝ] ℝ)
     {w : E} (hw : 0 ≤ w) {η : ℝ} (hη : 0 < η)
     (hpair : ∀ i j, i ≠ j → ∀ r : ℝ, 0 < r → ∃ x ∈ Icc 0 w, f i x + f j (w - x) < r) :

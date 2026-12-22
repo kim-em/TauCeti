@@ -10,30 +10,34 @@ public import Mathlib.Algebra.Ring.IsFormallyReal
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 import TauCeti.Algebra.MvPolynomial.NewtonPolytope
 import TauCeti.Algebra.MvPolynomial.Rename
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Raising the degree and the number of variables of a nonnegative form that is not a sum of squares
 
-Over a formally real commutative ring with a compatible linear order, such as `ℝ`, a nonnegative
-form of degree `2e` in `m` variables that is not a sum of squares yields one of degree `2d` in `n`
-variables, for all `d ≥ e` and `n ≥ m` with `n ≥ 1`
-(`TauCeti.exists_nonneg_isHomogeneous_not_isSumSq_of_le`). Two reductions give it:
+Over a formally real commutative ring with a compatible linear order, such as $`\mathbb{R}`, a
+nonnegative form of degree $`2e` in $`m` variables that is not a sum of squares yields one of degree
+$`2d` in $`n` variables, for all $`d \ge e` and $`n \ge m` with $`n \ge 1`
+({forward}`TauCeti.exists_nonneg_isHomogeneous_not_isSumSq_of_le`). Two reductions give it:
 
 * renaming the variables into a larger set of variables keeps a form nonnegative and of the same
-  degree, and it does not make it a sum of squares (`MvPolynomial.isSumSq_rename_iff`);
+  degree, and it does not make it a sum of squares ({name}`MvPolynomial.isSumSq_rename_iff`);
 * multiplying by the square of a monomial keeps a form nonnegative and raises its degree, and it
-  does not make it a sum of squares (`MvPolynomial.isSumSq_monomial_sq_mul_iff`, which rests on
-  Reznick's theorem on Newton polytopes, `MvPolynomial.two_smul_exponentVector_mem_newtonPolytope`).
+  does not make it a sum of squares ({name}`MvPolynomial.isSumSq_monomial_sq_mul_iff`, which rests
+  on Reznick's theorem on Newton polytopes,
+  {name}`MvPolynomial.two_smul_exponentVector_mem_newtonPolytope`).
 
 ## Main results
 
-* `TauCeti.exists_nonneg_isHomogeneous_not_isSumSq_of_le`: a nonnegative form of degree `2e` in
-  `m` variables that is not a sum of squares yields one of degree `2d` in `n` variables, for
-  `d ≥ e` and `n ≥ m`, given a variable of the target.
+* {forward}`TauCeti.exists_nonneg_isHomogeneous_not_isSumSq_of_le`: a nonnegative form of degree
+  $`2e` in $`m` variables that is not a sum of squares yields one of degree $`2d` in $`n` variables,
+  for $`d \ge e` and $`n \ge m`, given a variable of the target.
 
 ## References
 
-* B. Reznick, *Some concrete aspects of Hilbert's 17th problem*, in *Real algebraic geometry and
+* B. Reznick, _Some concrete aspects of Hilbert's 17th problem_, in *Real algebraic geometry and
   ordered structures*, Contemp. Math. 253 (2000), 251–272, §2, §3a.
 -/
 
@@ -46,9 +50,9 @@ open MvPolynomial
 variable {R : Type*} [CommRing R] [LinearOrder R]
 
 /-- Over a formally real commutative ring with a compatible linear order, from a nonnegative form
-`g` of degree `2e` in `m` variables that is not a sum of squares, `(xᵢ^(d − e))²` times the
-renaming of `g` into `n ≥ m` variables is a nonnegative form of degree `2d ≥ 2e` that is not a sum
-of squares, for every variable `xᵢ` of the target. -/
+{lean}`g` of degree $`2e` in {lean}`m` variables that is not a sum of squares, $`(x_i^{d - e})^2`
+times the renaming of {lean}`g` into $`n \ge m` variables is a nonnegative form of degree
+$`2d \ge 2e` that is not a sum of squares, for every variable $`x_i` of the target. -/
 theorem exists_nonneg_isHomogeneous_not_isSumSq_of_le [IsOrderedRing R] [IsFormallyReal R]
     {m e : ℕ} {g : MvPolynomial (Fin m) R} (hg : g.IsHomogeneous (2 * e))
     (hnn : ∀ x, 0 ≤ eval x g) (hns : ¬ IsSumSq g) {n d : ℕ} (hn : m ≤ n) (hd : e ≤ d)

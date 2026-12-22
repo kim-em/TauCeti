@@ -10,13 +10,15 @@ public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.GCongr
 
+set_option doc.verso true
+
 /-!
 # Concavity of the partial sums of an antitone sequence
 
-The partial sums `S n = ∑ i ∈ range n, T i` of an antitone sequence `T` are a concave function of
-`n`: `S (m + u + v) + S m ≤ S (m + u) + S (m + v)`. Composed with a modular rank function on a
-lattice, this makes `S ∘ rank` submodular; it is the inequality behind the supermodularity of a
-degree shifted by the partial sums of a dominant tuple.
+The partial sums $`S(n) = \sum_{i \in \operatorname{range}(n)} T(i)` of an antitone sequence $`T`
+are a concave function of $`n`: $`S (m + u + v) + S m \le S (m + u) + S (m + v)`. Composed with a
+modular rank function on a lattice, this makes $`S \circ \operatorname{rank}` submodular; it is the
+inequality behind the supermodularity of a degree shifted by the partial sums of a dominant tuple.
 -/
 
 public section
@@ -24,7 +26,8 @@ public section
 open Finset
 
 /-- Partial sums of an antitone sequence are concave:
-`S (m + u + v) + S m ≤ S (m + u) + S (m + v)` for `S n = ∑ i ∈ range n, T i`. -/
+$`S (m + u + v) + S m \le S (m + u) + S (m + v)` for
+$`S(n) = \sum_{i \in \operatorname{range}(n)} T(i)`. -/
 theorem Antitone.sum_range_add_add_sum_range_le {M : Type*} [AddCommMonoid M] [PartialOrder M]
     [IsOrderedAddMonoid M] {T : ℕ → M} (hT : Antitone T) (m u v : ℕ) :
     ∑ i ∈ range (m + u + v), T i + ∑ i ∈ range m, T i ≤

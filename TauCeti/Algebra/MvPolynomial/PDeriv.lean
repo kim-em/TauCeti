@@ -14,136 +14,151 @@ import TauCeti.Algebra.MvPolynomial.Eval
 import TauCeti.Algebra.MvPolynomial.HasseDeriv.Basic
 import TauCeti.Data.Finsupp.DivMod
 import TauCeti.Data.Finsupp.Pointwise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partial derivatives of multivariate polynomials: chain rule, degree and coefficients
 
-Substituting polynomials `fᵢ ∈ R[Y_τ]` for the variables `Xᵢ` of `p ∈ R[X_σ]` and differentiating
-with respect to `Y_j` obeys the chain rule
+Substituting polynomials $`f_i \in R[Y_{\tau}]` for the variables $`X_i` of $`p \in R[X_{\sigma}]`
+and differentiating with respect to $`Y_j` obeys the chain rule
 
-`∂/∂Y_j (p(f)) = ∑ᵢ (∂p/∂Xᵢ)(f) · ∂fᵢ/∂Y_j`,
+$`\partial/\partial Y_j (p(f)) = \sum_i (\partial p/\partial X_i)(f) \cdot \partial f_i/\partial Y_j`,
 
-where the sum runs over any finite set of indices containing the variables of `p`. The same rule
-holds for a substitution of univariate polynomials, with the derivative `d/dY` in place of
-`∂/∂Y_j`. Likewise a derivation `D` dual to a family `x` along the index `i`, that is, with
-`D xⱼ = 1` for `j = i` and `D xⱼ = 0` otherwise, acts on `p(x)` as the partial derivative `∂/∂Xᵢ`.
+where the sum runs over any finite set of indices containing the variables of $`p`. The same rule
+holds for a substitution of univariate polynomials, with the derivative $`d/dY` in place of
+$`\partial/\partial Y_j`. Likewise a derivation $`D` dual to a family $`x` along the index $`i`,
+that is, with $`D x_j = 1` for $`j = i` and $`D x_j = 0` otherwise, acts on $`p(x)` as the partial
+derivative $`\partial/\partial X_i`.
 
 Partial differentiation lowers the total degree, and the degree in the differentiated variable,
-by at least one, so the `k`-th iterated partial derivative along `Xᵢ` of a polynomial of degree
-less than `k` in `Xᵢ` vanishes; it also keeps the coefficients in any additive submonoid of the
+by at least one, so the $`k`-th iterated partial derivative along $`X_i` of a polynomial of degree
+less than $`k` in $`X_i` vanishes; it also keeps the coefficients in any additive submonoid of the
 coefficient ring, such as a subring. These are the facts needed to clear the denominators of
 derivatives of polynomials evaluated at algebraic points.
 
-Over a `ℚ≥0`-algebra every partial derivative is surjective (`MvPolynomial.pderiv_surjective`):
-every polynomial has an antiderivative in each variable, as in the univariate case
-`Polynomial.derivative_surjective`.
+Over a $`\mathbb{Q}\ge0`-algebra every partial derivative is surjective
+({forward}`MvPolynomial.pderiv_surjective`): every polynomial has an antiderivative in each
+variable, as in the univariate case
+{name (scope := "TauCeti.Algebra.Polynomial.Derivative")}`Polynomial.derivative_surjective`.
 
-Over a commutative ring the gradient at a point `t` linearises a polynomial up to a divisibility
-or ideal-product error: if `xᵢ - tᵢ ∈ I`, `x'ᵢ - tᵢ ∈ I` and `x'ᵢ - xᵢ ∈ J`, then
-`p(x') - p(x) - ∑ⱼ ∂ⱼp(t) (x'ⱼ - xⱼ)` lies in `I * J` (and is divisible by `d * e` when `I = (d)`,
-`J = (e)` with `d ∣ e`). Specialising `x = t` and `I = J` linearises `p(x') - p(t)` modulo `I ^ 2`
-over any finite set `s` containing the variables of `p` at which `x'` and `t` differ. This is the
-several-variable form of `Polynomial.mul_dvd_eval_sub_eval_sub_mul` and the estimate behind
-Newton's method with an approximately invertible Jacobian. The divisibility estimate holds as well
-at points of an algebra over the coefficient ring, such as the residues of an integer polynomial;
-along a direction `d` with `d ^ 2 = 0` it becomes the exact expansion
-`p(a + d b) = p(a) + d ∑ⱼ ∂ⱼp(a) bⱼ`.
+Over a commutative ring the gradient at a point $`t` linearises a polynomial up to a divisibility or
+ideal-product error: if $`x_i - t_i \in I`, $`x'_i - t_i \in I` and $`x'_i - x_i \in J`, then
+$`p(x') - p(x) - \sum_j \partial_j p(t) (x'_j - x_j)` lies in $`I \cdot J` (and is divisible by
+$`d \cdot e` when $`I = (d)`, $`J = (e)` with $`d \mid e`). Specialising $`x = t` and $`I = J`
+linearises $`p(x') - p(t)` modulo $`I^2` over any finite set $`s` containing the variables of $`p`
+at which $`x'` and $`t` differ. This is the several-variable form of
+{name (scope := "TauCeti.Algebra.Polynomial.Identities")}`Polynomial.mul_dvd_eval_sub_eval_sub_mul`
+and the estimate behind Newton's method with an approximately invertible Jacobian. The divisibility
+estimate holds as well at points of an algebra over the coefficient ring, such as the residues of an
+integer polynomial; along a direction $`d` with $`d^2 = 0` it becomes the exact expansion
+$`p(a + d b) = p(a) + d \sum_j \partial_j p(a) b_j`.
 
-Over a commutative ring with `HasUniqueDiv`, a polynomial is uniquely determined by its formal
-partial derivatives and its constant coefficient (`MvPolynomial.pderiv.ext`, inherited from
-`MvPowerSeries.pderiv.ext`); in particular, all partial derivatives vanish if and only if the
+Over a commutative ring with {name}`HasUniqueDiv`, a polynomial is uniquely determined by its formal
+partial derivatives and its constant coefficient ({forward}`MvPolynomial.pderiv.ext`, inherited from
+{name}`MvPowerSeries.pderiv.ext`); in particular, all partial derivatives vanish if and only if the
 polynomial is constant, and two polynomials with equal partial derivatives differ by the constant
 difference of their constant coefficients.
 
-Over an infinite domain, a polynomial vanishing on the line through `a` in the direction of a
-coordinate axis has vanishing partial derivative along that axis at `a`: its restriction to the
+Over an infinite domain, a polynomial vanishing on the line through $`a` in the direction of a
+coordinate axis has vanishing partial derivative along that axis at $`a`: its restriction to the
 line is the zero polynomial, and the chain rule identifies the derivative of the restriction.
-Hence a polynomial vanishing on a submodule containing the `i`-th standard basis vector has all
-its iterated partial derivatives in `Xᵢ` vanishing there too.
+Hence a polynomial vanishing on a submodule containing the $`i`-th standard basis vector has all
+its iterated partial derivatives in $`X_i` vanishing there too.
 
 ## Main results
 
-* `MvPolynomial.pderiv_X_mul_of_ne`: multiplication by `Xᵢ` commutes with `∂/∂Xⱼ` for `j ≠ i`.
-* `MvPolynomial.pderiv_pderiv_pderiv_eq_zero`: a vanishing second derivative still vanishes after
-  any further partial derivative.
-* `MvPolynomial.pderiv_aeval`: the chain rule, summed over all variables of a finite type.
-* `MvPolynomial.derivative_aeval`: the chain rule for a substitution of univariate polynomials.
-* `MvPolynomial.pderiv_aeval_of_vars_subset`: the chain rule, summed over a finite set containing
-  the variables of `p`.
-* `Derivation.map_aeval_eq_aeval_pderiv`: a derivation dual to `x` along the index `i` acts on
-  `p(x)` as the partial derivative `∂/∂Xᵢ`.
-* `MvPolynomial.pderiv_rename_of_fiber`: renaming commutes with differentiation when the
+* {forward}`MvPolynomial.pderiv_X_mul_of_ne`: multiplication by $`X_i` commutes with
+  $`\partial/\partial X_j` for $`j \ne i`.
+* {forward}`MvPolynomial.pderiv_pderiv_pderiv_eq_zero`: a vanishing second derivative still vanishes
+  after any further partial derivative.
+* {forward}`MvPolynomial.pderiv_aeval`: the chain rule, summed over all variables of a finite type.
+* {forward}`MvPolynomial.derivative_aeval`: the chain rule for a substitution of univariate
+  polynomials.
+* {forward}`MvPolynomial.pderiv_aeval_of_vars_subset`: the chain rule, summed over a finite set
+  containing the variables of $`p`.
+* {forward}`Derivation.map_aeval_eq_aeval_pderiv`: a derivation dual to $`x` along the index $`i`
+  acts on $`p(x)` as the partial derivative $`\partial/\partial X_i`.
+* {forward}`MvPolynomial.pderiv_rename_of_fiber`: renaming commutes with differentiation when the
   differentiated variable has a singleton fiber.
-* `Derivation.map_aeval_eq_sum`: the chain rule `D (q(x)) = ∑ᵢ (∂q/∂Xᵢ)(x) • D xᵢ` for an
-  arbitrary derivation `D`.
-* `MvPolynomial.vars_pderiv_subset`: partial differentiation introduces no new variables.
-* `MvPolynomial.hasFiniteSupport_pderiv`: only finitely many partial derivatives of a polynomial
-  are nonzero.
-* `MvPolynomial.exists_forall_pderiv_eq_zero`: partial derivatives vanish above a sufficiently
-  large natural-valued level of the variables.
-* `MvPolynomial.derivation_apply_eq_sum_vars`: every derivation `D` on `MvPolynomial σ R` satisfies
-  `D p = ∑ i ∈ p.vars, pderiv i p • D (X i)`.
-* `MvPolynomial.X_mul_pderiv_prod_X_pow`: the Euler operator `Xⱼ ∂/∂Xⱼ` multiplies the monomial
-  `∏ₖ Xₖ ^ βₖ` by `βⱼ`.
-* `MvPolynomial.mul_eval_pderiv_eq_sum`: expansion of `x j * (∂P/∂Xⱼ)(x)` over the monomials of
-  `P`.
-* `MvPolynomial.coeff_pderiv_nonneg`, `MvPolynomial.eval_pderiv_nonneg_of_coeff_nonneg`,
-  `MvPolynomial.mul_eval_pderiv_nonneg`, `MvPolynomial.mul_eval_pderiv_pos_of_pos`,
-  `MvPolynomial.coord_pos_of_coeff_mul_prod_pow_pos`: partial derivatives of a polynomial with
-  nonnegative coefficients have nonnegative coefficients and values at nonnegative points, and
+* {forward}`Derivation.map_aeval_eq_sum`: the chain rule
+  $`D(q(x)) = \sum_i (\partial q/\partial X_i)(x) \bullet D x_i` for an arbitrary derivation $`D`.
+* {forward}`MvPolynomial.vars_pderiv_subset`: partial differentiation introduces no new variables.
+* {forward}`MvPolynomial.hasFiniteSupport_pderiv`: only finitely many partial derivatives of a
+  polynomial are nonzero.
+* {forward}`MvPolynomial.exists_forall_pderiv_eq_zero`: partial derivatives vanish above a
+  sufficiently large natural-valued level of the variables.
+* {forward}`MvPolynomial.derivation_apply_eq_sum_vars`: every derivation $`D` on
+  $`\operatorname{MvPolynomial}(\sigma, R)` satisfies
+  $`D(p) = \sum_{i \in \operatorname{vars}(p)} \operatorname{pderiv}(i, p) \bullet D(X(i))`.
+* {forward}`MvPolynomial.X_mul_pderiv_prod_X_pow`: the Euler operator $`X_j \partial/\partial X_j`
+  multiplies the monomial $`\prod_k X_k^{\beta_k}` by $`\beta_j`.
+* {forward}`MvPolynomial.mul_eval_pderiv_eq_sum`: expansion of
+  $`x(j) \cdot (\partial P/\partial X_j)(x)` over the monomials of $`P`.
+* {forward}`MvPolynomial.coeff_pderiv_nonneg`,
+  {forward}`MvPolynomial.eval_pderiv_nonneg_of_coeff_nonneg`,
+  {forward}`MvPolynomial.mul_eval_pderiv_nonneg`,
+  {forward}`MvPolynomial.mul_eval_pderiv_pos_of_pos`,
+  {forward}`MvPolynomial.coord_pos_of_coeff_mul_prod_pow_pos`: partial derivatives of a polynomial
+  with nonnegative coefficients have nonnegative coefficients and values at nonnegative points, and
   positivity of a monomial term implies positivity of its variables and weighted partial
   derivatives.
-* `MvPolynomial.totalDegree_iterate_pderiv_le`: the `k`-th iterated partial derivative has total
-  degree at most `totalDegree p - k`.
-* `MvPolynomial.degreeOf_pderiv_le'`, `MvPolynomial.degreeOf_add_sum_C_mul_pderiv_le`: partial
-  differentiation and linear combinations of partial derivatives do not increase `degreeOf i`.
-* `MvPolynomial.aeval_update_of_degreeOf_le_one`,
-  `MvPolynomial.aeval_add_pderiv_of_degreeOf_le_one`: polynomials of degree at most `1` in
-  distinguished variables satisfy exact affine evaluation formulas via `pderiv`.
-* `MvPolynomial.degreeOf_iterate_pderiv_le`: the `k`-th iterated partial derivative along `Xᵢ` has
-  degree at most `degreeOf i p - k` in `Xᵢ`.
-* `MvPolynomial.iterate_pderiv_eq_zero_of_degreeOf_lt`: the `k`-th iterated partial derivative
-  along `Xᵢ` vanishes when `degreeOf i p < k`.
-* `MvPolynomial.coeff_iterate_pderiv_mem`: iterated partial derivatives keep the coefficients in
-  an additive submonoid.
-* `MvPolynomial.iterate_pderiv_map`: iterated partial derivatives commute with coefficient maps.
-* `MvPolynomial.iterate_pderiv_monomial`: the `k`-th iterated partial derivative along `Xᵢ` of the
-  monomial `a X^m` is `a mᵢ (mᵢ - 1) ⋯ (mᵢ - k + 1) X^(m - k eᵢ)`.
-* `MvPolynomial.eval_iterate_pderiv_X_pow_mul`: where `Xᵢ` vanishes, `∂ⁿ/∂Xᵢⁿ (Xᵢⁿ q)` takes the
-  value `n! q`.
-* `MvPolynomial.iterate_pderiv_prod_aeval_X`: on a separated product `∏ⱼ Qⱼ(Xⱼ)` of one-variable
-  polynomials, the `k`-th iterated partial derivative along `Xᵢ` is `Qᵢ⁽ᵏ⁾(Xᵢ) ∏_{j ≠ i} Qⱼ(Xⱼ)`.
-* `MvPolynomial.pderiv_surjective`: over a `ℚ≥0`-algebra every polynomial has an antiderivative
-  in each variable.
-* `MvPolynomial.eval_sub_eval_sub_sum_pderiv_mem_mul`,
-  `MvPolynomial.eval_sub_eval_sub_sum_pderiv_mem_sq`: Taylor's ideal-product estimate
-  `p(x') - p(x) - ∑ⱼ ∂ⱼp(t) (x'ⱼ - xⱼ) ∈ I * J`, and its first-order specialisation modulo `I ^ 2`
-  over an arbitrary variable type.
-* `MvPolynomial.sq_dvd_eval_add_smul_sub_sum_pderiv`: the first-order Taylor estimate
-  `d ^ 2 ∣ p(a + d b) - p(a) - d ∑ⱼ ∂ⱼp(a) bⱼ`.
-* `MvPolynomial.mul_dvd_eval_sub_eval_sub_sum_pderiv`: Taylor's divisibility estimate
-  `d * e ∣ p(x') - p(x) - ∑ⱼ ∂ⱼp(t) (x'ⱼ - xⱼ)`.
-* `MvPolynomial.mul_dvd_aeval_sub_aeval_sub_sum_pderiv`: the same estimate at points of an algebra
-  over the coefficient ring.
-* `MvPolynomial.sq_dvd_aeval_add_smul_sub_sum_pderiv`: the first-order estimate modulo `d ^ 2`
-  along the translates `a + d • b` at points of an algebra over the coefficient ring.
-* `MvPolynomial.aeval_add_smul_of_sq_eq_zero`: the exact first-order expansion
-  `p(a + d b) = p(a) + d ∑ⱼ ∂ⱼp(a) bⱼ` when `d ^ 2 = 0`.
-* `MvPolynomial.mem_range_expand_of_forall_pderiv_eq_zero`: over a commutative semiring of
-  characteristic `p` without zero divisors, a polynomial with zero partial derivatives is a
-  polynomial in the `X i ^ p`.
-* `MvPolynomial.pderiv.ext`: over a commutative ring with `HasUniqueDiv`, a polynomial is
-  determined by its formal partial derivatives and its constant coefficient.
-* `MvPolynomial.eq_C_constantCoeff_of_forall_pderiv_eq_zero`,
-  `MvPolynomial.forall_pderiv_eq_zero_iff`: a polynomial has vanishing formal gradient if and only
-  if it is constant.
-* `MvPolynomial.sub_eq_C_of_forall_pderiv_eq`: two polynomials with equal formal partial
+* {forward}`MvPolynomial.totalDegree_iterate_pderiv_le`: the $`k`-th iterated partial derivative has
+  total degree at most $`\operatorname{totalDegree}(p) - k`.
+* {forward}`MvPolynomial.degreeOf_pderiv_le'`,
+  {forward}`MvPolynomial.degreeOf_add_sum_C_mul_pderiv_le`: partial differentiation and linear
+  combinations of partial derivatives do not increase $`\operatorname{degreeOf}(i)`.
+* {forward}`MvPolynomial.aeval_update_of_degreeOf_le_one`,
+  {forward}`MvPolynomial.aeval_add_pderiv_of_degreeOf_le_one`: polynomials of degree at most $`1` in
+  distinguished variables satisfy exact affine evaluation formulas via {name}`MvPolynomial.pderiv`.
+* {forward}`MvPolynomial.degreeOf_iterate_pderiv_le`: the $`k`-th iterated partial derivative along
+  $`X_i` has degree at most $`\operatorname{degreeOf}(i, p) - k` in $`X_i`.
+* {forward}`MvPolynomial.iterate_pderiv_eq_zero_of_degreeOf_lt`: the $`k`-th iterated partial
+  derivative along $`X_i` vanishes when $`\operatorname{degreeOf}(i, p) < k`.
+* {forward}`MvPolynomial.coeff_iterate_pderiv_mem`: iterated partial derivatives keep the
+  coefficients in an additive submonoid.
+* {forward}`MvPolynomial.iterate_pderiv_map`: iterated partial derivatives commute with coefficient
+  maps.
+* {forward}`MvPolynomial.iterate_pderiv_monomial`: the $`k`-th iterated partial derivative along
+  $`X_i` of the monomial $`a X^m` is $`a m_i (m_i - 1) \cdots (m_i - k + 1) X^{m - k e_i}`.
+* {forward}`MvPolynomial.eval_iterate_pderiv_X_pow_mul`: where $`X_i` vanishes,
+  $`\partial^n/\partial X_i^n (X_i^n q)` takes the value $`n! \, q`.
+* {forward}`MvPolynomial.iterate_pderiv_prod_aeval_X`: on a separated product $`\prod_j Q_j(X_j)` of
+  one-variable polynomials, the $`k`-th iterated partial derivative along $`X_i` is
+  $`Q_i^{(k)}(X_i) \prod_{j \ne i} Q_j(X_j)`.
+* {forward}`MvPolynomial.pderiv_surjective`: over a $`\mathbb{Q}\ge0`-algebra every polynomial has
+  an antiderivative in each variable.
+* {forward}`MvPolynomial.eval_sub_eval_sub_sum_pderiv_mem_mul`,
+  {forward}`MvPolynomial.eval_sub_eval_sub_sum_pderiv_mem_sq`: Taylor's ideal-product estimate
+  $`p(x') - p(x) - \sum_j \partial_j p(t) (x'_j - x_j) \in I \cdot J`, and its first-order
+  specialisation modulo $`I^2` over an arbitrary variable type.
+* {forward}`MvPolynomial.sq_dvd_eval_add_smul_sub_sum_pderiv`: the first-order Taylor estimate
+  $`d^2 \mid p(a + d b) - p(a) - d \sum_j \partial_j p(a) b_j`.
+* {forward}`MvPolynomial.mul_dvd_eval_sub_eval_sub_sum_pderiv`: Taylor's divisibility estimate
+  $`d \cdot e \mid p(x') - p(x) - \sum_j \partial_j p(t) (x'_j - x_j)`.
+* {forward}`MvPolynomial.mul_dvd_aeval_sub_aeval_sub_sum_pderiv`: the same estimate at points of an
+  algebra over the coefficient ring.
+* {forward}`MvPolynomial.sq_dvd_aeval_add_smul_sub_sum_pderiv`: the first-order estimate modulo
+  $`d^2` along the translates $`a + d \cdot b` at points of an algebra over the coefficient ring.
+* {forward}`MvPolynomial.aeval_add_smul_of_sq_eq_zero`: the exact first-order expansion
+  $`p(a + d b) = p(a) + d \sum_j \partial_j p(a) b_j` when $`d^2 = 0`.
+* {forward}`MvPolynomial.mem_range_expand_of_forall_pderiv_eq_zero`: over a commutative semiring of
+  characteristic $`p` without zero divisors, a polynomial with zero partial derivatives is a
+  polynomial in the $`X i^p`.
+* {forward}`MvPolynomial.pderiv.ext`: over a commutative ring with {name}`HasUniqueDiv`, a
+  polynomial is determined by its formal partial derivatives and its constant coefficient.
+* {forward}`MvPolynomial.eq_C_constantCoeff_of_forall_pderiv_eq_zero`,
+  {forward}`MvPolynomial.forall_pderiv_eq_zero_iff`: a polynomial has vanishing formal gradient if
+  and only if it is constant.
+* {forward}`MvPolynomial.sub_eq_C_of_forall_pderiv_eq`: two polynomials with equal formal partial
   derivatives differ by the difference of their constant coefficients.
-* `MvPolynomial.eval_pderiv_eq_zero_of_forall_eval_add_smul_single`: over an infinite domain, a
-  polynomial vanishing on the line through `a` along `Xᵢ` has `∂p/∂Xᵢ` vanishing at `a`.
-* `MvPolynomial.eval_iterate_pderiv_eq_zero_of_forall_mem`: a polynomial vanishing on a submodule
-  containing the `i`-th standard basis vector has its iterated partial derivatives along `Xᵢ`
-  vanishing there.
+* {forward}`MvPolynomial.eval_pderiv_eq_zero_of_forall_eval_add_smul_single`: over an infinite
+  domain, a polynomial vanishing on the line through $`a` along $`X_i` has
+  $`\partial p/\partial X_i` vanishing at $`a`.
+* {forward}`MvPolynomial.eval_iterate_pderiv_eq_zero_of_forall_mem`: a polynomial vanishing on a
+  submodule containing the $`i`-th standard basis vector has its iterated partial derivatives along
+  $`X_i` vanishing there.
 -/
 
 public section
@@ -154,19 +169,21 @@ section CommSemiring
 
 variable {R σ τ : Type*} [CommSemiring R]
 
-/-- Multiplication by a variable `Xᵢ` commutes with the partial derivative along another
-variable `Xⱼ`. -/
+/-- Multiplication by a variable $`X_i` commutes with the partial derivative along another
+variable $`X_j`. -/
 theorem pderiv_X_mul_of_ne {i j : σ} (hij : i ≠ j) (p : MvPolynomial σ R) :
     pderiv j (X i * p) = X i * pderiv j p := by
   rw [Derivation.leibniz, pderiv_X_of_ne hij, smul_zero, add_zero, smul_eq_mul]
 
-/-- If `∂_i ∂_j P = 0`, then also `∂_i ∂_j (∂_k P) = 0`: partial derivatives commute. -/
+/-- If $`\partial_i \partial_j P = 0`, then also $`\partial_i \partial_j (\partial_k P) = 0`:
+partial derivatives commute. -/
 theorem pderiv_pderiv_pderiv_eq_zero {P : MvPolynomial σ R} {i j : σ}
     (h : pderiv i (pderiv j P) = 0) (k : σ) : pderiv i (pderiv j (pderiv k P)) = 0 := by
   rw [pderiv_comm j k, pderiv_comm i k, h, map_zero]
 
-/-- **The chain rule**: `∂/∂Y_j (p(f)) = ∑ᵢ (∂p/∂Xᵢ)(f) · ∂fᵢ/∂Y_j` for a substitution
-`Xᵢ ↦ fᵢ` of polynomials in the variables `Y`. -/
+/-- *The chain rule*:
+$`\partial/\partial Y_j (p(f)) = \sum_i (\partial p/\partial X_i)(f) \cdot \partial f_i/\partial Y_j`
+for a substitution $`X_i \mapsto f_i` of polynomials in the variables $`Y`. -/
 theorem pderiv_aeval [Fintype σ] (f : σ → MvPolynomial τ R) (j : τ) (p : MvPolynomial σ R) :
     pderiv j (aeval f p) = ∑ i, aeval f (pderiv i p) * pderiv j (f i) := by
   classical
@@ -177,8 +194,8 @@ theorem pderiv_aeval [Fintype σ] (f : σ → MvPolynomial τ R) (j : τ) (p : M
     simp [Derivation.leibniz, hp, add_mul, Finset.sum_add_distrib, Finset.mul_sum, Pi.single_apply,
       apply_ite, mul_assoc]
 
-/-- **The chain rule** for a substitution `Xᵢ ↦ fᵢ` of univariate polynomials:
-`(p(f))' = ∑ᵢ (∂p/∂Xᵢ)(f) · fᵢ'`. -/
+/-- *The chain rule* for a substitution $`X_i \mapsto f_i` of univariate polynomials:
+$`(p(f))' = \sum_i (\partial p/\partial X_i)(f) \cdot f_i'`. -/
 theorem derivative_aeval [Fintype σ] (f : σ → Polynomial R) (p : MvPolynomial σ R) :
     Polynomial.derivative (aeval f p) =
       ∑ i, aeval f (pderiv i p) * Polynomial.derivative (f i) := by
@@ -191,9 +208,9 @@ theorem derivative_aeval [Fintype σ] (f : σ → Polynomial R) (p : MvPolynomia
       smul_eq_mul, map_add, Pi.single_apply, add_mul, Finset.sum_add_distrib, Finset.sum_mul]
     simp [mul_comm, mul_left_comm, add_comm]
 
-/-- **The chain rule** over an arbitrary type of variables:
-`∂/∂Y_j (p(f)) = ∑ᵢ (∂p/∂Xᵢ)(f) · ∂fᵢ/∂Y_j`, the sum running over any finite set `s` containing the
-variables of `p`. -/
+/-- *The chain rule* over an arbitrary type of variables:
+$`\partial/\partial Y_j (p(f)) = \sum_i (\partial p/\partial X_i)(f) \cdot \partial f_i/\partial Y_j`,
+the sum running over any finite set {lean}`s` containing the variables of {lean}`p`. -/
 theorem pderiv_aeval_of_vars_subset (f : σ → MvPolynomial τ R) (j : τ) {p : MvPolynomial σ R}
     {s : Finset σ} (hs : p.vars ⊆ s) :
     pderiv j (aeval f p) = ∑ i ∈ s, aeval f (pderiv i p) * pderiv j (f i) := by
@@ -238,8 +255,9 @@ theorem exists_forall_pderiv_eq_zero (p : MvPolynomial σ R) (level : σ → ℕ
   have h := Finset.le_sup (f := level) hmem
   omega
 
-/-- Every `R`-linear derivation `D` on `MvPolynomial σ R` (with `σ` possibly infinite) expands in
-the variables of `p`: `D p = ∑ i ∈ p.vars, pderiv i p • D (X i)`. -/
+/-- Every {lean}`R`-linear derivation {lean}`D` on {lean}`MvPolynomial σ R` (with {lean}`σ` possibly
+infinite) expands in the variables of {lean}`p`: {lean}`D p = ∑ i ∈ p.vars, pderiv i p • D (X i)`.
+-/
 theorem derivation_apply_eq_sum_vars {M : Type*} [AddCommMonoid M] [Module R M]
     [Module (MvPolynomial σ R) M] [IsScalarTower R (MvPolynomial σ R) M]
     (D : Derivation R (MvPolynomial σ R) M) (p : MvPolynomial σ R) :
@@ -252,8 +270,8 @@ theorem derivation_apply_eq_sum_vars {M : Type*} [AddCommMonoid M] [Module R M]
   rw [← hD']
   exact derivation_eq_of_forall_mem_vars fun j hj ↦ by simp [hD', pderiv_X, Pi.single_apply, hj]
 
-/-- For finitely many variables, every `R`-linear derivation `D` on `MvPolynomial σ R` expands
-over all variables: `D p = ∑ i, pderiv i p • D (X i)`. -/
+/-- For finitely many variables, every {lean}`R`-linear derivation {lean}`D` on
+{lean}`MvPolynomial σ R` expands over all variables: {lean}`D p = ∑ i, pderiv i p • D (X i)`. -/
 theorem derivation_apply_eq_sum [Fintype σ] {M : Type*} [AddCommMonoid M] [Module R M]
     [Module (MvPolynomial σ R) M] [IsScalarTower R (MvPolynomial σ R) M]
     (D : Derivation R (MvPolynomial σ R) M) (p : MvPolynomial σ R) :
@@ -262,8 +280,8 @@ theorem derivation_apply_eq_sum [Fintype σ] {M : Type*} [AddCommMonoid M] [Modu
   exact Finset.sum_subset (Finset.subset_univ _) fun i _ hi ↦ by
     rw [pderiv_eq_zero_of_notMem_vars hi, zero_smul]
 
-/-- The Euler operator `Xⱼ ∂/∂Xⱼ` multiplies the monomial `∏ₖ Xₖ ^ βₖ` by its degree `βⱼ` in
-`Xⱼ`. -/
+/-- The Euler operator $`X_j \partial/\partial X_j` multiplies the monomial $`\prod_k X_k^{\beta_k}`
+by its degree $`\beta_j` in $`X_j`. -/
 theorem X_mul_pderiv_prod_X_pow [Fintype σ] (β : σ → ℕ) (j : σ) :
     X j * pderiv j (∏ k, X k ^ β k : MvPolynomial σ R) =
       (β j : MvPolynomial σ R) * ∏ k, X k ^ β k := by
@@ -274,7 +292,7 @@ theorem X_mul_pderiv_prod_X_pow [Fintype σ] (β : σ → ℕ) (j : σ) :
   rw [hm, X_mul_pderiv_monomial, nsmul_eq_mul]
   simp
 
-/-- Expansion of `x j * (∂P/∂Xⱼ)(x)` over the monomials of `P`. -/
+/-- Expansion of $`x(j) \cdot (\partial P/\partial X_j)(x)` over the monomials of {lean}`P`. -/
 theorem mul_eval_pderiv_eq_sum (P : MvPolynomial σ R) (x : σ → R) (j : σ) :
     x j * eval x (pderiv j P) =
       ∑ m ∈ P.support, P.coeff m * (m j : R) * ∏ k ∈ m.support, x k ^ m k := by
@@ -299,7 +317,7 @@ theorem totalDegree_pderiv_le (i : σ) (p : MvPolynomial σ R) :
     Finsupp.sum_single_index rfl] at h
   omega
 
-/-- The `k`-th iterated partial derivative lowers the total degree by at least `k`. -/
+/-- The {lean}`k`-th iterated partial derivative lowers the total degree by at least {lean}`k`. -/
 theorem totalDegree_iterate_pderiv_le (i : σ) (k : ℕ) (p : MvPolynomial σ R) :
     ((pderiv i)^[k] p).totalDegree ≤ p.totalDegree - k := by
   induction k with
@@ -309,7 +327,7 @@ theorem totalDegree_iterate_pderiv_le (i : σ) (k : ℕ) (p : MvPolynomial σ R)
     have := totalDegree_pderiv_le i ((pderiv i)^[k] p)
     omega
 
-/-- Partial differentiation along `Xᵢ` lowers the degree in `Xᵢ` by at least one. -/
+/-- Partial differentiation along $`X_i` lowers the degree in $`X_i` by at least one. -/
 theorem degreeOf_pderiv_le (i : σ) (p : MvPolynomial σ R) :
     (pderiv i p).degreeOf i ≤ p.degreeOf i - 1 := by
   classical
@@ -319,7 +337,7 @@ theorem degreeOf_pderiv_le (i : σ) (p : MvPolynomial σ R) :
   simp only [FunLike.coe_add, Pi.add_apply, Finsupp.single_eq_same] at h
   omega
 
-/-- Partial differentiation along `Xⱼ` does not increase the degree in `Xᵢ`. -/
+/-- Partial differentiation along $`X_j` does not increase the degree in $`X_i`. -/
 theorem degreeOf_pderiv_le' (i j : σ) (p : MvPolynomial σ R) :
     (pderiv j p).degreeOf i ≤ p.degreeOf i := by
   classical
@@ -328,7 +346,8 @@ theorem degreeOf_pderiv_le' (i j : σ) (p : MvPolynomial σ R) :
   rw [← h]
   exact (degreeOf_hasseDeriv_le (Finsupp.single j 1) p i).trans (Nat.sub_le _ _)
 
-/-- Adding a linear combination of partial derivatives does not increase `degreeOf i`. -/
+/-- Adding a linear combination of partial derivatives does not increase
+$`\operatorname{degreeOf}(i)`. -/
 theorem degreeOf_add_sum_C_mul_pderiv_le {ι : Type*} (i : σ) (s : Finset ι) (c : ι → R)
     (j : ι → σ) (p : MvPolynomial σ R) :
     (p + ∑ t ∈ s, C (c t) * pderiv (j t) p).degreeOf i ≤ p.degreeOf i :=
@@ -366,8 +385,8 @@ private theorem monomial_aeval_update_of_le_one {S : Type*} [CommSemiring S] [Al
       simp [hsw]
     rw [hzero, mul_zero, zero_add, h1, Nat.cast_one, mul_one, ← mul_left_comm, hsub]
 
-/-- A polynomial of degree at most `1` in `X_w` is affine in that coordinate: changing a zero
-coordinate `z w = 0` to `c` adds `c * (∂f/∂X_w)(z)`. -/
+/-- A polynomial of degree at most $`1` in $`X_w` is affine in that coordinate: changing a zero
+coordinate {lean}`z w = 0` to {lean}`c` adds $`c \cdot (\partial f/\partial X_w)(z)`. -/
 theorem aeval_update_of_degreeOf_le_one {S : Type*} [CommSemiring S] [Algebra R S]
     [DecidableEq σ] {f : MvPolynomial σ R} {w : σ} (hw : f.degreeOf w ≤ 1)
     {z : σ → S} (hzw : z w = 0) (c : S) :
@@ -378,9 +397,11 @@ theorem aeval_update_of_degreeOf_le_one {S : Type*} [CommSemiring S] [Algebra R 
   exact Finset.sum_congr rfl fun m hm ↦
     monomial_aeval_update_of_le_one m (f.coeff m) (degreeOf_le_iff.1 hw m hm) hzw c
 
-/-- Evaluating `f + C α * ∂f/∂X_u + C β * ∂f/∂X_v` (with `α + β = 1`) at a point `z` with
-`z u = z v = 0`, for `f` of degree at most `1` in `X_u` and `X_v`, yields the affine combination
-of evaluating `f` with `u` or `v` updated to `1`. -/
+/-- Evaluating
+$`f + C(\alpha) \cdot \partial f/\partial X_u + C(\beta) \cdot \partial f/\partial X_v` (with
+$`\alpha + \beta = 1`) at a point {lean}`z` with $`z(u) = z(v) = 0`, for {lean}`f` of degree at most
+$`1` in $`X_u` and $`X_v`, yields the affine combination of evaluating {lean}`f` with {lean}`u` or
+{lean}`v` updated to $`1`. -/
 theorem aeval_add_pderiv_of_degreeOf_le_one {S : Type*} [CommSemiring S] [Algebra R S]
     [DecidableEq σ] {f : MvPolynomial σ R} {u v : σ}
     (hu : f.degreeOf u ≤ 1) (hv : f.degreeOf v ≤ 1) {α β : R} (hαβ : α + β = 1)
@@ -398,8 +419,8 @@ theorem aeval_add_pderiv_of_degreeOf_le_one {S : Type*} [CommSemiring S] [Algebr
         algebraMap R S β * aeval z (pderiv v f) := by rw [h1, one_mul]
     _ = _ := by ring
 
-/-- The `k`-th iterated partial derivative along `Xᵢ` lowers the degree in `Xᵢ` by at least
-`k`. -/
+/-- The {lean}`k`-th iterated partial derivative along $`X_i` lowers the degree in $`X_i` by at
+least {lean}`k`. -/
 theorem degreeOf_iterate_pderiv_le (i : σ) (k : ℕ) (p : MvPolynomial σ R) :
     ((pderiv i)^[k] p).degreeOf i ≤ p.degreeOf i - k := by
   induction k with
@@ -409,8 +430,8 @@ theorem degreeOf_iterate_pderiv_le (i : σ) (k : ℕ) (p : MvPolynomial σ R) :
     have := degreeOf_pderiv_le i ((pderiv i)^[k] p)
     omega
 
-/-- The `k`-th iterated partial derivative along `Xᵢ` of a polynomial of degree less than `k` in
-`Xᵢ` vanishes. -/
+/-- The {lean}`k`-th iterated partial derivative along $`X_i` of a polynomial of degree less than
+{lean}`k` in $`X_i` vanishes. -/
 theorem iterate_pderiv_eq_zero_of_degreeOf_lt {i : σ} {k : ℕ} {p : MvPolynomial σ R}
     (h : p.degreeOf i < k) : (pderiv i)^[k] p = 0 := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_lt h
@@ -447,8 +468,9 @@ theorem iterate_pderiv_map {S : Type*} [CommSemiring S] (φ : R →+* S) (i : σ
   | zero => rfl
   | succ k ih => rw [Function.iterate_succ_apply', ih, pderiv_map, Function.iterate_succ_apply']
 
-/-- The `k`-th iterated partial derivative along `Xᵢ` of a monomial is
-`∂ᵏ/∂Xᵢᵏ (a X^m) = a mᵢ (mᵢ - 1) ⋯ (mᵢ - k + 1) X^(m - k eᵢ)`; it vanishes for `k > mᵢ`. -/
+/-- The {lean}`k`-th iterated partial derivative along $`X_i` of a monomial is
+$`\partial^k/\partial X_i^k (a X^m) = a m_i (m_i - 1) \cdots (m_i - k + 1) X^{m - k e_i}`; it
+vanishes for $`k > m_i`. -/
 @[simp]
 theorem iterate_pderiv_monomial (i : σ) (k : ℕ) (m : σ →₀ ℕ) (a : R) :
     (pderiv i)^[k] (monomial m a) =
@@ -463,7 +485,8 @@ theorem iterate_pderiv_monomial (i : σ) (k : ℕ) (m : σ →₀ ℕ) (a : R) :
     simp [Nat.descFactorial_succ]
     ring
 
-/-- At a point where `Xᵢ` vanishes, `∂ⁿ/∂Xᵢⁿ (Xᵢⁿ q)` takes the value `n! q`. -/
+/-- At a point where $`X_i` vanishes, $`\partial^n/\partial X_i^n (X_i^n q)` takes the value
+$`n! \, q`. -/
 theorem eval_iterate_pderiv_X_pow_mul {i : σ} {a : σ → R} (ha : a i = 0) (n : ℕ)
     (q : MvPolynomial σ R) :
     eval a ((pderiv i)^[n] (X i ^ n * q)) = n.factorial • eval a q := by
@@ -481,7 +504,7 @@ theorem eval_iterate_pderiv_X_pow_mul {i : σ} {a : σ → R} (ha : a i = 0) (n 
     simp [h0]
   | add p q hp hq => rw [mul_add, iterate_map_add, map_add, hp, hq, map_add, smul_add]
 
-/-- Iterated partial differentiation along `Xᵢ` of a one-variable polynomial in `Xᵢ` is iterated
+/-- Iterated partial differentiation along $`X_i` of a one-variable polynomial in $`X_i` is iterated
 differentiation of the polynomial. -/
 theorem iterate_pderiv_aeval_X_self (i : σ) (k : ℕ) (p : Polynomial R) :
     (pderiv i)^[k] (Polynomial.aeval (X i : MvPolynomial σ R) p) =
@@ -490,9 +513,9 @@ theorem iterate_pderiv_aeval_X_self (i : σ) (k : ℕ) (p : Polynomial R) :
   | zero => rfl
   | succ k ih => simp [Function.iterate_succ_apply', ih]
 
-/-- **Partial derivatives of a separated product.** For one-variable polynomials `Qⱼ` and
-`i ∈ s`, the `k`-th iterated partial derivative along `Xᵢ` of `∏_{j ∈ s} Qⱼ(Xⱼ)` is
-`Qᵢ⁽ᵏ⁾(Xᵢ) ∏_{j ∈ s, j ≠ i} Qⱼ(Xⱼ)`: the other factors do not involve `Xᵢ`. -/
+/-- *Partial derivatives of a separated product.* For one-variable polynomials $`Q_j` and
+$`i \in s`, the {lean}`k`-th iterated partial derivative along $`X_i` of $`\prod_{j \in s} Q_j(X_j)`
+is $`Q_i^{(k)}(X_i) \prod_{j \in s, j \ne i} Q_j(X_j)`: the other factors do not involve $`X_i`. -/
 theorem iterate_pderiv_prod_aeval_X [DecidableEq σ] {s : Finset σ} {i : σ} (hi : i ∈ s)
     (Q : σ → Polynomial R) (k : ℕ) :
     (pderiv i)^[k] (∏ j ∈ s, Polynomial.aeval (X j : MvPolynomial σ R) (Q j)) =
@@ -510,8 +533,8 @@ theorem iterate_pderiv_prod_aeval_X [DecidableEq σ] {s : Finset σ} {i : σ} (h
   | succ k ih =>
     simp [Function.iterate_succ_apply', ih, Derivation.leibniz, Derivation.map_aeval, hg, mul_comm]
 
-/-- Over a `ℚ≥0`-algebra every partial derivative `∂/∂Xᵢ` is surjective: the monomial `a X^s` is
-the partial derivative of `(s i + 1)⁻¹ a X^(s + eᵢ)`. -/
+/-- Over a $`\mathbb{Q}\ge0`-algebra every partial derivative $`\partial/\partial X_i` is
+surjective: the monomial $`a X^s` is the partial derivative of $`(s i + 1)^{-1} a X^{s + e_i}`. -/
 theorem pderiv_surjective [Algebra ℚ≥0 R] (i : σ) : Function.Surjective (pderiv (R := R) i) := by
   classical
   intro p
@@ -553,9 +576,9 @@ theorem mul_eval_pderiv_nonneg {P : MvPolynomial σ R} (hP : ∀ m, 0 ≤ P.coef
   mul_nonneg (hx j) (eval_pderiv_nonneg_of_coeff_nonneg hP hx j)
 
 omit [IsOrderedRing R] in
-/-- If a monomial term `P.coeff m * ∏ k ∈ m.support, x k ^ m k` of a polynomial `P` with
-nonnegative coefficients is positive at a nonnegative vector `x`, then
-`0 < x j * eval x (pderiv j P)` for every `j ∈ m.support`. -/
+/-- If a monomial term {lean}`P.coeff m * ∏ k ∈ m.support, x k ^ m k` of a polynomial {lean}`P` with
+nonnegative coefficients is positive at a nonnegative vector {lean}`x`, then
+{lean}`0 < x j * eval x (pderiv j P)` for every {lean}`j ∈ m.support`. -/
 theorem mul_eval_pderiv_pos_of_pos [IsStrictOrderedRing R] {P : MvPolynomial σ R}
     (hP : ∀ m, 0 ≤ P.coeff m) {x : σ → R} (hx : ∀ k, 0 ≤ x k) {m : σ →₀ ℕ}
     (htm : 0 < P.coeff m * ∏ k ∈ m.support, x k ^ m k) {j : σ} (hj : j ∈ m.support) :
@@ -574,8 +597,8 @@ theorem mul_eval_pderiv_pos_of_pos [IsStrictOrderedRing R] {P : MvPolynomial σ 
       exact mul_nonneg (coeff_mul_prod_pow_nonneg hP hx n) (Nat.cast_nonneg _)) hm)
 
 omit [IsOrderedRing R] in
-/-- If a monomial term `P.coeff m * ∏ k ∈ m.support, x k ^ m k` is positive at a nonnegative vector
-`x`, then every variable `j ∈ m.support` has `0 < x j`. -/
+/-- If a monomial term {lean}`P.coeff m * ∏ k ∈ m.support, x k ^ m k` is positive at a nonnegative
+vector {lean}`x`, then every variable {lean}`j ∈ m.support` has {lean}`0 < x j`. -/
 theorem coord_pos_of_coeff_mul_prod_pow_pos {P : MvPolynomial σ R} {x : σ → R}
     (hx : ∀ k, 0 ≤ x k) {m : σ →₀ ℕ} (htm : 0 < P.coeff m * ∏ k ∈ m.support, x k ^ m k)
     {j : σ} (hj : j ∈ m.support) : 0 < x j := by
@@ -593,9 +616,9 @@ section CommRing
 
 variable {R σ : Type*} [CommRing R]
 
-/-- **Ideal-product Taylor estimate in several variables.** If `xᵢ - tᵢ ∈ I`, `x'ᵢ - tᵢ ∈ I` and
-`x'ᵢ - xᵢ ∈ J` for every `i`, then the gradient at `t` linearises `p` from `x` to `x'` up to an
-error in `I * J`. -/
+/-- *Ideal-product Taylor estimate in several variables.* If $`x_i - t_i \in I`, $`x'_i - t_i \in I`
+and $`x'_i - x_i \in J` for every $`i`, then the gradient at {lean}`t` linearises {lean}`p` from
+{lean}`x` to {lean}`x'` up to an error in $`I \cdot J`. -/
 theorem eval_sub_eval_sub_sum_pderiv_mem_mul [Fintype σ] (p : MvPolynomial σ R) {I J : Ideal R}
     {t x x' : σ → R} (hx : ∀ i, x i - t i ∈ I) (hx' : ∀ i, x' i - t i ∈ I)
     (hxx' : ∀ i, x' i - x i ∈ J) :
@@ -634,9 +657,10 @@ theorem eval_sub_eval_sub_sum_pderiv_mem_mul [Fintype σ] (p : MvPolynomial σ R
       ((I * J).add_mem ((I * J).mul_mem_right _ hp) (Ideal.mul_mem_mul (hx' i) hS))
       (Ideal.mul_mem_mul (eval_sub_eval_mem p hx) (hxx' i))
 
-/-- **First-order Taylor estimate modulo `I ^ 2` over an arbitrary variable type.** Let `s` be a
-finite set of indices containing every variable of `p` at which `b` and `a` differ. If `bᵢ - aᵢ ∈ I`
-for every `i ∈ s`, then `p(b) - p(a) - ∑_{j ∈ s} ∂ⱼp(a) (bⱼ - aⱼ) ∈ I ^ 2`. -/
+/-- *First-order Taylor estimate modulo $`I^2` over an arbitrary variable type.* Let {lean}`s` be a
+finite set of indices containing every variable of {lean}`p` at which {lean}`b` and {lean}`a`
+differ. If $`b_i - a_i \in I` for every $`i \in s`, then
+$`p(b) - p(a) - \sum_{j \in s} \partial_j p(a) (b_j - a_j) \in I^2`. -/
 theorem eval_sub_eval_sub_sum_pderiv_mem_sq (p : MvPolynomial σ R) {I : Ideal R}
     {a b : σ → R} {s : Finset σ} (hs : ∀ i ∈ p.vars, b i ≠ a i → i ∈ s)
     (hb : ∀ i ∈ s, b i - a i ∈ I) :
@@ -680,9 +704,9 @@ theorem eval_sub_eval_sub_sum_pderiv_mem_sq (p : MvPolynomial σ R) {I : Ideal R
     rw [← hq, eval_rename]
   simpa only [Function.comp_apply, heval_b, heval_a, hsum] using hmem
 
-/-- **First-order Taylor estimate modulo `d ^ 2` along the translates `a + d • b`.** Summing
-over the finitely many variables of `p`, `p(a + d b) - p(a) - d ∑ⱼ ∂ⱼp(a) bⱼ` is divisible by
-`d ^ 2`. -/
+/-- *First-order Taylor estimate modulo $`d^2` along the translates $`a + d \cdot b`.* Summing over
+the finitely many variables of {lean}`p`, $`p(a + d b) - p(a) - d \sum_j \partial_j p(a) b_j` is
+divisible by $`d^2`. -/
 theorem sq_dvd_eval_add_smul_sub_sum_pderiv (p : MvPolynomial σ R) (d : R) (a b : σ → R) :
     d ^ 2 ∣ eval (a + d • b) p - eval a p - d * ∑ j ∈ p.vars, eval a (pderiv j p) * b j := by
   have h := eval_sub_eval_sub_sum_pderiv_mem_sq p (I := Ideal.span {d}) (a := a)
@@ -693,9 +717,9 @@ theorem sq_dvd_eval_add_smul_sub_sum_pderiv (p : MvPolynomial σ R) (d : R) (a b
   rw [Finset.mul_sum]
   exact Finset.sum_congr rfl fun j _ ↦ by simp [mul_left_comm]
 
-/-- **Taylor's estimate in several variables.** If `d ∣ xᵢ - tᵢ`, `d ∣ e` and `e ∣ x'ᵢ - xᵢ` for
-every `i`, then the gradient at `t` linearises `p` from `x` to `x'` up to an error divisible by
-`d * e`. -/
+/-- *Taylor's estimate in several variables.* If $`d \mid x_i - t_i`, $`d \mid e` and
+$`e \mid x'_i - x_i` for every $`i`, then the gradient at {lean}`t` linearises {lean}`p` from
+{lean}`x` to {lean}`x'` up to an error divisible by $`d \cdot e`. -/
 theorem mul_dvd_eval_sub_eval_sub_sum_pderiv [Fintype σ] (p : MvPolynomial σ R) {d e : R}
     {t x x' : σ → R} (hx : ∀ i, d ∣ x i - t i) (hde : d ∣ e) (hxx' : ∀ i, e ∣ x' i - x i) :
     d * e ∣ eval x' p - eval x p - ∑ j, eval t (pderiv j p) * (x' j - x j) := by
@@ -704,10 +728,11 @@ theorem mul_dvd_eval_sub_eval_sub_sum_pderiv [Fintype σ] (p : MvPolynomial σ R
     (fun i ↦ Ideal.mem_span_singleton.mpr ?_) (fun i ↦ Ideal.mem_span_singleton.mpr (hxx' i))
   simpa using dvd_add (hde.trans (hxx' i)) (hx i)
 
-/-- **Taylor's divisibility estimate at points of an algebra.** For a polynomial `p` over `R` and
-points `t, x, x'` of a commutative `R`-algebra `S`, if `d ∣ xᵢ - tᵢ`, `d ∣ e` and `e ∣ x'ᵢ - xᵢ` for
-every `i`, then the gradient at `t` linearises `p` from `x` to `x'` up to an error divisible by
-`d * e`. -/
+/-- *Taylor's divisibility estimate at points of an algebra.* For a polynomial {lean}`p` over
+{lean}`R` and points $`t, x, x'` of a commutative {lean}`R`-algebra {lean}`S`, if
+$`d \mid x_i - t_i`, $`d \mid e` and $`e \mid x'_i - x_i` for every $`i`, then the gradient at
+{lean}`t` linearises {lean}`p` from {lean}`x` to {lean}`x'` up to an error divisible by
+$`d \cdot e`. -/
 theorem mul_dvd_aeval_sub_aeval_sub_sum_pderiv {R S : Type*} [CommSemiring R] [CommRing S]
     [Algebra R S] [Fintype σ] (p : MvPolynomial σ R) {d e : S} {t x x' : σ → S}
     (hx : ∀ i, d ∣ x i - t i) (hde : d ∣ e) (hxx' : ∀ i, e ∣ x' i - x i) :
@@ -715,9 +740,9 @@ theorem mul_dvd_aeval_sub_aeval_sub_sum_pderiv {R S : Type*} [CommSemiring R] [C
   simpa only [aeval_def, eval₂_eq_eval_map, pderiv_map] using
     mul_dvd_eval_sub_eval_sub_sum_pderiv (map (algebraMap R S) p) hx hde hxx'
 
-/-- **First-order Taylor estimate modulo `d ^ 2` at points of an algebra.** For a polynomial `p`
-over `R` and points `a, b` of a commutative `R`-algebra `S`,
-`p(a + d b) - p(a) - d ∑ⱼ ∂ⱼp(a) bⱼ` is divisible by `d ^ 2`. -/
+/-- *First-order Taylor estimate modulo $`d^2` at points of an algebra.* For a polynomial {lean}`p`
+over {lean}`R` and points $`a, b` of a commutative {lean}`R`-algebra {lean}`S`,
+$`p(a + d b) - p(a) - d \sum_j \partial_j p(a) b_j` is divisible by $`d^2`. -/
 theorem sq_dvd_aeval_add_smul_sub_sum_pderiv {R S : Type*} [CommSemiring R] [CommRing S]
     [Algebra R S] [Fintype σ] (p : MvPolynomial σ R) (d : S) (a b : σ → S) :
     d ^ 2 ∣ aeval (a + d • b) p - aeval a p - d * ∑ j, aeval a (pderiv j p) * b j := by
@@ -728,10 +753,10 @@ theorem sq_dvd_aeval_add_smul_sub_sum_pderiv {R S : Type*} [CommSemiring R] [Com
   convert h using 2
   exact Finset.sum_congr rfl fun j _ ↦ by ring
 
-/-- **First-order Taylor expansion along a square-zero direction.** For a polynomial `p` over `R`,
-points `a, b` of a commutative `R`-algebra `S` and `d ∈ S` with `d ^ 2 = 0`,
-`p(a + d b) = p(a) + d ∑ⱼ ∂ⱼp(a) bⱼ`. This is the several-variable form of
-`Polynomial.aeval_add_of_sq_eq_zero`. -/
+/-- *First-order Taylor expansion along a square-zero direction.* For a polynomial {lean}`p` over
+{lean}`R`, points $`a, b` of a commutative {lean}`R`-algebra {lean}`S` and $`d \in S` with
+$`d^2 = 0`, $`p(a + d b) = p(a) + d \sum_j \partial_j p(a) b_j`. This is the several-variable form
+of {name (scope := "Mathlib.Algebra.Polynomial.Taylor")}`Polynomial.aeval_add_of_sq_eq_zero`. -/
 theorem aeval_add_smul_of_sq_eq_zero {R S : Type*} [CommSemiring R] [CommRing S] [Algebra R S]
     [Fintype σ] (p : MvPolynomial σ R) {d : S} (hd : d ^ 2 = 0) (a b : σ → S) :
     aeval (a + d • b) p = aeval a p + d * ∑ j, aeval a (pderiv j p) * b j := by
@@ -740,8 +765,8 @@ theorem aeval_add_smul_of_sq_eq_zero {R S : Type*} [CommSemiring R] [CommRing S]
 
 end CommRing
 
-/-- Over a commutative semiring of characteristic `p` without zero divisors, a polynomial
-whose partial derivatives vanish is a polynomial in the `X i ^ p`. In characteristic zero,
+/-- Over a commutative semiring of characteristic {lean}`p` without zero divisors, a polynomial
+whose partial derivatives vanish is a polynomial in the $`X i^p`. In characteristic zero,
 the image of expansion consists of constants. See Carbery and Iliopoulou, *Counting joints
 in vector spaces over arbitrary fields*, Lemma 2.4. -/
 theorem mem_range_expand_of_forall_pderiv_eq_zero {σ R : Type*} [CommSemiring R]
@@ -767,8 +792,8 @@ section UniqueDiv
 
 variable {R σ : Type*} [CommRing R] [HasUniqueDiv R]
 
-/-- Over a commutative ring with `HasUniqueDiv`, a multivariate polynomial is uniquely determined
-by its formal partial derivatives and its constant coefficient. -/
+/-- Over a commutative ring with {name}`HasUniqueDiv`, a multivariate polynomial is uniquely
+determined by its formal partial derivatives and its constant coefficient. -/
 theorem pderiv.ext {φ ψ : MvPolynomial σ R}
     (hD : ∀ i, pderiv i φ = pderiv i ψ) (hc : constantCoeff φ = constantCoeff ψ) :
     φ = ψ := by
@@ -779,14 +804,15 @@ theorem pderiv.ext {φ ψ : MvPolynomial σ R}
   · simpa only [← MvPowerSeries.coeff_zero_eq_constantCoeff, coeff_coe,
       ← constantCoeff_eq] using hc
 
-/-- If all formal partial derivatives of `φ` vanish, then `φ` equals its constant term. -/
+/-- If all formal partial derivatives of {lean}`φ` vanish, then {lean}`φ` equals its constant term.
+-/
 theorem eq_C_constantCoeff_of_forall_pderiv_eq_zero {φ : MvPolynomial σ R}
     (hφ : ∀ i, pderiv i φ = 0) :
     φ = C (constantCoeff φ) :=
   pderiv.ext (fun i ↦ by rw [hφ i, pderiv_C]) (by simp)
 
-/-- Over a commutative ring with `HasUniqueDiv`, all formal partial derivatives of `φ` vanish if
-and only if `φ` is constant. -/
+/-- Over a commutative ring with {name}`HasUniqueDiv`, all formal partial derivatives of {lean}`φ`
+vanish if and only if {lean}`φ` is constant. -/
 theorem forall_pderiv_eq_zero_iff {φ : MvPolynomial σ R} :
     (∀ i, pderiv i φ = 0) ↔ ∃ c : R, φ = C c :=
   ⟨fun h ↦ ⟨constantCoeff φ, eq_C_constantCoeff_of_forall_pderiv_eq_zero h⟩,
@@ -806,8 +832,9 @@ section InfiniteDomain
 
 variable {R σ : Type*} [CommRing R] [IsDomain R] [Infinite R]
 
-/-- If a polynomial vanishes on the affine line through `a` in the direction of the `i`-th
-coordinate, then so does its partial derivative `∂p/∂Xᵢ` at `a`. -/
+/-- If a polynomial vanishes on the affine line through {lean}`a` in the direction of the
+{lean}`i`-th coordinate, then so does its partial derivative $`\partial p/\partial X_i` at
+{lean}`a`. -/
 theorem eval_pderiv_eq_zero_of_forall_eval_add_smul_single [DecidableEq σ]
     {p : MvPolynomial σ R} {a : σ → R} {i : σ}
     (h : ∀ t : R, eval (a + t • Pi.single i 1) p = 0) : eval a (pderiv i p) = 0 := by
@@ -829,8 +856,8 @@ theorem eval_pderiv_eq_zero_of_forall_eval_add_smul_single [DecidableEq σ]
   have h0 := congrArg (eval fun _ ↦ 0) hderiv
   rwa [heval, map_zero, zero_smul, add_zero, eq_comm] at h0
 
-/-- If a polynomial vanishes on a submodule `W` containing the `i`-th standard basis vector, then
-so do all its iterated partial derivatives `∂ᵏp/∂Xᵢᵏ`. -/
+/-- If a polynomial vanishes on a submodule {lean}`W` containing the {lean}`i`-th standard basis
+vector, then so do all its iterated partial derivatives $`\partial^k p/\partial X_i^k`. -/
 theorem eval_iterate_pderiv_eq_zero_of_forall_mem [DecidableEq σ]
     {W : Submodule R (σ → R)} {i : σ} (hi : Pi.single i 1 ∈ W) {p : MvPolynomial σ R}
     (hp : ∀ w ∈ W, eval w p = 0) (k : ℕ) : ∀ w ∈ W, eval w ((pderiv i)^[k] p) = 0 := by
@@ -852,9 +879,9 @@ open MvPolynomial
 
 variable {k R σ : Type*} [CommSemiring k] [CommSemiring R] [Algebra k R] [DecidableEq σ]
 
-/-- **A derivation dual to a family of elements acts as a partial derivative.** If
-`D (x j) = 1` for `j = i` and `D (x j) = 0` otherwise, then `D (p(x)) = (∂p/∂Xᵢ)(x)` for every
-polynomial `p`. -/
+/-- *A derivation dual to a family of elements acts as a partial derivative.* If $`D(x(j)) = 1` for
+$`j = i` and $`D(x(j)) = 0` otherwise, then $`D (p(x)) = (\partial p/\partial X_i)(x)` for every
+polynomial {lean}`p`. -/
 theorem map_aeval_eq_aeval_pderiv (D : Derivation k R R) {x : σ → R} {i : σ}
     (hx : ∀ j, D (x j) = if i = j then 1 else 0) (p : MvPolynomial σ k) :
     D (aeval x p) = aeval x (pderiv i p) := by
@@ -865,9 +892,10 @@ theorem map_aeval_eq_aeval_pderiv (D : Derivation k R R) {x : σ → R} {i : σ}
     by_cases h : i = j <;> simp [leibniz, hp, hx, h, mul_comm, add_comm]
 
 omit [DecidableEq σ] in
-/-- **The chain rule for a derivation**: for an `R`-derivation `D` out of a `k`-algebra `A` and a
-polynomial `q` in finitely many variables with coefficients in a commutative semiring `k` over
-which `R` is an algebra, `D (q(x)) = ∑ᵢ (∂q/∂Xᵢ)(x) • D xᵢ`. -/
+/-- *The chain rule for a derivation*: for an {lean}`R`-derivation {lean}`D` out of a
+{lean}`k`-algebra {lean}`A` and a polynomial {lean}`q` in finitely many variables with coefficients
+in a commutative semiring {lean}`k` over which {lean}`R` is an algebra,
+$`D(q(x)) = \sum_i (\partial q/\partial X_i)(x) \bullet D x_i`. -/
 theorem map_aeval_eq_sum {A M : Type*} [CommSemiring A] [Algebra k A] [Algebra R A]
     [IsScalarTower k R A] [AddCommMonoid M] [Module A M] [Module R M] [Fintype σ]
     (D : Derivation R A M) (x : σ → A) (q : MvPolynomial σ k) :

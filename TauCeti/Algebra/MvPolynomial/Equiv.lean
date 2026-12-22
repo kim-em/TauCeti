@@ -24,7 +24,8 @@ set_option doc.verso true
 Mathlib's {name}`MvPolynomial.finSuccEquiv` identifies $`R[X_0, \ldots, X_n]` with the polynomial
 ring in the variable $`X_0` over $`R[X_1, \ldots, X_n]`. This file does the same with an arbitrary
 variable $`X_p` singled out: the remaining variables are indexed by {forward_lean}`Fin n` through
-`p.succAbove`, as in the equivalence `finSuccEquiv' p : Fin (n + 1) ≃ Option (Fin n)`.
+{name}`Fin.succAbove` of $`p`, as in the equivalence
+{forward_lean}`(finSuccEquiv' p : Fin (n + 1) ≃ Option (Fin n))`.
 
 This is the form in which a polynomial ring acquires one new variable in the middle of its
 list, as happens to the coefficient ring of a grid complex when a grid diagram is stabilized.
@@ -32,10 +33,12 @@ list, as happens to the coefficient ring of a grid complex when a grid diagram i
 ## Main definitions
 
 * {forward}`MvPolynomial.finSuccEquiv'`: the $`R`-algebra isomorphism
-  `R[X₀, …, Xₙ] ≃ R[X_{p.succAbove 0}, …, X_{p.succAbove (n-1)}][Xₚ]`.
-* {forward}`MvPolynomial.sigmaFinSuccAlgEquiv`: for a family `β : Fin (k + 1) → Type*`, the
-  $`R`-algebra isomorphism splitting `MvPolynomial (Σ i : Fin (k + 1), β i) R` into polynomials in
-  $`\beta 0` over `MvPolynomial (Σ i : Fin k, β i.succ) R`.
+  $`R[X_0, \ldots, X_n] \simeq R[X_{\operatorname{succAbove}(p, 0)}, \ldots, X_{\operatorname{succAbove}(p, n-1)}][X_p]`.
+* {forward}`MvPolynomial.sigmaFinSuccAlgEquiv`: for a family
+  {forward_lean}`(β : Fin (k + 1) → Type _)`, the $`R`-algebra isomorphism splitting
+  $`\operatorname{MvPolynomial}(\Sigma_{i : \operatorname{Fin}(k + 1)} \beta(i), R)` into
+  polynomials in $`\beta 0` over
+  $`\operatorname{MvPolynomial}(\Sigma_{i : \operatorname{Fin}(k)} \beta(\operatorname{succ}(i)), R)`.
 
 ## Main results
 
@@ -43,41 +46,46 @@ list, as happens to the coefficient ring of a grid complex when a grid diagram i
   {forward}`MvPolynomial.finSuccEquiv'_rename_succAbove`: the singled-out variable goes to the
   polynomial variable, and the others are constants.
 * {forward}`MvPolynomial.finSuccEquiv'_symm_apply`: the inverse renames the coefficients along
-  `p.succAbove` and evaluates the polynomial variable at `X p`.
+  {name}`Fin.succAbove` of $`p` and evaluates the polynomial variable at $`X_p`.
 * {forward}`MvPolynomial.polynomial_eval_finSuccEquiv'`: evaluating the polynomial variable at $`a`
-  substitutes $`a` for `X p`.
+  substitutes $`a` for $`X_p`.
 * {forward}`MvPolynomial.finSuccEquiv'_zero`: for $`p = 0` this is Mathlib's
   {name}`MvPolynomial.finSuccEquiv`.
 * {forward}`MvPolynomial.eq_sum_rename_succ_mul_X_zero_pow`: a polynomial of degree at most $`N` in
-  $`X_0` is `∑_{i ≤ N} (rename Fin.succ qᵢ) X₀ⁱ` for its coefficients $`q_i` along
-  {name}`finSuccEquiv`.
+  $`X_0` is $`\sum_{i \le N} \operatorname{rename}(\mathrm{Fin.succ})(q_i) \cdot X_0^i`
+  for its coefficients $`q_i` along {name}`finSuccEquiv`.
 * {forward}`MvPolynomial.degreeOf_eval_C_finSuccEquiv_le`: specializing $`X_0 = a` via
-  {name}`finSuccEquiv` bounds the degree in $`X_j` by `P.degreeOf j.succ`.
+  {name}`finSuccEquiv` bounds the degree in $`X_j` by
+  $`\operatorname{degreeOf}(\operatorname{succ}(j), P)`.
 * {forward}`MvPolynomial.uniqueAlgEquiv_X`, {forward}`MvPolynomial.uniqueAlgEquiv_pderiv`,
   {forward}`MvPolynomial.eval_uniqueAlgEquiv`: in one variable,
   {forward_lean (ns := MvPolynomial)}`uniqueAlgEquiv` takes the variable to the univariate variable,
-  the partial derivative to the univariate polynomial derivative and evaluation at `x default` to
-  `eval x`.
+  the partial derivative to the univariate polynomial derivative and evaluation at
+  $`x(\operatorname{default})` to {name}`MvPolynomial.eval` at $`x`.
 * {forward}`MvPolynomial.quotientSpanAlgEquivAdjoinRoot`: in one variable, the quotient of
-  `MvPolynomial σ R` by $`(f)` is `AdjoinRoot (uniqueAlgEquiv R σ f)`.
+  $`\operatorname{MvPolynomial}(\sigma, R)` by $`(f)` is
+  $`\operatorname{AdjoinRoot}(\operatorname{uniqueAlgEquiv}(R, \sigma, f))`.
 * {forward}`MvPolynomial.optionEquivLeft_rename_some`: singling out the variable {name}`none`, a
   polynomial in the remaining variables becomes a constant polynomial.
 * {forward}`MvPolynomial.optionEquivLeft_aeval_elim`,
-  {forward}`MvPolynomial.coeff_optionEquivLeft_aeval_elim`: the substitution `X none ↦ e * X none`,
-  `X (some j) ↦ φ (X j)` applies $`\varphi` to the coefficients in `X none` and multiplies the
-  coefficient of `X none ^ q` by $`e^q`.
+  {forward}`MvPolynomial.coeff_optionEquivLeft_aeval_elim`: the substitution
+  $`X(\operatorname{none}) \mapsto e \cdot X(\operatorname{none})`,
+  $`X(\operatorname{some}(j)) \mapsto \varphi(X(j))` applies $`\varphi` to the coefficients in
+  $`X(\operatorname{none})` and multiplies the coefficient of $`X(\operatorname{none})^q` by $`e^q`.
 * {forward}`MvPolynomial.pow_sub_mul_coeff_optionEquivLeft_of_aeval_elim_eq`: if this substitution
-  carries $`f` to $`e^d \cdot f'` with $`e` left regular, then the coefficient of `X none ^ q` in
-  $`f'` is $`e^{-(d - q)}` times the image of that of $`f`, for $`q \le d`.
+  carries $`f` to $`e^d \cdot f'` with $`e` left regular, then the coefficient of
+  $`X(\operatorname{none})^q` in $`f'` is $`e^{-(d - q)}` times the image of that of $`f`, for
+  $`q \le d`.
 * {forward}`MvPolynomial.map_eval_optionEquivLeft`: specializing the coefficients of
   $`\operatorname{optionEquivLeft}(R, \sigma, f)` at $`z` agrees with evaluating $`f` into $`R[X]`
-  via `none ↦ X`, `some t ↦ C (z t)`.
+  via $`\operatorname{none} \mapsto X`, $`\operatorname{some}(t) \mapsto C(z(t))`.
 * {forward}`MvPolynomial.coeff_optionEquivLeft_pderiv_some`,
   {forward}`MvPolynomial.coeff_optionEquivLeft_pderiv_some_eq_zero_of_monic`,
   {forward}`MvPolynomial.monic_optionEquivLeft_add_sum_pderiv`:
   {forward_lean (ns := MvPolynomial)}`optionEquivLeft` commutes coefficientwise with
-  `pderiv (some t)`, and adding any linear combination of {name}`some`-variable partial derivatives
-  preserves monicity in `X none`.
+  {name}`MvPolynomial.pderiv` in the variable $`\operatorname{some}(t)`, and adding any linear
+  combination of {name}`some`-variable partial derivatives preserves monicity in
+  $`X(\operatorname{none})`.
 * {forward}`MvPolynomial.optionEquivLeft_map`, {forward}`MvPolynomial.finSuccEquiv'_map`,
   {forward}`MvPolynomial.finSuccEquiv_map`: singling out a variable commutes with mapping the
   coefficients along a ring homomorphism.
@@ -88,26 +96,26 @@ list, as happens to the coefficient ring of a grid complex when a grid diagram i
 
 The last two results are the compatibility of this equivalence with coefficient maps and with
 evaluation. They let a polynomial in $`n + 1` variables be treated as a family of univariate
-polynomials in `X p` parametrized by the other coordinates, with integer input mapped to the
+polynomials in $`X_p` parametrized by the other coordinates, with integer input mapped to the
 reals either before or after the variable is singled out.
 
 Dually, the last variable $`X_n` can be moved into the coefficients instead, through Mathlib's
 {name}`MvPolynomial.optionEquivRight` after renaming along {name}`finSuccEquivLast`. This identifies
 $`R[X_0, \ldots, X_n]` with the polynomials in $`X_0, \ldots, X_{n-1}` whose coefficients are
 polynomials in $`X_n`. The coefficient of $`X^u` then has as its coefficient of $`X_n^k` the
-coefficient of $`f` at the exponent `Finsupp.snoc u k`
+coefficient of $`f` at the exponent {name}`Finsupp.snoc` of $`u` and $`k`
 ({forward}`MvPolynomial.optionEquivRight_rename_finSuccEquivLast_coeff_coeff`). This is the form
 used for Lazard evaluation, where the base variables are eliminated first and the last variable is
 kept. Specializing the base variables in this form gives the ordinary fibre
-`(optionEquivLeft R (Fin n) (rename finSuccEquivLast f)).map (eval α)`
+{forward_lean (ns := MvPolynomial)}`(optionEquivLeft R (Fin n) (rename finSuccEquivLast f)).map (eval α)`
 ({forward}`MvPolynomial.eval_optionEquivRight`), whose value at $`\beta` is the value of $`f` at
 {forward_lean}`Fin.snoc α β`
 ({forward}`MvPolynomial.polynomial_eval_map_optionEquivLeft_rename_finSuccEquivLast`). More
 generally, specializing the coefficients of $`\operatorname{optionEquivLeft}(R, \sigma, f)` at a
 point $`s` with values in an $`R`-algebra $`A` and the polynomial variable at $`y` evaluates $`f` at
-the point `Option.elim · y s` ({forward}`MvPolynomial.optionEquivLeft_elim_aeval`); for real
-polynomials and complex points, this is how a real polynomial singled out in one variable is
-evaluated off the real line.
+the point {name}`Option.elim` $`(\cdot, y, s)` ({forward}`MvPolynomial.optionEquivLeft_elim_aeval`);
+for real polynomials and complex points, this is how a real polynomial singled out in one variable
+is evaluated off the real line.
 
 -/
 
@@ -118,7 +126,7 @@ namespace MvPolynomial
 variable (R : Type*) [CommSemiring R] {n : ℕ}
 
 /-- The {lean}`R`-algebra isomorphism between polynomials in the variables {lean}`Fin (n + 1)` and
-polynomials in the variable `X p` over the polynomials in the other variables, which are indexed
+polynomials in the variable $`X_p` over the polynomials in the other variables, which are indexed
 by {lean}`Fin n` through {lean}`p.succAbove`. -/
 noncomputable def finSuccEquiv' (p : Fin (n + 1)) :
     MvPolynomial (Fin (n + 1)) R ≃ₐ[R] Polynomial (MvPolynomial (Fin n) R) :=
@@ -165,7 +173,7 @@ theorem finSuccEquiv'_symm_C (p : Fin (n + 1)) (f : MvPolynomial (Fin n) R) :
   (finSuccEquiv' R p).symm_apply_eq.mpr (finSuccEquiv'_rename_succAbove p f).symm
 
 /-- The inverse of {lean}`finSuccEquiv' R p` renames the coefficients along {lean}`p.succAbove` and
-then evaluates the polynomial variable at `X p`. -/
+then evaluates the polynomial variable at $`X_p`. -/
 theorem finSuccEquiv'_symm_apply (p : Fin (n + 1)) (f : Polynomial (MvPolynomial (Fin n) R)) :
     (finSuccEquiv' R p).symm f = (f.map (rename p.succAbove).toRingHom).eval (X p) := by
   rw [Polynomial.eval_map]
@@ -173,8 +181,8 @@ theorem finSuccEquiv'_symm_apply (p : Fin (n + 1)) (f : Polynomial (MvPolynomial
   | add f g hf hg => simp only [map_add, Polynomial.eval₂_add, hf, hg]
   | monomial k a => simp [← Polynomial.C_mul_X_pow_eq_monomial]
 
-/-- Evaluating the singled-out variable at {lean}`a` is substituting {lean}`a` for `X p` and keeping
-the other variables. -/
+/-- Evaluating the singled-out variable at {lean}`a` is substituting {lean}`a` for $`X_p` and
+keeping the other variables. -/
 theorem polynomial_eval_finSuccEquiv' (p : Fin (n + 1)) (a : MvPolynomial (Fin n) R)
     (f : MvPolynomial (Fin (n + 1)) R) :
     Polynomial.eval a (finSuccEquiv' R p f) = aeval (Fin.insertNth p a X) f := by
@@ -188,13 +196,15 @@ theorem polynomial_eval_finSuccEquiv' (p : Fin (n + 1)) (a : MvPolynomial (Fin n
     congr 1
     obtain rfl | ⟨i, rfl⟩ := Fin.eq_self_or_eq_succAbove p i <;> simp
 
-/-- Singling out the variable `X 0` is {name}`MvPolynomial.finSuccEquiv`. -/
+/-- Singling out the variable {lean}`(X 0 : MvPolynomial (Fin (n + 1)) R)` is
+{name}`MvPolynomial.finSuccEquiv`. -/
 theorem finSuccEquiv'_zero : finSuccEquiv' R (0 : Fin (n + 1)) = finSuccEquiv R n := by
   rw [finSuccEquiv', finSuccEquiv, _root_.finSuccEquiv'_zero]
 
 /-- *Expanding a polynomial in the variable $`X_0`*: a polynomial in $`m + 1` variables of degree at
-most {lean}`N` in $`X_0` is `∑_{i ≤ N} (rename Fin.succ qᵢ) X₀ⁱ`, for the coefficients $`q_i` of its
-expansion in $`X_0` ({name}`MvPolynomial.finSuccEquiv`). -/
+most {lean}`N` in $`X_0` is
+$`\sum_{i \le N} \operatorname{rename}(\mathrm{Fin.succ})(q_i) \cdot X_0^i`, for the coefficients
+$`q_i` of its expansion in $`X_0` ({name}`MvPolynomial.finSuccEquiv`). -/
 theorem eq_sum_rename_succ_mul_X_zero_pow {m N : ℕ} (p : MvPolynomial (Fin (m + 1)) R)
     (hp : degreeOf 0 p ≤ N) :
     p = ∑ i : Fin (N + 1),
@@ -279,7 +289,8 @@ theorem uniqueAlgEquiv_X {R σ : Type*} [CommSemiring R] [Unique σ] (i : σ) :
     uniqueAlgEquiv R σ (X i) = Polynomial.X := by
   rw [uniqueAlgEquiv_apply, eval₂_X]
 
-/-- In one variable, the linear factor {lean}`X i - C b` maps to the univariate `X - C b`. -/
+/-- In one variable, the linear factor {lean}`X i - C b` maps to the univariate
+{lean}`(Polynomial.X - Polynomial.C b : Polynomial R)`. -/
 theorem uniqueAlgEquiv_X_sub_C {R σ : Type*} [CommRing R] [Unique σ] (i : σ) (b : R) :
     uniqueAlgEquiv R σ (X i - C b) = Polynomial.X - Polynomial.C b := by
   rw [map_sub]
@@ -289,7 +300,8 @@ section Map
 
 variable {S : Type*} [CommSemiring S]
 
-/-- Singling out the variable `X none` commutes with mapping the coefficients along {lean}`φ`. -/
+/-- Singling out the variable $`X(\operatorname{none})` commutes with mapping the coefficients along
+{lean}`φ`. -/
 theorem optionEquivLeft_map {σ : Type*} (φ : R →+* S) (f : MvPolynomial (Option σ) R) :
     optionEquivLeft S σ (map φ f) = (optionEquivLeft R σ f).map (map φ) := by
   induction f using MvPolynomial.induction_on with
@@ -311,12 +323,13 @@ theorem finSuccEquiv'_symm_map (φ : R →+* S) (p : Fin (n + 1))
     (finSuccEquiv' S p).symm (f.map (map φ)) = map φ ((finSuccEquiv' R p).symm f) := by
   rw [AlgEquiv.symm_apply_eq, finSuccEquiv'_map, AlgEquiv.apply_symm_apply]
 
-/-- Singling out the variable `X 0` commutes with mapping the coefficients along {lean}`φ`. -/
+/-- Singling out the variable {lean}`(X 0 : MvPolynomial (Fin (n + 1)) R)` commutes with mapping the
+coefficients along {lean}`φ`. -/
 theorem finSuccEquiv_map (φ : R →+* S) (f : MvPolynomial (Fin (n + 1)) R) :
     finSuccEquiv S n (map φ f) = (finSuccEquiv R n f).map (map φ) := by
   simpa only [finSuccEquiv'_zero] using finSuccEquiv'_map φ 0 f
 
-/-- Specializing the variables other than `X p` along {lean}`φ` at the point {lean}`s`, and then
+/-- Specializing the variables other than $`X_p` along {lean}`φ` at the point {lean}`s`, and then
 evaluating the polynomial variable at {lean}`y`, is evaluating along {lean}`φ` at the point obtained
 by inserting {lean}`y` into {lean}`s` at position {lean}`p`. -/
 theorem polynomial_eval_map_finSuccEquiv' (φ : R →+* S) (p : Fin (n + 1)) (s : Fin n → S)
@@ -391,7 +404,7 @@ section ChartSubstitution
 variable {σ τ : Type*}
 
 /-- The substitution $`z \mapsto e z`, $`x_j \mapsto \varphi(x_j)`, read on the coefficients of
-$`z`: it applies {lean}`φ` to each coefficient and then substitutes `e z` for $`z`. -/
+$`z`: it applies {lean}`φ` to each coefficient and then substitutes $`e z` for $`z`. -/
 theorem optionEquivLeft_aeval_elim (φ : MvPolynomial σ R →ₐ[R] MvPolynomial τ R)
     (e : MvPolynomial τ R) (f : MvPolynomial (Option σ) R) :
     optionEquivLeft R τ
@@ -403,8 +416,8 @@ theorem optionEquivLeft_aeval_elim (φ : MvPolynomial σ R →ₐ[R] MvPolynomia
   | add p q hp hq => simp [hp, hq, Polynomial.add_comp]
   | mul_X p i hp => cases i <;> simp [hp, Polynomial.map_mul, Polynomial.mul_comp]
 
-/-- Under the substitution $`z \mapsto e z`, $`x_j \mapsto \varphi(x_j)`, the coefficient of `zᵠ` is
-`eᵠ` times the image of the original coefficient under {lean}`φ`. -/
+/-- Under the substitution $`z \mapsto e z`, $`x_j \mapsto \varphi(x_j)`, the coefficient of $`z^q`
+is $`e^q` times the image of the original coefficient under {lean}`φ`. -/
 theorem coeff_optionEquivLeft_aeval_elim (φ : MvPolynomial σ R →ₐ[R] MvPolynomial τ R)
     (e : MvPolynomial τ R) (f : MvPolynomial (Option σ) R) (q : ℕ) :
     (optionEquivLeft R τ
@@ -415,8 +428,8 @@ theorem coeff_optionEquivLeft_aeval_elim (φ : MvPolynomial σ R →ₐ[R] MvPol
 
 /-- *Coefficients of a controlled transform.* If the substitution $`z \mapsto e z`,
 $`x_j \mapsto \varphi(x_j)` carries {lean}`f` to $`e^d \cdot f'`, and {lean}`e` is left regular,
-then for $`q \le d` the coefficient of `zᵠ` in {lean}`f'` is $`e^{-(d - q)}` times the image of the
-coefficient of `zᵠ` in {lean}`f`. -/
+then for $`q \le d` the coefficient of $`z^q` in {lean}`f'` is $`e^{-(d - q)}` times the image of
+the coefficient of $`z^q` in {lean}`f`. -/
 theorem pow_sub_mul_coeff_optionEquivLeft_of_aeval_elim_eq
     {φ : MvPolynomial σ R →ₐ[R] MvPolynomial τ R} {e : MvPolynomial τ R} (he : IsLeftRegular e)
     {f : MvPolynomial (Option σ) R} {f' : MvPolynomial (Option τ) R} {d : ℕ}
@@ -522,8 +535,8 @@ theorem optionEquivLeft_elim_aeval {σ A : Type*} [CommSemiring A] [Algebra R A]
   | mul_X p i hp => cases i <;> simp [optionEquivLeft_X_none, optionEquivLeft_X_some, hp]
 
 /-- Singling out {name}`none` with {name}`optionEquivLeft` and specializing the coefficients at
-{lean}`z` equals evaluating {lean}`f` in {lean}`Polynomial R` with `none ↦ X` and
-`some t ↦ C (z t)`. -/
+{lean}`z` equals evaluating {lean}`f` in {lean}`Polynomial R` with $`\operatorname{none} \mapsto X`
+and $`\operatorname{some}(t) \mapsto C(z(t))`. -/
 theorem map_eval_optionEquivLeft {σ : Type*} (z : σ → R) (f : MvPolynomial (Option σ) R) :
     (optionEquivLeft R σ f).map (eval z) =
       aeval (fun o : Option σ ↦ o.elim Polynomial.X (fun t ↦ Polynomial.C (z t))) f := by
@@ -600,7 +613,7 @@ open Finsupp
 
 /-- Moving the last variable into the coefficients sends the monomial $`r \cdot X^d` to the monomial
 in the first {lean}`n` variables with exponent {lean}`init d` whose coefficient is
-`r • Xₙ ^ d (Fin.last n)`. -/
+{lean}`r • (Polynomial.X : Polynomial R) ^ d (Fin.last n)`. -/
 theorem optionEquivRight_rename_finSuccEquivLast_monomial (d : Fin (n + 1) →₀ ℕ) (r : R) :
     optionEquivRight R (Fin n) (rename finSuccEquivLast (monomial d r)) =
       monomial (init d) (Polynomial.monomial (d (Fin.last n)) r) := by
@@ -657,7 +670,8 @@ noncomputable def sigmaFinSuccAlgEquiv (R : Type*) [CommSemiring R] {k : ℕ}
       MvPolynomial (β 0) (MvPolynomial (Σ i : Fin k, β i.succ) R) :=
   (renameEquiv R (Equiv.sigmaFinSucc β)).trans (sumAlgEquiv R (β 0) (Σ i : Fin k, β i.succ))
 
-/-- Under {name}`MvPolynomial.sigmaFinSuccAlgEquiv`, a variable in the $`0`-th fiber maps to `X x`.
+/-- Under {name}`MvPolynomial.sigmaFinSuccAlgEquiv`, a variable in the $`0`-th fiber maps to
+{lean}`X (R := R) x`.
 -/
 @[simp]
 theorem sigmaFinSuccAlgEquiv_X_zero {R : Type*} [CommSemiring R] {k : ℕ}
@@ -674,7 +688,7 @@ theorem sigmaFinSuccAlgEquiv_X_succ {R : Type*} [CommSemiring R] {k : ℕ}
   simp [sigmaFinSuccAlgEquiv]
 
 /-- Under {name}`MvPolynomial.sigmaFinSuccAlgEquiv`, polynomials in the $`0`-th fiber map via
-`MvPolynomial.map C`. -/
+{name}`MvPolynomial.map` {name}`MvPolynomial.C`. -/
 @[simp]
 theorem sigmaFinSuccAlgEquiv_rename_zero {R : Type*} [CommSemiring R] {k : ℕ}
     (β : Fin (k + 1) → Type*) (g : MvPolynomial (β 0) R) :
@@ -703,7 +717,7 @@ theorem sigmaFinSuccAlgEquiv_rename_succ {R : Type*} [CommSemiring R] {k : ℕ}
 
 /-- Under {name}`MvPolynomial.sigmaFinSuccAlgEquiv`, a product over {lean}`Fin (k + 1)` splits into
 the product of the {lean}`Fin k` tail (as a constant) times the $`0`-th factor (mapped via
-`MvPolynomial.map C`). -/
+{name}`MvPolynomial.map` {name}`MvPolynomial.C`). -/
 theorem sigmaFinSuccAlgEquiv_prod_rename {R : Type*} [CommSemiring R] {k : ℕ}
     (β : Fin (k + 1) → Type*) (f : ∀ i : Fin (k + 1), MvPolynomial (β i) R) :
     sigmaFinSuccAlgEquiv R β (∏ i : Fin (k + 1), rename (Sigma.mk i) (f i)) =

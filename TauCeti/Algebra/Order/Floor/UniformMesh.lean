@@ -9,28 +9,34 @@ public import Mathlib.Algebra.Order.Floor.Semifield
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Order.Interval.Set.Basic
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform meshes and cell indexing
 
-For a uniform mesh of step `h > 0` on a period `n h`, the intervals `[j h, j h + h]` and
-`[k h, k h + h]` of two distinct steps `j ≠ k` in `{0, …, n - 1}` overlap at most at an endpoint,
-even after shifting one of them by an integer multiple of the period. On each half-open cell
-`[n * h, (n + 1) * h)`, the floor quotient `⌊t / h⌋₊` identifies the cell index `n`.
+For a uniform mesh of step $`h > 0` on a period $`n h`, the intervals $`[j h, j h + h]` and
+$`[k h, k h + h]` of two distinct steps $`j \ne k` in $`\{0, \ldots, n - 1\}` overlap at most at an
+endpoint, even after shifting one of them by an integer multiple of the period. On each half-open
+cell $`[n \cdot h, (n + 1) \cdot h)`, the floor quotient $`\lfloor t / h\rfloor_+` identifies the
+cell index $`n`.
 
 ## Main results
 
-* `TauCeti.add_mul_add_h_le_or_le_of_ne`: the shifted interval `[j h + m n h, j h + m n h + h]` lies
-  on one side of `[k h, k h + h]`.
-* `TauCeti.floor_div_eq_of_mem_Ico`: `⌊t / h⌋₊ = n` on `[n * h, (n + 1) * h)`.
+* {forward}`TauCeti.add_mul_add_h_le_or_le_of_ne`: the shifted interval
+  $`[j h + m n h, j h + m n h + h]` lies on one side of $`[k h, k h + h]`.
+* {forward}`TauCeti.floor_div_eq_of_mem_Ico`: $`\lfloor t / h\rfloor_+ = n` on
+  $`[n \cdot h, (n + 1) \cdot h)`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- Distinct steps `j ≠ k` of a uniform mesh `h = T / n` stay distinct modulo the period `n h`: the
-interval `[j h + m n h, j h + m n h + h]` and `[k h, k h + h]` overlap at most at an endpoint. -/
+/-- Distinct steps $`j \ne k` of a uniform mesh $`h = T / n` stay distinct modulo the period $`n h`:
+the interval $`[j h + m n h, j h + m n h + h]` and $`[k h, k h + h]` overlap at most at an endpoint.
+-/
 theorem add_mul_add_h_le_or_le_of_ne {n j k : ℕ} (hj : j < n) (hk : k < n) (hjk : j ≠ k)
     {h : ℝ} (hh : 0 < h) (m : ℤ) :
     j * h + m * (n * h) + h ≤ k * h ∨ k * h + h ≤ j * h + m * (n * h) := by
@@ -48,8 +54,8 @@ theorem add_mul_add_h_le_or_le_of_ne {n j k : ℕ} (hj : j < n) (hk : k < n) (hj
       mul_le_mul_of_nonneg_right (by exact_mod_cast hlt) hh.le
     linarith
 
-/-- On the half-open cell `[n * h, (n + 1) * h)` of a uniform mesh of step `h > 0`, the floor of
-`t / h` equals `n`. -/
+/-- On the half-open cell $`[n \cdot h, (n + 1) \cdot h)` of a uniform mesh of step $`h > 0`, the
+floor of $`t / h` equals {lean}`n`. -/
 theorem floor_div_eq_of_mem_Ico {K : Type*} [DivisionSemiring K] [LinearOrder K]
     [IsStrictOrderedRing K] [FloorSemiring K] {h : K} (hh : 0 < h) {n : ℕ} {t : K}
     (ht : t ∈ Set.Ico ((n : K) * h) (((n + 1 : ℕ) : K) * h)) : ⌊t / h⌋₊ = n := by

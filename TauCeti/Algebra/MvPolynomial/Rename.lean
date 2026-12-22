@@ -14,64 +14,74 @@ public import Mathlib.Algebra.Ring.SumsOfSquares
 public import Mathlib.Data.Finsupp.Fin
 import TauCeti.Algebra.Ring.Semireal
 import TauCeti.Data.Finsupp.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Renaming variables, and discarding the ones outside the range
 
-Renaming the variables of a multivariable polynomial along an equivalence `e : σ ≃ τ` is a
-ring equivalence. Mathlib's `RingHomInvPair.of_ringEquiv` and
-`RingHomInvPair.of_ringEquiv_symm` are deliberately not instances, so this file registers them
-for `MvPolynomial.renameEquiv`. This lets semilinear equivalences over variable renaming be used
-and inverted without requiring downstream local instances.
+Renaming the variables of a multivariable polynomial along an equivalence $`e : \sigma \simeq \tau`
+is a ring equivalence. Mathlib's {name}`RingHomInvPair.of_ringEquiv` and
+{name}`RingHomInvPair.of_ringEquiv_symm` are deliberately not instances, so this file registers them
+for {name}`MvPolynomial.renameEquiv`. This lets semilinear equivalences over variable renaming be
+used and inverted without requiring downstream local instances.
 
 Injective variable renaming reindexes the native coefficient vector along the induced embedding
 of exponent vectors.
 
-Along an injective renaming `f : σ → τ`, Mathlib's `MvPolynomial.killCompl` sets the variables
-outside the range of `f` to zero. When exactly one variable `X a` is discarded, the polynomials
-it kills are exactly the multiples of `X a`, and the monomial remainder modulo `X a` agrees with
-discarding `X a` and renaming back.
+Along an injective renaming $`f : \sigma \to \tau`, Mathlib's {name}`MvPolynomial.killCompl` sets
+the variables outside the range of $`f` to zero. When exactly one variable $`X(a)` is discarded, the
+polynomials it kills are exactly the multiples of $`X(a)`, and the monomial remainder modulo $`X(a)`
+agrees with discarding $`X(a)` and renaming back.
 
 ## Main definitions
 
-* `TauCeti.renameRingHomInvPair`: variable renaming and its inverse form a `RingHomInvPair`.
-* `TauCeti.renameRingHomInvPairSymm`: the same inverse pair in the reverse direction.
+* {forward}`TauCeti.renameRingHomInvPair`: variable renaming and its inverse form a
+  {name}`RingHomInvPair`.
+* {forward}`TauCeti.renameRingHomInvPairSymm`: the same inverse pair in the reverse direction.
 
 ## Main results
 
-* `IsRegular.rename_equiv`: equivalence renaming preserves regular polynomials.
-* `MvPolynomial.coeff_rename_eq_embDomain`: injective renaming embeds the coefficient vector
-  along the induced map of exponents.
-* `MvPolynomial.isSumSq_rename_iff`: along an injective renaming, a polynomial is a sum of squares
-  exactly when its renaming is.
-* `MvPolynomial.killCompl_X`: `killCompl` sends the variable `X (f i)` back to `X i`.
-* `MvPolynomial.killCompl_X_of_notMem_range`: a variable outside the range of an injective
-  renaming is killed by `killCompl`.
-* `MvPolynomial.aeval_snoc_X_zero_eq_killCompl`: setting the last of `n + 1` variables to zero is
-  `killCompl` along `Fin.castSucc`.
-* `MvPolynomial.killCompl_castSucc_rename_rev`: discarding the last variable after reversing the
-  order of the variables `Fin (n + 1)` is discarding the first variable and then reversing.
-* `MvPolynomial.killCompl_castLE_eq_of_aeval_snoc_zero`: a family compatible under setting the
-  last variable to zero is compatible under discarding all but the first `d` variables.
-* `MvPolynomial.eq_of_aeval_snoc_zero_of_eq`: two such families that agree in one alphabet, and
-  whose agreement propagates to larger alphabets, are equal.
-* `MvPolynomial.killCompl_expand`, `MvPolynomial.aeval_snoc_zero_expand`: for `n ≠ 0`, discarding
-  variables, in particular setting the last variable to zero, commutes with the substitution
-  `x_i ↦ x_iⁿ` of `MvPolynomial.expand n`.
-* `MvPolynomial.aeval_snoc_zero_map`: setting the last variable to zero commutes with changing
-  coefficients.
-* `MvPolynomial.killCompl_eq_zero_iff_X_dvd`: when the range of the renaming is the complement of
-  a single variable `X a`, discarding that variable kills exactly the multiples of `X a`.
-* `MvPolynomial.modMonomial_single_one_eq_rename_killCompl`: when the range of the renaming is the
-  complement of a single variable `X a`, the remainder modulo `X a` is `rename f (p.killCompl hf)`.
-* `MvPolynomial.killCompl_monomial_of_apply_zero`: discarding coordinate `0` from a monomial whose
-  `0`-th exponent is zero drops coordinate `0`.
-* `MvPolynomial.linearCombination_rename_eq_of_comp`: relates `Finsupp.linearCombination` on the
-  support of `rename τ P` to that on the support of `P` when `b ∘ τ = a`.
-* `MvPolynomial.apply_eval₂_intCastRingHom_of_comp_eq`: a ring homomorphism moving the points
-  along a map of indices carries the value of an integral polynomial to that of its renaming.
-* `Polynomial.map_eval_map_rename`: for a polynomial family with coefficients in `MvPolynomial`,
-  specializing after renaming the parameters along `f` is specializing at the composite point.
+* {forward}`IsRegular.rename_equiv`: equivalence renaming preserves regular polynomials.
+* {forward}`MvPolynomial.coeff_rename_eq_embDomain`: injective renaming embeds the coefficient
+  vector along the induced map of exponents.
+* {forward}`MvPolynomial.isSumSq_rename_iff`: along an injective renaming, a polynomial is a sum of
+  squares exactly when its renaming is.
+* {forward}`MvPolynomial.killCompl_X`: {name (full := MvPolynomial.killCompl)}`killCompl` sends the
+  variable $`X(f(i))` back to $`X(i)`.
+* {forward}`MvPolynomial.killCompl_X_of_notMem_range`: a variable outside the range of an injective
+  renaming is killed by {name (full := MvPolynomial.killCompl)}`killCompl`.
+* {forward}`MvPolynomial.aeval_snoc_X_zero_eq_killCompl`: setting the last of $`n + 1` variables to
+  zero is {name (full := MvPolynomial.killCompl)}`killCompl` along {name}`Fin.castSucc`.
+* {forward}`MvPolynomial.killCompl_castSucc_rename_rev`: discarding the last variable after
+  reversing the order of the variables {forward_lean}`Fin (n + 1)` is discarding the first variable
+  and then reversing.
+* {forward}`MvPolynomial.killCompl_castLE_eq_of_aeval_snoc_zero`: a family compatible under setting
+  the last variable to zero is compatible under discarding all but the first $`d` variables.
+* {forward}`MvPolynomial.eq_of_aeval_snoc_zero_of_eq`: two such families that agree in one alphabet,
+  and whose agreement propagates to larger alphabets, are equal.
+* {forward}`MvPolynomial.killCompl_expand`, {forward}`MvPolynomial.aeval_snoc_zero_expand`: for
+  $`n \ne 0`, discarding variables, in particular setting the last variable to zero, commutes with
+  the substitution $`x_i \mapsto x_i^n` of {name}`MvPolynomial.expand` $`n`.
+* {forward}`MvPolynomial.aeval_snoc_zero_map`: setting the last variable to zero commutes with
+  changing coefficients.
+* {forward}`MvPolynomial.killCompl_eq_zero_iff_X_dvd`: when the range of the renaming is the
+  complement of a single variable $`X(a)`, discarding that variable kills exactly the multiples of
+  $`X(a)`.
+* {forward}`MvPolynomial.modMonomial_single_one_eq_rename_killCompl`: when the range of the renaming
+  is the complement of a single variable $`X(a)`, the remainder modulo $`X(a)` is
+  $`\operatorname{rename}(f, \operatorname{killCompl}(hf, p))`.
+* {forward}`MvPolynomial.killCompl_monomial_of_apply_zero`: discarding coordinate $`0` from a
+  monomial whose $`0`-th exponent is zero drops coordinate $`0`.
+* {forward}`MvPolynomial.linearCombination_rename_eq_of_comp`: relates
+  {name}`Finsupp.linearCombination` on the support of $`\operatorname{rename}(\tau, P)` to that on
+  the support of $`P` when $`b \circ \tau = a`.
+* {forward}`MvPolynomial.apply_eval₂_intCastRingHom_of_comp_eq`: a ring homomorphism moving the
+  points along a map of indices carries the value of an integral polynomial to that of its renaming.
+* {forward}`Polynomial.map_eval_map_rename`: for a polynomial family with coefficients in
+  {name}`MvPolynomial`, specializing after renaming the parameters along $`f` is specializing at the
+  composite point.
 -/
 
 public section
@@ -115,8 +125,8 @@ theorem coeff_rename_eq_embDomain (p : MvPolynomial σ R) {f : σ → τ}
   · rw [Finsupp.embDomain_of_notMem_range e _ d hd]
     exact coeff_rename_eq_zero f p d (fun a ha ↦ (hd ⟨a, ha⟩).elim)
 
-/-- Discarding variable `0` from a monomial whose `0`-th exponent vanishes drops coordinate `0` from
-its exponent vector. -/
+/-- Discarding variable $`0` from a monomial whose $`0`-th exponent vanishes drops coordinate $`0`
+from its exponent vector. -/
 theorem killCompl_monomial_of_apply_zero {n : ℕ} {α : Fin (n + 1) →₀ ℕ} (hα : α 0 = 0) {c : R} :
     (monomial α c).killCompl (Fin.succ_injective n) = monomial α.tail c := by
   conv_lhs => rw [← Finsupp.cons_zero_tail hα, ← Finsupp.mapDomain_finSucc,
@@ -133,12 +143,13 @@ theorem isSumSq_rename_iff (hf : Function.Injective f) {p : MvPolynomial σ R} :
   -- to sums of squares.
   ⟨fun h ↦ by simpa using h.map (killCompl hf), fun h ↦ h.map (rename f)⟩
 
-/-- `killCompl` sends the image of a variable under an injective renaming back to that variable. -/
+/-- {name}`killCompl` sends the image of a variable under an injective renaming back to that
+variable. -/
 @[simp]
 theorem killCompl_X (i : σ) : killCompl (R := R) hf (X (f i)) = X i := by
   rw [← rename_X f i, killCompl_rename_app]
 
-/-- A variable outside the range of an injective renaming is killed by `killCompl`. -/
+/-- A variable outside the range of an injective renaming is killed by {name}`killCompl`. -/
 @[simp]
 theorem killCompl_X_of_notMem_range (ha : a ∉ Set.range f) :
     killCompl (R := R) hf (X a) = 0 := by
@@ -146,9 +157,9 @@ theorem killCompl_X_of_notMem_range (ha : a ∉ Set.range f) :
   exact killCompl_monomial_eq_zero_of_notMem_range hf (s := Finsupp.single a 1) 1
     (a := a) (by simp) ha
 
-/-- **Setting the last variable to zero is discarding it**: evaluating the variables of
-`Fin (n + 1)` at `X 0, …, X (n - 1), 0` is `MvPolynomial.killCompl` along `Fin.castSucc`, so its
-coefficients are read off by `MvPolynomial.coeff_killCompl`. -/
+/-- *Setting the last variable to zero is discarding it*: evaluating the variables of
+{lean}`Fin (n + 1)` at $`X 0, \ldots, X (n - 1), 0` is {name}`MvPolynomial.killCompl` along
+{name}`Fin.castSucc`, so its coefficients are read off by {name}`MvPolynomial.coeff_killCompl`. -/
 theorem aeval_snoc_X_zero_eq_killCompl (n : ℕ) :
     aeval (Fin.snoc (X : Fin n → MvPolynomial (Fin n) R) 0) =
       killCompl (R := R) (Fin.castSucc_injective n) := by
@@ -161,9 +172,9 @@ theorem aeval_snoc_X_zero_eq_killCompl (n : ℕ) :
   | cast j =>
     rw [aeval_X, Fin.snoc_castSucc, killCompl_X]
 
-/-- **Discarding the last variable after reversing the variables**: for `p` in the variables
-`Fin (n + 1)`, discarding the last variable of `rename Fin.rev p` gives the reversal of `p` with
-its first variable discarded. -/
+/-- *Discarding the last variable after reversing the variables*: for {lean}`p` in the variables
+{lean}`Fin (n + 1)`, discarding the last variable of {lean}`rename Fin.rev p` gives the reversal of
+{lean}`p` with its first variable discarded. -/
 theorem killCompl_castSucc_rename_rev (n : ℕ) (p : MvPolynomial (Fin (n + 1)) R) :
     killCompl (Fin.castSucc_injective n) (rename Fin.rev p) =
       rename Fin.rev (killCompl (Fin.succ_injective n) p) := by
@@ -180,9 +191,10 @@ theorem killCompl_castSucc_rename_rev (n : ℕ) (p : MvPolynomial (Fin (n + 1)) 
           killCompl_X, rename_X]
   exact AlgHom.congr_fun h p
 
-/-- **Compatible families along the inclusions of alphabets**: if a family of polynomials `p d` in
-the alphabets `Fin d` is compatible under setting the last variable to zero, then discarding all
-but the first `d` of `e ≥ d` variables turns `p e` into `p d`. -/
+/-- *Compatible families along the inclusions of alphabets*: if a family of polynomials {lean}`p d`
+in the alphabets {lean}`Fin d` is compatible under setting the last variable to zero, then
+discarding all but the first {lean}`d` of $`e \ge d` variables turns {lean}`p e` into {lean}`p d`.
+-/
 theorem killCompl_castLE_eq_of_aeval_snoc_zero {p : ∀ d : ℕ, MvPolynomial (Fin d) R}
     (hp : ∀ d, aeval (Fin.snoc (X : Fin d → MvPolynomial (Fin d) R) 0) (p (d + 1)) = p d)
     {d e : ℕ} (h : d ≤ e) : killCompl (Fin.castLE_injective h) (p e) = p d := by
@@ -197,11 +209,11 @@ theorem killCompl_castLE_eq_of_aeval_snoc_zero {p : ∀ d : ℕ, MvPolynomial (F
     ext s
     rw [coeff_killCompl, coeff_killCompl, coeff_killCompl, ← Finsupp.mapDomain_comp, hcomp]
 
-/-- **Compatible families agreeing in one alphabet agree everywhere**, as soon as agreement
-propagates upwards: if two families of polynomials in the alphabets `Fin e` are compatible under
-setting the last variable to zero and agree in `d` variables, and agreement in `e ≥ d` variables
-implies agreement in `e + 1` variables, then the two families are equal. Below `d` this is
-`MvPolynomial.killCompl_castLE_eq_of_aeval_snoc_zero`. -/
+/-- *Compatible families agreeing in one alphabet agree everywhere*, as soon as agreement propagates
+upwards: if two families of polynomials in the alphabets {forward_lean}`Fin e` are compatible under
+setting the last variable to zero and agree in {lean}`d` variables, and agreement in $`e \ge d`
+variables implies agreement in $`e + 1` variables, then the two families are equal. Below {lean}`d`
+this is {name}`MvPolynomial.killCompl_castLE_eq_of_aeval_snoc_zero`. -/
 theorem eq_of_aeval_snoc_zero_of_eq {p q : ∀ e : ℕ, MvPolynomial (Fin e) R}
     (hp : ∀ e, aeval (Fin.snoc (X : Fin e → MvPolynomial (Fin e) R) 0) (p (e + 1)) = p e)
     (hq : ∀ e, aeval (Fin.snoc (X : Fin e → MvPolynomial (Fin e) R) 0) (q (e + 1)) = q e)
@@ -215,8 +227,8 @@ theorem eq_of_aeval_snoc_zero_of_eq {p q : ∀ e : ℕ, MvPolynomial (Fin e) R}
     | base => exact h
     | succ e hde ih => exact hstep e hde ih
 
-/-- **Discarding variables commutes with `MvPolynomial.expand n`** for `n ≠ 0`: the variables
-outside the range of an injective renaming are set to zero, and `0 ^ n = 0`. -/
+/-- *Discarding variables commutes with {name}`MvPolynomial.expand` $`n`* for $`n \ne 0`: the
+variables outside the range of an injective renaming are set to zero, and $`0^n = 0`. -/
 theorem killCompl_expand (n : ℕ) [NeZero n] (p : MvPolynomial τ R) :
     killCompl hf (expand n p) = expand n (killCompl hf p) := by
   have h : (killCompl hf).comp (expand n) = (expand n).comp (killCompl (R := R) hf) :=
@@ -227,23 +239,23 @@ theorem killCompl_expand (n : ℕ) [NeZero n] (p : MvPolynomial τ R) :
       · simp [killCompl_X_of_notMem_range hf hi, NeZero.ne n]
   exact AlgHom.congr_fun h p
 
-/-- **Setting the last variable to zero commutes with `MvPolynomial.expand n`** for `n ≠ 0`, the
-case of `MvPolynomial.killCompl_expand` along `Fin.castSucc`. -/
+/-- *Setting the last variable to zero commutes with {name}`MvPolynomial.expand` $`n`* for
+$`n \ne 0`, the case of {name}`MvPolynomial.killCompl_expand` along {name}`Fin.castSucc`. -/
 theorem aeval_snoc_zero_expand (n : ℕ) [NeZero n] {d : ℕ} (p : MvPolynomial (Fin (d + 1)) R) :
     aeval (Fin.snoc (X : Fin d → MvPolynomial (Fin d) R) 0) (expand n p) =
       expand n (aeval (Fin.snoc (X : Fin d → MvPolynomial (Fin d) R) 0) p) := by
   rw [aeval_snoc_X_zero_eq_killCompl, killCompl_expand]
 
-/-- **Setting the last variable to zero commutes with changing coefficients**, the case of
-`MvPolynomial.killCompl_map` along `Fin.castSucc`. -/
+/-- *Setting the last variable to zero commutes with changing coefficients*, the case of
+{name}`MvPolynomial.killCompl_map` along {name}`Fin.castSucc`. -/
 theorem aeval_snoc_zero_map {S : Type*} [CommSemiring S] (φ : R →+* S) {d : ℕ}
     (p : MvPolynomial (Fin (d + 1)) R) :
     aeval (Fin.snoc (X : Fin d → MvPolynomial (Fin d) S) 0) (p.map φ) =
       (aeval (Fin.snoc (X : Fin d → MvPolynomial (Fin d) R) 0) p).map φ := by
   rw [aeval_snoc_X_zero_eq_killCompl, aeval_snoc_X_zero_eq_killCompl, killCompl_map]
 
-/-- When the range of an injective renaming is the complement of a single variable `X a`,
-discarding the variables outside the range kills exactly the multiples of `X a`. -/
+/-- When the range of an injective renaming is the complement of a single variable $`X(a)`,
+discarding the variables outside the range kills exactly the multiples of $`X(a)`. -/
 theorem killCompl_eq_zero_iff_X_dvd (ha : Set.range f = {a}ᶜ) (p : MvPolynomial τ R) :
     killCompl hf p = 0 ↔ X a ∣ p := by
   have hna : a ∉ Set.range f := by simp [ha]
@@ -269,8 +281,9 @@ theorem killCompl_eq_zero_iff_X_dvd (ha : Set.range f = {a}ᶜ) (p : MvPolynomia
   · rintro ⟨q, rfl⟩
     rw [map_mul, killCompl_X_of_notMem_range hf hna, zero_mul]
 
-/-- When the range of an injective renaming `f : σ → τ` is the complement of a single variable
-`a`, the monomial remainder of `p` modulo `X a` equals `rename f (p.killCompl hf)`. -/
+/-- When the range of an injective renaming $`f : \sigma \to \tau` is the complement of a single
+variable {lean}`a`, the monomial remainder of {lean}`p` modulo $`X(a)` equals
+{lean}`rename f (p.killCompl hf)`. -/
 theorem modMonomial_single_one_eq_rename_killCompl (ha : Set.range f = {a}ᶜ)
     (p : MvPolynomial τ R) : p.modMonomial (Finsupp.single a 1) = rename f (p.killCompl hf) := by
   ext γ; by_cases hγ : γ a = 0
@@ -282,8 +295,9 @@ theorem modMonomial_single_one_eq_rename_killCompl (ha : Set.range f = {a}ᶜ)
     exact (coeff_rename_eq_zero f _ γ fun u hu ↦
       False.elim (hγ (hu ▸ Finsupp.mapDomain_of_notMem_range u a (by simp [ha])))).symm
 
-/-- For any monomial `w` in the support of `rename τ P`, if `b ∘ τ = a`, then `w` has the same
-`b`-linear combination as some monomial `u` in the support of `P` under `a`. -/
+/-- For any monomial {lean}`w` in the support of {lean}`rename τ P`, if $`b \circ \tau = a`, then
+{lean}`w` has the same {lean}`b`-linear combination as some monomial $`u` in the support of
+{lean}`P` under {lean}`a`. -/
 theorem linearCombination_rename_eq_of_comp {α β R M : Type*}
     [CommSemiring R] [AddCommMonoid M]
     {τ : α → β} {a : α → M} {b : β → M} (hcomp : b ∘ τ = a)
@@ -292,9 +306,9 @@ theorem linearCombination_rename_eq_of_comp {α β R M : Type*}
   obtain ⟨u, rfl, hu⟩ := coeff_rename_ne_zero _ _ _ (mem_support_iff.1 hw)
   exact ⟨u, mem_support_iff.2 hu, by rw [Finsupp.linearCombination_mapDomain, hcomp]⟩
 
-/-- A ring homomorphism `φ` that moves a family of points along a map of indices,
-`φ ∘ x = y ∘ π`, carries the value at `x` of an integral polynomial `Ψ` to the value at `y` of `Ψ`
-renamed along `π`. -/
+/-- A ring homomorphism {lean}`φ` that moves a family of points along a map of indices,
+$`\varphi \circ x = y \circ \pi`, carries the value at {lean}`x` of an integral polynomial {lean}`Ψ`
+to the value at {lean}`y` of {lean}`Ψ` renamed along {lean}`π`. -/
 theorem apply_eval₂_intCastRingHom_of_comp_eq {ι κ L L' : Type*} [CommRing L] [CommRing L']
     (Ψ : MvPolynomial ι ℤ) (φ : L →+* L') {x : ι → L} {y : κ → L'} {π : ι → κ}
     (h : ⇑φ ∘ x = y ∘ π) :
@@ -306,8 +320,8 @@ end MvPolynomial
 
 namespace Polynomial
 
-/-- Renaming the parameters of a polynomial family `P : (MvPolynomial σ R)[X]` along `f` and then
-specializing them at `y` is specializing `P` at `y ∘ f`. -/
+/-- Renaming the parameters of a polynomial family {lean}`P : (MvPolynomial σ R)[X]` along {lean}`f`
+and then specializing them at {lean}`y` is specializing {lean}`P` at $`y \circ f`. -/
 theorem map_eval_map_rename {σ τ R : Type*} [CommSemiring R] (f : σ → τ)
     (P : (MvPolynomial σ R)[X]) (y : τ → R) :
     (P.map (MvPolynomial.rename (R := R) f).toRingHom).map (MvPolynomial.eval y) =
@@ -323,7 +337,7 @@ namespace TauCeti
 variable {σ τ : Type*} (R : Type*) [CommSemiring R]
 
 /-- A polynomial variable-renaming ring equivalence and its inverse form a
-`RingHomInvPair`. -/
+{name}`RingHomInvPair`. -/
 noncomputable instance renameRingHomInvPair (e : σ ≃ τ) :
     RingHomInvPair
       ((MvPolynomial.renameEquiv R e).toRingEquiv :
@@ -333,7 +347,7 @@ noncomputable instance renameRingHomInvPair (e : σ ≃ τ) :
   RingHomInvPair.of_ringEquiv (MvPolynomial.renameEquiv R e).toRingEquiv
 
 /-- The inverse polynomial variable-renaming ring equivalence and the forward equivalence form a
-`RingHomInvPair`. -/
+{name}`RingHomInvPair`. -/
 noncomputable instance renameRingHomInvPairSymm (e : σ ≃ τ) :
     RingHomInvPair
       ((MvPolynomial.renameEquiv R e).toRingEquiv.symm :

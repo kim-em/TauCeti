@@ -13,26 +13,29 @@ import Mathlib.Data.Set.Lattice.Image
 import TauCeti.Algebra.Order.Group.Pointwise.Interval
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive parts of order-bounded additive functionals
 
-For a real-valued additive map bounded above on each interval `Icc 0 x`, the interval supremum
+For a real-valued additive map bounded above on each interval $`\operatorname{Icc}(0, x)`, the interval supremum
 over a hereditary additive submonoid is additive on the positive cone by Riesz decomposition.
 The additive extension gives the common construction used for the Banach lattice dual and
 signed Riesz–Markov–Kakutani representation.
 
 ## Main declarations
 
-* `AddMonoidHom.posPartSupOn`: the supremum of evaluations on `I ∩ Icc 0 x`.
-* `AddMonoidHom.posPartSupOn_add`: additivity on nonnegative vectors.
-* `AddMonoidHom.posPartAddOn`: the additive extension to the whole lattice.
+* {forward}`AddMonoidHom.posPartSupOn`: the supremum of evaluations on $`I \cap \operatorname{Icc}(0, x)`.
+* {forward}`AddMonoidHom.posPartSupOn_add`: additivity on nonnegative vectors.
+* {forward}`AddMonoidHom.posPartAddOn`: the additive extension to the whole lattice.
 
 ## References
 
-* P. van den Bosch, *GrothendieckMarcinkiewicz*, `GM.idealFun` (Apache-2.0).
-  <https://github.com/pascalvdbosch/GrothendieckMarcinkiewicz/blob/d21e468561467f1c8944006c718fea52ce016e4b/GrothendieckMarcinkiewicz/Lattice/Theorem27.lean>
-* P. Meyer-Nieberg, *Banach Lattices*, §1.4.
+* P. van den Bosch, _GrothendieckMarcinkiewicz_, the source's ideal-function definition (Apache-2.0).
+  {url}`https://github.com/pascalvdbosch/GrothendieckMarcinkiewicz/blob/d21e468561467f1c8944006c718fea52ce016e4b/GrothendieckMarcinkiewicz/Lattice/Theorem27.lean`
+* P. Meyer-Nieberg, _Banach Lattices_, §1.4.
 -/
 
 public noncomputable section
@@ -44,12 +47,12 @@ namespace AddMonoidHom
 
 variable {E : Type*} [AddCommGroup E] [Lattice E] [IsOrderedAddMonoid E]
 
-/-- `sup {φ y : 0 ≤ y ≤ x, y ∈ I}`. -/
+/-- $`\sup \{\varphi(y) : 0 \le y \le x,\ y \in I\}`. -/
 def posPartSupOn (φ : E →+ ℝ) (I : AddSubmonoid E) (x : E) : ℝ :=
   sSup (φ '' {y | 0 ≤ y ∧ y ≤ x ∧ y ∈ I})
 
 omit [IsOrderedAddMonoid E] in
-/-- On the full submonoid, the positive-part supremum ranges over the interval `Icc 0 x`. -/
+/-- On the full submonoid, the positive-part supremum ranges over the interval {lean}`Icc 0 x`. -/
 theorem posPartSupOn_top_eq_sSup_image_Icc (φ : E →+ ℝ) (x : E) :
     posPartSupOn φ ⊤ x = sSup (φ '' Icc 0 x) := by
   simp only [posPartSupOn, AddSubmonoid.mem_top, and_true, Set.Icc]

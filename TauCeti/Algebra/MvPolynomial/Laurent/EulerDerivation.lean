@@ -26,34 +26,39 @@ $`T = G_m^K`, the *Euler derivation* $`\theta_i = x_i \partial/\partial x_i` mul
 $`x^m` by its exponent $`m_i` ({forward}`TauCeti.LaurentRing.eulerDerivation`). The Euler
 derivations commute pairwise.
 
-A Laurent polynomial $`\varphi` defines the exponential connection `E^φ = (O_T, d + dφ)` on the
-torus. In the basis $`\operatorname{dlog}(x_i) = dx_i / x_i` of one-forms,
-`d g = ∑ᵢ θ_i(g) dlog x_i`, so the twisted differential of a function $`g` has $`i`-th coefficient
-$`\theta_i g + \theta_i(\varphi) g`: this is the *twisted Euler operator*
-`TauCeti.LaurentRing.twistedEuler φ i = θ_i + θ_i(φ)`. The twisted Euler operators again commute
-pairwise ({forward}`TauCeti.LaurentRing.commute_twistedEuler`). Writing differential forms in the
-basis
+A Laurent polynomial $`\varphi` defines the exponential connection
+$`E^{\varphi} = (O_T, d + d\varphi)` on the torus. In the basis
+$`\operatorname{dlog}(x_i) = dx_i / x_i` of one-forms,
+$`d g = \sum_i \theta_i(g) \operatorname{dlog}(x_i)`, so the twisted differential of a function $`g`
+has $`i`-th coefficient $`\theta_i g + \theta_i(\varphi) g`: this is the *twisted Euler operator*
+{forward_lean}`TauCeti.LaurentRing.twistedEuler φ i` $`= \theta_i + \theta_i(\varphi)`. The twisted
+Euler operators again commute pairwise ({forward}`TauCeti.LaurentRing.commute_twistedEuler`).
+Writing differential forms in the basis
 $`\operatorname{dlog}(x_J) = \operatorname{dlog}(x_{j_1}) \land \cdots \land \operatorname{dlog}(x_{j_q})`,
-the twisted de Rham complex `(Ω^•(T), d + dφ ∧)` becomes the Koszul complex of the twisted Euler
-operators, and this is how it is represented here: the complex is
-`TauCeti.koszulCochainDifferential (twistedEuler φ)` on `Finset K → LaurentRing R K`, whose square
-vanishes by {name}`TauCeti.koszulCochainDifferential_koszulCochainDifferential`. (The comparison
-with the module of Kähler differentials of the Laurent ring is
-`TauCeti.LaurentRing.sum_koszulCochainDifferential_twistedEuler_smul_dlog`.) Its top cohomology
-`H^n_dR(T, E^φ)` is the cokernel `R[x^{±1}] ⧸ ∑ᵢ range (θ_i + θ_i φ)`
+the twisted de Rham complex $`(\Omega^\bullet(T), d + d\varphi \land)` becomes the Koszul complex of
+the twisted Euler operators, and this is how it is represented here: the complex is
+{forward_lean (ns := TauCeti.LaurentRing)}`TauCeti.koszulCochainDifferential (twistedEuler φ)` on
+functions from {name}`Finset`s of $`K` to the Laurent ring {name}`TauCeti.LaurentRing` over $`R`
+in the variables $`K`, whose square vanishes by
+{name}`TauCeti.koszulCochainDifferential_koszulCochainDifferential`. (The comparison with the
+module of Kähler differentials of the Laurent ring is
+{name (scope := "TauCeti.Algebra.MvPolynomial.Laurent.KaehlerDifferential")}`TauCeti.LaurentRing.sum_koszulCochainDifferential_twistedEuler_smul_dlog`.)
+Its top cohomology $`H^n_{\mathrm{dR}}(T, E^{\varphi})` is the cokernel
+$`R[x^{\pm 1}] \big/ \sum_i \operatorname{range}(\theta_i + \theta_i \varphi)`
 ({name}`TauCeti.koszulTopCohomologyEquiv`).
 
 For one variable and $`\varphi = x` over a field of characteristic zero this cokernel is
 one-dimensional ({forward}`TauCeti.LaurentRing.finrank_quotient_iSup_range_twistedEuler_X`):
 $`x^{m+1} \equiv -m x^m` modulo the image of $`\theta + x`, and the functional
 $`x^{-k} \mapsto 1 / k!`, $`x^k \mapsto 0` for $`k > 0`, vanishes on that image. Hence the twisted
-de Rham cohomology `H¹_dR(G_m, E^x)` has dimension one
+de Rham cohomology $`H^1_{\mathrm{dR}}(G_m, E^x)` has dimension one
 ({forward}`TauCeti.LaurentRing.finrank_quotient_koszulCoboundaries_twistedEuler_X`).
 
 ## Main definitions
 
-* `TauCeti.LaurentRing.eulerDerivation i`: the Euler derivation $`x_i \partial/\partial x_i`.
-* `TauCeti.LaurentRing.twistedEuler φ i`: the twisted Euler operator
+* {forward}`TauCeti.LaurentRing.eulerDerivation` $`i`: the Euler derivation
+  $`x_i \partial/\partial x_i`.
+* {forward_lean}`TauCeti.LaurentRing.twistedEuler φ i`: the twisted Euler operator
   $`\theta_i + \theta_i(\varphi)`.
 
 ## Main results
@@ -62,7 +67,7 @@ de Rham cohomology `H¹_dR(G_m, E^x)` has dimension one
   {forward}`TauCeti.LaurentRing.commute_twistedEuler`: the Euler derivations, and the twisted Euler
   operators of a fixed $`\varphi`, commute.
 * {forward}`TauCeti.LaurentRing.finrank_quotient_koszulCoboundaries_twistedEuler_X`:
-  `H¹_dR(G_m, E^x)` is one-dimensional.
+  $`H^1_{\mathrm{dR}}(G_m, E^x)` is one-dimensional.
 
 ## References
 
@@ -116,8 +121,8 @@ theorem commute_eulerDerivation (i j : K) :
   commute_weightDerivation _ _
 
 /-- The *twisted Euler operator* $`\theta_i + \theta_i(\varphi)` of the exponential connection
-`d + dφ` on the torus: in the basis $`\operatorname{dlog}(x_i)` of one-forms, `(d + dφ) g` has
-{lean}`i`-th coefficient $`\theta_i g + \theta_i(\varphi) g`. -/
+$`d + d\varphi` on the torus: in the basis $`\operatorname{dlog}(x_i)` of one-forms,
+$`(d + d\varphi)(g)` has {lean}`i`-th coefficient $`\theta_i g + \theta_i(\varphi) g`. -/
 noncomputable def twistedEuler (φ : LaurentRing R K) (i : K) : Module.End R (LaurentRing R K) :=
   (eulerDerivation (R := R) i : Module.End R (LaurentRing R K)) +
     LinearMap.mulLeft R (eulerDerivation i φ)
@@ -169,7 +174,7 @@ private theorem residueCoeff_of_pos {n : ℤ} (h : 0 < n) : residueCoeff (k := k
 private theorem residueCoeff_zero : residueCoeff (k := k) 0 = 1 := by
   simpa using residueCoeff_neg_natCast (k := k) 0
 
-/-- The recursion `n c(n) + c(n + 1) = 0` of the coefficients, which says that the functional
+/-- The recursion $`n c(n) + c(n + 1) = 0` of the coefficients, which says that the functional
 kills $`\theta(x^n) + x \cdot x^n = n x^n + x^{n+1}`. -/
 private theorem intCast_mul_residueCoeff_add [CharZero k] (n : ℤ) :
     (n : k) * residueCoeff n + residueCoeff (n + 1) = 0 := by
@@ -231,7 +236,7 @@ private theorem smul_single_add_single_mem_xImage (n : ℤ) :
     ← smul_single'] at h
 
 /-- The recurrence step $`x^{n+1} - c(n+1) = (n x^n + x^{n+1}) - n (x^n - c(n))`, which follows
-from `n c(n) + c(n + 1) = 0`. -/
+from $`n c(n) + c(n + 1) = 0`. -/
 private theorem single_add_one_sub_residueCoeff_eq [CharZero k] (n : ℤ) :
     (single (Finsupp.single default (n + 1)) 1 : LaurentRing k K) -
         residueCoeff (k := k) (n + 1) • 1 =
@@ -257,8 +262,8 @@ private theorem single_sub_residueCoeff_mem_xImage [CharZero k] (n : ℤ) :
     simpa only [sub_add_cancel] using
       sub_mem (smul_single_add_single_mem_xImage (k := k) (K := K) (-(i : ℤ) - 1)) ih
 
-/-- Every Laurent polynomial {lean}`f` is congruent to `residue f · 1` modulo the image of
-$`\theta + x`. -/
+/-- Every Laurent polynomial {lean}`f` is congruent to {lean}`residue f • (1 : LaurentRing k K)`
+modulo the image of $`\theta + x`. -/
 private theorem sub_residue_smul_one_mem_xImage [CharZero k] (f : LaurentRing k K) :
     f - residue f • (1 : LaurentRing k K) ∈ xImage k K := by
   induction f using induction_linear with
@@ -293,8 +298,9 @@ theorem finrank_quotient_iSup_range_twistedEuler_X [CharZero k] :
       ⨆ i, LinearMap.range (twistedEuler (X default : LaurentRing k K) i)) = 1 := by
   rw [quotientXImageEquiv.finrank_eq, Module.finrank_self]
 
-/-- *`H¹_dR(G_m, E^x)` is one-dimensional*: over a field of characteristic zero, the top cohomology
-of the twisted de Rham complex of the one-dimensional torus twisted by $`\varphi = x` is a line. -/
+/-- *$`H^1_{\mathrm{dR}}(G_m, E^x)` is one-dimensional*: over a field of characteristic zero, the
+top cohomology of the twisted de Rham complex of the one-dimensional torus twisted by $`\varphi = x`
+is a line. -/
 theorem finrank_quotient_koszulCoboundaries_twistedEuler_X [CharZero k] [LinearOrder K] :
     Module.finrank k (koszulCocycles (twistedEuler (X default : LaurentRing k K))
         (Fintype.card K) ⧸

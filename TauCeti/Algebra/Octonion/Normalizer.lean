@@ -10,16 +10,18 @@ import TauCeti.Data.ZMod.Two
 import TauCeti.GroupTheory.GroupAction.Stabilizer.Normalizer
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.FixedPoints
 
+set_option doc.verso true
+
 /-!
 # The long-root normalizer in split G₂
 
 The long-root SL₃ fixes precisely the diagonal octonions. Its normalizer is therefore
-the setwise stabilizer computed in `TauCeti.Algebra.Octonion.Stabilizer`. Over a domain
+the setwise stabilizer computed in {module}`TauCeti.Algebra.Octonion.Stabilizer`. Over a domain
 this identifies the normalizer with the image of SL₃ ⋊ C₂, where the second factor
 acts by the pinned graph automorphism. This describes conjugacy by the normalizer for
 parameters valued in the long-root subgroup.
 
-See Gan and Savin, *The local Langlands conjecture for G₂*, Lemma 2.4(i), for
+See Gan and Savin, _The local Langlands conjecture for G₂_, Lemma 2.4(i), for
 the application to parameters up to duality.
 -/
 

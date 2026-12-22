@@ -8,18 +8,21 @@ module
 public import Mathlib.Algebra.Group.Subgroup.Lattice
 public import Mathlib.Algebra.Order.Archimedean.Defs
 public import Mathlib.Order.Bounds.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded subgroups of Archimedean ordered groups
 
-In an Archimedean linearly ordered commutative group, the powers of an element `a > 1` are
-unbounded. A subgroup that is bounded above therefore contains no element other than `1`: it
-would contain `a` or `a⁻¹` with `a > 1`, and with it all powers of that element.
+In an Archimedean linearly ordered commutative group, the powers of an element $`a > 1` are
+unbounded. A subgroup that is bounded above therefore contains no element other than $`1`: it
+would contain $`a` or $`a^{-1}` with $`a > 1`, and with it all powers of that element.
 
 ## Main results
 
-* `Subgroup.eq_bot_of_bddAbove` and `AddSubgroup.eq_bot_of_bddAbove`: a subgroup of an Archimedean
-  linearly ordered commutative group that is bounded above is trivial.
+* {forward}`Subgroup.eq_bot_of_bddAbove` and {forward}`AddSubgroup.eq_bot_of_bddAbove`: a subgroup
+  of an Archimedean linearly ordered commutative group that is bounded above is trivial.
 -/
 
 public section
@@ -28,10 +31,10 @@ namespace Subgroup
 
 variable {G : Type*} [CommGroup G] [LinearOrder G] [IsOrderedMonoid G] [MulArchimedean G]
 
-/-- **A bounded-above subgroup of an Archimedean ordered group is trivial**: it would otherwise
-contain an element `a > 1`, whose powers are unbounded. -/
-@[to_additive /-- **A bounded-above additive subgroup of an Archimedean ordered group is
-trivial**: it would otherwise contain an element `a > 0`, whose multiples are unbounded. -/]
+/-- *A bounded-above subgroup of an Archimedean ordered group is trivial*: it would otherwise
+contain an element $`a > 1`, whose powers are unbounded. -/
+@[to_additive /-- *A bounded-above additive subgroup of an Archimedean ordered group is
+trivial*: it would otherwise contain an element $`a > 0`, whose multiples are unbounded. -/]
 theorem eq_bot_of_bddAbove {H : Subgroup G} (hH : BddAbove (H : Set G)) : H = ⊥ := by
   obtain ⟨M, hM⟩ := hH
   refine (eq_bot_iff_forall H).mpr fun x hx ↦ ?_

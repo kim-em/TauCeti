@@ -16,54 +16,61 @@ import Mathlib.Logic.Equiv.Fintype
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import TauCeti.Algebra.BigOperators.Intervals
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite sums of pointwise minima and truncations
 
-In a canonically ordered additive monoid with ordered subtraction, a finite family `f` splits
-against a second family `g` into the part `min (f x) (g x)` matched by `g` and the excess
-`f x - g x` above `g`, so the sums of these two parts add up to the sum of `f`. In a linearly
-ordered additive commutative group, subtracting twice the matched sum `∑ x ∈ s, min (f x) (g x)`
-from `∑ x ∈ s, f x + ∑ x ∈ s, g x` gives the `L¹` distance `∑ x ∈ s, |f x - g x|`; in particular,
-when `f` and `g` have the same sum `S` over a linearly ordered field, `S - ∑ x ∈ s, min (f x) (g x)`
-equals `(∑ x ∈ s, |f x - g x|) / 2`.
+In a canonically ordered additive monoid with ordered subtraction, a finite family $`f` splits
+against a second family $`g` into the part $`\min(f(x), g(x))` matched by $`g` and the excess
+$`f(x) - g(x)` above $`g`, so the sums of these two parts add up to the sum of $`f`. In a linearly
+ordered additive commutative group, subtracting twice the matched sum
+$`\sum_{x \in s} \min(f(x), g(x))` from $`\sum_{x \in s} f(x) + \sum_{x \in s} g(x)` gives the
+$`L^1` distance $`\sum_{x \in s} |f(x) - g(x)|`; in particular, when $`f` and $`g` have the same sum
+$`S` over a linearly ordered field, $`S - \sum_{x \in s} \min(f(x), g(x))` equals
+$`\left(\sum_{x \in s} |f(x) - g(x)|\right) / 2`.
 
-For a finite family `c` of natural numbers, the truncated sums `∑ l, min k (c l)` count the boxes
-in the first `k` columns of the Young diagram with rows `c l`. Their second differences count
-the members of the family in a range: for `p < q`, the combination of the truncated sums at
-`p + 1`, `q - 1`, `p` and `q` is the number of members strictly between `p` and `q`. In
+For a finite family $`c` of natural numbers, the truncated sums $`\sum_l \min(k, c(l))` count the
+boxes in the first $`k` columns of the Young diagram with rows $`c(l)`. Their second differences
+count the members of the family in a range: for $`p < q`, the combination of the truncated sums at
+$`p + 1`, $`q - 1`, $`p` and $`q` is the number of members strictly between $`p` and $`q`. In
 particular the truncated sums determine a finite family of positive natural numbers up to
 reindexing; this is the counting step in the uniqueness of elementary divisors.
 
-For the uniform range `0, …, S - 1`, twice the truncated sum `2 * ∑ s ∈ range S, min k s` is bounded
-below by the quadratic `2 * S * k - k ^ 2 - k` in any ordered ring (with equality for `k ≤ S`).
+For the uniform range $`0, \ldots, S - 1`, twice the truncated sum
+{forward_lean (ns := Finset)}`2 * ∑ s ∈ range S, min k s` is bounded below by the quadratic
+$`2 \cdot S \cdot k - k^2 - k` in any ordered ring (with equality for $`k \le S`).
 
 ## Main results
 
-* `Finset.sum_min_add_sum_tsub`: the matched part and the excess add up to the total.
-* `Finset.sum_add_sum_sub_two_nsmul_sum_min`: the sum of two families minus twice the sum of their
-  pointwise minima equals their `L¹` distance.
-* `Finset.sub_sum_min_eq_sum_abs_div_two`: for two families with common sum `S`, `S` minus the sum
-  of their pointwise minima is half their `L¹` distance.
-* `Finset.sum_min_add_one`, `Multiset.sum_map_min_add_one`: the first-difference identity for
-  truncated sums.
-* `Finset.sum_eq_sum_ite_add_card_filter`, `Finset.sum_min_add_one_eq_sum_min_ite_add_card_filter`:
-  removing one box from each of some nonempty rows of a Young diagram, counted in all columns or
-  in the first `k + 1` columns.
-* `Finset.sum_min_eq_sum_range_card_filter_lt`: a truncated sum is a sum of column lengths.
-* `Finset.sum_map_min_filter_ne_zero`: zero members do not contribute to truncated sums.
-* `Finset.sum_min_add_sum_min_eq`: the second-difference identity for truncated sums.
-* `Fintype.exists_equiv_of_forall_sum_min_eq`: two finite families of positive natural numbers
-  with the same truncated sums agree up to a bijection of their index types.
-* `Finset.exists_ne_forall_sum_min_lt`: if the sum of a family `a` is at most that of a family
-  `b` and, for some `k`, the column count of `b` is strictly smaller than that of `a`, then two
-  distinct members `a j ≤ a i` of `a` keep the inequality strict for all `a j ≤ k ≤ a i`.
-  Moving a box between these two rows is the key step in generating dominance of partitions by
-  box moves.
-* `Finset.two_mul_sum_range_min_eq`, `Finset.two_mul_sum_range_min_eq_of_le`,
-  `Finset.le_two_mul_sum_range_min`: exact formula `2 * S * m - m ^ 2 - m` with `m = min k S` for
-  `2 * ∑ s ∈ range S, min k s` in any ring, its `k ≤ S` case, and the general quadratic lower bound
-  `2 * S * k - k ^ 2 - k ≤ 2 * ∑ s ∈ range S, min k s` in any ordered ring.
+* {forward}`Finset.sum_min_add_sum_tsub`: the matched part and the excess add up to the total.
+* {forward}`Finset.sum_add_sum_sub_two_nsmul_sum_min`: the sum of two families minus twice the sum
+  of their pointwise minima equals their $`L^1` distance.
+* {forward}`Finset.sub_sum_min_eq_sum_abs_div_two`: for two families with common sum $`S`, $`S`
+  minus the sum of their pointwise minima is half their $`L^1` distance.
+* {forward}`Finset.sum_min_add_one`, {forward}`Multiset.sum_map_min_add_one`: the first-difference
+  identity for truncated sums.
+* {forward}`Finset.sum_eq_sum_ite_add_card_filter`,
+  {forward}`Finset.sum_min_add_one_eq_sum_min_ite_add_card_filter`: removing one box from each of
+  some nonempty rows of a Young diagram, counted in all columns or in the first $`k + 1` columns.
+* {forward}`Finset.sum_min_eq_sum_range_card_filter_lt`: a truncated sum is a sum of column lengths.
+* {forward}`Finset.sum_map_min_filter_ne_zero`: zero members do not contribute to truncated sums.
+* {forward}`Finset.sum_min_add_sum_min_eq`: the second-difference identity for truncated sums.
+* {forward}`Fintype.exists_equiv_of_forall_sum_min_eq`: two finite families of positive natural
+  numbers with the same truncated sums agree up to a bijection of their index types.
+* {forward}`Finset.exists_ne_forall_sum_min_lt`: if the sum of a family $`a` is at most that of a
+  family $`b` and, for some $`k`, the column count of $`b` is strictly smaller than that of $`a`,
+  then two distinct members $`a j \le a i` of $`a` keep the inequality strict for all
+  $`a j \le k \le a i`. Moving a box between these two rows is the key step in generating dominance
+  of partitions by box moves.
+* {forward}`Finset.two_mul_sum_range_min_eq`, {forward}`Finset.two_mul_sum_range_min_eq_of_le`,
+  {forward}`Finset.le_two_mul_sum_range_min`: exact formula $`2 \cdot S \cdot m - m^2 - m` with
+  $`m = \min(k, S)` for {forward_lean (ns := Finset)}`2 * ∑ s ∈ range S, min k s` in any ring, its
+  $`k \le S` case, and the general quadratic lower bound
+  {forward_lean (ns := Finset)}`2 * S * k - k ^ 2 - k ≤ 2 * ∑ s ∈ range S, min k s` in any ordered
+  ring.
 -/
 
 public section
@@ -72,21 +79,22 @@ namespace Finset
 
 variable {α ι κ : Type*}
 
-/-- The mass of `f` matched by `g` and the mass of `f` above `g` add up to `f`. -/
+/-- The mass of {lean}`f` matched by {lean}`g` and the mass of {lean}`f` above {lean}`g` add up to
+{lean}`f`. -/
 theorem sum_min_add_sum_tsub {M : Type*} [AddCommMonoid M] [LinearOrder M]
     [CanonicallyOrderedAdd M] [Sub M] [OrderedSub M] (s : Finset ι) (f g : ι → M) :
     ∑ x ∈ s, min (f x) (g x) + ∑ x ∈ s, (f x - g x) = ∑ x ∈ s, f x := by
   simp_rw [← sum_add_distrib, add_comm (min _ _), tsub_add_min]
 
-/-- Raising the truncation level of `∑ l, min k (c l)` by one adds the number of members of the
-family `c` exceeding `k`, the length of the `k`-th column of its Young diagram. -/
+/-- Raising the truncation level of $`\sum_l \min(k, c(l))` by one adds the number of members of the
+family {lean}`c` exceeding {lean}`k`, the length of the {lean}`k`-th column of its Young diagram. -/
 theorem sum_min_add_one (u : Finset α) (c : α → ℕ) (k : ℕ) :
     ∑ l ∈ u, min (k + 1) (c l) = ∑ l ∈ u, min k (c l) + #{l ∈ u | k < c l} := by
   rw [card_filter, ← sum_add_distrib]
   exact sum_congr rfl fun l _ => by split_ifs <;> omega
 
-/-- Removing one box from each row `l` with `p l` of the Young diagram with rows `c l`, all of
-them nonempty, removes `#{l ∈ u | p l}` boxes. -/
+/-- Removing one box from each row $`l` with $`p(l)` of the Young diagram with rows $`c(l)`, all of
+them nonempty, removes {lean}`#{l ∈ u | p l}` boxes. -/
 theorem sum_eq_sum_ite_add_card_filter (u : Finset α) (c : α → ℕ) (p : α → Prop) [DecidablePred p]
     (hp : ∀ l ∈ u, p l → 0 < c l) :
     ∑ l ∈ u, c l = ∑ l ∈ u, (if p l then c l - 1 else c l) + #{l ∈ u | p l} := by
@@ -98,9 +106,10 @@ theorem sum_eq_sum_ite_add_card_filter (u : Finset α) (c : α → ℕ) (p : α 
     omega
   · simp [h]
 
-/-- Removing one box from each row `l` with `p l` of the Young diagram with rows `c l`, all of
-them nonempty, removes `#{l ∈ u | p l}` boxes from its first `k + 1` columns when every other row
-has length at most `k`; the remaining boxes of those columns lie in the first `k` columns. -/
+/-- Removing one box from each row $`l` with $`p(l)` of the Young diagram with rows $`c(l)`, all of
+them nonempty, removes {lean}`#{l ∈ u | p l}` boxes from its first $`k + 1` columns when every other
+row has length at most {lean}`k`; the remaining boxes of those columns lie in the first {lean}`k`
+columns. -/
 theorem sum_min_add_one_eq_sum_min_ite_add_card_filter (u : Finset α) (c : α → ℕ)
     (p : α → Prop) [DecidablePred p] {k : ℕ} (hp : ∀ l ∈ u, p l → 0 < c l)
     (hk : ∀ l ∈ u, ¬p l → c l ≤ k) :
@@ -116,16 +125,19 @@ theorem sum_min_add_one_eq_sum_min_ite_add_card_filter (u : Finset α) (c : α �
     simp only [h, ↓reduceIte]
     omega
 
-/-- The truncated sum `∑ l, min k (c l)` is the number of boxes in the first `k` columns of the
-Young diagram with rows `c l`, the sum of the column lengths `#{l ∈ u | i < c l}` for `i < k`. -/
+/-- The truncated sum $`\sum_l \min(k, c(l))` is the number of boxes in the first {lean}`k` columns
+of the Young diagram with rows $`c(l)`, the sum of the column lengths $`\#\{l \in u \mid i < c(l)\}`
+for $`i < k`.
+-/
 theorem sum_min_eq_sum_range_card_filter_lt (u : Finset α) (c : α → ℕ) (k : ℕ) :
     ∑ l ∈ u, min k (c l) = ∑ i ∈ range k, #{l ∈ u | i < c l} := by
   induction k with
   | zero => simp
   | succ k ih => rw [sum_min_add_one, ih, sum_range_succ]
 
-/-- Zero members of a family `c` contribute nothing to its truncated sums: summing `min k` over
-the multiset of nonzero values of `c` on `s` gives `∑ l ∈ s, min k (c l)`. -/
+/-- Zero members of a family {lean}`c` contribute nothing to its truncated sums: summing
+{lean}`min k` over the multiset of nonzero values of {lean}`c` on {lean}`s` gives
+{lean}`∑ l ∈ s, min k (c l)`. -/
 theorem sum_map_min_filter_ne_zero (s : Finset α) (c : α → ℕ) (k : ℕ) :
     (((s.val.map c).filter (· ≠ 0)).map (min k)).sum = ∑ l ∈ s, min k (c l) := by
   classical
@@ -135,21 +147,21 @@ theorem sum_map_min_filter_ne_zero (s : Finset α) (c : α → ℕ) (k : ℕ) :
   rintro hl
   simp [hl] at h
 
-/-- For `p < q`, the second differences of the truncated sums `∑ l, min k (c l)` at `p` and `q`
-count the members of the family `c` strictly between `p` and `q`. -/
+/-- For $`p < q`, the second differences of the truncated sums $`\sum_l \min(k, c(l))` at {lean}`p`
+and {lean}`q` count the members of the family {lean}`c` strictly between {lean}`p` and {lean}`q`. -/
 theorem sum_min_add_sum_min_eq (u : Finset α) (c : α → ℕ) {p q : ℕ} (hpq : p < q) :
     ∑ l ∈ u, min (p + 1) (c l) + ∑ l ∈ u, min (q - 1) (c l) =
       ∑ l ∈ u, min p (c l) + ∑ l ∈ u, min q (c l) + #{l ∈ u | p < c l ∧ c l < q} := by
   rw [card_filter, ← sum_add_distrib, ← sum_add_distrib, ← sum_add_distrib]
   exact sum_congr rfl fun l _ => by split_ifs <;> omega
 
-/-- A pair of rows realising a strict inequality of column counts. Let `a` and `b` be finite
-families of natural numbers, the sum of `a` being at most the sum of `b`, such that for some `k`
-the column count
-`∑ min k (b l)` of `b` is strictly smaller than the column count `∑ min k (a l)` of `a`.
-Then `a` has two distinct members `a j ≤ a i` such that the inequality is strict for every `k`
-with `a j ≤ k ≤ a i`. Moving one box from row `j` to row `i` lowers the column count of `a`
-by one exactly for `a j ≤ k ≤ a i`. -/
+/-- A pair of rows realising a strict inequality of column counts. Let {lean}`a` and {lean}`b` be
+finite families of natural numbers, the sum of {lean}`a` being at most the sum of {lean}`b`, such
+that for some $`k` the column count $`\sum_l \min(k, b(l))` of {lean}`b` is strictly smaller than
+the column count $`\sum_l \min(k, a(l))` of {lean}`a`. Then {lean}`a` has two distinct members
+$`a j \le a i` such that the inequality is strict for every $`k` with $`a j \le k \le a i`. Moving
+one box from row $`j` to row $`i` lowers the column count of {lean}`a` by one exactly for
+$`a j \le k \le a i`. -/
 theorem exists_ne_forall_sum_min_lt {s : Finset ι} {t : Finset κ} {a : ι → ℕ} {b : κ → ℕ}
     (hsum : ∑ l ∈ s, a l ≤ ∑ l ∈ t, b l)
     (hlt : ∃ k, ∑ l ∈ t, min k (b l) < ∑ l ∈ s, min k (a l)) :
@@ -225,8 +237,8 @@ private theorem intCast_two_mul_sum_range_min_sub_quad {R : Type*} [Ring R] (S k
   simp only [Int.cast_sub, Int.cast_mul, Int.cast_pow, Int.cast_sum, Int.cast_natCast,
     Int.cast_ofNat]
 
-/-- Exact formula for twice the truncated range sum `2 * ∑ s ∈ range S, min k s` when `k ≤ S`,
-in any ring. -/
+/-- Exact formula for twice the truncated range sum {lean}`2 * ∑ s ∈ range S, min k s` when
+$`k \le S`, in any ring. -/
 theorem two_mul_sum_range_min_eq_of_le {R : Type*} [Ring R] {S k : ℕ} (hkS : k ≤ S) :
     2 * ∑ s ∈ range S, ((min k s : ℕ) : R) = 2 * (S : R) * k - (k : R) ^ 2 - k := by
   have hZ := sub_eq_zero.mpr (two_mul_sum_range_min_int_eq_of_le hkS)
@@ -234,8 +246,9 @@ theorem two_mul_sum_range_min_eq_of_le {R : Type*} [Ring R] {S k : ℕ} (hkS : k
   rw [intCast_two_mul_sum_range_min_sub_quad, Int.cast_zero] at hR
   exact sub_eq_zero.mp hR
 
-/-- Exact formula for twice the truncated range sum `2 * ∑ s ∈ range S, min k s` for arbitrary
-`k` and `S`, in any ring: with `m = min k S`, it equals `2 * S * m - m ^ 2 - m`. -/
+/-- Exact formula for twice the truncated range sum {lean}`2 * ∑ s ∈ range S, min k s` for arbitrary
+{lean}`k` and {lean}`S`, in any ring: with $`m = \min(k, S)`, it equals
+$`2 \cdot S \cdot m - m^2 - m`. -/
 theorem two_mul_sum_range_min_eq {R : Type*} [Ring R] (S k : ℕ) :
     2 * ∑ s ∈ range S, ((min k s : ℕ) : R) =
       2 * (S : R) * (min k S : ℕ) - ((min k S : ℕ) : R) ^ 2 - (min k S : ℕ) := by
@@ -245,8 +258,8 @@ theorem two_mul_sum_range_min_eq {R : Type*} [Ring R] (S k : ℕ) :
   rw [hsum, two_mul_sum_range_min_eq_of_le (min_le_right k S)]
 
 /-- Quadratic lower bound on the truncated range sum:
-`2 * S * k - k ^ 2 - k ≤ 2 * ∑ s ∈ range S, min k s` in any ordered ring
-(with equality whenever `k ≤ S`). -/
+{lean}`2 * S * k - k ^ 2 - k ≤ 2 * ∑ s ∈ range S, min k s` in any ordered ring
+(with equality whenever $`k \le S`). -/
 theorem le_two_mul_sum_range_min {R : Type*} [Ring R] [PartialOrder R] [IsOrderedRing R]
     (S k : ℕ) :
     2 * (S : R) * k - (k : R) ^ 2 - k ≤ 2 * ∑ s ∈ range S, ((min k s : ℕ) : R) := by
@@ -264,8 +277,8 @@ theorem le_two_mul_sum_range_min {R : Type*} [Ring R] [PartialOrder R] [IsOrdere
   rw [intCast_two_mul_sum_range_min_sub_quad] at hR
   exact sub_nonneg.mp hR
 
-/-- In a linearly ordered additive commutative group, the sum of `f` and `g` minus twice the sum of
-their pointwise minima equals the `L¹` distance `∑ x ∈ s, |f x - g x|`. -/
+/-- In a linearly ordered additive commutative group, the sum of {lean}`f` and {lean}`g` minus twice
+the sum of their pointwise minima equals the $`L^1` distance {lean}`∑ x ∈ s, |f x - g x|`. -/
 theorem sum_add_sum_sub_two_nsmul_sum_min {G : Type*} [AddCommGroup G] [LinearOrder G]
     [IsOrderedAddMonoid G] (s : Finset ι) (f g : ι → G) :
     ∑ x ∈ s, f x + ∑ x ∈ s, g x - 2 • ∑ x ∈ s, min (f x) (g x) = ∑ x ∈ s, |f x - g x| := by
@@ -273,8 +286,8 @@ theorem sum_add_sum_sub_two_nsmul_sum_min {G : Type*} [AddCommGroup G] [LinearOr
   refine sum_congr rfl fun x _ ↦ ?_
   rw [← min_add_max (f x) (g x), add_sub_add_left_eq_sub, max_sub_min_eq_abs']
 
-/-- For two functions on `s` with the same sum `S` in a linearly ordered field,
-`S - ∑ x ∈ s, min (f x) (g x)` is half the `L¹` distance `∑ x ∈ s, |f x - g x|`. -/
+/-- For two functions on {lean}`s` with the same sum {lean}`S` in a linearly ordered field,
+{lean}`S - ∑ x ∈ s, min (f x) (g x)` is half the $`L^1` distance {lean}`∑ x ∈ s, |f x - g x|`. -/
 theorem sub_sum_min_eq_sum_abs_div_two {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜]
     [IsStrictOrderedRing 𝕜] {s : Finset ι} {f g : ι → 𝕜} {S : 𝕜}
     (hf : ∑ x ∈ s, f x = S) (hg : ∑ x ∈ s, g x = S) :
@@ -287,8 +300,9 @@ end Finset
 
 namespace Multiset
 
-/-- Raising the truncation level of `∑ x ∈ s, min k x` by one adds the number of elements of the
-multiset `s` exceeding `k`; the multiset form of `Finset.sum_min_add_one`. -/
+/-- Raising the truncation level of $`\sum_{x \in s} \min(k, x)` by one adds the number of elements
+of the multiset {lean}`s` exceeding {lean}`k`; the multiset form of {name}`Finset.sum_min_add_one`.
+-/
 theorem sum_map_min_add_one (s : Multiset ℕ) (k : ℕ) :
     (s.map (min (k + 1))).sum = (s.map (min k)).sum + s.countP (k < ·) := by
   induction s using Multiset.induction_on with
@@ -303,10 +317,11 @@ namespace Fintype
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
-/-- **Truncated sums determine a family of positive naturals up to reindexing.** If two finite
-families `e` and `e'` of positive natural numbers have the same truncated sums
-`∑ min k (e i) = ∑ min k (e' j)` for every `k`, then they agree after a bijection of their index
-types. Positivity is needed: members equal to `0` contribute nothing to any truncated sum. -/
+/-- *Truncated sums determine a family of positive naturals up to reindexing.* If two finite
+families {lean}`e` and {lean}`e'` of positive natural numbers have the same truncated sums
+$`\sum_i \min(k, e(i)) = \sum_j \min(k, e'(j))` for every $`k`, then they agree after a bijection of
+their index types. Positivity is needed: members equal to $`0` contribute nothing to any truncated
+sum. -/
 theorem exists_equiv_of_forall_sum_min_eq {e : ι → ℕ} {e' : κ → ℕ} (he : ∀ i, 0 < e i)
     (he' : ∀ j, 0 < e' j) (h : ∀ k, ∑ i, min k (e i) = ∑ j, min k (e' j)) :
     ∃ σ : ι ≃ κ, ∀ i, e i = e' (σ i) := by

@@ -17,28 +17,33 @@ set_option doc.verso true
 
 For a semiring $`R` and a type $`K` of variables, the ring of Laurent polynomials
 $`R[X_i^{\pm1} : i \in K]` is the group algebra of the free abelian group on $`K`. This file names
-it `TauCeti.LaurentRing R K`, an abbreviation for `AddMonoidAlgebra R (K →₀ ℤ)`, so that everything
-known about group algebras applies as it stands: the coefficients {name}`AddMonoidAlgebra.coeff` and
-their support, the monomial basis {name}`AddMonoidAlgebra.basis`, and the coefficient maps
-{name}`AddMonoidAlgebra.mapRingHom`, which are injective along injective maps by
-{name}`AddMonoidAlgebra.map_injective` and localize along with the coefficients by
-`AddMonoidAlgebra.isLocalization_coefficients`. The Laurent ring of a domain is a domain, because
-{forward_lean}`K →₀ ℤ` has unique sums.
+it {forward}`TauCeti.LaurentRing` applied to $`R` and $`K`, an abbreviation for
+{forward_lean}`AddMonoidAlgebra R (K →₀ ℤ)`, so that everything known about group algebras applies
+as it stands: the coefficients {name}`AddMonoidAlgebra.coeff` and their support, the monomial basis
+{name}`AddMonoidAlgebra.basis`, and the coefficient maps {name}`AddMonoidAlgebra.mapRingHom`, which
+are injective along injective maps by {name}`AddMonoidAlgebra.map_injective` and localize along with
+the coefficients by
+{name (scope := "TauCeti.Algebra.MonoidAlgebra.Localization")}`AddMonoidAlgebra.isLocalization_coefficients`.
+The Laurent ring of a domain is a domain, because {forward_lean}`K →₀ ℤ` has unique sums.
 
 What the group algebra does not provide is the description in terms of the variables. The file
-supplies it: the variables `X i` are units, an algebra map out of the Laurent ring is determined
+supplies it: the variables $`X(i)` are units, an algebra map out of the Laurent ring is determined
 by its values on them, and for a commutative $`R`-algebra $`A` every family of units of $`A` is the
-family of values of exactly one algebra map. So `LaurentRing R K` is the free commutative
-$`R`-algebra on a family of invertible generators indexed by $`K`. Laurent rings are the coordinate
-rings of split tori; in the theory of cluster algebras each cluster is a family of units of the
-ambient field, and the Laurent ring is the source of the chart it defines.
+family of values of exactly one algebra map. So {forward}`TauCeti.LaurentRing` applied to $`R` and
+$`K` is the free commutative $`R`-algebra on a family of invertible generators indexed by $`K`.
+Laurent rings are the coordinate rings of split tori; in the theory of cluster algebras each cluster
+is a family of units of the ambient field, and the Laurent ring is the source of the chart it
+defines.
 
-The same ring in multiplicative notation, `MonoidAlgebra R (Multiplicative (K →₀ ℤ))`, is the
-Hopf algebra of the split torus, whose points `TauCeti.SplitTorus.pointsMulEquiv` computes as a
-group. The additive presentation used here is the one of `MvPolynomial` and
-`LaurentPolynomial`, so that polynomials and Laurent polynomials share their exponents;
-{forward}`TauCeti.LaurentRing.aeval` is built from the same universal property
-{name}`TauCeti.freeAbelianCharEquiv` of the exponent group.
+The same ring in multiplicative notation,
+{forward_lean}`MonoidAlgebra R (Multiplicative (K →₀ ℤ))`, is the Hopf algebra of the split torus,
+whose points
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.SplitTorus.Basic")}`TauCeti.SplitTorus.pointsMulEquiv`
+computes as a group. The additive presentation used here is the one of
+{name (scope := "Mathlib.Algebra.MvPolynomial.Basic")}`MvPolynomial` and
+{name (scope := "Mathlib.Algebra.Polynomial.Laurent")}`LaurentPolynomial`, so that polynomials and
+Laurent polynomials share their exponents; {forward}`TauCeti.LaurentRing.aeval` is built from
+the same universal property {name}`TauCeti.freeAbelianCharEquiv` of the exponent group.
 
 ## Main definitions
 
@@ -48,7 +53,7 @@ group. The additive presentation used here is the one of `MvPolynomial` and
 * {forward}`TauCeti.LaurentRing.aeval`: the algebra map sending the variables to a given family of
   units of a commutative algebra.
 * {forward}`TauCeti.LaurentRing.aevalEquiv`: families of units of $`A` are the same as $`R`-algebra
-  maps `LaurentRing R K →ₐ[R] A`.
+  maps from {forward_lean (ns := TauCeti)}`LaurentRing R K` to $`A`.
 * {forward}`TauCeti.LaurentRing.rename` and {forward}`TauCeti.LaurentRing.renameEquiv`: renaming the
   variables along a map, respectively reindexing them along an equivalence.
 
@@ -58,19 +63,23 @@ group. The additive presentation used here is the one of `MvPolynomial` and
   product of the integer powers of the variables prescribed by its exponent.
 * {forward}`TauCeti.LaurentRing.algHom_ext`: algebra maps out of a Laurent ring agree as soon as
   they agree on the variables. The target need not be commutative.
-* {forward}`TauCeti.LaurentRing.aeval_unique`: `aeval x` is the only algebra map with values $`x` on
-  the variables.
+* {forward}`TauCeti.LaurentRing.aeval_unique`: {forward}`TauCeti.LaurentRing.aeval` applied to $`x`
+  is the only algebra map with values $`x` on the variables.
 * {forward}`TauCeti.LaurentRing.aeval_rename`: evaluation after renaming is evaluation at the pulled
   back family.
 * {forward}`TauCeti.LaurentRing.mapRingHom_rename`: coefficient maps commute with renaming.
 
 ## Implementation notes
 
-The interface follows the one-variable `LaurentPolynomial` of Mathlib and its evaluation
-`TauCeti.laurentEval` and `TauCeti.laurentEvalEquiv` at a unit;
+The interface follows the one-variable
+{name (scope := "Mathlib.Algebra.Polynomial.Laurent")}`LaurentPolynomial` of Mathlib and its
+evaluation
+{name (scope := "TauCeti.Algebra.Polynomial.Laurent.Basic")}`TauCeti.laurentEval` and
+{name (scope := "TauCeti.Algebra.Polynomial.Laurent.Basic")}`TauCeti.laurentEvalEquiv` at a unit;
 {forward (full := TauCeti.LaurentRing.rename)}`rename` and
-{forward (full := TauCeti.LaurentRing.renameEquiv)}`renameEquiv` follow `MvPolynomial.rename` and
-`MvPolynomial.renameEquiv`.
+{forward (full := TauCeti.LaurentRing.renameEquiv)}`renameEquiv` follow
+{name (scope := "Mathlib.Algebra.MvPolynomial.Rename")}`MvPolynomial.rename` and
+{name (scope := "Mathlib.Algebra.MvPolynomial.Rename")}`MvPolynomial.renameEquiv`.
 
 ## References
 
@@ -89,7 +98,7 @@ namespace TauCeti
 /-- The ring of Laurent polynomials in the variables {lean}`K` with coefficients in {lean}`R`: the
 group algebra of the free abelian group {lean}`K →₀ ℤ` of exponents. A Laurent polynomial is a
 finite formal {lean}`R`-linear combination of the monomials
-{forward_lean}`AddMonoidAlgebra.single m 1`, one for each exponent `m : K →₀ ℤ`. -/
+{forward_lean}`AddMonoidAlgebra.single m 1`, one for each exponent $`m` in {lean}`K →₀ ℤ`. -/
 abbrev LaurentRing (R : Type*) [Semiring R] (K : Type*) : Type _ :=
   AddMonoidAlgebra R (K →₀ ℤ)
 
@@ -194,8 +203,8 @@ section Aeval
 variable {A B : Type*} [CommSemiring A] [Algebra R A] [CommSemiring B] [Algebra R B]
 
 /-- Evaluation of a Laurent polynomial at a family of units of a commutative {lean}`R`-algebra: the
-{lean}`R`-algebra map sending the variable `X i` to `x i`, and hence $`X i^n` to $`x i^n` for every
-integer $`n`. -/
+{lean}`R`-algebra map sending the variable $`X(i)` to $`x(i)`, and hence $`X i^n` to $`x i^n` for
+every integer $`n`. -/
 noncomputable def aeval (x : K → Aˣ) : LaurentRing R K →ₐ[R] A :=
   AddMonoidAlgebra.lift R A (K →₀ ℤ) ((Units.coeHom A).comp (freeAbelianCharEquiv.symm x))
 
@@ -216,7 +225,7 @@ theorem aeval_single_eq_zero_iff (x : K → Aˣ) (m : K →₀ ℤ) (r : R) :
 theorem aeval_X (x : K → Aˣ) (i : K) : aeval x (X i : LaurentRing R K) = x i := by
   simp [X_def]
 
-/-- The unit of {lean}`A` obtained from the variable `X i` under evaluation at {lean}`x` is
+/-- The unit of {lean}`A` obtained from the variable $`X(i)` under evaluation at {lean}`x` is
 {lean}`x i`. -/
 @[simp]
 theorem map_aeval_unitX (x : K → Aˣ) (i : K) :

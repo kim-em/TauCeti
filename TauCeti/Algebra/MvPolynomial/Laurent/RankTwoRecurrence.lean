@@ -16,10 +16,10 @@ set_option doc.verso true
 /-!
 # Denominator vectors along the rank-two Laurent recurrence
 
-Let `X : ℕ → LaurentRing D (Fin 2)` start at the two variables, $`X 0 = x_0` and $`X 1 = x_1`, and
-satisfy the alternating exchange recurrence
+Let $`X : \mathbb{N} \to \operatorname{LaurentRing}(D, \operatorname{Fin}(2))` start at the two
+variables, $`X 0 = x_0` and $`X 1 = x_1`, and satisfy the alternating exchange recurrence
 
-`X m * X (m + 2) = u • X (m + 1) ^ (if Even m then b else c) + v`
+$`X(m) \, X(m + 2) = u \cdot X(m + 1)^{\text{if } m \text{ even then } b \text{ else } c} + v`
 
 with unit coefficients $`u` and $`v`. If $`4 \le b \cdot c`, every term $`X(n + 2)` is nonzero, its
 denominator vector is exactly

@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Algebra.Order.Field.Basic
 import TauCeti.GroupTheory.Coset.Fiber
 
+set_option doc.verso true
+
 /-!
 # Distance to uniform measure under finite quotients
 
@@ -27,7 +29,8 @@ variable {G H : Type*} [AddGroup G] [AddZeroClass H] [Fintype G] [Fintype H]
   [DecidableEq H] (f : G →+ H)
 
 /-- Summing weights over the fibres of a surjective homomorphism cannot increase their
-`ℓ¹` distance from the uniform distribution. No positivity or mass hypothesis is needed. -/
+$`\mathcal{l}^1` distance from the uniform distribution. No positivity or mass hypothesis is needed.
+-/
 theorem sum_abs_sum_fiber_sub_uniform_le {K : Type*} [Field K] [LinearOrder K]
     [IsStrictOrderedRing K] (hf : Function.Surjective f) (p : G → K) :
     ∑ y, |(∑ x with f x = y, p x) - 1 / (Fintype.card H : K)| ≤

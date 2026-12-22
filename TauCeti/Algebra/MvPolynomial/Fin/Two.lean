@@ -25,11 +25,11 @@ set_option doc.verso true
 /-!
 # Polynomials in two variables
 
-For $`\varphi \in R[X_0, X_1]` the monomial with exponent $`s`, a finitely supported function in {lean}`Fin 2 →₀ ℕ` is
-$`X_0^{s(0)} X_1^{s(1)}`, of degree $`s(0) + s(1)`. This file records the evaluation of $`\varphi` at a
-pair $`(a, b)` as a sum over these monomials, and the description of the total degree of $`\varphi`
-as the largest $`s(0) + s(1)` over its support. These are the forms in which a plane curve equation
-$`\varphi(x, y) = 0` of degree $`n` is manipulated term by term.
+For $`\varphi \in R[X_0, X_1]` the monomial with exponent $`s`, a finitely supported function in
+{lean}`Fin 2 →₀ ℕ` is $`X_0^{s(0)} X_1^{s(1)}`, of degree $`s(0) + s(1)`. This file records the
+evaluation of $`\varphi` at a pair $`(a, b)` as a sum over these monomials, and the description of
+the total degree of $`\varphi` as the largest $`s(0) + s(1)` over its support. These are the forms
+in which a plane curve equation $`\varphi(x, y) = 0` of degree $`n` is manipulated term by term.
 
 ## Main results
 
@@ -50,8 +50,8 @@ $`\varphi(x, y) = 0` of degree $`n` is manipulated term by term.
   $`\varphi` is $`1`, where $`n` is the total degree of $`\varphi`, and $`\varphi` has a zero, then
   $`n` is positive.
 * {forward}`MvPolynomial.sum_coeff_mul_div_pow_mul_inv_pow_eq_zero`: dividing a relation
-  $`\varphi(x, y) = 0` by $`y^{\operatorname{totalDegree}(\varphi)}` gives a vanishing sum in the variables $`x / y` and
-  $`y^{-1}`.
+  $`\varphi(x, y) = 0` by $`y^{\operatorname{totalDegree}(\varphi)}` gives a vanishing sum in the
+  variables $`x / y` and $`y^{-1}`.
 * {forward}`MvPolynomial.exists_sum_coeff_mul_pow_ne_zero`: over a domain with more than
   $`\deg \varphi` elements, the leading form $`\varphi_n` of $`\varphi` satisfies
   $`\varphi_n(c, 1) \ne 0` for some $`c`.
@@ -69,26 +69,28 @@ $`\varphi(x, y) = 0` of degree $`n` is manipulated term by term.
 * {forward}`Polynomial.Bivariate.isAlgebraic_of_aeval_algebraMap_eq_zero`: if $`\varphi(a, T) \ne 0`
   and $`\varphi(a, y) = 0` for a constant $`a \in k`, then $`y` is algebraic over $`k`.
 * {forward}`Polynomial.Bivariate.isAlgebraic_of_isAlgebraic_of_aeval_eq_zero`: if $`\varphi` has
-  coefficient $`1` on $`X_1^{\text{total degree}}`, $`\varphi(u, y) = 0` and $`u` is algebraic over $`k`,
-  then $`y` is algebraic over $`k`.
+  coefficient $`1` on $`X_1^{\text{total degree}}`, $`\varphi(u, y) = 0` and $`u` is algebraic over
+  $`k`, then $`y` is algebraic over $`k`.
 
 ## The chart at infinity
 
 For $`n` at least the total degree of $`\varphi`, the degree-$`n` homogenization of $`\varphi` is
-$`\Phi(X_0, X_1, X_2) = \sum_s c_s X_0^{s(0)} X_1^{s(1)} X_2^{n - s(0) - s(1)}`, and $`\varphi = \Phi(X_0, X_1, 1)`.
-In the affine chart where the first homogeneous coordinate does not vanish, with coordinates
-$`(X_2 / X_0, X_1 / X_0)`, the equation $`\Phi = 0` reads
-$`\operatorname{inftyChart}(n, \varphi) = \Phi(1, X_1, X_0)`, that is $`X_0^n \varphi(1 / X_0, X_1 / X_0)`. When
-$`n` is the total degree of $`\varphi`, $`\Phi = 0` is the projective closure of the curve
-$`\varphi = 0`; for larger $`n` it also contains the line at infinity $`X_2 = 0`. In the case
-$`n = \operatorname{totalDegree}(\varphi)`, this chart contains the points at infinity of $`\varphi = 0` other than
-$`(0 : 1 : 0)`, and when the coefficient of $`X_1^n` is nonzero that point is not on the curve.
+$`\Phi(X_0, X_1, X_2) = \sum_s c_s X_0^{s(0)} X_1^{s(1)} X_2^{n - s(0) - s(1)}`, and
+$`\varphi = \Phi(X_0, X_1, 1)`. In the affine chart where the first homogeneous coordinate does not
+vanish, with coordinates $`(X_2 / X_0, X_1 / X_0)`, the equation $`\Phi = 0` reads
+$`\operatorname{inftyChart}(n, \varphi) = \Phi(1, X_1, X_0)`, that is
+$`X_0^n \varphi(1 / X_0, X_1 / X_0)`. When $`n` is the total degree of $`\varphi`, $`\Phi = 0` is
+the projective closure of the curve $`\varphi = 0`; for larger $`n` it also contains the line at
+infinity $`X_2 = 0`. In the case $`n = \operatorname{totalDegree}(\varphi)`, this chart contains the
+points at infinity of $`\varphi = 0` other than $`(0 : 1 : 0)`, and when the coefficient of $`X_1^n`
+is nonzero that point is not on the curve.
 
 * {forward}`MvPolynomial.coeff_inftyChart` and {forward}`MvPolynomial.inftyChart_monomial`: the
   coefficients of the chart equation.
 * {forward}`MvPolynomial.inftyChart_dehomogenize`: for $`G` homogeneous of degree $`n` in three
-  variables, the chart at infinity of the affine equation {name}`TauCeti.dehomogenize` with index $`2` applied to $`G` is the
-  dehomogenization $`\operatorname{dehomogenize}(0, G)` with its two coordinates swapped.
+  variables, the chart at infinity of the affine equation {name}`TauCeti.dehomogenize` with index
+  $`2` applied to $`G` is the dehomogenization $`\operatorname{dehomogenize}(0, G)` with its two
+  coordinates swapped.
 * {forward}`MvPolynomial.aeval_inftyChart`: $`\psi(x^{-1}, y x^{-1}) = x^{-n} \varphi(x, y)` for
   $`\psi = \operatorname{inftyChart}(n, \varphi)`.
 * {forward}`MvPolynomial.aeval_pderiv_one_inftyChart`:
@@ -170,7 +172,8 @@ theorem totalDegree_pos_of_aeval_eq_zero {φ : MvPolynomial (Fin 2) R}
 
 /-! ### The chart at infinity -/
 
-/-- *The equation of a plane curve in the chart at infinity*: for $`\varphi = \sum_s c_s X_0^{s(0)} X_1^{s(1)}`,
+/-- *The equation of a plane curve in the chart at infinity*: for
+$`\varphi = \sum_s c_s X_0^{s(0)} X_1^{s(1)}`,
 $`\operatorname{inftyChart}(n, \varphi) = \sum_s c_s X_0^{n - s(0) - s(1)} X_1^{s(1)}`, which is
 $`X_0^n \varphi(1 / X_0, X_1 / X_0)` when {lean}`n` is at least the total degree of {lean}`φ`. It is
 the degree-{lean}`n` homogenization of {lean}`φ`, dehomogenized in the affine chart where the first
@@ -297,7 +300,8 @@ section Semifield
 variable {L : Type*} [Semifield L] [Algebra R L] {φ : MvPolynomial (Fin 2) R} {n : ℕ}
 
 /-- *Evaluating the chart equation at infinity*: for $`x \ne 0` and {lean}`φ` of total degree at
-most {lean}`n`, $`\operatorname{inftyChart}(n, \varphi)(x^{-1}, y x^{-1}) = x^{-n} \varphi(x, y)`. -/
+most {lean}`n`, $`\operatorname{inftyChart}(n, \varphi)(x^{-1}, y x^{-1}) = x^{-n} \varphi(x, y)`.
+-/
 theorem aeval_inftyChart (hφ : φ.totalDegree ≤ n) {x : L} (hx : x ≠ 0) (y : L) :
     aeval ![x⁻¹, y * x⁻¹] (inftyChart n φ) = x⁻¹ ^ n * aeval ![x, y] φ := by
   rw [inftyChart, map_sum, aeval_fin_two_eq_sum, Finset.mul_sum]
@@ -567,9 +571,10 @@ theorem isAlgebraic_of_aeval_algebraMap_eq_zero {k F : Type*} [CommRing k] [Comm
   refine ringHom_ext (fun r ↦ ?_) ?_ <;> simp [RingHom.algebraMap_toAlgebra]
 
 open scoped IntermediateField in
-/-- If $`\varphi \in k[X_0, X_1]` has coefficient $`1` on $`X_1^{\operatorname{totalDegree}(\varphi)}` (so it is monic in
-$`X_1` over $`k[X_0]`), $`\varphi(u, y) = 0` and {lean}`u` is algebraic over {lean}`k`, then
-{lean}`y` is algebraic over {lean}`k`. -/
+/-- If $`\varphi \in k[X_0, X_1]` has coefficient $`1` on
+$`X_1^{\operatorname{totalDegree}(\varphi)}` (so it is monic in $`X_1` over $`k[X_0]`),
+$`\varphi(u, y) = 0` and {lean}`u` is algebraic over {lean}`k`, then {lean}`y` is algebraic over
+{lean}`k`. -/
 theorem isAlgebraic_of_isAlgebraic_of_aeval_eq_zero {k F : Type*} [Field k] [Field F]
     [Algebra k F] {φ : MvPolynomial (Fin 2) k}
     (hlead : φ.coeff (Finsupp.single 1 φ.totalDegree) = 1) {u y : F}

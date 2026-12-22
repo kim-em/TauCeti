@@ -9,27 +9,31 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Algebra.Order.Group.Abs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Absolute values of sums after merging two indices
 
-Take a finite sum of absolute values over the indices other than `t`, and add the value at `t` to
-the value at another index `t'`. The sum of absolute values over these remaining indices, before
-merging, exceeds the one after merging by at most the absolute value at `t`; the index `t` itself
+Take a finite sum of absolute values over the indices other than $`t`, and add the value at $`t` to
+the value at another index $`t'`. The sum of absolute values over these remaining indices, before
+merging, exceeds the one after merging by at most the absolute value at $`t`; the index $`t` itself
 is excluded from both sums.
 
 ## Main results
 
-* `Finset.sum_abs_erase_le_sum_abs_erase_merge_add_abs`:
-  `∑_{a ≠ t} |v a| ≤ ∑_{a ≠ t} |v a + [a = t'] v t| + |v t|`.
+* {forward}`Finset.sum_abs_erase_le_sum_abs_erase_merge_add_abs`:
+  $`\sum_{a \ne t} |v a| \le \sum_{a \ne t} |v a + [a = t'] v t| + |v t|`.
 -/
 
 public section
 
 namespace Finset
 
-/-- Merging the value at `t` into the value at another index `t'` costs `|v t|` once: the sum of
-absolute values over the remaining indices is at most that of the merged values plus `|v t|`. -/
+/-- Merging the value at {lean}`t` into the value at another index {lean}`t'` costs {lean}`|v t|`
+once: the sum of absolute values over the remaining indices is at most that of the merged values
+plus {lean}`|v t|`. -/
 theorem sum_abs_erase_le_sum_abs_erase_merge_add_abs {ι R : Type*} [AddCommGroup R]
     [LinearOrder R] [IsOrderedAddMonoid R] [DecidableEq ι] {A : Finset ι} {t t' : ι}
     (ht'A' : t' ∈ A.erase t) (v : ι → R) :

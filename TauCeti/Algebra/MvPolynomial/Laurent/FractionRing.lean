@@ -14,10 +14,11 @@ set_option doc.verso true
 /-!
 # Laurent polynomials inside the polynomial fraction field
 
-The variables of a polynomial ring over a domain become units in its fraction field.
-Evaluating at these units embeds the Laurent ring in the same fraction field and extends
-the canonical inclusion of polynomials. As with the one-variable comparison
-`TauCeti.laurentToRatFunc`, this realizes a fraction field of the Laurent ring.
+The variables of a polynomial ring over a domain become units in its fraction field. Evaluating at
+these units embeds the Laurent ring in the same fraction field and extends the canonical inclusion
+of polynomials. As with the one-variable comparison
+{name (scope := "TauCeti.Algebra.Polynomial.Laurent.RatFunc")}`TauCeti.laurentToRatFunc`, this
+realizes a fraction field of the Laurent ring.
 -/
 
 public section

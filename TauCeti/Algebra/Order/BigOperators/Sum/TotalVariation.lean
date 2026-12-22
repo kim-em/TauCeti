@@ -11,17 +11,22 @@ public import Mathlib.Data.Fintype.Basic
 import Mathlib.Algebra.Order.Group.Abs
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Data.Fintype.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differences of weighted sums and total variation
 
-For two weight vectors `p, q` on a nonempty finite type with the same total, the difference of the
-weighted sums of a function `f` is at most the largest mass difference `sup_s (p(s) - q(s))` over
-the subsets `s`, times the oscillation `sup f - inf f`:
-`∑ i, (p i - q i) * f i ≤ c * D` (`TauCeti.sum_sub_mul_le_mul`), and the same bound holds for the
-absolute value (`TauCeti.abs_sum_sub_mul_le_mul`). For probability vectors this is the estimate
-`|∫ f dp - ∫ f dq| ≤ ‖p - q‖_TV osc f` of the total variation distance. It follows by replacing
-`f` by `f - min f`, which does not change the sum, and keeping only the terms with `p i > q i`.
+For two weight vectors $`p, q` on a nonempty finite type with the same total, the difference of the
+weighted sums of a function $`f` is at most the largest mass difference $`\sup_s (p(s) - q(s))` over
+the subsets $`s`, times the oscillation $`\sup f - \inf f`:
+$`\sum_i (p(i) - q(i)) \cdot f(i) \le c \cdot D` ({forward}`TauCeti.sum_sub_mul_le_mul`), and the
+same bound holds for the absolute value ({forward}`TauCeti.abs_sum_sub_mul_le_mul`). For probability
+vectors this is the estimate
+$`\left|\int f\,dp - \int f\,dq\right| \le \|p - q\|_{TV} \operatorname{osc} f` of the total
+variation distance. It follows by replacing $`f` by $`f - \min f`, which does not change the sum,
+and keeping only the terms with $`p(i) > q(i)`.
 -/
 
 public section
@@ -32,9 +37,9 @@ namespace TauCeti
 
 variable {ι R : Type*} [Fintype ι] [Nonempty ι] [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- **Total variation bound.** If `p` and `q` have the same total, every subset carries at most
-`c` more `p`-mass than `q`-mass, and the values of `f` differ by at most `D`, then
-`∑ i, (p i - q i) * f i ≤ c * D`. -/
+/-- *Total variation bound.* If {lean}`p` and {lean}`q` have the same total, every subset carries at
+most {lean}`c` more {lean}`p`-mass than {lean}`q`-mass, and the values of {lean}`f` differ by at
+most {lean}`D`, then {lean}`∑ i, (p i - q i) * f i ≤ c * D`. -/
 theorem sum_sub_mul_le_mul {p q f : ι → R} {c D : R} (hpq : ∑ i, p i = ∑ i, q i)
     (hc : ∀ s : Finset ι, ∑ i ∈ s, p i - ∑ i ∈ s, q i ≤ c) (hD : ∀ i j, f i - f j ≤ D) :
     ∑ i, (p i - q i) * f i ≤ c * D := by
@@ -57,9 +62,9 @@ theorem sum_sub_mul_le_mul {p q f : ι → R} {c D : R} (hpq : ∑ i, p i = ∑ 
     _ = (∑ i ∈ s, p i - ∑ i ∈ s, q i) * D := by rw [← sum_sub_distrib, sum_mul]
     _ ≤ c * D := mul_le_mul_of_nonneg_right (hc s) hD0
 
-/-- **Total variation bound, absolute value.** If `p` and `q` have the same total, the masses of
-every subset differ by at most `c`, and the values of `f` differ by at most `D`, then
-`|∑ i, (p i - q i) * f i| ≤ c * D`. -/
+/-- *Total variation bound, absolute value.* If {lean}`p` and {lean}`q` have the same total, the
+masses of every subset differ by at most {lean}`c`, and the values of {lean}`f` differ by at most
+{lean}`D`, then {lean}`|∑ i, (p i - q i) * f i| ≤ c * D`. -/
 theorem abs_sum_sub_mul_le_mul {p q f : ι → R} {c D : R} (hpq : ∑ i, p i = ∑ i, q i)
     (hc : ∀ s : Finset ι, |∑ i ∈ s, p i - ∑ i ∈ s, q i| ≤ c) (hD : ∀ i j, f i - f j ≤ D) :
     |∑ i, (p i - q i) * f i| ≤ c * D := by

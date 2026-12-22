@@ -9,22 +9,25 @@ public import Mathlib.Algebra.BigOperators.Pi
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Algebra.Order.Group.Indicator
 public import Mathlib.Order.Preorder.Chain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sums of indicators along a chain of sets
 
-For a finite chain `𝓕` of sets and positive coefficients `c`, the function
-`w = ∑_{F ∈ 𝓕} c_F 1_F` orders the points by how many members of the chain contain them:
-`w e ≤ w f` exactly when every member containing `e` contains `f`
-(`IsChain.sum_indicator_apply_le_iff`). In particular this order does not depend on the
+For a finite chain $`\mathcal{F}` of sets and positive coefficients $`c`, the function
+$`w = \sum_{F \in \mathcal{F}} c_F 1_F` orders the points by how many members of the chain contain
+them: $`w e \le w f` exactly when every member containing $`e` contains $`f`
+({forward}`IsChain.sum_indicator_apply_le_iff`). In particular this order does not depend on the
 coefficients.
 -/
 
 public section
 
-/-- For a finite chain `𝓕` of sets and positive coefficients `c`, the sum
-`w = ∑_{F ∈ 𝓕} c_F 1_F` satisfies `w e ≤ w f` if and only if every member of `𝓕` containing `e`
-contains `f`. -/
+/-- For a finite chain {lean}`𝓕` of sets and positive coefficients {lean}`c`, the sum
+$`w = \sum_{F \in \mathcal{F}} c_F 1_F` satisfies $`w e \le w f` if and only if every member of
+{lean}`𝓕` containing {lean}`e` contains {lean}`f`. -/
 theorem IsChain.sum_indicator_apply_le_iff {α R : Type*} [AddCommMonoid R] [PartialOrder R]
     [IsOrderedCancelAddMonoid R] {𝓕 : Finset (Set α)} {c : Set α → R} {e f : α}
     (h𝓕 : IsChain (· ⊆ ·) (𝓕 : Set (Set α))) (hc : ∀ F ∈ 𝓕, 0 < c F) :

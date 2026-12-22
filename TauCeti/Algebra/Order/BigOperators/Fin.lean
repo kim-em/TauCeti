@@ -13,53 +13,58 @@ public import Mathlib.Algebra.Order.ZeroLEOne
 public import Mathlib.Order.Monotone.Monovary
 import Mathlib.Algebra.Order.GroupWithZero.Basic
 import TauCeti.Algebra.Order.BigOperators.GroupWithZero.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Order estimates for sums and products of finite sequences
 
 A nonnegative finite sequence in which every term is at most half of the previous one sums to at
-most twice its first term. In Roth's lemma this bounds the sum of the weights `rᵢ` by `2 r₀`.
+most twice its first term. In Roth's lemma this bounds the sum of the weights $`r_i` by $`2 r_0`.
 
-The partial products of a sequence of terms at least `1`, and the partial sums of a nonnegative
+The partial products of a sequence of terms at least $`1`, and the partial sums of a nonnegative
 sequence, are monotone, so each partial product through an entry is at most the full product.
-For terms greater than `1` (positive terms) they are strictly monotone, and for terms at least `a`
-a later partial product (sum) exceeds an earlier one by a factor of (by) at least `a`.
+For terms greater than $`1` (positive terms) they are strictly monotone, and for terms at least $`a`
+a later partial product (sum) exceeds an earlier one by a factor of (by) at least $`a`.
 
-A nonnegative monotone sequence of length `D * k` bounds the `D`-th power of the product of `k`
-of its terms, the `j`-th of which is taken no later than position `D * j`. This converts bounds
-for vectors selected from an ordered family, such as a family of successive minima, into a bound
-by the product of the whole family. In the same way, a monotone sequence of terms at least `1`
-bounds the `(n - i)`-th power of its `i`-th term, the length of the tail it starts, by the product
-of the whole sequence. So if that product is at most `B ^ k`, every term starting a tail of at
-least `k` terms is at most `B`.
+A nonnegative monotone sequence of length $`D \cdot k` bounds the $`D`-th power of the product of
+$`k` of its terms, the $`j`-th of which is taken no later than position $`D \cdot j`. This converts
+bounds for vectors selected from an ordered family, such as a family of successive minima, into a
+bound by the product of the whole family. In the same way, a monotone sequence of terms at least
+$`1` bounds the $`(n - i)`-th power of its $`i`-th term, the length of the tail it starts, by the
+product of the whole sequence. So if that product is at most $`B^k`, every term starting a tail of
+at least $`k` terms is at most $`B`.
 
 Padding two samples with the same observations adds the same amount to both sums, so
 monovariance of the sums of two functions over samples of one size passes to all smaller sizes.
 
 ## Main results
 
-* `Fin.sum_le_two_pow_of_le`: if `rₙ ≤ δₙᵢ + ∑_{k < n} r_k` for every `n`, then
-  `∑ₖ r_k ≤ 2^(M−1−i)` (the column bound for inverses of unit lower triangular matrices).
-* `Fin.sum_le_two_mul_of_two_mul_succ_le`: if `0 ≤ rᵢ` and `2 rᵢ₊₁ ≤ rᵢ`, then
-  `∑ᵢ rᵢ ≤ 2 r₀`.
-* `Fin.monotone_partialProd`, `Fin.monotone_partialSum`: the partial products of entries at least
-  `1` (the partial sums of nonnegative entries) are monotone.
-* `Fin.strictMono_partialProd`, `Fin.strictMono_partialSum`: the partial products of entries
-  greater than `1` (the partial sums of positive entries) are strictly monotone.
-* `Fin.partialProd_mul_le_of_lt`, `Fin.partialSum_add_le_of_lt`: if every entry is at least `1`
-  (nonnegative) and at least `a`, then a later partial product (sum) exceeds an earlier one by a
-  factor of (by) at least `a`.
-* `Fin.partialProd_castSucc_mul_le`, `Fin.partialSum_castSucc_add_le`: for entries at least `1`
-  (nonnegative entries), the partial product (sum) through the `i`-th entry is at most the full
-  product (sum).
-* `Fin.prod_pow_le_prod_of_monotone`: if `c` is nonnegative and monotone on `Fin (D * k)` and
-  `s j ≤ D * j`, then `(∏ⱼ c (s j)) ^ D ≤ ∏ᵢ cᵢ`.
-* `Fin.pow_sub_le_prod_of_monotone`: if `c : Fin n → R` is monotone with `1 ≤ cⱼ`, then
-  `cᵢ ^ (n - i) ≤ ∏ⱼ cⱼ`.
-* `Fin.le_of_prod_le_pow_of_monotone`: if moreover `∏ⱼ cⱼ ≤ B ^ k` with `0 ≤ B` and `k ≠ 0`, then
-  `cᵢ ≤ B` whenever `i + k ≤ n`.
-* `Fin.monovary_sum_of_le`: if the sums of `f` and `g` over samples of size `m` vary together,
-  so do their sums over samples of every size `n ≤ m`.
+* {forward}`Fin.sum_le_two_pow_of_le`: if $`r_n \le \delta_{ni} + \sum_{k < n} r_k` for every $`n`,
+  then $`\sum_k r_k \le 2^{M-1-i}` (the column bound for inverses of unit lower triangular
+  matrices).
+* {forward}`Fin.sum_le_two_mul_of_two_mul_succ_le`: if $`0 \le r_i` and $`2 r_{i+1} \le r_i`, then
+  $`\sum_i r_i \le 2 r_0`.
+* {forward}`Fin.monotone_partialProd`, {forward}`Fin.monotone_partialSum`: the partial products of
+  entries at least $`1` (the partial sums of nonnegative entries) are monotone.
+* {forward}`Fin.strictMono_partialProd`, {forward}`Fin.strictMono_partialSum`: the partial products
+  of entries greater than $`1` (the partial sums of positive entries) are strictly monotone.
+* {forward}`Fin.partialProd_mul_le_of_lt`, {forward}`Fin.partialSum_add_le_of_lt`: if every entry is
+  at least $`1` (nonnegative) and at least $`a`, then a later partial product (sum) exceeds an
+  earlier one by a factor of (by) at least $`a`.
+* {forward}`Fin.partialProd_castSucc_mul_le`, {forward}`Fin.partialSum_castSucc_add_le`: for entries
+  at least $`1` (nonnegative entries), the partial product (sum) through the $`i`-th entry is at
+  most the full product (sum).
+* {forward}`Fin.prod_pow_le_prod_of_monotone`: if $`c` is nonnegative and monotone on
+  {forward_lean}`Fin (D * k)` and $`s(j) \le D \cdot j`, then
+  $`\left(\prod_j c(s(j))\right)^D \le \prod_i c_i`.
+* {forward}`Fin.pow_sub_le_prod_of_monotone`: if $`c : \operatorname{Fin}(n) \to R` is monotone with
+  $`1 \le c_j`, then $`c_i^{n - i} \le \prod_j c_j`.
+* {forward}`Fin.le_of_prod_le_pow_of_monotone`: if moreover $`\prod_j c_j \le B^k` with $`0 \le B`
+  and $`k \ne 0`, then $`c_i \le B` whenever $`i + k \le n`.
+* {forward}`Fin.monovary_sum_of_le`: if the sums of $`f` and $`g` over samples of size $`m` vary
+  together, so do their sums over samples of every size $`n \le m`.
 -/
 
 public section
@@ -85,10 +90,10 @@ theorem sum_le_two_mul_of_two_mul_succ_le {R : Type*} [NonAssocSemiring R] [Preo
     gcongr
     exact hs.trans h0
 
-/-- Selecting `k` terms of a nonnegative monotone sequence of length `D * k`, the `j`-th at
-position at most `D * j`, the product of the selected terms raised to the power `D` is at most the
-product of the whole sequence: the `j`-th block of `D` consecutive terms bounds the `D`-th power of
-the `j`-th selected term from above. -/
+/-- Selecting {lean}`k` terms of a nonnegative monotone sequence of length $`D \cdot k`, the $`j`-th
+at position at most $`D \cdot j`, the product of the selected terms raised to the power {lean}`D` is
+at most the product of the whole sequence: the $`j`-th block of {lean}`D` consecutive terms bounds
+the {lean}`D`-th power of the $`j`-th selected term from above. -/
 theorem prod_pow_le_prod_of_monotone {R : Type*} [CommMonoidWithZero R] [Preorder R]
     [PosMulMono R] {D k : ℕ} {c : Fin (D * k) → R} (hc0 : ∀ i, 0 ≤ c i)
     (hc : Monotone c) {s : Fin k → Fin (D * k)} (hs : ∀ j, (s j : ℕ) ≤ D * j) :
@@ -109,7 +114,7 @@ theorem prod_pow_le_prod_of_monotone {R : Type*} [CommMonoidWithZero R] [Preorde
   rw [Fin.le_iff_val_le_val, he]
   exact (hs j).trans (Nat.le_add_left _ _)
 
-/-- The partial products of entries at least `1` are monotone. -/
+/-- The partial products of entries at least $`1` are monotone. -/
 @[to_additive /-- The partial sums of nonnegative entries are monotone. -/]
 theorem monotone_partialProd {M : Type*} [Monoid M] [Preorder M] [MulLeftMono M] {n : ℕ}
     {f : Fin n → M} (hf : ∀ i, 1 ≤ f i) : Monotone (partialProd f) :=
@@ -117,7 +122,7 @@ theorem monotone_partialProd {M : Type*} [Monoid M] [Preorder M] [MulLeftMono M]
     rw [partialProd_succ]
     exact le_mul_of_one_le_right' (hf i)
 
-/-- The partial products of entries greater than `1` are strictly monotone. -/
+/-- The partial products of entries greater than $`1` are strictly monotone. -/
 @[to_additive /-- The partial sums of positive entries are strictly monotone. -/]
 theorem strictMono_partialProd {M : Type*} [Monoid M] [Preorder M] [MulLeftStrictMono M] {n : ℕ}
     {f : Fin n → M} (hf : ∀ i, 1 < f i) : StrictMono (partialProd f) :=
@@ -125,10 +130,10 @@ theorem strictMono_partialProd {M : Type*} [Monoid M] [Preorder M] [MulLeftStric
     rw [partialProd_succ]
     exact lt_mul_of_one_lt_right' _ (hf i)
 
-/-- If every entry is at least `1` and at least `a`, then a later partial product exceeds an
-earlier one by a factor of at least `a`. -/
-@[to_additive /-- If every entry is nonnegative and at least `a`, then a later partial sum exceeds
-an earlier one by at least `a`. -/]
+/-- If every entry is at least $`1` and at least {lean}`a`, then a later partial product exceeds an
+earlier one by a factor of at least {lean}`a`. -/
+@[to_additive /-- If every entry is nonnegative and at least {lean}`a`, then a later partial sum
+exceeds an earlier one by at least {lean}`a`. -/]
 theorem partialProd_mul_le_of_lt {M : Type*} [Monoid M] [Preorder M] [MulLeftMono M] {n : ℕ}
     {f : Fin n → M} {a : M} (hf : ∀ i, 1 ≤ f i) (ha : ∀ i, a ≤ f i) {i j : Fin (n + 1)}
     (hij : i < j) : partialProd f i * a ≤ partialProd f j := by
@@ -140,20 +145,21 @@ theorem partialProd_mul_le_of_lt {M : Type*} [Monoid M] [Preorder M] [MulLeftMon
     · exact (ih h).trans (le_mul_of_one_le_right' (hf m))
     · exact mul_le_mul_right (ha m) _
 
-/-- For entries at least `1`, the partial product through the `i`-th entry is at most the full
-product. -/
-@[to_additive /-- For nonnegative entries, the partial sum through the `i`-th entry is at most the
-full sum. -/]
+/-- For entries at least $`1`, the partial product through the {lean}`i`-th entry is at most the
+full product. -/
+@[to_additive /-- For nonnegative entries, the partial sum through the {lean}`i`-th entry is at most
+the full sum. -/]
 theorem partialProd_castSucc_mul_le {M : Type*} [Monoid M] [Preorder M] [MulLeftMono M] {n : ℕ}
     {f : Fin n → M} (hf : ∀ i, 1 ≤ f i) (i : Fin n) :
     partialProd f i.castSucc * f i ≤ partialProd f (last n) := by
   rw [← partialProd_succ]
   exact monotone_partialProd hf (le_last _)
 
-/-- In a monotone sequence `c : Fin n → R` of terms at least `1`, the `i`-th term raised to the
-power `n - i` is at most the product of the whole sequence: the `n - i` terms from position `i`
-on are at least `c i`, and the others are at least `1`. Both hypotheses are needed: `(1 / 2, 2)`
-has last term `2` above its product `1`, and `(4, 1)` has `4 ^ 2` above its product `4`. -/
+/-- In a monotone sequence {lean}`c : Fin n → R` of terms at least $`1`, the {lean}`i`-th term
+raised to the power $`n - i` is at most the product of the whole sequence: the $`n - i` terms from
+position {lean}`i` on are at least {lean}`c i`, and the others are at least $`1`. Both hypotheses
+are needed: $`(1 / 2, 2)` has last term $`2` above its product $`1`, and $`(4, 1)` has $`4^2` above
+its product $`4`. -/
 theorem pow_sub_le_prod_of_monotone {R : Type*} [CommMonoidWithZero R] [Preorder R]
     [ZeroLEOneClass R] [PosMulMono R] {n : ℕ} {c : Fin n → R} (hc1 : ∀ i, 1 ≤ c i)
     (hc : Monotone c) (i : Fin n) : c i ^ (n - i) ≤ ∏ j, c j := by
@@ -165,11 +171,11 @@ theorem pow_sub_le_prod_of_monotone {R : Type*} [CommMonoidWithZero R] [Preorder
         Finset.prod_le_prod_of_subset_of_one_le₀ (Finset.subset_univ _) (fun j _ ↦ hc0 j)
           fun j _ _ ↦ hc1 j
 
-/-- **Ordered-product root bound.** In a monotone sequence `c : Fin n → R` of terms at least `1`
-whose product is at most `B ^ k`, with `0 ≤ B` and `k ≠ 0`, every term `c i` with `i + k ≤ n` is at
-most `B`: its tail has at least `k` terms, each at least `c i`. For the sequence `(1, 2, 4, 8)`,
-with product `64 = 8 ^ 2`, this bounds the first three terms by `8`; the bound `B` itself need not
-be attained. -/
+/-- *Ordered-product root bound.* In a monotone sequence {lean}`c : Fin n → R` of terms at least
+$`1` whose product is at most $`B^k`, with $`0 \le B` and $`k \ne 0`, every term {lean}`c i` with
+$`i + k \le n` is at most {lean}`B`: its tail has at least {lean}`k` terms, each at least
+{lean}`c i`. For the sequence $`(1, 2, 4, 8)`, with product $`64 = 8^2`, this bounds the first three
+terms by $`8`; the bound {lean}`B` itself need not be attained. -/
 theorem le_of_prod_le_pow_of_monotone {R : Type*} [CommMonoidWithZero R] [LinearOrder R]
     [ZeroLEOneClass R] [PosMulStrictMono R] [MulPosMono R] {n k : ℕ} {c : Fin n → R} {B : R}
     (hc1 : ∀ i, 1 ≤ c i) (hc : Monotone c) (hB : 0 ≤ B) (hk : k ≠ 0) (hprod : ∏ j, c j ≤ B ^ k)
@@ -179,8 +185,8 @@ theorem le_of_prod_le_pow_of_monotone {R : Type*} [CommMonoidWithZero R] [Linear
       ((pow_sub_le_prod_of_monotone hc1 hc i).trans hprod)
 
 open Finset in
-/-- **Doubling bound for partial sums.** If `r n ≤ δₙᵢ + ∑_{k < n} r k` for every `n`, then
-`∑ₖ r k ≤ 2^(M−1−i)`. -/
+/-- *Doubling bound for partial sums.* If $`r n \le \delta_{ni} + \sum_{k < n} r k` for every $`n`,
+then $`\sum_k r(k) \le 2^{M-1-i}`. -/
 theorem sum_le_two_pow_of_le {α : Type*} [Semiring α] [PartialOrder α] [IsOrderedAddMonoid α]
     {M : ℕ} {r : Fin M → α} (i : Fin M)
     (hr : ∀ n : Fin M, r n ≤ (if n = i then 1 else 0) + ∑ k ∈ Iio n, r k) :
@@ -236,9 +242,9 @@ theorem sum_le_two_pow_of_le {α : Type*} [Semiring α] [PartialOrder α] [IsOrd
         rw [filter_true_of_mem fun k _ ↦ k.isLt]
     _ ≤ _ := hM
 
-/-- Monovariance of the sums of two functions over samples of size `m` gives monovariance over
-samples of every smaller size `n`: both samples are padded with the same `m - n` observations,
-which adds the same amount to each sum. -/
+/-- Monovariance of the sums of two functions over samples of size {lean}`m` gives monovariance over
+samples of every smaller size {lean}`n`: both samples are padded with the same $`m - n`
+observations, which adds the same amount to each sum. -/
 theorem monovary_sum_of_le {X A B : Type*} [AddCommMonoid A] [PartialOrder A]
     [IsOrderedCancelAddMonoid A] [AddCommMonoid B] [PartialOrder B] [IsOrderedCancelAddMonoid B]
     {f : X → A} {g : X → B} {m n : ℕ} (hnm : n ≤ m)
@@ -252,9 +258,9 @@ theorem monovary_sum_of_le {X A B : Type*} [AddCommMonoid A] [PartialOrder A]
     (j := Fin.append y fun _ : Fin k ↦ x ⟨0, hn⟩)
   simpa [Fin.sum_univ_add] using hpad (by simpa [Fin.sum_univ_add] using hxy)
 
-/-- For a sequence `a` of size `n + 2` starting with a nonnegative entry and with its last
-entry at least its penultimate entry, if `(a 0 * ∏ j, a j) ^ 2 < δ ^ (n + 3)` for nonnegative
-`δ`, some reverse pair among the first `n + 1` terms has product less than `δ`. -/
+/-- For a sequence {lean}`a` of size $`n + 2` starting with a nonnegative entry and with its last
+entry at least its penultimate entry, if {lean}`(a 0 * ∏ j, a j) ^ 2 < δ ^ (n + 3)` for nonnegative
+{lean}`δ`, some reverse pair among the first $`n + 1` terms has product less than {lean}`δ`. -/
 theorem exists_mul_rev_lt_of_prod_sq_lt {R : Type*} [CommMonoidWithZero R] [LinearOrder R]
     [ZeroLEOneClass R] [PosMulMono R] {n : ℕ} {a : Fin (n + 2) → R}
     (hlast : a (0 : Fin (n + 1)).rev.castSucc ≤ a (Fin.last (n + 1))) (ha : 0 ≤ a 0)

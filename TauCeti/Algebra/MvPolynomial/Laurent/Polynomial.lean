@@ -18,12 +18,12 @@ set_option doc.verso true
 /-!
 # Polynomials as Laurent polynomials
 
-The polynomial ring `MvPolynomial K R` embeds in the Laurent ring `TauCeti.LaurentRing R K` by
-reading natural exponents as integers. This file constructs the embedding
-{forward}`MvPolynomial.toLaurent`, identifies its image as the Laurent polynomials all of whose
-exponents are nonnegative, and proves that it exhibits the Laurent ring as the localization of the
-polynomial ring at the variables. Inverting those variables first leaves the total quotient
-unchanged.
+The polynomial ring {name}`MvPolynomial` in the variables $`K` over $`R` embeds in the Laurent ring
+{name}`TauCeti.LaurentRing` over $`R` in the variables $`K` by reading natural exponents as
+integers. This file constructs the embedding {forward}`MvPolynomial.toLaurent`, identifies its image
+as the Laurent polynomials all of whose exponents are nonnegative, and proves that it exhibits the
+Laurent ring as the localization of the polynomial ring at the variables. Inverting those variables
+first leaves the total quotient unchanged.
 
 The localization statement is what transports the theory of polynomial rings to Laurent rings. Its
 first use here is the criterion
@@ -70,8 +70,10 @@ it to define a faithful Laurent chart.
 ## Implementation notes
 
 The definitions follow the one-variable case in Mathlib: {forward}`MvPolynomial.toLaurent` is the
-analogue of `Polynomial.toLaurent`, and the algebra structure and the localization statement are the
-analogues of `LaurentPolynomial.algebraPolynomial` and `LaurentPolynomial.isLocalization`.
+analogue of {name (scope := "Mathlib.Algebra.Polynomial.Laurent")}`Polynomial.toLaurent`, and the
+algebra structure and the localization statement are the analogues of
+{name (scope := "Mathlib.Algebra.Polynomial.Laurent")}`LaurentPolynomial.algebraPolynomial` and
+{name (scope := "Mathlib.Algebra.Polynomial.Laurent")}`LaurentPolynomial.isLocalization`.
 
 ## References
 

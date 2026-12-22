@@ -9,20 +9,22 @@ public import TauCeti.Algebra.NilHecke.GradedSimple
 public import TauCeti.RingTheory.GradedAlgebra.TensorProduct
 import Mathlib.Algebra.Central.TensorProduct
 
+set_option doc.verso true
+
 /-!
 # Symmetric augmentation on graded simple parabolic nilHecke modules
 
-Give `NHₙ ⊗ NHₘ` the unsigned total grading. Every graded simple module is bounded below,
-and the symmetric augmentation ideals of both blocks act by zero. Thus the central
-characters relevant to graded simple parabolic modules are the augmentation characters.
-These annihilation statements are the input for descending their actions to the tensor
-product of the two coinvariant matrix algebras.
+Give $`\mathrm{NH}_n \otimes \mathrm{NH}_m` the unsigned total grading. Every graded simple module
+is bounded below, and the symmetric augmentation ideals of both blocks act by zero. Thus the central
+characters relevant to graded simple parabolic modules are the augmentation characters. These
+annihilation statements are the input for descending their actions to the tensor product of the two
+coinvariant matrix algebras.
 
 All statements hold over arbitrary commutative rings and include empty blocks.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2 and Proposition 3.11, for simple modules and parabolic restriction.
 -/
 

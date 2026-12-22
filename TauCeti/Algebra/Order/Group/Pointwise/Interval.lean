@@ -6,28 +6,32 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Order.Group.Pointwise.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise sums, iterated sumsets, reciprocals and affine reparametrizations of intervals
 
-`Set.Icc_mul_Icc_of_semilatticeSup` and `Set.Icc_add_Icc_of_semilatticeSup` identify the
-pointwise product and sum of two nonempty closed intervals with the interval obtained by
-combining their endpoints.
+{forward}`Set.Icc_mul_Icc_of_semilatticeSup` and {forward}`Set.Icc_add_Icc_of_semilatticeSup`
+identify the pointwise product and sum of two nonempty closed intervals with the interval obtained
+by combining their endpoints.
 
-`Set.nsmul_Icc_subset` bounds the `k`-fold sumset of `[a, b]` by `[k • a, k • b]`,
-using only a preorder and monotonicity of addition on both sides.
+{forward}`Set.nsmul_Icc_subset` bounds the $`k`-fold sumset of $`[a, b]` by
+$`[k \cdot a, k \cdot b]`, using only a preorder and monotonicity of addition on both sides.
 
-In an ordered field, for `a < b` the affine reparametrization `s ↦ a + s (b - a)` maps `(0, 1)`
-bijectively onto `(a, b)` (`Set.bijOn_add_mul_sub_Ioo`); it reindexes sums over the times of a
-path on `[0, 1]` by the parameters of a segment.
-`Set.Icc_subset_preimage_affine_iff` transports containment of a closed interval under a positive
-affine map to containment of the interval between the transformed endpoints.
+In an ordered field, for $`a < b` the affine reparametrization $`s \mapsto a + s (b - a)` maps
+$`(0, 1)` bijectively onto $`(a, b)` ({forward}`Set.bijOn_add_mul_sub_Ioo`); it reindexes sums over
+the times of a path on $`[0, 1]` by the parameters of a segment.
+{forward}`Set.Icc_subset_preimage_affine_iff` transports containment of a closed interval under a
+positive affine map to containment of the interval between the transformed endpoints.
 
 In a linearly ordered division ring, the reciprocals of a closed interval with positive endpoints
 form the closed interval between the reciprocals of its endpoints, in reverse order
-(`Set.image_inv_Icc_of_pos`), and the reciprocals of an unordered closed interval not containing
-`0` form the unordered closed interval between the reciprocals of its endpoints
-(`Set.image_inv_uIcc_of_notMem`). Mathlib's `Set.image_inv_Icc` is the ordered-group version.
+({forward}`Set.image_inv_Icc_of_pos`), and the reciprocals of an unordered closed interval not
+containing $`0` form the unordered closed interval between the reciprocals of its endpoints
+({forward}`Set.image_inv_uIcc_of_notMem`). Mathlib's {name}`Set.image_inv_Icc` is the ordered-group
+version.
 -/
 
 public section
@@ -44,7 +48,7 @@ theorem Icc_subset_preimage_affine_iff {K : Type*} [DivisionSemiring K] [Partial
     Icc c d ⊆ (a * · + b) ⁻¹' s ↔ Icc (a * c + b) (a * d + b) ⊆ s := by
   rw [← image_subset_iff, image_affine_Icc ha]
 
-/-- The `k`-fold sumset of a closed interval lies between the corresponding multiples of its
+/-- The {lean}`k`-fold sumset of a closed interval lies between the corresponding multiples of its
 endpoints. -/
 theorem nsmul_Icc_subset {A : Type*} [AddMonoid A] [Preorder A] [AddLeftMono A]
     [AddRightMono A] (a b : A) (k : ℕ) : k • Icc a b ⊆ Icc (k • a) (k • b) := by
@@ -68,7 +72,7 @@ theorem image_inv_Icc_of_pos {K : Type*} [DivisionRing K] [LinearOrder K]
       fun hx' ↦ ((inv_pos.2 hb).trans_le hx'.1).not_ge hx
 
 /-- In a linearly ordered division ring, the reciprocals of an unordered closed interval not
-containing `0` form the unordered closed interval between the reciprocals of its endpoints. -/
+containing $`0` form the unordered closed interval between the reciprocals of its endpoints. -/
 theorem image_inv_uIcc_of_notMem {K : Type*} [DivisionRing K] [LinearOrder K]
     [IsStrictOrderedRing K] {a b : K} (h : (0 : K) ∉ [[a, b]]) :
     Inv.inv '' [[a, b]] = [[a⁻¹, b⁻¹]] := by
@@ -86,8 +90,8 @@ theorem image_inv_uIcc_of_notMem {K : Type*} [DivisionRing K] [LinearOrder K]
     ← uIcc_of_le (inv_anti₀ (neg_pos.2 hb) (neg_le_neg hab)), image_neg_uIcc]
   simp only [inv_neg, neg_neg]
 
-/-- For `a < b`, the affine reparametrization `s ↦ a + s (b - a)` maps `(0, 1)` bijectively onto
-`(a, b)`. -/
+/-- For $`a < b`, the affine reparametrization $`s \mapsto a + s (b - a)` maps $`(0, 1)` bijectively
+onto $`(a, b)`. -/
 theorem bijOn_add_mul_sub_Ioo {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {a b : K} (hab : a < b) : BijOn (fun s : K ↦ a + s * (b - a)) (Ioo 0 1) (Ioo a b) := by
   have hd : 0 < b - a := sub_pos.2 hab

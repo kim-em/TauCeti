@@ -10,27 +10,34 @@ public import Mathlib.Algebra.Order.Antidiag.Finsupp
 public import Mathlib.Data.Finsupp.Antidiagonal
 public import Mathlib.SetTheory.Cardinal.Finite
 import Mathlib.Data.Finsupp.SMulWithZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Decompositions into multiples of fixed exponents
 
-For finitely many nonzero exponents `eₖ : σ →₀ ℕ`, the decompositions `t = ∑ₖ mₖ eₖ` with natural
-numbers `mₖ` correspond, by `m ↦ (mₖ eₖ)ₖ`, to the elements of the finitely supported antidiagonal
-of `t` whose `k`-th entry is a multiple of `eₖ`. Such decompositions are counted by the
-coefficients of the inverse of `∏ₖ (1 - X^(eₖ))`.
+For finitely many nonzero exponents $`e_k`, finitely supported functions from $`\sigma` to
+$`\mathbb{N}`, the decompositions $`t = \sum_k m_k e_k` with natural numbers $`m_k` correspond, by
+$`m \mapsto (m_k e_k)_k`, to the elements of the finitely supported antidiagonal of $`t` whose
+$`k`-th entry is a multiple of $`e_k`. Such decompositions are counted by the coefficients of the
+inverse of $`\prod_k (1 - X^{e_k})`.
 
 ## Main results
 
-* `Finset.natCard_eq_card_filter_finsuppAntidiag`: the number of decompositions `t = ∑ₖ mₖ eₖ` is
-  the number of elements of `univ.finsuppAntidiag t` whose entries are multiples of the `eₖ`.
+* {forward}`Finset.natCard_eq_card_filter_finsuppAntidiag`: the number of decompositions
+  $`t = \sum_k m_k e_k` is the number of elements of
+  $`\operatorname{finsuppAntidiag}(\operatorname{univ}, t)` whose entries are multiples of the
+  $`e_k`.
 -/
 
 public section
 
 namespace Finset
 
-/-- **Decompositions into multiples**: for nonzero exponents `eₖ`, the decompositions
-`t = ∑ₖ mₖ eₖ` match the families of multiples of the `eₖ` summing to `t`, by `m ↦ (mₖ eₖ)ₖ`. -/
+/-- *Decompositions into multiples*: for nonzero exponents $`e_k`, the decompositions
+$`t = \sum_k m_k e_k` match the families of multiples of the $`e_k` summing to {lean}`t`, by
+$`m \mapsto (m_k e_k)_k`. -/
 theorem natCard_eq_card_filter_finsuppAntidiag {ι σ : Type*} [Fintype ι] [DecidableEq ι]
     [DecidableEq σ] {e : ι → σ →₀ ℕ} (he : ∀ k, e k ≠ 0) (t : σ →₀ ℕ) :
     Nat.card {m : ι → ℕ // ∑ k, m k • e k = t} =

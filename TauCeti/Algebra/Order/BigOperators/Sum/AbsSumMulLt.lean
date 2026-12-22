@@ -8,13 +8,16 @@ module
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Algebra.Order.Ring.Abs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted sums of bounded numbers
 
-A weighted sum `∑ i, e i * x i` with total absolute weight `∑ i, |e i| ≤ 1`, of numbers `x i` of
-absolute value less than `c`, has absolute value less than `c`
-(`TauCeti.abs_sum_mul_lt_of_sum_abs_le_one`).
+A weighted sum $`\sum_i e(i) \, x(i)` with total absolute weight $`\sum_i |e(i)| \le 1`, of numbers
+$`x(i)` of absolute value less than $`c`, has absolute value less than $`c`
+({forward}`TauCeti.abs_sum_mul_lt_of_sum_abs_le_one`).
 -/
 
 public section
@@ -26,7 +29,7 @@ open Finset
 variable {ι R : Type*} [Fintype ι] [Ring R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- A weighted sum with total absolute weight at most one of numbers of absolute value less than
-`c` has absolute value less than `c`. -/
+{lean}`c` has absolute value less than {lean}`c`. -/
 theorem abs_sum_mul_lt_of_sum_abs_le_one {c : R} (hc : 0 < c) (e x : ι → R)
     (he : ∑ i, |e i| ≤ 1) (hx : ∀ i, |x i| < c) : |∑ i, e i * x i| < c := by
   by_cases hzero : ∀ i, e i = 0

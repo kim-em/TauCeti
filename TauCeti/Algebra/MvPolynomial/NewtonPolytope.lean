@@ -22,78 +22,91 @@ import TauCeti.Algebra.Ring.IsFormallyReal
 import TauCeti.Algebra.Ring.SumsOfSquares
 import TauCeti.Analysis.Convex.Extreme
 import TauCeti.LinearAlgebra.AffineSpace.Span
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Newton polytope of a multivariate polynomial
 
-An exponent `α : σ →₀ ℕ` of a multivariate polynomial is a point `(α_j)_j` of the real vector
-space `σ → ℝ` (`TauCeti.exponentVector`), and the **Newton polytope** of `f` is the convex hull
-of the exponents of the monomials of `f` with nonzero coefficient (`MvPolynomial.newtonPolytope`).
+An exponent $`\alpha`, a finitely supported function from $`\sigma` to $`\mathbb{N}`, of a
+multivariate polynomial is a point $`(\alpha_j)_j` of the real vector space $`\sigma \to \mathbb{R}`
+({name}`TauCeti.exponentVector`), and the *Newton polytope* of $`f` is the convex hull of the
+exponents of the monomials of $`f` with nonzero coefficient
+({forward}`MvPolynomial.newtonPolytope`).
 
 The first main result is Reznick's theorem on the Newton polytope of a sum of squares
-(`MvPolynomial.two_smul_exponentVector_mem_newtonPolytope`): if `f = ∑_{i ∈ s} qᵢ²` over a
-formally real coefficient semiring, such as `ℝ`, then twice every exponent of every `qᵢ` lies in
-the Newton polytope of `f`, so the Newton polytope of each `qᵢ` lies in half that of `f`
-(`MvPolynomial.two_smul_newtonPolytope_subset`). Comparing coordinate sums, twice the total degree
-of each `qᵢ` is at most that of `f` (`MvPolynomial.two_mul_totalDegree_le_totalDegree_sum_sq`).
+({forward}`MvPolynomial.two_smul_exponentVector_mem_newtonPolytope`): if $`f = \sum_{i \in s} q_i^2`
+over a formally real coefficient semiring, such as $`\mathbb{R}`, then twice every exponent of every
+$`q_i` lies in the Newton polytope of $`f`, so the Newton polytope of each $`q_i` lies in half that
+of $`f` ({forward}`MvPolynomial.two_smul_newtonPolytope_subset`). Comparing coordinate sums, twice
+the total degree of each $`q_i` is at most that of $`f`
+({forward}`MvPolynomial.two_mul_totalDegree_le_totalDegree_sum_sq`).
 
 As a consequence, a square monomial factor can be cancelled from a sum of squares
-(`MvPolynomial.isSumSq_monomial_sq_mul_iff`): if `(x^α)² g = ∑ₖ qₖ²`, twice every exponent of
-every `qₖ` lies in the Newton polytope of `(x^α)² g`, whose points are at least `2α`, so `x^α`
-divides every `qₖ` and cancelling `(x^α)²` writes `g` as a sum of squares.
+({forward}`MvPolynomial.isSumSq_monomial_sq_mul_iff`): if $`(x^{\alpha})^2 g = \sum_k q_k^2`, twice
+every exponent of every $`q_k` lies in the Newton polytope of $`(x^{\alpha})^2 g`, whose points are
+at least $`2\alpha`, so $`x^{\alpha}` divides every $`q_k` and cancelling $`(x^{\alpha})^2` writes
+$`g` as a sum of squares.
 
-The second main result is **Ostrowski's theorem** (`MvPolynomial.newtonPolytope_mul`): over a
-commutative semiring without zero divisors, the Newton polytope of `f g` is the Minkowski sum of
-those of `f` and `g`. The inclusion `⊆` holds over every commutative semiring
-(`MvPolynomial.newtonPolytope_mul_subset`). If `a` is an exponent of `f`, `b` is an exponent of
-`g` and `a + b` is an extreme point of the sum, the coefficient of `f g` at `a + b` is `f_a g_b`
-(`MvPolynomial.coeff_mul_of_mem_extremePoints`), which gives the reverse inclusion by the
-Krein-Milman theorem. A consequence is the segment criterion
-(`MvPolynomial.irreducible_of_newtonPolytope_eq_segment`): over a field, a polynomial is
-irreducible if no variable divides it and its Newton polytope is a segment between distinct
-exponent vectors whose only lattice points are its endpoints.
+The second main result is *Ostrowski's theorem* ({forward}`MvPolynomial.newtonPolytope_mul`): over a
+commutative semiring without zero divisors, the Newton polytope of $`f g` is the Minkowski sum of
+those of $`f` and $`g`. The inclusion $`\subseteq` holds over every commutative semiring
+({forward}`MvPolynomial.newtonPolytope_mul_subset`). If $`a` is an exponent of $`f`, $`b` is an
+exponent of $`g` and $`a + b` is an extreme point of the sum, the coefficient of $`f g` at $`a + b`
+is $`f_a g_b` ({forward}`MvPolynomial.coeff_mul_of_mem_extremePoints`), which gives the reverse
+inclusion by the Krein-Milman theorem. A consequence is the segment criterion
+({forward}`MvPolynomial.irreducible_of_newtonPolytope_eq_segment`): over a field, a polynomial is
+irreducible if no variable divides it and its Newton polytope is a segment between distinct exponent
+vectors whose only lattice points are its endpoints.
 
 ## Main definitions
 
-* `MvPolynomial.newtonPolytope f`: the convex hull of the exponents of `f`.
+* {forward}`MvPolynomial.newtonPolytope` $`f`: the convex hull of the exponents of $`f`.
 
 ## Main results
 
-* `MvPolynomial.newtonPolytope_subset_iff`: a convex set contains the Newton polytope of `f`
-  exactly when it contains every exponent of `f`.
-* `MvPolynomial.newtonPolytope_eq_empty_iff`: the Newton polytope of `f` is empty exactly when
-  `f = 0`.
-* `MvPolynomial.newtonPolytope_mul_subset`: `New(f g) ⊆ New(f) + New(g)`.
-* `MvPolynomial.coeff_mul_of_mem_extremePoints`: if `a` is an exponent of `f`, `b` is an exponent
-  of `g` and `a + b` is an extreme point of `New(f) + New(g)`, the coefficient of `f g` at `a + b`
-  is `f_a g_b`.
-* `MvPolynomial.newtonPolytope_mul`: Ostrowski's theorem `New(f g) = New(f) + New(g)`, without
-  zero divisors.
-* `MvPolynomial.newtonPolytope_pow`: `New(fⁿ) = n • New(f)` for `f ≠ 0`, without zero divisors.
-* `MvPolynomial.vectorSpan_newtonPolytope_mul`: the direction space of `New(f g)` is the sum of
-  those of `New(f)` and `New(g)` for `f, g ≠ 0`, without zero divisors.
-* `MvPolynomial.irreducible_of_newtonPolytope_eq_segment`: the segment criterion for
+* {forward}`MvPolynomial.newtonPolytope_subset_iff`: a convex set contains the Newton polytope of
+  $`f` exactly when it contains every exponent of $`f`.
+* {forward}`MvPolynomial.newtonPolytope_eq_empty_iff`: the Newton polytope of $`f` is empty exactly
+  when $`f = 0`.
+* {forward}`MvPolynomial.newtonPolytope_mul_subset`:
+  $`\operatorname{New}(f g) \subseteq \operatorname{New}(f) + \operatorname{New}(g)`.
+* {forward}`MvPolynomial.coeff_mul_of_mem_extremePoints`: if $`a` is an exponent of $`f`, $`b` is an
+  exponent of $`g` and $`a + b` is an extreme point of
+  $`\operatorname{New}(f) + \operatorname{New}(g)`, the coefficient of $`f g` at $`a + b` is
+  $`f_a g_b`.
+* {forward}`MvPolynomial.newtonPolytope_mul`: Ostrowski's theorem
+  $`\operatorname{New}(f g) = \operatorname{New}(f) + \operatorname{New}(g)`, without zero divisors.
+* {forward}`MvPolynomial.newtonPolytope_pow`:
+  $`\operatorname{New}(f^n) = n \cdot \operatorname{New}(f)` for $`f \ne 0`, without zero divisors.
+* {forward}`MvPolynomial.vectorSpan_newtonPolytope_mul`: the direction space of
+  $`\operatorname{New}(f g)` is the sum of those of $`\operatorname{New}(f)` and
+  $`\operatorname{New}(g)` for $`f, g \ne 0`, without zero divisors.
+* {forward}`MvPolynomial.irreducible_of_newtonPolytope_eq_segment`: the segment criterion for
   irreducibility over a field.
-* `MvPolynomial.coeff_sum_sq_of_mem_extremePoints`: the coefficient of `x^(β + β)` in a sum of
-  squares, at an extreme exponent `β`.
-* `MvPolynomial.two_smul_exponentVector_mem_newtonPolytope`: twice an exponent of a summand of a
-  sum of squares lies in the Newton polytope of the sum.
-* `MvPolynomial.two_smul_newtonPolytope_subset`: `New(qₖ) ⊆ ½ New(∑ qᵢ²)`.
-* `MvPolynomial.two_mul_totalDegree_le_totalDegree_sum_sq`: twice the total degree of each
-  polynomial `qₖ` squared in `∑ᵢ qᵢ²` is at most the total degree of the sum.
-* `MvPolynomial.isHomogeneous_of_isHomogeneous_sum_sq`: if `∑ qᵢ²` is a form of degree `2d`, every
-  `qₖ` is a form of degree `d`.
-* `MvPolynomial.isSumSq_monomial_sq_mul_iff`, `MvPolynomial.isSumSq_X_sq_mul_iff`: over a formally
-  real coefficient semiring, `(x^α)² g` and `xᵢ² g` are sums of squares exactly when `g` is.
+* {forward}`MvPolynomial.coeff_sum_sq_of_mem_extremePoints`: the coefficient of $`x^{\beta + \beta}`
+  in a sum of squares, at an extreme exponent $`\beta`.
+* {forward}`MvPolynomial.two_smul_exponentVector_mem_newtonPolytope`: twice an exponent of a summand
+  of a sum of squares lies in the Newton polytope of the sum.
+* {forward}`MvPolynomial.two_smul_newtonPolytope_subset`:
+  $`\operatorname{New}(q_k) \subseteq \frac{1}{2} \operatorname{New}\left(\sum q_i^2\right)`.
+* {forward}`MvPolynomial.two_mul_totalDegree_le_totalDegree_sum_sq`: twice the total degree of each
+  polynomial $`q_k` squared in $`\sum_i q_i^2` is at most the total degree of the sum.
+* {forward}`MvPolynomial.isHomogeneous_of_isHomogeneous_sum_sq`: if $`\sum q_i^2` is a form of
+  degree $`2d`, every $`q_k` is a form of degree $`d`.
+* {forward}`MvPolynomial.isSumSq_monomial_sq_mul_iff`, {forward}`MvPolynomial.isSumSq_X_sq_mul_iff`:
+  over a formally real coefficient semiring, $`(x^{\alpha})^2 g` and $`x_i^2 g` are sums of squares
+  exactly when $`g` is.
 
 ## References
 
-* A. Schinzel, *Polynomials with Special Regard to Reducibility*, Encyclopedia of Mathematics
+* A. Schinzel, _Polynomials with Special Regard to Reducibility_, Encyclopedia of Mathematics
   and its Applications 77, Cambridge University Press, 2000, §1.10, Theorem 18 and Corollary 3,
   p. 89, Corollary 5, p. 90.
 
-* B. Reznick, *Extremal psd forms with few terms*, Duke Math. J. 45 (1978), 363–374.
-* B. Reznick, *Some concrete aspects of Hilbert's 17th problem*, in *Real algebraic geometry and
+* B. Reznick, _Extremal psd forms with few terms_, Duke Math. J. 45 (1978), 363–374.
+* B. Reznick, _Some concrete aspects of Hilbert's 17th problem_, in *Real algebraic geometry and
   ordered structures*, Contemp. Math. 253 (2000), 251–272, §5b.
 -/
 
@@ -108,8 +121,8 @@ open TauCeti
 
 variable {σ R : Type*} [CommSemiring R]
 
-/-- The Newton polytope of `f`: the convex hull in `σ → ℝ` of the exponents of the monomials of
-`f` with nonzero coefficient. -/
+/-- The Newton polytope of {lean}`f`: the convex hull in $`\sigma \to \mathbb{R}` of the exponents
+of the monomials of {lean}`f` with nonzero coefficient. -/
 noncomputable def newtonPolytope (f : MvPolynomial σ R) : Set (σ → ℝ) :=
   convexHull ℝ (exponentVector '' (f.support : Set (σ →₀ ℕ)))
 
@@ -121,14 +134,14 @@ theorem convex_newtonPolytope (f : MvPolynomial σ R) : Convex ℝ (newtonPolyto
   rw [newtonPolytope_def]
   exact convex_convexHull ℝ _
 
-/-- Every exponent of `f` lies in its Newton polytope. -/
+/-- Every exponent of {lean}`f` lies in its Newton polytope. -/
 theorem exponentVector_mem_newtonPolytope {f : MvPolynomial σ R} {α : σ →₀ ℕ}
     (hα : α ∈ f.support) : exponentVector α ∈ newtonPolytope f := by
   rw [newtonPolytope_def]
   exact subset_convexHull ℝ _ (Set.mem_image_of_mem _ hα)
 
-/-- A convex set contains the Newton polytope of `f` exactly when it contains every exponent of
-`f`. -/
+/-- A convex set contains the Newton polytope of {lean}`f` exactly when it contains every exponent
+of {lean}`f`. -/
 theorem newtonPolytope_subset_iff {f : MvPolynomial σ R} {C : Set (σ → ℝ)} (hC : Convex ℝ C) :
     newtonPolytope f ⊆ C ↔ ∀ α ∈ f.support, exponentVector α ∈ C := by
   simp [newtonPolytope_def, hC.convexHull_subset_iff, Set.subset_def]
@@ -148,14 +161,14 @@ theorem newtonPolytope_zero : newtonPolytope (0 : MvPolynomial σ R) = ∅ := by
 theorem newtonPolytope_eq_empty_iff {f : MvPolynomial σ R} : newtonPolytope f = ∅ ↔ f = 0 := by
   simp [newtonPolytope_def]
 
-/-- The Newton polytope of `f` is nonempty exactly when `f ≠ 0`. -/
+/-- The Newton polytope of {lean}`f` is nonempty exactly when $`f \ne 0`. -/
 @[simp]
 theorem newtonPolytope_nonempty_iff {f : MvPolynomial σ R} :
     (newtonPolytope f).Nonempty ↔ f ≠ 0 := by
   rw [← Set.ne_empty_iff_nonempty, Ne, newtonPolytope_eq_empty_iff]
 
-/-- The Newton polytope of a monomial `r x^α` with `r ≠ 0` is the single point
-`exponentVector α`. -/
+/-- The Newton polytope of a monomial $`r x^{\alpha}` with $`r \ne 0` is the single point
+{lean}`exponentVector α`. -/
 theorem newtonPolytope_monomial {α : σ →₀ ℕ} {r : R} (hr : r ≠ 0) :
     newtonPolytope (monomial α r) = {exponentVector α} := by
   classical
@@ -175,9 +188,10 @@ theorem newtonPolytope_mul_subset (f g : MvPolynomial σ R) :
   exact Set.add_mem_add (exponentVector_mem_newtonPolytope ha)
     (exponentVector_mem_newtonPolytope hb)
 
-/-- **Coefficients at extreme points** (Schinzel, §1.10, Corollary 3, p. 89): if `a` and `b` are
-exponents of `f` and `g` and `a + b` is an extreme point of `New(f) + New(g)`, the coefficient of
-`f g` at `a + b` is the product of the coefficients of `f` at `a` and of `g` at `b`. -/
+/-- *Coefficients at extreme points* (Schinzel, §1.10, Corollary 3, p. 89): if {lean}`a` and
+{lean}`b` are exponents of {lean}`f` and {lean}`g` and $`a + b` is an extreme point of
+$`\operatorname{New}(f) + \operatorname{New}(g)`, the coefficient of $`f g` at $`a + b` is the
+product of the coefficients of {lean}`f` at {lean}`a` and of {lean}`g` at {lean}`b`. -/
 theorem coeff_mul_of_mem_extremePoints {f g : MvPolynomial σ R} {a b : σ →₀ ℕ}
     (ha : a ∈ f.support) (hb : b ∈ g.support)
     (h : exponentVector (a + b) ∈ (newtonPolytope f + newtonPolytope g).extremePoints ℝ) :
@@ -191,7 +205,7 @@ theorem coeff_mul_of_mem_extremePoints {f g : MvPolynomial σ R} {a b : σ →�
     (by rw [← map_add, ← map_add, he])
   exact ⟨exponentVector_injective h₁, exponentVector_injective h₂⟩
 
-/-- **Ostrowski's theorem** (Schinzel, §1.10, Theorem 18, p. 89, for Laurent polynomials over a
+/-- *Ostrowski's theorem* (Schinzel, §1.10, Theorem 18, p. 89, for Laurent polynomials over a
 field): over a commutative semiring without zero divisors, the Newton polytope of a product is the
 Minkowski sum of the Newton polytopes. -/
 @[simp]
@@ -216,7 +230,7 @@ theorem newtonPolytope_mul [NoZeroDivisors R] (f g : MvPolynomial σ R) :
   rw [coeff_mul_of_mem_extremePoints ha hb hv]
   exact mul_ne_zero (mem_support_iff.1 ha) (mem_support_iff.1 hb)
 
-/-- The Newton polytope of `1` over a nontrivial semiring is the origin. -/
+/-- The Newton polytope of $`1` over a nontrivial semiring is the origin. -/
 @[simp]
 theorem newtonPolytope_one [Nontrivial R] : newtonPolytope (1 : MvPolynomial σ R) = {0} := by
   rw [← C_1, C_apply, newtonPolytope_monomial one_ne_zero, map_zero]
@@ -235,7 +249,7 @@ theorem newtonPolytope_pow [NoZeroDivisors R] {f : MvPolynomial σ R} (hf : f �
     rw [pow_succ, newtonPolytope_mul, ih, Nat.cast_succ,
       (convex_newtonPolytope f).add_smul n.cast_nonneg zero_le_one, one_smul]
 
-/-- **The direction space of a product** (Schinzel, §1.10, Corollary 5, p. 90): over a commutative
+/-- *The direction space of a product* (Schinzel, §1.10, Corollary 5, p. 90): over a commutative
 semiring without zero divisors, the direction space of the Newton polytope of a product of
 nonzero polynomials is the sum of the direction spaces of the Newton polytopes of the factors. -/
 theorem vectorSpan_newtonPolytope_mul [NoZeroDivisors R] {f g : MvPolynomial σ R} (hf : f ≠ 0)
@@ -245,11 +259,11 @@ theorem vectorSpan_newtonPolytope_mul [NoZeroDivisors R] {f g : MvPolynomial σ 
   rw [newtonPolytope_mul,
     vectorSpan_add (newtonPolytope_nonempty_iff.2 hf) (newtonPolytope_nonempty_iff.2 hg)]
 
-/-- **The segment criterion** (a corollary of Ostrowski's theorem: Schinzel, §1.10, Theorem 18,
-p. 89): over a field, a polynomial whose Newton polytope is a segment between the distinct exponent
-vectors of `a` and `b`, with no lattice points other than its endpoints, and which no variable
-divides, is irreducible. For example `x² + y³` is irreducible. The lattice condition fails for
-`x² - y² = (x - y)(x + y)`, and the divisibility condition for `xy + x = x(y + 1)`. -/
+/-- *The segment criterion* (a corollary of Ostrowski's theorem: Schinzel, §1.10, Theorem 18, p.
+89): over a field, a polynomial whose Newton polytope is a segment between the distinct exponent
+vectors of {lean}`a` and {lean}`b`, with no lattice points other than its endpoints, and which no
+variable divides, is irreducible. For example $`x^2 + y^3` is irreducible. The lattice condition
+fails for $`x^2 - y^2 = (x - y)(x + y)`, and the divisibility condition for $`xy + x = x(y + 1)`. -/
 theorem irreducible_of_newtonPolytope_eq_segment {K : Type*} [Field K] {f : MvPolynomial σ K}
     {a b : σ →₀ ℕ} (hab : a ≠ b)
     (hf : newtonPolytope f = segment ℝ (exponentVector a) (exponentVector b))
@@ -283,9 +297,10 @@ theorem irreducible_of_newtonPolytope_eq_segment {K : Type*} [Field K] {f : MvPo
     · exact Or.inr (isUnit_of_subsingleton_support (right_ne_zero_of_mul hf0) hs
         fun i hi ↦ hX i (dvd_mul_of_dvd_right hi g))
 
-/-- Let the set `T` contain the exponents of all the polynomials `q i`, `i ∈ s`. If the exponent
-`β` is an extreme point of `T`, the monomial `x^(β + β)` arises in `∑ i ∈ s, q i ^ 2` only as the
-square of the monomials `x^β`: its coefficient is `∑ i ∈ s, (q i).coeff β ^ 2`. -/
+/-- Let the set {lean}`T` contain the exponents of all the polynomials $`q(i)`, $`i \in s`. If the
+exponent {lean}`β` is an extreme point of {lean}`T`, the monomial $`x^{\beta + \beta}` arises in
+{lean}`∑ i ∈ s, q i ^ 2` only as the square of the monomials $`x^{\beta}`: its coefficient is
+{lean}`∑ i ∈ s, (q i).coeff β ^ 2`. -/
 theorem coeff_sum_sq_of_mem_extremePoints {ι : Type*} (s : Finset ι) (q : ι → MvPolynomial σ R)
     {T : Set (σ → ℝ)} (hT : ∀ i ∈ s, ∀ γ ∈ (q i).support, exponentVector γ ∈ T) {β : σ →₀ ℕ}
     (hβ : exponentVector β ∈ T.extremePoints ℝ) :
@@ -299,9 +314,10 @@ theorem coeff_sum_sq_of_mem_extremePoints {ι : Type*} (s : Finset ι) (q : ι �
   obtain ⟨ha', hb'⟩ := (mem_extremePoints.1 hβ).2 _ (hT i hi a ha) _ (hT i hi b hb) hmid
   exact ⟨exponentVector_injective ha', exponentVector_injective hb'⟩
 
-/-- **Reznick's theorem on Newton polytopes.** Over a formally real coefficient semiring, such as
-`ℝ`, if `f = ∑_{i ∈ s} qᵢ²` then twice every exponent of every `qₖ`, `k ∈ s`, lies in the Newton
-polytope of `f` (Reznick 1978, as quoted in Reznick 2000, §5b, there for forms). -/
+/-- *Reznick's theorem on Newton polytopes.* Over a formally real coefficient semiring, such as
+$`\mathbb{R}`, if $`f = \sum_{i \in s} q_i^2` then twice every exponent of every $`q_k`, $`k \in s`,
+lies in the Newton polytope of $`f` (Reznick 1978, as quoted in Reznick 2000, §5b, there for forms).
+-/
 theorem two_smul_exponentVector_mem_newtonPolytope [IsFormallyReal R] {ι : Type*} (s : Finset ι)
     (q : ι → MvPolynomial σ R) {k : ι} (hk : k ∈ s) {α : σ →₀ ℕ} (hα : α ∈ (q k).support) :
     (2 : ℝ) • exponentVector α ∈ newtonPolytope (∑ i ∈ s, q i ^ 2) := by
@@ -335,9 +351,9 @@ theorem two_smul_exponentVector_mem_newtonPolytope [IsFormallyReal R] {ι : Type
   rw [convexHull_smul]
   exact Set.smul_mem_smul_set hαN
 
-/-- **Reznick's theorem on Newton polytopes**, as an inclusion of polytopes: over a formally real
-coefficient semiring, the Newton polytope of each summand `qₖ` of `f = ∑_{i ∈ s} qᵢ²` lies in half
-the Newton polytope of `f`. -/
+/-- *Reznick's theorem on Newton polytopes*, as an inclusion of polytopes: over a formally real
+coefficient semiring, the Newton polytope of each summand $`q_k` of $`f = \sum_{i \in s} q_i^2` lies
+in half the Newton polytope of $`f`. -/
 theorem two_smul_newtonPolytope_subset [IsFormallyReal R] {ι : Type*} (s : Finset ι)
     (q : ι → MvPolynomial σ R) {k : ι} (hk : k ∈ s) :
     (2 : ℝ) • newtonPolytope (q k) ⊆ newtonPolytope (∑ i ∈ s, q i ^ 2) := by
@@ -346,9 +362,9 @@ theorem two_smul_newtonPolytope_subset [IsFormallyReal R] {ι : Type*} (s : Fins
       Set.mem_preimage.2 (two_smul_exponentVector_mem_newtonPolytope s q hk hα)
   exact Set.smul_set_subset_iff.2 fun x hx ↦ Set.mem_preimage.1 (h hx)
 
-/-- Over a formally real coefficient semiring, such as `ℝ`, twice the total degree of each
-polynomial `qₖ` squared in `∑_{i ∈ s} qᵢ²` is at most the total degree of the sum. The variables
-need not be finite. -/
+/-- Over a formally real coefficient semiring, such as $`\mathbb{R}`, twice the total degree of each
+polynomial $`q_k` squared in $`\sum_{i \in s} q_i^2` is at most the total degree of the sum. The
+variables need not be finite. -/
 theorem two_mul_totalDegree_le_totalDegree_sum_sq [IsFormallyReal R] {ι : Type*} (s : Finset ι)
     (q : ι → MvPolynomial σ R) {k : ι} (hk : k ∈ s) :
     2 * (q k).totalDegree ≤ (∑ i ∈ s, q i ^ 2).totalDegree := by
@@ -383,10 +399,10 @@ theorem two_mul_totalDegree_le_totalDegree_sum_sq [IsFormallyReal R] {ι : Type*
   simp only [Pi.smul_apply, exponentVector_apply, smul_eq_mul, ← Finset.mul_sum] at h2
   exact_mod_cast h2
 
-/-- Over a formally real coefficient semiring, such as `ℝ`, if `∑_{i ∈ s} qᵢ²` is a form of degree
-`2d`, then every summand `qₖ`, `k ∈ s`, is a form of degree `d`: twice each exponent of `qₖ` lies
-in the Newton polytope of the sum, and so in the hyperplane of the exponent vectors of degree
-`2d`. -/
+/-- Over a formally real coefficient semiring, such as $`\mathbb{R}`, if $`\sum_{i \in s} q_i^2` is
+a form of degree $`2d`, then every summand $`q_k`, $`k \in s`, is a form of degree {lean}`d`: twice
+each exponent of $`q_k` lies in the Newton polytope of the sum, and so in the hyperplane of the
+exponent vectors of degree $`2d`. -/
 theorem isHomogeneous_of_isHomogeneous_sum_sq [IsFormallyReal R] {ι : Type*} (s : Finset ι)
     (q : ι → MvPolynomial σ R) {d : ℕ} (h : (∑ i ∈ s, q i ^ 2).IsHomogeneous (2 * d)) {k : ι}
     (hk : k ∈ s) : (q k).IsHomogeneous d := by
@@ -424,8 +440,8 @@ theorem isHomogeneous_of_isHomogeneous_sum_sq [IsFormallyReal R] {ι : Type*} (s
   have hαd : α.degree = d := by exact_mod_cast (by linarith : (α.degree : ℝ) = d)
   simpa [Finsupp.degree_eq_weight_one, Pi.one_def] using hαd
 
-/-- Over a formally real coefficient semiring, such as `ℝ`, `(x^α)² g` is a sum of squares exactly
-when `g` is. -/
+/-- Over a formally real coefficient semiring, such as $`\mathbb{R}`, $`(x^{\alpha})^2 g` is a sum
+of squares exactly when {lean}`g` is. -/
 @[simp]
 theorem isSumSq_monomial_sq_mul_iff [IsFormallyReal R] {α : σ →₀ ℕ} {g : MvPolynomial σ R} :
     IsSumSq (monomial α (1 : R) ^ 2 * g) ↔ IsSumSq g := by
@@ -455,8 +471,8 @@ theorem isSumSq_monomial_sq_mul_iff [IsFormallyReal R] {α : σ →₀ ℕ} {g :
   rw [hreg hg]
   exact IsSumSq.sum_sq _ _
 
-/-- Over a formally real coefficient semiring, such as `ℝ`, `xᵢ² g` is a sum of squares exactly
-when `g` is. -/
+/-- Over a formally real coefficient semiring, such as $`\mathbb{R}`, $`x_i^2 g` is a sum of squares
+exactly when {lean}`g` is. -/
 @[simp]
 theorem isSumSq_X_sq_mul_iff [IsFormallyReal R] {i : σ} {g : MvPolynomial σ R} :
     IsSumSq (X i ^ 2 * g) ↔ IsSumSq g := by

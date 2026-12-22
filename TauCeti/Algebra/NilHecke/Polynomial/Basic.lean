@@ -12,23 +12,29 @@ public import TauCeti.Algebra.MvPolynomial.AevalOfCommute
 public import TauCeti.RingTheory.MvPolynomial.OrderedEval
 
 import TauCeti.Algebra.Algebra.Subalgebra.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The polynomial representation of the nilHecke algebra
 
-The presented nilHecke algebra acts on multivariate polynomials: dots multiply by variables
-and crossings act by Demazure divided differences. Both operators are linear over symmetric
-polynomials, so `NilHeckeAlgebra.polynomialRepresentation` takes values in their endomorphism
-algebra. This is the map used in the matrix-algebra description of the nilHecke algebra.
+The presented nilHecke algebra acts on multivariate polynomials: dots multiply by variables and
+crossings act by Demazure divided differences. Both operators are linear over symmetric polynomials,
+so
+{forward (full := TauCeti.NilHeckeAlgebra.polynomialRepresentation)}`NilHeckeAlgebra.polynomialRepresentation`
+takes values in their endomorphism algebra. This is the map used in the matrix-algebra description
+of the nilHecke algebra.
 
-The dot generators give an injective map `NilHeckeAlgebra.polynomialMap` from the polynomial
-ring into the presented algebra. Its composite with the representation is multiplication by
-the original polynomial. These constructions work over every commutative ring, including the
-zero ring, and for every number of strands.
+The dot generators give an injective map
+{forward (full := TauCeti.NilHeckeAlgebra.polynomialMap)}`NilHeckeAlgebra.polynomialMap` from the
+polynomial ring into the presented algebra. Its composite with the representation is multiplication
+by the original polynomial. These constructions work over every commutative ring, including the zero
+ring, and for every number of strands.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2, for the nilHecke polynomial representation and its symmetric-polynomial linearity.
 -/
 

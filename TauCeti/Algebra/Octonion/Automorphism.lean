@@ -12,79 +12,100 @@ public import TauCeti.RepresentationTheory.Intertwining.Transport
 import Mathlib.Tactic.LinearCombination
 import TauCeti.LinearAlgebra.CrossProduct
 import TauCeti.LinearAlgebra.Matrix.CrossProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Automorphisms of the split octonions
 
-An **automorphism** of the split octonions `𝕆 = TauCeti.Octonion R` over a commutative ring `R` is
-an `R`-linear equivalence of `𝕆` that fixes `1` and preserves the (nonassociative) product. These
-form the subgroup `TauCeti.automorphismGroup R (Octonion R)` of the linear automorphisms of `𝕆`
-(`TauCeti/Algebra/Algebra/AutomorphismGroup.lean`); over a field of characteristic zero it is the
-group of rational points of the split group of type `G₂` (Springer--Veldkamp, Chapter 2).
-The definition makes sense over every commutative ring, nonreduced ones included, as the functor
-of points of that group requires, and nothing here assumes `R` is a field or reduced. The
-comparison of this group with the Chevalley group of type `G₂` is not made here.
+An *automorphism* of the split octonions {forward_lean}`𝕆 = TauCeti.Octonion R` over a commutative
+ring $`R` is an $`R`-linear equivalence of $`\mathbb{O}` that fixes $`1` and preserves the
+(nonassociative) product. These form the subgroup {name}`TauCeti.automorphismGroup` (for $`R` and
+$`\mathbb{O}`) of the linear automorphisms of $`\mathbb{O}`
+({module}`TauCeti.Algebra.Algebra.AutomorphismGroup`); over a
+field of characteristic zero it is the group of rational points of the split group of type $`G_2`
+(Springer--Veldkamp, Chapter 2). The definition makes sense over every commutative ring, nonreduced
+ones included, as the functor of points of that group requires, and nothing here assumes $`R` is a
+field or reduced. The comparison of this group with the Chevalley group of type $`G_2` is not made
+here.
 
 The basic invariance properties follow from the rank-two equation
-`x * x = trace x • x - norm x • 1` (`TauCeti.Octonion.mul_self`). Applying an automorphism `g` to
-it and comparing with the rank-two equation of `g x` gives
-`(trace (g x) - trace x) • g x = (norm (g x) - norm x) • 1`. A linear functional `f` with
-`f y • y` a multiple of `1` for every `y` vanishes
-(`TauCeti.Octonion.eq_zero_of_forall_smul_self_eq_smul_one`), with no field or characteristic
-hypothesis. So automorphisms preserve the trace and then the norm, commute with conjugation, and
-map the imaginary octonions onto themselves.
+$`x \cdot x = \operatorname{trace}(x) \cdot x - \operatorname{norm}(x) \cdot 1`
+({name}`TauCeti.Octonion.mul_self`). Applying an automorphism $`g` to it and comparing with the
+rank-two equation of $`g(x)` gives
+$`(\operatorname{trace}(g(x)) - \operatorname{trace}(x)) \cdot g(x) = (\operatorname{norm}(g(x)) - \operatorname{norm}(x)) \cdot 1`.
+A linear functional $`f` with $`f y \cdot y` a multiple of $`1` for every $`y` vanishes
+({name}`TauCeti.Octonion.eq_zero_of_forall_smul_self_eq_smul_one`), with no field or characteristic
+hypothesis. So automorphisms preserve the trace and then the norm, commute with conjugation, and map
+the imaginary octonions onto themselves.
 
-Automorphisms are determined by their values on any set generating `𝕆` as a (nonunital,
-nonassociative) algebra (`TauCeti.eq_of_adjoin_eq_top_of_eqOn`). The imaginary octonions are such
-a set: the diagonal idempotents `⟨1, 0, 0, 0⟩` and `⟨0, 1, 0, 0⟩` are products of two imaginary
-vector matrices. Hence restriction to the imaginary octonions is an injective homomorphism from the
-automorphism group to the linear automorphisms of the `7`-dimensional module
-`TauCeti.Octonion.imaginary R`.
+Automorphisms are determined by their values on any set generating $`\mathbb{O}` as a (nonunital,
+nonassociative) algebra ({name}`TauCeti.eq_of_adjoin_eq_top_of_eqOn`). The imaginary octonions are
+such a set: the diagonal idempotents $`\langle1, 0, 0, 0\rangle` and $`\langle0, 1, 0, 0\rangle` are
+products of two imaginary vector matrices. Hence restriction to the imaginary octonions is an
+injective homomorphism from the automorphism group to the linear automorphisms of the
+$`7`-dimensional module {name}`TauCeti.Octonion.imaginary` $`R`.
 
-Finally, `SL₃(R)` acts on Zorn vector matrices by `⟨a, b, v, w⟩ ↦ ⟨a, b, A v, (Aᵀ)⁻¹ w⟩`; by the
-Cauchy--Binet identity for the cross product (`Matrix.mulVec_cross_mulVec`) this action preserves
-the product, giving an injective homomorphism `SL₃(R) → Aut(𝕆)`, the long-root `SL₃` inside `G₂`.
-The corresponding action of `𝔰𝔩₃` by derivations is `TauCeti.Octonion.slDerivation`.
+Finally, $`\operatorname{SL}_3(R)` acts on Zorn vector matrices by
+$`\langle a, b, v, w\rangle \mapsto \langle a, b, A v, (A^T)^{-1} w\rangle`; by the Cauchy--Binet
+identity for the cross product ({name}`Matrix.mulVec_cross_mulVec`) this action preserves the
+product, giving an injective homomorphism
+$`\operatorname{SL}_3(R) \to \operatorname{Aut}(\mathbb{O})`, the long-root $`\operatorname{SL}_3`
+inside $`G_2`. The corresponding action of $`\mathfrak{sl}_3` by derivations is
+{name (scope := "TauCeti.Algebra.Octonion.Derivation")}`TauCeti.Octonion.slDerivation`.
 
-The derivations `TauCeti.Octonion.upperDerivation u` and `TauCeti.Octonion.lowerDerivation t`
-exchanging the vector entries are nilpotent of order three, with square divisible by `2`, so their
-exponentials `1 + D + D ∘ D / 2` are automorphisms over every commutative ring:
-`TauCeti.Octonion.upperAut u` and `TauCeti.Octonion.lowerAut t`. They move the idempotent
-`⟨1, 0, 0, 0⟩` to `⟨1, 0, u, 0⟩` and `⟨1, 0, 0, t⟩`, which is what moves the diagonal idempotents
-off the split quadratic subalgebra.
+The derivations
+{name (scope := "TauCeti.Algebra.Octonion.Derivation")}`TauCeti.Octonion.upperDerivation` of $`u`
+and
+{name (scope := "TauCeti.Algebra.Octonion.Derivation")}`TauCeti.Octonion.lowerDerivation` of $`t`
+exchanging the vector entries are nilpotent of order three, with square divisible by $`2`, so their
+exponentials $`1 + D + D \circ D / 2` are automorphisms over every commutative ring:
+{forward}`TauCeti.Octonion.upperAut` of $`u` and {forward}`TauCeti.Octonion.lowerAut` of $`t`. They
+move the idempotent $`\langle1, 0, 0, 0\rangle` to $`\langle1, 0, u, 0\rangle` and
+$`\langle1, 0, 0, t\rangle`, which is what moves the diagonal idempotents off the split quadratic
+subalgebra.
 
 ## Main definitions
 
-* `TauCeti.Octonion.octonionRep`: the representation of an automorphism-valued parameter on the
-  split octonions.
-* `TauCeti.Octonion.octonionRepConjEquiv`: an octonion automorphism as an equivalence between
-  the actions of a parameter and its conjugate. Its forward and inverse maps compute by
-  `octonionRepConjEquiv_apply` and `octonionRepConjEquiv_symm_apply`.
-* `TauCeti.Octonion.restrictImaginary`: restriction of automorphisms to the imaginary octonions.
-* `TauCeti.Octonion.specialLinearAut`: the long-root homomorphism `SL₃(R) → Aut(𝕆)`.
-* `TauCeti.Octonion.upperAut` and `TauCeti.Octonion.lowerAut`: the upper and lower vector
-  automorphisms, exponentials of the upper and lower vector derivations.
+* {forward}`TauCeti.Octonion.octonionRep`: the representation of an automorphism-valued parameter on
+  the split octonions.
+* {forward}`TauCeti.Octonion.octonionRepConjEquiv`: an octonion automorphism as an equivalence
+  between the actions of a parameter and its conjugate. Its forward and inverse maps compute by
+  {forward (full := TauCeti.Octonion.octonionRepConjEquiv_apply)}`octonionRepConjEquiv_apply` and
+  {forward (full := TauCeti.Octonion.octonionRepConjEquiv_symm_apply)}`octonionRepConjEquiv_symm_apply`.
+* {forward}`TauCeti.Octonion.restrictImaginary`: restriction of automorphisms to the imaginary
+  octonions.
+* {forward}`TauCeti.Octonion.specialLinearAut`: the long-root homomorphism
+  $`\operatorname{SL}_3(R) \to \operatorname{Aut}(\mathbb{O})`.
+* {forward}`TauCeti.Octonion.upperAut` and {forward}`TauCeti.Octonion.lowerAut`: the upper and lower
+  vector automorphisms, exponentials of the upper and lower vector derivations.
 
 ## Main results
 
-* `TauCeti.Octonion.octonionRep_conj`: the action of the conjugate parameter is the transport
-  of `octonionRep` along the octonion automorphism.
-* `TauCeti.Octonion.trace_map_of_mem_automorphismGroup` and
-  `TauCeti.Octonion.norm_map_of_mem_automorphismGroup`: automorphisms preserve the trace and the
-  norm, hence also its polar form (`TauCeti.Octonion.polar_map_of_mem_automorphismGroup`).
-* `TauCeti.Octonion.map_conj_of_mem_automorphismGroup`: automorphisms commute with conjugation.
-* `TauCeti.Octonion.map_imaginary_of_mem_automorphismGroup`: automorphisms map the imaginary
-  octonions onto themselves.
-* `TauCeti.Octonion.adjoin_imaginary_eq_top`: the imaginary octonions generate `𝕆`.
-* `TauCeti.Octonion.restrictImaginary_injective` and `TauCeti.Octonion.specialLinearAut_injective`.
+* {forward}`TauCeti.Octonion.octonionRep_conj`: the action of the conjugate parameter is the
+  transport of {forward (full := TauCeti.Octonion.octonionRep)}`octonionRep` along the octonion
+  automorphism.
+* {forward}`TauCeti.Octonion.trace_map_of_mem_automorphismGroup` and
+  {forward}`TauCeti.Octonion.norm_map_of_mem_automorphismGroup`: automorphisms preserve the trace
+  and the norm, hence also its polar form
+  ({forward}`TauCeti.Octonion.polar_map_of_mem_automorphismGroup`).
+* {forward}`TauCeti.Octonion.map_conj_of_mem_automorphismGroup`: automorphisms commute with
+  conjugation.
+* {forward}`TauCeti.Octonion.map_imaginary_of_mem_automorphismGroup`: automorphisms map the
+  imaginary octonions onto themselves.
+* {forward}`TauCeti.Octonion.adjoin_imaginary_eq_top`: the imaginary octonions generate
+  $`\mathbb{O}`.
+* {forward}`TauCeti.Octonion.restrictImaginary_injective` and
+  {forward}`TauCeti.Octonion.specialLinearAut_injective`.
 
 ## References
 
-* T. A. Springer and F. D. Veldkamp, *Octonions, Jordan Algebras and Exceptional Groups*,
+* T. A. Springer and F. D. Veldkamp, _Octonions, Jordan Algebras and Exceptional Groups_,
   Chapter 2, for the automorphism group of an octonion algebra.
-* W. T. Gan and G. Savin, *Howe duality and dichotomy for exceptional theta correspondences*,
-  arXiv:2102.00372, §§2.1–2.5, for `G₂` as the automorphism group of the split octonions and its
-  long-root subgroup `SL₃`.
+* W. T. Gan and G. Savin, _Howe duality and dichotomy for exceptional theta correspondences_,
+  arXiv:2102.00372, §§2.1–2.5, for $`G_2` as the automorphism group of the split octonions and its
+  long-root subgroup $`\operatorname{SL}_3`.
 -/
 
 public section
@@ -101,21 +122,21 @@ section Representation
 
 variable {Γ : Type*} [Monoid Γ]
 
-/-- A monoid homomorphism `ρ` into the split octonion automorphism group defines a
+/-- A monoid homomorphism {lean}`ρ` into the split octonion automorphism group defines a
 representation on the split octonion module. -/
 def octonionRep (ρ : Γ →* automorphismGroup R (Octonion R)) : Representation R Γ (Octonion R) :=
   LinearEquiv.automorphismGroup.toLinearMapMonoidHom.comp
     ((automorphismGroup R (Octonion R)).subtype.comp ρ)
 
-/-- The action of `octonionRep ρ` at `γ` evaluates the automorphism `ρ γ`. -/
+/-- The action of {lean}`octonionRep ρ` at {lean}`γ` evaluates the automorphism {lean}`ρ γ`. -/
 @[simp] theorem octonionRep_apply (ρ : Γ →* automorphismGroup R (Octonion R)) (γ : Γ)
     (x : Octonion R) : octonionRep ρ γ x = (ρ γ).val x := by
   rw [octonionRep]
   simp only [MonoidHom.comp_apply, Subgroup.subtype_apply,
     LinearEquiv.automorphismGroup.toLinearMapMonoidHom_apply, LinearEquiv.coe_toLinearMap]
 
-/-- Conjugating an octonion automorphism-valued parameter by `g` gives the same action as
-transporting its representation along the underlying linear equivalence of `g`. -/
+/-- Conjugating an octonion automorphism-valued parameter by {lean}`g` gives the same action as
+transporting its representation along the underlying linear equivalence of {lean}`g`. -/
 theorem octonionRep_conj (ρ : Γ →* automorphismGroup R (Octonion R))
     (g : automorphismGroup R (Octonion R)) :
     octonionRep ((MulAut.conj g).toMonoidHom.comp ρ) = (octonionRep ρ).transport g.val := by
@@ -125,8 +146,8 @@ theorem octonionRep_conj (ρ : Γ →* automorphismGroup R (Octonion R))
   simp only [MonoidHom.comp_apply, Subgroup.subtype_apply, MulEquiv.coe_toMonoidHom,
     MulAut.conj_apply, Subgroup.coe_mul, Subgroup.coe_inv]
 
-/-- An octonion automorphism `g` intertwines the action of `ρ` with the action of the
-parameter conjugated by `g`. -/
+/-- An octonion automorphism {lean}`g` intertwines the action of {lean}`ρ` with the action of the
+parameter conjugated by {lean}`g`. -/
 def octonionRepConjEquiv (ρ : Γ →* automorphismGroup R (Octonion R))
     (g : automorphismGroup R (Octonion R)) :
     (octonionRep ρ).Equiv (octonionRep ((MulAut.conj g : _ →* _).comp ρ)) :=
@@ -138,19 +159,19 @@ def octonionRepConjEquiv (ρ : Γ →* automorphismGroup R (Octonion R))
     simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, Representation.transport_apply,
       LinearEquiv.symm_apply_apply])
 
-/-- The linear equivalence underlying `octonionRepConjEquiv ρ g` is `g.val`. -/
+/-- The linear equivalence underlying {lean}`octonionRepConjEquiv ρ g` is {lean}`g.val`. -/
 @[simp] theorem toLinearEquiv_octonionRepConjEquiv (ρ : Γ →* automorphismGroup R (Octonion R))
     (g : automorphismGroup R (Octonion R)) :
     (octonionRepConjEquiv ρ g).toLinearEquiv = g.val := by
   rw [octonionRepConjEquiv, Representation.Equiv.toLinearEquiv_mk']
 
-/-- The forward map of `octonionRepConjEquiv ρ g` acts by the automorphism `g`. -/
+/-- The forward map of {lean}`octonionRepConjEquiv ρ g` acts by the automorphism {lean}`g`. -/
 @[simp] theorem octonionRepConjEquiv_apply (ρ : Γ →* automorphismGroup R (Octonion R))
     (g : automorphismGroup R (Octonion R)) (x : Octonion R) :
     octonionRepConjEquiv ρ g x = g.val x := by
   rw [octonionRepConjEquiv, Representation.Equiv.mk_apply]
 
-/-- The inverse of `octonionRepConjEquiv ρ g` acts by the inverse of `g`. -/
+/-- The inverse of {lean}`octonionRepConjEquiv ρ g` acts by the inverse of {lean}`g`. -/
 @[simp] theorem octonionRepConjEquiv_symm_apply (ρ : Γ →* automorphismGroup R (Octonion R))
     (g : automorphismGroup R (Octonion R)) (x : Octonion R) :
     (octonionRepConjEquiv ρ g).symm x = g.val.symm x := by
@@ -162,8 +183,9 @@ variable {g : Octonion R ≃ₗ[R] Octonion R}
 
 /-! ### Trace, norm and conjugation -/
 
-/-- The rank-two equation transported by an automorphism: for `y = g x`,
-`(trace y - trace x) • y = (norm y - norm x) • 1`. -/
+/-- The rank-two equation transported by an automorphism: for $`y = g(x)`,
+$`(\operatorname{trace}(y) - \operatorname{trace}(x)) \cdot y = (\operatorname{norm}(y) - \operatorname{norm}(x)) \cdot 1`.
+-/
 private theorem trace_smul_map_eq_of_mem_automorphismGroup
     (hg : g ∈ automorphismGroup R (Octonion R)) (x : Octonion R) :
     (trace (g x) - trace x) • g x = (norm (g x) - norm x) • 1 := by
@@ -173,8 +195,8 @@ private theorem trace_smul_map_eq_of_mem_automorphismGroup
   rw [sub_smul, sub_smul]
   linear_combination (norm := module) hx
 
-/-- **Automorphisms of `𝕆` preserve the trace.** Not a `simp` lemma, because
-`TauCeti.Octonion.trace_apply` already takes its left-hand side apart. -/
+/-- *Automorphisms of $`\mathbb{O}` preserve the trace.* Not a {tactic}`simp` lemma, because
+{name}`TauCeti.Octonion.trace_apply` already takes its left-hand side apart. -/
 theorem trace_map_of_mem_automorphismGroup (hg : g ∈ automorphismGroup R (Octonion R))
     (x : Octonion R) :
     trace (g x) = trace x := by
@@ -183,7 +205,7 @@ theorem trace_map_of_mem_automorphismGroup (hg : g ∈ automorphismGroup R (Octo
       simpa using trace_smul_map_eq_of_mem_automorphismGroup hg (g.symm y)) (g x)
   simpa [sub_eq_zero] using key
 
-/-- **Automorphisms of `𝕆` preserve the norm.** -/
+/-- *Automorphisms of $`\mathbb{O}` preserve the norm.* -/
 @[simp]
 theorem norm_map_of_mem_automorphismGroup (hg : g ∈ automorphismGroup R (Octonion R))
     (x : Octonion R) :
@@ -192,8 +214,8 @@ theorem norm_map_of_mem_automorphismGroup (hg : g ∈ automorphismGroup R (Octon
   simp [trace_map_of_mem_automorphismGroup hg] at h
   linear_combination -h
 
-/-- **Automorphisms of `𝕆` preserve the polar form of the norm**, since they preserve the norm and
-are additive. -/
+/-- *Automorphisms of $`\mathbb{O}` preserve the polar form of the norm*, since they preserve the
+norm and are additive. -/
 theorem polar_map_of_mem_automorphismGroup (hg : g ∈ automorphismGroup R (Octonion R))
     (x y : Octonion R) :
     QuadraticMap.polar (normQuadraticForm R) (g x) (g y) =
@@ -201,7 +223,8 @@ theorem polar_map_of_mem_automorphismGroup (hg : g ∈ automorphismGroup R (Octo
   simp only [QuadraticMap.polar, normQuadraticForm_apply, ← map_add,
     norm_map_of_mem_automorphismGroup hg]
 
-/-- **Automorphisms of `𝕆` commute with conjugation**, since `conj x = trace x • 1 - x`. -/
+/-- *Automorphisms of $`\mathbb{O}` commute with conjugation*, since
+{lean}`conj x = trace x • 1 - x`. -/
 @[simp]
 theorem map_conj_of_mem_automorphismGroup (hg : g ∈ automorphismGroup R (Octonion R))
     (x : Octonion R) :
@@ -209,15 +232,15 @@ theorem map_conj_of_mem_automorphismGroup (hg : g ∈ automorphismGroup R (Octon
   rw [conj_eq_trace_smul_one_sub, conj_eq_trace_smul_one_sub, map_sub, _root_.map_smul,
     map_one_of_mem_automorphismGroup hg, trace_map_of_mem_automorphismGroup hg]
 
-/-- An automorphism of `𝕆` maps an octonion into the imaginary octonions exactly when the octonion
-is imaginary. Not a `simp` lemma, because `TauCeti.Octonion.mem_imaginary` already takes its
-left-hand side apart. -/
+/-- An automorphism of $`\mathbb{O}` maps an octonion into the imaginary octonions exactly when the
+octonion is imaginary. Not a {tactic}`simp` lemma, because {name}`TauCeti.Octonion.mem_imaginary`
+already takes its left-hand side apart. -/
 theorem map_mem_imaginary_iff_of_mem_automorphismGroup
     (hg : g ∈ automorphismGroup R (Octonion R)) {x : Octonion R} :
     g x ∈ imaginary R ↔ x ∈ imaginary R := by
   rw [mem_imaginary, mem_imaginary, trace_map_of_mem_automorphismGroup hg]
 
-/-- **Automorphisms of `𝕆` map the imaginary octonions onto themselves.** -/
+/-- *Automorphisms of $`\mathbb{O}` map the imaginary octonions onto themselves.* -/
 theorem map_imaginary_of_mem_automorphismGroup (hg : g ∈ automorphismGroup R (Octonion R)) :
     (imaginary R).map (g : Octonion R →ₗ[R] Octonion R) = imaginary R := by
   ext y
@@ -226,7 +249,8 @@ theorem map_imaginary_of_mem_automorphismGroup (hg : g ∈ automorphismGroup R (
 
 /-! ### Generating sets and the imaginary octonions -/
 
-/-- **The imaginary octonions generate `𝕆`** as a nonunital algebra, over every commutative ring.
+/-- *The imaginary octonions generate $`\mathbb{O}`* as a nonunital algebra, over every commutative
+ring.
 -/
 theorem adjoin_imaginary_eq_top :
     NonUnitalAlgebra.adjoin R (imaginary R : Set (Octonion R)) = ⊤ := by
@@ -247,9 +271,9 @@ theorem adjoin_imaginary_eq_top :
     (SMulMemClass.smul_mem _ (mul_mem hv hu))) (hmem ?_)
   simp
 
-/-- **Restriction to the imaginary octonions**: an automorphism of `𝕆` maps the `7`-dimensional
-module `TauCeti.Octonion.imaginary R` onto itself, and restricting gives a homomorphism of groups,
-injective by `TauCeti.Octonion.restrictImaginary_injective`. -/
+/-- *Restriction to the imaginary octonions*: an automorphism of $`\mathbb{O}` maps the
+$`7`-dimensional module {lean}`TauCeti.Octonion.imaginary R` onto itself, and restricting gives a
+homomorphism of groups, injective by {forward}`TauCeti.Octonion.restrictImaginary_injective`. -/
 def restrictImaginary :
     automorphismGroup R (Octonion R) →* (imaginary R ≃ₗ[R] imaginary R) where
   toFun g := LinearEquiv.ofSubmodules _ _ _ (map_imaginary_of_mem_automorphismGroup g.property)
@@ -262,7 +286,8 @@ theorem coe_restrictImaginary_apply (g : automorphismGroup R (Octonion R))
     (restrictImaginary g x : Octonion R) = (g : Octonion R ≃ₗ[R] Octonion R) x :=
   (rfl)
 
-/-- **`Aut(𝕆)` acts faithfully on the imaginary octonions**, over every commutative ring. -/
+/-- *$`\operatorname{Aut}(\mathbb{O})` acts faithfully on the imaginary octonions*, over every
+commutative ring. -/
 theorem restrictImaginary_injective :
     Function.Injective (restrictImaginary (R := R)) := by
   intro g h hgh
@@ -270,10 +295,11 @@ theorem restrictImaginary_injective :
     fun x hx => ?_)
   simpa using congrArg Subtype.val (LinearEquiv.congr_fun hgh ⟨x, hx⟩)
 
-/-! ### The long-root `SL₃` -/
+/-! ### The long-root $`\operatorname{SL}_3` -/
 
-/-- The linear equivalence of `𝕆` given by an element `A` of `SL₃(R)`, acting by `A` on the upper
-vector entry and by `(Aᵀ)⁻¹ = (adj A)ᵀ` on the lower one. -/
+/-- The linear equivalence of $`\mathbb{O}` given by an element {lean}`A` of
+$`\operatorname{SL}_3(R)`, acting by {lean}`A` on the upper vector entry and by
+$`(A^T)^{-1} = (\operatorname{adj}(A))^T` on the lower one. -/
 private def specialLinearEquiv (A : SpecialLinearGroup (Fin 3) R) :
     Octonion R ≃ₗ[R] Octonion R where
   toFun x := ⟨x.a, x.b, (A : Matrix (Fin 3) (Fin 3) R) *ᵥ x.v,
@@ -311,10 +337,12 @@ private theorem specialLinearEquiv_mem_automorphismGroup (A : SpecialLinearGroup
   · simp [specialLinearEquiv, M, hcross, mulVec_sub, mulVec_add, mulVec_smul]
   · simp [specialLinearEquiv, mulVec_cross_mulVec, mulVec_add, mulVec_smul]
 
-/-- **The long-root `SL₃` in `Aut(𝕆)`**: an element `A` of `SL₃(R)` acts on the split octonions by
-`⟨a, b, v, w⟩ ↦ ⟨a, b, A v, (Aᵀ)⁻¹ w⟩`. This homomorphism is injective
-(`TauCeti.Octonion.specialLinearAut_injective`). The corresponding action of `𝔰𝔩₃` by derivations,
-by `M` and `-Mᵀ` on the two vector entries, is `TauCeti.Octonion.slDerivation`. -/
+/-- *The long-root $`\operatorname{SL}_3` in $`\operatorname{Aut}(\mathbb{O})`*: an element $`A` of
+$`\operatorname{SL}_3(R)` acts on the split octonions by
+$`\langle a, b, v, w\rangle \mapsto \langle a, b, A v, (A^T)^{-1} w\rangle`. This homomorphism is
+injective ({forward}`TauCeti.Octonion.specialLinearAut_injective`). The corresponding action of
+$`\mathfrak{sl}_3` by derivations, by $`M` and $`-M^T` on the two vector entries, is
+{name (scope := "TauCeti.Algebra.Octonion.Derivation")}`TauCeti.Octonion.slDerivation`. -/
 def specialLinearAut : SpecialLinearGroup (Fin 3) R →* automorphismGroup R (Octonion R) where
   toFun A := ⟨specialLinearEquiv A, specialLinearEquiv_mem_automorphismGroup A⟩
   map_one' := by
@@ -350,8 +378,8 @@ theorem specialLinearAut_apply_w :
 
 end specialLinearAut
 
-/-- **The long-root `SL₃` embeds in `Aut(𝕆)`**: `A` is recovered from its action on the upper vector
-entries. -/
+/-- *The long-root $`\operatorname{SL}_3` embeds in $`\operatorname{Aut}(\mathbb{O})`*: $`A` is
+recovered from its action on the upper vector entries. -/
 theorem specialLinearAut_injective :
     Function.Injective (specialLinearAut (R := R)) := by
   intro A B hAB
@@ -362,11 +390,14 @@ theorem specialLinearAut_injective :
 
 /-! ### The upper and lower vector automorphisms
 
-The automorphisms `TauCeti.Octonion.upperAut u` and `TauCeti.Octonion.lowerAut t` are the
-exponentials of the derivations `TauCeti.Octonion.upperDerivation u` and
-`TauCeti.Octonion.lowerDerivation t`. Such a derivation `D` has `D ∘ D` divisible by `2` and
-`D ∘ D ∘ D = 0`, so `1 + D + D ∘ D / 2` is defined over every commutative ring, and it is written
-out in coordinates below. -/
+The automorphisms {forward}`TauCeti.Octonion.upperAut` of $`u` and
+{forward}`TauCeti.Octonion.lowerAut` of $`t` are the exponentials of the derivations
+{name (scope := "TauCeti.Algebra.Octonion.Derivation")}`TauCeti.Octonion.upperDerivation` of $`u`
+and
+{name (scope := "TauCeti.Algebra.Octonion.Derivation")}`TauCeti.Octonion.lowerDerivation` of $`t`.
+Such a derivation $`D` has $`D \circ D` divisible by $`2` and $`D \circ D \circ D = 0`, so
+$`1 + D + D \circ D / 2` is defined over every commutative ring, and it is written out in
+coordinates below. -/
 
 section VectorAut
 
@@ -377,8 +408,8 @@ Mathlib's identities. The triple products that remain are rotated by
 attribute [local simp] LinearMap.map_add₂ LinearMap.map_sub₂ LinearMap.map_smul₂
   dotProduct_comm cross_dot_cross cross_cross_eq_smul_sub_smul cross_cross_eq_smul_sub_smul'
 
-/-- The linear equivalence underlying `TauCeti.Octonion.upperAut u`. Its inverse is the same
-formula for `-u`. -/
+/-- The linear equivalence underlying {lean}`TauCeti.Octonion.upperAut u`. Its inverse is the same
+formula for $`-u`. -/
 private def upperEquiv (u : Fin 3 → R) : Octonion R ≃ₗ[R] Octonion R where
   toFun x := ⟨x.a - u ⬝ᵥ x.w, x.b + u ⬝ᵥ x.w, x.v + (x.a - x.b) • u - (u ⬝ᵥ x.w) • u,
     x.w + u ⨯₃ x.v⟩
@@ -412,10 +443,13 @@ private theorem upperEquiv_mem_automorphismGroup (u : Fin 3 → R) :
   · simp [upperEquiv]
     linear_combination (norm := module) (y.b - y.a + u ⬝ᵥ y.w) • cross_anticomm' u x.v
 
-/-- **The upper vector automorphism** attached to `u : Fin 3 → R`:
-`⟨a, b, v, w⟩ ↦ ⟨a - u ⬝ᵥ w, b + u ⬝ᵥ w, v + (a - b) • u - (u ⬝ᵥ w) • u, w + u ⨯₃ v⟩`, the
-exponential of the derivation `TauCeti.Octonion.upperDerivation u`. It sends the idempotent
-`⟨1, 0, 0, 0⟩` to `⟨1, 0, u, 0⟩` (`TauCeti.Octonion.upperAut_apply_diagIdempotent`). -/
+/-- *The upper vector automorphism* attached to {lean}`u : Fin 3 → R`:
+$`\langle a, b, v, w\rangle \mapsto \langle a - u \cdot w, b + u \cdot w, v + (a - b) u - (u \cdot w) u, w + u \times v\rangle`,
+the exponential of the derivation
+{name (scope := "TauCeti.Algebra.Octonion.Derivation")}`TauCeti.Octonion.upperDerivation` of $`u`.
+It sends the idempotent
+$`\langle1, 0, 0, 0\rangle` to $`\langle1, 0, u, 0\rangle`
+({forward}`TauCeti.Octonion.upperAut_apply_diagIdempotent`). -/
 def upperAut (u : Fin 3 → R) : automorphismGroup R (Octonion R) :=
   ⟨upperEquiv u, upperEquiv_mem_automorphismGroup u⟩
 
@@ -441,7 +475,8 @@ theorem upperAut_apply_w :
     ((upperAut u : Octonion R ≃ₗ[R] Octonion R) x).w = x.w + u ⨯₃ x.v :=
   (rfl)
 
-/-- The upper vector automorphism attached to `u` moves the idempotent `⟨1, 0, 0, 0⟩` along `u`.
+/-- The upper vector automorphism attached to {lean}`u` moves the idempotent
+$`\langle1, 0, 0, 0\rangle` along {lean}`u`.
 -/
 theorem upperAut_apply_diagIdempotent :
     (upperAut u : Octonion R ≃ₗ[R] Octonion R) ⟨1, 0, 0, 0⟩ = ⟨1, 0, u, 0⟩ := by
@@ -451,7 +486,8 @@ theorem upperAut_apply_diagIdempotent :
 theorem upperAut_zero : upperAut (0 : Fin 3 → R) = 1 := by
   ext <;> simp
 
-/-- The inverse of the upper vector automorphism attached to `u` is the one attached to `-u`. -/
+/-- The inverse of the upper vector automorphism attached to {lean}`u` is the one attached to $`-u`.
+-/
 @[simp]
 theorem inv_upperAut : (upperAut u)⁻¹ = upperAut (-u) := by
   refine Subtype.ext (LinearEquiv.ext fun x => ?_)
@@ -459,8 +495,8 @@ theorem inv_upperAut : (upperAut u)⁻¹ = upperAut (-u) := by
 
 end upperAut
 
-/-- The linear equivalence underlying `TauCeti.Octonion.lowerAut t`. Its inverse is the same
-formula for `-t`. -/
+/-- The linear equivalence underlying {lean}`TauCeti.Octonion.lowerAut t`. Its inverse is the same
+formula for $`-t`. -/
 private def lowerEquiv (t : Fin 3 → R) : Octonion R ≃ₗ[R] Octonion R where
   toFun x := ⟨x.a - t ⬝ᵥ x.v, x.b + t ⬝ᵥ x.v, x.v + t ⨯₃ x.w,
     x.w + (x.a - x.b) • t - (t ⬝ᵥ x.v) • t⟩
@@ -493,10 +529,13 @@ private theorem lowerEquiv_mem_automorphismGroup (t : Fin 3 → R) :
   · simp [lowerEquiv]
     linear_combination (norm := module) hdot • t
 
-/-- **The lower vector automorphism** attached to `t : Fin 3 → R`:
-`⟨a, b, v, w⟩ ↦ ⟨a - t ⬝ᵥ v, b + t ⬝ᵥ v, v + t ⨯₃ w, w + (a - b) • t - (t ⬝ᵥ v) • t⟩`, the
-exponential of the derivation `TauCeti.Octonion.lowerDerivation t`. It sends the idempotent
-`⟨1, 0, 0, 0⟩` to `⟨1, 0, 0, t⟩` (`TauCeti.Octonion.lowerAut_apply_diagIdempotent`). -/
+/-- *The lower vector automorphism* attached to {lean}`t : Fin 3 → R`:
+$`\langle a, b, v, w\rangle \mapsto \langle a - t \cdot v, b + t \cdot v, v + t \times w, w + (a - b) t - (t \cdot v) t\rangle`,
+the exponential of the derivation
+{name (scope := "TauCeti.Algebra.Octonion.Derivation")}`TauCeti.Octonion.lowerDerivation` of $`t`.
+It sends the idempotent
+$`\langle1, 0, 0, 0\rangle` to $`\langle1, 0, 0, t\rangle`
+({forward}`TauCeti.Octonion.lowerAut_apply_diagIdempotent`). -/
 def lowerAut (t : Fin 3 → R) : automorphismGroup R (Octonion R) :=
   ⟨lowerEquiv t, lowerEquiv_mem_automorphismGroup t⟩
 
@@ -522,7 +561,8 @@ theorem lowerAut_apply_w : ((lowerAut t : Octonion R ≃ₗ[R] Octonion R) x).w 
     x.w + (x.a - x.b) • t - (t ⬝ᵥ x.v) • t :=
   (rfl)
 
-/-- The lower vector automorphism attached to `t` moves the idempotent `⟨1, 0, 0, 0⟩` along `t`.
+/-- The lower vector automorphism attached to {lean}`t` moves the idempotent
+$`\langle1, 0, 0, 0\rangle` along {lean}`t`.
 -/
 theorem lowerAut_apply_diagIdempotent :
     (lowerAut t : Octonion R ≃ₗ[R] Octonion R) ⟨1, 0, 0, 0⟩ = ⟨1, 0, 0, t⟩ := by
@@ -532,7 +572,8 @@ theorem lowerAut_apply_diagIdempotent :
 theorem lowerAut_zero : lowerAut (0 : Fin 3 → R) = 1 := by
   ext <;> simp
 
-/-- The inverse of the lower vector automorphism attached to `t` is the one attached to `-t`. -/
+/-- The inverse of the lower vector automorphism attached to {lean}`t` is the one attached to $`-t`.
+-/
 @[simp]
 theorem inv_lowerAut : (lowerAut t)⁻¹ = lowerAut (-t) := by
   refine Subtype.ext (LinearEquiv.ext fun x => ?_)

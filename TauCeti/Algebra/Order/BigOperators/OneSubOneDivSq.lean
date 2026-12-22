@@ -12,22 +12,26 @@ public import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Products of the factors `1 - 1 / n ^ 2`
+# Products of the factors $`1 - 1 / n^2`
 
-The product `∏_{1 < n ≤ N} (1 - 1 / n ^ 2)` telescopes to `(N + 1) / (2 N)`, which decreases to
-`1 / 2`. Since every factor lies in `[0, 1]`, the product of these factors over any finite set of
-distinct integers `n ≥ 2` is therefore at least `1 / 2`. This bounds from below Euler products
-whose factors at the odd primes `p` are at least `1 - (p - 1)⁻²`, such as the singular series of
-the three-primes problem.
+The product $`\prod_{1 < n \le N} (1 - 1 / n^2)` telescopes to $`(N + 1) / (2 N)`, which decreases
+to $`1 / 2`. Since every factor lies in $`[0, 1]`, the product of these factors over any finite set
+of distinct integers $`n \ge 2` is therefore at least $`1 / 2`. This bounds from below Euler
+products whose factors at the odd primes $`p` are at least $`1 - (p - 1)^{-2}`, such as the singular
+series of the three-primes problem.
 
 ## Main results
 
-* `TauCeti.one_sub_one_div_sq_mem_Icc`: `0 ≤ 1 - 1 / x ^ 2 ≤ 1` for `x ≥ 1`.
-* `TauCeti.prod_Ioc_one_sub_one_div_sq`: `∏_{1 < n ≤ N} (1 - 1 / n ^ 2) = (N + 1) / (2 N)`.
-* `TauCeti.half_le_prod_one_sub_one_div_sq`: over distinct integers `n ≥ 2`, every finite product
-  of the factors `1 - 1 / n ^ 2` is at least `1 / 2`.
+* {forward}`TauCeti.one_sub_one_div_sq_mem_Icc`: $`0 \le 1 - 1 / x^2 \le 1` for $`x \ge 1`.
+* {forward}`TauCeti.prod_Ioc_one_sub_one_div_sq`:
+  $`\prod_{1 < n \le N} (1 - 1 / n^2) = (N + 1) / (2 N)`.
+* {forward}`TauCeti.half_le_prod_one_sub_one_div_sq`: over distinct integers $`n \ge 2`, every
+  finite product of the factors $`1 - 1 / n^2` is at least $`1 / 2`.
 -/
 
 public section
@@ -38,13 +42,13 @@ namespace TauCeti
 
 variable {K : Type*}
 
-/-- For `x ≥ 1`, the factor `1 - 1 / x ^ 2` lies in `[0, 1]`. -/
+/-- For $`x \ge 1`, the factor $`1 - 1 / x^2` lies in $`[0, 1]`. -/
 theorem one_sub_one_div_sq_mem_Icc [Field K] [LinearOrder K] [IsStrictOrderedRing K] {x : K}
     (hx : 1 ≤ x) : 1 - 1 / x ^ 2 ∈ Set.Icc (0 : K) 1 :=
   ⟨sub_nonneg.2 (div_le_one_of_le₀ (one_le_pow₀ hx) (sq_nonneg x)),
     sub_le_self 1 (by positivity)⟩
 
-/-- `∏_{1 < n ≤ N} (1 - 1 / n ^ 2) = (N + 1) / (2 N)`, a telescoping product. -/
+/-- $`\prod_{1 < n \le N} (1 - 1 / n^2) = (N + 1) / (2 N)`, a telescoping product. -/
 theorem prod_Ioc_one_sub_one_div_sq [Field K] [CharZero K] {N : ℕ} (hN : 1 ≤ N) :
     ∏ n ∈ Ioc 1 N, (1 - 1 / (n : K) ^ 2) = ((N : K) + 1) / (2 * N) := by
   induction N, hN using Nat.le_induction with
@@ -56,8 +60,8 @@ theorem prod_Ioc_one_sub_one_div_sq [Field K] [CharZero K] {N : ℕ} (hN : 1 ≤
     push_cast
     ring
 
-/-- Over distinct integers `n ≥ 2`, every finite product of the factors `1 - 1 / n ^ 2` is at
-least `1 / 2`. -/
+/-- Over distinct integers $`n \ge 2`, every finite product of the factors $`1 - 1 / n^2` is at
+least $`1 / 2`. -/
 theorem half_le_prod_one_sub_one_div_sq [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {ι : Type*} {s : Finset ι} {f : ι → ℕ} (hf : Set.InjOn f s) (hs : ∀ i ∈ s, 2 ≤ f i) :
     1 / 2 ≤ ∏ i ∈ s, (1 - 1 / (f i : K) ^ 2) := by

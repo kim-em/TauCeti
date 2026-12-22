@@ -6,36 +6,41 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite sums over a union
 
-A finite sum over `s ∪ t` is at most the sum over `s` plus the sum over `t`, provided the summand
-is nonnegative on the overlap `s ∩ t`. This is the order consequence of
-`Finset.sum_union_inter`, which computes the defect exactly.
+A finite sum over $`s \cup t` is at most the sum over $`s` plus the sum over $`t`, provided the
+summand is nonnegative on the overlap $`s \cap t`. This is the order consequence of
+{name}`Finset.sum_union_inter`, which computes the defect exactly.
 
 ## Main results
 
-* `Finset.sum_union_le`: `∑ i ∈ s ∪ t, f i ≤ ∑ i ∈ s, f i + ∑ i ∈ t, f i` when
-  `0 ≤ f i` for every `i ∈ s ∩ t`.
-* `Finset.sum_biUnion_le`: `∑ x ∈ s.biUnion t, f x ≤ ∑ i ∈ s, ∑ x ∈ t i, f x` when
-  `0 ≤ f x` for every `x ∈ s.biUnion t`.
+* {forward}`Finset.sum_union_le`:
+  $`\sum_{i \in s \cup t} f(i) \le \sum_{i \in s} f(i) + \sum_{i \in t} f(i)` when $`0 \le f i` for
+  every $`i \in s \cap t`.
+* {forward}`Finset.sum_biUnion_le`:
+  $`\sum_{x \in \bigcup_{i \in s} t(i)} f(x) \le \sum_{i \in s} \sum_{x \in t(i)} f(x)` when
+  $`0 \le f x` for every $`x \in \bigcup_{i \in s} t(i)`.
 -/
 
 public section
 
 namespace Finset
 
-/-- A sum over `s ∪ t` is at most the sum over `s` plus the sum over `t` when the summand is
-nonnegative on `s ∩ t`. -/
+/-- A sum over $`s \cup t` is at most the sum over {lean}`s` plus the sum over {lean}`t` when the
+summand is nonnegative on $`s \cap t`. -/
 theorem sum_union_le {ι M : Type*} [DecidableEq ι] [AddCommMonoid M] [Preorder M]
     [IsOrderedAddMonoid M] {s t : Finset ι} {f : ι → M} (h : ∀ i ∈ s ∩ t, 0 ≤ f i) :
     ∑ i ∈ s ∪ t, f i ≤ ∑ i ∈ s, f i + ∑ i ∈ t, f i := by
   rw [← sum_union_inter]
   exact le_add_of_nonneg_right (sum_nonneg h)
 
-/-- A sum over a finite `biUnion` is at most the sum of the sums over the pieces when the summand
-is nonnegative on the union. -/
+/-- A sum over a finite {name}`Finset.biUnion` is at most the sum of the sums over the pieces when
+the summand is nonnegative on the union. -/
 theorem sum_biUnion_le {ι α M : Type*} [DecidableEq α] [AddCommMonoid M] [Preorder M]
     [IsOrderedAddMonoid M] {s : Finset ι} {t : ι → Finset α} {f : α → M}
     (h : ∀ x ∈ s.biUnion t, 0 ≤ f x) :

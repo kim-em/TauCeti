@@ -11,31 +11,37 @@ public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 import TauCeti.Algebra.MvPolynomial.ChoiLam
 import TauCeti.Algebra.MvPolynomial.Motzkin
 import TauCeti.Algebra.MvPolynomial.NonnegNotSumSq.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonnegative forms that are not sums of squares
 
 This file proves the negative half of Hilbert's 1888 theorem
-(`TauCeti.exists_nonneg_isHomogeneous_not_isSumSq`): if `n ≥ 3` and `2d ≥ 6`, or `n ≥ 4` and
-`2d ≥ 4`, some form of degree `2d` in `n` variables is nonnegative and not a sum of squares. The
-coefficients lie in any commutative ring with a compatible strict linear order, such as `ℝ`.
+({forward}`TauCeti.exists_nonneg_isHomogeneous_not_isSumSq`): if $`n \ge 3` and $`2d \ge 6`, or
+$`n \ge 4` and $`2d \ge 4`, some form of degree $`2d` in $`n` variables is nonnegative and not a sum
+of squares. The coefficients lie in any commutative ring with a compatible strict linear order, such
+as $`\mathbb{R}`.
 
-The two base cases are the Motzkin form `x⁴y² + x²y⁴ + z⁶ − 3x²y²z²` (`TauCeti.motzkinForm`), of
-degree `6` in three variables, and the Choi–Lam quartic `x²y² + x²z² + y²z² + w⁴ − 4xyzw`
-(`TauCeti.choiLamQ`), of degree `4` in four variables. A nonnegative form of degree `2e` in `m`
-variables that is not a sum of squares yields one of degree `2d` in `n` variables for all `d ≥ e`
-and `n ≥ m` (`TauCeti.exists_nonneg_isHomogeneous_not_isSumSq_of_le`), which raises these base
-cases to every degree and number of variables of the theorem.
+The two base cases are the Motzkin form $`x^4y^2 + x^2y^4 + z^6 - 3x^2y^2z^2`
+({name}`TauCeti.motzkinForm`), of degree $`6` in three variables, and the Choi–Lam quartic
+$`x^2y^2 + x^2z^2 + y^2z^2 + w^4 - 4xyzw` ({name}`TauCeti.choiLamQ`), of degree $`4` in four
+variables. A nonnegative form of degree $`2e` in $`m` variables that is not a sum of squares yields
+one of degree $`2d` in $`n` variables for all $`d \ge e` and $`n \ge m`
+({name}`TauCeti.exists_nonneg_isHomogeneous_not_isSumSq_of_le`), which raises these base cases to
+every degree and number of variables of the theorem.
 
 ## Main results
 
-* `TauCeti.exists_nonneg_isHomogeneous_not_isSumSq`: the negative half of Hilbert's theorem.
+* {forward}`TauCeti.exists_nonneg_isHomogeneous_not_isSumSq`: the negative half of Hilbert's
+  theorem.
 
 ## References
 
-* D. Hilbert, *Über die Darstellung definiter Formen als Summe von Formenquadraten*, Math. Ann. 32
+* D. Hilbert, _Über die Darstellung definiter Formen als Summe von Formenquadraten_, Math. Ann. 32
   (1888), 342–350.
-* B. Reznick, *Some concrete aspects of Hilbert's 17th problem*, in *Real algebraic geometry and
+* B. Reznick, _Some concrete aspects of Hilbert's 17th problem_, in *Real algebraic geometry and
   ordered structures*, Contemp. Math. 253 (2000), 251–272, §3a.
 -/
 
@@ -47,10 +53,10 @@ open MvPolynomial
 
 variable {R : Type*} [CommRing R] [LinearOrder R]
 
-/-- **Hilbert's 1888 theorem, the negative half.** If `n ≥ 3` and `d ≥ 3`, or `n ≥ 4` and `d ≥ 2`,
-some form of degree `2d` in `n` variables is nonnegative and not a sum of squares (Hilbert 1888;
-Reznick 2000, §3a). The coefficients lie in any commutative ring with a compatible strict linear
-order, such as `ℝ`. -/
+/-- *Hilbert's 1888 theorem, the negative half.* If $`n \ge 3` and $`d \ge 3`, or $`n \ge 4` and
+$`d \ge 2`, some form of degree $`2d` in {lean}`n` variables is nonnegative and not a sum of squares
+(Hilbert 1888; Reznick 2000, §3a). The coefficients lie in any commutative ring with a compatible
+strict linear order, such as $`\mathbb{R}`. -/
 theorem exists_nonneg_isHomogeneous_not_isSumSq [IsStrictOrderedRing R] {n d : ℕ}
     (h : (3 ≤ n ∧ 3 ≤ d) ∨ (4 ≤ n ∧ 2 ≤ d)) :
     ∃ f : MvPolynomial (Fin n) R,

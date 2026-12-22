@@ -10,6 +10,9 @@ public import Mathlib.Data.Nat.Factorial.BigOperators
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Tactic.FieldSimp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products involving factorials in ordered semifields
@@ -24,8 +27,8 @@ namespace TauCeti
 
 open scoped BigOperators
 
-/-- The product of the factors `max 1 ((i + 1) / 2)`, indexed from zero, is the factorial
-quotient `n! / 2^(n - 1)`. -/
+/-- The product of the factors {forward_lean}`max 1 ((i + 1) / 2)`, indexed from zero, is the
+factorial quotient $`n! / 2^{n - 1}`. -/
 theorem prod_max_one_add_one_div_two {K : Type*} [Semifield K] [LinearOrder K]
     [IsStrictOrderedRing K] (n : ℕ) :
     ∏ i : Fin n, max 1 ((((i : ℕ) : K) + 1) / 2) =

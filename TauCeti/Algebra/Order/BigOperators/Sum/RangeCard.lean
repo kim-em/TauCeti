@@ -6,32 +6,38 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Order.BigOperators.Group.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sums of finite sets of natural numbers
 
-A finite set `s` of natural numbers has sum at least `0 + 1 + ⋯ + (#s - 1)`, the sum of the
-initial segment `range #s` of the same size, and the inequality is strict as soon as `s`
-contains an element at least `#s`, that is, unless `s` is that initial segment. Equivalently,
-`n` distinct natural numbers sum to at least `n (n - 1) / 2`, with equality only for
-`0, 1, …, n - 1`. This is the natural-number form of Mathlib's `Finset.sum_range_le_sum`,
-which bounds sums of finite sets of integers bounded below.
+A finite set $`s` of natural numbers has sum at least $`0 + 1 + \cdots + (\#s - 1)`, the sum of the
+initial segment {forward_lean (ns := Finset)}`range #s` of the same size, and the inequality is
+strict as soon as $`s` contains an element at least $`\#s`, that is, unless $`s` is that initial
+segment. Equivalently, $`n` distinct natural numbers sum to at least $`n(n - 1) / 2`, with equality
+only for $`0, 1, \ldots, n - 1`. This is the natural-number form of Mathlib's
+{name (scope := "Mathlib.Algebra.Order.Group.Int.Sum")}`Finset.sum_range_le_sum`, which bounds sums
+of finite sets of integers bounded below.
 
 ## Main results
 
-* `Finset.sum_range_card_lt_sum`: the inequality `Finset.sum_range_card_le_sum`,
-  `∑ i ∈ range #s, i ≤ ∑ i ∈ s, i`, is strict when some `a ∈ s` has `#s ≤ a`.
-* `Fintype.sum_range_card_le_sum_of_injective`,
-  `Fintype.sum_range_card_lt_sum_of_injective`: the same bounds for the values of an injective
-  function `e : ι → ℕ` on a finite type, compared with `∑ i ∈ range (card ι), i`.
+* {forward}`Finset.sum_range_card_lt_sum`: the inequality {name}`Finset.sum_range_card_le_sum`,
+  {forward_lean (ns := Finset)}`∑ i ∈ range #s, i ≤ ∑ i ∈ s, i`, is strict when some $`a \in s` has
+  $`\#s \le a`.
+* {forward}`Fintype.sum_range_card_le_sum_of_injective`,
+  {forward}`Fintype.sum_range_card_lt_sum_of_injective`: the same bounds for the values of an
+  injective function $`e : \iota \to \mathbb{N}` on a finite type, compared with
+  {forward_lean (ns := Finset)}`∑ i ∈ range (card ι), i`.
 -/
 
 public section
 
 namespace Finset
 
-/-- A finite set of natural numbers containing an element `a ≥ #s` has sum strictly larger than
-that of the initial segment `range #s` of the same size. -/
+/-- A finite set of natural numbers containing an element {lean}`a ≥ #s` has sum strictly larger
+than that of the initial segment {lean}`range #s` of the same size. -/
 theorem sum_range_card_lt_sum {s : Finset ℕ} {a : ℕ} (ha : a ∈ s) (hle : #s ≤ a) :
     ∑ i ∈ range #s, i < ∑ i ∈ s, i := by
   have herase := sum_range_card_le_sum (s.erase a)
@@ -48,14 +54,16 @@ open Finset
 
 variable {ι : Type*} [Fintype ι] {e : ι → ℕ}
 
-/-- The values of an injective function `e : ι → ℕ` on a finite type have sum at least
-`0 + 1 + ⋯ + (card ι - 1)`. -/
+/-- The values of an injective function $`e : \iota \to \mathbb{N}` on a finite type have sum at
+least {lean}`∑ i ∈ range (card ι), i`, that is
+$`0 + 1 + \cdots + (\operatorname{card} \iota - 1)`. -/
 theorem sum_range_card_le_sum_of_injective (he : Function.Injective e) :
     ∑ i ∈ range (card ι), i ≤ ∑ i, e i := by
   simpa using sum_range_card_le_sum (univ.map ⟨e, he⟩)
 
-/-- The values of an injective function `e : ι → ℕ` on a finite type, one of which is at least
-`card ι`, have sum strictly larger than `0 + 1 + ⋯ + (card ι - 1)`. -/
+/-- The values of an injective function $`e : \iota \to \mathbb{N}` on a finite type, one of which
+is at least {lean}`card ι`, have sum strictly larger than {lean}`∑ i ∈ range (card ι), i`, that is
+$`0 + 1 + \cdots + (\operatorname{card} \iota - 1)`. -/
 theorem sum_range_card_lt_sum_of_injective (he : Function.Injective e) {i : ι}
     (hi : card ι ≤ e i) : ∑ i ∈ range (card ι), i < ∑ i, e i := by
   simpa using sum_range_card_lt_sum (s := univ.map ⟨e, he⟩) (mem_map_of_mem _ (mem_univ i))

@@ -7,25 +7,30 @@ module
 
 public import Mathlib.Algebra.BigOperators.Finsupp.Basic
 public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shrinking the bases of a monomial weight
 
-For an exponent `n : σ →₀ ℕ` and bases `c : σ → K`, the monomial weight is
-`n.prod (c · ^ ·) = ∏ cⱼ ^ nⱼ`. `Finsupp.prod_pow_le_prod_pow_mul` shows that shrinking the
-bases from `c` to `c'` with `0 ≤ c' ≤ c` gives a weight at most the old one times the factor
-`(c'ᵢ / cᵢ) ^ nᵢ` of any one variable `i`. When `cᵢ = 0` the factor is `0 ^ nᵢ`, and the bound
-says that the new weight is at most `0` once `nᵢ > 0`. Only the multiplicative structure is
-used, so the bases may lie in an ordered semifield such as `ℝ` or `ℝ≥0`, or in a linearly ordered
-commutative group with zero such as the value group of a valuation.
+For an exponent {forward_lean (ns := Finsupp)}`(n : σ →₀ ℕ)` and bases $`c : \sigma \to K`, the
+monomial weight is $`\prod_j c_j^{n_j}`. {forward}`Finsupp.prod_pow_le_prod_pow_mul` shows that
+shrinking the bases from $`c` to $`c'` with $`0 \le c' \le c` gives a weight at most the old one
+times the factor $`(c'_i / c_i)^n_i` of any one variable $`i`. When $`c_i = 0` the factor is
+$`0^n_i`, and the bound says that the new weight is at most $`0` once $`n_i > 0`. Only the
+multiplicative structure is used, so the bases may lie in an ordered semifield such as $`\mathbb{R}`
+or $`\mathbb{R}\ge0`, or in a linearly ordered commutative group with zero such as the value group
+of a valuation.
 -/
 
 public section
 
 namespace Finsupp
 
-/-- Decreasing the bases `c` of a monomial weight to `c'`, the weight of an exponent `n` is at most
-the old weight times the factor `(c'ᵢ / cᵢ) ^ nᵢ` coming from the variable `i`. -/
+/-- Decreasing the bases {lean}`c` of a monomial weight to {lean}`c'`, the weight of an exponent
+{lean}`n` is at most the old weight times the factor $`(c'_i / c_i)^n_i` coming from the variable
+{lean}`i`. -/
 theorem prod_pow_le_prod_pow_mul {σ K : Type*} [CommGroupWithZero K] [Preorder K]
     [ZeroLEOneClass K] [PosMulMono K] {c c' : σ → K} (hc' : ∀ j, 0 ≤ c' j)
     (hle : ∀ j, c' j ≤ c j) (i : σ) (n : σ →₀ ℕ) :

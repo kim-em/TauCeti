@@ -8,29 +8,34 @@ module
 public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 public import Mathlib.Algebra.Order.Ring.Nat
 import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing exponents in finite products
 
-`Nat.eq_of_prod_pow_eq_of_le` shows that ordered exponent families on natural-number bases
-above `1` agree on a finite set if their products of powers over that set agree. It is used to
+{forward}`Nat.eq_of_prod_pow_eq_of_le` shows that ordered exponent families on natural-number bases
+above $`1` agree on a finite set if their products of powers over that set agree. It is used to
 compare the numbers of maps between finite semisimple modules in
-`TauCeti/RingTheory/Semisimple/Multiplicity.lean`.
+{module -checked}`TauCeti.RingTheory.Semisimple.Multiplicity`.
 
-`Finset.prod_nonneg_of_nonempty` and `Finset.prod_le_prod_of_nonneg_of_le` are the nonnegativity
-and monotonicity of finite products, which need no `ZeroLEOneClass`. Nonnegativity needs a nonempty
-index set, since the empty product `1` is the only place where `0 ≤ 1` would be used; monotonicity
-holds for every index set, the empty case being `1 ≤ 1`.
+{forward}`Finset.prod_nonneg_of_nonempty` and {forward}`Finset.prod_le_prod_of_nonneg_of_le` are the
+nonnegativity and monotonicity of finite products, which need no {name}`ZeroLEOneClass`.
+Nonnegativity needs a nonempty index set, since the empty product $`1` is the only place where
+$`0 \le 1` would be used; monotonicity holds for every index set, the empty case being $`1 \le 1`.
 
-`Finset.prod_le_pow_card_sdiff_mul_prod` bounds a product over `t ⊆ B` by its product over `B`:
-if `1 ≤ C * f k` for every `k ∈ B \ t`, dropping these factors costs at most `C ^ #(B \ t)`.
-`Finset.prod_eq_prod_iff_of_le₀` is the equality case of `Finset.prod_le_prod₀` for positive
-factors: if `0 < f i ≤ g i` on `s`, the two products agree exactly when `f = g` on `s`.
+{forward}`Finset.prod_le_pow_card_sdiff_mul_prod` bounds a product over $`t \subseteq B` by its
+product over $`B`: if $`1 \le C \cdot f(k)` for every $`k \in B \setminus t`, dropping these factors
+costs at most $`C^{\#(B \setminus t)}`. {forward}`Finset.prod_eq_prod_iff_of_le₀` is the equality
+case of {name}`Finset.prod_le_prod₀` for positive factors: if $`0 < f i \le g i` on $`s`, the two
+products agree exactly when $`f = g` on $`s`.
 
-`Finset.exists_mul_le_mul_of_prod_le_prod` compares consecutive factors along a self-map `σ` that
-maps a nonempty finset `s` injectively into itself: if `f` and `g` are nonnegative on `s` and
-`∏ i ∈ s, f i ≤ ∏ i ∈ s, g i`, then `f i * f (σ i) ≤ g i * g (σ i)` for some `i ∈ s`, because
-the products over `s` of `f i * f (σ i)` and of `g i * g (σ i)` are the squares of the two
+{forward}`Finset.exists_mul_le_mul_of_prod_le_prod` compares consecutive factors along a self-map
+$`\sigma` that maps a nonempty finset $`s` injectively into itself: if $`f` and $`g` are nonnegative
+on $`s` and $`\prod_{i \in s} f(i) \le \prod_{i \in s} g(i)`, then
+$`f(i) \cdot f(\sigma(i)) \le g(i) \cdot g(\sigma(i))` for some $`i \in s`, because the products
+over $`s` of $`f(i) \cdot f(\sigma(i))` and of $`g(i) \cdot g(\sigma(i))` are the squares of the two
 products.
 -/
 
@@ -38,8 +43,8 @@ public section
 
 namespace Nat
 
-/-- If `1 < C i` and `f i ≤ g i` for every `i ∈ s`, and
-`∏ i ∈ s, C i ^ f i = ∏ i ∈ s, C i ^ g i`, then `f i = g i` for every `i ∈ s`. -/
+/-- If {lean}`1 < C i` and {lean}`f i ≤ g i` for every $`i \in s`, and
+{lean}`∏ i ∈ s, C i ^ f i = ∏ i ∈ s, C i ^ g i`, then {lean}`f i = g i` for every $`i \in s`. -/
 theorem eq_of_prod_pow_eq_of_le {ι : Type*} {s : Finset ι} {C f g : ι → ℕ}
     (hC : ∀ i ∈ s, 1 < C i) (hfg : ∀ i ∈ s, f i ≤ g i)
     (h : ∏ i ∈ s, C i ^ f i = ∏ i ∈ s, C i ^ g i) (i : ι) (hi : i ∈ s) : f i = g i := by
@@ -59,13 +64,14 @@ section PosMulMono
 variable [Preorder R] [PosMulMono R]
 
 /-- A product of nonnegative terms over a nonempty finset is nonnegative, without
-`ZeroLEOneClass`. -/
+{name}`ZeroLEOneClass`. -/
 theorem prod_nonneg_of_nonempty (hs : s.Nonempty) (h0 : ∀ i ∈ s, 0 ≤ f i) :
     0 ≤ ∏ i ∈ s, f i :=
   prod_induction_nonempty _ (0 ≤ ·) (fun _ _ ha hb ↦ mul_nonneg ha hb) hs h0
 
-/-- **Monotonicity of finite products.** If `0 ≤ f i ≤ g i` on a finset `s`, then
-`∏ i ∈ s, f i ≤ ∏ i ∈ s, g i`, without `ZeroLEOneClass`: the empty product is `1 ≤ 1`. -/
+/-- *Monotonicity of finite products.* If $`0 \le f i \le g i` on a finset {lean}`s`, then
+{lean}`∏ i ∈ s, f i ≤ ∏ i ∈ s, g i`, without {name}`ZeroLEOneClass`: the empty product is
+$`1 \le 1`. -/
 theorem prod_le_prod_of_nonneg_of_le (h0 : ∀ i ∈ s, 0 ≤ f i)
     (h1 : ∀ i ∈ s, f i ≤ g i) : ∏ i ∈ s, f i ≤ ∏ i ∈ s, g i := by
   have := PosMulMono.toMulPosMono (α := R)
@@ -80,8 +86,9 @@ theorem prod_le_prod_of_nonneg_of_le (h0 : ∀ i ∈ s, 0 ≤ f i)
       (prod_nonneg_of_nonempty hs fun i hi ↦ h0 i (by simp [hi]))
       ((h0 a (by simp)).trans (h1 a (by simp)))
 
-/-- If `t ⊆ B`, the values `f k` are nonnegative on `t` and `1 ≤ C * f k` for every `k ∈ B \ t`,
-then the product of `f` over `t` is at most `C ^ #(B \ t)` times its product over `B`. -/
+/-- If $`t \subseteq B`, the values $`f(k)` are nonnegative on {lean}`t` and $`1 \le C \cdot f(k)`
+for every $`k \in B \setminus t`, then the product of {lean}`f` over {lean}`t` is at most
+{lean}`C ^ #(B \ t)` times its product over {lean}`B`. -/
 theorem prod_le_pow_card_sdiff_mul_prod [ZeroLEOneClass R] [DecidableEq ι] {t B : Finset ι}
     (htB : t ⊆ B) (hf : ∀ k ∈ t, 0 ≤ f k) {C : R} (hC : ∀ k ∈ B \ t, 1 ≤ C * f k) :
     ∏ k ∈ t, f k ≤ C ^ #(B \ t) * ∏ k ∈ B, f k := by
@@ -99,9 +106,10 @@ section PosMulStrictMono
 
 variable [PartialOrder R] [ZeroLEOneClass R] [PosMulStrictMono R] [Nontrivial R]
 
-/-- If `0 < f i ≤ g i` on a finset `s`, then `∏ i ∈ s, f i = ∏ i ∈ s, g i` exactly when
-`f i = g i` for every `i ∈ s`: the analogue of `Finset.prod_eq_prod_iff_of_le` for positive
-factors in an ordered semiring. -/
+/-- If $`0 < f i \le g i` on a finset {lean}`s`, then {lean}`∏ i ∈ s, f i = ∏ i ∈ s, g i` exactly
+when $`f(i) = g(i)` for every $`i \in s`: the analogue of
+{name (scope := "Mathlib.Algebra.Order.BigOperators.Group.Finset")}`Finset.prod_eq_prod_iff_of_le`
+for positive factors in an ordered semiring. -/
 theorem prod_eq_prod_iff_of_le₀ (hf : ∀ i ∈ s, 0 < f i) (hfg : ∀ i ∈ s, f i ≤ g i) :
     ∏ i ∈ s, f i = ∏ i ∈ s, g i ↔ ∀ i ∈ s, f i = g i := by
   refine ⟨fun h ↦ ?_, prod_congr rfl⟩
@@ -116,9 +124,9 @@ section LinearOrder
 
 variable [LinearOrder R] [ZeroLEOneClass R] [PosMulStrictMono R]
 
-/-- Let `σ` map a nonempty finset `s` injectively into itself, and let `f` and `g` be nonnegative
-on `s`. If `∏ i ∈ s, f i ≤ ∏ i ∈ s, g i`, then `f i * f (σ i) ≤ g i * g (σ i)` for some
-`i ∈ s`. -/
+/-- Let {lean}`σ` map a nonempty finset {lean}`s` injectively into itself, and let {lean}`f` and
+{lean}`g` be nonnegative on {lean}`s`. If {lean}`∏ i ∈ s, f i ≤ ∏ i ∈ s, g i`, then
+$`f(i) \cdot f(\sigma(i)) \le g(i) \cdot g(\sigma(i))` for some $`i \in s`. -/
 theorem exists_mul_le_mul_of_prod_le_prod {σ : ι → ι} (hσ : Set.MapsTo σ s s)
     (hσi : Set.InjOn σ s) (hs : s.Nonempty) (hf : ∀ i ∈ s, 0 ≤ f i) (hg : ∀ i ∈ s, 0 ≤ g i)
     (h : ∏ i ∈ s, f i ≤ ∏ i ∈ s, g i) : ∃ i ∈ s, f i * f (σ i) ≤ g i * g (σ i) := by

@@ -11,61 +11,67 @@ public import TauCeti.Algebra.Order.BigOperators.Sum.MaxSubsetSum
 import Mathlib.Algebra.BigOperators.GroupWithZero.Action
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Data.Fintype.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Majorization and weak majorization of vectors
 
-For vectors `a b : ι → M` on a finite index type with values in a linearly ordered additive
-commutative monoid, `a` is *majorized* by `b` (`a ≺ b`, `TauCeti.Majorizes a b`) when the two
-have the same total and every largest subset sum `TauCeti.maxSubsetSum i a` is at most the one
-of `b` of the same size; `a` is *weakly submajorized* by `b` (`a ≺_w b`,
-`TauCeti.WeaklyMajorizes a b`) when the same holds with the total of `a` at most that of `b`.
-The largest subset sums are in `TauCeti.Algebra.Order.BigOperators.Sum.MaxSubsetSum`.
+For vectors $`a b : \iota \to M` on a finite index type with values in a linearly ordered additive
+commutative monoid, $`a` is _majorized_ by $`b` ($`a \prec b`, {forward}`TauCeti.Majorizes` of $`a`
+and $`b`) when the two have the same total and every largest subset sum {name}`TauCeti.maxSubsetSum`
+of $`i` and $`a` is at most the one of $`b` of the same size; $`a` is _weakly submajorized_ by $`b`
+($`a \prec_w b`, {forward}`TauCeti.WeaklyMajorizes` of $`a` and $`b`) when the same holds with the
+total of $`a` at most that of $`b`. The largest subset sums are in
+{module}`TauCeti.Algebra.Order.BigOperators.Sum.MaxSubsetSum`.
 
-These definitions need no order on the index type and no compatibility of the order with
-addition; majorization is then a preorder and invariant under permuting either vector, and it is
-weak majorization together with equality of the totals. When addition preserves the order
-(`IsOrderedAddMonoid M`), weak majorization is antitone in the smaller vector and monotone in the
-larger one, and on `Fin n` majorization is the classical comparison of the prefix sums of the
-decreasing rearrangements `x ∘ Tuple.sortDesc x`, which is the dominance order
-`TauCeti.Dominates` between them; for antitone tuples no rearrangement is needed. In an ordered
-cancellative additive monoid, two vectors majorize each other exactly when one is a permutation
-of the other. In an ordered additive group, weak majorization is the comparison of the sums
-`∑ j, max (a j - c) 0` at all levels `c`. Over a linearly ordered semifield, the constant vector
-with the same total is majorized by every vector.
+These definitions need no order on the index type and no compatibility of the order with addition;
+majorization is then a preorder and invariant under permuting either vector, and it is weak
+majorization together with equality of the totals. When addition preserves the order
+({name}`IsOrderedAddMonoid` of $`M`), weak majorization is antitone in the smaller vector and
+monotone in the larger one, and on {forward_lean}`Fin n` majorization is the classical comparison of
+the prefix sums of the decreasing rearrangements $`x` composed with {name}`Tuple.sortDesc` of $`x`,
+which is the dominance order {name}`TauCeti.Dominates` between them; for antitone tuples no
+rearrangement is needed. In an ordered cancellative additive monoid, two vectors majorize each other
+exactly when one is a permutation of the other. In an ordered additive group, weak majorization is
+the comparison of the sums $`\sum_j \max(a(j) - c, 0)` at all levels $`c`. Over a linearly ordered
+semifield, the constant vector with the same total is majorized by every vector.
 
 ## Main definitions
 
-* `TauCeti.Majorizes a b`: majorization `a ≺ b`.
-* `TauCeti.WeaklyMajorizes a b`: weak submajorization `a ≺_w b`.
+* {forward}`TauCeti.Majorizes` of $`a` and $`b`: majorization $`a \prec b`.
+* {forward}`TauCeti.WeaklyMajorizes` of $`a` and $`b`: weak submajorization $`a \prec_w b`.
 
 ## Main results
 
-* `TauCeti.Majorizes.refl`, `TauCeti.Majorizes.trans`, and the same for
-  `TauCeti.WeaklyMajorizes`: the preorder structure.
-* `TauCeti.Majorizes.weaklyMajorizes`, `TauCeti.WeaklyMajorizes.majorizes`,
-  `TauCeti.majorizes_iff_weaklyMajorizes`: majorization is weak majorization with equal totals.
-* `TauCeti.majorizes_comp_equiv_iff`, `TauCeti.majorizes_comp_perm_left_iff`,
-  `TauCeti.majorizes_comp_perm_right_iff`, and the same for `TauCeti.WeaklyMajorizes`:
-  invariance under reindexing and under permuting either vector.
-* `TauCeti.WeaklyMajorizes.sup_le_sup`: weak majorization bounds the largest coordinate.
-* `TauCeti.Majorizes.smul`, `TauCeti.WeaklyMajorizes.smul`: scaling both vectors by a
-  nonnegative scalar.
-* `TauCeti.WeaklyMajorizes.mono_left`, `TauCeti.WeaklyMajorizes.mono_right`,
-  `TauCeti.WeaklyMajorizes.of_le`: in an ordered additive monoid, weak majorization is antitone
-  in the smaller and monotone in the larger vector, and coordinatewise order implies it.
-* `TauCeti.majorizes_iff_prefixSum`, `TauCeti.weaklyMajorizes_iff_prefixSum`,
-  `TauCeti.majorizes_iff_dominates`: in an ordered additive monoid, the sorted forms of
-  majorization and weak majorization on `Fin n`;
-  `TauCeti.majorizes_iff_prefixSum_of_antitone`,
-  `TauCeti.weaklyMajorizes_iff_prefixSum_of_antitone`: the same for antitone tuples, without
-  rearranging.
-* `TauCeti.weaklyMajorizes_iff_forall_sum_max_sub_le`: in an ordered additive group, the
-  stop-loss form of weak majorization, `∑ᵢ max (aᵢ - c) 0 ≤ ∑ᵢ max (bᵢ - c) 0` for every level `c`.
-* `TauCeti.majorizes_both_iff_exists_perm`: in an ordered cancellative additive monoid, `a ≺ b`
-  and `b ≺ a` exactly when `a` is a permutation of `b`.
-* `TauCeti.majorizes_const_sum_div_card`: over a linearly ordered semifield, the constant vector
-  with the total of `b` is majorized by `b`.
+* {forward}`TauCeti.Majorizes.refl`, {forward}`TauCeti.Majorizes.trans`, and the same for
+  {forward}`TauCeti.WeaklyMajorizes`: the preorder structure.
+* {forward}`TauCeti.Majorizes.weaklyMajorizes`, {forward}`TauCeti.WeaklyMajorizes.majorizes`,
+  {forward}`TauCeti.majorizes_iff_weaklyMajorizes`: majorization is weak majorization with equal
+  totals.
+* {forward}`TauCeti.majorizes_comp_equiv_iff`, {forward}`TauCeti.majorizes_comp_perm_left_iff`,
+  {forward}`TauCeti.majorizes_comp_perm_right_iff`, and the same for
+  {forward}`TauCeti.WeaklyMajorizes`: invariance under reindexing and under permuting either vector.
+* {forward}`TauCeti.WeaklyMajorizes.sup_le_sup`: weak majorization bounds the largest coordinate.
+* {forward}`TauCeti.Majorizes.smul`, {forward}`TauCeti.WeaklyMajorizes.smul`: scaling both vectors
+  by a nonnegative scalar.
+* {forward}`TauCeti.WeaklyMajorizes.mono_left`, {forward}`TauCeti.WeaklyMajorizes.mono_right`,
+  {forward}`TauCeti.WeaklyMajorizes.of_le`: in an ordered additive monoid, weak majorization is
+  antitone in the smaller and monotone in the larger vector, and coordinatewise order implies it.
+* {forward}`TauCeti.majorizes_iff_prefixSum`, {forward}`TauCeti.weaklyMajorizes_iff_prefixSum`,
+  {forward}`TauCeti.majorizes_iff_dominates`: in an ordered additive monoid, the sorted forms of
+  majorization and weak majorization on {forward_lean}`Fin n`;
+  {forward}`TauCeti.majorizes_iff_prefixSum_of_antitone`,
+  {forward}`TauCeti.weaklyMajorizes_iff_prefixSum_of_antitone`: the same for antitone tuples,
+  without rearranging.
+* {forward}`TauCeti.weaklyMajorizes_iff_forall_sum_max_sub_le`: in an ordered additive group, the
+  stop-loss form of weak majorization, $`\sum_i \max(a_i - c, 0) \le \sum_i \max(b_i - c, 0)` for
+  every level $`c`.
+* {forward}`TauCeti.majorizes_both_iff_exists_perm`: in an ordered cancellative additive monoid,
+  $`a \prec b` and $`b \prec a` exactly when $`a` is a permutation of $`b`.
+* {forward}`TauCeti.majorizes_const_sum_div_card`: over a linearly ordered semifield, the constant
+  vector with the total of $`b` is majorized by $`b`.
 
 ## References
 
@@ -89,28 +95,29 @@ section Majorizes
 
 variable [AddCommMonoid M] [LinearOrder M] {a b c : ι → M}
 
-/-- Majorization `a ≺ b`, "`a` is majorized by `b`": the totals of `a` and `b` agree, and every
-largest sum of `i` coordinates of `a` is at most that of `b`. -/
+/-- Majorization $`a \prec b`, "{lean}`a` is majorized by {lean}`b`": the totals of {lean}`a` and
+{lean}`b` agree, and every largest sum of $`i` coordinates of {lean}`a` is at most that of
+{lean}`b`. -/
 structure Majorizes (a b : ι → M) : Prop where
   sum : ∑ j, a j = ∑ j, b j
   sums : ∀ i : Fin (Fintype.card ι), maxSubsetSum i a ≤ maxSubsetSum i b
 
 attribute [grind →] Majorizes.sum
 
-/-- Weak submajorization `a ≺_w b`: the total of `a` is at most that of `b`, and every largest
-sum of `i` coordinates of `a` is at most that of `b`. -/
+/-- Weak submajorization $`a \prec_w b`: the total of {lean}`a` is at most that of {lean}`b`, and
+every largest sum of $`i` coordinates of {lean}`a` is at most that of {lean}`b`. -/
 structure WeaklyMajorizes (a b : ι → M) : Prop where
   sum_le : ∑ j, a j ≤ ∑ j, b j
   sums : ∀ i : Fin (Fintype.card ι), maxSubsetSum i a ≤ maxSubsetSum i b
 
 attribute [grind →] WeaklyMajorizes.sum_le
 
-/-- Unfolding `Majorizes`. -/
+/-- Unfolding {name}`Majorizes`. -/
 theorem majorizes_iff :
     Majorizes a b ↔ ∑ j, a j = ∑ j, b j ∧ ∀ i, maxSubsetSum i a ≤ maxSubsetSum i b :=
   ⟨fun h ↦ ⟨h.sum, h.sums⟩, fun h ↦ ⟨h.1, h.2⟩⟩
 
-/-- Unfolding `WeaklyMajorizes`. -/
+/-- Unfolding {name}`WeaklyMajorizes`. -/
 theorem weaklyMajorizes_iff :
     WeaklyMajorizes a b ↔ ∑ j, a j ≤ ∑ j, b j ∧ ∀ i, maxSubsetSum i a ≤ maxSubsetSum i b :=
   ⟨fun h ↦ ⟨h.sum_le, h.sums⟩, fun h ↦ ⟨h.1, h.2⟩⟩
@@ -243,7 +250,8 @@ theorem WeaklyMajorizes.of_le (hab : a ≤ b) : WeaklyMajorizes a b :=
 
 variable {n : ℕ}
 
-/-- For antitone tuples, `x ≺_w y` exactly when every prefix sum of `x` is at most that of `y`. -/
+/-- For antitone tuples, $`x \prec_w y` exactly when every prefix sum of {lean}`x` is at most that
+of {lean}`y`. -/
 theorem weaklyMajorizes_iff_prefixSum_of_antitone {x y : Fin n → M} (hx : Antitone x)
     (hy : Antitone y) : WeaklyMajorizes x y ↔ ∀ k, prefixSum k x ≤ prefixSum k y := by
   simp only [weaklyMajorizes_iff, hx.maxSubsetSum_eq_prefixSum, hy.maxSubsetSum_eq_prefixSum]
@@ -254,15 +262,15 @@ theorem weaklyMajorizes_iff_prefixSum_of_antitone {x y : Fin n → M} (hx : Anti
     · simpa only [prefixSum_of_le hk] using h.1
   · simpa only [prefixSum_of_le le_rfl] using h n
 
-/-- For antitone tuples, `x ≺ y` exactly when every prefix sum of `x` is at most that of `y`,
-and the totals agree. -/
+/-- For antitone tuples, $`x \prec y` exactly when every prefix sum of {lean}`x` is at most that of
+{lean}`y`, and the totals agree. -/
 theorem majorizes_iff_prefixSum_of_antitone {x y : Fin n → M} (hx : Antitone x)
     (hy : Antitone y) :
     Majorizes x y ↔ (∀ k, prefixSum k x ≤ prefixSum k y) ∧ ∑ i, x i = ∑ i, y i := by
   rw [majorizes_iff_weaklyMajorizes, weaklyMajorizes_iff_prefixSum_of_antitone hx hy]
 
-/-- **Sorted form of weak majorization.** On `Fin n`, `x ≺_w y` exactly when every prefix sum
-of the decreasing rearrangement of `x` is at most that of `y`. -/
+/-- *Sorted form of weak majorization.* On {lean}`Fin n`, $`x \prec_w y` exactly when every prefix
+sum of the decreasing rearrangement of {lean}`x` is at most that of {lean}`y`. -/
 theorem weaklyMajorizes_iff_prefixSum (x y : Fin n → M) :
     WeaklyMajorizes x y ↔
       ∀ k, prefixSum k (x ∘ Tuple.sortDesc x) ≤ prefixSum k (y ∘ Tuple.sortDesc y) := by
@@ -270,16 +278,16 @@ theorem weaklyMajorizes_iff_prefixSum (x y : Fin n → M) :
     (Tuple.antitone_sortDesc y), weaklyMajorizes_comp_perm_left_iff,
     weaklyMajorizes_comp_perm_right_iff]
 
-/-- **Sorted form of majorization.** On `Fin n`, `x ≺ y` exactly when every prefix sum of the
-decreasing rearrangement of `x` is at most that of `y`, and the totals agree. -/
+/-- *Sorted form of majorization.* On {lean}`Fin n`, $`x \prec y` exactly when every prefix sum of
+the decreasing rearrangement of {lean}`x` is at most that of {lean}`y`, and the totals agree. -/
 theorem majorizes_iff_prefixSum (x y : Fin n → M) :
     Majorizes x y ↔
       (∀ k, prefixSum k (x ∘ Tuple.sortDesc x) ≤ prefixSum k (y ∘ Tuple.sortDesc y)) ∧
         ∑ i, x i = ∑ i, y i := by
   rw [majorizes_iff_weaklyMajorizes, weaklyMajorizes_iff_prefixSum]
 
-/-- On `Fin n`, `x ≺ y` exactly when the decreasing rearrangement of `x` is below that of `y` in
-the dominance order. -/
+/-- On {lean}`Fin n`, $`x \prec y` exactly when the decreasing rearrangement of {lean}`x` is below
+that of {lean}`y` in the dominance order. -/
 theorem majorizes_iff_dominates (x y : Fin n → M) :
     Majorizes x y ↔ Dominates (x ∘ Tuple.sortDesc x) (y ∘ Tuple.sortDesc y) := by
   rw [majorizes_iff_prefixSum, dominates_iff_forall_prefixSum_le, and_comm]
@@ -289,8 +297,8 @@ theorem majorizes_iff_dominates (x y : Fin n → M) :
 
 end Ordered
 
-/-- **The stop-loss form of weak majorization**: in an ordered additive group, `x ≺_w y` exactly
-when `∑ᵢ max (xᵢ - c) 0 ≤ ∑ᵢ max (yᵢ - c) 0` for every level `c`. -/
+/-- *The stop-loss form of weak majorization*: in an ordered additive group, $`x \prec_w y` exactly
+when $`\sum_i \max(x_i - c, 0) \le \sum_i \max(y_i - c, 0)` for every level $`c`. -/
 theorem weaklyMajorizes_iff_forall_sum_max_sub_le {M : Type*} [AddCommGroup M] [LinearOrder M]
     [IsOrderedAddMonoid M] (x y : ι → M) :
     WeaklyMajorizes x y ↔ ∀ c, ∑ i, max (x i - c) 0 ≤ ∑ i, max (y i - c) 0 := by
@@ -339,8 +347,8 @@ theorem majorizes_both_iff_exists_perm [IsOrderedCancelAddMonoid M] {x y : ι �
     simp only [majorizes_comp_perm_left_iff, majorizes_comp_perm_right_iff, and_self,
       Majorizes.refl]
 
-/-- Over a linearly ordered semifield, the constant vector with the same total as `b` is
-majorized by `b`. -/
+/-- Over a linearly ordered semifield, the constant vector with the same total as {lean}`b` is
+majorized by {lean}`b`. -/
 theorem majorizes_const_sum_div_card {K : Type*} [Semifield K] [LinearOrder K]
     [IsStrictOrderedRing K] (b : ι → K) :
     Majorizes (fun _ ↦ (∑ j, b j) / Fintype.card ι) b := by

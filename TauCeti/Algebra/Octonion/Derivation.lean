@@ -13,137 +13,158 @@ import Mathlib.Tactic.LinearCombination
 import TauCeti.Algebra.Lie.GeneralLinear.Finrank
 import TauCeti.LinearAlgebra.CrossProduct
 import TauCeti.LinearAlgebra.Matrix.CrossProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivations of the split octonions
 
-`G₂` is the derivation algebra of the split octonions, and its fundamental representation is
-supposed to be the `7`-dimensional space of imaginary octonions. Neither statement can even be made
-until one knows that a derivation of `𝕆` lands in the imaginary octonions and respects the norm
-form; that is what this file proves first. It then writes down fourteen independent derivations
-and shows that there are no others, so that `Der 𝕆 ≅ 𝔰𝔩₃ × R³ × R³` and `finrank (Der 𝕆) = 14`.
+$`G_2` is the derivation algebra of the split octonions, and its fundamental representation is
+supposed to be the $`7`-dimensional space of imaginary octonions. Neither statement can even be made
+until one knows that a derivation of $`\mathbb{O}` lands in the imaginary octonions and respects the
+norm form; that is what this file proves first. It then writes down fourteen independent derivations
+and shows that there are no others, so that
+$`\operatorname{Der} \mathbb{O} \cong \mathfrak{sl}_3 \times R^3 \times R^3` and
+$`\operatorname{finrank}(\operatorname{Der} \mathbb{O}) = 14`.
 
-Let `D` be a derivation of `TauCeti.Octonion R`. Applying `D` to the rank-two equation
-`x² = tr x · x - N x · 1` and to the polarization
-`x * conj y + y * conj x = ⟨x, y⟩ · 1` of the norm gives one
-identity in `𝕆`,
+Let $`D` be a derivation of {forward_lean}`TauCeti.Octonion R`. Applying $`D` to the rank-two
+equation $`x^2 = tr x \cdot x - N x \cdot 1` and to the polarization
+$`x \cdot \operatorname{conj}(y) + y \cdot \operatorname{conj}(x) = \langle x, y\rangle \cdot 1` of
+the norm gives one identity in $`\mathbb{O}`,
 
-`tr (D x) · x = ⟨x, D x⟩ · 1`,
+$`\operatorname{tr}(D(x)) \cdot x = \langle x, D(x)\rangle \cdot 1`,
 
-and everything follows from it. Evaluated at the diagonal idempotent `e = ⟨1, 0, 0, 0⟩` — an
-element whose existence is exactly the splitness of `𝕆` — its two diagonal entries read
-`tr (D e) = ⟨e, D e⟩` and `0 = ⟨e, D e⟩`. Polarizing it and feeding `e` into the second slot forces
-`tr (D x) = 0` for **every** `x` (`TauCeti.Octonion.eq_zero_of_forall_smul_self_eq_smul_one`), and
-with the trace gone the identity itself collapses to `⟨x, D x⟩ = 0`: a derivation is skew for the
+and everything follows from it. Evaluated at the diagonal idempotent $`e = \langle1, 0, 0, 0\rangle`
+— an element whose existence is exactly the splitness of $`\mathbb{O}` — its two diagonal entries
+read $`\operatorname{tr}(D(e)) = \langle e, D(e)\rangle` and $`0 = \langle e, D e\rangle`.
+Polarizing it and feeding $`e` into the second slot forces $`\operatorname{tr}(D(x)) = 0` for
+*every* $`x` ({name}`TauCeti.Octonion.eq_zero_of_forall_smul_self_eq_smul_one`), and with the trace
+gone the identity itself collapses to $`\langle x, D x\rangle = 0`: a derivation is skew for the
 norm form.
 
-So `D` maps all of `𝕆` into the imaginary octonions, commutes with conjugation, and lies in the
-orthogonal Lie algebra of the norm: `Der 𝕆 ≤ 𝔰𝔬(N)`
-(`TauCeti.Octonion.derivationLieAlgebra_le_skewAdjointLieSubalgebra`). In particular the imaginary
-octonions are a Lie submodule (`TauCeti.Octonion.imaginaryLieSubmodule`) — over a field in which
-`2` is nonzero this is the `7`-dimensional fundamental representation — and `Der 𝕆` acts faithfully
-on it over every commutative ring. Indeed, the diagonal idempotent `e` is a product of two
-imaginary vector matrices, and `𝕆 = R · e ⊕ Im 𝕆`, so a derivation vanishing on `Im 𝕆` vanishes on
-all of `𝕆`.
+So $`D` maps all of $`\mathbb{O}` into the imaginary octonions, commutes with conjugation, and lies
+in the orthogonal Lie algebra of the norm: $`\operatorname{Der} \mathbb{O} \le \mathfrak{so}(N)`
+({forward}`TauCeti.Octonion.derivationLieAlgebra_le_skewAdjointLieSubalgebra`). In particular the
+imaginary octonions are a Lie submodule ({forward}`TauCeti.Octonion.imaginaryLieSubmodule`) — over a
+field in which $`2` is nonzero this is the $`7`-dimensional fundamental representation — and
+$`\operatorname{Der} \mathbb{O}` acts faithfully on it over every commutative ring. Indeed, the
+diagonal idempotent $`e` is a product of two imaginary vector matrices, and
+$`\mathbb{O} = R \cdot e \oplus \operatorname{Im} \mathbb{O}`, so a derivation vanishing on
+$`\operatorname{Im} \mathbb{O}` vanishes on all of $`\mathbb{O}`.
 
-The derivations exhibited here come from the action of `SL₃` on a Zorn vector matrix,
-`⟨a, b, v, w⟩ ↦ ⟨a, b, A v, (Aᵀ)⁻¹ w⟩`, differentiated at the identity: a trace-zero matrix `M`
-acts by `M` on the upper vector entry and by `-Mᵀ` on the lower one
-(`TauCeti.Octonion.slDerivation`), and this is a homomorphism of Lie algebras `𝔰𝔩₃ → Der 𝕆`. The
-Leibniz rule for it is the identity `(M u) ⨯₃ w + u ⨯₃ (M w) = -(Mᵀ (u ⨯₃ w))`, valid exactly
-because `M` has trace zero
-(`Matrix.mulVec_cross_add_cross_mulVec_of_trace_eq_zero`). Two further three-parameter families
-(`TauCeti.Octonion.upperDerivation` and `TauCeti.Octonion.lowerDerivation`) are attached to a
-vector `u`, are read off the idempotent `⟨1, 0, 0, 0⟩`, and exchange the two vector entries; there
-they are the two nonzero pieces of the `ℤ/3`-grading of `𝕆` by scalar diagonal, upper vector and
-lower vector. That grading is visible in the five brackets between the three families: `𝔰𝔩₃` acts
-on the upper family by its defining representation and on the lower one by the dual, two upper or
-two lower derivations bracket into the opposite vector family by twice the cross product, and an
-upper against a lower one brackets back into `𝔰𝔩₃` through `TauCeti.Octonion.slOfVectors`.
-Together the three families depend on `8 + 3 + 3 = 14` independent parameters, so
-`14 ≤ finrank (Der 𝕆)`.
+The derivations exhibited here come from the action of $`\operatorname{SL}_3` on a Zorn vector
+matrix, $`\langle a, b, v, w\rangle \mapsto \langle a, b, A v, (A^T)^{-1} w\rangle`, differentiated
+at the identity: a trace-zero matrix $`M` acts by $`M` on the upper vector entry and by $`-M^T` on
+the lower one ({forward}`TauCeti.Octonion.slDerivation`), and this is a homomorphism of Lie algebras
+$`\mathfrak{sl}_3 \to \operatorname{Der} \mathbb{O}`. The Leibniz rule for it is the identity
+$`(M u) \times_3 w + u \times_3 (M w) = -(M^T (u \times_3 w))`, valid exactly because $`M` has trace
+zero ({name}`Matrix.mulVec_cross_add_cross_mulVec_of_trace_eq_zero`). Two further three-parameter
+families ({forward}`TauCeti.Octonion.upperDerivation` and
+{forward}`TauCeti.Octonion.lowerDerivation`) are attached to a vector $`u`, are read off the
+idempotent $`\langle1, 0, 0, 0\rangle`, and exchange the two vector entries; there they are the two
+nonzero pieces of the $`\mathbb{Z}/3`-grading of $`\mathbb{O}` by scalar diagonal, upper vector and
+lower vector. That grading is visible in the five brackets between the three families:
+$`\mathfrak{sl}_3` acts on the upper family by its defining representation and on the lower one by
+the dual, two upper or two lower derivations bracket into the opposite vector family by twice the
+cross product, and an upper against a lower one brackets back into $`\mathfrak{sl}_3` through
+{forward}`TauCeti.Octonion.slOfVectors`. Together the three families depend on $`8 + 3 + 3 = 14`
+independent parameters, so $`14 \le \operatorname{finrank}(\operatorname{Der} \mathbb{O})`.
 
-Conversely every derivation `D` is in the family, over any commutative ring. Its value at the
-idempotent `e = ⟨1, 0, 0, 0⟩` has vanishing diagonal entries, so subtracting the upper and the lower
-derivation attached to its two vector entries leaves a derivation `E` that kills `e`. Such an `E`
-respects the Peirce decomposition of `𝕆` relative to `e`: differentiating `e x = x` and `x e = 0`
-for an upper vector matrix `x` (and their mirrors for a lower one) shows that `E` acts on the upper
-entry by some matrix `M`, on the lower entry by some matrix `N`, and kills the diagonal. The product
-of an upper and a lower vector matrix is diagonal, which forces `N = -Mᵀ`, and the product of two
-upper ones is the lower cross product, which by `Matrix.mulVec_cross_add_cross_mulVec` forces
-`trace M = 0`. So `E = slDerivation M`, and `TauCeti.Octonion.tripleEquivDerivationLieAlgebra`
-packages `TauCeti.Octonion.derivationOfTriple` as a linear equivalence.
+Conversely every derivation $`D` is in the family, over any commutative ring. Its value at the
+idempotent $`e = \langle1, 0, 0, 0\rangle` has vanishing diagonal entries, so subtracting the upper
+and the lower derivation attached to its two vector entries leaves a derivation $`E` that kills
+$`e`. Such an $`E` respects the Peirce decomposition of $`\mathbb{O}` relative to $`e`:
+differentiating $`e x = x` and $`x e = 0` for an upper vector matrix $`x` (and their mirrors for a
+lower one) shows that $`E` acts on the upper entry by some matrix $`M`, on the lower entry by some
+matrix $`N`, and kills the diagonal. The product of an upper and a lower vector matrix is diagonal,
+which forces $`N = -M^T`, and the product of two upper ones is the lower cross product, which by
+{name}`Matrix.mulVec_cross_add_cross_mulVec` forces {tactic}`trace M = 0`. So
+$`E = \operatorname{slDerivation}(M)`, and
+{forward}`TauCeti.Octonion.tripleEquivDerivationLieAlgebra` packages
+{forward}`TauCeti.Octonion.derivationOfTriple` as a linear equivalence.
 
 ## Main definitions
 
-* `TauCeti.Octonion.imaginaryLieSubmodule`: the imaginary octonions as a Lie submodule of `𝕆` over
-  `Der 𝕆`, so that `Im 𝕆` is a representation of `Der 𝕆`.
-* `TauCeti.Octonion.slDerivation`: the homomorphism of Lie algebras `𝔰𝔩₃ → Der 𝕆`, the
-  differentiated action of `SL₃` on the vector entries of a Zorn vector matrix.
-* `TauCeti.Octonion.upperDerivation` and `TauCeti.Octonion.lowerDerivation`: the two
-  three-parameter families of derivations attached to a vector.
-* `TauCeti.Octonion.derivationOfTriple`: the three families assembled into one linear map out of
-  `𝔰𝔩₃ × R³ × R³`.
-* `TauCeti.Octonion.slOfVectors`: the trace-zero matrix through which an upper and a lower vector
-  derivation bracket back into `𝔰𝔩₃`.
-* `TauCeti.Octonion.tripleEquivDerivationLieAlgebra`: the linear equivalence
-  `𝔰𝔩₃ × R³ × R³ ≃ Der 𝕆` given by the three families.
+* {forward}`TauCeti.Octonion.imaginaryLieSubmodule`: the imaginary octonions as a Lie submodule of
+  $`\mathbb{O}` over $`\operatorname{Der} \mathbb{O}`, so that $`\operatorname{Im} \mathbb{O}` is a
+  representation of $`\operatorname{Der} \mathbb{O}`.
+* {forward}`TauCeti.Octonion.slDerivation`: the homomorphism of Lie algebras
+  $`\mathfrak{sl}_3 \to \operatorname{Der} \mathbb{O}`, the differentiated action of
+  $`\operatorname{SL}_3` on the vector entries of a Zorn vector matrix.
+* {forward}`TauCeti.Octonion.upperDerivation` and {forward}`TauCeti.Octonion.lowerDerivation`: the
+  two three-parameter families of derivations attached to a vector.
+* {forward}`TauCeti.Octonion.derivationOfTriple`: the three families assembled into one linear map
+  out of $`\mathfrak{sl}_3 \times R^3 \times R^3`.
+* {forward}`TauCeti.Octonion.slOfVectors`: the trace-zero matrix through which an upper and a lower
+  vector derivation bracket back into $`\mathfrak{sl}_3`.
+* {forward}`TauCeti.Octonion.tripleEquivDerivationLieAlgebra`: the linear equivalence
+  $`\mathfrak{sl}_3 \times R^3 \times R^3 \simeq \operatorname{Der} \mathbb{O}` given by the three
+  families.
 
 ## Main results
 
-* `TauCeti.Octonion.trace_derivation_apply_eq_zero`: a derivation of `𝕆` has values of trace `0`, so
-  (`TauCeti.Octonion.derivation_apply_mem_imaginary`) its image lies in the imaginary octonions.
-* `TauCeti.Octonion.derivation_apply_conj`: a derivation commutes with conjugation.
-* `TauCeti.Octonion.polar_derivation_apply_self_eq_zero` and
-  `TauCeti.Octonion.polar_derivation_apply_left_eq_neg`: a derivation is **skew** for the symmetric
-  bilinear form of the norm, `⟨D x, y⟩ = -⟨x, D y⟩`;
-  `TauCeti.Octonion.associated_derivation_add_eq_zero` is the same statement written with
-  `QuadraticMap.associated`, half the polar form.
-* `TauCeti.Octonion.derivationLieAlgebra_le_skewAdjointLieSubalgebra`: `Der 𝕆 ≤ 𝔰𝔬(N)`, the
-  skewness as an inclusion of Lie subalgebras of `Module.End R 𝕆`.
-* `TauCeti.Octonion.isFaithful_imaginaryLieSubmodule`: `Der 𝕆` acts faithfully on `Im 𝕆` over
-  every commutative ring; `TauCeti.Octonion.instIsFaithfulImaginaryLieSubmodule` is its instance
-  form.
-* `TauCeti.Octonion.lie_slDerivation_upperDerivation`,
-  `TauCeti.Octonion.lie_slDerivation_lowerDerivation`,
-  `TauCeti.Octonion.lie_upperDerivation_upperDerivation`,
-  `TauCeti.Octonion.lie_lowerDerivation_lowerDerivation` and
-  `TauCeti.Octonion.lie_upperDerivation_lowerDerivation`: the brackets of the three families with
-  one another, the relations of the `ℤ/3`-grading.
-* `TauCeti.Octonion.derivationOfTriple_injective`: the fourteen parameters are independent.
-  In particular `Der 𝕆` is not the zero Lie algebra
-  (`TauCeti.Octonion.instNontrivialDerivationLieAlgebra`), so none of the above is vacuous.
-* `TauCeti.Octonion.derivationOfTriple_surjective`: every derivation of `𝕆` is in the
-  fourteen-parameter family, over any commutative ring.
-* `TauCeti.Octonion.finrank_derivationLieAlgebra`: **`finrank (Der 𝕆) = 14`**, the dimension of
-  `G₂`, over any commutative ring with the strong rank condition; `Der 𝕆` is moreover free and
-  finite as a module.
+* {forward}`TauCeti.Octonion.trace_derivation_apply_eq_zero`: a derivation of $`\mathbb{O}` has
+  values of trace $`0`, so ({forward}`TauCeti.Octonion.derivation_apply_mem_imaginary`) its image
+  lies in the imaginary octonions.
+* {forward}`TauCeti.Octonion.derivation_apply_conj`: a derivation commutes with conjugation.
+* {forward}`TauCeti.Octonion.polar_derivation_apply_self_eq_zero` and
+  {forward}`TauCeti.Octonion.polar_derivation_apply_left_eq_neg`: a derivation is *skew* for the
+  symmetric bilinear form of the norm, $`\langle D x, y\rangle = -\langle x, D y\rangle`;
+  {forward}`TauCeti.Octonion.associated_derivation_add_eq_zero` is the same statement written with
+  {name}`QuadraticMap.associated`, half the polar form.
+* {forward}`TauCeti.Octonion.derivationLieAlgebra_le_skewAdjointLieSubalgebra`:
+  $`\operatorname{Der} \mathbb{O} \le \mathfrak{so}(N)`, the skewness as an inclusion of Lie
+  subalgebras of $`\operatorname{End}_R(\mathbb{O})`.
+* {forward}`TauCeti.Octonion.isFaithful_imaginaryLieSubmodule`: $`\operatorname{Der} \mathbb{O}`
+  acts faithfully on $`\operatorname{Im} \mathbb{O}` over every commutative ring;
+  {forward}`TauCeti.Octonion.instIsFaithfulImaginaryLieSubmodule` is its instance form.
+* {forward}`TauCeti.Octonion.lie_slDerivation_upperDerivation`,
+  {forward}`TauCeti.Octonion.lie_slDerivation_lowerDerivation`,
+  {forward}`TauCeti.Octonion.lie_upperDerivation_upperDerivation`,
+  {forward}`TauCeti.Octonion.lie_lowerDerivation_lowerDerivation` and
+  {forward}`TauCeti.Octonion.lie_upperDerivation_lowerDerivation`: the brackets of the three
+  families with one another, the relations of the $`\mathbb{Z}/3`-grading.
+* {forward}`TauCeti.Octonion.derivationOfTriple_injective`: the fourteen parameters are independent.
+  In particular $`\operatorname{Der} \mathbb{O}` is not the zero Lie algebra
+  ({forward}`TauCeti.Octonion.instNontrivialDerivationLieAlgebra`), so none of the above is vacuous.
+* {forward}`TauCeti.Octonion.derivationOfTriple_surjective`: every derivation of $`\mathbb{O}` is in
+  the fourteen-parameter family, over any commutative ring.
+* {forward}`TauCeti.Octonion.finrank_derivationLieAlgebra`:
+  *$`\operatorname{finrank}(\operatorname{Der} \mathbb{O}) = 14`*, the dimension of $`G_2`, over any
+  commutative ring with the strong rank condition; $`\operatorname{Der} \mathbb{O}` is moreover free
+  and finite as a module.
 
 ## Implementation notes
 
 Everything is stated over a commutative ring, except
-`TauCeti.Octonion.associated_derivation_add_eq_zero`, which asks for an invertible `2` because
-`QuadraticMap.associated` does. The rank count `finrank (Der 𝕆) = 14` asks in addition for the
-strong rank condition. Faithfulness needs no further hypothesis on the base ring: the imaginary
-vector matrices generate the diagonal idempotent by multiplication. In characteristic `2`, the
-imaginary octonions contain the unit, so its line is a trivial subrepresentation; this obstructs
-irreducibility but does not affect faithfulness.
+{forward}`TauCeti.Octonion.associated_derivation_add_eq_zero`, which asks for an invertible $`2`
+because {name}`QuadraticMap.associated` does. The rank count
+$`\operatorname{finrank}(\operatorname{Der} \mathbb{O}) = 14` asks in addition for the strong rank
+condition. Faithfulness needs no further hypothesis on the base ring: the imaginary vector matrices
+generate the diagonal idempotent by multiplication. In characteristic $`2`, the imaginary octonions
+contain the unit, so its line is a trivial subrepresentation; this obstructs irreducibility but does
+not affect faithfulness.
 
-The two coordinate extractions the argument needs — reading the `a` and `b` entries of an equation
-between multiples of `⟨1, 0, 0, 0⟩` and of `1` — are isolated in a private lemma, so none of the
-public skewness statements is about entries of a vector matrix.
+The two coordinate extractions the argument needs — reading the $`a` and $`b` entries of an equation
+between multiples of $`\langle1, 0, 0, 0\rangle` and of $`1` — are isolated in a private lemma, so
+none of the public skewness statements is about entries of a vector matrix.
 
-Derivations are taken in the bundled form `D : TauCeti.derivationLieAlgebra R (Octonion R)` of
-`TauCeti/Algebra/Lie/Derivation/Basic.lean`, and are applied through the coercion
-`(D : Module.End R (Octonion R))`, which is the simp-normal form of their action there.
+Derivations are taken in the bundled form $`D` of type
+{forward_lean}`TauCeti.derivationLieAlgebra R (TauCeti.Octonion R)` of
+{module}`TauCeti.Algebra.Lie.Derivation.Basic`, and are applied through the coercion of $`D` into
+{name}`Module.End` $`R` ({name}`TauCeti.Octonion` $`R`), which is the simp-normal form of their
+action there.
 
 ## References
 
-The type-`G₂` Killing-simplicity of `Der 𝕆` is in `TauCeti/Algebra/Octonion/Simple.lean`, and its
-identification with `LieAlgebra.g₂` in `TauCeti/Algebra/Octonion/G2.lean`.
+The type-$`G_2` Killing-simplicity of $`\operatorname{Der} \mathbb{O}` is in
+{module -checked}`TauCeti.Algebra.Octonion.Simple`, and its identification with
+{name (scope := "Mathlib.Algebra.Lie.SerreConstruction")}`LieAlgebra.g₂` in
+{module -checked}`TauCeti.Algebra.Octonion.G2`.
 
-* T. A. Springer and F. D. Veldkamp, *Octonions, Jordan Algebras and Exceptional Groups*, §2.
-* R. D. Schafer, *An Introduction to Nonassociative Algebras*, Ch. III, where the skewness of a
+* T. A. Springer and F. D. Veldkamp, _Octonions, Jordan Algebras and Exceptional Groups_, §2.
+* R. D. Schafer, _An Introduction to Nonassociative Algebras_, Ch. III, where the skewness of a
   derivation of a composition algebra for its norm form is Lemma 3.4.
 -/
 
@@ -159,25 +180,25 @@ variable {R : Type*} [CommRing R] (D : derivationLieAlgebra R (Octonion R))
 
 /-! ### The key identity -/
 
-/-- **A derivation negates conjugated inputs.** It kills `1` and conjugation is the reflection
-`x ↦ tr x · 1 - x`, so `D (conj x) = -D x`. Once the values of `D` are known to have vanishing
-trace this
-upgrades to `TauCeti.Octonion.derivation_apply_conj`, the statement that `D` commutes with
+/-- *A derivation negates conjugated inputs.* It kills $`1` and conjugation is the reflection
+$`x \mapsto tr x \cdot 1 - x`, so $`D(\operatorname{conj}(x)) = -D(x)`. Once the values of {lean}`D`
+are known to have vanishing trace this upgrades to
+{forward}`TauCeti.Octonion.derivation_apply_conj`, the statement that {lean}`D` commutes with
 conjugation; that is the form to use, and this one is what proves it. -/
 theorem derivation_apply_conj_eq_neg (x : Octonion R) :
     (D : Module.End R (Octonion R)) (conj x) = -(D : Module.End R (Octonion R)) x := by
   rw [conj_eq_trace_smul_one_sub, map_sub, _root_.map_smul,
     derivationLieAlgebra.apply_one_eq_zero, smul_zero, zero_sub]
 
-/-- **The identity everything below comes from**: `tr (D x) · x = ⟨x, D x⟩ · 1`.
+/-- *The identity everything below comes from*:
+$`\operatorname{tr}(D(x)) \cdot x = \langle x, D(x)\rangle \cdot 1`.
 
-Applying `D` to the rank-two equation `x² = tr x · x - N x · 1` gives
-`D x · x + x · D x = tr x · D x`,
-and the polarization `x * conj y + y * conj x = ⟨x, y⟩ · 1` of the norm at `y = D x`, with both
-conjugates
-rewritten as reflections in the trace, gives
-`tr (D x) · x + tr x · D x - (x · D x + D x · x) = ⟨x, D x⟩ · 1`. Substituting the first into the
-second is the statement. -/
+Applying {lean}`D` to the rank-two equation $`x^2 = tr x \cdot x - N x \cdot 1` gives
+$`D x \cdot x + x \cdot D x = tr x \cdot D x`, and the polarization
+$`x \cdot \operatorname{conj}(y) + y \cdot \operatorname{conj}(x) = \langle x, y\rangle \cdot 1` of
+the norm at $`y = D(x)`, with both conjugates rewritten as reflections in the trace, gives
+$`\operatorname{tr}(D(x)) \cdot x + \operatorname{tr}(x) \cdot D(x) - (x \cdot D(x) + D(x) \cdot x) = \langle x, D(x)\rangle \cdot 1`.
+Substituting the first into the second is the statement. -/
 private theorem trace_derivation_smul_eq_polar_smul_one (x : Octonion R) :
     trace ((D : Module.End R (Octonion R)) x) • x
       = QuadraticMap.polar (normQuadraticForm R) x ((D : Module.End R (Octonion R)) x) •
@@ -195,12 +216,13 @@ private theorem trace_derivation_smul_eq_polar_smul_one (x : Octonion R) :
 
 /-! ### Derivations are imaginary-valued and skew -/
 
-/-- **A derivation of `𝕆` has values of trace `0`.**
+/-- *A derivation of $`\mathbb{O}` has values of trace $`0`.*
 
-The key identity `tr (D x) · x = ⟨x, D x⟩ · 1` says that `f y • y` is a multiple of `1` for the
-linear functional `f = tr ∘ D`, and such a functional vanishes
-(`TauCeti.Octonion.eq_zero_of_forall_smul_self_eq_smul_one`). Not a `simp` lemma, because
-`TauCeti.Octonion.trace_apply` already takes its left-hand side apart. -/
+The key identity $`\operatorname{tr}(D(x)) \cdot x = \langle x, D(x)\rangle \cdot 1` says that
+$`f y \cdot y` is a multiple of $`1` for the linear functional $`f = tr \circ D`, and such a
+functional vanishes ({name}`TauCeti.Octonion.eq_zero_of_forall_smul_self_eq_smul_one`). Not a
+{tactic}`simp` lemma, because {name}`TauCeti.Octonion.trace_apply` already takes its left-hand side
+apart. -/
 theorem trace_derivation_apply_eq_zero (x : Octonion R) :
     trace ((D : Module.End R (Octonion R)) x) = 0 :=
   LinearMap.congr_fun (eq_zero_of_forall_smul_self_eq_smul_one
@@ -208,28 +230,30 @@ theorem trace_derivation_apply_eq_zero (x : Octonion R) :
     (c := fun y => QuadraticMap.polar (normQuadraticForm R) y ((D : Module.End R (Octonion R)) y))
     (trace_derivation_smul_eq_polar_smul_one D)) x
 
-/-- **A derivation of `𝕆` takes imaginary values**, that is
-`TauCeti.Octonion.trace_derivation_apply_eq_zero` read through the definition of the imaginary
-octonions as the kernel of the trace. In particular the imaginary octonions are stable under `D`;
-that is `TauCeti.Octonion.imaginaryLieSubmodule`. Not a `simp` lemma, because
-`TauCeti.Octonion.mem_imaginary` and `TauCeti.Octonion.trace_apply` already take its left-hand side
-apart, for the same reason as `TauCeti.Octonion.trace_derivation_apply_eq_zero`. -/
+/-- *A derivation of $`\mathbb{O}` takes imaginary values*, that is
+{name}`TauCeti.Octonion.trace_derivation_apply_eq_zero` read through the definition of the imaginary
+octonions as the kernel of the trace. In particular the imaginary octonions are stable under
+{lean}`D`; that is {forward}`TauCeti.Octonion.imaginaryLieSubmodule`. Not a {tactic}`simp` lemma,
+because {name}`TauCeti.Octonion.mem_imaginary` and {name}`TauCeti.Octonion.trace_apply` already take
+its left-hand side apart, for the same reason as
+{name}`TauCeti.Octonion.trace_derivation_apply_eq_zero`. -/
 theorem derivation_apply_mem_imaginary (x : Octonion R) :
     (D : Module.End R (Octonion R)) x ∈ imaginary R :=
   mem_imaginary.mpr (trace_derivation_apply_eq_zero D x)
 
-/-- **A derivation commutes with conjugation.** Conjugation negates the imaginary octonions and the
-values of `D` are imaginary, so the sign in
-`TauCeti.Octonion.derivation_apply_conj_eq_neg` is the one conjugation itself supplies. -/
+/-- *A derivation commutes with conjugation.* Conjugation negates the imaginary octonions and the
+values of {lean}`D` are imaginary, so the sign in
+{name}`TauCeti.Octonion.derivation_apply_conj_eq_neg` is the one conjugation itself supplies. -/
 @[simp]
 theorem derivation_apply_conj (x : Octonion R) :
     (D : Module.End R (Octonion R)) (conj x) = conj ((D : Module.End R (Octonion R)) x) := by
   rw [derivation_apply_conj_eq_neg,
     mem_imaginary_iff_conj_eq_neg.mp (derivation_apply_mem_imaginary D x)]
 
-/-- **A derivation is skew for the norm form**, in the quadratic form of that statement:
-`⟨x, D x⟩ = 0`. This is the key identity once its left-hand side is known to vanish, and it is the
-infinitesimal norm-preservation statement `d/dt|₀ N (x + t • D x) = 0`. -/
+/-- *A derivation is skew for the norm form*, in the quadratic form of that statement:
+$`\langle x, D x\rangle = 0`. This is the key identity once its left-hand side is known to vanish,
+and it is the infinitesimal norm-preservation statement
+$`\frac{d}{dt}\Big|_{0} N(x + t \cdot D(x)) = 0`. -/
 @[simp]
 theorem polar_derivation_apply_self_eq_zero (x : Octonion R) :
     QuadraticMap.polar (normQuadraticForm R) x ((D : Module.End R (Octonion R)) x) = 0 := by
@@ -238,9 +262,10 @@ theorem polar_derivation_apply_self_eq_zero (x : Octonion R) :
   have ha := congrArg Octonion.a h.symm
   simpa using ha
 
-/-- **A derivation is skew for the norm form**: `⟨D x, y⟩ = -⟨x, D y⟩`, the bilinear form of
-`TauCeti.Octonion.polar_derivation_apply_self_eq_zero`. Packaged as an inclusion of Lie subalgebras
-this is `TauCeti.Octonion.derivationLieAlgebra_le_skewAdjointLieSubalgebra`. -/
+/-- *A derivation is skew for the norm form*: $`\langle D x, y\rangle = -\langle x, D y\rangle`, the
+bilinear form of {name}`TauCeti.Octonion.polar_derivation_apply_self_eq_zero`. Packaged as an
+inclusion of Lie subalgebras this is
+{forward}`TauCeti.Octonion.derivationLieAlgebra_le_skewAdjointLieSubalgebra`. -/
 theorem polar_derivation_apply_left_eq_neg (x y : Octonion R) :
     QuadraticMap.polar (normQuadraticForm R) ((D : Module.End R (Octonion R)) x) y
       = -QuadraticMap.polar (normQuadraticForm R) x ((D : Module.End R (Octonion R)) y) := by
@@ -251,12 +276,12 @@ theorem polar_derivation_apply_left_eq_neg (x y : Octonion R) :
   rw [QuadraticMap.polar_comm]
   exact eq_neg_of_add_eq_zero_right h
 
-/-- **A derivation is skew for the norm form**, in the half-polar form
-`QuadraticMap.associated`: `β (D x) y + β x (D y) = 0`. This is
-`TauCeti.Octonion.polar_derivation_apply_left_eq_neg` carried across the factor of two that
-separates `QuadraticMap.polar` from `QuadraticMap.associated`, for the benefit of constructions
-that write the symmetric bilinear form of the norm the latter way, as the product of the split
-Albert algebra does. -/
+/-- *A derivation is skew for the norm form*, in the half-polar form
+{name}`QuadraticMap.associated`: $`\beta(D(x), y) + \beta(x, D(y)) = 0`. This is
+{name}`TauCeti.Octonion.polar_derivation_apply_left_eq_neg` carried across the factor of two that
+separates {name}`QuadraticMap.polar` from {name}`QuadraticMap.associated`, for the benefit of
+constructions that write the symmetric bilinear form of the norm the latter way, as the product of
+the split Albert algebra does. -/
 @[simp]
 theorem associated_derivation_add_eq_zero [Invertible (2 : R)] (x y : Octonion R) :
     QuadraticMap.associated (normQuadraticForm R) ((D : Module.End R (Octonion R)) x) y
@@ -268,11 +293,13 @@ theorem associated_derivation_add_eq_zero [Invertible (2 : R)] (x y : Octonion R
     fun _ _ => (rfl)
   rw [hhalf, hhalf, ← smul_add, polar_derivation_apply_left_eq_neg, neg_add_cancel, smul_zero]
 
-/-- **`Der 𝕆 ≤ 𝔰𝔬(N)`**: every derivation of the split octonions is skew-adjoint for the symmetric
-bilinear form of the norm, so the derivation algebra is a Lie subalgebra of the orthogonal Lie
-algebra of that form. This is the inclusion `Der 𝕆 ↪ 𝔰𝔬(N)` that the dimension count of `Der 𝕆`
-runs through; once `Der 𝕆` is identified with `G₂` — which is not done here — it becomes the
-familiar `G₂ ↪ 𝔰𝔬₈`. -/
+/-- *$`\operatorname{Der} \mathbb{O} \le \mathfrak{so}(N)`*: every derivation of the split octonions
+is skew-adjoint for the symmetric bilinear form of the norm, so the derivation algebra is a Lie
+subalgebra of the orthogonal Lie algebra of that form. This is the inclusion
+$`\operatorname{Der} \mathbb{O} \hookrightarrow \mathfrak{so}(N)` that the dimension count of
+$`\operatorname{Der} \mathbb{O}` runs through; once $`\operatorname{Der} \mathbb{O}` is identified
+with $`G_2` — which is not done here — it becomes the familiar
+$`G_2 \hookrightarrow \mathfrak{so}_8`. -/
 theorem derivationLieAlgebra_le_skewAdjointLieSubalgebra (R : Type*) [CommRing R] :
     derivationLieAlgebra R (Octonion R)
       ≤ skewAdjointLieSubalgebra (QuadraticMap.polarBilin (normQuadraticForm R)) := by
@@ -284,15 +311,16 @@ theorem derivationLieAlgebra_le_skewAdjointLieSubalgebra (R : Type*) [CommRing R
   intro x y
   simpa using polar_derivation_apply_left_eq_neg ⟨D, hD⟩ x y
 
-/-! ### The imaginary octonions as a representation of `Der 𝕆` -/
+/-! ### The imaginary octonions as a representation of $`\operatorname{Der} \mathbb{O}` -/
 
-/-- **The imaginary octonions as a Lie submodule of `𝕆` over `Der 𝕆`.** A derivation takes
-imaginary values on all of `𝕆`, so in particular it preserves the imaginary octonions. This is the
-carrier of the `7`-dimensional fundamental representation of `G₂`; its dimension is
-`TauCeti.Octonion.finrank_imaginary`, reached through
-`TauCeti.Octonion.toSubmodule_imaginaryLieSubmodule`, and its irreducibility over a field in which
-`2` is nonzero is `TauCeti.Octonion.isIrreducible_imaginaryLieSubmodule` in
-`TauCeti/Algebra/Octonion/Fundamental.lean`. -/
+/-- *The imaginary octonions as a Lie submodule of $`\mathbb{O}` over
+$`\operatorname{Der} \mathbb{O}`.* A derivation takes imaginary values on all of $`\mathbb{O}`, so
+in particular it preserves the imaginary octonions. This is the carrier of the $`7`-dimensional
+fundamental representation of $`G_2`; its dimension is {name}`TauCeti.Octonion.finrank_imaginary`,
+reached through {forward}`TauCeti.Octonion.toSubmodule_imaginaryLieSubmodule`, and its
+irreducibility over a field in which $`2` is nonzero is
+{name (scope := "TauCeti.Algebra.Octonion.Fundamental")}`TauCeti.Octonion.isIrreducible_imaginaryLieSubmodule`
+in {module -checked}`TauCeti.Algebra.Octonion.Fundamental`. -/
 def imaginaryLieSubmodule (R : Type*) [CommRing R] :
     LieSubmodule R (derivationLieAlgebra R (Octonion R)) (Octonion R) where
   __ := imaginary R
@@ -308,9 +336,9 @@ theorem mem_imaginaryLieSubmodule {x : Octonion R} :
     x ∈ imaginaryLieSubmodule R ↔ trace x = 0 :=
   mem_imaginary
 
-/-- **`Der 𝕆` acts faithfully on the imaginary octonions over every commutative ring**, so no
-information is lost by restricting the derivation algebra to its candidate fundamental
-representation, including in characteristic `2`. -/
+/-- *$`\operatorname{Der} \mathbb{O}` acts faithfully on the imaginary octonions over every
+commutative ring*, so no information is lost by restricting the derivation algebra to its candidate
+fundamental representation, including in characteristic $`2`. -/
 theorem isFaithful_imaginaryLieSubmodule :
     LieModule.IsFaithful R (derivationLieAlgebra R (Octonion R))
       (imaginaryLieSubmodule R) := by
@@ -333,8 +361,9 @@ theorem isFaithful_imaginaryLieSubmodule :
     simp
   simpa [map_sub, _root_.map_smul, he] using hzero _ hx
 
-/-- **`Der 𝕆` acts faithfully on the imaginary octonions** over every commutative ring, the
-typeclass form of `TauCeti.Octonion.isFaithful_imaginaryLieSubmodule`. -/
+/-- *$`\operatorname{Der} \mathbb{O}` acts faithfully on the imaginary octonions* over every
+commutative ring, the typeclass form of {name}`TauCeti.Octonion.isFaithful_imaginaryLieSubmodule`.
+-/
 instance instIsFaithfulImaginaryLieSubmodule :
     LieModule.IsFaithful R (derivationLieAlgebra R (Octonion R))
       (imaginaryLieSubmodule R) :=
@@ -346,7 +375,7 @@ open Matrix
 
 /-! ### The special linear derivations -/
 
-/-- The endomorphism underlying `TauCeti.Octonion.slDerivation`. -/
+/-- The endomorphism underlying {forward}`TauCeti.Octonion.slDerivation`. -/
 private def slDerivationEnd (M : Matrix (Fin 3) (Fin 3) R) : Module.End R (Octonion R) where
   toFun x := ⟨0, 0, M *ᵥ x.v, -(Mᵀ *ᵥ x.w)⟩
   map_add' x y := by
@@ -408,7 +437,7 @@ rotated by `Matrix.triple_product_permutation` and `TauCeti.dotProduct_cross_eq_
 attribute [local simp] LinearMap.map_add₂ LinearMap.map_sub₂ LinearMap.map_smul₂
   dotProduct_comm cross_dot_cross cross_cross_eq_smul_sub_smul cross_cross_eq_smul_sub_smul'
 
-/-- The endomorphism underlying `TauCeti.Octonion.upperDerivation`. -/
+/-- The endomorphism underlying {forward}`TauCeti.Octonion.upperDerivation`. -/
 private def upperDerivationEnd (u : Fin 3 → R) : Module.End R (Octonion R) where
   toFun x := ⟨-(u ⬝ᵥ x.w), u ⬝ᵥ x.w, (x.a - x.b) • u, u ⨯₃ x.v⟩
   map_add' x y := by
@@ -432,7 +461,7 @@ private def upperDerivationEnd (u : Fin 3 → R) : Module.End R (Octonion R) whe
 @[simp] private theorem upperDerivationEnd_apply_w (u : Fin 3 → R) (x : Octonion R) :
     (upperDerivationEnd u x).w = u ⨯₃ x.v := (rfl)
 
-/-- The endomorphism underlying `TauCeti.Octonion.lowerDerivation`. -/
+/-- The endomorphism underlying {forward}`TauCeti.Octonion.lowerDerivation`. -/
 private def lowerDerivationEnd (t : Fin 3 → R) : Module.End R (Octonion R) where
   toFun x := ⟨-(t ⬝ᵥ x.v), t ⬝ᵥ x.v, t ⨯₃ x.w, (x.a - x.b) • t⟩
   map_add' x y := by
@@ -488,9 +517,10 @@ private theorem lowerDerivationEnd_mem (t : Fin 3 → R) :
 
 /-! ### The three families, bundled -/
 
-/-- **The special linear derivations of `𝕆`**: the homomorphism of Lie algebras
-`𝔰𝔩₃ → Der 𝕆` that sends a trace-zero matrix `M` to the derivation acting by `M` on the
-upper vector entry of a Zorn vector matrix and by `-Mᵀ` on the lower one. -/
+/-- *The special linear derivations of $`\mathbb{O}`*: the homomorphism of Lie algebras
+$`\mathfrak{sl}_3 \to \operatorname{Der} \mathbb{O}` that sends a trace-zero matrix $`M` to the
+derivation acting by $`M` on the upper vector entry of a Zorn vector matrix and by $`-M^T` on the
+lower one. -/
 def slDerivation :
     LieAlgebra.SpecialLinear.sl (Fin 3) R →ₗ⁅R⁆ derivationLieAlgebra R (Octonion R) where
   -- `𝔰𝔩₃` is the kernel of the trace, so membership in it is exactly the hypothesis of
@@ -521,8 +551,9 @@ def slDerivation :
     ((slDerivation M : Module.End R (Octonion R)) x).w =
       -((M : Matrix (Fin 3) (Fin 3) R)ᵀ *ᵥ x.w) := (rfl)
 
-/-- **The upper vector derivations of `𝕆`**: the linear map sending `u : R³` to the derivation
-that takes the idempotent `⟨1, 0, 0, 0⟩` to the vector matrix with upper entry `u`. -/
+/-- *The upper vector derivations of $`\mathbb{O}`*: the linear map sending $`u : R^3` to the
+derivation that takes the idempotent $`\langle1, 0, 0, 0\rangle` to the vector matrix with upper
+entry $`u`. -/
 def upperDerivation : (Fin 3 → R) →ₗ[R] derivationLieAlgebra R (Octonion R) where
   toFun u := ⟨upperDerivationEnd u, upperDerivationEnd_mem u⟩
   map_add' u u' := derivationLieAlgebra.ext fun x => by
@@ -544,8 +575,9 @@ def upperDerivation : (Fin 3 → R) →ₗ[R] derivationLieAlgebra R (Octonion R
 @[simp] theorem upperDerivation_apply_w (u : Fin 3 → R) (x : Octonion R) :
     ((upperDerivation u : Module.End R (Octonion R)) x).w = u ⨯₃ x.v := (rfl)
 
-/-- **The lower vector derivations of `𝕆`**: the linear map sending `t : R³` to the derivation
-that takes the idempotent `⟨1, 0, 0, 0⟩` to the vector matrix with lower entry `t`. -/
+/-- *The lower vector derivations of $`\mathbb{O}`*: the linear map sending $`t : R^3` to the
+derivation that takes the idempotent $`\langle1, 0, 0, 0\rangle` to the vector matrix with lower
+entry $`t`. -/
 def lowerDerivation : (Fin 3 → R) →ₗ[R] derivationLieAlgebra R (Octonion R) where
   toFun t := ⟨lowerDerivationEnd t, lowerDerivationEnd_mem t⟩
   map_add' t t' := derivationLieAlgebra.ext fun x => by
@@ -569,9 +601,10 @@ def lowerDerivation : (Fin 3 → R) →ₗ[R] derivationLieAlgebra R (Octonion R
 
 /-! ### The brackets of the three families -/
 
-/-- **The `𝔰𝔩₃` parameter of the bracket of an upper and a lower vector derivation**: the matrix
-`⟨u, t⟩ • 1 - 3 • u tᵀ`, whose trace vanishes because the rank-one matrix `u tᵀ` has trace
-`⟨u, t⟩`.  See `TauCeti.Octonion.lie_upperDerivation_lowerDerivation`. -/
+/-- *The $`\mathfrak{sl}_3` parameter of the bracket of an upper and a lower vector derivation*: the
+matrix $`\langle u, t\rangle \cdot 1 - 3 \cdot u t^T`, whose trace vanishes because the rank-one
+matrix $`u t^T` has trace $`\langle u, t\rangle`. See
+{forward}`TauCeti.Octonion.lie_upperDerivation_lowerDerivation`. -/
 def slOfVectors (u t : Fin 3 → R) : LieAlgebra.SpecialLinear.sl (Fin 3) R :=
   ⟨(u ⬝ᵥ t) • 1 - (3 : R) • Matrix.vecMulVec u t,
     LinearMap.mem_ker.mpr (by simp [Matrix.trace_sub, mul_comm])⟩
@@ -580,9 +613,9 @@ def slOfVectors (u t : Fin 3 → R) : LieAlgebra.SpecialLinear.sl (Fin 3) R :=
     (slOfVectors u t : Matrix (Fin 3) (Fin 3) R) =
       (u ⬝ᵥ t) • 1 - (3 : R) • Matrix.vecMulVec u t := (rfl)
 
-/-- **The upper vector derivations carry the defining representation of `𝔰𝔩₃`**:
-`⁅slDerivation M, upperDerivation u⁆ = upperDerivation (M u)`, the degree `0` piece of the
-`ℤ/3`-grading acting on the degree `1` piece. -/
+/-- *The upper vector derivations carry the defining representation of $`\mathfrak{sl}_3`*:
+{lean}`⁅slDerivation M, upperDerivation u⁆ = upperDerivation ((M : Matrix (Fin 3) (Fin 3) R) *ᵥ u)`,
+the degree $`0` piece of the $`\mathbb{Z}/3`-grading acting on the degree $`1` piece. -/
 @[simp] theorem lie_slDerivation_upperDerivation (M : LieAlgebra.SpecialLinear.sl (Fin 3) R)
     (u : Fin 3 → R) :
     ⁅slDerivation M, upperDerivation u⁆ =
@@ -597,9 +630,10 @@ def slOfVectors (u t : Fin 3 → R) : LieAlgebra.SpecialLinear.sl (Fin 3) R :=
     exact (eq_sub_of_add_eq (Matrix.mulVec_cross_add_cross_mulVec_of_trace_eq_zero
       (M : Matrix (Fin 3) (Fin 3) R) hM u x.v)).symm
 
-/-- **The lower vector derivations carry the dual of the defining representation of `𝔰𝔩₃`**:
-`⁅slDerivation M, lowerDerivation t⁆ = lowerDerivation (-(Mᵀ t))`, the degree `0` piece of the
-`ℤ/3`-grading acting on the degree `2` piece. -/
+/-- *The lower vector derivations carry the dual of the defining representation of
+$`\mathfrak{sl}_3`*:
+$`[\operatorname{slDerivation}(M), \operatorname{lowerDerivation}(t)] = \operatorname{lowerDerivation}(-(M^T t))`,
+the degree $`0` piece of the $`\mathbb{Z}/3`-grading acting on the degree $`2` piece. -/
 @[simp] theorem lie_slDerivation_lowerDerivation (M : LieAlgebra.SpecialLinear.sl (Fin 3) R)
     (t : Fin 3 → R) :
     ⁅slDerivation M, lowerDerivation t⁆ =
@@ -619,9 +653,9 @@ def slOfVectors (u t : Fin 3 → R) : LieAlgebra.SpecialLinear.sl (Fin 3) R :=
     exact (eq_sub_of_add_eq' h).symm
   · simp [Matrix.mulVec_smul]
 
-/-- **Two upper vector derivations bracket into the lower family**, by twice the cross product:
-`⁅upperDerivation u, upperDerivation u'⁆ = lowerDerivation (2 (u ⨯₃ u'))`.  In the `ℤ/3`-grading
-this is `1 + 1 = 2`. -/
+/-- *Two upper vector derivations bracket into the lower family*, by twice the cross product:
+{lean}`⁅upperDerivation u, upperDerivation u'⁆ = lowerDerivation ((2 : R) • (u ⨯₃ u'))`. In the
+$`\mathbb{Z}/3`-grading this is $`1 + 1 = 2`. -/
 @[simp] theorem lie_upperDerivation_upperDerivation (u u' : Fin 3 → R) :
     ⁅upperDerivation u, upperDerivation u'⁆ = lowerDerivation ((2 : R) • (u ⨯₃ u')) := by
   have hdot := dotProduct_cross_eq_neg u' u
@@ -635,9 +669,9 @@ this is `1 + 1 = 2`. -/
   · simp
     linear_combination (norm := module) (x.b - x.a) • cross_anticomm' u u'
 
-/-- **Two lower vector derivations bracket into the upper family**, by twice the cross product:
-`⁅lowerDerivation t, lowerDerivation t'⁆ = upperDerivation (2 (t ⨯₃ t'))`.  In the `ℤ/3`-grading
-this is `2 + 2 = 1`. -/
+/-- *Two lower vector derivations bracket into the upper family*, by twice the cross product:
+{lean}`⁅lowerDerivation t, lowerDerivation t'⁆ = upperDerivation ((2 : R) • (t ⨯₃ t'))`. In the
+$`\mathbb{Z}/3`-grading this is $`2 + 2 = 1`. -/
 @[simp] theorem lie_lowerDerivation_lowerDerivation (t t' : Fin 3 → R) :
     ⁅lowerDerivation t, lowerDerivation t'⁆ = upperDerivation ((2 : R) • (t ⨯₃ t')) := by
   have hdot := dotProduct_cross_eq_neg t' t
@@ -651,9 +685,10 @@ this is `2 + 2 = 1`. -/
   · simp
     module
 
-/-- **An upper and a lower vector derivation bracket back into `𝔰𝔩₃`**:
-`⁅upperDerivation u, lowerDerivation t⁆ = slDerivation (slOfVectors u t)`.  In the `ℤ/3`-grading
-this is `1 + 2 = 0`, the bracket that makes the fourteen derivations a Lie subalgebra. -/
+/-- *An upper and a lower vector derivation bracket back into $`\mathfrak{sl}_3`*:
+{lean}`⁅upperDerivation u, lowerDerivation t⁆ = slDerivation (slOfVectors u t)`. In the
+$`\mathbb{Z}/3`-grading this is $`1 + 2 = 0`, the bracket that makes the fourteen derivations a Lie
+subalgebra. -/
 @[simp] theorem lie_upperDerivation_lowerDerivation (u t : Fin 3 → R) :
     ⁅upperDerivation u, lowerDerivation t⁆ = slDerivation (slOfVectors u t) := by
   refine derivationLieAlgebra.ext fun x => Octonion.ext ?_ ?_ ?_ ?_
@@ -668,9 +703,9 @@ end Vector
 
 /-! ### Fourteen independent derivations -/
 
-/-- **The fourteen-parameter family of derivations of `𝕆`**: a trace-zero matrix together with an
-upper and a lower vector.  The three summands are `TauCeti.Octonion.slDerivation`,
-`TauCeti.Octonion.upperDerivation` and `TauCeti.Octonion.lowerDerivation`. -/
+/-- *The fourteen-parameter family of derivations of $`\mathbb{O}`*: a trace-zero matrix together
+with an upper and a lower vector. The three summands are {name}`TauCeti.Octonion.slDerivation`,
+{name}`TauCeti.Octonion.upperDerivation` and {name}`TauCeti.Octonion.lowerDerivation`. -/
 def derivationOfTriple :
     (LieAlgebra.SpecialLinear.sl (Fin 3) R × (Fin 3 → R) × (Fin 3 → R)) →ₗ[R]
       derivationLieAlgebra R (Octonion R) :=
@@ -682,9 +717,9 @@ theorem derivationOfTriple_apply (M : LieAlgebra.SpecialLinear.sl (Fin 3) R)
     derivationOfTriple (M, u, t) = slDerivation M + (upperDerivation u + lowerDerivation t) :=
   (rfl)
 
-/-- **The fourteen-parameter family is faithful in its parameters.**  Applying a derivation in the
-family to the idempotent `⟨1, 0, 0, 0⟩` reads off the upper and the lower vector, and applying it
-to a vector matrix with upper entry `v` and nothing else then reads off `M v`. -/
+/-- *The fourteen-parameter family is faithful in its parameters.* Applying a derivation in the
+family to the idempotent $`\langle1, 0, 0, 0\rangle` reads off the upper and the lower vector, and
+applying it to a vector matrix with upper entry {name}`v` and nothing else then reads off $`M v`. -/
 theorem derivationOfTriple_injective :
     Function.Injective (derivationOfTriple (R := R)) := by
   refine (injective_iff_map_eq_zero _).mpr ?_
@@ -708,14 +743,15 @@ theorem derivationOfTriple_injective :
 
 section Surjective
 
-/-- A derivation sends the diagonal idempotent `e = ⟨1, 0, 0, 0⟩` to a vector matrix with vanishing
-bottom-right entry: that entry is the norm-form pairing `⟨e, D e⟩`, which vanishes by skewness. -/
+/-- A derivation sends the diagonal idempotent $`e = \langle1, 0, 0, 0\rangle` to a vector matrix
+with vanishing bottom-right entry: that entry is the norm-form pairing $`\langle e, D e\rangle`,
+which vanishes by skewness. -/
 private theorem derivation_apply_diagIdempotent_b (D : derivationLieAlgebra R (Octonion R)) :
     ((D : Module.End R (Octonion R)) ⟨1, 0, 0, 0⟩).b = 0 := by
   simpa [polar_normQuadraticForm] using polar_derivation_apply_self_eq_zero D ⟨1, 0, 0, 0⟩
 
-/-- A derivation sends the diagonal idempotent `e = ⟨1, 0, 0, 0⟩` to a vector matrix with vanishing
-top-left entry: the trace of `D e` vanishes, and so does its bottom-right entry. -/
+/-- A derivation sends the diagonal idempotent $`e = \langle1, 0, 0, 0\rangle` to a vector matrix
+with vanishing top-left entry: the trace of $`D(e)` vanishes, and so does its bottom-right entry. -/
 private theorem derivation_apply_diagIdempotent_a (D : derivationLieAlgebra R (Octonion R)) :
     ((D : Module.End R (Octonion R)) ⟨1, 0, 0, 0⟩).a = 0 := by
   simpa [derivation_apply_diagIdempotent_b] using trace_derivation_apply_eq_zero D ⟨1, 0, 0, 0⟩
@@ -724,8 +760,8 @@ variable {E : derivationLieAlgebra R (Octonion R)}
   (hE : (E : Module.End R (Octonion R)) ⟨1, 0, 0, 0⟩ = 0)
 include hE
 
-/-- A derivation killing `⟨1, 0, 0, 0⟩` kills every diagonal vector matrix, these being the
-combinations of `⟨1, 0, 0, 0⟩` and `1`. -/
+/-- A derivation killing $`\langle1, 0, 0, 0\rangle` kills every diagonal vector matrix, these being
+the combinations of $`\langle1, 0, 0, 0\rangle` and $`1`. -/
 private theorem apply_diag_eq_zero (a b : R) :
     (E : Module.End R (Octonion R)) ⟨a, b, 0, 0⟩ = 0 := by
   have hx : (⟨a, b, 0, 0⟩ : Octonion R) = (a - b) • ⟨1, 0, 0, 0⟩ + b • (1 : Octonion R) := by
@@ -733,9 +769,10 @@ private theorem apply_diag_eq_zero (a b : R) :
   rw [hx, map_add, _root_.map_smul, _root_.map_smul, hE,
     derivationLieAlgebra.apply_one_eq_zero, smul_zero, smul_zero, add_zero]
 
-/-- A derivation killing `e = ⟨1, 0, 0, 0⟩` maps an upper vector matrix `x = ⟨0, 0, v, 0⟩` to
-another one. Differentiating `e * x = x` and `x * e = 0` gives `D x = e * D x` and `D x * e = 0`,
-which kill the three other entries of `D x`. -/
+/-- A derivation killing $`e = \langle1, 0, 0, 0\rangle` maps an upper vector matrix
+$`x = \langle0, 0, v, 0\rangle` to another one. Differentiating $`e \cdot x = x` and
+$`x \cdot e = 0` gives $`D(x) = e \cdot D(x)` and $`D(x) \cdot e = 0`, which kill the three other
+entries of $`D(x)`. -/
 private theorem apply_upperVec (v : Fin 3 → R) :
     (E : Module.End R (Octonion R)) ⟨0, 0, v, 0⟩ =
       ⟨0, 0, ((E : Module.End R (Octonion R)) ⟨0, 0, v, 0⟩).v, 0⟩ := by
@@ -746,8 +783,9 @@ private theorem apply_upperVec (v : Fin 3 → R) :
   exact Octonion.ext (by simpa using (congrArg Octonion.a h₂).symm)
     (by simpa using congrArg Octonion.b h₁) rfl (by simpa using congrArg Octonion.w h₁)
 
-/-- A derivation killing `e = ⟨1, 0, 0, 0⟩` maps a lower vector matrix `z = ⟨0, 0, 0, w⟩` to
-another one, by the mirror of `apply_upperVec`: here `z * e = z` and `e * z = 0`. -/
+/-- A derivation killing $`e = \langle1, 0, 0, 0\rangle` maps a lower vector matrix
+$`z = \langle0, 0, 0, w\rangle` to another one, by the mirror of {name}`apply_upperVec`: here
+$`z \cdot e = z` and $`e \cdot z = 0`. -/
 private theorem apply_lowerVec (w : Fin 3 → R) :
     (E : Module.End R (Octonion R)) ⟨0, 0, 0, w⟩ =
       ⟨0, 0, 0, ((E : Module.End R (Octonion R)) ⟨0, 0, 0, w⟩).w⟩ := by
@@ -758,8 +796,8 @@ private theorem apply_lowerVec (w : Fin 3 → R) :
   exact Octonion.ext (by simpa using (congrArg Octonion.a h₂).symm)
     (by simpa using congrArg Octonion.b h₁) (by simpa using congrArg Octonion.v h₁) rfl
 
-/-- A derivation killing `⟨1, 0, 0, 0⟩` acts separately on the two vector entries and kills the
-diagonal. -/
+/-- A derivation killing $`\langle1, 0, 0, 0\rangle` acts separately on the two vector entries and
+kills the diagonal. -/
 private theorem apply_eq_of_apply_diagIdempotent_eq_zero (x : Octonion R) :
     (E : Module.End R (Octonion R)) x =
       ⟨0, 0, ((E : Module.End R (Octonion R)) ⟨0, 0, x.v, 0⟩).v,
@@ -770,9 +808,9 @@ private theorem apply_eq_of_apply_diagIdempotent_eq_zero (x : Octonion R) :
     apply_lowerVec hE]
   refine Octonion.ext ?_ ?_ ?_ ?_ <;> simp
 
-/-- The actions of a derivation killing `⟨1, 0, 0, 0⟩` on the upper and on the lower entry are
-negative adjoints for the dot product, the top-left entry of the derivative of
-`⟨0, 0, v, 0⟩ * ⟨0, 0, 0, w⟩ = ⟨v ⬝ᵥ w, 0, 0, 0⟩`. -/
+/-- The actions of a derivation killing $`\langle1, 0, 0, 0\rangle` on the upper and on the lower
+entry are negative adjoints for the dot product, the top-left entry of the derivative of
+{lean}`(⟨0, 0, v, 0⟩ : Octonion R) * ⟨0, 0, 0, w⟩ = ⟨v ⬝ᵥ w, 0, 0, 0⟩`. -/
 private theorem dotProduct_upper_add_dotProduct_lower (v w : Fin 3 → R) :
     ((E : Module.End R (Octonion R)) ⟨0, 0, v, 0⟩).v ⬝ᵥ w +
       v ⬝ᵥ ((E : Module.End R (Octonion R)) ⟨0, 0, 0, w⟩).w = 0 := by
@@ -782,9 +820,9 @@ private theorem dotProduct_upper_add_dotProduct_lower (v w : Fin 3 → R) :
   have ha := congrArg Octonion.a h
   simpa using ha.symm
 
-/-- The action of a derivation killing `⟨1, 0, 0, 0⟩` on the lower entry differentiates the cross
-product of two upper entries, the bottom-left entry of the derivative of
-`⟨0, 0, v, 0⟩ * ⟨0, 0, v', 0⟩ = ⟨0, 0, 0, v ⨯₃ v'⟩`. -/
+/-- The action of a derivation killing $`\langle1, 0, 0, 0\rangle` on the lower entry differentiates
+the cross product of two upper entries, the bottom-left entry of the derivative of
+{lean}`(⟨0, 0, v, 0⟩ : Octonion R) * ⟨0, 0, v', 0⟩ = ⟨0, 0, 0, v ⨯₃ v'⟩`. -/
 private theorem lower_cross (v v' : Fin 3 → R) :
     ((E : Module.End R (Octonion R)) ⟨0, 0, 0, v ⨯₃ v'⟩).w =
       ((E : Module.End R (Octonion R)) ⟨0, 0, v, 0⟩).v ⨯₃ v' +
@@ -794,10 +832,10 @@ private theorem lower_cross (v v' : Fin 3 → R) :
   have hw := congrArg Octonion.w h
   simpa using hw
 
-/-- **A derivation killing `⟨1, 0, 0, 0⟩` is special linear.** It acts on the upper entry by some
-matrix `M` and, by the dot-product relation, on the lower one by `-Mᵀ`; comparing the cross-product
-relation with `Matrix.mulVec_cross_add_cross_mulVec` at `e₀ ⨯₃ e₁ = e₂` then shows that `M` has
-trace zero. -/
+/-- *A derivation killing $`\langle1, 0, 0, 0\rangle` is special linear.* It acts on the upper entry
+by some matrix $`M` and, by the dot-product relation, on the lower one by $`-M^T`; comparing the
+cross-product relation with {name}`Matrix.mulVec_cross_add_cross_mulVec` at
+$`e_0 \times_3 e_1 = e_2` then shows that $`M` has trace zero. -/
 private theorem exists_slDerivation_eq :
     ∃ M : LieAlgebra.SpecialLinear.sl (Fin 3) R, slDerivation M = E := by
   set M : Matrix (Fin 3) (Fin 3) R :=
@@ -823,10 +861,11 @@ private theorem exists_slDerivation_eq :
 
 end Surjective
 
-/-- **Every derivation of `𝕆` lies in the fourteen-parameter family**: a derivation `D` is
-`slDerivation M + upperDerivation u + lowerDerivation t`, where `u` and `t` are the upper and lower
-entries of `D ⟨1, 0, 0, 0⟩` and `M` is the matrix by which `D` then acts on the upper entries. No
-hypothesis on the commutative ring `R` is needed. -/
+/-- *Every derivation of $`\mathbb{O}` lies in the fourteen-parameter family*: a derivation $`D` is
+$`\operatorname{slDerivation}(M) + \operatorname{upperDerivation}(u) + \operatorname{lowerDerivation}(t)`,
+where $`u` and $`t` are the upper and lower entries of $`D \langle1, 0, 0, 0\rangle` and $`M` is the
+matrix by which $`D` then acts on the upper entries. No hypothesis on the commutative ring {lean}`R`
+is needed. -/
 theorem derivationOfTriple_surjective :
     Function.Surjective (derivationOfTriple (R := R)) := by
   intro D
@@ -839,14 +878,15 @@ theorem derivationOfTriple_surjective :
   obtain ⟨M, hM⟩ := exists_slDerivation_eq hE
   exact ⟨(M, u, t), by rw [derivationOfTriple_apply, hM]; abel⟩
 
-/-- **The derivations of the split octonions are `𝔰𝔩₃ × R³ × R³`**, as an `R`-module: the
-fourteen-parameter family `TauCeti.Octonion.derivationOfTriple` is a linear equivalence, over any
-commutative ring. This is the `ℤ/3`-graded decomposition `G₂ = 𝔰𝔩₃ ⊕ V ⊕ V*` of `Der 𝕆`; its
-inverse reads the vector parameters off the value at `⟨1, 0, 0, 0⟩`
-(`TauCeti.Octonion.tripleEquivDerivationLieAlgebra_symm_apply_snd_fst` and
-`TauCeti.Octonion.tripleEquivDerivationLieAlgebra_symm_apply_snd_snd`) and the matrix off the
-values at the upper vector matrices
-(`TauCeti.Octonion.tripleEquivDerivationLieAlgebra_symm_apply_fst_mulVec`). -/
+/-- *The derivations of the split octonions are $`\mathfrak{sl}_3 \times R^3 \times R^3`*, as an
+{lean}`R`-module: the fourteen-parameter family {name}`TauCeti.Octonion.derivationOfTriple` is a
+linear equivalence, over any commutative ring. This is the $`\mathbb{Z}/3`-graded decomposition
+$`G_2 = \mathfrak{sl}_3 \oplus V \oplus V^*` of $`\operatorname{Der} \mathbb{O}`; its inverse reads
+the vector parameters off the value at $`\langle1, 0, 0, 0\rangle`
+({forward}`TauCeti.Octonion.tripleEquivDerivationLieAlgebra_symm_apply_snd_fst` and
+{forward}`TauCeti.Octonion.tripleEquivDerivationLieAlgebra_symm_apply_snd_snd`) and the matrix off
+the values at the upper vector matrices
+({forward}`TauCeti.Octonion.tripleEquivDerivationLieAlgebra_symm_apply_fst_mulVec`). -/
 noncomputable def tripleEquivDerivationLieAlgebra :
     (LieAlgebra.SpecialLinear.sl (Fin 3) R × (Fin 3 → R) × (Fin 3 → R)) ≃ₗ[R]
       derivationLieAlgebra R (Octonion R) :=
@@ -860,7 +900,7 @@ theorem tripleEquivDerivationLieAlgebra_apply
   (rfl)
 
 /-- The upper vector parameter of a derivation is the upper entry of its value at
-`⟨1, 0, 0, 0⟩`. -/
+$`\langle1, 0, 0, 0\rangle`. -/
 @[simp]
 theorem tripleEquivDerivationLieAlgebra_symm_apply_snd_fst
     (D : derivationLieAlgebra R (Octonion R)) :
@@ -871,7 +911,7 @@ theorem tripleEquivDerivationLieAlgebra_symm_apply_snd_fst
   simp
 
 /-- The lower vector parameter of a derivation is the lower entry of its value at
-`⟨1, 0, 0, 0⟩`. -/
+$`\langle1, 0, 0, 0\rangle`. -/
 @[simp]
 theorem tripleEquivDerivationLieAlgebra_symm_apply_snd_snd
     (D : derivationLieAlgebra R (Octonion R)) :
@@ -881,8 +921,8 @@ theorem tripleEquivDerivationLieAlgebra_symm_apply_snd_snd
   rw [LinearEquiv.symm_apply_apply]
   simp
 
-/-- The `𝔰𝔩₃` parameter of a derivation is the matrix by which it acts on the upper vector
-matrices: `M v` is the upper entry of `D ⟨0, 0, v, 0⟩`. -/
+/-- The $`\mathfrak{sl}_3` parameter of a derivation is the matrix by which it acts on the upper
+vector matrices: $`M v` is the upper entry of $`D \langle0, 0, v, 0\rangle`. -/
 @[simp]
 theorem tripleEquivDerivationLieAlgebra_symm_apply_fst_mulVec
     (D : derivationLieAlgebra R (Octonion R)) (v : Fin 3 → R) :
@@ -892,17 +932,19 @@ theorem tripleEquivDerivationLieAlgebra_symm_apply_fst_mulVec
   rw [LinearEquiv.symm_apply_apply]
   simp
 
-/-- **`Der 𝕆` is a free module**, being isomorphic to `𝔰𝔩₃ × R³ × R³`. -/
+/-- *$`\operatorname{Der} \mathbb{O}` is a free module*, being isomorphic to
+$`\mathfrak{sl}_3 \times R^3 \times R^3`. -/
 instance : Module.Free R (derivationLieAlgebra R (Octonion R)) :=
   Module.Free.of_equiv tripleEquivDerivationLieAlgebra
 
-/-- **`Der 𝕆` is a finite module**, being isomorphic to `𝔰𝔩₃ × R³ × R³`. -/
+/-- *$`\operatorname{Der} \mathbb{O}` is a finite module*, being isomorphic to
+$`\mathfrak{sl}_3 \times R^3 \times R^3`. -/
 instance : Module.Finite R (derivationLieAlgebra R (Octonion R)) :=
   Module.Finite.equiv tripleEquivDerivationLieAlgebra
 
-/-- **`Der 𝕆` has rank `14`**: eight for `𝔰𝔩₃` and three for each of the two vector families of
-`TauCeti.Octonion.tripleEquivDerivationLieAlgebra`. This is the dimension of the exceptional Lie
-algebra `G₂`. -/
+/-- *$`\operatorname{Der} \mathbb{O}` has rank $`14`*: eight for $`\mathfrak{sl}_3` and three for
+each of the two vector families of {name}`TauCeti.Octonion.tripleEquivDerivationLieAlgebra`. This is
+the dimension of the exceptional Lie algebra $`G_2`. -/
 @[simp]
 theorem finrank_derivationLieAlgebra (R : Type*) [CommRing R] [StrongRankCondition R] :
     Module.finrank R (derivationLieAlgebra R (Octonion R)) = 14 := by
@@ -910,9 +952,10 @@ theorem finrank_derivationLieAlgebra (R : Type*) [CommRing R] [StrongRankConditi
     finrank_sl, Module.finrank_fintype_fun_eq_card, Fintype.card_fin]
   norm_num
 
-/-- **`𝕆` has nonzero derivations**, so the derivation algebra whose skewness the rest of this file
-establishes is not the zero Lie algebra.  The witness is the upper vector derivation attached to
-the first basis vector, which sends the idempotent `⟨1, 0, 0, 0⟩` to `⟨0, 0, e₀, 0⟩`. -/
+/-- *$`\mathbb{O}` has nonzero derivations*, so the derivation algebra whose skewness the rest of
+this file establishes is not the zero Lie algebra. The witness is the upper vector derivation
+attached to the first basis vector, which sends the idempotent $`\langle1, 0, 0, 0\rangle` to
+$`\langle0, 0, e_0, 0\rangle`. -/
 instance instNontrivialDerivationLieAlgebra [Nontrivial R] :
     Nontrivial (derivationLieAlgebra R (Octonion R)) := by
   refine ⟨upperDerivation (Pi.single 0 1), 0, fun h => ?_⟩

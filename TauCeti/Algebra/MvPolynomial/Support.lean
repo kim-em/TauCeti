@@ -6,27 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.MvPolynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Support bounds for sums of monomials and linear forms
 
-A finite sum `∑ j ∈ s, monomial (a j) (w j)` of monomials in a multivariate polynomial ring has
-support contained in `s.image a`, so its support has cardinality at most `#s`. Specializing to
-degree-one monomials `C (w j) * X (g j) = monomial (Finsupp.single (g j) 1) (w j)` yields the
+A finite sum $`\sum_{j \in s} \operatorname{monomial}(a(j))(w(j))` of monomials in a multivariate
+polynomial ring has support contained in {name}`Finset.image` of $`s` under $`a`, so its support has
+cardinality at most {forward_lean (ns := Finset)}`#s`. Specializing to degree-one monomials
+$`C(w(j)) \cdot X(g(j)) = \operatorname{monomial}(\operatorname{single}(g(j), 1))(w(j))` yields the
 corresponding support inclusion and cardinality bound for finite linear combinations of variables.
 
 ## Main results
 
-* `MvPolynomial.support_sum_monomial_subset`:
-  `(∑ j ∈ s, monomial (a j) (w j)).support ⊆ s.image a`.
-* `MvPolynomial.card_support_sum_monomial_le`:
-  `#(∑ j ∈ s, monomial (a j) (w j)).support ≤ #s`.
-* `MvPolynomial.support_sum_C_mul_X_subset`:
-  `(∑ j ∈ s, C (w j) * X (g j)).support ⊆ s.image fun j ↦ Finsupp.single (g j) 1`.
-* `MvPolynomial.card_support_sum_C_mul_X_le`:
-  `#(∑ j ∈ s, C (w j) * X (g j)).support ≤ #s`.
-* `MvPolynomial.card_support_linearForm_le`:
-  `#(∑ j, C (r j) * X j).support ≤ Fintype.card σ`.
+* {forward}`MvPolynomial.support_sum_monomial_subset`:
+  $`\operatorname{support}\left(\sum_{j \in s} \operatorname{monomial}(a(j))(w(j))\right) \subseteq a(s)`.
+* {forward}`MvPolynomial.card_support_sum_monomial_le`:
+  $`\#\operatorname{support}\left(\sum_{j \in s} \operatorname{monomial}(a(j))(w(j))\right) \le \# s`.
+* {forward}`MvPolynomial.support_sum_C_mul_X_subset`:
+  $`\operatorname{support}\left(\sum_{j \in s} C(w(j)) \cdot X(g(j))\right) \subseteq \{\operatorname{single}(g(j), 1) \mid j \in s\}`.
+* {forward}`MvPolynomial.card_support_sum_C_mul_X_le`:
+  $`\#\operatorname{support}\left(\sum_{j \in s} C(w(j)) \cdot X(g(j))\right) \le \# s`.
+* {forward}`MvPolynomial.card_support_linearForm_le`:
+  $`\#\operatorname{support}\left(\sum_{j} C(r(j)) \cdot X(j)\right) \le \operatorname{card}(\sigma)`.
 -/
 
 public section
@@ -37,37 +41,37 @@ namespace MvPolynomial
 
 variable {ι σ R : Type*} [CommSemiring R]
 
-/-- The support of a finite sum of monomials `∑ j ∈ s, monomial (a j) (w j)` is contained in the
-image of `s` under `a`. -/
+/-- The support of a finite sum of monomials {lean}`∑ j ∈ s, monomial (a j) (w j)` is contained in
+the image of {lean}`s` under {lean}`a`. -/
 theorem support_sum_monomial_subset [DecidableEq σ] (s : Finset ι) (a : ι → σ →₀ ℕ) (w : ι → R) :
     (∑ j ∈ s, monomial (a j) (w j)).support ⊆ s.image a :=
   support_sum.trans (biUnion_subset.2 fun _ hj ↦
     support_monomial_subset.trans (singleton_subset_iff.2 (mem_image_of_mem _ hj)))
 
-/-- A finite sum of monomials `∑ j ∈ s, monomial (a j) (w j)` has at most `#s` monomials in its
-support. -/
+/-- A finite sum of monomials {lean}`∑ j ∈ s, monomial (a j) (w j)` has at most {lean}`#s` monomials
+in its support. -/
 theorem card_support_sum_monomial_le (s : Finset ι) (a : ι → σ →₀ ℕ) (w : ι → R) :
     #(∑ j ∈ s, monomial (a j) (w j)).support ≤ #s := by
   classical
   exact (card_le_card (support_sum_monomial_subset s a w)).trans card_image_le
 
-/-- The support of a finite linear combination `∑ j ∈ s, C (w j) * X (g j)` is contained in the
-image of `s` under `j ↦ Finsupp.single (g j) 1`. -/
+/-- The support of a finite linear combination {lean}`∑ j ∈ s, C (w j) * X (g j)` is contained in
+the image of {lean}`s` under {lean}`fun j ↦ Finsupp.single (g j) 1`. -/
 theorem support_sum_C_mul_X_subset [DecidableEq σ] (s : Finset ι) (w : ι → R) (g : ι → σ) :
     (∑ j ∈ s, C (w j) * X (g j) : MvPolynomial σ R).support ⊆
       s.image fun j ↦ Finsupp.single (g j) 1 := by
   simp_rw [C_mul_X_eq_monomial]
   exact support_sum_monomial_subset s (fun j ↦ Finsupp.single (g j) 1) w
 
-/-- A finite linear combination `∑ j ∈ s, C (w j) * X (g j)` has at most `#s` monomials in its
-support. -/
+/-- A finite linear combination {lean}`∑ j ∈ s, C (w j) * X (g j)` has at most {lean}`#s` monomials
+in its support. -/
 theorem card_support_sum_C_mul_X_le (s : Finset ι) (w : ι → R) (g : ι → σ) :
     #(∑ j ∈ s, C (w j) * X (g j) : MvPolynomial σ R).support ≤ #s := by
   simp_rw [C_mul_X_eq_monomial]
   exact card_support_sum_monomial_le s (fun j ↦ Finsupp.single (g j) 1) w
 
-/-- A linear form `∑ j, C (r j) * X j` in `card σ` variables has at most `card σ` monomials in
-its support. -/
+/-- A linear form {lean}`∑ j, C (r j) * X j` in $`\operatorname{card} \sigma` variables has at most
+$`\operatorname{card} \sigma` monomials in its support. -/
 theorem card_support_linearForm_le [Fintype σ] (r : σ → R) :
     #(∑ j, C (r j) * X j : MvPolynomial σ R).support ≤ Fintype.card σ :=
   (card_support_sum_C_mul_X_le univ r id).trans_eq card_univ

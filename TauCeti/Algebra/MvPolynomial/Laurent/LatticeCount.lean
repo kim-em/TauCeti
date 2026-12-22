@@ -46,8 +46,8 @@ Rham cohomology of a nondegenerate Laurent polynomial: if the graded ring of the
 is free over the polynomial ring on the leading forms of
 $`x_1 \partial\varphi/\partial x_1, \ldots, x_n \partial\varphi/\partial x_n`, which have Newton
 degree one, then comparing the rank of $`F_k` with this asymptotic gives the dimension
-$`n! \operatorname{vol}(\Delta)` of the quotient. For `φ = ∑ᵢ (x_i + x_i⁻¹)` the volume of the
-cross-polytope is $`2^n / n!`
+$`n! \operatorname{vol}(\Delta)` of the quotient. For $`\varphi = \sum_i (x_i + x_i^{-1})` the
+volume of the cross-polytope is $`2^n / n!`
 ({forward}`TauCeti.LaurentRing.measureReal_newtonPolytope_sum_X_add_inv`), so
 $`n! \operatorname{vol}(\Delta) = 2^n`.
 
@@ -141,7 +141,7 @@ theorem tendsto_card_latticePoint_mem_smul_newtonPolytope_div_pow (φ : LaurentR
   filter_upwards [eventually_gt_atTop 0] with a ha
   rw [card_latticePoint_mem_smul _ ha.ne']
 
-/-- The volume of the cross-polytope `Δ(∑ᵢ (x_i + x_i⁻¹))` is $`2^n / n!`, so
+/-- The volume of the cross-polytope $`\Delta(\sum_i (x_i + x_i^{-1}))` is $`2^n / n!`, so
 $`n! \operatorname{vol}(\Delta) = 2^n`. -/
 theorem measureReal_newtonPolytope_sum_X_add_inv [Nontrivial R] :
     volume.real (newtonPolytope (∑ i, (X i +

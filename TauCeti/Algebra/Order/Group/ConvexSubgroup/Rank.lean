@@ -11,35 +11,41 @@ public import Mathlib.SetTheory.Cardinal.ENat
 public import TauCeti.Algebra.Order.Group.ConvexSubgroup.Basic
 
 import Mathlib.LinearAlgebra.LinearIndependent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Chains of convex subgroups and the rank over `ℤ`
+# Chains of convex subgroups and the rank over $`\mathbb{Z}`
 
-Let `Γ` be a linearly ordered commutative group. Its rank over `ℤ`,
-`Module.rank ℤ (Additive Γ)`, is the rational rank `dim_ℚ (ℚ ⊗ Γ)`. This file shows that the Krull
-dimension of the chain of convex subgroups of `Γ` is at most this rank. For the value group of a
-valuation, whose convex subgroups correspond to the coarsenings of the valuation, this is the
-inequality *height ≤ rational rank*. The inequality can be strict: the subgroup `ℤ + ℤ√2` of `ℝ`
-has rank two but only the two convex subgroups `⊥` and `⊤`.
+Let $`\Gamma` be a linearly ordered commutative group. Its rank over $`\mathbb{Z}`,
+$`\operatorname{rank}_{\mathbb{Z}}(\operatorname{Additive}(\Gamma))`, is the rational rank
+$`\dim_{\mathbb{Q}} (\mathbb{Q} \otimes \Gamma)`. This file shows that the Krull dimension of the
+chain of convex subgroups of $`\Gamma` is at most this rank. For the value group of a valuation,
+whose convex subgroups correspond to the coarsenings of the valuation, this is the inequality
+_height ≤ rational rank_. The inequality can be strict: the subgroup
+$`\mathbb{Z} + \mathbb{Z}\sqrt{2}` of $`\mathbb{R}` has rank two but only the two convex subgroups
+$`\bot` and $`\top`.
 
-The reason is that a convex subgroup `H` is *saturated*: if a nonzero power `g ^ n` lies in `H` then
-so does `g`, because `|g|ₘ ≤ |g ^ n|ₘ` (`TauCeti.ConvexSubgroup.mem_of_zpow_mem`). Hence, given a
-strictly increasing chain `H₀ < H₁ < ⋯ < Hₙ` of convex subgroups and elements `gᵢ ∈ Hᵢ₊₁ \ Hᵢ`,
-the `gᵢ` are independent over `ℤ`: in a relation `∏ gᵢ ^ cᵢ = 1` whose last nonzero exponent is
-`c_j`, the power `g_j ^ c_j` lies in `H_j`, so `g_j ∈ H_j`, a contradiction.
+The reason is that a convex subgroup $`H` is _saturated_: if a nonzero power $`g^n` lies in $`H`
+then so does $`g`, because $`|g| \le |g^n|` ({name}`TauCeti.ConvexSubgroup.mem_of_zpow_mem`). Hence,
+given a strictly increasing chain $`H_0 < H_1 < \cdots < H_n` of convex subgroups and elements
+$`g_i \in H_{i+1} \setminus H_i`, the $`g_i` are independent over $`\mathbb{Z}`: in a relation
+$`\prod_i g_i^{c_i} = 1` whose last nonzero exponent is $`c_j`, the power $`g_j^{c_j}` lies in
+$`H_j`, so $`g_j \in H_j`, a contradiction.
 
 ## Main results
 
-* `TauCeti.ConvexSubgroup.linearIndependent_of_mem_of_notMem`: elements chosen from the successive
-  differences of a chain of convex subgroups are linearly independent over `ℤ`.
-* `TauCeti.ConvexSubgroup.natCast_le_rank_of_strictMono`: a strictly increasing chain of `n + 1`
-  convex subgroups forces rank at least `n`.
-* `TauCeti.ConvexSubgroup.krullDim_le_rank`: the Krull dimension of the convex subgroups is at most
-  the rank over `ℤ`.
+* {forward}`TauCeti.ConvexSubgroup.linearIndependent_of_mem_of_notMem`: elements chosen from the
+  successive differences of a chain of convex subgroups are linearly independent over $`\mathbb{Z}`.
+* {forward}`TauCeti.ConvexSubgroup.natCast_le_rank_of_strictMono`: a strictly increasing chain of
+  $`n + 1` convex subgroups forces rank at least $`n`.
+* {forward}`TauCeti.ConvexSubgroup.krullDim_le_rank`: the Krull dimension of the convex subgroups is
+  at most the rank over $`\mathbb{Z}`.
 
 ## References
 
-* C. Huneke and I. Swanson, *Integral Closure of Ideals, Rings, and Modules*, London Mathematical
+* C. Huneke and I. Swanson, _Integral Closure of Ideals, Rings, and Modules_, London Mathematical
   Society Lecture Note Series 336, Cambridge University Press, 2006, Proposition 6.6.4.
 -/
 
@@ -51,9 +57,9 @@ namespace TauCeti.ConvexSubgroup
 
 variable {Γ : Type*} [CommGroup Γ] [LinearOrder Γ] [IsOrderedMonoid Γ]
 
-/-- **Independence along a chain of convex subgroups.** Let `H₀ ≤ H₁ ≤ ⋯ ≤ Hₙ` be convex subgroups
-and `g₀, …, gₙ₋₁` elements with `gᵢ ∈ Hᵢ₊₁` and `gᵢ ∉ Hᵢ`. Then the `gᵢ` are linearly independent
-over `ℤ` in `Additive Γ`. -/
+/-- *Independence along a chain of convex subgroups.* Let $`H_0 \le H_1 \le \cdots \le H_n` be
+convex subgroups and $`g_0, \ldots, g_{n-1}` elements with $`g_i \in H_{i+1}` and $`g_i \notin H_i`.
+Then the $`g_i` are linearly independent over $`\mathbb{Z}` in {lean}`Additive Γ`. -/
 theorem linearIndependent_of_mem_of_notMem {n : ℕ} {H : Fin (n + 1) → ConvexSubgroup Γ}
     (hH : Monotone H) {g : Fin n → Additive Γ} (hmem : ∀ i, (g i).toMul ∈ H i.succ)
     (hnotMem : ∀ i, (g i).toMul ∉ H i.castSucc) : LinearIndependent ℤ g := by
@@ -80,8 +86,9 @@ theorem linearIndependent_of_mem_of_notMem {n : ℕ} {H : Fin (n + 1) → Convex
     rw [hneg, toMul_neg]
     exact inv_mem (hspan y hy)
 
-/-- **A chain of convex subgroups bounds the rank from below.** If `Γ` has a strictly increasing
-chain `H₀ < H₁ < ⋯ < Hₙ` of convex subgroups, then `Γ` has rank at least `n` over `ℤ`. -/
+/-- *A chain of convex subgroups bounds the rank from below.* If {lean}`Γ` has a strictly increasing
+chain $`H_0 < H_1 < \cdots < H_n` of convex subgroups, then {lean}`Γ` has rank at least {lean}`n`
+over $`\mathbb{Z}`. -/
 theorem natCast_le_rank_of_strictMono {n : ℕ} (H : Fin (n + 1) → ConvexSubgroup Γ)
     (hH : StrictMono H) : (n : Cardinal) ≤ Module.rank ℤ (Additive Γ) := by
   have h (i : Fin n) : ∃ g : Γ, g ∈ H i.succ ∧ g ∉ H i.castSucc :=
@@ -90,8 +97,8 @@ theorem natCast_le_rank_of_strictMono {n : ℕ} (H : Fin (n + 1) → ConvexSubgr
   simpa using (linearIndependent_of_mem_of_notMem hH.monotone
     (g := fun i ↦ Additive.ofMul (g i)) hmem hnotMem).cardinal_lift_le_rank
 
-/-- **The Krull dimension of the convex subgroups is at most the rank over `ℤ`.** For the value
-group of a valuation this is the inequality *height ≤ rational rank*. -/
+/-- *The Krull dimension of the convex subgroups is at most the rank over $`\mathbb{Z}`.* For the
+value group of a valuation this is the inequality _height ≤ rational rank_. -/
 theorem krullDim_le_rank :
     Order.krullDim (ConvexSubgroup Γ) ≤ (Module.rank ℤ (Additive Γ)).toENat := by
   refine iSup_le fun p ↦ WithBot.coe_le_coe.mpr ?_

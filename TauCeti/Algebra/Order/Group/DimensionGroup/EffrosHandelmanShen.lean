@@ -12,6 +12,9 @@ import Mathlib.Basic.Countable.Basic
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import Mathlib.Tactic.Abel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Effros–Handelman–Shen theorem for countable dimension groups
@@ -23,7 +26,7 @@ The converse direction (`SimplicialPresentation.isDimensionGroup`, `.countable`)
 `TauCeti.Algebra.Order.Group.DimensionGroup.SimplicialPresentation`. This file proves the forward
 direction and the equivalence `effros_handelman_shen`.
 
-The forward direction rests on **Shen's triangle lemma**
+The forward direction rests on *Shen's triangle lemma*
 (`TauCeti.exists_monotone_factorization_of_map_eq_zero`): given an unperforated partially ordered
 abelian group `G` with Riesz interpolation, a monotone homomorphism `f : (Fin r → ℤ) →+ G`, and
 `x : Fin r → ℤ` in `ker f`, `f` factors as `β ∘ α` through a simplicial group `Fin s → ℤ` with
@@ -42,12 +45,12 @@ elements of a countable exhaustion of `G⁺` builds a `SimplicialPresentation G`
 
 ## References
 
-* E. G. Effros, D. E. Handelman, C.-L. Shen, *Dimension groups and their affine representations*,
-  Amer. J. Math. **102** (1980), 385–407, Lemma 2.1 and Theorem 2.2.
+* E. G. Effros, D. E. Handelman, C.-L. Shen, _Dimension groups and their affine representations_,
+  Amer. J. Math. *102* (1980), 385–407, Lemma 2.1 and Theorem 2.2.
 * K. R. Goodearl, F. Wehrung, *Representations of distributive semilattices in ideal lattices of
-  various algebraic structures*, Algebra Universalis **45** (2001), 71–102 (arXiv:math/0011083),
+  various algebraic structures*, Algebra Universalis *45* (2001), 71–102 (arXiv:math/0011083),
   Lemma 3.2 and Theorem 3.3.
-* M. Rørdam, *Classification of Nuclear C*-Algebras*, Encyclopaedia Math. Sci. **126**,
+* M. Rørdam, _Classification of Nuclear $`C^*`-Algebras_, Encyclopaedia Math. Sci. *126*,
   Springer, 2002, Theorem 1.4.4.
 -/
 
@@ -337,10 +340,10 @@ private theorem shenReduceAll (hu : IsUnperforated G) (hr : HasRieszInterpolatio
     exact ⟨s, α₂.comp α₁, w₂, hα₂.comp hα₁, hw₂,
       fun y => (hsum₂ (α₁ y)).trans (hsum₁ y), hzero⟩
 
-/-- **Shen's triangle lemma** (Effros–Handelman–Shen, Lemma 2.1; Goodearl–Wehrung, Lemma 3.2):
-if `G` is unperforated with Riesz interpolation, `f : (Fin r → ℤ) →+ G` is monotone, and
-`f x = 0`, then `f` factors as `β.comp α` through some `Fin s → ℤ` with `α` and `β` monotone
-and `α x = 0`. -/
+/-- *Shen's triangle lemma* (Effros–Handelman–Shen, Lemma 2.1; Goodearl–Wehrung, Lemma 3.2): if
+{lean}`G` is unperforated with Riesz interpolation, {lean}`f : (Fin r → ℤ) →+ G` is monotone, and
+{lean}`f x = 0`, then {lean}`f` factors as $`\beta \circ \alpha` through some
+{forward_lean}`Fin s → ℤ` with $`\alpha` and $`\beta` monotone and $`\alpha x = 0`. -/
 theorem exists_monotone_factorization_of_map_eq_zero
     (hu : IsUnperforated G) (hr : HasRieszInterpolation G)
     {r : ℕ} (f : (Fin r → ℤ) →+ G) (hf : Monotone f)
@@ -366,9 +369,10 @@ theorem exists_monotone_factorization_of_map_eq_zero
       fun u _ => zsmul_le_zsmul_left (hw' u) (hxy u), ?_, hzero⟩
   exact DFunLike.ext _ _ fun y => (hsum' y).trans (hlin y)
 
-/-- Finite-subset form of Shen's triangle lemma: for any finite subset `F ⊆ ker f` of a monotone
-homomorphism `f : (Fin r → ℤ) →+ G` into an unperforated group with Riesz interpolation, `f`
-factors monotonically through some `Fin s → ℤ` annihilating all of `F`. -/
+/-- Finite-subset form of Shen's triangle lemma: for any finite subset $`F \subseteq \ker f` of a
+monotone homomorphism {lean}`f : (Fin r → ℤ) →+ G` into an unperforated group with Riesz
+interpolation, {lean}`f` factors monotonically through some {forward_lean}`Fin s → ℤ` annihilating
+all of {lean}`F`. -/
 theorem exists_monotone_factorization_finset
     (hu : IsUnperforated G) (hr : HasRieszInterpolation G)
     {r : ℕ} (f : (Fin r → ℤ) →+ G) (hf : Monotone f)
@@ -603,7 +607,7 @@ private theorem stageSeq_eventually_zero (hd : IsDimensionGroup G)
   rw [bondIter_succ, AddMonoidHom.comp_apply, ← stageSeq_seqs, stageBond_eq]
   exact (nextStage hd posEnum hpos enumZVec (m + d) (S (m + d))).bond_eq_zero _ hmem_cand
 
-/-- Every countable dimension group admits a `SimplicialPresentation`. -/
+/-- Every countable dimension group admits a {name}`SimplicialPresentation`. -/
 theorem IsDimensionGroup.nonempty_simplicialPresentation (hd : IsDimensionGroup G)
     [Countable G] : Nonempty (SimplicialPresentation G) := by
   classical

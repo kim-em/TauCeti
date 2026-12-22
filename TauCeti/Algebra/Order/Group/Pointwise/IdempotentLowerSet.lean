@@ -9,31 +9,37 @@ public import TauCeti.Algebra.Order.Group.ConvexSubgroup.Basic
 public import TauCeti.Algebra.Order.Group.Pointwise.LowerSet
 
 import TauCeti.Order.UpperLower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Idempotent lower sets of a linearly ordered group and convex subgroups
 
-Let `G` be a linearly ordered commutative group. A lower set `Λ` of `G` is the initial segment of
-a cut of `G`, and the pointwise product of lower sets is the left sum of cuts. For a convex
-subgroup `H` of `G`, the cut `H⁺` has the initial segment `lowerClosure H` and the cut `H⁻` has
-the initial segment `(upperClosure H).compl`, the elements below every element of `H`.
+Let $`G` be a linearly ordered commutative group. A lower set $`\Lambda` of $`G` is the initial
+segment of a cut of $`G`, and the pointwise product of lower sets is the left sum of cuts. For a
+convex subgroup $`H` of $`G`, the cut $`H^+` has the initial segment
+$`\operatorname{lowerClosure}(H)` and the cut $`H^-` has the initial segment
+$`\operatorname{upperClosure}(H)^{\mathsf{c}}`, the elements below every element of $`H`.
 
-Each idempotent lower set `Λ` is one of these two: if `1 ∈ Λ`, then `Λ = H⁺` for
-`H = {g | g ∈ Λ ∧ g⁻¹ ∈ Λ}`; if `1 ∉ Λ`, then `Λ = H⁻` for `H = {g | g ∉ Λ ∧ g⁻¹ ∉ Λ}`. The
-converse needs square roots: `H⁺` is always idempotent, and `H⁻` is idempotent when each element
-of `G` is a square. Without square roots the converse fails: in `ℤ ×ₗ ℚ` (written additively) the
-cut `H⁻` of `H = {0} × ℚ` has the initial segment `{(m, q) | m ≤ -1}`, and the sum of this cut
-with itself has the initial segment `{(m, q) | m ≤ -2}`.
+Each idempotent lower set $`\Lambda` is one of these two: if $`1 \in \Lambda`, then $`\Lambda = H^+`
+for $`H = \{g \mid g \in \Lambda \land g^{-1} \in \Lambda\}`; if $`1 \notin \Lambda`, then
+$`\Lambda = H^-` for $`H = \{g \mid g \notin \Lambda \land g^{-1} \notin \Lambda\}`. The converse
+needs square roots: $`H^+` is always idempotent, and $`H^-` is idempotent when each element of $`G`
+is a square. Without square roots the converse fails: in {lean}`ℤ ×ₗ ℚ` (written additively) the cut
+$`H^-` of $`H = \{0\} \times \mathbb{Q}` has the initial segment {forward_lean}`{(m, q) | m ≤ -1}`,
+and the sum of this cut with itself has the initial segment {forward_lean}`{(m, q) | m ≤ -2}`.
 
-The edge cases are included: the empty lower set is `H⁻` and the full lower set is `H⁺` for
-`H = ⊤`.
+The edge cases are included: the empty lower set is $`H^-` and the full lower set is $`H^+` for
+$`H = \top`.
 
 ## Main statements
 
-* `LowerSet.exists_convexSubgroup_of_isIdempotentElem`: an idempotent lower set is `H⁺` or `H⁻`
-  for a convex subgroup `H`.
-* `LowerSet.isIdempotentElem_iff_exists_convexSubgroup`: if each element of `G` is a square, a
-  lower set is idempotent if and only if it is `H⁺` or `H⁻` for a convex subgroup `H`.
+* {forward}`LowerSet.exists_convexSubgroup_of_isIdempotentElem`: an idempotent lower set is $`H^+`
+  or $`H^-` for a convex subgroup $`H`.
+* {forward}`LowerSet.isIdempotentElem_iff_exists_convexSubgroup`: if each element of $`G` is a
+  square, a lower set is idempotent if and only if it is $`H^+` or $`H^-` for a convex subgroup
+  $`H`.
 
 ## References
 
@@ -50,8 +56,8 @@ namespace LowerSet
 
 variable {G : Type*} [CommGroup G] [LinearOrder G] [IsOrderedMonoid G] {Λ : LowerSet G}
 
-/-- An idempotent lower set of a linearly ordered commutative group that contains `1` is the
-lower closure of a convex subgroup, namely of `{g | g ∈ Λ ∧ g⁻¹ ∈ Λ}`. -/
+/-- An idempotent lower set of a linearly ordered commutative group that contains $`1` is the
+lower closure of a convex subgroup, namely of {lean}`{g | g ∈ Λ ∧ g⁻¹ ∈ Λ}`. -/
 theorem exists_convexSubgroup_eq_lowerClosure_of_isIdempotentElem (hΛ : IsIdempotentElem Λ)
     (h1 : (1 : G) ∈ Λ) : ∃ H : ConvexSubgroup G, Λ = lowerClosure (H : Set G) := by
   let S : Submonoid G :=
@@ -69,8 +75,8 @@ theorem exists_convexSubgroup_eq_lowerClosure_of_isIdempotentElem (hΛ : IsIdemp
   · exact mem_lowerClosure.2 ⟨1, one_mem H, h⟩
   · exact mem_lowerClosure.2 ⟨x, (hH x).2 ⟨hx, Λ.lower (inv_le_one.2 h) h1⟩, le_rfl⟩
 
-/-- An idempotent lower set of a linearly ordered commutative group that does not contain `1` is
-the largest lower set disjoint from a convex subgroup, namely from `{g | g ∉ Λ ∧ g⁻¹ ∉ Λ}`. -/
+/-- An idempotent lower set of a linearly ordered commutative group that does not contain $`1` is
+the largest lower set disjoint from a convex subgroup, namely from {lean}`{g | g ∉ Λ ∧ g⁻¹ ∉ Λ}`. -/
 theorem exists_convexSubgroup_eq_compl_upperClosure_of_isIdempotentElem
     (hΛ : IsIdempotentElem Λ) (h1 : (1 : G) ∉ Λ) :
     ∃ H : ConvexSubgroup G, Λ = (upperClosure (H : Set G)).compl := by
@@ -89,9 +95,9 @@ theorem exists_convexSubgroup_eq_compl_upperClosure_of_isIdempotentElem
   have hxinv : x⁻¹ ∉ Λ := fun h ↦ h1 (Λ.lower (one_lt_inv.2 hx1).le h)
   exact (hx x ((hH x).2 ⟨hxΛ, hxinv⟩)).false
 
-/-- **Kuhlmann, Lemma 2.14, one direction.** Every idempotent lower set of a linearly ordered
-commutative group is `H⁺ = lowerClosure H` or `H⁻ = (upperClosure H).compl` for a convex
-subgroup `H`. -/
+/-- *Kuhlmann, Lemma 2.14, one direction.* Every idempotent lower set of a linearly ordered
+commutative group is $`H^+ = \operatorname{lowerClosure}(H)` or
+$`H^- = \operatorname{upperClosure}(H)^{\mathsf{c}}` for a convex subgroup $`H`. -/
 theorem exists_convexSubgroup_of_isIdempotentElem (hΛ : IsIdempotentElem Λ) :
     ∃ H : ConvexSubgroup G, Λ = lowerClosure (H : Set G) ∨
       Λ = (upperClosure (H : Set G)).compl := by
@@ -101,9 +107,10 @@ theorem exists_convexSubgroup_of_isIdempotentElem (hΛ : IsIdempotentElem Λ) :
   · obtain ⟨H, hH⟩ := exists_convexSubgroup_eq_compl_upperClosure_of_isIdempotentElem hΛ h1
     exact ⟨H, Or.inr hH⟩
 
-/-- **Kuhlmann, Lemma 2.14.** If each element of a linearly ordered commutative group `G` is a
-square, for instance if `G` is divisible, then a lower set of `G` is idempotent if and only if it
-is `H⁺ = lowerClosure H` or `H⁻ = (upperClosure H).compl` for a convex subgroup `H`. -/
+/-- *Kuhlmann, Lemma 2.14.* If each element of a linearly ordered commutative group {lean}`G` is a
+square, for instance if {lean}`G` is divisible, then a lower set of {lean}`G` is idempotent if and
+only if it is $`H^+ = \operatorname{lowerClosure}(H)` or
+$`H^- = \operatorname{upperClosure}(H)^{\mathsf{c}}` for a convex subgroup $`H`. -/
 theorem isIdempotentElem_iff_exists_convexSubgroup (hG : ∀ x : G, IsSquare x) :
     IsIdempotentElem Λ ↔
       ∃ H : ConvexSubgroup G, Λ = lowerClosure (H : Set G) ∨

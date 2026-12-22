@@ -12,18 +12,22 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Monotonicity of `(1 + 1/n)ⁿ`
+# Monotonicity of $`(1 + 1/n)^n`
 
-In a linearly ordered field the sequence `(1 + 1/n)ⁿ` is nondecreasing in `n`
-(`TauCeti.monotone_one_add_inv_pow`); Mathlib's `Real.one_add_inv_pow_le_exp` bounds it above by
-`e`. A lower bound at one index therefore holds at every larger index. For example, the ratio
-`(π/4) (1 + 1/n)^{2n}` between consecutive terms of the Minkowski discriminant bound
-`(π/4)ⁿ (nⁿ/n!)²` is at least its value at any smaller degree.
+In a linearly ordered field the sequence $`(1 + 1/n)^n` is nondecreasing in $`n`
+({forward}`TauCeti.monotone_one_add_inv_pow`); Mathlib's
+{name (scope := "Mathlib.Analysis.Complex.Exponential")}`Real.one_add_inv_pow_le_exp` bounds it
+above by $`e`. A lower bound at one index therefore holds at every larger index. For example, the
+ratio $`(\pi/4) (1 + 1/n)^{2n}` between consecutive terms of the Minkowski discriminant bound
+$`(\pi/4)^n (n^n/n!)^2` is at least its value at any smaller degree.
 
-The step from `n` to `n + 1` is Bernoulli's inequality (`one_add_mul_le_pow`) applied to
-`(1 + 1/(n+1)) / (1 + 1/n) = 1 - 1/(n+1)²`.
+The step from $`n` to $`n + 1` is Bernoulli's inequality ({name}`one_add_mul_le_pow`) applied to
+$`(1 + 1/(n+1)) / (1 + 1/n) = 1 - 1/(n+1)^2`.
 -/
 
 public section
@@ -32,8 +36,8 @@ namespace TauCeti
 
 variable {α : Type*} [Field α] [LinearOrder α] [IsStrictOrderedRing α]
 
-/-- The sequence `(1 + 1/n)ⁿ` is nondecreasing. At `n = 0` it takes the value `1`, since the
-exponent is `0`. -/
+/-- The sequence $`(1 + 1/n)^n` is nondecreasing. At $`n = 0` it takes the value $`1`, since the
+exponent is $`0`. -/
 theorem monotone_one_add_inv_pow : Monotone fun n : ℕ ↦ (1 + (n : α)⁻¹) ^ n := by
   refine monotone_nat_of_le_succ fun n ↦ ?_
   rcases Nat.eq_zero_or_pos n with rfl | hn

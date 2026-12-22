@@ -8,13 +8,15 @@ module
 public import TauCeti.Algebra.NilHecke.Restriction.Basic
 public import Mathlib.RingTheory.Length
 
+set_option doc.verso true
+
 /-!
 # Composition factors of the last-strand restriction
 
-Over a field, restrict the coinvariant module on `n + 1` strands to `NHₙ ⊗ NH₁`.
-The powers of the last dot give its composition series. Every successive quotient
-is isomorphic, as an ungraded module, to the head, and the composition length is `n + 1`.
-The isomorphisms are induced by multiplication by powers of the last variable.
+Over a field, restrict the coinvariant module on $`n + 1` strands to
+$`\mathrm{NH}_n \otimes \mathrm{NH}_1`. The powers of the last dot give its composition series.
+Every successive quotient is isomorphic, as an ungraded module, to the head, and the composition
+length is $`n + 1`. The isomorphisms are induced by multiplication by powers of the last variable.
 
 These statements describe the multiplicity in the last-strand case of Kato's restriction
 theorem. They do not identify the head with the outer tensor product of smaller
@@ -22,7 +24,7 @@ coinvariant modules, or specify the grading shifts.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2 and Proposition 3.11.
 -/
 
@@ -38,8 +40,9 @@ open scoped TensorProduct
 variable {K : Type*} [CommRing K] {n : ℕ}
 
 variable (K n) in
-/-- The layer `xₙᵗ L / xₙᵗ⁺¹ L` of the last-strand restriction, as a module over
-`NHₙ ⊗ NH₁`. The denominator is pulled back to the submodule `xₙᵗ L`. -/
+/-- The layer $`x_n^t L / x_n^{t+1} L` of the last-strand restriction, as a module over
+$`\mathrm{NH}_n \otimes \mathrm{NH}_1`. The denominator is pulled back to the submodule $`x_n^t L`.
+-/
 abbrev LastDotLayer (t : ℕ) :=
   lastDotPowSubmodule K n t ⧸
     (lastDotPowSubmodule K n (t + 1)).comap (lastDotPowSubmodule K n t).subtype
@@ -64,7 +67,7 @@ private theorem lastDotLayerMap_surjective (t : ℕ) :
   exact Submodule.comap_subtype_eq_top.mpr le_rfl
 
 variable (K n) in
-/-- Multiplication by `xₙᵗ` induces a map from the zeroth layer to the `t`-th layer
+/-- Multiplication by $`x_n^t` induces a map from the zeroth layer to the {lean}`t`-th layer
 of the last-dot filtration. -/
 def lastDotLayerQuotientMap (t : ℕ) :
     LastDotLayer K n 0 →ₗ[NilHeckeAlgebra K n ⊗[K] NilHeckeAlgebra K 1]
@@ -102,8 +105,8 @@ section Field
 
 variable {F : Type*} [Field F]
 
-/-- For `t ≤ n`, `xₙᵗ⁺¹ L` is covered by `xₙᵗ L`: consecutive nonzero powers of the last dot
-are adjacent submodules in the restriction. -/
+/-- For $`t \le n`, $`x_n^{t+1} L` is covered by $`x_n^t L`: consecutive nonzero powers of the last
+dot are adjacent submodules in the restriction. -/
 theorem lastDotPowSubmodule_covBy {t : ℕ} (ht : t ≤ n) :
     lastDotPowSubmodule F n (t + 1) ⋖ lastDotPowSubmodule F n t := by
   refine ⟨lastDotPowSubmodule_strictAntiOn (by simp; omega) (by simp; omega) (by omega), ?_⟩
@@ -124,8 +127,8 @@ theorem isSimpleModule_lastDotLayer {t : ℕ} (ht : t ≤ n) :
     (lastDotPowSubmodule_covBy ht)
 
 /-- All composition factors of the last-strand restriction are isomorphic as ungraded
-modules. The equivalence from the zeroth layer to the `t`-th layer is multiplication by
-`xₙᵗ`. -/
+modules. The equivalence from the zeroth layer to the {lean}`t`-th layer is multiplication by
+$`x_n^t`. -/
 def lastDotLayerEquiv (F : Type*) [Field F] (n t : ℕ) (ht : t ≤ n) :
     LastDotLayer F n 0 ≃ₗ[NilHeckeAlgebra F n ⊗[F] NilHeckeAlgebra F 1]
       LastDotLayer F n t := by
@@ -149,7 +152,7 @@ theorem lastDotLayerEquiv_apply (t : ℕ) (ht : t ≤ n) (x : LastDotLayer F n 0
     lastDotLayerEquiv F n t ht x = lastDotLayerQuotientMap F n t x := (rfl)
 
 /-- The composition series of the last-strand restriction, ordered from zero to the
-whole module. Its `j`-th term is `xₙ^(n + 1 - j) L`. -/
+whole module. Its $`j`-th term is $`x_n^{n + 1 - j} L`. -/
 def lastDotCompositionSeries (F : Type*) [Field F] (n : ℕ) :
     CompositionSeries (Submodule (NilHeckeAlgebra F n ⊗[F] NilHeckeAlgebra F 1)
       (PolynomialCoinvariant F (Fin (n + 1)))) where
@@ -161,7 +164,7 @@ def lastDotCompositionSeries (F : Type*) [Field F] (n : ℕ) :
       JordanHolderLattice.IsMaximal] using
       (lastDotPowSubmodule_covBy (F := F) (n := n) (t := n + 1 - (j + 1)) (by omega))
 
-/-- The last-dot composition series has `n + 1` factors. -/
+/-- The last-dot composition series has $`n + 1` factors. -/
 @[simp]
 theorem lastDotCompositionSeries_length : (lastDotCompositionSeries F n).length = n + 1 :=
   (rfl)
@@ -181,8 +184,8 @@ theorem lastDotCompositionSeries_head : (lastDotCompositionSeries F n).head = �
 theorem lastDotCompositionSeries_last : (lastDotCompositionSeries F n).last = ⊤ := by
   simp [RelSeries.last, lastDotCompositionSeries]
 
-/-- The coinvariant module on `n + 1` strands has length `n + 1` when restricted to
-`NHₙ ⊗ NH₁`. -/
+/-- The coinvariant module on $`n + 1` strands has length $`n + 1` when restricted to
+$`\mathrm{NH}_n \otimes \mathrm{NH}_1`. -/
 theorem length_coinvariant_lastStrand :
     Module.length (NilHeckeAlgebra F n ⊗[F] NilHeckeAlgebra F 1)
       (PolynomialCoinvariant F (Fin (n + 1))) = n + 1 := by

@@ -6,18 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Basic.Real.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The asymptotic spectrum
 
-The `asymptoticSpectrum` of a relation consists of the real-valued maps that are monotone,
-additive, multiplicative and preserve one. The basic value formulas use the unary numerals
-`Nat.unaryCast` and recursive powers `npowRec` from Mathlib, without requiring a semiring
-structure on the domain.
+The {forward (full := TauCeti.asymptoticSpectrum)}`asymptoticSpectrum` of a relation consists of the
+real-valued maps that are monotone, additive, multiplicative and preserve one. The basic value
+formulas use the unary numerals {name}`Nat.unaryCast` and recursive powers {name}`npowRec` from
+Mathlib, without requiring a semiring structure on the domain.
 
 ## References
 
-* J. Zuiddam, *Algebraic complexity, asymptotic spectra and entanglement polytopes*, PhD thesis,
+* J. Zuiddam, _Algebraic complexity, asymptotic spectra and entanglement polytopes_, PhD thesis,
   University of Amsterdam, 2018, Definition 2.8.
 -/
 
@@ -27,16 +30,17 @@ namespace TauCeti
 
 variable {R : Type*} [One R] [Add R] [Mul R]
 
-/-- The asymptotic spectrum of `le` consists of maps `φ : R → ℝ` preserving addition,
-multiplication and one, and satisfying `φ a ≤ φ b` whenever `le a b`. -/
+/-- The asymptotic spectrum of {lean}`le` consists of maps $`\varphi : R \to \mathbb{R}` preserving
+addition, multiplication and one, and satisfying $`\varphi a \le \varphi b` whenever {lean}`le`
+relates $`a` to $`b`. -/
 def asymptoticSpectrum (le : R → R → Prop) : Set (R → ℝ) :=
   {φ | (∀ a b, φ (a + b) = φ a + φ b) ∧ (∀ a b, φ (a * b) = φ a * φ b) ∧
     φ 1 = 1 ∧ ∀ a b, le a b → φ a ≤ φ b}
 
 variable {le : R → R → Prop} {φ : R → ℝ}
 
-/-- Membership in `asymptoticSpectrum le` is preservation of addition, multiplication and one,
-together with monotonicity for `le`. -/
+/-- Membership in {lean}`asymptoticSpectrum le` is preservation of addition, multiplication and one,
+together with monotonicity for {lean}`le`. -/
 @[simp]
 theorem mem_asymptoticSpectrum_iff : φ ∈ asymptoticSpectrum le ↔
     (∀ a b, φ (a + b) = φ a + φ b) ∧ (∀ a b, φ (a * b) = φ a * φ b) ∧
@@ -63,30 +67,32 @@ protected theorem map_mul (hφ : φ ∈ asymptoticSpectrum le) (a b : R) :
 protected theorem map_one (hφ : φ ∈ asymptoticSpectrum le) : φ 1 = 1 :=
   (mem_asymptoticSpectrum_iff.mp hφ).2.2.1
 
-/-- A spectral point is monotone for `le`. -/
+/-- A spectral point is monotone for {lean}`le`. -/
 protected theorem mono (hφ : φ ∈ asymptoticSpectrum le) {a b : R} (hab : le a b) : φ a ≤ φ b :=
   (mem_asymptoticSpectrum_iff.mp hφ).2.2.2 a b hab
 
-/-- A spectral point takes equal values at elements equivalent for `le`. -/
+/-- A spectral point takes equal values at elements equivalent for {lean}`le`. -/
 theorem map_eq_of_antisymmRel (hφ : φ ∈ asymptoticSpectrum le) {a b : R}
     (h : AntisymmRel le a b) : φ a = φ b :=
   le_antisymm (AsymptoticSpectrum.mono hφ h.1) (AsymptoticSpectrum.mono hφ h.2)
 
-/-- A spectral point `φ` sends zero to zero if `0 + 0` and `0` are equivalent for `le`. -/
+/-- A spectral point {lean}`φ` sends zero to zero if $`0 + 0` and $`0` are equivalent for
+{lean}`le`. -/
 protected theorem map_zero [Zero R] (hφ : φ ∈ asymptoticSpectrum le)
     (hzero : AntisymmRel le (0 + 0) 0) : φ 0 = 0 := by
   have hcancel : φ 0 + φ 0 = 0 + φ 0 := by
     rw [← AsymptoticSpectrum.map_add hφ, map_eq_of_antisymmRel hφ hzero, zero_add]
   exact add_right_cancel hcancel
 
-/-- A spectral point is nonnegative above `0` if `0 + 0` and `0` are equivalent for `le`. -/
+/-- A spectral point is nonnegative above $`0` if $`0 + 0` and $`0` are equivalent for {lean}`le`.
+-/
 theorem nonneg [Zero R] (hφ : φ ∈ asymptoticSpectrum le)
     (hzero : AntisymmRel le (0 + 0) 0) {a : R} (ha : le 0 a) : 0 ≤ φ a := by
   rw [← AsymptoticSpectrum.map_zero hφ hzero]
   exact AsymptoticSpectrum.mono hφ ha
 
-/-- A spectral point `φ` sends the unary numeral `Nat.unaryCast n` to `n` if
-`0 + 0` and `0` are equivalent for `le`. -/
+/-- A spectral point {lean}`φ` sends the unary numeral {lean}`(Nat.unaryCast n : R)` to {lean}`n` if
+$`0 + 0` and $`0` are equivalent for {lean}`le`. -/
 theorem map_unaryCast [Zero R] (hφ : φ ∈ asymptoticSpectrum le)
     (hzero : AntisymmRel le (0 + 0) 0) (n : ℕ) : φ (Nat.unaryCast n) = n := by
   induction n with
@@ -95,7 +101,7 @@ theorem map_unaryCast [Zero R] (hφ : φ ∈ asymptoticSpectrum le)
     simp only [Nat.unaryCast, AsymptoticSpectrum.map_add hφ, ih, AsymptoticSpectrum.map_one hφ,
       Nat.cast_succ]
 
-/-- A spectral point `φ` sends the recursive power `npowRec n a` to `φ a ^ n`. -/
+/-- A spectral point {lean}`φ` sends the recursive power {lean}`npowRec n a` to {lean}`φ a ^ n`. -/
 theorem map_npowRec (hφ : φ ∈ asymptoticSpectrum le) (a : R) (n : ℕ) :
     φ (npowRec n a) = φ a ^ n := by
   let hmul := AsymptoticSpectrum.map_mul hφ

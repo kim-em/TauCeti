@@ -10,14 +10,19 @@ public import Mathlib.Algebra.Order.Ring.Defs
 public import Mathlib.Order.Interval.Set.Defs
 public import Mathlib.Order.Monotone.Defs
 import Mathlib.Algebra.BigOperators.Intervals
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite alternating sums of antitone sequences
 
-For a nonnegative antitone sequence `a : ℕ → R` in an ordered ring, every partial alternating sum
-`∑ k ∈ range n, (-1) ^ k * a k` lies between `0` and the first term `a 0`
-(`Antitone.sum_range_neg_one_pow_mul_mem_Icc`). Mathlib's alternating-series lemmas, such as
-`Antitone.alternating_series_le_tendsto`, bound the limit of these partial sums instead.
+For a nonnegative antitone sequence $`a : \mathbb{N} \to R` in an ordered ring, every partial
+alternating sum $`\sum_{k \in \operatorname{range}(n)} (-1)^k a(k)` lies between $`0` and the first
+term $`a(0)` ({forward}`Antitone.sum_range_neg_one_pow_mul_mem_Icc`). Mathlib's alternating-series
+lemmas, such as
+{name (scope := "Mathlib.Analysis.SpecificLimits.Normed")}`Antitone.alternating_series_le_tendsto`,
+bound the limit of these partial sums instead.
 -/
 
 public section
@@ -28,7 +33,7 @@ namespace Antitone
 
 variable {R : Type*} [Ring R] [PartialOrder R] [IsOrderedRing R] {a : ℕ → R}
 
-/-- A finite alternating sum of a nonnegative antitone sequence lies between `0` and its first
+/-- A finite alternating sum of a nonnegative antitone sequence lies between $`0` and its first
 term. -/
 theorem sum_range_neg_one_pow_mul_mem_Icc (ha : Antitone a) (ha0 : ∀ k, 0 ≤ a k) (n : ℕ) :
     ∑ k ∈ range n, (-1) ^ k * a k ∈ Set.Icc 0 (a 0) := by

@@ -7,46 +7,49 @@ module
 
 public import TauCeti.Algebra.Order.Group.Pointwise.Interval
 public import TauCeti.Order.Interval.CornerHull
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The endpoint rules of interval arithmetic
 
 The endpoint rules of interval arithmetic say that, in a linearly ordered field, the corner hull
-`TauCeti.cornerHull (· * ·) X Y` of multiplication, the interval between the least and the
-greatest of the four corner products, is exactly the set of products `x * y` with `x ∈ X` and
-`y ∈ Y`, for every sign pattern of the endpoints, and that the corner hull of division is exactly
-the set of quotients `x / y` as soon as `0 ∉ Y`. So interval products and quotients computed from
-the endpoints lose nothing. Both rules are instances of the criterion
-`TauCeti.coe_cornerHull_eq_image2`.
+`TauCeti.cornerHull (· * ·) X Y` of multiplication, the interval between the least and the greatest
+of the four corner products, is exactly the set of products $`x \cdot y` with $`x \in X` and
+$`y \in Y`, for every sign pattern of the endpoints, and that the corner hull of division is exactly
+the set of quotients $`x / y` as soon as $`0 \notin Y`. So interval products and quotients computed
+from the endpoints lose nothing. Both rules are instances of the criterion
+{name}`TauCeti.coe_cornerHull_eq_image2`.
 
-Without the hypothesis `0 ∉ Y` the quotient rule fails: for `X = [1, 2]` and `Y = [-1, 1]` the
-corner hull is `[-2, 2]`, while the quotients form `(-∞, -1] ∪ {0} ∪ [1, ∞)`, the `0` coming from
-the junk value `x / 0 = 0`.
+Without the hypothesis $`0 \notin Y` the quotient rule fails: for $`X = [1, 2]` and $`Y = [-1, 1]`
+the corner hull is $`[-2, 2]`, while the quotients form `(-∞, -1] ∪ {0} ∪ [1, ∞)`, the $`0` coming
+from the junk value $`x / 0 = 0`.
 
 The inclusion of products in the interval product holds much more generally: in every nonunital
 nonassociative ring with a linear order in which addition is ordered and multiplication on the left
-by a nonnegative element is monotone (`PosMulMono`). Neither a unit, associativity, strictness nor
-division is needed, since multiplication by a fixed element on either side is then monotone or
-antitone. Outside fields the inclusion can be strict: over `ℤ`, the corner hull for `[2, 3]` and
-`[2, 3]` is `[4, 9]`, while the products are `4`, `6` and `9`.
+by a nonnegative element is monotone ({name}`PosMulMono`). Neither a unit, associativity, strictness
+nor division is needed, since multiplication by a fixed element on either side is then monotone or
+antitone. Outside fields the inclusion can be strict: over $`\mathbb{Z}`, the corner hull for
+$`[2, 3]` and $`[2, 3]` is $`[4, 9]`, while the products are $`4`, $`6` and $`9`.
 
 ## Main results
 
-* `TauCeti.mul_mem_cornerHull`: in a nonunital nonassociative ring with a linear order, ordered
-  addition and `PosMulMono`, if `a ∈ X` and `b ∈ Y`, then `a * b` lies in the interval product of
-  `X` and `Y`.
-* `TauCeti.cornerHull_mul_mono`: under the same hypotheses on the ring, if `X ≤ X'` and `Y ≤ Y'`,
-  then the interval product of `X` and `Y` is contained in that of `X'` and `Y'`.
-* `NonemptyInterval.coe_cornerHull_mul`: in a linearly ordered field, the interval product is the
-  set of products.
-* `NonemptyInterval.coe_cornerHull_div`: if `0 ∉ Y`, the interval quotient is the set of
-  quotients.
+* {forward}`TauCeti.mul_mem_cornerHull`: in a nonunital nonassociative ring with a linear order,
+  ordered addition and {name}`PosMulMono`, if $`a \in X` and $`b \in Y`, then $`a \cdot b` lies in
+  the interval product of $`X` and $`Y`.
+* {forward}`TauCeti.cornerHull_mul_mono`: under the same hypotheses on the ring, if $`X \le X'` and
+  $`Y \le Y'`, then the interval product of $`X` and $`Y` is contained in that of $`X'` and $`Y'`.
+* {forward}`NonemptyInterval.coe_cornerHull_mul`: in a linearly ordered field, the interval product
+  is the set of products.
+* {forward}`NonemptyInterval.coe_cornerHull_div`: if $`0 \notin Y`, the interval quotient is the set
+  of quotients.
 
 ## References
 
-* S. M. Rump, *Verification methods: rigorous results using floating-point arithmetic*,
+* S. M. Rump, _Verification methods: rigorous results using floating-point arithmetic_,
   Acta Numerica 19 (2010), 287–449, equation (5.4), p. 310.
-* J.-M. Muller et al., *Handbook of Floating-Point Arithmetic*, 2nd ed., Birkhäuser, 2018,
+* J.-M. Muller et al., _Handbook of Floating-Point Arithmetic_, 2nd ed., Birkhäuser, 2018,
   Definition 12.2 and equation (12.1), p. 454.
 -/
 
@@ -82,9 +85,9 @@ theorem mul_mem_cornerHull {α : Type*} [NonUnitalNonAssocRing α] [LinearOrder 
     (mem_image2_of_mem (SetLike.mem_coe.mpr ha) (SetLike.mem_coe.mpr hb))
 
 /-- In a nonunital nonassociative ring with a linear order in which addition is ordered and left
-multiplication by a nonnegative element is monotone, the interval product is monotone: if `X` is
-contained in `X'` and `Y` in `Y'`, then the interval product of `X` and `Y` is contained in that of
-`X'` and `Y'`. -/
+multiplication by a nonnegative element is monotone, the interval product is monotone: if {lean}`X`
+is contained in {lean}`X'` and {lean}`Y` in {lean}`Y'`, then the interval product of {lean}`X` and
+{lean}`Y` is contained in that of {lean}`X'` and {lean}`Y'`. -/
 theorem cornerHull_mul_mono {α : Type*} [NonUnitalNonAssocRing α] [LinearOrder α]
     [IsOrderedAddMonoid α] [PosMulMono α] {X X' Y Y' : NonemptyInterval α}
     (hX : X ≤ X') (hY : Y ≤ Y') : cornerHull (· * ·) X Y ≤ cornerHull (· * ·) X' Y' := by
@@ -103,16 +106,16 @@ namespace NonemptyInterval
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- **Interval products.** The set of products `x * y` of two intervals is the interval between
+/-- *Interval products.* The set of products $`x \cdot y` of two intervals is the interval between
 the least and the greatest of the four corner products, for every sign pattern of the endpoints,
-including intervals that contain `0`. -/
+including intervals that contain $`0`. -/
 theorem coe_cornerHull_mul (X Y : NonemptyInterval K) :
     (cornerHull (· * ·) X Y : Set K) = image2 (· * ·) (X : Set K) Y := by
   refine coe_cornerHull_eq_image2 _ X Y (fun y _ ↦ ?_) fun x _ ↦ ?_
   · rw [← uIcc_of_le X.fst_le_snd, image_mul_const_uIcc]
   · rw [← uIcc_of_le Y.fst_le_snd, image_const_mul_uIcc]
 
-/-- **Interval quotients.** If `0 ∉ Y`, the set of quotients `x / y` of two intervals is the
+/-- *Interval quotients.* If $`0 \notin Y`, the set of quotients $`x / y` of two intervals is the
 interval between the least and the greatest of the four corner quotients. -/
 theorem coe_cornerHull_div (X Y : NonemptyInterval K) (hY : (0 : K) ∉ Y) :
     (cornerHull (· / ·) X Y : Set K) = image2 (· / ·) (X : Set K) Y := by

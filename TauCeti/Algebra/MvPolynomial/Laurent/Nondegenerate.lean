@@ -15,9 +15,10 @@ set_option doc.verso true
 /-!
 # Face polynomials and Newton nondegeneracy of a Laurent polynomial
 
-Let `φ = ∑ a_m x^m` be a Laurent polynomial in the variables $`K` with Newton polytope
-`Δ(φ) = conv({0} ∪ supp φ)` ({name}`TauCeti.LaurentRing.newtonPolytope`). For a subset $`\sigma` of
-$`K \to \mathbb{R}`, the *face polynomial* $`\varphi_{\sigma} = \sum_{m \in \sigma} a_m x^m`
+Let $`\varphi = \sum a_m x^m` be a Laurent polynomial in the variables $`K` with Newton polytope
+$`\Delta(\varphi) = \operatorname{conv}(\{0\} \cup \operatorname{supp} \varphi)`
+({name}`TauCeti.LaurentRing.newtonPolytope`). For a subset $`\sigma` of $`K \to \mathbb{R}`, the
+*face polynomial* $`\varphi_{\sigma} = \sum_{m \in \sigma} a_m x^m`
 ({forward}`TauCeti.LaurentRing.facePolynomial`) keeps the monomials of $`\varphi` whose exponent
 lies in $`\sigma`.
 
@@ -29,15 +30,17 @@ are families of units of the coefficient ring, so over an algebraically closed f
 nondegeneracy condition of Kouchnirenko and of Adolphson–Sperber; over another ring one first
 extends scalars. The faces of a polytope are exactly its exposed faces. Together with
 $`\dim \Delta(\varphi) = n`, nondegeneracy is the hypothesis under which the twisted de Rham complex
-of the torus with differential `d + dφ ∧` has cohomology only in the top degree, of dimension
-$`n! \cdot \operatorname{vol} \Delta(\varphi)` (Adolphson–Sperber). Without full dimension this
-fails: $`\varphi = 0` is nondegenerate, and its twisted complex is the de Rham complex of the torus.
+of the torus with differential $`d + d\varphi \wedge` has cohomology only in the top degree, of
+dimension $`n! \cdot \operatorname{vol} \Delta(\varphi)` (Adolphson–Sperber). Without full dimension
+this fails: $`\varphi = 0` is nondegenerate, and its twisted complex is the de Rham complex of the
+torus.
 
 A nonempty exposed face $`\sigma` of $`\Delta(\varphi)` not containing $`0` is cut out by a
 continuous linear functional $`l` which equals some $`c > 0` on $`\sigma` and is at most $`c` on
 $`\Delta(\varphi)` ({name}`IsExposed.eq_setOf_apply_eq_of_zero_notMem`). It contains an exponent of
 $`\varphi` ({forward}`TauCeti.LaurentRing.exists_mem_support_latticePoint_mem_of_isExposed`), so
-$`\varphi_{\sigma} \ne 0`. Euler's identity `∑ⱼ l(eⱼ) θⱼ φ_σ = c φ_σ`
+$`\varphi_{\sigma} \ne 0`. Euler's identity
+$`\sum_j l(e_j) \theta_j \varphi_{\sigma} = c \varphi_{\sigma}`
 ({forward}`TauCeti.LaurentRing.sum_algebraMap_smul_eulerDerivation_of_forall_apply_eq`) shows that
 over a real algebra a common zero of the $`\theta_j \varphi_{\sigma}` is a zero of
 $`\varphi_{\sigma}`, so that nondegeneracy agrees with Yu's formulation, which also asks
@@ -46,9 +49,9 @@ $`\varphi_{\sigma}` to vanish
 
 ## Main definitions
 
-* `TauCeti.LaurentRing.facePolynomial φ σ`: the part of $`\varphi` supported on exponents in
-  $`\sigma`.
-* `TauCeti.LaurentRing.IsNewtonNondegenerate φ`: Newton nondegeneracy.
+* {forward_lean}`TauCeti.LaurentRing.facePolynomial φ σ`: the part of $`\varphi` supported on
+  exponents in $`\sigma`.
+* {forward_lean}`TauCeti.LaurentRing.IsNewtonNondegenerate φ`: Newton nondegeneracy.
 
 ## Main results
 
@@ -58,7 +61,7 @@ $`\varphi_{\sigma}` to vanish
   $`r \ne 0` is nondegenerate exactly when $`m = 0` or some $`m_j r` is nonzero; so $`x_i` is
   nondegenerate ({forward}`TauCeti.LaurentRing.isNewtonNondegenerate_X`), while $`x^p` is degenerate
   in characteristic $`p`.
-* {forward}`TauCeti.LaurentRing.isNewtonNondegenerate_sum_X_add_inv`: `∑ᵢ (x_i + x_i⁻¹)` is
+* {forward}`TauCeti.LaurentRing.isNewtonNondegenerate_sum_X_add_inv`: $`\sum_i (x_i + x_i^{-1})` is
   nondegenerate.
 * {forward}`TauCeti.LaurentRing.not_isNewtonNondegenerate_X_add_X_sq`: over a nontrivial ring,
   $`(x + y)^2` is degenerate, its edge from $`(2, 0)` to $`(0, 2)` having the Euler derivatives
@@ -88,9 +91,9 @@ section Semiring
 
 variable [Semiring R]
 
-/-- The *face polynomial* $`\varphi_{\sigma} = \sum_{m \in \sigma} a_m x^m` of `φ = ∑ a_m x^m` along
-a subset {lean}`σ` of $`K \to \mathbb{R}`: the part of {lean}`φ` supported on the exponents whose
-lattice point lies in {lean}`σ`. -/
+/-- The *face polynomial* $`\varphi_{\sigma} = \sum_{m \in \sigma} a_m x^m` of
+$`\varphi = \sum a_m x^m` along a subset {lean}`σ` of $`K \to \mathbb{R}`: the part of {lean}`φ`
+supported on the exponents whose lattice point lies in {lean}`σ`. -/
 noncomputable def facePolynomial (φ : LaurentRing R K) (σ : Set (K → ℝ)) : LaurentRing R K :=
   letI := Classical.decPred fun m : K →₀ ℤ ↦ latticePoint m ∈ σ
   .ofCoeff <| φ.coeff.filter fun m ↦ latticePoint m ∈ σ
@@ -225,7 +228,7 @@ variable [CommRing R] [Algebra ℝ R]
 
 /-- *Euler's identity* for a Laurent polynomial homogeneous for a real weight: if the linear
 functional {lean}`l` takes the value {lean}`c` at every exponent of {lean}`f`, then
-`∑ⱼ l(eⱼ) θⱼ f = c f`. -/
+$`\sum_j l(e_j) \theta_j f = c f`. -/
 theorem sum_algebraMap_smul_eulerDerivation_of_forall_apply_eq [Fintype K] [DecidableEq K]
     (l : (K → ℝ) →ₗ[ℝ] ℝ) {c : ℝ} {f : LaurentRing R K}
     (h : ∀ m ∈ f.coeff.support, l (latticePoint m) = c) :
@@ -248,7 +251,8 @@ variable {φ : LaurentRing R K} {σ : Set (K → ℝ)}
 /-- Over a real algebra, a common zero on the torus of the Euler derivatives
 $`\theta_j \varphi_{\sigma}` of the face polynomial of a nonempty exposed face {lean}`σ` of
 $`\Delta(\varphi)` not containing the origin is a zero of $`\varphi_{\sigma}`: by Euler's identity
-`c φ_σ = ∑ⱼ l(eⱼ) θⱼ φ_σ` for a functional $`l` exposing {lean}`σ` at the level $`c > 0`. -/
+$`c \varphi_{\sigma} = \sum_j l(e_j) \theta_j \varphi_{\sigma}` for a functional $`l` exposing
+{lean}`σ` at the level $`c > 0`. -/
 theorem aeval_facePolynomial_eq_zero_of_forall [Finite K]
     (hσ : IsExposed ℝ (newtonPolytope φ) σ) (hne : σ.Nonempty) (h0 : (0 : K → ℝ) ∉ σ)
     {z : K → Rˣ} (hz : ∀ j, aeval z (eulerDerivation j (facePolynomial φ σ)) = 0) :
@@ -357,7 +361,7 @@ theorem isNewtonNondegenerate_X (i : K) : IsNewtonNondegenerate (X i : LaurentRi
   rw [X_def, isNewtonNondegenerate_single_iff one_ne_zero]
   exact Or.inr ⟨i, by simp⟩
 
-/-- The Euler derivative $`\theta_j` of `∑ᵢ (x_i + x_i⁻¹)` is $`x_j - x_j^{-1}`. -/
+/-- The Euler derivative $`\theta_j` of $`\sum_i (x_i + x_i^{-1})` is $`x_j - x_j^{-1}`. -/
 private theorem eulerDerivation_sum_X_add_inv [Fintype K] (j : K) :
     eulerDerivation j (∑ i, (X i + (((unitX i)⁻¹ : (LaurentRing R K)ˣ) : LaurentRing R K))) =
       single (Finsupp.single j 1) 1 + single (-Finsupp.single j 1) (-1) := by
@@ -366,9 +370,10 @@ private theorem eulerDerivation_sum_X_add_inv [Fintype K] (j : K) :
     (by simp)]
   simp [X_def, val_inv_unitX]
 
-/-- *`∑ᵢ (x_i + x_i⁻¹)` is Newton nondegenerate.* A face of the cross-polytope not containing
-the origin contains a vertex $`\pm e_j` but not its opposite, so the face polynomial of
-`θⱼ(∑ᵢ (x_i + x_i⁻¹)) = x_j - x_j⁻¹` is a single monomial, which vanishes nowhere on the torus. -/
+/-- *$`\sum_i (x_i + x_i^{-1})` is Newton nondegenerate.* A face of the cross-polytope not
+containing the origin contains a vertex $`\pm e_j` but not its opposite, so the face polynomial of
+$`\theta_j(\sum_i (x_i + x_i^{-1})) = x_j - x_j^{-1}` is a single monomial, which vanishes nowhere
+on the torus. -/
 theorem isNewtonNondegenerate_sum_X_add_inv [Fintype K] :
     IsNewtonNondegenerate
       (∑ i, (X i + (((unitX i)⁻¹ : (LaurentRing R K)ˣ) : LaurentRing R K))) := by

@@ -6,26 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite sums bounded through majorants
 
-`Finset.sum_le_mul_sum_of_forall_exists_le_mul` bounds a finite sum in an ordered ring, each
-term of which is dominated by a product `m x * b a`, using a uniform bound on the partial sums of
-the majorant `m`. `Fintype.sum_ite_le_of_injective` bounds a sum along an injective family of
-points satisfying a predicate by a bound on its sums over finite sets of such points.
-`Fintype.le_ite_mul_sum_of_exists_le_mul` bounds a value dominated by `m * X a` for some index
-`a` by `m * ∑ a, X a`, or by `0` when `m < 0`.
-`Finset.sum_sum_mul_add_le_of_sum_le` is a Schur-type bound: if every row sum and every column sum
-of `K` is at most `δ`, then `∑ t u, K t u * (g t + h u) ≤ δ * (∑ t, g t + ∑ u, h u)` for
-nonnegative `g` and `h`. These are the counting steps of the large-sieve tower estimates.
+{forward}`Finset.sum_le_mul_sum_of_forall_exists_le_mul` bounds a finite sum in an ordered ring,
+each term of which is dominated by a product $`m(x) \cdot b(a)`, using a uniform bound on the
+partial sums of the majorant $`m`. {forward}`Fintype.sum_ite_le_of_injective` bounds a sum along an
+injective family of points satisfying a predicate by a bound on its sums over finite sets of such
+points. {forward}`Fintype.le_ite_mul_sum_of_exists_le_mul` bounds a value dominated by
+$`m \cdot X(a)` for some index $`a` by $`m \cdot \sum_a X(a)`, or by $`0` when $`m < 0`.
+{forward}`Finset.sum_sum_mul_add_le_of_sum_le` is a Schur-type bound: if every row sum and every
+column sum of $`K` is at most $`\delta`, then
+$`\sum_{t, u} K(t, u) \cdot (g(t) + h(u)) \le \delta \cdot \left(\sum_t g(t) + \sum_u h(u)\right)`
+for nonnegative $`g` and $`h`. These are the counting steps of the large-sieve tower estimates.
 -/
 
 public section
 
-/-- If every term `g x`, `x ∈ S`, is at most `m x * b a` for some index `a`, and every
-partial sum of `m` over a subset of `S` is at most `δ`, then `∑ x ∈ S, g x ≤ δ * ∑ a, b a`.
-The terms `g x` may have any sign: those with `m x < 0` are nonpositive and are dropped. -/
+/-- If every term $`g(x)`, $`x \in S`, is at most $`m(x) \cdot b(a)` for some index $`a`, and every
+partial sum of {lean}`m` over a subset of {lean}`S` is at most {lean}`δ`, then
+{lean}`∑ x ∈ S, g x ≤ δ * ∑ a, b a`. The terms $`g(x)` may have any sign: those with $`m(x) < 0` are
+nonpositive and are dropped. -/
 theorem Finset.sum_le_mul_sum_of_forall_exists_le_mul {A B R : Type*} [Fintype B]
     [Semiring R] [LinearOrder R] [IsOrderedRing R] (S : Finset A)
     (g m : A → R) (b : B → R) (δ : R) (hb : ∀ a, 0 ≤ b a)
@@ -53,8 +58,8 @@ theorem Finset.sum_le_mul_sum_of_forall_exists_le_mul {A B R : Type*} [Fintype B
       rw [← Finset.sum_mul]
       exact mul_le_mul_of_nonneg_right (hδ T ht) (Finset.sum_nonneg fun a _ => hb a)
 
-/-- If `x ≤ m * X a` for some index `a`, with `X ≥ 0`, then `x` is at most `m * ∑ a, X a` when
-`0 ≤ m`, and at most `0` otherwise. -/
+/-- If $`x \le m \cdot X(a)` for some index $`a`, with $`X \ge 0`, then {lean}`x` is at most
+{lean}`m * ∑ a, X a` when $`0 \le m`, and at most $`0` otherwise. -/
 theorem Fintype.le_ite_mul_sum_of_exists_le_mul {ι R : Type*} [Fintype ι] [Semiring R]
     [LinearOrder R] [IsOrderedRing R] {x m : R} {X : ι → R} (hX : ∀ a, 0 ≤ X a)
     (h : ∃ a, x ≤ m * X a) :
@@ -66,8 +71,8 @@ theorem Fintype.le_ite_mul_sum_of_exists_le_mul {ι R : Type*} [Fintype ι] [Sem
   · rw [zero_mul]
     exact mul_nonpos_of_nonpos_of_nonneg (le_of_not_ge hm) (hX a)
 
-/-- The values of `m` at the points `d a` satisfying `p`, for injective `d`, sum to at most any
-bound on the sums of `m` over finite sets of points satisfying `p`. -/
+/-- The values of {lean}`m` at the points $`d(a)` satisfying {lean}`p`, for injective {lean}`d`, sum
+to at most any bound on the sums of {lean}`m` over finite sets of points satisfying {lean}`p`. -/
 theorem Fintype.sum_ite_le_of_injective {A X M : Type*} [Fintype A]
     [AddCommMonoid M] [LE M] (d : A → X) (hd : Function.Injective d)
     (p : X → Prop) [DecidablePred p] (m : X → M) (B : M)
@@ -82,9 +87,9 @@ theorem Fintype.sum_ite_le_of_injective {A X M : Type*} [Fintype A]
   rw [← Finset.sum_filter, ← Finset.sum_image hd.injOn]
   exact hB (T.image d) hT
 
-/-- **Schur-type bound.** If every row sum and every column sum of `K` is at most `δ`, then for
-nonnegative `g` and `h`, `∑ t ∈ s, ∑ u ∈ s', K t u * (g t + h u)` is at most
-`δ * (∑ t ∈ s, g t + ∑ u ∈ s', h u)`. -/
+/-- *Schur-type bound.* If every row sum and every column sum of {lean}`K` is at most {lean}`δ`,
+then for nonnegative {lean}`g` and {lean}`h`, {lean}`∑ t ∈ s, ∑ u ∈ s', K t u * (g t + h u)` is at
+most {lean}`δ * (∑ t ∈ s, g t + ∑ u ∈ s', h u)`. -/
 theorem Finset.sum_sum_mul_add_le_of_sum_le {A B R : Type*} [Semiring R] [PartialOrder R]
     [IsOrderedRing R] (s : Finset A) (s' : Finset B) (K : A → B → R) (g : A → R) (h : B → R)
     (δ : R) (hg : ∀ t ∈ s, 0 ≤ g t) (hh : ∀ u ∈ s', 0 ≤ h u)

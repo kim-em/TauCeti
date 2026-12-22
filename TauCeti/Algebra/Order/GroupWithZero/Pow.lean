@@ -11,6 +11,9 @@ public import Mathlib.Algebra.Order.GroupWithZero.Canonical
 public import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.GroupTheory.ArchimedeanDensely
 import Mathlib.Tactic.FieldSimp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power comparisons in ordered monoids with zero
@@ -18,53 +21,55 @@ import Mathlib.Tactic.FieldSimp
 This file collects power-comparison lemmas for nonnegative elements of a linearly ordered monoid
 with zero and divisibility rigidity in discrete archimedean ordered groups with zero:
 
-* a comparison `x ^ m ≤ y ^ n` depends only on the ratio `m : n`
-  (`TauCeti.pow_le_pow_iff_of_mul_eq`);
-* replacing the base `c ≥ 0` by `max 1 c ≥ 1` allows raising the exponent (`c ^ m ≤ max 1 c ^ n`
-  for `m ≤ n`) and re-basing shifted or rescaled geometric bounds (`c ^ m ≤ (max 1 c ^ k) ^ n`
-  for `m ≤ k * n`);
-* trading one factor `c` for two factors `b ≥ 0` with `c ≤ b ^ 2` does not decrease
-  `c ^ s * b ^ (L - 2 * s)`; this needs only a preorder. In a linearly ordered semifield, this
+* a comparison $`x^m \le y^n` depends only on the ratio $`m : n`
+  ({forward}`TauCeti.pow_le_pow_iff_of_mul_eq`);
+* replacing the base $`c \ge 0` by $`\max 1 c \ge 1` allows raising the exponent
+  ($`c^m \le \max 1 c^n` for $`m \le n`) and re-basing shifted or rescaled geometric bounds
+  ($`c^m \le (\max 1 c^k)^n` for $`m \le k \cdot n`);
+* trading one factor $`c` for two factors $`b \ge 0` with $`c \le b^2` does not decrease
+  $`c^s \cdot b^{L - 2 \cdot s}`; this needs only a preorder. In a linearly ordered semifield, this
   bounds the weight of a trace word in the Füredi–Komlós enumeration;
-* a strict comparison `c * a ^ k < d * b ^ k` with `0 ≤ a ≤ b` and `0 < b` persists for all
-  larger exponents, which propagates an explicit base case to all large `n`;
-* in a `MulArchimedean` `LinearOrderedCommGroupWithZero` admitting a largest element strictly
-  below `1`, no nonzero element other than `1` is a `k`-th power for arbitrarily large `k : ℕ`
-  (`TauCeti.eq_one_of_forall_exists_le_pow_eq`).
+* a strict comparison $`c \cdot a^k < d \cdot b^k` with $`0 \le a \le b` and $`0 < b` persists for
+  all larger exponents, which propagates an explicit base case to all large $`n`;
+* in a {name}`MulArchimedean` {name}`LinearOrderedCommGroupWithZero` admitting a largest element
+  strictly below $`1`, no nonzero element other than $`1` is a $`k`-th power for arbitrarily large
+  $`k : \mathbb{N}` ({forward}`TauCeti.eq_one_of_forall_exists_le_pow_eq`).
 
 ## Main results
 
-* `TauCeti.pow_le_pow_iff_of_mul_eq`: `x ^ m ≤ y ^ n ↔ x ^ m' ≤ y ^ n'` when the exponent pairs
-  `(m, n)` and `(m', n')` are proportional.
-* `TauCeti.pow_le_max_one_pow`: `c ^ m ≤ max 1 c ^ n` for `0 ≤ c` and `m ≤ n`.
-* `TauCeti.pow_le_max_one_pow_pow`: `c ^ m ≤ (max 1 c ^ k) ^ n` for `0 ≤ c` and `m ≤ k * n`.
-* `TauCeti.zpow_le_max_endpoints`: on a positive interval, an integer power is bounded above by
-  the larger of its endpoint values.
-* `TauCeti.mul_mul_pow_le_sq_mul_pow`: `a * (r * b) ^ n ≤ (r ^ 2 * b) ^ n` when `a ≤ r ^ n` and
-  `0 ≤ r * b`.
-* `TauCeti.le_one_sup_of_pow_le_pow_mul`: if `n < m` and `x ^ m ≤ x ^ n * K`, then `x ≤ 1 ⊔ K`.
-* `TauCeti.pow_mul_pow_sub_two_mul_le`: for `0 ≤ c ≤ b ^ 2` and `0 ≤ b`, the product
-  `c ^ s * b ^ (L - 2 * s)` does not increase with `s` while `2 * s ≤ L`.
-* `TauCeti.mul_pow_lt_mul_pow_of_le`: `c * a ^ k < d * b ^ k` implies `c * a ^ m < d * b ^ m`
-  for `k ≤ m`, `0 ≤ c`, `0 ≤ a ≤ b` and `0 < b`.
-* `TauCeti.pow_mul_pow_sub_le_mul_pow_div_pow`: for `0 ≤ c ≤ b ^ 2`, `c ≤ A ^ 2 / m`,
-  `0 ≤ b ≤ A * γ ^ 2` and `m > 0`, a word of length `L` with `e` distinct edges, `2 * e ≤ L`, and
-  `1 ≤ t ≤ e + 1` vertices has weight `c ^ e * b ^ (L - 2 * e)` at most
-  `m * A ^ L * (γ ^ (2 * (L + 2 - 2 * t)) / m ^ t)`.
-* `TauCeti.eq_one_of_forall_exists_le_pow_eq`: in a `MulArchimedean`
-  `LinearOrderedCommGroupWithZero Γ` admitting a largest element strictly below `1`, a nonzero
-  element that is a `k`-th power for arbitrarily large `k : ℕ` equals `1`.
+* {forward}`TauCeti.pow_le_pow_iff_of_mul_eq`: $`x^m \le y^n \iff x^{m'} \le y^{n'}` when the
+  exponent pairs $`(m, n)` and $`(m', n')` are proportional.
+* {forward}`TauCeti.pow_le_max_one_pow`: $`c^m \le \max 1 c^n` for $`0 \le c` and $`m \le n`.
+* {forward}`TauCeti.pow_le_max_one_pow_pow`: $`c^m \le (\max 1 c^k)^n` for $`0 \le c` and
+  $`m \le k \cdot n`.
+* {forward}`TauCeti.zpow_le_max_endpoints`: on a positive interval, an integer power is bounded
+  above by the larger of its endpoint values.
+* {forward}`TauCeti.mul_mul_pow_le_sq_mul_pow`: $`a \cdot (r \cdot b)^n \le (r^2 \cdot b)^n` when
+  $`a \le r^n` and $`0 \le r \cdot b`.
+* {forward}`TauCeti.le_one_sup_of_pow_le_pow_mul`: if $`n < m` and $`x^m \le x^n \cdot K`, then
+  $`x \le 1 \sqcup K`.
+* {forward}`TauCeti.pow_mul_pow_sub_two_mul_le`: for $`0 \le c \le b^2` and $`0 \le b`, the product
+  $`c^s \cdot b^{L - 2 \cdot s}` does not increase with $`s` while $`2 \cdot s \le L`.
+* {forward}`TauCeti.mul_pow_lt_mul_pow_of_le`: $`c \cdot a^k < d \cdot b^k` implies
+  $`c \cdot a^m < d \cdot b^m` for $`k \le m`, $`0 \le c`, $`0 \le a \le b` and $`0 < b`.
+* {forward}`TauCeti.pow_mul_pow_sub_le_mul_pow_div_pow`: for $`0 \le c \le b^2`, $`c \le A^2 / m`,
+  $`0 \le b \le A \cdot \gamma^2` and $`m > 0`, a word of length $`L` with $`e` distinct edges,
+  $`2 \cdot e \le L`, and $`1 \le t \le e + 1` vertices has weight $`c^e \cdot b^{L - 2 \cdot e}` at
+  most $`m \cdot A^L \cdot (\gamma^{2 \cdot (L + 2 - 2 \cdot t)} / m^t)`.
+* {forward}`TauCeti.eq_one_of_forall_exists_le_pow_eq`: in a {name}`MulArchimedean`
+  {forward_lean}`LinearOrderedCommGroupWithZero Γ` admitting a largest element strictly below $`1`,
+  a nonzero element that is a $`k`-th power for arbitrarily large $`k : \mathbb{N}` equals $`1`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- In a linearly ordered monoid with zero, raising both sides of `x ^ m ≤ y ^ n` to a nonzero
-power does not change it, so for nonnegative `x` and `y` the comparison depends only on the ratio
-of the exponents: if `(m, n)` and `(m', n')` are proportional, with
-`m * c = m' * c'` and `n * c = n' * c'` for nonzero `c` and `c'`, then
-`x ^ m ≤ y ^ n ↔ x ^ m' ≤ y ^ n'`. -/
+/-- In a linearly ordered monoid with zero, raising both sides of $`x^m \le y^n` to a nonzero power
+does not change it, so for nonnegative {lean}`x` and {lean}`y` the comparison depends only on the
+ratio of the exponents: if $`(m, n)` and $`(m', n')` are proportional, with
+$`m \cdot c = m' \cdot c'` and $`n \cdot c = n' \cdot c'` for nonzero {lean}`c` and {lean}`c'`, then
+{lean}`x ^ m ≤ y ^ n ↔ x ^ m' ≤ y ^ n'`. -/
 theorem pow_le_pow_iff_of_mul_eq {M₀ : Type*} [MonoidWithZero M₀] [LinearOrder M₀]
     [ZeroLEOneClass M₀] [PosMulStrictMono M₀] [MulPosMono M₀] {x y : M₀} (hx : 0 ≤ x) (hy : 0 ≤ y)
     {m n m' n' c c' : ℕ} (hc : c ≠ 0) (hc' : c' ≠ 0) (hm : m * c = m' * c')
@@ -74,17 +79,17 @@ theorem pow_le_pow_iff_of_mul_eq {M₀ : Type*} [MonoidWithZero M₀] [LinearOrd
     _ ↔ (x ^ m') ^ c' ≤ (y ^ n') ^ c' := by simp only [← pow_mul, hm, hn]
     _ ↔ x ^ m' ≤ y ^ n' := pow_le_pow_iff_left₀ (pow_nonneg hx _) (pow_nonneg hy _) hc'
 
-/-- For a nonnegative element `c` of a linearly ordered monoid with zero and exponents `m ≤ n`,
-`c ^ m ≤ max 1 c ^ n`. -/
+/-- For a nonnegative element {lean}`c` of a linearly ordered monoid with zero and exponents
+$`m \le n`, {lean}`c ^ m ≤ max 1 c ^ n`. -/
 theorem pow_le_max_one_pow {M₀ : Type*} [MonoidWithZero M₀] [LinearOrder M₀]
     [ZeroLEOneClass M₀] [PosMulMono M₀] [MulPosMono M₀]
     {c : M₀} (hc : 0 ≤ c) {m n : ℕ} (hmn : m ≤ n) :
     c ^ m ≤ max 1 c ^ n :=
   (pow_le_pow_left₀ hc (le_max_right 1 c) m).trans (pow_le_pow_right₀ (le_max_left 1 c) hmn)
 
-/-- For a nonnegative element `c` of a linearly ordered monoid with zero and `m ≤ k * n`,
-`c ^ m ≤ (max 1 c ^ k) ^ n`. This re-bases shifted or rescaled geometric bounds such as
-`c ^ (n + 2) ≤ (max 1 c ^ 2) ^ (n + 1)` back to exponent `n`. -/
+/-- For a nonnegative element {lean}`c` of a linearly ordered monoid with zero and
+$`m \le k \cdot n`, {lean}`c ^ m ≤ (max 1 c ^ k) ^ n`. This re-bases shifted or rescaled geometric
+bounds such as {lean}`c ^ (n + 2) ≤ (max 1 c ^ 2) ^ (n + 1)` back to exponent {lean}`n`. -/
 theorem pow_le_max_one_pow_pow {M₀ : Type*} [MonoidWithZero M₀] [LinearOrder M₀]
     [ZeroLEOneClass M₀] [PosMulMono M₀] [MulPosMono M₀]
     {c : M₀} (hc : 0 ≤ c) {k m n : ℕ} (h : m ≤ k * n) :
@@ -107,8 +112,8 @@ theorem zpow_le_max_endpoints {G₀ : Type*} [GroupWithZero G₀] [LinearOrder G
     exact le_max_of_le_left
       (pow_le_pow_left₀ (inv_nonneg.2 (hr.le.trans hrρ)) (inv_anti₀ hr hrρ) _)
 
-/-- In a preordered commutative monoid with zero, if `a ≤ r ^ n` and `0 ≤ r * b`, then
-`a * (r * b) ^ n ≤ (r ^ 2 * b) ^ n`. -/
+/-- In a preordered commutative monoid with zero, if $`a \le r^n` and $`0 \le r \cdot b`, then
+$`a \cdot (r \cdot b)^n \le (r^2 \cdot b)^n`. -/
 theorem mul_mul_pow_le_sq_mul_pow {M₀ : Type*} [CommMonoidWithZero M₀] [Preorder M₀]
     [ZeroLEOneClass M₀] [PosMulMono M₀] {a r b : M₀} {n : ℕ}
     (ha : a ≤ r ^ n) (hb : 0 ≤ r * b) :
@@ -118,8 +123,8 @@ theorem mul_mul_pow_le_sq_mul_pow {M₀ : Type*} [CommMonoidWithZero M₀] [Preo
       ≤ r ^ n * (r * b) ^ n := mul_le_mul_of_nonneg_right ha (pow_nonneg hb _)
     _ = (r ^ 2 * b) ^ n := by rw [← mul_pow, sq, mul_assoc]
 
-/-- If `n < m` and `x ^ m ≤ x ^ n * K` in a linearly ordered monoid with zero with strict left
-multiplication by positive elements, then `x ≤ 1 ⊔ K`. -/
+/-- If $`n < m` and $`x^m \le x^n \cdot K` in a linearly ordered monoid with zero with strict left
+multiplication by positive elements, then $`x \le 1 \sqcup K`. -/
 theorem le_one_sup_of_pow_le_pow_mul {M₀ : Type*} [MonoidWithZero M₀] [LinearOrder M₀]
     [ZeroLEOneClass M₀] [PosMulStrictMono M₀]
     {x K : M₀} {n m : ℕ} (hnm : n < m) (h : x ^ m ≤ x ^ n * K) : x ≤ 1 ⊔ K := by
@@ -130,9 +135,10 @@ theorem le_one_sup_of_pow_le_pow_mul {M₀ : Type*} [MonoidWithZero M₀] [Linea
       _ ≤ x ^ m := pow_le_pow_right₀ hx.le hnm
       _ ≤ x ^ n * K := h
 
-/-- Trading one factor `c` for two factors `b`: in an ordered monoid with zero, if
-`0 ≤ c ≤ b ^ 2` and `0 ≤ b`, then `c ^ s * b ^ (L - 2 * s) ≤ c ^ r * b ^ (L - 2 * r)` for
-`r ≤ s` and `2 * s ≤ L`. -/
+/-- Trading one factor {lean}`c` for two factors {lean}`b`: in an ordered monoid with zero, if
+$`0 \le c \le b^2` and $`0 \le b`, then
+$`c^s \cdot b^{L - 2 \cdot s} \le c^r \cdot b^{L - 2 \cdot r}` for $`r \le s` and
+$`2 \cdot s \le L`. -/
 theorem pow_mul_pow_sub_two_mul_le {M₀ : Type*} [MonoidWithZero M₀] [Preorder M₀]
     [ZeroLEOneClass M₀] [PosMulMono M₀] [MulPosMono M₀] {b c : M₀} (hb : 0 ≤ b) (hc : 0 ≤ c)
     (hcb : c ≤ b ^ 2) {r s L : ℕ} (hrs : r ≤ s) (hs : 2 * s ≤ L) :
@@ -148,9 +154,9 @@ theorem pow_mul_pow_sub_two_mul_le {M₀ : Type*} [MonoidWithZero M₀] [Preorde
         congr 2
         omega
 
-/-- A strict comparison `c * a ^ k < d * b ^ k` persists for all larger exponents when
-`0 ≤ a ≤ b`, `0 < b` and `0 ≤ c`: in an ordered monoid with zero, each further factor `a` on the
-left is at most the factor `b` on the right. -/
+/-- A strict comparison $`c \cdot a^k < d \cdot b^k` persists for all larger exponents when
+$`0 \le a \le b`, $`0 < b` and $`0 \le c`: in an ordered monoid with zero, each further factor
+{lean}`a` on the left is at most the factor {lean}`b` on the right. -/
 theorem mul_pow_lt_mul_pow_of_le {M₀ : Type*} [MonoidWithZero M₀] [Preorder M₀]
     [ZeroLEOneClass M₀] [PosMulMono M₀] [MulPosStrictMono M₀] {a b c d : M₀} {k m : ℕ}
     (hc : 0 ≤ c) (ha : 0 ≤ a) (hab : a ≤ b) (hb : 0 < b) (hk : k ≤ m)
@@ -162,11 +168,12 @@ theorem mul_pow_lt_mul_pow_of_le {M₀ : Type*} [MonoidWithZero M₀] [Preorder 
     exact (mul_le_mul_of_nonneg_left hab (mul_nonneg hc (pow_nonneg ha _))).trans_lt
       (mul_lt_mul_of_pos_right ih hb)
 
-/-- **Weight of a trace word.** In a linearly ordered semifield, let `0 ≤ c ≤ b ^ 2`,
-`c ≤ A ^ 2 / m` and `0 ≤ b ≤ A * γ ^ 2` with `m > 0`. Then a word of length `L` with `e` distinct
-edges, `2 * e ≤ L`, and `t` vertices, `1 ≤ t ≤ e + 1`, whose entries contribute
-`c ^ e * b ^ (L - 2 * e)`, has weight at most `m * A ^ L * (γ ^ (2 * (L + 2 - 2 * t)) / m ^ t)`.
-This is the form counted by the weighted Füredi–Komlós enumeration. -/
+/-- *Weight of a trace word.* In a linearly ordered semifield, let $`0 \le c \le b^2`,
+$`c \le A^2 / m` and $`0 \le b \le A \cdot \gamma^2` with $`m > 0`. Then a word of length {lean}`L`
+with {lean}`e` distinct edges, $`2 \cdot e \le L`, and {lean}`t` vertices, $`1 \le t \le e + 1`,
+whose entries contribute $`c^e \cdot b^{L - 2 \cdot e}`, has weight at most
+$`m \cdot A^L \cdot (\gamma^{2 \cdot (L + 2 - 2 \cdot t)} / m^t)`. This is the form counted by the
+weighted Füredi–Komlós enumeration. -/
 theorem pow_mul_pow_sub_le_mul_pow_div_pow {K : Type*} [Semifield K] [LinearOrder K]
     [IsStrictOrderedRing K] {b c A γ m : K} (hb : 0 ≤ b) (hc : 0 ≤ c) (hcb : c ≤ b ^ 2)
     (hcA : c ≤ A ^ 2 / m) (hbA : b ≤ A * γ ^ 2) (hm : 0 < m) {e t L : ℕ} (ht : 1 ≤ t)
@@ -187,8 +194,8 @@ theorem pow_mul_pow_sub_le_mul_pow_div_pow {K : Type*} [Semifield K] [LinearOrde
         field_simp
         ring
 
-/-- A nonzero element of a discrete archimedean ordered group with zero that admits `k`-th roots
-for arbitrarily large `k : ℕ` is at least `1`. -/
+/-- A nonzero element of a discrete archimedean ordered group with zero that admits $`k`-th roots
+for arbitrarily large $`k : \mathbb{N}` is at least $`1`. -/
 private theorem one_le_of_forall_exists_le_pow_eq {Γ : Type*}
     [LinearOrderedCommGroupWithZero Γ] [MulArchimedean Γ]
     (hu : ∃ u : Γ, u < 1 ∧ ∀ δ < 1, δ ≤ u) {γ : Γ} (hγ : γ ≠ 0)
@@ -206,10 +213,10 @@ private theorem one_le_of_forall_exists_le_pow_eq {Γ : Type*}
     (pow_le_pow_left (hle δ hδ1) k).trans (pow_le_pow_of_le_one zero_le hu1.le hkn)
   exact hn.not_ge (hδ ▸ hpow)
 
-/-- **No nontrivial arbitrarily divisible values in a discrete archimedean ordered group with
-zero.** In a `MulArchimedean` `LinearOrderedCommGroupWithZero Γ` admitting a largest element
-strictly below `1`, if a nonzero `γ : Γ` is a `k`-th power for arbitrarily large `k : ℕ`, then
-`γ = 1`. -/
+/-- *No nontrivial arbitrarily divisible values in a discrete archimedean ordered group with zero.*
+In a {name}`MulArchimedean` {lean}`LinearOrderedCommGroupWithZero Γ` admitting a largest element
+strictly below $`1`, if a nonzero $`\gamma : \Gamma` is a $`k`-th power for arbitrarily large
+$`k : \mathbb{N}`, then $`\gamma = 1`. -/
 theorem eq_one_of_forall_exists_le_pow_eq {Γ : Type*}
     [LinearOrderedCommGroupWithZero Γ] [MulArchimedean Γ]
     (hu : ∃ u : Γ, u < 1 ∧ ∀ δ < 1, δ ≤ u) {γ : Γ} (hγ : γ ≠ 0)

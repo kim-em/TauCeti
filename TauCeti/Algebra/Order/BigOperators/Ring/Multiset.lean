@@ -12,25 +12,30 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Products of `1 - t` and sums of squares over a multiset
+# Products of $`1 - t` and sums of squares over a multiset
 
-For a multiset `s` of elements of `[0, 1]` in an ordered commutative ring (linear for the second):
+For a multiset $`s` of elements of $`[0, 1]` in an ordered commutative ring (linear for the second):
 
-* `Multiset.one_sub_prod_map_one_sub_le_sum`: the Weierstrass product inequality
-  `1 - ∏ (1 - t) ≤ ∑ t`;
-* `Multiset.sum_map_sq_le_card_mul_one_sub_prod_map_one_sub`:
-  `∑ t² ≤ card s · (1 - ∏ (1 - t))`.
+* {forward}`Multiset.one_sub_prod_map_one_sub_le_sum`: the Weierstrass product inequality
+  $`1 - \prod (1 - t) \le \sum t`;
+* {forward}`Multiset.sum_map_sq_le_card_mul_one_sub_prod_map_one_sub`:
+  $`\sum t^2 \le \operatorname{card}(s) \cdot (1 - \prod (1 - t))`.
 
-Nonnegativity of `∏ (1 - t)` is `Multiset.prod_map_nonneg`, and `∏ (1 - t) ≤ 1` is the case
-`f t = 1 - t` of `Multiset.prod_map_le_one₀` from
-`TauCeti/Algebra/Order/BigOperators/GroupWithZero/Multiset.lean`.
+Nonnegativity of $`\prod (1 - t)` is {name}`Multiset.prod_map_nonneg`, and $`\prod (1 - t) \le 1` is
+the case $`f(t) = 1 - t` of {name}`Multiset.prod_map_le_one₀` from
+{module}`TauCeti.Algebra.Order.BigOperators.GroupWithZero.Multiset`.
 
-This file also expands `∑_{x ∈ s} (a x - b)²` (`Multiset.sum_map_mul_sub_sq`) and proves the
-equality case of the inequality `(∑ s)² ≤ card s · ∑_{x ∈ s} x²` of Mathlib's
-`Multiset.sq_sum_le_card_mul_sum_sq`: equality holds only when all elements of `s` are equal
-(`Multiset.eq_of_sq_sum_eq_card_mul_sum_sq`).
+This file also expands $`\sum_{x \in s} (a x - b)^2` ({forward}`Multiset.sum_map_mul_sub_sq`) and
+proves the equality case of the inequality
+$`(\sum s)^2 \le \operatorname{card}(s) \cdot \sum_{x \in s} x^2` of Mathlib's
+{name (scope := "Mathlib.Algebra.Order.Chebyshev")}`Multiset.sq_sum_le_card_mul_sum_sq`: equality
+holds only when all elements of $`s` are equal
+({forward}`Multiset.eq_of_sq_sum_eq_card_mul_sum_sq`).
 -/
 
 public section
@@ -41,7 +46,7 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- Expanding `∑_{x ∈ s} (a x - b)²`. -/
+/-- Expanding $`\sum_{x \in s} (a x - b)^2`. -/
 theorem sum_map_mul_sub_sq (s : Multiset R) (a b : R) :
     (s.map fun x ↦ (a * x - b) ^ 2).sum =
       a ^ 2 * (s.map (· ^ 2)).sum - 2 * a * b * s.sum + Multiset.card s * b ^ 2 := by
@@ -58,7 +63,7 @@ section PartialOrderedRing
 
 variable {R : Type*} [CommRing R] [PartialOrder R] [IsOrderedRing R] {s : Multiset R}
 
-/-- **Weierstrass product inequality.** For `t ∈ [0, 1]`, `1 - ∏ (1 - t) ≤ ∑ t`. -/
+/-- *Weierstrass product inequality.* For $`t \in [0, 1]`, $`1 - \prod (1 - t) \le \sum t`. -/
 theorem one_sub_prod_map_one_sub_le_sum (h₀ : ∀ t ∈ s, 0 ≤ t) (h₁ : ∀ t ∈ s, t ≤ 1) :
     1 - (s.map fun t ↦ 1 - t).prod ≤ s.sum := by
   induction s using Multiset.induction_on with
@@ -81,7 +86,7 @@ section OrderedRing
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {s : Multiset R}
 
-/-- For `t ∈ [0, 1]`, `∑ t² ≤ card s · (1 - ∏ (1 - t))`. -/
+/-- For $`t \in [0, 1]`, $`\sum t^2 \le \operatorname{card}(s) \cdot (1 - \prod (1 - t))`. -/
 theorem sum_map_sq_le_card_mul_one_sub_prod_map_one_sub (h₀ : ∀ t ∈ s, 0 ≤ t)
     (h₁ : ∀ t ∈ s, t ≤ 1) :
     (s.map fun t ↦ t ^ 2).sum ≤ (card s : R) * (1 - (s.map fun t ↦ 1 - t).prod) := by
@@ -100,8 +105,10 @@ theorem sum_map_sq_le_card_mul_one_sub_prod_map_one_sub (h₀ : ∀ t ∈ s, 0 �
     nlinarith [ih h₀' h₁', mul_nonneg (sub_nonneg.2 hP₁) (sub_nonneg.2 ht₁),
       mul_nonneg hk (mul_nonneg ht₀ hP₀), mul_le_of_le_one_left ht₀ ht₁]
 
-/-- The equality case of `Multiset.sq_sum_le_card_mul_sum_sq`: if `(∑ s)² = card s · ∑_{x ∈ s} x²`,
-then all elements of `s` are equal. -/
+/-- The equality case of
+{name (scope := "Mathlib.Algebra.Order.Chebyshev")}`Multiset.sq_sum_le_card_mul_sum_sq`: if
+$`(\sum s)^2 = \operatorname{card}(s) \cdot \sum_{x \in s} x^2`, then all elements of {lean}`s` are
+equal. -/
 theorem eq_of_sq_sum_eq_card_mul_sum_sq (s : Multiset R)
     (h : s.sum ^ 2 = Multiset.card s * (s.map (· ^ 2)).sum) :
     ∀ x ∈ s, ∀ y ∈ s, x = y := by

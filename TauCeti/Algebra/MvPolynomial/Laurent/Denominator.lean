@@ -18,15 +18,16 @@ set_option doc.verso true
 /-!
 # Denominator vectors and reduced numerators of Laurent polynomials
 
-Every nonzero multivariable Laurent polynomial `p : LaurentRing R K` factors uniquely as
-{forward_lean}`MvPolynomial.toLaurent N * AddMonoidAlgebra.single (-d) 1`, where `d : K →₀ ℤ` is the
-coordinatewise denominator vector of $`p` (`denominatorVector p`, taking
-`i ↦ -min_{m ∈ supp p} m i`) and `N : MvPolynomial K R` is the reduced numerator
-(`reducedNumerator p`), a nonzero multivariate polynomial divisible by no variable `X i`. Over a
-commutative semiring without zero divisors,
-{forward (full := TauCeti.LaurentRing.denominatorVector)}`denominatorVector` is additive on products
-of nonzero elements and {forward (full := TauCeti.LaurentRing.reducedNumerator)}`reducedNumerator`
-is multiplicative.
+Every nonzero multivariable Laurent polynomial $`p \in \operatorname{LaurentRing}(R, K)` factors
+uniquely as {forward_lean}`MvPolynomial.toLaurent N * AddMonoidAlgebra.single (-d) 1`, where
+$`d \colon K \to_0 \mathbb{Z}` is the coordinatewise denominator vector of $`p`
+($`\operatorname{denominatorVector}(p)`, taking
+$`i \mapsto -\min_{m \in \operatorname{supp}(p)} m(i)`) and $`N`, a {name}`MvPolynomial` in the
+variables $`K` over $`R` is the reduced numerator ($`\operatorname{reducedNumerator}(p)`), a nonzero
+multivariate polynomial divisible by no variable $`X(i)`. Over a commutative semiring without zero
+divisors, {forward (full := TauCeti.LaurentRing.denominatorVector)}`denominatorVector` is additive
+on products of nonzero elements and
+{forward (full := TauCeti.LaurentRing.reducedNumerator)}`reducedNumerator` is multiplicative.
 
 We also compare {forward (full := TauCeti.LaurentRing.denominatorVector)}`denominatorVector` with
 {name (full := TauCeti.LaurentRing.variableOrder)}`LaurentRing.variableOrder` over a domain, with
@@ -58,9 +59,10 @@ private theorem coeff_support_nonempty_iff {p : LaurentRing R K} :
     p.coeff.support.Nonempty ↔ p ≠ 0 := by
   rw [Finsupp.support_nonempty_iff, ne_eq, coeff_eq_zero]
 
-/-- The denominator vector `d : K →₀ ℤ` of a Laurent polynomial {lean}`p`, defined as $`0` for
-$`p = 0` and as the negated coordinatewise infimum $`-\inf_{a \in \operatorname{supp}(p)} a` for
-$`p \ne 0`, so that `d i = -min_{a ∈ supp p} a i`. -/
+/-- The denominator vector $`d \colon K \to_0 \mathbb{Z}` of a Laurent polynomial {lean}`p`, defined
+as $`0` for $`p = 0` and as the negated coordinatewise infimum
+$`-\inf_{a \in \operatorname{supp}(p)} a` for $`p \ne 0`, so that
+$`d(i) = -\min_{a \in \operatorname{supp}(p)} a(i)`. -/
 def denominatorVector (p : LaurentRing R K) : K →₀ ℤ :=
   open scoped Classical in
   if hp : p = 0 then 0
@@ -203,8 +205,10 @@ private theorem mul_single_denominatorVector_mem_range_toLaurent (p : LaurentRin
     simp only [addRightEmbedding_apply, add_apply]
     omega
 
-/-- The reduced polynomial numerator `N : MvPolynomial K R` of {lean}`p : LaurentRing R K`,
-satisfying `toLaurent N = p * single (denominatorVector p) 1`. -/
+/-- The reduced polynomial numerator $`N`, a {name}`MvPolynomial` in the variables $`K` over $`R` of
+{lean}`p : LaurentRing R K`, satisfying
+$`\operatorname{toLaurent}(N) = p \cdot \operatorname{single}(\operatorname{denominatorVector}(p), 1)`.
+-/
 def reducedNumerator (p : LaurentRing R K) : MvPolynomial K R :=
   ((AlgHom.mem_range _).mp (mul_single_denominatorVector_mem_range_toLaurent p)).choose
 
@@ -241,7 +245,7 @@ theorem reducedNumerator_ne_zero_iff {p : LaurentRing R K} :
     reducedNumerator p ≠ 0 ↔ p ≠ 0 :=
   reducedNumerator_eq_zero_iff.not
 
-/-- No variable `X i` divides the reduced numerator of a nonzero Laurent polynomial. -/
+/-- No variable $`X(i)` divides the reduced numerator of a nonzero Laurent polynomial. -/
 theorem not_X_dvd_reducedNumerator {p : LaurentRing R K} (hp : p ≠ 0) (i : K) :
     ¬ MvPolynomial.X i ∣ reducedNumerator p := by
   refine (denominatorVector_toLaurent_eq_zero_iff (reducedNumerator_ne_zero_iff.mpr hp)).mp ?_ i
@@ -291,8 +295,8 @@ theorem reducedNumerator_toLaurent_of_forall_not_X_dvd {q : MvPolynomial K R} (h
     mul_one]
 
 /-- Uniqueness of the reduced numerator and denominator vector: any factorization
-`p = toLaurent N * single (-d) 1` with $`N \ne 0` divisible by no variable recovers
-{lean}`d = denominatorVector p` and {lean}`N = reducedNumerator p`. -/
+{lean}`p = MvPolynomial.toLaurent N * single (-d) (1 : R)` with $`N \ne 0` divisible by no variable
+recovers {lean}`d = denominatorVector p` and {lean}`N = reducedNumerator p`. -/
 theorem eq_denominatorVector_and_reducedNumerator_of_eq_toLaurent_mul_single
     {p : LaurentRing R K} {d : K →₀ ℤ} {N : MvPolynomial K R} (hN : N ≠ 0)
     (hX : ∀ i, ¬ MvPolynomial.X i ∣ N)

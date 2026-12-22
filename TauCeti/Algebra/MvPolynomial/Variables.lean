@@ -8,42 +8,47 @@ module
 public import Mathlib.Algebra.MvPolynomial.Equiv
 public import Mathlib.Algebra.MvPolynomial.Variables
 public import TauCeti.Data.Finsupp.Filter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Variables of products and renamings of multivariate polynomials
 
-If `P` and `Q` involve disjoint sets of variables, no two products of a monomial of `P` and a
-monomial of `Q` coincide: an exponent `a + b`, with `a` supported on the variables of `P` and `b`
-on those of `Q`, determines `a` as its restriction to the variables of `P`
-(`Finsupp.injOn_add_of_disjoint`). Hence the coefficients
-of `P * Q` are exactly the products of a coefficient of `P` and a coefficient of `Q`, with no
-cancellation or addition between them. This is what makes the height of such a product the product
-of the heights, as used in the inductive step of Roth's lemma, where a generalized Wronskian in
-some variables is multiplied by a Wronskian in another variable.
+If $`P` and $`Q` involve disjoint sets of variables, no two products of a monomial of $`P` and a
+monomial of $`Q` coincide: an exponent $`a + b`, with $`a` supported on the variables of $`P` and
+$`b` on those of $`Q`, determines $`a` as its restriction to the variables of $`P`
+({name}`Finsupp.injOn_add_of_disjoint`). Hence the coefficients of $`P \cdot Q` are exactly the
+products of a coefficient of $`P` and a coefficient of $`Q`, with no cancellation or addition
+between them. This is what makes the height of such a product the product of the heights, as used in
+the inductive step of Roth's lemma, where a generalized Wronskian in some variables is multiplied by
+a Wronskian in another variable.
 
 The file also bounds the variables of renamed polynomials, using Mathlib's
-`MvPolynomial.vars_rename`: every variable of `rename f a` is the image under `f` of a variable
-of `a`, and a substitution fixing every variable of a polynomial fixes the polynomial. Over a
-commutative ring and a well-founded variable order, a triangular substitution
-`X i ↦ c i • X i + r i`, where each `c i` is a unit and `r i` involves only variables strictly
-below `i`, is an automorphism of `MvPolynomial σ R`: its inverse is constructed by well-founded
-recursion along the variable order.
+{name}`MvPolynomial.vars_rename`: every variable of $`\operatorname{rename}(f, a)` is the image
+under $`f` of a variable of $`a`, and a substitution fixing every variable of a polynomial fixes the
+polynomial. Over a commutative ring and a well-founded variable order, a triangular substitution
+$`X i \mapsto c i \cdot X i + r i`, where each $`c(i)` is a unit and $`r(i)` involves only variables
+strictly below $`i`, is an automorphism of the polynomial ring {name}`MvPolynomial` in the variables
+$`\sigma` over $`R`: its inverse is constructed by well-founded recursion along the variable order.
 
 ## Main results
 
-* `MvPolynomial.coeff_add_mul_of_disjoint_vars`: `(P * Q).coeff (a + b) = P.coeff a * Q.coeff b`
-  for exponents `a` and `b` supported on the variables of `P` and of `Q`.
-* `MvPolynomial.vars_rename_subset_Ioi`: if `f` sends every variable of `a` above `i`, then
-  every variable of `rename f a` lies above `i`.
-* `MvPolynomial.exists_rename_eq_of_vars_subset_range'`: a polynomial whose variables all lie in
-  the range of `f` is the renaming along `f` of a polynomial, with no injectivity assumption on `f`.
-* `MvPolynomial.aeval_eq_self_of_forall_mem_vars`: a substitution fixing every variable of `p`
-  fixes `p`.
-* `MvPolynomial.bijective_aeval_of_vars_sub_smul_X_lt` and
-  `MvPolynomial.bijective_aeval_of_vars_sub_X_lt`: a triangular substitution with unit diagonal
-  coefficients along a well-founded variable order is bijective.
-* `Polynomial.vars_toMvPolynomial_subset`: a one-variable polynomial placed in the coordinate `i`
-  involves at most the variable `i`.
+* {forward}`MvPolynomial.coeff_add_mul_of_disjoint_vars`:
+  {lean}`∀ {σ R : Type} [CommSemiring R] (P Q : MvPolynomial σ R) (a b : σ →₀ ℕ), (P * Q).coeff (a + b) = P.coeff a * Q.coeff b`
+  for exponents $`a` and $`b` supported on the variables of $`P` and of $`Q`.
+* {forward}`MvPolynomial.vars_rename_subset_Ioi`: if $`f` sends every variable of $`a` above $`i`,
+  then every variable of $`\operatorname{rename}(f, a)` lies above $`i`.
+* {forward}`MvPolynomial.exists_rename_eq_of_vars_subset_range'`: a polynomial whose variables all
+  lie in the range of $`f` is the renaming along $`f` of a polynomial, with no injectivity
+  assumption on $`f`.
+* {forward}`MvPolynomial.aeval_eq_self_of_forall_mem_vars`: a substitution fixing every variable of
+  $`p` fixes $`p`.
+* {forward}`MvPolynomial.bijective_aeval_of_vars_sub_smul_X_lt` and
+  {forward}`MvPolynomial.bijective_aeval_of_vars_sub_X_lt`: a triangular substitution with unit
+  diagonal coefficients along a well-founded variable order is bijective.
+* {forward}`Polynomial.vars_toMvPolynomial_subset`: a one-variable polynomial placed in the
+  coordinate $`i` involves at most the variable $`i`.
 -/
 
 public section
@@ -54,9 +59,10 @@ namespace MvPolynomial
 
 variable {R σ : Type*} [CommSemiring R] {P Q : MvPolynomial σ R}
 
-/-- **Coefficients of a product in disjoint variables.** If `P` and `Q` involve disjoint sets of
-variables, and the exponents `a` and `b` are supported on the variables of `P` and of `Q`
-respectively, then the coefficient of `P * Q` at `a + b` is `P.coeff a * Q.coeff b`. -/
+/-- *Coefficients of a product in disjoint variables.* If {lean}`P` and {lean}`Q` involve disjoint
+sets of variables, and the exponents {lean}`a` and {lean}`b` are supported on the variables of
+{lean}`P` and of {lean}`Q` respectively, then the coefficient of $`P \cdot Q` at $`a + b` is
+{lean}`P.coeff a * Q.coeff b`. -/
 theorem coeff_add_mul_of_disjoint_vars (h : Disjoint P.vars Q.vars) {a b : σ →₀ ℕ}
     (ha : a.support ⊆ P.vars) (hb : b.support ⊆ Q.vars) :
     (P * Q).coeff (a + b) = P.coeff a * Q.coeff b := by
@@ -68,17 +74,17 @@ theorem coeff_add_mul_of_disjoint_vars (h : Disjoint P.vars Q.vars) {a b : σ �
   exact ⟨Finset.coe_subset.2 (support_subset_vars_of_mem_support ha'),
     Finset.coe_subset.2 (support_subset_vars_of_mem_support hb')⟩
 
-/-- If `f` sends every variable of `a` above `i`, then every variable of `rename f a` lies
-above `i`. -/
+/-- If {lean}`f` sends every variable of {lean}`a` above {lean}`i`, then every variable of
+{lean}`rename f a` lies above {lean}`i`. -/
 theorem vars_rename_subset_Ioi {τ : Type*} [Preorder τ] [LocallyFiniteOrderTop τ]
     (f : σ → τ) {a : MvPolynomial σ R} {i : τ} (h : ∀ j ∈ a.vars, i < f j) :
     (rename f a).vars ⊆ Ioi i := by
   classical
   exact (vars_rename f a).trans (image_subset_iff.2 fun j hj ↦ mem_Ioi.2 (h j hj))
 
-/-- A polynomial whose variables all lie in the range of `f` is the renaming along `f` of a
-polynomial. Unlike `MvPolynomial.exists_rename_eq_of_vars_subset_range`, this needs no
-injectivity of `f`. -/
+/-- A polynomial whose variables all lie in the range of {lean}`f` is the renaming along {lean}`f`
+of a polynomial. Unlike {name}`MvPolynomial.exists_rename_eq_of_vars_subset_range`, this needs no
+injectivity of {lean}`f`. -/
 theorem exists_rename_eq_of_vars_subset_range' {τ : Type*} (p : MvPolynomial σ R) (f : τ → σ)
     (hf : ↑p.vars ⊆ Set.range f) : ∃ q : MvPolynomial τ R, rename f q = p := by
   rw [coe_vars_subset_iff, AlgHom.mem_range] at hf
@@ -87,7 +93,7 @@ theorem exists_rename_eq_of_vars_subset_range' {τ : Type*} (p : MvPolynomial σ
   rw [rename_rename, ← hq]
   exact congrArg (fun f ↦ rename f q) (funext fun x ↦ x.property.choose_spec)
 
-/-- A substitution fixing every variable of `p` fixes `p`. -/
+/-- A substitution fixing every variable of {lean}`p` fixes {lean}`p`. -/
 theorem aeval_eq_self_of_forall_mem_vars {f : σ → MvPolynomial σ R} {p : MvPolynomial σ R}
     (h : ∀ j ∈ p.vars, f j = X j) : aeval f p = p := by
   simpa using hom_congr_vars (f₁ := (aeval f).toRingHom) (f₂ := RingHom.id _) (by ext; simp)
@@ -97,10 +103,10 @@ section Triangular
 
 variable {R σ : Type*} [CommRing R] [LT σ] [WellFoundedLT σ]
 
-/-- **Triangular polynomial substitutions are automorphisms.** Over a commutative ring and a
-well-founded order on the variables, if `f i = c i • X i + r i` where each `c i` is a unit and
-every variable occurring in `r i = f i - c i • X i` is strictly below `i`, then `aeval f` is
-bijective. -/
+/-- *Triangular polynomial substitutions are automorphisms.* Over a commutative ring and a
+well-founded order on the variables, if $`f i = c i \cdot X i + r i` where each $`c(i)` is a unit
+and every variable occurring in $`r i = f i - c i \cdot X i` is strictly below $`i`, then
+{lean}`aeval (R := R) f` is bijective. -/
 theorem bijective_aeval_of_vars_sub_smul_X_lt {f : σ → MvPolynomial σ R} {c : σ → R}
     (hc : ∀ i, IsUnit (c i)) (hvars : ∀ i, ∀ j ∈ (f i - c i • X i).vars, j < i) :
     Function.Bijective (aeval (R := R) f) := by
@@ -139,9 +145,9 @@ theorem bijective_aeval_of_vars_sub_smul_X_lt {f : σ → MvPolynomial σ R} {c 
   exact Function.bijective_iff_has_inverse.mpr
     ⟨aeval (R := R) g, fun p ↦ DFunLike.congr_fun hgf p, fun p ↦ DFunLike.congr_fun hfg p⟩
 
-/-- **Unitriangular polynomial substitutions are automorphisms.** Over a commutative ring and a
-well-founded order on the variables, if every variable occurring in `f i - X i` is strictly below
-`i`, then `aeval f` is bijective. -/
+/-- *Unitriangular polynomial substitutions are automorphisms.* Over a commutative ring and a
+well-founded order on the variables, if every variable occurring in $`f(i) - X(i)` is strictly below
+$`i`, then {lean}`aeval (R := R) f` is bijective. -/
 theorem bijective_aeval_of_vars_sub_X_lt {f : σ → MvPolynomial σ R}
     (hvars : ∀ i, ∀ j ∈ (f i - X i).vars, j < i) :
     Function.Bijective (aeval (R := R) f) :=
@@ -155,7 +161,8 @@ namespace Polynomial
 
 variable {R σ : Type*} [CommSemiring R]
 
-/-- A one-variable polynomial placed in the coordinate `i` involves at most the variable `i`. -/
+/-- A one-variable polynomial placed in the coordinate {lean}`i` involves at most the variable
+{lean}`i`. -/
 theorem vars_toMvPolynomial_subset (p : R[X]) (i : σ) : (p.toMvPolynomial i).vars ⊆ {i} := by
   classical
   rw [toMvPolynomial_eq_rename_comp, AlgHom.comp_apply]

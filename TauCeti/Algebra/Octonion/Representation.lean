@@ -10,52 +10,64 @@ public import TauCeti.RepresentationTheory.Intertwining.Cancellation
 public import TauCeti.RepresentationTheory.InvariantForm
 public import TauCeti.RepresentationTheory.Semisimple
 public import TauCeti.RepresentationTheory.Subrepresentation.Semisimple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The octonion representation splits off a trivial line
 
-Let `ρ : Γ → Aut(𝕆)` be a homomorphism from a monoid into the automorphism group of the split
-octonions `𝕆 = TauCeti.Octonion R`. Over a field of characteristic zero `Aut(𝕆)` is the group
-`G₂`, and its seven-dimensional representation `v` is the action on the imaginary octonions
-`TauCeti.Octonion.imaginary R`. This file compares the representation `octonionRep ρ` of `Γ` on
-`𝕆` with the representation `imaginaryRep ρ` on the imaginary octonions, that is `v ∘ ρ`.
+Let $`\rho : \Gamma \to \operatorname{Aut}(\mathbb{O})` be a homomorphism from a monoid into the
+automorphism group of the split octonions {forward_lean}`𝕆 = TauCeti.Octonion R`. Over a field of
+characteristic zero $`\operatorname{Aut}(\mathbb{O})` is the group $`G_2`, and its seven-dimensional
+representation $`v` is the action on the imaginary octonions {name}`TauCeti.Octonion.imaginary` of
+$`R`. This file compares the representation $`\operatorname{octonionRep}(\rho)` of $`\Gamma` on
+$`\mathbb{O}` with the representation $`\operatorname{imaginaryRep}(\rho)` on the imaginary
+octonions, that is $`v \circ \rho`.
 
-When `2` is invertible, `𝕆 = R · 1 ⊕ imaginary R` through `x ↦ (½ trace x, x - ½ trace x • 1)`
-(`TauCeti.Octonion.linearEquivProdImaginary`, in `TauCeti.Algebra.Octonion.Basic`). Automorphisms
-fix `1` and preserve the trace, so this is an equivalence of `octonionRep ρ` with
-`1 ⊕ imaginaryRep ρ`, where `1` is the trivial representation on `R`
-(`TauCeti.Octonion.octonionRepEquivProd`). Consequently, over a field in
-which `2 ≠ 0`:
+When $`2` is invertible, $`\mathbb{O} = R \cdot 1 \oplus \operatorname{imaginary}(R)` through
+$`x \mapsto (\tfrac{1}{2}\operatorname{trace}(x), x - \tfrac{1}{2}\operatorname{trace}(x) \cdot 1)`
+({name}`TauCeti.Octonion.linearEquivProdImaginary`, in {module}`TauCeti.Algebra.Octonion.Basic`).
+Automorphisms fix $`1` and preserve the trace, so this is an equivalence of
+$`\operatorname{octonionRep}(\rho)` with $`1 \oplus \operatorname{imaginaryRep}(\rho)`, where $`1`
+is the trivial representation on $`R` ({forward}`TauCeti.Octonion.octonionRepEquivProd`).
+Consequently, over a field in which $`2 \ne 0`:
 
-* `octonionRep ρ` is semisimple exactly when `imaginaryRep ρ` is
-  (`TauCeti.Octonion.isSemisimpleRepresentation_octonionRep_iff`);
-* `octonionRep ρ` and `octonionRep ρ'` are equivalent exactly when `imaginaryRep ρ` and
-  `imaginaryRep ρ'` are (`TauCeti.Octonion.nonempty_octonionRep_equiv_iff`), by cancelling the
-  trivial line (`Representation.nonempty_prod_equiv_prod_iff`).
+* $`\operatorname{octonionRep}(\rho)` is semisimple exactly when
+  $`\operatorname{imaginaryRep}(\rho)` is
+  ({forward}`TauCeti.Octonion.isSemisimpleRepresentation_octonionRep_iff`);
+* $`\operatorname{octonionRep}(\rho)` and $`\operatorname{octonionRep}(\rho')` are equivalent
+  exactly when $`\operatorname{imaginaryRep}(\rho)` and $`\operatorname{imaginaryRep}(\rho')` are
+  ({forward}`TauCeti.Octonion.nonempty_octonionRep_equiv_iff`), by cancelling the trivial line
+  ({name}`Representation.nonempty_prod_equiv_prod_iff`).
 
-So a statement about homomorphisms into `G₂` phrased through their eight-dimensional octonion
+So a statement about homomorphisms into $`G_2` phrased through their eight-dimensional octonion
 representations, such as Griess's conjugacy theorem, is the same statement phrased through their
-seven-dimensional representations `v ∘ ρ`.
+seven-dimensional representations $`v \circ \rho`.
 
 ## Main definitions
 
-* `TauCeti.Octonion.imaginaryRep`: the representation `v ∘ ρ` on the imaginary octonions.
-* `TauCeti.Octonion.octonionRepEquivProd`: the equivalence `octonionRep ρ ≃ 1 ⊕ imaginaryRep ρ`.
+* {forward}`TauCeti.Octonion.imaginaryRep`: the representation $`v \circ \rho` on the imaginary
+  octonions.
+* {forward}`TauCeti.Octonion.octonionRepEquivProd`: the equivalence
+  $`\operatorname{octonionRep}(\rho) \simeq 1 \oplus \operatorname{imaginaryRep}(\rho)`.
 
 ## Main results
 
-* `TauCeti.Octonion.isSemisimpleRepresentation_octonionRep_iff`
-* `TauCeti.Octonion.nonempty_octonionRep_equiv_iff`
-* `TauCeti.Octonion.imaginaryRep_apply_eq_one_iff`: `imaginaryRep ρ` is a faithful image of `ρ`.
-* `TauCeti.Octonion.isInvariantForm_imaginaryRep_polarBilin_restrict`: `imaginaryRep ρ` preserves
-  the polar form of the norm on the imaginary octonions.
+* {forward}`TauCeti.Octonion.isSemisimpleRepresentation_octonionRep_iff`
+* {forward}`TauCeti.Octonion.nonempty_octonionRep_equiv_iff`
+* {forward}`TauCeti.Octonion.imaginaryRep_apply_eq_one_iff`: $`\operatorname{imaginaryRep}(\rho)` is
+  a faithful image of $`\rho`.
+* {forward}`TauCeti.Octonion.isInvariantForm_imaginaryRep_polarBilin_restrict`:
+  $`\operatorname{imaginaryRep}(\rho)` preserves the polar form of the norm on the imaginary
+  octonions.
 
 ## References
 
-* R. L. Griess, Jr., *Basic conjugacy theorems for G₂*, Invent. Math. 121 (1995), 257–277,
+* R. L. Griess, Jr., _Basic conjugacy theorems for G₂_, Invent. Math. 121 (1995), 257–277,
   Theorem 1, for the conjugacy theorem phrased through the seven-dimensional representation.
-* W. T. Gan and G. Savin, *The local Langlands conjecture for G₂*, Forum Math. Pi 11 (2023), e28,
-  §3.4, for its use through `v`.
+* W. T. Gan and G. Savin, _The local Langlands conjecture for G₂_, Forum Math. Pi 11 (2023), e28,
+  §3.4, for its use through $`v`.
 -/
 
 public section
@@ -70,29 +82,30 @@ section Representation
 
 variable {Γ : Type*} [Monoid Γ]
 
-/-- The representation `v ∘ ρ` of `Γ` on the imaginary octonions, for a homomorphism `ρ` into the
-octonion automorphism group: `γ` acts by the restriction of `ρ γ`
-(`TauCeti.Octonion.restrictImaginary`). Over `ℂ` it is the seven-dimensional representation of
-`G₂` composed with `ρ`. -/
+/-- The representation $`v \circ \rho` of {lean}`Γ` on the imaginary octonions, for a homomorphism
+{lean}`ρ` into the octonion automorphism group: $`\gamma` acts by the restriction of $`\rho \gamma`
+({name}`TauCeti.Octonion.restrictImaginary`). Over $`\mathbb{C}` it is the seven-dimensional
+representation of $`G_2` composed with {lean}`ρ`. -/
 def imaginaryRep (ρ : Γ →* automorphismGroup R (Octonion R)) :
     Representation R Γ (imaginary R) :=
   LinearEquiv.automorphismGroup.toLinearMapMonoidHom.comp (restrictImaginary.comp ρ)
 
-/-- The action of `imaginaryRep ρ` at `γ` is the restriction of `ρ γ` to the imaginary
-octonions. -/
+/-- The action of {lean}`imaginaryRep ρ` at {lean}`γ` is the restriction of {lean}`ρ γ` to the
+imaginary octonions. -/
 theorem imaginaryRep_apply (ρ : Γ →* automorphismGroup R (Octonion R)) (γ : Γ) :
     imaginaryRep ρ γ = (restrictImaginary (ρ γ) : imaginary R ≃ₗ[R] imaginary R).toLinearMap :=
   (rfl)
 
-/-- The action of `imaginaryRep ρ` at `γ` evaluates the automorphism `ρ γ`. -/
+/-- The action of {lean}`imaginaryRep ρ` at {lean}`γ` evaluates the automorphism {lean}`ρ γ`. -/
 @[simp]
 theorem coe_imaginaryRep_apply (ρ : Γ →* automorphismGroup R (Octonion R)) (γ : Γ)
     (x : imaginary R) : (imaginaryRep ρ γ x : Octonion R) = (ρ γ).val x := by
   simp [imaginaryRep]
 
-/-- **`imaginaryRep ρ` is a faithful image of `ρ`**: `γ` acts trivially on the imaginary
-octonions exactly when `ρ γ` is the identity, since an automorphism of `𝕆` is determined by its
-restriction to the imaginary octonions (`TauCeti.Octonion.restrictImaginary_injective`). -/
+/-- *{lean}`imaginaryRep ρ` is a faithful image of {lean}`ρ`*: {lean}`γ` acts trivially on the
+imaginary octonions exactly when {lean}`ρ γ` is the identity, since an automorphism of $`\mathbb{O}`
+is determined by its restriction to the imaginary octonions
+({name}`TauCeti.Octonion.restrictImaginary_injective`). -/
 theorem imaginaryRep_apply_eq_one_iff (ρ : Γ →* automorphismGroup R (Octonion R)) (γ : Γ) :
     imaginaryRep ρ γ = 1 ↔ ρ γ = 1 := by
   rw [← restrictImaginary_injective.eq_iff, map_one]
@@ -101,8 +114,8 @@ theorem imaginaryRep_apply_eq_one_iff (ρ : Γ →* automorphismGroup R (Octonio
   · simpa using congrArg Subtype.val (LinearMap.congr_fun h x)
   · simpa using congrArg Subtype.val (LinearEquiv.congr_fun h x)
 
-/-- **`v ∘ ρ` is orthogonal**: the representation `imaginaryRep ρ` preserves the polar form of the
-norm restricted to the imaginary octonions. -/
+/-- *$`v \circ \rho` is orthogonal*: the representation {lean}`imaginaryRep ρ` preserves the polar
+form of the norm restricted to the imaginary octonions. -/
 theorem isInvariantForm_imaginaryRep_polarBilin_restrict
     (ρ : Γ →* automorphismGroup R (Octonion R)) :
     Representation.IsInvariantForm (imaginaryRep ρ)
@@ -113,9 +126,10 @@ theorem isInvariantForm_imaginaryRep_polarBilin_restrict
 
 variable [Invertible (2 : R)]
 
-/-- **The octonion representation is the trivial line plus the imaginary representation**: the
-splitting `TauCeti.Octonion.linearEquivProdImaginary` is an equivalence of `octonionRep ρ` with
-`1 ⊕ imaginaryRep ρ`, where `1` is the trivial representation of `Γ` on `R`. -/
+/-- *The octonion representation is the trivial line plus the imaginary representation*: the
+splitting {name}`TauCeti.Octonion.linearEquivProdImaginary` is an equivalence of
+{lean}`octonionRep ρ` with $`1 \oplus \operatorname{imaginaryRep}(\rho)`, where $`1` is the trivial
+representation of {lean}`Γ` on {lean}`R`. -/
 noncomputable def octonionRepEquivProd (ρ : Γ →* automorphismGroup R (Octonion R)) :
     (octonionRep ρ).Equiv ((Representation.trivial R Γ R).prod (imaginaryRep ρ)) :=
   .mk linearEquivProdImaginary fun γ => LinearMap.ext fun x => by
@@ -124,19 +138,20 @@ noncomputable def octonionRepEquivProd (ρ : Γ →* automorphismGroup R (Octoni
     · simp [trace_map_of_mem_automorphismGroup (ρ γ).property,
         map_one_of_mem_automorphismGroup (ρ γ).property]
 
-/-- The equivalence `TauCeti.Octonion.octonionRepEquivProd` evaluates the splitting. -/
+/-- The equivalence {name}`TauCeti.Octonion.octonionRepEquivProd` evaluates the splitting. -/
 @[simp]
 theorem octonionRepEquivProd_apply (ρ : Γ →* automorphismGroup R (Octonion R))
     (x : Octonion R) : octonionRepEquivProd ρ x = linearEquivProdImaginary x :=
   (rfl)
 
-/-- The linear equivalence underlying `TauCeti.Octonion.octonionRepEquivProd` is the splitting. -/
+/-- The linear equivalence underlying {name}`TauCeti.Octonion.octonionRepEquivProd` is the
+splitting. -/
 @[simp]
 theorem toLinearEquiv_octonionRepEquivProd (ρ : Γ →* automorphismGroup R (Octonion R)) :
     (octonionRepEquivProd ρ).toLinearEquiv = linearEquivProdImaginary :=
   (rfl)
 
-/-- The inverse of `TauCeti.Octonion.octonionRepEquivProd` reassembles `c • 1 + y`. -/
+/-- The inverse of {name}`TauCeti.Octonion.octonionRepEquivProd` reassembles $`c \cdot 1 + y`. -/
 @[simp]
 theorem octonionRepEquivProd_symm_apply (ρ : Γ →* automorphismGroup R (Octonion R))
     (p : R × imaginary R) : (octonionRepEquivProd ρ).symm p = p.1 • (1 : Octonion R) + p.2 := by
@@ -149,9 +164,9 @@ section Field
 
 variable {K Γ : Type*} [Field K] [NeZero (2 : K)] [Monoid Γ]
 
-/-- **The octonion representation is semisimple exactly when `v ∘ ρ` is.** Over a field in which
-`2 ≠ 0`, the representation of `Γ` on `𝕆` through `ρ` is completely reducible exactly when its
-representation on the imaginary octonions is. -/
+/-- *The octonion representation is semisimple exactly when $`v \circ \rho` is.* Over a field in
+which $`2 \ne 0`, the representation of {lean}`Γ` on $`\mathbb{O}` through {lean}`ρ` is completely
+reducible exactly when its representation on the imaginary octonions is. -/
 theorem isSemisimpleRepresentation_octonionRep_iff (ρ : Γ →* automorphismGroup K (Octonion K)) :
     (octonionRep ρ).IsSemisimpleRepresentation ↔ (imaginaryRep ρ).IsSemisimpleRepresentation := by
   let : Invertible (2 : K) := invertibleOfNonzero two_ne_zero
@@ -159,9 +174,10 @@ theorem isSemisimpleRepresentation_octonionRep_iff (ρ : Γ →* automorphismGro
     Representation.isSemisimpleRepresentation_prod_iff,
     and_iff_right Representation.isSemisimpleRepresentation_trivial]
 
-/-- **The octonion representations of `ρ` and `ρ'` are equivalent exactly when `v ∘ ρ` and
-`v ∘ ρ'` are.** Over a field in which `2 ≠ 0`, both octonion representations are the trivial line
-plus the representation on the imaginary octonions, and the trivial line cancels. -/
+/-- *The octonion representations of {lean}`ρ` and {lean}`ρ'` are equivalent exactly when
+$`v \circ \rho` and $`v \circ \rho'` are.* Over a field in which $`2 \ne 0`, both octonion
+representations are the trivial line plus the representation on the imaginary octonions, and the
+trivial line cancels. -/
 theorem nonempty_octonionRep_equiv_iff (ρ ρ' : Γ →* automorphismGroup K (Octonion K)) :
     Nonempty ((octonionRep ρ).Equiv (octonionRep ρ')) ↔
       Nonempty ((imaginaryRep ρ).Equiv (imaginaryRep ρ')) := by

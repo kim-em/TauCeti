@@ -12,19 +12,22 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.Group.Int.Sum
 import Mathlib.Data.Nat.Cast.Order.Basic
 import TauCeti.Algebra.Order.BigOperators.Group.Multiset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Order bounds for finset sums and products
 
-In a lattice-ordered additive commutative group, a sum of `#s` terms, each bounded by `B` in
-absolute value, is bounded by `#s • B` in absolute value. This is the crude estimate used when a
-bound on each term of a finite average or a counting sum is summed over the index set.
+In a lattice-ordered additive commutative group, a sum of $`\#s` terms, each bounded by $`B` in
+absolute value, is bounded by $`\#s \cdot B` in absolute value. This is the crude estimate used when
+a bound on each term of a finite average or a counting sum is summed over the index set.
 
-In a linearly ordered commutative monoid, a finite product of nonempty finite maxima is the
-maximum, over all choices of one index from each family, of the corresponding products. This is
-the order analogue of `Finset.prod_univ_sum`, which expands a product of sums as a sum over the
-same choices. Additively, a sum of row maxima is bounded by `b` exactly when every choice of one
-row per component has sum at most `b`.
+In a linearly ordered commutative monoid, a finite product of nonempty finite maxima is the maximum,
+over all choices of one index from each family, of the corresponding products. This is the order
+analogue of {name}`Finset.prod_univ_sum`, which expands a product of sums as a sum over the same
+choices. Additively, a sum of row maxima is bounded by $`b` exactly when every choice of one row per
+component has sum at most $`b`.
 
 If every term of one finite sum is disjoint from every term of another, the two sums are
 disjoint. In particular, summing a disjoint sequence over disjoint finite blocks gives
@@ -32,28 +35,33 @@ disjoint block sums.
 
 ## Main results
 
-* `Finset.abs_sum_inf_abs_sum_eq_zero`: finite sums of crosswise disjoint terms are disjoint.
-* `Finset.sum_inf_le_sum_inf_of_nonneg` and `Finset.abs_sum_le_sum_abs_lattice`: subadditivity
-  for taking the infimum on the positive cone and for absolute value.
-* `Finset.abs_sum_le_card_nsmul`: `|∑ i ∈ s, f i| ≤ #s • B` when `|f i| ≤ B` for every `i ∈ s`.
-* `Finset.card_nsmul_le_sum_sum_of_exists_le`: the total of a finite family of nonnegative
+* {forward}`Finset.abs_sum_inf_abs_sum_eq_zero`: finite sums of crosswise disjoint terms are
+  disjoint.
+* {forward}`Finset.sum_inf_le_sum_inf_of_nonneg` and {forward}`Finset.abs_sum_le_sum_abs_lattice`:
+  subadditivity for taking the infimum on the positive cone and for absolute value.
+* {forward}`Finset.abs_sum_le_card_nsmul`: $`\left|\sum_{i \in s} f(i)\right| \le \#s \cdot B` when
+  $`|f i| \le B` for every $`i \in s`.
+* {forward}`Finset.card_nsmul_le_sum_sum_of_exists_le`: the total of a finite family of nonnegative
   weights bounds the cardinality of a subset times the threshold reached at each of its points.
-* `Finset.le_sum_mul_of_pos`: a term `k a` of positive weight `N a` is at most the weighted sum
-  `∑ b ∈ s, N b * k b` of natural numbers.
-* `Finset.sum_range_card_le_sum`: the sum of a finset of naturals is at least the sum of the
-  initial segment with the same cardinality.
-* `Finset.one_le_prod_of_subset_of_one_le_prod`, `Finset.sum_nonneg_of_subset_of_sum_nonneg`:
-  a nonnegative sum stays nonnegative when it drops terms that are at most each kept term.
-* `Finset.prod_univ_sup'`, `Finset.sum_univ_sup'`: `∏ i, (t i).sup' (f i)` is the maximum of
-  `∏ i, f i (x i)` over `x ∈ Fintype.piFinset t`, and likewise for sums.
-* `Fintype.exists_eq_ite_of_sum_eq_one`: a family of natural numbers summing to `1` is the
+* {forward}`Finset.le_sum_mul_of_pos`: a term $`k(a)` of positive weight $`N(a)` is at most the
+  weighted sum $`\sum_{b \in s} N(b) \cdot k(b)` of natural numbers.
+* {forward}`Finset.sum_range_card_le_sum`: the sum of a finset of naturals is at least the sum of
+  the initial segment with the same cardinality.
+* {forward}`Finset.one_le_prod_of_subset_of_one_le_prod`,
+  {forward}`Finset.sum_nonneg_of_subset_of_sum_nonneg`: a nonnegative sum stays nonnegative when it
+  drops terms that are at most each kept term.
+* {forward}`Finset.prod_univ_sup'`, {forward}`Finset.sum_univ_sup'`:
+  $`\prod_i \max_{y \in t(i)} f(i, y)` is the maximum of $`\prod_i f(i, x(i))` over $`x` in
+  {name}`Fintype.piFinset` of $`t`, and likewise for sums.
+* {forward}`Fintype.exists_eq_ite_of_sum_eq_one`: a family of natural numbers summing to $`1` is the
   indicator of a single index.
-* `Finset.prod_pow_self_le_sum_pow_sum`: `∏ i ∈ s, a i ^ a i ≤ (∑ i ∈ s, a i) ^ (∑ i ∈ s, a i)`
-  for natural numbers `a`.
-* `TauCeti.sum_filter_nonneg_of_sum_eq_zero`: every prefix sum of a zero-sum signed family whose
-  nonnegative terms precede its negative terms is nonnegative.
-* `TauCeti.sum_filter_le_sum_filter_of_nonneg_of_nonpos`: any filtered sum of a signed family is
-  bounded above by the sum over its nonnegative part.
+* {forward}`Finset.prod_pow_self_le_sum_pow_sum`:
+  $`\prod_{i \in s} a(i)^{a(i)} \le \left(\sum_{i \in s} a(i)\right)^{\sum_{i \in s} a(i)}` for
+  natural numbers $`a`.
+* {forward}`TauCeti.sum_filter_nonneg_of_sum_eq_zero`: every prefix sum of a zero-sum signed family
+  whose nonnegative terms precede its negative terms is nonnegative.
+* {forward}`TauCeti.sum_filter_le_sum_filter_of_nonneg_of_nonpos`: any filtered sum of a signed
+  family is bounded above by the sum over its nonnegative part.
 -/
 
 public section
@@ -66,7 +74,8 @@ section AbsSum
 
 variable {ι R : Type*} [AddCommGroup R] [Lattice R] [IsOrderedAddMonoid R]
 
-/-- A sum of terms with absolute value at most `B` has absolute value at most `#s • B`. -/
+/-- A sum of terms with absolute value at most {lean}`B` has absolute value at most {lean}`#s • B`.
+-/
 theorem abs_sum_le_card_nsmul {s : Finset ι} {f : ι → R} {B : R} (h : ∀ i ∈ s, |f i| ≤ B) :
     |∑ i ∈ s, f i| ≤ #s • B :=
   Multiset.abs_sum_map_le_card_nsmul s.val f h
@@ -77,7 +86,7 @@ section Ordered
 
 variable {E : Type*} [AddCommGroup E] [Lattice E] [IsOrderedAddMonoid E]
 
-/-- The lattice-ordered group form of `Finset.abs_sum_le_sum_abs`. -/
+/-- The lattice-ordered group form of {name}`Finset.abs_sum_le_sum_abs`. -/
 theorem abs_sum_le_sum_abs_lattice {ι : Type*} (u : ι → E) (s : Finset ι) :
     |∑ i ∈ s, u i| ≤ ∑ i ∈ s, |u i| :=
   le_sum_of_subadditive abs abs_zero.le abs_add_le s u
@@ -90,7 +99,7 @@ theorem sum_inf_le_sum_inf_of_nonneg {ι : Type*} (S : Finset ι) (u : ι → E)
     (fun _ _ ha hb => TauCeti.add_inf_le_inf_add_inf_of_nonneg ha hb hc)
     (fun _ _ => add_nonneg) u h0
 
-/-- If each term indexed by `A` is disjoint from each term indexed by `B`, their sums
+/-- If each term indexed by {lean}`A` is disjoint from each term indexed by {lean}`B`, their sums
 are disjoint. -/
 theorem abs_sum_inf_abs_sum_eq_zero {ι : Type*} (u : ι → E) {A B : Finset ι}
     (hdis : ∀ i ∈ A, ∀ j ∈ B, |u i| ⊓ |u j| = 0) :
@@ -119,7 +128,8 @@ theorem abs_sum_inf_abs_sum_eq_zero {ι : Type*} (u : ι → E) {A B : Finset ι
 end Ordered
 
 /-- A counting form of Markov's inequality for a finite family of weight functions. Each term
-counted by `s` reaches the common threshold `r` in at least one of the weights indexed by `I`. -/
+counted by {lean}`s` reaches the common threshold {lean}`r` in at least one of the weights indexed
+by {lean}`I`. -/
 theorem card_nsmul_le_sum_sum_of_exists_le {α ι R : Type*} [AddCommMonoid R] [Preorder R]
     [IsOrderedAddMonoid R] (s : Finset α) {t : Finset α} (hst : s ⊆ t) (I : Finset ι)
     (w : ι → α → R) {r : R} (hw : ∀ i ∈ I, ∀ x ∈ t, 0 ≤ w i x)
@@ -132,8 +142,8 @@ theorem card_nsmul_le_sum_sum_of_exists_le {α ι R : Type*} [AddCommMonoid R] [
       sum_le_sum_of_subset_of_nonneg hst fun x hx _ ↦ sum_nonneg fun i hi ↦ hw i hi x hx
     _ = _ := sum_comm
 
-/-- A term `k a` of positive weight `N a` is at most the weighted sum `∑ b ∈ s, N b * k b` of
-natural numbers. -/
+/-- A term {lean}`k a` of positive weight {lean}`N a` is at most the weighted sum
+{lean}`∑ b ∈ s, N b * k b` of natural numbers. -/
 theorem le_sum_mul_of_pos {ι : Type*} {s : Finset ι} {N k : ι → ℕ} {a : ι} (ha : a ∈ s)
     (hN : 0 < N a) : k a ≤ ∑ b ∈ s, N b * k b :=
   (Nat.le_mul_of_pos_left (k a) hN).trans
@@ -152,11 +162,12 @@ theorem sum_range_card_le_sum (s : Finset ℕ) : ∑ j ∈ range s.card, j ≤ �
   apply Int.ofNat_le.mp
   simpa only [Nat.cast_sum] using h
 
-/-- If `s ⊆ t` and every term of `f` on `s` is at least every term on `t \ s`, then a product
-over `t` that is at least `1` stays at least `1` when it is restricted to `s`. -/
-@[to_additive sum_nonneg_of_subset_of_sum_nonneg /-- If `s ⊆ t` and every term of `f` on `s` is
-at least every term on `t \ s`, then a nonnegative sum over `t` stays nonnegative when it is
-restricted to `s`. -/]
+/-- If $`s \subseteq t` and every term of {lean}`f` on {lean}`s` is at least every term on
+$`t \setminus s`, then a product over {lean}`t` that is at least $`1` stays at least $`1` when it is
+restricted to {lean}`s`. -/
+@[to_additive sum_nonneg_of_subset_of_sum_nonneg /-- If $`s \subseteq t` and every term of {lean}`f`
+on {lean}`s` is at least every term on $`t \setminus s`, then a nonnegative sum over {lean}`t` stays
+nonnegative when it is restricted to {lean}`s`. -/]
 theorem one_le_prod_of_subset_of_one_le_prod {ι M : Type*} [CommMonoid M] [LinearOrder M]
     [MulLeftMono M] {s t : Finset ι} {f : ι → M} (hst : s ⊆ t)
     (hf : ∀ i ∈ s, ∀ j ∈ t, j ∉ s → f j ≤ f i) (ht : 1 ≤ ∏ i ∈ t, f i) :
@@ -187,7 +198,7 @@ theorem prod_univ_sup' (t : ∀ i, Finset (κ i)) (ht : ∀ i, (t i).Nonempty) (
 
 end ProdSup
 
-/-- For natural numbers `a`, `∏ i ∈ s, a i ^ a i ≤ (∑ i ∈ s, a i) ^ (∑ i ∈ s, a i)`. -/
+/-- For natural numbers {lean}`a`, {lean}`∏ i ∈ s, a i ^ a i ≤ (∑ i ∈ s, a i) ^ (∑ i ∈ s, a i)`. -/
 theorem prod_pow_self_le_sum_pow_sum {ι : Type*} (s : Finset ι) (a : ι → ℕ) :
     ∏ i ∈ s, a i ^ a i ≤ (∑ i ∈ s, a i) ^ ∑ i ∈ s, a i := by
   rw [← prod_pow_eq_pow_sum]
@@ -197,7 +208,7 @@ end Finset
 
 namespace Fintype
 
-/-- A family of natural numbers summing to `1` is `1` at one index and `0` elsewhere. -/
+/-- A family of natural numbers summing to $`1` is $`1` at one index and $`0` elsewhere. -/
 theorem exists_eq_ite_of_sum_eq_one {ι : Type*} [Fintype ι] [DecidableEq ι] {f : ι → ℕ}
     (h : ∑ i, f i = 1) : ∃ k, ∀ i, f i = if i = k then 1 else 0 := by
   obtain ⟨k, hk⟩ := Finset.exists_ne_zero_of_sum_ne_zero (h.symm ▸ one_ne_zero)
@@ -212,9 +223,10 @@ end Fintype
 
 namespace TauCeti
 
-/-- **Prefix nonnegativity for a zero-sum signed family.** If `∑ k ∈ S, x k = 0` with `x ≥ 0` on
-`p` and `x ≤ 0` on `¬p`, and `q` is down-closed with respect to `p` (whenever `p i`, `¬p j`, and
-`q j`, we have `q i`), then `0 ≤ ∑ k ∈ S with q k, x k`. -/
+/-- *Prefix nonnegativity for a zero-sum signed family.* If {lean}`∑ k ∈ S, x k = 0` with $`x \ge 0`
+on {lean}`p` and $`x \le 0` on $`\neg p`, and {lean}`q` is down-closed with respect to {lean}`p`
+(whenever $`p(i)`, $`\neg p j`, and $`q(j)`, we have $`q(i)`), then
+{lean}`0 ≤ ∑ k ∈ S with q k, x k`. -/
 theorem sum_filter_nonneg_of_sum_eq_zero {ι R : Type*} [AddCommMonoid R] [Preorder R]
     [IsOrderedAddMonoid R] {S : Finset ι} {p q : ι → Prop} [DecidablePred q] {x : ι → R}
     (hq : ∀ i ∈ S, ∀ j ∈ S, p i → ¬p j → q j → q i) (hsum : ∑ k ∈ S, x k = 0)
@@ -231,8 +243,8 @@ theorem sum_filter_nonneg_of_sum_eq_zero {ι R : Type*} [AddCommMonoid R] [Preor
     · exact le_rfl
     · exact hneg i hi fun hpi ↦ hqi (hq i hi j hjS hpi hnpj hqj)
 
-/-- **Upper bound by the nonnegative part.** If `x ≥ 0` on `p` and `x ≤ 0` on `¬p`, then for any
-predicate `q`, `∑ k ∈ S with q k, x k ≤ ∑ k ∈ S with p k, x k`. -/
+/-- *Upper bound by the nonnegative part.* If $`x \ge 0` on {lean}`p` and $`x \le 0` on $`\neg p`,
+then for any predicate {lean}`q`, {lean}`∑ k ∈ S with q k, x k ≤ ∑ k ∈ S with p k, x k`. -/
 theorem sum_filter_le_sum_filter_of_nonneg_of_nonpos {ι R : Type*} [AddCommMonoid R] [Preorder R]
     [IsOrderedAddMonoid R] {S : Finset ι} {p q : ι → Prop} [DecidablePred p] [DecidablePred q]
     {x : ι → R} (hpos : ∀ k ∈ S, p k → 0 ≤ x k) (hneg : ∀ k ∈ S, ¬p k → x k ≤ 0) :

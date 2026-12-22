@@ -9,33 +9,38 @@ public import Mathlib.Algebra.Order.Antidiag.Pi
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Data.Fintype.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Support, disjointness and size of function antidiagonals
 
-`Finset.piAntidiag s n` is the finset of functions with support contained in `s` whose values sum
-to `n` over `s`. Such a function therefore vanishes at every point outside `s`, and for a fixed `s`
-the finsets `Finset.piAntidiag s n` are pairwise disjoint across sums `n`. For `s = univ` in a
-finite type `ι` and `μ = ℕ`, the members of the antidiagonals of sums `< T` have every entry `< T`,
-so there are at most `T ^ card ι` of them; this counts the Taylor coefficients of degree `< T` of a
-function of `card ι` variables.
+$`\operatorname{piAntidiag}(s, n)` is the finset of functions with support contained in $`s` whose
+values sum to $`n` over $`s`. Such a function therefore vanishes at every point outside $`s`, and
+for a fixed $`s` the finsets $`\operatorname{piAntidiag}(s, n)` are pairwise disjoint across sums
+$`n`. For $`s = \operatorname{univ}` in a finite type $`\iota` and $`\mu = \mathbb{N}`, the members
+of the antidiagonals of sums $`< T` have every entry $`< T`, so there are at most
+$`T^{\operatorname{card} \iota}` of them; this counts the Taylor coefficients of degree $`< T` of a
+function of $`\operatorname{card} \iota` variables.
 
 ## Main results
 
-* `Finset.piAntidiag_singleton_eq`: the compositions of `n` supported on a singleton `{i}` are
-  the single function with value `n` at `i`.
-* `Finset.eq_zero_of_notMem_of_mem_piAntidiag`: a member of `Finset.piAntidiag s n` vanishes off
-  `s`.
-* `Finset.pairwiseDisjoint_piAntidiag`, `Finset.sum_biUnion_piAntidiag`: the function antidiagonals
-  over `s` are pairwise disjoint across target sums, so a sum over a union of antidiagonals is taken
-  value by value.
-* `Finset.sum_le_of_mem_biUnion_piAntidiag`: the members of the antidiagonals of sums `≤ T` over
-  `s` have sum `≤ T` over `s`.
-* `Finset.card_biUnion_range_piAntidiag_le`: there are at most `T ^ card ι` multi-indices
-  `α : ι → ℕ` of total degree `< T`.
-* `Finset.sigmaPiAntidiagUnivEquiv`: the disjoint union of the antidiagonals
-  `Finset.piAntidiag univ n` over all `n` is the type of all functions `ι → μ`, so a series over
-  multi-indices can be grouped by total degree.
+* {forward}`Finset.piAntidiag_singleton_eq`: the compositions of $`n` supported on a singleton
+  $`\{i\}` are the single function with value $`n` at $`i`.
+* {forward}`Finset.eq_zero_of_notMem_of_mem_piAntidiag`: a member of
+  $`\operatorname{piAntidiag}(s, n)` vanishes off $`s`.
+* {forward}`Finset.pairwiseDisjoint_piAntidiag`, {forward}`Finset.sum_biUnion_piAntidiag`: the
+  function antidiagonals over $`s` are pairwise disjoint across target sums, so a sum over a union
+  of antidiagonals is taken value by value.
+* {forward}`Finset.sum_le_of_mem_biUnion_piAntidiag`: the members of the antidiagonals of sums
+  $`\le T` over $`s` have sum $`\le T` over $`s`.
+* {forward}`Finset.card_biUnion_range_piAntidiag_le`: there are at most
+  $`T^{\operatorname{card} \iota}` multi-indices $`\alpha : \iota \to \mathbb{N}` of total degree
+  $`< T`.
+* {forward}`Finset.sigmaPiAntidiagUnivEquiv`: the disjoint union of the antidiagonals
+  $`\operatorname{piAntidiag}(\operatorname{univ}, n)` over all $`n` is the type of all functions
+  $`\iota \to \mu`, so a series over multi-indices can be grouped by total degree.
 -/
 
 public section
@@ -45,13 +50,13 @@ namespace Finset
 variable {ι μ : Type*} [DecidableEq ι] [AddCommMonoid μ] [HasAntidiagonal μ] [DecidableEq μ]
   {s : Finset ι} {n : μ} {f : ι → μ} {i : ι}
 
-/-- A function in `Finset.piAntidiag s n` has support contained in `s`, so it takes the value `0`
-at every point outside `s`. -/
+/-- A function in {lean}`Finset.piAntidiag s n` has support contained in {lean}`s`, so it takes the
+value $`0` at every point outside {lean}`s`. -/
 theorem eq_zero_of_notMem_of_mem_piAntidiag (hi : i ∉ s) (hf : f ∈ piAntidiag s n) : f i = 0 :=
   not_not.1 fun h ↦ hi ((mem_piAntidiag.1 hf).2 i h)
 
-/-- The compositions of `N` supported on a singleton `{i}` are the single vector with value `N`
-at `i`. -/
+/-- The compositions of {lean}`N` supported on a singleton $`\{i\}` are the single vector with value
+{lean}`N` at {lean}`i`. -/
 @[simp]
 theorem piAntidiag_singleton_eq (i : ι) (N : μ) :
     piAntidiag {i} N = {Function.update (0 : ι → μ) i N} := by
@@ -69,7 +74,8 @@ theorem piAntidiag_singleton_eq (i : ι) (N : μ) :
     by_contra hji
     simp [Function.update_of_ne hji] at hj
 
-/-- The function antidiagonals `Finset.piAntidiag s n` are pairwise disjoint across sums `n`. -/
+/-- The function antidiagonals $`\operatorname{piAntidiag}(s, n)` are pairwise disjoint across sums
+$`n`. -/
 theorem pairwiseDisjoint_piAntidiag (s : Finset ι) (t : Set μ) :
     t.PairwiseDisjoint (piAntidiag s) :=
   fun _ _ _ _ hmn ↦ disjoint_left.2 fun _ hm hn ↦
@@ -83,15 +89,15 @@ theorem prod_biUnion_piAntidiag {M : Type*} [CommMonoid M] [DecidableEq (ι → 
     ∏ f ∈ t.biUnion (piAntidiag s), g f = ∏ k ∈ t, ∏ f ∈ piAntidiag s k, g f :=
   prod_biUnion (pairwiseDisjoint_piAntidiag s (t : Set μ))
 
-/-- A function `α : ι → ℕ` in one of the antidiagonals `piAntidiag s k`, `k ≤ T`, has sum
-`∑ i ∈ s, α i ≤ T`. -/
+/-- A function $`\alpha : \iota \to \mathbb{N}` in one of the antidiagonals
+$`\operatorname{piAntidiag}(s, k)`, $`k \le T`, has sum {lean}`∑ i ∈ s, α i ≤ T`. -/
 theorem sum_le_of_mem_biUnion_piAntidiag [DecidableEq (ι → ℕ)] {T : ℕ} {α : ι → ℕ}
     (hα : α ∈ (range (T + 1)).biUnion (piAntidiag s)) : ∑ i ∈ s, α i ≤ T := by
   obtain ⟨k, hk, hαk⟩ := mem_biUnion.1 hα
   exact (mem_piAntidiag.1 hαk).1.trans_le (Nat.lt_succ_iff.1 (mem_range.1 hk))
 
-/-- There are at most `T ^ card ι` multi-indices `α : ι → ℕ` of total degree `< T`: each of their
-entries is `< T`. -/
+/-- There are at most $`T^{\operatorname{card} \iota}` multi-indices
+$`\alpha : \iota \to \mathbb{N}` of total degree $`< T`: each of their entries is $`< T`. -/
 theorem card_biUnion_range_piAntidiag_le {ι : Type*} [Fintype ι] [DecidableEq ι] (T : ℕ) :
     #((range T).biUnion (piAntidiag (univ : Finset ι))) ≤ T ^ Fintype.card ι := by
   calc #((range T).biUnion (piAntidiag (univ : Finset ι)))
@@ -104,8 +110,9 @@ theorem card_biUnion_range_piAntidiag_le {ι : Type*} [Fintype ι] [DecidableEq 
           (single_le_sum (fun _ _ ↦ Nat.zero_le _) (mem_univ i)).trans_lt (hαk.1 ▸ hk)
     _ = T ^ Fintype.card ι := by simp
 
-/-- The disjoint union `Σ n, piAntidiag univ n` of the function antidiagonals over a finite type
-`ι` is the type `ι → μ` of all functions, by forgetting the sum `n`. -/
+/-- The disjoint union $`\Sigma_n \operatorname{piAntidiag}(\operatorname{univ}, n)` of the function
+antidiagonals over a finite type {lean}`ι` is the type $`\iota \to \mu` of all functions, by
+forgetting the sum $`n`. -/
 @[expose, simps]
 def sigmaPiAntidiagUnivEquiv (ι μ : Type*) [Fintype ι] [DecidableEq ι] [AddCommMonoid μ]
     [HasAntidiagonal μ] [DecidableEq μ] :

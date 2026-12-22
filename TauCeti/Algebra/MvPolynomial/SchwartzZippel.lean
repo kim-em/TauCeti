@@ -8,21 +8,25 @@ module
 public import Mathlib.Algebra.MvPolynomial.SchwartzZippel
 import Mathlib.Algebra.Order.Field.Rat
 import Mathlib.Algebra.Order.Ring.Cast
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Natural-cardinality Schwartz–Zippel bound
 
-Mathlib's `MvPolynomial.schwartz_zippel_totalDegree` bounds the fraction of zeros of a nonzero
-multivariate polynomial on a grid `Sⁿ` in `ℚ≥0`. This file clears the denominator and transports
-along `Fintype.equivFin` to give the natural-number cardinality bound
-`MvPolynomial.card_filter_piFinset_eval_eq_zero_le` for any finite variable type `σ`, including
-the empty-grid and empty-variable cases.
+Mathlib's {name}`MvPolynomial.schwartz_zippel_totalDegree` bounds the fraction of zeros of a nonzero
+multivariate polynomial on a grid $`S^n` in $`\mathbb{Q}\ge0`. This file clears the denominator and
+transports along {name}`Fintype.equivFin` to give the natural-number cardinality bound
+{forward}`MvPolynomial.card_filter_piFinset_eval_eq_zero_le` for any finite variable type $`\sigma`,
+including the empty-grid and empty-variable cases.
 
 ## Main results
 
-* `MvPolynomial.card_filter_piFinset_eval_eq_zero_le`: a nonzero polynomial `p` in `σ` variables
-  over an integral domain has at most `S.card ^ (Fintype.card σ - 1) * p.totalDegree` zeros in
-  `σ → S`.
+* {forward}`MvPolynomial.card_filter_piFinset_eval_eq_zero_le`: a nonzero polynomial $`p` in
+  $`\sigma` variables over an integral domain has at most
+  {lean}`fun (R σ : Type) [CommRing R] [Fintype σ] (S : Finset R) (p : MvPolynomial σ R) => S.card ^ (Fintype.card σ - 1) * p.totalDegree`
+  zeros in $`\sigma \to S`.
 -/
 
 public section
@@ -49,10 +53,10 @@ private theorem card_filter_piFinset_eval_eq_zero_le_fin {R : Type*} [CommRing R
       rw [hrhs] at h
       exact_mod_cast h
 
-/-- **Schwartz–Zippel bound (natural-cardinality form).** Over an integral domain, a nonzero
-polynomial `p : MvPolynomial σ R` in finitely many variables has at most
-`S.card ^ (Fintype.card σ - 1) * p.totalDegree` zeros on the square grid `σ → S` (including when
-`S` or `σ` is empty). -/
+/-- *Schwartz–Zippel bound (natural-cardinality form).* Over an integral domain, a nonzero
+polynomial {lean}`p : MvPolynomial σ R` in finitely many variables has at most
+{lean}`S.card ^ (Fintype.card σ - 1) * p.totalDegree` zeros on the square grid $`\sigma \to S`
+(including when {lean}`S` or {lean}`σ` is empty). -/
 theorem card_filter_piFinset_eval_eq_zero_le {σ R : Type*} [Fintype σ] [DecidableEq σ]
     [CommRing R] [IsDomain R] [DecidableEq R] {p : MvPolynomial σ R} (hp : p ≠ 0)
     (S : Finset R) :

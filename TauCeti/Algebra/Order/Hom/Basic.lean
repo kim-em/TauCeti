@@ -12,6 +12,9 @@ public import Mathlib.Algebra.Order.Archimedean.Basic
 public import Mathlib.Data.Set.Finite.Basic
 public import Mathlib.Order.Interval.Set.Infinite
 public import Mathlib.Order.Preorder.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive values of additive homomorphisms
@@ -20,17 +23,17 @@ A nonzero additive homomorphism from a group to a linearly ordered additive grou
 has a positive value. This supplies positive-period exponents without imposing an
 order on the source group.
 
-If the target is moreover Archimedean, every upper set `{h | C ≤ N h}` of such a homomorphism
-`N` is large: a second homomorphism with infinitely many values already takes infinitely many
-values on it. This produces series of increasing period that meet infinitely many fibres of a
-degree map.
+If the target is moreover Archimedean, every upper set $`\{h \mid C \le N(h)\}` of such a
+homomorphism $`N` is large: a second homomorphism with infinitely many values already takes
+infinitely many values on it. This produces series of increasing period that meet infinitely many
+fibres of a degree map.
 
-For homomorphisms `N` and `N'` into an Archimedean linearly ordered field, the positive values of
-`N` are positive for `N'` exactly when `N` vanishes or `N'` is a positive multiple of `N`
-(`AddMonoidHom.forall_pos_imp_pos_iff`). So a homomorphism into such a field is determined, up to
-a positive factor, by the set of elements on which it is positive.
-This inclusion of positive sets restricts along any homomorphism into the source
-(`AddMonoidHom.forall_pos_imp_pos_comp`).
+For homomorphisms $`N` and $`N'` into an Archimedean linearly ordered field, the positive values of
+$`N` are positive for $`N'` exactly when $`N` vanishes or $`N'` is a positive multiple of $`N`
+({forward}`AddMonoidHom.forall_pos_imp_pos_iff`). So a homomorphism into such a field is determined,
+up to a positive factor, by the set of elements on which it is positive. This inclusion of positive
+sets restricts along any homomorphism into the source
+({forward}`AddMonoidHom.forall_pos_imp_pos_comp`).
 -/
 
 public section
@@ -46,9 +49,9 @@ theorem AddMonoidHom.exists_pos_of_ne_zero {H G : Type*} [AddGroup H] [AddCommGr
   · exact ⟨-g, by simpa using hg⟩
   · exact ⟨g, hg⟩
 
-/-- Let `N` be a nonzero homomorphism from an additive group to an Archimedean linearly ordered
-additive group. If a homomorphism `δ` on the same group takes infinitely many values, it takes
-infinitely many values on every upper set `{h | C ≤ N h}`. -/
+/-- Let {lean}`N` be a nonzero homomorphism from an additive group to an Archimedean linearly
+ordered additive group. If a homomorphism {lean}`δ` on the same group takes infinitely many values,
+it takes infinitely many values on every upper set {lean}`{h | C ≤ N h}`. -/
 theorem AddMonoidHom.infinite_image_setOf_le {H G ι : Type*} [AddGroup H] [AddCommGroup G]
     [LinearOrder G] [IsOrderedAddMonoid G] [Archimedean G] [AddMonoid ι] {N : H →+ G}
     (hN : N ≠ 0) {δ : H →+ ι} (hδ : (Set.range δ).Infinite) (C : G) :
@@ -81,10 +84,10 @@ theorem AddMonoidHom.infinite_image_setOf_le {H G ι : Type*} [AddGroup H] [AddC
   have hδtm : δ ((t * m) • u) = 0 := by simp [mul_nsmul, hδt]
   simpa only [map_add, hδtm, add_zero] using hm (t * m) (Nat.le_mul_of_pos_left m ht)
 
-/-- **Homomorphisms with nested positive sets are proportional.** For homomorphisms `N` and `N'`
-from an additive group to an Archimedean linearly ordered field, every element on which `N` is
-positive has positive value under `N'` exactly when `N` vanishes or `N'` is a positive multiple of
-`N`. -/
+/-- *Homomorphisms with nested positive sets are proportional.* For homomorphisms {lean}`N` and
+{lean}`N'` from an additive group to an Archimedean linearly ordered field, every element on which
+{lean}`N` is positive has positive value under {lean}`N'` exactly when {lean}`N` vanishes or
+{lean}`N'` is a positive multiple of {lean}`N`. -/
 theorem AddMonoidHom.forall_pos_imp_pos_iff {H K : Type*} [AddGroup H] [Field K] [LinearOrder K]
     [IsStrictOrderedRing K] [Archimedean K] {N N' : H →+ K} :
     (∀ h, 0 < N h → 0 < N' h) ↔ N = 0 ∨ ∃ c : K, 0 < c ∧ N' = c • N := by
@@ -117,8 +120,9 @@ theorem AddMonoidHom.forall_pos_imp_pos_iff {H K : Type*} [AddGroup H] [Field K]
     · simp at hh
     · simpa using mul_pos hc hh
 
-/-- **Nested positive sets restrict.** If `N'` is positive wherever `N` is, the same holds for
-their composites with any homomorphism `f`, for instance for their restrictions to a subgroup. -/
+/-- *Nested positive sets restrict.* If {lean}`N'` is positive wherever {lean}`N` is, the same holds
+for their composites with any homomorphism {lean}`f`, for instance for their restrictions to a
+subgroup. -/
 theorem AddMonoidHom.forall_pos_imp_pos_comp {H K G : Type*} [AddZeroClass H] [AddZeroClass K]
     [AddZeroClass G] [LT G] {N N' : H →+ G} (hN : ∀ h, 0 < N h → 0 < N' h) (f : K →+ H) :
     ∀ k, 0 < N.comp f k → 0 < N'.comp f k :=

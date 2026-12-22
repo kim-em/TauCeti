@@ -8,14 +8,16 @@ module
 public import TauCeti.Algebra.NilHecke.Cyclotomic.Basic
 public import TauCeti.Algebra.NilHecke.Basis
 
+set_option doc.verso true
+
 /-!
 # Finite generation of cyclotomic nilHecke algebras
 
-The level `ℓ` cyclotomic nilHecke algebra on `n` strands is spanned over its coefficient
-ring by dot monomials with every exponent less than `ℓ`, followed by a reduced crossing
+The level $`\mathcal{l}` cyclotomic nilHecke algebra on $`n` strands is spanned over its coefficient
+ring by dot monomials with every exponent less than $`\mathcal{l}`, followed by a reduced crossing
 product. In particular it is a finite module over every commutative coefficient ring.
 Over a field, or any ring with the strong rank condition, its rank is at most
-`ℓ ^ n * n!`.
+$`\mathcal{l}^n \cdot n!`.
 
 The spanning family is not asserted to be independent: the cyclotomic ideal also imposes
 relations between bounded monomials. The argument uses the reduced-crossing spanning theorem
@@ -26,7 +28,7 @@ basis theorem or the matrix-algebra description. Zero strands and level zero are
 
 * S.-J. Kang and M. Kashiwara, *Categorification of highest weight modules via
   Khovanov–Lauda–Rouquier algebras*, §4, for finiteness of cyclotomic quotients.
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2, for the nilHecke spanning family.
 -/
 
@@ -41,9 +43,9 @@ open MvPolynomial NilHeckeAlgebra
 variable {R : Type*} [CommRing R] {n ℓ : ℕ}
 
 variable (R n ℓ) in
-/-- The bounded spanning family of the cyclotomic quotient. For `aw = (a, w)` it is the image
-of the dot monomial with exponent `a i < ℓ` on strand `i`, followed by the reduced crossing
-product `dPerm w`. -/
+/-- The bounded spanning family of the cyclotomic quotient. For {lean}`aw` $`= (a, w)` it is the
+image of the dot monomial with exponent $`a i < \mathcal{l}` on strand $`i`, followed by the reduced
+crossing product $`\operatorname{dPerm}(w)`. -/
 def boundedMonomialMulDPerm (aw : (Fin n → Fin ℓ) × Equiv.Perm (Fin n)) :
     CyclotomicNilHeckeAlgebra R n ℓ :=
   mkAlgHom (polynomialMap R n (∏ i, X i ^ (aw.1 i).val) * dPerm aw.2)
@@ -85,7 +87,7 @@ private theorem polynomial_mul_dPerm_mem (p : MvPolynomial (Fin n) R)
     simpa only [map_add, add_mul] using (boundedSpan (R := R)).add_mem hp hq
 
 /-- Bounded dot monomials followed by reduced crossings span the cyclotomic quotient.
-The exponents are indexed by `Fin ℓ` independently at every strand, including the empty
+The exponents are indexed by {lean}`Fin ℓ` independently at every strand, including the empty
 tuple when there are no strands. No independence of this family is claimed. -/
 theorem span_range_boundedMonomialMulDPerm :
     Submodule.span R (Set.range (boundedMonomialMulDPerm R n ℓ)) = ⊤ := by
@@ -103,7 +105,7 @@ instance : Module.Finite R (CyclotomicNilHeckeAlgebra R n ℓ) :=
 
 variable (R n ℓ) in
 /-- The bounded spanning family gives a uniform rank bound over every coefficient ring
-satisfying the strong rank condition, in particular over every field and over `ℤ`. -/
+satisfying the strong rank condition, in particular over every field and over $`\mathbb{Z}`. -/
 theorem finrank_le [StrongRankCondition R] :
     Module.finrank R (CyclotomicNilHeckeAlgebra R n ℓ) ≤ ℓ ^ n * Nat.factorial n := by
   have h := finrank_le_of_span_eq_top

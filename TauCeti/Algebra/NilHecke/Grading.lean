@@ -11,30 +11,38 @@ public import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
 
 import TauCeti.Algebra.DirectSum.Supported
 import TauCeti.GroupTheory.Perm.LongestElement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integer grading of the nilHecke algebra
 
-The presented nilHecke algebra is graded with dots in degree `2` and crossings in degree `-2`.
-The piece `gradedPiece R n k` is the span of generator words of total degree `k`. The defining
-relations hold in the external direct sum of these pieces, so the presentation supplies an
-inverse to the map summing the pieces. Thus every element has a unique finite homogeneous
-decomposition, without any assumption on the coefficient ring beyond commutativity.
+The presented nilHecke algebra is graded with dots in degree $`2` and crossings in degree $`-2`. The
+piece {forward (full := TauCeti.NilHeckeAlgebra.gradedPiece)}`gradedPiece` applied to $`R`, $`n` and
+$`k` is the span of generator words of total degree $`k`. The defining relations hold in the
+external direct sum of these pieces, so the presentation supplies an inverse to the map summing the
+pieces. Thus every element has a unique finite homogeneous decomposition, without any assumption on
+the coefficient ring beyond commutativity.
 
-The basis vectors `x^a ∂_w` have degree `2|a| - 2ℓ(w)`, so homogeneous pieces vanish below
-`-n(n-1)`. This grading is used for the graded polynomial action and the shifts of divided-power
-projectives. `liftGraded` constructs graded representations from homogeneous dots and crossings.
+The basis vectors $`x^a \partial_w` have degree $`2|a| - 2\mathcal{l}(w)`, so homogeneous pieces
+vanish below $`-n(n-1)`. This grading is used for the graded polynomial action and the shifts of
+divided-power projectives. {forward (full := TauCeti.NilHeckeAlgebra.liftGraded)}`liftGraded`
+constructs graded representations from homogeneous dots and crossings.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2, for the nilHecke grading.
 * The word-span and direct-sum construction follows
-  `TauCeti.QuantumGroups.QuantizedEnvelopingAlgebra.Grading`, using the shared
-  `TauCeti.GradedAlgebra.wordSpan` machinery. That construction originates in
-  `Mei/Algebra/Lie/UniversalEnveloping/Grading.lean` in
+  {module -checked}`TauCeti.QuantumGroups.QuantizedEnvelopingAlgebra.Grading`, using the shared
+  {name}`TauCeti.GradedAlgebra.wordSpan` machinery. That construction originates in
+  [Mei/Algebra/Lie/UniversalEnveloping/Grading.lean][Grading] in
   [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-  `68536122a97fed8e87bc6870b9427151971b9ab2` (Apache 2.0).
+  [68536122a97fed8e87bc6870b9427151971b9ab2][Mei-6853612] (Apache 2.0).
+
+[Grading]: https://github.com/yuma-mizuno-lean/Mei/blob/68536122a97fed8e87bc6870b9427151971b9ab2/Mei/Algebra/Lie/UniversalEnveloping/Grading.lean
+[Mei-6853612]: https://github.com/yuma-mizuno-lean/Mei/tree/68536122a97fed8e87bc6870b9427151971b9ab2
 -/
 
 public section
@@ -49,7 +57,7 @@ open MvPolynomial BraidGroup
 
 variable (R : Type*) [CommRing R] (n : ℕ)
 
-/-- The degree of a presentation generator: `2` for a dot and `-2` for a crossing. -/
+/-- The degree of a presentation generator: $`2` for a dot and $`-2` for a crossing. -/
 def generatorDegree : Fin n ⊕ Fin (n - 1) → ℤ := Sum.elim (fun _ ↦ 2) (fun _ ↦ -2)
 
 @[simp]
@@ -80,7 +88,8 @@ theorem word_mem_gradedPiece {k : ℤ} {l : List (Fin n ⊕ Fin (n - 1))}
     (l.map (Sum.elim (x (R := R)) d)).prod ∈ gradedPiece R n k :=
   TauCeti.GradedAlgebra.prod_mem_wordSpan_of_eq hl
 
-/-- A submodule contains the degree-`k` piece exactly when it contains every word of degree `k`.
+/-- A submodule contains the degree-{lean}`k` piece exactly when it contains every word of degree
+{lean}`k`.
 -/
 theorem gradedPiece_le_iff (k : ℤ) (p : Submodule R (NilHeckeAlgebra R n)) :
     gradedPiece R n k ≤ p ↔
@@ -106,11 +115,11 @@ theorem generator_mem_gradedPiece (s : Fin n ⊕ Fin (n - 1)) :
     Sum.elim (x (R := R)) d s ∈ gradedPiece R n (generatorDegree n s) :=
   TauCeti.GradedAlgebra.mem_wordSpan_self (Sum.elim x d) (generatorDegree n) s
 
-/-- Every dot is homogeneous of degree `2`. -/
+/-- Every dot is homogeneous of degree $`2`. -/
 theorem x_mem_gradedPiece (i : Fin n) : x (R := R) i ∈ gradedPiece R n 2 :=
   generator_mem_gradedPiece (.inl i)
 
-/-- Every crossing is homogeneous of degree `-2`. -/
+/-- Every crossing is homogeneous of degree $`-2`. -/
 theorem d_mem_gradedPiece (r : Fin (n - 1)) : d (R := R) r ∈ gradedPiece R n (-2) :=
   generator_mem_gradedPiece (.inr r)
 
@@ -175,7 +184,8 @@ theorem isInternal_gradedPiece : DirectSum.IsInternal (gradedPiece R n) := by
 instance instGradedAlgebra : GradedAlgebra (gradedPiece R n) :=
   isInternal_gradedPiece.gradedAlgebra
 
-/-- An element is homogeneous of degree `k` exactly when all components of other degrees vanish.
+/-- An element is homogeneous of degree {lean}`k` exactly when all components of other degrees
+vanish.
 -/
 theorem mem_gradedPiece_iff {k : ℤ} {a : NilHeckeAlgebra R n} :
     a ∈ gradedPiece R n k ↔
@@ -184,14 +194,14 @@ theorem mem_gradedPiece_iff {k : ℤ} {a : NilHeckeAlgebra R n} :
   rw [hsup, TauCeti.DirectSum.mem_iSup_iff_decompose_eq_zero (gradedPiece R n) {k}]
   simp [Set.mem_singleton_iff]
 
-/-- The homogeneous decomposition of a dot has only its degree-`2` summand. -/
+/-- The homogeneous decomposition of a dot has only its degree-$`2` summand. -/
 @[simp]
 theorem decompose_x (i : Fin n) :
     DirectSum.decompose (gradedPiece R n) (x i) =
       DirectSum.of (fun k ↦ gradedPiece R n k) 2 ⟨x i, x_mem_gradedPiece i⟩ :=
   DirectSum.decompose_of_mem _ (x_mem_gradedPiece i)
 
-/-- The homogeneous decomposition of a crossing has only its degree-`-2` summand. -/
+/-- The homogeneous decomposition of a crossing has only its degree-$`-2` summand. -/
 @[simp]
 theorem decompose_d (r : Fin (n - 1)) :
     DirectSum.decompose (gradedPiece R n) (d r) =
@@ -259,8 +269,8 @@ theorem polynomialMap_monomial_mem_gradedPiece (a : Fin n →₀ ℕ) (c : R) :
       Finsupp.weight_single]
     exact SetLike.mul_mem_graded (SetLike.pow_mem_graded k (x_mem_gradedPiece i)) ih
 
-/-- Evaluating at the dots a polynomial that is homogeneous of weight `e`, for variables of
-weight two, gives a nilHecke element of degree `e`. -/
+/-- Evaluating at the dots a polynomial that is homogeneous of weight {lean}`e`, for variables of
+weight two, gives a nilHecke element of degree {lean}`e`. -/
 theorem polynomialMap_mem_gradedPiece {p : MvPolynomial (Fin n) R} {e : ℤ}
     (hp : p.IsWeightedHomogeneous (fun _ ↦ (2 : ℤ)) e) :
     polynomialMap R n p ∈ gradedPiece R n e := by
@@ -269,7 +279,7 @@ theorem polynomialMap_mem_gradedPiece {p : MvPolynomial (Fin n) R} {e : ℤ}
   | add p q _ _ hp hq => simpa using add_mem hp hq
   | monomial a c ha => simpa [ha] using polynomialMap_monomial_mem_gradedPiece a c
 
-/-- A reduced crossing product has degree `-2ℓ(w)`. -/
+/-- A reduced crossing product has degree $`-2\mathcal{l}(w)`. -/
 theorem dPerm_mem_gradedPiece (w : Equiv.Perm (Fin n)) :
     dPerm (R := R) w ∈ gradedPiece R n (-2 * (permCoxeterSystem n).length w) := by
   obtain ⟨ω, hω, rfl⟩ := (permCoxeterSystem n).exists_isReduced w
@@ -278,7 +288,8 @@ theorem dPerm_mem_gradedPiece (w : Equiv.Perm (Fin n)) :
   rw [dPerm_wordProd ω hω, hω]
   simpa [mul_comm] using h
 
-/-- The nilHecke basis vector `x^a ∂_w` is homogeneous of degree `2|a| - 2ℓ(w)`. -/
+/-- The nilHecke basis vector $`x^a \partial_w` is homogeneous of degree $`2|a| - 2\mathcal{l}(w)`.
+-/
 theorem basis_mem_gradedPiece (a : Fin n →₀ ℕ) (w : Equiv.Perm (Fin n)) :
     basis (R := R) (a, w) ∈ gradedPiece R n
       (Finsupp.weight (fun _ : Fin n ↦ (2 : ℤ)) a + -2 * (permCoxeterSystem n).length w) := by
@@ -286,8 +297,8 @@ theorem basis_mem_gradedPiece (a : Fin n →₀ ℕ) (w : Equiv.Perm (Fin n)) :
   exact SetLike.mul_mem_graded (polynomialMap_monomial_mem_gradedPiece a 1)
     (dPerm_mem_gradedPiece w)
 
-/-- **The nilHecke algebra is bounded below**: it has no nonzero homogeneous elements of degree
-less than `-n(n-1)`, the degree of the longest crossing product. -/
+/-- *The nilHecke algebra is bounded below*: it has no nonzero homogeneous elements of degree
+less than $`-n(n-1)`, the degree of the longest crossing product. -/
 theorem gradedPiece_eq_bot_of_lt {j : ℤ} (hj : j < -2 * n.choose 2) :
     gradedPiece R n j = ⊥ := by
   have hb : ∀ b, GradedAlgebra.proj (gradedPiece R n) j (basis (R := R) b) = 0 := by

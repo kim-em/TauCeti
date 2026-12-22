@@ -12,6 +12,8 @@ import Mathlib.Algebra.Order.Module.Field
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Positivity
 
+set_option doc.verso true
+
 /-! # Disjoint positive parts in ordered modules -/
 
 public section

@@ -6,18 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Order.Archimedean.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounds that propagate along a dilation
 
-Let `K` be an Archimedean linearly ordered field, `C > 1` and `x₁ > 0`. If a function `g` on `K`
-satisfies `g (C * x) ≤ g x` for every `x ≥ x₁` and `g ≤ M` on the interval `[x₁, C * x₁)`, then
-`g ≤ M` on the whole half-line `[x₁, ∞)`. The intervals `[x₁, C ^ (n + 1) * x₁)` exhaust this
-half-line, and the bound passes from one of them to the next by the dilation.
+Let $`K` be an Archimedean linearly ordered field, $`C > 1` and $`x_1 > 0`. If a function $`g` on
+$`K` satisfies $`g(C \cdot x) \le g(x)` for every $`x \ge x_1` and $`g \le M` on the interval
+$`[x_1, C \cdot x_1)`, then $`g \le M` on the whole half-line $`[x_1, \infty)`. The intervals
+$`[x_1, C^{n + 1} \cdot x_1)` exhaust this half-line, and the bound passes from one of them to the
+next by the dilation.
 
 ## Main statements
 
-* `TauCeti.le_of_mem_Ici_of_map_mul_le`: the bound on `[x₁, C * x₁)` extends to `[x₁, ∞)`.
+* {forward}`TauCeti.le_of_mem_Ici_of_map_mul_le`: the bound on $`[x_1, C \cdot x_1)` extends to
+  $`[x_1, \infty)`.
 -/
 
 public section
@@ -29,9 +34,9 @@ namespace TauCeti
 variable {K β : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [Archimedean K]
   [Preorder β] {g : K → β} {C x₁ x : K} {M : β}
 
-/-- A function that does not increase under the dilation `x ↦ C * x` on `[x₁, ∞)`, with
-`C > 1` and `x₁ > 0`, and that is bounded above by `M` on `[x₁, C * x₁)`, is bounded above by
-`M` on `[x₁, ∞)`. -/
+/-- A function that does not increase under the dilation $`x \mapsto C \cdot x` on $`[x_1, \infty)`,
+with $`C > 1` and $`x_1 > 0`, and that is bounded above by {lean}`M` on $`[x_1, C \cdot x_1)`, is
+bounded above by {lean}`M` on $`[x_1, \infty)`. -/
 theorem le_of_mem_Ici_of_map_mul_le (hC : 1 < C) (hx₁ : 0 < x₁)
     (hg : ∀ y ∈ Ici x₁, g (C * y) ≤ g y) (hM : ∀ y ∈ Ico x₁ (C * x₁), g y ≤ M)
     (hx : x ∈ Ici x₁) : g x ≤ M := by

@@ -10,14 +10,17 @@ public import Mathlib.RingTheory.TensorProduct.Basic
 public import Mathlib.RingTheory.IsTensorProduct
 
 import Mathlib.RingTheory.TensorProduct.IsBaseChangePi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change for split octonions
 
 The split Zorn algebra commutes with extension of scalars over arbitrary commutative rings.
-`TauCeti.Octonion.baseChangeEquiv` identifies `A ⊗[R] Octonion R` with `Octonion A` as
-`A`-modules and preserves the unit and the ordered product, including over nonreduced
-coefficient rings such as the dual numbers.
+{forward}`TauCeti.Octonion.baseChangeEquiv` identifies $`A \otimes_R \operatorname{Octonion}(R)`
+with {forward_lean (ns := TauCeti.Octonion)}`Octonion A` as $`A`-modules and preserves the unit and
+the ordered product, including over nonreduced coefficient rings such as the dual numbers.
 
 The equivalence is obtained from base change for the two scalar and two finite-vector entries.
 Its characteristic equation on pure tensors specifies the comparison independently of that
@@ -32,7 +35,7 @@ open TensorProduct
 
 variable (R A : Type*) [CommRing R] [CommRing A] [Algebra R A]
 
-/-- The coefficient map associated to an extension of scalars, as an `R`-linear map. -/
+/-- The coefficient map associated to an extension of scalars, as an {lean}`R`-linear map. -/
 def baseChangeMap : Octonion R →ₗ[R] Octonion A where
   toFun := map (algebraMap R A)
   map_add' := (map (algebraMap R A)).map_add
@@ -52,9 +55,9 @@ theorem isBaseChange_baseChangeMap : IsBaseChange A (baseChangeMap R A) := by
   apply (IsBaseChange.iff_of_equiv_comm (linearEquivProd R R) (linearEquivProd A A) ?_).mpr hp
   ext x <;> simp [f, baseChangeMap_apply]
 
-/-- The canonical comparison from the base change of the split octonions to split octonions
-with extended coefficients. It is an `A`-linear equivalence that preserves `1` and multiplication
-by `baseChangeEquiv_one` and `baseChangeEquiv_mul`. -/
+/-- The canonical comparison from the base change of the split octonions to split octonions with
+extended coefficients. It is an {lean}`A`-linear equivalence that preserves $`1` and multiplication
+by {forward}`baseChangeEquiv_one` and {forward}`baseChangeEquiv_mul`. -/
 noncomputable def baseChangeEquiv : A ⊗[R] Octonion R ≃ₗ[A] Octonion A :=
   (isBaseChange_baseChangeMap R A).equiv
 

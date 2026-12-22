@@ -14,19 +14,23 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Data.Fintype.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sums under a weakened triangle inequality
 
-An absolute value satisfies `v (a + b) ≤ c * max (v a) (v b)` with `c = 2`, and with `c = 1` when
-it is nonarchimedean. Iterating this inequality bounds a sum of `n` terms of size at most `T` by
-`c ^ n * T` (`AbsoluteValue.apply_sum_le_pow_mul`). Unlike the triangle inequality, which gives
-`n * T`, the bound specializes to `T` itself in the nonarchimedean case.
+An absolute value satisfies $`v(a + b) \le c \cdot \max(v(a), v(b))` with $`c = 2`, and with
+$`c = 1` when it is nonarchimedean. Iterating this inequality bounds a sum of $`n` terms of size at
+most $`T` by $`c^n \cdot T` ({forward}`AbsoluteValue.apply_sum_le_pow_mul`). Unlike the triangle
+inequality, which gives $`n \cdot T`, the bound specializes to $`T` itself in the nonarchimedean
+case.
 
-The same inequality bounds one step of elimination with partial pivoting: subtracting from `a` the
-multiple `p / q * b` of a pivot column, whose pivot `q` dominates `b` relative to the row weights,
-costs only the factor `c` (`AbsoluteValue.apply_sub_div_mul_le`), and a maximizing pivot exists
-(`AbsoluteValue.exists_pos_forall_apply_div_le`).
+The same inequality bounds one step of elimination with partial pivoting: subtracting from $`a` the
+multiple $`p / q \cdot b` of a pivot column, whose pivot $`q` dominates $`b` relative to the row
+weights, costs only the factor $`c` ({forward}`AbsoluteValue.apply_sub_div_mul_le`), and a
+maximizing pivot exists ({forward}`AbsoluteValue.exists_pos_forall_apply_div_le`).
 -/
 
 public section
@@ -35,8 +39,8 @@ open Finset
 
 namespace AbsoluteValue
 
-/-- The triangle inequality gives `v (n * x) ≤ n * v x` for a natural number `n`, without using
-`v 1 = 1` (so for an absolute value valued in any ordered semiring). -/
+/-- The triangle inequality gives {lean}`v (n * x) ≤ n * v x` for a natural number {lean}`n`,
+without using {lean}`v 1 = 1` (so for an absolute value valued in any ordered semiring). -/
 theorem apply_natCast_mul_le {R S : Type*} [Semiring R] [Semiring S] [PartialOrder S]
     [IsOrderedRing S] (v : AbsoluteValue R S) (n : ℕ) (x : R) : v ((n : R) * x) ≤ n * v x := by
   induction n with
@@ -47,8 +51,8 @@ theorem apply_natCast_mul_le {R S : Type*} [Semiring R] [Semiring S] [PartialOrd
 
 variable {R S : Type*} [Semiring R] [Semiring S] [LinearOrder S] [IsOrderedRing S]
 
-/-- A sum of `card s` terms of size at most `T` has size at most `c ^ card s * T`, for an
-absolute value satisfying `v (a + b) ≤ c * max (v a) (v b)` with `1 ≤ c`. -/
+/-- A sum of {lean}`card s` terms of size at most {lean}`T` has size at most {lean}`c ^ card s * T`,
+for an absolute value satisfying $`v(a + b) \le c \cdot \max(v(a), v(b))` with $`1 \le c`. -/
 theorem apply_sum_le_pow_mul {v : AbsoluteValue R S} {c : S} (hc : 1 ≤ c)
     (hv : ∀ a b, v (a + b) ≤ c * max (v a) (v b)) {ι : Type*} (s : Finset ι) (f : ι → R)
     {T : S} (hT : 0 ≤ T) (hf : ∀ i ∈ s, v (f i) ≤ T) : v (∑ i ∈ s, f i) ≤ c ^ s.card * T := by
@@ -65,10 +69,11 @@ theorem apply_sum_le_pow_mul {v : AbsoluteValue R S} {c : S} (hc : 1 ≤ c)
         gcongr
         exact max_le ((hf a (mem_insert_self a s)).trans hTs) hs
 
-/-- One elimination step: if the pivot `q` maximizes `v (·) / s` in its column, then subtracting
-`p / q` times that column from a column bounded by `M` (in units of the row weights `s`, `t`)
-keeps it bounded by `c * M`, for an absolute value satisfying `v (a + b) ≤ c * max (v a) (v b)`.
-The constant `c` is then at least `1`, and the pivot `q` may be `0`, when nothing is subtracted. -/
+/-- One elimination step: if the pivot {lean}`q` maximizes $`v (\cdot) / s` in its column, then
+subtracting $`p / q` times that column from a column bounded by {lean}`M` (in units of the row
+weights {lean}`s`, {lean}`t`) keeps it bounded by $`c \cdot M`, for an absolute value satisfying
+{lean}`v (a + b) ≤ c * max (v a) (v b)`. The constant {lean}`c` is then at least $`1`, and the pivot
+{lean}`q` may be $`0`, when nothing is subtracted. -/
 theorem apply_sub_div_mul_le {K F : Type*} [DivisionRing K] [Field F] [LinearOrder F]
     [IsStrictOrderedRing F] {v : AbsoluteValue K F} {c : F}
     (hv : ∀ a b, v (a + b) ≤ c * max (v a) (v b)) {a b p q : K} {s t M : F} (hs : 0 < s)
@@ -101,15 +106,16 @@ theorem apply_sub_div_mul_le {K F : Type*} [DivisionRing K] [Field F] [LinearOrd
         rw [map_neg_eq_map]
         exact mul_le_mul_of_nonneg_left (max_le ha hsub) (zero_le_one.trans hc)
 
-/-- **The growth factor of one addition**: `v (a + b) ≤ 2 * max (v a) (v b)`. At a nonarchimedean
-absolute value the factor `2` can be replaced by `1` (`IsNonarchimedean`). -/
+/-- *The growth factor of one addition*: {lean}`v (a + b) ≤ 2 * max (v a) (v b)`. At a
+nonarchimedean absolute value the factor $`2` can be replaced by $`1` ({name}`IsNonarchimedean`). -/
 theorem apply_add_le_two_mul_max (v : AbsoluteValue R S) (a b : R) :
     v (a + b) ≤ 2 * max (v a) (v b) := by
   rw [two_mul]
   exact (v.add_le a b).trans (add_le_add (le_max_left _ _) (le_max_right _ _))
 
-/-- **Partial pivoting at one place**: a nonzero family of elements of a semiring has an index `r₀`
-maximizing `v (f r) / ν r` for positive weights `ν`, and the value there is positive. -/
+/-- *Partial pivoting at one place*: a nonzero family of elements of a semiring has an index $`r_0`
+maximizing {lean}`fun r => v (f r) / ν r` for positive weights {lean}`ν`, and the value there is
+positive. -/
 theorem exists_pos_forall_apply_div_le {ρ T : Type*} [Finite ρ]
     [Semifield T] [LinearOrder T] [IsStrictOrderedRing T] (v : AbsoluteValue R T)
     {f : ρ → R} (hf : ∃ r, f r ≠ 0) {ν : ρ → T} (hν : ∀ r, 0 < ν r) :

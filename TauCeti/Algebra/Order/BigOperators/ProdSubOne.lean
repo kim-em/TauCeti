@@ -10,29 +10,32 @@ import Mathlib.Data.Finset.Max
 import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Products of `p` against products of `p - 1` over a finite set of naturals
+# Products of $`p` against products of $`p - 1` over a finite set of naturals
 
-For a finite set `s` of natural numbers that are all at least `2`, the quotient
-`∏_{p ∈ s} p / (p - 1)` is at most `#s + 1`: the `k`-th smallest element of `s` is at least
-`k + 1`, so its factor is at most `(k + 1) / k`, and these factors telescope. The statement is
-kept in `ℕ`, without division.
+For a finite set $`s` of natural numbers that are all at least $`2`, the quotient
+$`\prod_{p \in s} p / (p - 1)` is at most $`\#s + 1`: the $`k`-th smallest element of $`s` is at
+least $`k + 1`, so its factor is at most $`(k + 1) / k`, and these factors telescope. The statement
+is kept in $`\mathbb{N}`, without division.
 
 ## Main results
 
-* `TauCeti.prod_le_prod_sub_one_mul_card_add_one`: for a finite set `s` of naturals `≥ 2`,
-  `∏_{p ∈ s} p ≤ (∏_{p ∈ s} (p - 1)) (#s + 1)`.
+* {forward}`TauCeti.prod_le_prod_sub_one_mul_card_add_one`: for a finite set $`s` of naturals
+  $`\ge 2`, $`\prod_{p \in s} p \le \left(\prod_{p \in s} (p - 1)\right) (\#s + 1)`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- For a finite set `s` of natural numbers that are all at least `2`,
-`∏_{p ∈ s} p ≤ (∏_{p ∈ s} (p - 1)) * (#s + 1)`. Equivalently `∏_{p ∈ s} p / (p - 1) ≤ #s + 1`:
-the `k`-th smallest element of `s` is at least `k + 1`, so its factor is at most
-`(k + 1) / k`, and these factors telescope. -/
+/-- For a finite set {lean}`s` of natural numbers that are all at least $`2`,
+$`\prod_{p \in s} p \le \left(\prod_{p \in s} (p - 1)\right) \cdot (\#s + 1)`. Equivalently
+$`\prod_{p \in s} p / (p - 1) \le \#s + 1`: the $`k`-th smallest element of {lean}`s` is at least
+$`k + 1`, so its factor is at most $`(k + 1) / k`, and these factors telescope. -/
 theorem prod_le_prod_sub_one_mul_card_add_one {s : Finset ℕ} (hs : ∀ p ∈ s, 2 ≤ p) :
     ∏ p ∈ s, p ≤ (∏ p ∈ s, (p - 1)) * (s.card + 1) := by
   induction s using Finset.induction_on_max with

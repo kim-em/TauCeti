@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Finset.Max
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sums of families with nonnegative pairwise sums
@@ -18,7 +21,7 @@ the passage from 2-nonnegative curvature operators to nonnegative Ricci curvatur
 
 ## Main results
 
-* `Finset.sum_nonneg_of_pairwise_add_nonneg`.
+* {forward}`Finset.sum_nonneg_of_pairwise_add_nonneg`.
 -/
 
 public section

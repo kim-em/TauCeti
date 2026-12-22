@@ -10,30 +10,33 @@ public import TauCeti.Algebra.NilHecke.Scalars
 public import TauCeti.RingTheory.Idempotents.Corner.Basic
 public import TauCeti.RingTheory.Idempotents.Primitive.Basic
 public import TauCeti.RingTheory.MvPolynomial.Demazure.Staircase
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The divided-power idempotent of the nilHecke algebra
 
-The element `eₙ = x₁^(n-1) x₂^(n-2) ⋯ xₙ₋₁ ∂_(w₀)` of the presented nilHecke algebra, where
-`∂_(w₀)` is the crossing of the longest permutation, is
-`TauCeti.NilHeckeAlgebra.dividedPowerIdempotent`. It is an idempotent over every commutative
-coefficient ring, because the longest divided difference sends the descending staircase
-monomial `x^δ = x₁^(n-1) ⋯ xₙ₋₁` to one and is linear over the symmetric polynomials `Λₙ`.
-On two strands it is `x₁ ∂₁`.
+The element $`e_n = x_1^{n-1} x_2^{n-2} \cdots x_{n-1} \partial_{w_0}` of the presented nilHecke
+algebra, where $`\partial_{w_0}` is the crossing of the longest permutation, is
+{forward}`TauCeti.NilHeckeAlgebra.dividedPowerIdempotent`. It is an idempotent over every
+commutative coefficient ring, because the longest divided difference sends the descending staircase
+monomial $`x^{\delta} = x_1^{n-1} \cdots x_{n-1}` to one and is linear over the symmetric
+polynomials $`\Lambda_n`. On two strands it is $`x_1 \partial_1`.
 
-An element `z` with `z eₙ = z` acts on a polynomial `f` as multiplication of `z x^δ` by the
-symmetric polynomial `∂_(w₀) f`. Consequently the left ideal `NHₙ eₙ` is isomorphic to the
-polynomial representation, by evaluation at `x^δ`
-(`TauCeti.NilHeckeAlgebra.dividedPowerModuleEquiv`), and the corner ring `eₙ NHₙ eₙ` is
-isomorphic to `Λₙ`, by `s ↦ s eₙ` (`TauCeti.NilHeckeAlgebra.cornerRingEquiv`). The projective
-module `NHₙ eₙ` is the one whose class gives the divided powers in the categorification of
-quantum groups.
+An element $`z` with $`z e_n = z` acts on a polynomial $`f` as multiplication of $`z x^{\delta}` by
+the symmetric polynomial $`\partial_{w_0} f`. Consequently the left ideal $`NH_n e_n` is isomorphic
+to the polynomial representation, by evaluation at $`x^{\delta}`
+({forward}`TauCeti.NilHeckeAlgebra.dividedPowerModuleEquiv`), and the corner ring $`e_n NH_n e_n` is
+isomorphic to $`\Lambda_n`, by $`s \mapsto s e_n`
+({forward}`TauCeti.NilHeckeAlgebra.cornerRingEquiv`). The projective module $`NH_n e_n` is the one
+whose class gives the divided powers in the categorification of quantum groups.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
-  §2.2, for the idempotent and the isomorphism of `NHₙ eₙ` with the polynomial module.
-* R. Rouquier, *2-Kac–Moody algebras*, §4.1.1.
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
+  §2.2, for the idempotent and the isomorphism of $`NH_n e_n` with the polynomial module.
+* R. Rouquier, _2-Kac–Moody algebras_, §4.1.1.
 -/
 
 public section
@@ -46,9 +49,9 @@ open MvPolynomial
 
 variable (R : Type*) [CommRing R] (n : ℕ)
 
-/-- The nilHecke divided-power idempotent `eₙ = x₁^(n-1) x₂^(n-2) ⋯ xₙ₋₁ ∂_(w₀)`: the
-descending staircase monomial in the dots, followed by the crossing of the longest
-permutation. -/
+/-- The nilHecke divided-power idempotent
+$`e_n = x_1^{n-1} x_2^{n-2} \cdots x_{n-1} \partial_{w_0}`: the descending staircase monomial in the
+dots, followed by the crossing of the longest permutation. -/
 def dividedPowerIdempotent : NilHeckeAlgebra R n :=
   polynomialMap R n (∏ i : Fin n, X i ^ (n - (i.val + 1))) * dPerm Fin.revPerm
 
@@ -78,21 +81,21 @@ theorem polynomialRepresentation_dividedPowerIdempotent :
   ext f : 1
   simp [dividedPowerIdempotent, mul_apply_eq_comp]
 
-/-- `eₙ` is an idempotent of the nilHecke algebra. -/
+/-- $`e_n` is an idempotent of the nilHecke algebra. -/
 theorem isIdempotentElem_dividedPowerIdempotent :
     IsIdempotentElem (dividedPowerIdempotent R n) := by
   apply polynomialRepresentation_injective
   rw [map_mul, polynomialRepresentation_dividedPowerIdempotent]
   exact isIdempotentElem_mulLeft_staircase_demazurePerm_revPerm R n
 
-/-- `eₙ` acts on a polynomial `f` as the symmetric polynomial `∂_(w₀) f` times the descending
-staircase monomial. -/
+/-- $`e_n` acts on a polynomial {lean}`f` as the symmetric polynomial $`\partial_{w_0} f` times the
+descending staircase monomial. -/
 theorem dividedPowerIdempotent_smul (f : MvPolynomial (Fin n) R) :
     dividedPowerIdempotent R n • f = demazurePerm R Fin.revPerm f *
       ∏ i : Fin n, (X i : MvPolynomial (Fin n) R) ^ (n - (i.val + 1)) := by
   simp [mul_apply_eq_comp, mul_comm]
 
-/-- On two strands, the divided-power idempotent is `x₁ ∂₁`. -/
+/-- On two strands, the divided-power idempotent is $`x_1 \partial_1`. -/
 theorem dividedPowerIdempotent_two : dividedPowerIdempotent R 2 = x 0 * d 0 := by
   have h : (Fin.revPerm : Equiv.Perm (Fin 2)) = BraidGroup.transposition 0 := by
     rw [BraidGroup.transposition_eq_swap]
@@ -103,8 +106,8 @@ theorem dividedPowerIdempotent_two : dividedPowerIdempotent R 2 = x 0 * d 0 := b
 
 variable {R n}
 
-/-- An element absorbing `eₙ` on the right acts on a polynomial `f` through its value at the
-staircase monomial, scaled by the symmetric polynomial `∂_(w₀) f`. -/
+/-- An element absorbing $`e_n` on the right acts on a polynomial {lean}`f` through its value at the
+staircase monomial, scaled by the symmetric polynomial $`\partial_{w_0} f`. -/
 theorem smul_eq_demazurePerm_mul_smul_staircase {z : NilHeckeAlgebra R n}
     (hz : z * dividedPowerIdempotent R n = z) (f : MvPolynomial (Fin n) R) :
     z • f = demazurePerm R Fin.revPerm f *
@@ -117,8 +120,8 @@ theorem smul_eq_demazurePerm_mul_smul_staircase {z : NilHeckeAlgebra R n}
   calc z • f = (z * dividedPowerIdempotent R n) • f := by rw [hz]
     _ = _ := by rw [mul_smul, hs, smul_comm, Subalgebra.smul_def, smul_eq_mul]
 
-/-- The corner `eₙ a eₙ` is the symmetric polynomial `∂_(w₀)(a • x^δ)` times `eₙ`, where `x^δ`
-is the descending staircase monomial. -/
+/-- The corner $`e_n a e_n` is the symmetric polynomial $`\partial_{w_0}(a \cdot x^{\delta})` times
+$`e_n`, where $`x^{\delta}` is the descending staircase monomial. -/
 theorem dividedPowerIdempotent_mul_mul_dividedPowerIdempotent (a : NilHeckeAlgebra R n) :
     dividedPowerIdempotent R n * a * dividedPowerIdempotent R n =
       polynomialMap R n (demazurePerm R Fin.revPerm
@@ -151,7 +154,7 @@ private theorem injective_smul_staircase :
   simp
 
 variable (R n) in
-/-- The left ideal `NHₙ eₙ` is isomorphic, as a left module, to the polynomial representation,
+/-- The left ideal $`NH_n e_n` is isomorphic, as a left module, to the polynomial representation,
 by evaluation at the descending staircase monomial. -/
 def dividedPowerModuleEquiv :
     Submodule.span (NilHeckeAlgebra R n) {dividedPowerIdempotent R n} ≃ₗ[NilHeckeAlgebra R n]
@@ -178,7 +181,7 @@ theorem dividedPowerModuleEquiv_apply
       (z : NilHeckeAlgebra R n) • ∏ i : Fin n, (X i : MvPolynomial (Fin n) R) ^ (n - (i.val + 1)) :=
   (rfl)
 
-/-- The inverse of `dividedPowerModuleEquiv` sends `f` to `f ∂_(w₀) eₙ`. -/
+/-- The inverse of {name}`dividedPowerModuleEquiv` sends {lean}`f` to $`f \partial_{w_0} e_n`. -/
 @[simp]
 theorem coe_dividedPowerModuleEquiv_symm_apply (f : MvPolynomial (Fin n) R) :
     ((dividedPowerModuleEquiv R n).symm f : NilHeckeAlgebra R n) =
@@ -186,8 +189,8 @@ theorem coe_dividedPowerModuleEquiv_symm_apply (f : MvPolynomial (Fin n) R) :
   (rfl)
 
 variable (R n) in
-/-- The corner algebra `eₙ NHₙ eₙ` is isomorphic to the symmetric polynomials, by its algebra
-map `s ↦ s eₙ`. -/
+/-- The corner algebra $`e_n NH_n e_n` is isomorphic to the symmetric polynomials, by its algebra
+map $`s \mapsto s e_n`. -/
 def cornerRingEquiv :
     symmetricSubalgebra (Fin n) R ≃+* (isIdempotentElem_dividedPowerIdempotent R n).Corner :=
   -- Instance search finds the symmetric scalars acting through `polynomialDotModule`; the corner

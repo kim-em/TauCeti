@@ -11,10 +11,12 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Bounding the loss in a finite product
 
-Decreasing each factor by at most `a i` costs at most the sum of `a i` times the
+Decreasing each factor by at most $`a(i)` costs at most the sum of $`a(i)` times the
 product of the remaining original factors. For natural numbers the same estimate
 controls the loss in the square of a product, even when some decreases truncate
 a factor to zero.

@@ -6,24 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Order.Antidiag.Finsupp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Single functions in the finitely supported antidiagonal
 
-For `i ∈ s`, the function `Finsupp.single i n` is supported in `s` and has sum `n`, so it is an
-element of `s.finsuppAntidiag n`. In particular this antidiagonal is nonempty when `s` is.
+For $`i \in s`, the function {forward_lean (ns := Finset)}`Finsupp.single i (n : ℕ)` is supported in
+$`s` and has sum $`n`, so it is an element of
+{forward_lean (ns := Finset)}`(s : Finset ℕ).finsuppAntidiag (n : ℕ)`. In particular this
+antidiagonal is nonempty when $`s` is.
 
 ## Main results
 
-* `Finset.single_mem_finsuppAntidiag`: `Finsupp.single i n ∈ s.finsuppAntidiag n` for `i ∈ s`.
+* {forward}`Finset.single_mem_finsuppAntidiag`:
+  {forward_lean (ns := Finset)}`Finsupp.single i (n : ℕ) ∈ (s : Finset ℕ).finsuppAntidiag n` for
+  $`i \in s`.
 -/
 
 public section
 
 namespace Finset
 
-/-- For `i ∈ s`, the function `Finsupp.single i n` is supported in `s` with sum `n`, so it lies in
-`s.finsuppAntidiag n`. -/
+/-- For $`i \in s`, the function {lean}`Finsupp.single i n` is supported in {lean}`s` with sum
+{lean}`n`, so it lies in {lean}`s.finsuppAntidiag n`. -/
 theorem single_mem_finsuppAntidiag {ι μ : Type*} [DecidableEq ι] [AddCommMonoid μ]
     [HasAntidiagonal μ] [DecidableEq μ] (s : Finset ι) {i : ι} (hi : i ∈ s) (n : μ) :
     Finsupp.single i n ∈ s.finsuppAntidiag n :=

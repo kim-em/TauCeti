@@ -8,29 +8,37 @@ module
 public import Mathlib.Algebra.Group.TypeTags.Hom
 public import Mathlib.Algebra.Order.GroupWithZero.Canonical
 public import Mathlib.Algebra.Order.Hom.Monoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `negLog : Mᵐ⁰ → WithTop M`
+# $`\operatorname{negLog} : M^{m0} \to \operatorname{WithTop} M`
 
-This file identifies `Mᵐ⁰ = WithZero (Multiplicative M)` with `WithTop M`, in the form of the
-order-and-additive isomorphism `WithZero.orderAddIsoWithTop : (Additive Mᵐ⁰)ᵒᵈ ≃+o WithTop M`.
+This file identifies {forward_lean (ns := WithZero)}`Mᵐ⁰ = WithZero (Multiplicative M)` with {forward_lean}`WithTop M`, in the form
+of the order-and-additive isomorphism
+`WithZero.orderAddIsoWithTop : (Additive Mᵐ⁰)ᵒᵈ ≃+o WithTop M`.
 
-The underlying map is `WithZero.negLog`, which is `WithZero.log` in its "additive valuation"
-reading: instead of the junk value `log 0 = 0` we record `0` as the genuine `⊤`, and we negate,
-so that the reversed order on `Mᵐ⁰` becomes the usual order on `WithTop M`.
+The underlying map is {forward}`WithZero.negLog`, which is {name}`WithZero.log` in its "additive
+valuation" reading: instead of the junk value $`\log 0 = 0` we record $`0` as the genuine $`\top`, and
+we negate, so that the reversed order on $`M^{m0}` becomes the usual order on
+{forward_lean}`WithTop M`.
 
-Adapted from William Coram's [Mathlib PR #43578](https://github.com/leanprover-community/mathlib4/pull/43578),
-revision `c2a17f4dd6efb2b77123c31434e9589e91daafdc`.
+Adapted from William Coram's [Mathlib PR
+#43578](https://github.com/leanprover-community/mathlib4/pull/43578), revision
+[c2a17f4dd6efb2b77123c31434e9589e91daafdc][mathlib4-c2a17f4].
 
 ## Main definitions
 
-* `WithZero.negLog : Mᵐ⁰ → WithTop M`, sending `0 ↦ ⊤` and `exp m ↦ -m`.
+* $`\operatorname{negLog} : M^{m0} \to \operatorname{WithTop} M`, sending $`0 \mapsto \top` and $`\exp m \mapsto -m`.
 * `WithZero.orderAddIsoWithTop : (Additive Mᵐ⁰)ᵒᵈ ≃+o WithTop M`, the order-and-additive
-  isomorphism underlying it. `(Additive Mᵐ⁰)ᵒᵈ` is the additive-with-`⊤` rendering of `Mᵐ⁰`
-  provided by `Mathlib/Algebra/Order/GroupWithZero/Canonical.lean`; this isomorphism turns it
-  into the familiar `WithTop M = M ∪ {∞}`.
-* `WithZero.negLog_map`: naturality under additive maps, using `WithZero.map'`
+  isomorphism underlying it. {forward_lean (ns := WithZero)}`(Additive Mᵐ⁰)ᵒᵈ` is the additive-with-$`\top` rendering of $`M^{m0}`
+  provided by {module}`Mathlib.Algebra.Order.GroupWithZero.Canonical`; this isomorphism turns it
+  into the familiar $`\operatorname{WithTop} M = M \cup \{\infty\}`.
+* {forward}`WithZero.negLog_map`: naturality under additive maps, using {name}`WithZero.map'`
   on their multiplicative type tags.
+
+[mathlib4-c2a17f4]: https://github.com/leanprover-community/mathlib4/tree/c2a17f4dd6efb2b77123c31434e9589e91daafdc
 -/
 
 public section
@@ -39,7 +47,7 @@ open scoped WithZero
 
 namespace WithZero
 
-/-! ### `negLog` -/
+/-! ### {forward}`negLog` -/
 
 section NegLog
 
@@ -49,11 +57,11 @@ section Neg
 
 variable [Neg M]
 
-/-- The map `Mᵐ⁰ → WithTop M` sending `0` to `⊤` and `exp m` to `-m`.
+/-- The map {lean}`Mᵐ⁰ → WithTop M` sending $`0` to $`\top` and $`\exp m` to $`-m`.
 
-This is `WithZero.log` in its "additive valuation" reading: instead of the junk value `log 0 = 0`
-we record `0` as the genuine `⊤`, and we negate, so that the reversed order on `Mᵐ⁰` becomes the
-usual order on `WithTop M`. -/
+This is {name}`WithZero.log` in its "additive valuation" reading: instead of the junk value
+$`\log 0 = 0` we record $`0` as the genuine $`\top`, and we negate, so that the reversed order on
+$`M^{m0}` becomes the usual order on {lean}`WithTop M`. -/
 def negLog (x : Mᵐ⁰) : WithTop M := expRecOn x ⊤ fun m ↦ ((-m : M) : WithTop M)
 
 @[simp]
@@ -99,10 +107,11 @@ lemma negLog_le_negLog [AddGroup M] [Preorder M] [AddLeftMono M] [AddRightMono M
 variable [AddCommGroup M] [Preorder M] [AddLeftMono M]
 
 variable (M) in
-/-- The order-and-additive isomorphism `(Additive Mᵐ⁰)ᵒᵈ ≃+o WithTop M` underlying `negLog`.
+/-- The order-and-additive isomorphism {lean}`(Additive Mᵐ⁰)ᵒᵈ ≃+o WithTop M` underlying
+{name}`negLog`.
 
-`(Additive Mᵐ⁰)ᵒᵈ` is the additive-with-`⊤` rendering of `Mᵐ⁰`; this isomorphism turns it into
-the familiar `WithTop M = M ∪ {∞}`. -/
+{lean}`(Additive Mᵐ⁰)ᵒᵈ` is the additive-with-$`\top` rendering of $`M^{m0}`; this isomorphism turns it
+into the familiar $`\operatorname{WithTop} M = M \cup \{\infty\}`. -/
 def orderAddIsoWithTop : (Additive Mᵐ⁰)ᵒᵈ ≃+o WithTop M where
   toFun x := negLog x
   invFun y := y.recTopCoe (0 : Mᵐ⁰) fun m ↦ exp (-m)

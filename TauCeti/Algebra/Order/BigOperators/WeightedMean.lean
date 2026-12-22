@@ -8,18 +8,21 @@ module
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted means of vectors of equal squared norm
 
-If a positive weighted mean of vectors `vᵢ : κ → R`, all of the same squared norm `∑ j, vᵢ j ^ 2`
-as `w`, equals `w`, then every `vᵢ` equals `w`. Over a linearly ordered commutative ring this is
-the identity `∑ aᵢ ‖vᵢ - w‖² = 0`. It is the sphere step in Behrend-type constructions of sets
-without solutions to linear equations.
+If a positive weighted mean of vectors $`v_i : \kappa \to R`, all of the same squared norm
+$`\sum_j v_i(j)^2` as $`w`, equals $`w`, then every $`v_i` equals $`w`. Over a linearly ordered
+commutative ring this is the identity $`\sum_i a_i \|v_i - w\|^2 = 0`. It is the sphere step in
+Behrend-type constructions of sets without solutions to linear equations.
 
 ## Main results
 
-* `TauCeti.eq_of_sum_mul_eq_of_sum_sq_eq`
+* {forward}`TauCeti.eq_of_sum_mul_eq_of_sum_sq_eq`
 -/
 
 public section
@@ -30,9 +33,9 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- **Equality case for weighted means on a sphere.** If `b w = ∑ aᵢ vᵢ` with positive weights `aᵢ`
-summing to `b`, and every `vᵢ` has the same squared norm as `w`, then every `vᵢ` equals `w`:
-indeed `∑ aᵢ ‖vᵢ - w‖² = 0`. -/
+/-- *Equality case for weighted means on a sphere.* If $`b w = \sum_i a_i v_i` with positive weights
+$`a_i` summing to $`b`, and every $`v_i` has the same squared norm as {lean}`w`, then every $`v_i`
+equals {lean}`w`: indeed $`\sum_i a_i \|v_i - w\|^2 = 0`. -/
 theorem eq_of_sum_mul_eq_of_sum_sq_eq {ι κ : Type*} [Fintype ι] [Fintype κ]
     {a : ι → R} (ha : ∀ i, 0 < a i) {v : ι → κ → R} {w : κ → R}
     (hv : ∀ i, ∑ j, v i j ^ 2 = ∑ j, w j ^ 2) (h : ∀ j, ∑ i, a i * v i j = (∑ i, a i) * w j) :

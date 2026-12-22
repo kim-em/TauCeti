@@ -7,22 +7,25 @@ module
 
 public import TauCeti.Algebra.NilHecke.Restriction.Basic
 
+set_option doc.verso true
+
 /-!
 # The head of the last-strand nilHecke restriction
 
-Setting the last variable to zero identifies the quotient of the coinvariants on `n + 1`
-strands by the last dot with the coinvariants on `n` strands. This identification intertwines
-the first `n` strands, and the last strand acts through the constant coefficient of its
+Setting the last variable to zero identifies the quotient of the coinvariants on $`n + 1`
+strands by the last dot with the coinvariants on $`n` strands. This identification intertwines
+the first $`n` strands, and the last strand acts through the constant coefficient of its
 polynomial. The pure-tensor action formula shows that the first factor acts on the smaller
 coinvariants by its coinvariant representation, while the one-strand factor acts through the
 constant coefficient. These formulas hold over arbitrary commutative rings.
 
-Over a field, this is the simple head of the restriction to `NHₙ ⊗ NH₁`. The identification is
-ungraded; the shift needed for the normalized graded coinvariant modules is not computed here.
+Over a field, this is the simple head of the restriction to $`\mathrm{NH}_n \otimes \mathrm{NH}_1`.
+The identification is ungraded; the shift needed for the normalized graded coinvariant modules is
+not computed here.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2 and Proposition 3.11, for the coinvariant module and its last-strand restriction.
 -/
 
@@ -73,7 +76,7 @@ theorem eraseLast_coinvariantRepresentation_blockMap_last (b : NilHeckeAlgebra R
   | add b c _ _ hb hc => simp [hb, hc, add_smul]
   | mul b c _ _ hb hc => simp [hb, hc, smul_smul]
 
-/-- **The last-strand head identification respects both factors.** Under the quotient
+/-- *The last-strand head identification respects both factors.* Under the quotient
 identification with the smaller coinvariant algebra, the first factor acts by its coinvariant
 representation and the final strand by evaluation at zero. -/
 theorem quotientLastAlgEquiv_concat_tmul_smul (a : NilHeckeAlgebra R n)

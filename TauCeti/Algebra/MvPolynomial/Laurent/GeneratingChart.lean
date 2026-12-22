@@ -20,8 +20,9 @@ set_option doc.verso true
 A Laurent chart in a field $`F` generates the same subfield as its polynomial restriction. If the
 chart is faithful and the coordinates and the image of the coefficients generate $`F`, then $`F` is
 the fraction field of both the Laurent and ordinary polynomial rings via evaluation. The coordinates
-then form a transcendence basis and identify $`F` with `FractionRing (MvPolynomial K R)`. This is
-the coordinate presentation used in Fomin and Zelevinsky, *Cluster algebras IV: Coefficients*, §2.
+then form a transcendence basis and identify $`F` with {name}`FractionRing` of {name}`MvPolynomial`
+over $`R` in the variables $`K`. This is the coordinate presentation used in Fomin and Zelevinsky,
+*Cluster algebras IV: Coefficients*, §2.
 -/
 
 public section

@@ -7,22 +7,25 @@ module
 
 public import TauCeti.Algebra.NilHecke.Concatenation
 public import TauCeti.Algebra.NilHecke.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The polynomial representation on a block of strands
 
-A nilHecke algebra placed on the `k` consecutive strands starting at `a` by
-`TauCeti.NilHeckeAlgebra.blockMap` acts on polynomials in `l` variables. On a product of a
+A nilHecke algebra placed on the $`k` consecutive strands starting at $`a` by
+{name}`TauCeti.NilHeckeAlgebra.blockMap` acts on polynomials in $`l` variables. On a product of a
 polynomial in the variables of the block and a polynomial in variables outside the block, it acts
-through the first factor alone, by the polynomial representation of `k` strands
-(`TauCeti.NilHeckeAlgebra.polynomialRepresentation_blockMap_rename_mul_rename`). The two blocks
-of `n + m` strands are the special cases
-`TauCeti.NilHeckeAlgebra.polynomialRepresentation_blockMap_zero_rename_mul_rename` and
-`TauCeti.NilHeckeAlgebra.polynomialRepresentation_blockMap_last_rename_mul_rename`.
+through the first factor alone, by the polynomial representation of $`k` strands
+({forward}`TauCeti.NilHeckeAlgebra.polynomialRepresentation_blockMap_rename_mul_rename`). The two
+blocks of $`n + m` strands are the special cases
+{forward}`TauCeti.NilHeckeAlgebra.polynomialRepresentation_blockMap_zero_rename_mul_rename` and
+{forward}`TauCeti.NilHeckeAlgebra.polynomialRepresentation_blockMap_last_rename_mul_rename`.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2, for the nilHecke polynomial representation.
 -/
 
@@ -36,9 +39,9 @@ open _root_.MvPolynomial
 
 variable {R : Type*} [CommRing R]
 
-/-- **A block of strands acts on its own variables.** The nilHecke algebra on the `k` strands
-starting at `a` acts on `p(x_a, …, x_{a+k-1}) q`, for a polynomial `q` in variables outside the
-block, through its polynomial representation on `p`. -/
+/-- *A block of strands acts on its own variables.* The nilHecke algebra on the {lean}`k` strands
+starting at {lean}`a` acts on $`p(x_a, \ldots, x_{a+k-1}) q`, for a polynomial {lean}`q` in
+variables outside the block, through its polynomial representation on {lean}`p`. -/
 theorem polynomialRepresentation_blockMap_rename_mul_rename {a k l : ℕ} (h : a + k ≤ l)
     {τ : Type*} {g : τ → Fin l} (hg : ∀ (i : Fin k) t, g t ≠ Fin.castLE h (Fin.natAdd a i))
     (b : NilHeckeAlgebra R k) (p : MvPolynomial (Fin k) R) (q : MvPolynomial τ R) :
@@ -64,9 +67,9 @@ theorem polynomialRepresentation_blockMap_rename_mul_rename {a k l : ℕ} (h : a
   | add b c _ _ hb hc => simp [hb, hc, add_mul]
   | mul b c _ _ hb hc => simp [hb, hc]
 
-/-- **The first block acts on its own variables.** The nilHecke algebra on the first `n` of
-`n + m` strands acts on `p(x₀, …, x_{n-1}) q(x_n, …, x_{n+m-1})` through its polynomial
-representation on `p`. -/
+/-- *The first block acts on its own variables.* The nilHecke algebra on the first {lean}`n` of
+$`n + m` strands acts on $`p(x_0, \ldots, x_{n-1}) q(x_n, \ldots, x_{n+m-1})` through its polynomial
+representation on {lean}`p`. -/
 theorem polynomialRepresentation_blockMap_zero_rename_mul_rename {n m : ℕ}
     (b : NilHeckeAlgebra R n) (p : MvPolynomial (Fin n) R) (q : MvPolynomial (Fin m) R) :
     polynomialRepresentation R (n + m) (blockMap 0 n (n + m) (by omega) b)
@@ -78,9 +81,9 @@ theorem polynomialRepresentation_blockMap_zero_rename_mul_rename {n m : ℕ}
     (by omega : 0 + n ≤ n + m) (g := Fin.natAdd n) (fun i t ↦ Fin.ne_of_val_ne (by simp; omega))
     b p q
 
-/-- **The last block acts on its own variables.** The nilHecke algebra on the last `m` of
-`n + m` strands acts on `p(x₀, …, x_{n-1}) q(x_n, …, x_{n+m-1})` through its polynomial
-representation on `q`. -/
+/-- *The last block acts on its own variables.* The nilHecke algebra on the last {lean}`m` of
+$`n + m` strands acts on $`p(x_0, \ldots, x_{n-1}) q(x_n, \ldots, x_{n+m-1})` through its polynomial
+representation on {lean}`q`. -/
 theorem polynomialRepresentation_blockMap_last_rename_mul_rename {n m : ℕ}
     (b : NilHeckeAlgebra R m) (p : MvPolynomial (Fin n) R) (q : MvPolynomial (Fin m) R) :
     polynomialRepresentation R (n + m) (blockMap n m (n + m) le_rfl b)

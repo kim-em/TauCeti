@@ -7,26 +7,31 @@ module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.Order.Monoid.Unbundled.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing two sums when one index set dominates the other
 
-Two finite sets of the same size, one of which carries a strictly larger weight at every point
-than the other carries at any of its points, have strictly ordered sums
-(`TauCeti.sum_lt_sum_of_forall_lt`). The two sets may be indexed by different types and weighted
-by different functions; the sizes agreeing is what makes the comparison work without any pointwise
-pairing of the two sets, since any bijection between them compares the weights termwise.
+Two finite sets of the same size, one of which carries a strictly larger weight at every point than
+the other carries at any of its points, have strictly ordered sums
+({forward}`TauCeti.sum_lt_sum_of_forall_lt`). The two sets may be indexed by different types and
+weighted by different functions; the sizes agreeing is what makes the comparison work without any
+pointwise pairing of the two sets, since any bijection between them compares the weights termwise.
 
-`TauCeti.sum_lt_sum_image_sdiff` is the form in which the comparison is used. A map `σ` that
-permutes a finite set `X` but does not map a part `A` of it to itself must move some point of `A`
-out of `A`; if `A` carries the larger weights, the image of the complementary part `X \ A`
-therefore weighs strictly more than `X \ A` itself.
+{forward}`TauCeti.sum_lt_sum_image_sdiff` is the form in which the comparison is used. A map
+$`\sigma` that permutes a finite set $`X` but does not map a part $`A` of it to itself must move
+some point of $`A` out of $`A`; if $`A` carries the larger weights, the image of the complementary
+part $`X \setminus A` therefore weighs strictly more than $`X \setminus A` itself.
 
 The weights take values in an additive commutative monoid preordered so that addition is strictly
 monotone. This is weaker than the ordered cancellative monoids of Mathlib's
-`Finset.sum_lt_sum_of_nonempty` and `Finset.sum_sdiff_lt_sum_sdiff`, and it suffices both to
-compare two sums of the same length termwise and to compare two sums through the parts on which
-they differ.
+{name (scope := "Mathlib.Algebra.Order.BigOperators.Group.Finset")}`Finset.sum_lt_sum_of_nonempty`
+and
+{name (scope := "Mathlib.Algebra.Order.BigOperators.Group.Finset")}`Finset.sum_sdiff_lt_sum_sdiff`,
+and it suffices both to compare two sums of the same length termwise and to compare two sums through
+the parts on which they differ.
 -/
 
 public section
@@ -35,10 +40,10 @@ namespace TauCeti
 
 variable {M : Type*} [AddCommMonoid M] [Preorder M] [AddLeftStrictMono M]
 
-/-- **A set whose weights are all smaller than those of a second set of the same size has the
-smaller sum.** If `s` is nonempty, `t` has as many elements as `s`, and every value of `g` on `t`
-is smaller than every value of `f` on `s`, then the sum of `g` over `t` is smaller than the sum of
-`f` over `s`. -/
+/-- *A set whose weights are all smaller than those of a second set of the same size has the smaller
+sum.* If {lean}`s` is nonempty, {lean}`t` has as many elements as {lean}`s`, and every value of
+{lean}`g` on {lean}`t` is smaller than every value of {lean}`f` on {lean}`s`, then the sum of
+{lean}`g` over {lean}`t` is smaller than the sum of {lean}`f` over {lean}`s`. -/
 theorem sum_lt_sum_of_forall_lt {ι κ : Type*} (f : ι → M) (g : κ → M) {s : Finset ι}
     {t : Finset κ} (hcard : t.card = s.card) (hs : s.Nonempty)
     (hlt : ∀ i ∈ s, ∀ j ∈ t, g j < f i) :
@@ -56,9 +61,10 @@ theorem sum_lt_sum_of_forall_lt {ι κ : Type*} (f : ι → M) (g : κ → M) {s
       (ih (by simp [Finset.card_erase_of_mem hj, hcard, hi]) fun a ha b hb =>
         hlt a (by simp [ha]) b (Finset.mem_of_mem_erase hb))
 
-/-- **A map permuting a set but not a prescribed part of it increases the sum over the other
-part.** If every weight of `A ⊆ X` exceeds every weight of `X \ A`, and `σ` maps `X` onto itself
-without mapping `A` onto itself, then the image of `X \ A` under `σ` has the larger sum. -/
+/-- *A map permuting a set but not a prescribed part of it increases the sum over the other part.*
+If every weight of $`A \subseteq X` exceeds every weight of {lean}`X \ A`, and {lean}`σ` maps
+{lean}`X` onto itself without mapping {lean}`A` onto itself, then the image of {lean}`X \ A` under
+{lean}`σ` has the larger sum. -/
 theorem sum_lt_sum_image_sdiff {α : Type*} [DecidableEq α] (f : α → M) {X A : Finset α}
     {σ : α → α} (hAX : A ⊆ X) (hXimg : X.image σ = X) (himg : A.image σ ≠ A)
     (hlt : ∀ a ∈ A, ∀ b ∈ X \ A, f b < f a) :

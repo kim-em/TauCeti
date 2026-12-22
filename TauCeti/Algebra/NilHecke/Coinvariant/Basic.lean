@@ -10,6 +10,9 @@ public import TauCeti.Algebra.NilHecke.Endomorphisms
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Coinvariant.Basic
 public import Mathlib.RingTheory.SimpleModule.Basic
 import TauCeti.Algebra.Algebra.Tower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The nilHecke action on polynomial coinvariants
@@ -22,32 +25,33 @@ graded nilHecke simple modules.
 
 The coinvariant action is the polynomial representation read modulo the symmetric augmentation
 ideal. Since the polynomial ring is free over the symmetric polynomials and the nilHecke algebra
-is all of its endomorphisms over them, the nilHecke algebra maps onto the `R`-linear
-endomorphisms of the coinvariants, a free `R`-module of rank `n!`. Hence over a field the
-coinvariant module is a simple nilHecke module of dimension `n!`.
+is all of its endomorphisms over them, the nilHecke algebra maps onto the $`R`-linear
+endomorphisms of the coinvariants, a free $`R`-module of rank $`n!`. Hence over a field the
+coinvariant module is a simple nilHecke module of dimension $`n!`.
 
-A vector `m` of a nilHecke module killed by every crossing gives the module map `p ↦ p(x) m`
+A vector $`m` of a nilHecke module killed by every crossing gives the module map $`p \mapsto p(x) m`
 out of the polynomial representation, and it factors through the coinvariants when the positive
-symmetric polynomials in the dots also kill `m`. These maps hold over every commutative ring.
+symmetric polynomials in the dots also kill $`m`. These maps hold over every commutative ring.
 
-Each dot acts on the coinvariants with `n`-th power zero, so for `n ≤ ℓ` the action factors
-through the level `ℓ` cyclotomic quotient. In particular that cyclotomic nilHecke algebra is
-nonzero over every nonzero ring.
+Each dot acts on the coinvariants with $`n`-th power zero, so for $`n \le \mathcal{l}` the action
+factors through the level $`\mathcal{l}` cyclotomic quotient. In particular that cyclotomic nilHecke
+algebra is nonzero over every nonzero ring.
 
 ## Main results
 
-* `TauCeti.NilHeckeAlgebra.coinvariantRepresentation_surjective`: every `R`-linear
+* {forward}`TauCeti.NilHeckeAlgebra.coinvariantRepresentation_surjective`: every $`R`-linear
   endomorphism of the coinvariants is the action of a nilHecke element.
-* `TauCeti.NilHeckeAlgebra.instIsSimpleModulePolynomialCoinvariant`: over a field
+* {forward}`TauCeti.NilHeckeAlgebra.instIsSimpleModulePolynomialCoinvariant`: over a field
   the coinvariant module is simple.
-* `TauCeti.NilHeckeAlgebra.polynomialLift`, `TauCeti.NilHeckeAlgebra.coinvariantLift`: the maps
-  `p ↦ p(x) m` out of the polynomial and coinvariant modules.
-* `TauCeti.CyclotomicNilHeckeAlgebra.nontrivial_of_le`: the level `ℓ` cyclotomic nilHecke
-  algebra on `n ≤ ℓ` strands is nonzero.
+* {forward}`TauCeti.NilHeckeAlgebra.polynomialLift`,
+  {forward}`TauCeti.NilHeckeAlgebra.coinvariantLift`: the maps $`p \mapsto p(x) m` out of the
+  polynomial and coinvariant modules.
+* {forward}`TauCeti.CyclotomicNilHeckeAlgebra.nontrivial_of_le`: the level $`\mathcal{l}` cyclotomic
+  nilHecke algebra on $`n \le \mathcal{l}` strands is nonzero.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2, for the coinvariant module and the divided-difference sign convention.
 -/
 
@@ -61,7 +65,7 @@ open MvPolynomial Module PolynomialCoinvariant
 
 variable {R : Type*} [CommRing R] {n : ℕ}
 
-/-- The divided difference on coinvariants for adjacent strands `r` and `r + 1`. -/
+/-- The divided difference on coinvariants for adjacent strands {lean}`r` and $`r + 1`. -/
 def crossingDemazure (r : Fin (n - 1)) :
     Module.End R (PolynomialCoinvariant R (Fin n)) :=
   PolynomialCoinvariant.demazure
@@ -178,8 +182,8 @@ theorem toMatrix_coinvariantRepresentation (a : NilHeckeAlgebra R n) :
     coinvariantRepresentation_mk, basisOfSymmetric_repr_mk, matrixAlgEquiv_apply,
     Matrix.map_apply]
 
-/-- **Every linear endomorphism of the coinvariants is nilHecke.** The coinvariant
-representation is surjective onto the `R`-linear endomorphisms, over every commutative
+/-- *Every linear endomorphism of the coinvariants is nilHecke.* The coinvariant
+representation is surjective onto the {lean}`R`-linear endomorphisms, over every commutative
 ring. -/
 theorem coinvariantRepresentation_surjective :
     Function.Surjective (coinvariantRepresentation R n) := by
@@ -217,7 +221,7 @@ theorem coinvariant_lsmul_surjective (n : ℕ) :
   rw [(coinvariantRepresentation R n).lsmul_compHom]
   exact coinvariantRepresentation_surjective
 
-/-- **The coinvariant module is simple.** Over a field, the nilHecke algebra acts on the
+/-- *The coinvariant module is simple.* Over a field, the nilHecke algebra acts on the
 coinvariants through all of their linear endomorphisms, so the only invariant subspaces are
 zero and everything. -/
 instance instIsSimpleModulePolynomialCoinvariant {K : Type*} [Field K] :
@@ -260,8 +264,8 @@ private theorem polynomialMap_smul_smul {m : M} (hm : ∀ r : Fin (n - 1), d (R 
   | mul a b _ _ ha hb => rw [mul_smul, ha, hb, mul_smul]
 
 variable (n) in
-/-- **A vector killed by the crossings gives a map out of the polynomial module.** A vector `m`
-of a nilHecke module killed by every crossing gives the module map `p ↦ p(x) m` out of the
+/-- *A vector killed by the crossings gives a map out of the polynomial module.* A vector {lean}`m`
+of a nilHecke module killed by every crossing gives the module map $`p \mapsto p(x) m` out of the
 polynomial representation. -/
 def polynomialLift (m : M) (hm : ∀ r : Fin (n - 1), d (R := R) r • m = 0) :
     MvPolynomial (Fin n) R →ₗ[NilHeckeAlgebra R n] M where
@@ -274,7 +278,7 @@ theorem polynomialLift_apply (m : M) (hm : ∀ r : Fin (n - 1), d (R := R) r •
     (p : MvPolynomial (Fin n) R) : polynomialLift n m hm p = polynomialMap R n p • m :=
   (rfl)
 
-/-- The polynomials whose evaluation at the dots kills `m` form an ideal. -/
+/-- The polynomials whose evaluation at the dots kills {lean}`m` form an ideal. -/
 private def dotAnnihilator (m : M) : Ideal (MvPolynomial (Fin n) R) where
   carrier := {p | polynomialMap R n p • m = 0}
   add_mem' {p q} hp hq := by
@@ -285,8 +289,8 @@ private def dotAnnihilator (m : M) : Ideal (MvPolynomial (Fin n) R) where
     simp only [Set.mem_ofPred_eq, smul_eq_mul, map_mul, mul_smul] at hp ⊢
     rw [hp, smul_zero]
 
-/-- The additive map `[p] ↦ p(x) m` on coinvariants, for `m` killed by the positive symmetric
-polynomials. -/
+/-- The additive map $`[p] \mapsto p(x) m` on coinvariants, for {lean}`m` killed by the positive
+symmetric polynomials. -/
 private def coinvariantLiftAux (m : M) (hm : ∀ r : Fin (n - 1), d (R := R) r • m = 0)
     (hs : ∀ s : MvPolynomial (Fin n) R, s.IsSymmetric → constantCoeff s = 0 →
       polynomialMap R n s • m = 0) :
@@ -306,10 +310,10 @@ private theorem coinvariantLiftAux_mk (m : M) (hm : ∀ r : Fin (n - 1), d (R :=
   exact Submodule.liftQ_apply _ _ p
 
 variable (n) in
-/-- **A vector killed by the crossings and the positive symmetric polynomials gives a map out of
-the coinvariant module.** A vector `m` of a nilHecke module which is killed by every crossing and
+/-- *A vector killed by the crossings and the positive symmetric polynomials gives a map out of the
+coinvariant module.* A vector {lean}`m` of a nilHecke module which is killed by every crossing and
 by every symmetric polynomial in the dots with zero constant coefficient gives the module map
-`[p] ↦ p(x) m` out of the coinvariant module. -/
+$`[p] \mapsto p(x) m` out of the coinvariant module. -/
 def coinvariantLift (m : M) (hm : ∀ r : Fin (n - 1), d (R := R) r • m = 0)
     (hs : ∀ s : MvPolynomial (Fin n) R, s.IsSymmetric → constantCoeff s = 0 →
       polynomialMap R n s • m = 0) :
@@ -339,8 +343,8 @@ open MvPolynomial PolynomialCoinvariant
 
 variable {R : Type*} [CommRing R] {n ℓ : ℕ}
 
-/-- Every dot acts nilpotently on the coinvariants, with `ℓ`-th power zero as soon as
-`n ≤ ℓ`. -/
+/-- Every dot acts nilpotently on the coinvariants, with {lean}`ℓ`-th power zero as soon as
+$`n \le \mathcal{l}`. -/
 private theorem coinvariantRepresentation_x_pow (h : n ≤ ℓ) (i : Fin n) :
     NilHeckeAlgebra.coinvariantRepresentation R n (NilHeckeAlgebra.x i) ^ ℓ = 0 := by
   rw [NilHeckeAlgebra.coinvariantRepresentation_x, LinearMap.pow_mulLeft,
@@ -348,8 +352,8 @@ private theorem coinvariantRepresentation_x_pow (h : n ≤ ℓ) (i : Fin n) :
     LinearMap.mulLeft_zero_eq_zero]
 
 variable (R) in
-/-- For `n ≤ ℓ`, the nilHecke action on the coinvariants factors through the level `ℓ`
-cyclotomic quotient. -/
+/-- For $`n \le \mathcal{l}`, the nilHecke action on the coinvariants factors through the level
+{lean}`ℓ` cyclotomic quotient. -/
 def coinvariantRepresentation (h : n ≤ ℓ) :
     CyclotomicNilHeckeAlgebra R n ℓ →ₐ[R] Module.End R (PolynomialCoinvariant R (Fin n)) :=
   lift (NilHeckeAlgebra.coinvariantRepresentation R n) fun i ↦
@@ -361,15 +365,15 @@ theorem coinvariantRepresentation_mkAlgHom (h : n ≤ ℓ) (a : NilHeckeAlgebra 
     coinvariantRepresentation R h (mkAlgHom a) = NilHeckeAlgebra.coinvariantRepresentation R n a :=
   lift_mkAlgHom _ _ a
 
-/-- For `n ≤ ℓ`, the cyclotomic nilHecke algebra acts on the coinvariants through all of their
-linear endomorphisms. -/
+/-- For $`n \le \mathcal{l}`, the cyclotomic nilHecke algebra acts on the coinvariants through all
+of their linear endomorphisms. -/
 theorem coinvariantRepresentation_surjective (h : n ≤ ℓ) :
     Function.Surjective (coinvariantRepresentation R h) := fun φ ↦
   let ⟨a, ha⟩ := NilHeckeAlgebra.coinvariantRepresentation_surjective φ
   ⟨mkAlgHom a, by rw [coinvariantRepresentation_mkAlgHom, ha]⟩
 
-/-- **Nonvanishing of cyclotomic nilHecke algebras.** Over a nonzero ring, the level `ℓ`
-cyclotomic nilHecke algebra on `n ≤ ℓ` strands is nonzero, since it acts on the nonzero
+/-- *Nonvanishing of cyclotomic nilHecke algebras.* Over a nonzero ring, the level {lean}`ℓ`
+cyclotomic nilHecke algebra on $`n \le \mathcal{l}` strands is nonzero, since it acts on the nonzero
 coinvariant module. -/
 theorem nontrivial_of_le [Nontrivial R] (h : n ≤ ℓ) :
     Nontrivial (CyclotomicNilHeckeAlgebra R n ℓ) :=

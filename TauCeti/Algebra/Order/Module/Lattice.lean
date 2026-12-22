@@ -11,17 +11,20 @@ public import Mathlib.Algebra.BigOperators.GroupWithZero.Action
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Algebra.Module.LinearMap.Defs
 import Mathlib.Algebra.Order.Module.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Absolute values and scalar multiplication in vector lattices
 
-Absolute value commutes with scalar multiplication over an ordered field.
-This shows that principal order ideals are closed under scalar multiplication.
-Over an ordered ring, a finite combination `∑ i, b i • x i` moves by at most `δ • ∑ i, |x i|`
-when each coefficient moves by at most `δ` (`Finset.sum_smul_le_sum_smul_add_smul_sum_abs`), which
-lets finitely many coefficient vectors approximate the suprema of combinations over a bounded
-coefficient set. A linear map between vector lattices that commutes with absolute values commutes
-with binary suprema (`LinearMap.map_sup_of_map_abs`), since `x ⊔ y = 2⁻¹ • (x + y + |y - x|)`.
+Absolute value commutes with scalar multiplication over an ordered field. This shows that principal
+order ideals are closed under scalar multiplication. Over an ordered ring, a finite combination
+`∑ i, b i • x i` moves by at most `δ • ∑ i, |x i|` when each coefficient moves by at most $`\delta`
+({forward}`Finset.sum_smul_le_sum_smul_add_smul_sum_abs`), which lets finitely many coefficient
+vectors approximate the suprema of combinations over a bounded coefficient set. A linear map between
+vector lattices that commutes with absolute values commutes with binary suprema
+({forward}`LinearMap.map_sup_of_map_abs`), since $`x \sqcup y = 2^{-1} \cdot (x + y + |y - x|)`.
 -/
 
 public section
@@ -47,8 +50,8 @@ protected theorem abs_smul (c : 𝕜) (x : E) : |c • x| = |c| • |x| := by
 
 end TauCeti
 
-/-- Perturbing the coefficients of a finite combination by at most `δ` each raises it by at most
-`δ` times the sum of the absolute values of the vectors. -/
+/-- Perturbing the coefficients of a finite combination by at most {lean}`δ` each raises it by at
+most {lean}`δ` times the sum of the absolute values of the vectors. -/
 theorem Finset.sum_smul_le_sum_smul_add_smul_sum_abs {𝕜 E ι : Type*} [Ring 𝕜] [LinearOrder 𝕜]
     [IsOrderedRing 𝕜] [AddCommGroup E] [Lattice E] [IsOrderedAddMonoid E] [Module 𝕜 E]
     [PosSMulMono 𝕜 E] (s : Finset ι) {b c : ι → 𝕜} {δ : 𝕜} (hbc : ∀ i ∈ s, |b i - c i| ≤ δ)

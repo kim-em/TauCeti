@@ -13,36 +13,46 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Lemmas
 import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.NormNum.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Discrete arithmetic in `ℤᵐ⁰`
+# Discrete arithmetic in $`\mathbb{Z}^{m0}`
 
-The value group `ℤᵐ⁰` of a discrete valuation is discrete: an element below `1` is at most
-`exp (-1)`. This file records consequences of that discreteness for products of integral values,
-as they arise when the valuation of a norm is written as a product over the primes above a given
-prime.
+The value group $`\mathbb{Z}^{m0}` of a discrete valuation is discrete: an element below $`1` is at
+most $`\exp (-1)`. This file records consequences of that discreteness for products of integral
+values, as they arise when the valuation of a norm is written as a product over the primes above a
+given prime.
 
 ## Main results
 
-* `TauCeti.lt_one_iff_le_exp_neg_one`: `t < 1 ↔ t ≤ exp (-1)`.
-* `TauCeti.zpowers_mk0_exp_neg_one_eq_top`: `exp (-1)` generates the units of `ℤᵐ⁰`.
-* `TauCeti.eq_one_of_exp_neg_one_le_sq`: an integral value whose square is at least `exp (-1)`
-  is `1`.
-* `TauCeti.eq_one_and_forall_eq_one_of_exp_neg_one_le_prod`: in a weighted product of integral
-  values that is at least `exp (-1)`, at most one factor differs from `1`, and it has weight `1`.
-* `TauCeti.two_dvd_log_iff`: a value has even logarithm if and only if it is a square.
-* `TauCeti.two_dvd_log_of_prod_eq_sq`: in a weighted product of values equal to a square, a
-  factor of weight `1` has even logarithm once all the other factors are nonzero with even
+* {forward}`TauCeti.lt_one_iff_le_exp_neg_one`: $`t < 1 \leftrightarrow t \le \exp (-1)`.
+* {forward}`TauCeti.zpowers_mk0_exp_neg_one_eq_top`: $`\exp (-1)` generates the units of
+  $`\mathbb{Z}^{m0}`.
+* {forward}`TauCeti.eq_one_of_exp_neg_one_le_sq`: an integral value whose square is at least
+  $`\exp (-1)` is $`1`.
+* {forward}`TauCeti.eq_one_and_forall_eq_one_of_exp_neg_one_le_prod`: in a weighted product of
+  integral values that is at least $`\exp (-1)`, at most one factor differs from $`1`, and it has
+  weight $`1`.
+* {forward}`TauCeti.two_dvd_log_iff`: a value has even logarithm if and only if it is a square.
+* {forward}`TauCeti.two_dvd_log_of_prod_eq_sq`: in a weighted product of values equal to a square, a
+  factor of weight $`1` has even logarithm once all the other factors are nonzero with even
   logarithm.
-* `TauCeti.eventually_lt_exp_pow`: every value lies below `exp m ^ n` for all large `m`, when
-  `n ≠ 0`.
+* {forward}`TauCeti.eventually_lt_exp_pow`: every value lies below $`\exp m^n` for all large $`m`,
+  when $`n \ne 0`.
 
 ## Provenance
 
-The statements are adapted from Michael Stoll's `EllipticCurves` project
-(`github.com/MichaelStollBayreuth/EllipticCurves`, Apache-2.0), revision `3bfe124`,
-`EllipticCurves/SelmerGroup.lean`, section `WithZeroArith`, where they are proved for the critical
-factor of a local étale algebra; here they are stated for a weighted product over any finset.
+The statements are adapted from Michael Stoll's EllipticCurves project
+([github.com/MichaelStollBayreuth/EllipticCurves][EllipticCurves], Apache-2.0), revision
+[3bfe124][EllipticCurves-3bfe124], [EllipticCurves/SelmerGroup.lean][SelmerGroup], section
+WithZeroArith, where they are proved for the critical factor of a local étale algebra; here they
+are stated for a weighted product over any finset.
+
+[EllipticCurves]: https://github.com/MichaelStollBayreuth/EllipticCurves
+[EllipticCurves-3bfe124]: https://github.com/MichaelStollBayreuth/EllipticCurves/tree/3bfe12446d7b2f5ac5c4ca138c932620fe24331c
+[SelmerGroup]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/3bfe12446d7b2f5ac5c4ca138c932620fe24331c/EllipticCurves/SelmerGroup.lean
 -/
 
 public section
@@ -51,12 +61,13 @@ open WithZero
 
 namespace TauCeti
 
-/-- In `ℤᵐ⁰`, an element is below `1` exactly when it is at most `exp (-1)`. -/
+/-- In $`\mathbb{Z}^{m0}`, an element is below $`1` exactly when it is at most {lean}`exp (-1)`. -/
 theorem lt_one_iff_le_exp_neg_one {t : ℤᵐ⁰} : t < 1 ↔ t ≤ exp (-1) := by
   rw [← lt_mul_exp_iff_le exp_ne_zero, ← exp_add, neg_add_cancel, exp_zero]
 
-/-- `exp (-1)` generates the units of `ℤᵐ⁰`: under `WithZero.unitsWithZeroEquiv`, its inverse
-corresponds to the generator `Multiplicative.ofAdd (1 : ℤ)` of `Multiplicative ℤ`. -/
+/-- {lean}`exp (-1)` generates the units of $`\mathbb{Z}^{m0}`: under
+{name}`WithZero.unitsWithZeroEquiv`, its inverse corresponds to the generator
+{lean}`Multiplicative.ofAdd (1 : ℤ)` of {lean}`Multiplicative ℤ`. -/
 @[simp]
 theorem zpowers_mk0_exp_neg_one_eq_top :
     Subgroup.zpowers (Units.mk0 (exp (-1) : ℤᵐ⁰) exp_ne_zero) = ⊤ := by
@@ -64,19 +75,20 @@ theorem zpowers_mk0_exp_neg_one_eq_top :
   exact unitsWithZeroEquiv.zpowers_eq_top_of_apply_eq_ofAdd_one
     (coe_injective <| by simp [← exp_eq_coe_ofAdd])
 
-/-- The product of two elements of `ℤᵐ⁰` below `1` is below `exp (-1)`. -/
+/-- The product of two elements of $`\mathbb{Z}^{m0}` below $`1` is below {lean}`exp (-1)`. -/
 theorem mul_lt_exp_neg_one {s t : ℤᵐ⁰} (hs : s < 1) (ht : t < 1) : s * t < exp (-1) :=
   (mul_le_mul' (lt_one_iff_le_exp_neg_one.mp hs) (lt_one_iff_le_exp_neg_one.mp ht)).trans_lt <| by
     simp [← exp_add]
 
-/-- An integral value in `ℤᵐ⁰` whose square is at least `exp (-1)` is `1`. -/
+/-- An integral value in $`\mathbb{Z}^{m0}` whose square is at least {lean}`exp (-1)` is $`1`. -/
 theorem eq_one_of_exp_neg_one_le_sq {t : ℤᵐ⁰} (h1 : t ≤ 1) (h2 : exp (-1) ≤ t ^ 2) : t = 1 :=
   h1.eq_of_not_lt fun h ↦ (mul_lt_exp_neg_one h h).not_ge (sq t ▸ h2)
 
 variable {I : Type*} {s : Finset I}
 
-/-- In a weighted product of integral values in `ℤᵐ⁰` that is at least `exp (-1)`, a factor
-different from `1` has weight `1`, and all the other factors are `1`. -/
+/-- In a weighted product of integral values in $`\mathbb{Z}^{m0}` that is at least
+{lean}`exp (-1)`, a factor different from $`1` has weight $`1`, and all the other factors are $`1`.
+-/
 theorem eq_one_and_forall_eq_one_of_exp_neg_one_le_prod {t : I → ℤᵐ⁰} {e : I → ℕ}
     (ht : ∀ i ∈ s, t i ≤ 1) (he : ∀ i ∈ s, 1 ≤ e i) (hprod : exp (-1) ≤ ∏ i ∈ s, t i ^ e i)
     {i₀ : I} (hi₀s : i₀ ∈ s) (hi₀ : t i₀ ≠ 1) : e i₀ = 1 ∧ ∀ i ∈ s, i ≠ i₀ → t i = 1 := by
@@ -101,7 +113,7 @@ theorem eq_one_and_forall_eq_one_of_exp_neg_one_le_prod {t : I → ℤᵐ⁰} {e
     rw [Finset.prod_pair hji₀.symm]
     exact mul_le_mul' (hpow hi₀s) (hpow hj)
 
-/-- An element of `ℤᵐ⁰` has even logarithm if and only if it is a square. -/
+/-- An element of $`\mathbb{Z}^{m0}` has even logarithm if and only if it is a square. -/
 theorem two_dvd_log_iff {x : ℤᵐ⁰} : (2 : ℤ) ∣ log x ↔ ∃ c, x = c ^ 2 := by
   obtain rfl | hx := eq_or_ne x 0
   · exact iff_of_true ⟨0, by simp⟩ ⟨0, by simp⟩
@@ -109,8 +121,8 @@ theorem two_dvd_log_iff {x : ℤᵐ⁰} : (2 : ℤ) ∣ log x ↔ ∃ c, x = c ^
   · rw [← exp_log hx, hk, two_mul, exp_add, sq]
   · rw [hc, log_pow, two_nsmul, two_mul]
 
-/-- In a weighted product of values in `ℤᵐ⁰` equal to a square, a factor of weight `1` has even
-logarithm once all the other factors are nonzero with even logarithm. -/
+/-- In a weighted product of values in $`\mathbb{Z}^{m0}` equal to a square, a factor of weight $`1`
+has even logarithm once all the other factors are nonzero with even logarithm. -/
 theorem two_dvd_log_of_prod_eq_sq {x : I → ℤᵐ⁰} {e : I → ℕ} {c : ℤᵐ⁰} {i₀ : I}
     (hx : ∀ i ∈ s, i ≠ i₀ → x i ≠ 0) (hi₀s : i₀ ∈ s) (he : e i₀ = 1)
     (hev : ∀ i ∈ s, i ≠ i₀ → (2 : ℤ) ∣ log (x i)) (hprod : ∏ i ∈ s, x i ^ e i = c ^ 2) :
@@ -125,8 +137,8 @@ theorem two_dvd_log_of_prod_eq_sq {x : I → ℤᵐ⁰} {e : I → ℕ} {c : ℤ
   rw [← Finset.mul_prod_erase _ _ hi₀s, he, pow_one, hD, ← eq_div_iff hD0, ← div_pow] at hprod
   exact two_dvd_log_iff.mpr ⟨_, hprod⟩
 
-/-- **The powers of `exp m` are unbounded**: for `n ≠ 0`, every element of `ℤᵐ⁰` lies below
-`exp m ^ n` for all large natural numbers `m`. -/
+/-- *The powers of $`\exp m` are unbounded*: for $`n \ne 0`, every element of $`\mathbb{Z}^{m0}`
+lies below $`\exp m^n` for all large natural numbers $`m`. -/
 theorem eventually_lt_exp_pow (R : ℤᵐ⁰) {n : ℕ} (hn : n ≠ 0) :
     ∀ᶠ m : ℕ in Filter.atTop, R < exp (m : ℤ) ^ n := by
   obtain rfl | hR := eq_or_ne R 0

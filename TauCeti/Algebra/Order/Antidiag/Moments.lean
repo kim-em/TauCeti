@@ -16,23 +16,26 @@ import TauCeti.Data.Nat.Choose.Basic
 import TauCeti.Data.Nat.Choose.Sum
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # Binomial moments of monomials of fixed degree
 
-The exponent vectors of degree `N` in a finite set `s` of variables are counted by
-`Finset.finsuppAntidiag s N`. At any coordinate `i ∈ s`, the sum of `choose (f i) k`
-over these vectors is `choose (N + card s - 1) (k + card s - 1)`.
+The exponent vectors of degree $`N` in a finite set $`s` of variables are counted by
+{name}`Finset.finsuppAntidiag` applied to $`s` and $`N`. At any coordinate $`i \in s`, the sum of
+$`\binom{f(i)}{k}` over these vectors is
+$`\binom{N + \operatorname{card} s - 1}{k + \operatorname{card} s - 1}`.
 
 The first two binomial moments, stated with denominators cleared, give the mean exponent
-`N / card s` and the mean `choose (f i) 2`, namely `N (N - 1) / (card s (card s + 1))`.
-The second raw moment is `N (2 N + card s - 1) / (card s (card s + 1))`.
-These exact finite counts are the inputs to exponential-moment estimates for
-multihomogeneous auxiliary polynomials; in particular no limiting distribution is needed
-to estimate their tails.
+$`N / \operatorname{card} s` and the mean $`\binom{f(i)}{2}`, namely
+$`N(N - 1) / (\operatorname{card}(s, \operatorname{card} s + 1))`. The second raw moment is
+$`N(2N + \operatorname{card} s - 1) / (\operatorname{card} s \, (\operatorname{card} s + 1))`. These
+exact finite counts are the inputs to exponential-moment estimates for multihomogeneous auxiliary
+polynomials; in particular no limiting distribution is needed to estimate their tails.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, §7.5.14 and Lemma 7.5.15.
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, §7.5.14 and Lemma 7.5.15.
 -/
 
 public section
@@ -42,7 +45,7 @@ namespace Finset
 variable {ι : Type*} [DecidableEq ι]
 
 /-- The binomial moment of the distinguished coordinate over the compositions supported on
-`insert i t`, for `i ∉ t`. -/
+{lean}`insert i t`, for $`i \notin t`. -/
 private theorem sum_piAntidiag_insert_choose {t : Finset ι} {i : ι} (hi : i ∉ t) (N k : ℕ) :
     ∑ f ∈ piAntidiag (insert i t) N, (f i).choose k = (N + t.card).choose (k + t.card) := by
   induction t using Finset.cons_induction generalizing i N k with
@@ -60,7 +63,7 @@ private theorem sum_piAntidiag_insert_choose {t : Finset ι} {i : ι} (hi : i �
     simp only [card_cons]
     exact Nat.sum_antidiagonal_snd_add_choose N k t.card
 
-/-- The binomial moment of one coordinate of a uniformly counted composition of `N`.
+/-- The binomial moment of one coordinate of a uniformly counted composition of {lean}`N`.
 The support set contains the chosen coordinate, so it is nonempty. -/
 theorem sum_piAntidiag_choose {s : Finset ι} {i : ι} (hi : i ∈ s) (N k : ℕ) :
     ∑ f ∈ piAntidiag s N, (f i).choose k =
@@ -69,8 +72,8 @@ theorem sum_piAntidiag_choose {s : Finset ι} {i : ι} (hi : i ∈ s) (N k : ℕ
   rw [insert_erase hi, card_erase_of_mem hi] at h
   simpa [Nat.add_sub_assoc (card_pos.mpr ⟨i, hi⟩)] using h
 
-/-- The sum of the `k`th binomial coefficient of a fixed exponent over all monomials
-of degree `N` supported in `s`. This also holds when `k > N`, when both sides vanish. -/
+/-- The sum of the {lean}`k`th binomial coefficient of a fixed exponent over all monomials of degree
+{lean}`N` supported in {lean}`s`. This also holds when $`k > N`, when both sides vanish. -/
 theorem sum_finsuppAntidiag_choose {s : Finset ι} {i : ι} (hi : i ∈ s) (N k : ℕ) :
     ∑ f ∈ finsuppAntidiag s N, (f i).choose k =
       (N + s.card - 1).choose (k + s.card - 1) := by
@@ -79,8 +82,8 @@ theorem sum_finsuppAntidiag_choose {s : Finset ι} {i : ι} (hi : i ∈ s) (N k 
   exact (sum_attach (piAntidiag s N) (fun f ↦ (f i).choose k)).trans
     (sum_piAntidiag_choose hi N k)
 
-/-- The mean exponent of a degree-`N` monomial in `s` is `N / card s`, with denominators
-cleared so that the identity holds in `ℕ`. -/
+/-- The mean exponent of a degree-{lean}`N` monomial in {lean}`s` is {lean}`N / card s`, with
+denominators cleared so that the identity holds in $`\mathbb{N}`. -/
 theorem card_mul_sum_finsuppAntidiag_apply {s : Finset ι} {i : ι} (hi : i ∈ s) (N : ℕ) :
     s.card * (∑ f ∈ finsuppAntidiag s N, f i) = N * (finsuppAntidiag s N).card := by
   obtain ⟨m, hm⟩ := Nat.exists_eq_succ_of_ne_zero (card_ne_zero.mpr ⟨i, hi⟩)
@@ -122,9 +125,9 @@ theorem _root_.TauCeti.mean_normalized_sum_finsuppAntidiag [Fintype ι] [Nonempt
   rw [← mul_assoc, hmoment]
   ring
 
-/-- The mean binomial square of an exponent of a degree-`N` monomial in `s` is
-`N (N - 1) / (card s (card s + 1))`, with denominators cleared. This is the exact second
-binomial moment used in exponential-moment bounds for monomials. -/
+/-- The mean binomial square of an exponent of a degree-{lean}`N` monomial in {lean}`s` is
+$`N(N - 1) / (\operatorname{card}(s, \operatorname{card} s + 1))`, with denominators cleared. This
+is the exact second binomial moment used in exponential-moment bounds for monomials. -/
 theorem card_mul_card_add_one_mul_sum_finsuppAntidiag_choose_two
     {s : Finset ι} {i : ι} (hi : i ∈ s) (N : ℕ) :
     s.card * (s.card + 1) * (∑ f ∈ finsuppAntidiag s N, (f i).choose 2) =
@@ -143,7 +146,7 @@ theorem card_mul_card_add_one_mul_sum_finsuppAntidiag_choose_two
   rw [hsub] at h₂
   nlinarith [congrArg (fun x ↦ x * (N - 1)) h₁, congrArg (fun x ↦ x * (m + 1)) h₂]
 
-/-- The second raw moment of an exponent of a uniformly counted degree-`N` monomial,
+/-- The second raw moment of an exponent of a uniformly counted degree-{lean}`N` monomial,
 with denominators cleared. Together with the mean this controls quadratic exponential bounds. -/
 theorem card_mul_card_add_one_mul_sum_finsuppAntidiag_sq
     {s : Finset ι} {i : ι} (hi : i ∈ s) (N : ℕ) :

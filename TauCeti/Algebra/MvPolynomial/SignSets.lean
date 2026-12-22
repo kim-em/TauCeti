@@ -6,29 +6,33 @@ Authors: Claude
 module
 
 public import Mathlib.Algebra.MvPolynomial.Funext
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sign sets and zero sets of multivariate polynomials
 
-For a multivariate polynomial `f` over an ordered commutative ring `R` we define the three sets
-into which `f` cuts the space `σ → R`: the set `MvPolynomial.posSet f` where `f` is positive, the
-set `MvPolynomial.negSet f` where it is negative and its zero set `MvPolynomial.zeroSet f`.
+For a multivariate polynomial $`f` over an ordered commutative ring $`R` we define the three sets
+into which $`f` cuts the space $`\sigma \to R`: the set {forward}`MvPolynomial.posSet` of $`f` where
+$`f` is positive, the set {forward}`MvPolynomial.negSet` of $`f` where it is negative and its zero
+set {forward}`MvPolynomial.zeroSet` of $`f`.
 
 Polynomial partitioning cuts space along the zero set of a polynomial and controls how much of a
 measure or of a finite set each open side carries. This file records the basic algebra of the
-three sets; their topology is in `TauCeti.Topology.Algebra.MvPolynomial.SignSets`:
+three sets; their topology is in {module -checked}`TauCeti.Topology.Algebra.MvPolynomial.SignSets`:
 
-* the three sets are pairwise disjoint and cover `σ → R`
-  (`MvPolynomial.posSet_union_negSet_union_zeroSet`), so the complement of the zero set is the
-  union of the two sign sets (`MvPolynomial.compl_zeroSet`);
+* the three sets are pairwise disjoint and cover $`\sigma \to R`
+  ({forward}`MvPolynomial.posSet_union_negSet_union_zeroSet`), so the complement of the zero set is
+  the union of the two sign sets ({forward}`MvPolynomial.compl_zeroSet`);
 * negation swaps the sign sets, a positive scalar preserves them and a negative one swaps them;
   the zero set of a product is the union of the zero sets;
 * over an infinite domain the zero set is everything exactly for the zero polynomial
-  (`MvPolynomial.zeroSet_eq_univ_iff`).
+  ({forward}`MvPolynomial.zeroSet_eq_univ_iff`).
 
 ## References
 
-* Larry Guth and Nets Hawk Katz, *On the Erdős distinct distances problem in the plane*,
+* Larry Guth and Nets Hawk Katz, _On the Erdős distinct distances problem in the plane_,
   Ann. of Math. 181 (2015), §4.
 * Haim Kaplan, Jiří Matoušek and Micha Sharir, *Simple proofs of classical theorems in discrete
   geometry via the Guth–Katz polynomial partitioning technique*, Discrete Comput. Geom. 48 (2012),
@@ -47,15 +51,15 @@ section Defs
 
 variable [CommSemiring R]
 
-/-- The set of points where the polynomial `f` is positive. -/
+/-- The set of points where the polynomial {lean}`f` is positive. -/
 def posSet [LT R] (f : MvPolynomial σ R) : Set (σ → R) :=
   {x | 0 < eval x f}
 
-/-- The set of points where the polynomial `f` is negative. -/
+/-- The set of points where the polynomial {lean}`f` is negative. -/
 def negSet [LT R] (f : MvPolynomial σ R) : Set (σ → R) :=
   {x | eval x f < 0}
 
-/-- The zero set of the polynomial `f`, the set of points where it vanishes. -/
+/-- The zero set of the polynomial {lean}`f`, the set of points where it vanishes. -/
 def zeroSet (f : MvPolynomial σ R) : Set (σ → R) :=
   {x | eval x f = 0}
 
@@ -68,7 +72,7 @@ theorem negSet_def [LT R] (f : MvPolynomial σ R) : negSet f = {x | eval x f < 0
 theorem zeroSet_def (f : MvPolynomial σ R) : zeroSet f = {x | eval x f = 0} :=
   (rfl)
 
-/-- The zero set of `f` is the preimage of `0` under evaluation of `f`. -/
+/-- The zero set of {lean}`f` is the preimage of $`0` under evaluation of {lean}`f`. -/
 theorem zeroSet_eq_preimage (f : MvPolynomial σ R) : zeroSet f = (fun x => eval x f) ⁻¹' {0} :=
   (rfl)
 

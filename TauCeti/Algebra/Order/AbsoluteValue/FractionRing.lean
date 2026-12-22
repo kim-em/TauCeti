@@ -8,19 +8,22 @@ module
 public import Mathlib.Algebra.Order.AbsoluteValue.Basic
 public import Mathlib.Algebra.Order.Ring.IsNonarchimedean
 public import Mathlib.RingTheory.Localization.FractionRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending an absolute value to a fraction field
 
 An absolute value on a domain, taking values in an ordered field, extends uniquely to any
-fraction field, with value `v a / v b` on `a / b`. Nonarchimedean absolute values remain
+fraction field, with value $`v(a) / v(b)` on $`a / b`. Nonarchimedean absolute values remain
 nonarchimedean. In particular,
 this constructs normed fraction fields from multiplicative ring norms without completing them.
 
-Use `TauCeti.fractionRingAbsoluteValue F v` to extend `v` to `F`;
-`TauCeti.fractionRingAbsoluteValue_algebraMap` characterizes its restriction to the domain.
+Use {forward}`TauCeti.fractionRingAbsoluteValue` to extend $`v` to $`F`;
+{forward}`TauCeti.fractionRingAbsoluteValue_algebraMap` characterizes its restriction to the domain.
 
-The multiplicative extension uses Mathlib's `Submonoid.LocalizationMap.lift₀`.
+The multiplicative extension uses Mathlib's {name}`Submonoid.LocalizationMap.lift₀`.
 -/
 
 public section

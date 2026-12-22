@@ -9,14 +9,16 @@ public import TauCeti.Algebra.NilHecke.Coinvariant.Quotient
 public import TauCeti.Algebra.TensorProduct.Module
 import TauCeti.Algebra.Algebra.Tower
 
+set_option doc.verso true
+
 /-!
 # The central reduction of two nilHecke blocks
 
-The action of `NHₙ ⊗ NHₘ` on the outer tensor product of polynomial coinvariants has kernel
-exactly the sum of the tensor ideals of the symmetric augmentation ideals of the two blocks.
-Its quotient is the full endomorphism algebra of the outer tensor product, over any commutative
-coefficient ring. This central reduction is the algebra through which parabolic graded simple
-modules factor after symmetric augmentation annihilation.
+The action of $`\mathrm{NH}_n \otimes \mathrm{NH}_m` on the outer tensor product of polynomial
+coinvariants has kernel exactly the sum of the tensor ideals of the symmetric augmentation ideals of
+the two blocks. Its quotient is the full endomorphism algebra of the outer tensor product, over any
+commutative coefficient ring. This central reduction is the algebra through which parabolic graded
+simple modules factor after symmetric augmentation annihilation.
 
 The kernel computation uses the single-block coinvariant kernel and tensor-product
 right exactness. Finite freeness of the coinvariants identifies the tensor product of their
@@ -24,7 +26,7 @@ endomorphism algebras with the endomorphisms of their tensor product.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2 and Proposition 3.11, for the coinvariant modules and parabolic restriction.
 -/
 

@@ -13,85 +13,95 @@ import Mathlib.Tactic.Ring
 import TauCeti.Algebra.Order.BigOperators.Ring.Multiset
 import TauCeti.Algebra.Order.Ring.Basic
 import TauCeti.Data.Finset.Max
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite sums: squares, growth, poles, signs, weighted means, bipartition gaps, Bergström equality
 
-`Finset.sum_sq_le_sum_mul` bounds the sum of squares of nonnegative elements by their sum
+{forward}`Finset.sum_sq_le_sum_mul` bounds the sum of squares of nonnegative elements by their sum
 times a common upper bound, in a partially ordered semiring.
-`Finset.sum_range_sq_sub_le` specializes this to successive differences `t (i + 1) - t i`
+{forward}`Finset.sum_range_sq_sub_le` specializes this to successive differences $`t(i + 1) - t(i)`
 along a monotone prefix in a partially ordered ring, bounding the sum of their squares by
-the endpoint difference `t n - t 0` times a common upper bound.
+the endpoint difference $`t(n) - t(0)` times a common upper bound.
 These bounds convert sums of squared partition increments into mesh bounds by telescoping.
 
-`Finset.abs_sum_sum_mul_mul_le` bounds the absolute value of a bilinear sum by an entrywise
+{forward}`Finset.abs_sum_sum_mul_mul_le` bounds the absolute value of a bilinear sum by an entrywise
 bound on its coefficients times the two sums of absolute values of its arguments.
 
-`Finset.one_add_sum_le_prod` and `Finset.one_sub_sum_le_prod` are the product inequalities
-`1 + ∑ a i ≤ ∏ (1 + a i)` for nonnegative `a i` and `1 - ∑ a i ≤ ∏ (1 - a i)` for `a i ∈ [0, 1]`.
+{forward}`Finset.one_add_sum_le_prod` and {forward}`Finset.one_sub_sum_le_prod` are the product
+inequalities $`1 + \sum_i a(i) \le \prod_i (1 + a(i))` for nonnegative $`a(i)` and
+$`1 - \sum_i a(i) \le \prod_i (1 - a(i))` for $`a i \in [0, 1]`.
 
-`Finset.sum_filter_one_le_le_sum_mul` is Markov's inequality for finite sums in a partially
-ordered, not necessarily associative semiring: for nonnegative `c` and `g` on `s`, the indices
-`i ∈ s` with `1 ≤ g i` have total weight `∑ c i` at most `∑ i ∈ s, c i * g i`. It bounds the cost
-of a threshold rounding.
+{forward}`Finset.sum_filter_one_le_le_sum_mul` is Markov's inequality for finite sums in a partially
+ordered, not necessarily associative semiring: for nonnegative $`c` and $`g` on $`s`, the indices
+$`i \in s` with $`1 \le g i` have total weight $`\sum_i c(i)` at most
+$`\sum_{i \in s} c(i) \cdot g(i)`. It bounds the cost of a threshold rounding.
 
-`Finset.prod_abs_eq_neg_one_pow_card_filter_neg_mul_prod` computes the sign of a finite product in
-a linearly ordered commutative ring: the product of the absolute values is the product times `-1`
-to the number of negative factors.
+{forward}`Finset.prod_abs_eq_neg_one_pow_card_filter_neg_mul_prod` computes the sign of a finite
+product in a linearly ordered commutative ring: the product of the absolute values is the product
+times $`-1` to the number of negative factors.
 
-`Finset.mul_eq_zero_of_sum_mul_sq_eq_zero`: if a sum `∑ i ∈ s, w i * c i ^ 2` with nonnegative
-weights vanishes, then every product `w i * c i` vanishes.
+{forward}`Finset.mul_eq_zero_of_sum_mul_sq_eq_zero`: if a sum $`\sum_{i \in s} w(i) \cdot c(i)^2`
+with nonnegative weights vanishes, then every product $`w(i) \cdot c(i)` vanishes.
 
-`TauCeti.eq_zero_of_sum_mul_self_le`: in a linearly ordered ring, a sum of squares that is at most
-one of its terms has every other term zero, as all the other squares are nonnegative; this is how
-a vector of integers of norm `1` is seen to be `±` a basis vector.
+{forward}`TauCeti.eq_zero_of_sum_mul_self_le`: in a linearly ordered ring, a sum of squares that is
+at most one of its terms has every other term zero, as all the other squares are nonnegative; this
+is how a vector of integers of norm $`1` is seen to be $`\pm` a basis vector.
 
-`TauCeti.mul_add_mul_sq_div_le` is the joint convexity of the quadratic-over-linear function
-`(x, u) ↦ x ^ 2 / u` on `u > 0` in a linearly ordered field: the two-term case of Sedrakyan's lemma
-`Finset.sq_sum_div_le_sum_sq_div`, with weights allowed to vanish. It shows that the square of an
-affine function divided by a positive concave function is convex, as in the concavity of Hessian
-quotients.
+{forward}`TauCeti.mul_add_mul_sq_div_le` is the joint convexity of the quadratic-over-linear
+function $`(x, u) \mapsto x^2 / u` on $`u > 0` in a linearly ordered field: the two-term case of
+Sedrakyan's lemma {name}`Finset.sq_sum_div_le_sum_sq_div`, with weights allowed to vanish. It shows
+that the square of an affine function divided by a positive concave function is convex, as in the
+concavity of Hessian quotients.
 
-`Finset.sum_div_sub_lt_sum_div_sub` is the strict monotonicity of a sum of simple poles
-`∑ i ∈ s, w i / (f i - t)` with nonnegative weights, not all zero, in `t` above every pole.
+{forward}`Finset.sum_div_sub_lt_sum_div_sub` is the strict monotonicity of a sum of simple poles
+$`\sum_{i \in s} \frac{w(i)}{f(i) - t}` with nonnegative weights, not all zero, in $`t` above every
+pole.
 
-`Finset.sum_mul_sum_le_sum_mul_sum_of_nonneg_minors` is a `2 × 2` case of the Cauchy–Binet
-formula: if the products of the `2 × 2` minors `u₁ i * u₂ j - u₁ j * u₂ i` and
-`v₁ i * v₂ j - v₁ j * v₂ i` are nonnegative, then so is the minor
-`(∑ u₁ v₁) (∑ u₂ v₂) - (∑ u₁ v₂) (∑ u₂ v₁)` of the sums. Applied to Toeplitz matrices of
-coefficients, it is the step by which the coefficients of a product of normal polynomials
-inherit log-concavity.
+{forward}`Finset.sum_mul_sum_le_sum_mul_sum_of_nonneg_minors` is a $`2 \times 2` case of the
+Cauchy–Binet formula: if the products of the $`2 \times 2` minors
+$`u_1(i) \cdot u_2(j) - u_1(j) \cdot u_2(i)` and $`v_1(i) \cdot v_2(j) - v_1(j) \cdot v_2(i)` are
+nonnegative, then so is the minor
+$`\left(\sum u_1 v_1\right)\left(\sum u_2 v_2\right) - \left(\sum u_1 v_2\right)\left(\sum u_2 v_1\right)`
+of the sums. Applied to Toeplitz matrices of coefficients, it is the step by which the coefficients
+of a product of normal polynomials inherit log-concavity.
 
-`Finset.sum_mul_div_sum_nonneg` shows that a weighted mean of nonnegative values with
+{forward}`Finset.sum_mul_div_sum_nonneg` shows that a weighted mean of nonnegative values with
 nonnegative weights is nonnegative, even when the weights sum to zero. The proof of the
 weighted Hardy inequality uses this bound.
 
-`TauCeti.forall_pos_or_exists_eq_zero_of_prod_range_nonneg`: in a linearly ordered semiring, if
-every partial product `∏ k < n, f k` of a sequence is nonnegative, then either every term is
-positive or some term vanishes. The first nonpositive term cannot be negative, since the partial
-product before it is positive.
+{forward}`TauCeti.forall_pos_or_exists_eq_zero_of_prod_range_nonneg`: in a linearly ordered
+semiring, if every partial product $`\prod_{k < n} f(k)` of a sequence is nonnegative, then either
+every term is positive or some term vanishes. The first nonpositive term cannot be negative, since
+the partial product before it is positive.
 
-`TauCeti.sub_one_mul_sum_Ico_add_le_of_mul_le` derives the finite-horizon telescoping bound
-`(c - 1) * ∑ j ∈ Finset.Ico M m, f j + f M ≤ f m` for a sequence `f : ℕ → R` in a preordered,
-not necessarily associative ring with monotone addition satisfying `c * f k ≤ f (k + 1)` on
-`Finset.Ico M m` (`M ≤ m`).
+{forward}`TauCeti.sub_one_mul_sum_Ico_add_le_of_mul_le` derives the finite-horizon telescoping bound
+$`(c - 1) \cdot \sum_{j \in \operatorname{Ico}(M, m)} f(j) + f(M) \le f(m)` for a sequence
+$`f : \mathbb{N} \to R` in a preordered, not necessarily associative ring with monotone addition
+satisfying $`c \cdot f(k) \le f(k + 1)` on {name}`Finset.Ico` of $`M` and $`m` ($`M \le m`).
 
-`TauCeti.sum_mul_le_of_bipartition_gap` bounds `∑ k ∈ S, L k * u k` for a zero-sum family `L`,
-nonnegative on `p` and nonpositive on `¬p`, when `u` jumps by at least `δ` from `p` to `¬p`.
+{forward}`TauCeti.sum_mul_le_of_bipartition_gap` bounds $`\sum_{k \in S} L(k) \cdot u(k)` for a
+zero-sum family $`L`, nonnegative on $`p` and nonpositive on $`\neg p`, when $`u` jumps by at least
+$`\delta` from $`p` to $`\neg p`.
 
-`TauCeti.sq_sum_div_eq_sum_sq_div_iff` is the equality case of Bergström's inequality (also called
-Sedrakyan's or Titu's lemma) `Finset.sq_sum_div_le_sum_sq_div`: in a linearly ordered semifield
-with `ExistsAddOfLE`, if `b > 0` on `s`, then `(∑ a i) ^ 2 / ∑ b i = ∑ a i ^ 2 / b i` if and only
-if `a i = c * b i` on `s` for some `c`. For nonempty `s` the constant is then necessarily
-`c = (∑ a i) / ∑ b i`, since summing `a i = c * b i` gives `∑ a i = c * ∑ b i` with `∑ b i > 0`.
-Over a field, `Finset.sum_sq_div_sub_sq_sum_div` measures how far the inequality is from equality:
-the deficit is the weighted sum of squared residuals `∑ (a i - c * b i) ^ 2 / b i` for that `c`.
+{forward}`TauCeti.sq_sum_div_eq_sum_sq_div_iff` is the equality case of Bergström's inequality (also
+called Sedrakyan's or Titu's lemma) {name}`Finset.sq_sum_div_le_sum_sq_div`: in a linearly ordered
+semifield with {name}`ExistsAddOfLE`, if $`b > 0` on $`s`, then
+$`\frac{\left(\sum a(i)\right)^2}{\sum b(i)} = \sum \frac{a(i)^2}{b(i)}` if and only if
+$`a(i) = c \cdot b(i)` on $`s` for some $`c`. For nonempty $`s` the constant is then necessarily
+$`c = \frac{\sum a(i)}{\sum b(i)}`, since summing $`a(i) = c \cdot b(i)` gives
+$`\sum a(i) = c \cdot \sum b(i)` with $`\sum b(i) > 0`. Over a field,
+{name (scope := "TauCeti.Algebra.BigOperators.Field")}`Finset.sum_sq_div_sub_sq_sum_div` measures
+how far the inequality is from equality: the deficit is the weighted sum of squared residuals
+$`\sum \frac{(a(i) - c \cdot b(i))^2}{b(i)}` for that $`c`.
 
 ## References
 
 For the equality case of Bergström's inequality, the Cauchy-Schwarz equality case
-`DLMF.AlgebraicAnalytic.sq_sum_mul_eq_iff` of lean-DLMF
-(<https://github.com/bjbraams/lean-DLMF>, `DLMF/AlgebraicAnalytic/Calculus/Inequalities.lean`)
+from the namespace DLMF.AlgebraicAnalytic of lean-DLMF
+({url}`https://github.com/bjbraams/lean-DLMF`, file DLMF/AlgebraicAnalytic/Calculus/Inequalities.lean)
 was consulted.
 -/
 
@@ -121,7 +131,7 @@ theorem abs_sum_sum_mul_mul_le {ι κ R : Type*} [Ring R] [LinearOrder R] [IsOrd
       (sum_nonneg fun _ _ ↦ abs_nonneg _)
       (mul_nonneg hC ((sum_nonneg fun _ _ ↦ abs_nonneg _).trans hV))
 
-/-- The product of `1 + a i` bounds one plus the sum of the nonnegative terms `a i`. -/
+/-- The product of $`1 + a(i)` bounds one plus the sum of the nonnegative terms $`a(i)`. -/
 theorem one_add_sum_le_prod {ι R : Type*} [CommSemiring R] [PartialOrder R] [IsOrderedRing R]
     (t : Finset ι) (a : ι → R) (ha : ∀ i ∈ t, 0 ≤ a i) :
     1 + ∑ i ∈ t, a i ≤ ∏ i ∈ t, (1 + a i) := by
@@ -139,7 +149,7 @@ theorem one_add_sum_le_prod {ι R : Type*} [CommSemiring R] [PartialOrder R] [Is
       _ = (1 + a i) * (1 + ∑ k ∈ t, a k) := by rw [mul_add, mul_one]
       _ ≤ _ := mul_le_mul_of_nonneg_left (ih ht) (add_nonneg zero_le_one hi₀)
 
-/-- The product of `1 - a i` bounds one minus the sum of the terms `a i ∈ [0, 1]`. -/
+/-- The product of $`1 - a(i)` bounds one minus the sum of the terms $`a i \in [0, 1]`. -/
 theorem one_sub_sum_le_prod {ι R : Type*} [CommRing R] [PartialOrder R] [IsOrderedRing R]
     (t : Finset ι) (a : ι → R) (ha₀ : ∀ i ∈ t, 0 ≤ a i) (ha₁ : ∀ i ∈ t, a i ≤ 1) :
     1 - ∑ i ∈ t, a i ≤ ∏ i ∈ t, (1 - a i) := by
@@ -148,8 +158,8 @@ theorem one_sub_sum_le_prod {ι R : Type*} [CommRing R] [PartialOrder R] [IsOrde
   rw [Multiset.map_map] at h
   exact sub_le_comm.1 h
 
-/-- If a sum `∑ i ∈ s, w i * c i ^ 2` with nonnegative weights vanishes, then every product
-`w i * c i` vanishes. -/
+/-- If a sum {lean}`∑ i ∈ s, w i * c i ^ 2` with nonnegative weights vanishes, then every product
+{lean}`w i * c i` vanishes. -/
 theorem mul_eq_zero_of_sum_mul_sq_eq_zero {ι R : Type*} [Semiring R] [LinearOrder R]
     [IsStrictOrderedRing R] [ExistsAddOfLE R] {s : Finset ι} {w c : ι → R}
     (hw : ∀ i ∈ s, 0 ≤ w i) (h : ∑ i ∈ s, w i * c i ^ 2 = 0) : ∀ i ∈ s, w i * c i = 0 := by
@@ -169,8 +179,9 @@ theorem sum_sq_le_sum_mul {ι R : Type*} [Semiring R] [PartialOrder R] [IsOrdere
   exact sum_le_sum fun i hi ↦ by
     simpa only [pow_two] using mul_le_mul_of_nonneg_left (hδ i hi) (hf i hi)
 
-/-- Markov's inequality for finite sums. If `c` and `g` are nonnegative on `s`, then the indices
-`i ∈ s` with `1 ≤ g i` have total weight at most `∑ i ∈ s, c i * g i`. -/
+/-- Markov's inequality for finite sums. If {lean}`c` and {lean}`g` are nonnegative on {lean}`s`,
+then the indices $`i \in s` with $`1 \le g i` have total weight at most {lean}`∑ i ∈ s, c i * g i`.
+-/
 theorem sum_filter_one_le_le_sum_mul {ι R : Type*} [NonAssocSemiring R] [PartialOrder R]
     [IsOrderedAddMonoid R] [PosMulMono R] (s : Finset ι) {c g : ι → R}
     [DecidablePred fun i ↦ 1 ≤ g i]
@@ -194,8 +205,8 @@ theorem sum_range_sq_sub_le {R : Type*} [Ring R] [PartialOrder R] [IsOrderedRing
           (by have := mem_range.mp hi; simp only [Set.mem_Iic]; omega) (Nat.le_succ i)))
       (fun i hi ↦ hmesh i (mem_range.mp hi))
 
-/-- The product of the absolute values of `f` over `s` is the product of `f` over `s` times `-1`
-to the number of `i ∈ s` with `f i < 0`. -/
+/-- The product of the absolute values of {lean}`f` over {lean}`s` is the product of {lean}`f` over
+{lean}`s` times $`-1` to the number of $`i \in s` with $`f(i) < 0`. -/
 theorem prod_abs_eq_neg_one_pow_card_filter_neg_mul_prod {ι R : Type*} [CommRing R]
     [LinearOrder R] [AddLeftMono R] (s : Finset ι) (f : ι → R) :
     ∏ i ∈ s, |f i| = (-1) ^ #{i ∈ s | f i < 0} * ∏ i ∈ s, f i := by
@@ -207,8 +218,8 @@ theorem prod_abs_eq_neg_one_pow_card_filter_neg_mul_prod {ι R : Type*} [CommRin
   · rw [abs_of_neg h, neg_one_mul]
   · rw [abs_of_nonneg (not_lt.mp h), one_mul]
 
-/-- Above every pole, a sum `∑ i ∈ s, w i / (f i - t)` of simple poles with nonnegative weights is
-strictly increasing in `t` once some weight is positive. -/
+/-- Above every pole, a sum $`\sum_{i \in s} \frac{w(i)}{f(i) - t}` of simple poles with nonnegative
+weights is strictly increasing in $`t` once some weight is positive. -/
 theorem sum_div_sub_lt_sum_div_sub {ι K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {s : Finset ι} {f w : ι → K} (hw : ∀ i ∈ s, 0 ≤ w i) (hw₀ : ∃ i ∈ s, 0 < w i) {a b : K}
     (ha : ∀ i ∈ s, f i < a) (hab : a < b) :
@@ -229,10 +240,11 @@ theorem sum_mul_div_sum_nonneg {ι K : Type*} [DivisionSemiring K] [LinearOrder 
     (ha : ∀ i ∈ s, 0 ≤ a i) : 0 ≤ (∑ i ∈ s, w i * a i) / ∑ i ∈ s, w i :=
   div_nonneg (sum_nonneg fun i hi ↦ mul_nonneg (hw i hi) (ha i hi)) (sum_nonneg hw)
 
-/-- **A `2 × 2` Cauchy–Binet inequality.** If for all `i, j ∈ s` the `2 × 2` minors
-`u₁ i * u₂ j - u₁ j * u₂ i` and `v₁ i * v₂ j - v₁ j * v₂ i` have a nonnegative product, then the
-minor `(∑ u₁ v₁) (∑ u₂ v₂) - (∑ u₁ v₂) (∑ u₂ v₁)` of the sums is nonnegative. Twice that minor is
-the sum of these products over all `i, j ∈ s`. -/
+/-- *A $`2 \times 2` Cauchy–Binet inequality.* If for all $`i, j \in s` the $`2 \times 2` minors
+$`u_1(i) \cdot u_2(j) - u_1(j) \cdot u_2(i)` and $`v_1(i) \cdot v_2(j) - v_1(j) \cdot v_2(i)` have a
+nonnegative product, then the minor
+$`\left(\sum u_1 v_1\right)\left(\sum u_2 v_2\right) - \left(\sum u_1 v_2\right)\left(\sum u_2 v_1\right)`
+of the sums is nonnegative. Twice that minor is the sum of these products over all $`i, j \in s`. -/
 theorem sum_mul_sum_le_sum_mul_sum_of_nonneg_minors {ι R : Type*} [CommRing R] [LinearOrder R]
     [IsStrictOrderedRing R] (s : Finset ι) (u₁ u₂ v₁ v₂ : ι → R)
     (h : ∀ i ∈ s, ∀ j ∈ s, 0 ≤ (u₁ i * u₂ j - u₁ j * u₂ i) * (v₁ i * v₂ j - v₁ j * v₂ i)) :
@@ -262,9 +274,9 @@ namespace TauCeti
 
 open Finset
 
-/-- **A sum of squares at most one of its terms.** In a linearly ordered ring, if
-`∑ᵢ cᵢ² ≤ c_{i₀}²`, then `cⱼ = 0` for every `j ≠ i₀`: the squares are nonnegative, so those other
-than `c_{i₀}²` sum to at most `0`, hence all vanish. -/
+/-- *A sum of squares at most one of its terms.* In a linearly ordered ring, if
+$`\sum_i c_i^2 \le c_{i_0}^2`, then $`c_j = 0` for every $`j \ne i_0`: the squares are nonnegative,
+so those other than $`c_{i_0}^2` sum to at most $`0`, hence all vanish. -/
 theorem eq_zero_of_sum_mul_self_le {ι R : Type*} [Fintype ι] [Ring R] [LinearOrder R]
     [IsStrictOrderedRing R] {c : ι → R} {i₀ : ι} (h : ∑ i, c i * c i ≤ c i₀ * c i₀) {j : ι}
     (hj : j ≠ i₀) : c j = 0 := by
@@ -291,8 +303,8 @@ theorem forall_pos_or_exists_eq_zero_of_prod_range_nonneg {R : Type*} [CommSemir
   exact (mul_neg_of_pos_of_neg hlt hk₀).not_ge this
 
 /-- Along a sequence in a preordered, not necessarily associative ring with monotone addition
-satisfying `c * f k ≤ f (k + 1)` for `k ∈ Ico M m` (`M ≤ m`),
-`(c - 1) * ∑ j ∈ Ico M m, f j + f M ≤ f m`. -/
+satisfying $`c \cdot f(k) \le f(k + 1)` for $`k \in \operatorname{Ico}(M, m)` ($`M \le m`),
+{lean}`(c - 1) * ∑ j ∈ Ico M m, f j + f M ≤ f m`. -/
 theorem sub_one_mul_sum_Ico_add_le_of_mul_le {R : Type*} [NonAssocRing R] [Preorder R]
     [IsOrderedAddMonoid R] {f : ℕ → R} {c : R} {M m : ℕ} (hm : M ≤ m)
     (hstep : ∀ k ∈ Ico M m, c * f k ≤ f (k + 1)) :
@@ -304,11 +316,11 @@ theorem sub_one_mul_sum_Ico_add_le_of_mul_le {R : Type*} [NonAssocRing R] [Preor
   rw [← mul_sum, sum_Ico_sub f hm] at hle
   exact (add_le_add_left hle (f M)).trans_eq (sub_add_cancel (f m) (f M))
 
-/-- **Equality case of Bergström's inequality** (Sedrakyan's or Titu's lemma). In a linearly
-ordered semifield with `ExistsAddOfLE`, if `b > 0` on `s`, then
-`(∑ a i) ^ 2 / ∑ b i = ∑ a i ^ 2 / b i` if and only if `a` is a constant multiple of `b` on `s`.
-For empty `s` both sides are `0` and the condition holds. The inequality itself is
-`Finset.sq_sum_div_le_sum_sq_div`. -/
+/-- *Equality case of Bergström's inequality* (Sedrakyan's or Titu's lemma). In a linearly ordered
+semifield with {name}`ExistsAddOfLE`, if $`b > 0` on {lean}`s`, then
+$`\frac{\left(\sum a(i)\right)^2}{\sum b(i)} = \sum \frac{a(i)^2}{b(i)}` if and only if {lean}`a` is
+a constant multiple of {lean}`b` on {lean}`s`. For empty {lean}`s` both sides are $`0` and the
+condition holds. The inequality itself is {name}`Finset.sq_sum_div_le_sum_sq_div`. -/
 theorem sq_sum_div_eq_sum_sq_div_iff {ι K : Type*} [Semifield K] [LinearOrder K]
     [IsStrictOrderedRing K] [ExistsAddOfLE K] {s : Finset ι} {a b : ι → K}
     (hb : ∀ i ∈ s, 0 < b i) :
@@ -346,10 +358,10 @@ theorem sq_sum_div_eq_sum_sq_div_iff {ι K : Type*} [Semifield K] [LinearOrder K
       field_simp [(hb i hi).ne']
     rw [hA, hA2, mul_pow, sq (∑ i ∈ s, b i), mul_div_assoc, mul_self_div_self]
 
-/-- **Joint convexity of `x ^ 2 / u`.** For nonnegative weights `a` and `b` and positive `u`
-and `v`, `(a x + b y) ^ 2 / (a u + b v) ≤ a (x ^ 2 / u) + b (y ^ 2 / v)`. For positive weights
-this is the two-term case of Sedrakyan's lemma `Finset.sq_sum_div_le_sum_sq_div`; the weights may
-also vanish. -/
+/-- *Joint convexity of $`x^2 / u`.* For nonnegative weights {lean}`a` and {lean}`b` and positive
+{lean}`u` and {lean}`v`, $`(a x + b y)^2 / (a u + b v) \le a (x^2 / u) + b (y^2 / v)`. For positive
+weights this is the two-term case of Sedrakyan's lemma {name}`Finset.sq_sum_div_le_sum_sq_div`; the
+weights may also vanish. -/
 theorem mul_add_mul_sq_div_le {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {a b x y u v : K} (ha : 0 ≤ a) (hb : 0 ≤ b) (hu : 0 < u) (hv : 0 < v) :
     (a * x + b * y) ^ 2 / (a * u + b * v) ≤ a * (x ^ 2 / u) + b * (y ^ 2 / v) := by
@@ -362,9 +374,9 @@ theorem mul_add_mul_sq_div_le {K : Type*} [Field K] [LinearOrder K] [IsStrictOrd
     ring
   exact sub_nonneg.mp (he ▸ by positivity)
 
-/-- **Bipartition gap estimate for a zero-sum signed family.** If `∑ k ∈ S, L k = 0` with `L ≥ 0`
-on `p` and `L ≤ 0` on `¬p`, and `u i + δ ≤ u j` whenever `p i` and `¬p j`, then
-`∑ k ∈ S, L k * u k ≤ -(δ * ∑ k ∈ S with p k, L k)`. -/
+/-- *Bipartition gap estimate for a zero-sum signed family.* If {lean}`∑ k ∈ S, L k = 0` with
+$`L \ge 0` on {lean}`p` and $`L \le 0` on $`\neg p`, and $`u i + \delta \le u j` whenever $`p(i)`
+and $`\neg p j`, then {lean}`∑ k ∈ S, L k * u k ≤ -(δ * ∑ k ∈ S with p k, L k)`. -/
 theorem sum_mul_le_of_bipartition_gap {ι R : Type*} [CommRing R] [LinearOrder R]
     [IsOrderedRing R] {S : Finset ι} {p : ι → Prop} [DecidablePred p] {L u : ι → R} {δ : R}
     (hu : ∀ i ∈ S, ∀ j ∈ S, p i → ¬p j → u i + δ ≤ u j) (hsum : ∑ k ∈ S, L k = 0)

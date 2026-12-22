@@ -10,6 +10,8 @@ public import TauCeti.GroupTheory.Perm.Coxeter
 
 import Mathlib.Tactic.NoncommRing
 
+set_option doc.verso true
+
 /-!
 # Symmetric scalars in the presented nilHecke algebra
 
@@ -26,7 +28,7 @@ ring and every strand count, including zero, is allowed.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2, for polynomial commutation and the symmetric scalar structure of the nilHecke algebra.
 -/
 

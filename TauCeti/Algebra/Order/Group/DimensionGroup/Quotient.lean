@@ -10,51 +10,63 @@ public import TauCeti.Algebra.Order.Group.DimensionGroup.Basic
 public import TauCeti.Algebra.Order.Group.DimensionGroup.OrderIdeal
 import Mathlib.Order.Atoms
 import Mathlib.Tactic.Abel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotients of ordered abelian groups by order ideals
 
-For an order ideal `I` of a preordered abelian group `G`, the quotient group `G ⧸ I` carries a
-natural translation-invariant partial order defined by `[x] ≤ [y] ↔ ∃ h ∈ I, x ≤ y + h`. Order
-connectedness of `I` gives antisymmetry on `G ⧸ I`. Directly from the quotient order, every
-nonnegative class lifts to a nonnegative representative (`Quotient.exists_nonneg_mk_eq`), and upward
-directedness of `G` passes to `G ⧸ I` by surjectivity (`Quotient.isDirectedOrder`). Upward
-directedness of `I` lets quotient inequalities be witnessed by nonnegative elements of `I`
-(`Quotient.exists_nonneg_le_of_mk_le_mk`), so Riesz interpolation and unperforation descend
-(`Quotient.hasRieszInterpolation`, `Quotient.isUnperforated`, `Quotient.isDimensionGroup`).
+For an order ideal $`I` of a preordered abelian group $`G`, the quotient group $`G / I` carries a
+natural translation-invariant partial order defined by
+$`[x] \le [y] \iff \exists h \in I, x \le y + h`. Order connectedness of $`I` gives antisymmetry on
+$`G / I`. Directly from the quotient order, every nonnegative class lifts to a nonnegative
+representative
+({forward (full := TauCeti.OrderIdeal.Quotient.exists_nonneg_mk_eq)}`Quotient.exists_nonneg_mk_eq`),
+and upward directedness of $`G` passes to $`G / I` by surjectivity
+({forward (full := TauCeti.OrderIdeal.Quotient.isDirectedOrder)}`Quotient.isDirectedOrder`). Upward
+directedness of $`I` lets quotient inequalities be witnessed by nonnegative elements of $`I`
+({forward (full := TauCeti.OrderIdeal.Quotient.exists_nonneg_le_of_mk_le_mk)}`Quotient.exists_nonneg_le_of_mk_le_mk`),
+so Riesz interpolation and unperforation descend
+({forward (full := TauCeti.OrderIdeal.Quotient.hasRieszInterpolation)}`Quotient.hasRieszInterpolation`,
+{forward (full := TauCeti.OrderIdeal.Quotient.isUnperforated)}`Quotient.isUnperforated`,
+{forward (full := TauCeti.OrderIdeal.Quotient.isDimensionGroup)}`Quotient.isDimensionGroup`).
 
-We also establish the universal property of `G ⧸ I` (`Quotient.lift`), positive surjectivity and
-kernel exactness, the isomorphism criterion (`Quotient.liftOrderAddMonoidIso`), and the order
-isomorphism between order ideals of `G ⧸ I` and order ideals of `G` containing `I`
-(`orderIdealQuotientOrderIso`).
+We also establish the universal property of $`G / I` ({name}`Quotient.lift`), positive surjectivity
+and kernel exactness, the isomorphism criterion
+({forward (full := TauCeti.OrderIdeal.Quotient.liftOrderAddMonoidIso)}`Quotient.liftOrderAddMonoidIso`),
+and the order isomorphism between order ideals of $`G / I` and order ideals of $`G` containing $`I`
+({forward (full := TauCeti.OrderIdeal.orderIdealQuotientOrderIso)}`orderIdealQuotientOrderIso`).
 
 ## Main definitions
 
-* `TauCeti.OrderIdeal.instHasQuotient`: the quotient `G ⧸ I` by an order ideal `I`.
-* `TauCeti.OrderIdeal.Quotient.partialOrder`, `TauCeti.OrderIdeal.Quotient.isOrderedAddMonoid`:
-  the quotient partial order on `G ⧸ I`.
-* `TauCeti.OrderIdeal.Quotient.mk`: the canonical monotone homomorphism `G →+o G ⧸ I`.
-* `TauCeti.OrderIdeal.Quotient.lift` and `TauCeti.OrderIdeal.Quotient.liftOrderAddMonoidIso`:
-  universal property of `G ⧸ I` and the first isomorphism theorem for ordered abelian groups.
-* `TauCeti.OrderIdeal.orderIdealQuotientOrderIso`: order isomorphism
-  `OrderIdeal (G ⧸ I) ≃o Set.Ici I`.
+* {forward}`TauCeti.OrderIdeal.instHasQuotient`: the quotient $`G / I` by an order ideal $`I`.
+* {forward}`TauCeti.OrderIdeal.Quotient.partialOrder`,
+  {forward}`TauCeti.OrderIdeal.Quotient.isOrderedAddMonoid`: the quotient partial order on $`G / I`.
+* {forward}`TauCeti.OrderIdeal.Quotient.mk`: the canonical monotone homomorphism from $`G` to
+  $`G / I`.
+* {forward}`TauCeti.OrderIdeal.Quotient.lift` and
+  {forward}`TauCeti.OrderIdeal.Quotient.liftOrderAddMonoidIso`: universal property of $`G / I` and
+  the first isomorphism theorem for ordered abelian groups.
+* {forward}`TauCeti.OrderIdeal.orderIdealQuotientOrderIso`: order isomorphism
+  $`\operatorname{OrderIdeal}(G / I) \simeq_o \operatorname{Ici}(I)`.
 
 ## Main results
 
-* `TauCeti.OrderIdeal.Quotient.exists_nonneg_mk_eq`: every nonnegative element of `G ⧸ I` lifts
-  to a nonnegative element of `G`.
-* `TauCeti.OrderIdeal.Quotient.hasRieszInterpolation`,
-  `TauCeti.OrderIdeal.Quotient.isUnperforated`,
-  `TauCeti.OrderIdeal.Quotient.isDimensionGroup`: permanence of dimension-group axioms under
-  quotients by order ideals.
-* `TauCeti.OrderIdeal.isSimpleOrder_quotient_iff`: `G ⧸ I` has exactly two distinct order ideals
-  iff `I` is maximal among proper order ideals (`IsCoatom I`).
+* {forward}`TauCeti.OrderIdeal.Quotient.exists_nonneg_mk_eq`: every nonnegative element of $`G / I`
+  lifts to a nonnegative element of $`G`.
+* {forward}`TauCeti.OrderIdeal.Quotient.hasRieszInterpolation`,
+  {forward}`TauCeti.OrderIdeal.Quotient.isUnperforated`,
+  {forward}`TauCeti.OrderIdeal.Quotient.isDimensionGroup`: permanence of dimension-group axioms
+  under quotients by order ideals.
+* {forward}`TauCeti.OrderIdeal.isSimpleOrder_quotient_iff`: $`G / I` has exactly two distinct order
+  ideals iff $`I` is maximal among proper order ideals ({name}`IsCoatom` $`I`).
 
 ## References
 
-* K. R. Goodearl, *Partially ordered abelian groups with interpolation*, Mathematical Surveys
+* K. R. Goodearl, _Partially ordered abelian groups with interpolation_, Mathematical Surveys
   and Monographs 20, AMS, 1986, Chapters 1–2.
-* M. Rørdam, *Classification of nuclear C⋆-algebras*, Encyclopaedia of Mathematical Sciences
+* M. Rørdam, _Classification of nuclear C⋆-algebras_, Encyclopaedia of Mathematical Sciences
   126, Springer, 2002, §§1.4–1.5.
 -/
 
@@ -68,8 +80,8 @@ section QuotientDef
 
 variable {G : Type*} [AddCommGroup G] [LE G]
 
-/-- The equivalence relation `x ≈ y ↔ -x + y ∈ I` associated to an order ideal `I`, chosen to
-be definitionally equal to the `AddSubgroup` quotient relation. -/
+/-- The equivalence relation $`x \approx y \leftrightarrow -x + y \in I` associated to an order
+ideal {lean}`I`, chosen to be definitionally equal to the {name}`AddSubgroup` quotient relation. -/
 @[expose] def quotientRel (I : OrderIdeal G) : Setoid G :=
   QuotientAddGroup.leftRel I.toAddSubgroup
 
@@ -78,7 +90,7 @@ theorem quotientRel_iff {I : OrderIdeal G} {x y : G} :
   rw [← Quotient.eq (r := I.quotientRel)]
   exact QuotientAddGroup.eq_iff_sub_mem
 
-/-- The quotient `G ⧸ I` of an ordered abelian group `G` by an order ideal `I`. -/
+/-- The quotient $`G / I` of an ordered abelian group {lean}`G` by an order ideal $`I`. -/
 instance instHasQuotient : HasQuotient G (OrderIdeal G) :=
   ⟨fun I ↦ Quotient I.quotientRel⟩
 
@@ -90,7 +102,7 @@ section AddCommGroup
 
 variable {G : Type*} [AddCommGroup G] [LE G]
 
-/-- The quotient abelian group structure on `G ⧸ I`, inherited from `G ⧸ I.toAddSubgroup`. -/
+/-- The quotient abelian group structure on $`G / I`, inherited from {lean}`G ⧸ I.toAddSubgroup`. -/
 instance addCommGroup (I : OrderIdeal G) : AddCommGroup (G ⧸ I) :=
   inferInstanceAs <| AddCommGroup (G ⧸ I.toAddSubgroup)
 
@@ -100,7 +112,8 @@ section Order
 
 variable {G : Type*} [AddCommGroup G] [Preorder G] [IsOrderedAddMonoid G]
 
-/-- The quotient order relation on `G ⧸ I`, defined by `[x] ≤ [y] ↔ ∃ h ∈ I, x ≤ y + h`. -/
+/-- The quotient order relation on $`G / I`, defined by
+$`[x] \le [y] \iff \exists h \in I, x \le y + h`. -/
 instance le (I : OrderIdeal G) : LE (G ⧸ I) where
   le := Quotient.lift₂ (fun x y ↦ ∃ h ∈ I, x ≤ y + h) fun x₁ y₁ x₂ y₂ hx hy ↦
       propext <| by
@@ -114,8 +127,8 @@ instance le (I : OrderIdeal G) : LE (G ⧸ I) where
         add_mem (add_mem (neg_sub y₁ y₂ ▸ neg_mem hy') hhI) hx', ?_⟩
       exact le_of_eq_of_le (by abel) ((add_le_add_right hle (x₁ - x₂)).trans_eq (by abel))
 
-/-- The quotient partial order on `G ⧸ I`; antisymmetry follows from order-connectedness of
-`I`. -/
+/-- The quotient partial order on $`G / I`; antisymmetry follows from order-connectedness of
+{lean}`I`. -/
 instance partialOrder (I : OrderIdeal G) : PartialOrder (G ⧸ I) where
   le := (· ≤ ·)
   le_refl a := by
@@ -141,7 +154,7 @@ instance partialOrder (I : OrderIdeal G) : PartialOrder (G ⧸ I) where
     have hsub : x - y ∈ I := I.mem_of_le_of_le (neg_mem hh₂) hh₁ hlo hhi
     exact Quotient.sound (quotientRel_iff.2 hsub)
 
-/-- Translation invariance of the quotient partial order on `G ⧸ I`. -/
+/-- Translation invariance of the quotient partial order on $`G / I`. -/
 instance isOrderedAddMonoid (I : OrderIdeal G) : IsOrderedAddMonoid (G ⧸ I) where
   add_le_add_left a b hab c := by
     induction a using Quotient.inductionOn with | _ x =>
@@ -151,7 +164,7 @@ instance isOrderedAddMonoid (I : OrderIdeal G) : IsOrderedAddMonoid (G ⧸ I) wh
     have heq : y + h + z = y + z + h := by abel
     exact ⟨h, hh, (add_le_add hxy le_rfl).trans_eq heq⟩
 
-/-- The canonical monotone quotient homomorphism `G →+o G ⧸ I`. -/
+/-- The canonical monotone quotient homomorphism {lean}`G →+o G ⧸ I`. -/
 def mk (I : OrderIdeal G) : G →+o G ⧸ I where
   toAddMonoidHom := QuotientAddGroup.mk' I.toAddSubgroup
   monotone' _ _ hxy := ⟨0, zero_mem I, by simpa using hxy⟩
@@ -177,7 +190,7 @@ theorem mk_eq_mk_iff {I : OrderIdeal G} {x y : G} : mk I x = mk I y ↔ x - y �
 theorem mk_eq_zero_iff {I : OrderIdeal G} {x : G} : mk I x = 0 ↔ x ∈ I := by
   simpa [map_zero] using (mk_eq_mk_iff (I := I) (x := x) (y := 0))
 
-/-- Adding an element of `I` does not change the quotient class `mk I x`. -/
+/-- Adding an element of {lean}`I` does not change the quotient class {lean}`mk I x`. -/
 @[simp]
 theorem mk_add_of_mem {I : OrderIdeal G} {x h : G} (hh : h ∈ I) : mk I (x + h) = mk I x := by
   rw [map_add, mk_eq_zero_iff.2 hh, add_zero]
@@ -190,20 +203,20 @@ theorem mk_le_mk_iff {I : OrderIdeal G} {x y : G} :
     mk I x ≤ mk I y ↔ ∃ h ∈ I, x ≤ y + h := by
   exact Iff.rfl
 
-/-- Characterization of nonnegativity in `G ⧸ I`. -/
+/-- Characterization of nonnegativity in $`G / I`. -/
 theorem mk_nonneg_iff {I : OrderIdeal G} {x : G} :
     0 ≤ mk I x ↔ ∃ h ∈ I, 0 ≤ x + h := by
   simpa [map_zero] using (mk_le_mk_iff (I := I) (x := 0) (y := x))
 
-/-- Every nonnegative element of `G ⧸ I` lifts to a nonnegative element of `G`. -/
+/-- Every nonnegative element of $`G / I` lifts to a nonnegative element of {lean}`G`. -/
 theorem exists_nonneg_mk_eq (I : OrderIdeal G) {q : G ⧸ I} (hq : 0 ≤ q) :
     ∃ g : G, 0 ≤ g ∧ mk I g = q := by
   induction q using induction_on with | _ x =>
   obtain ⟨h, hhI, hx⟩ := mk_nonneg_iff.1 hq
   exact ⟨x + h, hx, mk_add_of_mem hhI⟩
 
-/-- Using directedness of `I`, an inequality `mk I x ≤ mk I y` is witnessed by a *nonnegative*
-element `h ∈ I` with `x ≤ y + h`. -/
+/-- Using directedness of {lean}`I`, an inequality {lean}`mk I x ≤ mk I y` is witnessed by a
+_nonnegative_ element $`h \in I` with $`x \le y + h`. -/
 theorem exists_nonneg_le_of_mk_le_mk {I : OrderIdeal G} {x y : G} (hxy : mk I x ≤ mk I y) :
     ∃ h ∈ I, 0 ≤ h ∧ x ≤ y + h := by
   obtain ⟨h, hhI, hle⟩ := mk_le_mk_iff.1 hxy
@@ -226,8 +239,8 @@ private theorem liftHom_mk (I : OrderIdeal G) (f : G →+o H) (hf : ∀ x ∈ I,
     liftHom I f hf (mk I x) = f x :=
   rfl
 
-/-- Universal property of `G ⧸ I`: a monotone homomorphism `f : G →+o H` vanishing on `I`
-factors uniquely through `mk I` as a monotone homomorphism `(G ⧸ I) →+o H`. -/
+/-- Universal property of $`G / I`: a monotone homomorphism {lean}`f : G →+o H` vanishing on
+{lean}`I` factors uniquely through {lean}`mk I` as a monotone homomorphism {lean}`(G ⧸ I) →+o H`. -/
 def lift (I : OrderIdeal G) (f : G →+o H) (hf : ∀ x ∈ I, f x = 0) :
     (G ⧸ I) →+o H where
   toAddMonoidHom := liftHom I f hf
@@ -249,7 +262,8 @@ theorem lift_comp_mk (I : OrderIdeal G) (f : G →+o H) (hf : ∀ x ∈ I, f x =
   ext x
   exact lift_mk I f hf x
 
-/-- Two monotone homomorphisms out of `G ⧸ I` agree when their compositions with `mk I` agree. -/
+/-- Two monotone homomorphisms out of $`G / I` agree when their compositions with {lean}`mk I`
+agree. -/
 @[ext 1100]
 theorem hom_ext {I : OrderIdeal G} ⦃f g : (G ⧸ I) →+o H⦄
     (h : f.comp (mk I) = g.comp (mk I)) : f = g := by
@@ -257,8 +271,8 @@ theorem hom_ext {I : OrderIdeal G} ⦃f g : (G ⧸ I) →+o H⦄
   induction q using induction_on with | _ x =>
   exact congrArg (fun φ : G →+o H ↦ φ x) h
 
-/-- `Quotient.lift` is injective whenever nonnegative elements in the image of `f` lift to
-nonnegative elements in the corresponding coset modulo `I`. -/
+/-- {name}`Quotient.lift` is injective whenever nonnegative elements in the image of {lean}`f` lift
+to nonnegative elements in the corresponding coset modulo {lean}`I`. -/
 theorem lift_injective (I : OrderIdeal G) (f : G →+o H) (hf : ∀ x ∈ I, f x = 0)
     (hlift : ∀ g : G, 0 ≤ f g → ∃ h ∈ I, 0 ≤ g + h) :
     Function.Injective (lift I f hf) := by
@@ -277,12 +291,12 @@ theorem lift_injective (I : OrderIdeal G) (f : G →+o H) (hf : ∀ x ∈ I, f x
     exact mk_nonneg_iff.2 (hlift (-x) (hfnx ▸ le_rfl))
   exact le_antisymm hle0 h0le
 
-/-- `Quotient.lift` is surjective when `f` is surjective. -/
+/-- {name}`Quotient.lift` is surjective when {lean}`f` is surjective. -/
 theorem lift_surjective (I : OrderIdeal G) (f : G →+o H) (hf : ∀ x ∈ I, f x = 0)
     (hsurj : Function.Surjective f) : Function.Surjective (lift I f hf) :=
   QuotientAddGroup.lift_surjective_of_surjective _ f.toAddMonoidHom hsurj hf
 
-/-- Canonical map between quotients `G ⧸ I →+o G ⧸ J` for `I ≤ J`. -/
+/-- Canonical map between quotients {lean}`G ⧸ I →+o G ⧸ J` for $`I \le J`. -/
 def factor {I J : OrderIdeal G} (hIJ : I ≤ J) : (G ⧸ I) →+o (G ⧸ J) :=
   lift I (mk J) fun _ hx ↦ mk_eq_zero_iff.2 (hIJ hx)
 
@@ -303,10 +317,10 @@ section LiftOrderAddMonoidIso
 variable {G H : Type*} [AddCommGroup G] [Preorder G] [IsOrderedAddMonoid G]
   [AddCommGroup H] [Preorder H] [IsOrderedAddMonoid H]
 
-/-- First isomorphism theorem for order ideals: if `f : G →+o H` is surjective, vanishes on `I`,
-and lifts nonnegative elements within every prescribed coset modulo `I` (`0 ≤ f g` implies
-`0 ≤ g + h` for some `h ∈ I`, which together with `hf` forces `ker f = I`), then `lift` is an
-ordered additive isomorphism `(G ⧸ I) ≃+o H`. -/
+/-- First isomorphism theorem for order ideals: if {lean}`f : G →+o H` is surjective, vanishes on
+{lean}`I`, and lifts nonnegative elements within every prescribed coset modulo {lean}`I`
+($`0 \le f g` implies $`0 \le g + h` for some $`h \in I`, which together with {lean}`hf` forces
+$`\ker f = I`), then {name}`lift` is an ordered additive isomorphism {lean}`(G ⧸ I) ≃+o H`. -/
 noncomputable def liftOrderAddMonoidIso (I : OrderIdeal G) (f : G →+o H)
     (hf : ∀ x ∈ I, f x = 0) (hsurj : Function.Surjective f)
     (hlift : ∀ g : G, 0 ≤ f g → ∃ h ∈ I, 0 ≤ g + h) :
@@ -413,7 +427,7 @@ section IdealCorrespondence
 
 variable {G : Type*} [AddCommGroup G] [Preorder G] [IsOrderedAddMonoid G]
 
-/-- Preimage of an order ideal of `G ⧸ I` along `Quotient.mk I`. -/
+/-- Preimage of an order ideal of $`G / I` along {lean}`Quotient.mk I`. -/
 def Quotient.comapIdeal (I : OrderIdeal G) (K : OrderIdeal (G ⧸ I)) : OrderIdeal G :=
   ofDirected (K.toAddSubgroup.comap (Quotient.mk I).toAddMonoidHom)
     (fun _ hx ↦ by
@@ -437,7 +451,7 @@ theorem Quotient.le_comapIdeal (I : OrderIdeal G) (K : OrderIdeal (G ⧸ I)) :
   intro x hx
   simp [Quotient.mk_eq_zero_iff.2 hx]
 
-/-- Image of an order ideal `J ≥ I` of `G` in the quotient `G ⧸ I`. -/
+/-- Image of an order ideal $`J \ge I` of {lean}`G` in the quotient $`G / I`. -/
 def Quotient.mapIdeal {I J : OrderIdeal G} (hIJ : I ≤ J) : OrderIdeal (G ⧸ I) where
   toAddSubgroup := J.toAddSubgroup.map (Quotient.mk I).toAddMonoidHom
   directedOn' := by
@@ -456,8 +470,8 @@ theorem Quotient.mem_mapIdeal {I J : OrderIdeal G} (hIJ : I ≤ J) {q : G ⧸ I}
     q ∈ Quotient.mapIdeal hIJ ↔ ∃ x ∈ J, Quotient.mk I x = q := by
   exact Iff.rfl
 
-/-- **Ideal correspondence theorem**: order ideals of `G ⧸ I` correspond order-isomorphically to
-order ideals of `G` containing `I`. -/
+/-- *Ideal correspondence theorem*: order ideals of $`G / I` correspond order-isomorphically to
+order ideals of {lean}`G` containing {lean}`I`. -/
 def orderIdealQuotientOrderIso (I : OrderIdeal G) :
     OrderIdeal (G ⧸ I) ≃o Set.Ici I where
   toFun K := ⟨Quotient.comapIdeal I K, Quotient.le_comapIdeal I K⟩
@@ -491,9 +505,10 @@ theorem orderIdealQuotientOrderIso_symm_apply (I : OrderIdeal G) (J : Set.Ici I)
     (orderIdealQuotientOrderIso I).symm J = Quotient.mapIdeal J.property := by
   rfl
 
-/-- In a preordered abelian group, the quotient `G ⧸ I` has `OrderIdeal (G ⧸ I)` simple (i.e.,
-exactly two distinct order ideals `⊥` and `⊤`) iff `I` is maximal among proper order ideals
-(`IsCoatom I`). -/
+/-- In a preordered abelian group, the quotient $`G / I` has {lean}`OrderIdeal (G ⧸ I)` simple
+(i.e., exactly two distinct order ideals {lean}`(⊥ : OrderIdeal (G ⧸ I))` and
+{lean}`(⊤ : OrderIdeal (G ⧸ I))`) iff {lean}`I` is maximal among proper order ideals
+({lean}`IsCoatom I`). -/
 theorem isSimpleOrder_quotient_iff (I : OrderIdeal G) :
     IsSimpleOrder (OrderIdeal (G ⧸ I)) ↔ IsCoatom I :=
   (orderIdealQuotientOrderIso I).isSimpleOrder_iff.trans Set.isSimpleOrder_Ici_iff_isCoatom

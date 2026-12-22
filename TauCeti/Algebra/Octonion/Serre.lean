@@ -9,71 +9,83 @@ public import TauCeti.Algebra.Lie.Presentation.Serre
 public import TauCeti.Algebra.Octonion.Derivation
 import TauCeti.Algebra.Lie.Sl2.Basic
 import TauCeti.LinearAlgebra.Matrix.Cartan.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Chevalley generators of type `G₂` in the derivations of the split octonions
+# Chevalley generators of type $`G_2` in the derivations of the split octonions
 
-`TauCeti/Algebra/Octonion/Derivation.lean` identifies the derivation algebra of the split
-octonions, as a module, with `𝔰𝔩₃ × R³ × R³`, through the special linear derivations
-`TauCeti.Octonion.slDerivation` and the two vector families `TauCeti.Octonion.upperDerivation`
-and `TauCeti.Octonion.lowerDerivation`. This file exhibits Chevalley generators of type `G₂` in it:
-three families `H`, `E`, `F` indexed by the two simple roots that satisfy Serre's relations for
-Mathlib's Cartan matrix `CartanMatrix.G₂`. The universal property of the Serre presentation then
-gives a homomorphism of Lie algebras
+{module}`TauCeti.Algebra.Octonion.Derivation` identifies the derivation algebra of the split
+octonions, as a module, with $`\mathfrak{sl}_3 \times R^3 \times R^3`, through the special linear
+derivations {name}`TauCeti.Octonion.slDerivation` and the two vector families
+{name}`TauCeti.Octonion.upperDerivation` and {name}`TauCeti.Octonion.lowerDerivation`. This file
+exhibits Chevalley generators of type $`G_2` in it: three families $`H`, $`E`, $`F` indexed by the
+two simple roots that satisfy Serre's relations for Mathlib's Cartan matrix {name}`CartanMatrix.G₂`.
+The universal property of the Serre presentation then gives a homomorphism of Lie algebras
 
-`TauCeti.Octonion.g₂ToDerivationLieAlgebra : LieAlgebra.g₂ →ₗ⁅R⁆ Der 𝕆`
+{forward_lean (ns := TauCeti.Octonion)}`g₂ToDerivationLieAlgebra : LieAlgebra.g₂ R →ₗ⁅R⁆ derivationLieAlgebra R (Octonion R)`
 
-from the split Lie algebra of type `G₂` presented by generators and relations. When `2` and `3`
-are invertible, the generators `E` and `F` generate `Der 𝕆`, so this homomorphism is surjective.
+from the split Lie algebra of type $`G_2` presented by generators and relations. When $`2` and $`3`
+are invertible, the generators $`E` and $`F` generate $`\operatorname{Der} \mathbb{O}`, so this
+homomorphism is surjective.
 
 The trace-zero diagonal matrices act diagonally on all three families: a diagonal matrix
-`diag(d₀, d₁, d₂)` acts on the upper vector derivation of the `i`-th basis vector by `dᵢ`, on the
-lower one by `-dᵢ`, and on the special linear derivation of the matrix unit `Eᵢⱼ` by `dᵢ - dⱼ`. The
-weights `±εᵢ` of the vector families are the six short roots of `G₂`, and the weights `εᵢ - εⱼ` of
-`𝔰𝔩₃` are the six long roots. The simple roots are the short root `α₁ = ε₁` and the long root
-`α₂ = ε₀ - ε₁` (indexing basis vectors from `0`), in Bourbaki's numbering, with
-`⟨α₂, α₁∨⟩ = -3` and `⟨α₁, α₂∨⟩ = -1`, the off-diagonal entries of `CartanMatrix.G₂`.
+$`\operatorname{diag}(d_0, d_1, d_2)` acts on the upper vector derivation of the $`i`-th basis
+vector by $`d_i`, on the lower one by $`-d_i`, and on the special linear derivation of the matrix
+unit $`E_{ij}` by $`d_i - d_j`. The weights $`\pm\varepsilon_i` of the vector families are the six
+short roots of $`G_2`, and the weights $`\varepsilon_i - \varepsilon_j` of $`\mathfrak{sl}_3` are
+the six long roots. The simple roots are the short root $`\alpha_1 = \varepsilon_1` and the long
+root $`\alpha_2 = \varepsilon_0 - \varepsilon_1` (indexing basis vectors from $`0`), in Bourbaki's
+numbering, with $`\langle\alpha_2, \alpha_1\lor\rangle = -3` and
+$`\langle\alpha_1, \alpha_2\lor\rangle = -1`, the off-diagonal entries of {name}`CartanMatrix.G₂`.
 Accordingly:
 
-* `E₁` is the upper vector derivation of `e₁`, and `F₁` is minus the lower one, so that
-  `⁅E₁, F₁⁆ = H₁` is the special linear derivation of `diag(-1, 2, -1)`;
-* `E₂` and `F₂` are the special linear derivations of the matrix units `E₀₁` and `E₁₀`, and `H₂` is
-  the special linear derivation of `diag(1, -1, 0)`.
+* $`E_1` is the upper vector derivation of $`e_1`, and $`F_1` is minus the lower one, so that
+  $`[E_1, F_1] = H_1` is the special linear derivation of $`\operatorname{diag}(-1, 2, -1)`;
+* $`E_2` and $`F_2` are the special linear derivations of the matrix units $`E_{01}` and $`E_{10}`,
+  and $`H_2` is the special linear derivation of $`\operatorname{diag}(1, -1, 0)`.
 
 Every relation is checked from the bracket formulas of the three families, over an arbitrary
 commutative ring. For generation, brackets of these root vectors give the upper and lower vector
-derivations of `e₀`, those of `e₂` up to the factor `2` coming from the cross product, and then
-every matrix unit of `𝔰𝔩₃` up to the factor `-3` from the bracket of an upper with a lower vector
-derivation; this is where `2` and `3` must be invertible.
+derivations of $`e_0`, those of $`e_2` up to the factor $`2` coming from the cross product, and then
+every matrix unit of $`\mathfrak{sl}_3` up to the factor $`-3` from the bracket of an upper with a
+lower vector derivation; this is where $`2` and $`3` must be invertible.
 
-Since `Der 𝕆` has rank `14`, the surjection shows that `LieAlgebra.g₂` has rank at least `14`
-(`TauCeti.Octonion.fourteen_le_rank_g₂`). Its injectivity in characteristic zero, which
-identifies `Der 𝕆` with `LieAlgebra.g₂`, is `TauCeti.Octonion.g₂ToDerivationLieAlgebra_injective`
-in `TauCeti/Algebra/Octonion/G2.lean`.
+Since $`\operatorname{Der} \mathbb{O}` has rank $`14`, the surjection shows that
+{name}`LieAlgebra.g₂` has rank at least $`14` ({forward}`TauCeti.Octonion.fourteen_le_rank_g₂`). Its
+injectivity in characteristic zero, which identifies $`\operatorname{Der} \mathbb{O}` with
+{name}`LieAlgebra.g₂`, is
+{name (scope := "TauCeti.Algebra.Octonion.G2")}`TauCeti.Octonion.g₂ToDerivationLieAlgebra_injective`
+in {module -checked}`TauCeti.Algebra.Octonion.G2`.
 
 ## Main definitions
 
-* `TauCeti.Octonion.cartanDerivation`, `TauCeti.Octonion.raisingDerivation` and
-  `TauCeti.Octonion.loweringDerivation`: the Chevalley generators `Hᵢ`, `Eᵢ`, `Fᵢ` in `Der 𝕆`.
-* `TauCeti.Octonion.g₂ToDerivationLieAlgebra`: the homomorphism `LieAlgebra.g₂ →ₗ⁅R⁆ Der 𝕆`
-  they determine.
+* {forward}`TauCeti.Octonion.cartanDerivation`, {forward}`TauCeti.Octonion.raisingDerivation` and
+  {forward}`TauCeti.Octonion.loweringDerivation`: the Chevalley generators $`H_i`, $`E_i`, $`F_i` in
+  $`\operatorname{Der} \mathbb{O}`.
+* {forward}`TauCeti.Octonion.g₂ToDerivationLieAlgebra`: the homomorphism of Lie algebras over $`R`
+  from {name}`LieAlgebra.g₂` to $`\operatorname{Der} \mathbb{O}` they determine.
 
 ## Main results
 
-* `TauCeti.Octonion.isSerreSystem`: the generators satisfy Serre's relations for
-  `CartanMatrix.G₂`.
-* `TauCeti.Octonion.lieSpan_range_raisingDerivation_union_range_loweringDerivation`: if `2` and
-  `3` are invertible, the raising and lowering generators generate `Der 𝕆`.
-* `TauCeti.Octonion.g₂ToDerivationLieAlgebra_surjective`: hence `Der 𝕆` is a quotient of
-  `LieAlgebra.g₂`.
-* `TauCeti.Octonion.fourteen_le_rank_g₂`: hence `LieAlgebra.g₂` has rank at least `14`.
+* {forward}`TauCeti.Octonion.isSerreSystem`: the generators satisfy Serre's relations for
+  {name}`CartanMatrix.G₂`.
+* {forward}`TauCeti.Octonion.lieSpan_range_raisingDerivation_union_range_loweringDerivation`: if
+  $`2` and $`3` are invertible, the raising and lowering generators generate
+  $`\operatorname{Der} \mathbb{O}`.
+* {forward}`TauCeti.Octonion.g₂ToDerivationLieAlgebra_surjective`: hence
+  $`\operatorname{Der} \mathbb{O}` is a quotient of {name}`LieAlgebra.g₂`.
+* {forward}`TauCeti.Octonion.fourteen_le_rank_g₂`: hence {name}`LieAlgebra.g₂` has rank at least
+  $`14`.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Lecture 22, where `𝔤₂` is
-  built as `𝔰𝔩₃ ⊕ W ⊕ W*` and compared with the derivations of the octonions.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IX, for the numbering of the
-  simple roots of `G₂`.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Lecture 22, where
+  $`\mathfrak{g}_2` is built as $`\mathfrak{sl}_3 \oplus W \oplus W^*` and compared with the
+  derivations of the octonions.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IX, for the numbering of the
+  simple roots of $`G_2`.
 -/
 
 public section
@@ -88,21 +100,22 @@ variable {R : Type*} [CommRing R]
 
 /-! ### The generators -/
 
-/-- **The Cartan generators of type `G₂` in `Der 𝕆`**: the special linear derivations of
-`diag(-1, 2, -1)`, the coroot of the short simple root, and of `diag(1, -1, 0)`, the coroot of the
-long simple root. -/
+/-- *The Cartan generators of type $`G_2` in $`\operatorname{Der} \mathbb{O}`*: the special linear
+derivations of $`\operatorname{diag}(-1, 2, -1)`, the coroot of the short simple root, and of
+$`\operatorname{diag}(1, -1, 0)`, the coroot of the long simple root. -/
 def cartanDerivation : Fin 2 → derivationLieAlgebra R (Octonion R) :=
   ![slDerivation (singleSubSingle 1 0 1 + singleSubSingle 1 2 1),
     slDerivation (singleSubSingle 0 1 1)]
 
-/-- **The raising generators of type `G₂` in `Der 𝕆`**: the upper vector derivation of the basis
-vector `e₁`, a root vector for the short simple root, and the special linear derivation of the
-matrix unit `E₀₁`, a root vector for the long simple root. -/
+/-- *The raising generators of type $`G_2` in $`\operatorname{Der} \mathbb{O}`*: the upper vector
+derivation of the basis vector $`e_1`, a root vector for the short simple root, and the special
+linear derivation of the matrix unit $`E_{01}`, a root vector for the long simple root. -/
 def raisingDerivation : Fin 2 → derivationLieAlgebra R (Octonion R) :=
   ![upperDerivation (Pi.single 1 1), slDerivation (single 0 1 (by decide) 1)]
 
-/-- **The lowering generators of type `G₂` in `Der 𝕆`**: minus the lower vector derivation of the
-basis vector `e₁`, and the special linear derivation of the matrix unit `E₁₀`. -/
+/-- *The lowering generators of type $`G_2` in $`\operatorname{Der} \mathbb{O}`*: minus the lower
+vector derivation of the basis vector $`e_1`, and the special linear derivation of the matrix unit
+$`E_{10}`. -/
 def loweringDerivation : Fin 2 → derivationLieAlgebra R (Octonion R) :=
   ![-lowerDerivation (Pi.single 1 1), slDerivation (single 1 0 (by decide) 1)]
 
@@ -127,9 +140,9 @@ def loweringDerivation : Fin 2 → derivationLieAlgebra R (Octonion R) :=
 
 /-! ### Serre's relations -/
 
-/-- The higher Serre relation `(ad E₁)⁴ E₂ = 0`: the iterated brackets run through the upper
-vector derivation of `e₀`, the lower one of `e₂` and the special linear derivation of `E₁₂`, and
-`E₁₂` kills `e₁`. -/
+/-- The higher Serre relation $`(ad E_1)^4 E_2 = 0`: the iterated brackets run through the upper
+vector derivation of $`e_0`, the lower one of $`e_2` and the special linear derivation of $`E_{12}`,
+and $`E_{12}` kills $`e_1`. -/
 private theorem ad_pow_raisingDerivation_zero :
     (LieAlgebra.ad R (derivationLieAlgebra R (Octonion R)) (raisingDerivation 0) ^ 3)
       ⁅raisingDerivation (R := R) 0, raisingDerivation 1⁆ = 0 := by
@@ -142,7 +155,8 @@ private theorem ad_pow_raisingDerivation_zero :
   ext i
   fin_cases i <;> simp [cross_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_three]
 
-/-- The higher Serre relation `(ad E₂)² E₁ = 0`: `E₀₁` sends `e₁` to `e₀` and kills `e₀`. -/
+/-- The higher Serre relation $`(ad E_2)^2 E_1 = 0`: $`E_{01}` sends $`e_1` to $`e_0` and kills
+$`e_0`. -/
 private theorem lie_raisingDerivation_one_lie_raisingDerivation_one_raisingDerivation_zero :
     ⁅raisingDerivation (R := R) 1, ⁅raisingDerivation (R := R) 1, raisingDerivation (R := R) 0⁆⁆ =
       0 := by
@@ -151,8 +165,8 @@ private theorem lie_raisingDerivation_one_lie_raisingDerivation_one_raisingDeriv
   ext i
   fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_three]
 
-/-- The higher Serre relation `(ad F₁)⁴ F₂ = 0`, the mirror image of
-`ad_pow_raisingDerivation_zero`. -/
+/-- The higher Serre relation $`(ad F_1)^4 F_2 = 0`, the mirror image of
+{name}`ad_pow_raisingDerivation_zero`. -/
 private theorem ad_pow_loweringDerivation_zero :
     (LieAlgebra.ad R (derivationLieAlgebra R (Octonion R)) (loweringDerivation 0) ^ 3)
       ⁅loweringDerivation (R := R) 0, loweringDerivation 1⁆ = 0 := by
@@ -169,8 +183,8 @@ private theorem ad_pow_loweringDerivation_zero :
   ext i
   fin_cases i <;> simp [cross_apply, dotProduct, Fin.sum_univ_three]
 
-/-- The higher Serre relation `(ad F₂)² F₁ = 0`, the mirror image of
-`lie_raisingDerivation_one_lie_raisingDerivation_one_raisingDerivation_zero`. -/
+/-- The higher Serre relation $`(ad F_2)^2 F_1 = 0`, the mirror image of
+{name}`lie_raisingDerivation_one_lie_raisingDerivation_one_raisingDerivation_zero`. -/
 private theorem lie_loweringDerivation_one_lie_loweringDerivation_one_loweringDerivation_zero :
     ⁅loweringDerivation (R := R) 1,
       ⁅loweringDerivation (R := R) 1, loweringDerivation (R := R) 0⁆⁆ = 0 := by
@@ -180,7 +194,7 @@ private theorem lie_loweringDerivation_one_lie_loweringDerivation_one_loweringDe
   ext i
   fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_three]
 
-/-- The Cartan generators of `Der 𝕆` commute. -/
+/-- The Cartan generators of $`\operatorname{Der} \mathbb{O}` commute. -/
 private theorem lie_cartanDerivation_cartanDerivation :
     ∀ i j, ⁅cartanDerivation (R := R) i, cartanDerivation (R := R) j⁆ = 0 := by
   simp only [Fin.forall_fin_two, cartanDerivation_zero, cartanDerivation_one,
@@ -189,7 +203,7 @@ private theorem lie_cartanDerivation_cartanDerivation :
     apply Subtype.ext <;> ext i j <;> fin_cases i <;> fin_cases j <;>
     simp [Ring.lie_def, Matrix.mul_apply, Matrix.single_apply]
 
-/-- `⁅Eᵢ, Fᵢ⁆ = Hᵢ` for the Chevalley generators of `Der 𝕆`. -/
+/-- $`[E_i, F_i] = H_i` for the Chevalley generators of $`\operatorname{Der} \mathbb{O}`. -/
 private theorem lie_raisingDerivation_loweringDerivation_self :
     ∀ i, ⁅raisingDerivation (R := R) i, loweringDerivation (R := R) i⁆ = cartanDerivation i := by
   simp only [Fin.forall_fin_two, cartanDerivation_zero, cartanDerivation_one,
@@ -198,7 +212,8 @@ private theorem lie_raisingDerivation_loweringDerivation_self :
   constructor <;> congr 1 <;> apply Subtype.ext <;> ext i j <;> fin_cases i <;> fin_cases j <;>
     norm_num [Ring.lie_def, Matrix.vecMulVec_apply]
 
-/-- `Eᵢ` and `Fⱼ` commute for `i ≠ j`, for the Chevalley generators of `Der 𝕆`. -/
+/-- $`E_i` and $`F_j` commute for $`i \ne j`, for the Chevalley generators of
+$`\operatorname{Der} \mathbb{O}`. -/
 private theorem lie_raisingDerivation_loweringDerivation_of_ne :
     ∀ i j, i ≠ j → ⁅raisingDerivation (R := R) i, loweringDerivation (R := R) j⁆ = 0 := by
   simp only [Fin.forall_fin_two, raisingDerivation_zero, raisingDerivation_one,
@@ -214,8 +229,8 @@ private theorem lie_raisingDerivation_loweringDerivation_of_ne :
     ext i
     fin_cases i <;> simp [Matrix.transpose_single]
 
-/-- `Eⱼ` is an eigenvector of `ad Hᵢ` of eigenvalue `G₂ᵢⱼ`, for the Chevalley generators of
-`Der 𝕆`. -/
+/-- $`E_j` is an eigenvector of $`ad H_i` of eigenvalue $`G_{2ij}`, for the Chevalley generators of
+$`\operatorname{Der} \mathbb{O}`. -/
 private theorem lie_cartanDerivation_raisingDerivation :
     ∀ i j, ⁅cartanDerivation (R := R) i, raisingDerivation (R := R) j⁆ =
     CartanMatrix.G₂ i j • raisingDerivation (R := R) j := by
@@ -231,8 +246,8 @@ private theorem lie_cartanDerivation_raisingDerivation :
     | (ext i
        fin_cases i <;> norm_num [CartanMatrix.G₂, Matrix.mulVec, dotProduct, Fin.sum_univ_three])
 
-/-- `Fⱼ` is an eigenvector of `ad Hᵢ` of eigenvalue `-G₂ᵢⱼ`, for the Chevalley generators of
-`Der 𝕆`. -/
+/-- $`F_j` is an eigenvector of $`ad H_i` of eigenvalue $`-G_{2ij}`, for the Chevalley generators of
+$`\operatorname{Der} \mathbb{O}`. -/
 private theorem lie_cartanDerivation_loweringDerivation :
     ∀ i j, ⁅cartanDerivation (R := R) i, loweringDerivation (R := R) j⁆ =
     -(CartanMatrix.G₂ i j • loweringDerivation (R := R) j) := by
@@ -248,8 +263,8 @@ private theorem lie_cartanDerivation_loweringDerivation :
     | (ext i
        fin_cases i <;> norm_num [CartanMatrix.G₂, Matrix.mulVec, dotProduct, Fin.sum_univ_three])
 
-/-- **The Chevalley generators of `Der 𝕆` satisfy Serre's relations of type `G₂`**, for Mathlib's
-Cartan matrix `CartanMatrix.G₂`, over every commutative ring. -/
+/-- *The Chevalley generators of $`\operatorname{Der} \mathbb{O}` satisfy Serre's relations of type
+$`G_2`*, for Mathlib's Cartan matrix {name}`CartanMatrix.G₂`, over every commutative ring. -/
 theorem isSerreSystem :
     IsSerreSystem R CartanMatrix.G₂ (cartanDerivation (R := R)) raisingDerivation
       loweringDerivation where
@@ -269,9 +284,9 @@ theorem isSerreSystem :
 
 /-! ### The homomorphism from the Serre algebra -/
 
-/-- **The homomorphism from the split Lie algebra of type `G₂` to `Der 𝕆`**, determined by the
-Chevalley generators of `TauCeti.Octonion.isSerreSystem` through the universal property of the
-Serre presentation. -/
+/-- *The homomorphism from the split Lie algebra of type $`G_2` to
+$`\operatorname{Der} \mathbb{O}`*, determined by the Chevalley generators of
+{name}`TauCeti.Octonion.isSerreSystem` through the universal property of the Serre presentation. -/
 noncomputable def g₂ToDerivationLieAlgebra :
     LieAlgebra.g₂ (R := R) →ₗ⁅R⁆ derivationLieAlgebra R (Octonion R) :=
   serreLift isSerreSystem
@@ -292,9 +307,10 @@ noncomputable def g₂ToDerivationLieAlgebra :
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-- A Lie subalgebra of `Der 𝕆` containing the special linear derivations of the off-diagonal
-matrix units contains every special linear derivation: brackets of opposite matrix units give the
-diagonal elements `Eᵢᵢ - Eⱼⱼ`, and these together span `𝔰𝔩₃`. -/
+/-- A Lie subalgebra of $`\operatorname{Der} \mathbb{O}` containing the special linear derivations
+of the off-diagonal matrix units contains every special linear derivation: brackets of opposite
+matrix units give the diagonal elements $`E_{ii} - E_{jj}`, and these together span
+$`\mathfrak{sl}_3`. -/
 private theorem slDerivation_mem {S : LieSubalgebra R (derivationLieAlgebra R (Octonion R))}
     (hsingle : ∀ i j (h : i ≠ j), slDerivation (single i j h (1 : R)) ∈ S)
     (M : LieAlgebra.SpecialLinear.sl (Fin 3) R) : slDerivation M ∈ S := by
@@ -316,11 +332,11 @@ private theorem slDerivation_mem {S : LieSubalgebra R (derivationLieAlgebra R (O
         exact S.lie_mem (hsingle' _ _ _ _) (hsingle _ _ _)
   rwa [← Subtype.ext hMM']
 
-/-- When `3` is invertible, a Lie subalgebra of `Der 𝕆` containing the upper and lower vector
-derivations of the three basis vectors is everything: the bracket of the upper vector derivation
-of `eᵢ` with the lower one of `eⱼ`, for `i ≠ j`, is `-3` times the special linear derivation of the
-matrix unit `Eᵢⱼ`, and every derivation is a sum of the three families
-(`TauCeti.Octonion.derivationOfTriple_surjective`). -/
+/-- When $`3` is invertible, a Lie subalgebra of $`\operatorname{Der} \mathbb{O}` containing the
+upper and lower vector derivations of the three basis vectors is everything: the bracket of the
+upper vector derivation of $`e_i` with the lower one of $`e_j`, for $`i \ne j`, is $`-3` times the
+special linear derivation of the matrix unit $`E_{ij}`, and every derivation is a sum of the three
+families ({name}`TauCeti.Octonion.derivationOfTriple_surjective`). -/
 theorem eq_top_of_upperDerivation_mem_of_lowerDerivation_mem [Invertible (3 : R)]
     {S : LieSubalgebra R (derivationLieAlgebra R (Octonion R))}
     (hu : ∀ i, upperDerivation (Pi.single i (1 : R)) ∈ S)
@@ -352,11 +368,13 @@ theorem eq_top_of_upperDerivation_mem_of_lowerDerivation_mem [Invertible (3 : R)
   rw [derivationOfTriple_apply]
   exact add_mem (slDerivation_mem hsingle M) (add_mem (hup u) (hlow t))
 
-/-- **The raising and lowering generators generate `Der 𝕆`** when `2` and `3` are invertible.
+/-- *The raising and lowering generators generate $`\operatorname{Der} \mathbb{O}`* when $`2` and
+$`3` are invertible.
 
-Brackets of the generators give the upper and lower vector derivations of `e₀`, and the bracket of
-two upper (lower) vector derivations gives twice the lower (upper) vector derivation of `e₂`. The
-vector derivations of all three basis vectors generate `Der 𝕆` once `3` is invertible. -/
+Brackets of the generators give the upper and lower vector derivations of $`e_0`, and the bracket of
+two upper (lower) vector derivations gives twice the lower (upper) vector derivation of $`e_2`. The
+vector derivations of all three basis vectors generate $`\operatorname{Der} \mathbb{O}` once $`3` is
+invertible. -/
 theorem lieSpan_range_raisingDerivation_union_range_loweringDerivation [Invertible (2 : R)]
     [Invertible (3 : R)] :
     LieSubalgebra.lieSpan R (derivationLieAlgebra R (Octonion R))
@@ -400,16 +418,16 @@ theorem lieSpan_range_raisingDerivation_union_range_loweringDerivation [Invertib
   · fin_cases i
     exacts [hl0, hl1, hl2]
 
-/-- **`Der 𝕆` is a quotient of the split Lie algebra of type `G₂`**: when `2` and `3` are
-invertible, `TauCeti.Octonion.g₂ToDerivationLieAlgebra` is surjective. -/
+/-- *$`\operatorname{Der} \mathbb{O}` is a quotient of the split Lie algebra of type $`G_2`*: when
+$`2` and $`3` are invertible, {name}`TauCeti.Octonion.g₂ToDerivationLieAlgebra` is surjective. -/
 theorem g₂ToDerivationLieAlgebra_surjective [Invertible (2 : R)] [Invertible (3 : R)] :
     Function.Surjective (g₂ToDerivationLieAlgebra (R := R)) :=
   serreLift_surjective isSerreSystem
     lieSpan_range_raisingDerivation_union_range_loweringDerivation
 
-/-- **The split Lie algebra of type `G₂` has rank at least `14`** over a commutative ring with the
-strong rank condition in which `2` and `3` are invertible, since it surjects onto the
-`14`-dimensional `Der 𝕆`. -/
+/-- *The split Lie algebra of type $`G_2` has rank at least $`14`* over a commutative ring with the
+strong rank condition in which $`2` and $`3` are invertible, since it surjects onto the
+$`14`-dimensional $`\operatorname{Der} \mathbb{O}`. -/
 theorem fourteen_le_rank_g₂ (R : Type*) [CommRing R] [StrongRankCondition R]
     [Invertible (2 : R)] [Invertible (3 : R)] :
     14 ≤ Module.rank R (LieAlgebra.g₂ (R := R)) := by

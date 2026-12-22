@@ -8,30 +8,34 @@ module
 public import Mathlib.Algebra.Order.Floor.Ring
 public import Mathlib.Order.Interval.Basic
 import Mathlib.Tactic.SplitIfs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unique integer in a nonempty interval
 
-The integers in a closed interval `[a, b]` of an ordered floor ring are those from `⌈a⌉` to
-`⌊b⌋`. So the interval contains exactly one integer precisely when `⌈a⌉ = ⌊b⌋`, and
-`uniqueInteger` returns that integer in this case and `none` otherwise. For a rational interval
-this is an exact, finite test.
+The integers in a closed interval $`[a, b]` of an ordered floor ring are those from
+$`\lceil a\rceil` to $`\lfloor b\rfloor`. So the interval contains exactly one integer precisely
+when $`\lceil a\rceil = \lfloor b\rfloor`, and
+{forward (full := NonemptyInterval.uniqueInteger)}`uniqueInteger` returns that integer in this case
+and {name}`none` otherwise. For a rational interval this is an exact, finite test.
 
 ## Main definitions
 
-* `NonemptyInterval.uniqueInteger I`: the unique integer in the interval `I`, if there is exactly
+* `NonemptyInterval.uniqueInteger I`: the unique integer in the interval $`I`, if there is exactly
   one.
 
 ## Main results
 
-* `NonemptyInterval.uniqueInteger_def`: the definition, restated.
-* `NonemptyInterval.uniqueInteger_eq_some_iff`: `I.uniqueInteger = some z` exactly when `z` is the
-  only integer in `I`.
-* `NonemptyInterval.uniqueInteger_eq_none_iff`: `I.uniqueInteger = none` exactly when `I` does not
-  contain exactly one integer.
-* `NonemptyInterval.uniqueInteger_mem`: a returned integer lies in `I`.
-* `NonemptyInterval.uniqueInteger_pure_intCast`: the singleton interval at an integer returns that
-  integer.
+* {forward}`NonemptyInterval.uniqueInteger_def`: the definition, restated.
+* {forward}`NonemptyInterval.uniqueInteger_eq_some_iff`: `I.uniqueInteger = some z` exactly when
+  $`z` is the only integer in $`I`.
+* {forward}`NonemptyInterval.uniqueInteger_eq_none_iff`: `I.uniqueInteger = none` exactly when $`I`
+  does not contain exactly one integer.
+* {forward}`NonemptyInterval.uniqueInteger_mem`: a returned integer lies in $`I`.
+* {forward}`NonemptyInterval.uniqueInteger_pure_intCast`: the singleton interval at an integer
+  returns that integer.
 -/
 
 public section
@@ -40,16 +44,17 @@ namespace NonemptyInterval
 
 variable {α : Type*} [Ring α] [LinearOrder α] [FloorRing α]
 
-/-- The unique integer in the closed interval `I`, if `I` contains exactly one integer: this is
-`⌈I.fst⌉` when `⌈I.fst⌉ = ⌊I.snd⌋`, and `none` otherwise. -/
+/-- The unique integer in the closed interval {lean}`I`, if {lean}`I` contains exactly one integer:
+this is {lean}`⌈I.fst⌉` when {lean}`⌈I.fst⌉ = ⌊I.snd⌋`, and {name}`none` otherwise. -/
 def uniqueInteger (I : NonemptyInterval α) : Option ℤ :=
   if ⌈I.fst⌉ = ⌊I.snd⌋ then some ⌈I.fst⌉ else none
 
-/-- `I.uniqueInteger` is `⌈I.fst⌉` when `⌈I.fst⌉ = ⌊I.snd⌋`, and `none` otherwise. -/
+/-- {lean}`I.uniqueInteger` is {lean}`⌈I.fst⌉` when {lean}`⌈I.fst⌉ = ⌊I.snd⌋`, and {name}`none`
+otherwise. -/
 theorem uniqueInteger_def (I : NonemptyInterval α) :
     I.uniqueInteger = if ⌈I.fst⌉ = ⌊I.snd⌋ then some ⌈I.fst⌉ else none := (rfl)
 
-/-- `I.uniqueInteger = some z` exactly when `z` is the only integer in `I`. -/
+/-- {lean}`I.uniqueInteger = some z` exactly when {lean}`z` is the only integer in {lean}`I`. -/
 theorem uniqueInteger_eq_some_iff {I : NonemptyInterval α} {z : ℤ} :
     I.uniqueInteger = some z ↔ (z : α) ∈ I ∧ ∀ w : ℤ, (w : α) ∈ I → w = z := by
   have hmem (w : ℤ) : (w : α) ∈ I ↔ ⌈I.fst⌉ ≤ w ∧ w ≤ ⌊I.snd⌋ := by
@@ -62,19 +67,19 @@ theorem uniqueInteger_eq_some_iff {I : NonemptyInterval α} {z : ℤ} :
   · refine ⟨nofun, fun ⟨hz, hu⟩ ↦ (h ?_).elim⟩
     exact (hu _ ⟨le_rfl, hz.1.trans hz.2⟩).trans (hu _ ⟨hz.1.trans hz.2, le_rfl⟩).symm
 
-/-- `I.uniqueInteger = none` exactly when `I` does not contain exactly one integer. -/
+/-- {lean}`I.uniqueInteger = none` exactly when {lean}`I` does not contain exactly one integer. -/
 theorem uniqueInteger_eq_none_iff {I : NonemptyInterval α} :
     I.uniqueInteger = none ↔ ¬ ∃! z : ℤ, (z : α) ∈ I := by
   rw [Option.eq_none_iff_forall_ne_some]
   simp only [ne_eq, uniqueInteger_eq_some_iff]
   exact ⟨fun h ⟨z, hz, hu⟩ ↦ h z ⟨hz, hu⟩, fun h z hz ↦ h ⟨z, hz.1, hz.2⟩⟩
 
-/-- An integer returned by `uniqueInteger` lies in the interval. -/
+/-- An integer returned by {name}`uniqueInteger` lies in the interval. -/
 theorem uniqueInteger_mem {I : NonemptyInterval α} {z : ℤ} (h : I.uniqueInteger = some z) :
     (z : α) ∈ I :=
   (uniqueInteger_eq_some_iff.1 h).1
 
-/-- The singleton interval at an integer `z` returns `z`. -/
+/-- The singleton interval at an integer {lean}`z` returns {lean}`z`. -/
 @[simp]
 theorem uniqueInteger_pure_intCast (z : ℤ) :
     (NonemptyInterval.pure (z : α)).uniqueInteger = some z := by

@@ -11,27 +11,29 @@ public import TauCeti.RingTheory.GradedAlgebra.Homogeneous.Quotient
 import TauCeti.Algebra.DirectSum.Component
 import TauCeti.RingTheory.TwoSidedIdeal.Homogeneous
 
+set_option doc.verso true
+
 /-!
 # Degrees in cyclotomic nilHecke algebras
 
-The cyclotomic nilHecke algebra inherits the integer grading with dots of degree two
-and divided differences of degree minus two. Its degree pieces are spanned by bounded
-dot monomials followed by reduced crossing products of exactly that degree. In particular,
-the grading is supported in the interval from `-2 * choose n 2` to `2 * n * (ℓ - 1)`.
-The bounds include zero strands and level zero and hold over every commutative ring.
+The cyclotomic nilHecke algebra inherits the integer grading with dots of degree two and divided
+differences of degree minus two. Its degree pieces are spanned by bounded dot monomials followed by
+reduced crossing products of exactly that degree. In particular, the grading is supported in the
+interval from {forward_lean}`-2 * (Nat.choose n 2 : ℤ)` to $`2 \cdot n \cdot (\mathcal{l} - 1)`. The
+bounds include zero strands and level zero and hold over every commutative ring.
 
 The finite homogeneous spanning sets supply the degreewise finite generation needed for
 cyclotomic graded dimensions. No independence of the bounded spanning family is claimed.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2, for the grading of nilHecke algebras.
 * S.-J. Kang and M. Kashiwara, *Categorification of highest weight modules via
   Khovanov–Lauda–Rouquier algebras*, §4, for cyclotomic quotients.
 
-The quotient grading uses `TwoSidedIdeal.homogeneous_span` and
-`TauCeti.GradedAlgebra.isInternal_map`, as in the coloured cyclotomic grading.
+The quotient grading uses {name}`TwoSidedIdeal.homogeneous_span` and
+{name}`TauCeti.GradedAlgebra.isInternal_map`, as in the coloured cyclotomic grading.
 -/
 
 public section
@@ -43,7 +45,7 @@ namespace TauCeti
 variable {R : Type*} [CommRing R] {n ℓ : ℕ}
 
 /-- The cyclotomic nilHecke ideal is homogeneous, since every generating dot power has
-degree `2 * ℓ`. -/
+degree $`2 \cdot \mathcal{l}`. -/
 theorem NilHeckeAlgebra.isHomogeneous_cyclotomicIdeal :
     (cyclotomicIdeal R n ℓ).asIdeal.IsHomogeneous (gradedPiece R n) := by
   rw [cyclotomicIdeal_def]
@@ -55,7 +57,7 @@ namespace CyclotomicNilHeckeAlgebra
 
 open NilHeckeAlgebra MvPolynomial
 
-/-- The image of the degree-`j` piece of the nilHecke algebra in its cyclotomic quotient. -/
+/-- The image of the degree-{lean}`j` piece of the nilHecke algebra in its cyclotomic quotient. -/
 def gradedPiece (R : Type*) [CommRing R] (n ℓ : ℕ) (j : ℤ) :
     Submodule R (CyclotomicNilHeckeAlgebra R n ℓ) :=
   (NilHeckeAlgebra.gradedPiece R n j).map mkAlgHom.toLinearMap

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Order.Group.Abs
 
+set_option doc.verso true
+
 /-!
 # Inequalities in lattice-ordered additive groups
 
@@ -56,7 +58,7 @@ theorem abs_inf_le_add (a b : E) : |a ⊓ b| ≤ |a| + |b| := by
 
 end TauCeti
 
-/-- If `y ∈ [0, x]`, then `2 • y - x` lies in the symmetric interval around zero. -/
+/-- If $`y \in [0, x]`, then $`2 \cdot y - x` lies in the symmetric interval around zero. -/
 theorem TauCeti.abs_two_nsmul_sub_le {E : Type*}
     [AddCommGroup E] [Lattice E] [IsOrderedAddMonoid E] {x y : E} (hy : 0 ≤ y) (hyx : y ≤ x) :
     |2 • y - x| ≤ x := by

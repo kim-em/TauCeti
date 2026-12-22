@@ -9,43 +9,50 @@ public import TauCeti.Algebra.NilHecke.Restriction.Socle
 public import TauCeti.Algebra.TensorProduct.External
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Coinvariant.Blocks
 import TauCeti.Algebra.NilHecke.Polynomial.Concatenation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The head of a parabolic nilHecke restriction is an outer tensor product
 
-Restrict the coinvariant module `L` of `n + m` strands to `NHₙ ⊗ NHₘ`, the first factor acting
-on the first `n` strands and the second on the last `m`. Splitting the variables into the first
-`n` and the last `m` gives a surjective algebra map
-`TauCeti.PolynomialCoinvariant.splitBlocks : L → L(n) ⊗ L(m)` onto the tensor product of the
-coinvariant algebras of `n` and of `m` variables. It intertwines the action of `NHₙ ⊗ NHₘ` with
-the outer tensor product action `a ⊗ b ↦ (a •) ⊗ (b •)` of `TauCeti.Algebra.TensorProduct.External`
-(`TauCeti.NilHeckeAlgebra.splitBlocks_smul`). This holds over every commutative ring.
+Restrict the coinvariant module $`L` of $`n + m` strands to $`\mathrm{NH}_n \otimes \mathrm{NH}_m`,
+the first factor acting on the first $`n` strands and the second on the last $`m`. Splitting the
+variables into the first $`n` and the last $`m` gives a surjective algebra map
+{name}`TauCeti.PolynomialCoinvariant.splitBlocks` $`: L \to L(n) \otimes L(m)` onto the tensor
+product of the coinvariant algebras of $`n` and of $`m` variables. It intertwines the action of
+$`\mathrm{NH}_n \otimes \mathrm{NH}_m` with the outer tensor product action
+$`a \otimes b \mapsto (a \cdot) \otimes (b \cdot)` of
+{module}`TauCeti.Algebra.TensorProduct.External`
+({forward}`TauCeti.NilHeckeAlgebra.splitBlocks_smul`). This holds over every commutative ring.
 
-Over a field, the outer tensor product `L(n) ⊠ L(m)` is a simple `NHₙ ⊗ NHₘ`-module, since each
-factor algebra acts through all linear endomorphisms of its coinvariant module. So the kernel of
-the splitting map is a maximal submodule; as the restriction has a unique maximal submodule, its
-Jacobson radical, that kernel is the radical. Hence the head of the restriction is
-`L(n) ⊠ L(m)` (`TauCeti.NilHeckeAlgebra.quotientJacobsonEquivTensorProduct`). This is the
-ungraded identification of the head in Kato's theorem; the grading shift `⟨-nm⟩` of the
+Over a field, the outer tensor product $`L(n) \boxtimes L(m)` is a simple
+$`\mathrm{NH}_n \otimes \mathrm{NH}_m`-module, since each factor algebra acts through all linear
+endomorphisms of its coinvariant module. So the kernel of the splitting map is a maximal submodule;
+as the restriction has a unique maximal submodule, its Jacobson radical, that kernel is the radical.
+Hence the head of the restriction is $`L(n) \boxtimes L(m)`
+({forward}`TauCeti.NilHeckeAlgebra.quotientJacobsonEquivTensorProduct`). This is the ungraded
+identification of the head in Kato's theorem; the grading shift $`\langle-nm\rangle` of the
 normalised modules and the identification of the socle are not treated here.
 
 ## Main definitions
 
-* `TauCeti.NilHeckeAlgebra.splitBlocksLinearMap`: the splitting map
-  `TauCeti.PolynomialCoinvariant.splitBlocks`, linear over `NHₙ ⊗ NHₘ`.
-* `TauCeti.NilHeckeAlgebra.quotientJacobsonEquivTensorProduct`: over a field, the head of the
-  restriction is isomorphic to `L(n) ⊠ L(m)`.
+* {forward}`TauCeti.NilHeckeAlgebra.splitBlocksLinearMap`: the splitting map
+  {name}`TauCeti.PolynomialCoinvariant.splitBlocks`, linear over
+  $`\mathrm{NH}_n \otimes \mathrm{NH}_m`.
+* {forward}`TauCeti.NilHeckeAlgebra.quotientJacobsonEquivTensorProduct`: over a field, the head of
+  the restriction is isomorphic to $`L(n) \boxtimes L(m)`.
 
 ## Main results
 
-* `TauCeti.NilHeckeAlgebra.isSimpleModule_outerTensor`: over a field, `L(n) ⊠ L(m)` is a
-  simple `NHₙ ⊗ NHₘ`-module.
-* `TauCeti.NilHeckeAlgebra.ker_splitBlocksLinearMap`: over a field, the kernel of the splitting
-  map is the Jacobson radical of the restriction.
+* {forward}`TauCeti.NilHeckeAlgebra.isSimpleModule_outerTensor`: over a field,
+  $`L(n) \boxtimes L(m)` is a simple $`\mathrm{NH}_n \otimes \mathrm{NH}_m`-module.
+* {forward}`TauCeti.NilHeckeAlgebra.ker_splitBlocksLinearMap`: over a field, the kernel of the
+  splitting map is the Jacobson radical of the restriction.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2 and Proposition 3.11, for Kato's theorem on parabolic restrictions.
 -/
 
@@ -81,7 +88,7 @@ private theorem splitBlocks_smul_of_mk_rename_mul_rename
     coinvariantRepresentation_mk, splitBlocks_mk_rename_mul_rename,
     BialgebraModule.smul_eq_tensorPairAction] using h p q
 
-/-- **The first block acts on the first factor.** -/
+/-- *The first block acts on the first factor.* -/
 theorem splitBlocks_blockMap_zero_smul (a : NilHeckeAlgebra R n)
     (q : PolynomialCoinvariant R (Fin (n + m))) :
     splitBlocks R n m (blockMap 0 n (n + m) (by omega) a • q) =
@@ -93,7 +100,7 @@ theorem splitBlocks_blockMap_zero_smul (a : NilHeckeAlgebra R n)
     Algebra.TensorProduct.External.tmul_smul_tmul, one_smul, smul_eq_coinvariantRepresentation,
     coinvariantRepresentation_mk]
 
-/-- **The last block acts on the second factor.** -/
+/-- *The last block acts on the second factor.* -/
 theorem splitBlocks_blockMap_last_smul (b : NilHeckeAlgebra R m)
     (q : PolynomialCoinvariant R (Fin (n + m))) :
     splitBlocks R n m (blockMap n m (n + m) (by omega) b • q) =
@@ -106,8 +113,9 @@ theorem splitBlocks_blockMap_last_smul (b : NilHeckeAlgebra R m)
     coinvariantRepresentation_mk]
 
 variable (R n m) in
-/-- The splitting map as a map of `NHₙ ⊗ NHₘ`-modules, from the restriction of the coinvariant
-module of `n + m` strands to the outer tensor product `L(n) ⊠ L(m)`. -/
+/-- The splitting map as a map of $`\mathrm{NH}_n \otimes \mathrm{NH}_m`-modules, from the
+restriction of the coinvariant module of $`n + m` strands to the outer tensor product
+$`L(n) \boxtimes L(m)`. -/
 def splitBlocksLinearMap : PolynomialCoinvariant R (Fin (n + m)) →ₗ[NilHeckeAlgebra R n ⊗[R]
     NilHeckeAlgebra R m] PolynomialCoinvariant R (Fin n) ⊗[R] PolynomialCoinvariant R (Fin m) :=
   Algebra.TensorProduct.linearMapOfFactors _ (splitBlocks R n m).toLinearMap
@@ -125,9 +133,9 @@ theorem coe_splitBlocksLinearMap : ⇑(splitBlocksLinearMap R n m) = splitBlocks
   rw [splitBlocksLinearMap, Algebra.TensorProduct.linearMapOfFactors_apply,
     AlgHom.toLinearMap_apply]
 
-/-- **The splitting map intertwines the actions of `NHₙ ⊗ NHₘ`**: by concatenation on the
-coinvariants of `n + m` variables, and by the outer tensor product action on
-`L(n) ⊗ L(m)`. -/
+/-- *The splitting map intertwines the actions of $`\mathrm{NH}_n \otimes \mathrm{NH}_m`*: by
+concatenation on the coinvariants of $`n + m` variables, and by the outer tensor product action on
+$`L(n) \otimes L(m)`. -/
 theorem splitBlocks_smul (z : NilHeckeAlgebra R n ⊗[R] NilHeckeAlgebra R m)
     (q : PolynomialCoinvariant R (Fin (n + m))) :
     splitBlocks R n m (z • q) = z • splitBlocks R n m q := by
@@ -137,17 +145,18 @@ theorem splitBlocks_smul (z : NilHeckeAlgebra R n ⊗[R] NilHeckeAlgebra R m)
 
 variable {K : Type*} [Field K]
 
-/-- **The outer tensor product of coinvariant modules is simple.** Over a field, `NHₙ ⊗ NHₘ`
-acts on `L(n) ⊠ L(m)` through all of its linear endomorphisms. -/
+/-- *The outer tensor product of coinvariant modules is simple.* Over a field,
+$`\mathrm{NH}_n \otimes \mathrm{NH}_m` acts on $`L(n) \boxtimes L(m)` through all of its linear
+endomorphisms. -/
 instance isSimpleModule_outerTensor :
     IsSimpleModule (NilHeckeAlgebra K n ⊗[K] NilHeckeAlgebra K m)
       (PolynomialCoinvariant K (Fin n) ⊗[K] PolynomialCoinvariant K (Fin m)) := by
   exact Algebra.TensorProduct.External.isSimpleModule_of_lsmul_surjective
     (coinvariant_lsmul_surjective n) (coinvariant_lsmul_surjective m)
 
-/-- **The kernel of the splitting map is the radical.** Over a field, the elements of the
-coinvariant module of `n + m` strands killed by the splitting map form the Jacobson radical of
-its restriction to `NHₙ ⊗ NHₘ`. -/
+/-- *The kernel of the splitting map is the radical.* Over a field, the elements of the
+coinvariant module of $`n + m` strands killed by the splitting map form the Jacobson radical of
+its restriction to $`\mathrm{NH}_n \otimes \mathrm{NH}_m`. -/
 theorem ker_splitBlocksLinearMap :
     LinearMap.ker (splitBlocksLinearMap K n m) =
       Module.jacobson (NilHeckeAlgebra K n ⊗[K] NilHeckeAlgebra K m)
@@ -159,9 +168,9 @@ theorem ker_splitBlocksLinearMap :
     (le_jacobson_tensorProduct_iff.2 hcoatom.1)).symm
 
 variable (K) in
-/-- **The head of the parabolic restriction is the outer tensor product.** Over a field, the
-quotient of the coinvariant module of `n + m` strands, restricted to `NHₙ ⊗ NHₘ`, by its Jacobson
-radical is isomorphic to `L(n) ⊠ L(m)`, by the splitting map. -/
+/-- *The head of the parabolic restriction is the outer tensor product.* Over a field, the quotient
+of the coinvariant module of $`n + m` strands, restricted to $`\mathrm{NH}_n \otimes \mathrm{NH}_m`,
+by its Jacobson radical is isomorphic to $`L(n) \boxtimes L(m)`, by the splitting map. -/
 def quotientJacobsonEquivTensorProduct :
     (PolynomialCoinvariant K (Fin (n + m)) ⧸
       Module.jacobson (NilHeckeAlgebra K n ⊗[K] NilHeckeAlgebra K m)

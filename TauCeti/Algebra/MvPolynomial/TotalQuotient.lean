@@ -11,6 +11,8 @@ public import TauCeti.RingTheory.Localization.TotalQuotient
 import TauCeti.Algebra.MvPolynomial.ZeroSumFree
 import TauCeti.Algebra.MonoidAlgebra.ZeroSumFree
 
+set_option doc.verso true
+
 /-!
 # Total quotients of multivariate polynomial semirings
 

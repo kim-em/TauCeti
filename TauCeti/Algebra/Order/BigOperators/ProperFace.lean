@@ -9,44 +9,51 @@ public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 public import Mathlib.Data.Finset.Lattice.Fold
 public import TauCeti.Algebra.BigOperators.ProperFace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounds on proper-face sums and the saving at the smallest coordinate
 
-For a finite index type `ι` and coefficients `c : Finset ι → R`, the *proper-face sum*
-`B_c(x) = ∑_{s ⊊ ι} c_s ∏_{i ∈ s} x_i` (`TauCeti.properFaceSum`) is a multiaffine polynomial
-in `x` whose top monomial `D(x) = ∏_i x_i` is missing. With nonnegative
-coefficients such sums are the error terms in Weibo Fu's weight-aspect multiplicity estimates,
-where weights `k : ι → ℕ` enter through `x = k + 1`, the dimension of
-`⊠_i Sym^{k_i}` being `D(k + 1)`. Because one coordinate is missing from every monomial, these
-errors save a factor against `D`: if `1 ≤ x_i` and `a ≤ x_i` for every `i`, then
-`a · B_c(x) ≤ (∑_{s ⊊ ι} c_s) · D(x)`. Taking `a = min_i x_i` gives the saving by the smallest
-coordinate, and on the diagonal `B_c(t, …, t) ≤ (∑_s c_s) t^(|ι| - 1)`.
+For a finite index type $`\iota` and coefficients $`c : \operatorname{Finset}(\iota) \to R`, the
+_proper-face sum_ $`B_c(x) = \sum_{s \subsetneq \iota} c_s \prod_{i \in s} x_i`
+({name}`TauCeti.properFaceSum`) is a multiaffine polynomial in $`x` whose top monomial
+$`D(x) = \prod_i x_i` is missing. With nonnegative coefficients such sums are the error terms in
+Weibo Fu's weight-aspect multiplicity estimates, where weights $`k : \iota \to \mathbb{N}` enter
+through $`x = k + 1`, the dimension of $`\boxtimes_i \operatorname{Sym}^{k_i}` being $`D(k + 1)`.
+Because one coordinate is missing from every monomial, these errors save a factor against $`D`: if
+$`1 \le x_i` and $`a \le x_i` for every $`i`, then
+$`a \cdot B_c(x) \le (\sum_{s \subsetneq \iota} c_s) \cdot D(x)`. Taking $`a = \min_i x_i` gives the
+saving by the smallest coordinate, and on the diagonal
+$`B_c(t, \ldots, t) \le (\sum_s c_s) t^{|\iota| - 1}`.
 
 ## Main definitions
 
-* `TauCeti.IsProperFaceBound c e`: the function `e` on weights `k : ι → ℕ` is controlled by
-  `c`, i.e. `|e k| ≤ B_c(k + 1)` for every `k`.
+* {forward}`TauCeti.IsProperFaceBound` of $`c` and $`e`: the function $`e` on weights
+  $`k : \iota \to \mathbb{N}` is controlled by $`c`, i.e. $`|e k| \le B_c(k + 1)` for every $`k`.
 
 ## Main results
 
-* `TauCeti.properFaceSum_nonneg`, `TauCeti.abs_properFaceSum_le`: nonnegativity and the
-  absolute-value majorant.
-* `TauCeti.mul_properFaceSum_le`, `TauCeti.properFaceSum_le_div_inf'`,
-  `TauCeti.properFaceSum_const_le`: the saving at the smallest coordinate and on the diagonal.
-* `TauCeti.IsProperFaceBound.add`, `TauCeti.IsProperFaceBound.sum`,
-  `TauCeti.IsProperFaceBound.of_mem_sum`,
-  `TauCeti.exists_isProperFaceBound_properFaceSum_natCast`:
+* {forward}`TauCeti.properFaceSum_nonneg`, {forward}`TauCeti.abs_properFaceSum_le`: nonnegativity
+  and the absolute-value majorant.
+* {forward}`TauCeti.mul_properFaceSum_le`, {forward}`TauCeti.properFaceSum_le_div_inf'`,
+  {forward}`TauCeti.properFaceSum_const_le`: the saving at the smallest coordinate and on the
+  diagonal.
+* {forward}`TauCeti.IsProperFaceBound.add`, {forward}`TauCeti.IsProperFaceBound.sum`,
+  {forward}`TauCeti.IsProperFaceBound.of_mem_sum`,
+  {forward}`TauCeti.exists_isProperFaceBound_properFaceSum_natCast`:
   closure of the controlled class under sums, common bounds for finite families, and control
   of proper-face sums in the unshifted weights.
 
-The definition and its order-free API are in `TauCeti.Algebra.BigOperators.ProperFace`, and the
-corresponding `MvPolynomial`, `TauCeti.properFacePolynomial`, is in
-`TauCeti.Algebra.MvPolynomial.ProperFace`.
+The definition and its order-free API are in {module}`TauCeti.Algebra.BigOperators.ProperFace`, and
+the corresponding {name (scope := "TauCeti.Algebra.MvPolynomial.ProperFace")}`MvPolynomial`,
+{name (scope := "TauCeti.Algebra.MvPolynomial.ProperFace")}`TauCeti.properFacePolynomial`, is in
+{module -checked}`TauCeti.Algebra.MvPolynomial.ProperFace`.
 
 ## References
 
-* Weibo Fu, *Sharp bounds for multiplicities of Bianchi modular forms*, Ann. of Math. 200
+* Weibo Fu, _Sharp bounds for multiplicities of Bianchi modular forms_, Ann. of Math. 200
   (2024), 123–152; arXiv:2201.11190, Theorem 1.2, Theorem 1.4 and §§6–7.
 -/
 
@@ -72,8 +79,9 @@ theorem properFaceSum_nonneg (hc : ∀ s ⊂ univ, 0 ≤ c s) (hx : ∀ i, 0 ≤
     0 ≤ properFaceSum c x := by
   simpa using properFaceSum_mono (c := 0) hc hx
 
-/-- The saving at a missing coordinate: for nonnegative coefficients `c`, if every `x_i ≥ 1` and
-`a ≤ x_i` for every `i`, then `a · B_c(x) ≤ (∑_{s ⊊ ι} c_s) · ∏_i x_i`. -/
+/-- The saving at a missing coordinate: for nonnegative coefficients {lean}`c`, if every
+$`x_i \ge 1` and $`a \le x_i` for every $`i`, then
+$`a \cdot B_c(x) \le (\sum_{s \subsetneq \iota} c_s) \cdot \prod_i x_i`. -/
 theorem mul_properFaceSum_le (hc : ∀ s ⊂ univ, 0 ≤ c s) (hx : ∀ i, 1 ≤ x i) {a : R}
     (ha : ∀ i, a ≤ x i) :
     a * properFaceSum c x ≤ (∑ s ∈ (univ : Finset ι).ssubsets, c s) * ∏ i, x i := by
@@ -89,8 +97,8 @@ theorem mul_properFaceSum_le (hc : ∀ s ⊂ univ, 0 ≤ c s) (hx : ∀ i, 1 ≤
     _ ≤ ∏ i, x i :=
         prod_le_prod_of_subset_of_one_le₀ (subset_univ _) (fun i _ ↦ hx₀ i) fun i _ _ ↦ hx i
 
-/-- On the diagonal `x = (t, …, t)` with `t ≥ 1`, a proper-face sum with nonnegative
-coefficients `c` is at most `(∑_{s ⊊ ι} c_s) t^(|ι| - 1)`. -/
+/-- On the diagonal $`x = (t, \ldots, t)` with $`t \ge 1`, a proper-face sum with nonnegative
+coefficients {lean}`c` is at most $`(\sum_{s \subsetneq \iota} c_s) t^{|\iota| - 1}`. -/
 theorem properFaceSum_const_le (hc : ∀ s ⊂ univ, 0 ≤ c s) {t : R} (ht : 1 ≤ t) :
     properFaceSum c (fun _ ↦ t) ≤
       (∑ s ∈ (univ : Finset ι).ssubsets, c s) * t ^ (Fintype.card ι - 1) := by
@@ -106,16 +114,17 @@ section Semifield
 
 variable [Semifield R] [LinearOrder R] [IsStrictOrderedRing R] {c : Finset ι → R} {x : ι → R}
 
-/-- The saving at a missing coordinate in divided form: for nonnegative coefficients `c`, if
-every `x_i ≥ 1` and `0 < a ≤ x_i` for every `i`, then `B_c(x) ≤ (∑_{s ⊊ ι} c_s) · ∏_i x_i / a`. -/
+/-- The saving at a missing coordinate in divided form: for nonnegative coefficients {lean}`c`, if
+every $`x_i \ge 1` and $`0 < a \le x_i` for every $`i`, then
+$`B_c(x) \le (\sum_{s \subsetneq \iota} c_s) \cdot \prod_i x_i / a`. -/
 theorem properFaceSum_le_div (hc : ∀ s ⊂ univ, 0 ≤ c s) (hx : ∀ i, 1 ≤ x i) {a : R}
     (ha₀ : 0 < a) (ha : ∀ i, a ≤ x i) :
     properFaceSum c x ≤ (∑ s ∈ (univ : Finset ι).ssubsets, c s) * (∏ i, x i) / a := by
   rw [le_div_iff₀ ha₀, mul_comm]
   exact mul_properFaceSum_le hc hx ha
 
-/-- The saving by the smallest coordinate: for nonnegative coefficients `c`, if every
-`x_i ≥ 1`, then `B_c(x) ≤ (∑_{s ⊊ ι} c_s) · ∏_i x_i / min_i x_i`. -/
+/-- The saving by the smallest coordinate: for nonnegative coefficients {lean}`c`, if every
+$`x_i \ge 1`, then $`B_c(x) \le (\sum_{s \subsetneq \iota} c_s) \cdot \prod_i x_i / \min_i x_i`. -/
 theorem properFaceSum_le_div_inf' [Nonempty ι] (hc : ∀ s ⊂ univ, 0 ≤ c s) (hx : ∀ i, 1 ≤ x i) :
     properFaceSum c x ≤
       (∑ s ∈ (univ : Finset ι).ssubsets, c s) * (∏ i, x i) / univ.inf' univ_nonempty x := by
@@ -143,8 +152,8 @@ section Bound
 
 variable [CommRing R] [LinearOrder R]
 
-/-- A function `e` of weights `k : ι → ℕ` is controlled by the proper-face coefficients `c` when
-`|e k| ≤ B_c(k + 1)` for every weight `k`. -/
+/-- A function {lean}`e` of weights $`k : \iota \to \mathbb{N}` is controlled by the proper-face
+coefficients {lean}`c` when $`|e k| \le B_c(k + 1)` for every weight $`k`. -/
 def IsProperFaceBound (c : Finset ι → R) (e : (ι → ℕ) → R) : Prop :=
   ∀ k : ι → ℕ, |e k| ≤ properFaceSum c (fun i ↦ (k i : R) + 1)
 
@@ -192,17 +201,16 @@ theorem of_mem_sum {α : Type*} {t : Finset α} {c : α → Finset ι → R} {e 
     exact single_le_sum (fun i hi ↦ hc i hi s hs) hj
 
 /-- The saving at a missing coordinate for a controlled function: for nonnegative coefficients
-`c` and `0 ≤ a` with `a ≤ k_i + 1` for every `i`,
-`a · |e k| ≤ (∑_{s ⊊ ι} c_s) · ∏_i (k_i + 1)`. -/
+{lean}`c` and $`0 \le a` with $`a \le k_i + 1` for every $`i`,
+$`a \cdot |e k| \le (\sum_{s \subsetneq \iota} c_s) \cdot \prod_i (k_i + 1)`. -/
 theorem mul_abs_le (h : IsProperFaceBound c e) (hc : ∀ s ⊂ univ, 0 ≤ c s) {k : ι → ℕ} {a : R}
     (ha₀ : 0 ≤ a) (ha : ∀ i, a ≤ k i + 1) :
     a * |e k| ≤ (∑ s ∈ (univ : Finset ι).ssubsets, c s) * ∏ i, ((k i : R) + 1) :=
   (mul_le_mul_of_nonneg_left (h k) ha₀).trans
     (mul_properFaceSum_le hc (fun i ↦ by simp) ha)
 
-/-- At parallel weights `k = (n, …, n)` a function controlled by nonnegative coefficients `c`
-is at most
-`(∑_{s ⊊ ι} c_s) (n + 1)^(|ι| - 1)`. -/
+/-- At parallel weights $`k = (n, \ldots, n)` a function controlled by nonnegative coefficients
+{lean}`c` is at most $`(\sum_{s \subsetneq \iota} c_s) (n + 1)^{|\iota| - 1}`. -/
 theorem abs_const_le (h : IsProperFaceBound c e) (hc : ∀ s ⊂ univ, 0 ≤ c s) (n : ℕ) :
     |e fun _ ↦ n| ≤
       (∑ s ∈ (univ : Finset ι).ssubsets, c s) * ((n : R) + 1) ^ (Fintype.card ι - 1) :=
@@ -210,8 +218,8 @@ theorem abs_const_le (h : IsProperFaceBound c e) (hc : ∀ s ⊂ univ, 0 ≤ c s
 
 end IsProperFaceBound
 
-/-- For a nonempty index type, a constant function `b` is controlled by the single coefficient
-`|b|` at the empty face. -/
+/-- For a nonempty index type, a constant function {lean}`b` is controlled by the single coefficient
+$`|b|` at the empty face. -/
 theorem isProperFaceBound_const [Nonempty ι] (b : R) :
     IsProperFaceBound (Pi.single (∅ : Finset ι) |b|) fun _ ↦ b := fun _ ↦ by
   simp [properFaceSum_single, (univ_nonempty (α := ι)).ne_empty.symm]
@@ -220,8 +228,8 @@ variable [IsOrderedRing R]
 
 theorem isProperFaceBound_zero : IsProperFaceBound (0 : Finset ι → R) 0 := fun _ ↦ by simp
 
-/-- A proper-face sum evaluated at the unshifted weights `k`, with arbitrary signed coefficients,
-is controlled by nonnegative proper-face coefficients in `k + 1`. -/
+/-- A proper-face sum evaluated at the unshifted weights $`k`, with arbitrary signed coefficients,
+is controlled by nonnegative proper-face coefficients in $`k + 1`. -/
 theorem exists_isProperFaceBound_properFaceSum_natCast (c : Finset ι → R) :
     ∃ d : Finset ι → R, (∀ s, 0 ≤ d s) ∧
       IsProperFaceBound d fun k ↦ properFaceSum c fun i ↦ (k i : R) := by

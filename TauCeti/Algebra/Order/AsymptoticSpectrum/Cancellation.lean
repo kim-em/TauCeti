@@ -7,44 +7,52 @@ module
 
 public import TauCeti.Algebra.Order.AsymptoticSpectrum.AsymptoticPreorder
 import Mathlib.Analysis.SpecificLimits.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cancellation in closed Strassen preorders
 
-A Strassen preorder `le` is closed when it contains its own asymptotic preorder `asympLE le`.
-In a closed Strassen preorder three cancellation laws hold:
+A Strassen preorder $`\operatorname{le}` is closed when it contains its own asymptotic preorder
+{name}`TauCeti.asympLE` $`\operatorname{le}`. In a closed Strassen preorder three cancellation laws
+hold:
 
-* additive cancellation: `a + c ≤ b + c` implies `a ≤ b`;
-* multiplicative cancellation: `a * c ≤ b * c` implies `a ≤ b` when `c` is not below `0`;
-* if `n * a ≤ n * b + c` for every natural number `n`, then `a ≤ b`.
+* additive cancellation: $`a + c \le b + c` implies $`a \le b`;
+* multiplicative cancellation: $`a \cdot c \le b \cdot c` implies $`a \le b` when $`c` is not below
+  $`0`;
+* if $`n \cdot a \le n \cdot b + c` for every natural number $`n`, then $`a \le b`.
 
-The asymptotic preorder of any Strassen preorder is closed (`TauCeti.asympLE_asympLE`), so these
-laws hold for `asympLE le` with no closedness hypothesis on `le` (only that it is a Strassen
-preorder); this is `TauCeti.asympLE_cancel`. They are what lets one enlarge a closed Strassen
-preorder by a single new inequality while keeping the natural numbers ordered as in `ℕ`
-(`TauCeti.isStrassenPreorder_extendLE`), the step from which Strassen's duality theorem is built.
+The asymptotic preorder of any Strassen preorder is closed ({name}`TauCeti.asympLE_asympLE`), so
+these laws hold for {name}`TauCeti.asympLE` $`\operatorname{le}` with no closedness hypothesis on
+$`\operatorname{le}` (only that it is a Strassen preorder); this is
+{forward}`TauCeti.asympLE_cancel`. They are what lets one enlarge a closed Strassen preorder by a
+single new inequality while keeping the natural numbers ordered as in $`\mathbb{N}`
+({name (scope := "TauCeti.Algebra.Order.AsymptoticSpectrum.Extension")}`TauCeti.isStrassenPreorder_extendLE`),
+the step from which Strassen's duality theorem is built.
 
-The proofs take place in the ordered commutative semiring `IsStrassenPreorder.Classes`. Each law
-first gives a bound `xᴺ ≤ C(N) * yᴺ` with a constant `C(N) = C` or `C(N) = N + 1`, a factor that is
-subexponential in `N`, and closedness then gives `x ≤ y`.
+The proofs take place in the ordered commutative semiring
+{name (full := TauCeti.IsStrassenPreorder.Classes)}`IsStrassenPreorder.Classes`. Each law first
+gives a bound $`x^N \le C(N) \cdot y^N` with a constant $`C(N) = C` or $`C(N) = N + 1`, a factor
+that is subexponential in $`N`, and closedness then gives $`x \le y`.
 
 ## Main results
 
-* `TauCeti.IsStrassenPreorder.classes_le_of_add_le_add_right`,
-  `TauCeti.IsStrassenPreorder.classes_le_of_mul_le_mul_right` and
-  `TauCeti.IsStrassenPreorder.classes_le_of_forall_natCast_mul_le_add`: the three laws in the
-  semiring of classes of a closed Strassen preorder.
-* `TauCeti.IsStrassenPreorder.le_of_add_le_add_right`: additive cancellation.
-* `TauCeti.IsStrassenPreorder.le_of_mul_le_mul_right`: multiplicative cancellation.
-* `TauCeti.IsStrassenPreorder.le_of_forall_unaryCast_mul_le_add`: `n * a ≤ n * b + c` for all
-  `n` implies `a ≤ b`.
-* `TauCeti.asympLE_cancel`: the three laws for the asymptotic preorder.
+* {forward}`TauCeti.IsStrassenPreorder.classes_le_of_add_le_add_right`,
+  {forward}`TauCeti.IsStrassenPreorder.classes_le_of_mul_le_mul_right` and
+  {forward}`TauCeti.IsStrassenPreorder.classes_le_of_forall_natCast_mul_le_add`: the three laws in
+  the semiring of classes of a closed Strassen preorder.
+* {forward}`TauCeti.IsStrassenPreorder.le_of_add_le_add_right`: additive cancellation.
+* {forward}`TauCeti.IsStrassenPreorder.le_of_mul_le_mul_right`: multiplicative cancellation.
+* {forward}`TauCeti.IsStrassenPreorder.le_of_forall_unaryCast_mul_le_add`:
+  $`n \cdot a \le n \cdot b + c` for all $`n` implies $`a \le b`.
+* {forward}`TauCeti.asympLE_cancel`: the three laws for the asymptotic preorder.
 
 ## References
 
-* J. Zuiddam, *Algebraic complexity, asymptotic spectra and entanglement polytopes*, PhD thesis,
+* J. Zuiddam, _Algebraic complexity, asymptotic spectra and entanglement polytopes_, PhD thesis,
   University of Amsterdam, 2018, Lemma 2.4.
-* A. Wigderson and J. Zuiddam, *Asymptotic spectra: theory, applications and extensions*, 2022,
+* A. Wigderson and J. Zuiddam, _Asymptotic spectra: theory, applications and extensions_, 2022,
   Section 3.
 -/
 
@@ -63,8 +71,8 @@ include hP
 
 /-! ### Closedness in the classes -/
 
-/-- In the classes of a closed Strassen preorder, `x ≤ y` follows from one good exponent for each
-`ε > 0`: some `N ≥ 1` and `k ≤ ε N` with `xᴺ ≤ 2 ^ k * yᴺ`. -/
+/-- In the classes of a closed Strassen preorder, $`x \le y` follows from one good exponent for each
+$`\varepsilon > 0`: some $`N \ge 1` and $`k \le \varepsilon N` with $`x^N \le 2^k \cdot y^N`. -/
 private theorem classes_le_of_forall_exists_pow_le (hc : ∀ a b, asympLE le a b → le a b)
     {x y : hP.Classes}
     (h : ∀ ε > 0, ∃ N k : ℕ, 0 < N ∧ (k : ℝ) ≤ ε * N ∧ x ^ N ≤ 2 ^ k * y ^ N) : x ≤ y := by
@@ -76,8 +84,8 @@ private theorem classes_le_of_forall_exists_pow_le (hc : ∀ a b, asympLE le a b
   rw [← hP.toClasses_le_toClasses]
   simpa using h
 
-/-- In the classes of a closed Strassen preorder, a bound `xᴺ ≤ C * yᴺ` for every `N`, with a
-constant `C`, gives `x ≤ y`. -/
+/-- In the classes of a closed Strassen preorder, a bound $`x^N \le C \cdot y^N` for every $`N`,
+with a constant {lean}`C`, gives $`x \le y`. -/
 private theorem classes_le_of_forall_pow_le_mul (hc : ∀ a b, asympLE le a b → le a b)
     {x y : hP.Classes} (C : ℕ) (h : ∀ N : ℕ, x ^ N ≤ C * y ^ N) : x ≤ y := by
   refine hP.classes_le_of_forall_exists_pow_le hc fun ε hε => ?_
@@ -90,8 +98,8 @@ private theorem classes_le_of_forall_pow_le_mul (hc : ∀ a b, asympLE le a b �
   · refine mul_le_mul_of_nonneg_right ?_ (hP.zero_le _)
     exact_mod_cast Nat.lt_two_pow_self.le
 
-/-- In the classes of a closed Strassen preorder, a bound `xᴺ ≤ (N + 1) * yᴺ` for every `N` gives
-`x ≤ y`. -/
+/-- In the classes of a closed Strassen preorder, a bound $`x^N \le (N + 1) \cdot y^N` for every
+$`N` gives $`x \le y`. -/
 private theorem classes_le_of_forall_pow_le_succ_mul (hc : ∀ a b, asympLE le a b → le a b)
     {x y : hP.Classes} (h : ∀ N : ℕ, x ^ N ≤ (N + 1) * y ^ N) : x ≤ y := by
   refine hP.classes_le_of_forall_exists_pow_le hc fun ε hε => ?_
@@ -137,8 +145,8 @@ theorem classes_le_of_mul_le_mul_right (hc : ∀ a b, asympLE le a b → le a b)
       mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hr (hP.zero_le _)) (hP.zero_le _)
     _ = ((m * r : ℕ) : hP.Classes) * y ^ N := by push_cast; ring
 
-/-- In the classes of a closed Strassen preorder, `n * x ≤ n * y + z` for every `n` gives
-`x ≤ y`. -/
+/-- In the classes of a closed Strassen preorder, $`n \cdot x \le n \cdot y + z` for every $`n`
+gives $`x \le y`. -/
 theorem classes_le_of_forall_natCast_mul_le_add (hc : ∀ a b, asympLE le a b → le a b)
     {x y z : hP.Classes} (h : ∀ n : ℕ, (n : hP.Classes) * x ≤ n * y + z) : x ≤ y := by
   rcases eq_or_ne y 0 with rfl | hy
@@ -196,14 +204,14 @@ theorem classes_le_of_add_le_add_right (hc : ∀ a b, asympLE le a b → le a b)
 
 /-! ### Cancellation in a closed Strassen preorder -/
 
-/-- Additive cancellation in a closed Strassen preorder: `a + c ≤ b + c` implies `a ≤ b`. -/
+/-- Additive cancellation in a closed Strassen preorder: $`a + c \le b + c` implies $`a \le b`. -/
 theorem le_of_add_le_add_right (hc : ∀ a b, asympLE le a b → le a b) {a b c : R}
     (h : le (a + c) (b + c)) : le a b :=
   hP.toClasses_le_toClasses.1 <| hP.classes_le_of_add_le_add_right hc (z := hP.toClasses c) <| by
     simpa only [toClasses_add] using hP.toClasses_le_toClasses.2 h
 
-/-- Multiplicative cancellation in a closed Strassen preorder: `a * c ≤ b * c` implies `a ≤ b`
-when `c` is not below `0`. -/
+/-- Multiplicative cancellation in a closed Strassen preorder: $`a \cdot c \le b \cdot c` implies
+$`a \le b` when {lean}`c` is not below $`0`. -/
 theorem le_of_mul_le_mul_right (hc : ∀ a b, asympLE le a b → le a b) {a b c : R}
     (h : le (a * c) (b * c)) (hc0 : ¬ le c 0) : le a b := by
   refine hP.toClasses_le_toClasses.1 <| hP.classes_le_of_mul_le_mul_right hc
@@ -211,8 +219,8 @@ theorem le_of_mul_le_mul_right (hc : ∀ a b, asympLE le a b → le a b) {a b c 
     fun h0 => hc0 ?_
   rw [← hP.toClasses_le_toClasses, toClasses_zero, h0]
 
-/-- In a closed Strassen preorder, if `n * a ≤ n * b + c` for every natural number `n`, then
-`a ≤ b`. -/
+/-- In a closed Strassen preorder, if $`n \cdot a \le n \cdot b + c` for every natural number $`n`,
+then $`a \le b`. -/
 theorem le_of_forall_unaryCast_mul_le_add (hc : ∀ a b, asympLE le a b → le a b) {a b c : R}
     (h : ∀ n : ℕ, le (Nat.unaryCast n * a) (Nat.unaryCast n * b + c)) : le a b :=
   hP.toClasses_le_toClasses.1 <| hP.classes_le_of_forall_natCast_mul_le_add hc
@@ -224,9 +232,11 @@ end IsStrassenPreorder
 
 /-! ### Cancellation in the asymptotic preorder -/
 
-/-- Cancellation in the asymptotic preorder of a Strassen preorder: `a + c ≲ b + c` implies
-`a ≲ b`; `a * c ≲ b * c` implies `a ≲ b` when `c` is not below `0`; and if
-`n * a ≲ n * b + c` for every natural number `n`, then `a ≲ b`. -/
+/-- Cancellation in the asymptotic preorder of a Strassen preorder:
+{lean}`asympLE le (a + c) (b + c)` implies {lean}`asympLE le a b`;
+{lean}`asympLE le (a * c) (b * c)` implies {lean}`asympLE le a b` when {lean}`c` is not below $`0`;
+and if $`n \cdot a \lesssim n \cdot b + c` for every natural number $`n`, then
+{lean}`asympLE le a b`. -/
 theorem asympLE_cancel (hP : IsStrassenPreorder le) {a b c : R} :
     (asympLE le (a + c) (b + c) → asympLE le a b) ∧
       (asympLE le (a * c) (b * c) → ¬ le c 0 → asympLE le a b) ∧

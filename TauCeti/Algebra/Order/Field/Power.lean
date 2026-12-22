@@ -8,31 +8,34 @@ module
 public import Mathlib.Algebra.Order.Field.Power
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power bounds in ordered fields
 
 Bernoulli's inequality bounds powers of a base near one uniformly up to a given exponent.
 
-It also bounds how many natural powers of a base `0 ≤ a < 1` exceed a level `c > 0`: if
-`c < a ^ d`, then `d ≤ (1 - a)⁻¹ c⁻¹`, because `a ^ d (1 + (1 - a) d) ≤ (a (2 - a)) ^ d ≤ 1`. With
-`c = ε²` this bounds the dimensions `d` in which a product of `d` factors at most `a` can exceed
-`ε²`.
+It also bounds how many natural powers of a base $`0 \le a < 1` exceed a level $`c > 0`: if
+$`c < a^d`, then $`d \le (1 - a)^{-1} c^{-1}`, because
+$`a^d (1 + (1 - a) d) \le (a (2 - a))^d \le 1`. With $`c = \varepsilon^2` this bounds the dimensions
+$`d` in which a product of $`d` factors at most $`a` can exceed $`\varepsilon^2`.
 
 ## Main results
 
-* `TauCeti.one_sub_le_pow_of_le`: if `-1 ≤ c` and `1 - p / (N + 1) ≤ c` with `0 ≤ p`, then
-  `1 - p ≤ c ^ d` for every `d ≤ N + 1`.
-* `TauCeti.natCast_le_inv_one_sub_mul_inv_of_lt_pow`: for `0 ≤ a < 1` and `c > 0`, `c < a ^ d`
-  gives `d ≤ (1 - a)⁻¹ c⁻¹`.
+* {forward}`TauCeti.one_sub_le_pow_of_le`: if $`-1 \le c` and $`1 - p / (N + 1) \le c` with
+  $`0 \le p`, then $`1 - p \le c^d` for every $`d \le N + 1`.
+* {forward}`TauCeti.natCast_le_inv_one_sub_mul_inv_of_lt_pow`: for $`0 \le a < 1` and $`c > 0`,
+  $`c < a^d` gives $`d \le (1 - a)^{-1} c^{-1}`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- If the base is at least `1 - p / (N + 1)` and at least `-1`, then its powers with
-exponents up to `N + 1` are at least `1 - p` for nonnegative `p`. -/
+/-- If the base is at least $`1 - p / (N + 1)` and at least $`-1`, then its powers with
+exponents up to $`N + 1` are at least $`1 - p` for nonnegative {lean}`p`. -/
 theorem one_sub_le_pow_of_le {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
     {p c : 𝕜} {d N : ℕ} (hp : 0 ≤ p) (hdN : d ≤ N + 1)
     (hc : -1 ≤ c) (hbase : 1 - p / (N + 1) ≤ c) :
@@ -44,8 +47,8 @@ theorem one_sub_le_pow_of_le {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsS
   have hmul := mul_le_mul_of_nonneg_left (sub_le_sub_right hbase 1) (Nat.cast_nonneg d)
   exact (by linarith : 1 - p ≤ 1 + d * (c - 1)).trans (one_add_mul_sub_le_pow hc d)
 
-/-- For `0 ≤ a < 1` and `c > 0`, a natural power `a ^ d` exceeds `c` only when
-`d ≤ (1 - a)⁻¹ c⁻¹`. -/
+/-- For $`0 \le a < 1` and $`c > 0`, a natural power $`a^d` exceeds {lean}`c` only when
+$`d \le (1 - a)^{-1} c^{-1}`. -/
 theorem natCast_le_inv_one_sub_mul_inv_of_lt_pow {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜]
     [IsStrictOrderedRing 𝕜] {a c : 𝕜} (ha₀ : 0 ≤ a) (ha₁ : a < 1) (hc : 0 < c) {d : ℕ}
     (h : c < a ^ d) : (d : 𝕜) ≤ (1 - a)⁻¹ * c⁻¹ := by

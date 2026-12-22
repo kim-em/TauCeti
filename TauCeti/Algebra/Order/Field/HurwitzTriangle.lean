@@ -14,50 +14,55 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sharp reciprocal bounds and equality cases for hyperbolic pairs and triples
 
-For natural numbers `a, b, c` with `1/a + 1/b + 1/c < 1`, the deficit
-`1 - 1/a - 1/b - 1/c` is at least `1/42`, attained uniquely (up to permutation) at `{2, 3, 7}`,
-while every other triple with `1/a + 1/b + 1/c < 1` has deficit at least `1/24`, attained at
-`{2, 3, 8}`. Likewise, for natural numbers `a, b` with `1/a + 1/b < 1`, the pair deficit
-`1 - 1/a - 1/b` is at least `1/6`, attained uniquely at `{2, 3}`, while every other pair with
-`1/a + 1/b < 1` has deficit at least `1/4`, attained at `{2, 4}`. Because `1 / (0 : K) = 0` and
-`1 / (1 : K) = 1`, all bounds (`TauCeti.one_div_forty_two_le_hyperbolic_triangle_deficit`,
-`TauCeti.one_div_twenty_four_le_hyperbolic_triangle_deficit_of_ne`,
-`TauCeti.one_div_six_le_hyperbolic_pair_deficit`, and
-`TauCeti.one_div_four_le_hyperbolic_pair_deficit_of_ne`) and equality characterizations
-(`TauCeti.hyperbolic_triangle_deficit_eq_one_div_forty_two_iff` and
-`TauCeti.hyperbolic_pair_deficit_eq_one_div_six_iff`) hold for all natural numbers without
+For natural numbers $`a, b, c` with $`1/a + 1/b + 1/c < 1`, the deficit $`1 - 1/a - 1/b - 1/c` is at
+least $`1/42`, attained uniquely (up to permutation) at {lean}`({2, 3, 7} : Multiset ℕ)`, while
+every other triple with $`1/a + 1/b + 1/c < 1` has deficit at least $`1/24`, attained at
+{lean}`({2, 3, 8} : Multiset ℕ)`. Likewise, for natural numbers $`a, b` with $`1/a + 1/b < 1`, the
+pair deficit $`1 - 1/a - 1/b` is at least $`1/6`, attained uniquely at
+{lean}`({2, 3} : Multiset ℕ)`, while every other pair with $`1/a + 1/b < 1` has deficit at least
+$`1/4`, attained at {lean}`({2, 4} : Multiset ℕ)`. Because $`1 / (0 : K) = 0` and
+$`1 / (1 : K) = 1`, all bounds ({forward}`TauCeti.one_div_forty_two_le_hyperbolic_triangle_deficit`,
+{forward}`TauCeti.one_div_twenty_four_le_hyperbolic_triangle_deficit_of_ne`,
+{forward}`TauCeti.one_div_six_le_hyperbolic_pair_deficit`, and
+{forward}`TauCeti.one_div_four_le_hyperbolic_pair_deficit_of_ne`) and equality characterizations
+({forward}`TauCeti.hyperbolic_triangle_deficit_eq_one_div_forty_two_iff` and
+{forward}`TauCeti.hyperbolic_pair_deficit_eq_one_div_six_iff`) hold for all natural numbers without
 lower-bound hypotheses on the indices.
 
 Applied to ramification indices and Fuchsian orbifold signatures, these bounds and second-smallest
-deficit gaps give Hurwitz's sharp `84(g - 1)` bound, Siegel's `π/21` minimal-covolume theorem and
-its `(0; 2, 3, 7)` uniqueness, and the `π/3` minimal-covolume theorem and `(0; 2, 3; 1)` uniqueness
-for cusped Fuchsian groups.
+deficit gaps give Hurwitz's sharp $`84(g - 1)` bound, Siegel's $`\pi/21` minimal-covolume theorem
+and its $`(0; 2, 3, 7)` uniqueness, and the $`\pi/3` minimal-covolume theorem and $`(0; 2, 3; 1)`
+uniqueness for cusped Fuchsian groups.
 
 All lower bounds are stated in an arbitrary linearly ordered field, while the equality
 characterizations hold in any characteristic-zero division ring.
 
 ## Main results
 
-* `TauCeti.one_div_forty_two_le_hyperbolic_triangle_deficit` and
-  `TauCeti.hyperbolic_triangle_deficit_eq_one_div_forty_two_iff`: sharp `1/42` lower bound and
-  `{2, 3, 7}` uniqueness for hyperbolic triples, with
-  `TauCeti.one_div_twenty_four_le_hyperbolic_triangle_deficit_of_ne` giving the `1/24` bound away
-  from `{2, 3, 7}`.
-* `TauCeti.one_div_six_le_hyperbolic_pair_deficit` and
-  `TauCeti.hyperbolic_pair_deficit_eq_one_div_six_iff`: sharp `1/6` lower bound and `{2, 3}`
-  uniqueness for hyperbolic pairs, with `TauCeti.one_div_four_le_hyperbolic_pair_deficit_of_ne`
-  giving the `1/4` bound away from `{2, 3}`.
+* {forward}`TauCeti.one_div_forty_two_le_hyperbolic_triangle_deficit` and
+  {forward}`TauCeti.hyperbolic_triangle_deficit_eq_one_div_forty_two_iff`: sharp $`1/42` lower bound
+  and {lean}`({2, 3, 7} : Multiset ℕ)` uniqueness for hyperbolic triples, with
+  {forward}`TauCeti.one_div_twenty_four_le_hyperbolic_triangle_deficit_of_ne` giving the $`1/24`
+  bound away from {lean}`({2, 3, 7} : Multiset ℕ)`.
+* {forward}`TauCeti.one_div_six_le_hyperbolic_pair_deficit` and
+  {forward}`TauCeti.hyperbolic_pair_deficit_eq_one_div_six_iff`: sharp $`1/6` lower bound and
+  {lean}`({2, 3} : Multiset ℕ)` uniqueness for hyperbolic pairs, with
+  {forward}`TauCeti.one_div_four_le_hyperbolic_pair_deficit_of_ne` giving the $`1/4` bound away from
+  {lean}`({2, 3} : Multiset ℕ)`.
 
 ## References
 
-* C. L. Siegel, *Some remarks on discontinuous groups*, Ann. of Math. (2) 46 (1945), 708–718.
-* G. Martin, *The geometry and arithmetic of Kleinian groups*, Handbook of Group Actions, Vol. III,
+* C. L. Siegel, _Some remarks on discontinuous groups_, Ann. of Math. (2) 46 (1945), 708–718.
+* G. Martin, _The geometry and arithmetic of Kleinian groups_, Handbook of Group Actions, Vol. III,
   ALM 40 (2018), Theorems 2.1–2.2.
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, second edition, Exercise 3.18.
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, second edition, Exercise 3.18.
 -/
 
 public section
@@ -77,9 +82,9 @@ private theorem pair_deficit_eq_of_multiset_eq [DivisionRing K] [CharZero K] {a 
     _ = (1 - 1 / 2) + (1 - 1 / 3) - 1 := by rw [hsum]
     _ = 1 / 6 := by norm_num
 
-/-- Every pair `{a, b} ≠ {2, 3}` of natural numbers satisfying `1/a + 1/b < 1` has deficit
-`1 - 1/a - 1/b` at least `1/4`, read in any linearly ordered field. The bound `1/4` is attained at
-`{2, 4}`. -/
+/-- Every pair {lean}`({a, b} : Multiset ℕ) ≠ {2, 3}` of natural numbers satisfying $`1/a + 1/b < 1`
+has deficit $`1 - 1/a - 1/b` at least $`1/4`, read in any linearly ordered field. The bound $`1/4`
+is attained at {lean}`({2, 4} : Multiset ℕ)`. -/
 theorem one_div_four_le_hyperbolic_pair_deficit_of_ne
     [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {a b : ℕ} (hhyper : (1 : K) / a + 1 / b < 1) (hne : ({a, b} : Multiset ℕ) ≠ {2, 3}) :
@@ -105,8 +110,8 @@ theorem one_div_four_le_hyperbolic_pair_deficit_of_ne
   · calc (1 : K) / 4 ≤ 1 - 1 / (3 : ℕ) - 1 / (3 : ℕ) := by norm_num
       _ ≤ 1 - 1 / a - 1 / b := by gcongr; omega
 
-/-- Sharp numerical bound for a hyperbolic pair of natural numbers: if `1/a + 1/b < 1`, then
-`1/6 ≤ 1 - 1/a - 1/b`. Equality holds precisely at `{2, 3}`. -/
+/-- Sharp numerical bound for a hyperbolic pair of natural numbers: if $`1/a + 1/b < 1`, then
+$`1/6 \le 1 - 1/a - 1/b`. Equality holds precisely at {lean}`({2, 3} : Multiset ℕ)`. -/
 theorem one_div_six_le_hyperbolic_pair_deficit
     [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {a b : ℕ} (hhyper : (1 : K) / a + 1 / b < 1) :
@@ -116,8 +121,8 @@ theorem one_div_six_le_hyperbolic_pair_deficit
   · exact (by norm_num : (1 : K) / 6 ≤ 1 / 4).trans
       (one_div_four_le_hyperbolic_pair_deficit_of_ne hhyper h)
 
-/-- For natural numbers `a, b`, the deficit `1 - 1/a - 1/b` equals `1/6` in a characteristic-zero
-division ring if and only if `{a, b} = {2, 3}`. -/
+/-- For natural numbers $`a, b`, the deficit $`1 - 1/a - 1/b` equals $`1/6` in a characteristic-zero
+division ring if and only if {lean}`({a, b} : Multiset ℕ) = {2, 3}`. -/
 theorem hyperbolic_pair_deficit_eq_one_div_six_iff [DivisionRing K] [CharZero K] {a b : ℕ} :
     (1 : K) - 1 / a - 1 / b = 1 / 6 ↔ ({a, b} : Multiset ℕ) = {2, 3} := by
   refine ⟨fun heq ↦ ?_, pair_deficit_eq_of_multiset_eq⟩
@@ -156,9 +161,9 @@ private theorem triangle_deficit_eq_of_multiset_eq [DivisionRing K] [CharZero K]
     _ = (1 - 1 / 2) + ((1 - 1 / 3) + (1 - 1 / 7)) - 1 - 1 := by rw [hsum]
     _ = 1 / 42 := by norm_num
 
-/-- Every triple `{a, b, c} ≠ {2, 3, 7}` of natural numbers satisfying `1/a + 1/b + 1/c < 1` has
-deficit `1 - 1/a - 1/b - 1/c` at least `1/24`, read in any linearly ordered field. The bound `1/24`
-is attained at `{2, 3, 8}`. -/
+/-- Every triple {lean}`({a, b, c} : Multiset ℕ) ≠ {2, 3, 7}` of natural numbers satisfying
+$`1/a + 1/b + 1/c < 1` has deficit $`1 - 1/a - 1/b - 1/c` at least $`1/24`, read in any linearly
+ordered field. The bound $`1/24` is attained at {lean}`({2, 3, 8} : Multiset ℕ)`. -/
 theorem one_div_twenty_four_le_hyperbolic_triangle_deficit_of_ne
     [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {a b c : ℕ} (hhyper : (1 : K) / a + 1 / b + 1 / c < 1)
@@ -207,8 +212,8 @@ theorem one_div_twenty_four_le_hyperbolic_triangle_deficit_of_ne
       _ ≤ _ := by gcongr; omega
 
 /-- The sharp numerical bound for a hyperbolic triple of natural numbers, read in a linearly
-ordered field: if `1/a + 1/b + 1/c < 1`, then `1/42 ≤ 1 - 1/a - 1/b - 1/c`. Equality holds
-precisely at `{2, 3, 7}`. -/
+ordered field: if $`1/a + 1/b + 1/c < 1`, then $`1/42 \le 1 - 1/a - 1/b - 1/c`. Equality holds
+precisely at {lean}`({2, 3, 7} : Multiset ℕ)`. -/
 theorem one_div_forty_two_le_hyperbolic_triangle_deficit
     [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {a b c : ℕ} (hhyper : (1 : K) / a + 1 / b + 1 / c < 1) :
@@ -218,8 +223,8 @@ theorem one_div_forty_two_le_hyperbolic_triangle_deficit
   · exact (by norm_num : (1 : K) / 42 ≤ 1 / 24).trans
       (one_div_twenty_four_le_hyperbolic_triangle_deficit_of_ne hhyper h)
 
-/-- For natural numbers `a, b, c`, the deficit `1 - 1/a - 1/b - 1/c` equals `1/42` in a
-characteristic-zero division ring if and only if `{a, b, c} = {2, 3, 7}`. -/
+/-- For natural numbers $`a, b, c`, the deficit $`1 - 1/a - 1/b - 1/c` equals $`1/42` in a
+characteristic-zero division ring if and only if {lean}`({a, b, c} : Multiset ℕ) = {2, 3, 7}`. -/
 theorem hyperbolic_triangle_deficit_eq_one_div_forty_two_iff
     [DivisionRing K] [CharZero K] {a b c : ℕ} :
     (1 : K) - 1 / a - 1 / b - 1 / c = 1 / 42 ↔ ({a, b, c} : Multiset ℕ) = {2, 3, 7} := by
@@ -231,7 +236,7 @@ theorem hyperbolic_triangle_deficit_eq_one_div_forty_two_iff
   by_contra hne
   linarith [one_div_twenty_four_le_hyperbolic_triangle_deficit_of_ne (K := ℚ) (by linarith) hne]
 
-/-- The triangle indices `(2, 3, 7)` attain the `1/42` bound. -/
+/-- The triangle indices $`(2, 3, 7)` attain the $`1/42` bound. -/
 theorem two_three_seven_deficit_eq_one_div_forty_two [DivisionRing K] [CharZero K] :
     (1 : K) - 1 / 2 - 1 / 3 - 1 / 7 = 1 / 42 := by
   norm_num

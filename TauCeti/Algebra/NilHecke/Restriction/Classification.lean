@@ -7,48 +7,55 @@ module
 
 public import TauCeti.Algebra.NilHecke.Restriction.GradedSimple
 public import TauCeti.Algebra.NilHecke.Restriction.OuterTensor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded simple modules over two nilHecke blocks
 
-Give `NHₙ ⊗ NHₘ` the unsigned total grading, with dots in degree `2` and crossings in degree
-`-2` in both blocks. The outer tensor product `Polₙ/Λₙ⁺Polₙ ⊗ Polₘ/Λₘ⁺Polₘ` of the two graded
-coinvariant modules, with the external action and the total grading, is the graded module
-`TauCeti.NilHeckeAlgebra.outerCoinvariantModule`. Shifting each factor down by `r(r-1)/2` gives
-the outer tensor product `L(n) ⊠ L(m)` of the normalised simple modules of Khovanov and Lauda;
-so the outer coinvariant module is `L(n) ⊠ L(m)` shifted up by `n(n-1)/2 + m(m-1)/2`.
+Give $`\mathrm{NH}_n \otimes \mathrm{NH}_m` the unsigned total grading, with dots in degree $`2` and
+crossings in degree $`-2` in both blocks. The outer tensor product
+$`\mathrm{Pol}_n/\Lambda_n^+\mathrm{Pol}_n \otimes \mathrm{Pol}_m/\Lambda_m^+\mathrm{Pol}_m` of the
+two graded coinvariant modules, with the external action and the total grading, is the graded module
+{forward}`TauCeti.NilHeckeAlgebra.outerCoinvariantModule`. Shifting each factor down by $`r(r-1)/2`
+gives the outer tensor product $`L(n) \boxtimes L(m)` of the normalised simple modules of Khovanov
+and Lauda; so the outer coinvariant module is $`L(n) \boxtimes L(m)` shifted up by
+$`n(n-1)/2 + m(m-1)/2`.
 
-Over a field, every simple object of the category of graded `NHₙ ⊗ NHₘ`-modules is isomorphic to
-a shift of the outer coinvariant module, and the outer coinvariant module is itself simple. This
-is the classification of graded simple modules over two blocks used in Kato's theorem on the
-restriction of `L(n + m)` to `NHₙ ⊗ NHₘ`: every graded composition factor of that restriction is
-a shift of `L(n) ⊠ L(m)`.
+Over a field, every simple object of the category of graded
+$`\mathrm{NH}_n \otimes \mathrm{NH}_m`-modules is isomorphic to a shift of the outer coinvariant
+module, and the outer coinvariant module is itself simple. This is the classification of graded
+simple modules over two blocks used in Kato's theorem on the restriction of $`L(n + m)` to
+$`\mathrm{NH}_n \otimes \mathrm{NH}_m`: every graded composition factor of that restriction is a
+shift of $`L(n) \boxtimes L(m)`.
 
-The proof follows the one for a single block. A graded simple module is bounded below; the
-crossings of both blocks kill its lowest piece, and the symmetric polynomials of positive degree
-in either block act by zero. A nonzero vector `v` of the lowest piece therefore gives the graded
-map `[p] ⊗ [q] ↦ (p(x) ⊗ q(x)) v` out of the outer coinvariant module, which is an isomorphism
-because both modules are simple. That map is `TauCeti.NilHeckeAlgebra.outerCoinvariantLift`,
-which is defined over every commutative ring.
+The proof follows the one for a single block. A graded simple module is bounded below; the crossings
+of both blocks kill its lowest piece, and the symmetric polynomials of positive degree in either
+block act by zero. A nonzero vector $`v` of the lowest piece therefore gives the graded map
+$`[p] \otimes [q] \mapsto (p(x) \otimes q(x)) v` out of the outer coinvariant module, which is an
+isomorphism because both modules are simple. That map is
+{forward}`TauCeti.NilHeckeAlgebra.outerCoinvariantLift`, which is defined over every commutative
+ring.
 
 ## Main results
 
-* `TauCeti.NilHeckeAlgebra.outerCoinvariantModule`: the graded outer coinvariant module.
-* `TauCeti.NilHeckeAlgebra.outerCoinvariantLift`: a vector killed by the crossings and the
+* {forward}`TauCeti.NilHeckeAlgebra.outerCoinvariantModule`: the graded outer coinvariant module.
+* {forward}`TauCeti.NilHeckeAlgebra.outerCoinvariantLift`: a vector killed by the crossings and the
   positive symmetric polynomials of both blocks gives a module map out of it, which
-  `TauCeti.NilHeckeAlgebra.isHomogeneous_outerCoinvariantLift` shows is graded when the vector is
-  homogeneous.
-* `TauCeti.NilHeckeAlgebra.simple_outerCoinvariantModule`: over a field it is a simple graded
-  module.
-* `TauCeti.NilHeckeAlgebra.exists_iso_shiftObj_outerCoinvariantModule`: **every graded simple
-  `NHₙ ⊗ NHₘ`-module is a shift of the outer coinvariant module**.
-* `TauCeti.NilHeckeAlgebra.isExhaustiveGradedSimpleFamily_outerCoinvariantModule`: the same
+  {forward}`TauCeti.NilHeckeAlgebra.isHomogeneous_outerCoinvariantLift` shows is graded when the
+  vector is homogeneous.
+* {forward}`TauCeti.NilHeckeAlgebra.simple_outerCoinvariantModule`: over a field it is a simple
+  graded module.
+* {forward}`TauCeti.NilHeckeAlgebra.exists_iso_shiftObj_outerCoinvariantModule`: *every graded
+  simple $`\mathrm{NH}_n \otimes \mathrm{NH}_m`-module is a shift of the outer coinvariant module*.
+* {forward}`TauCeti.NilHeckeAlgebra.isExhaustiveGradedSimpleFamily_outerCoinvariantModule`: the same
   statement in the language of exhaustive families of graded simples.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
-  §2.2 and Proposition 3.11, for the graded simple modules `L(n)` and Kato's theorem on
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
+  §2.2 and Proposition 3.11, for the graded simple modules $`L(n)` and Kato's theorem on
   parabolic restriction.
 -/
 
@@ -68,10 +75,11 @@ variable {R : Type u} [CommRing R] {n m : ℕ}
 /-! ### The graded outer coinvariant module -/
 
 variable (R n m) in
-/-- **The graded outer coinvariant module** `Polₙ/Λₙ⁺Polₙ ⊗ Polₘ/Λₘ⁺Polₘ` over `NHₙ ⊗ NHₘ`, with
-the external action and the total grading, the class of each variable having degree two. It is
-the outer tensor product `L(n) ⊠ L(m)` of the normalised simple modules shifted up by
-`n(n-1)/2 + m(m-1)/2`. -/
+/-- *The graded outer coinvariant module*
+$`\mathrm{Pol}_n/\Lambda_n^+\mathrm{Pol}_n \otimes \mathrm{Pol}_m/\Lambda_m^+\mathrm{Pol}_m` over
+$`\mathrm{NH}_n \otimes \mathrm{NH}_m`, with the external action and the total grading, the class of
+each variable having degree two. It is the outer tensor product $`L(n) \boxtimes L(m)` of the
+normalised simple modules shifted up by $`n(n-1)/2 + m(m-1)/2`. -/
 abbrev outerCoinvariantModule : GradedModuleCat (tensorProductGrading R n m).piece where
   carrier := PolynomialCoinvariant R (Fin n) ⊗[R] PolynomialCoinvariant R (Fin m)
   grading := (coinvariantGrading R n).tensorProduct (coinvariantGrading R m)
@@ -86,7 +94,7 @@ abbrev outerCoinvariantModule : GradedModuleCat (tensorProductGrading R n m).pie
       exact (coinvariantModule R m).gradedSMul
     exact ⟨fun {_ _ _ _} hc hx ↦ InternalGrading.tensorPairAction_mem_tensorProduct _ _ _ _ hc hx⟩
 
-/-- The outer coinvariant module is a finite graded module: it is generated by `1 ⊗ 1`. -/
+/-- The outer coinvariant module is a finite graded module: it is generated by $`1 \otimes 1`. -/
 theorem gradedFiniteModules_outerCoinvariantModule :
     gradedFiniteModules (tensorProductGrading R n m).piece (outerCoinvariantModule R n m) := by
   rw [gradedFiniteModules_iff]
@@ -155,7 +163,7 @@ variable (v : M)
   (hs₂ : ∀ s : MvPolynomial (Fin m) R, s.IsSymmetric → constantCoeff s = 0 →
     ((1 : NilHeckeAlgebra R n) ⊗ₜ[R] polynomialMap R m s) • v = 0)
 
-/-- The first-block lift `[p] ↦ (p(x) ⊗ 1) v`. -/
+/-- The first-block lift $`[p] \mapsto (p(x) \otimes 1) v`. -/
 private def firstLift : PolynomialCoinvariant R (Fin n) →ₗ[R] M :=
   letI := moduleLeft (k := R) (A := NilHeckeAlgebra R n) (B := NilHeckeAlgebra R m) M
   haveI := moduleLeftIsScalarTower (k := R) (A := NilHeckeAlgebra R n)
@@ -169,7 +177,7 @@ private theorem firstLift_mk (p : MvPolynomial (Fin n) R) :
   let _ := moduleLeft (k := R) (A := NilHeckeAlgebra R n) (B := NilHeckeAlgebra R m) M
   rw [firstLift, LinearMap.restrictScalars_apply, coinvariantLift_mk, smul_moduleLeft]
 
-/-- The second-block lift `[q] ↦ (1 ⊗ q(x)) w`. -/
+/-- The second-block lift $`[q] \mapsto (1 \otimes q(x)) w`. -/
 private def secondLift (w : M)
     (hd : ∀ r : Fin (m - 1), ((1 : NilHeckeAlgebra R n) ⊗ₜ[R] d (R := R) r) • w = 0)
     (hs : ∀ s : MvPolynomial (Fin m) R, s.IsSymmetric → constantCoeff s = 0 →
@@ -191,7 +199,7 @@ private theorem secondLift_mk (w : M)
   let _ := moduleRight (k := R) (A := NilHeckeAlgebra R n) (B := NilHeckeAlgebra R m) M
   rw [secondLift, LinearMap.restrictScalars_apply, coinvariantLift_mk, smul_moduleRight]
 
-/-- The values of the first-block lift are killed by everything killing `v` in the second
+/-- The values of the first-block lift are killed by everything killing {lean}`v` in the second
 block. -/
 private theorem one_tmul_smul_firstLift {b : NilHeckeAlgebra R m}
     (hb : ((1 : NilHeckeAlgebra R n) ⊗ₜ[R] b) • v = 0)
@@ -200,7 +208,7 @@ private theorem one_tmul_smul_firstLift {b : NilHeckeAlgebra R m}
   obtain ⟨p, rfl⟩ := mk_surjective c
   rw [firstLift_mk, ← tmul_one_smul_one_tmul_smul_comm, hb, smul_zero]
 
-/-- The bilinear map `([p], [q]) ↦ (p(x) ⊗ q(x)) v` on the two coinvariant modules. -/
+/-- The bilinear map $`([p], [q]) \mapsto (p(x) \otimes q(x)) v` on the two coinvariant modules. -/
 private def outerCoinvariantBilin :
     PolynomialCoinvariant R (Fin n) →ₗ[R] PolynomialCoinvariant R (Fin m) →ₗ[R] M where
   toFun c := secondLift (firstLift v hd₁ hs₁ c)
@@ -259,11 +267,12 @@ private theorem outerCoinvariantBilin_right (b : NilHeckeAlgebra R m)
     simpa only [← mul_smul, Algebra.TensorProduct.tmul_mul_tmul, one_mul, mul_one] using h
 
 variable (n m) in
-/-- **A vector killed by the crossings and the positive symmetric polynomials of both blocks
-gives a map out of the outer coinvariant module.** A vector `v` of an `NHₙ ⊗ NHₘ`-module which
-is killed by every crossing of either block, and by every symmetric polynomial with zero constant
-coefficient in the dots of either block, gives the module map `[p] ⊗ [q] ↦ (p(x) ⊗ q(x)) v` out
-of `Polₙ/Λₙ⁺Polₙ ⊗ Polₘ/Λₘ⁺Polₘ`. -/
+/-- *A vector killed by the crossings and the positive symmetric polynomials of both blocks gives a
+map out of the outer coinvariant module.* A vector {lean}`v` of an
+$`\mathrm{NH}_n \otimes \mathrm{NH}_m`-module which is killed by every crossing of either block, and
+by every symmetric polynomial with zero constant coefficient in the dots of either block, gives the
+module map $`[p] \otimes [q] \mapsto (p(x) \otimes q(x)) v` out of
+$`\mathrm{Pol}_n/\Lambda_n^+\mathrm{Pol}_n \otimes \mathrm{Pol}_m/\Lambda_m^+\mathrm{Pol}_m`. -/
 def outerCoinvariantLift :
     PolynomialCoinvariant R (Fin n) ⊗[R] PolynomialCoinvariant R (Fin m) →ₗ[NilHeckeAlgebra R n ⊗[R]
       NilHeckeAlgebra R m] M :=
@@ -271,7 +280,7 @@ def outerCoinvariantLift :
     (outerCoinvariantBilin_left v hd₁ hd₂ hs₁ hs₂)
     (outerCoinvariantBilin_right v hd₁ hd₂ hs₁ hs₂)
 
-/-- The lift out of the outer coinvariant module evaluates the two dot polynomials on `v`. -/
+/-- The lift out of the outer coinvariant module evaluates the two dot polynomials on {lean}`v`. -/
 @[simp]
 theorem outerCoinvariantLift_mk_tmul_mk
     (p : MvPolynomial (Fin n) R) (q : MvPolynomial (Fin m) R) :
@@ -280,7 +289,7 @@ theorem outerCoinvariantLift_mk_tmul_mk
   rw [outerCoinvariantLift, linearMapOfFactors_apply, TensorProduct.lift.tmul,
     outerCoinvariantBilin_mk_mk]
 
-/-- The lift out of the outer coinvariant module sends the generator `1 ⊗ 1` to `v`. -/
+/-- The lift out of the outer coinvariant module sends the generator $`1 \otimes 1` to {lean}`v`. -/
 @[simp]
 theorem outerCoinvariantLift_one_tmul_one :
     outerCoinvariantLift n m v hd₁ hd₂ hs₁ hs₂ (1 ⊗ₜ[R] 1) = v := by
@@ -301,8 +310,9 @@ variable {M : GradedModuleCat (tensorProductGrading R n m).piece} {e : ℤ} {v :
     ((1 : NilHeckeAlgebra R n) ⊗ₜ[R] polynomialMap R m s) • v = 0)
 include hv
 
-/-- **The lift out of the outer coinvariant module is graded.** For a vector `v` of degree `e`
-of a graded `NHₙ ⊗ NHₘ`-module, the lift raises degrees by `e`. -/
+/-- *The lift out of the outer coinvariant module is graded.* For a vector {lean}`v` of degree
+{lean}`e` of a graded $`\mathrm{NH}_n \otimes \mathrm{NH}_m`-module, the lift raises degrees by
+{lean}`e`. -/
 theorem isHomogeneous_outerCoinvariantLift :
     LinearMap.IsHomogeneous (outerCoinvariantLift n m v hd₁ hd₂ hs₁ hs₂)
       (outerCoinvariantModule R n m).grading.piece M.grading.piece e := by
@@ -325,11 +335,12 @@ section Field
 
 variable {K : Type u} [Field K]
 
-/-- **Every graded simple module over two nilHecke blocks is a shift of the outer coinvariant
-module.** Over a field, a simple object of the category of graded `NHₙ ⊗ NHₘ`-modules is
-isomorphic to a shift of `Polₙ/Λₙ⁺Polₙ ⊗ Polₘ/Λₘ⁺Polₘ`; equivalently, to a shift of the outer
-tensor product `L(n) ⊠ L(m)` of the normalised simple modules of Khovanov and Lauda. No finiteness
-assumption is needed. -/
+/-- *Every graded simple module over two nilHecke blocks is a shift of the outer coinvariant
+module.* Over a field, a simple object of the category of graded
+$`\mathrm{NH}_n \otimes \mathrm{NH}_m`-modules is isomorphic to a shift of
+$`\mathrm{Pol}_n/\Lambda_n^+\mathrm{Pol}_n \otimes \mathrm{Pol}_m/\Lambda_m^+\mathrm{Pol}_m`;
+equivalently, to a shift of the outer tensor product $`L(n) \boxtimes L(m)` of the normalised simple
+modules of Khovanov and Lauda. No finiteness assumption is needed. -/
 theorem exists_iso_shiftObj_outerCoinvariantModule
     (M : GradedModuleCat.{u} (tensorProductGrading K n m).piece) [Simple M] :
     ∃ e : ℤ, Nonempty (M ≅ (outerCoinvariantModule K n m).shiftObj e) := by
@@ -365,8 +376,8 @@ theorem exists_iso_shiftObj_outerCoinvariantModule
   exact ⟨e, ⟨(asIso ψ).symm⟩⟩
 
 variable (K n m) in
-/-- **The graded simple modules over two nilHecke blocks are the shifts of the outer coinvariant
-module**, in the language of exhaustive families of graded simple modules. -/
+/-- *The graded simple modules over two nilHecke blocks are the shifts of the outer coinvariant
+module*, in the language of exhaustive families of graded simple modules. -/
 theorem isExhaustiveGradedSimpleFamily_outerCoinvariantModule :
     IsExhaustiveGradedSimpleFamily fun _ : Unit ↦
       (⟨outerCoinvariantModule K n m, gradedFiniteModules_outerCoinvariantModule⟩ :

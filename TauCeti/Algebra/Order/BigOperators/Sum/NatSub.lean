@@ -10,19 +10,24 @@ public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Data.Nat.Cast.Order.Basic
 import Mathlib.Algebra.Order.Group.Nat
 import Mathlib.Data.Fintype.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sums of differences of natural-valued functions
 
-If `c ≤ d` pointwise and `c ≠ d` (that is, `c < d` in the pointwise order) for functions from a
-finite type to the natural numbers, then the differences `d i - c i`, computed in a linearly
-ordered additive group with one, sum to at least `1`. Subtracting a nonzero `c ≤ d` from `d`
+If $`c \le d` pointwise and $`c \ne d` (that is, $`c < d` in the pointwise order) for functions from
+a finite type to the natural numbers, then the differences $`d(i) - c(i)`, computed in a linearly
+ordered additive group with one, sum to at least $`1`. Subtracting a nonzero $`c \le d` from $`d`
 decreases the sum of the values.
 
 ## Main results
 
-* `TauCeti.one_le_sum_sub_of_lt`: `1 ≤ ∑ i, ((d i : R) - c i)` for `c < d`.
-* `TauCeti.sum_tsub_lt_sum`: `∑ i, (d - c) i < ∑ i, d i` for `c ≤ d` with `c ≠ 0`.
+* {forward}`TauCeti.one_le_sum_sub_of_lt`: $`1 \le \sum_i (d(i) - c(i))` (computed in $`R`) for
+  $`c < d`.
+* {forward}`TauCeti.sum_tsub_lt_sum`: $`\sum_i (d - c)(i) < \sum_i d(i)` for $`c \le d` with
+  $`c \ne 0`.
 -/
 
 public section
@@ -31,8 +36,8 @@ namespace TauCeti
 
 open Finset
 
-/-- If `c ≤ d` pointwise and `c ≠ d` (that is, `c < d` in the pointwise order) on a finite index
-type, the differences `d i - c i` sum to at least `1`. -/
+/-- If $`c \le d` pointwise and $`c \ne d` (that is, $`c < d` in the pointwise order) on a finite
+index type, the differences $`d(i) - c(i)` sum to at least $`1`. -/
 theorem one_le_sum_sub_of_lt {R β : Type*} [AddCommGroupWithOne R] [LinearOrder R]
     [IsOrderedAddMonoid R] [ZeroLEOneClass R] [Fintype β] {c d : β → ℕ}
     (h : c < d) : 1 ≤ ∑ i, ((d i : R) - c i) := by
@@ -48,8 +53,8 @@ theorem one_le_sum_sub_of_lt {R β : Type*} [AddCommGroupWithOne R] [LinearOrder
     _ ≤ ∑ i, ((d i : R) - c i) :=
         single_le_sum (f := fun i => (d i : R) - c i) (fun i _ => hnn i) (mem_univ i₀)
 
-/-- Subtracting a nonzero function `c ≤ d` from `d`, pointwise in truncated subtraction on a finite
-index type, decreases the sum of the values. -/
+/-- Subtracting a nonzero function $`c \le d` from {lean}`d`, pointwise in truncated subtraction on
+a finite index type, decreases the sum of the values. -/
 theorem sum_tsub_lt_sum {β : Type*} [Fintype β] {c d : β → ℕ} (h : c ≤ d) (hc : c ≠ 0) :
     ∑ i, (d - c) i < ∑ i, d i := by
   obtain ⟨i, hi⟩ := Function.ne_iff.mp hc

@@ -9,27 +9,32 @@ public import Mathlib.Algebra.Group.Pi.Lemmas
 public import Mathlib.Algebra.Order.Group.Synonym
 public import Mathlib.Algebra.Order.Hom.Monoid
 public import Mathlib.Order.PiLex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate inclusions into a lexicographic product
 
-For a family `α i` of partially ordered types with a `1`, indexed by a linear order, two elements
-`Pi.mulSingle i a` and `Pi.mulSingle i b` of the lexicographic product `Lex (∀ i, α i)` differ at
-the coordinate `i` only, so they compare as `a` and `b` do. In particular, for a family of partially
-ordered monoids, the inclusion `a ↦ Pi.mulSingle i a` of the `i`-th factor into the lexicographic
-product is an injective ordered monoid homomorphism.
+For a family $`\alpha i` of partially ordered types with a $`1`, indexed by a linear order, two
+elements `Pi.mulSingle i a` and `Pi.mulSingle i b` of the lexicographic product `Lex (∀ i, α i)`
+differ at the coordinate $`i` only, so they compare as $`a` and $`b` do. In particular, for a family
+of partially ordered monoids, the inclusion $`a \mapsto \operatorname{mulSingle}_i(a)` (see
+{name}`Pi.mulSingle`) of the $`i`-th factor into the lexicographic product is an injective ordered
+monoid homomorphism.
 
 ## Main definitions
 
-* `Pi.Lex.mulSingleOrderMonoidHom`, `Pi.Lex.singleOrderAddMonoidHom`: the inclusion of the `i`-th
-  factor into the lexicographic product, as an ordered monoid homomorphism.
+* {forward}`Pi.Lex.mulSingleOrderMonoidHom`, {forward}`Pi.Lex.singleOrderAddMonoidHom`: the
+  inclusion of the $`i`-th factor into the lexicographic product, as an ordered monoid homomorphism.
 
 ## Main results
 
-* `Pi.toLex_mulSingle_le_toLex_mulSingle`, `Pi.toLex_mulSingle_lt_toLex_mulSingle`: two elements
-  supported at the same coordinate compare lexicographically as their values there.
-* `Pi.one_le_toLex_mulSingle`, `Pi.one_lt_toLex_mulSingle`, `Pi.toLex_mulSingle_le_one`,
-  `Pi.toLex_mulSingle_lt_one`: comparisons with `1`.
+* {forward}`Pi.toLex_mulSingle_le_toLex_mulSingle`,
+  {forward}`Pi.toLex_mulSingle_lt_toLex_mulSingle`: two elements supported at the same coordinate
+  compare lexicographically as their values there.
+* {forward}`Pi.one_le_toLex_mulSingle`, {forward}`Pi.one_lt_toLex_mulSingle`,
+  {forward}`Pi.toLex_mulSingle_le_one`, {forward}`Pi.toLex_mulSingle_lt_one`: comparisons with $`1`.
 -/
 
 public section
@@ -80,10 +85,11 @@ namespace Lex
 variable [∀ i, MulOneClass (α i)] [∀ i, PartialOrder (α i)]
 
 variable (α) in
-/-- The inclusion `a ↦ Pi.mulSingle i a` of the `i`-th factor into the lexicographic product, as
-an ordered monoid homomorphism. -/
-@[to_additive /-- The inclusion `a ↦ Pi.single i a` of the `i`-th factor into the lexicographic
-product, as an ordered additive monoid homomorphism. -/]
+/-- The inclusion $`a \mapsto \operatorname{mulSingle}_i(a)` (see {name}`Pi.mulSingle`) of the
+{lean}`i`-th factor into the lexicographic product, as an ordered monoid homomorphism. -/
+@[to_additive /-- The inclusion $`a \mapsto \operatorname{single}_i(a)` (see {name}`Pi.single`) of
+the {lean}`i`-th factor into the lexicographic product, as an ordered additive monoid homomorphism.
+-/]
 def mulSingleOrderMonoidHom (i : ι) : α i →*o Lex (∀ i, α i) where
   toFun a := toLex (mulSingle i a)
   map_one' := by simp

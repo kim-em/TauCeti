@@ -9,21 +9,25 @@ public import TauCeti.Algebra.NilHecke.Spanning
 public import TauCeti.Algebra.NilHecke.Polynomial.Basic
 public import TauCeti.RingTheory.MvPolynomial.Demazure.Independent
 public import Mathlib.RingTheory.AlgebraTower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The nilHecke basis and faithful polynomial representation
 
-The presented nilHecke algebra is free as a left module over its dot-polynomial ring, with
-basis the reduced crossing products `dPerm w`. Combining this with the polynomial monomial
-basis gives the coefficient-ring basis `x^a dPerm w`. The polynomial representation is
-faithful over every commutative ring, including rings with zero divisors.
+The presented nilHecke algebra is free as a left module over its dot-polynomial ring, with basis the
+reduced crossing products $`\operatorname{dPerm}(w)`. Combining this with the polynomial monomial
+basis gives the coefficient-ring basis $`x^a \operatorname{dPerm}(w)`. The polynomial representation
+is faithful over every commutative ring, including rings with zero divisors.
 
-The polynomial scalar action is left multiplication through `polynomialMap`. It is a module
-action: dot polynomials need not be central in the nilHecke algebra.
+The polynomial scalar action is left multiplication through
+{forward_lean (ns := TauCeti.NilHeckeAlgebra)}`polynomialMap`. It is a module action: dot
+polynomials need not be central in the nilHecke algebra.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2, for the nilHecke basis and faithful polynomial action.
 -/
 

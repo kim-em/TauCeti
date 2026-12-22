@@ -15,75 +15,93 @@ import Mathlib.Data.Rat.Floor
 import Mathlib.Data.Nat.Choose.Cast
 import Mathlib.Tactic.Linarith
 import TauCeti.Algebra.BigOperators.Intervals
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ceilings and floors of quotients by a step
 
-For a step `τ > 0` in a linearly ordered division semiring, the multiples `n τ` of the step
-lying in a half-open interval `[s, t)` are those with `n ∈ [⌈s / τ⌉₊, ⌈t / τ⌉₊)`. With ordered
-subtraction and `s ≤ t`, there are strictly fewer than `(t - s) / τ + 1` of them. These are the
-index counts of time discretizations with step `τ`. The counting bound also holds for `τ = 0`.
+For a step $`\tau > 0` in a linearly ordered division semiring, the multiples $`n \tau` of the step
+lying in a half-open interval $`[s, t)` are those with
+$`n \in [\lceil s / \tau\rceil_+, \lceil t / \tau\rceil_+)`. With ordered subtraction and
+$`s \le t`, there are strictly fewer than $`(t - s) / \tau + 1` of them. These are the index counts
+of time discretizations with step $`\tau`. The counting bound also holds for $`\tau = 0`.
 
-Dually, for `B > 0` and any natural degree bound `n`, multiplying `B < ⌊B⌋₊ + 1` by
-`n / B < ⌊n / B⌋₊ + 1` gives `n < (⌊B⌋₊ + 1) * (⌊n / B⌋₊ + 1)`, and in particular
-`n < (2 * ⌊B⌋₊ + 1) * (⌊n / B⌋₊ + 1)`. This includes `n = 0` and `B < 1`, and counts the available
-jet conditions on an integer interval of radius `B`.
-Rounding a dyadic rescaling down, `⌊a * 2 ^ k⌋₊ + 1 ≤ (⌊a⌋₊ + 1) * 2 ^ max k 0` for every
-integer `k`, which bounds counts of points in dyadic dilates of a box.
+Dually, for $`B > 0` and any natural degree bound $`n`, multiplying $`B < \lfloor B\rfloor_+ + 1` by
+$`n / B < \lfloor n / B\rfloor_+ + 1` gives
+$`n < (\lfloor B\rfloor_+ + 1) \cdot (\lfloor n / B\rfloor_+ + 1)`, and in particular
+$`n < (2 \cdot \lfloor B\rfloor_+ + 1) \cdot (\lfloor n / B\rfloor_+ + 1)`. This includes $`n = 0`
+and $`B < 1`, and counts the available jet conditions on an integer interval of radius $`B`.
+Rounding a dyadic rescaling down, {forward_lean}`⌊a * 2 ^ k⌋₊ + 1 ≤ (⌊a⌋₊ + 1) * 2 ^ max k 0` for
+every integer $`k`, which bounds counts of points in dyadic dilates of a box.
 
 A sequence in an ordered field, bounded by an endpoint and advancing by at least a fixed
 positive amount unless its next value reaches the endpoint, attains that endpoint within
 an explicit ceiling bound.
 
-For closed intervals `[0, W]` subdivided into `n > 0` equal cells of step `W / n`, clamping the
-floor index `⌊x / (W / n)⌋₊` at `n - 1` keeps the right endpoint `W` inside the last cell while
-preserving `[k * (W / n), (k + 1) * (W / n)]` for all `x ∈ [0, W]`. Similarly, `max 1 ⌈t⌉₊` gives
-a positive cell count bounded by `t + 1` for `t ≥ 0`, and strictly below `t + 1` whenever `t > 0`.
-In an ordered ring, the integers `a ≤ k ≤ ⌊y⌋₊` number at most `(y + 1 − a)⁺`, which bounds a sum
-of terms at most `M ≥ 0` over them by `(y + 1 − a)⁺ M`. For `0 ≤ z ≤ y`, the natural numbers
-strictly between `⌊z⌋₊` and `⌈y⌉₊` number at most `y - z + 1`.
-In an ordered field, grouping `i < n` into blocks of length `H > 0` gives
-`∑ i < n, ⌊i / H⌋ = H (q choose 2) + ρ q` for `n = H q + ρ`, so a bound
-`c ∑ i < n, ⌊i / H⌋ ≤ n x` with `c > 0` forces `n < H (⌊2 x / c⌋₊ + 2)`. This counts the slopes
-lying under a line above a block lower polygon.
+For closed intervals $`[0, W]` subdivided into $`n > 0` equal cells of step $`W / n`, clamping the
+floor index $`\lfloor x / (W / n)\rfloor_+` at $`n - 1` keeps the right endpoint $`W` inside the
+last cell while preserving $`[k \cdot (W / n), (k + 1) \cdot (W / n)]` for all $`x \in [0, W]`.
+Similarly, $`\max 1 \lceil t\rceil_+` gives a positive cell count bounded by $`t + 1` for
+$`t \ge 0`, and strictly below $`t + 1` whenever $`t > 0`. In an ordered ring, the integers
+$`a \le k \le \lfloor y\rfloor_+` number at most $`(y + 1 - a)^+`, which bounds a sum of terms at
+most $`M \ge 0` over them by $`(y + 1 - a)^+ M`. For $`0 \le z \le y`, the natural numbers strictly
+between $`\lfloor z\rfloor_+` and $`\lceil y\rceil_+` number at most $`y - z + 1`. In an ordered
+field, grouping $`i < n` into blocks of length $`H > 0` gives
+$`\sum_{i < n} \lfloor i / H\rfloor = H \binom{q}{2} + \rho q` for $`n = H q + \rho`, so a bound
+$`c \sum_{i < n} \lfloor i / H\rfloor \le n x` with $`c > 0` forces
+$`n < H (\lfloor2 x / c\rfloor_+ + 2)`. This counts the slopes lying under a line above a block
+lower polygon.
 
 ## Main results
 
-* `TauCeti.natFloor_natCast_add_inv_two`: `⌊N + 1/2⌋₊ = N`.
-* `TauCeti.exists_le_eq_of_forall_lt_imp_eq_or_add_le`: a sequence bounded by `T` that advances
-  by at least a fixed `m > 0` unless its next value equals `T` reaches `T` within
-  `⌈(T - t 0) / m⌉₊` steps.
-* `TauCeti.le_ceil_div_mul`: `t ≤ ⌈t / τ⌉₊ * τ` for `τ > 0`.
-* `TauCeti.ceil_div_mul_lt_add`: `⌈t / τ⌉₊ * τ < t + τ` for `t ≥ 0` and `τ > 0`.
-* `TauCeti.natCast_ceil_div_lt_mul_ceil_div`: `⌈t / b⌉₊ < (a / b + a / t) * ⌈t / a⌉₊` for positive
-  `a`, `b` and `t`.
-* `TauCeti.natCast_ceil_div_sub_ceil_div_lt`: `⌈t / τ⌉₊ - ⌈s / τ⌉₊ < (t - s) / τ + 1`.
-* `TauCeti.mem_Ico_ceil_div_iff`: `n ∈ [⌈s / τ⌉₊, ⌈t / τ⌉₊)` if and only if `n τ ∈ [s, t)`.
-* `TauCeti.exists_pos_nat_mul_bounds`: a positive multiple `N a` lies in `(t, t + a]`.
-* `TauCeti.exists_eq_natCast_mul_of_pos`: a positive `t` is `N τ` for some `N : ℕ` and
-  `0 < τ < 1`.
-* `TauCeti.pairwiseDisjoint_Ico_ceil_div`: the index sets `[⌈sᵢ / τ⌉₊, ⌈tᵢ / τ⌉₊)` are pairwise
-  disjoint whenever the intervals `(sᵢ, tᵢ]` are.
-* `TauCeti.card_biUnion_Ico_ceil_div_le`: the union of these index sets over `k` intervals has at
-  most `(∑ᵢ (tᵢ - sᵢ)) / τ + k` elements.
-* `TauCeti.lt_floor_add_one_mul_floor_div_add_one`: `n < (⌊B⌋₊ + 1) * (⌊n / B⌋₊ + 1)` for `B > 0`.
-* `TauCeti.lt_two_mul_floor_add_one_mul_floor_div_add_one`:
-  `n < (2 * ⌊B⌋₊ + 1) * (⌊n / B⌋₊ + 1)` for `B > 0`.
-* `TauCeti.floor_mul_two_zpow_add_one_le`: `⌊a * 2 ^ k⌋₊ + 1 ≤ (⌊a⌋₊ + 1) * 2 ^ max k 0` for
-  `k : ℤ`.
-* `TauCeti.mem_Icc_min_sub_one_natFloor_div`: for `0 ≤ W` and `0 < n`, every `x ∈ [0, W]` lies in
-  the closed cell of step `W / n` indexed by `min (n - 1) ⌊x / (W / n)⌋₊`.
-* `TauCeti.natCast_max_one_ceil_lt_add_one` and `TauCeti.natCast_max_one_ceil_le_add_one`:
-  `max 1 ⌈t⌉₊ < t + 1` for `0 < t`, and `max 1 ⌈t⌉₊ ≤ t + 1` for `0 ≤ t`.
-* `TauCeti.sum_Icc_floor_le_max_mul`: a sum of terms at most `M ≥ 0` over the integers
-  `a ≤ k ≤ y` is at most `(y + 1 − a)⁺ M`, for `y ≥ 0`.
-* `TauCeti.card_Ioo_floor_ceil_le`: the natural numbers strictly between `⌊z⌋₊` and `⌈y⌉₊`
-  number at most `y - z + 1`, for `z ≤ y` with `0 ≤ y`.
-* `TauCeti.lt_mul_floor_add_two_of_mul_sum_range_div_le`: if `c > 0` and
-  `c ∑ i < n, ⌊i / H⌋ ≤ n x`, then `n < H (⌊2 x / c⌋₊ + 2)`.
-* `TauCeti.natFloor_one_div_pos`: `0 < ⌊1 / δ⌋₊` for `0 < δ ≤ 1`.
-* `TauCeti.natFloor_one_div_add_div_le`: `⌊1 / δ⌋₊ + (c / δ ^ 2) / ⌊1 / δ⌋₊ ≤ 2 / δ` for
-  `0 < δ ≤ 1 / 2` and `c ≤ 8 / 9`.
+* {forward}`TauCeti.natFloor_natCast_add_inv_two`: $`\lfloor N + 1/2\rfloor_+ = N`.
+* {forward}`TauCeti.exists_le_eq_of_forall_lt_imp_eq_or_add_le`: a sequence bounded by $`T` that
+  advances by at least a fixed $`m > 0` unless its next value equals $`T` reaches $`T` within
+  $`\lceil(T - t 0) / m\rceil_+` steps.
+* {forward}`TauCeti.le_ceil_div_mul`: $`t \le \lceil t / \tau\rceil_+ \cdot \tau` for $`\tau > 0`.
+* {forward}`TauCeti.ceil_div_mul_lt_add`: $`\lceil t / \tau\rceil_+ \cdot \tau < t + \tau` for
+  $`t \ge 0` and $`\tau > 0`.
+* {forward}`TauCeti.natCast_ceil_div_lt_mul_ceil_div`:
+  $`\lceil t / b\rceil_+ < (a / b + a / t) \cdot \lceil t / a\rceil_+` for positive $`a`, $`b` and
+  $`t`.
+* {forward}`TauCeti.natCast_ceil_div_sub_ceil_div_lt`:
+  $`\lceil t / \tau\rceil_+ - \lceil s / \tau\rceil_+ < (t - s) / \tau + 1`.
+* {forward}`TauCeti.mem_Ico_ceil_div_iff`:
+  $`n \in [\lceil s / \tau\rceil_+, \lceil t / \tau\rceil_+)` if and only if $`n \tau \in [s, t)`.
+* {forward}`TauCeti.exists_pos_nat_mul_bounds`: a positive multiple $`N a` lies in $`(t, t + a]`.
+* {forward}`TauCeti.exists_eq_natCast_mul_of_pos`: a positive $`t` is $`N \tau` for some
+  $`N : \mathbb{N}` and $`0 < \tau < 1`.
+* {forward}`TauCeti.pairwiseDisjoint_Ico_ceil_div`: the index sets
+  $`[\lceil s_i / \tau\rceil_+, \lceil t_i / \tau\rceil_+)` are pairwise disjoint whenever the
+  intervals $`(s_i, t_i]` are.
+* {forward}`TauCeti.card_biUnion_Ico_ceil_div_le`: the union of these index sets over $`k` intervals
+  has at most $`\left(\sum_i (t_i - s_i)\right) / \tau + k` elements.
+* {forward}`TauCeti.lt_floor_add_one_mul_floor_div_add_one`:
+  $`n < (\lfloor B\rfloor_+ + 1) \cdot (\lfloor n / B\rfloor_+ + 1)` for $`B > 0`.
+* {forward}`TauCeti.lt_two_mul_floor_add_one_mul_floor_div_add_one`:
+  $`n < (2 \cdot \lfloor B\rfloor_+ + 1) \cdot (\lfloor n / B\rfloor_+ + 1)` for $`B > 0`.
+* {forward}`TauCeti.floor_mul_two_zpow_add_one_le`:
+  {forward_lean}`⌊a * 2 ^ k⌋₊ + 1 ≤ (⌊a⌋₊ + 1) * 2 ^ max k 0` for $`k : \mathbb{Z}`.
+* {forward}`TauCeti.mem_Icc_min_sub_one_natFloor_div`: for $`0 \le W` and $`0 < n`, every
+  $`x \in [0, W]` lies in the closed cell of step $`W / n` indexed by
+  $`\min (n - 1) \lfloor x / (W / n)\rfloor_+`.
+* {forward}`TauCeti.natCast_max_one_ceil_lt_add_one` and
+  {forward}`TauCeti.natCast_max_one_ceil_le_add_one`: $`\max 1 \lceil t\rceil_+ < t + 1` for
+  $`0 < t`, and $`\max 1 \lceil t\rceil_+ \le t + 1` for $`0 \le t`.
+* {forward}`TauCeti.sum_Icc_floor_le_max_mul`: a sum of terms at most $`M \ge 0` over the integers
+  $`a \le k \le y` is at most $`(y + 1 - a)^+ M`, for $`y \ge 0`.
+* {forward}`TauCeti.card_Ioo_floor_ceil_le`: the natural numbers strictly between
+  $`\lfloor z\rfloor_+` and $`\lceil y\rceil_+` number at most $`y - z + 1`, for $`z \le y` with
+  $`0 \le y`.
+* {forward}`TauCeti.lt_mul_floor_add_two_of_mul_sum_range_div_le`: if $`c > 0` and
+  $`c \sum_{i < n} \lfloor i / H\rfloor \le n x`, then $`n < H (\lfloor2 x / c\rfloor_+ + 2)`.
+* {forward}`TauCeti.natFloor_one_div_pos`: $`0 < \lfloor1 / \delta\rfloor_+` for
+  $`0 < \delta \le 1`.
+* {forward}`TauCeti.natFloor_one_div_add_div_le`:
+  $`\lfloor1 / \delta\rfloor_+ + (c / \delta^2) / \lfloor1 / \delta\rfloor_+ \le 2 / \delta` for
+  $`0 < \delta \le 1 / 2` and $`c \le 8 / 9`.
 -/
 
 public section
@@ -93,24 +111,25 @@ namespace TauCeti
 variable {K : Type*} [DivisionSemiring K] [LinearOrder K] [IsStrictOrderedRing K] [FloorSemiring K]
   {τ s t B : K}
 
-/-- The natural floor of a half-integer: `⌊N + 1/2⌋₊ = N`. -/
+/-- The natural floor of a half-integer: $`\lfloor N + 1/2\rfloor_+ = N`. -/
 @[simp]
 theorem natFloor_natCast_add_inv_two (N : ℕ) : ⌊(N : K) + 2⁻¹⌋₊ = N := by
   rw [add_comm, Nat.floor_add_natCast (by positivity),
     Nat.floor_eq_zero.mpr (inv_lt_one_of_one_lt₀ one_lt_two), zero_add]
 
-/-- For a positive step `τ`, `t ≤ ⌈t / τ⌉₊ * τ`. -/
+/-- For a positive step {lean}`τ`, $`t \le \lceil t / \tau\rceil_+ \cdot \tau`. -/
 theorem le_ceil_div_mul (hτ : 0 < τ) : t ≤ (⌈t / τ⌉₊ : K) * τ :=
   (div_le_iff₀ hτ).1 (Nat.le_ceil _)
 
-/-- For `0 ≤ t` and a positive step `τ`, `⌈t / τ⌉₊ * τ < t + τ`. -/
+/-- For $`0 \le t` and a positive step {lean}`τ`, $`\lceil t / \tau\rceil_+ \cdot \tau < t + \tau`.
+-/
 theorem ceil_div_mul_lt_add (ht : 0 ≤ t) (hτ : 0 < τ) :
     (⌈t / τ⌉₊ : K) * τ < t + τ := by
   simpa [add_mul, div_mul_cancel₀ t hτ.ne'] using
     mul_lt_mul_of_pos_right (Nat.ceil_lt_add_one (div_nonneg ht hτ.le)) hτ
 
-/-- For positive steps `a` and `b` and `t > 0`, the factor `a / b + a / t` compares the
-two ceiling quotients. The term `a / t` accounts for rounding up by less than one. -/
+/-- For positive steps {lean}`a` and {lean}`b` and $`t > 0`, the factor $`a / b + a / t` compares
+the two ceiling quotients. The term $`a / t` accounts for rounding up by less than one. -/
 theorem natCast_ceil_div_lt_mul_ceil_div {R : Type*} [Semifield R] [LinearOrder R]
     [IsStrictOrderedRing R] [FloorSemiring R] {a b t : R} (ha : 0 < a) (hb : 0 < b) (ht : 0 < t) :
     (⌈t / b⌉₊ : R) < (a / b + a / t) * ⌈t / a⌉₊ := by
@@ -119,8 +138,9 @@ theorem natCast_ceil_div_lt_mul_ceil_div {R : Type*} [Semifield R] [LinearOrder 
     _ = (a / b + a / t) * (t / a) := by field_simp
     _ ≤ _ := mul_le_mul_of_nonneg_left (Nat.le_ceil _) (by positivity)
 
-/-- For a nonnegative step `τ` and `s ≤ t`, the indices in `[⌈s / τ⌉₊, ⌈t / τ⌉₊)` number
-strictly less than `(t - s) / τ + 1`. This holds for both ordinary and truncated subtraction. -/
+/-- For a nonnegative step {lean}`τ` and $`s \le t`, the indices in
+$`[\lceil s / \tau\rceil_+, \lceil t / \tau\rceil_+)` number strictly less than
+$`(t - s) / \tau + 1`. This holds for both ordinary and truncated subtraction. -/
 theorem natCast_ceil_div_sub_ceil_div_lt [Sub K] [OrderedSub K] (hτ : 0 ≤ τ) (hst : s ≤ t) :
     ((⌈t / τ⌉₊ - ⌈s / τ⌉₊ : ℕ) : K) < (t - s) / τ + 1 := by
   -- For `t < 0` both ceilings vanish.
@@ -144,14 +164,16 @@ theorem natCast_ceil_div_sub_ceil_div_lt [Sub K] [OrderedSub K] (hτ : 0 ≤ τ)
       gcongr
       exact Nat.le_ceil _
 
-/-- For a step `τ > 0`, an index `n` lies in `[⌈s / τ⌉₊, ⌈t / τ⌉₊)` exactly when the multiple
-`n τ` lies in `[s, t)`. -/
+/-- For a step $`\tau > 0`, an index {lean}`n` lies in
+$`[\lceil s / \tau\rceil_+, \lceil t / \tau\rceil_+)` exactly when the multiple $`n \tau` lies in
+$`[s, t)`. -/
 theorem mem_Ico_ceil_div_iff (hτ : 0 < τ) {n : ℕ} :
     n ∈ Finset.Ico ⌈s / τ⌉₊ ⌈t / τ⌉₊ ↔ n * τ ∈ Set.Ico s t := by
   rw [Finset.mem_Ico, Nat.ceil_le, Nat.lt_ceil, div_le_iff₀ hτ, lt_div_iff₀ hτ, Set.mem_Ico]
 
-/-- For a step `τ > 0`, the index sets `[⌈sᵢ / τ⌉₊, ⌈tᵢ / τ⌉₊)` of the multiples of `τ` in
-`[sᵢ, tᵢ)` are pairwise disjoint whenever the intervals `(sᵢ, tᵢ]` are. -/
+/-- For a step $`\tau > 0`, the index sets $`[\lceil s_i / \tau\rceil_+, \lceil t_i / \tau\rceil_+)`
+of the multiples of {lean}`τ` in $`[s_i, t_i)` are pairwise disjoint whenever the intervals
+$`(s_i, t_i]` are. -/
 theorem pairwiseDisjoint_Ico_ceil_div (hτ : 0 < τ) {ι : Type*} {s t : ι → K} {S : Set ι}
     (h : S.PairwiseDisjoint fun i ↦ Set.Ioc (s i) (t i)) :
     S.PairwiseDisjoint fun i ↦ Finset.Ico ⌈s i / τ⌉₊ ⌈t i / τ⌉₊ := by
@@ -162,8 +184,9 @@ theorem pairwiseDisjoint_Ico_ceil_div (hτ : 0 < τ) {ι : Type*} {s t : ι → 
     ⟨lt_of_le_of_lt hni.1 (lt_min hni.2 hnj.2), min_le_left _ _⟩
     ⟨lt_of_le_of_lt hnj.1 (lt_min hni.2 hnj.2), min_le_right _ _⟩
 
-/-- For `0 ≤ τ` and `sᵢ ≤ tᵢ` for `k` indices `i`, the union `⋃ᵢ [⌈sᵢ / τ⌉₊, ⌈tᵢ / τ⌉₊)` has at
-most `(∑ᵢ (tᵢ - sᵢ)) / τ + k` elements. The intervals need not be disjoint. -/
+/-- For $`0 \le \tau` and $`s_i \le t_i` for $`k` indices $`i`, the union
+$`\bigcup_i [\lceil s_i / \tau\rceil_+, \lceil t_i / \tau\rceil_+)` has at most
+$`\left(\sum_i (t_i - s_i)\right) / \tau + k` elements. The intervals need not be disjoint. -/
 theorem card_biUnion_Ico_ceil_div_le [Sub K] [OrderedSub K] (hτ : 0 ≤ τ)
     {ι : Type*} (I : Finset ι) {s t : ι → K} (hst : ∀ i ∈ I, s i ≤ t i) :
     ((I.biUnion fun i ↦ Finset.Ico ⌈s i / τ⌉₊ ⌈t i / τ⌉₊).card : K) ≤
@@ -176,8 +199,9 @@ theorem card_biUnion_Ico_ceil_div_le [Sub K] [OrderedSub K] (hτ : 0 ≤ τ)
         Finset.sum_le_sum fun i hi ↦ (natCast_ceil_div_sub_ceil_div_lt hτ (hst i hi)).le
     _ = _ := by rw [Finset.sum_add_distrib, Finset.sum_div]; simp
 
-/-- For `B > 0` and any `n : ℕ`, `(⌊B⌋₊ + 1) * (⌊n / B⌋₊ + 1)` strictly exceeds `n`, including
-when `n = 0` or `B < 1`. -/
+/-- For $`B > 0` and any $`n : \mathbb{N}`,
+$`(\lfloor B\rfloor_+ + 1) \cdot (\lfloor n / B\rfloor_+ + 1)` strictly exceeds {lean}`n`, including
+when $`n = 0` or $`B < 1`. -/
 theorem lt_floor_add_one_mul_floor_div_add_one (hB : 0 < B) (n : ℕ) :
     n < (⌊B⌋₊ + 1) * (⌊(n : K) / B⌋₊ + 1) := by
   -- Multiply `n / B < ⌊n / B⌋₊ + 1` by `B < ⌊B⌋₊ + 1`; the left side is `n / B * B = n`.
@@ -187,15 +211,18 @@ theorem lt_floor_add_one_mul_floor_div_add_one (hB : 0 < B) (n : ℕ) :
   rw [Nat.mul_comm]
   exact_mod_cast h
 
-/-- For `B > 0` and any `n : ℕ`, `(2 * ⌊B⌋₊ + 1) * (⌊n / B⌋₊ + 1)` strictly exceeds `n`: an
-integer interval `[-⌊B⌋₊, ⌊B⌋₊]` with derivative orders up to `⌊n / B⌋₊` has more than `n`
-point-order pairs, also when `n = 0` or `B < 1`. -/
+/-- For $`B > 0` and any $`n : \mathbb{N}`,
+$`(2 \cdot \lfloor B\rfloor_+ + 1) \cdot (\lfloor n / B\rfloor_+ + 1)` strictly exceeds {lean}`n`:
+an integer interval $`[-\lfloor B\rfloor_+, \lfloor B\rfloor_+]` with derivative orders up to
+$`\lfloor n / B\rfloor_+` has more than {lean}`n` point-order pairs, also when $`n = 0` or $`B < 1`.
+-/
 theorem lt_two_mul_floor_add_one_mul_floor_div_add_one (hB : 0 < B) (n : ℕ) :
     n < (2 * ⌊B⌋₊ + 1) * (⌊(n : K) / B⌋₊ + 1) :=
   (lt_floor_add_one_mul_floor_div_add_one hB n).trans_le (Nat.mul_le_mul_right _ (by omega))
 
-/-- Rounding `a * 2 ^ k` down and adding one costs at most the factor `2 ^ max k 0` over
-`⌊a⌋₊ + 1`, for any `a` (the left side is `1` when `a ≤ 0`) and any integer `k`. -/
+/-- Rounding $`a \cdot 2^k` down and adding one costs at most the factor {forward_lean}`2 ^ max k 0`
+over $`\lfloor a\rfloor_+ + 1`, for any {lean}`a` (the left side is $`1` when $`a \le 0`) and any
+integer {lean}`k`. -/
 theorem floor_mul_two_zpow_add_one_le (a : K) (k : ℤ) :
     ⌊a * 2 ^ k⌋₊ + 1 ≤ (⌊a⌋₊ + 1) * 2 ^ k.toNat := by
   rcases lt_or_ge a 0 with ha | ha
@@ -215,7 +242,8 @@ theorem floor_mul_two_zpow_add_one_le (a : K) (k : ℤ) :
     exact h₁.trans_lt h₂
   omega
 
-/-- For a nonnegative `t` and positive `a`, some positive multiple `N a` lies in `(t, t + a]`. -/
+/-- For a nonnegative {lean}`t` and positive {lean}`a`, some positive multiple $`N a` lies in
+$`(t, t + a]`. -/
 theorem exists_pos_nat_mul_bounds {t a : K} (ht : 0 ≤ t) (ha : 0 < a) :
     ∃ N : ℕ, 1 ≤ N ∧ t < N * a ∧ N * a ≤ t + a := by
   have htdiv : 0 ≤ t / a := div_nonneg ht ha.le
@@ -226,8 +254,8 @@ theorem exists_pos_nat_mul_bounds {t a : K} (ht : 0 ≤ t) (ha : 0 < a) :
     rw [add_mul, one_mul]
     exact add_le_add_left ((le_div_iff₀ ha).mp (Nat.floor_le htdiv)) a
 
-/-- A positive `t` is a natural multiple `N τ` of some `0 < τ < 1`, for instance with
-`N = ⌊t⌋₊ + 1`. -/
+/-- A positive {lean}`t` is a natural multiple $`N \tau` of some $`0 < \tau < 1`, for instance with
+$`N = \lfloor t\rfloor_+ + 1`. -/
 theorem exists_eq_natCast_mul_of_pos (ht : 0 < t) :
     ∃ (N : ℕ) (τ : K), 0 < τ ∧ τ < 1 ∧ t = N * τ := by
   have hN : (0 : K) < (⌊t⌋₊ + 1 : ℕ) := by positivity
@@ -237,7 +265,7 @@ theorem exists_eq_natCast_mul_of_pos (ht : 0 < t) :
     exact Nat.lt_floor_add_one t
   · rw [Nat.cast_comm, div_mul_cancel₀ t hN.ne']
 
-/-- For `0 < δ ≤ 1`, the integer floor `⌊1 / δ⌋₊` is positive. -/
+/-- For $`0 < \delta \le 1`, the integer floor $`\lfloor1 / \delta\rfloor_+` is positive. -/
 theorem natFloor_one_div_pos {δ : K} (hδ : 0 < δ) (hδ' : δ ≤ 1) : 0 < ⌊1 / δ⌋₊ :=
   Nat.floor_pos.mpr ((le_div_iff₀ hδ).mpr (by simpa using hδ'))
 
@@ -250,9 +278,10 @@ example : ⌊(1 / 2 : ℚ)⌋₊ = 0 ∧ ⌊(3 : ℚ) / (1 / 2)⌋₊ = 6 ∧
   refine ⟨?_, ?_, lt_two_mul_floor_add_one_mul_floor_div_add_one (by norm_num) 3, ?_, ?_,
     lt_two_mul_floor_add_one_mul_floor_div_add_one (by norm_num) 2⟩ <;> norm_num
 
-/-- For `0 ≤ W` and `0 < n`, every `x ∈ [0, W]` lies in the closed cell
-`[k * (W / n), (k + 1) * (W / n)]` of step `W / n` indexed by
-`k = min (n - 1) ⌊x / (W / n)⌋₊`, including at `W = 0` and at the right endpoint `x = W`. -/
+/-- For $`0 \le W` and $`0 < n`, every $`x \in [0, W]` lies in the closed cell
+$`[k \cdot (W / n), (k + 1) \cdot (W / n)]` of step $`W / n` indexed by
+$`k = \min (n - 1) \lfloor x / (W / n)\rfloor_+`, including at $`W = 0` and at the right endpoint
+$`x = W`. -/
 theorem mem_Icc_min_sub_one_natFloor_div {W x : K} (hW : 0 ≤ W) {n : ℕ} (hn : 0 < n)
     (hx : x ∈ Set.Icc 0 W) :
     x ∈ Set.Icc ((min (n - 1) ⌊x / (W / n)⌋₊ : ℕ) * (W / n))
@@ -275,14 +304,14 @@ section Semiring
 
 variable {R : Type*} [Semiring R] [LinearOrder R] [IsStrictOrderedRing R] [FloorSemiring R]
 
-/-- For a positive `t`, the positive cell count `max 1 ⌈t⌉₊` is strictly below `t + 1`, including
-when `t` is a positive natural number. -/
+/-- For a positive {lean}`t`, the positive cell count {lean}`max 1 ⌈t⌉₊` is strictly below $`t + 1`,
+including when {lean}`t` is a positive natural number. -/
 theorem natCast_max_one_ceil_lt_add_one {t : R} (ht : 0 < t) :
     ((max 1 ⌈t⌉₊ : ℕ) : R) < t + 1 := by
   rw [max_eq_right (Nat.one_le_iff_ne_zero.2 (Nat.ceil_pos.2 ht).ne')]
   exact Nat.ceil_lt_add_one ht.le
 
-/-- For a nonnegative `t`, the positive cell count `max 1 ⌈t⌉₊` is at most `t + 1`. -/
+/-- For a nonnegative {lean}`t`, the positive cell count {lean}`max 1 ⌈t⌉₊` is at most $`t + 1`. -/
 theorem natCast_max_one_ceil_le_add_one {t : R} (ht : 0 ≤ t) :
     ((max 1 ⌈t⌉₊ : ℕ) : R) ≤ t + 1 := by
   rcases ht.eq_or_lt with rfl | ht
@@ -295,8 +324,8 @@ section Ring
 
 variable {R : Type*} [Ring R] [LinearOrder R] [IsStrictOrderedRing R] [FloorSemiring R]
 
-/-- A sum of terms at most `M ≥ 0` over the integers `a ≤ k ≤ y` is at most `(y + 1 − a)⁺ M`, for
-`y ≥ 0`: there are at most `(y + 1 − a)⁺` such `k`. -/
+/-- A sum of terms at most $`M \ge 0` over the integers $`a \le k \le y` is at most
+$`(y + 1 - a)^+ M`, for $`y \ge 0`: there are at most $`(y + 1 - a)^+` such $`k`. -/
 theorem sum_Icc_floor_le_max_mul {y M : R} (hy : 0 ≤ y) (hM : 0 ≤ M) (a : ℕ)
     {f : ℕ → R} (hf : ∀ k ∈ Finset.Icc a ⌊y⌋₊, f k ≤ M) :
     ∑ k ∈ Finset.Icc a ⌊y⌋₊, f k ≤ max (y + 1 - a) 0 * M := by
@@ -309,8 +338,8 @@ theorem sum_Icc_floor_le_max_mul {y M : R} (hy : 0 ≤ y) (hM : 0 ≤ M) (a : �
   · rw [Nat.cast_sub h, Nat.cast_add, Nat.cast_one]
     exact le_max_of_le_left (by gcongr; exact Nat.floor_le hy)
 
-/-- For `z ≤ y` with `0 ≤ y`, the natural numbers strictly between `⌊z⌋₊` and `⌈y⌉₊` number at
-most `y - z + 1`. -/
+/-- For $`z \le y` with $`0 \le y`, the natural numbers strictly between $`\lfloor z\rfloor_+` and
+$`\lceil y\rceil_+` number at most $`y - z + 1`. -/
 theorem card_Ioo_floor_ceil_le {y z : R} (hy : 0 ≤ y) (hzy : z ≤ y) :
     ((Finset.Ioo ⌊z⌋₊ ⌈y⌉₊).card : R) ≤ y - z + 1 := by
   rw [Nat.card_Ioo, Nat.sub_sub]
@@ -328,9 +357,10 @@ section Field
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [FloorSemiring K]
 
 open Finset in
-/-- **Counting bound for the block lower polygon.** Let `H > 0` and `c > 0`. If
-`c ∑ i < n, ⌊i / H⌋ ≤ n x`, then `n < H (⌊2 x / c⌋₊ + 2)`. Writing `n = H q + ρ` with `ρ < H`,
-the sum is `H q (q - 1) / 2 + ρ q`, and the inequality forces `q - 1 ≤ 2 x / c`. -/
+/-- *Counting bound for the block lower polygon.* Let $`H > 0` and $`c > 0`. If
+$`c \sum_{i < n} \lfloor i / H\rfloor \le n x`, then $`n < H (\lfloor2 x / c\rfloor_+ + 2)`. Writing
+$`n = H q + \rho` with $`\rho < H`, the sum is $`H q (q - 1) / 2 + \rho q`, and the inequality
+forces $`q - 1 \le 2 x / c`. -/
 theorem lt_mul_floor_add_two_of_mul_sum_range_div_le {H n : ℕ} (hH : 0 < H) {c x : K}
     (hc : 0 < c) (h : c * (∑ i ∈ range n, i / H : ℕ) ≤ n * x) :
     n < H * (⌊2 * x / c⌋₊ + 2) := by
@@ -366,8 +396,8 @@ theorem lt_mul_floor_add_two_of_mul_sum_range_div_le {H n : ℕ} (hH : 0 < H) {c
     _ < H * (q + 1) := by nlinarith
     _ ≤ H * (⌊2 * x / c⌋₊ + 2) := Nat.mul_le_mul_left _ (by omega)
 
-/-- For `0 < δ ≤ 1 / 2` and `c ≤ 8 / 9`, setting `L = ⌊1 / δ⌋₊` gives
-`L + (c / δ ^ 2) / L ≤ 2 / δ`. -/
+/-- For $`0 < \delta \le 1 / 2` and $`c \le 8 / 9`, setting $`L = \lfloor1 / \delta\rfloor_+` gives
+$`L + (c / \delta^2) / L \le 2 / \delta`. -/
 theorem natFloor_one_div_add_div_le {δ c : K} (hδ : 0 < δ) (hδ' : δ ≤ 1 / 2) (hc : c ≤ 8 / 9) :
     (⌊1 / δ⌋₊ : K) + (c / δ ^ 2) / (⌊1 / δ⌋₊ : K) ≤ 2 / δ := by
   let L : ℕ := ⌊1 / δ⌋₊
@@ -395,8 +425,8 @@ theorem natFloor_one_div_add_div_le {δ c : K} (hδ : 0 < δ) (hδ' : δ ≤ 1 /
 
 end Field
 
-/-- A sequence bounded above by `T`, whose preterminal steps reach `T` or advance by
-at least `m > 0`, attains `T` within `⌈(T - t 0) / m⌉₊` steps. -/
+/-- A sequence bounded above by {lean}`T`, whose preterminal steps reach {lean}`T` or advance by
+at least $`m > 0`, attains {lean}`T` within {lean}`⌈(T - t 0) / m⌉₊` steps. -/
 theorem exists_le_eq_of_forall_lt_imp_eq_or_add_le {R : Type*} [Field R] [LinearOrder R]
     [IsStrictOrderedRing R] [FloorSemiring R] {t : ℕ → R} {T m : R} (hm : 0 < m)
     (hbound : ∀ k, t k ≤ T)

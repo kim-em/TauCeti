@@ -7,20 +7,24 @@ module
 
 public import Mathlib.Algebra.Notation.Indicator
 public import Mathlib.Data.Set.Finite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Functions with values in `{0, 1}` are indicator functions
+# Functions with values in $`\{0, 1\}` are indicator functions
 
-A function `f` all of whose values are `0` or `1` is the indicator function
-`{x | f x = 1}.indicator 1` of the set where it is `1`. For instance, a vector of `{0, 1}^ι` is
-the indicator vector of a set of coordinates, as for the states of the components of a system.
+A function $`f` all of whose values are $`0` or $`1` is the indicator function
+$`\operatorname{indicator}(\{x \mid f(x) = 1\}, 1)` of the set where it is $`1`. For instance, a
+vector of $`\{0, 1\}^\iota` is the indicator vector of a set of coordinates, as for the states of
+the components of a system.
 
 ## Main results
 
-* `Set.eq_indicator_one_of_eq_zero_or_eq_one`: if `f x = 0 ∨ f x = 1` for all `x`, then
-  `f = {x | f x = 1}.indicator 1`.
-* `Set.exists_finset_eq_indicator_one`: on a finite type, such a function is the indicator
-  function of a `Finset`.
+* {forward}`Set.eq_indicator_one_of_eq_zero_or_eq_one`: if $`f x = 0 \lor f x = 1` for all $`x`,
+  then {forward_lean}`f = {x | f x = 1}.indicator 1`.
+* {forward}`Set.exists_finset_eq_indicator_one`: on a finite type, such a function is the indicator
+  function of a {name}`Finset`.
 -/
 
 public section
@@ -29,7 +33,7 @@ namespace Set
 
 variable {α M : Type*} [Zero M] [One M]
 
-/-- A function with values in `{0, 1}` is the indicator function of the set where it is `1`. -/
+/-- A function with values in $`\{0, 1\}` is the indicator function of the set where it is $`1`. -/
 theorem eq_indicator_one_of_eq_zero_or_eq_one {f : α → M} (hf : ∀ x, f x = 0 ∨ f x = 1) :
     f = {x | f x = 1}.indicator 1 :=
   funext fun x ↦ by
@@ -38,8 +42,8 @@ theorem eq_indicator_one_of_eq_zero_or_eq_one {f : α → M} (hf : ∀ x, f x = 
     · rw [indicator_of_notMem (show x ∉ {x | f x = 1} from h)]
       exact (hf x).resolve_right h
 
-/-- On a finite type, a function with values in `{0, 1}` is the indicator function of a
-`Finset`. -/
+/-- On a finite type, a function with values in $`\{0, 1\}` is the indicator function of a
+{name}`Finset`. -/
 theorem exists_finset_eq_indicator_one [Finite α] {f : α → M} (hf : ∀ x, f x = 0 ∨ f x = 1) :
     ∃ s : Finset α, f = (s : Set α).indicator 1 :=
   ⟨(toFinite _).toFinset, by

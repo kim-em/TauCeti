@@ -7,23 +7,28 @@ module
 
 public import Mathlib.Algebra.Order.Group.Pointwise.Interval
 import Mathlib.Algebra.Order.Interval.Set.Monoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isometric maps of an interval into a linearly ordered group
 
-Let `Λ` be a linearly ordered additive group, with the distance `|s - t|`. A map `h : Λ → Λ`
-preserving this distance on an interval `[0, E]` is a translation or a reflection there: either
-`h s = h 0 + s` for every `s ∈ [0, E]`, or `h s = h 0 - s` for every `s ∈ [0, E]`. In particular
-the image of `[0, E]` is the unordered interval `[[h 0, h E]]`.
+Let $`\Lambda` be a linearly ordered additive group, with the distance $`|s - t|`. A map
+$`h : \Lambda \to \Lambda` preserving this distance on an interval $`[0, E]` is a translation or a
+reflection there: either $`h(s) = h(0) + s` for every $`s \in [0, E]`, or $`h(s) = h(0) - s` for
+every $`s \in [0, E]`. In particular the image of $`[0, E]` is the unordered interval
+$`[[h(0), h(E)]]`.
 
-These facts identify the segments of `Λ`, viewed as a `Λ`-metric space, with its closed intervals.
+These facts identify the segments of $`\Lambda`, viewed as a $`\Lambda`-metric space, with its
+closed intervals.
 
 ## Main results
 
-* `TauCeti.eq_add_or_eq_sub_of_abs_sub_eq`: an isometric map of `[0, E]` into `Λ` is a translation
-  or a reflection.
-* `TauCeti.image_Icc_eq_uIcc_of_abs_sub_eq`: the image of `[0, E]` under such a map is
-  `[[h 0, h E]]`.
+* {forward}`TauCeti.eq_add_or_eq_sub_of_abs_sub_eq`: an isometric map of $`[0, E]` into $`\Lambda`
+  is a translation or a reflection.
+* {forward}`TauCeti.image_Icc_eq_uIcc_of_abs_sub_eq`: the image of $`[0, E]` under such a map is
+  $`[[h(0), h(E)]]`.
 -/
 
 public section
@@ -34,8 +39,8 @@ open Set
 
 variable {Λ : Type*} [AddCommGroup Λ] [LinearOrder Λ] [IsOrderedAddMonoid Λ]
 
-/-- A map preserving the distance `|s - t|` on `[0, E]` is, on `[0, E]`, either the translation
-`s ↦ h 0 + s` or the reflection `s ↦ h 0 - s`. -/
+/-- A map preserving the distance $`|s - t|` on $`[0, E]` is, on $`[0, E]`, either the translation
+$`s \mapsto h 0 + s` or the reflection $`s \mapsto h 0 - s`. -/
 theorem eq_add_or_eq_sub_of_abs_sub_eq {h : Λ → Λ} {E : Λ}
     (hh : ∀ s ∈ Icc 0 E, ∀ t ∈ Icc 0 E, |h s - h t| = |s - t|) :
     (∀ s ∈ Icc 0 E, h s = h 0 + s) ∨ ∀ s ∈ Icc 0 E, h s = h 0 - s := by
@@ -60,7 +65,7 @@ theorem eq_add_or_eq_sub_of_abs_sub_eq {h : Λ → Λ} {E : Λ}
       grind [neg_abs_le]
   · refine .inl fun s hs => absurd (hs.1.trans hs.2) hE
 
-/-- The image of `[0, E]` under a map preserving the distance `|s - t|` on it is the unordered
+/-- The image of $`[0, E]` under a map preserving the distance $`|s - t|` on it is the unordered
 interval between the images of the endpoints. -/
 theorem image_Icc_eq_uIcc_of_abs_sub_eq {h : Λ → Λ} {E : Λ} (hE : 0 ≤ E)
     (hh : ∀ s ∈ Icc 0 E, ∀ t ∈ Icc 0 E, |h s - h t| = |s - t|) :

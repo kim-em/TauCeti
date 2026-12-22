@@ -8,13 +8,15 @@ module
 public import TauCeti.Algebra.NilHecke.Endomorphisms
 public import TauCeti.Algebra.NilHecke.Polynomial.Grading
 
+set_option doc.verso true
+
 /-!
 # Degrees in the Artin matrix model of the nilHecke algebra
 
-The Artin monomial indexed by `i` has degree `∑ r, 2 * i r`. A nilHecke element of
-degree `d` therefore has matrix entry `(i,j)` homogeneous of degree
-`d + degree j - degree i` in the symmetric polynomials. Conversely, these conditions on
-all matrix entries characterize the degree of the nilHecke element.
+The Artin monomial indexed by $`i` has degree $`\sum_{r} 2 \cdot i(r)`. A nilHecke element of degree
+$`d` therefore has matrix entry $`(i,j)` homogeneous of degree
+$`d + \operatorname{degree}(j) - \operatorname{degree}(i)` in the symmetric polynomials. Conversely,
+these conditions on all matrix entries characterize the degree of the nilHecke element.
 
 Homogeneous projection is computed entrywise with these shifts. Thus the existing matrix
 isomorphism preserves and reflects the grading, including over rings with zero divisors.
@@ -22,7 +24,7 @@ This is the matrix grading needed when passing to homogeneous cyclotomic coeffic
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2, for the graded nilHecke polynomial and matrix models.
 -/
 

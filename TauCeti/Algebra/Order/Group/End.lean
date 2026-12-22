@@ -7,15 +7,18 @@ module
 
 public import Mathlib.Algebra.Group.End
 public import Mathlib.Algebra.Order.Group.End
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relation automorphisms as permutations
 
-Mathlib makes the relation automorphisms `r ≃r r` a group, with multiplication given by
-composition. This file records that forgetting to the underlying permutation, `RelIso.toEquiv`,
-preserves the identity (`RelIso.toEquiv_one`) and multiplication (`RelIso.toEquiv_mul`). Together
-with `RelIso.toEquiv_injective`, this turns an identity between the underlying permutations into
-an identity between the automorphisms.
+Mathlib makes the relation automorphisms $`r \simeq r r` a group, with multiplication given by
+composition. This file records that forgetting to the underlying permutation,
+{name}`RelIso.toEquiv`, preserves the identity ({forward}`RelIso.toEquiv_one`) and multiplication
+({forward}`RelIso.toEquiv_mul`). Together with {name}`RelIso.toEquiv_injective`, this turns an
+identity between the underlying permutations into an identity between the automorphisms.
 -/
 
 public section

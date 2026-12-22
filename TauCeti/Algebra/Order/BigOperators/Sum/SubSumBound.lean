@@ -11,37 +11,40 @@ public import Mathlib.Algebra.Order.Group.Abs
 public import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.Field.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Summing the errors of a sequence of increments
 
-If the increments `G (k + 1) - G k` of a sequence `G` are each within `D` of a prescribed value
-`g k` for `k < n`, then `G n - G 0` is within `n • D` of the sum `∑ k < n, g k`. The increments
-telescope, and the errors add up by the triangle inequality.
+If the increments $`G(k + 1) - G(k)` of a sequence $`G` are each within $`D` of a prescribed value
+$`g(k)` for $`k < n`, then $`G(n) - G(0)` is within $`n \cdot D` of the sum $`\sum_{k < n} g(k)`.
+The increments telescope, and the errors add up by the triangle inequality.
 
-Likewise, if a subadditive function `q` is small on each step `F (r + 1) - F r` of a sequence,
-relative to weights `w r` whose partial sums are at most `1`, then it is small on the total
-displacement `F (N + 1) - F 0`. This is how per-stage perturbation estimates, with weights such as
-`2⁻⁽ʳ⁺¹⁾`, are combined into an estimate for the limit of the stages.
+Likewise, if a subadditive function $`q` is small on each step $`F(r + 1) - F(r)` of a sequence,
+relative to weights $`w(r)` whose partial sums are at most $`1`, then it is small on the total
+displacement $`F(N + 1) - F(0)`. This is how per-stage perturbation estimates, with weights such as
+$`2^{-(r+1)}`, are combined into an estimate for the limit of the stages.
 
-Finally, in a linearly ordered field, one of the `n` increments of a sequence is at most their
-average `(G n - G 0) / n`, since they telescope to `G n - G 0`.
+Finally, in a linearly ordered field, one of the $`n` increments of a sequence is at most their
+average $`(G(n) - G(0)) / n`, since they telescope to $`G(n) - G(0)`.
 
 ## Main results
 
-* `TauCeti.abs_sub_sub_sum_range_le_of_forall_lt`: the bound on `G n - G 0 - ∑ k < n, g k` from
-  the bounds on the increments.
-* `TauCeti.lt_of_forall_sub_lt_mul`: the telescoping bound for a subadditive function and weights
-  with partial sums at most `1`.
-* `TauCeti.exists_sub_le_div`: some increment is at most the average increment.
+* {forward}`TauCeti.abs_sub_sub_sum_range_le_of_forall_lt`: the bound on
+  $`G(n) - G(0) - \sum_{k < n} g(k)` from the bounds on the increments.
+* {forward}`TauCeti.lt_of_forall_sub_lt_mul`: the telescoping bound for a subadditive function and
+  weights with partial sums at most $`1`.
+* {forward}`TauCeti.exists_sub_le_div`: some increment is at most the average increment.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- If the increments `G (k + 1) - G k` of a sequence are within `D` of `g k` for `k < n`, then
-`G n - G 0` is within `n • D` of `∑ k ∈ range n, g k`. -/
+/-- If the increments $`G(k + 1) - G(k)` of a sequence are within {lean}`D` of $`g(k)` for $`k < n`,
+then {lean}`G n - G 0` is within $`n \cdot D` of {lean}`∑ k ∈ Finset.range n, g k`. -/
 theorem abs_sub_sub_sum_range_le_of_forall_lt {α : Type*} [AddCommGroup α] [LinearOrder α]
     [IsOrderedAddMonoid α] {G g : ℕ → α} {D : α} {n : ℕ}
     (hstep : ∀ k < n, |G (k + 1) - G k - g k| ≤ D) :
@@ -51,9 +54,9 @@ theorem abs_sub_sub_sum_range_le_of_forall_lt {α : Type*} [AddCommGroup α] [Li
   rwa [Finset.sum_sub_distrib, Finset.sum_range_sub G, Finset.sum_const, Finset.card_range]
     at hbound
 
-/-- A telescoping bound. If a subadditive function `q` is small on each step `F (r + 1) - F r` of a
-sequence, relative to weights `w r` summing to at most `1`, then it is small on the total
-displacement `F (N + 1) - F 0`. -/
+/-- A telescoping bound. If a subadditive function {lean}`q` is small on each step
+$`F(r + 1) - F(r)` of a sequence, relative to weights $`w(r)` summing to at most $`1`, then it is
+small on the total displacement {lean}`F (N + 1) - F 0`. -/
 theorem lt_of_forall_sub_lt_mul {G : Type*} [AddCommGroup G] (q : G → ℝ)
     (hadd : ∀ a b, q (a + b) ≤ q a + q b) {t : ℝ} (ht : 0 < t) {w : ℕ → ℝ}
     (hw : ∀ N, ∑ r ∈ Finset.range N, w r ≤ 1) (F : ℕ → G) (N : ℕ)
@@ -69,8 +72,8 @@ theorem lt_of_forall_sub_lt_mul {G : Type*} [AddCommGroup G] (q : G → ℝ)
         rw [← Finset.mul_sum]
         exact mul_le_of_le_one_right ht.le (hw _)
 
-/-- **Some increment is at most the average.** Among the increments `G (j + 1) - G j` for `j < n`,
-with `n ≠ 0`, one is at most `(G n - G 0) / n`. -/
+/-- *Some increment is at most the average.* Among the increments $`G(j + 1) - G(j)` for $`j < n`,
+with $`n \ne 0`, one is at most {lean}`(G n - G 0) / n`. -/
 theorem exists_sub_le_div {α : Type*} [Field α] [LinearOrder α] [IsStrictOrderedRing α]
     (G : ℕ → α) {n : ℕ} (hn : n ≠ 0) :
     ∃ j < n, G (j + 1) - G j ≤ (G n - G 0) / n := by

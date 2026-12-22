@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.BigOperators.Group.List
 public import Mathlib.Algebra.Order.Chebyshev
 public import Mathlib.Data.Finsupp.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Endpoint differences along a list
@@ -15,9 +18,9 @@ public import Mathlib.Data.Finsupp.Order
 The squared difference between the endpoints is bounded by the number of transitions times
 the sum of their squared differences. Repeated transitions are counted with multiplicity.
 
-The lemmas `List.sum_mul_sub_sq_le_finsupp_sum_length_consecutivePairs_mul_sum` and
-`List.sub_sq_le_finsupp_sum_length_consecutivePairs_mul_sum` give the corresponding averaged
-bounds for nonnegative finitely supported path weights of arbitrary or unit total mass.
+The lemmas {forward}`List.sum_mul_sub_sq_le_finsupp_sum_length_consecutivePairs_mul_sum` and
+{forward}`List.sub_sq_le_finsupp_sum_length_consecutivePairs_mul_sum` give the corresponding
+averaged bounds for nonnegative finitely supported path weights of arbitrary or unit total mass.
 -/
 
 public section
@@ -26,9 +29,9 @@ namespace List
 
 variable {α R : Type*}
 
-/-- The squared difference of `f` between the endpoints of a nonempty list is at most the number
-of consecutive pairs times the sum of the squared increments of `f` along them, with repeated
-pairs counted with multiplicity. -/
+/-- The squared difference of {lean}`f` between the endpoints of a nonempty list is at most the
+number of consecutive pairs times the sum of the squared increments of {lean}`f` along them, with
+repeated pairs counted with multiplicity. -/
 theorem sub_sq_le_length_consecutivePairs_mul_sum
     [Ring R] [LinearOrder R] [IsStrictOrderedRing R] (f : α → R) {l : List α} {a b : α}
     (ha : l.head? = some a) (hb : l.getLast? = some b) :

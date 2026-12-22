@@ -10,26 +10,29 @@ public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Algebra.Order.Module.Defs
 public import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Algebra.BigOperators.GroupWithZero.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sums with weights in the unit interval
 
-A sum `∑ i ∈ s, f i • c i` with weights `0 ≤ f i ≤ 1` lies between the sum of the negative terms
-of `c` and the sum of its positive terms. Both are sums of `c` over subsets of `s`, so any bound
-on the absolute values of all subset sums of `c` also bounds every such weighted sum. The values
-`c i` lie in a linearly ordered additive group, a module over the preordered semiring of weights
-in which `a • b` is monotone in `a` for `0 ≤ b` (`SMulPosMono`); for ring-valued `c` the scalar
-action is multiplication. Applying this once in each variable gives the corresponding statement for
-a matrix `w` tested against two weight vectors.
+A sum $`\sum_{i \in s} f(i) \cdot c(i)` with weights $`0 \le f i \le 1` lies between the sum of the
+negative terms of $`c` and the sum of its positive terms. Both are sums of $`c` over subsets of
+$`s`, so any bound on the absolute values of all subset sums of $`c` also bounds every such weighted
+sum. The values $`c(i)` lie in a linearly ordered additive group, a module over the preordered
+semiring of weights in which $`a \cdot b` is monotone in $`a` for $`0 \le b` ({name}`SMulPosMono`);
+for ring-valued $`c` the scalar action is multiplication. Applying this once in each variable gives
+the corresponding statement for a matrix $`w` tested against two weight vectors.
 
-In regularity arguments this upgrades a discrepancy bound on rectangles `s' × t'` to one for
-tests `f i * g j` with values in `[0, 1]`, as needed for counting lemmas.
+In regularity arguments this upgrades a discrepancy bound on rectangles $`s' \times t'` to one for
+tests $`f(i) \cdot g(j)` with values in $`[0, 1]`, as needed for counting lemmas.
 
 ## Main results
 
-* `Finset.abs_sum_smul_le_of_forall_subset`: weighted sums are controlled by subset sums.
-* `Finset.abs_sum_sum_mul_mul_le_of_forall_subset`: the two-variable version for a ring-valued
-  matrix.
+* {forward}`Finset.abs_sum_smul_le_of_forall_subset`: weighted sums are controlled by subset sums.
+* {forward}`Finset.abs_sum_sum_mul_mul_le_of_forall_subset`: the two-variable version for a
+  ring-valued matrix.
 -/
 
 public section
@@ -43,8 +46,8 @@ section Module
 variable [Semiring 𝕜] [Preorder 𝕜] [AddCommGroup E] [LinearOrder E] [IsOrderedAddMonoid E]
   [Module 𝕜 E] [SMulPosMono 𝕜 E]
 
-/-- If every subset sum of `c` over `s` has absolute value at most `M`, then so has every sum
-`∑ i ∈ s, f i • c i` with weights `0 ≤ f i ≤ 1`. -/
+/-- If every subset sum of {lean}`c` over {lean}`s` has absolute value at most {lean}`M`, then so
+has every sum {lean}`∑ i ∈ s, f i • c i` with weights $`0 \le f i \le 1`. -/
 theorem abs_sum_smul_le_of_forall_subset {s : Finset ι} {f : ι → 𝕜} {c : ι → E} {M : E}
     (hf₀ : ∀ i ∈ s, 0 ≤ f i) (hf₁ : ∀ i ∈ s, f i ≤ 1)
     (h : ∀ t ⊆ s, |∑ i ∈ t, c i| ≤ M) : |∑ i ∈ s, f i • c i| ≤ M := by
@@ -71,9 +74,9 @@ section Ring
 
 variable [Ring R] [LinearOrder R] [IsOrderedRing R]
 
-/-- If every rectangle sum `∑ i ∈ s', ∑ j ∈ t', w i j` with `s' ⊆ s` and `t' ⊆ t` has absolute
-value at most `M`, then so has every sum `∑ i ∈ s, ∑ j ∈ t, f i * g j * w i j` with weights in
-`[0, 1]`. -/
+/-- If every rectangle sum $`\sum_{i \in s'} \sum_{j \in t'} w(i, j)` with $`s' \subseteq s` and
+$`t' \subseteq t` has absolute value at most {lean}`M`, then so has every sum
+{lean}`∑ i ∈ s, ∑ j ∈ t, f i * g j * w i j` with weights in $`[0, 1]`. -/
 theorem abs_sum_sum_mul_mul_le_of_forall_subset {s : Finset ι} {t : Finset κ} {f : ι → R}
     {g : κ → R} {w : ι → κ → R} {M : R} (hf₀ : ∀ i ∈ s, 0 ≤ f i) (hf₁ : ∀ i ∈ s, f i ≤ 1)
     (hg₀ : ∀ j ∈ t, 0 ≤ g j) (hg₁ : ∀ j ∈ t, g j ≤ 1)

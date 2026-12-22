@@ -7,16 +7,19 @@ module
 
 public import Mathlib.Algebra.Order.BigOperators.Group.List
 public import Mathlib.Algebra.Order.Group.Nat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaps between prefix products
 
-In a canonically ordered monoid, prefix products `(L.take k).prod` grow with `k`
-(`List.monotone_prod_take`). If every entry of `L` is at least `c`, then a later prefix product
-exceeds an earlier one by a factor of at least `c`, as long as the earlier prefix stops before
-the end of the list: `List.prod_take_mul_le_prod_take`, and additively
-`List.sum_take_add_le_sum_take`. For natural numbers the same gap holds between prefix sums
-shifted by integer multiples of the total sum, both within and across periods.
+In a canonically ordered monoid, prefix products {name}`List.prod` of {name}`List.take` applied to
+$`L` and $`k` grow with $`k` ({name}`List.monotone_prod_take`). If every entry of $`L` is at least
+$`c`, then a later prefix product exceeds an earlier one by a factor of at least $`c`, as long as
+the earlier prefix stops before the end of the list: {forward}`List.prod_take_mul_le_prod_take`, and
+additively {forward}`List.sum_take_add_le_sum_take`. For natural numbers the same gap holds between
+prefix sums shifted by integer multiples of the total sum, both within and across periods.
 -/
 
 public section
@@ -25,10 +28,11 @@ namespace List
 
 variable {M : Type*} [Monoid M] [Preorder M] [MulLeftMono M] [CanonicallyOrderedMul M]
 
-/-- If every entry of `L` is at least `c`, then for `j < k` with `j < L.length` the prefix
-product `(L.take k).prod` is at least `(L.take j).prod * c`. -/
-@[to_additive /-- If every entry of `L` is at least `c`, then for `j < k` with `j < L.length`
-the prefix sum `(L.take k).sum` is at least `(L.take j).sum + c`. -/]
+/-- If every entry of {lean}`L` is at least {lean}`c`, then for $`j < k` with {lean}`j < L.length`
+the prefix product {lean}`(L.take k).prod` is at least {lean}`(L.take j).prod * c`. -/
+@[to_additive /-- If every entry of {lean}`L` is at least {lean}`c`, then for $`j < k` with
+{lean}`j < L.length` the prefix sum {lean}`(L.take k).sum` is at least {lean}`(L.take j).sum + c`.
+-/]
 theorem prod_take_mul_le_prod_take {L : List M} {c : M} (h : ∀ a ∈ L, c ≤ a) {j k : ℕ}
     (hjk : j < k) (hj : j < L.length) : (L.take j).prod * c ≤ (L.take k).prod :=
   calc (L.take j).prod * c ≤ (L.take j).prod * L[j] := by
@@ -39,8 +43,8 @@ theorem prod_take_mul_le_prod_take {L : List M} {c : M} (h : ∀ a ∈ L, c ≤ 
 
 variable {L : List ℕ} {c j k : ℕ}
 
-/-- In a later period, every prefix sum is at least `c` above any proper prefix sum
-of the earlier period if each entry is at least `c`. -/
+/-- In a later period, every prefix sum is at least {lean}`c` above any proper prefix sum
+of the earlier period if each entry is at least {lean}`c`. -/
 theorem sum_take_add_mul_sum_add_le_of_period_lt (h : ∀ a ∈ L, c ≤ a)
     (hj : j < L.length) {u v : ℤ} (huv : u < v) :
     ((L.take j).sum : ℤ) + u * L.sum + c ≤ (L.take k).sum + v * L.sum := by
@@ -52,7 +56,7 @@ theorem sum_take_add_mul_sum_add_le_of_period_lt (h : ∀ a ∈ L, c ≤ a)
   omega
 
 /-- Within one period, increasing the index of a proper prefix increases its shifted sum
-by at least `c` if each entry is at least `c`. -/
+by at least {lean}`c` if each entry is at least {lean}`c`. -/
 theorem sum_take_add_mul_sum_add_le_of_index_lt (h : ∀ a ∈ L, c ≤ a)
     (hj : j < L.length) (hjk : j < k) (u : ℤ) :
     ((L.take j).sum : ℤ) + u * L.sum + c ≤ (L.take k).sum + u * L.sum := by

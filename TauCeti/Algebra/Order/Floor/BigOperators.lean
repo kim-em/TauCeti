@@ -9,10 +9,12 @@ public import Mathlib.Algebra.Order.Floor.BigOperators
 public import Mathlib.RingTheory.Int.Basic
 import TauCeti.Algebra.BigOperators.ModEq
 
+set_option doc.verso true
+
 /-!
 # Floor differences over rational grids
 
-Mathlib's `Int.sum_floor_add_div` evaluates sums of floors on an equally spaced grid. In a
+Mathlib's {name}`Int.sum_floor_add_div` evaluates sums of floors on an equally spaced grid. In a
 difference of such sums, integer translates of individual grid points cancel. Multiplication of the
 indices by any integer coprime to the grid size leaves the same formula. This form is useful
 for counting points of rational rotations, including intervals crossing an integer.

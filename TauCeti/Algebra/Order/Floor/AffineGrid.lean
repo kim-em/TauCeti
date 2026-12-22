@@ -10,26 +10,30 @@ public import TauCeti.Algebra.Order.Floor.Ring
 
 import Mathlib.Data.Finset.NAry
 import Mathlib.Data.Fintype.Perm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite grids for affine sums
 
-The theorem `TauCeti.exists_finset_forall_affine_sum_le` rounds each input up on a fixed mesh
-and bounds the resulting error in every affine sum. The cardinality bound depends on the
-number of inputs, independently of the number of outputs. The family is the binary image
-(`Finset.image₂`) of the rounded families from `TauCeti.exists_finset_forall_exists_le_lt_add`
-and the bijections assigning inputs to indices.
+The theorem {forward}`TauCeti.exists_finset_forall_affine_sum_le` rounds each input up on a fixed
+mesh and bounds the resulting error in every affine sum. The cardinality bound depends on the number
+of inputs, independently of the number of outputs. The family is the binary image
+({name}`Finset.image₂`) of the rounded families from
+{name}`TauCeti.exists_finset_forall_exists_le_lt_add` and the bijections assigning inputs to
+indices.
 
-In the parametric Subspace Theorem the inputs are the base-`Q` logarithms of the successive
+In the parametric Subspace Theorem the inputs are the base-$`Q` logarithms of the successive
 minima. For the wedge exponents at one infinite place, the summation indices are the inverse images
 of the form indices under the chosen bijection. On the top block, replace the jump index
-`k` by `k - 1` in that sum to account for the gain `μ (k - 1) / μ k`. The coefficient of
+$`k` by $`k - 1` in that sum to account for the gain $`\mu (k - 1) / \mu k`. The coefficient of
 the sum is zero at the other places. The fixed term can include an upper bound for the logarithm of
 a fixed multiplicative constant once the level is sufficiently large.
 
 ## References
 
-* J.-H. Evertse, *An improvement of the quantitative Subspace theorem*,
+* J.-H. Evertse, _An improvement of the quantitative Subspace theorem_,
   Compositio Math. 101 (1996), Lemma 18.
 -/
 
@@ -39,11 +43,11 @@ open Finset
 
 namespace TauCeti
 
-/-- A mesh of width `γ > 0` gives a finite family of upper bounds for affine sums of
-`#ι` inputs in `[-B, B]`. The summation sets may depend on a bijection `σ` and on the
-output index `j`. For each `j`, the excess is at most one mesh width per summand, scaled by
-the nonnegative coefficient `a j`. The cardinality bound is `n! (2m + 1)^n`, where
-`n = #ι` and `m = ⌈B / γ⌉₊`. See Evertse (1996), Lemma 18. -/
+/-- A mesh of width $`\gamma > 0` gives a finite family of upper bounds for affine sums of
+{forward_lean}`#ι` inputs in $`[-B, B]`. The summation sets may depend on a bijection $`\sigma` and
+on the output index $`j`. For each $`j`, the excess is at most one mesh width per summand, scaled by
+the nonnegative coefficient $`a(j)`. The cardinality bound is $`n! (2m + 1)^n`, where
+{forward_lean}`n = #ι` and $`m = \lceil B / \gamma\rceil_+`. See Evertse (1996), Lemma 18. -/
 theorem exists_finset_forall_affine_sum_le {ι κ R : Type*} [Fintype ι]
     [Field R] [LinearOrder R] [IsStrictOrderedRing R] [FloorRing R] {B γ : R}
     (hγ : 0 < γ) (c : κ → R) {a : κ → R} (ha : ∀ j, 0 ≤ a j)

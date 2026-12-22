@@ -7,14 +7,18 @@ module
 
 public import TauCeti.Algebra.NilHecke.Basic
 public import Mathlib.RingTheory.TensorProduct.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar extension of the presented nilHecke algebra
 
-The nilHecke presentation has integral coefficients. A ring homomorphism `f : R →+* S`
-therefore induces `NilHeckeAlgebra.map f`, fixing dots and crossings. These maps preserve
-identities and composition. For any commutative `R`-algebra `S`, `baseChangeAlgEquiv` identifies
-`S ⊗[R] NilHeckeAlgebra R n` with `NilHeckeAlgebra S n`.
+The nilHecke presentation has integral coefficients. A ring homomorphism $`f : R \to S` therefore
+induces {forward}`TauCeti.NilHeckeAlgebra.map` applied to $`f`, fixing dots and crossings. These
+maps preserve identities and composition. For any commutative $`R`-algebra $`S`,
+{forward (full := TauCeti.NilHeckeAlgebra.baseChangeAlgEquiv)}`baseChangeAlgEquiv` identifies
+$`S \otimes_R \operatorname{NilHeckeAlgebra}(R, n)` with $`\operatorname{NilHeckeAlgebra}(S, n)`.
 
 The inverse sends each generator to its tensor with one. Thus an integral basis expressed in
 dots and crossings extends to the same family over every commutative coefficient ring. The
@@ -23,7 +27,7 @@ on polynomials.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2, for the integral nilHecke presentation.
 -/
 
@@ -107,7 +111,8 @@ private def coefficientAlgHom : NilHeckeAlgebra R n →ₐ[R] NilHeckeAlgebra S 
   __ := map (algebraMap R S)
   commutes' a := (map_algebraMap _ a).trans (IsScalarTower.algebraMap_apply R S _ a).symm
 
-/-- The scalar-extension comparison sends `a ⊗ z` to `a` times the coefficient image of `z`. -/
+/-- The scalar-extension comparison sends $`a \otimes z` to $`a` times the coefficient image of
+$`z`. -/
 def baseChangeAlgHom : S ⊗[R] NilHeckeAlgebra R n →ₐ[S] NilHeckeAlgebra S n :=
   AlgHom.liftEquiv R S _ _ coefficientAlgHom
 

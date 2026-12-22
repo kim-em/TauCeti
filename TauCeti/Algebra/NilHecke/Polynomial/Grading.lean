@@ -9,25 +9,28 @@ public import TauCeti.Algebra.NilHecke.Polynomial.Basic
 public import TauCeti.Algebra.NilHecke.Grading
 public import TauCeti.RingTheory.MvPolynomial.Demazure.Grading
 public import TauCeti.Algebra.Category.GradedModuleCat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graded polynomial nilHecke module
 
 Give each polynomial variable degree two. The polynomial action of a homogeneous nilHecke
-element of degree `d` sends the polynomial piece of degree `e` into the piece of degree `d + e`.
+element of degree $`d` sends the polynomial piece of degree $`e` into the piece of degree $`d + e`.
 This upgrades the polynomial representation to a graded module over the presented algebra,
 with dots of degree two and divided differences of degree minus two.
 
-`polynomialModule` is this object in the category of graded modules. The component formula
-for the action allows homogeneous projections to be moved through any homogeneous nilHecke
-operator. Projecting the operator before evaluating on a homogeneous polynomial also
-projects the value, with the degree shifted by that polynomial's degree. Dually, evaluating at
-the dots a polynomial homogeneous of weight `e` gives a nilHecke element of degree `e`.
-All constructions allow arbitrary commutative coefficient rings and zero strands.
+{forward (full := TauCeti.NilHeckeAlgebra.polynomialModule)}`polynomialModule` is this object in the
+category of graded modules. The component formula for the action allows homogeneous projections to
+be moved through any homogeneous nilHecke operator. Projecting the operator before evaluating on a
+homogeneous polynomial also projects the value, with the degree shifted by that polynomial's degree.
+Dually, evaluating at the dots a polynomial homogeneous of weight $`e` gives a nilHecke element of
+degree $`e`. All constructions allow arbitrary commutative coefficient rings and zero strands.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2, for the graded polynomial representation of the nilHecke algebra.
 -/
 
@@ -98,8 +101,8 @@ abbrev polynomialModule (R : Type*) [CommRing R] (n : ℕ) : GradedModuleCat (gr
         (weightedHomogeneousSubmodule R (fun _ : Fin n ↦ (2 : ℤ)))
       gradedSMul := by rw [InternalGrading.ofDecomposition_piece]; infer_instance }
 
-/-- The degree `e` piece of the polynomial module consists of polynomials homogeneous of
-weight `e` when each variable has weight two. -/
+/-- The degree {lean}`e` piece of the polynomial module consists of polynomials homogeneous of
+weight {lean}`e` when each variable has weight two. -/
 theorem polynomialModule_grading_piece (e : ℤ) :
     (polynomialModule R n).grading.piece e =
       weightedHomogeneousSubmodule R (fun _ : Fin n ↦ (2 : ℤ)) e := by
@@ -107,8 +110,8 @@ theorem polynomialModule_grading_piece (e : ℤ) :
   exact congrFun (InternalGrading.ofDecomposition_piece
     (weightedHomogeneousSubmodule R (fun _ : Fin n ↦ (2 : ℤ)))) e
 
-/-- The degree `e` component of `a • p` is `a` acting on the degree `e - d` component of `p`,
-where `a` is homogeneous of degree `d`. -/
+/-- The degree {lean}`e` component of $`a \cdot p` is {lean}`a` acting on the degree $`e - d`
+component of {lean}`p`, where {lean}`a` is homogeneous of degree {name}`d`. -/
 theorem weightedHomogeneousComponent_smul {a : NilHeckeAlgebra R n} {d : ℤ}
     (ha : a ∈ gradedPiece R n d) (e : ℤ) (p : MvPolynomial (Fin n) R) :
     weightedHomogeneousComponent (fun _ ↦ (2 : ℤ)) e (a • p) =

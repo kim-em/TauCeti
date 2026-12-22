@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.NilHecke.Restriction.GradedSimple
 public import TauCeti.Algebra.NilHecke.Restriction.Quotient
 
+set_option doc.verso true
+
 /-!
 # Finiteness of graded simple parabolic nilHecke modules
 
@@ -21,7 +23,7 @@ the finiteness input for classifying the graded simples as shifts of the outer c
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2 and Proposition 3.11, for simple modules and parabolic restriction.
 -/
 

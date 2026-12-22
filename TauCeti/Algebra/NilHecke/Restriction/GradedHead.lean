@@ -10,21 +10,23 @@ public import TauCeti.Algebra.NilHecke.Coinvariant.Dimension
 public import TauCeti.RingTheory.GradedAlgebra.TensorProduct
 public import TauCeti.Data.Nat.Choose.Basic
 
+set_option doc.verso true
+
 /-!
 # The graded head of a parabolic nilHecke restriction
 
-Splitting the polynomial coinvariants into two blocks preserves total degree, with each
-variable in degree two. Over a field, its kernel is the Jacobson radical of the restriction
-to `NHₙ ⊗ NHₘ`. Consequently the head inherits a grading, and the existing module equivalence
-with the outer tensor product preserves and reflects homogeneous degree.
+Splitting the polynomial coinvariants into two blocks preserves total degree, with each variable in
+degree two. Over a field, its kernel is the Jacobson radical of the restriction to
+$`\mathrm{NH}_n \otimes \mathrm{NH}_m`. Consequently the head inherits a grading, and the existing
+module equivalence with the outer tensor product preserves and reflects homogeneous degree.
 
-For the normalized simple modules `L(r)`, whose polynomial grading is shifted down by
-`r.choose 2`, the identification has the shift `-nm`: the head of the restriction of
-`L(n + m)` is `(L(n) ⊠ L(m))⟨-nm⟩`.
+For the normalized simple modules $`L(r)`, whose polynomial grading is shifted down by
+$`\binom{r}{2}`, the identification has the shift $`-nm`: the head of the restriction of
+$`L(n + m)` is $`(L(n) \boxtimes L(m))\langle-nm\rangle`.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2 and Proposition 3.11, for the normalized coinvariant modules and Kato restriction.
 -/
 
@@ -117,10 +119,10 @@ theorem quotientJacobsonEquivTensorProduct_mem_piece_iff (d : ℤ) (q) :
       q ∈ (parabolicHeadGrading K n m).piece d :=
   isHomogeneous_quotientJacobsonEquivTensorProduct.linearEquiv_mem_piece_iff d q
 
-/-- **The normalized parabolic head has shift `-nm`.** The head of `L(n + m)` is the
-outer tensor product of `L(n)` and `L(m)` shifted down by `nm`. The underlying equivalence
-is linear for `NHₙ ⊗ NHₘ`; this characterization says that it preserves and reflects the
-normalized degrees. Internal grading shifts have the opposite sign to module shifts. -/
+/-- *The normalized parabolic head has shift $`-nm`.* The head of $`L(n + m)` is the outer tensor
+product of $`L(n)` and $`L(m)` shifted down by $`nm`. The underlying equivalence is linear for
+$`\mathrm{NH}_n \otimes \mathrm{NH}_m`; this characterization says that it preserves and reflects
+the normalized degrees. Internal grading shifts have the opposite sign to module shifts. -/
 theorem quotientJacobsonEquivTensorProduct_mem_normalized_piece_iff (d : ℤ) (q) :
     quotientJacobsonEquivTensorProduct K (n := n) (m := m) q ∈
         (((normalizedCoinvariantModule K n).grading.tensorProduct

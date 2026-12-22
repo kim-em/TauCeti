@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Data.Finset.Max
 import Mathlib.Tactic.Linarith
 import TauCeti.Algebra.BigOperators.Finset.Filter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite sums over filters
@@ -21,15 +24,16 @@ terms have been passed.
 It also gives positivity of the sum of a positive family over all indices except one, when the
 index type has at least two elements.
 
-`Finset.exists_two_mul_sum_filter_le` gives a weighted median of a finite family: the total
-weight strictly above, and strictly below, a suitable level is at most half the total weight.
-Its proof is adapted from B. Braams, `lean-ASGT` (<https://github.com/bjbraams/lean-ASGT>),
-`ASGT/StandIns/KernelsAndSpectralMethods/Cheeger.lean` (`exists_weighted_median`),
-with AI assistance (Claude).
+{forward}`Finset.exists_two_mul_sum_filter_le` gives a weighted median of a finite family: the total
+weight strictly above, and strictly below, a suitable level is at most half the total weight. Its
+proof is adapted from B. Braams, lean-ASGT ({url}`https://github.com/bjbraams/lean-ASGT`),
+[ASGT/StandIns/KernelsAndSpectralMethods/Cheeger.lean](https://github.com/bjbraams/lean-ASGT/blob/main/ASGT/StandIns/KernelsAndSpectralMethods/Cheeger.lean)
+(the source's weighted-median lemma), with AI assistance (Claude).
 
-If a sum over `s` takes the value `hi` at the indices with `P` and the value `lo ≤ hi` at the
-other indices, and at most a proportion `p` of the indices of `s` satisfy `P`, then the sum is
-at most `#s * (p * hi + (1 - p) * lo)` (`Finset.sum_ite_le_card_mul_of_card_filter_le`).
+If a sum over $`s` takes the value $`hi` at the indices with $`P` and the value $`lo \le hi` at the
+other indices, and at most a proportion $`p` of the indices of $`s` satisfy $`P`, then the sum is at
+most $`\#s \cdot (p \cdot hi + (1 - p) \cdot lo)`
+({forward}`Finset.sum_ite_le_card_mul_of_card_filter_le`).
 -/
 
 public section
@@ -48,7 +52,7 @@ theorem sum_filter_ne_pos {ι M : Type*} [Fintype ι] [DecidableEq ι] [Nontrivi
   | singleton k => simpa using ha k
   | cons k t hk _ ih => rw [sum_cons]; exact (ha k).trans (lt_add_of_pos_right _ ih)
 
-/-- **A weighted median.** For nonnegative weights on a finite set, every function into a
+/-- *A weighted median.* For nonnegative weights on a finite set, every function into a
 nonempty linear order has a level such that the weight strictly above it, and the weight strictly
 below it, are each at most half the total weight. The weights may all vanish. -/
 theorem exists_two_mul_sum_filter_le {ι α R : Type*} [LinearOrder α] [Nonempty α]
@@ -86,8 +90,9 @@ theorem exists_two_mul_sum_filter_le {ι α R : Type*} [LinearOrder α] [Nonempt
       (fun i hi _ ↦ hw i (mem_filter.1 hi).1)
   linarith
 
-/-- A two-valued sum is at most `#s` times the mixture of its two values with the weight `p` on
-the larger value, if at most a proportion `p` of the indices take the larger value. -/
+/-- A two-valued sum is at most {lean}`#s` times the mixture of its two values with the weight
+{lean}`p` on the larger value, if at most a proportion {lean}`p` of the indices take the larger
+value. -/
 theorem sum_ite_le_card_mul_of_card_filter_le {ι K : Type*} [Ring K] [PartialOrder K]
     [IsOrderedRing K] (s : Finset ι) (P : ι → Prop) [DecidablePred P] {p lo hi : K}
     (hlh : lo ≤ hi) (hP : (#{i ∈ s | P i} : K) ≤ p * #s) :
@@ -101,16 +106,17 @@ theorem sum_ite_le_card_mul_of_card_filter_le {ι K : Type*} [Ring K] [PartialOr
 
 variable {ι α M : Type*} [DecidableEq α] [AddCommMonoid M] {a : ι → α} {e : ι → M} {p q : α}
 
-/-- If all nonzero terms of a finite family have indices at or to the left of `p`, then its sum
-over the terms indexed by `q` vanishes whenever `q ≤ p` fails, for instance when `p < q`. -/
+/-- If all nonzero terms of a finite family have indices at or to the left of {lean}`p`, then its
+sum over the terms indexed by {lean}`q` vanishes whenever $`q \le p` fails, for instance when
+$`p < q`. -/
 theorem sum_filter_eq_zero_of_forall_ne_zero_le [LE α] (s : Finset ι) (hqp : ¬q ≤ p)
     (ha : ∀ i ∈ s, e i ≠ 0 → a i ≤ p) :
     ∑ i ∈ s with a i = q, e i = 0 :=
   sum_filter_eq_zero_of_ne fun i hi hei hq ↦ hqp (hq ▸ ha i hi hei)
 
-/-- If all nonzero terms of a finite family have indices at or to the left of `p`, then a filtered
-sum at or beyond `p` is bounded below by any negative `c` that also bounds the sum at `p` from
-below. -/
+/-- If all nonzero terms of a finite family have indices at or to the left of {lean}`p`, then a
+filtered sum at or beyond {lean}`p` is bounded below by any negative {lean}`c` that also bounds the
+sum at {lean}`p` from below. -/
 theorem lt_sum_filter_of_lt_zero_of_forall_ne_zero_le [PartialOrder α] [LT M] (s : Finset ι)
     {c : M} (hc : c < 0) (hp : c < ∑ i ∈ s with a i = p, e i)
     (ha : ∀ i ∈ s, e i ≠ 0 → a i ≤ p) (hpq : p ≤ q) :

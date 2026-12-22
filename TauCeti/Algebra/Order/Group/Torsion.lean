@@ -8,12 +8,16 @@ module
 public import Mathlib.Algebra.Order.Group.Defs
 public import Mathlib.GroupTheory.Torsion
 import TauCeti.GroupTheory.QuotientGroup.Torsion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torsion quotients of linearly ordered groups
 
-If `H` is a subgroup of a linearly ordered commutative group `G` and `G ⧸ H` is torsion, then
-every class of `G ⧸ H` contains an element `≤ 1` (`Subgroup.exists_le_one_mk_eq_of_isMulTorsion`).
+If $`H` is a subgroup of a linearly ordered commutative group $`G` and $`G / H` is torsion, then
+every class of $`G / H` contains an element $`\le 1`
+({forward}`Subgroup.exists_le_one_mk_eq_of_isMulTorsion`).
 -/
 
 public section
@@ -22,8 +26,8 @@ namespace Subgroup
 
 variable {G : Type*} [CommGroup G] [LinearOrder G] [IsOrderedMonoid G] {H : Subgroup G}
 
-/-- **Every class of a torsion quotient contains an element `≤ 1`.** If `G ⧸ H` is torsion, then
-every class of `G ⧸ H` has a representative `δ ≤ 1`. -/
+/-- *Every class of a torsion quotient contains an element $`\le 1`.* If $`G / H` is torsion, then
+every class of $`G / H` has a representative $`\delta \le 1`. -/
 theorem exists_le_one_mk_eq_of_isMulTorsion (ht : IsMulTorsion (G ⧸ H)) (g : G) :
     ∃ δ : G, δ ≤ 1 ∧ (δ : G ⧸ H) = g := by
   rcases le_total g 1 with hg | hg

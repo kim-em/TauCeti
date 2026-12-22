@@ -7,27 +7,34 @@ module
 
 public import Mathlib.Algebra.Order.Floor.Ring
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Floors and absolute values
 
-In an ordered ring with a floor, the integer part `⌊a⌋` has absolute value at most `⌈|a|⌉₊`, and
-so does the next integer `⌊a⌋ + 1` when `a` is not an integer. These bound the two integers
-between which a non-integer `a` lies by the natural ceiling of `|a|`, for instance when an
-estimate known at integer orders is interpolated to the real order `a`.
+In an ordered ring with a floor, the integer part $`\lfloor a\rfloor` has absolute value at most
+$`\lceil|a|\rceil_+`, and so does the next integer $`\lfloor a\rfloor + 1` when $`a` is not an
+integer. These bound the two integers between which a non-integer $`a` lies by the natural ceiling
+of $`|a|`, for instance when an estimate known at integer orders is interpolated to the real order
+$`a`.
 
 ## Main results
 
-* `Int.natAbs_floor_le_natCeil_abs`: `|⌊a⌋| ≤ ⌈|a|⌉₊`.
-* `Int.natAbs_floor_add_one_le_natCeil_abs`: `|⌊a⌋ + 1| ≤ ⌈|a|⌉₊` when `Int.fract a ≠ 0`.
-* `Int.abs_floor_sub_floor_sub_lt`: `|(⌊b⌋ - ⌊a⌋) - (b - a)| < 1`, for any `a` and `b`.
-* `Int.abs_floor_sub_floor_le_one`: `|⌊b⌋ - ⌊a⌋| ≤ 1` when `|b - a| ≤ 1`.
-* `Int.abs_le_abs_floor_add_ite`: the endpoint of the unit cell `[⌊a⌋, ⌊a⌋ + 1]` farther from
-  zero dominates `a` in absolute value.
-* `Int.abs_floor_mul_natCast_le`: for `w ∈ [-1, 1]` and a natural number `n`,
-  `|⌊w * n⌋| ≤ n`.
-* `Int.abs_floor_mul_natCast_div_natCast_sub_le`: for `0 < n`, `⌊w * n⌋ / n` is within `1 / n`
-  of `w`.
+* {forward}`Int.natAbs_floor_le_natCeil_abs`: $`|\lfloor a\rfloor| \le \lceil|a|\rceil_+`.
+* {forward}`Int.natAbs_floor_add_one_le_natCeil_abs`:
+  $`|\lfloor a\rfloor + 1| \le \lceil|a|\rceil_+` when {name}`Int.fract` $`a` $`\ne 0`.
+* {forward}`Int.abs_floor_sub_floor_sub_lt`:
+  $`|(\lfloor b\rfloor - \lfloor a\rfloor) - (b - a)| < 1`, for any $`a` and $`b`.
+* {forward}`Int.abs_floor_sub_floor_le_one`: $`|\lfloor b\rfloor - \lfloor a\rfloor| \le 1` when
+  $`|b - a| \le 1`.
+* {forward}`Int.abs_le_abs_floor_add_ite`: the endpoint of the unit cell
+  $`[\lfloor a\rfloor, \lfloor a\rfloor + 1]` farther from zero dominates $`a` in absolute value.
+* {forward}`Int.abs_floor_mul_natCast_le`: for $`w \in [-1, 1]` and a natural number $`n`,
+  $`|\lfloor w \cdot n\rfloor| \le n`.
+* {forward}`Int.abs_floor_mul_natCast_div_natCast_sub_le`: for $`0 < n`,
+  $`\lfloor w \cdot n\rfloor / n` is within $`1 / n` of $`w`.
 -/
 
 public section
@@ -36,8 +43,8 @@ namespace Int
 
 variable {R : Type*} [Ring R] [LinearOrder R] [IsStrictOrderedRing R] [FloorRing R]
 
-/-- In an ordered ring with a floor, the integer part `⌊a⌋` has absolute value at most
-`⌈|a|⌉₊`. -/
+/-- In an ordered ring with a floor, the integer part $`\lfloor a\rfloor` has absolute value at most
+$`\lceil|a|\rceil_+`. -/
 theorem natAbs_floor_le_natCeil_abs (a : R) : ⌊a⌋.natAbs ≤ ⌈|a|⌉₊ := by
   have h := Nat.le_ceil |a|
   have h₁ : -(⌈|a|⌉₊ : ℤ) ≤ ⌊a⌋ :=
@@ -46,8 +53,8 @@ theorem natAbs_floor_le_natCeil_abs (a : R) : ⌊a⌋.natAbs ≤ ⌈|a|⌉₊ :=
     exact_mod_cast (floor_le a).trans ((le_abs_self a).trans h)
   omega
 
-/-- In an ordered ring with a floor, if `a` is not an integer then the integer `⌊a⌋ + 1` just
-above it has absolute value at most `⌈|a|⌉₊`. -/
+/-- In an ordered ring with a floor, if {lean}`a` is not an integer then the integer
+$`\lfloor a\rfloor + 1` just above it has absolute value at most $`\lceil|a|\rceil_+`. -/
 theorem natAbs_floor_add_one_le_natCeil_abs {a : R} (ha : fract a ≠ 0) :
     (⌊a⌋ + 1).natAbs ≤ ⌈|a|⌉₊ := by
   have h := Nat.le_ceil |a|
@@ -58,7 +65,7 @@ theorem natAbs_floor_add_one_le_natCeil_abs {a : R} (ha : fract a ≠ 0) :
   omega
 
 /-- The difference of two floors differs from the difference of the arguments by less than one:
-`|(⌊b⌋ - ⌊a⌋) - (b - a)| < 1`, for any `a` and `b`. -/
+$`|(\lfloor b\rfloor - \lfloor a\rfloor) - (b - a)| < 1`, for any {lean}`a` and {lean}`b`. -/
 theorem abs_floor_sub_floor_sub_lt (a b : R) : |((⌊b⌋ - ⌊a⌋ : ℤ) : R) - (b - a)| < 1 := by
   have h : ((⌊b⌋ - ⌊a⌋ : ℤ) : R) - (b - a) = fract a - fract b := by
     rw [fract, fract]
@@ -79,8 +86,9 @@ theorem abs_floor_sub_floor_le_one {a b : R} (h : |b - a| ≤ 1) : |⌊b⌋ - �
     exact floor_mono (sub_le_iff_le_add'.1 h₁)
   exact abs_le.2 ⟨by omega, by omega⟩
 
-/-- The endpoint of the unit cell `[⌊a⌋, ⌊a⌋ + 1]` farther from zero, `⌊a⌋ + 1` when
-`0 ≤ ⌊a⌋` and `⌊a⌋` otherwise, dominates `a` in absolute value. -/
+/-- The endpoint of the unit cell $`[\lfloor a\rfloor, \lfloor a\rfloor + 1]` farther from zero,
+$`\lfloor a\rfloor + 1` when $`0 \le \lfloor a\rfloor` and $`\lfloor a\rfloor` otherwise, dominates
+{lean}`a` in absolute value. -/
 theorem abs_le_abs_floor_add_ite (a : R) :
     |a| ≤ |((⌊a⌋ + if 0 ≤ ⌊a⌋ then 1 else 0 : ℤ) : R)| := by
   split_ifs with h
@@ -93,8 +101,8 @@ theorem abs_le_abs_floor_add_ite (a : R) :
     rw [add_zero, abs_of_neg ((lt_floor_add_one a).trans_le h0), abs_of_neg h0']
     exact neg_le_neg (floor_le a)
 
-/-- In an ordered ring with a floor, for `w ∈ [-1, 1]` and a natural number `n`, the integer
-`⌊w * n⌋` lies in `[-n, n]`. -/
+/-- In an ordered ring with a floor, for $`w \in [-1, 1]` and a natural number {lean}`n`, the
+integer $`\lfloor w \cdot n\rfloor` lies in $`[-n, n]`. -/
 theorem abs_floor_mul_natCast_le {w : R} (hw : w ∈ Set.Icc (-1 : R) 1) (n : ℕ) :
     |⌊w * n⌋| ≤ n := by
   have hn : (0 : R) ≤ n := n.cast_nonneg
@@ -105,8 +113,8 @@ theorem abs_floor_mul_natCast_le {w : R} (hw : w ∈ Set.Icc (-1 : R) 1) (n : �
   have hfup : ⌊w * n⌋ ≤ n := by exact_mod_cast (floor_le (w * n)).trans hup
   exact abs_le.2 ⟨hflow, hfup⟩
 
-/-- In an ordered field with a floor, for a positive natural number `n`, the fraction
-`⌊w * n⌋ / n` is within `1 / n` of `w`. -/
+/-- In an ordered field with a floor, for a positive natural number {lean}`n`, the fraction
+$`\lfloor w \cdot n\rfloor / n` is within $`1 / n` of {lean}`w`. -/
 theorem abs_floor_mul_natCast_div_natCast_sub_le {K : Type*} [Field K] [LinearOrder K]
     [IsStrictOrderedRing K] [FloorRing K] (w : K) {n : ℕ} (hn : 0 < n) :
     |(⌊w * n⌋ : K) / n - w| ≤ 1 / n := by

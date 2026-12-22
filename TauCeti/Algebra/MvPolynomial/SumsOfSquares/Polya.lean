@@ -10,41 +10,47 @@ public import Mathlib.Algebra.Ring.SumsOfSquares
 public import TauCeti.Algebra.MvPolynomial.Polya
 import Mathlib.FieldTheory.IsRealClosed.Real
 import TauCeti.Algebra.MvPolynomial.Expand
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pólya's certificate for even positive definite forms
 
-Let `f` be a real form of degree `d` in the variables `x_i`, `i ∈ σ`, and let `p` be a positive
-even exponent. If the even form `f(x₁^p, …, xₙ^p)` (`expand p f`, which is
-`aeval (fun i ↦ X i ^ p) f`) is positive away from the origin, then for every large `N` the form
-`(x₁^p + ⋯ + xₙ^p)^N f(x₁^p, …, xₙ^p)` is a sum of squares
-(`MvPolynomial.IsHomogeneous.eventually_isSumSq_sum_X_pow_pow_mul_expand`). For `p = 2` this is
-Pólya's certificate for even positive definite forms.
+Let $`f` be a real form of degree $`d` in the variables $`x_i`, $`i \in \sigma`, and let $`p` be a
+positive even exponent. If the even form $`f(x_1^p, \ldots, x_n^p)` ($`\operatorname{expand}(p, f)`,
+which is $`\operatorname{aeval}(i \mapsto X_i^p, f)`) is positive away from the origin, then for
+every large $`N` the form $`(x_1^p + \cdots + x_n^p)^N f(x_1^p, \ldots, x_n^p)` is a sum of squares
+({forward}`MvPolynomial.IsHomogeneous.eventually_isSumSq_sum_X_pow_pow_mul_expand`). For $`p = 2`
+this is Pólya's certificate for even positive definite forms.
 
-Positivity of `expand p f` away from the origin is positivity of `f` at every nonzero point with
-nonnegative coordinates (`MvPolynomial.forall_pos_eval_expand_iff`), in particular on the standard
-simplex `{x | x_i ≥ 0, ∑ x_i = 1}`. By Pólya's theorem
-(`MvPolynomial.IsHomogeneous.eventually_coeff_sum_X_pow_mul_pos`), for every large `N` the form
-`(∑ x_i)^N f` has nonnegative coefficients. Its expansion `(∑ x_i^p)^N expand p f` is then a sum
-of squares, because the expansion by an even exponent of a polynomial whose coefficients are sums
-of squares is a sum of squares (`MvPolynomial.isSumSq_expand`).
+Positivity of $`\operatorname{expand}(p, f)` away from the origin is positivity of $`f` at every
+nonzero point with nonnegative coordinates ({name}`MvPolynomial.forall_pos_eval_expand_iff`), in
+particular on the standard simplex $`\{x \mid x_i \ge 0, \sum x_i = 1\}`. By Pólya's theorem
+({name}`MvPolynomial.IsHomogeneous.eventually_coeff_sum_X_pow_mul_pos`), for every large $`N` the
+form $`(\sum x_i)^N f` has nonnegative coefficients. Its expansion
+$`(\sum x_i^p)^N \operatorname{expand}(p, f)` is then a sum of squares, because the expansion by an
+even exponent of a polynomial whose coefficients are sums of squares is a sum of squares
+({name}`MvPolynomial.isSumSq_expand`).
 
-Positivity of `expand p f` away from the origin is what makes `f` positive on the simplex. The
-even nonnegative Motzkin form `x⁴y² + x²y⁴ − 3x²y²z² + z⁶ = expand 2 f` vanishes at `(1, 1, 1)`,
-so `f = u²v + uv² − 3uvw + w³` vanishes at the point `(1/3, 1/3, 1/3)` of the simplex, and no
-`(u + v + w)^N f` has all its coefficients of degree `N + 3` positive.
+Positivity of $`\operatorname{expand}(p, f)` away from the origin is what makes $`f` positive on the
+simplex. The even nonnegative Motzkin form
+$`x^4y^2 + x^2y^4 - 3x^2y^2z^2 + z^6 = \operatorname{expand}(2, f)` vanishes at $`(1, 1, 1)`, so
+$`f = u^2v + uv^2 - 3uvw + w^3` vanishes at the point $`(1/3, 1/3, 1/3)` of the simplex, and no
+$`(u + v + w)^N f` has all its coefficients of degree $`N + 3` positive.
 
 ## Main results
 
-* `MvPolynomial.IsHomogeneous.eventually_isSumSq_sum_X_pow_pow_mul_expand`: if, for a positive
-  even `p`, the even real form `f(x₁^p, …, xₙ^p)` is positive away from the origin, then
-  `(x₁^p + ⋯ + xₙ^p)^N f(x₁^p, …, xₙ^p)` is a sum of squares for every large `N`.
+* {forward}`MvPolynomial.IsHomogeneous.eventually_isSumSq_sum_X_pow_pow_mul_expand`: if, for a
+  positive even $`p`, the even real form $`f(x_1^p, \ldots, x_n^p)` is positive away from the
+  origin, then $`(x_1^p + \cdots + x_n^p)^N f(x_1^p, \ldots, x_n^p)` is a sum of squares for every
+  large $`N`.
 
 ## References
 
-* G. Pólya, *Über positive Darstellung von Polynomen*, Vierteljschr. Naturforsch. Ges. Zürich 73
+* G. Pólya, _Über positive Darstellung von Polynomen_, Vierteljschr. Naturforsch. Ges. Zürich 73
   (1928), 141–145.
-* B. Reznick, *Some concrete aspects of Hilbert's 17th problem*, in *Real algebraic geometry and
+* B. Reznick, _Some concrete aspects of Hilbert's 17th problem_, in *Real algebraic geometry and
   ordered structures*, Contemp. Math. 253 (2000), 251–272, §6.
 -/
 
@@ -56,10 +62,11 @@ namespace MvPolynomial
 
 variable {σ : Type*} [Fintype σ]
 
-/-- **Pólya's certificate for even positive definite forms.** Let `f` be a real form and `p` a
-positive even exponent. If the even form `expand p f = f(X₁ ^ p, …, Xₙ ^ p)` is positive at every
-nonzero point, then for every large `N` the form `(∑ i, X i ^ p) ^ N * expand p f` is a sum of
-squares. -/
+/-- *Pólya's certificate for even positive definite forms.* Let {lean}`f` be a real form and
+{lean}`p` a positive even exponent. If the even form
+$`\operatorname{expand}(p, f) = f(X_1^p, \ldots, X_n^p)` is positive at every nonzero point, then
+for every large $`N` the form $`(\sum_i X_i^p)^N \operatorname{expand}(p, f)` is a sum of squares.
+-/
 theorem IsHomogeneous.eventually_isSumSq_sum_X_pow_pow_mul_expand {f : MvPolynomial σ ℝ}
     {d p : ℕ} (hf : f.IsHomogeneous d) (hp : Even p) (hp0 : p ≠ 0)
     (hpos : ∀ x : σ → ℝ, x ≠ 0 → 0 < eval x (expand p f)) :

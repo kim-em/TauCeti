@@ -6,32 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Order.BigOperators.Majorization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adding one coordinate step to majorized vectors
 
-For a vector `u : ι → M` and an index `a`, the vector `u + Pi.single a c` is `u` with `c` added
-at the coordinate `a`. This file compares such vectors under majorization `TauCeti.Majorizes` and
-weak majorization `TauCeti.WeaklyMajorizes`.
+For a vector $`u : \iota \to M` and an index $`a`, the vector
+$`u + \operatorname{Pi.single}(a, c)` is $`u` with $`c` added at the coordinate $`a`.
+This file compares such vectors under majorization {name}`TauCeti.Majorizes` and weak
+majorization {name}`TauCeti.WeaklyMajorizes`.
 
-A step `c ≥ 0` added at a coordinate of smaller value gives a vector that is majorized by the
+A step $`c \ge 0` added at a coordinate of smaller value gives a vector that is majorized by the
 vector with the same step at a coordinate of larger value. For antitone vectors
-`u v : Fin n → ℕ` with `u ≺_w v`, one unit added at the same coordinate `i` keeps the weak
-majorization. The order of the coordinates is necessary: the vectors `(0, 1)` and `(1, 0)` weakly
-majorize each other, but one unit at the coordinate `0` gives `(1, 1)` and `(2, 0)`. The integer
-values are necessary too: over `ℝ`, the antitone vectors `(1, 1/2, 1/2) ≺_w (1, 9/10, 1/10)` give
-`(1, 1/2, 3/2)` and `(1, 9/10, 11/10)`, whose largest coordinates are `3/2 > 11/10`.
+$`u, v : \operatorname{Fin}(n) \to \mathbb{N}` with $`u \prec_w v`, one unit added at the same
+coordinate $`i` keeps the weak majorization. The order of the coordinates is necessary: the vectors
+$`(0, 1)` and $`(1, 0)` weakly majorize each other, but one unit at the coordinate $`0` gives
+$`(1, 1)` and $`(2, 0)`. The integer values are necessary too: over $`\mathbb{R}`, the antitone
+vectors $`(1, 1/2, 1/2) \prec_w (1, 9/10, 1/10)` give $`(1, 1/2, 3/2)` and $`(1, 9/10, 11/10)`,
+whose largest coordinates are $`3/2 > 11/10`.
 
 ## Main statements
 
-* `TauCeti.majorizes_add_single_of_le`: if `u b ≤ u a` and `0 ≤ c`, then
-  `u + Pi.single b c ≺ u + Pi.single a c`.
-* `TauCeti.weaklyMajorizes_add_single`: if `u v : Fin n → ℕ` are antitone and `u ≺_w v`, then
-  `u + Pi.single i 1 ≺_w v + Pi.single i 1` for every index `i`.
+* {forward}`TauCeti.majorizes_add_single_of_le`: if $`u b \le u a` and $`0 \le c`, then
+  $`u + \operatorname{Pi.single}(b, c) \prec u + \operatorname{Pi.single}(a, c)`.
+* {forward}`TauCeti.weaklyMajorizes_add_single`: if $`u, v : \operatorname{Fin}(n) \to \mathbb{N}`
+  are antitone and $`u \prec_w v`, then
+  $`u + \operatorname{Pi.single}(i, 1) \prec_w v + \operatorname{Pi.single}(i, 1)` for every
+  index $`i`.
 
 ## References
 
-* Y. Azar, A. Z. Broder, A. R. Karlin, E. Upfal, *Balanced allocations*, SIAM J. Comput. 29
+* Y. Azar, A. Z. Broder, A. R. Karlin, E. Upfal, _Balanced allocations_, SIAM J. Comput. 29
   (1999), 180-200, Lemma 3.4 (p. 187).
 -/
 
@@ -41,8 +48,8 @@ open Finset
 
 namespace TauCeti
 
-/-- A step `c ≥ 0` at a coordinate `b` gives a vector that is majorized by the vector with the
-same step at a coordinate `a` with `u b ≤ u a`. -/
+/-- A step $`c \ge 0` at a coordinate {lean}`b` gives a vector that is majorized by the vector with
+the same step at a coordinate {lean}`a` with {lean}`u b ≤ u a`. -/
 theorem majorizes_add_single_of_le {ι M : Type*} [Fintype ι] [DecidableEq ι] [AddCommMonoid M]
     [LinearOrder M] [IsOrderedAddMonoid M] {u : ι → M} {a b : ι} (hab : u b ≤ u a) {c : M}
     (hc : 0 ≤ c) : Majorizes (u + Pi.single b c) (u + Pi.single a c) := by
@@ -69,8 +76,9 @@ theorem majorizes_add_single_of_le {ι M : Type*} [Fintype ι] [DecidableEq ι] 
     split_ifs with hb ha ha
     exacts [le_rfl, absurd ⟨hb, ha⟩ hba, hc, le_rfl]
 
-/-- Let `u` and `v` be antitone, with every prefix sum of `u` at most that of `v` and with equal
-prefix sums of length `k + 1`. If `u k ≤ u i`, then `v k ≤ v i`. -/
+/-- Let {lean}`u` and {lean}`v` be antitone, with every prefix sum of {lean}`u` at most that of
+{lean}`v` and with equal prefix sums of length $`k + 1`. If {lean}`u k ≤ u i`, then
+{lean}`v k ≤ v i`. -/
 private theorem le_apply_of_prefixSum_succ_eq {M : Type*} [AddCommMonoid M] [LinearOrder M]
     [IsOrderedCancelAddMonoid M] {n : ℕ} {u v : Fin n → M} (hu : Antitone u) (hv : Antitone v)
     (h : ∀ m, prefixSum m u ≤ prefixSum m v) {k i : Fin n}
@@ -104,8 +112,10 @@ private theorem le_apply_of_prefixSum_succ_eq {M : Type*} [AddCommMonoid M] [Lin
   exact absurd hfin (not_le.mpr (add_lt_add_of_le_of_lt (hstep i (by omega) le_rfl)
     (hvi.trans_le (hvk.trans huk))))
 
-/-- **Majorization step** (Azar, Broder, Karlin, Upfal): if `u v : Fin n → ℕ` are antitone and
-`u ≺_w v`, then one unit added at the same coordinate `i` of both keeps `u + eᵢ ≺_w v + eᵢ`. -/
+/-- *Majorization step* (Azar, Broder, Karlin, Upfal): if
+$`u, v : \operatorname{Fin}(n) \to \mathbb{N}` are antitone and $`u \prec_w v`, then one unit added
+at the same coordinate {lean}`i` of both keeps $`u + e_i \prec_w v + e_i`.
+-/
 theorem weaklyMajorizes_add_single {n : ℕ} {u v : Fin n → ℕ} (hu : Antitone u) (hv : Antitone v)
     (h : WeaklyMajorizes u v) (i : Fin n) :
     WeaklyMajorizes (u + Pi.single i 1) (v + Pi.single i 1) := by

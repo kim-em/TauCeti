@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Order.Monoid.Canonical.Defs
 public import Mathlib.Algebra.Order.Sub.Unbundled.Basic
 public import Mathlib.Data.Finset.Max
 
+set_option doc.verso true
+
 /-!
 # Spacings of a finite set
 
@@ -22,8 +24,8 @@ public section
 
 namespace Finset
 
-/-- Summing the gaps from each element of `s` to its strict predecessor, with zero as the
-predecessor of the least element, gives the supremum of `s`. -/
+/-- Summing the gaps from each element of {lean}`s` to its strict predecessor, with zero as the
+predecessor of the least element, gives the supremum of {lean}`s`. -/
 theorem sum_tsub_sup_filter_lt {α : Type*} [AddCommMonoid α] [LinearOrder α] [OrderBot α]
     [CanonicallyOrderedAdd α] [Sub α] [OrderedSub α] (s : Finset α) :
     ∑ x ∈ s, (x - (s.filter (· < x)).sup id) = s.sup id := by

@@ -10,28 +10,33 @@ public import TauCeti.Algebra.NilHecke.Vanishing
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.VariablePower
 public import TauCeti.Combinatorics.Young.Rect.Partitions
 public import Mathlib.LinearAlgebra.Matrix.StdBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Grassmannian matrix model of the cyclotomic nilHecke algebra
 
-Over any commutative ring `R`, the level `ℓ` cyclotomic nilHecke algebra on `n ≤ ℓ`
-strands is the algebra of matrices of size `n!` over
-`Λₙ / (h_(ℓ-n+1), …, h_ℓ)`. The coefficient ideal in the Artin matrix model is exactly
-this Grassmannian ideal. Transporting matrix units decorated with rectangular Schur
-classes gives a basis over `R`.
+Over any commutative ring $`R`, the level $`\mathcal{l}` cyclotomic nilHecke algebra on
+$`n \le \mathcal{l}` strands is the algebra of matrices of size $`n!` over
+$`\Lambda_n / (h_{\mathcal{l}-n+1}, \ldots, h_{\mathcal{l}})`. The coefficient ideal in the Artin
+matrix model is exactly this Grassmannian ideal. Transporting matrix units decorated with
+rectangular Schur classes gives a basis over $`R`.
 
-Consequently the cyclotomic nilHecke algebra is finite free over every commutative ring.
-For nonzero `R` its rank is `(n!)² * choose ℓ n`, including zero strands and the vanishing
-case `ℓ < n`. Under the single-colour quiver Hecke equivalence this computes the
-single-colour cyclotomic blocks.
+Consequently the cyclotomic nilHecke algebra is finite free over every commutative ring. For nonzero
+$`R` its rank is $`(n!)^2 \cdot \binom{\ell}{n}`, including zero strands and the vanishing case
+$`\mathcal{l} < n`. Under the single-colour quiver Hecke equivalence this computes the single-colour
+cyclotomic blocks.
 
 ## References
 
-* A. D. Lauda, *An introduction to diagrammatic algebra and categorified quantum sl₂*,
+* A. D. Lauda, _An introduction to diagrammatic algebra and categorified quantum sl₂_,
   §5.4, for cyclotomic nilHecke algebras and Grassmannian cohomology.
 
-The construction combines `CyclotomicNilHeckeAlgebra.matrixAlgEquiv`, the variable-power
-coefficient calculation, and `grassmannianSchurBasis`.
+The construction combines
+{name (full := TauCeti.CyclotomicNilHeckeAlgebra.matrixAlgEquiv)}`CyclotomicNilHeckeAlgebra.matrixAlgEquiv`,
+the variable-power coefficient calculation, and
+{forward_lean (ns := TauCeti.NilHeckeAlgebra)}`grassmannianSchurBasis`.
 -/
 
 public section
@@ -45,7 +50,7 @@ open MvPolynomial
 variable (R : Type*) [CommRing R] (n ℓ : ℕ)
 
 /-- The cyclotomic matrix relations are the complete-symmetric-function relations of the
-Grassmannian of `n`-planes in `ℓ` dimensions. There are no relations on zero strands. -/
+Grassmannian of {lean}`n`-planes in {lean}`ℓ` dimensions. There are no relations on zero strands. -/
 theorem NilHeckeAlgebra.cyclotomicCoefficientIdeal_eq_grassmannianIdeal (h : n ≤ ℓ) :
     NilHeckeAlgebra.cyclotomicCoefficientIdeal R n ℓ = grassmannianIdeal n (ℓ - n) R := by
   cases n with
@@ -79,8 +84,8 @@ theorem grassmannianMatrixAlgEquiv_mkAlgHom_apply (h : n ≤ ℓ)
         (NilHeckeAlgebra.matrixAlgEquiv R n a i j) := by
   simp [grassmannianMatrixAlgEquiv, matrixAlgEquiv_mkAlgHom, matrixReduction_apply]
 
-/-- A basis of the cyclotomic nilHecke algebra indexed by a pair of Artin exponents and a
-Young diagram in the `n × (ℓ - n)` rectangle. Its matrix image is a matrix unit decorated
+/-- A basis of the cyclotomic nilHecke algebra indexed by a pair of Artin exponents and a Young
+diagram in the $`n \times (\mathcal{l} - n)` rectangle. Its matrix image is a matrix unit decorated
 with the corresponding Schur class. -/
 def grassmannianBasis (h : n ≤ ℓ) :
     Module.Basis (ArtinExponent n × ArtinExponent n × Set.Iic (YoungDiagram.rect n (ℓ - n))) R
@@ -106,7 +111,7 @@ instance moduleFree : Module.Free R (CyclotomicNilHeckeAlgebra R n ℓ) := by
     infer_instance
 
 /-- The rank of a cyclotomic nilHecke algebra over a nonzero commutative ring is independent
-of the coefficient ring. For `ℓ < n` both sides vanish. -/
+of the coefficient ring. For $`\mathcal{l} < n` both sides vanish. -/
 theorem finrank [Nontrivial R] :
     Module.finrank R (CyclotomicNilHeckeAlgebra R n ℓ) = n.factorial ^ 2 * ℓ.choose n := by
   by_cases h : n ≤ ℓ

@@ -19,66 +19,74 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.GraphAutomorphism
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Diagonal.Basic
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.GraphAutomorphism
 import TauCeti.RepresentationTheory.Charpoly
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Semisimple automorphisms of `𝕆` are determined by their characteristic polynomial
+# Semisimple automorphisms of $`\mathbb{O}` are determined by their characteristic polynomial
 
-Let `K` be an algebraically closed field in which `2 ≠ 0`, and let
-`𝕆 = TauCeti.Octonion K` be the split octonions, whose automorphism group
-`Aut(𝕆) = TauCeti.automorphismGroup K (Octonion K)` is the group `G₂(K)`. Its seven-dimensional
-representation `v` is the action on the imaginary octonions (`TauCeti.Octonion.restrictImaginary`).
-This file proves that two semisimple elements of `Aut(𝕆)` are conjugate exactly when they have the
-same characteristic polynomial on the imaginary octonions. This is the case `Γ = ℤ` of Griess's
-conjugacy theorem for `G₂`, proved here directly.
+Let $`K` be an algebraically closed field in which $`2 \ne 0`, and let
+{forward_lean}`𝕆 = TauCeti.Octonion K` be the split octonions, whose automorphism group
+$`\operatorname{Aut}(\mathbb{O})` = {forward_lean}`TauCeti.automorphismGroup K (TauCeti.Octonion K)`
+is the group $`G_2(K)`. Its seven-dimensional representation $`v` is the action on the imaginary
+octonions ({name}`TauCeti.Octonion.restrictImaginary`). This file proves that two semisimple
+elements of $`\operatorname{Aut}(\mathbb{O})` are conjugate exactly when they have the same
+characteristic polynomial on the imaginary octonions. This is the case $`\Gamma = \mathbb{Z}` of
+Griess's conjugacy theorem for $`G_2`, proved here directly.
 
-The proof first moves a semisimple automorphism `g` into the diagonal torus
-`diag(a, b, c)`, `a b c = 1`, of the long-root `SL₃`
-(`TauCeti.Octonion.specialLinearAut`).
+The proof first moves a semisimple automorphism $`g` into the diagonal torus
+$`\operatorname{diag}(a, b, c)`, $`abc = 1`, of the long-root $`\operatorname{SL}_3`
+({name}`TauCeti.Octonion.specialLinearAut`).
 
 * A diagonalizable automorphism fixes an imaginary octonion of nonzero norm
-  (`TauCeti.Octonion.exists_mem_imaginary_norm_ne_zero_map_eq_self`). The eigenspaces of `g` for
-  `μ` and `ν` are orthogonal for the norm form unless `μ ν = 1`, and the form is nondegenerate, so
-  each eigenvector `y` for `μ` pairs nontrivially with an eigenvector for `μ⁻¹`. If every fixed
-  imaginary octonion were isotropic, the fixed octonions would be the scalars. An eigenvector `y`
-  for `μ` with `μ² ≠ 1` is isotropic, and its product with the conjugate of a partner `w` for
-  `μ⁻¹` is fixed, hence a scalar `c`; then `c • conj y = conj y * (y * conj w) = norm y • conj w`
-  vanishes, while `trace (y * conj w)` is the nonzero pairing of `y` and `w`. So all eigenvalues
-  are `±1`, and the product of two eigenvectors for `-1` is a scalar. This puts the `-1`
-  eigenspace inside a line, and `𝕆` inside a plane, a contradiction.
-* The stabilizer of that octonion is a conjugate of the long-root `SL₃`
-  (`TauCeti.Octonion.exists_stabilizer_eq_map_range_specialLinearAut_of_norm_ne_zero`), so `g` is
-  conjugate to the image of some `B ∈ SL₃(K)`. The upper vector entry of the octonion carries the
-  action of `B`, so `B` is diagonalizable, and it is conjugate in `SL₃(K)` to a diagonal matrix
-  (`Matrix.exists_mul_eq_mul_diagonal_of_iSup_eigenspace_eq_top`). This is
-  `TauCeti.Octonion.exists_isConj_specialLinearAut_isDiag`.
+  ({forward}`TauCeti.Octonion.exists_mem_imaginary_norm_ne_zero_map_eq_self`). The eigenspaces of
+  $`g` for $`\mu` and $`\nu` are orthogonal for the norm form unless $`\mu \nu = 1`, and the form is
+  nondegenerate, so each eigenvector $`y` for $`\mu` pairs nontrivially with an eigenvector for
+  $`\mu^{-1}`. If every fixed imaginary octonion were isotropic, the fixed octonions would be the
+  scalars. An eigenvector $`y` for $`\mu` with $`\mu^2 \ne 1` is isotropic, and its product with the
+  conjugate of a partner $`w` for $`\mu^{-1}` is fixed, hence a scalar $`c`; then
+  $`c \cdot \operatorname{conj}(y) = \operatorname{conj}(y) \cdot (y \cdot \operatorname{conj}(w)) = \operatorname{norm}(y) \cdot \operatorname{conj}(w)`
+  vanishes, while {tactic}`trace (y * conj w)` is the nonzero pairing of $`y` and $`w`. So all
+  eigenvalues are $`\pm1`, and the product of two eigenvectors for $`-1` is a scalar. This puts the
+  $`-1` eigenspace inside a line, and $`\mathbb{O}` inside a plane, a contradiction.
+* The stabilizer of that octonion is a conjugate of the long-root $`\operatorname{SL}_3`
+  ({name}`TauCeti.Octonion.exists_stabilizer_eq_map_range_specialLinearAut_of_norm_ne_zero`), so
+  $`g` is conjugate to the image of some $`B \in \operatorname{SL}_3(K)`. The upper vector entry of
+  the octonion carries the action of $`B`, so $`B` is diagonalizable, and it is conjugate in
+  $`\operatorname{SL}_3(K)` to a diagonal matrix
+  ({name}`Matrix.exists_mul_eq_mul_diagonal_of_iSup_eigenspace_eq_top`). This is
+  {forward}`TauCeti.Octonion.exists_isConj_specialLinearAut_isDiag`.
 
-On the imaginary octonions `diag(a, b, c)` has the eigenvalues `1, a, b, c, a⁻¹, b⁻¹, c⁻¹`
-(`TauCeti.Octonion.charpoly_restrictImaginary_specialLinearAut_of_isDiag`). This multiset
-determines `(a, b, c)` up to the Weyl group of `G₂`, the permutations of `(a, b, c)` and the
-inversion `(a, b, c) ↦ (a⁻¹, b⁻¹, c⁻¹)`, and these are realised by conjugation: the
-permutations by signed permutation matrices in `SL₃(K)`, and the inversion composed with the
-reversal by the pinned involution `TauCeti.Octonion.graphAut`.
+On the imaginary octonions $`\operatorname{diag}(a, b, c)` has the eigenvalues
+$`1, a, b, c, a^{-1}, b^{-1}, c^{-1}`
+({forward}`TauCeti.Octonion.charpoly_restrictImaginary_specialLinearAut_of_isDiag`). This multiset
+determines $`(a, b, c)` up to the Weyl group of $`G_2`, the permutations of $`(a, b, c)` and the
+inversion $`(a, b, c) \mapsto (a^{-1}, b^{-1}, c^{-1})`, and these are realised by conjugation: the
+permutations by signed permutation matrices in $`\operatorname{SL}_3(K)`, and the inversion composed
+with the reversal by the pinned involution {name}`TauCeti.Octonion.graphAut`.
 
 ## Main results
 
-* `TauCeti.Octonion.exists_mem_imaginary_norm_ne_zero_map_eq_self`: over a field in which
-  `2 ≠ 0`, a diagonalizable automorphism of `𝕆` fixes an imaginary octonion of nonzero norm.
-* `TauCeti.Octonion.exists_isConj_specialLinearAut_isDiag`: a semisimple automorphism is
-  conjugate to a diagonal element of the long-root `SL₃`.
-* `TauCeti.Octonion.charpoly_eq_X_sub_one_mul_charpoly_restrictImaginary`: the characteristic
-  polynomial of an automorphism on `𝕆` is `X - 1` times its characteristic polynomial on the
-  imaginary octonions.
-* `TauCeti.Octonion.charpoly_restrictImaginary_specialLinearAut_of_isDiag`: the characteristic
-  polynomial of `diag(a, b, c)` on the imaginary octonions.
-* `TauCeti.Octonion.isConj_iff_charpoly_restrictImaginary_eq`: two semisimple automorphisms of
-  `𝕆` are conjugate exactly when their characteristic polynomials on the imaginary octonions are
-  equal.
+* {forward}`TauCeti.Octonion.exists_mem_imaginary_norm_ne_zero_map_eq_self`: over a field in which
+  $`2 \ne 0`, a diagonalizable automorphism of $`\mathbb{O}` fixes an imaginary octonion of nonzero
+  norm.
+* {forward}`TauCeti.Octonion.exists_isConj_specialLinearAut_isDiag`: a semisimple automorphism is
+  conjugate to a diagonal element of the long-root $`\operatorname{SL}_3`.
+* {forward}`TauCeti.Octonion.charpoly_eq_X_sub_one_mul_charpoly_restrictImaginary`: the
+  characteristic polynomial of an automorphism on $`\mathbb{O}` is $`X - 1` times its characteristic
+  polynomial on the imaginary octonions.
+* {forward}`TauCeti.Octonion.charpoly_restrictImaginary_specialLinearAut_of_isDiag`: the
+  characteristic polynomial of $`\operatorname{diag}(a, b, c)` on the imaginary octonions.
+* {forward}`TauCeti.Octonion.isConj_iff_charpoly_restrictImaginary_eq`: two semisimple automorphisms
+  of $`\mathbb{O}` are conjugate exactly when their characteristic polynomials on the imaginary
+  octonions are equal.
 
 ## References
 
-* R. L. Griess, Jr., *Basic conjugacy theorems for G₂*, Invent. Math. 121 (1995), 257–277,
+* R. L. Griess, Jr., _Basic conjugacy theorems for G₂_, Invent. Math. 121 (1995), 257–277,
   Theorem 1, of which this is the case of cyclic groups.
-* T. A. Springer and F. D. Veldkamp, *Octonions, Jordan Algebras and Exceptional Groups*,
+* T. A. Springer and F. D. Veldkamp, _Octonions, Jordan Algebras and Exceptional Groups_,
   Springer (2000), Chapter 2, for the automorphism group of an octonion algebra.
 -/
 
@@ -98,21 +106,21 @@ section FixedVector
 
 variable {g : automorphismGroup K (Octonion K)}
 
-/-- Membership in an eigenspace of an automorphism of `𝕆`, unfolded. -/
+/-- Membership in an eigenspace of an automorphism of $`\mathbb{O}`, unfolded. -/
 private theorem mem_eigenspace_iff_apply {μ : K} {x : Octonion K} :
     x ∈ Module.End.eigenspace (g : Octonion K ≃ₗ[K] Octonion K).toLinearMap μ ↔
       (g : Octonion K ≃ₗ[K] Octonion K) x = μ • x := by
   rw [Module.End.mem_eigenspace_iff, LinearEquiv.coe_toLinearMap]
 
-/-- If the norm vanishes on `x`, `y` and `x + y`, then `x` and `y` are orthogonal for its polar
-form. -/
+/-- If the norm vanishes on {lean}`x`, {lean}`y` and $`x + y`, then {lean}`x` and {lean}`y` are
+orthogonal for its polar form. -/
 private theorem polar_eq_zero_of_norm_eq_zero {x y : Octonion K} (hx : norm x = 0)
     (hy : norm y = 0) (hxy : norm (x + y) = 0) :
     QuadraticMap.polar (normQuadraticForm K) x y = 0 := by
   rw [QuadraticMap.polar, normQuadraticForm_apply, normQuadraticForm_apply,
     normQuadraticForm_apply, hxy, hx, hy, sub_zero, sub_zero]
 
-/-- An automorphism of `𝕆` has no eigenvalue `0`. -/
+/-- An automorphism of $`\mathbb{O}` has no eigenvalue $`0`. -/
 private theorem ne_zero_of_mem_eigenspace {μ : K} {x : Octonion K}
     (hx : x ∈ Module.End.eigenspace (g : Octonion K ≃ₗ[K] Octonion K).toLinearMap μ)
     (hx0 : x ≠ 0) : μ ≠ 0 := by
@@ -120,8 +128,8 @@ private theorem ne_zero_of_mem_eigenspace {μ : K} {x : Octonion K}
   rw [mem_eigenspace_iff_apply, zero_smul] at hx
   exact hx0 ((g : Octonion K ≃ₗ[K] Octonion K).map_eq_zero_iff.1 hx)
 
-/-- Eigenvectors of an automorphism for eigenvalues `μ` and `ν` with `μ ν ≠ 1` are orthogonal for
-the polar form of the norm. -/
+/-- Eigenvectors of an automorphism for eigenvalues {lean}`μ` and {lean}`ν` with $`\mu \nu \ne 1`
+are orthogonal for the polar form of the norm. -/
 private theorem polar_eq_zero_of_mem_eigenspace {μ ν : K} {x y : Octonion K}
     (hx : x ∈ Module.End.eigenspace (g : Octonion K ≃ₗ[K] Octonion K).toLinearMap μ)
     (hy : y ∈ Module.End.eigenspace (g : Octonion K ≃ₗ[K] Octonion K).toLinearMap ν)
@@ -135,8 +143,8 @@ private theorem polar_eq_zero_of_mem_eigenspace {μ ν : K} {x y : Octonion K}
 
 variable [Invertible (2 : K)]
 
-/-- For a diagonalizable automorphism, a nonzero eigenvector for `μ` pairs nontrivially with some
-eigenvector for `μ⁻¹`, by nondegeneracy of the norm form. -/
+/-- For a diagonalizable automorphism, a nonzero eigenvector for {lean}`μ` pairs nontrivially with
+some eigenvector for $`\mu^{-1}`, by nondegeneracy of the norm form. -/
 private theorem exists_polar_ne_zero_of_mem_eigenspace
     (hg : ⨆ μ, Module.End.eigenspace (g : Octonion K ≃ₗ[K] Octonion K).toLinearMap μ = ⊤)
     {μ : K} {x : Octonion K}
@@ -160,7 +168,7 @@ private theorem exists_polar_ne_zero_of_mem_eigenspace
   rw [LinearMap.mem_ker, QuadraticMap.polarBilin_apply_apply] at hy
   rw [associated_normQuadraticForm_apply, trace_mul_conj, hy, mul_zero]
 
-/-- An automorphism fixing `x` fixes its imaginary part. -/
+/-- An automorphism fixing {lean}`x` fixes its imaginary part. -/
 private theorem map_sub_smul_one_eq_self {x : Octonion K}
     (hx : (g : Octonion K ≃ₗ[K] Octonion K) x = x) :
     (g : Octonion K ≃ₗ[K] Octonion K) (x - (⅟2 * trace x) • 1) = x - (⅟2 * trace x) • 1 := by
@@ -226,7 +234,7 @@ private theorem mul_self_eq_one_of_mem_eigenspace
   · exact hy0 (by simpa using congrArg conj h)
 
 /-- If a diagonalizable automorphism fixes only isotropic imaginary octonions, then its
-eigenspace for `-1` lies in a line. -/
+eigenspace for $`-1` lies in a line. -/
 private theorem exists_eigenspace_neg_one_le_span_singleton
     (hg : ⨆ μ, Module.End.eigenspace (g : Octonion K ≃ₗ[K] Octonion K).toLinearMap μ = ⊤)
     (hiso : ∀ x ∈ imaginary K, (g : Octonion K ≃ₗ[K] Octonion K) x = x → norm x = 0) :
@@ -257,10 +265,10 @@ private theorem exists_eigenspace_neg_one_le_span_singleton
 
 end FixedVector
 
-/-- **A diagonalizable automorphism of `𝕆` fixes an imaginary octonion of nonzero norm**, over a
-field in which `2 ≠ 0`. Over an algebraically closed field the stabilizer of such an octonion is a
-conjugate of the long-root `SL₃`
-(`TauCeti.Octonion.exists_stabilizer_eq_map_range_specialLinearAut_of_norm_ne_zero`). -/
+/-- *A diagonalizable automorphism of $`\mathbb{O}` fixes an imaginary octonion of nonzero norm*,
+over a field in which $`2 \ne 0`. Over an algebraically closed field the stabilizer of such an
+octonion is a conjugate of the long-root $`\operatorname{SL}_3`
+({name}`TauCeti.Octonion.exists_stabilizer_eq_map_range_specialLinearAut_of_norm_ne_zero`). -/
 theorem exists_mem_imaginary_norm_ne_zero_map_eq_self [NeZero (2 : K)]
     {g : automorphismGroup K (Octonion K)}
     (hg : ⨆ μ, Module.End.eigenspace (g : Octonion K ≃ₗ[K] Octonion K).toLinearMap μ = ⊤) :
@@ -290,10 +298,10 @@ theorem exists_mem_imaginary_norm_ne_zero_map_eq_self [NeZero (2 : K)]
   rw [Set.finrank, Fintype.card_fin] at h2
   omega
 
-/-! ### Conjugation into the diagonal torus of the long-root `SL₃` -/
+/-! ### Conjugation into the diagonal torus of the long-root $`\operatorname{SL}_3` -/
 
-/-- **A semisimple automorphism of `𝕆` is conjugate into the diagonal torus of the long-root
-`SL₃`**, over an algebraically closed field in which `2 ≠ 0`. -/
+/-- *A semisimple automorphism of $`\mathbb{O}` is conjugate into the diagonal torus of the
+long-root $`\operatorname{SL}_3`*, over an algebraically closed field in which $`2 \ne 0`. -/
 theorem exists_isConj_specialLinearAut_isDiag [IsAlgClosed K] [NeZero (2 : K)]
     {g : automorphismGroup K (Octonion K)}
     (hg : Module.End.IsSemisimple (g : Octonion K ≃ₗ[K] Octonion K).toLinearMap) :
@@ -336,9 +344,9 @@ theorem exists_isConj_specialLinearAut_isDiag [IsAlgClosed K] [NeZero (2 : K)]
 
 /-! ### Characteristic polynomials on the imaginary octonions -/
 
-/-- **The characteristic polynomial of an automorphism of `𝕆` is `X - 1` times its characteristic
-polynomial on the imaginary octonions**, over a field in which `2 ≠ 0`, where
-`𝕆 = K · 1 ⊕ imaginary K`. -/
+/-- *The characteristic polynomial of an automorphism of $`\mathbb{O}` is $`X - 1` times its
+characteristic polynomial on the imaginary octonions*, over a field in which $`2 \ne 0`, where
+$`\mathbb{O} = K \cdot 1 \oplus \operatorname{imaginary}(K)`. -/
 theorem charpoly_eq_X_sub_one_mul_charpoly_restrictImaginary [NeZero (2 : K)]
     (g : automorphismGroup K (Octonion K)) :
     (g : Octonion K ≃ₗ[K] Octonion K).toLinearMap.charpoly =
@@ -353,9 +361,9 @@ theorem charpoly_eq_X_sub_one_mul_charpoly_restrictImaginary [NeZero (2 : K)]
   rwa [Representation.charpoly_prod_apply, Representation.charpoly_trivial_apply, finrank_self,
     pow_one, hO, imaginaryRep_apply] at this
 
-/-- **The characteristic polynomial of `diag(a, b, c)` on the imaginary octonions** is
-`(X - 1) (X - a) (X - b) (X - c) (X - a⁻¹) (X - b⁻¹) (X - c⁻¹)`, for a diagonal element of the
-long-root `SL₃` over a field in which `2 ≠ 0`. -/
+/-- *The characteristic polynomial of $`\operatorname{diag}(a, b, c)` on the imaginary octonions* is
+$`(X - 1) (X - a) (X - b) (X - c) (X - a^{-1}) (X - b^{-1}) (X - c^{-1})`, for a diagonal element of
+the long-root $`\operatorname{SL}_3` over a field in which $`2 \ne 0`. -/
 theorem charpoly_restrictImaginary_specialLinearAut_of_isDiag [NeZero (2 : K)]
     {A : SpecialLinearGroup (Fin 3) K} (hA : (A : Matrix (Fin 3) (Fin 3) K).IsDiag) :
     (restrictImaginary (specialLinearAut A) : imaginary K ≃ₗ[K] imaginary K).toLinearMap.charpoly =
@@ -387,8 +395,8 @@ theorem charpoly_restrictImaginary_specialLinearAut_of_isDiag [NeZero (2 : K)]
     finrank_self, pow_one, charpoly_mulVecLin, hc₁, hc₂]
   ring
 
-/-- **Conjugate automorphisms of `𝕆` have the same characteristic polynomial on the imaginary
-octonions.** -/
+/-- *Conjugate automorphisms of $`\mathbb{O}` have the same characteristic polynomial on the
+imaginary octonions.* -/
 theorem charpoly_restrictImaginary_eq_of_isConj {g g' : automorphismGroup K (Octonion K)}
     (h : IsConj g g') :
     (restrictImaginary g : imaginary K ≃ₗ[K] imaginary K).toLinearMap.charpoly =
@@ -399,7 +407,7 @@ theorem charpoly_restrictImaginary_eq_of_isConj {g g' : automorphismGroup K (Oct
 
 /-! ### The Weyl group on the diagonal torus -/
 
-/-- The diagonal element `diag(a, b, (a b)⁻¹)` of `SL₃(K)`. -/
+/-- The diagonal element $`\operatorname{diag}(a, b, (ab)^{-1})` of $`\operatorname{SL}_3(K)`. -/
 private def torusSL (a b : Kˣ) : SpecialLinearGroup (Fin 3) K :=
   ⟨diagonal ![(a : K), b, ↑(a * b)⁻¹], by
     rw [det_diagonal, Fin.prod_univ_three]
@@ -411,16 +419,17 @@ private theorem coe_torusSL (a b : Kˣ) :
     (torusSL a b : Matrix (Fin 3) (Fin 3) K) = diagonal ![(a : K), b, ↑(a * b)⁻¹] :=
   (rfl)
 
-/-- The element `torusSL a b` of `SL₃(K)` is a diagonal matrix. -/
+/-- The element {lean}`torusSL a b` of $`\operatorname{SL}_3(K)` is a diagonal matrix. -/
 private theorem isDiag_torusSL (a b : Kˣ) : (torusSL a b : Matrix (Fin 3) (Fin 3) K).IsDiag := by
   rw [coe_torusSL]
   exact isDiag_diagonal _
 
-/-- The diagonal element `diag(a, b, (a b)⁻¹)` of the long-root `SL₃` in `Aut(𝕆)`. -/
+/-- The diagonal element $`\operatorname{diag}(a, b, (ab)^{-1})` of the long-root
+$`\operatorname{SL}_3` in $`\operatorname{Aut}(\mathbb{O})`. -/
 private abbrev torusAut (a b : Kˣ) : automorphismGroup K (Octonion K) :=
   specialLinearAut (torusSL a b)
 
-/-- The eigenvalues of `torusAut a b` on the imaginary octonions other than `1`. -/
+/-- The eigenvalues of {lean}`torusAut a b` on the imaginary octonions other than $`1`. -/
 private def torusRoots (a b : Kˣ) : Multiset Kˣ :=
   a ::ₘ a⁻¹ ::ₘ b ::ₘ b⁻¹ ::ₘ (a * b)⁻¹ ::ₘ {a * b}
 
@@ -436,7 +445,7 @@ private theorem charpoly_torusAut (a b : Kˣ) :
     Units.val_inv_eq_inv_val, Units.val_mul, map_one, inv_inv]
   ring
 
-/-- Automorphisms `torusAut a b` with the same characteristic polynomial on the imaginary
+/-- Automorphisms {lean}`torusAut a b` with the same characteristic polynomial on the imaginary
 octonions have the same eigenvalues. -/
 private theorem torusRoots_eq_of_charpoly_eq {a b a' b' : Kˣ}
     (h : (restrictImaginary (torusAut a b) : imaginary K ≃ₗ[K] imaginary K).toLinearMap.charpoly =
@@ -453,7 +462,8 @@ private theorem torusRoots_eq_of_isConj {a b a' b' : Kˣ}
   torusRoots_eq_of_charpoly_eq (charpoly_restrictImaginary_eq_of_isConj h)
 
 omit [NeZero (2 : K)] in
-/-- Conjugating by `P ∈ SL₃(K)` with `P * diag = diag' * P`. -/
+/-- Conjugating by $`P \in \operatorname{SL}_3(K)` with
+$`P \cdot \operatorname{diag} = \operatorname{diag}' \cdot P`. -/
 private theorem isConj_torusAut_of_mul_eq {a b a' b' : Kˣ} (P : SpecialLinearGroup (Fin 3) K)
     (h : (P : Matrix (Fin 3) (Fin 3) K) * torusSL a b = torusSL a' b' * P) :
     IsConj (torusAut a b) (torusAut a' b') :=
@@ -479,7 +489,8 @@ private theorem isConj_torusAut_swap' (a b : Kˣ) :
   fin_cases i <;> fin_cases j <;> simp
 
 omit [NeZero (2 : K)] in
-/-- The pinned involution `graphAut` sends `diag(a, b, c)` to `diag(c⁻¹, b⁻¹, a⁻¹)`. -/
+/-- The pinned involution {name}`graphAut` sends $`\operatorname{diag}(a, b, c)` to
+$`\operatorname{diag}(c^{-1}, b^{-1}, a^{-1})`. -/
 private theorem isConj_torusAut_graph (a b : Kˣ) :
     IsConj (torusAut a b) (torusAut (a * b) b⁻¹) := by
   refine isConj_iff.2 ⟨graphAut, ?_⟩
@@ -494,7 +505,7 @@ private theorem isConj_torusAut_graph (a b : Kˣ) :
     simp [Matrix.mul_apply, Fin.sum_univ_three, vecMul, dotProduct, mul_comm]
 
 omit [NeZero (2 : K)] in
-/-- The Weyl group element `-1`, inverting the diagonal entries: the graph involution composed
+/-- The Weyl group element $`-1`, inverting the diagonal entries: the graph involution composed
 with the reversal of the diagonal entries. -/
 private theorem isConj_torusAut_inv (a b : Kˣ) : IsConj (torusAut a b) (torusAut a⁻¹ b⁻¹) := by
   have e : (b⁻¹ * (a * b))⁻¹ = a⁻¹ := by rw [mul_comm a b, inv_mul_cancel_left]
@@ -504,7 +515,7 @@ private theorem isConj_torusAut_inv (a b : Kˣ) : IsConj (torusAut a b) (torusAu
   exact h.trans (isConj_torusAut_swap _ _)
 
 omit [NeZero (2 : K)] in
-/-- The case `b' = b⁻¹` of `isConj_torusAut_of_fst_eq`. -/
+/-- The case $`b' = b^{-1}` of {forward}`TauCeti.Octonion.isConj_torusAut_of_fst_eq`. -/
 private theorem isConj_torusAut_inv_right {a b : Kˣ} (h : torusRoots a b = torusRoots a b⁻¹) :
     IsConj (torusAut a b) (torusAut a b⁻¹) := by
   -- Cancelling `a, a⁻¹, b, b⁻¹` leaves `{(a b)⁻¹, a b} = {(a b⁻¹)⁻¹, a b⁻¹}`.
@@ -525,7 +536,8 @@ private theorem isConj_torusAut_inv_right {a b : Kˣ} (h : torusRoots a b = toru
     rw [Multiset.mem_singleton] at hab
     rw [mul_left_cancel hab]
 
-/-- Automorphisms `torusAut a b` and `torusAut a b'` with the same eigenvalues are conjugate. -/
+/-- Automorphisms {lean}`torusAut a b` and {lean}`torusAut a b'` with the same eigenvalues are
+conjugate. -/
 private theorem isConj_torusAut_of_fst_eq {a b b' : Kˣ} (h : torusRoots a b = torusRoots a b') :
     IsConj (torusAut a b) (torusAut a b') := by
   have hb' : b' ∈ b ::ₘ b⁻¹ ::ₘ (a * b)⁻¹ ::ₘ ({a * b} : Multiset Kˣ) := by
@@ -546,7 +558,8 @@ private theorem isConj_torusAut_of_fst_eq {a b b' : Kˣ} (h : torusRoots a b = t
     have := isConj_torusAut_inv_right h'
     rwa [inv_inv] at this
 
-/-- Automorphisms `torusAut a b` and `torusAut a' b'` with the same eigenvalues are conjugate. -/
+/-- Automorphisms {lean}`torusAut a b` and {lean}`torusAut a' b'` with the same eigenvalues are
+conjugate. -/
 private theorem isConj_torusAut_of_torusRoots_eq {a b a' b' : Kˣ}
     (h : torusRoots a b = torusRoots a' b') : IsConj (torusAut a b) (torusAut a' b') := by
   -- Move a diagonal entry equal to `a'` to the first position by a Weyl group element.
@@ -567,7 +580,8 @@ private theorem isConj_torusAut_of_torusRoots_eq {a b a' b' : Kˣ}
   · exact key _ _ (isConj_torusAut_graph a b) rfl
 
 omit [NeZero (2 : K)] in
-/-- A diagonal element of `SL₃(K)` is `diag(a, b, (a b)⁻¹)` for units `a` and `b`. -/
+/-- A diagonal element of $`\operatorname{SL}_3(K)` is $`\operatorname{diag}(a, b, (ab)^{-1})` for
+units {name}`a` and {name}`b`. -/
 private theorem exists_eq_torusSL {A : SpecialLinearGroup (Fin 3) K}
     (hA : (A : Matrix (Fin 3) (Fin 3) K).IsDiag) : ∃ a b : Kˣ, A = torusSL a b := by
   have hprod : A 0 0 * A 1 1 * A 2 2 = 1 := by
@@ -583,11 +597,12 @@ private theorem exists_eq_torusSL {A : SpecialLinearGroup (Fin 3) K}
   · simp
   · simpa using eq_inv_of_mul_eq_one_right hprod
 
-/-- **Two semisimple automorphisms of `𝕆` are conjugate exactly when they have the same
-characteristic polynomial on the imaginary octonions**, over an algebraically closed field in which
-`2 ≠ 0`. Read over `ℂ`, where `Aut(𝕆)` is the group `G₂(ℂ)` and the imaginary octonions carry its
-seven-dimensional representation, two semisimple elements of `G₂(ℂ)` are conjugate exactly when
-they have the same characteristic polynomial in that representation. -/
+/-- *Two semisimple automorphisms of $`\mathbb{O}` are conjugate exactly when they have the same
+characteristic polynomial on the imaginary octonions*, over an algebraically closed field in which
+$`2 \ne 0`. Read over $`\mathbb{C}`, where $`\operatorname{Aut}(\mathbb{O})` is the group
+$`G_2(\mathbb{C})` and the imaginary octonions carry its seven-dimensional representation, two
+semisimple elements of $`G_2(\mathbb{C})` are conjugate exactly when they have the same
+characteristic polynomial in that representation. -/
 theorem isConj_iff_charpoly_restrictImaginary_eq [IsAlgClosed K]
     {g g' : automorphismGroup K (Octonion K)}
     (hg : Module.End.IsSemisimple (g : Octonion K ≃ₗ[K] Octonion K).toLinearMap)

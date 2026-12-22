@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.BigOperators.WithTop
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounding individual excesses by their total
@@ -16,28 +19,32 @@ with finite sum let one bound each individual excess by the total excess.
 
 ## Main results
 
-* `Finset.le_add_of_sum_le_sum_add`: a total excess bound controls each individual excess.
+* {forward}`Finset.le_add_of_sum_le_sum_add`: a total excess bound controls each individual excess.
 
 ## Provenance
 
-`Finset.le_add_of_sum_le_sum_add` adapts `New.Selmer.le_add_of_sum_le_sum_add` in
-`src/New/Congruences/Selmer/RootsOfUnity.lean` in grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0,
-Copyright 2026 Anthropic, PBC), generalizing from extended nonnegative reals to `WithTop Γ`
-and from a whole finite type to a finite set.
+{forward}`Finset.le_add_of_sum_le_sum_add` adapts the source's corresponding lemma in
+[src/New/Congruences/Selmer/RootsOfUnity.lean][RootsOfUnity] in grh-lean
+(https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC), generalizing from extended nonnegative reals to {forward_lean}`WithTop Γ` and from
+a whole finite type to a finite set.
 
 ## References
 
 The argument uses cancellation of finite sums in an ordered additive monoid; no separate
 literature source is used.
+
+[RootsOfUnity]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/Selmer/RootsOfUnity.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
 
 namespace Finset
 
-/-- If every term of `a` is at least its counterpart in `b`, and the sum of `a` exceeds the
-finite sum of `b` by at most `c`, then each individual excess is at most `c`. -/
+/-- If every term of {lean}`a` is at least its counterpart in {lean}`b`, and the sum of {lean}`a`
+exceeds the finite sum of {lean}`b` by at most {lean}`c`, then each individual excess is at most
+{lean}`c`. -/
 theorem le_add_of_sum_le_sum_add {ι Γ : Type*} [AddCommMonoid Γ] [LinearOrder Γ]
     [IsOrderedAddMonoid Γ] [AddLeftReflectLE Γ] (s : Finset ι) {a b : ι → WithTop Γ}
     {c : WithTop Γ} (hba : ∀ i ∈ s, b i ≤ a i) (hb : ∑ i ∈ s, b i ≠ ⊤)

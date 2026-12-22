@@ -9,6 +9,8 @@ public import TauCeti.Algebra.NilHecke.Coinvariant.Basic
 public import TauCeti.Algebra.NilHecke.Symmetries
 public import TauCeti.RingTheory.MvPolynomial.Demazure.Coinvariant
 
+set_option doc.verso true
+
 /-!
 # Adjointness on nilHecke coinvariants
 
@@ -19,7 +21,7 @@ simple heads and simple socles.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2 and Proposition 3.11.
 -/
 
@@ -45,7 +47,7 @@ theorem longestDemazure_crossingDemazure_mul (r : Fin (n - 1))
     BraidGroup.mk_eq_strandSucc] using congrArg constantCoeff
       (demazurePerm_revPerm_demazure_mul (R := R) r p q)
 
-/-- **Adjointness of the nilHecke action.** Horizontal reflection gives the adjoint of an
+/-- *Adjointness of the nilHecke action.* Horizontal reflection gives the adjoint of an
 operator for the perfect Poincaré pairing on polynomial coinvariants. -/
 theorem longestDemazure_smul_mul (a : NilHeckeAlgebra R n)
     (p q : PolynomialCoinvariant R (Fin n)) :

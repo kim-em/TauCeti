@@ -10,39 +10,44 @@ public import Mathlib.Algebra.Order.Floor.Div
 public import Mathlib.Data.ENat.Monoid
 import Mathlib.Algebra.Order.Floor.BigOperators
 import TauCeti.Algebra.BigOperators.ModEq
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ceiling division lemmas
 
-This file provides arithmetic lemmas about ceiling division `⌈/⌉` on natural numbers: an affine
-inequality in the extended natural numbers rewritten as a ceiling-division bound, the value of a
-ceiling division after subtracting a residue smaller than the divisor, and Hermite's identity.
+This file provides arithmetic lemmas about ceiling division {lean}`fun a b : ℕ => a ⌈/⌉ b` on
+natural numbers: an affine inequality in the extended natural numbers rewritten as a
+ceiling-division bound, the value of a ceiling division after subtracting a residue smaller than the
+divisor, and Hermite's identity.
 
 ## Main results
 
-* `ENat.natCast_le_nsmul_add_iff_ceilDiv_le` rewrites an affine inequality in `ℕ∞`
+* {forward}`ENat.natCast_le_nsmul_add_iff_ceilDiv_le` rewrites an affine inequality in {lean}`ℕ∞`
   using natural-number ceiling division.
-* `Nat.le_ceilDiv_iff_mul_lt` characterizes the lower bounds of a ceiling division.
-* `Nat.div_lt_ceilDiv_iff` characterizes when the floor quotient is strictly below the ceiling
-  quotient.
-* `Nat.ceilDiv_eq_iff`: characterization of `a ⌈/⌉ b = c` for `0 < b`.
-* `Nat.ceilDiv_mul_sub_lt`: `(a ⌈/⌉ b) * b - a < b` for `0 < b`.
-* `Nat.add_ceilDiv_le`: ceiling division is subadditive in the numerator.
-* `Nat.mul_add_one_ceilDiv`: `(m * s + 1) ⌈/⌉ m = s + 1` for `0 < m`.
-* `Nat.ceilDiv_mul_sub_of_lt` evaluates a ceiling division after subtracting a residue
+* {forward}`Nat.le_ceilDiv_iff_mul_lt` characterizes the lower bounds of a ceiling division.
+* {forward}`Nat.div_lt_ceilDiv_iff` characterizes when the floor quotient is strictly below the
+  ceiling quotient.
+* {forward}`Nat.ceilDiv_eq_iff`: characterization of $`a \lceil/\rceil b = c` for $`0 < b`.
+* {forward}`Nat.ceilDiv_mul_sub_lt`: $`(a(\lceil/\rceil, b)) \cdot b - a < b` for $`0 < b`.
+* {forward}`Nat.add_ceilDiv_le`: ceiling division is subadditive in the numerator.
+* {forward}`Nat.mul_add_one_ceilDiv`: {forward_lean}`(m * s + 1) ⌈/⌉ m = s + 1` for $`0 < m`.
+* {forward}`Nat.ceilDiv_mul_sub_of_lt` evaluates a ceiling division after subtracting a residue
   smaller than the divisor.
-* `Nat.sum_range_sub_ceilDiv` is Hermite's identity in ceiling-division form:
-  `∑ i ∈ Finset.range n, (r - i) ⌈/⌉ n = r`.
-* `Nat.sum_range_add_mul_div` is Hermite's identity for natural-number floors with a stride `b`
-  prime to `n`: `∑ j ∈ Finset.range n, (c + b * j) / n = c + ∑ j ∈ Finset.range n, b * j / n`.
+* {forward}`Nat.sum_range_sub_ceilDiv` is Hermite's identity in ceiling-division form:
+  {forward_lean}`∑ i ∈ Finset.range n, (r - i) ⌈/⌉ n = r`.
+* {forward}`Nat.sum_range_add_mul_div` is Hermite's identity for natural-number floors with a stride
+  $`b` prime to $`n`:
+  {forward_lean}`∑ j ∈ Finset.range n, (c + b * j) / n = c + ∑ j ∈ Finset.range n, b * j / n`.
 -/
 
 public section
 
 namespace ENat
 
-/-- For `0 < e`, the bound `r ≤ e • a + i` on an extended natural number `a` is the bound
-`ceil((r - i) / e) ≤ a`. -/
+/-- For $`0 < e`, the bound $`r \le e \cdot a + i` on an extended natural number {lean}`a` is the
+bound $`\operatorname{ceil}((r - i) / e) \le a`. -/
 theorem natCast_le_nsmul_add_iff_ceilDiv_le {e : ℕ} (he : 0 < e) (r i : ℕ) (a : ℕ∞) :
     (r : ℕ∞) ≤ e • a + i ↔ (((r - i) ⌈/⌉ e : ℕ) : ℕ∞) ≤ a := by
   cases a with
@@ -57,7 +62,8 @@ end ENat
 
 namespace Nat
 
-/-- For `0 < b`, a natural number `c` is at most `⌈a / b⌉` iff `c * b < a + b`. -/
+/-- For $`0 < b`, a natural number {lean}`c` is at most $`\lceil a / b\rceil` iff
+$`c \cdot b < a + b`. -/
 theorem le_ceilDiv_iff_mul_lt {a b c : ℕ} (hb : 0 < b) : c ≤ a ⌈/⌉ b ↔ c * b < a + b := by
   rw [Nat.ceilDiv_eq_add_pred_div, Nat.le_div_iff_mul_le hb]
   omega
@@ -69,39 +75,41 @@ theorem div_lt_ceilDiv_iff {n j : ℕ} : j / n < j ⌈/⌉ n ↔ 0 < n ∧ ¬n �
   · simp
   rw [← not_le, ceilDiv_le_iff_le_mul hn, Nat.mul_comm n, Nat.dvd_iff_le_div_mul, and_iff_right hn]
 
-/-- For `0 < b`, ceiling division `a ⌈/⌉ b = c` holds iff `a ≤ c * b` and `c * b < a + b`. -/
+/-- For $`0 < b`, ceiling division $`a \lceil/\rceil b = c` holds iff $`a \le c \cdot b` and
+$`c \cdot b < a + b`. -/
 theorem ceilDiv_eq_iff {a b c : ℕ} (hb : 0 < b) :
     a ⌈/⌉ b = c ↔ a ≤ c * b ∧ c * b < a + b := by
   rw [le_antisymm_iff, ceilDiv_le_iff_le_mul hb, le_ceilDiv_iff_mul_lt hb, mul_comm b c]
 
-/-- For `0 < b`, multiplying the ceiling quotient `a ⌈/⌉ b` by `b` overshoots `a` by less than
-`b`. -/
+/-- For $`0 < b`, multiplying the ceiling quotient $`a \lceil/\rceil b` by {lean}`b` overshoots
+{lean}`a` by less than {lean}`b`. -/
 theorem ceilDiv_mul_sub_lt {a b : ℕ} (hb : 0 < b) : (a ⌈/⌉ b) * b - a < b := by
   have := (le_ceilDiv_iff_mul_lt (a := a) hb).1 le_rfl
   omega
 
-/-- Rounded-up division by `m` is subadditive in the numerator. -/
+/-- Rounded-up division by {lean}`m` is subadditive in the numerator. -/
 theorem add_ceilDiv_le (i j m : ℕ) : (i + j) ⌈/⌉ m ≤ i ⌈/⌉ m + j ⌈/⌉ m := by
   rcases Nat.eq_zero_or_pos m with rfl | hm
   · simp
   rw [ceilDiv_le_iff_le_mul hm, mul_add]
   exact add_le_add (le_smul_ceilDiv hm) (le_smul_ceilDiv hm)
 
-/-- For `0 < m`, rounding `(m * s + 1) / m` up gives `s + 1`. -/
+/-- For $`0 < m`, rounding $`(m \cdot s + 1) / m` up gives $`s + 1`. -/
 theorem mul_add_one_ceilDiv {m : ℕ} (hm : 0 < m) (s : ℕ) : (m * s + 1) ⌈/⌉ m = s + 1 := by
   rw [ceilDiv_eq_iff hm, Nat.add_one_mul, Nat.mul_comm s m]
   omega
 
-/-- For `i < e`, rounding `(e * ρ - i) / e` up gives back `ρ`. -/
+/-- For $`i < e`, rounding $`(e \cdot \rho - i) / e` up gives back {lean}`ρ`. -/
 theorem ceilDiv_mul_sub_of_lt {e i : ℕ} (hi : i < e) (ρ : ℕ) : (e * ρ - i) ⌈/⌉ e = ρ := by
   rcases ρ with _ | ρ
   · simp
   · rw [Nat.ceilDiv_eq_add_pred_div]
     refine Nat.div_eq_of_lt_le ?_ ?_ <;> rw [Nat.mul_comm] <;> grind
 
-/-- **Hermite's identity** in truncated ceiling-division form: for `0 < n`, the ceilings of
-`(r - i) / n` over a complete block `0 ≤ i < n` of shifts add up to `r`. The subtraction is
-truncated, so the terms with `r ≤ i` vanish. Compare the floor form `Int.sum_range_add_ediv`. -/
+/-- *Hermite's identity* in truncated ceiling-division form: for $`0 < n`, the ceilings of
+$`(r - i) / n` over a complete block $`0 \le i < n` of shifts add up to {lean}`r`. The subtraction
+is truncated, so the terms with $`r \le i` vanish. Compare the floor form
+{name}`Int.sum_range_add_ediv`. -/
 theorem sum_range_sub_ceilDiv (r : ℕ) {n : ℕ} (hn : 0 < n) :
     ∑ i ∈ Finset.range n, (r - i) ⌈/⌉ n = r := by
   -- Each term is the floor `(r + (n - 1 - i)) / n`, also when the subtraction `r - i` truncates.
@@ -115,9 +123,10 @@ theorem sum_range_sub_ceilDiv (r : ℕ) {n : ℕ} (hn : 0 < n) :
     Finset.sum_range_reflect (fun j ↦ (r + j) / n) n]
   exact_mod_cast Int.sum_range_add_ediv r hn
 
-/-- **Hermite's identity with a stride prime to the modulus.** For `n ≠ 0` and `b` prime to `n`,
-the natural-number quotients satisfy `∑_{j<n} (c + b j) / n = c + ∑_{j<n} b j / n`. For `b = 1`
-this is the natural-number form of `Int.sum_range_add_ediv`. -/
+/-- *Hermite's identity with a stride prime to the modulus.* For $`n \ne 0` and {lean}`b` prime to
+{lean}`n`, the natural-number quotients satisfy
+$`\sum_{j<n} (c + b j) / n = c + \sum_{j<n} b j / n`. For $`b = 1` this is the natural-number form
+of {name}`Int.sum_range_add_ediv`. -/
 theorem sum_range_add_mul_div {n b : ℕ} (hn : n ≠ 0) (hb : b.Coprime n) (c : ℕ) :
     ∑ j ∈ Finset.range n, (c + b * j) / n = c + ∑ j ∈ Finset.range n, b * j / n := by
   have hn' : 0 < n := pos_of_ne_zero hn

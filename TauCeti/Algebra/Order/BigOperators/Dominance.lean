@@ -19,73 +19,85 @@ public import TauCeti.Algebra.BigOperators.Finset.PartialSum
 import TauCeti.Algebra.BigOperators.Fin
 import TauCeti.Algebra.BigOperators.Finset.Filter
 import TauCeti.Algebra.BigOperators.Finset.Pairs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dominance order on finite vectors
 
-A vector `a : Fin n → M` *dominates* `g` when the two have the same total and every leading
-partial sum `∑_{j < k} a j` is at most that of `g`. For monotone vectors of natural numbers, `a`
-is then the more spread out of the two. This is the order along which the monomials of a Hecke
-ring are triangular in its diagonal double cosets.
+A vector {forward_lean (ns := TauCeti)}`(a : Fin n → M)` _dominates_ $`g` when the two have the same
+total and every leading partial sum $`\sum_{j < k} a j` is at most that of $`g`. For monotone
+vectors of natural numbers, $`a` is then the more spread out of the two. This is the order along
+which the monomials of a Hecke ring are triangular in its diagonal double cosets.
 
 Dominance is reflexive and transitive, and it is antisymmetric when addition is left
 cancellative, since the leading partial sums determine the vector. In an ordered cancellative
 monoid, adding a common vector to both sides neither creates nor destroys dominance.
 
-Dominance compares the prefix sums `TauCeti.prefixSum` of every length. In an ordered additive
-commutative group, `a` dominates `g` exactly when `g - a` is a combination `∑ᵢ cᵢ (eᵢ - eᵢ₊₁)` of
-the consecutive coordinate differences with nonnegative coefficients, the coefficient `cᵢ` being
-the difference of the prefix sums of length `i + 1`; for integer vectors the coefficients are
-natural numbers. The differences `eᵢ - eᵢ₊₁` are the simple coroots of `GL_(n+1)`, so on its
-cocharacters dominance is the coroot order (`TauCeti.GeneralLinear.dominates_iff_rootLE_flip`). On
-vectors of length one, dominance is equality.
+Dominance compares the prefix sums {name}`TauCeti.prefixSum` of every length. In an ordered additive
+commutative group, $`a` dominates $`g` exactly when $`g - a` is a combination
+$`\sum_i c_i (e_i - e_{i+1})` of the consecutive coordinate differences with nonnegative
+coefficients, the coefficient $`c_i` being the difference of the prefix sums of length $`i + 1`; for
+integer vectors the coefficients are natural numbers. The differences $`e_i - e_{i+1}` are the
+simple coroots of $`\operatorname{GL}_{n+1}`, so on its cocharacters dominance is the coroot order
+({name (scope := "TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.Dominance")}`TauCeti.GeneralLinear.dominates_iff_rootLE_flip`).
+On vectors of length one, dominance is equality.
 
 Reversing the order of the coordinates and changing their signs preserves dominance in both
-directions (`TauCeti.dominates_neg_comp_rev_iff`). The leading partial sum of length `k` of the
-new vector is the partial sum of length `n - k` of the old one, minus the common total.
+directions ({forward}`TauCeti.dominates_neg_comp_rev_iff`). The leading partial sum of length $`k`
+of the new vector is the partial sum of length $`n - k` of the old one, minus the common total.
 
-For vectors of natural numbers, `TauCeti.dominanceDefect g` sums the defects of the leading partial
-sums of `g` from its total. It strictly decreases down the dominance order, so induction on it
-is induction along that order.
+For vectors of natural numbers, {forward_lean}`TauCeti.dominanceDefect g` sums the defects of the
+leading partial sums of $`g` from its total. It strictly decreases down the dominance order, so
+induction on it is induction along that order.
 
-The pairing `⟨2ρ, ν⟩ = ∑_{i < j} (νᵢ - νⱼ)` of a vector with the sum `2ρ` of the positive roots
-`eᵢ - eⱼ` (`i < j`) of `GL_n` (`TauCeti.twoRhoPairing`) is additive and has coordinates
-`n - 1 - 2i`. Once the total is added back, it is a positive combination of the prefix sums
-(`TauCeti.twoRhoPairing_add_nsmul_sum`), so it is strictly monotone for dominance
-(`TauCeti.Dominates.twoRhoPairing_lt`).
+The pairing $`\langle2\rho, \nu\rangle = \sum_{i < j} (\nu_i - \nu_j)` of a vector with the sum
+$`2\rho` of the positive roots $`e_i - e_j` ($`i < j`) of $`\operatorname{GL}_n`
+({forward}`TauCeti.twoRhoPairing`) is additive and has coordinates $`n - 1 - 2i`. Once the total is
+added back, it is a positive combination of the prefix sums
+({forward}`TauCeti.twoRhoPairing_add_nsmul_sum`), so it is strictly monotone for dominance
+({forward}`TauCeti.Dominates.twoRhoPairing_lt`).
 
 ## Main definitions
 
-* `TauCeti.Dominates`: the dominance order on `Fin n → M`.
-* `TauCeti.dominanceDefect`: a natural-number measure strictly decreasing down that order.
-* `TauCeti.twoRhoPairing ν`: the pairing `⟨2ρ, ν⟩ = ∑_{i < j} (νᵢ - νⱼ)`.
+* {forward}`TauCeti.Dominates`: the dominance order on {forward_lean}`Fin n → M`.
+* {forward}`TauCeti.dominanceDefect`: a natural-number measure strictly decreasing down that order.
+* {forward}`TauCeti.twoRhoPairing` ν: the pairing
+  $`\langle2\rho, \nu\rangle = \sum_{i < j} (\nu_i - \nu_j)`.
 
 ## Main results
 
-* `TauCeti.Dominates.antisymm`: dominance is antisymmetric.
-* `TauCeti.Dominates.add_right`, `TauCeti.Dominates.of_add_right`: dominance is compatible with
-  adding a common vector.
-* `TauCeti.dominates_iff_forall_prefixSum_le`: dominance compares prefix sums of every length.
-* `TauCeti.Dominates.neg_comp_rev`, `TauCeti.dominates_neg_comp_rev_iff`: dominance is preserved
-  by reversing the coordinates and changing their signs, and this operation is an involution.
-* `TauCeti.dominates_iff_exists_nonneg_sub_eq_sum`, `TauCeti.dominates_iff_exists_nat_sub_eq_sum`:
-  dominance is the order of nonnegative combinations of consecutive differences `eᵢ - eᵢ₊₁`.
-* `TauCeti.dominates_iff_eq_fin_one`, `TauCeti.dominates_iff_fin_two`: on vectors of length one,
-  dominance is equality; on vectors of length two, it compares totals and first coordinates.
-* `TauCeti.Dominates.apply_le_apply_zero`, `TauCeti.Dominates.apply_last_le_apply`: the
-  coordinates of an antitone vector dominated by `g` lie between the last and the first
-  coordinate of `g`.
-* `TauCeti.dominates_const_iff_nsmul_eq_sum`: the constant vector `(c, …, c)` lies below an
-  antitone vector `g`, that is `(c, …, c) ≼ g`, exactly when `n • c` is the total of `g`.
-* `TauCeti.Dominates.dominanceDefect_lt`: the defect strictly decreases down the order.
-* `TauCeti.twoRhoPairing_eq_sum_zsmul`: `⟨2ρ, ν⟩ = ∑ᵢ (n - 1 - 2i) νᵢ`.
-* `TauCeti.twoRhoPairing_ite_lt`: the vector with `a` entries `m` followed by `n - a` entries `0`
-  pairs to `a (n - a) m`.
-* `TauCeti.Dominates.twoRhoPairing_le`, `TauCeti.Dominates.twoRhoPairing_lt`,
-  `TauCeti.Dominates.twoRhoPairing_eq_iff`: monotonicity of `⟨2ρ, ·⟩` along dominance, with
-  equality only for equal vectors.
-* `TauCeti.sum_twoRhoPairing_eq_sum_twoRhoPairing_iff`: for a finite family of dominances, the
-  sums of the pairings agree only for equal families.
+* {forward}`TauCeti.Dominates.antisymm`: dominance is antisymmetric.
+* {forward}`TauCeti.Dominates.add_right`, {forward}`TauCeti.Dominates.of_add_right`: dominance is
+  compatible with adding a common vector.
+* {forward}`TauCeti.dominates_iff_forall_prefixSum_le`: dominance compares prefix sums of every
+  length.
+* {forward}`TauCeti.Dominates.neg_comp_rev`, {forward}`TauCeti.dominates_neg_comp_rev_iff`:
+  dominance is preserved by reversing the coordinates and changing their signs, and this operation
+  is an involution.
+* {forward}`TauCeti.dominates_iff_exists_nonneg_sub_eq_sum`,
+  {forward}`TauCeti.dominates_iff_exists_nat_sub_eq_sum`: dominance is the order of nonnegative
+  combinations of consecutive differences $`e_i - e_{i+1}`.
+* {forward}`TauCeti.dominates_iff_eq_fin_one`, {forward}`TauCeti.dominates_iff_fin_two`: on vectors
+  of length one, dominance is equality; on vectors of length two, it compares totals and first
+  coordinates.
+* {forward}`TauCeti.Dominates.apply_le_apply_zero`,
+  {forward}`TauCeti.Dominates.apply_last_le_apply`: the coordinates of an antitone vector dominated
+  by $`g` lie between the last and the first coordinate of $`g`.
+* {forward}`TauCeti.dominates_const_iff_nsmul_eq_sum`: the constant vector $`(c, \ldots, c)` lies
+  below an antitone vector $`g`, that is $`(c, \ldots, c) \preccurlyeq g`, exactly when $`n \cdot c`
+  is the total of $`g`.
+* {forward}`TauCeti.Dominates.dominanceDefect_lt`: the defect strictly decreases down the order.
+* {forward}`TauCeti.twoRhoPairing_eq_sum_zsmul`:
+  $`\langle2\rho, \nu\rangle = \sum_i (n - 1 - 2i) \nu_i`.
+* {forward}`TauCeti.twoRhoPairing_ite_lt`: the vector with $`a` entries $`m` followed by $`n - a`
+  entries $`0` pairs to $`a \cdot (n - a) \cdot m`.
+* {forward}`TauCeti.Dominates.twoRhoPairing_le`, {forward}`TauCeti.Dominates.twoRhoPairing_lt`,
+  {forward}`TauCeti.Dominates.twoRhoPairing_eq_iff`: monotonicity of $`\langle2\rho, \cdot\rangle`
+  along dominance, with equality only for equal vectors.
+* {forward}`TauCeti.sum_twoRhoPairing_eq_sum_twoRhoPairing_iff`: for a finite family of dominances,
+  the sums of the pairings agree only for equal families.
 -/
 
 public section
@@ -96,14 +108,14 @@ namespace TauCeti
 
 variable {M : Type*} {n : ℕ}
 
-/-- `a` dominates `g`: the two vectors have the same total and every leading partial sum of `a`
-is at most that of `g`. For monotone vectors of natural numbers, `a` is the more spread out of
-the two. -/
+/-- {lean}`a` dominates {lean}`g`: the two vectors have the same total and every leading partial sum
+of {lean}`a` is at most that of {lean}`g`. For monotone vectors of natural numbers, {lean}`a` is the
+more spread out of the two. -/
 def Dominates [AddCommMonoid M] [LE M] (a g : Fin n → M) : Prop :=
   ∑ i, g i = ∑ i, a i ∧ ∀ (k : ℕ) (hk : k ≤ n),
     ∑ j : Fin k, a (Fin.castLE hk j) ≤ ∑ j : Fin k, g (Fin.castLE hk j)
 
-/-- The defining property of `TauCeti.Dominates`. -/
+/-- The defining property of {name}`TauCeti.Dominates`. -/
 theorem dominates_def [AddCommMonoid M] [LE M] {a g : Fin n → M} :
     Dominates a g ↔ ∑ i, g i = ∑ i, a i ∧ ∀ (k : ℕ) (hk : k ≤ n),
       ∑ j : Fin k, a (Fin.castLE hk j) ≤ ∑ j : Fin k, g (Fin.castLE hk j) :=
@@ -145,8 +157,8 @@ theorem of_add_right [AddCommMonoid M] [PartialOrder M] [IsOrderedCancelAddMonoi
 
 end Dominates
 
-/-- Dominance compares the prefix sums `TauCeti.prefixSum k` of every length `k`; those of length
-at least `n` are the totals. -/
+/-- Dominance compares the prefix sums {name}`TauCeti.prefixSum` $`k` of every length $`k`; those of
+length at least {lean}`n` are the totals. -/
 theorem dominates_iff_forall_prefixSum_le [AddCommMonoid M] [LE M] {a g : Fin n → M} :
     Dominates a g ↔ ∑ i, g i = ∑ i, a i ∧ ∀ k, prefixSum k a ≤ prefixSum k g := by
   refine and_congr_right fun _ ↦ ⟨fun h k ↦ ?_, fun h k hk ↦ ?_⟩
@@ -175,16 +187,16 @@ theorem dominates_iff_fin_two [AddCommMonoid M] [LE M] [@Std.Refl M (· ≤ ·)]
       Fin.sum_univ_two, hsum]
     exact refl_of (· ≤ ·) _
 
-/-- If an antitone vector `a` is dominated by `g`, then every coordinate of `a` is at most the
-first coordinate of `g`. -/
+/-- If an antitone vector {lean}`a` is dominated by {lean}`g`, then every coordinate of {lean}`a` is
+at most the first coordinate of {lean}`g`. -/
 theorem Dominates.apply_le_apply_zero [AddCommMonoid M] [Preorder M] {a g : Fin (n + 1) → M}
     (h : Dominates a g) (ha : Antitone a) (i : Fin (n + 1)) : a i ≤ g 0 := by
   have h1 := (dominates_iff_forall_prefixSum_le.mp h).2 1
   rw [prefixSum_one, prefixSum_one] at h1
   exact (ha (Fin.zero_le i)).trans h1
 
-/-- If an antitone vector `a` is dominated by `g`, then every coordinate of `a` is at least the
-last coordinate of `g`. -/
+/-- If an antitone vector {lean}`a` is dominated by {lean}`g`, then every coordinate of {lean}`a` is
+at least the last coordinate of {lean}`g`. -/
 theorem Dominates.apply_last_le_apply [AddCommMonoid M] [Preorder M]
     [IsOrderedCancelAddMonoid M] {a g : Fin (n + 1) → M} (h : Dominates a g) (ha : Antitone a)
     (i : Fin (n + 1)) : g (Fin.last n) ≤ a i := by
@@ -200,9 +212,10 @@ theorem Dominates.apply_last_le_apply [AddCommMonoid M] [Preorder M]
   have hle : prefixSum n a + a (Fin.last n) ≤ prefixSum n g + a (Fin.last n) := by gcongr
   exact (le_of_add_le_add_left (htot.trans_le hle)).trans (ha (Fin.le_last i))
 
-/-- **The constant vector below an antitone vector.** The constant vector `(c, …, c)` lies below
-an antitone vector `g` of the same length (`(c, …, c) ≼ g`) exactly when `n • c` is the total of
-`g`: every leading partial sum of `g` is at least the share `k • c` of the total. -/
+/-- *The constant vector below an antitone vector.* The constant vector $`(c, \ldots, c)` lies below
+an antitone vector {lean}`g` of the same length ($`(c, \ldots, c) \preccurlyeq g`) exactly when
+$`n \cdot c` is the total of {lean}`g`: every leading partial sum of {lean}`g` is at least the share
+$`k \cdot c` of the total. -/
 theorem dominates_const_iff_nsmul_eq_sum [AddCommMonoid M] [LinearOrder M]
     [IsOrderedCancelAddMonoid M] {c : M} {g : Fin n → M} (hg : Antitone g) :
     Dominates (fun _ : Fin n ↦ c) g ↔ n • c = ∑ i, g i := by
@@ -219,10 +232,11 @@ theorem dominates_const_iff_nsmul_eq_sum [AddCommMonoid M] [LinearOrder M]
   · push Not at h
     exact prefixSum_le_of_sum_le (by simpa using hc.le) h
 
-/-- **Dominance is the order of nonnegative combinations of consecutive differences.** In an
-ordered additive commutative group, `a` dominates `g` exactly when `g - a` is a combination
-`∑ᵢ cᵢ (eᵢ - eᵢ₊₁)` of the consecutive coordinate differences with nonnegative coefficients. The
-coefficient `cᵢ` is the difference of the prefix sums of length `i + 1` of `g` and `a`. -/
+/-- *Dominance is the order of nonnegative combinations of consecutive differences.* In an ordered
+additive commutative group, {lean}`a` dominates {lean}`g` exactly when $`g - a` is a combination
+$`\sum_i c_i (e_i - e_{i+1})` of the consecutive coordinate differences with nonnegative
+coefficients. The coefficient $`c_i` is the difference of the prefix sums of length $`i + 1` of
+{lean}`g` and {lean}`a`. -/
 theorem dominates_iff_exists_nonneg_sub_eq_sum [AddCommGroup M] [Preorder M]
     [IsOrderedAddMonoid M] {a g : Fin (n + 1) → M} :
     Dominates a g ↔ ∃ c : Fin n → M, 0 ≤ c ∧
@@ -250,9 +264,9 @@ theorem dominates_iff_exists_nonneg_sub_eq_sum [AddCommGroup M] [Preorder M]
       prefixSum_of_le le_rfl, prefixSum_of_le le_rfl] at htot
     exact sub_eq_zero.mp htot
 
-/-- **Dominance of integer vectors is the order of natural combinations of consecutive
-differences.** For `a g : Fin (n + 1) → ℤ`, `a` dominates `g` exactly when
-`g - a = ∑ᵢ cᵢ (eᵢ - eᵢ₊₁)` with natural-number coefficients `cᵢ`. -/
+/-- *Dominance of integer vectors is the order of natural combinations of consecutive differences.*
+For {lean}`a` and {lean}`g` of type {lean}`Fin (n + 1) → ℤ`, {lean}`a` dominates {lean}`g` exactly
+when $`g - a = \sum_i c_i (e_i - e_{i+1})` with natural-number coefficients $`c_i`. -/
 theorem dominates_iff_exists_nat_sub_eq_sum {a g : Fin (n + 1) → ℤ} :
     Dominates a g ↔ ∃ c : Fin n → ℕ,
       g - a = ∑ i, c i • (Pi.single i.castSucc 1 - Pi.single i.succ 1 : Fin (n + 1) → ℤ) := by
@@ -269,19 +283,19 @@ theorem dominates_iff_exists_nat_sub_eq_sum {a g : Fin (n + 1) → ℤ} :
     exact ⟨fun i ↦ c i, fun i ↦ Int.natCast_nonneg (c i),
       h.trans (sum_congr rfl fun i _ ↦ hsmul _ _ _)⟩
 
-/-- The defects of the leading partial sums of `g` from its total, summed. It strictly decreases
-down the dominance order (`TauCeti.Dominates.dominanceDefect_lt`), so induction on it is
-induction along that order. -/
+/-- The defects of the leading partial sums of {lean}`g` from its total, summed. It strictly
+decreases down the dominance order ({forward}`TauCeti.Dominates.dominanceDefect_lt`), so induction
+on it is induction along that order. -/
 def dominanceDefect (g : Fin n → ℕ) : ℕ :=
   ∑ k : Fin (n + 1), (∑ i, g i - ∑ j : Fin k, g (Fin.castLE (Nat.lt_succ_iff.1 k.isLt) j))
 
-/-- The defining equation of `TauCeti.dominanceDefect`. -/
+/-- The defining equation of {name}`TauCeti.dominanceDefect`. -/
 theorem dominanceDefect_def (g : Fin n → ℕ) : dominanceDefect g =
     ∑ k : Fin (n + 1), (∑ i, g i - ∑ j : Fin k, g (Fin.castLE (Nat.lt_succ_iff.1 k.isLt) j)) :=
   (rfl)
 
-/-- **The defect strictly decreases down the dominance order.** If `a` dominates `g` and
-`a ≠ g`, then `dominanceDefect g < dominanceDefect a`. -/
+/-- *The defect strictly decreases down the dominance order.* If {lean}`a` dominates {lean}`g` and
+$`a \ne g`, then {lean}`dominanceDefect g < dominanceDefect a`. -/
 theorem Dominates.dominanceDefect_lt {a g : Fin n → ℕ} (h : Dominates a g) (hne : a ≠ g) :
     dominanceDefect g < dominanceDefect a := by
   -- termwise, `∑ a - (partial sum of g) ≤ ∑ a - (partial sum of a)`, as `∑ g = ∑ a`
@@ -300,47 +314,48 @@ theorem Dominates.dominanceDefect_lt {a g : Fin n → ℕ} (h : Dominates a g) (
   have := key k hk
   omega
 
-/-! ### The pairing with `2ρ` -/
+/-! ### The pairing with $`2\rho` -/
 
 section Pairing
 
 variable [AddCommGroup M]
 
-/-- The pairing `⟨2ρ, ν⟩ = ∑_{i < j} (νᵢ - νⱼ)` of a vector `ν` with the sum `2ρ` of the positive
-roots `eᵢ - eⱼ` (`i < j`) of `GL_n` for its upper-triangular Borel subgroup. For the Newton vector
-`ν_b` of a class `b` this is the integer `d_b = ⟨2ρ, ν_b⟩`, which for Shimura varieties of PEL
-type is the dimension of the central leaves in the Newton stratum of `b`. -/
+/-- The pairing $`\langle2\rho, \nu\rangle = \sum_{i < j} (\nu_i - \nu_j)` of a vector {lean}`ν`
+with the sum $`2\rho` of the positive roots $`e_i - e_j` ($`i < j`) of $`\operatorname{GL}_n` for
+its upper-triangular Borel subgroup. For the Newton vector $`\nu_b` of a class $`b` this is the
+integer $`d_b = \langle2\rho, \nu_b\rangle`, which for Shimura varieties of PEL type is the
+dimension of the central leaves in the Newton stratum of $`b`. -/
 def twoRhoPairing (ν : Fin n → M) : M :=
   ∑ i, ∑ j ∈ Ioi i, (ν i - ν j)
 
-/-- The defining formula of `TauCeti.twoRhoPairing`. -/
+/-- The defining formula of {name}`TauCeti.twoRhoPairing`. -/
 theorem twoRhoPairing_def (ν : Fin n → M) :
     twoRhoPairing ν = ∑ i, ∑ j ∈ Ioi i, (ν i - ν j) :=
   (rfl)
 
-/-- The zero vector pairs to `0` with `2ρ`. -/
+/-- The zero vector pairs to $`0` with $`2\rho`. -/
 @[simp]
 theorem twoRhoPairing_zero : twoRhoPairing (0 : Fin n → M) = 0 := by
   simp [twoRhoPairing_def]
 
-/-- The pairing with `2ρ` is additive. -/
+/-- The pairing with $`2\rho` is additive. -/
 @[simp]
 theorem twoRhoPairing_add (ν ν' : Fin n → M) :
     twoRhoPairing (ν + ν') = twoRhoPairing ν + twoRhoPairing ν' := by
   simp only [twoRhoPairing_def, Pi.add_apply, add_sub_add_comm, sum_add_distrib]
 
-/-- The pairing with `2ρ` commutes with negation. -/
+/-- The pairing with $`2\rho` commutes with negation. -/
 @[simp]
 theorem twoRhoPairing_neg (ν : Fin n → M) : twoRhoPairing (-ν) = -twoRhoPairing ν :=
   eq_neg_of_add_eq_zero_left (by rw [← twoRhoPairing_add, neg_add_cancel, twoRhoPairing_zero])
 
-/-- The pairing with `2ρ` commutes with subtraction. -/
+/-- The pairing with $`2\rho` commutes with subtraction. -/
 @[simp]
 theorem twoRhoPairing_sub (ν ν' : Fin n → M) :
     twoRhoPairing (ν - ν') = twoRhoPairing ν - twoRhoPairing ν' := by
   simp only [sub_eq_add_neg, twoRhoPairing_add, twoRhoPairing_neg]
 
-/-- The pairing with `2ρ` commutes with scalar multiplication. -/
+/-- The pairing with $`2\rho` commutes with scalar multiplication. -/
 @[simp]
 theorem twoRhoPairing_smul {R : Type*} [Monoid R] [DistribMulAction R M] (c : R)
     (ν : Fin n → M) : twoRhoPairing (c • ν) = c • twoRhoPairing ν := by
@@ -352,12 +367,13 @@ open scoped BigOperators NNRat
 
 variable {W G : Type*} [Fintype W] [Fintype G] [Module ℚ≥0 M]
 
-/-- Pairing with the sum of the positive roots of `GL n` commutes with finite averages. -/
+/-- Pairing with the sum of the positive roots of $`\operatorname{GL} n` commutes with finite
+averages. -/
 theorem twoRhoPairing_expect (μ : G → Fin n → M) :
     twoRhoPairing (fun i ↦ 𝔼 g, μ g i) = 𝔼 g, twoRhoPairing (μ g) := by
   simp only [twoRhoPairing_def, Finset.expect_sum_comm, Finset.expect_sub_distrib]
 
-/-- Averaging over permutations of the factors preserves the total pairing with `2ρ`. -/
+/-- Averaging over permutations of the factors preserves the total pairing with $`2\rho`. -/
 theorem sum_twoRhoPairing_expect_perm [Nonempty G] (σ : G → Equiv.Perm W)
     (μ : W → Fin n → M) :
     ∑ w, twoRhoPairing (fun i ↦ 𝔼 g, μ (σ g w) i) = ∑ w, twoRhoPairing (μ w) := by
@@ -368,9 +384,11 @@ theorem sum_twoRhoPairing_expect_perm [Nonempty G] (σ : G → Equiv.Perm W)
 
 end Average
 
-/-- **The coordinates of `2ρ`.** `⟨2ρ, ν⟩ = ∑ᵢ (n - 1 - 2i) νᵢ`. These coefficients are the
-coordinates of the root-datum vector `2ρ` of the diagonal torus, computed for `GL_(n+1)` in
-`TauCeti.GeneralLinear.twoWeylVector_diagonalRootBase_apply`. -/
+/-- *The coordinates of $`2\rho`.* $`\langle2\rho, \nu\rangle = \sum_i (n - 1 - 2i) \nu_i`. These
+coefficients are the coordinates of the root-datum vector $`2\rho` of the diagonal torus, computed
+for $`\operatorname{GL}_{n+1}` in
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.Staircase")}`TauCeti.GeneralLinear.twoWeylVector_diagonalRootBase_apply`.
+-/
 theorem twoRhoPairing_eq_sum_zsmul (ν : Fin n → M) :
     twoRhoPairing ν = ∑ i : Fin n, ((n : ℤ) - 1 - 2 * i) • ν i := by
   have hswap := (sum_sum_Iio_eq_sum_sum_Ioi fun i (_ : Fin n) ↦ ν i).symm
@@ -383,9 +401,10 @@ theorem twoRhoPairing_eq_sum_zsmul (ν : Fin n → M) :
   have := i.isLt
   omega
 
-/-- **`⟨2ρ, ·⟩` through prefix sums.** Once the total is added back, `⟨2ρ, ν⟩` is the sum of the
-prefix sums `S_k + S_(k+1)` of `ν` over `k < n`. Each prefix sum `S_k` with `0 < k < n` occurs
-twice, so a vector with the same total and larger prefix sums has a larger pairing. -/
+/-- *$`\langle2\rho, \cdot\rangle` through prefix sums.* Once the total is added back,
+$`\langle2\rho, \nu\rangle` is the sum of the prefix sums $`S_k + S_{k+1}` of {lean}`ν` over
+$`k < n`. Each prefix sum $`S_k` with $`0 < k < n` occurs twice, so a vector with the same total and
+larger prefix sums has a larger pairing. -/
 theorem twoRhoPairing_add_nsmul_sum (ν : Fin n → M) :
     twoRhoPairing ν + n • ∑ i, ν i =
       ∑ k ∈ range n, (prefixSum k ν + prefixSum (k + 1) ν) := by
@@ -410,20 +429,22 @@ theorem twoRhoPairing_add_nsmul_sum (ν : Fin n → M) :
   have := i.isLt
   omega
 
-/-- Adding a constant to every coordinate does not change `⟨2ρ, ν⟩`. -/
+/-- Adding a constant to every coordinate does not change $`\langle2\rho, \nu\rangle`. -/
 @[simp]
 theorem twoRhoPairing_add_const (ν : Fin n → M) (c : M) :
     twoRhoPairing (fun i ↦ ν i + c) = twoRhoPairing ν := by
   simp only [twoRhoPairing_def, add_sub_add_right_eq_sub]
 
-/-- A constant vector has `⟨2ρ, ν⟩ = 0`: central cocharacters pair trivially with every root. -/
+/-- A constant vector has $`\langle2\rho, \nu\rangle = 0`: central cocharacters pair trivially with
+every root. -/
 @[simp]
 theorem twoRhoPairing_const (c : M) : twoRhoPairing (fun _ : Fin n ↦ c) = 0 := by
   simp [twoRhoPairing_def]
 
-/-- **Minuscule vectors.** The vector with `a` leading entries `m` and the remaining entries `0`
-has `⟨2ρ, ν⟩ = a (n - a) m`. For `n = 2a` and `m = 1` this is `a²`, the dimension of a Shimura
-variety of a unitary group of signature `(a, a)` at one infinite place. -/
+/-- *Minuscule vectors.* The vector with {lean}`a` leading entries {lean}`m` and the remaining
+entries $`0` has $`\langle2\rho, \nu\rangle = a (n - a) m`. For $`n = 2a` and $`m = 1` this is
+$`a^2`, the dimension of a Shimura variety of a unitary group of signature $`(a, a)` at one infinite
+place. -/
 theorem twoRhoPairing_ite_lt (a : ℕ) (m : M) :
     twoRhoPairing (fun i : Fin n ↦ if (i : ℕ) < a then m else 0) = (a * (n - a)) • m := by
   rcases le_or_gt a n with ha | ha
@@ -448,14 +469,15 @@ theorem twoRhoPairing_ite_lt (a : ℕ) (m : M) :
 
 end Pairing
 
-/-! ### Monotonicity of `⟨2ρ, ·⟩` along dominance -/
+/-! ### Monotonicity of $`\langle2\rho, \cdot\rangle` along dominance -/
 
 section Monotone
 
 variable [AddCommGroup M] {a g : Fin n → M}
 
-/-- **`⟨2ρ, ·⟩` is monotone for dominance.** If `a ≼ g`, that is `TauCeti.Dominates a g`: equal
-totals and leading partial sums of `a` at most those of `g`, then `⟨2ρ, a⟩ ≤ ⟨2ρ, g⟩`. -/
+/-- *$`\langle2\rho, \cdot\rangle` is monotone for dominance.* If $`a \preccurlyeq g`, that is
+{lean}`TauCeti.Dominates a g`: equal totals and leading partial sums of {lean}`a` at most those of
+{lean}`g`, then $`\langle2\rho, a\rangle \le \langle2\rho, g\rangle`. -/
 theorem Dominates.twoRhoPairing_le [Preorder M] [IsOrderedAddMonoid M] (h : Dominates a g) :
     twoRhoPairing a ≤ twoRhoPairing g := by
   obtain ⟨htot, h'⟩ := dominates_iff_forall_prefixSum_le.mp h
@@ -466,8 +488,9 @@ theorem Dominates.twoRhoPairing_le [Preorder M] [IsOrderedAddMonoid M] (h : Domi
 
 variable [PartialOrder M] [IsOrderedAddMonoid M]
 
-/-- **`⟨2ρ, ·⟩` is strictly monotone for dominance.** If `a ≼ g` (`TauCeti.Dominates a g`) and
-`a ≠ g`, then `⟨2ρ, a⟩ < ⟨2ρ, g⟩`. -/
+/-- *$`\langle2\rho, \cdot\rangle` is strictly monotone for dominance.* If $`a \preccurlyeq g`
+({lean}`TauCeti.Dominates a g`) and $`a \ne g`, then
+$`\langle2\rho, a\rangle < \langle2\rho, g\rangle`. -/
 theorem Dominates.twoRhoPairing_lt (h : Dominates a g) (hne : a ≠ g) :
     twoRhoPairing a < twoRhoPairing g := by
   obtain ⟨htot, h'⟩ := dominates_iff_forall_prefixSum_le.mp h
@@ -484,15 +507,17 @@ theorem Dominates.twoRhoPairing_lt (h : Dominates a g) (hne : a ≠ g) :
   exact sum_lt_sum (fun k _ ↦ add_le_add (h' k) (h' (k + 1)))
     ⟨k, mem_range.mpr hkn, add_lt_add_of_lt_of_le ((h' k).lt_of_ne hk) (h' (k + 1))⟩
 
-/-- If `a ≼ g` (`TauCeti.Dominates a g`), then `⟨2ρ, a⟩ = ⟨2ρ, g⟩` only for `a = g`. -/
+/-- If $`a \preccurlyeq g` ({lean}`TauCeti.Dominates a g`), then
+$`\langle2\rho, a\rangle = \langle2\rho, g\rangle` only for $`a = g`. -/
 theorem Dominates.twoRhoPairing_eq_iff (h : Dominates a g) :
     twoRhoPairing a = twoRhoPairing g ↔ a = g :=
   ⟨fun heq ↦ by_contra fun hne ↦ (h.twoRhoPairing_lt hne).ne heq, fun h ↦ h ▸ rfl⟩
 
-/-- **Families of dominances.** If `ν w ≼ μ w` (`TauCeti.Dominates (ν w) (μ w)`) for every `w` in a
-finite type, then `∑_w ⟨2ρ, ν w⟩ = ∑_w ⟨2ρ, μ w⟩` only for `ν = μ`. Since each term is at most the
-corresponding one (`TauCeti.Dominates.twoRhoPairing_le`), the family `μ` is then the only one on
-which the sum attains its maximum. -/
+/-- *Families of dominances.* If $`\nu(w) \preccurlyeq \mu(w)`
+({lean}`∀ w, TauCeti.Dominates (ν w) (μ w)`) for every $`w` in a finite type, then
+$`\sum_w \langle2\rho, \nu w\rangle = \sum_w \langle2\rho, \mu w\rangle` only for $`\nu = \mu`.
+Since each term is at most the corresponding one ({name}`TauCeti.Dominates.twoRhoPairing_le`), the
+family {lean}`μ` is then the only one on which the sum attains its maximum. -/
 theorem sum_twoRhoPairing_eq_sum_twoRhoPairing_iff {W : Type*} [Fintype W]
     {ν μ : W → Fin n → M} (h : ∀ w, Dominates (ν w) (μ w)) :
     ∑ w, twoRhoPairing (ν w) = ∑ w, twoRhoPairing (μ w) ↔ ν = μ := by
@@ -507,9 +532,10 @@ section Reversal
 
 variable [AddCommGroup M] [LE M] [AddRightMono M] {a g : Fin n → M}
 
-/-- **Reversal with a change of sign preserves dominance.** If `a` dominates `g`, then the vector
-`i ↦ -a (n - 1 - i)` dominates `i ↦ -g (n - 1 - i)`. The leading partial sum of length `k` of
-`i ↦ -x (n - 1 - i)` is the partial sum of length `n - k` of `x` minus the total of `x`. -/
+/-- *Reversal with a change of sign preserves dominance.* If {lean}`a` dominates {lean}`g`, then the
+vector $`i \mapsto -a (n - 1 - i)` dominates $`i \mapsto -g (n - 1 - i)`. The leading partial sum of
+length $`k` of $`i \mapsto -x (n - 1 - i)` is the partial sum of length $`n - k` of $`x` minus the
+total of $`x`. -/
 theorem Dominates.neg_comp_rev (h : Dominates a g) :
     Dominates (fun i : Fin n ↦ -a i.rev) (fun i : Fin n ↦ -g i.rev) := by
   have tot (x : Fin n → M) : ∑ i : Fin n, -x i.rev = -∑ i, x i := by
@@ -520,8 +546,9 @@ theorem Dominates.neg_comp_rev (h : Dominates a g) :
   · rw [prefixSum_neg_comp_rev, prefixSum_neg_comp_rev, htot]
     exact sub_le_sub_right (hle _) _
 
-/-- Reversal with a change of sign is an involution that preserves and reflects dominance:
-`a` dominates `g` exactly when `i ↦ -a (n - 1 - i)` dominates `i ↦ -g (n - 1 - i)`. -/
+/-- Reversal with a change of sign is an involution that preserves and reflects dominance: {lean}`a`
+dominates {lean}`g` exactly when $`i \mapsto -a (n - 1 - i)` dominates $`i \mapsto -g (n - 1 - i)`.
+-/
 theorem dominates_neg_comp_rev_iff :
     Dominates (fun i : Fin n ↦ -a i.rev) (fun i : Fin n ↦ -g i.rev) ↔ Dominates a g :=
   ⟨fun h ↦ by simpa only [neg_neg, Fin.rev_rev] using h.neg_comp_rev, Dominates.neg_comp_rev⟩

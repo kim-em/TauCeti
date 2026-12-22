@@ -10,14 +10,18 @@ public import Mathlib.Basic.Finite.Defs
 import Mathlib.Algebra.Order.Field.Pi
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely many strict inequalities in a small parameter
 
-Over a linearly ordered field, finitely many strict inequalities `ε * c i < d i` with `0 < d i`
-hold for every small enough positive `ε` (`TauCeti.exists_pos_forall_mul_lt`). This is the
-perturbation step of genericity arguments: a strict inequality that holds at `ε = 0` survives a
-small perturbation. It follows from Mathlib's `Pi.exists_forall_pos_add_lt`.
+Over a linearly ordered field, finitely many strict inequalities $`\varepsilon \cdot c(i) < d(i)`
+with $`0 < d(i)` hold for every small enough positive $`\varepsilon`
+({forward}`TauCeti.exists_pos_forall_mul_lt`). This is the perturbation step of genericity
+arguments: a strict inequality that holds at $`\varepsilon = 0` survives a small perturbation. It
+follows from Mathlib's {name}`Pi.exists_forall_pos_add_lt`.
 -/
 
 public section
@@ -26,8 +30,8 @@ namespace TauCeti
 
 variable {𝕜 ι : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [Finite ι]
 
-/-- Finitely many strict inequalities `ε * c i < d i` with `0 < d i` hold for all small positive
-`ε`. -/
+/-- Finitely many strict inequalities $`\varepsilon \cdot c(i) < d(i)` with $`0 < d(i)` hold for all
+small positive $`\varepsilon`. -/
 theorem exists_pos_forall_mul_lt (c : ι → 𝕜) {d : ι → 𝕜} (hd : ∀ i, 0 < d i) :
     ∃ δ : 𝕜, 0 < δ ∧ ∀ ε, 0 < ε → ε < δ → ∀ i, ε * c i < d i := by
   have hc (i : ι) : 0 < |c i| + 1 := by positivity

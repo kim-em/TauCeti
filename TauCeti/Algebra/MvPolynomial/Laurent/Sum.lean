@@ -8,24 +8,28 @@ module
 public import Mathlib.Algebra.MvPolynomial.Equiv
 public import TauCeti.Algebra.MvPolynomial.Laurent.Partial
 public import TauCeti.Algebra.MonoidAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laurent polynomials in a disjoint union of variables
 
-Regrouping a Laurent polynomial in `K ⊕ J` by its `K`-exponent gives a Laurent polynomial
-in `K` whose coefficients are Laurent polynomials in `J`. When only some variables from
-`J` are inverted, the same equivalence restricts to Laurent polynomials over the corresponding
+Regrouping a Laurent polynomial in $`K \oplus J` by its $`K`-exponent gives a Laurent polynomial
+in $`K` whose coefficients are Laurent polynomials in $`J`. When only some variables from
+$`J` are inverted, the same equivalence restricts to Laurent polynomials over the corresponding
 partially Laurent coefficient ring. In particular, if every supported exponent is nonnegative
-on `J`, the regrouped coefficients are ordinary polynomials.
+on $`J`, the regrouped coefficients are ordinary polynomials.
 
-For a geometric cluster chart, this treats the frozen variables as coefficients, and lets one
-read bounds on their exponents as membership in the chart over the chosen coefficient ring.
-`specializeCoeff` specializes the second block of variables into a group-ring Laurent ring
-`LaurentRing (MonoidAlgebra R P) K`.
+For a geometric cluster chart, this treats the frozen variables as coefficients, and lets one read
+bounds on their exponents as membership in the chart over the chosen coefficient ring.
+{forward (full := TauCeti.LaurentRing.specializeCoeff)}`specializeCoeff` specializes the second
+block of variables into a group-ring Laurent ring: the {name}`TauCeti.LaurentRing` in the
+variables $`K` over the {name}`MonoidAlgebra` $`R[P]`.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras IV: Coefficients*, §2 and Proposition 3.6.
+* S. Fomin and A. Zelevinsky, _Cluster algebras IV: Coefficients_, §2 and Proposition 3.6.
 -/
 
 public section
@@ -38,7 +42,7 @@ variable {R : Type*} [CommSemiring R] {K J : Type*}
 
 variable (R K J) in
 /-- Regroup the variables from the right summand into the Laurent coefficient ring. This is the
-Laurent counterpart of `MvPolynomial.sumAlgEquiv`. -/
+Laurent counterpart of {name}`MvPolynomial.sumAlgEquiv`. -/
 noncomputable def sumAlgEquiv : LaurentRing R (K ⊕ J) ≃ₐ[R] LaurentRing (LaurentRing R J) K :=
   (AddMonoidAlgebra.domCongr R R Finsupp.sumFinsuppAddEquivProdFinsupp).trans (curryAlgEquiv R)
 
@@ -325,8 +329,8 @@ theorem toLaurent_aeval (x : K → (MvPolynomial J R)ˣ) (q : LaurentRing (MvPol
   | add x y hx hy => simp [hx, hy]
   | single a p => simp [mapAlgHom_single, aeval_single, Finsupp.prod, ← map_zpow]
 
-/-- Evaluating the regrouped left variables at units `x` evaluates a Laurent polynomial in
-`K ⊕ J` at `x` on `K` and at the variables on `J`. -/
+/-- Evaluating the regrouped left variables at units {lean}`x` evaluates a Laurent polynomial in
+$`K \oplus J` at {lean}`x` on {lean}`K` and at the variables on {lean}`J`. -/
 @[simp]
 theorem aeval_sumAlgEquiv (x : K → (LaurentRing R J)ˣ) (p : LaurentRing R (K ⊕ J)) :
     aeval x (sumAlgEquiv R K J p) = aeval (Sum.elim x unitX) p := by
@@ -384,23 +388,23 @@ theorem polynomialLaurentSumAlgEquiv_symm_toLaurent_sumAlgEquiv (p : MvPolynomia
 
 section SpecializeCoeff
 
-/-- Specialize the second block of variables of a Laurent polynomial `R[x_i^{±1}, u_j^{±1}]`
-into `R[P][x_i^{±1}]` by mapping `Sum.inl i` to `unitX i` and `Sum.inr j` to
-`MonoidAlgebra.of R P (y j)`. -/
+/-- Specialize the second block of variables of a Laurent polynomial $`R[x_i^{\pm1}, u_j^{\pm1}]`
+into $`R[P][x_i^{\pm1}]` by mapping {forward_lean}`Sum.inl i` to $`\operatorname{unitX}(i)` and
+{forward_lean}`Sum.inr j` to the image of $`y(j)` under {name}`MonoidAlgebra.of`. -/
 noncomputable def specializeCoeff {P : Type*} [CommGroup P] (y : J → P) :
     LaurentRing R (K ⊕ J) →ₐ[R] LaurentRing (MonoidAlgebra R P) K :=
   aeval (R := R) (Sum.elim unitX fun j ↦
     Units.map (algebraMap (MonoidAlgebra R P) (LaurentRing (MonoidAlgebra R P) K)).toMonoidHom
       ((MonoidAlgebra.of R P).toHomUnits (y j)))
 
-/-- `specializeCoeff` fixes the first-block Laurent variables `Sum.inl i`. -/
+/-- {name}`specializeCoeff` fixes the first-block Laurent variables {lean}`Sum.inl i`. -/
 @[simp]
 theorem specializeCoeff_X_inl {P : Type*} [CommGroup P] (y : J → P) (i : K) :
     specializeCoeff (R := R) (K := K) y (X (Sum.inl i)) = X i := by
   simp [specializeCoeff]
 
-/-- `specializeCoeff` sends each second-block variable `Sum.inr j` to the group-ring element
-`MonoidAlgebra.of R P (y j)`. -/
+/-- {name}`specializeCoeff` sends each second-block variable {lean}`Sum.inr j` to the group-ring
+element {lean}`MonoidAlgebra.of R P (y j)`. -/
 @[simp]
 theorem specializeCoeff_X_inr {P : Type*} [CommGroup P] (y : J → P) (j : J) :
     specializeCoeff (R := R) (K := K) y (X (Sum.inr j)) =
@@ -408,7 +412,7 @@ theorem specializeCoeff_X_inr {P : Type*} [CommGroup P] (y : J → P) (j : J) :
         (MonoidAlgebra.of R P (y j)) := by
   simp [specializeCoeff]
 
-/-- Coefficientwise group-ring maps commute with `specializeCoeff`. -/
+/-- Coefficientwise group-ring maps commute with {name}`specializeCoeff`. -/
 @[simp]
 theorem mapRingHom_specializeCoeff {P Q : Type*} [CommGroup P] [CommGroup Q]
     (φ : P →* Q) (y : J → P) (p : LaurentRing R (K ⊕ J)) :

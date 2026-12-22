@@ -13,10 +13,10 @@ set_option doc.verso true
 /-!
 # Order in a Laurent variable
 
-The order in a Laurent variable is the least exponent of that variable in the support.
-This defines an additive valuation on the fraction field, with value `⊤` at zero.
-Testing this valuation in each variable outside the inverted set characterizes the
-partially Laurent subalgebra inside the full Laurent ring.
+The order in a Laurent variable is the least exponent of that variable in the support. This defines
+an additive valuation on the fraction field, with value {lean}`(⊤ : WithTop ℤ)` at zero. Testing
+this valuation in each variable outside the inverted set characterizes the partially Laurent
+subalgebra inside the full Laurent ring.
 -/
 
 public section

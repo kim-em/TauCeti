@@ -10,19 +10,22 @@ public import Mathlib.Algebra.Order.Field.Basic
 public import Mathlib.Algebra.Order.Module.Defs
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear functionals bounded below on the nonnegative cone
 
-Over a linearly ordered field `𝕜`, the nonnegative elements of an ordered `𝕜`-module are a cone:
-they are stable under multiplication by nonnegative scalars. A linear functional that is bounded
-below on this cone is therefore nonnegative on it, since a negative value at `w` would be scaled
-below any bound along the ray through `w`.
+Over a linearly ordered field $`\mathbb{k}`, the nonnegative elements of an ordered
+$`\mathbb{k}`-module are a cone: they are stable under multiplication by nonnegative scalars. A
+linear functional that is bounded below on this cone is therefore nonnegative on it, since a
+negative value at $`w` would be scaled below any bound along the ray through $`w`.
 
 ## Main results
 
-* `LinearMap.apply_nonneg_of_forall_le`: a linear functional bounded below on the nonnegative
-  elements is nonnegative on them.
+* {forward}`LinearMap.apply_nonneg_of_forall_le`: a linear functional bounded below on the
+  nonnegative elements is nonnegative on them.
 -/
 
 public section
