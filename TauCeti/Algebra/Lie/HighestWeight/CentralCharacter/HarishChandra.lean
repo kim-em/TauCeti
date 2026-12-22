@@ -17,62 +17,74 @@ import Mathlib.Algebra.CharZero.Infinite
 -- Non-public: elements of `S(H)` are separated by their values at weights, used only to prove
 -- that the projection is multiplicative on the centre.
 import TauCeti.LinearAlgebra.SymmetricAlgebra.Evaluation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Harish-Chandra projection
 
-Let `L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field `K` of
-characteristic zero, `H` a splitting Cartan subalgebra and `b` a base of its root system, with
-nilradicals `n⁻` and `n⁺`. The triangular decomposition
-`TauCeti.UniversalEnvelopingAlgebra.triangularMulEquiv : U(n⁻) ⊗ U(H) ⊗ U(n⁺) ≃ U(L)` writes every
-element of `U(L)` uniquely as a sum of ordered products `f h e`. Applying the augmentation `ε` to
-the two outer factors gives the **Cartan projection**
+Let $`L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field $`K` of
+characteristic zero, $`H` a splitting Cartan subalgebra and $`b` a base of its root system, with
+nilradicals $`n^-` and $`n^+`. The triangular decomposition
+{name}`TauCeti.UniversalEnvelopingAlgebra.triangularMulEquiv`,
+$`U(n^-) \otimes U(H) \otimes U(n^+) \simeq U(L)`, writes every element of $`U(L)` uniquely as a sum
+of ordered products $`f h e`. Applying the augmentation $`\varepsilon` to the two outer factors
+gives the *Cartan projection*
 
-`TauCeti.cartanProjection b : U(L) →ₗ[K] U(H)`,   `f h e ↦ ε(f) ε(e) h`.
+{forward_lean (ns := TauCeti)}`cartanProjection b`, a $`K`-linear map $`U(L) \to U(H)`,
+$`f h e \mapsto \varepsilon(f) \varepsilon(e) h`.
 
-It is linear, and not multiplicative on all of `U(L)`. Its value on a central element `z` computes
-the central character of every weight: since `H` is abelian, `U(H)` is the symmetric algebra
-`S(H)`, the algebra of polynomial functions on the weights `H*`, and
+It is linear, and not multiplicative on all of $`U(L)`. Its value on a central element $`z` computes
+the central character of every weight: since $`H` is abelian, $`U(H)` is the symmetric algebra
+$`S(H)`, the algebra of polynomial functions on the weights $`H^*`, and
 
-`χ_λ(z) = (cartanProjection b z)(λ)`
+$`\chi_\lambda(z)` equals {forward_lean (ns := TauCeti)}`cartanProjection b z` evaluated at
+$`\lambda`
 
-(`TauCeti.vermaCentralCharacter_eq_lift_cartanProjection`). The reason is the Verma module:
-`M(λ)` is a free `U(n⁻)`-module on its generator `v_λ`, and `f h e · v_λ = ε(e) λ(h) f · v_λ`, so
-reading off the coefficient of `v_λ` in `z · v_λ = χ_λ(z) v_λ` returns `ε(f) ε(e) λ(h)` summed over
-the decomposition of `z`, which is the value of `cartanProjection b z` at `λ`.
+({forward}`TauCeti.vermaCentralCharacter_eq_lift_cartanProjection`). The reason is the Verma module:
+$`M(\lambda)` is a free $`U(n^-)`-module on its generator $`v_\lambda`, and
+$`f h e \cdot v_\lambda = \varepsilon(e) \lambda(h) f \cdot v_\lambda`, so reading off the
+coefficient of $`v_\lambda` in $`z \cdot v_\lambda = \chi_\lambda(z) v_\lambda` returns
+$`\varepsilon(f) \varepsilon(e) \lambda(h)` summed over the decomposition of $`z`, which is the
+value of $`\operatorname{cartanProjection}(b, z)` at $`\lambda`.
 
 Central characters are algebra homomorphisms, and a polynomial function over an infinite field is
 determined by its values, so the evaluation formula shows that the Cartan projection is
-multiplicative on the centre. This gives the **Harish-Chandra projection**
+multiplicative on the centre. This gives the *Harish-Chandra projection*
 
-`TauCeti.hcProjection b : Z(U(L)) →ₐ[K] S(H)`,
+{forward_lean (ns := TauCeti)}`hcProjection b`, a $`K`-algebra homomorphism $`Z(U(L)) \to S(H)`,
 
-the restriction of the Cartan projection to the centre, read in `S(H)`, with no `ρ`-shift. It is
-the homomorphism whose image is identified, in the Harish-Chandra isomorphism, with the
+the restriction of the Cartan projection to the centre, read in $`S(H)`, with no $`\rho`-shift. It
+is the homomorphism whose image is identified, in the Harish-Chandra isomorphism, with the
 polynomials invariant under the dot action of the Weyl group.
 
 ## Main definitions
 
-* `TauCeti.cartanProjection`: the projection `U(L) →ₗ[K] U(H)` along the triangular decomposition.
-* `TauCeti.hcProjection`: the Harish-Chandra projection `Z(U(L)) →ₐ[K] S(H)`.
+* {forward}`TauCeti.cartanProjection`: the projection $`U(L) \to U(H)` ($`K`-linear) along the
+  triangular decomposition.
+* {forward}`TauCeti.hcProjection`: the Harish-Chandra projection $`Z(U(L)) \to S(H)` (a $`K`-algebra
+  homomorphism).
 
 ## Main results
 
-* `TauCeti.cartanProjection_mul_mul`: the projection of an ordered product `f h e` is
-  `ε(f) ε(e) h`.
-* `TauCeti.cartanProjection_ι_mul_of_mem_negativeNilradical`,
-  `TauCeti.cartanProjection_mul_ι_of_mem_positiveNilradical` and
-  `TauCeti.cartanProjection_ι_coe_mul`: multiplying by a generator. A generator from `n⁻` on the
-  left or one from `n⁺` on the right is killed by the projection, and a generator `h` of `H` on the
-  left passes through it, because `ad h` preserves the augmentation ideal of `U(n⁻)`.
-* `TauCeti.vermaCentralCharacter_eq_lift_cartanProjection`: the central character of a weight `λ`
-  is evaluation at `λ` of the Cartan projection.
-* `TauCeti.lift_hcProjection`: the same formula for `hcProjection`.
+* {forward}`TauCeti.cartanProjection_mul_mul`: the projection of an ordered product $`f h e` is
+  $`\varepsilon(f) \varepsilon(e) h`.
+* {forward}`TauCeti.cartanProjection_ι_mul_of_mem_negativeNilradical`,
+  {forward}`TauCeti.cartanProjection_mul_ι_of_mem_positiveNilradical` and
+  {forward}`TauCeti.cartanProjection_ι_coe_mul`: multiplying by a generator. A generator from $`n^-`
+  on the left or one from $`n^+` on the right is killed by the projection, and a generator $`h` of
+  $`H` on the left passes through it, because $`\operatorname{ad}(h)` preserves the augmentation
+  ideal of $`U(n^-)`.
+* {forward}`TauCeti.vermaCentralCharacter_eq_lift_cartanProjection`: the central character of a
+  weight $`\lambda` is evaluation at $`\lambda` of the Cartan projection.
+* {forward}`TauCeti.lift_hcProjection`: the same formula for
+  {forward (full := TauCeti.hcProjection)}`hcProjection`.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §23.3.
-* J. E. Humphreys, *Representations of Semisimple Lie Algebras in the BGG Category `O`*, §1.7.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §23.3.
+* J. E. Humphreys, _Representations of Semisimple Lie Algebras in the BGG Category $`O`_, §1.7.
 -/
 
 public section
@@ -94,11 +106,11 @@ variable (b : (IsKilling.rootSystem H).Base)
 
 /-! ### The Cartan projection -/
 
-/-- **The Cartan projection** `U(L) → U(H)`: write an element of `U(L)` through the triangular
-decomposition `U(n⁻) ⊗ U(H) ⊗ U(n⁺) ≃ U(L)` and apply the augmentation to the two outer factors, so
-that an ordered product `f h e` goes to `ε(f) ε(e) h` (`TauCeti.cartanProjection_mul_mul`). It is
-linear but not multiplicative; on the centre of `U(L)` it is the Harish-Chandra projection
-`TauCeti.hcProjection`. -/
+/-- *The Cartan projection* $`U(L) \to U(H)`: write an element of $`U(L)` through the triangular
+decomposition $`U(n^-) \otimes U(H) \otimes U(n^+) \simeq U(L)` and apply the augmentation to the
+two outer factors, so that an ordered product $`f h e` goes to $`\varepsilon(f) \varepsilon(e) h`
+({forward}`TauCeti.cartanProjection_mul_mul`). It is linear but not multiplicative; on the centre of
+$`U(L)` it is the Harish-Chandra projection {forward}`TauCeti.hcProjection`. -/
 noncomputable def cartanProjection : U L →ₗ[K] U H :=
   (TensorProduct.lid K (U H)).toLinearMap ∘ₗ
     TensorProduct.map (Coalgebra.counit (R := K))
@@ -106,8 +118,8 @@ noncomputable def cartanProjection : U L →ₗ[K] U H :=
         (Coalgebra.counit (R := K)).lTensor (U H)) ∘ₗ
     (UniversalEnvelopingAlgebra.triangularMulEquiv H b).symm.toLinearMap
 
-/-- **The Cartan projection of an ordered product** `f h e`, with `f` in `U(n⁻)`, `h` in `U(H)` and
-`e` in `U(n⁺)`, is `ε(f) ε(e) h`. -/
+/-- *The Cartan projection of an ordered product* $`f h e`, with {lean}`f` in $`U(n^-)`, {lean}`h`
+in $`U(H)` and {lean}`e` in $`U(n^+)`, is $`\varepsilon(f) \varepsilon(e) h`. -/
 @[simp]
 theorem cartanProjection_mul_mul (f : U (negativeNilradical H b)) (h : U H)
     (e : U (positiveNilradical H b)) :
@@ -118,27 +130,27 @@ theorem cartanProjection_mul_mul (f : U (negativeNilradical H b)) (h : U H)
       (Coalgebra.counit (R := K) f * Coalgebra.counit (R := K) e) • h := by
   simp [cartanProjection, mul_smul, smul_comm (Coalgebra.counit (R := K) f)]
 
-/-- **The Cartan projection restricts to the identity on `U(H)`.** -/
+/-- *The Cartan projection restricts to the identity on $`U(H)`.* -/
 @[simp]
 theorem cartanProjection_map_incl (h : U H) :
     cartanProjection b (UniversalEnvelopingAlgebra.map K H.incl h) = h := by
   simpa using cartanProjection_mul_mul b 1 h 1
 
-/-- **The Cartan projection fixes the scalars.** -/
+/-- *The Cartan projection fixes the scalars.* -/
 @[simp]
 theorem cartanProjection_algebraMap (r : K) :
     cartanProjection b (algebraMap K (U L) r) = algebraMap K (U H) r := by
   rw [← AlgHom.commutes (UniversalEnvelopingAlgebra.map K H.incl) r, cartanProjection_map_incl]
 
-/-- **The Cartan projection sends `1` to `1`.** -/
+/-- *The Cartan projection sends $`1` to $`1`.* -/
 @[simp]
 theorem cartanProjection_one : cartanProjection b (1 : U L) = 1 := by
   simpa using cartanProjection_algebraMap b 1
 
 /-! ### Multiplying by a generator -/
 
-/-- **A generator from `n⁻` on the left is killed by the Cartan projection**: the augmentation of
-`U(n⁻)` vanishes on its generators. -/
+/-- *A generator from $`n^-` on the left is killed by the Cartan projection*: the augmentation of
+$`U(n^-)` vanishes on its generators. -/
 -- `simp`-normal form is `cartanProjection_ι_mul_of_mem_negativeNilradical'`, since `simp` unfolds
 -- `ι` through `ι_apply`.
 theorem cartanProjection_ι_mul_of_mem_negativeNilradical {x : L}
@@ -157,8 +169,8 @@ theorem cartanProjection_ι_mul_of_mem_negativeNilradical {x : L}
     simp
   simpa using LinearMap.congr_fun key u
 
-/-- The `simp`-normal form of `cartanProjection_ι_mul_of_mem_negativeNilradical`, stated for the
-canonical generators as `simp` writes them. -/
+/-- The {tactic}`simp`-normal form of {name}`cartanProjection_ι_mul_of_mem_negativeNilradical`,
+stated for the canonical generators as {tactic}`simp` writes them. -/
 @[simp]
 theorem cartanProjection_ι_mul_of_mem_negativeNilradical' {x : L}
     (hx : x ∈ negativeNilradical H b) (u : U L) :
@@ -166,8 +178,8 @@ theorem cartanProjection_ι_mul_of_mem_negativeNilradical' {x : L}
       (_root_.UniversalEnvelopingAlgebra.mkAlgHom K L (TensorAlgebra.ι K x) * u) = 0 :=
   cartanProjection_ι_mul_of_mem_negativeNilradical b hx u
 
-/-- **A generator from `n⁺` on the right is killed by the Cartan projection**: the augmentation of
-`U(n⁺)` vanishes on its generators. -/
+/-- *A generator from $`n^+` on the right is killed by the Cartan projection*: the augmentation of
+$`U(n^+)` vanishes on its generators. -/
 -- `simp`-normal form is `cartanProjection_mul_ι_of_mem_positiveNilradical'`, since `simp` unfolds
 -- `ι` through `ι_apply`.
 theorem cartanProjection_mul_ι_of_mem_positiveNilradical {x : L}
@@ -186,8 +198,8 @@ theorem cartanProjection_mul_ι_of_mem_positiveNilradical {x : L}
     simp
   simpa using LinearMap.congr_fun key u
 
-/-- The `simp`-normal form of `cartanProjection_mul_ι_of_mem_positiveNilradical`, stated for the
-canonical generators as `simp` writes them. -/
+/-- The {tactic}`simp`-normal form of {name}`cartanProjection_mul_ι_of_mem_positiveNilradical`,
+stated for the canonical generators as {tactic}`simp` writes them. -/
 @[simp]
 theorem cartanProjection_mul_ι_of_mem_positiveNilradical' {x : L}
     (hx : x ∈ positiveNilradical H b) (u : U L) :
@@ -195,8 +207,9 @@ theorem cartanProjection_mul_ι_of_mem_positiveNilradical' {x : L}
       (u * _root_.UniversalEnvelopingAlgebra.mkAlgHom K L (TensorAlgebra.ι K x)) = 0 :=
   cartanProjection_mul_ι_of_mem_positiveNilradical b hx u
 
-/-- Bracketing with a generator `h` of `H` preserves the augmentation ideal of `U(n⁻)`: moving `ι h`
-past an element `f` of `U(n⁻)` costs an element of `U(n⁻)` with augmentation zero. -/
+/-- Bracketing with a generator {lean}`h` of {lean}`H` preserves the augmentation ideal of
+$`U(n^-)`: moving $`\iota h` past an element {lean}`f` of $`U(n^-)` costs an element of $`U(n^-)`
+with augmentation zero. -/
 private theorem exists_counit_eq_zero_ι_mul_eq (h : H) (f : U (negativeNilradical H b)) :
     ∃ g : U (negativeNilradical H b), Coalgebra.counit (R := K) g = 0 ∧
       _root_.UniversalEnvelopingAlgebra.ι K (h : L) *
@@ -231,8 +244,9 @@ private theorem exists_counit_eq_zero_ι_mul_eq (h : H) (f : U (negativeNilradic
     simp only [map_add, map_mul]
     noncomm_ring
 
-/-- **A generator from `H` on the left passes through the Cartan projection**:
-`cartanProjection b (ι h * u) = ι h * cartanProjection b u` for `h` in `H`. -/
+/-- *A generator from {lean}`H` on the left passes through the Cartan projection*:
+{lean}`cartanProjection b (_root_.UniversalEnvelopingAlgebra.ι K (h : L) * u) = _root_.UniversalEnvelopingAlgebra.ι K h * cartanProjection b u`
+for {lean}`h` in {lean}`H`. -/
 -- `simp`-normal form is `cartanProjection_ι_coe_mul'`, since `simp` unfolds `ι` through
 -- `ι_apply`.
 theorem cartanProjection_ι_coe_mul (h : H) (u : U L) :
@@ -265,8 +279,8 @@ theorem cartanProjection_ι_coe_mul (h : H) (u : U L) :
     simp [hg]
   simpa using LinearMap.congr_fun key u
 
-/-- The `simp`-normal form of `cartanProjection_ι_coe_mul`, stated for the canonical generators as
-`simp` writes them. -/
+/-- The {tactic}`simp`-normal form of {name}`cartanProjection_ι_coe_mul`, stated for the canonical
+generators as {tactic}`simp` writes them. -/
 @[simp]
 theorem cartanProjection_ι_coe_mul' (h : H) (u : U L) :
     cartanProjection b
@@ -275,15 +289,15 @@ theorem cartanProjection_ι_coe_mul' (h : H) (u : U L) :
         cartanProjection b u :=
   cartanProjection_ι_coe_mul b h u
 
-/-- **The Cartan projection fixes a generator from `H`.** -/
+/-- *The Cartan projection fixes a generator from {lean}`H`.* -/
 -- `simp`-normal form is `cartanProjection_ι_coe'`, since `simp` unfolds `ι` through `ι_apply`.
 theorem cartanProjection_ι_coe (h : H) :
     cartanProjection b (_root_.UniversalEnvelopingAlgebra.ι K (h : L)) =
       _root_.UniversalEnvelopingAlgebra.ι K h := by
   simpa using cartanProjection_ι_coe_mul b h 1
 
-/-- The `simp`-normal form of `cartanProjection_ι_coe`, stated for the canonical generators as
-`simp` writes them. -/
+/-- The {tactic}`simp`-normal form of {name}`cartanProjection_ι_coe`, stated for the canonical
+generators as {tactic}`simp` writes them. -/
 @[simp]
 theorem cartanProjection_ι_coe' (h : H) :
     cartanProjection b
@@ -295,8 +309,8 @@ theorem cartanProjection_ι_coe' (h : H) :
 
 variable (lam : Dual K H)
 
-/-- Evaluation of `U(H) = S(H)` at the weight `lam`: the algebra homomorphism `U(H) → K` sending
-`ι x` to `lam x`. -/
+/-- Evaluation of $`U(H) = S(H)` at the weight {lean}`lam`: the algebra homomorphism $`U(H) \to K`
+sending $`\iota x` to $`\operatorname{lam}(x)`. -/
 private noncomputable def cartanEval : U H →ₐ[K] K :=
   (SymmetricAlgebra.lift lam).comp
     (UniversalEnvelopingAlgebra.symmetricAlgebraEquiv K H).symm.toAlgHom
@@ -313,8 +327,8 @@ private theorem cartanEval_ι (x : H) :
   rw [cartanEval_apply, UniversalEnvelopingAlgebra.symmetricAlgebraEquiv_symm_ι,
     SymmetricAlgebra.lift_ι_apply]
 
-/-- The Borel character of weight `lam`, extended to `U(𝔟)`, restricts on `U(H)` to evaluation at
-`lam`. -/
+/-- The Borel character of weight {lean}`lam`, extended to $`U(\mathfrak{b})`, restricts on $`U(H)`
+to evaluation at {lean}`lam`. -/
 private theorem lift_borelCharacter_map_cartan (h : U H) :
     _root_.UniversalEnvelopingAlgebra.lift K (borelCharacter H b lam)
         (UniversalEnvelopingAlgebra.map K (LieSubalgebra.inclusion (le_borelSubalgebra H b)) h) =
@@ -329,8 +343,8 @@ private theorem lift_borelCharacter_map_cartan (h : U H) :
   | add h h' hh hh' => rw [map_add, map_add, hh, hh', map_add]
   | mul h h' hh hh' => rw [map_mul, map_mul, hh, hh', map_mul]
 
-/-- The Borel character of weight `lam`, extended to `U(𝔟)`, restricts on `U(n⁺)` to the
-augmentation. -/
+/-- The Borel character of weight {lean}`lam`, extended to $`U(\mathfrak{b})`, restricts on
+$`U(n^+)` to the augmentation. -/
 private theorem lift_borelCharacter_map_positiveNilradical (e : U (positiveNilradical H b)) :
     _root_.UniversalEnvelopingAlgebra.lift K (borelCharacter H b lam)
         (UniversalEnvelopingAlgebra.map K
@@ -350,14 +364,16 @@ private theorem lift_borelCharacter_map_positiveNilradical (e : U (positiveNilra
 
 /-! ### The central character through the Cartan projection -/
 
-/-- The coefficient of the generator `v_lam` in an element of the Verma module, read through the
-freeness `U(n⁻) ≃ M(lam)` followed by the augmentation of `U(n⁻)`. -/
+/-- The coefficient of the generator $`v_{\mathrm{lam}}` in an element of the Verma module, read
+through the freeness $`U(n^-) \simeq M(\mathrm{lam})` followed by the augmentation of $`U(n^-)`. -/
 private noncomputable def vermaCoeff : VermaModule b lam →ₗ[K] K :=
   Coalgebra.counit (R := K) ∘ₗ
     (universalEnvelopingEquivVermaModule b lam).symm.toLinearMap.restrictScalars K
 
-/-- An ordered product `f h e` acts on `v_lam` as `ε(e) lam(h) f`, so the coefficient of `v_lam`
-in `f h e · v_lam` is `ε(f) ε(e) lam(h)`, the value of the Cartan projection at `lam`. -/
+/-- An ordered product $`f h e` acts on $`v_{\mathrm{lam}}` as $`\varepsilon(e) \mathrm{lam}(h) f`,
+so the coefficient of $`v_{\mathrm{lam}}` in $`f h e \cdot v_{\mathrm{lam}}` is
+$`\varepsilon(f) \varepsilon(e) \mathrm{lam}(h)`, the value of the Cartan projection at {lean}`lam`.
+-/
 private theorem vermaCoeff_cyclicMk_mul_mul (f : U (negativeNilradical H b)) (h : U H)
     (e : U (positiveNilradical H b)) :
     vermaCoeff b lam (UniversalEnvelopingAlgebra.cyclicMk (vermaIdeal b lam)
@@ -402,8 +418,9 @@ private theorem vermaCoeff_cyclicMk_mul_mul (f : U (negativeNilradical H b)) (h 
     LinearEquiv.coe_toLinearMap, Function.comp_apply, LinearEquiv.symm_apply_apply, smul_eq_mul]
   ring
 
-/-- The coefficient of `v_lam` in `u · v_lam` is the value at `lam` of the Cartan projection of
-`u`, for every `u` in `U(L)`: both sides are linear in `u`, and they agree on ordered products. -/
+/-- The coefficient of $`v_{\mathrm{lam}}` in $`u \cdot v_{\mathrm{lam}}` is the value at
+{lean}`lam` of the Cartan projection of {lean}`u`, for every {lean}`u` in $`U(L)`: both sides are
+linear in {lean}`u`, and they agree on ordered products. -/
 private theorem vermaCoeff_cyclicMk (u : U L) :
     vermaCoeff b lam (UniversalEnvelopingAlgebra.cyclicMk (vermaIdeal b lam) u) =
       cartanEval lam (cartanProjection b u) := by
@@ -418,9 +435,10 @@ private theorem vermaCoeff_cyclicMk (u : U L) :
       rw [UniversalEnvelopingAlgebra.triangularMulEquiv_tmul]
       exact vermaCoeff_cyclicMk_mul_mul b lam f h e
 
-/-- **The central character of a weight is evaluation of the Cartan projection at that weight**:
-for a central `z` in `U(L)`, `χ_lam(z)` is the value at `lam` of `cartanProjection b z`, read as a
-polynomial function on the weights through `U(H) ≃ S(H)`. -/
+/-- *The central character of a weight is evaluation of the Cartan projection at that weight*: for a
+central {lean}`z` in $`U(L)`, $`\chi_{\mathrm{lam}}(z)` is the value at {lean}`lam` of
+{lean}`cartanProjection b z`, read as a polynomial function on the weights through
+$`U(H) \simeq S(H)`. -/
 theorem vermaCentralCharacter_eq_lift_cartanProjection (z : Subalgebra.center K (U L)) :
     vermaCentralCharacter b lam z =
       SymmetricAlgebra.lift lam
@@ -452,11 +470,12 @@ private theorem lift_cartanProjection_mul (z w : Subalgebra.center K (U L)) (lam
   rw [vermaCentralCharacter_eq_lift_cartanProjection,
     vermaCentralCharacter_eq_lift_cartanProjection]
 
-/-- **The Harish-Chandra projection** `Z(U(L)) →ₐ[K] S(H)`: the restriction to the centre of the
-Cartan projection `TauCeti.cartanProjection`, read in the symmetric algebra through
-`U(H) ≃ S(H)`, with no `ρ`-shift. It is multiplicative because its value at each weight `lam` is
-the central character `χ_lam` (`TauCeti.lift_hcProjection`), and an element of `S(H)` is determined
-by its values at all weights. -/
+/-- *The Harish-Chandra projection* $`Z(U(L)) \to S(H)` (a $`K`-algebra homomorphism): the
+restriction to the centre of the Cartan projection {name}`TauCeti.cartanProjection`, read in the
+symmetric algebra through $`U(H) \simeq S(H)`, with no $`\rho`-shift. It is multiplicative because
+its value at each weight $`\mathrm{lam}` is the central character $`\chi_{\mathrm{lam}}`
+({forward}`TauCeti.lift_hcProjection`), and an element of $`S(H)` is determined by its values at all
+weights. -/
 noncomputable def hcProjection : Subalgebra.center K (U L) →ₐ[K] SymmetricAlgebra K H where
   toFun z := (UniversalEnvelopingAlgebra.symmetricAlgebraEquiv K H).symm (cartanProjection b z)
   map_one' := by
@@ -472,14 +491,14 @@ noncomputable def hcProjection : Subalgebra.center K (U L) →ₐ[K] SymmetricAl
       ← map_one (UniversalEnvelopingAlgebra.map K H.incl), cartanProjection_map_incl, map_smul,
       map_one, Algebra.algebraMap_eq_smul_one]
 
-/-- The Harish-Chandra projection of a central element is its Cartan projection, read in `S(H)`. -/
+/-- The Harish-Chandra projection of a central element is its Cartan projection, read in $`S(H)`. -/
 theorem hcProjection_apply (z : Subalgebra.center K (U L)) :
     hcProjection b z =
       (UniversalEnvelopingAlgebra.symmetricAlgebraEquiv K H).symm (cartanProjection b (z : U L)) :=
   (rfl)
 
-/-- **The central character of a weight is evaluation of the Harish-Chandra projection at that
-weight**: `χ_lam(z) = (hcProjection b z)(lam)`. -/
+/-- *The central character of a weight is evaluation of the Harish-Chandra projection at that
+weight*: $`\chi_{\mathrm{lam}}(z)` equals {lean}`hcProjection b z` evaluated at {lean}`lam`. -/
 @[simp]
 theorem lift_hcProjection (z : Subalgebra.center K (U L)) :
     SymmetricAlgebra.lift lam (hcProjection b z) = vermaCentralCharacter b lam z :=

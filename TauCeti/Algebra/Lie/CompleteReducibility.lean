@@ -13,62 +13,69 @@ public import Mathlib.LinearAlgebra.Projection
 import Mathlib.Algebra.Lie.Normalizer
 import TauCeti.Algebra.Lie.Submodule.Atom
 import TauCeti.Algebra.Lie.Submodule.Finrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complete reducibility from a single irreducible input
 
-Weyl's complete reducibility theorem and its `sl₂` rank-one case share one and the same argument.
+Weyl's complete reducibility theorem and its $`sl_2` rank-one case share one and the same argument.
 Only a single step of that argument is representation-theoretic; everything else is formal, and this
 file isolates the formal part so that it is proved once.
 
-The input is `TauCeti.HasInvariantOutsideIrreducible K L`: whenever `L` carries a
-finite-dimensional module `M` into a proper **irreducible** Lie submodule `N` and acts nontrivially
-somewhere on `M`, the module `M` has a nonzero `L`-invariant vector outside `N`. In practice this is
-supplied by a Casimir operator, which is injective on a nontrivial irreducible while its range lies
-in `N`, so it cannot be injective on `M`; its kernel is then the invariant vector. That is the only
-place where the base field, the Lie algebra, and the choice of Casimir enter.
+The input is {forward}`TauCeti.HasInvariantOutsideIrreducible` applied to $`K` and $`L`: whenever
+$`L` carries a finite-dimensional module $`M` into a proper *irreducible* Lie submodule $`N` and
+acts nontrivially somewhere on $`M`, the module $`M` has a nonzero $`L`-invariant vector outside
+$`N`. In practice this is supplied by a Casimir operator, which is injective on a nontrivial
+irreducible while its range lies in $`N`, so it cannot be injective on $`M`; its kernel is then the
+invariant vector. That is the only place where the base field, the Lie algebra, and the choice of
+Casimir enter.
 
 From that input alone this file derives, over an arbitrary field:
 
-* the same conclusion with **no irreducibility hypothesis** on `N`
-  (`TauCeti.HasInvariantOutsideIrreducible.exists_invariant_notMem`), by an induction on
-  `finrank K M` that peels a nonzero proper `W ≤ N` off, first in the quotient `M ⧸ W` and then in
-  the span `W + K v₀`;
-* an `L`-equivariant projection of `M` onto an arbitrary Lie submodule
-  (`TauCeti.HasInvariantOutsideIrreducible.exists_equivariant_projection`), by running the previous
-  step inside the endomorphism module `M →ₗ[K] M`;
-* **complete reducibility** (`TauCeti.HasInvariantOutsideIrreducible.exists_isCompl`): every Lie
-  submodule of a finite-dimensional module has a complement.
+* the same conclusion with *no irreducibility hypothesis* on $`N`
+  ({forward}`TauCeti.HasInvariantOutsideIrreducible.exists_invariant_notMem`), by an induction on
+  $`\operatorname{finrank}(K, M)` that peels a nonzero proper $`W \le N` off, first in the quotient
+  $`M / W` and then in the span $`W + K v_0`;
+* an $`L`-equivariant projection of $`M` onto an arbitrary Lie submodule
+  ({forward}`TauCeti.HasInvariantOutsideIrreducible.exists_equivariant_projection`), by running the
+  previous step inside the endomorphism module $`K`-linear maps from $`M` to $`M`;
+* *complete reducibility* ({forward}`TauCeti.HasInvariantOutsideIrreducible.exists_isCompl`): every
+  Lie submodule of a finite-dimensional module has a complement.
 
 ## The two endomorphism submodules
 
-The reduction to the irreducible input runs inside `M →ₗ[K] M` and turns on the pair of Lie
-submodules `TauCeti.homVanishingOn N ≤ TauCeti.homScalarOn N`: endomorphisms carrying `M` into `N`
-and acting on `N` by a scalar, respectively by the scalar `0`. Bracketing an element of `L` with an
-element of `homScalarOn N` lands in `homVanishingOn N`
-(`TauCeti.lie_mem_comap_homVanishingOn`), so `L` carries `homScalarOn N` into
-`homVanishingOn N`, which is proper as soon as `N ≠ ⊥` because a linear projection onto `N` acts
-there by the scalar `1`. An invariant vector outside it is, after rescaling, an equivariant
-projection, and its kernel is the complement.
+The reduction to the irreducible input runs inside $`K`-linear maps from $`M` to $`M` and turns on
+the pair of Lie submodules {forward}`TauCeti.homVanishingOn` of $`N` contained in
+{forward}`TauCeti.homScalarOn` of $`N`: endomorphisms carrying $`M` into $`N` and acting on $`N` by
+a scalar, respectively by the scalar $`0`. Bracketing an element of $`L` with an element of
+{forward}`TauCeti.homScalarOn` of $`N` lands in {forward}`TauCeti.homVanishingOn` of $`N`
+({forward}`TauCeti.lie_mem_comap_homVanishingOn`), so $`L` carries {forward}`TauCeti.homScalarOn` of
+$`N` into {forward}`TauCeti.homVanishingOn` of $`N`, which is proper as soon as $`N \ne \bot`
+because a linear projection onto $`N` acts there by the scalar $`1`. An invariant vector outside it
+is, after rescaling, an equivariant projection, and its kernel is the complement.
 
 ## Main definitions
 
-* `TauCeti.homScalarOn` and `TauCeti.homVanishingOn`: the two Lie submodules of `M →ₗ[K] M` above.
-* `TauCeti.HasInvariantOutsideIrreducible`: the irreducible input described above.
+* {forward}`TauCeti.homScalarOn` and {forward}`TauCeti.homVanishingOn`: the two Lie submodules of
+  $`K`-linear maps from $`M` to $`M` above.
+* {forward}`TauCeti.HasInvariantOutsideIrreducible`: the irreducible input described above.
 
 ## Main results
 
-* `TauCeti.exists_isCompl_of_equivariant_projection`: a Lie submodule admitting an `L`-equivariant
-  projection is a direct summand. This needs no finiteness and no field, only a commutative ring.
-* `TauCeti.HasInvariantOutsideIrreducible.exists_invariant_notMem`: the irreducibility hypothesis
-  may be dropped.
-* `TauCeti.HasInvariantOutsideIrreducible.exists_equivariant_projection`: every Lie
-  submodule of a finite-dimensional module admits an `L`-equivariant projection.
-* `TauCeti.HasInvariantOutsideIrreducible.exists_isCompl`: **complete reducibility.**
+* {forward}`TauCeti.exists_isCompl_of_equivariant_projection`: a Lie submodule admitting an
+  $`L`-equivariant projection is a direct summand. This needs no finiteness and no field, only a
+  commutative ring.
+* {forward}`TauCeti.HasInvariantOutsideIrreducible.exists_invariant_notMem`: the irreducibility
+  hypothesis may be dropped.
+* {forward}`TauCeti.HasInvariantOutsideIrreducible.exists_equivariant_projection`: every Lie
+  submodule of a finite-dimensional module admits an $`L`-equivariant projection.
+* {forward}`TauCeti.HasInvariantOutsideIrreducible.exists_isCompl`: *complete reducibility.*
 
 ## References
 
-* [J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*][humphreys1972],
+* {cite "humphreys1972"}[J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_],
   §6.2 and §6.3.
 -/
 
@@ -88,8 +95,9 @@ variable {K : Type*} [CommRing K]
 variable {L : Type*} [LieRing L] [LieAlgebra K L]
 variable {M : Type*} [AddCommGroup M] [Module K M] [LieRingModule L M] [LieModule K L M]
 
-/-- The endomorphisms of `M` carrying `M` into `N` and acting on `N` by a scalar. It is a Lie
-submodule of `M →ₗ[K] M` because bracketing with an element of `L` kills `N`. -/
+/-- The endomorphisms of {lean}`M` carrying {lean}`M` into {lean}`N` and acting on {lean}`N` by a
+scalar. It is a Lie submodule of {lean}`M →ₗ[K] M` because bracketing with an element of {lean}`L`
+kills {lean}`N`. -/
 def homScalarOn (N : LieSubmodule K L M) : LieSubmodule K L (M →ₗ[K] M) where
   carrier := {φ | (∀ m, φ m ∈ N) ∧ ∃ c : K, ∀ n ∈ N, φ n = c • n}
   zero_mem' := ⟨fun _ ↦ by simp, 0, fun n _ ↦ by simp⟩
@@ -107,8 +115,8 @@ def homScalarOn (N : LieSubmodule K L M) : LieSubmodule K L (M →ₗ[K] M) wher
       exact N.sub_mem (N.lie_mem (hφ m)) (hφ _)
     · rw [LieHom.lie_apply, hc n hn, hc _ (N.lie_mem hn), lie_smul, sub_self, zero_smul]
 
-/-- The endomorphisms of `M` carrying `M` into `N` and killing `N`, a Lie submodule of
-`TauCeti.homScalarOn` that misses every projection onto a nonzero `N`. -/
+/-- The endomorphisms of {lean}`M` carrying {lean}`M` into {lean}`N` and killing {lean}`N`, a Lie
+submodule of {name}`TauCeti.homScalarOn` that misses every projection onto a nonzero {lean}`N`. -/
 def homVanishingOn (N : LieSubmodule K L M) : LieSubmodule K L (M →ₗ[K] M) where
   carrier := {φ | (∀ m, φ m ∈ N) ∧ ∀ n ∈ N, φ n = 0}
   zero_mem' := ⟨fun _ ↦ by simp, fun n _ ↦ by simp⟩
@@ -125,24 +133,25 @@ def homVanishingOn (N : LieSubmodule K L M) : LieSubmodule K L (M →ₗ[K] M) w
       exact N.sub_mem (N.lie_mem (hφ m)) (hφ _)
     · rw [LieHom.lie_apply, hc n hn, hc _ (N.lie_mem hn), lie_zero, sub_zero]
 
-/-- Membership in `TauCeti.homScalarOn`: land in `N`, and act on `N` by one scalar. -/
+/-- Membership in {name}`TauCeti.homScalarOn`: land in {lean}`N`, and act on {lean}`N` by one
+scalar. -/
 @[simp]
 theorem mem_homScalarOn {N : LieSubmodule K L M} {φ : M →ₗ[K] M} :
     φ ∈ homScalarOn N ↔ (∀ m, φ m ∈ N) ∧ ∃ c : K, ∀ n ∈ N, φ n = c • n := (Iff.rfl)
 
-/-- Membership in `TauCeti.homVanishingOn`: land in `N`, and vanish on `N`. -/
+/-- Membership in {name}`TauCeti.homVanishingOn`: land in {lean}`N`, and vanish on {lean}`N`. -/
 @[simp]
 theorem mem_homVanishingOn {N : LieSubmodule K L M} {φ : M →ₗ[K] M} :
     φ ∈ homVanishingOn N ↔ (∀ m, φ m ∈ N) ∧ ∀ n ∈ N, φ n = 0 := (Iff.rfl)
 
-/-- Vanishing on `N` is acting on `N` by the scalar `0`. -/
+/-- Vanishing on {lean}`N` is acting on {lean}`N` by the scalar $`0`. -/
 theorem homVanishingOn_le_homScalarOn (N : LieSubmodule K L M) :
     homVanishingOn (L := L) N ≤ homScalarOn N := by
   rintro φ ⟨hφ, hc⟩
   exact mem_homScalarOn.2 ⟨hφ, 0, fun n hn ↦ by rw [hc n hn, zero_smul]⟩
 
-/-- **Bracketing an endomorphism acting scalarly on `N` with an element of `L` produces one
-vanishing on `N`.** The bracket again lands in `N` and vanishes there. -/
+/-- *Bracketing an endomorphism acting scalarly on {lean}`N` with an element of {lean}`L` produces
+one vanishing on {lean}`N`.* The bracket again lands in {lean}`N` and vanishes there. -/
 theorem lie_mem_comap_homVanishingOn (N : LieSubmodule K L M) (x : L)
     (ψ : homScalarOn (L := L) N) :
     ⁅x, ψ⁆ ∈ (homVanishingOn N).comap (homScalarOn N).incl := by
@@ -163,9 +172,10 @@ variable {K : Type*} [CommRing K]
 variable {L : Type*} [LieRing L]
 variable {M : Type*} [AddCommGroup M] [Module K M] [LieRingModule L M]
 
-/-- **A Lie submodule admitting an equivariant projection is a direct summand.** If an
-`L`-equivariant linear endomorphism of `M` takes values in `N` and restricts to the identity on `N`,
-then `N` has a complement, namely the kernel of that endomorphism. -/
+/-- *A Lie submodule admitting an equivariant projection is a direct summand.* If an
+{lean}`L`-equivariant linear endomorphism of {lean}`M` takes values in {lean}`N` and restricts to
+the identity on {lean}`N`, then {lean}`N` has a complement, namely the kernel of that endomorphism.
+-/
 theorem exists_isCompl_of_equivariant_projection {N : LieSubmodule K L M} {ψ : M →ₗ[K] M}
     (hψmem : ∀ m, ψ m ∈ N) (hψid : ∀ n ∈ N, ψ n = n)
     (hψlie : ∀ (x : L) (m : M), ψ ⁅x, m⁆ = ⁅x, ψ m⁆) :
@@ -187,16 +197,17 @@ variable {K : Type*} [Field K]
 variable {L : Type*} [LieRing L] [LieAlgebra K L]
 
 variable (K L) in
-/-- **The one representation-theoretic input of complete reducibility.** Whenever `L` carries a
-finite-dimensional module `M` into a proper *irreducible* Lie submodule `N`, and acts nontrivially
-somewhere on `M`, the module `M` has a nonzero `L`-invariant vector outside `N`.
+/-- *The one representation-theoretic input of complete reducibility.* Whenever {lean}`L` carries a
+finite-dimensional module $`M` into a proper _irreducible_ Lie submodule $`N`, and acts nontrivially
+somewhere on $`M`, the module $`M` has a nonzero {lean}`L`-invariant vector outside $`N`.
 
-A Casimir operator supplies this: it commutes with the action, its range lies in `N` because `L`
-carries `M` into `N`, and it is injective on a nontrivial irreducible `N`, so it fails to be
-surjective and hence, in finite dimension, fails to be injective; any nonzero kernel vector is
-invariant and outside `N`.
+A Casimir operator supplies this: it commutes with the action, its range lies in $`N` because
+{lean}`L` carries $`M` into $`N`, and it is injective on a nontrivial irreducible $`N`, so it fails
+to be surjective and hence, in finite dimension, fails to be injective; any nonzero kernel vector is
+invariant and outside $`N`.
 
-`TauCeti.HasInvariantOutsideIrreducible.exists_isCompl` turns this into complete reducibility. -/
+{forward}`TauCeti.HasInvariantOutsideIrreducible.exists_isCompl` turns this into complete
+reducibility. -/
 @[expose]
 def HasInvariantOutsideIrreducible : Prop :=
   ∀ {M : Type v} [AddCommGroup M] [Module K M] [LieRingModule L M] [LieModule K L M],
@@ -204,19 +215,20 @@ def HasInvariantOutsideIrreducible : Prop :=
       (∀ (x : L) (m : M), ⁅x, m⁆ ∈ N) → (∃ (x : L) (m : M), ⁅x, m⁆ ≠ 0) →
       LieModule.IsIrreducible K L N → ∃ w : M, w ∉ N ∧ ∀ x : L, ⁅x, w⁆ = 0
 
-/-- The inductive hypothesis of `TauCeti.HasInvariantOutsideIrreducible.exists_invariant_notMem`:
-the conclusion for every module of dimension at most `d`. The induction changes the module, so the
-bound has to be carried explicitly. -/
+/-- The inductive hypothesis of
+{forward}`TauCeti.HasInvariantOutsideIrreducible.exists_invariant_notMem`: the conclusion for every
+module of dimension at most {lean}`d`. The induction changes the module, so the bound has to be
+carried explicitly. -/
 private def InvariantBelow (K : Type*) [Field K] (L : Type*) [LieRing L] [LieAlgebra K L]
     (d : ℕ) : Prop :=
   ∀ {M : Type v} [AddCommGroup M] [Module K M] [LieRingModule L M] [LieModule K L M],
     ∀ [FiniteDimensional K M] (N : LieSubmodule K L M), finrank K M ≤ d → N ≠ ⊤ →
       (∀ (x : L) (m : M), ⁅x, m⁆ ∈ N) → ∃ w : M, w ∉ N ∧ ∀ x : L, ⁅x, w⁆ = 0
 
-/-- **In `M ⧸ W` the inductive hypothesis produces a vector outside `N` whose brackets land in
-`W`.** This is the first half of the reducible step: the quotient by a nonzero `W ≤ N` is smaller,
-so the induction applies to it, and pulling the resulting vector back along `W`-cosets turns
-invariance in the quotient into `⁅L, v₀⁆ ⊆ W` upstairs. -/
+/-- *In $`M / W` the inductive hypothesis produces a vector outside {lean}`N` whose brackets land in
+{lean}`W`.* This is the first half of the reducible step: the quotient by a nonzero $`W \le N` is
+smaller, so the induction applies to it, and pulling the resulting vector back along
+{lean}`W`-cosets turns invariance in the quotient into $`[L, v_0] \subseteq W` upstairs. -/
 private theorem exists_notMem_forall_lie_mem_of_le {d : ℕ} (ih : InvariantBelow.{v} K L d)
     {M : Type v} [AddCommGroup M] [Module K M] [LieRingModule L M] [LieModule K L M]
     {N W : LieSubmodule K L M} [FiniteDimensional K (M ⧸ W)] (hquot : finrank K (M ⧸ W) ≤ d)
@@ -240,10 +252,11 @@ private theorem exists_notMem_forall_lie_mem_of_le {d : ℕ} (ih : InvariantBelo
   rw [← LieSubmodule.Quotient.mk_eq_zero]
   simpa using hwinv x
 
-/-- **A vector outside `N` whose brackets land in `W` upgrades to a genuinely invariant one.** This
-is the second half of the reducible step. The span `W + K v₀` is carried into `W` by `L`, so it is a
-Lie submodule; it has dimension at most `finrank W + 1`, so the induction applies to it with `W`
-pulled back inside, and the vector it returns is invariant in `M` and still outside `N`. -/
+/-- *A vector outside {lean}`N` whose brackets land in {lean}`W` upgrades to a genuinely invariant
+one.* This is the second half of the reducible step. The span $`W + K v_0` is carried into {lean}`W`
+by {lean}`L`, so it is a Lie submodule; it has dimension at most {lean}`finrank W + 1`, so the
+induction applies to it with {lean}`W` pulled back inside, and the vector it returns is invariant in
+{lean}`M` and still outside {lean}`N`. -/
 private theorem exists_invariant_notMem_of_forall_lie_mem {d : ℕ} (ih : InvariantBelow.{v} K L d)
     {M : Type v} [AddCommGroup M] [Module K M] [LieRingModule L M] [LieModule K L M]
     {N W : LieSubmodule K L M} [FiniteDimensional K W] {v₀ : M} (hWrank : finrank K W + 1 ≤ d)
@@ -290,8 +303,9 @@ private theorem exists_invariant_notMem_of_forall_lie_mem {d : ℕ} (ih : Invari
   · simpa only [LieSubmodule.coe_bracket, ZeroMemClass.coe_zero] using
       congrArg Subtype.val (hpinv x)
 
-/-- **The reducible step.** If the proper submodule `N` admits a Lie submodule `W` that is neither
-`⊥` nor `N`, then `M` has an invariant vector outside `N`.
+/-- *The reducible step.* If the proper submodule {lean}`N` admits a Lie submodule {lean}`W` that is
+neither {lean}`(⊥ : LieSubmodule K L M)` nor {lean}`N`, then {lean}`M` has an invariant vector
+outside {lean}`N`.
 
 The irreducible input is not used here; it enters only on the irreducible branch. -/
 private theorem exists_invariant_notMem_of_ne_bot_of_ne_of_le {d : ℕ}
@@ -323,9 +337,9 @@ private theorem exists_invariant_notMem_of_ne_bot_of_ne_of_le {d : ℕ}
   obtain ⟨v₀, hv₀N, hv₀W⟩ := exists_notMem_forall_lie_mem_of_le ih hquot hN htriv hWle
   exact exists_invariant_notMem_of_forall_lie_mem ih (by omega) hWle hv₀N hv₀W
 
-/-- The inductive form of
-`TauCeti.HasInvariantOutsideIrreducible.exists_invariant_notMem`, with the dimension of the ambient
-module bounded by an explicit `d`, since the induction changes the module. -/
+/-- The inductive form of {forward}`TauCeti.HasInvariantOutsideIrreducible.exists_invariant_notMem`,
+with the dimension of the ambient module bounded by an explicit {lean}`d`, since the induction
+changes the module. -/
 private theorem invariantBelow (h : HasInvariantOutsideIrreducible.{v} K L) (d : ℕ) :
     InvariantBelow.{v} K L d := by
   induction d with
@@ -362,21 +376,21 @@ private theorem invariantBelow (h : HasInvariantOutsideIrreducible.{v} K L) (d :
 
 variable {M : Type v} [AddCommGroup M] [Module K M] [LieRingModule L M] [LieModule K L M]
 
-/-- **An invariant vector outside a proper submodule, with no irreducibility hypothesis.** If `L`
-carries a finite-dimensional module `M` into a proper Lie submodule `N`, then `M` has an invariant
-vector outside `N`.
+/-- *An invariant vector outside a proper submodule, with no irreducibility hypothesis.* If
+{lean}`L` carries a finite-dimensional module {lean}`M` into a proper Lie submodule {lean}`N`, then
+{lean}`M` has an invariant vector outside {lean}`N`.
 
 This is the load-bearing half of complete reducibility: applied inside the endomorphism module
-`M →ₗ[K] M` it produces the equivariant projection onto an arbitrary submodule. -/
+{lean}`M →ₗ[K] M` it produces the equivariant projection onto an arbitrary submodule. -/
 theorem HasInvariantOutsideIrreducible.exists_invariant_notMem
     (h : HasInvariantOutsideIrreducible.{v} K L) [FiniteDimensional K M]
     (N : LieSubmodule K L M) (hN : N ≠ ⊤) (htriv : ∀ (x : L) (m : M), ⁅x, m⁆ ∈ N) :
     ∃ w : M, w ∉ N ∧ ∀ x : L, ⁅x, w⁆ = 0 :=
   invariantBelow h (finrank K M) N le_rfl hN htriv
 
-/-- **Every Lie submodule admits an `L`-equivariant projection onto it.** There is a linear
-endomorphism of `M` taking values in `N`, restricting to the identity on `N`, and commuting with the
-action of `L`. -/
+/-- *Every Lie submodule admits an {lean}`L`-equivariant projection onto it.* There is a linear
+endomorphism of {lean}`M` taking values in {lean}`N`, restricting to the identity on {lean}`N`, and
+commuting with the action of {lean}`L`. -/
 theorem HasInvariantOutsideIrreducible.exists_equivariant_projection
     (h : HasInvariantOutsideIrreducible.{v} K L) [FiniteDimensional K M]
     (N : LieSubmodule K L M) :
@@ -420,7 +434,7 @@ theorem HasInvariantOutsideIrreducible.exists_equivariant_projection
     simp only [LieHom.lie_apply, LinearMap.zero_apply, sub_eq_zero] at happ
     simp [← happ]
 
-/-- **Complete reducibility.** Every Lie submodule of a finite-dimensional module has a complement,
+/-- *Complete reducibility.* Every Lie submodule of a finite-dimensional module has a complement,
 so the module is a direct sum of irreducibles. -/
 theorem HasInvariantOutsideIrreducible.exists_isCompl
     (h : HasInvariantOutsideIrreducible.{v} K L) [FiniteDimensional K M]

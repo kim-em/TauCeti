@@ -6,13 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.E7.Minuscule.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative base change of the type-E7 minuscule carrier
 
-The full-weight type-`E₇` minuscule carrier over a commutative ring is obtained by base change
-from its integral coordinate Hopf algebra. Consequently, for a scalar tower `ℤ → R → S`,
-extending the carrier from `R` to `S` agrees with constructing the carrier directly over `S`.
+The full-weight type-$`E_7` minuscule carrier over a commutative ring is obtained by base change
+from its integral coordinate Hopf algebra. Consequently, for a scalar tower
+$`\mathbb{Z} \to R \to S`, extending the carrier from $`R` to $`S` agrees with constructing the
+carrier directly over $`S`.
 
 This comparison is the relative form of the existing integral base-change presentation. It is
 the isomorphism used when geometric properties of a carrier over a field are checked after
@@ -20,15 +24,15 @@ extension to an algebraic closure.
 
 ## Main declarations
 
-* `TauCeti.E7Minuscule.coordinateHopfAlgebraBaseChangeIso`: scalar extension of the
-  coordinate Hopf algebra from `R` to `S` is the coordinate Hopf algebra over `S`.
-* `TauCeti.E7Minuscule.finiteTypeCoordinateHopfAlgebraBaseChangeIso`: the same comparison
+* {forward}`TauCeti.E7Minuscule.coordinateHopfAlgebraBaseChangeIso`: scalar extension of the
+  coordinate Hopf algebra from $`R` to $`S` is the coordinate Hopf algebra over $`S`.
+* {forward}`TauCeti.E7Minuscule.finiteTypeCoordinateHopfAlgebraBaseChangeIso`: the same comparison
   in the category of finite-type commutative Hopf algebras.
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes*, §1.
-* R. W. Carter, *Simple Groups of Lie Type*, §4.4.
+* B. Conrad, _Reductive Group Schemes_, §1.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.4.
 -/
 
 public section
@@ -44,8 +48,8 @@ attribute [local instance high] Algebra.toModule
 variable (R : Type u) (S : Type max u v) [CommRing R] [CommRing S]
 variable [Algebra R S]
 
-/-- Scalar extension of the full-weight type-`E₇` minuscule carrier from `R` to `S` agrees
-with the carrier obtained directly by base change from its integral model to `S`. -/
+/-- Scalar extension of the full-weight type-$`E_7` minuscule carrier from {lean}`R` to {lean}`S`
+agrees with the carrier obtained directly by base change from its integral model to {lean}`S`. -/
 noncomputable def coordinateHopfAlgebraBaseChangeIso :
     CommHopfAlgCat.baseChange (K := S) (coordinateHopfAlgebra R) ≅
       coordinateHopfAlgebra S :=
@@ -64,8 +68,8 @@ noncomputable def coordinateHopfAlgebraBaseChangeIso :
         S) ≪≫
     (baseChangeCoordinateIso S).symm
 
-/-- On a pure tensor represented through the integral presentation over `R`, scalar extension
-absorbs the intermediate coefficient into the scalar over `S`. -/
+/-- On a pure tensor represented through the integral presentation over {lean}`R`, scalar extension
+absorbs the intermediate coefficient into the scalar over {lean}`S`. -/
 @[simp]
 theorem coordinateHopfAlgebraBaseChangeIso_hom_tmul (s : S) (r : R)
     (x : CommHopfAlgCat.quotient (GeneralLinear.coordinateHopfAlgebra ℤ 56) definingIdeal) :
@@ -84,7 +88,7 @@ theorem coordinateHopfAlgebraBaseChangeIso_inv_tmul (s : S)
       s ⊗ₜ[R] (baseChangeCoordinateIso R).inv.hom (1 ⊗ₜ[ℤ] x) := by
   simp [coordinateHopfAlgebraBaseChangeIso]
 
-/-- The finite-type coordinate Hopf algebra of the full-weight type-`E₇` minuscule carrier
+/-- The finite-type coordinate Hopf algebra of the full-weight type-$`E_7` minuscule carrier
 commutes with scalar extension. -/
 noncomputable def finiteTypeCoordinateHopfAlgebraBaseChangeIso :
     FiniteTypeCommHopfAlgCat.baseChange (K := S) (finiteTypeCoordinateHopfAlgebra R) ≅

@@ -17,97 +17,108 @@ import TauCeti.Algebra.Lie.HighestWeight.CompleteReducibility
 import TauCeti.Algebra.Lie.HighestWeight.Decomposition
 import TauCeti.Algebra.Lie.HighestWeight.Existence
 import TauCeti.Algebra.Lie.Multiplicity.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duals of highest weight modules and self-duality
 
-Let `L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field of
-characteristic zero, let `H` be a split Cartan subalgebra and `b` a base of its root system, and
-let `M` be a finite-dimensional irreducible `L`-module with a highest weight vector of
-weight `lam`. This file identifies the highest weight of the dual module `M*` and reads off the
+Let $`L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field of
+characteristic zero, let $`H` be a split Cartan subalgebra and $`b` a base of its root system, and
+let $`M` be a finite-dimensional irreducible $`L`-module with a highest weight vector of weight
+$`\mathrm{lam}`. This file identifies the highest weight of the dual module $`M^*` and reads off the
 self-duality criterion:
 
-`M` carries a nonzero invariant bilinear form ↔ `M ≃ M*` ↔ `-(w₀ • lam) = lam`,
+$`M` carries a nonzero invariant bilinear form ↔ $`M \simeq M^*` ↔
+$`-(w_0 \cdot \mathrm{lam}) = \mathrm{lam}`,
 
-with `w₀` the longest element of the Weyl group. It then computes the multiplicities of the dual of
-an arbitrary finite-dimensional module, and, over an algebraically closed field, reads off the
+with $`w_0` the longest element of the Weyl group. It then computes the multiplicities of the dual
+of an arbitrary finite-dimensional module, and, over an algebraically closed field, reads off the
 self-duality criterion for such a module.
 
 ## The highest weight of the dual
 
-`TauCeti/Algebra/Lie/HighestWeight/LowestWeight.lean` identifies `w₀ • lam` as the lowest weight of
-`M`: nothing lies below it, so subtracting a positive root from it leaves the weight support
-(`TauCeti.genWeightSpace_longestElement_smul_sub_root_eq_bot`).
+{module}`TauCeti.Algebra.Lie.HighestWeight.LowestWeight` identifies $`w_0 \cdot \mathrm{lam}` as the
+lowest weight of $`M`: nothing lies below it, so subtracting a positive root from it leaves the
+weight support ({name}`TauCeti.genWeightSpace_longestElement_smul_sub_root_eq_bot`).
 
 A functional that vanishes on every weight space except the lowest one is then a highest weight
-vector of `M*` of weight `-(w₀ • lam)`. Its weight is read off the decomposition of `M` into
-weight spaces, and a positive root space kills it because raising a weight into `w₀ • lam` would
-have to start below `w₀ • lam`, where `M` is zero.
+vector of $`M^*` of weight $`-(w_0 \cdot \mathrm{lam})`. Its weight is read off the decomposition of
+$`M` into weight spaces, and a positive root space kills it because raising a weight into
+$`w_0 \cdot \mathrm{lam}` would have to start below $`w_0 \cdot \mathrm{lam}`, where $`M` is zero.
 
 ## The criterion
 
-`M*` is irreducible (`TauCeti.LieModule.isIrreducible_dual`), so the classification of irreducible
-highest weight modules by their weight turns the existence of an equivalence `M ≃ M*` into the
-equation `-(w₀ • lam) = lam`; and a nonzero invariant bilinear form on `M` is exactly a nonzero
-morphism `M → M*`, which by Schur's lemma is an equivalence.
+$`M^*` is irreducible ({name}`TauCeti.LieModule.isIrreducible_dual`), so the classification of
+irreducible highest weight modules by their weight turns the existence of an equivalence
+$`M \simeq M^*` into the equation $`-(w_0 \cdot \mathrm{lam}) = \mathrm{lam}`; and a nonzero
+invariant bilinear form on $`M` is exactly a nonzero morphism $`M \to M^*`, which by Schur's lemma
+is an equivalence.
 
-## The criterion at `L(lam)`
+## The criterion at $`L(\mathrm{lam})`
 
-At the named carrier `L(lam)` the criterion needs only dominance of `lam`: `L(lam)` is
-irreducible with a highest weight vector of weight `lam`, because the Verma module `M(lam)` is
-nonzero (`TauCeti.vermaGenerator_ne_zero`), and dominance makes it finite-dimensional.
+At the named carrier $`L(\mathrm{lam})` the criterion needs only dominance of $`\mathrm{lam}`:
+$`L(\mathrm{lam})` is irreducible with a highest weight vector of weight $`\mathrm{lam}`, because
+the Verma module $`M(\mathrm{lam})` is nonzero ({name}`TauCeti.vermaGenerator_ne_zero`), and
+dominance makes it finite-dimensional.
 
 ## Multiplicities in the dual
 
-For dominant integral `lam`, the dual of `L(lam)` is `L(-(w₀ • lam))`. For a finite-dimensional
-module `V`, complete reducibility makes the dual of a finite-dimensional irreducible occur in `V*`
-as often as the irreducible occurs in `V` (`LieModule.isotypicMultiplicity_dual_dual`). Hence,
-writing `m_V(lam)` for the multiplicity of `L(lam)` in `V`,
+For dominant integral $`\mathrm{lam}`, the dual of $`L(\mathrm{lam})` is
+$`L(-(w_0 \cdot \mathrm{lam}))`. For a finite-dimensional module $`V`, complete reducibility makes
+the dual of a finite-dimensional irreducible occur in $`V^*` as often as the irreducible occurs in
+$`V` ({name}`LieModule.isotypicMultiplicity_dual_dual`). Hence, writing $`m_V(\mathrm{lam})` for the
+multiplicity of $`L(\mathrm{lam})` in $`V`,
 
-`m_{V*}(lam) = m_V(-(w₀ • lam))`.
+$`m_{V^*}(\mathrm{lam}) = m_V(-(w_0 \cdot \mathrm{lam}))`.
 
-Both sides vanish when `lam` is not dominant integral. Over an algebraically closed field a
-finite-dimensional module is determined by its multiplicities
-(`TauCeti.nonempty_lieModuleEquiv_iff_forall_isotypicMultiplicity_irreducibleQuotient_eq`), so
-`V ≃ V*` exactly when `m_V(lam) = m_V(-(w₀ • lam))` for every dominant integral `lam`.
+Both sides vanish when $`\mathrm{lam}` is not dominant integral. Over an algebraically closed field
+a finite-dimensional module is determined by its multiplicities
+({name}`TauCeti.nonempty_lieModuleEquiv_iff_forall_isotypicMultiplicity_irreducibleQuotient_eq`), so
+$`V \simeq V^*` exactly when $`m_V(\mathrm{lam}) = m_V(-(w_0 \cdot \mathrm{lam}))` for every
+dominant integral $`\mathrm{lam}`.
 
 ## Self-duality and the opposition involution
 
-The equation `-(w₀ • lam) = lam` is read on the simple coroots through the opposition involution
-`δ` of the base (`TauCeti.neg_longestElement_smul_eq_self_iff`): it says that the coordinates
-`lam (αᵢ^∨)` of `lam` are constant on the `δ`-orbits of the simple roots. In particular, when `δ`
-fixes every simple root, every finite-dimensional irreducible module is self-dual; conversely, the
-fundamental weight `ϖᵢ` gives a module `L(ϖᵢ)` that is self-dual only if `δ` fixes `αᵢ`. So every
-`L(lam)` is self-dual exactly when `δ` is trivial.
+The equation $`-(w_0 \cdot \mathrm{lam}) = \mathrm{lam}` is read on the simple coroots through the
+opposition involution $`\delta` of the base ({name}`TauCeti.neg_longestElement_smul_eq_self_iff`):
+it says that the coordinates $`\mathrm{lam}(\alpha_i^\vee)` of $`\mathrm{lam}` are constant on the
+$`\delta`-orbits of the simple roots. In particular, when $`\delta` fixes every simple root, every
+finite-dimensional irreducible module is self-dual; conversely, the fundamental weight $`\varpi_i`
+gives a module $`L(\varpi_i)` that is self-dual only if $`\delta` fixes $`\alpha_i`. So every
+$`L(\mathrm{lam})` is self-dual exactly when $`\delta` is trivial.
 
 ## Main results
 
-* `TauCeti.exists_isHighestWeightVector_dual`: **the dual module has a highest weight vector of
-  weight `-(w₀ • lam)`.**
-* `TauCeti.nonempty_lieModuleEquiv_dual_iff` and
-  `TauCeti.exists_ne_zero_lieInvariant_iff_neg_longestElement_smul_eq`: **the self-duality
-  criterion**, in its module and its bilinear-form form.
-* `TauCeti.exists_ne_zero_lieInvariant_irreducibleQuotient_iff`: the same criterion at the named
-  carrier `L(lam)`.
-* `TauCeti.nonempty_lieModuleEquiv_dual_irreducibleQuotient`: **the dual of `L(lam)` is
-  `L(-(w₀ • lam))`**, for dominant integral `lam`.
-* `TauCeti.isotypicMultiplicity_dual_irreducibleQuotient`: **the multiplicity of `L(lam)` in `V*`
-  is the multiplicity of `L(-(w₀ • lam))` in `V`**, for every finite-dimensional `V` and every
-  `lam`.
-* `TauCeti.nonempty_lieModuleEquiv_dual_iff_isotypicMultiplicity`: **over an algebraically closed
-  field, a finite-dimensional module is self-dual exactly when, for every dominant integral `lam`,
-  `L(lam)` and `L(-(w₀ • lam))` occur in it equally often.**
-* `TauCeti.nonempty_lieModuleEquiv_dual_iff_forall_opposition`: **self-duality read on the simple
-  coroots**, as constancy of `lam (αᵢ^∨)` on the orbits of the opposition involution.
-* `TauCeti.nonempty_lieModuleEquiv_dual_of_forall_opposition_eq` and
-  `TauCeti.forall_nonempty_lieModuleEquiv_dual_irreducibleQuotient_iff`: every finite-dimensional
-  irreducible module is self-dual when the opposition involution is trivial, and every `L(lam)` is
-  self-dual only then.
+* {forward}`TauCeti.exists_isHighestWeightVector_dual`: *the dual module has a highest weight vector
+  of weight $`-(w_0 \cdot \mathrm{lam})`.*
+* {forward}`TauCeti.nonempty_lieModuleEquiv_dual_iff` and
+  {forward}`TauCeti.exists_ne_zero_lieInvariant_iff_neg_longestElement_smul_eq`: *the self-duality
+  criterion*, in its module and its bilinear-form form.
+* {forward}`TauCeti.exists_ne_zero_lieInvariant_irreducibleQuotient_iff`: the same criterion at the
+  named carrier $`L(\mathrm{lam})`.
+* {forward}`TauCeti.nonempty_lieModuleEquiv_dual_irreducibleQuotient`: *the dual of
+  $`L(\mathrm{lam})` is $`L(-(w_0 \cdot \mathrm{lam}))`*, for dominant integral $`\mathrm{lam}`.
+* {forward}`TauCeti.isotypicMultiplicity_dual_irreducibleQuotient`: *the multiplicity of
+  $`L(\mathrm{lam})` in $`V^*` is the multiplicity of $`L(-(w_0 \cdot \mathrm{lam}))` in $`V`*, for
+  every finite-dimensional $`V` and every $`\mathrm{lam}`.
+* {forward}`TauCeti.nonempty_lieModuleEquiv_dual_iff_isotypicMultiplicity`: *over an algebraically
+  closed field, a finite-dimensional module is self-dual exactly when, for every dominant integral
+  $`\mathrm{lam}`, $`L(\mathrm{lam})` and $`L(-(w_0 \cdot \mathrm{lam}))` occur in it equally
+  often.*
+* {forward}`TauCeti.nonempty_lieModuleEquiv_dual_iff_forall_opposition`: *self-duality read on the
+  simple coroots*, as constancy of $`\mathrm{lam}(\alpha_i^\vee)` on the orbits of the opposition
+  involution.
+* {forward}`TauCeti.nonempty_lieModuleEquiv_dual_of_forall_opposition_eq` and
+  {forward}`TauCeti.forall_nonempty_lieModuleEquiv_dual_irreducibleQuotient_iff`: every
+  finite-dimensional irreducible module is self-dual when the opposition involution is trivial, and
+  every $`L(\mathrm{lam})` is self-dual only then.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §21.6.
-* N. Bourbaki, *Groupes et algèbres de Lie*, Chapitre VIII, §7.5.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §21.6.
+* N. Bourbaki, _Groupes et algèbres de Lie_, Chapitre VIII, §7.5.
 -/
 
 public section
@@ -133,10 +144,10 @@ variable {M : Type w} [AddCommGroup M] [Module K M] [LieRingModule L M] [LieModu
 
 variable [FiniteDimensional K M]
 
-/-- **The dual of an irreducible highest weight module has a highest weight vector of weight
-`-(w₀ • lam)`.** A functional vanishing on every weight space but the lowest one has weight
-`-(w₀ • lam)` because the weight spaces are honest eigenspaces, and a positive root space kills it
-because it raises the lowest weight space out of the weight support. -/
+/-- *The dual of an irreducible highest weight module has a highest weight vector of weight
+$`-(w_0 \cdot \mathrm{lam})`.* A functional vanishing on every weight space but the lowest one has
+weight $`-(w_0 \cdot \mathrm{lam})` because the weight spaces are honest eigenspaces, and a positive
+root space kills it because it raises the lowest weight space out of the weight support. -/
 theorem exists_isHighestWeightVector_dual (hv : IsHighestWeightVector b lam v) :
     ∃ f : Dual K M,
       IsHighestWeightVector b (-(longestElement (IsKilling.rootSystem H) b • lam)) f := by
@@ -184,9 +195,10 @@ theorem exists_isHighestWeightVector_dual (hv : IsHighestWeightVector b lam v) :
 
 /-! ### The self-duality criterion -/
 
-/-- **A finite-dimensional irreducible module is self-dual exactly when `-(w₀ • lam) = lam`.** The
-dual is irreducible with highest weight `-(w₀ • lam)`, and irreducible highest weight modules are
-classified by their weight. -/
+/-- *A finite-dimensional irreducible module is self-dual exactly when
+$`-(w_0 \cdot \mathrm{lam}) = \mathrm{lam}`.* The dual is irreducible with highest weight
+$`-(w_0 \cdot \mathrm{lam})`, and irreducible highest weight modules are classified by their weight.
+-/
 theorem nonempty_lieModuleEquiv_dual_iff (hv : IsHighestWeightVector b lam v) :
     Nonempty (M ≃ₗ⁅K,L⁆ Dual K M) ↔
       -(longestElement (IsKilling.rootSystem H) b • lam) = lam := by
@@ -194,13 +206,13 @@ theorem nonempty_lieModuleEquiv_dual_iff (hv : IsHighestWeightVector b lam v) :
   have _i := TauCeti.LieModule.isIrreducible_dual (K := K) (L := L) (M := M)
   exact (nonempty_lieModuleEquiv_iff_eq_of_isHighestWeightVector hv hf).trans eq_comm
 
-/-- **The self-duality criterion in its invariant-form shape.** A finite-dimensional irreducible
-module with highest weight `lam` carries a nonzero invariant bilinear form exactly when
-`-(w₀ • lam) = lam`.
+/-- *The self-duality criterion in its invariant-form shape.* A finite-dimensional irreducible
+module with highest weight {lean}`lam` carries a nonzero invariant bilinear form exactly when
+$`-(w_0 \cdot \mathrm{lam}) = \mathrm{lam}`.
 
-`TauCeti.IsDominantIntegral.neg_longestElement_smul` records the pointwise reading of `w₀` behind
-this: whenever `lam` is dominant integral, so is `-(w₀ • lam)`, that is, `w₀ • lam` lands in the
-negative of the dominant integral weights. -/
+{name}`TauCeti.IsDominantIntegral.neg_longestElement_smul` records the pointwise reading of $`w_0`
+behind this: whenever {lean}`lam` is dominant integral, so is $`-(w_0 \cdot \mathrm{lam})`, that is,
+$`w_0 \cdot \mathrm{lam}` lands in the negative of the dominant integral weights. -/
 theorem exists_ne_zero_lieInvariant_iff_neg_longestElement_smul_eq
     (hv : IsHighestWeightVector b lam v) :
     (∃ Φ : LinearMap.BilinForm K M, Φ ≠ 0 ∧ Φ.lieInvariant L) ↔
@@ -208,11 +220,12 @@ theorem exists_ne_zero_lieInvariant_iff_neg_longestElement_smul_eq
   TauCeti.LieModule.exists_ne_zero_lieInvariant_iff_nonempty_lieModuleEquiv_dual.trans
     (nonempty_lieModuleEquiv_dual_iff hv)
 
-/-- **The self-duality criterion at the named carrier `L(lam)`.** For dominant integral `lam`,
-the module `L(lam)` carries a nonzero invariant bilinear form exactly when `-(w₀ • lam) = lam`.
+/-- *The self-duality criterion at the named carrier $`L(\mathrm{lam})`.* For dominant integral
+{lean}`lam`, the module $`L(\mathrm{lam})` carries a nonzero invariant bilinear form exactly when
+$`-(w_0 \cdot \mathrm{lam}) = \mathrm{lam}`.
 
-Dominance makes `L(lam)` finite-dimensional
-(`TauCeti.finiteDimensional_of_isHighestWeightVector_of_isDominantIntegral`), so no
+Dominance makes $`L(\mathrm{lam})` finite-dimensional
+({name}`TauCeti.finiteDimensional_of_isHighestWeightVector_of_isDominantIntegral`), so no
 finite-dimensionality hypothesis is needed. -/
 theorem exists_ne_zero_lieInvariant_irreducibleQuotient_iff (hlam : IsDominantIntegral b lam) :
     (∃ Φ : LinearMap.BilinForm K (irreducibleQuotient b lam), Φ ≠ 0 ∧ Φ.lieInvariant L) ↔
@@ -221,10 +234,11 @@ theorem exists_ne_zero_lieInvariant_irreducibleQuotient_iff (hlam : IsDominantIn
   have _j := finiteDimensional_of_isHighestWeightVector_of_isDominantIntegral hgen hlam
   exact exists_ne_zero_lieInvariant_iff_neg_longestElement_smul_eq hgen
 
-/-! ### The dual of `L(lam)` -/
+/-! ### The dual of $`L(\mathrm{lam})` -/
 
 variable (b) in
-/-- **The dual of `L(lam)` is `L(-(w₀ • lam))`**, for dominant integral `lam`. -/
+/-- *The dual of $`L(\mathrm{lam})` is $`L(-(w_0 \cdot \mathrm{lam}))`*, for dominant integral
+{lean}`lam`. -/
 theorem nonempty_lieModuleEquiv_dual_irreducibleQuotient (hlam : IsDominantIntegral b lam) :
     Nonempty (Dual K (irreducibleQuotient b lam) ≃ₗ⁅K,L⁆
       irreducibleQuotient b (-(longestElement (IsKilling.rootSystem H) b • lam))) := by
@@ -238,10 +252,11 @@ theorem nonempty_lieModuleEquiv_dual_irreducibleQuotient (hlam : IsDominantInteg
 
 /-! ### Self-duality and the opposition involution -/
 
-/-- **Self-duality read on the simple coroots.** A finite-dimensional irreducible module with
-highest weight `lam` is self-dual exactly when the values of `lam` on the simple coroots are
-constant on the orbits of the opposition involution `δ = -w₀`: `lam (α_{δ i}^∨) = lam (αᵢ^∨)` for
-every simple root `αᵢ`. -/
+/-- *Self-duality read on the simple coroots.* A finite-dimensional irreducible module with highest
+weight {lean}`lam` is self-dual exactly when the values of {lean}`lam` on the simple coroots are
+constant on the orbits of the opposition involution $`\delta = -w_0`:
+$`\mathrm{lam}(\alpha_{\delta(i)}^\vee) = \mathrm{lam}(\alpha_i^\vee)` for every simple root
+$`\alpha_i`. -/
 theorem nonempty_lieModuleEquiv_dual_iff_forall_opposition (hv : IsHighestWeightVector b lam v) :
     Nonempty (M ≃ₗ⁅K,L⁆ Dual K M) ↔ ∀ i ∈ b.support,
       lam ((IsKilling.rootSystem H).coroot (opposition (IsKilling.rootSystem H) b i)) =
@@ -250,8 +265,8 @@ theorem nonempty_lieModuleEquiv_dual_iff_forall_opposition (hv : IsHighestWeight
     neg_longestElement_smul_eq_self_iff RootPairing.IsRootSystem.span_coroot_eq_top]
   simp only [rootSystem_coroot'_apply]
 
-/-- **If the opposition involution fixes every simple root, every finite-dimensional irreducible
-module is self-dual**, over an algebraically closed field. -/
+/-- *If the opposition involution fixes every simple root, every finite-dimensional irreducible
+module is self-dual*, over an algebraically closed field. -/
 theorem nonempty_lieModuleEquiv_dual_of_forall_opposition_eq [IsAlgClosed K]
     (h : ∀ i ∈ b.support, opposition (IsKilling.rootSystem H) b i = i) :
     Nonempty (M ≃ₗ⁅K,L⁆ Dual K M) := by
@@ -259,8 +274,8 @@ theorem nonempty_lieModuleEquiv_dual_of_forall_opposition_eq [IsAlgClosed K]
   obtain ⟨lam, v, hv, -⟩ := exists_isHighestWeightVector_and_lieSpan_eq_top (M := M) b
   exact (nonempty_lieModuleEquiv_dual_iff_forall_opposition hv).mpr fun i hi ↦ by rw [h i hi]
 
-/-- **Every `L(lam)`, for `lam` dominant integral, is self-dual exactly when the opposition
-involution fixes every simple root.** -/
+/-- *Every $`L(\mathrm{lam})`, for $`\mathrm{lam}` dominant integral, is self-dual exactly when the
+opposition involution fixes every simple root.* -/
 theorem forall_nonempty_lieModuleEquiv_dual_irreducibleQuotient_iff :
     (∀ lam : Dual K H, IsDominantIntegral b lam →
       Nonempty (irreducibleQuotient b lam ≃ₗ⁅K,L⁆ Dual K (irreducibleQuotient b lam))) ↔
@@ -298,8 +313,9 @@ section Multiplicity
 variable [IsTriangularizable K H L] {b : (IsKilling.rootSystem H).Base}
 
 variable (b) in
-/-- **The multiplicity of `L(lam)` in the dual `V*` is the multiplicity of `L(-(w₀ • lam))` in
-`V`**, for every finite-dimensional module `V` and every weight `lam`. -/
+/-- *The multiplicity of $`L(\mathrm{lam})` in the dual $`V^*` is the multiplicity of
+$`L(-(w_0 \cdot \mathrm{lam}))` in {lean}`V`*, for every finite-dimensional module {lean}`V` and
+every weight {lean}`lam`. -/
 theorem isotypicMultiplicity_dual_irreducibleQuotient (lam : Dual K H) :
     LieModule.isotypicMultiplicity K L (Dual K V) (irreducibleQuotient b lam) =
       LieModule.isotypicMultiplicity K L V
@@ -332,10 +348,10 @@ section SelfDual
 variable [IsAlgClosed K] {b : (IsKilling.rootSystem H).Base}
 
 variable (b) in
-/-- **The self-duality criterion for an arbitrary finite-dimensional module.** Over an
-algebraically closed field, a finite-dimensional module `V` is equivalent to its dual exactly when,
-for every dominant integral `lam`, the modules `L(lam)` and `L(-(w₀ • lam))` occur in `V` equally
-often. -/
+/-- *The self-duality criterion for an arbitrary finite-dimensional module.* Over an algebraically
+closed field, a finite-dimensional module {lean}`V` is equivalent to its dual exactly when, for
+every dominant integral $`\mathrm{lam}`, the modules $`L(\mathrm{lam})` and
+$`L(-(w_0 \cdot \mathrm{lam}))` occur in {lean}`V` equally often. -/
 theorem nonempty_lieModuleEquiv_dual_iff_isotypicMultiplicity :
     Nonempty (V ≃ₗ⁅K,L⁆ Dual K V) ↔ ∀ lam : Dual K H, IsDominantIntegral b lam →
       LieModule.isotypicMultiplicity K L V (irreducibleQuotient b lam) =

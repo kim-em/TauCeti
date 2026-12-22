@@ -8,62 +8,72 @@ module
 public import TauCeti.Algebra.Lie.GeneralLinear.Clifford
 public import TauCeti.Algebra.Lie.OfAssociative
 import TauCeti.LinearAlgebra.CliffordAlgebra.Dimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The CAR module: the Clifford algebra of the trace form of `gl n`, left-regularly
+# The CAR module: the Clifford algebra of the trace form of $`\operatorname{gl}(n)`, left-regularly
 
-The adjoint action of `gl n K` preserves its trace form, so it lifts to the Clifford algebra of
-that form; adding the normal-ordering constant makes the lift the homomorphism
-`TauCeti.glCliffordHom`, whose value on a matrix unit is `Eᵢⱼ ↦ ½ ∑ₖ dᵢₖ dₖⱼ`. This file installs
-the `gl n K`-module structure that the `gl n` instance of Kostant's isotypy theorem is about: the
-Clifford algebra acted on by **left multiplication** by that lift,
+The adjoint action of $`\operatorname{gl}(n, K)` preserves its trace form, so it lifts to the
+Clifford algebra of that form; adding the normal-ordering constant makes the lift the homomorphism
+{name}`TauCeti.glCliffordHom`, whose value on a matrix unit is
+$`E_{ij} \mapsto \tfrac{1}{2} \sum_k d_{ik} d_{kj}`. This file installs the
+$`\operatorname{gl}(n, K)`-module structure that the $`\operatorname{gl}(n)` instance of Kostant's
+isotypy theorem is about: the Clifford algebra acted on by *left multiplication* by that lift,
 
-`⁅X, c⁆ = glCliffordHom X * c`.
+$`[X, c] = \operatorname{glCliffordHom}(X) \cdot c`.
 
-The carrier is the **fermionic Fock space**: `CliffordAlgebra.equivExterior` identifies it with
-`⋀(gl n K)`, of dimension `2 ^ N²` for `N` the cardinality of `n`
-(`TauCeti.finrank_cliffordAlgebra_traceQuadraticForm`).
+The carrier is the *fermionic Fock space*: {name}`CliffordAlgebra.equivExterior` identifies it with
+$`\bigwedge \operatorname{gl}(n, K)`, of dimension $`2^{N^2}` for $`N` the cardinality of $`n`
+({forward}`TauCeti.finrank_cliffordAlgebra_traceQuadraticForm`).
 
-This is the trace-form sibling of `CliffordAlgebra.kostantLieRingModule`, the left-regular module
-of the Killing form of a Killing-semisimple Lie algebra, and everything structural is shared with
-it: the same `LieHom.leftRegularRep` builds the action, so the same right multiplications are
-intertwiners (`TauCeti.carRightMul`) and the same left ideals are submodules
-(`TauCeti.carLieSubmoduleOfLeftIdeal`). What is *not* shared is faithfulness. The Killing case is
-faithful outright, because the centre of a Killing-semisimple Lie algebra vanishes; `gl n K` is
-reductive and not semisimple, its centre is the scalar matrices, and the quadratic part of the
-lift therefore has a kernel (`TauCeti.ker_traceAdjointSO`). The normal-ordering constant repairs
-that, but only when `N` is invertible in `K` (`TauCeti.glCliffordHom_injective`), so
-`TauCeti.carLieModule_isFaithful` carries the hypothesis `(Fintype.card n : K) ≠ 0` too.
+This is the trace-form sibling of
+{name (scope := "TauCeti.LinearAlgebra.CliffordAlgebra.Quadratic.Lie.LeftRegular")}`CliffordAlgebra.kostantLieRingModule`,
+the left-regular module of the Killing form of a Killing-semisimple Lie algebra, and everything
+structural is shared with it:
+the same {name}`LieHom.leftRegularRep` builds the action, so the same right multiplications are
+intertwiners ({forward}`TauCeti.carRightMul`) and the same left ideals are submodules
+({forward}`TauCeti.carLieSubmoduleOfLeftIdeal`). What is _not_ shared is faithfulness. The Killing
+case is faithful outright, because the centre of a Killing-semisimple Lie algebra vanishes;
+$`\operatorname{gl}(n, K)` is reductive and not semisimple, its centre is the scalar matrices, and
+the quadratic part of the lift therefore has a kernel ({name}`TauCeti.ker_traceAdjointSO`). The
+normal-ordering constant repairs that, but only when $`N` is invertible in $`K`
+({name}`TauCeti.glCliffordHom_injective`), so {forward}`TauCeti.carLieModule_isFaithful` carries the
+hypothesis $`N \neq 0` in $`K` too.
 
-As in the Killing case the two instances are `scoped`, because the same lift produces a second,
-competing `gl n K`-module structure on the same carrier: the inner derivation action
-`⁅X, c⁆ = ⁅glCliffordHom X, c⁆` of `CliffordAlgebra.cliffordDerivationRep`, which differs from this
-one by a right multiplication (`TauCeti.car_lie_sub_mul`) and is not the isotypic action. Write
-`open scoped TauCeti` to use them.
+As in the Killing case the two instances are {name (full := Lean.AttributeKind.scoped)}`scoped`,
+because the same lift produces a second, competing $`\operatorname{gl}(n, K)`-module structure on
+the same carrier: the inner derivation action $`[X, c] = [\operatorname{glCliffordHom}(X), c]` of
+{name}`CliffordAlgebra.cliffordDerivationRep`, which differs from this one by a right multiplication
+({forward}`TauCeti.car_lie_sub_mul`) and is not the isotypic action. Write
+{lit}`open scoped TauCeti` to use them.
 
 ## Main definitions
 
-* `TauCeti.carLieRingModule` and `TauCeti.carLieModule`: the scoped left-regular
-  `gl n K`-module structure on `CliffordAlgebra (TauCeti.traceQuadraticForm K n)`.
-* `TauCeti.carRightMul`: right multiplication, as an endomorphism of that module.
-* `TauCeti.carLieSubmoduleOfLeftIdeal`: a left ideal, as a Lie submodule.
+* {forward}`TauCeti.carLieRingModule` and {forward}`TauCeti.carLieModule`: the scoped left-regular
+  $`\operatorname{gl}(n, K)`-module structure on {name}`CliffordAlgebra` of
+  {name}`TauCeti.traceQuadraticForm` $`K` $`n`.
+* {forward}`TauCeti.carRightMul`: right multiplication, as an endomorphism of that module.
+* {forward}`TauCeti.carLieSubmoduleOfLeftIdeal`: a left ideal, as a Lie submodule.
 
 ## Main results
 
-* `TauCeti.car_lie_def`: the defining equation of the action.
-* `CliffordAlgebra.car_one_lie_eq_smul`: the scalar by which the identity matrix acts.
-* `TauCeti.car_lie_ι`: its value on a Clifford generator, where the matrix commutator reappears
-  together with a right-multiplication term.
-* `TauCeti.car_lie_sub_mul`: the comparison with the inner derivation action.
-* `TauCeti.carLieModule_isFaithful`: the module is faithful once `Fintype.card n` is invertible,
-  which is exactly `TauCeti.glCliffordHom_injective`.
-* `TauCeti.finrank_cliffordAlgebra_traceQuadraticForm`: the Fock space has dimension `2 ^ N²`.
+* {forward}`TauCeti.car_lie_def`: the defining equation of the action.
+* {forward}`CliffordAlgebra.car_one_lie_eq_smul`: the scalar by which the identity matrix acts.
+* {forward}`TauCeti.car_lie_ι`: its value on a Clifford generator, where the matrix commutator
+  reappears together with a right-multiplication term.
+* {forward}`TauCeti.car_lie_sub_mul`: the comparison with the inner derivation action.
+* {forward}`TauCeti.carLieModule_isFaithful`: the module is faithful once {name}`Fintype.card` of
+  $`n` is invertible, which is exactly {name}`TauCeti.glCliffordHom_injective`.
+* {forward}`TauCeti.finrank_cliffordAlgebra_traceQuadraticForm`: the Fock space has dimension
+  $`2^{N^2}`.
 
 ## References
 
-* D. Panyushev, *On the irreducibility of the Clifford module of a semisimple Lie algebra*,
+* D. Panyushev, _On the irreducibility of the Clifford module of a semisimple Lie algebra_,
   Prop. 2.4 and Ex. 2.5(1).
-* B. Kostant, *Clifford algebra analogue of the Hopf--Koszul--Samelson theorem*, Adv. Math. 125
+* B. Kostant, _Clifford algebra analogue of the Hopf--Koszul--Samelson theorem_, Adv. Math. 125
   (1997), 275--350.
 -/
 
@@ -77,10 +87,10 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable {K n : Type*} [Field K] [Fintype n] [DecidableEq n] [Invertible (2 : K)]
 
-/-- **The CAR module.** The Clifford algebra of the trace form of `gl n K`, acted on by `gl n K`
-through left multiplication by the normal-ordered quadratic lift. Scoped: the inner derivation
-action of `CliffordAlgebra.cliffordDerivationRep` is a competing `gl n K`-module structure on the
-same carrier, so neither may be global. -/
+/-- *The CAR module.* The Clifford algebra of the trace form of $`\operatorname{gl}(n, K)`, acted on
+by $`\operatorname{gl}(n, K)` through left multiplication by the normal-ordered quadratic lift.
+Scoped: the inner derivation action of {name}`CliffordAlgebra.cliffordDerivationRep` is a competing
+$`\operatorname{gl}(n, K)`-module structure on the same carrier, so neither may be global. -/
 noncomputable scoped instance carLieRingModule :
     LieRingModule (Matrix n n K) (CliffordAlgebra (traceQuadraticForm K n)) :=
   LieRingModule.compLieHom _ (LieHom.leftRegularRep (glCliffordHom (K := K) (n := n)))
@@ -90,25 +100,25 @@ noncomputable scoped instance carLieModule :
     LieModule K (Matrix n n K) (CliffordAlgebra (traceQuadraticForm K n)) :=
   LieModule.compLieHom _ (LieHom.leftRegularRep (glCliffordHom (K := K) (n := n)))
 
-/-- **The defining equation of the CAR module**: `gl n K` acts by left multiplication by the
-normal-ordered quadratic lift. -/
+/-- *The defining equation of the CAR module*: $`\operatorname{gl}(n, K)` acts by left
+multiplication by the normal-ordered quadratic lift. -/
 @[simp, grind =]
 theorem car_lie_def (X : Matrix n n K) (c : CliffordAlgebra (traceQuadraticForm K n)) :
     ⁅X, c⁆ = glCliffordHom X * c :=
   LieHom.leftRegularRep_apply _ X c
 
 /-- The identity matrix acts on the CAR module by the scalar
-`(Fintype.card n : K) ^ 2 / 2`. -/
+{lean}`(Fintype.card n : K) ^ 2 / 2`. -/
 @[grind =]
 theorem _root_.CliffordAlgebra.car_one_lie_eq_smul
     (c : CliffordAlgebra (traceQuadraticForm K n)) :
     ⁅(1 : Matrix n n K), c⁆ = ((Fintype.card n : K) ^ 2 / 2) • c := by
   rw [car_lie_def, glCliffordHom_one, Algebra.smul_def]
 
-/-- **The action on a Clifford generator.** The matrix commutator is visible in the CAR module, but
+/-- *The action on a Clifford generator.* The matrix commutator is visible in the CAR module, but
 only up to a right-multiplication term: left multiplication is not the derivation action. Not a
-`simp` lemma: `TauCeti.car_lie_def` already rewrites its left-hand side, so `simp` would never see
-this one in simp-normal form. -/
+{tactic}`simp` lemma: {name}`TauCeti.car_lie_def` already rewrites its left-hand side, so
+{tactic}`simp` would never see this one in simp-normal form. -/
 @[grind =]
 theorem car_lie_ι (X Y : Matrix n n K) :
     ⁅X, ι (traceQuadraticForm K n) Y⁆ =
@@ -118,16 +128,16 @@ theorem car_lie_ι (X Y : Matrix n n K) :
   rw [LieRing.of_associative_ring_bracket] at h
   rw [car_lie_def, ← h, sub_add_cancel]
 
-/-- **The CAR action minus right multiplication is the inner derivation action.** This is the
+/-- *The CAR action minus right multiplication is the inner derivation action.* This is the
 precise sense in which the left-regular module and the exterior extension of the adjoint
 representation are different modules on the same carrier; it is the pointwise form of
-`LieHom.ad_apply_eq_leftRegularRep_sub_mulRight` for the normal-ordered quadratic lift. -/
+{name}`LieHom.ad_apply_eq_leftRegularRep_sub_mulRight` for the normal-ordered quadratic lift. -/
 theorem car_lie_sub_mul (X : Matrix n n K) (c : CliffordAlgebra (traceQuadraticForm K n)) :
     ⁅X, c⁆ - c * glCliffordHom X = ⁅glCliffordHom X, c⁆ :=
   (congrArg (fun f : Module.End K (CliffordAlgebra (traceQuadraticForm K n)) ↦ f c)
     (LieHom.ad_apply_eq_leftRegularRep_sub_mulRight (glCliffordHom (K := K) (n := n)) X)).symm
 
-/-- **Right multiplication is an endomorphism of the CAR module.** Associativity of the Clifford
+/-- *Right multiplication is an endomorphism of the CAR module.* Associativity of the Clifford
 algebra says that left and right multiplications commute, so every right multiplication lies in
 the commutant of the action; this is the supply of intertwiners behind the isotypy statement. -/
 noncomputable def carRightMul (d : CliffordAlgebra (traceQuadraticForm K n)) :
@@ -143,7 +153,7 @@ theorem carRightMul_apply (d c : CliffordAlgebra (traceQuadraticForm K n)) :
     carRightMul d c = c * d :=
   (rfl)
 
-/-- **A left ideal of the Clifford algebra is a Lie submodule of the CAR module.** The action is by
+/-- *A left ideal of the Clifford algebra is a Lie submodule of the CAR module.* The action is by
 left multiplication, which a left ideal absorbs, so every left ideal is an invariant subspace. -/
 noncomputable def carLieSubmoduleOfLeftIdeal
     (I : Submodule (CliffordAlgebra (traceQuadraticForm K n))
@@ -162,7 +172,7 @@ theorem mem_carLieSubmoduleOfLeftIdeal
 
 /-! ### Faithfulness through the normal-ordering constant -/
 
-/-- **The CAR module is faithful when `N` is invertible in `K`.** Acting on `1` recovers the
+/-- *The CAR module is faithful when $`N` is invertible in {lean}`K`.* Acting on $`1` recovers the
 normal-ordered quadratic lift, so faithfulness is exactly its injectivity. -/
 theorem carLieModule_isFaithful (h : (Fintype.card n : K) ≠ 0) :
     LieModule.IsFaithful K (Matrix n n K) (CliffordAlgebra (traceQuadraticForm K n)) where
@@ -176,9 +186,10 @@ theorem carLieModule_isFaithful (h : (Fintype.card n : K) ≠ 0) :
 
 variable (K n) in
 omit [DecidableEq n] [Invertible (2 : K)] in
-/-- **The carrier of the CAR module is the fermionic Fock space `⋀(gl n K)`**, of dimension
-`2 ^ N²`: the Clifford algebra of any quadratic form on a finite free module has rank two to the
-rank of the module, and `gl n K` has rank `N²`. -/
+/-- *The carrier of the CAR module is the fermionic Fock space
+$`\bigwedge \operatorname{gl}(n, K)`*, of dimension $`2^{N^2}`: the Clifford algebra of any
+quadratic form on a finite free module has rank two to the rank of the module, and
+$`\operatorname{gl}(n, K)` has rank $`N^2`. -/
 theorem finrank_cliffordAlgebra_traceQuadraticForm :
     Module.finrank K (CliffordAlgebra (traceQuadraticForm K n))
       = 2 ^ (Fintype.card n * Fintype.card n) := by

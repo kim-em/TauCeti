@@ -14,71 +14,84 @@ public import TauCeti.LinearAlgebra.SymmetricAlgebra.Grading
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Homogeneous
 import TauCeti.Algebra.Lie.Weights.Basic
 import TauCeti.LinearAlgebra.SymmetricAlgebra.Semilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting polynomial functions on a Killing Lie algebra to a Cartan subalgebra
 
-Let `L` be a Lie algebra over a field `K` whose Killing form `κ` is nondegenerate (so `L` is
-finite-dimensional, `TauCeti.finite_of_isKilling`), and `H` a Cartan subalgebra. The Killing form
-stays nondegenerate on `H`, so every `x : L` has a unique **Killing-orthogonal projection**
-`π x ∈ H`, characterized by `κ(π x, h) = κ(x, h)` for all `h ∈ H`. It is the identity on `H` and
-vanishes on every root space of a nonzero root, so when `H` splits `L` it is the projection of `L`
-onto `H` along the sum of the nonzero root spaces (`TauCeti.coe_killingCartanProjection`).
+Let $`L` be a Lie algebra over a field $`K` whose Killing form $`\kappa` is nondegenerate (so $`L`
+is finite-dimensional, {name}`TauCeti.finite_of_isKilling`), and $`H` a Cartan subalgebra. The
+Killing form stays nondegenerate on $`H`, so every $`x : L` has a unique *Killing-orthogonal
+projection* $`\pi x \in H`, characterized by $`\kappa(\pi x, h) = \kappa(x, h)` for all $`h \in H`.
+It is the identity on $`H` and vanishes on every root space of a nonzero root, so when $`H` splits
+$`L` it is the projection of $`L` onto $`H` along the sum of the nonzero root spaces
+({forward}`TauCeti.coe_killingCartanProjection`).
 
-Through the Killing identifications `S(L) ≃ S(L*)` (`TauCeti.killingSymmetricEquiv`) and
-`S(H) ≃ S(H*)` (induced by `LieAlgebra.IsKilling.cartanEquivDual`), the symmetric algebras `S(L)`
-and `S(H)` are the algebras of polynomial functions on `L` and on `H`. Restriction of polynomial
-functions from `L` to `H` is then the algebra map `S(L) → S(H)` induced by `π`,
+Through the Killing identifications $`S(L) \simeq S(L^*)` ({name}`TauCeti.killingSymmetricEquiv`)
+and $`S(H) \simeq S(H^*)` (induced by {name}`LieAlgebra.IsKilling.cartanEquivDual`), the symmetric
+algebras $`S(L)` and $`S(H)` are the algebras of polynomial functions on $`L` and on $`H`.
+Restriction of polynomial functions from $`L` to $`H` is then the algebra map $`S(L) \to S(H)`
+induced by $`\pi`,
 
-`TauCeti.lieCartanRestriction H : S(L) →ₐ[K] S(H)`.
+{forward}`TauCeti.lieCartanRestriction` $`H : S(L) \to S(H)`, a $`K`-algebra homomorphism.
 
 This is the map that Chevalley's restriction theorem is about: restricted to the invariants
-`S(L)^L`, it is an isomorphism onto the Weyl invariants `S(H)^W`
-(`LieSubalgebra.lieChevalleyRestrictionIso`), and through the PBW symbols of central elements it
-is compared with the Harish-Chandra projection.
+$`S(L)^L`, it is an isomorphism onto the Weyl invariants $`S(H)^W`
+({name (scope := "TauCeti.Algebra.Lie.HighestWeight.ChevalleyRestriction")}`LieSubalgebra.lieChevalleyRestrictionIso`),
+and through the PBW symbols of central elements it is compared with the Harish-Chandra projection.
 
-Read on the dual side, with `S(L)` as the polynomial functions on `L*` and `S(H)` as the polynomial
-functions on the weights `H*`, the restriction evaluates a polynomial on `L*` at the extension
-`TauCeti.killingExtend λ = λ ∘ π` of a weight `λ` to `L` (`TauCeti.lift_lieCartanRestriction`).
+Read on the dual side, with $`S(L)` as the polynomial functions on $`L^*` and $`S(H)` as the
+polynomial functions on the weights $`H^*`, the restriction evaluates a polynomial on $`L^*` at the
+extension $`\operatorname{killingExtend}(\lambda) = \lambda \circ \pi` of a weight $`\lambda` to
+$`L` ({forward}`TauCeti.lift_lieCartanRestriction`).
 
 ## Main definitions
 
-* `TauCeti.killingCartanProjection H`: the Killing-orthogonal projection `L →ₗ[K] H`.
-* `TauCeti.lieCartanRestriction H`: the induced algebra map `S(L) →ₐ[K] S(H)`.
+* {forward}`TauCeti.killingCartanProjection` of $`H`: the Killing-orthogonal projection from $`L`
+  onto $`H` (a $`K`-linear map).
+* {forward}`TauCeti.lieCartanRestriction` of $`H`: the induced algebra map from $`S(L)` to $`S(H)`
+  over $`K`.
 
 ## Main results
 
-* `TauCeti.killingForm_killingCartanProjection`: `κ(π x, h) = κ(x, h)` for `h ∈ H`.
-* `TauCeti.killingCartanProjection_coe` and
-  `TauCeti.killingCartanProjection_eq_zero_of_mem_rootSpace`: the projection is the identity on `H`
-  and vanishes on the root spaces of nonzero roots.
-* `TauCeti.killingCartanProjection_eq_zero_of_mem_negativeNilradical` and
-  `TauCeti.killingCartanProjection_eq_zero_of_mem_positiveNilradical`: for a base `b` of the root
-  system, the projection vanishes on both nilradicals.
-* `TauCeti.lieCartanRestriction_ι_cartan` and `TauCeti.lieCartanRestriction_ι_root`: the same for
-  the restriction map on generators.
-* `TauCeti.coe_killingCartanProjection`: the projection is the projection
-  `TauCeti.genWeightSpaceProjection` of the root-space decomposition at the zero weight.
-* `TauCeti.killingExtend_eq_comp_killingCartanProjection`: the extension `TauCeti.killingExtend λ`
-  of a weight to `L` is `λ ∘ π`.
-* `TauCeti.map_dualMap_killingSymmetricEquiv`: **the restriction square.** Restricting a polynomial
-  function on `L` to `H` along the inclusion commutes with the Killing identifications, the
-  restriction on the `S(L)` side being `lieCartanRestriction H`.
-* `TauCeti.lift_lieCartanRestriction`: the value of `lieCartanRestriction H p` at a weight `λ` is
-  the value of `p` at `TauCeti.killingExtend λ`.
-* `TauCeti.lift_eval_killingSymmetricEquiv_coe`: evaluating `killingSymmetricEquiv K L r` at a
-  Cartan element `z : H` agrees with evaluating `lieCartanRestriction H r` at `cartanEquivDual H z`.
-* `TauCeti.lieCartanRestriction_mem_homogeneousSubmodule`: the restriction preserves degrees.
-* `TauCeti.lieCartanRestriction_decompose`: the restriction commutes with taking homogeneous
-  components.
-* `TauCeti.lieCartanRestriction_surjective`: the restriction is onto, split by the map induced by
-  the inclusion `H → L`.
+* {forward}`TauCeti.killingForm_killingCartanProjection`: $`\kappa(\pi x, h) = \kappa(x, h)` for
+  $`h \in H`.
+* {forward}`TauCeti.killingCartanProjection_coe` and
+  {forward}`TauCeti.killingCartanProjection_eq_zero_of_mem_rootSpace`: the projection is the
+  identity on $`H` and vanishes on the root spaces of nonzero roots.
+* {forward}`TauCeti.killingCartanProjection_eq_zero_of_mem_negativeNilradical` and
+  {forward}`TauCeti.killingCartanProjection_eq_zero_of_mem_positiveNilradical`: for a base $`b` of
+  the root system, the projection vanishes on both nilradicals.
+* {forward}`TauCeti.lieCartanRestriction_ι_cartan` and
+  {forward}`TauCeti.lieCartanRestriction_ι_root`: the same for the restriction map on generators.
+* {forward}`TauCeti.coe_killingCartanProjection`: the projection is the projection
+  {name}`TauCeti.genWeightSpaceProjection` of the root-space decomposition at the zero weight.
+* {forward}`TauCeti.killingExtend_eq_comp_killingCartanProjection`: the extension
+  $`\operatorname{killingExtend}(\lambda)` of a weight to $`L` is $`\lambda \circ \pi`.
+* {forward}`TauCeti.map_dualMap_killingSymmetricEquiv`: *the restriction square.* Restricting a
+  polynomial function on $`L` to $`H` along the inclusion commutes with the Killing identifications,
+  the restriction on the $`S(L)` side being {forward}`TauCeti.lieCartanRestriction` of $`H`.
+* {forward}`TauCeti.lift_lieCartanRestriction`: the value of
+  $`\operatorname{lieCartanRestriction}(H, p)` at a weight $`\lambda` is the value of $`p` at
+  $`\operatorname{killingExtend}(\lambda)`.
+* {forward}`TauCeti.lift_eval_killingSymmetricEquiv_coe`: evaluating
+  $`\operatorname{killingSymmetricEquiv}(K, L, r)` at a Cartan element $`z : H` agrees with
+  evaluating {forward}`TauCeti.lieCartanRestriction` of $`H` applied to $`r` at
+  $`\operatorname{cartanEquivDual}(H, z)`.
+* {forward}`TauCeti.lieCartanRestriction_mem_homogeneousSubmodule`: the restriction preserves
+  degrees.
+* {forward}`TauCeti.lieCartanRestriction_decompose`: the restriction commutes with taking
+  homogeneous components.
+* {forward}`TauCeti.lieCartanRestriction_surjective`: the restriction is onto, split by the map
+  induced by the inclusion $`H \to L`.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §23.1, for the
-  restriction of polynomial functions to `H` and Chevalley's restriction theorem.
-* J. Dixmier, *Enveloping Algebras*, §7.3.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §23.1, for the
+  restriction of polynomial functions to $`H` and Chevalley's restriction theorem.
+* J. Dixmier, _Enveloping Algebras_, §7.3.
 -/
 
 public section
@@ -96,30 +109,31 @@ attribute [local instance] finite_of_isKilling
 
 /-! ### The Killing-orthogonal projection onto a Cartan subalgebra -/
 
-/-- **The Killing-orthogonal projection** `π : L → H` onto a Cartan subalgebra: `π x` is the
-element of `H` representing the linear form `h ↦ κ(x, h)` on `H` under the restricted Killing form
-(`TauCeti.killingForm_killingCartanProjection`). It is the identity on `H`
-(`TauCeti.killingCartanProjection_coe`) and kills the root spaces of nonzero roots
-(`TauCeti.killingCartanProjection_eq_zero_of_mem_rootSpace`). -/
+/-- *The Killing-orthogonal projection* $`\pi : L \to H` onto a Cartan subalgebra: $`\pi x` is the
+element of {lean}`H` representing the linear form $`h \mapsto \kappa(x, h)` on {lean}`H` under the
+restricted Killing form ({forward}`TauCeti.killingForm_killingCartanProjection`). It is the identity
+on {lean}`H` ({forward}`TauCeti.killingCartanProjection_coe`) and kills the root spaces of nonzero
+roots ({forward}`TauCeti.killingCartanProjection_eq_zero_of_mem_rootSpace`). -/
 noncomputable def killingCartanProjection : L →ₗ[K] H :=
   (cartanEquivDual H).symm.toLinearMap ∘ₗ H.incl.toLinearMap.dualMap ∘ₗ killingForm K L
 
-/-- The projection `π x` represents the restriction of `κ(x, ·)` to `H` under
-`LieAlgebra.IsKilling.cartanEquivDual`. -/
+/-- The projection $`\pi x` represents the restriction of $`\kappa(x, \cdot)` to {lean}`H` under
+{name}`LieAlgebra.IsKilling.cartanEquivDual`. -/
 theorem cartanEquivDual_killingCartanProjection (x : L) :
     cartanEquivDual H (killingCartanProjection H x) =
       H.incl.toLinearMap.dualMap (killingForm K L x) :=
   (cartanEquivDual H).apply_symm_apply _
 
-/-- **The characteristic property of the projection**: `κ(π x, h) = κ(x, h)` for every `h ∈ H`. -/
+/-- *The characteristic property of the projection*: $`\kappa(\pi x, h) = \kappa(x, h)` for every
+$`h \in H`. -/
 @[simp]
 theorem killingForm_killingCartanProjection (x : L) (h : H) :
     killingForm K L (killingCartanProjection H x) h = killingForm K L x h := by
   rw [← cartanEquivDual_apply_apply_eq_killingForm, cartanEquivDual_killingCartanProjection,
     LinearMap.dualMap_apply, LieHom.coe_toLinearMap, LieSubalgebra.coe_incl]
 
-/-- The projection `π x` is the only element of `H` whose Killing pairings with `H` are those of
-`x`. -/
+/-- The projection $`\pi x` is the only element of {lean}`H` whose Killing pairings with {lean}`H`
+are those of {lean}`x`. -/
 theorem eq_killingCartanProjection_iff {x : L} {y : H} :
     y = killingCartanProjection H x ↔ ∀ h : H, killingForm K L y h = killingForm K L x h := by
   refine ⟨fun hy h ↦ hy ▸ killingForm_killingCartanProjection H x h, fun hy ↦ ?_⟩
@@ -127,12 +141,12 @@ theorem eq_killingCartanProjection_iff {x : L} {y : H} :
   rw [cartanEquivDual_killingCartanProjection, cartanEquivDual_apply_apply_eq_killingForm, hy,
     LinearMap.dualMap_apply, LieHom.coe_toLinearMap, LieSubalgebra.coe_incl]
 
-/-- The projection is the identity on `H`. -/
+/-- The projection is the identity on {lean}`H`. -/
 @[simp]
 theorem killingCartanProjection_coe (h : H) : killingCartanProjection H (h : L) = h :=
   ((eq_killingCartanProjection_iff H).mpr fun _ ↦ rfl).symm
 
-/-- The projection is a retraction of the inclusion `H → L`. -/
+/-- The projection is a retraction of the inclusion $`H \to L`. -/
 @[simp]
 theorem killingCartanProjection_comp_incl :
     killingCartanProjection H ∘ₗ H.incl.toLinearMap = LinearMap.id :=
@@ -142,8 +156,9 @@ theorem killingCartanProjection_comp_incl :
 theorem killingCartanProjection_surjective : Function.Surjective (killingCartanProjection H) :=
   fun h ↦ ⟨h, killingCartanProjection_coe H h⟩
 
-/-- **The extension of a weight factors through the projection**: `TauCeti.killingExtend λ`, the
-weight `λ` extended to `L` by pairing with the vector representing it, is `λ ∘ π`. -/
+/-- *The extension of a weight factors through the projection*:
+$`\operatorname{killingExtend}(\lambda)`, the weight $`\lambda` extended to {lean}`L` by pairing
+with the vector representing it, is $`\lambda \circ \pi`. -/
 theorem killingExtend_eq_comp_killingCartanProjection (lam : Dual K H) :
     killingExtend lam = lam ∘ₗ killingCartanProjection H := by
   ext x
@@ -152,8 +167,8 @@ theorem killingExtend_eq_comp_killingCartanProjection (lam : Dual K H) :
     traceForm_comm]
 
 variable {H} in
-/-- **The projection vanishes on the nonzero root spaces**: a vector in the root space of a nonzero
-`χ` is Killing-orthogonal to `H`, the root space of `0`. -/
+/-- *The projection vanishes on the nonzero root spaces*: a vector in the root space of a nonzero
+{lean}`χ` is Killing-orthogonal to {lean}`H`, the root space of $`0`. -/
 theorem killingCartanProjection_eq_zero_of_mem_rootSpace {χ : H → K}
     (hχ : χ ≠ 0) {x : L} (hx : x ∈ rootSpace H χ) : killingCartanProjection H x = 0 := by
   have hmem : x ∈ posFittingComp K H L :=
@@ -164,8 +179,9 @@ theorem killingCartanProjection_eq_zero_of_mem_rootSpace {χ : H → K}
     (le_zeroRootSubalgebra K L H h.property) hmem).symm
 
 variable {H} in
-/-- **The projection is the root-space projection at the zero weight**: when `H` splits `L`, `π` is
-the projection of `L` onto its zero root space `H` along the root spaces of the nonzero roots. -/
+/-- *The projection is the root-space projection at the zero weight*: when {lean}`H` splits
+{lean}`L`, $`\pi` is the projection of {lean}`L` onto its zero root space {lean}`H` along the root
+spaces of the nonzero roots. -/
 theorem coe_killingCartanProjection [IsTriangularizable K H L] [Nontrivial H] (x : L) :
     (killingCartanProjection H x : L) = genWeightSpaceProjection K H L 0 x := by
   have hmem : genWeightSpaceProjection K H L 0 x ∈ H := by
@@ -183,7 +199,8 @@ variable [CharZero K] [IsTriangularizable K H L]
 
 variable {H} in
 omit [IsTriangularizable K H L] in
-/-- The Killing-orthogonal projection onto `H` vanishes on the span of any set of root spaces. -/
+/-- The Killing-orthogonal projection onto {lean}`H` vanishes on the span of any set of root spaces.
+-/
 theorem killingCartanProjection_eq_zero_of_mem_rootSpaceSpan {S : Set H.root} {x : L}
     (hx : x ∈ rootSpaceSpan H S) : killingCartanProjection H x = 0 := by
   have hle : (rootSpaceSpan H S : Submodule K L) ≤ LinearMap.ker (killingCartanProjection H) := by
@@ -194,12 +211,12 @@ theorem killingCartanProjection_eq_zero_of_mem_rootSpaceSpan {S : Set H.root} {x
 
 variable {H} (b : (IsKilling.rootSystem H).Base)
 
-/-- The Killing-orthogonal projection onto `H` vanishes on the negative nilradical. -/
+/-- The Killing-orthogonal projection onto {lean}`H` vanishes on the negative nilradical. -/
 theorem killingCartanProjection_eq_zero_of_mem_negativeNilradical {x : L}
     (hx : x ∈ negativeNilradical H b) : killingCartanProjection H x = 0 :=
   killingCartanProjection_eq_zero_of_mem_rootSpaceSpan ((mem_negativeNilradical H b x).mp hx)
 
-/-- The Killing-orthogonal projection onto `H` vanishes on the positive nilradical. -/
+/-- The Killing-orthogonal projection onto {lean}`H` vanishes on the positive nilradical. -/
 theorem killingCartanProjection_eq_zero_of_mem_positiveNilradical {x : L}
     (hx : x ∈ positiveNilradical H b) : killingCartanProjection H x = 0 :=
   killingCartanProjection_eq_zero_of_mem_rootSpaceSpan ((mem_positiveNilradical H b x).mp hx)
@@ -208,21 +225,21 @@ end Nilradical
 
 /-! ### Restriction of polynomial functions -/
 
-/-- **Restriction of polynomial functions from `L` to `H`**: the algebra map `S(L) → S(H)` induced
-by the Killing-orthogonal projection `π : L → H`. Under the Killing identifications of `S(L)` and
-`S(H)` with the polynomial functions on `L` and on `H`, it is restriction along `H → L`
-(`TauCeti.map_dualMap_killingSymmetricEquiv`). -/
+/-- *Restriction of polynomial functions from {lean}`L` to {lean}`H`*: the algebra map
+$`S(L) \to S(H)` induced by the Killing-orthogonal projection $`\pi : L \to H`. Under the Killing
+identifications of $`S(L)` and $`S(H)` with the polynomial functions on {lean}`L` and on {lean}`H`,
+it is restriction along $`H \to L` ({forward}`TauCeti.map_dualMap_killingSymmetricEquiv`). -/
 noncomputable def lieCartanRestriction : SymmetricAlgebra K L →ₐ[K] SymmetricAlgebra K H :=
   SymmetricAlgebra.map K (killingCartanProjection H)
 
-/-- The restriction sends the generator `x` to the generator `π x`. -/
+/-- The restriction sends the generator {lean}`x` to the generator $`\pi x`. -/
 @[simp]
 theorem lieCartanRestriction_ι (x : L) :
     lieCartanRestriction H (SymmetricAlgebra.ι K L x) =
       SymmetricAlgebra.ι K H (killingCartanProjection H x) :=
   SymmetricAlgebra.map_apply_ι K _ x
 
-/-- The restriction is the identity on the generators from `H`. -/
+/-- The restriction is the identity on the generators from {lean}`H`. -/
 theorem lieCartanRestriction_ι_cartan (h : H) :
     lieCartanRestriction H (SymmetricAlgebra.ι K L h) = SymmetricAlgebra.ι K H h := by
   simp
@@ -233,7 +250,7 @@ theorem lieCartanRestriction_ι_root {χ : H → K} (hχ : χ ≠ 0) {x : L}
     (hx : x ∈ rootSpace H χ) : lieCartanRestriction H (SymmetricAlgebra.ι K L x) = 0 := by
   rw [lieCartanRestriction_ι, killingCartanProjection_eq_zero_of_mem_rootSpace hχ hx, map_zero]
 
-/-- The restriction is a retraction of the algebra map `S(H) → S(L)` induced by the inclusion. -/
+/-- The restriction is a retraction of the algebra map $`S(H) \to S(L)` induced by the inclusion. -/
 @[simp]
 theorem lieCartanRestriction_comp_map_incl :
     (lieCartanRestriction H).comp (SymmetricAlgebra.map K H.incl.toLinearMap) = AlgHom.id K _ := by
@@ -245,15 +262,15 @@ theorem lieCartanRestriction_surjective : Function.Surjective (lieCartanRestrict
   SymmetricAlgebra.map_surjective_of_rightInverse K _ H.incl.toLinearMap
     (killingCartanProjection_coe H)
 
-/-- The restriction preserves degrees: it maps the homogeneous component of degree `n` of `S(L)`
-into that of `S(H)`. -/
+/-- The restriction preserves degrees: it maps the homogeneous component of degree {lean}`n` of
+$`S(L)` into that of $`S(H)`. -/
 theorem lieCartanRestriction_mem_homogeneousSubmodule {n : ℕ} {p : SymmetricAlgebra K L}
     (hp : p ∈ SymmetricAlgebra.homogeneousSubmodule K L n) :
     lieCartanRestriction H p ∈ SymmetricAlgebra.homogeneousSubmodule K H n :=
   SymmetricAlgebra.map_mem_homogeneousSubmodule _ hp
 
 /-- The restriction commutes with taking homogeneous components: it maps the component of degree
-`n` of `p` to the component of degree `n` of the restriction of `p`. -/
+{lean}`n` of {lean}`p` to the component of degree {lean}`n` of the restriction of {lean}`p`. -/
 @[simp]
 theorem lieCartanRestriction_decompose (p : SymmetricAlgebra K L) (n : ℕ) :
     lieCartanRestriction H (DirectSum.decompose (SymmetricAlgebra.homogeneousSubmodule K L) p n :
@@ -262,10 +279,11 @@ theorem lieCartanRestriction_decompose (p : SymmetricAlgebra K L) (n : ℕ) :
         (lieCartanRestriction H p) n : SymmetricAlgebra K H) :=
   _root_.SymmetricAlgebra.map_decompose _ p n
 
-/-- **The restriction square.** Restricting a polynomial function on `L`, an element of
-`S(L*)`, along the inclusion `H → L` commutes with the Killing identifications: transporting
-`p ∈ S(L)` to `S(L*)` and restricting to `H` is the same as restricting `p` to `S(H)` by
-`TauCeti.lieCartanRestriction` and transporting along `LieAlgebra.IsKilling.cartanEquivDual`. -/
+/-- *The restriction square.* Restricting a polynomial function on {lean}`L`, an element of
+$`S(L^*)`, along the inclusion $`H \to L` commutes with the Killing identifications: transporting
+$`p \in S(L)` to $`S(L^*)` and restricting to {lean}`H` is the same as restricting {lean}`p` to
+$`S(H)` by {name}`TauCeti.lieCartanRestriction` and transporting along
+{name}`LieAlgebra.IsKilling.cartanEquivDual`. -/
 theorem map_dualMap_killingSymmetricEquiv (p : SymmetricAlgebra K L) :
     SymmetricAlgebra.map K H.incl.toLinearMap.dualMap (killingSymmetricEquiv K L p) =
       SymmetricAlgebra.map K (cartanEquivDual H).toLinearMap (lieCartanRestriction H p) := by
@@ -274,9 +292,10 @@ theorem map_dualMap_killingSymmetricEquiv (p : SymmetricAlgebra K L) :
   congr 2
   exact LinearMap.ext fun x ↦ (cartanEquivDual_killingCartanProjection H x).symm
 
-/-- **The restriction, read on the weights.** Viewing `S(L)` as the polynomial functions on `L*`
-and `S(H)` as the polynomial functions on the weights `H*`, the value of `lieCartanRestriction H p`
-at a weight `λ` is the value of `p` at the extension `TauCeti.killingExtend λ` of `λ` to `L`. -/
+/-- *The restriction, read on the weights.* Viewing $`S(L)` as the polynomial functions on $`L^*`
+and $`S(H)` as the polynomial functions on the weights $`H^*`, the value of
+{lean}`lieCartanRestriction H p` at a weight $`\lambda` is the value of {lean}`p` at the extension
+$`\operatorname{killingExtend}(\lambda)` of $`\lambda` to {lean}`L`. -/
 @[simp]
 theorem lift_lieCartanRestriction (lam : Dual K H) (p : SymmetricAlgebra K L) :
     SymmetricAlgebra.lift lam (lieCartanRestriction H p) =
@@ -287,8 +306,8 @@ theorem lift_lieCartanRestriction (lam : Dual K H) (p : SymmetricAlgebra K L) :
   simp [killingExtend_eq_comp_killingCartanProjection H]
 
 variable {H} in
-/-- Evaluating `killingSymmetricEquiv K L r` at `(z : L)` for `z : H` agrees with evaluating the
-Cartan restriction `lieCartanRestriction H r` at `cartanEquivDual H z`. -/
+/-- Evaluating {lean}`killingSymmetricEquiv K L r` at $`(z : L)` for $`z : H` agrees with evaluating
+the Cartan restriction {lean}`lieCartanRestriction H r` at {lean}`cartanEquivDual H z`. -/
 theorem lift_eval_killingSymmetricEquiv_coe (z : H) (r : SymmetricAlgebra K L) :
     SymmetricAlgebra.lift (Dual.eval K L (z : L)) (killingSymmetricEquiv K L r) =
       SymmetricAlgebra.lift (cartanEquivDual H z) (lieCartanRestriction H r) := by

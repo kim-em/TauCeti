@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Lie.GeneralLinear.QuantumMinor.Alternating
 import TauCeti.LinearAlgebra.Determinant.Basic
 
+set_option doc.verso true
+
 /-!
 # Change of basis for the Capelli determinant
 
@@ -15,8 +17,9 @@ The full quantum minor of a family of matrix units is invariant under a scalar c
 of basis. Polarizing the rows and columns of the shifted matrices separates the two
 basis changes: each contributes the ordinary determinant of its scalar matrix.
 
-The invariance is the quantum determinant clause of `Formalism.FourierDecayAlt.Q.Econj`
-in L. Alpöge's formalization of the Riemann hypothesis for Dirichlet L-functions.
+The invariance is the quantum determinant clause of the source's conjugation lemma
+Formalism.FourierDecayAlt.Q.Econj in L. Alpöge's formalization of the Riemann hypothesis for
+Dirichlet L-functions.
 -/
 
 public section
@@ -101,8 +104,9 @@ private theorem minorCols_apply_standard (E : Matrix (Fin n) (Fin n) A)
   rw [h, AlternatingMap.coe_multilinearMap, AlternatingMap.smulRight_apply, Pi.basisFun_det_apply]
 
 /-- The Capelli determinant is invariant when the matrix-unit generators are replaced by
-`E'ᵢⱼ = ∑ c, ∑ d, (P c i * Q j d) • E c d`, where `Q * P = 1`. The ordinary determinants of
-`P` and `Q` are the factors from the two changes of basis and cancel each other. -/
+$`E'_{ij} = \sum_{c} \sum_{d} P(c, i) \, Q(j, d) \cdot E(c, d)`, where $`Q \cdot P = 1`. The
+ordinary determinants of {lean}`P` and {lean}`Q` are the factors from the two changes of basis and
+cancel each other. -/
 theorem quantumMinor_conj_of_mul_eq_one (E : Matrix (Fin n) (Fin n) A)
     (hE : E.HasMatrixUnitLieRelations) (u : K) (P Q : Matrix (Fin n) (Fin n) K)
     (hQP : Q * P = 1) :

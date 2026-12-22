@@ -11,41 +11,49 @@ public import TauCeti.Algebra.Lie.GeneralLinear.QuantumMinor.Basic
 import Mathlib.Tactic.Abel
 import TauCeti.Data.List.ProdOfFn
 import TauCeti.GroupTheory.Perm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Capelli identity for polarization operators
 
-Let `K` be a commutative ring, `A` a `K`-algebra, and `X, D : Matrix ι κ A` two matrices whose
-entries satisfy the canonical commutation relations: all entries of `X` commute, all entries of `D`
-commute, and `D b t * X a s = X a s * D b t + δ_{a,b} δ_{s,t}`. The polarization matrix is
-`X * Dᵀ` with entries `(X * Dᵀ) a b = ∑ s, X a s * D b s`.
+Let $`K` be a commutative ring, $`A` a $`K`-algebra, and $`X, D` of type
+{forward_lean}`Matrix ι κ A` two matrices whose entries satisfy the canonical commutation relations:
+all entries of $`X` commute, all entries of $`D` commute, and
+$`D(b, t) \cdot X(a, s) = X(a, s) \cdot D(b, t) + \delta_{a,b}(\delta_{s,t})`. The polarization
+matrix is $`X \cdot D^T` with entries $`(X \cdot D^T)(a, b) = \sum_s X(a, s) \cdot D(b, s)`.
 
-This file proves the abstract Capelli identity for any `k`-by-`k` quantum minor of `X * Dᵀ` with
-spectral parameter `k - 1`, and specializes it to square matrices (`X.columnDet * D.columnDet`),
-to the vanishing case `Fintype.card κ < k`, and to polarization operators
-`E a b = ∑ s, LinearMap.mulLeft K (X (a, s)) ∘ₗ (pderiv (b, s)).toLinearMap` on
-`MvPolynomial (Fin n × Fin n) K`.
+This file proves the abstract Capelli identity for any $`k`-by-$`k` quantum minor of $`X \cdot D^T`
+with spectral parameter $`k - 1`, and specializes it to square matrices ({name}`Matrix.columnDet` of
+$`X` times {name}`Matrix.columnDet` of $`D`), to the vanishing case
+$`\operatorname{card}(\kappa) < k`, and to polarization operators
+$`E(a, b) = \sum_s \operatorname{mulLeft}_K(X(a, s)) \circ \operatorname{pderiv}(b, s)` on
+$`\operatorname{MvPolynomial}(\operatorname{Fin}(n) \times \operatorname{Fin}(n), K)`.
 
 ## Main results
 
-* `Matrix.quantumMinor_mul_transpose_eq_sum`: for any `k : ℕ` and `a, b : Fin k → ι`,
-  `(X * Dᵀ).quantumMinor ((k : K) - 1) a b` equals the sum over `s : Fin k → κ` of
-  `(X.submatrix a s).columnDet * (List.ofFn fun j ↦ D (b j) (s j)).prod`.
-* `Matrix.quantumMinor_mul_transpose_eq_zero_of_card_lt`: when `Fintype.card κ < k`,
-  `(X * Dᵀ).quantumMinor ((k : K) - 1) a b = 0`.
-* `Matrix.quantumMinor_mul_transpose_eq_columnDet_mul_columnDet`: for square `n × n` matrices
-  `X, D`, `(X * Dᵀ).quantumMinor ((n : K) - 1) id id = X.columnDet * D.columnDet`.
-* `Matrix.quantumMinor_mulLeft_X_mul_transpose_pderiv_eq_mulLeft_det_comp_columnDet`: on
-  `MvPolynomial (Fin n × Fin n) K`, the Capelli determinant of the polarization operators
-  equals `LinearMap.mulLeft K (det X) ∘ₗ (of fun i j ↦ (pderiv (i, j)).toLinearMap).columnDet`.
+* {forward}`Matrix.quantumMinor_mul_transpose_eq_sum`: for any $`k : \mathbb{N}` and $`a, b` of type
+  {forward_lean}`Fin k → ι`, $`\operatorname{quantumMinor}(X \cdot D^T, k - 1, a, b)` equals the sum
+  over $`s : \operatorname{Fin}(k) \to \kappa` of
+  $`\operatorname{columnDet}(\operatorname{submatrix}(X, a, s)) \cdot \prod_{j=0}^{k-1} D(b(j), s(j))`.
+* {forward}`Matrix.quantumMinor_mul_transpose_eq_zero_of_card_lt`: when
+  $`\operatorname{card}(\kappa) < k`, $`\operatorname{quantumMinor}(X \cdot D^T, k - 1, a, b) = 0`.
+* {forward}`Matrix.quantumMinor_mul_transpose_eq_columnDet_mul_columnDet`: for square $`n \times n`
+  matrices $`X, D`,
+  $`\operatorname{quantumMinor}(X \cdot D^T, n - 1, \operatorname{id}, \operatorname{id}) = \operatorname{columnDet}(X) \cdot \operatorname{columnDet}(D)`.
+* {forward}`Matrix.quantumMinor_mulLeft_X_mul_transpose_pderiv_eq_mulLeft_det_comp_columnDet`: on
+  $`\operatorname{MvPolynomial}(\operatorname{Fin}(n) \times \operatorname{Fin}(n), K)`, the Capelli
+  determinant of the polarization operators equals
+  $`\operatorname{mulLeft}_K(\det X) \circ \operatorname{columnDet}((\operatorname{pderiv}(i, j))_{i,j})`.
 
 ## References
 
-* A. Capelli, *Sur les opérations dans la théorie des formes algébriques*, Math. Ann. **37**
+* A. Capelli, _Sur les opérations dans la théorie des formes algébriques_, Math. Ann. *37*
   (1890), 1–37.
 * R. Howe and T. Umeda, *The Capelli identity, the double commutant theorem, and multiplicity-free
-  actions*, Math. Ann. **290** (1991), 565–619.
-* A. Molev, M. Nazarov, and G. Olshanski, *Yangians and classical Lie algebras*, §2.
+  actions*, Math. Ann. *290* (1991), 565–619.
+* A. Molev, M. Nazarov, and G. Olshanski, _Yangians and classical Lie algebras_, §2.
 -/
 
 public section
@@ -58,8 +66,9 @@ section AbstractCapelli
 
 variable {ι κ K A : Type*} [CommRing K] [Ring A] [Algebra K A]
 
-/-- For a fixed slot `r : Fin k`, reindexing the `r`-th commutator contribution by the transposition
-`swap 0 r.succ` collapses it to minus the `k × k` cofactor determinant whenever `a p = b₀`. -/
+/-- For a fixed slot {lean}`r : Fin k`, reindexing the {lean}`r`-th commutator contribution by the
+transposition {lean}`swap 0 r.succ` collapses it to minus the $`k \times k` cofactor determinant
+whenever $`a p = b_0`. -/
 private lemma sum_commutator_columnDet [DecidableEq ι] {k : ℕ} (X : Matrix ι κ A)
     (hXX : ∀ i s j t, Commute (X i s) (X j t))
     (a : Fin (k + 1) → ι) (b₀ : ι) (s' : Fin k → κ) (r : Fin k) :
@@ -110,8 +119,8 @@ private lemma sum_commutator_columnDet [DecidableEq ι] {k : ℕ} (X : Matrix ι
       (fun _ _ ↦ hXX _ _ _ _)]
   · simp [h]
 
-/-- Commutes `D b₀ s₀` past the `k × k` column determinant of `X`, splitting off the sum of
-single-factor commutator terms. -/
+/-- Commutes {lean}`D b₀ s₀` past the $`k \times k` column determinant of {lean}`X`, splitting off
+the sum of single-factor commutator terms. -/
 private lemma mul_columnDet_commutator [DecidableEq ι] [DecidableEq κ] {k : ℕ} (X D : Matrix ι κ A)
     (hDX : ∀ b t a s, D b t * X a s = X a s * D b t + if a = b ∧ s = t then 1 else 0)
     (a : Fin (k + 1) → ι) (b₀ : ι) (i : Fin (k + 1)) (s₀ : κ) (s' : Fin k → κ) :
@@ -141,8 +150,8 @@ private lemma mul_columnDet_commutator [DecidableEq ι] [DecidableEq κ] {k : �
       List.mem_ofFn.mpr ⟨r, by simp⟩
     simp [List.prod_eq_zero hz]
 
-/-- Evaluates the `s₀`-sum for a single slot `r : Fin k` by picking out `s₀ = s' r` and applying
-`sum_commutator_columnDet`. -/
+/-- Evaluates the $`s_0`-sum for a single slot {lean}`r : Fin k` by picking out $`s_0 = s' r` and
+applying {name}`sum_commutator_columnDet`. -/
 private lemma sum_commutator_columnDet_slot [DecidableEq ι] [Fintype κ] [DecidableEq κ] {k : ℕ}
     (X : Matrix ι κ A) (hXX : ∀ i s j t, Commute (X i s) (X j t))
     (a : Fin (k + 1) → ι) (b₀ : ι) (s' : Fin k → κ) (r : Fin k) :
@@ -162,8 +171,9 @@ private lemma sum_commutator_columnDet_slot [DecidableEq ι] [Fintype κ] [Decid
     (by simp)]
   simp
 
-/-- Sums all `k` commutator contributions across `(i, s₀, s')` to `-k` times the lower minor sum,
-which cancels the spectral-parameter shift `k` from the first-column Laplace expansion. -/
+/-- Sums all {lean}`k` commutator contributions across $`(i, s_0, s')` to $`-k` times the lower
+minor sum, which cancels the spectral-parameter shift {lean}`k` from the first-column Laplace
+expansion. -/
 private lemma sum_commutator_cancel [DecidableEq ι] [Fintype κ] [DecidableEq κ] {k : ℕ}
     (X D : Matrix ι κ A)
     (hXX : ∀ i s j t, Commute (X i s) (X j t))
@@ -203,8 +213,8 @@ private lemma sum_commutator_cancel [DecidableEq ι] [Fintype κ] [DecidableEq �
   rw [smul_comm, ← mul_assoc]; congr 1
   by_cases hp : a p = b 0 <;> simp [hp, nsmul_eq_mul, mul_assoc]
 
-/-- Reassembles the leading first-column expansion terms over `(s₀, s')` into the sum over
-`s : Fin (k + 1) → κ` via `Fin.consEquiv` and `columnDet_succ_column_zero`. -/
+/-- Reassembles the leading first-column expansion terms over $`(s_0, s')` into the sum over $`s` of
+type {lean}`Fin (k + 1) → κ` via {name}`Fin.consEquiv` and {name}`columnDet_succ_column_zero`. -/
 private lemma sum_columnDet_succ_mul_list_prod [Fintype κ] {k : ℕ} (X D : Matrix ι κ A)
     (a b : Fin (k + 1) → ι) :
     ∑ i : Fin (k + 1), (-1 : ℤ) ^ i.val •
@@ -232,10 +242,11 @@ private lemma sum_columnDet_succ_mul_list_prod [Fintype κ] {k : ℕ} (X D : Mat
   · rw [List.ofFn_succ, List.prod_cons]
     simp only [Fin.consEquiv_apply, Fin.cons_zero, Fin.cons_succ]
 
-/-- **The abstract Capelli identity (rectangular / minor form).** If `X, D : Matrix ι κ A` satisfy
-the canonical commutation relations (`hXX`, `hDX`), then any `k × k` quantum minor of the
-polarization matrix `X * Dᵀ` at spectral parameter `k - 1` equals the sum over `s : Fin k → κ` of
-the `X`-minor on columns `s` multiplied on the right by the ordered product of the `D`-entries. -/
+/-- *The abstract Capelli identity (rectangular / minor form).* If $`X, D` of type
+{forward_lean}`Matrix ι κ A` satisfy the canonical commutation relations ({lean}`hXX`, {lean}`hDX`),
+then any $`k \times k` quantum minor of the polarization matrix $`X \cdot D^T` at spectral parameter
+$`k - 1` equals the sum over $`s : \operatorname{Fin}(k) \to \kappa` of the {lean}`X`-minor on
+columns $`s` multiplied on the right by the ordered product of the {lean}`D`-entries. -/
 theorem quantumMinor_mul_transpose_eq_sum [DecidableEq ι] [Fintype κ] [DecidableEq κ]
     (X D : Matrix ι κ A)
     (hXX : ∀ i s j t, Commute (X i s) (X j t))
@@ -264,7 +275,8 @@ theorem quantumMinor_mul_transpose_eq_sum [DecidableEq ι] [Fintype κ] [Decidab
     rw [sum_columnDet_succ_mul_list_prod, sum_commutator_cancel X D hXX]
     abel
 
-/-- When `Fintype.card κ < k`, the `k × k` Capelli determinant of `X * Dᵀ` vanishes. -/
+/-- When {lean}`Fintype.card κ < k`, the $`k \times k` Capelli determinant of $`X \cdot D^T`
+vanishes. -/
 theorem quantumMinor_mul_transpose_eq_zero_of_card_lt [DecidableEq ι] [Fintype κ] [DecidableEq κ]
     (X D : Matrix ι κ A)
     (hXX : ∀ i s j t, Commute (X i s) (X j t))
@@ -277,9 +289,9 @@ theorem quantumMinor_mul_transpose_eq_zero_of_card_lt [DecidableEq ι] [Fintype 
     hk.not_ge (by simpa using Fintype.card_le_of_injective s hinj)
   rw [columnDet_submatrix_eq_zero_of_not_injective X hXX a hnotinj, zero_mul]
 
-/-- **The abstract Capelli identity (square form).** For square `n × n` matrices `X, D` satisfying
-the canonical commutation relations (`hXX`, `hDD`, `hDX`), the Capelli determinant of `X * Dᵀ`
-equals `X.columnDet * D.columnDet`. -/
+/-- *The abstract Capelli identity (square form).* For square $`n \times n` matrices $`X, D`
+satisfying the canonical commutation relations ({lean}`hXX`, {lean}`hDD`, {lean}`hDX`), the Capelli
+determinant of $`X \cdot D^T` equals {lean}`X.columnDet * D.columnDet`. -/
 theorem quantumMinor_mul_transpose_eq_columnDet_mul_columnDet {n : ℕ}
     (X D : Matrix (Fin n) (Fin n) A)
     (hXX : ∀ i s j t, Commute (X i s) (X j t))
@@ -310,10 +322,11 @@ end AbstractCapelli
 
 section MvPolynomialCapelli
 
-/-- **The classical Capelli identity on `MvPolynomial (Fin n × Fin n) K`.** Let
-`E a b = ∑ s, LinearMap.mulLeft K (X (a, s)) ∘ₗ (pderiv (b, s)).toLinearMap` be the matrix of
-polarization operators. Then the Capelli determinant `E.quantumMinor (n - 1) id id` equals
-multiplication by `det (X_{i,j})` composed with the column determinant of `(∂ / ∂ X_{i,j})`. -/
+/-- *The classical Capelli identity on {lean}`MvPolynomial (Fin n × Fin n) K`.* Let
+$`E(a, b) = \sum_s \operatorname{mulLeft}_K(X(a, s)) \circ \operatorname{pderiv}(b, s)` be the
+matrix of polarization operators. Then the Capelli determinant
+$`\operatorname{quantumMinor}(E, n - 1, \operatorname{id}, \operatorname{id})` equals multiplication
+by $`\det (X_{i,j})` composed with the column determinant of $`(\partial / \partial X_{i,j})`. -/
 theorem quantumMinor_mulLeft_X_mul_transpose_pderiv_eq_mulLeft_det_comp_columnDet
     {K : Type*} [CommRing K] {n : ℕ} :
     ((of fun i s : Fin n ↦

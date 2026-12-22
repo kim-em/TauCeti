@@ -12,26 +12,30 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.Multiplicity
 import TauCeti.Algebra.Lie.Weights.Multiplicity
 import TauCeti.Data.Nat.Choose.Basic
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Dimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The numerical CAR isotypic decomposition
 
-The left-regular Clifford algebra for the trace form on `M_N` is already known to be isotypic of
-type `glIrreducible N (glHalfStaircase K N)`.  Its top weight space is one-dimensional in the
-named irreducible and has dimension `2 ^ (N * (N + 1) / 2)` in the CAR module.  This file turns
-those two facts into the numerical multiplicity, the dimension of the simple type, and the
-resulting direct-sum decomposition.
+The left-regular Clifford algebra for the trace form on $`M_N` is already known to be isotypic of
+type $`\operatorname{glIrreducible}(N, \operatorname{glHalfStaircase}(K, N))`. Its top weight space
+is one-dimensional in the named irreducible and has dimension $`2^{N \cdot (N + 1) / 2}` in the CAR
+module. This file turns those two facts into the numerical multiplicity, the dimension of the simple
+type, and the resulting direct-sum decomposition.
 
 ## Main results
 
-* `isotypicMultiplicity_glIrreducible_car`: the CAR multiplicity is
-  `2 ^ (N * (N + 1) / 2)`.
-* `finrank_glIrreducible_glHalfStaircase`: the named simple carrier has dimension
-  `2 ^ (N * (N - 1) / 2)`.
-* `nonempty_lieModuleEquiv_directSum_glIrreducible_car`: the left-regular CAR module is the
-  direct sum of the stated number of copies of that simple carrier.
+* {forward (full := TauCeti.isotypicMultiplicity_glIrreducible_car)}`isotypicMultiplicity_glIrreducible_car`:
+  the CAR multiplicity is $`2^{N \cdot (N + 1) / 2}`.
+* {forward (full := TauCeti.finrank_glIrreducible_glHalfStaircase)}`finrank_glIrreducible_glHalfStaircase`:
+  the named simple carrier has dimension $`2^{N \cdot (N - 1) / 2}`.
+* {forward (full := TauCeti.nonempty_lieModuleEquiv_directSum_glIrreducible_car)}`nonempty_lieModuleEquiv_directSum_glIrreducible_car`:
+  the left-regular CAR module is the direct sum of the stated number of copies of that simple
+  carrier.
 
-The mathematical decomposition is the `gl_N` instance described by Panyushev, *The exterior
+The mathematical decomposition is the $`gl_N` instance described by Panyushev, *The exterior
 algebra and "spin" of an orthogonal g-module*, Proposition 2.4 and Example 2.5(1).
 -/
 
@@ -48,7 +52,7 @@ noncomputable section
 /-! ### Multiplicity and simple dimension -/
 
 /-- The half-staircase simple occurs in the left-regular CAR module with multiplicity
-`2 ^ (N * (N + 1) / 2)`. -/
+$`2^{N \cdot (N + 1) / 2}`. -/
 @[simp]
 theorem isotypicMultiplicity_glIrreducible_car
     (K : Type*) [Field K] [CharZero K] [IsAlgClosed K] (N : ℕ) :
@@ -70,7 +74,7 @@ theorem isotypicMultiplicity_glIrreducible_car
           (isGlDominantIntegral_glHalfStaircase (F := K) N))
     _ = _ := finrank_weightSpace_glHalfStaircase_car N
 
-/-- The half-staircase simple has dimension `2 ^ (N * (N - 1) / 2)`. -/
+/-- The half-staircase simple has dimension $`2^{N \cdot (N - 1) / 2}`. -/
 @[simp]
 theorem finrank_glIrreducible_glHalfStaircase
     (K : Type*) [Field K] [CharZero K] [IsAlgClosed K] (N : ℕ) :
@@ -101,7 +105,7 @@ theorem finrank_glIrreducible_glHalfStaircase
 /-! ### The direct-sum endpoint -/
 
 /-- The left-regular CAR module is the direct sum of
-`2 ^ (N * (N + 1) / 2)` copies of the half-staircase simple. -/
+$`2^{N \cdot (N + 1) / 2}` copies of the half-staircase simple. -/
 theorem nonempty_lieModuleEquiv_directSum_glIrreducible_car
     (K : Type*) [Field K] [CharZero K] [IsAlgClosed K] (N : ℕ) :
     Nonempty ((CliffordAlgebra (traceQuadraticForm K (Fin N))) ≃ₗ⁅K, Matrix (Fin N) (Fin N) K⁆

@@ -9,14 +9,16 @@ public import TauCeti.Algebra.Lie.Basis.StructureConst
 public import TauCeti.Algebra.Lie.Heisenberg.Basic
 import Mathlib.Tactic.FinCases
 
+set_option doc.verso true
+
 /-!
 # Structure constants of the Heisenberg Lie algebra
 
-In the standard basis `x, y, z` of the Heisenberg Lie algebra (`TauCeti.heisenbergBasis`), the
-only nonzero brackets of basis vectors are `⁅x, y⁆ = z` and `⁅y, x⁆ = -z`. So the structure
-constants (`Module.Basis.lieStructureConst`) are `c x y z = 1`, `c y x z = -1` and `0` otherwise:
-they are integers of absolute value at most `1`, and lie in `D⁻¹ℤ` with numerators at most `1` for
-`D = 1`.
+In the standard basis $`x, y, z` of the Heisenberg Lie algebra ({name}`TauCeti.heisenbergBasis`),
+the only nonzero brackets of basis vectors are $`[x, y] = z` and $`[y, x] = -z`. So the structure
+constants ({name}`Module.Basis.lieStructureConst`) are $`c(x, y, z) = 1`, $`c(y, x, z) = -1` and
+$`0` otherwise: they are integers of absolute value at most $`1`, and lie in $`D^{-1}\mathbb{Z}`
+with numerators at most $`1` for $`D = 1`.
 -/
 
 public section
@@ -25,8 +27,8 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R]
 
-/-- **The structure constants of the Heisenberg Lie algebra** in its standard basis `x, y, z`:
-`c x y z = 1`, `c y x z = -1`, and all others vanish. -/
+/-- *The structure constants of the Heisenberg Lie algebra* in its standard basis $`x, y, z`:
+$`c(x, y, z) = 1`, $`c(y, x, z) = -1`, and all others vanish. -/
 theorem lieStructureConst_heisenbergBasis (i j l : Fin 3) :
     (heisenbergBasis R).lieStructureConst i j l =
       if i = 0 ∧ j = 1 ∧ l = 2 then 1 else if i = 1 ∧ j = 0 ∧ l = 2 then -1 else 0 := by

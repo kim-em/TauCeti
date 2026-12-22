@@ -10,24 +10,27 @@ public import TauCeti.Algebra.Lie.E7.Minuscule.BaseChange
 public import TauCeti.Algebra.Lie.Presentation.MinusculeWeightTable.RankOne.Coordinate
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.RootSubgroup.Basic
 
+set_option doc.verso true
+
 /-!
 # The algebraic rank-one action in the E₇ minuscule representation
 
-The algebraic `SL₂ → GL₅₆` block representation of the E₇ weight table agrees with the
-existing rank-one map on field-valued points. Its upper and lower additive subgroups
-have exactly the numbered positive and negative root parameters of the minuscule carrier.
-These comparisons hold over arbitrary commutative rings, before any recognition of that
+The algebraic $`\operatorname{SL}_2 \to \operatorname{GL}_{56}` block representation of the E₇
+weight table agrees with the existing rank-one map on field-valued points. Its upper and lower
+additive subgroups have exactly the numbered positive and negative root parameters of the minuscule
+carrier. These comparisons hold over arbitrary commutative rings, before any recognition of that
 carrier as the pinned simply connected group.
 
 The block representation is a closed immersion by
-`MinusculeWeightTable.isClosedImmersion_sl2BlockGroupScheme` and
-`DynkinType.exists_e7MinusculeWeight_apply_eq_neg_one`. Its factorization through the
-carrier over a general base ring is not asserted here.
+{name (full := TauCeti.MinusculeWeightTable.isClosedImmersion_sl2BlockGroupScheme)}`MinusculeWeightTable.isClosedImmersion_sl2BlockGroupScheme`
+and
+{name (full := TauCeti.DynkinType.exists_e7MinusculeWeight_apply_eq_neg_one)}`DynkinType.exists_e7MinusculeWeight_apply_eq_neg_one`.
+Its factorization through the carrier over a general base ring is not asserted here.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
-* R. W. Carter, *Simple Groups of Lie Type*, Chapter 6.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
+* R. W. Carter, _Simple Groups of Lie Type_, Chapter 6.
 -/
 
 public section
@@ -98,8 +101,9 @@ private theorem sl2BlockCoordinateMap_comp_rootSubgroupCoordinateMap
     pointToGeneralLinear_mapDomain_rootSubgroupToBaseChangeCoordinateMap_eq_rootSubgroupPoints
       R k A q
 
-/-- Restricting the algebraic rank-one representation along the upper root of `SL₂`
-is the positive numbered root morphism of the specialized carrier, inside `GL₅₆`. -/
+/-- Restricting the algebraic rank-one representation along the upper root of $`\operatorname{SL}_2`
+is the positive numbered root morphism of the specialized carrier, inside $`\operatorname{GL}_{56}`.
+-/
 @[simp]
 theorem sl2BlockCoordinateMap_comp_upper_rootSubgroupCoordinateMap :
     weightTable.sl2BlockCoordinateMap R i ≫
@@ -108,8 +112,9 @@ theorem sl2BlockCoordinateMap_comp_upper_rootSubgroupCoordinateMap :
   sl2BlockCoordinateMap_comp_rootSubgroupCoordinateMap R i (.inl i) _
     (pointsMulEquiv_sl2BlockCoordinateMap_upper R i)
 
-/-- Restricting the algebraic rank-one representation along the lower root of `SL₂`
-is the negative numbered root morphism of the specialized carrier, inside `GL₅₆`. -/
+/-- Restricting the algebraic rank-one representation along the lower root of $`\operatorname{SL}_2`
+is the negative numbered root morphism of the specialized carrier, inside $`\operatorname{GL}_{56}`.
+-/
 @[simp]
 theorem sl2BlockCoordinateMap_comp_lower_rootSubgroupCoordinateMap :
     weightTable.sl2BlockCoordinateMap R i ≫

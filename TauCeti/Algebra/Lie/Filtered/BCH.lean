@@ -10,28 +10,36 @@ public import TauCeti.Algebra.Lie.Filtered.Exponential
 public import TauCeti.Algebra.Lie.Filtered.Module
 public import TauCeti.Algebra.Lie.Graded.CompletedBCHGroup
 public import TauCeti.RingTheory.FilteredAlgebra.Action.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # BCH actions on filtered coefficients
 
-A filtration-raising action of a positively graded Lie algebra integrates to the
-completed BCH group. At order `k` a product of `k + 1` Lie operators vanishes,
-so the associative exponential respects multiplication in the truncated BCH group.
-The finite actions commute with truncation and therefore act on the completion.
-For an action by derivations, this gives algebra automorphisms, including for
-noncommutative coefficient algebras. Use `PositiveDegrees.completedBCHAction` for
-modules and `AlgFiltration.completedBCHAction` for algebras. Each is faithful if
-the coefficient filtration detects the Lie action, possibly at an order above the one
-at which a Lie element first survives.
+A filtration-raising action of a positively graded Lie algebra integrates to the completed BCH
+group. At order $`k` a product of $`k + 1` Lie operators vanishes, so the associative exponential
+respects multiplication in the truncated BCH group. The finite actions commute with truncation and
+therefore act on the completion. For an action by derivations, this gives algebra automorphisms,
+including for noncommutative coefficient algebras. Use
+{forward (full := TauCeti.PositiveDegrees.completedBCHAction)}`PositiveDegrees.completedBCHAction`
+for modules and
+{forward (full := TauCeti.AlgFiltration.completedBCHAction)}`AlgFiltration.completedBCHAction` for
+algebras. Each is faithful if the coefficient filtration detects the Lie action, possibly at an
+order above the one at which a Lie element first survives.
 
-Adapted from `Mei/Algebra/Lie/Filtered/BCH.lean` in
+Adapted from [Mei/Algebra/Lie/Filtered/BCH.lean][BCH] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
-The filtration detection criterion and the scalar comparison follow
-`Mei/Algebra/Lie/Filtered/Faithful.lean` and `Mei/Algebra/Lie/Filtered/RestrictScalars.lean`
-at the same revision.
-See also T. Mandel, *Scattering diagrams, theta functions, and refined tropical curve counts*,
-§2.1, for the action of the completed group on coefficients.
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0). The filtration detection
+criterion and the scalar comparison follow [Mei/Algebra/Lie/Filtered/Faithful.lean][Faithful] and
+[Mei/Algebra/Lie/Filtered/RestrictScalars.lean][RestrictScalars] at the same revision. See also T.
+Mandel, _Scattering diagrams, theta functions, and refined tropical curve counts_, §2.1, for the
+action of the completed group on coefficients.
+
+[BCH]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Algebra/Lie/Filtered/BCH.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
+[Faithful]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Algebra/Lie/Filtered/Faithful.lean
+[RestrictScalars]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Algebra/Lie/Filtered/RestrictScalars.lean
 -/
 
 public noncomputable section
@@ -95,7 +103,7 @@ def truncatedBCHAction (k : ℕ) :
     simpa only [← truncatedExpLieAction_toLinearMap, LinearEquiv.coe_toLinearMap,
       mul_apply_eq_comp] using hm
 
-/-- The order-`k` action is the finite exponential of the order-`k` logarithm. -/
+/-- The order-{lean}`k` action is the finite exponential of the order-{lean}`k` logarithm. -/
 @[simp]
 theorem truncatedBCHAction_apply (k : ℕ) (g : BCHGroup (d.truncatedLie ℒℚ k)) (m : M ⧸ F (k + 1)) :
     d.truncatedBCHAction ℒ F hF hF0 k g m =
@@ -143,7 +151,8 @@ def completedBCHAction : d.completedBCHGroup ℒℚ →* ((T).lim ≃ₗ[R] (T).
     (d.towerBCHAction_compatible ℒ F hF hF0)).comp
     (CompletedGroup.sectionsSubgroupEquiv (Gₜ)).toMonoidHom
 
-/-- In the order-`k` quotient, the completed action evaluates by the order-`k` BCH action. -/
+/-- In the order-{lean}`k` quotient, the completed action evaluates by the order-{lean}`k` BCH
+action. -/
 @[simp]
 theorem quotientsObjEquiv_coe_completedBCHAction (g : d.completedBCHGroup ℒℚ)
     (m : (T).lim) (k : ℕ) :
@@ -313,7 +322,8 @@ def completedBCHAction :
     d.completedBCHGroup ℒℚ →* (F.completion ≃ₐ[R] F.completion) :=
   F.completedAlgebraAction (F.truncatedBCHAction d ℒ) (F.truncatedBCHAction_compatible d ℒ)
 
-/-- The order-`k` component of the completed action is the finite action at order `k`. -/
+/-- The order-{lean}`k` component of the completed action is the finite action at order {lean}`k`.
+-/
 @[simp]
 theorem projection_completedBCHAction (g : d.completedBCHGroup ℒℚ) (a : F.completion) (k : ℕ) :
     F.projection k (F.completedBCHAction d ℒ g a) =

@@ -8,74 +8,90 @@ module
 public import TauCeti.Algebra.Lie.GeneralLinear.LowerBlockTriangular
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Induced.Basic
 public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Character
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The scalar holomorphic modules of `gl (m ⊕ n)`
+# The scalar holomorphic modules of $`gl (m \oplus n)`
 
-Let `𝔤 = gl (m ⊕ n) R`, let `𝔮 = 𝔨 ⊕ 𝔭⁻` be its block lower triangular subalgebra of matrices
-`[[A, 0], [C, D]]` (`TauCeti.lowerBlockTriangularSubalgebra`), and `𝔭⁺` its upper right block
-subalgebra of matrices `[[0, X], [0, 0]]` (`TauCeti.upperRightBlockSubalgebra`). For `a, b : R`
-the **scalar holomorphic module** `D(a, b)` (`TauCeti.ScalarHolomorphicModule R m n a b`) is the
-module induced from the character `[[A, 0], [C, D]] ↦ a tr A + b tr D` of `𝔮`
-(`TauCeti.lowerBlockTriangularCharacter`):
+Let $`\mathfrak{g} = gl (m \oplus n) R`, let $`\mathfrak{q} = \mathfrak{k} \oplus \mathfrak{p}^-` be
+its block lower triangular subalgebra of matrices $`[[A, 0], [C, D]]`
+({name}`TauCeti.lowerBlockTriangularSubalgebra`), and $`\mathfrak{p}^+` its upper right block
+subalgebra of matrices $`[[0, X], [0, 0]]` ({name}`TauCeti.upperRightBlockSubalgebra`). For
+$`a, b : R` the *scalar holomorphic module* $`D(a, b)` ({forward}`TauCeti.ScalarHolomorphicModule`
+of $`R`, $`m`, $`n`, $`a`, $`b`) is the module induced from the character
+$`[[A, 0], [C, D]] \mapsto a tr A + b tr D` of $`\mathfrak{q}`
+({name}`TauCeti.lowerBlockTriangularCharacter`):
 
-`D(a, b) = U(𝔤) ⊗_{U(𝔮)} R_{a, b}`.
+$`D(a, b) = U(\mathfrak{g}) \otimes_{U(\mathfrak{q})} R_{a, b}`.
 
-It is presented as the cyclic module `U(𝔤) ⧸ U(𝔤) {ι x - χ x | x ∈ 𝔮}`, with generator
-`v = TauCeti.scalarHolomorphicGenerator R m n a b`, the class of `1`; the comparison with the
-tensor product is `TauCeti.balancedExtensionEquivScalarHolomorphicModule`. The block diagonal
-`[[A, 0], [0, D]]` acts on `v` by the scalar `a tr A + b tr D`, and the lower left block `𝔭⁻` kills
-it.
+It is presented as the cyclic module
+$`U(\mathfrak{g}) / U(\mathfrak{g}) \{\iota x - \chi x \mid x \in \mathfrak{q}\}`, with generator
+$`v` = {forward_lean}`TauCeti.scalarHolomorphicGenerator R m n a b`, the class of $`1`; the
+comparison with the tensor product is
+{forward}`TauCeti.balancedExtensionEquivScalarHolomorphicModule`. The block diagonal
+$`[[A, 0], [0, D]]` acts on $`v` by the scalar $`a \operatorname{tr} A + b \operatorname{tr} D`, and
+the lower left block $`\mathfrak{p}^-` kills it.
 
-For the unitary group `U(p, q)`, with `𝔤 = gl (p ⊕ q) ℂ`, `𝔨 = gl p ⊕ gl q` the complexified Lie
-algebra of `K = U(p) × U(q)` and `𝔭⁺` the holomorphic tangent space, this is the generalized Verma
-module `U(𝔤) ⊗_{U(𝔨 ⊕ 𝔭⁻)} W` of a one-dimensional `K`-type `W`, on which `𝔭⁻` acts trivially:
-the module `D(κ)` of Eischen–Harris–Li–Skinner, §4.4.1, for `W = W_κ∨` the character with weight
-`(a, …, a; b, …, b)`. On `U(n, n)` the scalar module `D²(m, χ₀)` of EHLS §4.4.2 is the case
-whose generating type is the dual `W_Λ∨` of the character with label
-`Λ = (m - a_χ, …; -m + b_χ, …)`, that is `(a, b) = (-m + a_χ, m - b_χ)`. In the holomorphic
-discrete series range of `(a, b)` these are the Harish-Chandra modules of holomorphic discrete
-series; nothing here assumes such a positivity condition.
+For the unitary group $`U(p, q)`, with $`\mathfrak{g} = gl (p \oplus q) \mathbb{C}`,
+$`\mathfrak{k} = gl p \oplus gl q` the complexified Lie algebra of $`K = U(p) \times U(q)` and
+$`\mathfrak{p}^+` the holomorphic tangent space, this is the generalized Verma module
+$`U(\mathfrak{g}) \otimes_{U(\mathfrak{k} \oplus \mathfrak{p}^-)} W` of a one-dimensional $`K`-type
+$`W`, on which $`\mathfrak{p}^-` acts trivially: the module $`D(\kappa)` of
+Eischen–Harris–Li–Skinner, §4.4.1, for $`W = W_{\kappa}\lor` the character with weight
+$`(a, \ldots, a; b, \ldots, b)`. On $`U(n, n)` the scalar module $`D^2(m, \chi_0)` of EHLS §4.4.2 is
+the case whose generating type is the dual $`W_{\Lambda}\lor` of the character with label
+$`\Lambda = (m - a_{\chi}, \ldots; -m + b_{\chi}, \ldots)`, that is
+$`(a, b) = (-m + a_{\chi}, m - b_{\chi})`. In the holomorphic discrete series range of $`(a, b)`
+these are the Harish-Chandra modules of holomorphic discrete series; nothing here assumes such a
+positivity condition.
 
 The two results are the universal property and the Poincaré–Birkhoff–Witt structure.
 
-* A vector `w` of a `𝔤`-module on which each `[[A, 0], [C, D]]` acts by `a tr A + b tr D` is the
-  image of `v` under a unique homomorphism of `𝔤`-modules `D(a, b) → N`
-  (`TauCeti.existsUnique_lieModuleHom_apply_scalarHolomorphicGenerator`). Such a homomorphism is
-  determined by the image of `v` (`TauCeti.scalarHolomorphicModule_lieModuleHom_ext`).
-* Since `𝔤 = 𝔭⁺ ⊕ 𝔮`, `D(a, b)` is a free `U(𝔭⁺)`-module of rank one on `v`: `y ↦ y · v` is a
-  linear equivalence `U(𝔭⁺) ≃ D(a, b)`
-  (`TauCeti.universalEnvelopingEquivScalarHolomorphicModule`). In particular `v ≠ 0` over a
-  nontrivial ring, and every power of a nonzero element of `𝔭⁺` acts nontrivially on `v` over a
-  domain. As `𝔭⁺` is abelian, `U(𝔭⁺)` is the polynomial ring on the entries of the upper right
-  block.
+* A vector $`w` of a $`\mathfrak{g}`-module on which each $`[[A, 0], [C, D]]` acts by
+  $`a \operatorname{tr} A + b \operatorname{tr} D` is the image of $`v` under a unique homomorphism
+  of $`\mathfrak{g}`-modules $`D(a, b) \to N`
+  ({forward}`TauCeti.existsUnique_lieModuleHom_apply_scalarHolomorphicGenerator`). Such a
+  homomorphism is determined by the image of $`v`
+  ({forward}`TauCeti.scalarHolomorphicModule_lieModuleHom_ext`).
+* Since $`\mathfrak{g} = \mathfrak{p}^+ \oplus \mathfrak{q}`, $`D(a, b)` is a free
+  $`U(\mathfrak{p}^+)`-module of rank one on $`v`: $`y \mapsto y \cdot v` is a linear equivalence
+  $`U(\mathfrak{p}^+) \simeq D(a, b)`
+  ({forward}`TauCeti.universalEnvelopingEquivScalarHolomorphicModule`). In particular $`v \ne 0`
+  over a nontrivial ring, and every power of a nonzero element of $`\mathfrak{p}^+` acts
+  nontrivially on $`v` over a domain. As $`\mathfrak{p}^+` is abelian, $`U(\mathfrak{p}^+)` is the
+  polynomial ring on the entries of the upper right block.
 
 ## Main definitions
 
-* `TauCeti.scalarHolomorphicIdeal R m n a b`: the left ideal of `U(𝔤)` generated by the elements
-  `ι x - χ x`, for `x ∈ 𝔮`.
-* `TauCeti.ScalarHolomorphicModule R m n a b`: the quotient `D(a, b)` of `U(𝔤)` by this ideal.
-* `TauCeti.scalarHolomorphicGenerator R m n a b`: its generator `v`.
-* `TauCeti.universalEnvelopingEquivScalarHolomorphicModule`: the equivalence `U(𝔭⁺) ≃ D(a, b)`,
-  `y ↦ y · v`.
-* `TauCeti.balancedExtensionEquivScalarHolomorphicModule`: the comparison with the tensor product
-  `U(𝔤) ⊗_{U(𝔮)} R_{a, b}`.
+* {forward}`TauCeti.scalarHolomorphicIdeal` of $`R`, $`m`, $`n`, $`a`, $`b`: the left ideal of
+  $`U(\mathfrak{g})` generated by the elements $`\iota x - \chi x`, for $`x \in \mathfrak{q}`.
+* {forward}`TauCeti.ScalarHolomorphicModule` of $`R`, $`m`, $`n`, $`a`, $`b`: the quotient
+  $`D(a, b)` of $`U(\mathfrak{g})` by this ideal.
+* {forward}`TauCeti.scalarHolomorphicGenerator` of $`R`, $`m`, $`n`, $`a`, $`b`: its generator $`v`.
+* {forward}`TauCeti.universalEnvelopingEquivScalarHolomorphicModule`: the equivalence
+  $`U(\mathfrak{p}^+) \simeq D(a, b)`, $`y \mapsto y \cdot v`.
+* {forward}`TauCeti.balancedExtensionEquivScalarHolomorphicModule`: the comparison with the tensor
+  product $`U(\mathfrak{g}) \otimes_{U(\mathfrak{q})} R_{a, b}`.
 
 ## Main results
 
-* `TauCeti.lie_fromBlocks_scalarHolomorphicGenerator`: `[[A, 0], [C, D]]` acts on `v` by
-  `a tr A + b tr D`; in particular the lower left block kills it
-  (`TauCeti.lie_fromBlocks_zero_zero_zero_scalarHolomorphicGenerator`).
-* `TauCeti.existsUnique_lieModuleHom_apply_scalarHolomorphicGenerator`: the universal property.
-* `TauCeti.map_incl_smul_scalarHolomorphicGenerator_eq_zero_iff`: `y · v = 0` only for `y = 0` in
-  `U(𝔭⁺)`.
-* `TauCeti.scalarHolomorphicGenerator_ne_zero`: the module is nonzero over a nontrivial ring.
+* {forward}`TauCeti.lie_fromBlocks_scalarHolomorphicGenerator`: $`[[A, 0], [C, D]]` acts on $`v` by
+  $`a \operatorname{tr} A + b \operatorname{tr} D`; in particular the lower left block kills it
+  ({forward}`TauCeti.lie_fromBlocks_zero_zero_zero_scalarHolomorphicGenerator`).
+* {forward}`TauCeti.existsUnique_lieModuleHom_apply_scalarHolomorphicGenerator`: the universal
+  property.
+* {forward}`TauCeti.map_incl_smul_scalarHolomorphicGenerator_eq_zero_iff`: $`y \cdot v = 0` only for
+  $`y = 0` in $`U(\mathfrak{p}^+)`.
+* {forward}`TauCeti.scalarHolomorphicGenerator_ne_zero`: the module is nonzero over a nontrivial
+  ring.
 
 ## References
 
-* E. Eischen, M. Harris, J.-S. Li and C. Skinner, *p-adic L-functions for unitary groups*,
+* E. Eischen, M. Harris, J.-S. Li and C. Skinner, _p-adic L-functions for unitary groups_,
   Forum Math. Pi 8 (2020), §4.4.1, (88)–(91), §4.4.2, (92), and Lemma 4.4.4.
-* A. W. Knapp, *Representation Theory of Semisimple Groups: An Overview Based on Examples*,
+* A. W. Knapp, _Representation Theory of Semisimple Groups: An Overview Based on Examples_,
   Princeton University Press, 1986, §VI.4.
 -/
 
@@ -92,14 +108,15 @@ variable (R : Type*) [CommRing R] (m n : Type*) [Fintype m] [Fintype n] [Decidab
 
 local notation "U" => _root_.UniversalEnvelopingAlgebra R (Matrix (m ⊕ n) (m ⊕ n) R)
 
-/-- The left ideal of `U(gl (m ⊕ n))` generated by the elements `ι x - (a tr A + b tr D)` for the
-block lower triangular matrices `x = [[A, 0], [C, D]]`. -/
+/-- The left ideal of $`U(gl (m \oplus n))` generated by the elements $`\iota x - (a tr A + b tr D)`
+for the block lower triangular matrices $`x = [[A, 0], [C, D]]`. -/
 noncomputable def scalarHolomorphicIdeal : Submodule U U :=
   Submodule.span U (Set.range fun x : lowerBlockTriangularSubalgebra R m n ↦
     _root_.UniversalEnvelopingAlgebra.ι R (x : Matrix (m ⊕ n) (m ⊕ n) R) -
       algebraMap R U (lowerBlockTriangularCharacter R m n a b x))
 
-/-- The scalar holomorphic ideal is generated by the elements `ι x - χ x`, for `x ∈ 𝔮`. -/
+/-- The scalar holomorphic ideal is generated by the elements $`\iota x - \chi x`, for
+$`x \in \mathfrak{q}`. -/
 theorem scalarHolomorphicIdeal_def :
     scalarHolomorphicIdeal R m n a b =
       Submodule.span U (Set.range fun x : lowerBlockTriangularSubalgebra R m n ↦
@@ -107,24 +124,27 @@ theorem scalarHolomorphicIdeal_def :
           algebraMap R U (lowerBlockTriangularCharacter R m n a b x)) :=
   (rfl)
 
-/-- **The scalar holomorphic module** `D(a, b)` of `gl (m ⊕ n) R`, induced from the character
-`[[A, 0], [C, D]] ↦ a tr A + b tr D` of the block lower triangular subalgebra: the cyclic module
-`U(gl (m ⊕ n)) ⧸ scalarHolomorphicIdeal R m n a b`, so that the projection, generator and
-universal property of `TauCeti.UniversalEnvelopingAlgebra.CyclicModule` apply to it. -/
+/-- *The scalar holomorphic module* $`D(a, b)` of $`gl (m \oplus n) R`, induced from the character
+$`[[A, 0], [C, D]] \mapsto a tr A + b tr D` of the block lower triangular subalgebra: the cyclic
+module $`U(gl(m \oplus n)) / \operatorname{scalarHolomorphicIdeal}(R, m, n, a, b)`, so that the
+projection, generator and universal property of
+{name}`TauCeti.UniversalEnvelopingAlgebra.CyclicModule` apply to it. -/
 abbrev ScalarHolomorphicModule : Type _ :=
   CyclicModule (scalarHolomorphicIdeal R m n a b)
 
-/-- **The generator** `v` of the scalar holomorphic module, the class of `1`. -/
+/-- *The generator* $`v` of the scalar holomorphic module, the class of $`1`. -/
 noncomputable abbrev scalarHolomorphicGenerator : ScalarHolomorphicModule R m n a b :=
   cyclicGenerator (scalarHolomorphicIdeal R m n a b)
 
 local notation "Φ" => RingHomClass.toRingHom
   (UniversalEnvelopingAlgebra.map R (LieSubalgebra.incl (lowerBlockTriangularSubalgebra R m n)))
 
-/-- **The scalar holomorphic module as a tensor product**: `U(𝔤) ⊗_{U(𝔮)} R_{a, b}`, the extension
-of scalars along `U(𝔮) → U(𝔤)` of `R` with `U(𝔮)` acting through the character, is isomorphic as
-a `U(𝔤)`-module to `D(a, b)`. It sends `u ⊗ c` to `c • [u]`
-(`balancedExtensionEquivScalarHolomorphicModule_tmul`), and `1 ⊗ 1` to the generator. -/
+/-- *The scalar holomorphic module as a tensor product*:
+$`U(\mathfrak{g}) \otimes_{U(\mathfrak{q})} R_{a, b}`, the extension of scalars along
+$`U(\mathfrak{q}) \to U(\mathfrak{g})` of {lean}`R` with $`U(\mathfrak{q})` acting through the
+character, is isomorphic as a $`U(\mathfrak{g})`-module to $`D(a, b)`. It sends $`u \otimes c` to
+$`c \cdot [u]` ({forward}`balancedExtensionEquivScalarHolomorphicModule_tmul`), and $`1 \otimes 1`
+to the generator. -/
 noncomputable def balancedExtensionEquivScalarHolomorphicModule :
     letI := (lowerBlockTriangularCharacter R m n a b).envelopingModule
     BalancedExtension Φ R ≃ₗ[U] ScalarHolomorphicModule R m n a b :=
@@ -134,7 +154,7 @@ noncomputable def balancedExtensionEquivScalarHolomorphicModule :
       (cyclicMk (scalarHolomorphicIdeal R m n a b)).quotKerEquivOfSurjective
         (cyclicMk_surjective _)
 
-/-- The tensor product comparison sends `u ⊗ c` to `c • [u]`. -/
+/-- The tensor product comparison sends $`u \otimes c` to $`c \cdot [u]`. -/
 @[simp]
 theorem balancedExtensionEquivScalarHolomorphicModule_tmul (u : U) (c : R) :
     letI := (lowerBlockTriangularCharacter R m n a b).envelopingModule
@@ -145,7 +165,7 @@ theorem balancedExtensionEquivScalarHolomorphicModule_tmul (u : U) (c : R) :
     LieSubalgebra.balancedExtensionEquivQuotient_tmul, - Submodule.Quotient.mk_smul,
     LinearMap.map_smul_of_tower]
 
-/-- The tensor product comparison sends `1 ⊗ 1` to the generator. -/
+/-- The tensor product comparison sends $`1 \otimes 1` to the generator. -/
 theorem balancedExtensionEquivScalarHolomorphicModule_tmul_one_one :
     letI := (lowerBlockTriangularCharacter R m n a b).envelopingModule
     balancedExtensionEquivScalarHolomorphicModule R m n a b (BalancedExtension.tmul Φ 1 1) =
@@ -155,14 +175,14 @@ theorem balancedExtensionEquivScalarHolomorphicModule_tmul_one_one :
 
 variable {R m n a b}
 
-/-- A block lower triangular matrix `x` acts on the generator by the scalar `χ x`. -/
+/-- A block lower triangular matrix {lean}`x` acts on the generator by the scalar $`\chi x`. -/
 theorem lie_scalarHolomorphicGenerator_of_mem (x : lowerBlockTriangularSubalgebra R m n) :
     ⁅(x : Matrix (m ⊕ n) (m ⊕ n) R), scalarHolomorphicGenerator R m n a b⁆ =
       lowerBlockTriangularCharacter R m n a b x • scalarHolomorphicGenerator R m n a b :=
   lie_cyclicGenerator_eq_smul_of_sub_mem _ (Submodule.subset_span ⟨x, rfl⟩)
 
-/-- **The generator has the scalar type `(a, b)`**: `[[A, 0], [C, D]]` acts on it by
-`a tr A + b tr D`. -/
+/-- *The generator has the scalar type $`(a, b)`*: $`[[A, 0], [C, D]]` acts on it by
+$`a \operatorname{tr} A + b \operatorname{tr} D`. -/
 @[simp]
 theorem lie_fromBlocks_scalarHolomorphicGenerator (A : Matrix m m R) (C : Matrix n m R)
     (D : Matrix n n R) :
@@ -171,7 +191,8 @@ theorem lie_fromBlocks_scalarHolomorphicGenerator (A : Matrix m m R) (C : Matrix
   rw [← lowerBlockTriangularCharacter_fromBlocks a b A C D]
   exact lie_scalarHolomorphicGenerator_of_mem ⟨_, _⟩
 
-/-- **`𝔭⁻` kills the generator**: the lower left block `[[0, 0], [C, 0]]` acts on it by zero. -/
+/-- *$`\mathfrak{p}^-` kills the generator*: the lower left block $`[[0, 0], [C, 0]]` acts on it by
+zero. -/
 theorem lie_fromBlocks_zero_zero_zero_scalarHolomorphicGenerator (C : Matrix n m R) :
     ⁅(fromBlocks 0 0 C 0 : Matrix (m ⊕ n) (m ⊕ n) R), scalarHolomorphicGenerator R m n a b⁆ =
       0 := by
@@ -184,8 +205,8 @@ section UniversalProperty
 variable {N : Type*} [AddCommGroup N] [Module R N] [LieRingModule (Matrix (m ⊕ n) (m ⊕ n) R) N]
   [LieModule R (Matrix (m ⊕ n) (m ⊕ n) R) N]
 
-/-- A vector on which every `[[A, 0], [C, D]]` acts by `a tr A + b tr D` is annihilated by the
-defining left ideal. -/
+/-- A vector on which every $`[[A, 0], [C, D]]` acts by
+$`a \operatorname{tr} A + b \operatorname{tr} D` is annihilated by the defining left ideal. -/
 private theorem representation_eq_zero_of_mem_scalarHolomorphicIdeal {w : N}
     (hw : ∀ (A : Matrix m m R) (C : Matrix n m R) (D : Matrix n n R),
       ⁅fromBlocks A 0 C D, w⁆ = (a * A.trace + b * D.trace) • w)
@@ -197,10 +218,11 @@ private theorem representation_eq_zero_of_mem_scalarHolomorphicIdeal {w : N}
   rw [← fromBlocks_toBlocks_lowerBlockTriangularSubalgebra x, hw,
     lowerBlockTriangularCharacter_apply]
 
-/-- **The universal property of the scalar holomorphic module.** If every block lower triangular
-matrix `[[A, 0], [C, D]]` acts on a vector `w` of a `gl (m ⊕ n)`-module `N` by `a tr A + b tr D`,
-then there is a unique homomorphism of `gl (m ⊕ n)`-modules `D(a, b) → N` sending the generator
-to `w`. The vector `w` may be zero. -/
+/-- *The universal property of the scalar holomorphic module.* If every block lower triangular
+matrix $`[[A, 0], [C, D]]` acts on a vector {lean}`w` of a $`gl (m \oplus n)`-module {lean}`N` by
+$`a \operatorname{tr} A + b \operatorname{tr} D`, then there is a unique homomorphism of
+$`gl (m \oplus n)`-modules $`D(a, b) \to N` sending the generator to {lean}`w`. The vector {lean}`w`
+may be zero. -/
 theorem existsUnique_lieModuleHom_apply_scalarHolomorphicGenerator {w : N}
     (hw : ∀ (A : Matrix m m R) (C : Matrix n m R) (D : Matrix n n R),
       ⁅fromBlocks A 0 C D, w⁆ = (a * A.trace + b * D.trace) • w) :
@@ -209,9 +231,10 @@ theorem existsUnique_lieModuleHom_apply_scalarHolomorphicGenerator {w : N}
   existsUnique_lieModuleHom_apply_cyclicGenerator _ fun _ hu ↦
     representation_eq_zero_of_mem_scalarHolomorphicIdeal hw hu
 
-/-- **Every module generated by a vector of scalar type `(a, b)` is a quotient of `D(a, b)`**: if
-every `[[A, 0], [C, D]]` acts on `w` by `a tr A + b tr D` and `w` generates `N`, then a surjective
-homomorphism `D(a, b) → N` sends the generator to `w`. -/
+/-- *Every module generated by a vector of scalar type $`(a, b)` is a quotient of $`D(a, b)`*: if
+every $`[[A, 0], [C, D]]` acts on {lean}`w` by $`a \operatorname{tr} A + b \operatorname{tr} D` and
+{lean}`w` generates {lean}`N`, then a surjective homomorphism $`D(a, b) \to N` sends the generator
+to {lean}`w`. -/
 theorem exists_surjective_lieModuleHom_scalarHolomorphicModule {w : N}
     (hw : ∀ (A : Matrix m m R) (C : Matrix n m R) (D : Matrix n n R),
       ⁅fromBlocks A 0 C D, w⁆ = (a * A.trace + b * D.trace) • w)
@@ -221,7 +244,7 @@ theorem exists_surjective_lieModuleHom_scalarHolomorphicModule {w : N}
   exists_surjective_lieModuleHom_cyclicModule _
     (fun _ hu ↦ representation_eq_zero_of_mem_scalarHolomorphicIdeal hw hu) hgen
 
-/-- **Homomorphisms out of `D(a, b)` agree once they agree on the generator.** -/
+/-- *Homomorphisms out of $`D(a, b)` agree once they agree on the generator.* -/
 theorem scalarHolomorphicModule_lieModuleHom_ext
     {φ ψ : ScalarHolomorphicModule R m n a b →ₗ⁅R,Matrix (m ⊕ n) (m ⊕ n) R⁆ N}
     (h : φ (scalarHolomorphicGenerator R m n a b) = ψ (scalarHolomorphicGenerator R m n a b)) :
@@ -234,13 +257,15 @@ theorem scalarHolomorphicModule_lieModuleHom_ext
 
 end UniversalProperty
 
-/-! ## Freeness over `U(𝔭⁺)` -/
+/-! ## Freeness over $`U(\mathfrak{p}^+)` -/
 
 variable (R m n a b) in
-/-- **The scalar holomorphic module is a free `U(𝔭⁺)`-module of rank one on its generator**: the
-map `U(𝔭⁺) → D(a, b)`, `y ↦ y · v`, is a linear equivalence, where `U(𝔭⁺)` acts on `D(a, b)`
-through the map `U(𝔭⁺) → U(𝔤)` induced by the inclusion of the upper right block subalgebra. This
-is the Poincaré–Birkhoff–Witt theorem for the decomposition `𝔤 = 𝔭⁺ ⊕ 𝔮`. -/
+/-- *The scalar holomorphic module is a free $`U(\mathfrak{p}^+)`-module of rank one on its
+generator*: the map $`U(\mathfrak{p}^+) \to D(a, b)`, $`y \mapsto y \cdot v`, is a linear
+equivalence, where $`U(\mathfrak{p}^+)` acts on $`D(a, b)` through the map
+$`U(\mathfrak{p}^+) \to U(\mathfrak{g})` induced by the inclusion of the upper right block
+subalgebra. This is the Poincaré–Birkhoff–Witt theorem for the decomposition
+$`\mathfrak{g} = \mathfrak{p}^+ \oplus \mathfrak{q}`. -/
 noncomputable def universalEnvelopingEquivScalarHolomorphicModule :
     _root_.UniversalEnvelopingAlgebra R (upperRightBlockSubalgebra R m n)
       ≃ₗ[_root_.UniversalEnvelopingAlgebra R (upperRightBlockSubalgebra R m n)]
@@ -249,7 +274,7 @@ noncomputable def universalEnvelopingEquivScalarHolomorphicModule :
     isCompl_upperRightBlockSubalgebra_lowerBlockTriangularSubalgebra _
     (scalarHolomorphicIdeal_def R m n a b)
 
-/-- The equivalence `U(𝔭⁺) ≃ D(a, b)` sends `y` to `y · v`. -/
+/-- The equivalence $`U(\mathfrak{p}^+) \simeq D(a, b)` sends {lean}`y` to $`y \cdot v`. -/
 @[simp]
 theorem universalEnvelopingEquivScalarHolomorphicModule_apply
     (y : _root_.UniversalEnvelopingAlgebra R (upperRightBlockSubalgebra R m n)) :
@@ -258,13 +283,13 @@ theorem universalEnvelopingEquivScalarHolomorphicModule_apply
         scalarHolomorphicGenerator R m n a b :=
   LieAlgebra.LieCharacter.cyclicEquivOfIsCompl_apply _ _ _ _ y
 
-/-- The equivalence `U(𝔭⁺) ≃ D(a, b)` sends `1` to the generator. -/
+/-- The equivalence $`U(\mathfrak{p}^+) \simeq D(a, b)` sends $`1` to the generator. -/
 theorem universalEnvelopingEquivScalarHolomorphicModule_one :
     universalEnvelopingEquivScalarHolomorphicModule R m n a b 1 =
       scalarHolomorphicGenerator R m n a b := by
   simp
 
-/-- **An element of `U(𝔭⁺)` kills the generator only if it is zero.** -/
+/-- *An element of $`U(\mathfrak{p}^+)` kills the generator only if it is zero.* -/
 theorem map_incl_smul_scalarHolomorphicGenerator_eq_zero_iff
     {y : _root_.UniversalEnvelopingAlgebra R (upperRightBlockSubalgebra R m n)} :
     UniversalEnvelopingAlgebra.map R (upperRightBlockSubalgebra R m n).incl y •
@@ -272,7 +297,7 @@ theorem map_incl_smul_scalarHolomorphicGenerator_eq_zero_iff
   rw [← universalEnvelopingEquivScalarHolomorphicModule_apply, LinearEquiv.map_eq_zero_iff]
 
 variable (R m n a b) in
-/-- **The scalar holomorphic module is nonzero** over a nontrivial ring: its generator is
+/-- *The scalar holomorphic module is nonzero* over a nontrivial ring: its generator is
 nonzero. -/
 theorem scalarHolomorphicGenerator_ne_zero [Nontrivial R] :
     scalarHolomorphicGenerator R m n a b ≠ 0 := by
@@ -283,8 +308,8 @@ theorem scalarHolomorphicGenerator_ne_zero [Nontrivial R] :
     (lowerBlockTriangularCharacter R m n a b)
     isCompl_upperRightBlockSubalgebra_lowerBlockTriangularSubalgebra
 
-/-- **Raising the generator never gives zero**: over a domain, for a nonzero `f ∈ 𝔭⁺`,
-`f ^ k · v ≠ 0` in `D(a, b)` for every `k`. -/
+/-- *Raising the generator never gives zero*: over a domain, for a nonzero $`f \in \mathfrak{p}^+`,
+$`f^k \cdot v \ne 0` in $`D(a, b)` for every {lean}`k`. -/
 theorem pow_toEnd_scalarHolomorphicGenerator_ne_zero [NoZeroDivisors R]
     {f : Matrix (m ⊕ n) (m ⊕ n) R} (hf : f ∈ upperRightBlockSubalgebra R m n) (hf0 : f ≠ 0)
     (k : ℕ) :

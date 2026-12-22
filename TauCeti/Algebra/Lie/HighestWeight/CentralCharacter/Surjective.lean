@@ -7,47 +7,57 @@ module
 
 public import TauCeti.Algebra.Lie.HighestWeight.ChevalleyRestriction
 public import TauCeti.Algebra.Lie.HighestWeight.CentralCharacter.Injective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Surjectivity of the Harish-Chandra projection
 
-Let `L` be a finite-dimensional Lie algebra with non-degenerate Killing form over an algebraically
-closed field `K` of characteristic zero, `H` a splitting Cartan subalgebra and `b` a base of its
-root system, with Weyl vector `ρ`. The Harish-Chandra projection
-`TauCeti.hcProjection b : Z(U(L)) →ₐ[K] S(H)` takes values in the dot-invariants `S(H)^{W·}`, and
-its linear normalization `TauCeti.hcProjectionLinear b`, the projection followed by translation by
-`-ρ`, takes values in the Weyl invariants `S(H)^W`. This file proves that both are onto:
+Let $`L` be a finite-dimensional Lie algebra with non-degenerate Killing form over an algebraically
+closed field $`K` of characteristic zero, $`H` a splitting Cartan subalgebra and $`b` a base of its
+root system, with Weyl vector $`\rho`. The Harish-Chandra projection, the $`K`-algebra
+homomorphism {name}`TauCeti.hcProjection` $`b : Z(U(L)) \to S(H)`, takes values in the
+dot-invariants $`S(H)^{W\cdot}`,
+and its linear normalization {name}`TauCeti.hcProjectionLinear` $`b`, the projection followed by
+translation by $`-\rho`, takes values in the Weyl invariants $`S(H)^W`. This file proves that both
+are onto:
 
-`(hcProjectionLinear b).range = S(H)^W`   and   `(hcProjection b).range = S(H)^{W·}`.
+the range of {name}`TauCeti.hcProjectionLinear` $`b` is $`S(H)^W` and the range of
+{name}`TauCeti.hcProjection` $`b` is $`S(H)^{W\cdot}`.
 
-The proof is the degree induction of Harish-Chandra's theorem, with a degree bound on the
-preimage: a Weyl invariant `q` of degree at most `n` is the image of a central element of PBW
-degree at most `n` (`TauCeti.exists_mem_pbwFiltration_hcProjectionLinear_eq`). Its homogeneous
-component `q_n` of degree `n` is again a Weyl invariant, so by Chevalley's restriction theorem
-it is the restriction to `H` of a homogeneous invariant `p ∈ S(L)^L` of degree `n`. The PBW
-symmetrization `z` of `p` is central, and the leading term of the Harish-Chandra projection is the
-Chevalley restriction (`TauCeti.hcProjection_sub_lieCartanRestriction_mem_wordFiltrationPrevious`),
-while translation by `-ρ` only changes lower-degree terms. So `hcProjectionLinear b z - q_n`, and
-with it `q - hcProjectionLinear b z`, is a Weyl invariant of degree strictly less than `n`, to
-which the induction hypothesis applies.
+The proof is the degree induction of Harish-Chandra's theorem, with a degree bound on the preimage:
+a Weyl invariant $`q` of degree at most $`n` is the image of a central element of PBW degree at most
+$`n` ({forward}`TauCeti.exists_mem_pbwFiltration_hcProjectionLinear_eq`). Its homogeneous component
+$`q_n` of degree $`n` is again a Weyl invariant, so by Chevalley's restriction theorem it is the
+restriction to $`H` of a homogeneous invariant $`p \in S(L)^L` of degree $`n`. The PBW
+symmetrization $`z` of $`p` is central, and the leading term of the Harish-Chandra projection is the
+Chevalley restriction
+({name}`TauCeti.hcProjection_sub_lieCartanRestriction_mem_wordFiltrationPrevious`), while
+translation by $`-\rho` only changes lower-degree terms. So
+$`\operatorname{hcProjectionLinear}(b, z) - q_n`, and with it
+$`q - \operatorname{hcProjectionLinear}(b, z)`, is a Weyl invariant of degree strictly less than
+$`n`, to which the induction hypothesis applies.
 
-Injectivity (`TauCeti.hcProjection_injective`) needs in addition that the PBW symbol of a central
-element is a Lie invariant; the resulting Harish-Chandra isomorphism
-`Z(U(L)) ≃ S(H)^W` is `TauCeti.harishChandraLinearIso` in
-`TauCeti.Algebra.Lie.HighestWeight.CentralCharacter.Isomorphism`.
+Injectivity ({name}`TauCeti.hcProjection_injective`) needs in addition that the PBW symbol of a
+central element is a Lie invariant; the resulting Harish-Chandra isomorphism
+$`Z(U(L)) \simeq S(H)^W` is
+{name (scope := "TauCeti.Algebra.Lie.HighestWeight.CentralCharacter.Isomorphism")}`TauCeti.harishChandraLinearIso`
+in {module -checked}`TauCeti.Algebra.Lie.HighestWeight.CentralCharacter.Isomorphism`.
 
 ## Main results
 
-* `TauCeti.exists_mem_pbwFiltration_hcProjectionLinear_eq`: a Weyl invariant of degree at most `n`
-  is the linear Harish-Chandra projection of a central element of PBW degree at most `n`.
-* `TauCeti.range_hcProjectionLinear`: the linear Harish-Chandra projection is onto the Weyl
+* {forward}`TauCeti.exists_mem_pbwFiltration_hcProjectionLinear_eq`: a Weyl invariant of degree at
+  most $`n` is the linear Harish-Chandra projection of a central element of PBW degree at most $`n`.
+* {forward}`TauCeti.range_hcProjectionLinear`: the linear Harish-Chandra projection is onto the Weyl
   invariants.
-* `TauCeti.exists_mem_pbwFiltration_hcProjection_eq` and `TauCeti.range_hcProjection`: the same
-  for the Harish-Chandra projection and the dot-invariants.
+* {forward}`TauCeti.exists_mem_pbwFiltration_hcProjection_eq` and
+  {forward}`TauCeti.range_hcProjection`: the same for the Harish-Chandra projection and the
+  dot-invariants.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §23.3.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §23.3.
 -/
 
 public section
@@ -64,11 +74,11 @@ variable {K : Type u} {L : Type v} [Field K] [CharZero K] [IsAlgClosed K] [LieRi
 
 local notation "U" => _root_.UniversalEnvelopingAlgebra K
 
-/-- **The leading term of a homogeneous Weyl invariant is attained.** A Weyl invariant `q`
-homogeneous of degree `n` agrees, up to degree strictly less than `n`, with the linear
-Harish-Chandra projection of a central element of PBW degree at most `n`: the symmetrization of a
-homogeneous invariant of `S(L)` restricting to `q`. This is the inductive step of
-`TauCeti.exists_mem_pbwFiltration_hcProjectionLinear_eq`. -/
+/-- *The leading term of a homogeneous Weyl invariant is attained.* A Weyl invariant {lean}`q`
+homogeneous of degree {lean}`n` agrees, up to degree strictly less than {lean}`n`, with the linear
+Harish-Chandra projection of a central element of PBW degree at most {lean}`n`: the symmetrization
+of a homogeneous invariant of $`S(L)` restricting to {lean}`q`. This is the inductive step of
+{forward}`TauCeti.exists_mem_pbwFiltration_hcProjectionLinear_eq`. -/
 private theorem exists_mem_pbwFiltration_hcProjectionLinear_sub_mem_wordFiltrationPrevious {n : ℕ}
     {q : _root_.SymmetricAlgebra K H} (hq : q ∈ linearInvariants H)
     (hqn : q ∈ homogeneousSubmodule K H n) :
@@ -88,8 +98,8 @@ private theorem exists_mem_pbwFiltration_hcProjectionLinear_sub_mem_wordFiltrati
   exact ⟨z, hz, hcProjectionLinear_sub_lieCartanRestriction_mem_wordFiltrationPrevious b hn
     ⟨p, hpn⟩ (z := z) rfl⟩
 
-/-- The induction behind `TauCeti.exists_mem_pbwFiltration_hcProjectionLinear_eq`, stated with the
-preceding filtration steps so that degree zero is the base case. -/
+/-- The induction behind {forward}`TauCeti.exists_mem_pbwFiltration_hcProjectionLinear_eq`, stated
+with the preceding filtration steps so that degree zero is the base case. -/
 private theorem exists_mem_pbwFiltrationPrevious_hcProjectionLinear_eq (n : ℕ)
     {q : _root_.SymmetricAlgebra K H} (hq : q ∈ linearInvariants H)
     (hqn : q ∈ wordFiltrationPrevious (_root_.SymmetricAlgebra.ι K H) n) :
@@ -120,9 +130,9 @@ private theorem exists_mem_pbwFiltrationPrevious_hcProjectionLinear_eq (n : ℕ)
       exact add_mem hz₁ (wordFiltrationPrevious_le _ n hz₂)
     · rw [map_add, hz₂q, add_sub_cancel]
 
-/-- **Harish-Chandra surjectivity with a degree bound.** A Weyl invariant `q ∈ S(H)^W` of degree
-at most `n` is the linear Harish-Chandra projection of a central element of `U(L)` of PBW degree
-at most `n`. -/
+/-- *Harish-Chandra surjectivity with a degree bound.* A Weyl invariant $`q \in S(H)^W` of degree at
+most {lean}`n` is the linear Harish-Chandra projection of a central element of $`U(L)` of PBW degree
+at most {lean}`n`. -/
 theorem exists_mem_pbwFiltration_hcProjectionLinear_eq {n : ℕ} {q : _root_.SymmetricAlgebra K H}
     (hq : q ∈ linearInvariants H) (hqn : q ∈ wordFiltration (_root_.SymmetricAlgebra.ι K H) n) :
     ∃ z : Subalgebra.center K (U L),
@@ -131,8 +141,8 @@ theorem exists_mem_pbwFiltration_hcProjectionLinear_eq {n : ℕ} {q : _root_.Sym
   simpa only [UniversalEnvelopingAlgebra.pbwFiltrationPrevious_succ] using
     exists_mem_pbwFiltrationPrevious_hcProjectionLinear_eq b (n + 1) hq hqn
 
-/-- **The linear Harish-Chandra projection is onto the Weyl invariants**: its range is
-`S(H)^W`. -/
+/-- *The linear Harish-Chandra projection is onto the Weyl invariants*: its range is
+$`S(H)^W`. -/
 theorem range_hcProjectionLinear : (hcProjectionLinear b).range = linearInvariants H := by
   refine le_antisymm (fun _ ⟨z, hz⟩ ↦ hz ▸ hcProjectionLinear_mem_linearInvariants b z)
     fun q hq ↦ ?_
@@ -142,9 +152,9 @@ theorem range_hcProjectionLinear : (hcProjectionLinear b).range = linearInvarian
   obtain ⟨z, -, hz⟩ := exists_mem_pbwFiltration_hcProjectionLinear_eq b hq hn
   exact (AlgHom.mem_range _).2 ⟨z, hz⟩
 
-/-- **Harish-Chandra surjectivity with a degree bound, dot form.** A dot-invariant
-`q ∈ S(H)^{W·}` of degree at most `n` is the Harish-Chandra projection of a central element of
-`U(L)` of PBW degree at most `n`. -/
+/-- *Harish-Chandra surjectivity with a degree bound, dot form.* A dot-invariant
+$`q \in S(H)^{W\cdot}` of degree at most {lean}`n` is the Harish-Chandra projection of a central
+element of $`U(L)` of PBW degree at most {lean}`n`. -/
 theorem exists_mem_pbwFiltration_hcProjection_eq {n : ℕ} {q : _root_.SymmetricAlgebra K H}
     (hq : q ∈ dotInvariants b) (hqn : q ∈ wordFiltration (_root_.SymmetricAlgebra.ι K H) n) :
     ∃ z : Subalgebra.center K (U L),
@@ -156,7 +166,7 @@ theorem exists_mem_pbwFiltration_hcProjection_eq {n : ℕ} {q : _root_.Symmetric
     (_root_.SymmetricAlgebra.translation (-weylVector (IsKilling.rootSystem H) b)).injective ?_⟩
   rwa [← hcProjectionLinear_apply]
 
-/-- **The Harish-Chandra projection is onto the dot-invariants**: its range is `S(H)^{W·}`. -/
+/-- *The Harish-Chandra projection is onto the dot-invariants*: its range is $`S(H)^{W\cdot}`. -/
 theorem range_hcProjection : (hcProjection b).range = dotInvariants b := by
   refine le_antisymm (fun _ ⟨z, hz⟩ ↦ hz ▸ hcProjection_mem_dotInvariants z) fun q hq ↦ ?_
   obtain ⟨z, hz⟩ := (AlgHom.mem_range _).1 <| (range_hcProjectionLinear b).ge

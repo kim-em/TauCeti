@@ -9,27 +9,33 @@ public import Mathlib.Algebra.Lie.Matrix
 public import Mathlib.Algebra.Lie.TensorProduct
 public import Mathlib.LinearAlgebra.Dual.Basis
 import Mathlib.LinearAlgebra.TensorProduct.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Tensor products with the dual standard module of `gl n`
+# Tensor products with the dual standard module of $`\operatorname{gl}(n)`
 
-Let `V = K^n` be the standard module of `gl n K` and `V*` its dual. This file gives coordinates
-on `V* ⊗ M` for a `gl n K`-module `M` and computes how matrices act on them.
+Let $`V = K^n` be the standard module of $`\operatorname{gl}(n, K)` and $`V^*` its dual. This file
+gives coordinates on $`V^* \otimes M` for a $`\operatorname{gl}(n, K)`-module $`M` and computes how
+matrices act on them.
 
-Every element of `V* ⊗ M` is uniquely `∑ₛ e*ₛ ⊗ mₛ`, with `e*ₛ` the dual of the standard basis;
-`TauCeti.dualStandardCoeff M s` reads off `mₛ`, via Mathlib's
-`TensorProduct.equivFinsuppOfBasisLeft`. The matrix unit `Eᵢⱼ` sends `e*ᵢ` to `-e*ⱼ` and kills the
-other `e*ₛ`, so the coefficients of `⁅Eᵢⱼ, x⁆` are those of `x` acted on by `Eᵢⱼ`, minus the
-coefficient at `i` moved to `j`. The identity matrix acts on `V*` by `-1`, so a scalar action of
-the identity on `M` shifts by `-1` on `V* ⊗ M`.
+Every element of $`V^* \otimes M` is uniquely $`\sum_s e^*_s \otimes m_s`, with $`e^*_s` the dual of
+the standard basis; {forward}`TauCeti.dualStandardCoeff` applied to $`M` and $`s` reads off $`m_s`,
+via Mathlib's {name}`TensorProduct.equivFinsuppOfBasisLeft`. The matrix unit $`E_{ij}` sends
+$`e^*_i` to $`-e^*_j` and kills the other $`e^*_s`, so the coefficients of $`[E_{ij}, x]` are those
+of $`x` acted on by $`E_{ij}`, minus the coefficient at $`i` moved to $`j`. The identity matrix acts
+on $`V^*` by $`-1`, so a scalar action of the identity on $`M` shifts by $`-1` on $`V^* \otimes M`.
 
 ## Main results
 
-* `TauCeti.dualStandardCoeff`: the coefficient of `x ∈ V* ⊗ M` at the dual basis functional `e*ₛ`.
-* `TauCeti.ext_dualStandardCoeff`: elements of `V* ⊗ M` are determined by their coefficients.
-* `TauCeti.dualStandardCoeff_lie_single`: the coefficients of `⁅Eᵢⱼ, x⁆`.
-* `TauCeti.one_lie_dual_tensorProduct`: the identity matrix acts on `V* ⊗ M` by `c - 1` when it
-  acts on `M` by `c`.
+* {forward}`TauCeti.dualStandardCoeff`: the coefficient of $`x \in V^* \otimes M` at the dual basis
+  functional $`e^*_s`.
+* {forward}`TauCeti.ext_dualStandardCoeff`: elements of $`V^* \otimes M` are determined by their
+  coefficients.
+* {forward}`TauCeti.dualStandardCoeff_lie_single`: the coefficients of $`[E_{ij}, x]`.
+* {forward}`TauCeti.one_lie_dual_tensorProduct`: the identity matrix acts on $`V^* \otimes M` by
+  $`c - 1` when it acts on $`M` by $`c`.
 -/
 
 public section
@@ -44,24 +50,25 @@ variable {K : Type*} [Field K] {n : ℕ}
 variable {M : Type*} [AddCommGroup M] [Module K M]
 
 variable (M) in
-/-- The coefficient of `x ∈ V* ⊗ M` at the dual basis functional `e*ₛ`, read off Mathlib's
-expansion `TensorProduct.equivFinsuppOfBasisLeft` along the dual of the standard basis. -/
+/-- The coefficient of $`x \in V^* \otimes M` at the dual basis functional $`e^*_s`, read off
+Mathlib's expansion {name}`TensorProduct.equivFinsuppOfBasisLeft` along the dual of the standard
+basis. -/
 noncomputable def dualStandardCoeff (s : Fin n) : Module.Dual K (Fin n → K) ⊗[K] M →ₗ[K] M :=
   (FunLike.evalLinearMap _ _ s).comp
     (equivFinsuppOfBasisLeft (Pi.basisFun K (Fin n)).dualBasis).toLinearMap
 
-/-- The coefficient of `f ⊗ m` at `e*ₛ` is `f (Pi.single s 1) • m`. -/
+/-- The coefficient of $`f \otimes m` at $`e^*_s` is {lean}`f (Pi.single s 1) • m`. -/
 @[simp]
 theorem dualStandardCoeff_tmul (s : Fin n) (f : Module.Dual K (Fin n → K)) (m : M) :
     dualStandardCoeff M s (f ⊗ₜ m) = f (Pi.single s 1) • m := by
   simp [dualStandardCoeff]
 
-/-- Two elements of `V* ⊗ M` with the same coefficients are equal. -/
+/-- Two elements of $`V^* \otimes M` with the same coefficients are equal. -/
 theorem ext_dualStandardCoeff {x y : Module.Dual K (Fin n → K) ⊗[K] M}
     (h : ∀ s, dualStandardCoeff M s x = dualStandardCoeff M s y) : x = y :=
   (equivFinsuppOfBasisLeft (Pi.basisFun K (Fin n)).dualBasis).injective (Finsupp.ext h)
 
-/-- A nonzero element of `V* ⊗ M` has a least index with a nonzero coefficient. -/
+/-- A nonzero element of $`V^* \otimes M` has a least index with a nonzero coefficient. -/
 theorem exists_dualStandardCoeff_ne_zero_of_ne_zero {x : Module.Dual K (Fin n → K) ⊗[K] M}
     (hx : x ≠ 0) : ∃ s, dualStandardCoeff M s x ≠ 0 ∧ ∀ r < s, dualStandardCoeff M r x = 0 := by
   have hS : {s | dualStandardCoeff M s x ≠ 0}.Nonempty := by
@@ -72,15 +79,16 @@ theorem exists_dualStandardCoeff_ne_zero_of_ne_zero {x : Module.Dual K (Fin n �
   obtain ⟨s, hs, hmin⟩ := wellFounded_lt.has_min _ hS
   exact ⟨s, hs, fun r hr => by_contra fun h => hmin r h hr⟩
 
-/-- The coefficients of `∑ᵣ e*ᵣ ⊗ mᵣ` are the `mᵣ`. -/
+/-- The coefficients of $`\sum_r e^*_r \otimes m_r` are the $`m_r`. -/
 theorem dualStandardCoeff_sum_dualBasis_tmul (m : Fin n → M) (s : Fin n) :
     dualStandardCoeff M s (∑ r, (Pi.basisFun K (Fin n)).dualBasis r ⊗ₜ m r) = m s := by
   simp
 
 variable [LieRingModule (Matrix (Fin n) (Fin n) K) M] [LieModule K (Matrix (Fin n) (Fin n) K) M]
 
-/-- **The coefficients of `⁅Eᵢⱼ, x⁆`.** The matrix unit acts on each coefficient, and also moves
-the coefficient at `i` to `j` with a sign, since `Eᵢⱼ` sends `e*ᵢ` to `-e*ⱼ`. -/
+/-- *The coefficients of $`[E_{ij}, x]`.* The matrix unit acts on each coefficient, and also moves
+the coefficient at {lean}`i` to {lean}`j` with a sign, since $`E_{ij}` sends $`e^*_i` to $`-e^*_j`.
+-/
 theorem dualStandardCoeff_lie_single (i j s : Fin n) (x : Module.Dual K (Fin n → K) ⊗[K] M) :
     dualStandardCoeff M s ⁅(single i j 1 : Matrix (Fin n) (Fin n) K), x⁆ =
       ⁅(single i j 1 : Matrix (Fin n) (Fin n) K), dualStandardCoeff M s x⁆ -
@@ -112,8 +120,8 @@ theorem dualStandardCoeff_lie_single (i j s : Fin n) (x : Module.Dual K (Fin n �
   rw [hx]
   split_ifs <;> rfl
 
-/-- The diagonal matrix units on the coefficients of a vector of weight `ν`: the coefficient at `s`
-has weight `ν + εₛ`. -/
+/-- The diagonal matrix units on the coefficients of a vector of weight $`\nu`: the coefficient at
+{lean}`s` has weight $`\nu + \varepsilon_s`. -/
 theorem lie_single_self_dualStandardCoeff {nu : Fin n → K} {x : Module.Dual K (Fin n → K) ⊗[K] M}
     (hx : ∀ k, ⁅(single k k 1 : Matrix (Fin n) (Fin n) K), x⁆ = nu k • x) (k s : Fin n) :
     ⁅(single k k 1 : Matrix (Fin n) (Fin n) K), dualStandardCoeff M s x⁆ =
@@ -125,8 +133,8 @@ theorem lie_single_self_dualStandardCoeff {nu : Fin n → K} {x : Module.Dual K 
   · subst hks; simp [add_smul]
   · simp [hks]
 
-/-- If the identity matrix acts on `M` by a scalar `c`, it acts on `V* ⊗ M` by `c - 1`, since it
-acts on `V*` by `-1`. -/
+/-- If the identity matrix acts on {lean}`M` by a scalar {lean}`c`, it acts on $`V^* \otimes M` by
+$`c - 1`, since it acts on $`V^*` by $`-1`. -/
 theorem one_lie_dual_tensorProduct {c : K} (hc : ∀ m : M,
     ⁅(1 : Matrix (Fin n) (Fin n) K), m⁆ = c • m) (x : Module.Dual K (Fin n → K) ⊗[K] M) :
     ⁅(1 : Matrix (Fin n) (Fin n) K), x⁆ = (c - 1) • x := by

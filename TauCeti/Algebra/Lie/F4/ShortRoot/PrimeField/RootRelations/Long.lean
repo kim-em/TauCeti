@@ -8,23 +8,25 @@ module
 public import TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.Root.Subgroup
 public import TauCeti.Algebra.Lie.F4.ShortRoot.RootRelations.Long
 
+set_option doc.verso true
+
 /-!
 # The adjacent-long-root relation in the characteristic-two F₄ carrier
 
 The two long simple-root subgroups of the short-root carrier generated over 𝔽₂ satisfy
-`[x₀(a), x₁(b)] = n₀ x₁(ab) n₀⁻¹`. The sum-root subgroup is the existing closed
+$`[x_0(a), x_1(b)] = n_0 x_1(ab) n_0^{-1}`. The sum-root subgroup is the existing closed
 Weyl-transported subgroup, not a newly chosen parametrization. The relation is valid over
 every commutative 𝔽₂-algebra, including nonreduced algebras.
 
 The proof transfers the integral matrix identity from
-`TauCeti.Algebra.Lie.F4.ShortRoot.RootRelations.Long`. It does not identify the carrier
+{module}`TauCeti.Algebra.Lie.F4.ShortRoot.RootRelations.Long`. It does not identify the carrier
 generated over 𝔽₂ with the specialization of the integral toral closure, or with an
 independently constructed pinned group.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2.
-* R. Steinberg, *Lectures on Chevalley Groups*, §§3 and 6.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2.
+* R. Steinberg, _Lectures on Chevalley Groups_, §§3 and 6.
 -/
 
 public section
@@ -36,7 +38,7 @@ open scoped commutatorElement
 universe v
 
 /-- The commutator of the two long positive simple-root subgroups is the closed
-Weyl-transported subgroup at their sum, with parameter `a * b`. -/
+Weyl-transported subgroup at their sum, with parameter $`a \cdot b`. -/
 theorem commutatorElement_rootSubgroupPoints_long (A : Type v) [CommRing A]
     [Algebra (ZMod 2) A] (a b : A) :
     ⁅rootSubgroupPoints (.inl 0) A (Multiplicative.ofAdd a),

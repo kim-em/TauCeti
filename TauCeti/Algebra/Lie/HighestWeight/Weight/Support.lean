@@ -9,64 +9,67 @@ public import TauCeti.Algebra.Lie.HighestWeight.Reflection
 import TauCeti.Algebra.Lie.Submodule.Atom
 import TauCeti.Algebra.Lie.Weights.FormalCharacter
 import TauCeti.LinearAlgebra.RootSystem.DominantCone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weight support of a highest weight module
 
-Let `L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field of
-characteristic zero, let `H` be a splitting Cartan subalgebra, let `b` be a base of
-its root system, and let `M` be an `L`-module carrying a highest weight vector of weight `lam`.
-This file describes the weights of `M` in two ways.
+Let $`L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field of
+characteristic zero, let $`H` be a splitting Cartan subalgebra, let $`b` be a base of its root
+system, and let $`M` be an $`L`-module carrying a highest weight vector of weight $`\lambda`. This
+file describes the weights of $`M` in two ways.
 
-If `M` is irreducible and `lam` is dominant integral, `M` has only **finitely many** weights. `M` is
-not assumed finite-dimensional, and that is the whole point: for such a module finite-dimensionality
-is the conclusion. Together with finite-dimensionality of the individual weight spaces it is what
-makes such a module finite-dimensional
-(`TauCeti.finiteDimensional_of_isHighestWeightVector_of_isDominantIntegral`).
+If $`M` is irreducible and $`\lambda` is dominant integral, $`M` has only *finitely many* weights.
+$`M` is not assumed finite-dimensional, and that is the whole point: for such a module
+finite-dimensionality is the conclusion. Together with finite-dimensionality of the individual
+weight spaces it is what makes such a module finite-dimensional
+({name (scope := "TauCeti.Algebra.Lie.HighestWeight.FiniteDimensional")}`TauCeti.finiteDimensional_of_isHighestWeightVector_of_isDominantIntegral`).
 
-If instead `M` is finite-dimensional and the field is algebraically closed, every weight of `M`
-has a **dominant integral Weyl conjugate** which is again a weight of `M`. That is the form in
-which a weight of `M` is compared with `lam`, for example by the Casimir scalar in
-`TauCeti/Algebra/Lie/HighestWeight/Separation.lean`; dominance is what makes the invariant form
-available with a sign.
+If instead $`M` is finite-dimensional and the field is algebraically closed, every weight of $`M`
+has a *dominant integral Weyl conjugate* which is again a weight of $`M`. That is the form in which
+a weight of $`M` is compared with $`\lambda`, for example by the Casimir scalar in
+{module -checked}`TauCeti.Algebra.Lie.HighestWeight.Separation`; dominance is what makes the
+invariant form available with a sign.
 
 ## Main results
 
-* `TauCeti.finite_setOf_genWeightSpace_ne_bot_of_isHighestWeightVector`: **an irreducible highest
-  weight module of dominant integral weight has finitely many weights.**
-* `TauCeti.exists_weylGroup_smul_isDominantIntegral_of_genWeightSpace_ne_bot`: **every weight of a
-  finite-dimensional highest weight module has a dominant integral Weyl conjugate, again a weight
-  of the module.**
+* {forward}`TauCeti.finite_setOf_genWeightSpace_ne_bot_of_isHighestWeightVector`: *an irreducible
+  highest weight module of dominant integral weight has finitely many weights.*
+* {forward}`TauCeti.exists_weylGroup_smul_isDominantIntegral_of_genWeightSpace_ne_bot`: *every
+  weight of a finite-dimensional highest weight module has a dominant integral Weyl conjugate, again
+  a weight of the module.*
 
 ## The argument
 
-Three facts about the weights of `M` are already available, none of them needing
+Three facts about the weights of $`M` are already available, none of them needing
 finite-dimensionality:
 
-* they lie in the cone `lam - Q⁺`, by the weight-cone theorem of
-  `TauCeti/Algebra/Lie/HighestWeight/Module.lean`;
+* they lie in the cone $`\lambda - Q^+`, by the weight-cone theorem of
+  {module}`TauCeti.Algebra.Lie.HighestWeight.Module`;
 * they take integer values on the simple coroots
-  (`TauCeti.exists_int_apply_coroot_of_genWeightSpace_ne_bot_of_isHighestWeightVector`);
+  ({name}`TauCeti.exists_int_apply_coroot_of_genWeightSpace_ne_bot_of_isHighestWeightVector`);
 * they are stable under the simple reflections
-  (`TauCeti.genWeightSpace_rootSystem_reflection_ne_bot`).
+  ({name}`TauCeti.genWeightSpace_rootSystem_reflection_ne_bot`).
 
-`TauCeti.finite_of_forall_reflection_mem_of_sub_mem_posRootCone` turns exactly that combination
-into finiteness, so the work here is to feed the three facts to it and then to remove the linearity
-restriction: a weight of `M` is a priori only a function `H → K`, but every weight of a highest
-weight module is of the form `lam - ν`, hence linear, by
-`TauCeti.exists_sub_eq_of_genWeightSpace_ne_bot_of_isHighestWeightVector_of_lieSpan_eq_top`.
+{name}`TauCeti.finite_of_forall_reflection_mem_of_sub_mem_posRootCone` turns exactly that
+combination into finiteness, so the work here is to feed the three facts to it and then to remove
+the linearity restriction: a weight of $`M` is a priori only a function $`H \to K`, but every weight
+of a highest weight module is of the form $`\lambda - \nu`, hence linear, by
+{name}`TauCeti.exists_sub_eq_of_genWeightSpace_ne_bot_of_isHighestWeightVector_of_lieSpan_eq_top`.
 
 The dominant conjugate comes from the same cone induction, used one step earlier: the raising step
-`TauCeti.exists_weylGroup_smul_dominant_of_forall_reflection_mem_of_sub_mem_posRootCone` records
-which Weyl translate reaches a dominant member, and finiteness is its corollary. There the three
-facts are read off a finite-dimensional module instead, which needs neither irreducibility nor
-dominance of `lam`: the weights of such a module are Weyl stable
-(`TauCeti.formalCharacter_coeff_weylGroup_smul`) and integral
-(`TauCeti.isIntegralWeight_of_formalCharacter_coeff_ne_zero`).
+{name}`TauCeti.exists_weylGroup_smul_dominant_of_forall_reflection_mem_of_sub_mem_posRootCone`
+records which Weyl translate reaches a dominant member, and finiteness is its corollary. There the
+three facts are read off a finite-dimensional module instead, which needs neither irreducibility nor
+dominance of $`\lambda`: the weights of such a module are Weyl stable
+({name}`TauCeti.formalCharacter_coeff_weylGroup_smul`) and integral
+({name}`TauCeti.isIntegralWeight_of_formalCharacter_coeff_ne_zero`).
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §21.2, and
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §21.2, and
   §13.2 for the dominant conjugate.
 -/
 
@@ -84,15 +87,15 @@ variable {K : Type u} {L : Type v} [Field K] [CharZero K] [LieRing L]
   {M : Type w} [AddCommGroup M] [Module K M] [LieRingModule L M] [LieModule K L M]
   {b : (IsKilling.rootSystem H).Base} {lam : Dual K H} {v : M}
 
-/-- **An irreducible highest weight module of dominant integral weight has finitely many
-weights.** Let `M` be irreducible with a highest weight vector of dominant integral weight `lam`.
-Then only finitely many functions on the Cartan subalgebra have a nonzero weight space in `M`.
+/-- *An irreducible highest weight module of dominant integral weight has finitely many weights.*
+Let {lean}`M` be irreducible with a highest weight vector of dominant integral weight {lean}`lam`.
+Then only finitely many functions on the Cartan subalgebra have a nonzero weight space in {lean}`M`.
 
-`M` is not assumed finite-dimensional. The three inputs — the weight cone `lam - Q⁺`, integrality
-on the simple coroots, and stability under the simple reflections — are exactly the hypotheses of
-`TauCeti.finite_of_forall_reflection_mem_of_sub_mem_posRootCone`, and each of them follows from
-`hv`, from dominance integrality of `lam`, and from irreducibility of `M` (used only through the
-resulting fact that `v` generates `M`). -/
+{lean}`M` is not assumed finite-dimensional. The three inputs — the weight cone $`\lambda - Q^+`,
+integrality on the simple coroots, and stability under the simple reflections — are exactly the
+hypotheses of {name}`TauCeti.finite_of_forall_reflection_mem_of_sub_mem_posRootCone`, and each of
+them follows from {lean}`hv`, from dominance integrality of {lean}`lam`, and from irreducibility of
+{lean}`M` (used only through the resulting fact that {lean}`v` generates {lean}`M`). -/
 theorem finite_setOf_genWeightSpace_ne_bot_of_isHighestWeightVector
     [LieModule.IsIrreducible K L M] (hv : IsHighestWeightVector b lam v)
     (hlam : IsDominantIntegral b lam) :
@@ -116,16 +119,16 @@ section FiniteDimensional
 
 variable [IsAlgClosed K] [FiniteDimensional K M]
 
-/-- **Every weight of a finite-dimensional highest weight module has a dominant integral Weyl
-conjugate, again a weight of the module.** Here `M` is a module over an algebraically closed field
-of characteristic zero, generated by a highest weight vector of weight `lam`, and `M` is not
-assumed irreducible.
+/-- *Every weight of a finite-dimensional highest weight module has a dominant integral Weyl
+conjugate, again a weight of the module.* Here {lean}`M` is a module over an algebraically closed
+field of characteristic zero, generated by a highest weight vector of weight {lean}`lam`, and
+{lean}`M` is not assumed irreducible.
 
 The weights of a finite-dimensional module form a Weyl-stable set
-(`TauCeti.formalCharacter_coeff_weylGroup_smul`) of integral weights
-(`TauCeti.isIntegralWeight_of_formalCharacter_coeff_ne_zero`), and for a highest weight module they
-lie below the highest weight; that is exactly the input of
-`TauCeti.exists_weylGroup_smul_dominant_of_forall_reflection_mem_of_sub_mem_posRootCone`. -/
+({name}`TauCeti.formalCharacter_coeff_weylGroup_smul`) of integral weights
+({name}`TauCeti.isIntegralWeight_of_formalCharacter_coeff_ne_zero`), and for a highest weight module
+they lie below the highest weight; that is exactly the input of
+{name}`TauCeti.exists_weylGroup_smul_dominant_of_forall_reflection_mem_of_sub_mem_posRootCone`. -/
 theorem exists_weylGroup_smul_isDominantIntegral_of_genWeightSpace_ne_bot
     (hv : IsHighestWeightVector b lam v) (hgen : LieSubmodule.lieSpan K L {v} = ⊤)
     {mu : Dual K H} (hmu : genWeightSpace M (mu : H → K) ≠ ⊥) :

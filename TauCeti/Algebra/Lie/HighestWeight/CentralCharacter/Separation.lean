@@ -10,37 +10,40 @@ public import TauCeti.Algebra.Lie.HighestWeight.CentralCharacter.Isotypic
 -- Non-public: these appear only inside proofs, never in the type of an exported declaration.
 import TauCeti.Algebra.Lie.HighestWeight.Decomposition
 import TauCeti.LinearAlgebra.RootSystem.Weyl.DominantIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Central characters separate the dominant integral weights
 
-Let `L` be a finite-dimensional Lie algebra with non-degenerate Killing form over an algebraically
-closed field `K` of characteristic zero, `H` a splitting Cartan subalgebra and `b` a base of its
-root system. The central character `χ_lam = TauCeti.vermaCentralCharacter b lam` records how the
-centre `Z(U(L))` of the universal enveloping algebra acts on a highest weight module of weight
-`lam`.
+Let $`L` be a finite-dimensional Lie algebra with non-degenerate Killing form over an algebraically
+closed field $`K` of characteristic zero, $`H` a splitting Cartan subalgebra and $`b` a base of its
+root system. The central character $`\chi_{lam} = ` {name}`TauCeti.vermaCentralCharacter` applied to
+$`b` and $`lam` records how the centre $`Z(U(L))` of the universal enveloping algebra acts on a
+highest weight module of weight $`lam`.
 
-* **Central characters separate the dominant integral weights**
-  (`TauCeti.vermaCentralCharacter_injOn_isDominantIntegral`): if `lam` and `mu` are dominant
-  integral and `χ_lam = χ_mu`, then `lam = mu`. By Harish-Chandra's theorem
-  (`TauCeti.vermaCentralCharacter_eq_iff`) the two weights lie in one dot orbit, and a dominant
-  integral weight is the only dominant integral weight in its dot orbit
-  (`TauCeti.dotAction_eq_self_of_dominantIntegral`). No order on `K` is used: the comparison takes
-  place in the positive root cone, which is pointed in characteristic zero.
-* **The centre eigenspaces of a finite-dimensional module are its isotypic components**
-  (`TauCeti.centerEigenspace_vermaCentralCharacter_eq_isotypicComponent`): for a dominant integral
-  weight `lam`, the vectors of a finite-dimensional module on which the centre acts by `χ_lam` form
-  exactly the `L(lam)`-isotypic component. So the decomposition of a finite-dimensional module
-  into centre eigenspaces (`TauCeti.isInternal_centerEigenspace`) is its decomposition into
-  isotypic components.
+* *Central characters separate the dominant integral weights*
+  ({forward}`TauCeti.vermaCentralCharacter_injOn_isDominantIntegral`): if $`lam` and $`mu` are
+  dominant integral and $`\chi_{lam} = \chi_{mu}`, then $`lam = mu`. By Harish-Chandra's theorem
+  ({name}`TauCeti.vermaCentralCharacter_eq_iff`) the two weights lie in one dot orbit, and a
+  dominant integral weight is the only dominant integral weight in its dot orbit
+  ({name}`TauCeti.dotAction_eq_self_of_dominantIntegral`). No order on $`K` is used: the comparison
+  takes place in the positive root cone, which is pointed in characteristic zero.
+* *The centre eigenspaces of a finite-dimensional module are its isotypic components*
+  ({forward}`TauCeti.centerEigenspace_vermaCentralCharacter_eq_isotypicComponent`): for a dominant
+  integral weight $`lam`, the vectors of a finite-dimensional module on which the centre acts by
+  $`\chi_{lam}` form exactly the $`L(lam)`-isotypic component. So the decomposition of a
+  finite-dimensional module into centre eigenspaces ({name}`TauCeti.isInternal_centerEigenspace`) is
+  its decomposition into isotypic components.
 
 A single central element, such as the Casimir element, does not separate distinct dominant
 integral weights in general; the whole centre does.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §23.3.
-* J. E. Humphreys, *Representations of Semisimple Lie Algebras in the BGG Category `O`*, §1.10.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §23.3.
+* J. E. Humphreys, _Representations of Semisimple Lie Algebras in the BGG Category $`O`_, §1.10.
 -/
 
 public section
@@ -57,7 +60,7 @@ variable {K : Type u} {L : Type v} [Field K] [CharZero K] [IsAlgClosed K] [LieRi
   {H : LieSubalgebra K L} [H.IsCartanSubalgebra] [IsTriangularizable K H L]
   (b : (IsKilling.rootSystem H).Base)
 
-/-- **Central characters separate the dominant integral weights**: two dominant integral weights
+/-- *Central characters separate the dominant integral weights*: two dominant integral weights
 with the same central character are equal. -/
 theorem vermaCentralCharacter_injOn_isDominantIntegral :
     Set.InjOn (vermaCentralCharacter b) {lam | IsDominantIntegral b lam} := by
@@ -70,10 +73,10 @@ variable {M : Type w} [AddCommGroup M] [Module K M] [LieRingModule L M] [LieModu
   [FiniteDimensional K M]
 
 variable {b} in
-/-- **The centre eigenspace of `χ_lam` is the `L(lam)`-isotypic component**: in a
-finite-dimensional module, for a dominant integral weight `lam`, the vectors on which every central
-element `z` of `U(L)` acts by the scalar `χ_lam z` form exactly the `L(lam)`-isotypic
-component. -/
+/-- *The centre eigenspace of $`\chi_{lam}` is the $`L(lam)`-isotypic component*: in a
+finite-dimensional module, for a dominant integral weight {lean}`lam`, the vectors on which every
+central element $`z` of $`U(L)` acts by the scalar $`\chi_{lam}(z)` form exactly the
+$`L(lam)`-isotypic component. -/
 theorem centerEigenspace_vermaCentralCharacter_eq_isotypicComponent {lam : Dual K H}
     (hlam : IsDominantIntegral b lam) :
     centerEigenspace K L M (vermaCentralCharacter b lam) =

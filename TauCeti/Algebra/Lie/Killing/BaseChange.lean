@@ -9,59 +9,70 @@ public import Mathlib.Algebra.Lie.BaseChange
 public import TauCeti.Algebra.Lie.Killing.Basic
 public import TauCeti.LinearAlgebra.BilinearForm.BaseChange
 import Mathlib.Algebra.Ring.Hom.InjSurj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Killing property under base change
 
-`LieAlgebra.IsKilling R L` says that the Killing form of `L` is nonsingular. This file proves that
-for a free Lie algebra over an integral domain the property descends along any base change
-into a second integral domain, and that an injective base change loses nothing either:
+{name}`LieAlgebra.IsKilling` $`R` $`L` says that the Killing form of $`L` is nonsingular. This file
+proves that for a free Lie algebra over an integral domain the property descends along any base
+change into a second integral domain, and that an injective base change loses nothing either:
 
-```text
+```
 IsKilling A (A ⊗[R] L) → IsKilling R L,  and  IsKilling A (A ⊗[R] L) ↔ IsKilling R L.
 ```
 
-Both halves are useful. The descent direction transports the Killing property *down* from a
-large coefficient ring to a small one, which is what a construction over `ℚ` needs when the
+Both halves are useful. The descent direction transports the Killing property _down_ from a large
+coefficient ring to a small one, which is what a construction over $`\mathbb{Q}` needs when the
 available theorem is stated over an algebraically closed field; it asks nothing of the structure
-map, so it also covers reduction `ℤ → 𝔽ₚ`. The ascent direction transports the property *up*,
-which is what a base-changed Lie algebra needs before Mathlib's `IsKilling` machinery applies to
-it, and there injectivity is genuinely needed.
+map, so it also covers reduction $`\mathbb{Z} \to \mathbb{F}_p`. The ascent direction transports the
+property _up_, which is what a base-changed Lie algebra needs before Mathlib's
+{name (full := LieAlgebra.IsKilling)}`IsKilling` machinery applies to it, and there injectivity is
+genuinely needed.
 
-The mathematical content is entirely in the Gram matrix. Mathlib's `LieModule.traceForm_baseChange`
-already says that the Killing form of `A ⊗[R] L` is the base change of the Killing form of `L`, and
-`LinearMap.BilinForm.nondegenerate_of_nondegenerate_baseChange` and
-`LinearMap.BilinForm.nondegenerate_baseChange_iff` say how a base change of integral domains
+The mathematical content is entirely in the Gram matrix. Mathlib's
+{name}`LieModule.traceForm_baseChange` already says that the Killing form of $`A \otimes_{R} L` is
+the base change of the Killing form of $`L`, and
+{name}`LinearMap.BilinForm.nondegenerate_of_nondegenerate_baseChange` and
+{name}`LinearMap.BilinForm.nondegenerate_baseChange_iff` say how a base change of integral domains
 reflects and preserves nondegeneracy of a bilinear form on a finite free module. What remains is to
-read `IsKilling` as nondegeneracy of the Killing form in both directions, with
-`TauCeti.isKilling_iff_killingForm_nondegenerate`, whose reverse direction Mathlib does not already
-provide.
+read {name (full := LieAlgebra.IsKilling)}`IsKilling` as nondegeneracy of the Killing form in both
+directions, with {name}`TauCeti.isKilling_iff_killingForm_nondegenerate`, whose reverse direction
+Mathlib does not already provide.
 
 Nothing here needs the coefficients to be a field, and no characteristic hypothesis appears: the
-counterexamples to `HasTrivialRadical → IsKilling` in positive characteristic concern the passage
+counterexamples to {name (full := LieAlgebra.HasTrivialRadical)}`HasTrivialRadical` →
+{name (full := LieAlgebra.IsKilling)}`IsKilling` in positive characteristic concern the passage
 between semisimplicity and the Killing property, not the base change of the Killing form itself.
 
 ## Main declarations
 
-* `TauCeti.isKilling_of_isKilling_baseChange`: the Killing property descends along any base change
-  of integral domains, in the form a consumer holding a theorem over a larger coefficient ring
-  applies.
-* `TauCeti.isKilling_baseChange_iff`: along an injective base change of integral domains the
-  descent is an equivalence.
+* {forward}`TauCeti.isKilling_of_isKilling_baseChange`: the Killing property descends along any base
+  change of integral domains, in the form a consumer holding a theorem over a larger coefficient
+  ring applies.
+* {forward}`TauCeti.isKilling_baseChange_iff`: along an injective base change of integral domains
+  the descent is an equivalence.
 
 ## Applications
 
-`TauCeti.IsChevalleySystem` asks its ambient Lie algebra for `[LieAlgebra.IsKilling K L]`, and is
-applied to the rational Lie algebra `TauCeti.DynkinType.lieAlgebra`. Mathlib's
-`RootPairing.GeckConstruction.instHasTrivialRadical` carries an `[IsAlgClosed K]` hypothesis, so
-`TauCeti.DynkinType.instIsKillingLieAlgebra` obtains the Killing property over
-`AlgebraicClosure ℚ` and descends it to `ℚ` with `TauCeti.isKilling_of_isKilling_baseChange`.
+{name (scope := "TauCeti.Algebra.Lie.Weights.Chevalley.System")}`TauCeti.IsChevalleySystem` asks its
+ambient Lie algebra for an instance of {name}`LieAlgebra.IsKilling` $`K` $`L`, and is applied to the
+rational Lie algebra
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.Basic")}`TauCeti.DynkinType.lieAlgebra`.
+Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.RootSystem.GeckConstruction.Semisimple")}`RootPairing.GeckConstruction.instHasTrivialRadical`
+carries an {name}`IsAlgClosed` $`K` hypothesis, so
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.Killing")}`TauCeti.DynkinType.instIsKillingLieAlgebra`
+obtains the Killing property over {lean}`AlgebraicClosure ℚ` and descends it to $`\mathbb{Q}` with
+{forward}`TauCeti.isKilling_of_isKilling_baseChange`.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §5.1, for the Killing
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §5.1, for the Killing
   form and Cartan's criterion.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 1--3*, Ch. I, §6, no. 1, for the behaviour of
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 1--3_, Ch. I, §6, no. 1, for the behaviour of
   the Killing form under extension of scalars.
 -/
 
@@ -77,14 +88,15 @@ variable (R A L : Type*) [CommRing R] [CommRing A] [Algebra R A]
 variable [LieRing L] [LieAlgebra R L] [Module.Free R L]
 variable [IsDomain A]
 
-/-- A free Lie algebra with a Killing base change into an integral domain is finite: the base
-change is finite over `A` by `TauCeti.finite_of_isKilling`, and carries the base-changed basis. -/
+/-- A free Lie algebra with a Killing base change into an integral domain is finite: the base change
+is finite over {lean}`A` by {name}`TauCeti.finite_of_isKilling`, and carries the base-changed basis.
+-/
 private theorem finite_of_isKilling_baseChange [IsKilling A (A ⊗[R] L)] : Module.Finite R L := by
   have : Module.Finite A (A ⊗[R] L) := finite_of_isKilling
   have := Module.Finite.finite_basis ((Module.Free.chooseBasis R L).baseChange A)
   exact Module.Finite.of_basis (Module.Free.chooseBasis R L)
 
-/-- **Descent of the Killing property.** A free Lie algebra over an integral domain is
+/-- *Descent of the Killing property.* A free Lie algebra over an integral domain is
 Killing as soon as some base change of it into an integral domain is; the structure map is
 unrestricted, so this covers reduction of an integral form as well as extension of scalars. -/
 theorem isKilling_of_isKilling_baseChange [IsDomain R] [IsKilling A (A ⊗[R] L)] :
@@ -95,7 +107,7 @@ theorem isKilling_of_isKilling_baseChange [IsDomain R] [IsKilling A (A ⊗[R] L)
   rw [← traceForm_baseChange R L L A, ← isKilling_iff_killingForm_nondegenerate]
   infer_instance
 
-/-- **The Killing property under an injective base change.** For a free Lie algebra over an
+/-- *The Killing property under an injective base change.* For a free Lie algebra over an
 integral domain, and an injective structure map into a second integral domain, the base change is
 Killing exactly when the original is. -/
 @[simp]

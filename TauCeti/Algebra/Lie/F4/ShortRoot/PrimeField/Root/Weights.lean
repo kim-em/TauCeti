@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.Root.AllDifferentials
 import TauCeti.LinearAlgebra.Matrix.Polynomial.Basic
 
+set_option doc.verso true
+
 /-!
 # Adjoint weights at every root of the short-root F₄ carrier
 
@@ -20,13 +22,15 @@ These are lower bounds on the root spaces, not an assertion that they are one-di
 or exhaust the nonzero adjoint weights. No identification with an independently constructed
 pinned group is made.
 
-The root-curve coefficient calculation uses `PrimeField.Root.AllDifferentials`, and the
-weight-space interpretation uses `HopfIdeal.mem_adjointWeightSpace_iff_of_weightTorus`.
+The root-curve coefficient calculation uses
+{module}`TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.Root.AllDifferentials`, and the weight-space
+interpretation uses
+{name (full := TauCeti.HopfIdeal.mem_adjointWeightSpace_iff_of_weightTorus)}`HopfIdeal.mem_adjointWeightSpace_iff_of_weightTorus`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§10.a and 21.1.
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §§10.a and 21.1.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
 -/
 
 public section

@@ -14,6 +14,8 @@ import TauCeti.Algebra.AlgebraicGroup.AdditiveGroup.CoordinateBaseChange
 import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.SmoothConnected
 import TauCeti.AlgebraicGeometry.AffineGroupScheme.Smooth
 
+set_option doc.verso true
+
 /-!
 # The positive subgroup of the short-root G₂ carrier over 𝔽₃
 
@@ -29,13 +31,14 @@ independently pinned simply connected group scheme, are not asserted here.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §2.h and Chapters 17 and 21.
-* J. E. Humphreys, *Linear Algebraic Groups*, §§26–28.
+* J. S. Milne, _Algebraic Groups_ (2017), §2.h and Chapters 17 and 21.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§26–28.
 
 The construction follows the positive Geck carrier in
-`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Positive.Basic`.
+{module -checked}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Positive.Basic`.
 Smoothness and connectedness use Tau Ceti's common-kernel quotient theorems, as in
-`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Smooth` and `Generated.Connected`.
+{module -checked}`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Smooth` and
+{module -checked}`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Generated.Connected`.
 -/
 
 public section

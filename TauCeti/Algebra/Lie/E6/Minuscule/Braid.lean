@@ -7,10 +7,12 @@ module
 
 public import TauCeti.Algebra.Lie.E6.Minuscule.GroupScheme
 
+set_option doc.verso true
+
 /-!
 # Braid relations on the E₆ minuscule carrier
 
-The pinned root words `xᵢ(1) x₋ᵢ(-1) xᵢ(1)` on the twenty-seven-dimensional minuscule
+The pinned root words $`x_i(1) x_{-i}(-1) x_i(1)` on the twenty-seven-dimensional minuscule
 carrier satisfy the E₆ braid relations over every commutative ring. Nonadjacent words commute;
 adjacent words satisfy the three-factor relation, with their integral signs retained.
 These are equalities in the explicit carrier, not just in its Weyl group. They supply the
@@ -19,16 +21,16 @@ an independently pinned group scheme or independence of arbitrary root presentat
 
 The calculation uses the minuscule weight basis: a root word acts by the simple reflection,
 with a minus sign precisely on weights pairing to one with the simple coroot. The signed action
-and both braid relations come from the generic `TauCeti.MinusculeWeightTable` API.
+and both braid relations come from the generic {name}`TauCeti.MinusculeWeightTable` API.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §§3 and 6.
-* R. W. Carter, *Simple Groups of Lie Type*, §§6.4 and 7.2.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate V.
+* R. Steinberg, _Lectures on Chevalley Groups_, §§3 and 6.
+* R. W. Carter, _Simple Groups of Lie Type_, §§6.4 and 7.2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate V.
 
 The integral generators and weight enumeration are those of
-`TauCeti.Algebra.Lie.E6.Minuscule.Basic`.
+{module}`TauCeti.Algebra.Lie.E6.Minuscule.Basic`.
 -/
 
 public section

@@ -8,10 +8,12 @@ module
 public import TauCeti.Algebra.Lie.E7.Minuscule.Carrier
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Weyl.RankOne
 
+set_option doc.verso true
+
 /-!
 # Rank-one Weyl products in the E₇ minuscule carrier
 
-For a unit `u`, the numbered root word `nᵢ(u) = xᵢ(u) x₋ᵢ(-u⁻¹) xᵢ(u)` lies in the
+For a unit $`u`, the numbered root word $`n_i(u) = x_i(u) x_{-i}(-u^{-1}) x_i(u)` lies in the
 minuscule carrier. Products and quotients of two such words are values of the numbered
 simple coroot in its weight torus. These identities fix the coroot normalization at the
 group level, over arbitrary commutative rings, including rings with torsion or nilpotents.
@@ -20,15 +22,15 @@ The carrier is not identified here with the pinned simply connected group scheme
 These identities transfer to that pinned group along a pinning-preserving identification,
 once one is proved.
 
-The proofs use `UniversalEnvelopingAlgebra.kostantWeylParam_mul_kostantWeylParam` and
-the palindromic inverse-word identity, with the existing minuscule lattice, its Cartan
-weight basis, and its represented `sl₂` triples. No new choice of Weyl representatives is
-introduced.
+The proofs use
+{name (full := TauCeti.UniversalEnvelopingAlgebra.kostantWeylParam_mul_kostantWeylParam)}`UniversalEnvelopingAlgebra.kostantWeylParam_mul_kostantWeylParam`
+and the palindromic inverse-word identity, with the existing minuscule lattice, its Cartan weight
+basis, and its represented $`sl_2` triples. No new choice of Weyl representatives is introduced.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemmas 19–20.
-* R. W. Carter, *Simple Groups of Lie Type*, §§6.4 and 12.1.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemmas 19–20.
+* R. W. Carter, _Simple Groups of Lie Type_, §§6.4 and 12.1.
 -/
 
 public section
@@ -82,7 +84,7 @@ private theorem basisMatrix_coordinateCocharacter (i : Fin 7) (u : Aˣ) :
   exact basisMatrix_kostantTorusPoints lattice.toAddSubgroup latticeBasis e7MinusculeWeight _
 
 /-- Products of unit-parameter Weyl words are numbered simple-coroot values:
-`nᵢ(u) nᵢ(v) = hᵢ(-u v⁻¹)`. The equality is inside the minuscule carrier itself. -/
+$`n_i(u) n_i(v) = h_i(-u v^{-1})`. The equality is inside the minuscule carrier itself. -/
 theorem rootSubgroupPoints_weyl_mul (i : Fin 7) (u v : Aˣ) :
     (rootSubgroupPoints (.inl i) A (.ofAdd (u : A)) *
       rootSubgroupPoints (.inr i) A (.ofAdd (-((u⁻¹ : Aˣ) : A))) *
@@ -115,7 +117,7 @@ theorem rootSubgroupPoints_weyl_mul (i : Fin 7) (u v : Aˣ) :
       (Units.map (LinearMap.toMatrixAlgEquiv (latticeBasis.baseChange A)).toMonoidHom) h
 
 /-- Quotients of unit-parameter Weyl words are numbered simple-coroot values:
-`nᵢ(u) nᵢ(v)⁻¹ = hᵢ(u v⁻¹)`. In particular, setting `v = 1` recovers the coroot from
+$`n_i(u) n_i(v)^{-1} = h_i(u v^{-1})`. In particular, setting $`v = 1` recovers the coroot from
 root-subgroup words over an arbitrary commutative coefficient ring. -/
 theorem rootSubgroupPoints_weyl_mul_inv (i : Fin 7) (u v : Aˣ) :
     (rootSubgroupPoints (.inl i) A (.ofAdd (u : A)) *

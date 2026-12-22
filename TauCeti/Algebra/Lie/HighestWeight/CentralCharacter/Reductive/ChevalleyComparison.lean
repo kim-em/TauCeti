@@ -10,68 +10,77 @@ public import TauCeti.Algebra.Lie.Reductive.ChevalleyRestriction.Filtration
 public import TauCeti.Algebra.Lie.HighestWeight.CentralCharacter.ChevalleyComparison
 import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Symmetrization.Product
 import TauCeti.LinearAlgebra.SymmetricAlgebra.DegreeFiltration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The centre of a reductive enveloping algebra and the invariant polynomials
 
-Let `L` be a finite-dimensional reductive Lie algebra over an algebraically closed field `K` of
-characteristic zero, `H` a Cartan subalgebra of `[L, L]` and `b` a base of its root system. The
-linear Harish-Chandra isomorphism `Z(U(L)) ≃ₐ[K] S(z(L)) ⊗ S(H)^W`
-(`TauCeti.reductiveHarishChandraLinearIso b`) followed by the inverse of Chevalley's restriction
-isomorphism `S(L)^L ≃ₐ[K] S(z(L)) ⊗ S(H)^W`
-(`LieSubalgebra.reductiveLieChevalleyRestrictionIso H`) is an isomorphism of algebras
+Let $`L` be a finite-dimensional reductive Lie algebra over an algebraically closed field $`K` of
+characteristic zero, $`H` a Cartan subalgebra of $`[L, L]` and $`b` a base of its root system. The
+linear Harish-Chandra isomorphism $`Z(U(L)) \simeq_{K\text{-alg}} S(z(L)) \otimes S(H)^W`
+({name}`TauCeti.reductiveHarishChandraLinearIso` applied to $`b`) followed by the inverse of
+Chevalley's restriction isomorphism $`S(L)^L \simeq_{K\text{-alg}} S(z(L)) \otimes S(H)^W`
+({name}`LieSubalgebra.reductiveLieChevalleyRestrictionIso` applied to $`H`) is an isomorphism of
+algebras
 
-`Z(U(L)) ≃ₐ[K] S(L)^L`
+$`Z(U(L)) \simeq_{K\text{-alg}} S(L)^L`
 
-from the centre to the invariant polynomials (`TauCeti.reductiveHarishChandraChevalleyIso b`). It
-is the reductive counterpart of `TauCeti.harishChandraChevalleyIso`. It depends on the Cartan
-subalgebra, the base and the translation by `-ρ` (with `ρ` extended by zero on `z(L)`) built into
-the linear Harish-Chandra isomorphism; it is not the symmetrization map, which identifies
-`S(L)^L` with the centre only linearly.
+from the centre to the invariant polynomials ({forward}`TauCeti.reductiveHarishChandraChevalleyIso`
+applied to $`b`). It is the reductive counterpart of {name}`TauCeti.harishChandraChevalleyIso`. It
+depends on the Cartan subalgebra, the base and the translation by $`-\rho` (with $`\rho` extended by
+zero on $`z(L)`) built into the linear Harish-Chandra isomorphism; it is not the symmetrization map,
+which identifies $`S(L)^L` with the centre only linearly.
 
 Both isomorphisms it is built from identify the PBW filtration of the centre, the total degree
-filtration of `S(z(L)) ⊗ S(H)^W` and the degree filtration of `S(L)^L`
-(`TauCeti.reductiveHarishChandraLinearIso_mem_tensorFiltration_iff`,
-`LieSubalgebra.reductiveLieChevalleyRestrictionIso_mem_tensorFiltration_iff`), so this one
+filtration of $`S(z(L)) \otimes S(H)^W` and the degree filtration of $`S(L)^L`
+({name}`TauCeti.reductiveHarishChandraLinearIso_mem_tensorFiltration_iff`,
+{name}`LieSubalgebra.reductiveLieChevalleyRestrictionIso_mem_tensorFiltration_iff`), so this one
 matches the PBW filtration of the centre with the degree filtration of the invariants.
 
 ## Main definitions
 
-* `TauCeti.reductiveHarishChandraChevalleyIso b`: the isomorphism `Z(U(L)) ≃ₐ[K] S(L)^L`.
+* {forward}`TauCeti.reductiveHarishChandraChevalleyIso` applied to $`b`: the isomorphism
+  $`Z(U(L)) \simeq_{K\text{-alg}} S(L)^L`.
 
 ## Main results
 
-* `TauCeti.reductiveCartanRestriction_reductiveHarishChandraChevalleyIso_apply`: the restriction
-  to `z(L) × H` of the invariant attached to `z` is the linear Harish-Chandra isomorphism of `z`.
-* `TauCeti.reductiveHarishChandraChevalleyIso_mem_wordFiltration_iff` and
-  `TauCeti.reductiveHarishChandraChevalleyIso_mem_wordFiltrationPrevious_iff`: the isomorphism
-  matches the PBW filtration of the centre with the degree filtration of `S(L)^L`; likewise
-  `TauCeti.reductiveHarishChandraChevalleyIso_symm_mem_pbwFiltration_iff` and
-  `TauCeti.reductiveHarishChandraChevalleyIso_symm_mem_pbwFiltrationPrevious_iff` for the inverse.
-* `reductiveHarishChandraChevalleyIso_symm_sub_pbwSymmetrizationMap_mem_pbwFiltrationPrevious`:
-  the central element attached to an invariant `p` of degree at most `n` is the symmetrization of
-  `p` up to PBW degree strictly less than `n`.
-* `TauCeti.reductiveHarishChandraChevalleyIso_sub_mem_wordFiltrationPrevious`: on the
-  symmetrization of a homogeneous invariant `p` of degree `n`, the isomorphism returns `p` up to
-  degree strictly less than `n`. So the isomorphism induces the symbol map on associated graded
+* {forward}`TauCeti.reductiveCartanRestriction_reductiveHarishChandraChevalleyIso_apply`: the
+  restriction to $`z(L) \times H` of the invariant attached to $`z` is the linear Harish-Chandra
+  isomorphism of $`z`.
+* {forward}`TauCeti.reductiveHarishChandraChevalleyIso_mem_wordFiltration_iff` and
+  {forward}`TauCeti.reductiveHarishChandraChevalleyIso_mem_wordFiltrationPrevious_iff`: the
+  isomorphism matches the PBW filtration of the centre with the degree filtration of $`S(L)^L`;
+  likewise {forward}`TauCeti.reductiveHarishChandraChevalleyIso_symm_mem_pbwFiltration_iff` and
+  {forward}`TauCeti.reductiveHarishChandraChevalleyIso_symm_mem_pbwFiltrationPrevious_iff` for the
+  inverse.
+* {forward (full := TauCeti.reductiveHarishChandraChevalleyIso_symm_sub_pbwSymmetrizationMap_mem_pbwFiltrationPrevious)}`reductiveHarishChandraChevalleyIso_symm_sub_pbwSymmetrizationMap_mem_pbwFiltrationPrevious`:
+  the central element attached to an invariant $`p` of degree at most $`n` is the symmetrization of
+  $`p` up to PBW degree strictly less than $`n`.
+* {forward}`TauCeti.reductiveHarishChandraChevalleyIso_sub_mem_wordFiltrationPrevious`: on the
+  symmetrization of a homogeneous invariant $`p` of degree $`n`, the isomorphism returns $`p` up to
+  degree strictly less than $`n`. So the isomorphism induces the symbol map on associated graded
   pieces, as in the semisimple case
-  (`TauCeti.harishChandraChevalleyIso_sub_mem_wordFiltrationPrevious`).
-* `TauCeti.coe_decompose_reductiveHarishChandraChevalleyIso_eq_centerPBWGradedInvariantIso` and
-  `coe_decompose_reductiveHarishChandraChevalleyIso_eq_centerPBWAssociatedGradedInvariantIso`: the
-  isomorphism induces the canonical symbol identifications `Z_n / Z_{n-1} ≃ S^n(L)^L` and
-  `gr Z(U(L)) ≃ₐ S(L)^L` on associated graded pieces.
+  ({name}`TauCeti.harishChandraChevalleyIso_sub_mem_wordFiltrationPrevious`).
+* {forward}`TauCeti.coe_decompose_reductiveHarishChandraChevalleyIso_eq_centerPBWGradedInvariantIso`
+  and
+  {forward (full := TauCeti.coe_decompose_reductiveHarishChandraChevalleyIso_eq_centerPBWAssociatedGradedInvariantIso)}`coe_decompose_reductiveHarishChandraChevalleyIso_eq_centerPBWAssociatedGradedInvariantIso`:
+  the isomorphism induces the canonical symbol identifications $`Z_n / Z_{n-1} \simeq S^n(L)^L` and
+  $`\operatorname{gr} Z(U(L)) \simeq_{\text{alg}} S(L)^L` on associated graded pieces.
 
 The leading term is computed on the inverse. Through the splittings
-`S(L)^L ≃ S(z(L)) ⊗ S([L, L])^{[L, L]}` and `Z(U(L)) ≃ Sym(z(L)) ⊗ Z(U([L, L]))`, the inverse sends
-`a ⊗ q` to the product of `a`, read in `U(z(L))`, and of the central element of `U([L, L])`
-attached to `q` by the semisimple isomorphism
-(`TauCeti.coe_reductiveHarishChandraChevalleyIso_symm_reductiveLieInvariantsEquiv_symm_tmul`).
-For the abelian `z(L)` symmetrization is `S(z(L)) ≃ U(z(L))`
-(`TauCeti.UniversalEnvelopingAlgebra.pbwSymmetrizationMap_eq_symmetricAlgebraEquiv`), for `[L, L]`
-the semisimple inverse is symmetrization up to lower degree
-(`TauCeti.harishChandraChevalleyIso_symm_sub_pbwSymmetrizationMap_mem_pbwFiltrationPrevious`), and
-symmetrization is natural and multiplicative up to lower degree
-(`TauCeti.UniversalEnvelopingAlgebra.pbwSymmetrizationMap_mul_sub_mem_pbwFiltrationPrevious`).
+$`S(L)^L \simeq S(z(L)) \otimes S([L, L])^{[L, L]}` and
+$`Z(U(L)) \simeq \operatorname{Sym}(z(L)) \otimes Z(U([L, L]))`, the inverse sends $`a \otimes q` to
+the product of $`a`, read in $`U(z(L))`, and of the central element of $`U([L, L])` attached to $`q`
+by the semisimple isomorphism
+({forward}`TauCeti.coe_reductiveHarishChandraChevalleyIso_symm_reductiveLieInvariantsEquiv_symm_tmul`).
+For the abelian $`z(L)` symmetrization is $`S(z(L)) \simeq U(z(L))`
+({name}`TauCeti.UniversalEnvelopingAlgebra.pbwSymmetrizationMap_eq_symmetricAlgebraEquiv`), for
+$`[L, L]` the semisimple inverse is symmetrization up to lower degree
+({name}`TauCeti.harishChandraChevalleyIso_symm_sub_pbwSymmetrizationMap_mem_pbwFiltrationPrevious`),
+and symmetrization is natural and multiplicative up to lower degree
+({name}`TauCeti.UniversalEnvelopingAlgebra.pbwSymmetrizationMap_mul_sub_mem_pbwFiltrationPrevious`).
 -/
 
 public section
@@ -93,16 +102,17 @@ variable {K : Type u} [Field K] [CharZero K] [IsAlgClosed K]
 local notation "U" => _root_.UniversalEnvelopingAlgebra K
 local notation "SZ" => _root_.SymmetricAlgebra K (center K L)
 
-/-- **The centre of a reductive enveloping algebra is isomorphic to the invariant polynomials**,
-`Z(U(L)) ≃ₐ[K] S(L)^L`: the linear Harish-Chandra isomorphism `Z(U(L)) ≃ₐ[K] S(z(L)) ⊗ S(H)^W`
-followed by the inverse of Chevalley's restriction isomorphism `S(L)^L ≃ₐ[K] S(z(L)) ⊗ S(H)^W`.
-It depends on `H`, on the base `b` and on the translation by `-ρ`. -/
+/-- *The centre of a reductive enveloping algebra is isomorphic to the invariant polynomials*,
+$`Z(U(L)) \simeq_{K\text{-alg}} S(L)^L`: the linear Harish-Chandra isomorphism
+$`Z(U(L)) \simeq_{K\text{-alg}} S(z(L)) \otimes S(H)^W` followed by the inverse of Chevalley's
+restriction isomorphism $`S(L)^L \simeq_{K\text{-alg}} S(z(L)) \otimes S(H)^W`. It depends on
+{lean}`H`, on the base {lean}`b` and on the translation by $`-\rho`. -/
 noncomputable def reductiveHarishChandraChevalleyIso :
     Subalgebra.center K (U L) ≃ₐ[K] lieInvariants K L L :=
   (reductiveHarishChandraLinearIso b).trans H.reductiveLieChevalleyRestrictionIso.symm
 
-/-- The invariant attached to `z` is the inverse Chevalley restriction of the linear
-Harish-Chandra isomorphism of `z`. -/
+/-- The invariant attached to {lean}`z` is the inverse Chevalley restriction of the linear
+Harish-Chandra isomorphism of {lean}`z`. -/
 theorem reductiveHarishChandraChevalleyIso_apply (z : Subalgebra.center K (U L)) :
     reductiveHarishChandraChevalleyIso b z =
       H.reductiveLieChevalleyRestrictionIso.symm (reductiveHarishChandraLinearIso b z) :=
@@ -115,8 +125,8 @@ theorem reductiveHarishChandraChevalleyIso_symm_apply (p : lieInvariants K L L) 
       (reductiveHarishChandraLinearIso b).symm (H.reductiveLieChevalleyRestrictionIso p) :=
   (rfl)
 
-/-- The Chevalley restriction isomorphism of the invariant attached to `z` is the linear
-Harish-Chandra isomorphism of `z`. -/
+/-- The Chevalley restriction isomorphism of the invariant attached to {lean}`z` is the linear
+Harish-Chandra isomorphism of {lean}`z`. -/
 @[simp]
 theorem reductiveLieChevalleyRestrictionIso_reductiveHarishChandraChevalleyIso_apply
     (z : Subalgebra.center K (U L)) :
@@ -124,8 +134,8 @@ theorem reductiveLieChevalleyRestrictionIso_reductiveHarishChandraChevalleyIso_a
       reductiveHarishChandraLinearIso b z :=
   AlgEquiv.apply_symm_apply _ _
 
-/-- **The restriction to `z(L) × H` of the invariant attached to `z` is the linear Harish-Chandra
-isomorphism of `z`**, included in `S(z(L)) ⊗ S(H)`. -/
+/-- *The restriction to $`z(L) \times H` of the invariant attached to {lean}`z` is the linear
+Harish-Chandra isomorphism of {lean}`z`*, included in $`S(z(L)) \otimes S(H)`. -/
 @[simp]
 theorem reductiveCartanRestriction_reductiveHarishChandraChevalleyIso_apply
     (z : Subalgebra.center K (U L)) :
@@ -136,8 +146,8 @@ theorem reductiveCartanRestriction_reductiveHarishChandraChevalleyIso_apply
   rw [reductiveHarishChandraChevalleyIso_apply,
     LieSubalgebra.reductiveCartanRestriction_reductiveLieChevalleyRestrictionIso_symm_apply]
 
-/-- The inverse isomorphism sends an invariant `p` to the central element whose linear
-Harish-Chandra isomorphism is the Chevalley restriction of `p`. -/
+/-- The inverse isomorphism sends an invariant {lean}`p` to the central element whose linear
+Harish-Chandra isomorphism is the Chevalley restriction of {lean}`p`. -/
 @[simp]
 theorem reductiveHarishChandraLinearIso_reductiveHarishChandraChevalleyIso_symm_apply
     (p : lieInvariants K L L) :
@@ -148,8 +158,9 @@ theorem reductiveHarishChandraLinearIso_reductiveHarishChandraChevalleyIso_symm_
 
 /-! ### Degrees -/
 
-/-- **The isomorphism `Z(U(L)) ≃ S(L)^L` preserves degrees**: a central element has PBW degree at
-most `n` exactly when the corresponding invariant polynomial has degree at most `n`. -/
+/-- *The isomorphism $`Z(U(L)) \simeq S(L)^L` preserves degrees*: a central element has PBW degree
+at most {lean}`n` exactly when the corresponding invariant polynomial has degree at most {lean}`n`.
+-/
 @[simp]
 theorem reductiveHarishChandraChevalleyIso_mem_wordFiltration_iff {n : ℕ}
     {z : Subalgebra.center K (U L)} :
@@ -160,8 +171,9 @@ theorem reductiveHarishChandraChevalleyIso_mem_wordFiltration_iff {n : ℕ}
     LieSubalgebra.reductiveLieChevalleyRestrictionIso_symm_mem_wordFiltration_iff,
     reductiveHarishChandraLinearIso_mem_tensorFiltration_iff]
 
-/-- **The isomorphism `Z(U(L)) ≃ S(L)^L` preserves strict degrees**: a central element has PBW
-degree below `n` exactly when the corresponding invariant polynomial has degree below `n`. -/
+/-- *The isomorphism $`Z(U(L)) \simeq S(L)^L` preserves strict degrees*: a central element has PBW
+degree below {lean}`n` exactly when the corresponding invariant polynomial has degree below
+{lean}`n`. -/
 @[simp]
 theorem reductiveHarishChandraChevalleyIso_mem_wordFiltrationPrevious_iff {n : ℕ}
     {z : Subalgebra.center K (U L)} :
@@ -175,8 +187,9 @@ theorem reductiveHarishChandraChevalleyIso_mem_wordFiltrationPrevious_iff {n : �
   · rw [reductiveHarishChandraChevalleyIso_mem_wordFiltration_iff,
       UniversalEnvelopingAlgebra.pbwFiltration_def]
 
-/-- **The inverse isomorphism `S(L)^L ≃ Z(U(L))` preserves degrees**: an invariant polynomial has
-degree at most `n` exactly when the corresponding central element has PBW degree at most `n`. -/
+/-- *The inverse isomorphism $`S(L)^L \simeq Z(U(L))` preserves degrees*: an invariant polynomial
+has degree at most {lean}`n` exactly when the corresponding central element has PBW degree at most
+{lean}`n`. -/
 @[simp]
 theorem reductiveHarishChandraChevalleyIso_symm_mem_pbwFiltration_iff {n : ℕ}
     (p : lieInvariants K L L) :
@@ -185,9 +198,9 @@ theorem reductiveHarishChandraChevalleyIso_symm_mem_pbwFiltration_iff {n : ℕ}
       (p : _root_.SymmetricAlgebra K L) ∈ wordFiltration (_root_.SymmetricAlgebra.ι K L) n := by
   rw [← reductiveHarishChandraChevalleyIso_mem_wordFiltration_iff b, AlgEquiv.apply_symm_apply]
 
-/-- **The inverse isomorphism `S(L)^L ≃ Z(U(L))` preserves strict degrees**: an invariant
-polynomial has degree below `n` exactly when the corresponding central element has PBW degree
-below `n`. -/
+/-- *The inverse isomorphism $`S(L)^L \simeq Z(U(L))` preserves strict degrees*: an invariant
+polynomial has degree below {lean}`n` exactly when the corresponding central element has PBW degree
+below {lean}`n`. -/
 @[simp]
 theorem reductiveHarishChandraChevalleyIso_symm_mem_pbwFiltrationPrevious_iff {n : ℕ}
     (p : lieInvariants K L L) :
@@ -200,9 +213,10 @@ theorem reductiveHarishChandraChevalleyIso_symm_mem_pbwFiltrationPrevious_iff {n
 
 /-! ### The leading term -/
 
-/-- The inverse isomorphism on the invariant `a * q` corresponding to `a ⊗ q`, for `a ∈ S(z(L))`
-and `q ∈ S([L, L])^{[L, L]}`: the product of `a`, read in `U(z(L))`, and of the central element of
-`U([L, L])` attached to `q` by the semisimple isomorphism `TauCeti.harishChandraChevalleyIso`. -/
+/-- The inverse isomorphism on the invariant $`a \cdot q` corresponding to $`a \otimes q`, for
+$`a \in S(z(L))` and $`q \in S([L, L])^{[L, L]}`: the product of {lean}`a`, read in $`U(z(L))`, and
+of the central element of $`U([L, L])` attached to {lean}`q` by the semisimple isomorphism
+{name}`TauCeti.harishChandraChevalleyIso`. -/
 theorem coe_reductiveHarishChandraChevalleyIso_symm_reductiveLieInvariantsEquiv_symm_tmul
     (a : SZ) (q : lieInvariants K (derivedSeries K L 1) (derivedSeries K L 1)) :
     (((reductiveHarishChandraChevalleyIso b).symm
@@ -216,8 +230,8 @@ theorem coe_reductiveHarishChandraChevalleyIso_symm_reductiveLieInvariantsEquiv_
     reductiveHarishChandraLinearIso_symm_tmul, harishChandraChevalleyIso_symm_apply]
 
 /-- The pure-tensor case of the next theorem, that the inverse isomorphism is symmetrization up to
-lower degree: the invariant `a * q`, for `a ∈ S(z(L))` of degree at most `i` and
-`q ∈ S([L, L])^{[L, L]}` of degree at most `j`. -/
+lower degree: the invariant $`a \cdot q`, for $`a \in S(z(L))` of degree at most {lean}`i` and
+$`q \in S([L, L])^{[L, L]}` of degree at most {lean}`j`. -/
 private theorem reductiveHarishChandraChevalleyIso_symm_tmul_sub_mem {i j : ℕ} {a : SZ}
     (ha : a ∈ wordFiltration (_root_.SymmetricAlgebra.ι K (center K L)) i)
     {q : lieInvariants K (derivedSeries K L 1) (derivedSeries K L 1)}
@@ -255,9 +269,9 @@ private theorem reductiveHarishChandraChevalleyIso_symm_tmul_sub_mem {i j : ℕ}
   convert this using 1
   abel
 
-/-- **The inverse isomorphism `S(L)^L ≃ Z(U(L))` is symmetrization up to lower degree**: for an
-invariant polynomial `p` of degree at most `n`, the central element attached to `p` and the
-symmetrization of `p` differ in PBW degree strictly less than `n`. -/
+/-- *The inverse isomorphism $`S(L)^L \simeq Z(U(L))` is symmetrization up to lower degree*: for an
+invariant polynomial {lean}`p` of degree at most {lean}`n`, the central element attached to
+{lean}`p` and the symmetrization of {lean}`p` differ in PBW degree strictly less than {lean}`n`. -/
 theorem reductiveHarishChandraChevalleyIso_symm_sub_pbwSymmetrizationMap_mem_pbwFiltrationPrevious
     {n : ℕ} (p : lieInvariants K L L)
     (hp : (p : _root_.SymmetricAlgebra K L) ∈ wordFiltration (_root_.SymmetricAlgebra.ι K L) n) :
@@ -287,11 +301,13 @@ theorem reductiveHarishChandraChevalleyIso_symm_sub_pbwSymmetrizationMap_mem_pbw
   exact UniversalEnvelopingAlgebra.pbwFiltrationPrevious_mono K L hij
     (reductiveHarishChandraChevalleyIso_symm_tmul_sub_mem b ha hq)
 
-/-- **The leading term of the isomorphism `Z(U(L)) ≃ S(L)^L` is the symbol**: if the central
-element `z` is the PBW symmetrization of `p`, homogeneous of degree `n` (such a `p` is a Lie
-invariant, by `TauCeti.UniversalEnvelopingAlgebra.pbwHomogeneousSymmetrization_mem_center_iff`),
-then the invariant attached to `z` agrees with `p` up to degree strictly less than `n`. This is the
-reductive counterpart of `TauCeti.harishChandraChevalleyIso_sub_mem_wordFiltrationPrevious`. -/
+/-- *The leading term of the isomorphism $`Z(U(L)) \simeq S(L)^L` is the symbol*: if the central
+element {lean}`z` is the PBW symmetrization of {lean}`p`, homogeneous of degree {lean}`n` (such a
+{lean}`p` is a Lie invariant, by
+{name}`TauCeti.UniversalEnvelopingAlgebra.pbwHomogeneousSymmetrization_mem_center_iff`), then the
+invariant attached to {lean}`z` agrees with {lean}`p` up to degree strictly less than {lean}`n`.
+This is the reductive counterpart of
+{name}`TauCeti.harishChandraChevalleyIso_sub_mem_wordFiltrationPrevious`. -/
 theorem reductiveHarishChandraChevalleyIso_sub_mem_wordFiltrationPrevious {n : ℕ}
     (hn : IsUnit (n.factorial : K)) (p : homogeneousSubmodule K L n)
     {z : Subalgebra.center K (U L)}
@@ -315,9 +331,10 @@ theorem reductiveHarishChandraChevalleyIso_sub_mem_wordFiltrationPrevious {n : �
 
 /-! ### The associated graded map -/
 
-/-- **The isomorphism `Z(U(L)) ≃ S(L)^L` induces the symbol identification**: for a central
-element `z` of PBW degree at most `n`, the invariant attached to `z` agrees up to degree below `n`
-with the invariant attached to the class of `z` by `Z_n / Z_{n-1} ≃ S^n(L)^L`. -/
+/-- *The isomorphism $`Z(U(L)) \simeq S(L)^L` induces the symbol identification*: for a central
+element {lean}`z` of PBW degree at most {lean}`n`, the invariant attached to {lean}`z` agrees up to
+degree below {lean}`n` with the invariant attached to the class of {lean}`z` by
+$`Z_n / Z_{n-1} \simeq S^n(L)^L`. -/
 theorem
     reductiveHarishChandraChevalleyIso_sub_centerPBWGradedInvariantIso_mem_wordFiltrationPrevious
     {n : ℕ} (hn : IsUnit (n.factorial : K))
@@ -332,9 +349,10 @@ theorem
     (fun hn p _ hz ↦ reductiveHarishChandraChevalleyIso_sub_mem_wordFiltrationPrevious b hn p hz)
     hn z
 
-/-- **The degree-`n` component of the invariant attached to `z` is the symbol of `z`**: for a
-central element `z` of PBW degree at most `n`, the degree-`n` homogeneous component of the invariant
-attached to `z` is the invariant attached to the class of `z` by `Z_n / Z_{n-1} ≃ S^n(L)^L`. -/
+/-- *The degree-{lean}`n` component of the invariant attached to {lean}`z` is the symbol of
+{lean}`z`*: for a central element {lean}`z` of PBW degree at most {lean}`n`, the degree-{lean}`n`
+homogeneous component of the invariant attached to {lean}`z` is the invariant attached to the class
+of {lean}`z` by $`Z_n / Z_{n-1} \simeq S^n(L)^L`. -/
 theorem coe_decompose_reductiveHarishChandraChevalleyIso_eq_centerPBWGradedInvariantIso {n : ℕ}
     (hn : IsUnit (n.factorial : K)) (z : UniversalEnvelopingAlgebra.centerPBWFiltration K L n) :
     (DirectSum.decompose (homogeneousSubmodule K L)
@@ -347,10 +365,11 @@ theorem coe_decompose_reductiveHarishChandraChevalleyIso_eq_centerPBWGradedInvar
     (fun hn p _ hz ↦ reductiveHarishChandraChevalleyIso_sub_mem_wordFiltrationPrevious b hn p hz)
     hn z
 
-/-- **The isomorphism `Z(U(L)) ≃ S(L)^L` induces the canonical isomorphism
-`gr Z(U(L)) ≃ₐ S(L)^L`**: for a central element `z` of PBW degree at most `n`, the degree-`n`
-homogeneous component of the invariant attached to `z` is the image of the symbol of `z` under
-`TauCeti.UniversalEnvelopingAlgebra.centerPBWAssociatedGradedInvariantIso`. -/
+/-- *The isomorphism $`Z(U(L)) \simeq S(L)^L` induces the canonical isomorphism
+$`\operatorname{gr} Z(U(L)) \simeq_{\text{alg}} S(L)^L`*: for a central element {lean}`z` of PBW
+degree at most {lean}`n`, the degree-{lean}`n` homogeneous component of the invariant attached to
+{lean}`z` is the image of the symbol of {lean}`z` under
+{name}`TauCeti.UniversalEnvelopingAlgebra.centerPBWAssociatedGradedInvariantIso`. -/
 theorem coe_decompose_reductiveHarishChandraChevalleyIso_eq_centerPBWAssociatedGradedInvariantIso
     {n : ℕ} (z : UniversalEnvelopingAlgebra.centerPBWFiltration K L n) :
     (DirectSum.decompose (homogeneousSubmodule K L)

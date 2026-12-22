@@ -10,6 +10,8 @@ import Mathlib.Algebra.BigOperators.Ring.List
 import Mathlib.Tactic.Abel
 import TauCeti.Data.List.ProdOfFn
 
+set_option doc.verso true
+
 /-!
 # Row form of quantum minors
 
@@ -19,7 +21,8 @@ Laplace expansions along the first and last rows, with the selected factors on o
 sides of their cofactors. The double alternation argument cancels a factorial, so the
 results are stated for additively torsion-free coefficient rings.
 
-The row form is stated in L. Alpöge's `Formalism.FourierDecayAlt.Q.RowForm`.
+The row form is stated in L. Alpöge's the row-form statement of the source (its declaration named
+RowForm in the Formalism.FourierDecayAlt.Q namespace).
 -/
 
 public section
@@ -164,7 +167,7 @@ private theorem shiftDoubleSum_ascending (E : Matrix ι ι A) (hE : E.HasMatrixU
         mul_smul_comm, ← mul_smul, Fintype.card_perm]
 
 /-- The row form of a quantum minor is the column determinant of the transposed array with
-ascending shifts: row `i` in the original minor carries parameter `u - (n - 1) + i`. -/
+ascending shifts: row $`i` in the original minor carries parameter $`u - (n - 1) + i`. -/
 theorem quantumMinor_eq_columnDet_row [HasUniqueDiv A] (E : Matrix ι ι A)
     (hE : E.HasMatrixUnitLieRelations) (u : K) (a b : Fin n → ι) :
     E.quantumMinor u a b =

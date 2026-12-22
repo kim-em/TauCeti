@@ -11,13 +11,17 @@ import TauCeti.Algebra.Coalgebra.Comodule.GroupLike
 import TauCeti.Algebra.Coalgebra.Subcomodule.Corestrict
 import TauCeti.Algebra.Lie.E6.Minuscule.PointsFunctor
 import TauCeti.Algebra.Lie.Presentation.MinusculeWeightTable.Raising
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard representation of the type-E6 minuscule carrier
 
-The full-weight type-`E₆` minuscule carrier is a closed subgroup of `GL₂₇`. After base
-change to a commutative ring `R`, its standard representation is therefore the corestriction of
-the standard `O(GL₂₇)`-comodule along the quotient coordinate morphism.
+The full-weight type-$`E_6` minuscule carrier is a closed subgroup of $`\operatorname{GL}_{27}`.
+After base change to a commutative ring $`R`, its standard representation is therefore the
+corestriction of the standard $`O(\operatorname{GL}_{27})`-comodule along the quotient coordinate
+morphism.
 
 This file proves that the resulting representation is faithful over every commutative ring and
 simple over every field.  For simplicity, restriction to the rank-six weight torus separates a
@@ -26,26 +30,27 @@ simple-root elements then move a coordinate vector across the connected minuscul
 
 ## Main declarations
 
-* `TauCeti.E6Minuscule.standardComodule`: its standard comodule on `R²⁷`.
-* `TauCeti.E6Minuscule.isFaithful_standardComodule`: faithfulness of the standard comodule.
-* `TauCeti.E6Minuscule.specializedPointsMulEquiv`: specialized coordinate-algebra points are
-  identified with concrete carrier points.
-* `TauCeti.E6Minuscule.points_mulVec_mem`: invariant submodules are stable under concrete carrier
-  points.
-* `TauCeti.E6Minuscule.instIsSimpleOrderSubcomodule`: simplicity over a field.
+* {forward}`TauCeti.E6Minuscule.standardComodule`: its standard comodule on $`R^{27}`.
+* {forward}`TauCeti.E6Minuscule.isFaithful_standardComodule`: faithfulness of the standard comodule.
+* {forward}`TauCeti.E6Minuscule.specializedPointsMulEquiv`: specialized coordinate-algebra points
+  are identified with concrete carrier points.
+* {forward}`TauCeti.E6Minuscule.points_mulVec_mem`: invariant submodules are stable under concrete
+  carrier points.
+* {forward}`TauCeti.E6Minuscule.instIsSimpleOrderSubcomodule`: simplicity over a field.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §26.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2 and II.2.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate V.
+* J. E. Humphreys, _Linear Algebraic Groups_, §26.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2 and II.2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate V.
 
 The corestriction and point-action interface follows
-`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.StandardComodule` and is adapted from
-`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.StandardComodule`; the specialized point
-identification uses `TauCeti.Algebra.AlgebraicGroup.GeneralLinear.HopfIdealPoints.BaseChange`.
-The proof of simplicity follows the parallel type-`E₇` construction in
-`TauCeti.Algebra.Lie.E7.Minuscule.StandardComodule`.
+{module}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.StandardComodule` and is adapted from
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.StandardComodule`; the specialized
+point identification uses
+{module}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.HopfIdealPoints.BaseChange`. The proof of
+simplicity follows the parallel type-$`E_7` construction in
+{module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.StandardComodule`.
 -/
 
 public section
@@ -59,7 +64,7 @@ universe u
 
 variable (R : Type u) [CommRing R]
 
-/-- The standard right comodule of the specialized type-`E₆` minuscule carrier. -/
+/-- The standard right comodule of the specialized type-$`E_6` minuscule carrier. -/
 @[instance_reducible]
 noncomputable def standardComodule :
     Comodule R (coordinateHopfAlgebra R) (Fin 27 → R) :=
@@ -67,7 +72,7 @@ noncomputable def standardComodule :
 
 attribute [local instance] GeneralLinear.standardComodule standardComodule
 
-/-- **The standard comodule of the specialized type-`E₆` minuscule carrier is faithful.** -/
+/-- *The standard comodule of the specialized type-$`E_6` minuscule carrier is faithful.* -/
 theorem isFaithful_standardComodule :
     Comodule.IsFaithful (k := R) (H := coordinateHopfAlgebra R)
       (V := Fin 27 → R) :=
@@ -79,7 +84,7 @@ section PointAction
 variable {A : Type*} [CommRing A] [Algebra R A]
 
 /-- Under scalar extension, a carrier-valued point acts on the standard comodule by the matrix
-obtained from its ambient `GL₂₇` point. -/
+obtained from its ambient $`\operatorname{GL}_{27}` point. -/
 theorem piScalarRight_comp_endOfPoint
     (g : WithConv (coordinateHopfAlgebra R →ₐ[R] A)) :
     (TensorProduct.piScalarRight R A A (Fin 27)).toLinearMap.comp
@@ -106,8 +111,8 @@ theorem piScalarRight_comp_endOfPoint
 
 end PointAction
 
-/-- **A subcomodule of the standard carrier comodule is stable under every carrier-valued
-point.** -/
+/-- *A subcomodule of the standard carrier comodule is stable under every carrier-valued
+point.* -/
 theorem mulVec_mem
     (N : Subcomodule R (coordinateHopfAlgebra R) (Fin 27 → R))
     (g : WithConv (coordinateHopfAlgebra R →ₐ[R] R)) {w : Fin 27 → R} (hw : w ∈ N) :
@@ -177,11 +182,11 @@ noncomputable abbrev minusculeCharacter (a : Fin 27) :
     Multiplicative (Fin 6 →₀ ℤ) :=
   SplitTorus.weightCharacter (DynkinType.e6MinusculeWeight a)
 
-/-- **Restricting the standard carrier comodule to the rank-six weight torus gives the direct
-sum of the 27 distinct minuscule weight comodules.** Corestricting along
-`weightTorusToBaseChangeCoordinateMap` turns the standard comodule on `Fin 27 → k` into the
-comodule in which the coordinate basis vector at `a` spans the weight line of the torus
-character `minusculeCharacter a`. -/
+/-- *Restricting the standard carrier comodule to the rank-six weight torus gives the direct sum of
+the 27 distinct minuscule weight comodules.* Corestricting along
+{name}`weightTorusToBaseChangeCoordinateMap` turns the standard comodule on {lean}`Fin 27 → k` into
+the comodule in which the coordinate basis vector at $`a` spans the weight line of the torus
+character {forward_lean}`minusculeCharacter a`. -/
 theorem torusCorestrict_eq_ofWeights :
     let _ := standardComodule k
     Comodule.Corestrict (weightTorusToBaseChangeCoordinateMap k).hom.toCoalgHom =
@@ -235,7 +240,7 @@ private theorem single_reflection_mem
     have hsub := N.sub_mem hact ha
     rwa [negativeRoot_mulVec_single_sub k i a hpos] at hsub
 
-/-- A comodule with the type-`E₆` minuscule weight decomposition is simple if its subcomodules
+/-- A comodule with the type-$`E_6` minuscule weight decomposition is simple if its subcomodules
 are stable under the numbered positive and negative minuscule root matrices at parameter one.
 This applies both to the integral carrier's specialization and to the subgroup generated directly
 over the field. -/
@@ -257,8 +262,8 @@ theorem isSimpleOrder_of_minusculeWeights_of_rootSubgroupPoints
     (fun N a i ↦ single_reflection_mem k N.toSubmodule (hroot N) a i) 0
     DynkinType.exists_e6MinusculeReflections_eq
 
-/-- **The standard comodule of the specialized type-`E₆` minuscule carrier is simple over
-every field.** -/
+/-- *The standard comodule of the specialized type-$`E_6` minuscule carrier is simple over
+every field.* -/
 instance instIsSimpleOrderSubcomodule :
     IsSimpleOrder (Subcomodule k (coordinateHopfAlgebra k) (Fin 27 → k)) :=
   isSimpleOrder_of_minusculeWeights_of_rootSubgroupPoints k

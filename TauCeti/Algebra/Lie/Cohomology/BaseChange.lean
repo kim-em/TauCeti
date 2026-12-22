@@ -9,45 +9,53 @@ public import Mathlib.Algebra.Lie.BaseChange
 public import TauCeti.Algebra.Category.ModuleCat.ChangeOfRings
 public import TauCeti.Algebra.Lie.Cohomology.ChevalleyEilenberg
 public import TauCeti.LinearAlgebra.Alternating.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension of scalars for the Chevalley–Eilenberg complex
 
-Let `L` be a Lie algebra over a commutative ring `R`, `M` an `L`-module and `A` a commutative
-`R`-algebra. Then `A ⊗[R] L` is a Lie algebra over `A` acting on `A ⊗[R] M`
-(`LieAlgebra.ExtendScalars`). Extension of scalars of alternating maps
-(`AlternatingMap.baseChange`) sends Chevalley–Eilenberg cochains of `L` with coefficients in `M`
-to cochains of `A ⊗[R] L` with coefficients in `A ⊗[R] M`, and it commutes with the
-Chevalley–Eilenberg differential (`TauCeti.LieModule.Cohomology.d_baseChange`). The proof is an
-induction through Cartan's formula `ι_x d ω = ⁅x, ω⁆ - d ι_x ω`, using that extension of scalars
-intertwines the Lie derivatives (`AlternatingMap.lie_baseChange`) and the interior products along
-the tensors `1 ⊗ₜ x`.
+Let $`L` be a Lie algebra over a commutative ring $`R`, $`M` an $`L`-module and $`A` a commutative
+$`R`-algebra. Then $`A \otimes_{R} L` is a Lie algebra over $`A` acting on $`A \otimes_{R} M`
+({name}`LieAlgebra.ExtendScalars.instLieAlgebra` and
+{name}`LieAlgebra.ExtendScalars.instLieModule`). Extension of scalars of alternating maps
+({name}`AlternatingMap.baseChange`) sends Chevalley–Eilenberg cochains of $`L` with coefficients in
+$`M` to cochains of $`A \otimes_{R} L` with coefficients in $`A \otimes_{R} M`, and it commutes with
+the Chevalley–Eilenberg differential ({forward}`TauCeti.LieModule.Cohomology.d_baseChange`). The
+proof is an induction through Cartan's formula $`\iota_x d \omega = [x, \omega] - d \iota_x \omega`,
+using that extension of scalars intertwines the Lie derivatives
+({forward}`AlternatingMap.lie_baseChange`) and the interior products along the tensors
+$`1 \otimes x`.
 
-When `L` is finite free over `R` (for instance finite-dimensional over a field), extension of
-scalars of cochains is an isomorphism `A ⊗[R] C^n(L, M) ≅ C^n(A ⊗[R] L, A ⊗[R] M)` in each degree
-(`AlternatingMap.baseChangeEquiv`). These assemble into an isomorphism between the extension of
-scalars of the Chevalley–Eilenberg complex, computed degreewise by `ModuleCat.extendScalars`, and
-the Chevalley–Eilenberg complex of the extended Lie algebra
-(`TauCeti.LieModule.Cohomology.cochainComplexBaseChangeIso`):
-`C^•(𝔤, V) ⊗_E E′ ≅ C^•(𝔤 ⊗_E E′, V ⊗_E E′)` for a finite-dimensional Lie algebra `𝔤` over a field
-`E` and a field extension `E′/E`. This compares, for instance, the cohomology of a real Lie algebra
-with that of its complexification.
+When $`L` is finite free over $`R` (for instance finite-dimensional over a field), extension of
+scalars of cochains is an isomorphism
+$`A \otimes_{R} C^n(L, M) \cong C^n(A \otimes_{R} L, A \otimes_{R} M)` in each degree
+({name}`AlternatingMap.baseChangeEquiv`). These assemble into an isomorphism between the extension
+of scalars of the Chevalley–Eilenberg complex, computed degreewise by
+{name}`ModuleCat.extendScalars`, and the Chevalley–Eilenberg complex of the extended Lie algebra
+({forward}`TauCeti.LieModule.Cohomology.cochainComplexBaseChangeIso`):
+$`C^\bullet(\mathfrak{g}, V) \otimes_E E' \cong C^\bullet(\mathfrak{g} \otimes_E E', V \otimes_E E')`
+for a finite-dimensional Lie algebra $`\mathfrak{g}` over a field $`E` and a field extension
+$`E'/E`. This compares, for instance, the cohomology of a real Lie algebra with that of its
+complexification.
 
 ## Main results
 
-* `AlternatingMap.lie_baseChange`: `⁅1 ⊗ₜ x, f.baseChange A⁆ = ⁅x, f⁆.baseChange A`.
-* `TauCeti.LieModule.Cohomology.d_baseChange`: the differential commutes with extension of
+* {forward}`AlternatingMap.lie_baseChange`:
+  $`[1 \otimes x, \operatorname{baseChange}_A(f)] = \operatorname{baseChange}_A([x, f])`.
+* {forward}`TauCeti.LieModule.Cohomology.d_baseChange`: the differential commutes with extension of
   scalars of cochains.
-* `TauCeti.LieModule.Cohomology.cochainsBaseChangeIso`: the degreewise isomorphism, from the
-  extension of scalars of the module of cochains.
-* `TauCeti.LieModule.Cohomology.cochainComplexBaseChangeIso`: the isomorphism of cochain
+* {forward}`TauCeti.LieModule.Cohomology.cochainsBaseChangeIso`: the degreewise isomorphism, from
+  the extension of scalars of the module of cochains.
+* {forward}`TauCeti.LieModule.Cohomology.cochainComplexBaseChangeIso`: the isomorphism of cochain
   complexes.
 
 ## References
 
-* C. Chevalley and S. Eilenberg, *Cohomology theory of Lie groups and Lie algebras*,
+* C. Chevalley and S. Eilenberg, _Cohomology theory of Lie groups and Lie algebras_,
   Trans. Amer. Math. Soc. 63 (1948), 85–124.
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge University Press, 1994,
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge University Press, 1994,
   §7.7.
 -/
 
@@ -62,8 +70,8 @@ variable {R : Type*} (A : Type*) {L M N : Type*} [CommRing R] [CommRing A] [Alge
   [AddCommGroup M] [Module R M] [LieRingModule L M] [LieModule R L M]
   [AddCommGroup N] [Module R N] [LieRingModule L N] [LieModule R L N]
 
-/-- The action of `1 ⊗ₜ x` on the extension of scalars of an alternating map is the extension of
-scalars of the action of `x`. -/
+/-- The action of $`1 \otimes x` on the extension of scalars of an alternating map is the extension
+of scalars of the action of {lean}`x`. -/
 @[simp]
 theorem lie_baseChange {n : ℕ} (x : L) (f : M [⋀^Fin n]→ₗ[R] N) :
     ⁅(1 : A) ⊗ₜ[R] x, f.baseChange A⁆ = ⁅x, f⁆.baseChange A := by
@@ -102,9 +110,9 @@ theorem d_baseChange (n : ℕ) (ω : L [⋀^Fin n]→ₗ[R] M) :
 variable {R A}
 variable [Module.Free R L] [Module.Finite R L]
 
-/-- For finite free `L`, the comparison `AlternatingMap.baseChangeEquiv` of cochain modules
-intertwines the extension of scalars of the differential with the differential of the extended
-Lie algebra. -/
+/-- For finite free {lean}`L`, the comparison {name}`AlternatingMap.baseChangeEquiv` of cochain
+modules intertwines the extension of scalars of the differential with the differential of the
+extended Lie algebra. -/
 theorem baseChangeEquiv_baseChange_d (n : ℕ) (c : A ⊗[R] (L [⋀^Fin n]→ₗ[R] M)) :
     AlternatingMap.baseChangeEquiv R A L M (n + 1) ((d R L M n).baseChange A c) =
       d A (A ⊗[R] L) (A ⊗[R] M) n (AlternatingMap.baseChangeEquiv R A L M n c) := by
@@ -123,16 +131,18 @@ section Cochains
 variable [AddCommGroup L] [Module R L] [Module.Free R L] [Module.Finite R L]
   [AddCommGroup M] [Module R M]
 
-/-- For finite free `L`, the extension of scalars `ModuleCat.extendScalars` of the module of
-`n`-cochains `L [⋀^Fin n]→ₗ[R] M` is the module of `n`-cochains of `A ⊗[R] L` with values in
-`A ⊗[R] M`, through `AlternatingMap.baseChangeEquiv`. -/
+/-- For finite free {lean}`L`, the extension of scalars {name}`ModuleCat.extendScalars` of the
+module of {lean}`n`-cochains {lean}`L [⋀^Fin n]→ₗ[R] M` is the module of {lean}`n`-cochains of
+$`A \otimes_{R} L` with values in $`A \otimes_{R} M`, through
+{name}`AlternatingMap.baseChangeEquiv`. -/
 noncomputable def cochainsBaseChangeIso (n : ℕ) :
     (ModuleCat.extendScalars (algebraMap R A)).obj (ModuleCat.of R (L [⋀^Fin n]→ₗ[R] M)) ≅
       ModuleCat.of A ((A ⊗[R] L) [⋀^Fin n]→ₗ[A] (A ⊗[R] M)) :=
   ModuleCat.extendScalarsAlgebraMapIso _ ≪≫ (AlternatingMap.baseChangeEquiv R A L M n).toModuleIso
 
 open scoped ChangeOfRings in
-/-- The comparison `cochainsBaseChangeIso` sends `a ⊗ ω` to `a • ω.baseChange A`. -/
+/-- The comparison {name}`cochainsBaseChangeIso` sends $`a \otimes \omega` to
+{lean}`a • ω.baseChange A`. -/
 @[simp]
 theorem cochainsBaseChangeIso_hom_tmul (n : ℕ) (a : A) (ω : L [⋀^Fin n]→ₗ[R] M) :
     (cochainsBaseChangeIso R A L M n).hom (a ⊗ₜ[R, algebraMap R A] ω) = a • ω.baseChange A := by
@@ -148,7 +158,7 @@ variable [LieRing L] [LieAlgebra R L] [AddCommGroup M] [Module R M] [LieRingModu
   [LieModule R L M] [Module.Free R L] [Module.Finite R L]
 
 open scoped ChangeOfRings in
-/-- The degreewise comparisons `cochainsBaseChangeIso` commute with the differentials. -/
+/-- The degreewise comparisons {name}`cochainsBaseChangeIso` commute with the differentials. -/
 @[reassoc]
 theorem extendScalars_map_d_comp_cochainsBaseChangeIso_hom (n : ℕ) :
     (ModuleCat.extendScalars (algebraMap R A)).map (ModuleCat.ofHom (d R L M n)) ≫
@@ -162,10 +172,10 @@ theorem extendScalars_map_d_comp_cochainsBaseChangeIso_hom (n : ℕ) :
   rw [cochainsBaseChangeIso_hom_tmul, cochainsBaseChangeIso_hom_tmul]
   simp
 
-/-- **Extension of scalars of the Chevalley–Eilenberg complex.** For a Lie algebra `L` that is
-finite free over `R`, the extension of scalars of the Chevalley–Eilenberg complex of `L` with
-coefficients in `M` is isomorphic to the Chevalley–Eilenberg complex of `A ⊗[R] L` with
-coefficients in `A ⊗[R] M`. -/
+/-- *Extension of scalars of the Chevalley–Eilenberg complex.* For a Lie algebra {lean}`L` that is
+finite free over {lean}`R`, the extension of scalars of the Chevalley–Eilenberg complex of {lean}`L`
+with coefficients in {lean}`M` is isomorphic to the Chevalley–Eilenberg complex of
+$`A \otimes_{R} L` with coefficients in $`A \otimes_{R} M`. -/
 noncomputable def cochainComplexBaseChangeIso :
     ((ModuleCat.extendScalars (algebraMap R A)).mapHomologicalComplex _).obj
         (cochainComplex R L M) ≅
@@ -175,14 +185,14 @@ noncomputable def cochainComplexBaseChangeIso :
     simp only [Functor.mapHomologicalComplex_obj_d, cochainComplex_d_succ]
     exact (extendScalars_map_d_comp_cochainsBaseChangeIso_hom R A L M i).symm)
 
-/-- In degree `n`, `cochainComplexBaseChangeIso` is `cochainsBaseChangeIso`. -/
+/-- In degree {lean}`n`, {name}`cochainComplexBaseChangeIso` is {name}`cochainsBaseChangeIso`. -/
 @[simp]
 theorem cochainComplexBaseChangeIso_hom_f (n : ℕ) :
     (cochainComplexBaseChangeIso R A L M).hom.f n = (cochainsBaseChangeIso R A L M n).hom :=
   (rfl)
 
-/-- In degree `n`, the inverse of `cochainComplexBaseChangeIso` is that of
-`cochainsBaseChangeIso`. -/
+/-- In degree {lean}`n`, the inverse of {name}`cochainComplexBaseChangeIso` is that of
+{name}`cochainsBaseChangeIso`. -/
 @[simp]
 theorem cochainComplexBaseChangeIso_inv_f (n : ℕ) :
     (cochainComplexBaseChangeIso R A L M).inv.f n = (cochainsBaseChangeIso R A L M n).inv :=

@@ -8,14 +8,16 @@ module
 public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.PointsFunctor
 public import TauCeti.LinearAlgebra.Basis.DiagonalTorus.Matrix
 
+set_option doc.verso true
+
 /-!
 # Positive nonsimple short-root homomorphisms of the short-root G₂ carrier
 
-The roots `α₁ + α₂` and `2α₁ + α₂` have additive one-parameter subgroups in the
-short-root carrier over `𝔽₃`. Conjugating the positive simple short-root homomorphism by
-explicit rank-one root words constructs them inside the generated carrier, over every
-commutative `𝔽₃`-algebra. Their matrices have nonzero quadratic terms. The torus acts through
-the integral root characters, including over nonreduced algebras.
+The roots $`\alpha_1 + \alpha_2` and $`2\alpha_1 + \alpha_2` have additive one-parameter subgroups
+in the short-root carrier over $`\mathbb{F}_3`. Conjugating the positive simple short-root
+homomorphism by explicit rank-one root words constructs them inside the generated carrier, over
+every commutative $`\mathbb{F}_3`-algebra. Their matrices have nonzero quadratic terms. The torus
+acts through the integral root characters, including over nonreduced algebras.
 
 This file supplies matrix-valued homomorphisms, their injective parameters and coefficient
 naturality, not closed subgroup-scheme morphisms or an identification with an independently
@@ -24,11 +26,11 @@ parameter normalizations.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §§4.4 and 5.2.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IX.
+* R. W. Carter, _Simple Groups of Lie Type_, §§4.4 and 5.2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IX.
 
 The rank-one words follow the negative-long-root construction in
-`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Root.NegativeLong`.
+the sibling module on the negative long root.
 -/
 
 public section
@@ -43,8 +45,8 @@ private def shortRootConjugator (i : Fin 2) (A : Type v) [CommRing A]
     [Algebra (ZMod 3) A] : points A :=
   if i = 0 then rankOneWord 1 A else rankOneWord 0 A * rankOneWord 1 A
 
-/-- The additive root homomorphism at `α₁ + α₂` (index zero) or `2α₁ + α₂` (index one).
-Its normalization is fixed by the displayed matrix formula. -/
+/-- The additive root homomorphism at $`\alpha_1 + \alpha_2` (index zero) or $`2\alpha_1 + \alpha_2`
+(index one). Its normalization is fixed by the displayed matrix formula. -/
 def positiveShortRootSubgroupPoints (i : Fin 2) (A : Type v) [CommRing A]
     [Algebra (ZMod 3) A] : Multiplicative A →* points A :=
   (MulAut.conj (shortRootConjugator i A)).toMonoidHom.comp (rootSubgroupPoints (.inl 0) A)
@@ -133,15 +135,16 @@ private def shortRootLinearMatrix (i : Fin 2) : Matrix (Fin 7) (Fin 7) ℤ :=
 private def shortRootQuadraticMatrix (i : Fin 2) : Matrix (Fin 7) (Fin 7) ℤ :=
   if i = 0 then Matrix.single 1 5 (-1) else Matrix.single 0 6 1
 
-/-- Fundamental-weight coordinates of `α₁ + α₂` (index zero) and `2α₁ + α₂` (index one). -/
+/-- Fundamental-weight coordinates of $`\alpha_1 + \alpha_2` (index zero) and
+$`2\alpha_1 + \alpha_2` (index one). -/
 def positiveShortRootWeight (i : Fin 2) : Fin 2 → ℤ :=
   if i = 0 then ![-1, 1] else ![1, 0]
 
-/-- The first positive nonsimple short root has coordinates `(-1, 1)`. -/
+/-- The first positive nonsimple short root has coordinates $`(-1, 1)`. -/
 @[simp]
 theorem positiveShortRootWeight_zero : positiveShortRootWeight 0 = ![-1, 1] := (rfl)
 
-/-- The second positive nonsimple short root has coordinates `(1, 0)`. -/
+/-- The second positive nonsimple short root has coordinates $`(1, 0)`. -/
 @[simp]
 theorem positiveShortRootWeight_one : positiveShortRootWeight 1 = ![1, 0] := (rfl)
 
@@ -216,7 +219,7 @@ private theorem coe_positiveShortRootSubgroupPoints_explicit (i : Fin 2) (A : Ty
   fin_cases i <;> ext a b <;> fin_cases a <;> fin_cases b <;>
     simp [shortRootLinearMatrix, shortRootQuadraticMatrix, Matrix.single, smul_eq_mul, mul_comm]
 
-/-- Exact polynomial matrix at `α₁ + α₂`, including its quadratic term. -/
+/-- Exact polynomial matrix at $`\alpha_1 + \alpha_2`, including its quadratic term. -/
 theorem coe_positiveShortRootSubgroupPoints_zero (A : Type v) [CommRing A]
     [Algebra (ZMod 3) A] (t : A) :
     ((positiveShortRootSubgroupPoints 0 A (Multiplicative.ofAdd t) :
@@ -230,7 +233,7 @@ theorem coe_positiveShortRootSubgroupPoints_zero (A : Type v) [CommRing A]
          0, 0, 0, 0, 0, 0, 1] := by
   simpa only [↓reduceIte] using coe_positiveShortRootSubgroupPoints_explicit 0 A t
 
-/-- Exact polynomial matrix at `2α₁ + α₂`, including its quadratic term. -/
+/-- Exact polynomial matrix at $`2\alpha_1 + \alpha_2`, including its quadratic term. -/
 theorem coe_positiveShortRootSubgroupPoints_one (A : Type v) [CommRing A]
     [Algebra (ZMod 3) A] (t : A) :
     ((positiveShortRootSubgroupPoints 1 A (Multiplicative.ofAdd t) :
@@ -245,7 +248,7 @@ theorem coe_positiveShortRootSubgroupPoints_one (A : Type v) [CommRing A]
   simpa only [Fin.one_eq_zero_iff, Nat.reduceEqDiff, ↓reduceIte] using
     coe_positiveShortRootSubgroupPoints_explicit 1 A t
 
-/-- The parameter at `α₁ + α₂` is recovered from matrix entry `(0,2)`. -/
+/-- The parameter at $`\alpha_1 + \alpha_2` is recovered from matrix entry $`(0,2)`. -/
 @[simp]
 theorem positiveShortRootSubgroupPoints_zero_parameter (A : Type v) [CommRing A]
     [Algebra (ZMod 3) A] (u : Multiplicative A) :
@@ -254,7 +257,7 @@ theorem positiveShortRootSubgroupPoints_zero_parameter (A : Type v) [CommRing A]
   rw [← ofAdd_toAdd u, coe_positiveShortRootSubgroupPoints_zero]
   simp
 
-/-- The parameter at `2α₁ + α₂` is recovered from matrix entry `(1,4)`. -/
+/-- The parameter at $`2\alpha_1 + \alpha_2` is recovered from matrix entry $`(1,4)`. -/
 @[simp]
 theorem positiveShortRootSubgroupPoints_one_parameter (A : Type v) [CommRing A]
     [Algebra (ZMod 3) A] (u : Multiplicative A) :

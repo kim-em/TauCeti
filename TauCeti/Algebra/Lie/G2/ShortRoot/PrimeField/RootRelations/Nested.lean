@@ -8,13 +8,15 @@ module
 public import TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.RootRelations.Nested
 public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.PointsFunctor
 
+set_option doc.verso true
+
 /-!
 # A highest-root commutator in the characteristic-three G₂ carrier
 
 The integral long-long-short commutator relation transfers to the short-root carrier
-generated over `𝔽₃`. Its highest-root parameter is `-a³bc`, with the sign determined by
-conjugating the numbered long simple-root subgroup by the actual root word `n₂ n₁`.
-The cubic must not be replaced by `a`: test algebras need not be the prime field.
+generated over $`\mathbb{F}_3`. Its highest-root parameter is $`-a^3bc`, with the sign determined by
+conjugating the numbered long simple-root subgroup by the actual root word $`n_2 n_1`.
+The cubic must not be replaced by $`a`: test algebras need not be the prime field.
 
 The transfer uses the proved matrix comparison for simple root points, not an equality
 between the generated carrier and the specialization of the integral toral closure.
@@ -23,11 +25,11 @@ transfer to that group requires such an identification.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2.
-* R. Steinberg, *Lectures on Chevalley Groups*, §§3 and 6.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2.
+* R. Steinberg, _Lectures on Chevalley Groups_, §§3 and 6.
 
 The integral calculation is in
-`TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.RootRelations.Nested`.
+{module}`TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.RootRelations.Nested`.
 -/
 
 public section
@@ -50,7 +52,7 @@ local notation "n₁" =>
     y (Multiplicative.ofAdd 1))
 
 /-- The long-long-short commutator in the generated characteristic-three carrier is the
-highest-root point of parameter `-a³bc`, in the parametrization transported by `n₂ n₁`. -/
+highest-root point of parameter $`-a^3bc`, in the parametrization transported by $`n_2 n_1`. -/
 theorem commutatorElement_long_commutatorElement_long_short (a b c : A) :
     ⁅y (Multiplicative.ofAdd b),
       ⁅y (Multiplicative.ofAdd c), x (Multiplicative.ofAdd a)⁆⁆ =

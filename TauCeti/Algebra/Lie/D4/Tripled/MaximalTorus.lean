@@ -7,43 +7,47 @@ module
 
 public import TauCeti.Algebra.Lie.D4.Tripled.TorusCentralizer
 public import TauCeti.Algebra.Lie.D4.Tripled.Triality.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tripled type-D₄ weight torus and its maximality on field-valued points
 
-Over every commutative ring, the weight-torus points of the tripled type-`D₄` carrier are exactly
-the carrier points whose matrices are diagonal in the weight basis of `8_v ⊕ 8_s ⊕ 8_c`. One
-inclusion is the shape of the torus. For the other, a diagonal carrier point preserves the
+Over every commutative ring, the weight-torus points of the tripled type-$`D_4` carrier are exactly
+the carrier points whose matrices are diagonal in the weight basis of $`8_v \oplus 8_s \oplus 8_c`.
+One inclusion is the shape of the torus. For the other, a diagonal carrier point preserves the
 triality product, so its diagonal entries are multiplicative along every nonzero structure constant
 of that product; so are the values of a torus character on the weights, and a function
-multiplicative along the product is determined by its values at four weights forming a basis of
-the weight lattice.
+multiplicative along the product is determined by its values at four weights forming a basis of the
+weight lattice.
 
 Over an infinite field the centralizer of the weight torus consists of the diagonal carrier points,
-by `TauCeti.D4Tripled.centralizer_range_weightTorusPoints_eq_comap_diagonalTorus`. The weight torus
-is therefore its own centralizer, and hence maximal among commutative subgroups of the carrier
+by {name}`TauCeti.D4Tripled.centralizer_range_weightTorusPoints_eq_comap_diagonalTorus`. The weight
+torus is therefore its own centralizer, and hence maximal among commutative subgroups of the carrier
 points.
 
 These statements concern points of the explicit carrier. Maximality of the weight torus as a
 closed subgroup scheme, and any identification of the carrier with the pinned simply connected
-group scheme of type `D₄`, are not asserted here.
+group scheme of type $`D_4`, are not asserted here.
 
 ## Main results
 
-* `TauCeti.D4Tripled.mem_range_weightTorusPoints_iff_isDiag`: over every commutative ring, a carrier
-  point lies in the weight torus exactly when its matrix is diagonal.
-* `TauCeti.D4Tripled.range_weightTorusPoints_eq_comap_diagonalTorus`: the same statement as an
-  equality of subgroups.
-* `TauCeti.D4Tripled.centralizer_range_weightTorusPoints_eq_range`: over an infinite field, the
-  weight torus is its own centralizer in the carrier points.
-* `TauCeti.D4Tripled.eq_range_weightTorusPoints_of_le_of_isMulCommutative`: over an infinite field,
-  the weight torus is maximal among commutative subgroups of the carrier points.
+* {forward}`TauCeti.D4Tripled.mem_range_weightTorusPoints_iff_isDiag`: over every commutative ring,
+  a carrier point lies in the weight torus exactly when its matrix is diagonal.
+* {forward}`TauCeti.D4Tripled.range_weightTorusPoints_eq_comap_diagonalTorus`: the same statement as
+  an equality of subgroups.
+* {forward}`TauCeti.D4Tripled.centralizer_range_weightTorusPoints_eq_range`: over an infinite field,
+  the weight torus is its own centralizer in the carrier points.
+* {forward}`TauCeti.D4Tripled.eq_range_weightTorusPoints_of_le_of_isMulCommutative`: over an
+  infinite field, the weight torus is maximal among commutative subgroups of the carrier points.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §7.1.
-* J. E. Humphreys, *Linear Algebraic Groups*, §§16.1 and 26.2.
-* The organization follows `TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.MaximalTorus`.
+* R. W. Carter, _Simple Groups of Lie Type_, §7.1.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§16.1 and 26.2.
+* The organization follows
+  {module -checked}`TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.MaximalTorus`.
 -/
 
 public section
@@ -56,8 +60,8 @@ open TauCeti.DynkinType
 
 universe v
 
-/-- **Over every commutative ring, a point of the tripled carrier lies in the weight torus exactly
-when its matrix is diagonal** in the weight basis. -/
+/-- *Over every commutative ring, a point of the tripled carrier lies in the weight torus exactly
+when its matrix is diagonal* in the weight basis. -/
 theorem mem_range_weightTorusPoints_iff_isDiag {A : Type v} [CommRing A] (g : points A) :
     g ∈ (weightTorusPoints A).range ↔
       ((g : Matrix.GeneralLinearGroup (Fin 24) A) : Matrix (Fin 24) (Fin 24) A).IsDiag := by
@@ -97,8 +101,8 @@ theorem mem_range_weightTorusPoints_iff_isDiag {A : Type v} [CommRing A] (g : po
     refine ⟨s, Subtype.ext ?_⟩
     rw [coe_weightTorusPoints, UniversalEnvelopingAlgebra.kostantTorusMatrix_apply, hchar, ht]
 
-/-- **Over every commutative ring, the weight torus of the tripled carrier consists of all
-diagonal carrier points.** -/
+/-- *Over every commutative ring, the weight torus of the tripled carrier consists of all
+diagonal carrier points.* -/
 theorem range_weightTorusPoints_eq_comap_diagonalTorus (A : Type v) [CommRing A] :
     (weightTorusPoints A).range = (diagonalTorus A 24).comap (points A).subtype := by
   ext g
@@ -107,7 +111,7 @@ theorem range_weightTorusPoints_eq_comap_diagonalTorus (A : Type v) [CommRing A]
 
 variable (k : Type*) [Field k] [Infinite k]
 
-/-- **Over an infinite field, the weight torus of the tripled carrier is its own centralizer** in
+/-- *Over an infinite field, the weight torus of the tripled carrier is its own centralizer* in
 the carrier points. -/
 theorem centralizer_range_weightTorusPoints_eq_range :
     Subgroup.centralizer ((weightTorusPoints k).range : Set (points k)) =
@@ -115,8 +119,8 @@ theorem centralizer_range_weightTorusPoints_eq_range :
   rw [MonoidHom.coe_range, centralizer_range_weightTorusPoints_eq_comap_diagonalTorus,
     range_weightTorusPoints_eq_comap_diagonalTorus]
 
-/-- **Over an infinite field, the weight torus of the tripled carrier is maximal among commutative
-subgroups of the carrier points.** -/
+/-- *Over an infinite field, the weight torus of the tripled carrier is maximal among commutative
+subgroups of the carrier points.* -/
 theorem eq_range_weightTorusPoints_of_le_of_isMulCommutative (H : Subgroup (points k))
     [IsMulCommutative H] (hle : (weightTorusPoints k).range ≤ H) :
     H = (weightTorusPoints k).range :=

@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Lie.D4.Tripled.Generated.Positive.Basic
 public import TauCeti.Algebra.Lie.D4.Tripled.Generated.Specialization
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange.Free
 
+set_option doc.verso true
+
 /-!
 # Free base change of the generated positive tripled D₄ subgroup
 
@@ -25,16 +27,17 @@ toral closure and Borel maximality are separate assertions.
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes*, §1.
-* J. E. Humphreys, *Linear Algebraic Groups*, §§26–28.
+* B. Conrad, _Reductive Group Schemes_, §1.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§26–28.
 
 The construction follows
-`TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.Generated.Positive.BaseChange`, using
-the full tripled-carrier generator comparisons in `Generated.Specialization`, the common-kernel
-base-change construction in `TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange.Free`, and the
-quotient-transport constructions in `TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange`. Here
-the positive subgroup is defined directly inside the full generated carrier, so no ambient ideal
-or second restriction map is needed.
+{module -checked}`TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.Generated.Positive.BaseChange`,
+using the full tripled-carrier generator comparisons in
+{module}`TauCeti.Algebra.Lie.D4.Tripled.Generated.Specialization`, the common-kernel base-change
+construction in {module}`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange.Free`, and the
+quotient-transport constructions in {module}`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange`.
+Here the positive subgroup is defined directly inside the full generated carrier, so no ambient
+ideal or second restriction map is needed.
 -/
 
 public section

@@ -10,29 +10,34 @@ public import TauCeti.Algebra.Lie.F4.ShortRoot.Represented.Carrier.TorusPinning
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.CommonKernel.Endomorphism
 public import TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.Frobenius
 public import TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.SchemePoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The F4 carrier endomorphism from the represented quotient
 
-The middle quotient of the represented adjoint flag defines a morphism from the prime-field
-carrier to `GL₂₆`. Its pinned root and torus equations show that it maps the generating subgroup
-schemes back into the carrier. The common-kernel universal property therefore factors it through
-the carrier's coordinate Hopf algebra.
+The middle quotient of the represented adjoint flag defines a morphism from the prime-field carrier
+to $`\operatorname{GL}_{26}`. Its pinned root and torus equations show that it maps the generating
+subgroup schemes back into the carrier. The common-kernel universal property therefore factors it
+through the carrier's coordinate Hopf algebra.
 
-`quotientIsogeny_comp_self` proves the Frobenius square as an equality of coordinate morphisms.
-`specialIsogenyHom` and `specialIsogenyHom_comp_self` expose the corresponding group-scheme
-endomorphism and its square.
-`specialIsogeny` transports this construction to the existing matrix-valued carrier points, with
-its numbered root action and Frobenius square. These supply the exceptional endomorphisms used
-for the Ree F4 and Tits families.
+{forward (full := TauCeti.F4ShortRoot.PrimeField.quotientIsogeny_comp_self)}`quotientIsogeny_comp_self`
+proves the Frobenius square as an equality of coordinate morphisms.
+{forward (full := TauCeti.F4ShortRoot.PrimeField.specialIsogenyHom)}`specialIsogenyHom` and
+{forward (full := TauCeti.F4ShortRoot.PrimeField.specialIsogenyHom_comp_self)}`specialIsogenyHom_comp_self`
+expose the corresponding group-scheme endomorphism and its square.
+{forward (full := TauCeti.F4ShortRoot.PrimeField.specialIsogeny)}`specialIsogeny` transports this
+construction to the existing matrix-valued carrier points, with its numbered root action and
+Frobenius square. These supply the exceptional endomorphisms used for the Ree F4 and Tits families.
 
 The carrier is explicit; no identification with the pinned simply connected F4 group scheme,
 or finiteness or simplicity theorem for its fixed-point candidates, is asserted here.
 
 ## References
 
-* R. Steinberg, *Endomorphisms of linear algebraic groups*, Memoirs AMS 80 (1968), §11.
-* R. W. Carter, *Simple Groups of Lie Type*, §12.3.
+* R. Steinberg, _Endomorphisms of linear algebraic groups_, Memoirs AMS 80 (1968), §11.
+* R. W. Carter, _Simple Groups of Lie Type_, §12.3.
 -/
 
 public section
@@ -281,7 +286,7 @@ Hopf algebras. -/
   exact DFunLike.congr_fun halg x
 
 /-- The exceptional endomorphism of the explicit F4 carrier group scheme, represented by
-`quotientIsogeny` on its coordinate Hopf algebra. -/
+{name}`quotientIsogeny` on its coordinate Hopf algebra. -/
 def specialIsogenyHom : groupScheme ⟶ groupScheme :=
   eqToHom (GeneralLinear.generatedGroupScheme_def 26 generator) ≫
     (AlgebraicGeometry.hopfSpec (CommRingCat.of 𝔽₂)).map quotientIsogeny.op ≫

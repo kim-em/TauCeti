@@ -11,28 +11,30 @@ public import TauCeti.Algebra.AlgebraicGroup.Isogeny.GeometricallyReduced
 import TauCeti.RingTheory.Smooth.GeometricallyReduced
 import Mathlib.Algebra.CharP.Reduced
 
+set_option doc.verso true
+
 /-!
 # The exceptional F₄ endomorphism is an isogeny
 
-The exceptional endomorphism of the short-root F₄ carrier over `𝔽₂` is finite and faithfully
-flat. Its Frobenius-square identity already gives finiteness and an involution on the prime
-spectrum. Smoothness of the carrier makes its coordinate ring geometrically reduced, so the
+The exceptional endomorphism of the short-root F₄ carrier over $`\mathbb{F}_2` is finite and
+faithfully flat. Its Frobenius-square identity already gives finiteness and an involution on the
+prime spectrum. Smoothness of the carrier makes its coordinate ring geometrically reduced, so the
 finite dominant homomorphism criterion supplies faithful flatness.
 
 The result is stated both on coordinate Hopf algebras and on the actual carrier group scheme.
 On points, the exceptional endomorphism is injective over every reduced coefficient algebra
-and bijective over every perfect coefficient algebra over `𝔽₂`. These pointwise
+and bijective over every perfect coefficient algebra over $`\mathbb{F}_2`. These pointwise
 statements do not assert that the group-scheme endomorphism is an isomorphism: infinitesimal
 points of its kernel can persist over nonreduced algebras.
 
 ## References
 
-* R. Steinberg, *Endomorphisms of linear algebraic groups*, Memoirs AMS 80 (1968), §11.
-* J. S. Milne, *Algebraic Groups* (2017), Propositions 1.65(a) and 1.70.
+* R. Steinberg, _Endomorphisms of linear algebraic groups_, Memoirs AMS 80 (1968), §11.
+* J. S. Milne, _Algebraic Groups_ (2017), Propositions 1.65(a) and 1.70.
 
 The coordinate endomorphism and its Frobenius square are constructed in
-`TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.QuotientSpecialIsogeny`; the finiteness and
-dominance inputs are from `TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.Finite`.
+{module}`TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.QuotientSpecialIsogeny`; the finiteness and
+dominance inputs are from {module}`TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.Finite`.
 -/
 
 public section
@@ -67,8 +69,8 @@ theorem isIsogeny_specialIsogenyHom : GroupScheme.IsIsogeny specialIsogenyHom :=
         isIsogeny_quotientIsogeny
     · exact GroupScheme.isIsogeny_of_isIso _
 
-/-- Over a reduced coefficient algebra over `𝔽₂`, the exceptional endomorphism is injective
-on points. -/
+/-- Over a reduced coefficient algebra over $`\mathbb{F}_2`, the exceptional endomorphism is
+injective on points. -/
 theorem specialIsogeny_injective (A : Type u) [CommRing A] [Algebra 𝔽₂ A] [IsReduced A] :
     Function.Injective (specialIsogeny A) := by
   cases subsingleton_or_nontrivial A with
@@ -105,7 +107,7 @@ theorem specialIsogeny_surjective (A : Type u) [CommRing A] [Algebra 𝔽₂ A] 
   simp
 
 /-- The exceptional endomorphism is bijective on points over a perfect coefficient algebra
-over `𝔽₂`, although its group-scheme kernel need not be trivial. -/
+over $`\mathbb{F}_2`, although its group-scheme kernel need not be trivial. -/
 theorem specialIsogeny_bijective (A : Type u) [CommRing A] [Algebra 𝔽₂ A] [PerfectRing A 2] :
     Function.Bijective (specialIsogeny A) := by
   let _ : IsReduced A := (isReduced_iff_pow_one_lt 2 one_lt_two).2 fun x hx =>

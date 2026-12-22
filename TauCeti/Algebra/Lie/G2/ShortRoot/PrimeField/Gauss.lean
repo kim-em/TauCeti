@@ -8,13 +8,15 @@ module
 public import TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.Gauss
 public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.PointsFunctor
 
+set_option doc.verso true
+
 /-!
 # Short-root Gauss factorization in the characteristic-three G₂ carrier
 
-The opposite short simple-root points satisfy the integral rank-one Gauss relation in the
-subgroup scheme generated over `𝔽₃`. The lower–torus–upper parameters are uniquely determined:
-the torus parameter must be the unit `1 + ab`, and the two root parameters are `b/(1+ab)` and
-`a/(1+ab)`. No field or reducedness hypothesis on the value algebra is required.
+The opposite short simple-root points satisfy the integral rank-one Gauss relation in the subgroup
+scheme generated over $`\mathbb{F}_3`. The lower–torus–upper parameters are uniquely determined: the
+torus parameter must be the unit $`1 + ab`, and the two root parameters are $`b/(1+ab)` and
+$`a/(1+ab)`. No field or reducedness hypothesis on the value algebra is required.
 
 Transfer uses the existing equalities of the root and torus matrices, not an identification of
 the prime-field generated carrier with the reduction of the integral toral closure. Neither
@@ -24,8 +26,8 @@ maps.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
-* R. W. Carter, *Simple Groups of Lie Type*, §6.4.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
+* R. W. Carter, _Simple Groups of Lie Type_, §6.4.
 -/
 
 public section
@@ -36,8 +38,8 @@ namespace TauCeti.G2ShortRoot.PrimeField
 
 variable {A : Type v} [CommRing A] [Algebra (ZMod 3) A]
 
-/-- The complete characterization of a short-root Gauss factorization in the carrier generated
-over `𝔽₃`. The factorization forces invertibility of `1 + ab` and fixes every parameter. -/
+/-- The complete characterization of a short-root Gauss factorization in the carrier generated over
+$`\mathbb{F}_3`. The factorization forces invertibility of $`1 + ab` and fixes every parameter. -/
 @[simp↓]
 theorem rootSubgroupPoints_inl_zero_mul_inr_zero_eq_iff (a b c d : A) (u : Aˣ) :
     rootSubgroupPoints (.inl 0) A (Multiplicative.ofAdd a) *
@@ -52,7 +54,7 @@ theorem rootSubgroupPoints_inl_zero_mul_inr_zero_eq_iff (a b c d : A) (u : Aˣ) 
   simpa only [← Subgroup.coe_mul, Subtype.coe_inj] using
     (IntegralToralClosure.rootSubgroupPoints_inl_zero_mul_inr_zero_eq_iff a b c d u)
 
-/-- **Gauss factorization for the short simple root over `𝔽₃`.** This is an identity in the
+/-- *Gauss factorization for the short simple root over $`\mathbb{F}_3`.* This is an identity in the
 actual generated carrier over every commutative value algebra, including nonreduced algebras. -/
 theorem rootSubgroupPoints_inl_zero_mul_inr_zero (a b : A) (u : Aˣ)
     (hu : (u : A) = 1 + a * b) :

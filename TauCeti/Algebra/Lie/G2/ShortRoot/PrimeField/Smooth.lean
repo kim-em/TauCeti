@@ -10,18 +10,20 @@ public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Carrier
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.CommonKernel.Reduced
 import TauCeti.AlgebraicGeometry.AffineGroupScheme.Smooth
 
+set_option doc.verso true
+
 /-!
 # Smoothness of the prime-field short-root G₂ carrier
 
-The short-root type-`G₂` carrier over `𝔽₃` is smooth. The coordinate algebras of its four
-numbered root subgroups and rank-two weight torus are reduced. Over the perfect ground field
-`𝔽₃`, the common-kernel quotient they generate is therefore smooth. This concerns the actual
-prime-field carrier, so its scalar extensions are smooth as well.
+The short-root type-$`G_2` carrier over $`\mathbb{F}_3` is smooth. The coordinate algebras of its
+four numbered root subgroups and rank-two weight torus are reduced. Over the perfect ground field
+$`\mathbb{F}_3`, the common-kernel quotient they generate is therefore smooth. This concerns the
+actual prime-field carrier, so its scalar extensions are smooth as well.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §11.4.
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 1.26 and Corollary 1.27.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §11.4.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 1.26 and Corollary 1.27.
 -/
 
 public section
@@ -32,14 +34,14 @@ namespace TauCeti.G2ShortRoot.PrimeField
 
 -- The argument follows `TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.Smooth`, using
 -- `smoothCommHopfAlgProperty_quotient_commonKernelHopfIdeal`.
-/-- The coordinate algebra of the short-root type-`G₂` carrier over `𝔽₃` is smooth. -/
+/-- The coordinate algebra of the short-root type-$`G_2` carrier over $`\mathbb{F}_3` is smooth. -/
 instance algebraSmooth_carrierAlgebra : Algebra.Smooth (ZMod 3) carrierAlgebra := by
   let : ∀ j, IsReduced (generatorCodomain j) := by
     rintro (_ | _) <;> exact inferInstance
   exact (smoothCommHopfAlgProperty_iff _).mp
     (CommHopfAlgCat.smoothCommHopfAlgProperty_quotient_commonKernelHopfIdeal generator)
 
-/-- The structural morphism of the prime-field short-root type-`G₂` carrier is smooth. -/
+/-- The structural morphism of the prime-field short-root type-$`G_2` carrier is smooth. -/
 instance smooth_groupScheme : Smooth groupScheme.X.hom := by
   rw [groupScheme_eq_commonKernelSpec]
   exact (smoothAffineGroupSchemeProperty_iff _ _).mp

@@ -7,49 +7,68 @@ module
 
 public import TauCeti.Algebra.Homology.ModuleCat.Basic
 public import TauCeti.Algebra.Lie.Cohomology.Continuous.Cohomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The continuous Chevalley–Eilenberg cochain complex
 
-Let `L` be a Lie algebra carrying a topology whose Lie bracket is continuous and `M` an `L`-module
-regarded as discrete whose orbit maps `⁅·, m⁆ : L → M` are locally constant. Building on
-`TauCeti.Algebra.Lie.Cohomology.Continuous.Cohomology`, this file restricts the Chevalley–Eilenberg
-differential to `continuousD` on `continuousCochain R L M n`, assembles these differentials into a
-cochain complex `continuousCochainComplex` in `ModuleCat R` together with its subcomplex inclusion
-`continuousCochainComplexι` into `cochainComplex R L M` and functoriality
-`continuousCochainComplexMap`, and establishes a natural linear equivalence
-`continuousCohomologyHomologyEquiv` between `continuousCohomology R L M n` and
-`(continuousCochainComplex R L M hL hM).homology n`.
+Let $`L` be a Lie algebra carrying a topology whose Lie bracket is continuous and $`M` an
+$`L`-module regarded as discrete whose orbit maps $`[\cdot, m] : L \to M` are locally constant.
+Building on {module}`TauCeti.Algebra.Lie.Cohomology.Continuous.Cohomology`, this file restricts the
+Chevalley–Eilenberg differential to
+{forward (full := TauCeti.LieModule.Cohomology.continuousD)}`continuousD` on
+$`\operatorname{continuousCochain}(R, L, M, n)`, assembles these differentials into a cochain
+complex
+{forward (full := TauCeti.LieModule.Cohomology.continuousCochainComplex)}`continuousCochainComplex`
+in the category {name}`ModuleCat` of $`R`-modules together with its subcomplex inclusion
+{forward (full := TauCeti.LieModule.Cohomology.continuousCochainComplexι)}`continuousCochainComplexι`
+into $`\operatorname{cochainComplex}(R, L, M)` and functoriality
+{forward (full := TauCeti.LieModule.Cohomology.continuousCochainComplexMap)}`continuousCochainComplexMap`,
+and establishes a natural linear equivalence
+{forward (full := TauCeti.LieModule.Cohomology.continuousCohomologyHomologyEquiv)}`continuousCohomologyHomologyEquiv`
+between $`\operatorname{continuousCohomology}(R, L, M, n)` and
+the homology $`H^n(\operatorname{continuousCochainComplex}(R, L, M))`.
 
 ## Main definitions
 
-* `TauCeti.LieModule.Cohomology.continuousD`: the Chevalley–Eilenberg differential restricted to
-  `continuousCochain R L M n`.
-* `TauCeti.LieModule.Cohomology.continuousCochainComplex`,
-  `TauCeti.LieModule.Cohomology.continuousCochainComplexXIso`: the continuous Chevalley–Eilenberg
-  cochain complex in `ModuleCat R` and its degreewise object identifications.
-* `TauCeti.LieModule.Cohomology.continuousCochainComplexι`,
-  `TauCeti.LieModule.Cohomology.continuousCochainComplexMap`: the subcomplex inclusion into
-  `cochainComplex R L M` and functorial chain maps.
-* `TauCeti.LieModule.Cohomology.continuousCohomologyClass`,
-  `TauCeti.LieModule.Cohomology.continuousCohomologyHomologyEquiv`: the homology class map from
-  continuous cocycles and the linear equivalence between `continuousCohomology` and the categorical
-  homology of `continuousCochainComplex`.
+* {forward}`TauCeti.LieModule.Cohomology.continuousD`: the Chevalley–Eilenberg differential
+  restricted to $`\operatorname{continuousCochain}(R, L, M, n)`.
+* {forward}`TauCeti.LieModule.Cohomology.continuousCochainComplex`,
+  {forward}`TauCeti.LieModule.Cohomology.continuousCochainComplexXIso`: the continuous
+  Chevalley–Eilenberg cochain complex in the category {name}`ModuleCat` of $`R`-modules and its
+  degreewise object identifications.
+* {forward}`TauCeti.LieModule.Cohomology.continuousCochainComplexι`,
+  {forward}`TauCeti.LieModule.Cohomology.continuousCochainComplexMap`: the subcomplex inclusion into
+  $`\operatorname{cochainComplex}(R, L, M)` and functorial chain maps.
+* {forward}`TauCeti.LieModule.Cohomology.continuousCohomologyClass`,
+  {forward}`TauCeti.LieModule.Cohomology.continuousCohomologyHomologyEquiv`: the homology class map
+  from continuous cocycles and the linear equivalence between
+  {forward_lean (ns := TauCeti.LieModule.Cohomology)}`continuousCohomology` and the categorical
+  homology of
+  {forward (full := TauCeti.LieModule.Cohomology.continuousCochainComplex)}`continuousCochainComplex`.
 
 ## Main results
 
-* `TauCeti.LieModule.Cohomology.continuousCochainMap_comp_continuousD`: `continuousCochainMap`
-  commutes with `continuousD`.
-* `TauCeti.LieModule.Cohomology.continuousCochainComplexMap_comp_ι`: functoriality commutes with
-  the subcomplex inclusion `continuousCochainComplexι`.
-* `TauCeti.LieModule.Cohomology.homologyMap_continuousCohomologyHomologyEquiv`: naturality of
-  `continuousCohomologyHomologyEquiv` with respect to `continuousCohomologyMap` and `homologyMap`.
+* {forward}`TauCeti.LieModule.Cohomology.continuousCochainMap_comp_continuousD`:
+  {name (full := TauCeti.LieModule.Cohomology.continuousCochainMap)}`continuousCochainMap` commutes
+  with {forward (full := TauCeti.LieModule.Cohomology.continuousD)}`continuousD`.
+* {forward}`TauCeti.LieModule.Cohomology.continuousCochainComplexMap_comp_ι`: functoriality commutes
+  with the subcomplex inclusion
+  {forward (full := TauCeti.LieModule.Cohomology.continuousCochainComplexι)}`continuousCochainComplexι`.
+* {forward}`TauCeti.LieModule.Cohomology.homologyMap_continuousCohomologyHomologyEquiv`: naturality
+  of
+  {forward (full := TauCeti.LieModule.Cohomology.continuousCohomologyHomologyEquiv)}`continuousCohomologyHomologyEquiv`
+  with respect to
+  {name (full := TauCeti.LieModule.Cohomology.continuousCohomologyMap)}`continuousCohomologyMap` and
+  {name (full := HomologicalComplex.homologyMap)}`homologyMap`.
 
 ## References
 
-* C. Chevalley and S. Eilenberg, *Cohomology theory of Lie groups and Lie algebras*,
+* C. Chevalley and S. Eilenberg, _Cohomology theory of Lie groups and Lie algebras_,
   Trans. Amer. Math. Soc. 63 (1948), 85–124.
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge University Press, 1994,
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge University Press, 1994,
   §7.7.
 -/
 
@@ -67,7 +86,8 @@ variable (R L M : Type*) [CommRing R] [LieRing L] [LieAlgebra R L] [TopologicalS
   [AddCommGroup M] [Module R M] [LieRingModule L M] [LieModule R L M]
 
 /-- The Chevalley–Eilenberg differential restricted to continuous cochains, defined when the Lie
-bracket of `L` is continuous and every orbit map `⁅·, m⁆ : L → M` is locally constant. -/
+bracket of {lean}`L` is continuous and every orbit map $`[\cdot, m] : L \to M` is locally constant.
+-/
 def continuousD (hL : Continuous fun p : L × L ↦ ⁅p.1, p.2⁆)
     (hM : ∀ m : M, IsLocallyConstant (⁅·, m⁆ : L → M)) (n : ℕ) :
     continuousCochain R L M n →ₗ[R] continuousCochain R L M (n + 1) :=
@@ -92,8 +112,8 @@ theorem continuousD_comp_continuousD (hL : Continuous fun p : L × L ↦ ⁅p.1,
     continuousD R L M hL hM (n + 1) ∘ₗ continuousD R L M hL hM n = 0 :=
   LinearMap.ext (continuousD_continuousD hL hM n)
 
-/-- `continuousCochainMap` commutes with `continuousD` when `e` intertwines the module actions
-along `φ`. -/
+/-- {name}`continuousCochainMap` commutes with {name}`continuousD` when {lean}`e` intertwines the
+module actions along {lean}`φ`. -/
 theorem continuousCochainMap_comp_continuousD {L' M' : Type*}
     [LieRing L'] [LieAlgebra R L'] [TopologicalSpace L']
     [AddCommGroup M'] [Module R M'] [LieRingModule L' M'] [LieModule R L' M']
@@ -117,8 +137,9 @@ section CategoricalComplex
 variable (R : Type u) [CommRing R] (L : Type v) (M : Type w) [LieRing L] [LieAlgebra R L]
   [TopologicalSpace L] [AddCommGroup M] [Module R M] [LieRingModule L M] [LieModule R L M]
 
-/-- The continuous Chevalley–Eilenberg cochain complex of `L` with discrete coefficients in `M`,
-whose degree-`n` term is `continuousCochain R L M n` and whose differential is `continuousD`. -/
+/-- The continuous Chevalley–Eilenberg cochain complex of {lean}`L` with discrete coefficients in
+{lean}`M`, whose degree-$`n` term is $`\operatorname{continuousCochain}(R, L, M, n)` and whose
+differential is {name}`continuousD`. -/
 noncomputable def continuousCochainComplex (hL : Continuous fun p : L × L ↦ ⁅p.1, p.2⁆)
     (hM : ∀ m : M, IsLocallyConstant (⁅·, m⁆ : L → M)) :
     CochainComplex (ModuleCat.{max v w} R) ℕ :=
@@ -126,15 +147,15 @@ noncomputable def continuousCochainComplex (hL : Continuous fun p : L × L ↦ �
     (fun n ↦ ModuleCat.ofHom (continuousD R L M hL hM n))
     fun n ↦ ModuleCat.hom_ext (continuousD_comp_continuousD hL hM n)
 
-/-- Canonical identification of the degree-`n` object of `continuousCochainComplex` with
-`continuousCochain R L M n`. -/
+/-- Canonical identification of the degree-{lean}`n` object of {name}`continuousCochainComplex` with
+{lean}`continuousCochain R L M n`. -/
 noncomputable def continuousCochainComplexXIso (hL : Continuous fun p : L × L ↦ ⁅p.1, p.2⁆)
     (hM : ∀ m : M, IsLocallyConstant (⁅·, m⁆ : L → M)) (n : ℕ) :
     (continuousCochainComplex R L M hL hM).X n ≅ ModuleCat.of R (continuousCochain R L M n) :=
   Iso.refl _
 
-/-- Under `continuousCochainComplexXIso`, the differential of `continuousCochainComplex` from
-degree `n` to degree `n + 1` is `continuousD`. -/
+/-- Under {name}`continuousCochainComplexXIso`, the differential of {name}`continuousCochainComplex`
+from degree {lean}`n` to degree $`n + 1` is {name}`continuousD`. -/
 @[reassoc, elementwise]
 theorem continuousCochainComplex_d_succ (hL : Continuous fun p : L × L ↦ ⁅p.1, p.2⁆)
     (hM : ∀ m : M, IsLocallyConstant (⁅·, m⁆ : L → M)) (n : ℕ) :
@@ -144,8 +165,8 @@ theorem continuousCochainComplex_d_succ (hL : Continuous fun p : L × L ↦ ⁅p
         ModuleCat.ofHom (continuousD R L M hL hM n) := by
   simp [continuousCochainComplex, continuousCochainComplexXIso]
 
-/-- The subcomplex inclusion of `continuousCochainComplex` into the algebraic Chevalley–Eilenberg
-complex `cochainComplex R L M`. -/
+/-- The subcomplex inclusion of {name}`continuousCochainComplex` into the algebraic
+Chevalley–Eilenberg complex {lean}`cochainComplex R L M`. -/
 noncomputable def continuousCochainComplexι (hL : Continuous fun p : L × L ↦ ⁅p.1, p.2⁆)
     (hM : ∀ m : M, IsLocallyConstant (⁅·, m⁆ : L → M)) :
     continuousCochainComplex R L M hL hM ⟶ cochainComplex R L M :=
@@ -174,7 +195,7 @@ variable {R L M} {L' L'' : Type v} {M' M'' : Type w}
   [AddCommGroup M''] [Module R M''] [LieRingModule L'' M''] [LieModule R L'' M'']
 
 /-- The chain map on continuous Chevalley–Eilenberg complexes induced by a continuous Lie algebra
-morphism `φ : L' →ₗ⁅R⁆ L` and an intertwining linear map `e : M →ₗ[R] M'`. -/
+morphism {lean}`φ : L' →ₗ⁅R⁆ L` and an intertwining linear map {lean}`e : M →ₗ[R] M'`. -/
 noncomputable def continuousCochainComplexMap (e : M →ₗ[R] M') (φ : L' →ₗ⁅R⁆ L)
     (he : ∀ (x : L') (m : M), e ⁅φ x, m⁆ = ⁅x, e m⁆) (hφ : Continuous φ)
     (hL : Continuous fun p : L × L ↦ ⁅p.1, p.2⁆)
@@ -246,7 +267,7 @@ theorem continuousCochainComplexMap_comp (e : M →ₗ[R] M') (e' : M' →ₗ[R]
   rw [← Category.assoc (ModuleCat.ofHom (continuousCochainMap e φ hφ n)),
     ← ModuleCat.ofHom_comp, continuousCochainMap_comp]
 
-/-- The subcomplex inclusion `continuousCochainComplexι` commutes with functoriality. -/
+/-- The subcomplex inclusion {name}`continuousCochainComplexι` commutes with functoriality. -/
 @[reassoc]
 theorem continuousCochainComplexMap_comp_ι (e : M →ₗ[R] M') (φ : L' →ₗ⁅R⁆ L)
     (he : ∀ (x : L') (m : M), e ⁅φ x, m⁆ = ⁅x, e m⁆) (hφ : Continuous φ)
@@ -267,8 +288,8 @@ theorem continuousCochainComplexMap_comp_ι (e : M →ₗ[R] M') (φ : L' →ₗ
 
 variable (R L M)
 
-/-- The homology class in `(continuousCochainComplex R L M hL hM).homology n` attached to a
-continuous `n`-cocycle. -/
+/-- The homology class in {lean}`(continuousCochainComplex R L M hL hM).homology n` attached to a
+continuous {lean}`n`-cocycle. -/
 noncomputable def continuousCohomologyClass (hL : Continuous fun p : L × L ↦ ⁅p.1, p.2⁆)
     (hM : ∀ m : M, IsLocallyConstant (⁅·, m⁆ : L → M)) (n : ℕ) :
     continuousCocycle R L M n →ₗ[R] (continuousCochainComplex R L M hL hM).homology n :=
@@ -280,8 +301,8 @@ noncomputable def continuousCohomologyClass (hL : Continuous fun p : L × L ↦ 
       (Submodule.inclusion (continuousCocycle_le_continuousCochain R L M n) z)).mpr
         (Subtype.ext (mem_continuousCocycle_iff.mp z.property).2)
 
-/-- The homology class of a continuous cocycle `z` is its `homologyπ` image via
-`moduleCatCyclesMk`. -/
+/-- The homology class of a continuous cocycle {lean}`z` is its {name}`homologyπ` image via
+{name}`moduleCatCyclesMk`. -/
 theorem continuousCohomologyClass_apply (hL : Continuous fun p : L × L ↦ ⁅p.1, p.2⁆)
     (hM : ∀ m : M, IsLocallyConstant (⁅·, m⁆ : L → M)) (n : ℕ)
     (z : continuousCocycle R L M n) :
@@ -298,8 +319,8 @@ theorem continuousCohomologyClass_apply (hL : Continuous fun p : L × L ↦ ⁅p
                 (mem_continuousCocycle_iff.mp z.property).2)))) :=
   HomologicalComplex.moduleCatHomologyClass_apply _ _ _ _ _
 
-/-- `continuousCohomologyClass` sends `z` to the `homologyπ` class of any cycle with underlying
-cochain `z.1`. -/
+/-- {name}`continuousCohomologyClass` sends {lean}`z` to the {name}`homologyπ` class of any cycle
+with underlying cochain {lean}`z.1`. -/
 theorem continuousCohomologyClass_eq_homologyπ (hL : Continuous fun p : L × L ↦ ⁅p.1, p.2⁆)
     (hM : ∀ m : M, IsLocallyConstant (⁅·, m⁆ : L → M)) {n : ℕ}
     (z : continuousCocycle R L M n)
@@ -316,8 +337,8 @@ theorem continuousCohomologyClass_eq_homologyπ (hL : Continuous fun p : L × L 
   rw [HomologicalComplex.iCycles_moduleCatCyclesMk, Iso.inv_hom_id_apply]
   exact Subtype.ext hy.symm
 
-/-- Pushing `continuousCohomologyClass` along `continuousCochainComplexι` gives the algebraic
-Chevalley–Eilenberg homology class of `z.1`. -/
+/-- Pushing {name}`continuousCohomologyClass` along {name}`continuousCochainComplexι` gives the
+algebraic Chevalley–Eilenberg homology class of {lean}`z.1`. -/
 @[simp]
 theorem homologyMap_continuousCochainComplexι_continuousCohomologyClass
     (hL : Continuous fun p : L × L ↦ ⁅p.1, p.2⁆)
@@ -332,7 +353,8 @@ theorem homologyMap_continuousCochainComplexι_continuousCohomologyClass
   rw [continuousCohomologyClass_apply, HomologicalComplex.homologyMap_homologyπ_moduleCatCyclesMk]
   congr 1
 
-/-- Every homology class of `continuousCochainComplex` is represented by a continuous cocycle. -/
+/-- Every homology class of {name}`continuousCochainComplex` is represented by a continuous cocycle.
+-/
 theorem continuousCohomologyClass_surjective (hL : Continuous fun p : L × L ↦ ⁅p.1, p.2⁆)
     (hM : ∀ m : M, IsLocallyConstant (⁅·, m⁆ : L → M)) (n : ℕ) :
     Function.Surjective (continuousCohomologyClass R L M hL hM n) := by
@@ -350,8 +372,8 @@ theorem continuousCohomologyClass_surjective (hL : Continuous fun p : L × L ↦
     Subtype.ext rfl
   simp [hco, ω]
 
-/-- A continuous cocycle represents the zero homology class in `continuousCochainComplex` if and
-only if it is a continuous coboundary. -/
+/-- A continuous cocycle represents the zero homology class in {name}`continuousCochainComplex` if
+and only if it is a continuous coboundary. -/
 @[simp]
 theorem continuousCohomologyClass_eq_zero_iff (hL : Continuous fun p : L × L ↦ ⁅p.1, p.2⁆)
     (hM : ∀ m : M, IsLocallyConstant (⁅·, m⁆ : L → M)) (n : ℕ)
@@ -388,10 +410,10 @@ theorem continuousCohomologyClass_eq_zero_iff (hL : Continuous fun p : L × L �
       simp only [LinearMap.comp_apply, Iso.inv_hom_id_apply]
       exact Subtype.ext (by simpa using hdω)
 
-/-- **Comparison with categorical homology.** When the Lie bracket of `L` is continuous and every
-orbit map `⁅·, m⁆ : L → M` is locally constant, the concrete quotient
-`continuousCohomology R L M n` is linearly equivalent to the degree-`n` homology of
-`continuousCochainComplex R L M hL hM`. -/
+/-- *Comparison with categorical homology.* When the Lie bracket of {lean}`L` is continuous and
+every orbit map $`[\cdot, m] : L \to M` is locally constant, the concrete quotient
+{lean}`continuousCohomology R L M n` is linearly equivalent to the degree-{lean}`n` homology of
+{lean}`continuousCochainComplex R L M hL hM`. -/
 noncomputable def continuousCohomologyHomologyEquiv (hL : Continuous fun p : L × L ↦ ⁅p.1, p.2⁆)
     (hM : ∀ m : M, IsLocallyConstant (⁅·, m⁆ : L → M)) (n : ℕ) :
     continuousCohomology R L M n ≃ₗ[R] (continuousCochainComplex R L M hL hM).homology n :=
@@ -420,8 +442,8 @@ theorem continuousCohomologyHomologyEquiv_symm_continuousCohomologyClass
       continuousCohomologyMk R L M n z :=
   (continuousCohomologyHomologyEquiv R L M hL hM n).injective (by simp)
 
-/-- `continuousCohomologyHomologyEquiv` intertwines `continuousCohomologyMap` with `homologyMap` on
-`continuousCochainComplexMap`. -/
+/-- {name}`continuousCohomologyHomologyEquiv` intertwines {name}`continuousCohomologyMap` with
+{name}`homologyMap` on {name}`continuousCochainComplexMap`. -/
 theorem homologyMap_continuousCohomologyHomologyEquiv (e : M →ₗ[R] M') (φ : L' →ₗ⁅R⁆ L)
     (he : ∀ (x : L') (m : M), e ⁅φ x, m⁆ = ⁅x, e m⁆) (hφ : Continuous φ)
     (hL : Continuous fun p : L × L ↦ ⁅p.1, p.2⁆)

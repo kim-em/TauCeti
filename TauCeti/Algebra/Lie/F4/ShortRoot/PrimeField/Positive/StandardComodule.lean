@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.Positive.BorelCandidate
 public import TauCeti.Algebra.Coalgebra.Comodule.Flag.Basic
 
+set_option doc.verso true
+
 /-!
 # The highest line of the positive short-root F₄ subgroup
 
@@ -24,11 +26,11 @@ The divided-square terms of the short-root points are retained throughout.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2 and II.2.
-* J. E. Humphreys, *Linear Algebraic Groups*, §§17 and 21.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2 and II.2.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§17 and 21.
 
 The scalar-extension and root-point interfaces follow
-`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Positive.StandardComodule`.
+{module -checked}`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Positive.StandardComodule`.
 -/
 
 public section

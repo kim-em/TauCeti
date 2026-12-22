@@ -11,110 +11,121 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.Augmentation.Basic
 public import Mathlib.LinearAlgebra.Matrix.Trace
 -- Private: `fin_cases` is used only inside proofs.
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The three-dimensional Heisenberg Lie algebra
 
-The Heisenberg Lie algebra is the strictly upper triangular `3 × 3` matrices, that is,
-`TauCeti.strictUpperTriangular R (Fin 3)`, and `TauCeti.heisenberg` is that Lie subalgebra of
-`gl 3 R` under its traditional name. It is free of rank three on the matrix units
+The Heisenberg Lie algebra is the strictly upper triangular $`3 \times 3` matrices, that is,
+{name}`TauCeti.strictUpperTriangular` $`R` $`(\operatorname{Fin} 3)`, and
+{forward}`TauCeti.heisenberg` is that Lie subalgebra of $`\operatorname{gl}(3, R)` under its
+traditional name. It is free of rank three on the matrix units
 
-`x = E₀₁`, `y = E₁₂`, `z = E₀₂`,
+$`x = E_{01}`, $`y = E_{12}`, $`z = E_{02}`,
 
-whose only nonzero bracket is `⁅x, y⁆ = z`. Everything below comes out of one computation,
-`TauCeti.lie_eq_smul_heisenbergZ`: the bracket of two strictly upper triangular `3 × 3` matrices
-is a multiple of the corner `z`, with the `2 × 2` determinant of their two superdiagonal entries as
-its coefficient. Every iterated bracket `⁅⁅A, B⁆, C⁆` vanishes, so `z` is central and the algebra
-is nilpotent of class at most two — of class exactly two over a nontrivial ring, where
-`⁅x, y⁆ = z ≠ 0` (`TauCeti.heisenbergZ_ne_zero`) — with `⁅L, L⁆` and the centre both equal to the
-line `R ∙ z`.
+whose only nonzero bracket is $`[x, y] = z`. Everything below comes out of one computation,
+{forward}`TauCeti.lie_eq_smul_heisenbergZ`: the bracket of two strictly upper triangular
+$`3 \times 3` matrices is a multiple of the corner $`z`, with the $`2 \times 2` determinant of their
+two superdiagonal entries as its coefficient. Every iterated bracket $`[[A, B], C]` vanishes, so
+$`z` is central and the algebra is nilpotent of class at most two — of class exactly two over a
+nontrivial ring, where $`[x, y] = z \ne 0` ({forward}`TauCeti.heisenbergZ_ne_zero`) — with $`[L, L]`
+and the centre both equal to the line $`R \cdot z`.
 
 This is the standard two-step nilpotent Lie algebra, and it separates the two faithfulness
-questions. Its centre is nonzero, so the adjoint representation is *not* faithful
-(`TauCeti.not_isFaithful_self_heisenberg`); a faithful finite-dimensional representation of it must
-therefore come from somewhere else, and the defining action on `R³` supplies one, which needs no
-statement here: `LieModule.IsFaithful R (heisenberg R) (Fin 3 → R)` is an instance for every
-Lie subalgebra of `gl 3 R`, from `Mathlib/Algebra/Lie/Matrix.lean`. The Heisenberg Lie algebra also
-pins down the indexing of the powers of the augmentation ideal `U⁺(L)` of
-`TauCeti/Algebra/Lie/UniversalEnveloping/Augmentation.lean`: the central generator `z` is a single
-bracket, so it lands in the **square** `(U⁺)²` and not merely in `U⁺` itself
-(`TauCeti.ι_heisenbergZ_mem_augmentation_toIdeal_sq`).
+questions. Its centre is nonzero, so the adjoint representation is _not_ faithful
+({forward}`TauCeti.not_isFaithful_self_heisenberg`); a faithful finite-dimensional representation of
+it must therefore come from somewhere else, and the defining action on $`R^3` supplies one, which
+needs no statement here: {name}`LieModule.IsFaithful` for {forward}`TauCeti.heisenberg` over $`R`
+acting on $`\operatorname{Fin}(3) \to R` is an instance for every Lie subalgebra of
+$`\operatorname{gl}(3, R)`, from {module -checked}`Mathlib.Algebra.Lie.Matrix`. The Heisenberg Lie
+algebra also pins down the indexing of the powers of the augmentation ideal $`U^+(L)` of
+{module -checked}`TauCeti.Algebra.Lie.UniversalEnveloping.Augmentation`: the central generator
+$`z` is a single bracket, so it lands in the *square* $`(U^+)^2` and not merely in $`U^+` itself
+({forward}`TauCeti.ι_heisenbergZ_mem_augmentation_toIdeal_sq`).
 
 ## Main definitions
 
-* `TauCeti.heisenberg`: the three-dimensional Heisenberg Lie algebra over `R`, as the Lie
-  subalgebra `TauCeti.strictUpperTriangular R (Fin 3)` of `gl 3 R`.
-* `TauCeti.heisenbergX`, `TauCeti.heisenbergY`, `TauCeti.heisenbergZ`: its standard generators
-  `E₀₁`, `E₁₂` and `E₀₂`.
-* `TauCeti.heisenbergEquivFun` and `TauCeti.heisenbergBasis`: the coordinate isomorphism
-  `heisenberg R ≃ₗ[R] (Fin 3 → R)` reading off the three superdiagonal and corner entries, and the
-  basis `(x, y, z)` it produces, whose three vectors are `TauCeti.heisenbergBasis_zero`,
-  `TauCeti.heisenbergBasis_one` and `TauCeti.heisenbergBasis_two`, and whose coordinates are those
-  three entries again (`TauCeti.heisenbergBasis_equivFun`).
-* `TauCeti.heisenbergTracePairing` and `TauCeti.heisenbergDualEquiv`: the trace pairing
-  `⟨M, A⟩ = tr (M A)` of `3 × 3` matrices with the Heisenberg Lie algebra, and the lower triangular
-  model of the dual that it produces, identifying the strictly lower triangular matrices with
-  `Module.Dual R (heisenberg R)`.
+* {forward}`TauCeti.heisenberg`: the three-dimensional Heisenberg Lie algebra over $`R`, as the Lie
+  subalgebra {name}`TauCeti.strictUpperTriangular` $`R` $`(\operatorname{Fin} 3)` of
+  $`\operatorname{gl}(3, R)`.
+* {forward}`TauCeti.heisenbergX`, {forward}`TauCeti.heisenbergY`, {forward}`TauCeti.heisenbergZ`:
+  its standard generators $`E_{01}`, $`E_{12}` and $`E_{02}`.
+* {forward}`TauCeti.heisenbergEquivFun` and {forward}`TauCeti.heisenbergBasis`: the coordinate
+  isomorphism an $`R`-linear equivalence between {forward}`TauCeti.heisenberg` $`R` and
+  $`\operatorname{Fin}(3) \to R` reading off the three superdiagonal and corner entries, and the
+  basis $`(x, y, z)` it produces, whose three vectors are {forward}`TauCeti.heisenbergBasis_zero`,
+  {forward}`TauCeti.heisenbergBasis_one` and {forward}`TauCeti.heisenbergBasis_two`, and whose
+  coordinates are those three entries again ({forward}`TauCeti.heisenbergBasis_equivFun`).
+* {forward}`TauCeti.heisenbergTracePairing` and {forward}`TauCeti.heisenbergDualEquiv`: the trace
+  pairing $`\langle M, A\rangle = tr(M(A))` of $`3 \times 3` matrices with the Heisenberg Lie
+  algebra, and the lower triangular model of the dual that it produces, identifying the strictly
+  lower triangular matrices with {name}`Module.Dual` of {forward}`TauCeti.heisenberg` over $`R`.
 
 ## Main results
 
-* `TauCeti.lie_eq_smul_heisenbergZ`: **the bracket is a multiple of the corner generator**, with an
-  explicit coefficient. The defining relation `TauCeti.lie_heisenbergX_heisenbergY` and the
-  centrality `TauCeti.heisenbergZ_lie`, `TauCeti.lie_heisenbergZ` of `z` — which together are the
-  whole bracket table — are its special cases.
-* `TauCeti.lie_lie_heisenberg_eq_zero`, its simp-normal companion
-  `TauCeti.lie_lie_heisenberg_eq_zero'` and `TauCeti.lie_mem_center_heisenberg`: **an iterated
-  bracket vanishes**, so every bracket is central.
-* `TauCeti.heisenbergBasis`: **the Heisenberg Lie algebra is a free module of rank three**, and
-  `TauCeti.finrank_heisenberg` reads `finrank R (heisenberg R) = 3` off that basis over a ring
+* {forward}`TauCeti.lie_eq_smul_heisenbergZ`: *the bracket is a multiple of the corner generator*,
+  with an explicit coefficient. The defining relation {forward}`TauCeti.lie_heisenbergX_heisenbergY`
+  and the centrality {forward}`TauCeti.heisenbergZ_lie`, {forward}`TauCeti.lie_heisenbergZ` of $`z`
+  — which together are the whole bracket table — are its special cases.
+* {forward}`TauCeti.lie_lie_heisenberg_eq_zero`, its simp-normal companion
+  {forward}`TauCeti.lie_lie_heisenberg_eq_zero'` and {forward}`TauCeti.lie_mem_center_heisenberg`:
+  *an iterated bracket vanishes*, so every bracket is central.
+* {forward}`TauCeti.heisenbergBasis`: *the Heisenberg Lie algebra is a free module of rank three*,
+  and {forward}`TauCeti.finrank_heisenberg` reads
+  $`\operatorname{finrank}(R, \operatorname{heisenberg}(R)) = 3` off that basis over a ring
   satisfying the strong rank condition.
-* `TauCeti.center_heisenberg_toSubmodule_eq_span_heisenbergZ` and
-  `TauCeti.lowerCentralSeries_heisenberg_one_toSubmodule_eq_span_heisenbergZ`: **the centre and the
-  derived subalgebra are both the line `R ∙ z`**, and `TauCeti.lowerCentralSeries_heisenberg_two`
-  is the vanishing of the next term, which makes the Heisenberg Lie algebra nilpotent of class at
-  most two, and of class exactly two over a nontrivial ring.
-* `TauCeti.not_isFaithful_self_heisenberg`: **the adjoint representation is not faithful**, in
-  contrast with the defining action on `R³`, which is faithful by instance inference.
-* `TauCeti.ι_heisenbergZ_mem_augmentation_toIdeal_sq`: **the central generator lies in the square of
-  the augmentation ideal** of `U(L)`.
-* `Module.Dual.lieAnnihilator_heisenberg_eq_top_iff`,
-  `TauCeti.lieAnnihilator_heisenberg_toSubmodule_eq_span_heisenbergZ` and
-  `TauCeti.finrank_quotient_lieAnnihilator_heisenberg`: **the coadjoint stabilizer of `ν` is
-  everything when `ν z = 0` and, over a ring without zero divisors, the centre `R ∙ z` otherwise**,
-  so over a field the algebraic tangent models `L ⧸ L_ν` of the coadjoint orbits have dimension `0`
-  or `2`, even as their Kirillov–Kostant–Souriau form requires. By contrast the quotient of `L` by
-  the centralizer of `x` has dimension `1` (`TauCeti.finrank_quotient_lieAnnihilator_heisenbergX`).
-* `TauCeti.ker_heisenbergTracePairing`: **the trace pairing only sees the strictly lower triangular
-  part**, its kernel being the upper triangular matrices, and
-  `TauCeti.coe_heisenbergDualEquiv_symm_apply`: the functional with coordinates
-  `(ν x, ν y, ν z)` is the strictly lower triangular matrix with entries `ν x`, `ν y` and `ν z` in
-  the positions `(1, 0)`, `(2, 1)` and `(2, 0)`.
+* {forward}`TauCeti.center_heisenberg_toSubmodule_eq_span_heisenbergZ` and
+  {forward}`TauCeti.lowerCentralSeries_heisenberg_one_toSubmodule_eq_span_heisenbergZ`: *the centre
+  and the derived subalgebra are both the line $`R \cdot z`*, and
+  {forward}`TauCeti.lowerCentralSeries_heisenberg_two` is the vanishing of the next term, which
+  makes the Heisenberg Lie algebra nilpotent of class at most two, and of class exactly two over a
+  nontrivial ring.
+* {forward}`TauCeti.not_isFaithful_self_heisenberg`: *the adjoint representation is not faithful*,
+  in contrast with the defining action on $`R^3`, which is faithful by instance inference.
+* {forward}`TauCeti.ι_heisenbergZ_mem_augmentation_toIdeal_sq`: *the central generator lies in the
+  square of the augmentation ideal* of $`U(L)`.
+* {forward}`Module.Dual.lieAnnihilator_heisenberg_eq_top_iff`,
+  {forward}`TauCeti.lieAnnihilator_heisenberg_toSubmodule_eq_span_heisenbergZ` and
+  {forward}`TauCeti.finrank_quotient_lieAnnihilator_heisenberg`: *the coadjoint stabilizer of $`\nu`
+  is everything when $`\nu z = 0` and, over a ring without zero divisors, the centre $`R \cdot z`
+  otherwise*, so over a field the algebraic tangent models $`L / L_{\nu}` of the coadjoint orbits
+  have dimension $`0` or $`2`, even as their Kirillov–Kostant–Souriau form requires. By contrast the
+  quotient of $`L` by the centralizer of $`x` has dimension $`1`
+  ({forward}`TauCeti.finrank_quotient_lieAnnihilator_heisenbergX`).
+* {forward}`TauCeti.ker_heisenbergTracePairing`: *the trace pairing only sees the strictly lower
+  triangular part*, its kernel being the upper triangular matrices, and
+  {forward}`TauCeti.coe_heisenbergDualEquiv_symm_apply`: the functional with coordinates
+  $`(\nu x, \nu y, \nu z)` is the strictly lower triangular matrix with entries $`\nu x`, $`\nu y`
+  and $`\nu z` in the positions $`(1, 0)`, $`(2, 1)` and $`(2, 0)`.
 
 ## Implementation notes
 
-`TauCeti.heisenberg` is an abbreviation rather than a new type: the Heisenberg Lie algebra *is* the
-strict upper triangle of `gl 3 R`, and every fact about `TauCeti.strictUpperTriangular` — that it is
-a Lie subalgebra, spanned by the raising matrix units, closed under the associative product — is
-meant to apply to it unchanged. What this file adds is the three-dimensional arithmetic, which the
-general `n` does not have: for `n = 3`, and only there, a bracket is a multiple of a single fixed
-matrix unit.
+{forward}`TauCeti.heisenberg` is an abbreviation rather than a new type: the Heisenberg Lie algebra
+_is_ the strict upper triangle of $`\operatorname{gl}(3, R)`, and every fact about
+{name}`TauCeti.strictUpperTriangular` — that it is a Lie subalgebra, spanned by the raising matrix
+units, closed under the associative product — is meant to apply to it unchanged. What this file adds
+is the three-dimensional arithmetic, which the general $`n` does not have: for $`n = 3`, and only
+there, a bracket is a multiple of a single fixed matrix unit.
 
-The `Module.Free` and `Module.Finite` instances are not proved here. The strict upper triangle is
-free on the raising matrix units for every finite ordered index type, so
-`TauCeti/Algebra/Lie/GeneralLinear/Borel.lean` carries both instances at general `n`, exactly as
-`TauCeti/Algebra/Lie/Sl2/Basic.lean` takes its instances from
-`TauCeti/Algebra/Lie/GeneralLinear/Finrank.lean`; `TauCeti.heisenbergBasis` is here to name the
-three generators and to count them.
+The {name}`Module.Free` and {name}`Module.Finite` instances are not proved here. The strict upper
+triangle is free on the raising matrix units for every finite ordered index type, so
+{module}`TauCeti.Algebra.Lie.GeneralLinear.Borel` carries both instances at general $`n`, exactly as
+{module -checked}`TauCeti.Algebra.Lie.Sl2.Basic` takes its instances from
+{module -checked}`TauCeti.Algebra.Lie.GeneralLinear.Finrank`; {forward}`TauCeti.heisenbergBasis` is
+here to name the three generators and to count them.
 
-Everything is stated over an arbitrary commutative ring. `[Nontrivial R]` appears only where a
-generator is claimed to be nonzero, and `[StrongRankCondition R]` only for the rank computation, as
-in `TauCeti/Algebra/Lie/Sl2/Basic.lean`. Mathlib does not register `LieRing.ofAssociativeRing` as a
-global instance, so, as in `Mathlib/Algebra/Lie/Classical.lean` and in
-`TauCeti/Algebra/Lie/GeneralLinear/Borel.lean`, it is a local instance here.
+Everything is stated over an arbitrary commutative ring. {forward_lean}`[Nontrivial R]` appears only
+where a generator is claimed to be nonzero, and {name}`StrongRankCondition` $`R` only for the rank
+computation, as in {module -checked}`TauCeti.Algebra.Lie.Sl2.Basic`. Mathlib does not register
+{name}`LieRing.ofAssociativeRing` as a global instance, so, as in
+{module -checked}`Mathlib.Algebra.Lie.Classical` and in
+{module}`TauCeti.Algebra.Lie.GeneralLinear.Borel`, it is a local instance here.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory* (1972), §1.2 and §17.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_ (1972), §1.2 and §17.
 -/
 
 public section
@@ -127,23 +138,24 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable (R : Type*) [CommRing R]
 
-/-- **The three-dimensional Heisenberg Lie algebra** over `R`: the strictly upper triangular
-`3 × 3` matrices, as a Lie subalgebra of `gl 3 R = Matrix (Fin 3) (Fin 3) R`.
+/-- *The three-dimensional Heisenberg Lie algebra* over {lean}`R`: the strictly upper triangular
+$`3 \times 3` matrices, as a Lie subalgebra of $`\operatorname{gl}(3, R) =`
+{lean}`Matrix (Fin 3) (Fin 3) R`.
 
-It is free of rank three on the matrix units `x = E₀₁`, `y = E₁₂` and `z = E₀₂`
-(`TauCeti.heisenbergBasis`), whose only nonzero bracket is `⁅x, y⁆ = z`. -/
+It is free of rank three on the matrix units $`x = E_{01}`, $`y = E_{12}` and $`z = E_{02}`
+({forward}`TauCeti.heisenbergBasis`), whose only nonzero bracket is $`[x, y] = z`. -/
 abbrev heisenberg : LieSubalgebra R (Matrix (Fin 3) (Fin 3) R) :=
   strictUpperTriangular R (Fin 3)
 
-/-- The generator `x = E₀₁` of the Heisenberg Lie algebra. -/
+/-- The generator $`x = E_{01}` of the Heisenberg Lie algebra. -/
 def heisenbergX : heisenberg R :=
   ⟨single 0 1 1, single_mem_strictUpperTriangular (by decide) 1⟩
 
-/-- The generator `y = E₁₂` of the Heisenberg Lie algebra. -/
+/-- The generator $`y = E_{12}` of the Heisenberg Lie algebra. -/
 def heisenbergY : heisenberg R :=
   ⟨single 1 2 1, single_mem_strictUpperTriangular (by decide) 1⟩
 
-/-- The central generator `z = E₀₂` of the Heisenberg Lie algebra, the bracket `⁅x, y⁆`. -/
+/-- The central generator $`z = E_{02}` of the Heisenberg Lie algebra, the bracket $`[x, y]`. -/
 def heisenbergZ : heisenberg R :=
   ⟨single 0 2 1, single_mem_strictUpperTriangular (by decide) 1⟩
 
@@ -160,8 +172,8 @@ variable {R}
 
 /-! ### Coordinates -/
 
-/-- **The entries of a strictly upper triangular `3 × 3` matrix expand it in the three matrix
-units** `E₀₁`, `E₁₂` and `E₀₂`. -/
+/-- *The entries of a strictly upper triangular $`3 \times 3` matrix expand it in the three matrix
+units* $`E_{01}`, $`E_{12}` and $`E_{02}`. -/
 theorem eq_smul_heisenbergX_add_smul_heisenbergY_add_smul_heisenbergZ (A : heisenberg R) :
     A = (A : Matrix (Fin 3) (Fin 3) R) 0 1 • heisenbergX R
       + (A : Matrix (Fin 3) (Fin 3) R) 1 2 • heisenbergY R
@@ -186,9 +198,9 @@ theorem heisenbergZ_ne_zero [Nontrivial R] : heisenbergZ R ≠ 0 := by
 
 /-! ### The bracket -/
 
-/-- **The bracket of the Heisenberg Lie algebra is a multiple of its central generator.** The
-coefficient is the `2 × 2` determinant of the two superdiagonal entries, so the whole bracket
-structure of the strict upper triangle in size three is one `2 × 2` determinant. -/
+/-- *The bracket of the Heisenberg Lie algebra is a multiple of its central generator.* The
+coefficient is the $`2 \times 2` determinant of the two superdiagonal entries, so the whole bracket
+structure of the strict upper triangle in size three is one $`2 \times 2` determinant. -/
 theorem lie_eq_smul_heisenbergZ (A B : heisenberg R) :
     ⁅A, B⁆ = ((A : Matrix (Fin 3) (Fin 3) R) 0 1 * (B : Matrix (Fin 3) (Fin 3) R) 1 2
       - (B : Matrix (Fin 3) (Fin 3) R) 0 1 * (A : Matrix (Fin 3) (Fin 3) R) 1 2)
@@ -199,41 +211,43 @@ theorem lie_eq_smul_heisenbergZ (A B : heisenberg R) :
   fin_cases i <;> fin_cases j <;>
     simp [LieRing.of_associative_ring_bracket, Matrix.mul_apply, Fin.sum_univ_three, hA, hB]
 
-/-- **The defining relation of the Heisenberg Lie algebra**: `⁅x, y⁆ = z`. -/
+/-- *The defining relation of the Heisenberg Lie algebra*: $`[x, y] = z`. -/
 @[simp]
 theorem lie_heisenbergX_heisenbergY : ⁅heisenbergX R, heisenbergY R⁆ = heisenbergZ R := by
   rw [lie_eq_smul_heisenbergZ]
   simp
 
-/-- **The defining relation of the Heisenberg Lie algebra**, in the opposite order:
-`⁅y, x⁆ = -z`. -/
+/-- *The defining relation of the Heisenberg Lie algebra*, in the opposite order:
+$`[y, x] = -z`. -/
 @[simp]
 theorem lie_heisenbergY_heisenbergX : ⁅heisenbergY R, heisenbergX R⁆ = -heisenbergZ R := by
   rw [← lie_skew, lie_heisenbergX_heisenbergY]
 
-/-- **The central generator commutes with everything.** -/
+/-- *The central generator commutes with everything.* -/
 @[simp]
 theorem heisenbergZ_lie (A : heisenberg R) : ⁅heisenbergZ R, A⁆ = 0 := by
   rw [lie_eq_smul_heisenbergZ]
   simp
 
-/-- **The central generator commutes with everything**, on the other side. -/
+/-- *The central generator commutes with everything*, on the other side. -/
 @[simp]
 theorem lie_heisenbergZ (A : heisenberg R) : ⁅A, heisenbergZ R⁆ = 0 := by
   rw [← lie_skew, heisenbergZ_lie, neg_zero]
 
-/-- **An iterated bracket of length three vanishes**: the Heisenberg Lie algebra is nilpotent of
+/-- *An iterated bracket of length three vanishes*: the Heisenberg Lie algebra is nilpotent of
 class at most two.
 
-This is deliberately not a `@[simp]` lemma: Mathlib's `lie_lie` is itself `@[simp]` and rewrites
-`⁅⁅A, B⁆, C⁆` into `⁅A, ⁅B, C⁆⁆ - ⁅B, ⁅A, C⁆⁆`, so the left-hand side here is not in simp-normal
-form and the `simpNF` linter rejects the tag. The simp-normal form of the statement is
-`TauCeti.lie_lie_heisenberg_eq_zero'`, which is what closes such a goal by `simp`. -/
+This is deliberately not a {attr}`@[simp]` lemma: Mathlib's {name}`lie_lie` is itself
+{attr}`@[simp]` and rewrites {lean}`⁅⁅A, B⁆, C⁆` into {lean}`⁅A, ⁅B, C⁆⁆ - ⁅B, ⁅A, C⁆⁆`, so the
+left-hand side here is not in simp-normal form and the
+{name (full := Batteries.Linter.simpNF)}`simpNF` linter rejects the tag. The
+simp-normal form of the statement is {forward}`TauCeti.lie_lie_heisenberg_eq_zero'`, which is what
+closes such a goal by {tactic}`simp`. -/
 theorem lie_lie_heisenberg_eq_zero (A B C : heisenberg R) : ⁅⁅A, B⁆, C⁆ = 0 := by
   rw [lie_eq_smul_heisenbergZ A B, smul_lie, heisenbergZ_lie, smul_zero]
 
-/-- **An iterated bracket of length three vanishes**, in the right-nested simp-normal form that
-Mathlib's `lie_lie` rewrites `⁅⁅A, B⁆, C⁆` into. -/
+/-- *An iterated bracket of length three vanishes*, in the right-nested simp-normal form that
+Mathlib's {name}`lie_lie` rewrites {lean}`⁅⁅A, B⁆, C⁆` into. -/
 @[simp]
 theorem lie_lie_heisenberg_eq_zero' (A B C : heisenberg R) : ⁅A, ⁅B, C⁆⁆ = 0 := by
   rw [lie_eq_smul_heisenbergZ B C, lie_smul, lie_heisenbergZ, smul_zero]
@@ -249,8 +263,8 @@ theorem lie_mem_center_heisenberg (A B : heisenberg R) :
 
 variable (R)
 
-/-- **The coordinate isomorphism of the Heisenberg Lie algebra**: a strictly upper triangular
-`3 × 3` matrix is its two superdiagonal entries together with its corner entry. -/
+/-- *The coordinate isomorphism of the Heisenberg Lie algebra*: a strictly upper triangular
+$`3 \times 3` matrix is its two superdiagonal entries together with its corner entry. -/
 def heisenbergEquivFun : heisenberg R ≃ₗ[R] (Fin 3 → R) where
   toFun A := ![(A : Matrix (Fin 3) (Fin 3) R) 0 1, (A : Matrix (Fin 3) (Fin 3) R) 1 2,
     (A : Matrix (Fin 3) (Fin 3) R) 0 2]
@@ -275,9 +289,9 @@ theorem heisenbergEquivFun_symm_apply (v : Fin 3 → R) :
 
 variable (R)
 
-/-- **The standard basis of the Heisenberg Lie algebra**, the matrix units `x = E₀₁`, `y = E₁₂`
-and `z = E₀₂`; see `TauCeti.heisenbergBasis_apply`. In particular the Heisenberg Lie algebra is a
-free `R`-module of rank three. -/
+/-- *The standard basis of the Heisenberg Lie algebra*, the matrix units $`x = E_{01}`,
+$`y = E_{12}` and $`z = E_{02}`; see {forward}`TauCeti.heisenbergBasis_apply`. In particular the
+Heisenberg Lie algebra is a free {lean}`R`-module of rank three. -/
 noncomputable def heisenbergBasis : Basis (Fin 3) R (heisenberg R) :=
   Basis.ofEquivFun (heisenbergEquivFun R)
 
@@ -291,34 +305,34 @@ theorem heisenbergBasis_apply (k : Fin 3) :
 
 variable (R)
 
-/-- The first standard basis vector of the Heisenberg Lie algebra is `x = E₀₁`. -/
+/-- The first standard basis vector of the Heisenberg Lie algebra is $`x = E_{01}`. -/
 @[simp]
 theorem heisenbergBasis_zero : heisenbergBasis R 0 = heisenbergX R := heisenbergBasis_apply 0
 
-/-- The second standard basis vector of the Heisenberg Lie algebra is `y = E₁₂`. -/
+/-- The second standard basis vector of the Heisenberg Lie algebra is $`y = E_{12}`. -/
 @[simp]
 theorem heisenbergBasis_one : heisenbergBasis R 1 = heisenbergY R := heisenbergBasis_apply 1
 
-/-- The third standard basis vector of the Heisenberg Lie algebra is the central `z = E₀₂`. -/
+/-- The third standard basis vector of the Heisenberg Lie algebra is the central $`z = E_{02}`. -/
 @[simp]
 theorem heisenbergBasis_two : heisenbergBasis R 2 = heisenbergZ R := heisenbergBasis_apply 2
 
 /-- The coordinates of the standard basis are the three entries read off by
-`TauCeti.heisenbergEquivFun`. -/
+{name}`TauCeti.heisenbergEquivFun`. -/
 @[simp]
 theorem heisenbergBasis_equivFun : (heisenbergBasis R).equivFun = heisenbergEquivFun R :=
   Basis.equivFun_ofEquivFun _
 
-/-- **The Heisenberg Lie algebra has rank three**: `finrank R (heisenberg R) = 3`, over a
+/-- *The Heisenberg Lie algebra has rank three*: {lean}`finrank R (heisenberg R) = 3`, over a
 commutative ring satisfying the strong rank condition, which is what counting the three basis
-vectors of `TauCeti.heisenbergBasis` needs. -/
+vectors of {name}`TauCeti.heisenbergBasis` needs. -/
 @[simp]
 theorem finrank_heisenberg [StrongRankCondition R] : finrank R (heisenberg R) = 3 := by
   rw [finrank_eq_card_basis (heisenbergBasis R), Fintype.card_fin]
 
 /-! ### The centre and the lower central series -/
 
-/-- **The centre of the Heisenberg Lie algebra is the line spanned by its central generator.** -/
+/-- *The centre of the Heisenberg Lie algebra is the line spanned by its central generator.* -/
 theorem center_heisenberg_toSubmodule_eq_span_heisenbergZ :
     (center R (heisenberg R)).toSubmodule = R ∙ heisenbergZ R := by
   refine le_antisymm (fun A hA => ?_) ?_
@@ -339,8 +353,8 @@ theorem center_heisenberg_toSubmodule_eq_span_heisenbergZ :
       ← lie_heisenbergX_heisenbergY]
     exact lie_mem_center_heisenberg _ _
 
-/-- **The derived subalgebra of the Heisenberg Lie algebra is the line spanned by its central
-generator**, and so coincides with its centre. -/
+/-- *The derived subalgebra of the Heisenberg Lie algebra is the line spanned by its central
+generator*, and so coincides with its centre. -/
 theorem lowerCentralSeries_heisenberg_one_toSubmodule_eq_span_heisenbergZ :
     (lowerCentralSeries R (heisenberg R) (heisenberg R) 1).toSubmodule = R ∙ heisenbergZ R := by
   refine le_antisymm ?_ ?_
@@ -352,11 +366,11 @@ theorem lowerCentralSeries_heisenberg_one_toSubmodule_eq_span_heisenbergZ :
       ← lie_heisenbergX_heisenbergY, LieModule.lowerCentralSeries_succ]
     exact LieSubmodule.lie_mem_lie trivial trivial
 
-/-- **The Heisenberg Lie algebra is nilpotent of class at most two**: the second term of its lower
+/-- *The Heisenberg Lie algebra is nilpotent of class at most two*: the second term of its lower
 central series vanishes. Over a nontrivial ring the class is exactly two, the first term being the
-nonzero line `R ∙ z`
-(`TauCeti.lowerCentralSeries_heisenberg_one_toSubmodule_eq_span_heisenbergZ`,
-`TauCeti.heisenbergZ_ne_zero`). -/
+nonzero line $`R \cdot z`
+({name}`TauCeti.lowerCentralSeries_heisenberg_one_toSubmodule_eq_span_heisenbergZ`,
+{name}`TauCeti.heisenbergZ_ne_zero`). -/
 theorem lowerCentralSeries_heisenberg_two :
     lowerCentralSeries R (heisenberg R) (heisenberg R) 2 = ⊥ := by
   rw [LieModule.lowerCentralSeries_succ, LieSubmodule.lie_eq_bot_iff]
@@ -377,11 +391,12 @@ theorem not_isLieAbelian_heisenberg [Nontrivial R] : ¬ IsLieAbelian (heisenberg
   intro h
   exact heisenbergZ_ne_zero (R := R) (lie_heisenbergX_heisenbergY.symm.trans (h.trivial _ _))
 
-/-- **The adjoint representation of the Heisenberg Lie algebra is not faithful**: it kills the
-central generator. The defining action on `R³` is faithful — `LieModule.IsFaithful R (heisenberg R)
-(Fin 3 → R)` is an instance for every Lie subalgebra of `gl 3 R`, from
-`Mathlib/Algebra/Lie/Matrix.lean` — so this is a property of the adjoint representation and not of
-the algebra. -/
+/-- *The adjoint representation of the Heisenberg Lie algebra is not faithful*: it kills the central
+generator. The defining action on $`R^3` is faithful — {name}`LieModule.IsFaithful` for
+{forward}`TauCeti.heisenberg` over $`R` acting on $`\operatorname{Fin}(3) \to R` is an instance for
+every Lie subalgebra of $`\operatorname{gl}(3, R)`, from
+{Lean.Doc.module -checked}`Mathlib.Algebra.Lie.Matrix` — so this is a property of the adjoint
+representation and not of the algebra. -/
 theorem not_isFaithful_self_heisenberg [Nontrivial R] :
     ¬ LieModule.IsFaithful R (heisenberg R) (heisenberg R) := by
   rw [isFaithful_self_iff]
@@ -407,11 +422,11 @@ theorem mul_mul_heisenberg_eq_zero (a b c : heisenberg R) :
 
 /-! ### The augmentation ideal -/
 
-/-- **The central generator of the Heisenberg Lie algebra lies in the square of the augmentation
-ideal** of its universal enveloping algebra, being the single bracket `⁅x, y⁆`. This is the
+/-- *The central generator of the Heisenberg Lie algebra lies in the square of the augmentation
+ideal* of its universal enveloping algebra, being the single bracket $`[x, y]`. This is the
 indexing convention of
-`TauCeti.UniversalEnvelopingAlgebra.ι_mem_augmentation_toIdeal_pow_of_mem_lowerCentralSeries`,
-whose `n`-th term of the lower central series lands in the `(n + 1)`-st power: `z` belongs to the
+{name}`TauCeti.UniversalEnvelopingAlgebra.ι_mem_augmentation_toIdeal_pow_of_mem_lowerCentralSeries`,
+whose $`n`-th term of the lower central series lands in the $`(n + 1)`-st power: $`z` belongs to the
 first term, not the zeroth. -/
 theorem ι_heisenbergZ_mem_augmentation_toIdeal_sq :
     _root_.UniversalEnvelopingAlgebra.ι R (heisenbergZ R) ∈
@@ -424,9 +439,9 @@ theorem ι_heisenbergZ_mem_augmentation_toIdeal_sq :
 
 variable {R}
 
-/-- **A functional vanishing on the centre is fixed by the coadjoint action**, and conversely: the
-whole Heisenberg Lie algebra stabilizes `ν` exactly when `ν z = 0`, so the algebraic tangent model
-`L ⧸ L_ν` of the coadjoint orbit through such a `ν` is zero. -/
+/-- *A functional vanishing on the centre is fixed by the coadjoint action*, and conversely: the
+whole Heisenberg Lie algebra stabilizes {lean}`ν` exactly when $`\nu z = 0`, so the algebraic
+tangent model $`L / L_{\nu}` of the coadjoint orbit through such a {lean}`ν` is zero. -/
 theorem _root_.Module.Dual.lieAnnihilator_heisenberg_eq_top_iff (ν : Dual R (heisenberg R)) :
     lieAnnihilator R (heisenberg R) ν = ⊤ ↔ ν (heisenbergZ R) = 0 := by
   refine ⟨fun h => ?_, fun h => ?_⟩
@@ -437,10 +452,9 @@ theorem _root_.Module.Dual.lieAnnihilator_heisenberg_eq_top_iff (ν : Dual R (he
     ext B
     simp [lie_eq_smul_heisenbergZ, h]
 
-/-- **Over a ring without zero divisors, the coadjoint stabilizer of a functional nonzero on the
-centre is the centre** `R ∙ z`:
-pairing `⁅A, ν⁆` with `y` and with `x` reads off the two superdiagonal entries of `A`, multiplied
-by `ν z`. -/
+/-- *Over a ring without zero divisors, the coadjoint stabilizer of a functional nonzero on the
+centre is the centre* $`R \cdot z`: pairing $`[A, \nu]` with $`y` and with $`x` reads off the two
+superdiagonal entries of $`A`, multiplied by $`\nu z`. -/
 theorem lieAnnihilator_heisenberg_toSubmodule_eq_span_heisenbergZ [NoZeroDivisors R]
     {ν : Dual R (heisenberg R)} (hν : ν (heisenbergZ R) ≠ 0) :
     (lieAnnihilator R (heisenberg R) ν).toSubmodule = R ∙ heisenbergZ R := by
@@ -457,8 +471,8 @@ theorem lieAnnihilator_heisenberg_toSubmodule_eq_span_heisenbergZ [NoZeroDivisor
     ext B
     simp
 
-/-- **The algebraic tangent models `L ⧸ L_ν` of the coadjoint orbits of the Heisenberg Lie algebra
-through functionals nonzero on the centre are two-dimensional.** -/
+/-- *The algebraic tangent models $`L / L_{\nu}` of the coadjoint orbits of the Heisenberg Lie
+algebra through functionals nonzero on the centre are two-dimensional.* -/
 theorem finrank_quotient_lieAnnihilator_heisenberg {K : Type*} [Field K]
     {ν : Dual K (heisenberg K)} (hν : ν (heisenbergZ K) ≠ 0) :
     finrank K (heisenberg K ⧸ (lieAnnihilator K (heisenberg K) ν).toSubmodule) = 2 := by
@@ -467,9 +481,9 @@ theorem finrank_quotient_lieAnnihilator_heisenberg {K : Type*} [Field K]
   rw [finrank_span_singleton heisenbergZ_ne_zero, finrank_heisenberg] at h
   omega
 
-/-- **The quotient of the Heisenberg Lie algebra by the centralizer of `x` is one-dimensional**,
+/-- *The quotient of the Heisenberg Lie algebra by the centralizer of $`x` is one-dimensional*,
 in contrast with the even-dimensional coadjoint tangent models: the centralizer is cut out by the
-single entry `A 1 2`, since `⁅A, x⁆ = -(A 1 2) • z`. -/
+single entry $`A(1, 2)`, since $`[A, x] = -A(1, 2) \cdot z`. -/
 theorem finrank_quotient_lieAnnihilator_heisenbergX {K : Type*} [Field K] :
     finrank K (heisenberg K ⧸ (lieAnnihilator K (heisenberg K) (heisenbergX K)).toSubmodule) =
       1 := by
@@ -485,9 +499,9 @@ theorem finrank_quotient_lieAnnihilator_heisenbergX {K : Type*} [Field K] :
 /-! ### The lower triangular model of the dual -/
 
 variable (R) in
-/-- The **trace pairing** `⟨M, A⟩ = tr (M A)` of `3 × 3` matrices with the Heisenberg Lie algebra.
-It only depends on the strictly lower triangular part of `M`
-(`TauCeti.ker_heisenbergTracePairing`). -/
+/-- The *trace pairing* $`\langle M, A\rangle = tr(M(A))` of $`3 \times 3` matrices with the
+Heisenberg Lie algebra. It only depends on the strictly lower triangular part of $`M`
+({forward}`TauCeti.ker_heisenbergTracePairing`). -/
 def heisenbergTracePairing : Matrix (Fin 3) (Fin 3) R →ₗ[R] Dual R (heisenberg R) :=
   LinearMap.mk₂ R (fun M A => trace (M * (A : Matrix (Fin 3) (Fin 3) R)))
     (fun _ _ _ => by simp [Matrix.add_mul]) (fun _ _ _ => by simp)
@@ -511,7 +525,7 @@ theorem heisenbergTracePairing_apply_heisenbergZ (M : Matrix (Fin 3) (Fin 3) R) 
     heisenbergTracePairing R M (heisenbergZ R) = M 2 0 := by
   simp [heisenbergTracePairing_apply, trace, Matrix.mul_apply, Fin.sum_univ_three, single_apply]
 
-/-- **The trace pairing only sees the strictly lower triangular part**: its kernel is the Borel
+/-- *The trace pairing only sees the strictly lower triangular part*: its kernel is the Borel
 subalgebra of upper triangular matrices. -/
 theorem ker_heisenbergTracePairing :
     LinearMap.ker (heisenbergTracePairing R) = (upperTriangular R (Fin 3)).toSubmodule := by
@@ -530,9 +544,10 @@ theorem ker_heisenbergTracePairing :
     fin_cases k <;> simp [h]
 
 variable (R) in
-/-- The **lower triangular model of the dual** of the Heisenberg Lie algebra: the trace pairing
-`Λ ↦ (A ↦ tr (Λ A))` identifies the strictly lower triangular `3 × 3` matrices with the dual, the
-coordinates `(p, q, r) = (ν X, ν Y, ν Z)` becoming the entries `Λ₁₀`, `Λ₂₁` and `Λ₂₀`. -/
+/-- The *lower triangular model of the dual* of the Heisenberg Lie algebra: the trace pairing
+$`\Lambda \mapsto (A \mapsto \operatorname{tr}(\Lambda A))` identifies the strictly lower triangular
+$`3 \times 3` matrices with the dual, the coordinates $`(p, q, r) = (\nu X, \nu Y, \nu Z)` becoming
+the entries $`\Lambda_{10}`, $`\Lambda_{21}` and $`\Lambda_{20}`. -/
 noncomputable def heisenbergDualEquiv :
     strictLowerTriangular R (Fin 3) ≃ₗ[R] Dual R (heisenberg R) :=
   LinearEquiv.ofBijective
@@ -559,8 +574,8 @@ noncomputable def heisenbergDualEquiv :
 theorem heisenbergDualEquiv_apply (Λ : strictLowerTriangular R (Fin 3)) :
     heisenbergDualEquiv R Λ = heisenbergTracePairing R Λ := (rfl)
 
-/-- The strictly lower triangular matrix of a functional `ν` has entries `ν X`, `ν Y` and `ν Z`
-in the positions `(1, 0)`, `(2, 1)` and `(2, 0)`. -/
+/-- The strictly lower triangular matrix of a functional {lean}`ν` has entries $`\nu X`, $`\nu Y`
+and $`\nu Z` in the positions $`(1, 0)`, $`(2, 1)` and $`(2, 0)`. -/
 theorem coe_heisenbergDualEquiv_symm_apply (ν : Dual R (heisenberg R)) :
     ((heisenbergDualEquiv R).symm ν : Matrix (Fin 3) (Fin 3) R) =
       ν (heisenbergX R) • single 1 0 1 + ν (heisenbergY R) • single 2 1 1 +

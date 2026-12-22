@@ -23,7 +23,8 @@ set_option doc.verso true
 Let $`L` be a finite-dimensional Lie algebra over a field $`K`, and let
 $`\mathfrak{h} \le \mathfrak{b}` play the roles of a split Cartan subalgebra and a Borel subalgebra
 containing it. A Lie module $`M` lies in the *Bernstein–Gelfand–Gelfand category $`O`* relative to
-$`\mathfrak{h}` and $`\mathfrak{b}` (`{forward}`TauCeti.IsCategoryO` applied to $`\mathfrak{h}`, $`\mathfrak{b}` and $`M``) when
+$`\mathfrak{h}` and $`\mathfrak{b}` ({forward}`TauCeti.IsCategoryO` applied to $`\mathfrak{h}`,
+$`\mathfrak{b}` and $`M`) when
 
 * $`M` is finitely generated as a Lie module, equivalently as a $`U(L)`-module;
 * $`M` is the sum of its weight spaces for $`\mathfrak{h}`, so that $`\mathfrak{h}` acts
@@ -41,8 +42,8 @@ its first objects, the Verma modules and their quotients, are in
 
 ## Main definitions
 
-* `{forward}`TauCeti.IsCategoryO` applied to $`\mathfrak{h}`, $`\mathfrak{b}` and $`M``: the module $`M` lies in the category $`O` relative to $`\mathfrak{h}`
-  and $`\mathfrak{b}`.
+* {forward}`TauCeti.IsCategoryO` applied to $`\mathfrak{h}`, $`\mathfrak{b}` and $`M`: the module
+  $`M` lies in the category $`O` relative to $`\mathfrak{h}` and $`\mathfrak{b}`.
 
 ## Main results
 
@@ -135,7 +136,7 @@ theorem of_range_sup_range_eq_top (h₁ : IsCategoryO 𝔥 𝔟 M₁) (h₂ : Is
       exact map_locallyFiniteSubmodule_le g _
 
 /-- *A sum of images of finitely many modules of $`O` lies in $`O`.* If the images of the morphisms
-$`f i : N i \to M` together span {lean}`M`, the index type is finite and every `N i` lies in $`O`,
+$`f i : N i \to M` together span {lean}`M`, the index type is finite and every $`N i` lies in $`O`,
 then so does {lean}`M`. This gives closure under finite direct sums
 ({forward}`TauCeti.IsCategoryO.directSum`). -/
 theorem of_iSup_range_eq_top {ι : Type*} [Finite ι] {N : ι → Type w₁}

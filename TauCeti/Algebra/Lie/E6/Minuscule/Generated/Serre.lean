@@ -8,27 +8,31 @@ module
 public import TauCeti.Algebra.Lie.E6.Minuscule.Generated.RootWeight
 public import TauCeti.Algebra.Lie.Presentation.Serre.IntegralCast
 import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Tangent.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Serre generators in the Lie algebra of the generated E₆ group
 
-The normalized positive and negative root vectors of the generated subgroup of `GL₂₇`
-satisfy the E₆ Serre relations over every commutative ring. Their Cartan vectors are their
-opposite-root brackets. The differential of the closed immersion into `GL₂₇` is injective,
-so the existing integral minuscule matrix relations give the relations in the actual tangent
-Lie algebra, including in characteristics two and three.
+The normalized positive and negative root vectors of the generated subgroup of
+$`\operatorname{GL}_{27}` satisfy the E₆ Serre relations over every commutative ring. Their Cartan
+vectors are their opposite-root brackets. The differential of the closed immersion into
+$`\operatorname{GL}_{27}` is injective, so the existing integral minuscule matrix relations give the
+relations in the actual tangent Lie algebra, including in characteristics two and three.
 
-`generatedSerreLift` is the resulting comparison from the Serre presentation, characterized
-by its generator values. Its composite with `generatedTangentMatrixLieHom` recovers the
-minuscule representation. No assertion that the comparison is surjective, or that the carrier
-is the pinned simply connected group scheme, is made here. The matrix convention retains the
-transpose of `CartanMatrix.E 6`, as in the integral minuscule representation.
+{forward (full := TauCeti.E6Minuscule.generatedSerreLift)}`generatedSerreLift` is the resulting
+comparison from the Serre presentation, characterized by its generator values. Its composite with
+{forward (full := TauCeti.E6Minuscule.generatedTangentMatrixLieHom)}`generatedTangentMatrixLieHom`
+recovers the minuscule representation. No assertion that the comparison is surjective, or that the
+carrier is the pinned simply connected group scheme, is made here. The matrix convention retains the
+transpose of {lean}`CartanMatrix.E 6`, as in the integral minuscule representation.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1–2.
-* The construction follows `TauCeti.Algebra.Lie.E7.Minuscule.Generated.Serre`, using the
-  integral E₆ representation `TauCeti.E6Minuscule.isSerreSystem`.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1–2.
+* The construction follows {module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Generated.Serre`,
+  using the integral E₆ representation {name}`TauCeti.E6Minuscule.isSerreSystem`.
 -/
 
 public section
@@ -43,7 +47,8 @@ noncomputable section
 
 variable (R : Type*) [CommRing R]
 
-/-- The differential of the generated group's closed immersion into `GL₂₇`, in matrix form. -/
+/-- The differential of the generated group's closed immersion into $`\operatorname{GL}_{27}`, in
+matrix form. -/
 def generatedTangentMatrixLieHom :
     Derivation R (generatedCoordinateHopfAlgebra R)
       (Bialgebra.CounitAlgebra R (generatedCoordinateHopfAlgebra R) R) →ₗ⁅R⁆

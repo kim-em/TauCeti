@@ -13,69 +13,80 @@ public import TauCeti.RepresentationTheory.SymmetricAlgebra.FiniteType
 -- only in the comparison with the invariants of the coroot representation.
 import Mathlib.Algebra.CharZero.Infinite
 import TauCeti.LinearAlgebra.SymmetricAlgebra.Evaluation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linear Harish-Chandra projection and the Weyl invariants
 
-Let `L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field `K` of
-characteristic zero, `H` a splitting Cartan subalgebra and `b` a base of its root system, with Weyl
-vector `ρ`. The Harish-Chandra projection `TauCeti.hcProjection b : Z(U(L)) →ₐ[K] S(H)` reads the
-central character `χ_λ` as the polynomial function `λ ↦ χ_λ(z)` on the weights, and these functions
-are invariant under the **dot action** `w · λ = w(λ + ρ) - ρ` of the Weyl group
-(`TauCeti.hcProjection_mem_dotInvariants`). This file passes to the **linear** normalization, in
-which the invariance is under the ordinary linear action of the Weyl group on the weights.
+Let $`L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field $`K` of
+characteristic zero, $`H` a splitting Cartan subalgebra and $`b` a base of its root system, with
+Weyl vector $`\rho`. The Harish-Chandra projection {name}`TauCeti.hcProjection`, a $`K`-algebra
+homomorphism $`Z(U(L)) \to S(H)` depending on $`b`, reads the central character
+$`\chi_\lambda` as the polynomial function $`\lambda \mapsto \chi_\lambda(z)` on the weights, and
+these functions are invariant under the *dot action* $`w \cdot \lambda = w(\lambda + \rho) - \rho`
+of the Weyl group ({name}`TauCeti.hcProjection_mem_dotInvariants`). This file passes to the
+*linear* normalization, in which the invariance is under the ordinary linear action of the Weyl
+group on the weights.
 
-The passage is translation by `-ρ`, `SymmetricAlgebra.translation`, the automorphism of
-`S(H)` with `(translation μ p)(λ) = p(λ + μ)`. Since `w · (λ - ρ) = w λ - ρ`, translation by `-ρ`
-carries the dot-invariants `S(H)^{W·}` (`TauCeti.dotInvariants`) onto the linear invariants
-`S(H)^W` (`TauCeti.linearInvariants`), the polynomial functions `p` with `p(w λ) = p(λ)`; this is
-`TauCeti.dotInvariantsEquivLinearInvariants`. Like the dot-invariants, `S(H)^W` is defined by
-evaluation at the weights; since the action is now linear, it is also the invariant subalgebra of
-the action of the Weyl group on `H`, the coroot space
-(`TauCeti.linearInvariants_eq_symmetricAlgebraInvariants`). The **linear Harish-Chandra
-projection**
+The passage is translation by $`-\rho`, {name}`SymmetricAlgebra.translation`, the automorphism of
+$`S(H)` with $`(\operatorname{translation}(\mu, p))(\lambda) = p(\lambda + \mu)`. Since
+$`w \cdot (\lambda - \rho) = w\,\lambda - \rho`, translation by $`-\rho` carries the dot-invariants
+$`S(H)^{W\cdot}` ({name}`TauCeti.dotInvariants`) onto the linear invariants $`S(H)^W`
+({forward}`TauCeti.linearInvariants`), the polynomial functions $`p` with
+$`p(w\,\lambda) = p(\lambda)`; this is {forward}`TauCeti.dotInvariantsEquivLinearInvariants`. Like
+the dot-invariants, $`S(H)^W` is defined by evaluation at the weights; since the action is now
+linear, it is also the invariant subalgebra of the action of the Weyl group on $`H`, the coroot
+space ({forward}`TauCeti.linearInvariants_eq_symmetricAlgebraInvariants`). The *linear
+Harish-Chandra projection*
 
-`TauCeti.hcProjectionLinear b = translation (-ρ) ∘ hcProjection b : Z(U(L)) →ₐ[K] S(H)`
+$`\operatorname{hcProjectionLinear}(b) = \operatorname{translation}(-\rho) \circ \operatorname{hcProjection}(b)`,
+a $`K`-algebra homomorphism from $`Z(U(L))` to $`S(H)`
 
-therefore lands in `S(H)^W`, and the central character is its value at the `ρ`-shifted weight:
+therefore lands in $`S(H)^W`, and the central character is its value at the $`\rho`-shifted weight:
 
-`χ_λ(z) = (hcProjection b z)(λ) = (hcProjectionLinear b z)(λ + ρ)`.
+$`\chi_\lambda(z) = (\operatorname{hcProjection}(b, z))(\lambda) = (\operatorname{hcProjectionLinear}(b, z))(\lambda + \rho)`.
 
 These two equations fix the sign of the shift. The linear normalization is the one in which the
-Harish-Chandra isomorphism `Z(U(L)) ≃ S(H)^W` is compared with the Chevalley restriction theorem
-for `S(L)^L`: there the Weyl group acts linearly, so this is the form in which the two are matched.
-Over an algebraically closed field the projection is onto the Weyl invariants
-(`TauCeti.range_hcProjectionLinear`).
+Harish-Chandra isomorphism $`Z(U(L)) \simeq S(H)^W` is compared with the Chevalley restriction
+theorem for $`S(L)^L`: there the Weyl group acts linearly, so this is the form in which the two are
+matched. Over an algebraically closed field the projection is onto the Weyl invariants
+({name (scope := "TauCeti.Algebra.Lie.HighestWeight.CentralCharacter.Surjective")}`TauCeti.range_hcProjectionLinear`).
 
 ## Main definitions
 
-* `TauCeti.linearInvariants H`: the Weyl invariants `S(H)^W`, the elements `p` of `S(H)` with
-  `p(w λ) = p(λ)` for every Weyl group element `w` and weight `λ`.
-* `TauCeti.dotInvariantsEquivLinearInvariants b`: translation by `-ρ`, as an algebra isomorphism
-  from the dot-invariants onto the Weyl invariants.
-* `TauCeti.hcProjectionLinear b`: the linear Harish-Chandra projection
-  `Z(U(L)) →ₐ[K] S(H)`, the Harish-Chandra projection followed by translation by `-ρ`.
+* {forward}`TauCeti.linearInvariants` $`H`: the Weyl invariants $`S(H)^W`, the elements $`p` of
+  $`S(H)` with $`p(w\,\lambda) = p(\lambda)` for every Weyl group element $`w` and weight
+  $`\lambda`.
+* {forward}`TauCeti.dotInvariantsEquivLinearInvariants` $`b`: translation by $`-\rho`, as an algebra
+  isomorphism from the dot-invariants onto the Weyl invariants.
+* {forward}`TauCeti.hcProjectionLinear` $`b`: the linear Harish-Chandra projection a $`K`-algebra
+  homomorphism from $`Z(U(L))` to $`S(H)`, the Harish-Chandra projection followed by translation by
+  $`-\rho`.
 
 ## Main results
 
-* `TauCeti.linearInvariants_eq_symmetricAlgebraInvariants`: the Weyl invariants are the invariants
-  of the coroot representation `RootPairing.weylGroupCorootRep` on `H`.
-* `TauCeti.isHomogeneous_linearInvariants`: every homogeneous component of a Weyl invariant is a
-  Weyl invariant.
-* `TauCeti.isIntegral_linearInvariants`: `S(H)` is integral over the Weyl invariants `S(H)^W`.
-* `TauCeti.translation_neg_weylVector_mem_linearInvariants_iff`: translation by `-ρ` takes an
-  element of `S(H)` to a Weyl invariant exactly when the element is dot-invariant.
-* `TauCeti.lift_hcProjectionLinear` and `TauCeti.lift_add_weylVector_hcProjectionLinear`: the
-  value of the linear projection at `λ` is the central character of `λ - ρ`; equivalently,
-  `χ_λ(z)` is its value at `λ + ρ`.
-* `TauCeti.hcProjectionLinear_mem_linearInvariants`: the linear projection takes values in the
-  Weyl invariants.
+* {forward}`TauCeti.linearInvariants_eq_symmetricAlgebraInvariants`: the Weyl invariants are the
+  invariants of the coroot representation {name}`RootPairing.weylGroupCorootRep` on $`H`.
+* {forward}`TauCeti.isHomogeneous_linearInvariants`: every homogeneous component of a Weyl invariant
+  is a Weyl invariant.
+* {forward}`TauCeti.isIntegral_linearInvariants`: $`S(H)` is integral over the Weyl invariants
+  $`S(H)^W`.
+* {forward}`TauCeti.translation_neg_weylVector_mem_linearInvariants_iff`: translation by $`-\rho`
+  takes an element of $`S(H)` to a Weyl invariant exactly when the element is dot-invariant.
+* {forward}`TauCeti.lift_hcProjectionLinear` and
+  {forward}`TauCeti.lift_add_weylVector_hcProjectionLinear`: the value of the linear projection at
+  $`\lambda` is the central character of $`\lambda - \rho`; equivalently, $`\chi_\lambda(z)` is its
+  value at $`\lambda + \rho`.
+* {forward}`TauCeti.hcProjectionLinear_mem_linearInvariants`: the linear projection takes values in
+  the Weyl invariants.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §23.3, where
-  the Harish-Chandra homomorphism is the projection followed by the translation by `-ρ`.
-* J. E. Humphreys, *Representations of Semisimple Lie Algebras in the BGG Category `O`*, Chapter 1,
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §23.3, where
+  the Harish-Chandra homomorphism is the projection followed by the translation by $`-\rho`.
+* J. E. Humphreys, _Representations of Semisimple Lie Algebras in the BGG Category $`O`_, Chapter 1,
   on Harish-Chandra's theorem.
 -/
 
@@ -96,9 +107,10 @@ local notation "U" => _root_.UniversalEnvelopingAlgebra K
 /-! ### The Weyl invariants -/
 
 variable (H) in
-/-- **The Weyl invariants** `S(H)^W`: the elements `p` of the symmetric algebra `S(H)`, read as
-polynomial functions on the weights `H*`, with `p(w lam) = p(lam)` for every Weyl group element `w`
-and every weight `lam`, where `w lam` is the linear action. -/
+/-- *The Weyl invariants* $`S(H)^W`: the elements $`p` of the symmetric algebra $`S(H)`, read as
+polynomial functions on the weights $`H^*`, with $`p(w\,\mathrm{lam}) = p(\mathrm{lam})` for every
+Weyl group element $`w` and every weight $`\mathrm{lam}`, where $`w\,\mathrm{lam}` is the linear
+action. -/
 noncomputable def linearInvariants : Subalgebra K (_root_.SymmetricAlgebra K H) where
   carrier := {p | ∀ (w : (IsKilling.rootSystem H).weylGroup) (lam : Dual K H),
     _root_.SymmetricAlgebra.lift (w • lam) p = _root_.SymmetricAlgebra.lift lam p}
@@ -106,8 +118,8 @@ noncomputable def linearInvariants : Subalgebra K (_root_.SymmetricAlgebra K H) 
   add_mem' hp hq w lam := by simp only [map_add, hp w lam, hq w lam]
   algebraMap_mem' r w lam := by simp only [AlgHom.commutes]
 
-/-- Membership in the Weyl invariants: `p(w lam) = p(lam)` for every Weyl group element `w` and
-every weight `lam`. -/
+/-- Membership in the Weyl invariants: $`p(w\,\mathrm{lam}) = p(\mathrm{lam})` for every Weyl group
+element $`w` and every weight $`\mathrm{lam}`. -/
 @[simp]
 theorem mem_linearInvariants_iff {p : _root_.SymmetricAlgebra K H} :
     p ∈ linearInvariants H ↔ ∀ (w : (IsKilling.rootSystem H).weylGroup) (lam : Dual K H),
@@ -116,23 +128,26 @@ theorem mem_linearInvariants_iff {p : _root_.SymmetricAlgebra K H} :
 
 /-! ### Comparison with the invariants of the coroot representation -/
 
-/-- The linear action of a Weyl group element `w` on a weight is the transpose of the action of its
-opposite on `H`, the coroot space of the root system: `(w lam) h = lam (w h)`. The two actions are
-Mathlib's actions of the automorphisms of a root pairing, through `weightEquiv` on weights and
-`coweightEquiv` on coweights, so this is their transposition law
-`RootPairing.Equiv.toLinearMap_weightEquiv`, read through the defining equations of those actions
-and the evaluation pairing of `LieAlgebra.IsKilling.rootSystem H` (Mathlib states no separate
-lemma unfolding either action). -/
+/-- The linear action of a Weyl group element {lean}`w` on a weight is the transpose of the action
+of its opposite on {lean}`H`, the coroot space of the root system:
+$`(w\,\mathrm{lam})(h) = \mathrm{lam}(w\,h)`. The two actions are Mathlib's actions of the
+automorphisms of a root pairing, through {name (full := RootPairing.Equiv.weightEquiv)}`weightEquiv`
+on weights and {name (full := RootPairing.Equiv.coweightEquiv)}`coweightEquiv` on coweights, so this
+is their transposition law {name}`RootPairing.Equiv.toLinearMap_weightEquiv`, read through the
+defining equations of those actions and the evaluation pairing of
+{lean}`LieAlgebra.IsKilling.rootSystem H` (Mathlib states no separate lemma unfolding either
+action). -/
 private theorem smul_apply_eq_apply_op_smul (w : (IsKilling.rootSystem H).weylGroup)
     (lam : Dual K H) (h : H) :
     (w • lam) h = lam ((⟨MulOpposite.op (w : (IsKilling.rootSystem H).Aut), w.property⟩ :
       (IsKilling.rootSystem H).weylGroup.op) • h) :=
   RootPairing.Equiv.toLinearMap_weightEquiv (w : (IsKilling.rootSystem H).Aut) lam h
 
-/-- **The Weyl invariants are the invariants of the coroot representation**: `S(H)^W`, defined by
-evaluation at the weights, is the invariant subalgebra of `S(H)` under the representation
-`RootPairing.weylGroupCorootRep` of the Weyl group on `H`. In particular it inherits the
-invariant-theoretic API of `Representation.symmetricAlgebraInvariants`, such as its homogeneity. -/
+/-- *The Weyl invariants are the invariants of the coroot representation*: $`S(H)^W`, defined by
+evaluation at the weights, is the invariant subalgebra of $`S(H)` under the representation
+{name}`RootPairing.weylGroupCorootRep` of the Weyl group on {lean}`H`. In particular it inherits the
+invariant-theoretic API of {name}`Representation.symmetricAlgebraInvariants`, such as its
+homogeneity. -/
 theorem linearInvariants_eq_symmetricAlgebraInvariants :
     linearInvariants H =
       (IsKilling.rootSystem H).weylGroupCorootRep.symmetricAlgebraInvariants := by
@@ -154,14 +169,14 @@ theorem linearInvariants_eq_symmetricAlgebraInvariants :
     exact eq_of_forall_lift_apply_eq fun lam ↦ (key ⟨g.unop, hg⟩ lam p).trans (hp _ lam)
   · rw [← key, hp]
 
-/-- **The Weyl invariants are homogeneous**: every homogeneous component of a Weyl invariant is a
-Weyl invariant, since the Weyl group acts on `S(H)` by graded automorphisms. -/
+/-- *The Weyl invariants are homogeneous*: every homogeneous component of a Weyl invariant is a
+Weyl invariant, since the Weyl group acts on $`S(H)` by graded automorphisms. -/
 theorem isHomogeneous_linearInvariants :
     DirectSum.SetLike.IsHomogeneous (homogeneousSubmodule K H) (linearInvariants H) :=
   linearInvariants_eq_symmetricAlgebraInvariants (H := H) ▸
     Representation.isHomogeneous_symmetricAlgebraInvariants _
 
-/-- `S(H)` is integral over the Weyl invariants `S(H)^W`: it is a finite module over them. -/
+/-- $`S(H)` is integral over the Weyl invariants $`S(H)^W`: it is a finite module over them. -/
 instance isIntegral_linearInvariants :
     Algebra.IsIntegral (linearInvariants H) (_root_.SymmetricAlgebra K H) := by
   have : Finite (IsKilling.rootSystem H).weylGroup :=
@@ -174,9 +189,9 @@ instance isIntegral_linearInvariants :
 
 variable (b : (IsKilling.rootSystem H).Base)
 
-/-- **Translation by `-ρ` turns dot-invariance into Weyl invariance**: `translation (-ρ) p` is a
-Weyl invariant exactly when `p` is dot-invariant. The reason is the identity
-`w · (lam - ρ) = w lam - ρ`. -/
+/-- *Translation by $`-\rho` turns dot-invariance into Weyl invariance*:
+$`\operatorname{translation}(-\rho, p)` is a Weyl invariant exactly when {lean}`p` is dot-invariant.
+The reason is the identity $`w \cdot (\mathrm{lam} - \rho) = w\,\mathrm{lam} - \rho`. -/
 theorem translation_neg_weylVector_mem_linearInvariants_iff {p : _root_.SymmetricAlgebra K H} :
     translation (-weylVector (IsKilling.rootSystem H) b) p ∈ linearInvariants H ↔
       p ∈ dotInvariants b := by
@@ -186,7 +201,7 @@ theorem translation_neg_weylVector_mem_linearInvariants_iff {p : _root_.Symmetri
   · simpa [dotAction_def] using h w (lam + weylVector (IsKilling.rootSystem H) b)
   · simpa [dotAction_def] using h w (lam - weylVector (IsKilling.rootSystem H) b)
 
-/-- Translation by `-ρ` carries the dot-invariants onto the Weyl invariants. -/
+/-- Translation by $`-\rho` carries the dot-invariants onto the Weyl invariants. -/
 theorem map_translation_neg_weylVector_dotInvariants :
     (dotInvariants b).map
         (translation (-weylVector (IsKilling.rootSystem H) b) :
@@ -200,14 +215,14 @@ theorem map_translation_neg_weylVector_dotInvariants :
       rwa [AlgEquiv.apply_symm_apply]
   · exact AlgEquiv.apply_symm_apply _ q
 
-/-- **The dot-invariants are isomorphic to the Weyl invariants**, by translation by `-ρ`:
-`p ↦ (lam ↦ p(lam - ρ))`. -/
+/-- *The dot-invariants are isomorphic to the Weyl invariants*, by translation by $`-\rho`:
+$`p \mapsto (\mathrm{lam} \mapsto p(\mathrm{lam} - \rho))`. -/
 noncomputable def dotInvariantsEquivLinearInvariants :
     dotInvariants b ≃ₐ[K] linearInvariants H :=
   ((translation (-weylVector (IsKilling.rootSystem H) b)).subalgebraMap (dotInvariants b)).trans
     (Subalgebra.equivOfEq _ _ (map_translation_neg_weylVector_dotInvariants b))
 
-/-- The isomorphism from the dot-invariants to the Weyl invariants is translation by `-ρ`. -/
+/-- The isomorphism from the dot-invariants to the Weyl invariants is translation by $`-\rho`. -/
 @[simp]
 theorem coe_dotInvariantsEquivLinearInvariants_apply (p : dotInvariants b) :
     (dotInvariantsEquivLinearInvariants b p : _root_.SymmetricAlgebra K H) =
@@ -215,7 +230,7 @@ theorem coe_dotInvariantsEquivLinearInvariants_apply (p : dotInvariants b) :
   (rfl)
 
 /-- The inverse isomorphism, from the Weyl invariants to the dot-invariants, is translation by
-`ρ`. -/
+$`\rho`. -/
 @[simp]
 theorem coe_dotInvariantsEquivLinearInvariants_symm_apply (q : linearInvariants H) :
     ((dotInvariantsEquivLinearInvariants b).symm q : _root_.SymmetricAlgebra K H) =
@@ -227,22 +242,24 @@ theorem coe_dotInvariantsEquivLinearInvariants_symm_apply (q : linearInvariants 
 
 /-! ### The linear Harish-Chandra projection -/
 
-/-- **The linear Harish-Chandra projection** `Z(U(L)) →ₐ[K] S(H)`: the Harish-Chandra projection
-`TauCeti.hcProjection b` followed by translation by `-ρ`, so that its value at a central element
-`z` is the polynomial function `lam ↦ χ_{lam - ρ}(z)` (`TauCeti.lift_hcProjectionLinear`). It
-takes values in the Weyl invariants (`TauCeti.hcProjectionLinear_mem_linearInvariants`). -/
+/-- *The linear Harish-Chandra projection* a $`K`-algebra homomorphism from $`Z(U(L))` to $`S(H)`:
+the Harish-Chandra projection {lean}`TauCeti.hcProjection b` followed by translation by $`-\rho`, so
+that its value at a central element $`z` is the polynomial function
+$`\mathrm{lam} \mapsto \chi_{\mathrm{lam} - \rho}(z)` ({forward}`TauCeti.lift_hcProjectionLinear`).
+It takes values in the Weyl invariants ({forward}`TauCeti.hcProjectionLinear_mem_linearInvariants`).
+-/
 noncomputable def hcProjectionLinear :
     Subalgebra.center K (U L) →ₐ[K] _root_.SymmetricAlgebra K H :=
   (translation (-weylVector (IsKilling.rootSystem H) b)).toAlgHom.comp (hcProjection b)
 
-/-- The linear Harish-Chandra projection is the Harish-Chandra projection translated by `-ρ`. -/
+/-- The linear Harish-Chandra projection is the Harish-Chandra projection translated by $`-\rho`. -/
 theorem hcProjectionLinear_apply (z : Subalgebra.center K (U L)) :
     hcProjectionLinear b z =
       translation (-weylVector (IsKilling.rootSystem H) b) (hcProjection b z) :=
   (rfl)
 
-/-- **The value of the linear Harish-Chandra projection** at a weight `lam` is the central
-character of `lam - ρ`. -/
+/-- *The value of the linear Harish-Chandra projection* at a weight {lean}`lam` is the central
+character of $`\mathrm{lam} - \rho`. -/
 @[simp]
 theorem lift_hcProjectionLinear (lam : Dual K H) (z : Subalgebra.center K (U L)) :
     _root_.SymmetricAlgebra.lift lam (hcProjectionLinear b z) =
@@ -250,15 +267,15 @@ theorem lift_hcProjectionLinear (lam : Dual K H) (z : Subalgebra.center K (U L))
   rw [hcProjectionLinear_apply, lift_translation, Algebra.linearMap_self, LinearMap.id_comp,
     ← sub_eq_add_neg, lift_hcProjection]
 
-/-- **The central character through the linear Harish-Chandra projection**: `χ_lam(z)` is the
-value of `hcProjectionLinear b z` at `lam + ρ`. -/
+/-- *The central character through the linear Harish-Chandra projection*: $`\chi_{\mathrm{lam}}(z)`
+is the value of {lean}`hcProjectionLinear b z` at $`\mathrm{lam} + \rho`. -/
 theorem lift_add_weylVector_hcProjectionLinear (lam : Dual K H) (z : Subalgebra.center K (U L)) :
     _root_.SymmetricAlgebra.lift (lam + weylVector (IsKilling.rootSystem H) b)
         (hcProjectionLinear b z) =
       vermaCentralCharacter b lam z := by
   rw [lift_hcProjectionLinear, add_sub_cancel_right]
 
-/-- **The linear Harish-Chandra projection takes values in the Weyl invariants.** -/
+/-- *The linear Harish-Chandra projection takes values in the Weyl invariants.* -/
 theorem hcProjectionLinear_mem_linearInvariants (z : Subalgebra.center K (U L)) :
     hcProjectionLinear b z ∈ linearInvariants H :=
   (translation_neg_weylVector_mem_linearInvariants_iff b).2 (hcProjection_mem_dotInvariants z)

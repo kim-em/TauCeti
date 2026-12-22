@@ -8,15 +8,17 @@ module
 public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Positive.StandardComodule
 import TauCeti.Algebra.AlgebraicGroup.Solvable.LieKolchin
 
+set_option doc.verso true
+
 /-!
 # Solvable overgroups of the positive short-root G₂ subgroup
 
-Over an algebraically closed field of characteristic three, a reduced connected solvable
-closed subgroup of `GL₇` containing the positive short-root G₂ subgroup is upper triangular
-in the ordered weight basis. Lie--Kolchin supplies an invariant full flag of the overgroup;
-restriction to the positive subgroup identifies it with the standard flag, since that
-subgroup has exactly one invariant full flag. The containment is scheme-theoretic, expressed
-by vanishing of the lower matrix coordinates, and holds on points over nonreduced algebras.
+Over an algebraically closed field of characteristic three, a reduced connected solvable closed
+subgroup of $`\operatorname{GL}_7` containing the positive short-root G₂ subgroup is upper
+triangular in the ordered weight basis. Lie--Kolchin supplies an invariant full flag of the
+overgroup; restriction to the positive subgroup identifies it with the standard flag, since that
+subgroup has exactly one invariant full flag. The containment is scheme-theoretic, expressed by
+vanishing of the lower matrix coordinates, and holds on points over nonreduced algebras.
 
 This reduces maximality of the positive subgroup inside the short-root carrier to identifying
 that subgroup with the carrier's upper-triangular intersection. That identification and Borel
@@ -24,12 +26,13 @@ maximality are not asserted here.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §§17 and 21.
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 16.30 and §17.a.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§17 and 21.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 16.30 and §17.a.
 
-The flag argument uses `Positive.flag_eq_of_coefficientMatrix_isUpperTriangular`;
+The flag argument uses
+{name (full := TauCeti.G2ShortRoot.PrimeField.Positive.flag_eq_of_coefficientMatrix_isUpperTriangular)}`Positive.flag_eq_of_coefficientMatrix_isUpperTriangular`;
 the generic-coordinate argument follows
-`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.UpperTriangular.Borel`.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.UpperTriangular.Borel`.
 -/
 
 public section
@@ -44,8 +47,8 @@ universe u
 
 variable (k : Type u) [Field k] [Algebra (ZMod 3) k] [IsAlgClosed k]
 
-/-- A reduced connected solvable representation in `GL₇` whose restriction is the positive
-short-root representation is upper triangular in the ordered weight basis. -/
+/-- A reduced connected solvable representation in $`\operatorname{GL}_7` whose restriction is the
+positive short-root representation is upper triangular in the ordered weight basis. -/
 theorem isUpperTriangular_genericMatrix_of_geometricallySolvable
     {Q : CommHopfAlgCat.{u} k} [Algebra.FiniteType k Q] [IsReduced Q]
     (hconn : geometricallyConnectedCommHopfAlgProperty k Q)
@@ -90,9 +93,10 @@ theorem isUpperTriangular_genericMatrix_of_geometricallySolvable
   let _ := GeneralLinear.standardComodule k 7
   rwa [Comodule.coefficientMatrix_corestrict, GeneralLinear.coefficientMatrix_basisFun] at hstandard
 
-/-- Every reduced connected solvable closed subgroup of `GL₇` containing the scalar-extended
-positive short-root subgroup is contained in the upper-triangular subgroup. The containment
-hypothesis says that its defining ideal vanishes under restriction to the positive subgroup. -/
+/-- Every reduced connected solvable closed subgroup of $`\operatorname{GL}_7` containing the
+scalar-extended positive short-root subgroup is contained in the upper-triangular subgroup. The
+containment hypothesis says that its defining ideal vanishes under restriction to the positive
+subgroup. -/
 theorem upperTriangular_le_of_geometricallySolvable
     (J : HopfIdeal k (GeneralLinear.coordinateHopfAlgebra k 7))
     [IsReduced (CommHopfAlgCat.quotient (GeneralLinear.coordinateHopfAlgebra k 7) J)]

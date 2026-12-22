@@ -13,68 +13,78 @@ import Mathlib.Analysis.Real.Sqrt
 import TauCeti.Algebra.Lie.MaximalCommuting
 import TauCeti.Analysis.InnerProductSpace.SkewSymmetric.NormalForm
 import TauCeti.Analysis.InnerProductSpace.Spectral.Relative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rank-one subalgebras of a compact Lie algebra
 
-Let `L` be a finite-dimensional real Lie algebra with a symmetric positive definite invariant
-bilinear form `B`, the Lie algebra of a compact Lie group for instance, and let `t` be a maximal
-commutative subspace of `L`: its elements commute, and every element of `L` commuting with all of
-`t` lies in `t`. A **root pair** of `t` with root `α ∈ t*` is a pair `x, y` that every `H ∈ t`
-rotates by the angle `α(H)`:
+Let $`L` be a finite-dimensional real Lie algebra with a symmetric positive definite invariant
+bilinear form $`B`, the Lie algebra of a compact Lie group for instance, and let $`t` be a maximal
+commutative subspace of $`L`: its elements commute, and every element of $`L` commuting with all of
+$`t` lies in $`t`. A *root pair* of $`t` with root $`\alpha \in t^*` is a pair $`x, y` that every
+$`H \in t` rotates by the angle $`\alpha(H)`:
 
-`⁅H, x⁆ = α(H) y`,  `⁅H, y⁆ = -α(H) x`.
+$`[H, x] = \alpha(H) y`,  $`[H, y] = -\alpha(H) x`.
 
-These are the bases `v, J v` of the root planes `TauCeti.IsRootPlane B t α E J`. This file shows
-that a root pair with `α ≠ 0` and `x ≠ 0` spans, together with `Z = ⁅x, y⁆`, a copy of `so(3)`,
-the Lie algebra of `SO(3)` and of `SU(2)`:
+These are the bases $`v, J v` of the root planes `TauCeti.IsRootPlane B t α E J`. This file shows
+that a root pair with $`\alpha \ne 0` and $`x \ne 0` spans, together with $`Z = [x, y]`, a copy of
+$`\operatorname{so}(3)`, the Lie algebra of $`\operatorname{SO}(3)` and of $`\operatorname{SU}(2)`:
 
-* `Z` commutes with `t` (`TauCeti.lie_lie_eq_zero_of_lie_eq_smul`), so it lies in `t`
-  (`TauCeti.lie_mem_of_lie_eq_smul`);
-* `B(H, Z) = α(H) B(y, y)` for `H ∈ t`
-  (`LinearMap.BilinForm.lieInvariant.apply_lie_eq_mul_of_lie_eq_smul`), so `Z ≠ 0` and
-  `μ = α(Z) = B(Z, Z) / B(y, y) > 0`
-  (`LinearMap.BilinForm.lieInvariant.root_apply_lie_pos_of_lie_eq_smul`);
-* hence `⁅Z, x⁆ = μ y` and `⁅Z, y⁆ = -μ x`, and `x / √μ, y / √μ, Z / μ` satisfy the cyclic
-  relations of the basis `ê₀, ê₁, ê₂` of `so(3)`. They are `B`-orthogonal
-  (`LinearMap.BilinForm.lieInvariant.iIsOrtho_of_lie_eq_smul`) and nonzero, so the resulting
-  homomorphism `so(3) → L` is injective
-  (`LinearMap.BilinForm.exists_injective_lieHom_soThree_of_lie_eq_smul`).
+* $`Z` commutes with $`t` ({name}`TauCeti.lie_lie_eq_zero_of_lie_eq_smul`), so it lies in $`t`
+  ({name}`TauCeti.lie_mem_of_lie_eq_smul`);
+* $`B(H, Z) = \alpha(H) B(y, y)` for $`H \in t`
+  ({name}`LinearMap.BilinForm.lieInvariant.apply_lie_eq_mul_of_lie_eq_smul`), so $`Z \ne 0` and
+  $`\mu = \alpha(Z) = B(Z, Z) / B(y, y) > 0`
+  ({name}`LinearMap.BilinForm.lieInvariant.root_apply_lie_pos_of_lie_eq_smul`);
+* hence $`[Z, x] = \mu y` and $`[Z, y] = -\mu x`, and $`x / \sqrt{\mu}, y / \sqrt{\mu}, Z / \mu`
+  satisfy the cyclic relations of the basis $`\hat{e}_0, \hat{e}_1, \hat{e}_2` of
+  $`\operatorname{so}(3)`. They are $`B`-orthogonal
+  ({name}`LinearMap.BilinForm.lieInvariant.iIsOrtho_of_lie_eq_smul`) and nonzero, so the resulting
+  homomorphism $`so(3) \to L` is injective
+  ({forward}`LinearMap.BilinForm.exists_injective_lieHom_soThree_of_lie_eq_smul`).
 
-Only the first step uses the maximality of `t`, so the construction assumes just `Z ∈ t`.
+Only the first step uses the maximality of $`t`, so the construction assumes just $`Z \in t`.
 
-The image of `ê₂` is the element `Z / μ` of `t` on which `α` takes the value `1`, so `2ê₂` goes to
-the coroot of `α`. The isomorphism `TauCeti.suTwoLieEquivSoThree` sends `-iσ₃/2 ∈ 𝔰𝔲(2)` to `ê₂`,
-so these homomorphisms are the rank-one homomorphisms `𝔰𝔲(2) → L` of the roots. For a root plane
-this is `TauCeti.IsRootPlane.exists_injective_lieHom_soThree`.
+The image of {forward_lean}`ê₂` is the element $`Z / \mu` of $`t` on which $`\alpha` takes the value
+$`1`, so $`2\hat{e}_2` goes to the coroot of $`\alpha`. The isomorphism
+{name (scope := "TauCeti.RepresentationTheory.SU2.StandardBasis")}`TauCeti.suTwoLieEquivSoThree`
+sends $`-i\sigma_3/2 \in \mathfrak{su}(2)` to {forward_lean}`ê₂`, so these homomorphisms are the
+rank-one homomorphisms $`\mathfrak{su}(2) \to L` of the roots. For a root plane this is
+{forward}`TauCeti.IsRootPlane.exists_injective_lieHom_soThree`.
 
-Every maximal commutative subspace of a non-abelian such `L` has a root pair with nonzero root
-(`LinearMap.BilinForm.exists_lie_eq_smul_of_not_isLieAbelian`), from the real normal form of
-commuting skew-symmetric maps (`TauCeti.exists_orthonormal_apply_eq_smul_of_skew_of_linearMap`),
-and maximal commutative subspaces exist (`TauCeti.exists_maximal_commuting_submodule`). So a
-non-abelian Lie algebra with a positive definite invariant form, such as the Lie algebra of a
-nontrivial compact connected semisimple Lie group, receives an injective homomorphism from
-`so(3) ≅ 𝔰𝔲(2)` (`LinearMap.BilinForm.exists_injective_lieHom_soThree`).
+Every maximal commutative subspace of a non-abelian such $`L` has a root pair with nonzero root
+({forward}`LinearMap.BilinForm.exists_lie_eq_smul_of_not_isLieAbelian`), from the real normal form
+of commuting skew-symmetric maps
+({name}`TauCeti.exists_orthonormal_apply_eq_smul_of_skew_of_linearMap`), and maximal commutative
+subspaces exist ({name}`TauCeti.exists_maximal_commuting_submodule`). So a non-abelian Lie algebra
+with a positive definite invariant form, such as the Lie algebra of a nontrivial compact connected
+semisimple Lie group, receives an injective homomorphism from
+$`\operatorname{so}(3) \cong \mathfrak{su}(2)`
+({forward}`LinearMap.BilinForm.exists_injective_lieHom_soThree`).
 
 ## Main results
 
-* `LinearMap.BilinForm.exists_injective_lieHom_soThree_of_lie_eq_smul`: the injective homomorphism
-  `so(3) → L` of a root pair, normalized by the root.
-* `LinearMap.BilinForm.exists_soThree_triple_of_lie_eq_smul`: the images `c x`, `c y`, `c² ⁅x, y⁆`
-  of the standard basis of `so(3)` under that homomorphism, with `c² α(⁅x, y⁆) = 1`.
-* `TauCeti.IsRootPlane.exists_injective_lieHom_soThree`: the same for a root plane.
-* `LinearMap.BilinForm.exists_lie_eq_smul_of_not_isLieAbelian`: every maximal commutative subspace
-  of a non-abelian finite-dimensional real Lie algebra with a symmetric positive definite
+* {forward}`LinearMap.BilinForm.exists_injective_lieHom_soThree_of_lie_eq_smul`: the injective
+  homomorphism $`so(3) \to L` of a root pair, normalized by the root.
+* {forward}`LinearMap.BilinForm.exists_soThree_triple_of_lie_eq_smul`: the images $`c x`, $`c y`,
+  $`c^2 [x, y]` of the standard basis of $`\operatorname{so}(3)` under that homomorphism, with
+  $`c^2 \alpha([x, y]) = 1`.
+* {forward}`TauCeti.IsRootPlane.exists_injective_lieHom_soThree`: the same for a root plane.
+* {forward}`LinearMap.BilinForm.exists_lie_eq_smul_of_not_isLieAbelian`: every maximal commutative
+  subspace of a non-abelian finite-dimensional real Lie algebra with a symmetric positive definite
   invariant form has a root pair with nonzero root.
-* `LinearMap.BilinForm.exists_injective_lieHom_soThree`: a non-abelian finite-dimensional real Lie
-  algebra with a symmetric positive definite invariant form receives an injective homomorphism
-  from `so(3)`.
+* {forward}`LinearMap.BilinForm.exists_injective_lieHom_soThree`: a non-abelian finite-dimensional
+  real Lie algebra with a symmetric positive definite invariant form receives an injective
+  homomorphism from $`\operatorname{so}(3)`.
 
 ## References
 
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, GTM 98, Springer, 1985,
-  Chapter V (roots of compact Lie groups and their subgroups `SU(2)` and `SO(3)`).
-* E. Meinrenken, *Lie groups and Lie algebras*, lecture notes, Theorem 12.4 and Proposition 12.5.
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, GTM 98, Springer, 1985,
+  Chapter V (roots of compact Lie groups and their subgroups $`\operatorname{SU}(2)` and
+  $`\operatorname{SO}(3)`).
+* E. Meinrenken, _Lie groups and Lie algebras_, lecture notes, Theorem 12.4 and Proposition 12.5.
 -/
 
 public section
@@ -87,14 +97,15 @@ variable {L : Type*} [LieRing L] [LieAlgebra ℝ L]
 
 open TauCeti
 
-/-- **The rank-one subalgebra of a root pair.** Let `B` be a symmetric positive definite invariant
-form on a real Lie algebra `L`, let `t` be a subspace, and let `x ≠ 0, y` be a root pair of `t`
-with nonzero root `α`, `⁅H, x⁆ = α(H) y` and `⁅H, y⁆ = -α(H) x` for `H ∈ t`, whose bracket
-`⁅x, y⁆` lies in `t` (automatic when `t` contains every element that commutes with it, by
-`TauCeti.lie_mem_of_lie_eq_smul`). Then there is an injective Lie algebra homomorphism
-`f : so(3) → L` sending the basis elements `ê₀, ê₁` to the same positive multiple of `x` and `y`,
-and `ê₂ = ⁅ê₀, ê₁⁆`, hence a positive multiple of `⁅x, y⁆`, to the element of `t` on which `α`
-takes the value `1`. -/
+/-- *The rank-one subalgebra of a root pair.* Let {lean}`B` be a symmetric positive definite
+invariant form on a real Lie algebra {lean}`L`, let {lean}`t` be a subspace, and let $`x \ne 0, y`
+be a root pair of {lean}`t` with nonzero root {lean}`α`, $`[H, x] = \alpha(H) y` and
+$`[H, y] = -\alpha(H) x` for $`H \in t`, whose bracket {lean}`⁅x, y⁆` lies in {lean}`t` (automatic
+when {lean}`t` contains every element that commutes with it, by
+{name}`TauCeti.lie_mem_of_lie_eq_smul`). Then there is an injective Lie algebra homomorphism
+$`f : so(3) \to L` sending the basis elements $`\hat{e}_0, \hat{e}_1` to the same positive multiple
+of {lean}`x` and {lean}`y`, and $`\hat{e}_2 = [\hat{e}_0, \hat{e}_1]`, hence a positive multiple of
+{lean}`⁅x, y⁆`, to the element of {lean}`t` on which {lean}`α` takes the value $`1`. -/
 theorem exists_injective_lieHom_soThree_of_lie_eq_smul (B : LinearMap.BilinForm ℝ L)
     (hBs : B.IsSymm) (hBp : B.toQuadraticMap.PosDef) (hB : B.lieInvariant L) {t : Submodule ℝ L}
     {α : Dual ℝ t} (hα : α ≠ 0) {x y : L} (hx0 : x ≠ 0) (hx : ∀ H : t, ⁅(H : L), x⁆ = α H • y)
@@ -143,11 +154,12 @@ theorem exists_injective_lieHom_soThree_of_lie_eq_smul (B : LinearMap.BilinForm 
     refine ⟨t.smul_mem _ hxy, ?_⟩
     rw [hsmul, map_smul, smul_eq_mul, ← hμ, inv_mul_cancel₀ hμpos.ne']
 
-/-- **The normalized `so(3)`-triple of a root pair.** Under the hypotheses of
-`LinearMap.BilinForm.exists_injective_lieHom_soThree_of_lie_eq_smul`, there are `c > 0` and
-`a : Fin 3 → L` satisfying the cyclic bracket relations of the standard basis of `so(3)`, with
-`a 0 = c x`, `a 1 = c y` and `a 2 = c² ⁅x, y⁆`, where `c² α(⁅x, y⁆) = 1`. So `a 2` is the element of
-`t` on which `α` takes the value `1`. -/
+/-- *The normalized $`\operatorname{so}(3)`-triple of a root pair.* Under the hypotheses of
+{name}`LinearMap.BilinForm.exists_injective_lieHom_soThree_of_lie_eq_smul`, there are $`c > 0` and
+$`a` of type {lean}`Fin 3 → L` satisfying the cyclic bracket relations of the standard basis of
+$`\operatorname{so}(3)`, with $`a(0) = c x`, $`a(1) = c y` and $`a(2) = c^2 [x, y]`, where
+$`c^2 \alpha([x, y]) = 1`. So $`a(2)` is the element of {lean}`t` on which {lean}`α` takes the value
+$`1`. -/
 theorem exists_soThree_triple_of_lie_eq_smul (B : LinearMap.BilinForm ℝ L)
     (hBs : B.IsSymm) (hBp : B.toQuadraticMap.PosDef) (hB : B.lieInvariant L) {t : Submodule ℝ L}
     {α : Dual ℝ t} (hα : α ≠ 0) {x y : L} (hx0 : x ≠ 0) (hx : ∀ H : t, ⁅(H : L), x⁆ = α H • y)
@@ -165,8 +177,8 @@ theorem exists_soThree_triple_of_lie_eq_smul (B : LinearMap.BilinForm ℝ L)
   rw [← hαK, ← smul_eq_mul, ← map_smul]
   exact congrArg α (Subtype.ext hKZ.symm)
 
-/-- A maximal commutative subspace `t` of a non-abelian finite-dimensional real Lie algebra with a
-symmetric positive definite invariant form has a root pair with nonzero root. -/
+/-- A maximal commutative subspace {lean}`t` of a non-abelian finite-dimensional real Lie algebra
+with a symmetric positive definite invariant form has a root pair with nonzero root. -/
 theorem exists_lie_eq_smul_of_not_isLieAbelian [FiniteDimensional ℝ L]
     (B : LinearMap.BilinForm ℝ L) (hBs : B.IsSymm) (hBp : B.toQuadraticMap.PosDef)
     (hB : B.lieInvariant L) {t : Submodule ℝ L} (htc : ∀ a ∈ t, ∀ b ∈ t, ⁅a, b⁆ = 0)
@@ -203,9 +215,9 @@ theorem exists_lie_eq_smul_of_not_isLieAbelian [FiniteDimensional ℝ L]
   · rw [← hρ, (hact k H).1, map_smul]
   · rw [← hρ, (hact k H).2, map_smul, neg_smul]
 
-/-- **A non-abelian compact Lie algebra contains `so(3) ≅ 𝔰𝔲(2)`.** A finite-dimensional real Lie
-algebra with a symmetric positive definite invariant form which is not abelian receives an
-injective Lie algebra homomorphism from `so(3)`. -/
+/-- *A non-abelian compact Lie algebra contains $`\operatorname{so}(3) \cong \mathfrak{su}(2)`.* A
+finite-dimensional real Lie algebra with a symmetric positive definite invariant form which is not
+abelian receives an injective Lie algebra homomorphism from $`\operatorname{so}(3)`. -/
 theorem exists_injective_lieHom_soThree [FiniteDimensional ℝ L] (B : LinearMap.BilinForm ℝ L)
     (hBs : B.IsSymm) (hBp : B.toQuadraticMap.PosDef) (hB : B.lieInvariant L)
     (hL : ¬IsLieAbelian L) : ∃ f : so (Fin 3) ℝ →ₗ⁅ℝ⁆ L, Function.Injective f := by
@@ -223,12 +235,14 @@ namespace TauCeti.IsRootPlane
 variable {L : Type*} [LieRing L] [LieAlgebra ℝ L] {B : LinearMap.BilinForm ℝ L}
   {t : Submodule ℝ L} {α : Dual ℝ t} {E : Submodule ℝ L} {J : Module.End ℝ E}
 
-/-- **The rank-one subalgebra of a root plane.** For a symmetric positive definite invariant form
-`B` and a subspace `t`, a root plane `E` of `t` with nonzero root `α` and rotation `J` spans, with
-its brackets, a copy of `so(3)`: for every `v ≠ 0` in `E` with `⁅v, J v⁆ ∈ t` (automatic when `t`
-contains every element that commutes with it, by `TauCeti.lie_mem_of_lie_eq_smul`) there is an
-injective Lie algebra homomorphism `f : so(3) → L` sending `ê₀, ê₁` to the same positive multiple
-of `v` and `J v`, and `ê₂` to the element of `t` on which `α` takes the value `1`. -/
+/-- *The rank-one subalgebra of a root plane.* For a symmetric positive definite invariant form
+{lean}`B` and a subspace {lean}`t`, a root plane {lean}`E` of {lean}`t` with nonzero root {lean}`α`
+and rotation {lean}`J` spans, with its brackets, a copy of $`\operatorname{so}(3)`: for every
+$`v \ne 0` in {lean}`E` with {lean}`⁅(v : L), (J v : L)⁆ ∈ t` (automatic when {lean}`t` contains
+every element that commutes with it, by {name}`TauCeti.lie_mem_of_lie_eq_smul`) there is an
+injective Lie algebra homomorphism $`f : so(3) \to L` sending $`\hat{e}_0, \hat{e}_1` to the same
+positive multiple of {lean}`v` and {lean}`J v`, and {forward_lean}`ê₂` to the element of {lean}`t`
+on which {lean}`α` takes the value $`1`. -/
 theorem exists_injective_lieHom_soThree (h : IsRootPlane B t α E J) (hBs : B.IsSymm)
     (hBp : B.toQuadraticMap.PosDef) (hB : B.lieInvariant L) (hα : α ≠ 0) {v : E} (hv : v ≠ 0)
     (hvt : ⁅(v : L), (J v : L)⁆ ∈ t) :

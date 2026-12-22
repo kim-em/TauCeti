@@ -13,15 +13,18 @@ import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Equalizer
 import TauCeti.Algebra.AlgebraicGroup.AdditiveGroup.CoordinateBaseChange
 import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.SmoothConnected
 import TauCeti.AlgebraicGeometry.AffineGroupScheme.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The positive subgroup of the short-root F₄ carrier over 𝔽₂
 
-The four positive numbered simple-root subgroups and the rank-four weight torus generate a
-smooth, geometrically connected closed subgroup scheme of the short-root type-`F₄` carrier over
-`𝔽₂`. This file constructs that subgroup by the common-kernel Hopf ideal of their coordinate maps
-inside `GL₂₆`. Its universal property characterizes it as the smallest closed subgroup of `GL₂₆`
-containing those generators.
+The four positive numbered simple-root subgroups and the rank-four weight torus generate a smooth,
+geometrically connected closed subgroup scheme of the short-root type-$`F_4` carrier over
+$`\mathbb{F}_2`. This file constructs that subgroup by the common-kernel Hopf ideal of their
+coordinate maps inside $`\operatorname{GL}_{26}`. Its universal property characterizes it as the
+smallest closed subgroup of $`\operatorname{GL}_{26}` containing those generators.
 
 The factorizations of the positive root subgroups and the weight torus through it recover the
 named maps into the full carrier, and morphisms out of it are determined by their restrictions to
@@ -31,30 +34,34 @@ independently pinned simply connected group scheme, are not asserted here.
 
 ## Main definitions
 
-* `TauCeti.F4ShortRoot.PrimeField.Positive.definingIdeal`: the largest Hopf ideal of
-  `O(GL₂₆/𝔽₂)` killed by the positive simple-root and weight-torus coordinate maps.
-* `TauCeti.F4ShortRoot.PrimeField.Positive.groupScheme`: the positive subgroup, with
-  `inclusion` its closed immersion into the carrier and `closedSubgroup` the corresponding
-  closed subgroup.
-* `TauCeti.F4ShortRoot.PrimeField.Positive.rootSubgroup` and
-  `TauCeti.F4ShortRoot.PrimeField.Positive.weightTorus`: the generators, factored through it.
+* {forward}`TauCeti.F4ShortRoot.PrimeField.Positive.definingIdeal`: the largest Hopf ideal of
+  $`O(\operatorname{GL}_{26}/\mathbb{F}_2)` killed by the positive simple-root and weight-torus
+  coordinate maps.
+* {forward}`TauCeti.F4ShortRoot.PrimeField.Positive.groupScheme`: the positive subgroup, with
+  {forward (full := TauCeti.F4ShortRoot.PrimeField.Positive.inclusion)}`inclusion` its closed
+  immersion into the carrier and
+  {forward (full := TauCeti.F4ShortRoot.PrimeField.Positive.closedSubgroup)}`closedSubgroup` the
+  corresponding closed subgroup.
+* {forward}`TauCeti.F4ShortRoot.PrimeField.Positive.rootSubgroup` and
+  {forward}`TauCeti.F4ShortRoot.PrimeField.Positive.weightTorus`: the generators, factored through
+  it.
 
 ## Main results
 
-* `TauCeti.F4ShortRoot.PrimeField.Positive.le_definingIdeal_iff`: the universal property.
-* `TauCeti.F4ShortRoot.PrimeField.Positive.groupScheme_hom_ext`: rigidity of morphisms out of
-  the positive subgroup.
-* `TauCeti.F4ShortRoot.PrimeField.Positive.algebraSmooth_coordinateHopfAlgebra` and
-  `TauCeti.F4ShortRoot.PrimeField.Positive.geometricallyConnected_coordinateHopfAlgebra`: the
-  positive subgroup is smooth and geometrically connected.
+* {forward}`TauCeti.F4ShortRoot.PrimeField.Positive.le_definingIdeal_iff`: the universal property.
+* {forward}`TauCeti.F4ShortRoot.PrimeField.Positive.groupScheme_hom_ext`: rigidity of morphisms out
+  of the positive subgroup.
+* {forward}`TauCeti.F4ShortRoot.PrimeField.Positive.algebraSmooth_coordinateHopfAlgebra` and
+  {forward}`TauCeti.F4ShortRoot.PrimeField.Positive.geometricallyConnected_coordinateHopfAlgebra`:
+  the positive subgroup is smooth and geometrically connected.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §2.h and Chapters 17 and 21.
-* J. E. Humphreys, *Linear Algebraic Groups*, §§26–28.
+* J. S. Milne, _Algebraic Groups_ (2017), §2.h and Chapters 17 and 21.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§26–28.
 
-The construction follows the positive short-root type-`G₂` subgroup in
-`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Positive.Basic`.
+The construction follows the positive short-root type-$`G_2` subgroup in
+{module -checked}`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Positive.Basic`.
 -/
 
 public section

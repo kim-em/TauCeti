@@ -7,53 +7,57 @@ module
 
 public import TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.Braid
 public import TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.SimpleWeylPoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The longest Weyl representative in the integral short-root G₂ carrier
 
-The Weyl group of type `G₂` is dihedral of order twelve, and its longest element `(s₀ s₁)³` acts
-on the root lattice as `-1`. This file studies the corresponding product of the pinned rank-one
-words `nᵢ = xᵢ(1) x₋ᵢ(-1) xᵢ(1)`,
+The Weyl group of type $`G_2` is dihedral of order twelve, and its longest element $`(s_0 s_1)^3`
+acts on the root lattice as $`-1`. This file studies the corresponding product of the pinned
+rank-one words $`n_i = x_i(1) x_{-i}(-1) x_i(1)`,
 
-```text
+```
 n = (n₀ n₁)³ = (n₁ n₀)³,
 ```
 
 in the integral short-root carrier, over every commutative ring. In the weight basis of the
 seven-dimensional module its matrix is the antidiagonal matrix with entries
-`1, -1, 1, -1, 1, -1, 1`, so that
+$`1, -1, 1, -1, 1, -1, 1`, so that
 
-* `n` is an involution;
-* conjugation by `n` reverses both indices of a matrix and multiplies the entry at `(a, b)` by
-  `(-1) ^ (a + b)`;
-* `n` inverts every point of the weight torus;
-* `n` exchanges each numbered simple root subgroup with its opposite, negating the parameter.
+* $`n` is an involution;
+* conjugation by $`n` reverses both indices of a matrix and multiplies the entry at $`(a, b)` by
+  $`(-1)^{a + b}`;
+* $`n` inverts every point of the weight torus;
+* $`n` exchanges each numbered simple root subgroup with its opposite, negating the parameter.
 
-Because the two expressions of `n` agree, `n` is fixed by every endomorphism of the carrier
-that exchanges `n₀` and `n₁`. In characteristic three the exceptional isogeny is such an
-endomorphism, which makes `n` the Weyl representative of the Ree groups `²G₂(q)`.
+Because the two expressions of $`n` agree, $`n` is fixed by every endomorphism of the carrier
+that exchanges $`n_0` and $`n_1`. In characteristic three the exceptional isogeny is such an
+endomorphism, which makes $`n` the Weyl representative of the Ree groups $`{}^2G_2(q)`.
 
-Nothing here identifies the carrier with an independently pinned group scheme of type `G₂`, or
+Nothing here identifies the carrier with an independently pinned group scheme of type $`G_2`, or
 computes the normalizer of the weight torus.
 
 ## Main declarations
 
-* `TauCeti.G2ShortRoot.IntegralToralClosure.longestWeylPoint`: the point `(n₀ n₁)³`.
-* `TauCeti.G2ShortRoot.IntegralToralClosure.coe_longestWeylPoint`: its matrix.
-* `TauCeti.G2ShortRoot.IntegralToralClosure.longestWeylPoint_mul_self`: it is an involution.
-* `TauCeti.G2ShortRoot.IntegralToralClosure.coe_longestWeylPoint_mul_mul_inv_apply`: the entries
-  of a conjugate by it.
-* `TauCeti.G2ShortRoot.IntegralToralClosure.longestWeylPoint_conj_weightTorusPoints` and
-  `TauCeti.G2ShortRoot.IntegralToralClosure.longestWeylPoint_conj_rootSubgroupPoints`: its action
-  on the weight torus and on the numbered simple root subgroups.
-* `TauCeti.G2ShortRoot.IntegralToralClosure.longestWeylPoint_notMem_range_weightTorusPoints`: it
-  is not a point of the weight torus.
+* {forward}`TauCeti.G2ShortRoot.IntegralToralClosure.longestWeylPoint`: the point $`(n_0 n_1)^3`.
+* {forward}`TauCeti.G2ShortRoot.IntegralToralClosure.coe_longestWeylPoint`: its matrix.
+* {forward}`TauCeti.G2ShortRoot.IntegralToralClosure.longestWeylPoint_mul_self`: it is an
+  involution.
+* {forward}`TauCeti.G2ShortRoot.IntegralToralClosure.coe_longestWeylPoint_mul_mul_inv_apply`: the
+  entries of a conjugate by it.
+* {forward}`TauCeti.G2ShortRoot.IntegralToralClosure.longestWeylPoint_conj_weightTorusPoints` and
+  {forward}`TauCeti.G2ShortRoot.IntegralToralClosure.longestWeylPoint_conj_rootSubgroupPoints`: its
+  action on the weight torus and on the numbered simple root subgroups.
+* {forward}`TauCeti.G2ShortRoot.IntegralToralClosure.longestWeylPoint_notMem_range_weightTorusPoints`:
+  it is not a point of the weight torus.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §§7.2 and 13.7.
-* R. Steinberg, *Lectures on Chevalley Groups*, §3, Lemma 20, and §11.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IX.
+* R. W. Carter, _Simple Groups of Lie Type_, §§7.2 and 13.7.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3, Lemma 20, and §11.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IX.
 -/
 
 public section
@@ -66,8 +70,8 @@ universe v
 
 noncomputable section
 
-/-- The representative `(n₀ n₁)³` of the longest element of the Weyl group of type `G₂`, in the
-pinned rank-one words `nᵢ = xᵢ(1) x₋ᵢ(-1) xᵢ(1)`. -/
+/-- The representative $`(n_0 n_1)^3` of the longest element of the Weyl group of type $`G_2`, in
+the pinned rank-one words $`n_i = x_i(1) x_{-i}(-1) x_i(1)`. -/
 def longestWeylPoint (A : Type v) [CommRing A] : points A :=
   (simpleWeylPoint 0 A * simpleWeylPoint 1 A) ^ 3
 
@@ -78,7 +82,7 @@ theorem longestWeylPoint_def (A : Type v) [CommRing A] :
   (rfl)
 
 /-- The longest Weyl representative is also the cube of the product of the two pinned rank-one
-words in the other order: this is the braid relation of type `G₂`. -/
+words in the other order: this is the braid relation of type $`G_2`. -/
 theorem longestWeylPoint_eq_simpleWeylPoint_one_mul_simpleWeylPoint_zero_pow (A : Type v)
     [CommRing A] :
     longestWeylPoint A = (simpleWeylPoint 1 A * simpleWeylPoint 0 A) ^ 3 := by
@@ -86,7 +90,7 @@ theorem longestWeylPoint_eq_simpleWeylPoint_one_mul_simpleWeylPoint_zero_pow (A 
   exact rootSubgroupPoints_braid A
 
 /-- The integral matrix of the longest Weyl representative: the antidiagonal matrix with entries
-`1, -1, 1, -1, 1, -1, 1`. -/
+$`1, -1, 1, -1, 1, -1, 1`. -/
 def longestWeylPointMatrix : Matrix (Fin 7) (Fin 7) ℤ :=
   Matrix.of fun a b => if b = a.rev then (-1) ^ (a : ℕ) else 0
 
@@ -110,7 +114,7 @@ private theorem longestWeylPointMatrix_transpose :
   decide +kernel
 
 /-- The longest Weyl representative is the constant antidiagonal matrix with entries
-`1, -1, 1, -1, 1, -1, 1`, over every commutative ring. -/
+$`1, -1, 1, -1, 1, -1, 1`, over every commutative ring. -/
 @[simp]
 theorem coe_longestWeylPoint (A : Type v) [CommRing A] :
     ((longestWeylPoint A : Matrix.GeneralLinearGroup (Fin 7) A) : Matrix (Fin 7) (Fin 7) A) =
@@ -119,7 +123,7 @@ theorem coe_longestWeylPoint (A : Type v) [CommRing A] :
     Units.val_mul, coe_simpleWeylPoint, coe_simpleWeylPoint, ← Matrix.map_mul, ← Matrix.map_pow,
     simpleWeylPointMatrix_mul_pow]
 
-/-- **The longest Weyl representative is an involution**, over every commutative ring. -/
+/-- *The longest Weyl representative is an involution*, over every commutative ring. -/
 @[simp]
 theorem longestWeylPoint_mul_self (A : Type v) [CommRing A] :
     longestWeylPoint A * longestWeylPoint A = 1 := by
@@ -148,8 +152,8 @@ private theorem longestWeylPointMatrix_map_apply' (a b : Fin 7) :
   rw [← longestWeylPointMatrix_map_apply b a, Matrix.map_apply, Matrix.map_apply,
     ← Matrix.transpose_apply longestWeylPointMatrix, longestWeylPointMatrix_transpose]
 
-/-- **Left multiplication by the longest Weyl representative reverses the rows of a matrix**,
-with the sign `(-1) ^ a` at the row `a`. -/
+/-- *Left multiplication by the longest Weyl representative reverses the rows of a matrix*,
+with the sign $`(-1)^a` at the row {lean}`a`. -/
 theorem coe_longestWeylPoint_mul_apply (g : Matrix.GeneralLinearGroup (Fin 7) A) (a b : Fin 7) :
     (((longestWeylPoint A : Matrix.GeneralLinearGroup (Fin 7) A) * g :
         Matrix.GeneralLinearGroup (Fin 7) A) : Matrix (Fin 7) (Fin 7) A) a b =
@@ -158,8 +162,8 @@ theorem coe_longestWeylPoint_mul_apply (g : Matrix.GeneralLinearGroup (Fin 7) A)
   simp only [longestWeylPointMatrix_map_apply, ite_mul, zero_mul, Finset.sum_ite_eq',
     Finset.mem_univ, ↓reduceIte]
 
-/-- **Conjugation by the longest Weyl representative reverses both indices of a matrix**, with
-the sign `(-1) ^ (a + b)` at the entry `(a, b)`. In particular it exchanges upper and lower
+/-- *Conjugation by the longest Weyl representative reverses both indices of a matrix*, with
+the sign $`(-1)^{a + b}` at the entry $`(a, b)`. In particular it exchanges upper and lower
 triangular matrices. -/
 theorem coe_longestWeylPoint_mul_mul_inv_apply (g : Matrix.GeneralLinearGroup (Fin 7) A)
     (a b : Fin 7) :
@@ -177,8 +181,8 @@ theorem coe_longestWeylPoint_mul_mul_inv_apply (g : Matrix.GeneralLinearGroup (F
   rw [pow_add]
   ring
 
-/-- **The longest Weyl representative inverts the weight torus**, as the longest element of the
-Weyl group acts by `-1` on the character lattice. -/
+/-- *The longest Weyl representative inverts the weight torus*, as the longest element of the
+Weyl group acts by $`-1` on the character lattice. -/
 @[simp]
 theorem longestWeylPoint_conj_weightTorusPoints (s : Fin 2 → Aˣ) :
     longestWeylPoint A * weightTorusPoints A s * (longestWeylPoint A)⁻¹ =
@@ -226,8 +230,8 @@ private theorem rootDividedSquareMatrix_swap (k : Fin 2 ⊕ Fin 2) :
     simp only [Sum.swap_inl, Sum.swap_inr, rootDividedSquareMatrix_inl,
       rootDividedSquareMatrix_inr] <;> decide +kernel
 
-/-- **The longest Weyl representative exchanges each numbered simple root subgroup with its
-opposite**, negating the root parameter: `n x_{±αᵢ}(t) n⁻¹ = x_{∓αᵢ}(-t)`. -/
+/-- *The longest Weyl representative exchanges each numbered simple root subgroup with its
+opposite*, negating the root parameter: $`n x_{\pm\alpha_i}(t) n^{-1} = x_{\mp\alpha_i}(-t)`. -/
 @[simp]
 theorem longestWeylPoint_conj_rootSubgroupPoints (k : Fin 2 ⊕ Fin 2) (u : Multiplicative A) :
     longestWeylPoint A * rootSubgroupPoints k A u * (longestWeylPoint A)⁻¹ =

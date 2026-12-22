@@ -10,12 +10,14 @@ public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Smooth
 public import TauCeti.Algebra.AlgebraicGroup.Isogeny.GeometricallyReduced
 import TauCeti.RingTheory.Smooth.GeometricallyReduced
 
+set_option doc.verso true
+
 /-!
 # The exceptional G₂ endomorphism is an isogeny
 
-The exceptional endomorphism of the short-root G₂ carrier over `𝔽₃` is finite and faithfully
-flat. Its Frobenius-square identity gives dominance, and smoothness of the carrier makes its
-coordinate algebra geometrically reduced; the finite dominant homomorphism criterion then gives
+The exceptional endomorphism of the short-root G₂ carrier over $`\mathbb{F}_3` is finite and
+faithfully flat. Its Frobenius-square identity gives dominance, and smoothness of the carrier makes
+its coordinate algebra geometrically reduced; the finite dominant homomorphism criterion then gives
 faithful flatness. The result is stated both on coordinate Hopf algebras and on the carrier group
 scheme.
 
@@ -24,13 +26,14 @@ pointwise bijectivity of the map on the algebraic closure.
 
 ## References
 
-* R. Steinberg, *Endomorphisms of linear algebraic groups*, Memoirs AMS 80 (1968), §11.
-* J. S. Milne, *Algebraic Groups* (2017), Propositions 1.65(a) and 1.70.
+* R. Steinberg, _Endomorphisms of linear algebraic groups_, Memoirs AMS 80 (1968), §11.
+* J. S. Milne, _Algebraic Groups_ (2017), Propositions 1.65(a) and 1.70.
 
 The coordinate endomorphism, its Frobenius square, finiteness, and prime-spectrum dominance are
-established in `TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.{SpecialIsogeny,Finite}`. The proof
-pattern for the corresponding F₄ carrier is in
-`TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.Isogeny`.
+established in {module}`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.SpecialIsogeny` and
+{module}`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Finite`. The proof pattern for the
+corresponding F₄ carrier is in
+{module -checked}`TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.Isogeny`.
 -/
 
 public section

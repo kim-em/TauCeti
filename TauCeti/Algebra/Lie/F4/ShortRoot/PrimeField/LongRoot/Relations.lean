@@ -7,27 +7,32 @@ module
 
 public import TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.PointsFunctor
 public import TauCeti.Algebra.Lie.F4.ShortRoot.LongRoot.Relations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Long-root nested commutators in the characteristic-two F₄ carrier
 
-The positive and negative nested Chevalley commutator identities at the two long simple nodes
-hold in the short-root carrier generated over `𝔽₂`, over every commutative `𝔽₂`-algebra.
-They follow from the integral identities by the existing matrix comparison of the numbered
-root points, without identifying this generated group scheme with the specialization of the
-integral toral closure. No independently pinned simply connected group scheme is identified
+The positive and negative nested Chevalley commutator identities at the two long simple nodes hold
+in the short-root carrier generated over $`\mathbb{F}_2`, over every commutative
+$`\mathbb{F}_2`-algebra. They follow from the integral identities by the existing matrix comparison
+of the numbered root points, without identifying this generated group scheme with the specialization
+of the integral toral closure. No independently pinned simply connected group scheme is identified
 with this carrier; transfer to such a group requires a separate identification.
 
 ## Main results
 
-The theorems `commutatorElement_commutatorElement_rootSubgroupPoints_inl_of_lt_two` and
-`commutatorElement_commutatorElement_rootSubgroupPoints_inr_of_lt_two` in
-`TauCeti.F4ShortRoot.PrimeField` give the two sign orders.
+The theorems
+{forward (full := TauCeti.F4ShortRoot.PrimeField.commutatorElement_commutatorElement_rootSubgroupPoints_inl_of_lt_two)}`commutatorElement_commutatorElement_rootSubgroupPoints_inl_of_lt_two`
+and
+{forward (full := TauCeti.F4ShortRoot.PrimeField.commutatorElement_commutatorElement_rootSubgroupPoints_inr_of_lt_two)}`commutatorElement_commutatorElement_rootSubgroupPoints_inr_of_lt_two`
+in the namespace TauCeti.F4ShortRoot.PrimeField give the two sign orders.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2.
-* The integral relations in `TauCeti.Algebra.Lie.F4.ShortRoot.LongRoot.Relations`.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2.
+* The integral relations in {module}`TauCeti.Algebra.Lie.F4.ShortRoot.LongRoot.Relations`.
 -/
 
 public section
@@ -39,7 +44,7 @@ open scoped commutatorElement
 universe u
 
 /-- The positive nested commutator relation at the distinct long simple nodes of the
-carrier generated over `𝔽₂`, for arbitrary commutative coefficient algebras. -/
+carrier generated over $`\mathbb{F}_2`, for arbitrary commutative coefficient algebras. -/
 theorem commutatorElement_commutatorElement_rootSubgroupPoints_inl_of_lt_two {i j : Fin 4}
     (hi : (i : ℕ) < 2) (hj : (j : ℕ) < 2) (hij : i ≠ j)
     (A : Type u) [CommRing A] [Algebra (ZMod 2) A] (t s r : A) :
@@ -54,7 +59,7 @@ theorem commutatorElement_commutatorElement_rootSubgroupPoints_inl_of_lt_two {i 
         hi hj hij A t s r)
 
 /-- The negative nested commutator relation at the distinct long simple nodes of the
-carrier generated over `𝔽₂`, for arbitrary commutative coefficient algebras. -/
+carrier generated over $`\mathbb{F}_2`, for arbitrary commutative coefficient algebras. -/
 theorem commutatorElement_commutatorElement_rootSubgroupPoints_inr_of_lt_two {i j : Fin 4}
     (hi : (i : ℕ) < 2) (hj : (j : ℕ) < 2) (hij : i ≠ j)
     (A : Type u) [CommRing A] [Algebra (ZMod 2) A] (t s r : A) :

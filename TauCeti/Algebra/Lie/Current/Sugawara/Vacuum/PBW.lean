@@ -11,40 +11,46 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Homogeneous
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Semilinear
 
 import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Injective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # PBW symbol and nonscalarity of the quadratic Segal--Sugawara state
 
-Under the PBW isomorphism `U(t⁻¹ L[t⁻¹]) ≃ V` (`TauCeti.CurrentAlgebra.vacuumPBWEquiv`), the
-quadratic Segal--Sugawara state `S₋₂ |0⟩` (`TauCeti.CurrentAlgebra.sugawaraVacuum`) corresponds to
-`∑ᵢ ι(t⁻¹ ⊗ bᵢ) ι(t⁻¹ ⊗ b'ᵢ)` in PBW filtration degree `2`, whose class in `gr₂ U(t⁻¹ L[t⁻¹])` is
-the image of the quadratic symmetric Casimir `TauCeti.symmetricCasimir K L` along the mode-`(-1)`
-embedding
-(`pbwGradedPieceMk_vacuumPBWEquiv_symm_sugawaraVacuum_eq_pbwHomogeneousComponentMap`).
-When `2 ≠ 0` in `K` and `L` is nontrivial, injectivity of the PBW map and of `SymmetricAlgebra.map`
-shows that this PBW preimage does not lie in filtration degree `1`
-(`TauCeti.CurrentAlgebra.vacuumPBWEquiv_symm_sugawaraVacuum_notMem_pbwFiltration_one`). Therefore
-`S₋₂ |0⟩` does not lie in the `K`-span of `|0⟩` at any level, including the critical level and
-`a = 0` (`TauCeti.CurrentAlgebra.sugawaraVacuum_notMem_span_vacuum`). In particular, when `2 ≠ 0` in
-`K` and `L` is nontrivial, `S₋₂` is never a scalar in `Û` at any level or central value
-(`TauCeti.CurrentAlgebra.sugawaraMode_neg_two_notMem_bot`), so at the critical level the completed
-center `Z(Û)` is strictly larger than the scalars
-(`TauCeti.CurrentAlgebra.center_completedEnveloping_ne_bot`).
+Under the PBW isomorphism $`U(t^{-1} L[t^{-1}]) \simeq V`
+({name}`TauCeti.CurrentAlgebra.vacuumPBWEquiv`), the quadratic Segal--Sugawara state
+$`S_{-2} |0\rangle` ({name}`TauCeti.CurrentAlgebra.sugawaraVacuum`) corresponds to
+$`\sum_i \iota(t^{-1} \otimes b_i)\, \iota(t^{-1} \otimes b'_i)` in PBW filtration degree $`2`,
+whose class in $`gr_2 U(t^{-1} L[t^{-1}])` is the image of the quadratic symmetric Casimir
+{name}`TauCeti.symmetricCasimir` of $`K` and $`L` along the mode-$`(-1)` embedding
+({forward (full := TauCeti.CurrentAlgebra.pbwGradedPieceMk_vacuumPBWEquiv_symm_sugawaraVacuum_eq_pbwHomogeneousComponentMap)}`pbwGradedPieceMk_vacuumPBWEquiv_symm_sugawaraVacuum_eq_pbwHomogeneousComponentMap`).
+When $`2 \ne 0` in $`K` and $`L` is nontrivial, injectivity of the PBW map and of
+{name}`SymmetricAlgebra.map` shows that this PBW preimage does not lie in filtration degree $`1`
+({forward}`TauCeti.CurrentAlgebra.vacuumPBWEquiv_symm_sugawaraVacuum_notMem_pbwFiltration_one`).
+Therefore $`S_{-2} |0\rangle` does not lie in the $`K`-span of $`|0\rangle` at any level, including
+the critical level and $`a = 0`
+({forward}`TauCeti.CurrentAlgebra.sugawaraVacuum_notMem_span_vacuum`). In particular, when
+$`2 \ne 0` in $`K` and $`L` is nontrivial, $`S_{-2}` is never a scalar in {forward_lean}`Û` at any
+level or central value ({forward}`TauCeti.CurrentAlgebra.sugawaraMode_neg_two_notMem_bot`), so at
+the critical level the completed center $`Z(\hat{U})` is strictly larger than the scalars
+({forward}`TauCeti.CurrentAlgebra.center_completedEnveloping_ne_bot`).
 
 ## Main results
 
-* `pbwGradedPieceMk_vacuumPBWEquiv_symm_sugawaraVacuum_eq_pbwHomogeneousComponentMap`:
-  the degree-two PBW symbol of `S₋₂ |0⟩` is the mode-`(-1)` image of `symmetricCasimir K L`.
-* `TauCeti.CurrentAlgebra.sugawaraVacuum_notMem_span_vacuum`: `S₋₂ |0⟩` is nonscalar in `V` at
-  every level when `2 ≠ 0` and `L` is nontrivial.
-* `TauCeti.CurrentAlgebra.center_completedEnveloping_ne_bot`: at the critical level
-  `2 a Φ = κ_L`, `Z(Û) ≠ ⊥` when `2 ≠ 0` and `L` is nontrivial.
+* {forward (full := TauCeti.CurrentAlgebra.pbwGradedPieceMk_vacuumPBWEquiv_symm_sugawaraVacuum_eq_pbwHomogeneousComponentMap)}`pbwGradedPieceMk_vacuumPBWEquiv_symm_sugawaraVacuum_eq_pbwHomogeneousComponentMap`:
+  the degree-two PBW symbol of $`S_{-2} |0\rangle` is the mode-$`(-1)` image of
+  $`\operatorname{symmetricCasimir}(K, L)`.
+* {forward}`TauCeti.CurrentAlgebra.sugawaraVacuum_notMem_span_vacuum`: $`S_{-2} |0\rangle` is
+  nonscalar in $`V` at every level when $`2 \ne 0` and $`L` is nontrivial.
+* {forward}`TauCeti.CurrentAlgebra.center_completedEnveloping_ne_bot`: at the critical level
+  $`2 a \Phi = \kappa_L`, $`Z(\hat{U}) \ne \bot` when $`2 \ne 0` and $`L` is nontrivial.
 
 ## References
 
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, §2.2, §3.1, and §3.2.2.
-* E. Frenkel, D. Ben-Zvi, *Vertex Algebras and Algebraic Curves*, 2nd ed., §2.4 and §2.5.10.
-* V. G. Kac, *Vertex Algebras for Beginners*, 2nd ed., §4.7 and §5.7.
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, §2.2, §3.1, and §3.2.2.
+* E. Frenkel, D. Ben-Zvi, _Vertex Algebras and Algebraic Curves_, 2nd ed., §2.4 and §2.5.10.
+* V. G. Kac, _Vertex Algebras for Beginners_, 2nd ed., §4.7 and §5.7.
 -/
 
 public section
@@ -70,8 +76,10 @@ local notation "hV" => smoothModules_natCast_vacuumModule Φ hΦ hΦs a
 local notation "Nneg" => negativeLieSubalgebra Φ hΦ hΦs
 local notation "Uneg" => _root_.UniversalEnvelopingAlgebra K Nneg
 
-/-- **The PBW preimage of `S₋₂ |0⟩` in `U(t⁻¹ L[t⁻¹])`** is `∑ᵢ ι(t⁻¹ ⊗ bᵢ) ι(t⁻¹ ⊗ b'ᵢ)` in every
-basis `b` of `L` with Killing-dual basis `b'`. -/
+/-- *The PBW preimage of $`S_{-2} |0\rangle` in $`U(t^{-1} L[t^{-1}])`* is
+$`\sum_i \iota(t^{-1} \otimes b_i)\, \iota(t^{-1} \otimes b'_i)` in every basis {lean}`b` of
+{lean}`L` with Killing-dual basis $`b'`.
+-/
 theorem vacuumPBWEquiv_symm_sugawaraVacuum {ι : Type*} [DecidableEq ι] [Fintype ι]
     (b : Module.Basis ι K L) :
     (vacuumPBWEquiv Φ hΦ hΦs a).symm (sugawaraVacuum Φ hΦ hΦs a) =
@@ -84,7 +92,7 @@ theorem vacuumPBWEquiv_symm_sugawaraVacuum {ι : Type*} [DecidableEq ι] [Fintyp
     ← negativeEnvelopingHom_ι_negativeSingle neg_one_lt_zero, ← map_mul,
     vacuumPBWEquiv_symm_smul_vacuum]
 
-/-- **The PBW preimage of `S₋₂ |0⟩` lies in PBW filtration degree `2`.** -/
+/-- *The PBW preimage of $`S_{-2} |0\rangle` lies in PBW filtration degree $`2`.* -/
 theorem vacuumPBWEquiv_symm_sugawaraVacuum_mem_pbwFiltration_two :
     (vacuumPBWEquiv Φ hΦ hΦs a).symm (sugawaraVacuum Φ hΦ hΦs a) ∈ pbwFiltration K Nneg 2 := by
   rw [vacuumPBWEquiv_symm_sugawaraVacuum (Module.finBasis K L)]
@@ -92,8 +100,10 @@ theorem vacuumPBWEquiv_symm_sugawaraVacuum_mem_pbwFiltration_two :
   exact mul_mem_pbwFiltration K Nneg (ι_mem_pbwFiltration_one K Nneg _)
     (ι_mem_pbwFiltration_one K Nneg _)
 
-/-- **The degree-two PBW graded class of `S₋₂ |0⟩` is the PBW image of the mode-`(-1)` quadratic
-symmetric Casimir `SymmetricAlgebra.map K (negativeSingle ...) (symmetricCasimir K L)`.** -/
+/-- *The degree-two PBW graded class of $`S_{-2} |0\rangle` is the PBW image of the mode-$`(-1)`
+quadratic symmetric Casimir
+{lean}`SymmetricAlgebra.map K (negativeSingle Φ hΦ hΦs neg_one_lt_zero) (symmetricCasimir K L)`.*
+-/
 theorem pbwGradedPieceMk_vacuumPBWEquiv_symm_sugawaraVacuum_eq_pbwHomogeneousComponentMap :
     pbwGradedPieceMk K Nneg 2
         ⟨(vacuumPBWEquiv Φ hΦ hΦs a).symm (sugawaraVacuum Φ hΦ hΦs a),
@@ -137,8 +147,8 @@ theorem pbwGradedPieceMk_vacuumPBWEquiv_symm_sugawaraVacuum_eq_pbwHomogeneousCom
   exact congrArg (pbwGradedPieceMk K Nneg 2) (Subtype.ext (by
     simp only [Submodule.coe_sum, e, vacuumPBWEquiv_symm_sugawaraVacuum b]))
 
-/-- **Away from characteristic two, the PBW preimage of `S₋₂ |0⟩` for a nontrivial Lie algebra does
-not lie in PBW filtration degree `1`** (it has exact PBW degree `2`). -/
+/-- *Away from characteristic two, the PBW preimage of $`S_{-2} |0\rangle` for a nontrivial Lie
+algebra does not lie in PBW filtration degree $`1`* (it has exact PBW degree $`2`). -/
 theorem vacuumPBWEquiv_symm_sugawaraVacuum_notMem_pbwFiltration_one
     [NeZero (2 : K)] [Nontrivial L] :
     (vacuumPBWEquiv Φ hΦ hΦs a).symm (sugawaraVacuum Φ hΦ hΦs a) ∉ pbwFiltration K Nneg 1 := by
@@ -158,9 +168,9 @@ theorem vacuumPBWEquiv_symm_sugawaraVacuum_notMem_pbwFiltration_one
     (negativeSingle_injective neg_one_lt_zero) (hmap.trans (map_zero _).symm)
   exact symmetricCasimir_ne_zero K L hcas
 
-/-- **Away from characteristic two, `S₋₂ |0⟩` is not a scalar multiple of the vacuum vector `|0⟩`**
-when `L` is nontrivial, at every level `Φ` and central value `a` (including the critical level and
-`a = 0`). -/
+/-- *Away from characteristic two, $`S_{-2} |0\rangle` is not a scalar multiple of the vacuum vector
+$`|0\rangle`* when {lean}`L` is nontrivial, at every level {lean}`Φ` and central value {lean}`a`
+(including the critical level and $`a = 0`). -/
 theorem sugawaraVacuum_notMem_span_vacuum [NeZero (2 : K)] [Nontrivial L] :
     sugawaraVacuum Φ hΦ hΦs a ∉ Submodule.span K {vacuum Φ hΦ hΦs a} := by
   intro hspan
@@ -171,15 +181,16 @@ theorem sugawaraVacuum_notMem_span_vacuum [NeZero (2 : K)] [Nontrivial L] :
     LinearEquiv.symm_apply_apply, Algebra.smul_def, mul_one]
   exact algebraMap_mem_pbwFiltration K Nneg r 1
 
-/-- **Away from characteristic two, `S₋₂ |0⟩ ≠ 0` when `L` is nontrivial**, at every level `Φ` and
-central value `a`. -/
+/-- *Away from characteristic two, $`S_{-2} |0\rangle \ne 0` when {lean}`L` is nontrivial*, at every
+level {lean}`Φ` and central value {lean}`a`. -/
 theorem sugawaraVacuum_ne_zero [NeZero (2 : K)] [Nontrivial L] :
     sugawaraVacuum Φ hΦ hΦs a ≠ 0 :=
   fun h0 ↦ sugawaraVacuum_notMem_span_vacuum (h0 ▸ Submodule.zero_mem _)
 
-/-- **Away from characteristic two and when `1 - 2 a c ≠ 0`, the normalised quadratic state
-`L₋₂ |0⟩` (which serves as the candidate Virasoro conformal vector when `Φ = c • κ_L`) is not a
-scalar multiple of `|0⟩`** when `L` is nontrivial. -/
+/-- *Away from characteristic two and when $`1 - 2 a c \ne 0`, the normalised quadratic state
+$`L_{-2} |0\rangle` (which serves as the candidate Virasoro conformal vector when
+$`\Phi = c \cdot \kappa_L`) is not a scalar multiple of $`|0\rangle`* when {lean}`L` is nontrivial.
+-/
 theorem limSmul_sugawaraVirasoro_neg_two_vacuum_notMem_span_vacuum
     [NeZero (2 : K)] [Nontrivial L] {c : K} (hc : 1 - 2 * a * c ≠ 0) :
     ModuleTower.limSmul hV (sugawaraVirasoro Φ hΦ hΦs a c (-2)) (vacuum Φ hΦ hΦs a) ∉
@@ -190,8 +201,8 @@ theorem limSmul_sugawaraVirasoro_neg_two_vacuum_notMem_span_vacuum
   have h2 := Submodule.smul_mem _ (1 - 2 * a * c) hspan
   rwa [smul_smul, mul_inv_cancel₀ hc, one_smul] at h2
 
-/-- **Away from characteristic two, `S₋₂` is not a scalar in the completed enveloping algebra `Û`**
-when `L` is nontrivial, at every level `Φ` and central value `a`. -/
+/-- *Away from characteristic two, $`S_{-2}` is not a scalar in the completed enveloping algebra
+$`\hat{U}`* when {lean}`L` is nontrivial, at every level {lean}`Φ` and central value {lean}`a`. -/
 theorem sugawaraMode_neg_two_notMem_bot [NeZero (2 : K)] [Nontrivial L] :
     sugawaraMode Φ hΦ hΦs a (-2) ∉ (⊥ : Subalgebra K Û) := by
   intro hbot
@@ -201,14 +212,15 @@ theorem sugawaraMode_neg_two_notMem_bot [NeZero (2 : K)] [Nontrivial L] :
     limSmul_toCompletedEnveloping, algebraMap_smul]
   exact Submodule.mem_span_singleton.2 ⟨r, rfl⟩
 
-/-- **Away from characteristic two, `S₋₂ ≠ 0` in `Û` when `L` is nontrivial**, at every level `Φ`
-and central value `a`. -/
+/-- *Away from characteristic two, $`S_{-2} \ne 0` in $`\hat{U}` when {lean}`L` is nontrivial*, at
+every level {lean}`Φ` and central value {lean}`a`. -/
 theorem sugawaraMode_neg_two_ne_zero [NeZero (2 : K)] [Nontrivial L] :
     sugawaraMode Φ hΦ hΦs a (-2) ≠ 0 :=
   fun h0 ↦ sugawaraMode_neg_two_notMem_bot (h0 ▸ Subalgebra.zero_mem ⊥)
 
-/-- **At the critical level `2 a Φ = κ_L`, the completed center `Z(Û)` is strictly larger than the
-scalars `K`** whenever `2 ≠ 0` in `K` and `L` is nontrivial, witnessed by `S₋₂ ∈ Z(Û) \ K`. -/
+/-- *At the critical level $`2 a \Phi = \kappa_L`, the completed center $`Z(\hat{U})` is strictly
+larger than the scalars {lean}`K`* whenever $`2 \ne 0` in {lean}`K` and {lean}`L` is nontrivial,
+witnessed by $`S_{-2} \in Z(\hat{U}) \setminus K`. -/
 theorem center_completedEnveloping_ne_bot [NeZero (2 : K)] [Nontrivial L]
     (h : (2 * a) • Φ = killingForm K L) :
     Subalgebra.center K Û ≠ ⊥ := by

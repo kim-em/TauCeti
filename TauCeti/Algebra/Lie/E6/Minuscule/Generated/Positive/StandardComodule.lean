@@ -13,6 +13,8 @@ import TauCeti.Algebra.Lie.Presentation.MinusculeWeightTable.Raising
 import TauCeti.Algebra.Coalgebra.Subcomodule.Corestrict
 import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Parabolic.StandardComodule
 
+set_option doc.verso true
+
 /-!
 # Invariant subspaces of the positive E₆ minuscule subgroup
 
@@ -27,10 +29,11 @@ restriction on the characteristic is needed.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* J. E. Humphreys, *Linear Algebraic Groups*, §§21 and 27.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§21 and 27.
 
-Weight extraction uses `Subcomodule.toSubmodule_eq_span_of_corestrict_eq_ofWeights`;
+Weight extraction uses
+{name (full := TauCeti.Subcomodule.toSubmodule_eq_span_of_corestrict_eq_ofWeights)}`Subcomodule.toSubmodule_eq_span_of_corestrict_eq_ofWeights`;
 the standard-comodule and root-point constructions follow the full generated E₆ carrier.
 -/
 
@@ -49,7 +52,7 @@ noncomputable section
 
 variable (R : Type u) [CommRing R]
 
-/-- The standard representation of the positive subgroup generated over `R`. -/
+/-- The standard representation of the positive subgroup generated over {lean}`R`. -/
 @[instance_reducible]
 def standardComodule : Comodule R (coordinateHopfAlgebra R) (Fin 27 → R) :=
   GeneralLinear.corestrictStandardComodule R 27
@@ -189,7 +192,7 @@ theorem toSubmodule_eq_span
     (CommHopfAlgCat.commonKernelLift (generator k) (.inr ())).hom.toCoalgHom
     minusculeCharacter minusculeCharacter_injective (torusCorestrict_eq_ofWeights k) N
 
-/-- **Invariant-subspace classification for the positive E₆ minuscule subgroup.** A subspace
+/-- *Invariant-subspace classification for the positive E₆ minuscule subgroup.* A subspace
 is a subcomodule precisely when it is a coordinate span closed under all six raising operators. -/
 theorem exists_subcomodule_iff (W : Submodule k (Fin 27 → k)) :
     (∃ N : Subcomodule k (coordinateHopfAlgebra k) (Fin 27 → k), N.toSubmodule = W) ↔

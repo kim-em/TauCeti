@@ -8,35 +8,43 @@ module
 public import Mathlib.Algebra.Lie.OfAssociative
 public import Mathlib.Data.Matrix.Basis
 public import TauCeti.LinearAlgebra.Matrix.Submatrix.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Corner embeddings of general linear Lie algebras
 
-An injection `f : m ↪ n` of finite index types embeds `gl m` in `gl n` as the matrices supported
-on the rows and columns in the range of `f`: a matrix `A : Matrix m m R` goes to the matrix with
-`A a b` in position `(f a, f b)` and zeros elsewhere. For `Fin k ↪ Fin n` given by `Fin.castLE`
-this is the upper-left corner `gl k ⊆ gl n`, and the chain of these corners
-`gl 1 ⊆ gl 2 ⊆ ⋯ ⊆ gl n` is the one along which Gelfand-Tsetlin theory restricts.
+An injection $`f : m \hookrightarrow n` of finite index types embeds $`\operatorname{gl}(m)` in
+$`\operatorname{gl}(n)` as the matrices supported on the rows and columns in the range of $`f`: a
+matrix $`A \in \operatorname{Matrix}(m, m, R)` goes to the matrix with $`A(a, b)` in position
+$`(f(a), f(b))` and zeros elsewhere. For {forward_lean}`Fin k ↪ Fin n` given by {name}`Fin.castLE`
+this is the upper-left corner $`gl k \subseteq gl n`, and the chain of these corners
+$`gl 1 \subseteq gl 2 \subseteq \cdots \subseteq gl n` is the one along which Gelfand-Tsetlin theory
+restricts.
 
-The map is conjugation `A ↦ P * A * Pᵀ` by the `n × m` matrix `P` of the embedding, whose column
-`a` is the standard basis vector at `f a`. Since `f` is injective, `Pᵀ * P = 1`, so this is
-multiplicative and in particular preserves commutators. It does not preserve the identity
-unless `f` is surjective, so it is a Lie algebra homomorphism but not an algebra homomorphism.
+The map is conjugation $`A \mapsto P \cdot A \cdot P^T` by the $`n \times m` matrix $`P` of the
+embedding, whose column $`a` is the standard basis vector at $`f(a)`. Since $`f` is injective,
+$`P^T \cdot P = 1`, so this is multiplicative and in particular preserves commutators. It does not
+preserve the identity unless $`f` is surjective, so it is a Lie algebra homomorphism but not an
+algebra homomorphism.
 
 ## Main definitions
 
-* `TauCeti.glEmbedding`: the Lie algebra homomorphism `gl m → gl n` induced by `f : m ↪ n`.
+* {forward}`TauCeti.glEmbedding`: the Lie algebra homomorphism $`gl m \to gl n` induced by
+  $`f : m \hookrightarrow n`.
 
 ## Main results
 
-* `TauCeti.glEmbedding_single`: a matrix unit goes to the matrix unit at the image indices.
-* `TauCeti.glEmbedding_apply_apply`: the entries in the range of `f` are those of the source.
-* `TauCeti.glEmbedding_apply_apply_of_notMem_range_left` and
-  `TauCeti.glEmbedding_apply_apply_of_notMem_range_right`: the other entries vanish.
-* `TauCeti.glEmbedding_eq_sum_single`: the image as a sum of matrix units.
-* `TauCeti.glEmbedding_injective`: the embedding is injective.
-* `TauCeti.glEmbedding_refl` and `TauCeti.glEmbedding_trans`: the embeddings compose along
-  composites of injections.
+* {forward}`TauCeti.glEmbedding_single`: a matrix unit goes to the matrix unit at the image indices.
+* {forward}`TauCeti.glEmbedding_apply_apply`: the entries in the range of $`f` are those of the
+  source.
+* {forward}`TauCeti.glEmbedding_apply_apply_of_notMem_range_left` and
+  {forward}`TauCeti.glEmbedding_apply_apply_of_notMem_range_right`: the other entries vanish.
+* {forward}`TauCeti.glEmbedding_eq_sum_single`: the image as a sum of matrix units.
+* {forward}`TauCeti.glEmbedding_injective`: the embedding is injective.
+* {forward}`TauCeti.glEmbedding_refl` and {forward}`TauCeti.glEmbedding_trans`: the embeddings
+  compose along composites of injections.
 -/
 
 public section
@@ -51,8 +59,8 @@ variable (R : Type*) [CommRing R]
 variable {l m n : Type*} [Fintype l] [DecidableEq l] [Fintype m] [DecidableEq m]
   [Fintype n] [DecidableEq n]
 
-/-- The **corner embedding** `gl m → gl n` of an injection `f : m ↪ n`, sending a matrix `A` to the
-matrix with `A a b` in position `(f a, f b)` and zeros elsewhere. -/
+/-- The *corner embedding* $`gl m \to gl n` of an injection $`f : m \hookrightarrow n`, sending a
+matrix $`A` to the matrix with $`A(a, b)` in position $`(f(a), f(b))` and zeros elsewhere. -/
 def glEmbedding (f : m ↪ n) : Matrix m m R →ₗ⁅R⁆ Matrix n n R where
   toFun A := (1 : Matrix n n R).submatrix id f * A * (1 : Matrix n n R).submatrix f id
   map_add' A B := by rw [Matrix.mul_add, Matrix.add_mul]
@@ -66,8 +74,8 @@ def glEmbedding (f : m ↪ n) : Matrix m m R →ₗ⁅R⁆ Matrix n n R where
 
 variable {R}
 
-/-- The corner embedding is conjugation by the `n × m` matrix of the injection, whose column `a` is
-the standard basis vector at `f a`. -/
+/-- The corner embedding is conjugation by the $`n \times m` matrix of the injection, whose column
+$`a` is the standard basis vector at $`f(a)`. -/
 theorem glEmbedding_apply (f : m ↪ n) (A : Matrix m m R) :
     glEmbedding R f A =
       (1 : Matrix n n R).submatrix id f * A * (1 : Matrix n n R).submatrix f id :=
@@ -84,8 +92,8 @@ theorem glEmbedding_single (f : m ↪ n) (a b : m) (c : R) :
   simp only [Finset.sum_ite_eq, Finset.mem_univ, ite_true]
   grind
 
-/-- The corner embedding of `A` is the sum of the matrix units at the image indices, weighted by
-the entries of `A`. -/
+/-- The corner embedding of {lean}`A` is the sum of the matrix units at the image indices, weighted
+by the entries of {lean}`A`. -/
 theorem glEmbedding_eq_sum_single (f : m ↪ n) (A : Matrix m m R) :
     glEmbedding R f A = ∑ a, ∑ b, single (f a) (f b) (A a b) := by
   conv_lhs => rw [matrix_eq_sum_single A]

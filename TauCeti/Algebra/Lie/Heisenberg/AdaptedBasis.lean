@@ -7,17 +7,21 @@ module
 
 public import TauCeti.Algebra.Lie.Filtration.AdaptedBasis
 public import TauCeti.Algebra.Lie.Heisenberg.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard basis of the Heisenberg Lie algebra is adapted and nesting
 
-The standard basis `(x, y, z)` of the Heisenberg Lie algebra (`TauCeti.heisenbergBasis`), with
-weights `(1, 1, 2)`, is adapted to the lower central filtration `F 1 = L`, `F 2 = R ∙ z`,
-`F 3 = 0` (`TauCeti.isAdapted_lowerCentral_heisenbergBasis`). Since these weights are monotone,
-the basis has the nesting property (`TauCeti.isNesting_heisenbergBasis`). The order matters: over a
-nontrivial ring the reordered basis `(x, z, y)` is not nesting
-(`TauCeti.not_isNesting_heisenbergBasis_reindex_swap`), because `⁅x, y⁆ = z` does not lie in the
-span of the basis vectors after `y`.
+The standard basis $`(x, y, z)` of the Heisenberg Lie algebra ({name}`TauCeti.heisenbergBasis`),
+with weights $`(1, 1, 2)`, is adapted to the lower central filtration $`F_1 = L`,
+$`F 2 = R \cdot z`, $`F_3 = 0` ({forward}`TauCeti.isAdapted_lowerCentral_heisenbergBasis`). Since
+these weights are monotone, the basis has the nesting property
+({forward}`TauCeti.isNesting_heisenbergBasis`). The order matters: over a nontrivial ring the
+reordered basis $`(x, z, y)` is not nesting
+({forward}`TauCeti.not_isNesting_heisenbergBasis_reindex_swap`), because $`[x, y] = z` does not lie
+in the span of the basis vectors after $`y`.
 -/
 
 public section
@@ -28,7 +32,7 @@ namespace TauCeti
 
 variable (R : Type*) [CommRing R]
 
-/-- The standard basis `(x, y, z)` of the Heisenberg Lie algebra with weights `(1, 1, 2)` is
+/-- The standard basis $`(x, y, z)` of the Heisenberg Lie algebra with weights $`(1, 1, 2)` is
 adapted to its lower central filtration. -/
 theorem isAdapted_lowerCentral_heisenbergBasis :
     (LieFiltration.lowerCentral R (heisenberg R)).IsAdapted (heisenbergBasis R) ![1, 1, 2] := by
@@ -48,12 +52,13 @@ theorem isAdapted_lowerCentral_heisenbergBasis :
     rw [hempty, image_empty, span_empty, lowerCentralSeries_eq_bot_of_le (by omega : 2 ≤ j - 1)
       (lowerCentralSeries_heisenberg_two R), LieSubmodule.bot_toSubmodule]
 
-/-- The standard basis `(x, y, z)` of the Heisenberg Lie algebra has the nesting property. -/
+/-- The standard basis $`(x, y, z)` of the Heisenberg Lie algebra has the nesting property. -/
 theorem isNesting_heisenbergBasis : (heisenbergBasis R).IsNesting :=
   (isAdapted_lowerCentral_heisenbergBasis R).isNesting (Fin.monotone_iff_le_succ.mpr (by decide))
 
-/-- Over a nontrivial ring, the reordered basis `(x, z, y)` of the Heisenberg Lie algebra does not
-have the nesting property: `⁅x, y⁆ = z` has a nonzero coordinate at `z`, which comes before `y`. -/
+/-- Over a nontrivial ring, the reordered basis $`(x, z, y)` of the Heisenberg Lie algebra does not
+have the nesting property: $`[x, y] = z` has a nonzero coordinate at $`z`, which comes before $`y`.
+-/
 theorem not_isNesting_heisenbergBasis_reindex_swap [Nontrivial R] :
     ¬ ((heisenbergBasis R).reindex (Equiv.swap 1 2)).IsNesting := fun h ↦ by
   have h01 := h.repr_lie_eq_zero 0 (show (1 : Fin 3) ≤ 2 by decide)

@@ -12,6 +12,8 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Differential
 public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Cocharacter
 public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Tangent
 
+set_option doc.verso true
+
 /-!
 # Coroot differentials of the short-root F₄ carrier over 𝔽₂
 
@@ -26,15 +28,15 @@ inclusion. It does not assert that the simple-root differentials generate the en
 Lie algebra, or identify the carrier with an independently pinned simply connected group.
 In particular the Serre image is not identified with the reduction of the full Chevalley lattice.
 
-The construction adapts `TauCeti.Algebra.Lie.E7.Minuscule.Generated.Serre` and
-`TauCeti.Algebra.Lie.E7.Minuscule.Generated.Coroot`, using the existing integral short-root
-matrix relations and the prime-field root differentials.
+The construction adapts {module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Generated.Serre` and
+{module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Generated.Coroot`, using the existing integral
+short-root matrix relations and the prime-field root differentials.
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
-* J. S. Milne, *Algebraic Groups* (2017), §§10.a and 21.1.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate VIII.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §§10.a and 21.1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate VIII.
 -/
 
 public section

@@ -11,60 +11,70 @@ public import TauCeti.Algebra.Lie.Extension.Basic
 public import TauCeti.LinearAlgebra.Finsupp.VectorSpace
 
 import Mathlib.Logic.Equiv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps between residue central extensions
 
-For an invariant symmetric bilinear form `Φ` on a Lie algebra `L` over a commutative ring `R`, the
-residue central extension of the formal current algebra `L((t)) = R⸨X⸩ ⊗[R] L` is Mathlib's
-`LieAlgebra.ofTwoCocycle` of the residue cocycle `TauCeti.CurrentAlgebra.twoCocycleOfBilinear`. As
-an `R`-module it is `L((t)) × R`; write `K` for the central element `(0, 1)`
-(`LieAlgebra.ofTwoCocycle.centralElement`, defined for the extension of any Lie algebra by a
-2-cocycle with trivial coefficients in `R`), which is central and nonzero over a nontrivial ring,
-and every element is a current plus a multiple of `K`
-(`LieAlgebra.ofTwoCocycle.ofProd_eq_add_smul_centralElement`). This file constructs the two
+For an invariant symmetric bilinear form $`\Phi` on a Lie algebra $`L` over a commutative ring
+$`R`, the residue central extension of the formal current algebra
+$`L(\!(t)\!) = R(\!(X)\!) \otimes_R L` is Mathlib's {name}`LieAlgebra.ofTwoCocycle` of the residue
+cocycle {name}`TauCeti.CurrentAlgebra.twoCocycleOfBilinear`. As an $`R`-module it is
+$`L(\!(t)\!) \times R`; write $`K` for the central element $`(0, 1)`
+({name}`LieAlgebra.ofTwoCocycle.centralElement`, defined for the extension of any Lie algebra by a
+2-cocycle with trivial coefficients in $`R`), which is central and nonzero over a nontrivial ring,
+and every element is a current plus a multiple of $`K`
+({name}`LieAlgebra.ofTwoCocycle.ofProd_eq_add_smul_centralElement`). This file constructs the two
 basic maps between such extensions, both instances of the morphisms of central extensions
-`LieAlgebra.ofTwoCocycle.map`.
+{name}`LieAlgebra.ofTwoCocycle.map`.
 
-* **Level rescaling.** If `Ψ = r • Φ`, then the map which is the identity on currents and sends
-  `K` to `r • K` is a Lie algebra morphism from the extension of `Φ` to that of `Ψ`
-  (`TauCeti.CurrentAlgebra.levelHom`). When `r` is a unit it is an isomorphism
-  (`TauCeti.CurrentAlgebra.levelEquiv`). At `r = 0` it is a morphism to the split extension of
-  the zero form which kills `K`, so it is not injective unless `R` is trivial.
-* **Polynomial currents.** The extension of the polynomial loop algebra by Mathlib's residue
-  cocycle `LieAlgebra.LoopAlgebra.twoCocycleOfBilinear` embeds in the extension of formal currents
-  by the inclusion `TauCeti.CurrentAlgebra.ofLoop` on currents and the identity on the centre
-  (`TauCeti.CurrentAlgebra.ofLoopExtension`), which sends the central element of the polynomial
-  extension to `K` (`TauCeti.CurrentAlgebra.ofLoopExtension_centralElement`).
+* _Level rescaling._ If $`\Psi = r \cdot \Phi`, then the map which is the identity on currents and
+  sends $`K` to $`r \cdot K` is a Lie algebra morphism from the extension of $`\Phi` to that of
+  $`\Psi` ({forward}`TauCeti.CurrentAlgebra.levelHom`). When $`r` is a unit it is an isomorphism
+  ({forward}`TauCeti.CurrentAlgebra.levelEquiv`). At $`r = 0` it is a morphism to the split
+  extension of the zero form which kills $`K`, so it is not injective unless $`R` is trivial.
+* _Polynomial currents._ The extension of the polynomial loop algebra by Mathlib's residue
+  cocycle {name}`LieAlgebra.LoopAlgebra.twoCocycleOfBilinear` embeds in the extension of formal
+  currents by the inclusion {name}`TauCeti.CurrentAlgebra.ofLoop` on currents and the identity on
+  the centre ({forward}`TauCeti.CurrentAlgebra.ofLoopExtension`), which sends the central element
+  of the polynomial extension to $`K`
+  ({forward}`TauCeti.CurrentAlgebra.ofLoopExtension_centralElement`).
 
-It also identifies the negative currents `t⁻¹ L[t⁻¹]`, the elements `(u, 0)` with `u` a
+It also identifies the negative currents $`t^{-1} L[t^{-1}]`, the elements $`(u, 0)` with $`u` a
 polynomial current of negative order, as a Lie subalgebra of the extension
-(`TauCeti.CurrentAlgebra.negativeLieSubalgebra`), together with the negative mode embeddings
-`x ↦ (tᵐ ⊗ x, 0)` (`TauCeti.CurrentAlgebra.negativeSingle`): the residue cocycle vanishes on them.
-Over every commutative ring, `TauCeti.CurrentAlgebra.negativeModeEquiv` identifies these currents
-with `⨁ n : ℕ, L` through `TauCeti.CurrentAlgebra.negativeMode n` at signed mode `-n-1`;
-`TauCeti.CurrentAlgebra.negativeModeCoeff` gives their coordinates.
-A coefficient basis is transported through this equivalence to a basis indexed by label and mode
-(`TauCeti.CurrentAlgebra.negativeModeBasis`), with vector `(i,n)` the mode
-`t^(-n-1) b i`, providing creation-operator labels for ordered PBW bases.
+({forward}`TauCeti.CurrentAlgebra.negativeLieSubalgebra`), together with the negative mode
+embeddings $`x \mapsto (t^m \otimes x, 0)` ({forward}`TauCeti.CurrentAlgebra.negativeSingle`): the
+residue cocycle vanishes on them. Over every commutative ring,
+{forward}`TauCeti.CurrentAlgebra.negativeModeEquiv` identifies these currents with
+$`\bigoplus_{n \in \mathbb{N}} L` through {forward}`TauCeti.CurrentAlgebra.negativeMode` at
+$`n`, of signed mode $`-n-1`; {forward}`TauCeti.CurrentAlgebra.negativeModeCoeff` gives their
+coordinates. A coefficient basis is transported through this equivalence to a basis indexed by
+label and mode ({forward}`TauCeti.CurrentAlgebra.negativeModeBasis`), with vector $`(i, n)` the
+mode $`t^{-n-1} b(i)`, providing creation-operator labels for ordered PBW bases.
 Over a field the vacuum module is free of rank one over its enveloping algebra
-(`TauCeti.CurrentAlgebra.vacuumPBWEquiv`).
+({name (scope := "TauCeti.Algebra.Lie.Current.Sugawara.Vacuum.PBW")}`TauCeti.CurrentAlgebra.vacuumPBWEquiv`).
 
-The isomorphism `levelEquiv` for a unit `u` does not identify the representations on which the
-central elements act by `1`: pulling back along it a module on which `K` acts by `1` gives one on
-which `K` acts by `u`.
+The isomorphism {forward}`TauCeti.CurrentAlgebra.levelEquiv` for a unit $`u` does not identify
+the representations on which the central elements act by $`1`: pulling back along it a module on
+which $`K` acts by $`1` gives one on which $`K` acts by $`u`.
 
-The forms use Mathlib's residue convention `Res(f dg) Φ(x, y)`; the affine convention with level
-form `κ` is the case `Φ = -κ`, and `-(r • κ) = r • (-κ)`, so rescaling the level form is rescaling
-`Φ`. No degree derivation is adjoined.
+The forms use Mathlib's residue convention $`\operatorname{Res}(f\,dg)\,\Phi(x, y)`; the affine
+convention with level form $`\kappa` is the case $`\Phi = -\kappa`, and
+$`-(r \cdot \kappa) = r \cdot (-\kappa)`, so rescaling the level form is rescaling $`\Phi`. No
+degree derivation is adjoined.
 
 ## References
 
-* V. G. Kac, *Infinite-Dimensional Lie Algebras*, 3rd ed., Chapter 7, for the affine central
+* V. G. Kac, _Infinite-Dimensional Lie Algebras_, 3rd ed., Chapter 7, for the affine central
   extension of a loop algebra and its normalisation by the level.
-* F. K. Popov, [Lean_VOA](https://github.com/Fedor-Popov/Lean_VOA),
-  `VOA/Foundations/PBWTheorem/VacuumBasis.lean`, `yMode_linearIndependent` and `negBasis`,
-  revision faedf8eb9e3fe275d3ac09e645aac694e496e965; L. Rastelli for informal VOA background.
+* F. K. Popov, [Lean\_VOA](https://github.com/Fedor-Popov/Lean_VOA), the file
+  [VOA/Foundations/PBWTheorem/VacuumBasis.lean][VacuumBasis], its linear independence of the
+  vertex-operator modes and its basis of negative modes, revision
+  faedf8eb9e3fe275d3ac09e645aac694e496e965; L. Rastelli for informal VOA background.
+
+[VacuumBasis]: https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Foundations/PBWTheorem/VacuumBasis.lean
 -/
 
 public section
@@ -92,15 +102,16 @@ variable {Φ Ψ : LinearMap.BilinForm R L} (hΦ : Φ.lieInvariant L) (hΦs : Φ.
 local notation "cΦ" => twoCocycleOfBilinear R L Φ hΦ hΦs
 local notation "cΨ" => twoCocycleOfBilinear R L Ψ hΨ hΨs
 
-/-- Rescaling the level of a residue central extension: if `Ψ = r • Φ`, the Lie algebra morphism
-from the extension of `Φ` to that of `Ψ` which is the identity on currents and multiplies the
-central coordinate by `r`, so that `K ↦ r • K`. -/
+/-- Rescaling the level of a residue central extension: if $`\Psi = r \cdot \Phi`, the Lie algebra
+morphism from the extension of {lean}`Φ` to that of {lean}`Ψ` which is the identity on currents and
+multiplies the central coordinate by {lean}`r`, so that $`K \mapsto r \cdot K`. -/
 def levelHom {r : R} (h : Ψ = r • Φ) : ofTwoCocycle cΦ →ₗ⁅R⁆ ofTwoCocycle cΨ :=
   ofTwoCocycle.map cΦ LieHom.id (r • LinearMap.id) cΨ fun u v ↦ by
     subst h
     simp [twoCocycleOfBilinear_smul R L r Φ hΦ hΦs, smul_apply_apply]
 
-/-- Level rescaling fixes the current coordinate and multiplies the central coordinate by `r`. -/
+/-- Level rescaling fixes the current coordinate and multiplies the central coordinate by {lean}`r`.
+-/
 @[simp]
 theorem levelHom_ofProd {r : R} (h : Ψ = r • Φ) (u : C) (z : Z) :
     levelHom hΦ hΦs hΨ hΨs h (ofProd cΦ (u, z)) = ofProd cΨ (u, r • z) := by
@@ -118,8 +129,8 @@ theorem proj_levelHom {r : R} (h : Ψ = r • Φ) (v : ofTwoCocycle cΦ) :
     ofTwoCocycle.proj cΨ (levelHom hΦ hΦs hΨ hΨs h v) = ofTwoCocycle.proj cΦ v := by
   simp [levelHom]
 
-/-- If `Ψ = u • Φ` for a unit `u`, the residue central extensions of `Φ` and `Ψ` are isomorphic
-by the identity on currents and `K ↦ u • K`. -/
+/-- If $`\Psi = u \cdot \Phi` for a unit {lean}`u`, the residue central extensions of {lean}`Φ` and
+{lean}`Ψ` are isomorphic by the identity on currents and $`K \mapsto u \cdot K`. -/
 def levelEquiv {u : Rˣ} (h : Ψ = (u : R) • Φ) : ofTwoCocycle cΦ ≃ₗ⁅R⁆ ofTwoCocycle cΨ :=
   ofTwoCocycle.mapEquiv cΦ (LieEquiv.refl : C ≃ₗ⁅R⁆ C) (LinearEquiv.smulOfUnit u) cΨ fun v w ↦ by
     subst h
@@ -127,7 +138,7 @@ def levelEquiv {u : Rˣ} (h : Ψ = (u : R) • Φ) : ofTwoCocycle cΦ ≃ₗ⁅R
       LinearEquiv.smulOfUnit, Units.smul_def]
 
 /-- The level isomorphism fixes the current coordinate and multiplies the central coordinate by
-`u`. -/
+{lean}`u`. -/
 @[simp]
 theorem levelEquiv_ofProd {u : Rˣ} (h : Ψ = (u : R) • Φ) (v : C) (z : Z) :
     levelEquiv hΦ hΦs hΨ hΨs h (ofProd cΦ (v, z)) = ofProd cΨ (v, u • z) := by
@@ -140,7 +151,7 @@ theorem ofProd_symm_levelEquiv {u : Rˣ} (h : Ψ = (u : R) • Φ) (v : ofTwoCoc
       (((ofProd cΦ).symm v).1, u • ((ofProd cΦ).symm v).2) := by
   simp [levelEquiv, LinearEquiv.smulOfUnit]
 
-/-- The inverse level isomorphism multiplies the central coordinate by `u⁻¹`. -/
+/-- The inverse level isomorphism multiplies the central coordinate by $`u^{-1}`. -/
 @[simp]
 theorem levelEquiv_symm_ofProd {u : Rˣ} (h : Ψ = (u : R) • Φ) (v : C) (z : Z) :
     (levelEquiv hΦ hΦs hΨ hΨs h).symm (ofProd cΨ (v, z)) = ofProd cΦ (v, u⁻¹ • z) := by
@@ -166,15 +177,15 @@ local notation "cP" => LieAlgebra.LoopAlgebra.twoCocycleOfBilinear R ℤ L Φ h�
 local notation "c" => twoCocycleOfBilinear R L Φ hΦ hΦs
 
 /-- The embedding of the residue central extension of the polynomial loop algebra, built from
-Mathlib's residue cocycle, into that of formal currents: `ofLoop` on currents and the identity on
-the centre `R`. -/
+Mathlib's residue cocycle, into that of formal currents: {name}`ofLoop` on currents and the identity
+on the centre {lean}`R`. -/
 def ofLoopExtension : ofTwoCocycle cP →ₗ⁅R⁆ ofTwoCocycle c :=
   ofTwoCocycle.map cP (ofLoop R L)
     ((TrivialLieModule.equiv R C R).symm.toLinearMap ∘ₗ
       (TrivialLieModule.equiv R P R).toLinearMap) c fun u v ↦ by
     simp
 
-/-- The polynomial embedding is `ofLoop` on currents and the identity on the centre. -/
+/-- The polynomial embedding is {name}`ofLoop` on currents and the identity on the centre. -/
 @[simp]
 theorem ofLoopExtension_ofProd (u : P) (z : TrivialLieModule R P R) :
     ofLoopExtension Φ hΦ hΦs (ofProd cP (u, z)) =
@@ -190,13 +201,13 @@ theorem ofProd_symm_ofLoopExtension (v : ofTwoCocycle cP) :
         (TrivialLieModule.equiv R P R ((ofProd cP).symm v).2)) := by
   simp [ofLoopExtension]
 
-/-- The polynomial embedding lies over `ofLoop`. -/
+/-- The polynomial embedding lies over {name}`ofLoop`. -/
 theorem proj_ofLoopExtension (v : ofTwoCocycle cP) :
     ofTwoCocycle.proj c (ofLoopExtension Φ hΦ hΦs v) = ofLoop R L (ofTwoCocycle.proj cP v) := by
   simp [ofLoopExtension]
 
-/-- The polynomial embedding sends the central element `K` of the polynomial extension to the
-central element `K` of the formal one. -/
+/-- The polynomial embedding sends the central element $`K` of the polynomial extension to the
+central element $`K` of the formal one. -/
 @[simp]
 theorem ofLoopExtension_centralElement :
     ofLoopExtension Φ hΦ hΦs (centralElement cP) = centralElement c := by
@@ -216,9 +227,10 @@ variable (Φ : LinearMap.BilinForm R L) (hΦ : Φ.lieInvariant L) (hΦs : Φ.IsS
 
 local notation "c" => twoCocycleOfBilinear R L Φ hΦ hΦs
 
-/-- **The negative currents** `t⁻¹ L[t⁻¹]` as a Lie subalgebra of the residue central extension:
-the elements `(u, 0)` with `u` a polynomial current of negative order. They form a Lie subalgebra
-since the bracket of negative currents is negative and the residue cocycle vanishes on them. -/
+/-- *The negative currents* $`t^{-1} L[t^{-1}]` as a Lie subalgebra of the residue central
+extension: the elements $`(u, 0)` with $`u` a polynomial current of negative order. They form a Lie
+subalgebra since the bracket of negative currents is negative and the residue cocycle vanishes on
+them. -/
 def negativeLieSubalgebra : LieSubalgebra R (ofTwoCocycle c) where
   toSubmodule :=
     (truncSubmodule R L 0).map ((ofProdLinearEquiv c).toLinearMap ∘ₗ LinearMap.inl R C Z)
@@ -244,16 +256,16 @@ theorem mem_negativeLieSubalgebra {x : ofTwoCocycle c} :
     rw [← (ofProd c).apply_symm_apply x]
     simp [coe_ofProdLinearEquiv, ← hz]
 
-/-- The element `(u, z)` is a negative current exactly when `u` is a polynomial current of
-negative order and `z = 0`. -/
+/-- The element $`(u, z)` is a negative current exactly when {lean}`u` is a polynomial current of
+negative order and $`z = 0`. -/
 @[simp]
 theorem ofProd_mem_negativeLieSubalgebra {u : C} {z : Z} :
     ofProd c (u, z) ∈ negativeLieSubalgebra Φ hΦ hΦs ↔ u ∈ truncSubmodule R L 0 ∧ z = 0 := by
   rw [mem_negativeLieSubalgebra, Equiv.symm_apply_apply]
 
 variable (Φ hΦ hΦs) in
-/-- **The `m`-th negative mode embedding** `x ↦ (tᵐ ⊗ x, 0)` into the Lie subalgebra of negative
-currents `t⁻¹ L[t⁻¹]`, for `m < 0`. -/
+/-- *The {lean}`m`-th negative mode embedding* $`x \mapsto (t^m \otimes x, 0)` into the Lie
+subalgebra of negative currents $`t^{-1} L[t^{-1}]`, for $`m < 0`. -/
 def negativeSingle {m : ℤ} (hm : m < 0) : L →ₗ[R] negativeLieSubalgebra Φ hΦ hΦs :=
   ((ofProdLinearEquiv c).toLinearMap ∘ₗ LinearMap.inl R C Z ∘ₗ
       TensorProduct.mk R R⸨X⸩ L (HahnSeries.single m (1 : R))).codRestrict
@@ -261,7 +273,7 @@ def negativeSingle {m : ℤ} (hm : m < 0) : L →ₗ[R] negativeLieSubalgebra Φ
       (LieSubalgebra.mem_toSubmodule (negativeLieSubalgebra Φ hΦ hΦs)).2
         ⟨HahnSeries.single m (1 : R) ⊗ₜ[R] x, single_tmul_mem_truncSubmodule R L hm 1 x, rfl⟩
 
-/-- Coercion of `negativeSingle Φ hΦ hΦs hm x` to the residue central extension. -/
+/-- Coercion of {lean}`negativeSingle Φ hΦ hΦs hm x` to the residue central extension. -/
 @[simp]
 theorem coe_negativeSingle_apply {m : ℤ} (hm : m < 0) (x : L) :
     (negativeSingle Φ hΦ hΦs hm x : ofTwoCocycle c) =
@@ -269,7 +281,7 @@ theorem coe_negativeSingle_apply {m : ℤ} (hm : m < 0) (x : L) :
   rw [negativeSingle, LinearMap.codRestrict_apply]
   simp [coe_ofProdLinearEquiv]
 
-/-- The `m`-th negative mode embedding is injective over every commutative ring. -/
+/-- The {lean}`m`-th negative mode embedding is injective over every commutative ring. -/
 theorem negativeSingle_injective {m : ℤ} (hm : m < 0) :
     Function.Injective (negativeSingle Φ hΦ hΦs hm) := fun x y h ↦ by
   have hc := congrArg (fun z : negativeLieSubalgebra Φ hΦ hΦs ↦
@@ -308,7 +320,7 @@ variable (Φ hΦ hΦs)
 
 local notation "N" => negativeLieSubalgebra Φ hΦ hΦs
 
-/-- The creation-mode embedding with natural index `n` and degree `n+1`. -/
+/-- The creation-mode embedding with natural index {lean}`n` and degree $`n+1`. -/
 def negativeMode (n : ℕ) : L →ₗ[R] N :=
   negativeSingle Φ hΦ hΦs (m := -(n : ℤ) - 1) (by omega)
 
@@ -400,12 +412,12 @@ end Negative
 section NegativeBasis
 
 /-!
-## A basis of negative currents indexed by label and mode
+# A basis of negative currents indexed by label and mode
 
 The canonical direct-sum basis is transported through the coefficient equivalence.
 Its label-first indexing adapts Popov’s negative complement basis at
 faedf8eb9e3fe275d3ac09e645aac694e496e965,
-`VOA/Foundations/PBWTheorem/VacuumBasis.lean`. Fedor K. Popov is the formal source;
+the file VOA/Foundations/PBWTheorem/VacuumBasis.lean. Fedor K. Popov is the formal source;
 Leonardo Rastelli is acknowledged for informal VOA background.
 -/
 
@@ -413,8 +425,8 @@ variable {ι : Type*}
 variable (Φ : LinearMap.BilinForm R L) (hΦ : Φ.lieInvariant L) (hΦs : Φ.IsSymm)
 variable (b : Module.Basis ι R L)
 
-/-- The negative-current basis with vector `(i, n)` equal to `negativeSingle` at mode
-`-(n+1)` applied to `b i`. The lexicographic index orders the coefficient label first,
+/-- The negative-current basis with vector $`(i, n)` equal to {name}`negativeSingle` at mode
+$`-(n+1)` applied to $`b(i)`. The lexicographic index orders the coefficient label first,
 then the natural mode number, for ordered PBW monomials. -/
 def negativeModeBasis :
     Module.Basis (ι ×ₗ ℕ) R (negativeLieSubalgebra Φ hΦ hΦs) :=
@@ -422,7 +434,8 @@ def negativeModeBasis :
     (((Equiv.sigmaEquivProd ℕ ι).trans (Equiv.prodComm ℕ ι)).trans toLex)).map
     (negativeModeEquiv Φ hΦ hΦs)
 
-/-- The basis vector at label `i` and mode number `n` is the negative mode `-(n+1)` of `b i`. -/
+/-- The basis vector at label $`i` and mode number $`n` is the negative mode $`-(n+1)` of $`b(i)`.
+-/
 @[simp]
 theorem negativeModeBasis_apply (p : ι ×ₗ ℕ) :
     negativeModeBasis Φ hΦ hΦs b p =

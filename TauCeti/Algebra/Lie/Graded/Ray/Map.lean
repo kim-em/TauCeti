@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Lie.Graded.Ray.Splitting
 public import TauCeti.Algebra.PositiveDegrees.Ray.Map
 
+set_option doc.verso true
+
 /-!
 # Maps of completed ray subgroups
 
@@ -17,12 +19,16 @@ cutoff modulus. In a free target degree lattice the target supported ray can be 
 the ray of the image of the source generator. With the degree datum fixed, the resulting
 homomorphism commutes with the homogeneous splitting of a label.
 
-Adapted from `Mei/Algebra/Lie/BCH/Ray/Map.lean` and
-`Mei/Geometry/ScatteringDiagram/KS/IndexedWall/Splitting.lean` in
+Adapted from [Mei/Algebra/Lie/BCH/Ray/Map.lean][Map] and
+[Mei/Geometry/ScatteringDiagram/KS/IndexedWall/Splitting.lean][Splitting] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
 Original notice: Copyright (c) 2026 Mei contributors. All rights reserved.
 Authors: Codex.
+
+[Map]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Algebra/Lie/BCH/Ray/Map.lean
+[Splitting]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/KS/IndexedWall/Splitting.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section

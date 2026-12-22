@@ -11,6 +11,8 @@ import TauCeti.Algebra.Lie.GeneralLinear.QuantumMinor.Jacobi
 import TauCeti.Data.Fin.Tuple.Basic
 import TauCeti.GroupTheory.Perm.Fin
 
+set_option doc.verso true
+
 /-!
 # The quantum Jacobi identity in cofactor coordinates
 
@@ -18,8 +20,9 @@ The alternating product of two Capelli cofactors at consecutive parameters is th
 quantum determinant times a signed minor with two deletions. The signs in this form let one
 contract the identity against vectors and covectors without reordering either contraction.
 
-This is the signed form of L. Alpöge's quantum Jacobi identity (`QJacobi` and `J_signed` in
-the published Riemann hypothesis formalization, `Formalism/HermitianCurvature`).
+This is the signed form of L. Alpöge's quantum Jacobi identity (the source's quantum Jacobi lemma
+QJacobi and the source's signed Jacobi lemma in the published Riemann hypothesis formalization, in
+its Formalism/HermitianCurvature file).
 -/
 
 public section
@@ -116,9 +119,10 @@ private theorem jacobi_snoc_swap (s : Fin (n + 2)) (i : Fin (n + 1)) :
   · exact Fin.removeNth_removeNth_eq_swap id i s
   · exact (Fin.succAbove_succAbove_predAbove s i).symm
 
-/-- The complementary-minor identity for entries of the quantum comatrix. Delete `s` and `d`
-first and then the positions `i` and `j` in the resulting row and column tuples. The second
-row and column in the original coordinates are `s.succAbove i` and `d.succAbove j`. -/
+/-- The complementary-minor identity for entries of the quantum comatrix. Delete {lean}`s` and
+{lean}`d` first and then the positions {lean}`i` and {lean}`j` in the resulting row and column
+tuples. The second row and column in the original coordinates are {lean}`s.succAbove i` and
+{lean}`d.succAbove j`. -/
 theorem quantumComatrix_jacobi [HasUniqueDiv A]
     (E : Matrix (Fin (n + 2)) (Fin (n + 2)) A) (hE : E.HasMatrixUnitLieRelations) (u : K)
     (s d : Fin (n + 2)) (i j : Fin (n + 1)) :

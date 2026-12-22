@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.F4.ShortRoot.Modular.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Divided adjoint squares on the modular F₄ short-root ideal
@@ -16,11 +19,11 @@ divided-square matrices used in the pinned twenty-six-dimensional representation
 
 ## References
 
-* R. Steinberg, *Endomorphisms of linear algebraic groups*, Memoirs AMS 80 (1968), §11, for the
+* R. Steinberg, _Endomorphisms of linear algebraic groups_, Memoirs AMS 80 (1968), §11, for the
   special isogeny in characteristic two and its divided-power formulas.
-* R. W. Carter, *Simple Groups of Lie Type*, §§4.4 and 12.3, for the divided powers of the
+* R. W. Carter, _Simple Groups of Lie Type_, §§4.4 and 12.3, for the divided powers of the
   adjoint action on a Chevalley lattice.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate VIII, for the root
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate VIII, for the root
   coordinates and the simple-root numbering.
 -/
 
@@ -107,11 +110,12 @@ theorem f4ModularDividedAdjointSquare_rootVector_opposite (k : Fin 4 ⊕ Fin 4) 
   rw [f4ModularRootVector_eq]
   congr 1
 
-/-- **The second divided power of a short-source root vector, modulo two.** If the root `γ` is the
-endpoint `β + 2 α` of the double step from `β` along the signed simple root `α`, then the divided
-square carries the root vector of `β` to that of `γ`. If `β` is opposite to `α`, then `γ = α` and
-this is the exceptional opposite-root column. Otherwise `α` is short and `β` and `γ` are long, and
-the coefficient is one after reduction modulo two. -/
+/-- *The second divided power of a short-source root vector, modulo two.* If the root {lean}`γ` is
+the endpoint $`\beta + 2 \alpha` of the double step from {lean}`β` along the signed simple root
+$`\alpha`, then the divided square carries the root vector of {lean}`β` to that of {lean}`γ`. If
+{lean}`β` is opposite to $`\alpha`, then $`\gamma = \alpha` and this is the exceptional
+opposite-root column. Otherwise $`\alpha` is short and {lean}`β` and {lean}`γ` are long, and the
+coefficient is one after reduction modulo two. -/
 theorem f4ModularDividedAdjointSquare_rootVector_of_long_add_two_short
     (k : Fin 4 ⊕ Fin 4) (β γ : Fin 48)
     (h : f4SimplyConnectedRootDatum.root γ =
@@ -452,8 +456,8 @@ private theorem f4ModularDividedAdjointSquare_basis_cartan
     _ = (f4ShortRootDividedAdjointSquare k (f4ShortRootLieIdealBasis b) :
         f4ModularChevalleyLieAlgebra) := hzeroCoe.symm
 
-/-- The root-vector case of `f4ModularDividedAdjointSquare_basis`: the ambient divided square and
-its matrix realization agree on a basis coordinate labelled by a short root. -/
+/-- The root-vector case of {forward}`f4ModularDividedAdjointSquare_basis`: the ambient divided
+square and its matrix realization agree on a basis coordinate labelled by a short root. -/
 private theorem f4ModularDividedAdjointSquare_basis_of_index_inl
     (k : Fin 4 ⊕ Fin 4) (b : Fin 26) (i : F4ShortRootIndex)
     (hb : f4ShortRootWeightIndexEquiv b = Sum.inl i) :
@@ -465,8 +469,8 @@ private theorem f4ModularDividedAdjointSquare_basis_of_index_inl
     (f4ShortRootWeightIndexEquiv_apply_eq_inl_iff b i).mp hb
   exact f4ModularDividedAdjointSquare_basis_root k b i i.property hweight
 
-/-- The Cartan case of `f4ModularDividedAdjointSquare_basis`: the ambient divided square and its
-matrix realization agree on the two zero-weight basis coordinates. -/
+/-- The Cartan case of {forward}`f4ModularDividedAdjointSquare_basis`: the ambient divided square
+and its matrix realization agree on the two zero-weight basis coordinates. -/
 private theorem f4ModularDividedAdjointSquare_basis_of_index_inr
     (k : Fin 4 ⊕ Fin 4) (b : Fin 26) (j : Fin 2)
     (hb : f4ShortRootWeightIndexEquiv b = Sum.inr j) :

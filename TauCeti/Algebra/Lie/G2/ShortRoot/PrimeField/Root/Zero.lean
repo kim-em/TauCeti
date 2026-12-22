@@ -9,11 +9,14 @@ public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Root.Space
 public import TauCeti.Algebra.Lie.G2.ShortRoot.CrossProduct.Diagonal
 import TauCeti.Algebra.Lie.Matrix.IntegralCast
 import Mathlib.LinearAlgebra.Dimension.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zero adjoint-weight space of the short-root G₂ carrier
 
-For the short-root carrier over `𝔽₃`, the zero adjoint-weight space has dimension two.
+For the short-root carrier over $`\mathbb{F}_3`, the zero adjoint-weight space has dimension two.
 Under the faithful tangent-matrix map it is exactly the span of the two diagonal Cartan
 matrices of the seven-dimensional module. The statement uses integral torus characters,
 not the eigenvalues of the Cartan matrices reduced modulo three.
@@ -27,21 +30,21 @@ No identification with an independently constructed pinned group scheme is asser
 
 ## Main results
 
-* `TauCeti.G2ShortRoot.PrimeField.mem_adjointWeightSpace_one_iff_isDiag`: the zero-weight
+* {forward}`TauCeti.G2ShortRoot.PrimeField.mem_adjointWeightSpace_one_iff_isDiag`: the zero-weight
   condition is diagonality of the tangent matrix.
-* `TauCeti.G2ShortRoot.PrimeField.map_tangentMatrix_adjointWeightSpace_one_eq_span`: its matrix
-  image is precisely the span of the two Cartan matrices.
-* `TauCeti.G2ShortRoot.PrimeField.finrank_adjointWeightSpace_one`: its dimension is two.
+* {forward}`TauCeti.G2ShortRoot.PrimeField.map_tangentMatrix_adjointWeightSpace_one_eq_span`: its
+  matrix image is precisely the span of the two Cartan matrices.
+* {forward}`TauCeti.G2ShortRoot.PrimeField.finrank_adjointWeightSpace_one`: its dimension is two.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §10.a and §21.1.
-* S. Garibaldi and R. M. Guralnick, *Simple groups stabilizing polynomials*, Forum of
-  Mathematics Pi **3** (2015), §6.
+* J. S. Milne, _Algebraic Groups_ (2017), §10.a and §21.1.
+* S. Garibaldi and R. M. Guralnick, _Simple groups stabilizing polynomials_, Forum of
+  Mathematics Pi *3* (2015), §6.
 
 The tangent-matrix and cross-product method is that of
-`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Root.Space`; the diagonal calculation uses
-`TauCeti.Algebra.Lie.G2.ShortRoot.CrossProduct.Diagonal`.
+{module}`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Root.Space`; the diagonal calculation uses
+{module}`TauCeti.Algebra.Lie.G2.ShortRoot.CrossProduct.Diagonal`.
 -/
 
 public section
@@ -136,7 +139,8 @@ theorem map_tangentMatrix_adjointWeightSpace_one_eq_span :
     rintro _ ⟨i, rfl⟩
     exact cartanMatrix_mem_map_tangentMatrix_adjointWeightSpace_one i
 
-/-- The zero adjoint-weight space of the short-root G₂ carrier over `𝔽₃` has dimension two. -/
+/-- The zero adjoint-weight space of the short-root G₂ carrier over $`\mathbb{F}_3` has dimension
+two. -/
 -- Match before simplification changes the bundled carrier presentation.
 @[simp↓]
 theorem finrank_adjointWeightSpace_one :

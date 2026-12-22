@@ -10,50 +10,64 @@ public import TauCeti.Algebra.Lie.GeneralLinear.KHighest
 public import TauCeti.Algebra.Lie.GeneralLinear.TwoRho
 
 import TauCeti.Algebra.Lie.Matrix.Single
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Relation Casimir operators, signed root counts, and `K`-highest eigenvalues
+# Relation Casimir operators, signed root counts, and $`K`-highest eigenvalues
 
-For a Lie algebra representation `ρ : gl n R → End R M` and a binary relation `r` on `n`, the
-relation Casimir operator `TauCeti.glRelationCasimir ρ r` is
-`∑ a, ∑ b with r a b, ρ (E a b) * ρ (E b a)`.
-Taking `r` to be the universal relation recovers the trace-form Casimir operator
-`UniversalEnvelopingAlgebra.lift R ρ (TauCeti.glCasimir R n)`. Taking `r a b := ε a = ε b` for a
-signature `ε : n → Bool` gives the compact block Casimir operator `TauCeti.glBlockCasimir ρ ε`,
-which commutes with every block-diagonal matrix unit `ρ (E i j)` (`ε i = ε j`).
+For a Lie algebra representation $`\rho : gl n R \to \operatorname{End} R M` and a binary relation
+$`r` on $`n`, the relation Casimir operator {forward}`TauCeti.glRelationCasimir` applied to
+$`\rho` and $`r` is $`\sum_a \sum_{b,\ r(a, b)} \rho(E_{ab}) \rho(E_{ba})`. Taking $`r` to be the
+universal relation recovers the trace-form Casimir operator, the image of
+{name}`TauCeti.glCasimir` $`R` $`n` under {name}`UniversalEnvelopingAlgebra.lift` $`R`
+$`\rho`. Taking $`r(a, b) :\Leftrightarrow \varepsilon(a) = \varepsilon(b)` for a signature
+$`\varepsilon : n \to \mathrm{Bool}` gives the compact block Casimir operator
+{forward}`TauCeti.glBlockCasimir` applied to $`\rho` and $`\varepsilon`, which commutes with
+every block-diagonal matrix unit $`\rho(E_{ij})` ($`\varepsilon i = \varepsilon j`).
 
-Given a symmetric relation `r` and an ordering map `l : n → α` that is injective on `r`-related
-pairs (`∀ a b, r a b → l a = l b → a = b`), normal ordering expresses `glRelationCasimir ρ r` in
-terms of diagonal squares, the signed root-count weight `TauCeti.twoRhoOn l r` (which equals the
-sum `2ρ_r` of the selected positive roots), and raising terms. On a `K`-highest vector `x` of
-weight `ν` for a signature `ε` and an ordering `l` injective on each block (`ε a = ε b`), the
-block Casimir acts by the scalar `TauCeti.glBlockCasimirEigenvalue l ε ν`.
+Given a symmetric relation $`r` and an ordering map $`l : n \to \alpha` that is injective on
+$`r`-related pairs ($`\forall a\, b,\ r(a, b) \to l(a) = l(b) \to a = b`), normal ordering expresses
+{forward (full := TauCeti.glRelationCasimir)}`glRelationCasimir` applied to $`\rho` and $`r` in
+terms of diagonal squares, the signed root-count weight {name}`TauCeti.twoRhoOn` applied to $`l`
+and $`r` (which equals the sum $`2\rho_r` of the selected positive roots), and raising terms. On
+a $`K`-highest vector $`x` of weight $`\nu` for a signature $`\varepsilon` and an ordering $`l`
+injective on each block ($`\varepsilon a = \varepsilon b`), the block Casimir acts by the scalar
+{forward}`TauCeti.glBlockCasimirEigenvalue` applied to $`l`, $`\varepsilon` and $`\nu`.
 
 ## Main definitions
 
-* `TauCeti.glRelationCasimir`: the Casimir-type sum `∑ a, ∑ b with r a b, ρ (E a b) * ρ (E b a)`.
-* `TauCeti.glBlockCasimir`: the block-diagonal Casimir operator for a signature `ε : n → Bool`.
-* `TauCeti.glBlockCasimirEigenvalue`: the compact Casimir scalar
-  `∑ a, ν a * (ν a + twoRhoOn l (fun a b ↦ ε a = ε b) a)`.
+* {forward}`TauCeti.glRelationCasimir`: the Casimir-type sum
+  $`\sum_a \sum_{b,\ r(a, b)} \rho(E_{ab}) \rho(E_{ba})`.
+* {forward}`TauCeti.glBlockCasimir`: the block-diagonal Casimir operator for a signature
+  $`\varepsilon : n \to \mathrm{Bool}`.
+* {forward}`TauCeti.glBlockCasimirEigenvalue`: the compact Casimir scalar
+  $`\sum_a \nu(a) (\nu(a) + \operatorname{twoRhoOn}(l, (a, b \mapsto \varepsilon(a) = \varepsilon(b)), a))`.
 
 ## Main results
 
-* `TauCeti.glRelationCasimir_top_eq_lift_glCasimir`: for the universal relation,
-  `glRelationCasimir` equals the image of `TauCeti.glCasimir`.
-* `TauCeti.commute_map_single_glBlockCasimir`: compact matrix units commute with `glBlockCasimir`.
-* `TauCeti.glRelationCasimir_eq_sum_diag_sq_add_sum_twoRhoOn_smul_add_two_nsmul`: normal-ordering
-  decomposition of `glRelationCasimir` for a symmetric relation `r` and an ordering `l` injective
-  on `r`-related pairs.
-* `TauCeti.IsKHighest.glBlockCasimir_apply`: scalar action of `glBlockCasimir` on a `K`-highest
-  vector when the ordering `l` is injective on each block.
+* {forward}`TauCeti.glRelationCasimir_top_eq_lift_glCasimir`: for the universal relation,
+  {forward (full := TauCeti.glRelationCasimir)}`glRelationCasimir` equals the image of
+  {name}`TauCeti.glCasimir`.
+* {forward}`TauCeti.commute_map_single_glBlockCasimir`: compact matrix units commute with
+  {forward (full := TauCeti.glBlockCasimir)}`glBlockCasimir`.
+* {forward}`TauCeti.glRelationCasimir_eq_sum_diag_sq_add_sum_twoRhoOn_smul_add_two_nsmul`:
+  normal-ordering decomposition of {forward (full := TauCeti.glRelationCasimir)}`glRelationCasimir`
+  for a symmetric relation $`r` and an ordering $`l` injective on $`r`-related pairs.
+* {forward}`TauCeti.IsKHighest.glBlockCasimir_apply`: scalar action of
+  {forward (full := TauCeti.glBlockCasimir)}`glBlockCasimir` on a $`K`-highest vector when the
+  ordering $`l` is injective on each block.
 
 ## Provenance
 
-Adapted from `New.GlModule.casimir`, `New.GlModule.casimirK`,
-`New.GlModule.casimir_eq_diag_add_twoRho_add`, and `New.HCParam.IsKHighest.casimirK_eq_smul` in
-`src/Lib/DiscreteSeries/Rigidity/RepresentationsAndCasimirs.lean` of `grh-lean`
+Adapted from the source's New.GlModule.casimir, New.GlModule.casimirK, its normal-ordering
+decomposition of the Casimir operator, and its scalar action of the compact Casimir operator on
+$`K`-highest vectors, in the file src/Lib/DiscreteSeries/Rigidity/RepresentationsAndCasimirs.lean
+of grh-lean
 (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), expressed over
-TauCeti's `Matrix n n R →ₗ⁅R⁆ Module.End R M` and `TauCeti.IsKHighest`.
+TauCeti's Lie $`R`-algebra morphisms from {name}`Matrix` $`n` $`n` $`R` to {name}`Module.End` $`R`
+$`M` and {name}`TauCeti.IsKHighest`.
 -/
 
 public section
@@ -71,45 +85,47 @@ section RelationCasimir
 variable {R : Type*} [CommRing R] {n : Type*} [Fintype n] [DecidableEq n]
   {M : Type*} [AddCommGroup M] [Module R M]
 
-/-- The Casimir-type operator attached to a representation `ρ : gl n R → End R M` and a binary
-relation `r` on `n`, given by `∑ a, ∑ b with r a b, ρ (E a b) * ρ (E b a)`. -/
+/-- The Casimir-type operator attached to a representation
+$`\rho : gl n R \to \operatorname{End} R M` and a binary relation {lean}`r` on {lean}`n`, given by
+$`\sum_a \sum_{b,\ r(a, b)} \rho(E_{ab}) \rho(E_{ba})`. -/
 def glRelationCasimir (ρ : Matrix n n R →ₗ⁅R⁆ Module.End R M) (r : n → n → Prop)
     [DecidableRel r] : Module.End R M :=
   ∑ a : n, ∑ b ∈ Finset.univ.filter (r a), ρ (single a b 1) * ρ (single b a 1)
 
-/-- The defining matrix-unit sum of `glRelationCasimir`. -/
+/-- The defining matrix-unit sum of {name}`glRelationCasimir`. -/
 theorem glRelationCasimir_def (ρ : Matrix n n R →ₗ⁅R⁆ Module.End R M) (r : n → n → Prop)
     [DecidableRel r] :
     glRelationCasimir ρ r =
       ∑ a : n, ∑ b ∈ Finset.univ.filter (r a), ρ (single a b 1) * ρ (single b a 1) :=
   (rfl)
 
-/-- Applying `glRelationCasimir` to a vector expands to the double sum of matrix-unit actions. -/
+/-- Applying {name}`glRelationCasimir` to a vector expands to the double sum of matrix-unit actions.
+-/
 theorem glRelationCasimir_apply (ρ : Matrix n n R →ₗ⁅R⁆ Module.End R M) (r : n → n → Prop)
     [DecidableRel r] (x : M) :
     glRelationCasimir ρ r x =
       ∑ a : n, ∑ b ∈ Finset.univ.filter (r a), ρ (single a b 1) (ρ (single b a 1) x) := by
   simp [glRelationCasimir_def, LinearMap.sum_apply]
 
-/-- For the universal relation, `glRelationCasimir` agrees with the image of `TauCeti.glCasimir`
-under the universal enveloping algebra lift. -/
+/-- For the universal relation, {name}`glRelationCasimir` agrees with the image of
+{name}`TauCeti.glCasimir` under the universal enveloping algebra lift. -/
 theorem glRelationCasimir_top_eq_lift_glCasimir (ρ : Matrix n n R →ₗ⁅R⁆ Module.End R M) :
     glRelationCasimir ρ (fun _ _ ↦ True) =
       _root_.UniversalEnvelopingAlgebra.lift R ρ (glCasimir R n) := by
   simp [glRelationCasimir_def, lift_glCasimir]
 
-/-- The block-diagonal Casimir operator `Ω_K` for a signature `ε : n → Bool`, summing over pairs
-`(a, b)` in the same block `ε a = ε b`. -/
+/-- The block-diagonal Casimir operator $`\Omega_K` for a signature {lean}`ε : n → Bool`, summing
+over pairs $`(a, b)` in the same block $`\varepsilon a = \varepsilon b`. -/
 def glBlockCasimir (ρ : Matrix n n R →ₗ⁅R⁆ Module.End R M) (ε : n → Bool) : Module.End R M :=
   glRelationCasimir ρ (fun a b ↦ ε a = ε b)
 
-/-- Unfolding `glBlockCasimir` as a relation Casimir operator. -/
+/-- Unfolding {name}`glBlockCasimir` as a relation Casimir operator. -/
 theorem glBlockCasimir_def (ρ : Matrix n n R →ₗ⁅R⁆ Module.End R M) (ε : n → Bool) :
     glBlockCasimir ρ ε = glRelationCasimir ρ (fun a b ↦ ε a = ε b) :=
   (rfl)
 
-/-- Splitting the full Casimir operator into its noncompact (`ε a ≠ ε b`) and compact
-(`ε a = ε b`) parts. -/
+/-- Splitting the full Casimir operator into its noncompact ($`\varepsilon a \ne \varepsilon b`) and
+compact ($`\varepsilon a = \varepsilon b`) parts. -/
 theorem glRelationCasimir_top_eq_noncompact_add_block (ρ : Matrix n n R →ₗ⁅R⁆ Module.End R M)
     (ε : n → Bool) :
     glRelationCasimir ρ (fun _ _ ↦ True) =
@@ -122,8 +138,8 @@ theorem glRelationCasimir_top_eq_noncompact_add_block (ρ : Matrix n n R →ₗ�
     (Finset.sum_filter_not_add_sum_filter Finset.univ (fun b ↦ ε a = ε b)
       (fun b ↦ ρ (single a b 1) (ρ (single b a 1) v))).symm
 
-/-- A matrix unit `ρ (E i j)` in the `ε i = ε j` block commutes with the block Casimir operator
-`glBlockCasimir ρ ε`. -/
+/-- A matrix unit $`\rho(E_{ij})` in the {lean}`ε i = ε j` block commutes with the block Casimir
+operator {lean}`glBlockCasimir ρ ε`. -/
 theorem commute_map_single_glBlockCasimir (ρ : Matrix n n R →ₗ⁅R⁆ Module.End R M) {ε : n → Bool}
     {i j : n} (hij : ε i = ε j) :
     Commute (ρ (single i j 1)) (glBlockCasimir ρ ε) := by
@@ -159,19 +175,19 @@ theorem commute_map_single_glBlockCasimir (ρ : Matrix n n R →ₗ⁅R⁆ Modul
 
 end RelationCasimir
 
-/-! ### Signed root counts and the `K`-highest Casimir eigenvalue -/
+/-! ### Signed root counts and the $`K`-highest Casimir eigenvalue -/
 
 section TwoRho
 
 variable {n : Type*} [Fintype n]
 
-/-- The compact block Casimir eigenvalue `∑ a, ν a * (ν a + 2ρ_K(a))` attached to a weight `ν`,
-signature `ε`, and ordering `l`. -/
+/-- The compact block Casimir eigenvalue $`\sum_a \nu(a) (\nu(a) + 2\rho_K(a))` attached to a weight
+{lean}`ν`, signature {lean}`ε`, and ordering {lean}`l`. -/
 def glBlockCasimirEigenvalue {R : Type*} [CommRing R] {α : Type*} [LT α] [DecidableLT α]
     (l : n → α) (ε : n → Bool) (ν : n → R) : R :=
   ∑ a : n, ν a * (ν a + twoRhoOn l (fun a b ↦ ε a = ε b) a)
 
-/-- Unfolding lemma for `glBlockCasimirEigenvalue`. -/
+/-- Unfolding lemma for {name}`glBlockCasimirEigenvalue`. -/
 theorem glBlockCasimirEigenvalue_def {R : Type*} [CommRing R] {α : Type*} [LT α] [DecidableLT α]
     (l : n → α) (ε : n → Bool) (ν : n → R) :
     glBlockCasimirEigenvalue l ε ν =
@@ -185,8 +201,8 @@ section KHighestCasimir
 variable {R : Type*} [CommRing R] {n : Type*} [Fintype n] [DecidableEq n]
   {M : Type*} [AddCommGroup M] [Module R M]
 
-/-- Splitting `glRelationCasimir ρ r` into its diagonal, lower (`l b < l a`), and upper
-(`l a < l b`) parts when `l` is injective on `r`-related pairs. -/
+/-- Splitting {lean}`glRelationCasimir ρ r` into its diagonal, lower ($`l(b) < l(a)`), and upper
+($`l(a) < l(b)`) parts when {lean}`l` is injective on {lean}`r`-related pairs. -/
 private theorem glRelationCasimir_eq_sum_diag_add_lower_add_upper
     (ρ : Matrix n n R →ₗ⁅R⁆ Module.End R M) {α : Type*} [LinearOrder α] {l : n → α}
     {r : n → n → Prop} [DecidableRel r] (hl : ∀ a b, r a b → l a = l b → a = b) :
@@ -215,8 +231,9 @@ private theorem glRelationCasimir_eq_sum_diag_add_lower_add_upper
   · simp [heq]
   · simp [hgt, hgt.ne', hgt.not_gt]
 
-/-- For a symmetric relation `r`, the difference of the lower (`l b < l a`) and upper (`l a < l b`)
-parts of `glRelationCasimir ρ r` equals `∑ a, twoRhoOn l r a • ρ (E a a)`. -/
+/-- For a symmetric relation {lean}`r`, the difference of the lower ($`l(b) < l(a)`) and upper
+($`l(a) < l(b)`) parts of {lean}`glRelationCasimir ρ r` equals
+$`\sum_a \operatorname{twoRhoOn}(l, r, a) \cdot \rho(E_{aa})`. -/
 private theorem glRelationCasimir_lower_sub_upper
     (ρ : Matrix n n R →ₗ⁅R⁆ Module.End R M) {α : Type*} [LinearOrder α] {l : n → α}
     {r : n → n → Prop} [DecidableRel r] (hr : ∀ a b, r a b → r b a) :
@@ -248,8 +265,8 @@ private theorem glRelationCasimir_lower_sub_upper
         simp only [Finset.sum_sub_distrib, hswap fun a _ ↦ ρ (single a a 1),
           Finset.sum_const, twoRhoOn_def, sub_smul, natCast_zsmul]
 
-/-- Normal-ordering decomposition of `glRelationCasimir ρ r` for a symmetric relation `r` and an
-ordering map `l : n → α` that is injective on `r`-related pairs. -/
+/-- Normal-ordering decomposition of {lean}`glRelationCasimir ρ r` for a symmetric relation
+{lean}`r` and an ordering map $`l : n \to \alpha` that is injective on {lean}`r`-related pairs. -/
 theorem glRelationCasimir_eq_sum_diag_sq_add_sum_twoRhoOn_smul_add_two_nsmul
     (ρ : Matrix n n R →ₗ⁅R⁆ Module.End R M) {α : Type*} [LinearOrder α] {l : n → α}
     {r : n → n → Prop} [DecidableRel r] (hl : ∀ a b, r a b → l a = l b → a = b)
@@ -262,8 +279,9 @@ theorem glRelationCasimir_eq_sum_diag_sq_add_sum_twoRhoOn_smul_add_two_nsmul
     ← glRelationCasimir_lower_sub_upper ρ hr, two_nsmul]
   abel
 
-/-- Normal-ordering decomposition of `glRelationCasimir ρ r` for a symmetric irreflexive relation
-`r` (such as the noncompact relation `ε a ≠ ε b`): the diagonal sum vanishes. -/
+/-- Normal-ordering decomposition of {lean}`glRelationCasimir ρ r` for a symmetric irreflexive
+relation {lean}`r` (such as the noncompact relation $`\varepsilon a \ne \varepsilon b`): the
+diagonal sum vanishes. -/
 theorem glRelationCasimir_eq_sum_twoRhoOn_smul_add_two_nsmul_of_irrefl
     (ρ : Matrix n n R →ₗ⁅R⁆ Module.End R M) {α : Type*} [LinearOrder α] {l : n → α}
     {r : n → n → Prop} [DecidableRel r] (hl : ∀ a b, r a b → l a = l b → a = b)
@@ -274,9 +292,9 @@ theorem glRelationCasimir_eq_sum_twoRhoOn_smul_add_two_nsmul_of_irrefl
   rw [glRelationCasimir_eq_sum_diag_sq_add_sum_twoRhoOn_smul_add_two_nsmul ρ hl hr,
     Finset.filter_false_of_mem (fun a _ ↦ hirr a), Finset.sum_empty, zero_add]
 
-/-- For an ordering `l` injective on each block (`ε a = ε b`), the block Casimir operator
-`glBlockCasimir ρ ε` acts on a `K`-highest vector of weight `ν` by the scalar
-`glBlockCasimirEigenvalue l ε ν`. -/
+/-- For an ordering {lean}`l` injective on each block ($`\varepsilon a = \varepsilon b`), the block
+Casimir operator {lean}`glBlockCasimir ρ ε` acts on a $`K`-highest vector of weight {lean}`ν` by the
+scalar {lean}`glBlockCasimirEigenvalue l ε ν`. -/
 theorem IsKHighest.glBlockCasimir_apply {ρ : Matrix n n R →ₗ⁅R⁆ Module.End R M}
     {α : Type*} [LinearOrder α] {l : n → α} {ε : n → Bool}
     (hl : ∀ a b, ε a = ε b → l a = l b → a = b) {ν : n → R} {x : M}

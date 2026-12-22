@@ -10,31 +10,36 @@ public import TauCeti.Algebra.Lie.E6.DoubledMinuscule.AdmissibleLattice
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.SerrePresentation
 import TauCeti.Algebra.Lie.Weights.Faithful
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.Chevalley
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The doubled minuscule Chevalley datum of type E₆
 
-The graph-stable module `V(ϖ₁) ⊕ V(ϖ₆)` gives a full-weight Chevalley datum for the
-independently pinned rational type-E₆ Lie algebra. Its action is the existing doubled
-Serre representation pulled back through `DynkinType.serreLiftEquiv`. Its lattice is the
-existing integral coordinate lattice, and its weight lattice is the full weight lattice,
-with the fundamental weights as its chosen basis.
+The graph-stable module $`V(\varpi_1) \oplus V(\varpi_6)` gives a full-weight Chevalley datum for
+the independently pinned rational type-E₆ Lie algebra. Its action is the existing doubled Serre
+representation pulled back through
+{name (full := TauCeti.DynkinType.serreLiftEquiv)}`DynkinType.serreLiftEquiv`. Its lattice is the
+existing integral coordinate lattice, and its weight lattice is the full weight lattice, with the
+fundamental weights as its chosen basis.
 
-`chevalleyDatum` makes this represented module available to comparisons of Chevalley data.
-The positive and negative simple generators retain the doubled matrices, including the
-negative signs on the contragredient block. This construction does not identify its group
-scheme with any other group scheme.
+{forward (full := TauCeti.E6DoubledMinuscule.chevalleyDatum)}`chevalleyDatum` makes this represented
+module available to comparisons of Chevalley data. The positive and negative simple generators
+retain the doubled matrices, including the negative signs on the contragredient block. This
+construction does not identify its group scheme with any other group scheme.
 
-The construction uses `E6DoubledMinuscule.rep` and its admissibility theorem,
-`DynkinType.serreLiftEquiv`, and the splitting-Cartan faithfulness criterion
-`TauCeti.isFaithful_of_isFaithful_cartanSubalgebra`. Faithfulness is detected by the
-spanning doubled minuscule weights.
+The construction uses {name (full := TauCeti.E6DoubledMinuscule.rep)}`E6DoubledMinuscule.rep` and
+its admissibility theorem,
+{name (full := TauCeti.DynkinType.serreLiftEquiv)}`DynkinType.serreLiftEquiv`, and the
+splitting-Cartan faithfulness criterion {name}`TauCeti.isFaithful_of_isFaithful_cartanSubalgebra`.
+Faithfulness is detected by the spanning doubled minuscule weights.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, Plate V.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§18 and 27.
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapters 2–3.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, Plate V.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§18 and 27.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapters 2–3.
 -/
 
 public section
@@ -225,8 +230,8 @@ theorem pinnedRepresentation_kostantForm_mem_lattice
   rw [he, hh] at hm
   exact hm ▸ Subring.mem_map.mpr ⟨u, hu, rfl⟩
 
-/-- The full-weight Chevalley datum on `V(ϖ₁) ⊕ V(ϖ₆)`, with its coordinate lattice and
-fundamental-weight torus coordinates. -/
+/-- The full-weight Chevalley datum on $`V(\varpi_1) \oplus V(\varpi_6)`, with its coordinate
+lattice and fundamental-weight torus coordinates. -/
 -- Its carrier, lattice and dimension must compute for the dependent representation and
 -- basis equations to use the original coordinate module and lattice.
 @[expose] def chevalleyDatum : DynkinType.E6.ChevalleyDatum valid_E6 where

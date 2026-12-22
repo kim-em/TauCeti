@@ -10,23 +10,26 @@ public import Mathlib.Algebra.Lie.OfAssociative
 public import Mathlib.Data.Matrix.Basis
 
 import Mathlib.Tactic.NoncommRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Commutators of matrix units
 
 This file computes brackets of single-entry matrices over an arbitrary ring. The basic
-`Matrix.lie_single_single` formula gives the two possible compositions of matrix units. Its
+{forward}`Matrix.lie_single_single` formula gives the two possible compositions of matrix units. Its
 specializations express off-diagonal units and diagonal differences as commutators, and compute
-their brackets used in standard `sl₂` triples. The double-bracket identity
-`Matrix.lie_single_lie_single_of_ne` extracts one matrix entry, which is useful for studying
-ideals of matrix Lie algebras.
+their brackets used in standard $`sl_2` triples. The double-bracket identity
+{forward}`Matrix.lie_single_lie_single_of_ne` extracts one matrix entry, which is useful for
+studying ideals of matrix Lie algebras.
 
-These identities concern the underlying Lie ring, so they do not require commutative coefficients
-or a choice of scalar ring for a Lie algebra. Under any Lie homomorphism
-`f : Matrix n n K →ₗ⁅K⁆ A` into an associative `K`-algebra, `LieHom.map_single_mul_sub_mul`
-specializes `Matrix.lie_single_single` to the commutator `f Eₐb * f E_cd - f E_cd * f Eₐb`, and
-`LieHom.commute_map_single_sum_mul_single` shows that `f (Eᵢⱼ)` with `i, j ∈ S` commutes with the
-block Casimir sum `∑ a ∈ S, ∑ b ∈ S, f (Eₐb) * f (E_ba)`.
+These identities concern the underlying Lie ring, so they do not require commutative coefficients or
+a choice of scalar ring for a Lie algebra. Under any Lie homomorphism `f : Matrix n n K →ₗ⁅K⁆ A`
+into an associative $`K`-algebra, {forward}`LieHom.map_single_mul_sub_mul` specializes
+{forward}`Matrix.lie_single_single` to the commutator `f Eₐb * f E_cd - f E_cd * f Eₐb`, and
+{forward}`LieHom.commute_map_single_sum_mul_single` shows that $`f (E_{ij})` with $`i, j \in S`
+commutes with the block Casimir sum `∑ a ∈ S, ∑ b ∈ S, f (Eₐb) * f (E_ba)`.
 -/
 
 public section
@@ -60,7 +63,7 @@ theorem lie_single_single (a b i j : n) (c d : R) :
     · rw [single_mul_single_of_ne (h := hbi), single_mul_single_of_ne (h := hja)]
       simp [hbi, hja]
 
-/-- An off-diagonal matrix unit is a commutator: `Eᵢⱼ = ⁅Eᵢᵢ, Eᵢⱼ⁆` when `i ≠ j`. -/
+/-- An off-diagonal matrix unit is a commutator: `Eᵢⱼ = ⁅Eᵢᵢ, Eᵢⱼ⁆` when $`i \ne j`. -/
 theorem lie_single_self_single_of_ne {i j : n} (hij : i ≠ j) (c : R) :
     ⁅single i i (1 : R), single i j c⁆ = single i j c := by
   rw [LieRing.of_associative_ring_bracket, single_mul_single_same,
@@ -89,9 +92,9 @@ theorem lie_single_lie_single_of_ne {i j : n} (hij : i ≠ j) (x : Matrix n n R)
   rw [mul_assoc x, hsq]
   simp [two_mul, single_add, single_neg, sub_eq_add_neg]
 
-/-- In any associative `K`-algebra `A`, the commutator of the images of two matrix units under a
-Lie homomorphism `Matrix n n K →ₗ⁅K⁆ A` is `(if b = c then f (E a d) else 0) -
-(if d = a then f (E c b) else 0)`. -/
+/-- In any associative {lean}`K`-algebra {lean}`A`, the commutator of the images of two matrix units
+under a Lie homomorphism {lean}`Matrix n n K →ₗ⁅K⁆ A` is
+`(if b = c then f (E a d) else 0) - (if d = a then f (E c b) else 0)`. -/
 theorem _root_.LieHom.map_single_mul_sub_mul {K : Type*} [CommRing K] {n : Type*}
     [Fintype n] [DecidableEq n] {A : Type*} [Ring A] [Algebra K A] (f : Matrix n n K →ₗ⁅K⁆ A)
     (a b c d : n) :
@@ -102,8 +105,8 @@ theorem _root_.LieHom.map_single_mul_sub_mul {K : Type*} [CommRing K] {n : Type*
   rw [← LieRing.of_associative_ring_bracket, ← f.map_lie, Matrix.lie_single_single, map_sub]
   simp only [apply_ite f, map_zero, mul_one]
 
-/-- In any associative `K`-algebra `A`, the image `f (Eᵢⱼ)` of a matrix unit with `i, j ∈ S`
-commutes with the block Casimir sum `∑ a ∈ S, ∑ b ∈ S, f (Eₐb) * f (E_ba)`. -/
+/-- In any associative {lean}`K`-algebra {lean}`A`, the image $`f (E_{ij})` of a matrix unit with
+$`i, j \in S` commutes with the block Casimir sum `∑ a ∈ S, ∑ b ∈ S, f (Eₐb) * f (E_ba)`. -/
 theorem _root_.LieHom.commute_map_single_sum_mul_single {K : Type*} [CommRing K] {n : Type*}
     [Fintype n] [DecidableEq n] {A : Type*} [Ring A] [Algebra K A] (f : Matrix n n K →ₗ⁅K⁆ A)
     (S : Finset n) {i j : n} (hi : i ∈ S) (hj : j ∈ S) :

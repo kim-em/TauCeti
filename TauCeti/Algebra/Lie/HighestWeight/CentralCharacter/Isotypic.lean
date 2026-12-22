@@ -11,60 +11,68 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.CenterEigenspace
 import Mathlib.Algebra.Lie.CartanExists
 import Mathlib.LinearAlgebra.RootSystem.BaseExists
 import TauCeti.Algebra.Lie.HighestWeight.Decomposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The centre of `U(L)` on isotypic components
+# The centre of $`U(L)` on isotypic components
 
-Let `L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field `K` of
-characteristic zero, `H` a splitting Cartan subalgebra and `b` a base of its root system. The
-centre `Z(U(L))` of the universal enveloping algebra acts on every highest weight module of weight
-`lam` through the central character `chi_lam = TauCeti.vermaCentralCharacter b lam`. This file
-reads that statement on the isotypic components of an arbitrary module, and then, for a
-finite-dimensional module over an algebraically closed field, as a decomposition of the module
-under the centre.
+Let $`L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field $`K` of
+characteristic zero, $`H` a splitting Cartan subalgebra and $`b` a base of its root system. The
+centre $`Z(U(L))` of the universal enveloping algebra acts on every highest weight module of weight
+$`\mathit{lam}` through the central character $`\chi_{\mathit{lam}}`, defined as
+{name}`TauCeti.vermaCentralCharacter` applied to $`b` and $`\mathit{lam}`. This file reads that
+statement on the isotypic components of an arbitrary module, and then, for a finite-dimensional
+module over an algebraically closed field, as a decomposition of the module under the centre.
 
-* **The centre acts on the `L(lam)`-isotypic component by `chi_lam`**
-  (`TauCeti.isotypicComponent_irreducibleQuotient_le_centerEigenspace`): every Lie submodule
-  equivalent to `L(lam)` is a highest weight module of weight `lam`, so it lies in the centre
-  eigenspace `M_{chi_lam}` (`TauCeti.UniversalEnvelopingAlgebra.centerEigenspace`), and so does
-  their sum. No finite-dimensionality is needed. Consequently isotypic components whose central
-  characters differ are disjoint
-  (`TauCeti.disjoint_isotypicComponent_irreducibleQuotient_of_vermaCentralCharacter_ne`).
-* **The centre acts semisimply on a finite-dimensional module**
-  (`TauCeti.isInternal_centerEigenspace`): by Weyl's theorem such a module is a direct sum of
-  irreducible submodules, each a copy of some `L(lam)` with `lam` dominant integral, so it is the
-  sum of the centre eigenspaces `M_{chi_lam}` over dominant integral `lam`
-  (`TauCeti.iSup_centerEigenspace_vermaCentralCharacter_eq_top`). Centre eigenspaces for distinct
-  eigenvalue functions are independent, so the module is the internal direct sum of its centre
-  eigenspaces, and the only eigenvalue functions occurring are the central characters of dominant
-  integral weights (`TauCeti.exists_isDominantIntegral_eq_vermaCentralCharacter`).
+* *The centre acts on the $`L(\mathit{lam})`-isotypic component by $`\chi_{\mathit{lam}}`*
+  ({forward}`TauCeti.isotypicComponent_irreducibleQuotient_le_centerEigenspace`): every Lie
+  submodule equivalent to $`L(\mathit{lam})` is a highest weight module of weight $`\mathit{lam}`,
+  so it lies in the centre eigenspace $`M_{\chi_{\mathit{lam}}}`
+  ({name}`TauCeti.UniversalEnvelopingAlgebra.centerEigenspace`), and so does their sum. No
+  finite-dimensionality is needed. Consequently isotypic components whose central characters differ
+  are disjoint
+  ({forward}`TauCeti.disjoint_isotypicComponent_irreducibleQuotient_of_vermaCentralCharacter_ne`).
+* *The centre acts semisimply on a finite-dimensional module*
+  ({forward}`TauCeti.isInternal_centerEigenspace`): by Weyl's theorem such a module is a direct sum
+  of irreducible submodules, each a copy of some $`L(\mathit{lam})` with $`\mathit{lam}` dominant
+  integral, so it is the sum of the centre eigenspaces $`M_{\chi_{\mathit{lam}}}` over dominant
+  integral $`\mathit{lam}` ({forward}`TauCeti.iSup_centerEigenspace_vermaCentralCharacter_eq_top`).
+  Centre eigenspaces for distinct eigenvalue functions are independent, so the module is the
+  internal direct sum of its centre eigenspaces, and the only eigenvalue functions occurring are the
+  central characters of dominant integral weights
+  ({forward}`TauCeti.exists_isDominantIntegral_eq_vermaCentralCharacter`).
 
 This is the eigenspace-of-the-centre refinement of the isotypic decomposition
-`M ≅ ⨁ L(lam)^{m lam}` (`TauCeti.nonempty_lieModuleEquiv_directSum_irreducibleQuotient`): it groups
-the isotypic components by central character. Distinct dominant integral weights have distinct
-central characters, so the two decompositions coincide; that consequence of the Harish-Chandra
-orbit theorem is `TauCeti.centerEigenspace_vermaCentralCharacter_eq_isotypicComponent`.
+$`M \cong \bigoplus L(\mathit{lam})^{m(\mathit{lam})}`
+({name}`TauCeti.nonempty_lieModuleEquiv_directSum_irreducibleQuotient`): it groups the isotypic
+components by central character. Distinct dominant integral weights have distinct central
+characters, so the two decompositions coincide; that consequence of the Harish-Chandra orbit theorem
+is
+{name (scope := "TauCeti.Algebra.Lie.HighestWeight.CentralCharacter.Separation")}`TauCeti.centerEigenspace_vermaCentralCharacter_eq_isotypicComponent`.
 
 ## Main results
 
-* `TauCeti.IsHighestWeightVector.lieSpan_le_centerEigenspace`: the submodule generated by a
-  highest weight vector of weight `lam` lies in the centre eigenspace of `chi_lam`.
-* `TauCeti.centerEigenspace_irreducibleQuotient_eq_top`: the centre acts on `L(lam)` by
-  `chi_lam`.
-* `TauCeti.isotypicComponent_irreducibleQuotient_le_centerEigenspace`: **the centre acts on the
-  `L(lam)`-isotypic component of any module by `chi_lam`**.
-* `TauCeti.iSup_centerEigenspace_vermaCentralCharacter_eq_top`: a finite-dimensional module is
-  spanned by the centre eigenspaces of the central characters of dominant integral weights.
-* `TauCeti.isInternal_centerEigenspace`: a finite-dimensional module is the internal direct sum of
-  its centre eigenspaces.
-* `TauCeti.exists_isDominantIntegral_eq_vermaCentralCharacter`: every eigenvalue function with a
-  nonzero centre eigenspace in a finite-dimensional module is the central character of a dominant
-  integral weight.
+* {forward}`TauCeti.IsHighestWeightVector.lieSpan_le_centerEigenspace`: the submodule generated by a
+  highest weight vector of weight $`\mathit{lam}` lies in the centre eigenspace of
+  $`\chi_{\mathit{lam}}`.
+* {forward}`TauCeti.centerEigenspace_irreducibleQuotient_eq_top`: the centre acts on
+  $`L(\mathit{lam})` by $`\chi_{\mathit{lam}}`.
+* {forward}`TauCeti.isotypicComponent_irreducibleQuotient_le_centerEigenspace`: *the centre acts on
+  the $`L(\mathit{lam})`-isotypic component of any module by $`\chi_{\mathit{lam}}`*.
+* {forward}`TauCeti.iSup_centerEigenspace_vermaCentralCharacter_eq_top`: a finite-dimensional module
+  is spanned by the centre eigenspaces of the central characters of dominant integral weights.
+* {forward}`TauCeti.isInternal_centerEigenspace`: a finite-dimensional module is the internal direct
+  sum of its centre eigenspaces.
+* {forward}`TauCeti.exists_isDominantIntegral_eq_vermaCentralCharacter`: every eigenvalue function
+  with a nonzero centre eigenspace in a finite-dimensional module is the central character of a
+  dominant integral weight.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §23.2.
-* J. E. Humphreys, *Representations of Semisimple Lie Algebras in the BGG Category `O`*, §1.7.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §23.2.
+* J. E. Humphreys, _Representations of Semisimple Lie Algebras in the BGG Category $`O`_, §1.7.
 -/
 
 public section
@@ -87,8 +95,8 @@ section Isotypic
 
 variable [IsTriangularizable K H L] {b : (IsKilling.rootSystem H).Base} {lam : Dual K H} {v : M}
 
-/-- **The submodule generated by a highest weight vector of weight `lam` lies in the centre
-eigenspace of the central character `chi_lam`.** -/
+/-- *The submodule generated by a highest weight vector of weight {lean}`lam` lies in the centre
+eigenspace of the central character $`\chi_{\mathit{lam}}`.* -/
 theorem IsHighestWeightVector.lieSpan_le_centerEigenspace (hv : IsHighestWeightVector b lam v) :
     LieSubmodule.lieSpan K L {v} ≤ centerEigenspace K L M (vermaCentralCharacter b lam) :=
   lieSpan_le_centerEigenspace_iff.mpr fun _ hw z ↦ by
@@ -96,14 +104,16 @@ theorem IsHighestWeightVector.lieSpan_le_centerEigenspace (hv : IsHighestWeightV
     exact hv.representation_eq_vermaCentralCharacter_smul z
 
 variable (b lam) in
-/-- **The centre of `U(L)` acts on `L(lam)` by the central character `chi_lam`.** -/
+/-- *The centre of $`U(L)` acts on $`L(\mathit{lam})` by the central character
+$`\chi_{\mathit{lam}}`.* -/
 @[simp]
 theorem centerEigenspace_irreducibleQuotient_eq_top :
     centerEigenspace K L (irreducibleQuotient b lam) (vermaCentralCharacter b lam) = ⊤ :=
   top_le_iff.mp <| lieSpan_irreducibleQuotientGenerator_eq_top b lam ▸
     (isHighestWeightVector_irreducibleQuotientGenerator b lam).lieSpan_le_centerEigenspace
 
-/-- A Lie submodule equivalent to `L(lam)` lies in the centre eigenspace of `chi_lam`. -/
+/-- A Lie submodule equivalent to $`L(\mathit{lam})` lies in the centre eigenspace of
+$`\chi_{\mathit{lam}}`. -/
 theorem le_centerEigenspace_of_nonempty_lieModuleEquiv {P : LieSubmodule K L M}
     (e : Nonempty (P ≃ₗ⁅K,L⁆ irreducibleQuotient b lam)) :
     P ≤ centerEigenspace K L M (vermaCentralCharacter b lam) := by
@@ -116,14 +126,15 @@ theorem le_centerEigenspace_of_nonempty_lieModuleEquiv {P : LieSubmodule K L M}
   simpa using (P.incl.comp (e.symm : _ →ₗ⁅K,L⁆ P)).map_centerEigenspace_le _
     (LieSubmodule.mem_map_of_mem hw)
 
-/-- **The centre of `U(L)` acts on the `L(lam)`-isotypic component of any module by the central
-character `chi_lam`**: the isotypic component lies in the centre eigenspace of `chi_lam`. -/
+/-- *The centre of $`U(L)` acts on the $`L(\mathit{lam})`-isotypic component of any module by the
+central character $`\chi_{\mathit{lam}}`*: the isotypic component lies in the centre eigenspace of
+$`\chi_{\mathit{lam}}`. -/
 theorem isotypicComponent_irreducibleQuotient_le_centerEigenspace :
     isotypicComponent K L M (irreducibleQuotient b lam) ≤
       centerEigenspace K L M (vermaCentralCharacter b lam) :=
   (isotypicComponent_le_iff K L M _ _).mpr fun _ ↦ le_centerEigenspace_of_nonempty_lieModuleEquiv
 
-/-- **Isotypic components with distinct central characters are disjoint.** -/
+/-- *Isotypic components with distinct central characters are disjoint.* -/
 theorem disjoint_isotypicComponent_irreducibleQuotient_of_vermaCentralCharacter_ne
     {mu : Dual K H} (h : vermaCentralCharacter b lam ≠ vermaCentralCharacter b mu) :
     Disjoint (isotypicComponent K L M (irreducibleQuotient b lam))
@@ -139,10 +150,10 @@ section FiniteDimensional
 variable [IsAlgClosed K] [FiniteDimensional K M] (b : (IsKilling.rootSystem H).Base)
 
 variable (M) in
-/-- **A finite-dimensional module is spanned by the centre eigenspaces of the central characters
-of dominant integral weights.** By Weyl's theorem the module is the sum of its `L(lam)`-isotypic
-components over the dominant integral weights `lam`, and the centre acts on the `L(lam)`-isotypic
-component by `chi_lam`. -/
+/-- *A finite-dimensional module is spanned by the centre eigenspaces of the central characters of
+dominant integral weights.* By Weyl's theorem the module is the sum of its
+$`L(\mathit{lam})`-isotypic components over the dominant integral weights $`\mathit{lam}`, and the
+centre acts on the $`L(\mathit{lam})`-isotypic component by $`\chi_{\mathit{lam}}`. -/
 theorem iSup_centerEigenspace_vermaCentralCharacter_eq_top :
     ⨆ lam : {l : Dual K H // IsDominantIntegral b l},
       centerEigenspace K L M (vermaCentralCharacter b lam.val) = ⊤ :=
@@ -151,7 +162,7 @@ theorem iSup_centerEigenspace_vermaCentralCharacter_eq_top :
 
 open Classical in
 variable (M) in
-/-- **The centre of `U(L)` acts semisimply on a finite-dimensional module**: the module is the
+/-- *The centre of $`U(L)` acts semisimply on a finite-dimensional module*: the module is the
 internal direct sum of its centre eigenspaces. -/
 theorem isInternal_centerEigenspace :
     DirectSum.IsInternal fun χ : Subalgebra.center K U → K ↦
@@ -166,9 +177,9 @@ theorem isInternal_centerEigenspace :
   rw [← iSup_centerEigenspace_vermaCentralCharacter_eq_top M b]
   exact iSup_le fun lam ↦ le_iSup (fun χ ↦ centerEigenspace K L M χ) _
 
-/-- **The only eigenvalue functions of the centre on a finite-dimensional module are the central
-characters of dominant integral weights**: a nonzero centre eigenspace belongs to `chi_lam` for a
-dominant integral weight `lam`. -/
+/-- *The only eigenvalue functions of the centre on a finite-dimensional module are the central
+characters of dominant integral weights*: a nonzero centre eigenspace belongs to
+$`\chi_{\mathit{lam}}` for a dominant integral weight $`\mathit{lam}`. -/
 theorem exists_isDominantIntegral_eq_vermaCentralCharacter {χ : Subalgebra.center K U → K}
     (h : centerEigenspace K L M χ ≠ ⊥) :
     ∃ lam : Dual K H, IsDominantIntegral b lam ∧ χ = vermaCentralCharacter b lam := by

@@ -7,21 +7,23 @@ module
 
 public import TauCeti.Algebra.Lie.F4.ShortRoot.Quotient.Basis
 
+set_option doc.verso true
+
 /-!
 # Torus pinning for the modular F4 quotient
 
-The special character-lattice map sends a torus point `s` to
-`(s₃², s₂², s₁, s₀)`.  This file proves the corresponding character identity
+The special character-lattice map sends a torus point $`s` to
+$`(s_3^2, s_2^2, s_1, s_0)`.  This file proves the corresponding character identity
 and specializes it to the quotient basis: its long-root weight has the same
 character as the associated short-root weight after applying the special torus
 map.  The two Cartan coordinates have weight zero on both sides.
 
 ## References
 
-* R. Steinberg, *Endomorphisms of linear algebraic groups*, Memoirs AMS 80 (1968), §11, for the
-  special isogeny of type `F₄` and its effect on the character lattice.
-* R. W. Carter, *Simple Groups of Lie Type*, §12.3.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate VIII, for the root
+* R. Steinberg, _Endomorphisms of linear algebraic groups_, Memoirs AMS 80 (1968), §11, for the
+  special isogeny of type $`F_4` and its effect on the character lattice.
+* R. W. Carter, _Simple Groups of Lie Type_, §12.3.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate VIII, for the root
   coordinates and the simple-root numbering.
 -/
 

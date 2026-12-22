@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Carrier
 public import TauCeti.AlgebraicGeometry.GroupScheme.ClosedSubgroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed generators of the short-root G₂ carrier over 𝔽₃
@@ -23,24 +26,24 @@ extension preserves that surjectivity, without requiring flatness of ℤ → �
 the separately generated prime-field carrier preserves it as well.
 
 The integral root-coordinate calculation is from
-`TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.Basic`, and the weight-span theorem
-is from `TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.G2.ShortRootWeight`.
-The organization follows `TauCeti.Algebra.Lie.E7.Minuscule.ClosedGenerators`, using the general
-generated-subgroup closed-immersion criterion rather than a new presentation of the carrier.
+{module}`TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.Basic`, and the weight-span theorem
+is from {module}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.G2.ShortRootWeight`. The
+organization follows {module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.ClosedGenerators`, using the
+general generated-subgroup closed-immersion criterion rather than a new presentation of the carrier.
 
 ## Main declarations
 
-* `TauCeti.G2ShortRoot.PrimeField.generator_surjective`: each generating coordinate map is
+* {forward}`TauCeti.G2ShortRoot.PrimeField.generator_surjective`: each generating coordinate map is
   surjective.
-* `TauCeti.G2ShortRoot.PrimeField.isClosedImmersion_rootSubgroup`: the numbered root-subgroup
-  maps are closed immersions.
-* `TauCeti.G2ShortRoot.PrimeField.isClosedImmersion_weightTorus`: the weight-torus map is a
+* {forward}`TauCeti.G2ShortRoot.PrimeField.isClosedImmersion_rootSubgroup`: the numbered
+  root-subgroup maps are closed immersions.
+* {forward}`TauCeti.G2ShortRoot.PrimeField.isClosedImmersion_weightTorus`: the weight-torus map is a
   closed immersion.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §26.
-* R. W. Carter, *Simple Groups of Lie Type*, §§4.4 and 7.1.
+* J. E. Humphreys, _Linear Algebraic Groups_, §26.
+* R. W. Carter, _Simple Groups of Lie Type_, §§4.4 and 7.1.
 -/
 
 public section
@@ -51,7 +54,8 @@ open TauCeti.UniversalEnvelopingAlgebra
 namespace TauCeti.G2ShortRoot.PrimeField
 
 /-- Each reduced generating coordinate map is surjective: the four simple-root generators
-parametrize closed copies of `𝔾ₐ`, and the torus generator parametrizes a closed split torus. -/
+parametrize closed copies of $`\mathbb{G}_a`, and the torus generator parametrizes a closed split
+torus. -/
 theorem generator_surjective (j : (Fin 2 ⊕ Fin 2) ⊕ Unit) :
     Function.Surjective (generator j).hom := by
   rcases j with k | ⟨⟩
@@ -76,14 +80,14 @@ private theorem isClosedImmersion_eqToHom_comp_generator
     7 generator j (generator_surjective j)
 
 /-- Every numbered positive or negative simple-root map is a closed immersion into the
-short-root carrier over `𝔽₃`. -/
+short-root carrier over $`\mathbb{F}_3`. -/
 instance isClosedImmersion_rootSubgroup (k : Fin 2 ⊕ Fin 2) :
     IsClosedImmersion (rootSubgroup k).hom.hom.left := by
   rw [rootSubgroup_def]
   exact isClosedImmersion_eqToHom_comp_generator (.inl k) _
 
 /-- The rank-two weight-torus map is a closed immersion into the short-root carrier over
-`𝔽₃`. This asserts that it is a split torus subgroup, without asserting maximality. -/
+$`\mathbb{F}_3`. This asserts that it is a split torus subgroup, without asserting maximality. -/
 instance isClosedImmersion_weightTorus : IsClosedImmersion weightTorus.hom.hom.left := by
   rw [weightTorus_def]
   exact isClosedImmersion_eqToHom_comp_generator (.inr ()) _

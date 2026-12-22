@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.Lie.Graded.CompletedBCHGroup
 
+set_option doc.verso true
+
 /-!
 # Changing the positive degree function of a completed BCH group
 
@@ -16,13 +18,16 @@ with the finite-maximum cutoff modulus in each direction. It preserves exponenti
 products and commutes with completed maps. The comparison works over any commutative ring
 carrying a compatible rational scalar action on the Lie algebra.
 
-Scaling a cutoff function by a positive integer `c` identifies the new order-`k` truncation
-with the old order-`⌊k / c⌋` truncation.
+Scaling a cutoff function by a positive integer $`c` identifies the new order-$`k` truncation
+with the old order-$`\lfloor k / c\rfloor` truncation.
 
-Adapted from `Mei/Algebra/Lie/BCH/ChangeDegree.lean` in
+Adapted from [Mei/Algebra/Lie/BCH/ChangeDegree.lean][ChangeDegree] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
 Original notice: Copyright (c) 2026 Mei contributors. All rights reserved. Authors: Codex, Claude.
+
+[ChangeDegree]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Algebra/Lie/BCH/ChangeDegree.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -86,7 +91,7 @@ theorem changeDegreeEquiv_trans (hde : d.monoid = e.monoid) (hep : e.monoid = p.
     changeDegreeEquiv_apply, ← MonoidHom.comp_apply, ← GradedLieHom.completedMap_comp]
   exact DFunLike.congr_fun (GradedLieHom.completedMap_congr _ _ (by simp)) x
 
-/-- At order `k`, the comparison uses the truncated identity map from the source order
+/-- At order {lean}`k`, the comparison uses the truncated identity map from the source order
 given by the canonical cutoff modulus. -/
 @[simp]
 theorem projection_changeDegreeEquiv (h : d.monoid = e.monoid) (k : ℕ)
@@ -143,8 +148,8 @@ section Scale
 
 variable (c : ℕ) [NeZero c]
 
-/-- Projection after scaling uses the original order-`⌊k / c⌋` class, identified with
-the order-`k` class by the rational restriction of the scaled truncation equivalence. -/
+/-- Projection after scaling uses the original order-$`\lfloor k / c\rfloor` class, identified with
+the order-{lean}`k` class by the rational restriction of the scaled truncation equivalence. -/
 theorem projection_changeDegreeEquiv_scale (k : ℕ) (x : d.completedBCHGroup ℒ) :
     projection k (d.changeDegreeEquiv (d.scale c) ℒ (d.scale_monoid c).symm x) =
       BCHGroup.map ((d.truncatedScaleEquiv ℒ c k).toLieHom.restrictScalars ℚ)
@@ -154,8 +159,8 @@ theorem projection_changeDegreeEquiv_scale (k : ℕ) (x : d.completedBCHGroup �
       (PositiveDegreeMap.changeDegree_self_scale_modulus_le d c k),
     truncatedMap_changeDegree_scale]
 
-/-- Projection of the reverse scaling comparison to order `k` uses the scaled
-order-`c * k` class. -/
+/-- Projection of the reverse scaling comparison to order {lean}`k` uses the scaled
+order-$`c \cdot k` class. -/
 theorem projection_changeDegreeEquiv_scale_symm (k : ℕ)
     (x : (d.scale c).completedBCHGroup ℒ) :
     projection k ((d.scale c).changeDegreeEquiv d ℒ (d.scale_monoid c) x) =

@@ -10,31 +10,36 @@ public import TauCeti.Algebra.Lie.E6.DoubledMinuscule.Frobenius
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Root.Scheme
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Frobenius.Basic
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.OperatorCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Realization of the doubled minuscule Chevalley datum
 
-The Chevalley datum on the pinned rational E₆ Lie algebra and the represented doubled
-minuscule carrier define the same closed subgroup scheme of `GL₅₄` over `ℤ`. Their Lie-algebra
-inputs differ, but the twelve represented simple root operators on the integral coordinate
-lattice agree. Consequently their root-subgroup coordinate maps, and hence their defining
+The Chevalley datum on the pinned rational E₆ Lie algebra and the represented doubled minuscule
+carrier define the same closed subgroup scheme of $`\operatorname{GL}_{54}` over $`\mathbb{Z}`.
+Their Lie-algebra inputs differ, but the twelve represented simple root operators on the integral
+coordinate lattice agree. Consequently their root-subgroup coordinate maps, and hence their defining
 Hopf ideals, agree. The torus uses the same full weight lattice in both constructions.
 
-`chevalleyDatumPointsEquiv` identifies their points over every commutative ring without
-changing any matrix. It matches both signs of the simple root subgroups and the entire torus,
-is natural in the value ring, and intertwines the independently defined Frobenius maps.
-This is a realization of this particular datum, not an identification with the direct sum
-of all fundamental modules or an assertion of generation of all points by root subgroups.
+{forward (full := TauCeti.E6DoubledMinuscule.chevalleyDatumPointsEquiv)}`chevalleyDatumPointsEquiv`
+identifies their points over every commutative ring without changing any matrix. It matches both
+signs of the simple root subgroups and the entire torus, is natural in the value ring, and
+intertwines the independently defined Frobenius maps. This is a realization of this particular
+datum, not an identification with the direct sum of all fundamental modules or an assertion of
+generation of all points by root subgroups.
 
-The construction uses `E6DoubledMinuscule.chevalleyDatum`, its pinned generator equations,
-and the represented carrier's Kostant toral closure. The point-interface organization follows
-`TauCeti.Algebra.AlgebraicGroup.Chevalley.Geck.Realization`.
+The construction uses
+{name (full := TauCeti.E6DoubledMinuscule.chevalleyDatum)}`E6DoubledMinuscule.chevalleyDatum`, its
+pinned generator equations, and the represented carrier's Kostant toral closure. The point-interface
+organization follows {module -checked}`TauCeti.Algebra.AlgebraicGroup.Chevalley.Geck.Realization`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Corollary 5 to Theorem 4′.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1–2.
-* R. W. Carter, *Simple Groups of Lie Type*, §12.2.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Corollary 5 to Theorem 4′.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1–2.
+* R. W. Carter, _Simple Groups of Lie Type_, §12.2.
 -/
 
 public section
@@ -72,7 +77,7 @@ private theorem rootAction_eq (i : Fin DynkinType.E6.rank ⊕ Fin DynkinType.E6.
         (rationalSerreRepresentation_serreF i)) |>.symm
 
 /-- The pinned doubled minuscule datum and the represented carrier have the same integral
-Hopf ideal in `GL₅₄`. -/
+Hopf ideal in $`\operatorname{GL}_{54}`. -/
 theorem kostantToralDefiningIdeal_chevalleyDatum :
     kostantToralDefiningIdeal (DynkinType.E6.lieBasis valid_E6).rootGenerator
       (DynkinType.E6.lieBasis valid_E6).h chevalleyDatum.representation chevalleyDatum.lattice
@@ -94,7 +99,7 @@ theorem kostantToralDefiningIdeal_chevalleyDatum :
   exact kostantToralDefiningIdeal_eq_of_operator_eq _ _ _ _ _ _ _ _ _ _ _ _ _ rootAction_eq
 
 /-- The group scheme of the pinned doubled minuscule datum is the existing represented
-carrier over `ℤ`. -/
+carrier over $`\mathbb{Z}`. -/
 theorem chevalleyDatum_groupScheme : chevalleyDatum.groupScheme = groupScheme := by
   rw [ChevalleyDatum.groupScheme, kostantToralGroupScheme, kostantToralDefiningIdeal_chevalleyDatum,
     groupScheme_def]

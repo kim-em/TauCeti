@@ -9,45 +9,49 @@ public import TauCeti.Algebra.AlgebraicGroup.Borel.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Solvable.UpperTriangular
 public import TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.PointsFunctor
 public import TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.Positive.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The positive short-root F₄ subgroup over 𝔽₂ is a Borel candidate
 
-In the weight basis of the twenty-six-dimensional module, each raising generator `Eᵢ` sends a
+In the weight basis of the twenty-six-dimensional module, each raising generator $`E_i` sends a
 basis vector to a multiple of a basis vector of no larger index, and so does its divided square
-`Eᵢ⁽²⁾`, while the weight torus is diagonal. So the positive simple-root subgroups, whose points
-are `1 + u Eᵢ + u² Eᵢ⁽²⁾`, and the weight torus lie in the upper-triangular subgroup of `GL₂₆`, and
-hence so does the positive subgroup they generate. Its geometric points are therefore solvable.
+$`E_i^{(2)}`, while the weight torus is diagonal. So the positive simple-root subgroups, whose
+points are $`1 + u E_i + u^2 E_i^{(2)}`, and the weight torus lie in the upper-triangular subgroup
+of $`\operatorname{GL}_{26}`, and hence so does the positive subgroup they generate. Its geometric
+points are therefore solvable.
 
-Cut out inside the carrier's coordinate algebra, the positive subgroup is thus smooth,
-geometrically connected and geometrically solvable: it is a Borel candidate, and by
-`TauCeti.HopfIdeal.IsBorelCandidate.baseChange` it stays one on every geometric fiber. Maximality
-among Borel candidates is not asserted here, nor is any identification of the carrier with an
-independently pinned simply connected group scheme.
+Cut out inside the carrier's coordinate algebra, the positive subgroup is thus smooth, geometrically
+connected and geometrically solvable: it is a Borel candidate, and by
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Borel.BaseChange")}`TauCeti.HopfIdeal.IsBorelCandidate.baseChange`
+it stays one on every geometric fiber. Maximality among Borel candidates is not asserted here, nor
+is any identification of the carrier with an independently pinned simply connected group scheme.
 
 ## Main results
 
-* `TauCeti.F4ShortRoot.PrimeField.isUpperTriangular_rootSubgroupPoints_inl` and
-  `TauCeti.F4ShortRoot.PrimeField.isUpperTriangular_weightTorusPoints`: the positive generators
-  are upper triangular on points.
-* `TauCeti.F4ShortRoot.PrimeField.Positive.upperTriangular_le_definingIdeal`: the positive
-  subgroup lies in the upper-triangular subgroup of `GL₂₆`.
-* `TauCeti.F4ShortRoot.PrimeField.Positive.geometricallySolvablePoints_coordinateHopfAlgebra`: the
-  positive subgroup has solvable geometric points.
-* `TauCeti.F4ShortRoot.PrimeField.positiveDefiningIdeal`: the Hopf ideal of the positive subgroup
-  in the carrier's coordinate algebra.
-* `TauCeti.F4ShortRoot.PrimeField.isBorelCandidate_positiveDefiningIdeal`: the positive subgroup
-  is a Borel candidate of the carrier.
+* {forward}`TauCeti.F4ShortRoot.PrimeField.isUpperTriangular_rootSubgroupPoints_inl` and
+  {forward}`TauCeti.F4ShortRoot.PrimeField.isUpperTriangular_weightTorusPoints`: the positive
+  generators are upper triangular on points.
+* {forward}`TauCeti.F4ShortRoot.PrimeField.Positive.upperTriangular_le_definingIdeal`: the positive
+  subgroup lies in the upper-triangular subgroup of $`\operatorname{GL}_{26}`.
+* {forward}`TauCeti.F4ShortRoot.PrimeField.Positive.geometricallySolvablePoints_coordinateHopfAlgebra`:
+  the positive subgroup has solvable geometric points.
+* {forward}`TauCeti.F4ShortRoot.PrimeField.positiveDefiningIdeal`: the Hopf ideal of the positive
+  subgroup in the carrier's coordinate algebra.
+* {forward}`TauCeti.F4ShortRoot.PrimeField.isBorelCandidate_positiveDefiningIdeal`: the positive
+  subgroup is a Borel candidate of the carrier.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §§19 and 21.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 17.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§19 and 21.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 17.
 
-The argument follows the positive short-root type-`G₂` subgroup in
-`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Positive.Borel.Candidate`; the weight basis of the
-twenty-six-dimensional module is already ordered so that raising never increases the index, so no
-reordering is needed.
+The argument follows the positive short-root type-$`G_2` subgroup in
+{module -checked}`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Positive.Borel.Candidate`; the weight
+basis of the twenty-six-dimensional module is already ordered so that raising never increases the
+index, so no reordering is needed.
 -/
 
 public section
@@ -87,8 +91,8 @@ theorem isUpperTriangular_weightTorusPoints (A : Type v) [CommRing A] [Algebra (
 
 namespace Positive
 
-/-- **The positive subgroup is upper triangular**: the upper-triangular subgroup of `GL₂₆`
-contains it, which on Hopf ideals is the reverse inclusion. -/
+/-- *The positive subgroup is upper triangular*: the upper-triangular subgroup of
+$`\operatorname{GL}_{26}` contains it, which on Hopf ideals is the reverse inclusion. -/
 theorem upperTriangular_le_definingIdeal :
     GeneralLinear.UpperTriangular.definingHopfIdeal (ZMod 2) 26 ≤ definingIdeal := by
   rw [le_definingIdeal_iff]
@@ -123,8 +127,8 @@ theorem upperTriangular_le_definingIdeal :
     exact h
 
 open GeneralLinear.UpperTriangular in
-/-- **The positive subgroup has solvable geometric points**, since they embed into the
-upper-triangular point group of `GL₂₆`. -/
+/-- *The positive subgroup has solvable geometric points*, since they embed into the
+upper-triangular point group of $`\operatorname{GL}_{26}`. -/
 theorem geometricallySolvablePoints_coordinateHopfAlgebra :
     geometricallySolvablePointsCommHopfAlgProperty (ZMod 2) coordinateHopfAlgebra :=
   geometricallySolvablePointsCommHopfAlgProperty_of_surjective (ZMod 2)
@@ -152,10 +156,10 @@ theorem mem_positiveDefiningIdeal (x : finiteTypeCoordinateHopfAlgebra) :
     x ∈ positiveDefiningIdeal ↔ positiveRestriction.hom x = 0 :=
   HopfIdeal.mem_kerOfSurjective _ _
 
-/-- **The positive subgroup is a Borel candidate of the carrier**: smooth, geometrically
-connected, and with solvable geometric points. By
-`TauCeti.HopfIdeal.IsBorelCandidate.baseChange` it remains one after extension to any field of
-characteristic two. -/
+/-- *The positive subgroup is a Borel candidate of the carrier*: smooth, geometrically connected,
+and with solvable geometric points. By
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Borel.BaseChange")}`TauCeti.HopfIdeal.IsBorelCandidate.baseChange`
+it remains one after extension to any field of characteristic two. -/
 theorem isBorelCandidate_positiveDefiningIdeal :
     HopfIdeal.IsBorelCandidate (ZMod 2) finiteTypeCoordinateHopfAlgebra positiveDefiningIdeal := by
   -- The quotient is the positive subgroup's coordinate algebra.

@@ -10,80 +10,87 @@ public import TauCeti.Algebra.Lie.GeneralLinear.Restriction
 public import TauCeti.Algebra.Lie.GeneralLinear.Twist
 public import TauCeti.Algebra.Lie.GeneralLinear.Uniqueness
 public import TauCeti.Algebra.Lie.Submodule.Atom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The named irreducible `gl N`-module of a dominant weight
+# The named irreducible $`\operatorname{gl}(N)`-module of a dominant weight
 
-Let `K` be a field of characteristic zero. Every dominant integral weight `mu : Fin N → K` is the
-highest weight of a finite-dimensional irreducible `gl N K`-module, and that module is unique up to
-isomorphism. This file names it: `TauCeti.glIrreducible N mu`, the `L(mu)` of the general linear
-Lie algebra.
+Let $`K` be a field of characteristic zero. Every dominant integral weight
+$`\mu : \operatorname{Fin}(N) \to K` is the highest weight of a finite-dimensional irreducible
+$`\operatorname{gl}(N, K)`-module, and that module is unique up to isomorphism. This file names it:
+{forward}`TauCeti.glIrreducible` applied to $`N` and $`\mu`, the $`L(\mu)` of the general linear Lie
+algebra.
 
 ## The construction
 
 Both halves of the classification are already available, and the carrier is assembled from them.
-`TauCeti.exists_isGlHighestWeightVector_of_isGlDominantIntegral` realizes `mu` as the weight of a
-highest weight vector `v` in a finite-dimensional module, namely a trace twist of an exterior power
-of a standard module; `TauCeti.nonempty_lieModuleEquiv_of_isGlHighestWeightVector` says that an
-irreducible module carrying such a vector is determined by `mu`. What is missing between the two is
-that an irreducible one exists at all. The complete-reducibility API currently available in Tau Ceti
-applies to Killing-semisimple Lie algebras over algebraically closed fields, not directly to
-`gl N K`; this file instead uses a quotient construction available at the stated generality. The Lie
-submodule `v` generates is finite-dimensional, so its lattice of Lie submodules has a coatom, and
-`TauCeti.isIrreducible_quotient_iff_isCoatom` makes the quotient by that coatom irreducible, with
-the class of `v` a highest weight vector of weight `mu` still.
+{name}`TauCeti.exists_isGlHighestWeightVector_of_isGlDominantIntegral` realizes $`\mu` as the weight
+of a highest weight vector $`v` in a finite-dimensional module, namely a trace twist of an exterior
+power of a standard module; {name}`TauCeti.nonempty_lieModuleEquiv_of_isGlHighestWeightVector` says
+that an irreducible module carrying such a vector is determined by $`\mu`. What is missing between
+the two is that an irreducible one exists at all. The complete-reducibility API currently available
+in Tau Ceti applies to Killing-semisimple Lie algebras over algebraically closed fields, not
+directly to $`\operatorname{gl}(N, K)`; this file instead uses a quotient construction available at
+the stated generality. The Lie submodule $`v` generates is finite-dimensional, so its lattice of Lie
+submodules has a coatom, and {name}`TauCeti.isIrreducible_quotient_iff_isCoatom` makes the quotient
+by that coatom irreducible, with the class of $`v` a highest weight vector of weight $`\mu` still.
 
-This quotient route avoids requiring a separate complete-reducibility transfer from `sl N K` to
-the particular trace-twisted exterior-power module. Such a transfer can recover a submodule
-realization because the identity acts by one scalar there, but that result is not part of the
-available API used by this construction.
+This quotient route avoids requiring a separate complete-reducibility transfer from
+$`\operatorname{sl}(N, K)` to the particular trace-twisted exterior-power module. Such a transfer
+can recover a submodule realization because the identity acts by one scalar there, but that result
+is not part of the available API used by this construction.
 
-Two choices go into the carrier, the decomposition of `mu` as an antitone tuple of natural numbers
+Two choices go into the carrier, the decomposition of $`\mu` as an antitone tuple of natural numbers
 translated along the central direction and the coatom, and the construction singles out neither:
-both are made with `Classical.choice`, and nothing is claimed about which. The carrier is therefore
-characterized not by its construction but by
-`TauCeti.nonempty_lieModuleEquiv_glIrreducible`, which identifies it with *any* irreducible module
-carrying a highest weight vector of weight `mu`. Off the dominant weights the carrier is junk —
-still a finite-dimensional `gl N K`-module, but with no claim about it — as is usual for
-total-by-convention constructions.
+both are made with {name}`Classical.choice`, and nothing is claimed about which. The carrier is
+therefore characterized not by its construction but by
+{forward}`TauCeti.nonempty_lieModuleEquiv_glIrreducible`, which identifies it with _any_ irreducible
+module carrying a highest weight vector of weight $`\mu`. Off the dominant weights the carrier is
+junk — still a finite-dimensional $`\operatorname{gl}(N, K)`-module, but with no claim about it — as
+is usual for total-by-convention constructions.
 
 ## Main definitions
 
-* `TauCeti.glIrreducible N mu`: the named carrier `L(mu)`, with its `K`-module and `gl N K`-module
-  structures and its finite-dimensionality.
-* `TauCeti.glIrreducibleGenerator N mu`: its distinguished generator, the class of the chosen
-  highest weight vector. Like the carrier itself it depends on the two choices above, so what is
-  known of it is what the results below say.
+* {forward}`TauCeti.glIrreducible` applied to $`N` and $`\mu`: the named carrier $`L(\mu)`, with its
+  $`K`-module and $`\operatorname{gl}(N, K)`-module structures and its finite-dimensionality.
+* {forward}`TauCeti.glIrreducibleGenerator` applied to $`N` and $`\mu`: its distinguished generator,
+  the class of the chosen highest weight vector. Like the carrier itself it depends on the two
+  choices above, so what is known of it is what the results below say.
 
-The construction itself — the chosen decomposition of `mu`, the chosen highest weight vector, the
+The construction itself — the chosen decomposition of $`\mu`, the chosen highest weight vector, the
 Lie submodule it generates, the chosen coatom, and the lemmas about them — is private to this file
 and is no part of the interface. The data-carrying module instances transported from the quotient
-are marked `@[no_expose]`, which is what lets their bodies name those private constants.
+are marked {attr}`@[no_expose]`, which is what lets their bodies name those private constants.
 
 ## Main results
 
-* `TauCeti.isIrreducible_glIrreducible`: **`L(mu)` is irreducible** for dominant integral `mu`.
-* `TauCeti.isGlHighestWeightVector_glIrreducibleGenerator`, with its existential form
-  `TauCeti.exists_isGlHighestWeightVector_glIrreducible`: **its distinguished generator is a highest
-  weight vector of weight `mu` and generates the carrier**, which is what ties the carrier to its
-  name; `TauCeti.lieSpan_glIrreducibleGenerator_eq_top` states the generating property explicitly.
-* `TauCeti.weightSpace_glIrreducible_eq_span_singleton` and
-  `TauCeti.finrank_weightSpace_glIrreducible`: **the top weight space of `L(mu)` is its
-  distinguished generator line**, and therefore has dimension one.
-* `TauCeti.nonempty_lieModuleEquiv_glIrreducible`: **`L(mu)` is *the* irreducible of highest weight
-  `mu`**: every irreducible `gl N K`-module carrying a highest weight vector of weight `mu` is
-  isomorphic to it, and `TauCeti.finrank_glIrreducible_le` bounds its dimension by that of any
-  finite-dimensional module carrying such a vector.
-* `TauCeti.nonempty_lieModuleEquiv_glIrreducible_iff`: **the highest weight determines `L(mu)`**:
-  the carriers of distinct dominant integral weights are not isomorphic.
-* `TauCeti.isIrreducible_glIrreducible_restrict_sl`: **`L(mu)` stays irreducible on restriction to
-  `sl N K`**, over any characteristic-zero field: by
-  `TauCeti.one_lie_glIrreducible_eq_smul` the identity matrix acts by the explicit scalar
-  `∑ i, mu i`, so no algebraic closedness is needed to know that the centre acts by scalars.
+* {forward}`TauCeti.isIrreducible_glIrreducible`: *$`L(\mu)` is irreducible* for dominant integral
+  $`\mu`.
+* {forward}`TauCeti.isGlHighestWeightVector_glIrreducibleGenerator`, with its existential form
+  {forward}`TauCeti.exists_isGlHighestWeightVector_glIrreducible`: *its distinguished generator is a
+  highest weight vector of weight $`\mu` and generates the carrier*, which is what ties the carrier
+  to its name; {forward}`TauCeti.lieSpan_glIrreducibleGenerator_eq_top` states the generating
+  property explicitly.
+* {forward}`TauCeti.weightSpace_glIrreducible_eq_span_singleton` and
+  {forward}`TauCeti.finrank_weightSpace_glIrreducible`: *the top weight space of $`L(\mu)` is its
+  distinguished generator line*, and therefore has dimension one.
+* {forward}`TauCeti.nonempty_lieModuleEquiv_glIrreducible`: *$`L(\mu)` is _the_ irreducible of
+  highest weight $`\mu`*: every irreducible $`\operatorname{gl}(N, K)`-module carrying a highest
+  weight vector of weight $`\mu` is isomorphic to it, and
+  {forward}`TauCeti.finrank_glIrreducible_le` bounds its dimension by that of any finite-dimensional
+  module carrying such a vector.
+* {forward}`TauCeti.nonempty_lieModuleEquiv_glIrreducible_iff`: *the highest weight determines
+  $`L(\mu)`*: the carriers of distinct dominant integral weights are not isomorphic.
+* {forward}`TauCeti.isIrreducible_glIrreducible_restrict_sl`: *$`L(\mu)` stays irreducible on
+  restriction to $`\operatorname{sl}(N, K)`*, over any characteristic-zero field: by
+  {forward}`TauCeti.one_lie_glIrreducible_eq_smul` the identity matrix acts by the explicit scalar
+  $`\sum_i \mu(i)`, so no algebraic closedness is needed to know that the centre acts by scalars.
 
 ## References
 
-* R. Goodman, N. R. Wallach, *Symmetry, Representations, and Invariants*, GTM 255, §5.5.
+* R. Goodman, N. R. Wallach, _Symmetry, Representations, and Invariants_, GTM 255, §5.5.
 -/
 
 public section
@@ -113,13 +120,12 @@ private theorem exists_glCarrierData (K : Type u) [Field K] [CharZero K] {N : �
   · exact ⟨(fun _ => 0, 0), fun h => absurd h hmu⟩
 
 variable (K) in
-/-- **The decomposition of `mu` chosen to realize it as a highest weight**: an antitone tuple of
-natural numbers together with a scalar summing to `mu`, which
-`TauCeti.IsGlDominantIntegral.exists_antitone_natCast_add_const` supplies for a dominant `mu`.
-The decomposition is not unique, so one is chosen;
-for dominant weights its defining property follows from
-`TauCeti.exists_isGlHighestWeightVector_of_isGlDominantIntegral`. Off the dominant weights it is an
-unspecified choice about which nothing is claimed. -/
+/-- *The decomposition of {lean}`mu` chosen to realize it as a highest weight*: an antitone tuple of
+natural numbers together with a scalar summing to {lean}`mu`, which
+{name}`TauCeti.IsGlDominantIntegral.exists_antitone_natCast_add_const` supplies for a dominant
+{lean}`mu`. The decomposition is not unique, so one is chosen; for dominant weights its defining
+property follows from {name}`TauCeti.exists_isGlHighestWeightVector_of_isGlDominantIntegral`. Off
+the dominant weights it is an unspecified choice about which nothing is claimed. -/
 private noncomputable def glCarrierData (mu : Fin N → K) : (Fin N → ℕ) × K :=
   (exists_glCarrierData K mu).choose
 
@@ -133,22 +139,22 @@ private theorem exists_glCarrierVector (K : Type u) [Field K] [CharZero K] {N : 
   · exact ⟨0, fun h => absurd h hmu⟩
 
 variable (K) in
-/-- **The chosen highest weight vector of weight `mu`**, inside the trace-twisted Young wedge named
-by `TauCeti.glCarrierData`. For dominant `mu` it is a highest weight vector of weight `mu`
-(`isGlHighestWeightVector_glCarrierVector`). Off the dominant weights it is an unspecified choice
-about which nothing is claimed. -/
+/-- *The chosen highest weight vector of weight {lean}`mu`*, inside the trace-twisted Young wedge
+named by {name}`TauCeti.glCarrierData`. For dominant {lean}`mu` it is a highest weight vector of
+weight {lean}`mu` ({forward}`TauCeti.isGlHighestWeightVector_glCarrierVector`). Off the dominant
+weights it is an unspecified choice about which nothing is claimed. -/
 private noncomputable def glCarrierVector (mu : Fin N → K) :
     glTraceTwistedYoungWedge K (glCarrierData K mu).1 (glCarrierData K mu).2 :=
   (exists_glCarrierVector K mu).choose
 
-/-- **The chosen vector realizes a dominant `mu` as a highest weight.** -/
+/-- *The chosen vector realizes a dominant {lean}`mu` as a highest weight.* -/
 private theorem isGlHighestWeightVector_glCarrierVector (hmu : IsGlDominantIntegral mu) :
     IsGlHighestWeightVector mu (glCarrierVector K mu) :=
   (exists_glCarrierVector K mu).choose_spec hmu
 
 variable (K) in
-/-- **The highest weight module the chosen vector generates**, a finite-dimensional
-`gl N K`-module of which `L(mu)` is a quotient. -/
+/-- *The highest weight module the chosen vector generates*, a finite-dimensional
+$`\operatorname{gl}(N, K)`-module of which $`L(\mu)` is a quotient. -/
 private noncomputable def glCarrierSpan (mu : Fin N → K) :
     LieSubmodule K (Matrix (Fin N) (Fin N) K)
       (glTraceTwistedYoungWedge K (glCarrierData K mu).1 (glCarrierData K mu).2) :=
@@ -158,7 +164,7 @@ private noncomputable def glCarrierSpan (mu : Fin N → K) :
 private theorem glCarrierVector_mem_glCarrierSpan : glCarrierVector K mu ∈ glCarrierSpan K mu :=
   LieSubmodule.subset_lieSpan rfl
 
-/-- **Inside the module it generates, the chosen vector is again a highest weight vector.** -/
+/-- *Inside the module it generates, the chosen vector is again a highest weight vector.* -/
 private theorem isGlHighestWeightVector_glCarrierVector_mem (hmu : IsGlDominantIntegral mu) :
     IsGlHighestWeightVector mu
       (⟨glCarrierVector K mu, glCarrierVector_mem_glCarrierSpan⟩ : glCarrierSpan K mu) :=
@@ -182,28 +188,29 @@ private theorem exists_glCarrierCoatom (K : Type u) [Field K] [CharZero K] {N : 
   · exact ⟨⊥, fun h => absurd h hmu⟩
 
 variable (K) in
-/-- **The chosen maximal proper Lie submodule** of the module the chosen highest weight vector
-generates. It is a coatom of the lattice of Lie submodules for dominant `mu`
-(`isCoatom_glCarrierCoatom`). Off the dominant weights it is an unspecified choice about which
-nothing is claimed. -/
+/-- *The chosen maximal proper Lie submodule* of the module the chosen highest weight vector
+generates. It is a coatom of the lattice of Lie submodules for dominant {lean}`mu`
+({forward}`TauCeti.isCoatom_glCarrierCoatom`). Off the dominant weights it is an unspecified choice
+about which nothing is claimed. -/
 private noncomputable def glCarrierCoatom (mu : Fin N → K) :
     LieSubmodule K (Matrix (Fin N) (Fin N) K) (glCarrierSpan K mu) :=
   (exists_glCarrierCoatom K mu).choose
 
-/-- **The chosen submodule is a coatom**, for a dominant weight. -/
+/-- *The chosen submodule is a coatom*, for a dominant weight. -/
 private theorem isCoatom_glCarrierCoatom (hmu : IsGlDominantIntegral mu) :
     IsCoatom (glCarrierCoatom K mu) :=
   (exists_glCarrierCoatom K mu).choose_spec hmu
 
-/-- **The irreducible `gl N K`-module `L(mu)` of highest weight `mu`**, the quotient of the module
-generated by the chosen highest weight vector by the chosen maximal proper submodule of it.
+/-- *The irreducible $`\operatorname{gl}(N, K)`-module $`L(\mu)` of highest weight {lean}`mu`*, the
+quotient of the module generated by the chosen highest weight vector by the chosen maximal proper
+submodule of it.
 
-For a dominant integral `mu` this is irreducible (`TauCeti.isIrreducible_glIrreducible`), carries a
-highest weight vector of weight `mu`
-(`TauCeti.isGlHighestWeightVector_glIrreducibleGenerator`), and is thereby determined up to
-isomorphism (`TauCeti.nonempty_lieModuleEquiv_glIrreducible`). Off the dominant weights nothing is
-claimed of it; it is total in `mu` only so that statements about it need not carry dominance in
-their types. -/
+For a dominant integral {lean}`mu` this is irreducible
+({forward}`TauCeti.isIrreducible_glIrreducible`), carries a highest weight vector of weight
+{lean}`mu` ({forward}`TauCeti.isGlHighestWeightVector_glIrreducibleGenerator`), and is thereby
+determined up to isomorphism ({forward}`TauCeti.nonempty_lieModuleEquiv_glIrreducible`). Off the
+dominant weights nothing is claimed of it; it is total in {lean}`mu` only so that statements about
+it need not carry dominance in their types. -/
 def glIrreducible (N : ℕ) (mu : Fin N → K) : Type u :=
   glCarrierSpan K mu ⧸ glCarrierCoatom K mu
 
@@ -222,29 +229,29 @@ noncomputable instance : LieModule K (Matrix (Fin N) (Fin N) K) (glIrreducible N
   inferInstanceAs (LieModule K (Matrix (Fin N) (Fin N) K)
     (glCarrierSpan K mu ⧸ glCarrierCoatom K mu))
 
-/-- **`L(mu)` is finite-dimensional**, for every `mu`: it is a quotient of a submodule of an
+/-- *$`L(\mu)` is finite-dimensional*, for every {lean}`mu`: it is a quotient of a submodule of an
 exterior power of a finite-dimensional standard module. Dominance is needed only to know that it is
 not the zero module. -/
 instance finiteDimensional_glIrreducible : FiniteDimensional K (glIrreducible N mu) :=
   inferInstanceAs (FiniteDimensional K
     ((glCarrierSpan K mu) ⧸ (glCarrierCoatom K mu).toSubmodule))
 
-/-- **The distinguished generator of `L(mu)`**, the class of the chosen highest weight vector. It
+/-- *The distinguished generator of $`L(\mu)`*, the class of the chosen highest weight vector. It
 inherits the two choices the carrier is built from and is not canonical; what is known of it is
-`TauCeti.isGlHighestWeightVector_glIrreducibleGenerator`. -/
+{forward}`TauCeti.isGlHighestWeightVector_glIrreducibleGenerator`. -/
 noncomputable def glIrreducibleGenerator (N : ℕ) (mu : Fin N → K) : glIrreducible N mu :=
   LieSubmodule.Quotient.mk' (glCarrierCoatom K mu)
     ⟨glCarrierVector K mu, glCarrierVector_mem_glCarrierSpan⟩
 
 /-! ### The structure of the carrier -/
 
-/-- **`L(mu)` is irreducible**, for a dominant integral `mu`: it is the quotient of a Lie module by
-a coatom of its lattice of Lie submodules. -/
+/-- *$`L(\mu)` is irreducible*, for a dominant integral {lean}`mu`: it is the quotient of a Lie
+module by a coatom of its lattice of Lie submodules. -/
 theorem isIrreducible_glIrreducible (hmu : IsGlDominantIntegral mu) :
     LieModule.IsIrreducible K (Matrix (Fin N) (Fin N) K) (glIrreducible N mu) :=
   isIrreducible_quotient_iff_isCoatom.mpr (isCoatom_glCarrierCoatom hmu)
 
-/-- **The distinguished generator of `L(mu)` is a highest weight vector of weight `mu`**, the
+/-- *The distinguished generator of $`L(\mu)` is a highest weight vector of weight {lean}`mu`*, the
 statement that ties the carrier to its name. It is nonzero because the chosen vector generates the
 module being divided, so a proper submodule cannot contain it. -/
 theorem isGlHighestWeightVector_glIrreducibleGenerator (hmu : IsGlDominantIntegral mu) :
@@ -255,14 +262,14 @@ theorem isGlHighestWeightVector_glIrreducibleGenerator (hmu : IsGlDominantIntegr
     (eq_top_of_mem_of_lieSpan_singleton_eq_top hmem
       (lieSpan_singleton_eq_top_of_lieSpan_eq rfl))
 
-/-- **The distinguished highest weight vector generates `L(mu)`.** -/
+/-- *The distinguished highest weight vector generates $`L(\mu)`.* -/
 theorem lieSpan_glIrreducibleGenerator_eq_top (hmu : IsGlDominantIntegral mu) :
     LieSubmodule.lieSpan K (Matrix (Fin N) (Fin N) K) {glIrreducibleGenerator N mu} = ⊤ := by
   let _ := isIrreducible_glIrreducible (K := K) hmu
   exact lieSpan_singleton_eq_top_of_ne_zero
     (isGlHighestWeightVector_glIrreducibleGenerator (K := K) hmu).ne_zero
 
-/-- **The top weight space of `L(mu)` is its distinguished generator line.** -/
+/-- *The top weight space of $`L(\mu)` is its distinguished generator line.* -/
 theorem weightSpace_glIrreducible_eq_span_singleton (hmu : IsGlDominantIntegral mu) :
     weightSpace (glIrreducible N mu)
         ((glWeightEquiv K (Fin N) mu : Module.Dual K (diagonalCartan K (Fin N))) :
@@ -271,7 +278,7 @@ theorem weightSpace_glIrreducible_eq_span_singleton (hmu : IsGlDominantIntegral 
     (isGlHighestWeightVector_glIrreducibleGenerator hmu)
     (lieSpan_glIrreducibleGenerator_eq_top hmu)
 
-/-- **The top weight has multiplicity one in `L(mu)`.** -/
+/-- *The top weight has multiplicity one in $`L(\mu)`.* -/
 @[simp] theorem finrank_weightSpace_glIrreducible (hmu : IsGlDominantIntegral mu) :
     finrank K (weightSpace (glIrreducible N mu)
         ((glWeightEquiv K (Fin N) mu : Module.Dual K (diagonalCartan K (Fin N))) :
@@ -280,8 +287,8 @@ theorem weightSpace_glIrreducible_eq_span_singleton (hmu : IsGlDominantIntegral 
     (isGlHighestWeightVector_glIrreducibleGenerator hmu)
     (lieSpan_glIrreducibleGenerator_eq_top hmu)
 
-/-- **`L(mu)` carries a highest weight vector of weight `mu`**, the existential form of
-`TauCeti.isGlHighestWeightVector_glIrreducibleGenerator`. -/
+/-- *$`L(\mu)` carries a highest weight vector of weight {lean}`mu`*, the existential form of
+{name}`TauCeti.isGlHighestWeightVector_glIrreducibleGenerator`. -/
 theorem exists_isGlHighestWeightVector_glIrreducible (hmu : IsGlDominantIntegral mu) :
     ∃ v : glIrreducible N mu, IsGlHighestWeightVector mu v :=
   ⟨_, isGlHighestWeightVector_glIrreducibleGenerator hmu⟩
@@ -289,11 +296,12 @@ theorem exists_isGlHighestWeightVector_glIrreducible (hmu : IsGlDominantIntegral
 variable {M : Type*} [AddCommGroup M] [Module K M]
   [LieRingModule (Matrix (Fin N) (Fin N) K) M] [LieModule K (Matrix (Fin N) (Fin N) K) M]
 
-/-- **`L(mu)` is *the* irreducible of highest weight `mu`.** Any irreducible `gl N K`-module
-carrying a highest weight vector of weight `mu` is isomorphic to the carrier, so nothing is lost by
-naming one of them. `M` is not assumed finite-dimensional, the classification
-`TauCeti.nonempty_lieModuleEquiv_of_isGlHighestWeightVector` needing no finiteness; that `M` then
-*is* finite-dimensional is a consequence rather than a hypothesis. -/
+/-- *$`L(\mu)` is _the_ irreducible of highest weight {lean}`mu`.* Any irreducible
+$`\operatorname{gl}(N, K)`-module carrying a highest weight vector of weight {lean}`mu` is
+isomorphic to the carrier, so nothing is lost by naming one of them. {lean}`M` is not assumed
+finite-dimensional, the classification
+{name}`TauCeti.nonempty_lieModuleEquiv_of_isGlHighestWeightVector` needing no finiteness; that
+{lean}`M` then _is_ finite-dimensional is a consequence rather than a hypothesis. -/
 theorem nonempty_lieModuleEquiv_glIrreducible
     [LieModule.IsIrreducible K (Matrix (Fin N) (Fin N) K) M] {v : M}
     (hmu : IsGlDominantIntegral mu) (hv : IsGlHighestWeightVector mu v) :
@@ -302,8 +310,8 @@ theorem nonempty_lieModuleEquiv_glIrreducible
   nonempty_lieModuleEquiv_of_isGlHighestWeightVector hv
     (isGlHighestWeightVector_glIrreducibleGenerator hmu)
 
-/-- **The highest weight determines the carrier**: for dominant integral `mu` and `nu`, the
-carriers `L(mu)` and `L(nu)` are isomorphic exactly when `mu = nu`. -/
+/-- *The highest weight determines the carrier*: for dominant integral {lean}`mu` and {lean}`nu`,
+the carriers $`L(\mu)` and $`L(\nu)` are isomorphic exactly when {lean}`mu = nu`. -/
 theorem nonempty_lieModuleEquiv_glIrreducible_iff {nu : Fin N → K}
     (hmu : IsGlDominantIntegral mu) (hnu : IsGlDominantIntegral nu) :
     Nonempty (glIrreducible N mu ≃ₗ⁅K, Matrix (Fin N) (Fin N) K⁆ glIrreducible N nu) ↔
@@ -313,9 +321,9 @@ theorem nonempty_lieModuleEquiv_glIrreducible_iff {nu : Fin N → K}
   exact (isGlHighestWeightVector_glIrreducibleGenerator hnu).weight_eq_of_isIrreducible
     ((isGlHighestWeightVector_glIrreducibleGenerator hmu).congr e)
 
-/-- **`L(mu)` has the smallest dimension of the modules of highest weight `mu`**: any
-finite-dimensional `gl N K`-module carrying a highest weight vector of weight `mu` has at least the
-dimension of the carrier. -/
+/-- *$`L(\mu)` has the smallest dimension of the modules of highest weight {lean}`mu`*: any
+finite-dimensional $`\operatorname{gl}(N, K)`-module carrying a highest weight vector of weight
+{lean}`mu` has at least the dimension of the carrier. -/
 theorem finrank_glIrreducible_le [FiniteDimensional K M] {v : M}
     (hv : IsGlHighestWeightVector mu v) :
     finrank K (glIrreducible N mu) ≤ finrank K M :=
@@ -323,7 +331,7 @@ theorem finrank_glIrreducible_le [FiniteDimensional K M] {v : M}
   have := isIrreducible_glIrreducible (K := K) hmu
   finrank_le_of_isGlHighestWeightVector (isGlHighestWeightVector_glIrreducibleGenerator hmu) hv
 
-/-- **The identity matrix acts on `L(mu)` by the scalar `∑ i, mu i`.** -/
+/-- *The identity matrix acts on $`L(\mu)` by the scalar {lean}`∑ i, mu i`.* -/
 theorem one_lie_glIrreducible_eq_smul (hmu : IsGlDominantIntegral mu)
     (m : glIrreducible N mu) :
     ⁅(1 : Matrix (Fin N) (Fin N) K), m⁆ = (∑ i, mu i) • m := by
@@ -331,11 +339,12 @@ theorem one_lie_glIrreducible_eq_smul (hmu : IsGlDominantIntegral mu)
   exact forall_one_lie_eq_sum_smul_of_isGlHighestWeightVector
     (isGlHighestWeightVector_glIrreducibleGenerator (K := K) hmu) m
 
-/-- **`L(mu)` stays irreducible on restriction to `sl N K`**: the identity matrix acts on it by the
-scalar `∑ i, mu i` (`TauCeti.one_lie_glIrreducible_eq_smul`), so the centre of `gl N K` acts by
-scalars and the `sl N K`-submodules are already `gl N K`-submodules. The explicit scalar is what
-lets the statement hold over any characteristic-zero field, algebraic closedness being needed only
-where the scalar has to be produced by Schur's lemma. -/
+/-- *$`L(\mu)` stays irreducible on restriction to $`\operatorname{sl}(N, K)`*: the identity matrix
+acts on it by the scalar {lean}`∑ i, mu i` ({name}`TauCeti.one_lie_glIrreducible_eq_smul`), so the
+centre of $`\operatorname{gl}(N, K)` acts by scalars and the $`\operatorname{sl}(N, K)`-submodules
+are already $`\operatorname{gl}(N, K)`-submodules. The explicit scalar is what lets the statement
+hold over any characteristic-zero field, algebraic closedness being needed only where the scalar has
+to be produced by Schur's lemma. -/
 theorem isIrreducible_glIrreducible_restrict_sl (hmu : IsGlDominantIntegral mu) :
     LieModule.IsIrreducible K (LieAlgebra.SpecialLinear.sl (Fin N) K) (glIrreducible N mu) :=
   let _ := isIrreducible_glIrreducible (K := K) hmu

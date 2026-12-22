@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.Lie.D4.Tripled.Generated.StandardComodule
 public import TauCeti.Algebra.Lie.D4.Tripled.Generated.Smooth
 public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Faithful
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unipotent radical of the generated tripled type-D₄ subgroup
@@ -24,23 +27,23 @@ act trivially. Faithfulness identifies their defining ideal with the augmentatio
 
 This result concerns the subgroup generated over the field. It neither identifies that subgroup
 with the specialized integral toral closure nor with an independently pinned simply connected
-group of type `D₄`.
+group of type $`D_4`.
 
 ## Main results
 
-* `TauCeti.D4Tripled.eq_augmentation_of_isNormal_of_smoothUnipotent_generated`: normal smooth
-  unipotent closed subgroups of the generated group are trivial.
-* `TauCeti.D4Tripled.unipotentRadicalDefiningIdeal_generated_eq_augmentation`: its unipotent
-  radical is trivial.
+* {forward}`TauCeti.D4Tripled.eq_augmentation_of_isNormal_of_smoothUnipotent_generated`: normal
+  smooth unipotent closed subgroups of the generated group are trivial.
+* {forward}`TauCeti.D4Tripled.unipotentRadicalDefiningIdeal_generated_eq_augmentation`: its
+  unipotent radical is trivial.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §§19 and 26.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2 and II.2.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§19 and 26.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2 and II.2.
 
 The elimination argument follows
-`TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.Generated.UnipotentRadical`, using
-`TauCeti.HopfIdeal.eq_augmentation_of_isNormal_of_smoothUnipotent_of_isFaithful`.
+{module -checked}`TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.Generated.UnipotentRadical`,
+using {name}`TauCeti.HopfIdeal.eq_augmentation_of_isNormal_of_smoothUnipotent_of_isFaithful`.
 -/
 
 public section

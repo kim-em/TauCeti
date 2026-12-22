@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Lie.Graded.Ray.Basic
 public import TauCeti.Algebra.Lie.Graded.RestrictScalars
 
+set_option doc.verso true
+
 /-!
 # Gradings with abelian rays
 
@@ -15,11 +17,14 @@ A positive degree datum and a Lie grading have abelian rays if the Lie
 subalgebra on each supported primitive ray is abelian. This can be checked on
 pairs of homogeneous pieces, and it is inherited by degree truncations.
 
-Adapted from `Mei/Algebra/Lie/Graded/Ray.lean` in
+Adapted from [Mei/Algebra/Lie/Graded/Ray.lean][Ray] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
 Original notice: Copyright (c) 2026 Mei contributors. All rights reserved.
 Authors: Codex.
+
+[Ray]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Algebra/Lie/Graded/Ray.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section

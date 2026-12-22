@@ -7,39 +7,42 @@ module
 
 public import TauCeti.Algebra.Lie.D4.Tripled.Basic
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.MinusculeWeightTable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The admissible lattice in the tripled type-D4 representation
 
-This file reads the rational extension of the integral `24`-dimensional tripled representation of
-the type-`D₄` Serre presentation, and the admissibility of its coordinate `ℤ`-lattice for the
-Serre Kostant form, off the minuscule weight table `TauCeti.D4Tripled.weightTable`, where they are
-proved for an arbitrary table.
+This file reads the rational extension of the integral $`24`-dimensional tripled representation of
+the type-$`D_4` Serre presentation, and the admissibility of its coordinate $`\mathbb{Z}`-lattice
+for the Serre Kostant form, off the minuscule weight table {name}`TauCeti.D4Tripled.weightTable`,
+where they are proved for an arbitrary table.
 
 Thus the tripled coordinate lattice is an admissible lattice for the explicit Serre-generator
-Kostant form. Its weights already span the full type-`D₄` character lattice by
-`TauCeti.DynkinType.span_range_d4TripledWeight_eq_top`. Together, these are the lattice inputs
-needed to construct the tripled type-`D₄` Chevalley carrier.
+Kostant form. Its weights already span the full type-$`D_4` character lattice by
+{name}`TauCeti.DynkinType.span_range_d4TripledWeight_eq_top`. Together, these are the lattice inputs
+needed to construct the tripled type-$`D_4` Chevalley carrier.
 
 ## Main declarations
 
-* `TauCeti.D4Tripled.rep`: the rational representation of the universal enveloping algebra.
-* `TauCeti.D4Tripled.isSl2Triple_rep_serreRootGenerator`: the represented generators at every
-  node form an `sl₂` triple.
-* `TauCeti.D4Tripled.rep_serreRootGenerator_inl_latticeBasis_eq_sum` and
-  `TauCeti.D4Tripled.rep_serreRootGenerator_inr_latticeBasis_eq_sum`: the represented root
+* {forward}`TauCeti.D4Tripled.rep`: the rational representation of the universal enveloping algebra.
+* {forward}`TauCeti.D4Tripled.isSl2Triple_rep_serreRootGenerator`: the represented generators at
+  every node form an $`sl_2` triple.
+* {forward}`TauCeti.D4Tripled.rep_serreRootGenerator_inl_latticeBasis_eq_sum` and
+  {forward}`TauCeti.D4Tripled.rep_serreRootGenerator_inr_latticeBasis_eq_sum`: the represented root
   generators act on the lattice basis by the raising and lowering matrices.
-* `TauCeti.D4Tripled.lattice`: the coordinate `ℤ`-lattice in the rational module.
-* `TauCeti.D4Tripled.rep_kostantForm_mem_lattice`: the generic Kostant form preserves the
+* {forward}`TauCeti.D4Tripled.lattice`: the coordinate $`\mathbb{Z}`-lattice in the rational module.
+* {forward}`TauCeti.D4Tripled.rep_kostantForm_mem_lattice`: the generic Kostant form preserves the
   lattice.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IV.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§26--27.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1--2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IV.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§26--27.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1--2.
 * The rational representation and admissibility results specialize
-  `TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.MinusculeWeightTable`.
+  {module}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.MinusculeWeightTable`.
 -/
 
 public section
@@ -71,8 +74,8 @@ theorem isNilpotent_rep_serreRootGenerator (k : Fin 4 ⊕ Fin 4) :
       (TauCeti.serreRootGenerator weightTable.cartanMatrix k))) :=
   weightTable.isNilpotent_rep_serreRootGenerator k
 
-/-- The represented Cartan, positive, and negative Serre generators at every node form an `sl₂`
-triple: each simple-coroot coordinate takes the value `-1` on some tripled weight. -/
+/-- The represented Cartan, positive, and negative Serre generators at every node form an $`sl_2`
+triple: each simple-coroot coordinate takes the value $`-1` on some tripled weight. -/
 theorem isSl2Triple_rep_serreRootGenerator (i : Fin 4) :
     _root_.IsSl2Triple
       (rep (_root_.UniversalEnvelopingAlgebra.ι ℚ (TauCeti.serreH ℚ weightTable.cartanMatrix i)))
@@ -86,7 +89,7 @@ theorem isSl2Triple_rep_serreRootGenerator (i : Fin 4) :
 
 /-! ## The admissible coordinate lattice -/
 
-/-- The coordinate `ℤ`-lattice in the rational tripled module. -/
+/-- The coordinate $`\mathbb{Z}`-lattice in the rational tripled module. -/
 noncomputable def lattice : Submodule ℤ (Fin 24 → ℚ) :=
   TauCeti.coordinateLattice (Fin 24)
 
@@ -137,7 +140,7 @@ theorem rep_serreRootGenerator_inr_latticeBasis_eq_sum (i : Fin 4) (s : Fin 24) 
     weightTable.rep_serreRootGenerator_inr_coordinateLatticeBasis_eq_sum i s
 
 /-- The tripled coordinate lattice is stable under the generic Kostant form built from the
-type-`D₄` Serre generators. This is the form consumed by the carrier and base-change APIs. -/
+type-$`D_4` Serre generators. This is the form consumed by the carrier and base-change APIs. -/
 theorem rep_kostantForm_mem_lattice
     (u : _root_.UniversalEnvelopingAlgebra ℚ
       (Matrix.ToLieAlgebra ℚ weightTable.cartanMatrix))

@@ -11,23 +11,26 @@ import TauCeti.Algebra.BigOperators.Group.List
 import TauCeti.Algebra.BigOperators.Intervals
 import TauCeti.Algebra.BigOperators.Ring.List
 import TauCeti.RingTheory.Ideal.Quotient.Nilpotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dynkin's formula for the universal BCH element
 
-The BCH element of class at most `c` is the Lie polynomial obtained by expanding
-the finite logarithm of `exp X * exp Y` into words, retaining word lengths at
-most `c`, and replacing each word by its right-normed bracket divided by its
+The BCH element of class at most $`c` is the Lie polynomial obtained by expanding
+the finite logarithm of $`\exp X \cdot \exp Y` into words, retaining word lengths at
+most $`c`, and replacing each word by its right-normed bracket divided by its
 length. This gives Dynkin's formula at every cutoff, including cutoff zero.
 
-In the free Lie algebra on two generators over `ℚ`,
-`TauCeti.FreeLieAlgebra.coe_bchTerm_eq_sum_rightNormedBracket` gives the homogeneous term
-of degree `n` by retaining exactly the words of length `n`. By
-`TauCeti.FreeLieAlgebra.decompose_eq_bchTerm`, this term is the degree-`n` projection of
-any representative of the BCH element at cutoff `n`.
+In the free Lie algebra on two generators over $`\mathbb{Q}`,
+{forward}`TauCeti.FreeLieAlgebra.coe_bchTerm_eq_sum_rightNormedBracket` gives the homogeneous term
+of degree $`n` by retaining exactly the words of length $`n`. By
+{name}`TauCeti.FreeLieAlgebra.decompose_eq_bchTerm`, this term is the degree-$`n` projection of
+any representative of the BCH element at cutoff $`n`.
 
 The proof uses the Dynkin–Specht–Wever identity in
-`TauCeti.Algebra.Lie.Free.Dynkin.Basic` to normalize bracketing on the Lie image.
+{module}`TauCeti.Algebra.Lie.Free.Dynkin.Basic` to normalize bracketing on the Lie image.
 For the classical formula, see E. B. Dynkin, *Calculation of the coefficients in the
 Campbell–Hausdorff formula* (1947), and N. Bourbaki, *Lie Groups and Lie Algebras,
 Chapters 1–3*, Springer (1989), Chapter II, §6.
@@ -162,10 +165,10 @@ private theorem truncatedDynkinBracketing_word (c : ℕ) (w : List (Fin 2)) :
     simpa only [Algebra.algebraMap_self, RingHom.id_apply] using
       truncatedDynkinBracketing_list_prod_mul_ι_of (R := ℚ) (Fin 2) c s w
 
-/-- Dynkin's formula for the universal BCH element at cutoff `c`.
-Each sequence of `j` nonempty blocks spells the word `X^r₁ Y^s₁ ⋯ X^rⱼ Y^sⱼ`.
-A word of length `d ≤ c` contributes its right-normed bracket with weight
-`(-1)^(j + 1) / (j * d * ∏ i, (rᵢ! * sᵢ!))`. -/
+/-- Dynkin's formula for the universal BCH element at cutoff {lean}`c`.
+Each sequence of $`j` nonempty blocks spells the word $`X^r_1 Y^s_1 \cdots X^r_j Y^s_j`.
+A word of length $`d \le c` contributes its right-normed bracket with weight
+$`\frac{(-1)^{j + 1}}{j \cdot d \cdot \prod_i (r_i! \cdot s_i!)}`. -/
 theorem bchElement_eq_sum_rightNormedBracket (c : ℕ) :
     bchElement c = LieSubmodule.Quotient.mk
       (∑ j ∈ Icc 1 c, ((-1 : ℚ) ^ (j + 1) / j) •
@@ -207,10 +210,10 @@ private theorem ite_smul_rightNormedBracket_mem_homogeneousSubmodule
         (wt := fun _ => 1) (of_mem_homogeneousSubmodule_one ℚ)
         ((i :: w).getLastD d) (i :: w).dropLast
 
-/-- Dynkin's formula for the degree-`n` term of the formal Baker–Campbell–Hausdorff series.
-For `1 ≤ j ≤ n`, each sequence of `j` nonempty blocks `X^rᵢ Y^sᵢ` of total length `n` contributes
-the right-normed bracket of the word with weight `(-1)^(j + 1) / (j * n * ∏ i, (rᵢ! * sᵢ!))`.
-The sum is empty at `n = 0`. -/
+/-- Dynkin's formula for the degree-{lean}`n` term of the formal Baker–Campbell–Hausdorff series.
+For $`1 \le j \le n`, each sequence of $`j` nonempty blocks $`X^r_i Y^s_i` of total length {lean}`n`
+contributes the right-normed bracket of the word with weight
+$`\frac{(-1)^{j + 1}}{j \cdot n \cdot \prod_i (r_i! \cdot s_i!)}`. The sum is empty at $`n = 0`. -/
 theorem coe_bchTerm_eq_sum_rightNormedBracket (n : ℕ) :
     (bchTerm n : F) =
       ∑ j ∈ Icc 1 n, ((-1 : ℚ) ^ (j + 1) / j) •

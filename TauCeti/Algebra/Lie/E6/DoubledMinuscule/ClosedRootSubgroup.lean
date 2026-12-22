@@ -6,6 +6,8 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.E6.DoubledMinuscule.BaseChange
+
+set_option doc.verso true
 public import
   TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.RootInToral
 
@@ -46,9 +48,9 @@ a pinned Chevalley--Demazure group scheme, or that the `E₆` diagram symmetry a
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §26.
-* R. W. Carter, *Simple Groups of Lie Type*, §§4.4 and 12.2.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.2.
+* J. E. Humphreys, _Linear Algebraic Groups_, §26.
+* R. W. Carter, _Simple Groups of Lie Type_, §§4.4 and 12.2.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.2.
 * The declaration order and proof organization follow
   `TauCeti/Algebra/Lie/E6/Minuscule/ClosedRootSubgroup.lean`, the same argument on the
   `27`-dimensional minuscule carrier.
@@ -136,8 +138,8 @@ private theorem rep_serreRootGenerator_sq_apply_matrixBasis (k : Fin 6 ⊕ Fin 6
 
 /-! ## Closed root-subgroup morphisms -/
 
-/-- **The coordinate morphism of every numbered doubled type-`E₆` minuscule root subgroup is
-surjective.** The selected minuscule-weight edge has coefficient one, so a single matrix
+/-- *The coordinate morphism of every numbered doubled type-`E₆` minuscule root subgroup is
+surjective.* The selected minuscule-weight edge has coefficient one, so a single matrix
 coordinate recovers the additive parameter. -/
 theorem rootSubgroupCoordinateMap_surjective (k : Fin 6 ⊕ Fin 6) :
     Function.Surjective
@@ -176,8 +178,8 @@ theorem rootSubgroupToBaseChangeCoordinateMap_surjective
       (rootSubgroupIntegralCoordinateMap_surjective k)).comp
       (ConcreteCategory.bijective_of_isIso (baseChangeCoordinateIso A).hom).2)
 
-/-- **Every numbered root-subgroup map into the doubled type-`E₆` minuscule carrier is a closed
-immersion.** Its scheme-theoretic image is therefore a closed copy of `𝔾ₐ`, as a pinning requires
+/-- *Every numbered root-subgroup map into the doubled type-`E₆` minuscule carrier is a closed
+immersion.* Its scheme-theoretic image is therefore a closed copy of `𝔾ₐ`, as a pinning requires
 of its root subgroups. -/
 instance isClosedImmersion_rootSubgroup (k : Fin 6 ⊕ Fin 6) :
     IsClosedImmersion (rootSubgroup k).hom.hom.left := by
@@ -194,8 +196,8 @@ monomorphism. -/
 theorem mono_rootSubgroup (k : Fin 6 ⊕ Fin 6) : Mono (rootSubgroup k) :=
   Grp.mono_of_mono_left (rootSubgroup k)
 
-/-- **A numbered doubled type-`E₆` minuscule root subgroup as a closed subgroup scheme of the
-carrier.** -/
+/-- *A numbered doubled type-`E₆` minuscule root subgroup as a closed subgroup scheme of the
+carrier.* -/
 noncomputable def rootSubgroupClosedSubgroup (k : Fin 6 ⊕ Fin 6) :
     ClosedSubgroupScheme groupScheme :=
   ClosedSubgroupScheme.mk (rootSubgroup k)

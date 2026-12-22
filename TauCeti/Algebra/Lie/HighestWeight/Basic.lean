@@ -10,94 +10,102 @@ public import TauCeti.Algebra.Lie.Weights.Borel
 import TauCeti.Algebra.Lie.Weights.Eigenvector
 import TauCeti.Algebra.Lie.Weights.Root.String
 public import TauCeti.Algebra.Lie.Weights.Integrality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Highest weight vectors and dominant integral weights
 
-Let `L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field of
-characteristic zero, let `H` be a splitting Cartan subalgebra and let `b` be a base of the root
-system `LieAlgebra.IsKilling.rootSystem H`, so that the nilradicals and the Borel subalgebra of
-`TauCeti/Algebra/Lie/Weights/Borel.lean` are available. This file introduces the two notions the
-classification of the finite-dimensional irreducible modules is stated with, and proves the
-implication between them that the rank-one theory already supplies.
+Let $`L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field of
+characteristic zero, let $`H` be a splitting Cartan subalgebra and let $`b` be a base of the root
+system {name}`LieAlgebra.IsKilling.rootSystem` of $`H`, so that the nilradicals and the Borel
+subalgebra of {module}`TauCeti.Algebra.Lie.Weights.Borel` are available. This file introduces the
+two notions the classification of the finite-dimensional irreducible modules is stated with, and
+proves the implication between them that the rank-one theory already supplies.
 
-A vector `v` of an `L`-module `M` is a **highest weight vector of weight `lam`** when it is
-nonzero, when the Cartan subalgebra acts on it through the linear form `lam`, and when the whole
-positive nilradical `n⁺` annihilates it (`TauCeti.IsHighestWeightVector`). A linear form
-`lam : Module.Dual K H` is **dominant integral** when its value on each simple coroot is a natural
-number (`TauCeti.IsDominantIntegral`).
+A vector $`v` of an $`L`-module $`M` is a *highest weight vector of weight $`\mathrm{lam}`* when it
+is nonzero, when the Cartan subalgebra acts on it through the linear form $`\mathrm{lam}`, and when
+the whole positive nilradical $`n^+` annihilates it ({forward}`TauCeti.IsHighestWeightVector`). A
+linear form $`\mathrm{lam}` in {name}`Module.Dual`, the $`K`-linear dual of $`H`, is *dominant
+integral* when its value on each simple coroot is a natural number
+({forward}`TauCeti.IsDominantIntegral`).
 
-The main theorem is `TauCeti.IsHighestWeightVector.isDominantIntegral`: the weight of a highest
-weight vector in a *finite-dimensional* module is dominant integral. The proof is the rank-one
-reduction, one simple root at a time. A simple root `αᵢ` is positive, so the root space `Lαᵢ`
-annihilates `v`, and `v` is an eigenvector of `αᵢ^∨` with eigenvalue `lam (αᵢ^∨)`; that is exactly
-the hypothesis of
-`TauCeti.exists_nat_of_lie_coroot_eq_smul_of_forall_rootSpace_lie_eq_zero`, which produces the
-natural number through the `sl₂` triple of `αᵢ`. Dominance then propagates from the simple coroots
-to all the positive ones by pure root-system combinatorics
-(`TauCeti.IsDominantIntegral.exists_nat_apply_coroot`), a positive coroot being a natural
+The main theorem is {forward}`TauCeti.IsHighestWeightVector.isDominantIntegral`: the weight of a
+highest weight vector in a _finite-dimensional_ module is dominant integral. The proof is the
+rank-one reduction, one simple root at a time. A simple root $`\alpha_i` is positive, so the root
+space $`L_{\alpha_i}` annihilates $`v`, and $`v` is an eigenvector of $`\alpha_i^\vee` with
+eigenvalue $`\mathrm{lam}(\alpha_i^\vee)`; that is exactly the hypothesis of
+{name}`TauCeti.exists_nat_of_lie_coroot_eq_smul_of_forall_rootSpace_lie_eq_zero`, which produces the
+natural number through the $`sl_2` triple of $`\alpha_i`. Dominance then propagates from the simple
+coroots to all the positive ones by pure root-system combinatorics
+({forward}`TauCeti.IsDominantIntegral.exists_nat_apply_coroot`), a positive coroot being a natural
 combination of the simple coroots.
 
 ## Main definitions
 
-* `TauCeti.IsHighestWeightVector b lam v`: `v` is nonzero, `H` acts on it by `lam`, and the
-  positive nilradical of `b` annihilates it.
-* `TauCeti.IsHighestWeightVector.weight`: the weight of `M` that a highest weight vector exhibits.
-* `TauCeti.IsDominantIntegral b lam`: the value of `lam` on every simple coroot is a natural
-  number.
+* {forward}`TauCeti.IsHighestWeightVector` applied to $`b`, $`\mathrm{lam}` and $`v`: $`v` is
+  nonzero, $`H` acts on it by $`\mathrm{lam}`, and the positive nilradical of $`b` annihilates it.
+* {forward}`TauCeti.IsHighestWeightVector.weight`: the weight of $`M` that a highest weight vector
+  exhibits.
+* {forward}`TauCeti.IsDominantIntegral` applied to $`b` and $`\mathrm{lam}`: the value of
+  $`\mathrm{lam}` on every simple coroot is a natural number.
 
 ## Main results
 
-* `TauCeti.rootSystem_coroot'_apply`: the coroot functional of the abstract root-pairing API is
-  evaluation at the coroot, the dictionary through which the general root-system results apply to
-  dominance and integrality here.
+* {forward}`TauCeti.rootSystem_coroot'_apply`: the coroot functional of the abstract root-pairing
+  API is evaluation at the coroot, the dictionary through which the general root-system results
+  apply to dominance and integrality here.
 
-* `TauCeti.isHighestWeightVector_iff_forall_rootSpace`: it is enough to check that each *positive
-  root space* annihilates `v`, the positive nilradical being spanned by them.
-* `TauCeti.isHighestWeightVector_of_forall_mem_support`: the *simple* root spaces already suffice,
-  since they generate the action of the positive ones
-  (`TauCeti.lie_eq_zero_of_mem_rootSpace_of_forall_mem_support`).
-* `TauCeti.IsHighestWeightVector.unique`: a vector is a highest weight vector for at most one
-  weight.
-* `TauCeti.IsHighestWeightVector.map` and `TauCeti.IsHighestWeightVector.congr`: morphisms with
-  nonzero image, and in particular equivalences, preserve highest weight vectors and their weights.
-* `TauCeti.IsHighestWeightVector.exists_isHighestWeightVector_apply_eq`: highest weight vectors
-  lift along a surjection out of a completely reducible module, so a quotient of such a module has
-  no highest weights beyond those of the module itself.
-* `TauCeti.isHighestWeightVector_coe_iff`: a vector of a Lie submodule is a highest weight vector
-  there exactly when it is one in the ambient module.
-* `TauCeti.IsHighestWeightVector.mem_genWeightSpace` and
-  `TauCeti.IsHighestWeightVector.weight`: a highest weight vector really does exhibit `lam` as a
-  weight of `M`, so the vocabulary is not vacuous.
-* `TauCeti.IsDominantIntegral.exists_nat_apply_coroot`: a dominant integral weight takes natural
-  values on *every* positive coroot, not only on the simple ones.
-* `TauCeti.IsDominantIntegral.isIntegralWeight`: every dominant integral weight is integral.
-* `TauCeti.IsHighestWeightVector.isDominantIntegral`: the weight of a highest weight vector in a
-  finite-dimensional module is dominant integral.
-* `TauCeti.IsHighestWeightVector.exists_nat_apply_coroot_of_pow_toEnd_eq_zero`: in any module, the
-  weight of a highest weight vector takes a natural value on the coroot of a positive root whose
-  lowering vector has a power annihilating it.
+* {forward}`TauCeti.isHighestWeightVector_iff_forall_rootSpace`: it is enough to check that each
+  *positive root space* annihilates $`v`, the positive nilradical being spanned by them.
+* {forward}`TauCeti.isHighestWeightVector_of_forall_mem_support`: the _simple_ root spaces already
+  suffice, since they generate the action of the positive ones
+  ({forward}`TauCeti.lie_eq_zero_of_mem_rootSpace_of_forall_mem_support`).
+* {forward}`TauCeti.IsHighestWeightVector.unique`: a vector is a highest weight vector for at most
+  one weight.
+* {forward}`TauCeti.IsHighestWeightVector.map` and {forward}`TauCeti.IsHighestWeightVector.congr`:
+  morphisms with nonzero image, and in particular equivalences, preserve highest weight vectors and
+  their weights.
+* {forward}`TauCeti.IsHighestWeightVector.exists_isHighestWeightVector_apply_eq`: highest weight
+  vectors lift along a surjection out of a completely reducible module, so a quotient of such a
+  module has no highest weights beyond those of the module itself.
+* {forward}`TauCeti.isHighestWeightVector_coe_iff`: a vector of a Lie submodule is a highest weight
+  vector there exactly when it is one in the ambient module.
+* {forward}`TauCeti.IsHighestWeightVector.mem_genWeightSpace` and
+  {forward}`TauCeti.IsHighestWeightVector.weight`: a highest weight vector really does exhibit
+  $`\mathrm{lam}` as a weight of $`M`, so the vocabulary is not vacuous.
+* {forward}`TauCeti.IsDominantIntegral.exists_nat_apply_coroot`: a dominant integral weight takes
+  natural values on _every_ positive coroot, not only on the simple ones.
+* {forward}`TauCeti.IsDominantIntegral.isIntegralWeight`: every dominant integral weight is
+  integral.
+* {forward}`TauCeti.IsHighestWeightVector.isDominantIntegral`: the weight of a highest weight vector
+  in a finite-dimensional module is dominant integral.
+* {forward}`TauCeti.IsHighestWeightVector.exists_nat_apply_coroot_of_pow_toEnd_eq_zero`: in any
+  module, the weight of a highest weight vector takes a natural value on the coroot of a positive
+  root whose lowering vector has a power annihilating it.
 
 ## Implementation notes
 
-`TauCeti.IsHighestWeightVector` is stated as a conjunction rather than as a structure, and
-`TauCeti.isHighestWeightVector_iff` together with the three projections
-`TauCeti.IsHighestWeightVector.ne_zero`, `TauCeti.IsHighestWeightVector.lie_eq_smul` and
-`TauCeti.IsHighestWeightVector.lie_eq_zero_of_mem_positiveNilradical` is its elimination API; no
-consumer needs to take the conjunction apart by hand.
+{forward}`TauCeti.IsHighestWeightVector` is stated as a conjunction rather than as a structure, and
+{forward}`TauCeti.isHighestWeightVector_iff` together with the three projections
+{forward}`TauCeti.IsHighestWeightVector.ne_zero`,
+{forward}`TauCeti.IsHighestWeightVector.lie_eq_smul` and
+{forward}`TauCeti.IsHighestWeightVector.lie_eq_zero_of_mem_positiveNilradical` is its elimination
+API; no consumer needs to take the conjunction apart by hand.
 
-The criterion `TauCeti.isHighestWeightVector_of_forall_rootSpace` reduces annihilation by the
-positive nilradical to annihilation by each positive root space, because the positive nilradical
+The criterion {forward}`TauCeti.isHighestWeightVector_of_forall_rootSpace` reduces annihilation by
+the positive nilradical to annihilation by each positive root space, because the positive nilradical
 is the additive closure of those root spaces; it needs no compatibility between the scalar actions
-of `K` on `L` and on `M`.
+of $`K` on $`L` and on $`M`.
 
-Finite-dimensionality of `M` is a hypothesis of the dominance theorem alone: the definitions and
-the elimination API are stated for an arbitrary `L`-module, since Verma modules are
+Finite-dimensionality of $`M` is a hypothesis of the dominance theorem alone: the definitions and
+the elimination API are stated for an arbitrary $`L`-module, since Verma modules are
 infinite-dimensional and carry highest weight vectors all the same.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §20.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §20.2.
 -/
 
 public section
@@ -117,12 +125,12 @@ variable {K : Type u} {L : Type v} [Field K] [CharZero K] [LieRing L] [LieAlgebr
 
 variable (b : (IsKilling.rootSystem H).Base)
 
-/-- A **highest weight vector** of weight `lam`, relative to the positive system determined by the
-base `b`: a nonzero vector on which the Cartan subalgebra acts through the linear form `lam` and
-which is annihilated by the positive nilradical `n⁺`.
+/-- A *highest weight vector* of weight {lean}`lam`, relative to the positive system determined by
+the base {lean}`b`: a nonzero vector on which the Cartan subalgebra acts through the linear form
+{lean}`lam` and which is annihilated by the positive nilradical $`n^+`.
 
-For a single positive root this is `IsSl2Triple.HasPrimitiveVectorWith`, and that is how the
-dominance theorem `TauCeti.IsHighestWeightVector.isDominantIntegral` below consumes it. -/
+For a single positive root this is {name}`IsSl2Triple.HasPrimitiveVectorWith`, and that is how the
+dominance theorem {forward}`TauCeti.IsHighestWeightVector.isDominantIntegral` below consumes it. -/
 def IsHighestWeightVector (lam : Dual K H) (v : M) : Prop :=
   v ≠ 0 ∧ (∀ x : H, ⁅(x : L), v⁆ = lam x • v) ∧
     ∀ x ∈ positiveNilradical H b, ⁅x, v⁆ = 0
@@ -177,10 +185,10 @@ theorem of_map {f : M →ₗ⁅K,L⁆ N} (hv : IsHighestWeightVector b lam (f v)
   · exact hf (by rw [f.map_lie, hv.lie_eq_smul x, map_smul])
   · exact hf (by rw [f.map_lie, hv.lie_eq_zero_of_mem_positiveNilradical hx, map_zero])
 
-/-- **Highest weight vectors lift along a surjection out of a completely reducible module.** If
-the Lie submodules of `M` form a complemented lattice, every highest weight vector of `N` is the
-image, under a surjective morphism `f : M → N`, of a highest weight vector of `M` of the same
-weight. -/
+/-- *Highest weight vectors lift along a surjection out of a completely reducible module.* If the
+Lie submodules of {lean}`M` form a complemented lattice, every highest weight vector of {lean}`N` is
+the image, under a surjective morphism $`f : M \to N`, of a highest weight vector of {lean}`M` of
+the same weight. -/
 theorem exists_isHighestWeightVector_apply_eq
     [ComplementedLattice (LieSubmodule K L M)] {w : N} (hw : IsHighestWeightVector b lam w)
     {f : M →ₗ⁅K,L⁆ N} (hf : Function.Surjective f) :
@@ -206,8 +214,9 @@ theorem lie_eq_zero_of_mem_rootSpace (hv : IsHighestWeightVector b lam v) {α : 
     ⁅x, v⁆ = 0 :=
   hv.lie_eq_zero_of_mem_positiveNilradical (mem_positiveNilradical_of_mem_rootSpace H b hα hx)
 
-/-- **A highest weight vector determines its weight.** A vector is a highest weight vector for at
-most one linear form, since it is nonzero and each value `lam x` is read off the action of `x`. -/
+/-- *A highest weight vector determines its weight.* A vector is a highest weight vector for at most
+one linear form, since it is nonzero and each value $`\operatorname{lam}(x)` is read off the action
+of $`x`. -/
 theorem unique (hv : IsHighestWeightVector b lam v) (hw : IsHighestWeightVector b mu v) :
     lam = mu := by
   ext x
@@ -241,7 +250,7 @@ theorem isHighestWeightVector_generator {lam : Dual K H} {v : M}
 variable [LieModule K L M]
 
 omit [LieModule K L M] in
-/-- **Positive root spaces suffice.** A nonzero `H`-eigenvector annihilated by the root space of
+/-- *Positive root spaces suffice.* A nonzero {lean}`H`-eigenvector annihilated by the root space of
 every positive root is a highest weight vector. -/
 theorem isHighestWeightVector_of_forall_rootSpace {lam : Dual K H} {v : M} (hv0 : v ≠ 0)
     (hcartan : ∀ x : H, ⁅(x : L), v⁆ = lam x • v)
@@ -257,8 +266,8 @@ theorem isHighestWeightVector_of_forall_rootSpace {lam : Dual K H} {v : M} (hv0 
         add_zero])
 
 omit [LieModule K L M] in
-/-- Being a highest weight vector is exactly being a nonzero `H`-eigenvector annihilated by every
-positive root space. -/
+/-- Being a highest weight vector is exactly being a nonzero {lean}`H`-eigenvector annihilated by
+every positive root space. -/
 theorem isHighestWeightVector_iff_forall_rootSpace {lam : Dual K H} {v : M} :
     IsHighestWeightVector b lam v ↔
       v ≠ 0 ∧ (∀ x : H, ⁅(x : L), v⁆ = lam x • v) ∧
@@ -268,7 +277,7 @@ theorem isHighestWeightVector_iff_forall_rootSpace {lam : Dual K H} {v : M} :
     fun ⟨hv0, hcartan, hpos⟩ => isHighestWeightVector_of_forall_rootSpace hv0 hcartan hpos⟩
 
 omit [Module K M] [LieModule K L M] in
-/-- **Simple root spaces generate the action of the positive ones.** A vector annihilated by the
+/-- *Simple root spaces generate the action of the positive ones.* A vector annihilated by the
 root space of every simple root is annihilated by the root space of every positive root. -/
 theorem lie_eq_zero_of_mem_rootSpace_of_forall_mem_support {v : M}
     (hv : ∀ i ∈ b.support, ∀ x ∈ rootSpace H ((i : Weight K H L) : H → K), ⁅x, v⁆ = 0)
@@ -289,7 +298,7 @@ theorem lie_eq_zero_of_mem_rootSpace_of_forall_mem_support {v : M}
   rw [lie_lie, hi a ha, hv j hj c hc, lie_zero, lie_zero, sub_zero]
 
 omit [LieModule K L M] in
-/-- **Simple root spaces suffice.** A nonzero `H`-eigenvector annihilated by the root space of
+/-- *Simple root spaces suffice.* A nonzero {lean}`H`-eigenvector annihilated by the root space of
 every simple root is a highest weight vector. -/
 theorem isHighestWeightVector_of_forall_mem_support {lam : Dual K H} {v : M} (hv0 : v ≠ 0)
     (hcartan : ∀ x : H, ⁅(x : L), v⁆ = lam x • v)
@@ -325,8 +334,9 @@ theorem genWeightSpace_ne_bot (hv : IsHighestWeightVector b lam v) :
     genWeightSpace M (lam : H → K) ≠ ⊥ := fun hbot =>
   hv.ne_zero (by simpa [hbot] using hv.mem_genWeightSpace)
 
-/-- The weight of `M` exhibited by a highest weight vector, packaging
-`TauCeti.IsHighestWeightVector.genWeightSpace_ne_bot` so that Mathlib's weight API applies to it. -/
+/-- The weight of {lean}`M` exhibited by a highest weight vector, packaging
+{name}`TauCeti.IsHighestWeightVector.genWeightSpace_ne_bot` so that Mathlib's weight API applies to
+it. -/
 def weight (hv : IsHighestWeightVector b lam v) : Weight K H M where
   toFun := lam
   genWeightSpace_ne_bot' := hv.genWeightSpace_ne_bot
@@ -339,9 +349,9 @@ end IsHighestWeightVector
 
 /-! ### Dominant integral weights -/
 
-/-- **The two coroot interfaces agree.** The root system of a splitting Cartan subalgebra pairs a
-weight with a coroot by evaluation, so the coroot functional `RootPairing.coroot' i` of the
-abstract root-pairing API is evaluation at the coroot of `i`.
+/-- *The two coroot interfaces agree.* The root system of a splitting Cartan subalgebra pairs a
+weight with a coroot by evaluation, so the coroot functional {name}`RootPairing.coroot'` at
+{lean}`i` of the abstract root-pairing API is evaluation at the coroot of {lean}`i`.
 
 This is the dictionary between the root-pairing formulation of dominance and integrality, in which
 the general root-system results are stated, and the Lie-theoretic one used below. -/
@@ -352,8 +362,8 @@ theorem rootSystem_coroot'_apply (i : H.root) (chi : Dual K H) :
 
 variable (b)
 
-/-- A linear form on the Cartan subalgebra is **dominant integral** for the base `b` when its value
-on the coroot of every simple root is a natural number. -/
+/-- A linear form on the Cartan subalgebra is *dominant integral* for the base {lean}`b` when its
+value on the coroot of every simple root is a natural number. -/
 def IsDominantIntegral (lam : Dual K H) : Prop :=
   ∀ i ∈ b.support, ∃ n : ℕ, lam ((IsKilling.rootSystem H).coroot i) = (n : K)
 
@@ -385,10 +395,10 @@ theorem IsDominantIntegral.add {lam mu : Dual K H} (hlam : IsDominantIntegral b 
   obtain ⟨m, hm⟩ := hmu i hi
   exact ⟨n + m, by rw [LinearMap.add_apply, hn, hm, Nat.cast_add]⟩
 
-/-- **Dominance extends from the simple coroots to all the positive ones.** A dominant integral
+/-- *Dominance extends from the simple coroots to all the positive ones.* A dominant integral
 weight takes a natural value on the coroot of every positive root, because such a coroot is a
 natural combination of the simple coroots
-(`TauCeti.exists_coroot_eq_sum_nat_of_mem_posRoots`). -/
+({name}`TauCeti.exists_coroot_eq_sum_nat_of_mem_posRoots`). -/
 theorem IsDominantIntegral.exists_nat_apply_coroot {lam : Dual K H}
     (hlam : IsDominantIntegral b lam) {i : H.root}
     (hi : i ∈ posRoots (IsKilling.rootSystem H) b) :
@@ -405,7 +415,7 @@ theorem IsDominantIntegral.exists_nat_apply_coroot {lam : Dual K H}
   refine Finset.sum_congr rfl fun j hj => ?_
   rw [map_nsmul, hg j hj, Nat.cast_mul, nsmul_eq_mul]
 
-/-- **A dominant integral weight is integral**: it takes integer values on every coroot, not just
+/-- *A dominant integral weight is integral*: it takes integer values on every coroot, not just
 natural values on the simple ones. A coroot is the coroot of a positive root or the negative of
 one, and on a positive coroot dominance gives a natural value. -/
 theorem IsDominantIntegral.isIntegralWeight {lam : Dual K H}
@@ -434,12 +444,14 @@ theorem IsDominantIntegral.isIntegralWeight {lam : Dual K H}
 
 /-! ### Integrality from a nilpotent lowering vector -/
 
-/-- **A highest weight vector annihilated by a power of a lowering vector takes a natural value on
-that coroot.** If `v` is a highest weight vector of weight `lam`, `α` is a positive root and a power
-of a nonzero vector `f` of the root space of `-α` annihilates `v`, then `lam(α^∨)` is a natural
-number. This is `TauCeti.exists_nat_of_lie_coroot_eq_smul_of_pow_toEnd_eq_zero` in the direction of
-`α`, whose root space annihilates `v` because `α` is positive. Unlike
-`TauCeti.IsHighestWeightVector.isDominantIntegral`, this asks for no finite-dimensionality. -/
+/-- *A highest weight vector annihilated by a power of a lowering vector takes a natural value on
+that coroot.* If {lean}`v` is a highest weight vector of weight {lean}`lam`, $`\alpha` is a positive
+root and a power of a nonzero vector {lean}`f` of the root space of $`-\alpha` annihilates
+{lean}`v`, then $`\mathrm{lam}(\alpha^\vee)` is a natural number. This is
+{name}`TauCeti.exists_nat_of_lie_coroot_eq_smul_of_pow_toEnd_eq_zero` in the direction of $`\alpha`,
+whose root space annihilates {lean}`v` because $`\alpha` is positive. Unlike
+{forward}`TauCeti.IsHighestWeightVector.isDominantIntegral`, this asks for no finite-dimensionality.
+-/
 theorem IsHighestWeightVector.exists_nat_apply_coroot_of_pow_toEnd_eq_zero {lam : Dual K H}
     {v : M} (hv : IsHighestWeightVector b lam v) {i : H.root}
     (hi : i ∈ posRoots (IsKilling.rootSystem H) b) {f : L}
@@ -454,10 +466,11 @@ theorem IsHighestWeightVector.exists_nat_apply_coroot_of_pow_toEnd_eq_zero {lam 
 
 variable [FiniteDimensional K M]
 
-/-- **The weight of a highest weight vector is dominant integral.** For a highest weight vector `v`
-in a finite-dimensional module and a simple root `αᵢ`, the vector `v` is an eigenvector of the
-coroot `αᵢ^∨` with eigenvalue `lam (αᵢ^∨)` and is annihilated by the root space `Lαᵢ`, simple roots
-being positive; the `sl₂` triple of `αᵢ` then forces the eigenvalue to be a natural number.
+/-- *The weight of a highest weight vector is dominant integral.* For a highest weight vector
+{lean}`v` in a finite-dimensional module and a simple root $`\alpha_i`, the vector {lean}`v` is an
+eigenvector of the coroot $`\alpha_i^\vee` with eigenvalue $`\mathrm{lam}(\alpha_i^\vee)` and is
+annihilated by the root space $`L_{\alpha_i}`, simple roots being positive; the $`sl_2` triple of
+$`\alpha_i` then forces the eigenvalue to be a natural number.
 
 This is the half of the highest-weight classification that the rank-one theory supplies on its own.
 The converse, that every dominant integral weight is the weight of a highest weight vector in a

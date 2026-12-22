@@ -8,66 +8,81 @@ module
 public import Mathlib.LinearAlgebra.Quotient.Defs
 public import Mathlib.Topology.Algebra.Group.Neighborhood
 public import TauCeti.Algebra.Lie.Cochain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous low-degree Lie algebra cohomology with discrete coefficients
 
-Let `L` be a Lie algebra carrying a topology and `M` a module of coefficients, regarded as a
-discrete space. A cochain with values in `M` is continuous exactly when it is locally constant,
+Let $`L` be a Lie algebra carrying a topology and $`M` a module of coefficients, regarded as a
+discrete space. A cochain with values in $`M` is continuous exactly when it is locally constant,
 and since it is additive in each variable this is a condition at zero only:
 
-* a one-cochain `f` is continuous when `f` vanishes near zero;
-* an alternating two-cochain `c` is continuous when it is *separately continuous*, that is
-  `y ↦ c x y` vanishes near zero for every `x`, and moreover `c` vanishes on a neighbourhood of
-  `(0, 0)` in `L × L`.
+* a one-cochain $`f` is continuous when $`f` vanishes near zero;
+* an alternating two-cochain $`c` is continuous when it is _separately continuous_, that is
+  $`y \mapsto c x y` vanishes near zero for every $`x`, and moreover $`c` vanishes on a
+  neighbourhood of $`(0, 0)` in $`L \times L`.
 
-These conditions define submodules `continuousOneCochain` and `continuousTwoCochain` of Mathlib's
-low-degree Chevalley–Eilenberg cochains, without putting a topology on `M`. When `L` is a
-topological additive group, they are precisely the cochains which are continuous for any discrete
-topology on `M` (`mem_continuousOneCochain_iff_continuous`,
-`mem_continuousTwoCochain_iff_continuous`). For a basis of neighbourhoods of zero, such as the
-order filtration of formal currents, the condition on two-cochains becomes the familiar criterion:
-separate continuity, together with one basic neighbourhood on which the cochain vanishes
-identically (`mem_continuousTwoCochain_iff_of_hasBasis`).
+These conditions define submodules
+{forward (full := TauCeti.LieModule.Cohomology.continuousOneCochain)}`continuousOneCochain` and
+{forward (full := TauCeti.LieModule.Cohomology.continuousTwoCochain)}`continuousTwoCochain` of
+Mathlib's low-degree Chevalley–Eilenberg cochains, without putting a topology on $`M`. When $`L` is
+a topological additive group, they are precisely the cochains which are continuous for any discrete
+topology on $`M`
+({forward (full := TauCeti.LieModule.Cohomology.mem_continuousOneCochain_iff_continuous)}`mem_continuousOneCochain_iff_continuous`,
+{forward (full := TauCeti.LieModule.Cohomology.mem_continuousTwoCochain_iff_continuous)}`mem_continuousTwoCochain_iff_continuous`).
+For a basis of neighbourhoods of zero, such as the order filtration of formal currents, the
+condition on two-cochains becomes the familiar criterion: separate continuity, together with one
+basic neighbourhood on which the cochain vanishes identically
+({forward (full := TauCeti.LieModule.Cohomology.mem_continuousTwoCochain_iff_of_hasBasis)}`mem_continuousTwoCochain_iff_of_hasBasis`).
 
-If the bracket of `L` is continuous and every element of `M` is annihilated by a neighbourhood of
-zero (for instance if `M` is a trivial module), then the differential `d₁₂` sends continuous
-one-cochains to continuous two-cocycles (`d₁₂_mem_continuousTwoCocycle`). The continuous second
-cohomology `continuousSecondCohomology` is the quotient of continuous two-cocycles by those
-coboundaries of continuous one-cochains which are themselves continuous; under the hypotheses of
-`d₁₂_mem_continuousTwoCocycle` these are all coboundaries of continuous one-cochains. With trivial
-coefficients it is the receptacle for the classes of continuously split central extensions of a
-topological Lie algebra, such as the formal loop algebra, by a discrete trivial module.
+If the bracket of $`L` is continuous and every element of $`M` is annihilated by a neighbourhood of
+zero (for instance if $`M` is a trivial module), then the differential $`d_{12}` sends continuous
+one-cochains to continuous two-cocycles
+({forward (full := TauCeti.LieModule.Cohomology.d₁₂_mem_continuousTwoCocycle)}`d₁₂_mem_continuousTwoCocycle`).
+The continuous second cohomology
+{forward (full := TauCeti.LieModule.Cohomology.continuousSecondCohomology)}`continuousSecondCohomology`
+is the quotient of continuous two-cocycles by those coboundaries of continuous one-cochains which
+are themselves continuous; under the hypotheses of
+{forward (full := TauCeti.LieModule.Cohomology.d₁₂_mem_continuousTwoCocycle)}`d₁₂_mem_continuousTwoCocycle`
+these are all coboundaries of continuous one-cochains. With trivial coefficients it is the
+receptacle for the classes of continuously split central extensions of a topological Lie algebra,
+such as the formal loop algebra, by a discrete trivial module.
 
 ## Main definitions
 
-* `TauCeti.LieModule.Cohomology.continuousOneCochain`: one-cochains vanishing near zero.
-* `TauCeti.LieModule.Cohomology.continuousTwoCochain`: continuous alternating two-cochains.
-* `TauCeti.LieModule.Cohomology.continuousTwoCocycle`: continuous two-cocycles.
-* `TauCeti.LieModule.Cohomology.continuousTwoCoboundary`: the coboundaries of continuous
+* {forward}`TauCeti.LieModule.Cohomology.continuousOneCochain`: one-cochains vanishing near zero.
+* {forward}`TauCeti.LieModule.Cohomology.continuousTwoCochain`: continuous alternating two-cochains.
+* {forward}`TauCeti.LieModule.Cohomology.continuousTwoCocycle`: continuous two-cocycles.
+* {forward}`TauCeti.LieModule.Cohomology.continuousTwoCoboundary`: the coboundaries of continuous
   one-cochains which are continuous two-cocycles.
-* `TauCeti.LieModule.Cohomology.continuousSecondCohomology`: their quotient.
+* {forward}`TauCeti.LieModule.Cohomology.continuousSecondCohomology`: their quotient.
 
 Continuous two-cochains pull back along continuous Lie algebra morphisms and push forward along
-linear maps of coefficients (`twoCochainMap_mem_continuousTwoCochain`), and with trivial
-coefficients so do continuous two-cocycles (`twoCochainMap_mem_continuousTwoCocycle`, and
-`twoCochainMap_id_mem_continuousTwoCocycle` for coefficient maps alone). Continuous one-cochains
-push forward along linear maps of coefficients (`comp_mem_continuousOneCochain`).
+linear maps of coefficients
+({forward (full := TauCeti.LieModule.Cohomology.twoCochainMap_mem_continuousTwoCochain)}`twoCochainMap_mem_continuousTwoCochain`),
+and with trivial coefficients so do continuous two-cocycles
+({forward (full := TauCeti.LieModule.Cohomology.twoCochainMap_mem_continuousTwoCocycle)}`twoCochainMap_mem_continuousTwoCocycle`,
+and
+{forward (full := TauCeti.LieModule.Cohomology.twoCochainMap_id_mem_continuousTwoCocycle)}`twoCochainMap_id_mem_continuousTwoCocycle`
+for coefficient maps alone). Continuous one-cochains push forward along linear maps of coefficients
+({forward (full := TauCeti.LieModule.Cohomology.comp_mem_continuousOneCochain)}`comp_mem_continuousOneCochain`).
 
 ## Main results
 
-* `TauCeti.LieModule.Cohomology.mem_continuousTwoCochain_iff_continuous`: the defining condition
-  is joint continuity for a discrete topology on the coefficients.
-* `TauCeti.LieModule.Cohomology.mem_continuousTwoCochain_iff_of_hasBasis`: the criterion in terms
-  of a basis of neighbourhoods of zero.
-* `TauCeti.LieModule.Cohomology.continuousTwoCochain_ext_on`: continuous two-cochains agreeing
-  on a dense subset are equal.
-* `TauCeti.LieModule.Cohomology.d₁₂_mem_continuousTwoCocycle`: coboundaries of continuous
+* {forward}`TauCeti.LieModule.Cohomology.mem_continuousTwoCochain_iff_continuous`: the defining
+  condition is joint continuity for a discrete topology on the coefficients.
+* {forward}`TauCeti.LieModule.Cohomology.mem_continuousTwoCochain_iff_of_hasBasis`: the criterion in
+  terms of a basis of neighbourhoods of zero.
+* {forward}`TauCeti.LieModule.Cohomology.continuousTwoCochain_ext_on`: continuous two-cochains
+  agreeing on a dense subset are equal.
+* {forward}`TauCeti.LieModule.Cohomology.d₁₂_mem_continuousTwoCocycle`: coboundaries of continuous
   one-cochains are continuous two-cocycles.
 
 ## References
 
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, §1.3, for continuous cohomology of the
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, §1.3, for continuous cohomology of the
   formal loop algebra with trivial coefficients.
 -/
 
@@ -84,7 +99,7 @@ variable (R L M : Type*) [CommRing R] [LieRing L] [LieAlgebra R L] [TopologicalS
 
 section Cochains
 
-/-- Continuous one-cochains with discrete coefficients: the linear maps `L → M` vanishing on a
+/-- Continuous one-cochains with discrete coefficients: the linear maps $`L \to M` vanishing on a
 neighbourhood of zero. -/
 def continuousOneCochain : Submodule R (oneCochain R L M) where
   carrier := {f | ∀ᶠ x in 𝓝 (0 : L), f x = 0}
@@ -93,8 +108,8 @@ def continuousOneCochain : Submodule R (oneCochain R L M) where
   smul_mem' r _ hf := hf.mono fun x hx ↦ by simp [hx]
 
 /-- Continuous alternating two-cochains with discrete coefficients: the alternating bilinear
-maps `c` such that every partial map `c x` vanishes near zero, and `c` vanishes on a
-neighbourhood of `(0, 0)`. -/
+maps $`c` such that every partial map $`c(x)` vanishes near zero, and $`c` vanishes on a
+neighbourhood of $`(0, 0)`. -/
 def continuousTwoCochain : Submodule R (twoCochain R L M) where
   carrier := {c | (∀ x, ∀ᶠ y in 𝓝 (0 : L), c x y = 0) ∧ ∀ᶠ p : L × L in 𝓝 0, c p.1 p.2 = 0}
   add_mem' hc hd := ⟨fun x ↦ ((hc.1 x).and (hd.1 x)).mono fun y hy ↦ by
@@ -118,9 +133,9 @@ theorem apply_mem_continuousOneCochain {c : twoCochain R L M}
     (hc : c ∈ continuousTwoCochain R L M) (x : L) : c x ∈ continuousOneCochain R L M :=
   hc.1 x
 
-/-- **The joint-continuity criterion.** Given a basis `s` of neighbourhoods of zero, a two-cochain
-is continuous exactly when each partial map vanishes on some basic neighbourhood, and the
-cochain vanishes on `s i × s i` for some basic neighbourhood `s i`. -/
+/-- *The joint-continuity criterion.* Given a basis {lean}`s` of neighbourhoods of zero, a
+two-cochain is continuous exactly when each partial map vanishes on some basic neighbourhood, and
+the cochain vanishes on $`s i \times s i` for some basic neighbourhood $`s(i)`. -/
 theorem mem_continuousTwoCochain_iff_of_hasBasis {ι : Type*} {p : ι → Prop} {s : ι → Set L}
     (h : (𝓝 (0 : L)).HasBasis p s) {c : twoCochain R L M} :
     c ∈ continuousTwoCochain R L M ↔
@@ -144,8 +159,8 @@ theorem mem_continuousOneCochain_iff_continuous {f : oneCochain R L M} :
   · rwa [ContinuousAt, map_zero, nhds_discrete M, tendsto_pure]
   · simpa [nhds_discrete M, mem_continuousOneCochain_iff] using hf.tendsto 0
 
-/-- **Continuity of two-cochains.** The defining condition of `continuousTwoCochain` is joint
-continuity on `L × L` for a discrete topology on the coefficients. -/
+/-- *Continuity of two-cochains.* The defining condition of {name}`continuousTwoCochain` is joint
+continuity on $`L \times L` for a discrete topology on the coefficients. -/
 theorem mem_continuousTwoCochain_iff_continuous {c : twoCochain R L M} :
     c ∈ continuousTwoCochain R L M ↔ Continuous fun p : L × L ↦ c p.1 p.2 := by
   have : ContinuousAdd M := ⟨continuous_of_discreteTopology⟩
@@ -168,7 +183,7 @@ theorem mem_continuousTwoCochain_iff_continuous {c : twoCochain R L M} :
 
 end Topology
 
-/-- **Continuous two-cochains are determined on a dense set.** Two continuous two-cochains on a
+/-- *Continuous two-cochains are determined on a dense set.* Two continuous two-cochains on a
 topological Lie algebra which agree on all pairs of elements of a dense subset are equal. -/
 theorem continuousTwoCochain_ext_on [IsTopologicalAddGroup L] {c d : twoCochain R L M}
     (hc : c ∈ continuousTwoCochain R L M) (hd : d ∈ continuousTwoCochain R L M) {s : Set L}
@@ -184,9 +199,9 @@ theorem continuousTwoCochain_ext_on [IsTopologicalAddGroup L] {c d : twoCochain 
 variable {L' M' : Type*} [LieRing L'] [LieAlgebra R L'] [TopologicalSpace L'] [AddCommGroup M']
   [Module R M']
 
-/-- **Continuous two-cochains pull back along continuous morphisms.** Pulling a continuous
-two-cochain back along a continuous Lie algebra morphism `φ` and pushing it forward along a linear
-map `e` of coefficients gives a continuous two-cochain. -/
+/-- *Continuous two-cochains pull back along continuous morphisms.* Pulling a continuous two-cochain
+back along a continuous Lie algebra morphism {lean}`φ` and pushing it forward along a linear map
+{lean}`e` of coefficients gives a continuous two-cochain. -/
 theorem twoCochainMap_mem_continuousTwoCochain (e : M →ₗ[R] M') {φ : L' →ₗ⁅R⁆ L}
     (hφ : Continuous φ) {c : twoCochain R L M} (hc : c ∈ continuousTwoCochain R L M) :
     twoCochainMap e φ c ∈ continuousTwoCochain R L' M' := by
@@ -204,7 +219,7 @@ theorem comp_lieHom_mem_continuousOneCochain {φ : L' →ₗ⁅R⁆ L} (hφ : Co
   have h₀ : Tendsto φ (𝓝 0) (𝓝 0) := by simpa using hφ.tendsto 0
   exact h₀.eventually hf
 
-/-- Pushing a continuous one-cochain forward along a linear map `e` of coefficients gives a
+/-- Pushing a continuous one-cochain forward along a linear map {lean}`e` of coefficients gives a
 continuous one-cochain. -/
 theorem comp_mem_continuousOneCochain (e : M →ₗ[R] M') {f : oneCochain R L M}
     (hf : f ∈ continuousOneCochain R L M) : e ∘ₗ f ∈ continuousOneCochain R L M' :=
@@ -216,14 +231,14 @@ section Cohomology
 
 variable [LieRingModule L M] [LieModule R L M]
 
-/-- Continuous two-cocycles: continuous two-cochains annihilated by the differential `d₂₃`. -/
+/-- Continuous two-cocycles: continuous two-cochains annihilated by the differential {name}`d₂₃`. -/
 def continuousTwoCocycle : Submodule R (twoCochain R L M) :=
   continuousTwoCochain R L M ⊓ twoCocycle R L M
 
 /-- The coboundaries of continuous one-cochains which are themselves continuous, as a submodule of
-the continuous two-cocycles. By `d₁₂_mem_continuousTwoCocycle`, this is every coboundary of a
-continuous one-cochain when the bracket of `L` is continuous and every element of `M` is
-annihilated by a neighbourhood of zero. -/
+the continuous two-cocycles. By {forward}`d₁₂_mem_continuousTwoCocycle`, this is every coboundary of
+a continuous one-cochain when the bracket of {lean}`L` is continuous and every element of {lean}`M`
+is annihilated by a neighbourhood of zero. -/
 def continuousTwoCoboundary : Submodule R (continuousTwoCocycle R L M) :=
   ((continuousOneCochain R L M).map (d₁₂ R L M)).comap (continuousTwoCocycle R L M).subtype
 
@@ -252,9 +267,9 @@ theorem mem_continuousTwoCoboundary_iff {c : continuousTwoCocycle R L M} :
       ∃ f ∈ continuousOneCochain R L M, d₁₂ R L M f = c := by
   simp [continuousTwoCoboundary]
 
-/-- **Coboundaries of continuous cochains are continuous cocycles.** If the bracket of `L` is
-continuous and every element of `M` is annihilated by a neighbourhood of zero, the differential of
-a continuous one-cochain is a continuous two-cocycle. -/
+/-- *Coboundaries of continuous cochains are continuous cocycles.* If the bracket of {lean}`L` is
+continuous and every element of {lean}`M` is annihilated by a neighbourhood of zero, the
+differential of a continuous one-cochain is a continuous two-cocycle. -/
 theorem d₁₂_mem_continuousTwoCocycle (hL : Continuous fun p : L × L ↦ ⁅p.1, p.2⁆)
     (hM : ∀ m : M, ∀ᶠ x in 𝓝 (0 : L), ⁅x, m⁆ = 0) {f : oneCochain R L M}
     (hf : f ∈ continuousOneCochain R L M) : d₁₂ R L M f ∈ continuousTwoCocycle R L M := by
@@ -281,8 +296,8 @@ theorem twoCochainMap_mem_continuousTwoCocycle {L' M' : Type*} [LieRing L'] [Lie
     twoCochainMap e φ c ∈ continuousTwoCocycle R L' M' :=
   ⟨twoCochainMap_mem_continuousTwoCochain e hφ hc.1, twoCochainMap_mem_twoCocycle e φ hc.2⟩
 
-/-- With trivial coefficients, pushing a continuous two-cocycle forward along a linear map `e` of
-coefficients gives a continuous two-cocycle. -/
+/-- With trivial coefficients, pushing a continuous two-cocycle forward along a linear map {lean}`e`
+of coefficients gives a continuous two-cocycle. -/
 theorem twoCochainMap_id_mem_continuousTwoCocycle {M' : Type*} [AddCommGroup M'] [Module R M']
     [LieRingModule L M'] [LieModule R L M'] [LieModule.IsTrivial L M] [LieModule.IsTrivial L M']
     (e : M →ₗ[R] M') {c : twoCochain R L M} (hc : c ∈ continuousTwoCocycle R L M) :

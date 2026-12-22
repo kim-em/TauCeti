@@ -9,46 +9,50 @@ public import Mathlib.Algebra.Lie.Derivation.Basic
 public import Mathlib.LinearAlgebra.Eigenspace.Semisimple
 public import Mathlib.LinearAlgebra.JordanChevalley
 public import TauCeti.LinearAlgebra.Eigenspace.Minpoly
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jordan–Chevalley decomposition of Lie derivations
 
-The Jordan–Chevalley decomposition `D = N + S` of a derivation `D` of a finite-dimensional Lie
+The Jordan–Chevalley decomposition $`D = N + S` of a derivation $`D` of a finite-dimensional Lie
 algebra, taken in the associative algebra of endomorphisms, has both parts again derivations.
-This is not formal: the parts are polynomials in `D`, and a polynomial expression in a
+This is not formal: the parts are polynomials in $`D`, and a polynomial expression in a
 derivation is in general not a derivation. The proof goes through generalized eigenspaces.
 
-* A twisted Leibniz rule shows that the bracket of a generalized `a`-eigenvector and a
-  generalized `b`-eigenvector of a derivation is a generalized `(a + b)`-eigenvector.
-* The semisimple part `S` acts by the scalar `a` on the generalized `a`-eigenspace of `D`.
-  Hence `S` satisfies the Leibniz rule on pairs of generalized eigenvectors, and so everywhere
-  once the generalized eigenspaces of `D` span, for instance over an algebraically closed field.
-  The nilpotent part `N = D - S` is then a derivation by subtraction.
+* A twisted Leibniz rule shows that the bracket of a generalized $`a`-eigenvector and a
+  generalized $`b`-eigenvector of a derivation is a generalized $`(a + b)`-eigenvector.
+* The semisimple part $`S` acts by the scalar $`a` on the generalized $`a`-eigenspace of $`D`.
+  Hence $`S` satisfies the Leibniz rule on pairs of generalized eigenvectors, and so everywhere
+  once the generalized eigenspaces of $`D` span, for instance over an algebraically closed field.
+  The nilpotent part $`N = D - S` is then a derivation by subtraction.
 
 The second step adapts the argument in Mathlib's proof of
-`LieAlgebra.IsKilling.isSemisimple_ad_of_mem_isCartanSubalgebra`, which shows the same way that
-the semisimple part of `ad x` is a derivation, with root spaces of a Cartan subalgebra in place of
-the generalized eigenspaces of `D`.
+{name (scope := "Mathlib.Algebra.Lie.Weights.Killing")}`LieAlgebra.IsKilling.isSemisimple_ad_of_mem_isCartanSubalgebra`,
+which shows the same way that the semisimple part of $`\operatorname{ad}(x)` is a derivation, with
+root spaces of a Cartan subalgebra in place of the generalized eigenspaces of $`D`.
 
 This is the derivation-level input for the abstract Jordan decomposition of elements of a Lie
 algebra all of whose derivations are inner.
 
 ## Main results
 
-* `LieDerivation.pow_sub_smul_one_apply_lie`: the twisted Leibniz rule for powers of `D - c`.
-* `LieDerivation.lie_mem_maxGenEigenspace`: brackets of generalized eigenvectors of a
+* {forward}`LieDerivation.pow_sub_smul_one_apply_lie`: the twisted Leibniz rule for powers of
+  $`D - c`.
+* {forward}`LieDerivation.lie_mem_maxGenEigenspace`: brackets of generalized eigenvectors of a
   derivation add their eigenvalues.
-* `LieDerivation.apply_lie_eq_add_of_isNilpotent_sub`: an endomorphism commuting with a split
-  derivation `D`, finitely semisimple, and differing from `D` by a nilpotent map, satisfies the
-  Leibniz rule.
-* `LieDerivation.exists_isNilpotent_isSemisimple_of_iSup_maxGenEigenspace_eq_top` and
-  `LieDerivation.exists_isNilpotent_isSemisimple`: the nilpotent and semisimple parts of a split
-  derivation, respectively of any derivation over an algebraically closed field, are
+* {forward}`LieDerivation.apply_lie_eq_add_of_isNilpotent_sub`: an endomorphism commuting with a
+  split derivation $`D`, finitely semisimple, and differing from $`D` by a nilpotent map, satisfies
+  the Leibniz rule.
+* {forward}`LieDerivation.exists_isNilpotent_isSemisimple_of_iSup_maxGenEigenspace_eq_top` and
+  {forward}`LieDerivation.exists_isNilpotent_isSemisimple`: the nilpotent and semisimple parts of a
+  split derivation, respectively of any derivation over an algebraically closed field, are
   derivations.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §4.2,
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §4.2,
   Lemma 4.2 (the semisimple and nilpotent parts of a derivation are derivations).
 -/
 
@@ -62,9 +66,9 @@ section CommRing
 
 variable {R L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
 
-/-- The twisted Leibniz rule: for a derivation `D` and scalars `a`, `b`, powers of `D - (a + b)`
-applied to a bracket expand binomially into powers of `D - a` and `D - b` applied to the two
-arguments. For `a = b = 0` this is `LieDerivation.iterate_apply_lie`. -/
+/-- The twisted Leibniz rule: for a derivation {lean}`D` and scalars {lean}`a`, {lean}`b`, powers of
+$`D - (a + b)` applied to a bracket expand binomially into powers of $`D - a` and $`D - b` applied
+to the two arguments. For $`a = b = 0` this is {name}`LieDerivation.iterate_apply_lie`. -/
 theorem pow_sub_smul_one_apply_lie (D : LieDerivation R L L) (a b : R) (n : ℕ) (x y : L) :
     (((D : Module.End R L) - (a + b) • 1) ^ n) ⁅x, y⁆ =
       ∑ ij ∈ antidiagonal n, n.choose ij.1 •
@@ -88,8 +92,8 @@ theorem pow_sub_smul_one_apply_lie (D : LieDerivation R L L) (a b : R) (n : ℕ)
     refine sum_congr rfl fun ⟨i, j⟩ hij ↦ ?_
     rw [n.choose_symm_of_eq_add (mem_antidiagonal.1 hij).symm]
 
-/-- The bracket of a generalized `a`-eigenvector and a generalized `b`-eigenvector of a
-derivation is a generalized `(a + b)`-eigenvector. -/
+/-- The bracket of a generalized {lean}`a`-eigenvector and a generalized {lean}`b`-eigenvector of a
+derivation is a generalized $`(a + b)`-eigenvector. -/
 theorem lie_mem_maxGenEigenspace (D : LieDerivation R L L) {a b : R} {x y : L}
     (hx : x ∈ maxGenEigenspace (D : Module.End R L) a)
     (hy : y ∈ maxGenEigenspace (D : Module.End R L) b) :
@@ -110,10 +114,10 @@ section Field
 
 variable {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
 
-/-- Let `D` be a derivation whose generalized eigenspaces span. An endomorphism `S` commuting
-with `D`, finitely semisimple, and such that `D - S` is nilpotent, satisfies the Leibniz rule.
-Over a perfect field and in finite dimension, such an `S` is exactly the semisimple part of
-`D`, by uniqueness of the Jordan–Chevalley decomposition. -/
+/-- Let {lean}`D` be a derivation whose generalized eigenspaces span. An endomorphism {lean}`S`
+commuting with {lean}`D`, finitely semisimple, and such that $`D - S` is nilpotent, satisfies the
+Leibniz rule. Over a perfect field and in finite dimension, such an {lean}`S` is exactly the
+semisimple part of {lean}`D`, by uniqueness of the Jordan–Chevalley decomposition. -/
 theorem apply_lie_eq_add_of_isNilpotent_sub (D : LieDerivation K L L)
     (hD : ⨆ μ, maxGenEigenspace (D : Module.End K L) μ = ⊤) {S : Module.End K L}
     (hDS : Commute (D : Module.End K L) S) (hS : S.IsFinitelySemisimple)
@@ -137,10 +141,11 @@ theorem apply_lie_eq_add_of_isNilpotent_sub (D : LieDerivation K L L)
 variable [FiniteDimensional K L]
 
 open Polynomial in
-/-- **Jordan–Chevalley decomposition of a split derivation.** If the generalized eigenspaces of
-a derivation `D` of a finite-dimensional Lie algebra span, then the nilpotent and semisimple parts
-of `D` are derivations. They are polynomials in `D`. No perfectness of the field is needed: `D`
-is annihilated by a power of the separable polynomial whose simple roots are its eigenvalues. -/
+/-- *Jordan–Chevalley decomposition of a split derivation.* If the generalized eigenspaces of a
+derivation {lean}`D` of a finite-dimensional Lie algebra span, then the nilpotent and semisimple
+parts of {lean}`D` are derivations. They are polynomials in {lean}`D`. No perfectness of the field
+is needed: {lean}`D` is annihilated by a power of the separable polynomial whose simple roots are
+its eigenvalues. -/
 theorem exists_isNilpotent_isSemisimple_of_iSup_maxGenEigenspace_eq_top (D : LieDerivation K L L)
     (hD : ⨆ μ, maxGenEigenspace (D : Module.End K L) μ = ⊤) :
     ∃ N S : LieDerivation K L L,
@@ -167,7 +172,7 @@ theorem exists_isNilpotent_isSemisimple_of_iSup_maxGenEigenspace_eq_top (D : Lie
     exact hsub
   exact ⟨D - S, S, hDS ▸ hn, hs, hDS ▸ hn_nil, hs_ss, (sub_add_cancel D S).symm⟩
 
-/-- **Jordan–Chevalley decomposition of a derivation.** Over an algebraically closed field, the
+/-- *Jordan–Chevalley decomposition of a derivation.* Over an algebraically closed field, the
 nilpotent and semisimple parts of a derivation of a finite-dimensional Lie algebra are
 derivations. They are polynomials in the original derivation. -/
 theorem exists_isNilpotent_isSemisimple [IsAlgClosed K] (D : LieDerivation K L L) :

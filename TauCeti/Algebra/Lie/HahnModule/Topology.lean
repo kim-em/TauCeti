@@ -8,21 +8,23 @@ module
 public import TauCeti.Algebra.Lie.HahnModule.Basic
 public import TauCeti.RingTheory.LaurentSeries.Lattice
 
+set_option doc.verso true
+
 /-!
 # The topology of Lie-valued Laurent series
 
-The convolution bracket on `HahnModule ℤ R L` is jointly continuous for the lattice topology,
-without any finiteness assumption on the coefficient Lie ring `L`. In particular, for a Lie
-algebra over a commutative ring, vector-valued Laurent series carry a continuous Lie bracket
-even when they are larger than the scalar extension `R((t)) ⊗[R] L`.
+The convolution bracket on $`\operatorname{HahnModule}(\mathbb{Z}, R, L)` is jointly continuous for
+the lattice topology, without any finiteness assumption on the coefficient Lie ring $`L`. In
+particular, for a Lie algebra over a commutative ring, vector-valued Laurent series carry a
+continuous Lie bracket even when they are larger than the scalar extension $`R((t)) \otimes_{R} L`.
 
-The estimates retain integer orders: brackets of orders at least `r` and `s` have order at
-least `r + s`. Perturbing these inputs by terms of orders `M` and `N` changes the bracket only
-in orders at least `min (M + s) (min (r + N) (M + N))`.
+The estimates retain integer orders: brackets of orders at least $`r` and $`s` have order at
+least $`r + s`. Perturbing these inputs by terms of orders $`M` and $`N` changes the bracket only
+in orders at least $`\min(M + s, \min(r + N, M + N))`.
 
 ## References
 
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, §1.3.1, for the order topology
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, §1.3.1, for the order topology
   on formal currents.
 -/
 

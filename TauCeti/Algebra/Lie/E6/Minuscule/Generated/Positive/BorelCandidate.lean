@@ -9,28 +9,32 @@ public import TauCeti.Algebra.Lie.E6.Minuscule.Generated.Positive.Basic
 public import TauCeti.Algebra.Lie.E6.Minuscule.PositiveSubsystem.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Borel.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Solvable.UpperTriangular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A Borel candidate in the generated E₆ minuscule group
 
-The positive subgroup generated over any field by the six positive numbered roots and the
-weight torus is a Borel candidate: it is smooth, geometrically connected and geometrically
-solvable. The raising operators are upper triangular in the ordered minuscule basis, and the
-torus is diagonal, so the positive subgroup lies scheme-theoretically in the upper-triangular
-subgroup of `GL₂₇`. Its geometric points are therefore subgroups of solvable upper-triangular
+The positive subgroup generated over any field by the six positive numbered roots and the weight
+torus is a Borel candidate: it is smooth, geometrically connected and geometrically solvable. The
+raising operators are upper triangular in the ordered minuscule basis, and the torus is diagonal, so
+the positive subgroup lies scheme-theoretically in the upper-triangular subgroup of
+$`\operatorname{GL}_{27}`. Its geometric points are therefore subgroups of solvable upper-triangular
 matrix groups and are themselves solvable.
 
-`isBorelCandidate_carrierDefiningIdeal` expresses this result inside the full generated
-minuscule carrier. Maximality among smooth connected solvable subgroups is not asserted.
-Neither the generated carrier nor this subgroup is identified with the pinned simply connected
-E₆ group or its Borel.
+{forward (full := TauCeti.E6Minuscule.Generated.Positive.isBorelCandidate_carrierDefiningIdeal)}`isBorelCandidate_carrierDefiningIdeal`
+expresses this result inside the full generated minuscule carrier. Maximality among smooth connected
+solvable subgroups is not asserted. Neither the generated carrier nor this subgroup is identified
+with the pinned simply connected E₆ group or its Borel.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §§21 and 26–28.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 17.
-* Related formalization: `TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Positive.Borel.Candidate`.
-* Minuscule weight order: `TauCeti.E6Minuscule.positiveRootWeight_strict`.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§21 and 26–28.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 17.
+* Related formalization:
+  {module -checked}`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Positive.Borel.Candidate`.
+* Minuscule weight order: {name}`TauCeti.E6Minuscule.positiveRootWeight_strict`.
 -/
 
 public section

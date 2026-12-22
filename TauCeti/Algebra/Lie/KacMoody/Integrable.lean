@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Lie.KacMoody.Irreducible
 public import TauCeti.Algebra.Lie.Submodule.LocallyFinite
 import TauCeti.Algebra.Lie.Sl2.WeightString
 
+set_option doc.verso true
+
 /-!
 # Integrability of simple highest-weight Kac–Moody modules
 
@@ -17,21 +19,23 @@ nilpotently. A simple highest-weight module is integrable exactly when its highe
 nonnegative integral values on all simple coroots. No finite-dimensionality assumption is made
 on the algebra or its modules, so the result includes affine highest-weight modules.
 
-The rank-one ladder formula makes `fᵢ^(n+1) v` a weight vector annihilated by every raising
-generator when `λ(hᵢ) = n`.
+The rank-one ladder formula makes $`f_i^{n+1} v` a weight vector annihilated by every raising
+generator when $`\lambda(h_i) = n`.
 In a simple module this vector must vanish: otherwise the weight cone below its weight would
 contain the original highest weight, contradicting independence of the simple roots.
 Local nilpotence then spreads from the generator to the whole module through
-`TauCeti.locallyNilpotentSubmodule`. Conversely, a finite lowering string forces its primitive
+{name}`TauCeti.locallyNilpotentSubmodule`. Conversely, a finite lowering string forces its primitive
 weight to be a nonnegative integer.
 
-This adapts the finite-type argument of `TauCeti.Algebra.Lie.HighestWeight.Integrability` and
-`TauCeti.Algebra.Lie.HighestWeight.Integrable` to the full Cartan realization. It uses local
-nilpotence of the Chevalley adjoint actions rather than nilpotence on a finite-dimensional algebra.
+This adapts the finite-type argument of
+{module -checked}`TauCeti.Algebra.Lie.HighestWeight.Integrability` and
+{module -checked}`TauCeti.Algebra.Lie.HighestWeight.Integrable` to the full Cartan realization. It
+uses local nilpotence of the Chevalley adjoint actions rather than nilpotence on a
+finite-dimensional algebra.
 
 ## References
 
-* V. G. Kac, *Infinite-dimensional Lie algebras*, third edition, §§3.5–3.6 and §10.1.
+* V. G. Kac, _Infinite-dimensional Lie algebras_, third edition, §§3.5–3.6 and §10.1.
 -/
 
 public section
@@ -114,8 +118,8 @@ variable [CharZero K] {i : I} (hdiag : A i i = 2)
 include hdiag hv0 hv
 
 omit hv0 in
-/-- In a simple highest-weight module of weight `λ` with `λ(hᵢ) = n`, the relation
-`fᵢ^(n+1) v = 0` holds. Simplicity is over the full Kac–Moody algebra. -/
+/-- In a simple highest-weight module of weight $`\lambda` with $`\lambda(h_i) = n`, the relation
+$`f_i^{n+1} v = 0` holds. Simplicity is over the full Kac–Moody algebra. -/
 theorem pow_negativeGenerator_eq_zero_of_isIrreducible
     [LieModule.IsIrreducible K (PresentedLieAlgebra R) M]
     (hpos : ∀ j, ⁅positiveGenerator R j, v⁆ = 0) {n : ℕ}
@@ -140,7 +144,7 @@ theorem pow_negativeGenerator_eq_zero_of_isIrreducible
     ((nsmul_eq_zero_iff_right (Nat.succ_ne_zero n)).mp hroot)
 
 omit hv in
-/-- A finite `fᵢ`-string from a nonzero `hᵢ`-eigenvector killed by `eᵢ` forces its eigenvalue
+/-- A finite $`f_i`-string from a nonzero $`h_i`-eigenvector killed by $`e_i` forces its eigenvalue
 to be a nonnegative integer. -/
 theorem exists_nat_of_pow_negativeGenerator_eq_zero {μ : K}
     (hv : ⁅cartanElement R (R.coroot i), v⁆ = μ • v)
@@ -199,7 +203,7 @@ theorem isIntegrable_iff_of_isIrreducible [CharZero K]
     exact locallyNilpotent_negativeGenerator_of_pow_eq_zero hgen
       (pow_negativeGenerator_eq_zero_of_isIrreducible (hdiag i) hv hpos hn) m
 
-/-- **Integrability of `L(λ)`.** For a generalized Cartan matrix, the simple highest-weight
+/-- *Integrability of $`L(\lambda)`.* For a generalized Cartan matrix, the simple highest-weight
 module is integrable exactly for dominant integral highest weights. -/
 theorem isIntegrable_irreducibleModule_iff [CharZero K] (lam : Module.Dual K H)
     (hdiag : ∀ i, A i i = 2) (hneg : ∀ i j, i ≠ j → A i j ≤ 0)

@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.F4.ShortRoot.Modular.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adjoint action on the modular F₄ short-root ideal
@@ -14,32 +17,32 @@ This file restricts the adjoint action of the full Chevalley lattice reduced mod
 twenty-six-dimensional short-root ideal. It expresses that representation in the canonical basis
 of short-root vectors and the two short simple coroots.
 
-This restricted action `ρ : L → End(I)` is the input to the represented quotient
-`ρ(L) / ρ(I)` used in the construction of the characteristic-two exceptional isogeny. Only the
-action on the ideal is defined here; identifying that represented quotient with the quotient of
-the modular Chevalley algebra by its short-root ideal needs a later theorem.
+This restricted action $`\rho : L \to \operatorname{End}(I)` is the input to the represented
+quotient $`\rho(L) / \rho(I)` used in the construction of the characteristic-two exceptional
+isogeny. Only the action on the ideal is defined here; identifying that represented quotient with
+the quotient of the modular Chevalley algebra by its short-root ideal needs a later theorem.
 
 ## Main definitions
 
-* `TauCeti.DynkinType.f4ShortRootAdjoint`: the restricted adjoint representation.
-* `TauCeti.DynkinType.f4ShortRootAdjointMatrix`: its matrix in the canonical basis
-  `f4ShortRootLieIdealBasis`.
-* `TauCeti.DynkinType.f4ShortRootSignedSimpleAdjoint`: the operators at the positive and negative
-  simple roots.
+* {forward}`TauCeti.DynkinType.f4ShortRootAdjoint`: the restricted adjoint representation.
+* {forward}`TauCeti.DynkinType.f4ShortRootAdjointMatrix`: its matrix in the canonical basis
+  {forward_lean (ns := TauCeti.DynkinType)}`f4ShortRootLieIdealBasis`.
+* {forward}`TauCeti.DynkinType.f4ShortRootSignedSimpleAdjoint`: the operators at the positive and
+  negative simple roots.
 
 ## Main results
 
-* `TauCeti.DynkinType.f4ShortRootAdjointMatrix_apply` computes matrix entries as ambient
+* {forward}`TauCeti.DynkinType.f4ShortRootAdjointMatrix_apply` computes matrix entries as ambient
   bracket coordinates.
-* `TauCeti.DynkinType.f4ShortRootAdjoint_rootVector_of_add_eq_short`,
-  `TauCeti.DynkinType.coe_f4ShortRootAdjoint_opposite`, and
-  `TauCeti.DynkinType.coe_f4ShortRootAdjoint_simpleCoroot` compute the action on the three
+* {forward}`TauCeti.DynkinType.f4ShortRootAdjoint_rootVector_of_add_eq_short`,
+  {forward}`TauCeti.DynkinType.coe_f4ShortRootAdjoint_opposite`, and
+  {forward}`TauCeti.DynkinType.coe_f4ShortRootAdjoint_simpleCoroot` compute the action on the three
   forms of basis interaction used downstream.
 
 ## References
 
-* R. Steinberg, *Endomorphisms of linear algebraic groups*, Memoirs AMS **80** (1968), §11.
-* R. W. Carter, *Simple Groups of Lie Type*, §12.3.
+* R. Steinberg, _Endomorphisms of linear algebraic groups_, Memoirs AMS *80* (1968), §11.
+* R. W. Carter, _Simple Groups of Lie Type_, §12.3.
 -/
 
 public section

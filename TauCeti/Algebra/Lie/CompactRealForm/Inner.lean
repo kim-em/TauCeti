@@ -7,25 +7,30 @@ module
 
 public import TauCeti.Algebra.Lie.CompactRealForm.Commute
 public import TauCeti.Algebra.Lie.EigenbasisScale.Inner
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugating a compact conjugation to commute with a conjugation by an inner automorphism
 
-Let `σ` be a conjugation and `τ` a compact conjugation of a complex Lie algebra `L` with
-nondegenerate Killing form. The automorphism `P^{1/4}`, `P = (στ)²`, that conjugates `τ` to a
-conjugation commuting with `σ` (`TauCeti.IsLieConjugation.conjSemilinear_sqrtAbsLieEquiv_commute`)
-is the inner automorphism `exp (ad X)` for some `X ∈ L`: in an eigenbasis of `στ`, its matrix is
-the matrix exponential of the matrix of `ad X`
-(`Module.Basis.exists_toMatrix_sqrtAbsLieEquiv_eq_exp_ad`).
+Let $`\sigma` be a conjugation and $`\tau` a compact conjugation of a complex Lie algebra $`L` with
+nondegenerate Killing form. The automorphism $`P^{1/4}`, $`P = (\sigma\tau)^2`, that conjugates
+$`\tau` to a conjugation commuting with $`\sigma`
+({name}`TauCeti.IsLieConjugation.conjSemilinear_sqrtAbsLieEquiv_commute`) is the inner automorphism
+$`\exp(\operatorname{ad}(X))` for some $`X \in L`: in an eigenbasis of $`\sigma\tau`, its matrix is
+the matrix exponential of the matrix of $`\operatorname{ad}(X)`
+({name}`Module.Basis.exists_toMatrix_sqrtAbsLieEquiv_eq_exp_ad`).
 
 ## Main results
 
-* `TauCeti.IsCompactConjugation.exists_exp_ad_commute`: a compact conjugation can be conjugated
-  by an inner automorphism `exp (ad X)` to commute with a given conjugation.
+* {forward}`TauCeti.IsCompactConjugation.exists_exp_ad_commute`: a compact conjugation can be
+  conjugated by an inner automorphism $`\exp(\operatorname{ad}(X))` to commute with a given
+  conjugation.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, 2nd ed., Birkhäuser, 2002, Chapter VI, §2.
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, 2nd ed., Birkhäuser, 2002, Chapter VI, §2.
 -/
 
 public section
@@ -34,10 +39,11 @@ namespace TauCeti
 
 variable {L : Type*} [LieRing L] [LieAlgebra ℂ L] {σ τ : L →ₛₗ[starRingEnd ℂ] L}
 
-/-- **A compact conjugation can be conjugated by an inner automorphism to commute with a given
-conjugation.** For a Lie algebra with nondegenerate Killing form, there are a Lie automorphism `φ`
-and `X ∈ L` such that `φ τ φ⁻¹` commutes with `σ` and, in some basis `b` of `L`, the matrix of `φ`
-is the matrix exponential of the matrix of `ad X`. -/
+/-- *A compact conjugation can be conjugated by an inner automorphism to commute with a given
+conjugation.* For a Lie algebra with nondegenerate Killing form, there are a Lie automorphism
+$`\varphi` and $`X \in L` such that $`\varphi \tau \varphi^{-1}` commutes with {lean}`σ` and, in
+some basis $`b` of {lean}`L`, the matrix of $`\varphi` is the matrix exponential of the matrix of
+$`\operatorname{ad}(X)`. -/
 theorem IsCompactConjugation.exists_exp_ad_commute [LieAlgebra.IsKilling ℂ L]
     (hτ : IsCompactConjugation τ) (hσ : IsLieConjugation σ) :
     ∃ (n : ℕ) (b : Module.Basis (Fin n) ℂ L) (X : L) (φ : L ≃ₗ⁅ℂ⁆ L),

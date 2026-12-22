@@ -12,6 +12,8 @@ import TauCeti.Algebra.Lie.GeneralLinear.QuantumMinor.Polynomial
 import TauCeti.Data.Matrix.Mul
 import TauCeti.LinearAlgebra.Matrix.Nonsingular.Polynomial
 
+set_option doc.verso true
+
 /-!
 # Change of basis for quantum cofactors
 
@@ -20,10 +22,10 @@ both the generator matrix and its diagonal spectral shifts. Consequently the con
 these cofactors against a vector and a covector is independent of the scalar basis. Neither the
 full quantum determinant nor the shifted generator matrix needs to be invertible.
 
-The contracted identity is the change of basis for `C(u)` in L. Alpöge's formalization of the
-Riemann hypothesis for Dirichlet L-functions, `PI.QnHermHaar.glConj`. The proof here uses the
-comatrix identity over a polynomial ring, so that the shifted generator matrix can be cancelled
-before evaluating the central indeterminate at zero.
+The contracted identity is the change of basis for $`C(u)` in L. Alpöge's formalization of the
+Riemann hypothesis for Dirichlet L-functions, where it is the conjugation lemma for $`C(u)`. The
+proof here uses the comatrix identity over a polynomial ring, so that the shifted generator
+matrix can be cancelled before evaluating the central indeterminate at zero.
 -/
 
 public section
@@ -89,9 +91,9 @@ private theorem quantumComatrix_conj_with_X
       ((S * F.quantumComatrix u * T) * S) * (F + D))
   simpa only [mul_assoc, hST, mul_one] using congrArg (· * T) hc
 
-/-- Under the scalar change of basis `E' = Pᵀ E Qᵀ` with `Q * P = 1`, written in coordinates as
-in `HasMatrixUnitLieRelations.change_of_basis`, the comatrix is transformed by the same similarity.
-The scalar matrices act via the coefficient algebra map. -/
+/-- Under the scalar change of basis $`E' = P^T E Q^T` with $`Q \cdot P = 1`, written in coordinates
+as in {name}`HasMatrixUnitLieRelations.change_of_basis`, the comatrix is transformed by the same
+similarity. The scalar matrices act via the coefficient algebra map. -/
 theorem quantumComatrix_conj_of_mul_eq_one
     (E : Matrix (Fin (n + 1)) (Fin (n + 1)) A) (hE : E.HasMatrixUnitLieRelations) (u : K)
     (P Q : Matrix (Fin (n + 1)) (Fin (n + 1)) K) (hQP : Q * P = 1) :
@@ -114,8 +116,9 @@ theorem quantumComatrix_conj_of_mul_eq_one
   simpa only [AlgHom.map_quantumComatrix, ← AlgHom.coe_toRingHom, Matrix.map_mul,
     AlgHom.coe_toRingHom, hP, hF] using h
 
-/-- The scalar contraction of the signed cofactors is basis independent. Here `x` is the
-column vector and `ξ` the row covector: in the changed basis they are `Q *ᵥ x` and `ξ ᵥ* P`. -/
+/-- The scalar contraction of the signed cofactors is basis independent. Here {lean}`x` is the
+column vector and {lean}`ξ` the row covector: in the changed basis they are {lean}`Q *ᵥ x` and
+{lean}`ξ ᵥ* P`. -/
 theorem quantumComatrix_contraction_conj_of_mul_eq_one
     (E : Matrix (Fin (n + 1)) (Fin (n + 1)) A) (hE : E.HasMatrixUnitLieRelations) (u : K)
     (P Q : Matrix (Fin (n + 1)) (Fin (n + 1)) K) (hQP : Q * P = 1)

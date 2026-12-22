@@ -7,6 +7,9 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.KostantForm
 public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Cocharacter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root and coroot coordinates for the E₇ minuscule construction
@@ -17,16 +20,18 @@ vectors, their pairings with coordinate evaluation, and the numbered generator w
 signed simple roots, which are nonzero in the integral lattice.
 They require no minuscule carrier or group-scheme construction.
 
-`RootDatum` uses the root identities in the carrier's conjugation equations;
-`Generated.RootWeight` and `Generated.Coroot` use the same coordinates for the generated group.
-The generic `DynkinType` API gives the entrywise Cartan-row formulas.
+{name}`RootDatum` uses the root identities in the carrier's conjugation equations;
+{forward}`TauCeti.E7Minuscule.Generated.RootWeight` and
+{forward}`TauCeti.E7Minuscule.Generated.Coroot` use the same coordinates for the generated group.
+The generic {forward_lean (ns := TauCeti.E7Minuscule)}`DynkinType` API gives the entrywise
+Cartan-row formulas.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate VI.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate VI.
 
 The identities are specializations of
-`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.KostantForm` and its root-datum
+{module}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.KostantForm` and its root-datum
 assembly dependencies.
 -/
 

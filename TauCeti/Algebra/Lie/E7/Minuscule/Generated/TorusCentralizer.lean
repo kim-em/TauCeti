@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Lie.E7.Minuscule.Generated.StandardComodule
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Centralizer
 
+set_option doc.verso true
+
 /-!
 # The schematic weight-torus centralizer in the generated E₇ carrier
 
@@ -22,7 +24,7 @@ neither torus maximality nor agreement with an independently pinned group is ass
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §§16 and 26.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§16 and 26.
 -/
 
 public section

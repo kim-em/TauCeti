@@ -11,22 +11,28 @@ public import TauCeti.Algebra.Lie.Quotient
 public import TauCeti.Algebra.Lie.RestrictScalars
 public import TauCeti.Algebra.PositiveDegrees.RestrictScalars
 
+set_option doc.verso true
+
 /-!
 # Restriction of scalars for graded Lie algebras
 
 A grading of a Lie algebra remains a grading after restricting scalars in its
 homogeneous pieces. Its homogeneous components have the same underlying values
-by `DirectSum.coe_decompose_restrictScalars`, without freeness or flatness
+by {name}`DirectSum.coe_decompose_restrictScalars`, without freeness or flatness
 assumptions. The bracket compatibility is unchanged. For a positive grading, degree
 ideals and finite truncations commute with scalar restriction. The Lie equivalence
 preserves quotient representatives, homogeneous pieces and projections, and commutes
 with transitions between cutoffs. Induced maps of Lie quotients also commute with scalar
 restriction, using the original cutoff modulus of the graded map.
 
-Adapted from `Mei/Algebra/Lie/Graded/RestrictScalars.lean` in
-[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commits `a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` and
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+Adapted from
+[Mei/Algebra/Lie/Graded/RestrictScalars.lean](https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/Algebra/Lie/Graded/RestrictScalars.lean)
+in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commits
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] and
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
+
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section

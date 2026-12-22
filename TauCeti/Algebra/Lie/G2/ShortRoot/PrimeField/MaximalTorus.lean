@@ -12,6 +12,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Torus.Maximal
 public import Mathlib.Algebra.Field.ZMod
 import TauCeti.Algebra.AlgebraicGroup.Hopf.KernelPoints
 
+set_option doc.verso true
+
 /-!
 # The maximal torus of the short-root G₂ carrier over 𝔽₃
 
@@ -26,10 +28,10 @@ pinned simply connected group scheme.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 17 and 21.
-* J. E. Humphreys, *Linear Algebraic Groups*, §§16 and 26.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 17 and 21.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§16 and 26.
 * The scheme-theoretic argument follows
-  `TauCeti.Algebra.AlgebraicGroup.SpecialLinear.DiagonalTorus.Maximal`.
+  {module -checked}`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.DiagonalTorus.Maximal`.
 -/
 
 public section
@@ -201,30 +203,31 @@ private def weightTorusCoordinateIso :
   _root_.CommHopfAlgCat.isoMk (MonoidAlgebra.domCongrBialgEquiv (ZMod 3) (ZMod 3)
     weightTorusCharacterEquiv)
 
-/-- The character reindexing sends the standard character of index `i` to that of index
-`ULift.up i`. -/
+/-- The character reindexing sends the standard character of index {lean}`i` to that of index
+{lean}`ULift.up i`. -/
 private theorem weightTorusCharacterEquiv_ofAdd_single (i : Fin 2) :
     weightTorusCharacterEquiv (.ofAdd (Finsupp.single i 1)) =
       .ofAdd (Finsupp.single (ULift.up i) 1) := by
   rw [weightTorusCharacterEquiv, AddEquiv.toMultiplicative_apply_apply, toAdd_ofAdd,
     Finsupp.domCongr_apply, Finsupp.equivMapDomain_single, Equiv.ulift_symm_apply]
 
-/-- The coordinate reindexing is `MonoidAlgebra.domCongr` along `weightTorusCharacterEquiv`. -/
+/-- The coordinate reindexing is {name}`MonoidAlgebra.domCongr` along
+{name}`weightTorusCharacterEquiv`. -/
 private theorem weightTorusCoordinateIso_hom_apply
     (x : (generatorCodomain (.inr ()) : Type)) :
     weightTorusCoordinateIso.hom.hom x =
       MonoidAlgebra.domCongr (ZMod 3) (ZMod 3) weightTorusCharacterEquiv x :=
   rfl
 
-/-- The coordinate reindexing acts on monomials through `weightTorusCharacterEquiv`. -/
+/-- The coordinate reindexing acts on monomials through {name}`weightTorusCharacterEquiv`. -/
 private theorem weightTorusCoordinateIso_hom_single
     (c : Multiplicative (Fin 2 →₀ ℤ)) (r : ZMod 3) :
     weightTorusCoordinateIso.hom.hom (MonoidAlgebra.single c r) =
       MonoidAlgebra.single (weightTorusCharacterEquiv c) r := by
   rw [weightTorusCoordinateIso_hom_apply, MonoidAlgebra.domCongr_single]
 
-/-- Restriction from the short-root type-`G₂` carrier to its weight torus, reindexed in the
-standard rank-two coordinates used by `SplitMaximalTorus`. -/
+/-- Restriction from the short-root type-$`G_2` carrier to its weight torus, reindexed in the
+standard rank-two coordinates used by {name}`SplitMaximalTorus`. -/
 def splitMaximalTorusCoordinateMap : carrierAlgebra ⟶
     (DiagonalizableGroup.coordinateRing (ZMod 3)
       (SplitTorus.characterGroup (ULift.{0} (Fin 2)))).obj :=
@@ -262,7 +265,7 @@ theorem splitMaximalTorusCoordinateMap_surjective :
     weightTorusCoordinateMap_surjective
 
 /-- Under the carrier point equivalence, the point map induced by the standard-coordinate
-weight-torus morphism is `weightTorusPoints`. -/
+weight-torus morphism is {name}`weightTorusPoints`. -/
 theorem pointsMulEquiv_mapDomain_splitMaximalTorusCoordinateMap
     (A : Type) [CommRing A] [Algebra (ZMod 3) A]
     (q : HopfAlgebra.points (R := ZMod 3)
@@ -296,8 +299,8 @@ private theorem ker_splitMaximalTorusCoordinateMap :
   · intro h
     rw [h, map_zero]
 
-/-- The rank-two weight torus as a chosen split maximal torus in the short-root type-`G₂`
-carrier over `𝔽₃`. -/
+/-- The rank-two weight torus as a chosen split maximal torus in the short-root type-$`G_2`
+carrier over $`\mathbb{F}_3`. -/
 def splitMaximalTorus : SplitMaximalTorus (ZMod 3) carrierAlgebra 2 where
   coordinateMap := splitMaximalTorusCoordinateMap
   surjective := splitMaximalTorusCoordinateMap_surjective

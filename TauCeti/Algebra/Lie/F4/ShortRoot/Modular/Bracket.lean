@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.Lie.F4.ShortRoot.Modular.Exponential
 public import TauCeti.Algebra.Lie.F4.ShortRoot.TorusAction
 public import TauCeti.Algebra.AlgebraicGroup.ConstantMultiplication.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bracket tensor of the modular F₄ short-root ideal
@@ -18,17 +21,22 @@ exponentials preserve this tensor over every commutative coefficient algebra. Th
 identities let the generated short-root group act by automorphisms of the bracket, and constrain
 its tangent matrices to be derivations.
 
-The root calculation uses `f4ShortRootExponential_toMatrix_mul_adjoint` and
-`f4RootExponential_intertwines`. The bracket coefficients also respect the integral weight
-support of `f4ShortRootAdjointMatrix`; no reduction of the character lattice modulo two is involved.
+The root calculation uses
+{name (full := TauCeti.DynkinType.f4ShortRootExponential_toMatrix_mul_adjoint)}`f4ShortRootExponential_toMatrix_mul_adjoint`
+and
+{name (full := TauCeti.DynkinType.f4RootExponential_intertwines)}`f4RootExponential_intertwines`.
+The bracket coefficients also respect the integral weight support of
+{forward_lean (ns := TauCeti.DynkinType)}`f4ShortRootAdjointMatrix`; no reduction of the character
+lattice modulo two is involved.
 
-`Matrix.isDiag_of_preserves_f4ShortRootBracket_of_weight_support` shows that bracket preservation
-refines the weight-block condition to diagonality over any commutative `𝔽₂`-algebra.
+{forward}`Matrix.isDiag_of_preserves_f4ShortRootBracket_of_weight_support` shows that bracket
+preservation refines the weight-block condition to diagonality over any commutative
+$`\mathbb{F}_2`-algebra.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §12.
-* R. W. Carter, *Simple Groups of Lie Type*, §12.3.
+* R. Steinberg, _Lectures on Chevalley Groups_, §12.
+* R. W. Carter, _Simple Groups of Lie Type_, §12.3.
 -/
 
 public section
@@ -40,7 +48,8 @@ open TauCeti.F4ShortRoot
 
 noncomputable section
 
-/-- The matrix of bracketing on the left with the `a`th distinguished short-root ideal vector. -/
+/-- The matrix of bracketing on the left with the {lean}`a`th distinguished short-root ideal vector.
+-/
 def f4ShortRootBracketMatrix (a : Fin 26) : Matrix (Fin 26) (Fin 26) (ZMod 2) :=
   f4ShortRootAdjointMatrix (f4ShortRootLieIdealBasis a : f4ModularChevalleyLieAlgebra)
 
@@ -86,8 +95,8 @@ private theorem bracketMatrix_col_eq_single_of_opposite_simple
   simp only [coe_f4ShortRootLieIdealBasis, Module.Basis.repr_self, Finsupp.single_apply,
     Pi.single_apply, f4ShortRootBasisCoordinate_injective.eq_iff, eq_comm]
 
-/-- The bracket of the short simple-root vectors at coordinates `11` and `14` is the
-simple coroot at coordinate `12`. This records the unit normalization of that bracket. -/
+/-- The bracket of the short simple-root vectors at coordinates $`11` and $`14` is the
+simple coroot at coordinate $`12`. This records the unit normalization of that bracket. -/
 theorem f4ShortRootBracketMatrix_col_fourteen_eleven :
     (f4ShortRootBracketMatrix 11).col 14 = Pi.single 12 1 := by
   apply bracketMatrix_col_eq_single_of_opposite_simple 2
@@ -96,8 +105,8 @@ theorem f4ShortRootBracketMatrix_col_fourteen_eleven :
   · rw [f4OppositeRootIndex_castAdd]; decide +kernel
   · rw [coe_f4ShortRootLieIdealBasis, ← coe_f4ShortRootBasis, coe_f4ShortRootBasis_twelve]
 
-/-- The bracket of the short simple-root vectors at coordinates `10` and `15` is the
-simple coroot at coordinate `13`. This records the second zero-weight basis vector as a bracket. -/
+/-- The bracket of the short simple-root vectors at coordinates $`10` and $`15` is the
+simple coroot at coordinate $`13`. This records the second zero-weight basis vector as a bracket. -/
 theorem f4ShortRootBracketMatrix_col_fifteen_ten :
     (f4ShortRootBracketMatrix 10).col 15 = Pi.single 13 1 := by
   apply bracketMatrix_col_eq_single_of_opposite_simple 3
@@ -169,7 +178,7 @@ private theorem imageStructureMatrix_eq_idealAdjointMatrix
     _ = _ := congrArg idealAdjointMatrix (b.sum_repr (f (b a)))
 
 /-- Every numbered root exponential preserves the short-root ideal's bracket tensor after
-arbitrary extension of scalars from `𝔽₂`. -/
+arbitrary extension of scalars from $`\mathbb{F}_2`. -/
 theorem preservesBracket_rootSubgroupPoints
     (k : Fin 4 ⊕ Fin 4) (u : Multiplicative A) :
     ConstantMultiplication.Preserves (ZMod 2) 26 f4ShortRootBracketMatrix

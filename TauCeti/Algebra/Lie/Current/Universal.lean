@@ -12,6 +12,9 @@ public import TauCeti.Algebra.Lie.Perfect
 
 import TauCeti.Algebra.Lie.Killing.Basic
 import TauCeti.Algebra.Lie.Killing.Perfect
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Universal maps from residue extensions
@@ -21,26 +24,26 @@ Lie algebra in characteristic zero. Every continuous two-cocycle on its formal c
 with values in an arbitrary vector space with trivial action, receives a unique Lie algebra
 map from the scalar residue extension over the identity on currents.
 
-The existence theorem gives its full coordinate formula `(u, t) ↦ (u, t • z - f u)` with
-`f` a continuous one-cochain: the correction vanishes on some high-order current subspace.
+The existence theorem gives its full coordinate formula $`(u, t) \mapsto (u, t \cdot z - f u)` with
+$`f` a continuous one-cochain: the correction vanishes on some high-order current subspace.
 Consequently the unique map is continuous for the topologies of
-`TauCeti.Algebra.Lie.Extension.Topology`, in which the central kernels are discrete
-(`TauCeti.CurrentAlgebra.continuous_residueExtensionLift`). The
+{module}`TauCeti.Algebra.Lie.Extension.Topology`, in which the central kernels are discrete
+({forward}`TauCeti.CurrentAlgebra.continuous_residueExtensionLift`). The
 coefficient space need not be finite-dimensional. Uniqueness holds among all Lie algebra
 maps over currents, without prescribing their restriction to the central kernel.
 
-These statements concern Mathlib's cocycle models `LieAlgebra.ofTwoCocycle`. They do not
-equip arbitrary extensions with a topology or assert that an arbitrary extension has a
-continuous splitting. The residue convention is `Res(f dg) Φ(x, y)`; the affine level form
-`κ` corresponds to `Φ = -κ`.
+These statements concern Mathlib's cocycle models {name}`LieAlgebra.ofTwoCocycle`. They do not equip
+arbitrary extensions with a topology or assert that an arbitrary extension has a continuous
+splitting. The residue convention is $`\operatorname{Res}(f dg) \Phi(x, y)`; the affine level form
+$`\kappa` corresponds to $`\Phi = -\kappa`.
 
-The construction composes `LieAlgebra.ofTwoCocycle.map` with Mathlib's
-`LieAlgebra.LieEquiv.ofCoboundary`, using its sign for the section change.
+The construction composes {name}`LieAlgebra.ofTwoCocycle.map` with Mathlib's
+{name}`LieAlgebra.LieEquiv.ofCoboundary`, using its sign for the section change.
 
 ## References
 
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, §1.3.
-* V. G. Kac, *Infinite-Dimensional Lie Algebras*, Chapter 7.
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, §1.3.
+* V. G. Kac, _Infinite-Dimensional Lie Algebras_, Chapter 7.
 -/
 
 public section
@@ -61,7 +64,7 @@ local notation "TZ" => TrivialLieModule K C Z
 local notation "cΦ" => twoCocycleOfBilinear K L Φ hΦ hΦs
 
 /-- A continuous cocycle extension with arbitrary trivial coefficients receives a continuous map
-from the scalar residue extension. Its central coordinate is `t • z - f u`, where `f` vanishes
+from the scalar residue extension. Its central coordinate is $`t \cdot z - f u`, where $`f` vanishes
 on a high-order current subspace. -/
 theorem exists_residueExtensionLift
     (hspan : ∀ Ψ : LinearMap.BilinForm K L, Ψ.lieInvariant L → ∃ t : K, Ψ = t • Φ)
@@ -115,7 +118,7 @@ theorem existsUnique_residueExtensionLift
     sub_zero, add_zero]
   exact of_zero c
 
-/-- **The universal map is continuous.** Every Lie algebra map over the identity on currents
+/-- *The universal map is continuous.* Every Lie algebra map over the identity on currents
 from the nonzero scalar residue extension to an extension represented by a continuous two-cocycle
 with arbitrary trivial coefficients is continuous, for the topologies in which the central kernels
 are discrete. -/

@@ -9,44 +9,49 @@ public import Mathlib.Algebra.Lie.Killing
 public import Mathlib.Algebra.Lie.Semisimple.Basic
 import TauCeti.Algebra.Lie.Basic
 import TauCeti.Algebra.Lie.Killing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The compact and noncompact ideals
 
-For a Lie algebra `L` over an ordered field, the *compact ideal* is the sum of the simple ideals
-(atoms of the lattice of Lie ideals, as in Mathlib's `LieAlgebra.IsSemisimple`) on which the Killing
-form of `L` is negative definite, and the *noncompact ideal* is the sum of the other simple ideals.
-A semisimple Lie algebra is the direct sum of the two. In a finite-dimensional semisimple Lie
-algebra, a simple ideal lies in the compact ideal exactly when it is a compact Lie algebra, that is,
-its own Killing form is negative definite. An equivalence of Lie algebras carries the compact ideal
-to the compact ideal and the noncompact ideal to the noncompact ideal; in particular both are stable
-under every automorphism. When the Killing form is nondegenerate each is the Killing orthogonal
-complement of the other.
+For a Lie algebra $`L` over an ordered field, the _compact ideal_ is the sum of the simple ideals
+(atoms of the lattice of Lie ideals, as in Mathlib's {name}`LieAlgebra.IsSemisimple`) on which the
+Killing form of $`L` is negative definite, and the _noncompact ideal_ is the sum of the other simple
+ideals. A semisimple Lie algebra is the direct sum of the two. In a finite-dimensional semisimple
+Lie algebra, a simple ideal lies in the compact ideal exactly when it is a compact Lie algebra, that
+is, its own Killing form is negative definite. An equivalence of Lie algebras carries the compact
+ideal to the compact ideal and the noncompact ideal to the noncompact ideal; in particular both are
+stable under every automorphism. When the Killing form is nondegenerate each is the Killing
+orthogonal complement of the other.
 
 ## Main definitions
 
-* `LieAlgebra.compactIdeal`, `LieAlgebra.noncompactIdeal`: the sum of the simple ideals on which
-  the Killing form is, respectively is not, negative definite.
+* {forward}`LieAlgebra.compactIdeal`, {forward}`LieAlgebra.noncompactIdeal`: the sum of the simple
+  ideals on which the Killing form is, respectively is not, negative definite.
 
 ## Main results
 
-* `LieAlgebra.le_compactIdeal_iff_of_isAtom`, `LieAlgebra.le_noncompactIdeal_iff_of_isAtom`: in a
-  finite-dimensional semisimple Lie algebra, a simple ideal lies in the compact ideal exactly when
-  its own Killing form is negative definite, and in the noncompact ideal otherwise.
-* `LieAlgebra.isCompl_compactIdeal_noncompactIdeal`: a semisimple Lie algebra is the direct sum of
-  its compact and noncompact ideals.
-* `LieAlgebra.le_compactIdeal_of_forall_killingForm_neg`: in a semisimple Lie algebra, every ideal
-  with negative definite Killing form lies in the compact ideal.
-* `LieAlgebra.compactIdeal_eq_killingCompl`, `LieAlgebra.noncompactIdeal_eq_killingCompl`, with
-  the membership tests `LieAlgebra.mem_compactIdeal_iff` and `LieAlgebra.mem_noncompactIdeal_iff`:
-  for a finite-dimensional Lie algebra with nondegenerate Killing form, each ideal is the Killing
+* {forward}`LieAlgebra.le_compactIdeal_iff_of_isAtom`,
+  {forward}`LieAlgebra.le_noncompactIdeal_iff_of_isAtom`: in a finite-dimensional semisimple Lie
+  algebra, a simple ideal lies in the compact ideal exactly when its own Killing form is negative
+  definite, and in the noncompact ideal otherwise.
+* {forward}`LieAlgebra.isCompl_compactIdeal_noncompactIdeal`: a semisimple Lie algebra is the direct
+  sum of its compact and noncompact ideals.
+* {forward}`LieAlgebra.le_compactIdeal_of_forall_killingForm_neg`: in a semisimple Lie algebra,
+  every ideal with negative definite Killing form lies in the compact ideal.
+* {forward}`LieAlgebra.compactIdeal_eq_killingCompl`,
+  {forward}`LieAlgebra.noncompactIdeal_eq_killingCompl`, with the membership tests
+  {forward}`LieAlgebra.mem_compactIdeal_iff` and {forward}`LieAlgebra.mem_noncompactIdeal_iff`: for
+  a finite-dimensional Lie algebra with nondegenerate Killing form, each ideal is the Killing
   orthogonal complement of the other.
-* `LieEquiv.map_compactIdeal`, `LieEquiv.map_noncompactIdeal`: an equivalence of Lie algebras
-  carries the compact and noncompact ideals to the compact and noncompact ideals.
+* {forward}`LieEquiv.map_compactIdeal`, {forward}`LieEquiv.map_noncompactIdeal`: an equivalence of
+  Lie algebras carries the compact and noncompact ideals to the compact and noncompact ideals.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, 2nd ed., Chapter VI, §2.
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, 2nd ed., Chapter VI, §2.
 -/
 
 public section
@@ -57,12 +62,12 @@ namespace LieAlgebra
 
 variable (K L : Type*) [Field K] [LinearOrder K] [LieRing L] [LieAlgebra K L]
 
-/-- The *compact ideal* of a Lie algebra over an ordered field: the sum of the simple ideals on
+/-- The _compact ideal_ of a Lie algebra over an ordered field: the sum of the simple ideals on
 which the Killing form is negative definite. -/
 noncomputable def compactIdeal : LieIdeal K L :=
   sSup {I | IsAtom I ∧ ∀ x ∈ I, x ≠ 0 → killingForm K L x x < 0}
 
-/-- The *noncompact ideal* of a Lie algebra over an ordered field: the sum of the simple ideals on
+/-- The _noncompact ideal_ of a Lie algebra over an ordered field: the sum of the simple ideals on
 which the Killing form is not negative definite. -/
 noncomputable def noncompactIdeal : LieIdeal K L :=
   sSup {I | IsAtom I ∧ ¬ ∀ x ∈ I, x ≠ 0 → killingForm K L x x < 0}
@@ -91,14 +96,14 @@ theorem le_noncompactIdeal_of_isAtom {I : LieIdeal K L} (hI : IsAtom I)
     (h : ¬ ∀ x ∈ I, x ≠ 0 → killingForm K L x x < 0) : I ≤ noncompactIdeal K L :=
   noncompactIdeal_def K L ▸ le_sSup ⟨hI, h⟩
 
-/-- The compact ideal lies in `J` exactly when every simple ideal with negative definite Killing
-form does. -/
+/-- The compact ideal lies in {lean}`J` exactly when every simple ideal with negative definite
+Killing form does. -/
 theorem compactIdeal_le_iff {J : LieIdeal K L} :
     compactIdeal K L ≤ J ↔
       ∀ I : LieIdeal K L, IsAtom I → (∀ x ∈ I, x ≠ 0 → killingForm K L x x < 0) → I ≤ J := by
   simp only [compactIdeal_def, sSup_le_iff, Set.mem_ofPred_eq, and_imp]
 
-/-- The noncompact ideal lies in `J` exactly when every simple ideal whose Killing form is not
+/-- The noncompact ideal lies in {lean}`J` exactly when every simple ideal whose Killing form is not
 negative definite does. -/
 theorem noncompactIdeal_le_iff {J : LieIdeal K L} :
     noncompactIdeal K L ≤ J ↔
@@ -134,9 +139,9 @@ theorem le_compactIdeal_of_forall_killingForm_neg [IsSemisimple K L] {I : LieIde
     (IsSemisimple.sSup_atoms_eq_top (R := K) (L := L) ▸ le_top)
   exact sSup_le fun J hJ ↦ le_compactIdeal_of_isAtom (hT hJ) fun x hx ↦ h x (le_sSup hJ hx)
 
-/-- **A simple ideal lies in the compact ideal exactly when it is a compact Lie algebra**: in a
-finite-dimensional semisimple Lie algebra, an atom `I` satisfies `I ≤ compactIdeal K L` exactly
-when its own Killing form is negative definite. -/
+/-- *A simple ideal lies in the compact ideal exactly when it is a compact Lie algebra*: in a
+finite-dimensional semisimple Lie algebra, an atom {lean}`I` satisfies {lean}`I ≤ compactIdeal K L`
+exactly when its own Killing form is negative definite. -/
 theorem le_compactIdeal_iff_of_isAtom [FiniteDimensional K L] [IsSemisimple K L]
     {I : LieIdeal K L} (hI : IsAtom I) :
     I ≤ compactIdeal K L ↔ ∀ x : I, x ≠ 0 → killingForm K I x x < 0 := by
@@ -146,9 +151,9 @@ theorem le_compactIdeal_iff_of_isAtom [FiniteDimensional K L] [IsSemisimple K L]
   exact hI.1 (eq_bot_iff.mpr ((isCompl_compactIdeal_noncompactIdeal (K := K) (L := L)).disjoint
     hle (le_noncompactIdeal_of_isAtom hI h)))
 
-/-- **A simple ideal lies in the noncompact ideal exactly when it is not a compact Lie algebra**:
-in a finite-dimensional semisimple Lie algebra, an atom `I` satisfies `I ≤ noncompactIdeal K L`
-exactly when its own Killing form is not negative definite. -/
+/-- *A simple ideal lies in the noncompact ideal exactly when it is not a compact Lie algebra*: in a
+finite-dimensional semisimple Lie algebra, an atom {lean}`I` satisfies
+{lean}`I ≤ noncompactIdeal K L` exactly when its own Killing form is not negative definite. -/
 theorem le_noncompactIdeal_iff_of_isAtom [FiniteDimensional K L] [IsSemisimple K L]
     {I : LieIdeal K L} (hI : IsAtom I) :
     I ≤ noncompactIdeal K L ↔ ¬ ∀ x : I, x ≠ 0 → killingForm K I x x < 0 := by

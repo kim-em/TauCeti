@@ -10,35 +10,39 @@ public import TauCeti.Algebra.Lie.GeneralLinear.HighestWeight
 
 import Mathlib.Algebra.Lie.Matrix
 import Mathlib.LinearAlgebra.ExteriorPower.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exterior powers of the standard general-linear module
 
-The infinitesimal exterior-power action restricts along the matrix-to-endomorphism equivalence to
-an action of a general linear Lie algebra. A matrix unit acts on the wedge of the standard basis
-vectors indexed by a finite set `S` of coordinates in a way read off from `S`: the diagonal unit
-`Eᵢᵢ` scales it by one or by zero according as `i` lies in `S`, and `Eᵢⱼ` with `i ≠ j` annihilates
-it whenever `S` contains `i` as soon as it contains `j`. Over a nontrivial ring, for `d ≤ n`, this
-makes the wedge of the first `d` standard basis vectors in `Kⁿ` a highest-weight vector.
+The infinitesimal exterior-power action restricts along the matrix-to-endomorphism equivalence to an
+action of a general linear Lie algebra. A matrix unit acts on the wedge of the standard basis
+vectors indexed by a finite set $`S` of coordinates in a way read off from $`S`: the diagonal unit
+$`E_{ii}` scales it by one or by zero according as $`i` lies in $`S`, and $`E_{ij}` with $`i \ne j`
+annihilates it whenever $`S` contains $`i` as soon as it contains $`j`. Over a nontrivial ring, for
+$`d \le n`, this makes the wedge of the first $`d` standard basis vectors in $`K^n` a highest-weight
+vector.
 
-These exterior powers are the fundamental modules of `gl_n` in highest-weight theory; the action
-of `sl₉` on `⋀³(K⁹)` also enters Vinberg's `ℤ/3`-graded model of `E₈`.
+These exterior powers are the fundamental modules of $`gl_n` in highest-weight theory; the action
+of $`sl_9` on $`\bigwedge^3(K^9)` also enters Vinberg's $`\mathbb{Z}/3`-graded model of $`E_8`.
 
 ## Main definitions
 
-* `exteriorPower.glLieMap`: the action of matrices on an exterior power.
-* `exteriorPower.basisWedge`: the wedge of the standard basis vectors indexed by a finite set of
-  coordinates.
-* `exteriorPower.firstBasisWedge`: the wedge of the first standard basis vectors.
-* `exteriorPower.fundamentalWeight`: the first-`d` coordinate-indicator weight.
+* {forward}`exteriorPower.glLieMap`: the action of matrices on an exterior power.
+* {forward}`exteriorPower.basisWedge`: the wedge of the standard basis vectors indexed by a finite
+  set of coordinates.
+* {forward}`exteriorPower.firstBasisWedge`: the wedge of the first standard basis vectors.
+* {forward}`exteriorPower.fundamentalWeight`: the first-$`d` coordinate-indicator weight.
 
 ## Main results
 
-* `exteriorPower.lie_single_self_basisWedge` and
-  `exteriorPower.lie_single_basisWedge_eq_zero_of_ne_of_mem_imp_mem`: how a matrix unit acts on the
-  wedge of a set of standard basis vectors.
-* `exteriorPower.isGlHighestWeightVector_firstBasisWedge`: over a nontrivial ring, the first basis
-  wedge is a highest-weight vector when `d ≤ n`.
+* {forward}`exteriorPower.lie_single_self_basisWedge` and
+  {forward}`exteriorPower.lie_single_basisWedge_eq_zero_of_ne_of_mem_imp_mem`: how a matrix unit
+  acts on the wedge of a set of standard basis vectors.
+* {forward}`exteriorPower.isGlHighestWeightVector_firstBasisWedge`: over a nontrivial ring, the
+  first basis wedge is a highest-weight vector when $`d \le n`.
 -/
 
 public section
@@ -81,7 +85,7 @@ noncomputable scoped instance glLieModule (d : ℕ) {n : Type*} [DecidableEq n] 
     LieModule K (Matrix n n K) (⋀[K]^d (n → K)) :=
   LieModule.compLieHom _ (glLieMap d)
 
-/-- The scoped Lie action is the action represented by `glLieMap`. -/
+/-- The scoped Lie action is the action represented by {name}`glLieMap`. -/
 theorem gl_lie_def (d : ℕ) {n : Type*} [DecidableEq n] [Fintype n]
     (A : Matrix n n K) (x : ⋀[K]^d (n → K)) :
     letI : LieRingModule (Matrix n n K) (⋀[K]^d (n → K)) :=
@@ -94,10 +98,10 @@ section BasisWedge
 variable {n : Type*} [DecidableEq n] [Fintype n] [LinearOrder n] {N : ℕ}
 
 variable (K) in
-/-- The wedge of the standard basis vectors of `n → K` indexed by a finite set `S` of coordinates,
-an element of the exterior power of degree the size of `S`: the member indexed by `S` of the
-standard basis `Module.Basis.exteriorPower` of the exterior power. The factors are wedged together
-in the order `S` inherits from `n`. -/
+/-- The wedge of the standard basis vectors of $`n \to K` indexed by a finite set {lean}`S` of
+coordinates, an element of the exterior power of degree the size of {lean}`S`: the member indexed by
+{lean}`S` of the standard basis {name}`Module.Basis.exteriorPower` of the exterior power. The
+factors are wedged together in the order {lean}`S` inherits from {lean}`n`. -/
 noncomputable def basisWedge (S : Finset n) (h : S.card = N) : ⋀[K]^N (n → K) :=
   (Pi.basisFun K n).exteriorPower N ⟨S, h⟩
 
@@ -121,9 +125,9 @@ theorem basisWedge_ne_zero [Nontrivial K] (S : Finset n) (h : S.card = N) :
   rw [basisWedge]
   exact Module.Basis.ne_zero _ _
 
-/-- The diagonal matrix unit `Eᵢᵢ` fixes the factors of a wedge of standard basis vectors that lie
-in direction `i` and kills the others, so it scales the wedge by one when `i` is one of its indices
-and annihilates it otherwise. -/
+/-- The diagonal matrix unit $`E_{ii}` fixes the factors of a wedge of standard basis vectors that
+lie in direction {lean}`i` and kills the others, so it scales the wedge by one when {lean}`i` is one
+of its indices and annihilates it otherwise. -/
 @[simp]
 theorem lie_single_self_basisWedge (S : Finset n) (h : S.card = N) (i : n) :
     ⁅Matrix.single i i (1 : K), basisWedge K S h⁆ =
@@ -150,9 +154,10 @@ theorem lie_single_self_basisWedge (S : Finset n) (h : S.card = N) (i : n) :
     rw [ite_eq_right hik]
     exact (ιMulti K N).map_update_zero _ _
 
-/-- A matrix unit `Eᵢⱼ` with `i ≠ j` annihilates the wedge of the standard basis vectors indexed by
-`S`, as soon as `S` contains `i` whenever it contains `j`: the `j`-th factor is carried to a factor
-already present, so every summand of the Leibniz expansion has a repeated factor. -/
+/-- A matrix unit $`E_{ij}` with $`i \ne j` annihilates the wedge of the standard basis vectors
+indexed by {lean}`S`, as soon as {lean}`S` contains {lean}`i` whenever it contains {lean}`j`: the
+{lean}`j`-th factor is carried to a factor already present, so every summand of the Leibniz
+expansion has a repeated factor. -/
 theorem lie_single_basisWedge_eq_zero_of_ne_of_mem_imp_mem (S : Finset n) (h : S.card = N)
     {i j : n} (hij : i ≠ j) (hS : j ∈ S → i ∈ S) :
     ⁅Matrix.single i j (1 : K), basisWedge K S h⁆ = 0 := by
@@ -174,7 +179,7 @@ theorem lie_single_basisWedge_eq_zero_of_ne_of_mem_imp_mem (S : Finset n) (h : S
 
 end BasisWedge
 
-/-- The subset of the first `d` coordinates in `Fin n`. -/
+/-- The subset of the first {lean}`d` coordinates in {lean}`Fin n`. -/
 private noncomputable def firstBasisSet (d n : ℕ) (h : d ≤ n) : Set.powersetCard (Fin n) d :=
   Set.powersetCard.ofFinEmbEquiv (Fin.castLEOrderEmb h)
 
@@ -184,7 +189,7 @@ private theorem mem_firstBasisSet (d n : ℕ) (h : d ≤ n) (k : Fin n) :
     Set.powersetCard.mem_ofFinEmbEquiv_iff_mem_range]
   simp [Fin.castLEOrderEmb, Fin.range_castLE]
 
-/-- The wedge of the first `d` standard basis vectors of `K^n`. -/
+/-- The wedge of the first {lean}`d` standard basis vectors of $`K^n`. -/
 noncomputable def firstBasisWedge (d n : ℕ) (h : d ≤ n) : ⋀[K]^d (Fin n → K) :=
   basisWedge K (firstBasisSet d n h : Finset (Fin n))
     (Set.powersetCard.card_eq (firstBasisSet d n h))
@@ -200,7 +205,8 @@ theorem firstBasisWedge_eq_ιMulti (d n : ℕ) (h : d ≤ n) :
   funext i x
   simp [Pi.basisFun_apply, Pi.single_apply]
 
-/-- The first basis wedge is the wedge of the basis vectors indexed by the first `d` coordinates. -/
+/-- The first basis wedge is the wedge of the basis vectors indexed by the first {lean}`d`
+coordinates. -/
 private theorem firstBasisWedge_eq_basisWedge (d n : ℕ) (h : d ≤ n) :
     firstBasisWedge (K := K) d n h =
       basisWedge K (firstBasisSet d n h : Finset (Fin n))
@@ -213,12 +219,14 @@ section Weight
 
 variable {K : Type*} [Zero K] [One K]
 
-/-- The tuple that is `1` on the first `d` coordinates and `0` afterward. When `d ≤ n`, this is
-the weight of the first basis wedge in the `d`-th exterior power of the standard `gl_n` module. -/
+/-- The tuple that is $`1` on the first {lean}`d` coordinates and $`0` afterward. When $`d \le n`,
+this is the weight of the first basis wedge in the {lean}`d`-th exterior power of the standard
+$`gl_n` module. -/
 def fundamentalWeight (d n : ℕ) : Fin n → K :=
   fun j => if j.val < d then 1 else 0
 
-/-- The fundamental exterior weight is `1` on the first `d` coordinates and `0` afterward. -/
+/-- The fundamental exterior weight is $`1` on the first {lean}`d` coordinates and $`0` afterward.
+-/
 @[simp]
 theorem fundamentalWeight_apply (d n : ℕ) (j : Fin n) :
     fundamentalWeight (K := K) d n j = if j.val < d then 1 else 0 := by
@@ -249,7 +257,7 @@ theorem firstBasisWedge_ne_zero [Nontrivial K] (d n : ℕ) (h : d ≤ n) :
   exact basisWedge_ne_zero _ _
 
 /-- Over a nontrivial ring, the first basis wedge is a highest-weight vector for the exterior-power
-action when `d ≤ n`. -/
+action when $`d \le n`. -/
 theorem isGlHighestWeightVector_firstBasisWedge [Nontrivial K] (d n : ℕ) (h : d ≤ n) :
     letI : LieRingModule (Matrix (Fin n) (Fin n) K) (⋀[K]^d (Fin n → K)) :=
       glLieRingModule (K := K) (n := Fin n) d

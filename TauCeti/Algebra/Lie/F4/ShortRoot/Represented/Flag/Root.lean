@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Lie.F4.ShortRoot.Represented.Flag.Torus
 public import TauCeti.Algebra.Lie.F4.ShortRoot.Modular.Exponential
 
+set_option doc.verso true
+
 /-!
 # Root-subgroup stability of the represented modular F4 flag
 

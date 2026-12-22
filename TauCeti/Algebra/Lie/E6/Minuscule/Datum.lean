@@ -7,24 +7,27 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.MinusculeWeightTable
 public import TauCeti.Algebra.Lie.E6.Minuscule.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The full-weight minuscule Chevalley datum of E₆
 
-Specialize `TauCeti.MinusculeWeightTable.chevalleyDatum` to the twenty-seven-dimensional
+Specialize {name}`TauCeti.MinusculeWeightTable.chevalleyDatum` to the twenty-seven-dimensional
 minuscule weight table. The representation of the Serre presentation is transported along
-`TauCeti.DynkinType.serreLiftEquiv` to the pinned rational Lie algebra. The coordinate lattice
+{name}`TauCeti.DynkinType.serreLiftEquiv` to the pinned rational Lie algebra. The coordinate lattice
 is admissible, and the weights span the full weight lattice, proving faithfulness.
 
-The resulting `TauCeti.E6Minuscule.chevalleyDatum` can be used in comparisons of Chevalley data
-without assuming a comparison of the associated groups. Its torus coordinates are the native
+The resulting {forward}`TauCeti.E6Minuscule.chevalleyDatum` can be used in comparisons of Chevalley
+data without assuming a comparison of the associated groups. Its torus coordinates are the native
 fundamental-weight coordinates of the minuscule model.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, Plate V.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§18 and 27.
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapters 2 and 3.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, Plate V.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§18 and 27.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapters 2 and 3.
 -/
 
 public section

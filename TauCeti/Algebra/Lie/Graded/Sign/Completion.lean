@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Lie.Graded.CompletedBCHGroup
 public import TauCeti.Algebra.Lie.Graded.Sign.Factorization
 
+set_option doc.verso true
+
 /-!
 # Sign factorization of completed BCH groups
 
@@ -18,9 +20,12 @@ The zero sign factor is the one used to label a wall in scattering diagram recon
 
 This is the completed factorization of T. Bridgeland, *Scattering diagrams, Hall algebras
 and stability conditions*, §3.2 ([arXiv:1603.00416v4](https://arxiv.org/abs/1603.00416v4)).
-Adapted from `Mei/Algebra/Lie/BCH/Sign/Completion.lean` in
+Adapted from [Mei/Algebra/Lie/BCH/Sign/Completion.lean][Completion] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
+
+[Completion]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Algebra/Lie/BCH/Sign/Completion.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -35,7 +40,7 @@ variable {N R L A : Type*} [AddCommMonoid N] [DecidableEq N] [CommRing R] [SMul 
   (d : PositiveDegrees N) (ℒ : N → Submodule R L) [GradedLieAlgebra ℒ] [IsPositiveGrading d ℒ]
   (θ : N →+ A)
 
-/-- The subgroup whose logarithm at every order is supported in degrees of sign `s`. -/
+/-- The subgroup whose logarithm at every order is supported in degrees of sign {lean}`s`. -/
 noncomputable def completedSignSubgroup (s : SignType) : Subgroup (d.completedBCHGroup ℒ) :=
   ⨅ k : ℕ, (d.truncatedSignSubgroup ℒ θ k s).comap (projection k)
 
@@ -116,8 +121,8 @@ theorem projection_completedSignFactorizationEquiv_symm (a : d.completedBCHGroup
         BCHGroup (d.truncatedLie ℒ k)) :=
   d.projection_completedSignFactor ℒ θ a s k
 
-/-- An element in the completed sign-`s` subgroup has itself as its `s`-factor and identity
-factors at the other signs. -/
+/-- An element in the completed sign-{lean}`s` subgroup has itself as its {lean}`s`-factor and
+identity factors at the other signs. -/
 theorem completedSignFactorizationEquiv_symm_of_mem {s : SignType} {a : d.completedBCHGroup ℒ}
     (ha : a ∈ d.completedSignSubgroup ℒ θ s) (t : SignType) :
     ((d.completedSignFactorizationEquiv ℒ θ).symm a t : d.completedBCHGroup ℒ) =

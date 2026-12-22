@@ -9,6 +9,9 @@ public import TauCeti.Algebra.Lie.Derivation.IntegralExp
 public import TauCeti.Algebra.Lie.F4.ChevalleyAction
 public import TauCeti.Algebra.Lie.Weights.Root.IntegralBasis
 import Mathlib.Algebra.Lie.AdjointAction.Derivation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral and modular Chevalley lattice in type F₄
@@ -23,28 +26,32 @@ matrices in bad characteristic.
 
 ## Main declarations
 
-* `TauCeti.DynkinType.f4ChevalleyLieLattice`, `TauCeti.DynkinType.f4ChevalleyBasis`: the integral
-  Chevalley Lie lattice and its basis of root vectors and simple coroots.
-* `TauCeti.DynkinType.f4ModularChevalleyLieAlgebra`,
-  `TauCeti.DynkinType.f4ModularChevalleyBasis`: the lattice reduced modulo two, with the same
-  coordinates.
-* `TauCeti.DynkinType.f4ModularRootVector`, `TauCeti.DynkinType.f4ModularCoroot`: root vectors and
-  coroots in the reduction.
-* `TauCeti.DynkinType.f4RootExponential`, `TauCeti.DynkinType.f4RootExponentialLieEquiv`: the
-  integral exponential of a signed simple root over an arbitrary parameter ring, as a linear
-  endomorphism and as a Lie algebra automorphism.
+* {forward}`TauCeti.DynkinType.f4ChevalleyLieLattice`,
+  {forward}`TauCeti.DynkinType.f4ChevalleyBasis`: the integral Chevalley Lie lattice and its basis
+  of root vectors and simple coroots.
+* {forward}`TauCeti.DynkinType.f4ModularChevalleyLieAlgebra`,
+  {forward}`TauCeti.DynkinType.f4ModularChevalleyBasis`: the lattice reduced modulo two, with the
+  same coordinates.
+* {forward}`TauCeti.DynkinType.f4ModularRootVector`, {forward}`TauCeti.DynkinType.f4ModularCoroot`:
+  root vectors and coroots in the reduction.
+* {forward}`TauCeti.DynkinType.f4RootExponential`,
+  {forward}`TauCeti.DynkinType.f4RootExponentialLieEquiv`: the integral exponential of a signed
+  simple root over an arbitrary parameter ring, as a linear endomorphism and as a Lie algebra
+  automorphism.
 
 ## Implementation notes
 
-The rewriting lemmas about `f4ModularChevalleyBasis` are deliberately not `@[simp]`. Their
-discrimination-tree keys unfold the reducible F₄ carrier types into tens of thousands of keys, and
-the per-module simp summary in the olean then holds a list chain deep enough to overflow the stack
-of `leantar` when the build cache is packed or unpacked. Pass them to `simp` by name.
+The rewriting lemmas about
+{forward (full := TauCeti.DynkinType.f4ModularChevalleyBasis)}`f4ModularChevalleyBasis` are
+deliberately not {attr}`@[simp]`. Their discrimination-tree keys unfold the reducible F₄ carrier
+types into tens of thousands of keys, and the per-module simp summary in the olean then holds a list
+chain deep enough to overflow the stack of leantar when the build cache is packed or unpacked.
+Pass them to {tactic}`simp` by name.
 
 ## References
 
-* R. Steinberg, *Endomorphisms of linear algebraic groups*, Memoirs AMS 80 (1968), §11.
-* R. W. Carter, *Simple Groups of Lie Type*, §12.3.
+* R. Steinberg, _Endomorphisms of linear algebraic groups_, Memoirs AMS 80 (1968), §11.
+* R. W. Carter, _Simple Groups of Lie Type_, §12.3.
 -/
 
 public section
@@ -281,9 +288,10 @@ theorem f4Modular_lie_rootVector_of_add_of_chainBotCoeff_eq_zero (α β γ : Fin
     norm_num
   rw [hlie, hzmod, one_smul]
 
-/-- If `γ = β + α` is a root and the roots `β` and `γ` have the same length, then the modular
-bracket of the root vectors of `α` and `β` is the root vector of `γ`. The length condition is on
-`β` and its translate `γ`, not on the bracketed pair `α`, `β`. -/
+/-- If $`\gamma = \beta + \alpha` is a root and the roots {lean}`β` and {lean}`γ` have the same
+length, then the modular bracket of the root vectors of {lean}`α` and {lean}`β` is the root vector
+of {lean}`γ`. The length condition is on {lean}`β` and its translate {lean}`γ`, not on the bracketed
+pair {lean}`α`, {lean}`β`. -/
 theorem f4Modular_lie_rootVector_of_add_of_length_eq (α β γ : Fin 48)
     (hβγ : f4Length β = f4Length γ)
     (h : f4SimplyConnectedRootDatum.root γ =
@@ -365,10 +373,10 @@ def f4SignedSimpleRootIndex : Fin 4 ⊕ Fin 4 → Fin 48
   rw [← f4OppositeRootIndex_castAdd, f4ModularCoroot_f4OppositeRootIndex,
     f4ModularCoroot_castAdd]
 
-/-- If the pinned root string from `β` in direction `α` has no positive step, then the
-corresponding modular Chevalley bracket vanishes. The hypothesis `hopp` excludes `α = -β`: there
-the chain coefficient is `0` as well, by the convention for linearly dependent roots, but the
-bracket is a coroot and does not vanish. -/
+/-- If the pinned root string from {lean}`β` in direction {lean}`α` has no positive step, then the
+corresponding modular Chevalley bracket vanishes. The hypothesis {lean}`hopp` excludes
+$`\alpha = -\beta`: there the chain coefficient is $`0` as well, by the convention for linearly
+dependent roots, but the bracket is a coroot and does not vanish. -/
 theorem f4Modular_lie_rootVector_eq_zero_of_chainTopCoeff_eq_zero (α β : Fin 48)
     (hopp : α ≠ f4OppositeRootIndex β)
     (htop : f4SimplyConnectedRootDatum.chainTopCoeff α β = 0) :
@@ -548,8 +556,8 @@ theorem f4ModularChevalleyBasis_repr_lie_rootVector_self_eq_zero
 -- over `ℤ` is unique, category objects need not store the canonical instance definitionally.
 attribute [local instance high] Algebra.toModule
 
-/-- The adjoint derivation of the Chevalley root vector of a signed simple root: `.inl i` labels
-the `i`-th simple root and `.inr i` its negative. -/
+/-- The adjoint derivation of the Chevalley root vector of a signed simple root: {name}`Sum.inl`
+$`i` labels the $`i`-th simple root and {name}`Sum.inr` $`i` its negative. -/
 noncomputable def f4RootAdjointDerivation (k : Fin 4 ⊕ Fin 4) :
     LieDerivation ℚ (F4.lieAlgebra valid_F4) (F4.lieAlgebra valid_F4) :=
   LieDerivation.ad ℚ (F4.lieAlgebra valid_F4)

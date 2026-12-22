@@ -7,29 +7,33 @@ module
 
 public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.PointsFunctor
 public import TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.NegativeShort
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Negative nonsimple short-root subgroups of the characteristic-three G₂ carrier
 
-Conjugating the negative short simple-root subgroup by rank-one root words gives the
-subgroups at `-(α₁ + α₂)` and `-(2α₁ + α₂)`. Their matrices are quadratic in the additive
-parameter, not just the identity plus a tangent vector. The formulas and parameter recovery
-hold over every commutative `𝔽₃`-algebra, including nonreduced algebras, by specialization
-of the corresponding results for the integral toral closure over arbitrary commutative rings.
+Conjugating the negative short simple-root subgroup by rank-one root words gives the subgroups at
+$`-(\alpha_1 + \alpha_2)` and $`-(2\alpha_1 + \alpha_2)`. Their matrices are quadratic in the
+additive parameter, not just the identity plus a tangent vector. The formulas and parameter recovery
+hold over every commutative $`\mathbb{F}_3`-algebra, including nonreduced algebras, by
+specialization of the corresponding results for the integral toral closure over arbitrary
+commutative rings.
 
-These are subgroups of the carrier generated over `𝔽₃`. Their points are identified, as
+These are subgroups of the carrier generated over $`\mathbb{F}_3`. Their points are identified, as
 matrices, with their integral-toral-closure counterparts. No group-level identification of the
 carrier with the reduction of the integral toral closure, or with the pinned simply connected
 group scheme, is asserted.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §§4.4 and 5.2.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IX.
+* R. W. Carter, _Simple Groups of Lie Type_, §§4.4 and 5.2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IX.
 
 The rank-one-word construction follows the negative long-root tangent construction in
-`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Root.NegativeLong`. The coefficient matrices
-use the weight basis of `TauCeti.Algebra.Lie.G2.ShortRoot.Basic`.
+{module -checked}`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Root.NegativeLong.Basic`. The
+coefficient matrices use the weight basis of {module}`TauCeti.Algebra.Lie.G2.ShortRoot.Basic`.
 -/
 
 public section
@@ -46,10 +50,10 @@ private def shortConjugator (i : Fin 2) (A : Type v) [CommRing A] [Algebra (ZMod
     points A :=
   if i = 0 then rankOneWord 1 A else rankOneWord 0 A * rankOneWord 1 A
 
-/-- The negative short-root homomorphism at `-(α₁ + α₂)` (index zero) or
-`-(2α₁ + α₂)` (index one). Conjugate `rootSubgroupPoints (.inr 0)` by
-`rankOneWord 1 A` or `rankOneWord 0 A * rankOneWord 1 A`, respectively.
-See `negativeShortRootSubgroupPoints_apply` for the normalization. -/
+/-- The negative short-root homomorphism at $`-(\alpha_1 + \alpha_2)` (index zero) or
+$`-(2\alpha_1 + \alpha_2)` (index one). Conjugate {lean}`rootSubgroupPoints (.inr 0)` by
+{lean}`rankOneWord 1 A` or {lean}`rankOneWord 0 A * rankOneWord 1 A`, respectively.
+See {forward}`negativeShortRootSubgroupPoints_apply` for the normalization. -/
 def negativeShortRootSubgroupPoints (i : Fin 2) (A : Type v) [CommRing A]
     [Algebra (ZMod 3) A] : Multiplicative A →* points A :=
   (MulAut.conj (shortConjugator i A)).toMonoidHom.comp (rootSubgroupPoints (.inr 0) A)
@@ -96,7 +100,7 @@ theorem negativeShortRootSubgroupPoints_entry (i : Fin 2) (A : Type v) [CommRing
   rw [coe_negativeShortRootSubgroupPoints_eq_integral,
     IntegralToralClosure.negativeShortRootSubgroupPoints_entry]
 
-/-- Entry `(2, 0)` recovers the parameter at `-(α₁ + α₂)`. -/
+/-- Entry $`(2, 0)` recovers the parameter at $`-(\alpha_1 + \alpha_2)`. -/
 @[simp↓]
 theorem negativeShortRootSubgroupPoints_zero_entry (A : Type v) [CommRing A]
     [Algebra (ZMod 3) A] (u : Multiplicative A) :
@@ -104,7 +108,7 @@ theorem negativeShortRootSubgroupPoints_zero_entry (A : Type v) [CommRing A]
       Matrix (Fin 7) (Fin 7) A) 2 0 = u.toAdd :=
   negativeShortRootSubgroupPoints_entry 0 A u
 
-/-- Entry `(4, 1)` recovers the parameter at `-(2α₁ + α₂)`. -/
+/-- Entry $`(4, 1)` recovers the parameter at $`-(2\alpha_1 + \alpha_2)`. -/
 @[simp↓]
 theorem negativeShortRootSubgroupPoints_one_entry (A : Type v) [CommRing A]
     [Algebra (ZMod 3) A] (u : Multiplicative A) :
@@ -130,8 +134,9 @@ theorem pointsMap_negativeShortRootSubgroupPoints {A : Type v} {B : Type w}
   fin_cases i <;>
     simp [negativeShortRootSubgroupPoints, shortConjugator, rankOneWord_def, map_mul, map_inv]
 
-/-- The torus acts by the integral root character `-(α₁ + α₂)` or `-(2α₁ + α₂)`.
-These are entries five and six of the existing short-root weight diagram. -/
+/-- The torus acts by the integral root character $`-(\alpha_1 + \alpha_2)` or
+$`-(2\alpha_1 + \alpha_2)`. These are entries five and six of the existing short-root weight
+diagram. -/
 @[simp]
 theorem weightTorusPoints_conj_negativeShortRootSubgroupPoints (i : Fin 2) (A : Type v)
     [CommRing A] [Algebra (ZMod 3) A] (s : Fin 2 → Aˣ) (u : Multiplicative A) :

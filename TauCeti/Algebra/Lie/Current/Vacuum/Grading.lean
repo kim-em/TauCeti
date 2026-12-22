@@ -9,40 +9,42 @@ public import TauCeti.Algebra.Lie.Current.Grading
 public import TauCeti.Algebra.Lie.Current.Vacuum.VectorField
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Grading
 public import TauCeti.LinearAlgebra.Eigenspace.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Natural creation-degree grading of affine vacuum modules
 
-The internal negative-current Lie grading induces homogeneous pieces on its universal
-enveloping algebra. The native vacuum PBW equivalence transports these pieces to the vacuum
-module over a field.
-Its degree-zero component is the vacuum line at every level, and its degree-one component consists
-of the generating states `x₋₁|0⟩`. This intrinsic construction supplies the grading underlying
-Popov's affine-vacuum argument in `VOA/Foundations/AffineLie.lean`, revision
+The internal negative-current Lie grading induces homogeneous pieces on its universal enveloping
+algebra. The native vacuum PBW equivalence transports these pieces to the vacuum module over a
+field. Its degree-zero component is the vacuum line at every level, and its degree-one component
+consists of the generating states $`x_{-1}|0\rangle`. This intrinsic construction supplies the
+grading underlying Popov's affine-vacuum argument in VOA/Foundations/AffineLie.lean, revision
 faedf8eb9e3fe275d3ac09e645aac694e496e965. Fedor Popov supplied the formal source; Leonardo Rastelli
 supplied informal mathematics.
 
-Each degree piece lies in the eigenspace of the degree operator `L₀ = -t d/dt`
-(`TauCeti.CurrentAlgebra.vacuumDegreeOperator`) with the same eigenvalue. In characteristic zero the
-degree pieces are exactly these eigenspaces, and `L₀` has no other eigenvalues
-(`TauCeti.CurrentAlgebra.vacuumDegreePiece_eq_eigenspace`,
-`TauCeti.CurrentAlgebra.eigenspace_vacuumDegreeOperator_eq_bot`). Consequently every mode `xₙ`
-maps degree `d` to degree `d - n`, and kills degree `d` when `d < n`.
+Each degree piece lies in the eigenspace of the degree operator $`L_0 = -t d/dt`
+({name}`TauCeti.CurrentAlgebra.vacuumDegreeOperator`) with the same eigenvalue. In characteristic
+zero the degree pieces are exactly these eigenspaces, and $`L_0` has no other eigenvalues
+({forward}`TauCeti.CurrentAlgebra.vacuumDegreePiece_eq_eigenspace`,
+{forward}`TauCeti.CurrentAlgebra.eigenspace_vacuumDegreeOperator_eq_bot`). Consequently every mode
+$`x_n` maps degree $`d` to degree $`d - n`, and kills degree $`d` when $`d < n`.
 
 ## Main results
 
-* `TauCeti.CurrentAlgebra.isInternal_vacuumDegreePiece`: the degree pieces decompose the vacuum
-  module.
-* `TauCeti.CurrentAlgebra.vacuumDegreePiece_zero_eq_span`: degree zero is the vacuum line.
-* `TauCeti.CurrentAlgebra.mem_vacuumDegreePiece_one_iff`: degree one consists of the states
-  `x₋₁|0⟩`.
-* `TauCeti.CurrentAlgebra.vacuumDegreePiece_eq_eigenspace`: in characteristic zero, degree `n` is
-  the `n`-eigenspace of `L₀`.
+* {forward}`TauCeti.CurrentAlgebra.isInternal_vacuumDegreePiece`: the degree pieces decompose the
+  vacuum module.
+* {forward}`TauCeti.CurrentAlgebra.vacuumDegreePiece_zero_eq_span`: degree zero is the vacuum line.
+* {forward}`TauCeti.CurrentAlgebra.mem_vacuumDegreePiece_one_iff`: degree one consists of the states
+  $`x_{-1}|0\rangle`.
+* {forward}`TauCeti.CurrentAlgebra.vacuumDegreePiece_eq_eigenspace`: in characteristic zero, degree
+  $`n` is the $`n`-eigenspace of $`L_0`.
 
 ## References
 
-* E. Frenkel, D. Ben-Zvi, *Vertex Algebras and Algebraic Curves*, 2nd ed., §2.4, for the grading of
-  the vacuum module of an affine Kac--Moody algebra by `L₀`.
+* E. Frenkel, D. Ben-Zvi, _Vertex Algebras and Algebraic Curves_, 2nd ed., §2.4, for the grading of
+  the vacuum module of an affine Kac--Moody algebra by $`L_0`.
 -/
 
 public section
@@ -172,8 +174,8 @@ theorem vacuumDegreePiece_induction (S : ℕ → Submodule K (VacuumModule Φ h�
         exact hstep n _ x _ htail ih
   simpa only [Submodule.mem_comap, LinearEquiv.coe_toLinearMap, hl] using hword l
 
-/-- Degree one in the affine vacuum module consists of the generating states `x₋₁|0⟩`, at every
-level. -/
+/-- Degree one in the affine vacuum module consists of the generating states $`x_{-1}|0\rangle`, at
+every level. -/
 theorem mem_vacuumDegreePiece_one_iff (v : VacuumModule Φ hΦ hΦs a) :
     v ∈ vacuumDegreePiece Φ hΦ hΦs a 1 ↔
       ∃ x : L, ofTwoCocycle.envelopingι (twoCocycleOfBilinear K L Φ hΦ hΦs) a
@@ -198,7 +200,7 @@ local notation "J" => currentField (envelopingAction (M := VacuumModule Φ hΦ h
   (Iff.mpr (isSmooth_envelopingAction_iff Φ hΦ hΦs a)
     (smoothModules_quotient_orderLeftIdeal Φ hΦ hΦs a 0))
 
-/-- A word of creation modes raises the eigenvalue of `L₀` by its total degree. -/
+/-- A word of creation modes raises the eigenvalue of $`L_0` by its total degree. -/
 private theorem negativeEnvelopingHom_prod_smul_mem_eigenspace
     (l : List (Σ i, negativeDegreePiece Φ hΦ hΦs i)) {μ : K} {v : VacuumModule Φ hΦ hΦs a}
     (hv : v ∈ (vacuumDegreeOperator Φ hΦ hΦs a).eigenspace μ) :
@@ -225,7 +227,7 @@ private theorem negativeEnvelopingHom_prod_smul_mem_eigenspace
       push_cast
       ring
 
-/-- Each degree piece lies in the eigenspace of the degree operator `L₀` with the same eigenvalue,
+/-- Each degree piece lies in the eigenspace of the degree operator $`L_0` with the same eigenvalue,
 at every level. -/
 theorem vacuumDegreePiece_le_eigenspace (n : ℕ) :
     vacuumDegreePiece Φ hΦ hΦs a n ≤ (vacuumDegreeOperator Φ hΦ hΦs a).eigenspace (n : K) := by
@@ -237,8 +239,8 @@ theorem vacuumDegreePiece_le_eigenspace (n : ℕ) :
   rw [zero_add, hl] at h
   simpa using h
 
-/-- An eigenvalue of the degree operator `L₀` on the vacuum module is the image of a natural number,
-at every level. -/
+/-- An eigenvalue of the degree operator $`L_0` on the vacuum module is the image of a natural
+number, at every level. -/
 theorem eigenspace_vacuumDegreeOperator_eq_bot {μ : K} (hμ : ∀ n : ℕ, (n : K) ≠ μ) :
     (vacuumDegreeOperator Φ hΦ hΦs a).eigenspace μ = ⊥ := by
   refine disjoint_top.mp (((vacuumDegreeOperator Φ hΦ hΦs a).eigenspaces_iSupIndep μ).mono_right ?_)
@@ -248,15 +250,15 @@ theorem eigenspace_vacuumDegreeOperator_eq_bot {μ : K} (hμ : ∀ n : ℕ, (n :
 
 variable [CharZero K]
 
-/-- In characteristic zero, the degree `n` piece of the vacuum module is the `n`-eigenspace of the
-degree operator `L₀`, at every level. -/
+/-- In characteristic zero, the degree {lean}`n` piece of the vacuum module is the
+{lean}`n`-eigenspace of the degree operator $`L_0`, at every level. -/
 theorem vacuumDegreePiece_eq_eigenspace (n : ℕ) :
     vacuumDegreePiece Φ hΦ hΦs a n = (vacuumDegreeOperator Φ hΦ hΦs a).eigenspace (n : K) :=
   ((vacuumDegreeOperator Φ hΦ hΦs a).genEigenspace_eq_of_iSup_eq_top (n := 1)
     (vacuumDegreePiece_le_eigenspace Φ hΦ hΦs a)
     (isInternal_vacuumDegreePiece Φ hΦ hΦs a).submodule_iSup_eq_top Nat.cast_injective n).symm
 
-/-- In characteristic zero, the degree operator `L₀` has no eigenvectors with negative integer
+/-- In characteristic zero, the degree operator $`L_0` has no eigenvectors with negative integer
 eigenvalue, at every level. -/
 theorem eigenspace_vacuumDegreeOperator_intCast_eq_bot {m : ℤ} (hm : m < 0) :
     (vacuumDegreeOperator Φ hΦ hΦs a).eigenspace (m : K) = ⊥ :=

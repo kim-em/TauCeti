@@ -15,13 +15,15 @@ import TauCeti.Algebra.Coalgebra.Comodule.Flag.Basic
 import TauCeti.Algebra.Coalgebra.Subcomodule.Coordinate
 import TauCeti.Algebra.Coalgebra.Subcomodule.Corestrict
 
+set_option doc.verso true
+
 /-!
 # Solvable overgroups of the positive doubled E₆ subgroup
 
 Over an algebraically closed field, a reduced connected solvable closed subgroup of the
 generated doubled minuscule carrier containing the positive subgroup satisfies universal
-matrix-entry equations: entry `(a,b)`
-vanishes whenever the difference of weights `μ b - μ a` is nonzero and in the positive root
+matrix-entry equations: entry $`(a,b)`
+vanishes whenever the difference of weights $`\mu b - \mu a` is nonzero and in the positive root
 cone. Consequently its adjoint weight spaces vanish at every nonzero negative-cone character,
 including in characteristics two and three.
 
@@ -37,12 +39,12 @@ identification with the pinned simply connected E₆ group.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §§17 and 21.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§17 and 21.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
 
 The flag and adjoint-weight argument follows
-`TauCeti.Algebra.Lie.E6.Minuscule.Generated.Positive.SolvableOvergroup`, with reversed
-raising paths and negative root coefficients on the contragredient summand.
+{module -checked}`TauCeti.Algebra.Lie.E6.Minuscule.Generated.Positive.SolvableOvergroup`, with
+reversed raising paths and negative root coefficients on the contragredient summand.
 -/
 
 public section
@@ -167,7 +169,7 @@ variable [IsAlgClosed k]
 
 /-- Every nonzero positive-cone difference forces a universal matrix-entry equation in a
 reduced connected solvable overgroup of the positive subgroup inside the generated carrier,
-here expressed as a closed subgroup of `GL₅₄`. -/
+here expressed as a closed subgroup of $`\operatorname{GL}_{54}`. -/
 theorem quotient_genericMatrix_eq_zero_of_posRootCone
     (J : HopfIdeal k (GeneralLinear.coordinateHopfAlgebra k 54))
     (hfull : generatedDefiningIdeal k ≤ J) (hJ : J ≤ definingIdeal k)

@@ -8,10 +8,12 @@ module
 public import TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.StandardComodule
 import TauCeti.Data.List.Involutive
 
+set_option doc.verso true
+
 /-!
 # Irreducibility of the short-root F₄ standard representation
 
-The twenty-six-dimensional standard comodule of the short-root `F₄` carrier over a field of
+The twenty-six-dimensional standard comodule of the short-root $`F_4` carrier over a field of
 characteristic two is simple. The weight torus separates its twenty-four nonzero-weight
 coordinates, while the zero weight has multiplicity two. Numbered simple-root points connect all
 twenty-four nonzero weights and connect each of the two zero-weight coordinates to them. Thus a
@@ -22,9 +24,9 @@ weights opposite to a short simple root without requiring division by two.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2 and II.2.
-* R. W. Carter, *Simple Groups of Lie Type*, §12.3.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate VIII.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2 and II.2.
+* R. W. Carter, _Simple Groups of Lie Type_, §12.3.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate VIII.
 -/
 
 public section
@@ -50,7 +52,8 @@ attribute [local instance] GeneralLinear.standardComodule standardComodule
 private def unitRootMatrix (j : Fin 4 ⊕ Fin 4) : Matrix (Fin 26) (Fin 26) ℤ :=
   1 + rootMatrix j + rootDividedSquareMatrix j
 
-/-- At parameter one, the concrete root-subgroup point is the reduction of `unitRootMatrix`. -/
+/-- At parameter one, the concrete root-subgroup point is the reduction of {name}`unitRootMatrix`.
+-/
 private theorem coe_rootSubgroupPoints_one (j : Fin 4 ⊕ Fin 4) :
     ((rootSubgroupPoints j k (Multiplicative.ofAdd 1) :
         Matrix.GeneralLinearGroup (Fin 26) k) : Matrix (Fin 26) (Fin 26) k) =
@@ -67,7 +70,7 @@ private def basisReflection (i : Fin 4) (a : Fin 26) : Fin 26 :=
   else if loweringCoeff i a = 1 then loweringTarget i a
   else a
 
-/-- A numbered root subgroup whose unit point has the `basisReflection` entry equal to one. -/
+/-- A numbered root subgroup whose unit point has the {name}`basisReflection` entry equal to one. -/
 private def reflectionGenerator (i : Fin 4) (a : Fin 26) : Fin 4 ⊕ Fin 4 :=
   if raisingDividedSquareCoeff i a = 1 then .inl i
   else if loweringDividedSquareCoeff i a = 1 then .inr i
@@ -302,8 +305,8 @@ private theorem zeroWeight_singles_mem_of_nonzeroWeight_singles_mem
     have hcoordinates := zeroWeightCoordinates_rootSubgroupPoints_inl_three_single_fifteen k
     simpa only [hcoordinates.1, hcoordinates.2, zero_smul, one_smul, zero_add] using hzero
 
-/-- **The standard comodule of the short-root type-`F₄` carrier is simple over every field of
-characteristic two.** -/
+/-- *The standard comodule of the short-root type-$`F_4` carrier is simple over every field of
+characteristic two.* -/
 instance instIsSimpleOrderSubcomodule :
     IsSimpleOrder (Subcomodule k (coordinateHopfAlgebra k) (Fin 26 → k)) := by
   have hbot_ne_top :

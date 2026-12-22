@@ -10,53 +10,61 @@ public import TauCeti.Algebra.Lie.CompactRealForm.Existence
 public import TauCeti.Algebra.Lie.EigenbasisScale
 import Mathlib.Analysis.InnerProductSpace.Spectrum
 import TauCeti.Algebra.Lie.Killing.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A compact real form commuting with a given real form
 
-Let `L` be a complex Lie algebra, `σ` a conjugation of `L` (`TauCeti.IsLieConjugation`) and `τ` a
-compact conjugation (`TauCeti.IsCompactConjugation`). Then some automorphism `φ` of `L` conjugates
-`τ` to a compact conjugation `φ τ φ⁻¹` commuting with `σ`. With the existence of compact
-conjugations (`TauCeti.exists_isCompactConjugation`), every conjugation of a complex Lie algebra
-with nondegenerate Killing form commutes with a compact conjugation, so its real form `Fix σ` has
-a Cartan involution, the restriction of that compact conjugation
-(`TauCeti.IsCompactConjugation.isCartanInvolution_restrictRealForm`). Applied to the conjugation
-`tmulConj` of the complexification `ℂ ⊗[ℝ] L₀`, whose real form is `L₀`
-(`TauCeti.complexificationRealFormEquiv`), this gives a Cartan involution of every real Lie algebra
-`L₀` with nondegenerate Killing form.
+Let $`L` be a complex Lie algebra, $`\sigma` a conjugation of $`L`
+({name}`TauCeti.IsLieConjugation`) and $`\tau` a compact conjugation
+({name}`TauCeti.IsCompactConjugation`). Then some automorphism $`\varphi` of $`L` conjugates $`\tau`
+to a compact conjugation $`\varphi \tau \varphi^{-1}` commuting with $`\sigma`. With the existence
+of compact conjugations ({name}`TauCeti.exists_isCompactConjugation`), every conjugation of a
+complex Lie algebra with nondegenerate Killing form commutes with a compact conjugation, so its real
+form $`\operatorname{Fix} \sigma` has a Cartan involution, the restriction of that compact
+conjugation ({name}`TauCeti.IsCompactConjugation.isCartanInvolution_restrictRealForm`). Applied to
+the conjugation {forward_lean (ns := TauCeti.IsCompactConjugation)}`tmulConj` of the
+complexification $`\mathbb{C} \otimes_{\mathbb{R}} L_0`, whose real form is $`L_0`
+({name}`TauCeti.complexificationRealFormEquiv`), this gives a Cartan involution of every real Lie
+algebra $`L_0` with nondegenerate Killing form.
 
-The proof follows the classical argument. The complex-linear automorphism `N = στ` is self-adjoint
-for the positive definite Hermitian Killing form `H_τ(x, y) = -B(x, τ y)`
-(`TauCeti.IsLieConjugation.killingHermitianForm_comp_apply_left`). By the spectral theorem `L` has
-a basis of eigenvectors of `N` with real eigenvalues, all nonzero since `N` is invertible. Scaling
-each eigenvector of eigenvalue `ν` by `√|ν|` is then an automorphism `φ` of `L`
-(`Module.Basis.sqrtAbsLieEquiv`; it is `P^{1/4}` for the positive automorphism `P = N²`), and this
-is the automorphism of `TauCeti.IsLieConjugation.conjSemilinear_sqrtAbsLieEquiv_commute`.
-Both `σ` and `τ` map eigenvectors of eigenvalue `ν` to eigenvectors of eigenvalue `ν⁻¹`, from
-`τ N τ = N⁻¹ = σ N σ`. On an eigenvector `v` of eigenvalue `ν` this gives
-`φ τ φ⁻¹ v = |ν|⁻¹ τ v`, so `σ φ τ φ⁻¹ v = |ν|⁻¹ ν v` and
-`φ τ φ⁻¹ σ v = |ν| τ σ v = |ν| ν⁻¹ v`, which agree. The compact conjugation commuting with `σ` is
-`φ τ φ⁻¹`, and the Cartan involution of `Fix σ` is its restriction.
+The proof follows the classical argument. The complex-linear automorphism $`N = \sigma\tau` is
+self-adjoint for the positive definite Hermitian Killing form $`H_{\tau}(x, y) = -B(x, \tau y)`
+({name}`TauCeti.IsLieConjugation.killingHermitianForm_comp_apply_left`). By the spectral theorem
+$`L` has a basis of eigenvectors of $`N` with real eigenvalues, all nonzero since $`N` is
+invertible. Scaling each eigenvector of eigenvalue $`\nu` by $`\sqrt{|}\nu|` is then an automorphism
+$`\varphi` of $`L` ({name}`Module.Basis.sqrtAbsLieEquiv`; it is $`P^{1/4}` for the positive
+automorphism $`P = N^2`), and this is the automorphism of
+{forward}`TauCeti.IsLieConjugation.conjSemilinear_sqrtAbsLieEquiv_commute`. Both $`\sigma` and
+$`\tau` map eigenvectors of eigenvalue $`\nu` to eigenvectors of eigenvalue $`\nu^{-1}`, from
+$`\tau N \tau = N^{-1} = \sigma N \sigma`. On an eigenvector $`v` of eigenvalue $`\nu` this gives
+$`\varphi \tau \varphi^{-1} v = |\nu|^{-1} \tau v`, so
+$`\sigma \varphi \tau \varphi^{-1} v = |\nu|^{-1} \nu v` and
+$`\varphi \tau \varphi^{-1} \sigma v = |\nu| \tau \sigma v = |\nu| \nu^{-1} v`, which agree. The
+compact conjugation commuting with $`\sigma` is $`\varphi \tau \varphi^{-1}`, and the Cartan
+involution of $`\operatorname{Fix} \sigma` is its restriction.
 
 ## Main results
 
-* `TauCeti.IsCompactConjugation.exists_eigenbasis_comp`: `στ` has an eigenbasis with nonzero real
-  eigenvalues.
-* `TauCeti.IsLieConjugation.conjSemilinear_sqrtAbsLieEquiv_commute`: for an eigenbasis of `στ`
-  with nonzero real eigenvalues, the explicit automorphism `Module.Basis.sqrtAbsLieEquiv`
-  (`P^{1/4}`) conjugates `τ` to commute with `σ`.
-* `TauCeti.IsCompactConjugation.exists_lieEquiv_commute`: a compact conjugation `τ` can be
-  conjugated by an automorphism `φ` to commute with a given conjugation.
-* `TauCeti.IsLieConjugation.exists_isCompactConjugation_commute`: every conjugation of a complex
-  Lie algebra with nondegenerate Killing form commutes with some compact conjugation.
-* `TauCeti.IsLieConjugation.exists_isCartanInvolution`: the real form of such a conjugation has a
-  Cartan involution.
-* `TauCeti.exists_isCartanInvolution`: every real Lie algebra with nondegenerate Killing form has a
-  Cartan involution.
+* {forward}`TauCeti.IsCompactConjugation.exists_eigenbasis_comp`: $`\sigma\tau` has an eigenbasis
+  with nonzero real eigenvalues.
+* {forward}`TauCeti.IsLieConjugation.conjSemilinear_sqrtAbsLieEquiv_commute`: for an eigenbasis of
+  $`\sigma\tau` with nonzero real eigenvalues, the explicit automorphism
+  {name}`Module.Basis.sqrtAbsLieEquiv` ($`P^{1/4}`) conjugates $`\tau` to commute with $`\sigma`.
+* {forward}`TauCeti.IsCompactConjugation.exists_lieEquiv_commute`: a compact conjugation $`\tau` can
+  be conjugated by an automorphism $`\varphi` to commute with a given conjugation.
+* {forward}`TauCeti.IsLieConjugation.exists_isCompactConjugation_commute`: every conjugation of a
+  complex Lie algebra with nondegenerate Killing form commutes with some compact conjugation.
+* {forward}`TauCeti.IsLieConjugation.exists_isCartanInvolution`: the real form of such a conjugation
+  has a Cartan involution.
+* {forward}`TauCeti.exists_isCartanInvolution`: every real Lie algebra with nondegenerate Killing
+  form has a Cartan involution.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, 2nd ed., Birkhäuser, 2002, Chapter VI, §2.
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, 2nd ed., Birkhäuser, 2002, Chapter VI, §2.
 -/
 
 public section
@@ -67,10 +75,11 @@ namespace TauCeti
 
 variable {L : Type*} [LieRing L] [LieAlgebra ℂ L] {σ τ : L →ₛₗ[starRingEnd ℂ] L}
 
-/-! ### The spectral theorem for `στ` -/
+/-! ### The spectral theorem for $`\sigma\tau` -/
 
-/-- **Spectral theorem for `στ`.** For a conjugation `σ` and a compact conjugation `τ`, the
-complex-linear automorphism `στ` has a basis of eigenvectors with nonzero real eigenvalues. -/
+/-- *Spectral theorem for $`\sigma\tau`.* For a conjugation {lean}`σ` and a compact conjugation
+{lean}`τ`, the complex-linear automorphism $`\sigma\tau` has a basis of eigenvectors with nonzero
+real eigenvalues. -/
 theorem IsCompactConjugation.exists_eigenbasis_comp (hτ : IsCompactConjugation τ)
     (hσ : IsLieConjugation σ) :
     ∃ (n : ℕ) (b : Module.Basis (Fin n) ℂ L) (ν : Fin n → ℝ),
@@ -100,30 +109,32 @@ theorem IsCompactConjugation.exists_eigenbasis_comp (hτ : IsCompactConjugation 
 
 /-! ### Conjugating a compact conjugation to commute with a conjugation -/
 
-/-- If `σ τ v = μ v` with `μ ≠ 0` real, then `σ v = μ⁻¹ τ v`. -/
+/-- If $`\sigma \tau v = \mu v` with $`\mu \ne 0` real, then $`\sigma v = \mu^{-1} \tau v`. -/
 private theorem apply_eq_of_apply_apply_eq (hσ : IsLieConjugation σ) {v : L} {μ : ℝ}
     (hμ : μ ≠ 0) (hv : σ (τ v) = (μ : ℂ) • v) : σ v = ((μ⁻¹ : ℝ) : ℂ) • τ v := by
   have h := congrArg σ hv
   rw [hσ.apply_apply, LinearMap.map_ofReal_smul] at h
   rw [h, smul_smul, ← Complex.ofReal_mul, inv_mul_cancel₀ hμ, Complex.ofReal_one, one_smul]
 
-/-- `τ` maps an eigenvector of `στ` of real eigenvalue `μ ≠ 0` to one of eigenvalue `μ⁻¹`. -/
+/-- {lean}`τ` maps an eigenvector of $`\sigma\tau` of real eigenvalue $`\mu \ne 0` to one of
+eigenvalue $`\mu^{-1}`. -/
 private theorem apply_apply_right_eq_of_apply_apply_eq (hσ : IsLieConjugation σ)
     (hτ : IsLieConjugation τ) {v : L} {μ : ℝ} (hμ : μ ≠ 0) (hv : σ (τ v) = (μ : ℂ) • v) :
     σ (τ (τ v)) = ((μ⁻¹ : ℝ) : ℂ) • τ v := by
   rw [hτ.apply_apply, apply_eq_of_apply_apply_eq hσ hμ hv]
 
-/-- `σ` maps an eigenvector of `στ` of real eigenvalue `μ ≠ 0` to one of eigenvalue `μ⁻¹`. -/
+/-- {lean}`σ` maps an eigenvector of $`\sigma\tau` of real eigenvalue $`\mu \ne 0` to one of
+eigenvalue $`\mu^{-1}`. -/
 private theorem apply_apply_left_eq_of_apply_apply_eq (hσ : IsLieConjugation σ)
     (hτ : IsLieConjugation τ) {v : L} {μ : ℝ} (hμ : μ ≠ 0) (hv : σ (τ v) = (μ : ℂ) • v) :
     σ (τ (σ v)) = ((μ⁻¹ : ℝ) : ℂ) • σ v := by
   rw [apply_eq_of_apply_apply_eq hσ hμ hv, LinearMap.map_ofReal_smul, hτ.apply_apply,
     LinearMap.map_ofReal_smul, apply_eq_of_apply_apply_eq hσ hμ hv]
 
-/-- **The automorphism `P^{1/4}` conjugates a conjugation to commute with another.**
-For conjugations `σ` and `τ` and an eigenbasis `b` of `στ` with nonzero real eigenvalues `ν`, the
-Lie automorphism `b.sqrtAbsLieEquiv ν` scaling each eigenvector of eigenvalue `ν` by `√|ν|`
-conjugates `τ` to a conjugation commuting with `σ`. -/
+/-- *The automorphism $`P^{1/4}` conjugates a conjugation to commute with another.* For conjugations
+{lean}`σ` and {lean}`τ` and an eigenbasis {lean}`b` of $`\sigma\tau` with nonzero real eigenvalues
+{lean}`ν`, the Lie automorphism {lean}`b.sqrtAbsLieEquiv ν` scaling each eigenvector of eigenvalue
+{lean}`ν` by $`\sqrt{|}\nu|` conjugates {lean}`τ` to a conjugation commuting with {lean}`σ`. -/
 theorem IsLieConjugation.conjSemilinear_sqrtAbsLieEquiv_commute (hτ : IsLieConjugation τ)
     (hσ : IsLieConjugation σ) {ι : Type*} (b : Module.Basis ι ℂ L) (ν : ι → ℝ)
     (hb : ∀ i, (σ ∘ₛₗ τ : L →ₗ[ℂ] L) (b i) = (ν i : ℂ) • b i) (hν : ∀ i, ν i ≠ 0) (x : L) :
@@ -161,17 +172,18 @@ theorem IsLieConjugation.conjSemilinear_sqrtAbsLieEquiv_commute (hτ : IsLieConj
     exact (sq_abs _).symm
   exact LinearMap.congr_fun (b.ext heig) x
 
-/-- **A compact conjugation can be conjugated by a Lie automorphism to commute with a given
-conjugation.** The automorphism is `b.sqrtAbsLieEquiv ν` for an eigenbasis `b` of `στ`
-(`TauCeti.IsLieConjugation.conjSemilinear_sqrtAbsLieEquiv_commute`). -/
+/-- *A compact conjugation can be conjugated by a Lie automorphism to commute with a given
+conjugation.* The automorphism is the map built from $`b` and $`\nu` by
+{name}`Module.Basis.sqrtAbsLieEquiv` for an eigenbasis $`b` of $`\sigma\tau`
+({name}`TauCeti.IsLieConjugation.conjSemilinear_sqrtAbsLieEquiv_commute`). -/
 theorem IsCompactConjugation.exists_lieEquiv_commute (hτ : IsCompactConjugation τ)
     (hσ : IsLieConjugation σ) :
     ∃ φ : L ≃ₗ⁅ℂ⁆ L, ∀ x, σ (φ.conjSemilinear τ x) = φ.conjSemilinear τ (σ x) := by
   obtain ⟨n, b, ν, hν, hb⟩ := hτ.exists_eigenbasis_comp hσ
   exact ⟨_, hτ.toIsLieConjugation.conjSemilinear_sqrtAbsLieEquiv_commute hσ b ν hb hν⟩
 
-/-- **Every conjugation of a complex Lie algebra with nondegenerate Killing form commutes with a
-compact conjugation.** -/
+/-- *Every conjugation of a complex Lie algebra with nondegenerate Killing form commutes with a
+compact conjugation.* -/
 theorem IsLieConjugation.exists_isCompactConjugation_commute [LieAlgebra.IsKilling ℂ L]
     (hσ : IsLieConjugation σ) :
     ∃ τ : L →ₛₗ[starRingEnd ℂ] L, IsCompactConjugation τ ∧ ∀ x, σ (τ x) = τ (σ x) :=
@@ -179,8 +191,9 @@ theorem IsLieConjugation.exists_isCompactConjugation_commute [LieAlgebra.IsKilli
   let ⟨φ, hφ⟩ := hτ.exists_lieEquiv_commute hσ
   ⟨_, hτ.conjSemilinear φ, hφ⟩
 
-/-- **Existence of Cartan involutions of real forms.** The real form `Fix σ` of a conjugation `σ`
-of a complex Lie algebra with nondegenerate Killing form has a Cartan involution. -/
+/-- *Existence of Cartan involutions of real forms.* The real form $`\operatorname{Fix} \sigma` of a
+conjugation {lean}`σ` of a complex Lie algebra with nondegenerate Killing form has a Cartan
+involution. -/
 theorem IsLieConjugation.exists_isCartanInvolution [LieAlgebra ℝ L] [IsScalarTower ℝ ℂ L]
     [LieAlgebra.IsKilling ℂ L] (hσ : IsLieConjugation σ) :
     ∃ θ : hσ.realForm ≃ₗ⁅ℝ⁆ hσ.realForm, θ.IsCartanInvolution :=
@@ -195,7 +208,7 @@ open scoped TensorProduct
 
 variable (L₀ : Type*) [LieRing L₀] [LieAlgebra ℝ L₀]
 
-/-- **Existence of Cartan involutions.** Every real Lie algebra with nondegenerate Killing form
+/-- *Existence of Cartan involutions.* Every real Lie algebra with nondegenerate Killing form
 has a Cartan involution. -/
 theorem exists_isCartanInvolution [LieAlgebra.IsKilling ℝ L₀] :
     ∃ θ : L₀ ≃ₗ⁅ℝ⁆ L₀, θ.IsCartanInvolution := by

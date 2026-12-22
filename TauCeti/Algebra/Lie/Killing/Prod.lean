@@ -10,11 +10,14 @@ public import Mathlib.Algebra.Lie.Killing
 public import TauCeti.LinearAlgebra.BilinearForm.Prod
 import TauCeti.Algebra.Lie.AdjointAction.Prod
 import TauCeti.Algebra.Lie.Killing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Killing form of a product of Lie algebras
 
-The adjoint action of `L × L'` acts separately on the two factors, so the Killing form of the
+The adjoint action of $`L \times L'` acts separately on the two factors, so the Killing form of the
 product is the sum of the Killing forms of the factors. Consequently a product of two Killing Lie
 algebras is again Killing. This lets constructions stated for finite-dimensional Lie algebras with
 nondegenerate Killing form, such as the internal Jordan decomposition, be applied to products and
@@ -25,15 +28,15 @@ what the trace of a product endomorphism needs.
 
 ## Main declarations
 
-* `LieAlgebra.killingForm_prod_apply`: the Killing form of `L × L'` is the sum of the Killing
-  forms of `L` and `L'`.
-* `LieAlgebra.killingForm_prod`: the Killing form of `L × L'` is the product bilinear form of the
-  Killing forms of `L` and `L'`.
-* `LieAlgebra.IsKilling.instProd`: a product of Killing Lie algebras is Killing.
+* {forward}`LieAlgebra.killingForm_prod_apply`: the Killing form of $`L \times L'` is the sum of the
+  Killing forms of $`L` and $`L'`.
+* {forward}`LieAlgebra.killingForm_prod`: the Killing form of $`L \times L'` is the product bilinear
+  form of the Killing forms of $`L` and $`L'`.
+* {forward}`LieAlgebra.IsKilling.instProd`: a product of Killing Lie algebras is Killing.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §5.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §5.2.
 -/
 
 public section

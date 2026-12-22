@@ -14,43 +14,47 @@ public import TauCeti.Algebra.Lie.InvariantForm.Basic
 import TauCeti.Algebra.Lie.Basic
 import TauCeti.Algebra.Lie.Reductive.AdjointClosed
 import TauCeti.Algebra.Lie.SkewAdjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant forms, centre/derived splitting and Killing-form signs
 
-A reflexive invariant bilinear form with anisotropic diagonal on a finite-dimensional
-Lie algebra makes its centre and derived ideal orthogonal complementary ideals. The derived
-algebra is semisimple, hence centreless, and the radical of the ambient algebra is its centre.
-The splitting and the description of the radical are the case `x' = -x` of the reductivity
-criterion of `TauCeti.Algebra.Lie.Reductive.AdjointClosed`, where the adjoint of every `ad x` is
-some `ad x'`. For a positive-definite symmetric invariant form over an ordered field, the Killing
-form is nonpositive, has diagonal zero exactly on the centre (so it is negative definite exactly
-when the centre is trivial), and is negative definite on the derived algebra.
+A reflexive invariant bilinear form with anisotropic diagonal on a finite-dimensional Lie algebra
+makes its centre and derived ideal orthogonal complementary ideals. The derived algebra is
+semisimple, hence centreless, and the radical of the ambient algebra is its centre. The splitting
+and the description of the radical are the case $`x' = -x` of the reductivity criterion of
+{module}`TauCeti.Algebra.Lie.Reductive.AdjointClosed`, where the adjoint of every
+$`\operatorname{ad}(x)` is some $`\operatorname{ad}(x')`. For a positive-definite symmetric
+invariant form over an ordered field, the Killing form is nonpositive, has diagonal zero exactly on
+the centre (so it is negative definite exactly when the centre is trivial), and is negative definite
+on the derived algebra.
 
 ## Main results
 
-* `LinearMap.BilinForm.le_center_of_isLieAbelian_of_anisotropic`: every abelian ideal is central
-  when an invariant form has anisotropic diagonal.
-* `LinearMap.BilinForm.isCompl_center_derivedSeries_one_of_anisotropic`: the centre and derived
-  ideal complement one another for a reflexive invariant form with anisotropic diagonal.
-* `LinearMap.BilinForm.isSemisimple_derivedSeries_one_of_anisotropic`: the derived algebra is
-  semisimple under the same hypotheses.
-* `LinearMap.BilinForm.hasCentralRadical_of_anisotropic`: the radical equals the centre under the
-  same hypotheses.
-* `LinearMap.BilinForm.killingForm_self_nonpos_of_posDef`: the Killing form is nonpositive on the
-  diagonal for a positive-definite invariant form.
-* `LinearMap.BilinForm.killingForm_self_eq_zero_iff_of_posDef`: its diagonal vanishes exactly on the
-  centre.
-* `LinearMap.BilinForm.killingForm_self_neg_of_posDef_of_notMem_center`:
+* {forward}`LinearMap.BilinForm.le_center_of_isLieAbelian_of_anisotropic`: every abelian ideal is
+  central when an invariant form has anisotropic diagonal.
+* {forward}`LinearMap.BilinForm.isCompl_center_derivedSeries_one_of_anisotropic`: the centre and
+  derived ideal complement one another for a reflexive invariant form with anisotropic diagonal.
+* {forward}`LinearMap.BilinForm.isSemisimple_derivedSeries_one_of_anisotropic`: the derived algebra
+  is semisimple under the same hypotheses.
+* {forward}`LinearMap.BilinForm.hasCentralRadical_of_anisotropic`: the radical equals the centre
+  under the same hypotheses.
+* {forward}`LinearMap.BilinForm.killingForm_self_nonpos_of_posDef`: the Killing form is nonpositive
+  on the diagonal for a positive-definite invariant form.
+* {forward}`LinearMap.BilinForm.killingForm_self_eq_zero_iff_of_posDef`: its diagonal vanishes
+  exactly on the centre.
+* {forward}`LinearMap.BilinForm.killingForm_self_neg_of_posDef_of_notMem_center`:
   it is strictly negative on noncentral vectors.
-* `LinearMap.BilinForm.posDef_neg_killingForm_iff_center_eq_bot_of_posDef`: its negative is
+* {forward}`LinearMap.BilinForm.posDef_neg_killingForm_iff_center_eq_bot_of_posDef`: its negative is
   positive definite exactly when the centre is trivial.
-* `LinearMap.BilinForm.killingForm_derivedSeries_one_self_neg_of_posDef_of_ne_zero`:
+* {forward}`LinearMap.BilinForm.killingForm_derivedSeries_one_self_neg_of_posDef_of_ne_zero`:
   the derived algebra has negative-definite Killing form.
 
 ## References
 
-* J. Hilgert and K.-H. Neeb, *Structure and Geometry of Lie Groups*, Springer (2012),
+* J. Hilgert and K.-H. Neeb, _Structure and Geometry of Lie Groups_, Springer (2012),
   Definition 12.1.1, Lemma 12.1.2, Proposition 12.1.4, and Remark 12.2.14.
 -/
 
@@ -83,8 +87,8 @@ variable {F : Type*} [Field F]
   [LieAlgebra F L] [FiniteDimensional F L]
 
 /-- The centre and derived ideal complement one another when a finite-dimensional Lie algebra
-has a reflexive invariant form with anisotropic diagonal. This is the case `x' = -x` of
-`LinearMap.BilinForm.isCompl_center_derivedSeries_one_of_adjointClosed`. -/
+has a reflexive invariant form with anisotropic diagonal. This is the case $`x' = -x` of
+{name}`LinearMap.BilinForm.isCompl_center_derivedSeries_one_of_adjointClosed`. -/
 theorem isCompl_center_derivedSeries_one_of_anisotropic (B : LinearMap.BilinForm F L)
     (hrefl : B.IsRefl) (hani : B.toQuadraticMap.Anisotropic)
     (hinv : B.lieInvariant L) :
@@ -118,8 +122,8 @@ theorem isSemisimple_derivedSeries_one_of_anisotropic (B : LinearMap.BilinForm F
       hI.1 ((hasTrivialRadical_iff_no_abelian_ideals F D).mp htriv I habel)
 
 /-- A finite-dimensional Lie algebra with a reflexive invariant form with anisotropic diagonal has
-radical equal to its centre. This is the case `x' = -x` of
-`LinearMap.BilinForm.hasCentralRadical_of_adjointClosed`. -/
+radical equal to its centre. This is the case $`x' = -x` of
+{name}`LinearMap.BilinForm.hasCentralRadical_of_adjointClosed`. -/
 theorem hasCentralRadical_of_anisotropic (B : LinearMap.BilinForm F L)
     (hrefl : B.IsRefl) (hani : B.toQuadraticMap.Anisotropic)
     (hinv : B.lieInvariant L) :

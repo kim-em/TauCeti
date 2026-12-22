@@ -8,28 +8,37 @@ module
 public import TauCeti.Algebra.Lie.E7.Minuscule.Generated.RootWeight
 public import TauCeti.Algebra.Lie.E7.Minuscule.Root.Coroot
 public import TauCeti.Algebra.Lie.Presentation.Serre.IntegralCast
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Serre generators in the Lie algebra of the generated E₇ group
 
-The normalized positive and negative root vectors of the generated subgroup of `GL₅₆`
-satisfy the E₇ Serre relations over every commutative ring. Their Cartan vectors are their
-pairwise brackets. The differential of the closed immersion into `GL₅₆` is injective, so
-these relations follow from the existing integral minuscule matrix relations.
+The normalized positive and negative root vectors of the generated subgroup of
+$`\operatorname{GL}_{56}` satisfy the E₇ Serre relations over every commutative ring. Their Cartan
+vectors are their pairwise brackets. The differential of the closed immersion into
+$`\operatorname{GL}_{56}` is injective, so these relations follow from the existing integral
+minuscule matrix relations.
 
-This constructs a comparison from the Serre presentation to the Lie algebra of the generated
-group and recovers the matrix representation after its tangent inclusion. The companion
-`TauCeti.Algebra.Lie.E7.Minuscule.Generated.Coroot` module identifies the Cartan vectors with
-actual simple-coroot differentials.
-The comparison does not assert that these vectors generate the whole Lie algebra.
+This constructs a comparison from the Serre presentation to the Lie algebra of the generated group
+and recovers the matrix representation after its tangent inclusion. The companion
+{module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Generated.Coroot` module identifies the Cartan
+vectors with actual simple-coroot differentials. The comparison does not assert that these vectors
+generate the whole Lie algebra.
 
 ## Main declarations
 
-* `generatedTangentMatrixLieHom`: the injective matrix realization of the tangent Lie algebra.
-* `generatedCartanVector`: the brackets of the normalized opposite simple-root vectors.
-* `isSerreSystem_generatedRootVector`: the Serre relations in the generated group's Lie algebra.
-* `generatedSerreLift`: the universal comparison with specified generator values.
-* `generatedTangentMatrixLieHom_comp_generatedSerreLift`: the matrix factorization.
+* {forward (full := TauCeti.E7Minuscule.generatedTangentMatrixLieHom)}`generatedTangentMatrixLieHom`:
+  the injective matrix realization of the tangent Lie algebra.
+* {forward (full := TauCeti.E7Minuscule.generatedCartanVector)}`generatedCartanVector`: the brackets
+  of the normalized opposite simple-root vectors.
+* {forward (full := TauCeti.E7Minuscule.isSerreSystem_generatedRootVector)}`isSerreSystem_generatedRootVector`:
+  the Serre relations in the generated group's Lie algebra.
+* {forward (full := TauCeti.E7Minuscule.generatedSerreLift)}`generatedSerreLift`: the universal
+  comparison with specified generator values.
+* {forward (full := TauCeti.E7Minuscule.generatedTangentMatrixLieHom_comp_generatedSerreLift)}`generatedTangentMatrixLieHom_comp_generatedSerreLift`:
+  the matrix factorization.
 -/
 
 public section
@@ -42,7 +51,8 @@ noncomputable section
 
 variable (R : Type*) [CommRing R]
 
-/-- The differential of the generated group's closed immersion into `GL₅₆`, in matrix form. -/
+/-- The differential of the generated group's closed immersion into $`\operatorname{GL}_{56}`, in
+matrix form. -/
 def generatedTangentMatrixLieHom :
     Derivation R (generatedCoordinateHopfAlgebra R)
       (Bialgebra.CounitAlgebra R (generatedCoordinateHopfAlgebra R) R) →ₗ⁅R⁆
@@ -72,7 +82,7 @@ theorem generatedTangentMatrixLieHom_generatedRootVector (k : Fin 7 ⊕ Fin 7) :
   rw [generatedTangentMatrixLieHom_apply, tangentMatrix_generatedRootVector]
 
 /-- The Cartan vector defined by the bracket of the normalized opposite root vectors.
-The companion `Generated.Coroot` module identifies it with the simple-coroot differential. -/
+The companion Generated.Coroot module identifies it with the simple-coroot differential. -/
 def generatedCartanVector (i : Fin 7) :
     Derivation R (generatedCoordinateHopfAlgebra R)
       (Bialgebra.CounitAlgebra R (generatedCoordinateHopfAlgebra R) R) :=
@@ -84,8 +94,8 @@ theorem generatedCartanVector_def (i : Fin 7) :
       ⁅generatedRootVector R (.inl i), generatedRootVector R (.inr i)⁆ :=
   (rfl)
 
-/-- The Cartan vector maps to the integral Cartan generator matrix `H_i`, the diagonal
-matrix of the `i`-th coordinates of the minuscule weights. -/
+/-- The Cartan vector maps to the integral Cartan generator matrix $`H_i`, the diagonal
+matrix of the {lean}`i`-th coordinates of the minuscule weights. -/
 @[simp]
 theorem generatedTangentMatrixLieHom_generatedCartanVector (i : Fin 7) :
     generatedTangentMatrixLieHom R (generatedCartanVector R i) =

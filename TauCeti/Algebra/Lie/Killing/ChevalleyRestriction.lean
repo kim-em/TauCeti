@@ -10,47 +10,52 @@ public import TauCeti.Algebra.Lie.AdjointAction.SymmetricInvariants
 public import TauCeti.Algebra.Lie.Killing.CartanRestriction
 public import TauCeti.Algebra.Lie.Sl2.Weyl.Automorphism
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Evaluation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chevalley's restriction theorem: injectivity and the coreflections
 
-Let `L` be a finite-dimensional Lie algebra over a field `K` of characteristic zero whose Killing
-form is nondegenerate, and `H` a splitting Cartan subalgebra. Restricting polynomial functions from
-`L` to `H` is, through the Killing identifications, the algebra map
-`TauCeti.lieCartanRestriction H : S(L) →ₐ[K] S(H)`. This file proves that it is **injective on the
-invariants** `S(L)^L`, and that the restriction of an invariant is fixed by the coreflection of
+Let $`L` be a finite-dimensional Lie algebra over a field $`K` of characteristic zero whose Killing
+form is nondegenerate, and $`H` a splitting Cartan subalgebra. Restricting polynomial functions from
+$`L` to $`H` is, through the Killing identifications, the $`K`-algebra map
+{name}`TauCeti.lieCartanRestriction` $`H : S(L) \to S(H)`. This file proves that it is *injective
+on the invariants* $`S(L)^L`, and that the restriction of an invariant is fixed by the coreflection of
 every root.
 
 On the side of polynomial functions the argument is the classical one. An invariant polynomial
-function `p ∈ S(L*)^L` is invariant under the group `Int(L)` of inner automorphisms
-(`TauCeti.SymmetricAlgebra.lift_eval_smul_of_mem_intLieAlgebra`). If it vanishes on `H` it
-therefore vanishes on every conjugate `g h`, `g ∈ Int(L)`, `h ∈ H`, and these conjugates are
-Zariski dense in `L` (`LieSubalgebra.polynomial_eq_zero_of_invariant_of_cartan`), so `p = 0`. The
-two statements are joined by reading `p` as a polynomial in the coordinates of a basis of `L`
-(`Module.Basis.lift_eval_apply_eq_eval_equivMvPolynomial_dualBasis`). The Killing equivalence
-`S(L) ≃ S(L*)` identifies the invariants on both sides
-(`TauCeti.killingSymmetricEquiv_mem_lieInvariants_iff`) and turns restriction to `H` into
-`lieCartanRestriction` (`TauCeti.map_dualMap_killingSymmetricEquiv`).
+function $`p \in S(L^*)^L` is invariant under the group $`\operatorname{Int}(L)` of inner
+automorphisms ({name}`TauCeti.SymmetricAlgebra.lift_eval_smul_of_mem_intLieAlgebra`). If it vanishes
+on $`H` it therefore vanishes on every conjugate $`g h`, $`g \in \operatorname{Int}(L)`, $`h \in H`,
+and these conjugates are Zariski dense in $`L`
+({name}`LieSubalgebra.polynomial_eq_zero_of_invariant_of_cartan`), so $`p = 0`. The two statements
+are joined by reading $`p` as a polynomial in the coordinates of a basis of $`L`
+({name}`Module.Basis.lift_eval_apply_eq_eval_equivMvPolynomial_dualBasis`). The Killing equivalence
+$`S(L) \simeq S(L^*)` identifies the invariants on both sides
+({name}`TauCeti.killingSymmetricEquiv_mem_lieInvariants_iff`) and turns restriction to $`H` into
+{name (full := TauCeti.lieCartanRestriction)}`lieCartanRestriction`
+({name}`TauCeti.map_dualMap_killingSymmetricEquiv`).
 
-For a nonzero root `α` with `sl₂` triple `(α^∨, e, f)`, the inner automorphism
-`σ = exp(ad e) exp(-ad f) exp(ad e)` (`TauCeti.weylAut`) acts on `H` by the coreflection
-`h ↦ h - α(h) • α^∨`, and it preserves the Killing form, so it commutes with the
-Killing-orthogonal projection `L → H` defining the restriction. An invariant is fixed by `σ`, so
-its restriction is fixed by the coreflection.
+For a nonzero root $`\alpha` with $`sl_2` triple $`(\alpha^\vee, e, f)`, the inner automorphism
+$`\sigma = \exp(ad e) \exp(-ad f) \exp(ad e)` ({name}`TauCeti.weylAut`) acts on $`H` by the
+coreflection $`h \mapsto h - \alpha(h) \cdot \alpha^\vee`, and it preserves the Killing form, so it
+commutes with the Killing-orthogonal projection $`L \to H` defining the restriction. An invariant is
+fixed by $`\sigma`, so its restriction is fixed by the coreflection.
 
 ## Main results
 
-* `TauCeti.eq_zero_of_mem_lieInvariants_of_lift_eval_eq_zero`: an invariant polynomial function on
-  `L` vanishing on `H` is zero.
-* `LieSubalgebra.lieCartanRestriction_injOn_lieInvariants`: `lieCartanRestriction H` is injective
-  on `S(L)^L`.
-* `TauCeti.map_coreflection_lieCartanRestriction`: the coreflection of a root fixes the
+* {forward}`TauCeti.eq_zero_of_mem_lieInvariants_of_lift_eval_eq_zero`: an invariant polynomial
+  function on $`L` vanishing on $`H` is zero.
+* {forward}`LieSubalgebra.lieCartanRestriction_injOn_lieInvariants`:
+  $`\operatorname{lieCartanRestriction}(H)` is injective on $`S(L)^L`.
+* {forward}`TauCeti.map_coreflection_lieCartanRestriction`: the coreflection of a root fixes the
   restriction of an invariant.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §23.1.
-* J. Dixmier, *Enveloping Algebras*, §7.3.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §23.1.
+* J. Dixmier, _Enveloping Algebras_, §7.3.
 -/
 
 public section
@@ -63,9 +68,10 @@ open LieAlgebra LieAlgebra.IsKilling _root_.LieModule Module _root_.SymmetricAlg
 variable {K L : Type*} [Field K] [CharZero K] [LieRing L] [LieAlgebra K L] [FiniteDimensional K L]
   [IsKilling K L] {H : LieSubalgebra K L} [H.IsCartanSubalgebra] [IsTriangularizable K H L]
 
-/-- **An invariant polynomial function vanishing on a Cartan subalgebra is zero.** If an element
-`p` of the algebra `S(L*)` of polynomial functions on `L` is killed by the coadjoint action of `L`
-and vanishes at every point of the splitting Cartan subalgebra `H`, then `p = 0`. -/
+/-- *An invariant polynomial function vanishing on a Cartan subalgebra is zero.* If an element
+{lean}`p` of the algebra $`S(L^*)` of polynomial functions on {lean}`L` is killed by the coadjoint
+action of {lean}`L` and vanishes at every point of the splitting Cartan subalgebra {lean}`H`, then
+$`p = 0`. -/
 theorem eq_zero_of_mem_lieInvariants_of_lift_eval_eq_zero {p : SymmetricAlgebra K (Dual K L)}
     (hp : p ∈ lieInvariants K L (Dual K L)) (hH : ∀ h ∈ H, lift (Dual.eval K L h) p = 0) :
     p = 0 := by
@@ -80,10 +86,11 @@ theorem eq_zero_of_mem_lieInvariants_of_lift_eval_eq_zero {p : SymmetricAlgebra 
       lift_eval_smul_of_mem_intLieAlgebra hg hp]
   · rw [← b.lift_eval_apply_eq_eval_equivMvPolynomial_dualBasis, hH h hh]
 
-/-- **The coreflections fix the restriction of an invariant.** For a root `α`, the coreflection
-`h ↦ h - α(h) • α^∨` of `H` fixes the restriction `TauCeti.lieCartanRestriction H p` of every
-invariant `p ∈ S(L)^L`. On `H` it is the inner automorphism `exp(ad e) exp(-ad f) exp(ad e)` of an
-`sl₂` triple of `α`, which fixes `p`. -/
+/-- *The coreflections fix the restriction of an invariant.* For a root $`\alpha`, the coreflection
+$`h \mapsto h - \alpha(h) \cdot \alpha^\vee` of {lean}`H` fixes the restriction
+{lean}`TauCeti.lieCartanRestriction H p` of every invariant $`p \in S(L)^L`. On {lean}`H` it is the
+inner automorphism $`\exp(\operatorname{ad} e) \exp(-\operatorname{ad} f) \exp(\operatorname{ad} e)`
+of an $`sl_2` triple of $`\alpha`, which fixes {lean}`p`. -/
 theorem map_coreflection_lieCartanRestriction (i : H.root) {p : _root_.SymmetricAlgebra K L}
     (hp : p ∈ lieInvariants K L L) :
     _root_.SymmetricAlgebra.map K ((rootSystem H).coreflection i).toLinearMap
@@ -131,9 +138,9 @@ open LieAlgebra _root_.LieModule Module _root_.SymmetricAlgebra TauCeti TauCeti.
 variable {K L : Type*} [Field K] [CharZero K] [LieRing L] [LieAlgebra K L] [FiniteDimensional K L]
   [IsKilling K L] (H : LieSubalgebra K L) [H.IsCartanSubalgebra] [IsTriangularizable K H L]
 
-/-- **Chevalley's restriction theorem, injectivity.** Restriction of polynomial functions from `L`
-to the splitting Cartan subalgebra `H`, read on `S(L)` as `TauCeti.lieCartanRestriction H`, is
-injective on the invariants `S(L)^L`. -/
+/-- *Chevalley's restriction theorem, injectivity.* Restriction of polynomial functions from
+{lean}`L` to the splitting Cartan subalgebra {lean}`H`, read on $`S(L)` as
+{lean}`TauCeti.lieCartanRestriction H`, is injective on the invariants $`S(L)^L`. -/
 theorem lieCartanRestriction_injOn_lieInvariants :
     Set.InjOn (lieCartanRestriction H) (lieInvariants K L L) := by
   intro p hp q hq hpq

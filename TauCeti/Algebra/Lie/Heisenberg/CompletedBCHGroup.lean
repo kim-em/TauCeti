@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Lie.Heisenberg.Grading
 public import TauCeti.Algebra.Lie.Graded.CompletedBCHGroup
 
+set_option doc.verso true
+
 /-!
 # Noncommuting exponentials in the completed Heisenberg group
 
@@ -15,12 +17,15 @@ The degree-two projection detects the commutator of the two degree-one generator
 
 ## References
 
-* T. Bridgeland, *Scattering diagrams, Hall algebras and stability conditions*, §§3.2–3.4,
+* T. Bridgeland, _Scattering diagrams, Hall algebras and stability conditions_, §§3.2–3.4,
   [arXiv:1603.00416v4](https://arxiv.org/abs/1603.00416v4).
-* Adapted from `Mei/Geometry/ScatteringDiagram/KS/Reconstruction/Heisenberg.lean` in
+* Adapted from [Mei/Geometry/ScatteringDiagram/KS/Reconstruction/Heisenberg.lean][Heisenberg] in
   [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-  `89e818a8131530bb5a695081c1a5b01653ff6fea` (Apache 2.0).
+  [89e818a8131530bb5a695081c1a5b01653ff6fea][Mei-89e818a] (Apache 2.0).
   Original copyright (c) 2026 Mei contributors. Original author: Codex.
+
+[Heisenberg]: https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8131530bb5a695081c1a5b01653ff6fea/Mei/Geometry/ScatteringDiagram/KS/Reconstruction/Heisenberg.lean
+[Mei-89e818a]: https://github.com/yuma-mizuno-lean/Mei/tree/89e818a8131530bb5a695081c1a5b01653ff6fea
 -/
 
 public section
@@ -41,7 +46,7 @@ local notation "ℋ" => heisenbergGrading R
 local notation "expH" => nonnegIntegers.expToCompletion (heisenbergGrading R)
 
 /-- In the completed BCH group of the graded Heisenberg Lie algebra over a nontrivial
-`ℚ`-algebra, `exp X` and `exp Y` do not commute. -/
+$`\mathbb{Q}`-algebra, $`\exp X` and $`\exp Y` do not commute. -/
 theorem expToCompletion_heisenbergX_mul_expToCompletion_heisenbergY_ne [Nontrivial R] :
     expH (heisenbergX R) * expH (heisenbergY R) ≠
       expH (heisenbergY R) * expH (heisenbergX R) := by

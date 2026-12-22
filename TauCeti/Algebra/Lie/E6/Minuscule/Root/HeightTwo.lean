@@ -6,29 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.E6.Minuscule.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unit coefficients of the height-two E₆ root operators
 
-For adjacent numbered nodes `i`, `j`, the integral matrix `[Eᵢ,Eⱼ]` has an entry equal to one.
-Choose a minuscule weight with coordinates `0`, `-1` at `i`, `j`: raising first at `j` and then
-at `i` is possible, while raising first at `i` is not. This gives the unit entry without a
+For adjacent numbered nodes $`i`, $`j`, the integral matrix $`[E_i,E_j]` has an entry equal to one.
+Choose a minuscule weight with coordinates $`0`, $`-1` at $`i`, $`j`: raising first at $`j` and then
+at $`i` is possible, while raising first at $`i` is not. This gives the unit entry without a
 matrix rank computation or division by a bad prime.
 
 Consequently the height-two root operator remains nonzero over every nontrivial ring,
-and the polynomial matrix parametrization `t ↦ 1 + t [Eᵢ,Eⱼ]` is injective over every
+and the polynomial matrix parametrization $`t \mapsto 1 + t [E_i,E_j]` is injective over every
 ring. These are nondegeneracy inputs for nonsimple root subgroups of the minuscule
 carrier; no group-scheme or root-subgroup identification is asserted here.
 
 ## Main results
 
-* `TauCeti.E6Minuscule.exists_lie_raisingMatrix_apply_eq_one`: an integral unit coefficient.
-* `TauCeti.E6Minuscule.one_add_smul_lie_raisingMatrix_injective`: faithful root parameters.
+* {forward}`TauCeti.E6Minuscule.exists_lie_raisingMatrix_apply_eq_one`: an integral unit
+  coefficient.
+* {forward}`TauCeti.E6Minuscule.one_add_smul_lie_raisingMatrix_injective`: faithful root parameters.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate V.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§13.4 and 27.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate V.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§13.4 and 27.
 -/
 
 public section

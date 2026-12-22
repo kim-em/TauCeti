@@ -8,48 +8,56 @@ module
 public import TauCeti.Algebra.Lie.Free.LowerCentral
 public import TauCeti.Algebra.Lie.Presentation.Basic
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Cofinality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Augmentation powers and the lower central series of a free Lie algebra
 
-Let `F` be the free Lie algebra on a type `S` over a commutative ring `R`, graded by word length,
-and let `J` be the augmentation ideal of its universal enveloping algebra `U(F)`. Since the free
-generators have length one, the total-degree filtration of `U(F)` is exactly the filtration by the
-powers of `J`: an element of `U(F)` lies in `J ^ N` exactly when its components of length below
-`N` vanish.
+Let $`F` be the free Lie algebra on a type $`S` over a commutative ring $`R`, graded by word length,
+and let $`J` be the augmentation ideal of its universal enveloping algebra $`U(F)`. Since the free
+generators have length one, the total-degree filtration of $`U(F)` is exactly the filtration by the
+powers of $`J`: an element of $`U(F)` lies in $`J^N` exactly when its components of length below
+$`N` vanish.
 
-When the canonical map `ι : F → U(F)` is injective, the Lie elements that `ι` sends into
-`J ^ (c + 1)` are exactly the `c`-th term of the lower central series. Equivalently, the induced
-map `F ⧸ lowerCentralSeries c → U(F) ⧸ J ^ (c + 1)` from the free nilpotent Lie algebra of class
-at most `c` to the truncated enveloping algebra is injective. This is the uniqueness half of the
-universal Baker–Campbell–Hausdorff element of class `c`: an element of `U(F) ⧸ J ^ (c + 1)` has
-at most one preimage in the free nilpotent quotient. The image of that quotient consists of
-nilpotent elements (`TauCeti.UniversalEnvelopingAlgebra.isNilpotent_lowerCentralQuotientι`), so
-when `R` is a `ℚ`-algebra the exponential `exp x` and the logarithm `log (1 + x)` of such an
-element `x` are finite sums.
+When the canonical map $`\iota : F \to U(F)` is injective, the Lie elements that $`\iota` sends into
+$`J^{c + 1}` are exactly the $`c`-th term of the lower central series. Equivalently, the induced map
+$`F / \operatorname{lowerCentralSeries}(c) \to U(F) / J^{c + 1}` from the free nilpotent Lie algebra
+of class at most $`c` to the truncated enveloping algebra is injective. This is the uniqueness half
+of the universal Baker–Campbell–Hausdorff element of class $`c`: an element of $`U(F) / J^{c + 1}`
+has at most one preimage in the free nilpotent quotient. The image of that quotient consists of
+nilpotent elements ({name}`TauCeti.UniversalEnvelopingAlgebra.isNilpotent_lowerCentralQuotientι`),
+so when $`R` is a $`\mathbb{Q}`-algebra the exponential $`\exp x` and the logarithm $`\log (1 + x)`
+of such an element $`x` are finite sums.
 
-Injectivity of `ι` holds whenever `F` is free as an `R`-module
-(`TauCeti.UniversalEnvelopingAlgebra.ι_injective`), in particular over every field.
+Injectivity of $`\iota` holds whenever $`F` is free as an $`R`-module
+({name (scope := "TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Embedding")}`TauCeti.UniversalEnvelopingAlgebra.ι_injective`),
+in particular over every field.
 
 ## Main results
 
-* `TauCeti.FreeLieAlgebra.degreeFiltration_eq_augmentation_pow`: the word-length filtration of
-  `U(F)` is the filtration by powers of the augmentation ideal.
-* `TauCeti.FreeLieAlgebra.mem_augmentation_pow_iff`: membership in `J ^ N` is the vanishing of
-  every component of length below `N`.
-* `TauCeti.FreeLieAlgebra.comap_augmentation_pow_ι`: if `ι` is injective, the preimage of
-  `J ^ (c + 1)` is the `c`-th term of the lower central series.
-* `TauCeti.FreeLieAlgebra.lowerCentralQuotientι_injective`: if `ι` is injective, so is the
-  induced map `TauCeti.UniversalEnvelopingAlgebra.lowerCentralQuotientι` from
-  `F ⧸ lowerCentralSeries c` to `U(F) ⧸ J ^ (c + 1)`.
+* {forward}`TauCeti.FreeLieAlgebra.degreeFiltration_eq_augmentation_pow`: the word-length filtration
+  of $`U(F)` is the filtration by powers of the augmentation ideal.
+* {forward}`TauCeti.FreeLieAlgebra.mem_augmentation_pow_iff`: membership in $`J^N` is the vanishing
+  of every component of length below $`N`.
+* {forward}`TauCeti.FreeLieAlgebra.comap_augmentation_pow_ι`: if $`\iota` is injective, the preimage
+  of $`J^{c + 1}` is the $`c`-th term of the lower central series.
+* {forward}`TauCeti.FreeLieAlgebra.lowerCentralQuotientι_injective`: if $`\iota` is injective, so is
+  the induced map {name}`TauCeti.UniversalEnvelopingAlgebra.lowerCentralQuotientι` from
+  $`F / \operatorname{lowerCentralSeries}(c)` to $`U(F) / J^{c + 1}`.
 
 ## Attribution
 
-Adapted from `Mei/Algebra/Lie/Free/Enveloping.lean` and
-`Mei/Algebra/Lie/UniversalEnveloping/GradedEmbedding.lean` in
+Adapted from [Mei/Algebra/Lie/Free/Enveloping.lean][Enveloping] and
+[Mei/Algebra/Lie/UniversalEnveloping/GradedEmbedding.lean][GradedEmbedding] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`9cf969cdee9748087aae45dbf4888a130890655c` (Apache 2.0). Original copyright and author credit
-are retained.
+[9cf969cdee9748087aae45dbf4888a130890655c][Mei-9cf969c] (Apache 2.0). Original copyright and author
+credit are retained.
+
+[Enveloping]: https://github.com/yuma-mizuno-lean/Mei/blob/9cf969cdee9748087aae45dbf4888a130890655c/Mei/Algebra/Lie/Free/Enveloping.lean
+[GradedEmbedding]: https://github.com/yuma-mizuno-lean/Mei/blob/9cf969cdee9748087aae45dbf4888a130890655c/Mei/Algebra/Lie/UniversalEnveloping/GradedEmbedding.lean
+[Mei-9cf969c]: https://github.com/yuma-mizuno-lean/Mei/tree/9cf969cdee9748087aae45dbf4888a130890655c
 -/
 
 public section
@@ -79,8 +87,8 @@ theorem degreeFiltration_eq_augmentation_pow (k : ℕ) : (𝓕).ideal k = J ^ k 
     (_root_.FreeLieAlgebra.of R) (fun _ => 1) (lieSpan_range_of_eq_top R S)
     (fun s => by simpa using word_mem_homogeneousSubmodule R (FreeMagma.of s)) (fun _ => by simp) k
 
-/-- An element of the enveloping algebra of a free Lie algebra lies in the `N`-th power of the
-augmentation ideal exactly when its components of word length below `N` vanish. -/
+/-- An element of the enveloping algebra of a free Lie algebra lies in the {lean}`N`-th power of the
+augmentation ideal exactly when its components of word length below {lean}`N` vanish. -/
 theorem mem_augmentation_pow_iff {a : U} {N : ℕ} :
     a ∈ J ^ N ↔ ∀ n : ℕ, n < N →
       (DirectSum.decompose (UniversalEnvelopingAlgebra.homogeneousSubmodule ℒ) a n : U) = 0 := by
@@ -89,8 +97,8 @@ theorem mem_augmentation_pow_iff {a : U} {N : ℕ} :
   simp
 
 /-- If the canonical map into the enveloping algebra is injective, the Lie elements it sends into
-the `(c + 1)`-st power of the augmentation ideal are exactly the `c`-th term of the lower central
-series. -/
+the $`(c + 1)`-st power of the augmentation ideal are exactly the {lean}`c`-th term of the lower
+central series. -/
 theorem comap_augmentation_pow_ι
     (hι : Function.Injective (_root_.UniversalEnvelopingAlgebra.ι R : F → U)) (c : ℕ) :
     ((J ^ (c + 1)).restrictScalars R).comap
@@ -101,7 +109,7 @@ theorem comap_augmentation_pow_ι
     degreeTail_eq_lowerCentralSeries]
 
 /-- If the canonical map into the enveloping algebra is injective, the free nilpotent Lie algebra
-of class at most `c` embeds in the truncated enveloping algebra `U(F) ⧸ J ^ (c + 1)`. -/
+of class at most {lean}`c` embeds in the truncated enveloping algebra $`U(F) / J^{c + 1}`. -/
 theorem lowerCentralQuotientι_injective
     (hι : Function.Injective (_root_.UniversalEnvelopingAlgebra.ι R : F → U)) (c : ℕ) :
     Function.Injective (UniversalEnvelopingAlgebra.lowerCentralQuotientι R F c) :=

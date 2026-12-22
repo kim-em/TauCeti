@@ -8,52 +8,61 @@ module
 public import TauCeti.Algebra.Lie.E7.Minuscule.Frobenius
 public import TauCeti.Algebra.Lie.E7.Minuscule.Braid
 public import TauCeti.Algebra.Lie.E7.Minuscule.Weyl
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minus the identity as a root word in the E7 minuscule carrier
 
-Write `xᵢ(u) = rootSubgroupPoints (.inl i) R (Multiplicative.ofAdd u)` and
-`yᵢ(u) = rootSubgroupPoints (.inr i) R (Multiplicative.ofAdd u)` for the numbered positive and
-negative simple-root points of the full-weight type-`E₇` minuscule carrier, and
-`nᵢ = simpleWeylPoint i R = xᵢ(1) yᵢ(-1) xᵢ(1)` for its simple Weyl representatives. The word
+Write
+$`x_i(u) = \operatorname{rootSubgroupPoints}(\operatorname{inl}(i), R, \operatorname{ofAdd}(u))` and
+$`y_i(u) = \operatorname{rootSubgroupPoints}(\operatorname{inr}(i), R, \operatorname{ofAdd}(u))` for
+the numbered positive and negative simple-root points of the full-weight type-$`E_7` minuscule
+carrier, and $`n_i = \operatorname{simpleWeylPoint}(i, R) = x_i(1)\, y_i(-1)\, x_i(1)` for its
+simple Weyl representatives. The word
 
-```text
+```
 n₁² n₄² n₆²
 ```
 
-in the zero-based nodes `1`, `4`, `6` (Bourbaki nodes `2`, `5`, `7`) has matrix `-1` on the
-fifty-six-dimensional minuscule module. Each `nᵢ²` is the torus point `hᵢ(-1)`, acting on the
-weight `λ` by `(-1) ^ λᵢ`, and the three chosen nodes are those at which `ϖ₇` has a half-integral
-coefficient in the simple-root basis, so every weight of the orbit pairs oddly with
-`α₂^∨ + α₅^∨ + α₇^∨` (`TauCeti.DynkinType.odd_e7MinusculeWeight_add_add`).
+in the zero-based nodes $`1`, $`4`, $`6` (Bourbaki nodes $`2`, $`5`, $`7`) has matrix $`-1` on the
+fifty-six-dimensional minuscule module. Each $`n_i^2` is the torus point $`h_i(-1)`, acting on the
+weight $`\lambda` by $`(-1)^{\lambda_i}`, and the three chosen nodes are those at which $`\varpi_7`
+has a half-integral coefficient in the simple-root basis, so every weight of the orbit pairs oddly
+with $`\alpha_2^\vee + \alpha_5^\vee + \alpha_7^\vee`
+({name}`TauCeti.DynkinType.odd_e7MinusculeWeight_add_add`).
 
-The resulting point `TauCeti.E7Minuscule.negOnePoint R` lies in every subgroup containing the
-fourteen unit-parameter simple-root points, is central in the carrier, squares to one, and is
-fixed by every Frobenius endomorphism. Its order divides two, and is exactly two when `1 ≠ -1`
-in `R`; in characteristic two it is the identity. It is the central element needed to identify
-the centre of the derived subgroup of the Frobenius-fixed subgroup
-`fixedSubgroup (frobenius p k R)`, without assuming that the root points generate the carrier's
-points.
+The resulting point {name}`TauCeti.E7Minuscule.negOnePoint` applied to $`R` lies in every subgroup
+containing the fourteen unit-parameter simple-root points, is central in the carrier, squares to
+one, and is fixed by every Frobenius endomorphism. Its order divides two, and is exactly two when
+$`1 \ne -1` in $`R`; in characteristic two it is the identity. It is the central element needed to
+identify the centre of the derived subgroup of the Frobenius-fixed subgroup
+$`\operatorname{fixedSubgroup}(\operatorname{frobenius}(p, k, R))`, without assuming that the root
+points generate the carrier's points.
 
 ## Main declarations
 
-* `TauCeti.E7Minuscule.negOnePoint`: the root word `n₁² n₄² n₆²`.
-* `TauCeti.E7Minuscule.coe_negOnePoint`: its matrix is `-1`.
-* `TauCeti.E7Minuscule.map_negOnePoint`: naturality in the ring of points.
-* `TauCeti.E7Minuscule.negOnePoint_mem` and `negOnePoint_mem_center`: it lies in every subgroup
-  containing the unit root points, and in the centre of the carrier.
-* `TauCeti.E7Minuscule.negOnePoint_pow_two` and `negOnePoint_eq_one_iff`: it squares to one and
-  is trivial exactly when `1 = -1` in the ring of points.
-* `TauCeti.E7Minuscule.frobenius_simpleWeylPoint`, `frobenius_negOnePoint` and
-  `negOnePoint_mem_fixedSubgroup_frobenius`: Frobenius fixes the Weyl representatives and the
-  word.
+* {forward}`TauCeti.E7Minuscule.negOnePoint`: the root word $`n_1^2 n_4^2 n_6^2`.
+* {forward}`TauCeti.E7Minuscule.coe_negOnePoint`: its matrix is $`-1`.
+* {forward}`TauCeti.E7Minuscule.map_negOnePoint`: naturality in the ring of points.
+* {forward}`TauCeti.E7Minuscule.negOnePoint_mem` and
+  {forward (full := TauCeti.E7Minuscule.negOnePoint_mem_center)}`negOnePoint_mem_center`: it lies in
+  every subgroup containing the unit root points, and in the centre of the carrier.
+* {forward}`TauCeti.E7Minuscule.negOnePoint_pow_two` and
+  {forward (full := TauCeti.E7Minuscule.negOnePoint_eq_one_iff)}`negOnePoint_eq_one_iff`: it squares
+  to one and is trivial exactly when $`1 = -1` in the ring of points.
+* {forward}`TauCeti.E7Minuscule.frobenius_simpleWeylPoint`,
+  {forward (full := TauCeti.E7Minuscule.frobenius_negOnePoint)}`frobenius_negOnePoint` and
+  {forward (full := TauCeti.E7Minuscule.negOnePoint_mem_fixedSubgroup_frobenius)}`negOnePoint_mem_fixedSubgroup_frobenius`:
+  Frobenius fixes the Weyl representatives and the word.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
-* R. W. Carter, *Simple Groups of Lie Type*, §§6.4 and 7.1.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate VI, for the expression of
-  `ϖ₇` in the simple roots.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
+* R. W. Carter, _Simple Groups of Lie Type_, §§6.4 and 7.1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate VI, for the expression of
+  $`\varpi_7` in the simple roots.
 -/
 
 public section
@@ -68,7 +77,7 @@ noncomputable section
 
 variable (R : Type v) [CommRing R]
 
-/-- The product of the three sign factors at the nodes `1`, `4`, `6` is `-1` on every weight. -/
+/-- The product of the three sign factors at the nodes $`1`, $`4`, $`6` is $`-1` on every weight. -/
 private theorem weight_sign_product (a : Fin 56) :
     (if e7MinusculeWeight a 1 = 0 then (1 : R) else -1) *
         (if e7MinusculeWeight a 4 = 0 then (1 : R) else -1) *
@@ -79,7 +88,7 @@ private theorem weight_sign_product (a : Fin 56) :
     rcases e7MinusculeWeight_apply_eq_neg_one_or_eq_zero_or_eq_one a 6 with h₆ | h₆ | h₆ <;>
     simp_all
 
-/-- **The root word `n₁² n₄² n₆²` whose matrix is minus the identity.** -/
+/-- *The root word $`n_1^2 n_4^2 n_6^2` whose matrix is minus the identity.* -/
 def negOnePoint : points R :=
   simpleWeylPoint 1 R ^ 2 * simpleWeylPoint 4 R ^ 2 * simpleWeylPoint 6 R ^ 2
 
@@ -134,7 +143,7 @@ theorem negOnePoint_pow_two : negOnePoint R ^ 2 = 1 := by
   rw [coe_negOnePoint]
   simp
 
-/-- The word is trivial exactly when `1 = -1` in the ring of points. -/
+/-- The word is trivial exactly when $`1 = -1` in the ring of points. -/
 theorem negOnePoint_eq_one_iff : negOnePoint R = 1 ↔ (1 : R) = -1 := by
   constructor
   · intro h

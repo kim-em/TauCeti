@@ -7,44 +7,51 @@ module
 
 public import TauCeti.Algebra.Lie.G2.ShortRoot.CrossProduct.Basic
 public import TauCeti.Algebra.Lie.G2.ShortRoot.SpecialIsogeny
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplicativity of the type-G2 special isogeny
 
-The `(i, j)` entry of `Matrix.g2SpecialIsogeny g` is a fixed linear functional applied to the
-congruence transform `g W gᵀ` of a fixed alternating matrix. Multiplicativity of the minor formula
-therefore asks that the seven alternating matrices `isogenySource` and the seven functionals
-`isogenyProjection` split a `g`-stable subspace of the alternating matrices.
+The $`(i, j)` entry of {name}`Matrix.g2SpecialIsogeny` applied to $`g` is a fixed linear functional
+applied to the congruence transform $`g W g^T` of a fixed alternating matrix. Multiplicativity of
+the minor formula therefore asks that the seven alternating matrices
+{forward (full := TauCeti.G2ShortRoot.isogenySource)}`isogenySource` and the seven functionals
+{forward (full := TauCeti.G2ShortRoot.isogenyProjection)}`isogenyProjection` split a $`g`-stable
+subspace of the alternating matrices.
 
 That subspace is the copy of the Lie algebra: the kernel of the contraction
-`Matrix.g2CrossMap` against the cross product, which is stable exactly because `g` preserves the
-cross product. Inside it, the kernel of the seven functionals is the short-root ideal, spanned by
-the matrices `crossBivector`, which in characteristic three is again stable, because `g` fixes the
-invariant dual form as well. The proof splits this subspace in characteristic three: that is where
-the short-root vectors span an ideal and where the seven matrices `crossBivector` fall into the
-kernel of the contraction.
+{name}`Matrix.g2CrossMap` against the cross product, which is stable exactly because $`g` preserves
+the cross product. Inside it, the kernel of the seven functionals is the short-root ideal, spanned
+by the matrices {forward_lean (ns := TauCeti.G2ShortRoot)}`crossBivector`, which in characteristic
+three is again stable, because $`g` fixes the invariant dual form as well. The proof splits this
+subspace in characteristic three: that is where the short-root vectors span an ideal and where the
+seven matrices {forward_lean (ns := TauCeti.G2ShortRoot)}`crossBivector` fall into the kernel of the
+contraction.
 
-Multiplicativity fails on the whole of `GL₇`, so the two preservation hypotheses cannot be
-dropped. Nothing below verifies them for any particular matrix, and no group of matrix-valued
-points is formed on which the formula would restrict to an endomorphism.
+Multiplicativity fails on the whole of $`\operatorname{GL}_7`, so the two preservation hypotheses
+cannot be dropped. Nothing below verifies them for any particular matrix, and no group of
+matrix-valued points is formed on which the formula would restrict to an endomorphism.
 
 ## Main definitions
 
-* `TauCeti.G2ShortRoot.isogenySource` and `TauCeti.G2ShortRoot.isogenyProjection`: the alternating
-  matrices and the functionals through which the minor formula is read, with
-  `TauCeti.G2ShortRoot.isogenySource_eq` writing the former through single unit matrices.
+* {forward}`TauCeti.G2ShortRoot.isogenySource` and {forward}`TauCeti.G2ShortRoot.isogenyProjection`:
+  the alternating matrices and the functionals through which the minor formula is read, with
+  {forward}`TauCeti.G2ShortRoot.isogenySource_eq` writing the former through single unit matrices.
 
 ## Main results
 
-* `Matrix.g2SpecialIsogeny_apply_eq`: the minor formula as a functional of a congruence transform.
-* `Matrix.g2SpecialIsogeny_mul`: multiplicativity of the special isogeny.
+* {forward}`Matrix.g2SpecialIsogeny_apply_eq`: the minor formula as a functional of a congruence
+  transform.
+* {forward}`Matrix.g2SpecialIsogeny_mul`: multiplicativity of the special isogeny.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §§12.3 and 13.4.
-* R. Steinberg, *Endomorphisms of linear algebraic groups*, Memoirs AMS **80** (1968), §11.
-* S. Garibaldi and R. M. Guralnick, *Simple groups stabilizing polynomials*, Forum of Mathematics
-  Pi **3** (2015), §6, for the cross product and the short-root ideal in characteristic three.
+* R. W. Carter, _Simple Groups of Lie Type_, §§12.3 and 13.4.
+* R. Steinberg, _Endomorphisms of linear algebraic groups_, Memoirs AMS *80* (1968), §11.
+* S. Garibaldi and R. M. Guralnick, _Simple groups stabilizing polynomials_, Forum of Mathematics
+  Pi *3* (2015), §6, for the cross product and the short-root ideal in characteristic three.
 * The congruence setup was adapted from the earlier closed
   [Tau Ceti PR #6703](https://github.com/TauCetiProject/TauCeti/pull/6703), and the splitting and
   multiplicativity argument from its successor
@@ -62,8 +69,8 @@ namespace TauCeti.G2ShortRoot
 variable {R : Type u} [CommRing R]
 
 /-- The seven alternating matrices whose congruence transforms the special isogeny reads: the
-alternating matrix of the `j`-th distinguished index pair, joined at the middle index by the
-alternating matrix of the pair `(2, 4)`. -/
+alternating matrix of the $`j`-th distinguished index pair, joined at the middle index by the
+alternating matrix of the pair $`(2, 4)`. -/
 def isogenySource : Fin 7 → Matrix (Fin 7) (Fin 7) ℤ :=
   ![!![0, 1, 0, 0, 0, 0, 0;
       -1, 0, 0, 0, 0, 0, 0;
@@ -115,9 +122,10 @@ def isogenySource : Fin 7 → Matrix (Fin 7) (Fin 7) ℤ :=
       0, 0, 0, 0, 0, 0, 1;
       0, 0, 0, 0, 0, -1, 0]]
 
-/-- **The alternating matrices read by the special isogeny**: the `j`-th is the alternating matrix
-`e_p ∧ e_q` of the distinguished index pair `(p, q) = TauCeti.g2SpecialIsogenyPair j`, joined at
-the middle index `3` by the alternating matrix of the pair `(2, 4)`. -/
+/-- *The alternating matrices read by the special isogeny*: the {lean}`j`-th is the alternating
+matrix $`e_p \land e_q` of the distinguished index pair
+{forward_lean}`(p, q) = TauCeti.g2SpecialIsogenyPair j`, joined at the middle index $`3` by the
+alternating matrix of the pair $`(2, 4)`. -/
 theorem isogenySource_eq (j : Fin 7) :
     isogenySource j =
       Matrix.single (g2SpecialIsogenyPair j).1 (g2SpecialIsogenyPair j).2 1 -
@@ -137,8 +145,8 @@ theorem _root_.Matrix.g2CrossMap_isogenySource (j m : Fin 7) :
     decide +kernel
   rw [g2CrossMap_map, g2CrossMap_def, key j m, Int.cast_zero]
 
-/-- The linear functional the special isogeny reads on the `i`-th distinguished index pair: the
-entry there, diminished at the middle index by the entry at the pair `(0, 6)`. -/
+/-- The linear functional the special isogeny reads on the {lean}`i`-th distinguished index pair:
+the entry there, diminished at the middle index by the entry at the pair $`(0, 6)`. -/
 def isogenyProjection (i : Fin 7) : Matrix (Fin 7) (Fin 7) R →ₗ[R] R where
   toFun W := W (g2SpecialIsogenyPair i).1 (g2SpecialIsogenyPair i).2 - if i = 3 then W 0 6 else 0
   map_add' W V := by
@@ -154,7 +162,7 @@ theorem isogenyProjection_apply (i : Fin 7) (W : Matrix (Fin 7) (Fin 7) R) :
       W (g2SpecialIsogenyPair i).1 (g2SpecialIsogenyPair i).2 -
         if i = 3 then W 0 6 else 0 := (rfl)
 
-/-- The functionals and the alternating matrices `isogenySource` are dual to one another. -/
+/-- The functionals and the alternating matrices {name}`isogenySource` are dual to one another. -/
 @[simp]
 theorem isogenyProjection_isogenySource (i j : Fin 7) :
     isogenyProjection i ((isogenySource j).map (Int.cast : ℤ → R)) = if i = j then 1 else 0 := by
@@ -174,9 +182,9 @@ private theorem _root_.Matrix.apply_mul_isogenySource_mul_transpose
     simp [g2SpecialIsogenyColumn_def, pairMinor_eq, Matrix.mul_apply, Fin.sum_univ_seven,
       isogenySource, Matrix.transpose_apply] <;> ring
 
-/-- **The minor formula read by congruence.** The `(i, j)` entry of the special isogeny of `g` is
-the `i`-th functional applied to the congruence transform by `g` of the `j`-th alternating
-matrix. -/
+/-- *The minor formula read by congruence.* The $`(i, j)` entry of the special isogeny of {lean}`g`
+is the {lean}`i`-th functional applied to the congruence transform by {lean}`g` of the {lean}`j`-th
+alternating matrix. -/
 theorem _root_.Matrix.g2SpecialIsogeny_apply_eq (g : Matrix (Fin 7) (Fin 7) R) (i j : Fin 7) :
     g2SpecialIsogeny g i j =
       isogenyProjection i (g * (isogenySource j).map (Int.cast : ℤ → R) * gᵀ) := by
@@ -185,9 +193,9 @@ theorem _root_.Matrix.g2SpecialIsogeny_apply_eq (g : Matrix (Fin 7) (Fin 7) R) (
   · rw [apply_mul_isogenySource_mul_transpose]
   · rfl
 
-/-- Seven signed entries of a matrix, one for each matrix `crossBivector`. On an alternating
+/-- Seven signed entries of a matrix, one for each matrix {name}`crossBivector`. On an alternating
 matrix killed by the cross-product contraction in characteristic three these are its coordinates
-along the matrices `crossBivector`, which is the content of the splitting below; nothing is
+along the matrices {name}`crossBivector`, which is the content of the splitting below; nothing is
 claimed of them otherwise. -/
 private def isogenyKernelCoeff (a : Fin 7) : Matrix (Fin 7) (Fin 7) R →ₗ[R] R where
   toFun W := ![-W 1 2, W 1 3, W 2 3, W 0 6, W 3 4, W 3 5, -W 4 5] a
@@ -198,7 +206,7 @@ private def isogenyKernelCoeff (a : Fin 7) : Matrix (Fin 7) (Fin 7) R →ₗ[R] 
 private theorem isogenyKernelCoeff_apply (a : Fin 7) (W : Matrix (Fin 7) (Fin 7) R) :
     isogenyKernelCoeff a W = ![-W 1 2, W 1 3, W 2 3, W 0 6, W 3 4, W 3 5, -W 4 5] a := (rfl)
 
-/-- **The alternating matrices read by the special isogeny are alternating** over any commutative
+/-- *The alternating matrices read by the special isogeny are alternating* over any commutative
 ring. -/
 @[simp]
 theorem transpose_isogenySource_map (l : Fin 7) :
@@ -206,11 +214,12 @@ theorem transpose_isogenySource_map (l : Fin 7) :
   Matrix.transpose_map_of_transpose_eq_neg (Int.castRingHom R)
     (by revert l; decide +kernel)
 
-/-- **The splitting of the Lie algebra in characteristic three.** An alternating matrix killed by
-the cross-product contraction is the sum of its `isogenySource` part, read by the functionals
-`isogenyProjection`, and its short-root part, read by the coordinates `isogenyKernelCoeff`. So in
-characteristic three the alternating matrices killed by the contraction are spanned by the seven
-matrices `isogenySource` together with the seven matrices `crossBivector`. -/
+/-- *The splitting of the Lie algebra in characteristic three.* An alternating matrix killed by the
+cross-product contraction is the sum of its {name}`isogenySource` part, read by the functionals
+{name}`isogenyProjection`, and its short-root part, read by the coordinates
+{name}`isogenyKernelCoeff`. So in characteristic three the alternating matrices killed by the
+contraction are spanned by the seven matrices {name}`isogenySource` together with the seven matrices
+{name}`crossBivector`. -/
 private theorem eq_sum_isogenySource_add_sum_crossBivector [CharP R 3]
     {W : Matrix (Fin 7) (Fin 7) R}
     (hW : Wᵀ = -W) (hc : ∀ m, g2CrossMap W m = 0) :
@@ -272,9 +281,9 @@ private theorem eq_sum_isogenySource_add_sum_crossBivector [CharP R 3]
   · ring -- (4, 6)
   · ring -- (5, 6)
 
-/-- **The special isogeny is multiplicative in characteristic three** on matrices preserving the
-cross product, the left factor fixing the invariant dual form by congruence as well.
-Multiplicativity fails on the whole of `GL₇`: it is the two preservation hypotheses that make the
+/-- *The special isogeny is multiplicative in characteristic three* on matrices preserving the cross
+product, the left factor fixing the invariant dual form by congruence as well. Multiplicativity
+fails on the whole of $`\operatorname{GL}_7`: it is the two preservation hypotheses that make the
 quotient by the short-root ideal an invariant subquotient and so turn the minor formula into a
 homomorphism. Nothing here verifies those hypotheses for any particular matrix. -/
 theorem _root_.Matrix.g2SpecialIsogeny_mul [CharP R 3] {g h : Matrix (Fin 7) (Fin 7) R}

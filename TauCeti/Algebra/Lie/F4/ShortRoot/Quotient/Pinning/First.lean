@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.Lie.F4.ShortRoot.Quotient.Pinning.Basic
 
+set_option doc.verso true
+
 /-!
 # First-order pinning on the modular F4 quotient
 
@@ -15,8 +17,8 @@ short-root ideal with the corresponding columns for the reversed short roots on 
 
 ## References
 
-* R. Steinberg, *Endomorphisms of linear algebraic groups*, Memoirs AMS 80 (1968), §11.
-* R. W. Carter, *Simple Groups of Lie Type*, §12.3.
+* R. Steinberg, _Endomorphisms of linear algebraic groups_, Memoirs AMS 80 (1968), §11.
+* R. W. Carter, _Simple Groups of Lie Type_, §12.3.
 -/
 
 public section
@@ -85,8 +87,8 @@ private theorem f4ShortRootIdealFirstColumn_eq_zero_of_no_short_sum
     exact f4ShortRootIdealFirstColumn_eq_zero_of_short_add_short_eq_long k ⟨β, hβ⟩ δ hδlong hδroot
 
 /-- A surviving long-source first-order quotient edge is the matching first-order edge for the
-reversed short source on the short-root ideal. The target `γ` may have either length: for a short
-`γ` both columns vanish. -/
+reversed short source on the short-root ideal. The target {lean}`γ` may have either length: for a
+short {lean}`γ` both columns vanish. -/
 theorem f4ShortRootQuotientToIdealEquiv_firstColumn_eq_firstColumn_of_specialMap_add
     (k : Fin 4 ⊕ Fin 4) (β γ : Fin 48)
     (hk : f4Length (f4SignedSimpleRootIndex k) = 2) (hβ : f4Length β = 2)
@@ -287,7 +289,7 @@ private theorem f4ShortRootQuotientToIdealEquiv_firstColumn_cartan_of_long
   exact congrArg (fun c : ℤ => -(c : ZMod 2) •
     f4ModularRootVector (f4SignedSimpleRootIndex (isogenyReverse k))) hpair.symm
 
-/-- A long source has matching first-order quotient and ideal columns at coordinate `12`. -/
+/-- A long source has matching first-order quotient and ideal columns at coordinate $`12`. -/
 theorem f4ShortRootQuotientToIdealEquiv_firstColumn_twelve_of_long
     (k : Fin 4 ⊕ Fin 4)
     (hk : f4Length (f4SignedSimpleRootIndex k) = 2) :
@@ -304,7 +306,7 @@ theorem f4ShortRootQuotientToIdealEquiv_firstColumn_twelve_of_long
     exact f4ModularChevalleyBasis_longRootBasisCoordinate_twelve
   · exact coe_f4ShortRootLieIdealBasis_twelve
 
-/-- A long source has matching first-order quotient and ideal columns at coordinate `13`. -/
+/-- A long source has matching first-order quotient and ideal columns at coordinate $`13`. -/
 theorem f4ShortRootQuotientToIdealEquiv_firstColumn_thirteen_of_long
     (k : Fin 4 ⊕ Fin 4)
     (hk : f4Length (f4SignedSimpleRootIndex k) = 2) :

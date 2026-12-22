@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Lie.Graded
 
+set_option doc.verso true
+
 /-!
 # Transporting graded Lie brackets
 
@@ -14,9 +16,14 @@ Images and inverse images of homogeneous pieces under a Lie homomorphism retain 
 compatibility. These constructions do not assert a direct-sum decomposition: that requires
 additional hypotheses, such as homogeneity of the subalgebra or ideal being used.
 
-Adapted from `Mei/Algebra/Lie/Graded/{Hom,Map}.lean` in
-[Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`68536122a97fed8e87bc6870b9427151971b9ab2` (Apache 2.0).
+Adapted from
+[Mei/Algebra/Lie/Graded/Hom.lean](https://github.com/yuma-mizuno-lean/Mei/blob/68536122a97fed8e87bc6870b9427151971b9ab2/Mei/Algebra/Lie/Graded/Hom.lean)
+and
+[Mei/Algebra/Lie/Graded/Map.lean](https://github.com/yuma-mizuno-lean/Mei/blob/68536122a97fed8e87bc6870b9427151971b9ab2/Mei/Algebra/Lie/Graded/Map.lean)
+in [Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[68536122a97fed8e87bc6870b9427151971b9ab2][Mei-6853612] (Apache 2.0).
+
+[Mei-6853612]: https://github.com/yuma-mizuno-lean/Mei/tree/68536122a97fed8e87bc6870b9427151971b9ab2
 -/
 
 public section

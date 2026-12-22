@@ -9,17 +9,24 @@ public import Mathlib.Data.Nat.Choose.Sum
 public import TauCeti.Algebra.Lie.Current.Center
 public import TauCeti.Algebra.Lie.Current.ExtendedAffine.Completion
 public import TauCeti.RingTheory.PowerSeries.LinearTopology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The center of the completed extended enveloping algebra and center reduction
 
-Centrality in `Û'` is detected on `d̂` and `i(Û)` (`mem_center_extendedCompletedEnveloping_iff`).
-When `[D, x] = δ₁(x)`, `D' = d̂ - i(D)` is central (`shiftedDegreeElement_mem_center`),
-`PS₀ ≃ₐ[R] Û'` (`extendedCompletedRestrictedEquiv`), and `Z(Û') ≤ R[D']` implies `Z(Û) = ⊥`.
+Centrality in {forward_lean}`Û'` is detected on $`\hat{d}` and $`i(\hat{U})`
+({forward (full := TauCeti.CurrentAlgebra.mem_center_extendedCompletedEnveloping_iff)}`mem_center_extendedCompletedEnveloping_iff`).
+When $`[D, x] = \delta_1(x)`, $`D' = \hat{d} - i(D)` is central
+({forward (full := TauCeti.CurrentAlgebra.shiftedDegreeElement_mem_center)}`shiftedDegreeElement_mem_center`),
+an $`R`-algebra isomorphism $`\operatorname{PS}_0 \simeq \hat{U}'`
+({forward (full := TauCeti.CurrentAlgebra.extendedCompletedRestrictedEquiv)}`extendedCompletedRestrictedEquiv`),
+and $`Z(\hat{U}') \le R[D']` implies $`Z(\hat{U}) = \bot`.
 
 ## References
 
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, §4.3.2.
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, §4.3.2.
 -/
 
 public section
@@ -40,14 +47,15 @@ local notation "i" => completedToExtended Φ hΦ hΦs a
 local notation "d̂" => completedDegreeElement Φ hΦ hΦs a
 local notation "δ₁" => vectorFieldCompletedEnvelopingDerivation Φ hΦ hΦs a (HahnSeries.single 1 1)
 
-/-- **Centrality in `Û'` is detected on `d̂` and `Û`.** -/
+/-- *Centrality in $`\hat{U}'` is detected on $`\hat{d}` and $`\hat{U}`.* -/
 theorem mem_center_extendedCompletedEnveloping_iff {z : Û'} :
     z ∈ Subalgebra.center R Û' ↔ Commute d̂ z ∧ ∀ x : Û, Commute (i x) z := by
   rw [Subalgebra.mem_center_iff_forall_commute_of_topologicalClosure_adjoin_eq_top
     (topologicalClosure_adjoin_insert_completedDegreeElement_range_completedToExtended Φ hΦ hΦs a),
     Set.forall_mem_insert, Set.forall_mem_range]
 
-/-- `i x` is central in `Û'` iff `x` is central in `Û` and annihilated by `δ₁ = t d/dt`. -/
+/-- $`i(x)` is central in $`\hat{U}'` iff {lean}`x` is central in $`\hat{U}` and annihilated by
+$`\delta_1 = t d/dt`. -/
 theorem completedToExtended_mem_center_iff {x : Û} :
     i x ∈ Subalgebra.center R Û' ↔ x ∈ Subalgebra.center R Û ∧ (δ₁ : Module.End R Û) x = 0 := by
   rw [mem_center_extendedCompletedEnveloping_iff]
@@ -62,7 +70,8 @@ theorem completedToExtended_mem_center_iff {x : Û} :
 section ShiftedDegree
 
 variable (Φ hΦ hΦs a) in
-/-- **The shifted degree element** `D' = d̂ - i(D) ∈ Û'` associated to `D ∈ Û`. -/
+/-- *The shifted degree element* $`D' = \hat{d} - i(D) \in \hat{U}'` associated to $`D \in \hat{U}`.
+-/
 def shiftedDegreeElement (D : Û) : Û' := d̂ - i D
 
 variable (Φ hΦ hΦs a) in
@@ -112,7 +121,8 @@ theorem commute_completedDegreeElement_completedToExtended : Commute d̂ (i D) :
   rw [Commute, SemiconjBy, ← sub_eq_zero, completedDegreeElement_mul_completedToExtended_sub_mul,
     completedDegreeDerivation_eq_zero_of_commutator hD, map_zero]
 
-/-- **Centrality of the shifted degree element** `D' = d̂ - i(D)` when `[D, x] = δ₁(x)`. -/
+/-- *Centrality of the shifted degree element* $`D' = \hat{d} - i(D)` when $`[D, x] = \delta_1(x)`.
+-/
 theorem shiftedDegreeElement_mem_center : D' ∈ Subalgebra.center R Û' := by
   rw [mem_center_extendedCompletedEnveloping_iff]
   refine ⟨(Commute.refl d̂).sub_right (commute_completedDegreeElement_completedToExtended hD),
@@ -136,7 +146,7 @@ theorem mul_pow_mem_completedOrderLeftIdeal_of_commutator {n : ℕ} {x : Û} (hx
   Nat.rec (by simpa using hx) (fun k ih ↦ by
     rw [pow_succ, ← mul_assoc]; exact mul_mem_completedOrderLeftIdeal_of_commutator hD ih) k
 
-/-- Binomial expansion of `i(u) * (D')^j` in the basis of right powers of `d̂`. -/
+/-- Binomial expansion of $`i(u) \cdot (D')^j` in the basis of right powers of $`\hat{d}`. -/
 theorem completedToExtended_mul_shiftedDegreeElement_pow (u : Û) (j : ℕ) :
     i u * D' ^ j = ∑ r ∈ Finset.range (j + 1), i (u * (-D) ^ (j - r) * j.choose r) * d̂ ^ r := by
   have hc : Commute d̂ (i (-D)) :=
@@ -156,7 +166,7 @@ theorem completedDegreeCoeff_completedToExtended_mul_shiftedDegreeElement_pow (k
   simp only [completedDegreeCoeff_completedToExtended_mul_pow, Finset.sum_ite_eq',
     Finset.mem_range, Nat.lt_succ_iff]
 
-/-- Inverse binomial expansion of `i(u) * d̂^m` in powers of `D' = d̂ - i(D)`. -/
+/-- Inverse binomial expansion of $`i(u) \cdot \hat{d}^m` in powers of $`D' = \hat{d} - i(D)`. -/
 theorem completedToExtended_mul_completedDegreeElement_pow_eq_sum_shiftedDegreeElement (u : Û)
     (m : ℕ) :
     i u * d̂ ^ m = ∑ j ∈ Finset.range (m + 1), i (u * D ^ (m - j) * m.choose j) * D' ^ j := by
@@ -282,7 +292,8 @@ private theorem eval_invEvalFun (w : Û') : evalShifted hD (invEvalFun hD w) = w
         rw [Nat.add_sub_of_le (Nat.le_of_lt_succ (Finset.mem_range.1 hj))]
   rw [hdiag]; exact limπ_sum_coeff_eq w n M hM
 
-/-- **Restricted formal power series decomposition** `PS₀ ≃ₐ[R] Û'` via `C x ↦ i(x)`, `X ↦ D'`. -/
+/-- *Restricted formal power series decomposition* an $`R`-algebra isomorphism
+$`\operatorname{PS}_0 \simeq \hat{U}'` via $`C x \mapsto i(x)`, $`X \mapsto D'`. -/
 def extendedCompletedRestrictedEquiv : PS₀ ≃ₐ[R] Û' :=
   AlgEquiv.ofBijective (evalShifted hD)
     ⟨(injective_iff_map_eq_zero _).2 fun f hf ↦ Subtype.ext <| PowerSeries.ext fun j ↦ by
@@ -314,12 +325,13 @@ theorem extendedCompletedRestrictedEquiv_symm_shiftedDegreeElement :
     (extendedCompletedRestrictedEquiv hD).symm D' = X₀ :=
   AlgEquiv.symm_apply_eq _ |>.2 (extendedCompletedRestrictedEquiv_X hD).symm
 
-/-- `extendedCompletedRestrictedEquiv hD f ∈ Î'_n` iff every coefficient of `f` lies in `Î_n`. -/
+/-- {name}`extendedCompletedRestrictedEquiv` {lean}`hD` applied to {lean}`f` lies in $`\hat{I}'_n`
+iff every coefficient of {lean}`f` lies in $`\hat{I}_n`. -/
 theorem extendedCompletedRestrictedEquiv_mem_completedExtendedOrderLeftIdeal_iff {n : ℕ} {f : PS₀} :
     extendedCompletedRestrictedEquiv hD f ∈ Î' n ↔ ∀ j, PowerSeries.coeff j (f : Û⟦X⟧) ∈ Î n :=
   eval_mem_iff hD
 
-/-- **The image of `Û` and the scalar polynomials in `D'` intersect only in `R`.** -/
+/-- *The image of $`\hat{U}` and the scalar polynomials in $`D'` intersect only in {lean}`R`.* -/
 @[simp]
 theorem range_completedToExtended_inf_adjoin_shiftedDegreeElement :
     (i).range ⊓ Algebra.adjoin R {D'} = ⊥ := by
@@ -336,7 +348,8 @@ theorem range_completedToExtended_inf_adjoin_shiftedDegreeElement :
   rcases hmem with ⟨r, hr⟩; exact Algebra.mem_bot.2
     ⟨r, by simpa only [AlgEquiv.commutes, AlgEquiv.apply_symm_apply] using congrArg e hr⟩
 
-/-- **Center reduction from `Û'` to `Û`.** If `Z(Û') ≤ R[D']`, then `Z(Û) = ⊥`. -/
+/-- *Center reduction from $`\hat{U}'` to $`\hat{U}`.* If $`Z(\hat{U}') \le R[D']`, then
+$`Z(\hat{U}) = \bot`. -/
 theorem center_completedEnveloping_eq_bot_of_center_extended_le_adjoin
     (hZ : Subalgebra.center R Û' ≤ Algebra.adjoin R {D'}) : Subalgebra.center R Û = ⊥ := by
   let e := extendedCompletedRestrictedEquiv hD

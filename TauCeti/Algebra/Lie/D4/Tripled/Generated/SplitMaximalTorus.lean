@@ -7,16 +7,19 @@ module
 
 public import TauCeti.Algebra.Lie.D4.Tripled.Generated.MaximalTorus
 public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Maximal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A chosen split maximal torus of the generated tripled D₄ group
 
-Over every field, the generated tripled D₄ carrier has a chosen rank-four split maximal
-torus, with its coordinate map in the standard coordinates of `SplitMaximalTorus`.
-Its defining ideal is the existing weight-torus ideal. On points its parametrization is
-exactly the tripled weight-torus parametrization, after removing the universe lift from
-the four node indices. Maximality holds on every geometric fiber, not just among tori
-defined over the ground field.
+Over every field, the generated tripled D₄ carrier has a chosen rank-four split maximal torus, with
+its coordinate map in the standard coordinates of
+{forward_lean (ns := TauCeti.D4Tripled.Generated)}`SplitMaximalTorus`. Its defining ideal is the
+existing weight-torus ideal. On points its parametrization is exactly the tripled weight-torus
+parametrization, after removing the universe lift from the four node indices. Maximality holds on
+every geometric fiber, not just among tori defined over the ground field.
 
 The coordinate reindexing and its point equation work over arbitrary commutative rings;
 the chosen maximal torus is constructed only over fields, where the generated-carrier
@@ -24,15 +27,16 @@ comparison applies to every field extension.
 
 ## Main declarations
 
-* `TauCeti.D4Tripled.Generated.splitMaximalTorus`: the chosen split maximal torus over a field.
-* `TauCeti.D4Tripled.Generated.splitMaximalTorus_definingIdeal`: its closed subgroup is the
+* {forward}`TauCeti.D4Tripled.Generated.splitMaximalTorus`: the chosen split maximal torus over a
+  field.
+* {forward}`TauCeti.D4Tripled.Generated.splitMaximalTorus_definingIdeal`: its closed subgroup is the
   existing weight torus.
-* `TauCeti.D4Tripled.Generated.pointsMulEquiv_mapDomain_splitMaximalTorusCoordinateMap`:
+* {forward}`TauCeti.D4Tripled.Generated.pointsMulEquiv_mapDomain_splitMaximalTorusCoordinateMap`:
   its explicit matrix-valued parametrization.
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes* (2014), Definition 3.2.1 and Example 3.2.3.
+* B. Conrad, _Reductive Group Schemes_ (2014), Definition 3.2.1 and Example 3.2.3.
 * Geometric maximality uses the existing generated tripled D₄ weight-torus maximality
   and free-base-change comparison.
 -/
@@ -50,7 +54,7 @@ noncomputable section
 variable (R : Type u) [CommRing R]
 
 /-- Restriction to the generated weight torus in the standard rank-four coordinates used by
-`SplitMaximalTorus`. The only change of coordinates is the universe lift on node indices. -/
+{name}`SplitMaximalTorus`. The only change of coordinates is the universe lift on node indices. -/
 def splitMaximalTorusCoordinateMap : generatedCoordinateHopfAlgebra R ⟶
     (DiagonalizableGroup.coordinateRing R (SplitTorus.characterGroup (ULift.{u} (Fin 4)))).obj :=
   generatedWeightTorusCoordinateMap R ≫

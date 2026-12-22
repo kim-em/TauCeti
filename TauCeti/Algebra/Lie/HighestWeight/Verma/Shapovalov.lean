@@ -20,75 +20,90 @@ import TauCeti.Algebra.Lie.Weights.Sl2System
 import TauCeti.LinearAlgebra.RootSystem.Basic
 import TauCeti.LinearAlgebra.RootSystem.Weyl.Orbit.Basic
 import TauCeti.RingTheory.Polynomial.Pochhammer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Verma's theorem along a root of height two
 
-Let `L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field `K` of
-characteristic zero, `H` a splitting Cartan subalgebra, `b` a base of its root system and `ρ` the
-Weyl vector. **Verma's theorem** says that if `α` is a positive root and `⟨λ + ρ, α^∨⟩ = n` is a
-natural number, then the Verma module `M(λ)` contains a highest weight vector of weight
-`s_α · λ = λ - n α`. Since a nonzero map between Verma modules is injective, `M(s_α · λ)` then
-embeds in `M(λ)`; that consequence is not formalised here. For a simple root `αᵢ` the vector is
-`fᵢ^n · v_λ` (`TauCeti.isHighestWeightVector_pow_toEnd_vermaGenerator`). This file proves the
-existence of the highest weight vector for the roots `α = αᵢ + αⱼ` with
-`⟨αᵢ, αⱼ^∨⟩ = ⟨αⱼ, αᵢ^∨⟩ = -1`: the roots of height two of a simply laced root system, which
-together with the simple roots are all the positive roots in type `A₂`.
+Let $`L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field $`K` of
+characteristic zero, $`H` a splitting Cartan subalgebra, $`b` a base of its root system and $`\rho`
+the Weyl vector. *Verma's theorem* says that if $`\alpha` is a positive root and
+$`\langle \lambda + \rho, \alpha^\vee \rangle = n` is a natural number, then the Verma module
+$`M(\lambda)` contains a highest weight vector of weight
+$`s_\alpha \cdot \lambda = \lambda - n \alpha`. Since a nonzero map between Verma modules is
+injective, $`M(s_\alpha \cdot \lambda)` then embeds in $`M(\lambda)`; that consequence is not
+formalised here. For a simple root $`\alpha_i` the vector is $`f_i^n \cdot v_\lambda`
+({name (scope := "TauCeti.Algebra.Lie.HighestWeight.CentralCharacter.DotOrbit")}`TauCeti.isHighestWeightVector_pow_toEnd_vermaGenerator`).
+This file proves the existence of the highest weight vector for the roots
+$`\alpha = \alpha_i + \alpha_j` with
+$`\langle \alpha_i, \alpha_j^\vee \rangle = \langle \alpha_j, \alpha_i^\vee \rangle = -1`: the roots
+of height two of a simply laced root system, which together with the simple roots are all the
+positive roots in type $`A_2`.
 
 ## The Shapovalov vector
 
-For `x` and `y` in the root spaces of `-αᵢ` and `-αⱼ`, a scalar `c` and `n : ℕ`, the
-**Shapovalov vector** of a vector `v` is
+For $`x` and $`y` in the root spaces of $`-\alpha_i` and $`-\alpha_j`, a scalar $`c` and
+$`n : \mathbb{N}`, the *Shapovalov vector* of a vector $`v` is
 
-`θ(v) = ∑_{a + k = n} C(n, k) (c + 1) c ⋯ (c - k + 2) • y^a [x, y]^k x^a · v`
+$`\theta(v) = \sum_{a + k = n} C(n, k) (c + 1) c \cdots (c - k + 2) \cdot y^a [x, y]^k x^a \cdot v`
 
-(`TauCeti.shapovalovVector`), where the product of `k` factors is the falling factorial
-`descPochhammer`. Let `v` be a highest weight vector of weight `λ` and `c = ⟨λ, αⱼ^∨⟩`.
+({forward}`TauCeti.shapovalovVector`), where the product of $`k` factors is the falling factorial
+{name}`descPochhammer`. Let $`v` be a highest weight vector of weight $`\lambda` and
+$`c = \langle \lambda, \alpha_j^\vee \rangle`.
 
-* The root space of `αⱼ` kills `θ(v)` for every `n`: moving a raising operator of `αⱼ` to the
-  right produces two terms from each summand, and the coefficients are chosen so that they cancel
-  against those of the neighbouring summands.
-* The root space of `αᵢ` kills `θ(v)` when `n = ⟨λ, αᵢ^∨⟩ + ⟨λ, αⱼ^∨⟩ + 2`, which is
-  `⟨λ + ρ, α^∨⟩`.
-* The other simple root spaces commute with `x` and `y` and kill `v`, and the simple root spaces
+* The root space of $`\alpha_j` kills $`\theta(v)` for every $`n`: moving a raising operator of
+  $`\alpha_j` to the right produces two terms from each summand, and the coefficients are chosen so
+  that they cancel against those of the neighbouring summands.
+* The root space of $`\alpha_i` kills $`\theta(v)` when
+  $`n = \langle \lambda, \alpha_i^\vee \rangle + \langle \lambda, \alpha_j^\vee \rangle + 2`, which
+  is $`\langle \lambda + \rho, \alpha^\vee \rangle`.
+* The other simple root spaces commute with $`x` and $`y` and kill $`v`, and the simple root spaces
   generate the action of all positive root spaces
-  (`TauCeti.lie_eq_zero_of_mem_rootSpace_of_forall_mem_support`).
+  ({name}`TauCeti.lie_eq_zero_of_mem_rootSpace_of_forall_mem_support`).
 
-So for `n = ⟨λ + ρ, α^∨⟩` the vector `θ(v)`, when nonzero, is a highest weight vector of weight
-`λ - n α` (`TauCeti.isHighestWeightVector_shapovalovVector`). In the Verma module, `θ(v_λ)` is
-nonzero for nonzero `x` and `y`: under `U(n⁻) ≃ M(λ)` it is the image of an element of `U(n⁻)`
-whose term `y^n x^n` has PBW degree `2n` while the other terms have smaller degree. That element
-plays the role of the Shapovalov element of `α` (Humphreys, §4.12): an element of `U(n⁻)`,
-depending polynomially on `λ`, that takes `v_λ` to a highest weight vector on the hyperplane
-`⟨λ + ρ, α^∨⟩ = n`.
+So for $`n = \langle \lambda + \rho, \alpha^\vee \rangle` the vector $`\theta(v)`, when nonzero, is
+a highest weight vector of weight $`\lambda - n \alpha`
+({forward}`TauCeti.isHighestWeightVector_shapovalovVector`). In the Verma module,
+$`\theta(v_\lambda)` is nonzero for nonzero $`x` and $`y`: under $`U(n^-) \simeq M(\lambda)` it is
+the image of an element of $`U(n^-)` whose term $`y^n x^n` has PBW degree $`2n` while the other
+terms have smaller degree. That element plays the role of the Shapovalov element of $`\alpha`
+(Humphreys, §4.12): an element of $`U(n^-)`, depending polynomially on $`\lambda`, that takes
+$`v_\lambda` to a highest weight vector on the hyperplane
+$`\langle \lambda + \rho, \alpha^\vee \rangle = n`.
 
 ## Main definitions
 
-* `TauCeti.shapovalovVector`: the Shapovalov vector `θ(v)`.
+* {forward}`TauCeti.shapovalovVector`: the Shapovalov vector $`\theta(v)`.
 
 ## Main results
 
-* `TauCeti.lie_shapovalovVector_eq_zero_of_mem_rootSpace_fst` and
-  `TauCeti.lie_shapovalovVector_eq_zero_of_mem_rootSpace_snd`: the root space of `αᵢ` kills `θ(v)`
-  when `n = ⟨λ + ρ, α^∨⟩`, and the root space of `αⱼ` kills it for every `n`.
-* `TauCeti.isHighestWeightVector_shapovalovVector`: in any module, if `n = ⟨λ + ρ, α^∨⟩`, then
-  `θ(v)` is a highest weight vector of weight `λ - n (αᵢ + αⱼ)` when it is nonzero.
-* `TauCeti.shapovalovVector_vermaGenerator_eq_universalEnvelopingEquivVermaModule`: `θ(v_λ)` is
-  the image under `U(n⁻) ≃ M(λ)` of
-  `∑_{a + k = n} C(n, k) (c + 1) c ⋯ (c - k + 2) • y^a [x, y]^k x^a`.
-* `RootPairing.Base.shapovalovVector_vermaGenerator_ne_zero`: `θ(v_λ)` is nonzero in `M(λ)` for
-  nonzero `x` and `y`.
-* `TauCeti.isHighestWeightVector_shapovalovVector_vermaGenerator`: so, for nonzero `x` and `y` and
-  `n = ⟨λ + ρ, α^∨⟩`, `θ(v_λ)` is a highest weight vector of `M(λ)` of weight `λ - n (αᵢ + αⱼ)`.
-* `TauCeti.exists_isHighestWeightVector_dotAction_reflectionPerm`: **Verma's theorem** for
-  `α = αᵢ + αⱼ`, in the form of the existence of the highest weight vector: if `⟨λ + ρ, α^∨⟩` is a
-  natural number, then `M(λ)` contains a highest weight vector of weight `s_α · λ`.
+* {forward}`TauCeti.lie_shapovalovVector_eq_zero_of_mem_rootSpace_fst` and
+  {forward}`TauCeti.lie_shapovalovVector_eq_zero_of_mem_rootSpace_snd`: the root space of
+  $`\alpha_i` kills $`\theta(v)` when $`n = \langle \lambda + \rho, \alpha^\vee \rangle`, and the
+  root space of $`\alpha_j` kills it for every $`n`.
+* {forward}`TauCeti.isHighestWeightVector_shapovalovVector`: in any module, if
+  $`n = \langle \lambda + \rho, \alpha^\vee \rangle`, then $`\theta(v)` is a highest weight vector
+  of weight $`\lambda - n (\alpha_i + \alpha_j)` when it is nonzero.
+* {forward}`TauCeti.shapovalovVector_vermaGenerator_eq_universalEnvelopingEquivVermaModule`:
+  $`\theta(v_\lambda)` is the image under $`U(n^-) \simeq M(\lambda)` of
+  $`\sum_{a + k = n} C(n, k) (c + 1) c \cdots (c - k + 2) \cdot y^a [x, y]^k x^a`.
+* {forward}`RootPairing.Base.shapovalovVector_vermaGenerator_ne_zero`: $`\theta(v_\lambda)` is
+  nonzero in $`M(\lambda)` for nonzero $`x` and $`y`.
+* {forward}`TauCeti.isHighestWeightVector_shapovalovVector_vermaGenerator`: so, for nonzero $`x` and
+  $`y` and $`n = \langle \lambda + \rho, \alpha^\vee \rangle`, $`\theta(v_\lambda)` is a highest
+  weight vector of $`M(\lambda)` of weight $`\lambda - n (\alpha_i + \alpha_j)`.
+* {forward}`TauCeti.exists_isHighestWeightVector_dotAction_reflectionPerm`: *Verma's theorem* for
+  $`\alpha = \alpha_i + \alpha_j`, in the form of the existence of the highest weight vector: if
+  $`\langle \lambda + \rho, \alpha^\vee \rangle` is a natural number, then $`M(\lambda)` contains a
+  highest weight vector of weight $`s_\alpha \cdot \lambda`.
 
 ## References
 
-* D.-N. Verma, *Structure of certain induced representations of complex semisimple Lie algebras*,
+* D.-N. Verma, _Structure of certain induced representations of complex semisimple Lie algebras_,
   Bull. Amer. Math. Soc. 74 (1968), 160--166.
-* J. E. Humphreys, *Representations of Semisimple Lie Algebras in the BGG Category `O`*, GSM 94,
+* J. E. Humphreys, _Representations of Semisimple Lie Algebras in the BGG Category $`O`_, GSM 94,
   §4.6 and §4.12.
 -/
 
@@ -107,10 +122,10 @@ section Generic
 variable {R : Type*} {L : Type*} {M : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
   [AddCommGroup M] [Module R M] [LieRingModule L M] [LieModule R L M]
 
-/-- **The Shapovalov vector of a pair of lowering operators.** For `f₁ f₂ : L`, a scalar `c`, a
-natural number `n` and a vector `v`, this is
-`∑_{a + k = n} C(n, k) (c + 1) c ⋯ (c - k + 2) • f₂^a [f₁, f₂]^k f₁^a v`,
-where `(c + 1) c ⋯ (c - k + 2)` is the falling factorial `descPochhammer`. -/
+/-- *The Shapovalov vector of a pair of lowering operators.* For $`f_1 f_2 : L`, a scalar {lean}`c`,
+a natural number {lean}`n` and a vector {lean}`v`, this is
+$`\sum_{a + k = n} C(n, k) (c + 1) c \cdots (c - k + 2) \cdot f_2^a [f_1, f_2]^k f_1^a v`, where
+$`(c + 1) c \cdots (c - k + 2)` is the falling factorial {name}`descPochhammer`. -/
 noncomputable def shapovalovVector (f₁ f₂ : L) (c : R) (n : ℕ) (v : M) : M :=
   ∑ p ∈ antidiagonal n, ((n.choose p.2 : R) * (descPochhammer R p.2).eval (c + 1)) •
     ((toEnd R L M f₂) ^ p.1) (((toEnd R L M ⁅f₁, f₂⁆) ^ p.2) (((toEnd R L M f₁) ^ p.1) v))
@@ -148,8 +163,8 @@ theorem shapovalovVector_smul (f₁ f₂ : L) (c t : R) (n : ℕ) (v : M) :
     shapovalovVector f₁ f₂ c n (t • v) = t • shapovalovVector f₁ f₂ c n v := by
   simp only [shapovalovVector, map_smul, smul_sum, smul_comm t]
 
-/-- **The Shapovalov vector is homogeneous of degree `n` in the first operator**: rescaling `f₁`
-by `t` rescales the Shapovalov vector of length `n` by `t ^ n`. -/
+/-- *The Shapovalov vector is homogeneous of degree {lean}`n` in the first operator*: rescaling
+{lean}`f₁` by {lean}`t` rescales the Shapovalov vector of length {lean}`n` by $`t^n`. -/
 @[simp]
 theorem shapovalovVector_smul_left (t : R) (f₁ f₂ : L) (c : R) (n : ℕ) (v : M) :
     shapovalovVector (t • f₁) f₂ c n v = t ^ n • shapovalovVector f₁ f₂ c n v := by
@@ -158,8 +173,8 @@ theorem shapovalovVector_smul_left (t : R) (f₁ f₂ : L) (c : R) (n : ℕ) (v 
   rw [← mem_antidiagonal.mp hp, pow_add]
   module
 
-/-- **The Shapovalov vector is homogeneous of degree `n` in the second operator**: rescaling `f₂`
-by `t` rescales the Shapovalov vector of length `n` by `t ^ n`. -/
+/-- *The Shapovalov vector is homogeneous of degree {lean}`n` in the second operator*: rescaling
+{lean}`f₂` by {lean}`t` rescales the Shapovalov vector of length {lean}`n` by $`t^n`. -/
 @[simp]
 theorem shapovalovVector_smul_right (t : R) (f₁ f₂ : L) (c : R) (n : ℕ) (v : M) :
     shapovalovVector f₁ (t • f₂) c n v = t ^ n • shapovalovVector f₁ f₂ c n v := by
@@ -182,15 +197,17 @@ theorem shapovalovVector_zero_right (f₁ : L) (c : R) (n : ℕ) (v : M) :
   simpa only [zero_smul, zero_pow (Nat.succ_ne_zero n)] using
     shapovalovVector_smul_right (0 : R) f₁ 0 c (n + 1) v
 
-/-- **Morphisms of Lie modules commute with Shapovalov vectors**: `φ (θ(v)) = θ(φ v)`. -/
+/-- *Morphisms of Lie modules commute with Shapovalov vectors*:
+$`\varphi (\theta(v)) = \theta(\varphi v)`. -/
 @[simp]
 theorem _root_.LieModuleHom.map_shapovalovVector {N : Type*} [AddCommGroup N] [Module R N]
     [LieRingModule L N] [LieModule R L N] (φ : M →ₗ⁅R,L⁆ N) (f₁ f₂ : L) (c : R) (n : ℕ)
     (v : M) : φ (shapovalovVector f₁ f₂ c n v) = shapovalovVector f₁ f₂ c n (φ v) := by
   simp only [shapovalovVector, map_sum, map_smul, ← toEnd_pow_apply_map]
 
-/-- **The weight of the Shapovalov vector.** If an element `h` acts on `f₁`, `f₂` and `v` by the
-scalars `s₁`, `s₂` and `μ`, then it acts on the Shapovalov vector by `μ + n (s₁ + s₂)`. -/
+/-- *The weight of the Shapovalov vector.* If an element {lean}`h` acts on {lean}`f₁`, {lean}`f₂`
+and {lean}`v` by the scalars {lean}`s₁`, {lean}`s₂` and {lean}`μ`, then it acts on the Shapovalov
+vector by $`\mu + n (s_1 + s_2)`. -/
 theorem lie_shapovalovVector_eq_smul {h f₁ f₂ : L} {v : M} {μ s₁ s₂ : R} (c : R)
     (n : ℕ) (hv : ⁅h, v⁆ = μ • v) (h₁ : ⁅h, f₁⁆ = s₁ • f₁) (h₂ : ⁅h, f₂⁆ = s₂ • f₂) :
     ⁅h, shapovalovVector f₁ f₂ c n v⁆ = (μ + n * (s₁ + s₂)) • shapovalovVector f₁ f₂ c n v := by
@@ -206,7 +223,7 @@ theorem lie_shapovalovVector_eq_smul {h f₁ f₂ : L} {v : M} {μ s₁ s₂ : R
   push_cast
   ring
 
-/-- **An element commuting with both operators and killing `v` kills the Shapovalov vector.** -/
+/-- *An element commuting with both operators and killing {lean}`v` kills the Shapovalov vector.* -/
 theorem lie_shapovalovVector_eq_zero_of_lie_eq_zero {e f₁ f₂ : L} {v : M} (c : R)
     (n : ℕ) (h₁ : ⁅e, f₁⁆ = 0) (h₂ : ⁅e, f₂⁆ = 0) (hv : ⁅e, v⁆ = 0) :
     ⁅e, shapovalovVector f₁ f₂ c n v⁆ = 0 := by
@@ -258,7 +275,7 @@ private theorem lie_snd_pow_toEnd {e₂ f₁ f₂ h₂ : L} {v : M} {c₂ : R}
   simp only [map_zero, zero_add, map_smul, map_neg, smul_neg]
   module
 
-/-- The raising operator of the first root kills the Shapovalov vector when `n = c₁ + c₂ + 2`. -/
+/-- The raising operator of the first root kills the Shapovalov vector when $`n = c_1 + c_2 + 2`. -/
 private theorem lie_shapovalovVector_eq_zero_fst {e₁ f₁ f₂ h₁ : L} {v : M} {c₁ c₂ : R} {n : ℕ}
     (hef : ⁅e₁, f₁⁆ = h₁) (hhf : ⁅h₁, f₁⁆ = (-2 : R) • f₁) (he₁f₂ : ⁅e₁, f₂⁆ = 0)
     (hhf₂ : ⁅h₁, f₂⁆ = f₂) (hf₂z : ⁅f₂, ⁅f₁, f₂⁆⁆ = 0) (hv : ⁅h₁, v⁆ = c₁ • v)
@@ -320,9 +337,10 @@ variable {K : Type u} {L : Type v} [Field K] [CharZero K] [LieRing L] [LieAlgebr
   {M : Type w} [AddCommGroup M] [Module K M] [LieRingModule L M] [LieModule K L M]
   {b : (IsKilling.rootSystem H).Base}
 
-/-- For distinct simple roots `αᵢ` and `αⱼ` and a nonzero `x` in the root space of `-αᵢ`, each
-vector `e` of the root space of `αᵢ` is a multiple of a vector `e₀` there with `⁅e₀, x⁆ = αᵢ^∨`,
-and `e₀` commutes with the root space of `-αⱼ`. -/
+/-- For distinct simple roots $`\alpha_i` and $`\alpha_j` and a nonzero {lean}`x` in the root space
+of $`-\alpha_i`, each vector {lean}`e` of the root space of $`\alpha_i` is a multiple of a vector
+$`e_0` there with $`[e_0, x] = \alpha_i^\vee`, and $`e_0` commutes with the root space of
+$`-\alpha_j`. -/
 private theorem exists_lie_eq_coroot_lie_eq_zero {i j : H.root} (hi : i ∈ b.support)
     (hj : j ∈ b.support) (hij : i ≠ j) {x y e : L}
     (hx : x ∈ rootSpace H ((-(i : Weight K H L) : Weight K H L) : H → K)) (hx0 : x ≠ 0)
@@ -338,10 +356,13 @@ private theorem exists_lie_eq_coroot_lie_eq_zero {i j : H.root} (hi : i ∈ b.su
 
 variable {lam : Dual K H} {v : M} {i j : H.root} {x y : L}
 
-/-- **The root space of `αᵢ` kills the Shapovalov vector on the hyperplane.** Let `αᵢ` and `αⱼ` be
-simple roots with `⟨αᵢ, αⱼ^∨⟩ = ⟨αⱼ, αᵢ^∨⟩ = -1`, let `x` and `y` be vectors of the root spaces
-of `-αᵢ` and `-αⱼ`, and let `v` be a highest weight vector of weight `lam`. If
-`n = ⟨lam, αᵢ^∨⟩ + ⟨lam, αⱼ^∨⟩ + 2`, the root space of `αᵢ` kills the Shapovalov vector. -/
+/-- *The root space of $`\alpha_i` kills the Shapovalov vector on the hyperplane.* Let $`\alpha_i`
+and $`\alpha_j` be simple roots with
+$`\langle \alpha_i, \alpha_j^\vee \rangle = \langle \alpha_j, \alpha_i^\vee \rangle = -1`, let
+{lean}`x` and {lean}`y` be vectors of the root spaces of $`-\alpha_i` and $`-\alpha_j`, and let
+{lean}`v` be a highest weight vector of weight {lean}`lam`. If
+$`n = \langle \mathrm{lam}, \alpha_i^\vee \rangle + \langle \mathrm{lam}, \alpha_j^\vee \rangle + 2`,
+the root space of $`\alpha_i` kills the Shapovalov vector. -/
 theorem lie_shapovalovVector_eq_zero_of_mem_rootSpace_fst
     (hv : IsHighestWeightVector b lam v) (hi : i ∈ b.support) (hj : j ∈ b.support)
     (hij : (IsKilling.rootSystem H).pairing i j = -1)
@@ -367,9 +388,11 @@ theorem lie_shapovalovVector_eq_zero_of_mem_rootSpace_fst
     (hv.lie_eq_smul _) (hv.lie_eq_zero_of_mem_rootSpace hpos he₁)
     (c₂ := lam ((IsKilling.rootSystem H).coroot j)) hn.symm, smul_zero]
 
-/-- **The root space of `αⱼ` kills the Shapovalov vector.** Let `αᵢ` and `αⱼ` be simple roots
-with `⟨αᵢ, αⱼ^∨⟩ = ⟨αⱼ, αᵢ^∨⟩ = -1`, let `x` and `y` be vectors of the root spaces of `-αᵢ` and
-`-αⱼ`, and let `v` be a highest weight vector of weight `lam`. Then the root space of `αⱼ` kills
+/-- *The root space of $`\alpha_j` kills the Shapovalov vector.* Let $`\alpha_i` and $`\alpha_j` be
+simple roots with
+$`\langle \alpha_i, \alpha_j^\vee \rangle = \langle \alpha_j, \alpha_i^\vee \rangle = -1`, let
+{lean}`x` and {lean}`y` be vectors of the root spaces of $`-\alpha_i` and $`-\alpha_j`, and let
+{lean}`v` be a highest weight vector of weight {lean}`lam`. Then the root space of $`\alpha_j` kills
 the Shapovalov vector of every length. -/
 theorem lie_shapovalovVector_eq_zero_of_mem_rootSpace_snd
     (hv : IsHighestWeightVector b lam v) (hi : i ∈ b.support) (hj : j ∈ b.support)
@@ -393,11 +416,14 @@ theorem lie_shapovalovVector_eq_zero_of_mem_rootSpace_snd
     (lie_lie_eq_zero_of_pairing_eq_neg_one hi hj hji hx hy) (hv.lie_eq_smul _)
     (hv.lie_eq_zero_of_mem_rootSpace hpos he₂), smul_zero]
 
-/-- **Verma's theorem along `αᵢ + αⱼ`, in any module.** Let `αᵢ` and `αⱼ` be simple roots with
-`⟨αᵢ, αⱼ^∨⟩ = ⟨αⱼ, αᵢ^∨⟩ = -1`, let `x` and `y` be vectors of the root spaces of `-αᵢ` and
-`-αⱼ`, and let `v` be a highest weight vector of weight `lam` with
-`⟨lam, αᵢ^∨⟩ + ⟨lam, αⱼ^∨⟩ + 2 = n`. Then the Shapovalov vector, when nonzero, is a highest weight
-vector of weight `lam - n (αᵢ + αⱼ)`. -/
+/-- *Verma's theorem along $`\alpha_i + \alpha_j`, in any module.* Let $`\alpha_i` and $`\alpha_j`
+be simple roots with
+$`\langle \alpha_i, \alpha_j^\vee \rangle = \langle \alpha_j, \alpha_i^\vee \rangle = -1`, let
+{lean}`x` and {lean}`y` be vectors of the root spaces of $`-\alpha_i` and $`-\alpha_j`, and let
+{lean}`v` be a highest weight vector of weight {lean}`lam` with
+$`\langle \mathrm{lam}, \alpha_i^\vee \rangle + \langle \mathrm{lam}, \alpha_j^\vee \rangle + 2 = n`.
+Then the Shapovalov vector, when nonzero, is a highest weight vector of weight
+$`\mathrm{lam} - n (\alpha_i + \alpha_j)`. -/
 theorem isHighestWeightVector_shapovalovVector (hv : IsHighestWeightVector b lam v)
     (hi : i ∈ b.support) (hj : j ∈ b.support) (hij : (IsKilling.rootSystem H).pairing i j = -1)
     (hji : (IsKilling.rootSystem H).pairing j i = -1)
@@ -437,9 +463,10 @@ section Verma
 variable (b lam)
 
 variable {b lam} in
-/-- **The Shapovalov vector of the canonical generator in `U(n⁻)`**: for `x` and `y` in the negative
-nilradical, `θ(v_lam)` is the image under `U(n⁻) ≃ M(lam)` of
-`∑_{a + k = n} C(n, k) (c + 1) c ⋯ (c - k + 2) • y^a [x, y]^k x^a`. -/
+/-- *The Shapovalov vector of the canonical generator in $`U(n^-)`*: for {lean}`x` and {lean}`y` in
+the negative nilradical, $`\theta(v_{\mathrm{lam}})` is the image under
+$`U(n^-) \simeq M(\mathrm{lam})` of
+$`\sum_{a + k = n} C(n, k) (c + 1) c \cdots (c - k + 2) \cdot y^a [x, y]^k x^a`. -/
 theorem shapovalovVector_vermaGenerator_eq_universalEnvelopingEquivVermaModule
     (hx : x ∈ negativeNilradical H b) (hy : y ∈ negativeNilradical H b) (c : K) (n : ℕ) :
     shapovalovVector x y c n (vermaGenerator b lam) =
@@ -457,10 +484,10 @@ theorem shapovalovVector_vermaGenerator_eq_universalEnvelopingEquivVermaModule
     universalEnvelopingEquivVermaModule_ι_pow_mul, universalEnvelopingEquivVermaModule_ι_pow_mul,
     universalEnvelopingEquivVermaModule_one, LieSubalgebra.coe_bracket]
 
-/-- **The Shapovalov vector of the canonical generator of a Verma module is nonzero**, for nonzero
-`x` and `y` in the negative nilradical: through the freeness `U(n⁻) ≃ M(lam)` it is the image of
-an element of `U(n⁻)` whose term `y^n x^n` has PBW degree `2n` while all other terms have smaller
-degree. -/
+/-- *The Shapovalov vector of the canonical generator of a Verma module is nonzero*, for nonzero
+{lean}`x` and {lean}`y` in the negative nilradical: through the freeness
+$`U(n^-) \simeq M(\mathrm{lam})` it is the image of an element of $`U(n^-)` whose term $`y^n x^n`
+has PBW degree $`2n` while all other terms have smaller degree. -/
 theorem _root_.RootPairing.Base.shapovalovVector_vermaGenerator_ne_zero
     (hx : x ∈ negativeNilradical H b) (hy : y ∈ negativeNilradical H b) (hx0 : x ≠ 0)
     (hy0 : y ≠ 0) (c : K) (n : ℕ) :
@@ -474,10 +501,13 @@ theorem _root_.RootPairing.Base.shapovalovVector_vermaGenerator_ne_zero
 
 variable {b lam}
 
-/-- **Verma's theorem along `αᵢ + αⱼ`.** Let `αᵢ` and `αⱼ` be simple roots with
-`⟨αᵢ, αⱼ^∨⟩ = ⟨αⱼ, αᵢ^∨⟩ = -1` and let `n = ⟨lam, αᵢ^∨⟩ + ⟨lam, αⱼ^∨⟩ + 2` be a natural number.
-For nonzero `x` and `y` in the root spaces of `-αᵢ` and `-αⱼ`, the Shapovalov vector of the
-canonical generator is a highest weight vector of `M(lam)` of weight `lam - n (αᵢ + αⱼ)`. -/
+/-- *Verma's theorem along $`\alpha_i + \alpha_j`.* Let $`\alpha_i` and $`\alpha_j` be simple roots
+with $`\langle \alpha_i, \alpha_j^\vee \rangle = \langle \alpha_j, \alpha_i^\vee \rangle = -1` and
+let
+$`n = \langle \mathrm{lam}, \alpha_i^\vee \rangle + \langle \mathrm{lam}, \alpha_j^\vee \rangle + 2`
+be a natural number. For nonzero {lean}`x` and {lean}`y` in the root spaces of $`-\alpha_i` and
+$`-\alpha_j`, the Shapovalov vector of the canonical generator is a highest weight vector of
+$`M(\mathrm{lam})` of weight $`\mathrm{lam} - n (\alpha_i + \alpha_j)`. -/
 theorem isHighestWeightVector_shapovalovVector_vermaGenerator (hi : i ∈ b.support)
     (hj : j ∈ b.support) (hij : (IsKilling.rootSystem H).pairing i j = -1)
     (hji : (IsKilling.rootSystem H).pairing j i = -1)
@@ -495,10 +525,12 @@ theorem isHighestWeightVector_shapovalovVector_vermaGenerator (hi : i ∈ b.supp
       (mem_negativeNilradical_of_mem_rootSpace H b (neg_mem_negRoots_of_mem_posRoots b
         (support_subset_posRoots (IsKilling.rootSystem H) b hj)) hy) hx0 hy0 _ _
 
-/-- **Verma's theorem for the reflection in `αᵢ + αⱼ`.** Let `αᵢ` and `αⱼ` be simple roots with
-`⟨αᵢ, αⱼ^∨⟩ = ⟨αⱼ, αᵢ^∨⟩ = -1`, so that `α = sᵢ αⱼ = αᵢ + αⱼ` is a root. If
-`⟨lam + ρ, α^∨⟩` is a natural number, then `M(lam)` contains a highest weight vector of weight
-`s_α · lam`. -/
+/-- *Verma's theorem for the reflection in $`\alpha_i + \alpha_j`.* Let $`\alpha_i` and $`\alpha_j`
+be simple roots with
+$`\langle \alpha_i, \alpha_j^\vee \rangle = \langle \alpha_j, \alpha_i^\vee \rangle = -1`, so that
+$`\alpha = s_i \alpha_j = \alpha_i + \alpha_j` is a root. If
+$`\langle \mathrm{lam} + \rho, \alpha^\vee \rangle` is a natural number, then $`M(\mathrm{lam})`
+contains a highest weight vector of weight $`s_\alpha \cdot \mathrm{lam}`. -/
 theorem exists_isHighestWeightVector_dotAction_reflectionPerm (hi : i ∈ b.support)
     (hj : j ∈ b.support) (hij : (IsKilling.rootSystem H).pairing i j = -1)
     (hji : (IsKilling.rootSystem H).pairing j i = -1) {n : ℕ}

@@ -17,6 +17,8 @@ import scripts.DocRoles
 
 set_option doc.verso true
 
+set_option doc.verso true
+
 /-!
 # The generic full-Cartan Lie carrier
 
@@ -47,7 +49,7 @@ public section
 
 namespace TauCeti
 
-/-- *Generic full-Cartan Lie carrier* {lean}`Y × (Φ →₀ ℤ)` combining an abelian Cartan group
+/-- _Generic full-Cartan Lie carrier_ {lean}`Y × (Φ →₀ ℤ)` combining an abelian Cartan group
 {lean}`Y` with one free {lean}`ℤ`-line for each root index in {lean}`Φ`. -/
 @[expose] def FullCartan (Y Φ : Type*) : Type _ := Y × (Φ →₀ ℤ)
 
@@ -106,10 +108,9 @@ private noncomputable def rootPart (rb : Φ → Φ → FullCartan Y Φ) :
   Finsupp.linearCombination ℤ fun a ↦ Finsupp.linearCombination ℤ fun b ↦ rb a b
 
 /--
-*The {lean}`ℤ`-bilinear bracket on {lean}`FullCartan Y Φ`* determined by root weights
+_The {lean}`ℤ`-bilinear bracket on {lean}`FullCartan Y Φ`_ determined by root weights
 {lean}`w : Φ → Y →ₗ[ℤ] ℤ` and a root-generator bracket {lean}`rb : Φ → Φ → FullCartan Y Φ`:
-$$`[H_y, H_z] = 0, \quad [H_y, e_b] = w_b(y)\, e_b, \quad [e_a, H_z] = -w_a(z)\, e_a, \quad
-[e_a, e_b] = \mathrm{rb}(a, b).`
+$$`[H_y, H_z] = 0, \quad [H_y, e_b] = w_b(y)\, e_b, \quad [e_a, H_z] = -w_a(z)\, e_a, \quad [e_a, e_b] = \mathrm{rb}(a, b).`
 -/
 noncomputable def bracketBilin (w : Φ → Y →ₗ[ℤ] ℤ) (rb : Φ → Φ → FullCartan Y Φ) :
     FullCartan Y Φ →ₗ[ℤ] FullCartan Y Φ →ₗ[ℤ] FullCartan Y Φ :=
@@ -191,7 +192,7 @@ private theorem jacobi_gen_gen (u v : Y ⊕ Φ) (z : FullCartan Y Φ) :
   simpa using congr($key z)
 
 /--
-*Generator reduction for the Jacobi identity on {lean}`FullCartan Y Φ`.* The bracket
+_Generator reduction for the Jacobi identity on {lean}`FullCartan Y Φ`._ The bracket
 {lean}`bracketBilin w rb` satisfies the Jacobi identity once {lean}`rb` is antisymmetric, each
 $`\mathrm{rb}(a, b)` has weight $`w_a + w_b` under every Cartan generator, and the Jacobi identity
 holds on every triple of root generators.
@@ -238,7 +239,7 @@ variable {M : Type*} [AddCommGroup M] (e : M ≃ₗ[ℤ] Y × (Φ →₀ ℤ)) (
 
 open Classical in
 /--
-*Scalar-extension coordinates* of a {lean}`ℤ`-module {lean}`M` with full-Cartan coordinates
+_Scalar-extension coordinates_ of a {lean}`ℤ`-module {lean}`M` with full-Cartan coordinates
 {lean}`e : M ≃ₗ[ℤ] Y × (Φ →₀ ℤ)`. The first factor is the scalar extension {lean}`A ⊗[ℤ] Y` of the
 whole Cartan group, with no chosen splitting, and the second records one coefficient in
 {lean}`A` for each root index.

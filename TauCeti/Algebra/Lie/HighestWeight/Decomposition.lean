@@ -13,96 +13,108 @@ public import TauCeti.Algebra.Lie.Weights.FormalCharacter
 import TauCeti.Algebra.Lie.HighestWeight.CompleteReducibility
 import TauCeti.Algebra.Lie.HighestWeight.Irreducible
 import TauCeti.Algebra.Lie.Submodule.Decomposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The packaged isotypic decomposition `M ≅ ⨁ L(λ)^{m λ}`
+# The packaged isotypic decomposition $`M \cong \bigoplus L(\lambda)^{m(\lambda)}`
 
-Let `L` be a finite-dimensional Lie algebra with non-degenerate Killing form over an algebraically
-closed field of characteristic zero, let `H` be a Cartan subalgebra and `b` a base of its root
-system. Weyl's theorem decomposes a finite-dimensional `L`-module `M` into irreducible Lie
-submodules, and `LieModule.isotypicMultiplicity` counts how many of them lie in a given
+Let $`L` be a finite-dimensional Lie algebra with non-degenerate Killing form over an algebraically
+closed field of characteristic zero, let $`H` be a Cartan subalgebra and $`b` a base of its root
+system. Weyl's theorem decomposes a finite-dimensional $`L`-module $`M` into irreducible Lie
+submodules, and {name}`LieModule.isotypicMultiplicity` counts how many of them lie in a given
 isomorphism class, independently of the decomposition. This file assembles the two into the single
 statement a consumer wants:
 
-`M ≃ₗ⁅K,L⁆ ⨁ (λ, k), L(λ)`,
+$`M \simeq_{K,L} \bigoplus_{(\lambda, k)} L(\lambda)`,
 
-the sum being over pairs of a dominant integral weight `λ` and a counter `k` in
-`Fin (m λ)`, where `m λ` is the multiplicity of `L(λ)` in `M`
-(`TauCeti.nonempty_lieModuleEquiv_directSum_irreducibleQuotient`). Only finitely many
+the sum being over pairs of a dominant integral weight $`\lambda` and a counter $`k` in
+$`\operatorname{Fin}(m(\lambda))`, where $`m(\lambda)` is the multiplicity of $`L(\lambda)` in $`M`
+({forward}`TauCeti.nonempty_lieModuleEquiv_directSum_irreducibleQuotient`). Only finitely many
 multiplicities are nonzero, so all but finitely many summands are indexed by the empty type.
-Consequently two finite-dimensional modules containing every `L(λ)` equally often are equivalent,
-their packaged decompositions being the same direct sum
-(`TauCeti.nonempty_lieModuleEquiv_iff_forall_isotypicMultiplicity_irreducibleQuotient_eq`).
+Consequently two finite-dimensional modules containing every $`L(\lambda)` equally often are
+equivalent, their packaged decompositions being the same direct sum
+({forward}`TauCeti.nonempty_lieModuleEquiv_iff_forall_isotypicMultiplicity_irreducibleQuotient_eq`).
 
-The companion statement `LieModule.nonempty_lieModuleEquiv_isotypicComponent` of
-`TauCeti/Algebra/Lie/UniversalEnveloping/Multiplicity.lean` decomposes one isotypic component as a
-power `S^{⊕ m}` of a single irreducible. It is not what proves the theorem below: the proof does not
-decompose `M` into its isotypic components, but regroups the decomposition into irreducibles
-directly.
+The companion statement
+{name (scope := "TauCeti.Algebra.Lie.UniversalEnveloping.Multiplicity")}`LieModule.nonempty_lieModuleEquiv_isotypicComponent`
+of {module -checked}`TauCeti.Algebra.Lie.UniversalEnveloping.Multiplicity` decomposes one isotypic
+component as a power $`S^{\oplus m}` of a single irreducible. It is not what proves the theorem
+below: the proof does not decompose $`M` into its isotypic components, but regroups the
+decomposition into irreducibles directly.
 
 ## The argument
 
-Each irreducible summand `N i` of a decomposition of `M` carries a highest weight vector of a
-dominant integral weight `c i`, and two irreducible modules with highest weight vectors of the same
-weight are equivalent, so `N i ≃ L(c i)`
-(`TauCeti.exists_isDominantIntegral_nonempty_lieModuleEquiv_irreducibleQuotient`). Regrouping the
-decomposition by the label `c` is `DirectSum.nonempty_lieModuleEquiv_sigma_of_isInternal`, and what
-it asks for is that the fibre of `c` over `λ` have exactly `m λ` elements. That is
-`TauCeti.natCard_eq_isotypicMultiplicity_irreducibleQuotient`, and it splits in two.
+Each irreducible summand $`N(i)` of a decomposition of $`M` carries a highest weight vector of a
+dominant integral weight $`c(i)`, and two irreducible modules with highest weight vectors of the
+same weight are equivalent, so $`N i \simeq L(c i)`
+({name}`TauCeti.exists_isDominantIntegral_nonempty_lieModuleEquiv_irreducibleQuotient`). Regrouping
+the decomposition by the label $`c` is
+{name}`DirectSum.nonempty_lieModuleEquiv_sigma_of_isInternal`, and what it asks for is that the
+fibre of $`c` over $`\lambda` have exactly $`m(\lambda)` elements. That is
+{forward}`TauCeti.natCard_eq_isotypicMultiplicity_irreducibleQuotient`, and it splits in two.
 
-`L(λ)` is irreducible, and finite-dimensional because `λ` is dominant integral, so
-`LieModule.isotypicMultiplicity_eq_ncard_of_isInternal` counts the summands equivalent to it; those
-are exactly the summands labelled `λ`, by the classification of the irreducible highest weight
-modules.
+$`L(\lambda)` is irreducible, and finite-dimensional because $`\lambda` is dominant integral, so
+{name}`LieModule.isotypicMultiplicity_eq_ncard_of_isInternal` counts the summands equivalent to it;
+those are exactly the summands labelled $`\lambda`, by the classification of the irreducible highest
+weight modules.
 
 ## The decomposition read on characters
 
 Formal characters are additive over an internal decomposition
-(`TauCeti.formalCharacter_eq_sum_of_isInternal`), so the same regrouping turns the decomposition
-into the character identity `ch M = ∑_λ m_λ · ch L(λ)`, the form in which "decompose `M` into
-irreducibles" becomes a computation. The formal character is defined only for a
-finite-dimensional module, and `L(λ)` is finite-dimensional at every dominant integral `λ`
-(`TauCeti.finiteDimensional_irreducibleQuotient_of_isDominantIntegral`); at a non-dominant `λ` it
-is infinite-dimensional
-(`TauCeti.finiteDimensional_iff_isDominantIntegral_of_isHighestWeightVector`). So the sum does not
-run over all of `Module.Dual K H`: `TauCeti.irreducibleFormalCharacter` names the character of
-`L(λ)` as a function of a weight *bundled with its dominance*, and the sum runs over that subtype.
-`TauCeti.irreducibleFormalCharacter_def` unfolds it wherever the finite-dimensionality instance is
-already at hand, so the definition itself never needs unfolding.
+({name}`TauCeti.formalCharacter_eq_sum_of_isInternal`), so the same regrouping turns the
+decomposition into the character identity
+$`\operatorname{ch} M = \sum_\lambda m_\lambda \cdot \operatorname{ch} L(\lambda)`, the form in
+which "decompose $`M` into irreducibles" becomes a computation. The formal character is defined only
+for a finite-dimensional module, and $`L(\lambda)` is finite-dimensional at every dominant integral
+$`\lambda` ({name}`TauCeti.finiteDimensional_irreducibleQuotient_of_isDominantIntegral`); at a
+non-dominant $`\lambda` it is infinite-dimensional
+({name}`TauCeti.finiteDimensional_iff_isDominantIntegral_of_isHighestWeightVector`). So the sum does
+not run over all of the dual $`H^*` ({name}`Module.Dual`):
+{forward}`TauCeti.irreducibleFormalCharacter` names the
+character of $`L(\lambda)` as a function of a weight _bundled with its dominance_, and the sum runs
+over that subtype. {forward}`TauCeti.irreducibleFormalCharacter_def` unfolds it wherever the
+finite-dimensionality instance is already at hand, so the definition itself never needs unfolding.
 
-That character is never zero (`TauCeti.irreducibleFormalCharacter_ne_zero`), `L(λ)` being
-irreducible, so the character API is not vacuous.
+That character is never zero ({forward}`TauCeti.irreducibleFormalCharacter_ne_zero`), $`L(\lambda)`
+being irreducible, so the character API is not vacuous.
 
 Restricting the sum to the dominant integral weights loses nothing:
-`TauCeti.isotypicMultiplicity_irreducibleQuotient_eq_zero_of_not_isDominantIntegral` says that
-`L(λ)` for a non-dominant `λ` has multiplicity zero in every finite-dimensional module, so every
-multiplicity the sum omits is zero.
+{forward}`TauCeti.isotypicMultiplicity_irreducibleQuotient_eq_zero_of_not_isDominantIntegral` says
+that $`L(\lambda)` for a non-dominant $`\lambda` has multiplicity zero in every finite-dimensional
+module, so every multiplicity the sum omits is zero.
 
 ## Main definitions
 
-* `TauCeti.irreducibleFormalCharacter`: the formal character of `L(λ)`, at a dominant integral `λ`.
+* {forward}`TauCeti.irreducibleFormalCharacter`: the formal character of $`L(\lambda)`, at a
+  dominant integral $`\lambda`.
 
 ## Main results
 
-* `TauCeti.natCard_eq_isotypicMultiplicity_irreducibleQuotient`: **the summands of a decomposition
-  labelled by a dominant integral `λ` are counted by the multiplicity of `L(λ)`.**
-* `TauCeti.nonempty_lieModuleEquiv_directSum_irreducibleQuotient`: **the packaged isotypic
-  decomposition** `M ≃ ⨁_λ L(λ)^{m λ}`.
-* `TauCeti.nonempty_lieModuleEquiv_iff_forall_isotypicMultiplicity_irreducibleQuotient_eq`: two
-  finite-dimensional modules are equivalent exactly when every `L(λ)` occurs in them equally often.
-* `TauCeti.iSup_isotypicComponent_irreducibleQuotient_eq_top`: a finite-dimensional module is the
-  sum of its `L(λ)`-isotypic components over the dominant integral weights `λ`.
-* `TauCeti.isotypicMultiplicity_irreducibleQuotient_eq_zero_of_not_isDominantIntegral`: `L(λ)` of
-  a non-dominant weight `λ` has multiplicity zero in every finite-dimensional module.
-* `TauCeti.genWeightSpace_ne_bot_of_isotypicMultiplicity_irreducibleQuotient_ne_zero`:
-  an irreducible with nonzero multiplicity has its highest weight among the weights of `M`.
-* `TauCeti.irreducibleFormalCharacter_ne_zero`: **the character of `L(lam)` is nonzero.**
-* `TauCeti.formalCharacter_eq_finsum_isotypicMultiplicity_smul`: **the character of a
-  finite-dimensional module is the multiplicity-weighted sum of the irreducible characters.**
+* {forward}`TauCeti.natCard_eq_isotypicMultiplicity_irreducibleQuotient`: *the summands of a
+  decomposition labelled by a dominant integral $`\lambda` are counted by the multiplicity of
+  $`L(\lambda)`.*
+* {forward}`TauCeti.nonempty_lieModuleEquiv_directSum_irreducibleQuotient`: *the packaged isotypic
+  decomposition* $`M \simeq \bigoplus_\lambda L(\lambda)^{m(\lambda)}`.
+* {forward}`TauCeti.nonempty_lieModuleEquiv_iff_forall_isotypicMultiplicity_irreducibleQuotient_eq`:
+  two finite-dimensional modules are equivalent exactly when every $`L(\lambda)` occurs in them
+  equally often.
+* {forward}`TauCeti.iSup_isotypicComponent_irreducibleQuotient_eq_top`: a finite-dimensional module
+  is the sum of its $`L(\lambda)`-isotypic components over the dominant integral weights $`\lambda`.
+* {forward}`TauCeti.isotypicMultiplicity_irreducibleQuotient_eq_zero_of_not_isDominantIntegral`:
+  $`L(\lambda)` of a non-dominant weight $`\lambda` has multiplicity zero in every
+  finite-dimensional module.
+* {forward}`TauCeti.genWeightSpace_ne_bot_of_isotypicMultiplicity_irreducibleQuotient_ne_zero`:
+  an irreducible with nonzero multiplicity has its highest weight among the weights of $`M`.
+* {forward}`TauCeti.irreducibleFormalCharacter_ne_zero`: *the character of $`L(\mathrm{lam})` is
+  nonzero.*
+* {forward}`TauCeti.formalCharacter_eq_finsum_isotypicMultiplicity_smul`: *the character of a
+  finite-dimensional module is the multiplicity-weighted sum of the irreducible characters.*
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §6.3 (complete
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §6.3 (complete
   reducibility) and §§20.3, 21.2 (the classification of the finite-dimensional irreducible
   modules).
 -/
@@ -137,10 +149,10 @@ variable {ι : Type w₁} [Finite ι] [DecidableEq ι]
 
 include h hirr hc
 
-/-- **The multiplicity of `L(lam)` counts the summands labelled `lam`.** For a finite
-decomposition of `M` into irreducible Lie submodules, each labelled by a weight whose `L` it is a
-copy of, and for a dominant integral weight `lam`, the number of indices carrying the label `lam`
-is the multiplicity of `L(lam)` in `M`. -/
+/-- *The multiplicity of $`L(\mathrm{lam})` counts the summands labelled {lean}`lam`.* For a finite
+decomposition of {lean}`M` into irreducible Lie submodules, each labelled by a weight whose
+{lean}`L` it is a copy of, and for a dominant integral weight {lean}`lam`, the number of indices
+carrying the label {lean}`lam` is the multiplicity of $`L(\mathrm{lam})` in {lean}`M`. -/
 theorem natCard_eq_isotypicMultiplicity_irreducibleQuotient {lam : Dual K H}
     (hlam : IsDominantIntegral b lam) :
     Nat.card {i // c i = lam}
@@ -167,13 +179,13 @@ end Count
 
 /-! ### The packaged decomposition -/
 
-/-- **The packaged isotypic decomposition.** A finite-dimensional module over a
-Killing-semisimple Lie algebra in characteristic zero over an algebraically closed field is the
-direct sum of the modules `L(lam)`, indexed by a dominant integral weight `lam` together with a
-counter running over the multiplicity of `L(lam)` in the module.
+/-- *The packaged isotypic decomposition.* A finite-dimensional module over a Killing-semisimple Lie
+algebra in characteristic zero over an algebraically closed field is the direct sum of the modules
+$`L(\mathrm{lam})`, indexed by a dominant integral weight $`\mathrm{lam}` together with a counter
+running over the multiplicity of $`L(\mathrm{lam})` in the module.
 
 Only finitely many multiplicities are nonzero, so all but finitely many of the summands are
-indexed by `Fin 0`. -/
+indexed by {lean}`Fin 0`. -/
 theorem nonempty_lieModuleEquiv_directSum_irreducibleQuotient [FiniteDimensional K M] :
     Nonempty (M ≃ₗ⁅K,L⁆
       ⨁ q : (Σ lam : {l : Dual K H // IsDominantIntegral b l},
@@ -199,9 +211,9 @@ section Equivalence
 
 variable {N : Type w₁} [AddCommGroup N] [Module K N] [LieRingModule L N] [LieModule K L N]
 
-/-- **A finite-dimensional module is determined by its multiplicities.** Two finite-dimensional
-`L`-modules are equivalent exactly when every `L(λ)`, for `λ` dominant integral, occurs in them
-equally often. -/
+/-- *A finite-dimensional module is determined by its multiplicities.* Two finite-dimensional
+{lean}`L`-modules are equivalent exactly when every $`L(\lambda)`, for $`\lambda` dominant integral,
+occurs in them equally often. -/
 theorem nonempty_lieModuleEquiv_iff_forall_isotypicMultiplicity_irreducibleQuotient_eq
     [FiniteDimensional K M] [FiniteDimensional K N] :
     Nonempty (M ≃ₗ⁅K,L⁆ N) ↔ ∀ lam : Dual K H, IsDominantIntegral b lam →
@@ -222,8 +234,8 @@ theorem nonempty_lieModuleEquiv_iff_forall_isotypicMultiplicity_irreducibleQuoti
 end Equivalence
 
 variable (M) in
-/-- **A finite-dimensional module is the sum of its `L(lam)`-isotypic components**, `lam` running
-over the dominant integral weights. -/
+/-- *A finite-dimensional module is the sum of its $`L(\mathrm{lam})`-isotypic components*,
+$`\mathrm{lam}` running over the dominant integral weights. -/
 theorem iSup_isotypicComponent_irreducibleQuotient_eq_top [FiniteDimensional K M] :
     ⨆ lam : {l : Dual K H // IsDominantIntegral b l},
       isotypicComponent K L M (irreducibleQuotient b lam.val) = ⊤ := by
@@ -237,11 +249,12 @@ theorem iSup_isotypicComponent_irreducibleQuotient_eq_top [FiniteDimensional K M
 
 /-! ### The character of the irreducible module of a dominant integral weight -/
 
-/-- **The formal character of the highest weight module `L(lam)`** of a dominant integral weight
-`lam`, which `TauCeti.finiteDimensional_irreducibleQuotient_of_isDominantIntegral` makes
+/-- *The formal character of the highest weight module $`L(\mathrm{lam})`* of a dominant integral
+weight {lean}`lam`, which
+{name}`TauCeti.finiteDimensional_irreducibleQuotient_of_isDominantIntegral` makes
 finite-dimensional. The weight is bundled with its dominance so that the character is a function of
 a single argument, and can therefore index a sum. It is nonzero
-(`TauCeti.irreducibleFormalCharacter_ne_zero`). -/
+({forward}`TauCeti.irreducibleFormalCharacter_ne_zero`). -/
 noncomputable def irreducibleFormalCharacter
     (lam : {l : Dual K H // IsDominantIntegral b l}) : AddMonoidAlgebra ℤ (Dual K H) :=
   haveI := finiteDimensional_irreducibleQuotient_of_isDominantIntegral lam.property
@@ -254,8 +267,9 @@ private theorem irreducibleFormalCharacter_def_aux
     [FiniteDimensional K (irreducibleQuotient b lam.val)] :
     irreducibleFormalCharacter b lam = formalCharacter K H (irreducibleQuotient b lam.val) := rfl
 
-/-- **The character of `L(lam)` is the formal character of `L(lam)`.** With the
-finite-dimensionality instance in hand, `TauCeti.irreducibleFormalCharacter` needs no unfolding. -/
+/-- *The character of $`L(\mathrm{lam})` is the formal character of $`L(\mathrm{lam})`.* With the
+finite-dimensionality instance in hand, {name}`TauCeti.irreducibleFormalCharacter` needs no
+unfolding. -/
 @[simp]
 theorem irreducibleFormalCharacter_def
     (lam : {l : Dual K H // IsDominantIntegral b l})
@@ -263,8 +277,8 @@ theorem irreducibleFormalCharacter_def
     irreducibleFormalCharacter b lam = formalCharacter K H (irreducibleQuotient b lam.val) :=
   irreducibleFormalCharacter_def_aux b lam
 
-/-- **The character of `L(lam)` is nonzero.** The character records the dimension of `L(lam)`,
-which is nonzero, `L(lam)` being irreducible. -/
+/-- *The character of $`L(\mathrm{lam})` is nonzero.* The character records the dimension of
+$`L(\mathrm{lam})`, which is nonzero, $`L(\mathrm{lam})` being irreducible. -/
 @[simp]
 theorem irreducibleFormalCharacter_ne_zero (lam : {l : Dual K H // IsDominantIntegral b l}) :
     irreducibleFormalCharacter b lam ≠ 0 := by
@@ -278,10 +292,10 @@ theorem irreducibleFormalCharacter_ne_zero (lam : {l : Dual K H // IsDominantInt
 
 variable {b}
 
-/-- **`L(lam)` of a non-dominant weight has multiplicity zero in every finite-dimensional
-module.** A nonzero multiplicity gives a nonzero morphism out of `L(lam)`, which is irreducible
-(`TauCeti.isIrreducible_irreducibleQuotient`); that morphism is then injective, so it would make
-`L(lam)` finite-dimensional, hence `lam` dominant integral. -/
+/-- *$`L(\mathrm{lam})` of a non-dominant weight has multiplicity zero in every finite-dimensional
+module.* A nonzero multiplicity gives a nonzero morphism out of $`L(\mathrm{lam})`, which is
+irreducible ({name}`TauCeti.isIrreducible_irreducibleQuotient`); that morphism is then injective, so
+it would make $`L(\mathrm{lam})` finite-dimensional, hence {lean}`lam` dominant integral. -/
 theorem isotypicMultiplicity_irreducibleQuotient_eq_zero_of_not_isDominantIntegral
     [FiniteDimensional K M] {lam : Dual K H} (hlam : ¬ IsDominantIntegral b lam) :
     LieModule.isotypicMultiplicity K L M (irreducibleQuotient b lam) = 0 := by
@@ -309,11 +323,11 @@ theorem isotypicMultiplicity_irreducibleQuotient_eq_zero_of_not_isDominantIntegr
     (isHighestWeightVector_irreducibleQuotientGenerator b lam)).mp inferInstance)
 
 variable (b) in
-/-- **The character of a finite-dimensional module is the multiplicity-weighted sum of the
-irreducible characters.** A decomposition into irreducibles labels each summand by the dominant
-integral weight whose `L(lam)` it is a copy of; characters are additive over the decomposition, and
-the summands carrying a given label are counted by the multiplicity of `L(lam)`
-(`TauCeti.natCard_eq_isotypicMultiplicity_irreducibleQuotient`). -/
+/-- *The character of a finite-dimensional module is the multiplicity-weighted sum of the
+irreducible characters.* A decomposition into irreducibles labels each summand by the dominant
+integral weight whose $`L(\mathrm{lam})` it is a copy of; characters are additive over the
+decomposition, and the summands carrying a given label are counted by the multiplicity of
+$`L(\mathrm{lam})` ({name}`TauCeti.natCard_eq_isotypicMultiplicity_irreducibleQuotient`). -/
 theorem formalCharacter_eq_finsum_isotypicMultiplicity_smul [FiniteDimensional K M] :
     formalCharacter K H M
       = ∑ᶠ lam : {l : Dual K H // IsDominantIntegral b l},
@@ -361,10 +375,11 @@ theorem formalCharacter_eq_finsum_isotypicMultiplicity_smul [FiniteDimensional K
   rw [← Nat.cast_smul_eq_nsmul ℤ, hcard lam]
 
 variable (b) in
-/-- **Any irreducible `L(lam)` occurring with nonzero multiplicity in `M` has `lam` as a weight of
-`M`.** A nonzero morphism `L(lam) →ₗ⁅K,L⁆ M` cannot kill the canonical generator (which spans
-`L(lam)` over `L`), so it sends that generator to a highest weight vector of weight `lam` in `M`
-(`TauCeti.IsHighestWeightVector.map`). -/
+/-- *Any irreducible $`L(\mathrm{lam})` occurring with nonzero multiplicity in {lean}`M` has
+{lean}`lam` as a weight of {lean}`M`.* A nonzero morphism
+{lean}`irreducibleQuotient b lam →ₗ⁅K,L⁆ M` cannot kill the canonical generator (which spans
+$`L(\mathrm{lam})` over {lean}`L`), so it sends that generator to a highest weight vector of weight
+{lean}`lam` in {lean}`M` ({name}`TauCeti.IsHighestWeightVector.map`). -/
 theorem genWeightSpace_ne_bot_of_isotypicMultiplicity_irreducibleQuotient_ne_zero
     {lam : Dual K H}
     (h : LieModule.isotypicMultiplicity K L M (irreducibleQuotient b lam) ≠ 0) :

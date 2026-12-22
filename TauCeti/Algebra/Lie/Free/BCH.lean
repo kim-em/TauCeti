@@ -10,62 +10,73 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.BCH
 public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Embedding
 public import TauCeti.RingTheory.Nilpotent.BCH
 import TauCeti.RingTheory.Ideal.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The universal Baker–Campbell–Hausdorff element
 
-Let `𝔣` be the free Lie algebra over `ℚ` on two generators `X` and `Y`, and let `U⁺` be the
-augmentation ideal of its enveloping algebra. In the truncated enveloping algebra
-`U(𝔣) ⧸ (U⁺) ^ (c + 1)` the classes of `X` and `Y` are nilpotent, and the product
-`exp X * exp Y` is the exponential of the image of a unique element of the free nilpotent Lie
-algebra `𝔣 ⧸ lowerCentralSeries c` of class at most `c`. This element is the Baker–Campbell–
-Hausdorff element `bchElement c`; equivalently, its image is the finite logarithm
-`log (exp X * exp Y)`. The elements of different classes are compatible under the quotient maps
-between free nilpotent Lie algebras, and through degree three `bchElement 3` is the familiar
-polynomial `X + Y + ½ ⁅X, Y⁆ + 1/12 (⁅X, ⁅X, Y⁆⁆ + ⁅Y, ⁅Y, X⁆⁆)`. These elements are the universal
-formulas for the group law of a nilpotent Lie algebra over a rational algebra.
+Let $`\mathfrak{f}` be the free Lie algebra over $`\mathbb{Q}` on two generators $`X` and $`Y`, and
+let $`U^+` be the augmentation ideal of its enveloping algebra. In the truncated enveloping algebra
+$`U(\mathfrak{f}) / (U^+)^{c + 1}` the classes of $`X` and $`Y` are nilpotent, and the product
+$`\exp X \cdot \exp Y` is the exponential of the image of a unique element of the free nilpotent Lie
+algebra $`\mathfrak{f} / \operatorname{lowerCentralSeries}(c)` of class at most $`c`. This element
+is the Baker–Campbell– Hausdorff element
+{forward_lean (ns := TauCeti.FreeLieAlgebra)}`bchElement c`; equivalently, its image is the finite
+logarithm $`\log(\exp X \cdot \exp Y)`. The elements of different classes are compatible under the
+quotient maps between free nilpotent Lie algebras, and through degree three
+{forward_lean (ns := TauCeti.FreeLieAlgebra)}`bchElement 3` is the familiar polynomial
+$`X + Y + \frac{1}{2}[X, Y] + \frac{1}{12}([X, [X, Y]] + [Y, [Y, X]])`. These elements are the
+universal formulas for the group law of a nilpotent Lie algebra over a rational algebra.
 
 Existence holds for any two Lie elements of the free Lie algebra on any set of generators
-(`TauCeti.FreeLieAlgebra.exists_exp_ι_eq_exp_mul_exp`); it is the case of the word-length
-grading of `TauCeti.UniversalEnvelopingAlgebra.exists_exp_ι_eq_exp_mul_exp`, whose total-degree
-filtration consists of the powers of the augmentation ideal. Uniqueness comes from injectivity
-of the canonical map from the free nilpotent Lie algebra into the truncated enveloping algebra.
+({forward}`TauCeti.FreeLieAlgebra.exists_exp_ι_eq_exp_mul_exp`); it is the case of the word-length
+grading of {name}`TauCeti.UniversalEnvelopingAlgebra.exists_exp_ι_eq_exp_mul_exp`, whose
+total-degree filtration consists of the powers of the augmentation ideal. Uniqueness comes from
+injectivity of the canonical map from the free nilpotent Lie algebra into the truncated enveloping
+algebra.
 
-The compatible classes determine a formal series graded by word length. Its degree-`n`
-term can be read from any representative at any cutoff `c ≥ n`, since the lower central
-ideal at index `c` consists of the terms of length greater than `c`. In particular this applies
-to the right-normed bracket sum in `TauCeti.Algebra.Lie.Free.Dynkin.Formula`.
+The compatible classes determine a formal series graded by word length. Its degree-$`n`
+term can be read from any representative at any cutoff $`c \ge n`, since the lower central
+ideal at index $`c` consists of the terms of length greater than $`c`. In particular this applies
+to the right-normed bracket sum in {module -checked}`TauCeti.Algebra.Lie.Free.Dynkin.Formula`.
 
 ## Main definitions
 
-* `TauCeti.FreeLieAlgebra.bchElement`: the Baker–Campbell–Hausdorff element of class `c`.
-* `TauCeti.FreeLieAlgebra.bchTerm`: the homogeneous terms of the formal BCH series.
+* {forward}`TauCeti.FreeLieAlgebra.bchElement`: the Baker–Campbell–Hausdorff element of class $`c`.
+* {forward}`TauCeti.FreeLieAlgebra.bchTerm`: the homogeneous terms of the formal BCH series.
 
 ## Main results
 
-* `TauCeti.FreeLieAlgebra.exists_exp_ι_eq_exp_mul_exp`: in `U(F) ⧸ (U⁺) ^ (c + 1)` for a free
-  Lie algebra `F` over `ℚ`, a product of exponentials of Lie elements is the exponential of a Lie
-  element.
-* `TauCeti.FreeLieAlgebra.exp_lowerCentralQuotientι_bchElement`: `exp` of the image of
-  `bchElement c` is `exp X * exp Y`.
-* `TauCeti.FreeLieAlgebra.eq_bchElement_iff`: this property characterizes `bchElement c`.
-* `TauCeti.FreeLieAlgebra.lowerCentralQuotientι_bchElement`: the image of `bchElement c` is
-  `log (exp X * exp Y)`.
-* `TauCeti.FreeLieAlgebra.factor_bchElement`: the elements of different classes are compatible.
-* `TauCeti.FreeLieAlgebra.bchElement_one`: the element of class one is `X + Y`.
-* `TauCeti.FreeLieAlgebra.bchElement_three`: the element of class three is the cubic
+* {forward}`TauCeti.FreeLieAlgebra.exists_exp_ι_eq_exp_mul_exp`: in $`U(F) / (U^+)^{c + 1}` for a
+  free Lie algebra $`F` over $`\mathbb{Q}`, a product of exponentials of Lie elements is the
+  exponential of a Lie element.
+* {forward}`TauCeti.FreeLieAlgebra.exp_lowerCentralQuotientι_bchElement`: $`\exp` of the image of
+  {forward_lean (ns := TauCeti.FreeLieAlgebra)}`bchElement c` is $`\exp X \cdot \exp Y`.
+* {forward}`TauCeti.FreeLieAlgebra.eq_bchElement_iff`: this property characterizes
+  {forward_lean (ns := TauCeti.FreeLieAlgebra)}`bchElement c`.
+* {forward}`TauCeti.FreeLieAlgebra.lowerCentralQuotientι_bchElement`: the image of
+  {forward_lean (ns := TauCeti.FreeLieAlgebra)}`bchElement c` is $`\log(\exp X \cdot \exp Y)`.
+* {forward}`TauCeti.FreeLieAlgebra.factor_bchElement`: the elements of different classes are
+  compatible.
+* {forward}`TauCeti.FreeLieAlgebra.bchElement_one`: the element of class one is $`X + Y`.
+* {forward}`TauCeti.FreeLieAlgebra.bchElement_three`: the element of class three is the cubic
   Baker–Campbell–Hausdorff polynomial.
-* `TauCeti.FreeLieAlgebra.bchElement_two`: the element of class two is `X + Y + ½ ⁅X, Y⁆`.
-* `TauCeti.FreeLieAlgebra.decompose_eq_bchTerm`: projection through the cutoff is independent
-  of the representative.
-* `TauCeti.FreeLieAlgebra.bchTerm_zero` and `TauCeti.FreeLieAlgebra.coe_bchTerm_one`:
-  the constant and linear terms are `0` and `X + Y`.
-* `TauCeti.FreeLieAlgebra.mk_sum_range_bchTerm`: summing through degree `c` recovers `bchElement c`.
+* {forward}`TauCeti.FreeLieAlgebra.bchElement_two`: the element of class two is
+  $`X + Y + \frac{1}{2}[X, Y]`.
+* {forward}`TauCeti.FreeLieAlgebra.decompose_eq_bchTerm`: projection through the cutoff is
+  independent of the representative.
+* {forward}`TauCeti.FreeLieAlgebra.bchTerm_zero` and
+  {forward}`TauCeti.FreeLieAlgebra.coe_bchTerm_one`: the constant and linear terms are $`0` and
+  $`X + Y`.
+* {forward}`TauCeti.FreeLieAlgebra.mk_sum_range_bchTerm`: summing through degree $`c` recovers
+  {forward_lean (ns := TauCeti.FreeLieAlgebra)}`bchElement c`.
 
 ## References
 
-* C. Reutenauer, *Free Lie Algebras*, Oxford University Press (1993), §3.1.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 1–3*, Springer (1989), Chapter II, §6.
+* C. Reutenauer, _Free Lie Algebras_, Oxford University Press (1993), §3.1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 1–3_, Springer (1989), Chapter II, §6.
 -/
 
 public section
@@ -86,9 +97,9 @@ local notation "U" => _root_.UniversalEnvelopingAlgebra ℚ F
 local notation "J" => HopfIdeal.toIdeal (HopfIdeal.augmentation ℚ U)
 local notation "ι" => _root_.UniversalEnvelopingAlgebra.ι ℚ
 
-/-- In the enveloping algebra of a free Lie algebra over `ℚ`, truncated at the `(c + 1)`-st
-power of the augmentation ideal, a product of the exponentials of two Lie elements is the
-exponential of a Lie element. -/
+/-- In the enveloping algebra of a free Lie algebra over $`\mathbb{Q}`, truncated at the
+$`(c + 1)`-st power of the augmentation ideal, a product of the exponentials of two Lie elements is
+the exponential of a Lie element. -/
 theorem exists_exp_ι_eq_exp_mul_exp (c : ℕ) (x y : F) :
     ∃ b : F, IsNilpotent.exp (Ideal.Quotient.mk (J ^ (c + 1)) (ι b)) =
       IsNilpotent.exp (Ideal.Quotient.mk (J ^ (c + 1)) (ι x)) *
@@ -115,14 +126,16 @@ local notation "ι" => _root_.UniversalEnvelopingAlgebra.ι ℚ
 local notation "X" => _root_.FreeLieAlgebra.of ℚ (0 : Fin 2)
 local notation "Y" => _root_.FreeLieAlgebra.of ℚ (1 : Fin 2)
 
-/-- The Baker–Campbell–Hausdorff element of class `c`: the element of the free nilpotent Lie
-algebra `𝔣 ⧸ lowerCentralSeries c` on the generators `X = of 0` and `Y = of 1` whose image `b` in
-`U(𝔣) ⧸ (U⁺) ^ (c + 1)` satisfies `exp b = exp X * exp Y`, so that `b = log (exp X * exp Y)`. -/
+/-- The Baker–Campbell–Hausdorff element of class {lean}`c`: the element of the free nilpotent Lie
+algebra $`\mathfrak{f} / \operatorname{lowerCentralSeries}(c)` on the generators
+$`X = \operatorname{of}(0)` and $`Y = \operatorname{of}(1)` whose image $`b` in
+$`U(\mathfrak{f}) / (U^+)^{c + 1}` satisfies $`\exp b = \exp X \cdot \exp Y`, so that
+$`b = \log(\exp X \cdot \exp Y)`. -/
 noncomputable def bchElement (c : ℕ) : 𝔣 ⧸ LieModule.lowerCentralSeries ℚ 𝔣 𝔣 c :=
   LieSubmodule.Quotient.mk (exists_exp_ι_eq_exp_mul_exp (Fin 2) c X Y).choose
 
 /-- The defining property of the Baker–Campbell–Hausdorff element: the exponential of its image
-in the truncated enveloping algebra is `exp X * exp Y`. -/
+in the truncated enveloping algebra is $`\exp X \cdot \exp Y`. -/
 theorem exp_lowerCentralQuotientι_bchElement (c : ℕ) :
     IsNilpotent.exp (lowerCentralQuotientι ℚ 𝔣 c (bchElement c)) =
       IsNilpotent.exp (Ideal.Quotient.mk (J ^ (c + 1)) (ι X)) *
@@ -131,7 +144,7 @@ theorem exp_lowerCentralQuotientι_bchElement (c : ℕ) :
   exact (exists_exp_ι_eq_exp_mul_exp (Fin 2) c X Y).choose_spec
 
 /-- The Baker–Campbell–Hausdorff element is the unique element of the free nilpotent Lie algebra
-whose image `b` in the truncated enveloping algebra satisfies `exp b = exp X * exp Y`. -/
+whose image $`b` in the truncated enveloping algebra satisfies $`\exp b = \exp X \cdot \exp Y`. -/
 theorem eq_bchElement_iff {c : ℕ} {z : 𝔣 ⧸ LieModule.lowerCentralSeries ℚ 𝔣 𝔣 c} :
     z = bchElement c ↔ IsNilpotent.exp (lowerCentralQuotientι ℚ 𝔣 c z) =
       IsNilpotent.exp (Ideal.Quotient.mk (J ^ (c + 1)) (ι X)) *
@@ -143,7 +156,7 @@ theorem eq_bchElement_iff {c : ℕ} {z : 𝔣 ⧸ LieModule.lowerCentralSeries �
     IsNilpotent.log_exp (isNilpotent_lowerCentralQuotientι ℚ 𝔣 c _)]
 
 /-- The image of the Baker–Campbell–Hausdorff element in the truncated enveloping algebra is the
-finite logarithm of `exp X * exp Y`. -/
+finite logarithm of $`\exp X \cdot \exp Y`. -/
 theorem lowerCentralQuotientι_bchElement (c : ℕ) :
     lowerCentralQuotientι ℚ 𝔣 c (bchElement c) =
       IsNilpotent.log (IsNilpotent.exp (Ideal.Quotient.mk (J ^ (c + 1)) (ι X)) *
@@ -151,8 +164,9 @@ theorem lowerCentralQuotientι_bchElement (c : ℕ) :
   rw [← exp_lowerCentralQuotientι_bchElement,
     IsNilpotent.log_exp (isNilpotent_lowerCentralQuotientι ℚ 𝔣 c _)]
 
-/-- The Baker–Campbell–Hausdorff elements of different classes are compatible: the quotient map
-from class at most `d` to class at most `c ≤ d` sends `bchElement d` to `bchElement c`. -/
+/-- The Baker–Campbell–Hausdorff elements of different classes are compatible: the quotient map from
+class at most {lean}`d` to class at most $`c \le d` sends {lean}`bchElement d` to
+{lean}`bchElement c`. -/
 @[simp]
 theorem factor_bchElement {c d : ℕ} (h : c ≤ d) :
     LieIdeal.factor (LieModule.antitone_lowerCentralSeries ℚ 𝔣 𝔣 h) (bchElement d) =
@@ -162,7 +176,7 @@ theorem factor_bchElement {c d : ℕ} (h : c ≤ d) :
     map_mul, (isNilpotent_mk_ι ℚ 𝔣 d X).map_exp, (isNilpotent_mk_ι ℚ 𝔣 d Y).map_exp,
     Ideal.Quotient.factor_mk, Ideal.Quotient.factor_mk]
 
-/-- The Baker–Campbell–Hausdorff element of class one is `X + Y`: modulo brackets, the product
+/-- The Baker–Campbell–Hausdorff element of class one is $`X + Y`: modulo brackets, the product
 of exponentials is the exponential of the sum. -/
 theorem bchElement_one : bchElement 1 = LieSubmodule.Quotient.mk (X + Y) := by
   -- In `U(𝔣) ⧸ (U⁺) ^ 2` any two classes of Lie elements have zero product, so they commute.
@@ -176,8 +190,8 @@ theorem bchElement_one : bchElement 1 = LieSubmodule.Quotient.mk (X + Y) := by
   exact IsNilpotent.exp_add_of_commute ((h X Y).trans (h Y X).symm) (isNilpotent_mk_ι ℚ 𝔣 1 X)
     (isNilpotent_mk_ι ℚ 𝔣 1 Y)
 
-/-- **The Baker–Campbell–Hausdorff element through degree three**: the element of class three is
-`X + Y + ½ ⁅X, Y⁆ + 1/12 (⁅X, ⁅X, Y⁆⁆ + ⁅Y, ⁅Y, X⁆⁆)`. -/
+/-- *The Baker–Campbell–Hausdorff element through degree three*: the element of class three is
+$`X + Y + \frac{1}{2}[X, Y] + \frac{1}{12}([X, [X, Y]] + [Y, [Y, X]])`. -/
 theorem bchElement_three :
     bchElement 3 = LieSubmodule.Quotient.mk (X + Y + (1 / 2 : ℚ) • ⁅X, Y⁆ +
       (1 / 12 : ℚ) • (⁅X, ⁅X, Y⁆⁆ + ⁅Y, ⁅Y, X⁆⁆)) := by
@@ -193,7 +207,8 @@ theorem bchElement_three :
   simp only [map_add, map_smul, LieHom.map_lie, Ring.lie_def, map_add, map_sub,
     map_mul, map_rat_smul]
 
-/-- The Baker–Campbell–Hausdorff element of class two is the class of `X + Y + ½ ⁅X, Y⁆`. -/
+/-- The Baker–Campbell–Hausdorff element of class two is the class of $`X + Y + \frac{1}{2}[X, Y]`.
+-/
 theorem bchElement_two :
     bchElement 2 = LieSubmodule.Quotient.mk (X + Y + (1 / 2 : ℚ) • ⁅X, Y⁆) := by
   rw [← factor_bchElement (show 2 ≤ 3 by norm_num), bchElement_three, LieIdeal.factor_apply]
@@ -213,13 +228,13 @@ open _root_.DirectSum Finset
 local notation "ℒ" => homogeneousSubmodule ℚ (Fin 2)
 local notation "C" => LieModule.lowerCentralSeries ℚ 𝔣 𝔣
 
-/-- The degree-`n` term of the formal Baker–Campbell–Hausdorff series on two free generators
-over `ℚ`. It is the word-length-`n` part of any representative of `bchElement c` with `n ≤ c`
-(see `decompose_eq_bchTerm`). -/
+/-- The degree-{lean}`n` term of the formal Baker–Campbell–Hausdorff series on two free generators
+over $`\mathbb{Q}`. It is the word-length-{lean}`n` part of any representative of
+{forward_lean}`bchElement c` with $`n \le c` (see {forward}`decompose_eq_bchTerm`). -/
 noncomputable def bchTerm (n : ℕ) : ℒ n :=
   decompose ℒ (Quotient.out (bchElement n)) n
 
-/-- Every representative of `bchElement c` gives the same term in degree `n ≤ c`. -/
+/-- Every representative of {lean}`bchElement c` gives the same term in degree $`n \le c`. -/
 theorem decompose_eq_bchTerm {c n : ℕ} {z : 𝔣}
     (hz : (LieSubmodule.Quotient.mk z : 𝔣 ⧸ C c) = bchElement c) (hn : n ≤ c) :
     decompose ℒ z n = bchTerm n := by
@@ -245,8 +260,8 @@ theorem coe_bchTerm_one : (bchTerm 1 : 𝔣) = X + Y := by
   exact DirectSum.decompose_of_mem_same ℒ (add_mem (of_mem_homogeneousSubmodule_one ℚ 0)
     (of_mem_homogeneousSubmodule_one ℚ 1))
 
-/-- Summing the homogeneous BCH terms through degree `c` recovers the
-universal BCH element in the free nilpotent Lie algebra of class at most `c`. -/
+/-- Summing the homogeneous BCH terms through degree {lean}`c` recovers the
+universal BCH element in the free nilpotent Lie algebra of class at most {lean}`c`. -/
 @[simp]
 theorem mk_sum_range_bchTerm (c : ℕ) :
     (LieSubmodule.Quotient.mk (∑ n ∈ range (c + 1), (bchTerm n : 𝔣)) : 𝔣 ⧸ C c) =

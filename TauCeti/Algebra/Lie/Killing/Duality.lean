@@ -10,41 +10,48 @@ public import Mathlib.Algebra.Lie.TensorProduct
 public import TauCeti.Algebra.Lie.Dual
 public import TauCeti.Algebra.Lie.Killing.DualBasis
 public import TauCeti.LinearAlgebra.PerfectPairing.Casimir
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Killing duality `L ≃ L*` and invariance of the Killing Casimir tensor
+# The Killing duality $`L \simeq L^*` and invariance of the Killing Casimir tensor
 
-Let `L` be a finite-dimensional Lie algebra over a field `K` whose Killing form `κ` is
-nondegenerate. The Killing form is invariant, `κ ⁅x, y⁆ z = -κ y ⁅x, z⁆`, so `x ↦ κ x` is an
-equivalence of Lie modules from the adjoint module `L` to the coadjoint module `L*`. This file
-records that equivalence, the case of `LinearMap.BilinForm.lieModuleEquivDual` for the Killing
-form, with its evaluation lemmas, equips `killingForm K L` with its `LinearMap.IsPerfPair`
-instance (`TauCeti.killingForm_isPerfPair`), and proves that the canonical perfect-pairing Casimir
-`(killingForm K L).casimir` (`LinearMap.casimir`) is invariant under the diagonal adjoint action of
-`L`.
+Let $`L` be a finite-dimensional Lie algebra over a field $`K` whose Killing form $`\kappa` is
+nondegenerate. The Killing form is invariant, $`\kappa([x, y], z) = -\kappa(y, [x, z])`, so
+$`x \mapsto \kappa x` is an equivalence of Lie modules from the adjoint module $`L` to the coadjoint
+module $`L^*`. This file records that equivalence, the case of
+{name}`LinearMap.BilinForm.lieModuleEquivDual` for the Killing form, with its evaluation lemmas,
+equips $`\operatorname{killingForm}(K, L)` with its {name}`LinearMap.IsPerfPair` instance
+({forward}`TauCeti.killingForm_isPerfPair`), and proves that the canonical perfect-pairing Casimir
+{name}`LinearMap.casimir` of $`\operatorname{killingForm}(K, L)` ({name}`LinearMap.casimir`) is
+invariant under the diagonal adjoint action of $`L`.
 
 ## Main definitions
 
-* `TauCeti.killingDuality`: the Killing form as a Lie module equivalence `L ≃ L*`.
+* {forward}`TauCeti.killingDuality`: the Killing form as a Lie module equivalence $`L \simeq L^*`.
 
 ## Main results
 
-* `TauCeti.killingDuality_apply`: the Killing duality sends `x` to `y ↦ κ(x, y)`.
-* `TauCeti.killingForm_killingDuality_symm_apply`: its inverse sends `f` to the `x` with
-  `κ(x, -) = f`.
-* `TauCeti.toLinearMap_killingDuality`: its underlying linear map is the Killing form.
-* `TauCeti.killingForm_isPerfPair`: `killingForm K L` is a perfect pairing.
-* `TauCeti.killingDuality_symm_coord`: `killingDuality.symm` sends `b.coord i` to
-  `killingDualBasis b i`.
-* `TauCeti.casimir_killingForm_eq_sum`: `(killingForm K L).casimir` expands as
-  `∑ i, b i ⊗ₜ[K] killingDualBasis b i` in any finite basis `b`.
-* `TauCeti.lie_casimir_killingForm_eq_zero`: `(killingForm K L).casimir` is invariant under the
-  diagonal adjoint action of `L`.
+* {forward}`TauCeti.killingDuality_apply`: the Killing duality sends $`x` to
+  $`y \mapsto \kappa(x, y)`.
+* {forward}`TauCeti.killingForm_killingDuality_symm_apply`: its inverse sends $`f` to the $`x` with
+  $`\kappa(x, -) = f`.
+* {forward}`TauCeti.toLinearMap_killingDuality`: its underlying linear map is the Killing form.
+* {forward}`TauCeti.killingForm_isPerfPair`: $`\operatorname{killingForm}(K, L)` is a perfect
+  pairing.
+* {forward}`TauCeti.killingDuality_symm_coord`: the inverse of {forward}`TauCeti.killingDuality`
+  sends {name}`Module.Basis.coord` of $`b` at $`i` to $`\operatorname{killingDualBasis}(b, i)`.
+* {forward}`TauCeti.casimir_killingForm_eq_sum`: {name}`LinearMap.casimir` of
+  $`\operatorname{killingForm}(K, L)` expands as
+  $`\sum_i b(i) \otimes_K \operatorname{killingDualBasis}(b, i)` in any finite basis $`b`.
+* {forward}`TauCeti.lie_casimir_killingForm_eq_zero`: {name}`LinearMap.casimir` of
+  $`\operatorname{killingForm}(K, L)` is invariant under the diagonal adjoint action of $`L`.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §5.1 for the
-  Killing form and §23.1 for its use to identify `L` with `L*`.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §5.1 for the
+  Killing form and §23.1 for its use to identify $`L` with $`L^*`.
 -/
 
 public section
@@ -56,26 +63,27 @@ open LieAlgebra Module TensorProduct
 variable (K L : Type*) [Field K] [LieRing L] [LieAlgebra K L] [FiniteDimensional K L]
   [IsKilling K L]
 
-/-- The **Killing duality** of a Lie algebra with nondegenerate Killing form `κ`: the equivalence
-`x ↦ κ x` of the adjoint module `L` with the coadjoint module `L*`. -/
+/-- The *Killing duality* of a Lie algebra with nondegenerate Killing form $`\kappa`: the
+equivalence $`x \mapsto \kappa x` of the adjoint module {lean}`L` with the coadjoint module $`L^*`.
+-/
 noncomputable def killingDuality : L ≃ₗ⁅K,L⁆ Dual K L :=
   (killingForm K L).lieModuleEquivDual (IsKilling.killingForm_nondegenerate K L)
     (LieModule.traceForm_lieInvariant K L L)
 
-/-- The Killing duality sends `x` to the linear form `y ↦ κ(x, y)`. -/
+/-- The Killing duality sends {lean}`x` to the linear form $`y \mapsto \kappa(x, y)`. -/
 @[simp]
 theorem killingDuality_apply (x y : L) : killingDuality K L x y = killingForm K L x y :=
   LinearMap.BilinForm.lieModuleEquivDual_apply _ _ _ x y
 
-/-- The inverse of the Killing duality sends a linear form `f` to the element `x` with
-`κ(x, y) = f y` for all `y`. -/
+/-- The inverse of the Killing duality sends a linear form {lean}`f` to the element $`x` with
+$`\kappa(x, y) = f y` for all {lean}`y`. -/
 @[simp]
 theorem killingForm_killingDuality_symm_apply (f : Dual K L) (y : L) :
     killingForm K L ((killingDuality K L).symm f) y = f y :=
   LinearMap.BilinForm.apply_lieModuleEquivDual_symm_apply _ _ _ f y
 
 /-- The linear map underlying the Killing duality is the Killing form, read as a linear map
-`L → L*`. -/
+$`L \to L^*`. -/
 theorem toLinearMap_killingDuality :
     ((killingDuality K L : L ≃ₗ[K] Dual K L) : L →ₗ[K] Dual K L) = killingForm K L :=
   LinearMap.ext fun x ↦ LinearMap.ext fun y ↦ killingDuality_apply K L x y
@@ -86,8 +94,8 @@ instance killingForm_isPerfPair : (killingForm K L).IsPerfPair := by
   exact LinearMap.IsPerfPair.of_bijective _ (killingDuality K L : L ≃ₗ[K] Dual K L).bijective
 
 variable {K L} in
-/-- The inverse of the Killing duality sends the `i`-th coordinate functional of a basis `b` to
-the `i`-th element of the Killing-dual basis of `b`. -/
+/-- The inverse of the Killing duality sends the {lean}`i`-th coordinate functional of a basis
+{lean}`b` to the {lean}`i`-th element of the Killing-dual basis of {lean}`b`. -/
 @[simp]
 theorem killingDuality_symm_coord {ι : Type*} [DecidableEq ι] [Finite ι]
     (b : Module.Basis ι K L) (i : ι) :
@@ -98,8 +106,8 @@ theorem killingDuality_symm_coord {ι : Type*} [DecidableEq ι] [Finite ι]
     sub_self]
 
 variable {K L} in
-/-- **The Killing Casimir tensor in any basis.** For every finite basis `b` of `L`,
-`(killingForm K L).casimir` equals `∑ i, b i ⊗ₜ[K] killingDualBasis b i`. -/
+/-- *The Killing Casimir tensor in any basis.* For every finite basis {lean}`b` of {lean}`L`,
+{lean}`(killingForm K L).casimir` equals {lean}`∑ i, b i ⊗ₜ[K] killingDualBasis b i`. -/
 theorem casimir_killingForm_eq_sum {ι : Type*} [DecidableEq ι] [Fintype ι]
     (b : Module.Basis ι K L) :
     (killingForm K L).casimir = ∑ i, b i ⊗ₜ[K] killingDualBasis b i := by
@@ -110,8 +118,8 @@ theorem casimir_killingForm_eq_sum {ι : Type*} [DecidableEq ι] [Fintype ι]
   rw [LinearMap.casimir_eq_sum_tmul_leftDualBasis (killingForm K L) b]
   simp only [hdb]
 
-/-- **The Killing Casimir tensor `(killingForm K L).casimir` is invariant under the diagonal
-adjoint action.** -/
+/-- *The Killing Casimir tensor {lean}`(killingForm K L).casimir` is invariant under the diagonal
+adjoint action.* -/
 @[simp]
 theorem lie_casimir_killingForm_eq_zero (z : L) : ⁅z, (killingForm K L).casimir⁆ = 0 := by
   set b := Module.finBasis K L

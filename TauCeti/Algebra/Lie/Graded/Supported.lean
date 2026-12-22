@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Lie.Graded.Hom
 public import TauCeti.Algebra.DirectSum.Supported
 public import TauCeti.Algebra.Lie.Basic
 
+set_option doc.verso true
+
 /-!
 # Lie subalgebras supported on additive sets of degrees
 
@@ -21,11 +23,14 @@ The construction uses Mathlib's submodule suprema, graded bracket and homogeneou
 projections. It commutes with images of the homogeneous pieces under Lie maps;
 this applies in particular to degree truncations.
 
-Adapted from `Mei/Algebra/Lie/Graded/Supported.lean` in
+Adapted from [Mei/Algebra/Lie/Graded/Supported.lean][Supported] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` (Apache 2.0).
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] (Apache 2.0).
 Original notice: Copyright (c) 2026 Mei contributors. All rights reserved.
 Authors: Codex.
+
+[Supported]: https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/Algebra/Lie/Graded/Supported.lean
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section

@@ -10,23 +10,25 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Mathlib.LinearAlgebra.Matrix.Integer
 
+set_option doc.verso true
+
 /-!
 # Opposite short-root multiplication in the F4 carrier
 
 The opposite simple-root Gauss relation is valid over any commutative ring whenever
-`1 + a * b` is a unit. For the two short simple roots of the twenty-six-dimensional
+$`1 + a \cdot b` is a unit. For the two short simple roots of the twenty-six-dimensional
 carrier, the quadratic divided-power terms are essential, including in characteristic two.
 The torus factor uses the corresponding Bourbaki simple-coroot coordinate.
 
-The calculation uses the integral matrices of `TauCeti.F4ShortRoot.Basic` and the root-point
-formulas of `TauCeti.F4ShortRoot.Carrier`. A finite coefficient certificate groups equal
+The calculation uses the integral matrices of the basic short-root module and the root-point
+formulas of the short-root carrier module. A finite coefficient certificate groups equal
 matrix-entry calculations; no division by two or field hypothesis enters the relation.
 This does not identify the carrier with an independently pinned simply connected group.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §6 (rank-one relations).
-* R. W. Carter, *Simple Groups of Lie Type*, §6.1.
+* R. Steinberg, _Lectures on Chevalley Groups_, §6 (rank-one relations).
+* R. W. Carter, _Simple Groups of Lie Type_, §6.1.
 -/
 
 public section
@@ -135,9 +137,9 @@ private theorem gauss_torus_first {A : Type*} [CommRing A]
     clear h hc
     grind only
 
-/-- **The opposite-short-root Gauss relation.** If `c = 1 + a * b` is a unit, the
+/-- *The opposite-short-root Gauss relation.* If $`c = 1 + a \cdot b` is a unit, the
 product of positive and negative root points factors as negative root, simple-coroot torus,
-and positive root, with parameters `b / c` and `a / c`. The index is a short Bourbaki node. -/
+and positive root, with parameters $`b / c` and $`a / c`. The index is a short Bourbaki node. -/
 theorem rootSubgroupPoints_inl_mul_inr {A : Type*} [CommRing A]
     (i : Fin 4) (hi : 2 ≤ i.val) (a b : A) (c : Aˣ) (hc : (c : A) = 1 + a * b) :
     rootSubgroupPoints (.inl i) A (Multiplicative.ofAdd a) *
@@ -162,7 +164,7 @@ theorem rootSubgroupPoints_inl_mul_inr {A : Type*} [CommRing A]
   rw [gauss_torus_first i hi a b c hc, eq_mul_of_mul_inv_eq h]
 
 /-- The reverse opposite-short-root Gauss relation, with simple-coroot torus parameter
-`c⁻¹`, for a unit `c = 1 + a * b`. -/
+$`c^{-1}`, for a unit $`c = 1 + a \cdot b`. -/
 theorem rootSubgroupPoints_inr_mul_inl {A : Type*} [CommRing A]
     (i : Fin 4) (hi : 2 ≤ i.val) (a b : A) (c : Aˣ) (hc : (c : A) = 1 + a * b) :
     rootSubgroupPoints (.inr i) A (Multiplicative.ofAdd b) *

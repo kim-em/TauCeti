@@ -7,24 +7,27 @@ module
 
 public import TauCeti.Algebra.Lie.CartanInvolution.Matrix
 public import TauCeti.Algebra.Lie.IndefiniteUnitary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cartan involution of the special indefinite unitary Lie algebras
 
-The real Lie algebra `𝔰𝔲(p, q)` is closed under conjugate transpose
-(`TauCeti.conjTranspose_mem_specialIndefiniteUnitaryLieAlgebra`) and semisimple
-(`TauCeti.isSemisimple_specialIndefiniteUnitaryLieAlgebra`). So the matrix Cartan criterion
-`LieSubalgebra.isCartanInvolution_restrictNegConjTranspose` makes `θ X = -Xᴴ` a Cartan involution
-of `𝔰𝔲(p, q)` (Knapp, Prop. 6.28).
+The real Lie algebra $`\mathfrak{su}(p, q)` is closed under conjugate transpose
+({name}`TauCeti.conjTranspose_mem_specialIndefiniteUnitaryLieAlgebra`) and semisimple
+({name}`TauCeti.isSemisimple_specialIndefiniteUnitaryLieAlgebra`). So the matrix Cartan criterion
+{name}`LieSubalgebra.isCartanInvolution_restrictNegConjTranspose` makes
+$`\theta(X) = -X^{\mathsf{H}}` a Cartan involution of $`\mathfrak{su}(p, q)` (Knapp, Prop. 6.28).
 
 ## Main results
 
-* `TauCeti.isCartanInvolution_restrictNegConjTranspose_specialIndefiniteUnitaryLieAlgebra`:
-  `X ↦ -Xᴴ` is a Cartan involution of `𝔰𝔲(p, q)`.
+* {forward}`TauCeti.isCartanInvolution_restrictNegConjTranspose_specialIndefiniteUnitaryLieAlgebra`:
+  $`X \mapsto -X^{\mathsf{H}}` is a Cartan involution of $`\mathfrak{su}(p, q)`.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, 2nd ed., Chapter VI, §2, Proposition 6.28.
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, 2nd ed., Chapter VI, §2, Proposition 6.28.
 -/
 
 public section
@@ -33,7 +36,7 @@ namespace TauCeti
 
 variable {p q : Type*} [Fintype p] [Fintype q] [DecidableEq p] [DecidableEq q]
 
-/-- **`X ↦ -Xᴴ` is a Cartan involution of `𝔰𝔲(p, q)`.** -/
+/-- *$`X \mapsto -X^{\mathsf{H}}` is a Cartan involution of $`\mathfrak{su}(p, q)`.* -/
 theorem isCartanInvolution_restrictNegConjTranspose_specialIndefiniteUnitaryLieAlgebra :
     ((specialIndefiniteUnitaryLieAlgebra p q).restrictNegConjTranspose
       fun _ ↦ conjTranspose_mem_specialIndefiniteUnitaryLieAlgebra).IsCartanInvolution :=

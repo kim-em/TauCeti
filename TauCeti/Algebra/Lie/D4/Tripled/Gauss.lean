@@ -7,31 +7,37 @@ module
 
 public import TauCeti.Algebra.Lie.D4.Tripled.GroupScheme
 public import TauCeti.Algebra.Lie.Presentation.MinusculeWeightTable.Gauss
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Opposite-root factorization in the tripled D₄ carrier
 
 Opposite numbered simple-root subgroups satisfy the rank-one Gauss relation whenever
-`1 + a * b` is a unit. The middle factor is the value of the corresponding simple coroot:
-in fundamental-weight coordinates it is the existing weight torus at `Pi.mulSingle i c`.
-Both multiplication orders are covered, over arbitrary commutative coefficient rings.
+$`1 + a \cdot b` is a unit. The middle factor is the value of the corresponding simple coroot: in
+fundamental-weight coordinates it is the existing weight torus at {name}`Pi.mulSingle` with index
+$`i` and value $`c`. Both multiplication orders are covered, over arbitrary commutative coefficient
+rings.
 
 The carrier is not identified here with the independently pinned simply connected D₄ group
 scheme. These identities transfer to that group only along such an identification.
 
 ## Main results
 
-* `TauCeti.D4Tripled.rootSubgroupPoints_inl_mul_inr`: positive times negative factorization.
-* `TauCeti.D4Tripled.rootSubgroupPoints_inr_mul_inl`: negative times positive factorization.
+* {forward}`TauCeti.D4Tripled.rootSubgroupPoints_inl_mul_inr`: positive times negative
+  factorization.
+* {forward}`TauCeti.D4Tripled.rootSubgroupPoints_inr_mul_inl`: negative times positive
+  factorization.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §3, for the rank-one relations.
-* R. W. Carter, *Simple Groups of Lie Type*, Chapter 6.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3, for the rank-one relations.
+* R. W. Carter, _Simple Groups of Lie Type_, Chapter 6.
 
 The calculation specializes the generic minuscule Gauss factorization in
-`TauCeti.Algebra.Lie.Presentation.MinusculeWeightTable.Gauss` using the root and weight-torus
-matrices constructed in `TauCeti.Algebra.Lie.D4.Tripled.GroupScheme`.
+{module}`TauCeti.Algebra.Lie.Presentation.MinusculeWeightTable.Gauss` using the root and
+weight-torus matrices constructed in {module}`TauCeti.Algebra.Lie.D4.Tripled.GroupScheme`.
 -/
 
 public section
@@ -44,8 +50,8 @@ open DynkinType TauCeti.UniversalEnvelopingAlgebra
 
 variable {A : Type*} [CommRing A]
 
-/-- The Gauss factorization for opposite simple-root points. The unit `c` is `1 + a * b`,
-and the middle factor is the `i`-th simple coroot evaluated at `c`. No invertibility
+/-- The Gauss factorization for opposite simple-root points. The unit {lean}`c` is $`1 + a \cdot b`,
+and the middle factor is the {lean}`i`-th simple coroot evaluated at {lean}`c`. No invertibility
 of either root parameter is required. -/
 theorem rootSubgroupPoints_inl_mul_inr (i : Fin 4) (a b : A) (c : Aˣ)
     (hc : (c : A) = 1 + a * b) :

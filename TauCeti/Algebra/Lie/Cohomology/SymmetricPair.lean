@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.Lie.Cohomology.Relative.Basic
 
+set_option doc.verso true
+
 /-!
 # Relative cochains of symmetric Lie algebra pairs
 
@@ -22,8 +24,8 @@ namespace TauCeti.LieModule.Cohomology
 variable {R L M : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
   [AddCommGroup M] [Module R M] [LieRingModule L M] [LieModule R L M] [LieModule.IsTrivial L M]
 
-/-- The relative differential with trivial coefficients vanishes when `P` represents every
-class modulo `H` and the bracket of any two elements of `P` lies in `H`. -/
+/-- The relative differential with trivial coefficients vanishes when {lean}`P` represents every
+class modulo {lean}`H` and the bracket of any two elements of {lean}`P` lies in {lean}`H`. -/
 theorem d_eq_zero_of_mem_relativeCochains {H : LieSubalgebra R L} {P : Submodule R L}
     (hsup : H.toSubmodule ⊔ P = ⊤) (hbracket : ∀ x ∈ P, ∀ y ∈ P, ⁅x, y⁆ ∈ H)
     {n : ℕ} {ω : L [⋀^Fin n]→ₗ[R] M} (hω : ω ∈ relativeCochains R M H n) :

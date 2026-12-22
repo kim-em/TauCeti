@@ -11,6 +11,8 @@ import Mathlib.LinearAlgebra.Multilinear.Basic
 import Mathlib.Tactic.Abel
 import TauCeti.Algebra.Star.BigOperators
 
+set_option doc.verso true
+
 /-!
 # Adjoints of quantum minors
 
@@ -20,8 +22,8 @@ principal minors are self-adjoint at self-adjoint spectral parameters. The rever
 noncommutative products uses the row form, so the spectral shifts retain their order in the
 resulting column formula.
 
-The signed adjoint identity is `Formalism.FourierDecayAlt.Q.StarMinor` in L. Alpöge's
-formalization of the Riemann hypothesis for Dirichlet L-functions.
+The signed adjoint identity is the lemma StarMinor (namespace Formalism.FourierDecayAlt.Q) in L.
+Alpöge's formalization of the Riemann hypothesis for Dirichlet L-functions.
 -/
 
 public section

@@ -10,37 +10,42 @@ public import TauCeti.Algebra.Lie.InvariantForm.Pi
 public import TauCeti.Algebra.Lie.Killing.Perfect
 -- Non-public: this appears only inside proofs, never in the type of an exported declaration.
 import TauCeti.Algebra.Lie.Killing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant bilinear forms on a simple Lie algebra are multiples of the Killing form
 
-Let `L` be a Lie algebra over an algebraically closed field `K` whose adjoint module is
+Let $`L` be a Lie algebra over an algebraically closed field $`K` whose adjoint module is
 irreducible (for instance a simple Lie algebra) and whose Killing form is nondegenerate
-(`LieAlgebra.IsKilling`); such an `L` is automatically finite-dimensional
-(`TauCeti.finite_of_isKilling`). The Killing form is then a nonzero invariant form on the
-irreducible module `L`, so by `TauCeti.LieModule.exists_eq_smul_of_lieInvariant` every invariant
-bilinear form on `L` is a scalar multiple of it. In particular every invariant form on `L` is
-symmetric, and the invariant symmetric forms `TauCeti.LieModule.invariantForms K L L` are the line
-spanned by the Killing form.
+({name}`LieAlgebra.IsKilling`); such an $`L` is automatically finite-dimensional
+({name}`TauCeti.finite_of_isKilling`). The Killing form is then a nonzero invariant form on the
+irreducible module $`L`, so by {name}`TauCeti.LieModule.exists_eq_smul_of_lieInvariant` every
+invariant bilinear form on $`L` is a scalar multiple of it. In particular every invariant form on
+$`L` is symmetric, and the invariant symmetric forms {name}`TauCeti.LieModule.invariantForms` (for
+$`K`, $`L`, $`L`) are the line spanned by the Killing form.
 
 In characteristic zero a finite-dimensional simple Lie algebra is Killing (Cartan's criterion,
-`LieAlgebra.HasTrivialRadical.instIsKilling`), so this covers every finite-dimensional simple Lie
-algebra over an algebraically closed field of characteristic zero.
+{name (scope := "Mathlib.Algebra.Lie.CartanCriterion")}`LieAlgebra.HasTrivialRadical.instIsKilling`),
+so this covers every finite-dimensional simple Lie algebra over an algebraically closed field of
+characteristic zero.
 
 ## Main results
 
-* `TauCeti.LieAlgebra.exists_eq_smul_killingForm`: **every invariant bilinear form on `L` is a
-  scalar multiple of the Killing form.**
-* `TauCeti.LieAlgebra.isSymm_of_lieInvariant`: every invariant bilinear form on `L` is symmetric.
-* `TauCeti.LieAlgebra.invariantForms_eq_span_killingForm` and
-  `TauCeti.LieAlgebra.finrank_invariantForms_eq_one`: the invariant symmetric forms on `L` are the
-  line spanned by the Killing form.
-* `TauCeti.LieAlgebra.finrank_invariantForms_pi_eq_card`: a finite product of such Lie algebras
-  has one independent invariant symmetric form per factor.
+* {forward}`TauCeti.LieAlgebra.exists_eq_smul_killingForm`: *every invariant bilinear form on $`L`
+  is a scalar multiple of the Killing form.*
+* {forward}`TauCeti.LieAlgebra.isSymm_of_lieInvariant`: every invariant bilinear form on $`L` is
+  symmetric.
+* {forward}`TauCeti.LieAlgebra.invariantForms_eq_span_killingForm` and
+  {forward}`TauCeti.LieAlgebra.finrank_invariantForms_eq_one`: the invariant symmetric forms on $`L`
+  are the line spanned by the Killing form.
+* {forward}`TauCeti.LieAlgebra.finrank_invariantForms_pi_eq_card`: a finite product of such Lie
+  algebras has one independent invariant symmetric form per factor.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §5.1 for the
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §5.1 for the
   Killing form and §6.1 for Schur's lemma.
 -/
 
@@ -55,7 +60,7 @@ open _root_.LieAlgebra TauCeti.LieModule
 variable {K L : Type*} [Field K] [IsAlgClosed K] [LieRing L] [LieAlgebra K L]
 variable [_root_.LieModule.IsIrreducible K L L] [IsKilling K L]
 
-/-- **Every invariant bilinear form on a Lie algebra is a multiple of the Killing form**, for a
+/-- *Every invariant bilinear form on a Lie algebra is a multiple of the Killing form*, for a
 Lie algebra over an algebraically closed field whose adjoint module is
 irreducible and whose Killing form is nondegenerate, such as a simple Lie algebra in
 characteristic zero. -/
@@ -74,9 +79,9 @@ theorem isSymm_of_lieInvariant {Φ : LinearMap.BilinForm K L} (hΦ : Φ.lieInvar
   exact (mem_invariantForms_iff.mp (traceForm_mem_invariantForms K L L)).2.smul c
 
 variable (K L) in
-/-- **The invariant symmetric bilinear forms on a Lie algebra over an
+/-- *The invariant symmetric bilinear forms on a Lie algebra over an
 algebraically closed field whose adjoint module is irreducible and whose Killing form is
-nondegenerate are the line spanned by the Killing form.** -/
+nondegenerate are the line spanned by the Killing form.* -/
 theorem invariantForms_eq_span_killingForm : invariantForms K L L = K ∙ killingForm K L :=
   have _i := _root_.LieModule.nontrivial_of_isIrreducible K L L
   have _f := finite_of_isKilling (R := K) (L := L)

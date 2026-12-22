@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.Cohomology.Relative.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps of relative Lie algebra cochain complexes
@@ -16,11 +19,12 @@ forward. For equivariant relative complexes, the pullback also intertwines the i
 actions on the Lie algebras and on the coefficients. These maps commute with the
 Chevalley–Eilenberg differential and induce restriction and coefficient maps on cohomology.
 
-For relative cohomology of Lie groups and naturality of the comparison with continuous
-cohomology, see C. Wockel, *Topological group cohomology of Lie groups and Chern–Weil theory
-for compact symmetric spaces*, Theorem 3.3. The induced maps on cohomology are
-`relativeCohomologyMap` and `equivariantRelativeCohomologyMap`; their projection, identity,
-and composition laws express functoriality on cohomology.
+For relative cohomology of Lie groups and naturality of the comparison with continuous cohomology,
+see C. Wockel, *Topological group cohomology of Lie groups and Chern–Weil theory for compact
+symmetric spaces*, Theorem 3.3. The induced maps on cohomology are
+{forward (full := TauCeti.LieModule.Cohomology.relativeCohomologyMap)}`relativeCohomologyMap` and
+{forward (full := TauCeti.LieModule.Cohomology.equivariantRelativeCohomologyMap)}`equivariantRelativeCohomologyMap`;
+their projection, identity, and composition laws express functoriality on cohomology.
 -/
 
 public section
@@ -198,7 +202,7 @@ noncomputable def relativeCohomologyMap (e : M →ₗ[R] M') (φ : L' →ₗ⁅R
     relativeCohomology R M H n ⟶ relativeCohomology R M' H' n :=
   homologyMap (relativeCochainComplexMap e φ he hφ) n
 
-/-- `relativeCohomologyMap` is induced on homology by `relativeCochainComplexMap`. -/
+/-- {name}`relativeCohomologyMap` is induced on homology by {name}`relativeCochainComplexMap`. -/
 theorem relativeCohomologyMap_def (e : M →ₗ[R] M') (φ : L' →ₗ⁅R⁆ L)
     (he : ∀ (x : L') (m : M), e ⁅φ x, m⁆ = ⁅x, e m⁆)
     (hφ : ∀ x ∈ H', φ x ∈ H) (n : ℕ) :
@@ -358,7 +362,8 @@ noncomputable def equivariantRelativeCohomologyMap (e : M →ₗ[R] M') (φ : L'
       equivariantRelativeCohomology R M' Ad' ρ' H' hρ' n :=
   homologyMap (equivariantRelativeCochainComplexMap e φ f he hφ hAd hCoeff) n
 
-/-- `equivariantRelativeCohomologyMap` is induced by `equivariantRelativeCochainComplexMap`. -/
+/-- {name}`equivariantRelativeCohomologyMap` is induced by
+{name}`equivariantRelativeCochainComplexMap`. -/
 theorem equivariantRelativeCohomologyMap_def (e : M →ₗ[R] M') (φ : L' →ₗ⁅R⁆ L)
     (f : K' → K) (he : ∀ (x : L') (m : M), e ⁅φ x, m⁆ = ⁅x, e m⁆)
     (hφ : ∀ x ∈ H', φ x ∈ H)

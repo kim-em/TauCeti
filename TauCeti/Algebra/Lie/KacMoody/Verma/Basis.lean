@@ -9,56 +9,65 @@ public import TauCeti.Algebra.Lie.KacMoody.Verma.Free
 public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Basis
 -- Non-public: `Module.Basis.iInf_eigenspace_eq_span_image`, joint eigenspaces in a diagonal basis.
 import TauCeti.LinearAlgebra.Eigenspace.DiagonalBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weight multiplicities of a Kac–Moody Verma module
 
-Let `R` be a realization of an integer matrix over a field `K`, with Cartan space `H`, let
-`𝔤 = TauCeti.KacMoody.PresentedLieAlgebra R` be the Lie algebra it presents, and let `λ` be a linear
-form on `H` vanishing on the kernel of `TauCeti.KacMoody.cartanElement` (for instance any `λ` when
-the matrix is a generalized Cartan matrix, by `TauCeti.KacMoody.cartanElement_injective`).
+Let $`R` be a realization of an integer matrix over a field $`K`, with Cartan space $`H`, let
+$`\mathfrak{g}` = {name}`TauCeti.KacMoody.PresentedLieAlgebra` of $`R` be the Lie algebra it
+presents, and let $`\lambda` be a linear form on $`H` vanishing on the kernel of
+{name}`TauCeti.KacMoody.cartanElement` (for instance any $`\lambda` when the matrix is a generalized
+Cartan matrix, by {name}`TauCeti.KacMoody.cartanElement_injective`).
 
-The Verma module `M(λ)` is a free `U(n⁻)`-module of rank one on its canonical generator `v_λ`
-(`TauCeti.KacMoody.universalEnvelopingEquivVermaModule`).
+The Verma module $`M(\lambda)` is a free $`U(n^-)`-module of rank one on its canonical generator
+$`v_\lambda` ({name}`TauCeti.KacMoody.universalEnvelopingEquivVermaModule`).
 
-An ordered basis of `n⁻` therefore gives a basis of `M(λ)`, the ordered monomials applied to `v_λ`
-(`TauCeti.KacMoody.vermaBasis`). If the basis of `n⁻` consists of root vectors, of roots `w i`,
-then the basis vector of exponent `n` is a weight vector of weight `λ + ∑ᵢ nᵢ w i`, and the
-dimension of the weight space `M(λ)_μ` is the number of exponents of weight `μ`
-(`TauCeti.KacMoody.finrank_weightSpace_vermaModule_eq_natCard`). Over a field of characteristic
-zero, `n⁻` is the direct sum of the finite-dimensional root spaces `𝔤_{-α}`, `α ∈ Q₊ \ {0}`, so it
-has a basis made of root vectors with `dim 𝔤_{-α}` vectors of root `-α`
-(`TauCeti.KacMoody.exists_basis_negativeSubalgebra_mem_rootSpace`). The dimension of `M(λ)_μ` is
-then the number of root partitions of `λ - μ`: the ways of writing `λ - μ` as `∑ nₐ,ⱼ α` over the
-pairs of a nonzero `α ∈ Q₊` and an index `j < dim 𝔤_{-α}`
-(`TauCeti.KacMoody.finrank_weightSpace_vermaModule`). Only the positive roots, the `α` with
-`𝔤_{-α} ≠ 0`, carry indices, each as many as its root multiplicity; imaginary roots, whose
-multiplicities may exceed one, are counted in the same way.
+An ordered basis of $`n^-` therefore gives a basis of $`M(\lambda)`, the ordered monomials applied
+to $`v_\lambda` ({forward}`TauCeti.KacMoody.vermaBasis`). If the basis of $`n^-` consists of root
+vectors, of roots $`w(i)`, then the basis vector of exponent $`n` is a weight vector of weight
+$`\lambda + \sum_i n_i w(i)`, and the dimension of the weight space $`M(\lambda)_\mu` is the number
+of exponents of weight $`\mu`
+({forward}`TauCeti.KacMoody.finrank_weightSpace_vermaModule_eq_natCard`). Over a field of
+characteristic zero, $`n^-` is the direct sum of the finite-dimensional root spaces
+$`\mathfrak{g}_{-\alpha}`, $`\alpha \in Q_+ \setminus \{0\}`, so it has a basis made of root vectors
+with $`\dim \mathfrak{g}_{-\alpha}` vectors of root $`-\alpha`
+({name}`TauCeti.KacMoody.exists_basis_negativeSubalgebra_mem_rootSpace`). The dimension of
+$`M(\lambda)_\mu` is then the number of root partitions of $`\lambda - \mu`: the ways of writing
+$`\lambda - \mu` as $`\sum n_{\alpha,j} \alpha` over the pairs of a nonzero $`\alpha \in Q_+` and an
+index $`j < \dim \mathfrak{g}_{-\alpha}`
+({forward}`TauCeti.KacMoody.finrank_weightSpace_vermaModule`). Only the positive roots, the
+$`\alpha` with $`\mathfrak{g}_{-\alpha} \ne 0`, carry indices, each as many as its root
+multiplicity; imaginary roots, whose multiplicities may exceed one, are counted in the same way.
 
-The argument follows the finite-type Verma basis `TauCeti.vermaBasis` of
-`TauCeti.Algebra.Lie.HighestWeight.Weight.Verma`: both use the description of the joint
-eigenspaces of a diagonal family, `Module.Basis.iInf_eigenspace_eq_span_image`.
+The argument follows the finite-type Verma basis
+{name (scope := "TauCeti.Algebra.Lie.HighestWeight.Weight.Verma")}`TauCeti.vermaBasis` of
+{module -checked}`TauCeti.Algebra.Lie.HighestWeight.Weight.Verma`: both use the description of the
+joint eigenspaces of a diagonal family, {name}`Module.Basis.iInf_eigenspace_eq_span_image`.
 
 ## Main definitions
 
-* `TauCeti.KacMoody.vermaBasis`: the basis of `M(λ)` made of the ordered monomials in a basis of
-  `n⁻` applied to `v_λ`.
+* {forward}`TauCeti.KacMoody.vermaBasis`: the basis of $`M(\lambda)` made of the ordered monomials
+  in a basis of $`n^-` applied to $`v_\lambda`.
 
 ## Main results
 
-* `TauCeti.KacMoody.vermaBasis_mem_weightSpace`,
-  `TauCeti.KacMoody.weightSpace_vermaModule_eq_span` and
-  `TauCeti.KacMoody.finrank_weightSpace_vermaModule_eq_natCard`: for a basis of `n⁻` made of root
-  vectors, the basis of `M(λ)` consists of weight vectors and its vectors of weight `μ` span, and
-  count the dimension of, `M(λ)_μ`.
-* `TauCeti.KacMoody.finrank_weightSpace_vermaModule`: in characteristic zero, `dim M(λ)_μ` is the
-  number of root partitions of `λ - μ`, using the basis of `n⁻` made of root vectors given by
-  `TauCeti.KacMoody.exists_basis_negativeSubalgebra_mem_rootSpace`.
+* {forward}`TauCeti.KacMoody.vermaBasis_mem_weightSpace`,
+  {forward}`TauCeti.KacMoody.weightSpace_vermaModule_eq_span` and
+  {forward}`TauCeti.KacMoody.finrank_weightSpace_vermaModule_eq_natCard`: for a basis of $`n^-` made
+  of root vectors, the basis of $`M(\lambda)` consists of weight vectors and its vectors of weight
+  $`\mu` span, and count the dimension of, $`M(\lambda)_\mu`.
+* {forward}`TauCeti.KacMoody.finrank_weightSpace_vermaModule`: in characteristic zero,
+  $`\dim M(\lambda)_\mu` is the number of root partitions of $`\lambda - \mu`, using the basis of
+  $`n^-` made of root vectors given by
+  {name}`TauCeti.KacMoody.exists_basis_negativeSubalgebra_mem_rootSpace`.
 
 ## References
 
-* V. G. Kac, *Infinite-dimensional Lie algebras*, third edition, §9.2.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §20.3.
+* V. G. Kac, _Infinite-dimensional Lie algebras_, third edition, §9.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §20.3.
 -/
 
 public section
@@ -82,16 +91,16 @@ variable (hlam : LinearMap.ker (cartanElement R) ≤ LinearMap.ker lam)
   {σ : Type*} [LinearOrder σ] (B : Basis σ K (negativeSubalgebra R))
 include hlam
 
-/-- **The Poincaré–Birkhoff–Witt basis of the Verma module** attached to an ordered basis `B` of
-the negative subalgebra `n⁻`: the vector of exponent `n` is the ordered monomial of
-`Module.Basis.pbwBasis` in `B`, with exponent `n`, applied to the canonical generator `v_lam`
-(`TauCeti.KacMoody.vermaBasis_apply`). It is a basis because `M(lam)` is a free `U(n⁻)`-module of
-rank one on `v_lam`. -/
+/-- *The Poincaré–Birkhoff–Witt basis of the Verma module* attached to an ordered basis {lean}`B` of
+the negative subalgebra $`n^-`: the vector of exponent $`n` is the ordered monomial of
+{name}`Module.Basis.pbwBasis` in {lean}`B`, with exponent $`n`, applied to the canonical generator
+$`v_{\mathrm{lam}}` ({forward}`TauCeti.KacMoody.vermaBasis_apply`). It is a basis because
+$`M(\mathrm{lam})` is a free $`U(n^-)`-module of rank one on $`v_{\mathrm{lam}}`. -/
 noncomputable def vermaBasis : Basis (σ →₀ ℕ) K (VermaModule R lam) :=
   B.pbwBasis.map ((universalEnvelopingEquivVermaModule lam hlam).restrictScalars K)
 
-/-- The basis vector of exponent `n` is the ordered monomial of exponent `n` in `B`, applied to the
-canonical generator. -/
+/-- The basis vector of exponent {lean}`n` is the ordered monomial of exponent {lean}`n` in
+{lean}`B`, applied to the canonical generator. -/
 theorem vermaBasis_apply (n : σ →₀ ℕ) :
     vermaBasis hlam B n =
       UniversalEnvelopingAlgebra.map K (negativeSubalgebra R).incl (B.pbwBasis n) •
@@ -100,8 +109,8 @@ theorem vermaBasis_apply (n : σ →₀ ℕ) :
     universalEnvelopingEquivVermaModule_apply]
 
 omit hlam [LinearOrder σ] in
-/-- A product of root vectors, applied to `v_lam`, is a weight vector whose weight is `lam`
-shifted by their roots. -/
+/-- A product of root vectors, applied to $`v_{\mathrm{lam}}`, is a weight vector whose weight is
+{lean}`lam` shifted by their roots. -/
 private theorem prod_smul_vermaGenerator_mem_weightSpace {f : σ → PresentedLieAlgebra R}
     {w : σ → Module.Dual K H} (hf : ∀ i, f i ∈ rootSpace R (w i)) (word : List σ) :
     ((word.map fun i ↦ ι K (f i)).prod : U) • vermaGenerator R lam ∈
@@ -114,9 +123,9 @@ private theorem prod_smul_vermaGenerator_mem_weightSpace {f : σ → PresentedLi
     convert lie_mem_weightSpace_of_mem_rootSpace (hf i) ih using 2
     abel
 
-/-- **The basis vectors of a Verma module are weight vectors.** If each vector `B i` of the basis
-of `n⁻` is a root vector of root `w i`, then the basis vector of exponent `n` has weight
-`lam + ∑ᵢ nᵢ w i`. -/
+/-- *The basis vectors of a Verma module are weight vectors.* If each vector $`B(i)` of the basis
+of $`n^-` is a root vector of root $`w(i)`, then the basis vector of exponent {lean}`n` has weight
+$`\mathrm{lam} + \sum_i n_i w(i)`. -/
 theorem vermaBasis_mem_weightSpace {w : σ → Module.Dual K H}
     (hB : ∀ i, (B i : PresentedLieAlgebra R) ∈ rootSpace R (w i)) (n : σ →₀ ℕ) :
     vermaBasis hlam B n ∈
@@ -127,9 +136,10 @@ theorem vermaBasis_mem_weightSpace {w : σ → Module.Dual K H}
   convert prod_smul_vermaGenerator_mem_weightSpace hB (n.toMultiset.sort (· ≤ ·))
   simp [Function.comp_def]
 
-/-- **A weight space of a Verma module is spanned by the basis vectors of that weight.** If each
-vector `B i` of the basis of `n⁻` is a root vector of root `w i`, the weight space `M(lam)_mu` is
-spanned by the basis vectors whose exponent `n` satisfies `lam + ∑ᵢ nᵢ w i = mu`. -/
+/-- *A weight space of a Verma module is spanned by the basis vectors of that weight.* If each
+vector $`B(i)` of the basis of $`n^-` is a root vector of root $`w(i)`, the weight space
+$`M(\mathrm{lam})_{\mathrm{mu}}` is spanned by the basis vectors whose exponent $`n` satisfies
+$`\mathrm{lam} + \sum_i n_i w(i) = \mathrm{mu}`. -/
 theorem weightSpace_vermaModule_eq_span {w : σ → Module.Dual K H}
     (hB : ∀ i, (B i : PresentedLieAlgebra R) ∈ rootSpace R (w i)) (mu : Module.Dual K H) :
     weightSpace R (VermaModule R lam) mu =
@@ -141,10 +151,11 @@ theorem weightSpace_vermaModule_eq_span {w : σ → Module.Dual K H}
   · rw [toEnd_apply_apply]
     exact mem_weightSpace_iff.mp (vermaBasis_mem_weightSpace hlam B hB n) x
 
-/-- **The weight multiplicities of a Verma module count exponents.** If each vector `B i` of the
-basis of `n⁻` is a root vector of root `w i`, then the weight space `M(lam)_mu` has dimension the
-number of exponents `n` with `lam + ∑ᵢ nᵢ w i = mu`. When there are infinitely many such exponents
-both sides are `0`. -/
+/-- *The weight multiplicities of a Verma module count exponents.* If each vector $`B(i)` of the
+basis of $`n^-` is a root vector of root $`w(i)`, then the weight space
+$`M(\mathrm{lam})_{\mathrm{mu}}` has dimension the number of exponents $`n` with
+$`\mathrm{lam} + \sum_i n_i w(i) = \mathrm{mu}`. When there are infinitely many such exponents both
+sides are $`0`. -/
 theorem finrank_weightSpace_vermaModule_eq_natCard {w : σ → Module.Dual K H}
     (hB : ∀ i, (B i : PresentedLieAlgebra R) ∈ rootSpace R (w i)) (mu : Module.Dual K H) :
     finrank K (weightSpace R (VermaModule R lam) mu) =
@@ -164,11 +175,12 @@ section RootPartition
 
 variable [CharZero K]
 
-/-- **The weight multiplicities of a Verma module are counted by root partitions**: over a field
-of characteristic zero, `dim M(lam)_mu` is the number of ways of writing `lam - mu` as a sum
-`∑ nₐ,ⱼ α`, with natural coefficients, over the pairs of a nonzero element `α` of the positive root
-cone `Q₊` and an index `j < dim 𝔤_{-α}`. So each `α` is used with as many independent indices as
-its root multiplicity. When there are infinitely many such ways both sides are `0`. -/
+/-- *The weight multiplicities of a Verma module are counted by root partitions*: over a field of
+characteristic zero, $`\dim M(\mathrm{lam})_{\mathrm{mu}}` is the number of ways of writing
+{lean}`lam - mu` as a sum $`\sum n_{\alpha,j} \alpha`, with natural coefficients, over the pairs of
+a nonzero element $`\alpha` of the positive root cone $`Q_+` and an index
+$`j < \dim \mathfrak{g}_{-\alpha}`. So each $`\alpha` is used with as many independent indices as
+its root multiplicity. When there are infinitely many such ways both sides are $`0`. -/
 theorem finrank_weightSpace_vermaModule
     (hlam : LinearMap.ker (cartanElement R) ≤ LinearMap.ker lam) (mu : Module.Dual K H) :
     finrank K (weightSpace R (VermaModule R lam) mu) =

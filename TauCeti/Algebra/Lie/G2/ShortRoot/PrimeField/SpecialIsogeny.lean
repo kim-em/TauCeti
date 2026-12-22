@@ -12,51 +12,56 @@ public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.RootDatum.SpecialIsogeny
 public import TauCeti.Algebra.Lie.G2.ShortRoot.IsogenyMultiplicative
 public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Frobenius
 public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.PreservesTensors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The special isogeny of the short-root type-G2 carrier
 
-The matrix `Matrix.g2SpecialIsogeny` of signed two-by-two minors is multiplicative on matrices
-preserving the type-`G₂` cross product and its invariant dual form.  The universal point of the
-short-root carrier over `𝔽₃` preserves both tensors, so the formula determines an endomorphism of
-the carrier.  Its action exchanges the two numbered simple roots, cubes the parameter at the
-short root, and sends a torus point `(s₀, s₁)` to `(s₁, s₀³)`.
+The matrix {name}`Matrix.g2SpecialIsogeny` of signed two-by-two minors is multiplicative on matrices
+preserving the type-$`G_2` cross product and its invariant dual form. The universal point of the
+short-root carrier over $`\mathbb{F}_3` preserves both tensors, so the formula determines an
+endomorphism of the carrier. Its action exchanges the two numbered simple roots, cubes the parameter
+at the short root, and sends a torus point $`(s_0, s_1)` to $`(s_1, s_0^3)`.
 
-The square is the prime-field Frobenius of `TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Frobenius`,
-on the coordinate Hopf algebra, on the carrier group scheme, and on points.
+The square is the prime-field Frobenius of
+{module}`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Frobenius`, on the coordinate Hopf algebra, on
+the carrier group scheme, and on points.
 
-The carrier is not identified here with the pinned simply connected group scheme of type `G₂`;
+The carrier is not identified here with the pinned simply connected group scheme of type $`G_2`;
 the construction transfers to that group scheme only along such an identification.
 
 ## Main definitions
 
-* `TauCeti.G2ShortRoot.PrimeField.specialIsogenyCoordinateMap`: the endomorphism of the carrier's
-  coordinate Hopf algebra.
-* `TauCeti.G2ShortRoot.PrimeField.specialIsogenyHom`: the resulting carrier endomorphism.
-* `TauCeti.G2ShortRoot.PrimeField.specialIsogeny`: its action on matrix-valued points.
+* {forward}`TauCeti.G2ShortRoot.PrimeField.specialIsogenyCoordinateMap`: the endomorphism of the
+  carrier's coordinate Hopf algebra.
+* {forward}`TauCeti.G2ShortRoot.PrimeField.specialIsogenyHom`: the resulting carrier endomorphism.
+* {forward}`TauCeti.G2ShortRoot.PrimeField.specialIsogeny`: its action on matrix-valued points.
 
 ## Main results
 
-* `TauCeti.G2ShortRoot.PrimeField.specialIsogeny_rootSubgroupPoints` and
-  `TauCeti.G2ShortRoot.PrimeField.specialIsogeny_weightTorusPoints`: the pinning equations.
-* `TauCeti.G2ShortRoot.PrimeField.schemePointsMulEquiv_comp_specialIsogenyHom`: compatibility
-  between the scheme endomorphism and the named point map.
-* `TauCeti.G2ShortRoot.PrimeField.schemePointsMulEquiv_comp_rootSubgroup_comp_specialIsogenyHom`
+* {forward}`TauCeti.G2ShortRoot.PrimeField.specialIsogeny_rootSubgroupPoints` and
+  {forward}`TauCeti.G2ShortRoot.PrimeField.specialIsogeny_weightTorusPoints`: the pinning equations.
+* {forward}`TauCeti.G2ShortRoot.PrimeField.schemePointsMulEquiv_comp_specialIsogenyHom`:
+  compatibility between the scheme endomorphism and the named point map.
+* {forward}`TauCeti.G2ShortRoot.PrimeField.schemePointsMulEquiv_comp_rootSubgroup_comp_specialIsogenyHom`
   and its torus counterpart: the pinning equations for scheme-valued points.
-* `TauCeti.G2ShortRoot.PrimeField.map_carrierGenericMatrix_specialIsogenyCoordinateMap`: the
-  defining equation of the coordinate map on the universal point.
-* `TauCeti.G2ShortRoot.PrimeField.specialIsogenyCoordinateMap_comp_self`,
-  `TauCeti.G2ShortRoot.PrimeField.specialIsogenyHom_comp_self`, and
-  `TauCeti.G2ShortRoot.PrimeField.specialIsogeny_comp_specialIsogeny`: the Frobenius square
+* {forward}`TauCeti.G2ShortRoot.PrimeField.map_carrierGenericMatrix_specialIsogenyCoordinateMap`:
+  the defining equation of the coordinate map on the universal point.
+* {forward}`TauCeti.G2ShortRoot.PrimeField.specialIsogenyCoordinateMap_comp_self`,
+  {forward}`TauCeti.G2ShortRoot.PrimeField.specialIsogenyHom_comp_self`, and
+  {forward}`TauCeti.G2ShortRoot.PrimeField.specialIsogeny_comp_specialIsogeny`: the Frobenius square
   relations.
-* `TauCeti.G2ShortRoot.PrimeField.pointsMap_specialIsogeny`: naturality in the value algebra.
+* {forward}`TauCeti.G2ShortRoot.PrimeField.pointsMap_specialIsogeny`: naturality in the value
+  algebra.
 
 ## References
 
-* R. Steinberg, *Endomorphisms of linear algebraic groups*, Memoirs AMS **80** (1968), §11.
-* R. W. Carter, *Simple Groups of Lie Type*, §§12.3 and 13.4.
-* S. Garibaldi and R. M. Guralnick, *Simple groups stabilizing polynomials*, Forum of Mathematics
-  Pi **3** (2015), §6.
+* R. Steinberg, _Endomorphisms of linear algebraic groups_, Memoirs AMS *80* (1968), §11.
+* R. W. Carter, _Simple Groups of Lie Type_, §§12.3 and 13.4.
+* S. Garibaldi and R. M. Guralnick, _Simple groups stabilizing polynomials_, Forum of Mathematics
+  Pi *3* (2015), §6.
 
 -/
 
@@ -287,14 +292,15 @@ noncomputable def specialIsogenyCoordinateMap : carrierAlgebra ⟶ carrierAlgebr
   CommHopfAlgCat.liftQuotient (CommHopfAlgCat.commonKernelHopfIdeal generator)
     ambientCoordinateMap commonKernelHopfIdeal_toIdeal_le_ker_ambientCoordinateMap
 
-/-- The special isogeny as an endomorphism of the short-root type-`G₂` carrier over `𝔽₃`. -/
+/-- The special isogeny as an endomorphism of the short-root type-$`G_2` carrier over
+$`\mathbb{F}_3`. -/
 noncomputable def specialIsogenyHom : groupScheme ⟶ groupScheme :=
   eqToHom groupScheme_eq_commonKernelSpec ≫
     CommHopfAlgCat.commonKernelSpecRestrict ambientCoordinateMap
       commonKernelHopfIdeal_toIdeal_le_ker_ambientCoordinateMap ≫
     eqToHom groupScheme_eq_commonKernelSpec.symm
 
-/-- The comorphism of the carrier special isogeny is `specialIsogenyCoordinateMap`. -/
+/-- The comorphism of the carrier special isogeny is {name}`specialIsogenyCoordinateMap`. -/
 theorem specialIsogenyHom_eq_map_specialIsogenyCoordinateMap :
     specialIsogenyHom =
       eqToHom groupScheme_eq_commonKernelSpec ≫
@@ -355,7 +361,7 @@ private theorem coe_generatedPointsEndomorphism
   exact key
 
 /-- The special isogeny on matrix-valued points of the carrier, functorially over every
-`𝔽₃`-algebra. -/
+$`\mathbb{F}_3`-algebra. -/
 noncomputable def specialIsogeny (A : Type v) [CommRing A] [Algebra (ZMod 3) A] :
     points A →* points A :=
   (MulEquiv.subgroupCongr (points_def A).symm).toMonoidHom.comp
@@ -386,7 +392,7 @@ theorem specialIsogeny_rootSubgroupPoints (k : Fin 2 ⊕ Fin 2) (t : A) :
   rw [coe_specialIsogeny]
   exact g2SpecialIsogeny_coe_rootSubgroupPoints k t
 
-/-- The special isogeny sends a torus point `(s₀, s₁)` to `(s₁, s₀³)`. -/
+/-- The special isogeny sends a torus point $`(s_0, s_1)` to $`(s_1, s_0^3)`. -/
 @[simp]
 theorem specialIsogeny_weightTorusPoints (s : Fin 2 → Aˣ) :
     specialIsogeny A (weightTorusPoints A s) =
@@ -486,7 +492,7 @@ private theorem coordinate_hom_ext {K : CommHopfAlgCat (ZMod 3)}
   simpa only [BialgHom.coe_toAlgHom] using hab
 
 /-- The special isogeny's coordinate map sends the universal point of the carrier to its
-signed-minor image: this is the defining equation of `specialIsogenyCoordinateMap`. -/
+signed-minor image: this is the defining equation of {name}`specialIsogenyCoordinateMap`. -/
 theorem map_carrierGenericMatrix_specialIsogenyCoordinateMap :
     carrierGenericMatrix.map specialIsogenyCoordinateMap.hom.toAlgHom =
       g2SpecialIsogeny carrierGenericMatrix := by
@@ -519,7 +525,7 @@ private theorem pointsMulEquiv_map_specialIsogenyCoordinateMap
   simpa only [Matrix.map_map, Function.comp_apply, BialgHom.coe_toAlgHom,
     g2SpecialIsogeny_map] using h
 
-/-- The action induced by `specialIsogenyHom` on scheme-valued carrier points is the named
+/-- The action induced by {name}`specialIsogenyHom` on scheme-valued carrier points is the named
 matrix-valued special isogeny. -/
 @[simp]
 theorem schemePointsMulEquiv_comp_specialIsogenyHom
@@ -610,7 +616,7 @@ theorem schemePointsMulEquiv_comp_rootSubgroup_comp_specialIsogenyHom
   simp only [toAdd_ofAdd]
 
 /-- On scheme-valued points, composing the weight torus with the carrier special isogeny sends
-`(s₀, s₁)` to `(s₁, s₀³)`. -/
+$`(s_0, s_1)` to $`(s_1, s_0^3)`. -/
 @[simp]
 theorem schemePointsMulEquiv_comp_weightTorus_comp_specialIsogenyHom
     (B : Type) [CommRing B] [Algebra (ZMod 3) B]

@@ -12,28 +12,34 @@ public import TauCeti.Algebra.Lie.E6.Minuscule.Generated.Serre
 public import TauCeti.Algebra.Lie.E6.Minuscule.WeightTorus
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Assembly
 import TauCeti.Algebra.Lie.E6.Minuscule.Generated.WeightTorus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple-coroot differentials in the generated E₆ group
 
-The simple coroots, expressed as fundamental-weight coordinate evaluations, define
-cocharacters through the weight torus of the generated subgroup of `GL₂₇`. Their differentials
-are precisely the opposite-root brackets `generatedCartanVector`, over every commutative ring.
-Thus the Serre comparison sends its Cartan generators to the actual coroot differentials,
-not merely to matrices with the expected eigenvalues.
+The simple coroots, expressed as fundamental-weight coordinate evaluations, define cocharacters
+through the weight torus of the generated subgroup of $`\operatorname{GL}_{27}`. Their differentials
+are precisely the opposite-root brackets
+{forward_lean (ns := TauCeti.E6Minuscule)}`generatedCartanVector`, over every commutative ring. Thus
+the Serre comparison sends its Cartan generators to the actual coroot differentials, not merely to
+matrices with the expected eigenvalues.
 
-`generatedCartanBasis` gives a basis of the toral tangent image. The torus differential and
-these six vectors are injective and independent, respectively, even in characteristic three,
-where the E₆ Cartan matrix itself becomes singular. This uses the full weight lattice of the
-minuscule representation, not invertibility of the Cartan matrix. Neither maximality of the
-torus nor surjectivity of the Serre comparison is asserted.
+{forward (full := TauCeti.E6Minuscule.generatedCartanBasis)}`generatedCartanBasis` gives a basis of
+the toral tangent image. The torus differential and these six vectors are injective and independent,
+respectively, even in characteristic three, where the E₆ Cartan matrix itself becomes singular. This
+uses the full weight lattice of the minuscule representation, not invertibility of the Cartan
+matrix. Neither maximality of the torus nor surjectivity of the Serre comparison is asserted.
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate V.
-* The coroot comparison follows `TauCeti.Algebra.Lie.E7.Minuscule.Generated.Coroot`, using
-  the generic `DynkinType.coroot_simpleIndex` and split-torus tangent interfaces directly.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate V.
+* The coroot comparison follows
+  {module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Generated.Coroot`, using the generic
+  {name (full := TauCeti.DynkinType.coroot_simpleIndex)}`DynkinType.coroot_simpleIndex` and
+  split-torus tangent interfaces directly.
 -/
 
 public section
@@ -79,7 +85,7 @@ theorem generatedCorootCocharacter_eq_cocharacter_coroot_simpleIndex (i : Fin 6)
   exact heval.trans (DynkinType.E6.coroot_simpleIndex DynkinType.valid_E6 i).symm
 
 /-- The coroot differential has diagonal entries given by pairing each minuscule weight
-with the corresponding simple coroot. The tangent vector of `𝔾ₘ` is normalized to one. -/
+with the corresponding simple coroot. The tangent vector of $`\mathbb{G}_m` is normalized to one. -/
 theorem generatedTangentMatrixLieHom_derivationComp_generatedCorootCocharacter (i : Fin 6) :
     generatedTangentMatrixLieHom R
         (derivationComp (generatedCorootCocharacter R i)

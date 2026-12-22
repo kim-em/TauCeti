@@ -8,12 +8,15 @@ module
 public import TauCeti.Algebra.Lie.E6.Minuscule.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.Torus.Basic
 import TauCeti.Algebra.AlgebraicGroup.Hopf.KernelPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The intrinsic weight-torus ideal of the E₆ minuscule carrier
 
-The twenty-seven minuscule weights span the type-`E₆` character lattice, so restriction of
-carrier coordinates to the rank-six weight torus is surjective, over `ℤ` and after base change to
+The twenty-seven minuscule weights span the type-$`E_6` character lattice, so restriction of carrier
+coordinates to the rank-six weight torus is surjective, over $`\mathbb{Z}` and after base change to
 any commutative ring. Its kernel therefore defines a closed split torus inside the carrier, with
 quotient coordinate algebra canonically identified with the split-torus coordinate algebra. This
 file identifies its points with the named minuscule weight-torus matrices over every commutative
@@ -21,25 +24,26 @@ value algebra and proves that its defining ideal is the scalar extension of the 
 ideal.
 
 These are the closed-subgroup data of the torus in a pinning of the carrier. Neither maximality
-of the torus nor an identification with the pinned simply connected type-`E₆` group is asserted.
+of the torus nor an identification with the pinned simply connected type-$`E_6` group is asserted.
 
 ## Main declarations
 
-* `TauCeti.E6Minuscule.weightTorusToBaseChangeCoordinateMap_surjective`: the transported
+* {forward}`TauCeti.E6Minuscule.weightTorusToBaseChangeCoordinateMap_surjective`: the transported
   weight-torus coordinate map is surjective over every commutative ring.
-* `TauCeti.E6Minuscule.weightTorusDefiningIdeal`: the intrinsic ideal in the specialized carrier.
-* `TauCeti.E6Minuscule.weightTorusCoordinateIso`: its quotient is the rank-six split torus.
-* `TauCeti.E6Minuscule.map_quotientPointsSubgroup_weightTorusDefiningIdeal`: the torus points in
-  the ambient general linear group are exactly the named weight-torus matrix points.
-* `TauCeti.E6Minuscule.map_baseChangeHopfIdeal_weightTorusIntegralDefiningIdeal`: compatibility
-  with scalar extension from the integral carrier, without a flatness assumption.
+* {forward}`TauCeti.E6Minuscule.weightTorusDefiningIdeal`: the intrinsic ideal in the specialized
+  carrier.
+* {forward}`TauCeti.E6Minuscule.weightTorusCoordinateIso`: its quotient is the rank-six split torus.
+* {forward}`TauCeti.E6Minuscule.map_quotientPointsSubgroup_weightTorusDefiningIdeal`: the torus
+  points in the ambient general linear group are exactly the named weight-torus matrix points.
+* {forward}`TauCeti.E6Minuscule.map_baseChangeHopfIdeal_weightTorusIntegralDefiningIdeal`:
+  compatibility with scalar extension from the integral carrier, without a flatness assumption.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 3 and 17.
-* The construction specializes the type-`E₇` one in
-  `TauCeti.Algebra.Lie.E7.Minuscule.WeightTorus`, with the surjectivity arguments of
-  `TauCeti.Algebra.Lie.E7.Minuscule.ClosedGenerators`.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 3 and 17.
+* The construction specializes the type-$`E_7` one in
+  {module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.WeightTorus`, with the surjectivity arguments
+  of {module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.ClosedGenerators`.
 -/
 
 public section
@@ -67,7 +71,7 @@ theorem weightTorusIntegralCoordinateMap_surjective :
   rw [← mkQuotient_comp_weightTorusIntegralCoordinateMap] at h
   simpa only [_root_.CommHopfAlgCat.hom_comp, BialgHom.coe_comp] using h
 
-/-- **The transported rank-six weight-torus coordinate map is surjective.** Thus the weight torus
+/-- *The transported rank-six weight-torus coordinate map is surjective.* Thus the weight torus
 remains a closed split torus in every specialized carrier. -/
 theorem weightTorusToBaseChangeCoordinateMap_surjective (A : Type u) [CommRing A] :
     Function.Surjective (weightTorusToBaseChangeCoordinateMap A).hom := by
@@ -97,7 +101,7 @@ theorem mem_weightTorusIntegralDefiningIdeal
 
 variable (R : Type u) [CommRing R]
 
-/-- The defining ideal of the weight torus inside the minuscule carrier specialized to `R`. -/
+/-- The defining ideal of the weight torus inside the minuscule carrier specialized to {lean}`R`. -/
 def weightTorusDefiningIdeal : HopfIdeal R (coordinateHopfAlgebra R) :=
   HopfIdeal.kerOfSurjective (weightTorusToBaseChangeCoordinateMap R).hom
     (weightTorusToBaseChangeCoordinateMap_surjective R)
@@ -182,8 +186,8 @@ theorem pointsMulEquiv_mapPointsFunctor_weightTorusToBaseChangeCoordinateMap
   exact congrArg (fun s : Aˣ ↦ (s : A))
     (SplitTorus.charOfPoint_weightCharacter q (weightTable.weight i))
 
-/-- The points defined by the intrinsic torus ideal, mapped into `GL₂₇`, are exactly the named
-weight-torus matrix points. The value algebra need not be reduced or a field. -/
+/-- The points defined by the intrinsic torus ideal, mapped into $`\operatorname{GL}_{27}`, are
+exactly the named weight-torus matrix points. The value algebra need not be reduced or a field. -/
 theorem map_quotientPointsSubgroup_weightTorusDefiningIdeal (A : CommAlgCat.{v} R) :
     (CommHopfAlgCat.quotientPointsSubgroup (coordinateHopfAlgebra R)
         (weightTorusDefiningIdeal R) A).map
@@ -211,7 +215,7 @@ theorem map_quotientPointsSubgroup_weightTorusDefiningIdeal (A : CommAlgCat.{v} 
 /-! ## Base change from the integral carrier -/
 
 /-- The carrier's scalar-extension identification sends the scalar-extended integral torus
-ideal to the intrinsic torus ideal over `R`. No flatness or reducedness is required. -/
+ideal to the intrinsic torus ideal over {lean}`R`. No flatness or reducedness is required. -/
 @[simp↓]
 theorem map_baseChangeHopfIdeal_weightTorusIntegralDefiningIdeal :
     (CommHopfAlgCat.baseChangeHopfIdeal (K := R) weightTorusIntegralDefiningIdeal).map

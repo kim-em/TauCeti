@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.Lie.F4.ShortRoot.Quotient.Pinning.Basic
 
+set_option doc.verso true
+
 /-!
 # Divided-square pinning on the modular F4 quotient
 
@@ -15,8 +17,8 @@ second-order columns on the short-root ideal.
 
 ## References
 
-* R. Steinberg, *Endomorphisms of linear algebraic groups*, Memoirs AMS 80 (1968), §11.
-* R. W. Carter, *Simple Groups of Lie Type*, §12.3.
+* R. Steinberg, _Endomorphisms of linear algebraic groups_, Memoirs AMS 80 (1968), §11.
+* R. W. Carter, _Simple Groups of Lie Type_, §12.3.
 -/
 
 public section
@@ -30,8 +32,8 @@ open LieModule
 noncomputable section
 
 /-- On a short-root basis vector whose index is the special-isogeny image of the opposite of the
-signed simple root `k`, the ideal divided-square column of the reversed label is the basis vector
-at the special-isogeny image of that simple root itself. -/
+signed simple root {lean}`k`, the ideal divided-square column of the reversed label is the basis
+vector at the special-isogeny image of that simple root itself. -/
 private theorem f4ShortRootIdealDividedSquareColumn_opposite_of_long
     (k : Fin 4 ⊕ Fin 4) (i j : F4ShortRootIndex)
     (hi : i.val = f4SpecialIsogenyIndexEquiv (f4OppositeRootIndex (f4SignedSimpleRootIndex k)))
@@ -191,7 +193,7 @@ theorem f4ShortRootQuotientToIdealEquiv_dividedSquare_rootColumn_of_long
   · exact f4ShortRootQuotientToIdealEquiv_dividedSquare_rootColumn_of_long_of_ne_opposite
       k hk i hi
 
-/-- On zero-weight coordinate `12`, the quotient and ideal divided-square columns both vanish. -/
+/-- On zero-weight coordinate $`12`, the quotient and ideal divided-square columns both vanish. -/
 theorem f4ShortRootQuotientToIdealEquiv_dividedSquare_twelve
     (k : Fin 4 ⊕ Fin 4) :
     f4ShortRootQuotientToIdealEquiv
@@ -222,7 +224,7 @@ theorem f4ShortRootQuotientToIdealEquiv_dividedSquare_twelve
     _ = 0 := map_zero f4ShortRootQuotientToIdealEquiv
     _ = _ := hizero.symm
 
-/-- On zero-weight coordinate `13`, the quotient and ideal divided-square columns both vanish. -/
+/-- On zero-weight coordinate $`13`, the quotient and ideal divided-square columns both vanish. -/
 theorem f4ShortRootQuotientToIdealEquiv_dividedSquare_thirteen
     (k : Fin 4 ⊕ Fin 4) :
     f4ShortRootQuotientToIdealEquiv
@@ -282,7 +284,7 @@ theorem f4ShortRootQuotientToIdealEquiv_dividedSquare_of_long
     (h (f4ShortRootWeightIndexEquiv a))
 
 /-- A surviving short-source quadratic quotient edge is the ordinary first-order edge for the
-reversed long source on the short-root ideal. The target `γ` is necessarily long. -/
+reversed long source on the short-root ideal. The target {lean}`γ` is necessarily long. -/
 theorem f4ShortRootQuotientToIdealEquiv_dividedSquare_eq_firstColumn_of_specialMap_add
     (k : Fin 4 ⊕ Fin 4) (β γ : Fin 48)
     (hk : f4Length (f4SignedSimpleRootIndex k) = 1) (hβ : f4Length β = 2)
@@ -393,8 +395,8 @@ private theorem f4ShortRootIdealFirstColumn_eq_zero_of_no_short_edge
     _ = 0 := f4Modular_lie_rootVector_eq_zero_of_rootSpace_add_eq_bot α β hbot
     _ = ((0 : f4ShortRootLieIdeal) : f4ModularChevalleyLieAlgebra) := rfl
 
-/-- For a short signed-simple source and a short-root index `i` with no short root `δ` equal to
-`i` plus the special-isogeny image of the source, both columns vanish. -/
+/-- For a short signed-simple source and a short-root index {lean}`i` with no short root $`\delta`
+equal to {lean}`i` plus the special-isogeny image of the source, both columns vanish. -/
 private theorem f4ShortRootQuotientToIdealEquiv_dividedSquare_rootColumn_of_short_of_no_edge
     (k : Fin 4 ⊕ Fin 4)
     (hk : f4Length (f4SignedSimpleRootIndex k) = 1)
@@ -538,7 +540,7 @@ private theorem f4ShortRootIdealFirstColumn_cartan_eq_zero_of_short
     _ = 0 := by rw [hpairzero, neg_zero, zero_smul]
     _ = ((0 : f4ShortRootLieIdeal) : f4ModularChevalleyLieAlgebra) := rfl
 
-/-- For a short source, the quadratic quotient column at coordinate `12` and the reversed
+/-- For a short source, the quadratic quotient column at coordinate $`12` and the reversed
 first-order ideal column both vanish. -/
 theorem f4ShortRootQuotientToIdealEquiv_dividedSquare_eq_firstColumn_twelve_of_short
     (k : Fin 4 ⊕ Fin 4)
@@ -565,7 +567,7 @@ theorem f4ShortRootQuotientToIdealEquiv_dividedSquare_eq_firstColumn_twelve_of_s
     _ = 0 := map_zero f4ShortRootQuotientToIdealEquiv
     _ = _ := hizero.symm
 
-/-- For a short source, the quadratic quotient column at coordinate `13` and the reversed
+/-- For a short source, the quadratic quotient column at coordinate $`13` and the reversed
 first-order ideal column both vanish. -/
 theorem f4ShortRootQuotientToIdealEquiv_dividedSquare_eq_firstColumn_thirteen_of_short
     (k : Fin 4 ⊕ Fin 4)

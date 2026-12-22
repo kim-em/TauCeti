@@ -10,53 +10,60 @@ public import Mathlib.LinearAlgebra.Matrix.Block
 public import Mathlib.LinearAlgebra.Matrix.Trace
 public import TauCeti.Algebra.Lie.GeneralLinear.UpperRightBlock.Basic
 public import TauCeti.Data.Matrix.Block
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The block lower triangular subalgebra of `gl (m ⊕ n)`
+# The block lower triangular subalgebra of $`gl (m \oplus n)`
 
-The matrices of `gl (m ⊕ n) R` whose upper right `m × n` block vanishes,
+The matrices of $`gl (m \oplus n) R` whose upper right $`m \times n` block vanishes,
 
-`[[A, 0], [C, D]]`,
+$`[[A, 0], [C, D]]`,
 
-form a Lie subalgebra `𝔮` (`TauCeti.lowerBlockTriangularSubalgebra R m n`): the Lie algebra of the
-parabolic subgroup stabilizing the coordinate subspace indexed by `n`. It is a complement of the
-upper right block subalgebra `𝔭⁺ = {[[0, X], [0, 0]]}` (`TauCeti.upperRightBlockSubalgebra`), as
-`R`-modules (`TauCeti.isCompl_upperRightBlockSubalgebra_lowerBlockTriangularSubalgebra`), and both
-are free.
+form a Lie subalgebra $`\mathfrak{q}` ({forward}`TauCeti.lowerBlockTriangularSubalgebra` applied to
+$`R`, $`m` and $`n`): the Lie algebra of the parabolic subgroup stabilizing the coordinate subspace
+indexed by $`n`. It is a complement of the upper right block subalgebra
+$`\mathfrak{p}^+ = \{[[0, X], [0, 0]]\}` ({name}`TauCeti.upperRightBlockSubalgebra`), as
+$`R`-modules ({forward}`TauCeti.isCompl_upperRightBlockSubalgebra_lowerBlockTriangularSubalgebra`),
+and both are free.
 
-For `a, b : R`, the map `[[A, 0], [C, D]] ↦ a tr A + b tr D` is a character of `𝔮`
-(`TauCeti.lowerBlockTriangularCharacter R m n a b`): the upper left block of a commutator in `𝔮`
-is the commutator of the upper left blocks, and likewise for the lower right blocks, so both
-traces vanish on it. It vanishes on the lower left block.
+For $`a, b : R`, the map $`[[A, 0], [C, D]] \mapsto a tr A + b tr D` is a character of
+$`\mathfrak{q}` ({forward}`TauCeti.lowerBlockTriangularCharacter` applied to $`R`, $`m`, $`n`, $`a`
+and $`b`): the upper left block of a commutator in $`\mathfrak{q}` is the commutator of the upper
+left blocks, and likewise for the lower right blocks, so both traces vanish on it. It vanishes on
+the lower left block.
 
-For the unitary group `U(p, q)` of `diag(1_p, -1_q)`, with complexified Lie algebra
-`gl (p ⊕ q) ℂ` and complexified maximal compact `𝔨 = gl p ⊕ gl q` the block diagonal, the
-subalgebra `𝔮 = 𝔨 ⊕ 𝔭⁻` is the stabilizer of the holomorphic structure, `𝔭⁻` being the lower left
-block. Holomorphic modules are induced from finite-dimensional `𝔨`-modules on which `𝔭⁻` acts
+For the unitary group $`U(p, q)` of $`\operatorname{diag}(1_p, -1_q)`, with complexified Lie algebra
+$`gl (p \oplus q) \mathbb{C}` and complexified maximal compact $`\mathfrak{k} = gl p \oplus gl q`
+the block diagonal, the subalgebra $`\mathfrak{q} = \mathfrak{k} \oplus \mathfrak{p}^-` is the
+stabilizer of the holomorphic structure, $`\mathfrak{p}^-` being the lower left block. Holomorphic
+modules are induced from finite-dimensional $`\mathfrak{k}`-modules on which $`\mathfrak{p}^-` acts
 trivially, and these characters are the one-dimensional ones.
 
 ## Main definitions
 
-* `TauCeti.lowerBlockTriangularSubalgebra R m n`: the matrices `[[A, 0], [C, D]]`, as a Lie
-  subalgebra of `gl (m ⊕ n) R`.
-* `TauCeti.lowerBlockTriangularCharacter R m n a b`: its character
-  `[[A, 0], [C, D]] ↦ a tr A + b tr D`.
+* {forward}`TauCeti.lowerBlockTriangularSubalgebra` applied to $`R`, $`m` and $`n`: the matrices
+  $`[[A, 0], [C, D]]`, as a Lie subalgebra of $`gl (m \oplus n) R`.
+* {forward}`TauCeti.lowerBlockTriangularCharacter` applied to $`R`, $`m`, $`n`, $`a` and $`b`: its
+  character $`[[A, 0], [C, D]] \mapsto a tr A + b tr D`.
 
 ## Main results
 
-* `TauCeti.mem_lowerBlockTriangularSubalgebra_iff_toBlocks₁₂_eq_zero`: membership is the
-  vanishing of the upper right block; it is Mathlib's `Matrix.BlockTriangular` for the block map
-  `Sum.isLeft` (`TauCeti.mem_lowerBlockTriangularSubalgebra_iff_blockTriangular`).
-* `TauCeti.isCompl_upperRightBlockSubalgebra_lowerBlockTriangularSubalgebra`: `𝔭⁺` and `𝔮` are
-  complementary submodules.
-* `TauCeti.toBlocks₁₁_lie_of_mem`, `TauCeti.toBlocks₂₂_lie_of_mem`: the diagonal blocks of a
-  commutator in `𝔮` are the commutators of the diagonal blocks.
+* {forward}`TauCeti.mem_lowerBlockTriangularSubalgebra_iff_toBlocks₁₂_eq_zero`: membership is the
+  vanishing of the upper right block; it is Mathlib's {name}`Matrix.BlockTriangular` for the block
+  map {name}`Sum.isLeft`
+  ({forward}`TauCeti.mem_lowerBlockTriangularSubalgebra_iff_blockTriangular`).
+* {forward}`TauCeti.isCompl_upperRightBlockSubalgebra_lowerBlockTriangularSubalgebra`:
+  $`\mathfrak{p}^+` and $`\mathfrak{q}` are complementary submodules.
+* {forward}`TauCeti.toBlocks₁₁_lie_of_mem`, {forward}`TauCeti.toBlocks₂₂_lie_of_mem`: the diagonal
+  blocks of a commutator in $`\mathfrak{q}` are the commutators of the diagonal blocks.
 
 ## References
 
-* A. W. Knapp, *Representation Theory of Semisimple Groups: An Overview Based on Examples*,
+* A. W. Knapp, _Representation Theory of Semisimple Groups: An Overview Based on Examples_,
   Princeton University Press, 1986, §VI.4.
-* E. Eischen, M. Harris, J.-S. Li and C. Skinner, *p-adic L-functions for unitary groups*,
+* E. Eischen, M. Harris, J.-S. Li and C. Skinner, _p-adic L-functions for unitary groups_,
   Forum Math. Pi 8 (2020), §4.4.1.
 -/
 
@@ -71,17 +78,18 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 variable (R : Type*) [CommRing R] (m n : Type*) [Fintype m] [Fintype n] [DecidableEq m]
   [DecidableEq n]
 
-/-- The matrices `[[A, 0], [C, D]]` of `gl (m ⊕ n) R`, whose upper right `m × n` block vanishes,
-as a Lie subalgebra. They are the block triangular matrices, in the sense of
-`Matrix.BlockTriangular`, for the block map `Sum.isLeft`, which puts the `n` block first. -/
+/-- The matrices $`[[A, 0], [C, D]]` of $`gl (m \oplus n) R`, whose upper right $`m \times n` block
+vanishes, as a Lie subalgebra. They are the block triangular matrices, in the sense of
+{name}`Matrix.BlockTriangular`, for the block map {name}`Sum.isLeft`, which puts the {lean}`n` block
+first. -/
 def lowerBlockTriangularSubalgebra : LieSubalgebra R (Matrix (m ⊕ n) (m ⊕ n) R) :=
   lieSubalgebraOfSubalgebra R (Matrix (m ⊕ n) (m ⊕ n) R)
     (blockTriangularSubalgebra R R (Sum.isLeft : m ⊕ n → Bool))
 
 variable {R m n}
 
-/-- Membership in the block lower triangular subalgebra is Mathlib's `Matrix.BlockTriangular` for
-the block map `Sum.isLeft`. -/
+/-- Membership in the block lower triangular subalgebra is Mathlib's {name}`Matrix.BlockTriangular`
+for the block map {name}`Sum.isLeft`. -/
 theorem mem_lowerBlockTriangularSubalgebra_iff_blockTriangular {A : Matrix (m ⊕ n) (m ⊕ n) R} :
     A ∈ lowerBlockTriangularSubalgebra R m n ↔ A.BlockTriangular Sum.isLeft :=
   Iff.rfl
@@ -97,14 +105,14 @@ theorem mem_lowerBlockTriangularSubalgebra_iff_toBlocks₁₂_eq_zero
   rcases i with i | i <;> rcases j with j | j <;>
     first | exact congrFun (congrFun h i) j | cases hij
 
-/-- The matrix `[[A, 0], [C, D]]` lies in the block lower triangular subalgebra. -/
+/-- The matrix $`[[A, 0], [C, D]]` lies in the block lower triangular subalgebra. -/
 @[simp]
 theorem fromBlocks_mem_lowerBlockTriangularSubalgebra (A : Matrix m m R) (C : Matrix n m R)
     (D : Matrix n n R) : fromBlocks A 0 C D ∈ lowerBlockTriangularSubalgebra R m n :=
   mem_lowerBlockTriangularSubalgebra_iff_toBlocks₁₂_eq_zero.mpr (toBlocks_fromBlocks₁₂ _ _ _ _)
 
-/-- A matrix lies in the block lower triangular subalgebra exactly when it is `[[A, 0], [C, D]]`
-for some `A`, `C` and `D`. -/
+/-- A matrix lies in the block lower triangular subalgebra exactly when it is $`[[A, 0], [C, D]]`
+for some {lean}`A`, $`C` and $`D`. -/
 theorem mem_lowerBlockTriangularSubalgebra {A : Matrix (m ⊕ n) (m ⊕ n) R} :
     A ∈ lowerBlockTriangularSubalgebra R m n ↔
       ∃ (A' : Matrix m m R) (C : Matrix n m R) (D : Matrix n n R), fromBlocks A' 0 C D = A := by
@@ -122,8 +130,9 @@ theorem fromBlocks_toBlocks_lowerBlockTriangularSubalgebra
   rw [← mem_lowerBlockTriangularSubalgebra_iff_toBlocks₁₂_eq_zero.mp A.property,
     fromBlocks_toBlocks]
 
-/-- **`𝔭⁺` and `𝔮` are complementary**: every matrix of `gl (m ⊕ n) R` is uniquely the sum of an
-upper right block matrix `[[0, X], [0, 0]]` and a block lower triangular matrix `[[A, 0], [C, D]]`.
+/-- *$`\mathfrak{p}^+` and $`\mathfrak{q}` are complementary*: every matrix of $`gl (m \oplus n) R`
+is uniquely the sum of an upper right block matrix $`[[0, X], [0, 0]]` and a block lower triangular
+matrix $`[[A, 0], [C, D]]`.
 -/
 theorem isCompl_upperRightBlockSubalgebra_lowerBlockTriangularSubalgebra :
     IsCompl (upperRightBlockSubalgebra R m n).toSubmodule
@@ -176,9 +185,9 @@ instance : Module.Free R (lowerBlockTriangularSubalgebra R m n) :=
 
 variable (R m n)
 
-/-- **The scalar characters of the block lower triangular subalgebra**: for `a, b : R`, the map
-`[[A, 0], [C, D]] ↦ a tr A + b tr D`. It is a character because the diagonal blocks of a
-commutator in `𝔮` are the commutators of the diagonal blocks, which have trace zero. -/
+/-- *The scalar characters of the block lower triangular subalgebra*: for $`a, b : R`, the map
+$`[[A, 0], [C, D]] \mapsto a tr A + b tr D`. It is a character because the diagonal blocks of a
+commutator in $`\mathfrak{q}` are the commutators of the diagonal blocks, which have trace zero. -/
 def lowerBlockTriangularCharacter (a b : R) :
     LieAlgebra.LieCharacter R (lowerBlockTriangularSubalgebra R m n) where
   toFun A := a * (A : Matrix (m ⊕ n) (m ⊕ n) R).toBlocks₁₁.trace +
@@ -200,15 +209,16 @@ def lowerBlockTriangularCharacter (a b : R) :
 
 variable {R m n}
 
-/-- The character of `[[A, 0], [C, D]]` is `a tr A + b tr D`. -/
+/-- The character of $`[[A, 0], [C, D]]` is $`a \operatorname{tr} A + b \operatorname{tr} D`. -/
 theorem lowerBlockTriangularCharacter_apply (a b : R) (A : lowerBlockTriangularSubalgebra R m n) :
     lowerBlockTriangularCharacter R m n a b A =
       a * (A : Matrix (m ⊕ n) (m ⊕ n) R).toBlocks₁₁.trace +
         b * (A : Matrix (m ⊕ n) (m ⊕ n) R).toBlocks₂₂.trace :=
   (rfl)
 
-/-- The character of the matrix `[[A, 0], [C, D]]` is `a tr A + b tr D`; it does not depend on
-the lower left block `C`. -/
+/-- The character of the matrix $`[[A, 0], [C, D]]` is
+$`a \operatorname{tr} A + b \operatorname{tr} D`; it does not depend on the lower left block
+{lean}`C`. -/
 @[simp]
 theorem lowerBlockTriangularCharacter_fromBlocks (a b : R) (A : Matrix m m R) (C : Matrix n m R)
     (D : Matrix n n R) :

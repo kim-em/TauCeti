@@ -11,17 +11,21 @@ public import TauCeti.Algebra.Lie.F4.ShortRoot.Represented.Quotient
 public import TauCeti.LinearAlgebra.ExtensionBasis
 public import Mathlib.Algebra.Field.ZMod
 
+set_option doc.verso true
+
 /-!
 # The represented split flag for modular F4
 
 The adjoint action on the modular short-root ideal gives subspaces
-`J = ρ(I) ⊆ M = ρ(L) ⊆ End(I)`. This file chooses an ambient basis adapted to that flag.
-The middle block is prescribed: modulo `J`, it is the special-isogeny-indexed basis of `L / I`
-transported through the represented-quotient equivalence. The bases of `J` and `End(I) / M` are
-arbitrary, so no dimensions of `J` or `M` need to be computed.
+$`J = \rho(I) \subseteq M = \rho(L) \subseteq \operatorname{End}(I)`. This file chooses an ambient
+basis adapted to that flag. The middle block is prescribed: modulo $`J`, it is the
+special-isogeny-indexed basis of $`L / I` transported through the represented-quotient equivalence.
+The bases of $`J` and $`\operatorname{End}(I) / M` are arbitrary, so no dimensions of $`J` or $`M`
+need to be computed.
 
-The ambient endomorphism space is then identified with the fixed cotangent dual of `GL₂₆`, where
-the existing adjoint comodule acts. Weights `2`, `1`, and `0` record the three blocks.
+The ambient endomorphism space is then identified with the fixed cotangent dual of
+$`\operatorname{GL}_{26}`, where the existing adjoint comodule acts. Weights $`2`, $`1`, and $`0`
+record the three blocks.
 -/
 
 public section
@@ -53,13 +57,15 @@ noncomputable def f4ShortRootRepresentedIdealBasis :
     Basis (Fin f4ShortRootRepresentedIdealRank) 𝔽₂ f4ShortRootRepresentedIdeal :=
   Module.finBasis 𝔽₂ f4ShortRootRepresentedIdeal
 
-/-- The prescribed basis of `M / J`, obtained from the special-isogeny-indexed basis of `L / I`. -/
+/-- The prescribed basis of $`M / J`, obtained from the special-isogeny-indexed basis of $`L / I`.
+-/
 noncomputable def f4ShortRootRepresentedQuotientBasis :=
   f4ShortRootQuotientBasis.map
     (LinearMap.quotientEquivRangeQuotientMap ρ
       f4ShortRootSubspace ker_f4ShortRootAdjoint_le_f4ShortRootSubspace)
 
-/-- A basis of the represented range `M` adapted to `J ⊆ M`, with prescribed quotient block. -/
+/-- A basis of the represented range $`M` adapted to $`J \subseteq M`, with prescribed quotient
+block. -/
 noncomputable def f4ShortRootRepresentedRangeBasis :
     Basis (Fin (f4ShortRootRepresentedIdealRank + 26)) 𝔽₂
       f4ShortRootRepresentedRange :=
@@ -67,14 +73,15 @@ noncomputable def f4ShortRootRepresentedRangeBasis :
     ker_f4ShortRootAdjoint_le_f4ShortRootSubspace
     f4ShortRootRepresentedIdealBasis f4ShortRootQuotientBasis
 
-/-- An arbitrary basis of `End(I) / M`. -/
+/-- An arbitrary basis of $`\operatorname{End}(I) / M`. -/
 noncomputable def f4ShortRootRepresentedComplementBasis :
     Basis (Fin f4ShortRootRepresentedComplementRank) 𝔽₂
       (Module.End 𝔽₂ f4ShortRootLieIdeal ⧸ f4ShortRootRepresentedRange) :=
   Module.finBasis 𝔽₂
     (Module.End 𝔽₂ f4ShortRootLieIdeal ⧸ f4ShortRootRepresentedRange)
 
-/-- A basis of `End(I)` adapted to `J ⊆ M ⊆ End(I)`. -/
+/-- A basis of $`\operatorname{End}(I)` adapted to $`J \subseteq M \subseteq \operatorname{End}(I)`.
+-/
 noncomputable def f4ShortRootEndBasis :
     Basis
       (Fin ((f4ShortRootRepresentedIdealRank + 26) +
@@ -83,7 +90,8 @@ noncomputable def f4ShortRootEndBasis :
   TauCeti.extensionBasis f4ShortRootRepresentedRange
     f4ShortRootRepresentedRangeBasis f4ShortRootRepresentedComplementBasis
 
-/-- Identify endomorphisms of the based short-root ideal with the cotangent dual of `GL₂₆`. -/
+/-- Identify endomorphisms of the based short-root ideal with the cotangent dual of
+$`\operatorname{GL}_{26}`. -/
 noncomputable def f4ShortRootEndEquivCotangentDual :
     Module.End 𝔽₂ f4ShortRootLieIdeal ≃ₗ[𝔽₂]
       Module.Dual 𝔽₂
@@ -101,7 +109,8 @@ theorem cotangentDualMatrixEquiv_f4ShortRootEndEquivCotangentDual
   simp only [f4ShortRootEndEquivCotangentDual, LinearEquiv.trans_apply,
     LinearEquiv.apply_symm_apply]
 
-/-- The cotangent-dual basis carrying the represented flag `J ⊆ M ⊆ End(I)`. -/
+/-- The cotangent-dual basis carrying the represented flag
+$`J \subseteq M \subseteq \operatorname{End}(I)`. -/
 noncomputable def f4ShortRootCotangentFlagBasis :
     Basis
       (Fin ((f4ShortRootRepresentedIdealRank + 26) +
@@ -116,7 +125,7 @@ noncomputable def f4ShortRootCotangentFlagBasis :
       f4ShortRootEndEquivCotangentDual (f4ShortRootEndBasis i) :=
   Module.Basis.map_apply f4ShortRootEndBasis f4ShortRootEndEquivCotangentDual i
 
-/-- Weights `2`, `1`, and `0` on the `J`, `M/J`, and `End(I)/M` blocks. -/
+/-- Weights $`2`, $`1`, and $`0` on the $`J`, $`M/J`, and $`\operatorname{End}(I)/M` blocks. -/
 def f4ShortRootCotangentFlagWeight
     (i : Fin ((f4ShortRootRepresentedIdealRank + 26) +
       f4ShortRootRepresentedComplementRank)) : ℤ :=

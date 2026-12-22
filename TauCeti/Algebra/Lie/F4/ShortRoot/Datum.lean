@@ -11,29 +11,33 @@ import TauCeti.Algebra.Lie.Weights.Faithful
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.SerrePresentation
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.Chevalley
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.F4.ShortRootWeight.CartanDetector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The short-root F₄ Chevalley datum
 
-The twenty-six-dimensional short-root representation has twenty-four nonzero weights and a
-specified two-dimensional zero-weight space. This file equips its rational coordinate module
-with the independently pinned F₄ Lie-algebra action, using `DynkinType.serreLiftEquiv`, and
-packages its existing admissible coordinate lattice as `TauCeti.F4ShortRoot.chevalleyDatum`.
-Its weights span the full weight lattice, so its torus coordinates are fundamental-weight
-coordinates, with no isogeny kernel in the parametrization.
+The twenty-six-dimensional short-root representation has twenty-four nonzero weights and a specified
+two-dimensional zero-weight space. This file equips its rational coordinate module with the
+independently pinned F₄ Lie-algebra action, using
+{name (full := TauCeti.DynkinType.serreLiftEquiv)}`DynkinType.serreLiftEquiv`, and packages its
+existing admissible coordinate lattice as {forward}`TauCeti.F4ShortRoot.chevalleyDatum`. Its weights
+span the full weight lattice, so its torus coordinates are fundamental-weight coordinates, with no
+isogeny kernel in the parametrization.
 
 Faithfulness follows from the short-root weights detecting Cartan coordinates and the
 splitting-Cartan faithfulness criterion. Admissibility is transported from
-`F4ShortRoot.rep_serreKostantForm_apply_mem_lattice`; in particular, the integral divided
-squares of the short-root operators and the chosen zero-weight basis are retained. The datum
-is an input to comparisons of integral group schemes, not an identification of its reduction
-with a group generated over the prime field.
+{name (full := TauCeti.F4ShortRoot.rep_serreKostantForm_apply_mem_lattice)}`F4ShortRoot.rep_serreKostantForm_apply_mem_lattice`;
+in particular, the integral divided squares of the short-root operators and the chosen zero-weight
+basis are retained. The datum is an input to comparisons of integral group schemes, not an
+identification of its reduction with a group generated over the prime field.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras*, Chapters 4–6, Plate VIII, for the numbering.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§18 and 27.
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapters 2–3, for admissible lattices and
+* N. Bourbaki, _Lie Groups and Lie Algebras_, Chapters 4–6, Plate VIII, for the numbering.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§18 and 27.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapters 2–3, for admissible lattices and
   Chevalley groups attached to representations.
 -/
 

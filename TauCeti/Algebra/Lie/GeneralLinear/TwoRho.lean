@@ -15,57 +15,70 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
 import Mathlib.Algebra.GroupWithZero.Units.Basic
 import TauCeti.Data.Finset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Signed root-count weights `2ρ_r` on a finite index set
+# Signed root-count weights $`2\rho_r` on a finite index set
 
-Given a finite index set `n`, an ordering map `l : n → α`, and a decidable relation
-`r : n → n → Prop`, the signed root-count weight
-`TauCeti.twoRhoOn l r a = #{b | r a b ∧ l b < l a} - #{b | r a b ∧ l a < l b}` counts the net
-number of `r`-related indices below versus above `a`. For a symmetric relation `r` and an ordering
-`l` injective on `r`-related pairs, this is the sum of the selected positive roots (used both in
-lowest `K`-type parameter combinatorics and in `gl_n` Casimir eigenvalues).
+Given a finite index set $`n`, an ordering map $`l : n \to \alpha`, and a decidable relation
+$`r : n \to n \to \mathrm{Prop}`, the signed root-count weight
+$`\operatorname{twoRhoOn}(l, r, a) = \#\{b \mid r(a, b) \land l(b) < l(a)\} -
+\#\{b \mid r(a, b) \land l(a) < l(b)\}` counts the net number of $`r`-related indices below
+versus above $`a`. For a symmetric relation $`r` and an ordering $`l`
+injective on $`r`-related pairs, this is the sum of the selected positive roots (used both in lowest
+$`K`-type parameter combinatorics and in $`gl_n` Casimir eigenvalues).
 
 ## Main definitions and results
 
-* `TauCeti.twoRhoOn`: the signed root-count weight
-  `#{b | r a b ∧ l b < l a} - #{b | r a b ∧ l a < l b}`.
-* `TauCeti.twoRhoOn_def`: unfolding lemma for `twoRhoOn`.
-* `TauCeti.twoRhoOn_eq_of_lt_iff`: orderings agreeing on `r a`-related strict comparisons give the
-  same `twoRhoOn` at `a`.
-* `TauCeti.twoRhoOn_neg`: negating `l` negates `twoRhoOn l r`.
-* `TauCeti.abs_twoRhoOn_le_card_sub_one`, `TauCeti.abs_twoRhoOn_le`: the sharp bound
-  `|twoRhoOn l r a| ≤ card n - 1` and its consequence `|twoRhoOn l r a| ≤ card n`.
-* `TauCeti.even_twoRhoOn_top_add_card_sub_one`: for an injective ordering `o` into a linear order,
-  `twoRhoOn o (fun _ _ ↦ True) a` has the parity of `card n - 1`.
-* `TauCeti.twoRhoOn_comp`, `TauCeti.twoRhoOn_subtype`: the weight is computed on any set of
-  indices containing those related to `a`; in particular `2ρ_r`, restricted to one class of `r`, is
-  the weight `2ρ` of that class.
-* `TauCeti.twoRhoOn_top_eq_add`: splitting `twoRhoOn` for the universal relation into same-block
-  (`ε a = ε b`) and cross-block (`ε a ≠ ε b`) parts.
-* `TauCeti.twoRhoOn_sub_twoRhoOn`, `TauCeti.two_le_twoRhoOn_sub_twoRhoOn`,
-  `TauCeti.twoRhoOn_sub_twoRhoOn_le`: under `∀ c, r a c ↔ r b c`, the difference formula for
-  `l b ≤ l a` and the lower bound `2` when `l b < l a` with `r a a` and `r a b`, together with the
-  general upper bound `2 * (card n - 1)`.
-* `TauCeti.prod_prod_ite_div_eq_prod_zpow_twoRhoOn_sq`: for `d` with nonzero entries, the
-  product over all pairs of the ratio of `d` at the index with the larger value of `l` to `d` at
-  the other index is `(∏ a, d a ^ twoRhoOn l ⊤ a) ^ 2`.
+* {forward}`TauCeti.twoRhoOn`: the signed root-count weight
+  $`\#\{b \mid r(a, b) \land l(b) < l(a)\} - \#\{b \mid r(a, b) \land l(a) < l(b)\}`.
+* {forward}`TauCeti.twoRhoOn_def`: unfolding lemma for
+  {forward (full := TauCeti.twoRhoOn)}`twoRhoOn`.
+* {forward}`TauCeti.twoRhoOn_eq_of_lt_iff`: orderings agreeing on $`r(a)`-related strict comparisons
+  give the same {forward (full := TauCeti.twoRhoOn)}`twoRhoOn` at $`a`.
+* {forward}`TauCeti.twoRhoOn_neg`: negating $`l` negates $`\operatorname{twoRhoOn}(l, r)`.
+* {forward}`TauCeti.abs_twoRhoOn_le_card_sub_one`, {forward}`TauCeti.abs_twoRhoOn_le`: the sharp
+  bound $`|\operatorname{twoRhoOn}(l, r, a)| \le \operatorname{card}(n) - 1` and its consequence
+  $`|\operatorname{twoRhoOn}(l, r, a)| \le \operatorname{card}(n)`.
+* {forward}`TauCeti.even_twoRhoOn_top_add_card_sub_one`: for an injective ordering $`o` into a
+  linear order, $`\operatorname{twoRhoOn}(o, (\_, \_) \mapsto \mathrm{True}, a)` has the parity of
+  $`\operatorname{card} n - 1`.
+* {forward}`TauCeti.twoRhoOn_comp`, {forward}`TauCeti.twoRhoOn_subtype`: the weight is computed on
+  any set of indices containing those related to $`a`; in particular $`2\rho_r`, restricted to one
+  class of $`r`, is the weight $`2\rho` of that class.
+* {forward}`TauCeti.twoRhoOn_top_eq_add`: splitting {forward (full := TauCeti.twoRhoOn)}`twoRhoOn`
+  for the universal relation into same-block ($`\varepsilon a = \varepsilon b`) and cross-block
+  ($`\varepsilon a \ne \varepsilon b`) parts.
+* {forward}`TauCeti.twoRhoOn_sub_twoRhoOn`, {forward}`TauCeti.two_le_twoRhoOn_sub_twoRhoOn`,
+  {forward}`TauCeti.twoRhoOn_sub_twoRhoOn_le`: under $`\forall c,\ r(a, c) \leftrightarrow r(b, c)`,
+  the difference formula for $`l b \le l a` and the lower bound $`2` when $`l(b) < l(a)` with
+  $`r(a, a)` and $`r(a, b)`, together with the general upper bound
+  $`2 \cdot (\operatorname{card} n - 1)`.
+* {forward}`TauCeti.prod_prod_ite_div_eq_prod_zpow_twoRhoOn_sq`: for $`d` with nonzero entries, the
+  product over all pairs of the ratio of $`d` at the index with the larger value of $`l` to $`d` at
+  the other index is $`\left(\prod_a d(a)^{\operatorname{twoRhoOn}(l, \top, a)}\right)^2`.
 
 ## Provenance
 
-Adapted from `New.twoRho`, `New.twoRho_neg`, `New.abs_twoRho_le`, and the compact/noncompact split
-inside `New.two_mul_lowestKType` in `src/Lib/DiscreteSeries/FlenstedJensen/Defs.lean` of `grh-lean`
+Adapted from New.twoRho, New.twoRho_neg, New.abs_twoRho_le, and the compact/noncompact split inside
+New.two_mul_lowestKType in src/Lib/DiscreteSeries/FlenstedJensen/Defs.lean of grh-lean
 (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), generalized to an
-arbitrary decidable relation `r` and ordering map `l : n → α`. `TauCeti.twoRhoOn_comp` and
-`TauCeti.twoRhoOn_subtype` are adapted in the same way from `New.twoRho_subtype` in
-`grh/src/Lib/DiscreteSeries/FlenstedJensen/FlagDensities.lean` of `grh-lean` at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`. The product identity
-`TauCeti.prod_prod_ite_div_eq_prod_zpow_twoRhoOn_sq` is adapted from
-`New.prod_prod_ite_div_eq_prod_zpow_twoRho_sq` in
-`src/Lib/DiscreteSeries/FlenstedJensen/FlagDensities.lean` of
-leanprover-community/riemann-hypothesis at `bc0e48a9c6`
+arbitrary decidable relation $`r` and ordering map $`l : n \to \alpha`.
+{forward}`TauCeti.twoRhoOn_comp` and {forward}`TauCeti.twoRhoOn_subtype` are adapted in the same way
+from New.twoRho_subtype in grh/src/Lib/DiscreteSeries/FlenstedJensen/FlagDensities.lean of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at commit
+[72fead1][grhlean-72fead1]. The product identity
+{forward}`TauCeti.prod_prod_ite_div_eq_prod_zpow_twoRhoOn_sq` is adapted from
+New.prod_prod_ite_div_eq_prod_zpow_twoRho_sq in
+src/Lib/DiscreteSeries/FlenstedJensen/FlagDensities.lean of leanprover-community/riemann-hypothesis
+at [bc0e48a9c6][riemannhypothesis-bc0e48a]
 (https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0, descended from grh-lean),
-for any commutative group with zero in place of `ℝ` and without injectivity of `l`.
+for any commutative group with zero in place of $`\mathbb{R}` and without injectivity of $`l`.
+
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -74,15 +87,17 @@ namespace TauCeti
 
 variable {n : Type*} [Fintype n]
 
-/-- The signed root-count weight `2ρ_r(a) = #{b | r a b ∧ l b < l a} - #{b | r a b ∧ l a < l b}`
-associated to a relation `r` and an ordering map `l : n → α`. For a symmetric relation `r` and an
-ordering `l` injective on `r`-related pairs, this is the sum of the selected positive roots. -/
+/-- The signed root-count weight
+$`2\rho_r(a) = \#\{b \mid r(a, b) \land l(b) < l(a)\} - \#\{b \mid r(a, b) \land l(a) < l(b)\}`
+associated to a relation {lean}`r` and an ordering map $`l : n \to \alpha`. For a symmetric relation
+{lean}`r` and an ordering {lean}`l` injective on {lean}`r`-related pairs, this is the sum of the
+selected positive roots. -/
 def twoRhoOn {α : Type*} [LT α] [DecidableLT α] (l : n → α) (r : n → n → Prop)
     [DecidableRel r] (a : n) : ℤ :=
   ((Finset.univ.filter fun b ↦ r a b ∧ l b < l a).card : ℤ) -
     (Finset.univ.filter fun b ↦ r a b ∧ l a < l b).card
 
-/-- Unfolding lemma for `twoRhoOn`. -/
+/-- Unfolding lemma for {name}`twoRhoOn`. -/
 theorem twoRhoOn_def {α : Type*} [LT α] [DecidableLT α] (l : n → α) (r : n → n → Prop)
     [DecidableRel r] (a : n) :
     twoRhoOn l r a =
@@ -90,8 +105,8 @@ theorem twoRhoOn_def {α : Type*} [LT α] [DecidableLT α] (l : n → α) (r : n
         (Finset.univ.filter fun b ↦ r a b ∧ l a < l b).card :=
   (rfl)
 
-/-- If two ordering maps `l₁` and `l₂` induce the same strict inequalities with `a` on all
-`r a`-related indices, then `twoRhoOn l₁ r a = twoRhoOn l₂ r a`. -/
+/-- If two ordering maps {lean}`l₁` and {lean}`l₂` induce the same strict inequalities with
+{lean}`a` on all {lean}`r a`-related indices, then {lean}`twoRhoOn l₁ r a = twoRhoOn l₂ r a`. -/
 theorem twoRhoOn_eq_of_lt_iff {α β : Type*} [LT α] [DecidableLT α] [LT β] [DecidableLT β]
     {l₁ : n → α} {l₂ : n → β} {r : n → n → Prop} [DecidableRel r] {a : n}
     (hlt : ∀ b, r a b → (l₁ b < l₁ a ↔ l₂ b < l₂ a))
@@ -101,15 +116,16 @@ theorem twoRhoOn_eq_of_lt_iff {α β : Type*} [LT α] [DecidableLT α] [LT β] [
     Finset.filter_congr fun b _ ↦ and_congr_right (hlt b),
     Finset.filter_congr fun b _ ↦ and_congr_right (hgt b)]
 
-/-- Negating an ordered-group-valued ordering map `l` negates `twoRhoOn l r`. -/
+/-- Negating an ordered-group-valued ordering map {lean}`l` negates {lean}`twoRhoOn l r`. -/
 @[simp]
 theorem twoRhoOn_neg {α : Type*} [AddCommGroup α] [LinearOrder α] [IsOrderedAddMonoid α]
     (l : n → α) (r : n → n → Prop) [DecidableRel r] (a : n) :
     twoRhoOn (-l) r a = -twoRhoOn l r a := by
   simp [twoRhoOn_def, Pi.neg_apply]
 
-/-- Each entry of `twoRhoOn l r` has absolute value at most `Fintype.card n - 1`: the index `a`
-itself either contributes to both filters (cancelling in the difference) or to neither. -/
+/-- Each entry of {lean}`twoRhoOn l r` has absolute value at most {lean}`Fintype.card n - 1`: the
+index {lean}`a` itself either contributes to both filters (cancelling in the difference) or to
+neither. -/
 theorem abs_twoRhoOn_le_card_sub_one {α : Type*} [LT α] [DecidableLT α] (l : n → α)
     (r : n → n → Prop) [DecidableRel r] (a : n) :
     |twoRhoOn l r a| ≤ (Fintype.card n : ℤ) - 1 := by
@@ -131,14 +147,14 @@ theorem abs_twoRhoOn_le_card_sub_one {α : Type*} [LT α] [DecidableLT α] (l : 
     rw [twoRhoOn_def, abs_le]
     constructor <;> omega
 
-/-- Each entry of `twoRhoOn l r` has absolute value at most `Fintype.card n`. -/
+/-- Each entry of {lean}`twoRhoOn l r` has absolute value at most {lean}`Fintype.card n`. -/
 theorem abs_twoRhoOn_le {α : Type*} [LT α] [DecidableLT α] (l : n → α) (r : n → n → Prop)
     [DecidableRel r] (a : n) :
     |twoRhoOn l r a| ≤ Fintype.card n :=
   (abs_twoRhoOn_le_card_sub_one l r a).trans (sub_le_self _ zero_le_one)
 
-/-- For any injective ordering `o` into a linear order, `twoRhoOn o (fun _ _ ↦ True) a` has the
-same parity as `Fintype.card n - 1`. -/
+/-- For any injective ordering {lean}`o` into a linear order, {lean}`twoRhoOn o (fun _ _ ↦ True) a`
+has the same parity as {lean}`Fintype.card n - 1`. -/
 theorem even_twoRhoOn_top_add_card_sub_one {α : Type*} [LinearOrder α] {o : n → α}
     (ho : Function.Injective o) (a : n) :
     Even (twoRhoOn o (fun _ _ ↦ True) a + Fintype.card n - 1) := by
@@ -152,8 +168,9 @@ theorem even_twoRhoOn_top_add_card_sub_one {α : Type*} [LinearOrder α] {o : n 
   simp only [twoRhoOn_def, true_and]
   omega
 
-/-- Restriction along an injective map `f : m → n` whose image contains all indices `r`-related to
-`f a`: the weight of `l ∘ f` at `a`, for the relation induced by `r`, is that of `l` at `f a`. -/
+/-- Restriction along an injective map $`f : m \to n` whose image contains all indices
+{lean}`r`-related to {lean}`f a`: the weight of $`l \circ f` at {lean}`a`, for the relation induced
+by {lean}`r`, is that of {lean}`l` at {lean}`f a`. -/
 theorem twoRhoOn_comp {α m : Type*} [Fintype m] [LT α] [DecidableLT α] (l : n → α) {f : m → n}
     (hf : Function.Injective f) {r : n → n → Prop} [DecidableRel r] {r' : m → m → Prop}
     [DecidableRel r'] {a : m} (hr' : ∀ b, r' a b ↔ r (f a) (f b))
@@ -169,9 +186,10 @@ theorem twoRhoOn_comp {α m : Type*} [Fintype m] [LT α] [DecidableLT α] (l : n
   simp only [twoRhoOn_def, Function.comp_apply]
   rw [hcard fun c ↦ l c < l (f a), hcard fun c ↦ l (f a) < l c]
 
-/-- If the indices `r`-related to `a` are those satisfying `p`, then `2ρ_r(a)` is the weight of `a`
-for the restriction of `l` to `{i // p i}` and the universal relation. For `r i j ↔ ε i = ε j` this
-computes `2ρ_r` on one class of `ε` by the restricted order alone. -/
+/-- If the indices {lean}`r`-related to {lean}`a` are those satisfying {lean}`p`, then $`2\rho_r(a)`
+is the weight of {lean}`a` for the restriction of {lean}`l` to {lean}`{i // p i}` and the universal
+relation. For $`r i j \leftrightarrow \varepsilon i = \varepsilon j` this computes $`2\rho_r` on one
+class of $`\varepsilon` by the restricted order alone. -/
 theorem twoRhoOn_subtype {α : Type*} [LT α] [DecidableLT α] (l : n → α) {r : n → n → Prop}
     [DecidableRel r] {p : n → Prop} [DecidablePred p] (a : {i // p i})
     (hr : ∀ b, r a b ↔ p b) :
@@ -179,8 +197,8 @@ theorem twoRhoOn_subtype {α : Type*} [LT α] [DecidableLT α] (l : n → α) {r
   twoRhoOn_comp l Subtype.val_injective (fun b ↦ by simp [hr, b.property])
     fun c hc ↦ ⟨⟨c, (hr c).1 hc⟩, rfl⟩
 
-/-- Splitting `twoRhoOn` for the universal relation into compact (`ε a = ε b`) and noncompact
-(`ε a ≠ ε b`) parts. -/
+/-- Splitting {name}`twoRhoOn` for the universal relation into compact
+($`\varepsilon a = \varepsilon b`) and noncompact ($`\varepsilon a \ne \varepsilon b`) parts. -/
 theorem twoRhoOn_top_eq_add {α β : Type*} [LT α] [DecidableLT α] [DecidableEq β]
     (l : n → α) (ε : n → β) (a : n) :
     twoRhoOn l (fun _ _ ↦ True) a =
@@ -197,9 +215,11 @@ theorem twoRhoOn_top_eq_add {α β : Type*} [LT α] [DecidableLT α] [DecidableE
   omega
 
 
-/-- For a linearly ordered `l : n → α` with `l b ≤ l a` and relations `r a`, `r b` that agree,
-`twoRhoOn l r a - twoRhoOn l r b` is the number of `r a`-related indices with `l`-values in
-`[l b, l a)` plus the number with `l`-values in `(l b, l a]`. -/
+/-- For a linearly ordered $`l : n \to \alpha` with {lean}`l b ≤ l a` and relations {lean}`r a`,
+{lean}`r b` that agree, {lean}`twoRhoOn l r a - twoRhoOn l r b` is the number of {lean}`r a`-related
+indices with {lean}`l`-values in $`[l(b), l(a))` plus the number with {lean}`l`-values in
+$`(l(b), l(a)]`.
+-/
 theorem twoRhoOn_sub_twoRhoOn {α : Type*} [LinearOrder α] (l : n → α) (r : n → n → Prop)
     [DecidableRel r] {a b : n} (hr : ∀ c, r a c ↔ r b c) (hab : l b ≤ l a) :
     twoRhoOn l r a - twoRhoOn l r b =
@@ -223,8 +243,9 @@ theorem twoRhoOn_sub_twoRhoOn {α : Type*} [LinearOrder α] (l : n → α) (r : 
       simp only [Finset.mem_filter] at h1 h2; grind)]
   omega
 
-/-- For a preordered `l : n → α` with `l b < l a`, relations `r a` and `r b` that agree, and
-`r a a`, `r a b`, we have `2 ≤ twoRhoOn l r a - twoRhoOn l r b`. -/
+/-- For a preordered $`l : n \to \alpha` with {lean}`l b < l a`, relations {lean}`r a` and
+{lean}`r b` that agree, and {lean}`r a a`, {lean}`r a b`, we have
+{lean}`2 ≤ twoRhoOn l r a - twoRhoOn l r b`. -/
 theorem two_le_twoRhoOn_sub_twoRhoOn {α : Type*} [Preorder α] [DecidableLT α] (l : n → α)
     (r : n → n → Prop) [DecidableRel r] {a b : n} (hr : ∀ c, r a c ↔ r b c)
     (hra : r a a) (hrb : r a b) (hab : l b < l a) :
@@ -244,7 +265,7 @@ theorem two_le_twoRhoOn_sub_twoRhoOn {α : Type*} [Preorder α] [DecidableLT α]
   rw [twoRhoOn_def, twoRhoOn_def]
   omega
 
-/-- For any pair `(a, b)`, `twoRhoOn l r a - twoRhoOn l r b ≤ 2 * (Fintype.card n - 1)`. -/
+/-- For any pair $`(a, b)`, {lean}`twoRhoOn l r a - twoRhoOn l r b ≤ 2 * (Fintype.card n - 1)`. -/
 theorem twoRhoOn_sub_twoRhoOn_le {α : Type*} [LT α] [DecidableLT α] (l : n → α)
     (r : n → n → Prop) [DecidableRel r] (a b : n) :
     twoRhoOn l r a - twoRhoOn l r b ≤ 2 * ((Fintype.card n : ℤ) - 1) := by
@@ -252,9 +273,10 @@ theorem twoRhoOn_sub_twoRhoOn_le {α : Type*} [LT α] [DecidableLT α] (l : n �
   have hb := (abs_le.mp (abs_twoRhoOn_le_card_sub_one l r b)).1
   omega
 
-/-- Let `d` be a vector with nonzero entries. The product over all pairs `(a, b)` of the ratio of
-`d` at the index with the larger value of `l` to `d` at the other index (of `d a / d b` when
-`l a = l b`) is `(∏ a, d a ^ (2ρ) a) ^ 2`, where `2ρ = twoRhoOn l ⊤`. -/
+/-- Let {lean}`d` be a vector with nonzero entries. The product over all pairs $`(a, b)` of the
+ratio of {lean}`d` at the index with the larger value of {lean}`l` to {lean}`d` at the other index
+(of $`d(a) / d(b)` when $`l(a) = l(b)`) is $`\left(\prod_a d(a)^{(2\rho)(a)}\right)^2`, where
+$`2\rho = \operatorname{twoRhoOn}(l) \top`. -/
 theorem prod_prod_ite_div_eq_prod_zpow_twoRhoOn_sq {α G : Type*} [LinearOrder α]
     [CommGroupWithZero G] {l : n → α} {d : n → G} (hd : ∀ a, d a ≠ 0) :
     (∏ a : n, ∏ b : n, if l a < l b then d b / d a else d a / d b) =

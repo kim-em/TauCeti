@@ -10,31 +10,35 @@ public import TauCeti.Algebra.Lie.E6.DoubledMinuscule.Levi
 import TauCeti.Algebra.Coalgebra.Subcomodule.Coordinate
 import TauCeti.Algebra.Lie.E6.DoubledMinuscule.PointsFunctor
 
+set_option doc.verso true
+
 /-!
 # The two minuscule subcomodules of the doubled E₆ carrier
 
-The standard representation of the doubled minuscule carrier is the corestriction of the
-standard `O(GL₅₄)`-comodule along its quotient coordinate morphism. It is faithful over every
-commutative ring. Its two coordinate blocks `V(ϖ₁)` and `V(ϖ₆)` are complementary subcomodules:
-the carrier preserves them scheme-theoretically, so this decomposition persists after arbitrary
-base change.
+The standard representation of the doubled minuscule carrier is the corestriction of the standard
+$`O(\operatorname{GL}_{54})`-comodule along its quotient coordinate morphism. It is faithful over
+every commutative ring. Its two coordinate blocks $`V(\varpi_1)` and $`V(\varpi_6)` are
+complementary subcomodules: the carrier preserves them scheme-theoretically, so this decomposition
+persists after arbitrary base change.
 
-The parameter `dual = false` selects the first block, and `dual = true` the contragredient block.
-Membership means vanishing outside the selected block. Restriction to the weight torus
-identifies the fifty-four weight lines, and subcomodules are stable under concrete carrier points.
-These two constituents provide the block decomposition used to prove complete reducibility
-over fields in `TauCeti.Algebra.Lie.E6.DoubledMinuscule.CompletelyReducible`.
+The parameter $`\mathrm{dual} = \mathrm{false}` selects the first block, and
+$`\mathrm{dual} = \mathrm{true}` the contragredient block. Membership means vanishing outside the
+selected block. Restriction to the weight torus identifies the fifty-four weight lines, and
+subcomodules are stable under concrete carrier points. These two constituents provide the block
+decomposition used to prove complete reducibility over fields in
+{module -checked}`TauCeti.Algebra.Lie.E6.DoubledMinuscule.CompletelyReducible`.
 
-The carrier has not been identified with the pinned simply connected group scheme of type `E₆`.
+The carrier has not been identified with the pinned simply connected group scheme of type $`E_6`.
 Transfer of these representations to that pinned group requires such an identification.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2 and II.1–2.
-* R. W. Carter, *Simple Groups of Lie Type*, §12.2.
-* The corestriction interface follows `TauCeti.Algebra.Lie.E6.Minuscule.StandardComodule`;
-  the presented point identification follows the same module;
-  the coordinate subcomodules follow `TauCeti.Algebra.Lie.D4.Tripled.StandardComodule`.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2 and II.1–2.
+* R. W. Carter, _Simple Groups of Lie Type_, §12.2.
+* The corestriction interface follows
+  {module -checked}`TauCeti.Algebra.Lie.E6.Minuscule.StandardComodule`; the presented point
+  identification follows the same module; the coordinate subcomodules follow
+  {module -checked}`TauCeti.Algebra.Lie.D4.Tripled.StandardComodule`.
 -/
 
 public section
@@ -48,7 +52,7 @@ universe u
 
 variable (R : Type u) [CommRing R]
 
-/-- The standard right comodule of the specialized doubled type-`E₆` minuscule carrier. -/
+/-- The standard right comodule of the specialized doubled type-$`E_6` minuscule carrier. -/
 @[instance_reducible]
 noncomputable def standardComodule :
     Comodule R (coordinateHopfAlgebra R) (Fin 54 → R) :=
@@ -74,8 +78,8 @@ theorem coefficientMatrix_basisFun (a b : Fin 54) :
     GeneralLinear.coefficientMatrix_basisFun, BialgHom.toCoalgHom_apply,
     GeneralLinear.genericMatrix_apply]
 
-/-- The minuscule (`dual = false`) or contragredient minuscule (`dual = true`) block as a
-subcomodule of the standard carrier comodule. -/
+/-- The minuscule ({lean}`dual = false`) or contragredient minuscule ({lean}`dual = true`) block as
+a subcomodule of the standard carrier comodule. -/
 noncomputable def summandSubcomodule (dual : Bool) :
     Subcomodule R (coordinateHopfAlgebra R) (Fin 54 → R) :=
   (Pi.basisFun R (Fin 54)).coordinateSpanSubcomodule

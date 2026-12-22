@@ -8,24 +8,26 @@ module
 public import TauCeti.Algebra.Lie.HighestWeight.Weyl.Equidistribution
 public import TauCeti.LinearAlgebra.RootSystem.Coinvariants
 
+set_option doc.verso true
+
 /-!
 # Uniform weight equidistribution on elliptic coinvariant kernels
 
-For highest weight `2m · 2ρ`, the constant in the weight equidistribution estimate can
-be chosen simultaneously for *all* quotients of the root lattice killed by a given
-positive integer `n`. Apply `TauCeti.weightPushforward_sum_abs_sub_uniform_le` once to
-the root lattice modulo `n`. Every further quotient contracts the distance to uniform.
+For highest weight $`2m \cdot 2\rho`, the constant in the weight equidistribution estimate can
+be chosen simultaneously for _all_ quotients of the root lattice killed by a given
+positive integer $`n`. Apply {name}`TauCeti.weightPushforward_sum_abs_sub_uniform_le` once to
+the root lattice modulo $`n`. Every further quotient contracts the distance to uniform.
 
-In particular, identify the roots of the Lie algebra with the coroots of an integral
-root datum. The estimate then holds on the kernels `ker(N_Γ → (N/Q)_Γ)`, where `N` is the
-cocharacter lattice and `Q` the coroot lattice, with one constant for all elliptic actions.
-Only a surjection of the two lattices is needed. The bound uses the factorial of the
-number of coroots, so no enumeration of torus types is required for this lattice estimate.
+In particular, identify the roots of the Lie algebra with the coroots of an integral root datum. The
+estimate then holds on the kernels $`\ker(N_{\Gamma} \to (N/Q)_{\Gamma})`, where $`N` is the
+cocharacter lattice and $`Q` the coroot lattice, with one constant for all elliptic actions. Only a
+surjection of the two lattices is needed. The bound uses the factorial of the number of coroots, so
+no enumeration of torus types is required for this lattice estimate.
 
 ## References
 
-* C. Fu, *Stability of elliptic Fargues–Scholze L-packets*, arXiv:2501.00652, §§3.2–3.3.
-* D. Hansen, *Excursion operators and the stable Bernstein center*, Forum Math. Pi 14
+* C. Fu, _Stability of elliptic Fargues–Scholze L-packets_, arXiv:2501.00652, §§3.2–3.3.
+* D. Hansen, _Excursion operators and the stable Bernstein center_, Forum Math. Pi 14
   (2026), proof of Lemma 2.6.
 -/
 
@@ -39,10 +41,10 @@ variable {K L : Type*} [Field K] [CharZero K] [IsAlgClosed K]
   [LieRing L] [LieAlgebra K L] [IsKilling K L] [FiniteDimensional K L]
   {H : LieSubalgebra K L} [H.IsCartanSubalgebra]
 
-/-- **Uniformity on elliptic coinvariant kernels.** Fix an integral root datum and a
-Lie root system. Push the normalized weight multiplicities along any surjection onto
-the coroot lattice and then to the kernel of `N_Γ → (N/Q)_Γ`. The same constant works for
-all such surjections and all coroot-permuting actions with central fixed cocharacters. -/
+/-- *Uniformity on elliptic coinvariant kernels.* Fix an integral root datum and a Lie root system.
+Push the normalized weight multiplicities along any surjection onto the coroot lattice and then to
+the kernel of $`N_{\Gamma} \to (N/Q)_{\Gamma}`. The same constant works for all such surjections and
+all coroot-permuting actions with central fixed cocharacters. -/
 theorem weightPushforward_sum_abs_sub_uniform_le_ker_coinvariantsMap_mkQ
     (b : (IsKilling.rootSystem H).Base) {ι X N : Type*} [Finite ι] [AddCommGroup X]
     [AddCommGroup N] (P : RootPairing ι ℤ X N) :

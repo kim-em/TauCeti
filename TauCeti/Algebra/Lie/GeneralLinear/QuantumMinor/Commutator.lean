@@ -10,13 +10,15 @@ public import Mathlib.Algebra.Lie.OfAssociative
 import TauCeti.Algebra.BigOperators.Ring.List
 import Mathlib.Tactic.NoncommRing
 
+set_option doc.verso true
+
 /-!
 # Infinitesimal covariance of quantum minors
 
 A matrix unit acts on a quantum minor by replacing one row index at a time, minus the
 corresponding column replacements. The spectral shift stays in the original column slot.
 Together with row and column alternation, this is the commutator calculation for centrality
-of the full quantum determinant (Molev–Nazarov–Olshanski, *Yangians and classical Lie algebras*,
+of the full quantum determinant (Molev–Nazarov–Olshanski, _Yangians and classical Lie algebras_,
 §2, Theorem 2.10 and Remark 2.11).
 -/
 
@@ -47,8 +49,9 @@ private theorem lie_shifted_entry (E : Matrix ι ι A) {p q i j : ι}
   by_cases hi : q = i <;> by_cases hj : p = j <;>
     simp [hi, hj, eq_comm, add_sub_add_left_eq_sub]
 
-/-- In one Leibniz term, replacing its `j`-th factor by its bracket is the difference between
-changing the row tuple at `σ j` and changing the column tuple at `j`, when those indices match. -/
+/-- In one Leibniz term, replacing its {lean}`j`-th factor by its bracket is the difference between
+changing the row tuple at {lean}`σ j` and changing the column tuple at {lean}`j`, when those indices
+match. -/
 private theorem lie_quantumMinor_summand (E : Matrix ι ι A) {p q : ι}
     (u : K) (a b : Fin n → ι) (σ : Perm (Fin n)) (j : Fin n)
     (hE : ⁅E p q, E (a (σ j)) (b j)⁆ = (if q = a (σ j) then E p (b j) else 0) -
@@ -89,7 +92,7 @@ private theorem lie_quantumMinor_summand (E : Matrix ι ι A) {p q : ι}
 
 /-- The commutator of a matrix unit with a quantum minor is the sum of the row-index
 replacements minus the sum of the column-index replacements. Repeated indices are allowed,
-and the relations are needed only between the acting entry `E p q` and the unshifted entries
+and the relations are needed only between the acting entry {lean}`E p q` and the unshifted entries
 of the minor. -/
 theorem lie_quantumMinor (E : Matrix ι ι A) {p q : ι} (u : K) (a b : Fin n → ι)
     (hE : ∀ i j, ⁅E p q, E (a i) (b j)⁆ = (if q = a i then E p (b j) else 0) -

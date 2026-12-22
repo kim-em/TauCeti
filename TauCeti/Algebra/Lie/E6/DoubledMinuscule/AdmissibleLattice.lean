@@ -11,45 +11,50 @@ import TauCeti.Algebra.Lie.Sl2.Basic
 import TauCeti.LinearAlgebra.Matrix.MulVec.Basic
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.CoordinateLattice
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Serre
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The admissible doubled minuscule lattice of type E6
 
-This file extends the integral doubled minuscule representation
-`V(ϖ₁) ⊕ V(ϖ₆)` to the rational type-`E₆` Serre algebra and proves that its coordinate
-`ℤ`-lattice is preserved by the Serre Kostant form. Its raising and lowering matrices are
-square-zero, and its coordinate basis consists of Cartan weight vectors with weights
-`TauCeti.DynkinType.e6DoubledMinusculeWeight`.
+This file extends the integral doubled minuscule representation $`V(\varpi_1) \oplus V(\varpi_6)` to
+the rational type-$`E_6` Serre algebra and proves that its coordinate $`\mathbb{Z}`-lattice is
+preserved by the Serre Kostant form. Its raising and lowering matrices are square-zero, and its
+coordinate basis consists of Cartan weight vectors with weights
+{name}`TauCeti.DynkinType.e6DoubledMinusculeWeight`.
 
-The resulting admissible lattice is both full-weight and stable under the type-`E₆` diagram
+The resulting admissible lattice is both full-weight and stable under the type-$`E_6` diagram
 symmetry at the level of its weight basis. It is therefore the lattice input for the graph-stable
-type-`E₆` Chevalley--Demazure group scheme and the twisted `²E₆` groups.
+type-$`E_6` Chevalley--Demazure group scheme and the twisted $`{}^2E_6` groups.
 
 The rationalization and coordinate-lattice argument parallel the generic weight-table API of
-`TauCeti/Algebra/Lie/Presentation/MinusculeWeightTable/Rational.lean` and
-`TauCeti/Algebra/Lie/UniversalEnveloping/Kostant/MinusculeWeightTable.lean`, as instantiated for
-`V(ϖ₁)` by `TauCeti.E6Minuscule.weightTable` in `TauCeti/Algebra/Lie/E6/Minuscule/Basic.lean`.
-Here the representation is the doubled one, with the contragredient block `V(ϖ₆)` adjoined.
+{module -checked}`TauCeti.Algebra.Lie.Presentation.MinusculeWeightTable.Rational` and
+{module -checked}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.MinusculeWeightTable`, as
+instantiated for $`V(\varpi_1)` by {name}`TauCeti.E6Minuscule.weightTable` in
+{module}`TauCeti.Algebra.Lie.E6.Minuscule.Basic`. Here the representation is the doubled one, with
+the contragredient block $`V(\varpi_6)` adjoined.
 
 ## Main declarations
 
-* `TauCeti.E6DoubledMinuscule.rationalSerreRepresentation`: the rational doubled minuscule
+* {forward}`TauCeti.E6DoubledMinuscule.rationalSerreRepresentation`: the rational doubled minuscule
   representation.
-* `TauCeti.E6DoubledMinuscule.rep`: its universal-enveloping-algebra representation.
-* `TauCeti.E6DoubledMinuscule.isSl2Triple_rep_serreRootGenerator`: the represented generators at
-  every node form an `sl₂` triple.
-* `TauCeti.E6DoubledMinuscule.lattice`: the coordinate `ℤ`-lattice.
-* `TauCeti.E6DoubledMinuscule.matrixBasis` and `TauCeti.E6DoubledMinuscule.matrixWeight`: its
-  basis and weights in the fifty-four matrix coordinates.
-* `TauCeti.E6DoubledMinuscule.rep_serreKostantForm_mem_lattice`: the Serre Kostant form preserves
-  the lattice.
+* {forward}`TauCeti.E6DoubledMinuscule.rep`: its universal-enveloping-algebra representation.
+* {forward}`TauCeti.E6DoubledMinuscule.isSl2Triple_rep_serreRootGenerator`: the represented
+  generators at every node form an $`sl_2` triple.
+* {forward}`TauCeti.E6DoubledMinuscule.lattice`: the coordinate $`\mathbb{Z}`-lattice.
+* {forward}`TauCeti.E6DoubledMinuscule.matrixBasis` and
+  {forward}`TauCeti.E6DoubledMinuscule.matrixWeight`: its basis and weights in the fifty-four matrix
+  coordinates.
+* {forward}`TauCeti.E6DoubledMinuscule.rep_serreKostantForm_mem_lattice`: the Serre Kostant form
+  preserves the lattice.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate V.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§26--27.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1--2.
-* R. W. Carter, *Simple Groups of Lie Type*, §12.2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate V.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§26--27.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1--2.
+* R. W. Carter, _Simple Groups of Lie Type_, §12.2.
 -/
 
 public section
@@ -105,14 +110,14 @@ theorem cartanGeneratorMatrixQ_apply (i : Fin 6) (a b : Fin 27 ⊕ Fin 27) :
   rw [cartanGeneratorMatrixQ, matrixIntCastLieHom_apply, cartanGeneratorMatrix_apply]
   split_ifs <;> norm_num
 
-/-- The rational doubled minuscule matrices satisfy the type-`E₆` Serre relations. -/
+/-- The rational doubled minuscule matrices satisfy the type-$`E_6` Serre relations. -/
 theorem isSerreSystemQ :
     TauCeti.IsSerreSystem ℚ (CartanMatrix.E 6)ᵀ cartanGeneratorMatrixQ raisingMatrixQ
       loweringMatrixQ :=
   (isSerreSystem.map (matrixIntCastLieHom ℚ)).changeScalars
 
 /-- At every node, the rational Cartan, raising, and lowering matrices of the doubled minuscule
-representation form an `sl₂` triple. -/
+representation form an $`sl_2` triple. -/
 theorem isSl2TripleQ (i : Fin 6) :
     _root_.IsSl2Triple (cartanGeneratorMatrixQ i) (raisingMatrixQ i) (loweringMatrixQ i) := by
   have hdiag : (CartanMatrix.E 6)ᵀ i i = 2 := by fin_cases i <;> decide
@@ -125,7 +130,7 @@ theorem isSl2TripleQ (i : Fin 6) :
   intro hzero
   simpa [ha] using congrFun (congrFun hzero (.inl a)) (.inl a)
 
-/-- The rational `54`-dimensional doubled minuscule representation. -/
+/-- The rational $`54`-dimensional doubled minuscule representation. -/
 noncomputable def rationalSerreRepresentation :
     Matrix.ToLieAlgebra ℚ (CartanMatrix.E 6)ᵀ →ₗ⁅ℚ⁆
       Matrix (Fin 27 ⊕ Fin 27) (Fin 27 ⊕ Fin 27) ℚ :=
@@ -201,7 +206,7 @@ theorem isNilpotent_rep_serreRootGenerator (k : Fin 6 ⊕ Fin 6) :
       (TauCeti.serreRootGenerator (CartanMatrix.E 6)ᵀ k))) :=
   ⟨2, rep_serreRootGenerator_sq k⟩
 
-/-- The represented Cartan, positive, and negative Serre generators at every node form an `sl₂`
+/-- The represented Cartan, positive, and negative Serre generators at every node form an $`sl_2`
 triple. -/
 theorem isSl2Triple_rep_serreRootGenerator (i : Fin 6) :
     _root_.IsSl2Triple
@@ -225,7 +230,7 @@ theorem isSl2Triple_rep_serreRootGenerator (i : Fin 6) :
 
 /-! ## The admissible coordinate lattice -/
 
-/-- The coordinate `ℤ`-lattice in the rational doubled minuscule module. -/
+/-- The coordinate $`\mathbb{Z}`-lattice in the rational doubled minuscule module. -/
 noncomputable def lattice : Submodule ℤ ((Fin 27 ⊕ Fin 27) → ℚ) :=
   TauCeti.coordinateLattice (Fin 27 ⊕ Fin 27)
 
@@ -288,8 +293,8 @@ theorem isCartanWeightVector_latticeBasis (a : Fin 27 ⊕ Fin 27) :
   rw [coe_latticeBasis]
   exact isCartanWeightVector_single a
 
-/-- **The doubled minuscule coordinate lattice is admissible for the type-`E₆` Serre Kostant
-form.** -/
+/-- *The doubled minuscule coordinate lattice is admissible for the type-$`E_6` Serre Kostant
+form.* -/
 theorem rep_serreKostantForm_mem_lattice
     {u : _root_.UniversalEnvelopingAlgebra ℚ
       (Matrix.ToLieAlgebra ℚ (CartanMatrix.E 6)ᵀ)}
@@ -305,19 +310,19 @@ theorem rep_serreKostantForm_mem_lattice
 /-! ## The fifty-four matrix coordinates -/
 
 /-- The order in which the two minuscule blocks are laid out along the matrix coordinates of the
-doubled carrier: `finSumFinEquiv` after the numeral identification `27 + 27 = 54`, so that the
-twenty-seven coordinates of `V(ϖ₁)` come first and the twenty-seven coordinates of `V(ϖ₆)` after
-them. -/
+doubled carrier: {name}`finSumFinEquiv` after the numeral identification $`27 + 27 = 54`, so that
+the twenty-seven coordinates of $`V(\varpi_1)` come first and the twenty-seven coordinates of
+$`V(\varpi_6)` after them. -/
 def matrixIndexEquiv : Fin 27 ⊕ Fin 27 ≃ Fin 54 :=
   finSumFinEquiv.trans (finCongr (by norm_num))
 
-/-- The `V(ϖ₁)` block occupies the first twenty-seven matrix coordinates. -/
+/-- The $`V(\varpi_1)` block occupies the first twenty-seven matrix coordinates. -/
 @[simp]
 theorem val_matrixIndexEquiv_inl (a : Fin 27) : (matrixIndexEquiv (.inl a) : ℕ) = a := by
   simp only [matrixIndexEquiv, Equiv.trans_apply, finSumFinEquiv_apply_left, finCongr_apply,
     Fin.val_cast, Fin.val_castAdd]
 
-/-- The `V(ϖ₆)` block occupies the last twenty-seven matrix coordinates. -/
+/-- The $`V(\varpi_6)` block occupies the last twenty-seven matrix coordinates. -/
 @[simp]
 theorem val_matrixIndexEquiv_inr (a : Fin 27) : (matrixIndexEquiv (.inr a) : ℕ) = 27 + a := by
   simp only [matrixIndexEquiv, Equiv.trans_apply, finSumFinEquiv_apply_right, finCongr_apply,
@@ -327,19 +332,20 @@ theorem val_matrixIndexEquiv_inr (a : Fin 27) : (matrixIndexEquiv (.inr a) : ℕ
 noncomputable def matrixBasis : Module.Basis (Fin 54) ℤ lattice :=
   latticeBasis.reindex matrixIndexEquiv
 
-/-- The matrix-coordinate basis vector at `a` is the block-coordinate one at the block index that
-`matrixIndexEquiv` places at `a`. -/
+/-- The matrix-coordinate basis vector at {lean}`a` is the block-coordinate one at the block index
+that {name}`matrixIndexEquiv` places at {lean}`a`. -/
 @[simp]
 theorem matrixBasis_apply (a : Fin 54) :
     matrixBasis a = latticeBasis (matrixIndexEquiv.symm a) := by
   rw [matrixBasis, Module.Basis.reindex_apply]
 
-/-- The fifty-four weights of `V(ϖ₁) ⊕ V(ϖ₆)`, read in the fifty-four matrix coordinates. -/
+/-- The fifty-four weights of $`V(\varpi_1) \oplus V(\varpi_6)`, read in the fifty-four matrix
+coordinates. -/
 def matrixWeight : Fin 54 → Fin 6 → ℤ :=
   e6DoubledMinusculeWeight ∘ matrixIndexEquiv.symm
 
-/-- The weight at the matrix coordinate `a` is the doubled minuscule weight at the block index
-that `matrixIndexEquiv` places at `a`. -/
+/-- The weight at the matrix coordinate {lean}`a` is the doubled minuscule weight at the block index
+that {name}`matrixIndexEquiv` places at {lean}`a`. -/
 @[simp]
 theorem matrixWeight_apply (a : Fin 54) :
     matrixWeight a = e6DoubledMinusculeWeight (matrixIndexEquiv.symm a) :=
@@ -353,9 +359,9 @@ theorem isCartanWeightVector_matrixBasis (a : Fin 54) :
   rw [matrixBasis_apply, matrixWeight_apply]
   exact isCartanWeightVector_latticeBasis _
 
-/-- **The doubled minuscule weights span the full type-`E₆` character lattice.** Reordering the
-weight family along `matrixIndexEquiv` does not change its range, so this is
-`TauCeti.DynkinType.span_range_e6DoubledMinusculeWeight_eq_top`. -/
+/-- *The doubled minuscule weights span the full type-$`E_6` character lattice.* Reordering the
+weight family along {name}`matrixIndexEquiv` does not change its range, so this is
+{name}`TauCeti.DynkinType.span_range_e6DoubledMinusculeWeight_eq_top`. -/
 theorem span_range_matrixWeight_eq_top :
     Submodule.span ℤ (Set.range matrixWeight) = ⊤ := by
   rw [matrixWeight, matrixIndexEquiv.symm.surjective.range_comp]

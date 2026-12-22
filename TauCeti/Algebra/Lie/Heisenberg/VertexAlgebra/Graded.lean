@@ -11,6 +11,8 @@ public import TauCeti.Algebra.Vertex.Graded
 public import TauCeti.Algebra.Vertex.WeightOne
 import TauCeti.Algebra.Vertex.FieldDegree
 
+set_option doc.verso true
+
 /-!
 # Heisenberg graded vertex algebras
 
@@ -21,10 +23,10 @@ mode degrees. The full weight-one space is the range of the current creation map
 zero; its zero-product and Lie bracket vanish for every symmetric form.
 
 The construction adapts Fedor K. Popov's
-[Lean_VOA](https://github.com/Fedor-Popov/Lean_VOA) revision
+[Lean\_VOA](https://github.com/Fedor-Popov/Lean_VOA) revision
 faedf8eb9e3fe275d3ac09e645aac694e496e965: VOA/Examples/HeisenbergNFock.lean,
 VOA/Examples/HeisenbergNVertex.lean and VOA/Examples/HeisenbergGrading.lean, in particular
-the all-state field-degree theorem HeisenbergNVertex.YN_gradedField_of_mem. Leonardo
+the all-state field-degree theorem HeisenbergNVertex.YN\_gradedField\_of\_mem. Leonardo
 Rastelli is credited for informal mathematical contributions in the source project.
 The existing reconstruction requires additive torsion-freeness of the Fock space.
 No conformal vector or central charge is chosen.

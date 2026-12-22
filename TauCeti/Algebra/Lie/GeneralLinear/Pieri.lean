@@ -12,64 +12,72 @@ import TauCeti.Algebra.Lie.GeneralLinear.CompleteReducibility
 import TauCeti.Algebra.Lie.GeneralLinear.DualTensorProduct
 import TauCeti.Algebra.Lie.GeneralLinear.Isotypic
 import TauCeti.Algebra.Lie.Matrix.Single
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The dual-standard Pieri rule for `gl n`
+# The dual-standard Pieri rule for $`\operatorname{gl}(n)`
 
-Let `K` be an algebraically closed field of characteristic zero, `V = K^n` the standard module of
-`gl n K` and `V*` its dual. For a dominant weight `μ`, this file decomposes the tensor product of
-`V*` with the irreducible module `L(μ) = TauCeti.glIrreducible n μ`:
+Let $`K` be an algebraically closed field of characteristic zero, $`V = K^n` the standard module of
+$`\operatorname{gl}(n, K)` and $`V^*` its dual. For a dominant weight $`\mu`, this file decomposes
+the tensor product of $`V^*` with the irreducible module $`L(\mu)`, that is
+{name}`TauCeti.glIrreducible` applied to $`n` and $`\mu`:
 
-`V* ⊗ L(μ) ≅ ⨁ L(μ - εₜ)`,
+$`V^* \otimes L(\mu) \cong \bigoplus L(\mu - \varepsilon_t)`,
 
-the sum running over the indices `t` for which `μ - εₜ` is still dominant, each summand occurring
-once (`TauCeti.gl_dual_standard_pieri`). Here `εₜ = Pi.single t 1`, and `-εₜ` are the weights of
-`V*`, so the summands are exactly the weights `μ + (weight of V*)` that remain dominant.
+the sum running over the indices $`t` for which $`\mu - \varepsilon_t` is still dominant, each
+summand occurring once ({forward}`TauCeti.gl_dual_standard_pieri`). Here $`\varepsilon_t` =
+{name}`Pi.single` $`t` $`1`, and $`-\varepsilon_t` are the weights of $`V^*`, so the summands are
+exactly the weights $`\mu + (\operatorname{weight}(of, V^*))` that remain dominant.
 
 ## The argument
 
-Write an element of `V* ⊗ M` as `∑ₛ e*ₛ ⊗ mₛ`, with `e*ₛ` the dual basis. The matrix unit `Eᵢⱼ`
-sends `e*ᵢ` to `-e*ⱼ` and kills the other `e*ₛ`, so the coefficients of `⁅Eᵢⱼ, x⁆` are those of
-`x` acted on by `Eᵢⱼ`, minus the coefficient at `i` moved to `j`
-(`TauCeti.dualStandardCoeff_lie_single`).
+Write an element of $`V^* \otimes M` as $`\sum_s e^*_s \otimes m_s`, with $`e^*_s` the dual basis.
+The matrix unit $`E_{ij}` sends $`e^*_i` to $`-e^*_j` and kills the other $`e^*_s`, so the
+coefficients of $`[E_{ij}, x]` are those of $`x` acted on by $`E_{ij}`, minus the coefficient at
+$`i` moved to $`j` ({name}`TauCeti.dualStandardCoeff_lie_single`).
 
-* **Upper bound.** If `x` is a highest weight vector of weight `ν` and `s` is the least index with
-  `mₛ ≠ 0`, the moved terms cannot reach `mₛ`, so `mₛ` is a highest weight vector of weight
-  `ν + εₛ` in `M`. In an irreducible `M` all highest weight vectors have the same weight `μ`
-  (`TauCeti.IsGlHighestWeightVector.weight_eq_of_isIrreducible`), so `ν = μ - εₛ`
-  (`TauCeti.exists_eq_sub_single_of_isGlHighestWeightVector_dual_tensorProduct`). For a fixed
-  weight `μ - εₜ` the least index is then `t` and `mₜ` lies on the highest weight line of `M`, so
-  two such vectors are proportional: each weight occurs at most once.
-* **Existence.** If `v` is a highest weight vector of weight `μ` and `μ - εₜ` is dominant, set
-  `mₛ = 0` for `s < t`, `mₜ = v` and recursively
-  `mₛ = (μₜ - μₛ + s - t - 1)⁻¹ • ∑_{k < s} Eₛₖ mₖ` for `s > t`; dominance of `μ - εₜ` makes the
-  denominators nonzero. Then `∑ₛ e*ₛ ⊗ mₛ` is a highest weight vector of weight `μ - εₜ`
-  (`TauCeti.exists_isGlHighestWeightVector_dual_tensorProduct`). These are the classical
-  lowering-operator formulas for the Gelfand–Tsetlin patterns of `gl n`.
+* *Upper bound.* If $`x` is a highest weight vector of weight $`\nu` and $`s` is the least index
+  with $`m_s \ne 0`, the moved terms cannot reach $`m_s`, so $`m_s` is a highest weight vector of
+  weight $`\nu + \varepsilon_s` in $`M`. In an irreducible $`M` all highest weight vectors have the
+  same weight $`\mu` ({name}`TauCeti.IsGlHighestWeightVector.weight_eq_of_isIrreducible`), so
+  $`\nu = \mu - \varepsilon_s`
+  ({forward}`TauCeti.exists_eq_sub_single_of_isGlHighestWeightVector_dual_tensorProduct`). For a
+  fixed weight $`\mu - \varepsilon_t` the least index is then $`t` and $`m_t` lies on the highest
+  weight line of $`M`, so two such vectors are proportional: each weight occurs at most once.
+* *Existence.* If $`v` is a highest weight vector of weight $`\mu` and $`\mu - \varepsilon_t` is
+  dominant, set $`m_s = 0` for $`s < t`, $`m_t = v` and recursively
+  $`m_s = (\mu_t - \mu_s + s - t - 1)^{-1} \cdot \sum_{k < s} E_{sk} m_k` for $`s > t`; dominance of
+  $`\mu - \varepsilon_t` makes the denominators nonzero. Then $`\sum_s e^*_s \otimes m_s` is a
+  highest weight vector of weight $`\mu - \varepsilon_t`
+  ({forward}`TauCeti.exists_isGlHighestWeightVector_dual_tensorProduct`). These are the classical
+  lowering-operator formulas for the Gelfand–Tsetlin patterns of $`\operatorname{gl}(n)`.
 
-The identity matrix acts on `V* ⊗ L(μ)` by the scalar `∑ μ - 1`
-(`TauCeti.one_lie_dual_tensorProduct`), so the module is completely
-reducible, and the multiplicity-free criterion
-`TauCeti.nonempty_lieModuleEquiv_directSum_glIrreducible_of_forall_exists_eq_smul` assembles the
-two halves into the decomposition.
+The identity matrix acts on $`V^* \otimes L(\mu)` by the scalar $`\sum \mu - 1`
+({name}`TauCeti.one_lie_dual_tensorProduct`), so the module is completely reducible, and the
+multiplicity-free criterion
+{name}`TauCeti.nonempty_lieModuleEquiv_directSum_glIrreducible_of_forall_exists_eq_smul` assembles
+the two halves into the decomposition.
 
 ## Main results
 
-* `TauCeti.exists_isGlHighestWeightVector_dual_tensorProduct`: for a highest weight vector of
-  weight `μ` and a dominant `μ - εₜ`, the tensor product with the dual standard module has a
-  highest weight vector of weight `μ - εₜ`.
-* `TauCeti.exists_eq_sub_single_of_isGlHighestWeightVector_dual_tensorProduct`: for an
-  irreducible module with a highest weight vector of weight `μ`, every highest weight vector of
-  its tensor product with the dual standard module has weight `μ - εₜ` for some `t`.
-* `TauCeti.gl_dual_standard_pieri`: **the dual-standard Pieri rule**
-  `V* ⊗ L(μ) ≅ ⨁_{μ - εₜ dominant} L(μ - εₜ)`.
+* {forward}`TauCeti.exists_isGlHighestWeightVector_dual_tensorProduct`: for a highest weight vector
+  of weight $`\mu` and a dominant $`\mu - \varepsilon_t`, the tensor product with the dual standard
+  module has a highest weight vector of weight $`\mu - \varepsilon_t`.
+* {forward}`TauCeti.exists_eq_sub_single_of_isGlHighestWeightVector_dual_tensorProduct`: for an
+  irreducible module with a highest weight vector of weight $`\mu`, every highest weight vector of
+  its tensor product with the dual standard module has weight $`\mu - \varepsilon_t` for some $`t`.
+* {forward}`TauCeti.gl_dual_standard_pieri`: *the dual-standard Pieri rule* $`V^* \otimes L(\mu)`
+  isomorphic, as a Lie module, to
+  $`\bigoplus_{\mu - \varepsilon_t \text{ dominant}} L(\mu - \varepsilon_t)`.
 
 ## References
 
-* R. Goodman and N. R. Wallach, *Symmetry, Representations, and Invariants*, GTM 255, §9.2.3
-  (Pieri's rule for `gl n`).
-* D. P. Zhelobenko, *Compact Lie Groups and Their Representations*, Translations of Mathematical
-  Monographs 40, AMS, §§48–49 (lowering operators for `gl n`).
+* R. Goodman and N. R. Wallach, _Symmetry, Representations, and Invariants_, GTM 255, §9.2.3
+  (Pieri's rule for $`\operatorname{gl}(n)`).
+* D. P. Zhelobenko, _Compact Lie Groups and Their Representations_, Translations of Mathematical
+  Monographs 40, AMS, §§48–49 (lowering operators for $`\operatorname{gl}(n)`).
 -/
 
 public section
@@ -86,12 +94,13 @@ variable {M : Type*} [AddCommGroup M] [Module K M]
 
 variable [LieRingModule (Matrix (Fin n) (Fin n) K) M] [LieModule K (Matrix (Fin n) (Fin n) K) M]
 
-/-! ### Highest weight vectors of `V* ⊗ M` -/
+/-! ### Highest weight vectors of $`V^* \otimes M` -/
 
 section UpperBound
 
-/-- **The least nonzero coefficient of a highest weight vector is a highest weight vector**, of the
-weight shifted by `εₛ`: the raising matrix units can move a coefficient only to a larger index. -/
+/-- *The least nonzero coefficient of a highest weight vector is a highest weight vector*, of the
+weight shifted by $`\varepsilon_s`: the raising matrix units can move a coefficient only to a larger
+index. -/
 private theorem isGlHighestWeightVector_dualStandardCoeff {nu : Fin n → K}
     {x : Module.Dual K (Fin n → K) ⊗[K] M} (hx : IsGlHighestWeightVector nu x) {s : Fin n}
     (hs : dualStandardCoeff M s x ≠ 0) (hmin : ∀ r < s, dualStandardCoeff M r x = 0) :
@@ -108,9 +117,9 @@ private theorem isGlHighestWeightVector_dualStandardCoeff {nu : Fin n → K}
 variable [CharZero K] [LieModule.IsIrreducible K (Matrix (Fin n) (Fin n) K) M] {mu : Fin n → K}
   {v : M}
 
-/-- **The weights of highest weight vectors of `V* ⊗ M`.** If `M` is irreducible with a highest
-weight vector of weight `μ`, then every highest weight vector of `V* ⊗ M` has weight `μ - εₜ` for
-some index `t`. -/
+/-- *The weights of highest weight vectors of $`V^* \otimes M`.* If {lean}`M` is irreducible with a
+highest weight vector of weight $`\mu`, then every highest weight vector of $`V^* \otimes M` has
+weight $`\mu - \varepsilon_t` for some index $`t`. -/
 theorem exists_eq_sub_single_of_isGlHighestWeightVector_dual_tensorProduct
     (hv : IsGlHighestWeightVector mu v) {nu : Fin n → K}
     {x : Module.Dual K (Fin n → K) ⊗[K] M} (hx : IsGlHighestWeightVector nu x) :
@@ -119,8 +128,9 @@ theorem exists_eq_sub_single_of_isGlHighestWeightVector_dual_tensorProduct
   exact ⟨s, eq_sub_of_add_eq (hv.weight_eq_of_isIrreducible
     (isGlHighestWeightVector_dualStandardCoeff hx hs hmin))⟩
 
-/-- A highest weight vector of weight `μ - εₜ` has vanishing coefficients below `t`, and its
-coefficient at `t` is a nonzero multiple of the highest weight vector of `M`. -/
+/-- A highest weight vector of weight $`\mu - \varepsilon_t` has vanishing coefficients below
+{lean}`t`, and its coefficient at {lean}`t` is a nonzero multiple of the highest weight vector of
+{lean}`M`. -/
 private theorem dualStandardCoeff_of_isGlHighestWeightVector_sub_single
     (hv : IsGlHighestWeightVector mu v) {t : Fin n} {x : Module.Dual K (Fin n → K) ⊗[K] M}
     (hx : IsGlHighestWeightVector (mu - Pi.single t 1) x) :
@@ -137,8 +147,8 @@ private theorem dualStandardCoeff_of_isGlHighestWeightVector_sub_single
     (by simpa using hxs.lie_single_self_eq_smul)
   exact ⟨hmin, c, fun h => hs (by rw [hc, h, zero_smul]), hc⟩
 
-/-- **Each weight `μ - εₜ` occurs at most once**: two highest weight vectors of `V* ⊗ M` of that
-weight are proportional. -/
+/-- *Each weight $`\mu - \varepsilon_t` occurs at most once*: two highest weight vectors of
+$`V^* \otimes M` of that weight are proportional. -/
 private theorem exists_eq_smul_of_isGlHighestWeightVector_sub_single
     (hv : IsGlHighestWeightVector mu v) {t : Fin n} {x y : Module.Dual K (Fin n → K) ⊗[K] M}
     (hx : IsGlHighestWeightVector (mu - Pi.single t 1) x)
@@ -168,12 +178,12 @@ section Lowering
 
 variable (mu : Fin n → K) (v : M) (t : Fin n)
 
-/-- The denominator `μₜ - μₛ + s - t - 1` of the lowering recursion. -/
+/-- The denominator $`\mu_t - \mu_s + s - t - 1` of the lowering recursion. -/
 private noncomputable def pieriDenom (s : Fin n) : K :=
   mu t - mu s + (((s : ℕ) - t - 1 : ℕ) : K)
 
-/-- The lowering vectors: `0` below `t`, `v` at `t`, and above `t` the recursion
-`mₛ = (μₜ - μₛ + s - t - 1)⁻¹ • ∑_{k < s} Eₛₖ mₖ`. -/
+/-- The lowering vectors: $`0` below {lean}`t`, {lean}`v` at {lean}`t`, and above {lean}`t` the
+recursion $`m_s = (\mu_t - \mu_s + s - t - 1)^{-1} \cdot \sum_{k < s} E_{sk} m_k`. -/
 private noncomputable def pieriVec (s : Fin n) : M :=
   if s ≤ t then (if s = t then v else 0) else
     (pieriDenom mu t s)⁻¹ • ∑ k ∈ (Finset.Iio s).attach,
@@ -202,7 +212,7 @@ private theorem pieriVec_of_gt {s : Fin n} (h : t < s) :
   rw [Finset.sum_attach (Finset.Iio s) fun k => ⁅(single s k 1 : Matrix (Fin n) (Fin n) K),
       pieriVec mu v t k⁆]
 
-/-- The lowering vector at `s` has weight `μ - εₜ + εₛ`. -/
+/-- The lowering vector at {lean}`s` has weight $`\mu - \varepsilon_t + \varepsilon_s`. -/
 private theorem lie_single_self_pieriVec (hv : IsGlHighestWeightVector mu v) (s k : Fin n) :
     ⁅(single k k 1 : Matrix (Fin n) (Fin n) K), pieriVec mu v t s⁆ =
       (mu - Pi.single t (1 : K) + Pi.single s (1 : K) : Fin n → K) k • pieriVec mu v t s := by
@@ -222,7 +232,7 @@ private theorem lie_single_self_pieriVec (hv : IsGlHighestWeightVector mu v) (s 
 
 variable [CharZero K]
 
-/-- The denominators above `t` are nonzero when `μ - εₜ` is dominant. -/
+/-- The denominators above {lean}`t` are nonzero when $`\mu - \varepsilon_t` is dominant. -/
 private theorem pieriDenom_ne_zero (hmut : IsGlDominantIntegral (mu - Pi.single t 1)) {s : Fin n}
     (h : t < s) : pieriDenom mu t s ≠ 0 := by
   obtain ⟨a, ha⟩ := hmut.exists_natCast_sub_of_le h.le
@@ -233,16 +243,17 @@ private theorem pieriDenom_ne_zero (hmut : IsGlDominantIntegral (mu - Pi.single 
   exact_mod_cast (by omega : a + 1 + ((s : ℕ) - t - 1) ≠ 0)
 
 omit [LieModule K (Matrix (Fin n) (Fin n) K) M] in
-/-- The lowering recursion, read backwards: above `t`, the sum `∑_{k < s} Eₛₖ mₖ` is the
-denominator times `mₛ`. -/
+/-- The lowering recursion, read backwards: above {lean}`t`, the sum $`\sum_{k < s} E_{sk} m_k` is
+the denominator times $`m_s`. -/
 private theorem sum_lie_single_pieriVec_of_gt (hmut : IsGlDominantIntegral (mu - Pi.single t 1))
     {s : Fin n} (h : t < s) :
     ∑ k ∈ Finset.Iio s, ⁅(single s k 1 : Matrix (Fin n) (Fin n) K), pieriVec mu v t k⁆ =
       pieriDenom mu t s • pieriVec mu v t s := by
   rw [pieriVec_of_gt h, smul_inv_smul₀ (pieriDenom_ne_zero hmut h)]
 
-/-- The sum `∑_{k ≤ i} Eᵢₖ mₖ` is `(μₜ + i - t) • mᵢ`. Below `t` both sides vanish; at `t` it is
-the weight of `v`; above `t` it combines the recursion with the weight of `mᵢ`. -/
+/-- The sum $`\sum_{k \le i} E_{ik} m_k` is $`(\mu_t + i - t) \cdot m_i`. Below {lean}`t` both sides
+vanish; at {lean}`t` it is the weight of {lean}`v`; above {lean}`t` it combines the recursion with
+the weight of $`m_i`. -/
 private theorem sum_Iic_lie_single_pieriVec (hv : IsGlHighestWeightVector mu v)
     (hmut : IsGlDominantIntegral (mu - Pi.single t 1)) (i : Fin n) :
     ∑ k ∈ Finset.Iic i, ⁅(single i k 1 : Matrix (Fin n) (Fin n) K), pieriVec mu v t k⁆ =
@@ -268,9 +279,9 @@ private theorem sum_Iic_lie_single_pieriVec (hv : IsGlHighestWeightVector mu v)
     rw [hti']
     ring
 
-/-- The sum `∑_{k < j} Eᵢₖ mₖ` for `i < j` is `(μₜ + j - t - 1) • mᵢ`, provided each `Eᵢₖ` with
-`i < k < j` sends `mₖ` to `mᵢ`: the terms with `k ≤ i` are `sum_Iic_lie_single_pieriVec`, and the
-`j - i - 1` remaining terms are each `mᵢ`. -/
+/-- The sum $`\sum_{k < j} E_{ik} m_k` for $`i < j` is $`(\mu_t + j - t - 1) \cdot m_i`, provided
+each $`E_{ik}` with $`i < k < j` sends $`m_k` to $`m_i`: the terms with $`k \le i` are
+{name}`sum_Iic_lie_single_pieriVec`, and the $`j - i - 1` remaining terms are each $`m_i`. -/
 private theorem sum_Iio_lie_single_pieriVec (hv : IsGlHighestWeightVector mu v)
     (hmut : IsGlDominantIntegral (mu - Pi.single t 1)) {i j : Fin n} (hij : i < j)
     (h : ∀ k ∈ Finset.Ioo i j,
@@ -293,9 +304,10 @@ private theorem sum_Iio_lie_single_pieriVec (hv : IsGlHighestWeightVector mu v)
     congr 3
     omega
 
-/-- The raising matrix units on the lowering vectors: `Eᵢⱼ mₛ` is `mᵢ` when `j = s` and `0`
-otherwise. The proof is by strong induction on `s`; above `t` the bracket `[Eᵢⱼ, Eₛₖ]` is expanded
-inside the recursion, and when `j = s` the coefficient of `mᵢ` is exactly the denominator. -/
+/-- The raising matrix units on the lowering vectors: $`E_{ij} m_s` is $`m_i` when $`j = s` and $`0`
+otherwise. The proof is by strong induction on {lean}`s`; above {lean}`t` the bracket
+$`[E_{ij}, E_{sk}]` is expanded inside the recursion, and when $`j = s` the coefficient of $`m_i` is
+exactly the denominator. -/
 private theorem lie_single_pieriVec (hv : IsGlHighestWeightVector mu v)
     (hmut : IsGlDominantIntegral (mu - Pi.single t 1)) (s : Fin n) {i j : Fin n} (hij : i < j) :
     ⁅(single i j 1 : Matrix (Fin n) (Fin n) K), pieriVec mu v t s⁆ =
@@ -358,9 +370,11 @@ end Lowering
 
 variable [CharZero K]
 
-/-- **A highest weight vector of `V* ⊗ M` of weight `μ - εₜ`.** If `v` is a highest weight vector
-of weight `μ` in a `gl n K`-module `M` and `μ - εₜ` is dominant, then `V* ⊗ M` has a highest weight
-vector of weight `μ - εₜ`, namely `∑ₛ e*ₛ ⊗ mₛ` for the lowering vectors `mₛ` of `v`. -/
+/-- *A highest weight vector of $`V^* \otimes M` of weight $`\mu - \varepsilon_t`.* If {lean}`v` is
+a highest weight vector of weight $`\mu` in a $`\operatorname{gl}(n, K)`-module {lean}`M` and
+$`\mu - \varepsilon_t` is dominant, then $`V^* \otimes M` has a highest weight vector of weight
+$`\mu - \varepsilon_t`, namely $`\sum_s e^*_s \otimes m_s` for the lowering vectors $`m_s` of
+{lean}`v`. -/
 theorem exists_isGlHighestWeightVector_dual_tensorProduct {mu : Fin n → K} {v : M}
     (hv : IsGlHighestWeightVector mu v) {t : Fin n}
     (hmut : IsGlDominantIntegral (mu - Pi.single t 1)) :
@@ -381,10 +395,11 @@ theorem exists_isGlHighestWeightVector_dual_tensorProduct {mu : Fin n → K} {v 
     rw [dualStandardCoeff_lie_single, map_zero, hx, dualStandardCoeff_sum_dualBasis_tmul,
       dualStandardCoeff_sum_dualBasis_tmul, lie_single_pieriVec hv hmut r hij, sub_self]
 
-/-- **The dual-standard Pieri rule for `gl n`.** Over an algebraically closed field of
-characteristic zero, the tensor product of the dual standard module `V*` with the irreducible
-module `L(μ)` of a dominant weight `μ` is the direct sum of the irreducible modules `L(μ - εₜ)`,
-one for each index `t` such that `μ - εₜ` is still dominant. -/
+/-- *The dual-standard Pieri rule for $`\operatorname{gl}(n)`.* Over an algebraically closed field
+of characteristic zero, the tensor product of the dual standard module $`V^*` with the irreducible
+module $`L(\mu)` of a dominant weight $`\mu` is the direct sum of the irreducible modules
+$`L(\mu - \varepsilon_t)`, one for each index $`t` such that $`\mu - \varepsilon_t` is still
+dominant. -/
 theorem gl_dual_standard_pieri [IsAlgClosed K] (mu : Fin n → K) (hmu : IsGlDominantIntegral mu) :
     Nonempty (Module.Dual K (Fin n → K) ⊗[K] glIrreducible n mu
         ≃ₗ⁅K, Matrix (Fin n) (Fin n) K⁆

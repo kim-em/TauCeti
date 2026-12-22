@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Lie.F4.ShortRoot.Modular.Action
 public import TauCeti.Algebra.Lie.F4.ShortRoot.AdmissibleLattice
 
+set_option doc.verso true
+
 /-!
 # The modular F4 short-root action matrix
 
@@ -16,9 +18,9 @@ with the existing sparse twenty-six-dimensional root matrices.
 
 ## References
 
-* R. Steinberg, *Endomorphisms of linear algebraic groups*, Memoirs AMS 80 (1968), §11.
-* R. W. Carter, *Simple Groups of Lie Type*, §§4.2 and 12.3.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate VIII, for the root
+* R. Steinberg, _Endomorphisms of linear algebraic groups_, Memoirs AMS 80 (1968), §11.
+* R. W. Carter, _Simple Groups of Lie Type_, §§4.2 and 12.3.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate VIII, for the root
   coordinates and the simple-root numbering.
 -/
 
@@ -55,7 +57,7 @@ def f4SimpleRootCoeff : (Fin 4 ⊕ Fin 4) → Fin 26 → ℤ
     f4SimpleRootCoeff (.inr i) b = loweringCoeff i b := (rfl)
 
 /-- Each simple-root matrix column is supported on the single entry named by
-`f4SimpleRootTarget`, where it carries the coefficient named by `f4SimpleRootCoeff`. -/
+{name}`f4SimpleRootTarget`, where it carries the coefficient named by {name}`f4SimpleRootCoeff`. -/
 @[simp] theorem rootMatrix_apply (k : Fin 4 ⊕ Fin 4) (a b : Fin 26) :
     rootMatrix k a b = if a = f4SimpleRootTarget k b then f4SimpleRootCoeff k b else 0 := by
   cases k with

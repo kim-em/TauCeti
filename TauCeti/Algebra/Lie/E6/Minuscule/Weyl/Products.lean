@@ -8,16 +8,18 @@ module
 public import TauCeti.Algebra.Lie.E6.Minuscule.GroupScheme
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Weyl.RankOne
 
+set_option doc.verso true
+
 /-!
 # Unit-parameter Weyl products in the minuscule E₆ carrier
 
-For a numbered simple root, put `nᵢ(u) = xᵢ(u) x₋ᵢ(-u⁻¹) xᵢ(u)`. Products and quotients
+For a numbered simple root, put $`n_i(u) = x_i(u) x_{-i}(-u^{-1}) x_i(u)`. Products and quotients
 of these words recover the numbered coroot in the full weight torus:
-`nᵢ(u)nᵢ(v) = hᵢ(-uv⁻¹)` and `nᵢ(u)nᵢ(v)⁻¹ = hᵢ(uv⁻¹)`.
+$`n_i(u)n_i(v) = h_i(-uv^{-1})` and $`n_i(u)n_i(v)^{-1} = h_i(uv^{-1})`.
 These identities normalize the group-level coroot parameters, not just their differentials.
 They hold inside the explicit 27-dimensional carrier over every commutative value ring.
 
-Taking `v = 1` in the quotient identity recovers `hᵢ(u) = nᵢ(u)nᵢ(1)⁻¹`, fixing
+Taking $`v = 1` in the quotient identity recovers $`h_i(u) = n_i(u)n_i(1)^{-1}`, fixing
 which unit parameter in the numbered weight torus corresponds to the simple coroot.
 Thus the coroot values can be expressed using only the corresponding positive and negative
 simple-root subgroups. No identification with an independently pinned simply connected
@@ -26,9 +28,9 @@ group scheme is asserted.
 ## References
 
 * Formal rank-one product identity:
-  `TauCeti.UniversalEnvelopingAlgebra.kostantWeylParam_mul_kostantWeylParam`.
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 19.
-* R. W. Carter, *Simple Groups of Lie Type*, §6.4.
+  {name}`TauCeti.UniversalEnvelopingAlgebra.kostantWeylParam_mul_kostantWeylParam`.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 19.
+* R. W. Carter, _Simple Groups of Lie Type_, §6.4.
 -/
 
 public section
@@ -89,7 +91,7 @@ private theorem basisMatrix_weylParam (A : Type v) [CommRing A] (i : Fin 6) (u :
   rw [basisMatrix_root A (.inl i) (Multiplicative.ofAdd (u : A)),
     basisMatrix_root A (.inr i) (Multiplicative.ofAdd (-((u⁻¹ : Aˣ) : A)))]
 
-/-- Products of two unit-parameter Weyl words are the simple-coroot value at `-uv⁻¹`. -/
+/-- Products of two unit-parameter Weyl words are the simple-coroot value at $`-uv^{-1}`. -/
 -- Match the word before simplification rewrites inverses into the root parameters.
 @[simp↓]
 theorem rootSubgroupPoints_weyl_mul (A : Type v) [CommRing A] (i : Fin 6) (u v : Aˣ) :
@@ -119,8 +121,8 @@ theorem rootSubgroupPoints_weyl_mul (A : Type v) [CommRing A] (i : Fin 6) (u v :
   simpa only [map_mul, basisMatrix_weylParam, basisMatrix_coroot, Subgroup.coe_mul] using
     congrArg (basisMatrix A) h
 
-/-- Quotients of unit-parameter Weyl words are the simple-coroot value at `uv⁻¹`.
-In particular, quotienting by the parameter-one word recovers the coroot at `u`. -/
+/-- Quotients of unit-parameter Weyl words are the simple-coroot value at $`uv^{-1}`.
+In particular, quotienting by the parameter-one word recovers the coroot at {lean}`u`. -/
 -- Match the quotient before simplification distributes its inverse over the root word.
 @[simp↓]
 theorem rootSubgroupPoints_weyl_mul_inv (A : Type v) [CommRing A] (i : Fin 6) (u v : Aˣ) :

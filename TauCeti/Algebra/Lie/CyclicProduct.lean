@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Lie.Pi.Basic
 public import TauCeti.Algebra.Lie.Subalgebra.Fixed.Basic
 import Mathlib.Data.Fin.Tuple.Basic
 
+set_option doc.verso true
+
 /-!
 # Fixed Lie algebras of cyclic products
 
@@ -20,8 +22,8 @@ fixed-algebra calculations for component cycles, including internal automorphism
 to a calculation on one component. No assumption on the order of the return automorphism
 or the characteristic is needed.
 
-The construction uses `LieHom.fixedSubalgebra` for both fixed carriers. See V. Kac,
-*Infinite-Dimensional Lie Algebras*, §7.9, for the component-cycle reduction in folding.
+The construction uses {name}`LieHom.fixedSubalgebra` for both fixed carriers. See V. Kac,
+_Infinite-Dimensional Lie Algebras_, §7.9, for the component-cycle reduction in folding.
 -/
 
 public section

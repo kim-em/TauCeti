@@ -12,6 +12,9 @@ public import TauCeti.Algebra.Lie.E6.Minuscule.Root.Differential
 public import TauCeti.Algebra.Lie.E6.Minuscule.WeightTorus
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Assembly
 import TauCeti.Algebra.Lie.Matrix.IntegralCast
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple-coroot differentials of the integral E₆ minuscule carrier
@@ -29,22 +32,22 @@ The integral carrier here is not the separately ground-ring-generated subgroup.
 
 ## Main declarations
 
-* `TauCeti.E6Minuscule.corootCocharacter`: the integral simple-coroot cocharacters.
-* `TauCeti.E6Minuscule.corootCocharacter_eq_cocharacter_coroot_simpleIndex`:
+* {forward}`TauCeti.E6Minuscule.corootCocharacter`: the integral simple-coroot cocharacters.
+* {forward}`TauCeti.E6Minuscule.corootCocharacter_eq_cocharacter_coroot_simpleIndex`:
   agreement with the numbered simply connected root datum.
-* `TauCeti.E6Minuscule.cartanVector_eq_derivationComp_corootCocharacter`:
+* {forward}`TauCeti.E6Minuscule.cartanVector_eq_derivationComp_corootCocharacter`:
   the opposite-root bracket is the actual coroot differential.
-* `TauCeti.E6Minuscule.cartanBasis`: a basis of the toral tangent image.
+* {forward}`TauCeti.E6Minuscule.cartanBasis`: a basis of the toral tangent image.
 
 The argument follows the character–cocharacter calculation in
-`TauCeti.Algebra.Lie.E7.Minuscule.Generated.Coroot`, using the integral E₆ root differentials
-and minuscule matrix relations rather than a comparison between the two group models.
+{module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Generated.Coroot`, using the integral E₆ root
+differentials and minuscule matrix relations rather than a comparison between the two group models.
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
-* J. S. Milne, *Algebraic Groups* (2017), §§10.a and 21.1.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate V.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §§10.a and 21.1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate V.
 -/
 
 public section
@@ -61,7 +64,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 local notation "H" => CommHopfAlgCat.quotient
   (GeneralLinear.coordinateHopfAlgebra ℤ 27) definingIdeal
 
-/-- The integral cocharacter obtained by evaluating the `i`th fundamental-weight coordinate
+/-- The integral cocharacter obtained by evaluating the {lean}`i`th fundamental-weight coordinate
 and including the weight torus into the minuscule carrier. -/
 def corootCocharacter (i : Fin 6) : H →ₐc[ℤ] LaurentPolynomial ℤ :=
   weightTorusIntegralCoordinateMap.hom.cocharacter

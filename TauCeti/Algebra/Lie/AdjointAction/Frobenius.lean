@@ -21,9 +21,11 @@ set_option doc.verso true
 # The adjoint action of an associative algebra and the Frobenius
 
 Let $`A` be an associative $`R`-algebra, bracketed by its ring commutator, and let
-`ad R A a : Module.End R A` be the inner derivation $`b \mapsto [a, b]`.  Two powers are in play and
-they must not be confused: $`a^n` is a power in the ring $`A`, while $`ad R A a^n` is a power in
-the endomorphism ring `Module.End R A`, that is, the $`n`-fold iterated commutator with $`a`.
+$`\operatorname{ad}(R, A, a) \in \operatorname{End}_R(A)` ({name}`LieAlgebra.ad`) be the inner
+derivation $`b \mapsto [a, b]`.  Two powers are in play and they must not be confused: $`a^n` is
+a power in the ring $`A`, while $`ad R A a^n` is a power in the endomorphism ring
+$`\operatorname{End}_R(A)` ({name}`Module.End`), that is, the $`n`-fold iterated commutator with
+$`a`.
 
 The main theorem of this file is that the two agree along the Frobenius: in exponential
 characteristic $`p`,
@@ -31,10 +33,10 @@ characteristic $`p`,
 $`ad R A (a^{p^n}) = ad R A a^{p^n}`.
 
 The reason is that $`\operatorname{ad}(R, A, a)` is the difference of the commuting endomorphisms
-`LinearMap.mulLeft R a` and {forward_lean}`LinearMap.mulRight R a`, so the Frobenius of
-{lean}`Module.End R A` is additive on it, and each of the two factors is a multiplication operator
-by a power of $`a`. The identity is characteristic-free in the exponential sense: for $`p = 1` it is
-a tautology, and its content is the prime case.
+{name}`LinearMap.mulLeft` $`R\ a` and {forward_lean}`LinearMap.mulRight R a`, so the Frobenius
+of $`\operatorname{End}_R(A)` is additive on it, and each of the two factors is a multiplication
+operator by a power of $`a`. The identity is characteristic-free in the exponential sense: for
+$`p = 1` it is a tautology, and its content is the prime case.
 
 The characteristic-free iterated-commutator expansion that this identity collapses,
 {name (full := TauCeti.LieAlgebra.ad_pow_apply)}`ad_pow_apply`, is in
@@ -60,11 +62,11 @@ the form in which the $`(p - 1)`-fold commutator enters Jacobson's formula for $
 The formal source is {module -checked}`Mathlib.FieldTheory.JacobsonNoether`, whose
 {name (scope := "Mathlib.FieldTheory.JacobsonNoether")}`JacobsonNoether.exist_pow_eq_zero_of_le`
 carries out this Frobenius calculation inline, for a division algebra purely inseparable over its
-centre and phrased with {name}`Function.iterate`, from the same four ingredients used here:
+centre and phrased with {name}`Nat.iterate`, from the same four ingredients used here:
 {name}`sub_pow_expChar_pow_of_commute`, {name}`LinearMap.commute_mulLeft_right`,
 {name}`LinearMap.pow_mulLeft` and {name}`LinearMap.pow_mulRight`. This file generalizes that
 calculation to an arbitrary associative algebra and states it as a theorem about powers in
-{lean}`Module.End R A`.
+$`\operatorname{End}_R(A)`.
 
 * G. Hochschild, _An Addition to Ado's Theorem_, Proc. Amer. Math. Soc. *17* (1966), 531--533.
 * N. Jacobson, _Lie Algebras_, Interscience (1962), Chapter V.

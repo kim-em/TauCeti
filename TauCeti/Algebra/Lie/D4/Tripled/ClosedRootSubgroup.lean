@@ -7,15 +7,18 @@ module
 
 public import TauCeti.Algebra.Lie.D4.Tripled.BaseChange
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ClosedImmersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed root subgroups of the tripled type-D4 carrier
 
-Each of the eight numbered root-subgroup maps into the tripled type-`D₄` carrier is a closed
-immersion over `ℤ`. Its image is therefore a closed subgroup scheme canonically isomorphic to
-the additive group scheme, as required for the root subgroups in a pinning.
+Each of the eight numbered root-subgroup maps into the tripled type-$`D_4` carrier is a closed
+immersion over $`\mathbb{Z}`. Its image is therefore a closed subgroup scheme canonically isomorphic
+to the additive group scheme, as required for the root subgroups in a pinning.
 
-For each simple root, a tripled weight has simple-coroot coordinate `-1`. The raising operator
+For each simple root, a tripled weight has simple-coroot coordinate $`-1`. The raising operator
 sends its basis vector to the reflected basis vector with coefficient one, and the lowering
 operator reverses this edge. The represented generators square to zero, so one matrix coordinate
 of each root subgroup recovers its additive parameter. The generic Kostant root-step criterion
@@ -24,19 +27,21 @@ root-subgroup coordinate maps over every commutative base ring.
 
 ## Main declarations
 
-* `TauCeti.D4Tripled.rootSubgroupIntegralCoordinateMap_surjective`: surjectivity over `ℤ`.
-* `TauCeti.D4Tripled.rootSubgroupToBaseChangeCoordinateMap_surjective`: surjectivity after
+* {forward}`TauCeti.D4Tripled.rootSubgroupIntegralCoordinateMap_surjective`: surjectivity over
+  $`\mathbb{Z}`.
+* {forward}`TauCeti.D4Tripled.rootSubgroupToBaseChangeCoordinateMap_surjective`: surjectivity after
   arbitrary base change.
-* `TauCeti.D4Tripled.isClosedImmersion_rootSubgroup`: every numbered root map is closed.
-* `TauCeti.D4Tripled.rootSubgroupClosedSubgroupIso`: its closed image is the additive group.
+* {forward}`TauCeti.D4Tripled.isClosedImmersion_rootSubgroup`: every numbered root map is closed.
+* {forward}`TauCeti.D4Tripled.rootSubgroupClosedSubgroupIso`: its closed image is the additive
+  group.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §26.
-* R. W. Carter, *Simple Groups of Lie Type*, §§4.4 and 12.2.
+* J. E. Humphreys, _Linear Algebraic Groups_, §26.
+* R. W. Carter, _Simple Groups of Lie Type_, §§4.4 and 12.2.
 * The root-step argument and closed-subgroup packaging follow
-  `TauCeti.Algebra.Lie.E6.DoubledMinuscule.ClosedRootSubgroup`, using the generic minuscule
-  representation API for the tripled weight table.
+  {module -checked}`TauCeti.Algebra.Lie.E6.DoubledMinuscule.ClosedRootSubgroup`, using the generic
+  minuscule representation API for the tripled weight table.
 -/
 
 public section
@@ -88,15 +93,15 @@ private theorem represented_rootSubgroupCoordinateMap_surjective (k : Fin 4 ⊕ 
     (weightTable.rep_serreRootGenerator_pow_two k)
   simpa only [rep_def, pow_two, mul_apply_eq_comp, LinearMap.zero_apply] using h
 
-/-- Every numbered root-subgroup coordinate map of the tripled carrier is surjective over `ℤ`.
-Thus the additive parameter is a regular function on its scheme-theoretic image. -/
+/-- Every numbered root-subgroup coordinate map of the tripled carrier is surjective over
+$`\mathbb{Z}`. Thus the additive parameter is a regular function on its scheme-theoretic image. -/
 theorem rootSubgroupIntegralCoordinateMap_surjective (k : Fin 4 ⊕ Fin 4) :
     Function.Surjective (rootSubgroupIntegralCoordinateMap k).hom := by
   have h := represented_rootSubgroupCoordinateMap_surjective k
   rw [← mkQuotient_comp_rootSubgroupIntegralCoordinateMap] at h
   exact Function.Surjective.of_comp h
 
-/-- Every numbered root-subgroup map into the tripled type-`D₄` carrier is a closed immersion. -/
+/-- Every numbered root-subgroup map into the tripled type-$`D_4` carrier is a closed immersion. -/
 instance isClosedImmersion_rootSubgroup (k : Fin 4 ⊕ Fin 4) :
     IsClosedImmersion (rootSubgroup k).hom.hom.left := by
   rw [rootSubgroup_def]
@@ -104,7 +109,7 @@ instance isClosedImmersion_rootSubgroup (k : Fin 4 ⊕ Fin 4) :
   exact kostantRootSubgroupToralCoordinateMap_surjective_of_surjective
     _ _ _ _ _ _ _ _ k (represented_rootSubgroupCoordinateMap_surjective k)
 
-/-- Every numbered root-subgroup map into the tripled type-`D₄` carrier is a monomorphism. -/
+/-- Every numbered root-subgroup map into the tripled type-$`D_4` carrier is a monomorphism. -/
 theorem mono_rootSubgroup (k : Fin 4 ⊕ Fin 4) : Mono (rootSubgroup k) :=
   Grp.mono_of_mono_left (rootSubgroup k)
 
@@ -120,7 +125,7 @@ theorem rootSubgroupToBaseChangeCoordinateMap_surjective
       (rootSubgroupIntegralCoordinateMap_surjective k)).comp
       (ConcreteCategory.bijective_of_isIso (baseChangeCoordinateIso A).hom).2)
 
-/-- A numbered root subgroup as a closed subgroup scheme of the tripled type-`D₄` carrier. -/
+/-- A numbered root subgroup as a closed subgroup scheme of the tripled type-$`D_4` carrier. -/
 def rootSubgroupClosedSubgroup (k : Fin 4 ⊕ Fin 4) : ClosedSubgroupScheme groupScheme :=
   ClosedSubgroupScheme.mk (rootSubgroup k)
 
@@ -132,7 +137,8 @@ theorem coe_rootSubgroupClosedSubgroup (k : Fin 4 ⊕ Fin 4) :
       Subobject.mk (rootSubgroup k) :=
   ClosedSubgroupScheme.coe_mk _
 
-/-- Each closed root subgroup is canonically isomorphic to the additive group scheme over `ℤ`. -/
+/-- Each closed root subgroup is canonically isomorphic to the additive group scheme over
+$`\mathbb{Z}`. -/
 def rootSubgroupClosedSubgroupIso (k : Fin 4 ⊕ Fin 4) :
     ((rootSubgroupClosedSubgroup k).val : Grp (Over (Spec (CommRingCat.of ℤ)))) ≅
       AdditiveGroup.groupScheme ℤ :=

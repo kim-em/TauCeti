@@ -8,19 +8,21 @@ module
 public import Mathlib.Algebra.Algebra.Subalgebra.Basic
 public import TauCeti.LinearAlgebra.Matrix.Determinant.Column
 
+set_option doc.verso true
+
 /-!
 # Quantum minors with descending spectral shifts
 
-For a matrix of generators `E`, the quantum minor on the row tuple `a` and column tuple `b`
-is a column determinant. Its column `j` is taken from `T(u - j)`, where
-`T(v)ᵢⱼ = Eᵢⱼ + δᵢⱼ v`. Tuples may repeat indices. Row alternation and the first- and
+For a matrix of generators $`E`, the quantum minor on the row tuple $`a` and column tuple $`b`
+is a column determinant. Its column $`j` is taken from $`T(u - j)`, where
+$`T(v)_{ij} = E_{ij} + \delta_{ij} v`. Tuples may repeat indices. Row alternation and the first- and
 last-column Laplace expansions use only the ordered Leibniz formula, not the commutation
 relations of the generators. The first column deletion lowers the starting parameter by one;
 the last column deletion leaves it unchanged.
 
 For quantum minors, see A. Molev, M. Nazarov and G. Olshanski, *Yangians and classical Lie
-algebras*, §2. The expansion conventions are those of L. Alpöge's formalization of the
-Riemann hypothesis for Dirichlet L-functions (`Formalism.FourierDecayAlt.Q.ExpFirstCol`).
+algebras*, §2. The expansion conventions are those of L. Alpöge's formalization of the Riemann
+hypothesis for Dirichlet L-functions (its declaration Formalism.FourierDecayAlt.Q.ExpFirstCol).
 -/
 
 public section
@@ -31,9 +33,9 @@ open Equiv Equiv.Perm
 
 variable {ι K A : Type*} [DecidableEq ι] [CommRing K] [Ring A] [Algebra K A] {n : ℕ}
 
-/-- The column-ordered quantum minor with rows `a`, columns `b` and spectral parameter `u`.
-In a nonempty minor the first factor in each Leibniz term uses `u`, and the last uses
-`u - (n - 1)`. -/
+/-- The column-ordered quantum minor with rows {lean}`a`, columns {lean}`b` and spectral parameter
+{lean}`u`. In a nonempty minor the first factor in each Leibniz term uses {lean}`u`, and the last
+uses $`u - (n - 1)`. -/
 def quantumMinor (E : Matrix ι ι A) (u : K) (a b : Fin n → ι) : A :=
   (of fun i j => (if a i = b j then algebraMap K A (u - (j.val : K)) else 0) +
     E (a i) (b j)).columnDet
@@ -99,8 +101,8 @@ theorem commute_quantumMinor (E : Matrix ι ι A) (u : K) (a b : Fin n → ι) {
   simp only [quantumMinor_eq_columnDet, ← columnDet_submatrix_left]
   congr 1
 
-/-- Inserting a row at position `i` multiplies the minor with that row first by
-`(-1)^i`. -/
+/-- Inserting a row at position {lean}`i` multiplies the minor with that row first by
+$`(-1)^i`. -/
 theorem quantumMinor_insertNth_left (E : Matrix ι ι A) (u : K) (a : Fin n → ι)
     (b : Fin (n + 1) → ι) (i : Fin (n + 1)) (r : ι) :
     E.quantumMinor u (i.insertNth r a) b =
@@ -108,7 +110,7 @@ theorem quantumMinor_insertNth_left (E : Matrix ι ι A) (u : K) (a : Fin n → 
   simp only [← Fin.cons_comp_cycleRange, quantumMinor_comp_perm_left, Fin.sign_cycleRange,
     Units.smul_def, Units.val_pow_eq_pow_val, Units.coe_neg_one]
 
-/-- Moving row `i` to the end of the tuple multiplies the minor by `(-1)^(n - i)`. -/
+/-- Moving row {lean}`i` to the end of the tuple multiplies the minor by $`(-1)^{n - i}`. -/
 theorem quantumMinor_snoc_removeNth_left (E : Matrix ι ι A)
     (u : K) (a b : Fin (n + 1) → ι) (i : Fin (n + 1)) :
     E.quantumMinor u (Fin.snoc (i.removeNth a) (a i)) b =
@@ -130,7 +132,7 @@ theorem quantumMinor_eq_zero_of_not_injective_left (E : Matrix ι ι A) (u : K) 
   simp [ha]
 
 /-- Expand a quantum minor in its first column. The selected entry multiplies on the left, and
-all cofactors start at spectral parameter `u - 1`. -/
+all cofactors start at spectral parameter $`u - 1`. -/
 theorem quantumMinor_succ_column_zero (E : Matrix ι ι A) (u : K) (a b : Fin (n + 1) → ι) :
     E.quantumMinor u a b = ∑ i : Fin (n + 1), (-1 : ℤ) ^ i.val •
       (((if a i = b 0 then algebraMap K A u else 0) + E (a i) (b 0)) *

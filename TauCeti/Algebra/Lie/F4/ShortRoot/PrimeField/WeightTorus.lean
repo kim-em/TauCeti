@@ -10,26 +10,28 @@ public import TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.PointsFunctor
 public import TauCeti.Algebra.AlgebraicGroup.Torus.Basic
 import TauCeti.Algebra.AlgebraicGroup.Hopf.KernelPoints
 
+set_option doc.verso true
+
 /-!
 # The weight torus inside the short-root F₄ carrier
 
-The rank-four weight-torus map of the prime-field short-root carrier is a closed immersion.
-Its kernel is an intrinsic Hopf ideal of the carrier, whose quotient is the rank-four split
-torus. Over every commutative `𝔽₂`-algebra, points of this closed subgroup are precisely the
-named weight-torus matrix points. This description is preserved by arbitrary scalar extension
-from `𝔽₂`. The identifications retain nonreduced coefficient algebras, which pointwise
-arguments over fields alone cannot detect. The parametrization of those matrix points by the
-four fundamental-weight coordinates is injective, because the twenty-six short-root weights span
-the character lattice.
+The rank-four weight-torus map of the prime-field short-root carrier is a closed immersion. Its
+kernel is an intrinsic Hopf ideal of the carrier, whose quotient is the rank-four split torus. Over
+every commutative $`\mathbb{F}_2`-algebra, points of this closed subgroup are precisely the named
+weight-torus matrix points. This description is preserved by arbitrary scalar extension from
+$`\mathbb{F}_2`. The identifications retain nonreduced coefficient algebras, which pointwise
+arguments over fields alone cannot detect. The parametrization of those matrix points by the four
+fundamental-weight coordinates is injective, because the twenty-six short-root weights span the
+character lattice.
 
 This supplies the torus subgroup used in the carrier's root datum and pinning. Maximality is
 a separate question: the standard representation has a two-dimensional zero-weight space,
 so character separation alone does not determine the torus centralizer.
 
-This intrinsic construction of the weight torus parallels the analogous construction for
-the short-root `G₂` carrier in `TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.MaximalTorus`.
-For the Hopf-ideal and quotient interpretation, see J. S. Milne, *Algebraic Groups* (2017),
-Chapter 3.
+This intrinsic construction of the weight torus parallels the analogous construction for the
+short-root $`G_2` carrier in
+{module -checked}`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.MaximalTorus`. For the Hopf-ideal and
+quotient interpretation, see J. S. Milne, _Algebraic Groups_ (2017), Chapter 3.
 -/
 
 public section
@@ -89,7 +91,7 @@ theorem splitTorusCommHopfAlgProperty_quotient_weightTorusDefiningIdeal :
     (SplitTorus.splitTorus_coordinateRing (ZMod 2) (Fin 4))
 
 /-- The torus ideal cuts out exactly the named weight-torus matrix points over every
-commutative `𝔽₂`-algebra. -/
+commutative $`\mathbb{F}_2`-algebra. -/
 theorem map_quotientPointsSubgroup_weightTorusDefiningIdeal
     (A : Type v) [CommRing A] [Algebra (ZMod 2) A] :
     (CommHopfAlgCat.quotientPointsSubgroup Q weightTorusDefiningIdeal
@@ -129,9 +131,9 @@ theorem map_quotientPointsSubgroup_weightTorusDefiningIdeal
       _ = weightTorusPoints A (SplitTorus.pointsMulEquiv q) := hpoint q
       _ = _ := congrArg _ (MulEquiv.apply_symm_apply _ s)
 
-/-- **The weight-torus parametrization is injective on points.** The short-root weights span
+/-- *The weight-torus parametrization is injective on points.* The short-root weights span
 the character lattice of the rank-four split torus, so a torus point is determined by the
-diagonal entries of its matrix, over every commutative `𝔽₂`-algebra. -/
+diagonal entries of its matrix, over every commutative $`\mathbb{F}_2`-algebra. -/
 theorem weightTorusPoints_injective (A : Type v) [CommRing A] [Algebra (ZMod 2) A] :
     Function.Injective (weightTorusPoints A) := by
   intro s t h
@@ -149,7 +151,7 @@ section Extension
 
 variable (k : Type v) [CommRing k] [Algebra (ZMod 2) k]
 
-/-- After scalar extension from `𝔽₂`, the extended torus ideal still cuts out exactly the
+/-- After scalar extension from $`\mathbb{F}_2`, the extended torus ideal still cuts out exactly the
 named weight-torus matrix points. -/
 theorem map_quotientPointsSubgroup_baseChangeHopfIdeal_weightTorusDefiningIdeal :
     (CommHopfAlgCat.quotientPointsSubgroup (CommHopfAlgCat.baseChange (K := k) Q)

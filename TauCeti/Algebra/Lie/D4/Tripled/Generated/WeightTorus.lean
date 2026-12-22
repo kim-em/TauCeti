@@ -11,14 +11,17 @@ public import TauCeti.Algebra.Lie.D4.Tripled.Generated.Specialization
 public import TauCeti.Algebra.AlgebraicGroup.Torus.Basic
 public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.CoordinateIso
 import TauCeti.Algebra.AlgebraicGroup.Hopf.KernelPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The closed weight torus of the generated tripled D₄ carrier
 
-The twenty-four weights of the tripled representation generate the full rank-four character
-lattice. Restriction of coordinates to its weight torus is therefore surjective, and its kernel
-defines a closed split torus in the subgroup generated over the ground ring. This torus lies in
-the generated positive subgroup. Its points, viewed in `GL₂₄`, are exactly the named tripled
+The twenty-four weights of the tripled representation generate the full rank-four character lattice.
+Restriction of coordinates to its weight torus is therefore surjective, and its kernel defines a
+closed split torus in the subgroup generated over the ground ring. This torus lies in the generated
+positive subgroup. Its points, viewed in $`\operatorname{GL}_{24}`, are exactly the named tripled
 weight-torus matrices, including over nonreduced value algebras.
 
 The torus ideal commutes with free scalar extension under the generated-carrier comparison.
@@ -28,20 +31,20 @@ independently constructed pinned simply connected group.
 
 ## Main declarations
 
-* `TauCeti.D4Tripled.Generated.weightTorusDefiningIdeal`: the intrinsic closed-torus ideal.
-* `TauCeti.D4Tripled.Generated.weightTorusCoordinateIso`: its quotient is the rank-four split
-  torus.
-* `TauCeti.D4Tripled.Generated.map_quotientPointsSubgroup_weightTorusDefiningIdeal`: the
+* {forward}`TauCeti.D4Tripled.Generated.weightTorusDefiningIdeal`: the intrinsic closed-torus ideal.
+* {forward}`TauCeti.D4Tripled.Generated.weightTorusCoordinateIso`: its quotient is the rank-four
+  split torus.
+* {forward}`TauCeti.D4Tripled.Generated.map_quotientPointsSubgroup_weightTorusDefiningIdeal`: the
   matrix-valued points are precisely the named weight-torus matrices.
-* `TauCeti.D4Tripled.Generated.map_baseChangeHopfIdeal_weightTorusDefiningIdeal`: compatibility
-  with free scalar extension.
+* {forward}`TauCeti.D4Tripled.Generated.map_baseChangeHopfIdeal_weightTorusDefiningIdeal`:
+  compatibility with free scalar extension.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 3 and 17.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 3 and 17.
 * The closed-torus and point-subgroup constructions follow
-  `TauCeti.Algebra.Lie.E7.Minuscule.WeightTorus`, using the generated carrier's existing torus
-  lift instead of the integral carrier's restriction map.
+  {module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.WeightTorus`, using the generated carrier's
+  existing torus lift instead of the integral carrier's restriction map.
 -/
 
 public section
@@ -149,8 +152,8 @@ theorem pointsMulEquiv_mapPointsFunctor_generatedWeightTorusCoordinateMap
   exact congrArg (fun s : Aˣ ↦ (s : A))
     (SplitTorus.charOfPoint_weightCharacter q (d4TripledWeight i))
 
-/-- The closed torus's points in `GL₂₄` are precisely the named weight-torus matrices, over
-arbitrary commutative value algebras. -/
+/-- The closed torus's points in $`\operatorname{GL}_{24}` are precisely the named weight-torus
+matrices, over arbitrary commutative value algebras. -/
 theorem map_quotientPointsSubgroup_weightTorusDefiningIdeal (A : CommAlgCat.{v} R) :
     (CommHopfAlgCat.quotientPointsSubgroup (generatedCoordinateHopfAlgebra R)
         (weightTorusDefiningIdeal R) A).map

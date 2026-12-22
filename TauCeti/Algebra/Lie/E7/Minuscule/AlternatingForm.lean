@@ -9,52 +9,64 @@ public import TauCeti.Algebra.Lie.E7.Minuscule.Carrier
 public import TauCeti.Algebra.Lie.Presentation.MinusculeWeightTable.AlternatingForm
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.ConstantForm
 public import TauCeti.Algebra.AlgebraicGroup.ConstantForm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The invariant alternating form of the full-weight type-E7 minuscule carrier
 
-The negation index of the type-`E₇` minuscule weight table pairs each of the fifty-six weights
-with its negative, and the alternating sign of the weight graph, normalized to `1` at `ϖ₇`,
-supplies the entries: the form `J` has entry `e7MinusculeSign a` at `(a, indexNeg a)` and zero
-elsewhere. It is skew, alternating in every characteristic, and squares to `-1`, so it is
-unimodular over every commutative ring.
+The negation index of the type-$`E_7` minuscule weight table pairs each of the fifty-six weights
+with its negative, and the alternating sign of the weight graph, normalized to $`1` at $`\varpi_7`,
+supplies the entries: the form $`J` has entry $`\operatorname{e7MinusculeSign}(a)` at
+$`(a, \operatorname{indexNeg}(a))` and zero elsewhere. It is skew, alternating in every
+characteristic, and squares to $`-1`, so it is unimodular over every commutative ring.
 
-The numbered root subgroups and the weight torus of `TauCeti.E7Minuscule.groupScheme` preserve
-`J`, so the form relations lie in the defining Hopf ideal of the carrier. This gives a closed
-immersion of the carrier into `ConstantForm.groupScheme ℤ 56 (alternatingForm ℤ)`, the subgroup
-scheme of `GL₅₆` preserving `J`, whose composite with the inclusion into `GL₅₆` is `carrierι`.
-On matrix points, `g J gᵀ = J` and `gᵀ J g = J` for every point `g` of the carrier, and a scalar
-point `c • 1` has `c ^ 2 = 1`. Nothing here identifies the carrier with the symplectic group of
-`J`, asserts reductivity, or computes the centre of the carrier.
+The numbered root subgroups and the weight torus of {name}`TauCeti.E7Minuscule.groupScheme` preserve
+$`J`, so the form relations lie in the defining Hopf ideal of the carrier. This gives a closed
+immersion of the carrier into
+{forward_lean (ns := TauCeti.E7Minuscule)}`ConstantForm.groupScheme ℤ 56 (alternatingForm ℤ)`, the
+subgroup scheme of $`\operatorname{GL}_{56}` preserving $`J`, whose composite with the inclusion
+into $`\operatorname{GL}_{56}` is {forward_lean (ns := TauCeti.E7Minuscule)}`carrierι`. On matrix
+points, $`g J g^T = J` and $`g^T J g = J` for every point $`g` of the carrier, and a scalar point
+$`c \cdot 1` has $`c^2 = 1`. Nothing here identifies the carrier with the symplectic group of $`J`,
+asserts reductivity, or computes the centre of the carrier.
 
 ## Main definitions
 
-* `TauCeti.E7Minuscule.signedNegation`: the negation index and the signs of the weight table.
-* `TauCeti.E7Minuscule.alternatingForm`: the integral form `J`, read in any coefficient ring.
-* `TauCeti.E7Minuscule.toConstantForm`: the closed immersion of the carrier into the subgroup
-  scheme of `GL₅₆` preserving `J`.
+* {forward}`TauCeti.E7Minuscule.signedNegation`: the negation index and the signs of the weight
+  table.
+* {forward}`TauCeti.E7Minuscule.alternatingForm`: the integral form $`J`, read in any coefficient
+  ring.
+* {forward}`TauCeti.E7Minuscule.toConstantForm`: the closed immersion of the carrier into the
+  subgroup scheme of $`\operatorname{GL}_{56}` preserving $`J`.
 
 ## Main results
 
-* `TauCeti.E7Minuscule.alternatingForm_transpose`, `alternatingForm_mul_self` and
-  `dotProduct_alternatingForm_mulVec_self`: `J` is skew, squares to `-1` and is alternating.
-* `TauCeti.E7Minuscule.isUnit_alternatingForm`: the minuscule form is a unit.
-* `TauCeti.E7Minuscule.alternatingFormDefiningHopfIdeal_le_definingIdeal`: the form relations
-  lie in the defining ideal of the carrier.
-* `TauCeti.E7Minuscule.mul_alternatingForm_mul_transpose_of_mem_points` and
-  `transpose_mul_alternatingForm_mul_of_mem_points`: every point preserves `J` in the row and in
-  the column convention.
-* `TauCeti.E7Minuscule.scalar_sq_eq_one_of_mem_points`: a scalar point has scalar of square one.
-* `TauCeti.E7Minuscule.toConstantForm_comp_inclusion`: the closed immersion recovers `carrierι`.
+* {forward}`TauCeti.E7Minuscule.alternatingForm_transpose`,
+  {forward (full := TauCeti.E7Minuscule.alternatingForm_mul_self)}`alternatingForm_mul_self` and
+  {forward (full := TauCeti.E7Minuscule.dotProduct_alternatingForm_mulVec_self)}`dotProduct_alternatingForm_mulVec_self`:
+  $`J` is skew, squares to $`-1` and is alternating.
+* {forward}`TauCeti.E7Minuscule.isUnit_alternatingForm`: the minuscule form is a unit.
+* {forward}`TauCeti.E7Minuscule.alternatingFormDefiningHopfIdeal_le_definingIdeal`: the form
+  relations lie in the defining ideal of the carrier.
+* {forward}`TauCeti.E7Minuscule.mul_alternatingForm_mul_transpose_of_mem_points` and
+  {forward (full := TauCeti.E7Minuscule.transpose_mul_alternatingForm_mul_of_mem_points)}`transpose_mul_alternatingForm_mul_of_mem_points`:
+  every point preserves $`J` in the row and in the column convention.
+* {forward}`TauCeti.E7Minuscule.scalar_sq_eq_one_of_mem_points`: a scalar point has scalar of square
+  one.
+* {forward}`TauCeti.E7Minuscule.toConstantForm_comp_inclusion`: the closed immersion recovers
+  {forward_lean (ns := TauCeti.E7Minuscule)}`carrierι`.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §§4.4 and 7.1.
-* J. E. Humphreys, *Linear Algebraic Groups*, §26.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate VI.
-* The formal organization follows `TauCeti.Algebra.Lie.Symplectic.StandardCarrier.AlternatingForm`:
-  root and torus invariance of the generic matrices, the inclusion of defining Hopf ideals, the
-  points criterion, and the closed immersion with its composite into the ambient group.
+* R. W. Carter, _Simple Groups of Lie Type_, §§4.4 and 7.1.
+* J. E. Humphreys, _Linear Algebraic Groups_, §26.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate VI.
+* The formal organization follows
+  {module -checked}`TauCeti.Algebra.Lie.Symplectic.StandardCarrier.AlternatingForm`: root and torus
+  invariance of the generic matrices, the inclusion of defining Hopf ideals, the points criterion,
+  and the closed immersion with its composite into the ambient group.
 -/
 
 public section
@@ -64,7 +76,7 @@ open TauCeti.DynkinType CategoryTheory AlgebraicGeometry WithConv
 
 namespace TauCeti.E7Minuscule
 
-/-- The negation index of the type-`E₇` minuscule weight table, with the alternating signs of
+/-- The negation index of the type-$`E_7` minuscule weight table, with the alternating signs of
 the weight graph. -/
 noncomputable def signedNegation : weightTable.SignedNegation where
   indexNeg a := (exists_e7MinusculeWeight_eq_neg a).choose
@@ -83,14 +95,14 @@ noncomputable def signedNegation : weightTable.SignedNegation where
 theorem signedNegation_sign : signedNegation.sign = e7MinusculeSign := by
   rfl
 
-/-- The weight at the negation index of `a` is the negative of the weight at `a`. -/
+/-- The weight at the negation index of {lean}`a` is the negative of the weight at {lean}`a`. -/
 @[simp]
 theorem e7MinusculeWeight_signedNegation_indexNeg (a : Fin 56) :
     e7MinusculeWeight (signedNegation.indexNeg a) = -e7MinusculeWeight a := by
   simpa only [weightTable_weight] using
     (signedNegation.indexNeg_eq_iff_weight_eq_neg a _).mp rfl
 
-/-- The sign at the negation index of `a` is the negative of the sign at `a`. -/
+/-- The sign at the negation index of {lean}`a` is the negative of the sign at {lean}`a`. -/
 @[simp]
 theorem e7MinusculeSign_signedNegation_indexNeg (a : Fin 56) :
     e7MinusculeSign (signedNegation.indexNeg a) = -e7MinusculeSign a := by
@@ -122,12 +134,12 @@ theorem alternatingForm_apply_of_ne {a b : Fin 56} (h : b ≠ signedNegation.ind
 theorem alternatingForm_apply_self (a : Fin 56) : alternatingForm R a a = 0 := by
   rw [alternatingForm_def, signedNegation.form_apply_self]
 
-/-- The minuscule form is skew: `Jᵀ = -J`. -/
+/-- The minuscule form is skew: $`J^T = -J`. -/
 @[simp]
 theorem alternatingForm_transpose : (alternatingForm R)ᵀ = -alternatingForm R :=
   signedNegation.form_transpose R
 
-/-- The minuscule form is unimodular, with `J * J = -1`. -/
+/-- The minuscule form is unimodular, with $`J \cdot J = -1`. -/
 @[simp]
 theorem alternatingForm_mul_self : alternatingForm R * alternatingForm R = -1 :=
   signedNegation.form_mul_self R
@@ -227,7 +239,7 @@ theorem alternatingFormDefiningHopfIdeal_le_definingIdeal :
     _ _ _ _ _ _ _ _ _ rootCoordinateMap_preserves_alternatingForm
     torusCoordinateMap_preserves_alternatingForm
 
-/-- Every point of the carrier preserves the alternating form: `g J gᵀ = J`. -/
+/-- Every point of the carrier preserves the alternating form: $`g J g^T = J`. -/
 theorem mul_alternatingForm_mul_transpose_of_mem_points
     {g : Matrix.GeneralLinearGroup (Fin 56) R} (hg : g ∈ points R) :
     (g : Matrix (Fin 56) (Fin 56) R) * alternatingForm R *
@@ -238,7 +250,7 @@ theorem mul_alternatingForm_mul_transpose_of_mem_points
       alternatingFormDefiningHopfIdeal_le_definingIdeal hg
 
 /-- The column convention gives the same invariant form for every carrier point:
-`gᵀ J g = J`. -/
+$`g^T J g = J`. -/
 theorem transpose_mul_alternatingForm_mul_of_mem_points
     {g : Matrix.GeneralLinearGroup (Fin 56) R} (hg : g ∈ points R) :
     (g : Matrix (Fin 56) (Fin 56) R)ᵀ * alternatingForm R *
@@ -256,7 +268,8 @@ theorem scalar_sq_eq_one_of_mem_points {g : Matrix.GeneralLinearGroup (Fin 56) R
   exact (Matrix.smul_one_mul_mul_transpose_eq_self_iff
     (isUnit_alternatingForm R).isRegular.left).1 h
 
-/-- The carrier maps to the subgroup scheme of `GL₅₆` preserving the minuscule form. -/
+/-- The carrier maps to the subgroup scheme of $`\operatorname{GL}_{56}` preserving the minuscule
+form. -/
 noncomputable def toConstantForm :
     groupScheme ⟶ ConstantForm.groupScheme ℤ 56 (alternatingForm ℤ) :=
   CommHopfAlgCat.quotientSpecMapOfLe (GeneralLinear.coordinateHopfAlgebra ℤ 56)
@@ -268,8 +281,8 @@ instance isClosedImmersion_toConstantForm :
   rw [toConstantForm]
   infer_instance
 
-/-- Including the carrier into the form-preserving subgroup scheme and then into `GL₅₆`
-recovers the carrier inclusion. -/
+/-- Including the carrier into the form-preserving subgroup scheme and then into
+$`\operatorname{GL}_{56}` recovers the carrier inclusion. -/
 @[simp]
 theorem toConstantForm_comp_inclusion :
     toConstantForm ≫ ConstantForm.inclusion ℤ 56 (alternatingForm ℤ) = carrierι := by

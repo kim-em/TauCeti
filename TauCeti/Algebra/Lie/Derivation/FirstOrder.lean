@@ -9,54 +9,65 @@ public import TauCeti.Algebra.Lie.Derivation.Basic
 public import Mathlib.Algebra.Group.Commutator
 public import Mathlib.Algebra.Ring.Action.ConjAct
 import TauCeti.Algebra.Ring.Commutator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First-order automorphisms of derivations
 
-Let `B` be an associative `K`-algebra and `e ∈ K` a square-zero scalar, `e * e = 0`. For a
-derivation `D` of `B`, the map `1 + e • D` is an automorphism of the `K`-algebra `B`, with inverse
-`1 - e • D`: it is the exponential `exp (e • D)`, truncated because its quadratic term vanishes.
-These are the first-order automorphisms through which a derivation acts on modules over a
-coefficient ring with a square-zero parameter, for example `K = R[ε]` with `B = R[ε] ⊗[R] A`.
+Let $`B` be an associative $`K`-algebra and $`e \in K` a square-zero scalar, $`e \cdot e = 0`. For a
+derivation $`D` of $`B`, the map $`1 + e \cdot D` is an automorphism of the $`K`-algebra $`B`, with
+inverse $`1 - e \cdot D`: it is the exponential $`\exp (e \cdot D)`, truncated because its quadratic
+term vanishes. These are the first-order automorphisms through which a derivation acts on modules
+over a coefficient ring with a square-zero parameter, for example $`K = R[\varepsilon]` with
+$`B = R[\varepsilon] \otimes_{R} A`.
 
-The assignment `D ↦ 1 + e • D` turns sums of derivations into composites, so it is a group
-homomorphism from the additive group of derivations. Three further formulas compare it with the
-structure of `Der B`:
+The assignment $`D \mapsto 1 + e \cdot D` turns sums of derivations into composites, so it is a
+group homomorphism from the additive group of derivations. Three further formulas compare it with
+the structure of $`\operatorname{Der} B`:
 
-* inner derivations go to inner automorphisms: `1 + e • ad b` is conjugation by the unit
-  `1 + e • b`;
-* conjugating `1 + e • D` by an algebra automorphism `σ` gives `1 + e • (σ ∘ D ∘ σ⁻¹)`;
-* for two square-zero parameters `e` and `f`, the group commutator of `1 + e • D` and `1 + f • E`
-  is `1 + (e * f) • ⁅D, E⁆`. With `K = R[ε, η] / (ε², η²)`, the commutator of the flows
-  `1 + ε • D` and `1 + η • E` is the mixed second-order map `1 + (ε * η) • ⁅D, E⁆`.
+* inner derivations go to inner automorphisms: $`1 + e \cdot ad b` is conjugation by the unit
+  $`1 + e \cdot b`;
+* conjugating $`1 + e \cdot D` by an algebra automorphism $`\sigma` gives
+  $`1 + e \cdot (\sigma \circ D \circ \sigma^{-1})`;
+* for two square-zero parameters $`e` and $`f`, the group commutator of $`1 + e \cdot D` and
+  $`1 + f \cdot E` is $`1 + (e f) \cdot [D, E]`. With
+  $`K = R[\varepsilon, \eta] / (\varepsilon^2, \eta^2)`, the commutator of the flows
+  $`1 + \varepsilon \cdot D` and $`1 + \eta \cdot E` is the mixed second-order map
+  $`1 + (\varepsilon \eta) \cdot [D, E]`.
 
 ## Main definitions
 
-* `TauCeti.derivationLieAlgebra.firstOrderAlgEquiv e he D`: the automorphism `1 + e • D`.
-* `TauCeti.derivationLieAlgebra.firstOrderHom e he`: the same assignment, as a group
-  homomorphism from `Multiplicative (derivationLieAlgebra K B)`.
+* {forward}`TauCeti.derivationLieAlgebra.firstOrderAlgEquiv`, applied to $`e`, a proof of
+  $`e \cdot e = 0` and $`D`: the automorphism $`1 + e \cdot D`.
+* {forward}`TauCeti.derivationLieAlgebra.firstOrderHom`, applied to $`e` and a proof of
+  $`e \cdot e = 0`: the same assignment, as a group homomorphism
+  from {name}`Multiplicative` applied to
+  {name (full := TauCeti.derivationLieAlgebra)}`derivationLieAlgebra` of $`K` and $`B`.
 
 ## Main results
 
-* `TauCeti.derivationLieAlgebra.firstOrderAlgEquiv_add`: `1 + e • (D + E)` is the composite of
-  `1 + e • D` and `1 + e • E`.
-* `TauCeti.derivationLieAlgebra.firstOrderAlgEquiv_innerDerivation`: `1 + e • ad b` is
-  conjugation by any unit with value `1 + e • b`.
-* `TauCeti.derivationLieAlgebra.mul_firstOrderAlgEquiv_mul_inv`: conjugation of `1 + e • D` by an
-  automorphism `σ` is `1 + e • (σ ∘ D ∘ σ⁻¹)`.
-* `TauCeti.derivationLieAlgebra.commutatorElement_firstOrderAlgEquiv`: the commutator formula
-  `⁅1 + e • D, 1 + f • E⁆ = 1 + (e * f) • ⁅D, E⁆`.
+* {forward}`TauCeti.derivationLieAlgebra.firstOrderAlgEquiv_add`: $`1 + e \cdot (D + E)` is the
+  composite of $`1 + e \cdot D` and $`1 + e \cdot E`.
+* {forward}`TauCeti.derivationLieAlgebra.firstOrderAlgEquiv_innerDerivation`: $`1 + e \cdot ad b` is
+  conjugation by any unit with value $`1 + e \cdot b`.
+* {forward}`TauCeti.derivationLieAlgebra.mul_firstOrderAlgEquiv_mul_inv`: conjugation of
+  $`1 + e \cdot D` by an automorphism $`\sigma` is
+  $`1 + e \cdot (\sigma \circ D \circ \sigma^{-1})`.
+* {forward}`TauCeti.derivationLieAlgebra.commutatorElement_firstOrderAlgEquiv`: the commutator
+  formula $`[1 + e \cdot D, 1 + f \cdot E] = 1 + (e f) \cdot [D, E]`.
 
 ## Implementation notes
 
-Mathlib's `LieDerivation.exp` exponentiates a nilpotent derivation of a Lie algebra over a
-`ℚ`-algebra. Here the algebra is associative and the coefficients are arbitrary: since
-`(e • D) ∘ (e • D) = (e * e) • (D ∘ D) = 0`, no denominators occur and the exponential is just
-`1 + e • D`.
+Mathlib's {name}`LieDerivation.exp` exponentiates a nilpotent derivation of a Lie algebra over a
+$`\mathbb{Q}`-algebra. Here the algebra is associative and the coefficients are arbitrary: since
+$`(e \cdot D) \circ (e \cdot D) = (e \cdot e) \cdot (D \circ D) = 0`, no denominators occur and the
+exponential is just $`1 + e \cdot D`.
 
 ## References
 
-* Edward Frenkel, *Langlands Correspondence for Loop Groups*, Cambridge Studies in Advanced
+* Edward Frenkel, _Langlands Correspondence for Loop Groups_, Cambridge Studies in Advanced
   Mathematics 103, Cambridge University Press, 2007, for first-order deformations of
   categories of modules along derivations.
 -/
@@ -71,8 +82,8 @@ open scoped commutatorElement
 
 variable {K B : Type*} [CommRing K] [Ring B] [Algebra K B]
 
-/-- **The first-order automorphism** `1 + e • D` of a derivation `D`, for a square-zero scalar
-`e`. Its inverse is `1 - e • D`. -/
+/-- *The first-order automorphism* $`1 + e \cdot D` of a derivation {lean}`D`, for a square-zero
+scalar {lean}`e`. Its inverse is $`1 - e \cdot D`. -/
 def firstOrderAlgEquiv (e : K) (he : e * e = 0) (D : derivationLieAlgebra K B) : B ≃ₐ[K] B where
   toFun x := x + e • (D : Module.End K B) x
   invFun x := x - e • (D : Module.End K B) x
@@ -102,14 +113,14 @@ theorem firstOrderAlgEquiv_symm_apply (D : derivationLieAlgebra K B) (x : B) :
     (firstOrderAlgEquiv e he D).symm x = x - e • (D : Module.End K B) x :=
   (rfl)
 
-/-- As a linear map, the first-order automorphism of `D` is `1 + e • D`. -/
+/-- As a linear map, the first-order automorphism of {lean}`D` is $`1 + e \cdot D`. -/
 @[simp]
 theorem firstOrderAlgEquiv_toLinearMap (D : derivationLieAlgebra K B) :
     (firstOrderAlgEquiv e he D).toLinearMap = 1 + e • (D : Module.End K B) := by
   ext x
   simp
 
-/-- The first-order automorphism of `D` determines `e • D`, and only `e • D`. -/
+/-- The first-order automorphism of {lean}`D` determines $`e \cdot D`, and only $`e \cdot D`. -/
 theorem firstOrderAlgEquiv_eq_iff {D E : derivationLieAlgebra K B} :
     firstOrderAlgEquiv e he D = firstOrderAlgEquiv e he E ↔ e • D = e • E := by
   rw [← AlgEquiv.toLinearMap_injective.eq_iff, firstOrderAlgEquiv_toLinearMap,
@@ -122,7 +133,8 @@ theorem firstOrderAlgEquiv_zero : firstOrderAlgEquiv e he (0 : derivationLieAlge
   ext x
   simp
 
-/-- **Sums of derivations go to composites**: `1 + e • (D + E) = (1 + e • D) ∘ (1 + e • E)`. -/
+/-- *Sums of derivations go to composites*:
+$`1 + e \cdot (D + E) = (1 + e \cdot D) \circ (1 + e \cdot E)`. -/
 theorem firstOrderAlgEquiv_add (D E : derivationLieAlgebra K B) :
     firstOrderAlgEquiv e he (D + E) = firstOrderAlgEquiv e he D * firstOrderAlgEquiv e he E := by
   ext x
@@ -130,14 +142,14 @@ theorem firstOrderAlgEquiv_add (D E : derivationLieAlgebra K B) :
     LinearMap.add_apply, map_add, map_smul, smul_add, smul_smul, he, zero_smul, add_zero]
   abel
 
-/-- The first-order automorphism of `-D` is the inverse of that of `D`. -/
+/-- The first-order automorphism of $`-D` is the inverse of that of {lean}`D`. -/
 @[simp]
 theorem firstOrderAlgEquiv_neg (D : derivationLieAlgebra K B) :
     firstOrderAlgEquiv e he (-D) = (firstOrderAlgEquiv e he D)⁻¹ := by
   rw [eq_inv_iff_mul_eq_one, ← firstOrderAlgEquiv_add, neg_add_cancel, firstOrderAlgEquiv_zero]
 
-/-- **The first-order automorphisms as a group homomorphism**: `D ↦ 1 + e • D`, from the
-additive group of derivations to the automorphism group of `B`. -/
+/-- *The first-order automorphisms as a group homomorphism*: $`D \mapsto 1 + e \cdot D`, from the
+additive group of derivations to the automorphism group of {lean}`B`. -/
 def firstOrderHom : Multiplicative (derivationLieAlgebra K B) →* (B ≃ₐ[K] B) where
   toFun D := firstOrderAlgEquiv e he D.toAdd
   map_one' := firstOrderAlgEquiv_zero e he
@@ -148,8 +160,8 @@ theorem firstOrderHom_apply (D : Multiplicative (derivationLieAlgebra K B)) :
     firstOrderHom e he D = firstOrderAlgEquiv e he D.toAdd :=
   (rfl)
 
-/-- **Inner derivations give inner automorphisms**: `1 + e • ad b` sends `x` to
-`(1 + e • b) * x * (1 - e • b)`. -/
+/-- *Inner derivations give inner automorphisms*: $`1 + e \cdot ad b` sends {lean}`x` to
+$`(1 + e \cdot b) \cdot x \cdot (1 - e \cdot b)`. -/
 theorem firstOrderAlgEquiv_innerDerivation_apply (b x : B) :
     firstOrderAlgEquiv e he (innerDerivation K b) x = (1 + e • b) * x * (1 - e • b) := by
   simp only [firstOrderAlgEquiv_apply, coe_innerDerivation, LieAlgebra.ad_apply, Ring.lie_def,
@@ -157,9 +169,9 @@ theorem firstOrderAlgEquiv_innerDerivation_apply (b x : B) :
     smul_sub, smul_add]
   abel
 
-/-- **Inner derivations give inner automorphisms**: `1 + e • ad b` is conjugation by any unit
-whose value is `1 + e • b`. Such units exist, since `e • b` squares to zero
-(`IsNilpotent.isUnit_one_add`), and their inverse is `1 - e • b`. -/
+/-- *Inner derivations give inner automorphisms*: $`1 + e \cdot ad b` is conjugation by any unit
+whose value is $`1 + e \cdot b`. Such units exist, since $`e \cdot b` squares to zero
+({name}`IsNilpotent.isUnit_one_add`), and their inverse is $`1 - e \cdot b`. -/
 theorem firstOrderAlgEquiv_innerDerivation (b : B) (u : Bˣ) (hu : (u : B) = 1 + e • b) :
     firstOrderAlgEquiv e he (innerDerivation K b) =
       MulSemiringAction.toAlgEquiv K B (ConjAct.toConjAct u) := by
@@ -169,8 +181,8 @@ theorem firstOrderAlgEquiv_innerDerivation (b : B) (u : Bˣ) (hu : (u : B) = 1 +
   rw [firstOrderAlgEquiv_innerDerivation_apply, MulSemiringAction.toAlgEquiv_apply,
     ConjAct.units_smul_def, ConjAct.ofConjAct_toConjAct, hinv, hu]
 
-/-- **Conjugating a first-order automorphism** by an algebra automorphism `σ` replaces the
-derivation `D` by its conjugate `σ ∘ D ∘ σ⁻¹`. -/
+/-- *Conjugating a first-order automorphism* by an algebra automorphism {lean}`σ` replaces the
+derivation {lean}`D` by its conjugate $`\sigma \circ D \circ \sigma^{-1}`. -/
 theorem mul_firstOrderAlgEquiv_mul_inv (σ : B ≃ₐ[K] B) (D : derivationLieAlgebra K B) :
     σ * firstOrderAlgEquiv e he D * σ⁻¹ =
       firstOrderAlgEquiv e he (derivationLieAlgebraCongr σ.toLinearEquiv
@@ -178,8 +190,10 @@ theorem mul_firstOrderAlgEquiv_mul_inv (σ : B ≃ₐ[K] B) (D : derivationLieAl
   ext x
   simp [AlgEquiv.mul_apply, AlgEquiv.aut_inv, derivationLieAlgebraCongr_apply]
 
-/-- **The commutator of two first-order automorphisms**: for square-zero scalars `e` and `f`,
-the group commutator of `1 + e • D` and `1 + f • E` is `1 + (e * f) • ⁅D, E⁆`. -/
+/-- *The commutator of two first-order automorphisms*: for square-zero scalars {lean}`e` and
+{lean}`f`, the group commutator of $`1 + e \cdot D` and $`1 + f \cdot E` is
+$`1 + (e f) \cdot [D, E]`.
+-/
 theorem commutatorElement_firstOrderAlgEquiv {f : K} (hf : f * f = 0)
     (D E : derivationLieAlgebra K B) :
     ⁅firstOrderAlgEquiv e he D, firstOrderAlgEquiv f hf E⁆ =

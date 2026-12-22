@@ -8,19 +8,22 @@ module
 public import TauCeti.Algebra.Lie.F4.ShortRoot.Weyl.RootSubgroup
 import Mathlib.Tactic.Module
 
+set_option doc.verso true
+
 /-!
 # The double-bond Chevalley relation in the short-root F₄ carrier
 
-At Bourbaki nodes `1` (long) and `2` (short), the commutator has two root factors,
-with roots `α₁ + α₂` and `α₁ + 2α₂` in zero-based numbering. We normalize these
-factors by the existing Weyl presentations `[1], 2` and `[2], 1`. With these
-presentations their parameters are `a * b` and `-(a * b²)`, respectively.
+At Bourbaki nodes $`1` (long) and $`2` (short), the commutator has two root factors, with roots
+$`\alpha_1 + \alpha_2` and $`\alpha_1 + 2\alpha_2` in zero-based numbering. We normalize these
+factors by the existing Weyl presentations $`[1], 2` and $`[2], 1`. With these presentations their
+parameters are $`a \cdot b` and $`-(a \cdot b^2)`, respectively.
 
-The four positive roots `α₁`, `α₂`, `α₁ + α₂` and `α₁ + 2α₂` of this subsystem of type `B₂`
-satisfy one further relation: the commutator of the root elements at the short roots `α₂` and
-`α₁ + α₂` is the root element at `α₁ + 2α₂` with parameter `-(2 * b * c)`. Every other pair
-commutes, and a product of root elements at the four roots, taken in the order above, determines
-its four parameters.
+The four positive roots $`\alpha_1`, $`\alpha_2`, $`\alpha_1 + \alpha_2` and $`\alpha_1 + 2\alpha_2`
+of this subsystem of type $`B_2` satisfy one further relation: the commutator of the root elements
+at the short roots $`\alpha_2` and $`\alpha_1 + \alpha_2` is the root element at
+$`\alpha_1 + 2\alpha_2` with parameter $`-(2 \cdot b \cdot c)`. Every other pair commutes, and a
+product of root elements at the four roots, taken in the order above, determines its four
+parameters.
 
 The relations hold over every commutative ring, without inverting two. The integral
 coefficient certificates below retain the divided square of the short-root generator,
@@ -29,12 +32,12 @@ toral-closure carrier, not an identification with an independently pinned group 
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2.
-* R. Steinberg, *Lectures on Chevalley Groups*, §§3 and 6.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2.
+* R. Steinberg, _Lectures on Chevalley Groups_, §§3 and 6.
 
 The matrices and Weyl normalization are those of
-`TauCeti.Algebra.Lie.F4.ShortRoot.Basic` and
-`TauCeti.Algebra.Lie.F4.ShortRoot.Weyl.RootSubgroup`.
+{module}`TauCeti.Algebra.Lie.F4.ShortRoot.Basic` and
+{module}`TauCeti.Algebra.Lie.F4.ShortRoot.Weyl.RootSubgroup`.
 -/
 
 public section
@@ -190,7 +193,7 @@ private theorem doubleBond_conjugation_matrix (A : Type v) [CommRing A] (a b : A
   simpa only [f, RingHom.mapMatrix_apply, Int.coe_castRingHom] using hconj
 
 /-- The double-bond Chevalley relation, with the sum-root and highest-root
-parameters normalized by the Weyl words `[1]` and `[2]`. -/
+parameters normalized by the Weyl words $`[1]` and $`[2]`. -/
 theorem commutatorElement_rootSubgroupPoints_one_two
     (A : Type v) [CommRing A] (a b : A) :
     ⁅rootSubgroupPoints (.inl 1) A (Multiplicative.ofAdd a),
@@ -225,9 +228,10 @@ theorem commutatorElement_rootSubgroupPoints_two_one
 
 /-! ### The remaining relations among the four positive roots of the double bond
 
-The roots `α₁`, `α₂`, `α₁ + α₂` and `α₁ + 2α₂` are the positive roots of a subsystem of type
-`B₂`. Besides `α₁` and `α₂`, the only two of them whose sum is a root are `α₂` and `α₁ + α₂`, so
-every other pair of their root subgroups commutes. -/
+The roots $`\alpha_1`, $`\alpha_2`, $`\alpha_1 + \alpha_2` and $`\alpha_1 + 2\alpha_2` are the
+positive roots of a subsystem of type $`B_2`. Besides $`\alpha_1` and $`\alpha_2`, the only two of
+them whose sum is a root are $`\alpha_2` and $`\alpha_1 + \alpha_2`, so every other pair of their
+root subgroups commutes. -/
 
 private theorem doubleBond_commuting_coefficients :
     Commute (raisingMatrix 1) sumRootMatrix ∧
@@ -270,13 +274,13 @@ private theorem doubleBond_columns :
     highestRootMatrix, sumRootDividedSquare, Matrix.of_apply, Matrix.single_apply]
   decide +kernel
 
-/-- The matrix `1 + t M + t² D` of a root element with integral coefficient matrices `M` and
-`D`. -/
+/-- The matrix $`1 + t M + t^2 D` of a root element with integral coefficient matrices {lean}`M` and
+{lean}`D`. -/
 private def rootElementMatrix (A : Type v) [CommRing A] (M D : Matrix (Fin 26) (Fin 26) ℤ)
     (t : A) : Matrix (Fin 26) (Fin 26) A :=
   1 + t • (Int.castRingHom A).mapMatrix M + t ^ 2 • (Int.castRingHom A).mapMatrix D
 
-/-- Right multiplication by a root element whose coefficient matrices vanish in the column `s`
+/-- Right multiplication by a root element whose coefficient matrices vanish in the column {lean}`s`
 does not change that column. -/
 private theorem mul_rootElementMatrix_apply (A : Type v) [CommRing A]
     {M D : Matrix (Fin 26) (Fin 26) ℤ} {s : Fin 26} (hM : ∀ k, M k s = 0) (hD : ∀ k, D k s = 0)
@@ -338,8 +342,8 @@ private theorem commute_of_coe_eq_rootElementMatrix {A : Type v} [CommRing A] {g
   exact ((Commute.one_left _).add_left ((hX hMN hMD').smul_left s)).add_left
     ((hX hDN hDD').smul_left (s ^ 2))
 
-/-- The root subgroup of `α₁` commutes with the root subgroup of `α₁ + α₂`: their sum is not a
-root. -/
+/-- The root subgroup of $`\alpha_1` commutes with the root subgroup of $`\alpha_1 + \alpha_2`:
+their sum is not a root. -/
 theorem commute_rootSubgroupPoints_one_weylRootSubgroupPoints_one_two
     (A : Type v) [CommRing A] (a c : A) :
     Commute (rootSubgroupPoints (.inl 1) A (Multiplicative.ofAdd a))
@@ -348,8 +352,8 @@ theorem commute_rootSubgroupPoints_one_weylRootSubgroupPoints_one_two
   exact commute_of_coe_eq_rootElementMatrix (coe_rootSubgroupPoints_one A a)
     (coe_weylRootSubgroupPoints_one_two A c) h h' (.zero_left _) (.zero_left _)
 
-/-- The root subgroup of `α₁` commutes with the root subgroup of `α₁ + 2α₂`: their sum is not a
-root. -/
+/-- The root subgroup of $`\alpha_1` commutes with the root subgroup of $`\alpha_1 + 2\alpha_2`:
+their sum is not a root. -/
 theorem commute_rootSubgroupPoints_one_weylRootSubgroupPoints_two_one
     (A : Type v) [CommRing A] (a e : A) :
     Commute (rootSubgroupPoints (.inl 1) A (Multiplicative.ofAdd a))
@@ -358,8 +362,8 @@ theorem commute_rootSubgroupPoints_one_weylRootSubgroupPoints_two_one
   exact commute_of_coe_eq_rootElementMatrix (coe_rootSubgroupPoints_one A a)
     (coe_weylRootSubgroupPoints_two_one A e) h (.zero_right _) (.zero_left _) (.zero_left _)
 
-/-- The root subgroup of `α₂` commutes with the root subgroup of `α₁ + 2α₂`: their sum is not a
-root. -/
+/-- The root subgroup of $`\alpha_2` commutes with the root subgroup of $`\alpha_1 + 2\alpha_2`:
+their sum is not a root. -/
 theorem commute_rootSubgroupPoints_two_weylRootSubgroupPoints_two_one
     (A : Type v) [CommRing A] (b e : A) :
     Commute (rootSubgroupPoints (.inl 2) A (Multiplicative.ofAdd b))
@@ -370,7 +374,8 @@ theorem commute_rootSubgroupPoints_two_weylRootSubgroupPoints_two_one
     (coe_weylRootSubgroupPoints_two_one A e) (h.trans k.symm) (.zero_right _)
     (h'.trans k'.symm) (.zero_right _)
 
-/-- The root subgroups of `α₁ + α₂` and of `α₁ + 2α₂` commute: their sum is not a root. -/
+/-- The root subgroups of $`\alpha_1 + \alpha_2` and of $`\alpha_1 + 2\alpha_2` commute: their sum
+is not a root. -/
 theorem commute_weylRootSubgroupPoints_one_two_weylRootSubgroupPoints_two_one
     (A : Type v) [CommRing A] (c e : A) :
     Commute (weylRootSubgroupPoints [1] 2 A (Multiplicative.ofAdd c))
@@ -398,9 +403,9 @@ private theorem rootElementMatrix_mul_rootElementMatrix_short (A : Type v) [Comm
   simp only [map_sub, map_add, map_mul]
   module
 
-/-- **The commutator of the root subgroups of `α₂` and `α₁ + α₂`** is the root element of
-`α₁ + 2α₂` with parameter `-2bc`; in particular the two subgroups commute in characteristic
-two. -/
+/-- *The commutator of the root subgroups of $`\alpha_2` and $`\alpha_1 + \alpha_2`* is the root
+element of $`\alpha_1 + 2\alpha_2` with parameter $`-2bc`; in particular the two subgroups commute
+in characteristic two. -/
 theorem commutatorElement_rootSubgroupPoints_two_weylRootSubgroupPoints_one_two
     (A : Type v) [CommRing A] (b c : A) :
     ⁅rootSubgroupPoints (.inl 2) A (Multiplicative.ofAdd b),
@@ -443,10 +448,10 @@ private theorem doubleBond_entries (A : Type v) [CommRing A] (a b c e : A) :
       rootElementMatrix_apply A (by decide) hE2 hD2]
   · rw [mul_rootElementMatrix_apply A hL13 (h0 13), rootElementMatrix_apply A (by decide) hC hS]
 
-/-- **A product of root elements at the four positive roots of the double bond determines its
-parameters.** The roots are taken in the order `α₁`, `α₂`, `α₁ + α₂`, `α₁ + 2α₂`; the parameters
-are read off the matrix entries at `(9, 11)`, `(1, 2)`, `(9, 13)` and `(9, 14)`, each after
-cancelling the root elements already determined. -/
+/-- *A product of root elements at the four positive roots of the double bond determines its
+parameters.* The roots are taken in the order $`\alpha_1`, $`\alpha_2`, $`\alpha_1 + \alpha_2`,
+$`\alpha_1 + 2\alpha_2`; the parameters are read off the matrix entries at $`(9, 11)`, $`(1, 2)`,
+$`(9, 13)` and $`(9, 14)`, each after cancelling the root elements already determined. -/
 theorem rootSubgroupPoints_mul_weylRootSubgroupPoints_doubleBond_inj (A : Type v) [CommRing A]
     {a b c e a' b' c' e' : A} :
     rootSubgroupPoints (.inl 1) A (Multiplicative.ofAdd a) *

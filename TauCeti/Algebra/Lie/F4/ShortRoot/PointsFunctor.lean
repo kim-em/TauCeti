@@ -6,40 +6,46 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.F4.ShortRoot.Carrier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Presented points of the type-F4 short-root carrier
 
-`TauCeti.F4ShortRoot.groupScheme` is the explicit short-root type-`F₄` carrier over `ℤ`, built
-from the `26`-dimensional short-root representation, and `TauCeti.F4ShortRoot.points A` realizes its
-`A`-valued points as a subgroup of `GL₂₆(A)`. `TauCeti.F4ShortRoot.pointsPresentation` presents
-these points by the carrier's defining integral Hopf ideal. The shared
-`GeneralLinear.IntegralPointsPresentation` API supplies the maps of points induced by
-homomorphisms of value rings, their functoriality, and the representing equivalence with points
-of the quotient coordinate Hopf algebra. This file proves that those maps preserve the two pinned
-families:
+{name}`TauCeti.F4ShortRoot.groupScheme` is the explicit short-root type-$`F_4` carrier over
+$`\mathbb{Z}`, built from the $`26`-dimensional short-root representation, and
+{name}`TauCeti.F4ShortRoot.points` applied to $`A` realizes its $`A`-valued points as a subgroup of
+$`\operatorname{GL}_{26}(A)`. {forward}`TauCeti.F4ShortRoot.pointsPresentation` presents these
+points by the carrier's defining integral Hopf ideal. The shared
+{name (full := TauCeti.GeneralLinear.IntegralPointsPresentation)}`GeneralLinear.IntegralPointsPresentation`
+API supplies the maps of points induced by homomorphisms of value rings, their functoriality, and
+the representing equivalence with points of the quotient coordinate Hopf algebra. This file proves
+that those maps preserve the two pinned families:
 
-```text
+```
 f (x_k(u)) = x_k(f(u)),        f (t(s)) = t(Units.map f ∘ s).
 ```
 
 The coordinates of a weight-torus point are unit-valued, so the map induced on them is the map
-`Units.map f` of unit groups rather than `f` itself.
+{name}`Units.map` applied to $`f` of unit groups rather than $`f` itself.
 
 Nothing here asserts reductivity, maximality of the weight torus, or an identification of the
 carrier's root datum.
 
 ## Main declarations
 
-* `TauCeti.F4ShortRoot.pointsPresentation`: the carrier's points, presented by its defining ideal.
-* `TauCeti.F4ShortRoot.map_rootSubgroupPoints` and `TauCeti.F4ShortRoot.map_weightTorusPoints`:
-  the induced maps on the numbered root subgroups and on the weight torus.
+* {forward}`TauCeti.F4ShortRoot.pointsPresentation`: the carrier's points, presented by its defining
+  ideal.
+* {forward}`TauCeti.F4ShortRoot.map_rootSubgroupPoints` and
+  {forward}`TauCeti.F4ShortRoot.map_weightTorusPoints`: the induced maps on the numbered root
+  subgroups and on the weight torus.
 
 ## References
 
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*,
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_,
   Sections 1.15 and 1.17.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1--2.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1--2.
 -/
 
 -- Adapted from `TauCeti.Algebra.Lie.E6.Minuscule.PointsFunctor`.

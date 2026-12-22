@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Lie.Derivation.Basic
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Extend
 
+set_option doc.verso true
+
 /-!
 # Extending derivations to complete algebras
 
@@ -16,7 +18,7 @@ algebra, provided its composite with that map is uniformly continuous. The exten
 among continuous maps with the prescribed values on the dense image. In particular this applies
 to completions defined by left ideals; no quotient-ring structure on their stages is needed.
 
-The construction uses Mathlib's `ContinuousLinearMap.extend` for linearity and continuity.
+The construction uses Mathlib's {name}`ContinuousLinearMap.extend` for linearity and continuity.
 The Leibniz rule is transported by density and continuity of multiplication in the target.
 Neither algebra needs a unit or associative multiplication.
 -/

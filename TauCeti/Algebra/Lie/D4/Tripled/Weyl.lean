@@ -9,10 +9,12 @@ public import TauCeti.Algebra.Group.Subgroup.Normalizer
 public import TauCeti.Algebra.Lie.D4.Tripled.PointsFunctor
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Weyl.Basic
 
+set_option doc.verso true
+
 /-!
 # Weyl representatives in the tripled D₄ carrier
 
-The pinned word `xᵢ(1) x₋ᵢ(-1) xᵢ(1)` normalizes the rank-four weight torus of the
+The pinned word $`x_i(1) x_{-i}(-1) x_i(1)` normalizes the rank-four weight torus of the
 24-dimensional tripled carrier. Conjugation realizes the simple reflection of the
 simply connected type-D₄ root datum and sends the positive simple-root subgroup to its
 opposite with negated parameter. These equations hold over every commutative ring.
@@ -23,14 +25,14 @@ corresponding Weyl-word action. No independence of the representative from the w
 splitting of the torus normalizer, or identification with an independently pinned
 reductive group is asserted.
 
-The proofs specialize the generic integral Kostant `sl₂` conjugation theorems. The formal
-organization follows `TauCeti.Algebra.Lie.F4.ShortRoot.Weyl.Basic`.
+The proofs specialize the generic integral Kostant $`sl_2` conjugation theorems. The formal
+organization follows {module -checked}`TauCeti.Algebra.Lie.F4.ShortRoot.Weyl.Basic`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
-* R. W. Carter, *Simple Groups of Lie Type*, §§6.4 and 7.2.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IV.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
+* R. W. Carter, _Simple Groups of Lie Type_, §§6.4 and 7.2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IV.
 -/
 
 public section
@@ -49,7 +51,7 @@ attribute [local instance high] Algebra.toModule
 local notation "rootGen" => serreRootGenerator weightTable.cartanMatrix
 local notation "cartanGen" => serreH ℚ weightTable.cartanMatrix
 
-/-- The pinned simple Weyl representative `xᵢ(1) x₋ᵢ(-1) xᵢ(1)` in the tripled D₄ carrier. -/
+/-- The pinned simple Weyl representative $`x_i(1) x_{-i}(-1) x_i(1)` in the tripled D₄ carrier. -/
 def simpleWeylPoint (i : Fin 4) (A : Type v) [CommRing A] : points A :=
   rootSubgroupPoints (.inl i) A (Multiplicative.ofAdd 1) *
     rootSubgroupPoints (.inr i) A (Multiplicative.ofAdd (-1)) *

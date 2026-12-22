@@ -7,19 +7,21 @@ module
 
 public import TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.Weyl
 
+set_option doc.verso true
+
 /-!
 # Pinned rank-one words in the integral short-root G₂ carrier
 
-The representative `simpleWeylPoint i A`, defined in
-`TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.Weyl`, is `xᵢ(1) x₋ᵢ(-1) xᵢ(1)` in the
-numbered simple pinning. Its matrix is a constant signed permutation matrix, and its inverse
+The representative $`\operatorname{simpleWeylPoint}(i, A)`, defined in
+{module}`TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.Weyl`, is $`x_i(1) x_{-i}(-1) x_i(1)`
+in the numbered simple pinning. Its matrix is a constant signed permutation matrix, and its inverse
 matrix is its transpose. These words fix the signs of the nonsimple root parametrizations in the
 root relations.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2.
-* R. Steinberg, *Lectures on Chevalley Groups*, §§3 and 6.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2.
+* R. Steinberg, _Lectures on Chevalley Groups_, §§3 and 6.
 -/
 
 public section

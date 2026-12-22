@@ -7,14 +7,16 @@ module
 
 public import TauCeti.Algebra.Lie.Cohomology.Continuous.Basic
 
+set_option doc.verso true
+
 /-!
 # Functoriality of continuous second Lie algebra cohomology
 
-For discrete trivial coefficients, a continuous Lie algebra morphism `φ : L' → L` and a linear
-coefficient map `e : M → M'` induce a linear map
-`H²_cont(L, M) → H²_cont(L', M')`. On representatives it sends a cocycle `c` to
-`(x, y) ↦ e (c (φ x) (φ y))`. The differential of a continuous one-cochain transforms by the
-same formula, so this is well-defined on cohomology classes, not just on cocycles.
+For discrete trivial coefficients, a continuous Lie algebra morphism $`\varphi : L' \to L` and a
+linear coefficient map $`e : M \to M'` induce a linear map
+$`H^2_{\mathrm{cont}}(L, M) \to H^2_{\mathrm{cont}}(L', M')`. On representatives it sends a cocycle
+$`c` to $`(x, y) \mapsto e(c(\varphi(x), \varphi(y)))`. The differential of a continuous one-cochain
+transforms by the same formula, so this is well-defined on cohomology classes, not just on cocycles.
 
 The maps are contravariant in the Lie algebra and covariant in the coefficients, with identity
 and composition laws. A Lie equivalence continuous in both directions and a coefficient linear
@@ -25,7 +27,7 @@ continuity for discrete coefficients throughout.
 
 ## References
 
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, §1.3, for continuous cohomology of
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, §1.3, for continuous cohomology of
   formal loop algebras and its central-extension interpretation.
 -/
 
@@ -42,7 +44,7 @@ variable {R L L' M M' : Type*} [CommRing R]
   [AddCommGroup M'] [Module R M'] [LieRingModule L' M'] [LieModule R L' M']
   [LieModule.IsTrivial L M] [LieModule.IsTrivial L' M']
 
-/-- Pullback along `φ` and coefficient pushforward along `e`, restricted to continuous
+/-- Pullback along {lean}`φ` and coefficient pushforward along {lean}`e`, restricted to continuous
 two-cocycles with discrete trivial coefficients. -/
 def continuousTwoCocycleMap (e : M →ₗ[R] M') (φ : L' →ₗ⁅R⁆ L) (hφ : Continuous φ) :
     continuousTwoCocycle R L M →ₗ[R] continuousTwoCocycle R L' M' :=
@@ -75,7 +77,7 @@ def continuousSecondCohomologyMap (e : M →ₗ[R] M') (φ : L' →ₗ⁅R⁆ L)
     (continuousTwoCocycleMap e φ hφ)
     (fun _ hc => continuousTwoCocycleMap_mem_continuousTwoCoboundary e φ hφ hc)
 
-/-- The induced map sends the class of `c` to the class of its transformed cocycle. -/
+/-- The induced map sends the class of {lean}`c` to the class of its transformed cocycle. -/
 @[simp]
 theorem continuousSecondCohomologyMap_mk (e : M →ₗ[R] M') (φ : L' →ₗ⁅R⁆ L)
     (hφ : Continuous φ) (c : continuousTwoCocycle R L M) :

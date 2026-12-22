@@ -8,29 +8,37 @@ module
 public import TauCeti.Algebra.Lie.CartanInvolution.RestrictedRoot.RootPairing
 public import TauCeti.Algebra.Lie.IndefiniteUnitary.Cartan
 public import TauCeti.Algebra.Lie.IndefiniteUnitary.RankOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The restricted root system of `𝔰𝔲(1, n)` has type `BC₁`
+# The restricted root system of $`\mathfrak{su}(1, n)` has type $`BC_1`
 
-On `𝔰𝔲(1, r + 1) = TauCeti.specialIndefiniteUnitaryLieAlgebra Unit (Option r)`, with the Cartan
-involution `θ X = -Xᴴ` and the maximal abelian subspace `𝔞 = ℝH` of `𝔭`
-(`TauCeti.isMaximalAbelianInP_rankOneSuCartan`), the restricted roots are `±λ, ±2λ` for nonempty
-`r` (`TauCeti.restrictedRoots_rankOneSuCartan`). This file reads off the restricted root pairing
-`LieEquiv.IsCartanInvolution.restrictedRootPairing` of this example:
+On
+$`\mathfrak{su}(1, r + 1) = \operatorname{specialIndefiniteUnitaryLieAlgebra}(\operatorname{Unit}, \operatorname{Option}(r))`,
+with the Cartan involution $`\theta X = -X^H` and the maximal abelian subspace
+$`\mathfrak{a} = \mathbb{R}H` of $`\mathfrak{p}`
+({name}`TauCeti.isMaximalAbelianInP_rankOneSuCartan`), the restricted roots are
+$`\pm\lambda, \pm 2\lambda` for nonempty $`r` ({name}`TauCeti.restrictedRoots_rankOneSuCartan`).
+This file reads off the restricted root pairing
+{name}`LieEquiv.IsCartanInvolution.restrictedRootPairing` of this example:
 
-* the indivisible restricted roots, those `μ` with `μ / 2` not a restricted root, are `±λ`
-  (`TauCeti.isIndivisible_rankOneSuRestrictedRootPairing_iff`), so the indivisible subsystem
-  is `{±λ}`, of type `A₁` (`TauCeti.image_setOf_isIndivisible_rankOneSuRestrictedRootPairing`);
-* `2λ` is not indivisible, so the restricted root system is not reduced
-  (`TauCeti.not_isReduced_rankOneSuRestrictedRootPairing`): it has type `BC₁`.
+* the indivisible restricted roots, those $`\mu` with $`\mu / 2` not a restricted root, are
+  $`\pm\lambda` ({forward}`TauCeti.isIndivisible_rankOneSuRestrictedRootPairing_iff`), so the
+  indivisible subsystem is $`\{\pm\lambda\}`, of type $`A_1`
+  ({forward}`TauCeti.image_setOf_isIndivisible_rankOneSuRestrictedRootPairing`);
+* $`2\lambda` is not indivisible, so the restricted root system is not reduced
+  ({forward}`TauCeti.not_isReduced_rankOneSuRestrictedRootPairing`): it has type $`BC_1`.
 
-The multiplicities are `m_{±λ} = 2 · card r`
-(`TauCeti.finrank_restrictedRootSpace_rankOneSuCartan_of_mul_self_eq_one`) and `m_{±2λ} = 1`
-(`TauCeti.finrank_restrictedRootSpace_rankOneSuCartan_of_mul_self_eq_four`).
+The multiplicities are $`m_{\pm\lambda} = 2 \cdot \operatorname{card}(r)`
+({name}`TauCeti.finrank_restrictedRootSpace_rankOneSuCartan_of_mul_self_eq_one`) and
+$`m_{\pm 2\lambda} = 1`
+({name}`TauCeti.finrank_restrictedRootSpace_rankOneSuCartan_of_mul_self_eq_four`).
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, 2nd ed., Chapter VI, §4.
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, 2nd ed., Chapter VI, §4.
 -/
 
 public section
@@ -44,15 +52,15 @@ namespace TauCeti
 variable {r : Type*} [Fintype r] [DecidableEq r]
 
 variable (r) in
-/-- **The restricted root pairing of `𝔰𝔲(1, r + 1)`**, for the Cartan involution `X ↦ -Xᴴ` and
-`𝔞 = ℝH`. -/
+/-- *The restricted root pairing of $`\mathfrak{su}(1, r + 1)`*, for the Cartan involution
+$`X \mapsto -X^H` and $`\mathfrak{a} = \mathbb{R}H`. -/
 noncomputable abbrev rankOneSuRestrictedRootPairing :
     RootPairing (rankOneSuCartan r).restrictedRoots ℝ (Dual ℝ (rankOneSuCartan r))
       (rankOneSuCartan r) :=
   (isCartanInvolution_restrictNegConjTranspose_specialIndefiniteUnitaryLieAlgebra
     (p := Unit) (q := Option r)).restrictedRootPairing isMaximalAbelianInP_rankOneSuCartan
 
-/-- A functional on `𝔞` is `±λ` exactly when its value at `H` is `±1`. -/
+/-- A functional on $`\mathfrak{a}` is $`\pm\lambda` exactly when its value at $`H` is $`\pm1`. -/
 private theorem eq_or_eq_neg_rankOneSuRestrictedRoot_iff (μ : Dual ℝ (rankOneSuCartan r)) :
     (μ = rankOneSuRestrictedRoot r ∨ μ = -rankOneSuRestrictedRoot r) ↔
       μ rankOneSuCartanElement = 1 ∨ μ rankOneSuCartanElement = -1 := by
@@ -61,8 +69,8 @@ private theorem eq_or_eq_neg_rankOneSuRestrictedRoot_iff (μ : Dual ℝ (rankOne
   rw [← eq_smul_rankOneSuRestrictedRoot_iff, ← eq_smul_rankOneSuRestrictedRoot_iff, one_smul,
     hneg]
 
-/-- **The indivisible restricted roots of `𝔰𝔲(1, r + 1)` are `±λ`**: a restricted root `μ` has
-`μ / 2` not a restricted root exactly when `μ = ±λ`. -/
+/-- *The indivisible restricted roots of $`\mathfrak{su}(1, r + 1)` are $`\pm\lambda`*: a restricted
+root {lean}`μ` has $`\mu / 2` not a restricted root exactly when $`\mu = \pm\lambda`. -/
 theorem isIndivisible_rankOneSuRestrictedRootPairing_iff [Nonempty r]
     (μ : (rankOneSuCartan r).restrictedRoots) :
     (rankOneSuRestrictedRootPairing r).IsIndivisible μ ↔
@@ -82,7 +90,8 @@ theorem isIndivisible_rankOneSuRestrictedRootPairing_iff [Nonempty r]
     · exact absurd (Or.inl (by nlinarith)) h
   · rintro (h | h) (h' | h') <;> rw [h] at h' <;> norm_num at h'
 
-/-- **The indivisible subsystem of `𝔰𝔲(1, r + 1)` is `{±λ}`**, of type `A₁`. -/
+/-- *The indivisible subsystem of $`\mathfrak{su}(1, r + 1)` is $`\{\pm\lambda\}`*, of type $`A_1`.
+-/
 theorem image_setOf_isIndivisible_rankOneSuRestrictedRootPairing [Nonempty r] :
     Subtype.val '' {μ | (rankOneSuRestrictedRootPairing r).IsIndivisible μ} =
       {rankOneSuRestrictedRoot r, -rankOneSuRestrictedRoot r} := by
@@ -93,9 +102,9 @@ theorem image_setOf_isIndivisible_rankOneSuRestrictedRootPairing [Nonempty r] :
   rw [restrictedRoots_rankOneSuCartan]
   rcases hμ with rfl | rfl <;> simp
 
-/-- **The restricted root system of `𝔰𝔲(1, r + 1)` is not reduced**: `λ` and `2λ` are both
-restricted roots, so `2λ` is not indivisible. Together with `restrictedRoots_rankOneSuCartan`,
-it has type `BC₁`. -/
+/-- *The restricted root system of $`\mathfrak{su}(1, r + 1)` is not reduced*: $`\lambda` and
+$`2\lambda` are both restricted roots, so $`2\lambda` is not indivisible. Together with
+{name}`restrictedRoots_rankOneSuCartan`, it has type $`BC_1`. -/
 theorem not_isReduced_rankOneSuRestrictedRootPairing [Nonempty r] :
     ¬ (rankOneSuRestrictedRootPairing r).IsReduced := by
   intro hred

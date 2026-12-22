@@ -7,19 +7,22 @@ module
 
 public import Mathlib.Algebra.Lie.Killing
 import TauCeti.Algebra.Lie.TraceForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Killing property as nondegeneracy of the Killing form
 
-`LieAlgebra.IsKilling R L` is stated as the vanishing of the Killing orthogonal complement of the
-whole algebra. Mathlib turns that into nondegeneracy of the Killing form in
-`LieAlgebra.IsKilling.killingForm_nondegenerate`; this file supplies the converse and packages the
-two as an equivalence, saying that `LieAlgebra.IsKilling` is exactly nondegeneracy of the Killing
-form. That is the form in which the property is recognised when it is produced by a computation
-with the form itself, as under base change.
+{name}`LieAlgebra.IsKilling` for $`R` and $`L` is stated as the vanishing of the Killing orthogonal
+complement of the whole algebra. Mathlib turns that into nondegeneracy of the Killing form in
+{name}`LieAlgebra.IsKilling.killingForm_nondegenerate`; this file supplies the converse and packages
+the two as an equivalence, saying that {name}`LieAlgebra.IsKilling` is exactly nondegeneracy of the
+Killing form. That is the form in which the property is recognised when it is produced by a
+computation with the form itself, as under base change.
 
-Nondegeneracy of the Killing form also forces `L` to be finite and free over the base ring: by
-`TauCeti.exists_basis_of_traceForm_ne_zero`, a representation with a nonzero trace form has a
+Nondegeneracy of the Killing form also forces $`L` to be finite and free over the base ring: by
+{name}`TauCeti.exists_basis_of_traceForm_ne_zero`, a representation with a nonzero trace form has a
 finite basis, and a nondegenerate form on a nontrivial module is nonzero. Results about Killing Lie
 algebras, such as Whitehead's lemmas, therefore need no separate finiteness hypothesis. A related
 vanishing argument shows that an abelian Killing Lie algebra is trivial, over any commutative ring:
@@ -27,28 +30,29 @@ its Killing form is zero, and a zero form is nondegenerate only on the zero modu
 
 ## Main declarations
 
-* `TauCeti.isKilling_iff_killingForm_nondegenerate`: `LieAlgebra.IsKilling` is exactly
-  nondegeneracy of the Killing form.
-* `TauCeti.subsingleton_of_isKilling_of_isLieAbelian`: an abelian Killing Lie algebra is trivial.
-* `TauCeti.free_of_isKilling`, `TauCeti.finite_of_isKilling`: a Lie algebra with nondegenerate
-  Killing form is free and finite over the base ring.
-* `TauCeti.exists_killingForm_lie_ne_zero`: on a nontrivial Killing Lie algebra the Killing form
-  does not vanish on all brackets.
-* `LieIdeal.killingForm_eq_zero_of_disjoint`: the Killing form vanishes between Lie ideals with
-  trivial intersection, so it is additive over sums from pairwise disjoint ideals
-  (`LieIdeal.killingForm_sum_sum`).
-* `LieIdeal.killingForm_apply_apply_coe`: on a Lie ideal of a finite free Lie algebra over a
-  principal ideal domain, the Killing form of the ambient algebra restricts to that of the ideal.
-* `LieIdeal.forall_killingForm_neg_iff`: on a Lie ideal of a finite-dimensional Lie algebra over
-  an ordered field, the Killing form of the ambient algebra is negative definite exactly when the
-  ideal's own Killing form is.
-* `LieEquiv.forall_killingForm_map_neg_iff`: an equivalence of Lie algebras over an ordered field
-  carries a Lie ideal on which the Killing form is negative definite to one on which the Killing
-  form of the target is negative definite, and conversely.
+* {forward}`TauCeti.isKilling_iff_killingForm_nondegenerate`: {name}`LieAlgebra.IsKilling` is
+  exactly nondegeneracy of the Killing form.
+* {forward}`TauCeti.subsingleton_of_isKilling_of_isLieAbelian`: an abelian Killing Lie algebra is
+  trivial.
+* {forward}`TauCeti.free_of_isKilling`, {forward}`TauCeti.finite_of_isKilling`: a Lie algebra with
+  nondegenerate Killing form is free and finite over the base ring.
+* {forward}`TauCeti.exists_killingForm_lie_ne_zero`: on a nontrivial Killing Lie algebra the Killing
+  form does not vanish on all brackets.
+* {forward}`LieIdeal.killingForm_eq_zero_of_disjoint`: the Killing form vanishes between Lie ideals
+  with trivial intersection, so it is additive over sums from pairwise disjoint ideals
+  ({forward}`LieIdeal.killingForm_sum_sum`).
+* {forward}`LieIdeal.killingForm_apply_apply_coe`: on a Lie ideal of a finite free Lie algebra over
+  a principal ideal domain, the Killing form of the ambient algebra restricts to that of the ideal.
+* {forward}`LieIdeal.forall_killingForm_neg_iff`: on a Lie ideal of a finite-dimensional Lie algebra
+  over an ordered field, the Killing form of the ambient algebra is negative definite exactly when
+  the ideal's own Killing form is.
+* {forward}`LieEquiv.forall_killingForm_map_neg_iff`: an equivalence of Lie algebras over an ordered
+  field carries a Lie ideal on which the Killing form is negative definite to one on which the
+  Killing form of the target is negative definite, and conversely.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §5.1, for the Killing
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §5.1, for the Killing
   form and Cartan's criterion.
 -/
 
@@ -62,10 +66,10 @@ variable (R L : Type*) [CommRing R] [LieRing L] [LieAlgebra R L]
 
 /-- A Lie algebra is Killing exactly when its Killing form is nondegenerate.
 
-The forward direction is `LieAlgebra.IsKilling.killingForm_nondegenerate`. For the condition that
-the Killing form has trivial kernel, combine this with
-`LinearMap.IsRefl.nondegenerate_iff_separatingLeft` and
-`LinearMap.separatingLeft_iff_ker_eq_bot`. -/
+The forward direction is {name}`LieAlgebra.IsKilling.killingForm_nondegenerate`. For the condition
+that the Killing form has trivial kernel, combine this with
+{name}`LinearMap.IsRefl.nondegenerate_iff_separatingLeft` and
+{name}`LinearMap.separatingLeft_iff_ker_eq_bot`. -/
 theorem isKilling_iff_killingForm_nondegenerate :
     IsKilling R L ↔ (killingForm R L).Nondegenerate :=
   ⟨fun _ ↦ IsKilling.killingForm_nondegenerate R L, fun h ↦
@@ -126,7 +130,7 @@ theorem killingForm_eq_zero_of_disjoint {I J : LieIdeal R L} (h : Disjoint I J) 
   rw [killingForm, traceForm_apply_apply, this, map_zero]
 
 /-- The Killing form is additive over sums of elements of pairwise disjoint Lie ideals: for
-`x i, y i ∈ I i`, `B(∑ x i, ∑ y i) = ∑ B(x i, y i)`. -/
+$`x i, y i \in I i`, $`B\left(\sum_i x(i), \sum_i y(i)\right) = \sum_i B(x(i), y(i))`. -/
 theorem killingForm_sum_sum {ι : Type*} {I : ι → LieIdeal R L}
     (hI : Pairwise fun i j ↦ Disjoint (I i) (I j))
     (s : Finset ι) {x y : ι → L} (hx : ∀ i, x i ∈ I i) (hy : ∀ i, y i ∈ I i) :
@@ -138,7 +142,7 @@ theorem killingForm_sum_sum {ι : Type*} {I : ι → LieIdeal R L}
 
 /-- On a Lie ideal of a finite free Lie algebra over a principal ideal domain, the Killing form of
 the ambient algebra restricts to the Killing form of the ideal: the pointwise form of Mathlib's
-`LieIdeal.killingForm_eq`. -/
+{name}`LieIdeal.killingForm_eq`. -/
 theorem killingForm_apply_apply_coe [Module.Free R L] [Module.Finite R L] [IsDomain R]
     [IsPrincipalIdealRing R] (I : LieIdeal R L) (x y : I) :
     killingForm R L x y = killingForm R I x y :=
@@ -149,7 +153,7 @@ end LieIdeal
 namespace LieIdeal
 
 /-- On a Lie ideal of a finite-dimensional Lie algebra over an ordered field, the Killing form of
-`L` is negative definite exactly when the Killing form of the ideal is. -/
+{lean}`L` is negative definite exactly when the Killing form of the ideal is. -/
 theorem forall_killingForm_neg_iff {K L : Type*} [Field K] [LinearOrder K] [LieRing L]
     [LieAlgebra K L] [FiniteDimensional K L] (I : LieIdeal K L) :
     (∀ x ∈ I, x ≠ 0 → killingForm K L x x < 0) ↔
@@ -165,8 +169,8 @@ namespace LieEquiv
 open LieAlgebra LieModule
 
 /-- An equivalence of Lie algebras over an ordered field preserves negative definiteness of the
-Killing form on Lie ideals: the Killing form of `L'` is negative definite on the image of `I`
-exactly when the Killing form of `L` is negative definite on `I`. -/
+Killing form on Lie ideals: the Killing form of {lean}`L'` is negative definite on the image of
+{lean}`I` exactly when the Killing form of {lean}`L` is negative definite on {lean}`I`. -/
 theorem forall_killingForm_map_neg_iff {K L L' : Type*} [Field K] [LinearOrder K] [LieRing L]
     [LieAlgebra K L] [LieRing L'] [LieAlgebra K L'] (e : L ≃ₗ⁅K⁆ L') (I : LieIdeal K L) :
     (∀ y ∈ I.map e.toLieHom, y ≠ 0 → killingForm K L' y y < 0) ↔

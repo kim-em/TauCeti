@@ -7,26 +7,29 @@ module
 
 public import TauCeti.Algebra.Lie.E6.Minuscule.Generated.Basic
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Arbitrary base change of the generated E₆ minuscule subgroup
 
-For any extension `S / R` of commutative rings, the subgroup of `GL₂₇` generated over `S`
-by the numbered minuscule roots and weight torus is a closed subgroup of the scalar extension
-of the subgroup generated over `R`. The surjective coordinate map
-`generatedCoordinateHopfAlgebraBaseChangeMap` realizes this inclusion. Its characteristic
-square with the ambient general-linear quotient maps determines it uniquely, and it
-intertwines every root-subgroup and weight-torus coordinate lift.
+For any extension $`S / R` of commutative rings, the subgroup of $`\operatorname{GL}_{27}` generated
+over $`S` by the numbered minuscule roots and weight torus is a closed subgroup of the scalar
+extension of the subgroup generated over $`R`. The surjective coordinate map
+{forward (full := TauCeti.E6Minuscule.generatedCoordinateHopfAlgebraBaseChangeMap)}`generatedCoordinateHopfAlgebraBaseChangeMap`
+realizes this inclusion. Its characteristic square with the ambient general-linear quotient maps
+determines it uniquely, and it intertwines every root-subgroup and weight-torus coordinate lift.
 
-When `S` is free over `R`, this map is the existing base-change isomorphism. Without
+When $`S` is free over $`R`, this map is the existing base-change isomorphism. Without
 freeness no reverse containment is asserted: specialization can introduce new equations.
 In particular, this comparison does not identify the generated subgroup with the
 specialization of the integral minuscule carrier or with a pinned simply connected group.
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes*, §1.
-* J. S. Milne, *Algebraic Groups* (2017), §2.h.
+* B. Conrad, _Reductive Group Schemes_, §1.
+* J. S. Milne, _Algebraic Groups_ (2017), §2.h.
 
 -/
 
@@ -71,8 +74,8 @@ private theorem baseChangeDefiningIdeal_le_ker_generatedCoordinateMap :
   rw [Ideal.mem_comap, ← generatedCoordinateMap_ker S, RingHom.mem_ker] at hx'
   exact hx'
 
-/-- The coordinate map of the closed immersion from the subgroup generated over `S` to the
-scalar extension of the subgroup generated over `R`. No flatness hypothesis is needed. -/
+/-- The coordinate map of the closed immersion from the subgroup generated over {lean}`S` to the
+scalar extension of the subgroup generated over {lean}`R`. No flatness hypothesis is needed. -/
 def generatedCoordinateHopfAlgebraBaseChangeMap :
     CommHopfAlgCat.baseChange (K := S) (generatedCoordinateHopfAlgebra R) ⟶
       generatedCoordinateHopfAlgebra S :=
@@ -86,7 +89,8 @@ def generatedCoordinateHopfAlgebraBaseChangeMap :
           generatedCoordinateMap S)
         (baseChangeDefiningIdeal_le_ker_generatedCoordinateMap R S)
 
-/-- The arbitrary-base-change comparison commutes with the ambient `GL₂₇` coordinate maps. -/
+/-- The arbitrary-base-change comparison commutes with the ambient $`\operatorname{GL}_{27}`
+coordinate maps. -/
 @[reassoc (attr := simp)]
 theorem baseChangeMap_generatedCoordinateMap_comp_generatedCoordinateHopfAlgebraBaseChangeMap :
     CommHopfAlgCat.baseChangeMap (K := S) (generatedCoordinateMap R) ≫

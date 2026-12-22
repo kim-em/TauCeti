@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Lie.E6.Minuscule.Generated.StandardComodule
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Centralizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The schematic weight-torus centralizer in the generated E₆ carrier
@@ -23,16 +26,16 @@ generated subgroup is also not identified with the specialization of the integra
 
 ## Main results
 
-* `TauCeti.E6Minuscule.Generated.mem_centralizerPointsSubgroup_iff_isDiag`: membership in the
-  schematic centralizer is equivalent to diagonality of the carrier matrix.
-* `TauCeti.E6Minuscule.Generated.centralizerPointsSubgroup_eq_comap_diagonalTorus`: the
+* {forward}`TauCeti.E6Minuscule.Generated.mem_centralizerPointsSubgroup_iff_isDiag`: membership in
+  the schematic centralizer is equivalent to diagonality of the carrier matrix.
+* {forward}`TauCeti.E6Minuscule.Generated.centralizerPointsSubgroup_eq_comap_diagonalTorus`: the
   centralizer is the inverse image of the full diagonal torus under the closed matrix embedding.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §§16 and 26.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§16 and 26.
 * The proof specializes the closed-immersion and multiplicity-free weight criteria, following
-  `TauCeti.Algebra.Lie.E7.Minuscule.Generated.TorusCentralizer`.
+  {module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Generated.TorusCentralizer`.
 -/
 
 public section

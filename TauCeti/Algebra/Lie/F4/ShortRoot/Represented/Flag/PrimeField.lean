@@ -8,11 +8,13 @@ module
 public import TauCeti.Algebra.Lie.F4.ShortRoot.Represented.Flag.Root
 public import TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.PointsFunctor
 
+set_option doc.verso true
+
 /-!
 # The prime-field F4 generators preserve the represented flag
 
 This file applies the represented-flag criteria to the actual root and weight-torus coordinate
-morphisms in the generated short-root carrier over `ZMod 2`.
+morphisms in the generated short-root carrier over {lean}`ZMod 2`.
 -/
 
 public section

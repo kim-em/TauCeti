@@ -8,37 +8,40 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Pinning.Basic
 public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Root.Space
 public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Positive.Borel.Candidate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The numbered positive simple roots of the short-root G₂ carrier
 
 The two numbered raising roots are intrinsically simple for the chosen split maximal torus
-and positive subgroup of the short-root carrier over `𝔽₃`. Their root spaces lie in the
+and positive subgroup of the short-root carrier over $`\mathbb{F}_3`. Their root spaces lie in the
 positive subgroup's tangent Lie algebra. Every intrinsic positive root has strictly positive
 height, whereas each numbered raising root has height one, so neither is a sum of two positive
 roots.
 
-The height functional is `3a + 5b` in fundamental-weight coordinates. On the seven ordered
-weights of the short-root module its values are `3, 2, 1, 0, -1, -2, -3`. Upper triangularity
-therefore detects positivity without a classification of all adjoint weights. The results do
-not assert that the two roots exhaust the intrinsic simple roots, which is proved in
-`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Root.Simple`, or that the positive subgroup is a
-Borel. No identification with an independently pinned group scheme is made.
+The height functional is $`3a + 5b` in fundamental-weight coordinates. On the seven ordered weights
+of the short-root module its values are $`3, 2, 1, 0, -1, -2, -3`. Upper triangularity therefore
+detects positivity without a classification of all adjoint weights. The results do not assert that
+the two roots exhaust the intrinsic simple roots, which is proved in
+{module -checked}`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Root.Simple`, or that the positive
+subgroup is a Borel. No identification with an independently pinned group scheme is made.
 
 ## Main results
 
-* `TauCeti.G2ShortRoot.PrimeField.isPositiveRoot_simpleRootCharacter`: the numbered raising
+* {forward}`TauCeti.G2ShortRoot.PrimeField.isPositiveRoot_simpleRootCharacter`: the numbered raising
   characters are intrinsic positive roots.
-* `TauCeti.G2ShortRoot.PrimeField.isSimpleRoot_simpleRootCharacter`: they are intrinsic simple
-  roots, relative to the same positive subgroup.
+* {forward}`TauCeti.G2ShortRoot.PrimeField.isSimpleRoot_simpleRootCharacter`: they are intrinsic
+  simple roots, relative to the same positive subgroup.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §21.1.
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §21.1.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
 
 The intrinsic definitions and proof organization follow
-`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Pinning.Basic`.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Pinning.Basic`.
 -/
 
 public section
@@ -130,7 +133,7 @@ private theorem tangentMatrix_lower_eq_zero
     (GeneralLinear.coordinateHopfAlgebra (ZMod 3) 7) (ZMod 3) (0 : ZMod 3)
 
 /-- Every intrinsic positive root for the chosen torus and positive subgroup has strictly
-positive integral height under the functional `3a + 5b` in fundamental-weight coordinates. -/
+positive integral height under the functional $`3a + 5b` in fundamental-weight coordinates. -/
 theorem height_pos_of_isPositiveRoot (α : ULift.{0} (Fin 2) →₀ ℤ)
     (hα : splitMaximalTorus.IsPositiveRoot positiveDefiningIdeal α) :
     0 < 3 * α (ULift.up 0) + 5 * α (ULift.up 1) := by

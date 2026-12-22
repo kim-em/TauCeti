@@ -10,6 +10,8 @@ public import TauCeti.LinearAlgebra.Matrix.Diagonal
 public import TauCeti.Algebra.Lie.F4.ShortRoot.Quotient.Pinning.Basic
 public import TauCeti.Algebra.Lie.F4.ShortRoot.Quotient.Torus
 
+set_option doc.verso true
+
 /-!
 # Torus pinning of the represented F4 quotient comodule
 
@@ -19,8 +21,8 @@ characterize the carrier special isogeny on its generators.
 
 ## References
 
-* R. Steinberg, *Endomorphisms of linear algebraic groups*, Memoirs AMS 80 (1968), §11.
-* R. W. Carter, *Simple Groups of Lie Type*, §12.3.
+* R. Steinberg, _Endomorphisms of linear algebraic groups_, Memoirs AMS 80 (1968), §11.
+* R. W. Carter, _Simple Groups of Lie Type_, §12.3.
 -/
 
 public section

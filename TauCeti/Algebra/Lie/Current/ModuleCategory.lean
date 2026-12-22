@@ -7,13 +7,15 @@ module
 
 public import TauCeti.Algebra.Lie.Current.LoopEnveloping
 
+set_option doc.verso true
+
 /-!
 # Polynomial and formal smooth module categories
 
-At every central value `a`, restriction along the polynomial embedding identifies smooth
+At every central value $`a`, restriction along the polynomial embedding identifies smooth
 modules over the formal-current enveloping algebra with smooth modules over the polynomial
 loop enveloping algebra. Both categories are the native full subcategories defined by
-`TauCeti.smoothModules` for the corresponding order left ideals. Polynomial smoothness is
+{name}`TauCeti.smoothModules` for the corresponding order left ideals. Polynomial smoothness is
 equivalently the vectorwise vanishing of all sufficiently high modes.
 
 The inverse functor extends a polynomial action by finite truncation. It preserves the
@@ -21,15 +23,15 @@ underlying additive groups and the functions underlying morphisms; the unit and 
 identity maps on vectors. Working with central quotients enforces the same scalar action of
 the distinguished central generator on both sides, including central value zero.
 
-The constructions reuse `TauCeti.CurrentAlgebra.extendExtensionLieHom` for extension of
-Lie actions, `TauCeti.CurrentAlgebra.forall_comp_extendAction_eq_iff` for morphism transport,
-and `TauCeti.CurrentAlgebra.extendEnvelopingAction` for the prescribed central value.
-Both functors use native `ModuleCat.restrictScalars`; extension restricts the tautological
+The constructions reuse {name}`TauCeti.CurrentAlgebra.extendExtensionLieHom` for extension of
+Lie actions, {name}`TauCeti.CurrentAlgebra.forall_comp_extendAction_eq_iff` for morphism transport,
+and {name}`TauCeti.CurrentAlgebra.extendEnvelopingAction` for the prescribed central value.
+Both functors use native {name}`ModuleCat.restrictScalars`; extension restricts the tautological
 endomorphism-module action along the extended algebra homomorphism.
 
 ## References
 
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, §1.3 and §2.1, for the
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, §1.3 and §2.1, for the
   polynomial/formal smooth-module comparison by finite truncation.
 -/
 
@@ -65,7 +67,7 @@ local notation "For" => ObjectProperty.FullSubcategory
   (smoothModules (orderLeftIdeal Φ hΦ hΦs a))
 
 /-- Polynomial restriction on the smooth level module categories, induced by native
-restriction of scalars along `loopEnvelopingHom`. -/
+restriction of scalars along {name}`loopEnvelopingHom`. -/
 @[expose]
 def polynomialRestriction : For ⥤ Pol :=
   (smoothModules (loopOrderLeftIdeal Φ hΦ hΦs a)).lift

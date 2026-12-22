@@ -8,16 +8,18 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Serre
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E6.Basic
 
+set_option doc.verso true
+
 /-!
 # Type-E₆ simple-root characters
 
 The positive and negative numbered Serre generators have the corresponding simple-root
 characters for the Cartan action.
 
-These characters depend only on the type-`E₆` Serre presentation, so they apply to both the
+These characters depend only on the type-$`E_6` Serre presentation, so they apply to both the
 minuscule and doubled minuscule carriers.
 
-The root numbering follows N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate V.
+The root numbering follows N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate V.
 -/
 
 public section
@@ -31,7 +33,7 @@ open TauCeti.DynkinType
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 /-- The character through which the Cartan torus acts on a positive or negative numbered
-type-`E₆` root generator. -/
+type-$`E_6` root generator. -/
 def rootGeneratorWeight : Fin 6 ⊕ Fin 6 → Fin 6 → ℤ
   | .inl i => fun j ↦ CartanMatrix.E 6 i j
   | .inr i => fun j ↦ -CartanMatrix.E 6 i j
@@ -46,7 +48,8 @@ theorem rootGeneratorWeight_inr (i j : Fin 6) :
     rootGeneratorWeight (.inr i) j = -CartanMatrix.E 6 i j := by
   rw [rootGeneratorWeight]
 
-/-- A signed simple-root character of type `E₆` is nonzero: its value at its own node is `±2`. -/
+/-- A signed simple-root character of type $`E_6` is nonzero: its value at its own node is $`\pm2`.
+-/
 theorem rootGeneratorWeight_ne_zero (k : Fin 6 ⊕ Fin 6) : rootGeneratorWeight k ≠ 0 := by
   intro h
   rcases k with i | i
@@ -64,7 +67,7 @@ theorem rootGeneratorWeight_inr_eq_neg_inl (i : Fin 6) :
   simp
 
 /-- The character of a raising generator is the corresponding simple root of the pinned
-simply connected type-`E₆` root datum. -/
+simply connected type-$`E_6` root datum. -/
 theorem rootGeneratorWeight_inl_eq_e6Root_e6SimpleIndex (i : Fin 6) :
     rootGeneratorWeight (.inl i) = e6Root (e6SimpleIndex i) := by
   ext j

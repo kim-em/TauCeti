@@ -9,16 +9,19 @@ public import TauCeti.Algebra.Lie.GeneralLinear.HighestWeight
 -- Non-public: these appear only inside proofs, never in the type of an exported declaration.
 import TauCeti.Algebra.Lie.Sl2.Basic
 import Mathlib.Algebra.Lie.Weights.Linear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Highest weight vectors for `gl n`-modules with triangularizable diagonal action
+# Highest weight vectors for $`\operatorname{gl}(n)`-modules with triangularizable diagonal action
 
-Let `K` be a field of characteristic zero and let `M` be a nonzero finite-dimensional module over
-`gl n K = Matrix n n K`. If the diagonal Cartan action is triangularizable, as it is over an
-algebraically closed field, then `M` carries a highest weight vector for the matrix unit positive
-system. The weight of any highest weight vector is dominant integral. For irreducible `M`, these
-results give the existence half of the classification of finite-dimensional irreducible
-`gl n`-modules.
+Let $`K` be a field of characteristic zero and let $`M` be a nonzero finite-dimensional module over
+$`\operatorname{gl}(n, K) = \operatorname{Matrix}(n, n, K)`. If the diagonal Cartan action is
+triangularizable, as it is over an algebraically closed field, then $`M` carries a highest weight
+vector for the matrix unit positive system. The weight of any highest weight vector is dominant
+integral. For irreducible $`M`, these results give the existence half of the classification of
+finite-dimensional irreducible $`\operatorname{gl}(n)`-modules.
 
 Dominance holds more generally for Noetherian torsion-free modules over any domain of
 characteristic zero.
@@ -26,45 +29,47 @@ characteristic zero.
 ## The argument
 
 The diagonal Cartan subalgebra is abelian, hence nilpotent. Mathlib's
-`LieModule.exists_nontrivial_weightSpace_of_isNilpotent` produces a nonzero simultaneous
-eigenvector of the diagonal matrix units when their action is triangularizable. This step works
-in every characteristic. Over `ℝ` a simultaneous eigenvector need not exist without the splitting
-hypothesis. The whole Cartan action need not be semisimple: for instance, `gl 1` can act on `K²`
-by a nilpotent Jordan block.
+{name}`LieModule.exists_nontrivial_weightSpace_of_isNilpotent` produces a nonzero simultaneous
+eigenvector of the diagonal matrix units when their action is triangularizable. This step works in
+every characteristic. Over $`\mathbb{R}` a simultaneous eigenvector need not exist without the
+splitting hypothesis. The whole Cartan action need not be semisimple: for instance,
+$`\operatorname{gl}(1)` can act on $`K^2` by a nilpotent Jordan block.
 
-Such an eigenvector need not be annihilated by the raising matrix units, and the second half of
-the argument moves it up until it is. Bracketing with `Eₚq` sends an eigenvector of weight `μ` to
-an eigenvector of weight `μ + εₚ - ε_q`, so, writing `ht μ` for the value of `μ` on the fixed
-diagonal operator `TauCeti.glHeightMatrix`, one raising step with `p < q` increases `ht` by the
-positive integer `d p - d q`, where `d = TauCeti.glHeightLabel n` strictly decreases along the
-ordered indices. All the vectors so produced are eigenvectors of a *single* operator, the
-action of that fixed diagonal matrix, with pairwise distinct eigenvalues, so there are only
-finitely many of them: the set of integers `m` for which an eigenvector of `ht`-value `ht μ₀ + m`
-exists is finite. A vector realizing its greatest element is moved by no raising operator, which
-is exactly a highest weight vector.
+Such an eigenvector need not be annihilated by the raising matrix units, and the second half of the
+argument moves it up until it is. Bracketing with $`E_pq` sends an eigenvector of weight $`\mu` to
+an eigenvector of weight $`\mu + \varepsilon_p - \varepsilon_q`, so, writing $`ht \mu` for the value
+of $`\mu` on the fixed diagonal operator {name}`TauCeti.glHeightMatrix`, one raising step with
+$`p < q` increases $`ht` by the positive integer $`d(p) - d(q)`, where $`d =`
+{name}`TauCeti.glHeightLabel` $`n` strictly decreases along the ordered indices. All the vectors so
+produced are eigenvectors of a _single_ operator, the action of that fixed diagonal matrix, with
+pairwise distinct eigenvalues, so there are only finitely many of them: the set of integers $`m` for
+which an eigenvector of $`ht`-value $`ht \mu_0 + m` exists is finite. A vector realizing its
+greatest element is moved by no raising operator, which is exactly a highest weight vector.
 
-Dominance is the rank-one reduction. For `p < q` the matrix units `Eₚq`, `E_qp` and their
-commutator `Eₚₚ - E_qq` form an `sl₂` triple, and a highest weight vector is a primitive vector
-for it with eigenvalue `μ p - μ q`; Mathlib's `IsSl2Triple.HasPrimitiveVectorWith.exists_nat` then
-makes that eigenvalue a natural number. This needs only a Noetherian torsion-free module over a
-domain of characteristic zero, with no irreducibility or algebraic closure assumption.
+Dominance is the rank-one reduction. For $`p < q` the matrix units $`E_pq`, $`E_qp` and their
+commutator $`E_pp - E_qq` form an $`sl_2` triple, and a highest weight vector is a primitive vector
+for it with eigenvalue $`\mu p - \mu q`; Mathlib's
+{name}`IsSl2Triple.HasPrimitiveVectorWith.exists_nat` then makes that eigenvalue a natural number.
+This needs only a Noetherian torsion-free module over a domain of characteristic zero, with no
+irreducibility or algebraic closure assumption.
 
 ## Main results
 
-* `TauCeti.exists_isGlHighestWeightVector`: a nonzero finite-dimensional module over `gl n K`, for
-  `K` of characteristic zero with triangularizable diagonal action, has a highest weight vector.
-* `TauCeti.IsGlHighestWeightVector.isGlDominantIntegral`: the weight of a highest weight vector in
-  a Noetherian torsion-free `gl n R`-module over a domain of characteristic zero is dominant
-  integral.
-* `TauCeti.exists_ne_zero_forall_lie_single_self_eq_smul`: triangularizable diagonal action gives
-  a nonzero simultaneous eigenvector, in every characteristic.
-* `TauCeti.exists_isGlHighestWeightVector_and_isGlDominantIntegral`: the two main results
+* {forward}`TauCeti.exists_isGlHighestWeightVector`: a nonzero finite-dimensional module over
+  $`\operatorname{gl}(n, K)`, for $`K` of characteristic zero with triangularizable diagonal action,
+  has a highest weight vector.
+* {forward}`TauCeti.IsGlHighestWeightVector.isGlDominantIntegral`: the weight of a highest weight
+  vector in a Noetherian torsion-free $`\operatorname{gl}(n, R)`-module over a domain of
+  characteristic zero is dominant integral.
+* {forward}`TauCeti.exists_ne_zero_forall_lie_single_self_eq_smul`: triangularizable diagonal action
+  gives a nonzero simultaneous eigenvector, in every characteristic.
+* {forward}`TauCeti.exists_isGlHighestWeightVector_and_isGlDominantIntegral`: the two main results
   together.
 
 ## References
 
-* W. Fulton, J. Harris, *Representation Theory: A First Course*, Springer GTM 129 (1991), §15.
-* R. Goodman, N. R. Wallach, *Symmetry, Representations, and Invariants*, Springer GTM 255 (2009),
+* W. Fulton, J. Harris, _Representation Theory: A First Course_, Springer GTM 129 (1991), §15.
+* R. Goodman, N. R. Wallach, _Symmetry, Representations, and Invariants_, Springer GTM 255 (2009),
   Chapter 5.
 -/
 
@@ -86,12 +91,12 @@ variable {K : Type u} [Field K] {n : Type v} [Fintype n] [DecidableEq n]
 variable {M : Type w} [AddCommGroup M] [Module K M] [LieRingModule (Matrix n n K) M]
   [LieModule K (Matrix n n K) M]
 
-/-- A nonzero finite-dimensional `gl n`-module has a nonzero simultaneous eigenvector of the
-diagonal matrix units when the diagonal action is triangularizable. This holds in particular over
-an algebraically closed field, in any characteristic.
+/-- A nonzero finite-dimensional $`\operatorname{gl}(n)`-module has a nonzero simultaneous
+eigenvector of the diagonal matrix units when the diagonal action is triangularizable. This holds in
+particular over an algebraically closed field, in any characteristic.
 
 The eigenvector need not be annihilated by the raising matrix units; that is what
-`TauCeti.exists_isGlHighestWeightVector` adds in characteristic zero. -/
+{forward}`TauCeti.exists_isGlHighestWeightVector` adds in characteristic zero. -/
 theorem exists_ne_zero_forall_lie_single_self_eq_smul [FiniteDimensional K M] [Nontrivial M]
     [LieModule.IsTriangularizable K (diagonalCartan K n) M] :
     ∃ (mu : n → K) (v : M), v ≠ 0 ∧ ∀ i : n, ⁅(single i i 1 : Matrix n n K), v⁆ = mu i • v := by
@@ -112,13 +117,14 @@ variable {K : Type u} [Field K] {n : Type v} [Fintype n] [DecidableEq n] [Linear
 variable {M : Type w} [AddCommGroup M] [Module K M]
   [LieRingModule (Matrix n n K) M] [LieModule K (Matrix n n K) M]
 
-/-- A nonzero finite-dimensional `gl n`-module over a field of characteristic zero has a highest
-weight vector when the diagonal Cartan action is triangularizable. The matrix indices may be any
-finite linearly ordered type. The splitting hypothesis holds in particular over an algebraically
-closed field.
+/-- A nonzero finite-dimensional $`\operatorname{gl}(n)`-module over a field of characteristic zero
+has a highest weight vector when the diagonal Cartan action is triangularizable. The matrix indices
+may be any finite linearly ordered type. The splitting hypothesis holds in particular over an
+algebraically closed field.
 
-Neither irreducibility nor a choice of generator is assumed; for irreducible `M` this is the
-existence half of the classification of the finite-dimensional irreducibles of `gl n`. -/
+Neither irreducibility nor a choice of generator is assumed; for irreducible {lean}`M` this is the
+existence half of the classification of the finite-dimensional irreducibles of
+$`\operatorname{gl}(n)`. -/
 theorem exists_isGlHighestWeightVector [CharZero K] [FiniteDimensional K M] [Nontrivial M]
     [LieModule.IsTriangularizable K (diagonalCartan K n) M] :
     ∃ (mu : n → K) (v : M), IsGlHighestWeightVector mu v := by
@@ -170,12 +176,13 @@ variable {M : Type w} [AddCommGroup M] [Module K M]
   [LieRingModule (Matrix (Fin N) (Fin N) K) M] [LieModule K (Matrix (Fin N) (Fin N) K) M]
 variable {mu : Fin N → K} {v : M}
 
-/-- **The weight of a highest weight vector is dominant integral.** Restricting to the `sl₂` triple
-of a pair `p < q` makes the highest weight vector a primitive vector of eigenvalue `μ p - μ q`, and
-the eigenvalue of a primitive vector in a Noetherian torsion-free module is a natural number.
+/-- *The weight of a highest weight vector is dominant integral.* Restricting to the $`sl_2` triple
+of a pair $`p < q` makes the highest weight vector a primitive vector of eigenvalue
+$`\mu p - \mu q`, and the eigenvalue of a primitive vector in a Noetherian torsion-free module is a
+natural number.
 
-The scalars may be any domain of characteristic zero; neither irreducibility of `M` nor algebraic
-closure of the scalars is used. -/
+The scalars may be any domain of characteristic zero; neither irreducibility of {lean}`M` nor
+algebraic closure of the scalars is used. -/
 theorem IsGlHighestWeightVector.isGlDominantIntegral [IsNoetherian K M] [Module.IsTorsionFree K M]
     (hv : IsGlHighestWeightVector mu v) : IsGlDominantIntegral mu := by
   rw [isGlDominantIntegral_iff_forall_le]
@@ -196,12 +203,12 @@ variable {K : Type u} [Field K] [CharZero K] {N : ℕ}
 variable {M : Type w} [AddCommGroup M] [Module K M]
   [LieRingModule (Matrix (Fin N) (Fin N) K) M] [LieModule K (Matrix (Fin N) (Fin N) K) M]
 
-/-- A nonzero finite-dimensional `gl N`-module over a field of characteristic zero with
-triangularizable diagonal action has a dominant highest weight vector.
+/-- A nonzero finite-dimensional $`\operatorname{gl}(N)`-module over a field of characteristic zero
+with triangularizable diagonal action has a dominant highest weight vector.
 
-For an irreducible `M` this is the statement that a finite-dimensional irreducible `gl N`-module
-has a dominant highest weight, the first half of the classification of the irreducibles of
-`gl N`. -/
+For an irreducible {lean}`M` this is the statement that a finite-dimensional irreducible
+$`\operatorname{gl}(N)`-module has a dominant highest weight, the first half of the classification
+of the irreducibles of $`\operatorname{gl}(N)`. -/
 theorem exists_isGlHighestWeightVector_and_isGlDominantIntegral [FiniteDimensional K M]
     [Nontrivial M] [LieModule.IsTriangularizable K (diagonalCartan K (Fin N)) M] :
     ∃ (mu : Fin N → K) (v : M), IsGlHighestWeightVector mu v ∧ IsGlDominantIntegral mu := by

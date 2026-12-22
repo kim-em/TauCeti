@@ -11,12 +11,14 @@ public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Root.Subgroup
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Frobenius.Basic
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.OperatorCongr
 
+set_option doc.verso true
+
 /-!
 # The integral realization of the seven-dimensional G₂ Chevalley datum
 
-The pinned seven-dimensional Chevalley datum and the represented integral short-root carrier
-have the same defining Hopf ideal in `GL₇`. Their point groups are therefore identified without
-changing any matrix. The identification matches both signs of the numbered simple roots and
+The pinned seven-dimensional Chevalley datum and the represented integral short-root carrier have
+the same defining Hopf ideal in $`\operatorname{GL}_7`. Their point groups are therefore identified
+without changing any matrix. The identification matches both signs of the numbered simple roots and
 the full fundamental-weight torus, and commutes with change of coefficient ring and Frobenius.
 
 This comparison retains the integral divided squares of the short-root operators, so it works
@@ -24,20 +26,23 @@ over arbitrary commutative rings, including characteristics two and three and no
 It identifies the datum with the integral toral closure, not with the independently generated
 prime-field carrier and not with the canonical full-weight group.
 
-The inputs are `G2ShortRoot.chevalleyDatum` and
-`G2ShortRoot.IntegralToralClosure.definingIdeal_def`. The comparison uses
-`UniversalEnvelopingAlgebra.kostantToralDefiningIdeal_eq_of_operator_eq` and
-`UniversalEnvelopingAlgebra.kostantRootSubgroupMatrix_eq_of_operator_eq` from
-`Kostant.RootSubgroup.Scheme.OperatorCongr`. Both rely on the coaction comparison
-`UniversalEnvelopingAlgebra.kostantRootSubgroupCoordinateMap_eq_of_operator_eq`.
+The inputs are {name (full := TauCeti.G2ShortRoot.chevalleyDatum)}`G2ShortRoot.chevalleyDatum` and
+{name (full := TauCeti.G2ShortRoot.IntegralToralClosure.definingIdeal_def)}`G2ShortRoot.IntegralToralClosure.definingIdeal_def`.
+The comparison uses
+{name (full := TauCeti.UniversalEnvelopingAlgebra.kostantToralDefiningIdeal_eq_of_operator_eq)}`UniversalEnvelopingAlgebra.kostantToralDefiningIdeal_eq_of_operator_eq`
+and
+{name (full := TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupMatrix_eq_of_operator_eq)}`UniversalEnvelopingAlgebra.kostantRootSubgroupMatrix_eq_of_operator_eq`
+from the module Kostant.RootSubgroup.Scheme.OperatorCongr. Both rely on the coaction comparison
+{name (full := TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupCoordinateMap_eq_of_operator_eq)}`UniversalEnvelopingAlgebra.kostantRootSubgroupCoordinateMap_eq_of_operator_eq`.
 The point interface follows
-`DynkinType.geckChevalleyDatumPointsEquiv` in `Chevalley.Geck.Realization`.
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Chevalley.Geck.Realization")}`TauCeti.DynkinType.geckChevalleyDatumPointsEquiv`
+in the module Chevalley.Geck.Realization.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapters 2–3.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1–2.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, Plate IX.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapters 2–3.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1–2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, Plate IX.
 -/
 
 public section
@@ -66,7 +71,7 @@ private theorem rootOperator_eq (k : Fin G2.rank ⊕ Fin G2.rank) :
     rw [serreRootGenerator_inr, rep_ι_eq_toLinAlgEquiv', rationalSerreRepresentation_serreF]
 
 /-- The pinned G₂ datum and the integral short-root carrier have the same defining Hopf ideal
-inside `GL₇`, with the full weight torus on both sides. -/
+inside $`\operatorname{GL}_7`, with the full weight torus on both sides. -/
 theorem kostantToralDefiningIdeal_chevalleyDatum :
     kostantToralDefiningIdeal (G2.lieBasis valid_G2).rootGenerator
         (G2.lieBasis valid_G2).h chevalleyDatum.representation chevalleyDatum.lattice

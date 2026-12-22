@@ -10,15 +10,19 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Torus
 public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Generated.Basic
 public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.PreservesTensors
 import TauCeti.Algebra.Coalgebra.Subcomodule.Corestrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard representation of the generated short-root type-G2 subgroup
 
-Let `k` be a commutative `𝔽₃`-algebra. The scalar extensions to `k` of the four numbered simple
-root subgroups and of the weight torus of the short-root type-`G₂` carrier over `𝔽₃` generate a
-closed subgroup of `GL₇` over `k`, whose coordinate Hopf algebra is
-`TauCeti.G2ShortRoot.PrimeField.generatedCoordinateHopfAlgebra`. Its standard representation is
-the corestriction of the standard `O(GL₇)`-comodule along the quotient coordinate morphism.
+Let $`k` be a commutative $`\mathbb{F}_3`-algebra. The scalar extensions to $`k` of the four
+numbered simple root subgroups and of the weight torus of the short-root type-$`G_2` carrier over
+$`\mathbb{F}_3` generate a closed subgroup of $`\operatorname{GL}_7` over $`k`, whose coordinate
+Hopf algebra is {name}`TauCeti.G2ShortRoot.PrimeField.generatedCoordinateHopfAlgebra`. Its standard
+representation is the corestriction of the standard $`O(\operatorname{GL}_7)`-comodule along the
+quotient coordinate morphism.
 
 This file proves that the standard representation is faithful, and that it is simple over every
 field of characteristic three. Restricted to the weight torus it is the direct sum of seven
@@ -26,36 +30,37 @@ distinct weight lines, the six short roots and zero, so a subcomodule is spanned
 coordinate vectors it contains. The numbered root subgroups at parameter one then move each
 coordinate vector to its neighbours in the weight string
 
-```text
+```
 2α₁ + α₂,  α₁ + α₂,  α₁,  0,  -α₁,  -(α₁ + α₂),  -(2α₁ + α₂),
 ```
 
-with coefficient one, except for the two steps out of the zero weight along `α₁` and `-α₁`, which
-have coefficient two. Two is a unit in characteristic three, so every coordinate vector is reached
-from every other one. (Over a field of characteristic two the same matrices kill the zero weight
-vector, which then spans a subrepresentation.)
+with coefficient one, except for the two steps out of the zero weight along $`\alpha_1` and
+$`-\alpha_1`, which have coefficient two. Two is a unit in characteristic three, so every coordinate
+vector is reached from every other one. (Over a field of characteristic two the same matrices kill
+the zero weight vector, which then spans a subrepresentation.)
 
 ## Main declarations
 
-* `TauCeti.G2ShortRoot.PrimeField.generatedWeightTorusCoordinateMap`: the weight torus factored
-  through the generated subgroup.
-* `TauCeti.G2ShortRoot.PrimeField.generatedStandardComodule`: its standard comodule on `k⁷`.
-* `TauCeti.G2ShortRoot.PrimeField.isFaithful_generatedStandardComodule`: faithfulness.
-* `TauCeti.G2ShortRoot.PrimeField.rootSubgroupPoints_mulVec_mem`: subcomodules are stable under
-  the numbered root-subgroup points.
-* `TauCeti.G2ShortRoot.PrimeField.generatedTorusCorestrict_eq_ofWeights`: the weight
+* {forward}`TauCeti.G2ShortRoot.PrimeField.generatedWeightTorusCoordinateMap`: the weight torus
+  factored through the generated subgroup.
+* {forward}`TauCeti.G2ShortRoot.PrimeField.generatedStandardComodule`: its standard comodule on
+  $`k^7`.
+* {forward}`TauCeti.G2ShortRoot.PrimeField.isFaithful_generatedStandardComodule`: faithfulness.
+* {forward}`TauCeti.G2ShortRoot.PrimeField.rootSubgroupPoints_mulVec_mem`: subcomodules are stable
+  under the numbered root-subgroup points.
+* {forward}`TauCeti.G2ShortRoot.PrimeField.generatedTorusCorestrict_eq_ofWeights`: the weight
   decomposition under the weight torus.
-* `TauCeti.G2ShortRoot.PrimeField.instIsSimpleOrderGeneratedSubcomodule`: simplicity over a
+* {forward}`TauCeti.G2ShortRoot.PrimeField.instIsSimpleOrderGeneratedSubcomodule`: simplicity over a
   field of characteristic three.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §26.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2 and II.2.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IX.
+* J. E. Humphreys, _Linear Algebraic Groups_, §26.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2 and II.2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IX.
 
-The corestriction and weight-line steps follow the simplicity proof for the type-`E₆` minuscule
-carrier in `TauCeti.Algebra.Lie.E6.Minuscule.StandardComodule`.
+The corestriction and weight-line steps follow the simplicity proof for the type-$`E_6` minuscule
+carrier in {module -checked}`TauCeti.Algebra.Lie.E6.Minuscule.StandardComodule`.
 -/
 
 public section
@@ -72,7 +77,7 @@ section Construction
 variable (k : Type u) [CommRing k] [Algebra (ZMod 3) k]
 
 /-- The weight torus of the generated subgroup, as a coordinate morphism into the coordinate Hopf
-algebra of the rank-two split torus formed directly over `k`. -/
+algebra of the rank-two split torus formed directly over {lean}`k`. -/
 noncomputable def generatedWeightTorusCoordinateMap :
     generatedCoordinateHopfAlgebra k ⟶
       (DiagonalizableGroup.coordinateRing k (SplitTorus.characterGroup (Fin 2))).obj :=
@@ -80,8 +85,8 @@ noncomputable def generatedWeightTorusCoordinateMap :
     (DiagonalizableGroup.baseChangeCoordinateHopfAlgebraIso (ZMod 3) k
       (SplitTorus.characterGroup (Fin 2))).hom
 
-/-- Restricted to the generated subgroup, the weight torus is the scalar extension to `k` of the
-weight-torus coordinate map over `𝔽₃`. -/
+/-- Restricted to the generated subgroup, the weight torus is the scalar extension to {lean}`k` of
+the weight-torus coordinate map over $`\mathbb{F}_3`. -/
 @[reassoc (attr := simp)]
 theorem generatedCoordinateMap_comp_generatedWeightTorusCoordinateMap :
     generatedCoordinateMap k ≫ generatedWeightTorusCoordinateMap k =
@@ -91,7 +96,7 @@ theorem generatedCoordinateMap_comp_generatedWeightTorusCoordinateMap :
     GeneralLinear.weightTorusBaseChangeCoordinateMap_eq ℤ (ZMod 3), Category.assoc,
     GeneralLinear.weightTorusBaseChangeCoordinateMap_def]
 
-/-- The standard right comodule of the generated short-root type-`G₂` subgroup on `k⁷`. -/
+/-- The standard right comodule of the generated short-root type-$`G_2` subgroup on $`k^7`. -/
 @[instance_reducible]
 noncomputable def generatedStandardComodule :
     Comodule k (generatedCoordinateHopfAlgebra k) (Fin 7 → k) :=
@@ -99,14 +104,14 @@ noncomputable def generatedStandardComodule :
 
 attribute [local instance] generatedStandardComodule
 
-/-- **The standard comodule of the generated short-root type-`G₂` subgroup is faithful.** -/
+/-- *The standard comodule of the generated short-root type-$`G_2` subgroup is faithful.* -/
 theorem isFaithful_generatedStandardComodule :
     Comodule.IsFaithful (k := k) (H := generatedCoordinateHopfAlgebra k) (V := Fin 7 → k) :=
   GeneralLinear.isFaithful_corestrictStandardComodule k 7 (generatedCoordinateMap k).hom
     (generatedCoordinateMap_surjective k)
 
-/-- **A subcomodule of the standard comodule of the generated subgroup is stable under every
-numbered root-subgroup point.** -/
+/-- *A subcomodule of the standard comodule of the generated subgroup is stable under every
+numbered root-subgroup point.* -/
 theorem rootSubgroupPoints_mulVec_mem
     (N : Subcomodule k (generatedCoordinateHopfAlgebra k) (Fin 7 → k))
     (j : Fin 2 ⊕ Fin 2) (u : Multiplicative k) {w : Fin 7 → k} (hw : w ∈ N) :
@@ -146,9 +151,9 @@ theorem rootSubgroupPoints_mulVec_mem
     simp [P]
   rwa [hmat] at h
 
-/-- **Restricting the standard comodule of the generated subgroup to the weight torus gives the
-direct sum of the seven distinct weight lines** of the short-root diagram: the coordinate vector
-at `a` spans the weight line of the torus character `weight a`. -/
+/-- *Restricting the standard comodule of the generated subgroup to the weight torus gives the
+direct sum of the seven distinct weight lines* of the short-root diagram: the coordinate vector
+at $`a` spans the weight line of the torus character {forward_lean}`weight a`. -/
 theorem generatedTorusCorestrict_eq_ofWeights :
     Comodule.Corestrict (generatedWeightTorusCoordinateMap k).hom.toCoalgHom =
       Comodule.ofWeights (Pi.basisFun k (Fin 7))
@@ -213,8 +218,9 @@ private theorem single_mem_of_apply_ne_zero
   rw [← Subcomodule.mem_toSubmodule]
   simpa only [inv_smul_smul₀ hb] using hscaled
 
-/-- A root-subgroup point at parameter one moves the coordinate vector at `a` onto that at `b`
-whenever its integral `(b, a)` entry is one or two, both units in characteristic three. -/
+/-- A root-subgroup point at parameter one moves the coordinate vector at {lean}`a` onto that at
+{lean}`b` whenever its integral $`(b, a)` entry is one or two, both units in characteristic three.
+-/
 private theorem single_mem_of_unitRootMatrix
     (N : Subcomodule k (generatedCoordinateHopfAlgebra k) (Fin 7 → k))
     (j : Fin 2 ⊕ Fin 2) {a b : Fin 7}
@@ -274,8 +280,8 @@ private theorem exists_foldl_stringSwap_eq (a : Fin 7) :
   · exact ⟨[0, 1, 2, 3, 4], by decide⟩
   · exact ⟨[0, 1, 2, 3, 4, 5], by decide⟩
 
-/-- **The standard comodule of the generated short-root type-`G₂` subgroup is simple over every
-field of characteristic three.** -/
+/-- *The standard comodule of the generated short-root type-$`G_2` subgroup is simple over every
+field of characteristic three.* -/
 instance instIsSimpleOrderGeneratedSubcomodule :
     IsSimpleOrder (Subcomodule k (generatedCoordinateHopfAlgebra k) (Fin 7 → k)) :=
   Subcomodule.isSimpleOrder_of_corestrict_eq_ofWeights

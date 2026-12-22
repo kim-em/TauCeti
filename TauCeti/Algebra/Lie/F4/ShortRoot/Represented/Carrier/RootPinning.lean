@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Lie.F4.ShortRoot.Represented.Carrier.PointAction
 public import TauCeti.LinearAlgebra.Basis.Basic
 public import TauCeti.Algebra.Lie.F4.ShortRoot.Quotient.Exponential
 
+set_option doc.verso true
+
 /-!
 # Root pinning of the represented F4 quotient comodule
 
@@ -18,8 +20,8 @@ characteristic-two F4 carrier special isogeny.
 
 ## References
 
-* R. Steinberg, *Endomorphisms of linear algebraic groups*, Memoirs AMS 80 (1968), §11.
-* R. W. Carter, *Simple Groups of Lie Type*, §12.3.
+* R. Steinberg, _Endomorphisms of linear algebraic groups_, Memoirs AMS 80 (1968), §11.
+* R. W. Carter, _Simple Groups of Lie Type_, §12.3.
 -/
 
 public section

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.PointsFunctor
 public import TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.ChevalleyRelations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mixed-sign simple-root relations in the characteristic-three G₂ carrier
@@ -21,13 +24,15 @@ These relations transfer to that group scheme only along such an identification.
 
 ## Main results
 
-* `commute_rootSubgroupPoints_inl_inr`: the positive-negative relation at distinct nodes.
-* `commute_rootSubgroupPoints_inr_inl`: the negative-positive relation at distinct nodes.
+* {forward (full := TauCeti.G2ShortRoot.PrimeField.commute_rootSubgroupPoints_inl_inr)}`commute_rootSubgroupPoints_inl_inr`:
+  the positive-negative relation at distinct nodes.
+* {forward (full := TauCeti.G2ShortRoot.PrimeField.commute_rootSubgroupPoints_inr_inl)}`commute_rootSubgroupPoints_inr_inl`:
+  the negative-positive relation at distinct nodes.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§25–26.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§25–26.
 -/
 
 public section

@@ -11,6 +11,8 @@ public import TauCeti.Algebra.Lie.E7.Minuscule.Basic
 public import TauCeti.Algebra.Lie.E7.Minuscule.Root.Coordinates
 public import TauCeti.Algebra.Lie.Matrix.IntegralCast
 
+set_option doc.verso true
+
 /-!
 # Carrier-independent E₇ coroot differentials
 
@@ -22,7 +24,7 @@ carriers both use these calculations.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate VI.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate VI.
 -/
 
 public section

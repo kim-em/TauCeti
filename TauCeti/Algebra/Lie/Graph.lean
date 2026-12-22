@@ -6,27 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Lie.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graphs of Lie algebra homomorphisms
 
 This file packages the graph of a Lie algebra homomorphism as a Lie subalgebra of the product.
-The underlying submodule is `LinearMap.graph`; preservation of the Lie bracket is exactly the
+The underlying submodule is {name}`LinearMap.graph`; preservation of the Lie bracket is exactly the
 condition that the map is a Lie algebra homomorphism.
 
-The API follows Mathlib's `MonoidHom.graph` and Tau Ceti's `MonoidHomClass.graphEquiv`
+The API follows Mathlib's {name (scope := "Mathlib.Algebra.Group.Graph")}`MonoidHom.graph` and Tau
+Ceti's {name (scope := "TauCeti.Topology.Algebra.Group.Graph")}`MonoidHomClass.graphEquiv`
 formalizations for group homomorphisms.
 
 ## Main definitions
 
-* `LieHom.graph`: the graph of a Lie algebra homomorphism as a Lie subalgebra.
-* `LieHom.graphEquiv`: the canonical Lie equivalence from the source to the graph.
+* {forward}`LieHom.graph`: the graph of a Lie algebra homomorphism as a Lie subalgebra.
+* {forward}`LieHom.graphEquiv`: the canonical Lie equivalence from the source to the graph.
 
 ## Main results
 
-* `LieSubalgebra.eq_graph_iff`: recognition by the first projection and coordinate agreement.
-* `LieHom.mem_graph_iff`: membership in the graph is equality with the image.
-* `LieHom.graph_eq_range_prod`: the graph is the range of the product of the identity with the map.
+* {forward}`LieSubalgebra.eq_graph_iff`: recognition by the first projection and coordinate
+  agreement.
+* {forward}`LieHom.mem_graph_iff`: membership in the graph is equality with the image.
+* {forward}`LieHom.graph_eq_range_prod`: the graph is the range of the product of the identity with
+  the map.
 -/
 
 public section
@@ -71,7 +77,7 @@ def graphEquiv (f : L →ₗ⁅R⁆ L₂) : L ≃ₗ⁅R⁆ f.graph where
   left_inv _ := rfl
   right_inv x := Subtype.ext (Prod.ext rfl ((f.mem_graph_iff _).1 x.property).symm)
 
-/-- The canonical equivalence to the graph sends `x` to `(x, f x)`. -/
+/-- The canonical equivalence to the graph sends {lean}`x` to {lean}`(x, f x)`. -/
 @[simp]
 theorem coe_graphEquiv_apply (f : L →ₗ⁅R⁆ L₂) (x : L) :
     (f.graphEquiv x : L × L₂) = (x, f x) := (rfl)

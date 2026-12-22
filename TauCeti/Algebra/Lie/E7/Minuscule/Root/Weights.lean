@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Lie.E7.Minuscule.Root.Differential
 public import TauCeti.Algebra.Lie.E7.Minuscule.Root.Support
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Adjoint.WeightSpace
 
+set_option doc.verso true
+
 /-!
 # Adjoint weights of the numbered E₇ root differentials
 
@@ -26,15 +28,15 @@ of these root lines with the entire weight spaces nor maximality of the torus is
 The carrier is not identified here with an independently pinned simply connected E₇ group.
 
 The differential normalization comes from
-`TauCeti.Algebra.Lie.E7.Minuscule.Root.Differential`. The weight-space argument follows
-`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Root.Space`, using the general closed-subgroup
-weight criterion rather than a computation of the fifty-six by fifty-six matrices.
+{module}`TauCeti.Algebra.Lie.E7.Minuscule.Root.Differential`. The weight-space argument follows
+{module -checked}`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Root.Space`, using the general
+closed-subgroup weight criterion rather than a computation of the fifty-six by fifty-six matrices.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate VI.
-* J. S. Milne, *Algebraic Groups* (2017), §21.1.
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate VI.
+* J. S. Milne, _Algebraic Groups_ (2017), §21.1.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
 -/
 
 public section
@@ -62,7 +64,7 @@ private theorem weightTorus_comp_quotient :
 
 variable [Module.Projective R (Bialgebra.CotangentSpace R (coordinateHopfAlgebra R))]
 
-/-- A cotangent-dual vector of the specialized E₇ carrier has adjoint character `α` exactly
+/-- A cotangent-dual vector of the specialized E₇ carrier has adjoint character {lean}`α` exactly
 when its tangent matrix vanishes at every entry of a different integral weight difference. -/
 theorem mem_adjointWeightSpace_iff (α : Multiplicative (Fin 7 →₀ ℤ))
     (x : Module.Dual R (Bialgebra.CotangentSpace R (coordinateHopfAlgebra R))) :

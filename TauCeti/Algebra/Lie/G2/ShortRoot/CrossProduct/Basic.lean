@@ -7,62 +7,68 @@ module
 
 public import TauCeti.Algebra.Lie.G2.ShortRoot.Basic
 public import TauCeti.LinearAlgebra.Matrix.Alternating.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The type-G2 cross product
 
-The seven-dimensional module of type `G₂` carries an invariant alternating multiplication, the
-*cross product*, together with an invariant symmetric bilinear form. This file writes down the
+The seven-dimensional module of type $`G_2` carries an invariant alternating multiplication, the
+_cross product_, together with an invariant symmetric bilinear form. This file writes down the
 cross product and the invariant form of the dual module in the weight basis of
-`TauCeti.Algebra.Lie.G2.ShortRoot.Basic`, says what it is for a matrix to preserve the cross
+{module}`TauCeti.Algebra.Lie.G2.ShortRoot.Basic`, says what it is for a matrix to preserve the cross
 product, and records the contraction of an alternating matrix against it.
 
 The dual form is the one that appears in the applications, because they transport alternating
-matrices by congruence `W ↦ g W gᵀ`: what such an argument needs is the matrix `B` with
-`g B gᵀ = B`, which is the Gram matrix of the induced form on the dual module, not of the form on
-the module itself. For an invertible `g` the two conditions are equivalent, since `gᵀ G g = G` is
-the same as `g G⁻¹ gᵀ = G⁻¹`; the congruence form is stated because it is what the proofs use and
-because it does not assume invertibility.
+matrices by congruence $`W \mapsto g W g^T`: what such an argument needs is the matrix $`B` with
+$`g B g^T = B`, which is the Gram matrix of the induced form on the dual module, not of the form on
+the module itself. For an invertible $`g` the two conditions are equivalent, since $`g^T G g = G` is
+the same as $`g G^{-1} g^T = G^{-1}`; the congruence form is stated because it is what the proofs
+use and because it does not assume invertibility.
 
-Read on alternating matrices, congruence `W ↦ g W gᵀ` is the exterior square of `g`. Away from
-characteristic two, the contraction kernel identifies the copy of the Lie algebra inside the
-alternating matrices. It is stable under congruence because `g` preserves the cross product. In
-characteristic three, the span of `crossBivector` is its short-root ideal and is stable when `g`
-also fixes the invariant dual form. These facts drive the multiplicativity of the special isogeny;
-the isogeny itself appears downstream, in
-`TauCeti.Algebra.Lie.G2.ShortRoot.IsogenyMultiplicative`.
+Read on alternating matrices, congruence $`W \mapsto g W g^T` is the exterior square of $`g`. Away
+from characteristic two, the contraction kernel identifies the copy of the Lie algebra inside the
+alternating matrices. It is stable under congruence because $`g` preserves the cross product. In
+characteristic three, the span of
+{forward (full := TauCeti.G2ShortRoot.crossBivector)}`crossBivector` is its short-root ideal and is
+stable when $`g` also fixes the invariant dual form. These facts drive the multiplicativity of the
+special isogeny; the isogeny itself appears downstream, in
+{module -checked}`TauCeti.Algebra.Lie.G2.ShortRoot.IsogenyMultiplicative`.
 
 ## Main definitions
 
-* `TauCeti.G2ShortRoot.crossOperator` and `TauCeti.G2ShortRoot.invariantDualForm`: the cross
-  product, and the invariant symmetric form of the dual module, in the weight basis, with their
-  tables `TauCeti.G2ShortRoot.crossOperator_def` and `TauCeti.G2ShortRoot.invariantDualForm_def`.
-* `TauCeti.G2ShortRoot.crossBivector`: the cross-product operators transported by the invariant
-  dual form, alternating matrices that span the short-root ideal in characteristic three.
-* `Matrix.PreservesG2Cross`: multiplicativity of a matrix for the cross product.
-* `Matrix.g2CrossMap`: the contraction of a matrix against the cross product, as a linear map.
+* {forward}`TauCeti.G2ShortRoot.crossOperator` and {forward}`TauCeti.G2ShortRoot.invariantDualForm`:
+  the cross product, and the invariant symmetric form of the dual module, in the weight basis, with
+  their tables {forward}`TauCeti.G2ShortRoot.crossOperator_def` and
+  {forward}`TauCeti.G2ShortRoot.invariantDualForm_def`.
+* {forward}`TauCeti.G2ShortRoot.crossBivector`: the cross-product operators transported by the
+  invariant dual form, alternating matrices that span the short-root ideal in characteristic three.
+* {forward}`Matrix.PreservesG2Cross`: multiplicativity of a matrix for the cross product.
+* {forward}`Matrix.g2CrossMap`: the contraction of a matrix against the cross product, as a linear
+  map.
 
 ## Main results
 
-* `Matrix.preservesG2Cross_one` and `Matrix.PreservesG2Cross.mul`: the matrices preserving the
-  cross product are closed under multiplication and contain the identity.
-* `Matrix.PreservesG2Cross.map` and `TauCeti.G2ShortRoot.preservesDualForm_map`: both invariance
-  conditions transport along any ring homomorphism.
-* `Matrix.g2CrossMap_mul_mul_transpose`: a matrix preserving the cross product intertwines the
-  congruence action on alternating matrices with its tautological action on vectors.
-* `Matrix.g2CrossMap_rankTwo`: contraction of `u vᵀ - v uᵀ` is twice `u × v`.
-* `Matrix.coordinates_of_g2CrossMap_eq_zero`: the seven coordinate equations of a matrix killed by
-  the contraction.
-* `TauCeti.G2ShortRoot.mul_crossBivector_mul_transpose`: stability of the short-root span under
-  congruence.
-* `Matrix.g2CrossMap_crossBivector`: in characteristic three the short-root matrices lie in the
-  kernel of the contraction.
+* {forward}`Matrix.preservesG2Cross_one` and {forward}`Matrix.PreservesG2Cross.mul`: the matrices
+  preserving the cross product are closed under multiplication and contain the identity.
+* {forward}`Matrix.PreservesG2Cross.map` and {forward}`TauCeti.G2ShortRoot.preservesDualForm_map`:
+  both invariance conditions transport along any ring homomorphism.
+* {forward}`Matrix.g2CrossMap_mul_mul_transpose`: a matrix preserving the cross product intertwines
+  the congruence action on alternating matrices with its tautological action on vectors.
+* {forward}`Matrix.g2CrossMap_rankTwo`: contraction of $`u v^T - v u^T` is twice $`u \times v`.
+* {forward}`Matrix.coordinates_of_g2CrossMap_eq_zero`: the seven coordinate equations of a matrix
+  killed by the contraction.
+* {forward}`TauCeti.G2ShortRoot.mul_crossBivector_mul_transpose`: stability of the short-root span
+  under congruence.
+* {forward}`Matrix.g2CrossMap_crossBivector`: in characteristic three the short-root matrices lie in
+  the kernel of the contraction.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §§12.3 and 13.4.
-* S. Garibaldi and R. M. Guralnick, *Simple groups stabilizing polynomials*, Forum of Mathematics
-  Pi **3** (2015), §6, for the cross product and the short-root ideal in characteristic three.
+* R. W. Carter, _Simple Groups of Lie Type_, §§12.3 and 13.4.
+* S. Garibaldi and R. M. Guralnick, _Simple groups stabilizing polynomials_, Forum of Mathematics
+  Pi *3* (2015), §6, for the cross product and the short-root ideal in characteristic three.
 * The coordinate cross-product and invariant-form development was adapted from the earlier closed
   [Tau Ceti PR #6708](https://github.com/TauCetiProject/TauCeti/pull/6708).
 -/
@@ -77,9 +83,10 @@ namespace TauCeti.G2ShortRoot
 
 variable {R : Type u} [CommRing R]
 
-/-- The seven matrices of the invariant cross product of the seven-dimensional module of type `G₂`,
-in the weight basis of `TauCeti.Algebra.Lie.G2.ShortRoot.Basic`: `crossOperator k` is the operator
-`v ↦ e_k × v` of the alternating multiplication the Lie algebra acts on by derivations. -/
+/-- The seven matrices of the invariant cross product of the seven-dimensional module of type
+$`G_2`, in the weight basis of {Lean.Doc.module}`TauCeti.Algebra.Lie.G2.ShortRoot.Basic`:
+{forward_lean}`crossOperator k` is the operator $`v \mapsto e_k \times v` of the alternating
+multiplication the Lie algebra acts on by derivations. -/
 def crossOperator : Fin 7 → Matrix (Fin 7) (Fin 7) ℤ :=
   ![!![0, 0, 0, -2, 0, 0, 0;
       0, 0, 0, 0, -2, 0, 0;
@@ -135,7 +142,7 @@ def crossOperator : Fin 7 → Matrix (Fin 7) (Fin 7) ℤ :=
 induced on the dual of the seven-dimensional module. Equivalently it is the invariant symmetric
 tensor in the module tensored with itself, the inverse of the Gram matrix of the invariant form on
 the module itself, taken primitive over the integers. It pairs the coordinate of a weight with the
-coordinate of its negative, and a matrix preserves it by the congruence `g B gᵀ = B`. -/
+coordinate of its negative, and a matrix preserves it by the congruence $`g B g^T = B`. -/
 def invariantDualForm : Matrix (Fin 7) (Fin 7) ℤ :=
   !![0, 0, 0, 0, 0, 0, 2;
     0, 0, 0, 0, 0, -2, 0;
@@ -145,8 +152,8 @@ def invariantDualForm : Matrix (Fin 7) (Fin 7) ℤ :=
     0, -2, 0, 0, 0, 0, 0;
     2, 0, 0, 0, 0, 0, 0]
 
-/-- **The table of the cross-product operators**, the defining equation of
-`TauCeti.G2ShortRoot.crossOperator`. -/
+/-- *The table of the cross-product operators*, the defining equation of
+{name}`TauCeti.G2ShortRoot.crossOperator`. -/
 theorem crossOperator_def :
     crossOperator =
     ![!![0, 0, 0, -2, 0, 0, 0;
@@ -199,8 +206,8 @@ theorem crossOperator_def :
         0, 0, 2, 0, 0, 0, 0;
         0, 0, 0, 2, 0, 0, 0]] := (rfl)
 
-/-- **The table of the invariant dual form**, the defining equation of
-`TauCeti.G2ShortRoot.invariantDualForm`. -/
+/-- *The table of the invariant dual form*, the defining equation of
+{name}`TauCeti.G2ShortRoot.invariantDualForm`. -/
 theorem invariantDualForm_def :
     invariantDualForm =
     !![0, 0, 0, 0, 0, 0, 2;
@@ -224,13 +231,13 @@ theorem weight_add_eq_zero_of_invariantDualForm_ne_zero (i j : Fin 7)
   fin_cases i <;> fin_cases j <;>
     norm_num [invariantDualForm_def] at h <;> decide
 
-/-- The seven matrices `crossOperator a * invariantDualForm`, the cross-product operators
+/-- The seven matrices {lean}`crossOperator a * invariantDualForm`, the cross-product operators
 transported by the invariant dual form. They are alternating, and in characteristic three they
 span the short-root ideal of the Lie algebra, read inside the alternating matrices. -/
 def crossBivector (a : Fin 7) : Matrix (Fin 7) (Fin 7) ℤ :=
   crossOperator a * invariantDualForm
 
-/-- **The entries of the transported cross-product operators**, computed once from the two tables
+/-- *The entries of the transported cross-product operators*, computed once from the two tables
 so that a coordinate argument does not recompute a matrix product for every entry it reads. -/
 theorem crossBivector_eq :
     crossBivector =
@@ -287,15 +294,15 @@ theorem crossBivector_eq :
   decide +kernel
 
 /-- Transporting a cross-product operator by the invariant dual form gives the corresponding
-alternating matrix. This is the defining equation of `TauCeti.G2ShortRoot.crossBivector`, stated
-because the module system hides the body from a consumer. -/
+alternating matrix. This is the defining equation of {name}`TauCeti.G2ShortRoot.crossBivector`,
+stated because the module system hides the body from a consumer. -/
 theorem crossBivector_def (a : Fin 7) :
     crossOperator a * invariantDualForm = crossBivector a := by
   rw [crossBivector]
 
-/-- A matrix **preserves the cross product** when it is multiplicative for it,
-`g (u × v) = (g u) × (g v)`, written as one matrix identity for each basis vector of the first
-argument. -/
+/-- A matrix *preserves the cross product* when it is multiplicative for it,
+$`g (u \times v) = (g u) \times (g v)`, written as one matrix identity for each basis vector of the
+first argument. -/
 def _root_.Matrix.PreservesG2Cross (g : Matrix (Fin 7) (Fin 7) R) : Prop :=
   ∀ k, g * (crossOperator k).map (Int.cast : ℤ → R) =
     (∑ a, g a k • (crossOperator a).map (Int.cast : ℤ → R)) * g
@@ -314,7 +321,7 @@ theorem _root_.Matrix.preservesG2Cross_one :
   · exact fun b _ hb => by rw [Matrix.one_apply_ne hb, zero_smul]
   · exact fun hk => absurd (Finset.mem_univ k) hk
 
-/-- **Matrices preserving the cross product are closed under multiplication.** -/
+/-- *Matrices preserving the cross product are closed under multiplication.* -/
 theorem _root_.Matrix.PreservesG2Cross.mul {g h : Matrix (Fin 7) (Fin 7) R}
     (hg : PreservesG2Cross g) (hh : PreservesG2Cross h) : PreservesG2Cross (g * h) := fun k => by
   have hsum : ∀ a : Fin 7, g * (crossOperator a).map (Int.cast : ℤ → R) * h =
@@ -338,7 +345,7 @@ theorem _root_.Matrix.PreservesG2Cross.mul {g h : Matrix (Fin 7) (Fin 7) R}
         exact congrArg (fun c : R => c • (crossOperator b).map (Int.cast : ℤ → R) * (g * h))
           (Finset.sum_congr rfl fun a _ => mul_comm _ _)
 
-/-- Preserving the type-`G₂` cross product is inherited by the image of a matrix under a ring
+/-- Preserving the type-$`G_2` cross product is inherited by the image of a matrix under a ring
 homomorphism. -/
 theorem _root_.Matrix.PreservesG2Cross.map {S : Type*} [CommRing S] (f : R →+* S)
     {g : Matrix (Fin 7) (Fin 7) R} (hg : PreservesG2Cross g) : PreservesG2Cross (g.map f) := by
@@ -371,9 +378,10 @@ theorem preservesDualForm_map {S T : Type*} [Ring S] [Ring T] (f : S →+* T)
   simp only [Matrix.map_mul, Matrix.transpose_map] at himg
   rwa [hform] at himg
 
-/-- **The span of the alternating matrices `crossBivector` is stable under congruence.** A matrix
-preserving the cross product and fixing the invariant dual form by congruence sends the `k`-th
-one to the combination of all of them with coefficients the entries `g a k` of column `k`. -/
+/-- *The span of the alternating matrices {name}`crossBivector` is stable under congruence.* A
+matrix preserving the cross product and fixing the invariant dual form by congruence sends the
+{lean}`k`-th one to the combination of all of them with coefficients the entries $`g(a, k)` of
+column {lean}`k`. -/
 theorem mul_crossBivector_mul_transpose {g : Matrix (Fin 7) (Fin 7) R} (hg : PreservesG2Cross g)
     (hB : g * invariantDualForm.map (Int.cast : ℤ → R) * gᵀ =
       invariantDualForm.map (Int.cast : ℤ → R))
@@ -394,10 +402,11 @@ theorem mul_crossBivector_mul_transpose {g : Matrix (Fin 7) (Fin 7) R} (hg : Pre
         rw [hB, Finset.sum_mul]
         exact Finset.sum_congr rfl fun a _ => by rw [smul_mul_assoc, hmap a]
 
-/-- The cross product contracted against a matrix: the `m`-th coordinate of `g2CrossMap W` pairs `W`
-with the `m`-th row of the cross-product operators. It reads the cross product on the exterior
-square up to a factor of two, `g2CrossMap (u vᵀ - v uᵀ) = 2 (u × v)`, the two counting the two
-orderings of the double contraction. -/
+/-- The cross product contracted against a matrix: the $`m`-th coordinate of
+{name}`Matrix.g2CrossMap` applied to $`W` pairs $`W` with the $`m`-th row of the cross-product
+operators. It reads the cross product on the exterior square up to a factor of two,
+$`\operatorname{g2CrossMap}(u v^T - v u^T) = 2 (u \times v)`, the two counting the two orderings of
+the double contraction. -/
 def _root_.Matrix.g2CrossMap : Matrix (Fin 7) (Fin 7) R →ₗ[R] Fin 7 → R where
   toFun W m := ∑ k, ((crossOperator k).map (Int.cast : ℤ → R) * Wᵀ) m k
   map_add' W V := by
@@ -425,8 +434,8 @@ theorem _root_.Matrix.g2CrossMap_map (W : Matrix (Fin 7) (Fin 7) ℤ) (m : Fin 7
   rw [g2CrossMap_def, g2CrossMap_def, Int.cast_sum]
   exact Finset.sum_congr rfl fun k _ => by rw [key k, Matrix.map_apply]
 
-/-- **In characteristic three the matrices spanning the short-root ideal lie in the kernel of the
-contraction**: over the integers their contractions are divisible by three. -/
+/-- *In characteristic three the matrices spanning the short-root ideal lie in the kernel of the
+contraction*: over the integers their contractions are divisible by three. -/
 @[simp]
 theorem _root_.Matrix.g2CrossMap_crossBivector [CharP R 3] (a m : Fin 7) :
     g2CrossMap ((crossBivector a).map (Int.cast : ℤ → R)) m = 0 := by
@@ -434,7 +443,7 @@ theorem _root_.Matrix.g2CrossMap_crossBivector [CharP R 3] (a m : Fin 7) :
   revert a m
   decide +kernel
 
-/-- **The contraction is equivariant.** A matrix preserving the cross product intertwines its
+/-- *The contraction is equivariant.* A matrix preserving the cross product intertwines its
 congruence action on alternating matrices with its tautological action on vectors. -/
 theorem _root_.Matrix.g2CrossMap_mul_mul_transpose {g : Matrix (Fin 7) (Fin 7) R}
     (hg : PreservesG2Cross g) (W : Matrix (Fin 7) (Fin 7) R) (m : Fin 7) :
@@ -479,8 +488,8 @@ theorem _root_.Matrix.g2CrossMap_apply (W : Matrix (Fin 7) (Fin 7) R) (m : Fin 7
     rw [Matrix.mul_apply]
     exact Finset.sum_congr rfl fun l _ => by rw [Matrix.map_apply, Matrix.transpose_apply]
 
-/-- **The contraction of a rank-two alternating matrix is twice the cross product.** The cross
-product `u × v` is written through `crossOperator`, avoiding a second public definition of the
+/-- *The contraction of a rank-two alternating matrix is twice the cross product.* The cross product
+$`u \times v` is written through {name}`crossOperator`, avoiding a second public definition of the
 same bilinear operation. -/
 theorem _root_.Matrix.g2CrossMap_rankTwo (u v : Fin 7 → R) (m : Fin 7) :
     g2CrossMap (Matrix.of fun i j => u i * v j - v i * u j) m =
@@ -490,7 +499,8 @@ theorem _root_.Matrix.g2CrossMap_rankTwo (u v : Fin 7 → R) (m : Fin 7) :
   fin_cases m <;> simp [Fin.sum_univ_seven, crossOperator] <;> ring
 
 /-- The seven coordinates of a matrix killed by the cross-product contraction: each of the seven
-equations `g2CrossMap W m = 0` written out through the table `crossOperator_def`. -/
+equations $`\operatorname{g2CrossMap}(W, m) = 0` written out through the table
+{name}`crossOperator_def`. -/
 theorem _root_.Matrix.coordinates_of_g2CrossMap_eq_zero {W : Matrix (Fin 7) (Fin 7) R}
     (hc : ∀ m, g2CrossMap W m = 0) :
     2 * (W 1 2 - W 2 1 + W 3 0 - W 0 3) = 0 ∧
@@ -517,14 +527,14 @@ theorem _root_.Matrix.coordinates_of_g2CrossMap_eq_zero {W : Matrix (Fin 7) (Fin
     by linear_combination e3, by linear_combination e4, by linear_combination e5,
     by linear_combination e6⟩
 
-/-- **The matrices `crossBivector` are alternating** over any commutative ring. -/
+/-- *The matrices {name}`crossBivector` are alternating* over any commutative ring. -/
 @[simp]
 theorem transpose_crossBivector_map (l : Fin 7) :
     ((crossBivector l).map (Int.cast : ℤ → R))ᵀ = -(crossBivector l).map (Int.cast : ℤ → R) :=
   Matrix.transpose_map_of_transpose_eq_neg (Int.castRingHom R)
     (by revert l; decide +kernel)
 
-/-- The matrices `crossBivector` have zero diagonal. -/
+/-- The matrices {name}`crossBivector` have zero diagonal. -/
 @[simp]
 theorem crossBivector_apply_self (l a : Fin 7) : crossBivector l a a = 0 := by
   revert l a

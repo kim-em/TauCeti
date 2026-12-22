@@ -8,78 +8,87 @@ module
 public import TauCeti.Algebra.Lie.Current.LeftIdeal
 public import TauCeti.Algebra.Lie.Current.SmoothAction
 public import TauCeti.Algebra.Vertex.VertexOperator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Current fields on smooth modules
 
-Let `σ` be a smooth action of the formal currents `L((t)) = R⸨X⸩ ⊗[R] L` on a module `M`
-(`TauCeti.CurrentAlgebra.IsSmooth`): every vector is killed by the currents of some order. For
-`x : L` write `xₙ = x ⊗ tⁿ` for its modes. The *current field* of `x` is the formal series
+Let $`\sigma` be a smooth action of the formal currents $`L((t)) = R((X)) \otimes_R L` on a module
+$`M` ({name}`TauCeti.CurrentAlgebra.IsSmooth`): every vector is killed by the currents of some
+order. For $`x : L` write $`x_n = x \otimes t^n` for its modes. The _current field_ of $`x` is the
+formal series
 
-`J^x(z) = ∑ₙ σ(xₙ) z^{-n-1}`,
+$`J^x(z) = \sum_n \sigma(x_n) z^{-n-1}`,
 
-a vertex operator on `M` in the sense of Mathlib's `VertexOperator`
-(`TauCeti.CurrentAlgebra.currentField`): its normalized coefficients are `J^x[[n]] = σ(xₙ)`. It is a
-field because smoothness gives, for each vector `m`, a cutoff `N` with `σ(xₙ) m = 0` for all `x`
-and all `n ≥ N`. The current field depends linearly on `x`.
+a vertex operator on $`M` in the sense of Mathlib's {name}`VertexOperator`
+({forward}`TauCeti.CurrentAlgebra.currentField`): its normalized coefficients are
+$`J^x[[n]] = \sigma(x_n)`. It is a field because smoothness gives, for each vector $`m`, a cutoff
+$`N` with $`\sigma(x_n) m = 0` for all $`x` and all $`n \ge N`. The current field depends linearly
+on $`x`.
 
-Suppose now that `σ` satisfies the commutator relations of the residue central extension of a
-bilinear form `Φ` at the central value `a`,
+Suppose now that $`\sigma` satisfies the commutator relations of the residue central extension of a
+bilinear form $`\Phi` at the central value $`a`,
 
-`[σ u, σ v] = σ ⁅u, v⁆ + a Res(u dv)`,
+$`[\sigma(u), \sigma(v)] = \sigma([u, v]) + a \operatorname{Res}(u \, dv)`,
 
-which are the relations defining the modules over `U(ĝ) / (ι K - a)`
-(`TauCeti.CurrentAlgebra.liftOfCurrents`). On modes the residue `Res(tᵐ d tⁿ)` is `n` if
-`m + n = 0` and `0` otherwise, so the coefficients of current fields satisfy
+which are the relations defining the modules over $`U(\hat{g}) / (\iota K - a)`
+({name}`TauCeti.CurrentAlgebra.liftOfCurrents`). On modes the residue
+$`\operatorname{Res}(t^m d t^n)` is $`n` if $`m + n = 0` and $`0` otherwise, so the coefficients of
+current fields satisfy
 
-`[J^x[[m]], J^y[[n]]] = J^{⁅x, y⁆}[[m + n]] + a n δ_{m + n, 0} Φ(x, y)`
+$`[J^x[[m]], J^y[[n]]] = J^{[x, y]}[[m + n]] + a n \delta_{m + n, 0} \Phi(x, y)`
 
-(`TauCeti.CurrentAlgebra.ncoeff_currentField_mul_sub_mul`). With the affine level form `κ = -Φ`
-this is the familiar relation `[xₘ, yₙ] = [x, y]ₘ₊ₙ + m κ(x, y) δ_{m + n, 0} K` with `K = a`.
-Equivalently, as formal distributions,
+({forward}`TauCeti.CurrentAlgebra.ncoeff_currentField_mul_sub_mul`). With the affine level form
+$`\kappa = -\Phi` this is the familiar relation
+$`[x_m, y_n] = [x, y]_{m+n} + m \kappa(x, y) \delta_{m + n, 0} K` with $`K = a`. Equivalently, as
+formal distributions,
 
-`[J^x(z), J^y(w)] = J^{⁅x, y⁆}(w) δ(z - w) - a Φ(x, y) ∂_w δ(z - w)`,
+$`[J^x(z), J^y(w)] = J^{[x, y]}(w) \delta(z - w) - a \Phi(x, y) \partial_w \delta(z - w)`,
 
-which is killed by `(z - w)²`: any two current fields are mutually local of order `2`
-(`TauCeti.CurrentAlgebra.isLocalOfOrder_currentField`), in the coefficientwise sense of
-`VertexOperator.IsLocalOfOrder`.
+which is killed by $`(z - w)^2`: any two current fields are mutually local of order $`2`
+({forward}`TauCeti.CurrentAlgebra.isLocalOfOrder_currentField`), in the coefficientwise sense of
+{name}`VertexOperator.IsLocalOfOrder`.
 
-The commutator relations hold for the action `TauCeti.CurrentAlgebra.envelopingAction` of the
-current generators on any module over `U(ĝ) / (ι K - a)`, and smoothness of this action is
-smoothness of the module for the left ideals `I_N` of high-order currents
-(`TauCeti.CurrentAlgebra.isSmooth_envelopingAction_iff`). So every smooth module at a fixed level,
-for example each quotient `U / I_N`, carries mutually local current fields. The modes of the current
-fields generate the action of `U(ĝ) / (ι K - a)`: an `R`-submodule of a smooth module which is
-stable under every mode `J^x[[n]]` is stable under the whole algebra
-(`TauCeti.CurrentAlgebra.smul_mem_of_forall_ncoeff_currentField_apply_mem`), because the
+The commutator relations hold for the action {name}`TauCeti.CurrentAlgebra.envelopingAction` of the
+current generators on any module over $`U(\hat{g}) / (\iota K - a)`, and smoothness of this action
+is smoothness of the module for the left ideals $`I_N` of high-order currents
+({forward}`TauCeti.CurrentAlgebra.isSmooth_envelopingAction_iff`). So every smooth module at a fixed
+level, for example each quotient $`U / I_N`, carries mutually local current fields. The modes of the
+current fields generate the action of $`U(\hat{g}) / (\iota K - a)`: an $`R`-submodule of a smooth
+module which is stable under every mode $`J^x[[n]]` is stable under the whole algebra
+({forward}`TauCeti.CurrentAlgebra.smul_mem_of_forall_ncoeff_currentField_apply_mem`), because the
 high-order part of a current kills each vector and the rest is a finite sum of modes. No finiteness
-of `L` and no topology are used: each coefficient of each field applied to a vector is a single
+of $`L` and no topology are used: each coefficient of each field applied to a vector is a single
 operator.
 
 ## Main definitions
 
-* `TauCeti.CurrentAlgebra.currentField`: the current field `J^x(z)` of a smooth action.
+* {forward}`TauCeti.CurrentAlgebra.currentField`: the current field $`J^x(z)` of a smooth action.
 
 ## Main results
 
-* `TauCeti.CurrentAlgebra.ncoeff_currentField`: the coefficients of `J^x(z)` are the modes of `x`.
-* `TauCeti.CurrentAlgebra.exists_forall_ncoeff_currentField_apply_eq_zero`: the fields are
-  truncated uniformly in `x`.
-* `TauCeti.CurrentAlgebra.ncoeff_currentField_mul_sub_mul`: the commutator formula.
-* `TauCeti.CurrentAlgebra.isLocalOfOrder_currentField`: current fields are mutually local of
-  order `2`.
-* `TauCeti.CurrentAlgebra.smul_mem_of_forall_ncoeff_currentField_apply_mem`: a submodule stable
-  under all modes of the current fields is stable under `U(ĝ) / (ι K - a)`.
+* {forward}`TauCeti.CurrentAlgebra.ncoeff_currentField`: the coefficients of $`J^x(z)` are the modes
+  of $`x`.
+* {forward}`TauCeti.CurrentAlgebra.exists_forall_ncoeff_currentField_apply_eq_zero`: the fields are
+  truncated uniformly in $`x`.
+* {forward}`TauCeti.CurrentAlgebra.ncoeff_currentField_mul_sub_mul`: the commutator formula.
+* {forward}`TauCeti.CurrentAlgebra.isLocalOfOrder_currentField`: current fields are mutually local
+  of order $`2`.
+* {forward}`TauCeti.CurrentAlgebra.smul_mem_of_forall_ncoeff_currentField_apply_mem`: a submodule
+  stable under all modes of the current fields is stable under $`U(\hat{g}) / (\iota K - a)`.
 
 ## References
 
-* E. Frenkel, D. Ben-Zvi, *Vertex Algebras and Algebraic Curves*, 2nd ed., §2.4, for the current
+* E. Frenkel, D. Ben-Zvi, _Vertex Algebras and Algebraic Curves_, 2nd ed., §2.4, for the current
   fields of an affine Kac--Moody algebra and their locality.
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, §2.2 and §3.1.
-* V. Kac, *Vertex Algebras for Beginners*, 2nd ed., §2.5.
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, §2.2 and §3.1.
+* V. Kac, _Vertex Algebras for Beginners_, 2nd ed., §2.5.
 * S. Carnahan, leanprover-community/mathlib4#25822, a prospective Mathlib development of vertex
-  algebras, which sketches the affine vertex operator `of_coeff fun n v => x t^n • v` built here
-  as `TauCeti.CurrentAlgebra.currentField` and states that these fields are mutually local.
+  algebras, which sketches the affine vertex operator {name}`VertexOperator.of_coeff` applied to the
+  coefficients $`n, v \mapsto x t^n \cdot v` built here as
+  {forward}`TauCeti.CurrentAlgebra.currentField` and states that these fields are mutually local.
 -/
 
 public section
@@ -103,14 +112,14 @@ variable (σ : currentAlgebra R L →ₗ[R] Module.End R M) (hσ : IsSmooth σ)
 include hσ
 
 /-- A smooth action kills every vector by all modes of large order, uniformly in the element of
-`L`. -/
+{lean}`L`. -/
 private theorem exists_forall_apply_single_tmul_eq_zero (m : M) :
     ∃ N : ℤ, ∀ x : L, ∀ n, N ≤ n → σ (HahnSeries.single n 1 ⊗ₜ x) m = 0 := by
   obtain ⟨N, hN⟩ := isSmooth_iff.1 hσ m
   exact ⟨N, fun x n hn ↦ hN _ (single_tmul_mem_orderSubmodule R L hn 1 x)⟩
 
-/-- The coefficients `z^k ↦ σ(x_{-k-1})` of a current field have support bounded below at each
-vector. -/
+/-- The coefficients $`z^k \mapsto \sigma(x_{-k-1})` of a current field have support bounded below
+at each vector. -/
 private theorem bddBelow_support_apply_single_tmul (x : L) (m : M) :
     BddBelow (Function.support fun k : ℤ ↦ σ (HahnSeries.single (-k - 1) 1 ⊗ₜ x) m) := by
   obtain ⟨N, hN⟩ := exists_forall_apply_single_tmul_eq_zero σ hσ m
@@ -118,9 +127,9 @@ private theorem bddBelow_support_apply_single_tmul (x : L) (m : M) :
   by_contra! h
   exact hk (hN x _ (by lia))
 
-/-- The **current field** `J^x(z) = ∑ₙ σ(xₙ) z^{-n-1}` of `x : L` for a smooth action `σ` of the
-formal currents, where `xₙ = x ⊗ tⁿ`. Its normalized coefficients are `J^x[[n]] = σ(xₙ)`
-(`TauCeti.CurrentAlgebra.ncoeff_currentField`). -/
+/-- The *current field* $`J^x(z) = \sum_n \sigma(x_n) z^{-n-1}` of $`x : L` for a smooth action
+{lean}`σ` of the formal currents, where $`x_n = x \otimes t^n`. Its normalized coefficients are
+$`J^x[[n]] = \sigma(x_n)` ({forward}`TauCeti.CurrentAlgebra.ncoeff_currentField`). -/
 def currentField : L →ₗ[R] VertexOperator R M where
   toFun x := VertexOperator.of_coeff (fun k ↦ σ (HahnSeries.single (-k - 1) 1 ⊗ₜ x))
     (bddBelow_support_apply_single_tmul σ hσ x)
@@ -129,14 +138,15 @@ def currentField : L →ₗ[R] VertexOperator R M where
   map_smul' r x := VertexOperator.ext_ncoeff fun n ↦ by
     simp [TensorProduct.tmul_smul]
 
-/-- The normalized coefficients of the current field of `x` are the modes `xₙ = x ⊗ tⁿ`. -/
+/-- The normalized coefficients of the current field of {lean}`x` are the modes
+$`x_n = x \otimes t^n`. -/
 @[simp]
 theorem ncoeff_currentField (x : L) (n : ℤ) :
     (currentField σ hσ x)[[n]] = σ (HahnSeries.single n 1 ⊗ₜ x) := by
   simp [currentField]
 
-/-- **Truncation.** For each vector `m` there is a cutoff `N` such that `J^x[[n]] m = 0` for every
-`x` and every `n ≥ N`. -/
+/-- *Truncation.* For each vector {lean}`m` there is a cutoff $`N` such that $`J^x[[n]] m = 0` for
+every $`x` and every $`n \ge N`. -/
 theorem exists_forall_ncoeff_currentField_apply_eq_zero (m : M) :
     ∃ N : ℤ, ∀ x : L, ∀ n, N ≤ n → ((currentField σ hσ x)[[n]]) m = 0 := by
   simpa using exists_forall_apply_single_tmul_eq_zero σ hσ m
@@ -165,9 +175,9 @@ variable (Φ : LinearMap.BilinForm R L) (a : R) {σ : currentAlgebra R L →ₗ[
     σ ⁅u, v⁆ + algebraMap R (Module.End R M) (a * residuePairing R L Φ u v))
 
 include hσc in
-/-- **The commutator formula.** If `σ` satisfies the commutator relations of the residue central
-extension of `Φ` at the central value `a`, then
-`[J^x[[m]], J^y[[n]]] = J^{⁅x, y⁆}[[m + n]] + a n δ_{m + n, 0} Φ(x, y)`. -/
+/-- *The commutator formula.* If {lean}`σ` satisfies the commutator relations of the residue central
+extension of {lean}`Φ` at the central value {lean}`a`, then
+$`[J^x[[m]], J^y[[n]]] = J^{[x, y]}[[m + n]] + a n \delta_{m + n, 0} \Phi(x, y)`. -/
 theorem ncoeff_currentField_mul_sub_mul (x y : L) (m n : ℤ) :
     (currentField σ hσ x)[[m]] * (currentField σ hσ y)[[n]] -
         (currentField σ hσ y)[[n]] * (currentField σ hσ x)[[m]] =
@@ -179,8 +189,8 @@ theorem ncoeff_currentField_mul_sub_mul (x y : L) (m n : ℤ) :
   split_ifs <;> simp [mul_assoc]
 
 include hσc in
-/-- **Locality.** If `σ` satisfies the commutator relations of a residue central extension, then
-any two current fields are mutually local of order `2`: `(z - w)² [J^x(z), J^y(w)] = 0`. -/
+/-- *Locality.* If {lean}`σ` satisfies the commutator relations of a residue central extension, then
+any two current fields are mutually local of order $`2`: $`(z - w)^2 [J^x(z), J^y(w)] = 0`. -/
 theorem isLocalOfOrder_currentField (x y : L) :
     (currentField σ hσ x).IsLocalOfOrder (currentField σ hσ y) 2 := by
   refine VertexOperator.isLocalOfOrder_iff.2 fun m n ↦ ?_
@@ -211,8 +221,8 @@ variable [Module (UniversalEnvelopingAlgebra.CentralQuotient R
   [IsScalarTower R (UniversalEnvelopingAlgebra.CentralQuotient R
     (centralElement (twoCocycleOfBilinear R L Φ hΦ hΦs)) a) M]
 
-/-- The action of the currents on a module over `U(ĝ) / (ι K - a)` is smooth exactly when the
-module is smooth for the left ideals `I_N` of high-order currents. -/
+/-- The action of the currents on a module over $`U(\hat{g}) / (\iota K - a)` is smooth exactly when
+the module is smooth for the left ideals $`I_N` of high-order currents. -/
 theorem isSmooth_envelopingAction_iff :
     IsSmooth (envelopingAction (M := M) Φ hΦ hΦs a) ↔
       smoothModules (orderLeftIdeal Φ hΦ hΦs a) (ModuleCat.of UK M) := by
@@ -228,8 +238,8 @@ theorem isSmooth_envelopingAction_of_smoothModules_natCast
   rw [← smoothModules_orderLeftIdeal_natCast Φ hΦ hΦs a]
   exact hM
 
-/-- On a module over `U(ĝ) / (ι K - a)` which is smooth for the left ideals `I_N`, any two current
-fields are mutually local of order `2`. -/
+/-- On a module over $`U(\hat{g}) / (\iota K - a)` which is smooth for the left ideals $`I_N`, any
+two current fields are mutually local of order $`2`. -/
 theorem isLocalOfOrder_currentField_envelopingAction
     (hM : smoothModules (orderLeftIdeal Φ hΦ hΦs a) (ModuleCat.of UK M)) (x y : L) :
     (currentField _ ((isSmooth_envelopingAction_iff Φ hΦ hΦs a).2 hM) x).IsLocalOfOrder
@@ -237,9 +247,9 @@ theorem isLocalOfOrder_currentField_envelopingAction
   isLocalOfOrder_currentField Φ a _ (envelopingAction_mul_sub_mul Φ hΦ hΦs a) x y
 
 variable {Φ hΦ hΦs a} in
-/-- **The modes generate the action.** On a module over `U(ĝ) / (ι K - a)` which is smooth for the
-left ideals `I_N`, an `R`-submodule stable under every mode `J^x[[n]]` of every current field is
-stable under the action of `U(ĝ) / (ι K - a)`. -/
+/-- *The modes generate the action.* On a module over $`U(\hat{g}) / (\iota K - a)` which is smooth
+for the left ideals $`I_N`, an {lean}`R`-submodule stable under every mode $`J^x[[n]]` of every
+current field is stable under the action of $`U(\hat{g}) / (\iota K - a)`. -/
 theorem smul_mem_of_forall_ncoeff_currentField_apply_mem
     (hM : smoothModules (orderLeftIdeal Φ hΦ hΦs a) (ModuleCat.of UK M)) {W : Submodule R M}
     (hW : ∀ (x : L) (n : ℤ), ∀ m ∈ W,

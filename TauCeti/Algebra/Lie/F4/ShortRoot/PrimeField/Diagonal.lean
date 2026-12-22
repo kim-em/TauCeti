@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.PreservesBracket
 import TauCeti.Algebra.AlgebraicGroup.ConstantMultiplication.Generators
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagonal points of the short-root F₄ carrier
@@ -19,23 +22,25 @@ form an integral basis of the character lattice; their values determine every ot
 value. The two zero-weight diagonal entries are forced to be one by their brackets with
 root vectors.
 
-`exists_weightTorusPoints_eq_iff_isDiag` gives the pointwise characterization, and
-`range_weightTorusPoints_eq_comap_diagonalTorus` gives the subgroup equality.
-`exists_torusCharacter_eq_of_preservesBracket_diagonal` applies even to diagonal bracket
-automorphisms not initially assumed to lie in the carrier.
+{forward (full := TauCeti.F4ShortRoot.PrimeField.exists_weightTorusPoints_eq_iff_isDiag)}`exists_weightTorusPoints_eq_iff_isDiag`
+gives the pointwise characterization, and
+{forward (full := TauCeti.F4ShortRoot.PrimeField.range_weightTorusPoints_eq_comap_diagonalTorus)}`range_weightTorusPoints_eq_comap_diagonalTorus`
+gives the subgroup equality.
+{forward (full := TauCeti.F4ShortRoot.PrimeField.exists_torusCharacter_eq_of_preservesBracket_diagonal)}`exists_torusCharacter_eq_of_preservesBracket_diagonal`
+applies even to diagonal bracket automorphisms not initially assumed to lie in the carrier.
 
 This identifies diagonal carrier points, not the entire scheme-theoretic torus centralizer.
 No identification with an independently pinned group is asserted.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §§16 and 26.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate VIII.
-* The organization follows `TauCeti.Algebra.Lie.D4.Tripled.MaximalTorus`.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§16 and 26.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate VIII.
+* The organization follows {module -checked}`TauCeti.Algebra.Lie.D4.Tripled.MaximalTorus`.
 
 The proof uses the bracket invariance and integral weight table of the short-root module,
 and the diagonal constant-multiplication criterion in
-`TauCeti.Algebra.AlgebraicGroup.ConstantMultiplication.Generators`.
+{module}`TauCeti.Algebra.AlgebraicGroup.ConstantMultiplication.Generators`.
 -/
 
 public section

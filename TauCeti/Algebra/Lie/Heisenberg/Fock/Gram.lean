@@ -7,23 +7,26 @@ module
 
 public import TauCeti.LinearAlgebra.BilinearForm.Dual.Basis
 public import TauCeti.Algebra.Lie.Heisenberg.Fock.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The intrinsic quadratic Fock state of a Gram form
 
 For a nondegenerate bilinear form on a finite-dimensional space, the quadratic
 state is defined intrinsically and characterized in every finite basis. When the
-basis Gram matrix is scalar with value `k`, the state equals `(2 * k)⁻¹` times the
+basis Gram matrix is scalar with value $`k`, the state equals $`(2k)^{-1}` times the
 sum of squares of the creation vectors, including the empty-basis case.
 
 ## References
 
-* V. Kac, *Vertex Algebras for Beginners*, §3.5, for the Heisenberg quadratic state.
+* V. Kac, _Vertex Algebras for Beginners_, §3.5, for the Heisenberg quadratic state.
 * F. K. Popov's HeisenbergN development in
-  [Lean_VOA](https://github.com/Fedor-Popov/Lean_VOA), in the maintained fork
-  [jcguu95/Lean_VOA@72b113f](https://github.com/jcguu95/Lean_VOA/tree/72b113f).
+  [Lean\_VOA](https://github.com/Fedor-Popov/Lean_VOA), in the maintained fork
+  [jcguu95/Lean\_VOA@72b113f](https://github.com/jcguu95/Lean_VOA/tree/72b113f).
 
-The scalar-Gram normalization target follows this Lean_VOA development. Leonardo
+The scalar-Gram normalization target follows this Lean\_VOA development. Leonardo
 Rastelli is credited for the original Lean VOA work. The bilinear-dual-basis
 implementation and proofs here are new.
 
@@ -40,15 +43,16 @@ variable {R H I : Type*} [Field R] [AddCommGroup H] [Module R H]
 variable [FiniteDimensional R H] [Fintype I]
 
 /-- The intrinsic quadratic Fock state, one half of the sum of products of
-creation vectors and their bilinear duals. The defining basis is `Module.finBasis`;
-`quadraticState_eq_sum` expresses the same state in any finite basis. -/
+creation vectors and their bilinear duals. The defining basis is {name}`Module.finBasis`;
+{forward}`quadraticState_eq_sum` expresses the same state in any finite basis. -/
 def quadraticState (B : LinearMap.BilinForm R H) (hn : B.Nondegenerate) :
     HeisenbergFockSpace R H :=
   (2 : R)⁻¹ • ∑ i, ι R (ℕ →₀ H) (Finsupp.single 0 (Module.finBasis R H i)) *
     ι R (ℕ →₀ H) (Finsupp.single 0 (B.dualBasis hn (Module.finBasis R H) i))
 
 /-- In any finite basis, the intrinsic quadratic Fock state is one half of
-`∑ i, ι (single 0 (b i)) * ι (single 0 (B.dualBasis hn b i))`. -/
+{lean}`∑ i, ι R (ℕ →₀ H) (Finsupp.single 0 (b i)) * ι R (ℕ →₀ H) (Finsupp.single 0 (B.dualBasis hn b i))`.
+-/
 theorem quadraticState_eq_sum [DecidableEq I] (B : LinearMap.BilinForm R H)
     (hn : B.Nondegenerate) (b : Basis I R H) :
     quadraticState B hn = (2 : R)⁻¹ • ∑ i,

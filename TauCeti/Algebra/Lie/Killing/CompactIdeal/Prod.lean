@@ -9,26 +9,30 @@ public import Mathlib.Algebra.Lie.Prod
 public import TauCeti.Algebra.Lie.Killing.CompactIdeal
 import TauCeti.Algebra.Lie.Killing.Prod
 import TauCeti.Algebra.Lie.Prod.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The compact ideal of a product
 
-For finite-dimensional Lie algebras `L` and `L'` with nondegenerate Killing form over an ordered
-field, the compact ideal of `L × L'` is the product of the compact ideals of the factors, and
+For finite-dimensional Lie algebras $`L` and $`L'` with nondegenerate Killing form over an ordered
+field, the compact ideal of $`L \times L'` is the product of the compact ideals of the factors, and
 likewise for the noncompact ideals.
 
-A simple ideal `I` of `L` gives the simple ideal `I × 0` of `L × L'`, and the Killing form of the
-product restricts on `I × 0` to that of `L` on `I` (`LieAlgebra.killingForm_prod_apply`). So the
-product of the compact ideals lies in the compact ideal of `L × L'`, the product of the noncompact
-ideals lies in its noncompact ideal, and since both pairs are complementary the inclusions are
-equalities.
+A simple ideal $`I` of $`L` gives the simple ideal $`I \times 0` of $`L \times L'`, and the Killing
+form of the product restricts on $`I \times 0` to that of $`L` on $`I`
+({name}`LieAlgebra.killingForm_prod_apply`). So the product of the compact ideals lies in the
+compact ideal of $`L \times L'`, the product of the noncompact ideals lies in its noncompact ideal,
+and since both pairs are complementary the inclusions are equalities.
 
 ## Main results
 
-* `LieAlgebra.compactIdeal_prod`, `LieAlgebra.mem_compactIdeal_prod_iff`: the compact ideal of
-  `L × L'` consists of the pairs whose components lie in the compact ideals of the factors.
-* `LieAlgebra.noncompactIdeal_prod`, `LieAlgebra.mem_noncompactIdeal_prod_iff`: the same for the
-  noncompact ideals.
+* {forward}`LieAlgebra.compactIdeal_prod`, {forward}`LieAlgebra.mem_compactIdeal_prod_iff`: the
+  compact ideal of $`L \times L'` consists of the pairs whose components lie in the compact ideals
+  of the factors.
+* {forward}`LieAlgebra.noncompactIdeal_prod`, {forward}`LieAlgebra.mem_noncompactIdeal_prod_iff`:
+  the same for the noncompact ideals.
 -/
 
 public section
@@ -40,10 +44,11 @@ namespace LieAlgebra
 variable {K L L' : Type*} [Field K] [LinearOrder K] [LieRing L] [LieAlgebra K L] [LieRing L']
   [LieAlgebra K L']
 
-/-- Let `s : M → L × L'` be a section of `f` with values in `ker g`, inverse to `f` on `ker g`, and
-preserving Killing forms. A simple ideal `I` of `M` gives the simple ideal `f⁻¹(I) ⊓ ker g` of
-`L × L'`, whose Killing form is negative definite exactly when that of `M` is on `I`; so `s` maps
-`I` into the compact ideal of the product when `I` lies in the compact ideal of `M`, and into the
+/-- Let $`s : M \to L \times L'` be a section of {lean}`f` with values in $`\ker g`, inverse to
+{lean}`f` on $`\ker g`, and preserving Killing forms. A simple ideal {lean}`I` of {lean}`M` gives
+the simple ideal $`f^{-1}(I) \sqcap \ker g` of $`L \times L'`, whose Killing form is negative
+definite exactly when that of {lean}`M` is on {lean}`I`; so {lean}`s` maps {lean}`I` into the
+compact ideal of the product when {lean}`I` lies in the compact ideal of {lean}`M`, and into the
 noncompact ideal otherwise. -/
 private theorem le_comap_of_section (P : Prop → Prop) {X : LieIdeal K (L × L')}
     (hX : ∀ J : LieIdeal K (L × L'), IsAtom J →
@@ -72,7 +77,7 @@ private theorem le_comap_of_section (P : Prop → Prop) {X : LieIdeal K (L × L'
 
 variable [FiniteDimensional K L] [FiniteDimensional K L']
 
-/-- `le_comap_of_section` for the first factor. -/
+/-- {name}`le_comap_of_section` for the first factor. -/
 private theorem le_comap_inl (P : Prop → Prop) {X : LieIdeal K (L × L')}
     (hX : ∀ J : LieIdeal K (L × L'), IsAtom J →
       P (∀ x ∈ J, x ≠ 0 → killingForm K (L × L') x x < 0) → J ≤ X) :
@@ -81,7 +86,7 @@ private theorem le_comap_inl (P : Prop → Prop) {X : LieIdeal K (L × L')}
   le_comap_of_section P hX (f := LieHom.fst K L L') (g := LieHom.snd K L L') (fun _ ↦ rfl)
     (fun _ ↦ rfl) (fun p hp ↦ Prod.ext rfl hp.symm) (by simp)
 
-/-- `le_comap_of_section` for the second factor. -/
+/-- {name}`le_comap_of_section` for the second factor. -/
 private theorem le_comap_inr (P : Prop → Prop) {X : LieIdeal K (L × L')}
     (hX : ∀ J : LieIdeal K (L × L'), IsAtom J →
       P (∀ x ∈ J, x ≠ 0 → killingForm K (L × L') x x < 0) → J ≤ X) :
@@ -119,28 +124,28 @@ private theorem compactIdeal_prod_aux :
   exact ⟨((le_iff_eq_of_codisjoint_of_disjoint hAB (hXY.symm.mono_left hB)).mp hA).symm,
     ((le_iff_eq_of_codisjoint_of_disjoint hAB.symm (hXY.mono_left hA)).mp hB).symm⟩
 
-/-- **The compact ideal of a product is the product of the compact ideals**, for
+/-- *The compact ideal of a product is the product of the compact ideals*, for
 finite-dimensional Lie algebras with nondegenerate Killing form over an ordered field. -/
 theorem compactIdeal_prod :
     compactIdeal K (L × L') = (compactIdeal K L).comap (LieHom.fst K L L') ⊓
       (compactIdeal K L').comap (LieHom.snd K L L') :=
   compactIdeal_prod_aux.1
 
-/-- **The noncompact ideal of a product is the product of the noncompact ideals**, for
+/-- *The noncompact ideal of a product is the product of the noncompact ideals*, for
 finite-dimensional Lie algebras with nondegenerate Killing form over an ordered field. -/
 theorem noncompactIdeal_prod :
     noncompactIdeal K (L × L') = (noncompactIdeal K L).comap (LieHom.fst K L L') ⊓
       (noncompactIdeal K L').comap (LieHom.snd K L L') :=
   compactIdeal_prod_aux.2
 
-/-- **The compact ideal of a product consists of the pairs of elements of the compact ideals.** -/
+/-- *The compact ideal of a product consists of the pairs of elements of the compact ideals.* -/
 @[simp]
 theorem mem_compactIdeal_prod_iff {p : L × L'} :
     p ∈ compactIdeal K (L × L') ↔ p.1 ∈ compactIdeal K L ∧ p.2 ∈ compactIdeal K L' := by
   simp [compactIdeal_prod, LieSubmodule.mem_inf, LieIdeal.mem_comap]
 
-/-- **The noncompact ideal of a product consists of the pairs of elements of the noncompact
-ideals.** -/
+/-- *The noncompact ideal of a product consists of the pairs of elements of the noncompact
+ideals.* -/
 @[simp]
 theorem mem_noncompactIdeal_prod_iff {p : L × L'} :
     p ∈ noncompactIdeal K (L × L') ↔ p.1 ∈ noncompactIdeal K L ∧ p.2 ∈ noncompactIdeal K L' := by

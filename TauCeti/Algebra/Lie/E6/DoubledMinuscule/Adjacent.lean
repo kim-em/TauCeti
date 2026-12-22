@@ -8,13 +8,16 @@ module
 public import TauCeti.Algebra.Lie.E6.DoubledMinuscule.IntegralMatrix
 import TauCeti.LinearAlgebra.Matrix.UnipotentCommutator
 import Mathlib.Algebra.Lie.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjacent-root relations in the doubled minuscule E₆ carrier
 
-The numbered root subgroups on `V(ϖ₁) ⊕ V(ϖ₆)` satisfy the nested commutator identities
-`⁅⁅xᵢ(t), xⱼ(s)⁆, x₋ⱼ(r)⁆ = xᵢ(t * s * r)` and their negative-root counterparts when
-`i` and `j` are adjacent in the Bourbaki diagram. These are relations on the actual root
+The numbered root subgroups on $`V(\varpi_1) \oplus V(\varpi_6)` satisfy the nested commutator
+identities $`[[x_i(t), x_j(s)], x_{-j}(r)] = x_i(t s r)` and their negative-root counterparts when
+$`i` and $`j` are adjacent in the Bourbaki diagram. These are relations on the actual root
 parametrizations over every commutative ring, including characteristic two and nonreduced rings.
 They supply nonzero simple-root relations for comparing the carrier's numbered pinning.
 
@@ -25,16 +28,18 @@ pinned simply connected group is asserted.
 
 ## Main results
 
-* `commutatorElement_commutatorElement_rootSubgroupPoints_inl`: the positive-root identity.
-* `commutatorElement_commutatorElement_rootSubgroupPoints_inr`: the negative-root identity.
+* {forward (full := TauCeti.E6DoubledMinuscule.commutatorElement_commutatorElement_rootSubgroupPoints_inl)}`commutatorElement_commutatorElement_rootSubgroupPoints_inl`:
+  the positive-root identity.
+* {forward (full := TauCeti.E6DoubledMinuscule.commutatorElement_commutatorElement_rootSubgroupPoints_inr)}`commutatorElement_commutatorElement_rootSubgroupPoints_inr`:
+  the negative-root identity.
 
 ## References
 
 The group-identity argument follows
-`TauCeti.Algebra.Lie.E7.Minuscule.ChevalleyRelations`.
+{module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.ChevalleyRelations`.
 
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§25–26.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§25–26.
 -/
 
 public section
@@ -73,7 +78,7 @@ private theorem lowering_lie_lie_eq_zero {i j : Fin 6} (hij : CM i j = -1) :
   simpa [hij] using rootMatrix_isSerreSystem.ad_pow_lie_F_F i j
 
 /-- At adjacent nodes, commuting a positive simple-root point with another positive point
-and then the matching negative point recovers the first root with parameter `t * s * r`.
+and then the matching negative point recovers the first root with parameter $`t \cdot s \cdot r`.
 This identity holds over every commutative ring. -/
 theorem commutatorElement_commutatorElement_rootSubgroupPoints_inl {i j : Fin 6}
     (hij : CM i j = -1) (A : Type*) [CommRing A] (t s r : A) :
@@ -97,7 +102,7 @@ theorem commutatorElement_commutatorElement_rootSubgroupPoints_inl {i j : Fin 6}
     (coe_rootSubgroupPoints_eq_one_add_smul _ A _)
 
 /-- At adjacent nodes, commuting two negative simple-root points and then the matching
-positive point recovers the first negative root with parameter `t * s * r`.
+positive point recovers the first negative root with parameter $`t \cdot s \cdot r`.
 This identity holds over every commutative ring. -/
 theorem commutatorElement_commutatorElement_rootSubgroupPoints_inr {i j : Fin 6}
     (hij : CM i j = -1) (A : Type*) [CommRing A] (t s r : A) :

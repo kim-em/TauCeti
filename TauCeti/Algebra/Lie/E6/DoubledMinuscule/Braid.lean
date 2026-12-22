@@ -7,25 +7,27 @@ module
 
 public import TauCeti.Algebra.Lie.E6.DoubledMinuscule.IntegralMatrix
 
+set_option doc.verso true
+
 /-!
 # Braid relations in the doubled minuscule E₆ carrier
 
-The pinned words `xᵢ(1) x₋ᵢ(-1) xᵢ(1)` satisfy the commuting and length-three braid
+The pinned words $`x_i(1) x_{-i}(-1) x_i(1)` satisfy the commuting and length-three braid
 relations over every commutative ring. These are identities of the actual carrier points,
 including their signs, rather than identities only modulo the weight torus. They give
 coherence for Weyl-word transport of the numbered root subgroups.
 
 The proof uses the integral root-matrix formulas of
-`TauCeti.Algebra.Lie.E6.DoubledMinuscule.IntegralMatrix`. On each of the two minuscule
+{module}`TauCeti.Algebra.Lie.E6.DoubledMinuscule.IntegralMatrix`. On each of the two minuscule
 summands the pinned word is the same signed permutation of the twenty-seven weights.
 Only the finite permutation and sign identities are checked by reduction; coefficient
 change then gives the identities over arbitrary rings, including nonreduced rings.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §§3 and 6.
-* R. W. Carter, *Simple Groups of Lie Type*, §6.4.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate V.
+* R. Steinberg, _Lectures on Chevalley Groups_, §§3 and 6.
+* R. W. Carter, _Simple Groups of Lie Type_, §6.4.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate V.
 -/
 
 public section
@@ -159,7 +161,7 @@ theorem commute_weylWord_of_cartanMatrix_eq_zero (A : Type*) [CommRing A]
   have h := congrArg ((Int.castRingHom A).mapMatrix) (weylMatrix_commute i j hij)
   simpa only [map_mul] using h
 
-/-- Pinned simple Weyl words at nodes with Cartan entry `-1` satisfy the length-three
+/-- Pinned simple Weyl words at nodes with Cartan entry $`-1` satisfy the length-three
 braid relation in the doubled minuscule E₆ carrier. -/
 theorem weylWord_braid_of_cartanMatrix_eq_neg_one (A : Type*) [CommRing A]
     (i j : Fin 6) (hij : CartanMatrix.E 6 i j = -1) :

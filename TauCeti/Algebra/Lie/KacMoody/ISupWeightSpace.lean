@@ -8,25 +8,30 @@ module
 public import TauCeti.Algebra.Lie.KacMoody.HighestWeight
 
 import TauCeti.Algebra.DirectSum.Internal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sum of the weight spaces of a Kac–Moody module
 
-The sum `⨁ μ, M_μ` of the weight spaces of a module `M` over a Kac–Moody algebra
+The sum $`\bigoplus \mu, M_{\mu}` of the weight spaces of a module $`M` over a Kac–Moody algebra
 is a Lie submodule and itself a weight module. Module homomorphisms restrict to it.
 Restricted duals of Kac–Moody modules are sums of weight spaces of full algebraic
 duals, so this is the common carrier of the restricted dual constructions.
 
 ## Main definitions
 
-* `TauCeti.KacMoody.iSupWeightSpace`: the sum of the weight spaces, as a Lie submodule.
-* `TauCeti.KacMoody.directSumEquivISupWeightSpace`: its identification with `⨁ μ, M_μ`.
-* `TauCeti.KacMoody.weightSpaceISupWeightSpaceEquiv`: its `μ`-weight space is `M_μ`.
-* `LieModuleHom.kacMoodyISupWeightSpaceMap`: the restriction of a module homomorphism.
+* {forward}`TauCeti.KacMoody.iSupWeightSpace`: the sum of the weight spaces, as a Lie submodule.
+* {forward}`TauCeti.KacMoody.directSumEquivISupWeightSpace`: its identification with
+  $`\bigoplus \mu, M_{\mu}`.
+* {forward}`TauCeti.KacMoody.weightSpaceISupWeightSpaceEquiv`: its $`\mu`-weight space is
+  $`M_{\mu}`.
+* {forward}`LieModuleHom.kacMoodyISupWeightSpaceMap`: the restriction of a module homomorphism.
 
 ## References
 
-* V. G. Kac, *Infinite-dimensional Lie algebras*, third edition, §9.4.
+* V. G. Kac, _Infinite-dimensional Lie algebras_, third edition, §9.4.
 -/
 
 public section
@@ -44,7 +49,7 @@ variable {I K H : Type*} [Field K] [AddCommGroup H] [Module K H] {A : Matrix I I
 
 variable (R M)
 
-/-- The sum of all weight spaces of `M`, as a Lie submodule. -/
+/-- The sum of all weight spaces of {lean}`M`, as a Lie submodule. -/
 noncomputable def iSupWeightSpace : LieSubmodule K (PresentedLieAlgebra R) M where
   toSubmodule := ⨆ μ, weightSpace R M μ
   lie_mem := fun {_ _} hm => lie_mem_iSup_weightSpace _ hm
@@ -80,15 +85,15 @@ theorem coe_directSumEquivISupWeightSpace [DecidableEq (Module.Dual K H)]
     Subsingleton.elim _ _
   rfl
 
-/-- The weight spaces of the sum of weight spaces are those of `M`. -/
+/-- The weight spaces of the sum of weight spaces are those of {lean}`M`. -/
 theorem weightSpace_iSupWeightSpace (μ : Module.Dual K H) :
     weightSpace R (iSupWeightSpace R M) μ =
       (weightSpace R M μ).comap (iSupWeightSpace R M).toSubmodule.subtype := by
   ext m
   exact (LieSubmodule.coe_mem_kacMoodyWeightSpace_iff _).symm
 
-/-- The `μ`-weight space of the sum of weight spaces is identified with the `μ`-weight space
-of `M`. -/
+/-- The {lean}`μ`-weight space of the sum of weight spaces is identified with the {lean}`μ`-weight
+space of {lean}`M`. -/
 noncomputable def weightSpaceISupWeightSpaceEquiv (μ : Module.Dual K H) :
     weightSpace R (iSupWeightSpace R M) μ ≃ₗ[K] weightSpace R M μ :=
   (LinearEquiv.ofEq _ _ (weightSpace_iSupWeightSpace R M μ)).trans
@@ -105,7 +110,7 @@ theorem coe_weightSpaceISupWeightSpaceEquiv_symm (μ : Module.Dual K H)
     (m : weightSpace R M μ) :
     (((weightSpaceISupWeightSpaceEquiv R M μ).symm m : iSupWeightSpace R M) : M) = m := (rfl)
 
-/-- The sum of weight spaces is a weight module, even if `M` is not. -/
+/-- The sum of weight spaces is a weight module, even if {lean}`M` is not. -/
 theorem iSup_weightSpace_iSupWeightSpace_eq_top :
     ⨆ μ, weightSpace R (iSupWeightSpace R M) μ = ⊤ := by
   classical

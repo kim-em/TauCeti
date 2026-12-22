@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Lie.Heisenberg.Fock.Basic
 public import Mathlib.LinearAlgebra.Finsupp.VectorSpace
 
+set_option doc.verso true
+
 /-!
 # The polynomial Heisenberg Fock action in a finite basis
 
@@ -20,9 +22,9 @@ translation to it.
 
 ## References
 
-* E. Frenkel and D. Ben-Zvi, *Vertex Algebras and Algebraic Curves*, 2nd ed.,
+* E. Frenkel and D. Ben-Zvi, _Vertex Algebras and Algebraic Curves_, 2nd ed.,
   American Mathematical Society (2004), §2.1.
-* V. G. Kac, *Vertex Algebras for Beginners*, 2nd ed.,
+* V. G. Kac, _Vertex Algebras for Beginners_, 2nd ed.,
   American Mathematical Society (1998), §3.5.
 -/
 
@@ -169,8 +171,8 @@ theorem polynomialTranslation_X (j : ℕ) (a : I) :
       ((j : R) + 1) • MvPolynomial.X ⟨j + 1, a⟩ := by
   simp [polynomialTranslation]
 
-/-- The basis equivalence assembled from `b` carries Fock `translation` to
-`polynomialTranslation R I` on every state. -/
+/-- The basis equivalence assembled from {lean}`b` carries Fock {name}`translation` to
+{lean}`polynomialTranslation R I` on every state. -/
 theorem equivMvPolynomial_translation (b : Module.Basis I R H)
     (p : HeisenbergFockSpace R H) :
     SymmetricAlgebra.equivMvPolynomial

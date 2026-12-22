@@ -9,25 +9,30 @@ public import TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.QuotientSpecialIsogeny
 public import TauCeti.LinearAlgebra.Basis.DiagonalTorus.CharacterMap
 public import TauCeti.LinearAlgebra.RootSystem.Isogeny.Special
 
+set_option doc.verso true
+
 /-!
 # Character pullback of the short-root F₄ special isogeny
 
-The exceptional endomorphism of the prime-field short-root carrier acts on its weight torus
-through the weight map of `DynkinType.f4SpecialIsogeny`. The torus parameters are fundamental-
-weight coordinates: their image is `(s₃², s₂², s₁, s₀)`, rather than the map associated to the
-transposed character matrix. This identifies the independently constructed represented
-endomorphism with its root-datum character action, and retains that identification for every
-iterate, including the odd powers used for Ree groups and the first power used for the Tits
-candidate.
+The exceptional endomorphism of the prime-field short-root carrier acts on its weight torus through
+the weight map of {name (full := TauCeti.DynkinType.f4SpecialIsogeny)}`DynkinType.f4SpecialIsogeny`.
+The torus parameters are fundamental- weight coordinates: their image is
+$`(s_3^2, s_2^2, s_1, s_0)`, rather than the map associated to the transposed character matrix. This
+identifies the independently constructed represented endomorphism with its root-datum character
+action, and retains that identification for every iterate, including the odd powers used for Ree
+groups and the first power used for the Tits candidate.
 
-The carrier calculation is `specialIsogeny_weightTorusPoints`; the lattice calculation is
-`DynkinType.torusCharacter_f4SpecialIsogenyTorusMap`. Neither a comparison with a canonical
-simply connected group scheme nor a finiteness or simplicity result is asserted here.
+The carrier calculation is
+{name (full := TauCeti.F4ShortRoot.PrimeField.specialIsogeny_weightTorusPoints)}`specialIsogeny_weightTorusPoints`;
+the lattice calculation is
+{name (full := TauCeti.DynkinType.torusCharacter_f4SpecialIsogenyTorusMap)}`DynkinType.torusCharacter_f4SpecialIsogenyTorusMap`.
+Neither a comparison with a canonical simply connected group scheme nor a finiteness or simplicity
+result is asserted here.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 10, Theorem 28.
-* R. W. Carter, *Simple Groups of Lie Type*, §§12.3 and 14.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 10, Theorem 28.
+* R. W. Carter, _Simple Groups of Lie Type_, §§12.3 and 14.
 -/
 
 public section

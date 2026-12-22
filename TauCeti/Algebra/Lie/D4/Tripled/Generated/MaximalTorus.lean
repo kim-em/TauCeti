@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Lie.D4.Tripled.Generated.WeightTorus
 public import TauCeti.Algebra.AlgebraicGroup.Torus.Maximal
 import TauCeti.Algebra.Lie.D4.Tripled.MaximalTorus
 
+set_option doc.verso true
+
 /-!
 # The maximal torus of the generated tripled D₄ group
 
@@ -26,11 +28,11 @@ pinned simply connected group.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 3 and 17.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 3 and 17.
 * The point-separation and descent argument follows
-  `TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.MaximalTorus`.
+  {module -checked}`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.MaximalTorus`.
 * The centralizer calculation is
-  `TauCeti.D4Tripled.centralizer_range_weightTorusPoints_eq_range`.
+  {name}`TauCeti.D4Tripled.centralizer_range_weightTorusPoints_eq_range`.
 -/
 
 public section

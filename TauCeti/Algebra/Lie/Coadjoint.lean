@@ -14,115 +14,137 @@ public import TauCeti.LinearAlgebra.Quotient.Prod
 
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import TauCeti.Algebra.Lie.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kirillov–Kostant–Souriau form on a coadjoint tangent space
 
-A Lie algebra `L` over a commutative ring `R` acts on its dual `L* = Module.Dual R L` by the
-coadjoint action `⁅ξ, ν⁆ = -ν ∘ ad ξ` (Mathlib's `Module.Dual.instLieRingModule`). Fix `ν ∈ L*` and
-let `L_ν = {ξ | ⁅ξ, ν⁆ = 0}` be its stabilizer (`TauCeti.lieAnnihilator R L ν`). Everything in this
-file is linear algebra: the quotient `L ⧸ L_ν` is the **algebraic tangent model** of the coadjoint
-orbit through `ν`, and the injective map `[ξ] ↦ ⁅ξ, ν⁆` from `L ⧸ L_ν` onto `L · ν ⊆ L*`
-(`Module.Dual.coadjointTangentMap ν`) is its algebraic orbit derivative.
+A Lie algebra $`L` over a commutative ring $`R` acts on its dual $`L^*`
+({name}`Module.Dual` applied to R and L) by the coadjoint action
+$`[\xi, \nu] = -\nu \circ \operatorname{ad}(\xi)` (Mathlib's {name}`Module.Dual.instLieRingModule`).
+Fix $`\nu \in L^*` and let $`L_{\nu} = \{\xi \mid [\xi, \nu] = 0\}` be its stabilizer
+({name}`TauCeti.lieAnnihilator` applied to R, L and ν). Everything in this file is linear algebra:
+the quotient $`L / L_{\nu}` is the *algebraic tangent model* of the coadjoint orbit through
+$`\nu`, and the injective map $`[\xi] \mapsto [\xi, \nu]` from $`L / L_{\nu}` onto
+$`L \cdot \nu \subseteq L^*` ({forward}`Module.Dual.coadjointTangentMap` $`\nu`) is its algebraic
+orbit derivative.
 
-These names carry their geometric meaning only when `L` is the Lie algebra of a Lie group `G`
-whose coadjoint orbit through `ν` is a smooth homogeneous space `G / G_ν` (for instance a real
-finite-dimensional Lie group). In that case the coadjoint action is the derivative of
-`ν ↦ ν ∘ Ad_(g⁻¹)`, the derivative at the identity of the orbit map `g ↦ g · ν` is `ξ ↦ ⁅ξ, ν⁆` on
-`L` with kernel `L_ν`, the tangent space of the orbit at `ν` is `L ⧸ L_ν`, and
-`coadjointTangentMap ν` is the map induced on this quotient: the derivative at the identity coset
-of the map `G / G_ν → L*`, `[g] ↦ g · ν`.
+These names carry their geometric meaning only when $`L` is the Lie algebra of a Lie group $`G`
+whose coadjoint orbit through $`\nu` is a smooth homogeneous space $`G / G_{\nu}` (for instance a
+real finite-dimensional Lie group). In that case the coadjoint action is the derivative of
+$`\nu \mapsto \nu \circ \operatorname{Ad}_{g^{-1}}`, the derivative at the identity of the orbit map
+$`g \mapsto g \cdot \nu` is $`\xi \mapsto [\xi, \nu]` on $`L` with kernel $`L_{\nu}`, the tangent
+space of the orbit at $`\nu` is $`L / L_{\nu}`, and
+{forward}`Module.Dual.coadjointTangentMap` $`\nu` is the map induced on this quotient: the
+derivative at the identity coset of the map $`G / G_{\nu} \to L^*`, $`[g] \mapsto g \cdot \nu`.
 
-The **Kirillov form** `B_ν(ξ, η) = ν ⁅ξ, η⁆` on `L` (`Module.Dual.kirillovForm ν`) is alternating,
-and its kernel is exactly the stabilizer `L_ν` (`Module.Dual.ker_kirillovForm`). It therefore
-descends to the **Kirillov–Kostant–Souriau form**
+The *Kirillov form* $`B_{\nu}(\xi, \eta) = \nu([\xi, \eta])` on $`L`
+({forward}`Module.Dual.kirillovForm` $`\nu`) is alternating, and its kernel is exactly the
+stabilizer $`L_{\nu}` ({forward}`Module.Dual.ker_kirillovForm`). It therefore descends to the
+*Kirillov–Kostant–Souriau form*
 
-`ω_ν([ξ], [η]) = ν ⁅ξ, η⁆`
+$`\omega_{\nu}([\xi], [\eta]) = \nu([\xi, \eta])`
 
-on `L ⧸ L_ν` (`Module.Dual.kksForm ν`), which is alternating and nondegenerate. This holds over an
-arbitrary commutative ring and with no finiteness assumption, so the algebraic tangent model at
-every `ν` carries a nondegenerate alternating bilinear form. With trivial coefficients the
-Kirillov form is minus the Chevalley–Eilenberg coboundary of `ν` (compare Mathlib's
-`LieModule.Cohomology.d₁₂`); it is stated directly here because `R` carries no trivial `L`-module
-instance.
+on $`L / L_{\nu}` ({forward}`Module.Dual.kksForm` $`\nu`), which is alternating and nondegenerate.
+This holds over an arbitrary commutative ring and with no finiteness assumption, so the algebraic
+tangent model at every $`\nu` carries a nondegenerate alternating bilinear form. With trivial
+coefficients the Kirillov form is minus the Chevalley–Eilenberg coboundary of $`\nu` (compare
+Mathlib's {name (scope := "Mathlib.Algebra.Lie.Cochain")}`LieModule.Cohomology.d₁₂`); it is stated
+directly here because $`R` carries no trivial $`L`-module instance.
 
-Two identities of `ω_ν` are, under the geometric hypotheses above, the pointwise content of the
-facts that the coadjoint orbit is a Hamiltonian space with closed form:
+Two identities of $`\omega_{\nu}` are, under the geometric hypotheses above, the pointwise content
+of the facts that the coadjoint orbit is a Hamiltonian space with closed form:
 
-* contraction of `ω_ν` with the generator `[ξ]` is evaluation at `ξ` after the orbit derivative
-  (`Module.Dual.kksForm_mk_left`): this is the moment map equation `ι_(ξ_O) ω = d⟨ι, ξ⟩` at `ν`
-  for the inclusion `ι` of the orbit into `L*`;
-* the cyclic sum of `ω_ν([⁅ξ, η⁆], [ζ])` vanishes (`Module.Dual.kksForm_jacobi`), which is the
-  Jacobi identity and gives closedness of the invariant form on the orbit.
+* contraction of $`\omega_{\nu}` with the generator $`[\xi]` is evaluation at $`\xi` after the orbit
+  derivative ({forward}`Module.Dual.kksForm_mk_left`): this is the moment map equation
+  $`\iota_{\xi_O} \omega = d\langle\iota, \xi\rangle` at $`\nu` for the inclusion $`\iota` of the
+  orbit into $`L^*`;
+* the cyclic sum of $`\omega_{\nu}([[\xi, \eta]], [\zeta])` vanishes
+  ({forward}`Module.Dual.kksForm_jacobi`), which is the Jacobi identity and gives closedness of the
+  invariant form on the orbit.
 
-The construction is natural. A surjective Lie algebra map `f : L → L'` with `ν = ν' ∘ f` pulls
-the stabilizer back, `L_ν = f⁻¹(L'_ν')`, and induces the equivalence `[ξ] ↦ [f ξ]` of algebraic
-tangent models carrying `ω_ν'` to `ω_ν` and intertwining the orbit derivatives through the dual map
-`f^*`. This covers Lie algebra automorphisms, such as the adjoint maps of a Lie group, which act on
-coadjoint orbits by symplectomorphisms, as well as the isomorphism of Lie algebras induced by a
-covering homomorphism and quotients by central ideals. For a product `L₁ × L₂` and the functional
-`(η₁, η₂) ↦ ν₁ η₁ + ν₂ η₂`, the stabilizer is the product of the stabilizers and the KKS form is
-the sum of the two factor forms.
+The construction is natural. A surjective Lie algebra map $`f : L \to L'` with $`\nu = \nu' \circ f`
+pulls the stabilizer back, $`L_{\nu} = f^{-1}(L'_{\nu'})`, and induces the equivalence
+$`[\xi] \mapsto [f \xi]` of algebraic tangent models carrying $`\omega_{\nu}'` to $`\omega_{\nu}`
+and intertwining the orbit derivatives through the dual map $`f^*`. This covers Lie algebra
+automorphisms, such as the adjoint maps of a Lie group, which act on coadjoint orbits by
+symplectomorphisms, as well as the isomorphism of Lie algebras induced by a covering homomorphism
+and quotients by central ideals. For a product $`L_1 \times L_2` and the functional
+$`(\eta_1, \eta_2) \mapsto \nu_1 \eta_1 + \nu_2 \eta_2`, the stabilizer is the product of the
+stabilizers and the KKS form is the sum of the two factor forms.
 
-An invariant form `B` on `L`, with `B ⁅ξ, μ⁆ η = -B μ ⁅ξ, η⁆`, is a map of Lie modules
-`μ ↦ B μ` from `L` to `L*` (`LinearMap.BilinForm.map_lie_of_lieInvariant`). So when `B` has
-trivial left radical the stabilizer of the covector `B μ` is the centralizer `{ξ | ⁅ξ, μ⁆ = 0}`
-of `μ` (`TauCeti.lieAnnihilator_bilinForm_apply_eq_of_lieInvariant`).
+An invariant form $`B` on $`L`, with $`B([\xi, \mu], \eta) = -B(\mu, [\xi, \eta])`, is a map of Lie
+modules $`\mu \mapsto B \mu` from $`L` to $`L^*`
+({name}`LinearMap.BilinForm.map_lie_of_lieInvariant`). So when $`B` has trivial left radical the
+stabilizer of the covector $`B \mu` is the centralizer $`\{\xi \mid [\xi, \mu] = 0\}` of $`\mu`
+({forward}`TauCeti.lieAnnihilator_bilinForm_apply_eq_of_lieInvariant`).
 
-Finally, the positive Lie–Poisson tensor of `L*` at `ν`, `{ℓ_α, ℓ_β}(ν) = ν ⁅α, β⁆`, is the Kirillov
-form on covectors `α, β ∈ L`, with sharp map `β(π♯α) = π(α, β)`. Its sharp image
-`π♯α = -⁅α, ν⁆` is the orbit derivative of `[-α]`, and the KKS form evaluated on the preimages
-of `π♯α` and `π♯β` is `π_ν(α, β)`. This fixes the signs relating the KKS form to the Lie–Poisson
-structure. The sharp map and the orbit derivative have the same image `L · ν`, whose rank is that
-of `L ⧸ L_ν`. For a finite-dimensional Lie algebra over a field this image is the annihilator of
-the stabilizer `L_ν`, the kernel of the alternating form `ν.kirillovForm`.
+Finally, the positive Lie–Poisson tensor of $`L^*` at $`\nu`,
+$`\{\ell_{\alpha}, \ell_{\beta}\}(\nu) = \nu([\alpha, \beta])`, is the Kirillov form on covectors
+$`\alpha, \beta \in L`, with sharp map $`\beta(\pi^\sharp \alpha) = \pi(\alpha, \beta)`. Its sharp
+image $`\pi^\sharp \alpha = -[\alpha, \nu]` is the orbit derivative of $`[-\alpha]`, and the KKS
+form evaluated on the preimages of $`\pi^\sharp \alpha` and $`\pi^\sharp \beta` is
+$`\pi_{\nu}(\alpha, \beta)`. This fixes the signs relating the KKS form to the Lie–Poisson
+structure. The sharp map and the orbit derivative have the same image $`L \cdot \nu`, whose rank is
+that of $`L / L_{\nu}`. For a finite-dimensional Lie algebra over a field this image is the
+annihilator of the stabilizer $`L_{\nu}`, the kernel of the alternating form
+{forward}`Module.Dual.kirillovForm` $`\nu`.
 
 ## Main definitions
 
-* `Module.Dual.kirillovForm ν`: the bilinear form `ν ⁅ξ, η⁆` on `L`.
-* `Module.Dual.coadjointTangentMap ν`: the injection `[ξ] ↦ ⁅ξ, ν⁆` of `L ⧸ L_ν` into `L*`.
-* `Module.Dual.kksForm ν`: the Kirillov–Kostant–Souriau form on `L ⧸ L_ν`.
-* `Module.Dual.quotientLieAnnihilatorEquiv`: the equivalence `L ⧸ L_ν ≃ L' ⧸ L'_ν'` induced by a
-  surjective Lie algebra map `f` with `ν = ν' ∘ f`.
-* `Module.Dual.quotientLieAnnihilatorProdEquiv`: the equivalence of the tangent model of a product
-  functional on `L₁ × L₂` with the product of the tangent models.
+* {forward}`Module.Dual.kirillovForm` $`\nu`: the bilinear form $`\nu([\xi, \eta])` on $`L`.
+* {forward}`Module.Dual.coadjointTangentMap` $`\nu`: the injection $`[\xi] \mapsto [\xi, \nu]` of
+  $`L / L_{\nu}` into $`L^*`.
+* {forward}`Module.Dual.kksForm` $`\nu`: the Kirillov–Kostant–Souriau form on $`L / L_{\nu}`.
+* {forward}`Module.Dual.quotientLieAnnihilatorEquiv`: the equivalence
+  $`L / L_{\nu} \simeq L' / L'_{\nu'}` induced by a surjective Lie algebra map $`f` with
+  $`\nu = \nu' \circ f`.
+* {forward}`Module.Dual.quotientLieAnnihilatorProdEquiv`: the equivalence of the tangent model of a
+  product functional on $`L_1 \times L_2` with the product of the tangent models.
 
 ## Main results
 
-* `Module.Dual.lie_apply_eq_apply_lie`: the coadjoint action is `⁅ξ, ν⁆ η = ν ⁅η, ξ⁆`.
-* `Module.Dual.ker_kirillovForm`: the kernel of the Kirillov form is the stabilizer `L_ν`.
-* `Module.Dual.forall_kirillovForm_add_eq_zero_iff`: when `π : L → P` maps `L_ν` onto `P` and
-  `β` has trivial left radical, the left radical of the Marle–Guillemin–Sternberg tensor
-  `b(π ξ) - a(π ζ) + ν ⁅ξ, ζ⁆ + β(v, w)` on `L × P* × V` is `(L_ν ∩ ker π) × 0 × 0`.
-* `Module.Dual.coadjointTangentMap_injective`: the orbit derivative is injective.
-* `Module.Dual.isAlt_kksForm`, `Module.Dual.kksForm_nondegenerate`: `ω_ν` is alternating and
-  nondegenerate.
-* `Module.Dual.lieAnnihilator_eq_comap`: stabilizers pull back along surjective Lie algebra maps.
-* `Module.Dual.kksForm_quotientLieAnnihilatorEquiv`: naturality of the KKS form.
-* `Module.Dual.toSubmodule_lieAnnihilator_coprod`, `Module.Dual.kksForm_coprod`: the stabilizer
-  and the KKS form of a product functional.
-* `Module.Dual.finrank_quotient_lieAnnihilator_coprod`: the dimensions of the tangent models add
-  over products.
-* `Module.Dual.kirillovForm_eq_coadjointTangentMap_mk_neg`: the Lie–Poisson sharp image `π♯α` is
-  the orbit derivative of `[-α]`.
-* `Module.Dual.kksForm_eq_kirillovForm_of_coadjointTangentMap_eq`: the KKS form inverts the
+* {forward}`Module.Dual.lie_apply_eq_apply_lie`: the coadjoint action is
+  $`[\xi, \nu](\eta) = \nu([\eta, \xi])`.
+* {forward}`Module.Dual.ker_kirillovForm`: the kernel of the Kirillov form is the stabilizer
+  $`L_{\nu}`.
+* {forward}`Module.Dual.forall_kirillovForm_add_eq_zero_iff`: when $`\pi : L \to P` maps $`L_{\nu}`
+  onto $`P` and $`\beta` has trivial left radical, the left radical of the Marle–Guillemin–Sternberg
+  tensor $`b(\pi(\xi)) - a(\pi(\zeta)) + \nu([\xi, \zeta]) + \beta(v, w)` on
+  $`L \times P^* \times V` is $`(L_{\nu} \cap \ker \pi) \times 0 \times 0`.
+* {forward}`Module.Dual.coadjointTangentMap_injective`: the orbit derivative is injective.
+* {forward}`Module.Dual.isAlt_kksForm`, {forward}`Module.Dual.kksForm_nondegenerate`:
+  $`\omega_{\nu}` is alternating and nondegenerate.
+* {forward}`Module.Dual.lieAnnihilator_eq_comap`: stabilizers pull back along surjective Lie algebra
+  maps.
+* {forward}`Module.Dual.kksForm_quotientLieAnnihilatorEquiv`: naturality of the KKS form.
+* {forward}`Module.Dual.toSubmodule_lieAnnihilator_coprod`, {forward}`Module.Dual.kksForm_coprod`:
+  the stabilizer and the KKS form of a product functional.
+* {forward}`Module.Dual.finrank_quotient_lieAnnihilator_coprod`: the dimensions of the tangent
+  models add over products.
+* {forward}`Module.Dual.kirillovForm_eq_coadjointTangentMap_mk_neg`: the Lie–Poisson sharp image
+  $`\pi^\sharp \alpha` is the orbit derivative of $`[-\alpha]`.
+* {forward}`Module.Dual.kksForm_eq_kirillovForm_of_coadjointTangentMap_eq`: the KKS form inverts the
   Lie–Poisson sharp map.
-* `Module.Dual.range_coadjointTangentMap`: the orbit derivative and the sharp map have the same
-  image.
-* `Module.Dual.range_kirillovForm`: the image of the sharp map is the annihilator of `L_ν`.
-* `Module.Dual.finrank_range_kirillovForm`: the rank of the Lie–Poisson tensor at `ν` is the
-  dimension of `L ⧸ L_ν`.
-* `TauCeti.lieAnnihilator_bilinForm_apply_eq_of_lieInvariant`: for an invariant form `B` with
-  trivial left radical on a Lie module, the annihilator of `B m` is that of `m`; on `L` itself,
-  the stabilizer of `B μ` is the centralizer of `μ`.
+* {forward}`Module.Dual.range_coadjointTangentMap`: the orbit derivative and the sharp map have the
+  same image.
+* {forward}`Module.Dual.range_kirillovForm`: the image of the sharp map is the annihilator of
+  $`L_{\nu}`.
+* {forward}`Module.Dual.finrank_range_kirillovForm`: the rank of the Lie–Poisson tensor at $`\nu` is
+  the dimension of $`L / L_{\nu}`.
+* {forward}`TauCeti.lieAnnihilator_bilinForm_apply_eq_of_lieInvariant`: for an invariant form $`B`
+  with trivial left radical on a Lie module, the annihilator of $`B m` is that of $`m`; on $`L`
+  itself, the stabilizer of $`B \mu` is the centralizer of $`\mu`.
 
 ## References
 
-* A. A. Kirillov, *Lectures on the Orbit Method*, Graduate Studies in Mathematics 64, AMS, 2004,
+* A. A. Kirillov, _Lectures on the Orbit Method_, Graduate Studies in Mathematics 64, AMS, 2004,
   Section 1.2.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 22.
-* Jerrold Marsden and Tudor Ratiu, *Introduction to Mechanics and Symmetry*, second edition,
+* Jerrold Marsden and Tudor Ratiu, _Introduction to Mechanics and Symmetry_, second edition,
   §§10.1 and 14.3 (the Lie–Poisson bracket and the coadjoint orbit symplectic structure).
 -/
 
@@ -136,8 +158,9 @@ namespace Module.Dual
 
 variable {R L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L] (ν : Dual R L)
 
-/-- The **Kirillov form** `B_ν(ξ, η) = ν ⁅ξ, η⁆` of a linear functional `ν` on a Lie algebra. Its
-kernel is the coadjoint stabilizer of `ν` (`Module.Dual.ker_kirillovForm`). -/
+/-- The *Kirillov form* $`B_{\nu}(\xi, \eta) = \nu([\xi, \eta])` of a linear functional {lean}`ν` on
+a Lie algebra. Its kernel is the coadjoint stabilizer of {lean}`ν`
+({forward}`Module.Dual.ker_kirillovForm`). -/
 def kirillovForm : LinearMap.BilinForm R L :=
   (LieAlgebra.ad R L).toLinearMap.compr₂ ν
 
@@ -149,31 +172,33 @@ theorem kirillovForm_apply (ξ η : L) : ν.kirillovForm ξ η = ν ⁅ξ, η⁆
 theorem isAlt_kirillovForm : ν.kirillovForm.IsAlt := fun ξ ↦ by
   rw [kirillovForm_apply, lie_self, map_zero]
 
-/-- The Kirillov form of `ν` pairs `ξ` with `η` to `-⁅ξ, ν⁆ η`. -/
+/-- The Kirillov form of {lean}`ν` pairs {lean}`ξ` with {lean}`η` to {lean}`-⁅ξ, ν⁆ η`. -/
 theorem kirillovForm_eq_neg_lie_apply (ξ η : L) : ν.kirillovForm ξ η = -(⁅ξ, ν⁆ : Dual R L) η := by
   rw [kirillovForm_apply, Dual.lie_apply, neg_neg]
 
-/-- **The coadjoint action with the bracket reversed.** The coadjoint action
-`⁅ξ, ν⁆ η = - ν ⁅ξ, η⁆` is `ν ⁅η, ξ⁆`. -/
+/-- *The coadjoint action with the bracket reversed.* The coadjoint action
+{lean}`⁅ξ, ν⁆ η = - ν ⁅ξ, η⁆` is {lean}`ν ⁅η, ξ⁆`. -/
 theorem lie_apply_eq_apply_lie (ξ η : L) : (⁅ξ, ν⁆ : Dual R L) η = ν ⁅η, ξ⁆ := by
   rw [Dual.lie_apply, ← lie_skew, map_neg, neg_neg]
 
-/-- The kernel of the Kirillov form `ν ⁅ξ, η⁆` is the coadjoint stabilizer `L_ν` of `ν`. -/
+/-- The kernel of the Kirillov form $`\nu([\xi, \eta])` is the coadjoint stabilizer $`L_{\nu}` of
+{lean}`ν`.
+-/
 theorem ker_kirillovForm :
     LinearMap.ker ν.kirillovForm = (lieAnnihilator R L ν).toSubmodule := by
   ext ξ
   simp only [LinearMap.mem_ker, LieSubalgebra.mem_toSubmodule, mem_lieAnnihilator,
     LinearMap.ext_iff, kirillovForm_eq_neg_lie_apply, LinearMap.zero_apply, neg_eq_zero]
 
-/-- An element `ξ` of the coadjoint stabilizer `L_ν` pairs to zero with every `η` under the Kirillov
-form: `ν ⁅ξ, η⁆ = 0`. -/
+/-- An element {lean}`ξ` of the coadjoint stabilizer $`L_{\nu}` pairs to zero with every {lean}`η`
+under the Kirillov form: {lean}`ν ⁅ξ, η⁆ = 0`. -/
 theorem kirillovForm_apply_eq_zero_of_mem_lieAnnihilator_left {ξ : L}
     (hξ : ξ ∈ lieAnnihilator R L ν) (η : L) : ν.kirillovForm ξ η = 0 := by
   rw [← LieSubalgebra.mem_toSubmodule, ← ker_kirillovForm, LinearMap.mem_ker] at hξ
   rw [hξ, LinearMap.zero_apply]
 
-/-- Every `ξ` pairs to zero with an element `η` of the coadjoint stabilizer `L_ν` under the
-Kirillov form: `ν ⁅ξ, η⁆ = 0`. -/
+/-- Every {lean}`ξ` pairs to zero with an element {lean}`η` of the coadjoint stabilizer $`L_{\nu}`
+under the Kirillov form: {lean}`ν ⁅ξ, η⁆ = 0`. -/
 theorem kirillovForm_apply_eq_zero_of_mem_lieAnnihilator_right (ξ : L) {η : L}
     (hη : η ∈ lieAnnihilator R L ν) : ν.kirillovForm ξ η = 0 := by
   rw [← ν.isAlt_kirillovForm.neg_eq, ν.kirillovForm_apply_eq_zero_of_mem_lieAnnihilator_left hη,
@@ -184,13 +209,14 @@ section Radical
 variable {𝕜 L P V : Type*} [Field 𝕜] [LieRing L] [LieAlgebra 𝕜 L] [AddCommGroup P] [Module 𝕜 P]
   [AddCommGroup V] [Module 𝕜 V] (ν : Dual 𝕜 L) {π : L →ₗ[𝕜] P} {β : LinearMap.BilinForm 𝕜 V}
 
-/-- **The radical of the Marle–Guillemin–Sternberg tensor.** Let `ν ∈ L*`, let `π : L → P` map
-the coadjoint stabilizer `L_ν` onto `P`, and let `β` be a bilinear form on `V` with trivial left
-radical. Then `(ξ, a, v) ∈ L × P* × V` pairs to zero with every `(ζ, b, w)` under
+/-- *The radical of the Marle–Guillemin–Sternberg tensor.* Let $`\nu \in L^*`, let $`\pi : L \to P`
+map the coadjoint stabilizer $`L_{\nu}` onto {lean}`P`, and let {lean}`β` be a bilinear form on
+{lean}`V` with trivial left radical. Then $`(\xi, a, v) \in L \times P^* \times V` pairs to zero
+with every $`(\zeta, b, w)` under
 
-`b(π ξ) - a(π ζ) + ν ⁅ξ, ζ⁆ + β(v, w)`
+$`b(\pi(\xi)) - a(\pi(\zeta)) + \nu([\xi, \zeta]) + \beta(v, w)`
 
-exactly when `ξ ∈ L_ν`, `π ξ = 0`, `a = 0` and `v = 0`. -/
+exactly when $`\xi \in L_{\nu}`, {lean}`π ξ = 0`, $`a = 0` and $`v = 0`. -/
 theorem forall_kirillovForm_add_eq_zero_iff (hβ : β.SeparatingLeft)
     (hπ : (lieAnnihilator 𝕜 L ν).toSubmodule.map π = ⊤) (ξ : L) (a : Dual 𝕜 P) (v : V) :
     (∀ (ζ : L) (b : Dual 𝕜 P) (w : V),
@@ -214,11 +240,13 @@ theorem forall_kirillovForm_add_eq_zero_iff (hβ : β.SeparatingLeft)
 
 end Radical
 
-/-- The algebraic orbit derivative `[ξ] ↦ ⁅ξ, ν⁆`, identifying the algebraic tangent model
-`L ⧸ L_ν` with the subspace `L · ν = {⁅ξ, ν⁆}` of `L*`. When `L` integrates to a Lie group `G` whose
-coadjoint orbit through `ν` is a smooth homogeneous space `G / G_ν`, this is the map induced on
-`L ⧸ L_ν` by the derivative `ξ ↦ ⁅ξ, ν⁆` at the identity of the orbit map `g ↦ Ad*_g ν`, that is,
-the derivative at the identity coset of the map `G / G_ν → L*`, `[g] ↦ Ad*_g ν`. -/
+/-- The algebraic orbit derivative $`[\xi] \mapsto [\xi, \nu]`, identifying the algebraic tangent
+model $`L / L_{\nu}` with the subspace $`L \cdot \nu = \{[\xi, \nu]\}` of $`L^*`. When {lean}`L`
+integrates to a Lie group $`G` whose coadjoint orbit through {lean}`ν` is a smooth homogeneous space
+$`G / G_{\nu}`, this is the map induced on $`L / L_{\nu}` by the derivative
+$`\xi \mapsto [\xi, \nu]` at the identity of the orbit map $`g \mapsto \operatorname{Ad}^*_g \nu`,
+that is, the derivative at the identity coset of the map $`G / G_{\nu} \to L^*`,
+$`[g] \mapsto \operatorname{Ad}^*_g \nu`. -/
 def coadjointTangentMap : (L ⧸ (lieAnnihilator R L ν).toSubmodule) →ₗ[R] Dual R L :=
   (lieAnnihilator R L ν).toSubmodule.liftQ
     ((LieModule.toEnd R L (Dual R L)).toLinearMap.flip ν)
@@ -229,28 +257,31 @@ theorem coadjointTangentMap_mk (ξ : L) :
     ν.coadjointTangentMap (Submodule.Quotient.mk ξ) = ⁅ξ, ν⁆ :=
   (rfl)
 
-/-- The orbit derivative `[ξ] ↦ ⁅ξ, ν⁆` is injective: the map `ξ ↦ ⁅ξ, ν⁆` on `L` has kernel the
-stabilizer `L_ν`, so the induced map on `L ⧸ L_ν` is injective. -/
+/-- The orbit derivative $`[\xi] \mapsto [\xi, \nu]` is injective: the map $`\xi \mapsto [\xi, \nu]`
+on {lean}`L` has kernel the stabilizer $`L_{\nu}`, so the induced map on $`L / L_{\nu}` is
+injective. -/
 theorem coadjointTangentMap_injective : Function.Injective ν.coadjointTangentMap :=
   LinearMap.ker_eq_bot.mp <| Submodule.ker_liftQ_eq_bot _ _ _
     fun _ hξ ↦ (mem_lieAnnihilator R L).mpr hξ
 
-/-- The **Kirillov–Kostant–Souriau form** on the algebraic tangent model `L ⧸ L_ν` of the coadjoint
-orbit through `ν`, the descent of the Kirillov form: `ω_ν([ξ], [η]) = ν ⁅ξ, η⁆`
-(`Module.Dual.kksForm_mk`). -/
+/-- The *Kirillov–Kostant–Souriau form* on the algebraic tangent model $`L / L_{\nu}` of the
+coadjoint orbit through {lean}`ν`, the descent of the Kirillov form:
+$`\omega_{\nu}([\xi], [\eta]) = \nu([\xi, \eta])` ({forward}`Module.Dual.kksForm_mk`). -/
 def kksForm : LinearMap.BilinForm R (L ⧸ (lieAnnihilator R L ν).toSubmodule) :=
   ν.isAlt_kirillovForm.isRefl.liftQ₂ ν.kirillovForm _ ν.ker_kirillovForm.ge
 
-/-- The defining formula `ω_ν([ξ], [η]) = ν ⁅ξ, η⁆` of the Kirillov–Kostant–Souriau form. -/
+/-- The defining formula $`\omega_{\nu}([\xi], [\eta]) = \nu([\xi, \eta])` of the
+Kirillov–Kostant–Souriau form. -/
 @[simp]
 theorem kksForm_mk (ξ η : L) :
     ν.kksForm (Submodule.Quotient.mk ξ) (Submodule.Quotient.mk η) = ν ⁅ξ, η⁆ :=
   (rfl)
 
-/-- Contracting the Kirillov–Kostant–Souriau form with the generator `[ξ]` is evaluation at `ξ`
-after the algebraic orbit derivative. When the coadjoint orbit through `ν` is a smooth homogeneous
-space of a Lie group integrating `L`, this is the moment map equation `ι_(ξ_O) ω = d⟨ι, ξ⟩` at `ν`
-for the inclusion `ι` of the orbit into `L*`, whose derivative is `coadjointTangentMap ν`. -/
+/-- Contracting the Kirillov–Kostant–Souriau form with the generator $`[\xi]` is evaluation at
+{lean}`ξ` after the algebraic orbit derivative. When the coadjoint orbit through {lean}`ν` is a
+smooth homogeneous space of a Lie group integrating {lean}`L`, this is the moment map equation
+$`\iota_{\xi_O} \omega = d\langle\iota, \xi\rangle` at {lean}`ν` for the inclusion $`\iota` of the
+orbit into $`L^*`, whose derivative is {lean}`coadjointTangentMap ν`. -/
 theorem kksForm_mk_left (ξ : L) (y : L ⧸ (lieAnnihilator R L ν).toSubmodule) :
     ν.kksForm (Submodule.Quotient.mk ξ) y = ν.coadjointTangentMap y ξ := by
   induction y using Submodule.Quotient.induction_on with
@@ -263,7 +294,7 @@ theorem isAlt_kksForm : ν.kksForm.IsAlt := by
   | H ξ => rw [kksForm_mk, ← kirillovForm_apply]; exact ν.isAlt_kirillovForm ξ
 
 /-- The Kirillov–Kostant–Souriau form is nondegenerate, over any commutative ring and in any
-dimension: if `ν ⁅ξ, η⁆ = 0` for every `η`, then `ξ` stabilizes `ν`. -/
+dimension: if $`\nu([\xi, \eta]) = 0` for every $`\eta`, then $`\xi` stabilizes {lean}`ν`. -/
 theorem kksForm_nondegenerate : ν.kksForm.Nondegenerate := by
   refine (LinearMap.IsRefl.nondegenerate_iff_separatingLeft ν.isAlt_kksForm.isRefl).mpr ?_
   intro x hx
@@ -294,16 +325,16 @@ section Map
 
 variable {L' : Type*} [LieRing L'] [LieAlgebra R L'] {ν} (ν' : Dual R L') {f : L →ₗ⁅R⁆ L'}
 
-/-- Along a Lie algebra map `f : L → L'` with `ν = ν' ∘ f`, the dual map `f^*` intertwines the
-coadjoint actions: `f^* ⁅f ξ, ν'⁆ = ⁅ξ, ν⁆`. -/
+/-- Along a Lie algebra map $`f : L \to L'` with $`\nu = \nu' \circ f`, the dual map $`f^*`
+intertwines the coadjoint actions: $`f^*[f(\xi), \nu'] = [\xi, \nu]`. -/
 theorem lie_comp_of_comp_eq (hν : ν'.comp (f : L →ₗ[R] L') = ν) (ξ : L) :
     (⁅f ξ, ν'⁆ : Dual R L').comp (f : L →ₗ[R] L') = ⁅ξ, ν⁆ := by
   subst hν
   ext η
   simp
 
-/-- Along a Lie algebra map `f : L → L'` with `ν = ν' ∘ f`, the Kirillov form of `ν` is the
-pullback of that of `ν'`. -/
+/-- Along a Lie algebra map $`f : L \to L'` with $`\nu = \nu' \circ f`, the Kirillov form of
+{lean}`ν` is the pullback of that of {lean}`ν'`. -/
 theorem kirillovForm_eq_of_comp_eq (hν : ν'.comp (f : L →ₗ[R] L') = ν) (ξ η : L) :
     ν.kirillovForm ξ η = ν'.kirillovForm (f ξ) (f η) := by
   subst hν
@@ -311,9 +342,9 @@ theorem kirillovForm_eq_of_comp_eq (hν : ν'.comp (f : L →ₗ[R] L') = ν) (�
 
 variable {ν'}
 
-/-- **Coadjoint stabilizers pull back along surjective Lie algebra maps.** If `f : L → L'` is a
-surjective Lie algebra map and `ν = ν' ∘ f`, then `L_ν = f⁻¹(L'_ν')`. In particular `L_ν` contains
-the kernel of `f`. -/
+/-- *Coadjoint stabilizers pull back along surjective Lie algebra maps.* If $`f : L \to L'` is a
+surjective Lie algebra map and $`\nu = \nu' \circ f`, then $`L_{\nu} = f^{-1}(L'_{\nu'})`. In
+particular $`L_{\nu}` contains the kernel of {lean}`f`. -/
 theorem lieAnnihilator_eq_comap (hf : Function.Surjective f)
     (hν : ν'.comp (f : L →ₗ[R] L') = ν) :
     lieAnnihilator R L ν = (lieAnnihilator R L' ν').comap f := by
@@ -325,8 +356,8 @@ theorem lieAnnihilator_eq_comap (hf : Function.Surjective f)
   obtain ⟨η, rfl⟩ := hf η'
   simpa using LinearMap.congr_fun h η
 
-/-- The submodule form of `Module.Dual.lieAnnihilator_eq_comap`, the hypothesis of
-`Submodule.mapQ`. -/
+/-- The submodule form of {name}`Module.Dual.lieAnnihilator_eq_comap`, the hypothesis of
+{name}`Submodule.mapQ`. -/
 private theorem toSubmodule_lieAnnihilator_eq_comap (hf : Function.Surjective f)
     (hν : ν'.comp (f : L →ₗ[R] L') = ν) :
     (lieAnnihilator R L ν).toSubmodule =
@@ -337,12 +368,12 @@ private theorem toSubmodule_lieAnnihilator_eq_comap (hf : Function.Surjective f)
 
 variable (ν')
 
-/-- A surjective Lie algebra map `f : L → L'` with `ν = ν' ∘ f` induces the linear equivalence
-`[ξ] ↦ [f ξ]` (`Module.Dual.quotientLieAnnihilatorEquiv_mk`) from the algebraic tangent model
-`L ⧸ L_ν` of the coadjoint orbit through `ν` onto that of `ν'`. It carries the
-Kirillov–Kostant–Souriau form of `ν'` back to that of `ν`
-(`Module.Dual.kksForm_quotientLieAnnihilatorEquiv`). For a Lie algebra automorphism this is the
-invariance of the KKS form; for the differential of a covering homomorphism of Lie groups it
+/-- A surjective Lie algebra map $`f : L \to L'` with $`\nu = \nu' \circ f` induces the linear
+equivalence $`[\xi] \mapsto [f \xi]` ({forward}`Module.Dual.quotientLieAnnihilatorEquiv_mk`) from
+the algebraic tangent model $`L / L_{\nu}` of the coadjoint orbit through {lean}`ν` onto that of
+{lean}`ν'`. It carries the Kirillov–Kostant–Souriau form of {lean}`ν'` back to that of {lean}`ν`
+({forward}`Module.Dual.kksForm_quotientLieAnnihilatorEquiv`). For a Lie algebra automorphism this is
+the invariance of the KKS form; for the differential of a covering homomorphism of Lie groups it
 identifies the coadjoint orbit models of the two groups. -/
 noncomputable def quotientLieAnnihilatorEquiv (hf : Function.Surjective f)
     (hν : ν'.comp (f : L →ₗ[R] L') = ν) :
@@ -373,9 +404,9 @@ theorem quotientLieAnnihilatorEquiv_symm_mk (ξ : L) :
       Submodule.Quotient.mk ξ := by
   rw [LinearEquiv.symm_apply_eq, quotientLieAnnihilatorEquiv_mk]
 
-/-- **Naturality of the Kirillov–Kostant–Souriau form.** Along a surjective Lie algebra map
-`f : L → L'` with `ν = ν' ∘ f`, the equivalence `[ξ] ↦ [f ξ]` of algebraic tangent models carries
-`ω_ν'` to `ω_ν`. -/
+/-- *Naturality of the Kirillov–Kostant–Souriau form.* Along a surjective Lie algebra map
+$`f : L \to L'` with $`\nu = \nu' \circ f`, the equivalence $`[\xi] \mapsto [f \xi]` of algebraic
+tangent models carries $`\omega_{\nu}'` to $`\omega_{\nu}`. -/
 @[simp]
 theorem kksForm_quotientLieAnnihilatorEquiv (x y : L ⧸ (lieAnnihilator R L ν).toSubmodule) :
     ν'.kksForm (quotientLieAnnihilatorEquiv ν' hf hν x)
@@ -387,8 +418,8 @@ theorem kksForm_quotientLieAnnihilatorEquiv (x y : L ⧸ (lieAnnihilator R L ν)
       rw [quotientLieAnnihilatorEquiv_mk, quotientLieAnnihilatorEquiv_mk, kksForm_mk, kksForm_mk,
         ← kirillovForm_apply, ← kirillovForm_apply, kirillovForm_eq_of_comp_eq ν' hν]
 
-/-- Along a surjective Lie algebra map `f : L → L'` with `ν = ν' ∘ f`, the orbit derivatives
-correspond under the dual map `f^*`: `f^* (T_ν' [f ξ]) = T_ν [ξ]`. -/
+/-- Along a surjective Lie algebra map $`f : L \to L'` with $`\nu = \nu' \circ f`, the orbit
+derivatives correspond under the dual map $`f^*`: $`f^*(T_{\nu'}[f(\xi)]) = T_{\nu}[\xi]`. -/
 @[simp]
 theorem coadjointTangentMap_quotientLieAnnihilatorEquiv
     (x : L ⧸ (lieAnnihilator R L ν).toSubmodule) :
@@ -408,14 +439,14 @@ section Prod
 variable {L₁ L₂ : Type*} [LieRing L₁] [LieAlgebra R L₁] [LieRing L₂] [LieAlgebra R L₂]
   (ν₁ : Dual R L₁) (ν₂ : Dual R L₂)
 
-/-- The coadjoint action of `L₁ × L₂` on the functional `(η₁, η₂) ↦ ν₁ η₁ + ν₂ η₂` is
-componentwise. -/
+/-- The coadjoint action of $`L_1 \times L_2` on the functional
+$`(\eta_1, \eta_2) \mapsto \nu_1 \eta_1 + \nu_2 \eta_2` is componentwise. -/
 @[simp]
 theorem lie_coprod (ξ : L₁ × L₂) :
     ⁅ξ, (ν₁.coprod ν₂ : Dual R (L₁ × L₂))⁆ = (⁅ξ.1, ν₁⁆ : Dual R L₁).coprod ⁅ξ.2, ν₂⁆ := by
   ext <;> simp
 
-/-- **The coadjoint stabilizer of a product functional is the product of the stabilizers.** -/
+/-- *The coadjoint stabilizer of a product functional is the product of the stabilizers.* -/
 theorem toSubmodule_lieAnnihilator_coprod :
     (lieAnnihilator R (L₁ × L₂) (ν₁.coprod ν₂)).toSubmodule =
       (lieAnnihilator R L₁ ν₁).toSubmodule.prod (lieAnnihilator R L₂ ν₂).toSubmodule := by
@@ -426,11 +457,12 @@ theorem toSubmodule_lieAnnihilator_coprod :
   · simpa using congrArg (fun g ↦ g.comp (LinearMap.inl R L₁ L₂)) h
   · simpa using congrArg (fun g ↦ g.comp (LinearMap.inr R L₁ L₂)) h
 
-/-- The algebraic tangent model of the coadjoint orbit of `(η₁, η₂) ↦ ν₁ η₁ + ν₂ η₂` in the
-product Lie algebra `L₁ × L₂` is the product of those of `ν₁` and `ν₂`, by
-`[(ξ₁, ξ₂)] ↦ ([ξ₁], [ξ₂])` (`Module.Dual.quotientLieAnnihilatorProdEquiv_mk`). It carries the
-Kirillov–Kostant–Souriau form to the sum of the two factor forms
-(`Module.Dual.kksForm_coprod`). -/
+/-- The algebraic tangent model of the coadjoint orbit of
+$`(\eta_1, \eta_2) \mapsto \nu_1 \eta_1 + \nu_2 \eta_2` in the product Lie algebra $`L_1 \times L_2`
+is the product of those of {lean}`ν₁` and {lean}`ν₂`, by
+$`[(\xi_1, \xi_2)] \mapsto ([\xi_1], [\xi_2])`
+({forward}`Module.Dual.quotientLieAnnihilatorProdEquiv_mk`). It carries the Kirillov–Kostant–Souriau
+form to the sum of the two factor forms ({forward}`Module.Dual.kksForm_coprod`). -/
 noncomputable def quotientLieAnnihilatorProdEquiv :
     ((L₁ × L₂) ⧸ (lieAnnihilator R (L₁ × L₂) (ν₁.coprod ν₂)).toSubmodule) ≃ₗ[R]
       (L₁ ⧸ (lieAnnihilator R L₁ ν₁).toSubmodule) × (L₂ ⧸ (lieAnnihilator R L₂ ν₂).toSubmodule) :=
@@ -450,9 +482,10 @@ theorem quotientLieAnnihilatorProdEquiv_symm_mk (ξ₁ : L₁) (ξ₂ : L₂) :
       Submodule.Quotient.mk (ξ₁, ξ₂) := by
   rw [LinearEquiv.symm_apply_eq, quotientLieAnnihilatorProdEquiv_mk]
 
-/-- **The Kirillov–Kostant–Souriau form of a product is the sum of the factor forms.** Under
-`[(ξ₁, ξ₂)] ↦ ([ξ₁], [ξ₂])`, the KKS form of `(η₁, η₂) ↦ ν₁ η₁ + ν₂ η₂` on `L₁ × L₂` is
-`ω_ν₁ + ω_ν₂`. -/
+/-- *The Kirillov–Kostant–Souriau form of a product is the sum of the factor forms.* Under
+$`[(\xi_1, \xi_2)] \mapsto ([\xi_1], [\xi_2])`, the KKS form of
+$`(\eta_1, \eta_2) \mapsto \nu_1 \eta_1 + \nu_2 \eta_2` on $`L_1 \times L_2` is
+$`\omega_{\nu_1} + \omega_{\nu_2}`. -/
 theorem kksForm_coprod
     (x y : (L₁ × L₂) ⧸ (lieAnnihilator R (L₁ × L₂) (ν₁.coprod ν₂)).toSubmodule) :
     kksForm (ν₁.coprod ν₂) x y =
@@ -465,9 +498,10 @@ theorem kksForm_coprod
     induction y using Submodule.Quotient.induction_on with
     | H η => simp
 
-/-- **Coadjoint orbit dimensions add over products.** When the algebraic tangent models of `ν₁` and
-`ν₂` are free of finite rank, that of `(η₁, η₂) ↦ ν₁ η₁ + ν₂ η₂` in `L₁ × L₂` has rank
-`rank (L₁ ⧸ L₁_ν₁) + rank (L₂ ⧸ L₂_ν₂)`. -/
+/-- *Coadjoint orbit dimensions add over products.* When the algebraic tangent models of {lean}`ν₁`
+and {lean}`ν₂` are free of finite rank, that of
+$`(\eta_1, \eta_2) \mapsto \nu_1 \eta_1 + \nu_2 \eta_2` in $`L_1 \times L_2` has rank
+$`\operatorname{rank}(L_1 / {L_1}_{\nu_1}) + \operatorname{rank}(L_2 / {L_2}_{\nu_2})`. -/
 theorem finrank_quotient_lieAnnihilator_coprod [StrongRankCondition R]
     [Module.Free R (L₁ ⧸ (lieAnnihilator R L₁ ν₁).toSubmodule)]
     [Module.Free R (L₂ ⧸ (lieAnnihilator R L₂ ν₂).toSubmodule)]
@@ -482,17 +516,19 @@ end Prod
 
 /-! ### The Lie–Poisson sharp map -/
 
-/-- The Lie–Poisson sharp image `π♯α = ν.kirillovForm α = -⁅α, ν⁆` is the orbit derivative of
-`[-α] ∈ L ⧸ L_ν`. -/
+/-- The Lie–Poisson sharp image $`\pi^\sharp \alpha` = {lean}`ν.kirillovForm α` = $`-[\alpha, \nu]`
+is the orbit derivative of $`[-\alpha] \in L / L_{\nu}`. -/
 theorem kirillovForm_eq_coadjointTangentMap_mk_neg (α : L) :
     ν.kirillovForm α = ν.coadjointTangentMap (Submodule.Quotient.mk (-α)) := by
   ext η
   rw [kirillovForm_eq_neg_lie_apply, coadjointTangentMap_mk, neg_lie, LinearMap.neg_apply]
 
-/-- **The Kirillov–Kostant–Souriau form inverts the Lie–Poisson sharp map.** The positive
-Lie–Poisson tensor of `L*` at `ν`, `{ℓ_α, ℓ_β}(ν) = ν ⁅α, β⁆`, is the Kirillov form on covectors
-`α, β ∈ L ⊆ L**`, and its sharp map `β(π♯α) = π(α, β)` is `α ↦ ν.kirillovForm α`. If the orbit
-derivative carries `x, y ∈ L ⧸ L_ν` to `π♯α` and `π♯β`, then `ω_ν(x, y) = π_ν(α, β)`. -/
+/-- *The Kirillov–Kostant–Souriau form inverts the Lie–Poisson sharp map.* The positive Lie–Poisson
+tensor of $`L^*` at {lean}`ν`, $`\{\ell_{\alpha}, \ell_{\beta}\}(\nu) = \nu([\alpha, \beta])`, is
+the Kirillov form on covectors $`\alpha, \beta \in L \subseteq L\cdot\cdot`, and its sharp map
+$`\beta(\pi^\sharp \alpha) = \pi(\alpha, \beta)` is {lean}`fun (α : L) => ν.kirillovForm α`. If the
+orbit derivative carries $`x, y \in L / L_{\nu}` to $`\pi^\sharp \alpha` and $`\pi^\sharp \beta`,
+then $`\omega_{\nu}(x, y) = \pi_{\nu}(\alpha, \beta)`. -/
 theorem kksForm_eq_kirillovForm_of_coadjointTangentMap_eq {α β : L}
     {x y : L ⧸ (lieAnnihilator R L ν).toSubmodule}
     (hx : ν.coadjointTangentMap x = ν.kirillovForm α)
@@ -502,9 +538,9 @@ theorem kksForm_eq_kirillovForm_of_coadjointTangentMap_eq {α β : L}
   rw [ν.coadjointTangentMap_injective hx, ν.coadjointTangentMap_injective hy, kksForm_mk,
     kirillovForm_apply, neg_lie, lie_neg, neg_neg]
 
-/-- **The orbit derivative and the Lie–Poisson sharp map have the same image**, the subspace
-`L · ν = {⁅ξ, ν⁆}` of `L*`: the sharp image `π♯α = ν.kirillovForm α` is the orbit derivative of
-`[-α]`. -/
+/-- *The orbit derivative and the Lie–Poisson sharp map have the same image*, the subspace
+$`L \cdot \nu = \{[\xi, \nu]\}` of $`L^*`: the sharp image $`\pi^\sharp \alpha` =
+{lean}`ν.kirillovForm` applied to $`\alpha` is the orbit derivative of $`[-\alpha]`. -/
 theorem range_coadjointTangentMap :
     LinearMap.range ν.coadjointTangentMap = LinearMap.range ν.kirillovForm := by
   refine le_antisymm ?_ fun _ ⟨α, hα⟩ ↦
@@ -513,9 +549,9 @@ theorem range_coadjointTangentMap :
   induction x using Submodule.Quotient.induction_on with
   | H ξ => exact ⟨-ξ, by rw [kirillovForm_eq_coadjointTangentMap_mk_neg, neg_neg]⟩
 
-/-- **The rank of the Lie–Poisson tensor at `ν` is the dimension of the algebraic tangent model**
-`L ⧸ L_ν` of the coadjoint orbit through `ν`, since the injective orbit derivative has the same
-image as the sharp map. -/
+/-- *The rank of the Lie–Poisson tensor at {lean}`ν` is the dimension of the algebraic tangent
+model* $`L / L_{\nu}` of the coadjoint orbit through {lean}`ν`, since the injective orbit derivative
+has the same image as the sharp map. -/
 theorem finrank_range_kirillovForm :
     finrank R (LinearMap.range ν.kirillovForm) =
       finrank R (L ⧸ (lieAnnihilator R L ν).toSubmodule) := by
@@ -527,10 +563,10 @@ namespace Module.Dual
 
 variable {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L] (ν : Dual K L)
 
-/-- **The image of the Lie–Poisson sharp map is the annihilator of the stabilizer.** For a
-finite-dimensional Lie algebra over a field, the sharp images `π♯α = ν.kirillovForm α` at `ν` are
-exactly the covectors vanishing on the coadjoint stabilizer `L_ν`, the kernel of the alternating
-form `ν.kirillovForm`. -/
+/-- *The image of the Lie–Poisson sharp map is the annihilator of the stabilizer.* For a
+finite-dimensional Lie algebra over a field, the sharp images $`\pi^\sharp \alpha` =
+{lean}`ν.kirillovForm` applied to $`\alpha` at {lean}`ν` are exactly the covectors vanishing on the
+coadjoint stabilizer $`L_{\nu}`, the kernel of the alternating form {lean}`ν.kirillovForm`. -/
 theorem range_kirillovForm [FiniteDimensional K L] :
     LinearMap.range ν.kirillovForm = (lieAnnihilator K L ν).toSubmodule.dualAnnihilator := by
   have h : LinearMap.flip ν.kirillovForm = -ν.kirillovForm := by
@@ -548,10 +584,12 @@ variable {R L M : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
   [AddCommGroup M] [Module R M] [LieRingModule L M] [LieModule R L M]
   {B : LinearMap.BilinForm R M}
 
-/-- **Annihilators of invariant-form covectors.** For a bilinear form `B` on a Lie module `M`,
-invariant under `L` and with trivial left radical, the annihilator in `L` of the linear form
-`B m = B(m, ·)` is the annihilator of `m`. For `M = L` this says that the infinitesimal coadjoint
-stabilizer of `B μ` is the centralizer `{ξ | ⁅ξ, μ⁆ = 0}` of `μ`. -/
+/-- *Annihilators of invariant-form covectors.* For a bilinear form {lean}`B` on a Lie module
+{lean}`M`, invariant under {lean}`L` and with trivial left radical, the annihilator in {lean}`L` of
+the linear form $`B m = B(m, \cdot)` is the annihilator of {lean}`m`. For $`M = L` this says that
+the infinitesimal coadjoint stabilizer of $`B \mu` is the centralizer $`\{\xi \mid [\xi, \mu] = 0\}`
+of $`\mu`.
+-/
 theorem lieAnnihilator_bilinForm_apply_eq_of_lieInvariant (hB : B.lieInvariant L)
     (hB' : LinearMap.SeparatingLeft B) (m : M) :
     lieAnnihilator R L (B m) = lieAnnihilator R L m := by

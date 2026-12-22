@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Lie.Hom
 public import TauCeti.LinearAlgebra.Matrix.Cartan.Realization.Hom
 public import TauCeti.LinearAlgebra.Matrix.Cartan.Realization.Uniqueness
 
+set_option doc.verso true
+
 /-!
 # Functoriality in the Cartan realization
 
@@ -24,7 +26,7 @@ These maps retain the whole Cartan space, including extra central directions; th
 replace it by the span of the simple coroots. The construction applies to arbitrary integer
 matrices over any field.
 
-Reference: V. G. Kac, *Infinite-dimensional Lie algebras*, third edition, §§1.1–1.3.
+Reference: V. G. Kac, _Infinite-dimensional Lie algebras_, third edition, §§1.1–1.3.
 -/
 
 public section

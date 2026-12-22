@@ -9,22 +9,26 @@ public import TauCeti.Algebra.Lie.Basic
 public import TauCeti.Algebra.Lie.F4.ShortRoot.Modular.Lattice
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.F4.ShortRootWeight.RootString
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.F4.ShortRootWeight.CartanDetector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Centralizers of the short-root vectors in modular type F₄
 
-The main result, `mem_f4ShortRootSubspace_of_forall_lie_rootVector_eq_zero`, shows that an
-element of the modular Chevalley algebra bracketing to zero with every short-root vector lies
-in the short-root subspace. Thus the kernel of the adjoint action on the short-root ideal is
-contained in the ideal, as needed for the quotient construction.
+The main result,
+{forward (full := TauCeti.DynkinType.mem_f4ShortRootSubspace_of_forall_lie_rootVector_eq_zero)}`mem_f4ShortRootSubspace_of_forall_lie_rootVector_eq_zero`,
+shows that an element of the modular Chevalley algebra bracketing to zero with every short-root
+vector lies in the short-root subspace. Thus the kernel of the adjoint action on the short-root
+ideal is contained in the ideal, as needed for the quotient construction.
 
 The coordinate lemmas detect long-root and Cartan components from brackets with short-root
 vectors; together they give the centralizer inclusion above.
 
 ## References
 
-* R. Steinberg, *Endomorphisms of linear algebraic groups*, Memoirs AMS 80 (1968), §11.
-* R. W. Carter, *Simple Groups of Lie Type*, §12.3.
+* R. Steinberg, _Endomorphisms of linear algebraic groups_, Memoirs AMS 80 (1968), §11.
+* R. W. Carter, _Simple Groups of Lie Type_, §12.3.
 -/
 
 public section

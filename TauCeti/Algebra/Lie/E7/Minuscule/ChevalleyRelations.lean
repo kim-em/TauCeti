@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.Lie.E7.Minuscule.Carrier
 public import TauCeti.Algebra.Lie.Presentation.MinusculeWeightTable.NestedCommutator
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.ChevalleyRelations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chevalley relations between simple-root subgroups of the type-E₇ minuscule carrier
@@ -15,37 +18,39 @@ import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.ChevalleyRel
 The numbered positive and negative simple-root subgroups of the integral minuscule carrier
 satisfy the commuting Chevalley relations. Two roots of the same sign commute when their nodes
 are not joined in the Dynkin diagram, and roots of opposite signs commute at distinct nodes.
-These are equalities in the carrier's group of points over **every** commutative ring, including
+These are equalities in the carrier's group of points over *every* commutative ring, including
 rings of positive characteristic.
 
 Together these give the zero-commutator cases of the pinned Chevalley relations for the E₇
 carrier. They allow the numbered root-subgroup points to be reordered at nonadjacent nodes or
 at distinct nodes with opposite signs.
 
-At adjacent nodes `i` and `j` the root points do not commute. Instead they satisfy the nested
-commutator relations `⁅⁅xᵢ(t), xⱼ(s)⁆, x₋ⱼ(r)⁆ = xᵢ(t * s * r)` and
-`⁅⁅x₋ᵢ(t), x₋ⱼ(s)⁆, xⱼ(r)⁆ = x₋ᵢ(t * s * r)`, again over every commutative ring.
-The minuscule weight table supplies the square-zero identities
-and the Serre relations between the integral generator matrices supply the bracket and
-vanishing-product identities that `Matrix.coe_commutatorElement_commutatorElement_eq_one_add_smul`
-turns into the group identity.
+At adjacent nodes $`i` and $`j` the root points do not commute. Instead they satisfy the nested
+commutator relations $`[[x_i(t), x_j(s)], x_{-j}(r)] = x_i(t s r)` and
+$`[[x_{-i}(t), x_{-j}(s)], x_j(r)] = x_{-i}(t s r)`, again over every commutative ring. The
+minuscule weight table supplies the square-zero identities and the Serre relations between the
+integral generator matrices supply the bracket and vanishing-product identities that
+{name}`Matrix.coe_commutatorElement_commutatorElement_eq_one_add_smul` turns into the group
+identity.
 
 ## Main results
 
-* `TauCeti.E7Minuscule.commute_rootSubgroupPoints_inl_inl` and `commute_rootSubgroupPoints_inr_inr`:
+* {forward}`TauCeti.E7Minuscule.commute_rootSubgroupPoints_inl_inl` and
+  {forward (full := TauCeti.E7Minuscule.commute_rootSubgroupPoints_inr_inr)}`commute_rootSubgroupPoints_inr_inr`:
   root points of the same sign commute at nonadjacent nodes.
-* `TauCeti.E7Minuscule.commute_rootSubgroupPoints_inl_inr` and `commute_rootSubgroupPoints_inr_inl`:
+* {forward}`TauCeti.E7Minuscule.commute_rootSubgroupPoints_inl_inr` and
+  {forward (full := TauCeti.E7Minuscule.commute_rootSubgroupPoints_inr_inl)}`commute_rootSubgroupPoints_inr_inl`:
   root points of opposite signs commute at distinct nodes.
-* `TauCeti.E7Minuscule.commutatorElement_commutatorElement_rootSubgroupPoints_inl` and
-  `commutatorElement_commutatorElement_rootSubgroupPoints_inr`: the nested commutator relations at
-  adjacent nodes.
+* {forward}`TauCeti.E7Minuscule.commutatorElement_commutatorElement_rootSubgroupPoints_inl` and
+  {forward (full := TauCeti.E7Minuscule.commutatorElement_commutatorElement_rootSubgroupPoints_inr)}`commutatorElement_commutatorElement_rootSubgroupPoints_inr`:
+  the nested commutator relations at adjacent nodes.
 
 ## References
 
 * Formalization adapted:
-  `TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.SimpleRootRelations`.
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§25–26.
+  {module -checked}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.SimpleRootRelations`.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§25–26.
 -/
 
 public section
@@ -113,8 +118,8 @@ section NestedCommutators
 
 open scoped commutatorElement
 
-/-- **The nested commutator relation of positive simple-root points at adjacent nodes**:
-`⁅⁅xᵢ(t), xⱼ(s)⁆, x₋ⱼ(r)⁆ = xᵢ(t * s * r)` over every commutative ring. -/
+/-- *The nested commutator relation of positive simple-root points at adjacent nodes*:
+$`[[x_i(t), x_j(s)], x_{-j}(r)] = x_i(t s r)` over every commutative ring. -/
 theorem commutatorElement_commutatorElement_rootSubgroupPoints_inl {i j : Fin 7}
     (hij : CartanMatrix.E 7 i j = -1) (A : Type u) [CommRing A] (t s r : A) :
     ⁅⁅rootSubgroupPoints (.inl i) A (Multiplicative.ofAdd t),
@@ -134,8 +139,8 @@ theorem commutatorElement_commutatorElement_rootSubgroupPoints_inl {i j : Fin 7}
     (by rw [coe_rootSubgroupPoints_inl, toAdd_ofAdd, weightTable_raisingMatrix])
     (by rw [coe_rootSubgroupPoints_inr, toAdd_ofAdd, weightTable_loweringMatrix])
 
-/-- **The nested commutator relation of negative simple-root points at adjacent nodes**:
-`⁅⁅x₋ᵢ(t), x₋ⱼ(s)⁆, xⱼ(r)⁆ = x₋ᵢ(t * s * r)` over every commutative ring. -/
+/-- *The nested commutator relation of negative simple-root points at adjacent nodes*:
+$`[[x_{-i}(t), x_{-j}(s)], x_j(r)] = x_{-i}(t s r)` over every commutative ring. -/
 theorem commutatorElement_commutatorElement_rootSubgroupPoints_inr {i j : Fin 7}
     (hij : CartanMatrix.E 7 i j = -1) (A : Type u) [CommRing A] (t s r : A) :
     ⁅⁅rootSubgroupPoints (.inr i) A (Multiplicative.ofAdd t),

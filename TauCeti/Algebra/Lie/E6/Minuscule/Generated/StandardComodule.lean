@@ -8,27 +8,29 @@ module
 public import TauCeti.Algebra.Lie.E6.Minuscule.Generated.Basic
 public import TauCeti.Algebra.Lie.E6.Minuscule.StandardComodule
 
+set_option doc.verso true
+
 /-!
 # The standard comodule of the generated type-E₆ minuscule subgroup
 
-The subgroup of `GL₂₇` generated directly over a commutative ring by the numbered minuscule
-root subgroups and weight torus has a faithful standard comodule. Over any field this comodule
-is simple: the torus separates the 27 weight lines, and the root matrices connect them.
+The subgroup of $`\operatorname{GL}_{27}` generated directly over a commutative ring by the numbered
+minuscule root subgroups and weight torus has a faithful standard comodule. Over any field this
+comodule is simple: the torus separates the 27 weight lines, and the root matrices connect them.
 
 This subgroup is not identified with the specialization of the integral minuscule carrier.
 In particular, its representation-theoretic properties do not imply reducedness of that
 specialization. The two comodules share their weight decomposition and root matrices, so the
 simplicity criterion
-`TauCeti.E6Minuscule.isSimpleOrder_of_minusculeWeights_of_rootSubgroupPoints` applies to both
+{name}`TauCeti.E6Minuscule.isSimpleOrder_of_minusculeWeights_of_rootSubgroupPoints` applies to both
 without repeating the weight-graph argument.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §26.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2 and II.2.
+* J. E. Humphreys, _Linear Algebraic Groups_, §26.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2 and II.2.
 
 The quotient-comodule construction follows
-`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Generated.StandardComodule`.
+{module -checked}`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Generated.StandardComodule`.
 -/
 
 public section
@@ -42,7 +44,7 @@ universe u v
 
 variable (R : Type u) [CommRing R]
 
-/-- The weight torus factored through the subgroup generated over `R`. -/
+/-- The weight torus factored through the subgroup generated over {lean}`R`. -/
 noncomputable def generatedWeightTorusCoordinateMap :
     generatedCoordinateHopfAlgebra R ⟶
       (DiagonalizableGroup.coordinateRing R (SplitTorus.characterGroup (Fin 6))).obj :=
@@ -88,7 +90,7 @@ theorem pointToGeneralLinear_mapDomain_generatedCoordinateLift_inl_eq_rootSubgro
   rw [hpoint,
     pointToGeneralLinear_mapDomain_rootSubgroupToBaseChangeCoordinateMap_eq_rootSubgroupPoints]
 
-/-- The standard right comodule of the generated type-`E₆` minuscule subgroup on `R²⁷`. -/
+/-- The standard right comodule of the generated type-$`E_6` minuscule subgroup on $`R^{27}`. -/
 @[instance_reducible]
 noncomputable def generatedStandardComodule :
     Comodule R (generatedCoordinateHopfAlgebra R) (Fin 27 → R) :=
@@ -96,7 +98,7 @@ noncomputable def generatedStandardComodule :
 
 attribute [local instance] generatedStandardComodule
 
-/-- The standard comodule of the generated type-`E₆` minuscule subgroup is faithful over every
+/-- The standard comodule of the generated type-$`E_6` minuscule subgroup is faithful over every
 commutative ring. -/
 theorem isFaithful_generatedStandardComodule :
     Comodule.IsFaithful (k := R) (H := generatedCoordinateHopfAlgebra R) (V := Fin 27 → R) :=
@@ -130,7 +132,7 @@ theorem generatedTorusCorestrict_eq_ofWeights :
     generatedCoordinateMap_comp_generatedWeightTorusCoordinateMap,
     GeneralLinear.hom_weightTorusBaseChangeCoordinateMap, weightTable_weight]
 
-/-- The standard comodule of the generated type-`E₆` minuscule subgroup is simple over every
+/-- The standard comodule of the generated type-$`E_6` minuscule subgroup is simple over every
 field, including characteristics two and three. -/
 instance instIsSimpleOrderGeneratedSubcomodule (k : Type u) [Field k] :
     let _ := generatedStandardComodule k

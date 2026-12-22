@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Coalgebra.Comodule.LinearlyReductive
 import TauCeti.Data.List.Involutive
 import TauCeti.Algebra.Coalgebra.Subcomodule.Coordinate
 
+set_option doc.verso true
+
 /-!
 # Complete reducibility of the doubled minuscule E₆ representation
 
@@ -22,16 +24,16 @@ eliminating normal smooth unipotent subgroups through faithfulness.
 
 The argument uses the scheme-theoretic torus coaction, so it also applies over finite fields,
 where the rational torus points need not separate weights. The dual block's root coefficients
-are `-1`, which remain invertible in every characteristic.
+are $`-1`, which remain invertible in every characteristic.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2 and II.2.
-* J. E. Humphreys, *Linear Algebraic Groups*, §26.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2 and II.2.
+* J. E. Humphreys, _Linear Algebraic Groups_, §26.
 
 The weight-extraction and reflection argument follows
-`TauCeti.Algebra.Lie.D4.Tripled.StandardComodule` and
-`TauCeti.Algebra.Lie.E6.Minuscule.StandardComodule`.
+{module -checked}`TauCeti.Algebra.Lie.D4.Tripled.StandardComodule` and
+{module -checked}`TauCeti.Algebra.Lie.E6.Minuscule.StandardComodule`.
 -/
 
 public section

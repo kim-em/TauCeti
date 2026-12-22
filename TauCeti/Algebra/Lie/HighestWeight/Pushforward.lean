@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Lie.HighestWeight.Module
 public import TauCeti.Algebra.Lie.Weights.Pushforward
 
+set_option doc.verso true
+
 /-!
 # Normalized weight multiplicities of a highest weight module
 

@@ -7,14 +7,18 @@ module
 
 public import TauCeti.Algebra.Lie.BCHGroup
 public import TauCeti.Algebra.Lie.Graded.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # BCH groups of positive-degree truncations
 
-`TauCeti.BCHGroup.truncationMap` lifts the Lie transition
-`TauCeti.PositiveDegrees.truncationMap` between nilpotent degree truncations via
-`TauCeti.BCHGroup.map`. The laws `TauCeti.BCHGroup.truncationMap_refl` and
-`TauCeti.BCHGroup.truncationMap_comp` give the identity and composition of these transitions.
+{forward}`TauCeti.BCHGroup.truncationMap` lifts the Lie transition
+{name}`TauCeti.PositiveDegrees.truncationMap` between nilpotent degree truncations via
+{name}`TauCeti.BCHGroup.map`. The laws {forward}`TauCeti.BCHGroup.truncationMap_refl` and
+{forward}`TauCeti.BCHGroup.truncationMap_comp` give the identity and composition of these
+transitions.
 -/
 
 public section
@@ -25,8 +29,8 @@ variable {N R L : Type*} [AddCommMonoid N] [DecidableEq N] [CommRing R] [LieRing
   [LieAlgebra R L] [LieAlgebra ℚ L] [SMul ℚ R] [IsScalarTower ℚ R L]
   (d : PositiveDegrees N) (ℒ : N → Submodule R L) [GradedLieAlgebra ℒ] [IsPositiveGrading d ℒ]
 
-/-- The transition from the BCH group of the order-`l` Lie truncation to that of order
-`k ≤ l`, induced by `PositiveDegrees.truncationMap`. -/
+/-- The transition from the BCH group of the order-{lean}`l` Lie truncation to that of order
+$`k \le l`, induced by {name}`PositiveDegrees.truncationMap`. -/
 noncomputable def truncationMap {k l : ℕ} (h : k ≤ l) :
     BCHGroup (d.truncatedLie ℒ l) →* BCHGroup (d.truncatedLie ℒ k) :=
   map ((d.truncationMap ℒ h).restrictScalars ℚ)
@@ -101,7 +105,7 @@ theorem truncationMap_comp {k l m : ℕ} (hkl : k ≤ l) (hlm : l ≤ m) :
 
 variable {L' : Type*} [LieRing L'] [LieAlgebra ℚ L']
 
-/-- Over `ℚ`, the Lie truncation itself induces the BCH transition. -/
+/-- Over $`\mathbb{Q}`, the Lie truncation itself induces the BCH transition. -/
 theorem truncationMap_eq_map_rat (ℒ' : N → Submodule ℚ L')
     [GradedLieAlgebra ℒ'] [IsPositiveGrading d ℒ'] {k l : ℕ} (h : k ≤ l) :
     truncationMap d ℒ' h = map (d.truncationMap ℒ' h) := by
@@ -115,8 +119,8 @@ variable {N R L : Type*} [AddCommMonoid N] [DecidableEq N] [CommRing R] [SMul �
   [LieRing L] [LieAlgebra R L] [LieAlgebra ℚ L] [IsScalarTower ℚ R L]
   (d : PositiveDegrees N) (ℒ : N → Submodule R L) [GradedLieAlgebra ℒ] [IsPositiveGrading d ℒ]
 
-/-- The logarithm of a BCH element over `ℚ`, compared with the Lie truncation over `R`,
-commutes with transitions to lower orders. -/
+/-- The logarithm of a BCH element over $`\mathbb{Q}`, compared with the Lie truncation over
+{lean}`R`, commutes with transitions to lower orders. -/
 theorem truncationMap_bchLog {k l : ℕ} (h : k ≤ l)
     (g : BCHGroup (d.truncatedLie (fun n => (ℒ n).restrictScalars ℚ) l)) :
     d.truncationMap ℒ h (d.truncatedRestrictScalarsEquiv (R := ℚ) ℒ l (BCHGroup.log g)) =

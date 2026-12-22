@@ -6,19 +6,26 @@ Authors: Codex
 module
 
 public import TauCeti.Algebra.Lie.Derivation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lie actions by derivations
 
-For a possibly non-unital, non-associative ring, `IsDerivationAction` states the Leibniz rule for
-a Lie action. A linear action with this property gives a homomorphism into the derivation Lie
-algebra. A derivation action on a unital ring kills its unit; an `R`-linear derivation action on
-a unital associative `R`-algebra kills scalars. The inner commutator action is a derivation
-action. These results apply in particular to noncommutative coefficient algebras.
+For a possibly non-unital, non-associative ring,
+{forward (full := TauCeti.IsDerivationAction)}`IsDerivationAction` states the Leibniz rule for a Lie
+action. A linear action with this property gives a homomorphism into the derivation Lie algebra. A
+derivation action on a unital ring kills its unit; an $`R`-linear derivation action on a unital
+associative $`R`-algebra kills scalars. The inner commutator action is a derivation action. These
+results apply in particular to noncommutative coefficient algebras.
 
-Adapted from `Mei/Algebra/Lie/Derivation/Action.lean` in
+Adapted from [Mei/Algebra/Lie/Derivation/Action.lean][Action] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca` (Apache 2.0).
+[3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca][Mei-3d2e9c8] (Apache 2.0).
+
+[Action]: https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/Algebra/Lie/Derivation/Action.lean
+[Mei-3d2e9c8]: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca
 -/
 
 public section
@@ -86,7 +93,8 @@ variable {R L A : Type*} [CommRing R]
 theorem IsDerivationAction.lie_one (x : L) : ⁅x, (1 : A)⁆ = 0 := by
   simpa using IsDerivationAction.lie_mul x (1 : A) (1 : A)
 
-/-- An `R`-linear derivation action kills scalars in a unital associative `R`-algebra. -/
+/-- An {lean}`R`-linear derivation action kills scalars in a unital associative {lean}`R`-algebra.
+-/
 @[simp]
 theorem IsDerivationAction.lie_algebraMap [LieAlgebra R L]
     {A : Type*} [Ring A] [Algebra R A]

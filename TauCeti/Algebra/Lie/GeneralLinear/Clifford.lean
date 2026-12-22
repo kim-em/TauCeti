@@ -10,27 +10,30 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Quadratic.Lie.Representation
 import Mathlib.Algebra.Lie.Classical
 import TauCeti.Algebra.Lie.Matrix.Single
 import TauCeti.LinearAlgebra.CliffordAlgebra.Vectors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quadratic Clifford lift of the general linear Lie algebra
 
-The adjoint action of `gl n K` preserves its trace form. Adding the central character
-`(card n / 2) trace` to its quadratic realization gives the normal-ordered quadratic lift in the
-corresponding Clifford algebra.
+The adjoint action of $`\operatorname{gl}(n, K)` preserves its trace form. Adding the central
+character $`\frac{\operatorname{card}(n)}{2} \operatorname{trace}` to its quadratic realization
+gives the normal-ordered quadratic lift in the corresponding Clifford algebra.
 
 ## Main results
 
-* `TauCeti.glCliffordHom`: the normal-ordered Lie homomorphism from matrices to the Clifford
-  algebra of their trace quadratic form.
-* `TauCeti.glCliffordHom_one`: its scalar value on the identity matrix.
-* `TauCeti.glCliffordHom_lie_ι`: its commutator action on Clifford generators.
-* `TauCeti.glCliffordHom_single`: its formula on matrix units.
-* `TauCeti.glCliffordHom_single_lie_carGenerator`: its action on matrix-unit generators.
-* `TauCeti.glCliffordHom_normalOrdering`: its decomposition into bivectors and the central
+* {forward}`TauCeti.glCliffordHom`: the normal-ordered Lie homomorphism from matrices to the
+  Clifford algebra of their trace quadratic form.
+* {forward}`TauCeti.glCliffordHom_one`: its scalar value on the identity matrix.
+* {forward}`TauCeti.glCliffordHom_lie_ι`: its commutator action on Clifford generators.
+* {forward}`TauCeti.glCliffordHom_single`: its formula on matrix units.
+* {forward}`TauCeti.glCliffordHom_single_lie_carGenerator`: its action on matrix-unit generators.
+* {forward}`TauCeti.glCliffordHom_normalOrdering`: its decomposition into bivectors and the central
   normal-ordering constant.
-* `TauCeti.glCliffordHom_injective`: it is injective once `Fintype.card n` is invertible, which
-  the quadratic part alone is not — the centre of `gl n K` is what the normal-ordering constant
-  separates.
+* {forward}`TauCeti.glCliffordHom_injective`: it is injective once {name}`Fintype.card` of $`n` is
+  invertible, which the quadratic part alone is not — the centre of $`\operatorname{gl}(n, K)` is
+  what the normal-ordering constant separates.
 -/
 
 public section
@@ -106,7 +109,7 @@ private theorem glCliffordHom_eq_algebraMap_of_commute {X : Matrix n n K}
     ZeroMemClass.coe_zero, zero_add]
 
 /-- The normal-ordered lift sends the identity matrix to the scalar
-`(Fintype.card n : K) ^ 2 / 2`. -/
+{lean}`(Fintype.card n : K) ^ 2 / 2`. -/
 @[simp]
 theorem glCliffordHom_one :
     glCliffordHom (K := K) (n := n) 1 =
@@ -225,7 +228,8 @@ private theorem matrixUnit_ι_mul_eq_bivector_add (i j k : n) :
   · simp [eq_comm, h]
 
 /-- On a matrix unit, the lift is the normal-ordered quadratic sum
-`Eᵢⱼ ↦ 1/2 ∑ₖ dᵢₖ dₖⱼ`, expressed using the canonical `carGenerator` API. -/
+$`E_{ij} \mapsto \frac{1}{2} \sum_k d_{ik} d_{kj}`, expressed using the canonical
+{name}`carGenerator` API. -/
 @[simp, grind =]
 theorem glCliffordHom_single (i j : n) :
     glCliffordHom (K := K) (n := n) (Matrix.single i j (1 : K)) =
@@ -272,14 +276,16 @@ private theorem commute_of_glCliffordHom_eq_zero {X : Matrix n n K}
   rw [Ring.lie_def, sub_eq_zero] at hXY
   exact hXY.symm
 
-/-- **The normal-ordered lift is injective as soon as `Fintype.card n` is invertible in `K`.**
-The adjoint action of `gl n K` is not faithful — its kernel is the centre, the scalar matrices
-(`TauCeti.ker_traceAdjointSO`) — so the quadratic part alone is not injective; this is the
-reductive-not-semisimple behaviour that distinguishes `gl n K` from a Killing-semisimple Lie
-algebra, where `CliffordAlgebra.adjointCliffordHom_injective` needs no hypothesis. It is the
-normal-ordering constant that repairs it: on the scalar matrix `r • 1` the lift is the scalar
-`(card n) ^ 2 * r / 2`, nonzero exactly when `r` is. The hypothesis is not removable, since in
-characteristic dividing `card n` those scalar matrices are again killed. -/
+/-- *The normal-ordered lift is injective as soon as {lean}`Fintype.card n` is invertible in
+{lean}`K`.* The adjoint action of $`\operatorname{gl}(n, K)` is not faithful — its kernel is the
+centre, the scalar matrices ({name}`TauCeti.ker_traceAdjointSO`) — so the quadratic part alone is
+not injective; this is the reductive-not-semisimple behaviour that distinguishes
+$`\operatorname{gl}(n, K)` from a Killing-semisimple Lie algebra, where
+{name}`CliffordAlgebra.adjointCliffordHom_injective` needs no hypothesis. It is the normal-ordering
+constant that repairs it: on the scalar matrix $`r \cdot 1` the lift is the scalar
+$`(\operatorname{card} n)^2 \cdot r / 2`, nonzero exactly when $`r` is. The hypothesis is not
+removable, since in characteristic dividing $`\operatorname{card} n` those scalar matrices are again
+killed. -/
 theorem glCliffordHom_injective (h : (Fintype.card n : K) ≠ 0) :
     Function.Injective (glCliffordHom (K := K) (n := n)) := by
   have key : ∀ X : Matrix n n K, glCliffordHom (K := K) (n := n) X = 0 → X = 0 := by

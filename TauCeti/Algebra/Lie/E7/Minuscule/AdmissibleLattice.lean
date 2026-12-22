@@ -7,42 +7,46 @@ module
 
 public import TauCeti.Algebra.Lie.E7.Minuscule.Basic
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.MinusculeWeightTable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The admissible lattice in the type-E7 minuscule representation
 
-This file reads the rational extension of the integral `56`-dimensional minuscule representation
-of the type-`E₇` Serre presentation, and the admissibility of its coordinate `ℤ`-lattice for the
-Serre Kostant form, off the minuscule weight table `TauCeti.E7Minuscule.weightTable`, where they
-are proved for an arbitrary table.
+This file reads the rational extension of the integral $`56`-dimensional minuscule representation of
+the type-$`E_7` Serre presentation, and the admissibility of its coordinate $`\mathbb{Z}`-lattice
+for the Serre Kostant form, off the minuscule weight table {name}`TauCeti.E7Minuscule.weightTable`,
+where they are proved for an arbitrary table.
 
 Thus the minuscule coordinate lattice is an admissible lattice for the explicit Serre-generator
-Kostant form. Its weights span the full type-`E₇` character lattice by
-`TauCeti.DynkinType.span_range_e7MinusculeWeight_eq_top`. These are the lattice inputs needed for
-the full-weight type-`E₇` Chevalley--Demazure carrier.
+Kostant form. Its weights span the full type-$`E_7` character lattice by
+{name}`TauCeti.DynkinType.span_range_e7MinusculeWeight_eq_top`. These are the lattice inputs needed
+for the full-weight type-$`E_7` Chevalley--Demazure carrier.
 
 ## Main declarations
 
-* `TauCeti.E7Minuscule.rep`: the rational minuscule representation of the universal enveloping
-  algebra.
-* `TauCeti.E7Minuscule.isSl2Triple_rep_serreRootGenerator`: the represented generators at every
-  simple node form an `sl₂` triple.
-* `TauCeti.E7Minuscule.isNilpotent_rep_serreRootGenerator`: the simple-root generators act
+* {forward}`TauCeti.E7Minuscule.rep`: the rational minuscule representation of the universal
+  enveloping algebra.
+* {forward}`TauCeti.E7Minuscule.isSl2Triple_rep_serreRootGenerator`: the represented generators at
+  every simple node form an $`sl_2` triple.
+* {forward}`TauCeti.E7Minuscule.isNilpotent_rep_serreRootGenerator`: the simple-root generators act
   nilpotently.
-* `TauCeti.E7Minuscule.rep_serreRootGenerator_inl_latticeBasis_eq_sum` and
-  `TauCeti.E7Minuscule.rep_serreRootGenerator_inr_latticeBasis_eq_sum`: the represented root
-  generators act on the lattice basis by the raising and lowering matrices.
-* `TauCeti.E7Minuscule.lattice`: the coordinate `ℤ`-lattice in the rational module.
-* `TauCeti.E7Minuscule.rep_kostantForm_mem_lattice`: the generic Kostant form preserves the
+* {forward}`TauCeti.E7Minuscule.rep_serreRootGenerator_inl_latticeBasis_eq_sum` and
+  {forward}`TauCeti.E7Minuscule.rep_serreRootGenerator_inr_latticeBasis_eq_sum`: the represented
+  root generators act on the lattice basis by the raising and lowering matrices.
+* {forward}`TauCeti.E7Minuscule.lattice`: the coordinate $`\mathbb{Z}`-lattice in the rational
+  module.
+* {forward}`TauCeti.E7Minuscule.rep_kostantForm_mem_lattice`: the generic Kostant form preserves the
   lattice.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate VI.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§13 and 26--27.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1--2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate VI.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§13 and 26--27.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1--2.
 * The rational representation and admissibility results specialize
-  `TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.MinusculeWeightTable`.
+  {module}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.MinusculeWeightTable`.
 -/
 
 public section
@@ -75,8 +79,8 @@ theorem isNilpotent_rep_serreRootGenerator (k : Fin 7 ⊕ Fin 7) :
       (TauCeti.serreRootGenerator weightTable.cartanMatrix k))) :=
   weightTable.isNilpotent_rep_serreRootGenerator k
 
-/-- The represented Cartan, positive, and negative Serre generators at every node form an `sl₂`
-triple: each simple-coroot coordinate takes the value `-1` on some minuscule weight. -/
+/-- The represented Cartan, positive, and negative Serre generators at every node form an $`sl_2`
+triple: each simple-coroot coordinate takes the value $`-1` on some minuscule weight. -/
 theorem isSl2Triple_rep_serreRootGenerator (i : Fin 7) :
     _root_.IsSl2Triple
       (rep (_root_.UniversalEnvelopingAlgebra.ι ℚ (TauCeti.serreH ℚ weightTable.cartanMatrix i)))
@@ -90,7 +94,7 @@ theorem isSl2Triple_rep_serreRootGenerator (i : Fin 7) :
 
 /-! ## The admissible coordinate lattice -/
 
-/-- The coordinate `ℤ`-lattice in the rational minuscule module. -/
+/-- The coordinate $`\mathbb{Z}`-lattice in the rational minuscule module. -/
 -- The lattice must compute when comparing bases of the minuscule and standard coordinate lattices.
 @[expose] noncomputable def lattice : Submodule ℤ (Fin 56 → ℚ) :=
   TauCeti.coordinateLattice (Fin 56)
@@ -142,7 +146,7 @@ theorem rep_serreRootGenerator_inr_latticeBasis_eq_sum (i : Fin 7) (s : Fin 56) 
     weightTable.rep_serreRootGenerator_inr_coordinateLatticeBasis_eq_sum i s
 
 /-- The minuscule coordinate lattice is stable under the generic Kostant form built from the
-type-`E₇` Serre generators. This is the form consumed by the carrier and base-change APIs. -/
+type-$`E_7` Serre generators. This is the form consumed by the carrier and base-change APIs. -/
 theorem rep_kostantForm_mem_lattice
     (u : _root_.UniversalEnvelopingAlgebra ℚ
       (Matrix.ToLieAlgebra ℚ weightTable.cartanMatrix))

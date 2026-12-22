@@ -8,34 +8,40 @@ module
 public import TauCeti.Algebra.Lie.Filtered.Action
 public import TauCeti.Algebra.PositiveDegrees.Shifted
 import TauCeti.Algebra.Lie.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive Lie actions on shifted coefficient modules
 
 A positively graded Lie algebra preserves the module supported in any translate
-`p + P` of its positive monoid. On this module, the action raises relative degree:
-a Lie element above cutoff `a` sends coefficients of order `b` to order
-`a + b + 1`. Over a rational algebra these filtered representations give exponential
-actions on shifted coefficients via `TauCeti.Algebra.Lie.Filtered.Module`.
+$`p + P` of its positive monoid. On this module, the action raises relative degree:
+a Lie element above cutoff $`a` sends coefficients of order $`b` to order
+$`a + b + 1`. Over a rational algebra these filtered representations give exponential
+actions on shifted coefficients via {module -checked}`TauCeti.Algebra.Lie.Filtered.Module`.
 
-The relative filtration is `TauCeti.PositiveDegrees.shiftedFiltration`; its presentation
-on `TauCeti.PositiveDegrees.shiftedLieSubmodule` retains Mathlib's restricted Lie action.
-The construction uses `SetLike.GradedBracket.bracket_mem` and the homogeneous decomposition,
+The relative filtration is {name}`TauCeti.PositiveDegrees.shiftedFiltration`; its presentation
+on {forward}`TauCeti.PositiveDegrees.shiftedLieSubmodule` retains Mathlib's restricted Lie action.
+The construction uses {name}`SetLike.GradedBracket.bracket_mem` and the homogeneous decomposition,
 with no positivity requirement on the ambient coefficient grading.
 
 ## Attribution
 
-Adapted from `Mei/Algebra/Lie/Graded/Shifted/Basic.lean` in
+Adapted from [Mei/Algebra/Lie/Graded/Shifted/Basic.lean][Basic] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`89e818a8131530bb5a695081c1a5b01653ff6fea` (Apache 2.0). Original notice:
+[89e818a8131530bb5a695081c1a5b01653ff6fea][Mei-89e818a] (Apache 2.0). Original notice:
 Copyright (c) 2026 Mei contributors. All rights reserved. Authors: Codex.
 
 ## References
 
-* T. Mandel, *Scattering diagrams, theta functions, and refined tropical curve counts*,
+* T. Mandel, _Scattering diagrams, theta functions, and refined tropical curve counts_,
   arXiv:1503.06183v5, §2.1 and Definition 2.10.
-* M. Gross, P. Hacking, S. Keel, and M. Kontsevich, *Canonical bases for cluster algebras*,
+* M. Gross, P. Hacking, S. Keel, and M. Kontsevich, _Canonical bases for cluster algebras_,
   arXiv:1411.1394v2, §3.
+
+[Basic]: https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8131530bb5a695081c1a5b01653ff6fea/Mei/Algebra/Lie/Graded/Shifted/Basic.lean
+[Mei-89e818a]: https://github.com/yuma-mizuno-lean/Mei/tree/89e818a8131530bb5a695081c1a5b01653ff6fea
 -/
 
 public section
@@ -55,7 +61,7 @@ variable {Γ R L M : Type*} [AddCommMonoid Γ] [Semiring R]
 
 include hℒ hpos hbr
 
-/-- Positive Lie degrees preserve coefficients supported on `p + P`. -/
+/-- Positive Lie degrees preserve coefficients supported on $`p + P`. -/
 theorem lie_mem_shiftedSubmodule (x : L) {y : M} (hy : y ∈ shiftedSubmodule ℳ d.monoid p) :
     ⁅x, y⁆ ∈ shiftedSubmodule ℳ d.monoid p := by
   have hx : x ∈ d.degreeSubmodule ℒ 0 := by simp
@@ -184,9 +190,10 @@ instance shiftedLieFiltration_isFiltrationRaising :
       have := n.property
       omega
 
-/-- The order-`k` quotient map induced by support inclusion intertwines the finite-order
-Lie representations on shifted coefficient modules. The Lie submodule and its underlying
-submodule have the same carrier by definition, so `mapQ` uses the ordinary linear inclusion. -/
+/-- The order-{lean}`k` quotient map induced by support inclusion intertwines the finite-order Lie
+representations on shifted coefficient modules. The Lie submodule and its underlying submodule have
+the same carrier by definition, so {name (full := Submodule.mapQ)}`mapQ` uses the ordinary linear
+inclusion. -/
 theorem mapQ_shiftedSupportLieInclusion_quotientLieAction [LieModule R L M]
     (q : Γ) (hpq : p - q ∈ d.monoid) (k : ℕ) (x : L)
     (y : d.shiftedLieSubmodule ℒ ℳ p ⧸ d.shiftedLieFiltration ℒ ℳ p (k + 1)) :

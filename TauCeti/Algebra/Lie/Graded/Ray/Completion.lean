@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Lie.Graded.CompletedBCHGroup
 public import TauCeti.Algebra.Lie.Graded.Ray.Abelian
 
+set_option doc.verso true
+
 /-!
 # Completed BCH subgroups on supported rays
 
@@ -17,13 +19,16 @@ completed label on the same ray. Distinct supported rays have trivial intersecti
 completed subgroup of an abelian ray is commutative.
 
 The groups give the labels for indexed wall presentations in the sense of Bridgeland,
-*Scattering diagrams, Hall algebras and stability conditions*, §§2–3
+_Scattering diagrams, Hall algebras and stability conditions_, §§2–3
 ([arXiv:1603.00416](https://arxiv.org/abs/1603.00416)). The construction adapts
-`Mei/Algebra/Lie/BCH/Ray/Basic.lean` in
+[Mei/Algebra/Lie/BCH/Ray/Basic.lean][Basic] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
 Original notice: Copyright (c) 2026 Mei contributors. All rights reserved.
 Authors: Codex.
+
+[Basic]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Algebra/Lie/BCH/Ray/Basic.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -72,7 +77,7 @@ noncomputable def expToCompletedRaySubgroup {w : SupportedRay d} (x : rayLieSuba
       ← d.map_mkQ_rayLieSubalgebra ℒ w k, LieSubalgebra.mem_map]
     exact ⟨x, x.property, rfl⟩
 
-/-- At order `k` a ray exponential projects to the exponential of its quotient class. -/
+/-- At order {lean}`k` a ray exponential projects to the exponential of its quotient class. -/
 @[simp]
 theorem projection_expToCompletedRaySubgroup {w : SupportedRay d} (x : rayLieSubalgebra ℒ w)
     (k : ℕ) :

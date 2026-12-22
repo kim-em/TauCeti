@@ -6,22 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.G2.ShortRoot.CrossProduct.Generators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagonal automorphisms and derivations of the type-G₂ cross product
 
 When multiplication by two is injective, an invertible diagonal matrix preserves the
-seven-dimensional cross product exactly when its diagonal entries are the characters
-of the short-root weight diagram. Thus tensor invariance identifies diagonal elements
-with the rank-two weight torus, rather than the full diagonal torus of `GL₇`.
-This is the diagonal part of the centralizer calculation for the short-root carrier.
-The infinitesimal counterpart, `diagonal_derivation_iff`, identifies the diagonal derivations
-with the linear span of the two weight coordinates, for the corresponding zero-weight tangent
-space calculation.
+seven-dimensional cross product exactly when its diagonal entries are the characters of the
+short-root weight diagram. Thus tensor invariance identifies diagonal elements with the rank-two
+weight torus, rather than the full diagonal torus of $`\operatorname{GL}_7`. This is the diagonal
+part of the centralizer calculation for the short-root carrier. The infinitesimal counterpart,
+{forward (full := TauCeti.G2ShortRoot.diagonal_derivation_iff)}`diagonal_derivation_iff`, identifies
+the diagonal derivations with the linear span of the two weight coordinates, for the corresponding
+zero-weight tangent space calculation.
 
 The cross-product normalization is that of
-`TauCeti.Algebra.Lie.G2.ShortRoot.CrossProduct.Basic`; the weight coordinates follow
-Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IX.
+{module}`TauCeti.Algebra.Lie.G2.ShortRoot.CrossProduct.Basic`; the weight coordinates follow
+Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IX.
 -/
 
 public section
@@ -40,7 +43,7 @@ private theorem diagonal_cross_entry {d : Fin 7 → Rˣ}
   simpa [diagonal_mul, mul_diagonal, Matrix.sum_apply, diagonal_apply,
     Matrix.smul_apply, smul_eq_mul] using he
 
-/-- An invertible diagonal matrix preserves the type-`G₂` cross product exactly when
+/-- An invertible diagonal matrix preserves the type-$`G_2` cross product exactly when
 its entries come from the rank-two weight torus, provided two is regular. -/
 theorem preservesG2Cross_diagonal_iff (h2 : IsRegular (2 : R)) (d : Fin 7 → Rˣ) :
     PreservesG2Cross (diagonal fun i => (d i : R)) ↔
@@ -81,7 +84,7 @@ theorem preservesG2Cross_diagonal_iff (h2 : IsRegular (2 : R)) (d : Fin 7 → R�
     simp_rw [hs]
     exact preservesG2Cross_diagonal_torusCharacter s
 
-/-- A diagonal endomorphism is a derivation of the type-`G₂` cross product exactly when
+/-- A diagonal endomorphism is a derivation of the type-$`G_2` cross product exactly when
 its diagonal is an infinitesimal weight-torus character, provided two is regular.
 The condition is written entrywise, so it applies over arbitrary commutative rings. -/
 theorem diagonal_derivation_iff (h2 : IsRegular (2 : R)) (d : Fin 7 → R) :

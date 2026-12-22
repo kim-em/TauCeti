@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Lie.E7.Minuscule.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Centralizer.Functorial
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Centralizer
 
+set_option doc.verso true
+
 /-!
 # The schematic torus centralizer of the specialized E₇ minuscule carrier
 
@@ -26,10 +28,11 @@ change by its root subgroups and torus.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §§16 and 26.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§16 and 26.
 * The closed-immersion argument follows
-  `TauCeti.Algebra.Lie.E7.Minuscule.Generated.TorusCentralizer`, using instead the specialized
-  integral carrier and its transported torus from `TauCeti.Algebra.Lie.E7.Minuscule.BaseChange`.
+  {module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Generated.TorusCentralizer`, using instead the
+  specialized integral carrier and its transported torus from
+  {module}`TauCeti.Algebra.Lie.E7.Minuscule.BaseChange`.
 -/
 
 public section

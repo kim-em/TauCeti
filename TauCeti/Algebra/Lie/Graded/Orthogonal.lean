@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Lie.Graded.Sign
 public import TauCeti.Algebra.Lie.Graded.Truncation
 
+set_option doc.verso true
+
 /-!
 # Lie subalgebras orthogonal to sets of characters
 
@@ -17,10 +19,13 @@ the zero sign subalgebra, and taking a positive-degree truncation carries the or
 subalgebra onto the corresponding subalgebra of the quotient. Applied to characters in a
 scattering wall, the construction specifies the possible logarithms of its labels.
 
-Adapted from `Mei/Geometry/ScatteringDiagram/KS/Orthogonal.lean` in
+Adapted from [Mei/Geometry/ScatteringDiagram/KS/Orthogonal.lean][Orthogonal] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
 Original copyright (c) 2026 Mei contributors. Original author: Codex.
+
+[Orthogonal]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/KS/Orthogonal.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -35,7 +40,7 @@ section General
 variable [SetLike.GradedBracket ℒ ℒ]
 
 /-- The Lie subalgebra spanned by homogeneous pieces annihilated in degree by every character
-in `S`. -/
+in {lean}`S`. -/
 def orthogonalLieSubalgebra (S : Set (N →+ A)) : LieSubalgebra R L :=
   supportedLieSubalgebra ℒ (⨅ θ ∈ S, (AddMonoidHom.mker θ).toAddSubsemigroup)
 

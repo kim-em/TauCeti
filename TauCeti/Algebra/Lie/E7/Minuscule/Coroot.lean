@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Tangent
 public import TauCeti.Algebra.Lie.E7.Minuscule.Root.Coroot
 public import TauCeti.Algebra.Lie.E7.Minuscule.Root.Differential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple-coroot differentials of the integral E₇ carrier
@@ -17,21 +20,23 @@ of its weight torus. Their differentials are the brackets of the normalized oppo
 simple-root vectors, over every commutative ring. These seven brackets form a basis of
 the toral tangent image, including in characteristic two.
 
-`corootCocharacter_eq_cocharacter_coroot_simpleIndex` identifies the cocharacters with the
-numbered simply connected root datum, and `cartanVector_eq_derivationComp_corootCocharacter`
-provides the bracket normalization. `cartanBasis` gives the resulting basis of the toral
-image. No maximality, full root-space decomposition, or identification of the specialized
-integral carrier with an independently pinned group is asserted.
+{forward (full := TauCeti.E7Minuscule.corootCocharacter_eq_cocharacter_coroot_simpleIndex)}`corootCocharacter_eq_cocharacter_coroot_simpleIndex`
+identifies the cocharacters with the numbered simply connected root datum, and
+{forward (full := TauCeti.E7Minuscule.cartanVector_eq_derivationComp_corootCocharacter)}`cartanVector_eq_derivationComp_corootCocharacter`
+provides the bracket normalization. {forward (full := TauCeti.E7Minuscule.cartanBasis)}`cartanBasis`
+gives the resulting basis of the toral image. No maximality, full root-space decomposition, or
+identification of the specialized integral carrier with an independently pinned group is asserted.
 
-The calculation uses the carrier-independent lemmas in `Root.Coroot`, shared with
-`Generated.Coroot`, and the integral carrier's own closed immersion and root parametrizations.
-It does not identify that carrier with the separately generated subgroup.
+The calculation uses the carrier-independent lemmas in
+{module}`TauCeti.Algebra.Lie.E7.Minuscule.Root.Coroot`, shared with the coroot module for the
+generated subgroup, and the integral carrier's own closed immersion and root parametrizations. It
+does not identify that carrier with the separately generated subgroup.
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
-* J. S. Milne, *Algebraic Groups* (2017), §§10.a and 21.1.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate VI.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §§10.a and 21.1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate VI.
 -/
 
 public section
@@ -46,7 +51,8 @@ noncomputable section
 
 variable (R : Type*) [CommRing R]
 
-/-- The differential of the integral carrier's closed immersion into `GL₅₆`, in matrix form. -/
+/-- The differential of the integral carrier's closed immersion into $`\operatorname{GL}_{56}`, in
+matrix form. -/
 def tangentMatrixLieHom :
     Derivation R (coordinateHopfAlgebra R)
       (Bialgebra.CounitAlgebra R (coordinateHopfAlgebra R) R) →ₗ⁅R⁆
@@ -92,7 +98,8 @@ theorem tangentMatrixLieHom_cartanVector (i : Fin 7) :
     (tangentMatrixLieHom_rootVector R (.inl i))
     (tangentMatrixLieHom_rootVector R (.inr i))
 
-/-- The cocharacter defined by the `i`-th fundamental-weight coordinate of the weight torus. -/
+/-- The cocharacter defined by the {lean}`i`-th fundamental-weight coordinate of the weight torus.
+-/
 def corootCocharacter (i : Fin 7) : coordinateHopfAlgebra R →ₐc[R] LaurentPolynomial R :=
   (weightTorusToBaseChangeCoordinateMap R).hom.cocharacter
     (FunLike.evalAddMonoidHom (Fin 7 →₀ ℤ) i).toMultiplicative

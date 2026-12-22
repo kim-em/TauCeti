@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.Lie.F4.ShortRoot.Represented.Carrier.Basic
 
+set_option doc.verso true
+
 /-!
 # Point actions of the represented F4 carrier quotient
 

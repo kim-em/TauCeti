@@ -12,22 +12,27 @@ public import Mathlib.LinearAlgebra.Basis.VectorSpace
 public import Mathlib.LinearAlgebra.TensorProduct.Basis
 public import TauCeti.Algebra.Lie.BaseChange.Hom
 public import TauCeti.Algebra.Lie.Rat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Lie algebras over `ℚ`-algebras are quotients of Lie algebras free as modules
+# Lie algebras over $`\mathbb{Q}`-algebras are quotients of Lie algebras free as modules
 
-Over a commutative `ℚ`-algebra `R`, every `R`-Lie algebra `L` is the image of a Lie algebra that is
-free as an `R`-module. The cover is the base change to `R` of the free Lie algebra over `ℚ` on the
-underlying set of `L`; it is free because every `ℚ`-module is. Freeness is the hypothesis of the
-Poincaré–Birkhoff–Witt theorem, so such covers reduce statements about arbitrary Lie algebras to
-the free-module case.
+Over a commutative $`\mathbb{Q}`-algebra $`R`, every $`R`-Lie algebra $`L` is the image of a Lie
+algebra that is free as an $`R`-module. The cover is the base change to $`R` of the free Lie algebra
+over $`\mathbb{Q}` on the underlying set of $`L`; it is free because every $`\mathbb{Q}`-module is.
+Freeness is the hypothesis of the Poincaré–Birkhoff–Witt theorem, so such covers reduce statements
+about arbitrary Lie algebras to the free-module case.
 
 ## Main definitions and results
 
-* `TauCeti.FreeLieCover`: the base change `R ⊗[ℚ] FreeLieAlgebra ℚ L`, a Lie algebra over `R`
-  that is free as an `R`-module (this is found by instance search, from `Module.Free.tensor`).
-* `TauCeti.exists_lieHom_surjective_freeLieCover`: a surjective `R`-Lie homomorphism from
-  `FreeLieCover R L` onto `L`.
+* {forward}`TauCeti.FreeLieCover`: the base change
+  $`R \otimes_{\mathbb{Q}} \operatorname{FreeLieAlgebra}(\mathbb{Q}, L)`, a Lie algebra over $`R`
+  that is free as an $`R`-module (this is found by instance search, from
+  {name}`Module.Free.tensor`).
+* {forward}`TauCeti.exists_lieHom_surjective_freeLieCover`: a surjective $`R`-Lie homomorphism from
+  {forward}`TauCeti.FreeLieCover` of $`R` and $`L` onto $`L`.
 -/
 
 public section
@@ -36,13 +41,14 @@ open scoped TensorProduct
 
 namespace TauCeti
 
-/-- The free Lie algebra over `ℚ` on the underlying set of `L`, extended to the `ℚ`-algebra `R`. -/
+/-- The free Lie algebra over $`\mathbb{Q}` on the underlying set of {lean}`L`, extended to the
+$`\mathbb{Q}`-algebra {lean}`R`. -/
 abbrev FreeLieCover (R L : Type*) [CommRing R] [Algebra ℚ R] := R ⊗[ℚ] FreeLieAlgebra ℚ L
 
 variable (R L : Type*) [CommRing R] [Algebra ℚ R] [LieRing L] [LieAlgebra R L]
 
-/-- **Every Lie algebra over a `ℚ`-algebra is the image of a Lie algebra free as a module**: there
-is a surjective `R`-Lie homomorphism from `FreeLieCover R L` onto `L`. -/
+/-- *Every Lie algebra over a $`\mathbb{Q}`-algebra is the image of a Lie algebra free as a module*:
+there is a surjective {lean}`R`-Lie homomorphism from {lean}`FreeLieCover R L` onto {lean}`L`. -/
 theorem exists_lieHom_surjective_freeLieCover :
     ∃ π : FreeLieCover R L →ₗ⁅R⁆ L, Function.Surjective π := by
   let _ : Module ℚ L := Module.compHom L (algebraMap ℚ R)

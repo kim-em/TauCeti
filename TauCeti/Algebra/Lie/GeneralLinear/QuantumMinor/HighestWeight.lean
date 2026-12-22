@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.Lie.GeneralLinear.QuantumMinor.Basic
 
+set_option doc.verso true
+
 /-!
 # The Capelli eigenvalue on a highest weight vector
 
@@ -23,8 +25,8 @@ public section
 
 namespace Matrix
 
-/-- The Capelli eigenvalue on a highest weight vector for the ordered principal block `a`.
-For the full quantum determinant, take `a = id`. -/
+/-- The Capelli eigenvalue on a highest weight vector for the ordered principal block {lean}`a`.
+For the full quantum determinant, take $`a = \operatorname{id}`. -/
 theorem quantumMinor_smul_of_highestWeight {ι K A M : Type*} [DecidableEq ι] [CommRing K]
     [Ring A] [Algebra K A] [AddCommGroup M] [Module A M] [Module K M] [IsScalarTower K A M]
     {n : ℕ} (E : Matrix ι ι A) (u : K) {a : Fin n → ι} (ha : Function.Injective a)

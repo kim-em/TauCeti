@@ -13,89 +13,96 @@ import TauCeti.Algebra.Lie.Cochain
 import TauCeti.Algebra.Lie.Killing.Basic
 import TauCeti.Algebra.Lie.Killing.Perfect
 import TauCeti.Algebra.Lie.Whitehead
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two-cocycles on loop algebras and their cohomology classes
 
-Let `L` be a Lie algebra over an additively torsion-free commutative ring `K`, such as a
-characteristic-zero domain, and write `x_m = t^m ⊗ x` for the modes of the polynomial loop algebra
-`loopAlgebra K ℤ L = K[t, t⁻¹] ⊗ L`. Mathlib attaches to an invariant symmetric form `Ψ` on `L` the
-residue 2-cocycle
-`LieAlgebra.LoopAlgebra.twoCocycleOfBilinear`, whose value on modes is
-`(x_m, y_n) ↦ n Ψ(x, y) δ_{m + n, 0}`, the residue of `x_m d y_n` paired by `Ψ`.
+Let $`L` be a Lie algebra over an additively torsion-free commutative ring $`K`, such as a
+characteristic-zero domain, and write $`x_m = t^m \otimes x` for the modes of the polynomial loop
+algebra $`\operatorname{loopAlgebra}(K, \mathbb{Z}, L) = K[t, t^{-1}] \otimes L`. Mathlib attaches
+to an invariant symmetric form $`\Psi` on $`L` the residue 2-cocycle
+{name}`LieAlgebra.LoopAlgebra.twoCocycleOfBilinear`, whose value on modes is
+$`(x_m, y_n) \mapsto n \Psi(x, y) \delta_{m + n, 0}`, the residue of $`x_m d y_n` paired by $`\Psi`.
 
 This file proves the mode-recurrence step of the classification of central extensions of loop
-algebras: if `L` is perfect, then a 2-cocycle with trivial coefficients is the residue cocycle of
-an invariant symmetric form on `L` exactly when it vanishes whenever its first argument is a
-constant loop `x_0 = 1 ⊗ x`.
+algebras: if $`L` is perfect, then a 2-cocycle with trivial coefficients is the residue cocycle of
+an invariant symmetric form on $`L` exactly when it vanishes whenever its first argument is a
+constant loop $`x_0 = 1 \otimes x`.
 
-The argument runs as follows. For a 2-cocycle `c` vanishing on constant loops, the cocycle
-identity with a constant first argument says that each mode block `B_{m,n} = (x, y) ↦ c(x_m, y_n)`
-is an invariant form on `L`. The cocycle identity on three modes, rewritten by invariance, says
-that `B_{k + m, n}` and `B_{k, m + n} + B_{m, k + n}` agree on brackets, hence everywhere because
-the brackets of a perfect Lie algebra span it. On each pair of vectors this is the recurrence
-`λ(k + m, n) = λ(k, m + n) + λ(m, k + n)`. Along each line `m + n = s` it makes `a ↦ λ(a, s - a)`
-additive, hence linear in `a`; since it vanishes at `a = s`, it vanishes identically unless
-`s = 0`, and on the line `s = 0` it is `a λ(1, -1)`. So `c` is the residue cocycle of `-B_{1,-1}`.
+The argument runs as follows. For a 2-cocycle $`c` vanishing on constant loops, the cocycle identity
+with a constant first argument says that each mode block $`B_{m,n} = (x, y) \mapsto c(x_m, y_n)` is
+an invariant form on $`L`. The cocycle identity on three modes, rewritten by invariance, says that
+$`B_{k + m, n}` and $`B_{k, m + n} + B_{m, k + n}` agree on brackets, hence everywhere because the
+brackets of a perfect Lie algebra span it. On each pair of vectors this is the recurrence
+$`\lambda(k + m, n) = \lambda(k, m + n) + \lambda(m, k + n)`. Along each line $`m + n = s` it makes
+$`a \mapsto \lambda(a, s - a)` additive, hence linear in $`a`; since it vanishes at $`a = s`, it
+vanishes identically unless $`s = 0`, and on the line $`s = 0` it is $`a \lambda(1, -1)`. So $`c` is
+the residue cocycle of $`-B_{1,-1}`.
 
-As a corollary, if `L` is perfect and every invariant bilinear form on `L` is a multiple of
-`Ψ`, then a 2-cocycle is a scalar multiple of the residue cocycle of `Ψ` exactly when it vanishes
-on constant loops. A finite-dimensional Lie algebra over an algebraically closed field of
-characteristic zero with irreducible adjoint module and nondegenerate Killing form, such as a
-simple Lie algebra, satisfies these hypotheses with `Ψ` its Killing form.
+As a corollary, if $`L` is perfect and every invariant bilinear form on $`L` is a multiple of
+$`\Psi`, then a 2-cocycle is a scalar multiple of the residue cocycle of $`\Psi` exactly when it
+vanishes on constant loops. A finite-dimensional Lie algebra over an algebraically closed field of
+characteristic zero with irreducible adjoint module and nondegenerate Killing form, such as a simple
+Lie algebra, satisfies these hypotheses with $`\Psi` its Killing form.
 
 The vanishing on constant loops is a normalisation that every 2-cocycle admits up to a coboundary
-when `L` is finite-dimensional with nondegenerate Killing form over a field of characteristic zero.
-For each mode `n`, the cocycle identity says that `x ↦ (y ↦ c(x_0, y_n))` is a 1-cocycle of `L`
-with values in the coadjoint module `Module.Dual K L`. This module is finite-dimensional, so
-Whitehead's first lemma writes the block as `c(x_0, y_n) = -φ_n ⁅x, y⁆`, and subtracting the
-coboundary of the 1-cochain `y_n ↦ φ_n y` removes all values on constant loops. Working one mode
-at a time avoids any Whitehead lemma for the infinite-dimensional dual of the loop algebra.
+when $`L` is finite-dimensional with nondegenerate Killing form over a field of characteristic zero.
+For each mode $`n`, the cocycle identity says that $`x \mapsto (y \mapsto c(x_0, y_n))` is a
+1-cocycle of $`L` with values in the coadjoint module {name}`Module.Dual` $`K` $`L`. This module is
+finite-dimensional, so Whitehead's first lemma writes the block as
+$`c(x_0, y_n) = -\varphi_n [x, y]`, and subtracting the coboundary of the 1-cochain
+$`y_n \mapsto \varphi_n y` removes all values on constant loops. Working one mode at a time avoids
+any Whitehead lemma for the infinite-dimensional dual of the loop algebra.
 
-Combining the two steps, for `L` finite-dimensional with nondegenerate Killing form over a field of
-characteristic zero, that is for `L` semisimple, every 2-cocycle on `loopAlgebra K ℤ L` is the sum
-of the residue cocycle of an invariant symmetric form and a coboundary; when one form `Ψ` spans the
-invariant forms, the 2-cocycles are the sums of a multiple of the residue cocycle of `Ψ` and a
-coboundary. Conversely, over a characteristic-zero domain, a nonzero multiple of the residue
-2-cochain of a nonzero symmetric form is never a coboundary: on `(x_1, y_{-1})` and `(x_{-1}, y_1)`
-it takes opposite values `∓Ψ(x, y)`, while a coboundary takes the same value `-f(⁅x, y⁆_0)` on both.
-Thus for a simple Lie algebra over an algebraically closed field of characteristic zero the second
-cohomology of its loop algebra with trivial coefficients is one-dimensional, spanned by the residue
-class of the Killing form.
+Combining the two steps, for $`L` finite-dimensional with nondegenerate Killing form over a field of
+characteristic zero, that is for $`L` semisimple, every 2-cocycle on
+$`\operatorname{loopAlgebra}(K, \mathbb{Z}, L)` is the sum of the residue cocycle of an invariant
+symmetric form and a coboundary; when one form $`\Psi` spans the invariant forms, the 2-cocycles are
+the sums of a multiple of the residue cocycle of $`\Psi` and a coboundary. Conversely, over a
+characteristic-zero domain, a nonzero multiple of the residue 2-cochain of a nonzero symmetric form
+is never a coboundary: on $`(x_1, y_{-1})` and $`(x_{-1}, y_1)` it takes opposite values
+$`\mp\Psi(x, y)`, while a coboundary takes the same value $`-f([x, y]_0)` on both. Thus for a simple
+Lie algebra over an algebraically closed field of characteristic zero the second cohomology of its
+loop algebra with trivial coefficients is one-dimensional, spanned by the residue class of the
+Killing form.
 
 ## Main results
 
-* `TauCeti.LieAlgebra.LoopAlgebra.residuePairing_single_tmul`: the residue pairing on modes.
-* `TauCeti.LieAlgebra.LoopAlgebra.residuePairing_one_tmul`: the residue pairing vanishes when its
-  first argument is a constant loop.
-* `TauCeti.LieAlgebra.LoopAlgebra.single_add_tmul_mem_span_lie`: for a perfect Lie algebra, every
-  mode `x_{a + b}` is a linear combination of brackets `⁅y_a, z_b⁆`.
-* `TauCeti.LieAlgebra.LoopAlgebra.twoCochainOfBilinear_smul`: rescaling the form rescales the
-  residue 2-cochain.
-* `TauCeti.LieAlgebra.LoopAlgebra.exists_eq_twoCocycleOfBilinear_iff`: **for a perfect Lie algebra,
-  a 2-cocycle is a residue cocycle if and only if it vanishes on constant loops**.
-* `TauCeti.LieAlgebra.LoopAlgebra.exists_eq_smul_twoCocycleOfBilinear_iff`: a 2-cocycle is a
-  multiple of the residue cocycle of `Ψ` if and only if it vanishes on constant loops, for a
-  perfect Lie algebra and a form `Ψ` spanning the invariant forms.
-* `TauCeti.LieAlgebra.LoopAlgebra.exists_eq_smul_twoCocycleOfBilinear_killingForm_iff`: the case
-  of the Killing form of a simple Lie algebra.
-* `TauCeti.LieAlgebra.LoopAlgebra.exists_apply_one_tmul_eq_d₁₂_apply`: **every 2-cocycle agrees
-  with a coboundary on constant loops**, for any exponent monoid.
-* `TauCeti.LieAlgebra.LoopAlgebra.smul_twoCochainOfBilinear_mem_range_d₁₂_iff`: over a
+* {forward}`TauCeti.LieAlgebra.LoopAlgebra.residuePairing_single_tmul`: the residue pairing on
+  modes.
+* {forward}`TauCeti.LieAlgebra.LoopAlgebra.residuePairing_one_tmul`: the residue pairing vanishes
+  when its first argument is a constant loop.
+* {forward}`TauCeti.LieAlgebra.LoopAlgebra.single_add_tmul_mem_span_lie`: for a perfect Lie algebra,
+  every mode $`x_{a + b}` is a linear combination of brackets $`[y_a, z_b]`.
+* {forward}`TauCeti.LieAlgebra.LoopAlgebra.twoCochainOfBilinear_smul`: rescaling the form rescales
+  the residue 2-cochain.
+* {forward}`TauCeti.LieAlgebra.LoopAlgebra.exists_eq_twoCocycleOfBilinear_iff`: *for a perfect Lie
+  algebra, a 2-cocycle is a residue cocycle if and only if it vanishes on constant loops*.
+* {forward}`TauCeti.LieAlgebra.LoopAlgebra.exists_eq_smul_twoCocycleOfBilinear_iff`: a 2-cocycle is
+  a multiple of the residue cocycle of $`\Psi` if and only if it vanishes on constant loops, for a
+  perfect Lie algebra and a form $`\Psi` spanning the invariant forms.
+* {forward}`TauCeti.LieAlgebra.LoopAlgebra.exists_eq_smul_twoCocycleOfBilinear_killingForm_iff`: the
+  case of the Killing form of a simple Lie algebra.
+* {forward}`TauCeti.LieAlgebra.LoopAlgebra.exists_apply_one_tmul_eq_d₁₂_apply`: *every 2-cocycle
+  agrees with a coboundary on constant loops*, for any exponent monoid.
+* {forward}`TauCeti.LieAlgebra.LoopAlgebra.smul_twoCochainOfBilinear_mem_range_d₁₂_iff`: over a
   characteristic-zero domain, a multiple of the residue 2-cochain of a nonzero symmetric form is a
   coboundary only when the multiple is zero.
-* `TauCeti.LieAlgebra.LoopAlgebra.exists_eq_twoCochainOfBilinear_add_d₁₂`: **for a semisimple Lie
-  algebra, every 2-cocycle is a residue cocycle plus a coboundary**.
-* `TauCeti.LieAlgebra.LoopAlgebra.twoCocycle_eq_span_sup_range_d₁₂`: the 2-cocycles are the
+* {forward}`TauCeti.LieAlgebra.LoopAlgebra.exists_eq_twoCochainOfBilinear_add_d₁₂`: *for a
+  semisimple Lie algebra, every 2-cocycle is a residue cocycle plus a coboundary*.
+* {forward}`TauCeti.LieAlgebra.LoopAlgebra.twoCocycle_eq_span_sup_range_d₁₂`: the 2-cocycles are the
   multiples of the residue cocycle of a spanning form plus coboundaries.
-* `TauCeti.LieAlgebra.LoopAlgebra.twoCocycle_eq_span_killingForm_sup_range_d₁₂`: the case of the
-  Killing form of a simple Lie algebra.
+* {forward}`TauCeti.LieAlgebra.LoopAlgebra.twoCocycle_eq_span_killingForm_sup_range_d₁₂`: the case
+  of the Killing form of a simple Lie algebra.
 
 ## References
 
-* V. G. Kac, *Infinite-Dimensional Lie Algebras*, 3rd ed., Chapter 7, for loop algebras and
+* V. G. Kac, _Infinite-Dimensional Lie Algebras_, 3rd ed., Chapter 7, for loop algebras and
   their central extensions by the residue cocycle.
-* N. Jacobson, *Lie Algebras*, Chapter III, for Whitehead's first lemma.
+* N. Jacobson, _Lie Algebras_, Chapter III, for Whitehead's first lemma.
 * C. Kassel, *Kähler differentials and coverings of complex simple Lie algebras extended over a
   commutative algebra*, J. Pure Appl. Algebra 34 (1984), for the universal central extension of
   current algebras.
@@ -114,8 +121,8 @@ section ResiduePairing
 variable {R A L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
 variable [AddCommGroup A] [DecidableEq A] [DistribSMul A R] [SMulCommClass A R R]
 
-/-- The residue pairing on modes: `Res(x_m d y_n)` paired by `Φ` is `n Φ(x, y)` when
-`m + n = 0`, and zero otherwise. -/
+/-- The residue pairing on modes: $`\operatorname{Res}(x_m d y_n)` paired by {lean}`Φ` is
+$`n \Phi(x, y)` when $`m + n = 0`, and zero otherwise. -/
 theorem residuePairing_single_tmul (Φ : LinearMap.BilinForm R L) (m n : A) (x y : L) :
     residuePairing R A L Φ (AddMonoidAlgebra.single m 1 ⊗ₜ x)
         (AddMonoidAlgebra.single n 1 ⊗ₜ y) =
@@ -153,7 +160,7 @@ section ResiduePairingConstant
 variable {R A L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
 variable [Ring A] [Module A R] [SMulCommClass A R R]
 
-/-- The residue pairing vanishes when its first argument is a constant loop `1 ⊗ x`. -/
+/-- The residue pairing vanishes when its first argument is a constant loop $`1 \otimes x`. -/
 theorem residuePairing_one_tmul (Φ : LinearMap.BilinForm R L) (x : L) (a : loopAlgebra R A L) :
     residuePairing R A L Φ (1 ⊗ₜ x) a = 0 := by
   rw [AddMonoidAlgebra.one_def, residuePairing_apply_apply, toFinsupp_single_tmul, Finsupp.sum]
@@ -168,9 +175,9 @@ section Perfect
 
 variable {R A L : Type*} [CommRing R] [AddCommMonoid A] [LieRing L] [LieAlgebra R L]
 
-/-- **Modes of a perfect Lie algebra are sums of brackets of modes.** If `L` is perfect, then for
-all exponents `a` and `b` every mode `x_{a + b}` is a linear combination of brackets
-`⁅y_a, z_b⁆` of modes `y_a = t^a ⊗ y` and `z_b = t^b ⊗ z`. -/
+/-- *Modes of a perfect Lie algebra are sums of brackets of modes.* If {lean}`L` is perfect, then
+for all exponents {lean}`a` and {lean}`b` every mode $`x_{a + b}` is a linear combination of
+brackets $`[y_a, z_b]` of modes $`y_a = t^a \otimes y` and $`z_b = t^b \otimes z`. -/
 theorem single_add_tmul_mem_span_lie (hL : derivedSeries R L 1 = ⊤) (a b : A) (x : L) :
     (AddMonoidAlgebra.single (a + b) 1 ⊗ₜ x : loopAlgebra R A L) ∈ Submodule.span R
       {u | ∃ y z : L, ⁅(AddMonoidAlgebra.single a 1 ⊗ₜ y : loopAlgebra R A L),
@@ -185,8 +192,8 @@ section ModeBlocks
 
 variable {K A L : Type*} [CommRing K] [AddCommMonoid A] [LieRing L] [LieAlgebra K L]
 
-/-- The mode block `(x, y) ↦ c(x_m, y_n)` of a 2-cochain on the loop algebra, as a bilinear form
-on `L`. -/
+/-- The mode block $`(x, y) \mapsto c(x_m, y_n)` of a 2-cochain on the loop algebra, as a bilinear
+form on {lean}`L`. -/
 private noncomputable def modeForm
     (c : twoCochain K (loopAlgebra K A L) (TrivialLieModule K (loopAlgebra K A L) K)) (m n : A) :
     LinearMap.BilinForm K L :=
@@ -223,16 +230,16 @@ private theorem modeForm_lieInvariant
   rw [modeForm_apply, ← AddMonoidAlgebra.one_def, hc, map_zero, zero_add, zero_add] at h
   rw [← sub_eq_zero, sub_neg_eq_add, ← h]
 
-/-- The mode blocks of a 2-cochain are skew: `c(x_m, y_n) = -c(y_n, x_m)`. -/
+/-- The mode blocks of a 2-cochain are skew: $`c(x_m, y_n) = -c(y_n, x_m)`. -/
 private theorem modeForm_skew
     (c : twoCochain K (loopAlgebra K A L) (TrivialLieModule K (loopAlgebra K A L) K)) (m n : A)
     (x y : L) : modeForm c m n x y = -modeForm c n m y x := by
   rw [modeForm_apply, modeForm_apply, ← map_neg, twoCochain_skew]
 
-/-- **The block recurrence.** For a 2-cocycle vanishing on constant loops on the loop algebra of a
-perfect Lie algebra, the mode blocks satisfy `B_{k + m, n} = B_{k, m + n} + B_{m, k + n}`. By
+/-- *The block recurrence.* For a 2-cocycle vanishing on constant loops on the loop algebra of a
+perfect Lie algebra, the mode blocks satisfy $`B_{k + m, n} = B_{k, m + n} + B_{m, k + n}`. By
 invariance, the cocycle identity on three modes is this identity evaluated on brackets, and
-brackets span the perfect Lie algebra `L`. -/
+brackets span the perfect Lie algebra {lean}`L`. -/
 private theorem modeForm_add_left (hL : derivedSeries K L 1 = ⊤)
     (c : twoCocycle K (loopAlgebra K A L) (TrivialLieModule K (loopAlgebra K A L) K))
     (hc : ∀ (x : L) (a : loopAlgebra K A L), c.val (1 ⊗ₜ x) a = 0) (k m n : A) :
@@ -254,9 +261,9 @@ section Classification
 
 variable {K L : Type*} [CommRing K] [LieRing L] [LieAlgebra K L]
 
-/-- **The mode recurrence.** A function `λ : ℤ → ℤ → K` with `λ(m, 0) = 0` satisfying
-`λ(k + m, n) = λ(k, m + n) + λ(m, k + n)` vanishes off the line `m + n = 0`, and on that line it is
-`λ(m, -m) = m λ(1, -1)`. -/
+/-- *The mode recurrence.* A function $`\lambda : \mathbb{Z} \to \mathbb{Z} \to K` with
+$`\lambda(m, 0) = 0` satisfying $`\lambda(k + m, n) = \lambda(k, m + n) + \lambda(m, k + n)`
+vanishes off the line $`m + n = 0`, and on that line it is $`\lambda(m, -m) = m \lambda(1, -1)`. -/
 private theorem eq_ite_of_mode_recurrence [HasUniqueDiv K] {lam : ℤ → ℤ → K}
     (hzero : ∀ m, lam m 0 = 0) (hrec : ∀ k m n, lam (k + m) n = lam k (m + n) + lam m (k + n))
     (m n : ℤ) : lam m n = if m + n = 0 then m * lam 1 (-1) else 0 := by
@@ -276,9 +283,9 @@ private theorem eq_ite_of_mode_recurrence [HasUniqueDiv K] {lam : ℤ → ℤ �
     rw [sub_self, hzero, eq_comm, smul_eq_zero] at hs
     rw [hm, hs.resolve_left h, smul_zero]
 
-/-- **The scalar mode recurrence.** For a 2-cocycle vanishing on constant loops on the loop algebra
-of a perfect Lie algebra over an additively torsion-free commutative ring, `c(x_m, y_n)` vanishes
-off the line `m + n = 0`, and on that line it is `m c(x_1, y_{-1})`. -/
+/-- *The scalar mode recurrence.* For a 2-cocycle vanishing on constant loops on the loop algebra
+of a perfect Lie algebra over an additively torsion-free commutative ring, $`c(x_m, y_n)` vanishes
+off the line $`m + n = 0`, and on that line it is $`m c(x_1, y_{-1})`. -/
 private theorem modeForm_eq_ite [HasUniqueDiv K] (hL : derivedSeries K L 1 = ⊤)
     (c : twoCocycle K (loopAlgebra K ℤ L) (TrivialLieModule K (loopAlgebra K ℤ L) K))
     (hc : ∀ (x : L) (a : loopAlgebra K ℤ L), c.val (1 ⊗ₜ x) a = 0) (x y : L) (m n : ℤ) :
@@ -290,7 +297,7 @@ private theorem modeForm_eq_ite [HasUniqueDiv K] (hL : derivedSeries K L 1 = ⊤
 
 /-- A 2-cocycle vanishing on constant loops on the loop algebra of a perfect Lie algebra over an
 additively torsion-free commutative ring is, as a 2-cochain, the residue 2-cochain of the invariant
-symmetric form `-B_{1,-1}`. -/
+symmetric form $`-B_{1,-1}`. -/
 private theorem exists_coe_eq_twoCochainOfBilinear [HasUniqueDiv K]
     (hL : derivedSeries K L 1 = ⊤)
     (c : twoCocycle K (loopAlgebra K ℤ L) (TrivialLieModule K (loopAlgebra K ℤ L) K))
@@ -318,11 +325,11 @@ private theorem exists_coe_eq_twoCochainOfBilinear [HasUniqueDiv K]
     ring
   · rfl
 
-/-- **The 2-cocycles on the loop algebra of a perfect Lie algebra vanishing on constant loops are
-the residue cocycles.** Let `L` be a perfect Lie algebra over an additively torsion-free commutative
-ring. A 2-cocycle with trivial coefficients on the polynomial loop algebra `loopAlgebra K ℤ L` is
-the residue cocycle of an invariant symmetric form on `L` if and only if it vanishes whenever its
-first argument is a constant loop `1 ⊗ x`. -/
+/-- *The 2-cocycles on the loop algebra of a perfect Lie algebra vanishing on constant loops are the
+residue cocycles.* Let {lean}`L` be a perfect Lie algebra over an additively torsion-free
+commutative ring. A 2-cocycle with trivial coefficients on the polynomial loop algebra
+{lean}`loopAlgebra K ℤ L` is the residue cocycle of an invariant symmetric form on {lean}`L` if and
+only if it vanishes whenever its first argument is a constant loop $`1 \otimes x`. -/
 theorem exists_eq_twoCocycleOfBilinear_iff [HasUniqueDiv K]
     (hL : derivedSeries K L 1 = ⊤)
     (c : twoCocycle K (loopAlgebra K ℤ L) (TrivialLieModule K (loopAlgebra K ℤ L) K)) :
@@ -336,12 +343,12 @@ theorem exists_eq_twoCocycleOfBilinear_iff [HasUniqueDiv K]
   obtain ⟨Ψ, hΨ, hΨs, h⟩ := exists_coe_eq_twoCochainOfBilinear hL c hc
   exact ⟨Ψ, hΨ, hΨs, Subtype.ext h⟩
 
-/-- **The 2-cocycles on a loop algebra vanishing on constant loops are the multiples of the
-residue cocycle.** Let `L` be a perfect Lie algebra over an additively torsion-free commutative
-ring and `Ψ` an invariant symmetric form on `L` such that every invariant bilinear form on `L` is a
-multiple of `Ψ`. A 2-cocycle with trivial coefficients on the polynomial loop algebra
-`loopAlgebra K ℤ L` is a scalar multiple of the residue cocycle of `Ψ` if and only if it vanishes
-whenever its first argument is a constant loop `1 ⊗ x`. -/
+/-- *The 2-cocycles on a loop algebra vanishing on constant loops are the multiples of the residue
+cocycle.* Let {lean}`L` be a perfect Lie algebra over an additively torsion-free commutative ring
+and {lean}`Ψ` an invariant symmetric form on {lean}`L` such that every invariant bilinear form on
+{lean}`L` is a multiple of {lean}`Ψ`. A 2-cocycle with trivial coefficients on the polynomial loop
+algebra {lean}`loopAlgebra K ℤ L` is a scalar multiple of the residue cocycle of {lean}`Ψ` if and
+only if it vanishes whenever its first argument is a constant loop $`1 \otimes x`. -/
 theorem exists_eq_smul_twoCocycleOfBilinear_iff [HasUniqueDiv K]
     (hL : derivedSeries K L 1 = ⊤) {Ψ : LinearMap.BilinForm K L} (hΨ : Ψ.lieInvariant L)
     (hΨs : Ψ.IsSymm)
@@ -357,8 +364,8 @@ theorem exists_eq_smul_twoCocycleOfBilinear_iff [HasUniqueDiv K]
   obtain ⟨t, rfl⟩ := hspan Φ hΦ
   exact ⟨t, Subtype.ext (twoCochainOfBilinear_smul t hΨs hΦs)⟩
 
-/-- **The 2-cocycles on the loop algebra of a simple Lie algebra vanishing on constant loops are
-the multiples of the residue cocycle of the Killing form.** Here `L` is a finite-dimensional Lie
+/-- *The 2-cocycles on the loop algebra of a simple Lie algebra vanishing on constant loops are the
+multiples of the residue cocycle of the Killing form.* Here {lean}`L` is a finite-dimensional Lie
 algebra over an algebraically closed field of characteristic zero whose adjoint module is
 irreducible and whose Killing form is nondegenerate, for instance a simple Lie algebra. -/
 theorem exists_eq_smul_twoCocycleOfBilinear_killingForm_iff {K L : Type*} [Field K]
@@ -379,10 +386,11 @@ section Normalization
 variable {K A L : Type*} [Field K] [CharZero K] [AddCommMonoid A] [LieRing L] [LieAlgebra K L]
   [IsKilling K L]
 
-/-- **Every 2-cocycle on a loop algebra agrees with a coboundary on constant loops.** Let `L` be a
-Lie algebra with nondegenerate Killing form over a field of characteristic zero, which makes it
-finite-dimensional. For every 2-cocycle `c` with trivial coefficients on `loopAlgebra K A L` there
-is a 1-cochain `f` with `c(1 ⊗ x, a) = d₁₂ f (1 ⊗ x, a)` for all `x` and `a`, so that `c - d₁₂ f`
+/-- *Every 2-cocycle on a loop algebra agrees with a coboundary on constant loops.* Let {lean}`L` be
+a Lie algebra with nondegenerate Killing form over a field of characteristic zero, which makes it
+finite-dimensional. For every 2-cocycle {lean}`c` with trivial coefficients on
+{lean}`loopAlgebra K A L` there is a 1-cochain $`f` with
+$`c(1 \otimes x, a) = d_{12} f (1 \otimes x, a)` for all $`x` and $`a`, so that $`c - d_{12} f`
 vanishes whenever its first argument is a constant loop. -/
 theorem exists_apply_one_tmul_eq_d₁₂_apply
     (c : twoCocycle K (loopAlgebra K A L) (TrivialLieModule K (loopAlgebra K A L) K)) :
@@ -422,9 +430,10 @@ section ResidueClass
 
 variable {K L : Type*} [CommRing K] [IsDomain K] [CharZero K] [LieRing L] [LieAlgebra K L]
 
-/-- **The residue 2-cochain of a nonzero symmetric form is not a coboundary.** Over a
-characteristic-zero domain, a multiple `t • c_Ψ` of the residue 2-cochain of a nonzero symmetric
-form `Ψ` on `L` is a coboundary on the loop algebra `loopAlgebra K ℤ L` only for `t = 0`. -/
+/-- *The residue 2-cochain of a nonzero symmetric form is not a coboundary.* Over a
+characteristic-zero domain, a multiple $`t \cdot c_{\Psi}` of the residue 2-cochain of a nonzero
+symmetric form {lean}`Ψ` on {lean}`L` is a coboundary on the loop algebra {lean}`loopAlgebra K ℤ L`
+only for $`t = 0`. -/
 theorem smul_twoCochainOfBilinear_mem_range_d₁₂_iff {Ψ : LinearMap.BilinForm K L}
     (hΨs : Ψ.IsSymm) (hΨ : Ψ ≠ 0) (t : K) :
     t • twoCochainOfBilinear K ℤ L Ψ hΨs ∈
@@ -455,11 +464,11 @@ section SecondCohomology
 
 variable {K L : Type*} [Field K] [CharZero K] [LieRing L] [LieAlgebra K L] [IsKilling K L]
 
-/-- **Every 2-cocycle on a loop algebra is a residue cocycle up to a coboundary.** Let `L` be a
+/-- *Every 2-cocycle on a loop algebra is a residue cocycle up to a coboundary.* Let {lean}`L` be a
 Lie algebra with nondegenerate Killing form over a field of characteristic zero, which makes it
-finite-dimensional, for instance a semisimple Lie algebra. Every 2-cocycle `c` with trivial
-coefficients on `loopAlgebra K ℤ L` is `c_Ψ + d₁₂ f` for an invariant symmetric form `Ψ` on `L` and
-a 1-cochain `f`. -/
+finite-dimensional, for instance a semisimple Lie algebra. Every 2-cocycle {lean}`c` with trivial
+coefficients on {lean}`loopAlgebra K ℤ L` is $`c_{\Psi} + d_{12} f` for an invariant symmetric form
+$`\Psi` on {lean}`L` and a 1-cochain $`f`. -/
 theorem exists_eq_twoCochainOfBilinear_add_d₁₂
     (c : twoCocycle K (loopAlgebra K ℤ L) (TrivialLieModule K (loopAlgebra K ℤ L) K)) :
     ∃ (Ψ : LinearMap.BilinForm K L) (_ : Ψ.lieInvariant L) (hΨs : Ψ.IsSymm)
@@ -476,11 +485,12 @@ theorem exists_eq_twoCochainOfBilinear_add_d₁₂
   rw [Submodule.coe_mk, map_neg] at h
   exact ⟨Ψ, hΨ, hΨs, f, eq_add_of_add_neg_eq h⟩
 
-/-- **The second cohomology of a loop algebra is spanned by the residue class.** Let `L` be a
+/-- *The second cohomology of a loop algebra is spanned by the residue class.* Let {lean}`L` be a
 Lie algebra with nondegenerate Killing form over a field of characteristic zero, which makes it
-finite-dimensional, and `Ψ` a symmetric form on `L` spanning the invariant forms, which makes `Ψ`
-invariant. Then the 2-cocycles with trivial coefficients on `loopAlgebra K ℤ L` are exactly the
-sums of a multiple of the residue cocycle of `Ψ` and a coboundary. -/
+finite-dimensional, and {lean}`Ψ` a symmetric form on {lean}`L` spanning the invariant forms, which
+makes {lean}`Ψ` invariant. Then the 2-cocycles with trivial coefficients on
+{lean}`loopAlgebra K ℤ L` are exactly the sums of a multiple of the residue cocycle of {lean}`Ψ` and
+a coboundary. -/
 theorem twoCocycle_eq_span_sup_range_d₁₂ {Ψ : LinearMap.BilinForm K L} (hΨs : Ψ.IsSymm)
     (hspan : ∀ Φ : LinearMap.BilinForm K L, Φ.lieInvariant L → ∃ t : K, Φ = t • Ψ) :
     twoCocycle K (loopAlgebra K ℤ L) (TrivialLieModule K (loopAlgebra K ℤ L) K) =
@@ -518,12 +528,12 @@ theorem twoCocycle_eq_span_sup_range_d₁₂ {Ψ : LinearMap.BilinForm K L} (hΨ
   · exact (Submodule.span_singleton_le_iff_mem _ _).mpr
       (twoCocycleOfBilinear K ℤ L Ψ hΨ hΨs).property
 
-/-- **The second cohomology of the loop algebra of a simple Lie algebra is spanned by the residue
-class of the Killing form.** Here `L` is a finite-dimensional Lie algebra over an algebraically
+/-- *The second cohomology of the loop algebra of a simple Lie algebra is spanned by the residue
+class of the Killing form.* Here {lean}`L` is a finite-dimensional Lie algebra over an algebraically
 closed field of characteristic zero whose adjoint module is irreducible and whose Killing form is
 nondegenerate, for instance a simple Lie algebra. Together with
-`smul_twoCochainOfBilinear_mem_range_d₁₂_iff`, this says that the second cohomology of
-`loopAlgebra K ℤ L` with trivial coefficients is one-dimensional. -/
+{name}`smul_twoCochainOfBilinear_mem_range_d₁₂_iff`, this says that the second cohomology of
+{lean}`loopAlgebra K ℤ L` with trivial coefficients is one-dimensional. -/
 theorem twoCocycle_eq_span_killingForm_sup_range_d₁₂ [IsAlgClosed K]
     [_root_.LieModule.IsIrreducible K L L] :
     twoCocycle K (loopAlgebra K ℤ L) (TrivialLieModule K (loopAlgebra K ℤ L) K) =

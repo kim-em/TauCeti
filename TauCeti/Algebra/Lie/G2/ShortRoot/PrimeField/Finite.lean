@@ -9,16 +9,18 @@ public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.SpecialIsogeny
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.BaseChange
 public import TauCeti.RingTheory.RingHom.Power
 
+set_option doc.verso true
+
 /-!
 # Finiteness of the exceptional G2 endomorphism
 
-The exceptional endomorphism of the short-root carrier over `𝔽₃` is finite, has a finite
+The exceptional endomorphism of the short-root carrier over $`\mathbb{F}_3` is finite, has a finite
 scheme-theoretic kernel, and induces an involution on the prime spectrum of its coordinate
 ring. In particular its map on the underlying scheme points is bijective. These facts follow
 from the existing cubic Frobenius-square identity and do not assert faithful flatness.
 
 The coordinate map and its square identity are constructed in
-`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.SpecialIsogeny`.
+{module}`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.SpecialIsogeny`.
 -/
 
 public section
@@ -37,7 +39,8 @@ theorem finite_specialIsogenyCoordinateMap : specialIsogenyCoordinateMap.hom.toA
   specialIsogenyCoordinateMap.hom.toAlgHom.finite_of_comp_eq_pow (by decide)
     specialIsogenyCoordinateMap_apply_apply
 
-/-- The scheme-theoretic kernel of the exceptional G2 endomorphism is finite over `𝔽₃`. -/
+/-- The scheme-theoretic kernel of the exceptional G2 endomorphism is finite over $`\mathbb{F}_3`.
+-/
 instance moduleFinite_quotient_kernel_specialIsogenyCoordinateMap :
     Module.Finite (ZMod 3)
       (carrierAlgebra ⧸ (CommHopfAlgCat.kernelHopfIdeal specialIsogenyCoordinateMap).toIdeal) :=

@@ -12,49 +12,55 @@ import TauCeti.Algebra.Polynomial.Reverse
 import TauCeti.Data.Fintype.Card.FilterOrder
 import Mathlib.Data.Finset.Sort
 import Mathlib.Order.WellFounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gelfand invariants separate dominant weights
 
-For a weight `μ` of `gl n`, `TauCeti.gelfandEigenvalue μ r` is the scalar by which the Gelfand
-invariant `Cᵣ = trace (𝔼 ^ r)` acts on a highest-weight vector of weight `μ`. This file shows that
-these scalars determine an integral dominant weight: over a commutative ring of characteristic zero,
-two weakly decreasing integer weights `μ`, `μ'` of `gl n` with the same eigenvalues `Cᵣ(μ) = Cᵣ(μ')`
-for `1 ≤ r ≤ n` are equal. Applied at each corner `gl k` of the chain `gl 1 ⊆ ⋯ ⊆ gl n`, this is the
-statement that the joint eigencharacter of the Gelfand-Tsetlin generators separates Gelfand-Tsetlin
-patterns.
+For a weight $`\mu` of $`\operatorname{gl}(n)`, {name}`TauCeti.gelfandEigenvalue` μ r is the scalar
+by which the Gelfand invariant $`C_r = \operatorname{trace}(\mathbb{E}^r)` acts on a highest-weight
+vector of weight $`\mu`. This file shows that these scalars determine an integral dominant weight:
+over a commutative ring of characteristic zero, two weakly decreasing integer weights $`\mu`,
+$`\mu'` of $`\operatorname{gl}(n)` with the same eigenvalues $`C_r(\mu) = C_r(\mu')` for
+$`1 \le r \le n` are equal. Applied at each corner $`\operatorname{gl}(k)` of the chain
+$`gl 1 \subseteq \cdots \subseteq gl n`, this is the statement that the joint eigencharacter of the
+Gelfand-Tsetlin generators separates Gelfand-Tsetlin patterns.
 
 The proof goes through the generating function of the eigenvalues. Write
-`lᵢ = μᵢ + #{j | i < j}` for the `ρ`-shifted weight. Then, as formal power series in `X`,
+$`l_i = \mu_i + \#\{j \mid i < j\}` for the $`\rho`-shifted weight. Then, as formal power series in
+$`X`,
 
-`(∏ᵢ (1 - lᵢ X)) * (1 - X * ∑ᵣ Cᵣ(μ) Xʳ) = ∏ᵢ (1 - (lᵢ + 1) X)`,
+$`\left(\prod_i (1 - l_i X)\right) \cdot \left(1 - X \sum_r C_r(\mu) X^r\right) = \prod_i (1 - (l_i + 1) X)`,
 
 a form of the Perelomov-Popov formula for the eigenvalues of the Gelfand invariants
-(`TauCeti.prod_mul_one_sub_X_mul_mk_gelfandEigenvalue`). It is proved by induction on `n`,
+({forward}`TauCeti.prod_mul_one_sub_X_mul_mk_gelfandEigenvalue`). It is proved by induction on $`n`,
 deleting the first index: the diagonal scalars at the later indices are those of the smaller
 weight, and the scalar at the first index satisfies a first-order recurrence.
 
-Reversing the polynomials, the formula says that the polynomial `Q(X) = ∏ᵢ (X - lᵢ)` satisfies
-`Q(X) - Q(X - 1) = ∑ₖ qₖ ∑_{r < k} Cᵣ X^(k - 1 - r)`. If two weights `μ`, `μ'` have the same
-eigenvalues in degrees at most `n`, compare the top coefficient of `D = Q - Q'`: if `D` has degree
-`t < n` and leading coefficient `d`, the coefficient of `X^(t - 1)` in `D(X) - D(X - 1)` is `t d`,
-while the formula computes it as `n d`. In characteristic zero this forces `d = 0`, so `Q = Q'`.
-The roots of `Q` are the shifted weights, which are strictly decreasing for a weakly decreasing
-`μ`, so the weights agree. The degrees `1, …, n - 1` alone do not suffice in general: for `gl 1`
-there are none, and the invariant of degree zero is the rank, which does not see the weight.
+Reversing the polynomials, the formula says that the polynomial $`Q(X) = \prod_i (X - l_i)`
+satisfies $`Q(X) - Q(X - 1) = \sum_k q_k \sum_{r < k} C_r X^{k - 1 - r}`. If two weights $`\mu`,
+$`\mu'` have the same eigenvalues in degrees at most $`n`, compare the top coefficient of
+$`D = Q - Q'`: if $`D` has degree $`t < n` and leading coefficient $`d`, the coefficient of
+$`X^{t - 1}` in $`D(X) - D(X - 1)` is $`t d`, while the formula computes it as $`n d`. In
+characteristic zero this forces $`d = 0`, so $`Q = Q'`. The roots of $`Q` are the shifted weights,
+which are strictly decreasing for a weakly decreasing $`\mu`, so the weights agree. The degrees
+$`1, \ldots, n - 1` alone do not suffice in general: for $`\operatorname{gl}(1)` there are none, and
+the invariant of degree zero is the rank, which does not see the weight.
 
 ## Main results
 
-* `TauCeti.prod_mul_one_sub_X_mul_mk_gelfandEigenvalue`: the generating function of the
+* {forward}`TauCeti.prod_mul_one_sub_X_mul_mk_gelfandEigenvalue`: the generating function of the
   highest-weight eigenvalues of the Gelfand invariants.
-* `TauCeti.eq_of_forall_gelfandEigenvalue_eq`: the eigenvalues of the Gelfand invariants of degrees
-  `1, …, n` separate the weakly decreasing integer weights of `gl n`.
+* {forward}`TauCeti.eq_of_forall_gelfandEigenvalue_eq`: the eigenvalues of the Gelfand invariants of
+  degrees $`1, \ldots, n` separate the weakly decreasing integer weights of $`\operatorname{gl}(n)`.
 
 ## References
 
-* A. M. Perelomov and V. S. Popov, *Casimir operators for semisimple Lie groups*, Izv. Akad. Nauk
-  SSSR Ser. Mat. **32** (1968), 1368–1390.
-* A. Molev, *Yangians and Classical Lie Algebras* (2007), Chapter 7.
+* A. M. Perelomov and V. S. Popov, _Casimir operators for semisimple Lie groups_, Izv. Akad. Nauk
+  SSSR Ser. Mat. *32* (1968), 1368–1390.
+* A. Molev, _Yangians and Classical Lie Algebras_ (2007), Chapter 7.
 -/
 
 public section
@@ -127,9 +133,11 @@ private theorem prod_mul_one_sub_X_mul_mk_gelfandEigenvalue_fin :
 
 variable {n : Type*} [Fintype n] [LinearOrder n]
 
-/-- **The generating function of the eigenvalues of the Gelfand invariants** (Perelomov-Popov).
-For the `ρ`-shifted weight `lᵢ = μᵢ + #{j | i < j}`, the highest-weight eigenvalues `Cᵣ(μ)` of the
-Gelfand invariants satisfy `(∏ᵢ (1 - lᵢ X)) * (1 - X * ∑ᵣ Cᵣ(μ) Xʳ) = ∏ᵢ (1 - (lᵢ + 1) X)`. -/
+/-- *The generating function of the eigenvalues of the Gelfand invariants* (Perelomov-Popov). For
+the $`\rho`-shifted weight $`l_i = \mu_i + \#\{j \mid i < j\}`, the highest-weight eigenvalues
+$`C_r(\mu)` of the Gelfand invariants satisfy
+$`\left(\prod_i (1 - l_i X)\right) \cdot \left(1 - X \sum_r C_r(\mu) X^r\right) = \prod_i (1 - (l_i + 1) X)`.
+-/
 theorem prod_mul_one_sub_X_mul_mk_gelfandEigenvalue (μ : n → K) :
     (∏ i, (1 - PowerSeries.C (μ i + #{j | i < j}) * PowerSeries.X)) *
         (1 - PowerSeries.X * PowerSeries.mk (gelfandEigenvalue μ)) =
@@ -177,8 +185,8 @@ private theorem coeff_reflect_prod_X_sub_C_sub_sum (μ : n → K) (r : ℕ) :
   simp only [coeff_coe, PowerSeries.coeff_mk] at h
   rwa [hcomp]
 
-/-- Two weights of `gl n` with the same Gelfand-invariant eigenvalues in degrees at most `n` have
-the same `ρ`-shifted weights, up to order. -/
+/-- Two weights of $`\operatorname{gl}(n)` with the same Gelfand-invariant eigenvalues in degrees at
+most {lean}`n` have the same $`\rho`-shifted weights, up to order. -/
 private theorem prod_X_sub_C_eq_of_gelfandEigenvalue_eq [IsDomain K] [CharZero K] {μ μ' : n → K}
     (h : ∀ r ≤ Fintype.card n, gelfandEigenvalue μ r = gelfandEigenvalue μ' r) :
     ∏ i, (X - C (μ i + #{j | i < j})) = ∏ i, (X - C (μ' i + #{j | i < j})) := by
@@ -264,9 +272,9 @@ private theorem eq_of_forall_gelfandEigenvalue_eq_of_isDomain [IsDomain K] [Char
   funext i
   simpa [L, L'] using congrFun hLL i
 
-/-- **The Gelfand invariants separate dominant weights.** Over a commutative ring of characteristic
-zero, two weakly decreasing integer weights of `gl n` on which the Gelfand invariants of degrees
-`1, …, n` have the same highest-weight eigenvalues are equal. -/
+/-- *The Gelfand invariants separate dominant weights.* Over a commutative ring of characteristic
+zero, two weakly decreasing integer weights of $`\operatorname{gl}(n)` on which the Gelfand
+invariants of degrees $`1, \ldots, n` have the same highest-weight eigenvalues are equal. -/
 theorem eq_of_forall_gelfandEigenvalue_eq [CharZero K] {μ μ' : n → ℤ}
     (hμ : Antitone μ) (hμ' : Antitone μ')
     (h : ∀ r ∈ Icc 1 (Fintype.card n),

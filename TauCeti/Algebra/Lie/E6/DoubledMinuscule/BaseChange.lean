@@ -7,63 +7,67 @@ module
 
 public import TauCeti.Algebra.Lie.E6.DoubledMinuscule.GroupScheme
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.GeneralLinearBaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of the full-weight doubled type-E6 minuscule carrier
 
-`TauCeti.E6DoubledMinuscule.groupScheme` is the explicit integral affine group scheme obtained by
-closing the twelve numbered type-`E₆` root subgroups and the fifty-four-weight torus of
-`V(ϖ₁) ⊕ V(ϖ₆)` inside `GL₅₄`. This file specializes the base-change construction for a general
-Kostant toral closure to that pinned carrier.
+{name}`TauCeti.E6DoubledMinuscule.groupScheme` is the explicit integral affine group scheme obtained
+by closing the twelve numbered type-$`E_6` root subgroups and the fifty-four-weight torus of
+$`V(\varpi_1) \oplus V(\varpi_6)` inside $`\operatorname{GL}_{54}`. This file specializes the
+base-change construction for a general Kostant toral closure to that pinned carrier.
 
-For every commutative ring `A`, `TauCeti.E6DoubledMinuscule.baseChangeDefiningIdeal` is an ideal in
-`O(GL₅₄/A)` whose quotient is canonically the scalar extension of the integral coordinate Hopf
-algebra. The transported numbered root-subgroup maps and weight-torus map factor through that
-quotient. Thus the integral carrier and its pinned generators base-change together; none of the
-data is chosen anew over `A`.
+For every commutative ring $`A`, {forward}`TauCeti.E6DoubledMinuscule.baseChangeDefiningIdeal` is an
+ideal in $`O(\operatorname{GL}_{54}/A)` whose quotient is canonically the scalar extension of the
+integral coordinate Hopf algebra. The transported numbered root-subgroup maps and weight-torus map
+factor through that quotient. Thus the integral carrier and its pinned generators base-change
+together; none of the data is chosen anew over $`A`.
 
-The defining ideal transported from `ℤ` is contained in the common kernel of the transported
-generators. Equality is not asserted over an arbitrary, possibly non-flat, base: additional
-equations can appear after specialization. Nor does this file assert that the carrier is reductive,
-that its torus is maximal, that its root datum has been identified, or that the `E₆` diagram
-symmetry the doubled index set was assembled to carry acts on it.
+The defining ideal transported from $`\mathbb{Z}` is contained in the common kernel of the
+transported generators. Equality is not asserted over an arbitrary, possibly non-flat, base:
+additional equations can appear after specialization. Nor does this file assert that the carrier is
+reductive, that its torus is maximal, that its root datum has been identified, or that the $`E_6`
+diagram symmetry the doubled index set was assembled to carry acts on it.
 
 ## Main declarations
 
-* `TauCeti.E6DoubledMinuscule.baseChangeDefiningIdeal`: the transported defining ideal in
-  `O(GL₅₄/A)`.
-* `TauCeti.E6DoubledMinuscule.baseChangeCoordinateIso`: its quotient is the scalar extension of the
-  integral carrier coordinate Hopf algebra.
-* `TauCeti.E6DoubledMinuscule.rootSubgroupToBaseChangeCoordinateMap`: the transported numbered root
-  subgroup factored through the specialized carrier.
-* `TauCeti.E6DoubledMinuscule.weightTorusToBaseChangeCoordinateMap`: the transported weight torus
-  factored through the specialized carrier.
+* {forward}`TauCeti.E6DoubledMinuscule.baseChangeDefiningIdeal`: the transported defining ideal in
+  $`O(\operatorname{GL}_{54}/A)`.
+* {forward}`TauCeti.E6DoubledMinuscule.baseChangeCoordinateIso`: its quotient is the scalar
+  extension of the integral carrier coordinate Hopf algebra.
+* {forward}`TauCeti.E6DoubledMinuscule.rootSubgroupToBaseChangeCoordinateMap`: the transported
+  numbered root subgroup factored through the specialized carrier.
+* {forward}`TauCeti.E6DoubledMinuscule.weightTorusToBaseChangeCoordinateMap`: the transported weight
+  torus factored through the specialized carrier.
 
 ## Main results
 
-* `TauCeti.E6DoubledMinuscule.mkQuotient_comp_baseChangeCoordinateIso_hom`: the coordinate
+* {forward}`TauCeti.E6DoubledMinuscule.mkQuotient_comp_baseChangeCoordinateIso_hom`: the coordinate
   isomorphism is compatible with the quotient presentations.
-* `TauCeti.E6DoubledMinuscule.baseChangeCoordinateIso_hom_comp_rootSubgroupBaseChangeMap` and
-  `TauCeti.E6DoubledMinuscule.baseChangeCoordinateIso_hom_comp_weightTorusBaseChangeMap`: the
-  pinned generators are the scalar extensions of their integral coordinate maps.
-* `TauCeti.E6DoubledMinuscule.hopfSpec_map_rootSubgroupIntegralCoordinateMap_op` and
-  `TauCeti.E6DoubledMinuscule.hopfSpec_map_weightTorusIntegralCoordinateMap_op`: the integral
-  coordinate maps represent the existing pinned morphisms.
-* `TauCeti.E6DoubledMinuscule.baseChangeDefiningIdeal_le_commonKernel`: the transported carrier
-  contains the subgroup generated after base change by the transported maps.
+* {forward}`TauCeti.E6DoubledMinuscule.baseChangeCoordinateIso_hom_comp_rootSubgroupBaseChangeMap`
+  and
+  {forward}`TauCeti.E6DoubledMinuscule.baseChangeCoordinateIso_hom_comp_weightTorusBaseChangeMap`:
+  the pinned generators are the scalar extensions of their integral coordinate maps.
+* {forward}`TauCeti.E6DoubledMinuscule.hopfSpec_map_rootSubgroupIntegralCoordinateMap_op` and
+  {forward}`TauCeti.E6DoubledMinuscule.hopfSpec_map_weightTorusIntegralCoordinateMap_op`: the
+  integral coordinate maps represent the existing pinned morphisms.
+* {forward}`TauCeti.E6DoubledMinuscule.baseChangeDefiningIdeal_le_commonKernel`: the transported
+  carrier contains the subgroup generated after base change by the transported maps.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §§4.4 and 12.2.
-* J. E. Humphreys, *Linear Algebraic Groups*, §§26--27.
-* B. Conrad, *Reductive Group Schemes*, §1.
+* R. W. Carter, _Simple Groups of Lie Type_, §§4.4 and 12.2.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§26--27.
+* B. Conrad, _Reductive Group Schemes_, §1.
 
 The declaration structure specializes the formal template in
-`TauCeti.Algebra.Lie.E6.Minuscule.BaseChange`, itself following
-`TauCeti.Algebra.Lie.Symplectic.StandardCarrier.BaseChange`. Every construction below uses the
-generic Kostant base-change API from
-`Kostant/RootSubgroup/Scheme/ToralClosure/GeneralLinearBaseChange.lean`; in particular, none of the
-coordinate-ring calculation is repeated here.
+{module -checked}`TauCeti.Algebra.Lie.E6.Minuscule.BaseChange`, itself following
+{module -checked}`TauCeti.Algebra.Lie.Symplectic.StandardCarrier.BaseChange`. Every construction
+below uses the generic Kostant base-change API from the Kostant module
+RootSubgroup/Scheme/ToralClosure/GeneralLinearBaseChange; in particular, none of the coordinate-ring
+calculation is repeated here.
 -/
 
 public section
@@ -85,8 +89,8 @@ attribute [local instance high] Algebra.toModule
 
 variable (A : Type v) [CommRing A]
 
-/-- The Hopf ideal in `O(GL₅₄/A)` obtained by transporting the defining ideal of the integral
-full-weight doubled type-`E₆` minuscule carrier along `ℤ → A`. -/
+/-- The Hopf ideal in $`O(\operatorname{GL}_{54}/A)` obtained by transporting the defining ideal of
+the integral full-weight doubled type-$`E_6` minuscule carrier along $`\mathbb{Z} \to A`. -/
 noncomputable def baseChangeDefiningIdeal :
     HopfIdeal A (GeneralLinear.coordinateHopfAlgebra A 54) :=
   kostantToralBaseChangePresentationIdeal
@@ -130,8 +134,8 @@ theorem map_tmul_mem_baseChangeDefiningIdeal_of_mem (s : A)
     rep_kostantForm_mem_lattice isNilpotent_rep_serreRootGenerator matrixBasis
     matrixWeight A s (definingIdeal_def ▸ hy)
 
-/-- The coordinate Hopf algebra cut out over `A` by the transported doubled type-`E₆` defining
-ideal is canonically the scalar extension of the integral coordinate Hopf algebra. -/
+/-- The coordinate Hopf algebra cut out over {name}`A` by the transported doubled type-$`E_6`
+defining ideal is canonically the scalar extension of the integral coordinate Hopf algebra. -/
 noncomputable def baseChangeCoordinateIso :
     CommHopfAlgCat.quotient (GeneralLinear.coordinateHopfAlgebra A 54)
         (baseChangeDefiningIdeal A) ≅
@@ -144,7 +148,7 @@ noncomputable def baseChangeCoordinateIso :
     matrixWeight A definingIdeal_def
 
 /-- The base-change coordinate isomorphism is compatible with the quotient presentation inside
-`GL₅₄`. -/
+$`\operatorname{GL}_{54}`. -/
 @[simp]
 theorem mkQuotient_comp_baseChangeCoordinateIso_hom :
     CommHopfAlgCat.mkQuotient (GeneralLinear.coordinateHopfAlgebra A 54)
@@ -163,8 +167,8 @@ theorem mkQuotient_comp_baseChangeCoordinateIso_hom :
 
 /-! ## The transported root subgroups -/
 
-/-- The integral `k`th root-subgroup coordinate map, with source expressed using the named doubled
-type-`E₆` defining ideal. -/
+/-- The integral {lean}`k`th root-subgroup coordinate map, with source expressed using the named
+doubled type-$`E_6` defining ideal. -/
 noncomputable def rootSubgroupIntegralCoordinateMap (k : Fin 6 ⊕ Fin 6) :
     CommHopfAlgCat.quotient (GeneralLinear.coordinateHopfAlgebra ℤ 54) definingIdeal ⟶
       AdditiveGroup.coordinateHopfAlgebra ℤ :=
@@ -174,8 +178,8 @@ noncomputable def rootSubgroupIntegralCoordinateMap (k : Fin 6 ⊕ Fin 6) :
     rep_kostantForm_mem_lattice isNilpotent_rep_serreRootGenerator matrixBasis
     matrixWeight definingIdeal_def k
 
-/-- The integral factored root-subgroup map recovers the represented `k`th root-subgroup coordinate
-map inside `GL₅₄`. -/
+/-- The integral factored root-subgroup map recovers the represented {lean}`k`th root-subgroup
+coordinate map inside $`\operatorname{GL}_{54}`. -/
 @[simp]
 theorem mkQuotient_comp_rootSubgroupIntegralCoordinateMap (k : Fin 6 ⊕ Fin 6) :
     CommHopfAlgCat.mkQuotient (GeneralLinear.coordinateHopfAlgebra ℤ 54) definingIdeal ≫
@@ -191,8 +195,8 @@ theorem mkQuotient_comp_rootSubgroupIntegralCoordinateMap (k : Fin 6 ⊕ Fin 6) 
     rep_kostantForm_mem_lattice isNilpotent_rep_serreRootGenerator matrixBasis
     matrixWeight definingIdeal_def k
 
-/-- The integral factored root-subgroup coordinate map represents the carrier's `k`th numbered root
-subgroup. -/
+/-- The integral factored root-subgroup coordinate map represents the carrier's {lean}`k`th numbered
+root subgroup. -/
 theorem hopfSpec_map_rootSubgroupIntegralCoordinateMap_op (k : Fin 6 ⊕ Fin 6) :
     (AlgebraicGeometry.hopfSpec (CommRingCat.of ℤ)).map
         (rootSubgroupIntegralCoordinateMap k).op =
@@ -205,8 +209,8 @@ theorem hopfSpec_map_rootSubgroupIntegralCoordinateMap_op (k : Fin 6 ⊕ Fin 6) 
     rep_kostantForm_mem_lattice isNilpotent_rep_serreRootGenerator matrixBasis
     matrixWeight definingIdeal_def k
 
-/-- The base-changed `k`th root-subgroup coordinate map factored through the transported doubled
-type-`E₆` carrier. -/
+/-- The base-changed {lean}`k`th root-subgroup coordinate map factored through the transported
+doubled type-$`E_6` carrier. -/
 noncomputable def rootSubgroupToBaseChangeCoordinateMap (k : Fin 6 ⊕ Fin 6) :
     CommHopfAlgCat.quotient (GeneralLinear.coordinateHopfAlgebra A 54)
         (baseChangeDefiningIdeal A) ⟶ AdditiveGroup.coordinateHopfAlgebra A :=
@@ -233,7 +237,7 @@ theorem mkQuotient_comp_rootSubgroupToBaseChangeCoordinateMap (k : Fin 6 ⊕ Fin
     rep_kostantForm_mem_lattice isNilpotent_rep_serreRootGenerator matrixBasis
     matrixWeight A k
 
-/-- Under the base-change coordinate isomorphism, the factored `k`th root-subgroup map is the
+/-- Under the base-change coordinate isomorphism, the factored {lean}`k`th root-subgroup map is the
 scalar extension of its integral coordinate map. -/
 @[simp]
 theorem baseChangeCoordinateIso_hom_comp_rootSubgroupBaseChangeMap (k : Fin 6 ⊕ Fin 6) :
@@ -253,7 +257,7 @@ theorem baseChangeCoordinateIso_hom_comp_rootSubgroupBaseChangeMap (k : Fin 6 �
 /-! ## The transported weight torus -/
 
 /-- The integral weight-torus coordinate map, with source expressed using the named doubled
-type-`E₆` defining ideal. -/
+type-$`E_6` defining ideal. -/
 noncomputable def weightTorusIntegralCoordinateMap :
     CommHopfAlgCat.quotient (GeneralLinear.coordinateHopfAlgebra ℤ 54) definingIdeal ⟶
       (DiagonalizableGroup.coordinateRing ℤ
@@ -265,7 +269,7 @@ noncomputable def weightTorusIntegralCoordinateMap :
     matrixWeight definingIdeal_def
 
 /-- The integral factored weight-torus map recovers the represented weight-torus coordinate map
-inside `GL₅₄`. -/
+inside $`\operatorname{GL}_{54}`. -/
 @[simp]
 theorem mkQuotient_comp_weightTorusIntegralCoordinateMap :
     CommHopfAlgCat.mkQuotient (GeneralLinear.coordinateHopfAlgebra ℤ 54) definingIdeal ≫
@@ -292,8 +296,8 @@ theorem hopfSpec_map_weightTorusIntegralCoordinateMap_op :
     rep_kostantForm_mem_lattice isNilpotent_rep_serreRootGenerator matrixBasis
     matrixWeight definingIdeal_def
 
-/-- The base-changed weight-torus coordinate map factored through the transported doubled type-`E₆`
-carrier. -/
+/-- The base-changed weight-torus coordinate map factored through the transported doubled
+type-$`E_6` carrier. -/
 noncomputable def weightTorusToBaseChangeCoordinateMap :
     CommHopfAlgCat.quotient (GeneralLinear.coordinateHopfAlgebra A 54)
         (baseChangeDefiningIdeal A) ⟶
@@ -337,12 +341,13 @@ theorem baseChangeCoordinateIso_hom_comp_weightTorusBaseChangeMap :
     rep_kostantForm_mem_lattice isNilpotent_rep_serreRootGenerator matrixBasis
     matrixWeight A definingIdeal_def
 
-/-- The coordinate Hopf algebra of the doubled minuscule carrier after base change to `A`. -/
+/-- The coordinate Hopf algebra of the doubled minuscule carrier after base change to {name}`A`. -/
 noncomputable abbrev coordinateHopfAlgebra :=
   CommHopfAlgCat.quotient (GeneralLinear.coordinateHopfAlgebra A 54)
     (baseChangeDefiningIdeal A)
 
-/-- The quotient coordinate morphism representing the carrier's closed immersion into `GL₅₄`. -/
+/-- The quotient coordinate morphism representing the carrier's closed immersion into
+$`\operatorname{GL}_{54}`. -/
 noncomputable def coordinateMap :
     GeneralLinear.coordinateHopfAlgebra A 54 ⟶ coordinateHopfAlgebra A :=
   CommHopfAlgCat.mkQuotient _ (baseChangeDefiningIdeal A)
@@ -395,7 +400,8 @@ noncomputable abbrev generatorCoordinateAlgebra :
   | .inr _ => (DiagonalizableGroup.coordinateRing A
       (SplitTorus.characterGroup (Fin 6))).obj
 
-/-- The coordinate maps of the numbered root subgroups and weight torus into `GL₅₄`. -/
+/-- The coordinate maps of the numbered root subgroups and weight torus into
+$`\operatorname{GL}_{54}`. -/
 noncomputable def generatorCoordinateMap (j : Sum (Fin 6 ⊕ Fin 6) Unit) :
     GeneralLinear.coordinateHopfAlgebra A 54 ⟶ generatorCoordinateAlgebra A j :=
   match j with
@@ -423,8 +429,8 @@ theorem generatorCoordinateMap_inr :
       GeneralLinear.weightTorusBaseChangeCoordinateMap ℤ A matrixWeight := by
   simp [generatorCoordinateMap]
 
-/-- The closed subgroup of `GL₅₄/A` generated by the transported numbered root subgroups and weight
-torus lies in the base change of the integral doubled type-`E₆` carrier.
+/-- The closed subgroup of $`\operatorname{GL}_{54}/A` generated by the transported numbered root
+subgroups and weight torus lies in the base change of the integral doubled type-$`E_6` carrier.
 
 The reverse inclusion is not asserted over an arbitrary base ring. -/
 theorem baseChangeDefiningIdeal_le_commonKernel :

@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Lie.F4.ShortRoot.RankOne.Long
 public import TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.PointsFunctor
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.RankOne
 
+set_option doc.verso true
+
 /-!
 # Long rank-one subgroups of the short-root F4 prime-field carrier
 
@@ -20,13 +22,13 @@ integral closure. No such identification, nor agreement with the independently p
 connected group scheme, is asserted here.
 
 The construction follows the image and containment argument in
-`TauCeti.Algebra.Lie.E7.Minuscule.RankOne.Basic`, using `TauCeti.F4ShortRoot.longRankOneGL` for the
-actual matrix action.
+{module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.RankOne.Basic`, using
+{name}`TauCeti.F4ShortRoot.longRankOneGL` for the actual matrix action.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
-* R. W. Carter, *Simple Groups of Lie Type*, Chapter 6.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
+* R. W. Carter, _Simple Groups of Lie Type_, Chapter 6.
 -/
 
 public section

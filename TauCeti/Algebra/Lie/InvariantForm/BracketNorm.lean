@@ -8,36 +8,41 @@ module
 public import TauCeti.Algebra.Lie.BracketNorm
 public import TauCeti.Algebra.Lie.InvariantForm.Positive
 public import Mathlib.Algebra.Lie.Semisimple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The norm of the Lie bracket for an invariant inner product
 
-Let `L` be a finite-dimensional real Lie algebra with an invariant inner product `B`, a reflexive
-bilinear form with positive definite diagonal and `B ⁅X, Y⁆ Z = -B Y ⁅X, Z⁆`, for instance the
-Lie algebra of a compact group with an `Ad`-invariant inner product. The centre of `L` and the
-derived algebra `[L, L]` are then orthogonal complementary ideals, and `[L, L]` is semisimple
-(`LinearMap.BilinForm.isSemisimple_derivedSeries_one_of_anisotropic`), so it is the sum of its
-finitely many simple ideals, which are pairwise orthogonal
-(`LinearMap.BilinForm.le_orthogonal_of_isAtom`). Brackets across distinct summands vanish and
+Let $`L` be a finite-dimensional real Lie algebra with an invariant inner product $`B`, a reflexive
+bilinear form with positive definite diagonal and $`B([X, Y], Z) = -B(Y, [X, Z])`, for instance the
+Lie algebra of a compact group with an $`\operatorname{Ad}`-invariant inner product. The centre of
+$`L` and the derived algebra $`[L, L]` are then orthogonal complementary ideals, and $`[L, L]` is
+semisimple ({name}`LinearMap.BilinForm.isSemisimple_derivedSeries_one_of_anisotropic`), so it is the
+sum of its finitely many simple ideals, which are pairwise orthogonal
+({name}`LinearMap.BilinForm.le_orthogonal_of_isAtom`). Brackets across distinct summands vanish and
 squared norms add over the summands, so the norm of the Lie bracket
-`γ₀(L, B) = max {|⁅X, Y⁆| : |X| ≤ 1, |Y| ≤ 1}` (`QuadraticMap.lieBracketNorm`) is the largest of
-the norms `γ₀(I, B|_I)` of the simple ideals `I` of `[L, L]`, and is `0` when `L` is abelian.
+$`\gamma_0(L, B) = \max \{ |[X, Y]| : |X| \le 1, |Y| \le 1 \}` ({name}`QuadraticMap.lieBracketNorm`)
+is the largest of the norms $`\gamma_0(I, B|_I)` of the simple ideals $`I` of $`[L, L]`, and is $`0`
+when $`L` is abelian.
 
 The structure constant of a compact Lie algebra is therefore computed on a single simple factor,
-and a maximising pair `X, Y` can be taken inside one simple ideal. This is how the structure
+and a maximising pair $`X, Y` can be taken inside one simple ideal. This is how the structure
 constant enters Yang–Mills theory, where extremal configurations such as an instanton are placed
 in one simple factor of the Lie algebra.
 
 ## Main results
 
-* `LinearMap.BilinForm.lieBracketNorm_toQuadraticMap_eq_iSup_of_isSemisimple`: on a semisimple Lie
-  algebra, `γ₀` is the supremum of the `γ₀(I)` over the atoms `I` of the ideals.
-* `LinearMap.BilinForm.lieBracketNorm_toQuadraticMap_comp_derivedSeries_incl`: `γ₀(L)` equals the
-  norm of the bracket of the derived algebra `[L, L]`.
-* `LinearMap.BilinForm.lieBracketNorm_toQuadraticMap_eq_iSup`: `γ₀(L)` is the supremum of the
-  `γ₀(I)` over the simple ideals `I` of `[L, L]`, the atoms of its ideals.
-* `LinearMap.BilinForm.exists_isAtom_lieBracketNorm_toQuadraticMap_eq`: for non-abelian `L` the
-  supremum is attained by a simple ideal of `[L, L]`.
+* {forward}`LinearMap.BilinForm.lieBracketNorm_toQuadraticMap_eq_iSup_of_isSemisimple`: on a
+  semisimple Lie algebra, $`\gamma_0` is the supremum of the $`\gamma_0(I)` over the atoms $`I` of
+  the ideals.
+* {forward}`LinearMap.BilinForm.lieBracketNorm_toQuadraticMap_comp_derivedSeries_incl`:
+  $`\gamma_0(L)` equals the norm of the bracket of the derived algebra $`[L, L]`.
+* {forward}`LinearMap.BilinForm.lieBracketNorm_toQuadraticMap_eq_iSup`: $`\gamma_0(L)` is the
+  supremum of the $`\gamma_0(I)` over the simple ideals $`I` of $`[L, L]`, the atoms of its ideals.
+* {forward}`LinearMap.BilinForm.exists_isAtom_lieBracketNorm_toQuadraticMap_eq`: for non-abelian
+  $`L` the supremum is attained by a simple ideal of $`[L, L]`.
 
 ## References
 
@@ -58,8 +63,8 @@ namespace LinearMap.BilinForm
 variable {L : Type*} [LieRing L] [LieAlgebra ℝ L]
 
 /-- If two disjoint ideals are orthogonal for a reflexive invariant form with nonnegative diagonal,
-then the bracket bound `B ⁅X, Y⁆ ⁅X, Y⁆ ≤ c² B X X B Y Y` on each of them gives the same bound on
-their sum: brackets across the two ideals vanish, and the squared norms add. -/
+then the bracket bound $`B([X, Y], [X, Y]) \le c^2 B(X, X) B(Y, Y)` on each of them gives the same
+bound on their sum: brackets across the two ideals vanish, and the squared norms add. -/
 private theorem apply_lie_le_of_mem_sup {B : LinearMap.BilinForm ℝ L} (hrefl : B.IsRefl)
     (hinv : B.lieInvariant L) (hnonneg : ∀ X, 0 ≤ B X X) {I J : LieIdeal ℝ L}
     (hIJ : Disjoint I J) (horth : I ≤ LieAlgebra.InvariantForm.orthogonal B hinv J) {c : ℝ}
@@ -88,9 +93,9 @@ private theorem apply_lie_le_of_mem_sup {B : LinearMap.BilinForm ℝ L} (hrefl :
 
 variable [FiniteDimensional ℝ L] {B : LinearMap.BilinForm ℝ L}
 
-/-- The bracket bound of `QuadraticMap.apply_lie_le` for the restriction of `B` to an ideal
-`I`, read on the elements of `I` in `L`, with any constant `c` at least the norm of the bracket of
-`I`. -/
+/-- The bracket bound of {name}`QuadraticMap.apply_lie_le` for the restriction of {lean}`B` to an
+ideal {lean}`I`, read on the elements of {lean}`I` in {lean}`L`, with any constant {lean}`c` at
+least the norm of the bracket of {lean}`I`. -/
 private theorem apply_lie_le_of_mem (hpos : B.toQuadraticMap.PosDef) (I : LieIdeal ℝ L) {c : ℝ}
     (hc : (B.toQuadraticMap.comp I.incl.toLinearMap).lieBracketNorm ≤ c) {X Y : L} (hX : X ∈ I)
     (hY : Y ∈ I) : B ⁅X, Y⁆ ⁅X, Y⁆ ≤ c ^ 2 * B X X * B Y Y := by
@@ -102,10 +107,10 @@ private theorem apply_lie_le_of_mem (hpos : B.toQuadraticMap.PosDef) (I : LieIde
   have hγ := QuadraticMap.lieBracketNorm_nonneg (B.toQuadraticMap.comp I.incl.toLinearMap)
   exact h.trans (by gcongr)
 
-/-- **The norm of the Lie bracket of a semisimple Lie algebra is the largest norm of its simple
-ideals**: for a reflexive invariant form `B` with positive definite diagonal on a
-finite-dimensional semisimple real Lie algebra `L`, `γ₀(L, B)` is the supremum of the norms
-`γ₀(I, B|_I)` of the brackets of the atoms `I` of the ideals of `L`. -/
+/-- *The norm of the Lie bracket of a semisimple Lie algebra is the largest norm of its simple
+ideals*: for a reflexive invariant form {lean}`B` with positive definite diagonal on a
+finite-dimensional semisimple real Lie algebra {lean}`L`, $`\gamma_0(L, B)` is the supremum of the
+norms $`\gamma_0(I, B|_I)` of the brackets of the atoms $`I` of the ideals of {lean}`L`. -/
 theorem lieBracketNorm_toQuadraticMap_eq_iSup_of_isSemisimple [IsSemisimple ℝ L]
     (hrefl : B.IsRefl) (hpos : B.toQuadraticMap.PosDef) (hinv : B.lieInvariant L) :
     B.toQuadraticMap.lieBracketNorm =
@@ -147,10 +152,10 @@ theorem lieBracketNorm_toQuadraticMap_eq_iSup_of_isSemisimple [IsSemisimple ℝ 
   have h := key _ (by simp) X (htop ▸ LieSubmodule.mem_top X) Y (htop ▸ LieSubmodule.mem_top Y)
   simpa using h
 
-/-- **The norm of the Lie bracket is that of the derived algebra**: for a reflexive invariant form
-`B` with positive definite diagonal on a finite-dimensional real Lie algebra `L`, the norm of the
-bracket of `[L, L]` for the restriction of `B` is `γ₀(L, B)`. The centre brackets trivially and is
-orthogonal to `[L, L]`. -/
+/-- *The norm of the Lie bracket is that of the derived algebra*: for a reflexive invariant form
+{lean}`B` with positive definite diagonal on a finite-dimensional real Lie algebra {lean}`L`, the
+norm of the bracket of $`[L, L]` for the restriction of {lean}`B` is $`\gamma_0(L, B)`. The centre
+brackets trivially and is orthogonal to $`[L, L]`. -/
 theorem lieBracketNorm_toQuadraticMap_comp_derivedSeries_incl (hrefl : B.IsRefl)
     (hpos : B.toQuadraticMap.PosDef) (hinv : B.lieInvariant L) :
     (B.toQuadraticMap.comp (derivedSeries ℝ L 1).incl.toLinearMap).lieBracketNorm =
@@ -173,11 +178,11 @@ theorem lieBracketNorm_toQuadraticMap_comp_derivedSeries_incl (hrefl : B.IsRefl)
     (QuadraticMap.lieBracketNorm_nonneg _) fun X Y ↦ ?_
   simpa using h X (LieSubmodule.mem_top X) Y (LieSubmodule.mem_top Y)
 
-/-- **The norm of the Lie bracket is the largest norm of a simple ideal of the derived algebra**:
-for a reflexive invariant form `B` with positive definite diagonal on a finite-dimensional real Lie
-algebra `L`, `γ₀(L, B)` is the supremum of the norms `γ₀(I, B|_I)` over the atoms `I` of the ideals
-of the semisimple algebra `[L, L]`, which are its simple ideals. For abelian `L` there are none, and
-both sides are `0`. -/
+/-- *The norm of the Lie bracket is the largest norm of a simple ideal of the derived algebra*: for
+a reflexive invariant form {lean}`B` with positive definite diagonal on a finite-dimensional real
+Lie algebra {lean}`L`, $`\gamma_0(L, B)` is the supremum of the norms $`\gamma_0(I, B|_I)` over the
+atoms $`I` of the ideals of the semisimple algebra $`[L, L]`, which are its simple ideals. For
+abelian {lean}`L` there are none, and both sides are $`0`. -/
 theorem lieBracketNorm_toQuadraticMap_eq_iSup (hrefl : B.IsRefl) (hpos : B.toQuadraticMap.PosDef)
     (hinv : B.lieInvariant L) :
     B.toQuadraticMap.lieBracketNorm =
@@ -198,9 +203,10 @@ theorem lieBracketNorm_toQuadraticMap_eq_iSup (hrefl : B.IsRefl) (hpos : B.toQua
   rw [LieHom.toLinearMap_comp, ← BilinMap.toQuadraticMap_comp_same B,
     LinearMap.compl₁₂_comp_comp, BilinMap.toQuadraticMap_comp_same _ I.val.incl.toLinearMap]
 
-/-- **The norm of the Lie bracket is attained on a simple ideal**: for a reflexive invariant form
-`B` with positive definite diagonal on a finite-dimensional non-abelian real Lie algebra `L`, some
-simple ideal `I` of `[L, L]`, an atom of its ideals, has `γ₀(I, B|_I) = γ₀(L, B)`. -/
+/-- *The norm of the Lie bracket is attained on a simple ideal*: for a reflexive invariant form
+{lean}`B` with positive definite diagonal on a finite-dimensional non-abelian real Lie algebra
+{lean}`L`, some simple ideal $`I` of $`[L, L]`, an atom of its ideals, has
+$`\gamma_0(I, B|_I) = \gamma_0(L, B)`. -/
 theorem exists_isAtom_lieBracketNorm_toQuadraticMap_eq (hrefl : B.IsRefl)
     (hpos : B.toQuadraticMap.PosDef) (hinv : B.lieInvariant L) (hL : ¬IsLieAbelian L) :
     ∃ I : LieIdeal ℝ (derivedSeries ℝ L 1), IsAtom I ∧

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.Carrier
 public import TauCeti.AlgebraicGeometry.GroupScheme.ClosedSubgroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed generators of the short-root F₄ carrier over 𝔽₂
@@ -18,28 +21,28 @@ as well as fields. These are the closed-subgroup inputs needed to recognize the 
 and root datum in a pinned-group comparison.
 
 The coordinate maps of the integral root subgroups are surjective by their explicit matrix
-coordinates, while the twenty-six short-root weights span the full character lattice. Base change
-to `𝔽₂` preserves both surjections without a flatness hypothesis, and factoring the resulting
-maps through the subgroup generated over `𝔽₂` preserves them again.
+coordinates, while the twenty-six short-root weights span the full character lattice. Base change to
+$`\mathbb{F}_2` preserves both surjections without a flatness hypothesis, and factoring the
+resulting maps through the subgroup generated over $`\mathbb{F}_2` preserves them again.
 
-The integral root-coordinate calculation is in `TauCeti.Algebra.Lie.F4.ShortRoot.Carrier`; the
-weight-span theorem is in
-`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.F4.ShortRootWeight.Basic`. The
-organization follows the prime-field short-root type-`G₂` carrier.
+The integral root-coordinate calculation is in {module}`TauCeti.Algebra.Lie.F4.ShortRoot.Carrier`;
+the weight-span theorem is in
+{module}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.F4.ShortRootWeight.Basic`. The
+organization follows the prime-field short-root type-$`G_2` carrier.
 
 ## Main declarations
 
-* `TauCeti.F4ShortRoot.PrimeField.generator_surjective`: every generating coordinate map is
+* {forward}`TauCeti.F4ShortRoot.PrimeField.generator_surjective`: every generating coordinate map is
   surjective.
-* `TauCeti.F4ShortRoot.PrimeField.isClosedImmersion_rootSubgroup`: the numbered root-subgroup
-  maps are closed immersions.
-* `TauCeti.F4ShortRoot.PrimeField.isClosedImmersion_weightTorus`: the weight-torus map is a closed
-  immersion.
+* {forward}`TauCeti.F4ShortRoot.PrimeField.isClosedImmersion_rootSubgroup`: the numbered
+  root-subgroup maps are closed immersions.
+* {forward}`TauCeti.F4ShortRoot.PrimeField.isClosedImmersion_weightTorus`: the weight-torus map is a
+  closed immersion.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §26.
-* R. W. Carter, *Simple Groups of Lie Type*, §§4.4 and 7.1.
+* J. E. Humphreys, _Linear Algebraic Groups_, §26.
+* R. W. Carter, _Simple Groups of Lie Type_, §§4.4 and 7.1.
 -/
 
 public section
@@ -52,7 +55,8 @@ namespace TauCeti.F4ShortRoot.PrimeField
 open DynkinType
 
 /-- Each reduced generating coordinate map is surjective: the eight simple-root generators
-parametrize closed copies of `𝔾ₐ`, and the torus generator parametrizes a closed split torus. -/
+parametrize closed copies of $`\mathbb{G}_a`, and the torus generator parametrizes a closed split
+torus. -/
 theorem generator_surjective (j : (Fin 4 ⊕ Fin 4) ⊕ Unit) :
     Function.Surjective (generator j).hom := by
   rcases j with k | ⟨⟩
@@ -76,14 +80,14 @@ private theorem isClosedImmersion_eqToHom_comp_generator
     26 generator j (generator_surjective j)
 
 /-- Every numbered positive or negative simple-root map is a closed immersion into the
-short-root carrier over `𝔽₂`. -/
+short-root carrier over $`\mathbb{F}_2`. -/
 instance isClosedImmersion_rootSubgroup (k : Fin 4 ⊕ Fin 4) :
     IsClosedImmersion (rootSubgroup k).hom.hom.left := by
   rw [rootSubgroup_def]
   exact isClosedImmersion_eqToHom_comp_generator (.inl k) _
 
-/-- The rank-four weight-torus map is a closed immersion into the short-root carrier over `𝔽₂`.
-This asserts that it is a split torus subgroup, without asserting maximality. -/
+/-- The rank-four weight-torus map is a closed immersion into the short-root carrier over
+$`\mathbb{F}_2`. This asserts that it is a split torus subgroup, without asserting maximality. -/
 instance isClosedImmersion_weightTorus : IsClosedImmersion weightTorus.hom.hom.left := by
   rw [weightTorus_def]
   exact isClosedImmersion_eqToHom_comp_generator (.inr ()) _

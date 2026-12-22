@@ -14,9 +14,9 @@ set_option doc.verso true
 # Basic identities for Lie algebra base change and scalar restriction
 
 The additive identification between a scalar-restricted Lie ring and its original carrier preserves
-brackets, and iterating the action of a pure tensor `{forward_lean (ns := LieAlgebra.ExtendScalars)}`a ⊗ₜ[R] u`` on $`A \otimes_{R} M` multiplies the
-scalar factor by $`a^m` while iterating the action of $`u` on $`M`. Bracket bounds between
-submodules that need not be Lie submodules also pass to the base change.
+brackets, and iterating the action of a pure tensor $`a \otimes_{R} u` on $`A \otimes_{R} M`
+multiplies the scalar factor by $`a^m` while iterating the action of $`u` on $`M`. Bracket bounds
+between submodules that need not be Lie submodules also pass to the base change.
 
 ## Main results
 
@@ -24,8 +24,7 @@ submodules that need not be Lie submodules also pass to the base change.
   preserves the Lie bracket.
 * {forward}`LieAlgebra.ExtendScalars.toEnd_pow_tmul` and
   {forward}`LieAlgebra.ExtendScalars.ad_pow_tmul`: iterated action and adjoint powers of a pure
-  tensor `{forward_lean (ns := LieAlgebra.ExtendScalars)}`a ⊗ₜ[R]
-  u`` on `{forward_lean (ns := LieAlgebra.ExtendScalars)}`b ⊗ₜ[R] v``.
+  tensor $`a \otimes_{R} u` on $`b \otimes_{R} v`.
 * {forward}`Submodule.lie_mem_baseChange`: a bound $`[p, q] \subseteq r` on brackets of plain
   submodules survives base change, the submodule counterpart of {name}`LieSubmodule.lie_baseChange`.
 

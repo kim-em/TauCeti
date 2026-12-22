@@ -6,13 +6,16 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.D4.Tripled.BlockIntertwiners
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trilinear form on the three D4 triality blocks
 
-The natural and two half-spin representations of type `D₄` carry a distinguished trilinear
+The natural and two half-spin representations of type $`D_4` carry a distinguished trilinear
 form. This file constructs an integral normalization of that form on the three coordinate blocks
-of the tripled minuscule weight table. Its coefficients are `0`, `1`, and `-1`.
+of the tripled minuscule weight table. Its coefficients are $`0`, $`1`, and $`-1`.
 
 The coefficient table is cyclic under the order-three permutation of the blocks. The resulting
 iterated linear map is invariant under the diagonal action of every positive, negative, and
@@ -21,21 +24,25 @@ are stated over an arbitrary commutative ring.
 
 ## Main declarations
 
-* `TauCeti.D4Tripled.trialityCoefficient`: the signed integral coefficient of three basis
+* {forward}`TauCeti.D4Tripled.trialityCoefficient`: the signed integral coefficient of three basis
   vectors.
-* `TauCeti.D4Tripled.trialityCoefficient_apply`: computation through the signed lookup table.
-* `TauCeti.D4Tripled.trialityCoefficient_cyclic`: cyclic compatibility with triality.
-* `TauCeti.D4Tripled.trialityTrilinearForm`: the bundled trilinear form over a commutative ring.
-* `TauCeti.D4Tripled.trialityTrilinearForm_apply`: evaluation on arbitrary coordinate vectors.
-* `TauCeti.D4Tripled.trialityTrilinearForm_ne_zero`: nonvanishing over a nontrivial ring.
-* `TauCeti.D4Tripled.trialityTrilinearForm_cyclic`: cyclic compatibility of the bundled form.
-* `TauCeti.D4Tripled.trialityTrilinearForm_raising_invariant` and its lowering and Cartan
+* {forward}`TauCeti.D4Tripled.trialityCoefficient_apply`: computation through the signed lookup
+  table.
+* {forward}`TauCeti.D4Tripled.trialityCoefficient_cyclic`: cyclic compatibility with triality.
+* {forward}`TauCeti.D4Tripled.trialityTrilinearForm`: the bundled trilinear form over a commutative
+  ring.
+* {forward}`TauCeti.D4Tripled.trialityTrilinearForm_apply`: evaluation on arbitrary coordinate
+  vectors.
+* {forward}`TauCeti.D4Tripled.trialityTrilinearForm_ne_zero`: nonvanishing over a nontrivial ring.
+* {forward}`TauCeti.D4Tripled.trialityTrilinearForm_cyclic`: cyclic compatibility of the bundled
+  form.
+* {forward}`TauCeti.D4Tripled.trialityTrilinearForm_raising_invariant` and its lowering and Cartan
   analogues: invariance under the diagonal Chevalley-generator action.
 
 ## References
 
-* J. F. Adams, *Lectures on Exceptional Lie Groups*, Chapter 3.
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Lecture 20.
+* J. F. Adams, _Lectures on Exceptional Lie Groups_, Chapter 3.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Lecture 20.
 -/
 
 open scoped Matrix
@@ -83,7 +90,7 @@ theorem trialityCoefficient_apply (a : Block 0) (b : Block 1) (c : Block 2) :
       if q.natAbs = (localIndex c).val + 1 then q.sign else 0 := by
   rfl
 
-/-- The chosen integral normalization has a coefficient equal to `-1`; in particular, the form
+/-- The chosen integral normalization has a coefficient equal to $`-1`; in particular, the form
 constructed below is nonzero over every nontrivial ring. -/
 @[simp]
 theorem trialityCoefficient_normalization :

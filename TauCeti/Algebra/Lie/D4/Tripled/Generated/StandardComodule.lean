@@ -8,15 +8,18 @@ module
 public import TauCeti.Algebra.Lie.D4.Tripled.Generated.Connected
 public import TauCeti.Algebra.Lie.D4.Tripled.StandardComodule
 import TauCeti.Algebra.Lie.D4.Tripled.Levi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tripled representation of the generated type-D₄ subgroup
 
-The subgroup of `GL₂₄` generated over a commutative ring by the eight numbered root subgroups
-and weight torus has a faithful standard comodule. Over every field it is completely reducible:
-the twenty-four distinct torus characters extract coordinate lines, and the numbered root
-matrices connect all lines in each of the three eight-dimensional summands. Matrix coefficients
-do not mix summands, so the missing summands provide an invariant complement.
+The subgroup of $`\operatorname{GL}_{24}` generated over a commutative ring by the eight numbered
+root subgroups and weight torus has a faithful standard comodule. Over every field it is completely
+reducible: the twenty-four distinct torus characters extract coordinate lines, and the numbered root
+matrices connect all lines in each of the three eight-dimensional summands. Matrix coefficients do
+not mix summands, so the missing summands provide an invariant complement.
 
 This concerns the subgroup generated over the coefficient ring, not the specialization of the
 integral toral closure. No identification between those subgroup schemes or with a pinned
@@ -24,19 +27,19 @@ simply connected group is asserted.
 
 ## Main results
 
-* `TauCeti.D4Tripled.isFaithful_generatedStandardComodule`: faithfulness over every ring.
-* `TauCeti.D4Tripled.isCompletelyReducible_generatedStandardComodule`: complete reducibility
-  over every field, including characteristic two.
+* {forward}`TauCeti.D4Tripled.isFaithful_generatedStandardComodule`: faithfulness over every ring.
+* {forward}`TauCeti.D4Tripled.isCompletelyReducible_generatedStandardComodule`: complete
+  reducibility over every field, including characteristic two.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §26.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2 and II.2.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IV.
+* J. E. Humphreys, _Linear Algebraic Groups_, §26.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2 and II.2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IV.
 
 The quotient-comodule and generator-lift construction follows
-`TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.Generated.StandardComodule`. The weight-graph
-argument is shared with `TauCeti.Algebra.Lie.D4.Tripled.StandardComodule`.
+{module -checked}`TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.Generated.StandardComodule`. The
+weight-graph argument is shared with {module}`TauCeti.Algebra.Lie.D4.Tripled.StandardComodule`.
 -/
 
 public section

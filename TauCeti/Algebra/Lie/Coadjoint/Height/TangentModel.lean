@@ -6,73 +6,82 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.Coadjoint.Height
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The height Hessian on the tangent model of a coadjoint orbit
 
-Let `L` be a Lie algebra with an invariant bilinear form `B`, let `p, X ∈ L` with `⁅X, p⁆ = 0`,
-and let `ν = B p`. The height Hessian `h_(p,X)(A, C) = -B(⁅A, p⁆, ⁅C, X⁆)`
-(`LinearMap.BilinForm.heightHessian`) has polar form `2 h_(p,X)`
-(`LinearMap.BilinForm.polar_toQuadraticMap_heightHessian`), and the stabilizer `L_ν` of `ν` lies
-in the radical of its quadratic form
-(`LinearMap.BilinForm.lieAnnihilator_le_radical_toQuadraticMap_heightHessian`). So the Hessian
-descends to a quadratic form on the algebraic tangent model `L ⧸ L_ν` of the coadjoint orbit
-through `ν` (`LinearMap.BilinForm.liftHeightHessian`), the Hessian of the height `f_X` at `p` read
-in the quotient coordinates `[A] ↦ ⁅A, p⁆`, with the same indices of inertia
-(`LinearMap.BilinForm.sigNeg_liftHeightHessian`, `LinearMap.BilinForm.sigPos_liftHeightHessian`).
+Let $`L` be a Lie algebra with an invariant bilinear form $`B`, let $`p, X \in L` with
+$`[X, p] = 0`, and let $`\nu = B p`. The height Hessian $`h_{p,X}(A, C) = -B([A, p], [C, X])`
+({name}`LinearMap.BilinForm.heightHessian`) has polar form $`2 h_{p,X}`
+({forward}`LinearMap.BilinForm.polar_toQuadraticMap_heightHessian`), and the stabilizer $`L_{\nu}`
+of $`\nu` lies in the radical of its quadratic form
+({forward}`LinearMap.BilinForm.lieAnnihilator_le_radical_toQuadraticMap_heightHessian`). So the
+Hessian descends to a quadratic form on the algebraic tangent model $`L / L_{\nu}` of the coadjoint
+orbit through $`\nu` ({forward}`LinearMap.BilinForm.liftHeightHessian`), the Hessian of the height
+$`f_X` at $`p` read in the quotient coordinates $`[A] \mapsto [A, p]`, with the same indices of
+inertia ({forward}`LinearMap.BilinForm.sigNeg_liftHeightHessian`,
+{forward}`LinearMap.BilinForm.sigPos_liftHeightHessian`).
 
-In a root-plane decomposition (`TauCeti.IsRootPlaneDecomposition B t α E J`) and for a separating
-form, the stabilizer of `ν = B p`, `p ∈ t`, is `t` together with the planes with `α_i(p) = 0`
-(`TauCeti.IsRootPlaneDecomposition.lieAnnihilator_eq`), so the orbit has dimension
-`dim (L ⧸ L_ν) = ∑ {dim E_i | α_i(p) ≠ 0}`
-(`TauCeti.IsRootPlaneDecomposition.finrank_quotient_lieAnnihilator`). The descended Hessian has
-nullity `∑ {dim E_i | α_i(p) ≠ 0, α_i(X) = 0}`
-(`TauCeti.IsRootPlaneDecomposition.finrank_radical_liftHeightHessian`), so, when all planes are
-nonzero, it is nondegenerate exactly when `α_i(X) ≠ 0` for every plane with `α_i(p) ≠ 0`
-(`TauCeti.IsRootPlaneDecomposition.nondegenerate_liftHeightHessian_iff`).
+In a root-plane decomposition ({name}`TauCeti.IsRootPlaneDecomposition` B t α E J) and for a
+separating form, the stabilizer of $`\nu = B p`, $`p \in t`, is $`t` together with the planes with
+$`\alpha_i(p) = 0` ({forward}`TauCeti.IsRootPlaneDecomposition.lieAnnihilator_eq`), so the orbit has
+dimension $`\dim(L / L_{\nu}) = \sum \{\dim E_i \mid \alpha_i(p) \ne 0\}`
+({forward}`TauCeti.IsRootPlaneDecomposition.finrank_quotient_lieAnnihilator`). The descended Hessian
+has nullity $`\sum \{\dim E_i \mid \alpha_i(p) \ne 0, \alpha_i(X) = 0\}`
+({forward}`TauCeti.IsRootPlaneDecomposition.finrank_radical_liftHeightHessian`), so, when all planes
+are nonzero, it is nondegenerate exactly when $`\alpha_i(X) \ne 0` for every plane with
+$`\alpha_i(p) \ne 0`
+({forward}`TauCeti.IsRootPlaneDecomposition.nondegenerate_liftHeightHessian_iff`).
 
-The map `u ↦ [∑ u_i]` from the product of the planes `E_i` with `α_i(p) ≠ 0` to `L ⧸ L_ν` is a
-linear isomorphism (`TauCeti.IsRootPlaneDecomposition.tangentModelEquiv`). In it the KKS form has
-no cross terms between distinct planes, `ω_ν(u, v) = ∑ α_i(p) B(J_i u_i, v_i)`
-(`TauCeti.IsRootPlaneDecomposition.kksForm_tangentModelEquiv`), and against the rotation
-`(sign(α_i(p)) J_i u_i)_i` it is `∑ |α_i(p)| B(u_i, u_i)`, positive for `u ≠ 0`
-(`TauCeti.IsRootPlaneDecomposition.kksForm_tangentModelEquiv_sign_smul`,
-`TauCeti.IsRootPlaneDecomposition.kksForm_tangentModelEquiv_sign_smul_pos`). Injectivity follows
-from that positivity, surjectivity from the dimension count.
+The map $`u \mapsto [\sum u_i]` from the product of the planes $`E_i` with $`\alpha_i(p) \ne 0` to
+$`L / L_{\nu}` is a linear isomorphism
+({forward}`TauCeti.IsRootPlaneDecomposition.tangentModelEquiv`). In it the KKS form has no cross
+terms between distinct planes, $`\omega_{\nu}(u, v) = \sum \alpha_i(p) B(J_i u_i, v_i)`
+({forward}`TauCeti.IsRootPlaneDecomposition.kksForm_tangentModelEquiv`), and against the rotation
+$`(\operatorname{sign}(\alpha_i(p)) J_i u_i)_i` it is $`\sum |\alpha_i(p)| B(u_i, u_i)`, positive
+for $`u \ne 0` ({forward}`TauCeti.IsRootPlaneDecomposition.kksForm_tangentModelEquiv_sign_smul`,
+{forward}`TauCeti.IsRootPlaneDecomposition.kksForm_tangentModelEquiv_sign_smul_pos`). Injectivity
+follows from that positivity, surjectivity from the dimension count.
 
-These are statements about the algebraic tangent model `L ⧸ L_ν` and its Hessian quadratic form;
-comparing them with the Hessian of the height on the orbit as a manifold needs a chart of the
+These are statements about the algebraic tangent model $`L / L_{\nu}` and its Hessian quadratic
+form; comparing them with the Hessian of the height on the orbit as a manifold needs a chart of the
 orbit whose differential is the quotient coordinate.
 
 ## Main definitions
 
-* `LinearMap.BilinForm.liftHeightHessian`: the height Hessian on the tangent model `L ⧸ L_ν`.
-* `TauCeti.IsRootPlaneDecomposition.tangentModelEquiv`: the identification of the product of the
-  planes `E_i` with `α_i(p) ≠ 0` with the tangent model `L ⧸ L_ν`.
+* {forward}`LinearMap.BilinForm.liftHeightHessian`: the height Hessian on the tangent model
+  $`L / L_{\nu}`.
+* {forward}`TauCeti.IsRootPlaneDecomposition.tangentModelEquiv`: the identification of the product
+  of the planes $`E_i` with $`\alpha_i(p) \ne 0` with the tangent model $`L / L_{\nu}`.
 
 ## Main results
 
-* `LinearMap.BilinForm.lieAnnihilator_le_radical_toQuadraticMap_heightHessian`: the height
-  Hessian descends to the tangent model `L ⧸ L_ν`.
-* `LinearMap.BilinForm.sigPos_liftHeightHessian`, `LinearMap.BilinForm.sigNeg_liftHeightHessian`:
-  the descent preserves both indices of inertia.
-* `TauCeti.IsRootPlaneDecomposition.lieAnnihilator_eq`,
-  `TauCeti.IsRootPlaneDecomposition.finrank_quotient_lieAnnihilator`: the stabilizer and the
-  dimension of the orbit.
-* `TauCeti.IsRootPlaneDecomposition.mem_of_lie_eq_zero`: the centralizer of an element of `t` at
-  which no root of a nonzero plane vanishes is `t`.
-* `TauCeti.IsRootPlaneDecomposition.finrank_radical_liftHeightHessian`,
-  `TauCeti.IsRootPlaneDecomposition.nondegenerate_liftHeightHessian_iff`: nullity and
+* {forward}`LinearMap.BilinForm.lieAnnihilator_le_radical_toQuadraticMap_heightHessian`: the height
+  Hessian descends to the tangent model $`L / L_{\nu}`.
+* {forward}`LinearMap.BilinForm.sigPos_liftHeightHessian`,
+  {forward}`LinearMap.BilinForm.sigNeg_liftHeightHessian`: the descent preserves both indices of
+  inertia.
+* {forward}`TauCeti.IsRootPlaneDecomposition.lieAnnihilator_eq`,
+  {forward}`TauCeti.IsRootPlaneDecomposition.finrank_quotient_lieAnnihilator`: the stabilizer and
+  the dimension of the orbit.
+* {forward}`TauCeti.IsRootPlaneDecomposition.mem_of_lie_eq_zero`: the centralizer of an element of
+  $`t` at which no root of a nonzero plane vanishes is $`t`.
+* {forward}`TauCeti.IsRootPlaneDecomposition.finrank_radical_liftHeightHessian`,
+  {forward}`TauCeti.IsRootPlaneDecomposition.nondegenerate_liftHeightHessian_iff`: nullity and
   nondegeneracy of the Hessian on the tangent model.
-* `TauCeti.IsRootPlaneDecomposition.kksForm_tangentModelEquiv`: the KKS form in the root planes.
-* `TauCeti.IsRootPlaneDecomposition.kksForm_tangentModelEquiv_sign_smul_pos`: the KKS form is
-  positive against the rotation `(sign(α_i(p)) J_i u_i)_i`.
+* {forward}`TauCeti.IsRootPlaneDecomposition.kksForm_tangentModelEquiv`: the KKS form in the root
+  planes.
+* {forward}`TauCeti.IsRootPlaneDecomposition.kksForm_tangentModelEquiv_sign_smul_pos`: the KKS form
+  is positive against the rotation $`(\operatorname{sign}(\alpha_i(p)) J_i u_i)_i`.
 
 ## References
 
-* R. Bott, *An application of the Morse theory to the topology of Lie-groups*, Bull. Soc. Math.
+* R. Bott, _An application of the Morse theory to the topology of Lie-groups_, Bull. Soc. Math.
   France 84 (1956), 251–281.
-* M. Audin, *Torus Actions on Symplectic Manifolds*, 2nd ed., Progress in Mathematics 93,
+* M. Audin, _Torus Actions on Symplectic Manifolds_, 2nd ed., Progress in Mathematics 93,
   Birkhäuser, 2004, Chapter II (coadjoint orbits and their height functions).
 -/
 
@@ -88,18 +97,20 @@ namespace LinearMap.BilinForm
 variable {R L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L] {B : LinearMap.BilinForm R L}
   {p X : L}
 
-/-- **The polar form of the height Hessian.** For an invariant form and commuting `p` and `X`, the
-polar form of the quadratic form of the height Hessian is `(A, C) ↦ -2 B(⁅A, p⁆, ⁅C, X⁆)`. -/
+/-- *The polar form of the height Hessian.* For an invariant form and commuting {lean}`p` and
+{lean}`X`, the polar form of the quadratic form of the height Hessian is
+$`(A, C) \mapsto -2 B([A, p], [C, X])`. -/
 theorem polar_toQuadraticMap_heightHessian (hB : B.lieInvariant L) (hXp : ⁅X, p⁆ = 0) (A C : L) :
     polar (B.heightHessian p X).toQuadraticMap A C = -(2 * B ⁅A, p⁆ ⁅C, X⁆) := by
   rw [LinearMap.BilinMap.polar_toQuadraticMap, heightHessian_apply, heightHessian_apply,
     hB.apply_lie_lie_comm hXp C A]
   ring
 
-/-- **The height Hessian descends to the tangent model.** For an invariant form and commuting `p`
-and `X`, the stabilizer `L_ν` of `ν = B p` lies in the radical of the quadratic form of the height
-Hessian, which is therefore induced by a quadratic form on the algebraic tangent model `L ⧸ L_ν`
-of the coadjoint orbit through `ν` (`LinearMap.BilinForm.liftHeightHessian`). -/
+/-- *The height Hessian descends to the tangent model.* For an invariant form and commuting
+{lean}`p` and {lean}`X`, the stabilizer $`L_{\nu}` of $`\nu = B p` lies in the radical of the
+quadratic form of the height Hessian, which is therefore induced by a quadratic form on the
+algebraic tangent model $`L / L_{\nu}` of the coadjoint orbit through $`\nu`
+({forward}`LinearMap.BilinForm.liftHeightHessian`). -/
 theorem lieAnnihilator_le_radical_toQuadraticMap_heightHessian (hB : B.lieInvariant L)
     (hXp : ⁅X, p⁆ = 0) :
     (TauCeti.lieAnnihilator R L (B p)).toSubmodule ≤
@@ -112,10 +123,10 @@ theorem lieAnnihilator_le_radical_toQuadraticMap_heightHessian (hB : B.lieInvari
     LinearMap.add_apply, hA, hAC, LinearMap.zero_apply]
   ring
 
-/-- **The height Hessian on the tangent model.** For an invariant form and commuting `p` and `X`,
-the quadratic form on the algebraic tangent model `L ⧸ L_ν` of the coadjoint orbit through
-`ν = B p` induced by the height Hessian
-(`LinearMap.BilinForm.lieAnnihilator_le_radical_toQuadraticMap_heightHessian`). -/
+/-- *The height Hessian on the tangent model.* For an invariant form and commuting {lean}`p` and
+{lean}`X`, the quadratic form on the algebraic tangent model $`L / L_{\nu}` of the coadjoint orbit
+through $`\nu = B p` induced by the height Hessian
+({name}`LinearMap.BilinForm.lieAnnihilator_le_radical_toQuadraticMap_heightHessian`). -/
 def liftHeightHessian (hB : B.lieInvariant L) (hXp : ⁅X, p⁆ = 0) :
     QuadraticForm R (L ⧸ (TauCeti.lieAnnihilator R L (B p)).toSubmodule) :=
   (B.heightHessian p X).toQuadraticMap.lift _
@@ -131,15 +142,15 @@ section LinearOrderedField
 variable {K L : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [LieRing L]
   [LieAlgebra K L] [FiniteDimensional K L] {B : LinearMap.BilinForm K L} {p X : L}
 
-/-- Descending the height Hessian to the tangent model `L ⧸ L_ν` preserves its positive index of
-inertia. -/
+/-- Descending the height Hessian to the tangent model $`L / L_{\nu}` preserves its positive index
+of inertia. -/
 @[simp]
 theorem sigPos_liftHeightHessian (hB : B.lieInvariant L) (hXp : ⁅X, p⁆ = 0) :
     sigPos (liftHeightHessian hB hXp) = sigPos (B.heightHessian p X).toQuadraticMap :=
   QuadraticForm.sigPos_lift _ _ _
 
-/-- Descending the height Hessian to the tangent model `L ⧸ L_ν` preserves its negative index of
-inertia, the Morse index. -/
+/-- Descending the height Hessian to the tangent model $`L / L_{\nu}` preserves its negative index
+of inertia, the Morse index. -/
 @[simp]
 theorem sigNeg_liftHeightHessian (hB : B.lieInvariant L) (hXp : ⁅X, p⁆ = 0) :
     sigNeg (liftHeightHessian hB hXp) = sigNeg (B.heightHessian p X).toQuadraticMap :=
@@ -163,8 +174,8 @@ variable {R L ι : Type*} [CommRing R] [PartialOrder R] [LieRing L] [LieAlgebra 
   {B : LinearMap.BilinForm R L} {t : Submodule R L} {α : ι → Dual R t}
   {E : ι → Submodule R L} {J : (i : ι) → Module.End R (E i)}
 
-/-- The planes indexed by the complement of `s` span `L` together with `t` and the planes indexed
-by `s`. -/
+/-- The planes indexed by the complement of {lean}`s` span {lean}`L` together with {lean}`t` and the
+planes indexed by {lean}`s`. -/
 private theorem codisjoint_biSup_compl [Fintype ι] [DecidableEq ι]
     (hD : IsRootPlaneDecomposition B t α E J) (s : Finset ι) :
     Codisjoint (t ⊔ ⨆ i ∈ s, E i) (⨆ i ∈ sᶜ, E i) := by
@@ -175,7 +186,7 @@ private theorem codisjoint_biSup_compl [Fintype ι] [DecidableEq ι]
 
 variable [NoZeroDivisors R]
 
-/-- A sum of vectors in planes moved by `X` can commute with `X` only if it vanishes. -/
+/-- A sum of vectors in planes moved by {lean}`X` can commute with {lean}`X` only if it vanishes. -/
 private theorem eq_zero_of_mem_biSup_of_lie_eq_zero
     (hD : IsRootPlaneDecomposition B t α E J) {s : Finset ι} {X : t}
     (hX : ∀ i ∈ s, E i ≠ ⊥ → α i X ≠ 0) {v : L} (hv : v ∈ ⨆ i ∈ s, E i)
@@ -194,10 +205,10 @@ private theorem eq_zero_of_mem_biSup_of_lie_eq_zero
   exact hD.eq_zero_of_apply_self_eq_zero (a i).property
     ((mul_eq_zero.mp he.symm).resolve_left (pow_ne_zero _ (hX i hi hE)))
 
-/-- **The centralizer of a regular element.** Suppose no root of a nonzero plane vanishes
-at `X ∈ t`. Then every element commuting with `X` lies in `t`. The bracket with `X` preserves
-each plane, so independence of the planes forces each component to commute with `X` separately.
-The form need not be invariant or separating. -/
+/-- *The centralizer of a regular element.* Suppose no root of a nonzero plane vanishes at
+$`X \in t`. Then every element commuting with {lean}`X` lies in {lean}`t`. The bracket with
+{lean}`X` preserves each plane, so independence of the planes forces each component to commute with
+{lean}`X` separately. The form need not be invariant or separating. -/
 theorem mem_of_lie_eq_zero (hD : IsRootPlaneDecomposition B t α E J)
     {X : t} (hX : ∀ i, E i ≠ ⊥ → α i X ≠ 0) {q : L} (h : ⁅(X : L), q⁆ = 0) : q ∈ t := by
   have hq : q ∈ t ⊔ ⨆ i, E i := hD.sup_eq_top.ge Submodule.mem_top
@@ -208,8 +219,8 @@ theorem mem_of_lie_eq_zero (hD : IsRootPlaneDecomposition B t α E J)
 
 variable [Fintype ι]
 
-/-- The planes `E_i` with `α_i(p) ≠ 0` meet the stabilizer of `ν = B p` only in `0`, for a
-separating invariant form and `p ∈ t`. -/
+/-- The planes $`E_i` with $`\alpha_i(p) \ne 0` meet the stabilizer of $`\nu = B p` only in $`0`,
+for a separating invariant form and $`p \in t`. -/
 theorem disjoint_biSup_lieAnnihilator [DecidableEq R] [DecidableEq ι]
     (hD : IsRootPlaneDecomposition B t α E J) (hB : B.lieInvariant L) (hsep : B.SeparatingLeft)
     (p : t) :
@@ -220,9 +231,9 @@ theorem disjoint_biSup_lieAnnihilator [DecidableEq R] [DecidableEq ι]
   rw [LieSubalgebra.mem_toSubmodule, hB.mem_lieAnnihilator_iff] at hxN
   exact hsep _ fun y ↦ by rw [hxN, LinearMap.zero_apply]
 
-/-- **The stabilizer in a root-plane decomposition.** For a separating invariant form and
-`p ∈ t`, the stabilizer of `ν = B p` is `t` together with the root planes whose roots vanish at
-`p`. -/
+/-- *The stabilizer in a root-plane decomposition.* For a separating invariant form and $`p \in t`,
+the stabilizer of $`\nu = B p` is {lean}`t` together with the root planes whose roots vanish at
+{lean}`p`. -/
 theorem lieAnnihilator_eq [DecidableEq R] (hD : IsRootPlaneDecomposition B t α E J)
     (hB : B.lieInvariant L) (hsep : B.SeparatingLeft) (p : t) :
     (lieAnnihilator R L (B p)).toSubmodule = t ⊔ ⨆ i ∈ ({i | α i p = 0} : Finset ι), E i := by
@@ -240,8 +251,8 @@ theorem lieAnnihilator_eq [DecidableEq R] (hD : IsRootPlaneDecomposition B t α 
         rw [sup_inf_assoc_of_le _ hle, (hD.disjoint_biSup_lieAnnihilator hB hsep p).eq_bot,
           sup_bot_eq]
 
-/-- The planes `E_i` with `α_i(p) ≠ 0` are a complement of the stabilizer of `ν = B p`, for a
-separating invariant form and `p ∈ t`. -/
+/-- The planes $`E_i` with $`\alpha_i(p) \ne 0` are a complement of the stabilizer of $`\nu = B p`,
+for a separating invariant form and $`p \in t`. -/
 private theorem isCompl_lieAnnihilator [DecidableEq R] [DecidableEq ι]
     (hD : IsRootPlaneDecomposition B t α E J) (hB : B.lieInvariant L) (hsep : B.SeparatingLeft)
     (p : t) : IsCompl (lieAnnihilator R L (B p)).toSubmodule
@@ -260,9 +271,9 @@ variable {K L ι : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [Lie
   {J : (i : ι) → Module.End K (E i)}
 
 omit [IsStrictOrderedRing K] in
-/-- **The dimension of the coadjoint orbit through a torus element.** For a separating invariant
-form and `p ∈ t`, the algebraic tangent model `L ⧸ L_ν` of the orbit through `ν = B p` has
-dimension `∑ {dim E_i | α_i(p) ≠ 0}`. -/
+/-- *The dimension of the coadjoint orbit through a torus element.* For a separating invariant form
+and $`p \in t`, the algebraic tangent model $`L / L_{\nu}` of the orbit through $`\nu = B p` has
+dimension $`\sum \{\dim E_i \mid \alpha_i(p) \ne 0\}`. -/
 theorem finrank_quotient_lieAnnihilator (hD : IsRootPlaneDecomposition B t α E J)
     (hB : B.lieInvariant L) (hsep : B.SeparatingLeft) (p : t) :
     finrank K (L ⧸ (lieAnnihilator K L (B p)).toSubmodule) =
@@ -271,9 +282,10 @@ theorem finrank_quotient_lieAnnihilator (hD : IsRootPlaneDecomposition B t α E 
   rw [(Submodule.quotientEquivOfIsCompl _ _ (hD.isCompl_lieAnnihilator hB hsep p)).finrank_eq,
     finrank_biSup_eq_sum_finrank_of_iSupIndep hD.iSupIndep, Finset.compl_filter]
 
-/-- **The nullity of a height on the tangent model.** For a separating invariant form and
-`p, X ∈ t`, the radical of the height Hessian induced on the tangent model `L ⧸ L_ν` of the orbit
-through `ν = B p` has dimension `∑ {dim E_i | α_i(p) ≠ 0, α_i(X) = 0}`. -/
+/-- *The nullity of a height on the tangent model.* For a separating invariant form and
+$`p, X \in t`, the radical of the height Hessian induced on the tangent model $`L / L_{\nu}` of the
+orbit through $`\nu = B p` has dimension
+$`\sum \{\dim E_i \mid \alpha_i(p) \ne 0, \alpha_i(X) = 0\}`. -/
 theorem finrank_radical_liftHeightHessian (hD : IsRootPlaneDecomposition B t α E J)
     (hB : B.lieInvariant L) (hsep : B.SeparatingLeft) (p X : t) :
     finrank K (liftHeightHessian hB (hD.lie_eq_zero X.property p.property)).radical =
@@ -299,10 +311,11 @@ theorem finrank_radical_liftHeightHessian (hD : IsRootPlaneDecomposition B t α 
   omega
 
 omit [Fintype ι] in
-/-- **Nondegeneracy of a height on the tangent model.** For a separating invariant form, all of
-whose root planes are nonzero, and `p, X ∈ t`, the height Hessian induced on the tangent model
-`L ⧸ L_ν` of the orbit through `ν = B p` is nondegenerate exactly when `α_i(X) ≠ 0` for every root
-plane with `α_i(p) ≠ 0`. In particular it is nondegenerate when no root vanishes at `X`. -/
+/-- *Nondegeneracy of a height on the tangent model.* For a separating invariant form, all of whose
+root planes are nonzero, and $`p, X \in t`, the height Hessian induced on the tangent model
+$`L / L_{\nu}` of the orbit through $`\nu = B p` is nondegenerate exactly when $`\alpha_i(X) \ne 0`
+for every root plane with $`\alpha_i(p) \ne 0`. In particular it is nondegenerate when no root
+vanishes at {lean}`X`. -/
 theorem nondegenerate_liftHeightHessian_iff [Finite ι] (hD : IsRootPlaneDecomposition B t α E J)
     (hB : B.lieInvariant L) (hsep : B.SeparatingLeft) (hE : ∀ i, E i ≠ ⊥) (p X : t) :
     (liftHeightHessian hB (hD.lie_eq_zero X.property p.property)).Nondegenerate ↔
@@ -325,8 +338,8 @@ variable {K L ι : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [Lie
   {J : (i : ι) → Module.End K (E i)}
 
 open scoped Classical in
-/-- The map `u ↦ [∑ u_i]` from the product of the planes `E_i` with `α_i(p) ≠ 0` to the tangent
-model `L ⧸ L_ν`, `ν = B p`. -/
+/-- The map $`u \mapsto [\sum u_i]` from the product of the planes $`E_i` with $`\alpha_i(p) \ne 0`
+to the tangent model $`L / L_{\nu}`, $`\nu = B p`. -/
 private noncomputable def toTangentModel (B : LinearMap.BilinForm K L) (α : ι → Dual K t)
     (E : ι → Submodule K L) (p : t) :
     ((i : {i // α i p ≠ 0}) → E i) →ₗ[K] L ⧸ (lieAnnihilator K L (B p)).toSubmodule :=
@@ -348,9 +361,10 @@ private theorem toTangentModel_single [DecidableEq ι] (p : t) (i : {i // α i p
     (LinearMap.lsum_piSingle K (fun i : {i // α i p ≠ 0} ↦ E i) K (fun i ↦ (E i).subtype) i v)
 
 omit [IsStrictOrderedRing K] in
-/-- The KKS form in the planes: `ω_ν([∑ u_i], [∑ v_i]) = ∑ α_i(p) B(J_i u_i, v_i)`. Distinct planes
-are orthogonal, and on one plane the Kirillov form is `α_i(p) B(J_i ·, ·)`
-(`TauCeti.IsRootPlane.apply_lie`). -/
+/-- The KKS form in the planes:
+$`\omega_{\nu}([\sum u_i], [\sum v_i]) = \sum \alpha_i(p) B(J_i u_i, v_i)`. Distinct planes are
+orthogonal, and on one plane the Kirillov form is $`\alpha_i(p) B(J_i \cdot, \cdot)`
+({name}`TauCeti.IsRootPlane.apply_lie`). -/
 private theorem kksForm_toTangentModel (hD : IsRootPlaneDecomposition B t α E J)
     (hB : B.lieInvariant L) (p : t) (u v : (i : {i // α i p ≠ 0}) → E i) :
     Module.Dual.kksForm (B p) (toTangentModel B α E p u) (toTangentModel B α E p v) =
@@ -358,8 +372,9 @@ private theorem kksForm_toTangentModel (hD : IsRootPlaneDecomposition B t α E J
   rw [toTangentModel_apply, toTangentModel_apply, Module.Dual.kksForm_mk]
   exact hD.apply_lie_sum_sum hB Subtype.val_injective p u v
 
-/-- The taming quantity in the planes: against the rotation `(sign(α_i(p)) J_i u_i)_i`, the KKS
-form is `∑ |α_i(p)| B(u_i, u_i)`. -/
+/-- The taming quantity in the planes: against the rotation
+$`(\operatorname{sign}(\alpha_i(p)) J_i u_i)_i`, the KKS form is $`\sum |\alpha_i(p)| B(u_i, u_i)`.
+-/
 private theorem kksForm_toTangentModel_sign_smul (hD : IsRootPlaneDecomposition B t α E J)
     (hB : B.lieInvariant L) (p : t) (u : (i : {i // α i p ≠ 0}) → E i) :
     Module.Dual.kksForm (B p) (toTangentModel B α E p u)
@@ -370,7 +385,7 @@ private theorem kksForm_toTangentModel_sign_smul (hD : IsRootPlaneDecomposition 
   rw [Submodule.coe_smul, map_smul, smul_eq_mul, (hD.isRootPlane i).apply_map_map, ← mul_assoc,
     self_mul_sign]
 
-/-- The taming quantity `∑ |α_i(p)| B(u_i, u_i)` is positive for `u ≠ 0`. -/
+/-- The taming quantity $`\sum |\alpha_i(p)| B(u_i, u_i)` is positive for $`u \ne 0`. -/
 private theorem sum_abs_mul_apply_pos (hD : IsRootPlaneDecomposition B t α E J) (p : t)
     {u : (i : {i // α i p ≠ 0}) → E i} (hu : u ≠ 0) :
     0 < ∑ i : {i // α i p ≠ 0}, |α i p| * B (u i) (u i) := by
@@ -398,10 +413,10 @@ private theorem finrank_pi_eq_finrank_quotient [Finite ι] (hD : IsRootPlaneDeco
   rw [Module.finrank_pi_fintype, hD.finrank_quotient_lieAnnihilator hB hsep p]
   exact (Finset.sum_subtype _ (fun i ↦ by simp) (fun i ↦ finrank K (E i))).symm
 
-/-- **The tangent model of the orbit through a torus point.** For a separating invariant form and
-`p ∈ t`, the map `u ↦ [∑ u_i]` is a linear isomorphism from the product of the planes `E_i` with
-`α_i(p) ≠ 0` onto the algebraic tangent model `L ⧸ L_ν` of the coadjoint orbit through `ν = B p`
-(`TauCeti.IsRootPlaneDecomposition.tangentModelEquiv_apply`). -/
+/-- *The tangent model of the orbit through a torus point.* For a separating invariant form and
+$`p \in t`, the map $`u \mapsto [\sum u_i]` is a linear isomorphism from the product of the planes
+$`E_i` with $`\alpha_i(p) \ne 0` onto the algebraic tangent model $`L / L_{\nu}` of the coadjoint
+orbit through $`\nu = B p` ({forward}`TauCeti.IsRootPlaneDecomposition.tangentModelEquiv_apply`). -/
 noncomputable def tangentModelEquiv (hD : IsRootPlaneDecomposition B t α E J)
     (hB : B.lieInvariant L) (hsep : B.SeparatingLeft) (p : t) :
     ((i : {i // α i p ≠ 0}) → E i) ≃ₗ[K] L ⧸ (lieAnnihilator K L (B p)).toSubmodule :=
@@ -415,17 +430,17 @@ theorem tangentModelEquiv_apply (hD : IsRootPlaneDecomposition B t α E J)
     hD.tangentModelEquiv hB hsep p u = Submodule.Quotient.mk (∑ i, (u i : L)) :=
   toTangentModel_apply p u
 
-/-- A vector `v` of a plane `E_i` with `α_i(p) ≠ 0` is the image of the family that is `v` at `i`
-and zero elsewhere. -/
+/-- A vector {lean}`v` of a plane $`E_i` with $`\alpha_i(p) \ne 0` is the image of the family that
+is {lean}`v` at {lean}`i` and zero elsewhere. -/
 theorem tangentModelEquiv_single [DecidableEq ι] (hD : IsRootPlaneDecomposition B t α E J)
     (hB : B.lieInvariant L) (hsep : B.SeparatingLeft) (p : t) (i : {i // α i p ≠ 0})
     (v : E i) :
     hD.tangentModelEquiv hB hsep p (Pi.single i v) = Submodule.Quotient.mk (v : L) :=
   toTangentModel_single p i v
 
-/-- **The KKS form in the root planes.** For a separating invariant form and `p ∈ t`, the KKS form
-of `ν = B p`, read through the identification of the tangent model with the planes moved by `p`,
-is `ω_ν(u, v) = ∑ α_i(p) B(J_i u_i, v_i)`. -/
+/-- *The KKS form in the root planes.* For a separating invariant form and $`p \in t`, the KKS form
+of $`\nu = B p`, read through the identification of the tangent model with the planes moved by
+{lean}`p`, is $`\omega_{\nu}(u, v) = \sum \alpha_i(p) B(J_i u_i, v_i)`. -/
 theorem kksForm_tangentModelEquiv (hD : IsRootPlaneDecomposition B t α E J)
     (hB : B.lieInvariant L) (hsep : B.SeparatingLeft) (p : t)
     (u v : (i : {i // α i p ≠ 0}) → E i) :
@@ -434,9 +449,11 @@ theorem kksForm_tangentModelEquiv (hD : IsRootPlaneDecomposition B t α E J)
       ∑ i : {i // α i p ≠ 0}, α i p * B (J i (u i)) (v i) :=
   hD.kksForm_toTangentModel hB p u v
 
-/-- **The KKS form against the chamber rotation.** For a separating invariant form and `p ∈ t`,
-rotating each plane `E_i` with `α_i(p) ≠ 0` by `sign(α_i(p)) J_i` turns the KKS form of `ν = B p`
-into `ω_ν(u, (sign(α_i(p)) J_i u_i)_i) = ∑ |α_i(p)| B(u_i, u_i)`. -/
+/-- *The KKS form against the chamber rotation.* For a separating invariant form and $`p \in t`,
+rotating each plane $`E_i` with $`\alpha_i(p) \ne 0` by $`\operatorname{sign}(\alpha_i(p)) J_i`
+turns the KKS form of $`\nu = B p` into
+$`\omega_{\nu}(u, (\operatorname{sign}(\alpha_i(p)) J_i u_i)_i) = \sum |\alpha_i(p)| B(u_i, u_i)`.
+-/
 theorem kksForm_tangentModelEquiv_sign_smul (hD : IsRootPlaneDecomposition B t α E J)
     (hB : B.lieInvariant L) (hsep : B.SeparatingLeft) (p : t)
     (u : (i : {i // α i p ≠ 0}) → E i) :
@@ -445,8 +462,9 @@ theorem kksForm_tangentModelEquiv_sign_smul (hD : IsRootPlaneDecomposition B t �
       ∑ i : {i // α i p ≠ 0}, |α i p| * B (u i) (u i) :=
   hD.kksForm_toTangentModel_sign_smul hB p u
 
-/-- **The KKS form is positive against the chamber rotation.** For a separating invariant form,
-`p ∈ t` and `u ≠ 0`, `ω_ν(u, (sign(α_i(p)) J_i u_i)_i) > 0`, `ν = B p`. -/
+/-- *The KKS form is positive against the chamber rotation.* For a separating invariant form,
+$`p \in t` and $`u \ne 0`, $`\omega_{\nu}(u, (\operatorname{sign}(\alpha_i(p)) J_i u_i)_i) > 0`,
+$`\nu = B p`. -/
 theorem kksForm_tangentModelEquiv_sign_smul_pos (hD : IsRootPlaneDecomposition B t α E J)
     (hB : B.lieInvariant L) (hsep : B.SeparatingLeft) (p : t)
     {u : (i : {i // α i p ≠ 0}) → E i} (hu : u ≠ 0) :

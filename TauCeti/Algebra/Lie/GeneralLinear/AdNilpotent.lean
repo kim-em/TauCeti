@@ -9,38 +9,45 @@ public import Mathlib.FieldTheory.Perfect
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import TauCeti.Algebra.Lie.GeneralLinear.Basic
 import TauCeti.Algebra.Lie.AdjointAction.JordanChevalley
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Ad-nilpotent matrices in `gl n` and `sl n`
+# Ad-nilpotent matrices in $`\operatorname{gl}(n)` and $`\operatorname{sl}(n)`
 
-This file compares the type-`A` nilpotent cone, defined through the adjoint action, with nilpotent
-matrices, both in `gl n K` and in its trace-zero subalgebra `sl n K`.
+This file compares the type-$`A` nilpotent cone, defined through the adjoint action, with nilpotent
+matrices, both in $`\operatorname{gl}(n, K)` and in its trace-zero subalgebra
+$`\operatorname{sl}(n, K)`.
 
-In the reductive Lie algebra `gl n K` the adjoint action ignores the centre, so ad-nilpotence alone
-allows an arbitrary scalar component: over a perfect field, `ad X` is nilpotent exactly when
-`X - c • 1` is a nilpotent matrix for some scalar `c`. Inside `sl n K`, when the size of the
-matrices is nonzero in `K`, the trace forces `c = 0`. So the elements of `sl n K` with nilpotent
-adjoint action are exactly the nilpotent matrices, and since nilpotent matrices have trace zero,
-these are all the nilpotent `n × n` matrices.
+In the reductive Lie algebra $`\operatorname{gl}(n, K)` the adjoint action ignores the centre, so
+ad-nilpotence alone allows an arbitrary scalar component: over a perfect field,
+$`\operatorname{ad}(X)` is nilpotent exactly when $`X - c \cdot 1` is a nilpotent matrix for some
+scalar $`c`. Inside $`\operatorname{sl}(n, K)`, when the size of the matrices is nonzero in $`K`,
+the trace forces $`c = 0`. So the elements of $`\operatorname{sl}(n, K)` with nilpotent adjoint
+action are exactly the nilpotent matrices, and since nilpotent matrices have trace zero, these are
+all the nilpotent $`n \times n` matrices.
 
-The corresponding comparison of centralizers, `TauCeti.finrank_ker_ad_sl_add_one`, needs no
-nilpotence and lives with the other dimension counts in `TauCeti.Algebra.Lie.GeneralLinear.Finrank`.
+The corresponding comparison of centralizers,
+{name (scope := "TauCeti.Algebra.Lie.GeneralLinear.Finrank")}`TauCeti.finrank_ker_ad_sl_add_one`,
+needs no nilpotence and lives with the other dimension counts in
+{module -checked}`TauCeti.Algebra.Lie.GeneralLinear.Finrank`.
 
 ## Main statements
 
-* `TauCeti.isNilpotent_ad_matrix_iff`: `ad X` is nilpotent iff `X` is a scalar plus a nilpotent
-  matrix.
-* `TauCeti.isNilpotent_ad_of_isNilpotent_ad_sl`: ad-nilpotence of `x ∈ sl n K` on `sl n K` implies
-  ad-nilpotence on `gl n K`.
-* `TauCeti.isNilpotent_ad_sl_iff`: for `x ∈ sl n K`, `ad x` is nilpotent iff `x` is a nilpotent
-  matrix.
-* `TauCeti.image_setOf_isNilpotent_ad_sl`: the ad-nilpotent elements of `sl n K`, viewed as
-  matrices, are exactly the nilpotent matrices.
+* {forward}`TauCeti.isNilpotent_ad_matrix_iff`: $`\operatorname{ad}(X)` is nilpotent iff $`X` is a
+  scalar plus a nilpotent matrix.
+* {forward}`TauCeti.isNilpotent_ad_of_isNilpotent_ad_sl`: ad-nilpotence of $`x \in sl n K` on
+  $`\operatorname{sl}(n, K)` implies ad-nilpotence on $`\operatorname{gl}(n, K)`.
+* {forward}`TauCeti.isNilpotent_ad_sl_iff`: for $`x \in sl n K`, $`\operatorname{ad}(x)` is
+  nilpotent iff $`x` is a nilpotent matrix.
+* {forward}`TauCeti.image_setOf_isNilpotent_ad_sl`: the ad-nilpotent elements of
+  $`\operatorname{sl}(n, K)`, viewed as matrices, are exactly the nilpotent matrices.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §4.2.
-* D. H. Collingwood and W. M. McGovern, *Nilpotent Orbits in Semisimple Lie Algebras*, Chapter 6.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §4.2.
+* D. H. Collingwood and W. M. McGovern, _Nilpotent Orbits in Semisimple Lie Algebras_, Chapter 6.
 -/
 
 public section
@@ -53,8 +60,9 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable {n K : Type*} [Fintype n] [DecidableEq n] [Field K]
 
-/-- **Ad-nilpotent matrices.** Over a perfect field, the adjoint action of a square matrix `X` on
-`gl n K` is nilpotent exactly when `X` is a scalar matrix plus a nilpotent matrix. -/
+/-- *Ad-nilpotent matrices.* Over a perfect field, the adjoint action of a square matrix {lean}`X`
+on $`\operatorname{gl}(n, K)` is nilpotent exactly when {lean}`X` is a scalar matrix plus a
+nilpotent matrix. -/
 theorem isNilpotent_ad_matrix_iff [PerfectField K] {X : Matrix n n K} :
     IsNilpotent (ad K (Matrix n n K) X) ↔ ∃ c : K, IsNilpotent (X - c • 1) := by
   let e : Matrix n n K ≃ₐ[K] End K (n → K) := Matrix.toLinAlgEquiv'
@@ -65,9 +73,10 @@ theorem isNilpotent_ad_matrix_iff [PerfectField K] {X : Matrix n n K} :
   refine exists_congr fun c ↦ ?_
   rw [← IsNilpotent.map_iff e.injective, map_sub, map_smul, map_one, Algebra.algebraMap_eq_smul_one]
 
-/-- If the size of the matrices is nonzero in `K` (or `n` is empty), an element of `sl n K` with
-nilpotent adjoint action on `sl n K` also has nilpotent adjoint action on `gl n K`: `gl n K` is
-`sl n K` plus the scalars, and `ad x` kills the scalars. -/
+/-- If the size of the matrices is nonzero in {lean}`K` (or {lean}`n` is empty), an element of
+$`\operatorname{sl}(n, K)` with nilpotent adjoint action on $`\operatorname{sl}(n, K)` also has
+nilpotent adjoint action on $`\operatorname{gl}(n, K)`: $`\operatorname{gl}(n, K)` is
+$`\operatorname{sl}(n, K)` plus the scalars, and {forward_lean}`ad x` kills the scalars. -/
 theorem isNilpotent_ad_of_isNilpotent_ad_sl (hn : Nonempty n → (Fintype.card n : K) ≠ 0)
     {x : SpecialLinear.sl n K} (hx : IsNilpotent (ad K (SpecialLinear.sl n K) x)) :
     IsNilpotent (ad K (Matrix n n K) (x : Matrix n n K)) := by
@@ -80,10 +89,11 @@ theorem isNilpotent_ad_of_isNilpotent_ad_sl (hn : Nonempty n → (Fintype.card n
     simp [LieRing.of_associative_ring_bracket]
   simpa [pow_succ, hk, h1] using hY
 
-/-- **Ad-nilpotent elements of `sl n`.** Over a perfect field in which the size of the matrices is
-nonzero, an element of `sl n K` has nilpotent adjoint action on `sl n K` exactly when it is a
-nilpotent matrix. The hypothesis cannot be dropped: in characteristic `p` the identity matrix of
-size `p` lies in `sl p K` and has zero adjoint action. -/
+/-- *Ad-nilpotent elements of $`\operatorname{sl}(n)`.* Over a perfect field in which the size of
+the matrices is nonzero, an element of $`\operatorname{sl}(n, K)` has nilpotent adjoint action on
+$`\operatorname{sl}(n, K)` exactly when it is a nilpotent matrix. The hypothesis cannot be dropped:
+in characteristic $`p` the identity matrix of size $`p` lies in $`\operatorname{sl}(p, K)` and has
+zero adjoint action. -/
 theorem isNilpotent_ad_sl_iff [PerfectField K] (hn : Nonempty n → (Fintype.card n : K) ≠ 0)
     {x : SpecialLinear.sl n K} :
     IsNilpotent (ad K (SpecialLinear.sl n K) x) ↔ IsNilpotent (x : Matrix n n K) := by
@@ -98,9 +108,9 @@ theorem isNilpotent_ad_sl_iff [PerfectField K] (hn : Nonempty n → (Fintype.car
         (Matrix.isNilpotent_trace_of_isNilpotent hc).eq_zero
     simpa [(mul_eq_zero.mp htr).resolve_right (hn hne)] using hc
 
-/-- **The nilpotent cone of `sl n`.** Over a perfect field in which the size of the matrices is
-nonzero, the elements of `sl n K` with nilpotent adjoint action, viewed as matrices, are exactly
-the nilpotent `n × n` matrices. -/
+/-- *The nilpotent cone of $`\operatorname{sl}(n)`.* Over a perfect field in which the size of the
+matrices is nonzero, the elements of $`\operatorname{sl}(n, K)` with nilpotent adjoint action,
+viewed as matrices, are exactly the nilpotent $`n \times n` matrices. -/
 theorem image_setOf_isNilpotent_ad_sl [PerfectField K]
     (hn : Nonempty n → (Fintype.card n : K) ≠ 0) :
     (↑) '' {x : SpecialLinear.sl n K | IsNilpotent (ad K (SpecialLinear.sl n K) x)} =

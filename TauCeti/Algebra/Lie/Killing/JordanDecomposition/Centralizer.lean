@@ -8,18 +8,20 @@ module
 public import TauCeti.Algebra.Lie.Killing.JordanDecomposition.Canonical
 import TauCeti.Algebra.Lie.AdjointAction.Basic
 
+set_option doc.verso true
+
 /-!
 # Centralizers of the internal Jordan parts
 
-An element centralizes `x` exactly when it centralizes both internal Jordan parts of `x`.
-Likewise, a Lie automorphism fixes `x` exactly when it fixes both parts. These comparisons
+An element centralizes $`x` exactly when it centralizes both internal Jordan parts of $`x`.
+Likewise, a Lie automorphism fixes $`x` exactly when it fixes both parts. These comparisons
 identify the infinitesimal centralizer and the automorphism stabilizer without choosing a
 representation. They are used to compare algebraic centralizers with intersections of the
 centralizers of the two parts.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §5.4.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §5.4.
 -/
 
 public section

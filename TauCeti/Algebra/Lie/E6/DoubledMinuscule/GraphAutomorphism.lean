@@ -9,56 +9,63 @@ public import TauCeti.Algebra.Lie.E6.DoubledMinuscule.PointsFunctor
 public import
   TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.NumberedSymmetry
 import TauCeti.Algebra.Lie.E6.DoubledMinuscule.Generation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graph automorphism of the doubled type-E6 minuscule carrier
 
-The nontrivial symmetry of the Bourbaki-numbered `E₆` diagram exchanges the two minuscule
-representations `V(ϖ₁)` and `V(ϖ₆)`. On their direct sum it has a signed monomial lift which
-intertwines the represented positive and negative simple-root generators. This file constructs
+The nontrivial symmetry of the Bourbaki-numbered $`E_6` diagram exchanges the two minuscule
+representations $`V(\varpi_1)` and $`V(\varpi_6)`. On their direct sum it has a signed monomial lift
+which intertwines the represented positive and negative simple-root generators. This file constructs
 that lift and descends it to the full-weight doubled minuscule carrier.
 
-The resulting automorphism `TauCeti.E6DoubledMinuscule.graphAutomorphism` carries each numbered
-root subgroup to the subgroup numbered by `TauCeti.DynkinType.graphPermE6`, without changing its
-additive parameter, and relabels the represented split torus by the same diagram involution. It
-has order dividing two, and it is the only endomorphism of the carrier with that action on the
-numbered root subgroups, which generate it.
+The resulting automorphism {forward}`TauCeti.E6DoubledMinuscule.graphAutomorphism` carries each
+numbered root subgroup to the subgroup numbered by
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.DiagramPermutations.Basic")}`TauCeti.DynkinType.graphPermE6`,
+without changing its additive parameter, and relabels the represented split torus by the same
+diagram involution. It has order dividing two, and it is the only endomorphism of the carrier with
+that action on the numbered root subgroups, which generate it.
 
 No reductivity, maximality of the represented torus, or identification of the carrier's root datum
 is asserted here.
 
 ## Main declarations
 
-* `TauCeti.E6DoubledMinuscule.graphRootPerm`: the diagram involution on the positive and negative
-  simple-root indices.
-* `TauCeti.E6DoubledMinuscule.graphModuleEquiv`: its signed monomial lift to the doubled minuscule
-  module.
-* `TauCeti.E6DoubledMinuscule.graphAutomorphism`: the induced automorphism of the doubled carrier.
-* `TauCeti.E6DoubledMinuscule.rootSubgroup_comp_graphAutomorphism_hom`: its action on the numbered
-  simple-root subgroups.
-* `TauCeti.E6DoubledMinuscule.eq_graphAutomorphism_hom_of_rootSubgroup` and
-  `TauCeti.E6DoubledMinuscule.eq_graphAutomorphism_of_rootSubgroup`: that action determines it,
-  among endomorphisms and among automorphisms of the carrier.
-* `TauCeti.E6DoubledMinuscule.weightTorus_comp_graphAutomorphism_hom`: its action on the split
-  weight torus.
-* `TauCeti.E6DoubledMinuscule.graphAutomorphism_hom_comp_self` and
-  `TauCeti.E6DoubledMinuscule.graphAutomorphism_inv`: its order-two relation on the carrier.
-* `TauCeti.E6DoubledMinuscule.graphAutomorphismPoints`: the same automorphism on matrix-valued
-  points.
-* `TauCeti.E6DoubledMinuscule.graphAutomorphismPoints_rootSubgroupPoints` and
-  `TauCeti.E6DoubledMinuscule.graphAutomorphismPoints_weightTorusPoints`: its pointwise equations
-  on the numbered simple-root subgroups and represented weight torus.
-* `TauCeti.E6DoubledMinuscule.map_comp_graphAutomorphismPoints`: its naturality in the value
-  ring, which makes it commute with Frobenius.
-* `TauCeti.E6DoubledMinuscule.graphAutomorphismPoints_sq`: its pointwise order-two relation.
-* `TauCeti.E6DoubledMinuscule.graphAutomorphismPoints_graphAutomorphismPoints`: the corresponding
-  simp-normal pointwise involution.
+* {forward}`TauCeti.E6DoubledMinuscule.graphRootPerm`: the diagram involution on the positive and
+  negative simple-root indices.
+* {forward}`TauCeti.E6DoubledMinuscule.graphModuleEquiv`: its signed monomial lift to the doubled
+  minuscule module.
+* {forward}`TauCeti.E6DoubledMinuscule.graphAutomorphism`: the induced automorphism of the doubled
+  carrier.
+* {forward}`TauCeti.E6DoubledMinuscule.rootSubgroup_comp_graphAutomorphism_hom`: its action on the
+  numbered simple-root subgroups.
+* {forward}`TauCeti.E6DoubledMinuscule.eq_graphAutomorphism_hom_of_rootSubgroup` and
+  {forward}`TauCeti.E6DoubledMinuscule.eq_graphAutomorphism_of_rootSubgroup`: that action determines
+  it, among endomorphisms and among automorphisms of the carrier.
+* {forward}`TauCeti.E6DoubledMinuscule.weightTorus_comp_graphAutomorphism_hom`: its action on the
+  split weight torus.
+* {forward}`TauCeti.E6DoubledMinuscule.graphAutomorphism_hom_comp_self` and
+  {forward}`TauCeti.E6DoubledMinuscule.graphAutomorphism_inv`: its order-two relation on the
+  carrier.
+* {forward}`TauCeti.E6DoubledMinuscule.graphAutomorphismPoints`: the same automorphism on
+  matrix-valued points.
+* {forward}`TauCeti.E6DoubledMinuscule.graphAutomorphismPoints_rootSubgroupPoints` and
+  {forward}`TauCeti.E6DoubledMinuscule.graphAutomorphismPoints_weightTorusPoints`: its pointwise
+  equations on the numbered simple-root subgroups and represented weight torus.
+* {forward}`TauCeti.E6DoubledMinuscule.map_comp_graphAutomorphismPoints`: its naturality in the
+  value ring, which makes it commute with Frobenius.
+* {forward}`TauCeti.E6DoubledMinuscule.graphAutomorphismPoints_sq`: its pointwise order-two
+  relation.
+* {forward}`TauCeti.E6DoubledMinuscule.graphAutomorphismPoints_graphAutomorphismPoints`: the
+  corresponding simp-normal pointwise involution.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate V.
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*, §1.15.
-* R. W. Carter, *Simple Groups of Lie Type*, §12.2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate V.
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_, §1.15.
+* R. W. Carter, _Simple Groups of Lie Type_, §12.2.
 -/
 
 public section
@@ -77,7 +84,7 @@ attribute [local instance high] Algebra.toModule
 
 /-! ## The signed symmetry of the doubled module -/
 
-/-- The type-`E₆` diagram involution on both the positive and negative simple-root indices. -/
+/-- The type-$`E_6` diagram involution on both the positive and negative simple-root indices. -/
 def graphRootPerm : Equiv.Perm (Fin 6 ⊕ Fin 6) :=
   Equiv.sumCongr graphPermE6 graphPermE6
 
@@ -96,7 +103,8 @@ theorem graphRootPerm_graphRootPerm (k : Fin 6 ⊕ Fin 6) :
   all_goals rw [← Equiv.Perm.mul_apply, ← pow_two, graphPermE6_sq, Equiv.Perm.one_apply]
 
 /-- The parity height used to orient the doubled minuscule weight graph. Its four coordinates are
-invariant as a set under the type-`E₆` diagram involution, and every simple root has odd height. -/
+invariant as a set under the type-$`E_6` diagram involution, and every simple root has odd height.
+-/
 private def basisHeight (a : Fin 27 ⊕ Fin 27) : ℤ :=
   e6DoubledMinusculeWeight a 1 + e6DoubledMinusculeWeight a 2 +
     e6DoubledMinusculeWeight a 3 + e6DoubledMinusculeWeight a 4
@@ -211,8 +219,8 @@ private theorem graphModuleEquiv_involution_apply
   rw [basisSign_graphPerm, e6DoubledMinusculeGraphPerm_apply_apply, ← mul_assoc,
     ← Int.cast_mul, basisSign_sq, Int.cast_one, one_mul]
 
-/-- The signed monomial lift of the type-`E₆` diagram involution to
-`V(ϖ₁) ⊕ V(ϖ₆)`. -/
+/-- The signed monomial lift of the type-$`E_6` diagram involution to
+$`V(\varpi_1) \oplus V(\varpi_6)`. -/
 def graphModuleEquiv :
     ((Fin 27 ⊕ Fin 27) → ℚ) ≃ₗ[ℚ] ((Fin 27 ⊕ Fin 27) → ℚ) where
   toFun v a := (basisSign a : ℚ) * v (e6DoubledMinusculeGraphPerm a)
@@ -382,11 +390,11 @@ theorem graphModuleEquiv_mem_lattice_iff (v : (Fin 27 ⊕ Fin 27) → ℚ) :
     refine ⟨basisSign a * z, ?_⟩
     rw [Int.cast_mul, hz, graphModuleEquiv_apply]
 
-/-- The coordinate permutation of the signed graph symmetry in the `Fin 54` matrix basis. -/
+/-- The coordinate permutation of the signed graph symmetry in the {lean}`Fin 54` matrix basis. -/
 def graphMatrixPerm : Equiv.Perm (Fin 54) :=
   matrixIndexEquiv.symm |>.trans e6DoubledMinusculeGraphPerm |>.trans matrixIndexEquiv
 
-/-- The integral scale of the signed graph symmetry in the `Fin 54` matrix basis. -/
+/-- The integral scale of the signed graph symmetry in the {lean}`Fin 54` matrix basis. -/
 def graphMatrixScale (i : Fin 54) : ℤ :=
   basisSign (matrixIndexEquiv.symm i)
 
@@ -439,7 +447,7 @@ theorem graphModuleEquiv_matrixBasis (i : Fin 54) :
   rw [matrixBasis_apply, matrixIndexEquiv_symm_graphMatrixPerm, graphMatrixScale]
 
 /-- The coordinate permutation of the signed graph symmetry relabels the matrix weights by the
-type-`E₆` diagram involution. -/
+type-$`E_6` diagram involution. -/
 @[simp]
 theorem matrixWeight_graphMatrixPerm (i : Fin 54) (k : Fin 6) :
     matrixWeight (graphMatrixPerm i) (graphPermE6 k) = matrixWeight i k := by
@@ -474,13 +482,13 @@ private noncomputable def toralGraphAutomorphism :
     graphModuleEquiv_ι_rep_serreRootGenerator graphRootPerm.surjective
     graphPermE6 matrixWeight_of_repr_ne_zero
 
-/-- **The graph automorphism of the doubled type-`E₆` minuscule carrier**, characterized on
+/-- *The graph automorphism of the doubled type-$`E_6` minuscule carrier*, characterized on
 the numbered simple-root subgroups and represented weight torus. -/
 noncomputable def graphAutomorphism : Aut groupScheme :=
   toralGraphAutomorphism
 
 /-- The graph automorphism renumbers each positive and negative numbered simple-root subgroup by the
-type-`E₆` diagram involution, without changing its additive parameter. -/
+type-$`E_6` diagram involution, without changing its additive parameter. -/
 @[reassoc (attr := simp)]
 theorem rootSubgroup_comp_graphAutomorphism_hom (k : Fin 6 ⊕ Fin 6) :
     rootSubgroup k ≫ graphAutomorphism.asIso.hom = rootSubgroup (graphRootPerm k) := by
@@ -488,7 +496,7 @@ theorem rootSubgroup_comp_graphAutomorphism_hom (k : Fin 6 ⊕ Fin 6) :
     kostantRootSubgroupToToral_comp_numberedSymmetryIso_hom]
   exact (rootSubgroup_def (graphRootPerm k)).symm
 
-/-- **The type-`E₆` diagram involution has exactly one realization on the carrier.** An
+/-- *The type-$`E_6` diagram involution has exactly one realization on the carrier.* An
 endomorphism of the carrier carrying each numbered simple-root subgroup to the one at the image
 node, with the same additive parameter, is the graph automorphism. The numbered root subgroups
 generate the carrier, so these equations leave nothing free; in particular no condition on the
@@ -499,14 +507,14 @@ theorem eq_graphAutomorphism_hom_of_rootSubgroup (φ : groupScheme ⟶ groupSche
   groupScheme_hom_ext_of_rootSubgroup φ _ fun k => by
     rw [hroot k, rootSubgroup_comp_graphAutomorphism_hom]
 
-/-- **The graph automorphism is the unique automorphism of the carrier realizing the type-`E₆`
-diagram involution on the numbered simple-root subgroups.** -/
+/-- *The graph automorphism is the unique automorphism of the carrier realizing the type-$`E_6`
+diagram involution on the numbered simple-root subgroups.* -/
 theorem eq_graphAutomorphism_of_rootSubgroup (γ : Aut groupScheme)
     (hroot : ∀ k, rootSubgroup k ≫ γ.asIso.hom = rootSubgroup (graphRootPerm k)) :
     γ = graphAutomorphism :=
   Aut.ext (Iso.ext (eq_graphAutomorphism_hom_of_rootSubgroup γ.asIso.hom hroot))
 
-/-- The graph automorphism relabels the represented split weight torus by the type-`E₆` diagram
+/-- The graph automorphism relabels the represented split weight torus by the type-$`E_6` diagram
 involution. -/
 @[reassoc (attr := simp)]
 theorem weightTorus_comp_graphAutomorphism_hom :
@@ -516,7 +524,7 @@ theorem weightTorus_comp_graphAutomorphism_hom :
     kostantWeightTorusToToral_comp_numberedSymmetryIso_hom, Equiv.Perm.inv_def,
     graphPermE6_symm]
 
-/-- **The graph automorphism is an involution.** -/
+/-- *The graph automorphism is an involution.* -/
 @[simp]
 theorem graphAutomorphism_sq : graphAutomorphism ^ 2 = 1 := by
   rw [graphAutomorphism, toralGraphAutomorphism]
@@ -525,7 +533,7 @@ theorem graphAutomorphism_sq : graphAutomorphism ^ 2 = 1 := by
     exact graphRootPerm_graphRootPerm k
   · exact graphPermE6_sq
 
-/-- Applying the graph automorphism twice is the identity on the doubled type-`E₆` carrier. -/
+/-- Applying the graph automorphism twice is the identity on the doubled type-$`E_6` carrier. -/
 @[reassoc (attr := simp)]
 theorem graphAutomorphism_hom_comp_self :
     graphAutomorphism.asIso.hom ≫ graphAutomorphism.asIso.hom = 𝟙 groupScheme := by
@@ -537,7 +545,7 @@ theorem graphAutomorphism_hom_comp_self :
       rw [← pow_two, graphAutomorphism_sq]
     _ = 𝟙 groupScheme := by rw [Aut.one_asIso, Iso.refl_hom]
 
-/-- The inverse leg of the doubled type-`E₆` graph automorphism is its forward leg. -/
+/-- The inverse leg of the doubled type-$`E_6` graph automorphism is its forward leg. -/
 @[simp]
 theorem graphAutomorphism_inv : graphAutomorphism.asIso.inv = graphAutomorphism.asIso.hom :=
   ((Iso.hom_comp_eq_id graphAutomorphism.asIso).mp graphAutomorphism_hom_comp_self).symm
@@ -551,7 +559,7 @@ noncomputable def graphAutomorphismMatrix (A : Type v) [CommRing A] :
     graphModuleEquiv_mem_lattice_iff A
 
 /-- The graph-automorphism matrix has the signed monomial entry formula determined by
-`graphMatrixPerm` and `graphMatrixScale`. -/
+{name}`graphMatrixPerm` and {name}`graphMatrixScale`. -/
 theorem coe_graphAutomorphismMatrix_apply (A : Type v) [CommRing A] (i j : Fin 54) :
     (graphAutomorphismMatrix A : Matrix (Fin 54) (Fin 54) A) i j =
       if i = graphMatrixPerm j then algebraMap ℤ A (graphMatrixScale j) else 0 := by
@@ -592,7 +600,7 @@ theorem map_points_conj_graphAutomorphismMatrix (A : Type v) [CommRing A] :
     graphModuleEquiv_ι_rep_serreRootGenerator graphRootPerm.surjective
     graphPermE6 matrixWeight_of_repr_ne_zero A
 
-/-- **The graph automorphism on matrix-valued points of the doubled carrier**, given by
+/-- *The graph automorphism on matrix-valued points of the doubled carrier*, given by
 conjugation by its signed monomial matrix. -/
 noncomputable def graphAutomorphismPoints (A : Type v) [CommRing A] : MulAut (points A) :=
   kostantNumberedSymmetryPoints lattice.toAddSubgroup matrixBasis graphModuleEquiv
@@ -624,7 +632,7 @@ theorem graphAutomorphismPoints_rootSubgroupPoints (A : Type v) [CommRing A]
     graphModuleEquiv_ι_rep_serreRootGenerator A k _
 
 /-- The graph automorphism relabels the coordinates of a represented split-torus point by the
-type-`E₆` diagram involution. -/
+type-$`E_6` diagram involution. -/
 @[simp]
 theorem graphAutomorphismPoints_weightTorusPoints (A : Type v) [CommRing A]
     (s : Fin 6 → Aˣ) :
@@ -652,9 +660,9 @@ theorem graphAutomorphismPoints_weightTorusPoints (A : Type v) [CommRing A]
   simpa only [kostantTorusMatrix_apply] using hconj.trans (congrArg
       Matrix.GeneralLinearGroup.diagonal (funext hpt))
 
-/-- **The automorphism on matrix-valued points is the map induced by the carrier
-automorphism.** After inclusion into `GL₅₄`, composing a scheme-valued point with
-`graphAutomorphism` is conjugation by `graphAutomorphismMatrix`. -/
+/-- *The automorphism on matrix-valued points is the map induced by the carrier
+automorphism.* After inclusion into $`\operatorname{GL}_{54}`, composing a scheme-valued point with
+{name}`graphAutomorphism` is conjugation by {name}`graphAutomorphismMatrix`. -/
 theorem schemePointsMulEquiv_graphAutomorphism_comp_carrierι
     (A : Type) [CommRing A]
     (p : (Spec (CommRingCat.of A)).asOver (Spec (CommRingCat.of ℤ)) ⟶ groupScheme.X) :
@@ -688,7 +696,7 @@ theorem map_comp_graphAutomorphismPoints {A : Type v} {B : Type v'}
     ((pointsPresentation A).map (pointsPresentation B) f)
     ((pointsPresentation A).coe_map (pointsPresentation B) f)
 
-/-- **The graph automorphism on matrix-valued points is an involution.** -/
+/-- *The graph automorphism on matrix-valued points is an involution.* -/
 @[simp]
 theorem graphAutomorphismPoints_sq (A : Type v) [CommRing A] :
     graphAutomorphismPoints A ^ 2 = 1 :=

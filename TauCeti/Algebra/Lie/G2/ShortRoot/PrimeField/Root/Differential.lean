@@ -9,28 +9,32 @@ public import TauCeti.Algebra.AlgebraicGroup.AdditiveGroup.Differential
 public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Root.Space
 public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.ClosedGenerators
 
+set_option doc.verso true
+
 /-!
 # Root-subgroup differentials of the short-root G₂ carrier
 
 For every numbered positive or negative simple root, the root-subgroup differential identifies
-`Lie(𝔾ₐ)` with the corresponding adjoint root line of the short-root carrier over `𝔽₃`.
-The unit additive tangent vector maps to the normalized root vector. After extension to every
-commutative `𝔽₃`-algebra, the differential remains injective and its image is exactly the scalar
-extension of that root line. Thus the root-space generators and root-subgroup parameters have
-compatible normalizations, including over nonreduced coefficient algebras.
+$`\operatorname{Lie}(\mathbb{G}_a)` with the corresponding adjoint root line of the short-root
+carrier over $`\mathbb{F}_3`. The unit additive tangent vector maps to the normalized root vector.
+After extension to every commutative $`\mathbb{F}_3`-algebra, the differential remains injective and
+its image is exactly the scalar extension of that root line. Thus the root-space generators and
+root-subgroup parameters have compatible normalizations, including over nonreduced coefficient
+algebras.
 
 These results concern the explicit carrier, not an identification with the pinned simply connected
-group scheme of type `G₂`. They supply the differential normalization for such a comparison;
+group scheme of type $`G_2`. They supply the differential normalization for such a comparison;
 no Borel subgroup or pinning is constructed here.
 
 The comparison uses the root lines of
-`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Root.Space` and the general additive differential
-API. Its interface follows `TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Root.Adjoint`.
+{module}`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Root.Space` and the general additive
+differential API. Its interface follows
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Root.Adjoint`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §10.a and §21.1.
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §10.a and §21.1.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
 -/
 
 public section
@@ -44,7 +48,7 @@ universe u
 noncomputable section
 
 /-- The numbered root-subgroup differential identifies the additive tangent module with its
-adjoint root space over `𝔽₃`. -/
+adjoint root space over $`\mathbb{F}_3`. -/
 def rootDifferentialEquiv (k : Fin 2 ⊕ Fin 2) :
     Derivation (ZMod 3) (AdditiveGroup.coordinateHopfAlgebra (ZMod 3))
         (Bialgebra.CounitAlgebra (ZMod 3) (AdditiveGroup.coordinateHopfAlgebra (ZMod 3))
@@ -55,7 +59,7 @@ def rootDifferentialEquiv (k : Fin 2 ⊕ Fin 2) :
 
 /-- Forgetting the root-space restriction gives the actual numbered root-subgroup differential,
 expressed through cotangent duality. Use this for rewriting: simplification of the rank-indexed
-root character prevents `simp` from matching the bundled subtype coercion. -/
+root character prevents {tactic}`simp` from matching the bundled subtype coercion. -/
 theorem rootDifferentialEquiv_apply_coe (k : Fin 2 ⊕ Fin 2)
     (d : Derivation (ZMod 3) (AdditiveGroup.coordinateHopfAlgebra (ZMod 3))
       (Bialgebra.CounitAlgebra (ZMod 3) (AdditiveGroup.coordinateHopfAlgebra (ZMod 3))
@@ -79,7 +83,7 @@ theorem rootDifferentialEquiv_apply_coe (k : Fin 2 ⊕ Fin 2)
   rw [map_smul]
 
 /-- The inverse differential reads the root-space coordinate as an additive tangent parameter.
-Use this for rewriting; leaving the inverse bundled preserves cancellation by `simp`. -/
+Use this for rewriting; leaving the inverse bundled preserves cancellation by {tactic}`simp`. -/
 theorem rootDifferentialEquiv_symm_apply (k : Fin 2 ⊕ Fin 2)
     (x : Derivation.adjointWeightSpace weightTorusCoordinateMap.hom
       (SplitTorus.weightCharacter (DynkinType.G2.rootGeneratorWeight DynkinType.valid_G2 k))) :
@@ -102,7 +106,7 @@ theorem derivationComp_rootSubgroup_injective (k : Fin 2 ⊕ Fin 2) :
 
 /-- Coefficient extension carries the normalized root vector to the root-subgroup differential
 with the same parameter. This is for rewriting; the general tensor simp rule is
-`Derivation.tangentScalarExtensionEquiv_tmul`. -/
+{name}`Derivation.tangentScalarExtensionEquiv_tmul`. -/
 theorem tangentScalarExtensionEquiv_tmul_rootVector (k : Fin 2 ⊕ Fin 2) (c : B) :
     Derivation.tangentScalarExtensionEquiv (R := ZMod 3) (A := carrierAlgebra) (B := B)
         (c ⊗ₜ[ZMod 3] rootVector k) =

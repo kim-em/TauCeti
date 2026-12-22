@@ -12,81 +12,89 @@ public import TauCeti.Algebra.Lie.GeneralLinear.Oscillator.DualPair
 import TauCeti.Algebra.MvPolynomial.Supported
 import TauCeti.RingTheory.MvPolynomial.DeterminantalIdeal
 import TauCeti.RingTheory.MvPolynomial.MinorPolarization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `K`-highest and termwise harmonic polynomials on the Fock module
+# $`K`-highest and termwise harmonic polynomials on the Fock module
 
-On the Fock module `MvPolynomial (I × I') K` of the dual pair `(U(p, q), U(r, s))` of
-`TauCeti/Algebra/Lie/GeneralLinear/Oscillator/DualPair.lean`, with signs `ε` on the rows `I` and
-`ε'` on the columns `I'`, this file sets up the two conditions on a polynomial that the joint
-harmonics of the theta correspondence are made of, and the tools to produce polynomials
-satisfying them as products of minors of the matrix of variables.
+On the Fock module {name}`MvPolynomial` $`(I \times I')` $`K` of the dual pair $`(U(p, q), U(r, s))`
+of {module}`TauCeti.Algebra.Lie.GeneralLinear.Oscillator.DualPair`, with signs $`\varepsilon` on the
+rows $`I` and $`\varepsilon'` on the columns $`I'`, this file sets up the two conditions on a
+polynomial that the joint harmonics of the theta correspondence are made of, and the tools to
+produce polynomials satisfying them as products of minors of the matrix of variables.
 
-A polynomial `P` is **termwise harmonic for the rows** (`TauCeti.IsRowTermwiseHarmonic`) if
-`∂² P / ∂ z a c ∂ z b c = 0` for every column `c` and all rows `a`, `b` of opposite signs, and
-**termwise harmonic for the columns** (`TauCeti.IsColTermwiseHarmonic`) in the symmetric sense.
-Each term of the Laplacian `TauCeti.fockRowLower a b` of the noncompact matrix unit `E a b` is such
-a second derivative, so a polynomial termwise harmonic for the rows is killed by these Laplacians
-(`TauCeti.IsRowTermwiseHarmonic.fockRowLower_eq_zero`). A polynomial in variables no two of which
-lie in one column and in rows of opposite signs is termwise harmonic for the rows
-(`TauCeti.isRowTermwiseHarmonic_of_mem_supported`).
+A polynomial $`P` is *termwise harmonic for the rows* ({forward}`TauCeti.IsRowTermwiseHarmonic`) if
+$`\frac{\partial^2 P}{\partial z_{a c} \, \partial z_{b c}} = 0` for every column $`c` and all rows
+$`a`, $`b` of opposite signs, and *termwise harmonic for the columns*
+({forward}`TauCeti.IsColTermwiseHarmonic`) in the symmetric sense. Each term of the Laplacian
+{name}`TauCeti.fockRowLower` $`a` $`b` of the noncompact matrix unit $`E_{a b}` is such a second
+derivative, so a polynomial termwise harmonic for the rows is killed by these Laplacians
+({forward}`TauCeti.IsRowTermwiseHarmonic.fockRowLower_eq_zero`). A polynomial in variables no two of
+which lie in one column and in rows of opposite signs is termwise harmonic for the rows
+({forward}`TauCeti.isRowTermwiseHarmonic_of_mem_supported`).
 
-The compact matrix units `E a b`, `ε a = ε b`, of the rows act on the Fock module by a derivation
-plus the scalar by which they act on the vacuum `1`
-(`TauCeti.fockRowHom_single_mul`). So weights relative to the vacuum add under products: if `P`
-and `Q` are `K`-highest (`TauCeti.IsKHighest`) of weights `ν₀ + μ` and `ν₀ + μ'`, where `ν₀` is
-the weight of the vacuum (`TauCeti.isKHighest_fockRowHom_one`), then `P * Q` is `K`-highest of
-weight `ν₀ + μ + μ'` (`TauCeti.isKHighest_fockRowHom_mul`, with powers and finite products).
+The compact matrix units $`E_{a b}`, $`\varepsilon a = \varepsilon b`, of the rows act on the Fock
+module by a derivation plus the scalar by which they act on the vacuum $`1`
+({forward}`TauCeti.fockRowHom_single_mul`). So weights relative to the vacuum add under products: if
+$`P` and $`Q` are $`K`-highest ({name}`TauCeti.IsKHighest`) of weights $`\nu_0 + \mu` and
+$`\nu_0 + \mu'`, where $`\nu_0` is the weight of the vacuum
+({forward}`TauCeti.isKHighest_fockRowHom_one`), then $`P \cdot Q` is $`K`-highest of weight
+$`\nu_0 + \mu + \mu'` ({forward}`TauCeti.isKHighest_fockRowHom_mul`, with powers and finite
+products).
 
-A minor `Matrix.mvPolynomialMinor K r c` of the matrix of variables on rows `r` and columns `c`
-whose variables are all even (`TauCeti.IsEvenPair`) is `K`-highest for the rows in the order of
-`l` when its rows contain `a` whenever they contain `b`, for every compact raising operator
-`E a b`; its weight is that of the vacuum plus one on its rows
-(`TauCeti.isKHighest_fockRowHom_mvPolynomialMinor_of_isEvenPair`). For odd variables the rows
-must contain `b` whenever they contain `a`, and the weight drops by one on the rows
-(`TauCeti.isKHighest_fockRowHom_mvPolynomialMinor_of_not_isEvenPair`). Exchanging the two
-members of the pair (`TauCeti.isKHighest_fockColHom_iff`) gives the same for the columns.
+A minor {name}`Matrix.mvPolynomialMinor` $`K` $`r` $`c` of the matrix of variables on rows $`r` and
+columns $`c` whose variables are all even ({name}`TauCeti.IsEvenPair`) is $`K`-highest for the rows
+in the order of $`l` when its rows contain $`a` whenever they contain $`b`, for every compact
+raising operator $`E_{a b}`; its weight is that of the vacuum plus one on its rows
+({forward}`TauCeti.isKHighest_fockRowHom_mvPolynomialMinor_of_isEvenPair`). For odd variables the
+rows must contain $`b` whenever they contain $`a`, and the weight drops by one on the rows
+({forward}`TauCeti.isKHighest_fockRowHom_mvPolynomialMinor_of_not_isEvenPair`). Exchanging the two
+members of the pair ({forward}`TauCeti.isKHighest_fockColHom_iff`) gives the same for the columns.
 
 ## Main definitions
 
-* `TauCeti.IsRowTermwiseHarmonic ε P`, `TauCeti.IsColTermwiseHarmonic ε' P`: termwise harmonic
-  polynomials for the rows and for the columns.
+* {forward}`TauCeti.IsRowTermwiseHarmonic`, {forward}`TauCeti.IsColTermwiseHarmonic`: termwise
+  harmonic polynomials $`P` for the rows (with signs $`\varepsilon`) and for the columns (with
+  signs $`\varepsilon'`).
 
 ## Main results
 
-* `TauCeti.IsRowTermwiseHarmonic.fockRowLower_eq_zero`,
-  `TauCeti.IsColTermwiseHarmonic.fockColLower_eq_zero`: termwise harmonic polynomials are killed
-  by the Laplacians.
-* `TauCeti.isRowTermwiseHarmonic_of_mem_supported`,
-  `TauCeti.isColTermwiseHarmonic_of_mem_supported`: a criterion by the variables.
-* `TauCeti.isRowTermwiseHarmonic_C`, `TauCeti.isColTermwiseHarmonic_C`: constant polynomials
-  are termwise harmonic.
-* `TauCeti.isColTermwiseHarmonic_rename_swap_iff`,
-  `TauCeti.isRowTermwiseHarmonic_rename_swap_iff`: exchanging the members of the pair.
-* `TauCeti.fockRowHom_single_apply_of_eq`: the compact matrix units of the rows as differences
-  of polarisations.
-* `TauCeti.fockRowHom_single_mul`, `TauCeti.fockColHom_single_mul`: the Leibniz rule for the
-  compact matrix units.
-* `TauCeti.isKHighest_fockRowHom_one`, `TauCeti.isKHighest_fockColHom_one`: the vacuum is
-  `K`-highest.
-* `TauCeti.isKHighest_fockColHom_iff`: exchanging the members of the pair.
-* `TauCeti.isKHighest_fockRowHom_mul`, `TauCeti.isKHighest_fockRowHom_pow`,
-  `TauCeti.isKHighest_fockRowHom_prod`: the weights add under products.
-* `TauCeti.isKHighest_fockRowHom_mvPolynomialMinor_of_isEvenPair`,
-  `TauCeti.isKHighest_fockRowHom_mvPolynomialMinor_of_not_isEvenPair`: minors of the matrix of
-  variables.
+* {forward}`TauCeti.IsRowTermwiseHarmonic.fockRowLower_eq_zero`,
+  {forward}`TauCeti.IsColTermwiseHarmonic.fockColLower_eq_zero`: termwise harmonic polynomials are
+  killed by the Laplacians.
+* {forward}`TauCeti.isRowTermwiseHarmonic_of_mem_supported`,
+  {forward}`TauCeti.isColTermwiseHarmonic_of_mem_supported`: a criterion by the variables.
+* {forward}`TauCeti.isRowTermwiseHarmonic_C`, {forward}`TauCeti.isColTermwiseHarmonic_C`: constant
+  polynomials are termwise harmonic.
+* {forward}`TauCeti.isColTermwiseHarmonic_rename_swap_iff`,
+  {forward}`TauCeti.isRowTermwiseHarmonic_rename_swap_iff`: exchanging the members of the pair.
+* {forward}`TauCeti.fockRowHom_single_apply_of_eq`: the compact matrix units of the rows as
+  differences of polarisations.
+* {forward}`TauCeti.fockRowHom_single_mul`, {forward}`TauCeti.fockColHom_single_mul`: the Leibniz
+  rule for the compact matrix units.
+* {forward}`TauCeti.isKHighest_fockRowHom_one`, {forward}`TauCeti.isKHighest_fockColHom_one`: the
+  vacuum is $`K`-highest.
+* {forward}`TauCeti.isKHighest_fockColHom_iff`: exchanging the members of the pair.
+* {forward}`TauCeti.isKHighest_fockRowHom_mul`, {forward}`TauCeti.isKHighest_fockRowHom_pow`,
+  {forward}`TauCeti.isKHighest_fockRowHom_prod`: the weights add under products.
+* {forward}`TauCeti.isKHighest_fockRowHom_mvPolynomialMinor_of_isEvenPair`,
+  {forward}`TauCeti.isKHighest_fockRowHom_mvPolynomialMinor_of_not_isEvenPair`: minors of the matrix
+  of variables.
 
 ## References
 
-* R. Howe, *Transcending classical invariant theory*, J. Amer. Math. Soc. 2 (1989), 535--552.
+* R. Howe, _Transcending classical invariant theory_, J. Amer. Math. Soc. 2 (1989), 535--552.
 * M. Kashiwara and M. Vergne, *On the Segal–Shale–Weil representations and harmonic
   polynomials*, Invent. Math. 44 (1978), 1--47.
-* The termwise harmonic polynomials correspond to `New.FockDualPair.IsTermwiseHarmonic` in
-  `src/Lib/DiscreteSeries/Theta/FockDualPair.lean` of grh-lean
+* The termwise harmonic polynomials correspond to the source's termwise harmonicity predicate in
+  the source file src/Lib/DiscreteSeries/Theta/FockDualPair.lean of grh-lean
   (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
-* `TauCeti.fockRowHom_single_apply_of_eq` is ported from leanprover-community/riemann-hypothesis
-  at bc0e48a9c6 (Apache 2.0, descended from grh-lean), `New.Fischer.oscRows_E_eq_polarization_sub`
-  of `src/Lib/DiscreteSeries/Theta/FockDualPair.lean`.
+* {forward}`TauCeti.fockRowHom_single_apply_of_eq` is ported from
+  leanprover-community/riemann-hypothesis at bc0e48a9c6 (Apache 2.0, descended from grh-lean), the
+  source's lemma expressing the row matrix units as polarizations of the source file
+  src/Lib/DiscreteSeries/Theta/FockDualPair.lean.
 -/
 
 public section
@@ -105,25 +113,27 @@ section Harmonic
 
 variable {K S : Type*} [CommSemiring K]
 
-/-- A polynomial `P` on `I × I'` is **termwise harmonic for the rows**, with the signs `ε` on the
-rows (valued in any type `S`), if `∂² P / ∂ z a c ∂ z b c = 0` for every column `c` and all rows
-`a`, `b` of opposite signs. In characteristic zero this says that no monomial of `P` contains two
-variables of one column from rows of opposite signs. -/
+/-- A polynomial {lean}`P` on $`I \times I'` is *termwise harmonic for the rows*, with the signs
+{lean}`ε` on the rows (valued in any type {lean}`S`), if
+$`\frac{\partial^2 P}{\partial z_{a c} \, \partial z_{b c}} = 0` for every column $`c` and all rows
+$`a`, $`b` of opposite signs. In characteristic zero this says that no monomial of {lean}`P`
+contains two variables of one column from rows of opposite signs. -/
 def IsRowTermwiseHarmonic (ε : I → S) (P : MvPolynomial (I × I') K) : Prop :=
   ∀ a b, ε a ≠ ε b → ∀ c, pderiv (a, c) (pderiv (b, c) P) = 0
 
-/-- A polynomial `P` on `I × I'` is **termwise harmonic for the columns**, with the signs `ε'` on
-the columns (valued in any type `S`), if `∂² P / ∂ z a c ∂ z a d = 0` for every row `a` and all
-columns `c`, `d` of opposite signs. -/
+/-- A polynomial {lean}`P` on $`I \times I'` is *termwise harmonic for the columns*, with the signs
+{lean}`ε'` on the columns (valued in any type {lean}`S`), if
+$`\frac{\partial^2 P}{\partial z_{a c} \, \partial z_{a d}} = 0` for every row $`a` and all columns
+$`c`, $`d` of opposite signs. -/
 def IsColTermwiseHarmonic (ε' : I' → S) (P : MvPolynomial (I × I') K) : Prop :=
   ∀ c d, ε' c ≠ ε' d → ∀ a, pderiv (a, c) (pderiv (a, d) P) = 0
 
-/-- `TauCeti.IsRowTermwiseHarmonic` unfolded. -/
+/-- {name}`TauCeti.IsRowTermwiseHarmonic` unfolded. -/
 theorem isRowTermwiseHarmonic_iff {ε : I → S} {P : MvPolynomial (I × I') K} :
     IsRowTermwiseHarmonic ε P ↔ ∀ a b, ε a ≠ ε b → ∀ c, pderiv (a, c) (pderiv (b, c) P) = 0 :=
   Iff.rfl
 
-/-- `TauCeti.IsColTermwiseHarmonic` unfolded. -/
+/-- {name}`TauCeti.IsColTermwiseHarmonic` unfolded. -/
 theorem isColTermwiseHarmonic_iff {ε' : I' → S} {P : MvPolynomial (I × I') K} :
     IsColTermwiseHarmonic ε' P ↔ ∀ c d, ε' c ≠ ε' d → ∀ a, pderiv (a, c) (pderiv (a, d) P) = 0 :=
   Iff.rfl
@@ -152,20 +162,20 @@ theorem isColTermwiseHarmonic_C (ε' : I' → S) (r : K) :
     IsColTermwiseHarmonic ε' (C r : MvPolynomial (I × I') K) :=
   fun _ _ _ _ ↦ by simp
 
-/-- The vacuum `1` is termwise harmonic for the rows. -/
+/-- The vacuum $`1` is termwise harmonic for the rows. -/
 @[simp]
 theorem isRowTermwiseHarmonic_one (ε : I → S) :
     IsRowTermwiseHarmonic ε (1 : MvPolynomial (I × I') K) :=
   isRowTermwiseHarmonic_C ε 1
 
-/-- The vacuum `1` is termwise harmonic for the columns. -/
+/-- The vacuum $`1` is termwise harmonic for the columns. -/
 @[simp]
 theorem isColTermwiseHarmonic_one (ε' : I' → S) :
     IsColTermwiseHarmonic ε' (1 : MvPolynomial (I × I') K) :=
   isColTermwiseHarmonic_C ε' 1
 
-/-- **A criterion for termwise harmonicity for the rows.** A polynomial in the variables `V` is
-termwise harmonic for the rows if no two variables of `V` lie in one column and in rows of
+/-- *A criterion for termwise harmonicity for the rows.* A polynomial in the variables {lean}`V` is
+termwise harmonic for the rows if no two variables of {lean}`V` lie in one column and in rows of
 opposite signs. -/
 theorem isRowTermwiseHarmonic_of_mem_supported {ε : I → S} {V : Set (I × I')}
     (hV : ∀ a b c, (a, c) ∈ V → (b, c) ∈ V → ε a = ε b) {P : MvPolynomial (I × I') K}
@@ -174,9 +184,9 @@ theorem isRowTermwiseHarmonic_of_mem_supported {ε : I → S} {V : Set (I × I')
   · exact pderiv_eq_zero_of_mem_supported (pderiv_mem_supported hP _) fun ha ↦ hab (hV a b c ha hb)
   · rw [pderiv_eq_zero_of_mem_supported hP hb, map_zero]
 
-/-- **A criterion for termwise harmonicity for the columns.** A polynomial in the variables `V`
-is termwise harmonic for the columns if no two variables of `V` lie in one row and in columns of
-opposite signs. -/
+/-- *A criterion for termwise harmonicity for the columns.* A polynomial in the variables {lean}`V`
+is termwise harmonic for the columns if no two variables of {lean}`V` lie in one row and in columns
+of opposite signs. -/
 theorem isColTermwiseHarmonic_of_mem_supported {ε' : I' → S} {V : Set (I × I')}
     (hV : ∀ a c d, (a, c) ∈ V → (a, d) ∈ V → ε' c = ε' d) {P : MvPolynomial (I × I') K}
     (hP : P ∈ supported K V) : IsColTermwiseHarmonic ε' P := fun c d hcd a ↦ by
@@ -184,7 +194,7 @@ theorem isColTermwiseHarmonic_of_mem_supported {ε' : I' → S} {V : Set (I × I
   · exact pderiv_eq_zero_of_mem_supported (pderiv_mem_supported hP _) fun hc ↦ hcd (hV a c d hc hd)
   · rw [pderiv_eq_zero_of_mem_supported hP hd, map_zero]
 
-/-- **Exchanging the two members of the pair.** Renaming `z a c` as `z c a` turns a polynomial
+/-- *Exchanging the two members of the pair.* Renaming $`z_{a c}` as $`z_{c a}` turns a polynomial
 termwise harmonic for the rows into one termwise harmonic for the columns, and conversely. -/
 @[simp]
 theorem isColTermwiseHarmonic_rename_swap_iff {ε : I → S} {P : MvPolynomial (I × I') K} :
@@ -195,7 +205,7 @@ theorem isColTermwiseHarmonic_rename_swap_iff {ε : I → S} {P : MvPolynomial (
     pderiv_rename Prod.swap_injective, pderiv_rename Prod.swap_injective,
     map_eq_zero_iff _ (rename_injective _ Prod.swap_injective)]
 
-/-- **Exchanging the two members of the pair.** Renaming `z a c` as `z c a` turns a polynomial
+/-- *Exchanging the two members of the pair.* Renaming $`z_{a c}` as $`z_{c a}` turns a polynomial
 termwise harmonic for the columns into one termwise harmonic for the rows, and conversely. -/
 @[simp]
 theorem isRowTermwiseHarmonic_rename_swap_iff {ε' : I' → S} {P : MvPolynomial (I × I') K} :
@@ -208,14 +218,14 @@ section Laplacian
 
 variable {K : Type*} [CommRing K]
 
-/-- **The Laplacians of the rows kill a polynomial termwise harmonic for the rows.** -/
+/-- *The Laplacians of the rows kill a polynomial termwise harmonic for the rows.* -/
 theorem IsRowTermwiseHarmonic.fockRowLower_eq_zero [Fintype I'] {ε : I → Bool} (ε' : I' → Bool)
     {P : MvPolynomial (I × I') K} (h : IsRowTermwiseHarmonic ε P) {a b : I} (hab : ε a ≠ ε b) :
     fockRowLower K ε ε' a b P = 0 := by
   rw [fockRowLower_apply]
   exact sum_eq_zero fun c _ ↦ h a b hab c
 
-/-- **The Laplacians of the columns kill a polynomial termwise harmonic for the columns.** -/
+/-- *The Laplacians of the columns kill a polynomial termwise harmonic for the columns.* -/
 theorem IsColTermwiseHarmonic.fockColLower_eq_zero [Fintype I] (ε : I → Bool) {ε' : I' → Bool}
     {P : MvPolynomial (I × I') K} (h : IsColTermwiseHarmonic ε' P) {c d : I'}
     (hcd : ε' c ≠ ε' d) : fockColLower K ε ε' c d P = 0 := by
@@ -230,9 +240,9 @@ section Leibniz
 
 variable (K : Type*) [Field K] [Fintype I'] (ε : I → Bool) (ε' : I' → Bool)
 
-/-- The derivation by which the matrix unit `E a b` of the rows acts on the Fock module, for
-`ε a = ε b`, up to its scalar on the vacuum: `z a c ∂ / ∂ z b c` on the even columns `c` and
-`-z b c ∂ / ∂ z a c` on the odd ones. -/
+/-- The derivation by which the matrix unit $`E_{a b}` of the rows acts on the Fock module, for
+{lean}`ε a = ε b`, up to its scalar on the vacuum: $`z a c \partial / \partial z b c` on the even
+columns $`c` and $`-z b c \partial / \partial z a c` on the odd ones. -/
 private noncomputable def fockRowDerivation (a b : I) :
     Derivation K (MvPolynomial (I × I') K) (MvPolynomial (I × I') K) :=
   ∑ c, if IsEvenPair ε ε' (a, c) then polynomialOperator K (a, c) (b, c)
@@ -252,8 +262,8 @@ private theorem fockRowDerivation_apply (a b : I) (P : MvPolynomial (I × I') K)
 variable {m : Type*} [Fintype m] [DecidableEq m] {r : m → I} {c : m → I'}
 
 omit [Fintype I'] in
-/-- A polarization operator differentiating along a variable `y` that is not a variable of the
-minor on the rows `r` and the columns `c` kills the minor. -/
+/-- A polarization operator differentiating along a variable {lean}`y` that is not a variable of the
+minor on the rows {lean}`r` and the columns {lean}`c` kills the minor. -/
 private theorem polynomialOperator_minor_eq_zero (x : I × I') {y : I × I'}
     (hy : y ∉ Set.range r ×ˢ Set.range c) :
     polynomialOperator K x y (mvPolynomialMinor K r c) = 0 := by
@@ -261,10 +271,10 @@ private theorem polynomialOperator_minor_eq_zero (x : I × I') {y : I × I'}
     pderiv_eq_zero_of_mem_supported (mvPolynomialMinor_mem_supported r c) hy, mul_zero]
 
 omit [Fintype I'] in
-/-- Let the variables of the minor on the rows `r` and the columns `c` all have the parity `p`,
-and let `ε a = ε b`. Along a column `v` where the variable `z a v` has the other parity, neither
-`z a v` nor `z b v` is a variable of the minor, so the polarization operators between the rows
-`a` and `b` along `v` kill the minor. -/
+/-- Let the variables of the minor on the rows {lean}`r` and the columns {lean}`c` all have the
+parity {lean}`p`, and let {lean}`ε a = ε b`. Along a column {lean}`v` where the variable $`z_{a v}`
+has the other parity, neither $`z_{a v}` nor $`z_{b v}` is a variable of the minor, so the
+polarization operators between the rows {lean}`a` and {lean}`b` along {lean}`v` kill the minor. -/
 private theorem polynomialOperator_minor_eq_zero_of_not_iff {p : Prop}
     (hp : ∀ i j, IsEvenPair ε ε' (r i, c j) ↔ p) {a b : I} (hab : ε a = ε b) {v : I'}
     (hv : ¬(IsEvenPair ε ε' (a, v) ↔ p)) :
@@ -276,8 +286,9 @@ private theorem polynomialOperator_minor_eq_zero_of_not_iff {p : Prop}
   exact ⟨polynomialOperator_minor_eq_zero _ (h b hab.symm),
     polynomialOperator_minor_eq_zero _ (h a rfl)⟩
 
-/-- The polarization operator from a row `y` of the minor on the rows `r` to a row `x`, with `x`
-a row of the minor whenever `y` is, kills the minor when `x ≠ y`. -/
+/-- The polarization operator from a row {lean}`y` of the minor on the rows {lean}`r` to a row
+{lean}`x`, with {lean}`x` a row of the minor whenever {lean}`y` is, kills the minor when $`x \ne y`.
+-/
 private theorem sum_polynomialOperator_minor_eq_zero {x y : I} (hxy : x ≠ y)
     (h : y ∈ Set.range r → x ∈ Set.range r) :
     ∑ v, polynomialOperator K (x, v) (y, v) (mvPolynomialMinor K r c) = 0 := by
@@ -288,8 +299,8 @@ private theorem sum_polynomialOperator_minor_eq_zero {x y : I} (hxy : x ≠ y)
     exact fun h ↦ absurd (congrArg r h) hxy
   · exact sum_eq_zero fun v _ ↦ polynomialOperator_minor_eq_zero _ fun h ↦ hy h.1
 
-/-- The Euler operator of a row `x` multiplies the minor on the rows `r` by one if `x` is a row of
-the minor, and kills it otherwise. -/
+/-- The Euler operator of a row {lean}`x` multiplies the minor on the rows {lean}`r` by one if
+{lean}`x` is a row of the minor, and kills it otherwise. -/
 private theorem sum_polynomialOperator_minor_self (x : I) :
     ∑ v, polynomialOperator K (x, v) (x, v) (mvPolynomialMinor K r c) =
       (Set.range r).indicator (1 : I → K) x • mvPolynomialMinor K r c := by
@@ -299,8 +310,8 @@ private theorem sum_polynomialOperator_minor_self (x : I) :
   · rw [Set.indicator_of_notMem hx, zero_smul]
     exact sum_eq_zero fun v _ ↦ polynomialOperator_minor_eq_zero _ fun h ↦ hx h.1
 
-/-- On a minor whose variables are all even, the derivation of a compact matrix unit `E a b` of
-the rows is the polarization operator from the row `b` to the row `a`. -/
+/-- On a minor whose variables are all even, the derivation of a compact matrix unit $`E_{a b}` of
+the rows is the polarization operator from the row {lean}`b` to the row {lean}`a`. -/
 private theorem fockRowDerivation_minor_of_isEvenPair
     (heven : ∀ i j, IsEvenPair ε ε' (r i, c j)) {a b : I} (hab : ε a = ε b) :
     fockRowDerivation K ε ε' a b (mvPolynomialMinor K r c) =
@@ -314,8 +325,8 @@ private theorem fockRowDerivation_minor_of_isEvenPair
     (fun i j ↦ iff_true_intro (heven i j)) hab (by rwa [iff_true])
   rw [h₁, h₂, neg_zero]
 
-/-- On a minor whose variables are all odd, the derivation of a compact matrix unit `E a b` of
-the rows is minus the polarization operator from the row `a` to the row `b`. -/
+/-- On a minor whose variables are all odd, the derivation of a compact matrix unit $`E_{a b}` of
+the rows is minus the polarization operator from the row {lean}`a` to the row {lean}`b`. -/
 private theorem fockRowDerivation_minor_of_not_isEvenPair
     (hodd : ∀ i j, ¬IsEvenPair ε ε' (r i, c j)) {a b : I} (hab : ε a = ε b) :
     fockRowDerivation K ε ε' a b (mvPolynomialMinor K r c) =
@@ -331,7 +342,7 @@ private theorem fockRowDerivation_minor_of_not_isEvenPair
 
 variable [Fintype I] [DecidableEq I] [DecidableEq I']
 
-/-- A compact matrix unit `E a b` of the rows acts on the Fock module by a derivation plus its
+/-- A compact matrix unit $`E_{a b}` of the rows acts on the Fock module by a derivation plus its
 scalar on the vacuum. -/
 private theorem fockRowHom_single_apply_eq {a b : I} (hab : ε a = ε b)
     (P : MvPolynomial (I × I') K) :
@@ -355,10 +366,11 @@ private theorem fockRowHom_single_apply_eq {a b : I} (hab : ε a = ε b)
       · simp [hc, hc', Ne.symm hab', polynomialOperator_apply]
   · split_ifs <;> simp
 
-/-- **Compact matrix units as polarisations.** For rows `a`, `b` of one sign, the matrix unit
-`E a b` sends `P` to `∑ z a c ∂ P / ∂ z b c` over the columns `c` of the sign of `a`, minus
-`∑ z b c ∂ P / ∂ z a c` over the other columns, plus, if `a = b`, the weight
-`(#{c | ε a = ε' c} - #{c | ε a ≠ ε' c}) / 2` of the vacuum times `P`. -/
+/-- *Compact matrix units as polarisations.* For rows {lean}`a`, {lean}`b` of one sign, the matrix
+unit $`E_{a b}` sends {lean}`P` to $`\sum z_{a c} \, \partial P / \partial z_{b c}` over the columns
+$`c` of the sign of {lean}`a`, minus $`\sum z_{b c} \, \partial P / \partial z_{a c}` over the other
+columns, plus, if $`a = b`, the weight {lean}`(#{c | ε a = ε' c} - #{c | ε a ≠ ε' c}) / 2` of the
+vacuum times {lean}`P`. -/
 theorem fockRowHom_single_apply_of_eq [NeZero (2 : K)] {a b : I} (hab : ε a = ε b)
     (P : MvPolynomial (I × I') K) :
     fockRowHom K ε ε' (single a b 1) P =
@@ -372,9 +384,9 @@ theorem fockRowHom_single_apply_of_eq [NeZero (2 : K)] {a b : I} (hab : ε a = �
   · simp only [fockRowHom_single_self_one, mul_smul_comm, mul_one, ↓reduceIte]
   · simp only [fockRowHom_single_one_of_ne hne hab, mul_zero, hne, ↓reduceIte, zero_smul]
 
-/-- **The compact matrix units of the rows act by derivations, up to the vacuum.** For
-`ε a = ε b`, the matrix unit `E a b` acts on products by
-`E (P * Q) = E P * Q + P * E Q - P * Q * E 1`. -/
+/-- *The compact matrix units of the rows act by derivations, up to the vacuum.* For
+{lean}`ε a = ε b`, the matrix unit $`E_{a b}` acts on products by
+$`E(P \cdot Q) = E(P) \cdot Q + P \cdot E(Q) - P \cdot Q \cdot E(1)`. -/
 theorem fockRowHom_single_mul {a b : I} (hab : ε a = ε b) (P Q : MvPolynomial (I × I') K) :
     fockRowHom K ε ε' (single a b 1) (P * Q) =
       fockRowHom K ε ε' (single a b 1) P * Q + P * fockRowHom K ε ε' (single a b 1) Q -
@@ -383,9 +395,9 @@ theorem fockRowHom_single_mul {a b : I} (hab : ε a = ε b) (P Q : MvPolynomial 
     fockRowHom_single_apply_eq hab Q, Derivation.leibniz, smul_eq_mul, smul_eq_mul]
   ring
 
-/-- **The compact matrix units of the columns act by derivations, up to the vacuum.** For
-`ε' c = ε' d`, the matrix unit `E c d` acts on products by
-`E (P * Q) = E P * Q + P * E Q - P * Q * E 1`. -/
+/-- *The compact matrix units of the columns act by derivations, up to the vacuum.* For
+{lean}`ε' c = ε' d`, the matrix unit $`E_{c d}` acts on products by
+$`E(P \cdot Q) = E(P) \cdot Q + P \cdot E(Q) - P \cdot Q \cdot E(1)`. -/
 theorem fockColHom_single_mul {c d : I'} (hcd : ε' c = ε' d) (P Q : MvPolynomial (I × I') K) :
     fockColHom K ε ε' (single c d 1) (P * Q) =
       fockColHom K ε ε' (single c d 1) P * Q + P * fockColHom K ε ε' (single c d 1) Q -
@@ -396,7 +408,7 @@ theorem fockColHom_single_mul {c d : I'} (hcd : ε' c = ε' d) (P Q : MvPolynomi
 
 end Leibniz
 
-/-! ### `K`-highest polynomials -/
+/-! ### $`K`-highest polynomials -/
 
 section KHighest
 
@@ -407,9 +419,9 @@ section LT
 
 variable [LT α]
 
-/-- **Exchanging the two members of the pair.** A polynomial is `K`-highest for the columns of
-the pair `(ε, ε')` exactly when its transpose, renaming `z a c` as `z c a`, is `K`-highest for the
-rows of the pair `(ε', ε)`. -/
+/-- *Exchanging the two members of the pair.* A polynomial is {lean}`K`-highest for the columns of
+the pair $`(\varepsilon, \varepsilon')` exactly when its transpose, renaming $`z_{a c}` as
+$`z_{c a}`, is {lean}`K`-highest for the rows of the pair $`(\varepsilon', \varepsilon)`. -/
 theorem isKHighest_fockColHom_iff {l : I' → α} {ν : I' → K} {P : MvPolynomial (I × I') K} :
     IsKHighest (fockColHom K ε ε') ε' l ν P ↔
       IsKHighest (fockRowHom K ε' ε) ε' l ν (rename Prod.swap P) := by
@@ -419,9 +431,10 @@ theorem isKHighest_fockColHom_iff {l : I' → α} {ν : I' → K} {P : MvPolynom
 
 variable {l : I → α} {ν₀ : I → K}
 
-/-- **Weights relative to the vacuum add under products.** If the vacuum is `K`-highest of weight
-`ν₀`, and `P`, `Q` are `K`-highest for the rows of weights `ν₀ + μ` and `ν₀ + μ'`, then `P * Q` is
-`K`-highest of weight `ν₀ + (μ + μ')`. -/
+/-- *Weights relative to the vacuum add under products.* If the vacuum is {lean}`K`-highest of
+weight {lean}`ν₀`, and {lean}`P`, {lean}`Q` are {lean}`K`-highest for the rows of weights
+$`\nu_0 + \mu` and $`\nu_0 + \mu'`, then $`P \cdot Q` is {lean}`K`-highest of weight
+$`\nu_0 + (\mu + \mu')`. -/
 theorem isKHighest_fockRowHom_mul (h₁ : IsKHighest (fockRowHom K ε ε') ε l ν₀ 1)
     {μ μ' : I → K} {P Q : MvPolynomial (I × I') K}
     (hP : IsKHighest (fockRowHom K ε ε') ε l (ν₀ + μ) P)
@@ -436,9 +449,9 @@ theorem isKHighest_fockRowHom_mul (h₁ : IsKHighest (fockRowHom K ε ε') ε l 
       hQ.map_single_apply_eq_zero hab hl, h₁.map_single_apply_eq_zero hab hl]
     ring
 
-/-- **Weights relative to the vacuum multiply under powers.** If the vacuum is `K`-highest of
-weight `ν₀` and `P` is `K`-highest for the rows of weight `ν₀ + μ`, then `P ^ k` is `K`-highest
-of weight `ν₀ + k • μ`. -/
+/-- *Weights relative to the vacuum multiply under powers.* If the vacuum is {lean}`K`-highest of
+weight {lean}`ν₀` and {lean}`P` is {lean}`K`-highest for the rows of weight $`\nu_0 + \mu`, then
+$`P^k` is {lean}`K`-highest of weight $`\nu_0 + k \cdot \mu`. -/
 theorem isKHighest_fockRowHom_pow (h₁ : IsKHighest (fockRowHom K ε ε') ε l ν₀ 1) {μ : I → K}
     {P : MvPolynomial (I × I') K} (hP : IsKHighest (fockRowHom K ε ε') ε l (ν₀ + μ) P) (k : ℕ) :
     IsKHighest (fockRowHom K ε ε') ε l (ν₀ + k • μ) (P ^ k) := by
@@ -448,9 +461,9 @@ theorem isKHighest_fockRowHom_pow (h₁ : IsKHighest (fockRowHom K ε ε') ε l 
     rw [pow_succ, succ_nsmul]
     exact isKHighest_fockRowHom_mul h₁ ih hP
 
-/-- **Weights relative to the vacuum add under finite products.** If the vacuum is `K`-highest of
-weight `ν₀` and each `P i` is `K`-highest for the rows of weight `ν₀ + μ i`, then `∏ i ∈ s, P i`
-is `K`-highest of weight `ν₀ + ∑ i ∈ s, μ i`. -/
+/-- *Weights relative to the vacuum add under finite products.* If the vacuum is {lean}`K`-highest
+of weight {lean}`ν₀` and each $`P(i)` is {lean}`K`-highest for the rows of weight $`\nu_0 + \mu i`,
+then {lean}`∏ i ∈ s, P i` is {lean}`K`-highest of weight {lean}`ν₀ + ∑ i ∈ s, μ i`. -/
 theorem isKHighest_fockRowHom_prod (h₁ : IsKHighest (fockRowHom K ε ε') ε l ν₀ 1)
     {ι : Type*} (s : Finset ι) {μ : ι → I → K} {P : ι → MvPolynomial (I × I') K}
     (hP : ∀ i ∈ s, IsKHighest (fockRowHom K ε ε') ε l (ν₀ + μ i) (P i)) :
@@ -468,8 +481,8 @@ end LT
 variable [Preorder α]
 
 variable (ε ε') in
-/-- **The vacuum is `K`-highest for the rows**, for every order. Its weight at the row `a` is half
-the number of columns of the sign of `a` minus half the number of the others. -/
+/-- *The vacuum is {lean}`K`-highest for the rows*, for every order. Its weight at the row $`a` is
+half the number of columns of the sign of $`a` minus half the number of the others. -/
 theorem isKHighest_fockRowHom_one [NeZero (2 : K)] (l : I → α) :
     IsKHighest (fockRowHom K ε ε') ε l
       (fun a ↦ ((#{c | ε a = ε' c} : K) - #{c | ε a ≠ ε' c}) / 2) 1 :=
@@ -477,8 +490,8 @@ theorem isKHighest_fockRowHom_one [NeZero (2 : K)] (l : I → α) :
     fockRowHom_single_one_of_ne (fun h ↦ hl.ne' (congrArg l h)) hab⟩
 
 variable (ε ε') in
-/-- **The vacuum is `K`-highest for the columns**, for every order. Its weight at the column `c`
-is half the number of rows of the sign of `c` minus half the number of the others. -/
+/-- *The vacuum is {lean}`K`-highest for the columns*, for every order. Its weight at the column
+$`c` is half the number of rows of the sign of $`c` minus half the number of the others. -/
 theorem isKHighest_fockColHom_one [NeZero (2 : K)] (l : I' → α) :
     IsKHighest (fockColHom K ε ε') ε' l
       (fun c ↦ ((#{a | ε a = ε' c} : K) - #{a | ε a ≠ ε' c}) / 2) 1 :=
@@ -488,11 +501,12 @@ theorem isKHighest_fockColHom_one [NeZero (2 : K)] (l : I' → α) :
 variable {l : I → α} {ν₀ : I → K} {m : Type*} [Fintype m] [DecidableEq m] {r : m → I}
   {c : m → I'}
 
-/-- **Minors of even variables are `K`-highest for the rows.** Let the vacuum be `K`-highest of
-weight `ν₀`, and consider the minor of the matrix of variables on the rows `r` and the columns `c`
-whose variables are all even. If its rows contain `a` whenever they contain `b`, for all `a`, `b`
-of one sign with `l b < l a`, then it is `K`-highest for the rows in the order of `l`, of the
-weight of the vacuum plus one on its rows. -/
+/-- *Minors of even variables are {lean}`K`-highest for the rows.* Let the vacuum be
+{lean}`K`-highest of weight {lean}`ν₀`, and consider the minor of the matrix of variables on the
+rows {lean}`r` and the columns {lean}`c` whose variables are all even. If its rows contain $`a`
+whenever they contain $`b`, for all $`a`, $`b` of one sign with $`l(b) < l(a)`, then it is
+{lean}`K`-highest for the rows in the order of {lean}`l`, of the weight of the vacuum plus one on
+its rows. -/
 theorem isKHighest_fockRowHom_mvPolynomialMinor_of_isEvenPair
     (h₁ : IsKHighest (fockRowHom K ε ε') ε l ν₀ 1) (heven : ∀ i j, IsEvenPair ε ε' (r i, c j))
     (hl : ∀ a b, ε a = ε b → l b < l a → b ∈ Set.range r → a ∈ Set.range r) :
@@ -507,11 +521,12 @@ theorem isKHighest_fockRowHom_mvPolynomialMinor_of_isEvenPair
       sum_polynomialOperator_minor_eq_zero (fun h ↦ hlt.ne' (congrArg l h)) (hl a b hab hlt),
       mul_zero, add_zero]
 
-/-- **Minors of odd variables are `K`-highest for the rows.** Let the vacuum be `K`-highest of
-weight `ν₀`, and consider the minor of the matrix of variables on the rows `r` and the columns `c`
-whose variables are all odd. If its rows contain `b` whenever they contain `a`, for all `a`, `b`
-of one sign with `l b < l a`, then it is `K`-highest for the rows in the order of `l`, of the
-weight of the vacuum minus one on its rows. -/
+/-- *Minors of odd variables are {lean}`K`-highest for the rows.* Let the vacuum be
+{lean}`K`-highest of weight {lean}`ν₀`, and consider the minor of the matrix of variables on the
+rows {lean}`r` and the columns {lean}`c` whose variables are all odd. If its rows contain $`b`
+whenever they contain $`a`, for all $`a`, $`b` of one sign with $`l(b) < l(a)`, then it is
+{lean}`K`-highest for the rows in the order of {lean}`l`, of the weight of the vacuum minus one on
+its rows. -/
 theorem isKHighest_fockRowHom_mvPolynomialMinor_of_not_isEvenPair
     (h₁ : IsKHighest (fockRowHom K ε ε') ε l ν₀ 1) (hodd : ∀ i j, ¬IsEvenPair ε ε' (r i, c j))
     (hl : ∀ a b, ε a = ε b → l b < l a → a ∈ Set.range r → b ∈ Set.range r) :

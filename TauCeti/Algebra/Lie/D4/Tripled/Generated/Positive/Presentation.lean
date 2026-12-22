@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.Lie.D4.Tripled.Generated.Positive.Basic
 
+set_option doc.verso true
+
 /-!
 # Ambient coordinates for the positive tripled D₄ subgroup
 
@@ -15,12 +17,13 @@ identified with the quotient of the ambient general-linear coordinate algebra by
 kernel of the four positive root maps and the weight-torus map. This presentation permits
 scalar-extension comparisons without first identifying the full generated carriers.
 
-The construction uses `CommHopfAlgCat.comapOfSurjective_commonKernelHopfIdeal` and
-`CommHopfAlgCat.Hom.quotientIsoOfSurjective`.
+The construction uses
+{name (full := TauCeti.CommHopfAlgCat.comapOfSurjective_commonKernelHopfIdeal)}`CommHopfAlgCat.comapOfSurjective_commonKernelHopfIdeal`
+and {name}`CommHopfAlgCat.Hom.quotientIsoOfSurjective`.
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes*, §1.
+* B. Conrad, _Reductive Group Schemes_, §1.
 -/
 
 public section

@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.Diagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The centralizer of the short-root F₄ weight torus
@@ -17,25 +20,27 @@ zero-weight vectors are brackets of opposite short simple-root vectors. Since th
 preserves the bracket and each nonzero-weight line, it preserves these two lines separately.
 Thus the zero-weight block is diagonal too.
 
-The bracket argument works over every commutative `𝔽₂`-algebra, including nonreduced ones.
-The diagonal carrier points are the points of the weight torus, by
-`TauCeti.F4ShortRoot.PrimeField.range_weightTorusPoints_eq_comap_diagonalTorus`, so over an
-infinite field the weight torus is its own centralizer in the carrier points. No identification
-with the pinned simply connected group scheme of type `F₄` is asserted.
+The bracket argument works over every commutative $`\mathbb{F}_2`-algebra, including nonreduced
+ones. The diagonal carrier points are the points of the weight torus, by
+{name}`TauCeti.F4ShortRoot.PrimeField.range_weightTorusPoints_eq_comap_diagonalTorus`, so over an
+infinite field the weight torus is its own centralizer in the carrier points. No identification with
+the pinned simply connected group scheme of type $`F_4` is asserted.
 
 ## Main declarations
 
-* `mem_centralizer_range_weightTorusPoints_iff_isDiag`: over an infinite field, a carrier point
-  centralizes the weight torus exactly when its matrix is diagonal.
-* `centralizer_range_weightTorusPoints_eq_comap_diagonalTorus`: the subgroup form.
-* `centralizer_range_weightTorusPoints_eq_range`: over an infinite field, the weight torus is its
-  own centralizer.
+* {forward (full := TauCeti.F4ShortRoot.PrimeField.mem_centralizer_range_weightTorusPoints_iff_isDiag)}`mem_centralizer_range_weightTorusPoints_iff_isDiag`:
+  over an infinite field, a carrier point centralizes the weight torus exactly when its matrix is
+  diagonal.
+* {forward (full := TauCeti.F4ShortRoot.PrimeField.centralizer_range_weightTorusPoints_eq_comap_diagonalTorus)}`centralizer_range_weightTorusPoints_eq_comap_diagonalTorus`:
+  the subgroup form.
+* {forward (full := TauCeti.F4ShortRoot.PrimeField.centralizer_range_weightTorusPoints_eq_range)}`centralizer_range_weightTorusPoints_eq_range`:
+  over an infinite field, the weight torus is its own centralizer.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §16.1 and §26.3.
-* Character separation uses `TauCeti.weightChar_injective` from
-  `TauCeti.LinearAlgebra.Basis.DiagonalTorus.Basic`.
+* J. E. Humphreys, _Linear Algebraic Groups_, §16.1 and §26.3.
+* Character separation uses {name}`TauCeti.weightChar_injective` from
+  {module}`TauCeti.LinearAlgebra.Basis.DiagonalTorus.Basic`.
 -/
 
 public section
@@ -91,8 +96,9 @@ theorem mem_centralizer_range_weightTorusPoints_iff_isDiag (g : points k) :
   mem_centralizer_range_weightTorusPoints_iff_isDiag_of_weightChar_injective
     weightChar_injective g
 
-/-- Over an infinite field of characteristic two, the weight-torus centralizer is the inverse
-image of the ambient diagonal torus in `GL₂₆`. This does not identify it with the weight torus. -/
+/-- Over an infinite field of characteristic two, the weight-torus centralizer is the inverse image
+of the ambient diagonal torus in $`\operatorname{GL}_{26}`. This does not identify it with the
+weight torus. -/
 theorem centralizer_range_weightTorusPoints_eq_comap_diagonalTorus :
     Subgroup.centralizer (Set.range (weightTorusPoints k)) =
       (diagonalTorus k 26).comap (points k).subtype := by
@@ -101,8 +107,8 @@ theorem centralizer_range_weightTorusPoints_eq_comap_diagonalTorus :
     Subgroup.subtype_apply, mem_diagonalTorus_iff]
 
 variable (k) in
-/-- **Over an infinite field of characteristic two, the weight torus of the short-root carrier is
-its own centralizer** in the carrier points. -/
+/-- *Over an infinite field of characteristic two, the weight torus of the short-root carrier is
+its own centralizer* in the carrier points. -/
 theorem centralizer_range_weightTorusPoints_eq_range :
     Subgroup.centralizer ((weightTorusPoints k).range : Set (points k)) =
       (weightTorusPoints k).range := by

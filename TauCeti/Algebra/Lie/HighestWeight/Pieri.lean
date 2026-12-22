@@ -7,51 +7,56 @@ module
 
 public import TauCeti.Algebra.Lie.HighestWeight.Minuscule
 public import TauCeti.Algebra.Lie.HighestWeight.RacahSpeiser
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The minuscule Pieri rule
 
-Let `L` be a finite-dimensional Lie algebra with non-degenerate Killing form over an algebraically
-closed field of characteristic zero, `H` a Cartan subalgebra, and `b` a base of its root system.
+Let $`L` be a finite-dimensional Lie algebra with non-degenerate Killing form over an algebraically
+closed field of characteristic zero, $`H` a Cartan subalgebra, and $`b` a base of its root system.
 The Racah–Speiser formula is proved in
-`TauCeti/Algebra/Lie/HighestWeight/RacahSpeiser.lean`.
+{module}`TauCeti.Algebra.Lie.HighestWeight.RacahSpeiser`.
 
-When `μ` is **minuscule** (`TauCeti.IsMinuscule b μ`), no folding occurs: every `w ≠ 1` term in the
-Racah–Speiser sum vanishes
-(`TauCeti.genWeightSpace_irreducibleQuotient_sub_dotAction_eq_bot_of_isMinuscule_of_ne_one`).
-Indeed, if `τ = ν - w ⬝ λ` is a weight of `L(μ)`, then `τ` pairs with every simple coroot `αᵢ^∨`
-to an integer `z ≤ 1` (`TauCeti.IsMinuscule.le_one_of_apply_coroot_eq_intCast`). Because `ν` is
-dominant integral, `ν + ρ` pairs with `αᵢ^∨` in `1 + ℕ`, so the difference
-`w(λ + ρ) = w ⬝ λ + ρ = (ν + ρ) - τ` still takes a natural value on every simple coroot. Since
-`λ + ρ` is strictly dominant integral,
-`TauCeti.eq_one_of_forall_coroot'_smul_eq_natCast_of_forall_coroot'_eq_natCast_add_one`
-forces `w = 1`.
+When $`\mu` is *minuscule* ($`\operatorname{IsMinuscule}(b, \mu)`), no folding occurs: every
+$`w \ne 1` term in the Racah–Speiser sum vanishes
+({forward}`TauCeti.genWeightSpace_irreducibleQuotient_sub_dotAction_eq_bot_of_isMinuscule_of_ne_one`).
+Indeed, if $`\tau = \nu - w \cdot \lambda` is a weight of $`L(\mu)`, then $`\tau` pairs with every
+simple coroot $`\alpha_i^\vee` to an integer $`z \le 1`
+({name}`TauCeti.IsMinuscule.le_one_of_apply_coroot_eq_intCast`). Because $`\nu` is dominant
+integral, $`\nu + \rho` pairs with $`\alpha_i^\vee` in $`1 + \mathbb{N}`, so the difference
+$`w(\lambda + \rho) = w \cdot \lambda + \rho = (\nu + \rho) - \tau` still takes a natural value on
+every simple coroot. Since $`\lambda + \rho` is strictly dominant integral,
+{name}`TauCeti.eq_one_of_forall_coroot'_smul_eq_natCast_of_forall_coroot'_eq_natCast_add_one` forces
+$`w = 1`.
 
-Only the `w = 1` term therefore survives, and since every weight of a minuscule module has
-multiplicity one (`TauCeti.formalCharacter_coeff_irreducibleQuotient_eq_ite_of_isMinuscule`), the
-tensor multiplicity is `1` when `ν - λ` is a weight of `L(μ)` and `0` otherwise
-(`TauCeti.minuscule_pieri`). Dominance of `ν` is essential: for `sl₂` with `λ = 0` and `μ = ω` the
-fundamental weight, `ν = -ω` satisfies `-ω - 0 = -ω` being a weight of `L(ω)`, whereas
-`L(0) ⊗ L(ω) ≅ L(ω)` contains no copy of `L(-ω)`.
+Only the $`w = 1` term therefore survives, and since every weight of a minuscule module has
+multiplicity one ({name}`TauCeti.formalCharacter_coeff_irreducibleQuotient_eq_ite_of_isMinuscule`),
+the tensor multiplicity is $`1` when $`\nu - \lambda` is a weight of $`L(\mu)` and $`0` otherwise
+({forward}`TauCeti.minuscule_pieri`). Dominance of $`\nu` is essential: for $`sl_2` with
+$`\lambda = 0` and $`\mu = \omega` the fundamental weight, $`\nu = -\omega` satisfies
+$`-\omega - 0 = -\omega` being a weight of $`L(\omega)`, whereas
+$`L(0) \otimes L(\omega) \cong L(\omega)` contains no copy of $`L(-\omega)`.
 
 ## Main results
 
-* `TauCeti.genWeightSpace_irreducibleQuotient_sub_dotAction_eq_bot_of_isMinuscule_of_ne_one`:
-  for dominant integral `λ`, `ν` and minuscule `μ`, `ν - w ⬝ λ` is not a weight of `L(μ)` when
-  `w ≠ 1`, so every `w ≠ 1` term of the Racah–Speiser sum vanishes.
-* `TauCeti.tensorMultiplicity_eq_formalCharacter_coeff_sub_of_isMinuscule`: for dominant integral
-  `λ`, `ν` and minuscule `μ`, the tensor multiplicity `c^ν_{λμ}` is the weight multiplicity of
-  `ν - λ` in `L(μ)`.
-* `TauCeti.minuscule_pieri`: **the minuscule Pieri rule**, together with
-  `TauCeti.tensorMultiplicity_le_one_of_isMinuscule`,
-  `TauCeti.tensorMultiplicity_eq_one_iff_of_isMinuscule`, and
-  `TauCeti.tensorMultiplicity_eq_zero_iff_of_isMinuscule`.
+* {forward}`TauCeti.genWeightSpace_irreducibleQuotient_sub_dotAction_eq_bot_of_isMinuscule_of_ne_one`:
+  for dominant integral $`\lambda`, $`\nu` and minuscule $`\mu`, $`\nu - w \cdot \lambda` is not a
+  weight of $`L(\mu)` when $`w \ne 1`, so every $`w \ne 1` term of the Racah–Speiser sum vanishes.
+* {forward}`TauCeti.tensorMultiplicity_eq_formalCharacter_coeff_sub_of_isMinuscule`: for dominant
+  integral $`\lambda`, $`\nu` and minuscule $`\mu`, the tensor multiplicity $`c^{\nu}_{\lambda\mu}`
+  is the weight multiplicity of $`\nu - \lambda` in $`L(\mu)`.
+* {forward}`TauCeti.minuscule_pieri`: *the minuscule Pieri rule*, together with
+  {forward}`TauCeti.tensorMultiplicity_le_one_of_isMinuscule`,
+  {forward}`TauCeti.tensorMultiplicity_eq_one_iff_of_isMinuscule`, and
+  {forward}`TauCeti.tensorMultiplicity_eq_zero_iff_of_isMinuscule`.
 
 ## References
 
-* N. Bourbaki, *Groupes et algèbres de Lie*, Ch. VIII, §9, Exercise 2 (the Brauer–Klimyk formula
+* N. Bourbaki, _Groupes et algèbres de Lie_, Ch. VIII, §9, Exercise 2 (the Brauer–Klimyk formula
   and its specialization to minuscule weights).
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, Ch. VI, §24,
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, Ch. VI, §24,
   Exercise 9.
 -/
 
@@ -71,17 +76,18 @@ section MinusculePieri
 
 variable (b : (IsKilling.rootSystem H).Base)
 
-/-- **No nontrivial Weyl-group element contributes to the Racah–Speiser sum when `mu` is
-minuscule**: for dominant integral `lam` and `nu`, a minuscule weight `mu`, and `w ≠ 1`, the weight
-`nu - w ⬝ lam` is not a weight of `L(mu)`.
+/-- *No nontrivial Weyl-group element contributes to the Racah–Speiser sum when {lean}`mu` is
+minuscule*: for dominant integral {lean}`lam` and {lean}`nu`, a minuscule weight {lean}`mu`, and
+$`w \ne 1`, the weight $`\nu - w \cdot \lambda` is not a weight of $`L(\mu)`.
 
-If `τ = nu - w ⬝ lam` were a weight of `L(mu)`, it would pair with every simple coroot `αᵢ^∨` to an
-integer `z ≤ 1` (`TauCeti.IsMinuscule.le_one_of_apply_coroot_eq_intCast`). Since `nu` is dominant
-integral, `nu + ρ` pairs with `αᵢ^∨` to `n + 1` with `n : ℕ`, so
-`w • (lam + ρ) = w ⬝ lam + ρ = (nu + ρ) - τ` takes the natural value `n + 1 - z ≥ 0` on every
-simple coroot. Because `lam + ρ` is strictly dominant integral,
-`TauCeti.eq_one_of_forall_coroot'_smul_eq_natCast_of_forall_coroot'_eq_natCast_add_one` then forces
-`w = 1`. -/
+If $`\tau = \nu - w \cdot \lambda` were a weight of $`L(\mu)`, it would pair with every simple
+coroot $`\alpha_i^\vee` to an integer $`z \le 1`
+({name}`TauCeti.IsMinuscule.le_one_of_apply_coroot_eq_intCast`). Since {lean}`nu` is dominant
+integral, $`nu + \rho` pairs with $`\alpha_i^\vee` to $`n + 1` with $`n : \mathbb{N}`, so
+$`w \bullet (\lambda + \rho) = w \cdot \lambda + \rho = (\nu + \rho) - \tau` takes the natural value
+$`n + 1 - z \ge 0` on every simple coroot. Because $`\lambda + \rho` is strictly dominant integral,
+{name}`TauCeti.eq_one_of_forall_coroot'_smul_eq_natCast_of_forall_coroot'_eq_natCast_add_one` then
+forces $`w = 1`. -/
 theorem genWeightSpace_irreducibleQuotient_sub_dotAction_eq_bot_of_isMinuscule_of_ne_one
     {lam mu nu : Dual K H} (hlam : IsDominantIntegral b lam) (hmu : IsMinuscule b mu)
     (hnu : IsDominantIntegral b nu) {w : (IsKilling.rootSystem H).weylGroup} (hw : w ≠ 1) :
@@ -117,11 +123,11 @@ theorem genWeightSpace_irreducibleQuotient_sub_dotAction_eq_bot_of_isMinuscule_o
   exact hw (eq_one_of_forall_coroot'_smul_eq_natCast_of_forall_coroot'_eq_natCast_add_one
     hlamρ hwlamρ)
 
-/-- **For a minuscule weight `mu`, the tensor multiplicity `c^nu_{lam mu}` at dominant integral
-`lam` and `nu` is the weight multiplicity of `nu - lam` in `L(mu)`.** All `w ≠ 1` terms in the
-Racah–Speiser formula vanish by
-`TauCeti.genWeightSpace_irreducibleQuotient_sub_dotAction_eq_bot_of_isMinuscule_of_ne_one`,
-leaving only the `w = 1` term. -/
+/-- *For a minuscule weight {lean}`mu`, the tensor multiplicity $`c^{\nu}_{\lambda\mu}` at dominant
+integral {lean}`lam` and {lean}`nu` is the weight multiplicity of {lean}`nu - lam` in $`L(\mu)`.*
+All $`w \ne 1` terms in the Racah–Speiser formula vanish by
+{name}`TauCeti.genWeightSpace_irreducibleQuotient_sub_dotAction_eq_bot_of_isMinuscule_of_ne_one`,
+leaving only the $`w = 1` term. -/
 theorem tensorMultiplicity_eq_formalCharacter_coeff_sub_of_isMinuscule
     {lam mu nu : Dual K H} (hlam : IsDominantIntegral b lam) (hmu : IsMinuscule b mu)
     (hnu : IsDominantIntegral b nu) :
@@ -145,12 +151,13 @@ theorem tensorMultiplicity_eq_formalCharacter_coeff_sub_of_isMinuscule
 
 attribute [local instance] Classical.propDecidable
 
-/-- **The minuscule Pieri rule**: for dominant integral `lam`, minuscule `mu`, and dominant integral
-`nu`, the tensor multiplicity of `L(nu)` in `L(lam) ⊗ L(mu)` is `1` when `nu - lam` is a weight of
-`L(mu)` and `0` otherwise.
+/-- *The minuscule Pieri rule*: for dominant integral {lean}`lam`, minuscule {lean}`mu`, and
+dominant integral {lean}`nu`, the tensor multiplicity of $`L(\nu)` in $`L(\lambda) \otimes L(\mu)`
+is $`1` when {lean}`nu - lam` is a weight of $`L(\mu)` and $`0` otherwise.
 
-In particular `L(lam) ⊗ L(mu)` is multiplicity-free, decomposing into the direct sum of those
-`L(lam + τ)` for which `τ` is a weight of `L(mu)` and `lam + τ` is dominant integral. -/
+In particular $`L(\lambda) \otimes L(\mu)` is multiplicity-free, decomposing into the direct sum of
+those $`L(\lambda + \tau)` for which $`\tau` is a weight of $`L(\mu)` and $`\lambda + \tau` is
+dominant integral. -/
 theorem minuscule_pieri {lam mu : Dual K H} (hlam : IsDominantIntegral b lam)
     (hmu : IsMinuscule b mu) (nu : Dual K H) (hnu : IsDominantIntegral b nu) :
     tensorMultiplicity b lam mu nu =
@@ -163,9 +170,9 @@ theorem minuscule_pieri {lam mu : Dual K H} (hlam : IsDominantIntegral b lam)
       (fun _ ↦ hmu.exists_weylGroup_smul_eq) (nu - lam)] at h
   split_ifs at h ⊢ <;> exact_mod_cast h
 
-/-- **A tensor product with a minuscule module is multiplicity-free**: for dominant integral `lam`
-and minuscule `mu`, every irreducible `L(nu)` occurs with multiplicity at most `1` in
-`L(lam) ⊗ L(mu)`. -/
+/-- *A tensor product with a minuscule module is multiplicity-free*: for dominant integral
+{lean}`lam` and minuscule {lean}`mu`, every irreducible $`L(\nu)` occurs with multiplicity at most
+$`1` in $`L(\lambda) \otimes L(\mu)`. -/
 theorem tensorMultiplicity_le_one_of_isMinuscule {lam mu : Dual K H}
     (hlam : IsDominantIntegral b lam) (hmu : IsMinuscule b mu) (nu : Dual K H) :
     tensorMultiplicity b lam mu nu ≤ 1 := by
@@ -178,8 +185,9 @@ theorem tensorMultiplicity_le_one_of_isMinuscule {lam mu : Dual K H}
       isotypicMultiplicity_irreducibleQuotient_eq_zero_of_not_isDominantIntegral hnu]
     omega
 
-/-- For dominant integral `lam` and `nu` and minuscule `mu`, `L(nu)` occurs in `L(lam) ⊗ L(mu)`
-with multiplicity `1` exactly when `nu - lam` is a weight of `L(mu)`. -/
+/-- For dominant integral {lean}`lam` and {lean}`nu` and minuscule {lean}`mu`, $`L(\nu)` occurs in
+$`L(\lambda) \otimes L(\mu)` with multiplicity $`1` exactly when {lean}`nu - lam` is a weight of
+$`L(\mu)`. -/
 theorem tensorMultiplicity_eq_one_iff_of_isMinuscule {lam mu nu : Dual K H}
     (hlam : IsDominantIntegral b lam) (hmu : IsMinuscule b mu) (hnu : IsDominantIntegral b nu) :
     tensorMultiplicity b lam mu nu = 1 ↔
@@ -187,8 +195,8 @@ theorem tensorMultiplicity_eq_one_iff_of_isMinuscule {lam mu nu : Dual K H}
   rw [minuscule_pieri b hlam hmu nu hnu]
   split_ifs with h <;> simp [h]
 
-/-- For dominant integral `lam` and `nu` and minuscule `mu`, `L(nu)` does not occur in
-`L(lam) ⊗ L(mu)` exactly when `nu - lam` is not a weight of `L(mu)`. -/
+/-- For dominant integral {lean}`lam` and {lean}`nu` and minuscule {lean}`mu`, $`L(\nu)` does not
+occur in $`L(\lambda) \otimes L(\mu)` exactly when {lean}`nu - lam` is not a weight of $`L(\mu)`. -/
 theorem tensorMultiplicity_eq_zero_iff_of_isMinuscule {lam mu nu : Dual K H}
     (hlam : IsDominantIntegral b lam) (hmu : IsMinuscule b mu) (hnu : IsDominantIntegral b nu) :
     tensorMultiplicity b lam mu nu = 0 ↔

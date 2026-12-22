@@ -11,22 +11,25 @@ import Mathlib.Algebra.Lie.OfAssociative
 import Mathlib.GroupTheory.Perm.Fin
 import Mathlib.GroupTheory.Perm.Sign
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Column alternation of quantum minors
 
-A family `E` satisfies the matrix-unit relations when its ring commutators are those of the
-general linear matrix units (`Matrix.HasMatrixUnitLieRelations`). The matrix units themselves
-satisfy them, and so does every image of such a family under a map carrying ring commutators to
-ring commutators, such as a ring homomorphism.
+A family $`E` satisfies the matrix-unit relations when its ring commutators are those of the general
+linear matrix units ({forward}`Matrix.HasMatrixUnitLieRelations`). The matrix units themselves
+satisfy them, and so does every image of such a family under a map carrying ring commutators to ring
+commutators, such as a ring homomorphism.
 
 The matrix-unit relations give an exchange identity for the two factors at consecutive
 spectral parameters. Pairing the Leibniz terms that swap the two selected rows makes the
 quantum minor alternating in its column tuple as well as in its row tuple. In particular,
 a repeated column kills the minor, without an assumption on the characteristic.
 
-See A. Molev, M. Nazarov and G. Olshanski, *Yangians and classical Lie algebras*, §2,
-and L. Alpöge's `Formalism.REAL.QSkewRow` for the column alternation identity.
+See A. Molev, M. Nazarov and G. Olshanski, _Yangians and classical Lie algebras_, §2,
+and L. Alpöge's formalization Formalism.REAL.QSkewRow for the column alternation identity.
 -/
 
 public section
@@ -38,7 +41,7 @@ open Equiv Equiv.Perm
 variable {ι K A : Type*} [DecidableEq ι] [CommRing K] [Ring A] [Algebra K A]
 
 /-- A family of elements whose ring commutators are those of the general linear matrix units:
-`E a b * E c d - E c d * E a b = δ_{bc} E a d - δ_{da} E c b`. -/
+$`E(a, b) \cdot E(c, d) - E(c, d) \cdot E(a, b) = \delta_{bc}(E, a, d) - \delta_{da}(E, c, b)`. -/
 def HasMatrixUnitLieRelations (E : Matrix ι ι A) : Prop :=
   ∀ a b c d, E a b * E c d - E c d * E a b =
     (if b = c then E a d else 0) - (if d = a then E c b else 0)
@@ -49,15 +52,16 @@ theorem hasMatrixUnitLieRelations_iff {E : Matrix ι ι A} : E.HasMatrixUnitLieR
       (if b = c then E a d else 0) - (if d = a then E c b else 0) :=
   (Iff.rfl)
 
-/-- A family multiplying like matrix units, `E i j * E k l = δ_{jk} E i l`, satisfies the
-matrix-unit relations. -/
+/-- A family multiplying like matrix units, $`E(i, j) \cdot E(k, l) = \delta_{jk}(E, i, l)`,
+satisfies the matrix-unit relations. -/
 theorem HasMatrixUnitLieRelations.of_mul_eq_ite {E : Matrix ι ι A}
     (h : ∀ i j k l, E i j * E k l = if j = k then E i l else 0) :
     E.HasMatrixUnitLieRelations := by
   intro a b c d
   rw [h a b c d, h c d a b]
 
-/-- The matrix units `single i j 1` satisfy the matrix-unit relations. -/
+/-- The matrix units {lean}`fun i j ↦ (single i j 1 : Matrix ι ι R)` satisfy the matrix-unit
+relations. -/
 theorem hasMatrixUnitLieRelations_single [Fintype ι] (R : Type*) [Ring R] :
     HasMatrixUnitLieRelations (of fun i j ↦ (single i j 1 : Matrix ι ι R)) := by
   refine .of_mul_eq_ite fun a b c d ↦ ?_
@@ -68,7 +72,7 @@ theorem hasMatrixUnitLieRelations_single [Fintype ι] (R : Type*) [Ring R] :
   · exact single_mul_single_of_ne (h := h) ..
 
 /-- The matrix-unit relations pass to the image under any additive map carrying ring commutators
-to ring commutators, such as the map of `𝔤𝔩ₙ` into its universal enveloping algebra. -/
+to ring commutators, such as the map of $`\mathfrak{gl}_n` into its universal enveloping algebra. -/
 theorem HasMatrixUnitLieRelations.map_of_commutator {B F : Type*} [Ring B] [FunLike F A B]
     [AddMonoidHomClass F A B] {E : Matrix ι ι A} (hE : E.HasMatrixUnitLieRelations) (f : F)
     (hf : ∀ x y, f (x * y - y * x) = f x * f y - f y * f x) :
@@ -93,8 +97,8 @@ theorem HasMatrixUnitLieRelations.neg_transpose {E : Matrix ι ι A}
   simp only [eq_comm (a := a) (b := d), eq_comm (a := c) (b := b)]
   split_ifs <;> simp [sub_eq_add_neg, add_comm]
 
-/-- Adding a diagonal with constant entry `c` preserves the matrix-unit relations when `c`
-commutes with each generator. -/
+/-- Adding a diagonal with constant entry {lean}`c` preserves the matrix-unit relations when
+{lean}`c` commutes with each generator. -/
 theorem HasMatrixUnitLieRelations.add_diagonal {E : Matrix ι ι A}
     (hE : E.HasMatrixUnitLieRelations) (c : A) (hc : ∀ i j, Commute (E i j) c) :
     (E + diagonal (fun _ ↦ c)).HasMatrixUnitLieRelations := by
@@ -201,7 +205,7 @@ private theorem quantumMinor_comp_swap_right (E : Matrix ι ι A)
         sign_swap i.castSucc_lt_succ.ne]
       simp [Units.smul_def]
 
-/-- Moving column `i` to the end of the tuple multiplies the minor by `(-1)^(n - i)`. -/
+/-- Moving column {lean}`i` to the end of the tuple multiplies the minor by $`(-1)^{n - i}`. -/
 theorem quantumMinor_snoc_removeNth_right (E : Matrix ι ι A)
     (hE : E.HasMatrixUnitLieRelations) (u : K) {n : ℕ} (a b : Fin (n + 1) → ι)
     (i : Fin (n + 1)) :

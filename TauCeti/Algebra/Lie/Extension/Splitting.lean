@@ -7,32 +7,37 @@ module
 
 public import TauCeti.Algebra.Lie.Extension.Topology
 public import TauCeti.Topology.Algebra.Module.LinearTopology.Splitting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cocycle models of split topological extensions
 
-This file builds on `LieAlgebra.Extension.ofTwoCocycleEquiv` from
-`TauCeti.Algebra.Lie.Extension.Basic`, the algebraic comparison sending `(x, m)` to
-`s x + incl m` for a linear section of a Lie algebra extension with abelian kernel.
+This file builds on {name}`LieAlgebra.Extension.ofTwoCocycleEquiv` from
+{module}`TauCeti.Algebra.Lie.Extension.Basic`, the algebraic comparison sending $`(x, m)` to
+$`s(x) + \operatorname{incl}(m)` for a linear section of a Lie algebra extension with abelian
+kernel.
 
 For a continuous section and projection with discrete kernel,
-`LieAlgebra.Extension.continuous_ofTwoCocycleEquiv` and
-`LieAlgebra.Extension.continuous_ofTwoCocycleEquiv_symm` prove continuity in both directions
-for the discrete-coefficient topology on the cocycle model.
-`LieAlgebra.Extension.ofTwoCocycleContinuousLinearEquiv` bundles the continuous linear
+{forward}`LieAlgebra.Extension.continuous_ofTwoCocycleEquiv` and
+{forward}`LieAlgebra.Extension.continuous_ofTwoCocycleEquiv_symm` prove continuity in both
+directions for the discrete-coefficient topology on the cocycle model.
+{forward}`LieAlgebra.Extension.ofTwoCocycleContinuousLinearEquiv` bundles the continuous linear
 comparison. With a continuous bracket,
-`LieAlgebra.Extension.twoCocycleOf_mem_continuousTwoCocycle` proves continuity of the native
-cocycle. Finally, `LieAlgebra.Extension.exists_continuous_cocycleModel` supplies continuous
-cocycle models for strict surjections from linearly topologized vector spaces with abelian
-discrete kernel and jointly continuous bracket. This permits continuous cocycle classification
-to be applied to actual extensions, not only to extensions already presented as sheared products.
+{forward}`LieAlgebra.Extension.twoCocycleOf_mem_continuousTwoCocycle` proves continuity of the
+native cocycle. Finally, {forward}`LieAlgebra.Extension.exists_continuous_cocycleModel` supplies
+continuous cocycle models for strict surjections from linearly topologized vector spaces with
+abelian discrete kernel and jointly continuous bracket. This permits continuous cocycle
+classification to be applied to actual extensions, not only to extensions already presented as
+sheared products.
 
 The cocycle and its induced module structure are consumed directly from Mathlib's
-`Algebra.Lie.Extension`; no alternate cocycle or sign convention is introduced.
+{module}`Mathlib.Algebra.Lie.Extension`; no alternate cocycle or sign convention is introduced.
 
 ## References
 
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, §1.3, for continuous
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, §1.3, for continuous
   cocycle models of extensions of formal loop algebras by discrete kernels.
 -/
 
@@ -56,7 +61,7 @@ variable [TopologicalSpace L] [TopologicalSpace E.L] [IsTopologicalAddGroup E.L]
 
 omit [IsLieAbelian M] in
 /-- The kernel coordinate of a continuous splitting is locally constant when the kernel
-is discrete. No topology on the coefficient type `M` is required. -/
+is discrete. No topology on the coefficient type {lean}`M` is required. -/
 theorem isLocallyConstant_splittingCoordinate (hp : Continuous E.proj) (hsc : Continuous s) :
     IsLocallyConstant (E.splittingCoordinate hs) := by
   have hd : Continuous (fun x : E.L ↦
@@ -97,7 +102,7 @@ theorem continuous_ofTwoCocycleEquiv_symm (hp : Continuous E.proj) (hsc : Contin
 
 /-- The linear comparison of a continuously split extension with discrete kernel and its
 native cocycle model is a continuous linear equivalence. Its underlying map is a Lie
-equivalence, `ofTwoCocycleEquiv`. -/
+equivalence, {name}`ofTwoCocycleEquiv`. -/
 def ofTwoCocycleContinuousLinearEquiv (hp : Continuous E.proj) (hsc : Continuous s) :
     letI := E.ringModuleOf
     letI := E.lieModuleOf
@@ -156,7 +161,7 @@ variable {K L M : Type*} [Field K] [LieRing L] [LieAlgebra K L]
 /-- Every strict topological extension with abelian discrete kernel and linearly topologized
 middle term with jointly continuous bracket has a continuous cocycle model. The comparison
 is a homeomorphism, is over the identity on the quotient, and identifies the inclusion of
-the given kernel with `(0, m)`. No finite-dimensionality or completeness hypothesis is required. -/
+the given kernel with $`(0, m)`. No finite-dimensionality or completeness hypothesis is required. -/
 theorem exists_continuous_cocycleModel
     (hq : IsQuotientMap E.proj) (hb : Continuous fun p : E.L × E.L ↦ ⁅p.1, p.2⁆) :
     letI := E.ringModuleOf

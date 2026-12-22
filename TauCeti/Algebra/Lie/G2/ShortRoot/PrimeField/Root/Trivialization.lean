@@ -6,34 +6,37 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Root.Simple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Intrinsic simple-root trivializations of the short-root G₂ carrier
 
 The intrinsic simple roots determined by the split maximal torus and the positive subgroup of the
-short-root type-`G₂` carrier over `𝔽₃` are canonically trivialized by the differentials of the two
-numbered raising root subgroups. The equivalence from Bourbaki nodes to intrinsic simple roots
-transports the existing one-dimensional root-space calculations to every root in the intrinsic
+short-root type-$`G_2` carrier over $`\mathbb{F}_3` are canonically trivialized by the differentials
+of the two numbered raising root subgroups. The equivalence from Bourbaki nodes to intrinsic simple
+roots transports the existing one-dimensional root-space calculations to every root in the intrinsic
 indexing type.
 
 This is the root-vector datum used by a pinning: each scalar parametrizes the corresponding simple
-root space, and the scalar `1` is the normalized differential of the numbered root subgroup. The
+root space, and the scalar $`1` is the normalized differential of the numbered root subgroup. The
 construction depends only on the chosen torus and positive subgroup; maximality of the positive
 subgroup is a separate property.
 
 ## Main declarations
 
-* `TauCeti.G2ShortRoot.PrimeField.adjointWeightSpace_intrinsicSimpleRoot_eq_span`: every intrinsic
-  simple-root space is the line spanned by its numbered root vector.
-* `TauCeti.G2ShortRoot.PrimeField.intrinsicSimpleRootSpaceEquiv`: the trivialization of every
-  intrinsic simple-root space.
-* `TauCeti.G2ShortRoot.PrimeField.intrinsicSimpleRootSpaceEquiv_apply_coe`: its value in the
-  ambient tangent space is the corresponding scalar multiple of the numbered root vector.
+* {forward}`TauCeti.G2ShortRoot.PrimeField.adjointWeightSpace_intrinsicSimpleRoot_eq_span`: every
+  intrinsic simple-root space is the line spanned by its numbered root vector.
+* {forward}`TauCeti.G2ShortRoot.PrimeField.intrinsicSimpleRootSpaceEquiv`: the trivialization of
+  every intrinsic simple-root space.
+* {forward}`TauCeti.G2ShortRoot.PrimeField.intrinsicSimpleRootSpaceEquiv_apply_coe`: its value in
+  the ambient tangent space is the corresponding scalar multiple of the numbered root vector.
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
-* J. S. Milne, *Algebraic Groups* (2017), §21.1.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §21.1.
 -/
 
 public section
@@ -44,7 +47,7 @@ open DynkinType
 
 noncomputable section
 
-/-- **Every intrinsic simple-root space is the line spanned by its numbered root vector.** The
+/-- *Every intrinsic simple-root space is the line spanned by its numbered root vector.* The
 numbered vector is selected through the equivalence between Bourbaki nodes and intrinsic simple
 roots. -/
 theorem adjointWeightSpace_intrinsicSimpleRoot_eq_span
@@ -60,7 +63,7 @@ theorem adjointWeightSpace_intrinsicSimpleRoot_eq_span
   exact adjointWeightSpace_simpleRootCharacter_eq_span i
 
 /-- The normalized trivialization of an intrinsic simple-root space. Through
-`simpleRootCharacterEquiv`, the scalar `1` is sent to the tangent vector of the corresponding
+{name}`simpleRootCharacterEquiv`, the scalar $`1` is sent to the tangent vector of the corresponding
 numbered raising root subgroup. -/
 def intrinsicSimpleRootSpaceEquiv
     (α : {α // splitMaximalTorus.IsSimpleRoot positiveDefiningIdeal α}) :

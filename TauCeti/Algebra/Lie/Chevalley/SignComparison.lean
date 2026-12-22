@@ -11,36 +11,40 @@ public import TauCeti.LinearAlgebra.RootSystem.ExtraspecialPair
 import TauCeti.LinearAlgebra.RootSystem.Base.Integral
 import TauCeti.LinearAlgebra.RootSystem.PairingInvariance
 import TauCeti.LinearAlgebra.RootSystem.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparison of Chevalley constants up to signs
 
-Let `P` be a finite integral root datum. A table `c : P.ChevalleyConstants` is determined by the
-signs of its entries on the extraspecial pairs of positive roots, and any two tables differ by a
-sign twist `RootPairing.ChevalleyConstants.twist`. For a base of `P`, the values of the twisting
-signs on the simple roots can be prescribed, and they determine all the other signs. So the integral
-Lie algebra `RootPairing.ChevalleyLieAlgebra` does not depend on the table, up to an isomorphism
-that is the identity on the cocharacter lattice `Y` and multiplies each root vector by a sign.
+Let $`P` be a finite integral root datum. A table $`c`, a {name}`RootPairing.ChevalleyConstants` of
+$`P`, is determined by the signs of its entries on the extraspecial pairs of positive roots, and any
+two tables differ by a sign twist {name}`RootPairing.ChevalleyConstants.twist`. For a base of $`P`,
+the values of the twisting signs on the simple roots can be prescribed, and they determine all the
+other signs. So the integral Lie algebra {name}`RootPairing.ChevalleyLieAlgebra` does not depend on
+the table, up to an isomorphism that is the identity on the cocharacter lattice $`Y` and multiplies
+each root vector by a sign.
 
-The datum need not be irreducible, and the coroots need not span `Y`.
+The datum need not be irreducible, and the coroots need not span $`Y`.
 
 ## Main results
 
-* `RootPairing.ChevalleyConstants.ext_of_forall_exists_root_eq_add`: two tables are equal if every
-  positive root that is not simple is a sum of two positive roots on which they agree.
-* `RootPairing.ChevalleyConstants.ext_of_isExtraspecialPair`: two tables that agree on the
+* {forward}`RootPairing.ChevalleyConstants.ext_of_forall_exists_root_eq_add`: two tables are equal
+  if every positive root that is not simple is a sum of two positive roots on which they agree.
+* {forward}`RootPairing.ChevalleyConstants.ext_of_isExtraspecialPair`: two tables that agree on the
   extraspecial pairs are equal.
-* `RootPairing.ChevalleyConstants.existsUnique_eq_twist`: two tables differ by a unique sign twist
-  with prescribed values on the simple roots.
-* `RootPairing.ChevalleyLieAlgebra.exists_eq_twist_iff_exists_lieEquiv`: sign twists are the same as
-  isomorphisms that fix `Y` and multiply the root vectors by signs.
-* `RootPairing.ChevalleyLieAlgebra.exists_lieEquiv`: the Lie algebras of two tables are isomorphic
-  in this way.
+* {forward}`RootPairing.ChevalleyConstants.existsUnique_eq_twist`: two tables differ by a unique
+  sign twist with prescribed values on the simple roots.
+* {forward}`RootPairing.ChevalleyLieAlgebra.exists_eq_twist_iff_exists_lieEquiv`: sign twists are
+  the same as isomorphisms that fix $`Y` and multiply the root vectors by signs.
+* {forward}`RootPairing.ChevalleyLieAlgebra.exists_lieEquiv`: the Lie algebras of two tables are
+  isomorphic in this way.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §4.2.
-* C. Chevalley, *Sur certains groupes simples*, Tohoku Math. J. (2) **7** (1955), 14--66.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.2.
+* C. Chevalley, _Sur certains groupes simples_, Tohoku Math. J. (2) *7* (1955), 14--66.
 -/
 
 public section
@@ -89,8 +93,8 @@ private theorem structConst_eq_of_add_add_eq_zero (h0 : P.root i + P.root j + P.
   rw [h] at e₁
   linear_combination (norm := module) e₁ - e₂
 
-/-- If two tables agree on the positive pairs whose sum has height less than `n`, then they agree on
-all pairs of roots of absolute height less than `n` whose sum is such a root. -/
+/-- If two tables agree on the positive pairs whose sum has height less than {lean}`n`, then they
+agree on all pairs of roots of absolute height less than {lean}`n` whose sum is such a root. -/
 private theorem structConst_eq_of_natAbs_height_lt (b : P.Base) {n : ℕ}
     (hpos : ∀ i j k, b.IsPos i → b.IsPos j → P.root k = P.root i + P.root j →
       (b.height k).natAbs < n → c₁.structConst i j = c₂.structConst i j)
@@ -122,8 +126,9 @@ private theorem structConst_eq_of_natAbs_height_lt (b : P.Base) {n : ℕ}
   · exact structConst_eq_of_reflectionPerm <| hpos _ _ _ hin hjn
       (root_reflectionPerm_self_eq_add_of_root_eq_add h) (by rwa [hneg])
 
-/-- The induction step: agreement below the height of a positive root `αₖ = αᵢ + αⱼ = αᵣ + αₛ`
-and on `(r, s)` gives agreement on `(i, j)`. -/
+/-- The induction step: agreement below the height of a positive root
+$`\alpha_k = \alpha_i + \alpha_j = \alpha_r + \alpha_s` and on $`(r, s)` gives agreement on
+$`(i, j)`. -/
 private theorem structConst_eq_of_root_add_eq (b : P.Base) {r s : ι}
     (hlow : ∀ i j m, b.IsPos i → b.IsPos j → P.root m = P.root i + P.root j →
       (b.height m).natAbs < (b.height k).natAbs → c₁.structConst i j = c₂.structConst i j)
@@ -157,7 +162,7 @@ private theorem structConst_eq_of_root_add_eq (b : P.Base) {r s : ι}
   exact structConst_eq_swap <| structConst_eq_of_reflectionPerm <|
     structConst_eq_of_add_add_eq_zero (by simp [hij]) hk'
 
-/-- **Chevalley constants are determined by one decomposition of each positive root.** Two tables
+/-- *Chevalley constants are determined by one decomposition of each positive root.* Two tables
 are equal if every positive root that is not simple is a sum of two positive roots on which they
 agree. -/
 theorem ext_of_forall_exists_root_eq_add (b : P.Base)
@@ -177,7 +182,7 @@ theorem ext_of_forall_exists_root_eq_add (b : P.Base)
     (n := (b.height i).natAbs + (b.height j).natAbs + (b.height k).natAbs + 1)
     (hpos _) (by lia) (by lia) (by lia) hk
 
-/-- **Chevalley constants are determined by the extraspecial pairs**, for every linear order on the
+/-- *Chevalley constants are determined by the extraspecial pairs*, for every linear order on the
 root indices. -/
 theorem ext_of_isExtraspecialPair [LinearOrder ι] (b : P.Base)
     (h : ∀ i j, TauCeti.IsExtraspecialPair P b i j → c₁.structConst i j = c₂.structConst i j) :
@@ -196,8 +201,9 @@ section Twist
 variable (c c' : P.ChevalleyConstants)
 
 omit [Finite ι] in
-/-- Signs on the simple roots extend along a chosen decomposition `(L k, R k)` of each other
-positive root `k`, with prescribed correction `t k`, to opposition-invariant signs on all roots. -/
+/-- Signs on the simple roots extend along a chosen decomposition $`(L(k), R(k))` of each other
+positive root $`k`, with prescribed correction $`t(k)`, to opposition-invariant signs on all roots.
+-/
 private theorem exists_signs (b : P.Base) (ε : b.support → ℤˣ) {L R : ι → ι} (t : ι → ℤˣ)
     (hL : ∀ k, b.IsPos k → k ∉ b.support → b.IsPos (L k))
     (hR : ∀ k, b.IsPos k → k ∉ b.support → b.IsPos (R k))
@@ -246,8 +252,8 @@ theorem eq_of_twist_eq_twist (b : P.Base) {s s' : ι → ℤˣ}
   | h₁ i hi => exact (hiff i).mpr (hb i hi)
   | h₂ i j k hk hi hj => rw [hmul i j k hk, hi, (hiff j).mpr (hb j hj), one_mul]
 
-/-- **Two tables of Chevalley constants differ by a unique sign twist with prescribed values on the
-simple roots.** -/
+/-- *Two tables of Chevalley constants differ by a unique sign twist with prescribed values on the
+simple roots.* -/
 theorem existsUnique_eq_twist (b : P.Base) (ε : b.support → ℤˣ) :
     ∃! s : ι → ℤˣ, (∀ i : b.support, s i = ε i) ∧ ∃ hs, c' = c.twist s hs := by
   have hdec (k : ι) : ∃ i j, b.IsPos k → k ∉ b.support →
@@ -278,7 +284,7 @@ theorem existsUnique_eq_twist (b : P.Base) (ε : b.support → ℤˣ) :
   exact ⟨s, ⟨hε, hs, h⟩, fun s' ⟨hε', hs', h'⟩ ↦ c.eq_of_twist_eq_twist b hs' hs
     (h'.symm.trans h) fun i hi ↦ (hε' ⟨i, hi⟩).trans (hε ⟨i, hi⟩).symm⟩
 
-/-- **Two tables of Chevalley constants on one root datum differ by a sign twist.** -/
+/-- *Two tables of Chevalley constants on one root datum differ by a sign twist.* -/
 theorem exists_eq_twist [Module.Finite ℤ Y] : ∃ (s : ι → ℤˣ) (hs : _), c' = c.twist s hs := by
   have := c.isReduced
   obtain ⟨b⟩ := P.nonempty_base_int
@@ -295,7 +301,7 @@ namespace ChevalleyLieAlgebra
 
 variable (c c' : P.ChevalleyConstants)
 
-/-- **Sign twists are the isomorphisms that fix `Y` and multiply the root vectors by signs.** -/
+/-- *Sign twists are the isomorphisms that fix {lean}`Y` and multiply the root vectors by signs.* -/
 theorem exists_eq_twist_iff_exists_lieEquiv (s : ι → ℤˣ) :
     (∃ hs, c' = c.twist s hs) ↔ ∃ e : ChevalleyLieAlgebra c ≃ₗ⁅ℤ⁆ ChevalleyLieAlgebra c',
       (∀ y, e (cartan c y) = cartan c' y) ∧ ∀ i, e (root c i) = (s i : ℤ) • root c' i := by
@@ -326,9 +332,9 @@ theorem exists_eq_twist_iff_exists_lieEquiv (s : ι → ℤˣ) :
     linear_combination (s i * s j : ℤ) * h' - (c'.structConst i j * s j * s j : ℤ) * hi -
       c'.structConst i j * hj
 
-/-- **The integral Chevalley Lie algebra is independent of the choice of the constants**, up to an
-isomorphism that is the identity on `Y` and sends each root vector to itself up to a sign. The signs
-on the simple roots can be prescribed, and they determine the other signs. -/
+/-- *The integral Chevalley Lie algebra is independent of the choice of the constants*, up to an
+isomorphism that is the identity on {lean}`Y` and sends each root vector to itself up to a sign. The
+signs on the simple roots can be prescribed, and they determine the other signs. -/
 theorem existsUnique_exists_lieEquiv (b : P.Base) (ε : b.support → ℤˣ) :
     ∃! s : ι → ℤˣ, (∀ i : b.support, s i = ε i) ∧
       ∃ e : ChevalleyLieAlgebra c ≃ₗ⁅ℤ⁆ ChevalleyLieAlgebra c',
@@ -336,7 +342,7 @@ theorem existsUnique_exists_lieEquiv (b : P.Base) (ε : b.support → ℤˣ) :
   simpa only [exists_eq_twist_iff_exists_lieEquiv] using c.existsUnique_eq_twist c' b ε
 
 /-- The integral Chevalley Lie algebras of two tables of Chevalley constants are isomorphic by a map
-that is the identity on `Y` and sends each root vector to itself up to an opposition-invariant
+that is the identity on {lean}`Y` and sends each root vector to itself up to an opposition-invariant
 sign. -/
 theorem exists_lieEquiv [Module.Finite ℤ Y] :
     ∃ (s : ι → ℤˣ) (e : ChevalleyLieAlgebra c ≃ₗ⁅ℤ⁆ ChevalleyLieAlgebra c'),

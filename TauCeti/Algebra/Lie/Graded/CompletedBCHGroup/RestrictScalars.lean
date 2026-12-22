@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Lie.Graded.CompletedBCHGroup
 public import TauCeti.Algebra.Lie.Graded.RestrictScalars
 
+set_option doc.verso true
+
 /-!
 # Scalar restriction of completed BCH groups
 
@@ -17,14 +19,19 @@ exponential of the class of the same representative in the original quotient. Th
 form an isomorphism of towers. They identify the degree filtrations and commute with maps
 induced by graded Lie homomorphisms, including maps whose source and target cutoffs differ.
 
-The construction uses `TauCeti.PositiveDegrees.truncatedRestrictScalarsEquiv` on the finite
-Lie quotients and `TauCeti.CompletedGroup.congr` on the compatible families. It preserves
-finite support at every cutoff, commutes with ordered products, and composes along scalar
-towers. The original comparison follows `Mei/Algebra/Lie/BCH/RestrictScalars.lean` at
-`b8e87a259d4a511370e5f8365cc9bc604614d979`. The finite-support and tower results follow
-`Mei/Algebra/Lie/Graded/CompletedBCHGroup/RestrictScalars.lean` in
-[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei) at
-`89e818a8131530bb5a695081c1a5b01653ff6fea` (Apache 2.0).
+The construction uses {name}`TauCeti.PositiveDegrees.truncatedRestrictScalarsEquiv` on the finite
+Lie quotients and {name}`TauCeti.CompletedGroup.congr` on the compatible families. It preserves
+finite support at every cutoff, commutes with ordered products, and composes along scalar towers.
+The original comparison follows
+[Mei/Algebra/Lie/BCH/RestrictScalars.lean](https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Algebra/Lie/BCH/RestrictScalars.lean)
+at [b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2]. The finite-support and tower results
+follow
+[Mei/Algebra/Lie/Graded/CompletedBCHGroup/RestrictScalars.lean](https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8131530bb5a695081c1a5b01653ff6fea/Mei/Algebra/Lie/Graded/CompletedBCHGroup/RestrictScalars.lean)
+in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei) at
+[89e818a8131530bb5a695081c1a5b01653ff6fea][Mei-89e818a] (Apache 2.0).
+
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
+[Mei-89e818a]: https://github.com/yuma-mizuno-lean/Mei/tree/89e818a8131530bb5a695081c1a5b01653ff6fea
 -/
 
 public section
@@ -217,7 +224,8 @@ theorem completedBCHRestrictScalarsTransEquiv_symm_apply (x : d.completedBCHGrou
         ((d.completedBCHRestrictScalarsEquiv (R := T) ℒ).symm
           (d.completedBCHRestrictScalarsEquiv (R := R) ℒ x)) := (rfl)
 
-/-- Projecting the completed tower comparison to order `k` gives the truncated tower comparison. -/
+/-- Projecting the completed tower comparison to order {lean}`k` gives the truncated tower
+comparison. -/
 @[simp↓]
 theorem projection_completedBCHRestrictScalarsTransEquiv (k : ℕ)
     (x : d.completedBCHGroup ℒₜᵣ) :

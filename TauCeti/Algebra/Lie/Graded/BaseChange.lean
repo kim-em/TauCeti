@@ -12,23 +12,28 @@ public import TauCeti.Algebra.Lie.Graded.Truncation
 public import TauCeti.Algebra.Lie.BaseChange.Quotient
 public import TauCeti.LinearAlgebra.TensorProduct.Submodule
 
+set_option doc.verso true
+
 /-!
 # Extension of scalars for graded Lie algebras
 
 Extending each homogeneous piece gives a Lie grading on the scalar extension,
 and extending the pieces of a graded representation preserves its graded action.
-The decomposition is Mathlib's `DirectSum.Decomposition.baseChange`; homogeneous
+The decomposition is Mathlib's {name}`DirectSum.Decomposition.baseChange`; homogeneous
 projections commute with pure tensors by
-`DirectSum.coe_decompose_baseChange_tmul`. No flatness, freeness, or dimension
+{name}`DirectSum.coe_decompose_baseChange_tmul`. No flatness, freeness, or dimension
 hypothesis is imposed on the pieces or the coefficient algebra. For positive gradings,
 the degree ideals extend to the degree ideals of the scalar extension. The resulting
 finite-truncation Lie equivalence preserves homogeneous pieces and commutes with
 quotient projections and transitions between cutoffs. Its construction transports
-`LieIdeal.quotientBaseChangeEquiv` along the equality of degree ideals.
+{name}`LieIdeal.quotientBaseChangeEquiv` along the equality of degree ideals.
 
-Adapted from `Mei/Algebra/Lie/Graded/BaseChange.lean` in
+Adapted from [Mei/Algebra/Lie/Graded/BaseChange.lean][BaseChange] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` (Apache 2.0).
+commit [a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] (Apache 2.0).
+
+[BaseChange]: https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/Algebra/Lie/Graded/BaseChange.lean
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section

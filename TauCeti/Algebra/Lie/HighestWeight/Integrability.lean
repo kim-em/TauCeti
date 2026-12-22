@@ -9,58 +9,64 @@ public import TauCeti.Algebra.Lie.HighestWeight.Maximal
 import TauCeti.Algebra.Lie.Presentation.Serre.Killing
 import TauCeti.Algebra.Lie.ToEndPow
 import TauCeti.Algebra.Lie.Weights.Eigenvector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integrability relation of a highest weight module
 
-Let `L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field of
-characteristic zero, `H` a splitting Cartan subalgebra, `b` a base of its root system, and `v` a
-highest weight vector of weight `lam` in a module `M`.  Fix a simple root `αᵢ` and
-suppose the highest weight is *integral along it*, `lam (αᵢ^∨) = n` for a natural number `n`.  This
-file proves the **integrability relation**: the vector
+Let $`L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field of
+characteristic zero, $`H` a splitting Cartan subalgebra, $`b` a base of its root system, and $`v` a
+highest weight vector of weight $`\mathit{lam}` in a module $`M`. Fix a simple root $`\alpha_i` and
+suppose the highest weight is _integral along it_, $`\mathit{lam}(\alpha_i^\vee) = n` for a natural
+number $`n`. This file proves the *integrability relation*: the vector
 
-`w = fᵢ^{n + 1} · v`
+$`w = f_i^{n + 1} \cdot v`
 
-obtained by lowering `v` to degree `n + 1` in its `αᵢ`-string is again a highest weight vector,
-of weight `lam - (n + 1) αᵢ`, as soon as it is nonzero.  Consequently it *is* zero whenever `M` is
-irreducible: an irreducible module has highest weight vectors of only one weight.
+obtained by lowering $`v` to degree $`n + 1` in its $`\alpha_i`-string is again a highest weight
+vector, of weight $`\mathit{lam} - (n + 1) \alpha_i`, as soon as it is nonzero. Consequently it _is_
+zero whenever $`M` is irreducible: an irreducible module has highest weight vectors of only one
+weight.
 
-The relation is the mechanism by which dominance makes a highest weight module small.  In the Verma
-module `M(lam)` the vector `w` is nonzero, for a nonzero lowering vector `fᵢ`, and the submodule it
-generates is then a proper submodule, hence one contained in the maximal submodule that the
-irreducible quotient `L(lam)` divides out; in `L(lam)` the vector itself vanishes.  This relation
-on the highest-weight generator is the first step toward proving local nilpotence along every
-simple root.  The vanishing is proved here for every irreducible highest weight module, which is
-what `L(lam)` will be.
+The relation is the mechanism by which dominance makes a highest weight module small. In the Verma
+module $`M(\mathit{lam})` the vector $`w` is nonzero, for a nonzero lowering vector $`f_i`, and the
+submodule it generates is then a proper submodule, hence one contained in the maximal submodule that
+the irreducible quotient $`L(\mathit{lam})` divides out; in $`L(\mathit{lam})` the vector itself
+vanishes. This relation on the highest-weight generator is the first step toward proving local
+nilpotence along every simple root. The vanishing is proved here for every irreducible highest
+weight module, which is what $`L(\mathit{lam})` will be.
 
 ## The argument
 
-A nonzero `H`-eigenvector annihilated by the root spaces of the simple roots is a highest weight
-vector, so three facts have to be checked about `w`.
+A nonzero $`H`-eigenvector annihilated by the root spaces of the simple roots is a highest weight
+vector, so three facts have to be checked about $`w`.
 
-* **`H` acts through `lam - (n + 1) αᵢ`.**  Lowering by a root vector of `-αᵢ` subtracts `αᵢ` from
-  the weight, one step at a time; this is `TauCeti.lie_pow_toEnd_eq_smul_of_mem_rootSpace`, an
-  induction on the number of steps out of the Leibniz rule.
-* **The root space of `αᵢ` annihilates `w`.**  This is the rank-one statement, and it is exactly
-  Mathlib's `IsSl2Triple.HasPrimitiveVectorWith.lie_e_pow_succ_toEnd_f`: raising `fᵢ^{k + 1} v`
-  returns `(k + 1)(n - k)` times `fᵢ^k v`, which vanishes at `k = n`.  Both root spaces are lines,
-  so the normalized triple of `αᵢ` computes the whole of them.
-* **The root space of every other simple root `αⱼ` annihilates `w`.**  The difference of two
-  distinct simple roots is not a root, so a root vector of `αⱼ` commutes with `fᵢ`; it passes
-  through `fᵢ^{n + 1}` and annihilates `v`.
+* *$`H` acts through $`\mathit{lam} - (n + 1) \alpha_i`.* Lowering by a root vector of $`-\alpha_i`
+  subtracts $`\alpha_i` from the weight, one step at a time; this is
+  {name}`TauCeti.lie_pow_toEnd_eq_smul_of_mem_rootSpace`, an induction on the number of steps out of
+  the Leibniz rule.
+* *The root space of $`\alpha_i` annihilates $`w`.* This is the rank-one statement, and it is
+  exactly Mathlib's {name}`IsSl2Triple.HasPrimitiveVectorWith.lie_e_pow_succ_toEnd_f`: raising
+  $`f_i^{k + 1} v` returns $`(k + 1)(n - k)` times $`f_i^k v`, which vanishes at $`k = n`. Both root
+  spaces are lines, so the normalized triple of $`\alpha_i` computes the whole of them.
+* *The root space of every other simple root $`\alpha_j` annihilates $`w`.* The difference of two
+  distinct simple roots is not a root, so a root vector of $`\alpha_j` commutes with $`f_i`; it
+  passes through $`f_i^{n + 1}` and annihilates $`v`.
 
 ## Main results
 
-* `TauCeti.IsHighestWeightVector.pow_toEnd_of_ne_zero`: **the integrability relation**, that
-  `fᵢ^{n + 1} v` is a highest weight vector of weight `lam - (n + 1) αᵢ` when it is nonzero.
-* `TauCeti.pow_toEnd_mem_maximalSubmodule_of_isHighestWeightVector_of_lieSpan_eq_top`: it lies in
-  the maximal submodule of a highest weight module, so it dies in the irreducible quotient.
-* `TauCeti.pow_toEnd_eq_zero_of_isHighestWeightVector_of_isIrreducible`: in an irreducible highest
-  weight module it is therefore zero.
+* {forward}`TauCeti.IsHighestWeightVector.pow_toEnd_of_ne_zero`: *the integrability relation*, that
+  $`f_i^{n + 1} v` is a highest weight vector of weight $`\mathit{lam} - (n + 1) \alpha_i` when it
+  is nonzero.
+* {forward}`TauCeti.pow_toEnd_mem_maximalSubmodule_of_isHighestWeightVector_of_lieSpan_eq_top`: it
+  lies in the maximal submodule of a highest weight module, so it dies in the irreducible quotient.
+* {forward}`TauCeti.pow_toEnd_eq_zero_of_isHighestWeightVector_of_isIrreducible`: in an irreducible
+  highest weight module it is therefore zero.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §21.2 and
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §21.2 and
   §21.4.
 -/
 
@@ -82,9 +88,9 @@ variable {K : Type u} {L : Type v} [Field K] [CharZero K] [LieRing L] [LieAlgebr
 variable {b : (IsKilling.rootSystem H).Base} {lam : Dual K H} {v : M}
 
 omit [LieModule K L M] in
-/-- A highest weight vector of weight `lam` is a primitive vector, of eigenvalue `lam (α^∨)`, for an
-`sl₂`-triple `(h, e, f)` with `e` in the root space of a positive root `α` and `f` in that of
-`-α`. -/
+/-- A highest weight vector of weight {lean}`lam` is a primitive vector, of eigenvalue
+$`\mathit{lam}(\alpha^\vee)`, for an $`sl_2`-triple $`(h, e, f)` with {lean}`e` in the root space of
+a positive root $`\alpha` and {lean}`f` in that of $`-\alpha`. -/
 theorem IsHighestWeightVector.hasPrimitiveVectorWith (hv : IsHighestWeightVector b lam v)
     {i : H.root} (hi : i ∈ posRoots (IsKilling.rootSystem H) b) {h e f : L}
     (ht : IsSl2Triple h e f) (he : e ∈ rootSpace H ((i : Weight K H L) : H → K))
@@ -96,13 +102,14 @@ theorem IsHighestWeightVector.hasPrimitiveVectorWith (hv : IsHighestWeightVector
       exact hv.lie_eq_smul _
     lie_e := hv.lie_eq_zero_of_mem_rootSpace hi he }
 
-/-- The rank-one half of the integrability relation: for a positive root `αᵢ` along which the
-highest weight is integral, the root space of `αᵢ` annihilates `fᵢ^{n + 1} v`.
+/-- The rank-one half of the integrability relation: for a positive root $`\alpha_i` along which the
+highest weight is integral, the root space of $`\alpha_i` annihilates $`f_i^{n + 1} v`.
 
-The `sl₂` triple of `αᵢ` makes `v` a primitive vector of eigenvalue `n`, and Mathlib's
-`IsSl2Triple.HasPrimitiveVectorWith.lie_e_pow_succ_toEnd_f` evaluates the raising operator on the
-lowered vectors; the coefficient `(n + 1)(n - n)` vanishes. Since both root spaces are lines, one
-normalized triple computes the bracket for every choice of raising and lowering vector. -/
+The $`sl_2` triple of $`\alpha_i` makes {lean}`v` a primitive vector of eigenvalue {lean}`n`, and
+Mathlib's {name}`IsSl2Triple.HasPrimitiveVectorWith.lie_e_pow_succ_toEnd_f` evaluates the raising
+operator on the lowered vectors; the coefficient $`(n + 1)(n - n)` vanishes. Since both root spaces
+are lines, one normalized triple computes the bracket for every choice of raising and lowering
+vector. -/
 theorem lie_pow_toEnd_eq_zero_of_isHighestWeightVector (hv : IsHighestWeightVector b lam v)
     {i : H.root} (hi : i ∈ posRoots (IsKilling.rootSystem H) b) {n : ℕ}
     (hn : lam ((IsKilling.rootSystem H).coroot i) = (n : K))
@@ -126,9 +133,10 @@ theorem lie_pow_toEnd_eq_zero_of_isHighestWeightVector (hv : IsHighestWeightVect
     simp
   rw [map_smul, smul_pow, LinearMap.smul_apply, smul_lie, lie_smul, hzero, smul_zero, smul_zero]
 
-/-- **The integrability relation.** Let `v` be a highest weight vector of weight `lam`, let `αᵢ` be
-a simple root with `lam (αᵢ^∨) = n` a natural number, and let `f` lie in the root space of `-αᵢ`.
-If `f^{n + 1} v` is nonzero, it is a highest weight vector of weight `lam - (n + 1) αᵢ`. -/
+/-- *The integrability relation.* Let {lean}`v` be a highest weight vector of weight {lean}`lam`,
+let $`\alpha_i` be a simple root with $`\mathit{lam}(\alpha_i^\vee) = n` a natural number, and let
+{lean}`f` lie in the root space of $`-\alpha_i`. If $`f^{n + 1} v` is nonzero, it is a highest
+weight vector of weight $`\mathit{lam} - (n + 1) \alpha_i`. -/
 theorem IsHighestWeightVector.pow_toEnd_of_ne_zero (hv : IsHighestWeightVector b lam v)
     {i : H.root} (hi : i ∈ b.support) {n : ℕ}
     (hn : lam ((IsKilling.rootSystem H).coroot i) = (n : K)) {f : L}
@@ -162,14 +170,14 @@ private theorem ne_sub_nsmul_root (lam : Dual K H) (i : H.root) (n : ℕ) :
   exact (IsKilling.rootSystem H).ne_zero i
     ((nsmul_eq_zero_iff_right n.succ_ne_zero).mp (sub_eq_self.mp heq.symm))
 
-/-- **The lowered vector dies in the irreducible quotient.** In a highest weight module of weight
-`lam` generated by `v`, the vector `fᵢ^{n + 1} v` lies in the maximal submodule
-`TauCeti.maximalSubmodule`, so it maps to `0` in the irreducible quotient.
+/-- *The lowered vector dies in the irreducible quotient.* In a highest weight module of weight
+{lean}`lam` generated by {lean}`v`, the vector $`f_i^{n + 1} v` lies in the maximal submodule
+{name}`TauCeti.maximalSubmodule`, so it maps to $`0` in the irreducible quotient.
 
-If it is nonzero it is a highest weight vector of weight `lam - (n + 1) αᵢ`, so the submodule it
-generates cannot be everything: a module is a highest weight module for at most one weight. The
-maximal submodule of a highest weight module is its greatest proper submodule, so that submodule
-lies inside it. -/
+If it is nonzero it is a highest weight vector of weight $`\mathit{lam} - (n + 1) \alpha_i`, so the
+submodule it generates cannot be everything: a module is a highest weight module for at most one
+weight. The maximal submodule of a highest weight module is its greatest proper submodule, so that
+submodule lies inside it. -/
 theorem pow_toEnd_mem_maximalSubmodule_of_isHighestWeightVector_of_lieSpan_eq_top
     (hv : IsHighestWeightVector b lam v) (hgen : LieSubmodule.lieSpan K L {v} = ⊤)
     {i : H.root} (hi : i ∈ b.support) {n : ℕ}
@@ -185,14 +193,14 @@ theorem pow_toEnd_mem_maximalSubmodule_of_isHighestWeightVector_of_lieSpan_eq_to
   exact (le_maximalSubmodule_iff_ne_top_of_isHighestWeightVector_of_lieSpan_eq_top hv
     hgen).mpr hproper (LieSubmodule.subset_lieSpan rfl)
 
-/-- **The integrability relation in an irreducible highest weight module.** If `M` is irreducible
-with highest weight vector `v` of weight `lam`, and `lam (αᵢ^∨) = n` is a natural number, then
-`fᵢ^{n + 1} v = 0`.
+/-- *The integrability relation in an irreducible highest weight module.* If {lean}`M` is
+irreducible with highest weight vector {lean}`v` of weight {lean}`lam`, and
+$`\mathit{lam}(\alpha_i^\vee) = n` is a natural number, then $`f_i^{n + 1} v = 0`.
 
-This is the integrability relation on the highest-weight generator. Were the lowered vector
-nonzero it would be a highest weight vector of weight `lam - (n + 1) αᵢ`, and an irreducible module
-carries highest weight vectors of only one weight
-(`TauCeti.IsHighestWeightVector.unique_of_isIrreducible`). -/
+This is the integrability relation on the highest-weight generator. Were the lowered vector nonzero
+it would be a highest weight vector of weight $`\mathit{lam} - (n + 1) \alpha_i`, and an irreducible
+module carries highest weight vectors of only one weight
+({name}`TauCeti.IsHighestWeightVector.unique_of_isIrreducible`). -/
 theorem pow_toEnd_eq_zero_of_isHighestWeightVector_of_isIrreducible
     [LieModule.IsIrreducible K L M] (hv : IsHighestWeightVector b lam v) {i : H.root}
     (hi : i ∈ b.support) {n : ℕ} (hn : lam ((IsKilling.rootSystem H).coroot i) = (n : K))

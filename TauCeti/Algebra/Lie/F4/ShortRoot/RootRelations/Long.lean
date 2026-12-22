@@ -9,26 +9,28 @@ public import TauCeti.Algebra.Lie.F4.ShortRoot.Weyl.RootSubgroup
 import TauCeti.Algebra.Ring.Commutator
 import TauCeti.LinearAlgebra.Matrix.Step
 
+set_option doc.verso true
+
 /-!
 # The adjacent-long-root Chevalley relation in the short-root F₄ carrier
 
 The two long simple roots at Bourbaki nodes zero and one span a subsystem of type A₂.
 Their commutator is the root subgroup at their sum, parametrized by conjugating the
 second simple-root subgroup by the pinned Weyl representative of the first node:
-`[x₀(a), x₁(b)] = n₀ x₁(ab) n₀⁻¹`.
+$`[x_0(a), x_1(b)] = n_0 x_1(ab) n_0^{-1}`.
 
 This fixes the sign of the nonsimple-root parameter against an existing Weyl presentation,
 not an independently chosen root vector. The relation holds over every commutative ring,
 including rings with nilpotents. It follows from the integral generator matrices and
-`Units.val_commutatorElement_eq_one_add_lie`; no division by a bad prime is used.
+{name}`Units.val_commutatorElement_eq_one_add_lie`; no division by a bad prime is used.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2.
-* R. Steinberg, *Lectures on Chevalley Groups*, §§3 and 6.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2.
+* R. Steinberg, _Lectures on Chevalley Groups_, §§3 and 6.
 
 The matrix transport follows
-`TauCeti.Algebra.Lie.E7.Minuscule.ChevalleyRelations`.
+{module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.ChevalleyRelations`.
 -/
 
 public section
@@ -120,9 +122,9 @@ private theorem coe_weylRootSubgroupPoints_zero_one (A : Type v) [CommRing A] (t
   simp only [mul_add, add_mul, mul_one, one_mul, mul_smul_comm, smul_mul_assoc]
   rw [hc]
 
-/-- **The nonzero Chevalley relation at the adjacent long simple roots of F₄.**
-The sum-root parametrization is the pinned Weyl conjugate `n₀ x₁(t) n₀⁻¹`, so its
-parameter is exactly `a * b`, with no unspecified sign. -/
+/-- *The nonzero Chevalley relation at the adjacent long simple roots of F₄.*
+The sum-root parametrization is the pinned Weyl conjugate $`n_0 x_1(t) n_0^{-1}`, so its
+parameter is exactly $`a \cdot b`, with no unspecified sign. -/
 theorem commutatorElement_rootSubgroupPoints_long (A : Type v) [CommRing A] (a b : A) :
     ⁅rootSubgroupPoints (.inl 0) A (Multiplicative.ofAdd a),
       rootSubgroupPoints (.inl 1) A (Multiplicative.ofAdd b)⁆ =

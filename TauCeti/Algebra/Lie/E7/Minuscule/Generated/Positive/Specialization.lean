@@ -8,14 +8,16 @@ module
 public import TauCeti.Algebra.Lie.E7.Minuscule.Generated.Positive.BaseChange
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange.Free
 
+set_option doc.verso true
+
 /-!
 # Arbitrary specialization of the generated positive E₇ subgroup
 
-For every extension of commutative rings `R → S`, the subgroup generated over `S` by the
-seven positive numbered roots and the weight torus is a closed subgroup of the scalar
-extension of the subgroup generated over `R`. The coordinate comparison is surjective,
-is uniquely determined by its ambient `GL₅₆` square, and respects every generating map.
-When `S` is free over `R`, it is the existing base-change isomorphism.
+For every extension of commutative rings $`R \to S`, the subgroup generated over $`S` by the seven
+positive numbered roots and the weight torus is a closed subgroup of the scalar extension of the
+subgroup generated over $`R`. The coordinate comparison is surjective, is uniquely determined by its
+ambient $`\operatorname{GL}_{56}` square, and respects every generating map. When $`S` is free over
+$`R`, it is the existing base-change isomorphism.
 
 The comparison applies in particular to reduction modulo a prime. It does not assert that
 formation of the positive subgroup commutes with non-flat specialization, or identify it
@@ -23,10 +25,10 @@ with the Borel of an independently pinned simply connected group.
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes* (2014), §1.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 17.
+* B. Conrad, _Reductive Group Schemes_ (2014), §1.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 17.
 * The generator compatibility argument follows the generated-carrier comparison in
-  `TauCeti.Algebra.Lie.E7.Minuscule.Generated.RelativeBaseChange`.
+  {module}`TauCeti.Algebra.Lie.E7.Minuscule.Generated.RelativeBaseChange`.
 -/
 
 public section

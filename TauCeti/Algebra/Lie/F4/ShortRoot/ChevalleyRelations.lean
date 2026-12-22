@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Lie.F4.ShortRoot.Carrier
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.ChevalleyRelations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Commuting simple-root subgroups of the short-root F₄ carrier
@@ -28,18 +31,22 @@ No adjacent-node commutator formula or carrier identification is asserted here.
 
 ## Main results
 
-* `commute_rootSubgroupPoints_inl_inl` and `commute_rootSubgroupPoints_inr_inr`:
+* {forward (full := TauCeti.F4ShortRoot.commute_rootSubgroupPoints_inl_inl)}`commute_rootSubgroupPoints_inl_inl`
+  and
+  {forward (full := TauCeti.F4ShortRoot.commute_rootSubgroupPoints_inr_inr)}`commute_rootSubgroupPoints_inr_inr`:
   same-sign root points commute at nonadjacent nodes.
-* `commute_rootSubgroupPoints_inl_inr` and `commute_rootSubgroupPoints_inr_inl`:
+* {forward (full := TauCeti.F4ShortRoot.commute_rootSubgroupPoints_inl_inr)}`commute_rootSubgroupPoints_inl_inr`
+  and
+  {forward (full := TauCeti.F4ShortRoot.commute_rootSubgroupPoints_inr_inl)}`commute_rootSubgroupPoints_inr_inl`:
   opposite-sign root points commute at distinct nodes.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§25–26.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§25–26.
 
-The specialization follows `TauCeti.Algebra.Lie.E7.Minuscule.ChevalleyRelations`, using
-`TauCeti.UniversalEnvelopingAlgebra.commute_kostantRootSubgroupMatrix`.
+The specialization follows {module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.ChevalleyRelations`,
+using {name}`TauCeti.UniversalEnvelopingAlgebra.commute_kostantRootSubgroupMatrix`.
 -/
 
 public section

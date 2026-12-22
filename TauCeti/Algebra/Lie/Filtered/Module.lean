@@ -8,29 +8,40 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.Tower.Exponential
 public import TauCeti.Algebra.Lie.Filtered.Action
 public import TauCeti.Algebra.Lie.Graded.Completion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential automorphisms of completed filtered modules
 
 Let a positively graded Lie algebra act on a module with a decreasing filtration starting at
-the whole module. If the action raises filtration, its action on the quotient by order `k + 1`
-is nilpotent of exponent at most `k + 1`. Over a rational algebra the finite exponential is
+the whole module. If the action raises filtration, its action on the quotient by order $`k + 1`
+is nilpotent of exponent at most $`k + 1`. Over a rational algebra the finite exponential is
 therefore a linear automorphism. Lie and module truncations intertwine these automorphisms.
 
 An element of the degree-completed Lie algebra consequently defines a linear automorphism of
-the module completion `limₖ M / F (k + 1)`. Its coordinates are the finite exponentials, and
+the module completion $`\lim_k M / F (k + 1)`. Its coordinates are the finite exponentials, and
 negation gives the inverse. This supplies the exponential automorphisms underlying the
 completed filtered-module actions.
 
-The finite automorphism is `PositiveDegrees.truncatedExpLieAction`, with its truncated-series
-formula `PositiveDegrees.truncatedExpLieAction_apply_eq_sum`. The completed automorphism is
-`PositiveDegrees.completedExpLieAction`; `PositiveDegrees.coe_completedExpLieAction_apply` computes
-its projections through the canonical quotient equivalence.
+The finite automorphism is
+{forward (full := TauCeti.PositiveDegrees.truncatedExpLieAction)}`PositiveDegrees.truncatedExpLieAction`,
+with its truncated-series formula
+{forward (full := TauCeti.PositiveDegrees.truncatedExpLieAction_apply_eq_sum)}`PositiveDegrees.truncatedExpLieAction_apply_eq_sum`.
+The completed automorphism is
+{forward (full := TauCeti.PositiveDegrees.completedExpLieAction)}`PositiveDegrees.completedExpLieAction`;
+{forward (full := TauCeti.PositiveDegrees.coe_completedExpLieAction_apply)}`PositiveDegrees.coe_completedExpLieAction_apply`
+computes its projections through the canonical quotient equivalence.
 
-Adapted from `Mei/Algebra/Lie/Filtered/Module.lean` in
+Adapted from [Mei/Algebra/Lie/Filtered/Module.lean][Module] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`bf3986029ff4d3eb4025d4067489511b0724374e` (Apache 2.0). The completion uses the existing
-`ModuleTower.quotients` and `ModuleTower.limExp` constructions.
+[bf3986029ff4d3eb4025d4067489511b0724374e][Mei-bf39860] (Apache 2.0). The completion uses the
+existing {name (full := TauCeti.ModuleTower.quotients)}`ModuleTower.quotients` and
+{name (full := TauCeti.ModuleTower.limExp)}`ModuleTower.limExp` constructions.
+
+[Module]: https://github.com/yuma-mizuno-lean/Mei/blob/bf3986029ff4d3eb4025d4067489511b0724374e/Mei/Algebra/Lie/Filtered/Module.lean
+[Mei-bf39860]: https://github.com/yuma-mizuno-lean/Mei/tree/bf3986029ff4d3eb4025d4067489511b0724374e
 -/
 
 public section
@@ -70,7 +81,7 @@ theorem truncatedExpLieAction_toLinearMap (k : ℕ) (x : d.truncatedLie ℒ k) :
   Module.End.locallyNilpotentExp_eq_exp _
     ⟨k + 1, d.truncatedLieAction_pow_eq_zero ℒ F hF hF0 k x⟩
 
-/-- The finite exponential can be evaluated by its `k + 1` terms. -/
+/-- The finite exponential can be evaluated by its $`k + 1` terms. -/
 theorem truncatedExpLieAction_apply_eq_sum (k : ℕ) (x : d.truncatedLie ℒ k)
     (m : M ⧸ F (k + 1)) :
     d.truncatedExpLieAction ℒ F hF hF0 k x m =

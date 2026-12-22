@@ -15,72 +15,82 @@ import TauCeti.Algebra.Lie.Sl2.WeightString
 import TauCeti.Algebra.Lie.Weights.Eigenvector
 import TauCeti.LinearAlgebra.Complex.Conjugation
 import TauCeti.LinearAlgebra.RootSystem.Indivisible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The real roots of a compact Lie algebra form a reduced root pairing
 
-Let `B` be a symmetric positive definite invariant form on a finite-dimensional real Lie algebra
-`L`, the Lie algebra of a compact Lie group for instance, and let `t` be a subspace of `L` that
-contains every element commuting with it, such as a maximal commutative subspace. A **root pair**
-of `t` with root `α ∈ t*` is a pair `x, y` that every `H ∈ t` rotates by the angle `α(H)`:
-`⁅H, x⁆ = α(H) y` and `⁅H, y⁆ = -α(H) x`. These are the bases `v, J v` of the real root planes
-`TauCeti.IsRootPlane B t α E J`. This file proves that **twice a root is never a root**: if
-`x ≠ 0, y` is a root pair with root `α ≠ 0`, every root pair `u, w` with root `2 α` has `u = 0`
-(`LinearMap.BilinForm.eq_zero_of_lie_eq_two_smul_smul`). Hence a root plane of `2 α` is zero
-(`TauCeti.IsRootPlane.eq_bot_of_two_smul`), and for a root-plane decomposition
-`L = t + E₁ + ⋯ + E_r` with nonzero planes and nonzero roots the double `2 γ` of a real root
-`γ = ±α_i` is not a real root (`TauCeti.IsRootPlaneDecomposition.two_smul_notMem`). The root
-pairing of the real roots (`TauCeti.IsRootPlaneDecomposition.rootPairing`), already known to be
-crystallographic, is therefore **reduced**
-(`TauCeti.IsRootPlaneDecomposition.isReduced_rootPairing`), by the criterion
-`RootPairing.isReduced_of_forall_isIndivisible`; so are its coroots, by Mathlib's
-`RootPairing.instFlipIsReduced`. This is the hypothesis under which the chamber, Weyl-group and
-length theorems for finite crystallographic reduced root pairings, such as
-`TauCeti.stabilizer_eq_closure_wallReflections` and
-`TauCeti.ncard_setOf_isPos_and_mul_coroot'_smul_pos_add_length_of_mem_openDominantChamber`, apply
-to the real roots of a compact Lie algebra.
+Let $`B` be a symmetric positive definite invariant form on a finite-dimensional real Lie algebra
+$`L`, the Lie algebra of a compact Lie group for instance, and let $`t` be a subspace of $`L` that
+contains every element commuting with it, such as a maximal commutative subspace. A *root pair* of
+$`t` with root $`\alpha \in t^*` is a pair $`x, y` that every $`H \in t` rotates by the angle
+$`\alpha(H)`: $`[H, x] = \alpha(H) y` and $`[H, y] = -\alpha(H) x`. These are the bases $`v, J v` of
+the real root planes $`E` with rotation $`J`, {name}`TauCeti.IsRootPlane`. This file proves that
+*twice a root is never a root*: if $`x \ne 0, y` is a root pair with root $`\alpha \ne 0`, every
+root pair $`u, w` with root $`2 \alpha` has $`u = 0`
+({forward}`LinearMap.BilinForm.eq_zero_of_lie_eq_two_smul_smul`). Hence a root plane of
+$`2 \alpha` is zero ({forward}`TauCeti.IsRootPlane.eq_bot_of_two_smul`), and for a
+root-plane decomposition $`L = t + E_1 + \cdots + E_r` with nonzero planes and nonzero roots the
+double $`2 \gamma` of a real root $`\gamma = \pm\alpha_i` is not a real root
+({forward}`TauCeti.IsRootPlaneDecomposition.two_smul_notMem`). The root pairing of the real roots
+({name}`TauCeti.IsRootPlaneDecomposition.rootPairing`), already known to be crystallographic, is
+therefore *reduced* ({forward}`TauCeti.IsRootPlaneDecomposition.isReduced_rootPairing`), by the
+criterion {name}`RootPairing.isReduced_of_forall_isIndivisible`; so are its coroots, by Mathlib's
+{name}`RootPairing.instFlipIsReduced`. This is the hypothesis under which the chamber, Weyl-group
+and length theorems for finite crystallographic reduced root pairings, such as
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.FundamentalDomain")}`TauCeti.stabilizer_eq_closure_wallReflections`
+and
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.Weyl.MinimalCosetRep")}`TauCeti.ncard_setOf_isPos_and_mul_coroot'_smul_pos_add_length_of_mem_openDominantChamber`,
+apply to the real roots of a compact Lie algebra.
 
-The proof complexifies the rank-one subalgebra of the root pair `x, y`. It is a copy of `so(3)`
-(`LinearMap.BilinForm.exists_soThree_triple_of_lie_eq_smul`) whose third basis vector is the
-element `K` of `t` with `α(K) = 1`, so in `ℂ ⊗ L` it gives an `𝔰𝔩₂` triple `(2 i K, e, f)` on which
-every `H ∈ t` acts by the scalars `-i α(H)` and `i α(H)`
-(`LinearMap.BilinForm.exists_isSl2Triple_of_lie_eq_smul`). So raising and lowering shift these
-**torus weights** by `∓ i α`, and `h = 2 i K` acts on a vector of torus weight `λ` by `2 i λ(K)`.
+The proof complexifies the rank-one subalgebra of the root pair $`x, y`. It is a copy of
+$`\operatorname{so}(3)` ({name}`LinearMap.BilinForm.exists_soThree_triple_of_lie_eq_smul`) whose
+third basis vector is the element $`K` of $`t` with $`\alpha(K) = 1`, so in $`\mathbb{C} \otimes L`
+it gives an $`\mathfrak{sl}_2` triple $`(2 i K, e, f)` on which every $`H \in t` acts by the scalars
+$`-i \alpha(H)` and $`i \alpha(H)`
+({forward}`LinearMap.BilinForm.exists_isSl2Triple_of_lie_eq_smul`). So raising and lowering shift
+these *torus weights* by $`\mp i \alpha`, and $`h = 2 i K` acts on a vector of torus weight
+$`\lambda` by $`2 i \lambda(K)`.
 
-* The vector `u + i w` has torus weight `-2 i α`, so it is an `h`-eigenvector of eigenvalue `4`.
-  Raising it `k` times gives a primitive vector `m` of `h`-weight `4 + 2 k`
-  (`IsSl2Triple.exists_hasPrimitiveVectorWith_pow_toEnd_e`), of torus weight `-(2 + k) i α`.
-* Lowering `m` by `k + 2` steps gives a vector `X = f^(k + 2) m` of torus weight zero. As `t`
-  contains every element commuting with it, `X` lies in `ℂ ⊗ t`
-  (`TauCeti.exists_mem_eq_one_tmul_add_I_tmul_of_forall_lie_eq_zero`), and `e` moves `ℂ ⊗ t` into
-  the line of `e`, so `⁅e, ⁅e, X⁆⁆ = 0`.
-* On the other hand, raising `X` back by `k + 2` steps gives a nonzero multiple of `m`
-  (`TauCeti.pow_toEnd_e_pow_toEnd_f_self`), because the weight `4 + 2 k` exceeds `k + 1`. This
-  contradiction shows `u = 0`.
+* The vector $`u + i w` has torus weight $`-2 i \alpha`, so it is an $`h`-eigenvector of eigenvalue
+  $`4`. Raising it $`k` times gives a primitive vector $`m` of $`h`-weight $`4 + 2 k`
+  ({name}`IsSl2Triple.exists_hasPrimitiveVectorWith_pow_toEnd_e`), of torus weight
+  $`-(2 + k) i \alpha`.
+* Lowering $`m` by $`k + 2` steps gives a vector $`X = f^{k + 2} m` of torus weight zero. As $`t`
+  contains every element commuting with it, $`X` lies in $`\mathbb{C} \otimes t`
+  ({forward}`TauCeti.exists_mem_eq_one_tmul_add_I_tmul_of_forall_lie_eq_zero`), and $`e` moves
+  $`\mathbb{C} \otimes t` into the line of $`e`, so $`[e, [e, X]] = 0`.
+* On the other hand, raising $`X` back by $`k + 2` steps gives a nonzero multiple of $`m`
+  ({name}`TauCeti.pow_toEnd_e_pow_toEnd_f_self`), because the weight $`4 + 2 k` exceeds $`k + 1`.
+  This contradiction shows $`u = 0`.
 
-In the language of complex root spaces: an `𝔰𝔩₂`-string through the root `2 α` would reach the
-zero weight space `ℂ ⊗ t` in a representation of highest weight at least `4`, while the rank-one
-`𝔰𝔩₂` moves `ℂ ⊗ t` only inside its adjoint representation, of highest weight `2`.
+In the language of complex root spaces: an $`\mathfrak{sl}_2`-string through the root $`2 \alpha`
+would reach the zero weight space $`\mathbb{C} \otimes t` in a representation of highest weight at
+least $`4`, while the rank-one $`\mathfrak{sl}_2` moves $`\mathbb{C} \otimes t` only inside its
+adjoint representation, of highest weight $`2`.
 
 ## Main results
 
-* `LinearMap.BilinForm.exists_isSl2Triple_of_lie_eq_smul`: the complexified rank-one `𝔰𝔩₂`
-  triple of a root pair, with the torus weights of `e` and `f`.
-* `TauCeti.exists_mem_eq_one_tmul_add_I_tmul_of_forall_lie_eq_zero`: a vector of `ℂ ⊗ L` of
-  torus weight zero lies in `ℂ ⊗ t`.
-* `LinearMap.BilinForm.eq_zero_of_lie_eq_two_smul_smul`: no nonzero root pair has root `2 α`.
-* `TauCeti.IsRootPlane.eq_bot_of_two_smul`: a root plane of `2 α` is zero.
-* `TauCeti.IsRootPlaneDecomposition.two_smul_notMem`: twice a real root is not a real root.
-* `TauCeti.IsRootPlaneDecomposition.isReduced_rootPairing`: the root pairing of the real roots is
-  reduced.
+* {forward}`LinearMap.BilinForm.exists_isSl2Triple_of_lie_eq_smul`: the complexified rank-one
+  $`\mathfrak{sl}_2` triple of a root pair, with the torus weights of $`e` and $`f`.
+* {forward}`TauCeti.exists_mem_eq_one_tmul_add_I_tmul_of_forall_lie_eq_zero`: a vector of
+  $`\mathbb{C} \otimes L` of torus weight zero lies in $`\mathbb{C} \otimes t`.
+* {forward}`LinearMap.BilinForm.eq_zero_of_lie_eq_two_smul_smul`: no nonzero root pair has root
+  $`2 \alpha`.
+* {forward}`TauCeti.IsRootPlane.eq_bot_of_two_smul`: a root plane of $`2 \alpha` is zero.
+* {forward}`TauCeti.IsRootPlaneDecomposition.two_smul_notMem`: twice a real root is not a real root.
+* {forward}`TauCeti.IsRootPlaneDecomposition.isReduced_rootPairing`: the root pairing of the real
+  roots is reduced.
 
 ## References
 
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Graduate Texts in
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Graduate Texts in
   Mathematics 98, Springer, 1985, Chapter V, §2 (the roots of a compact Lie group form a reduced
   root system).
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, Graduate Texts in
-  Mathematics 9, Springer, 1972, §8.4 (the `𝔰𝔩₂` argument excluding twice a root).
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, Graduate Texts in
+  Mathematics 9, Springer, 1972, §8.4 (the $`\mathfrak{sl}_2` argument excluding twice a root).
 -/
 
 public section
@@ -92,9 +102,10 @@ namespace TauCeti
 
 variable {L : Type*} [LieRing L] [LieAlgebra ℝ L]
 
-/-- **Vectors of torus weight zero in the complexification.** Let `t` be a subspace of a real Lie
-algebra `L` containing every element commuting with it. A vector `X` of `ℂ ⊗ L` commuting with
-every `1 ⊗ H`, `H ∈ t`, is `1 ⊗ X₁ + i ⊗ X₂` for some `X₁, X₂ ∈ t`. -/
+/-- *Vectors of torus weight zero in the complexification.* Let {lean}`t` be a subspace of a real
+Lie algebra {lean}`L` containing every element commuting with it. A vector {lean}`X` of
+$`\mathbb{C} \otimes L` commuting with every $`1 \otimes H`, $`H \in t`, is
+$`1 \otimes X_1 + i \otimes X_2` for some $`X_1, X_2 \in t`. -/
 theorem exists_mem_eq_one_tmul_add_I_tmul_of_forall_lie_eq_zero {t : Submodule ℝ L}
     (ht : ∀ z : L, (∀ H : t, ⁅(H : L), z⁆ = 0) → z ∈ t) {X : ℂ ⊗[ℝ] L}
     (hX : ∀ H : t, ⁅(1 : ℂ) ⊗ₜ[ℝ] (H : L), X⁆ = 0) :
@@ -107,9 +118,10 @@ theorem exists_mem_eq_one_tmul_add_I_tmul_of_forall_lie_eq_zero {t : Submodule �
   · simpa using congrArg (realPart L) (h0 H)
   · simpa using congrArg (imaginaryPart L) (h0 H)
 
-/-- **The torus weight of a complexified root pair.** If every `H ∈ t` rotates the pair `u, w` of a
-real Lie algebra `L` by the angle `β(H)`, `⁅H, u⁆ = β(H) w` and `⁅H, w⁆ = -β(H) u`, then every
-`1 ⊗ H` acts on the vector `1 ⊗ u + i ⊗ w` of `ℂ ⊗ L` by the scalar `-i β(H)`. -/
+/-- *The torus weight of a complexified root pair.* If every $`H \in t` rotates the pair $`u, w` of
+a real Lie algebra {lean}`L` by the angle $`\beta(H)`, $`[H, u] = \beta(H) w` and
+$`[H, w] = -\beta(H) u`, then every $`1 \otimes H` acts on the vector $`1 \otimes u + i \otimes w`
+of $`\mathbb{C} \otimes L` by the scalar $`-i \beta(H)`. -/
 theorem lie_one_tmul_add_I_tmul_eq_smul {t : Submodule ℝ L} {β : Dual ℝ t} {u w : L}
     (hu : ∀ H : t, ⁅(H : L), u⁆ = β H • w) (hw : ∀ H : t, ⁅(H : L), w⁆ = -(β H • u)) (H : t) :
     ⁅(1 : ℂ) ⊗ₜ[ℝ] (H : L), (1 : ℂ) ⊗ₜ[ℝ] u + I ⊗ₜ[ℝ] w⁆ =
@@ -128,12 +140,14 @@ namespace LinearMap.BilinForm
 
 variable {L : Type*} [LieRing L] [LieAlgebra ℝ L]
 
-/-- **The complexified rank-one `𝔰𝔩₂` triple of a root pair.** Let `B` be a symmetric positive
-definite invariant form on a real Lie algebra `L`, and `t` a subspace. If `x ≠ 0, y` is a root pair
-of `t` with root `α ≠ 0` and `⁅x, y⁆ ∈ t`, then there are `K ∈ t` with `α(K) = 1` and an `𝔰𝔩₂`
-triple `(2 i K, e, f)` in `ℂ ⊗ L` such that every `H ∈ t` acts on `e` and on `f` by the scalars
-`-i α(H)` and `i α(H)`. Here `e` and `f` are `i a₀ ∓ a₁` for the multiples `a₀, a₁` of `x, y`
-spanning, with `K`, the rank-one copy of `so(3)`. -/
+/-- *The complexified rank-one $`\mathfrak{sl}_2` triple of a root pair.* Let {lean}`B` be a
+symmetric positive definite invariant form on a real Lie algebra {lean}`L`, and {lean}`t` a
+subspace. If $`x \ne 0, y` is a root pair of {lean}`t` with root $`\alpha \ne 0` and
+{lean}`⁅x, y⁆ ∈ t`, then there are $`K \in t` with $`\alpha(K) = 1` and an $`\mathfrak{sl}_2` triple
+$`(2 i K, e, f)` in $`\mathbb{C} \otimes L` such that every $`H \in t` acts on $`e` and on $`f` by
+the scalars $`-i \alpha(H)` and $`i \alpha(H)`. Here $`e` and $`f` are $`i a_0 \mp a_1` for the
+multiples $`a_0, a_1` of $`x, y` spanning, with $`K`, the rank-one copy of $`\operatorname{so}(3)`.
+-/
 theorem exists_isSl2Triple_of_lie_eq_smul (B : LinearMap.BilinForm ℝ L) (hBs : B.IsSymm)
     (hBp : B.toQuadraticMap.PosDef) (hB : B.lieInvariant L) {t : Submodule ℝ L} {α : Dual ℝ t}
     (hα : α ≠ 0) {x y : L} (hx0 : x ≠ 0) (hx : ∀ H : t, ⁅(H : L), x⁆ = α H • y)
@@ -175,10 +189,11 @@ theorem exists_isSl2Triple_of_lie_eq_smul (B : LinearMap.BilinForm ℝ L) (hBs :
       (fun H ↦ by simp [ha0']) (fun H ↦ by simp [ha1']), smul_comm]
     simp
 
-/-- **Twice a root is not a root.** Let `B` be a symmetric positive definite invariant form on a
-finite-dimensional real Lie algebra `L`, and `t` a subspace containing every element commuting with
-it. If `x ≠ 0, y` is a root pair of `t` with root `α ≠ 0`, `⁅H, x⁆ = α(H) y` and
-`⁅H, y⁆ = -α(H) x`, then every root pair `u, w` with root `2 α` has `u = 0`. -/
+/-- *Twice a root is not a root.* Let {lean}`B` be a symmetric positive definite invariant form on a
+finite-dimensional real Lie algebra {lean}`L`, and {lean}`t` a subspace containing every element
+commuting with it. If $`x \ne 0, y` is a root pair of {lean}`t` with root $`\alpha \ne 0`,
+$`[H, x] = \alpha(H) y` and $`[H, y] = -\alpha(H) x`, then every root pair $`u, w` with root
+$`2 \alpha` has $`u = 0`. -/
 theorem eq_zero_of_lie_eq_two_smul_smul [FiniteDimensional ℝ L] (B : LinearMap.BilinForm ℝ L)
     (hBs : B.IsSymm) (hBp : B.toQuadraticMap.PosDef) (hB : B.lieInvariant L) {t : Submodule ℝ L}
     (ht : ∀ z : L, (∀ H : t, ⁅(H : L), z⁆ = 0) → z ∈ t) {α : Dual ℝ t} (hα : α ≠ 0) {x y : L}
@@ -241,9 +256,10 @@ variable {L : Type*} [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L]
   {B : LinearMap.BilinForm ℝ L} {t : Submodule ℝ L} {α : Dual ℝ t} {E E' : Submodule ℝ L}
   {J : Module.End ℝ E} {J' : Module.End ℝ E'}
 
-/-- **A root plane of twice a root is zero.** For a symmetric positive definite invariant form and
-a subspace `t` containing every element commuting with it, if `E` is a nonzero root plane of `t`
-with nonzero root `α`, then every root plane of `t` with root `2 α` is zero. -/
+/-- *A root plane of twice a root is zero.* For a symmetric positive definite invariant form and a
+subspace {lean}`t` containing every element commuting with it, if {lean}`E` is a nonzero root plane
+of {lean}`t` with nonzero root {lean}`α`, then every root plane of {lean}`t` with root $`2 \alpha`
+is zero. -/
 theorem eq_bot_of_two_smul (h' : IsRootPlane B t ((2 : ℝ) • α) E' J') (h : IsRootPlane B t α E J)
     (hBs : B.IsSymm) (hBp : B.toQuadraticMap.PosDef) (hB : B.lieInvariant L)
     (ht : ∀ z : L, (∀ H : t, ⁅(H : L), z⁆ = 0) → z ∈ t) (hα : α ≠ 0) (hE : E ≠ ⊥) : E' = ⊥ := by
@@ -267,9 +283,9 @@ variable {L ι : Type*} [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L]
   (hB : B.lieInvariant L) (hE : ∀ i, E i ≠ ⊥) (hα : ∀ i, α i ≠ 0)
 
 include hD hBs hBp hB hE hα in
-/-- **Twice a real root is not a real root.** For a symmetric positive definite invariant form and
-a root-plane decomposition `L = t + E₁ + ⋯ + E_r` with nonzero planes and nonzero roots, the double
-`2 γ` of a real root `γ = ±α_i` is not a real root. -/
+/-- *Twice a real root is not a real root.* For a symmetric positive definite invariant form and a
+root-plane decomposition $`L = t + E_1 + \cdots + E_r` with nonzero planes and nonzero roots, the
+double $`2 \gamma` of a real root $`\gamma = \pm\alpha_i` is not a real root. -/
 theorem two_smul_notMem {γ : Dual ℝ t} (hγ : γ ∈ range α ∪ -range α) :
     (2 : ℝ) • γ ∉ range α ∪ -range α := by
   intro h2
@@ -280,10 +296,11 @@ theorem two_smul_notMem {γ : Dual ℝ t} (hγ : γ ∈ range α ∪ -range α) 
   exact hE'0 (hE'.eq_bot_of_two_smul hEγ hBs hBp hB (fun _ hz ↦ hD.mem_of_forall_lie_eq_zero hα hz)
     hγ0 hEγ0)
 
-/-- **The root pairing of a compact Lie algebra is reduced**: the only real roots proportional to
-a real root `γ` are `±γ`. With `TauCeti.IsRootPlaneDecomposition.isCrystallographic_rootPairing`,
-the real roots form a finite crystallographic reduced root pairing, and so, by
-`RootPairing.instFlipIsReduced`, do their coroots. -/
+/-- *The root pairing of a compact Lie algebra is reduced*: the only real roots proportional to a
+real root $`\gamma` are $`\pm\gamma`. With
+{name}`TauCeti.IsRootPlaneDecomposition.isCrystallographic_rootPairing`, the real roots form a
+finite crystallographic reduced root pairing, and so, by {name}`RootPairing.instFlipIsReduced`, do
+their coroots. -/
 instance isReduced_rootPairing : (hD.rootPairing hBs hBp hB hE hα).IsReduced :=
   RootPairing.isReduced_of_forall_isIndivisible _ fun δ ↦
     RootPairing.isIndivisible_iff.mpr fun γ h ↦

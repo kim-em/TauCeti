@@ -7,40 +7,45 @@ module
 
 public import TauCeti.Algebra.Lie.E6.DoubledMinuscule.GroupScheme
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.ChevalleyRelations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Commuting simple-root subgroups of the doubled type-E₆ minuscule carrier
 
-The numbered positive and negative simple-root subgroups of the integral doubled type-`E₆`
-minuscule carrier on `V(ϖ₁) ⊕ V(ϖ₆)` satisfy the zero-commutator Chevalley relations. Root
-subgroups of the same sign commute when their nodes are not joined in the Dynkin diagram, that is
-when the corresponding entry of `CartanMatrix.E 6` vanishes, and root subgroups of opposite signs
-commute at distinct nodes. These are equalities in the carrier's group of points over every
-commutative ring, including rings of positive characteristic.
+The numbered positive and negative simple-root subgroups of the integral doubled type-$`E_6`
+minuscule carrier on $`V(\varpi_1) \oplus V(\varpi_6)` satisfy the zero-commutator Chevalley
+relations. Root subgroups of the same sign commute when their nodes are not joined in the Dynkin
+diagram, that is when the corresponding entry of {lean}`CartanMatrix.E 6` vanishes, and root
+subgroups of opposite signs commute at distinct nodes. These are equalities in the carrier's group
+of points over every commutative ring, including rings of positive characteristic.
 
 The carrier is built from the Serre presentation of the transposed matrix
-`(CartanMatrix.E 6)ᵀ`, which is `CartanMatrix.E 6` since that matrix is symmetric.
+{lean}`(CartanMatrix.E 6).transpose`, which is {lean}`CartanMatrix.E 6` since that matrix is
+symmetric.
 
 Together with the torus conjugation equations, these relations are part of the pinned
 root-subgroup data used to compare the carrier with a simply connected group scheme of type
-`E₆`. The nonzero commutator formulas at adjacent nodes involve nonsimple root subgroups and are
+$`E_6`. The nonzero commutator formulas at adjacent nodes involve nonsimple root subgroups and are
 not asserted here.
 
 ## Main results
 
-* `TauCeti.E6DoubledMinuscule.commute_rootSubgroupPoints_inl_inl`: positive root subgroups at
-  nonadjacent nodes commute.
-* `TauCeti.E6DoubledMinuscule.commute_rootSubgroupPoints_inr_inr`: negative root subgroups at
-  nonadjacent nodes commute.
-* `TauCeti.E6DoubledMinuscule.commute_rootSubgroupPoints_inl_inr` and
-  `TauCeti.E6DoubledMinuscule.commute_rootSubgroupPoints_inr_inl`: opposite-sign root subgroups at
-  distinct nodes commute.
+* {forward}`TauCeti.E6DoubledMinuscule.commute_rootSubgroupPoints_inl_inl`: positive root subgroups
+  at nonadjacent nodes commute.
+* {forward}`TauCeti.E6DoubledMinuscule.commute_rootSubgroupPoints_inr_inr`: negative root subgroups
+  at nonadjacent nodes commute.
+* {forward}`TauCeti.E6DoubledMinuscule.commute_rootSubgroupPoints_inl_inr` and
+  {forward}`TauCeti.E6DoubledMinuscule.commute_rootSubgroupPoints_inr_inl`: opposite-sign root
+  subgroups at distinct nodes commute.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§25--26.
-* The formal argument follows `TauCeti.Algebra.Lie.E7.Minuscule.ChevalleyRelations`.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§25--26.
+* The formal argument follows
+  {module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.ChevalleyRelations`.
 -/
 
 public section
@@ -55,7 +60,7 @@ universe u
 
 local notation "rootGen" => TauCeti.serreRootGenerator (CartanMatrix.E 6)ᵀ
 
-/-- The entries of the carrier's Cartan matrix are those of `CartanMatrix.E 6`. -/
+/-- The entries of the carrier's Cartan matrix are those of {lean}`CartanMatrix.E 6`. -/
 private theorem cartanMatrix_apply (i j : Fin 6) :
     (CartanMatrix.E 6)ᵀ i j = CartanMatrix.E 6 i j := by
   rw [CartanMatrix.E_transpose]

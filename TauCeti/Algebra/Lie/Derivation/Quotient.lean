@@ -8,35 +8,41 @@ module
 public import TauCeti.Algebra.Lie.Derivation.Basic
 public import Mathlib.Algebra.Lie.Quotient
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivations on quotient algebras
 
-A derivation of an associative algebra descends to a quotient by a two-sided ideal exactly when
-it preserves that ideal. This file constructs that descent, out of the Lie subalgebra
-`TauCeti.stableDerivations` of derivations preserving the ideal, as a homomorphism of Lie algebras
+A derivation of an associative algebra descends to a quotient by a two-sided ideal exactly when it
+preserves that ideal. This file constructs that descent, out of the Lie subalgebra
+{name}`TauCeti.stableDerivations` of derivations preserving the ideal, as a homomorphism of Lie
+algebras
 
-`Der(A, I) → Der(A ⧸ I)`.
+$`\operatorname{Der}(A, I) \to \operatorname{Der}(A / I)`.
 
 The Lie-algebra packaging records that sums, scalar multiples, and commutators of derivations
-preserving `I` still preserve `I`. It lets a Lie algebra acting on `A` by derivations descend its
-action to `A ⧸ I` as soon as stability of `I` has been proved. In particular, derivations of a
+preserving $`I` still preserve $`I`. It lets a Lie algebra acting on $`A` by derivations descend its
+action to $`A / I` as soon as stability of $`I` has been proved. In particular, derivations of a
 universal enveloping algebra can act on the finite quotients used to extend Lie representations.
 
 ## Main definitions
 
-* `TauCeti.derivationQuotientHom`: descent of stable derivations to the quotient algebra.
-* `TauCeti.stableInnerDerivation`: the inner derivations, as a homomorphism of Lie algebras into
-  the derivations preserving a two-sided ideal.
+* {forward}`TauCeti.derivationQuotientHom`: descent of stable derivations to the quotient algebra.
+* {forward}`TauCeti.stableInnerDerivation`: the inner derivations, as a homomorphism of Lie algebras
+  into the derivations preserving a two-sided ideal.
 
 ## Implementation notes
 
-The stabilizer `TauCeti.stableDerivations` of a submodule only uses the module structure of `A`,
-so it belongs to the core derivation API alongside `derivationLieAlgebra`; this file specialises
-it to `I.restrictScalars R` for a two-sided ideal `I`. Descent itself is Mathlib's action of a Lie
-algebra on the quotient of a Lie module by a stable Lie submodule,
-`LieSubmodule.Quotient.actionAsEndoMap`, with its codomain cut down to the derivations of `A ⧸ I`,
-in the same way that `innerDerivation` cuts down `LieAlgebra.ad`.
+The stabilizer {name}`TauCeti.stableDerivations` of a submodule only uses the module structure of
+$`A`, so it belongs to the core derivation API alongside
+{forward_lean (ns := TauCeti)}`derivationLieAlgebra`; this file specialises it to the
+restriction of scalars to $`R` ({name}`Submodule.restrictScalars`) of a two-sided ideal $`I`.
+Descent itself is Mathlib's action of a Lie algebra on the quotient of a Lie module by a stable
+Lie submodule, {name}`LieSubmodule.Quotient.actionAsEndoMap`, with its codomain cut down to the
+derivations of $`A / I`, in the same way that {forward_lean (ns := TauCeti)}`innerDerivation`
+cuts down {name}`LieAlgebra.ad`.
 -/
 
 public section
@@ -60,8 +66,8 @@ theorem innerDerivation_mem_stableDerivations (z : A) :
   simp only [coe_innerDerivation, LieAlgebra.ad_apply, Ring.lie_def]
   exact I.sub_mem (I.mul_mem_left z hx) (I.mul_mem_right z hx)
 
-/-- **The inner derivations preserve a two-sided ideal**: `innerDerivation` with its codomain cut
-down to the derivations preserving `I`, as a homomorphism of Lie algebras. -/
+/-- *The inner derivations preserve a two-sided ideal*: {name}`innerDerivation` with its codomain
+cut down to the derivations preserving {lean}`I`, as a homomorphism of Lie algebras. -/
 def stableInnerDerivation : A →ₗ⁅R⁆ stableDerivations R (I.restrictScalars R) :=
   { (innerDerivation R).toLinearMap.codRestrict
       (stableDerivations R (I.restrictScalars R)).toSubmodule
@@ -92,9 +98,9 @@ private theorem actionAsEndoMap_mem_derivationLieAlgebra
       Ideal.Quotient.mk I x * Ideal.Quotient.mk I ((D : Module.End R A) y)
   rw [derivationLieAlgebra.leibniz, map_add, map_mul, map_mul]
 
-/-- **Stable derivations descend to the quotient.** The assignment sending a derivation of `A`
-that preserves the two-sided ideal `I` to its induced derivation of `A ⧸ I`, as a homomorphism of
-Lie algebras. -/
+/-- *Stable derivations descend to the quotient.* The assignment sending a derivation of {lean}`A`
+that preserves the two-sided ideal {lean}`I` to its induced derivation of $`A / I`, as a
+homomorphism of Lie algebras. -/
 -- Mathlib's action of `Der(A, I)` on the quotient of the Lie module `A` by the stable Lie
 -- submodule `I`, with its codomain cut down to the derivations.
 def derivationQuotientHom :
@@ -108,7 +114,7 @@ def derivationQuotientHom :
         (stableDerivations.lieSubmodule R (I.restrictScalars R))).map_lie D E) }
 
 /-- Descent commutes with the quotient map: applying a stable derivation before or after passing
-to `A ⧸ I` gives the same result. -/
+to $`A / I` gives the same result. -/
 theorem derivationQuotientHom_comp_mkQ (D : stableDerivations R (I.restrictScalars R)) :
     (derivationQuotientHom R I D : Module.End R (A ⧸ I)).comp
         (I.restrictScalars R).mkQ =
@@ -132,8 +138,8 @@ theorem derivationQuotientHom_apply_mk (D : stableDerivations R (I.restrictScala
       Ideal.Quotient.mk I ((D : Module.End R A) x) :=
   LinearMap.congr_fun (derivationQuotientHom_comp_mkQ R I D) x
 
-/-- Descending the inner derivation by `z` gives the inner derivation by the image of `z` in the
-quotient. -/
+/-- Descending the inner derivation by {lean}`z` gives the inner derivation by the image of
+{lean}`z` in the quotient. -/
 @[simp]
 theorem derivationQuotientHom_stableInnerDerivation (z : A) :
     derivationQuotientHom R I (stableInnerDerivation R I z) =

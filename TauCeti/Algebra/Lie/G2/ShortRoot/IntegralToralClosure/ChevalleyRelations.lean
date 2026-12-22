@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.Basic
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.ChevalleyRelations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mixed-sign simple-root relations in the integral short-root G₂ carrier
@@ -23,17 +26,19 @@ integral carrier identified with the carrier generated over the prime field.
 
 ## Main results
 
-* `commute_rootSubgroupPoints_inl_inr`: the positive-negative relation at distinct nodes.
-* `commute_rootSubgroupPoints_inr_inl`: the negative-positive relation at distinct nodes.
+* {forward (full := TauCeti.G2ShortRoot.IntegralToralClosure.commute_rootSubgroupPoints_inl_inr)}`commute_rootSubgroupPoints_inl_inr`:
+  the positive-negative relation at distinct nodes.
+* {forward (full := TauCeti.G2ShortRoot.IntegralToralClosure.commute_rootSubgroupPoints_inr_inl)}`commute_rootSubgroupPoints_inr_inl`:
+  the negative-positive relation at distinct nodes.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§25–26.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§25–26.
 
 The transport through the matrix inclusion follows
-`TauCeti.Algebra.Lie.E7.Minuscule.ChevalleyRelations`, using
-`TauCeti.UniversalEnvelopingAlgebra.commute_kostantRootSubgroupMatrix`.
+{module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.ChevalleyRelations`, using
+{name}`TauCeti.UniversalEnvelopingAlgebra.commute_kostantRootSubgroupMatrix`.
 -/
 
 public section

@@ -8,25 +8,31 @@ module
 public import Mathlib.Algebra.Lie.Loop
 public import TauCeti.Algebra.Lie.Presentation.Basic
 
+set_option doc.verso true
+
 /-!
 # Word-length grading of a free Lie algebra
 
-The homogeneous piece of length `n` is spanned by bracketed words with `n` leaves.
+The homogeneous piece of length $`n` is spanned by bracketed words with $`n` leaves.
 These pieces form an internal Lie grading over any commutative ring, without a
 basis or a characteristic-zero hypothesis.
 
 The grading identifies lower central terms by word length and supports degree
 truncations of free Lie algebras.
 
-Adapted from `Mei/Algebra/Lie/Free/Grading.lean` in
+Adapted from [Mei/Algebra/Lie/Free/Grading.lean][Grading] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`68536122a97fed8e87bc6870b9427151971b9ab2` (Apache 2.0).
+[68536122a97fed8e87bc6870b9427151971b9ab2][Mei-6853612] (Apache 2.0).
 
 ## References
 
-* `LieAlgebra.loopAlgebra` and `LieAlgebra.LoopAlgebra.toFinsupp`: loop algebras and
+* {name}`LieAlgebra.loopAlgebra` and {name}`LieAlgebra.LoopAlgebra.toFinsupp`: loop algebras and
   their coefficients.
-* `TauCeti.FreeLieAlgebra.lieSpan_range_of_eq_top`: Lie generation by the canonical generators.
+* {name}`TauCeti.FreeLieAlgebra.lieSpan_range_of_eq_top`: Lie generation by the canonical
+  generators.
+
+[Grading]: https://github.com/yuma-mizuno-lean/Mei/blob/68536122a97fed8e87bc6870b9427151971b9ab2/Mei/Algebra/Lie/Free/Grading.lean
+[Mei-6853612]: https://github.com/yuma-mizuno-lean/Mei/tree/68536122a97fed8e87bc6870b9427151971b9ab2
 -/
 
 public section

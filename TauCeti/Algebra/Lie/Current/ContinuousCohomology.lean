@@ -11,90 +11,97 @@ public import TauCeti.Algebra.Lie.Current.Topology
 public import TauCeti.Algebra.Lie.Loop.Cocycle
 -- Non-public: used only inside proofs.
 import TauCeti.Algebra.Lie.Killing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous cochains on formal currents
 
-For formal currents `R⸨X⸩ ⊗[R] L` with their order topology, the continuity conditions of
-`TauCeti.LieModule.Cohomology` take the concrete form of the joint-continuity criterion: writing
-`a_N` for the currents of order at least `N`, a one-cochain is continuous when it vanishes on some
-`a_N`, and an alternating two-cochain `c` is continuous when each `c u` vanishes on some `a_N` and
-`c` vanishes on `a_N × a_N` for a single `N`. Since the bracket of currents is continuous,
-coboundaries of continuous one-cochains with trivial coefficients are continuous two-cocycles.
+For formal currents $`R(\!(X)\!) \otimes_R L` with their order topology, the continuity conditions
+of {module}`TauCeti.Algebra.Lie.Cohomology.Continuous.Basic` take the concrete form of the
+joint-continuity criterion: writing $`a_N` for the currents of order at least $`N`, a one-cochain is
+continuous when it vanishes on some $`a_N`, and an alternating two-cochain $`c` is continuous when
+each $`c(u)` vanishes on some $`a_N` and $`c` vanishes on $`a_N \times a_N` for a single $`N`.
+Since the bracket of currents is continuous, coboundaries of continuous one-cochains with trivial
+coefficients are continuous two-cocycles.
 
-The residue cocycle `(f ⊗ x, g ⊗ y) ↦ Res(f dg) Φ(x, y)` of an invariant symmetric form `Φ` is
-continuous: every current pairs to zero with all currents of sufficiently high order, and the
-pairing vanishes on the positive currents `a_0`. Its class in continuous second cohomology is
-therefore defined, and it is nonzero as soon as `Φ` is nonzero; over a domain it has no torsion.
-Indeed no multiple `t • c_Φ` with `t ≠ 0` is a coboundary of any one-cochain, continuous
-or not: a coboundary with trivial coefficients takes equal values on `(X⁻¹ ⊗ x, X ⊗ y)` and
-`(1 ⊗ x, 1 ⊗ y)`, whose brackets agree, while `t • c_Φ` takes `t Φ(x, y)` and `0` there.
+The residue cocycle $`(f \otimes x, g \otimes y) \mapsto \operatorname{Res}(f dg) \Phi(x, y)` of an
+invariant symmetric form $`\Phi` is continuous: every current pairs to zero with all currents of
+sufficiently high order, and the pairing vanishes on the positive currents $`a_0`. Its class in
+continuous second cohomology is therefore defined, and it is nonzero as soon as $`\Phi` is nonzero;
+over a domain it has no torsion. Indeed no multiple $`t \cdot c_{\Phi}` with $`t \ne 0` is a
+coboundary of any one-cochain, continuous or not: a coboundary with trivial coefficients takes equal
+values on $`(X^{-1} \otimes x, X \otimes y)` and $`(1 \otimes x, 1 \otimes y)`, whose brackets
+agree, while $`t \cdot c_{\Phi}` takes $`t \Phi(x, y)` and $`0` there.
 
-Conversely, when `L` is finite-dimensional with nondegenerate Killing form over a field of
-characteristic zero, for instance a semisimple Lie algebra, every continuous 2-cocycle `c` is
-`c_Ψ + d₁₂ f` for an invariant symmetric form `Ψ` and a continuous one-cochain `f`. On polynomial
-currents, the classification of `TauCeti.Algebra.Lie.Loop.Cocycle` writes `c` as `c_Ψ + d₁₂ g` for
-some one-cochain `g`. Joint continuity makes `c` vanish on pairs of currents of order at least some
-`N₀ ≥ 1`; since `L` is perfect, every mode `x_n` with `n ≥ 2 N₀` is a sum of brackets
-`⁅y_{N₀}, z_{n - N₀}⁆`, so `g` vanishes on these modes. Composing `g` with truncation at `2 N₀`
-therefore gives a continuous one-cochain `f` on formal currents extending `g`, and the continuous
-cochains `c` and `c_Ψ + d₁₂ f` agree on the dense polynomial currents, hence everywhere. Density
-alone would not suffice: it is the vanishing of `g` on high modes that makes `g` extend
-continuously. When `Ψ` spans the invariant forms, every continuous 2-cocycle is thus
-`t • c_Ψ + d₁₂ f`; for a simple Lie algebra over an algebraically closed field of characteristic
-zero, the continuous second cohomology of its formal loop algebra is one-dimensional, spanned by
-the residue class of the Killing form.
+Conversely, when $`L` is finite-dimensional with nondegenerate Killing form over a field of
+characteristic zero, for instance a semisimple Lie algebra, every continuous 2-cocycle $`c` is
+$`c_{\Psi} + d_{12} f` for an invariant symmetric form $`\Psi` and a continuous one-cochain $`f`. On
+polynomial currents, the classification of {module}`TauCeti.Algebra.Lie.Loop.Cocycle` writes $`c` as
+$`c_{\Psi} + d_{12} g` for some one-cochain $`g`. Joint continuity makes $`c` vanish on pairs of
+currents of order at least some $`N_0 \ge 1`; since $`L` is perfect, every mode $`x_n` with
+$`n \ge 2 N_0` is a sum of brackets $`[y_{N_0}, z_{n - N_0}]`, so $`g` vanishes on these modes.
+Composing $`g` with truncation at $`2 N_0` therefore gives a continuous one-cochain $`f` on formal
+currents extending $`g`, and the continuous cochains $`c` and $`c_{\Psi} + d_{12} f` agree on the
+dense polynomial currents, hence everywhere. Density alone would not suffice: it is the vanishing of
+$`g` on high modes that makes $`g` extend continuously. When $`\Psi` spans the invariant forms,
+every continuous 2-cocycle is thus $`t \cdot c_{\Psi} + d_{12} f`; for a simple Lie algebra over an
+algebraically closed field of characteristic zero, the continuous second cohomology of its formal
+loop algebra is one-dimensional, spanned by the residue class of the Killing form.
 
-When `Ψ` is nonzero and spans the invariant forms, the classification extends to an arbitrary
-vector space `Z` of coefficients with trivial action, of any dimension: `z ↦ [c_Ψ ⊗ z]`, the class
-of `(f ⊗ x, g ⊗ y) ↦ Res(f dg) Ψ(x, y) • z`, is a linear equivalence from `Z` onto the continuous
-second cohomology with coefficients in `Z`. Injectivity holds for torsion-free `Z` over a domain,
-since a coboundary takes equal values on `(x_{-1}, y_1)` and `(x_0, y_0)`, while `c_Ψ ⊗ z` takes
-`Ψ(x, y) • z` and `0` there. For surjectivity, each functional `φ` turns a continuous
-cocycle `c` into a scalar one, which is `t_φ • c_Ψ` up to a coboundary. The scalars `t_φ` are the
-values `φ z` at a single vector `z`, read off from the values of `c` at `(x_{-1}, y_1)` and
-`(x_0, y_0)`. Since formal currents are perfect, the difference
-`c - c_Ψ ⊗ z` is then the coboundary of a one-cochain with values in `Z`, which vanishes on the
-currents of order at least `2 N` when `c` vanishes on pairs of currents of order at least `N`. No
-finite-dimensionality of `Z` is needed, as no basis of `Z` is used.
+When $`\Psi` is nonzero and spans the invariant forms, the classification extends to an arbitrary
+vector space $`Z` of coefficients with trivial action, of any dimension:
+$`z \mapsto [c_{\Psi} \otimes z]`, the class of
+$`(f \otimes x, g \otimes y) \mapsto \operatorname{Res}(f dg) \Psi(x, y) \cdot z`, is a linear
+equivalence from $`Z` onto the continuous second cohomology with coefficients in $`Z`. Injectivity
+holds for torsion-free $`Z` over a domain, since a coboundary takes equal values on $`(x_{-1}, y_1)`
+and $`(x_0, y_0)`, while $`c_{\Psi} \otimes z` takes $`\Psi(x, y) \cdot z` and $`0` there. For
+surjectivity, each functional $`\varphi` turns a continuous cocycle $`c` into a scalar one, which is
+$`t_{\varphi} \cdot c_{\Psi}` up to a coboundary. The scalars $`t_{\varphi}` are the values
+$`\varphi z` at a single vector $`z`, read off from the values of $`c` at $`(x_{-1}, y_1)` and
+$`(x_0, y_0)`. Since formal currents are perfect, the difference $`c - c_{\Psi} \otimes z` is then
+the coboundary of a one-cochain with values in $`Z`, which vanishes on the currents of order at
+least $`2 N` when $`c` vanishes on pairs of currents of order at least $`N`. No
+finite-dimensionality of $`Z` is needed, as no basis of $`Z` is used.
 
 ## Main results
 
-* `TauCeti.CurrentAlgebra.mem_continuousTwoCochain_iff_orderSubmodule`: the joint-continuity
-  criterion for two-cochains on formal currents.
-* `TauCeti.CurrentAlgebra.d₁₂_mem_continuousTwoCocycle_of_isTrivial`: coboundaries of continuous
-  one-cochains with trivial coefficients are continuous two-cocycles.
-* `TauCeti.CurrentAlgebra.twoCochainOfBilinear_mem_continuousTwoCocycle`: the residue cocycle is
-  continuous.
-* `TauCeti.CurrentAlgebra.residueClass`: its class in continuous second cohomology.
-* `TauCeti.CurrentAlgebra.residueClass_add`, `TauCeti.CurrentAlgebra.residueClass_smul`: the
-  residue class is linear in the form.
-* `TauCeti.CurrentAlgebra.smul_residueClass_eq_zero_iff`: a multiple of the residue class of a
-  nonzero form over a domain vanishes only when the scalar does.
-* `TauCeti.CurrentAlgebra.residueClass_inj`: distinct invariant symmetric forms have distinct
-  residue classes over every commutative ring.
-* `TauCeti.CurrentAlgebra.exists_eq_twoCochainOfBilinear_add_d₁₂`: every continuous 2-cocycle is
-  the residue cocycle of an invariant symmetric form plus a continuous coboundary.
-* `TauCeti.CurrentAlgebra.exists_eq_smul_twoCochainOfBilinear_add_d₁₂`: when `Ψ` spans the
-  invariant forms, every continuous 2-cocycle is a multiple of the residue cocycle of `Ψ` plus a
-  continuous coboundary.
-* `TauCeti.CurrentAlgebra.residueClassMap`: the residue class `z ↦ [c_Φ ⊗ z]` with coefficients
-  in a module `Z` with trivial action.
-* `TauCeti.CurrentAlgebra.residueClassMap_injective`: it is injective for a nonzero form over a
-  domain and torsion-free `Z`.
-* `TauCeti.CurrentAlgebra.exists_eq_twoCochainOfBilinearSMulRight_add_d₁₂`: for a form `Ψ`
-  spanning the invariant forms, every continuous 2-cocycle with values in a vector space `Z` is a
-  residue cocycle `c_Ψ ⊗ z` plus a continuous coboundary.
-* `TauCeti.CurrentAlgebra.residueClassEquiv`: for a nonzero form `Ψ` spanning the invariant forms,
-  the linear equivalence `z ↦ [c_Ψ ⊗ z]` from any vector space `Z` onto continuous second
-  cohomology with coefficients in `Z`.
-* `TauCeti.CurrentAlgebra.finrank_continuousSecondCohomology_eq_one`: for a simple Lie algebra
-  over an algebraically closed field of characteristic zero, continuous second cohomology of
+* {forward}`TauCeti.CurrentAlgebra.mem_continuousTwoCochain_iff_orderSubmodule`: the
+  joint-continuity criterion for two-cochains on formal currents.
+* {forward}`TauCeti.CurrentAlgebra.d₁₂_mem_continuousTwoCocycle_of_isTrivial`: coboundaries of
+  continuous one-cochains with trivial coefficients are continuous two-cocycles.
+* {forward}`TauCeti.CurrentAlgebra.twoCochainOfBilinear_mem_continuousTwoCocycle`: the residue
+  cocycle is continuous.
+* {forward}`TauCeti.CurrentAlgebra.residueClass`: its class in continuous second cohomology.
+* {forward}`TauCeti.CurrentAlgebra.residueClass_add`,
+  {forward}`TauCeti.CurrentAlgebra.residueClass_smul`: the residue class is linear in the form.
+* {forward}`TauCeti.CurrentAlgebra.smul_residueClass_eq_zero_iff`: a multiple of the residue class
+  of a nonzero form over a domain vanishes only when the scalar does.
+* {forward}`TauCeti.CurrentAlgebra.residueClass_inj`: distinct invariant symmetric forms have
+  distinct residue classes over every commutative ring.
+* {forward}`TauCeti.CurrentAlgebra.exists_eq_twoCochainOfBilinear_add_d₁₂`: every continuous
+  2-cocycle is the residue cocycle of an invariant symmetric form plus a continuous coboundary.
+* {forward}`TauCeti.CurrentAlgebra.exists_eq_smul_twoCochainOfBilinear_add_d₁₂`: when $`\Psi` spans
+  the invariant forms, every continuous 2-cocycle is a multiple of the residue cocycle of $`\Psi`
+  plus a continuous coboundary.
+* {forward}`TauCeti.CurrentAlgebra.residueClassMap`: the residue class
+  $`z \mapsto [c_{\Phi} \otimes z]` with coefficients in a module $`Z` with trivial action.
+* {forward}`TauCeti.CurrentAlgebra.residueClassMap_injective`: it is injective for a nonzero form
+  over a domain and torsion-free $`Z`.
+* {forward}`TauCeti.CurrentAlgebra.exists_eq_twoCochainOfBilinearSMulRight_add_d₁₂`: for a form
+  $`\Psi` spanning the invariant forms, every continuous 2-cocycle with values in a vector space
+  $`Z` is a residue cocycle $`c_{\Psi} \otimes z` plus a continuous coboundary.
+* {forward}`TauCeti.CurrentAlgebra.residueClassEquiv`: for a nonzero form $`\Psi` spanning the
+  invariant forms, the linear equivalence $`z \mapsto [c_{\Psi} \otimes z]` from any vector space
+  $`Z` onto continuous second cohomology with coefficients in $`Z`.
+* {forward}`TauCeti.CurrentAlgebra.finrank_continuousSecondCohomology_eq_one`: for a simple Lie
+  algebra over an algebraically closed field of characteristic zero, continuous second cohomology of
   formal currents is one-dimensional.
 
 ## References
 
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, §1.3, for the continuous cohomology of
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, §1.3, for the continuous cohomology of
   the formal loop algebra and its residue class.
 -/
 
@@ -115,16 +122,16 @@ attribute [local instance 1100] HahnSeries.instAlgebra
 variable {R L M : Type*} [CommRing R] [LieRing L] [LieAlgebra R L] [AddCommGroup M] [Module R M]
 
 /-- A one-cochain on formal currents is continuous exactly when it vanishes on all currents of
-some order `N`. -/
+some order $`N`. -/
 theorem mem_continuousOneCochain_iff_orderSubmodule {f : oneCochain R (currentAlgebra R L) M} :
     f ∈ continuousOneCochain R (currentAlgebra R L) M ↔
       ∃ N : ℤ, ∀ u ∈ orderSubmodule R L N, f u = 0 := by
   simp [mem_continuousOneCochain_iff,
     (hasBasis_nhds_zero R L).eventually_iff]
 
-/-- **The joint-continuity criterion on formal currents.** An alternating two-cochain `c` on
-formal currents is continuous exactly when each partial map `c u` vanishes on the currents of some
-order, and `c` vanishes on all pairs of currents of order at least a single `N`. -/
+/-- *The joint-continuity criterion on formal currents.* An alternating two-cochain {lean}`c` on
+formal currents is continuous exactly when each partial map $`c(u)` vanishes on the currents of some
+order, and {lean}`c` vanishes on all pairs of currents of order at least a single $`N`. -/
 theorem mem_continuousTwoCochain_iff_orderSubmodule {c : twoCochain R (currentAlgebra R L) M} :
     c ∈ continuousTwoCochain R (currentAlgebra R L) M ↔
       (∀ u, ∃ N : ℤ, ∀ v ∈ orderSubmodule R L N, c u v = 0) ∧
@@ -161,9 +168,9 @@ theorem twoCochainOfBilinear_mem_continuousTwoCocycle (Φ : LinearMap.BilinForm 
   mem_continuousTwoCocycle_iff.mpr ⟨twoCochainOfBilinear_mem_continuousTwoCochain R L Φ hΦs,
     twoCocycleOfBilinear_coe R L Φ hΦ hΦs ▸ (twoCocycleOfBilinear R L Φ hΦ hΦs).property⟩
 
-/-- The residue class of an invariant symmetric form `Φ`: the class of the residue cocycle
-`(f ⊗ x, g ⊗ y) ↦ Res(f dg) Φ(x, y)` in the continuous second cohomology of formal currents with
-trivial coefficients. -/
+/-- The residue class of an invariant symmetric form {lean}`Φ`: the class of the residue cocycle
+$`(f \otimes x, g \otimes y) \mapsto \operatorname{Res}(f dg) \Phi(x, y)` in the continuous second
+cohomology of formal currents with trivial coefficients. -/
 def residueClass (Φ : LinearMap.BilinForm R L) (hΦ : Φ.lieInvariant L) (hΦs : Φ.IsSymm) :
     continuousSecondCohomology R (currentAlgebra R L) (TrivialLieModule R (currentAlgebra R L) R) :=
   continuousSecondCohomologyMk R (currentAlgebra R L) (TrivialLieModule R (currentAlgebra R L) R)
@@ -208,7 +215,7 @@ theorem residueClass_zero (h0 : (0 : LinearMap.BilinForm R L).lieInvariant L)
     (h0s : (0 : LinearMap.BilinForm R L).IsSymm) : residueClass R L 0 h0 h0s = 0 := by
   simpa using residueClass_smul (0 : R) h0 h0s (by simpa using h0) (by simp)
 
-/-- **A continuous class determines its form.** Over every commutative ring, two invariant
+/-- *A continuous class determines its form.* Over every commutative ring, two invariant
 symmetric forms have the same residue class exactly when they are equal. -/
 @[simp]
 theorem residueClass_inj {Φ Ψ : LinearMap.BilinForm R L}
@@ -232,7 +239,7 @@ theorem residueClass_inj {Φ Ψ : LinearMap.BilinForm R L}
     ring) x y
   simpa using this
 
-/-- **A residue class vanishes exactly when its form does.** Over every commutative ring. -/
+/-- *A residue class vanishes exactly when its form does.* Over every commutative ring. -/
 @[simp]
 theorem residueClass_eq_zero_iff {Φ : LinearMap.BilinForm R L}
     (hΦ : Φ.lieInvariant L) (hΦs : Φ.IsSymm) :
@@ -248,8 +255,8 @@ theorem residueClass_ne_zero {Φ : LinearMap.BilinForm R L}
     residueClass R L Φ hΦ hΦs ≠ 0 :=
   fun h ↦ hΦ0 ((residueClass_eq_zero_iff hΦ hΦs).mp h)
 
-/-- A multiple `t • [c_Φ]` of a residue class vanishes exactly when `t • Φ` does, over every
-commutative ring. -/
+/-- A multiple $`t \cdot [c_{\Phi}]` of a residue class vanishes exactly when $`t \cdot \Phi` does,
+over every commutative ring. -/
 theorem smul_residueClass_eq_zero_iff_smul_eq_zero {Φ : LinearMap.BilinForm R L}
     (hΦ : Φ.lieInvariant L) (hΦs : Φ.IsSymm) (t : R) :
     t • residueClass R L Φ hΦ hΦs = 0 ↔ t • Φ = 0 := by
@@ -257,9 +264,9 @@ theorem smul_residueClass_eq_zero_iff_smul_eq_zero {Φ : LinearMap.BilinForm R L
   have hts : (t • Φ).IsSymm := ⟨fun x y ↦ by simp [hΦs.eq x y]⟩
   rw [← residueClass_smul t hΦ hΦs hti hts, residueClass_eq_zero_iff]
 
-/-- **The residue class of a nonzero form is torsion-free.** Over a domain, a multiple
-`t • [c_Φ]` of the residue class of a nonzero invariant symmetric form vanishes in continuous
-second cohomology only for `t = 0`. -/
+/-- *The residue class of a nonzero form is torsion-free.* Over a domain, a multiple
+$`t \cdot [c_{\Phi}]` of the residue class of a nonzero invariant symmetric form vanishes in
+continuous second cohomology only for $`t = 0`. -/
 theorem smul_residueClass_eq_zero_iff [IsDomain R] {Φ : LinearMap.BilinForm R L}
     (hΦ : Φ.lieInvariant L) (hΦs : Φ.IsSymm) (hΦ0 : Φ ≠ 0) (t : R) :
     t • residueClass R L Φ hΦ hΦs = 0 ↔ t = 0 := by
@@ -270,9 +277,9 @@ section Coefficients
 variable {Z : Type*} [AddCommGroup Z] [Module R Z]
 
 variable (R L) in
-/-- The residue cochain with coefficients in a module `Z` with trivial action, of an invariant
-symmetric form `Φ`, is a continuous 2-cocycle. Invariance of `Φ` is what makes the residue
-cochain a cocycle. -/
+/-- The residue cochain with coefficients in a module {lean}`Z` with trivial action, of an invariant
+symmetric form {lean}`Φ`, is a continuous 2-cocycle. Invariance of {lean}`Φ` is what makes the
+residue cochain a cocycle. -/
 theorem twoCochainOfBilinearSMulRight_mem_continuousTwoCocycle (Φ : LinearMap.BilinForm R L)
     (hΦ : Φ.lieInvariant L) (hΦs : Φ.IsSymm) (z : Z) :
     twoCochainOfBilinearSMulRight R L Φ hΦs z ∈
@@ -287,9 +294,11 @@ theorem twoCochainOfBilinearSMulRight_mem_continuousTwoCocycle (Φ : LinearMap.B
     LinearMap.toSpanSingleton_apply, one_smul] at h
 
 variable (R L) in
-/-- The residue class with coefficients in a module `Z` with trivial action: the linear map sending
-`z : Z` to the class of the residue cocycle `(f ⊗ x, g ⊗ y) ↦ Res(f dg) Φ(x, y) • z` in the
-continuous second cohomology of formal currents. For `Z = R` it sends `t` to `t • residueClass`.
+/-- The residue class with coefficients in a module {lean}`Z` with trivial action: the linear map
+sending $`z : Z` to the class of the residue cocycle
+$`(f \otimes x, g \otimes y) \mapsto \operatorname{Res}(f dg) \Phi(x, y) \cdot z` in the continuous
+second cohomology of formal currents. For $`Z = R` it sends $`t` to {name}`residueClass` scaled by
+$`t`.
 -/
 def residueClassMap (Φ : LinearMap.BilinForm R L) (hΦ : Φ.lieInvariant L) (hΦs : Φ.IsSymm) :
     Z →ₗ[R] continuousSecondCohomology R (currentAlgebra R L)
@@ -298,7 +307,7 @@ def residueClassMap (Φ : LinearMap.BilinForm R L) (hΦ : Φ.lieInvariant L) (h�
     (twoCochainOfBilinearSMulRight R L Φ hΦs).codRestrict _
     (twoCochainOfBilinearSMulRight_mem_continuousTwoCocycle R L Φ hΦ hΦs)
 
-/-- The residue class with coefficients in `Z` is represented by the residue cocycle. -/
+/-- The residue class with coefficients in {lean}`Z` is represented by the residue cocycle. -/
 theorem residueClassMap_apply (Φ : LinearMap.BilinForm R L) (hΦ : Φ.lieInvariant L)
     (hΦs : Φ.IsSymm) (z : Z) :
     residueClassMap R L Φ hΦ hΦs z =
@@ -307,7 +316,8 @@ theorem residueClassMap_apply (Φ : LinearMap.BilinForm R L) (hΦ : Φ.lieInvari
         twoCochainOfBilinearSMulRight_mem_continuousTwoCocycle R L Φ hΦ hΦs z⟩ :=
   (rfl)
 
-/-- For `Z = R`, the residue class with coefficient `t` is `t • residueClass`. -/
+/-- For $`Z = R`, the residue class with coefficient {lean}`t` is {name}`residueClass` scaled by
+$`t`. -/
 @[simp]
 theorem residueClassMap_self (Φ : LinearMap.BilinForm R L) (hΦ : Φ.lieInvariant L)
     (hΦs : Φ.IsSymm) (t : R) :
@@ -315,8 +325,8 @@ theorem residueClassMap_self (Φ : LinearMap.BilinForm R L) (hΦ : Φ.lieInvaria
   conv_lhs => rw [← mul_one t, ← smul_eq_mul, map_smul]
   simp only [residueClassMap_apply, residueClass_eq_mk, twoCochainOfBilinearSMulRight_one]
 
-/-- **Residue classes with coefficients detect their coefficient.** Over a domain, the residue
-class of a nonzero invariant symmetric form with coefficients in a torsion-free module `Z`, for
+/-- *Residue classes with coefficients detect their coefficient.* Over a domain, the residue class
+of a nonzero invariant symmetric form with coefficients in a torsion-free module {lean}`Z`, for
 instance any vector space, is injective in its coefficient. -/
 theorem residueClassMap_injective [IsDomain R] [Module.IsTorsionFree R Z]
     {Φ : LinearMap.BilinForm R L} (hΦ : Φ.lieInvariant L) (hΦs : Φ.IsSymm) (hΦ0 : Φ ≠ 0) :
@@ -334,9 +344,9 @@ theorem residueClassMap_injective [IsDomain R] [Module.IsTorsionFree R Z]
   exact (smul_eq_zero.mp
     (smul_eq_zero_of_neg_apply_lie_eq Φ (fun u ↦ eZ (f u)) z hval x y)).resolve_left hxy
 
-/-- A linear map on polynomial currents which vanishes on all modes `t^n ⊗ x` with `n ≥ N`
+/-- A linear map on polynomial currents which vanishes on all modes $`t^n \otimes x` with $`n \ge N`
 extends to a continuous one-cochain on formal currents with trivial coefficients, by truncating
-below `N`. -/
+below {lean}`N`. -/
 theorem exists_mem_continuousOneCochain_apply_ofLoop_eq {N : ℤ}
     (g : LieAlgebra.loopAlgebra R ℤ L →ₗ[R] Z)
     (hg : ∀ n, N ≤ n → ∀ x, g (AddMonoidAlgebra.single n 1 ⊗ₜ x) = 0) :
@@ -359,11 +369,11 @@ variable {K L : Type*} [Field K] [CharZero K] [LieRing L] [LieAlgebra K L]
 
 open _root_.LieAlgebra
 
-/-- **Every continuous 2-cocycle on formal currents is a residue cocycle up to a continuous
-coboundary.** Let `L` be a finite-dimensional Lie algebra with nondegenerate Killing form over a
-field of characteristic zero, for instance a semisimple Lie algebra. Every continuous 2-cocycle
-with trivial coefficients on formal currents is `c_Ψ + d₁₂ f` for an invariant symmetric form `Ψ`
-on `L` and a continuous one-cochain `f`. -/
+/-- *Every continuous 2-cocycle on formal currents is a residue cocycle up to a continuous
+coboundary.* Let {lean}`L` be a finite-dimensional Lie algebra with nondegenerate Killing form over
+a field of characteristic zero, for instance a semisimple Lie algebra. Every continuous 2-cocycle
+with trivial coefficients on formal currents is $`c_{\Psi} + d_{12} f` for an invariant symmetric
+form $`\Psi` on {lean}`L` and a continuous one-cochain $`f`. -/
 theorem exists_eq_twoCochainOfBilinear_add_d₁₂ {c : twoCochain K (currentAlgebra K L)
       (TrivialLieModule K (currentAlgebra K L) K)}
     (hc : c ∈ continuousTwoCocycle K (currentAlgebra K L)
@@ -425,11 +435,11 @@ theorem exists_eq_twoCochainOfBilinear_add_d₁₂ {c : twoCochain K (currentAlg
   rw [twoCochainOfBilinear_ofLoop]
   ring
 
-/-- **Every continuous 2-cocycle on formal currents is a multiple of a spanning residue cocycle up
-to a continuous coboundary.** Under the hypotheses of `exists_eq_twoCochainOfBilinear_add_d₁₂`,
-let `Ψ` be a symmetric form on `L` spanning the invariant forms. Every continuous 2-cocycle with
-trivial coefficients on formal currents is `t • c_Ψ + d₁₂ f` for a scalar `t` and a continuous
-one-cochain `f`. -/
+/-- *Every continuous 2-cocycle on formal currents is a multiple of a spanning residue cocycle up to
+a continuous coboundary.* Under the hypotheses of {name}`exists_eq_twoCochainOfBilinear_add_d₁₂`,
+let {lean}`Ψ` be a symmetric form on {lean}`L` spanning the invariant forms. Every continuous
+2-cocycle with trivial coefficients on formal currents is $`t \cdot c_{\Psi} + d_{12} f` for a
+scalar $`t` and a continuous one-cochain $`f`. -/
 theorem exists_eq_smul_twoCochainOfBilinear_add_d₁₂ {Ψ : LinearMap.BilinForm K L}
     (hΨs : Ψ.IsSymm)
     (hspan : ∀ Φ : LinearMap.BilinForm K L, Φ.lieInvariant L → ∃ t : K, Φ = t • Ψ)
@@ -445,11 +455,11 @@ theorem exists_eq_smul_twoCochainOfBilinear_add_d₁₂ {Ψ : LinearMap.BilinFor
 
 variable {Z : Type*} [AddCommGroup Z] [Module K Z]
 
-/-- **Every continuous 2-cocycle with discrete coefficients is a residue cocycle up to a continuous
-coboundary.** Under the hypotheses of `exists_eq_smul_twoCochainOfBilinear_add_d₁₂`, let `Z` be
-any vector space with trivial action, of arbitrary dimension. Every continuous 2-cocycle on formal
-currents with values in `Z` is `c_Ψ ⊗ z + d₁₂ f` for a vector `z` and a continuous one-cochain
-`f`. -/
+/-- *Every continuous 2-cocycle with discrete coefficients is a residue cocycle up to a continuous
+coboundary.* Under the hypotheses of {name}`exists_eq_smul_twoCochainOfBilinear_add_d₁₂`, let
+{lean}`Z` be any vector space with trivial action, of arbitrary dimension. Every continuous
+2-cocycle on formal currents with values in {lean}`Z` is $`c_{\Psi} \otimes z + d_{12} f` for a
+vector $`z` and a continuous one-cochain $`f`. -/
 theorem exists_eq_twoCochainOfBilinearSMulRight_add_d₁₂ {Ψ : LinearMap.BilinForm K L}
     (hΨs : Ψ.IsSymm)
     (hspan : ∀ Φ : LinearMap.BilinForm K L, Φ.lieInvariant L → ∃ t : K, Φ = t • Ψ)
@@ -523,9 +533,9 @@ theorem exists_eq_twoCochainOfBilinearSMulRight_add_d₁₂ {Ψ : LinearMap.Bili
   rw [hF]
   exact (add_sub_cancel _ c).symm
 
-/-- **Continuous second cohomology with discrete coefficients is spanned by residue classes.**
-Under the hypotheses of `exists_eq_twoCochainOfBilinearSMulRight_add_d₁₂`, the residue class map
-with coefficients in any vector space `Z` with trivial action is surjective. -/
+/-- *Continuous second cohomology with discrete coefficients is spanned by residue classes.* Under
+the hypotheses of {name}`exists_eq_twoCochainOfBilinearSMulRight_add_d₁₂`, the residue class map
+with coefficients in any vector space {lean}`Z` with trivial action is surjective. -/
 theorem residueClassMap_surjective {Ψ : LinearMap.BilinForm K L} (hΨ : Ψ.lieInvariant L)
     (hΨs : Ψ.IsSymm)
     (hspan : ∀ Φ : LinearMap.BilinForm K L, Φ.lieInvariant L → ∃ t : K, Φ = t • Ψ) :
@@ -540,12 +550,13 @@ theorem residueClassMap_surjective {Ψ : LinearMap.BilinForm K L} (hΨ : Ψ.lieI
     abel⟩
 
 variable (Z) in
-/-- **Continuous second cohomology of formal currents with discrete coefficients.** Under the
-hypotheses of `exists_eq_twoCochainOfBilinearSMulRight_add_d₁₂`, and assuming `Ψ` is nonzero (which
-injectivity of the residue class map needs), for every vector space `Z` with
-trivial action, of arbitrary dimension, the residue class map `z ↦ [c_Ψ ⊗ z]` is a linear
-equivalence from `Z` onto the continuous second cohomology of formal currents with coefficients in
-`Z`. For `Z = K` it sends `t` to `t • residueClass` (`residueClassMap_self`). -/
+/-- *Continuous second cohomology of formal currents with discrete coefficients.* Under the
+hypotheses of {name}`exists_eq_twoCochainOfBilinearSMulRight_add_d₁₂`, and assuming {lean}`Ψ` is
+nonzero (which injectivity of the residue class map needs), for every vector space {lean}`Z` with
+trivial action, of arbitrary dimension, the residue class map $`z \mapsto [c_{\Psi} \otimes z]` is a
+linear equivalence from {lean}`Z` onto the continuous second cohomology of formal currents with
+coefficients in {lean}`Z`. For $`Z = K` it sends $`t` to {name}`residueClass` scaled by $`t`
+({name}`residueClassMap_self`). -/
 def residueClassEquiv {Ψ : LinearMap.BilinForm K L} (hΨ : Ψ.lieInvariant L)
     (hΨs : Ψ.IsSymm)
     (hspan : ∀ Φ : LinearMap.BilinForm K L, Φ.lieInvariant L → ∃ t : K, Φ = t • Ψ)
@@ -555,8 +566,8 @@ def residueClassEquiv {Ψ : LinearMap.BilinForm K L} (hΨ : Ψ.lieInvariant L)
   LinearEquiv.ofBijective (residueClassMap K L Ψ hΨ hΨs)
     ⟨residueClassMap_injective hΨ hΨs hΨ0, residueClassMap_surjective hΨ hΨs hspan⟩
 
-/-- The residue class equivalence `residueClassEquiv` is given by the residue class map
-`residueClassMap`. -/
+/-- The residue class equivalence {name}`residueClassEquiv` is given by the residue class map
+{name}`residueClassMap`. -/
 @[simp]
 theorem residueClassEquiv_apply {Ψ : LinearMap.BilinForm K L} (hΨ : Ψ.lieInvariant L)
     (hΨs : Ψ.IsSymm)
@@ -566,9 +577,9 @@ theorem residueClassEquiv_apply {Ψ : LinearMap.BilinForm K L} (hΨ : Ψ.lieInva
   (rfl)
 
 variable (K L) in
-/-- **The continuous second cohomology of the formal loop algebra of a simple Lie algebra is
-one-dimensional.** Here `L` is a finite-dimensional Lie algebra over an algebraically closed field
-of characteristic zero whose adjoint module is irreducible and whose Killing form is
+/-- *The continuous second cohomology of the formal loop algebra of a simple Lie algebra is
+one-dimensional.* Here {lean}`L` is a finite-dimensional Lie algebra over an algebraically closed
+field of characteristic zero whose adjoint module is irreducible and whose Killing form is
 nondegenerate, for instance a simple Lie algebra; the residue class of the Killing form spans. -/
 theorem finrank_continuousSecondCohomology_eq_one [IsAlgClosed K]
     [_root_.LieModule.IsIrreducible K L L] :

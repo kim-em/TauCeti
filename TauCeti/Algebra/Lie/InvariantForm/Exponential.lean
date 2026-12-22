@@ -14,33 +14,39 @@ import Mathlib.Topology.Algebra.Module.FiniteDimension
 import TauCeti.Analysis.Normed.Algebra.Derivation.Exponential
 import TauCeti.Analysis.Normed.Operator.Exponential
 import TauCeti.Analysis.SpecialFunctions.Exponential.BilinForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The inner automorphisms `exp (s ad X)` of a real Lie algebra
+# The inner automorphisms $`\exp(s \operatorname{ad}(X))` of a real Lie algebra
 
-Let `L` be a finite-dimensional real Lie algebra with an invariant bilinear form `B`, and `X ∈ L`.
-For every `s ∈ ℝ` there is a Lie algebra automorphism `θ` of `L` preserving `B` whose matrix in
-every basis of `L` is the matrix exponential `exp (s M)` of the matrix `M` of `ad X`
-(`LinearMap.BilinForm.exists_lieEquiv_apply_eq_cos_smul_add_sin_smul`): it is the automorphism
-`exp (s ad X)`, identified without choosing a norm on `L`. It fixes every element commuting with
-`X`, and it rotates every pair `p, q` with `⁅X, p⁆ = q` and `⁅X, q⁆ = -p` by the angle `s`:
-`θ p = cos s • p + sin s • q`.
+Let $`L` be a finite-dimensional real Lie algebra with an invariant bilinear form $`B`, and
+$`X \in L`. For every $`s \in \mathbb{R}` there is a Lie algebra automorphism $`\theta` of $`L`
+preserving $`B` whose matrix in every basis of $`L` is the matrix exponential $`\exp(s(M))` of the
+matrix $`M` of $`\operatorname{ad}(X)`
+({forward}`LinearMap.BilinForm.exists_lieEquiv_apply_eq_cos_smul_add_sin_smul`): it is the
+automorphism $`\exp(s \operatorname{ad}(X))`, identified without choosing a norm on $`L`. It fixes
+every element commuting with $`X`, and it rotates every pair $`p, q` with $`[X, p] = q` and
+$`[X, q] = -p` by the angle $`s`: $`\theta p = \cos s \cdot p + \sin s \cdot q`.
 
-The proof computes `θ` as the operator exponential of `s ad X` for an auxiliary norm on `L`. That it
-preserves the bracket comes from the Leibniz rule for the exponential of an operator
-(`ContinuousLinearMap.exp_apply_apply_of_leibniz`), since `ad X` is a derivation of the bracket by
-the Jacobi identity. That it preserves `B` comes from `LinearMap.IsSkewAdjoint.apply_exp_apply_exp`,
-since `ad X` is skew for `B` by invariance.
+The proof computes $`\theta` as the operator exponential of $`s \operatorname{ad}(X)` for an
+auxiliary norm on $`L`. That it preserves the bracket comes from the Leibniz rule for the
+exponential of an operator ({name}`ContinuousLinearMap.exp_apply_apply_of_leibniz`), since
+$`\operatorname{ad}(X)` is a derivation of the bracket by the Jacobi identity. That it preserves
+$`B` comes from {name}`LinearMap.IsSkewAdjoint.apply_exp_apply_exp`, since $`\operatorname{ad}(X)`
+is skew for $`B` by invariance.
 
-For an element `X` of the rank-one subalgebra of a root of a compact Lie algebra, the angle `s = π`
-gives the inner automorphisms realizing the root reflections, in
-`TauCeti.Algebra.Lie.InvariantForm.Reflection`.
+For an element $`X` of the rank-one subalgebra of a root of a compact Lie algebra, the angle
+$`s = \pi` gives the inner automorphisms realizing the root reflections, in
+{module -checked}`TauCeti.Algebra.Lie.InvariantForm.Reflection`.
 
 ## Main results
 
-* `LinearMap.BilinForm.exists_lieEquiv_apply_eq_cos_smul_add_sin_smul`: `exp (s ad X)`, identified
-  through matrices in any basis, is a Lie algebra automorphism preserving `B`, fixing the
-  centralizer of `X` and rotating the `ad X`-rotation pairs by the angle `s`.
+* {forward}`LinearMap.BilinForm.exists_lieEquiv_apply_eq_cos_smul_add_sin_smul`:
+  $`\exp(s \operatorname{ad}(X))`, identified through matrices in any basis, is a Lie algebra
+  automorphism preserving $`B`, fixing the centralizer of $`X` and rotating the
+  $`\operatorname{ad}(X)`-rotation pairs by the angle $`s`.
 -/
 
 public section
@@ -51,11 +57,13 @@ namespace LinearMap.BilinForm
 
 variable {L : Type*} [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L]
 
-/-- **The inner automorphism `exp (s ad X)`.** For an element `X` of a finite-dimensional real Lie
-algebra `L`, an invariant bilinear form `B` and `s ∈ ℝ`, there is a Lie algebra automorphism `θ`
-of `L` whose matrix in every basis `b`, indexed by a finite type in `Type`, is the matrix
-exponential of `s` times the matrix of `ad X`. It preserves `B`, fixes every element commuting with
-`X`, and sends `p` to `cos s • p + sin s • q` whenever `⁅X, p⁆ = q` and `⁅X, q⁆ = -p`. -/
+/-- *The inner automorphism $`\exp(s \operatorname{ad}(X))`.* For an element {lean}`X` of a
+finite-dimensional real Lie algebra {lean}`L`, an invariant bilinear form {lean}`B` and
+$`s \in \mathbb{R}`, there is a Lie algebra automorphism $`\theta` of {lean}`L` whose matrix in
+every basis $`b`, indexed by a finite type in {lean}`Type`, is the matrix exponential of {lean}`s`
+times the matrix of $`\operatorname{ad}(X)`. It preserves {lean}`B`, fixes every element commuting
+with {lean}`X`, and sends $`p` to $`\cos s \cdot p + \sin s \cdot q` whenever $`[X, p] = q` and
+$`[X, q] = -p`. -/
 theorem exists_lieEquiv_apply_eq_cos_smul_add_sin_smul (B : LinearMap.BilinForm ℝ L)
     (hB : B.lieInvariant L) (X : L) (s : ℝ) :
     ∃ θ : L ≃ₗ⁅ℝ⁆ L,

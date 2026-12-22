@@ -8,34 +8,37 @@ module
 public import TauCeti.Algebra.Lie.E7.Minuscule.PointsFunctor
 public import TauCeti.Algebra.Lie.E7.Minuscule.Weyl
 public import TauCeti.Algebra.Lie.Presentation.MinusculeWeightTable.Braid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Braid relations in the E₇ minuscule carrier
 
-The pinned simple Weyl points `nᵢ = xᵢ(1) x₋ᵢ(-1) xᵢ(1)` satisfy the commuting and
+The pinned simple Weyl points $`n_i = x_i(1) x_{-i}(-1) x_i(1)` satisfy the commuting and
 three-factor braid relations of the Bourbaki E₇ diagram. These are equalities in the explicit
 carrier, not merely equalities modulo its weight torus. They supply coherence for transporting
 root subgroups along simple-reflection words, over every commutative coefficient ring.
 
-The integral minuscule matrices of `TauCeti.E7Minuscule.raisingMatrix` and
-`TauCeti.E7Minuscule.loweringMatrix` make each simple Weyl point a signed permutation of the
+The integral minuscule matrices of {name}`TauCeti.E7Minuscule.raisingMatrix` and
+{name}`TauCeti.E7Minuscule.loweringMatrix` make each simple Weyl point a signed permutation of the
 fifty-six weight vectors. The relations retain these signs, including before reduction in
 characteristic two. No identification with an independently pinned group scheme is asserted.
 
 ## Main declarations
 
-* `TauCeti.E7Minuscule.coe_simpleWeylPoint_mulVec_single`
-* `TauCeti.E7Minuscule.commute_simpleWeylPoint_of_cartanMatrix_eq_zero`
-* `TauCeti.E7Minuscule.simpleWeylPoint_braid_of_cartanMatrix_eq_neg_one`
+* {forward}`TauCeti.E7Minuscule.coe_simpleWeylPoint_mulVec_single`
+* {forward}`TauCeti.E7Minuscule.commute_simpleWeylPoint_of_cartanMatrix_eq_zero`
+* {forward}`TauCeti.E7Minuscule.simpleWeylPoint_braid_of_cartanMatrix_eq_neg_one`
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §6, for the relations between pinned Weyl lifts.
-* R. W. Carter, *Simple Groups of Lie Type*, §6.4.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate VI, for the numbering.
+* R. Steinberg, _Lectures on Chevalley Groups_, §6, for the relations between pinned Weyl lifts.
+* R. W. Carter, _Simple Groups of Lie Type_, §6.4.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate VI, for the numbering.
 
 The explicit weight and reflection data are those of
-`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E7.MinusculeWeight`.
+{module}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E7.MinusculeWeight`.
 -/
 
 public section
@@ -57,7 +60,7 @@ theorem coe_simpleWeylPoint (i : Fin 7) (R : Type*) [CommRing R] :
     weightTable_loweringMatrix, sub_eq_add_neg]
 
 /-- A simple Weyl point acts by the weight reflection, with a minus sign exactly at
-simple-coroot coordinate `1`. -/
+simple-coroot coordinate $`1`. -/
 theorem coe_simpleWeylPoint_mulVec_single (i : Fin 7) (R : Type*) [CommRing R] (a : Fin 56) :
     ((((simpleWeylPoint i R : points R) : Matrix.GeneralLinearGroup (Fin 56) R) :
         Matrix (Fin 56) (Fin 56) R)).mulVec (Pi.single a 1) =

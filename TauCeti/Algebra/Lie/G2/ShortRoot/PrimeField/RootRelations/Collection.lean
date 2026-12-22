@@ -7,14 +7,18 @@ module
 
 public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.PointsFunctor
 import TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.RootRelations.Collection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive-root collection in the characteristic-three G₂ carrier
 
-`commutatorElement_positive_simple_eq_root_product` gives the four-factor Chevalley collection
-formula in the short-root carrier generated over 𝔽₃. The factors are normalized by the actual
-numbered opposite-root words. In particular, the cubic parameter terms persist over arbitrary
-𝔽₃-algebras; they are not replaced by their values on 𝔽₃ itself.
+{forward (full := TauCeti.G2ShortRoot.PrimeField.commutatorElement_positive_simple_eq_root_product)}`commutatorElement_positive_simple_eq_root_product`
+gives the four-factor Chevalley collection formula in the short-root carrier generated over 𝔽₃. The
+factors are normalized by the actual numbered opposite-root words. In particular, the cubic
+parameter terms persist over arbitrary 𝔽₃-algebras; they are not replaced by their values on 𝔽₃
+itself.
 
 The formula transfers through the faithful matrix inclusions and the existing comparison of
 numbered root points. It neither identifies this generated carrier with specialization of the
@@ -22,12 +26,12 @@ integral toral closure nor with an independently constructed pinned simply conne
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2.
-* R. Steinberg, *Lectures on Chevalley Groups*, §§3 and 6.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2.
+* R. Steinberg, _Lectures on Chevalley Groups_, §§3 and 6.
 
 The formal inputs are the integral collection formula in
-`G2.ShortRoot.IntegralToralClosure.RootRelations.Collection` and the root-point comparison in
-`G2.ShortRoot.PrimeField.PointsFunctor`.
+{module}`TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.RootRelations.Collection` and the
+root-point comparison in {module}`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.PointsFunctor`.
 -/
 
 public section
@@ -38,7 +42,7 @@ open scoped commutatorElement
 
 universe v
 
-/-- **The positive-simple-root Chevalley collection formula over 𝔽₃.** The four factors
+/-- *The positive-simple-root Chevalley collection formula over 𝔽₃.* The four factors
 have roots α₁+α₂, 2α₁+α₂, 3α₁+α₂, and 3α₁+2α₂, with their parameters normalized by
 the displayed conjugating words. The formula includes nonreduced coefficient algebras. -/
 theorem commutatorElement_positive_simple_eq_root_product

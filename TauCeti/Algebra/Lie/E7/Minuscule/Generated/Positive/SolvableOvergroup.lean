@@ -13,6 +13,8 @@ import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.SolvableOvergroup
 import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.StandardComodule.Quotient
 import TauCeti.Algebra.Lie.E7.Minuscule.Generated.Positive.StandardComodule
 
+set_option doc.verso true
+
 /-!
 # Equations for solvable overgroups of the positive E7 subgroup
 
@@ -28,9 +30,9 @@ adjoint weight spaces. No maximality or integral specialization comparison is as
 ## References
 
 The stable flag is supplied by
-`Comodule.exists_basis_coefficientMatrix_isUpperTriangular_of_geometricallySolvable`.
-`HopfIdeal.adjointWeightSpace_eq_bot_of_weightTorusCoordinateBialgHom` turns the vanishing of
-matrix entries into the vanishing of adjoint weight spaces.
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Solvable.LieKolchin")}`TauCeti.Comodule.exists_basis_coefficientMatrix_isUpperTriangular_of_geometricallySolvable`.
+{name (full := TauCeti.HopfIdeal.adjointWeightSpace_eq_bot_of_weightTorusCoordinateBialgHom)}`HopfIdeal.adjointWeightSpace_eq_bot_of_weightTorusCoordinateBialgHom`
+turns the vanishing of matrix entries into the vanishing of adjoint weight spaces.
 -/
 
 public section

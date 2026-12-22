@@ -7,68 +7,75 @@ module
 
 public import Mathlib.RingTheory.Finiteness.Bilinear
 public import TauCeti.Algebra.Lie.Current.LeftIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The depth filtration of a congruence quotient
 
-Let `U = U(ĝ) / (ι K - a)` be the enveloping algebra at the central value `a` of the residue
-central extension of formal currents `L((t))`, and let `Q_M = U / I_M` be its congruence quotient,
-the left module induced from the currents of order at least `M`, with cyclic vector `v`, the class
-of `1`. A mode `x_m = tᵐ ⊗ x` of order `m < M` has *depth* `M - m ≥ 1`. The depth-`n` submodule
-`TauCeti.CurrentAlgebra.depthSubmodule Φ hΦ hΦs a M n` is the `R`-span of the vectors
+Let $`U = U(\hat{g}) / (\iota K - a)` be the enveloping algebra at the central value $`a` of the
+residue central extension of formal currents $`L((t))`, and let $`Q_M = U / I_M` be its congruence
+quotient, the left module induced from the currents of order at least $`M`, with cyclic vector $`v`,
+the class of $`1`. A mode $`x_m = t^m \otimes x` of order $`m < M` has _depth_ $`M - m \ge 1`. The
+depth-$`n` submodule {forward}`TauCeti.CurrentAlgebra.depthSubmodule` applied to Φ, hΦ, hΦs, a, M
+and n is the $`R`-span of the vectors
 
-`x¹_{m₁} ⋯ xᵏ_{mₖ} · v` with `mᵢ < M` and `∑ᵢ (M - mᵢ) ≤ n`.
+$`x^1_{m_1} \cdots x^k_{m_k} \cdot v` with $`m_i < M` and $`\sum_i (M - m_i) \le n`.
 
 The bound involves both the length of a word and its mode indices. These submodules increase
-with `n`, vanish for `n < 0`, contain `v` for `n ≥ 0` and exhaust `Q_M` when `M ≥ 0`
-(`TauCeti.CurrentAlgebra.exists_mem_depthSubmodule`).
+with $`n`, vanish for $`n < 0`, contain $`v` for $`n \ge 0` and exhaust $`Q_M` when $`M \ge 0`
+({forward}`TauCeti.CurrentAlgebra.exists_mem_depthSubmodule`).
 
-The main estimate is `TauCeti.CurrentAlgebra.envelopingι_smul_mem_depthSubmodule_sub`: for
-`0 ≤ M ≤ N`, a current of order at least `N` maps depth `n` into depth `n - N`. It is proved by
-commuting the current through a word: the commutator `[z, x_m]` of a current `z` of order at
-least `N` has order at least `N + m`, and its part of order below `M` has depth at most
-`M - N - m`, which is smaller than the depth `M - m` of `x_m` by `N`. Its part of order at least
-`M` is treated by induction on the length of the word. The central term `a Res(z dx_m)` vanishes
-unless `N + m ≤ 0`, when the depth of `x_m` alone is at least `N + M`. Consequently:
+The main estimate is {forward}`TauCeti.CurrentAlgebra.envelopingι_smul_mem_depthSubmodule_sub`: for
+$`0 \le M \le N`, a current of order at least $`N` maps depth $`n` into depth $`n - N`. It is proved
+by commuting the current through a word: the commutator $`[z, x_m]` of a current $`z` of order at
+least $`N` has order at least $`N + m`, and its part of order below $`M` has depth at most
+$`M - N - m`, which is smaller than the depth $`M - m` of $`x_m` by $`N`. Its part of order at least
+$`M` is treated by induction on the length of the word. The central term
+$`a \operatorname{Res}(z dx_m)` vanishes unless $`N + m \le 0`, when the depth of $`x_m` alone is at
+least $`N + M`. Consequently:
 
-* the currents of order at least `M` preserve every depth submodule when `M ≥ 0`
-  (`TauCeti.CurrentAlgebra.envelopingι_smul_mem_depthSubmodule`);
-* the currents of order at least `N > n` kill depth `n`, so the action of the currents of order
-  at least `M` on it factors through the finite jet quotient by those of order at least
-  `max M (n + 1)` (`TauCeti.CurrentAlgebra.envelopingι_smul_eq_zero_of_mem_depthSubmodule`);
-* every product of `k` currents of order at least `M` lowers the depth by `k M`, so for `M > 0`
-  products of more than `n / M` of them kill depth `n`
-  (`TauCeti.CurrentAlgebra.list_prod_smul_eq_zero_of_mem_depthSubmodule`).
+* the currents of order at least $`M` preserve every depth submodule when $`M \ge 0`
+  ({forward}`TauCeti.CurrentAlgebra.envelopingι_smul_mem_depthSubmodule`);
+* the currents of order at least $`N > n` kill depth $`n`, so the action of the currents of order at
+  least $`M` on it factors through the finite jet quotient by those of order at least
+  {forward_lean}`max M (n + 1)`
+  ({forward}`TauCeti.CurrentAlgebra.envelopingι_smul_eq_zero_of_mem_depthSubmodule`);
+* every product of $`k` currents of order at least $`M` lowers the depth by $`k M`, so for $`M > 0`
+  products of more than $`n / M` of them kill depth $`n`
+  ({forward}`TauCeti.CurrentAlgebra.list_prod_smul_eq_zero_of_mem_depthSubmodule`).
 
-When `L` is a finite `R`-module, each depth submodule is finitely generated
-(`TauCeti.CurrentAlgebra.depthSubmodule_fg`). Together:
-`TauCeti.CurrentAlgebra.exists_mem_fg_submodule_jet_nilpotent` puts every vector of `Q_M`, for
-`M > 0`, in a finitely generated submodule stable under the currents of order at least `M`,
-killed by the currents of some order `N`, and killed by every product of `N` currents of order at
-least `M`. This is the finite-jet nilpotence needed to integrate the action of the positive
+When $`L` is a finite $`R`-module, each depth submodule is finitely generated
+({forward}`TauCeti.CurrentAlgebra.depthSubmodule_fg`). Together:
+{forward}`TauCeti.CurrentAlgebra.exists_mem_fg_submodule_jet_nilpotent` puts every vector of $`Q_M`,
+for $`M > 0`, in a finitely generated submodule stable under the currents of order at least $`M`,
+killed by the currents of some order $`N`, and killed by every product of $`N` currents of order at
+least $`M`. This is the finite-jet nilpotence needed to integrate the action of the positive
 currents on finitely generated smooth modules to the congruence subgroups; no group action is
-constructed here. A bound on the length of words alone would not suffice: in `Q_1` for `sl₂`,
-`h_1^r e_{-r} v = 2^r e_0 v ≠ 0` for every `r ≥ 1`, while every `e_{-r} v` has length one.
+constructed here. A bound on the length of words alone would not suffice: in $`Q_1` for $`sl_2`,
+$`h_1^r e_{-r} v = 2^r e_0 v \ne 0` for every $`r \ge 1`, while every $`e_{-r} v` has length one.
 
 ## Main definitions
 
-* `TauCeti.CurrentAlgebra.depthSubmodule`: the span of the words of depth at most `n` applied to
-  the cyclic vector of `U / I_M`.
+* {forward}`TauCeti.CurrentAlgebra.depthSubmodule`: the span of the words of depth at most $`n`
+  applied to the cyclic vector of $`U / I_M`.
 
 ## Main results
 
-* `TauCeti.CurrentAlgebra.envelopingι_smul_mem_depthSubmodule_sub`: currents of order at least
-  `N ≥ M ≥ 0` lower the depth by `N`.
-* `TauCeti.CurrentAlgebra.exists_mem_depthSubmodule`: every vector has finite depth.
-* `TauCeti.CurrentAlgebra.depthSubmodule_fg`: depth submodules are finitely generated.
-* `TauCeti.CurrentAlgebra.exists_mem_fg_submodule_jet_nilpotent`: every vector of `U / I_M`, for
-  `M > 0`, lies in a finitely generated stable submodule on which the action of the currents of
-  order at least `M` factors through a finite jet and is nilpotent.
+* {forward}`TauCeti.CurrentAlgebra.envelopingι_smul_mem_depthSubmodule_sub`: currents of order at
+  least $`N \ge M \ge 0` lower the depth by $`N`.
+* {forward}`TauCeti.CurrentAlgebra.exists_mem_depthSubmodule`: every vector has finite depth.
+* {forward}`TauCeti.CurrentAlgebra.depthSubmodule_fg`: depth submodules are finitely generated.
+* {forward}`TauCeti.CurrentAlgebra.exists_mem_fg_submodule_jet_nilpotent`: every vector of
+  $`U / I_M`, for $`M > 0`, lies in a finitely generated stable submodule on which the action of the
+  currents of order at least $`M` factors through a finite jet and is nilpotent.
 
 ## References
 
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, §1.3.1 and Lemma 1.3.1, for smooth
-  representations of `ĝ` and their integration to the congruence subgroups of `G[[t]]`.
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, §1.3.1 and Lemma 1.3.1, for smooth
+  representations of {forward_lean}`ĝ` and their integration to the congruence subgroups of
+  $`G[[t]]`.
 -/
 
 public section
@@ -91,16 +98,16 @@ local notation "C" => currentAlgebra R L
 local notation "c" => twoCocycleOfBilinear R L Φ hΦ hΦs
 local notation "U" => CentralQuotient R (centralElement c) a
 
-/-- The depth-`n` submodule of the congruence quotient `U / I_M`: the `R`-span of the products
-`x¹_{m₁} ⋯ xᵏ_{mₖ}` of modes `xᵢ_{mᵢ} = t^{mᵢ} ⊗ xᵢ` with `mᵢ < M` and `∑ᵢ (M - mᵢ) ≤ n`, applied to
-the class of `1`. -/
+/-- The depth-{lean}`n` submodule of the congruence quotient $`U / I_M`: the {lean}`R`-span of the
+products $`x^1_{m_1} \cdots x^k_{m_k}` of modes $`{x_i}_{m_i} = t^{m_i} \otimes x_i` with $`m_i < M`
+and $`\sum_i (M - m_i) \le n`, applied to the class of $`1`. -/
 def depthSubmodule (M n : ℤ) : Submodule R (U ⧸ orderLeftIdeal Φ hΦ hΦs a M) :=
   Submodule.span R {q | ∃ l : List (ℤ × L), (∀ p ∈ l, p.1 < M) ∧
     (l.map fun p ↦ M - p.1).sum ≤ n ∧
     q = Submodule.Quotient.mk (l.map fun p ↦ envelopingι c a (HahnSeries.single p.1 1 ⊗ₜ p.2)).prod}
 
-/-- The depth-`n` submodule is spanned by the words of modes of order below `M` and total depth
-at most `n` applied to the class of `1`. -/
+/-- The depth-{lean}`n` submodule is spanned by the words of modes of order below {lean}`M` and
+total depth at most {lean}`n` applied to the class of $`1`. -/
 theorem depthSubmodule_def (M n : ℤ) : depthSubmodule Φ hΦ hΦs a M n =
     Submodule.span R {q | ∃ l : List (ℤ × L), (∀ p ∈ l, p.1 < M) ∧
       (l.map fun p ↦ M - p.1).sum ≤ n ∧
@@ -110,8 +117,8 @@ theorem depthSubmodule_def (M n : ℤ) : depthSubmodule Φ hΦ hΦs a M n =
 
 variable {Φ hΦ hΦs a}
 
-/-- A word of modes of order below `M` and total depth at most `n`, applied to the class of `1`,
-has depth at most `n`. -/
+/-- A word of modes of order below {lean}`M` and total depth at most {lean}`n`, applied to the class
+of $`1`, has depth at most {lean}`n`. -/
 theorem mk_list_prod_mem_depthSubmodule {M n : ℤ} {l : List (ℤ × L)} (hl : ∀ p ∈ l, p.1 < M)
     (hn : (l.map fun p ↦ M - p.1).sum ≤ n) :
     Submodule.Quotient.mk (p := orderLeftIdeal Φ hΦ hΦs a M)
@@ -125,7 +132,7 @@ theorem depthSubmodule_mono (M : ℤ) : Monotone (depthSubmodule Φ hΦ hΦs a M
   Submodule.span_mono fun _ ⟨l, hl, hn, hq⟩ ↦ ⟨l, hl, hn.trans h, hq⟩
 
 omit [LieRing L] in
-/-- The depth of a word of modes of order below `M` is nonnegative. -/
+/-- The depth of a word of modes of order below {lean}`M` is nonnegative. -/
 private theorem sum_depth_nonneg {M : ℤ} {l : List (ℤ × L)} (hl : ∀ p ∈ l, p.1 < M) :
     0 ≤ (l.map fun p ↦ M - p.1).sum :=
   List.sum_nonneg fun _ hd ↦ by
@@ -138,12 +145,12 @@ theorem depthSubmodule_eq_bot {M n : ℤ} (hn : n < 0) : depthSubmodule Φ hΦ h
   rintro _ ⟨l, hl, hln, -⟩
   exact absurd (sum_depth_nonneg hl) (by omega)
 
-/-- The class of `1` has depth zero. -/
+/-- The class of $`1` has depth zero. -/
 theorem mk_one_mem_depthSubmodule {M n : ℤ} (hn : 0 ≤ n) :
     Submodule.Quotient.mk 1 ∈ depthSubmodule Φ hΦ hΦs a M n :=
   Submodule.subset_span ⟨[], by simp, by simpa using hn, by simp⟩
 
-/-- **A mode of order `m < M` raises the depth by `M - m`.** -/
+/-- *A mode of order $`m < M` raises the depth by $`M - m`.* -/
 theorem envelopingι_single_smul_mem_depthSubmodule {M n m : ℤ} (hm : m < M) (x : L)
     {q : U ⧸ orderLeftIdeal Φ hΦ hΦs a M} (hq : q ∈ depthSubmodule Φ hΦ hΦs a M n) :
     envelopingι c a (HahnSeries.single m 1 ⊗ₜ x) • q ∈
@@ -160,7 +167,8 @@ theorem envelopingι_single_smul_mem_depthSubmodule {M n m : ℤ} (hm : m < M) (
   | add q q' _ _ hq hq' => simpa only [smul_add] using add_mem hq hq'
   | smul r q _ hq => simpa only [smul_algebra_smul_comm] using Submodule.smul_mem _ r hq
 
-/-- **A polynomial current of order below `M` and at least `M - w` raises the depth by `w`.** -/
+/-- *A polynomial current of order below {lean}`M` and at least $`M - w` raises the depth by
+{lean}`w`.* -/
 theorem envelopingι_smul_mem_depthSubmodule_add {M n w : ℤ} {u : C}
     (hu : u ∈ truncSubmodule R L M) (hu' : u ∈ orderSubmodule R L (M - w))
     {q : U ⧸ orderLeftIdeal Φ hΦ hΦs a M} (hq : q ∈ depthSubmodule Φ hΦ hΦs a M n) :
@@ -228,7 +236,7 @@ private theorem envelopingι_smul_mk_list_prod_mem {M : ℤ} (hM : 0 ≤ M) (l :
       · exact Submodule.smul_mem _ _ (depthSubmodule_mono Φ hΦ hΦs a M (by omega)
           (mk_list_prod_mem_depthSubmodule hl' le_rfl))
 
-/-- **Currents of order at least `N` lower the depth by `N`**, when `0 ≤ M ≤ N`. -/
+/-- *Currents of order at least {lean}`N` lower the depth by {lean}`N`*, when $`0 \le M \le N`. -/
 theorem envelopingι_smul_mem_depthSubmodule_sub {M N n : ℤ} (hM : 0 ≤ M) (hN : M ≤ N) {u : C}
     (hu : u ∈ orderSubmodule R L N) {q : U ⧸ orderLeftIdeal Φ hΦ hΦs a M}
     (hq : q ∈ depthSubmodule Φ hΦ hΦs a M n) :
@@ -241,7 +249,7 @@ theorem envelopingι_smul_mem_depthSubmodule_sub {M N n : ℤ} (hM : 0 ≤ M) (h
   | add q q' _ _ hq hq' => simpa only [smul_add] using add_mem hq hq'
   | smul r q _ hq => simpa only [smul_algebra_smul_comm] using Submodule.smul_mem _ r hq
 
-/-- **The depth submodules are stable** under the currents of order at least `M ≥ 0`. -/
+/-- *The depth submodules are stable* under the currents of order at least $`M \ge 0`. -/
 theorem envelopingι_smul_mem_depthSubmodule {M n : ℤ} (hM : 0 ≤ M) {u : C}
     (hu : u ∈ orderSubmodule R L M) {q : U ⧸ orderLeftIdeal Φ hΦ hΦs a M}
     (hq : q ∈ depthSubmodule Φ hΦ hΦs a M n) :
@@ -249,15 +257,15 @@ theorem envelopingι_smul_mem_depthSubmodule {M n : ℤ} (hM : 0 ≤ M) {u : C}
   depthSubmodule_mono Φ hΦ hΦs a M (by omega)
     (envelopingι_smul_mem_depthSubmodule_sub hM le_rfl hu hq)
 
-/-- **The finite-jet estimate.** For `0 ≤ M ≤ N` and `n < N`, the currents of order at least `N`
-kill the depth-`n` submodule. -/
+/-- *The finite-jet estimate.* For $`0 \le M \le N` and $`n < N`, the currents of order at least
+{lean}`N` kill the depth-{lean}`n` submodule. -/
 theorem envelopingι_smul_eq_zero_of_mem_depthSubmodule {M N n : ℤ} (hM : 0 ≤ M) (hN : M ≤ N)
     (hn : n < N) {u : C} (hu : u ∈ orderSubmodule R L N) {q : U ⧸ orderLeftIdeal Φ hΦ hΦs a M}
     (hq : q ∈ depthSubmodule Φ hΦ hΦs a M n) : envelopingι c a u • q = 0 := by
   have h := envelopingι_smul_mem_depthSubmodule_sub hM hN hu hq
   rwa [depthSubmodule_eq_bot (by omega), Submodule.mem_bot] at h
 
-/-- A product of `k` currents of order at least `M ≥ 0` lowers the depth by `k M`. -/
+/-- A product of $`k` currents of order at least $`M \ge 0` lowers the depth by $`k M`. -/
 theorem list_prod_smul_mem_depthSubmodule {M n : ℤ} (hM : 0 ≤ M) {us : List C}
     (hus : ∀ u ∈ us, u ∈ orderSubmodule R L M) {q : U ⧸ orderLeftIdeal Φ hΦ hΦs a M}
     (hq : q ∈ depthSubmodule Φ hΦ hΦs a M n) :
@@ -272,8 +280,8 @@ theorem list_prod_smul_mem_depthSubmodule {M n : ℤ} (hM : 0 ≤ M) {us : List 
     push_cast [List.length_cons]
     ring
 
-/-- **Nilpotence on a depth submodule.** A product of `k` currents of order at least `M ≥ 0` with
-`n < k M` kills the depth-`n` submodule. -/
+/-- *Nilpotence on a depth submodule.* A product of $`k` currents of order at least $`M \ge 0` with
+$`n < k M` kills the depth-{lean}`n` submodule. -/
 theorem list_prod_smul_eq_zero_of_mem_depthSubmodule {M n : ℤ} (hM : 0 ≤ M) {us : List C}
     (hus : ∀ u ∈ us, u ∈ orderSubmodule R L M) (hn : n < us.length * M)
     {q : U ⧸ orderLeftIdeal Φ hΦ hΦs a M} (hq : q ∈ depthSubmodule Φ hΦ hΦs a M n) :
@@ -281,7 +289,7 @@ theorem list_prod_smul_eq_zero_of_mem_depthSubmodule {M n : ℤ} (hM : 0 ≤ M) 
   have h := list_prod_smul_mem_depthSubmodule hM hus hq
   rwa [depthSubmodule_eq_bot (by omega), Submodule.mem_bot] at h
 
-/-- Every current raises the depth by a bounded amount, when `M ≥ 0`. -/
+/-- Every current raises the depth by a bounded amount, when $`M \ge 0`. -/
 theorem exists_forall_envelopingι_smul_mem_depthSubmodule {M : ℤ} (hM : 0 ≤ M) (u : C) :
     ∃ w : ℤ, ∀ (n : ℤ) (q : U ⧸ orderLeftIdeal Φ hΦ hΦs a M),
       q ∈ depthSubmodule Φ hΦ hΦs a M n →
@@ -298,7 +306,7 @@ theorem exists_forall_envelopingι_smul_mem_depthSubmodule {M : ℤ} (hM : 0 ≤
   exact depthSubmodule_mono Φ hΦ hΦs a M (by omega)
     (envelopingι_smul_mem_depthSubmodule hM (sub_ofLoop_trunc_mem_orderSubmodule R L M u) hq)
 
-/-- **The depth submodules exhaust the congruence quotient** `U / I_M` when `M ≥ 0`. -/
+/-- *The depth submodules exhaust the congruence quotient* $`U / I_M` when $`M \ge 0`. -/
 theorem exists_mem_depthSubmodule {M : ℤ} (hM : 0 ≤ M) (q : U ⧸ orderLeftIdeal Φ hΦ hΦs a M) :
     ∃ n : ℤ, q ∈ depthSubmodule Φ hΦ hΦs a M n := by
   obtain ⟨b, rfl⟩ := Submodule.Quotient.mk_surjective _ q
@@ -335,8 +343,8 @@ theorem exists_mem_depthSubmodule {M : ℤ} (hM : 0 ≤ M) (q : U ⧸ orderLeftI
     rw [mul_smul]
     exact depthSubmodule_mono Φ hΦ hΦs a M (by omega) (hw _ _ (hw' n q hq))
 
-/-- The depth-`n` submodule is spanned by the class of `1` and the images of the depth-`(n - d)`
-submodules under the modes of depth `d ≤ n`. -/
+/-- The depth-{lean}`n` submodule is spanned by the class of $`1` and the images of the
+depth-$`(n - d)` submodules under the modes of depth $`d \le n`. -/
 private theorem depthSubmodule_eq_sup_iSup {M n : ℤ} (hn : 0 ≤ n) :
     depthSubmodule Φ hΦ hΦs a M n =
       (R ∙ Submodule.Quotient.mk 1) ⊔ ⨆ m ∈ Finset.Ico (M - n) M, Submodule.map₂
@@ -371,8 +379,8 @@ private theorem depthSubmodule_eq_sup_iSup {M n : ℤ} (hn : 0 ≤ n) :
         (envelopingι_single_smul_mem_depthSubmodule hm.2 x hq)
 
 variable (Φ hΦ hΦs a) in
-/-- **The depth submodules are finitely generated** when `L` is a finite `R`-module; over a field,
-they are finite-dimensional. -/
+/-- *The depth submodules are finitely generated* when {lean}`L` is a finite {lean}`R`-module; over
+a field, they are finite-dimensional. -/
 theorem depthSubmodule_fg [Module.Finite R L] (M n : ℤ) :
     (depthSubmodule Φ hΦ hΦs a M n).FG := by
   induction h : n.toNat using Nat.strong_induction_on generalizing n with
@@ -386,11 +394,11 @@ theorem depthSubmodule_fg [Module.Finite R L] (M n : ℤ) :
   have := Finset.mem_Ico.mp hm
   omega
 
-/-- **Every vector of a positive congruence quotient lies in a finite jet-nilpotent submodule.**
-For `M > 0` and `L` a finite `R`-module, every vector of `U / I_M` lies in a finitely generated
-`R`-submodule `W` which is stable under the currents of order at least `M`, and for some `N` is
-killed by the currents of order at least `N` and by every product of `N` currents of order at
-least `M`. -/
+/-- *Every vector of a positive congruence quotient lies in a finite jet-nilpotent submodule.* For
+$`M > 0` and {lean}`L` a finite {lean}`R`-module, every vector of $`U / I_M` lies in a finitely
+generated {lean}`R`-submodule $`W` which is stable under the currents of order at least {lean}`M`,
+and for some $`N` is killed by the currents of order at least $`N` and by every product of $`N`
+currents of order at least {lean}`M`. -/
 theorem exists_mem_fg_submodule_jet_nilpotent {M : ℤ} (hM : 0 < M) [Module.Finite R L]
     (q : U ⧸ orderLeftIdeal Φ hΦ hΦs a M) :
     ∃ W : Submodule R (U ⧸ orderLeftIdeal Φ hΦ hΦs a M), q ∈ W ∧ W.FG ∧

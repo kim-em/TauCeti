@@ -10,11 +10,13 @@ public import TauCeti.Algebra.Lie.G2.ShortRoot.CrossProduct.Diagonal
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic
 import TauCeti.LinearAlgebra.Matrix.Diagonal
 
+set_option doc.verso true
+
 /-!
 # The centralizer of the short-root G₂ weight torus
 
 The diagonal points of the prime-field short-root carrier are exactly its weight-torus
-points, over every commutative `𝔽₃`-algebra. Over an infinite field, this
+points, over every commutative $`\mathbb{F}_3`-algebra. Over an infinite field, this
 torus is its own centralizer in the carrier's point group. Consequently no larger
 commutative subgroup of points contains it.
 
@@ -25,13 +27,13 @@ scheme. No identification with a pinned simply connected group is asserted here.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §16.1 and §26.3.
+* J. E. Humphreys, _Linear Algebraic Groups_, §16.1 and §26.3.
 * The point-group argument follows
-  `TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Diagonal.Centralizer`.
+  {module -checked}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Diagonal.Centralizer`.
 * Tensor invariance comes from
-  `TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.PreservesTensors`.
-* Character separation uses `TauCeti.weightChar_injective` from
-  `TauCeti.LinearAlgebra.Basis.DiagonalTorus.Basic`.
+  {module}`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.PreservesTensors`.
+* Character separation uses {name}`TauCeti.weightChar_injective` from
+  {module}`TauCeti.LinearAlgebra.Basis.DiagonalTorus.Basic`.
 -/
 
 public section

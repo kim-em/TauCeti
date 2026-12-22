@@ -15,48 +15,52 @@ import TauCeti.Algebra.Lie.BaseChange.MaxTrivSubmodule
 import TauCeti.Algebra.Lie.BaseChange.Perfect
 import TauCeti.RingTheory.HahnSeries.Addition
 
+set_option doc.verso true
+
 /-!
 # Formal currents and their order filtration
 
-Formal currents in a Lie algebra `L` over `R` are the scalar extension
-`R⸨X⸩ ⊗[R] L`, with the coefficientwise scalar action
-and Mathlib's scalar-extension bracket. The order submodule
-`orderSubmodule R L N` is spanned by tensors whose scalar series vanish below `N`.
-The bracket of currents of orders at least `M` and `N` has order at least `M + N`; conversely,
-when `L` is perfect every current of order at least `M + N` is a sum of such brackets. Hence a
-linear map killing these brackets kills every current of order at least `M + N`, and formal
-currents of a perfect Lie algebra are perfect.
-Every current has a finite lower bound. The coefficient, order and truncation API
-also applies to any coefficient module, without a Lie structure.
+Formal currents in a Lie algebra $`L` over $`R` are the scalar extension $`R(\!(X)\!) \otimes_R L`,
+with the coefficientwise scalar action and Mathlib's scalar-extension bracket. The order submodule
+$`\operatorname{orderSubmodule}(R, L, N)` is spanned by tensors whose scalar series vanish below
+$`N`. The bracket of currents of orders at least $`M` and $`N` has order at least $`M + N`;
+conversely, when $`L` is perfect every current of order at least $`M + N` is a sum of such brackets.
+Hence a linear map killing these brackets kills every current of order at least $`M + N`, and formal
+currents of a perfect Lie algebra are perfect. Every current has a finite lower bound. The
+coefficient, order and truncation API also applies to any coefficient module, without a Lie
+structure.
 
-When `L` is free, coefficients determine a current. For any coefficient module, membership
+When $`L` is free, coefficients determine a current. For any coefficient module, membership
 in an order submodule is equivalent to vanishing of all lower coefficients. These descriptions
 make the filtration independent of a choice of basis. No finite-dimensionality is
 needed for these statements: in infinite dimension, the tensor product still only
 contains finite sums of scalar series times vectors. It need not contain every
-`L`-valued Laurent series. When `L` is finite, free or not, every coefficient family vanishing
+$`L`-valued Laurent series. When $`L` is finite, free or not, every coefficient family vanishing
 below some order is the coefficient family of a current.
 
-Polynomial currents embed through `LieAlgebra.ExtendScalars.map` and the existing
+Polynomial currents embed through {name}`LieAlgebra.ExtendScalars.map` and the existing
 Laurent-polynomial inclusion. Their coefficients agree with Mathlib's
-`LieAlgebra.LoopAlgebra.toFinsupp`. Truncation below `N` produces a polynomial
-current whose difference from the original lies in `orderSubmodule R L N`, and it kills
-`orderSubmodule R L N`. A linear map on polynomial currents killing all modes `t^n ⊗ x` with
-`n ≥ N` therefore extends to formal currents by composing with truncation below `N`.
+{name}`LieAlgebra.LoopAlgebra.toFinsupp`. Truncation below $`N` produces a polynomial current whose
+difference from the original lies in $`\operatorname{orderSubmodule}(R, L, N)`, and it kills
+$`\operatorname{orderSubmodule}(R, L, N)`. A linear map on polynomial currents killing all modes
+$`t^n \otimes x` with $`n \ge N` therefore extends to formal currents by composing with truncation
+below $`N`.
 
-The polynomial currents of order below `N`, spanned by the modes `t^m ⊗ x` with `m < N`, form the
-submodule `truncSubmodule R L N`. It is the range of truncation below `N` and a complement of
-`orderSubmodule R L N`, over every commutative ring, and its intersection with
-`orderSubmodule R L P` is spanned by the modes `t^m ⊗ x` with `P ≤ m < N`. The bracket of
-polynomial currents of orders below `M` and `N` has order below `M + N - 1`; for `N = 0` this
-makes the negative currents `t⁻¹ L[t⁻¹]` a Lie subalgebra.
+The polynomial currents of order below $`N`, spanned by the modes $`t^m \otimes x` with $`m < N`,
+form the submodule $`\operatorname{truncSubmodule}(R, L, N)`. It is the range of truncation below
+$`N` and a complement of $`\operatorname{orderSubmodule}(R, L, N)`, over every commutative ring, and
+its intersection with $`\operatorname{orderSubmodule}(R, L, P)` is spanned by the modes
+$`t^m \otimes x` with $`P \le m < N`. The bracket of polynomial currents of orders below $`M` and
+$`N` has order below $`M + N - 1`; for $`N = 0` this makes the negative currents $`t^{-1} L[t^{-1}]`
+a Lie subalgebra.
 
 ## References
 
-* V. Kac, *Infinite-Dimensional Lie Algebras*, Chapter 7 (current algebras).
+* V. Kac, _Infinite-Dimensional Lie Algebras_, Chapter 7 (current algebras).
 
-The constructions use Mathlib's `LieAlgebra.ExtendScalars` and
-`TensorProduct.equivFinsuppOfBasisRight`; no additional Lie structure is imposed.
+The constructions use Mathlib's scalar-extension Lie structure (the LieAlgebra.ExtendScalars
+namespace) and {name}`TensorProduct.equivFinsuppOfBasisRight`; no additional Lie structure is
+imposed.
 -/
 
 public section
@@ -152,11 +156,12 @@ theorem exists_forall_coeff_eq [Module.Finite R L] (c : ℤ → L) {a : ℤ}
   · simp [r, h]
   · simpa [r, h] using (hmem n).choose_spec
 
-/-- Currents of order at least `N`, expressed without choosing a basis. -/
+/-- Currents of order at least {lean}`N`, expressed without choosing a basis. -/
 def orderSubmodule (N : ℤ) : Submodule R (currentAlgebra R L) :=
   Submodule.span R {u | ∃ f : R⸨X⸩, ∃ x : L, (N : WithTop ℤ) ≤ f.orderTop ∧ u = f ⊗ₜ x}
 
-/-- The order submodule is spanned by the tensors whose scalar series have order at least `N`. -/
+/-- The order submodule is spanned by the tensors whose scalar series have order at least {lean}`N`.
+-/
 theorem orderSubmodule_def (N : ℤ) : orderSubmodule R L N =
     Submodule.span R {u | ∃ f : R⸨X⸩, ∃ x : L, (N : WithTop ℤ) ≤ f.orderTop ∧ u = f ⊗ₜ x} :=
   (rfl)
@@ -167,12 +172,12 @@ theorem tmul_mem_orderSubmodule (N : ℤ) {f : R⸨X⸩}
     f ⊗ₜ[R] x ∈ orderSubmodule R L N :=
   Submodule.subset_span ⟨f, x, hf, rfl⟩
 
-/-- A mode `r tᵐ ⊗ x` has order at least `N` whenever `N ≤ m`. -/
+/-- A mode $`r t^m \otimes x` has order at least {lean}`N` whenever $`N \le m`. -/
 theorem single_tmul_mem_orderSubmodule {N m : ℤ} (h : N ≤ m) (r : R) (x : L) :
     HahnSeries.single m r ⊗ₜ[R] x ∈ orderSubmodule R L N :=
   tmul_mem_orderSubmodule R L N ((WithTop.coe_le_coe.mpr h).trans HahnSeries.orderTop_single_le) x
 
-/-- A current of order at least `N` has zero coefficients below `N`. -/
+/-- A current of order at least {lean}`N` has zero coefficients below {lean}`N`. -/
 theorem coeff_eq_zero_of_mem_orderSubmodule {N n : ℤ} {u : currentAlgebra R L}
     (hu : u ∈ orderSubmodule R L N) (hn : n < N) : coeff R L n u = 0 := by
   induction hu using Submodule.span_induction with
@@ -218,8 +223,8 @@ theorem exists_mem_orderSubmodule (u : currentAlgebra R L) :
       (orderSubmodule_antitone R L (min_le_left _ _) hM)
       (orderSubmodule_antitone R L (min_le_right _ _) hN)⟩
 
-/-- A scalar series of order at least `M` times a current of order at least `N`
-has order at least `M + N`. -/
+/-- A scalar series of order at least {lean}`M` times a current of order at least {lean}`N`
+has order at least $`M + N`. -/
 theorem smul_mem_orderSubmodule {M N : ℤ} {f : R⸨X⸩} {u : currentAlgebra R L}
     (hf : (M : WithTop ℤ) ≤ f.orderTop) (hu : u ∈ orderSubmodule R L N) :
     f • u ∈ orderSubmodule R L (M + N) := by
@@ -284,17 +289,18 @@ theorem mem_orderSubmodule_iff (N : ℤ) (u : currentAlgebra R L) :
   simpa [ht] using (orderSubmodule R L N).neg_mem
     (rTensor_toLaurentSeries_trunc_sub_mem_orderSubmodule R L N u)
 
-/-- Polynomial currents of order below `N`, spanned by the modes `t^m ⊗ x` with `m < N`. For
-`N = 0` these are the negative currents `t⁻¹ L[t⁻¹]`. -/
+/-- Polynomial currents of order below {lean}`N`, spanned by the modes $`t^m \otimes x` with
+$`m < N`. For $`N = 0` these are the negative currents $`t^{-1} L[t^{-1}]`. -/
 def truncSubmodule (N : ℤ) : Submodule R (currentAlgebra R L) :=
   Submodule.span R {u | ∃ m < N, ∃ x : L, u = HahnSeries.single m (1 : R) ⊗ₜ x}
 
-/-- The polynomial currents of order below `N` are spanned by the modes `t^m ⊗ x` with `m < N`. -/
+/-- The polynomial currents of order below {lean}`N` are spanned by the modes $`t^m \otimes x` with
+$`m < N`. -/
 theorem truncSubmodule_def (N : ℤ) : truncSubmodule R L N =
     Submodule.span R {u | ∃ m < N, ∃ x : L, u = HahnSeries.single m (1 : R) ⊗ₜ x} :=
   (rfl)
 
-/-- A monomial current `r t^m ⊗ x` with `m < N` has order below `N`. -/
+/-- A monomial current $`r t^m \otimes x` with $`m < N` has order below {lean}`N`. -/
 theorem single_tmul_mem_truncSubmodule {m N : ℤ} (h : m < N) (r : R) (x : L) :
     HahnSeries.single m r ⊗ₜ[R] x ∈ truncSubmodule R L N := by
   have hr : HahnSeries.single m r = r • HahnSeries.single m (1 : R) := by
@@ -315,7 +321,8 @@ section Lie
 
 variable [LieRing L] [LieAlgebra R L]
 
-/-- The bracket of currents of orders at least `M` and `N` has order at least `M + N`. -/
+/-- The bracket of currents of orders at least {lean}`M` and {lean}`N` has order at least $`M + N`.
+-/
 theorem lie_mem_orderSubmodule {M N : ℤ} {u v : currentAlgebra R L}
     (hu : u ∈ orderSubmodule R L M) (hv : v ∈ orderSubmodule R L N) :
     ⁅u, v⁆ ∈ orderSubmodule R L (M + N) := by
@@ -330,19 +337,19 @@ theorem lie_mem_orderSubmodule {M N : ℤ} {u v : currentAlgebra R L}
   simpa only [TensorProduct.smul_tmul', smul_eq_mul] using
     smul_mem_orderSubmodule R L hf (tmul_mem_orderSubmodule R L N hg ⁅x, y⁆)
 
-/-- The Lie subalgebra of currents of order at least the nonnegative integer `n`. -/
+/-- The Lie subalgebra of currents of order at least the nonnegative integer {lean}`n`. -/
 def orderLieSubalgebra (n : ℕ) : LieSubalgebra R (currentAlgebra R L) where
   toSubmodule := orderSubmodule R L n
   lie_mem' {u v} hu hv := orderSubmodule_antitone R L (by omega : (n : ℤ) ≤ n + n)
     (lie_mem_orderSubmodule R L hu hv)
 
-/-- The underlying submodule of `a_n` is the order submodule. -/
+/-- The underlying submodule of $`a_n` is the order submodule. -/
 @[simp]
 theorem orderLieSubalgebra_toSubmodule (n : ℕ) :
     (orderLieSubalgebra R L n).toSubmodule = orderSubmodule R L n :=
   (rfl)
 
-/-- Membership in `a_n` is the order condition. -/
+/-- Membership in $`a_n` is the order condition. -/
 @[simp]
 theorem mem_orderLieSubalgebra (n : ℕ) (u : currentAlgebra R L) :
     u ∈ orderLieSubalgebra R L n ↔ u ∈ orderSubmodule R L n :=
@@ -352,7 +359,8 @@ theorem mem_orderLieSubalgebra (n : ℕ) (u : currentAlgebra R L) :
 theorem orderLieSubalgebra_antitone : Antitone (orderLieSubalgebra R L) :=
   fun m n h u hu ↦ orderSubmodule_antitone R L (by exact_mod_cast h) hu
 
-/-- The bracket of polynomial currents of orders below `M` and `N` has order below `M + N - 1`. -/
+/-- The bracket of polynomial currents of orders below {lean}`M` and {lean}`N` has order below
+$`M + N - 1`. -/
 theorem lie_mem_truncSubmodule {M N : ℤ} {u v : currentAlgebra R L}
     (hu : u ∈ truncSubmodule R L M) (hv : v ∈ truncSubmodule R L N) :
     ⁅u, v⁆ ∈ truncSubmodule R L (M + N - 1) := by
@@ -366,9 +374,9 @@ theorem lie_mem_truncSubmodule {M N : ℤ} {u v : currentAlgebra R L}
     HahnSeries.single_mul_single, mul_one]
   exact single_tmul_mem_truncSubmodule R L (by omega) 1 _
 
-/-- **Currents of a perfect Lie algebra are sums of brackets of higher-order currents.** If `L` is
-perfect, every current of order at least `M + N` is a linear combination of brackets of currents
-of orders at least `M` and `N`. -/
+/-- *Currents of a perfect Lie algebra are sums of brackets of higher-order currents.* If {lean}`L`
+is perfect, every current of order at least $`M + N` is a linear combination of brackets of currents
+of orders at least {lean}`M` and {lean}`N`. -/
 theorem orderSubmodule_add_le_span_lie (hL : LieAlgebra.derivedSeries R L 1 = ⊤) (M N : ℤ) :
     orderSubmodule R L (M + N) ≤ Submodule.span R
       {w | ∃ u ∈ orderSubmodule R L M, ∃ v ∈ orderSubmodule R L N, ⁅u, v⁆ = w} := by
@@ -388,9 +396,10 @@ theorem orderSubmodule_add_le_span_lie (hL : LieAlgebra.derivedSeries R L 1 = �
   exact ⟨_, tmul_mem_orderSubmodule R L M HahnSeries.orderTop_single_le y, _,
     tmul_mem_orderSubmodule R L N hN z, rfl⟩
 
-/-- **A linear map killing brackets of high order kills currents of high order.** If `L` is
-perfect and a linear map `F` on currents vanishes on every bracket of currents of orders at least
-`M` and `N`, then `F` vanishes on all currents of order at least `M + N`. -/
+/-- *A linear map killing brackets of high order kills currents of high order.* If {lean}`L` is
+perfect and a linear map {lean}`F` on currents vanishes on every bracket of currents of orders at
+least {lean}`M` and {lean}`N`, then {lean}`F` vanishes on all currents of order at least $`M + N`.
+-/
 theorem orderSubmodule_add_le_ker_of_map_lie_eq_zero {P : Type*} [AddCommGroup P] [Module R P]
     (hL : LieAlgebra.derivedSeries R L 1 = ⊤) {M N : ℤ} (F : currentAlgebra R L →ₗ[R] P)
     (hF : ∀ u ∈ orderSubmodule R L M, ∀ v ∈ orderSubmodule R L N, F ⁅u, v⁆ = 0) :
@@ -399,10 +408,10 @@ theorem orderSubmodule_add_le_ker_of_map_lie_eq_zero {P : Type*} [AddCommGroup P
     rintro _ ⟨u, hu, v, hv, rfl⟩
     exact hF u hu v hv
 
-/-- **Formal currents of a perfect Lie algebra are perfect** as a Lie algebra over the base ring:
-every current is an `R`-linear combination of brackets of currents. Mathlib's
-`LieAlgebra.derivedSeries_baseChange` gives the weaker statement over the Laurent series ring; the
-statement over `R` is the one that applies to `R`-linear cochains. -/
+/-- *Formal currents of a perfect Lie algebra are perfect* as a Lie algebra over the base ring:
+every current is an {lean}`R`-linear combination of brackets of currents. Mathlib's
+{name}`LieAlgebra.derivedSeries_baseChange` gives the weaker statement over the Laurent series ring;
+the statement over {lean}`R` is the one that applies to {lean}`R`-linear cochains. -/
 theorem derivedSeries_one_eq_top (hL : LieAlgebra.derivedSeries R L 1 = ⊤) :
     LieAlgebra.derivedSeries R (currentAlgebra R L) 1 = ⊤ := by
   refine LieAlgebra.derivedSeries_one_eq_top_of_le_span_lie fun u _ ↦ ?_
@@ -479,14 +488,14 @@ theorem ofLoop_trunc_mem_orderSubmodule (P : ℤ) {M : ℤ} {u : currentAlgebra 
   | add u v _ _ hu hv => simpa only [map_add] using add_mem hu hv
   | smul r u _ hu => simpa only [map_smul] using Submodule.smul_mem _ r hu
 
-/-- The polynomial mode `t^a ⊗ x` has order at least `a`. -/
+/-- The polynomial mode $`t^a \otimes x` has order at least {lean}`a`. -/
 theorem ofLoop_single_tmul_mem_orderSubmodule (a : ℤ) (x : L) :
     ofLoop R L (AddMonoidAlgebra.single a 1 ⊗ₜ x) ∈ orderSubmodule R L a := by
   rw [ofLoop_tmul]
   exact tmul_mem_orderSubmodule R L a
     (by rw [LaurentPolynomial.toLaurentSeries_single]; exact HahnSeries.orderTop_single_le) x
 
-/-- Truncation below `N` kills the currents of order at least `N`. -/
+/-- Truncation below {lean}`N` kills the currents of order at least {lean}`N`. -/
 theorem trunc_eq_zero_of_mem_orderSubmodule {N : ℤ} {u : currentAlgebra R L}
     (hu : u ∈ orderSubmodule R L N) : trunc R L N u = 0 :=
   (LieAlgebra.LoopAlgebra.toFinsupp R ℤ L).injective <| by
@@ -494,7 +503,7 @@ theorem trunc_eq_zero_of_mem_orderSubmodule {N : ℤ} {u : currentAlgebra R L}
     rw [toFinsupp_trunc, map_zero, zero_apply, ite_eq_right_iff]
     exact coeff_eq_zero_of_mem_orderSubmodule R L hu
 
-/-- Truncation below `N` lands in the polynomial currents of order below `N`. -/
+/-- Truncation below {lean}`N` lands in the polynomial currents of order below {lean}`N`. -/
 theorem ofLoop_trunc_mem_truncSubmodule (N : ℤ) (u : currentAlgebra R L) :
     ofLoop R L (trunc R L N u) ∈ truncSubmodule R L N := by
   induction u using TensorProduct.inductionOn with
@@ -506,7 +515,7 @@ theorem ofLoop_trunc_mem_truncSubmodule (N : ℤ) (u : currentAlgebra R L) :
     exact single_tmul_mem_truncSubmodule R L (Finset.mem_Ico.mp hj).2 _ x
   | add u v hu hv => simpa only [map_add] using add_mem hu hv
 
-/-- Truncation below `N` fixes the polynomial currents of order below `N`. -/
+/-- Truncation below {lean}`N` fixes the polynomial currents of order below {lean}`N`. -/
 theorem ofLoop_trunc_of_mem_truncSubmodule {N : ℤ} {u : currentAlgebra R L}
     (hu : u ∈ truncSubmodule R L N) : ofLoop R L (trunc R L N u) = u := by
   induction hu using Submodule.span_induction with
@@ -522,15 +531,15 @@ theorem ofLoop_trunc_of_mem_truncSubmodule {N : ℤ} {u : currentAlgebra R L}
   | add u v _ _ hu hv => rw [map_add, map_add, hu, hv]
   | smul r u _ hu => rw [map_smul, map_smul, hu]
 
-/-- **The polynomial currents of order below `N` are the range of truncation below `N`:** a current
-lies in `truncSubmodule R L N` exactly when truncation below `N` fixes it. -/
+/-- *The polynomial currents of order below {lean}`N` are the range of truncation below {lean}`N`:*
+a current lies in {lean}`truncSubmodule R L N` exactly when truncation below {lean}`N` fixes it. -/
 theorem mem_truncSubmodule_iff {N : ℤ} {u : currentAlgebra R L} :
     u ∈ truncSubmodule R L N ↔ ofLoop R L (trunc R L N u) = u :=
   ⟨ofLoop_trunc_of_mem_truncSubmodule R L, fun h ↦ h ▸ ofLoop_trunc_mem_truncSubmodule R L N u⟩
 
-/-- **The polynomial currents of order below `N` complement the currents of order at least `N`.**
-Every current is uniquely its truncation below `N` plus a current of order at least `N`, over
-every commutative ring. -/
+/-- *The polynomial currents of order below {lean}`N` complement the currents of order at least
+{lean}`N`.* Every current is uniquely its truncation below {lean}`N` plus a current of order at
+least {lean}`N`, over every commutative ring. -/
 theorem isCompl_truncSubmodule_orderSubmodule (N : ℤ) :
     IsCompl (truncSubmodule R L N) (orderSubmodule R L N) := by
   refine ⟨Submodule.disjoint_def.mpr fun u hu hu' ↦ ?_, codisjoint_iff.mpr ?_⟩
@@ -541,8 +550,8 @@ theorem isCompl_truncSubmodule_orderSubmodule (N : ℤ) :
     exact Submodule.add_mem_sup (ofLoop_trunc_mem_truncSubmodule R L N u)
       (sub_ofLoop_trunc_mem_orderSubmodule R L N u)
 
-/-- **The polynomial currents with orders in a window.** A polynomial current of order below `N`
-and at least `P` is a combination of the modes `t^m ⊗ x` with `P ≤ m < N`. -/
+/-- *The polynomial currents with orders in a window.* A polynomial current of order below {lean}`N`
+and at least {lean}`P` is a combination of the modes $`t^m \otimes x` with $`P \le m < N`. -/
 theorem truncSubmodule_inf_orderSubmodule (N P : ℤ) :
     truncSubmodule R L N ⊓ orderSubmodule R L P =
       Submodule.span R
@@ -570,8 +579,8 @@ theorem truncSubmodule_inf_orderSubmodule (N P : ℤ) :
     exact Submodule.mem_inf.mpr
       ⟨single_tmul_mem_truncSubmodule R L hm 1 x, single_tmul_mem_orderSubmodule R L hPm 1 x⟩
 
-/-- A linear map on polynomial currents which vanishes on all modes `t^n ⊗ x` with `n ≥ N` is
-unchanged by first truncating polynomial currents below `N`. -/
+/-- A linear map on polynomial currents which vanishes on all modes $`t^n \otimes x` with $`n \ge N`
+is unchanged by first truncating polynomial currents below {lean}`N`. -/
 theorem apply_trunc_ofLoop {V : Type*} [AddCommGroup V] [Module R V] {N : ℤ}
     (g : LieAlgebra.loopAlgebra R ℤ L →ₗ[R] V)
     (hg : ∀ n, N ≤ n → ∀ x, g (AddMonoidAlgebra.single n 1 ⊗ₜ x) = 0)
@@ -591,7 +600,8 @@ theorem apply_trunc_ofLoop {V : Type*} [AddCommGroup V] [Module R V] {N : ℤ}
     hg n (not_lt.mp fun h ↦ Finsupp.mem_support_iff.mp hn (hvN n h))]
 
 variable {R L} in
-/-- The brackets of `X⁻¹ ⊗ x` with `X ⊗ y` and of `1 ⊗ x` with `1 ⊗ y` agree. -/
+/-- The brackets of $`X^{-1} \otimes x` with $`X \otimes y` and of $`1 \otimes x` with
+$`1 \otimes y` agree. -/
 lemma lie_single_neg_one_eq_lie_single_zero (x y : L) :
     ⁅(HahnSeries.single (-1) 1 ⊗ₜ x : currentAlgebra R L),
         (HahnSeries.single 1 1 ⊗ₜ y : currentAlgebra R L)⁆ =
@@ -600,7 +610,7 @@ lemma lie_single_neg_one_eq_lie_single_zero (x y : L) :
   simp [_root_.LieAlgebra.ExtendScalars.bracket_tmul, HahnSeries.single_mul_single]
 
 variable {R L} in
-/-- For a central element `z` of `L`, every current `f ⊗ z` is central. -/
+/-- For a central element {lean}`z` of {lean}`L`, every current $`f \otimes z` is central. -/
 theorem tmul_mem_center (f : R⸨X⸩) {z : L} (hz : z ∈ _root_.LieAlgebra.center R L) :
     (f ⊗ₜ z : currentAlgebra R L) ∈ _root_.LieAlgebra.center R (currentAlgebra R L) := by
   -- Being central over `R⸨X⸩` and over `R` both say that every bracket with `f ⊗ z` vanishes.

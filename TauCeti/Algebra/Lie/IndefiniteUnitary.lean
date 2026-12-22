@@ -17,63 +17,77 @@ import TauCeti.Algebra.Lie.GeneralLinear.Killing
 import TauCeti.Algebra.Lie.Killing.Subalgebra
 import TauCeti.LinearAlgebra.Trace.Complex
 import TauCeti.LinearAlgebra.Trace.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The indefinite unitary Lie algebras `𝔲(p, q)` and `𝔰𝔲(p, q)`
+# The indefinite unitary Lie algebras $`\mathfrak{u}(p, q)` and $`\mathfrak{su}(p, q)`
 
-Let `J = LieAlgebra.Orthogonal.indefiniteDiagonal p q ℂ = diag(1, …, 1, -1, …, -1)`, the Gram
-matrix of the Hermitian form of signature `(p, q)` preserved by the indefinite unitary group
-`TauCeti.Matrix.indefiniteUnitaryGroup p q ℂ`. Its Lie algebra is the real Lie algebra
-`𝔲(p, q)` of the complex matrices `X` with `Xᴴ J + J X = 0`
-(`TauCeti.indefiniteUnitaryLieAlgebra p q`), and `𝔰𝔲(p, q)` is its subalgebra of trace-free
-matrices (`TauCeti.specialIndefiniteUnitaryLieAlgebra p q`). Both are real, not complex, Lie
-subalgebras of `𝔤𝔩_n(ℂ)`, `n = p + q`; for `q` empty, `𝔲(p, q)` is the unitary Lie algebra
-`𝔲(n)` of skew-Hermitian matrices.
+Let $`J = \operatorname{diag}(1, \ldots, 1, -1, \ldots, -1)`, that is
+{name}`LieAlgebra.Orthogonal.indefiniteDiagonal` for $`p`, $`q` and $`\mathbb{C}`, the Gram matrix
+of the Hermitian form of signature $`(p, q)` preserved by the indefinite unitary group
+$`\operatorname{indefiniteUnitaryGroup}(p, q, \mathbb{C})`. Its Lie algebra is the real Lie algebra
+$`\mathfrak{u}(p, q)` of the complex matrices $`X` with $`X^\mathsf{H} J + J X = 0`
+({forward}`TauCeti.indefiniteUnitaryLieAlgebra` for $`p` and $`q`), and $`\mathfrak{su}(p, q)` is
+its subalgebra of trace-free matrices ({forward}`TauCeti.specialIndefiniteUnitaryLieAlgebra` for
+$`p` and $`q`). Both are real, not complex, Lie subalgebras of $`\mathfrak{gl}_n(\mathbb{C})`,
+$`n = p + q`; for $`q` empty, $`\mathfrak{u}(p, q)` is the unitary Lie algebra $`\mathfrak{u}(n)`
+of skew-Hermitian matrices.
 
-The Killing form of `𝔲(p, q)` is the real part of the Killing form of `𝔤𝔩_n(ℂ)`:
+The Killing form of $`\mathfrak{u}(p, q)` is the real part of the Killing form of
+$`\mathfrak{gl}_n(\mathbb{C})`:
 
-`κ(X, Y) = Re (2 n trace (X * Y) - 2 trace X * trace Y)`.
+$`\kappa(X, Y) = \operatorname{Re}(2 n \operatorname{trace}(X Y) - 2 \operatorname{trace}(X) \operatorname{trace}(Y))`.
 
-The map `σ Z = J Zᴴ J` is a conjugate-linear involution of `𝔤𝔩_n(ℂ)` acting as `-1` on
-`𝔲(p, q)`, so `P Z = Z - σ Z` maps `𝔤𝔩_n(ℂ)` onto `𝔲(p, q)` and acts on it as multiplication by
-two. For `X, Y ∈ 𝔲(p, q)` the operator `L = ad X ∘ ad Y` of `𝔤𝔩_n(ℂ)` preserves `𝔲(p, q)`, so
-cycling the trace, twice the real trace of `ad X ∘ ad Y` on `𝔲(p, q)` is the real trace of `L`
-minus that of `σ ∘ L`. The first is twice the real part of the complex trace of the
-complex-linear map `L` (`LinearMap.trace_restrictScalars`), which is the Killing form of
-`𝔤𝔩_n(ℂ)` (`Matrix.killingForm_apply`). The second vanishes, since `σ ∘ L` anticommutes with
-multiplication by `i` (`LinearMap.trace_eq_zero_of_map_I_smul_eq_neg`). This follows the
-computation of `LieAlgebra.Symplectic.killingForm_apply` in
-`TauCeti/Algebra/Lie/Symplectic/Killing.lean`.
+The map $`\sigma(Z) = J Z^\mathsf{H} J` is a conjugate-linear involution of
+$`\mathfrak{gl}_n(\mathbb{C})` acting as $`-1` on $`\mathfrak{u}(p, q)`, so $`P Z = Z - \sigma Z`
+maps $`\mathfrak{gl}_n(\mathbb{C})` onto $`\mathfrak{u}(p, q)` and acts on it as multiplication by
+two. For $`X, Y \in \mathfrak{u}(p, q)` the operator $`L = ad X \circ ad Y` of
+$`\mathfrak{gl}_n(\mathbb{C})` preserves $`\mathfrak{u}(p, q)`, so cycling the trace, twice the real
+trace of $`ad X \circ ad Y` on $`\mathfrak{u}(p, q)` is the real trace of $`L` minus that of
+$`\sigma \circ L`. The first is twice the real part of the complex trace of the complex-linear map
+$`L` ({name}`LinearMap.trace_restrictScalars`), which is the Killing form of
+$`\mathfrak{gl}_n(\mathbb{C})` ({name}`Matrix.killingForm_apply`). The second vanishes, since
+$`\sigma \circ L` anticommutes with multiplication by $`i`
+({name}`LinearMap.trace_eq_zero_of_map_I_smul_eq_neg`). This follows the computation of
+{name (scope := "TauCeti.Algebra.Lie.Symplectic.Killing")}`LieAlgebra.Symplectic.killingForm_apply`
+in {module -checked}`TauCeti.Algebra.Lie.Symplectic.Killing`.
 
-Brackets in `𝔲(p, q)` are trace-free (`TauCeti.lie_mem_specialIndefiniteUnitaryLieAlgebra`), so
-the Killing form of `𝔰𝔲(p, q)` is the restriction of that of `𝔲(p, q)`
-(`LieSubalgebra.killingForm_inclusion_eq`):
+Brackets in $`\mathfrak{u}(p, q)` are trace-free
+({forward}`TauCeti.lie_mem_specialIndefiniteUnitaryLieAlgebra`), so the Killing form of
+$`\mathfrak{su}(p, q)` is the restriction of that of $`\mathfrak{u}(p, q)`
+({name}`LieSubalgebra.killingForm_inclusion_eq`):
 
-`κ(X, Y) = 2 n Re trace (X * Y)`.
+$`\kappa(X, Y) = 2 n \operatorname{Re} \operatorname{trace}(X Y)`.
 
-`𝔲(p, q)` and `𝔰𝔲(p, q)` are closed under conjugate transpose, and `Re trace (Xᴴ * X)` is the sum
-of the squares of the absolute values of the entries of `X`. So the Killing form of `𝔰𝔲(p, q)`
-is nondegenerate, and `𝔰𝔲(p, q)` is semisimple.
+$`\mathfrak{u}(p, q)` and $`\mathfrak{su}(p, q)` are closed under conjugate transpose, and
+$`\operatorname{Re} \operatorname{trace}(X^\mathsf{H} X)` is the sum of the squares of the absolute
+values of the entries of $`X`. So the Killing form of $`\mathfrak{su}(p, q)` is nondegenerate, and
+$`\mathfrak{su}(p, q)` is semisimple.
 
 ## Main definitions
 
-* `TauCeti.indefiniteUnitaryLieAlgebra p q`: the real Lie algebra `𝔲(p, q)`.
-* `TauCeti.specialIndefiniteUnitaryLieAlgebra p q`: the real Lie algebra `𝔰𝔲(p, q)`.
+* {forward}`TauCeti.indefiniteUnitaryLieAlgebra` for $`p` and $`q`: the real Lie algebra
+  $`\mathfrak{u}(p, q)`.
+* {forward}`TauCeti.specialIndefiniteUnitaryLieAlgebra` for $`p` and $`q`: the real Lie algebra
+  $`\mathfrak{su}(p, q)`.
 
 ## Main results
 
-* `TauCeti.killingForm_indefiniteUnitaryLieAlgebra_apply`: the Killing form of `𝔲(p, q)`.
-* `TauCeti.killingForm_specialIndefiniteUnitaryLieAlgebra_apply`: the Killing form of
-  `𝔰𝔲(p, q)`.
-* `TauCeti.isKilling_specialIndefiniteUnitaryLieAlgebra`: the Killing form of `𝔰𝔲(p, q)` is
-  nondegenerate; in particular `𝔰𝔲(p, q)` is semisimple
-  (`TauCeti.isSemisimple_specialIndefiniteUnitaryLieAlgebra`).
+* {forward}`TauCeti.killingForm_indefiniteUnitaryLieAlgebra_apply`: the Killing form of
+  $`\mathfrak{u}(p, q)`.
+* {forward}`TauCeti.killingForm_specialIndefiniteUnitaryLieAlgebra_apply`: the Killing form of
+  $`\mathfrak{su}(p, q)`.
+* {forward}`TauCeti.isKilling_specialIndefiniteUnitaryLieAlgebra`: the Killing form of
+  $`\mathfrak{su}(p, q)` is nondegenerate; in particular $`\mathfrak{su}(p, q)` is semisimple
+  ({forward}`TauCeti.isSemisimple_specialIndefiniteUnitaryLieAlgebra`).
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, second edition, Progress in Mathematics
-  140, Birkhäuser, 2002, Chapter I (the real forms `𝔲(p, q)` and `𝔰𝔲(p, q)` and the Killing
-  forms of the classical Lie algebras).
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, second edition, Progress in Mathematics 140,
+  Birkhäuser, 2002, Chapter I (the real forms $`\mathfrak{u}(p, q)` and $`\mathfrak{su}(p, q)` and
+  the Killing forms of the classical Lie algebras).
 -/
 
 public section
@@ -87,35 +101,38 @@ namespace TauCeti
 
 variable (p q : Type*) [Fintype p] [Fintype q] [DecidableEq p] [DecidableEq q]
 
-/-- The **indefinite unitary Lie algebra** `𝔲(p, q)`: the real Lie subalgebra of the complex
-matrices `X` with `Xᴴ J = -(J X)`, for `J = diag(1, …, 1, -1, …, -1)` the Gram matrix of the
-Hermitian form of signature `(p, q)`, that is, `Matrix.unitaryLieAlgebraOf J`. It is the Lie
-algebra of the indefinite unitary group `TauCeti.Matrix.indefiniteUnitaryGroup p q ℂ`. -/
+/-- The *indefinite unitary Lie algebra* $`\mathfrak{u}(p, q)`: the real Lie subalgebra of the
+complex matrices $`X` with $`X^\mathsf{H} J = -(J X)`, for
+$`J = \operatorname{diag}(1, \ldots, 1, -1, \ldots, -1)` the Gram matrix of the Hermitian form of
+signature $`(p, q)`, that is, {name}`Matrix.unitaryLieAlgebraOf` of $`J`. It is the Lie algebra of
+the indefinite unitary group $`\operatorname{indefiniteUnitaryGroup}(p, q, \mathbb{C})`. -/
 def indefiniteUnitaryLieAlgebra : LieSubalgebra ℝ (Matrix (p ⊕ q) (p ⊕ q) ℂ) :=
   unitaryLieAlgebraOf (indefiniteDiagonal p q ℂ)
 
-/-- `𝔲(p, q)` is the unitary Lie algebra `Matrix.unitaryLieAlgebraOf J` of the indefinite
-diagonal matrix `J`, so the general `𝔲(J)` API applies to it. -/
+/-- $`\mathfrak{u}(p, q)` is the unitary Lie algebra
+{lean}`Matrix.unitaryLieAlgebraOf (indefiniteDiagonal p q ℂ)` of the indefinite diagonal matrix
+{name}`J`, so the general $`\mathfrak{u}(J)` API applies to it. -/
 theorem indefiniteUnitaryLieAlgebra_def :
     indefiniteUnitaryLieAlgebra p q = unitaryLieAlgebraOf (indefiniteDiagonal p q ℂ) :=
   (rfl)
 
 variable {p q}
 
-/-- Membership in `𝔲(p, q)` as the equation `Xᴴ J = -(J X)`. -/
+/-- Membership in $`\mathfrak{u}(p, q)` as the equation $`X^\mathsf{H} J = -(J X)`. -/
 @[simp]
 theorem mem_indefiniteUnitaryLieAlgebra_iff {X : Matrix (p ⊕ q) (p ⊕ q) ℂ} :
     X ∈ indefiniteUnitaryLieAlgebra p q ↔
       Xᴴ * indefiniteDiagonal p q ℂ = -(indefiniteDiagonal p q ℂ * X) :=
   mem_unitaryLieAlgebraOf_iff
 
-/-- Membership in `𝔲(p, q)` as the equation `J Xᴴ J = -X`. -/
+/-- Membership in $`\mathfrak{u}(p, q)` as the equation $`J X^\mathsf{H} J = -X`. -/
 theorem mem_indefiniteUnitaryLieAlgebra_iff' {X : Matrix (p ⊕ q) (p ⊕ q) ℂ} :
     X ∈ indefiniteUnitaryLieAlgebra p q ↔
       indefiniteDiagonal p q ℂ * Xᴴ * indefiniteDiagonal p q ℂ = -X :=
   mem_unitaryLieAlgebraOf_iff' indefiniteDiagonal_mul_indefiniteDiagonal
 
-/-- Membership in `𝔲(p, q)`, entrywise: `conj X_(b, a) J_b = -(J_a X_(a, b))`. -/
+/-- Membership in $`\mathfrak{u}(p, q)`, entrywise:
+$`\operatorname{conj}(X_{b, a}, J_b) = -(J_a(X_{a, b}))`. -/
 theorem mem_indefiniteUnitaryLieAlgebra_iff_forall {X : Matrix (p ⊕ q) (p ⊕ q) ℂ} :
     X ∈ indefiniteUnitaryLieAlgebra p q ↔
       ∀ a b, star (X b a) * indefiniteDiagonal p q ℂ b b =
@@ -123,7 +140,7 @@ theorem mem_indefiniteUnitaryLieAlgebra_iff_forall {X : Matrix (p ⊕ q) (p ⊕ 
   rw [mem_indefiniteUnitaryLieAlgebra_iff, ← Matrix.ext_iff]
   simp [indefiniteDiagonal, Matrix.mul_diagonal, Matrix.diagonal_mul]
 
-/-- `𝔲(p, q)` is closed under conjugate transpose. -/
+/-- $`\mathfrak{u}(p, q)` is closed under conjugate transpose. -/
 theorem conjTranspose_mem_indefiniteUnitaryLieAlgebra {X : Matrix (p ⊕ q) (p ⊕ q) ℂ}
     (hX : X ∈ indefiniteUnitaryLieAlgebra p q) : Xᴴ ∈ indefiniteUnitaryLieAlgebra p q := by
   have h := congrArg (· * indefiniteDiagonal p q ℂ) (mem_indefiniteUnitaryLieAlgebra_iff.mp hX)
@@ -133,8 +150,8 @@ theorem conjTranspose_mem_indefiniteUnitaryLieAlgebra {X : Matrix (p ⊕ q) (p �
     Matrix.mul_assoc]
 
 variable (p q) in
-/-- The **special indefinite unitary Lie algebra** `𝔰𝔲(p, q)`: the trace-free matrices of
-`𝔲(p, q)`. -/
+/-- The *special indefinite unitary Lie algebra* $`\mathfrak{su}(p, q)`: the trace-free matrices of
+$`\mathfrak{u}(p, q)`. -/
 def specialIndefiniteUnitaryLieAlgebra : LieSubalgebra ℝ (Matrix (p ⊕ q) (p ⊕ q) ℂ) where
   carrier := {X | X ∈ indefiniteUnitaryLieAlgebra p q ∧ X.trace = 0}
   add_mem' hX hY := ⟨add_mem hX.1 hY.1, by rw [trace_add, hX.2, hY.2, add_zero]⟩
@@ -142,25 +159,25 @@ def specialIndefiniteUnitaryLieAlgebra : LieSubalgebra ℝ (Matrix (p ⊕ q) (p 
   smul_mem' r _ hX := ⟨SMulMemClass.smul_mem r hX.1, by rw [trace_smul, hX.2, smul_zero]⟩
   lie_mem' hX hY := ⟨LieSubalgebra.lie_mem _ hX.1 hY.1, matrix_trace_commutator_zero _ _ _ _⟩
 
-/-- Membership in `𝔰𝔲(p, q)`: membership in `𝔲(p, q)` and trace zero. -/
+/-- Membership in $`\mathfrak{su}(p, q)`: membership in $`\mathfrak{u}(p, q)` and trace zero. -/
 @[simp]
 theorem mem_specialIndefiniteUnitaryLieAlgebra_iff {X : Matrix (p ⊕ q) (p ⊕ q) ℂ} :
     X ∈ specialIndefiniteUnitaryLieAlgebra p q ↔
       X ∈ indefiniteUnitaryLieAlgebra p q ∧ X.trace = 0 :=
   Iff.rfl
 
-/-- Brackets in `𝔲(p, q)` lie in `𝔰𝔲(p, q)`. -/
+/-- Brackets in $`\mathfrak{u}(p, q)` lie in $`\mathfrak{su}(p, q)`. -/
 theorem lie_mem_specialIndefiniteUnitaryLieAlgebra {X Y : Matrix (p ⊕ q) (p ⊕ q) ℂ}
     (hX : X ∈ indefiniteUnitaryLieAlgebra p q) (hY : Y ∈ indefiniteUnitaryLieAlgebra p q) :
     ⁅X, Y⁆ ∈ specialIndefiniteUnitaryLieAlgebra p q :=
   ⟨LieSubalgebra.lie_mem _ hX hY, matrix_trace_commutator_zero _ _ X Y⟩
 
-/-- `𝔰𝔲(p, q)` is contained in `𝔲(p, q)`. -/
+/-- $`\mathfrak{su}(p, q)` is contained in $`\mathfrak{u}(p, q)`. -/
 theorem specialIndefiniteUnitaryLieAlgebra_le :
     specialIndefiniteUnitaryLieAlgebra p q ≤ indefiniteUnitaryLieAlgebra p q :=
   fun _ hX ↦ hX.1
 
-/-- `𝔰𝔲(p, q)` is closed under conjugate transpose. -/
+/-- $`\mathfrak{su}(p, q)` is closed under conjugate transpose. -/
 theorem conjTranspose_mem_specialIndefiniteUnitaryLieAlgebra {X : Matrix (p ⊕ q) (p ⊕ q) ℂ}
     (hX : X ∈ specialIndefiniteUnitaryLieAlgebra p q) :
     Xᴴ ∈ specialIndefiniteUnitaryLieAlgebra p q :=
@@ -168,19 +185,20 @@ theorem conjTranspose_mem_specialIndefiniteUnitaryLieAlgebra {X : Matrix (p ⊕ 
 
 /-! ### The Killing forms -/
 
-/-- `𝔲(p, q)` is finite-dimensional over `ℝ`. -/
+/-- $`\mathfrak{u}(p, q)` is finite-dimensional over $`\mathbb{R}`. -/
 instance instModuleFiniteIndefiniteUnitaryLieAlgebra :
     Module.Finite ℝ (indefiniteUnitaryLieAlgebra p q) :=
   Module.Finite.of_injective (indefiniteUnitaryLieAlgebra p q).toSubmodule.subtype
     Subtype.val_injective
 
-/-- `𝔰𝔲(p, q)` is finite-dimensional over `ℝ`. -/
+/-- $`\mathfrak{su}(p, q)` is finite-dimensional over $`\mathbb{R}`. -/
 instance instModuleFiniteSpecialIndefiniteUnitaryLieAlgebra :
     Module.Finite ℝ (specialIndefiniteUnitaryLieAlgebra p q) :=
   Module.Finite.of_injective (specialIndefiniteUnitaryLieAlgebra p q).toSubmodule.subtype
     Subtype.val_injective
 
-/-- The conjugate-linear map `Z ↦ J Zᴴ J` of the complex matrices, as a real-linear map. -/
+/-- The conjugate-linear map $`Z \mapsto J Z^\mathsf{H} J` of the complex matrices, as a real-linear
+map. -/
 private def sigma : Matrix (p ⊕ q) (p ⊕ q) ℂ →ₗ[ℝ] Matrix (p ⊕ q) (p ⊕ q) ℂ where
   toFun Z := indefiniteDiagonal p q ℂ * Zᴴ * indefiniteDiagonal p q ℂ
   map_add' Z W := by rw [conjTranspose_add, Matrix.mul_add, Matrix.add_mul]
@@ -203,8 +221,8 @@ private theorem sigma_I_smul (Z : Matrix (p ⊕ q) (p ⊕ q) ℂ) :
   rw [sigma_apply, sigma_apply, conjTranspose_smul, Complex.star_def, Complex.conj_I,
     Matrix.mul_smul, Matrix.smul_mul, neg_smul]
 
-/-- The projection `Z ↦ Z - J Zᴴ J` of the complex matrices onto `𝔲(p, q)`, which is
-multiplication by two on `𝔲(p, q)`. -/
+/-- The projection $`Z \mapsto Z - J Z^\mathsf{H} J` of the complex matrices onto
+$`\mathfrak{u}(p, q)`, which is multiplication by two on $`\mathfrak{u}(p, q)`. -/
 private def project : Matrix (p ⊕ q) (p ⊕ q) ℂ →ₗ[ℝ] indefiniteUnitaryLieAlgebra p q where
   toFun Z := ⟨Z - sigma Z, sub_sigma_mem Z⟩
   map_add' Z W := by ext1; simp only [map_add, AddMemClass.coe_add]; abel
@@ -214,7 +232,8 @@ private theorem coe_project_apply (Z : Matrix (p ⊕ q) (p ⊕ q) ℂ) :
     (project Z : Matrix (p ⊕ q) (p ⊕ q) ℂ) = Z - sigma Z :=
   rfl
 
-/-- Twice the Killing form of `𝔲(p, q)` is twice the real part of that of `𝔤𝔩_n(ℂ)`. -/
+/-- Twice the Killing form of $`\mathfrak{u}(p, q)` is twice the real part of that of
+$`\mathfrak{gl}_n(\mathbb{C})`. -/
 private theorem two_mul_killingForm_indefiniteUnitaryLieAlgebra_apply
     (X Y : indefiniteUnitaryLieAlgebra p q) :
     2 * killingForm ℝ (indefiniteUnitaryLieAlgebra p q) X Y =
@@ -249,8 +268,10 @@ private theorem two_mul_killingForm_indefiniteUnitaryLieAlgebra_apply
   rw [killingForm_apply_apply, killingForm_apply_apply]
   exact htrace
 
-/-- **The Killing form of `𝔲(p, q)`** is the real part of that of `𝔤𝔩_n(ℂ)`:
-`κ(X, Y) = Re (2 n trace (X * Y) - 2 trace X * trace Y)` for `n = p + q`. -/
+/-- *The Killing form of $`\mathfrak{u}(p, q)`* is the real part of that of
+$`\mathfrak{gl}_n(\mathbb{C})`:
+$`\kappa(X, Y) = \operatorname{Re}(2 n \operatorname{trace}(X Y) - 2 \operatorname{trace}(X) \operatorname{trace}(Y))`
+for $`n = p + q`. -/
 theorem killingForm_indefiniteUnitaryLieAlgebra_apply (X Y : indefiniteUnitaryLieAlgebra p q) :
     killingForm ℝ (indefiniteUnitaryLieAlgebra p q) X Y =
       (2 * Fintype.card (p ⊕ q) * ((X : Matrix (p ⊕ q) (p ⊕ q) ℂ) * Y).trace -
@@ -258,7 +279,8 @@ theorem killingForm_indefiniteUnitaryLieAlgebra_apply (X Y : indefiniteUnitaryLi
   rw [← Matrix.killingForm_apply]
   exact mul_left_cancel₀ two_ne_zero (two_mul_killingForm_indefiniteUnitaryLieAlgebra_apply X Y)
 
-/-- **The Killing form of `𝔰𝔲(p, q)`**: `κ(X, Y) = 2 n Re trace (X * Y)` for `n = p + q`. -/
+/-- *The Killing form of $`\mathfrak{su}(p, q)`*:
+$`\kappa(X, Y) = 2 n \operatorname{Re} \operatorname{trace}(X Y)` for $`n = p + q`. -/
 theorem killingForm_specialIndefiniteUnitaryLieAlgebra_apply
     (X Y : specialIndefiniteUnitaryLieAlgebra p q) :
     killingForm ℝ (specialIndefiniteUnitaryLieAlgebra p q) X Y =
@@ -270,8 +292,9 @@ theorem killingForm_specialIndefiniteUnitaryLieAlgebra_apply
   norm_cast
   simp [Complex.mul_re]
 
-/-- **The Killing form of `𝔰𝔲(p, q)` is nondegenerate.** For nonzero `X`, the element `Xᴴ` pairs
-with it to `2 n` times the sum of the squares of the absolute values of its entries. -/
+/-- *The Killing form of $`\mathfrak{su}(p, q)` is nondegenerate.* For nonzero $`X`, the element
+$`X^\mathsf{H}` pairs with it to $`2 n` times the sum of the squares of the absolute values of its
+entries. -/
 instance isKilling_specialIndefiniteUnitaryLieAlgebra :
     IsKilling ℝ (specialIndefiniteUnitaryLieAlgebra p q) := by
   refine ⟨(LieSubmodule.eq_bot_iff _).mpr fun X hX ↦ ?_⟩
@@ -290,7 +313,7 @@ instance isKilling_specialIndefiniteUnitaryLieAlgebra :
       exact Complex.ext (by simpa using h) (by simpa using h0.2.symm)
     exact Subtype.ext (trace_conjTranspose_mul_self_eq_zero_iff.mp hre)
 
-/-- **`𝔰𝔲(p, q)` is semisimple.** -/
+/-- *$`\mathfrak{su}(p, q)` is semisimple.* -/
 instance isSemisimple_specialIndefiniteUnitaryLieAlgebra :
     IsSemisimple ℝ (specialIndefiniteUnitaryLieAlgebra p q) :=
   inferInstance

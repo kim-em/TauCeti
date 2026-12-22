@@ -9,68 +9,79 @@ public import TauCeti.Algebra.Lie.Current.Derivation
 public import TauCeti.Algebra.Lie.Current.Vacuum.Basic
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
 public import TauCeti.Algebra.Vertex.FieldDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vector fields, translation and degree on the vacuum module
 
-Let `V = U / I₀` be the vacuum module of the residue central extension `ĝ = L((t)) ⊕ R K` of an
-invariant symmetric form `Φ` at the central value `a` (`TauCeti.CurrentAlgebra.VacuumModule`), where
-`U = U(ĝ) / (ι K - a)` and `I₀ = U · ι(L[[t]])`.
+Let $`V = U / I_0` be the vacuum module of the residue central extension
+$`\hat{g} = L((t)) \oplus R K` of an invariant symmetric form $`\Phi` at the central value $`a`
+({name}`TauCeti.CurrentAlgebra.VacuumModule`), where $`U = U(\hat{g}) / (\iota K - a)` and
+$`I_0 = U \cdot \iota(L[[t]])`.
 
-A vector field `h d/dt` acts on `U` by the derivation `δ_h` lifting `f ⊗ x ↦ h f' ⊗ x`
-(`TauCeti.CurrentAlgebra.vectorFieldEnvelopingDerivation`). When `h` is regular at the origin,
-that is `h ∈ R[[t]]`, the derivative of a power series is a power series, so `δ_h` preserves `I₀`.
-Hence `h d/dt` acts on `V` by an operator `D_h : u |0⟩ ↦ δ_h(u) |0⟩`
-(`TauCeti.CurrentAlgebra.vacuumVectorField`). It kills the vacuum, satisfies
-`D_h(u v) = δ_h(u) v + u D_h(v)`, and these two properties determine it. The operators `D_h`
-satisfy the commutator relations of the Lie algebra `Der O = R[[t]] d/dt` of vector fields,
-`[D_{h₁}, D_{h₂}] = D_{h₁ h₂' - h₂ h₁'}`, and `[D_h, J^x[[n]]]` is the action of the current
-`h (tⁿ)' ⊗ x`.
+A vector field $`h \, d/dt` acts on $`U` by the derivation $`\delta_h` lifting
+$`f \otimes x \mapsto h f' \otimes x`
+({name}`TauCeti.CurrentAlgebra.vectorFieldEnvelopingDerivation`). When $`h` is regular at the
+origin, that is $`h \in R[[t]]`, the derivative of a power series is a power series, so $`\delta_h`
+preserves $`I_0`. Hence $`h \, d/dt` acts on $`V` by an operator
+$`D_h : u |0\rangle \mapsto \delta_h(u) |0\rangle`
+({forward}`TauCeti.CurrentAlgebra.vacuumVectorField`). It kills the vacuum, satisfies
+$`D_h(u v) = \delta_h(u) v + u D_h(v)`, and these two properties determine it. The operators $`D_h`
+satisfy the commutator relations of the Lie algebra $`\operatorname{Der} O = R[[t]] \, d/dt` of
+vector fields, $`[D_{h_1}, D_{h_2}] = D_{h_1 h_2' - h_2 h_1'}`, and $`[D_h, J^x[[n]]]` is the action
+of the current $`h (t^n)' \otimes x`.
 
 Two vector fields give the basic structure of the vacuum vertex algebra.
 
-* **Translation.** `T = -d/dt` (`TauCeti.CurrentAlgebra.vacuumTranslation`) kills the vacuum and
-  satisfies `[T, J^x[[n]]] = -n J^x[[n - 1]]`, the coefficient form of
-  `[T, J^x(z)] = ∂_z J^x(z)`. Consequently `T^k x₋₁|0⟩ = k! x₋ₖ₋₁|0⟩`. When `R` is a
-  `ℚ`-algebra, so that the factorials are invertible, this says that
-  `J^x(z)|0⟩ = ∑ₖ x₋ₖ₋₁|0⟩ zᵏ` is `e^{zT} x₋₁|0⟩`.
-* **Degree.** `L₀ = -t d/dt` (`TauCeti.CurrentAlgebra.vacuumDegreeOperator`) kills the vacuum and
-  satisfies `[L₀, J^x[[n]]] = -n J^x[[n]]` and `[L₀, T] = T`. So the mode `xₙ` maps the
-  `μ`-eigenspace of `L₀` to the `(μ - n)`-eigenspace, and `T` maps it to the `(μ + 1)`-eigenspace:
-  the vectors `x¹₋ₙ₁ ⋯ xᵏ₋ₙₖ|0⟩` are eigenvectors of degree `n₁ + ⋯ + nₖ`.
+* *Translation.* $`T = -d/dt` ({forward}`TauCeti.CurrentAlgebra.vacuumTranslation`) kills the vacuum
+  and satisfies $`[T, J^x[[n]]] = -n J^x[[n - 1]]`, the coefficient form of
+  $`[T, J^x(z)] = \partial_z J^x(z)`. Consequently $`T^k x_{-1}|0\rangle = k! x_{-k-1}|0\rangle`.
+  When $`R` is a $`\mathbb{Q}`-algebra, so that the factorials are invertible, this says that
+  $`J^x(z)|0\rangle = \sum_k x_{-k-1}|0\rangle z^k` is $`e^{zT} x_{-1}|0\rangle`.
+* *Degree.* $`L_0 = -t d/dt` ({forward}`TauCeti.CurrentAlgebra.vacuumDegreeOperator`) kills the
+  vacuum and satisfies $`[L_0, J^x[[n]]] = -n J^x[[n]]` and $`[L_0, T] = T`. So the mode $`x_n` maps
+  the $`\mu`-eigenspace of $`L_0` to the $`(\mu - n)`-eigenspace, and $`T` maps it to the
+  $`(\mu + 1)`-eigenspace: the vectors $`x^1_{-n1} \cdots x^k_{-nk}|0\rangle` are eigenvectors of
+  degree $`n_1 + \cdots + n_k`.
 
-The results proved here hold at every central value `a`, including the critical level and
-`a = 0`, over every commutative ring, and with no finiteness of `L`; only the exponential
-reformulation of the translation property needs `R` to be a `ℚ`-algebra.
+The results proved here hold at every central value $`a`, including the critical level and
+$`a = 0`, over every commutative ring, and with no finiteness of $`L`; only the exponential
+reformulation of the translation property needs $`R` to be a $`\mathbb{Q}`-algebra.
 
 ## Main definitions
 
-* `TauCeti.CurrentAlgebra.vacuumVectorField`: the action of `h d/dt`, for `h ∈ R[[t]]`.
-* `TauCeti.CurrentAlgebra.vacuumTranslation`: the translation operator `T = -d/dt`.
-* `TauCeti.CurrentAlgebra.vacuumDegreeOperator`: the degree operator `L₀ = -t d/dt`.
+* {forward}`TauCeti.CurrentAlgebra.vacuumVectorField`: the action of $`h \, d/dt`, for
+  $`h \in R[[t]]`.
+* {forward}`TauCeti.CurrentAlgebra.vacuumTranslation`: the translation operator $`T = -d/dt`.
+* {forward}`TauCeti.CurrentAlgebra.vacuumDegreeOperator`: the degree operator $`L_0 = -t d/dt`.
 
 ## Main results
 
-* `TauCeti.CurrentAlgebra.vacuumVectorField_smul`: `D_h(u v) = δ_h(u) v + u D_h(v)`.
-* `TauCeti.CurrentAlgebra.eq_vacuumVectorField`: this and `D_h |0⟩ = 0` determine `D_h`.
-* `TauCeti.CurrentAlgebra.lie_vacuumVectorField`: `[D_{h₁}, D_{h₂}] = D_{h₁ h₂' - h₂ h₁'}`.
-* `TauCeti.CurrentAlgebra.lie_vacuumTranslation_ncoeff_currentField`: translation covariance of the
-  current fields.
-* `TauCeti.CurrentAlgebra.pow_vacuumTranslation_ncoeff_currentField_vacuum`:
-  `T^k x₋₁|0⟩ = k! x₋ₖ₋₁|0⟩`.
-* `TauCeti.CurrentAlgebra.lie_vacuumDegreeOperator_ncoeff_currentField` and
-  `TauCeti.CurrentAlgebra.lie_vacuumDegreeOperator_vacuumTranslation`: the degree relations.
-* `TauCeti.CurrentAlgebra.hasWeight_currentField`: current fields have weight one.
-* `TauCeti.CurrentAlgebra.ncoeff_nthProduct_currentField_apply_mem_eigenspace_vacuumDegreeOperator`:
-  the mode of index `n` of the product of index `k` shifts degree by `-n-k`.
+* {forward}`TauCeti.CurrentAlgebra.vacuumVectorField_smul`: $`D_h(u v) = \delta_h(u) v + u D_h(v)`.
+* {forward}`TauCeti.CurrentAlgebra.eq_vacuumVectorField`: this and $`D_h |0\rangle = 0` determine
+  $`D_h`.
+* {forward}`TauCeti.CurrentAlgebra.lie_vacuumVectorField`:
+  $`[D_{h_1}, D_{h_2}] = D_{h_1 h_2' - h_2 h_1'}`.
+* {forward}`TauCeti.CurrentAlgebra.lie_vacuumTranslation_ncoeff_currentField`: translation
+  covariance of the current fields.
+* {forward}`TauCeti.CurrentAlgebra.pow_vacuumTranslation_ncoeff_currentField_vacuum`:
+  $`T^k x_{-1}|0\rangle = k! x_{-k-1}|0\rangle`.
+* {forward}`TauCeti.CurrentAlgebra.lie_vacuumDegreeOperator_ncoeff_currentField` and
+  {forward}`TauCeti.CurrentAlgebra.lie_vacuumDegreeOperator_vacuumTranslation`: the degree
+  relations.
+* {forward}`TauCeti.CurrentAlgebra.hasWeight_currentField`: current fields have weight one.
+* {forward}`TauCeti.CurrentAlgebra.ncoeff_nthProduct_currentField_apply_mem_eigenspace_vacuumDegreeOperator`:
+  the mode of index $`n` of the product of index $`k` shifts degree by $`-n-k`.
 
 ## References
 
-* E. Frenkel, D. Ben-Zvi, *Vertex Algebras and Algebraic Curves*, 2nd ed., §2.4, for the
+* E. Frenkel, D. Ben-Zvi, _Vertex Algebras and Algebraic Curves_, 2nd ed., §2.4, for the
   translation operator and the grading of the vacuum module of an affine Kac--Moody algebra.
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, §2.2 and §3.5, for the vacuum module
-  `V_κ(𝔤)` and the action of `Der O` on it.
-* V. Kac, *Vertex Algebras for Beginners*, 2nd ed., §1.3 and §4.7.
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, §2.2 and §3.5, for the vacuum module
+  $`V_{\kappa}(\mathfrak{g})` and the action of $`\operatorname{Der} O` on it.
+* V. Kac, _Vertex Algebras for Beginners_, 2nd ed., §1.3 and §4.7.
 -/
 
 public section
@@ -96,9 +107,10 @@ local notation "I₀" => orderLeftIdeal Φ hΦ hΦs a 0
 
 section VectorField
 
-/-- **Vector fields regular at the origin act on the vacuum module.** For `h` of order at least `0`,
-that is `h ∈ R[[t]]`, the vector field `h d/dt` acts on `V = U / I₀` by `u |0⟩ ↦ δ_h(u) |0⟩`, where
-`δ_h` is the derivation of `U = U(ĝ) / (ι K - a)` acting by `h d/dt` on the currents. -/
+/-- *Vector fields regular at the origin act on the vacuum module.* For {lean}`h` of order at least
+$`0`, that is $`h \in R[[t]]`, the vector field $`h \, d/dt` acts on $`V = U / I_0` by
+$`u |0\rangle \mapsto \delta_h(u) |0\rangle`, where $`\delta_h` is the derivation of
+$`U = U(\hat{g}) / (\iota K - a)` acting by $`h \, d/dt` on the currents. -/
 def vacuumVectorField (h : R⸨X⸩) (hh : 0 ≤ h.orderTop) :
     Module.End R (VacuumModule Φ hΦ hΦs a) :=
   (Submodule.Quotient.restrictScalarsEquiv R I₀).toLinearMap ∘ₗ
@@ -118,7 +130,7 @@ theorem vacuumVectorField_congr {f g : R⸨X⸩} (hf : 0 ≤ f.orderTop) (hg : 0
   subst h
   rfl
 
-/-- The vector field `h d/dt` sends `u |0⟩` to `δ_h(u) |0⟩`. -/
+/-- The vector field $`h \, d/dt` sends $`u |0\rangle` to $`\delta_h(u) |0\rangle`. -/
 @[simp]
 theorem vacuumVectorField_smul_vacuum {h : R⸨X⸩} (hh : 0 ≤ h.orderTop) (u : UK) :
     vacuumVectorField Φ hΦ hΦs a h hh (u • vacuum Φ hΦ hΦs a) =
@@ -128,14 +140,14 @@ theorem vacuumVectorField_smul_vacuum {h : R⸨X⸩} (hh : 0 ≤ h.orderTop) (u 
     Submodule.Quotient.restrictScalarsEquiv_symm_mk, Submodule.mapQ_apply,
     Submodule.Quotient.restrictScalarsEquiv_mk]
 
-/-- **Vector fields kill the vacuum.** -/
+/-- *Vector fields kill the vacuum.* -/
 @[simp]
 theorem vacuumVectorField_vacuum {h : R⸨X⸩} (hh : 0 ≤ h.orderTop) :
     vacuumVectorField Φ hΦ hΦs a h hh (vacuum Φ hΦ hΦs a) = 0 := by
   rw [← one_smul UK (vacuum Φ hΦ hΦs a), vacuumVectorField_smul_vacuum,
     derivationLieAlgebra.apply_one_eq_zero, zero_smul]
 
-/-- **The Leibniz rule for the action of `U`**: `D_h(u v) = δ_h(u) v + u D_h(v)`. -/
+/-- *The Leibniz rule for the action of $`U`*: $`D_h(u v) = \delta_h(u) v + u D_h(v)`. -/
 theorem vacuumVectorField_smul {h : R⸨X⸩} (hh : 0 ≤ h.orderTop) (u : UK)
     (v : VacuumModule Φ hΦ hΦs a) :
     vacuumVectorField Φ hΦ hΦs a h hh (u • v) =
@@ -145,8 +157,8 @@ theorem vacuumVectorField_smul {h : R⸨X⸩} (hh : 0 ≤ h.orderTop) (u : UK)
   rw [smul_smul, vacuumVectorField_smul_vacuum, vacuumVectorField_smul_vacuum,
     derivationLieAlgebra.leibniz, add_smul, smul_smul, smul_smul]
 
-/-- **Uniqueness of the action of a vector field.** A map of the vacuum module which kills the
-vacuum and satisfies the Leibniz rule along `δ_h` is the action of `h d/dt`. -/
+/-- *Uniqueness of the action of a vector field.* A map of the vacuum module which kills the
+vacuum and satisfies the Leibniz rule along $`\delta_h` is the action of $`h \, d/dt`. -/
 theorem eq_vacuumVectorField {h : R⸨X⸩} (hh : 0 ≤ h.orderTop)
     {f : VacuumModule Φ hΦ hΦs a → VacuumModule Φ hΦ hΦs a}
     (hf : ∀ (u : UK) v,
@@ -157,7 +169,7 @@ theorem eq_vacuumVectorField {h : R⸨X⸩} (hh : 0 ≤ h.orderTop)
   obtain ⟨u, rfl⟩ := exists_smul_vacuum_eq v
   rw [hf, hf₀, smul_zero, add_zero, vacuumVectorField_smul_vacuum]
 
-/-- **Commutation with the currents**: `[D_h, u] = h u'` for every current `u`. -/
+/-- *Commutation with the currents*: $`[D_h, u] = h u'` for every current {lean}`u`. -/
 theorem lie_vacuumVectorField_envelopingAction {h : R⸨X⸩} (hh : 0 ≤ h.orderTop)
     (u : currentAlgebra R L) :
     ⁅vacuumVectorField Φ hΦ hΦs a h hh,
@@ -167,8 +179,8 @@ theorem lie_vacuumVectorField_envelopingAction {h : R⸨X⸩} (hh : 0 ≤ h.orde
   simp only [Ring.lie_def, LinearMap.sub_apply, mul_apply_eq_comp, envelopingAction_apply,
     vacuumVectorField_smul, vectorFieldEnvelopingDerivation_envelopingι, add_sub_cancel_right]
 
-/-- **The commutator relations of vector fields**: `[D_{h₁}, D_{h₂}] = D_{h₁ h₂' - h₂ h₁'}`, the
-bracket of `h₁ d/dt` and `h₂ d/dt` in `Der O`. -/
+/-- *The commutator relations of vector fields*: $`[D_{h_1}, D_{h_2}] = D_{h_1 h_2' - h_2 h_1'}`,
+the bracket of $`h_1 d/dt` and $`h_2 d/dt` in $`\operatorname{Der} O`. -/
 theorem lie_vacuumVectorField {h₁ h₂ : R⸨X⸩} (hh₁ : 0 ≤ h₁.orderTop) (hh₂ : 0 ≤ h₂.orderTop) :
     ⁅vacuumVectorField Φ hΦ hΦs a h₁ hh₁, vacuumVectorField Φ hΦ hΦs a h₂ hh₂⁆ =
       vacuumVectorField Φ hΦ hΦs a
@@ -197,44 +209,44 @@ local notation "J" => currentField (envelopingAction (M := VacuumModule Φ hΦ h
   (Iff.mpr (isSmooth_envelopingAction_iff Φ hΦ hΦs a)
     (smoothModules_quotient_orderLeftIdeal Φ hΦ hΦs a 0))
 
-/-- The **translation operator** `T = -d/dt` on the vacuum module, the action of the vector field
-`-d/dt`. It acts by `[T, xₙ] = -n xₙ₋₁` and kills the vacuum. -/
+/-- The *translation operator* $`T = -d/dt` on the vacuum module, the action of the vector field
+$`-d/dt`. It acts by $`[T, x_n] = -n x_{n-1}` and kills the vacuum. -/
 def vacuumTranslation : Module.End R (VacuumModule Φ hΦ hΦs a) :=
   vacuumVectorField Φ hΦ hΦs a (-1)
     (by rw [HahnSeries.orderTop_neg]; exact HahnSeries.zero_le_orderTop_one)
 
-/-- The **degree operator** `L₀ = -t d/dt` on the vacuum module, the action of the vector field
-`-t d/dt`. It acts by `[L₀, xₙ] = -n xₙ` and kills the vacuum. -/
+/-- The *degree operator* $`L_0 = -t d/dt` on the vacuum module, the action of the vector field
+$`-t \, d/dt`. It acts by $`[L_0, x_n] = -n x_n` and kills the vacuum. -/
 def vacuumDegreeOperator : Module.End R (VacuumModule Φ hΦ hΦs a) :=
   vacuumVectorField Φ hΦ hΦs a (-HahnSeries.single 1 1)
     (by rw [HahnSeries.orderTop_neg]; exact HahnSeries.zero_le_orderTop_single zero_le_one 1)
 
 variable {Φ hΦ hΦs a}
 
-/-- The translation operator is the action of the vector field `-d/dt`. -/
+/-- The translation operator is the action of the vector field $`-d/dt`. -/
 theorem vacuumTranslation_def (hh : 0 ≤ (-1 : R⸨X⸩).orderTop) :
     vacuumTranslation Φ hΦ hΦs a = vacuumVectorField Φ hΦ hΦs a (-1) hh := by
   rw [vacuumTranslation]
 
-/-- The degree operator is the action of the vector field `-t d/dt`. -/
+/-- The degree operator is the action of the vector field $`-t \, d/dt`. -/
 theorem vacuumDegreeOperator_def (hh : 0 ≤ (-HahnSeries.single 1 1 : R⸨X⸩).orderTop) :
     vacuumDegreeOperator Φ hΦ hΦs a = vacuumVectorField Φ hΦ hΦs a (-HahnSeries.single 1 1) hh := by
   rw [vacuumDegreeOperator]
 
-/-- **Translation kills the vacuum.** -/
+/-- *Translation kills the vacuum.* -/
 @[simp]
 theorem vacuumTranslation_vacuum :
     vacuumTranslation Φ hΦ hΦs a (vacuum Φ hΦ hΦs a) = 0 :=
   vacuumVectorField_vacuum _
 
-/-- **The degree operator kills the vacuum.** -/
+/-- *The degree operator kills the vacuum.* -/
 @[simp]
 theorem vacuumDegreeOperator_vacuum :
     vacuumDegreeOperator Φ hΦ hΦs a (vacuum Φ hΦ hΦs a) = 0 :=
   vacuumVectorField_vacuum _
 
-/-- **Translation covariance of the current fields**: `[T, J^x[[n]]] = -n J^x[[n - 1]]`, the
-coefficient form of `[T, J^x(z)] = ∂_z J^x(z)`. -/
+/-- *Translation covariance of the current fields*: $`[T, J^x[[n]]] = -n J^x[[n - 1]]`, the
+coefficient form of $`[T, J^x(z)] = \partial_z J^x(z)`. -/
 theorem lie_vacuumTranslation_ncoeff_currentField (x : L) (n : ℤ) :
     ⁅vacuumTranslation Φ hΦ hΦs a, (J x)[[n]]⁆ = -((n : R) • (J x)[[n - 1]]) := by
   -- The commutator with a current, then the translation `d/dt` on modes.
@@ -243,7 +255,7 @@ theorem lie_vacuumTranslation_ncoeff_currentField (x : L) (n : ℤ) :
   simp only [vectorFieldDerivation_neg, LieDerivation.neg_apply,
     vectorFieldDerivation_one_single_tmul, map_neg, map_smul, ← Int.cast_smul_eq_zsmul R]
 
-/-- Translation of a vector `xₙ v`: `T(xₙ v) = xₙ T(v) - n xₙ₋₁ v`. -/
+/-- Translation of a vector $`x_n v`: $`T(x_n v) = x_n T(v) - n x_{n-1} v`. -/
 theorem vacuumTranslation_ncoeff_currentField_apply (x : L) (n : ℤ)
     (v : VacuumModule Φ hΦ hΦs a) :
     vacuumTranslation Φ hΦ hΦs a (((J x)[[n]]) v) =
@@ -255,9 +267,10 @@ theorem vacuumTranslation_ncoeff_currentField_apply (x : L) (n : ℤ)
   rw [sub_eq_iff_eq_add, neg_add_eq_sub] at h
   exact h
 
-/-- **The translation property of the generating states**: `T^k x₋₁|0⟩ = k! x₋ₖ₋₁|0⟩`, over any
-commutative ring `R`. When `R` is a `ℚ`-algebra, dividing by `k!` shows that the vector
-`J^x(z)|0⟩ = ∑ₖ x₋ₖ₋₁|0⟩ zᵏ` is `e^{zT} x₋₁|0⟩`. -/
+/-- *The translation property of the generating states*:
+$`T^k x_{-1}|0\rangle = k! x_{-k-1}|0\rangle`, over any commutative ring {lean}`R`. When {lean}`R`
+is a $`\mathbb{Q}`-algebra, dividing by $`k!` shows that the vector
+$`J^x(z)|0\rangle = \sum_k x_{-k-1}|0\rangle z^k` is $`e^{zT} x_{-1}|0\rangle`. -/
 theorem pow_vacuumTranslation_ncoeff_currentField_vacuum (x : L) (k : ℕ) :
     (vacuumTranslation Φ hΦ hΦs a ^ k) (((J x)[[-1]]) (vacuum Φ hΦ hΦs a)) =
       (k.factorial : R) • ((J x)[[-k - 1]]) (vacuum Φ hΦ hΦs a) := by
@@ -273,7 +286,7 @@ theorem pow_vacuumTranslation_ncoeff_currentField_vacuum (x : L) (k : ℕ) :
     refine (congrArg _ ih).trans ?_
     simp only [map_smul, hT, smul_smul, Nat.factorial_succ, Nat.cast_mul, mul_comm]
 
-/-- **The degree of the modes**: `[L₀, J^x[[n]]] = -n J^x[[n]]`. -/
+/-- *The degree of the modes*: $`[L_0, J^x[[n]]] = -n J^x[[n]]`. -/
 theorem lie_vacuumDegreeOperator_ncoeff_currentField (x : L) (n : ℤ) :
     ⁅vacuumDegreeOperator Φ hΦ hΦs a, (J x)[[n]]⁆ = -((n : R) • (J x)[[n]]) := by
   -- The commutator with a current, then the degree derivation `t d/dt` on modes.
@@ -281,7 +294,7 @@ theorem lie_vacuumDegreeOperator_ncoeff_currentField (x : L) (n : ℤ) :
   simp only [vectorFieldDerivation_neg, LieDerivation.neg_apply,
     vectorFieldDerivation_single_one_single_tmul, map_neg, map_smul, ← Int.cast_smul_eq_zsmul R]
 
-/-- **Translation raises the degree by one**: `[L₀, T] = T`. -/
+/-- *Translation raises the degree by one*: $`[L_0, T] = T`. -/
 theorem lie_vacuumDegreeOperator_vacuumTranslation :
     ⁅vacuumDegreeOperator Φ hΦ hΦs a, vacuumTranslation Φ hΦ hΦs a⁆ =
       vacuumTranslation Φ hΦ hΦs a := by
@@ -301,13 +314,13 @@ theorem lie_vacuumDegreeOperator_vacuumTranslation :
   -- The remaining goal is `key`, which `congr` closes.
   congr 1
 
-/-- **The vacuum has degree `0`.** -/
+/-- *The vacuum has degree $`0`.* -/
 theorem vacuum_mem_eigenspace_vacuumDegreeOperator :
     vacuum Φ hΦ hΦs a ∈ (vacuumDegreeOperator Φ hΦ hΦs a).eigenspace 0 := by
   rw [Module.End.mem_eigenspace_iff, vacuumDegreeOperator_vacuum, zero_smul]
 
-/-- **The mode `xₙ` lowers the degree by `n`**: it maps the `μ`-eigenspace of `L₀` to the
-`(μ - n)`-eigenspace. -/
+/-- *The mode $`x_n` lowers the degree by {lean}`n`*: it maps the {lean}`μ`-eigenspace of $`L_0` to
+the $`(\mu - n)`-eigenspace. -/
 theorem ncoeff_currentField_apply_mem_eigenspace_vacuumDegreeOperator (x : L) (n : ℤ) {μ : R}
     {v : VacuumModule Φ hΦ hΦs a} (hv : v ∈ (vacuumDegreeOperator Φ hΦ hΦs a).eigenspace μ) :
     ((J x)[[n]]) v ∈ (vacuumDegreeOperator Φ hΦ hΦs a).eigenspace (μ - n) := by
@@ -320,8 +333,8 @@ theorem ncoeff_currentField_apply_mem_eigenspace_vacuumDegreeOperator (x : L) (n
   rw [sub_smul]
   exact h
 
-/-- **Translation raises the degree by one**: `T` maps the `μ`-eigenspace of `L₀` to the
-`(μ + 1)`-eigenspace. -/
+/-- *Translation raises the degree by one*: $`T` maps the {lean}`μ`-eigenspace of $`L_0` to the
+$`(\mu + 1)`-eigenspace. -/
 theorem vacuumTranslation_mem_eigenspace_vacuumDegreeOperator {μ : R}
     {v : VacuumModule Φ hΦ hΦs a} (hv : v ∈ (vacuumDegreeOperator Φ hΦ hΦs a).eigenspace μ) :
     vacuumTranslation Φ hΦ hΦs a v ∈ (vacuumDegreeOperator Φ hΦ hΦs a).eigenspace (μ + 1) := by

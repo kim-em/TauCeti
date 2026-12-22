@@ -7,43 +7,48 @@ module
 
 public import TauCeti.Algebra.Lie.E6.Minuscule.BaseChange
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.RootInToral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed root subgroups of the type-E6 minuscule carrier
 
-The twelve numbered raising and lowering maps into `TauCeti.E6Minuscule.groupScheme` are closed
-copies of the additive group scheme. For every Bourbaki node, one explicit edge in the minuscule
-weight graph recovers the root-subgroup parameter as a matrix coordinate. The raising operator
-carries the basis vector at the negative end of this edge to the basis vector at its positive end
-with coefficient one; the lowering operator traverses the same edge in reverse.
+The twelve numbered raising and lowering maps into {name}`TauCeti.E6Minuscule.groupScheme` are
+closed copies of the additive group scheme. For every Bourbaki node, one explicit edge in the
+minuscule weight graph recovers the root-subgroup parameter as a matrix coordinate. The raising
+operator carries the basis vector at the negative end of this edge to the basis vector at its
+positive end with coefficient one; the lowering operator traverses the same edge in reverse.
 
 The generic Kostant root-subgroup construction turns this unit-coefficient basis step into a
-surjective map from the carrier's coordinate Hopf algebra to the coordinate algebra of `𝔾ₐ`.
-Consequently each numbered root-subgroup morphism is a closed immersion. Its scheme-theoretic
-image is bundled below as a closed subgroup canonically isomorphic to `𝔾ₐ`.
+surjective map from the carrier's coordinate Hopf algebra to the coordinate algebra of
+$`\mathbb{G}_a`. Consequently each numbered root-subgroup morphism is a closed immersion. Its
+scheme-theoretic image is bundled below as a closed subgroup canonically isomorphic to
+$`\mathbb{G}_a`.
 
 This supplies the closed-root-subgroup component of a pinning for the explicit full-weight
-type-`E₆` carrier. No reductivity, Borel, finiteness, or simplicity statement is made here.
+type-$`E_6` carrier. No reductivity, Borel, finiteness, or simplicity statement is made here.
 
 ## Main declarations
 
-* `TauCeti.E6Minuscule.rootSubgroupCoordinateMap_surjective`: every numbered root-subgroup
+* {forward}`TauCeti.E6Minuscule.rootSubgroupCoordinateMap_surjective`: every numbered root-subgroup
   coordinate map is surjective.
-* `TauCeti.E6Minuscule.rootSubgroupIntegralCoordinateMap_surjective`: every integral numbered
-  root-subgroup coordinate map from the quotient by `definingIdeal` is surjective.
-* `TauCeti.E6Minuscule.rootSubgroupToBaseChangeCoordinateMap_surjective`: the same surjectivity
-  after base change to any commutative ring.
-* `TauCeti.E6Minuscule.isClosedImmersion_rootSubgroup`: every numbered root-subgroup morphism is a
-  closed immersion.
-* `TauCeti.E6Minuscule.rootSubgroupClosedSubgroup`: its image as a closed subgroup scheme.
-* `TauCeti.E6Minuscule.rootSubgroupClosedSubgroupIso`: the canonical isomorphism of that image with
-  the additive group scheme.
+* {forward}`TauCeti.E6Minuscule.rootSubgroupIntegralCoordinateMap_surjective`: every integral
+  numbered root-subgroup coordinate map from the quotient by
+  {forward_lean (ns := TauCeti.E6Minuscule)}`definingIdeal` is surjective.
+* {forward}`TauCeti.E6Minuscule.rootSubgroupToBaseChangeCoordinateMap_surjective`: the same
+  surjectivity after base change to any commutative ring.
+* {forward}`TauCeti.E6Minuscule.isClosedImmersion_rootSubgroup`: every numbered root-subgroup
+  morphism is a closed immersion.
+* {forward}`TauCeti.E6Minuscule.rootSubgroupClosedSubgroup`: its image as a closed subgroup scheme.
+* {forward}`TauCeti.E6Minuscule.rootSubgroupClosedSubgroupIso`: the canonical isomorphism of that
+  image with the additive group scheme.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §26.
-* R. W. Carter, *Simple Groups of Lie Type*, §§4.4 and 7.1.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.2.
+* J. E. Humphreys, _Linear Algebraic Groups_, §26.
+* R. W. Carter, _Simple Groups of Lie Type_, §§4.4 and 7.1.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.2.
 -/
 
 public section
@@ -105,8 +110,8 @@ private theorem rep_serreRootGenerator_pow_two_apply_latticeBasis (k : Fin 6 ⊕
 
 /-! ## Closed root-subgroup morphisms -/
 
-/-- **The coordinate morphism of every numbered type-`E₆` minuscule root subgroup is
-surjective.** The selected minuscule-weight edge has coefficient one, so one matrix coordinate
+/-- *The coordinate morphism of every numbered type-$`E_6` minuscule root subgroup is
+surjective.* The selected minuscule-weight edge has coefficient one, so one matrix coordinate
 recovers the additive parameter. -/
 theorem rootSubgroupCoordinateMap_surjective (k : Fin 6 ⊕ Fin 6) :
     Function.Surjective
@@ -127,8 +132,8 @@ theorem rootSubgroupCoordinateMap_surjective (k : Fin 6 ⊕ Fin 6) :
     isUnit_one (rep_serreRootGenerator_latticeBasis k)
     (rep_serreRootGenerator_pow_two_apply_latticeBasis k)
 
-/-- **Every numbered root-subgroup map into the type-`E₆` minuscule carrier is a closed
-immersion.** Thus its scheme-theoretic image is a closed copy of `𝔾ₐ`, as required of the root
+/-- *Every numbered root-subgroup map into the type-$`E_6` minuscule carrier is a closed immersion.*
+Thus its scheme-theoretic image is a closed copy of $`\mathbb{G}_a`, as required of the root
 subgroups in a pinning. -/
 instance isClosedImmersion_rootSubgroup (k : Fin 6 ⊕ Fin 6) :
     IsClosedImmersion (rootSubgroup k).hom.hom.left := by
@@ -143,11 +148,11 @@ instance isClosedImmersion_rootSubgroup (k : Fin 6 ⊕ Fin 6) :
     isUnit_one (rep_serreRootGenerator_latticeBasis k)
     (rep_serreRootGenerator_pow_two_apply_latticeBasis k)
 
-/-- Every numbered root-subgroup map into the type-`E₆` minuscule carrier is a monomorphism. -/
+/-- Every numbered root-subgroup map into the type-$`E_6` minuscule carrier is a monomorphism. -/
 theorem mono_rootSubgroup (k : Fin 6 ⊕ Fin 6) : Mono (rootSubgroup k) :=
   Grp.mono_of_mono_left (rootSubgroup k)
 
-/-- **A numbered type-`E₆` minuscule root subgroup as a closed subgroup scheme of the carrier.** -/
+/-- *A numbered type-$`E_6` minuscule root subgroup as a closed subgroup scheme of the carrier.* -/
 noncomputable def rootSubgroupClosedSubgroup (k : Fin 6 ⊕ Fin 6) :
     ClosedSubgroupScheme groupScheme :=
   ClosedSubgroupScheme.mk (rootSubgroup k)
@@ -167,15 +172,15 @@ noncomputable def rootSubgroupClosedSubgroupIso (k : Fin 6 ⊕ Fin 6) :
   ClosedSubgroupScheme.mkIso (rootSubgroup k)
 
 /-- The canonical parametrization of the bundled closed subgroup followed by its inclusion is the
-numbered type-`E₆` root-subgroup map. -/
+numbered type-$`E_6` root-subgroup map. -/
 @[simp]
 theorem rootSubgroupClosedSubgroupIso_inv_comp_arrow (k : Fin 6 ⊕ Fin 6) :
     (rootSubgroupClosedSubgroupIso k).inv ≫ (rootSubgroupClosedSubgroup k).val.arrow =
       rootSubgroup k :=
   ClosedSubgroupScheme.mkIso_inv_comp_arrow (rootSubgroup k)
 
-/-- The integral `k`th root-subgroup coordinate map, from the quotient by `definingIdeal` to the
-coordinate algebra of `𝔾ₐ`, is surjective. -/
+/-- The integral {lean}`k`th root-subgroup coordinate map, from the quotient by
+{name}`definingIdeal` to the coordinate algebra of $`\mathbb{G}_a`, is surjective. -/
 theorem rootSubgroupIntegralCoordinateMap_surjective (k : Fin 6 ⊕ Fin 6) :
     Function.Surjective (rootSubgroupIntegralCoordinateMap k).hom := by
   have hs := (rootSubgroupCoordinateMap_surjective k).comp

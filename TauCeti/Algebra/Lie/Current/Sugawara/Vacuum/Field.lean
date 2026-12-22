@@ -11,22 +11,24 @@ public import TauCeti.Algebra.Lie.Current.Sugawara.Vacuum.Basic
 public import TauCeti.Algebra.Lie.Current.Vacuum.VertexAlgebra
 public import TauCeti.Algebra.Lie.Killing.Basic
 
+set_option doc.verso true
+
 /-!
 # The vertex field of the quadratic Sugawara state
 
 For the affine vacuum vertex algebra, the field of the quadratic Sugawara state
 is the Killing-Casimir contraction of normally ordered current fields. Its
-coefficient [[n+1]] acts by the completed Sugawara mode S_n, so these completed
-operators are coefficients of a vertex-algebra field.
+coefficient $`[\![n+1]\!]` acts by the completed Sugawara mode $`S_n`, so these
+completed operators are coefficients of a vertex-algebra field.
 
 ## References
 
-* E. Frenkel, D. Ben-Zvi, *Vertex Algebras and Algebraic Curves*, 2nd ed., §2.5.10.
-* V. G. Kac, *Vertex Algebras for Beginners*, 2nd ed., §2.3 and §5.7.
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, §3.1.
-* F. K. Popov and L. Rastelli, [Lean_VOA](https://github.com/Fedor-Popov/Lean_VOA),
-  VOA/Examples/HeisenbergConformal.lean, Y_omega_eq_sugawara and
-  Lvir_eq_mode_Y_omega,
+* E. Frenkel, D. Ben-Zvi, _Vertex Algebras and Algebraic Curves_, 2nd ed., §2.5.10.
+* V. G. Kac, _Vertex Algebras for Beginners_, 2nd ed., §2.3 and §5.7.
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, §3.1.
+* F. K. Popov and L. Rastelli, [Lean\_VOA](https://github.com/Fedor-Popov/Lean_VOA),
+  VOA/Examples/HeisenbergConformal.lean, the theorems identifying the field of ω
+  with the Sugawara field and the Virasoro mode with a mode of that field,
   revision faedf8eb9e3fe275d3ac09e645aac694e496e965.
 -/
 

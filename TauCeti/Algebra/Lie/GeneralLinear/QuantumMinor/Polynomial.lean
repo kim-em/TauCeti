@@ -8,16 +8,18 @@ module
 public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import TauCeti.Algebra.Lie.GeneralLinear.QuantumMinor.Alternating
 
+set_option doc.verso true
+
 /-!
 # A central indeterminate in quantum minors
 
 Adding a commuting element to every diagonal entry of a matrix-unit family preserves the
-matrix-unit relations. In particular the family `E + X I` over the polynomial ring (with
+matrix-unit relations. In particular the family $`E + X I` over the polynomial ring (with
 possibly noncommutative coefficients) still satisfies the relations. Its quantum minors
-specialize at a scalar `t` to the original minors with spectral parameter `u + t`.
+specialize at a scalar $`t` to the original minors with spectral parameter $`u + t`.
 
 This is the central-indeterminate substitution used in the quantum Jacobi identity; see
-L. Alpöge, `Formalism.FourierDecayAlt.Qr.QJacobi`.
+L. Alpöge, the module Formalism.FourierDecayAlt.Qr.QJacobi of the source development.
 -/
 
 public section

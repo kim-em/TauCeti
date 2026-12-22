@@ -8,46 +8,51 @@ module
 public import TauCeti.Algebra.Lie.InvariantForm.RootPlane.RootPairing
 public import Mathlib.LinearAlgebra.RootSystem.Base
 import TauCeti.LinearAlgebra.RootSystem.Positive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distinct root planes have roots distinct up to sign, and are counted by positive roots
 
-Let `B` be a positive definite invariant form on a Lie algebra `L`, the Lie algebra of a compact
-Lie group for instance, and let `t` be a subspace of `L` containing every element commuting with
-it, such as a maximal commutative subspace. A **root pair** of `t` with root `α` is a pair `x, y`
-that every `H ∈ t` rotates by the angle `α(H)`: `⁅H, x⁆ = α(H) y` and `⁅H, y⁆ = -α(H) x`. These
-are the bases `v, J v` of the real root planes `TauCeti.IsRootPlane B t α E J`. A real root has
-multiplicity one: if `x ≠ 0, y` is a root pair with root `α ≠ 0`, every root pair `u, w`
-with the same root which is `B`-orthogonal to `x` and `y` has `u = 0`
-(`LinearMap.BilinForm.eq_zero_of_lie_eq_smul_smul_of_apply_eq_zero`, proved and sketched in
-`TauCeti.Algebra.Lie.Coadjoint.RootPlane`), and so `w = 0` too, applying this to the root pair
-`w, -u`. This file draws the consequences for root-plane decompositions.
+Let $`B` be a positive definite invariant form on a Lie algebra $`L`, the Lie algebra of a compact
+Lie group for instance, and let $`t` be a subspace of $`L` containing every element commuting with
+it, such as a maximal commutative subspace. A *root pair* of $`t` with root $`\alpha` is a pair
+$`x, y` that every $`H \in t` rotates by the angle $`\alpha(H)`: $`[H, x] = \alpha(H)\, y` and
+$`[H, y] = -\alpha(H)\, x`. These are the bases $`v, J v` of the real root planes
+{name}`TauCeti.IsRootPlane` applied to B, t, α, E, J. A real root has multiplicity one: if
+$`x \ne 0, y` is a root pair with root $`\alpha \ne 0`, every root pair $`u, w` with the same root
+which is $`B`-orthogonal to $`x` and $`y` has $`u = 0`
+({name}`LinearMap.BilinForm.eq_zero_of_lie_eq_smul_smul_of_apply_eq_zero`, proved and sketched in
+{module}`TauCeti.Algebra.Lie.Coadjoint.RootPlane`), and so $`w = 0` too, applying this to the root
+pair $`w, -u`. This file draws the consequences for root-plane decompositions.
 
-Consequently, two orthogonal root planes with the same root `α ≠ 0` cannot both be nonzero
-(`TauCeti.IsRootPlane.eq_bot_of_le_orthogonal`, also in `TauCeti.Algebra.Lie.Coadjoint.RootPlane`),
-and in a root-plane decomposition `L = t + E₁ + ⋯ + E_r` with nonzero planes and nonzero roots,
-distinct planes have roots that are not equal up to sign
-(`TauCeti.IsRootPlaneDecomposition.eq_of_eq_or_eq_neg`). For a base of the root pairing of the
-real roots `±α_i` (`TauCeti.IsRootPlaneDecomposition.rootPairing`) the planes are therefore in
-bijection with the positive roots, `i ↦` the positive one of `±α_i`. So a count of planes by a
-condition on `α_i` invariant under `α_i ↦ -α_i` is the count of positive roots by the same
-condition (`TauCeti.IsRootPlaneDecomposition.ncard_setOf_isPos_and`). This is how the counts of
-root planes in the indices of height functions on coadjoint orbits become counts of positive roots,
-to which the length formulas of Weyl groups apply.
+Consequently, two orthogonal root planes with the same root $`\alpha \ne 0` cannot both be nonzero
+({name}`TauCeti.IsRootPlane.eq_bot_of_le_orthogonal`, also in
+{module}`TauCeti.Algebra.Lie.Coadjoint.RootPlane`), and in a root-plane decomposition
+$`L = t + E_1 + \cdots + E_r` with nonzero planes and nonzero roots, distinct planes have roots that
+are not equal up to sign ({forward}`TauCeti.IsRootPlaneDecomposition.eq_of_eq_or_eq_neg`). For a
+base of the root pairing of the real roots $`\pm\alpha_i`
+({name}`TauCeti.IsRootPlaneDecomposition.rootPairing`) the planes are therefore in bijection with
+the positive roots, $`i \mapsto` the positive one of $`\pm\alpha_i`. So a count of planes by a
+condition on $`\alpha_i` invariant under $`\alpha_i \mapsto -\alpha_i` is the count of positive
+roots by the same condition ({forward}`TauCeti.IsRootPlaneDecomposition.ncard_setOf_isPos_and`).
+This is how the counts of root planes in the indices of height functions on coadjoint orbits become
+counts of positive roots, to which the length formulas of Weyl groups apply.
 
 ## Main results
 
-* `TauCeti.IsRootPlaneDecomposition.eq_of_eq_or_eq_neg`: distinct planes of a root-plane
+* {forward}`TauCeti.IsRootPlaneDecomposition.eq_of_eq_or_eq_neg`: distinct planes of a root-plane
   decomposition have roots that are not equal up to sign.
-* `TauCeti.IsRootPlaneDecomposition.ncard_setOf_isPos_and`: counting positive roots by a condition
-  invariant under negation is counting planes by that condition.
+* {forward}`TauCeti.IsRootPlaneDecomposition.ncard_setOf_isPos_and`: counting positive roots by a
+  condition invariant under negation is counting planes by that condition.
 
 ## References
 
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Graduate Texts in
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Graduate Texts in
   Mathematics 98, Springer, 1985, Chapter V, §1 (the root spaces of a compact Lie algebra are
   planes).
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, Graduate Texts in
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, Graduate Texts in
   Mathematics 9, Springer, 1972, §8.4 (root spaces are one-dimensional).
 -/
 
@@ -64,9 +69,9 @@ variable {K L ι : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [Lie
   [LieAlgebra K L] {B : LinearMap.BilinForm K L} {t : Submodule K L} {α : ι → Dual K t}
   {E : ι → Submodule K L} {J : ∀ i, Module.End K (E i)} [Finite ι]
 
-/-- **Distinct root planes have distinct roots up to sign.** For a positive definite invariant form
-and a root-plane decomposition `L = t + E₁ + ⋯ + E_r` with nonzero planes and nonzero roots, if
-`α_i = α_j` or `α_i = -α_j` then `i = j`. -/
+/-- *Distinct root planes have distinct roots up to sign.* For a positive definite invariant form
+and a root-plane decomposition $`L = t + E_1 + \cdots + E_r` with nonzero planes and nonzero roots,
+if $`\alpha_i = \alpha_j` or $`\alpha_i = -\alpha_j` then $`i = j`. -/
 theorem eq_of_eq_or_eq_neg (hD : IsRootPlaneDecomposition B t α E J)
     (hBp : B.toQuadraticMap.PosDef) (hB : B.lieInvariant L) (hE : ∀ i, E i ≠ ⊥)
     (hα : ∀ i, α i ≠ 0) {i j : ι} (h : α i = α j ∨ α i = -α j) : i = j := by
@@ -87,9 +92,10 @@ variable {L ι : Type*} [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L]
   (hBs : B.IsSymm) (hBp : B.toQuadraticMap.PosDef) (hB : B.lieInvariant L) (hE : ∀ i, E i ≠ ⊥)
   (hα : ∀ i, α i ≠ 0)
 
-/-- **Counting positive roots is counting root planes.** For a base of the root pairing of the real
-roots `±α_i` and a condition `p` on forms on `t` invariant under negation, the number of positive
-roots satisfying `p` is the number of planes `E_i` whose root satisfies `p`. -/
+/-- *Counting positive roots is counting root planes.* For a base of the root pairing of the real
+roots $`\pm\alpha_i` and a condition {lean}`p` on forms on {lean}`t` invariant under negation, the
+number of positive roots satisfying {lean}`p` is the number of planes $`E_i` whose root satisfies
+{lean}`p`. -/
 theorem ncard_setOf_isPos_and (b : (hD.rootPairing hBs hBp hB hE hα).Base)
     (p : Dual ℝ t → Prop) (hp : ∀ f, p (-f) ↔ p f) :
     {γ | b.IsPos γ ∧ p γ}.ncard = {i | p (α i)}.ncard := by

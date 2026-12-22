@@ -6,32 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.E7.Minuscule.Carrier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The centralizer of the type-E₇ minuscule weight torus
 
-Over an infinite field, a point of the full-weight type-`E₇` minuscule carrier centralizes the
+Over an infinite field, a point of the full-weight type-$`E_7` minuscule carrier centralizes the
 weight torus exactly when its matrix in the minuscule basis is diagonal. The fifty-six minuscule
 weights are distinct, and over an infinite field distinct weights are distinct characters of the
 split torus, so the torus separates every pair of basis vectors. The centralizer is therefore the
-inverse image of the diagonal torus of `GL₅₆`.
+inverse image of the diagonal torus of $`\operatorname{GL}_{56}`.
 
 This does not identify the diagonal carrier points with the image of the weight torus, so it is
 not the statement that the weight torus is its own centralizer, nor its maximality.
 
 ## Main results
 
-* `TauCeti.E7Minuscule.mem_centralizer_range_weightTorusPoints_iff_isDiag`: a carrier point
+* {forward}`TauCeti.E7Minuscule.mem_centralizer_range_weightTorusPoints_iff_isDiag`: a carrier point
   centralizes the weight torus exactly when its matrix is diagonal.
-* `TauCeti.E7Minuscule.centralizer_range_weightTorusPoints_eq_comap_diagonalTorus`: the
+* {forward}`TauCeti.E7Minuscule.centralizer_range_weightTorusPoints_eq_comap_diagonalTorus`: the
   centralizer is the inverse image of the diagonal torus.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §§16 and 26.
-* `TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.TorusCentralizer`, whose character-separation
-  argument for the short-root `F₄` weight torus is the source of the general criterion
-  `TauCeti.mem_centralizer_range_iff_isDiag_of_coe_eq_diagGL` applied here.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§16 and 26.
+* {module -checked}`TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.TorusCentralizer`, whose
+  character-separation argument for the short-root $`F_4` weight torus is the source of the general
+  criterion {name}`TauCeti.mem_centralizer_range_iff_isDiag_of_coe_eq_diagGL` applied here.
 -/
 
 public section
@@ -40,7 +43,7 @@ namespace TauCeti.E7Minuscule
 
 variable {k : Type*} [Field k] [Infinite k]
 
-/-- Over an infinite field, a point of the type-`E₇` minuscule carrier centralizes the weight
+/-- Over an infinite field, a point of the type-$`E_7` minuscule carrier centralizes the weight
 torus exactly when its matrix is diagonal. -/
 @[simp]
 theorem mem_centralizer_range_weightTorusPoints_iff_isDiag (g : points k) :
@@ -51,8 +54,8 @@ theorem mem_centralizer_range_weightTorusPoints_iff_isDiag (g : points k) :
       (UniversalEnvelopingAlgebra.kostantTorusMatrix_apply _ _ _ s))
     (fun _ _ hij ↦ exists_torusCharacter_ne (DynkinType.e7MinusculeWeight_injective.ne hij)) g
 
-/-- Over an infinite field, the centralizer of the type-`E₇` minuscule weight torus is the
-inverse image of the diagonal torus of `GL₅₆`. -/
+/-- Over an infinite field, the centralizer of the type-$`E_7` minuscule weight torus is the
+inverse image of the diagonal torus of $`\operatorname{GL}_{56}`. -/
 theorem centralizer_range_weightTorusPoints_eq_comap_diagonalTorus :
     Subgroup.centralizer (Set.range (weightTorusPoints k)) =
       (diagonalTorus k 56).comap (points k).subtype := by

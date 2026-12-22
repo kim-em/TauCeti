@@ -10,6 +10,9 @@ public import TauCeti.Algebra.Lie.E6.DoubledMinuscule.StandardComodule
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Centralizer.Functorial
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Centralizer
 import TauCeti.Algebra.Lie.E6.DoubledMinuscule.PointsFunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schematic self-centralization of the doubled E₆ weight torus
@@ -20,27 +23,27 @@ commutative value algebra, not just rational points over infinite fields. Equali
 ideals therefore includes infinitesimal structure, even in characteristics two and three.
 
 Distinct weight characters force a centralizing matrix to be diagonal. The all-ring diagonal
-criterion of `TauCeti.E6DoubledMinuscule.mem_range_weightTorusPoints_iff_isDiag`, obtained from the
-invariant cross product, then recovers its torus parameter. This supplies schematic torus
-recognition for the explicit carrier, not an identification with the pinned simply connected
-group scheme of type E₆. Constructions transfer to that pinned group only along such an
-identification once proved. No equality with the separately ground-ring-generated carrier is
-asserted.
+criterion of {name}`TauCeti.E6DoubledMinuscule.mem_range_weightTorusPoints_iff_isDiag`, obtained
+from the invariant cross product, then recovers its torus parameter. This supplies schematic torus
+recognition for the explicit carrier, not an identification with the pinned simply connected group
+scheme of type E₆. Constructions transfer to that pinned group only along such an identification
+once proved. No equality with the separately ground-ring-generated carrier is asserted.
 
 ## Main results
 
-* `centralizerPointsSubgroup_eq_range_weightTorus`: the centralizer is the torus on all value
-  algebras, including finite and nonreduced ones.
-* `centralizerHopfIdeal_weightTorus_toIdeal_eq_ker`: the centralizer's defining ideal is the
-  kernel of restriction to the weight torus.
+* {forward (full := TauCeti.E6DoubledMinuscule.centralizerPointsSubgroup_eq_range_weightTorus)}`centralizerPointsSubgroup_eq_range_weightTorus`:
+  the centralizer is the torus on all value algebras, including finite and nonreduced ones.
+* {forward (full := TauCeti.E6DoubledMinuscule.centralizerHopfIdeal_weightTorus_toIdeal_eq_ker)}`centralizerHopfIdeal_weightTorus_toIdeal_eq_ker`:
+  the centralizer's defining ideal is the kernel of restriction to the weight torus.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §§16 and 26.
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 3 and 17.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§16 and 26.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 3 and 17.
 * The schematic diagonalization uses the method of
-  `TauCeti.Algebra.Lie.E7.Minuscule.Generated.TorusCentralizer`; the diagonal-intersection
-  calculation is the doubled carrier's existing invariant-cross-product construction.
+  {module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Generated.TorusCentralizer`; the
+  diagonal-intersection calculation is the doubled carrier's existing invariant-cross-product
+  construction.
 -/
 
 public section

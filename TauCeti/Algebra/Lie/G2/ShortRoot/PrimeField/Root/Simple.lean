@@ -7,50 +7,59 @@ module
 
 public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Root.Short
 public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Root.Exhaustion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The intrinsic simple roots of the short-root G₂ carrier
 
-For the chosen split maximal torus and positive subgroup of the short-root type-`G₂` carrier
-over `𝔽₃`, the two numbered raising roots `α₁` (short) and `α₂` (long) are the only intrinsic
-simple roots. Together with `TauCeti.G2ShortRoot.PrimeField.isSimpleRoot_simpleRootCharacter`
-this identifies the intrinsically defined simple roots with the Bourbaki numbering, which is
-how a pinning of the carrier indexes its simple root vectors.
+For the chosen split maximal torus and positive subgroup of the short-root type-$`G_2` carrier over
+$`\mathbb{F}_3`, the two numbered raising roots $`\alpha_1` (short) and $`\alpha_2` (long) are the
+only intrinsic simple roots. Together with
+{name}`TauCeti.G2ShortRoot.PrimeField.isSimpleRoot_simpleRootCharacter` this identifies the
+intrinsically defined simple roots with the Bourbaki numbering, which is how a pinning of the
+carrier indexes its simple root vectors.
 
 An intrinsic positive root has a nonzero root space, so it is a difference of two weights of the
 seven-dimensional module, and it has positive height. Of the nine such differences, three
-(`2α₁`, `2(α₁ + α₂)` and `2(2α₁ + α₂)`) are not roots: a derivation of the cross product
-supported on one of them vanishes, so their root spaces are zero. The remaining six are the
-positive roots `α₁`, `α₂`, `α₁ + α₂`, `2α₁ + α₂`, `3α₁ + α₂` and `3α₁ + 2α₂`. The root spaces
-of `α₁ + α₂` and `2α₁ + α₂` are the lines spanned by the brackets `[X₁, X₂]` and `[X₁, [X₁, X₂]]`
-of the numbered root vectors, which lie in the tangent Lie algebra of the positive subgroup, so
-these two are intrinsic positive roots. Each of the four non-simple roots is then a sum of two
-intrinsic positive roots: `α₁ + α₂`, `α₁ + (α₁ + α₂)`, `α₁ + (2α₁ + α₂)` and
-`(α₁ + α₂) + (2α₁ + α₂)`.
+($`2\alpha_1`, $`2(\alpha_1 + \alpha_2)` and $`2(2\alpha_1 + \alpha_2)`) are not roots: a derivation
+of the cross product supported on one of them vanishes, so their root spaces are zero. The remaining
+six are the positive roots $`\alpha_1`, $`\alpha_2`, $`\alpha_1 + \alpha_2`,
+$`2\alpha_1 + \alpha_2`, $`3\alpha_1 + \alpha_2` and $`3\alpha_1 + 2\alpha_2`. The root spaces of
+$`\alpha_1 + \alpha_2` and $`2\alpha_1 + \alpha_2` are the lines spanned by the brackets
+$`[X_1, X_2]` and $`[X_1, [X_1, X_2]]` of the numbered root vectors, which lie in the tangent Lie
+algebra of the positive subgroup, so these two are intrinsic positive roots. Each of the four
+non-simple roots is then a sum of two intrinsic positive roots: $`\alpha_1 + \alpha_2`,
+$`\alpha_1 + (\alpha_1 + \alpha_2)`, $`\alpha_1 + (2\alpha_1 + \alpha_2)` and
+$`(\alpha_1 + \alpha_2) + (2\alpha_1 + \alpha_2)`.
 
-In characteristic three the brackets `[X₁, [X₁, [X₁, X₂]]]` and `[[X₁, X₂], [X₁, [X₁, X₂]]]`
-vanish, so the long roots `3α₁ + α₂` and `3α₁ + 2α₂` are not reached this way; their
-intrinsic positivity is not asserted here, and it is not needed to exclude them as simple roots.
-Nor is it asserted that the positive subgroup is a Borel subgroup, or that the carrier is
-identified with an independently pinned simply connected group scheme of type `G₂`.
+In characteristic three the brackets $`[X_1, [X_1, [X_1, X_2]]]` and
+$`[[X_1, X_2], [X_1, [X_1, X_2]]]` vanish, so the long roots $`3\alpha_1 + \alpha_2` and
+$`3\alpha_1 + 2\alpha_2` are not reached this way; their intrinsic positivity is not asserted here,
+and it is not needed to exclude them as simple roots. Nor is it asserted that the positive subgroup
+is a Borel subgroup, or that the carrier is identified with an independently pinned simply connected
+group scheme of type $`G_2`.
 
 ## Main results
 
-* `TauCeti.G2ShortRoot.PrimeField.isSimpleRoot_iff_exists_simpleRootCharacter`: the intrinsic
-  simple roots are exactly the two numbered raising roots.
-* `TauCeti.G2ShortRoot.PrimeField.simpleRootCharacterEquiv`: the Bourbaki numbering as an
+* {forward}`TauCeti.G2ShortRoot.PrimeField.isSimpleRoot_iff_exists_simpleRootCharacter`: the
+  intrinsic simple roots are exactly the two numbered raising roots.
+* {forward}`TauCeti.G2ShortRoot.PrimeField.simpleRootCharacterEquiv`: the Bourbaki numbering as an
   equivalence onto the intrinsic simple roots.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §21.1.
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IX.
+* J. S. Milne, _Algebraic Groups_ (2017), §21.1.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IX.
 
 The simple-root exhaustion and the numbering equivalence follow
-`TauCeti.Symplectic.isSimpleRoot_iff_exists_diagonalSimpleRoot` and
-`TauCeti.Symplectic.diagonalSimpleRootEquiv`; the cross-product computations follow
-`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Root.Space`.
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Symplectic.Pinning.Basic")}`TauCeti.Symplectic.isSimpleRoot_iff_exists_diagonalSimpleRoot`
+and
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Symplectic.Pinning.Basic")}`TauCeti.Symplectic.diagonalSimpleRootEquiv`;
+the cross-product computations follow
+{module}`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Root.Space`.
 -/
 
 public section
@@ -67,7 +76,8 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 /-! ## Characters in the lifted torus coordinates -/
 
-/-- The character of the chosen split maximal torus with fundamental-weight coordinates `μ`. -/
+/-- The character of the chosen split maximal torus with fundamental-weight coordinates {lean}`μ`.
+-/
 private def liftCharacter (μ : Fin 2 → ℤ) : ULift.{0} (Fin 2) →₀ ℤ :=
   Finsupp.equivFunOnFinite.symm fun l => μ l.down
 
@@ -91,7 +101,7 @@ private theorem ofAdd_liftCharacter (μ : Fin 2 → ℤ) :
   rw [← SplitTorus.weightCharacter_coe]
   simp [liftCharacter]
 
-/-- The numbered raising roots are the rows of the Cartan matrix `!![2, -1; -3, 2]`. -/
+/-- The numbered raising roots are the rows of the Cartan matrix {lean}`!![2, -1; -3, 2]`. -/
 private theorem simpleRootCharacter_eq_liftCharacter (i : Fin 2) :
     simpleRootCharacter i =
       liftCharacter (fun j => (!![2, -1; -3, 2] : Matrix (Fin 2) (Fin 2) ℤ) i j) := by
@@ -144,7 +154,7 @@ private theorem isPositiveRoot_liftCharacter (μ : Fin 2 → ℤ) (hμ : μ ≠ 
     rw [map_smul]
     exact positiveDefiningIdeal.lieSubalgebra.smul_mem c hmem
 
-/-- The short root `α₁ + α₂` is an intrinsic positive root. -/
+/-- The short root $`\alpha_1 + \alpha_2` is an intrinsic positive root. -/
 private theorem isPositiveRoot_shortSum :
     splitMaximalTorus.IsPositiveRoot positiveDefiningIdeal (liftCharacter ![-1, 1]) :=
   isPositiveRoot_liftCharacter _ (by decide) _
@@ -154,7 +164,7 @@ private theorem isPositiveRoot_shortSum :
         adjointWeightSpace_shortSum_eq_span))
     shortSumVector_ne_zero cotangentLinearEquiv_shortSumVector_mem
 
-/-- The highest short root `2α₁ + α₂` is an intrinsic positive root. -/
+/-- The highest short root $`2\alpha_1 + \alpha_2` is an intrinsic positive root. -/
 private theorem isPositiveRoot_highestShort :
     splitMaximalTorus.IsPositiveRoot positiveDefiningIdeal (liftCharacter ![1, 0]) :=
   isPositiveRoot_liftCharacter _ (by decide) _
@@ -166,8 +176,9 @@ private theorem isPositiveRoot_highestShort :
 
 /-! ## Exhaustion of the intrinsic simple roots -/
 
-/-- The weight differences of the seven-dimensional module of positive height `3a + 5b`: the six
-positive roots, followed by the three non-roots `2α₁`, `2(α₁ + α₂)` and `2(2α₁ + α₂)`. -/
+/-- The weight differences of the seven-dimensional module of positive height $`3a + 5b`: the six
+positive roots, followed by the three non-roots $`2\alpha_1`, $`2(\alpha_1 + \alpha_2)` and
+$`2(2\alpha_1 + \alpha_2)`. -/
 private theorem weight_sub_cases (i j : Fin 7)
     (h : 0 < 3 * (weight i 0 - weight j 0) + 5 * (weight i 1 - weight j 1)) :
     weight i - weight j = ![2, -1] ∨ weight i - weight j = ![-3, 2] ∨
@@ -208,9 +219,9 @@ private theorem exists_weight_sub_of_isPositiveRoot (α : ULift.{0} (Fin 2) →�
   refine ⟨i, j, hα', hspace, ?_⟩
   simpa only [hα', liftCharacter_apply, Pi.sub_apply] using hh
 
-/-- **The numbered raising roots exhaust the intrinsic simple roots.** For the chosen split
-maximal torus and positive subgroup of the short-root carrier over `𝔽₃`, a character is an
-intrinsic simple root exactly when it is `α₁` or `α₂` in Bourbaki numbering. -/
+/-- *The numbered raising roots exhaust the intrinsic simple roots.* For the chosen split maximal
+torus and positive subgroup of the short-root carrier over $`\mathbb{F}_3`, a character is an
+intrinsic simple root exactly when it is $`\alpha_1` or $`\alpha_2` in Bourbaki numbering. -/
 theorem isSimpleRoot_iff_exists_simpleRootCharacter (α : ULift.{0} (Fin 2) →₀ ℤ) :
     splitMaximalTorus.IsSimpleRoot positiveDefiningIdeal α ↔ ∃ i, α = simpleRootCharacter i := by
   refine ⟨fun h => ?_, ?_⟩
@@ -247,9 +258,9 @@ theorem isSimpleRoot_iff_exists_simpleRootCharacter (α : ULift.{0} (Fin 2) →�
   · rintro ⟨i, rfl⟩
     exact isSimpleRoot_simpleRootCharacter i
 
-/-- **Bourbaki numbering of the intrinsic simple roots** of the short-root carrier over `𝔽₃`, for
-its chosen split maximal torus and positive subgroup: node `i` goes to the raising root
-`simpleRootCharacter i`. -/
+/-- *Bourbaki numbering of the intrinsic simple roots* of the short-root carrier over
+$`\mathbb{F}_3`, for its chosen split maximal torus and positive subgroup: node $`i` goes to the
+raising root {forward_lean}`simpleRootCharacter i`. -/
 def simpleRootCharacterEquiv :
     Fin 2 ≃ {α // splitMaximalTorus.IsSimpleRoot positiveDefiningIdeal α} :=
   Equiv.ofBijective (fun i => ⟨simpleRootCharacter i, isSimpleRoot_simpleRootCharacter i⟩)
@@ -257,7 +268,7 @@ def simpleRootCharacterEquiv :
       obtain ⟨i, hi⟩ := (isSimpleRoot_iff_exists_simpleRootCharacter α.val).mp α.property
       exact ⟨i, Subtype.ext hi.symm⟩⟩
 
-/-- The intrinsic simple root at node `i` is the numbered raising root. -/
+/-- The intrinsic simple root at node {lean}`i` is the numbered raising root. -/
 @[simp]
 theorem simpleRootCharacterEquiv_apply (i : Fin 2) :
     (simpleRootCharacterEquiv i).val = simpleRootCharacter i := (rfl)

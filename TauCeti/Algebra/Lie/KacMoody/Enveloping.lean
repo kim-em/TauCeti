@@ -8,25 +8,27 @@ module
 public import TauCeti.Algebra.Lie.KacMoody.Borel
 public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Triangular
 
+set_option doc.verso true
+
 /-!
 # Triangular PBW decomposition for a Kac–Moody presentation
 
-Multiplication gives linear equivalences
-`U(𝔥) ⊗ U(n⁺) ≃ U(𝔟⁺)` and `U(n⁻) ⊗ (U(𝔥) ⊗ U(n⁺)) ≃ U(𝔤)`.
-In particular the inverse triangular decomposition recovers the three tensor factors of an
-ordered product. This separates the negative generators from the Borel relations in induced
-highest-weight modules. The decompositions are linear: the factors need not commute.
+Multiplication gives linear equivalences $`U(\mathfrak{h}) \otimes U(n^+) \simeq U(\mathfrak{b}^+)`
+and $`U(n^-) \otimes (U(\mathfrak{h}) \otimes U(n^+)) \simeq U(\mathfrak{g})`. In particular the
+inverse triangular decomposition recovers the three tensor factors of an ordered product. This
+separates the negative generators from the Borel relations in induced highest-weight modules. The
+decompositions are linear: the factors need not commute.
 
-We apply `LieSubalgebra.mulEquiv`, the relative PBW theorem for complementary subalgebras,
-twice. There is no finite-dimensionality, finite-type, or characteristic-zero assumption.
-The shared assembly in `TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Triangular`, extracted
-from the finite-type construction in `TauCeti.Algebra.Lie.UniversalEnveloping.Triangular`,
+We apply {name}`LieSubalgebra.mulEquiv`, the relative PBW theorem for complementary subalgebras,
+twice. There is no finite-dimensionality, finite-type, or characteristic-zero assumption. The shared
+assembly in {module}`TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Triangular`, extracted from the
+finite-type construction in {module -checked}`TauCeti.Algebra.Lie.UniversalEnveloping.Triangular`,
 provides the equivalences and their computation and extensionality rules.
 
 ## References
 
-* V. G. Kac, *Infinite-dimensional Lie algebras*, third edition, §1.3 and §9.2.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §17.4 and §20.3.
+* V. G. Kac, _Infinite-dimensional Lie algebras_, third edition, §1.3 and §9.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §17.4 and §20.3.
 -/
 
 public section
@@ -72,7 +74,7 @@ theorem borelMulEquiv_symm_mul (h : U (cartanSubalgebra R)) (e : U (positiveSuba
     (isCompl_cartanSubalgebra_positiveSubalgebra_ofLe R) h e
 
 /-- The triangular PBW decomposition of the full presentation: multiplication in the order
-`n⁻`, `𝔥`, `n⁺` is a linear equivalence, with no finiteness assumptions. -/
+$`n^-`, $`\mathfrak{h}`, $`n^+` is a linear equivalence, with no finiteness assumptions. -/
 noncomputable def triangularMulEquiv :
     U (negativeSubalgebra R) ⊗[K]
       (U (cartanSubalgebra R) ⊗[K] U (positiveSubalgebra R)) ≃ₗ[K]

@@ -7,25 +7,32 @@ module
 
 public import TauCeti.Algebra.Lie.E6.DoubledMinuscule.GroupScheme
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ClosedImmersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral matrices of doubled minuscule E₆ generators
 
-The numbered root operators on `V(ϖ₁) ⊕ V(ϖ₆)` preserve its two summands. This file records
-that property in the carrier's `Fin 54` coordinates, obtained by `matrixIndexEquiv` from the
-block coordinates. Each root operator squares to zero, so the corresponding root subgroup is
-`1 + t X` over any commutative ring. These formulas allow block preservation to be checked on
-the universal root-subgroup coordinate maps, including over nonreduced rings.
-The lemmas `rootIntMatrix_inl` and `rootIntMatrix_inr` identify the root matrices with the
-reindexed block generators; `rootIntMatrix_mul_self` records their square-zero property.
+The numbered root operators on $`V(\varpi_1) \oplus V(\varpi_6)` preserve its two summands. This
+file records that property in the carrier's {lean}`Fin 54` coordinates, obtained by
+{forward_lean (ns := TauCeti.E6DoubledMinuscule)}`matrixIndexEquiv` from the block coordinates. Each
+root operator squares to zero, so the corresponding root subgroup is $`1 + t X` over any commutative
+ring. These formulas allow block preservation to be checked on the universal root-subgroup
+coordinate maps, including over nonreduced rings. The lemmas
+{forward (full := TauCeti.E6DoubledMinuscule.rootIntMatrix_inl)}`rootIntMatrix_inl` and
+{forward (full := TauCeti.E6DoubledMinuscule.rootIntMatrix_inr)}`rootIntMatrix_inr` identify the
+root matrices with the reindexed block generators;
+{forward (full := TauCeti.E6DoubledMinuscule.rootIntMatrix_mul_self)}`rootIntMatrix_mul_self`
+records their square-zero property.
 
 The integral matrix interface follows
-`TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.IntegralMatrix`.
+{module -checked}`TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.IntegralMatrix`.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1–2.
-* R. W. Carter, *Simple Groups of Lie Type*, §12.2.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1–2.
+* R. W. Carter, _Simple Groups of Lie Type_, §12.2.
 -/
 
 public section
@@ -35,7 +42,7 @@ open scoped Matrix
 
 namespace TauCeti.E6DoubledMinuscule
 
-/-- The summand label of a matrix coordinate: zero for `V(ϖ₁)`, one for `V(ϖ₆)`. -/
+/-- The summand label of a matrix coordinate: zero for $`V(\varpi_1)`, one for $`V(\varpi_6)`. -/
 def matrixSummand (a : Fin 54) : ℤ :=
   if (matrixIndexEquiv.symm a).isRight then 1 else 0
 
@@ -118,7 +125,7 @@ private theorem rep_rootGenerator_matrixBasis_eq_smul (j : Fin 6 ⊕ Fin 6) (s :
     split_ifs <;> simp_all
 
 /-- A numbered root operator moves a coordinate to its simple reflection, with coefficient
-`1` on the minuscule block and `-1` on the dual block, when its weight permits the move. -/
+$`1` on the minuscule block and $`-1` on the dual block, when its weight permits the move. -/
 @[simp]
 theorem rootIntMatrix_apply (j : Fin 6 ⊕ Fin 6) (a b : Fin 54) :
     rootIntMatrix j a b =
@@ -192,7 +199,7 @@ theorem rootIntMatrix_eq_zero_of_summand_ne (j : Fin 6 ⊕ Fin 6) {a b : Fin 54}
       rep_kostantForm_mem_lattice j matrixBasis
       (rep_rootGenerator_matrixBasis_eq_smul j b) a
 
-/-- A numbered root subgroup is `1 + t X` for its integral root-operator matrix. -/
+/-- A numbered root subgroup is $`1 + t X` for its integral root-operator matrix. -/
 theorem coe_rootSubgroupPoints_eq_one_add_smul (j : Fin 6 ⊕ Fin 6)
     (A : Type*) [CommRing A] (u : Multiplicative A) :
     ((rootSubgroupPoints j A u : Matrix.GeneralLinearGroup (Fin 54) A) :

@@ -7,24 +7,27 @@ module
 
 public import TauCeti.Algebra.Lie.E6.DoubledMinuscule.IntegralMatrix
 
+set_option doc.verso true
+
 /-!
 # Opposite-root Gauss factorization in the doubled E₆ carrier
 
-The numbered positive and negative simple-root points of `V(ϖ₁) ⊕ V(ϖ₆)` satisfy the
-rank-one Gauss relation. In simple-coroot coordinates, dual to the fundamental weights,
-the simple coroot `αᵢ∨(u)` is `Pi.mulSingle i u`. Both multiplication orders are covered over
-every commutative value ring, assuming only that the pivot `1 + a * b` is a unit. Neither
-parameter need be invertible, and value rings may be nonreduced.
+The numbered positive and negative simple-root points of $`V(\varpi_1) \oplus V(\varpi_6)` satisfy
+the rank-one Gauss relation. In simple-coroot coordinates, dual to the fundamental weights, the
+simple coroot $`\alpha_i\lor(u)` is {name}`Pi.mulSingle` at index $`i` with value $`u`. Both
+multiplication orders are covered over every commutative value ring, assuming only that the pivot
+$`1 + a \cdot b` is a unit. Neither parameter need be invertible, and value rings may be
+nonreduced.
 
 The carrier is not identified here with the independently pinned simply connected group
 scheme of type E₆; transfer of these identities to that group requires such an identification.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, the rank-one relations.
-* R. W. Carter, *Simple Groups of Lie Type*, §6.1.
+* R. Steinberg, _Lectures on Chevalley Groups_, the rank-one relations.
+* R. W. Carter, _Simple Groups of Lie Type_, §6.1.
 * The root matrices and their signed columns are those of
-  `TauCeti.Algebra.Lie.E6.DoubledMinuscule.IntegralMatrix`.
+  {module}`TauCeti.Algebra.Lie.E6.DoubledMinuscule.IntegralMatrix`.
 -/
 
 public section
@@ -129,7 +132,7 @@ private theorem gauss_mulVec_block (i : Fin 6) (k : Fin 54)
     _ = _ := by rw [← hu, Units.inv_mul]; ring
 
 /-- The positive-negative simple-root product admits Gauss factorization with pivot
-`u = 1 + a * b` and simple-coroot factor `αᵢ∨(u)`. -/
+$`u = 1 + a \cdot b` and simple-coroot factor $`\alpha_i\lor(u)`. -/
 theorem rootSubgroupPoints_inl_mul_inr (i : Fin 6) (a b : A) (u : Aˣ)
     (hu : (u : A) = 1 + a * b) :
     rootSubgroupPoints (.inl i) A (Multiplicative.ofAdd a) *
@@ -161,7 +164,7 @@ theorem rootSubgroupPoints_inl_mul_inr (i : Fin 6) (a b : A) (u : Aˣ)
       gauss_mulVec_block i r hr a b 0 1 u hu
 
 /-- The negative-positive simple-root product has the reverse Gauss factorization, with
-simple-coroot factor `αᵢ∨(u⁻¹)` for the same pivot `u = 1 + a * b`. -/
+simple-coroot factor $`\alpha_i\lor(u^{-1})` for the same pivot $`u = 1 + a \cdot b`. -/
 theorem rootSubgroupPoints_inr_mul_inl (i : Fin 6) (a b : A) (u : Aˣ)
     (hu : (u : A) = 1 + a * b) :
     rootSubgroupPoints (.inr i) A (Multiplicative.ofAdd a) *

@@ -7,22 +7,27 @@ module
 
 public import TauCeti.Algebra.Lie.F4.ShortRoot.Modular.Lattice
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.F4.ShortRootWeight.Index
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A basis of the modular F4 short-root subspace
 
 The modular short-root subspace has the twenty-four short-root vectors and the two short simple
 coroots as a basis. The coordinate equivalence from the short-root weight table fixes the two
-zero-weight coordinates as the simple coroots at zero-based Lean indices `2` and `3`.
+zero-weight coordinates as the simple coroots at zero-based Lean indices $`2` and $`3`.
 
 ## Main declarations
 
-* `TauCeti.DynkinType.f4ShortRootBasisCoordinate`: the corresponding full Chevalley-basis label
-  of each of the twenty-six short-root coordinates.
-* `TauCeti.DynkinType.f4ShortRootBasis`: the resulting basis of `f4ShortRootSubspace`.
-* `TauCeti.DynkinType.f4ShortRootLieIdealBasis`: the same basis, carried by the Lie ideal
-  `f4ShortRootLieIdeal`; `f4ShortRootLieIdealBasis_repr_apply` identifies its coordinates with the
-  ambient Chevalley coordinates.
+* {forward}`TauCeti.DynkinType.f4ShortRootBasisCoordinate`: the corresponding full Chevalley-basis
+  label of each of the twenty-six short-root coordinates.
+* {forward}`TauCeti.DynkinType.f4ShortRootBasis`: the resulting basis of
+  {forward_lean (ns := TauCeti.DynkinType)}`f4ShortRootSubspace`.
+* {forward}`TauCeti.DynkinType.f4ShortRootLieIdealBasis`: the same basis, carried by the Lie ideal
+  {forward_lean (ns := TauCeti.DynkinType)}`f4ShortRootLieIdeal`;
+  {forward (full := TauCeti.DynkinType.f4ShortRootLieIdealBasis_repr_apply)}`f4ShortRootLieIdealBasis_repr_apply`
+  identifies its coordinates with the ambient Chevalley coordinates.
 -/
 
 public section
@@ -51,8 +56,8 @@ private theorem f4ShortSimpleIndex_injective : Function.Injective f4ShortSimpleI
   omega
 
 /-- The full Chevalley-basis coordinate assigned to a short-root-representation coordinate.
-Nonzero weights use their unique short-root label; coordinates `12` and `13` use the short
-simple-coroot labels `2` and `3`. -/
+Nonzero weights use their unique short-root label; coordinates $`12` and $`13` use the short
+simple-coroot labels $`2` and $`3`. -/
 def f4ShortRootBasisCoordinate (a : Fin 26) : f4ChevalleyIndex :=
   match f4ShortRootWeightIndexEquiv a with
   | Sum.inl i => Sum.inl (f4KillingRootLabel i)
@@ -156,16 +161,16 @@ private theorem f4ShortRootBasisCoordinate_linearIndependent :
       (f4ModularChevalleyBasis ∘ f4ShortRootBasisCoordinate) :=
   f4ModularChevalleyBasis.linearIndependent.comp _ f4ShortRootBasisCoordinate_injective
 
-/-- **The coordinate basis of the modular short-root subspace.** The directions other than
-`12` and `13` are short-root vectors; those two zero-weight directions are the short simple
-coroots at zero-based Lean indices `2` and `3`. -/
+/-- *The coordinate basis of the modular short-root subspace.* The directions other than
+$`12` and $`13` are short-root vectors; those two zero-weight directions are the short simple
+coroots at zero-based Lean indices $`2` and $`3`. -/
 noncomputable def f4ShortRootBasis :
     Basis (Fin 26) (ZMod 2) f4ShortRootSubspace :=
   (Basis.span f4ShortRootBasisCoordinate_linearIndependent).map
     (LinearEquiv.ofEq _ _ span_range_f4ShortRootBasisCoordinate_eq)
 
 /-- Coercing a short-root basis vector gives the ambient Chevalley basis vector selected
-by `f4ShortRootBasisCoordinate`. -/
+by {name}`f4ShortRootBasisCoordinate`. -/
 theorem coe_f4ShortRootBasis (a : Fin 26) :
     (f4ShortRootBasis a : f4ModularChevalleyLieAlgebra) =
       f4ModularChevalleyBasis (f4ShortRootBasisCoordinate a) := by
@@ -223,8 +228,8 @@ theorem coe_f4ShortRootLieIdealBasis_symm_inr (k : Fin 2) :
   rw [coe_f4ShortRootLieIdealBasis, ← coe_f4ShortRootBasis]
   exact coe_f4ShortRootBasis_symm_inr k
 
-/-- A basis coordinate whose short-root weight is the root `i` has the modular root vector of
-`i` as its underlying element. -/
+/-- A basis coordinate whose short-root weight is the root {lean}`i` has the modular root vector of
+{lean}`i` as its underlying element. -/
 theorem coe_f4ShortRootLieIdealBasis_of_weight_eq_root (b : Fin 26) (i : Fin 48)
     (hi : f4Length i = 1) (h : f4ShortRootWeight b = f4Root i) :
     (f4ShortRootLieIdealBasis b : f4ModularChevalleyLieAlgebra) =

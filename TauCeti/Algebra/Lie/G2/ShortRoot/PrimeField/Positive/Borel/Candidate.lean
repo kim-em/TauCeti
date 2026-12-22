@@ -10,43 +10,47 @@ public import TauCeti.Algebra.AlgebraicGroup.Solvable.UpperTriangular
 public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.MaximalTorus
 public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Positive.Basic
 public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Reductive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The positive short-root G₂ subgroup over 𝔽₃ is a Borel candidate
 
 In the weight basis of the seven-dimensional module, listed in decreasing order, the raising
-generators are supported on the superdiagonal and the divided square of the short one lies above
-the diagonal, while the weight torus is diagonal. So the positive simple-root subgroups and the
-weight torus lie in the upper-triangular subgroup of `GL₇`, and hence so does the positive
+generators are supported on the superdiagonal and the divided square of the short one lies above the
+diagonal, while the weight torus is diagonal. So the positive simple-root subgroups and the weight
+torus lie in the upper-triangular subgroup of $`\operatorname{GL}_7`, and hence so does the positive
 subgroup they generate. Its geometric points are therefore solvable.
 
-Cut out inside the carrier's coordinate algebra, the positive subgroup is thus smooth,
-geometrically connected and geometrically solvable: it is a Borel candidate, and by
-`TauCeti.HopfIdeal.IsBorelCandidate.baseChange` it stays one on every geometric fiber. It also
-contains the chosen split maximal torus. These are the conditions a pinning places on its Borel
-subgroup apart from maximality among Borel candidates, which is not asserted here, nor is any
-identification of the carrier with an independently pinned simply connected group scheme.
+Cut out inside the carrier's coordinate algebra, the positive subgroup is thus smooth, geometrically
+connected and geometrically solvable: it is a Borel candidate, and by
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Borel.BaseChange")}`TauCeti.HopfIdeal.IsBorelCandidate.baseChange`
+it stays one on every geometric fiber. It also contains the chosen split maximal torus. These are
+the conditions a pinning places on its Borel subgroup apart from maximality among Borel candidates,
+which is not asserted here, nor is any identification of the carrier with an independently pinned
+simply connected group scheme.
 
 ## Main results
 
-* `TauCeti.G2ShortRoot.PrimeField.Positive.upperTriangular_le_definingIdeal`: the positive
-  subgroup lies in the upper-triangular subgroup of `GL₇`.
-* `TauCeti.G2ShortRoot.PrimeField.Positive.geometricallySolvablePoints_coordinateHopfAlgebra`: the
-  positive subgroup has solvable geometric points.
-* `TauCeti.G2ShortRoot.PrimeField.positiveDefiningIdeal`: the Hopf ideal of the positive subgroup
-  in the carrier's coordinate algebra.
-* `TauCeti.G2ShortRoot.PrimeField.positiveDefiningIdeal_le_splitMaximalTorus_definingIdeal`: the
-  positive subgroup contains the chosen split maximal torus.
-* `TauCeti.G2ShortRoot.PrimeField.isBorelCandidate_positiveDefiningIdeal`: the positive subgroup
-  is a Borel candidate of the carrier.
+* {forward}`TauCeti.G2ShortRoot.PrimeField.Positive.upperTriangular_le_definingIdeal`: the positive
+  subgroup lies in the upper-triangular subgroup of $`\operatorname{GL}_7`.
+* {forward}`TauCeti.G2ShortRoot.PrimeField.Positive.geometricallySolvablePoints_coordinateHopfAlgebra`:
+  the positive subgroup has solvable geometric points.
+* {forward}`TauCeti.G2ShortRoot.PrimeField.positiveDefiningIdeal`: the Hopf ideal of the positive
+  subgroup in the carrier's coordinate algebra.
+* {forward}`TauCeti.G2ShortRoot.PrimeField.positiveDefiningIdeal_le_splitMaximalTorus_definingIdeal`:
+  the positive subgroup contains the chosen split maximal torus.
+* {forward}`TauCeti.G2ShortRoot.PrimeField.isBorelCandidate_positiveDefiningIdeal`: the positive
+  subgroup is a Borel candidate of the carrier.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §§19 and 21.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 17.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§19 and 21.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 17.
 
 The triangularity argument follows the positive Geck carrier in
-`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Positive.Triangular.Basic`;
+{module -checked}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Positive.Triangular.Basic`;
 here the weight basis is already in decreasing order, so no reordering is needed.
 -/
 
@@ -85,8 +89,8 @@ theorem isUpperTriangular_weightTorusPoints (A : Type v) [CommRing A] [Algebra (
 
 namespace Positive
 
-/-- **The positive subgroup is upper triangular**: the upper-triangular subgroup of `GL₇`
-contains it, which on Hopf ideals is the reverse inclusion. -/
+/-- *The positive subgroup is upper triangular*: the upper-triangular subgroup of
+$`\operatorname{GL}_7` contains it, which on Hopf ideals is the reverse inclusion. -/
 theorem upperTriangular_le_definingIdeal :
     GeneralLinear.UpperTriangular.definingHopfIdeal (ZMod 3) 7 ≤ definingIdeal := by
   rw [le_definingIdeal_iff]
@@ -121,8 +125,8 @@ theorem upperTriangular_le_definingIdeal :
     exact h
 
 open GeneralLinear.UpperTriangular in
-/-- **The positive subgroup has solvable geometric points**, since they embed into the
-upper-triangular point group of `GL₇`. -/
+/-- *The positive subgroup has solvable geometric points*, since they embed into the
+upper-triangular point group of $`\operatorname{GL}_7`. -/
 theorem geometricallySolvablePoints_coordinateHopfAlgebra :
     geometricallySolvablePointsCommHopfAlgProperty (ZMod 3) coordinateHopfAlgebra :=
   geometricallySolvablePointsCommHopfAlgProperty_of_surjective (ZMod 3)
@@ -154,7 +158,7 @@ theorem mem_positiveDefiningIdeal (x : carrierAlgebra) :
     x ∈ positiveDefiningIdeal ↔ positiveRestriction.hom x = 0 :=
   HopfIdeal.mem_kerOfSurjective _ _
 
-/-- **The positive subgroup contains the chosen split maximal torus.** -/
+/-- *The positive subgroup contains the chosen split maximal torus.* -/
 theorem positiveDefiningIdeal_le_splitMaximalTorus_definingIdeal :
     positiveDefiningIdeal ≤ splitMaximalTorus.definingIdeal := by
   rw [splitMaximalTorus_definingIdeal]
@@ -170,10 +174,10 @@ theorem positiveDefiningIdeal_le_splitMaximalTorus_definingIdeal :
       CommHopfAlgCat.mkQuotient_comp_commonKernelLift, Positive.generator_inr]
   rw [← hcomp, CommHopfAlgCat.comp_apply, hx, map_zero]
 
-/-- **The positive subgroup is a Borel candidate of the carrier**: smooth, geometrically
-connected, and with solvable geometric points. By
-`TauCeti.HopfIdeal.IsBorelCandidate.baseChange` it remains one after extension to any field of
-characteristic three. -/
+/-- *The positive subgroup is a Borel candidate of the carrier*: smooth, geometrically connected,
+and with solvable geometric points. By
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Borel.BaseChange")}`TauCeti.HopfIdeal.IsBorelCandidate.baseChange`
+it remains one after extension to any field of characteristic three. -/
 theorem isBorelCandidate_positiveDefiningIdeal :
     HopfIdeal.IsBorelCandidate (ZMod 3) finiteTypeCarrierAlgebra positiveDefiningIdeal := by
   -- The quotient is the positive subgroup's coordinate algebra.

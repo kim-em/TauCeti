@@ -7,55 +7,58 @@ module
 
 public import TauCeti.Algebra.Lie.G2.ShortRoot.CrossProduct.UpperTriangular
 public import TauCeti.Algebra.Lie.G2.ShortRoot.SpecialIsogeny
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first column of a fixed point of the twisted special isogeny of type G₂
 
-Let `φ` be an injective endomorphism of an integral domain in which `2` is nonzero, and let `g` be
-a `7 × 7` matrix preserving the type-`G₂` cross product that is fixed by the special isogeny
-`Matrix.g2SpecialIsogeny` twisted by `φ`: applying `φ` entrywise and then the matrix of signed
-minors returns `g`. This file determines the first column `g e₀` of such a matrix in the two
-cases needed for a Bruhat decomposition:
+Let $`\varphi` be an injective endomorphism of an integral domain in which $`2` is nonzero, and let
+$`g` be a $`7 \times 7` matrix preserving the type-$`G_2` cross product that is fixed by the special
+isogeny {name}`Matrix.g2SpecialIsogeny` twisted by $`\varphi`: applying $`\varphi` entrywise and
+then the matrix of signed minors returns $`g`. This file determines the first column $`g e_0` of
+such a matrix in the two cases needed for a Bruhat decomposition:
 
-* if the last entry of `g e₀` vanishes, then `g e₀` is a multiple of `e₀`, and `g` is upper
+* if the last entry of $`g e_0` vanishes, then $`g e_0` is a multiple of $`e_0`, and $`g` is upper
   triangular when it is invertible;
-* if the entries of `g e₀` at the indices `3`, `4` and `5` vanish and its last entry does not,
-  then `g e₀` is a multiple of `e₆`.
+* if the entries of $`g e_0` at the indices $`3`, $`4` and $`5` vanish and its last entry does not,
+  then $`g e_0` is a multiple of $`e_6`.
 
-For the Ree groups `²G₂(3^(2m+1))` the endomorphism `φ` is the `3^m`-power map of an algebraic
-closure of the field with three elements, and the twisted special isogeny is the Steinberg
-endomorphism. The lines spanned by the first columns of its fixed points are the points of the
-Ree unital: the first statement says that the only such point in the hyperplane orthogonal to
-`e₀` is the line of `e₀`, and the second that the line of `e₆` is the only one with the given
-vanishing coordinates.
+For the Ree groups $`{}^2G_2(3^{2m+1})` the endomorphism $`\varphi` is the $`3^m`-power map of an
+algebraic closure of the field with three elements, and the twisted special isogeny is the Steinberg
+endomorphism. The lines spanned by the first columns of its fixed points are the points of the Ree
+unital: the first statement says that the only such point in the hyperplane orthogonal to $`e_0` is
+the line of $`e_0`, and the second that the line of $`e_6` is the only one with the given vanishing
+coordinates.
 
 ## Why only two columns are needed
 
-The first two basis vectors have cross product zero, so the first two columns `v = g e₀` and
-`w = g e₁` satisfy `v × w = 0`: seven linear relations between the `2 × 2` minors
-`p_{ab} = v_a w_b - v_b w_a`. The first column of the fixed-point equation reads
+The first two basis vectors have cross product zero, so the first two columns $`v = g e_0` and
+$`w = g e_1` satisfy $`v \times w = 0`: seven linear relations between the $`2 \times 2` minors
+$`p_{ab} = v_a w_b - v_b w_a`. The first column of the fixed-point equation reads
 
-```text
+```
 v = φ (p₀₁, p₀₂, p₁₄, p₁₅ - p₀₆, p₂₅, p₄₆, p₅₆),
 ```
 
-so an entry of `v` vanishes exactly when the corresponding combination of minors does. Both
+so an entry of $`v` vanishes exactly when the corresponding combination of minors does. Both
 statements follow from these fourteen relations by elimination.
 
 ## Main results
 
-* `TauCeti.G2ShortRoot.isUpperTriangular_of_g2SpecialIsogeny_map_eq`: an invertible fixed point
-  whose entry at `(6, 0)` vanishes is upper triangular.
-* `TauCeti.G2ShortRoot.apply_zero_eq_zero_of_g2SpecialIsogeny_map_eq_of_apply_six_zero_ne_zero`:
-  the first column of a fixed point whose entries at `(3, 0)`, `(4, 0)` and `(5, 0)` vanish and
-  whose entry at `(6, 0)` does not is a multiple of `e₆`.
+* {forward}`TauCeti.G2ShortRoot.isUpperTriangular_of_g2SpecialIsogeny_map_eq`: an invertible fixed
+  point whose entry at $`(6, 0)` vanishes is upper triangular.
+* {forward}`TauCeti.G2ShortRoot.apply_zero_eq_zero_of_g2SpecialIsogeny_map_eq_of_apply_six_zero_ne_zero`:
+  the first column of a fixed point whose entries at $`(3, 0)`, $`(4, 0)` and $`(5, 0)` vanish and
+  whose entry at $`(6, 0)` does not is a multiple of $`e_6`.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Wiley (1972), §§12.4 and 13.6.
-* R. Ree, *A family of simple groups associated with the simple Lie algebra of type (G₂)*,
-  Amer. J. Math. **83** (1961), 432--462.
-* J. Tits, *Les groupes simples de Suzuki et de Ree*, Séminaire Bourbaki **210** (1960), for the
+* R. W. Carter, _Simple Groups of Lie Type_, Wiley (1972), §§12.4 and 13.6.
+* R. Ree, _A family of simple groups associated with the simple Lie algebra of type (G₂)_,
+  Amer. J. Math. *83* (1961), 432--462.
+* J. Tits, _Les groupes simples de Suzuki et de Ree_, Séminaire Bourbaki *210* (1960), for the
   fixed points of the twisted isogeny as the stabilizer of a set of points.
 -/
 
@@ -68,7 +71,8 @@ namespace TauCeti.G2ShortRoot
 variable {R : Type*} [CommRing R]
 
 /-- The cross product of the first two columns of a matrix preserving the cross product vanishes.
-These are its seven coordinates, as relations between the `2 × 2` minors of the two columns. -/
+These are its seven coordinates, as relations between the $`2 \times 2` minors of the two columns.
+-/
 private theorem cross_columns_zero_one (h2 : IsRegular (2 : R)) {g : Matrix (Fin 7) (Fin 7) R}
     (h : PreservesG2Cross g) :
     g 0 0 * g 3 1 - g 3 0 * g 0 1 = g 1 0 * g 2 1 - g 2 0 * g 1 1 ∧
@@ -97,8 +101,8 @@ private theorem cross_columns_zero_one (h2 : IsRegular (2 : R)) {g : Matrix (Fin
   · linear_combination he5
   · linear_combination he6
 
-/-- The first column of the fixed-point equation of the twisted special isogeny: each entry of
-the first column vanishes exactly when a combination of `2 × 2` minors of the first two columns
+/-- The first column of the fixed-point equation of the twisted special isogeny: each entry of the
+first column vanishes exactly when a combination of $`2 \times 2` minors of the first two columns
 does. -/
 private theorem apply_zero_eq_zero_iff {φ : R →+* R} (hφ : Function.Injective φ)
     {g : Matrix (Fin 7) (Fin 7) R} (hS : g2SpecialIsogeny (g.map φ) = g) :
@@ -121,7 +125,7 @@ private theorem apply_zero_eq_zero_iff {φ : R →+* R} (hφ : Function.Injectiv
 variable [IsDomain R]
 
 /-- The first column of a fixed point of the twisted special isogeny whose last entry vanishes is
-a multiple of `e₀`. -/
+a multiple of $`e_0`. -/
 private theorem apply_zero_eq_zero_of_apply_six_zero_eq_zero (h2 : (2 : R) ≠ 0) {φ : R →+* R}
     (hφ : Function.Injective φ) {g : Matrix (Fin 7) (Fin 7) R} (hX : PreservesG2Cross g)
     (hS : g2SpecialIsogeny (g.map φ) = g) (h6 : g 6 0 = 0) {i : Fin 7} (hi : i ≠ 0) :
@@ -168,10 +172,10 @@ private theorem apply_zero_eq_zero_of_apply_six_zero_eq_zero (h2 : (2 : R) ≠ 0
     have h16 : g 1 0 = 0 ∨ g 6 1 = 0 := by simpa [h6, h3, h4] using x4
     exact ⟨h16.resolve_right hw6, h26.resolve_right hw6, h3, h4, h5⟩
 
-/-- **A fixed point of the twisted special isogeny whose entry at `(6, 0)` vanishes is upper
-triangular.** Let `g` be an invertible matrix preserving the type-`G₂` cross product and fixed by
-the special isogeny twisted by an injective endomorphism `φ`. If the last entry of the first
-column of `g` vanishes, then `g` is upper triangular. -/
+/-- *A fixed point of the twisted special isogeny whose entry at $`(6, 0)` vanishes is upper
+triangular.* Let {lean}`g` be an invertible matrix preserving the type-$`G_2` cross product and
+fixed by the special isogeny twisted by an injective endomorphism {lean}`φ`. If the last entry of
+the first column of {lean}`g` vanishes, then {lean}`g` is upper triangular. -/
 theorem isUpperTriangular_of_g2SpecialIsogeny_map_eq (h2 : (2 : R) ≠ 0) {φ : R →+* R}
     (hφ : Function.Injective φ) {g : Matrix (Fin 7) (Fin 7) R} (hX : PreservesG2Cross g)
     (hS : g2SpecialIsogeny (g.map φ) = g) (hdet : g.det ≠ 0) (h6 : g 6 0 = 0) :
@@ -189,10 +193,10 @@ theorem isUpperTriangular_of_g2SpecialIsogeny_map_eq (h2 : (2 : R) ≠ 0) {φ : 
   exact hX.isUpperTriangular_of_apply_zero_eq_zero (IsRegular.of_ne_zero h2)
     (IsRegular.of_ne_zero h00) h0 (h21.resolve_left h00)
 
-/-- **The first column of a fixed point of the twisted special isogeny in the big cell.** Let
-`g` preserve the type-`G₂` cross product and be fixed by the special isogeny twisted by an
-injective endomorphism `φ`. If the entries of the first column of `g` at the indices `3`, `4` and
-`5` vanish and its last entry does not, then all its other entries vanish. -/
+/-- *The first column of a fixed point of the twisted special isogeny in the big cell.* Let
+{lean}`g` preserve the type-$`G_2` cross product and be fixed by the special isogeny twisted by an
+injective endomorphism {lean}`φ`. If the entries of the first column of {lean}`g` at the indices
+$`3`, $`4` and $`5` vanish and its last entry does not, then all its other entries vanish. -/
 theorem apply_zero_eq_zero_of_g2SpecialIsogeny_map_eq_of_apply_six_zero_ne_zero (h2 : (2 : R) ≠ 0)
     {φ : R →+* R} (hφ : Function.Injective φ) {g : Matrix (Fin 7) (Fin 7) R}
     (hX : PreservesG2Cross g)

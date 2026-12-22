@@ -12,30 +12,34 @@ public import TauCeti.Algebra.Lie.Filtration.Basic
 public import TauCeti.Algebra.Lie.Pi.Basic
 public import TauCeti.Algebra.Order.Floor.Div
 import TauCeti.Algebra.Lie.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constructions of Lie algebra filtrations
 
-This file builds new `TauCeti.LieFiltration`s from old ones, following the constructions of
-filtered groups in Green–Tao–Ziegler, *An inverse theorem for the Gowers U^{s+1}[N]-norm*,
+This file builds new {name}`TauCeti.LieFiltration`s from old ones, following the constructions of
+filtered groups in Green–Tao–Ziegler, _An inverse theorem for the Gowers $`U^{s+1}[N]`-norm_,
 Examples 6.13 and 6.14, transposed to Lie algebras.
 
-* `TauCeti.LieFiltration.comap`: the pullback `f⁻¹(F_i)` along a Lie algebra homomorphism `f`.
-  Restriction to a Lie subalgebra `S` is the pullback along `LieSubalgebra.incl S`.
-* `TauCeti.LieFiltration.map`: the pushforward `f(F_i)` along a Lie algebra homomorphism `f`.
-  It keeps a full layer full when `f` is surjective; the quotient by a Lie ideal `I` is the
-  pushforward along `LieIdeal.mkQ I`, whose layers pull back to `F_i ⊔ I`.
-* `TauCeti.LieFiltration.prod` and `TauCeti.LieFiltration.pi`: the layerwise product
-  filtrations on `L × L'` and on `∀ k, L k`.
-* `TauCeti.LieFiltration.baseChange`: the layerwise base change `A ⊗[R] F_i` to an
-  `R`-algebra `A`, a filtration of the Lie algebra `A ⊗[R] L` over `A`.
-* `TauCeti.LieFiltration.rescale`: for a natural-number filtration and `m : ℕ`, the
-  filtration `i ↦ F_{⌈i / m⌉}`; for `m ≥ 1` it keeps a full degree-one layer and takes
-  degree at most `s` to degree at most `m * s`.
-* `TauCeti.LieFiltration.mapIndex`: for an additive map of indices `ν : I → J`, the filtration
-  `n ↦ ⨆_{n ≤ ν i} F_i`, which turns a multidegree filtration into its total-degree or
-  weighted-degree filtration.
-
+* {forward}`TauCeti.LieFiltration.comap`: the pullback $`f^{-1}(F_i)` along a Lie algebra
+  homomorphism $`f`. Restriction to a Lie subalgebra $`S` is the pullback along its inclusion
+  {name}`LieSubalgebra.incl`.
+* {forward}`TauCeti.LieFiltration.map`: the pushforward $`f(F_i)` along a Lie algebra
+  homomorphism $`f`. It keeps a full layer full when $`f` is surjective; the quotient by a Lie
+  ideal $`I` is the pushforward along the quotient map {name}`LieIdeal.mkQ`, whose layers pull
+  back to $`F_i \sqcup I`.
+* {forward}`TauCeti.LieFiltration.prod` and {forward}`TauCeti.LieFiltration.pi`: the layerwise
+  product filtrations on $`L \times L'` and on $`\prod_k L_k`.
+* {forward}`TauCeti.LieFiltration.baseChange`: the layerwise base change $`A \otimes_R F_i` to
+  an $`R`-algebra $`A`, a filtration of the Lie algebra $`A \otimes_R L` over $`A`.
+* {forward}`TauCeti.LieFiltration.rescale`: for a natural-number filtration and
+  $`m \in \mathbb{N}`, the filtration $`i \mapsto F_{\lceil i / m \rceil}`; for $`m \geq 1` it
+  keeps a full degree-one layer and takes degree at most $`s` to degree at most $`m s`.
+* {forward}`TauCeti.LieFiltration.mapIndex`: for an additive map of indices
+  $`\nu \colon I \to J`, the filtration $`n \mapsto \bigsqcup_{n \le \nu(i)} F_i`, which turns a
+  multidegree filtration into its total-degree or weighted-degree filtration.
 Each construction comes with the evaluation of its layers and with what it does to vanishing
 layers and, where relevant, to full layers, which is what records the degree of the new
 filtration.
@@ -56,8 +60,8 @@ section Functoriality
 
 variable [Preorder I] [Add I]
 
-/-- The pullback of a filtration along a Lie algebra homomorphism: layer `i` is the preimage of
-`F.layer i`. -/
+/-- The pullback of a filtration along a Lie algebra homomorphism: layer $`i` is the preimage of
+{lean}`F.layer` at $`i`. -/
 def comap (f : L →ₗ⁅R⁆ L') (F : LieFiltration I R L') : LieFiltration I R L where
   layer i := (F.layer i).comap (f : L →ₗ[R] L')
   antitone _ _ hij := Submodule.comap_mono (F.antitone hij)
@@ -91,8 +95,8 @@ theorem comap_layer_eq_top (f : L →ₗ⁅R⁆ L') (F : LieFiltration I R L') {
     (hi : F.layer i = ⊤) : (F.comap f).layer i = ⊤ := by
   rw [comap_layer, hi, Submodule.comap_top]
 
-/-- The pushforward of a filtration along a Lie algebra homomorphism: layer `i` is the image of
-`F.layer i`. -/
+/-- The pushforward of a filtration along a Lie algebra homomorphism: layer $`i` is the image of
+{lean}`F.layer` at $`i`. -/
 def map (f : L →ₗ⁅R⁆ L') (F : LieFiltration I R L) : LieFiltration I R L' where
   layer i := (F.layer i).map (f : L →ₗ[R] L')
   antitone _ _ hij := Submodule.map_mono (F.antitone hij)
@@ -127,8 +131,8 @@ theorem map_layer_eq_top (f : L →ₗ⁅R⁆ L') (hf : Function.Surjective f)
   rw [map_layer, hi, Submodule.map_top]
   exact LinearMap.range_eq_top_of_surjective _ hf
 
-/-- The layers of the quotient filtration `F.map J.mkQ` by a Lie ideal `J` pull back to
-`F.layer i ⊔ J`: they are the images `(F_i + J) / J`. -/
+/-- The layers of the quotient filtration {lean}`F.map J.mkQ` by a Lie ideal {lean}`J` pull back to
+{lean}`F.layer i ⊔ J`: they are the images $`(F_i + J) / J`. -/
 theorem comap_mkQ_map_mkQ_layer (F : LieFiltration I R L) (J : LieIdeal R L) (i : I) :
     ((F.map J.mkQ).layer i).comap (J.mkQ : L →ₗ[R] L ⧸ J) = F.layer i ⊔ J.toSubmodule := by
   rw [map_layer, Submodule.comap_map_eq, ← LieHom.ker_toSubmodule, LieIdeal.mkQ_ker]
@@ -139,8 +143,8 @@ section Prod
 
 variable [Preorder I] [Add I]
 
-/-- The product of two filtrations indexed by the same ordering: layer `i` of `L × L'` is the
-product of the two layers `i`. -/
+/-- The product of two filtrations indexed by the same ordering: layer $`i` of $`L \times L'` is the
+product of the two layers $`i`. -/
 def prod (F : LieFiltration I R L) (G : LieFiltration I R L') : LieFiltration I R (L × L') where
   layer i := (F.layer i).prod (G.layer i)
   antitone _ _ hij := Submodule.prod_mono (F.antitone hij) (G.antitone hij)
@@ -160,8 +164,8 @@ theorem prod_layer_eq_top_iff (F : LieFiltration I R L) (G : LieFiltration I R L
     (F.prod G).layer i = ⊤ ↔ F.layer i = ⊤ ∧ G.layer i = ⊤ := by
   rw [prod_layer, Submodule.prod_eq_top_iff]
 
-/-- The product of a family of filtrations indexed by the same ordering: layer `i` of
-`∀ k, L k` consists of the families whose `k`-th entry lies in layer `i` of the `k`-th
+/-- The product of a family of filtrations indexed by the same ordering: layer $`i` of
+{lean}`∀ k, L k` consists of the families whose $`k`-th entry lies in layer $`i` of the $`k`-th
 filtration. -/
 def pi {κ : Type*} {L : κ → Type*} [∀ k, LieRing (L k)] [∀ k, LieAlgebra R (L k)]
     (F : ∀ k, LieFiltration I R (L k)) : LieFiltration I R (∀ k, L k) where
@@ -192,8 +196,9 @@ section BaseChange
 
 variable [Preorder I] [Add I] (A : Type*) [CommRing A] [Algebra R A]
 
-/-- The base change of a filtration to an `R`-algebra `A`: layer `i` of the Lie algebra
-`A ⊗[R] L` over `A` is `A ⊗[R] F.layer i`. -/
+/-- The base change of a filtration to an {lean}`R`-algebra {lean}`A`: layer $`i` of the Lie algebra
+$`A \otimes_{R} L` over {lean}`A` is the tensor product over {lean}`R` of {lean}`A` with
+{lean}`F.layer` at $`i`. -/
 def baseChange (F : LieFiltration I R L) : LieFiltration I A (A ⊗[R] L) where
   layer i := (F.layer i).baseChange A
   antitone _ _ hij := Submodule.baseChange_mono A (F.antitone hij)
@@ -217,8 +222,8 @@ end BaseChange
 
 section Rescale
 
-/-- The rescaling of a natural-number filtration by `m`: layer `i` is `F.layer ⌈i / m⌉`. For
-`m = 0` every layer is `F.layer 0`. -/
+/-- The rescaling of a natural-number filtration by {lean}`m`: layer $`i` is {lean}`F.layer` at
+$`\lceil i / m \rceil`. For $`m = 0` every layer is {lean}`F.layer 0`. -/
 def rescale (m : ℕ) (F : LieFiltration ℕ R L) : LieFiltration ℕ R L where
   layer i := F.layer (i ⌈/⌉ m)
   antitone i j hij := by
@@ -228,27 +233,29 @@ def rescale (m : ℕ) (F : LieFiltration ℕ R L) : LieFiltration ℕ R L where
     exact (gc_mul_ceilDiv hm).monotone_l hij
   lie_mem {i j _ _} hx hy := F.antitone (Nat.add_ceilDiv_le i j m) (F.lie_mem hx hy)
 
-/-- Layer `i` of the rescaled filtration is layer `⌈i / m⌉` of the original one. -/
+/-- Layer {lean}`i` of the rescaled filtration is layer $`\lceil i / m\rceil` of the original one.
+-/
 @[simp] theorem rescale_layer (m : ℕ) (F : LieFiltration ℕ R L) (i : ℕ) :
     (F.rescale m).layer i = F.layer (i ⌈/⌉ m) := (rfl)
 
-/-- Rescaling by `1` does nothing. -/
+/-- Rescaling by $`1` does nothing. -/
 @[simp] theorem rescale_one (F : LieFiltration ℕ R L) : F.rescale 1 = F := by
   ext i : 2
   rw [rescale_layer, ceilDiv_one]
 
-/-- For `m ≥ 1`, layer `m * k` of the rescaled filtration is layer `k` of the original one. -/
+/-- For $`m \ge 1`, layer $`m \cdot k` of the rescaled filtration is layer {lean}`k` of the original
+one. -/
 theorem rescale_layer_mul {m : ℕ} (hm : 0 < m) (F : LieFiltration ℕ R L) (k : ℕ) :
     (F.rescale m).layer (m * k) = F.layer k := by
   rw [rescale_layer, ← smul_eq_mul, smul_ceilDiv hm]
 
-/-- For `m ≥ 1`, rescaling keeps the degree-one layer. -/
+/-- For $`m \ge 1`, rescaling keeps the degree-one layer. -/
 theorem rescale_layer_one {m : ℕ} (hm : 0 < m) (F : LieFiltration ℕ R L) :
     (F.rescale m).layer 1 = F.layer 1 := by
   simpa using congrArg F.layer (Nat.mul_add_one_ceilDiv hm 0)
 
-/-- For `m ≥ 1`, rescaling a filtration of degree at most `s` by `m` gives a filtration of degree
-at most `m * s`. -/
+/-- For $`m \ge 1`, rescaling a filtration of degree at most {lean}`s` by {lean}`m` gives a
+filtration of degree at most $`m \cdot s`. -/
 theorem rescale_layer_mul_add_one_eq_bot {m : ℕ} (hm : 0 < m) (F : LieFiltration ℕ R L)
     {s : ℕ} (hs : F.layer (s + 1) = ⊥) : (F.rescale m).layer (m * s + 1) = ⊥ := by
   rw [rescale_layer, Nat.mul_add_one_ceilDiv hm, hs]
@@ -259,9 +266,9 @@ section MapIndex
 
 variable {J : Type*} [Preorder I] [Add I] [Preorder J] [Add J] [AddLeftMono J] [AddRightMono J]
 
-/-- Reindexing a filtration along an additive map `ν : I → J`: layer `n` is the supremum of the
-layers `F.layer i` with `n ≤ ν i`. With `ν` the total degree, or a weighted degree, of a
-multidegree this is the total-degree, or weighted-degree, filtration. -/
+/-- Reindexing a filtration along an additive map $`\nu : I \to J`: layer $`n` is the supremum of
+the layers {lean}`F.layer` at $`i` with $`n \le \nu i`. With {lean}`ν` the total degree, or a
+weighted degree, of a multidegree this is the total-degree, or weighted-degree, filtration. -/
 def mapIndex (ν : I →ₙ+ J) (F : LieFiltration I R L) : LieFiltration J R L where
   layer n := ⨆ (i : I) (_ : n ≤ ν i), F.layer i
   antitone _ _ hmn := iSup₂_mono' fun i hi ↦ ⟨i, hmn.trans hi, le_rfl⟩
@@ -270,11 +277,12 @@ def mapIndex (ν : I →ₙ+ J) (F : LieFiltration I R L) : LieFiltration J R L 
       (Submodule.mem_iSup_of_mem (by rw [map_add]; exact add_le_add hi hj) (F.lie_mem hx hy)))
       hx hy) hx hy
 
-/-- Layer `n` of a reindexed filtration is the supremum of the layers `i` with `n ≤ ν i`. -/
+/-- Layer {lean}`n` of a reindexed filtration is the supremum of the layers $`i` with
+$`n \le \nu i`. -/
 @[simp] theorem mapIndex_layer (ν : I →ₙ+ J) (F : LieFiltration I R L) (n : J) :
     (F.mapIndex ν).layer n = ⨆ (i : I) (_ : n ≤ ν i), F.layer i := (rfl)
 
-/-- Each layer `i` lies in every layer `n ≤ ν i` of the reindexed filtration. -/
+/-- Each layer {lean}`i` lies in every layer {lean}`n ≤ ν i` of the reindexed filtration. -/
 theorem layer_le_mapIndex_layer (ν : I →ₙ+ J) (F : LieFiltration I R L) {i : I} {n : J}
     (h : n ≤ ν i) : F.layer i ≤ (F.mapIndex ν).layer n :=
   le_iSup₂_of_le i h le_rfl

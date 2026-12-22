@@ -9,15 +9,17 @@ public import TauCeti.Algebra.Lie.Current.Completion
 public import TauCeti.Algebra.Lie.Current.Derivation
 public import TauCeti.Algebra.Lie.Derivation.Completion
 
+set_option doc.verso true
+
 /-!
 # Vector-field derivations on completed current enveloping algebras
 
-Every Laurent vector field `h d/dt` extends uniquely to a continuous derivation of the completed
+Every Laurent vector field $`h \, d/dt` extends uniquely to a continuous derivation of the completed
 level enveloping algebra, and continuous derivations of the completion are determined by their
-values on the current mode generators `x ⊗ tᵐ`. Positive-order fields additionally preserve every
-stage kernel. In particular the Witt vector field `t^{m+1} d/dt` sends `x_k` to `k x_{m+k}`, and
-the degree derivation `t d/dt` acts on `x_n` by `n x_n`, also inside the completion. The extensions
-commute with the completed level comparison, including at level zero.
+values on the current mode generators $`x \otimes t^m`. Positive-order fields additionally preserve
+every stage kernel. In particular the Witt vector field $`t^{m+1} d/dt` sends $`x_k` to
+$`k x_{m+k}`, and the degree derivation $`t \, d/dt` acts on $`x_n` by $`n x_n`, also inside the
+completion. The extensions commute with the completed level comparison, including at level zero.
 
 The extension uses the complete topological algebra, not ring structures on the left-module
 quotients. The degree derivation is the operator implemented by the Sugawara degree element
@@ -25,8 +27,8 @@ when that element exists; no such innerness is assumed here.
 
 ## References
 
-* V. G. Kac, *Infinite-Dimensional Lie Algebras*, 3rd ed., Chapter 7.
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, §4.3.9.
+* V. G. Kac, _Infinite-Dimensional Lie Algebras_, 3rd ed., Chapter 7.
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, §4.3.9.
 -/
 
 public section
@@ -79,8 +81,8 @@ private theorem uniformContinuous_vectorField (h : R⸨X⸩) :
         (by dsimp [m]; have := Int.self_le_toNat (max (n : ℤ) (n + 1 - P)); omega)
         (vectorFieldEnvelopingDerivation_mem_orderLeftIdeal_min Φ hΦ hΦs a hP hp')
 
-/-- The continuous extension of the Laurent vector field `h d/dt` to the completed level
-enveloping algebra. No order restriction on `h` is needed for continuity. -/
+/-- The continuous extension of the Laurent vector field $`h \, d/dt` to the completed level
+enveloping algebra. No order restriction on {lean}`h` is needed for continuity. -/
 def vectorFieldCompletedEnvelopingDerivation (h : R⸨X⸩) :
     derivationLieAlgebra R Û :=
   derivationLieAlgebra.extend (vectorFieldEnvelopingDerivation Φ hΦ hΦs a h) (i).toNonUnitalAlgHom
@@ -124,8 +126,8 @@ theorem eq_vectorFieldCompletedEnvelopingDerivation (h : R⸨X⸩) {f : Û → �
   apply derivationLieAlgebra.eq_extend _ _ _ _ _ hf
   simpa only [coe_toCompletedEnveloping_toNonUnitalAlgHom] using he
 
-/-- Monomial vector fields `tᵐ d/dt` on completed current generators send `x_k` to
-`k x_{m + k - 1}`. -/
+/-- Monomial vector fields $`t^m d/dt` on completed current generators send $`x_k` to
+$`k x_{m + k - 1}`. -/
 theorem vectorFieldCompletedEnvelopingDerivation_single_envelopingι_single_tmul
     (m k : ℤ) (r : R) (x : L) :
     (vectorFieldCompletedEnvelopingDerivation Φ hΦ hΦs a (HahnSeries.single m 1) :
@@ -136,8 +138,8 @@ theorem vectorFieldCompletedEnvelopingDerivation_single_envelopingι_single_tmul
     vectorFieldEnvelopingDerivation_envelopingι, vectorFieldDerivation_single_single_tmul,
     map_zsmul]
 
-/-- The Witt vector field `t^{m+1} d/dt` on completed current generators sends `x_k` to
-`k x_{m+k}`. -/
+/-- The Witt vector field $`t^{m+1} d/dt` on completed current generators sends $`x_k` to
+$`k x_{m+k}`. -/
 theorem vectorFieldCompletedEnvelopingDerivation_single_add_one_envelopingι_single_tmul
     (m k : ℤ) (r : R) (x : L) :
     (vectorFieldCompletedEnvelopingDerivation Φ hΦ hΦs a (HahnSeries.single (m + 1) 1) :
@@ -147,7 +149,7 @@ theorem vectorFieldCompletedEnvelopingDerivation_single_add_one_envelopingι_sin
   rw [vectorFieldCompletedEnvelopingDerivation_single_envelopingι_single_tmul, add_right_comm,
     add_sub_cancel_right]
 
-/-- The degree derivation on completed current generators is `x_n ↦ n x_n`. -/
+/-- The degree derivation on completed current generators is $`x_n \mapsto n x_n`. -/
 theorem vectorFieldCompletedEnvelopingDerivation_single_one_envelopingι_single_tmul
     (n : ℤ) (r : R) (x : L) :
     (vectorFieldCompletedEnvelopingDerivation Φ hΦ hΦs a (HahnSeries.single 1 1) : Module.End R Û)
@@ -181,7 +183,7 @@ theorem vectorFieldCompletedEnvelopingDerivation_mem_completedOrderLeftIdeal (h 
       (vectorFieldEnvelopingDerivation_mem_orderLeftIdeal Φ hΦ hΦs a hh hb'))
 
 /-- Two continuous derivations of the completed level enveloping algebra agree as soon as they
-agree on the current mode generators `x ⊗ tᵐ`. -/
+agree on the current mode generators $`x \otimes t^m`. -/
 theorem derivationLieAlgebra_ext_single {D E : derivationLieAlgebra R Û}
     (hD : Continuous (D : Module.End R Û)) (hE : Continuous (E : Module.End R Û))
     (h : ∀ (m : ℤ) (x : L),
@@ -211,7 +213,8 @@ theorem derivationLieAlgebra_ext_single {D E : derivationLieAlgebra R Û}
       hadj.closure hD hE
   exact derivationLieAlgebra.ext fun x ↦ hcl (Set.mem_univ x)
 
-/-- The completed vector field of `-h` is the negative of the completed vector field of `h`. -/
+/-- The completed vector field of $`-h` is the negative of the completed vector field of {lean}`h`.
+-/
 @[simp]
 theorem vectorFieldCompletedEnvelopingDerivation_neg (h : R⸨X⸩) :
     vectorFieldCompletedEnvelopingDerivation Φ hΦ hΦs a (-h) =

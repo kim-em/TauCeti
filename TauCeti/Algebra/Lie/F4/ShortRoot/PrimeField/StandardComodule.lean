@@ -9,10 +9,12 @@ public import TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.PointsFunctor
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.StandardComodule
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Corestrict
 
+set_option doc.verso true
+
 /-!
 # The standard representation of the short-root F₄ prime-field carrier
 
-The scalar extension of the short-root carrier over `𝔽₂` has a faithful representation on
+The scalar extension of the short-root carrier over $`\mathbb{F}_2` has a faithful representation on
 column vectors of length twenty-six. Restriction to its weight torus has twenty-four distinct
 nonzero weights and a two-dimensional zero-weight space. Every invariant submodule is stable
 under the corresponding weight projections, including over finite fields: characters, rather
@@ -25,18 +27,19 @@ needed to study simplicity and the unipotent radical.
 
 Here the coordinate algebra is the scalar extension of the prime-field carrier itself; it is also
 the subgroup generated after scalar extension, by
-`TauCeti.F4ShortRoot.PrimeField.baseChangeDefiningIdeal_eq_generatedDefiningIdeal`. The carrier
-is not identified with the pinned simply connected group scheme of type `F₄`; transfer to that
-group requires such an identification.
+{name (scope := "TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.Generated.Basic")}`TauCeti.F4ShortRoot.PrimeField.baseChangeDefiningIdeal_eq_generatedDefiningIdeal`.
+The carrier is not identified with the pinned simply connected group scheme of type $`F_4`; transfer
+to that group requires such an identification.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2 and II.2.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate VIII.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2 and II.2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate VIII.
 
 The corestriction construction follows
-`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Generated.StandardComodule`; the coefficient and
-matrix-point interface follows `TauCeti.Algebra.Lie.E6.DoubledMinuscule.StandardComodule`.
+{module -checked}`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Generated.StandardComodule`; the
+coefficient and matrix-point interface follows
+{module -checked}`TauCeti.Algebra.Lie.E6.DoubledMinuscule.StandardComodule`.
 -/
 
 public section
@@ -54,7 +57,8 @@ noncomputable section
 
 variable (k : Type u) [CommRing k] [Algebra (ZMod 2) k]
 
-/-- The coordinate morphism of the carrier's inclusion in `GL₂₆` after scalar extension. -/
+/-- The coordinate morphism of the carrier's inclusion in $`\operatorname{GL}_{26}` after scalar
+extension. -/
 def coordinateMap : GeneralLinear.coordinateHopfAlgebra k 26 ⟶ coordinateHopfAlgebra k :=
   (GeneralLinear.coordinateHopfAlgebraBaseChangeIso (ZMod 2) k 26).inv ≫
     CommHopfAlgCat.baseChangeMap (K := k)
@@ -78,7 +82,7 @@ theorem coordinateMap_surjective : Function.Surjective (coordinateMap k).hom := 
       (ConcreteCategory.bijective_of_isIso
         (GeneralLinear.coordinateHopfAlgebraBaseChangeIso (ZMod 2) k 26).inv).2
 
-/-- A reduced generator factored through the carrier, then extended to `k`. -/
+/-- A reduced generator factored through the carrier, then extended to {lean}`k`. -/
 def generatorCoordinateMap (j : (Fin 4 ⊕ Fin 4) ⊕ Unit) :
     coordinateHopfAlgebra k ⟶ CommHopfAlgCat.baseChange (K := k) (generatorCodomain j) :=
   CommHopfAlgCat.baseChangeMap (K := k)
@@ -113,7 +117,7 @@ theorem coordinateMap_comp_weightTorusCoordinateMap :
     GeneralLinear.weightTorusBaseChangeCoordinateMap_eq ℤ (ZMod 2),
     GeneralLinear.weightTorusBaseChangeCoordinateMap_def]
 
-/-- The standard right comodule of the scalar-extended short-root carrier on `k²⁶`. -/
+/-- The standard right comodule of the scalar-extended short-root carrier on $`k^{26}`. -/
 @[instance_reducible]
 def standardComodule : Comodule k (coordinateHopfAlgebra k) (Fin 26 → k) :=
   GeneralLinear.corestrictStandardComodule k 26 (coordinateMap k).hom

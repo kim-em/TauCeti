@@ -11,6 +11,8 @@ import Mathlib.LinearAlgebra.Basis.Bilinear
 import Mathlib.LinearAlgebra.Matrix.StdBasis
 import TauCeti.Data.Matrix.Basis
 
+set_option doc.verso true
+
 /-!
 # Lie homomorphisms from matrix-unit families
 
@@ -19,8 +21,9 @@ operators linearly to a Lie homomorphism out of the general linear Lie algebra. 
 preserved under a change of basis and, more generally, under restriction to a split summand.
 This allows the quantum-minor identities to be used on the operators for an adapted subspace.
 
-The change-of-basis formula is the matrix-unit part of `Formalism.FourierDecayAlt.Q.Econj`
-in L. Alpöge's formalization of the Riemann hypothesis for Dirichlet L-functions.
+The change-of-basis formula is the matrix-unit part of the source's declaration
+Formalism.FourierDecayAlt.Q.Econj in L. Alpöge's formalization of the Riemann hypothesis for
+Dirichlet L-functions.
 -/
 
 public section
@@ -76,9 +79,10 @@ theorem toLieHom_eq (hE : E.HasMatrixUnitLieRelations) (f : Matrix ι ι K →�
   rw [toLieHom_apply, ← LieHom.coe_toLinearMap f, f.toLinearMap.apply_eq_sum_sum_smul_single]
   simp only [LieHom.coe_toLinearMap, hf]
 
-/-- The family whose `(i, j)` entry is `hE.toLieHom (P * single i j 1 * Q)`, that is
-`∑ c, ∑ d, (P c i * Q j d) • E c d`, again satisfies the matrix-unit relations when `Q * P = 1`.
-Rectangular `P` and `Q` give the relations on a split summand. -/
+/-- The family whose $`(i, j)` entry is
+$`\operatorname{toLieHom}(P \cdot \operatorname{single}(i, j, 1) \cdot Q)`, that is
+{lean}`fun i j : κ ↦ ∑ c, ∑ d, (P c i * Q j d) • E c d`, again satisfies the matrix-unit relations
+when $`Q \cdot P = 1`. Rectangular {lean}`P` and {lean}`Q` give the relations on a split summand. -/
 theorem change_of_basis (hE : E.HasMatrixUnitLieRelations) {κ : Type*} [DecidableEq κ]
     (P : Matrix ι κ K) (Q : Matrix κ ι K) (hQP : Q * P = 1) :
     (of fun i j : κ ↦ ∑ c, ∑ d, (P c i * Q j d) • E c d).HasMatrixUnitLieRelations := by

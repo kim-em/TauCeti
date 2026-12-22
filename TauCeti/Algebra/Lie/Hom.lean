@@ -6,19 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Lie.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Intertwining Lie algebra homomorphisms
 
-Basic constructors, simp, and intertwining lemmas for `LieHom`, `LieEquiv`, and `LinearEquiv`:
-construction of `LieEquiv` from mutually inverse `LieHom`s (`LieEquiv.ofLieHoms`), composition of
-intertwining homomorphisms, and intertwining of inverse equivalences on Lie algebras and bracket
-actions (`LieEquiv.symm_intertwines`, `LinearEquiv.symm_lie_eq_of_lie_eq`), the group structure
-on Lie automorphisms (`LieEquiv.automorphismGroup`), the transport `e ∘ θ ∘ e⁻¹` of automorphisms
-along an isomorphism as a group isomorphism (`LieEquiv.conj`), the conjugate `φ ∘ τ ∘ φ⁻¹` of a
-semilinear map by a Lie automorphism (`LieEquiv.conjSemilinear`), and the restriction of a Lie
-homomorphism to Lie subalgebras or Lie ideals it maps into each other (`LieHom.restrict`,
-`LieHom.restrictIdeal`).
+Basic constructors, simp, and intertwining lemmas for {name}`LieHom`, {name}`LieEquiv`, and
+{name}`LinearEquiv`: construction of {name}`LieEquiv` from mutually inverse {name}`LieHom`s
+({forward}`LieEquiv.ofLieHoms`), composition of intertwining homomorphisms, and intertwining of
+inverse equivalences on Lie algebras and bracket actions ({forward}`LieEquiv.symm_intertwines`,
+{forward}`LinearEquiv.symm_lie_eq_of_lie_eq`), the group structure on Lie automorphisms
+({forward}`LieEquiv.automorphismGroup`), the transport $`e \circ \theta \circ e^{-1}` of
+automorphisms along an isomorphism as a group isomorphism ({forward}`LieEquiv.conj`), the conjugate
+$`\varphi \circ \tau \circ \varphi^{-1}` of a semilinear map by a Lie automorphism
+({forward}`LieEquiv.conjSemilinear`), and the restriction of a Lie homomorphism to Lie subalgebras
+or Lie ideals it maps into each other ({forward}`LieHom.restrict`, {forward}`LieHom.restrictIdeal`).
 -/
 
 public section
@@ -42,7 +46,7 @@ end LieHom
 
 namespace LieEquiv
 
-/-- Construct a `LieEquiv` from two mutually inverse `LieHom`s. -/
+/-- Construct a {name}`LieEquiv` from two mutually inverse {name}`LieHom`s. -/
 def ofLieHoms (f : L →ₗ⁅R⁆ M) (g : M →ₗ⁅R⁆ L)
     (h₁ : g.comp f = LieHom.id) (h₂ : f.comp g = LieHom.id) : L ≃ₗ⁅R⁆ M where
   toLieHom := f
@@ -78,8 +82,9 @@ theorem trans_intertwines (e₁ : L ≃ₗ⁅R⁆ M) (e₂ : M ≃ₗ⁅R⁆ N)
 
 section Automorphisms
 
-/-- The Lie automorphisms of `L` form a group under composition, with `f * g = g.trans f` as for
-Mathlib's `LinearEquiv.automorphismGroup`. -/
+/-- The Lie automorphisms of {lean}`L` form a group under composition, with
+{lean}`∀ f g : L ≃ₗ⁅R⁆ L, f * g = g.trans f` as for Mathlib's {name}`LinearEquiv.automorphismGroup`.
+-/
 instance automorphismGroup : Group (L ≃ₗ⁅R⁆ L) where
   mul f g := g.trans f
   one := 1
@@ -89,10 +94,10 @@ instance automorphismGroup : Group (L ≃ₗ⁅R⁆ L) where
   one_mul _ := ext fun _ ↦ rfl
   inv_mul_cancel f := ext f.left_inv
 
-/-- The identity Lie automorphism is `LieEquiv.refl`. -/
+/-- The identity Lie automorphism is {name}`LieEquiv.refl`. -/
 theorem one_eq_refl : (1 : L ≃ₗ⁅R⁆ L) = refl := rfl
 
-/-- The product `f * g` applies `g` first, then `f`. -/
+/-- The product $`f \cdot g` applies {lean}`g` first, then {lean}`f`. -/
 theorem mul_eq_trans (f g : L ≃ₗ⁅R⁆ L) : f * g = g.trans f := rfl
 
 /-- The inverse of a Lie automorphism is its symmetric equivalence. -/
@@ -111,14 +116,14 @@ def toLinearEquivMonoidHom : (L ≃ₗ⁅R⁆ L) →* (L ≃ₗ[R] L) where
   map_one' := rfl
   map_mul' _ _ := rfl
 
-/-- `toLinearEquivMonoidHom` forgets the bracket. -/
+/-- {name}`toLinearEquivMonoidHom` forgets the bracket. -/
 @[simp]
 theorem toLinearEquivMonoidHom_apply (e : L ≃ₗ⁅R⁆ L) :
     toLinearEquivMonoidHom e = e.toLinearEquiv :=
   (rfl)
 
-/-- The transport `θ ↦ e ∘ θ ∘ e⁻¹` of automorphisms of `L` along an isomorphism `e : L ≃ M`, as a
-group isomorphism. -/
+/-- The transport $`\theta \mapsto e \circ \theta \circ e^{-1}` of automorphisms of {lean}`L` along
+an isomorphism $`e : L \simeq M`, as a group isomorphism. -/
 def conj (e : L ≃ₗ⁅R⁆ M) : (L ≃ₗ⁅R⁆ L) ≃* (M ≃ₗ⁅R⁆ M) where
   toFun θ := (e.symm.trans θ).trans e
   invFun θ := (e.trans θ).trans e.symm
@@ -132,7 +137,7 @@ end Automorphisms
 theorem conj_apply (e : L ≃ₗ⁅R⁆ M) (θ : L ≃ₗ⁅R⁆ L) (x : M) : e.conj θ x = e (θ (e.symm x)) :=
   (rfl)
 
-/-- Transporting along `e` and then along `e⁻¹` gives back `θ`. -/
+/-- Transporting along {lean}`e` and then along $`e^{-1}` gives back {lean}`θ`. -/
 @[simp]
 theorem symm_conj_conj (e : L ≃ₗ⁅R⁆ M) (θ : L ≃ₗ⁅R⁆ L) : e.symm.conj (e.conj θ) = θ :=
   LieEquiv.ext fun x ↦ by simp
@@ -146,12 +151,14 @@ section ConjSemilinear
 
 variable {σ : R →+* R}
 
-/-- The conjugate `φ ∘ τ ∘ φ⁻¹` of a `σ`-semilinear map `τ` by a Lie automorphism `φ`, that is,
-Mathlib's semilinear `LinearEquiv.arrowCongr` of `φ` with itself applied to `τ`. -/
+/-- The conjugate $`\varphi \circ \tau \circ \varphi^{-1}` of a {lean}`σ`-semilinear map {lean}`τ`
+by a Lie automorphism {lean}`φ`, that is, Mathlib's semilinear {name}`LinearEquiv.arrowCongr` of
+{lean}`φ` with itself applied to {lean}`τ`. -/
 def conjSemilinear (φ : M ≃ₗ⁅R⁆ M) (τ : M →ₛₗ[σ] M) : M →ₛₗ[σ] M :=
   φ.toLinearEquiv.arrowCongr φ.toLinearEquiv τ
 
-/-- The conjugate `φ ∘ τ ∘ φ⁻¹` applied to `x` is `φ (τ (φ⁻¹ x))`. -/
+/-- The conjugate $`\varphi \circ \tau \circ \varphi^{-1}` applied to {lean}`x` is
+{lean}`φ (τ (φ⁻¹ x))`. -/
 @[simp]
 theorem conjSemilinear_apply (φ : M ≃ₗ⁅R⁆ M) (τ : M →ₛₗ[σ] M) (x : M) :
     φ.conjSemilinear τ x = φ (τ (φ.symm x)) :=
@@ -163,8 +170,8 @@ end LieEquiv
 
 namespace LinearEquiv
 
-/-- If a linear equivalence `e` intertwines two bracket actions along a Lie equivalence `φ`, then
-`e.symm` intertwines them along `φ.symm`. -/
+/-- If a linear equivalence {lean}`e` intertwines two bracket actions along a Lie equivalence
+{lean}`φ`, then {lean}`e.symm` intertwines them along {lean}`φ.symm`. -/
 theorem symm_lie_eq_of_lie_eq {L' M₀ M₀' : Type*}
     [LieRing L'] [LieAlgebra R L']
     [AddCommMonoid M₀] [Module R M₀] [Bracket L M₀]
@@ -180,8 +187,9 @@ namespace LieHom
 
 variable (f : L →ₗ⁅R⁆ M)
 
-/-- The restriction of a Lie homomorphism `f` to Lie subalgebras `S` and `T` with `f(S) ⊆ T`, as
-a Lie homomorphism `S → T`. Its linear map is `LinearMap.restrict`. -/
+/-- The restriction of a Lie homomorphism {lean}`f` to Lie subalgebras {lean}`S` and {lean}`T` with
+$`f(S) \subseteq T`, as a Lie homomorphism $`S \to T`. Its linear map is {name}`LinearMap.restrict`.
+-/
 def restrict {S : LieSubalgebra R L} {T : LieSubalgebra R M} (hf : ∀ x ∈ S, f x ∈ T) :
     S →ₗ⁅R⁆ T :=
   { (f : L →ₗ[R] M).restrict (p := S.toSubmodule) (q := T.toSubmodule) hf with
@@ -192,14 +200,16 @@ theorem coe_restrict_apply {S : LieSubalgebra R L} {T : LieSubalgebra R M}
     (hf : ∀ x ∈ S, f x ∈ T) (x : S) : (f.restrict hf x : M) = f x :=
   (rfl)
 
-/-- The restriction of `f`, followed by the inclusion of `T`, is `f` on `S`. -/
+/-- The restriction of {lean}`f`, followed by the inclusion of {lean}`T`, is {lean}`f` on {lean}`S`.
+-/
 @[simp]
 theorem incl_comp_restrict {S : LieSubalgebra R L} {T : LieSubalgebra R M}
     (hf : ∀ x ∈ S, f x ∈ T) : T.incl.comp (f.restrict hf) = f.comp S.incl :=
   LieHom.ext fun _ ↦ (rfl)
 
-/-- The restriction of a Lie homomorphism `f` to Lie ideals `J` and `J'` with `f(J) ⊆ J'`, as a Lie
-homomorphism `J → J'`: `LieHom.restrict` for the underlying Lie subalgebras. -/
+/-- The restriction of a Lie homomorphism {lean}`f` to Lie ideals {lean}`J` and {lean}`J'` with
+$`f(J) \subseteq J'`, as a Lie homomorphism $`J \to J'`: {name}`LieHom.restrict` for the underlying
+Lie subalgebras. -/
 def restrictIdeal {J : LieIdeal R L} {J' : LieIdeal R M} (hf : ∀ x ∈ J, f x ∈ J') :
     J →ₗ⁅R⁆ J' :=
   f.restrict (S := J) (T := J') hf
@@ -209,7 +219,8 @@ theorem coe_restrictIdeal_apply {J : LieIdeal R L} {J' : LieIdeal R M}
     (hf : ∀ x ∈ J, f x ∈ J') (x : J) : (f.restrictIdeal hf x : M) = f x :=
   (rfl)
 
-/-- The restriction of `f` to ideals, followed by the inclusion of `J'`, is `f` on `J`. -/
+/-- The restriction of {lean}`f` to ideals, followed by the inclusion of {lean}`J'`, is {lean}`f` on
+{lean}`J`. -/
 @[simp]
 theorem incl_comp_restrictIdeal {J : LieIdeal R L} {J' : LieIdeal R M}
     (hf : ∀ x ∈ J, f x ∈ J') : J'.incl.comp (f.restrictIdeal hf) = f.comp J.incl :=

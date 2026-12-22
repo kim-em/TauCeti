@@ -9,34 +9,40 @@ public import TauCeti.Algebra.Lie.Current.CentralExtension
 public import TauCeti.Algebra.Lie.Current.ContinuousCohomology
 public import TauCeti.Algebra.Lie.Current.CoordinateAction
 public import TauCeti.Algebra.Lie.Extension.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The residue central extension as a topological Lie algebra
 
-For an invariant symmetric bilinear form `Φ` on a Lie algebra `L` over a commutative ring `R`, the
-residue central extension `ĝ = L((t)) ⊕ R K` is Mathlib's `LieAlgebra.ofTwoCocycle` of the residue
-cocycle `TauCeti.CurrentAlgebra.twoCocycleOfBilinear`. It carries the topology of
-`TauCeti.Algebra.Lie.Extension.Topology`: the product of the order topology of the formal currents
-and the discrete topology of the central line `R K`. No topology on `R` is used.
+For an invariant symmetric bilinear form $`\Phi` on a Lie algebra $`L` over a commutative ring $`R`,
+the residue central extension $`\hat{g} = L((t)) \oplus R K` is Mathlib's
+{name}`LieAlgebra.ofTwoCocycle` of the residue cocycle
+{name}`TauCeti.CurrentAlgebra.twoCocycleOfBilinear`. It carries the topology of
+{module}`TauCeti.Algebra.Lie.Extension.Topology`: the product of the order topology of the formal
+currents and the discrete topology of the central line $`R K`. No topology on $`R` is used.
 
-From the general theory of that file, the projection `ĝ → L((t))` is a continuous open quotient
-map, the section `u ↦ (u, 0)` is a continuous linear open embedding whose image meets the central
-kernel `R K` of the projection only in zero, this kernel is discrete, and `ĝ` is Hausdorff when
-`L` is a free module. This file adds the properties specific to residue extensions:
+From the general theory of that file, the projection $`\hat{g} \to L((t))` is a continuous open
+quotient map, the section $`u \mapsto (u, 0)` is a continuous linear open embedding whose image
+meets the central kernel $`R K` of the projection only in zero, this kernel is discrete, and
+{forward_lean}`ĝ` is Hausdorff when $`L` is a free module. This file adds the properties specific to
+residue extensions:
 
-* the bracket of `ĝ` is jointly continuous, because the bracket of formal currents and the residue
-  cocycle are continuous (`TauCeti.CurrentAlgebra.continuous_lie_residueExtension`);
+* the bracket of {forward_lean}`ĝ` is jointly continuous, because the bracket of formal currents and
+  the residue cocycle are continuous
+  ({forward}`TauCeti.CurrentAlgebra.continuous_lie_residueExtension`);
 * the residue extension of the polynomial loop algebra has dense image
-  (`TauCeti.CurrentAlgebra.denseRange_ofLoopExtension`);
-* level rescaling `K ↦ r • K` and the lifts of formal coordinate changes are continuous, so the
-  level isomorphisms and the coordinate automorphisms are homeomorphisms.
+  ({forward}`TauCeti.CurrentAlgebra.denseRange_ofLoopExtension`);
+* level rescaling $`K \mapsto r \cdot K` and the lifts of formal coordinate changes are continuous,
+  so the level isomorphisms and the coordinate automorphisms are homeomorphisms.
 
-The form uses Mathlib's residue convention `Res(f dg) Φ(x, y)`; the affine convention with level
-form `κ` is the case `Φ = -κ`.
+The form uses Mathlib's residue convention $`\operatorname{Res}(f dg) \Phi(x, y)`; the affine
+convention with level form $`\kappa` is the case $`\Phi = -\kappa`.
 
 ## References
 
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, §1.3, for the topology of the affine
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, §1.3, for the topology of the affine
   central extension of the formal loop algebra.
 -/
 
@@ -63,7 +69,7 @@ variable (Φ : LinearMap.BilinForm R L) (hΦ : Φ.lieInvariant L) (hΦs : Φ.IsS
 
 local notation "c" => twoCocycleOfBilinear R L Φ hΦ hΦs
 
-/-- **The residue central extension is a topological Lie algebra.** Its bracket is jointly
+/-- *The residue central extension is a topological Lie algebra.* Its bracket is jointly
 continuous. -/
 theorem continuous_lie_residueExtension :
     Continuous fun p : ofTwoCocycle c × ofTwoCocycle c ↦ ⁅p.1, p.2⁆ :=
@@ -79,20 +85,21 @@ section Level
 variable {Φ Ψ : LinearMap.BilinForm R L} (hΦ : Φ.lieInvariant L) (hΦs : Φ.IsSymm)
   (hΨ : Ψ.lieInvariant L) (hΨs : Ψ.IsSymm)
 
-/-- Level rescaling `K ↦ r • K` is continuous. -/
+/-- Level rescaling $`K \mapsto r \cdot K` is continuous. -/
 theorem continuous_levelHom {r : R} (h : Ψ = r • Φ) :
     Continuous (levelHom hΦ hΦs hΨ hΨs h) := by
   refine ofTwoCocycle.continuous_iff.mpr ⟨?_, ?_⟩
   · simpa using ofTwoCocycle.continuous_ofProd_symm_fst _
   · simpa [Function.comp_def] using (ofTwoCocycle.isLocallyConstant_snd _).comp (r • ·)
 
-/-- For a unit `u`, the level isomorphism `K ↦ u • K` is continuous. -/
+/-- For a unit {lean}`u`, the level isomorphism $`K \mapsto u \cdot K` is continuous. -/
 theorem continuous_levelEquiv {u : Rˣ} (h : Ψ = (u : R) • Φ) :
     Continuous (levelEquiv hΦ hΦs hΨ hΨs h) := by
   rw [← LieEquiv.coe_toLieHom, toLieHom_levelEquiv]
   exact continuous_levelHom hΦ hΦs hΨ hΨs h
 
-/-- For a unit `u`, the inverse `K ↦ u⁻¹ • K` of the level isomorphism is continuous. -/
+/-- For a unit {lean}`u`, the inverse $`K \mapsto u^{-1} \cdot K` of the level isomorphism is
+continuous. -/
 theorem continuous_levelEquiv_symm {u : Rˣ} (h : Ψ = (u : R) • Φ) :
     Continuous (levelEquiv hΦ hΦs hΨ hΨs h).symm := by
   have hv (w : ofTwoCocycle (twoCocycleOfBilinear R L Ψ hΨ hΨs)) :

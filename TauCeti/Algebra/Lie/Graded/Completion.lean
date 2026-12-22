@@ -10,27 +10,34 @@ public import TauCeti.Algebra.Lie.Graded.Truncation
 public import TauCeti.Algebra.PositiveDegrees.Completion
 public import Mathlib.Algebra.Lie.TransferInstance
 
+set_option doc.verso true
+
 /-!
 # The convolution Lie algebra of homogeneous products
 
 For a positively graded Lie algebra, arbitrary families of homogeneous elements
-carry the convolution bracket: its degree-`n` coefficient is the sum of brackets
-over all allowed pairs of degrees adding to `n`. Positive degree data make this
+carry the convolution bracket: its degree-$`n` coefficient is the sum of brackets
+over all allowed pairs of degrees adding to $`n`. Positive degree data make this
 sum finite. The coefficient comparison identifies this Lie algebra with the
 compatible-family degree completion, without a basis or dimension hypothesis.
 
-Use `letI := d.lieRingPi ℒ` and `letI := d.lieAlgebraPi ℒ` to equip the product
+Use {tactic}`letI := d.lieRingPi ℒ` and {tactic}`letI := d.lieAlgebraPi ℒ` to equip the product
 with this structure. These are explicit choices because the positive degree data
 are not determined by the type of the product.
 
 The linear comparison and its finite-cutoff reconstruction are
-`TauCeti.PositiveDegrees.completionEquivPi`. The verification of the Lie identities
-uses the quotient-wise bracket on `LieIdeal.completion` and Mathlib's transport
-constructors `AddEquiv.lieRing` and `LinearEquiv.lieAlgebra`.
+{name}`TauCeti.PositiveDegrees.completionEquivPi`. The verification of the Lie identities
+uses the quotient-wise bracket on {name}`LieIdeal.completion` and Mathlib's transport
+constructors {name}`AddEquiv.lieRing` and {name}`LinearEquiv.lieAlgebra`.
 
-Adapted from `Mei/Algebra/Lie/Graded/{Completion,Product}.lean` in
-[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` (Apache 2.0).
+Adapted from
+[Mei/Algebra/Lie/Graded/Completion.lean](https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/Algebra/Lie/Graded/Completion.lean)
+and
+[Mei/Algebra/Lie/Graded/Product.lean](https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/Algebra/Lie/Graded/Product.lean)
+in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] (Apache 2.0).
+
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section

@@ -11,23 +11,25 @@ public import TauCeti.RingTheory.LaurentSeries.Lattice
 
 import Mathlib.Topology.UniformSpace.CompleteSeparated
 
+set_option doc.verso true
+
 /-!
 # Tensor currents and their coefficientwise completion
 
-The canonical map from tensor currents `R((t)) ⊗[R] V` to `V`-valued Laurent series
+The canonical map from tensor currents $`R((t)) \otimes_{R} V` to $`V`-valued Laurent series
 preserves the order filtration. For free coefficients it is a uniform embedding, and its
 image is dense because it contains all Laurent monomials. The target is Hausdorff and complete
-even when `V` is not finitely generated.
+even when $`V` is not finitely generated.
 
 Consequently, over a nontrivial commutative ring with free coefficients, the order topology
-on tensor currents is complete exactly when `V` is finitely generated. Over a field this says
+on tensor currents is complete exactly when $`V` is finitely generated. Over a field this says
 that tensor currents are complete exactly in finite dimension. The obstruction in infinite
 dimension is not a missing lower bound on the exponents: a tensor has all its coefficients
 in one finitely generated submodule, whereas a general vector-valued Laurent series need not.
 
 ## References
 
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, §1.3.1, for the topology on
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, §1.3.1, for the topology on
   tensor currents and the finite-dimensional comparison with vector-valued Laurent series.
 -/
 

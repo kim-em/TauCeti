@@ -6,25 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Lie.Semisimple.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isotypic Lie modules
 
-This file defines isotypy for Lie modules over a commutative ring. It is the Lie-module analogue
-of Mathlib's module-theoretic `IsIsotypicOfType`, `IsIsotypic`, and `isotypicComponent` interface.
-The definitions here do not depend on a universal enveloping algebra; the comparison with
-Mathlib's module-theoretic interface lives in
-`TauCeti.Algebra.Lie.UniversalEnveloping.Isotypic`.
+This file defines isotypy for Lie modules over a commutative ring. It is the Lie-module analogue of
+Mathlib's module-theoretic {forward (full := LieModule.IsIsotypicOfType)}`IsIsotypicOfType`,
+{forward (full := LieModule.IsIsotypic)}`IsIsotypic`, and
+{forward (full := LieModule.isotypicComponent)}`isotypicComponent` interface. The definitions here
+do not depend on a universal enveloping algebra; the comparison with Mathlib's module-theoretic
+interface lives in {module -checked}`TauCeti.Algebra.Lie.UniversalEnveloping.Isotypic`.
 
 ## Main definitions
 
-* `LieModule.IsIsotypicOfType` and `LieModule.IsIsotypic`: Lie-module isotypy.
-* `LieModule.isotypicComponent`: the sum of Lie submodules equivalent to a fixed type.
+* {forward}`LieModule.IsIsotypicOfType` and {forward}`LieModule.IsIsotypic`: Lie-module isotypy.
+* {forward}`LieModule.isotypicComponent`: the sum of Lie submodules equivalent to a fixed type.
 
 ## References
 
-* `Mathlib/RingTheory/SimpleModule/Isotypic.lean` (Junyan Xu): the module-theoretic definitions
-  and proof pattern ported here to Lie submodules and Lie-module equivalences.
+* {module -checked}`Mathlib.RingTheory.SimpleModule.Isotypic` (Junyan Xu): the module-theoretic
+  definitions and proof pattern ported here to Lie submodules and Lie-module equivalences.
 -/
 
 public section
@@ -37,8 +41,8 @@ variable (R : Type u) (L : Type v) (M : Type w)
 variable [CommRing R] [LieRing L]
 variable [AddCommGroup M] [Module R M] [LieRingModule L M]
 
-/-- A Lie module `M` is isotypic of type `S` if every irreducible Lie submodule of `M` is
-equivalent to `S`. -/
+/-- A Lie module {lean}`M` is isotypic of type {lean}`S` if every irreducible Lie submodule of
+{lean}`M` is equivalent to {lean}`S`. -/
 def IsIsotypicOfType (S : Type*) [AddCommGroup S] [Module R S]
     [LieRingModule L S] : Prop :=
   ∀ (P : LieSubmodule R L M) [IsIrreducible R L P], Nonempty (P ≃ₗ⁅R,L⁆ S)
@@ -72,8 +76,8 @@ theorem IsIsotypicOfType.isIsotypic {S : Type*} [AddCommGroup S] [Module R S]
 
 variable (R L M)
 
-/-- The Lie isotypic component of type `S`, defined as the sum of all Lie submodules equivalent
-to `S`. -/
+/-- The Lie isotypic component of type {lean}`S`, defined as the sum of all Lie submodules
+equivalent to {lean}`S`. -/
 noncomputable def isotypicComponent (S : Type*) [AddCommGroup S] [Module R S]
     [LieRingModule L S] : LieSubmodule R L M :=
   sSup {P | Nonempty (P ≃ₗ⁅R,L⁆ S)}
@@ -85,8 +89,8 @@ theorem isotypicComponent_def (S : Type*) [AddCommGroup S] [Module R S]
       sSup {P : LieSubmodule R L M | Nonempty (P ≃ₗ⁅R,L⁆ S)} :=
   (rfl)
 
-/-- The Lie isotypic component is below `N` exactly when every submodule equivalent to its type is
-below `N`. -/
+/-- The Lie isotypic component is below {lean}`N` exactly when every submodule equivalent to its
+type is below {lean}`N`. -/
 @[simp]
 theorem isotypicComponent_le_iff (S : Type*) [AddCommGroup S] [Module R S]
     [LieRingModule L S] (N : LieSubmodule R L M) :
@@ -111,7 +115,8 @@ variable {R : Type u} {L : Type v} {M : Type w}
 variable [CommRing R] [LieRing L]
 variable [AddCommGroup M] [Module R M] [LieRingModule L M]
 
-/-- A Lie submodule equivalent to `S` is contained in the Lie isotypic component of type `S`. -/
+/-- A Lie submodule equivalent to {lean}`S` is contained in the Lie isotypic component of type
+{lean}`S`. -/
 theorem le_isotypicComponent_of_equiv (P : LieSubmodule R L M)
     {S : Type*} [AddCommGroup S] [Module R S] [LieRingModule L S]
     (h : Nonempty (P ≃ₗ⁅R,L⁆ S)) :

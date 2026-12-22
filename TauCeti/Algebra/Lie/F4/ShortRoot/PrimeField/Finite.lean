@@ -9,17 +9,18 @@ public import TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.QuotientSpecialIsogeny
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.BaseChange
 public import TauCeti.RingTheory.RingHom.Power
 
+set_option doc.verso true
+
 /-!
 # Finiteness of the exceptional F4 endomorphism
 
-The represented-quotient endomorphism of the short-root carrier over `𝔽₂` is finite, has a
-finite scheme-theoretic kernel, and induces an involution on the prime spectrum of its
-coordinate ring. In particular its map on the underlying scheme points is bijective. These
-facts follow from the existing quadratic Frobenius-square identity; faithful flatness is
-a separate question.
+The represented-quotient endomorphism of the short-root carrier over $`\mathbb{F}_2` is finite, has
+a finite scheme-theoretic kernel, and induces an involution on the prime spectrum of its coordinate
+ring. In particular its map on the underlying scheme points is bijective. These facts follow from
+the existing quadratic Frobenius-square identity; faithful flatness is a separate question.
 
 The coordinate map and its square identity are constructed in
-`TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.QuotientSpecialIsogeny`.
+{module}`TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.QuotientSpecialIsogeny`.
 -/
 
 public section
@@ -41,7 +42,8 @@ theorem finite_quotientIsogeny : quotientIsogeny.hom.toAlgHom.Finite :=
   quotientIsogeny.hom.toAlgHom.finite_of_comp_eq_pow (by decide)
     quotientIsogeny_apply_apply
 
-/-- The scheme-theoretic kernel of the exceptional F4 endomorphism is finite over `𝔽₂`. -/
+/-- The scheme-theoretic kernel of the exceptional F4 endomorphism is finite over $`\mathbb{F}_2`.
+-/
 instance moduleFinite_quotient_kernel_quotientIsogeny :
     Module.Finite (ZMod 2)
       (CommHopfAlgCat.quotient (GeneralLinear.coordinateHopfAlgebra (ZMod 2) 26)

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Lie.F4.ShortRoot.Weyl.Basic
 public import Mathlib.GroupTheory.Coxeter.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Braid relations for the short-root F₄ Weyl representatives
@@ -17,18 +20,18 @@ relations justify changing Weyl words by braid moves when transporting root subg
 They do not identify the carrier with the pinned simply connected group scheme.
 
 The proof uses the root matrices and divided squares of
-`TauCeti.Algebra.Lie.F4.ShortRoot.Basic`, followed by change of coefficients.
+{module}`TauCeti.Algebra.Lie.F4.ShortRoot.Basic`, followed by change of coefficients.
 
 The matrices of the simple Weyl representatives are recorded by the tables
-`TauCeti.F4ShortRoot.weylTarget` and `TauCeti.F4ShortRoot.weylCoeff`, and
-`TauCeti.F4ShortRoot.coe_simpleWeylPoint_apply` and
-`TauCeti.F4ShortRoot.vecMul_coe_simpleWeylPoint` read them over every commutative ring, entry by
-entry and row by row.
+{forward}`TauCeti.F4ShortRoot.weylTarget` and {forward}`TauCeti.F4ShortRoot.weylCoeff`, and
+{forward}`TauCeti.F4ShortRoot.coe_simpleWeylPoint_apply` and
+{forward}`TauCeti.F4ShortRoot.vecMul_coe_simpleWeylPoint` read them over every commutative ring,
+entry by entry and row by row.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
-* R. W. Carter, *Simple Groups of Lie Type*, §6.4.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
+* R. W. Carter, _Simple Groups of Lie Type_, §6.4.
 -/
 
 public section
@@ -37,19 +40,19 @@ open scoped Matrix
 
 namespace TauCeti.F4ShortRoot
 
-/-- The column `b` of the matrix of the simple Weyl representative `nᵢ` has the entry
-`weylCoeff i b` in its row `weylTarget i b`. This is the only nonzero entry of the column, except
-in one column of the two-dimensional zero-weight block for each of the two short nodes, where
-there is one further entry; see `coe_simpleWeylPoint_apply`. -/
+/-- The column $`b` of the matrix of the simple Weyl representative $`n_i` has the entry
+{forward_lean}`weylCoeff i b` in its row {forward_lean}`weylTarget i b`. This is the only nonzero
+entry of the column, except in one column of the two-dimensional zero-weight block for each of the
+two short nodes, where there is one further entry; see {forward}`coe_simpleWeylPoint_apply`. -/
 @[expose] def weylTarget : Fin 4 → Fin 26 → Fin 26 := ![
   ![0, 1, 2, 4, 3, 6, 5, 9, 8, 7, 10, 11, 12, 13, 14, 15, 18, 17, 16, 20, 19, 22, 21, 23, 24, 25],
   ![0, 1, 3, 2, 4, 5, 8, 7, 6, 11, 10, 9, 12, 13, 16, 15, 14, 19, 18, 17, 20, 21, 23, 22, 24, 25],
   ![0, 2, 1, 5, 6, 3, 4, 7, 10, 9, 8, 14, 12, 12, 11, 17, 16, 15, 18, 21, 22, 19, 20, 24, 23, 25],
   ![1, 0, 2, 3, 4, 7, 9, 5, 11, 6, 15, 8, 12, 13, 17, 10, 19, 14, 20, 16, 18, 21, 22, 23, 25, 24]]
 
-/-- The sign `weylCoeff i b`, equal to `1` or `-1`, is the entry of the matrix of the simple Weyl
-representative `nᵢ` in row `weylTarget i b` of its column `b`; see
-`coe_simpleWeylPoint_apply`. -/
+/-- The sign {forward_lean}`weylCoeff i b`, equal to $`1` or $`-1`, is the entry of the matrix of
+the simple Weyl representative $`n_i` in row {forward_lean}`weylTarget i b` of its column $`b`; see
+{forward}`coe_simpleWeylPoint_apply`. -/
 @[expose] def weylCoeff : Fin 4 → Fin 26 → ℤ := ![
   ![1, 1, 1, -1, 1, -1, 1, -1, 1, 1, 1, 1, 1, 1, 1, 1, -1, 1, 1, -1, 1, -1, 1, 1, 1, 1],
   ![1, 1, -1, 1, 1, 1, -1, 1, 1, -1, 1, 1, 1, 1, -1, 1, 1, -1, 1, 1, 1, 1, -1, 1, 1, 1],
@@ -181,10 +184,10 @@ private theorem coe_simpleWeylPoint_eq_map_weylMatrix (i : Fin 4) (A : Type*) [C
     GeneralLinear.IntegralPointsPresentation.coe_map_apply, coe_simpleWeylPoint_int,
     Matrix.map_apply, eq_intCast]
 
-/-- The entries of the simple Weyl representative `nᵢ` over every commutative ring. Its column
-`b` has the entry `weylCoeff i b` in row `weylTarget i b`. The only further entries lie in the
-two-dimensional zero-weight block, for the two short nodes: `n₂` has the entry `1` at `(13, 13)`
-and `n₃` has the entry `-1` at `(13, 12)`. -/
+/-- The entries of the simple Weyl representative $`n_i` over every commutative ring. Its column
+{lean}`b` has the entry {lean}`weylCoeff i b` in row {lean}`weylTarget i b`. The only further
+entries lie in the two-dimensional zero-weight block, for the two short nodes: $`n_2` has the entry
+$`1` at $`(13, 13)` and $`n_3` has the entry $`-1` at $`(13, 12)`. -/
 theorem coe_simpleWeylPoint_apply (i : Fin 4) (A : Type*) [CommRing A] (a b : Fin 26) :
     ((simpleWeylPoint i A : Matrix.GeneralLinearGroup (Fin 26) A) :
         Matrix (Fin 26) (Fin 26) A) a b =
@@ -193,11 +196,11 @@ theorem coe_simpleWeylPoint_apply (i : Fin 4) (A : Type*) [CommRing A] (a b : Fi
   simp only [coe_simpleWeylPoint_eq_map_weylMatrix, weylMatrix, Matrix.map_apply, Matrix.of_apply,
     Int.cast_add, Int.cast_ite, Int.cast_zero, Int.cast_one, Int.cast_neg]
 
-/-- Multiplying a row vector by the simple Weyl representative `nᵢ`, over every commutative
-ring: the coordinate `b` of the product reads the coordinate `weylTarget i b` with the sign
-`weylCoeff i b`, and the coordinate `13` for the two columns of the zero-weight block in which
-the representatives of the short nodes are not monomial. Row-by-row evaluations of words in the
-Weyl representatives rewrite with this rule. -/
+/-- Multiplying a row vector by the simple Weyl representative $`n_i`, over every commutative ring:
+the coordinate $`b` of the product reads the coordinate {forward_lean}`weylTarget i b` with the sign
+{forward_lean}`weylCoeff i b`, and the coordinate $`13` for the two columns of the zero-weight block
+in which the representatives of the short nodes are not monomial. Row-by-row evaluations of words in
+the Weyl representatives rewrite with this rule. -/
 theorem vecMul_coe_simpleWeylPoint (i : Fin 4) (A : Type*) [CommRing A] (v : Fin 26 → A) :
     v ᵥ* ((simpleWeylPoint i A : Matrix.GeneralLinearGroup (Fin 26) A) :
         Matrix (Fin 26) (Fin 26) A) =

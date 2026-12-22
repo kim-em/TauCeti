@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Lie.E6.Minuscule.CubicForm
 public import TauCeti.Algebra.Lie.E6.Minuscule.GroupScheme
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Cubic invariance under the generators of the minuscule E₆ carrier
 
@@ -21,7 +23,7 @@ rational points of a finite field.
 Infinitesimal invariance alone would not justify these assertions in small characteristic.
 Here the root matrices are linear in their parameter. Terms involving two or three root moves
 vanish by the minuscule weight bounds, while the linear term is the integral derivation identity
-proved in `TauCeti.E6Minuscule.cubicForm_raising_invariant` and its lowering counterpart.
+proved in {name}`TauCeti.E6Minuscule.cubicForm_raising_invariant` and its lowering counterpart.
 
 These generator equations are inputs to identifying the carrier as a subgroup of the cubic
 stabilizer, and thereby recognizing its diagonal intersection. This file does not assert
@@ -29,11 +31,11 @@ preservation by every point of the scheme-theoretic closure of the generators.
 
 ## References
 
-* T. A. Springer and F. D. Veldkamp, *Octonions, Jordan Algebras and Exceptional Groups*,
+* T. A. Springer and F. D. Veldkamp, _Octonions, Jordan Algebras and Exceptional Groups_,
   Chapters 5 and 7.
-* M. Aschbacher, *The 27-dimensional module for E6. I*, Invent. Math. **89** (1987), 159–195.
+* M. Aschbacher, _The 27-dimensional module for E6. I_, Invent. Math. *89* (1987), 159–195.
 * The weight argument parallels the second-order vanishing argument in
-  `TauCeti.Algebra.Lie.E6.DoubledMinuscule.CrossProduct`.
+  {module -checked}`TauCeti.Algebra.Lie.E6.DoubledMinuscule.CrossProduct`.
 -/
 
 public section

@@ -13,52 +13,63 @@ import TauCeti.Algebra.Lie.BaseChange.Hom
 import TauCeti.Algebra.Lie.Graded.Sign
 import TauCeti.Algebra.Lie.Presentation.Serre.Triangular
 import TauCeti.Algebra.Lie.Subalgebra.Automorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Triangular decomposition and Chevalley involution of a Kac–Moody presentation
 
-Let `A` be a square matrix of integers and `R` a realization of `A` over a field `K`, with
-presented Lie algebra `TauCeti.KacMoody.PresentedLieAlgebra R`. Over an arbitrary field `K` and for
-an arbitrary integer matrix `A`, this file defines the positive, negative, and Cartan Lie
-subalgebras `n⁺`, `n⁻`, and `𝔥`, constructs the involutive Chevalley automorphism exchanging `n⁺`
-and `n⁻`, proves local nilpotence of `ad eᵢ` and `ad fᵢ`, and establishes the direct-sum triangular
-decomposition `𝔤 = n⁻ ⊕ 𝔥 ⊕ n⁺` together with the intersection formula
-`⁅𝔤, 𝔤⁆ ∩ 𝔥 = cartanElement '' R.corootSpan` via the principal `ℤ`-grading into
-`LieAlgebra.loopAlgebra K ℤ (PresentedLieAlgebra R)`.
+Let $`A` be a square matrix of integers and $`R` a realization of $`A` over a field $`K`, with
+presented Lie algebra {name}`TauCeti.KacMoody.PresentedLieAlgebra` of $`R`. Over an arbitrary field
+$`K` and for an arbitrary integer matrix $`A`, this file defines the positive, negative, and Cartan
+Lie subalgebras $`n^+`, $`n^-`, and $`\mathfrak{h}`, constructs the involutive Chevalley
+automorphism exchanging $`n^+` and $`n^-`, proves local nilpotence of $`ad e_i` and $`ad f_i`, and
+establishes the direct-sum triangular decomposition
+$`\mathfrak{g} = n^- \oplus \mathfrak{h} \oplus n^+` together with the intersection formula
+$`[\mathfrak{g}, \mathfrak{g}] \cap \mathfrak{h} = \operatorname{cartanElement}(R)(\operatorname{corootSpan}(R))`
+via the principal $`\mathbb{Z}`-grading into `LieAlgebra.loopAlgebra K ℤ (PresentedLieAlgebra R)`.
 
-The Chevalley involution construction closely follows `serreChevalleyInvolution` in
-`TauCeti/Algebra/Lie/Presentation/Serre/Automorphism.lean`, while local nilpotence of `ad eᵢ` and
-the spanning triangular decomposition transport `engel_serreE_eq_top` from
-`TauCeti/Algebra/Lie/Presentation/Serre/Integrable.lean` and
-`lieSpan_serreF_sup_span_serreH_sup_lieSpan_serreE_eq_top` from
-`TauCeti/Algebra/Lie/Presentation/Serre/Triangular.lean` along `TauCeti.KacMoody.serreHom`.
+The Chevalley involution construction closely follows
+{name (full := TauCeti.serreChevalleyInvolution)}`serreChevalleyInvolution` in
+{module}`TauCeti.Algebra.Lie.Presentation.Serre.Automorphism`, while local nilpotence of $`ad e_i`
+and the spanning triangular decomposition transport
+{name (full := TauCeti.engel_serreE_eq_top)}`engel_serreE_eq_top` from
+{module}`TauCeti.Algebra.Lie.Presentation.Serre.Integrable` and
+{name (full := TauCeti.lieSpan_serreF_sup_span_serreH_sup_lieSpan_serreE_eq_top)}`lieSpan_serreF_sup_span_serreH_sup_lieSpan_serreE_eq_top`
+from {module}`TauCeti.Algebra.Lie.Presentation.Serre.Triangular` along
+{name}`TauCeti.KacMoody.serreHom`.
 
 ## Main definitions
 
-* `TauCeti.KacMoody.positiveSubalgebra`, `TauCeti.KacMoody.negativeSubalgebra`, and
-  `TauCeti.KacMoody.cartanSubalgebra`: the Lie subalgebras `n⁺`, `n⁻`, and `𝔥` of
-  `TauCeti.KacMoody.PresentedLieAlgebra R`, together with the linear equivalence
-  `TauCeti.KacMoody.cartanEquiv : H ≃ₗ[K] cartanSubalgebra R` when `cartanElement R` is injective.
-* `TauCeti.KacMoody.chevalleyInvolution`: the involutive automorphism `x ↦ -x`, `eᵢ ↦ -fᵢ`,
-  `fᵢ ↦ -eᵢ` of `TauCeti.KacMoody.PresentedLieAlgebra R`.
-* `TauCeti.KacMoody.triangularEquiv`: the direct-sum triangular linear equivalence
-  `(negativeSubalgebra R × cartanSubalgebra R × positiveSubalgebra R) ≃ₗ[K] PresentedLieAlgebra R`.
+* {forward}`TauCeti.KacMoody.positiveSubalgebra`, {forward}`TauCeti.KacMoody.negativeSubalgebra`,
+  and {forward}`TauCeti.KacMoody.cartanSubalgebra`: the Lie subalgebras $`n^+`, $`n^-`, and
+  $`\mathfrak{h}` of `TauCeti.KacMoody.PresentedLieAlgebra R`, together with the linear equivalence
+  `TauCeti.KacMoody.cartanEquiv : H ≃ₗ[K] cartanSubalgebra R` when
+  $`\operatorname{cartanElement}(R)` is injective.
+* {forward}`TauCeti.KacMoody.chevalleyInvolution`: the involutive automorphism $`x \mapsto -x`,
+  $`e_i \mapsto -f_i`, $`f_i \mapsto -e_i` of `TauCeti.KacMoody.PresentedLieAlgebra R`.
+* {forward}`TauCeti.KacMoody.triangularEquiv`: the direct-sum triangular linear equivalence from
+  {forward_lean (ns := TauCeti.KacMoody)}`negativeSubalgebra R × cartanSubalgebra R × positiveSubalgebra R`
+  to {name (full := TauCeti.KacMoody.PresentedLieAlgebra)}`PresentedLieAlgebra` $`R` over $`K`.
 
 ## Main results
 
-* `TauCeti.KacMoody.engel_positiveGenerator_eq_top` and
-  `TauCeti.KacMoody.engel_negativeGenerator_eq_top`: `ad eᵢ` and `ad fᵢ` act locally nilpotently.
-* `TauCeti.KacMoody.negativeSubalgebra_sup_cartanSubalgebra_sup_positiveSubalgebra_eq_top`:
-  the spanning triangular decomposition `𝔤 = n⁻ + 𝔥 + n⁺`.
-* `TauCeti.KacMoody.disjoint_negativeSubalgebra_cartanSubalgebra_sup_positiveSubalgebra` and
-  `TauCeti.KacMoody.disjoint_negativeSubalgebra_sup_positiveSubalgebra_cartanSubalgebra`:
-  direct-sum disjointness of the triangular factors over any field `K` and integer matrix `A`.
-* `TauCeti.KacMoody.derivedSeries_one_inf_cartanSubalgebra`:
-  `⁅𝔤, 𝔤⁆ ∩ 𝔥 = R.corootSpan.map (cartanElement R)`.
+* {forward}`TauCeti.KacMoody.engel_positiveGenerator_eq_top` and
+  {forward}`TauCeti.KacMoody.engel_negativeGenerator_eq_top`: $`ad e_i` and $`ad f_i` act locally
+  nilpotently.
+* {forward}`TauCeti.KacMoody.negativeSubalgebra_sup_cartanSubalgebra_sup_positiveSubalgebra_eq_top`:
+  the spanning triangular decomposition $`\mathfrak{g} = n^- + \mathfrak{h} + n^+`.
+* {forward}`TauCeti.KacMoody.disjoint_negativeSubalgebra_cartanSubalgebra_sup_positiveSubalgebra`
+  and
+  {forward}`TauCeti.KacMoody.disjoint_negativeSubalgebra_sup_positiveSubalgebra_cartanSubalgebra`:
+  direct-sum disjointness of the triangular factors over any field $`K` and integer matrix $`A`.
+* {forward}`TauCeti.KacMoody.derivedSeries_one_inf_cartanSubalgebra`:
+  $`[\mathfrak{g}, \mathfrak{g}] \cap \mathfrak{h} = \operatorname{cartanElement}(R)(\operatorname{corootSpan}(R))`.
 
 ## References
 
-* V. G. Kac, *Infinite-dimensional Lie algebras*, third edition, Cambridge University Press, 1990,
+* V. G. Kac, _Infinite-dimensional Lie algebras_, third edition, Cambridge University Press, 1990,
   Theorem 1.2, §1.3, Proposition 1.6, and Lemma 3.5.
 -/
 
@@ -76,53 +87,53 @@ variable {I K H : Type*} [Field K] [AddCommGroup H] [Module K H] {A : Matrix I I
 
 /-! ## The triangular subalgebras -/
 
-/-- The positive Lie subalgebra `n⁺` of `TauCeti.KacMoody.PresentedLieAlgebra R`, generated by the
-raising generators `eᵢ`. -/
+/-- The positive Lie subalgebra $`n^+` of {lean}`TauCeti.KacMoody.PresentedLieAlgebra R`, generated
+by the raising generators $`e_i`. -/
 noncomputable def positiveSubalgebra : LieSubalgebra K (PresentedLieAlgebra R) :=
   lieSpan K (PresentedLieAlgebra R) (Set.range (positiveGenerator R))
 
-/-- The defining `lieSpan` description of `TauCeti.KacMoody.positiveSubalgebra`. -/
+/-- The defining {name}`lieSpan` description of {name}`TauCeti.KacMoody.positiveSubalgebra`. -/
 theorem positiveSubalgebra_def :
     positiveSubalgebra R = lieSpan K (PresentedLieAlgebra R) (Set.range (positiveGenerator R)) :=
   (rfl)
 
-/-- Each raising generator `eᵢ` belongs to `TauCeti.KacMoody.positiveSubalgebra`. -/
+/-- Each raising generator $`e_i` belongs to {name}`TauCeti.KacMoody.positiveSubalgebra`. -/
 @[simp] theorem positiveGenerator_mem_positiveSubalgebra (i : I) :
     positiveGenerator R i ∈ positiveSubalgebra R :=
   subset_lieSpan (Set.mem_range_self i)
 
-/-- The negative Lie subalgebra `n⁻` of `TauCeti.KacMoody.PresentedLieAlgebra R`, generated by the
-lowering generators `fᵢ`. -/
+/-- The negative Lie subalgebra $`n^-` of {lean}`TauCeti.KacMoody.PresentedLieAlgebra R`, generated
+by the lowering generators $`f_i`. -/
 noncomputable def negativeSubalgebra : LieSubalgebra K (PresentedLieAlgebra R) :=
   lieSpan K (PresentedLieAlgebra R) (Set.range (negativeGenerator R))
 
-/-- The defining `lieSpan` description of `TauCeti.KacMoody.negativeSubalgebra`. -/
+/-- The defining {name}`lieSpan` description of {name}`TauCeti.KacMoody.negativeSubalgebra`. -/
 theorem negativeSubalgebra_def :
     negativeSubalgebra R = lieSpan K (PresentedLieAlgebra R) (Set.range (negativeGenerator R)) :=
   (rfl)
 
-/-- Each lowering generator `fᵢ` belongs to `TauCeti.KacMoody.negativeSubalgebra`. -/
+/-- Each lowering generator $`f_i` belongs to {name}`TauCeti.KacMoody.negativeSubalgebra`. -/
 @[simp] theorem negativeGenerator_mem_negativeSubalgebra (i : I) :
     negativeGenerator R i ∈ negativeSubalgebra R :=
   subset_lieSpan (Set.mem_range_self i)
 
-/-- The Cartan subalgebra `𝔥` of `TauCeti.KacMoody.PresentedLieAlgebra R`, the image of `H` under
-`TauCeti.KacMoody.cartanElement`. -/
+/-- The Cartan subalgebra $`\mathfrak{h}` of {lean}`TauCeti.KacMoody.PresentedLieAlgebra R`, the
+image of {lean}`H` under {name}`TauCeti.KacMoody.cartanElement`. -/
 noncomputable def cartanSubalgebra : LieSubalgebra K (PresentedLieAlgebra R) where
   toSubmodule := LinearMap.range (cartanElement R)
   lie_mem' := by rintro _ _ ⟨x, rfl⟩ ⟨y, rfl⟩; simp
 
-/-- The underlying submodule of `TauCeti.KacMoody.cartanSubalgebra` is the range of
-`TauCeti.KacMoody.cartanElement`. -/
+/-- The underlying submodule of {name}`TauCeti.KacMoody.cartanSubalgebra` is the range of
+{name}`TauCeti.KacMoody.cartanElement`. -/
 @[simp] theorem cartanSubalgebra_toSubmodule :
     (cartanSubalgebra R).toSubmodule = LinearMap.range (cartanElement R) := (rfl)
 
-/-- Membership in `TauCeti.KacMoody.cartanSubalgebra` means coming from `H`. -/
+/-- Membership in {name}`TauCeti.KacMoody.cartanSubalgebra` means coming from {lean}`H`. -/
 theorem mem_cartanSubalgebra_iff {y : PresentedLieAlgebra R} :
     y ∈ cartanSubalgebra R ↔ ∃ x : H, cartanElement R x = y := by
   rw [← LieSubalgebra.mem_toSubmodule, cartanSubalgebra_toSubmodule, LinearMap.mem_range]
 
-/-- Every Cartan element lies in `TauCeti.KacMoody.cartanSubalgebra`. -/
+/-- Every Cartan element lies in {name}`TauCeti.KacMoody.cartanSubalgebra`. -/
 @[simp] theorem cartanElement_mem_cartanSubalgebra (x : H) :
     cartanElement R x ∈ cartanSubalgebra R :=
   (mem_cartanSubalgebra_iff R).2 ⟨x, rfl⟩
@@ -138,43 +149,46 @@ section CartanEquiv
 
 variable {R} (hinj : Function.Injective (cartanElement R))
 
-/-- The linear equivalence between the realization `H` and `TauCeti.KacMoody.cartanSubalgebra R`
-induced by `TauCeti.KacMoody.cartanElement` whenever `cartanElement R` is injective (in particular
-for any generalized Cartan matrix via `TauCeti.KacMoody.cartanElement_injective`). -/
+/-- The linear equivalence between the realization {lean}`H` and
+{lean}`TauCeti.KacMoody.cartanSubalgebra R` induced by {name}`TauCeti.KacMoody.cartanElement`
+whenever {lean}`cartanElement R` is injective (in particular for any generalized Cartan matrix via
+{name (scope := "TauCeti.Algebra.Lie.KacMoody.CartanInjective")}`TauCeti.KacMoody.cartanElement_injective`).
+-/
 noncomputable def cartanEquiv : H ≃ₗ[K] cartanSubalgebra R :=
   (LinearEquiv.ofInjective (cartanElement R) hinj).trans
     (LinearEquiv.ofEq _ _ (cartanSubalgebra_toSubmodule R).symm)
 
-/-- Coercing `TauCeti.KacMoody.cartanEquiv` to the ambient Lie algebra gives
-`TauCeti.KacMoody.cartanElement`. -/
+/-- Coercing {name}`TauCeti.KacMoody.cartanEquiv` to the ambient Lie algebra gives
+{name}`TauCeti.KacMoody.cartanElement`. -/
 @[simp] theorem coe_cartanEquiv_apply (x : H) :
     (cartanEquiv hinj x : PresentedLieAlgebra R) = cartanElement R x := by
   rw [cartanEquiv, LinearEquiv.trans_apply]
   exact (LinearEquiv.coe_ofEq_apply _ _).trans (LinearEquiv.ofInjective_apply (cartanElement R) x)
 
-/-- The inverse of `TauCeti.KacMoody.cartanEquiv` recovers `x` from `cartanElement R x`. -/
+/-- The inverse of {name}`TauCeti.KacMoody.cartanEquiv` recovers {lean}`x` from
+{lean}`cartanElement R x`. -/
 @[simp] theorem cartanEquiv_symm_cartanElement (x : H) :
     (cartanEquiv hinj).symm
         ⟨cartanElement R x, cartanElement_mem_cartanSubalgebra R x⟩ = x :=
   (cartanEquiv hinj).injective (Subtype.ext (by simp))
 
-/-- Applying `TauCeti.KacMoody.cartanElement` to `(cartanEquiv hinj).symm y` recovers
-`(y : PresentedLieAlgebra R)`. -/
+/-- Applying {name}`TauCeti.KacMoody.cartanElement` to {lean}`(cartanEquiv hinj).symm y` recovers
+{lean}`(y : PresentedLieAlgebra R)`. -/
 @[simp] theorem cartanElement_cartanEquiv_symm (y : cartanSubalgebra R) :
     cartanElement R ((cartanEquiv hinj).symm y) = y := by
   conv_rhs => rw [← (cartanEquiv hinj).apply_symm_apply y, coe_cartanEquiv_apply]
 
 end CartanEquiv
 
-/-- `TauCeti.KacMoody.serreHom` maps the positive part of Serre's presentation onto
-`TauCeti.KacMoody.positiveSubalgebra`. -/
+/-- {name}`TauCeti.KacMoody.serreHom` maps the positive part of Serre's presentation onto
+{name}`TauCeti.KacMoody.positiveSubalgebra`. -/
 theorem map_serreHom_lieSpan_serreE [DecidableEq I] :
     (lieSpan K (Matrix.ToLieAlgebra K A) (Set.range (serreE K A))).map (serreHom R) =
       positiveSubalgebra R :=
   map_lieSpan_range_of_surjective (serreHom R) Function.surjective_id (serreHom_serreE R)
 
-/-- `TauCeti.KacMoody.serreHom` maps the negative part of Serre's presentation onto
-`TauCeti.KacMoody.negativeSubalgebra`. -/
+/-- {name}`TauCeti.KacMoody.serreHom` maps the negative part of Serre's presentation onto
+{name}`TauCeti.KacMoody.negativeSubalgebra`. -/
 theorem map_serreHom_lieSpan_serreF [DecidableEq I] :
     (lieSpan K (Matrix.ToLieAlgebra K A) (Set.range (serreF K A))).map (serreHom R) =
       negativeSubalgebra R :=
@@ -190,8 +204,8 @@ private noncomputable def chevalleyHom : PresentedLieAlgebra R →ₗ⁅K⁆ Pre
 private theorem chevalleyHom_comp : (chevalleyHom R).comp (chevalleyHom R) = LieHom.id := by
   ext <;> simp [chevalleyHom]
 
-/-- The **Chevalley involution** of `TauCeti.KacMoody.PresentedLieAlgebra R`: the Lie algebra
-automorphism acting as `-1` on `H` and exchanging `eᵢ` with `-fᵢ`. -/
+/-- The *Chevalley involution* of {lean}`TauCeti.KacMoody.PresentedLieAlgebra R`: the Lie algebra
+automorphism acting as $`-1` on {lean}`H` and exchanging $`e_i` with $`-f_i`. -/
 noncomputable def chevalleyInvolution : PresentedLieAlgebra R ≃ₗ⁅K⁆ PresentedLieAlgebra R where
   toLieHom := chevalleyHom R
   invFun := chevalleyHom R
@@ -203,19 +217,19 @@ noncomputable def chevalleyInvolution : PresentedLieAlgebra R ≃ₗ⁅K⁆ Pres
     chevalleyInvolution R (cartanElement R x) = -cartanElement R x :=
   lift_cartanElement _ x
 
-/-- The Chevalley involution sends `eᵢ` to `-fᵢ`. -/
+/-- The Chevalley involution sends $`e_i` to $`-f_i`. -/
 @[simp] theorem chevalleyInvolution_positiveGenerator (i : I) :
     chevalleyInvolution R (positiveGenerator R i) = -negativeGenerator R i :=
   lift_positiveGenerator _ i
 
-/-- The Chevalley involution sends `fᵢ` to `-eᵢ`. -/
+/-- The Chevalley involution sends $`f_i` to $`-e_i`. -/
 @[simp] theorem chevalleyInvolution_negativeGenerator (i : I) :
     chevalleyInvolution R (negativeGenerator R i) = -positiveGenerator R i :=
   lift_negativeGenerator _ i
 
 variable {R} in
-/-- `TauCeti.KacMoody.chevalleyInvolution` is the unique Lie endomorphism negating `H` and
-exchanging `eᵢ` with `-fᵢ`. -/
+/-- {name}`TauCeti.KacMoody.chevalleyInvolution` is the unique Lie endomorphism negating {lean}`H`
+and exchanging $`e_i` with $`-f_i`. -/
 theorem eq_chevalleyInvolution {g : PresentedLieAlgebra R →ₗ⁅K⁆ PresentedLieAlgebra R}
     (hH : ∀ x, g (cartanElement R x) = -cartanElement R x)
     (hE : ∀ i, g (positiveGenerator R i) = -negativeGenerator R i)
@@ -237,22 +251,22 @@ theorem chevalleyInvolution_involutive : Function.Involutive (chevalleyInvolutio
 theorem chevalleyInvolution_symm : (chevalleyInvolution R).symm = chevalleyInvolution R := by
   ext <;> apply (LieEquiv.symm_apply_eq _).2 <;> simp
 
-/-- Naturality of the Chevalley involution with respect to `TauCeti.KacMoody.lift`. -/
+/-- Naturality of the Chevalley involution with respect to {name}`TauCeti.KacMoody.lift`. -/
 @[simp] theorem lift_comp_chevalleyInvolution {L : Type*} [LieRing L] [LieAlgebra K L]
     {φ : H →ₗ[K] L} {E F : I → L} (h : SatisfiesRelations R φ E F) :
     (lift h).comp (chevalleyInvolution R : PresentedLieAlgebra R →ₗ⁅K⁆ PresentedLieAlgebra R) =
       lift h.neg_swap := by
   ext <;> simp
 
-/-- `TauCeti.KacMoody.serreHom` intertwines the Chevalley involutions of Serre's presentation and
-of the full realization. -/
+/-- {name}`TauCeti.KacMoody.serreHom` intertwines the Chevalley involutions of Serre's presentation
+and of the full realization. -/
 @[simp] theorem chevalleyInvolution_comp_serreHom [DecidableEq I] :
     (chevalleyInvolution R : PresentedLieAlgebra R →ₗ⁅K⁆ PresentedLieAlgebra R).comp (serreHom R) =
       (serreHom R).comp
         (serreChevalleyInvolution K A : Matrix.ToLieAlgebra K A →ₗ⁅K⁆ Matrix.ToLieAlgebra K A) :=
   serre_hom_ext (fun _ => by simp) fun _ => by simp
 
-/-- The Chevalley involution carries `n⁺` onto `n⁻`. -/
+/-- The Chevalley involution carries $`n^+` onto $`n^-`. -/
 @[simp] theorem map_chevalleyInvolution_positiveSubalgebra :
     (positiveSubalgebra R).map
         (chevalleyInvolution R : PresentedLieAlgebra R →ₗ⁅K⁆ PresentedLieAlgebra R) =
@@ -262,7 +276,7 @@ of the full realization. -/
   rw [positiveSubalgebra_def, negativeSubalgebra_def, LieSubalgebra.map_lieSpan,
     ← Set.range_comp, hcomp, ← Set.neg_range', LieSubalgebra.lieSpan_neg]
 
-/-- The Chevalley involution carries `n⁻` onto `n⁺`. -/
+/-- The Chevalley involution carries $`n^-` onto $`n^+`. -/
 @[simp] theorem map_chevalleyInvolution_negativeSubalgebra :
     (negativeSubalgebra R).map
         (chevalleyInvolution R : PresentedLieAlgebra R →ₗ⁅K⁆ PresentedLieAlgebra R) =
@@ -271,7 +285,7 @@ of the full realization. -/
     (LieSubalgebra.map_symm_eq_iff (chevalleyInvolution R)).2
       (map_chevalleyInvolution_positiveSubalgebra R)
 
-/-- The Chevalley involution preserves `𝔥`. -/
+/-- The Chevalley involution preserves $`\mathfrak{h}`. -/
 @[simp] theorem map_chevalleyInvolution_cartanSubalgebra :
     (cartanSubalgebra R).map
         (chevalleyInvolution R : PresentedLieAlgebra R →ₗ⁅K⁆ PresentedLieAlgebra R) =
@@ -283,8 +297,8 @@ end Chevalley
 
 /-! ## Local nilpotence and spanning triangular decomposition -/
 
-/-- **Local nilpotence of `ad eᵢ`.** Every element of `TauCeti.KacMoody.PresentedLieAlgebra R` is
-killed by some power of `ad (positiveGenerator R i)`. -/
+/-- *Local nilpotence of $`ad e_i`.* Every element of {lean}`TauCeti.KacMoody.PresentedLieAlgebra R`
+is killed by some power of $`\operatorname{ad}(\operatorname{positiveGenerator}(R, i))`. -/
 theorem engel_positiveGenerator_eq_top (i : I) :
     LieSubalgebra.engel K (positiveGenerator R i) = ⊤ := by
   classical
@@ -302,8 +316,8 @@ theorem engel_positiveGenerator_eq_top (i : I) :
       ← lie_skew (positiveGenerator R i) (cartanElement R x), lie_cartanElement_positiveGenerator]
     simp
 
-/-- **Local nilpotence of `ad fᵢ`.** Every element of `TauCeti.KacMoody.PresentedLieAlgebra R` is
-killed by some power of `ad (negativeGenerator R i)`. -/
+/-- *Local nilpotence of $`ad f_i`.* Every element of {lean}`TauCeti.KacMoody.PresentedLieAlgebra R`
+is killed by some power of $`\operatorname{ad}(\operatorname{negativeGenerator}(R, i))`. -/
 theorem engel_negativeGenerator_eq_top (i : I) :
     LieSubalgebra.engel K (negativeGenerator R i) = ⊤ := by
   have h := (chevalleyInvolution R).map_engel (positiveGenerator R i)
@@ -323,8 +337,8 @@ theorem locallyNilpotent_negativeGenerator (i : I) (y : PresentedLieAlgebra R) :
   (LieSubalgebra.mem_engel_iff K _ _).1
     (engel_negativeGenerator_eq_top R i ▸ LieSubalgebra.mem_top y)
 
-/-- The derived subalgebra `𝔤'` (the image of `TauCeti.KacMoody.serreHom`) is the sum of `n⁻`, the
-image of `R.corootSpan`, and `n⁺`. -/
+/-- The derived subalgebra $`\mathfrak{g}'` (the image of {name}`TauCeti.KacMoody.serreHom`) is the
+sum of $`n^-`, the image of {lean}`R.corootSpan`, and $`n^+`. -/
 theorem range_serreHom_toSubmodule_eq [DecidableEq I] :
     (serreHom R).range.toSubmodule =
       (negativeSubalgebra R).toSubmodule ⊔ R.corootSpan.map (cartanElement R) ⊔
@@ -341,8 +355,8 @@ theorem range_serreHom_toSubmodule_eq [DecidableEq I] :
     congr 2; funext i; exact serreHom_serreH R i
   simpa only [LieHom.range_toSubmodule, LinearMap.range_eq_map, hH] using htop.symm
 
-/-- **The spanning triangular decomposition**: `TauCeti.KacMoody.PresentedLieAlgebra R` is the sum
-`n⁻ + 𝔥 + n⁺`. -/
+/-- *The spanning triangular decomposition*: {lean}`TauCeti.KacMoody.PresentedLieAlgebra R` is the
+sum $`n^- + \mathfrak{h} + n^+`. -/
 theorem negativeSubalgebra_sup_cartanSubalgebra_sup_positiveSubalgebra_eq_top :
     (negativeSubalgebra R).toSubmodule ⊔ (cartanSubalgebra R).toSubmodule ⊔
       (positiveSubalgebra R).toSubmodule = ⊤ := by
@@ -353,7 +367,7 @@ theorem negativeSubalgebra_sup_cartanSubalgebra_sup_positiveSubalgebra_eq_top :
     (LinearMap.map_le_range.trans (le_sup_of_le_left le_sup_right))) le_sup_right)
     (le_sup_of_le_left le_sup_right)
 
-/-! ## Principal `ℤ`-grading and direct-sum triangular decomposition -/
+/-! ## Principal $`\mathbb{Z}`-grading and direct-sum triangular decomposition -/
 
 section PrincipalGrading
 
@@ -468,8 +482,8 @@ private theorem eq_zero_of_add_add_eq_zero {x y w : PresentedLieAlgebra R}
 
 end PrincipalGrading
 
-/-- Over any field `K` and for any integer matrix `A`, `n⁻` has trivial intersection with
-`𝔥 + n⁺`. -/
+/-- Over any field {lean}`K` and for any integer matrix {lean}`A`, $`n^-` has trivial intersection
+with $`\mathfrak{h} + n^+`. -/
 theorem disjoint_negativeSubalgebra_cartanSubalgebra_sup_positiveSubalgebra :
     Disjoint (negativeSubalgebra R).toSubmodule
       ((cartanSubalgebra R).toSubmodule ⊔ (positiveSubalgebra R).toSubmodule) := by
@@ -478,8 +492,8 @@ theorem disjoint_negativeSubalgebra_cartanSubalgebra_sup_positiveSubalgebra :
   exact neg_eq_zero.1
     (eq_zero_of_add_add_eq_zero R (neg_mem hx) hy hw (by rw [add_assoc, hsum, neg_add_cancel])).1
 
-/-- Over any field `K` and for any integer matrix `A`, `n⁻ + n⁺` has trivial intersection with
-`𝔥`. -/
+/-- Over any field {lean}`K` and for any integer matrix {lean}`A`, $`n^- + n^+` has trivial
+intersection with $`\mathfrak{h}`. -/
 theorem disjoint_negativeSubalgebra_sup_positiveSubalgebra_cartanSubalgebra :
     Disjoint ((negativeSubalgebra R).toSubmodule ⊔ (positiveSubalgebra R).toSubmodule)
       (cartanSubalgebra R).toSubmodule := by
@@ -488,17 +502,20 @@ theorem disjoint_negativeSubalgebra_sup_positiveSubalgebra_cartanSubalgebra :
   exact neg_eq_zero.1
     (eq_zero_of_add_add_eq_zero R hx (neg_mem hy) hw (by rw [← hsum]; abel)).2.1
 
-/-- Over any field `K` and for any integer matrix `A`, `n⁻` and `n⁺` have trivial intersection. -/
+/-- Over any field {lean}`K` and for any integer matrix {lean}`A`, $`n^-` and $`n^+` have trivial
+intersection. -/
 theorem disjoint_negativeSubalgebra_positiveSubalgebra :
     Disjoint (negativeSubalgebra R).toSubmodule (positiveSubalgebra R).toSubmodule :=
   (disjoint_negativeSubalgebra_cartanSubalgebra_sup_positiveSubalgebra R).mono_right le_sup_right
 
-/-- Over any field `K` and for any integer matrix `A`, `n⁻` and `𝔥` have trivial intersection. -/
+/-- Over any field {lean}`K` and for any integer matrix {lean}`A`, $`n^-` and $`\mathfrak{h}` have
+trivial intersection. -/
 theorem disjoint_negativeSubalgebra_cartanSubalgebra :
     Disjoint (negativeSubalgebra R).toSubmodule (cartanSubalgebra R).toSubmodule :=
   (disjoint_negativeSubalgebra_cartanSubalgebra_sup_positiveSubalgebra R).mono_right le_sup_left
 
-/-- Over any field `K` and for any integer matrix `A`, `n⁺` and `𝔥` have trivial intersection. -/
+/-- Over any field {lean}`K` and for any integer matrix {lean}`A`, $`n^+` and $`\mathfrak{h}` have
+trivial intersection. -/
 theorem disjoint_positiveSubalgebra_cartanSubalgebra :
     Disjoint (positiveSubalgebra R).toSubmodule (cartanSubalgebra R).toSubmodule :=
   (disjoint_negativeSubalgebra_sup_positiveSubalgebra_cartanSubalgebra R).mono_left le_sup_right
@@ -523,54 +540,62 @@ private theorem triangularLinearMap_bijective : Function.Bijective (triangularLi
     obtain ⟨x, hx, y, hy, rfl⟩ := Submodule.mem_sup.1 hab
     exact ⟨(⟨x, hx⟩, ⟨y, hy⟩, ⟨w, hw⟩), rfl⟩
 
-/-- **The direct-sum triangular decomposition**: over any field `K` and for any integer matrix `A`,
-addition gives a `K`-linear isomorphism `n⁻ ⊕ 𝔥 ⊕ n⁺ ≃ₗ[K] PresentedLieAlgebra R`. -/
+/-- *The direct-sum triangular decomposition*: over any field {lean}`K` and for any integer matrix
+{lean}`A`, addition gives a {lean}`K`-linear isomorphism from $`n^- \oplus \mathfrak{h} \oplus n^+`
+to {lean}`PresentedLieAlgebra R`.
+-/
 noncomputable def triangularEquiv :
     (negativeSubalgebra R × cartanSubalgebra R × positiveSubalgebra R) ≃ₗ[K]
       PresentedLieAlgebra R :=
   LinearEquiv.ofBijective (triangularLinearMap R) (triangularLinearMap_bijective R)
 
-/-- `TauCeti.KacMoody.triangularEquiv` acts by adding the three components. -/
+/-- {name}`TauCeti.KacMoody.triangularEquiv` acts by adding the three components. -/
 @[simp] theorem triangularEquiv_apply
     (p : negativeSubalgebra R × cartanSubalgebra R × positiveSubalgebra R) :
     triangularEquiv R p = (p.1 : PresentedLieAlgebra R) + p.2.1 + p.2.2 :=
   (rfl)
 
-/-- `TauCeti.KacMoody.triangularEquiv.symm` sends an element of `n⁻` to `(x, 0, 0)`. -/
+/-- {lean}`(TauCeti.KacMoody.triangularEquiv R).symm` sends an element of $`n^-` to $`(x, 0, 0)`. -/
 @[simp] theorem triangularEquiv_symm_coe_negative (x : negativeSubalgebra R) :
     (triangularEquiv R).symm (x : PresentedLieAlgebra R) = (x, 0, 0) :=
   (triangularEquiv R).injective (by simp)
 
-/-- `TauCeti.KacMoody.triangularEquiv.symm` sends an element of `𝔥` to `(0, y, 0)`. -/
+/-- {lean}`(TauCeti.KacMoody.triangularEquiv R).symm` sends an element of $`\mathfrak{h}` to
+$`(0, y, 0)`. -/
 @[simp] theorem triangularEquiv_symm_coe_cartan (y : cartanSubalgebra R) :
     (triangularEquiv R).symm (y : PresentedLieAlgebra R) = (0, y, 0) :=
   (triangularEquiv R).injective (by simp)
 
-/-- `TauCeti.KacMoody.triangularEquiv.symm` sends an element of `n⁺` to `(0, 0, z)`. -/
+/-- {lean}`(TauCeti.KacMoody.triangularEquiv R).symm` sends an element of $`n^+` to $`(0, 0, z)`. -/
 @[simp] theorem triangularEquiv_symm_coe_positive (z : positiveSubalgebra R) :
     (triangularEquiv R).symm (z : PresentedLieAlgebra R) = (0, 0, z) :=
   (triangularEquiv R).injective (by simp)
 
-/-- `TauCeti.KacMoody.triangularEquiv.symm` sends the lowering generator `fᵢ` to `(fᵢ, 0, 0)`. -/
+/-- {lean}`(TauCeti.KacMoody.triangularEquiv R).symm` sends the lowering generator $`f_i` to
+$`(f_i, 0, 0)`.
+-/
 @[simp] theorem triangularEquiv_symm_negativeGenerator (i : I) :
     (triangularEquiv R).symm (negativeGenerator R i) =
       (⟨negativeGenerator R i, negativeGenerator_mem_negativeSubalgebra R i⟩, 0, 0) :=
   (triangularEquiv R).injective (by simp)
 
-/-- `TauCeti.KacMoody.triangularEquiv.symm` sends `cartanElement R x` to `(0, x, 0)`. -/
+/-- {lean}`(TauCeti.KacMoody.triangularEquiv R).symm` sends {lean}`cartanElement R x` to
+$`(0, x, 0)`. -/
 @[simp] theorem triangularEquiv_symm_cartanElement (x : H) :
     (triangularEquiv R).symm (cartanElement R x) =
       (0, ⟨cartanElement R x, cartanElement_mem_cartanSubalgebra R x⟩, 0) :=
   (triangularEquiv R).injective (by simp)
 
-/-- `TauCeti.KacMoody.triangularEquiv.symm` sends the raising generator `eᵢ` to `(0, 0, eᵢ)`. -/
+/-- {lean}`(TauCeti.KacMoody.triangularEquiv R).symm` sends the raising generator $`e_i` to
+$`(0, 0, e_i)`. -/
 @[simp] theorem triangularEquiv_symm_positiveGenerator (i : I) :
     (triangularEquiv R).symm (positiveGenerator R i) =
       (0, 0, ⟨positiveGenerator R i, positiveGenerator_mem_positiveSubalgebra R i⟩) :=
   (triangularEquiv R).injective (by simp)
 
-/-- **Intersection of the derived algebra with the Cartan subalgebra**: the image of Serre's
-presentation meets `LinearMap.range (cartanElement R)` in the image of `R.corootSpan`. -/
+/-- *Intersection of the derived algebra with the Cartan subalgebra*: the image of Serre's
+presentation meets {lean}`LinearMap.range (cartanElement R)` in the image of {lean}`R.corootSpan`.
+-/
 theorem range_serreHom_inf_range_cartanElement [DecidableEq I] :
     (serreHom R).range.toSubmodule ⊓ LinearMap.range (cartanElement R) =
       R.corootSpan.map (cartanElement R) := by
@@ -578,8 +603,8 @@ theorem range_serreHom_inf_range_cartanElement [DecidableEq I] :
     sup_inf_assoc_of_le _ LinearMap.map_le_range, ← cartanSubalgebra_toSubmodule,
     (disjoint_negativeSubalgebra_sup_positiveSubalgebra_cartanSubalgebra R).eq_bot, sup_bot_eq]
 
-/-- **Intersection of `⁅𝔤, 𝔤⁆` with `𝔥`**: the derived subalgebra meets `𝔥` in the image of the
-coroot span `R.corootSpan`. -/
+/-- *Intersection of $`[\mathfrak{g}, \mathfrak{g}]` with $`\mathfrak{h}`*: the derived subalgebra
+meets $`\mathfrak{h}` in the image of the coroot span {lean}`R.corootSpan`. -/
 theorem derivedSeries_one_inf_cartanSubalgebra :
     (derivedSeries K (PresentedLieAlgebra R) 1).toSubmodule ⊓
         (cartanSubalgebra R).toSubmodule =

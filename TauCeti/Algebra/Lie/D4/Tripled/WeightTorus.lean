@@ -11,15 +11,18 @@ public import TauCeti.Algebra.AlgebraicGroup.Torus.Basic
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.DiagonalTorus.Maximal
 import TauCeti.Algebra.AlgebraicGroup.Hopf.KernelPoints
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The intrinsic weight torus of the integral tripled D₄ carrier
 
-Restriction to the four-dimensional weight torus is surjective on carrier coordinates.
-Its kernel defines a closed split torus inside every specialization of the integral
-tripled carrier. On points over every commutative value algebra, this closed subgroup is
-exactly the diagonal intersection of the carrier with `GL₂₄`. The ideal is the scalar
-extension of its integral counterpart, without a flatness or reducedness assumption.
+Restriction to the four-dimensional weight torus is surjective on carrier coordinates. Its kernel
+defines a closed split torus inside every specialization of the integral tripled carrier. On points
+over every commutative value algebra, this closed subgroup is exactly the diagonal intersection of
+the carrier with $`\operatorname{GL}_{24}`. The ideal is the scalar extension of its integral
+counterpart, without a flatness or reducedness assumption.
 
 These are intrinsic closed-subgroup data for a pinning of the integral toral closure.
 They concern its specialization, not the subgroup generated anew over the coefficient ring.
@@ -28,22 +31,22 @@ an independently pinned simply connected group is asserted.
 
 ## Main declarations
 
-* `TauCeti.D4Tripled.weightTorusDefiningIdeal`: the intrinsic torus ideal.
-* `TauCeti.D4Tripled.weightTorusCoordinateIso`: the rank-four split quotient.
-* `TauCeti.D4Tripled.mem_quotientPointsSubgroup_weightTorusDefiningIdeal_iff_isDiag`:
+* {forward}`TauCeti.D4Tripled.weightTorusDefiningIdeal`: the intrinsic torus ideal.
+* {forward}`TauCeti.D4Tripled.weightTorusCoordinateIso`: the rank-four split quotient.
+* {forward}`TauCeti.D4Tripled.mem_quotientPointsSubgroup_weightTorusDefiningIdeal_iff_isDiag`:
   the closed torus is precisely the diagonal intersection on all algebra-valued points.
-* `TauCeti.D4Tripled.weightTorusDefiningIdeal_eq_map_diagonalTorusDefiningIdeal`:
+* {forward}`TauCeti.D4Tripled.weightTorusDefiningIdeal_eq_map_diagonalTorusDefiningIdeal`:
   scheme-theoretic equality with the diagonal intersection.
-* `TauCeti.D4Tripled.map_baseChangeHopfIdeal_weightTorusIntegralDefiningIdeal`:
+* {forward}`TauCeti.D4Tripled.map_baseChangeHopfIdeal_weightTorusIntegralDefiningIdeal`:
   compatibility with specialization from the integral carrier.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 3 and 17.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 3 and 17.
 * The kernel, quotient and specialization construction follows
-  `TauCeti.Algebra.Lie.E7.Minuscule.WeightTorus`.
+  {module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.WeightTorus`.
 * The diagonal characterization uses the triality-product calculation in
-  `TauCeti.Algebra.Lie.D4.Tripled.MaximalTorus`.
+  {module}`TauCeti.Algebra.Lie.D4.Tripled.MaximalTorus`.
 -/
 
 public section
@@ -176,7 +179,7 @@ theorem mem_quotientPointsSubgroup_weightTorusDefiningIdeal_iff_isDiag
     MulEquiv.symm_apply_apply]
 
 /-- The weight torus is the scheme-theoretic intersection of the integral carrier with the
-full diagonal torus of `GL₂₄`, including over nonreduced coefficient rings. -/
+full diagonal torus of $`\operatorname{GL}_{24}`, including over nonreduced coefficient rings. -/
 theorem weightTorusDefiningIdeal_eq_map_diagonalTorusDefiningIdeal :
     weightTorusDefiningIdeal R =
       (GeneralLinear.diagonalTorusDefiningIdeal R 24).map (coordinateMap R).hom := by

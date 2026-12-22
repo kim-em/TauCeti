@@ -8,32 +8,42 @@ module
 public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Root.Positive
 import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Adjoint.Basic
 import Mathlib.Tactic.ReduceModChar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive long root spaces of the short-root G₂ carrier
 
-In characteristic three, iterated Lie brackets of the two simple positive root vectors do not
-reach the nonsimple long roots. Conjugation by a short-root group element retains the divided
-cubic term that these brackets lose. This file uses that action to construct the root line at
-`3α₁ + α₂`, and its bracket with the second simple root vector gives the line at `3α₁ + 2α₂`.
-Both lines lie in the Lie algebra of the positive subgroup, so the two characters are intrinsic
-positive roots. This supplies the long-root part of the carrier's root-space identification;
-no comparison with an independently pinned group scheme is asserted.
+In characteristic three, iterated Lie brackets of the two simple positive root vectors do not reach
+the nonsimple long roots. Conjugation by a short-root group element retains the divided cubic term
+that these brackets lose. This file uses that action to construct the root line at
+$`3\alpha_1 + \alpha_2`, and its bracket with the second simple root vector gives the line at
+$`3\alpha_1 + 2\alpha_2`. Both lines lie in the Lie algebra of the positive subgroup, so the two
+characters are intrinsic positive roots. This supplies the long-root part of the carrier's
+root-space identification; no comparison with an independently pinned group scheme is asserted.
 
 ## Main declarations
 
-* `longRootVector` and `highestLongRootVector`: nonzero tangent vectors at the two roots.
-* `adjointWeightSpace_long_eq_span` and `adjointWeightSpace_highestLong_eq_span`: the entire root
-  spaces are the corresponding lines, with characters in the actual integral weight lattice.
-* `isPositiveRoot_long` and `isPositiveRoot_highestLong`: intrinsic positivity of both roots.
+* {forward (full := TauCeti.G2ShortRoot.PrimeField.longRootVector)}`longRootVector` and
+  {forward (full := TauCeti.G2ShortRoot.PrimeField.highestLongRootVector)}`highestLongRootVector`:
+  nonzero tangent vectors at the two roots.
+* {forward (full := TauCeti.G2ShortRoot.PrimeField.adjointWeightSpace_long_eq_span)}`adjointWeightSpace_long_eq_span`
+  and
+  {forward (full := TauCeti.G2ShortRoot.PrimeField.adjointWeightSpace_highestLong_eq_span)}`adjointWeightSpace_highestLong_eq_span`:
+  the entire root spaces are the corresponding lines, with characters in the actual integral weight
+  lattice.
+* {forward (full := TauCeti.G2ShortRoot.PrimeField.isPositiveRoot_long)}`isPositiveRoot_long` and
+  {forward (full := TauCeti.G2ShortRoot.PrimeField.isPositiveRoot_highestLong)}`isPositiveRoot_highestLong`:
+  intrinsic positivity of both roots.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §§4.4 and 5.2.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IX.
+* R. W. Carter, _Simple Groups of Lie Type_, §§4.4 and 5.2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IX.
 
 The matrix and cross-product calculations use the conventions of
-`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Root.Simple`.
+{module -checked}`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Root.Simple`.
 -/
 
 public section
@@ -174,13 +184,13 @@ private def positiveLongDerivation : D :=
     ⁅positiveRootDerivation 0, positiveRootDerivation 1⁆ +
     ⁅positiveRootDerivation 0, ⁅positiveRootDerivation 0, positiveRootDerivation 1⁆⁆
 
-/-- The positive tangent vector at `3α₁ + α₂` obtained from conjugation by `x_{α₁}(1)` after
-subtracting the terms of short-root string degrees zero, one and two. -/
+/-- The positive tangent vector at $`3\alpha_1 + \alpha_2` obtained from conjugation by
+$`x_{\alpha_1}(1)` after subtracting the terms of short-root string degrees zero, one and two. -/
 def longRootVector : Module.Dual F (Bialgebra.CotangentSpace F carrierAlgebra) :=
   includePositiveTangent positiveLongDerivation
 
-/-- The positive tangent vector at the highest root `3α₁ + 2α₂`, normalized as the negative
-bracket of the second simple root vector with `longRootVector`. -/
+/-- The positive tangent vector at the highest root $`3\alpha_1 + 2\alpha_2`, normalized as the
+negative bracket of the second simple root vector with {name}`longRootVector`. -/
 def highestLongRootVector : Module.Dual F (Bialgebra.CotangentSpace F carrierAlgebra) :=
   includePositiveTangent (-⁅positiveRootDerivation 1, positiveLongDerivation⁆)
 
@@ -236,7 +246,8 @@ theorem tangentMatrix_highestLongRootVector :
     tangentMatrix_rootVector, rootMatrix_inl, Ring.lie_def]
   decide
 
-/-- The vector at `3α₁ + α₂` lies in the tangent Lie algebra of the positive subgroup. -/
+/-- The vector at $`3\alpha_1 + \alpha_2` lies in the tangent Lie algebra of the positive subgroup.
+-/
 theorem cotangentLinearEquiv_longRootVector_mem :
     Derivation.cotangentLinearEquiv (B := F) longRootVector ∈
       positiveDefiningIdeal.lieSubalgebra :=
@@ -248,7 +259,7 @@ theorem cotangentLinearEquiv_highestLongRootVector_mem :
       positiveDefiningIdeal.lieSubalgebra :=
   includePositiveTangent_mem _
 
-/-- The long-root vector is nonzero, as witnessed by its `(0, 4)` matrix entry. -/
+/-- The long-root vector is nonzero, as witnessed by its $`(0, 4)` matrix entry. -/
 @[simp]
 theorem longRootVector_ne_zero : longRootVector ≠ 0 := by
   intro h
@@ -256,7 +267,7 @@ theorem longRootVector_ne_zero : longRootVector ≠ 0 := by
   rw [tangentMatrix_longRootVector, map_zero] at he
   exact absurd he (by decide)
 
-/-- The highest-root vector is nonzero, as witnessed by its `(0, 5)` matrix entry. -/
+/-- The highest-root vector is nonzero, as witnessed by its $`(0, 5)` matrix entry. -/
 @[simp]
 theorem highestLongRootVector_ne_zero : highestLongRootVector ≠ 0 := by
   intro h
@@ -364,14 +375,15 @@ private theorem long_space_split_eq_span (b : Bool) :
   erw [long_character_coordinates b]
   rw [adjointWeightSpace_splitMaximalTorus_weightCharacter_eq_weightTorus, long_space_eq_span]
 
-/-- The root space of `3α₁ + α₂` in the chosen split maximal torus is the constructed line. -/
+/-- The root space of $`3\alpha_1 + \alpha_2` in the chosen split maximal torus is the constructed
+line. -/
 theorem adjointWeightSpace_long_eq_span :
     Derivation.adjointWeightSpace splitMaximalTorus.coordinateMap.hom
         (Multiplicative.ofAdd (3 • simpleRootCharacter 0 + simpleRootCharacter 1)) =
       F ∙ longRootVector := by
   simpa only [Bool.false_eq_true, ↓reduceIte, one_smul] using long_space_split_eq_span false
 
-/-- The root space of the highest root `3α₁ + 2α₂` is the constructed line. -/
+/-- The root space of the highest root $`3\alpha_1 + 2\alpha_2` is the constructed line. -/
 theorem adjointWeightSpace_highestLong_eq_span :
     Derivation.adjointWeightSpace splitMaximalTorus.coordinateMap.hom
         (Multiplicative.ofAdd (3 • simpleRootCharacter 0 + 2 • simpleRootCharacter 1)) =
@@ -403,13 +415,13 @@ private theorem isPositiveRoot_long_character (b : Bool) :
     · exact cotangentLinearEquiv_longRootVector_mem
     · exact cotangentLinearEquiv_highestLongRootVector_mem
 
-/-- The nonsimple long root `3α₁ + α₂` is an intrinsic positive root of the carrier. -/
+/-- The nonsimple long root $`3\alpha_1 + \alpha_2` is an intrinsic positive root of the carrier. -/
 theorem isPositiveRoot_long :
     splitMaximalTorus.IsPositiveRoot positiveDefiningIdeal
       (3 • simpleRootCharacter 0 + simpleRootCharacter 1) := by
   simpa only [Bool.false_eq_true, ↓reduceIte, one_smul] using isPositiveRoot_long_character false
 
-/-- The highest root `3α₁ + 2α₂` is an intrinsic positive root of the carrier. -/
+/-- The highest root $`3\alpha_1 + 2\alpha_2` is an intrinsic positive root of the carrier. -/
 theorem isPositiveRoot_highestLong :
     splitMaximalTorus.IsPositiveRoot positiveDefiningIdeal
       (3 • simpleRootCharacter 0 + 2 • simpleRootCharacter 1) :=

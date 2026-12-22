@@ -11,55 +11,61 @@ public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Root.Scheme
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Root.Subgroup
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Frobenius.Basic
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.OperatorCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Realization of the tripled D₄ Chevalley datum
 
-The full-weight Chevalley datum `TauCeti.D4Tripled.chevalleyDatum` on the pinned rational
-D₄ Lie algebra and the represented twenty-four-dimensional tripled carrier
-`TauCeti.D4Tripled.groupScheme`, built on `V(ϖ₁) ⊕ V(ϖ₃) ⊕ V(ϖ₄)`, define the same closed
-subgroup scheme of `GL₂₄` over `ℤ`. Their Lie-algebra inputs differ: the datum acts through the
-pinned Lie algebra and `TauCeti.DynkinType.serreLiftEquiv`, the carrier through the Serre
-presentation of the tripled weight table. Their eight signed simple root operators on the integral
-coordinate lattice agree, so their root-subgroup coordinate maps, and hence their defining Hopf
-ideals, agree. The torus uses the same twenty-four tripled weights, in the same fundamental-weight
-coordinates, in both constructions.
+The full-weight Chevalley datum {name}`TauCeti.D4Tripled.chevalleyDatum` on the pinned rational D₄
+Lie algebra and the represented twenty-four-dimensional tripled carrier
+{name}`TauCeti.D4Tripled.groupScheme`, built on
+$`V(\varpi_1) \oplus V(\varpi_3) \oplus V(\varpi_4)`, define the same closed subgroup scheme of
+$`\operatorname{GL}_{24}` over $`\mathbb{Z}`. Their Lie-algebra inputs differ: the datum acts
+through the pinned Lie algebra and {name}`TauCeti.DynkinType.serreLiftEquiv`, the carrier through
+the Serre presentation of the tripled weight table. Their eight signed simple root operators on the
+integral coordinate lattice agree, so their root-subgroup coordinate maps, and hence their defining
+Hopf ideals, agree. The torus uses the same twenty-four tripled weights, in the same
+fundamental-weight coordinates, in both constructions.
 
-`TauCeti.D4Tripled.chevalleyDatumPointsEquiv` identifies their points over every commutative
-ring without changing any matrix. It matches both signs of the simple root subgroups with the
-same node and parameter and the entire torus with the same parameter, is natural in the value
-ring, and intertwines the independently defined Frobenius maps. This is a realization of this
+{forward}`TauCeti.D4Tripled.chevalleyDatumPointsEquiv` identifies their points over every
+commutative ring without changing any matrix. It matches both signs of the simple root subgroups
+with the same node and parameter and the entire torus with the same parameter, is natural in the
+value ring, and intertwines the independently defined Frobenius maps. This is a realization of this
 particular datum; it does not compare the datum with the simply connected datum
-`TauCeti.DynkinType.scChevalleyDatum`, and it asserts no generation of all points by root
-subgroups. The triality automorphism of the carrier is not transported here.
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Chevalley.SimplyConnected")}`TauCeti.DynkinType.scChevalleyDatum`,
+and it asserts no generation of all points by root subgroups. The triality automorphism of the
+carrier is not transported here.
 
 ## Main definitions
 
-* `TauCeti.D4Tripled.chevalleyDatumPointsEquiv`: the matrix-preserving isomorphism between
+* {forward}`TauCeti.D4Tripled.chevalleyDatumPointsEquiv`: the matrix-preserving isomorphism between
   the points of the datum and of the carrier over every commutative ring.
 
 ## Main results
 
-* `TauCeti.D4Tripled.kostantToralDefiningIdeal_chevalleyDatum`,
-  `TauCeti.D4Tripled.chevalleyDatum_groupScheme` and
-  `TauCeti.D4Tripled.chevalleyDatum_points`: equality of the integral defining Hopf ideals, of
-  the group schemes over `ℤ` and of the matrix point subgroups over every commutative ring.
-* `TauCeti.D4Tripled.chevalleyDatumPointsEquiv_rootSubgroupPoints_simpleIndex`,
-  `TauCeti.D4Tripled.chevalleyDatumPointsEquiv_rootSubgroupPoints_neg_simpleIndex` and
-  `TauCeti.D4Tripled.chevalleyDatumPointsEquiv_torusPoints`, with their inverse forms: the
+* {forward}`TauCeti.D4Tripled.kostantToralDefiningIdeal_chevalleyDatum`,
+  {forward}`TauCeti.D4Tripled.chevalleyDatum_groupScheme` and
+  {forward}`TauCeti.D4Tripled.chevalleyDatum_points`: equality of the integral defining Hopf ideals,
+  of the group schemes over $`\mathbb{Z}` and of the matrix point subgroups over every commutative
+  ring.
+* {forward}`TauCeti.D4Tripled.chevalleyDatumPointsEquiv_rootSubgroupPoints_simpleIndex`,
+  {forward}`TauCeti.D4Tripled.chevalleyDatumPointsEquiv_rootSubgroupPoints_neg_simpleIndex` and
+  {forward}`TauCeti.D4Tripled.chevalleyDatumPointsEquiv_torusPoints`, with their inverse forms: the
   transport equations on simple root subgroups and torus points.
-* `TauCeti.D4Tripled.chevalleyDatumPointsEquiv_map` and
-  `TauCeti.D4Tripled.chevalleyDatumPointsEquiv_frobenius`: naturality in the value ring and
+* {forward}`TauCeti.D4Tripled.chevalleyDatumPointsEquiv_map` and
+  {forward}`TauCeti.D4Tripled.chevalleyDatumPointsEquiv_frobenius`: naturality in the value ring and
   intertwining of the Frobenius maps.
 
-The organization follows `TauCeti.Algebra.Lie.E6.Minuscule.Realization`, the realization of the
-minuscule E₆ datum.
+The organization follows {module -checked}`TauCeti.Algebra.Lie.E6.Minuscule.Realization`, the
+realization of the minuscule E₆ datum.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Corollary 5 to Theorem 4′.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1–2.
-* R. W. Carter, *Simple Groups of Lie Type*, §12.2.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Corollary 5 to Theorem 4′.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1–2.
+* R. W. Carter, _Simple Groups of Lie Type_, §12.2.
 -/
 
 public section
@@ -100,8 +106,10 @@ private theorem lattice_transport
   exact key (coordinateLattice (Fin 24)) (coordinateLatticeBasis (Fin 24)) lattice_def.symm
     fun a => (coe_coordinateLatticeBasis (Fin 24) a).trans (Pi.basisFun_apply ℚ (Fin 24) a)
 
-/-- `lattice_transport` for a statement that also uses the stability of the lattice under the
-datum's Kostant form, supplied for the datum's lattice by `representation_mem_lattice`. -/
+/-- {name}`lattice_transport` for a statement that also uses the stability of the lattice under the
+datum's Kostant form, supplied for the datum's lattice by
+{name (full := TauCeti.DynkinType.ChevalleyDatum.representation_mem_lattice)}`representation_mem_lattice`.
+-/
 private theorem lattice_transport_stable {ht : (DynkinType.D 4).Valid}
     (P : ∀ M : AddSubgroup (Fin 24 → ℚ), (∀ u ∈ kostantForm
       ((DynkinType.D 4).lieBasis ht).rootGenerator ((DynkinType.D 4).lieBasis ht).h, ∀ m ∈ M,
@@ -111,7 +119,7 @@ private theorem lattice_transport_stable {ht : (DynkinType.D 4).Valid}
   lattice_transport (fun M b => ∀ hM, P M hM b) h _
 
 /-- The pinned tripled datum and the represented carrier have the same integral Hopf ideal in
-`GL₂₄`. -/
+$`\operatorname{GL}_{24}`. -/
 theorem kostantToralDefiningIdeal_chevalleyDatum :
     kostantToralDefiningIdeal ((DynkinType.D 4).lieBasis (by decide)).rootGenerator
       ((DynkinType.D 4).lieBasis (by decide)).h chevalleyDatum.representation
@@ -126,7 +134,7 @@ theorem kostantToralDefiningIdeal_chevalleyDatum :
   exact kostantToralDefiningIdeal_eq_of_operator_eq (κ := Fin 4) _ _ _ lattice.toAddSubgroup hM
     latticeBasis _ _ _ _ _ _ _ rootAction_eq
 
-/-- The group scheme of the pinned tripled datum is the represented carrier over `ℤ`. -/
+/-- The group scheme of the pinned tripled datum is the represented carrier over $`\mathbb{Z}`. -/
 theorem chevalleyDatum_groupScheme : chevalleyDatum.groupScheme = groupScheme := by
   rw [ChevalleyDatum.groupScheme, kostantToralGroupScheme, kostantToralDefiningIdeal_chevalleyDatum,
     groupScheme_def]

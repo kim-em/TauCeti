@@ -8,45 +8,48 @@ module
 public import TauCeti.Algebra.Lie.E6.DoubledMinuscule.Root.Differential
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Adjoint.WeightSpace
 import TauCeti.Algebra.AlgebraicGroup.Tangent.FiniteType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjoint characters of the integral doubled E₆ root vectors
 
 The normalized differentials of the twelve numbered root subgroups of the integral carrier on
-`V(ϖ₁) ⊕ V(ϖ₆)` are eigenvectors for its weight torus. The eigencharacters are the integral
-signed simple roots, not their reductions modulo the characteristic of a value ring.
-The adjoint-action equation holds with values in every commutative ring, including nonreduced
-rings, without a smoothness assumption on the carrier.
+$`V(\varpi_1) \oplus V(\varpi_6)` are eigenvectors for its weight torus. The eigencharacters are the
+integral signed simple roots, not their reductions modulo the characteristic of a value ring. The
+adjoint-action equation holds with values in every commutative ring, including nonreduced rings,
+without a smoothness assumption on the carrier.
 
 When the integral augmentation cotangent module is projective, the same vectors, transported
-through `Derivation.cotangentLinearEquiv`, belong to the corresponding adjoint comodule weight
+through {name}`Derivation.cotangentLinearEquiv`, belong to the corresponding adjoint comodule weight
 spaces. Those characters are nontrivial adjoint weights. This supplies the weight compatibility
 of the normalized differentials used in a pinning; it does not prove cotangent projectivity,
 that the root lines exhaust their weight spaces, maximality of the torus, or the existence of a
 Borel. The carrier is not identified with an independently pinned simply connected group scheme.
 As in the generic adjoint API, projectivity refers to the cotangent algebra's integer module.
-When stating these hypotheses over `ℤ`, give `Algebra.toModule` and
-`Ideal.instModuleCotangentOfAlgebra` local instance priority over the additive-group module.
+When stating these hypotheses over $`\mathbb{Z}`, give {name}`Algebra.toModule` and
+{name}`Ideal.instModuleCotangentOfAlgebra` local instance priority over the additive-group module.
 
 ## Main results
 
-* `TauCeti.E6DoubledMinuscule.adDerivation_weightTorus_rootVector`: torus points act on each
-  normalized root differential through its signed simple-root character.
-* `TauCeti.E6DoubledMinuscule.mem_adjointWeightSpace_iff`: the integral carrier's adjoint
+* {forward}`TauCeti.E6DoubledMinuscule.adDerivation_weightTorus_rootVector`: torus points act on
+  each normalized root differential through its signed simple-root character.
+* {forward}`TauCeti.E6DoubledMinuscule.mem_adjointWeightSpace_iff`: the integral carrier's adjoint
   weight-space criterion in matrix coordinates, assuming cotangent projectivity.
-* `TauCeti.E6DoubledMinuscule.rootVector_mem_adjointWeightSpace`: the normalized root
+* {forward}`TauCeti.E6DoubledMinuscule.rootVector_mem_adjointWeightSpace`: the normalized root
   differentials, viewed in the cotangent dual, have their prescribed adjoint weights.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§10.a and 21.1.
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate V.
+* J. S. Milne, _Algebraic Groups_ (2017), §§10.a and 21.1.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate V.
 
-The normalization is `TauCeti.E6DoubledMinuscule.rootVector`; the weight-space interpretation
-uses `TauCeti.HopfIdeal.mem_adjointWeightSpace_iff_of_weightTorus`, as in the short-root G₂ and
-F₄ constructions. The matrix support calculation uses the general Kostant weight-basis lemma
-`TauCeti.UniversalEnvelopingAlgebra.repr_eq_zero_of_isCartanWeightVector`.
+The normalization is {name}`TauCeti.E6DoubledMinuscule.rootVector`; the weight-space interpretation
+uses {name}`TauCeti.HopfIdeal.mem_adjointWeightSpace_iff_of_weightTorus`, as in the short-root G₂
+and F₄ constructions. The matrix support calculation uses the general Kostant weight-basis lemma
+{name}`TauCeti.UniversalEnvelopingAlgebra.repr_eq_zero_of_isCartanWeightVector`.
 -/
 
 public section

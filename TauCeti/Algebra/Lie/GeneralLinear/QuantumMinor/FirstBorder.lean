@@ -9,19 +9,23 @@ public import TauCeti.Algebra.Lie.GeneralLinear.QuantumMinor.Basic
 import Mathlib.GroupTheory.Perm.Fin
 import TauCeti.Algebra.Lie.GeneralLinear.QuantumMinor.Commutator
 import TauCeti.Data.Fin.Tuple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first-border expansion of a quantum minor
 
-A quantum minor whose first row index does not occur among its columns is the signed
-contraction of its cofactors at `u - 1` with the entries of that row, placed on the right
-(`quantumMinor_cons_eq_sum_mul`). Adjoining a common first row and column to a quantum minor
-gives a corner term and a contraction of the two off-diagonal borders against the smaller
-minors (`quantumMinor_first_border`). The corner
-cofactor starts at `u - 1`; the cofactors in the contraction start at `u - 2` and
-are multiplied by the border entries on opposite sides.
+A quantum minor whose first row index does not occur among its columns is the signed contraction of
+its cofactors at $`u - 1` with the entries of that row, placed on the right
+({forward (full := Matrix.quantumMinor_cons_eq_sum_mul)}`quantumMinor_cons_eq_sum_mul`). Adjoining a
+common first row and column to a quantum minor gives a corner term and a contraction of the two
+off-diagonal borders against the smaller minors
+({forward (full := Matrix.quantumMinor_first_border)}`quantumMinor_first_border`). The corner
+cofactor starts at $`u - 1`; the cofactors in the contraction start at $`u - 2` and are multiplied
+by the border entries on opposite sides.
 
-The principal-tuple identity is L. Alpöge's `Formalism.FourierDecayAlt.P.border_first_expansion`
+The principal-tuple identity is L. Alpöge's the external lemma on the first-border expansion
 in the formalization of the Riemann hypothesis for Dirichlet L-functions.
 -/
 
@@ -47,10 +51,10 @@ private theorem firstBorder_column_shift (E : Matrix ι ι A) (u : K) (i j : ι)
     abel
   · simp [hij, Ne.symm hij, pow_succ]
 
-/-- The expansion of a quantum minor whose first row index `e` is not among the column indices:
-the minor is the signed contraction of the cofactors at `u - 1` with the entries of row `e`,
-which stand to the right. Only the indicated mixed commutators between row `e` and the other
-rows are needed; in particular the tuples need not be injective. -/
+/-- The expansion of a quantum minor whose first row index {lean}`e` is not among the column
+indices: the minor is the signed contraction of the cofactors at $`u - 1` with the entries of row
+{lean}`e`, which stand to the right. Only the indicated mixed commutators between row {lean}`e` and
+the other rows are needed; in particular the tuples need not be injective. -/
 theorem quantumMinor_cons_eq_sum_mul (E : Matrix ι ι A) {n : ℕ} (u : K)
     (a : Fin n → ι) (b : Fin (n + 1) → ι) (e : ι) (hb : ∀ j, b j ≠ e)
     (hE : ∀ i j (k : Fin (n + 1)), j < k →
@@ -95,10 +99,10 @@ theorem quantumMinor_cons_eq_sum_mul (E : Matrix ι ι A) {n : ℕ} (u : K)
     refine Finset.sum_congr rfl fun j _ ↦ Finset.sum_congr rfl fun i _ ↦ ?_
     simp only [Fin.tail, mul_smul_comm, smul_mul_assoc, mul_assoc, smul_comm ((-1 : ℤ) ^ i.val)]
 
-/-- The expansion of a quantum minor with a common first row and column index `e` outside
+/-- The expansion of a quantum minor with a common first row and column index {lean}`e` outside
 both nonempty interior tuples. Only the indicated mixed commutators are needed; in particular
 the interior tuples need not be injective. For empty tuples the corner term is the whole minor,
-as given by `quantumMinor_fin_one`. -/
+as given by {name}`quantumMinor_fin_one`. -/
 theorem quantumMinor_first_border (E : Matrix ι ι A) {n : ℕ} (u : K)
     (a b : Fin (n + 1) → ι) (e : ι) (ha : ∀ i, a i ≠ e) (hb : ∀ j, b j ≠ e)
     (hE : ∀ i j k, j < k →

@@ -7,29 +7,35 @@ module
 
 public import TauCeti.Algebra.Lie.F4.ShortRoot.Modular.Basis
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.F4.SpecialMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A basis of the modular F4 quotient by the short-root subspace
 
 The complement of the short-root coordinates consists of the twenty-four long-root vectors and
-simple coroots at zero-based Lean indices `0` and `1`. The special F4 root permutation indexes
-these coordinates by the same `Fin 26` labels as the short-root basis. Their images in the quotient
-form a basis with the normalization required by the special isogeny.
+simple coroots at zero-based Lean indices $`0` and $`1`. The special F4 root permutation indexes
+these coordinates by the same {lean}`Fin 26` labels as the short-root basis. Their images in the
+quotient form a basis with the normalization required by the special isogeny.
 
 ## Implementation notes
 
-`range_f4LongRootBasisCoordinate`, `f4ModularChevalleyBasis_longRootBasisCoordinate_twelve` and
-`f4ModularChevalleyBasis_longRootBasisCoordinate_thirteen` are deliberately not `@[simp]`. Their
-discrimination-tree keys unfold the reducible F₄ carrier types into tens of thousands of keys, and
-the per-module simp summary in the olean then holds a list chain deep enough to overflow the stack
-of `leantar` when the build cache is packed or unpacked. Pass them to `simp` by name.
+{forward (full := TauCeti.DynkinType.range_f4LongRootBasisCoordinate)}`range_f4LongRootBasisCoordinate`,
+{forward (full := TauCeti.DynkinType.f4ModularChevalleyBasis_longRootBasisCoordinate_twelve)}`f4ModularChevalleyBasis_longRootBasisCoordinate_twelve`
+and
+{forward (full := TauCeti.DynkinType.f4ModularChevalleyBasis_longRootBasisCoordinate_thirteen)}`f4ModularChevalleyBasis_longRootBasisCoordinate_thirteen`
+are deliberately not {attr}`@[simp]`. Their discrimination-tree keys unfold the reducible F₄ carrier
+types into tens of thousands of keys, and the per-module simp summary in the olean then holds a list
+chain deep enough to overflow the stack of leantar when the build cache is packed or unpacked. Pass
+them to {tactic}`simp` by name.
 
 ## References
 
-* R. Steinberg, *Endomorphisms of linear algebraic groups*, Memoirs AMS 80 (1968), §11, for the
-  special isogeny of type `F₄` in characteristic two.
-* R. W. Carter, *Simple Groups of Lie Type*, §12.3.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate VIII, for the root
+* R. Steinberg, _Endomorphisms of linear algebraic groups_, Memoirs AMS 80 (1968), §11, for the
+  special isogeny of type $`F_4` in characteristic two.
+* R. W. Carter, _Simple Groups of Lie Type_, §12.3.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate VIII, for the root
   coordinates and the simple-root numbering.
 -/
 
@@ -61,7 +67,7 @@ private theorem f4LongSimpleIndex_injective : Function.Injective f4LongSimpleInd
 
 /-- The full Chevalley-basis coordinate complementary to a short-root-representation coordinate.
 A short-root label is sent through the special root permutation to its long-root partner; zero
-coordinates `12`, `13` are sent to simple-coroot labels `1`, `0`, respectively. -/
+coordinates $`12`, $`13` are sent to simple-coroot labels $`1`, $`0`, respectively. -/
 def f4LongRootBasisCoordinate (a : Fin 26) : f4ChevalleyIndex :=
   match f4ShortRootWeightIndexEquiv a with
   | Sum.inl i => Sum.inl (f4KillingRootLabel (f4SpecialIsogenyIndexEquiv i))
@@ -188,8 +194,8 @@ theorem range_f4LongRootBasisCoordinate :
 def f4LongRootComplement : Submodule (ZMod 2) f4ModularChevalleyLieAlgebra :=
   Submodule.span (ZMod 2) (f4ModularChevalleyBasis '' f4ShortChevalleyIndicesᶜ)
 
-/-- **The short-root subspace and its coordinate complement decompose the reduced Chevalley Lie
-algebra.**  This is what makes the complementary coordinates a basis of the quotient. -/
+/-- *The short-root subspace and its coordinate complement decompose the reduced Chevalley Lie
+algebra.*  This is what makes the complementary coordinates a basis of the quotient. -/
 theorem isCompl_f4ShortRootSubspace_f4LongRootComplement :
     IsCompl f4ShortRootSubspace f4LongRootComplement := by
   rw [f4ShortRootSubspace_eq_span, f4LongRootComplement]
@@ -209,7 +215,7 @@ private theorem f4LongRootBasisCoordinate_linearIndependent :
   f4ModularChevalleyBasis.linearIndependent.comp _ f4LongRootBasisCoordinate_injective
 
 /-- The long-root and long-simple-coroot coordinate basis complementary to
-`f4ShortRootSubspace`. -/
+{name}`f4ShortRootSubspace`. -/
 noncomputable def f4LongRootComplementBasis :
     Basis (Fin 26) (ZMod 2) f4LongRootComplement :=
   (Basis.span f4LongRootBasisCoordinate_linearIndependent).map
@@ -241,7 +247,7 @@ theorem f4ModularChevalleyBasis_longRootBasisCoordinate_thirteen :
       (Sum.inr ((F4.lieBasis valid_F4).baseSupportEquiv i)))
     f4LongSimpleIndex_one).trans (f4ModularSimpleCoroot_eq_basis _).symm
 
-/-- **The special-isogeny-indexed basis of the modular quotient by the short-root subspace.** -/
+/-- *The special-isogeny-indexed basis of the modular quotient by the short-root subspace.* -/
 noncomputable def f4ShortRootQuotientBasis :
     Basis (Fin 26) (ZMod 2) (f4ModularChevalleyLieAlgebra ⧸ f4ShortRootSubspace) :=
   f4LongRootComplementBasis.map

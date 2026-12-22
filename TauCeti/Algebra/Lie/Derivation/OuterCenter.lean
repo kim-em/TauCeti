@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.Lie.Derivation.Center
 public import TauCeti.Algebra.Lie.Derivation.Continuous
 public import TauCeti.Algebra.Lie.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The action of continuous outer derivations on the center
@@ -17,26 +20,27 @@ Consequently the continuous outer derivations act on the center by ordinary comm
 algebra derivations. This is the canonical action used to read the infinitesimal motion of a
 central character from an outer class, without choosing its representative.
 
-`ContinuousOuterDerivation.restrictCenter` is a Lie algebra homomorphism, so its action respects
-commutators as well as addition and scalars. Each resulting derivation of the center is
-continuous. For each central element, evaluation is also continuous in the outer class with
-its quotient topology. No separation assumption on the quotient is needed: the construction
-uses the actual image of inner derivations, not its closure.
+{forward (full := TauCeti.ContinuousOuterDerivation.restrictCenter)}`ContinuousOuterDerivation.restrictCenter`
+is a Lie algebra homomorphism, so its action respects commutators as well as addition and scalars.
+Each resulting derivation of the center is continuous. For each central element, evaluation is also
+continuous in the outer class with its quotient topology. No separation assumption on the quotient
+is needed: the construction uses the actual image of inner derivations, not its closure.
 
 This anchor is linear over the center and satisfies the Lie–Rinehart coefficient identity
-`⁅D, z • E⁆ = z • ⁅D, E⁆ + restrictCenter R A D z • E`.
+$`[D, z \cdot E] = z \cdot [D, E] + \operatorname{restrictCenter}(R, A, D, z) \cdot E`.
 These identities allow central coefficients in infinitesimal module deformations; they do
 not assert that derivations are linear over the center.
 
-The construction combines `derivationLieAlgebra.restrictCenter`, the quotient by the actual
-inner image, and the universal property `LieIdeal.liftQ`.
+The construction combines
+{name (full := TauCeti.derivationLieAlgebra.restrictCenter)}`derivationLieAlgebra.restrictCenter`,
+the quotient by the actual inner image, and the universal property {name}`LieIdeal.liftQ`.
 
 ## References
 
-* N. Jacobson, *Lie Algebras* (1962), Chapter I, §2, for restriction to the center.
-* E. Frenkel, *Langlands Correspondence for Loop Groups* (2007), for the action of outer
+* N. Jacobson, _Lie Algebras_ (1962), Chapter I, §2, for restriction to the center.
+* E. Frenkel, _Langlands Correspondence for Loop Groups_ (2007), for the action of outer
   derivations on central characters in the critical-level setting.
-* G. S. Rinehart, *Differential forms on general commutative algebras*, Transactions of the
+* G. S. Rinehart, _Differential forms on general commutative algebras_, Transactions of the
   American Mathematical Society 108 (1963), 195–222.
 -/
 

@@ -13,45 +13,51 @@ import Mathlib.RingTheory.Flat.Basic
 import TauCeti.Algebra.Module.Filtration.Exact
 import TauCeti.LinearAlgebra.ExteriorPower.TensorProduct
 import TauCeti.RingTheory.GradedAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exactness of the standard complex
 
-Let `L` be a Lie algebra over a commutative ring `R` that is free of finite rank as an
-`R`-module, and `U = U(L)`. The standard complex `U ⊗ ⋀• L` is exact in positive degrees
-(`TauCeti.LieAlgebra.standardComplex_exactAt`). Together with exactness in degree zero
-(`TauCeti.LieAlgebra.standardComplex.exact_d_zero_ε`), this makes the standard complex,
-augmented by the counit, a resolution of the trivial module `R`.
+Let $`L` be a Lie algebra over a commutative ring $`R` that is free of finite rank as an
+$`R`-module, and $`U = U(L)`. The standard complex $`U \otimes \bigwedge^{\bullet} L` is exact in
+positive degrees ({forward}`TauCeti.LieAlgebra.standardComplex_exactAt`). Together with exactness in
+degree zero ({name}`TauCeti.LieAlgebra.standardComplex.exact_d_zero_ε`), this makes the standard
+complex, augmented by the counit, a resolution of the trivial module $`R`.
 
-The proof filters `U ⊗ ⋀ʲ L` by the PBW filtration: in degree `p`, by the image of
-`U_{≤ p - j} ⊗ ⋀ʲ L` (`TauCeti.LieAlgebra.standardComplex.filtration`). The differential
-`d(u ⊗ x₀ ∧ ⋯ ∧ xₖ) = ∑ ± u xᵢ ⊗ ⋯ + ∑ ± u ⊗ ⁅xᵢ, xⱼ⁆ ∧ ⋯` respects it, and on graded pieces
-only the first sum survives. Through the PBW symbol `U_{≤ n} → Sym L`
-(`TauCeti.UniversalEnvelopingAlgebra.pbwSymbol`), the graded pieces become `Symⁿ L ⊗ ⋀ʲ L` and
-the differential becomes the Koszul differential of `Sym L ⊗ ⋀ L`, which is exact in positive
-degrees (`TauCeti.exact_baseChangeKoszulDifferential_symmetricAlgebra`). Exactness on graded
-pieces then gives exactness (`TauCeti.exact_of_exact_gradedPiece_map`). Freeness of `L` is used
-three times: for the PBW theorem, for the exactness of the Koszul complex of `Sym L`, which is the
-only step that uses finite rank, and to make `⋀ʲ L` flat, so that `U_{≤ n} ⊗ ⋀ʲ L` is a submodule of
-`U ⊗ ⋀ʲ L`.
+The proof filters $`U \otimes \bigwedge^j L` by the PBW filtration: in degree $`p`, by the image of
+$`U_{\le p - j} \otimes \bigwedge^j L` ({forward}`TauCeti.LieAlgebra.standardComplex.filtration`).
+The differential
+$`d(u \otimes x_0 \wedge \cdots \wedge x_k) = \sum \pm u x_i \otimes \cdots + \sum \pm u \otimes [x_i, x_j] \wedge \cdots`
+respects it, and on graded pieces only the first sum survives. Through the PBW symbol
+$`U_{\le n} \to \operatorname{Sym} L` ({name}`TauCeti.UniversalEnvelopingAlgebra.pbwSymbol`), the
+graded pieces become $`\operatorname{Sym}^n L \otimes \bigwedge^j L` and the differential becomes
+the Koszul differential of $`\operatorname{Sym} L \otimes \bigwedge L`, which is exact in positive
+degrees ({name}`TauCeti.exact_baseChangeKoszulDifferential_symmetricAlgebra`). Exactness on graded
+pieces then gives exactness ({name}`TauCeti.exact_of_exact_gradedPiece_map`). Freeness of $`L` is
+used three times: for the PBW theorem, for the exactness of the Koszul complex of
+$`\operatorname{Sym} L`, which is the only step that uses finite rank, and to make $`\bigwedge^j L`
+flat, so that $`U_{\le n} \otimes \bigwedge^j L` is a submodule of $`U \otimes \bigwedge^j L`.
 
 ## Main definitions
 
-* `TauCeti.LieAlgebra.standardComplex.filtration`: the PBW filtration of `U ⊗ ⋀ʲ L`.
+* {forward}`TauCeti.LieAlgebra.standardComplex.filtration`: the PBW filtration of
+  $`U \otimes \bigwedge^j L`.
 
 ## Main results
 
-* `TauCeti.LieAlgebra.standardComplex.filtration_le_comap_d`: the differential respects the
+* {forward}`TauCeti.LieAlgebra.standardComplex.filtration_le_comap_d`: the differential respects the
   filtration.
-* `TauCeti.LieAlgebra.standardComplex.exact_d`: the differentials are exact.
-* `TauCeti.LieAlgebra.standardComplex_exactAt`: the standard complex is exact in positive
+* {forward}`TauCeti.LieAlgebra.standardComplex.exact_d`: the differentials are exact.
+* {forward}`TauCeti.LieAlgebra.standardComplex_exactAt`: the standard complex is exact in positive
   degrees.
 
 ## References
 
-* H. Cartan and S. Eilenberg, *Homological Algebra*, Princeton University Press, 1956,
+* H. Cartan and S. Eilenberg, _Homological Algebra_, Princeton University Press, 1956,
   Chapter XIII.
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge University Press, 1994,
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge University Press, 1994,
   §7.7.
 -/
 
@@ -67,21 +73,22 @@ variable (R : Type u) (L : Type v) [CommRing R] [LieRing L] [LieAlgebra R L]
 
 local notation "U" => _root_.UniversalEnvelopingAlgebra R L
 
-/-- The PBW filtration of `U(L) ⊗ ⋀ʲ L` in degree `p`: the span of the `u ⊗ y` with `u` of PBW
-degree at most `p - j`. -/
+/-- The PBW filtration of $`U(L) \otimes \bigwedge^j L` in degree {lean}`p`: the span of the
+$`u \otimes y` with $`u` of PBW degree at most $`p - j`. -/
 noncomputable def filtration (j : ℕ) (p : ℤ) : Submodule R (U ⊗[R] ⋀[R]^j L) :=
   ⨆ (n : ℕ) (_ : (n + j : ℤ) ≤ p),
     LinearMap.range ((pbwFiltration R L n).subtype.rTensor (⋀[R]^j L))
 
 variable {R L}
 
-/-- A pure tensor `u ⊗ y` with `u ∈ U_{≤ n}` lies in the filtration in every degree `p ≥ n + j`. -/
+/-- A pure tensor $`u \otimes y` with $`u \in U_{\le n}` lies in the filtration in every degree
+$`p \ge n + j`. -/
 theorem tmul_mem_filtration {j n : ℕ} {p : ℤ} (hp : (n + j : ℤ) ≤ p) {u : U}
     (hu : u ∈ pbwFiltration R L n) (y : ⋀[R]^j L) : u ⊗ₜ y ∈ filtration R L j p :=
   Submodule.mem_iSup_of_mem n <| Submodule.mem_iSup_of_mem hp ⟨⟨u, hu⟩ ⊗ₜ y, rfl⟩
 
-/-- A pure tensor whose first factor has PBW degree below `n` lies in the filtration in degree
-`n + j - 1`. -/
+/-- A pure tensor whose first factor has PBW degree below {lean}`n` lies in the filtration in degree
+$`n + j - 1`. -/
 theorem tmul_mem_filtration_of_mem_previous {j n : ℕ} {u : U}
     (hu : u ∈ pbwFiltrationPrevious R L n) (y : ⋀[R]^j L) :
     u ⊗ₜ y ∈ filtration R L j (n + j - 1) := by
@@ -99,7 +106,7 @@ variable (R L)
 theorem filtration_mono (j : ℕ) : Monotone (filtration R L j) := fun _ _ hpq ↦
   iSup_mono fun _ ↦ iSup_mono' fun h ↦ ⟨h.trans hpq, le_rfl⟩
 
-/-- The filtration vanishes below degree `j`. -/
+/-- The filtration vanishes below degree {lean}`j`. -/
 theorem filtration_eq_bot {j : ℕ} {p : ℤ} (hp : p < j) : filtration R L j p = ⊥ := by
   simp only [filtration, iSup_eq_bot]
   intro n hn
@@ -115,7 +122,8 @@ theorem iSup_filtration (j : ℕ) : ⨆ p, filtration R L j p = ⊤ := by
     exact Submodule.mem_iSup_of_mem ((n + j : ℕ) : ℤ) (tmul_mem_filtration (by simp) hn y)
   | add z z' hz hz' => exact add_mem hz hz'
 
-/-- In degree `n + j`, the filtration of `U(L) ⊗ ⋀ʲ L` is the image of `U_{≤ n} ⊗ ⋀ʲ L`. -/
+/-- In degree $`n + j`, the filtration of $`U(L) \otimes \bigwedge^j L` is the image of
+$`U_{\le n} \otimes \bigwedge^j L`. -/
 theorem filtration_natCast_add (n j : ℕ) :
     filtration R L j (n + j) =
       LinearMap.range ((pbwFiltration R L n).subtype.rTensor (⋀[R]^j L)) := by
@@ -124,7 +132,7 @@ theorem filtration_natCast_add (n j : ℕ) :
   rw [← Submodule.subtype_comp_inclusion _ _ hmn, LinearMap.rTensor_comp]
   exact LinearMap.range_comp_le_range _ _
 
-/-- **The differential of the standard complex respects the PBW filtration.** -/
+/-- *The differential of the standard complex respects the PBW filtration.* -/
 theorem filtration_le_comap_d (k : ℕ) (p : ℤ) :
     filtration R L (k + 1) p ≤ (filtration R L k p).comap ((d R L k).restrictScalars R) := by
   refine iSup₂_le fun n hn ↦ ?_
@@ -155,8 +163,8 @@ section Symbol
 
 variable {R L} [Module.Free R L]
 
-/-- The symbol of `w ∈ U_{≤ n} ⊗ ⋀ʲ L` vanishes exactly when `w` lies in the filtration in
-degree `n + j - 1`. -/
+/-- The symbol of $`w \in U_{\le n} \otimes \bigwedge^j L` vanishes exactly when {lean}`w` lies in
+the filtration in degree $`n + j - 1`. -/
 theorem rTensor_pbwSymbol_eq_zero_iff {n j : ℕ} (w : pbwFiltration R L n ⊗[R] ⋀[R]^j L) :
     (pbwSymbol R L n).rTensor _ w = 0 ↔
       (pbwFiltration R L n).subtype.rTensor _ w ∈ filtration R L j (n + j - 1) := by
@@ -179,8 +187,9 @@ theorem rTensor_pbwSymbol_eq_zero_iff {n j : ℕ} (w : pbwFiltration R L n ⊗[R
       refine ⟨w', hinj _ ?_⟩
       rw [← LinearMap.comp_apply, ← LinearMap.rTensor_comp, Submodule.subtype_comp_inclusion, hw']
 
-/-- The differential lifts to `U_{≤ n} ⊗ ⋀ᵏ⁺¹ L → U_{≤ n + 1} ⊗ ⋀ᵏ L`, where it takes symbols to
-Koszul differentials of symbols. -/
+/-- The differential lifts to
+$`U_{\le n} \otimes \bigwedge^{k+1} L \to U_{\le n + 1} \otimes \bigwedge^k L`, where it takes
+symbols to Koszul differentials of symbols. -/
 private theorem exists_rTensor_subtype_eq_d (n k : ℕ)
     (w : pbwFiltration R L n ⊗[R] ⋀[R]^(k + 1) L) :
     ∃ w' : pbwFiltration R L (n + 1) ⊗[R] ⋀[R]^k L,
@@ -226,9 +235,9 @@ private theorem exists_rTensor_subtype_eq_d (n k : ℕ)
           Finset.sum_const_zero, add_zero]
 
 /-- The graded pieces of the standard complex are exact, in the form used by
-`TauCeti.exact_of_exact_gradedPiece_map`: an element `y` of the filtration in degree `p` whose
-differential lies in degree `p - 1` is, up to degree `p - 1`, the differential of an element of
-degree `p`. -/
+{name}`TauCeti.exact_of_exact_gradedPiece_map`: an element {lean}`y` of the filtration in degree
+{lean}`p` whose differential lies in degree $`p - 1` is, up to degree $`p - 1`, the differential of
+an element of degree {lean}`p`. -/
 private theorem exists_d_sub_mem_filtration [Module.Finite R L] (k : ℕ) {p : ℤ}
     {y : U ⊗[R] ⋀[R]^(k + 1) L} (hy : y ∈ filtration R L (k + 1) p)
     (hdy : d R L k y ∈ filtration R L k (p - 1)) :
@@ -276,9 +285,10 @@ private theorem exists_d_sub_mem_filtration [Module.Finite R L] (k : ℕ) {p : �
       rw [map_sub, hv'σ, hv, ← (SymmetricAlgebra.ι R L).rTensor_proj_baseChangeKoszulDifferential
         (SymmetricAlgebra.ι_mem_homogeneousSubmodule R L), ht, hdeg, sub_self]
 
-/-- **The differentials of the standard complex are exact.** For a Lie algebra `L` that is free
-of finite rank over `R`, the differentials `U(L) ⊗ ⋀ᵏ⁺² L → U(L) ⊗ ⋀ᵏ⁺¹ L → U(L) ⊗ ⋀ᵏ L` are
-exact. -/
+/-- *The differentials of the standard complex are exact.* For a Lie algebra {lean}`L` that is free
+of finite rank over {lean}`R`, the differentials
+$`U(L) \otimes \bigwedge^{k+2} L \to U(L) \otimes \bigwedge^{k+1} L \to U(L) \otimes \bigwedge^k L`
+are exact. -/
 theorem exact_d [Module.Finite R L] (k : ℕ) : Function.Exact (d R L (k + 1)) (d R L k) := by
   have hgf : (d R L k).restrictScalars R ∘ₗ (d R L (k + 1)).restrictScalars R = 0 := by
     rw [← LinearMap.restrictScalars_comp, d_comp_d, LinearMap.restrictScalars_zero]
@@ -302,7 +312,7 @@ end TauCeti.LieAlgebra.standardComplex
 
 namespace TauCeti.LieAlgebra
 
-/-- **The standard complex is exact in positive degrees** for a Lie algebra that is free of finite
+/-- *The standard complex is exact in positive degrees* for a Lie algebra that is free of finite
 rank as a module. -/
 theorem standardComplex_exactAt (R : Type u) (L : Type v) [CommRing R] [LieRing L]
     [LieAlgebra R L] [Module.Free R L] [Module.Finite R L] (k : ℕ) :

@@ -9,33 +9,38 @@ public import Mathlib.Algebra.Lie.OfAssociative
 
 import Mathlib.LinearAlgebra.Span.Defs
 import Mathlib.Order.Zorn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximal commutative subspaces of a Lie algebra
 
-A subspace `t` of a Lie algebra `L` is a **maximal commutative subspace** when its elements
-commute with each other and every element of `L` commuting with all of `t` lies in `t`. For the
-Lie algebra of a compact Lie group these are the Lie algebras of the maximal tori. More
-generally, a submodule `𝔱` of a submodule `S` is a *maximal abelian subspace* of `S` when it is
-maximal among the submodules of `S` on which the bracket vanishes; the maximal commutative
+A subspace $`t` of a Lie algebra $`L` is a *maximal commutative subspace* when its elements commute
+with each other and every element of $`L` commuting with all of $`t` lies in $`t`. For the Lie
+algebra of a compact Lie group these are the Lie algebras of the maximal tori. More generally, a
+submodule $`\mathfrak{t}` of a submodule $`S` is a _maximal abelian subspace_ of $`S` when it is
+maximal among the submodules of $`S` on which the bracket vanishes; the maximal commutative
 subspaces are the maximal abelian subspaces of `⊤`.
 
 ## Main definitions
 
-* `Submodule.IsMaximalAbelianIn`: `𝔱` is maximal among the abelian subspaces of a submodule `S`.
+* {forward}`Submodule.IsMaximalAbelianIn`: $`\mathfrak{t}` is maximal among the abelian subspaces of
+  a submodule $`S`.
 
 ## Main results
 
-* `Submodule.IsMaximalAbelianIn.mk`, `Submodule.IsMaximalAbelianIn.le_of_ge`: constructing a
-  maximal abelian subspace of `S`, and its maximality.
-* `Submodule.IsMaximalAbelianIn.mem_of_forall_lie_eq_zero`,
-  `Submodule.IsMaximalAbelianIn.iInf_ker_ad_inf_eq`, `Submodule.IsMaximalAbelianIn.iInf_ker_ad_eq`,
-  `Submodule.exists_isMaximalAbelianIn_ge`: a maximal abelian subspace of `S` is its own
-  centralizer in `S`, and every abelian subspace of `S` lies in a maximal one.
-* `Submodule.IsMaximalAbelianIn.eq_bot_iff`: a maximal abelian subspace of `S` is zero exactly
-  when `S` is.
-* `TauCeti.iInf_ker_ad_eq_of_forall_lt`: a maximal abelian subspace is its own centralizer.
-* `TauCeti.exists_maximal_commuting_submodule`: every Lie algebra has a maximal commutative
+* {forward}`Submodule.IsMaximalAbelianIn.mk`, {forward}`Submodule.IsMaximalAbelianIn.le_of_ge`:
+  constructing a maximal abelian subspace of $`S`, and its maximality.
+* {forward}`Submodule.IsMaximalAbelianIn.mem_of_forall_lie_eq_zero`,
+  {forward}`Submodule.IsMaximalAbelianIn.iInf_ker_ad_inf_eq`,
+  {forward}`Submodule.IsMaximalAbelianIn.iInf_ker_ad_eq`,
+  {forward}`Submodule.exists_isMaximalAbelianIn_ge`: a maximal abelian subspace of $`S` is its own
+  centralizer in $`S`, and every abelian subspace of $`S` lies in a maximal one.
+* {forward}`Submodule.IsMaximalAbelianIn.eq_bot_iff`: a maximal abelian subspace of $`S` is zero
+  exactly when $`S` is.
+* {forward}`TauCeti.iInf_ker_ad_eq_of_forall_lt`: a maximal abelian subspace is its own centralizer.
+* {forward}`TauCeti.exists_maximal_commuting_submodule`: every Lie algebra has a maximal commutative
   subspace.
 -/
 
@@ -47,12 +52,12 @@ variable {R L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L] {x y : L}
 
 /-! ### Maximal abelian subspaces of a submodule -/
 
-/-- A maximal abelian subspace of `S`: a submodule `𝔱` of `S` on which the bracket vanishes,
-maximal under inclusion among such submodules. -/
+/-- A maximal abelian subspace of {lean}`S`: a submodule {lean}`𝔱` of {lean}`S` on which the bracket
+vanishes, maximal under inclusion among such submodules. -/
 def IsMaximalAbelianIn (𝔱 S : Submodule R L) : Prop :=
   Maximal (fun 𝔟 : Submodule R L ↦ 𝔟 ≤ S ∧ ∀ x ∈ 𝔟, ∀ y ∈ 𝔟, ⁅x, y⁆ = 0) 𝔱
 
-/-- `IsMaximalAbelianIn` is maximality among the abelian submodules of `S`. -/
+/-- {name}`IsMaximalAbelianIn` is maximality among the abelian submodules of {lean}`S`. -/
 theorem isMaximalAbelianIn_iff_maximal {𝔱 S : Submodule R L} :
     𝔱.IsMaximalAbelianIn S ↔
       Maximal (fun 𝔟 : Submodule R L ↦ 𝔟 ≤ S ∧ ∀ x ∈ 𝔟, ∀ y ∈ 𝔟, ⁅x, y⁆ = 0) 𝔱 :=
@@ -62,8 +67,8 @@ namespace IsMaximalAbelianIn
 
 variable {𝔱 S : Submodule R L}
 
-/-- A submodule `𝔱` of `S` on which the bracket vanishes, and which contains every abelian
-submodule of `S` containing it, is a maximal abelian subspace of `S`. -/
+/-- A submodule {lean}`𝔱` of {lean}`S` on which the bracket vanishes, and which contains every
+abelian submodule of {lean}`S` containing it, is a maximal abelian subspace of {lean}`S`. -/
 theorem mk (h𝔱 : 𝔱 ≤ S) (hab : ∀ x ∈ 𝔱, ∀ y ∈ 𝔱, ⁅x, y⁆ = 0)
     (hmax : ∀ ⦃𝔟 : Submodule R L⦄, 𝔟 ≤ S → (∀ x ∈ 𝔟, ∀ y ∈ 𝔟, ⁅x, y⁆ = 0) → 𝔱 ≤ 𝔟 → 𝔟 ≤ 𝔱) :
     𝔱.IsMaximalAbelianIn S :=
@@ -75,14 +80,14 @@ theorem le (h𝔱 : 𝔱.IsMaximalAbelianIn S) : 𝔱 ≤ S :=
 theorem lie_eq_zero (h𝔱 : 𝔱.IsMaximalAbelianIn S) (hx : x ∈ 𝔱) (hy : y ∈ 𝔱) : ⁅x, y⁆ = 0 :=
   (Maximal.prop h𝔱).2 x hx y hy
 
-/-- **Maximality**: an abelian submodule of `S` containing a maximal abelian subspace `𝔱` of `S`
-lies in `𝔱`. -/
+/-- *Maximality*: an abelian submodule of {lean}`S` containing a maximal abelian subspace {lean}`𝔱`
+of {lean}`S` lies in {lean}`𝔱`. -/
 theorem le_of_ge (h𝔱 : 𝔱.IsMaximalAbelianIn S) {𝔟 : Submodule R L} (h𝔟 : 𝔟 ≤ S)
     (hab : ∀ x ∈ 𝔟, ∀ y ∈ 𝔟, ⁅x, y⁆ = 0) (hle : 𝔱 ≤ 𝔟) : 𝔟 ≤ 𝔱 :=
   Maximal.le_of_ge h𝔱 ⟨h𝔟, hab⟩ hle
 
-/-- **`𝔱` is its own centralizer in `S`**: an element of `S` commuting with every element of a
-maximal abelian subspace `𝔱` of `S` lies in `𝔱`. -/
+/-- *{lean}`𝔱` is its own centralizer in {lean}`S`*: an element of {lean}`S` commuting with every
+element of a maximal abelian subspace {lean}`𝔱` of {lean}`S` lies in {lean}`𝔱`. -/
 theorem mem_of_forall_lie_eq_zero (h𝔱 : 𝔱.IsMaximalAbelianIn S) (hx : x ∈ S)
     (hcomm : ∀ t ∈ 𝔱, ⁅t, x⁆ = 0) : x ∈ 𝔱 := by
   -- `𝔱 + R x` is abelian and contained in `S`, so it equals `𝔱` by maximality.
@@ -97,7 +102,8 @@ theorem mem_of_forall_lie_eq_zero (h𝔱 : 𝔱.IsMaximalAbelianIn S) (hx : x �
   exact h𝔱.le_of_ge (sup_le h𝔱.le ((span_singleton_le_iff_mem _ _).mpr hx)) hab le_sup_left
     (mem_sup_right (mem_span_singleton_self x))
 
-/-- **`𝔱` is its own centralizer in `S`**, expressed as an intersection of kernels of `ad`. -/
+/-- *{lean}`𝔱` is its own centralizer in {lean}`S`*, expressed as an intersection of kernels of
+`ad`. -/
 theorem iInf_ker_ad_inf_eq (h𝔱 : 𝔱.IsMaximalAbelianIn S) :
     (⨅ H : 𝔱, LinearMap.ker (LieAlgebra.ad R L H)) ⊓ S = 𝔱 :=
   le_antisymm
@@ -105,13 +111,14 @@ theorem iInf_ker_ad_inf_eq (h𝔱 : 𝔱.IsMaximalAbelianIn S) :
       simpa using (Submodule.mem_iInf _).mp hY ⟨H, hH⟩)
     (le_inf (le_iInf fun H _ hH' ↦ by simpa using h𝔱.lie_eq_zero H.property hH') h𝔱.le)
 
-/-- **A maximal abelian subspace is its own centralizer.** If `𝔱` is maximal among all abelian
-subspaces of `L`, then the intersection of `ker (ad H)` over `H ∈ 𝔱` is `𝔱`. -/
+/-- *A maximal abelian subspace is its own centralizer.* If {lean}`𝔱` is maximal among all abelian
+subspaces of {lean}`L`, then the intersection of $`\ker(\operatorname{ad}(H))` over
+$`H \in \mathfrak{t}` is {lean}`𝔱`. -/
 theorem iInf_ker_ad_eq (h𝔱 : 𝔱.IsMaximalAbelianIn ⊤) :
     ⨅ H : 𝔱, LinearMap.ker (LieAlgebra.ad R L H) = 𝔱 := by
   simpa using h𝔱.iInf_ker_ad_inf_eq
 
-/-- A maximal abelian subspace of `S` is zero exactly when `S` is. -/
+/-- A maximal abelian subspace of {lean}`S` is zero exactly when {lean}`S` is. -/
 theorem eq_bot_iff (h𝔱 : 𝔱.IsMaximalAbelianIn S) : 𝔱 = ⊥ ↔ S = ⊥ := by
   refine ⟨fun h ↦ Submodule.eq_bot_iff _ |>.mpr fun x hx ↦ ?_, fun h ↦ le_bot_iff.mp (h ▸ h𝔱.le)⟩
   rw [← Submodule.mem_bot R, ← h]
@@ -121,7 +128,7 @@ theorem eq_bot_iff (h𝔱 : 𝔱.IsMaximalAbelianIn S) : 𝔱 = ⊥ ↔ S = ⊥ 
 
 end IsMaximalAbelianIn
 
-/-- Every abelian subspace of `S` lies in a maximal one, by Zorn's lemma. -/
+/-- Every abelian subspace of {lean}`S` lies in a maximal one, by Zorn's lemma. -/
 theorem exists_isMaximalAbelianIn_ge {𝔟 S : Submodule R L} (h𝔟 : 𝔟 ≤ S)
     (hab : ∀ x ∈ 𝔟, ∀ y ∈ 𝔟, ⁅x, y⁆ = 0) : ∃ 𝔱, 𝔟 ≤ 𝔱 ∧ 𝔱.IsMaximalAbelianIn S := by
   refine zorn_le_nonempty₀ {𝔠 | 𝔠 ≤ S ∧ ∀ x ∈ 𝔠, ∀ y ∈ 𝔠, ⁅x, y⁆ = 0}
@@ -140,17 +147,17 @@ namespace TauCeti
 
 variable {R L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
 
-/-- **A maximal abelian subspace is its own centralizer.** If `t` is an abelian subspace of `L`
-contained in no larger abelian subspace, every element commuting with all of `t` lies in `t`.
-This holds over every commutative ring. -/
+/-- *A maximal abelian subspace is its own centralizer.* If {lean}`t` is an abelian subspace of
+{lean}`L` contained in no larger abelian subspace, every element commuting with all of {lean}`t`
+lies in {lean}`t`. This holds over every commutative ring. -/
 theorem iInf_ker_ad_eq_of_forall_lt {t : Submodule R L} (ht : ∀ H ∈ t, ∀ H' ∈ t, ⁅H, H'⁆ = 0)
     (hmax : ∀ s : Submodule R L, t < s → ¬ ∀ H ∈ s, ∀ H' ∈ s, ⁅H, H'⁆ = 0) :
     ⨅ H : t, LinearMap.ker (LieAlgebra.ad R L H) = t :=
   (Submodule.IsMaximalAbelianIn.mk le_top ht fun 𝔟 _ h𝔟 hle ↦
     hle.eq_or_lt.elim (fun h ↦ h ▸ le_rfl) fun hlt ↦ (hmax 𝔟 hlt h𝔟).elim).iInf_ker_ad_eq
 
-/-- **Every Lie algebra has a maximal commutative subspace** `t`: the elements of `t` commute with
-each other, and every element commuting with all of `t` lies in `t`. -/
+/-- *Every Lie algebra has a maximal commutative subspace* $`t`: the elements of $`t` commute with
+each other, and every element commuting with all of $`t` lies in $`t`. -/
 theorem exists_maximal_commuting_submodule :
     ∃ t : Submodule R L, (∀ a ∈ t, ∀ b ∈ t, ⁅a, b⁆ = 0) ∧
       ∀ z : L, (∀ H : t, ⁅(H : L), z⁆ = 0) → z ∈ t := by

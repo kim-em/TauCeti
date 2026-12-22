@@ -12,11 +12,13 @@ public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 
 import Mathlib.Topology.UniformSpace.CompleteSeparated
 
+set_option doc.verso true
+
 /-!
 # The inverse limit of current order quotients
 
-The compatible-family completion of tensor currents `R((t)) ⊗[R] V` is the space of
-`V`-valued Laurent series, including when `V` is not finitely generated. The comparison
+The compatible-family completion of tensor currents $`R((t)) \otimes_{R} V` is the space of
+$`V`-valued Laurent series, including when $`V` is not finitely generated. The comparison
 is a linear homeomorphism and sends the family of classes of a tensor current to its
 coefficient series. Its filtration is exactly the Laurent lattice filtration.
 
@@ -27,7 +29,7 @@ series. No basis, freeness or finite-generation hypothesis is required.
 
 ## References
 
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, §1.3.1, for the order topology
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, §1.3.1, for the order topology
   and finite-dimensional current comparison.
 -/
 
@@ -86,7 +88,7 @@ theorem orderQuotientHahnModuleEquiv_mk (N : ℕ) (u : currentAlgebra R V) :
       Submodule.Quotient.mk (_root_.HahnModule.tensorProductToHahnModule ℤ R V u) := by
   exact ModuleTower.quotientsLiftEquiv_quotientsπ _ _ N _ _ _ u
 
-/-- The class of a vector-valued Laurent series in the tensor-current quotient at order `N`.
+/-- The class of a vector-valued Laurent series in the tensor-current quotient at order {lean}`N`.
 This is the inverse of the coefficient comparison on quotients. -/
 def hahnModuleOrderClass (N : ℕ) :
     _root_.HahnModule ℤ R V →ₗ[R] (currentOrderTower R V).obj (Opposite.op N) :=
@@ -144,7 +146,7 @@ def hahnModuleToOrderCompletion : _root_.HahnModule ℤ R V →ₗ[R] (currentOr
     rw [← ModuleTower.transitionOfLE_succ]
     exact transitionOfLE_hahnModuleOrderClass R V (Nat.le_succ n) x
 
-/-- The `n`th coordinate of the comparison is the order-`n` class. -/
+/-- The {lean}`n`th coordinate of the comparison is the order-{lean}`n` class. -/
 @[simp]
 theorem coe_hahnModuleToOrderCompletion_apply (n : ℕ) (x : _root_.HahnModule ℤ R V) :
     (hahnModuleToOrderCompletion R V x : (currentOrderTower R V).Product) n =
@@ -229,7 +231,8 @@ theorem orderCompletionEquivHahnModule_toLimQuotients (u : currentAlgebra R V) :
   apply (orderCompletionEquivHahnModule R V).symm.injective
   simp
 
-/-- The order-`n` filtration on the inverse limit is exactly the Laurent lattice filtration. -/
+/-- The order-{lean}`n` filtration on the inverse limit is exactly the Laurent lattice filtration.
+-/
 @[simp]
 theorem orderCompletionEquivHahnModule_mem_lattice_iff (n : ℕ)
     (x : (currentOrderTower R V).lim) :

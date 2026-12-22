@@ -11,50 +11,54 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.CoordinateLattice
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Serre
 
 import TauCeti.Algebra.Lie.Sl2.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The admissible lattice of the short-root representation of type F4
 
-This file extends the integral twenty-six-dimensional representation of type `F₄` from
-`TauCeti.Algebra.Lie.F4.ShortRoot.Basic` to the rationals, lifts it to the universal enveloping
-algebra of the rational type-`F₄` Serre Lie algebra, and proves that the coordinate `ℤ`-lattice
-of the rational module is admissible for the Serre Kostant form: it is stable under every
-divided power of a simple root generator and every binomial coefficient in a Cartan generator.
+This file extends the integral twenty-six-dimensional representation of type $`F_4` from
+{module}`TauCeti.Algebra.Lie.F4.ShortRoot.Basic` to the rationals, lifts it to the universal
+enveloping algebra of the rational type-$`F_4` Serre Lie algebra, and proves that the coordinate
+$`\mathbb{Z}`-lattice of the rational module is admissible for the Serre Kostant form: it is stable
+under every divided power of a simple root generator and every binomial coefficient in a Cartan
+generator.
 
 The long simple root generators square to zero on the module, so for them only the first divided
 power is nonzero. The short simple root generators have nilpotence index three: their squares are
-twice the integral divided-square matrices of `TauCeti.Algebra.Lie.F4.ShortRoot.Basic`, so their
-second divided powers are integral and their higher ones vanish. This is what distinguishes the
-short-root module from a minuscule one, and it is why the admissibility statement goes through
+twice the integral divided-square matrices of {module}`TauCeti.Algebra.Lie.F4.ShortRoot.Basic`, so
+their second divided powers are integral and their higher ones vanish. This is what distinguishes
+the short-root module from a minuscule one, and it is why the admissibility statement goes through
 the general divided-power criterion rather than the square-zero shortcut.
 
 ## Main definitions
 
-* `TauCeti.F4ShortRoot.rationalSerreRepresentation`: the rational Serre representation.
-* `TauCeti.F4ShortRoot.rep`: its extension to the universal enveloping algebra.
-* `TauCeti.F4ShortRoot.lattice` and `TauCeti.F4ShortRoot.latticeBasis`: the coordinate lattice
-  and its standard basis.
+* {forward}`TauCeti.F4ShortRoot.rationalSerreRepresentation`: the rational Serre representation.
+* {forward}`TauCeti.F4ShortRoot.rep`: its extension to the universal enveloping algebra.
+* {forward}`TauCeti.F4ShortRoot.lattice` and {forward}`TauCeti.F4ShortRoot.latticeBasis`: the
+  coordinate lattice and its standard basis.
 
 ## Main results
 
-* `TauCeti.F4ShortRoot.pow_three_rep_serreRootGenerator_eq_zero` and
-  `TauCeti.F4ShortRoot.isNilpotent_rep_serreRootGenerator`: every represented simple root
+* {forward}`TauCeti.F4ShortRoot.pow_three_rep_serreRootGenerator_eq_zero` and
+  {forward}`TauCeti.F4ShortRoot.isNilpotent_rep_serreRootGenerator`: every represented simple root
   generator cubes to zero.
-* `TauCeti.F4ShortRoot.isSl2Triple_rep_serreRootGenerator`: the represented Cartan, raising and
-  lowering generators at each node form an `sl₂` triple.
-* `TauCeti.F4ShortRoot.rep_dividedPower_serreRootGenerator_apply_mem_lattice`: every divided
-  power of a simple root generator preserves the lattice.
-* `TauCeti.F4ShortRoot.isCartanWeightVector_latticeBasis`: each lattice basis vector is a
+* {forward}`TauCeti.F4ShortRoot.isSl2Triple_rep_serreRootGenerator`: the represented Cartan, raising
+  and lowering generators at each node form an $`sl_2` triple.
+* {forward}`TauCeti.F4ShortRoot.rep_dividedPower_serreRootGenerator_apply_mem_lattice`: every
+  divided power of a simple root generator preserves the lattice.
+* {forward}`TauCeti.F4ShortRoot.isCartanWeightVector_latticeBasis`: each lattice basis vector is a
   weight vector for the Cartan generators, with weight read from the weight table.
-* `TauCeti.F4ShortRoot.rep_serreKostantForm_apply_mem_lattice`: the lattice is admissible.
+* {forward}`TauCeti.F4ShortRoot.rep_serreKostantForm_apply_mem_lattice`: the lattice is admissible.
 
 ## References
 
-* B. Kostant, *Groups over `ℤ`*, in *Algebraic Groups and Discontinuous Subgroups*, Proc.
+* B. Kostant, _Groups over $`\mathbb{Z}`_, in _Algebraic Groups and Discontinuous Subgroups_, Proc.
   Sympos. Pure Math. IX (1966).
-* R. Steinberg, *Lectures on Chevalley Groups*, §12, for admissible lattices and the lattice
+* R. Steinberg, _Lectures on Chevalley Groups_, §12, for admissible lattices and the lattice
   generated from a highest weight vector by divided powers.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §27.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §27.
 -/
 
 -- Adapted from `TauCeti.Algebra.Lie.E7.Minuscule.AdmissibleLattice`, with the same declaration
@@ -107,13 +111,13 @@ theorem cartanMatrixRat_apply (i : Fin 4) (a b : Fin 26) :
   rw [cartanMatrixRat, TauCeti.matrixIntCastLieHom_apply, cartanMatrix_apply]
   split_ifs <;> norm_num
 
-/-- The rational short-root matrices satisfy the type-`F₄` Serre relations. -/
+/-- The rational short-root matrices satisfy the type-$`F_4` Serre relations. -/
 theorem isSerreSystemRat :
     TauCeti.IsSerreSystem ℚ CartanMatrix.F₄ᵀ cartanMatrixRat raisingMatrixRat
       loweringMatrixRat :=
   (isSerreSystem.map (TauCeti.matrixIntCastLieHom ℚ)).changeScalars
 
-/-- At each simple node, the three rational matrices form an `sl₂` triple. -/
+/-- At each simple node, the three rational matrices form an $`sl_2` triple. -/
 theorem isSl2TripleRat (i : Fin 4) :
     _root_.IsSl2Triple (cartanMatrixRat i) (raisingMatrixRat i) (loweringMatrixRat i) :=
   (isSl2Triple i).map (TauCeti.matrixIntCastLieHom ℚ) fun hzero ↦
@@ -121,25 +125,25 @@ theorem isSl2TripleRat (i : Fin 4) :
       ext a b
       simpa using congrFun (congrFun hzero a) b
 
-/-- The rational twenty-six-dimensional short-root representation of the type-`F₄` Serre
+/-- The rational twenty-six-dimensional short-root representation of the type-$`F_4` Serre
 presentation. -/
 noncomputable def rationalSerreRepresentation :
     Matrix.ToLieAlgebra ℚ CartanMatrix.F₄ᵀ →ₗ⁅ℚ⁆ Matrix (Fin 26) (Fin 26) ℚ :=
   TauCeti.serreLift isSerreSystemRat
 
-/-- The rational Serre representation sends `H_i` to the rational Cartan matrix. -/
+/-- The rational Serre representation sends $`H_i` to the rational Cartan matrix. -/
 @[simp]
 theorem rationalSerreRepresentation_serreH (i : Fin 4) :
     rationalSerreRepresentation (TauCeti.serreH ℚ CartanMatrix.F₄ᵀ i) = cartanMatrixRat i :=
   TauCeti.serreLift_serreH isSerreSystemRat i
 
-/-- The rational Serre representation sends `E_i` to the rational raising matrix. -/
+/-- The rational Serre representation sends $`E_i` to the rational raising matrix. -/
 @[simp]
 theorem rationalSerreRepresentation_serreE (i : Fin 4) :
     rationalSerreRepresentation (TauCeti.serreE ℚ CartanMatrix.F₄ᵀ i) = raisingMatrixRat i :=
   TauCeti.serreLift_serreE isSerreSystemRat i
 
-/-- The rational Serre representation sends `F_i` to the rational lowering matrix. -/
+/-- The rational Serre representation sends $`F_i` to the rational lowering matrix. -/
 @[simp]
 theorem rationalSerreRepresentation_serreF (i : Fin 4) :
     rationalSerreRepresentation (TauCeti.serreF ℚ CartanMatrix.F₄ᵀ i) = loweringMatrixRat i :=
@@ -166,7 +170,7 @@ theorem rep_ι_apply (x : Matrix.ToLieAlgebra ℚ CartanMatrix.F₄ᵀ) (v : Fin
   simp [rep]
 
 /-- The enveloping-algebra representation sends the divided power of the inclusion of a Serre
-element to the matrix divided power of the represented matrix, acting on `v`. -/
+element to the matrix divided power of the represented matrix, acting on {lean}`v`. -/
 theorem rep_dividedPower_ι_apply (x : Matrix.ToLieAlgebra ℚ CartanMatrix.F₄ᵀ) (n : ℕ)
     (v : Fin 26 → ℚ) :
     rep (Associative.dividedPower n (_root_.UniversalEnvelopingAlgebra.ι ℚ x)) v =
@@ -175,8 +179,8 @@ theorem rep_dividedPower_ι_apply (x : Matrix.ToLieAlgebra ℚ CartanMatrix.F₄
     (rationalSerreRepresentation x)
   rw [Associative.map_dividedPower, rep_ι, ← h, Matrix.toLinAlgEquiv'_apply]
 
-/-- **The represented power of an inclusion is the represented matrix power.** Powers pass through
-`Matrix.toLinAlgEquiv'` because it is an algebra equivalence. -/
+/-- *The represented power of an inclusion is the represented matrix power.* Powers pass through
+{name}`Matrix.toLinAlgEquiv'` because it is an algebra equivalence. -/
 theorem rep_ι_pow (x : Matrix.ToLieAlgebra ℚ CartanMatrix.F₄ᵀ) (n : ℕ) :
     rep (_root_.UniversalEnvelopingAlgebra.ι ℚ x) ^ n =
       Matrix.toLinAlgEquiv' (rationalSerreRepresentation x ^ n) := by
@@ -244,8 +248,8 @@ theorem rationalSerreRepresentation_serreRootGenerator (k : Fin 4 ⊕ Fin 4) :
   | inl i => rw [TauCeti.serreRootGenerator_inl, rationalSerreRepresentation_serreE, rootMatrixRat]
   | inr i => rw [TauCeti.serreRootGenerator_inr, rationalSerreRepresentation_serreF, rootMatrixRat]
 
-/-- The represented Cartan, positive and negative simple generators at a common type-`F₄` node
-form an `sl₂` triple. -/
+/-- The represented Cartan, positive and negative simple generators at a common type-$`F_4` node
+form an $`sl_2` triple. -/
 theorem isSl2Triple_rep_serreRootGenerator (i : Fin 4) :
     _root_.IsSl2Triple
       (rep (_root_.UniversalEnvelopingAlgebra.ι ℚ (TauCeti.serreH ℚ CartanMatrix.F₄ᵀ i)))
@@ -312,7 +316,7 @@ theorem isNilpotent_rep_serreRootGenerator (k : Fin 4 ⊕ Fin 4) :
 
 /-! ## The admissible coordinate lattice -/
 
-/-- The coordinate `ℤ`-lattice in the rational short-root module. -/
+/-- The coordinate $`\mathbb{Z}`-lattice in the rational short-root module. -/
 noncomputable def lattice : Submodule ℤ (Fin 26 → ℚ) :=
   TauCeti.coordinateLattice (Fin 26)
 
@@ -348,7 +352,7 @@ theorem dividedPower_rootMatrixRat_eq_zero (k : Fin 4 ⊕ Fin 4) {n : ℕ} (hn :
     Associative.dividedPower n (rootMatrixRat k) = 0 := by
   rw [Associative.dividedPower_def, pow_eq_zero_of_le hn (rootMatrixRat_pow_three k), smul_zero]
 
-/-- **Every divided power of a simple root generator preserves the short-root lattice.** -/
+/-- *Every divided power of a simple root generator preserves the short-root lattice.* -/
 theorem rep_dividedPower_serreRootGenerator_apply_mem_lattice (k : Fin 4 ⊕ Fin 4) (n : ℕ)
     {v : Fin 26 → ℚ} (hv : v ∈ lattice) :
     rep (Associative.dividedPower n (_root_.UniversalEnvelopingAlgebra.ι ℚ
@@ -388,7 +392,7 @@ theorem isCartanWeightVector_latticeBasis (a : Fin 26) :
   rw [coe_latticeBasis]
   exact isCartanWeightVector_single a
 
-/-- **The short-root coordinate lattice is admissible for the type-`F₄` Serre Kostant form.** -/
+/-- *The short-root coordinate lattice is admissible for the type-$`F_4` Serre Kostant form.* -/
 theorem rep_serreKostantForm_apply_mem_lattice
     {u : _root_.UniversalEnvelopingAlgebra ℚ (Matrix.ToLieAlgebra ℚ CartanMatrix.F₄ᵀ)}
     (hu : u ∈ TauCeti.serreKostantForm CartanMatrix.F₄ᵀ) {v : Fin 26 → ℚ}

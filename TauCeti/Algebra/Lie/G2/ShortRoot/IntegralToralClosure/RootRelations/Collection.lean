@@ -7,28 +7,33 @@ module
 
 public import TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.Basic
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive-root collection in the seven-dimensional G₂ carrier
 
-`commutatorElement_positive_simple_eq_root_product` collects the commutator of the two
-positive simple-root points into four root-subgroup factors, ordered by increasing height.
-The nonsimple root parameters are normalized by actual opposite-root words, not by an
-independent choice of root vectors. With `nᵢ = xᵢ(1)x₋ᵢ(-1)xᵢ(1)`, the conjugating words are
-`n₂`, `n₁n₂`, `n₁`, and `n₂n₁`; the corresponding roots are α₁+α₂, 2α₁+α₂,
-3α₁+α₂, and 3α₁+2α₂. Their parameters are respectively `-ab`, `a²b`, `a³b`, and `2a³b²`.
+{forward (full := TauCeti.G2ShortRoot.IntegralToralClosure.commutatorElement_positive_simple_eq_root_product)}`commutatorElement_positive_simple_eq_root_product`
+collects the commutator of the two positive simple-root points into four root-subgroup factors,
+ordered by increasing height. The nonsimple root parameters are normalized by actual opposite-root
+words, not by an independent choice of root vectors. With $`n_i = x_i(1)x_{-i}(-1)x_i(1)`, the
+conjugating words are $`n_2`, $`n_1n_2`, $`n_1`, and $`n_2n_1`; the corresponding roots are α₁+α₂,
+2α₁+α₂, 3α₁+α₂, and 3α₁+2α₂. Their parameters are respectively $`-ab`, $`a^2b`, $`a^3b`, and
+$`2a^3b^2`.
 
 The formula holds over arbitrary commutative rings, with the divided-square terms retained.
 It supplies the triple-bond collection relation for the explicit carrier. It does not identify
 that carrier with an independently constructed pinned simply connected group scheme.
 
-The calculation uses the integral root matrices of `G2ShortRoot.AdmissibleLattice` and their
-faithful point realization in `IntegralToralClosure.Basic`.
+The calculation uses the integral root matrices of
+{module}`TauCeti.Algebra.Lie.G2.ShortRoot.AdmissibleLattice` and their
+faithful point realization in {module}`TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.Basic`.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2.
-* R. Steinberg, *Lectures on Chevalley Groups*, §§3 and 6.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2.
+* R. Steinberg, _Lectures on Chevalley Groups_, §§3 and 6.
 -/
 
 public section
@@ -231,7 +236,7 @@ private theorem coe_conjugatedPoint (j : Fin 4) (A : Type v) [CommRing A] (t : A
   rw [coe_conjugatingPoint, hinv, hroot]
   exact conjugate_rootPolynomial j t
 
-/-- **The positive-simple-root Chevalley collection formula in type G₂.** The four factors
+/-- *The positive-simple-root Chevalley collection formula in type G₂.* The four factors
 are normalized by the displayed Weyl words and ordered as α₁+α₂, 2α₁+α₂, 3α₁+α₂,
 3α₁+2α₂. No invertibility, characteristic or reducedness condition on the coefficients is needed. -/
 theorem commutatorElement_positive_simple_eq_root_product

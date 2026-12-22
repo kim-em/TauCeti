@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.Lie.KacMoody.Triangular
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Antipode
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Chevalley anti-involution
@@ -17,18 +20,20 @@ anti-automorphism fixing the Cartan elements and exchanging the raising and lowe
 It is the composition of the enveloping-algebra map of the Chevalley involution with the
 antipode. The two minus signs cancel on the generators.
 
-`chevalleyAntiEquiv` records reversal of multiplication by taking values in the opposite
-algebra. `chevalleyAntiInvolution` is its underlying linear map, convenient for the identity
-`B (u • v) w = B v (chevalleyAntiInvolution R u • w)` defining contravariant forms.
-The construction works for arbitrary integer matrices over any field, including singular
-matrices and realizations with additional central directions.
+{forward (full := TauCeti.KacMoody.chevalleyAntiEquiv)}`chevalleyAntiEquiv` records reversal of
+multiplication by taking values in the opposite algebra.
+{forward (full := TauCeti.KacMoody.chevalleyAntiInvolution)}`chevalleyAntiInvolution` is its
+underlying linear map, convenient for the identity
+$`B(u \cdot v, w) = B(v, \operatorname{chevalleyAntiInvolution}(R, u) \cdot w)` defining
+contravariant forms. The construction works for arbitrary integer matrices over any field, including
+singular matrices and realizations with additional central directions.
 
 ## References
 
-* V. G. Kac, *Infinite-dimensional Lie algebras*, third edition, §§1.3 and 9.4.
+* V. G. Kac, _Infinite-dimensional Lie algebras_, third edition, §§1.3 and 9.4.
 
-The construction reuses `UniversalEnvelopingAlgebra.antipodeEquiv` and
-`TauCeti.UniversalEnvelopingAlgebra.mapEquiv`.
+The construction reuses {name}`UniversalEnvelopingAlgebra.antipodeEquiv` and
+{name}`TauCeti.UniversalEnvelopingAlgebra.mapEquiv`.
 -/
 
 public section

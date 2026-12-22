@@ -10,95 +10,121 @@ public import Mathlib.Algebra.Lie.NonUnitalNonAssocAlgebra
 public import Mathlib.Algebra.Lie.Submodule
 public import Mathlib.RingTheory.Derivation.Lie
 import TauCeti.Algebra.Lie.AdjointAction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivations of a non-associative algebra
 
-A **derivation** of an algebra `A` is a linear map `D` obeying the Leibniz rule
-`D (x * y) = D x * y + x * D y`.  Nothing in that rule asks the multiplication to be associative,
-commutative or unital, and the derivations of any algebra are closed under the commutator
-`⁅D, E⁆ = D ∘ E - E ∘ D`, so they always form a Lie algebra `Der A`.  Mathlib has this construction
-twice over, but only in special cases: `Derivation R A M` needs `A` commutative and associative, and
-`LieDerivation R L M` needs the multiplication to be a Lie bracket.  Two of the exceptional Lie
-algebras are derivation algebras of algebras of neither kind -- `G₂ = Der 𝕆` for the octonions
-(`TauCeti.Octonion`) and `F₄ = Der H₃(𝕆)` for the Albert algebra -- so this file builds `Der A` for
-an arbitrary non-unital non-associative algebra, and records that both Mathlib constructions are
-instances of it.
+A *derivation* of an algebra $`A` is a linear map $`D` obeying the Leibniz rule
+$`D(x \cdot y) = D(x) \cdot y + x \cdot D(y)`. Nothing in that rule asks the multiplication to be
+associative, commutative or unital, and the derivations of any algebra are closed under the
+commutator $`[D, E] = D \circ E - E \circ D`, so they always form a Lie algebra
+$`\operatorname{Der} A`. Mathlib has this construction twice over, but only in special cases:
+{name}`Derivation` (over $`R`, from $`A` to $`M`) needs $`A` commutative and associative, and
+{name}`LieDerivation` (over $`R`, from $`L` to $`M`) needs the multiplication to be a Lie bracket.
+Two of the exceptional Lie algebras are derivation algebras of algebras of neither kind --
+$`G_2 = \operatorname{Der} \mathbb{O}` for the octonions
+({name (scope := "TauCeti.Algebra.Octonion.Basic")}`TauCeti.Octonion`) and
+$`F_4 = \operatorname{Der} H_3(\mathbb{O})` for the Albert algebra -- so this file builds
+$`\operatorname{Der} A` for an arbitrary non-unital non-associative algebra, and records that both
+Mathlib constructions are instances of it.
 
 ## Main definitions
 
-* `TauCeti.derivationLieAlgebra R A`: the derivations of `A`, as a Lie subalgebra of
-  `Module.End R A`.
-* `TauCeti.innerDerivation`: for an associative algebra, the inner derivations `z ↦ ⁅z, -⁆`, as a
-  homomorphism of Lie algebras `A →ₗ⁅R⁆ Der A`.
-* `TauCeti.stableDerivations`: the Lie subalgebra of derivations preserving a fixed submodule.
-* `TauCeti.stableDerivations.lieSubmodule`: that submodule, as a Lie module over the derivations
-  preserving it.
-* `TauCeti.derivationLieAlgebraCongr`: an isomorphism of algebras induces an isomorphism of their
-  derivation Lie algebras, by conjugation.
+* {forward}`TauCeti.derivationLieAlgebra` (for $`R` and $`A`): the derivations of $`A`, as a Lie
+  subalgebra of $`\operatorname{End}_R(A)`.
+* {forward}`TauCeti.innerDerivation`: for an associative algebra, the inner derivations
+  $`z \mapsto [z, -]`, as a homomorphism of Lie algebras over $`R` from $`A` to
+  $`\operatorname{Der} A`.
+* {forward}`TauCeti.stableDerivations`: the Lie subalgebra of derivations preserving a fixed
+  submodule.
+* {forward}`TauCeti.stableDerivations.lieSubmodule`: that submodule, as a Lie module over the
+  derivations preserving it.
+* {forward}`TauCeti.derivationLieAlgebraCongr`: an isomorphism of algebras induces an isomorphism of
+  their derivation Lie algebras, by conjugation.
 
 ## Main results
 
-* `TauCeti.derivationLieAlgebra.leibniz`: the Leibniz rule, and its operator form
-  `TauCeti.derivationLieAlgebra.lie_mulLeft`: `⁅D, L_a⁆ = L_{D a}`;
-  `TauCeti.derivationLieAlgebra.apply_one_eq_zero`: a derivation of a unital algebra kills the
-  unit; and `TauCeti.derivationLieAlgebra.apply_mul_eq_zero`: its constants are closed under
-  multiplication.
-* `TauCeti.ad_mem_derivationLieAlgebra_commutatorRing`: the adjoint action of a Lie algebra is by
-  derivations -- the Jacobi identity in Leibniz form; and
-  `TauCeti.ad_mem_derivationLieAlgebra`: the same for the commutator of an associative algebra.
-* `TauCeti.lie_innerDerivation`: the bracket `⁅D, ad z⁆` of a derivation with an inner derivation
-  is the inner derivation `ad (D z)`.
-* `TauCeti.derivationEquivDerivationLieAlgebra`: for a commutative associative algebra, `Der A` is
-  Mathlib's `Derivation R A A` with its Lie structure.
-* `TauCeti.derivationLieAlgebraCommutatorRingEquivLieDerivation`: for a Lie algebra `L`, the
-  derivations of the underlying non-associative algebra `CommutatorRing L` are Mathlib's
-  `LieDerivation R L L`.
+* {forward}`TauCeti.derivationLieAlgebra.leibniz`: the Leibniz rule, and its operator form
+  {forward}`TauCeti.derivationLieAlgebra.lie_mulLeft`: $`[D, L_a] = L_{D(a)}`;
+  {forward}`TauCeti.derivationLieAlgebra.apply_one_eq_zero`: a derivation of a unital algebra kills
+  the unit; and {forward}`TauCeti.derivationLieAlgebra.apply_mul_eq_zero`: its constants are closed
+  under multiplication.
+* {forward}`TauCeti.ad_mem_derivationLieAlgebra_commutatorRing`: the adjoint action of a Lie algebra
+  is by derivations -- the Jacobi identity in Leibniz form; and
+  {forward}`TauCeti.ad_mem_derivationLieAlgebra`: the same for the commutator of an associative
+  algebra.
+* {forward}`TauCeti.lie_innerDerivation`: the bracket $`[D, \operatorname{ad}(z)]` of a derivation
+  with an inner derivation is the inner derivation $`\operatorname{ad}(D(z))`.
+* {forward}`TauCeti.derivationEquivDerivationLieAlgebra`: for a commutative associative algebra,
+  $`\operatorname{Der} A` is Mathlib's {name}`Derivation` over $`R` from $`A` to $`A` with its Lie
+  structure.
+* {forward}`TauCeti.derivationLieAlgebraCommutatorRingEquivLieDerivation`: for a Lie algebra $`L`,
+  the derivations of the underlying non-associative algebra {forward_lean}`CommutatorRing L` are
+  Mathlib's {name}`LieDerivation` over $`R` from $`L` to $`L`.
 
 ## Implementation notes
 
-`Der A` is a *bundled Lie subalgebra* of `Module.End R A` rather than a fresh carrier type with
-hand-built instances: the `LieRing` and `LieAlgebra R` structures, the `Module R`-structure, the
-action of `Der A` on `A` as a Lie module, and the lattice API then all come from Mathlib's
-`LieSubalgebra`, and the only thing left to prove is that the commutator of two derivations is a
-derivation.  This is also why the base is a `CommRing` and `A` a `NonUnitalNonAssocRing`: a Lie ring
-is an additive *group*, so the semiring-level hypotheses under which the Leibniz rule still makes
-sense do not suffice to make `Der A` one.
+$`\operatorname{Der} A` is a _bundled Lie subalgebra_ of $`\operatorname{End}_R(A)` rather than a
+fresh carrier type with hand-built instances: the {name}`LieRing` and {forward_lean}`LieAlgebra R`
+structures, the {forward_lean}`Module R`-structure, the action of $`\operatorname{Der} A` on $`A` as
+a Lie module, and the lattice API then all come from Mathlib's {name}`LieSubalgebra`, and the only
+thing left to prove is that the commutator of two derivations is a derivation. This is also why the
+base is a {name}`CommRing` and $`A` a {name}`NonUnitalNonAssocRing`: a Lie ring is an additive
+_group_, so the semiring-level hypotheses under which the Leibniz rule still makes sense do not
+suffice to make $`\operatorname{Der} A` one.
 
-The Leibniz rule is preserved by sums and by scalar multiples because the multiplication of `A` is
-`R`-bilinear, and by the commutator because the mixed terms `D x * E y` and `E x * D y` occur
-in the expansions of both `D (E (x * y))` and `E (D (x * y))` and cancel on subtraction. The
-remaining terms give the Leibniz rule for `⁅D, E⁆`.
+The Leibniz rule is preserved by sums and by scalar multiples because the multiplication of $`A` is
+$`R`-bilinear, and by the commutator because the mixed terms $`D(x) \cdot E(y)` and
+$`E(x) \cdot D(y)` occur in the expansions of both $`D(E(x \cdot y))` and $`E(D(x \cdot y))` and
+cancel on subtraction. The remaining terms give the Leibniz rule for $`[D, E]`.
 
-The Lie bracket of `Module.End R A` is the ring commutator, which Mathlib deliberately keeps out of
-the global instance set (`LieRing.ofAssociativeRing`) because it clashes with the module action; it
-is a local instance here, exactly as in `Mathlib/Algebra/Lie/OfAssociative.lean`.  A file consuming
-`derivationLieAlgebra` needs the same `attribute [local instance 100] LieRing.ofAssociativeRing`
-line in order to *state* facts about `Module.End R A` as a Lie algebra, but not in order to use
-`↥(derivationLieAlgebra R A)`, whose own Lie structure is carried by the subalgebra.
+The Lie bracket of $`\operatorname{End}_R(A)` is the ring commutator, which Mathlib deliberately
+keeps out of the global instance set ({name}`LieRing.ofAssociativeRing`) because it clashes with the
+module action; it is a local instance here, exactly as in
+{module}`Mathlib.Algebra.Lie.OfAssociative`. A file consuming
+{forward (full := TauCeti.derivationLieAlgebra)}`derivationLieAlgebra` needs the same
+{lit}`attribute [local instance 100] LieRing.ofAssociativeRing` line in order to _state_ facts about
+{name}`Module.End` of $`A` over $`R` as a Lie algebra, but not in order to use the carrier type of
+{forward (full := TauCeti.derivationLieAlgebra)}`derivationLieAlgebra` for $`R` and $`A`, whose own
+Lie structure is carried by the subalgebra.
 
-The simp-normal form of the action of a derivation is the application `(D : Module.End R A) x` of
-the underlying linear map: Mathlib's `LieSubalgebra.coe_bracket_of_module` and
-`Module.End.lie_apply` already rewrite the Lie bracket `⁅D, x⁆` into it, and those two lemmas
-together with `LieHom.lie_apply` likewise evaluate the commutator `⁅D, E⁆` of two derivations, so no
-lemma of this file needs to say so.
+The simp-normal form of the action of a derivation is the application $`D(x)` of the underlying
+linear map: Mathlib's {name}`LieSubalgebra.coe_bracket_of_module` and {name}`Module.End.lie_apply`
+already rewrite the Lie bracket $`[D, x]` into it, and those two lemmas together with
+{name}`LieHom.lie_apply` likewise evaluate the commutator $`[D, E]` of two derivations, so no lemma
+of this file needs to say so.
 
-The `_apply` and `_symm_apply` lemmas of `derivationEquivDerivationLieAlgebra` and
-`derivationLieAlgebraCommutatorRingEquivLieDerivation` are proved by `rfl`, and no rewriting lemma
-could replace it: those two equivalences are *defined* to be the identity on the underlying linear
-map, so the right-hand side of each lemma is literally the `toFun`/`invFun` field of the structure
-instance just above it.  Mathlib proves the same shape the same way (`LieEquiv.ofSubalgebras_apply`,
-`LinearEquiv.lieConj_apply`).  The point of stating them is precisely that no *consumer* then has to
-unfold the definition.  The parentheses in `(rfl)` are the module system's: the definitions' bodies
-are not `@[expose]`d, so a bare `rfl` -- whose proof term is exported -- fails with "not a
-definitional equality", while the parenthesised form elaborates inside this module, where the bodies
-are visible.  By contrast `derivationLieAlgebraCongr` is *not* the identity but a composite of
-`LieEquiv.ofSubalgebras` and `LinearEquiv.lieConj`, so its two lemmas are proved from those
-constructions' own `apply` lemmas rather than by unfolding.
+The lemmas
+{forward (full := TauCeti.derivationEquivDerivationLieAlgebra_apply)}`derivationEquivDerivationLieAlgebra_apply`,
+{forward (full := TauCeti.derivationEquivDerivationLieAlgebra_symm_apply)}`derivationEquivDerivationLieAlgebra_symm_apply`,
+{forward (full := TauCeti.derivationLieAlgebraCommutatorRingEquivLieDerivation_apply)}`derivationLieAlgebraCommutatorRingEquivLieDerivation_apply`
+and
+{forward (full := TauCeti.derivationLieAlgebraCommutatorRingEquivLieDerivation_symm_apply)}`derivationLieAlgebraCommutatorRingEquivLieDerivation_symm_apply`
+about
+{forward (full := TauCeti.derivationEquivDerivationLieAlgebra)}`derivationEquivDerivationLieAlgebra`
+and
+{forward (full := TauCeti.derivationLieAlgebraCommutatorRingEquivLieDerivation)}`derivationLieAlgebraCommutatorRingEquivLieDerivation`
+are proved by {name}`rfl`, and no rewriting lemma could replace it: those two equivalences are
+_defined_ to be the identity on the underlying linear map, so the right-hand side of each lemma is
+literally the {name (full := AddHom.toFun)}`toFun`/{name (full := LieEquiv.invFun)}`invFun` field of
+the structure instance just above it. Mathlib proves the same shape the same way
+({name}`LieEquiv.ofSubalgebras_apply`, {name}`LinearEquiv.lieConj_apply`). The point of stating them
+is precisely that no _consumer_ then has to unfold the definition. The parentheses in {lean}`(rfl)`
+are the module system's: the definitions' bodies are not {attr}`@[expose]`d, so a bare {name}`rfl`
+-- whose proof term is exported -- fails with "not a definitional equality", while the parenthesised
+form elaborates inside this module, where the bodies are visible. By contrast
+{forward (full := TauCeti.derivationLieAlgebraCongr)}`derivationLieAlgebraCongr` is _not_ the
+identity but a composite of {name}`LieEquiv.ofSubalgebras` and {name}`LinearEquiv.lieConj`, so its
+two lemmas are proved from those constructions' own lemmas ({name}`LieEquiv.ofSubalgebras_apply`,
+{name}`LieEquiv.ofSubalgebras_symm_apply` and {name}`LinearEquiv.lieConj_apply`) rather than by
+unfolding.
 
 ## References
 
-* N. Jacobson, *Lie Algebras* (1962), Chapter I, §2, and Chapter VII.
+* N. Jacobson, _Lie Algebras_ (1962), Chapter I, §2, and Chapter VII.
 -/
 
 public section
@@ -114,9 +140,10 @@ section Defs
 variable (R : Type u) (A : Type v) [CommRing R] [NonUnitalNonAssocRing A] [Module R A]
   [SMulCommClass R A A] [IsScalarTower R A A]
 
-/-- **The derivation Lie algebra** `Der A` of a non-unital non-associative `R`-algebra `A`: the
-`R`-linear maps `D : A → A` satisfying the Leibniz rule `D (x * y) = D x * y + x * D y`, a Lie
-subalgebra of `Module.End R A` under the commutator bracket. -/
+/-- *The derivation Lie algebra* $`\operatorname{Der} A` of a non-unital non-associative
+{lean}`R`-algebra {lean}`A`: the {lean}`R`-linear maps $`D : A \to A` satisfying the Leibniz rule
+$`D(x \cdot y) = D(x) \cdot y + x \cdot D(y)`, a Lie subalgebra of {lean}`Module.End R A` under the
+commutator bracket. -/
 def derivationLieAlgebra : LieSubalgebra R (Module.End R A) where
   carrier := {D | ∀ x y : A, D (x * y) = D x * y + x * D y}
   add_mem' hD hE x y := by
@@ -139,7 +166,7 @@ theorem mem_derivationLieAlgebra {D : Module.End R A} :
 
 namespace derivationLieAlgebra
 
-/-- **The Leibniz rule**: a derivation differentiates each factor of a product. -/
+/-- *The Leibniz rule*: a derivation differentiates each factor of a product. -/
 @[simp]
 theorem leibniz (D : derivationLieAlgebra R A) (x y : A) :
     (D : Module.End R A) (x * y)
@@ -154,10 +181,10 @@ theorem lie_mulLeft (D : derivationLieAlgebra R A) (a : A) :
   simp only [Ring.lie_def, LinearMap.sub_apply, _root_.mul_apply_eq_comp,
     LinearMap.mulLeft_apply, leibniz, add_sub_cancel_right]
 
-/-- **The constants of a derivation are closed under multiplication**: if `D` kills `x` and `y`
-then it kills `x * y`.  Together with linearity this says that the kernel of a derivation is an
-`R`-submodule of `A` closed under multiplication -- a subalgebra where `A` is unital and
-associative enough for `Subalgebra` to be available. -/
+/-- *The constants of a derivation are closed under multiplication*: if {lean}`D` kills {lean}`x`
+and {lean}`y` then it kills $`x \cdot y`. Together with linearity this says that the kernel of a
+derivation is an {lean}`R`-submodule of {lean}`A` closed under multiplication -- a subalgebra where
+{lean}`A` is unital and associative enough for {name}`Subalgebra` to be available. -/
 theorem apply_mul_eq_zero {D : derivationLieAlgebra R A} {x y : A}
     (hx : (D : Module.End R A) x = 0) (hy : (D : Module.End R A) y = 0) :
     (D : Module.End R A) (x * y) = 0 := by
@@ -178,7 +205,8 @@ section Stabilizer
 variable (R : Type u) {A : Type v} [CommRing R] [NonUnitalNonAssocRing A] [Module R A]
   [SMulCommClass R A A] [IsScalarTower R A A]
 
-/-- The derivations of `A` that preserve the submodule `S`, as a Lie subalgebra of `Der(A)`. -/
+/-- The derivations of {lean}`A` that preserve the submodule {lean}`S`, as a Lie subalgebra of
+$`\operatorname{Der}(A)`. -/
 -- Closure under the Lie bracket holds because the commutator of two endomorphisms preserving a
 -- submodule again preserves that submodule.
 def stableDerivations (S : Submodule R A) : LieSubalgebra R (derivationLieAlgebra R A) where
@@ -194,14 +222,15 @@ def stableDerivations (S : Submodule R A) : LieSubalgebra R (derivationLieAlgebr
       (E : Module.End R A) ((D : Module.End R A) x) ∈ S
     exact S.sub_mem (hD _ (hE x hx)) (hE _ (hD x hx))
 
-/-- Membership in `stableDerivations R S` means pointwise preservation of `S`. -/
+/-- Membership in {lean}`stableDerivations R S` means pointwise preservation of {lean}`S`. -/
 @[simp]
 theorem mem_stableDerivations (S : Submodule R A) (D : derivationLieAlgebra R A) :
     D ∈ stableDerivations R S ↔ ∀ x ∈ S, (D : Module.End R A) x ∈ S :=
   Iff.rfl
 
-/-- The submodule `S`, as a Lie submodule of `A` over the derivations preserving it. Through this
-Lie submodule, Mathlib equips the quotient `A ⧸ S` with its action by stable derivations. -/
+/-- The submodule {lean}`S`, as a Lie submodule of {lean}`A` over the derivations preserving it.
+Through this Lie submodule, Mathlib equips the quotient $`A / S` with its action by stable
+derivations. -/
 -- `@[expose]` is mandated by the compiler, not an optional leak of the body: the quotient type
 -- `A ⧸ lieSubmodule R S` is the type `A ⧸ S` only after the `toSubmodule` field is unfolded, and
 -- an exported statement may unfold only exposed definitions.  Without it, any downstream statement
@@ -213,13 +242,13 @@ def stableDerivations.lieSubmodule (S : Submodule R A) :
   toSubmodule := S
   lie_mem {D x} hx := (mem_stableDerivations R S D).mp D.property x hx
 
-/-- The underlying submodule of `stableDerivations.lieSubmodule R S` is `S`. -/
+/-- The underlying submodule of {lean}`stableDerivations.lieSubmodule R S` is {lean}`S`. -/
 @[simp]
 theorem stableDerivations.coe_lieSubmodule (S : Submodule R A) :
     (stableDerivations.lieSubmodule R S : Submodule R A) = S :=
   rfl
 
-/-- Membership in `stableDerivations.lieSubmodule R S` is membership in `S`. -/
+/-- Membership in {lean}`stableDerivations.lieSubmodule R S` is membership in {lean}`S`. -/
 @[simp]
 theorem stableDerivations.mem_lieSubmodule (S : Submodule R A) (x : A) :
     x ∈ stableDerivations.lieSubmodule R S ↔ x ∈ S :=
@@ -255,8 +284,8 @@ section Unital
 variable {R : Type u} {A : Type v} [CommRing R] [NonAssocRing A] [Module R A]
   [SMulCommClass R A A] [IsScalarTower R A A]
 
-/-- **A derivation of a unital algebra kills the unit**: `1 = 1 * 1` forces `D 1 = D 1 + D 1`.
-Only unitality is used, not associativity. -/
+/-- *A derivation of a unital algebra kills the unit*: $`1 = 1 \cdot 1` forces
+$`D(1) = D(1) + D(1)`. Only unitality is used, not associativity. -/
 @[simp]
 theorem derivationLieAlgebra.apply_one_eq_zero (D : derivationLieAlgebra R A) :
     (D : Module.End R A) 1 = 0 := by
@@ -268,17 +297,19 @@ section Associative
 
 variable (R : Type u) {A : Type v} [CommRing R] [Ring A] [Algebra R A]
 
-/-- **The commutator of an associative algebra acts by derivations**: `ad z : a ↦ ⁅z, a⁆` obeys the
-Leibniz rule, which for the commutator bracket is the associativity of the multiplication. -/
+/-- *The commutator of an associative algebra acts by derivations*:
+$`\operatorname{ad}(z) : a \mapsto [z, a]` obeys the Leibniz rule, which for the commutator bracket
+is the associativity of the multiplication. -/
 theorem ad_mem_derivationLieAlgebra (z : A) :
     LieAlgebra.ad R A z ∈ derivationLieAlgebra R A := by
   refine mem_derivationLieAlgebra.2 fun a b => ?_
   simp only [LieAlgebra.ad_apply, Ring.lie_def, sub_mul, mul_sub, mul_assoc]
   abel
 
-/-- **The inner derivations** of an associative algebra `A`: the assignment `z ↦ ⁅z, -⁆`, as a
-homomorphism of Lie algebras from `A` under its commutator bracket to `Der A`.  It is the adjoint
-action `LieAlgebra.ad` with its codomain cut down to the derivations. -/
+/-- *The inner derivations* of an associative algebra {lean}`A`: the assignment $`z \mapsto [z, -]`,
+as a homomorphism of Lie algebras from {lean}`A` under its commutator bracket to
+$`\operatorname{Der} A`. It is the adjoint action {name}`LieAlgebra.ad` with its codomain cut down
+to the derivations. -/
 def innerDerivation : A →ₗ⁅R⁆ derivationLieAlgebra R A where
   toFun z := ⟨LieAlgebra.ad R A z, ad_mem_derivationLieAlgebra R z⟩
   map_add' z w := Subtype.ext (map_add (LieAlgebra.ad R A) z w)
@@ -298,9 +329,12 @@ theorem innerDerivation_eq_zero_of_mem_center {z : A} (hz : z ∈ Subalgebra.cen
   ext a
   simp [coe_innerDerivation, (TauCeti.LieAlgebra.ad_eq_zero_iff_mem_center (R := R) z).mpr hz]
 
-/-- **The bracket of a derivation with an inner derivation is inner**: `⁅D, ad z⁆ = ad (D z)`.
-This is the identity making the image of `innerDerivation` an ideal of `Der A`. It is the
-associative-algebra analogue of Mathlib's `LieDerivation.lie_der_ad_eq_ad_der`. -/
+/-- *The bracket of a derivation with an inner derivation is inner*:
+$`[D, \operatorname{ad}(z)] = \operatorname{ad}(D(z))`. This is the identity making the image of
+{name}`innerDerivation` an ideal of $`\operatorname{Der} A`. It is the associative-algebra analogue
+of Mathlib's
+{name (scope := "Mathlib.Algebra.Lie.AdjointAction.Derivation")}`LieDerivation.lie_der_ad_eq_ad_der`.
+-/
 theorem lie_innerDerivation (D : derivationLieAlgebra R A) (z : A) :
     ⁅D, innerDerivation R z⁆ = innerDerivation R ((D : Module.End R A) z) := by
   ext a
@@ -309,8 +343,8 @@ theorem lie_innerDerivation (D : derivationLieAlgebra R A) (z : A) :
   abel
 
 variable {R} in
-/-- **A derivation kills the scalars**: it vanishes on the image of `algebraMap`. This is the
-analogue of Mathlib's `Derivation.map_algebraMap`. -/
+/-- *A derivation kills the scalars*: it vanishes on the image of {name}`algebraMap`. This is the
+analogue of Mathlib's {name}`Derivation.map_algebraMap`. -/
 @[simp]
 theorem derivationLieAlgebra.map_algebraMap (D : derivationLieAlgebra R A) (r : R) :
     (D : Module.End R A) (algebraMap R A r) = 0 := by
@@ -334,10 +368,11 @@ theorem lieConj_mem_derivationLieAlgebra_iff {e : A ≃ₗ[R] B}
   simp only [LinearEquiv.lieConj_apply, LinearEquiv.conj_apply_apply, ← he,
     LinearEquiv.symm_apply_apply, ← map_add, e.injective.eq_iff]
 
-/-- **Derivation algebras are transported along isomorphisms of algebras.**  A multiplicative
-`R`-linear equivalence `e : A ≃ₗ[R] B` conjugates derivations of `A` to derivations of `B`, and the
-resulting map is an isomorphism of Lie algebras.  This is the tool that transports `Der` between two
-models of the same algebra -- two constructions of the split octonions, say. -/
+/-- *Derivation algebras are transported along isomorphisms of algebras.* A multiplicative
+{lean}`R`-linear equivalence {lean}`e : A ≃ₗ[R] B` conjugates derivations of {lean}`A` to
+derivations of {lean}`B`, and the resulting map is an isomorphism of Lie algebras. This is the tool
+that transports $`\operatorname{Der}` between two models of the same algebra -- two constructions of
+the split octonions, say. -/
 def derivationLieAlgebraCongr (e : A ≃ₗ[R] B) (he : ∀ x y : A, e (x * y) = e x * e y) :
     derivationLieAlgebra R A ≃ₗ⁅R⁆ derivationLieAlgebra R B :=
   LieEquiv.ofSubalgebras _ _ e.lieConj <| by
@@ -369,10 +404,11 @@ section Commutative
 
 variable {R : Type u} {A : Type v} [CommRing R] [CommRing A] [Algebra R A]
 
-/-- **Mathlib's `Derivation R A A` is `Der A`.**  For a commutative associative algebra the two
-Leibniz rules `D (x * y) = D x * y + x * D y` and `D (x * y) = x • D y + y • D x` say the same
-thing, and both Lie structures are the commutator of `Module.End R A`, so the identity on
-underlying linear maps is an isomorphism of Lie algebras. -/
+/-- *Mathlib's {lean}`Derivation R A A` is $`\operatorname{Der} A`.* For a commutative associative
+algebra the two Leibniz rules $`D(x \cdot y) = D(x) \cdot y + x \cdot D(y)` and
+$`D(x \cdot y) = x \cdot D(y) + y \cdot D(x)` say the same thing, and both Lie structures are the
+commutator of {lean}`Module.End R A`, so the identity on underlying linear maps is an isomorphism of
+Lie algebras. -/
 def derivationEquivDerivationLieAlgebra : Derivation R A A ≃ₗ⁅R⁆ derivationLieAlgebra R A where
   toFun D := ⟨(D : A →ₗ[R] A), fun x y => by
     simp only [Derivation.coeFn_coe, Derivation.leibniz, smul_eq_mul]
@@ -407,37 +443,40 @@ section Lie
 variable {R : Type u} {L : Type v} [CommRing R] [LieRing L] [LieAlgebra R L]
 
 /-- The two spellings of the Leibniz rule on a Lie ring agree: the symmetric form
-`⁅D x, y⁆ + ⁅x, D y⁆` that `derivationLieAlgebra` inherits from the multiplication of
-`CommutatorRing L`, and the form `⁅x, D y⁆ - ⁅y, D x⁆` that `LieDerivation` is stated with because a
-Lie algebra carries no right action.  They differ by skew symmetry alone, so neither linearity of
-`D` nor the base ring plays any part. -/
+$`[D(x), y] + [x, D(y)]` that {name}`derivationLieAlgebra` inherits from the multiplication of
+{lean}`CommutatorRing L`, and the form $`[x, D(y)] - [y, D(x)]` that {name}`LieDerivation` is stated
+with because a Lie algebra carries no right action. They differ by skew symmetry alone, so neither
+linearity of {lean}`D` nor the base ring plays any part. -/
 theorem leibniz_add_iff_leibniz_sub {D : L → L} :
     (∀ x y : L, D ⁅x, y⁆ = ⁅D x, y⁆ + ⁅x, D y⁆) ↔
       ∀ x y : L, D ⁅x, y⁆ = ⁅x, D y⁆ - ⁅y, D x⁆ := by
   have key : ∀ x y : L, ⁅D x, y⁆ = -⁅y, D x⁆ := fun x y => (lie_skew (D x) y).symm
   constructor <;> intro h x y <;> rw [h x y, key x y] <;> abel
 
-/-- **Membership in `Der (CommutatorRing L)` is exactly the defining condition of a
-`LieDerivation R L L`.**  Regarding a Lie algebra as a non-associative algebra with `x * y = ⁅x, y⁆`
-turns the defining condition of `derivationLieAlgebra` into `D ⁅x, y⁆ = ⁅D x, y⁆ + ⁅x, D y⁆`, which
-`TauCeti.leibniz_add_iff_leibniz_sub` rewrites into the skew form. -/
+/-- *Membership in $`\operatorname{Der}(\operatorname{CommutatorRing}(L))` is exactly the defining
+condition of a {lean}`LieDerivation R L L`.* Regarding a Lie algebra as a non-associative algebra
+with $`x * y = [x, y]` turns the defining condition of {name}`derivationLieAlgebra` into
+$`D([x, y]) = [D(x), y] + [x, D(y)]`, which {name}`TauCeti.leibniz_add_iff_leibniz_sub` rewrites
+into the skew form. -/
 @[simp]
 theorem mem_derivationLieAlgebra_commutatorRing_iff_apply_lie_eq_sub {D : Module.End R L} :
     D ∈ derivationLieAlgebra R (CommutatorRing L) ↔
       ∀ x y : L, D ⁅x, y⁆ = ⁅x, D y⁆ - ⁅y, D x⁆ :=
   mem_derivationLieAlgebra.trans leibniz_add_iff_leibniz_sub
 
-/-- **The adjoint action is by derivations**: `ad x` lies in `Der (CommutatorRing L)`, which is
-exactly the Jacobi identity in Leibniz form. -/
+/-- *The adjoint action is by derivations*: $`\operatorname{ad}(x)` lies in
+$`\operatorname{Der}(\operatorname{CommutatorRing}(L))`, which is exactly the Jacobi identity in
+Leibniz form. -/
 theorem ad_mem_derivationLieAlgebra_commutatorRing (x : L) :
     LieAlgebra.ad R L x ∈ derivationLieAlgebra R (CommutatorRing L) :=
   mem_derivationLieAlgebra.mpr fun (y z : L) => leibniz_lie x y z
 
-/-- **Mathlib's `LieDerivation R L L` is `Der (CommutatorRing L)`.**  For the non-associative
-algebra underlying a Lie algebra the two Leibniz rules agree by
-`TauCeti.mem_derivationLieAlgebra_commutatorRing_iff_apply_lie_eq_sub`, and both Lie structures are
-the commutator of the endomorphism ring, so the identity on underlying linear maps is an isomorphism
-of Lie algebras. -/
+/-- *Mathlib's {lean}`LieDerivation R L L` is
+$`\operatorname{Der}(\operatorname{CommutatorRing}(L))`.* For the non-associative algebra underlying
+a Lie algebra the two Leibniz rules agree by
+{name}`TauCeti.mem_derivationLieAlgebra_commutatorRing_iff_apply_lie_eq_sub`, and both Lie
+structures are the commutator of the endomorphism ring, so the identity on underlying linear maps is
+an isomorphism of Lie algebras. -/
 def derivationLieAlgebraCommutatorRingEquivLieDerivation :
     derivationLieAlgebra R (CommutatorRing L) ≃ₗ⁅R⁆ LieDerivation R L L where
   toFun D := ⟨D.val, mem_derivationLieAlgebra_commutatorRing_iff_apply_lie_eq_sub.mp D.property⟩

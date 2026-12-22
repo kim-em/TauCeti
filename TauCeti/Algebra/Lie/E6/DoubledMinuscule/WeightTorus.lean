@@ -10,22 +10,27 @@ public import TauCeti.Algebra.AlgebraicGroup.Torus.Basic
 import TauCeti.Algebra.Lie.E6.DoubledMinuscule.MaximalTorus
 import TauCeti.Algebra.Lie.E6.DoubledMinuscule.PointsFunctor
 import TauCeti.Algebra.AlgebraicGroup.Hopf.KernelPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The intrinsic diagonal torus of the doubled E₆ carrier
 
-The weights of `V(ϖ₁) ⊕ V(ϖ₆)` span the full type-`E₆` character lattice. Restriction of
-coordinates to its rank-six weight torus is therefore surjective, integrally and after
-specialization to any commutative ring. Its kernel defines a closed split torus inside the
-specialized integral carrier, with quotient identified by `weightTorusCoordinateIso`.
+The weights of $`V(\varpi_1) \oplus V(\varpi_6)` span the full type-$`E_6` character lattice.
+Restriction of coordinates to its rank-six weight torus is therefore surjective, integrally and
+after specialization to any commutative ring. Its kernel defines a closed split torus inside the
+specialized integral carrier, with quotient identified by
+{forward (full := TauCeti.E6DoubledMinuscule.weightTorusCoordinateIso)}`weightTorusCoordinateIso`.
 
-`map_quotientPointsSubgroup_weightTorusDefiningIdeal` identifies this closed subgroup's
-algebra-valued points with the named weight-torus matrices.
-`mem_quotientPointsSubgroup_weightTorusDefiningIdeal_iff_isDiag` identifies them exactly with
-the diagonal carrier matrices, using the carrier's invariant cross product. These statements
-allow nonreduced value algebras and small characteristics.
-`map_baseChangeHopfIdeal_weightTorusIntegralDefiningIdeal` shows that this intrinsic ideal is
-the specialization of the integral torus ideal, without flatness assumptions.
+{forward (full := TauCeti.E6DoubledMinuscule.map_quotientPointsSubgroup_weightTorusDefiningIdeal)}`map_quotientPointsSubgroup_weightTorusDefiningIdeal`
+identifies this closed subgroup's algebra-valued points with the named weight-torus matrices.
+{forward (full := TauCeti.E6DoubledMinuscule.mem_quotientPointsSubgroup_weightTorusDefiningIdeal_iff_isDiag)}`mem_quotientPointsSubgroup_weightTorusDefiningIdeal_iff_isDiag`
+identifies them exactly with the diagonal carrier matrices, using the carrier's invariant cross
+product. These statements allow nonreduced value algebras and small characteristics.
+{forward (full := TauCeti.E6DoubledMinuscule.map_baseChangeHopfIdeal_weightTorusIntegralDefiningIdeal)}`map_baseChangeHopfIdeal_weightTorusIntegralDefiningIdeal`
+shows that this intrinsic ideal is the specialization of the integral torus ideal, without flatness
+assumptions.
 
 This concerns the specialization of the integral toral closure, not the potentially smaller
 subgroup generated after specialization. Neither schematic torus maximality nor reductivity
@@ -33,11 +38,11 @@ is asserted here.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 3 and 17.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 3 and 17.
 * The coordinate construction follows
-  `TauCeti.Algebra.Lie.E6.Minuscule.WeightTorus`.
+  {module -checked}`TauCeti.Algebra.Lie.E6.Minuscule.WeightTorus`.
 * The diagonal-point characterization uses
-  `TauCeti.E6DoubledMinuscule.mem_range_weightTorusPoints_iff_isDiag`.
+  {name}`TauCeti.E6DoubledMinuscule.mem_range_weightTorusPoints_iff_isDiag`.
 -/
 
 public section
@@ -136,8 +141,8 @@ theorem splitTorusCommHopfAlgProperty_quotient_weightTorusDefiningIdeal :
 grind_pattern splitTorusCommHopfAlgProperty_quotient_weightTorusDefiningIdeal =>
   weightTorusDefiningIdeal R
 
-/-- The torus inclusion, followed by the carrier inclusion into `GL₅₄`, evaluates to the named
-weight-torus matrix over every commutative value algebra. -/
+/-- The torus inclusion, followed by the carrier inclusion into $`\operatorname{GL}_{54}`, evaluates
+to the named weight-torus matrix over every commutative value algebra. -/
 @[simp↓]
 theorem pointsMulEquiv_mapPointsFunctor_weightTorusToBaseChangeCoordinateMap
     (A : CommAlgCat.{v} R)
@@ -172,8 +177,9 @@ theorem pointsMulEquiv_mapPointsFunctor_weightTorusToBaseChangeCoordinateMap
   exact congrArg (fun s : Aˣ ↦ (s : A))
     (SplitTorus.charOfPoint_weightCharacter q (matrixWeight i))
 
-/-- The points cut out by the intrinsic torus ideal, mapped into `GL₅₄`, are exactly the named
-weight-torus matrix points. No reducedness or field hypothesis on the value algebra is needed. -/
+/-- The points cut out by the intrinsic torus ideal, mapped into $`\operatorname{GL}_{54}`, are
+exactly the named weight-torus matrix points. No reducedness or field hypothesis on the value
+algebra is needed. -/
 theorem map_quotientPointsSubgroup_weightTorusDefiningIdeal (A : CommAlgCat.{v} R) :
     (CommHopfAlgCat.quotientPointsSubgroup (coordinateHopfAlgebra R)
         (weightTorusDefiningIdeal R) A).map
@@ -252,7 +258,7 @@ theorem mem_quotientPointsSubgroup_weightTorusDefiningIdeal_iff_isDiag
     exact ⟨p, (mem_range_weightTorusPoints_iff_isDiag p).mpr (by rw [hp]; exact hg), hp⟩
 
 /-- The specialization isomorphism sends the scalar-extended integral torus ideal to the
-intrinsic torus ideal over `R`, without flatness or reducedness assumptions. -/
+intrinsic torus ideal over {lean}`R`, without flatness or reducedness assumptions. -/
 @[simp↓]
 theorem map_baseChangeHopfIdeal_weightTorusIntegralDefiningIdeal :
     (CommHopfAlgCat.baseChangeHopfIdeal (K := R) weightTorusIntegralDefiningIdeal).map

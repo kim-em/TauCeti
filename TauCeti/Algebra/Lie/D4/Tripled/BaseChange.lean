@@ -7,75 +7,83 @@ module
 
 public import TauCeti.Algebra.Lie.D4.Tripled.PointsFunctor
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.GeneralLinearBaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of the tripled type-D4 carrier
 
-`TauCeti.D4Tripled.groupScheme` is the explicit integral affine group scheme obtained by closing
-the eight numbered type-`D₄` root subgroups and the rank-four weight torus of
-`V(ϖ₁) ⊕ V(ϖ₃) ⊕ V(ϖ₄)` inside `GL₂₄`. This file specializes the base-change construction for a
-general Kostant toral closure to that carrier.
+{name}`TauCeti.D4Tripled.groupScheme` is the explicit integral affine group scheme obtained by
+closing the eight numbered type-$`D_4` root subgroups and the rank-four weight torus of
+$`V(\varpi_1) \oplus V(\varpi_3) \oplus V(\varpi_4)` inside $`\operatorname{GL}_{24}`. This file
+specializes the base-change construction for a general Kostant toral closure to that carrier.
 
-For every commutative ring `A`, `TauCeti.D4Tripled.baseChangeDefiningIdeal` is an ideal in
-`O(GL₂₄/A)` whose quotient is canonically the scalar extension of the integral coordinate Hopf
-algebra, and whose points in a commutative `A`-algebra `B` are the integral carrier's matrix
-points over `B`. The transported numbered root-subgroup maps and weight-torus map factor through
-that quotient, and on points they are the carrier's named root-subgroup and weight-torus points.
-Thus the integral carrier and its numbered generators base-change together; none of the data is
-chosen anew over `A`.
+For every commutative ring $`A`, {forward}`TauCeti.D4Tripled.baseChangeDefiningIdeal` is an ideal in
+$`O(\operatorname{GL}_{24}/A)` whose quotient is canonically the scalar extension of the integral
+coordinate Hopf algebra, and whose points in a commutative $`A`-algebra $`B` are the integral
+carrier's matrix points over $`B`. The transported numbered root-subgroup maps and weight-torus map
+factor through that quotient, and on points they are the carrier's named root-subgroup and
+weight-torus points. Thus the integral carrier and its numbered generators base-change together;
+none of the data is chosen anew over $`A`.
 
-The defining ideal transported from `ℤ` is contained in the common kernel of the transported
-generators. Equality is not asserted over an arbitrary, possibly non-flat, base: additional
-equations can appear after specialization. Nor does this file assert that the carrier is
+The defining ideal transported from $`\mathbb{Z}` is contained in the common kernel of the
+transported generators. Equality is not asserted over an arbitrary, possibly non-flat, base:
+additional equations can appear after specialization. Nor does this file assert that the carrier is
 reductive, that its torus is maximal, or that it is isomorphic to an independently defined pinned
-group scheme of type `D₄`.
+group scheme of type $`D_4`.
 
 ## Main declarations
 
-* `TauCeti.D4Tripled.baseChangeDefiningIdeal`: the transported defining ideal in `O(GL₂₄/A)`.
-* `TauCeti.D4Tripled.baseChangeDefiningIdeal_def`: its unfolding to the generic construction.
-* `TauCeti.D4Tripled.coordinateHopfAlgebra` and `TauCeti.D4Tripled.coordinateMap`: the
-  specialized coordinate Hopf algebra and its quotient map from `O(GL₂₄/A)`.
-* `TauCeti.D4Tripled.finiteTypeCoordinateHopfAlgebra`: the same coordinate algebra bundled
+* {forward}`TauCeti.D4Tripled.baseChangeDefiningIdeal`: the transported defining ideal in
+  $`O(\operatorname{GL}_{24}/A)`.
+* {forward}`TauCeti.D4Tripled.baseChangeDefiningIdeal_def`: its unfolding to the generic
+  construction.
+* {forward}`TauCeti.D4Tripled.coordinateHopfAlgebra` and {forward}`TauCeti.D4Tripled.coordinateMap`:
+  the specialized coordinate Hopf algebra and its quotient map from $`O(\operatorname{GL}_{24}/A)`.
+* {forward}`TauCeti.D4Tripled.finiteTypeCoordinateHopfAlgebra`: the same coordinate algebra bundled
   with its finite-type property.
-* `TauCeti.D4Tripled.baseChangeCoordinateIso`: its quotient is the scalar extension of the
+* {forward}`TauCeti.D4Tripled.baseChangeCoordinateIso`: its quotient is the scalar extension of the
   integral carrier coordinate Hopf algebra.
-* `TauCeti.D4Tripled.baseChangePointsMulEquiv`: the points of that quotient in a commutative
-  `A`-algebra are the matrix points of the integral carrier over that algebra.
-* `TauCeti.D4Tripled.rootSubgroupToBaseChangeCoordinateMap`: the transported numbered root
+* {forward}`TauCeti.D4Tripled.baseChangePointsMulEquiv`: the points of that quotient in a
+  commutative $`A`-algebra are the matrix points of the integral carrier over that algebra.
+* {forward}`TauCeti.D4Tripled.rootSubgroupToBaseChangeCoordinateMap`: the transported numbered root
   subgroup factored through the specialized carrier.
-* `TauCeti.D4Tripled.weightTorusToBaseChangeCoordinateMap`: the transported weight torus factored
-  through the specialized carrier.
-* `TauCeti.D4Tripled.generatorCoordinateMap`: the family of transported numbered root and
+* {forward}`TauCeti.D4Tripled.weightTorusToBaseChangeCoordinateMap`: the transported weight torus
+  factored through the specialized carrier.
+* {forward}`TauCeti.D4Tripled.generatorCoordinateMap`: the family of transported numbered root and
   weight-torus maps into the ambient general linear group.
 
 ## Main results
 
-* `TauCeti.D4Tripled.mkQuotient_comp_baseChangeCoordinateIso_hom`: the coordinate isomorphism is
-  compatible with the quotient presentations.
-* `TauCeti.D4Tripled.baseChangeCoordinateIso_hom_comp_rootSubgroupBaseChangeMap` and
-  `TauCeti.D4Tripled.baseChangeCoordinateIso_hom_comp_weightTorusBaseChangeMap`: the numbered
-  generators are the scalar extensions of their integral coordinate maps.
-* `TauCeti.D4Tripled.hopfSpec_map_rootSubgroupIntegralCoordinateMap_op` and
-  `TauCeti.D4Tripled.hopfSpec_map_weightTorusIntegralCoordinateMap_op`: the integral coordinate
-  maps represent the existing root-subgroup and weight-torus morphisms.
-* `mulEquiv_mapPointsFunctor_rootSubgroupIntegralCoordinateMap` and
-  `mulEquiv_mapPointsFunctor_weightTorusIntegralCoordinateMap`: over `ℤ`, the integral
-  coordinate maps induce the named root-subgroup and weight-torus points.
-* `baseChangePointsMulEquiv_mapPointsFunctor_rootSubgroupToBaseChangeCoordinateMap` and
-  `baseChangePointsMulEquiv_mapPointsFunctor_weightTorusToBaseChangeCoordinateMap`:
+* {forward}`TauCeti.D4Tripled.mkQuotient_comp_baseChangeCoordinateIso_hom`: the coordinate
+  isomorphism is compatible with the quotient presentations.
+* {forward}`TauCeti.D4Tripled.baseChangeCoordinateIso_hom_comp_rootSubgroupBaseChangeMap` and
+  {forward}`TauCeti.D4Tripled.baseChangeCoordinateIso_hom_comp_weightTorusBaseChangeMap`: the
+  numbered generators are the scalar extensions of their integral coordinate maps.
+* {forward}`TauCeti.D4Tripled.hopfSpec_map_rootSubgroupIntegralCoordinateMap_op` and
+  {forward}`TauCeti.D4Tripled.hopfSpec_map_weightTorusIntegralCoordinateMap_op`: the integral
+  coordinate maps represent the existing root-subgroup and weight-torus morphisms.
+* {forward (full := TauCeti.D4Tripled.mulEquiv_mapPointsFunctor_rootSubgroupIntegralCoordinateMap)}`mulEquiv_mapPointsFunctor_rootSubgroupIntegralCoordinateMap`
+  and
+  {forward (full := TauCeti.D4Tripled.mulEquiv_mapPointsFunctor_weightTorusIntegralCoordinateMap)}`mulEquiv_mapPointsFunctor_weightTorusIntegralCoordinateMap`:
+  over $`\mathbb{Z}`, the integral coordinate maps induce the named root-subgroup and weight-torus
+  points.
+* {forward (full := TauCeti.D4Tripled.baseChangePointsMulEquiv_mapPointsFunctor_rootSubgroupToBaseChangeCoordinateMap)}`baseChangePointsMulEquiv_mapPointsFunctor_rootSubgroupToBaseChangeCoordinateMap`
+  and
+  {forward (full := TauCeti.D4Tripled.baseChangePointsMulEquiv_mapPointsFunctor_weightTorusToBaseChangeCoordinateMap)}`baseChangePointsMulEquiv_mapPointsFunctor_weightTorusToBaseChangeCoordinateMap`:
   the transported coordinate maps induce the named root-subgroup and weight-torus points.
-* `TauCeti.D4Tripled.baseChangeDefiningIdeal_le_commonKernel`: the transported carrier contains
-  the subgroup generated after base change by the transported maps.
+* {forward}`TauCeti.D4Tripled.baseChangeDefiningIdeal_le_commonKernel`: the transported carrier
+  contains the subgroup generated after base change by the transported maps.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §§4.4 and 12.2.
-* J. E. Humphreys, *Linear Algebraic Groups*, §§26--27.
-* B. Conrad, *Reductive Group Schemes*, §1.
+* R. W. Carter, _Simple Groups of Lie Type_, §§4.4 and 12.2.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§26--27.
+* B. Conrad, _Reductive Group Schemes_, §1.
 * Analogous base-change APIs for other explicit carriers are provided by
-  `TauCeti.Algebra.Lie.E6.DoubledMinuscule.BaseChange` and
-  `TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.BaseChange`.
+  {module -checked}`TauCeti.Algebra.Lie.E6.DoubledMinuscule.BaseChange` and
+  {module -checked}`TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.BaseChange`.
 -/
 
 public section
@@ -106,7 +114,8 @@ noncomputable abbrev generatorCoordinateAlgebra :
   | .inr _ => (DiagonalizableGroup.coordinateRing A
       (SplitTorus.characterGroup (Fin 4))).obj
 
-/-- The coordinate maps of the numbered root subgroups and split weight torus into `GL₂₄`. -/
+/-- The coordinate maps of the numbered root subgroups and split weight torus into
+$`\operatorname{GL}_{24}`. -/
 noncomputable def generatorCoordinateMap (j : Sum (Fin 4 ⊕ Fin 4) Unit) :
     GeneralLinear.coordinateHopfAlgebra A 24 ⟶ generatorCoordinateAlgebra A j :=
   match j with
@@ -129,8 +138,8 @@ noncomputable def generatorCoordinateMap (j : Sum (Fin 4 ⊕ Fin 4) Unit) :
     generatorCoordinateMap A (.inr ()) =
       GeneralLinear.weightTorusBaseChangeCoordinateMap ℤ A d4TripledWeight := (rfl)
 
-/-- The Hopf ideal in `O(GL₂₄/A)` obtained by transporting the defining ideal of the integral
-tripled type-`D₄` carrier along `ℤ → A`. -/
+/-- The Hopf ideal in $`O(\operatorname{GL}_{24}/A)` obtained by transporting the defining ideal of
+the integral tripled type-$`D_4` carrier along $`\mathbb{Z} \to A`. -/
 noncomputable def baseChangeDefiningIdeal :
     HopfIdeal A (GeneralLinear.coordinateHopfAlgebra A 24) :=
   kostantToralBaseChangePresentationIdeal
@@ -150,13 +159,15 @@ theorem baseChangeDefiningIdeal_def :
         d4TripledWeight A := by
   rw [baseChangeDefiningIdeal]
 
-/-- The coordinate Hopf algebra of the tripled type-`D₄` carrier after base change to `A`. -/
+/-- The coordinate Hopf algebra of the tripled type-$`D_4` carrier after base change to {name}`A`.
+-/
 public noncomputable abbrev coordinateHopfAlgebra :=
   CommHopfAlgCat.quotient (GeneralLinear.coordinateHopfAlgebra A 24)
     (baseChangeDefiningIdeal A)
 
-/-- The quotient coordinate morphism `O(GL₂₄) ⟶ O(carrier)`, representing the closed
-immersion of the specialized tripled type-`D₄` carrier into `GL₂₄`. -/
+/-- The quotient coordinate morphism
+$`O(\operatorname{GL}_{24}) \longrightarrow O(\operatorname{carrier})`, representing the closed
+immersion of the specialized tripled type-$`D_4` carrier into $`\operatorname{GL}_{24}`. -/
 public noncomputable def coordinateMap :
     GeneralLinear.coordinateHopfAlgebra A 24 ⟶ coordinateHopfAlgebra A :=
   CommHopfAlgCat.mkQuotient _ _
@@ -177,7 +188,7 @@ theorem coordinateMap_ker :
   exact CommHopfAlgCat.mkQuotient_ker
     (GeneralLinear.coordinateHopfAlgebra A 24) (baseChangeDefiningIdeal A)
 
-/-- The specialized tripled type-`D₄` carrier as a finite-type commutative Hopf algebra. -/
+/-- The specialized tripled type-$`D_4` carrier as a finite-type commutative Hopf algebra. -/
 public noncomputable abbrev finiteTypeCoordinateHopfAlgebra :
     FiniteTypeCommHopfAlgCat.{v, v} A :=
   FiniteTypeCommHopfAlgCat.of A (coordinateHopfAlgebra A)
@@ -231,8 +242,8 @@ theorem map_tmul_mem_baseChangeDefiningIdeal_of_mem (s : A)
     rep_kostantForm_mem_lattice isNilpotent_rep_serreRootGenerator latticeBasis
     d4TripledWeight A s (definingIdeal_def ▸ hy)
 
-/-- The coordinate Hopf algebra cut out over `A` by the transported tripled type-`D₄` defining
-ideal is canonically the scalar extension of the integral coordinate Hopf algebra. -/
+/-- The coordinate Hopf algebra cut out over {name}`A` by the transported tripled type-$`D_4`
+defining ideal is canonically the scalar extension of the integral coordinate Hopf algebra. -/
 noncomputable def baseChangeCoordinateIso :
     CommHopfAlgCat.quotient (GeneralLinear.coordinateHopfAlgebra A 24)
         (baseChangeDefiningIdeal A) ≅
@@ -245,7 +256,7 @@ noncomputable def baseChangeCoordinateIso :
     d4TripledWeight A definingIdeal_def
 
 /-- The base-change coordinate isomorphism is compatible with the quotient presentation inside
-`GL₂₄`. -/
+$`\operatorname{GL}_{24}`. -/
 @[simp]
 theorem mkQuotient_comp_baseChangeCoordinateIso_hom :
     CommHopfAlgCat.mkQuotient (GeneralLinear.coordinateHopfAlgebra A 24)
@@ -264,8 +275,8 @@ theorem mkQuotient_comp_baseChangeCoordinateIso_hom :
 
 /-! ## Points of the base-changed carrier -/
 
-/-- The points of the base-changed tripled type-`D₄` carrier over a commutative `A`-algebra are
-its matrix-valued carrier points over that algebra. -/
+/-- The points of the base-changed tripled type-$`D_4` carrier over a commutative {name}`A`-algebra
+are its matrix-valued carrier points over that algebra. -/
 noncomputable def baseChangePointsMulEquiv (B : CommAlgCat.{w} A) :
     HopfAlgebra.points (R := A)
         (H := CommHopfAlgCat.quotient (GeneralLinear.coordinateHopfAlgebra A 24)
@@ -330,8 +341,8 @@ theorem baseChangePointsMulEquiv_mapPoints {B C : CommAlgCat.{w} A} (f : B ⟶ C
 
 /-! ## The transported root subgroups -/
 
-/-- The integral `k`th root-subgroup coordinate map, with source expressed using the named tripled
-type-`D₄` defining ideal. -/
+/-- The integral {lean}`k`th root-subgroup coordinate map, with source expressed using the named
+tripled type-$`D_4` defining ideal. -/
 noncomputable def rootSubgroupIntegralCoordinateMap (k : Fin 4 ⊕ Fin 4) :
     CommHopfAlgCat.quotient (GeneralLinear.coordinateHopfAlgebra ℤ 24) definingIdeal ⟶
       AdditiveGroup.coordinateHopfAlgebra ℤ :=
@@ -341,8 +352,8 @@ noncomputable def rootSubgroupIntegralCoordinateMap (k : Fin 4 ⊕ Fin 4) :
     rep_kostantForm_mem_lattice isNilpotent_rep_serreRootGenerator latticeBasis
     d4TripledWeight definingIdeal_def k
 
-/-- The integral factored root-subgroup map recovers the represented `k`th root-subgroup coordinate
-map inside `GL₂₄`. -/
+/-- The integral factored root-subgroup map recovers the represented {lean}`k`th root-subgroup
+coordinate map inside $`\operatorname{GL}_{24}`. -/
 @[simp]
 theorem mkQuotient_comp_rootSubgroupIntegralCoordinateMap (k : Fin 4 ⊕ Fin 4) :
     CommHopfAlgCat.mkQuotient (GeneralLinear.coordinateHopfAlgebra ℤ 24) definingIdeal ≫
@@ -377,8 +388,8 @@ theorem mulEquiv_mapPointsFunctor_rootSubgroupIntegralCoordinateMap
   rw [CommHopfAlgCat.Hom.mapPointsFunctor_app_apply] at h
   simpa only [rootSubgroupIntegralCoordinateMap] using h
 
-/-- The integral factored root-subgroup coordinate map represents the carrier's `k`th numbered root
-subgroup. -/
+/-- The integral factored root-subgroup coordinate map represents the carrier's {lean}`k`th numbered
+root subgroup. -/
 -- Not a `simp` lemma: `simp` rewrites `hopfSpec` to `algSpec.mapGrp` composed with the
 -- Hopf-algebra/cogroup equivalence, so the left-hand side is not in `simp` normal form.
 theorem hopfSpec_map_rootSubgroupIntegralCoordinateMap_op (k : Fin 4 ⊕ Fin 4) :
@@ -393,8 +404,8 @@ theorem hopfSpec_map_rootSubgroupIntegralCoordinateMap_op (k : Fin 4 ⊕ Fin 4) 
     rep_kostantForm_mem_lattice isNilpotent_rep_serreRootGenerator latticeBasis
     d4TripledWeight definingIdeal_def k
 
-/-- The base-changed `k`th root-subgroup coordinate map factored through the transported tripled
-type-`D₄` carrier. -/
+/-- The base-changed {lean}`k`th root-subgroup coordinate map factored through the transported
+tripled type-$`D_4` carrier. -/
 noncomputable def rootSubgroupToBaseChangeCoordinateMap (k : Fin 4 ⊕ Fin 4) :
     CommHopfAlgCat.quotient (GeneralLinear.coordinateHopfAlgebra A 24)
         (baseChangeDefiningIdeal A) ⟶ AdditiveGroup.coordinateHopfAlgebra A :=
@@ -433,7 +444,7 @@ theorem coordinateMap_comp_rootSubgroupToBaseChangeCoordinateMap (k : Fin 4 ⊕ 
   rw [coordinateMap]
   exact mkQuotient_comp_rootSubgroupToBaseChangeCoordinateMap A k
 
-/-- Under the base-change coordinate isomorphism, the factored `k`th root-subgroup map is the
+/-- Under the base-change coordinate isomorphism, the factored {lean}`k`th root-subgroup map is the
 scalar extension of its integral coordinate map. -/
 @[simp]
 theorem baseChangeCoordinateIso_hom_comp_rootSubgroupBaseChangeMap (k : Fin 4 ⊕ Fin 4) :
@@ -482,7 +493,7 @@ theorem baseChangePointsMulEquiv_mapPointsFunctor_rootSubgroupToBaseChangeCoordi
 /-! ## The transported weight torus -/
 
 /-- The integral weight-torus coordinate map, with source expressed using the named tripled
-type-`D₄` defining ideal. -/
+type-$`D_4` defining ideal. -/
 noncomputable def weightTorusIntegralCoordinateMap :
     CommHopfAlgCat.quotient (GeneralLinear.coordinateHopfAlgebra ℤ 24) definingIdeal ⟶
       (DiagonalizableGroup.coordinateRing ℤ (SplitTorus.characterGroup (Fin 4))).obj :=
@@ -493,7 +504,7 @@ noncomputable def weightTorusIntegralCoordinateMap :
     d4TripledWeight definingIdeal_def
 
 /-- The integral factored weight-torus map recovers the represented weight-torus coordinate map
-inside `GL₂₄`. -/
+inside $`\operatorname{GL}_{24}`. -/
 @[simp]
 theorem mkQuotient_comp_weightTorusIntegralCoordinateMap :
     CommHopfAlgCat.mkQuotient (GeneralLinear.coordinateHopfAlgebra ℤ 24) definingIdeal ≫
@@ -507,7 +518,7 @@ theorem mkQuotient_comp_weightTorusIntegralCoordinateMap :
     d4TripledWeight definingIdeal_def
 
 /-- Composing the integral weight-torus bialgebra map with the quotient map recovers the
-represented weight-torus bialgebra map inside `GL₂₄`. -/
+represented weight-torus bialgebra map inside $`\operatorname{GL}_{24}`. -/
 theorem weightTorusIntegralCoordinateMap_comp_quotient :
     weightTorusIntegralCoordinateMap.hom.comp
         (Bialgebra.Quotient.mkBialgHom definingIdeal.toIdeal) =
@@ -552,7 +563,7 @@ theorem hopfSpec_map_weightTorusIntegralCoordinateMap_op :
     d4TripledWeight definingIdeal_def
 
 /-- The base-changed weight-torus coordinate map factored through the transported tripled
-type-`D₄` carrier. -/
+type-$`D_4` carrier. -/
 noncomputable def weightTorusToBaseChangeCoordinateMap :
     CommHopfAlgCat.quotient (GeneralLinear.coordinateHopfAlgebra A 24)
         (baseChangeDefiningIdeal A) ⟶
@@ -625,8 +636,8 @@ theorem baseChangePointsMulEquiv_mapPointsFunctor_weightTorusToBaseChangeCoordin
   unfold baseChangeDefiningIdeal weightTorusToBaseChangeCoordinateMap
   exact h
 
-/-- The closed subgroup of `GL₂₄/A` generated by the transported numbered root subgroups and weight
-torus lies in the base change of the integral tripled type-`D₄` carrier.
+/-- The closed subgroup of $`\operatorname{GL}_{24}/A` generated by the transported numbered root
+subgroups and weight torus lies in the base change of the integral tripled type-$`D_4` carrier.
 
 The reverse inclusion is not asserted over an arbitrary base ring. -/
 theorem baseChangeDefiningIdeal_le_commonKernel :

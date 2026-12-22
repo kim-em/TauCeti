@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Lie.F4.ShortRoot.ChevalleyRelations
 public import TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.PointsFunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Commuting simple-root subgroups of the F₄ carrier generated over 𝔽₂
@@ -22,15 +25,19 @@ Its constructions transfer to that pinned group only along such an identificatio
 
 ## Main results
 
-* `commute_rootSubgroupPoints_inl_inl` and `commute_rootSubgroupPoints_inr_inr`:
+* {forward (full := TauCeti.F4ShortRoot.PrimeField.commute_rootSubgroupPoints_inl_inl)}`commute_rootSubgroupPoints_inl_inl`
+  and
+  {forward (full := TauCeti.F4ShortRoot.PrimeField.commute_rootSubgroupPoints_inr_inr)}`commute_rootSubgroupPoints_inr_inr`:
   same-sign root points commute at nonadjacent nodes.
-* `commute_rootSubgroupPoints_inl_inr` and `commute_rootSubgroupPoints_inr_inl`:
+* {forward (full := TauCeti.F4ShortRoot.PrimeField.commute_rootSubgroupPoints_inl_inr)}`commute_rootSubgroupPoints_inl_inr`
+  and
+  {forward (full := TauCeti.F4ShortRoot.PrimeField.commute_rootSubgroupPoints_inr_inl)}`commute_rootSubgroupPoints_inr_inl`:
   opposite-sign root points commute at distinct nodes.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2.
-* The integral relations in `TauCeti.Algebra.Lie.F4.ShortRoot.ChevalleyRelations`.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2.
+* The integral relations in {module}`TauCeti.Algebra.Lie.F4.ShortRoot.ChevalleyRelations`.
 -/
 
 public section

@@ -9,53 +9,59 @@ public import TauCeti.Algebra.Lie.HighestWeight.Verma.SimpleRoot
 -- Non-public: the remaining imports are used only in proofs.
 import TauCeti.Algebra.Lie.HighestWeight.Integrability
 import TauCeti.Algebra.Lie.Submodule.LocallyFinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Verma's theorem for integral weights
 
-Let `lam` be a weight of a split semisimple Lie algebra and `α` a positive root such that
-`⟨lam + ρ, α^∨⟩ = n` is a natural number, so that the dot reflection `sα ⬝ lam = lam - n α` lies
-below `lam`. **Verma's theorem** says that the Verma module `M(sα ⬝ lam)` then embeds in `M(lam)`.
-For a simple root this is the embedding of
-`TauCeti/Algebra/Lie/HighestWeight/Verma/SimpleRoot.lean`. This file proves the theorem for every
-positive root when `lam` is integral.
+Let $`lam` be a weight of a split semisimple Lie algebra and $`\alpha` a positive root such that
+$`\langle lam + \rho, \alpha^\vee \rangle = n` is a natural number, so that the dot reflection
+$`s_\alpha \cdot lam = lam - n \alpha` lies below $`lam`. *Verma's theorem* says that the Verma
+module $`M(s_\alpha \cdot lam)` then embeds in $`M(lam)`. For a simple root this is the embedding of
+{module}`TauCeti.Algebra.Lie.HighestWeight.Verma.SimpleRoot`. This file proves the theorem for every
+positive root when $`lam` is integral.
 
-The proof moves `α` to a simple root along simple reflections. Two facts about a simple root `αᵢ`
-drive it.
+The proof moves $`\alpha` to a simple root along simple reflections. Two facts about a simple root
+$`\alpha_i` drive it.
 
-* If `w ∈ M(lam)` is a highest weight vector of weight `mu` and `⟨mu + ρ, αᵢ^∨⟩ = s` is a natural
-  number, then `fᵢ^s w` is a highest weight vector of weight `sᵢ ⬝ mu`
-  (`TauCeti.IsHighestWeightVector.pow_toEnd_dotAction_ofIdx`). Lowering is injective on a Verma
-  module, because `U(n⁻)` is a domain (`TauCeti.VermaModule.pow_toEnd_apply_ne_zero`).
-* Then `M(sᵢ ⬝ lam)` also has a highest weight vector of weight `sᵢ ⬝ mu`
-  (`TauCeti.IsHighestWeightVector.exists_isHighestWeightVector_dotAction_ofIdx`). If `lam (αᵢ^∨)`
-  is a natural number, `M(sᵢ ⬝ lam)` embeds in `M(lam)` and `fᵢ^s w` lies in its image: some power
-  `fᵢ^t w` does, since `fᵢ` acts locally nilpotently on the quotient, and the raising operator
-  `eᵢ` lowers the exponent `t` down to `s`. Otherwise `M(lam)` embeds in `M(sᵢ ⬝ lam)`.
+* If $`w \in M(lam)` is a highest weight vector of weight $`mu` and
+  $`\langle mu + \rho, \alpha_i^\vee \rangle = s` is a natural number, then $`f_i^s w` is a highest
+  weight vector of weight $`s_i \cdot mu`
+  ({forward}`TauCeti.IsHighestWeightVector.pow_toEnd_dotAction_ofIdx`). Lowering is injective on a
+  Verma module, because $`U(n^-)` is a domain ({name}`TauCeti.VermaModule.pow_toEnd_apply_ne_zero`).
+* Then $`M(s_i \cdot lam)` also has a highest weight vector of weight $`s_i \cdot mu`
+  ({forward}`TauCeti.IsHighestWeightVector.exists_isHighestWeightVector_dotAction_ofIdx`). If
+  $`lam(\alpha_i^\vee)` is a natural number, $`M(s_i \cdot lam)` embeds in $`M(lam)` and $`f_i^s w`
+  lies in its image: some power $`f_i^t w` does, since $`f_i` acts locally nilpotently on the
+  quotient, and the raising operator $`e_i` lowers the exponent $`t` down to $`s`. Otherwise
+  $`M(lam)` embeds in $`M(s_i \cdot lam)`.
 
-A positive root `α` that is not simple is reflected by a simple root `αᵢ` on which `sα (lam + ρ)`
-pairs negatively. This lowers the number of positive roots on which `sα (lam + ρ)` pairs
-negatively. The two facts above carry the embedding back from `sᵢ ⬝ lam` to `lam`.
+A positive root $`\alpha` that is not simple is reflected by a simple root $`\alpha_i` on which
+$`s_\alpha(lam + \rho)` pairs negatively. This lowers the number of positive roots on which
+$`s_\alpha(lam + \rho)` pairs negatively. The two facts above carry the embedding back from
+$`s_i \cdot lam` to $`lam`.
 
 Verma's theorem also holds for weights that are not integral, but that case needs a density
 argument over the weights and is not proved here.
 
 ## Main results
 
-* `TauCeti.IsHighestWeightVector.pow_toEnd_dotAction_ofIdx`: lowering a highest weight vector of a
-  Verma module along a simple root.
-* `TauCeti.IsHighestWeightVector.exists_isHighestWeightVector_dotAction_ofIdx`: highest weight
-  vectors move along a simple reflection.
-* `TauCeti.exists_isHighestWeightVector_dotAction_ofIdx`: **Verma's theorem for integral weights**,
-  as a highest weight vector of weight `sα ⬝ lam` in `M(lam)`.
-* `TauCeti.exists_injective_vermaModuleHom_dotAction_ofIdx`: the same, as an embedding
-  `M(sα ⬝ lam) ↪ M(lam)`.
+* {forward}`TauCeti.IsHighestWeightVector.pow_toEnd_dotAction_ofIdx`: lowering a highest weight
+  vector of a Verma module along a simple root.
+* {forward}`TauCeti.IsHighestWeightVector.exists_isHighestWeightVector_dotAction_ofIdx`: highest
+  weight vectors move along a simple reflection.
+* {forward}`TauCeti.exists_isHighestWeightVector_dotAction_ofIdx`: *Verma's theorem for integral
+  weights*, as a highest weight vector of weight $`s_\alpha \cdot lam` in $`M(lam)`.
+* {forward}`TauCeti.exists_injective_vermaModuleHom_dotAction_ofIdx`: the same, as an embedding
+  $`M(s_\alpha \cdot lam) \hookrightarrow M(lam)`.
 
 ## References
 
-* D.-N. Verma, *Structure of certain induced representations of complex semisimple Lie algebras*,
+* D.-N. Verma, _Structure of certain induced representations of complex semisimple Lie algebras_,
   Bull. Amer. Math. Soc. 74 (1968), 160–166.
-* J. E. Humphreys, *Representations of Semisimple Lie Algebras in the BGG Category `O`*, GSM 94,
+* J. E. Humphreys, _Representations of Semisimple Lie Algebras in the BGG Category $`O`_, GSM 94,
   Proposition 4.5 and Theorem 4.6.
 -/
 
@@ -78,10 +84,11 @@ section Module
 
 variable {M : Type w} [AddCommGroup M] [Module K M] [LieRingModule L M] [LieModule K L M] {v : M}
 
-/-- **Lowering past a Lie submodule.** Let `v` be a highest weight vector of weight `mu` with
-`mu (αᵢ^∨) + 1 = s` a natural number, and let `(h, e, f)` be an `sl₂`-triple of the positive root
-`αᵢ`. If `f^{s+k} v` lies in a Lie submodule `N`, then so does `f^s v`: the raising operator `e`
-carries `f^{t+1} v` to a nonzero multiple of `f^t v` for every `t ≥ s`. -/
+/-- *Lowering past a Lie submodule.* Let {lean}`v` be a highest weight vector of weight {lean}`mu`
+with $`mu(\alpha_i^\vee) + 1 = s` a natural number, and let $`(h, e, f)` be an $`sl_2`-triple of the
+positive root $`\alpha_i`. If $`f^{s+k} v` lies in a Lie submodule {lean}`N`, then so does $`f^s v`:
+the raising operator {lean}`e` carries $`f^{t+1} v` to a nonzero multiple of $`f^t v` for every
+$`t \ge s`. -/
 private theorem pow_toEnd_mem_of_pow_toEnd_add_mem (N : LieSubmodule K L M)
     (hv : IsHighestWeightVector b mu v) {i : H.root}
     (hi : i ∈ posRoots (IsKilling.rootSystem H) b) {s : ℕ}
@@ -108,8 +115,9 @@ end Module
 
 /-! ### Highest weight vectors of Verma modules -/
 
-/-- Highest weight vectors of Verma modules compose: if `M(lam)` has a highest weight vector of
-weight `mu` and `M(mu)` has one of weight `nu`, then `M(lam)` has one of weight `nu`. -/
+/-- Highest weight vectors of Verma modules compose: if $`M(lam)` has a highest weight vector of
+weight {lean}`mu` and $`M(mu)` has one of weight {lean}`nu`, then $`M(lam)` has one of weight
+{lean}`nu`. -/
 private theorem exists_isHighestWeightVector_trans {nu : Dual K H}
     (h₁ : ∃ w : VermaModule b lam, IsHighestWeightVector b mu w)
     (h₂ : ∃ u : VermaModule b mu, IsHighestWeightVector b nu u) :
@@ -118,10 +126,11 @@ private theorem exists_isHighestWeightVector_trans {nu : Dual K H}
   obtain ⟨u, hu⟩ := h₂
   exact ⟨_, hu.map _ fun h ↦ hu.ne_zero (hw.injective_lift (h.trans (map_zero _).symm))⟩
 
-/-- **The singular vector below a highest weight vector of a Verma module.** Let `w ∈ M(lam)` be a
-highest weight vector of weight `mu`, let `αᵢ` be a simple root with `⟨mu + ρ, αᵢ^∨⟩ = s` a natural
-number, and let `f` be a nonzero vector of the root space of `-αᵢ`. Then `f^s w` is a highest
-weight vector of weight `sᵢ ⬝ mu`. -/
+/-- *The singular vector below a highest weight vector of a Verma module.* Let $`w \in M(lam)` be a
+highest weight vector of weight {lean}`mu`, let $`\alpha_i` be a simple root with
+$`\langle mu + \rho, \alpha_i^\vee \rangle = s` a natural number, and let {lean}`f` be a nonzero
+vector of the root space of $`-\alpha_i`. Then $`f^s w` is a highest weight vector of weight
+$`s_i \cdot mu`. -/
 theorem IsHighestWeightVector.pow_toEnd_dotAction_ofIdx {w : VermaModule b lam}
     (hw : IsHighestWeightVector b mu w) {i : H.root} (hi : i ∈ b.support) {s : ℕ}
     (hs : (IsKilling.rootSystem H).coroot' i (mu + weylVector (IsKilling.rootSystem H) b) = s)
@@ -146,9 +155,9 @@ theorem IsHighestWeightVector.pow_toEnd_dotAction_ofIdx {w : VermaModule b lam}
   exact hw.pow_toEnd_of_ne_zero hi hk hf
     (VermaModule.pow_toEnd_apply_ne_zero hfneg hf0 hw.ne_zero _)
 
-/-- Some power of a lowering vector `f` of a simple root `αᵢ` carries every vector of `M(lam)` into
-the image of `M(sᵢ ⬝ lam)`. The quotient is generated by the image of `v_lam`, which `f^{n+1}`
-kills, and `f` acts locally nilpotently on `L`. -/
+/-- Some power of a lowering vector {lean}`f` of a simple root $`\alpha_i` carries every vector of
+$`M(lam)` into the image of $`M(s_i \cdot lam)`. The quotient is generated by the image of
+$`v_{lam}`, which $`f^{n+1}` kills, and {lean}`f` acts locally nilpotently on {lean}`L`. -/
 private theorem exists_pow_toEnd_mem_range_simpleRootVermaHom {i : H.root} (hi : i ∈ b.support)
     {n : ℕ} (hn : lam ((IsKilling.rootSystem H).coroot i) = (n : K)) {f : L}
     (hf : f ∈ rootSpace H ((-(i : Weight K H L) : Weight K H L) : H → K))
@@ -170,8 +179,9 @@ private theorem exists_pow_toEnd_mem_range_simpleRootVermaHom {i : H.root} (hi :
     (Module.End.isNilpotent_iff_of_finite.mp had) hgen hk₀ (LieSubmodule.Quotient.mk' N m)
   exact ⟨t, by rwa [LieModule.toEnd_pow_apply_map, LieSubmodule.Quotient.mk_eq_zero] at ht⟩
 
-/-- Highest weight vectors move along a simple reflection `sᵢ` when `lam (αᵢ^∨) = n` is a natural
-number: `M(sᵢ ⬝ lam)` then embeds in `M(lam)`, and the lowered vector lies in its image. -/
+/-- Highest weight vectors move along a simple reflection $`s_i` when $`lam(\alpha_i^\vee) = n` is a
+natural number: $`M(s_i \cdot lam)` then embeds in $`M(lam)`, and the lowered vector lies in its
+image. -/
 private theorem exists_isHighestWeightVector_dotAction_ofIdx_of_natCast
     {w : VermaModule b lam} (hw : IsHighestWeightVector b mu w) {i : H.root} (hi : i ∈ b.support)
     {n : ℕ} (hn : lam ((IsKilling.rootSystem H).coroot i) = (n : K)) {s : ℕ}
@@ -197,8 +207,8 @@ private theorem exists_isHighestWeightVector_dotAction_ofIdx_of_natCast
   rw [hu]
   exact hw.pow_toEnd_dotAction_ofIdx hi hs hf₀ ht.f_ne_zero
 
-/-- For a simple root `αᵢ` with `⟨lam + ρ, αᵢ^∨⟩` a natural number, `M(lam)` has a highest weight
-vector of weight `sᵢ ⬝ lam`. -/
+/-- For a simple root $`\alpha_i` with $`\langle lam + \rho, \alpha_i^\vee \rangle` a natural
+number, $`M(lam)` has a highest weight vector of weight $`s_i \cdot lam`. -/
 private theorem exists_isHighestWeightVector_dotAction_ofIdx_of_mem_support {i : H.root}
     (hi : i ∈ b.support) {s : ℕ}
     (hs : (IsKilling.rootSystem H).coroot' i (lam + weylVector (IsKilling.rootSystem H) b) = s) :
@@ -209,9 +219,10 @@ private theorem exists_isHighestWeightVector_dotAction_ofIdx_of_mem_support {i :
   exact ⟨_, (isHighestWeightVector_vermaGenerator b lam).pow_toEnd_dotAction_ofIdx hi hs hf₀
     ht.f_ne_zero⟩
 
-/-- **Highest weight vectors move along a simple reflection.** Let `αᵢ` be a simple root and let
-`w ∈ M(lam)` be a highest weight vector of weight `mu` with `⟨mu + ρ, αᵢ^∨⟩` a natural number. Then
-`M(sᵢ ⬝ lam)` has a highest weight vector of weight `sᵢ ⬝ mu`. -/
+/-- *Highest weight vectors move along a simple reflection.* Let $`\alpha_i` be a simple root and
+let $`w \in M(lam)` be a highest weight vector of weight {lean}`mu` with
+$`\langle mu + \rho, \alpha_i^\vee \rangle` a natural number. Then $`M(s_i \cdot lam)` has a highest
+weight vector of weight $`s_i \cdot mu`. -/
 theorem IsHighestWeightVector.exists_isHighestWeightVector_dotAction_ofIdx
     {w : VermaModule b lam} (hw : IsHighestWeightVector b mu w) {i : H.root} (hi : i ∈ b.support)
     {s : ℕ}
@@ -255,9 +266,9 @@ theorem IsHighestWeightVector.exists_isHighestWeightVector_dotAction_ofIdx
 
 /-! ### Verma's theorem for integral weights -/
 
-/-- Let `x` pair integrally with every coroot, and let `α` be a positive root with `⟨x, α^∨⟩` a
-nonzero natural number. Then some simple root `β` pairs with `sα x` outside `ℕ`, and with
-`sβ sα x` inside `ℕ`. -/
+/-- Let {lean}`x` pair integrally with every coroot, and let {lean}`α` be a positive root with
+$`\langle x, \alpha^\vee \rangle` a nonzero natural number. Then some simple root $`\beta` pairs
+with $`s_\alpha x` outside $`\mathbb{N}`, and with $`s_\beta s_\alpha x` inside $`\mathbb{N}`. -/
 private theorem exists_mem_support_coroot'_reflection {x : Dual K H}
     (hint : ∀ j, ∃ z : ℤ, (IsKilling.rootSystem H).coroot' j x = z) {α : H.root}
     (hα : α ∈ posRoots (IsKilling.rootSystem H) b) {n : ℕ}
@@ -285,7 +296,7 @@ private theorem exists_mem_support_coroot'_reflection {x : Dual K H}
   exact_mod_cast (Int.toNat_of_nonneg (by omega : 0 ≤ -z)).symm
 
 /-- Verma's theorem for integral weights, by induction on the number of positive roots on whose
-coroots `sα (lam + ρ)` pairs outside `ℕ`. -/
+coroots $`s_\alpha(lam + \rho)` pairs outside $`\mathbb{N}`. -/
 private theorem exists_isHighestWeightVector_dotAction_ofIdx_aux (k : ℕ) {lam : Dual K H}
     {α : H.root} (hα : α ∈ posRoots (IsKilling.rootSystem H) b)
     (hint : ∀ j, ∃ z : ℤ,
@@ -342,9 +353,9 @@ private theorem exists_isHighestWeightVector_dotAction_ofIdx_aux (k : ℕ) {lam 
     (by rw [dotAction_ofIdx_add_weylVector, dotAction_ofIdx_add_weylVector]; exact hm)
   rwa [dotAction_ofIdx_involutive, dotAction_ofIdx_involutive] at hu
 
-/-- **Verma's theorem for integral weights.** Let `lam` be an integral weight and `α` a positive
-root with `⟨lam + ρ, α^∨⟩` a natural number. Then the Verma module `M(lam)` has a highest weight
-vector of weight `sα ⬝ lam`. -/
+/-- *Verma's theorem for integral weights.* Let {lean}`lam` be an integral weight and {lean}`α` a
+positive root with $`\langle lam + \rho, \alpha^\vee \rangle` a natural number. Then the Verma
+module $`M(lam)` has a highest weight vector of weight $`s_\alpha \cdot lam`. -/
 theorem exists_isHighestWeightVector_dotAction_ofIdx (hlam : IsIntegralWeight lam) {α : H.root}
     (hα : α ∈ posRoots (IsKilling.rootSystem H) b) {n : ℕ}
     (hn : (IsKilling.rootSystem H).coroot' α (lam + weylVector (IsKilling.rootSystem H) b) = n) :
@@ -357,9 +368,9 @@ theorem exists_isHighestWeightVector_dotAction_ofIdx (hlam : IsIntegralWeight la
   rw [coroot'_add_weylVector _ b hi, rootSystem_coroot'_apply, IsKilling.rootSystem_coroot_apply,
     hz, Int.cast_add, Int.cast_one]
 
-/-- **Verma's theorem for integral weights**, as an embedding: for an integral weight `lam` and a
-positive root `α` with `⟨lam + ρ, α^∨⟩` a natural number, the Verma module `M(sα ⬝ lam)` embeds in
-`M(lam)`. -/
+/-- *Verma's theorem for integral weights*, as an embedding: for an integral weight {lean}`lam` and
+a positive root {lean}`α` with $`\langle lam + \rho, \alpha^\vee \rangle` a natural number, the
+Verma module $`M(s_\alpha \cdot lam)` embeds in $`M(lam)`. -/
 theorem exists_injective_vermaModuleHom_dotAction_ofIdx (hlam : IsIntegralWeight lam) {α : H.root}
     (hα : α ∈ posRoots (IsKilling.rootSystem H) b) {n : ℕ}
     (hn : (IsKilling.rootSystem H).coroot' α (lam + weylVector (IsKilling.rootSystem H) b) = n) :

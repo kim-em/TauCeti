@@ -9,30 +9,34 @@ public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Generated.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Smooth.CommHopfAlgCat
 import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Smooth
 import TauCeti.RingTheory.Smooth.GeometricallyReduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of the generated short-root type-G2 subgroup after scalar extension
 
 After extending the coordinate maps of the four numbered root subgroups and the rank-two weight
-torus of the short-root type-`G₂` carrier over `𝔽₃` to any commutative `𝔽₃`-algebra, their
-common-kernel quotient is smooth. It is reduced when the base algebra is reduced.
+torus of the short-root type-$`G_2` carrier over $`\mathbb{F}_3` to any commutative
+$`\mathbb{F}_3`-algebra, their common-kernel quotient is smooth. It is reduced when the base algebra
+is reduced.
 
 ## Main declarations
 
-In the namespace `TauCeti.G2ShortRoot.PrimeField`:
+In the namespace TauCeti.G2ShortRoot.PrimeField:
 
-* `smoothCommHopfAlgProperty_generatedCoordinateHopfAlgebra`: smoothness over any commutative
-  `𝔽₃`-algebra.
-* `isReduced_generatedCoordinateHopfAlgebra`: reducedness over any reduced commutative
-  `𝔽₃`-algebra.
+* {forward (full := TauCeti.G2ShortRoot.PrimeField.smoothCommHopfAlgProperty_generatedCoordinateHopfAlgebra)}`smoothCommHopfAlgProperty_generatedCoordinateHopfAlgebra`:
+  smoothness over any commutative $`\mathbb{F}_3`-algebra.
+* {forward (full := TauCeti.G2ShortRoot.PrimeField.isReduced_generatedCoordinateHopfAlgebra)}`isReduced_generatedCoordinateHopfAlgebra`:
+  reducedness over any reduced commutative $`\mathbb{F}_3`-algebra.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §§26–27.
-* J. S. Milne, *Algebraic Groups* (2017), §2.h.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§26–27.
+* J. S. Milne, _Algebraic Groups_ (2017), §2.h.
 
-The interface follows the generated-subgroup smoothness construction for the type-`E₇`
-minuscule carrier in `TauCeti.Algebra.Lie.E7.Minuscule.Generated.Smooth`.
+The interface follows the generated-subgroup smoothness construction for the type-$`E_7`
+minuscule carrier in {module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Generated.Smooth`.
 -/
 
 public section

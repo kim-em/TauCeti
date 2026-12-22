@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.Root.Subgroup
 public import TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.Root.Differential
 import TauCeti.LinearAlgebra.Matrix.Polynomial.Basic
 
+set_option doc.verso true
+
 /-!
 # Differentials at every root of the short-root F₄ carrier
 
@@ -26,12 +28,13 @@ of an adjoint weight space, or identification with an independently pinned group
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
-* R. W. Carter, *Simple Groups of Lie Type*, §§6.4 and 7.2.
-* J. S. Milne, *Algebraic Groups* (2017), §10.a.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
+* R. W. Carter, _Simple Groups of Lie Type_, §§6.4 and 7.2.
+* J. S. Milne, _Algebraic Groups_ (2017), §10.a.
 
-The universal-point calculation follows `PrimeField.Root.Differential`; the subgroup maps
-and their Weyl presentations come from `PrimeField.Root.Subgroup`.
+The universal-point calculation follows
+{module}`TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.Root.Differential`; the subgroup maps and their
+Weyl presentations come from {module}`TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.Root.Subgroup`.
 -/
 
 public section

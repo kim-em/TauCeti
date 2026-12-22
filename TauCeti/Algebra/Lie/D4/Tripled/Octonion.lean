@@ -7,36 +7,40 @@ module
 
 public import TauCeti.Algebra.Lie.D4.Tripled.TrilinearForm
 public import TauCeti.Algebra.Octonion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The type-D4 triality form as octonion multiplication
 
-The three coordinate blocks of the type-`D₄` triality table can each be identified with the
+The three coordinate blocks of the type-$`D_4` triality table can each be identified with the
 split octonions. The identifications differ by signed coordinate permutations: these signs pin
 the integral normalization of the existing triality coefficient table.
 
 Under these identifications, the triality trilinear form is the intrinsic octonion form
 
-`(x, y, z) ↦ Octonion.trace ((x * y) * z)`.
+{lean}`fun {R : Type} [CommRing R] (x y z : TauCeti.Octonion R) ↦
+  TauCeti.Octonion.trace ((x * y) * z)`.
 
 Thus the coordinate form is precisely octonion multiplication paired with the trace. The result
 holds over any commutative ring; it needs no field or characteristic assumption.
 
 ## Main declarations
 
-* `TauCeti.D4Tripled.blockZeroOctonionEquiv`,
-  `TauCeti.D4Tripled.blockOneOctonionEquiv`, and
-  `TauCeti.D4Tripled.blockTwoOctonionEquiv`: the three signed coordinate identifications with the
-  split octonions.
-* `TauCeti.Octonion.trialityTrilinearForm`: the trace of a triple octonion product as a
+* {forward}`TauCeti.D4Tripled.blockZeroOctonionEquiv`,
+  {forward}`TauCeti.D4Tripled.blockOneOctonionEquiv`, and
+  {forward}`TauCeti.D4Tripled.blockTwoOctonionEquiv`: the three signed coordinate identifications
+  with the split octonions.
+* {name}`TauCeti.Octonion.trialityTrilinearForm`: the trace of a triple octonion product as a
   bundled trilinear form.
-* `TauCeti.D4Tripled.trialityTrilinearForm_eq_octonionBlockTrilinearForm`: the integral coordinate
-  triality form equals the octonion form pulled back through the three identifications.
+* {forward}`TauCeti.D4Tripled.trialityTrilinearForm_eq_octonionBlockTrilinearForm`: the integral
+  coordinate triality form equals the octonion form pulled back through the three identifications.
 
 ## References
 
-* J. F. Adams, *Lectures on Exceptional Lie Groups*, Chapter 3.
-* J. C. Baez, *The Octonions*, Bulletin of the AMS 39 (2002), Section 4.1.
+* J. F. Adams, _Lectures on Exceptional Lie Groups_, Chapter 3.
+* J. C. Baez, _The Octonions_, Bulletin of the AMS 39 (2002), Section 4.1.
 -/
 
 open Matrix
@@ -239,7 +243,7 @@ private theorem trialityCoefficient_eq_octonion (R : Type u) [CommRing R]
   rw [hcast]
   exact congrArg (fun z : ℤ ↦ (z : R)) (trialityCoefficient_eq_octonion_int a b c)
 
-/-- The integral type-`D₄` triality form is octonion multiplication paired with the trace,
+/-- The integral type-$`D_4` triality form is octonion multiplication paired with the trace,
 after the three signed coordinate identifications. -/
 theorem trialityTrilinearForm_eq_octonionBlockTrilinearForm
     (R : Type u) [CommRing R] :

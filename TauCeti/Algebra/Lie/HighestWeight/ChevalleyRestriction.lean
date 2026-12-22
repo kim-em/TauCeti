@@ -14,74 +14,81 @@ import TauCeti.Algebra.Lie.HighestWeight.CentralCharacter.OrbitSeparation
 import TauCeti.LinearAlgebra.RootSystem.IntegralCoweight
 import TauCeti.LinearAlgebra.RootSystem.Weyl.Group
 import TauCeti.LinearAlgebra.SymmetricAlgebra.DegreeFiltration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chevalley's restriction theorem
 
-Let `L` be a finite-dimensional Lie algebra over a field `K` of characteristic zero whose Killing
-form is nondegenerate, and `H` a splitting Cartan subalgebra. Restricting polynomial functions from
-`L` to `H` is, through the Killing identifications, the algebra map
-`TauCeti.lieCartanRestriction H : S(L) →ₐ[K] S(H)`. **Chevalley's restriction theorem** says that
-it restricts to an isomorphism from the invariants `S(L)^L` onto the Weyl invariants `S(H)^W`
-(`TauCeti.linearInvariants H`). It has three parts.
+Let $`L` be a finite-dimensional Lie algebra over a field $`K` of characteristic zero whose Killing
+form is nondegenerate, and $`H` a splitting Cartan subalgebra. Restricting polynomial functions from
+$`L` to $`H` is, through the Killing identifications, the algebra map
+{name}`TauCeti.lieCartanRestriction` applied to $`H`, of type $`S(L) \to_{\mathrm{alg}, K} S(H)`.
+*Chevalley's restriction theorem* says that it restricts to an isomorphism from the invariants
+$`S(L)^L` onto the Weyl invariants $`S(H)^W`
+({name}`TauCeti.linearInvariants` of $`H`). It has three parts.
 
-* **Weyl invariance.** The restriction of an invariant is fixed by the coreflection of every root
-  (`TauCeti.map_coreflection_lieCartanRestriction`), and the coreflections generate the Weyl
+* *Weyl invariance.* The restriction of an invariant is fixed by the coreflection of every root
+  ({name}`TauCeti.map_coreflection_lieCartanRestriction`), and the coreflections generate the Weyl
   group.
-* **Injectivity** on `S(L)^L` is `LieSubalgebra.lieCartanRestriction_injOn_lieInvariants`: it rests
-  on the density of the conjugates of `H` under the inner automorphisms.
-* **Surjectivity.** The Weyl invariants form a graded subalgebra, and in each degree `m` they are
-  spanned by the power sums `∑_μ dim L(λ)_μ · t_μ ^ m` of the weights of the irreducible modules
-  `L(λ)`, `λ` dominant integral
-  (`TauCeti.span_highestWeightTracePowerRestriction_eq_linearInvariants_inf_homogeneousSubmodule`).
+* *Injectivity* on $`S(L)^L` is {name}`LieSubalgebra.lieCartanRestriction_injOn_lieInvariants`: it
+  rests on the density of the conjugates of $`H` under the inner automorphisms.
+* *Surjectivity.* The Weyl invariants form a graded subalgebra, and in each degree $`m` they are
+  spanned by the power sums $`\sum_\mu \dim L(\lambda)_\mu \cdot t_\mu^m` of the weights of the
+  irreducible modules $`L(\lambda)`, $`\lambda` dominant integral
+  ({name}`TauCeti.span_highestWeightTracePowerRestriction_eq_linearInvariants_inf_homogeneousSubmodule`).
   Each such power sum is the restriction of the invariant polynomial function
-  `x ↦ tr (ρ_λ(x) ^ m)` on `L`. This part uses that `K` is algebraically closed.
+  $`x \mapsto \operatorname{tr}(\rho_\lambda(x)^m)` on $`L`. This part uses that $`K` is
+  algebraically closed.
 
-Combining surjectivity with finite-group orbit separation on `S(H)^W` shows that two elements of
-`H` agree on `S(L*)^L` if and only if they lie in the same Weyl-group orbit
-(`TauCeti.forall_mem_lieInvariants_lift_eval_eq_iff_exists_weylGroup`), and in particular at most
-one element of `H` where every simple root of a base `b` takes a natural value realizes a given
-invariant character (`RootPairing.Base.eq_of_forall_mem_lieInvariants_lift_eval_eq_of_dominant`).
-Since invariant polynomial functions are constant on orbits of the group `Int(L)` of inner
-automorphisms (`TauCeti.SymmetricAlgebra.lift_eval_smul_of_mem_intLieAlgebra`), and the Weyl group
-acts on `H` by inner automorphisms
-(`TauCeti.exists_mem_intLieAlgebra_forall_smul_eq_coweightEquiv`), two elements of `H` are
-`Int(L)`-conjugate exactly when they are Weyl-conjugate
-(`TauCeti.exists_mem_intLieAlgebra_smul_eq_iff_exists_coweightEquiv_eq`).
+Combining surjectivity with finite-group orbit separation on $`S(H)^W` shows that two elements of
+$`H` agree on $`S(L^*)^L` if and only if they lie in the same Weyl-group orbit
+({forward}`TauCeti.forall_mem_lieInvariants_lift_eval_eq_iff_exists_weylGroup`), and in particular
+at most one element of $`H` where every simple root of a base $`b` takes a natural value realizes a
+given invariant character
+({forward}`RootPairing.Base.eq_of_forall_mem_lieInvariants_lift_eval_eq_of_dominant`). Since
+invariant polynomial functions are constant on orbits of the group $`\operatorname{Int}(L)` of inner
+automorphisms ({name}`TauCeti.SymmetricAlgebra.lift_eval_smul_of_mem_intLieAlgebra`), and the Weyl
+group acts on $`H` by inner automorphisms
+({name}`TauCeti.exists_mem_intLieAlgebra_forall_smul_eq_coweightEquiv`), two elements of $`H` are
+$`\operatorname{Int}(L)`-conjugate exactly when they are Weyl-conjugate
+({forward}`TauCeti.exists_mem_intLieAlgebra_smul_eq_iff_exists_coweightEquiv_eq`).
 
 ## Main definitions
 
-* `LieSubalgebra.lieChevalleyRestrictionIso H`: the isomorphism `S(L)^L ≃ₐ[K] S(H)^W` given by
-  restriction to `H`.
+* {forward}`LieSubalgebra.lieChevalleyRestrictionIso` applied to $`H`: the isomorphism of
+  $`K`-algebras $`S(L)^L \simeq_{\mathrm{alg}, K} S(H)^W` given by restriction to $`H`.
 
 ## Main results
 
-* `TauCeti.lieCartanRestriction_mem_linearInvariants`: the restriction of an invariant is a Weyl
-  invariant.
-* `TauCeti.lift_eval_coe_eq_of_coweightEquiv_eq`: Weyl-conjugate elements of `H` agree on
-  `S(L*)^L`.
-* `LieSubalgebra.linearInvariants_inf_homogeneousSubmodule_le_map_lieInvariants`: a homogeneous
-  Weyl invariant of degree `m` is the restriction of an invariant of degree `m`.
-* `LieSubalgebra.map_lieInvariants_lieCartanRestriction`: the image of `S(L)^L` is `S(H)^W`.
-* `LieSubalgebra.lieChevalleyRestrictionIso_mem_homogeneousSubmodule_iff`: the isomorphism
+* {forward}`TauCeti.lieCartanRestriction_mem_linearInvariants`: the restriction of an invariant is a
+  Weyl invariant.
+* {forward}`TauCeti.lift_eval_coe_eq_of_coweightEquiv_eq`: Weyl-conjugate elements of $`H` agree on
+  $`S(L^*)^L`.
+* {forward}`LieSubalgebra.linearInvariants_inf_homogeneousSubmodule_le_map_lieInvariants`: a
+  homogeneous Weyl invariant of degree $`m` is the restriction of an invariant of degree $`m`.
+* {forward}`LieSubalgebra.map_lieInvariants_lieCartanRestriction`: the image of $`S(L)^L` is
+  $`S(H)^W`.
+* {forward}`LieSubalgebra.lieChevalleyRestrictionIso_mem_homogeneousSubmodule_iff`: the isomorphism
   preserves degrees in both directions.
-* `LieSubalgebra.lieChevalleyRestrictionIso_mem_wordFiltration_iff` and
-  `LieSubalgebra.lieChevalleyRestrictionIso_mem_wordFiltrationPrevious_iff`: the isomorphism
-  preserves the degree filtration and the strict degree filtration in both directions.
-* `TauCeti.forall_mem_lieInvariants_lift_eval_eq_iff_exists_weylGroup`: two elements of `H` agree
-  on `S(L*)^L` if and only if they are conjugate under the Weyl group.
-* `TauCeti.exists_coweightEquiv_eq_of_smul_eq`: if `g ∈ Int(L)` carries `x ∈ H` to `y ∈ H`, some
-  element of the Weyl group carries `x` to `y`.
-* `TauCeti.exists_mem_intLieAlgebra_smul_eq_iff_exists_coweightEquiv_eq`: elements of `H` are
-  `Int(L)`-conjugate exactly when they are Weyl-conjugate.
-* `RootPairing.Base.eq_of_forall_mem_lieInvariants_lift_eval_eq_of_dominant`: dominant elements of
-  `H` agreeing on `S(L*)^L` are equal.
+* {forward}`LieSubalgebra.lieChevalleyRestrictionIso_mem_wordFiltration_iff` and
+  {forward}`LieSubalgebra.lieChevalleyRestrictionIso_mem_wordFiltrationPrevious_iff`: the
+  isomorphism preserves the degree filtration and the strict degree filtration in both directions.
+* {forward}`TauCeti.forall_mem_lieInvariants_lift_eval_eq_iff_exists_weylGroup`: two elements of
+  $`H` agree on $`S(L^*)^L` if and only if they are conjugate under the Weyl group.
+* {forward}`TauCeti.exists_coweightEquiv_eq_of_smul_eq`: if $`g \in \operatorname{Int}(L)` carries
+  $`x \in H` to $`y \in H`, some element of the Weyl group carries $`x` to $`y`.
+* {forward}`TauCeti.exists_mem_intLieAlgebra_smul_eq_iff_exists_coweightEquiv_eq`: elements of $`H`
+  are $`\operatorname{Int}(L)`-conjugate exactly when they are Weyl-conjugate.
+* {forward}`RootPairing.Base.eq_of_forall_mem_lieInvariants_lift_eval_eq_of_dominant`: dominant
+  elements of $`H` agreeing on $`S(L^*)^L` are equal.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §23.1.
-* J. Dixmier, *Enveloping Algebras*, §7.3.
-* D. H. Collingwood and W. M. McGovern, *Nilpotent Orbits in Semisimple Lie Algebras*, Van
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §23.1.
+* J. Dixmier, _Enveloping Algebras_, §7.3.
+* D. H. Collingwood and W. M. McGovern, _Nilpotent Orbits in Semisimple Lie Algebras_, Van
   Nostrand Reinhold, 1993, §2.2.
 -/
 
@@ -101,8 +108,8 @@ section Weyl
 variable [IsTriangularizable K H L]
 
 variable {H} in
-/-- **The restriction of an invariant is a Weyl invariant**: for `p ∈ S(L)^L`, the restriction
-`TauCeti.lieCartanRestriction H p` lies in `S(H)^W`. -/
+/-- *The restriction of an invariant is a Weyl invariant*: for $`p \in S(L)^L`, the restriction
+{lean}`TauCeti.lieCartanRestriction H p` lies in $`S(H)^W`. -/
 theorem lieCartanRestriction_mem_linearInvariants {p : _root_.SymmetricAlgebra K L}
     (hp : p ∈ lieInvariants K L L) : lieCartanRestriction H p ∈ linearInvariants H := by
   rw [mem_linearInvariants_iff]
@@ -121,7 +128,7 @@ theorem lieCartanRestriction_mem_linearInvariants {p : _root_.SymmetricAlgebra K
 
 variable {H} in
 /-- Weyl-conjugate elements of a splitting Cartan subalgebra take equal values at every invariant
-polynomial function `p ∈ S(L*)^L`. -/
+polynomial function $`p \in S(L^*)^L`. -/
 theorem lift_eval_coe_eq_of_coweightEquiv_eq {h₁ h₂ : H}
     (hw : ∃ w : (rootSystem H).weylGroup, (w : (rootSystem H).Aut).coweightEquiv h₁ = h₂)
     {p : _root_.SymmetricAlgebra K (Dual K L)} (hp : p ∈ lieInvariants K L (Dual K L)) :
@@ -150,9 +157,9 @@ section Surjective
 
 variable [IsAlgClosed K]
 
-/-- **A homogeneous Weyl invariant is the restriction of a homogeneous invariant.** Every Weyl
-invariant `q ∈ S(H)^W` homogeneous of degree `m` is `TauCeti.lieCartanRestriction H p` for some
-invariant `p ∈ S(L)^L` homogeneous of degree `m`. -/
+/-- *A homogeneous Weyl invariant is the restriction of a homogeneous invariant.* Every Weyl
+invariant $`q \in S(H)^W` homogeneous of degree {lean}`m` is {name}`TauCeti.lieCartanRestriction`
+applied to {lean}`H` and $`p` for some invariant $`p \in S(L)^L` homogeneous of degree {lean}`m`. -/
 theorem linearInvariants_inf_homogeneousSubmodule_le_map_lieInvariants (m : ℕ) :
     Subalgebra.toSubmodule (linearInvariants H) ⊓ homogeneousSubmodule K H m ≤
       (Subalgebra.toSubmodule (lieInvariants K L L) ⊓ homogeneousSubmodule K L m).map
@@ -174,8 +181,8 @@ theorem linearInvariants_inf_homogeneousSubmodule_le_map_lieInvariants (m : ℕ)
       lieCartanRestriction_killingSymmetricEquiv_symm_tracePowerPolynomial,
       highestWeightTracePowerRestriction_def]
 
-/-- **Chevalley's restriction theorem, image form.** Restriction to `H` maps the invariants
-`S(L)^L` onto the Weyl invariants `S(H)^W`. -/
+/-- *Chevalley's restriction theorem, image form.* Restriction to {lean}`H` maps the invariants
+$`S(L)^L` onto the Weyl invariants $`S(H)^W`. -/
 theorem map_lieInvariants_lieCartanRestriction :
     (lieInvariants K L L).map (lieCartanRestriction H) = linearInvariants H := by
   classical
@@ -188,9 +195,9 @@ theorem map_lieInvariants_lieCartanRestriction :
     ⟨isHomogeneous_linearInvariants m hq, SetLike.coe_mem _⟩
   exact ⟨p, hp, hpq⟩
 
-/-- **Chevalley's restriction theorem.** Restriction of polynomial functions from `L` to `H`,
-`TauCeti.lieCartanRestriction H`, is an isomorphism from the invariants `S(L)^L` onto the Weyl
-invariants `S(H)^W`. -/
+/-- *Chevalley's restriction theorem.* Restriction of polynomial functions from {lean}`L` to
+{lean}`H`, {lean}`TauCeti.lieCartanRestriction H`, is an isomorphism from the invariants $`S(L)^L`
+onto the Weyl invariants $`S(H)^W`. -/
 noncomputable def lieChevalleyRestrictionIso : lieInvariants K L L ≃ₐ[K] linearInvariants H :=
   AlgEquiv.ofBijective
     (((lieCartanRestriction H).comp (lieInvariants K L L).val).codRestrict (linearInvariants H)
@@ -201,7 +208,7 @@ noncomputable def lieChevalleyRestrictionIso : lieInvariants K L L ≃ₐ[K] lin
         obtain ⟨p, hp, hpq⟩ := (map_lieInvariants_lieCartanRestriction H).ge q.property
         exact ⟨⟨p, hp⟩, Subtype.ext hpq⟩⟩
 
-/-- The Chevalley isomorphism is restriction to `H`. -/
+/-- The Chevalley isomorphism is restriction to {lean}`H`. -/
 @[simp]
 theorem coe_lieChevalleyRestrictionIso_apply (p : lieInvariants K L L) :
     (lieChevalleyRestrictionIso H p : _root_.SymmetricAlgebra K H) = lieCartanRestriction H p :=
@@ -215,8 +222,8 @@ theorem lieCartanRestriction_lieChevalleyRestrictionIso_symm_apply (q : linearIn
       q := by
   rw [← coe_lieChevalleyRestrictionIso_apply, AlgEquiv.apply_symm_apply]
 
-/-- **The Chevalley isomorphism preserves degrees**: an invariant is homogeneous of degree `m`
-exactly when its restriction to `H` is. -/
+/-- *The Chevalley isomorphism preserves degrees*: an invariant is homogeneous of degree {lean}`m`
+exactly when its restriction to {lean}`H` is. -/
 theorem lieChevalleyRestrictionIso_mem_homogeneousSubmodule_iff {p : lieInvariants K L L}
     {m : ℕ} :
     (lieChevalleyRestrictionIso H p : _root_.SymmetricAlgebra K H) ∈ homogeneousSubmodule K H m ↔
@@ -227,8 +234,8 @@ theorem lieChevalleyRestrictionIso_mem_homogeneousSubmodule_iff {p : lieInvarian
     H m ⟨lieCartanRestriction_mem_linearInvariants p.property, hq⟩
   rwa [← lieCartanRestriction_injOn_lieInvariants H hp' p.property hpq]
 
-/-- **The Chevalley isomorphism preserves the degree filtration**: an invariant has degree at most
-`n` exactly when its restriction to `H` has. -/
+/-- *The Chevalley isomorphism preserves the degree filtration*: an invariant has degree at most
+{lean}`n` exactly when its restriction to {lean}`H` has. -/
 theorem lieChevalleyRestrictionIso_mem_wordFiltration_iff {p : lieInvariants K L L} {n : ℕ} :
     (lieChevalleyRestrictionIso H p : _root_.SymmetricAlgebra K H) ∈
         TauCeti.Algebra.wordFiltration (_root_.SymmetricAlgebra.ι K H) n ↔
@@ -245,8 +252,8 @@ theorem lieChevalleyRestrictionIso_mem_wordFiltration_iff {p : lieInvariants K L
   · rw [lieCartanRestriction_ι]
     exact TauCeti.Algebra.apply_mem_wordFiltration_one _ _
 
-/-- **The Chevalley isomorphism preserves the strict degree filtration**: an invariant has degree
-below `n` exactly when its restriction to `H` has. -/
+/-- *The Chevalley isomorphism preserves the strict degree filtration*: an invariant has degree
+below {lean}`n` exactly when its restriction to {lean}`H` has. -/
 theorem lieChevalleyRestrictionIso_mem_wordFiltrationPrevious_iff {p : lieInvariants K L L}
     {n : ℕ} :
     (lieChevalleyRestrictionIso H p : _root_.SymmetricAlgebra K H) ∈
@@ -272,10 +279,10 @@ open TauCeti.SymmetricAlgebra
 variable {K L : Type*} [Field K] [CharZero K] [IsAlgClosed K] [LieRing L] [LieAlgebra K L]
   [FiniteDimensional K L] [IsKilling K L] {H : LieSubalgebra K L} [H.IsCartanSubalgebra]
 
-/-- **Invariant polynomials detect Weyl orbits on a Cartan subalgebra.** Over an algebraically
-closed field of characteristic zero, two elements `x, y : H` take the same value on every
-`L`-invariant polynomial function `p ∈ S(L*)^L` if and only if some element of the Weyl group
-carries `x` to `y`. -/
+/-- *Invariant polynomials detect Weyl orbits on a Cartan subalgebra.* Over an algebraically closed
+field of characteristic zero, two elements $`x, y : H` take the same value on every
+{lean}`L`-invariant polynomial function $`p \in S(L^*)^L` if and only if some element of the Weyl
+group carries {lean}`x` to {lean}`y`. -/
 theorem forall_mem_lieInvariants_lift_eval_eq_iff_exists_weylGroup {x y : H} :
     (∀ p ∈ lieInvariants K L (Dual K L),
         lift (Dual.eval K L (x : L)) p = lift (Dual.eval K L (y : L)) p) ↔
@@ -297,10 +304,10 @@ section IntLieAlgebra
 
 variable [LieAlgebra ℚ L]
 
-/-- **Elements of a Cartan subalgebra conjugate under `Int(L)` are Weyl-conjugate.** If an inner
-automorphism `g ∈ Int(L)` carries `x ∈ H` to `y ∈ H`, then some element `w` of the Weyl group of
-the root system of `H` carries `x` to `y` through its action
-`RootPairing.Equiv.coweightEquiv` on `H`. -/
+/-- *Elements of a Cartan subalgebra conjugate under $`\operatorname{Int}(L)` are Weyl-conjugate.*
+If an inner automorphism $`g \in \operatorname{Int}(L)` carries $`x \in H` to $`y \in H`, then some
+element $`w` of the Weyl group of the root system of {lean}`H` carries {lean}`x` to {lean}`y`
+through its action {name}`RootPairing.Equiv.coweightEquiv` on {lean}`H`. -/
 theorem exists_coweightEquiv_eq_of_smul_eq {g : LinearMap.GeneralLinearGroup K L}
     (hg : g ∈ intLieAlgebra K L) {x y : H} (hxy : g • (x : L) = y) :
     ∃ w : (rootSystem H).weylGroup, (w : (rootSystem H).Aut).coweightEquiv x = y :=
@@ -308,9 +315,10 @@ theorem exists_coweightEquiv_eq_of_smul_eq {g : LinearMap.GeneralLinearGroup K L
   forall_mem_lieInvariants_lift_eval_eq_iff_exists_weylGroup.mp fun _ hp ↦ by
     rw [← hxy, lift_eval_smul_of_mem_intLieAlgebra hg hp]
 
-/-- **`Int(L)`-conjugacy on a Cartan subalgebra is Weyl conjugacy.** Two elements `x, y` of `H` are
-conjugate under the group `Int(L)` of inner automorphisms exactly when some element of the Weyl
-group of the root system of `H` carries `x` to `y`. -/
+/-- *$`\operatorname{Int}(L)`-conjugacy on a Cartan subalgebra is Weyl conjugacy.* Two elements
+$`x, y` of {lean}`H` are conjugate under the group $`\operatorname{Int}(L)` of inner automorphisms
+exactly when some element of the Weyl group of the root system of {lean}`H` carries {lean}`x` to
+{lean}`y`. -/
 theorem exists_mem_intLieAlgebra_smul_eq_iff_exists_coweightEquiv_eq {x y : H} :
     (∃ g ∈ intLieAlgebra K L, g • (x : L) = y) ↔
       ∃ w : (rootSystem H).weylGroup, (w : (rootSystem H).Aut).coweightEquiv x = y := by
@@ -334,9 +342,9 @@ section DominantUniqueness
 variable {K L : Type*} [Field K] [CharZero K] [IsAlgClosed K] [LieRing L] [LieAlgebra K L]
   [FiniteDimensional K L] [IsKilling K L] {H : LieSubalgebra K L} [H.IsCartanSubalgebra]
 
-/-- **At most one dominant element realizes a given invariant character.** If `x, y : H` both take
-natural-number values on every simple root of `b` and agree on every `L`-invariant polynomial
-function `p ∈ S(L*)^L`, then `x = y`. -/
+/-- *At most one dominant element realizes a given invariant character.* If $`x, y : H` both take
+natural-number values on every simple root of {lean}`b` and agree on every {lean}`L`-invariant
+polynomial function $`p \in S(L^*)^L`, then $`x = y`. -/
 theorem eq_of_forall_mem_lieInvariants_lift_eval_eq_of_dominant (b : (rootSystem H).Base)
     {x y : H} (hx : ∀ i ∈ b.support, ∃ n : ℕ, (i : Weight K H L) x = n)
     (hy : ∀ i ∈ b.support, ∃ n : ℕ, (i : Weight K H L) y = n)

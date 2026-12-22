@@ -8,63 +8,67 @@ module
 public import TauCeti.Algebra.Lie.HighestWeight.CompleteReducibility
 public import TauCeti.Algebra.Lie.Killing.Quotient
 import TauCeti.Algebra.Lie.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Levi complements of abelian ideals
 
-Let `L` be a finite-dimensional Lie algebra over a field of characteristic zero and `I` an ideal of
-`L` whose quotient `L ⧸ I` has nondegenerate Killing form. This file proves that `I` has a
-complementary Lie subalgebra whenever `I` is abelian
-(`LieIdeal.exists_lieSubalgebra_isCompl_of_isLieAbelian`), and a complementary ideal whenever `I`
-is central (`LieIdeal.exists_isCompl_of_le_center`).
+Let $`L` be a finite-dimensional Lie algebra over a field of characteristic zero and $`I` an ideal
+of $`L` whose quotient $`L / I` has nondegenerate Killing form. This file proves that $`I` has a
+complementary Lie subalgebra whenever $`I` is abelian
+({forward}`LieIdeal.exists_lieSubalgebra_isCompl_of_isLieAbelian`), and a complementary ideal
+whenever $`I` is central ({forward}`LieIdeal.exists_isCompl_of_le_center`).
 
 These are the base cases of Levi's theorem. Its proof by induction on the dimension reduces to
-the case where the solvable radical `R` contains no nonzero proper ideal of `L`. Such an `R` is
-abelian, since its derived algebra is a proper ideal of `L` contained in `R`, and it is either
+the case where the solvable radical $`R` contains no nonzero proper ideal of $`L`. Such an $`R` is
+abelian, since its derived algebra is a proper ideal of $`L` contained in $`R`, and it is either
 central or meets the centre trivially.
 
 ## The argument
 
-A central ideal `I` is a Lie submodule of the adjoint module, on which `I` acts trivially, so Weyl's
-theorem for the action of `L ⧸ I` (`LieSubmodule.exists_isCompl_of_le_ker`) complements it by a
-submodule, that is, by an ideal.
+A central ideal $`I` is a Lie submodule of the adjoint module, on which $`I` acts trivially, so
+Weyl's theorem for the action of $`L / I` ({name}`LieSubmodule.exists_isCompl_of_le_ker`)
+complements it by a submodule, that is, by an ideal.
 
-For an abelian ideal `I`, let `L` act on its endomorphisms by commutators with the adjoint action,
+For an abelian ideal $`I`, let $`L` act on its endomorphisms by commutators with the adjoint action,
 and consider the submodules
 
-* `C`, the endomorphisms with range in `I` that act on `I` as a scalar;
-* `B ≤ C`, those that vanish on `I`;
-* `A ≤ B`, the inner derivations `ad a` by elements `a ∈ I`.
+* $`C`, the endomorphisms with range in $`I` that act on $`I` as a scalar;
+* $`B \le C`, those that vanish on $`I`;
+* $`A \le B`, the inner derivations $`\operatorname{ad}(a)` by elements $`a \in I`.
 
-The algebra `L` carries `C` into `B`, and `I` carries `C` into `A`: for `r ∈ I` and `φ ∈ C` acting
-on `I` as `c`, the bracket `⁅r, φ⁆` is `ad (-(c • r))`. So `L ⧸ I` acts on `C / A`, and Weyl's
-theorem complements `B / A` in `C / A`; when `I ≠ 0`, the complement is nonzero, and as `L` carries
-it into `B / A` it consists of invariants. Rescaling a nonzero invariant gives a projection `ψ` of
-`L` onto `I` with `⁅x, ψ⁆ ∈ A` for every `x : L`. Its stabilizer `S = {x | ⁅x, ψ⁆ = 0}` is a Lie
-subalgebra with `I + S = L`, and `S ∩ I` consists of central elements.
+The algebra $`L` carries $`C` into $`B`, and $`I` carries $`C` into $`A`: for $`r \in I` and
+$`\varphi \in C` acting on $`I` as $`c`, the bracket $`[r, \varphi]` is $`ad (-(c \cdot r))`. So
+$`L / I` acts on $`C / A`, and Weyl's theorem complements $`B / A` in $`C / A`; when $`I \ne 0`, the
+complement is nonzero, and as $`L` carries it into $`B / A` it consists of invariants. Rescaling a
+nonzero invariant gives a projection $`\psi` of $`L` onto $`I` with $`[x, \psi] \in A` for every
+$`x : L`. Its stabilizer $`S = \{x \mid [x, \psi] = 0\}` is a Lie subalgebra with $`I + S = L`, and
+$`S \cap I` consists of central elements.
 
-If `I` meets the centre trivially, `S` is already the complement; this is the classical argument.
-In general `S ∩ I` is a central ideal of `S` with quotient `L ⧸ I`, so the central case complements
-it inside `S`, and that complement is a complement of `I` in `L`.
+If $`I` meets the centre trivially, $`S` is already the complement; this is the classical argument.
+In general $`S \cap I` is a central ideal of $`S` with quotient $`L / I`, so the central case
+complements it inside $`S`, and that complement is a complement of $`I` in $`L`.
 
-The last step holds for any Lie subalgebra `P` with `I + P = L`: the quotient `P ⧸ (I ∩ P)` is
-isomorphic to `L ⧸ I`, and a complement of `I ∩ P` in `P` is a complement of `I` in `L`. These
-statements are supplied by `TauCeti/Algebra/Lie/Quotient.lean` and
-`TauCeti/Algebra/Lie/Killing/Quotient.lean`, since the induction for solvable ideals uses them
+The last step holds for any Lie subalgebra $`P` with $`I + P = L`: the quotient $`P / (I \cap P)` is
+isomorphic to $`L / I`, and a complement of $`I \cap P` in $`P` is a complement of $`I` in $`L`.
+These statements are supplied by {module}`TauCeti.Algebra.Lie.Quotient` and
+{module}`TauCeti.Algebra.Lie.Killing.Quotient`, since the induction for solvable ideals uses them
 again.
 
 ## Main results
 
-* `LieIdeal.exists_isCompl_of_le_center`: a central ideal with Killing quotient has a
+* {forward}`LieIdeal.exists_isCompl_of_le_center`: a central ideal with Killing quotient has a
   complementary ideal.
-* `LieIdeal.exists_lieSubalgebra_isCompl_of_isLieAbelian`: an abelian ideal with Killing quotient
-  has a complementary Lie subalgebra.
+* {forward}`LieIdeal.exists_lieSubalgebra_isCompl_of_isLieAbelian`: an abelian ideal with Killing
+  quotient has a complementary Lie subalgebra.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Springer GTM 129, Appendix E,
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Springer GTM 129, Appendix E,
   for the proof of Levi's theorem by reduction to a minimal abelian ideal, and the submodules
-  `A ≤ B ≤ C` used for an ideal meeting the centre trivially.
+  $`A \le B \le C` used for an ideal meeting the centre trivially.
 -/
 
 public section
@@ -79,7 +83,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable {K : Type u} {L : Type v} [Field K] [LieRing L] [LieAlgebra K L]
 
-/-- **A central ideal is a direct summand** when the quotient by it has nondegenerate Killing form:
+/-- *A central ideal is a direct summand* when the quotient by it has nondegenerate Killing form:
 it has a complementary ideal. -/
 theorem _root_.LieIdeal.exists_isCompl_of_le_center [CharZero K] [FiniteDimensional K L]
     (I : LieIdeal K L) [IsKilling K (L ⧸ I)] (hI : I ≤ center K L) :
@@ -90,8 +94,8 @@ section Abelian
 
 variable (I : LieIdeal K L)
 
-/-- `L` carries an endomorphism with range in `I`, acting on `I` as a scalar, to one with range in
-`I` vanishing on `I`. -/
+/-- {lean}`L` carries an endomorphism with range in {lean}`I`, acting on {lean}`I` as a scalar, to
+one with range in {lean}`I` vanishing on {lean}`I`. -/
 private theorem lie_apply_mem_and_lie_apply_eq_zero {φ : L →ₗ[K] L} (hφ : ∀ y, φ y ∈ I) {c : K}
     (hc : ∀ r ∈ I, φ r = c • r) (x : L) : (∀ y, ⁅x, φ⁆ y ∈ I) ∧ ∀ r ∈ I, ⁅x, φ⁆ r = 0 := by
   refine ⟨fun y ↦ ?_, fun r hr ↦ ?_⟩
@@ -99,7 +103,7 @@ private theorem lie_apply_mem_and_lie_apply_eq_zero {φ : L →ₗ[K] L} (hφ : 
     exact sub_mem (I.lie_mem (hφ y)) (hφ _)
   · rw [LieHom.lie_apply, hc r hr, hc _ (I.lie_mem hr), lie_smul, sub_self]
 
-/-- The endomorphisms of `L` with range in `I` that vanish on `I`. -/
+/-- The endomorphisms of {lean}`L` with range in {lean}`I` that vanish on {lean}`I`. -/
 private def zeroOnIdeal : LieSubmodule K L (L →ₗ[K] L) where
   carrier := {φ | (∀ y, φ y ∈ I) ∧ ∀ r ∈ I, φ r = 0}
   add_mem' := by
@@ -116,7 +120,7 @@ private def zeroOnIdeal : LieSubmodule K L (L →ₗ[K] L) where
     exact lie_apply_mem_and_lie_apply_eq_zero I hφ (c := 0)
       (fun r hr ↦ by rw [hφ' r hr, zero_smul]) x
 
-/-- The endomorphisms of `L` with range in `I` that act on `I` as a scalar. -/
+/-- The endomorphisms of {lean}`L` with range in {lean}`I` that act on {lean}`I` as a scalar. -/
 private def scalarOnIdeal : LieSubmodule K L (L →ₗ[K] L) where
   carrier := {φ | (∀ y, φ y ∈ I) ∧ ∃ c : K, ∀ r ∈ I, φ r = c • r}
   add_mem' := by
@@ -133,7 +137,7 @@ private def scalarOnIdeal : LieSubmodule K L (L →ₗ[K] L) where
     obtain ⟨h, h'⟩ := lie_apply_mem_and_lie_apply_eq_zero I hφ hc x
     exact ⟨h, 0, fun r hr ↦ by rw [h' r hr, zero_smul]⟩
 
-/-- The inner derivations of `L` by elements of `I`. -/
+/-- The inner derivations of {lean}`L` by elements of {lean}`I`. -/
 private def adOfIdeal : LieSubmodule K L (L →ₗ[K] L) where
   carrier := {φ | ∃ a ∈ I, ad K L a = φ}
   add_mem' := by
@@ -150,18 +154,19 @@ private def adOfIdeal : LieSubmodule K L (L →ₗ[K] L) where
 
 variable {I}
 
-/-- An element `r` of an abelian ideal `I` acts on an endomorphism with range in `I`, acting on
-`I` as the scalar `c`, as the inner derivation `-ad (c • r)`. -/
+/-- An element {lean}`r` of an abelian ideal {lean}`I` acts on an endomorphism with range in
+{lean}`I`, acting on {lean}`I` as the scalar {lean}`c`, as the inner derivation $`-ad (c \cdot r)`.
+-/
 private theorem lie_eq_ad_of_mem [IsLieAbelian I] {φ : L →ₗ[K] L} (hφ : ∀ y, φ y ∈ I) {c : K}
     (hc : ∀ r ∈ I, φ r = c • r) {r : L} (hr : r ∈ I) : ⁅r, φ⁆ = ad K L (-(c • r)) := by
   ext y
   rw [LieHom.lie_apply, hc _ (lie_mem_left K L I r y hr), ad_apply, neg_lie, smul_lie,
     LieIdeal.lie_eq_zero_of_mem hr (hφ y), zero_sub]
 
-/-- For a nonzero abelian ideal `I`, the endomorphisms of `L` with range in `I` that vanish on `I`
-do not fill up the quotient of the endomorphisms with range in `I` acting on `I` as a scalar by the
-inner derivations by elements of `I`: a projection of `L` onto `I` is not congruent to any of them
-modulo inner derivations. -/
+/-- For a nonzero abelian ideal {lean}`I`, the endomorphisms of {lean}`L` with range in {lean}`I`
+that vanish on {lean}`I` do not fill up the quotient of the endomorphisms with range in {lean}`I`
+acting on {lean}`I` as a scalar by the inner derivations by elements of {lean}`I`: a projection of
+{lean}`L` onto {lean}`I` is not congruent to any of them modulo inner derivations. -/
 private theorem map_zeroOnIdeal_ne_top [IsLieAbelian I] (hI : I ≠ ⊥) :
     ((zeroOnIdeal I).comap (scalarOnIdeal I).incl).map (LieSubmodule.Quotient.mk'
       ((adOfIdeal I).comap (scalarOnIdeal I).incl)) ≠ ⊤ := by
@@ -186,8 +191,9 @@ private theorem map_zeroOnIdeal_ne_top [IsLieAbelian I] (hI : I ≠ ⊥) :
     hβr₀, hφ₀ r₀ hr₀, zero_sub, zero_eq_neg] at h
   exact hr₀0 h
 
-/-- For an abelian ideal `I` with Killing quotient, there is a projection `ψ` of `L` onto `I`
-whose bracket with every element of `L` is an inner derivation by an element of `I`. -/
+/-- For an abelian ideal {lean}`I` with Killing quotient, there is a projection $`\psi` of {lean}`L`
+onto {lean}`I` whose bracket with every element of {lean}`L` is an inner derivation by an element of
+{lean}`I`. -/
 private theorem exists_projection [CharZero K] [FiniteDimensional K L] [IsLieAbelian I]
     [IsKilling K (L ⧸ I)] (hI : I ≠ ⊥) :
     ∃ ψ : L →ₗ[K] L, (∀ y, ψ y ∈ I) ∧ (∀ r ∈ I, ψ r = r) ∧ ∀ x : L, ⁅x, ψ⁆ ∈ adOfIdeal I := by
@@ -235,9 +241,9 @@ private theorem exists_projection [CharZero K] [FiniteDimensional K L] [IsLieAbe
   rw [lie_smul]
   exact (adOfIdeal I).smul_mem _ hx
 
-/-- An abelian ideal `I` with Killing quotient has a supplement `S`, a Lie subalgebra with
-`I + S = L`, meeting `I` only in central elements: the stabilizer of the projection of
-`exists_projection`. -/
+/-- An abelian ideal {lean}`I` with Killing quotient has a supplement $`S`, a Lie subalgebra with
+$`I + S = L`, meeting {lean}`I` only in central elements: the stabilizer of the projection of
+{name}`exists_projection`. -/
 private theorem exists_lieSubalgebra_codisjoint [CharZero K] [FiniteDimensional K L]
     [IsLieAbelian I] [IsKilling K (L ⧸ I)] :
     ∃ S : LieSubalgebra K L, Codisjoint I.toSubmodule S.toSubmodule ∧
@@ -275,9 +281,9 @@ private theorem exists_lieSubalgebra_codisjoint [CharZero K] [FiniteDimensional 
 
 end Abelian
 
-/-- **A Levi complement of an abelian ideal.** Over a field of characteristic zero, an abelian
-ideal `I` of a finite-dimensional Lie algebra `L` whose quotient `L ⧸ I` has nondegenerate Killing
-form has a complementary Lie subalgebra. -/
+/-- *A Levi complement of an abelian ideal.* Over a field of characteristic zero, an abelian ideal
+{lean}`I` of a finite-dimensional Lie algebra {lean}`L` whose quotient $`L / I` has nondegenerate
+Killing form has a complementary Lie subalgebra. -/
 theorem _root_.LieIdeal.exists_lieSubalgebra_isCompl_of_isLieAbelian [CharZero K]
     [FiniteDimensional K L] (I : LieIdeal K L) [IsLieAbelian I] [IsKilling K (L ⧸ I)] :
     ∃ S : LieSubalgebra K L, IsCompl I.toSubmodule S.toSubmodule := by

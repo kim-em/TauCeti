@@ -7,22 +7,28 @@ module
 
 public import TauCeti.Algebra.Lie.Graded.Truncation
 public import TauCeti.Algebra.Lie.Heisenberg.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The positive grading of the Heisenberg Lie algebra
 
-The standard Heisenberg generators `X` and `Y` have degree one, and their
-bracket `Z` has degree two. The other integer-graded pieces vanish. This gives
-a positive `GradedLieAlgebra` over every commutative ring, with explicit
+The standard Heisenberg generators $`X` and $`Y` have degree one, and their
+bracket $`Z` has degree two. The other integer-graded pieces vanish. This gives
+a positive {name}`GradedLieAlgebra` over every commutative ring, with explicit
 homogeneous projections and degree ideals.
 
-We use Tau Ceti's `heisenbergBasis` and bracket table on the existing strictly
-upper triangular matrix Lie algebra. The internal decomposition is obtained by
-collecting the basis lines using `DirectSum.IsInternal.iSup_fiber`.
+We use Tau Ceti's {forward_lean (ns := TauCeti)}`heisenbergBasis` and bracket table on the existing
+strictly upper triangular matrix Lie algebra. The internal decomposition is obtained by collecting
+the basis lines using {name}`DirectSum.IsInternal.iSup_fiber`.
 
-Adapted from `Mei/Algebra/Lie/Heisenberg/Grading.lean` in
+Adapted from [Mei/Algebra/Lie/Heisenberg/Grading.lean][Grading] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` (Apache 2.0).
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] (Apache 2.0).
+
+[Grading]: https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/Algebra/Lie/Heisenberg/Grading.lean
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section
@@ -33,7 +39,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable (R : Type*) [CommRing R]
 
-/-- The Heisenberg grading: `R X + R Y` in degree one and `R Z` in degree two. -/
+/-- The Heisenberg grading: $`R X + R Y` in degree one and $`R Z` in degree two. -/
 def heisenbergGrading (n : ℤ) : Submodule R (heisenberg R) :=
   if n = 1 then R ∙ heisenbergX R ⊔ R ∙ heisenbergY R
   else if n = 2 then R ∙ heisenbergZ R else ⊥
@@ -44,7 +50,7 @@ theorem heisenbergGrading_def (n : ℤ) :
       if n = 1 then R ∙ heisenbergX R ⊔ R ∙ heisenbergY R
       else if n = 2 then R ∙ heisenbergZ R else ⊥ := (rfl)
 
-/-- The degree-one piece is spanned by the standard generators `X` and `Y`. -/
+/-- The degree-one piece is spanned by the standard generators $`X` and $`Y`. -/
 @[simp]
 theorem heisenbergGrading_one :
     heisenbergGrading R 1 = R ∙ heisenbergX R ⊔ R ∙ heisenbergY R := by
@@ -61,17 +67,17 @@ theorem heisenbergGrading_eq_bot {n : ℤ} (h₁ : n ≠ 1) (h₂ : n ≠ 2) :
     heisenbergGrading R n = ⊥ := by
   simp [heisenbergGrading_def, h₁, h₂]
 
-/-- The standard generator `X` is homogeneous of degree one. -/
+/-- The standard generator $`X` is homogeneous of degree one. -/
 theorem heisenbergX_mem_grading : heisenbergX R ∈ heisenbergGrading R 1 := by
   rw [heisenbergGrading_one]
   exact Submodule.mem_sup_left (Submodule.mem_span_singleton_self _)
 
-/-- The standard generator `Y` is homogeneous of degree one. -/
+/-- The standard generator $`Y` is homogeneous of degree one. -/
 theorem heisenbergY_mem_grading : heisenbergY R ∈ heisenbergGrading R 1 := by
   rw [heisenbergGrading_one]
   exact Submodule.mem_sup_right (Submodule.mem_span_singleton_self _)
 
-/-- The central generator `Z` is homogeneous of degree two. -/
+/-- The central generator $`Z` is homogeneous of degree two. -/
 theorem heisenbergZ_mem_grading : heisenbergZ R ∈ heisenbergGrading R 2 := by
   simp [Submodule.mem_span_singleton_self]
 

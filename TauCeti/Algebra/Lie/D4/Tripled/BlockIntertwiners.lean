@@ -7,21 +7,22 @@ module
 
 public import TauCeti.Algebra.Lie.D4.Tripled.Basic
 public import TauCeti.Algebra.Lie.Presentation.MinusculeWeightTable.Rational
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Triality intertwiners between the three type-D4 blocks
 
-The tripled type-`D₄` weight table consists of three consecutive eight-dimensional blocks,
+The tripled type-$`D_4` weight table consists of three consecutive eight-dimensional blocks,
 carrying the natural and two half-spin weight systems. This file restricts the order-three
 coordinate permutation of triality to equivalences between the individual blocks.
 
-The block cycle is numbered
-`V(ϖ₁) → V(ϖ₃) → V(ϖ₄) → V(ϖ₁)`. Each restricted coordinate equivalence induces a linear
-equivalence over every semiring. It intertwines the positive, negative, and Cartan
-Chevalley-generator matrices after applying the corresponding triality permutation to the Dynkin
-node. The final
-`mulVec` equations express these three compatibilities directly as identities of actions on
-coordinate vectors.
+The block cycle is numbered $`V(\varpi_1) \to V(\varpi_3) \to V(\varpi_4) \to V(\varpi_1)`. Each
+restricted coordinate equivalence induces a linear equivalence over every semiring. It intertwines
+the positive, negative, and Cartan Chevalley-generator matrices after applying the corresponding
+triality permutation to the Dynkin node. The final {name}`Matrix.mulVec` equations express these
+three compatibilities directly as identities of actions on coordinate vectors.
 
 These restricted intertwiners isolate the representation-level content of triality from the
 ambient twenty-four-dimensional direct sum. Comparing the two spin blocks with exterior
@@ -29,21 +30,23 @@ half-spin models requires a separate choice of exterior-basis signs.
 
 ## Main declarations
 
-* `TauCeti.D4Tripled.Block`: the coordinates belonging to one of the three blocks.
-* `TauCeti.D4Tripled.blockLocalIndexEquiv`: identification of each block with its eight local
-  coordinates.
-* `TauCeti.D4Tripled.blockIndexEquiv`: triality restricted from one block to the next.
-* `TauCeti.D4Tripled.blockModuleEquiv`: the induced coordinate equivalence over any semiring.
-* `TauCeti.D4Tripled.blockModuleEquiv_raising_mulVec` and its lowering and Cartan analogues:
-  the three generator-action intertwining identities.
-* `TauCeti.D4Tripled.d4BlockZeroToOneEquiv`, `d4BlockOneToTwoEquiv`, and
-  `d4BlockTwoToZeroEquiv`: the three concrete coordinate equivalences used by the rational
-  vector and half-spin comparisons.
+* {forward}`TauCeti.D4Tripled.Block`: the coordinates belonging to one of the three blocks.
+* {forward}`TauCeti.D4Tripled.blockLocalIndexEquiv`: identification of each block with its eight
+  local coordinates.
+* {forward}`TauCeti.D4Tripled.blockIndexEquiv`: triality restricted from one block to the next.
+* {forward}`TauCeti.D4Tripled.blockModuleEquiv`: the induced coordinate equivalence over any
+  semiring.
+* {forward}`TauCeti.D4Tripled.blockModuleEquiv_raising_mulVec` and its lowering and Cartan
+  analogues: the three generator-action intertwining identities.
+* {forward}`TauCeti.D4Tripled.d4BlockZeroToOneEquiv`,
+  {forward (full := TauCeti.D4Tripled.d4BlockOneToTwoEquiv)}`d4BlockOneToTwoEquiv`, and
+  {forward (full := TauCeti.D4Tripled.d4BlockTwoToZeroEquiv)}`d4BlockTwoToZeroEquiv`: the three
+  concrete coordinate equivalences used by the rational vector and half-spin comparisons.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IV.
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Lecture 20.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IV.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Lecture 20.
 -/
 
 open scoped Matrix
@@ -52,8 +55,8 @@ public section
 
 namespace LinearEquiv
 
-/-- Reindexing coordinate functions along `e` intertwines multiplication by two matrices whose
-entries correspond along `e`. -/
+/-- Reindexing coordinate functions along {lean}`e` intertwines multiplication by two matrices whose
+entries correspond along {lean}`e`. -/
 theorem piCongrLeft'_mulVec {R I J : Type*} [Semiring R] [Fintype I] [Fintype J]
     (e : I ≃ J) (M : Matrix I I R) (N : Matrix J J R)
     (h : ∀ a b, N (e a) (e b) = M a b) (v : I → R) :
@@ -83,7 +86,7 @@ universe u
 
 /-! ## The cyclic block equivalences -/
 
-/-- The eight coordinates in the `j`-th block of the tripled weight table. -/
+/-- The eight coordinates in the {lean}`j`-th block of the tripled weight table. -/
 abbrev Block (j : Fin 3) := {a : Fin 24 // d4TripledSummand a = j}
 
 /-- The position of a coordinate inside one of the three consecutive eight-coordinate blocks. -/
@@ -108,7 +111,7 @@ theorem blockLocalIndexEquiv_apply_val (j : Fin 3) (a : Block j) :
     (blockLocalIndexEquiv j a).val = a.val.val % 8 :=
   by simp [blockLocalIndexEquiv]
 
-/-- The table index at local position `i` in block `j` is `8 * j + i`. -/
+/-- The table index at local position {lean}`i` in block {lean}`j` is $`8 \cdot j + i`. -/
 @[simp]
 theorem blockLocalIndexEquiv_symm_val (j : Fin 3) (i : Fin 8) :
     ((blockLocalIndexEquiv j).symm i).val.val = 8 * j.val + i.val :=
@@ -133,17 +136,17 @@ abbrev blockModuleEquiv (R : Type u) [Semiring R] (j : Fin 3) :
 
 /-! ## Restricted Chevalley generators -/
 
-/-- The positive Chevalley-generator matrix restricted to one block and extended to `R`. -/
+/-- The positive Chevalley-generator matrix restricted to one block and extended to {lean}`R`. -/
 def blockRaisingMatrix (R : Type u) [Ring R] (j : Fin 3) (i : Fin 4) :
     Matrix (Block j) (Block j) R :=
   ((raisingMatrix i).map (Int.castRingHom R)).submatrix Subtype.val Subtype.val
 
-/-- The negative Chevalley-generator matrix restricted to one block and extended to `R`. -/
+/-- The negative Chevalley-generator matrix restricted to one block and extended to {lean}`R`. -/
 def blockLoweringMatrix (R : Type u) [Ring R] (j : Fin 3) (i : Fin 4) :
     Matrix (Block j) (Block j) R :=
   ((loweringMatrix i).map (Int.castRingHom R)).submatrix Subtype.val Subtype.val
 
-/-- The Cartan-generator matrix restricted to one block and extended to `R`. -/
+/-- The Cartan-generator matrix restricted to one block and extended to {lean}`R`. -/
 def blockCartanGeneratorMatrix (R : Type u) [Ring R] (j : Fin 3) (i : Fin 4) :
     Matrix (Block j) (Block j) R :=
   ((cartanGeneratorMatrix i).map (Int.castRingHom R)).submatrix Subtype.val Subtype.val
@@ -223,21 +226,21 @@ theorem blockModuleEquiv_cartanGenerator_mulVec (R : Type u) [Ring R]
 /-! ## Concrete block cycle -/
 
 /-- Triality from block zero to block one. The final subtype equivalence rewrites the computed
-codomain `Block (finRotate 3 0)` to the propositionally equal type `Block 1`. -/
+codomain {lean}`Block (finRotate 3 0)` to the propositionally equal type {lean}`Block 1`. -/
 noncomputable def d4BlockZeroToOneIndexEquiv : Block 0 ≃ Block 1 :=
   (blockIndexEquiv 0).trans
     (Equiv.subtypeEquivRight fun _ => by
       rw [show finRotate 3 (0 : Fin 3) = 1 by decide])
 
 /-- Triality from block one to block two. The final subtype equivalence rewrites the computed
-codomain `Block (finRotate 3 1)` to the propositionally equal type `Block 2`. -/
+codomain {lean}`Block (finRotate 3 1)` to the propositionally equal type {lean}`Block 2`. -/
 noncomputable def d4BlockOneToTwoIndexEquiv : Block 1 ≃ Block 2 :=
   (blockIndexEquiv 1).trans
     (Equiv.subtypeEquivRight fun _ => by
       rw [show finRotate 3 (1 : Fin 3) = 2 by decide])
 
 /-- Triality from block two to block zero. The final subtype equivalence rewrites the computed
-codomain `Block (finRotate 3 2)` to the propositionally equal type `Block 0`. -/
+codomain {lean}`Block (finRotate 3 2)` to the propositionally equal type {lean}`Block 0`. -/
 noncomputable def d4BlockTwoToZeroIndexEquiv : Block 2 ≃ Block 0 :=
   (blockIndexEquiv 2).trans
     (Equiv.subtypeEquivRight fun _ => by
@@ -313,7 +316,7 @@ end Semiring
 /-! ## Rational restricted matrices -/
 
 /-- Restricting the rational positive generator to a block agrees with casting the restricted
-integral generator to `ℚ`. -/
+integral generator to $`\mathbb{Q}`. -/
 theorem blockRaisingMatrix_eq_submatrixQ (j : Fin 3) (i : Fin 4) :
     blockRaisingMatrix ℚ j i =
       (weightTable.raisingMatrixQ i).submatrix Subtype.val Subtype.val := by
@@ -324,7 +327,7 @@ theorem blockRaisingMatrix_eq_submatrixQ (j : Fin 3) (i : Fin 4) :
   split_ifs <;> norm_num
 
 /-- Restricting the rational negative generator to a block agrees with casting the restricted
-integral generator to `ℚ`. -/
+integral generator to $`\mathbb{Q}`. -/
 theorem blockLoweringMatrix_eq_submatrixQ (j : Fin 3) (i : Fin 4) :
     blockLoweringMatrix ℚ j i =
       (weightTable.loweringMatrixQ i).submatrix Subtype.val Subtype.val := by
@@ -335,7 +338,7 @@ theorem blockLoweringMatrix_eq_submatrixQ (j : Fin 3) (i : Fin 4) :
   split_ifs <;> norm_num
 
 /-- Restricting the rational Cartan generator to a block agrees with casting the restricted
-integral generator to `ℚ`. -/
+integral generator to $`\mathbb{Q}`. -/
 theorem blockCartanGeneratorMatrix_eq_submatrixQ (j : Fin 3) (i : Fin 4) :
     blockCartanGeneratorMatrix ℚ j i =
       (weightTable.cartanGeneratorMatrixQ i).submatrix Subtype.val Subtype.val := by
@@ -348,7 +351,8 @@ theorem blockCartanGeneratorMatrix_eq_submatrixQ (j : Fin 3) (i : Fin 4) :
 /-! ## Concrete generator transports -/
 
 /-- A block equivalence lying over triality transports the restriction to a block of an integral
-matrix `M₀` to that of an integral matrix `N₀` whose triality conjugate is `M₀`, over any ring. -/
+matrix {lean}`M₀` to that of an integral matrix {lean}`N₀` whose triality conjugate is {lean}`M₀`,
+over any ring. -/
 private theorem piCongrLeft'_triality_mulVec {R : Type*} [Ring R] {j k : Fin 3}
     (e : Block j ≃ Block k) (he : ∀ a, (e a).val = d4TripledTrialityPerm a.val)
     {M₀ N₀ : Matrix (Fin 24) (Fin 24) ℤ}

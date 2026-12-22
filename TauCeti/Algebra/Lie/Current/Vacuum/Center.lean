@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Lie.Current.Vacuum.VertexAlgebra
 public import TauCeti.Algebra.Lie.Current.Center
 public import TauCeti.Algebra.Vertex.Center
 
+set_option doc.verso true
+
 /-!
 # The affine vertex center and nonnegative-current invariants
 
@@ -22,7 +24,7 @@ for Loop Groups, §3.3.1, Lemma 3.3.2. The main results are:
 
 These results include arbitrary levels and invariant symmetric forms, without a conformal vector.
 The vacuum
-results assume additive torsion-freeness of the vacuum module, expressed by `HasUniqueDiv`.
+results assume additive torsion-freeness of the vacuum module, expressed by {name}`HasUniqueDiv`.
 -/
 
 public section
@@ -105,8 +107,8 @@ theorem mem_center_vacuumFormalVertexAxioms_of_forall_envelopingι_smul_eq_zero
   rw [ncoeff_currentField, envelopingAction_apply]
   exact hv _ (single_tmul_mem_orderSubmodule R L hn 1 x)
 
-/-- The vertex center is exactly the invariant vectors for the zero-central section of
-`L[[t]]`. The central generator itself is excluded: its action is the prescribed level `a`. -/
+/-- The vertex center is exactly the invariant vectors for the zero-central section of $`L[[t]]`.
+The central generator itself is excluded: its action is the prescribed level {lean}`a`. -/
 theorem mem_center_vacuumFormalVertexAxioms_iff_forall_envelopingι_smul_eq_zero
     (v : VacuumModule Φ hΦ hΦs a) :
     v ∈ (vacuumFormalVertexAxioms Φ hΦ hΦs a).center ↔ ∀ u ∈ orderSubmodule R L 0,

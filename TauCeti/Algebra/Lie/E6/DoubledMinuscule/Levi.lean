@@ -8,27 +8,31 @@ module
 public import TauCeti.Algebra.Lie.E6.DoubledMinuscule.BaseChange
 public import TauCeti.Algebra.Lie.E6.DoubledMinuscule.IntegralMatrix
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Levi.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The doubled E₆ carrier preserves its minuscule summands
 
-The integral doubled minuscule carrier lies in the block-diagonal subgroup `GL₂₇ × GL₂₇`
-of `GL₅₄`, with blocks labelled by `matrixSummand`. Every numbered root subgroup has zero
-entries between the two summands, as does the diagonal weight torus. Their scheme-theoretic
-closure therefore has the same property. The resulting coordinate equations hold after base
-change to any commutative ring and make the two summands subcomodules of the standard carrier
-representation.
+The integral doubled minuscule carrier lies in the block-diagonal subgroup
+$`\operatorname{GL}_{27} \times \operatorname{GL}_{27}` of $`\operatorname{GL}_{54}`, with blocks
+labelled by {forward_lean (ns := TauCeti.E6DoubledMinuscule)}`matrixSummand`. Every numbered root
+subgroup has zero entries between the two summands, as does the diagonal weight torus. Their
+scheme-theoretic closure therefore has the same property. The resulting coordinate equations hold
+after base change to any commutative ring and make the two summands subcomodules of the standard
+carrier representation.
 
 This containment does not identify the carrier with the pinned simply connected group scheme
-of type `E₆`. Constructions on this explicit carrier transfer to that pinned group along such
+of type $`E_6`. Constructions on this explicit carrier transfer to that pinned group along such
 an identification once one is proved.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1–2.
-* J. E. Humphreys, *Linear Algebraic Groups*, §26.
-* The containment argument follows `TauCeti.Algebra.Lie.D4.Tripled.Levi`, using the generic
-  square-zero root-subgroup and weight-Levi kernel criteria.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1–2.
+* J. E. Humphreys, _Linear Algebraic Groups_, §26.
+* The containment argument follows {module -checked}`TauCeti.Algebra.Lie.D4.Tripled.Levi`, using the
+  generic square-zero root-subgroup and weight-Levi kernel criteria.
 -/
 
 public section

@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Lie.Graded.Ray.Completion
 public import TauCeti.Algebra.PositiveDegrees.Completion
 public import Mathlib.Data.Finset.NoncommProd
 
+set_option doc.verso true
+
 /-!
 # Homogeneous splitting of abelian ray labels
 
@@ -18,12 +20,16 @@ at every cutoff the label is the product of the factors in the finitely many act
 retained by the cutoff. This allows a wall with a label on an abelian ray to be presented by
 homogeneous labels on the same support.
 
-The construction adapts `Mei/Algebra/Lie/BCH/HomogeneousFactor.lean` and
-`Mei/Algebra/Lie/BCH/Ray/Basic.lean` from
+The construction adapts [Mei/Algebra/Lie/BCH/HomogeneousFactor.lean][HomogeneousFactor] and
+[Mei/Algebra/Lie/BCH/Ray/Basic.lean][Basic] from
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
 Original notice: Copyright (c) 2026 Mei contributors. All rights reserved.
 Authors: Codex.
+
+[HomogeneousFactor]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Algebra/Lie/BCH/HomogeneousFactor.lean
+[Basic]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Algebra/Lie/BCH/Ray/Basic.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section

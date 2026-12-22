@@ -8,68 +8,83 @@ module
 public import TauCeti.Algebra.Lie.Graded.BCHGroup
 public import TauCeti.Algebra.Lie.Graded.PositiveDegreeHom
 public import TauCeti.GroupTheory.CompletedGroup.OrderedProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completed BCH groups of positively graded Lie algebras
 
-Let `L` be a Lie algebra over a commutative rational algebra, positively graded by `ℒ` over
-positive degree data `d`. Its degree truncations `d.truncatedLie ℒ k` are nilpotent, so they carry
-the Baker–Campbell–Hausdorff groups `G≤k = BCHGroup (d.truncatedLie ℒ k)`. The truncation
-transitions induce surjective
-group homomorphisms `G≤l → G≤k` (`TauCeti.BCHGroup.truncationMap`). This file assembles them into
-the tower `TauCeti.PositiveDegrees.bchTower` and defines the completed BCH group
-`TauCeti.PositiveDegrees.completedBCHGroup`, the completed group of that tower in the sense of
-`TauCeti.completedGroup`. These are the groups of wall labels of scattering diagrams: at each finite
-order a label is an element of a nilpotent BCH group, and a label is a compatible family of them.
+Let $`L` be a Lie algebra over a commutative rational algebra, positively graded by $`\mathcal{L}`
+over positive degree data $`d`. Its degree truncations
+$`\operatorname{truncatedLie}(d, \mathcal{L}, k)` are nilpotent, so they carry the
+Baker–Campbell–Hausdorff groups
+$`G\le k = \operatorname{BCHGroup}(\operatorname{truncatedLie}(d, \mathcal{L}, k))`. The truncation
+transitions induce surjective group homomorphisms $`G\le l \to G\le k`
+({name}`TauCeti.BCHGroup.truncationMap`). This file assembles them into the tower
+{forward}`TauCeti.PositiveDegrees.bchTower` and defines the completed BCH group
+{forward}`TauCeti.PositiveDegrees.completedBCHGroup`, the completed group of that tower in the sense
+of {name}`TauCeti.completedGroup`. These are the groups of wall labels of scattering diagrams: at
+each finite order a label is an element of a nilpotent BCH group, and a label is a compatible family
+of them.
 
 Commutators add degrees in the degree filtration of the completed group
-(`TauCeti.PositiveDegrees.commutator_degreeFiltration_le`). The proof reduces,
-at a single finite order, to the vanishing of the bracket of the two transition kernels
-(`TauCeti.PositiveDegrees.lie_ker_truncationMap_eq_bot`) and to the fact that BCH commutators of
-exponentials of two Lie ideals are exponentials of their bracket
-(`LieIdeal.commutator_bchSubgroup_le`).
+({forward}`TauCeti.PositiveDegrees.commutator_degreeFiltration_le`). The proof reduces, at a single
+finite order, to the vanishing of the bracket of the two transition kernels
+({name}`TauCeti.PositiveDegrees.lie_ker_truncationMap_eq_bot`) and to the fact that BCH commutators
+of exponentials of two Lie ideals are exponentials of their bracket
+({name}`LieIdeal.commutator_bchSubgroup_le`).
 
-A graded Lie homomorphism `f` over a positive degree map `T` induces a map of towers,
-reindexed along the cutoff modulus of `T`, and hence the homomorphism
-`TauCeti.GradedLieHom.completedMap` of completed BCH groups. It is computed levelwise
-by `TauCeti.BCHGroup.map` of the rational restrictions of the truncated Lie maps. The two Lie
+A graded Lie homomorphism $`f` over a positive degree map $`T` induces a map of towers, reindexed
+along the cutoff modulus of $`T`, and hence the homomorphism
+{forward}`TauCeti.GradedLieHom.completedMap` of completed BCH groups. It is computed levelwise by
+{name}`TauCeti.BCHGroup.map` of the rational restrictions of the truncated Lie maps. The two Lie
 algebras may live in different universes. The completed map respects identities and composition,
 depends only on the underlying Lie homomorphism, and carries the filtration term of order
-`T.modulus k + 1` into that of order `k + 1`. It also preserves the ordered products of families
-with finite support at each order.
+$`\operatorname{modulus}(T, k) + 1` into that of order $`k + 1`. It also preserves the ordered
+products of families with finite support at each order.
 
 ## Main definitions
 
-* `TauCeti.PositiveDegrees.bchTower`: the tower `k ↦ G≤k` of BCH groups of truncations.
-* `TauCeti.PositiveDegrees.completedBCHGroup`: its completed group `G`.
-* `TauCeti.PositiveDegrees.expToCompletion`: the family of exponentials of the finite classes
-  of a Lie algebra element.
-* `TauCeti.GradedLieHom.completedMap`: the homomorphism `G → G'` induced by a graded Lie
+* {forward}`TauCeti.PositiveDegrees.bchTower`: the tower $`k \mapsto G\le k` of BCH groups of
+  truncations.
+* {forward}`TauCeti.PositiveDegrees.completedBCHGroup`: its completed group $`G`.
+* {forward}`TauCeti.PositiveDegrees.expToCompletion`: the family of exponentials of the finite
+  classes of a Lie algebra element.
+* {forward}`TauCeti.GradedLieHom.completedMap`: the homomorphism $`G \to G'` induced by a graded Lie
   homomorphism.
 
 ## Main results
 
-* `TauCeti.PositiveDegrees.bchTower_map_surjective`: the transitions of the tower are surjective,
-  so every projection of `G` is surjective (`TauCeti.CompletedGroup.projection_surjective`).
-* `TauCeti.PositiveDegrees.commutator_degreeFiltration_le`: `⁅F^a G, F^b G⁆ ≤ F^(a+b) G`.
-* `TauCeti.GradedLieHom.completedMap_id`, `TauCeti.GradedLieHom.completedMap_comp`: functoriality.
-* `TauCeti.GradedLieHom.completedMap_congr`: independence of the cutoff modulus.
-* `TauCeti.GradedLieHom.completedMap_mem_degreeFiltration` and
-  `TauCeti.GradedLieHom.completedMap_orderedProd`.
+* {forward}`TauCeti.PositiveDegrees.bchTower_map_surjective`: the transitions of the tower are
+  surjective, so every projection of $`G` is surjective
+  ({name}`TauCeti.CompletedGroup.projection_surjective`).
+* {forward}`TauCeti.PositiveDegrees.commutator_degreeFiltration_le`:
+  $`[F^a G, F^b G] \le F^{a+b} G`.
+* {forward}`TauCeti.GradedLieHom.completedMap_id`,
+  {forward}`TauCeti.GradedLieHom.completedMap_comp`: functoriality.
+* {forward}`TauCeti.GradedLieHom.completedMap_congr`: independence of the cutoff modulus.
+* {forward}`TauCeti.GradedLieHom.completedMap_mem_degreeFiltration` and
+  {forward}`TauCeti.GradedLieHom.completedMap_orderedProd`.
 
-The construction follows `Mei/Algebra/Lie/BCH/Completion.lean` and
-`Mei/Algebra/Lie/BCH/Filtration.lean` in
-[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`f56836f6c1c87320bd0dfea701f6028b78830f91` (Apache 2.0).
-The exponential into the completion is adapted from the same completion module at commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
-Original notice: Copyright (c) 2026 Mei contributors. All rights reserved. Authors: Codex.
+The construction follows
+[Mei/Algebra/Lie/BCH/Completion.lean](https://github.com/yuma-mizuno-lean/Mei/blob/f56836f6c1c87320bd0dfea701f6028b78830f91/Mei/Algebra/Lie/BCH/Completion.lean)
+and
+[Mei/Algebra/Lie/BCH/Filtration.lean](https://github.com/yuma-mizuno-lean/Mei/blob/f56836f6c1c87320bd0dfea701f6028b78830f91/Mei/Algebra/Lie/BCH/Filtration.lean)
+in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[f56836f6c1c87320bd0dfea701f6028b78830f91][Mei-f56836f] (Apache 2.0). The exponential into the
+completion is adapted from the same completion module at commit
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0). Original notice: Copyright (c)
+2026 Mei contributors. All rights reserved. Authors: Codex.
 
 ## References
 
-* M. Gross, P. Hacking, S. Keel and M. Kontsevich, *Canonical bases for cluster algebras*,
+* M. Gross, P. Hacking, S. Keel and M. Kontsevich, _Canonical bases for cluster algebras_,
   J. Amer. Math. Soc. 31 (2018), §1.1, for the pro-nilpotent group of a positively graded Lie
   algebra as the inverse limit of the groups of its truncations.
+
+[Mei-f56836f]: https://github.com/yuma-mizuno-lean/Mei/tree/f56836f6c1c87320bd0dfea701f6028b78830f91
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -87,9 +102,10 @@ variable {N R : Type*} {L : Type u} [AddCommMonoid N] [DecidableEq N] [CommRing 
   [LieAlgebra R L] [LieAlgebra ℚ L] [SMul ℚ R] [IsScalarTower ℚ R L]
   (d : PositiveDegrees N) (ℒ : N → Submodule R L) [GradedLieAlgebra ℒ] [IsPositiveGrading d ℒ]
 
-/-- The tower of BCH groups `G≤k = BCHGroup (d.truncatedLie ℒ k)` of the degree truncations of a
-positively graded Lie algebra, with the transitions induced by truncation. The body is exposed
-so a projection takes values directly in the BCH group of its Lie truncation. -/
+/-- The tower of BCH groups
+$`G\le k = \operatorname{BCHGroup}(\operatorname{truncatedLie}(d, \mathcal{L}, k))` of the degree
+truncations of a positively graded Lie algebra, with the transitions induced by truncation. The body
+is exposed so a projection takes values directly in the BCH group of its Lie truncation. -/
 @[expose] noncomputable def bchTower : ℕᵒᵖ ⥤ GrpCat.{u} where
   obj k := GrpCat.of (BCHGroup (d.truncatedLie ℒ k.unop))
   map f := GrpCat.ofHom (BCHGroup.truncationMap d ℒ (leOfHom f.unop))
@@ -100,7 +116,8 @@ so a projection takes values directly in the BCH group of its Lie truncation. -/
     ext a
     simp
 
-/-- The order-`k` object of the tower is the BCH group of the order-`k` Lie truncation. -/
+/-- The order-{lean}`k` object of the tower is the BCH group of the order-{lean}`k` Lie truncation.
+-/
 theorem bchTower_obj (k : ℕᵒᵖ) :
     (d.bchTower ℒ).obj k = GrpCat.of (BCHGroup (d.truncatedLie ℒ k.unop)) := (rfl)
 
@@ -125,8 +142,8 @@ variable {d ℒ} {M R' L' : Type*} [AddCommMonoid M] [DecidableEq M] [CommRing R
   [LieAlgebra R' L'] [LieAlgebra ℚ L'] [SMul ℚ R'] [IsScalarTower ℚ R' L']
   {e : PositiveDegrees M} {ℳ : M → Submodule R' L'} [GradedLieAlgebra ℳ] [IsPositiveGrading e ℳ]
 
-/-- A family of homomorphisms from the BCH groups of the truncations at cutoffs `ρ k` of one
-graded Lie algebra to those at cutoffs `k` of another is compatible with the two BCH towers
+/-- A family of homomorphisms from the BCH groups of the truncations at cutoffs $`\rho k` of one
+graded Lie algebra to those at cutoffs $`k` of another is compatible with the two BCH towers
 exactly when it commutes with the BCH truncation maps. -/
 theorem isCompatible_bchTower_iff {ρ : ℕ →o ℕ}
     {f : ∀ k, BCHGroup (d.truncatedLie ℒ (ρ k)) →* BCHGroup (e.truncatedLie ℳ k)} :
@@ -140,13 +157,13 @@ theorem isCompatible_bchTower_iff {ρ : ℕ →o ℕ}
 
 end IsCompatible
 
-/-- The **completed BCH group** `G` of a positively graded Lie algebra over a rational algebra:
+/-- The *completed BCH group* $`G` of a positively graded Lie algebra over a rational algebra:
 the compatible families in the tower of BCH groups of its degree truncations. -/
 noncomputable abbrev completedBCHGroup : Subgroup (∀ k : ℕ, (d.bchTower ℒ).obj (op k)) :=
   completedGroup (d.bchTower ℒ)
 
-/-- The BCH transition from order `l` to order `k` carries the order-`l` projection of an element
-of the completed BCH group to its order-`k` projection. -/
+/-- The BCH transition from order {lean}`l` to order {lean}`k` carries the order-{lean}`l`
+projection of an element of the completed BCH group to its order-{lean}`k` projection. -/
 @[simp]
 theorem _root_.TauCeti.BCHGroup.truncationMap_projection {k l : ℕ} (h : k ≤ l)
     (x : d.completedBCHGroup ℒ) :
@@ -220,8 +237,8 @@ theorem expToCompletion_zsmul (n : ℤ) (x : L) :
   rw [projection_expToCompletion, map_zsmul, map_zpow, projection_expToCompletion]
   exact BCHGroup.exp_zsmul _ _
 
-/-- At order `m ≤ k + l + 1`, the BCH commutator of two elements that become trivial at orders `k`
-and `l` is trivial. -/
+/-- At order $`m \le k + l + 1`, the BCH commutator of two elements that become trivial at orders
+{lean}`k` and {lean}`l` is trivial. -/
 private theorem commutatorElement_eq_one {k l m : ℕ} (hk : k ≤ m) (hl : l ≤ m)
     (hm : m ≤ k + l + 1) {a b : BCHGroup (d.truncatedLie ℒ m)}
     (ha : BCHGroup.truncationMap d ℒ hk a = 1) (hb : BCHGroup.truncationMap d ℒ hl b = 1) :
@@ -236,7 +253,7 @@ private theorem commutatorElement_eq_one {k l m : ℕ} (hk : k ≤ m) (hl : l �
   rw [← BCHGroup.exp_log ⁅a, b⁆, hab, BCHGroup.exp_zero]
 
 /-- Commutators add degrees in the filtration of the completed BCH group:
-`⁅F^a G, F^b G⁆ ≤ F^(a+b) G`. -/
+$`[F^a G, F^b G] \le F^{a+b} G`. -/
 theorem commutator_degreeFiltration_le (a b : ℕ) :
     ⁅CompletedGroup.degreeFiltration (d.bchTower ℒ) a,
         CompletedGroup.degreeFiltration (d.bchTower ℒ) b⁆ ≤
@@ -297,8 +314,8 @@ noncomputable def completedMap (f : GradedLieHom T ℒ ℳ) :
     (PositiveDegrees.isCompatible_bchTower_iff.2 fun _ _ h a =>
       truncationMap_map_truncatedMap f h a)
 
-/-- The order-`k` projection of `completedMap` is the BCH map of the truncated Lie map applied to
-the projection of order `T.modulus k`. -/
+/-- The order-{lean}`k` projection of {name}`completedMap` is the BCH map of the truncated Lie map
+applied to the projection of order {lean}`T.modulus k`. -/
 @[simp]
 theorem projection_completedMap (f : GradedLieHom T ℒ ℳ) (k : ℕ)
     (x : d.completedBCHGroup ℒ) :
@@ -317,7 +334,8 @@ theorem log_projection_completedMap (f : GradedLieHom T ℒ ℳ) (k : ℕ)
   exact (BCHGroup.log_map ((f.truncatedMap k le_rfl).restrictScalars ℚ) _).trans
     (LieHom.restrictScalars_apply _ _)
 
-/-- Any source order at least `T.modulus k` computes the order-`k` projection of `completedMap`. -/
+/-- Any source order at least {lean}`T.modulus k` computes the order-{lean}`k` projection of
+{name}`completedMap`. -/
 theorem projection_completedMap_of_le (f : GradedLieHom T ℒ ℳ) {k a : ℕ} (h : T.modulus k ≤ a)
     (x : d.completedBCHGroup ℒ) :
     CompletedGroup.projection k (f.completedMap x) =
@@ -370,8 +388,8 @@ theorem completedMap_comp (g : GradedLieHom U ℳ ℋ) (f : GradedLieHom T ℒ �
   exact ((projection_completedMap g k _).trans
     (congrArg _ (projection_completedMap f (U.modulus k) x))).symm
 
-/-- The completed map carries the filtration term of order `T.modulus k + 1` into the filtration
-term of order `k + 1`. -/
+/-- The completed map carries the filtration term of order {lean}`T.modulus k + 1` into the
+filtration term of order $`k + 1`. -/
 theorem completedMap_mem_degreeFiltration (f : GradedLieHom T ℒ ℳ) (k : ℕ)
     {x : d.completedBCHGroup ℒ}
     (hx : x ∈ CompletedGroup.degreeFiltration (d.bchTower ℒ) (T.modulus k + 1)) :

@@ -7,45 +7,49 @@ module
 
 public import TauCeti.Algebra.Lie.D4.Tripled.BlockIntertwiners
 public import TauCeti.Algebra.Lie.Orthogonal.TypeD.Root.Generators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The vector block of the tripled type-D4 representation
 
-The first eight coordinates of the tripled type-`D₄` representation form its natural vector
+The first eight coordinates of the tripled type-$`D_4` representation form its natural vector
 summand. This file compares that block with the standard split orthogonal representation on
-coordinates `Fin 4 ⊕ Fin 4`.
+coordinates {lean}`Fin 4 ⊕ Fin 4`.
 
-The positive isotropic coordinates occur in their standard order. The negative coordinates occur
-in reverse order, as required by the natural weights
-`ε₁, ε₂, ε₃, ε₄, -ε₄, -ε₃, -ε₂, -ε₁`. The standard split orthogonal matrices
-have negative entries on one half of each root operator, whereas the minuscule tripled matrices
-use coefficient `1` on every weight step. Multiplying the reversed negative-coordinate basis by
-the sign `(-1)^(i+1)` on coordinate `.inr i` reconciles these conventions; in standard coordinate
-order `i = 0, …, 3`, these signs are `-1, 1, -1, 1`.
+The positive isotropic coordinates occur in their standard order. The negative coordinates occur in
+reverse order, as required by the natural weights
+$`\varepsilon_1, \varepsilon_2, \varepsilon_3, \varepsilon_4, -\varepsilon_4, -\varepsilon_3, -\varepsilon_2, -\varepsilon_1`.
+The standard split orthogonal matrices have negative entries on one half of each root operator,
+whereas the minuscule tripled matrices use coefficient $`1` on every weight step. Multiplying the
+reversed negative-coordinate basis by the sign $`(-1)^{i+1}` on coordinate {name}`Sum.inr` $`i`
+reconciles these conventions; in standard coordinate order $`i = 0, \ldots, 3`, these signs are
+$`-1, 1, -1, 1`.
 
 The final entrywise and matrix equations are the intertwining identities for the positive,
 negative, and Cartan Chevalley generators. They fix both the node numbering, that of
-`CartanMatrix.D`, and every basis sign.
+{name}`CartanMatrix.D`, and every basis sign.
 
 ## Main declarations
 
-* `TauCeti.D4Tripled.vectorIndex`: the inclusion of the standard coordinates `Fin 4 ⊕ Fin 4`
-  into the natural block of the tripled table.
-* `TauCeti.D4Tripled.vectorBasisSign`: the basis normalization on the standard coordinates.
-* `TauCeti.D4Tripled.raisingMatrix_vectorIndex`,
-  `TauCeti.D4Tripled.loweringMatrix_vectorIndex`, and
-  `TauCeti.D4Tripled.cartanGeneratorMatrix_vectorIndex`: the signed generator comparisons.
-* `TauCeti.D4Tripled.vectorBlockEquiv`: the signed linear equivalence from the standard
+* {forward}`TauCeti.D4Tripled.vectorIndex`: the inclusion of the standard coordinates
+  {lean}`Fin 4 ⊕ Fin 4` into the natural block of the tripled table.
+* {forward}`TauCeti.D4Tripled.vectorBasisSign`: the basis normalization on the standard coordinates.
+* {forward}`TauCeti.D4Tripled.raisingMatrix_vectorIndex`,
+  {forward}`TauCeti.D4Tripled.loweringMatrix_vectorIndex`, and
+  {forward}`TauCeti.D4Tripled.cartanGeneratorMatrix_vectorIndex`: the signed generator comparisons.
+* {forward}`TauCeti.D4Tripled.vectorBlockEquiv`: the signed linear equivalence from the standard
   vector module to the natural block.
-* `TauCeti.D4Tripled.vectorBlockEquiv_raising_mulVec` and its lowering and Cartan analogues:
-  the corresponding generator-action intertwiners.
-* `TauCeti.D4Tripled.raisingMatrix_vectorIndex_mul_diagonal` and its lowering and Cartan
+* {forward}`TauCeti.D4Tripled.vectorBlockEquiv_raising_mulVec` and its lowering and Cartan
+  analogues: the corresponding generator-action intertwiners.
+* {forward}`TauCeti.D4Tripled.raisingMatrix_vectorIndex_mul_diagonal` and its lowering and Cartan
   counterparts: the same comparisons as matrix intertwining identities.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IV.
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Lecture 20.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IV.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Lecture 20.
 -/
 
 open scoped Matrix
@@ -93,7 +97,7 @@ public theorem range_vectorIndex :
   fin_cases a <;> decide +kernel +revert
 
 /-- The sign change which makes the standard orthogonal basis agree with the unsigned tripled
-minuscule basis. It is `1` on the positive coordinates and alternates on the negative ones. -/
+minuscule basis. It is $`1` on the positive coordinates and alternates on the negative ones. -/
 public def vectorBasisSign : Fin 4 ⊕ Fin 4 → ℤ
   | .inl _ => 1
   | .inr i => (-1) ^ (i.val + 1)
@@ -134,7 +138,7 @@ private theorem piSingle_three_one_eq_vector :
   decide
 
 /-- The natural block of the tripled table consists of the standard vector weights: the weight at
-a coordinate is the corresponding entry of the standard type-`D₄` Cartan diagonal. -/
+a coordinate is the corresponding entry of the standard type-$`D_4` Cartan diagonal. -/
 public theorem d4TripledWeight_vectorIndex (a : Fin 4 ⊕ Fin 4) (i : Fin 4) :
     d4TripledWeight (vectorIndex a) i =
       typeDDiagonalValue (typeDSimpleRoot 4 (by omega) i) a := by
@@ -197,8 +201,9 @@ private theorem loweringMatrix_vectorIndex_rev_of_fork {i : Fin 4} (hi : ¬(i : 
       CartanMatrix.D_four, Matrix.vecHead, Matrix.vecTail, Matrix.single_apply, Fin.ext_iff]
 
 /-- The natural block of a tripled raising matrix is the standard vector raising matrix after the
-alternating basis normalization. With `D` the diagonal matrix of `vectorBasisSign`, the restricted
-tripled matrix `B` and standard matrix `A` satisfy `B * D = D * A` entrywise. -/
+alternating basis normalization. With {name}`D` the diagonal matrix of {name}`vectorBasisSign`, the
+restricted tripled matrix {name}`B` and standard matrix {name}`A` satisfy $`B \cdot D = D \cdot A`
+entrywise. -/
 public theorem raisingMatrix_vectorIndex (i : Fin 4) (a b : Fin 4 ⊕ Fin 4) :
     raisingMatrix i (vectorIndex a) (vectorIndex b) * vectorBasisSign b =
       vectorBasisSign a * TypeDStd.raisingMatrix (K := ℤ) 4 (by omega) i a b := by
@@ -269,7 +274,7 @@ public section
 /-! ## The signed vector-block equivalence -/
 
 /-- The standard split vector coordinates, identified with the natural block of the tripled
-type-`D₄` table. -/
+type-$`D_4` table. -/
 noncomputable def vectorBlockIndexEquiv : (Fin 4 ⊕ Fin 4) ≃ Block 0 :=
   Equiv.ofBijective
     (fun a => ⟨vectorIndex a, d4TripledSummand_vectorIndex a⟩)
@@ -280,7 +285,7 @@ noncomputable def vectorBlockIndexEquiv : (Fin 4 ⊕ Fin 4) ≃ Block 0 :=
       obtain ⟨x, hx⟩ := ha
       exact ⟨x, Subtype.ext hx⟩⟩
 
-/-- The underlying table coordinate of `vectorBlockIndexEquiv` is `vectorIndex`. -/
+/-- The underlying table coordinate of {name}`vectorBlockIndexEquiv` is {name}`vectorIndex`. -/
 @[simp]
 theorem coe_vectorBlockIndexEquiv (a : Fin 4 ⊕ Fin 4) :
     (vectorBlockIndexEquiv a).val = vectorIndex a := by
@@ -310,7 +315,7 @@ private noncomputable def vectorSignEquiv :
     ring
 
 /-- The standard split vector module, written in the signed coordinates of the natural block of
-the tripled type-`D₄` table. -/
+the tripled type-$`D_4` table. -/
 noncomputable def vectorBlockEquiv :
     (Fin 4 ⊕ Fin 4 → ℚ) ≃ₗ[ℚ] (Block 0 → ℚ) :=
   vectorSignEquiv.trans

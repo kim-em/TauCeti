@@ -19,74 +19,89 @@ import Mathlib.RingTheory.TensorProduct.IsBaseChangeFree
 import TauCeti.Algebra.Lie.Killing.Basic
 import TauCeti.LinearAlgebra.Trace.Basic
 import TauCeti.LinearAlgebra.Trace.Semilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real forms of a complex Lie algebra fixed by a conjugation, and compact real forms
 
-A *conjugation* of a complex Lie algebra `L` is a bracket-preserving conjugate-linear involution
-`τ`. Its fixed points form a real Lie subalgebra `𝔲 = Fix τ`, and `L = 𝔲 ⊕ i 𝔲`: by real-form
-descent for vector spaces (`LinearMap.isBaseChange_complex_of_conj`) the inclusion induces an
-isomorphism of complex Lie algebras `ℂ ⊗[ℝ] 𝔲 ≃ L`
-(`TauCeti.IsLieConjugation.complexificationEquiv`), so every real basis of `𝔲` is a complex basis
-of `L` (`TauCeti.IsLieConjugation.complexBasis`), in which `τ` conjugates the coordinates. In a
-basis of `𝔲` the matrix of `ad X` for `X ∈ 𝔲` is the same over `ℝ` and over `ℂ`, so the real
-Killing form of `𝔲` is the restriction of the complex Killing form of `L`
-(`TauCeti.IsLieConjugation.killingForm_realForm`).
+A _conjugation_ of a complex Lie algebra $`L` is a bracket-preserving conjugate-linear involution
+$`\tau`. Its fixed points form a real Lie subalgebra $`\mathfrak{u} = \operatorname{Fix} \tau`, and
+$`L = \mathfrak{u} \oplus i \mathfrak{u}`: by real-form descent for vector spaces
+({name}`LinearMap.isBaseChange_complex_of_conj`) the inclusion induces an isomorphism of complex Lie
+algebras $`\mathbb{C} \otimes_{\mathbb{R}} \mathfrak{u} \simeq L`
+({forward}`TauCeti.IsLieConjugation.complexificationEquiv`), so every real basis of $`\mathfrak{u}`
+is a complex basis of $`L` ({forward}`TauCeti.IsLieConjugation.complexBasis`), in which $`\tau`
+conjugates the coordinates. In a basis of $`\mathfrak{u}` the matrix of $`\operatorname{ad}(X)` for
+$`X \in \mathfrak{u}` is the same over $`\mathbb{R}` and over $`\mathbb{C}`, so the real Killing
+form of $`\mathfrak{u}` is the restriction of the complex Killing form of $`L`
+({forward}`TauCeti.IsLieConjugation.killingForm_realForm`).
 
-The *Hermitian Killing form* `H_τ(x, y) = -B(x, τ y)` of `τ` is linear in `x` and conjugate-linear
-in `y`. Since `τ` conjugates traces (`LinearMap.trace_comp_comp_of_involutive`), it conjugates the
-Killing form, `B(τ x, τ y) = conj B(x, y)`, so `H_τ` is Hermitian symmetric
-(`TauCeti.IsLieConjugation.killingHermitianForm_conj_symm`). The conjugation is *compact*
-(`TauCeti.IsCompactConjugation`) when `H_τ` is positive definite; its fixed points are then a
-*compact real form* of `L`, on which the real Killing form is negative definite, because
-`B(X, X) = -H_τ(X, X)` for `τ X = X` (`TauCeti.IsCompactConjugation.killingForm_realForm_self_neg`).
+The _Hermitian Killing form_ $`H_{\tau}(x, y) = -B(x, \tau y)` of $`\tau` is linear in $`x` and
+conjugate-linear in $`y`. Since $`\tau` conjugates traces
+({name}`LinearMap.trace_comp_comp_of_involutive`), it conjugates the Killing form,
+$`B(\tau x, \tau y) = \operatorname{conj} B(x, y)`, so $`H_{\tau}` is Hermitian symmetric
+({forward}`TauCeti.IsLieConjugation.killingHermitianForm_conj_symm`). The conjugation is _compact_
+({forward}`TauCeti.IsCompactConjugation`) when $`H_{\tau}` is positive definite; its fixed points
+are then a _compact real form_ of $`L`, on which the real Killing form is negative definite, because
+$`B(X, X) = -H_{\tau}(X, X)` for $`\tau X = X`
+({forward}`TauCeti.IsCompactConjugation.killingForm_realForm_self_neg`).
 
-For `𝔰𝔩₂(ℂ)` with `τ h = -h`, `τ e = -f`, `τ f = -e`, the compact real form is
-`span_ℝ(i h, e - f, i (e + f)) = 𝔰𝔲(2)`, and `H_τ(e, e) = B(e, f) = 4`, `H_τ(h, h) = B(h, h) = 8`.
-The complex-linear Chevalley involution is not a conjugation in this sense: its fixed points form a
-complex subalgebra, and `-B(x, ω y)` is bilinear rather than Hermitian.
+For $`\mathfrak{sl}_2(\mathbb{C})` with $`\tau h = -h`, $`\tau e = -f`, $`\tau f = -e`, the compact
+real form is $`\operatorname{span}_{\mathbb{R}}(i h, e - f, i (e + f)) = \mathfrak{su}(2)`, and
+$`H_{\tau}(e, e) = B(e, f) = 4`, $`H_{\tau}(h, h) = B(h, h) = 8`. The complex-linear Chevalley
+involution is not a conjugation in this sense: its fixed points form a complex subalgebra, and
+$`-B(x, \omega y)` is bilinear rather than Hermitian.
 
 ## Main definitions
 
-* `TauCeti.IsLieConjugation`: a bracket-preserving conjugate-linear involution.
-* `TauCeti.IsLieConjugation.realForm`: its fixed points, a real Lie subalgebra.
-* `TauCeti.IsLieConjugation.complexBasis`: a real basis of the real form, as a complex basis.
-* `TauCeti.IsLieConjugation.complexificationEquiv`: real-form descent `ℂ ⊗[ℝ] 𝔲 ≃ₗ⁅ℂ⁆ L`.
-* `LinearMap.killingHermitianForm`: the Hermitian form `H_τ(x, y) = -B(x, τ y)`.
-* `TauCeti.IsCompactConjugation`: a conjugation with positive definite `H_τ`.
-* `TauCeti.complexificationRealFormEquiv`: a real Lie algebra `L₀` is the real form of
-  `ℂ ⊗[ℝ] L₀` fixed by `tmulConj`.
+* {forward}`TauCeti.IsLieConjugation`: a bracket-preserving conjugate-linear involution.
+* {forward}`TauCeti.IsLieConjugation.realForm`: its fixed points, a real Lie subalgebra.
+* {forward}`TauCeti.IsLieConjugation.complexBasis`: a real basis of the real form, as a complex
+  basis.
+* {forward}`TauCeti.IsLieConjugation.complexificationEquiv`: real-form descent
+  $`\mathbb{C} \otimes_{\mathbb{R}} \mathfrak{u} \simeq_{\mathrm{Lie}, \mathbb{C}} L`.
+* {forward}`LinearMap.killingHermitianForm`: the Hermitian form $`H_{\tau}(x, y) = -B(x, \tau y)`.
+* {forward}`TauCeti.IsCompactConjugation`: a conjugation with positive definite $`H_{\tau}`.
+* {forward}`TauCeti.complexificationRealFormEquiv`: a real Lie algebra $`L_0` is the real form of
+  $`\mathbb{C} \otimes_{\mathbb{R}} L_0` fixed by
+  {forward_lean (ns := TauCeti.IsCompactConjugation)}`tmulConj`.
 
 ## Main results
 
-* `TauCeti.IsLieConjugation.killingForm_map`: `B(τ x, τ y) = conj B(x, y)`.
-* `TauCeti.IsLieConjugation.killingHermitianForm_conj_symm`: `H_τ(y, x) = conj H_τ(x, y)`, and
-  `TauCeti.IsLieConjugation.killingHermitianForm_lie_left`: `H_τ(⁅z, x⁆, y) = -H_τ(x, ⁅τ z, y⁆)`.
-* `TauCeti.IsLieConjugation.killingHermitianForm_comp_apply_left`: for conjugations `σ` and `τ`,
-  `στ` is self-adjoint for `H_τ`.
-* `TauCeti.IsLieConjugation.comp_map_lie`: for conjugations `σ` and `τ`, `στ` preserves
-  brackets.
-* `TauCeti.IsLieConjugation.killingForm_realForm`: the Killing form of the real form is the
-  restriction of the Killing form of `L`.
-* `TauCeti.IsCompactConjugation.killingForm_realForm_neg`: `B(X, τ X) < 0` for `X ≠ 0` with `X`
-  and `τ X` in a real form `Fix σ`, and its case `σ = τ`,
-  `TauCeti.IsCompactConjugation.killingForm_realForm_self_neg`: the Killing form of a compact real
-  form is negative definite.
-* `Module.Basis.isLieConjugation_coordConj`: the conjugation of the coordinates in a basis with
-  real structure constants is a conjugation of Lie algebras.
-* `TauCeti.IsCompactConjugation.isKilling` and `TauCeti.IsCompactConjugation.finiteDimensional`:
-  a complex Lie algebra with a compact conjugation is finite-dimensional with nondegenerate Killing
-  form.
-* `TauCeti.IsLieConjugation.conjSemilinear` and `TauCeti.IsCompactConjugation.conjSemilinear`: the
-  conjugate of a (compact) conjugation by a Lie automorphism is a (compact) conjugation.
-* `TauCeti.isLieConjugation_tmulConj`: the conjugation of a complexification `ℂ ⊗[ℝ] L₀` is a
-  conjugation of Lie algebras.
+* {forward}`TauCeti.IsLieConjugation.killingForm_map`:
+  $`B(\tau x, \tau y) = \operatorname{conj} B(x, y)`.
+* {forward}`TauCeti.IsLieConjugation.killingHermitianForm_conj_symm`:
+  $`H_{\tau}(y, x) = \operatorname{conj} H_{\tau}(x, y)`, and
+  {forward}`TauCeti.IsLieConjugation.killingHermitianForm_lie_left`:
+  $`H_{\tau}([z, x], y) = -H_{\tau}(x, [\tau z, y])`.
+* {forward}`TauCeti.IsLieConjugation.killingHermitianForm_comp_apply_left`: for conjugations
+  $`\sigma` and $`\tau`, $`\sigma\tau` is self-adjoint for $`H_{\tau}`.
+* {forward}`TauCeti.IsLieConjugation.comp_map_lie`: for conjugations $`\sigma` and $`\tau`,
+  $`\sigma\tau` preserves brackets.
+* {forward}`TauCeti.IsLieConjugation.killingForm_realForm`: the Killing form of the real form is the
+  restriction of the Killing form of $`L`.
+* {forward}`TauCeti.IsCompactConjugation.killingForm_realForm_neg`: $`B(X, \tau X) < 0` for
+  $`X \ne 0` with $`X` and $`\tau X` in a real form $`\operatorname{Fix} \sigma`, and its case
+  $`\sigma = \tau`, {forward}`TauCeti.IsCompactConjugation.killingForm_realForm_self_neg`: the
+  Killing form of a compact real form is negative definite.
+* {forward}`Module.Basis.isLieConjugation_coordConj`: the conjugation of the coordinates in a basis
+  with real structure constants is a conjugation of Lie algebras.
+* {forward}`TauCeti.IsCompactConjugation.isKilling` and
+  {forward}`TauCeti.IsCompactConjugation.finiteDimensional`: a complex Lie algebra with a compact
+  conjugation is finite-dimensional with nondegenerate Killing form.
+* {forward}`TauCeti.IsLieConjugation.conjSemilinear` and
+  {forward}`TauCeti.IsCompactConjugation.conjSemilinear`: the conjugate of a (compact) conjugation
+  by a Lie automorphism is a (compact) conjugation.
+* {forward}`TauCeti.isLieConjugation_tmulConj`: the conjugation of a complexification
+  $`\mathbb{C} \otimes_{\mathbb{R}} L_0` is a conjugation of Lie algebras.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, 2nd ed., Birkhäuser, 2002, Sections I.8
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, 2nd ed., Birkhäuser, 2002, Sections I.8
   and VI.1.
-* S. Helgason, *Differential Geometry, Lie Groups, and Symmetric Spaces*, Academic Press, 1978,
+* S. Helgason, _Differential Geometry, Lie Groups, and Symmetric Spaces_, Academic Press, 1978,
   Chapter III, Section 6.
 -/
 
@@ -98,13 +113,14 @@ namespace LinearMap
 
 variable {L : Type*} [LieRing L] [LieAlgebra ℂ L]
 
-/-- The **Hermitian Killing form** `H_τ(x, y) = -B(x, τ y)` of a conjugate-linear map `τ`, with
-`B` the Killing form: a sesquilinear form, linear in `x` and conjugate-linear in `y`. -/
+/-- The *Hermitian Killing form* $`H_{\tau}(x, y) = -B(x, \tau y)` of a conjugate-linear map
+{lean}`τ`, with $`B` the Killing form: a sesquilinear form, linear in $`x` and conjugate-linear in
+$`y`. -/
 noncomputable def killingHermitianForm (τ : L →ₛₗ[starRingEnd ℂ] L) :
     L →ₗ[ℂ] L →ₛₗ[starRingEnd ℂ] ℂ :=
   -(killingForm ℂ L).compl₂ τ
 
-/-- The defining formula `H_τ(x, y) = -B(x, τ y)` of the Hermitian Killing form. -/
+/-- The defining formula $`H_{\tau}(x, y) = -B(x, \tau y)` of the Hermitian Killing form. -/
 theorem killingHermitianForm_def (τ : L →ₛₗ[starRingEnd ℂ] L) (x y : L) :
     τ.killingHermitianForm x y = -killingForm ℂ L x (τ y) :=
   (rfl)
@@ -115,15 +131,15 @@ namespace TauCeti
 
 variable {L : Type*} [LieRing L] [LieAlgebra ℂ L]
 
-/-- A *conjugation* of a complex Lie algebra: a conjugate-linear map `τ` preserving brackets with
-`τ ∘ τ = id`. -/
+/-- A _conjugation_ of a complex Lie algebra: a conjugate-linear map {lean}`τ` preserving brackets
+with $`\tau \circ \tau = id`. -/
 structure IsLieConjugation (τ : L →ₛₗ[starRingEnd ℂ] L) : Prop where
-  /-- `τ` preserves brackets. -/
+  /-- {lean}`τ` preserves brackets. -/
   map_lie (x y : L) : τ ⁅x, y⁆ = ⁅τ x, τ y⁆
-  /-- `τ` is an involution. -/
+  /-- {lean}`τ` is an involution. -/
   involutive : Function.Involutive τ
 
-/-- A *compact conjugation*: a conjugation whose Hermitian Killing form `-B(x, τ y)` is positive
+/-- A _compact conjugation_: a conjugation whose Hermitian Killing form $`-B(x, \tau y)` is positive
 definite. Its fixed points form a compact real form. -/
 structure IsCompactConjugation (τ : L →ₛₗ[starRingEnd ℂ] L) : Prop extends IsLieConjugation τ where
   /-- The Hermitian Killing form is positive definite. -/
@@ -138,13 +154,14 @@ variable {τ : L →ₛₗ[starRingEnd ℂ] L}
 theorem apply_apply (hτ : IsLieConjugation τ) (x : L) : τ (τ x) = x :=
   hτ.involutive x
 
-/-- `ad (τ x) = τ ∘ ad x ∘ τ`. -/
+/-- {lean}`LieAlgebra.ad ℂ L (τ x) = (τ.comp (LieAlgebra.ad ℂ L x)).comp τ`. -/
 theorem ad_map (hτ : IsLieConjugation τ) (x : L) :
     LieAlgebra.ad ℂ L (τ x) = (τ.comp (LieAlgebra.ad ℂ L x)).comp τ := by
   ext y
   simp [hτ.map_lie, hτ.apply_apply]
 
-/-- **A conjugation conjugates the Killing form**: `B(τ x, τ y) = conj B(x, y)`. -/
+/-- *A conjugation conjugates the Killing form*: $`B(\tau x, \tau y) = \operatorname{conj} B(x, y)`.
+-/
 theorem killingForm_map (hτ : IsLieConjugation τ) (x y : L) :
     killingForm ℂ L (τ x) (τ y) = star (killingForm ℂ L x y) := by
   rw [killingForm_apply_apply, killingForm_apply_apply, hτ.ad_map, hτ.ad_map,
@@ -155,7 +172,7 @@ theorem killingForm_map (hτ : IsLieConjugation τ) (x y : L) :
 
 variable [LieAlgebra ℝ L] [IsScalarTower ℝ ℂ L]
 
-/-- The **real form** of a conjugation `τ`: the real Lie subalgebra of its fixed points. -/
+/-- The *real form* of a conjugation {lean}`τ`: the real Lie subalgebra of its fixed points. -/
 def realForm (hτ : IsLieConjugation τ) : LieSubalgebra ℝ L where
   carrier := {x | τ x = x}
   add_mem' {x y} hx hy := by
@@ -171,40 +188,43 @@ def realForm (hτ : IsLieConjugation τ) : LieSubalgebra ℝ L where
 
 variable (hτ : IsLieConjugation τ)
 
-/-- Membership in the real form is being fixed by `τ`. -/
+/-- Membership in the real form is being fixed by {lean}`τ`. -/
 @[simp]
 theorem mem_realForm {x : L} : x ∈ hτ.realForm ↔ τ x = x :=
   Iff.rfl
 
-/-- `τ` fixes the elements of its real form. -/
+/-- {lean}`τ` fixes the elements of its real form. -/
 @[simp]
 theorem apply_coe_realForm (x : hτ.realForm) : τ x = x :=
   x.property
 
-/-- The inclusion of the real form exhibits `L` as its complexification: an instance of real-form
-descent for the conjugation `τ` (`LinearMap.isBaseChange_complex_of_conj`). -/
+/-- The inclusion of the real form exhibits {lean}`L` as its complexification: an instance of
+real-form descent for the conjugation {lean}`τ` ({name}`LinearMap.isBaseChange_complex_of_conj`). -/
 theorem isBaseChange_incl : IsBaseChange ℂ (hτ.realForm.incl : hτ.realForm →ₗ[ℝ] L) :=
   (hτ.realForm.incl : hτ.realForm →ₗ[ℝ] L).isBaseChange_complex_of_conj hτ.involutive
     Subtype.val_injective (fun x ↦ hτ.apply_coe_realForm x) fun v hv ↦ ⟨⟨v, hv⟩, rfl⟩
 
-/-- **Real-form descent**: the inclusion of the real form induces an isomorphism
-`ℂ ⊗[ℝ] 𝔲 ≃ₗ⁅ℂ⁆ L` of complex Lie algebras. -/
+/-- *Real-form descent*: the inclusion of the real form induces an isomorphism
+$`\mathbb{C} \otimes_{\mathbb{R}} \mathfrak{u} \simeq_{\mathrm{Lie}, \mathbb{C}} L` of complex Lie
+algebras. -/
 noncomputable def complexificationEquiv : ℂ ⊗[ℝ] hτ.realForm ≃ₗ⁅ℂ⁆ L :=
   hτ.isBaseChange_incl.lieEquiv
 
-/-- Real-form descent sends `c ⊗ y` to `c • y`. -/
+/-- Real-form descent sends $`c \otimes y` to $`c \cdot y`. -/
 @[simp]
 theorem complexificationEquiv_tmul (c : ℂ) (y : hτ.realForm) :
     hτ.complexificationEquiv (c ⊗ₜ y) = c • (y : L) := by
   rw [complexificationEquiv, IsBaseChange.lieEquiv_tmul, LieSubalgebra.coe_incl]
 
-/-- The inverse of real-form descent sends an element `y` of the real form to `1 ⊗ y`. -/
+/-- The inverse of real-form descent sends an element {lean}`y` of the real form to $`1 \otimes y`.
+-/
 @[simp]
 theorem complexificationEquiv_symm_coe (y : hτ.realForm) :
     hτ.complexificationEquiv.symm y = 1 ⊗ₜ y := by
   rw [LieEquiv.symm_apply_eq, complexificationEquiv_tmul, one_smul]
 
-/-- Real-form descent intertwines the conjugation of `ℂ ⊗[ℝ] 𝔲` with `τ`. -/
+/-- Real-form descent intertwines the conjugation of $`\mathbb{C} \otimes_{\mathbb{R}} \mathfrak{u}`
+with {lean}`τ`. -/
 @[simp]
 theorem complexificationEquiv_tmulConj (u : ℂ ⊗[ℝ] hτ.realForm) :
     hτ.complexificationEquiv (tmulConj hτ.realForm u) = τ (hτ.complexificationEquiv u) := by
@@ -212,7 +232,7 @@ theorem complexificationEquiv_tmulConj (u : ℂ ⊗[ℝ] hτ.realForm) :
   | tmul c y => simp [tmulConj_tmul]
   | add u v hu hv => rw [map_add, map_add, hu, hv, map_add, map_add]
 
-/-- **A real basis of the real form is a complex basis of `L`**, through real-form descent. -/
+/-- *A real basis of the real form is a complex basis of {lean}`L`*, through real-form descent. -/
 noncomputable def complexBasis {ι : Type*} (b : Module.Basis ι ℝ hτ.realForm) :
     Module.Basis ι ℂ L :=
   hτ.isBaseChange_incl.basis b
@@ -224,7 +244,7 @@ variable {ι : Type*} (b : Module.Basis ι ℝ hτ.realForm)
 theorem complexBasis_apply (i : ι) : hτ.complexBasis b i = b i :=
   hτ.isBaseChange_incl.basis_apply b i
 
-/-- `τ` fixes the complex basis built from a basis of the real form. -/
+/-- {lean}`τ` fixes the complex basis built from a basis of the real form. -/
 theorem apply_complexBasis (i : ι) : τ (hτ.complexBasis b i) = hτ.complexBasis b i := by
   rw [complexBasis_apply, apply_coe_realForm]
 
@@ -234,19 +254,21 @@ theorem complexBasis_repr_coe (y : hτ.realForm) (i : ι) :
     (hτ.complexBasis b).repr y i = (b.repr y i : ℂ) :=
   hτ.isBaseChange_incl.basis_repr_comp_apply b y i
 
-/-- `τ` is the conjugation of the coordinates in the complex basis built from a basis of the real
-form. -/
+/-- {lean}`τ` is the conjugation of the coordinates in the complex basis built from a basis of the
+real form. -/
 theorem eq_coordConj_complexBasis : τ = (hτ.complexBasis b).coordConj.toLinearMap :=
   (hτ.complexBasis b).eq_coordConj_of_forall_map_eq τ (hτ.apply_complexBasis b)
 
-/-- `τ` conjugates the coordinates in the complex basis built from a basis of the real form. -/
+/-- {lean}`τ` conjugates the coordinates in the complex basis built from a basis of the real form.
+-/
 @[simp]
 theorem complexBasis_repr_map (x : L) (i : ι) :
     (hτ.complexBasis b).repr (τ x) i = star ((hτ.complexBasis b).repr x i) :=
   (hτ.complexBasis b).repr_map_of_forall_map_eq τ (hτ.apply_complexBasis b) x i
 
-/-- **The Killing form of the real form is the restriction of the Killing form of `L`.** In a
-real basis of `𝔲` the matrix of `ad X ∘ ad Y` for `X, Y ∈ 𝔲` is the same over `ℝ` and over `ℂ`. -/
+/-- *The Killing form of the real form is the restriction of the Killing form of {lean}`L`.* In a
+real basis of $`\mathfrak{u}` the matrix of $`ad X \circ ad Y` for $`X, Y \in \mathfrak{u}` is the
+same over $`\mathbb{R}` and over $`\mathbb{C}`. -/
 theorem killingForm_realForm (x y : hτ.realForm) :
     (killingForm ℝ hτ.realForm x y : ℂ) = killingForm ℂ L x y := by
   by_cases hfin : ¬FiniteDimensional ℝ hτ.realForm
@@ -271,28 +293,30 @@ end IsLieConjugation
 
 variable {τ : L →ₛₗ[starRingEnd ℂ] L}
 
-/-- **The Hermitian Killing form of a conjugation is Hermitian**: `H_τ(y, x) = conj H_τ(x, y)`. -/
+/-- *The Hermitian Killing form of a conjugation is Hermitian*:
+$`H_{\tau}(y, x) = \operatorname{conj} H_{\tau}(x, y)`. -/
 theorem IsLieConjugation.killingHermitianForm_conj_symm (hτ : IsLieConjugation τ) (x y : L) :
     τ.killingHermitianForm y x = star (τ.killingHermitianForm x y) := by
   rw [LinearMap.killingHermitianForm_def, LinearMap.killingHermitianForm_def, star_neg,
     ← hτ.killingForm_map, hτ.apply_apply, LieModule.traceForm_comm]
 
-/-- A conjugation conjugates its Hermitian Killing form: `H_τ(τ x, τ y) = conj H_τ(x, y)`. -/
+/-- A conjugation conjugates its Hermitian Killing form:
+$`H_{\tau}(\tau x, \tau y) = \operatorname{conj} H_{\tau}(x, y)`. -/
 theorem IsLieConjugation.killingHermitianForm_map (hτ : IsLieConjugation τ) (x y : L) :
     τ.killingHermitianForm (τ x) (τ y) = star (τ.killingHermitianForm x y) := by
   rw [LinearMap.killingHermitianForm_def, LinearMap.killingHermitianForm_def, hτ.killingForm_map,
     star_neg]
 
-/-- **Invariance of the Hermitian Killing form**: `ad z` is adjoint to `-ad (τ z)`, that is
-`H_τ(⁅z, x⁆, y) = -H_τ(x, ⁅τ z, y⁆)`. -/
+/-- *Invariance of the Hermitian Killing form*: $`\operatorname{ad}(z)` is adjoint to
+$`-\operatorname{ad}(\tau z)`, that is $`H_{\tau}([z, x], y) = -H_{\tau}(x, [\tau z, y])`. -/
 theorem IsLieConjugation.killingHermitianForm_lie_left (hτ : IsLieConjugation τ) (z x y : L) :
     τ.killingHermitianForm ⁅z, x⁆ y = -τ.killingHermitianForm x ⁅τ z, y⁆ := by
   rw [LinearMap.killingHermitianForm_def, LinearMap.killingHermitianForm_def, hτ.map_lie,
     hτ.apply_apply, neg_neg, ← lie_skew, map_neg, LinearMap.neg_apply, neg_neg,
     LieModule.traceForm_apply_lie_apply]
 
-/-- **`στ` is self-adjoint for the Hermitian Killing form of `τ`**:
-`H_τ(στ x, y) = H_τ(x, στ y)`. -/
+/-- *$`\sigma\tau` is self-adjoint for the Hermitian Killing form of {lean}`τ`*:
+$`H_{\tau}(\sigma\tau x, y) = H_{\tau}(x, \sigma\tau y)`. -/
 theorem IsLieConjugation.killingHermitianForm_comp_apply_left {σ : L →ₛₗ[starRingEnd ℂ] L}
     (hσ : IsLieConjugation σ) (hτ : IsLieConjugation τ) (x y : L) :
     τ.killingHermitianForm ((σ ∘ₛₗ τ : L →ₗ[ℂ] L) x) y =
@@ -304,7 +328,7 @@ theorem IsLieConjugation.killingHermitianForm_comp_apply_left {σ : L →ₛₗ[
   rw [hτ.apply_apply] at h2
   rw [LinearMap.killingHermitianForm_def, LinearMap.killingHermitianForm_def, h1, h2, star_star]
 
-/-- The composite `στ` of two conjugations preserves brackets. -/
+/-- The composite $`\sigma\tau` of two conjugations preserves brackets. -/
 theorem IsLieConjugation.comp_map_lie {σ : L →ₛₗ[starRingEnd ℂ] L} (hσ : IsLieConjugation σ)
     (hτ : IsLieConjugation τ) (x y : L) :
     (σ ∘ₛₗ τ : L →ₗ[ℂ] L) ⁅x, y⁆ = ⁅(σ ∘ₛₗ τ : L →ₗ[ℂ] L) x, (σ ∘ₛₗ τ : L →ₗ[ℂ] L) y⁆ := by
@@ -329,13 +353,13 @@ theorem killingHermitianForm_self_nonneg (x : L) : 0 ≤ τ.killingHermitianForm
   · simp
   · exact (hτ.pos x hx).le
 
-/-- The Hermitian Killing form of a compact conjugation vanishes at `(x, x)` only for `x = 0`. -/
+/-- The Hermitian Killing form of a compact conjugation vanishes at $`(x, x)` only for $`x = 0`. -/
 @[simp]
 theorem killingHermitianForm_self_eq_zero {x : L} : τ.killingHermitianForm x x = 0 ↔ x = 0 :=
   ⟨fun h ↦ by_contra fun hx ↦ (hτ.pos x hx).ne' h, fun h ↦ by simp [h]⟩
 
-/-- **The Killing form of a complex Lie algebra with a compact conjugation is nondegenerate**: if
-`B(y, x) = 0` for all `y`, then `H_τ(x, x) = -B(τ x, x) = 0`, so `x = 0`. -/
+/-- *The Killing form of a complex Lie algebra with a compact conjugation is nondegenerate*: if
+$`B(y, x) = 0` for all $`y`, then $`H_{\tau}(x, x) = -B(\tau x, x) = 0`, so $`x = 0`. -/
 theorem isKilling : LieAlgebra.IsKilling ℂ L where
   killingCompl_top_eq_bot := by
     refine eq_bot_iff.mpr fun x hx ↦ ?_
@@ -344,9 +368,9 @@ theorem isKilling : LieAlgebra.IsKilling ℂ L where
       LinearMap.killingHermitianForm_def, LieModule.traceForm_comm,
       hx (τ x) (LieSubmodule.mem_top _), neg_zero]
 
-/-- **A complex Lie algebra with a compact conjugation is finite-dimensional**, since its Killing
-form is nondegenerate (`isKilling`) and a Lie algebra with nondegenerate Killing form is finite
-(`TauCeti.finite_of_isKilling`). -/
+/-- *A complex Lie algebra with a compact conjugation is finite-dimensional*, since its Killing form
+is nondegenerate ({name}`isKilling`) and a Lie algebra with nondegenerate Killing form is finite
+({name}`TauCeti.finite_of_isKilling`). -/
 theorem finiteDimensional : FiniteDimensional ℂ L :=
   have := hτ.isKilling
   finite_of_isKilling (R := ℂ) (L := L)
@@ -356,9 +380,9 @@ end Complex
 variable [LieAlgebra ℝ L] [IsScalarTower ℝ ℂ L] (hτ : IsCompactConjugation τ)
 
 include hτ in
-/-- **The Killing form of a real form against a compact conjugation is negative.** For a
-conjugation `σ` and `X ≠ 0`, `Y` in the real form `Fix σ` with `Y = τ X`,
-`B(X, Y) = B(X, τ X) = -H_τ(X, X) < 0`. -/
+/-- *The Killing form of a real form against a compact conjugation is negative.* For a conjugation
+{lean}`σ` and $`X \ne 0`, $`Y` in the real form $`\operatorname{Fix} \sigma` with $`Y = \tau X`,
+$`B(X, Y) = B(X, \tau X) = -H_{\tau}(X, X) < 0`. -/
 theorem killingForm_realForm_neg {σ : L →ₛₗ[starRingEnd ℂ] L} (hσ : IsLieConjugation σ)
     {x y : hσ.realForm} (hy : (y : L) = τ x) (hx : x ≠ 0) :
     killingForm ℝ hσ.realForm x y < 0 := by
@@ -367,8 +391,8 @@ theorem killingForm_realForm_neg {σ : L →ₛₗ[starRingEnd ℂ] L} (hσ : Is
     Complex.zero_lt_real] at hpos
   linarith
 
-/-- **The Killing form of a compact real form is negative definite.** For `X` in the real form,
-`B(X, X) = -H_τ(X, X)`, and `H_τ` is positive definite. -/
+/-- *The Killing form of a compact real form is negative definite.* For $`X` in the real form,
+$`B(X, X) = -H_{\tau}(X, X)`, and $`H_{\tau}` is positive definite. -/
 theorem killingForm_realForm_self_neg (x : hτ.realForm) (hx : x ≠ 0) :
     killingForm ℝ hτ.realForm x x < 0 :=
   hτ.killingForm_realForm_neg hτ.toIsLieConjugation (hτ.apply_coe_realForm x).symm hx
@@ -385,8 +409,8 @@ theorem IsLieConjugation.conjSemilinear (hτ : IsLieConjugation τ) (φ : L ≃�
     rw [LieEquiv.map_lie, hτ.map_lie, LieEquiv.map_lie]
   involutive x := by simp [hτ.apply_apply]
 
-/-- The Hermitian Killing form of a conjugate `φ τ φ⁻¹` is the pullback of that of `τ` along
-`φ⁻¹`. -/
+/-- The Hermitian Killing form of a conjugate $`\varphi \tau \varphi^{-1}` is the pullback of that
+of {lean}`τ` along $`\varphi^{-1}`. -/
 theorem _root_.LinearMap.killingHermitianForm_conjSemilinear (τ : L →ₛₗ[starRingEnd ℂ] L)
     (φ : L ≃ₗ⁅ℂ⁆ L) (x y : L) :
     (φ.conjSemilinear τ).killingHermitianForm x y =
@@ -395,7 +419,7 @@ theorem _root_.LinearMap.killingHermitianForm_conjSemilinear (τ : L →ₛₗ[s
     LieEquiv.conjSemilinear_apply, ← LieAlgebra.killingForm_of_equiv_apply φ.symm,
     LieEquiv.symm_apply_apply]
 
-/-- **The conjugate of a compact conjugation by a Lie automorphism is a compact conjugation.** -/
+/-- *The conjugate of a compact conjugation by a Lie automorphism is a compact conjugation.* -/
 theorem IsCompactConjugation.conjSemilinear (hτ : IsCompactConjugation τ) (φ : L ≃ₗ⁅ℂ⁆ L) :
     IsCompactConjugation (φ.conjSemilinear τ) where
   toIsLieConjugation := hτ.toIsLieConjugation.conjSemilinear φ
@@ -409,8 +433,8 @@ section Complexification
 
 variable (L₀ : Type*) [LieRing L₀] [LieAlgebra ℝ L₀]
 
-/-- **The conjugation `tmulConj` of the complexification `ℂ ⊗[ℝ] L₀` is a conjugation of Lie
-algebras.** -/
+/-- *The conjugation {name}`tmulConj` of the complexification $`\mathbb{C} \otimes_{\mathbb{R}} L_0`
+is a conjugation of Lie algebras.* -/
 theorem isLieConjugation_tmulConj : IsLieConjugation (tmulConj L₀) where
   map_lie u v := by
     induction u with
@@ -423,8 +447,8 @@ theorem isLieConjugation_tmulConj : IsLieConjugation (tmulConj L₀) where
           LieAlgebra.ExtendScalars.bracket_tmul, map_mul]
   involutive := tmulConj_involutive L₀
 
-/-- **A real Lie algebra is the real form of its complexification fixed by `tmulConj`**, through
-`x ↦ 1 ⊗ x`, with inverse the real part. -/
+/-- *A real Lie algebra is the real form of its complexification fixed by {name}`tmulConj`*, through
+$`x \mapsto 1 \otimes x`, with inverse the real part. -/
 noncomputable def complexificationRealFormEquiv :
     L₀ ≃ₗ⁅ℝ⁆ (isLieConjugation_tmulConj L₀).realForm where
   toFun x := ⟨complexificationRealPointsEquiv L₀ x, map_coe_realPoints _⟩
@@ -443,8 +467,8 @@ noncomputable def complexificationRealFormEquiv :
   right_inv u := Subtype.ext <| by
     simp only [LinearEquiv.apply_symm_apply]
 
-/-- The identification of a real Lie algebra with the real form of its complexification sends `x`
-to `1 ⊗ x`. -/
+/-- The identification of a real Lie algebra with the real form of its complexification sends
+{lean}`x` to $`1 \otimes x`. -/
 @[simp]
 theorem coe_complexificationRealFormEquiv_apply (x : L₀) :
     (complexificationRealFormEquiv L₀ x : ℂ ⊗[ℝ] L₀) = 1 ⊗ₜ x :=
@@ -465,8 +489,8 @@ namespace Module.Basis
 
 variable {L ι : Type*} [LieRing L] [LieAlgebra ℂ L] (c : Module.Basis ι ℂ L)
 
-/-- **The conjugation of the coordinates in a basis with real structure constants preserves
-brackets.** -/
+/-- *The conjugation of the coordinates in a basis with real structure constants preserves
+brackets.* -/
 theorem isLieConjugation_coordConj (h : ∀ i j, c.coordConj ⁅c i, c j⁆ = ⁅c i, c j⁆) :
     TauCeti.IsLieConjugation c.coordConj.toLinearMap where
   map_lie x y := by

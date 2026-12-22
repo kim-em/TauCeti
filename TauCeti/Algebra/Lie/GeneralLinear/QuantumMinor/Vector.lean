@@ -9,21 +9,28 @@ public import TauCeti.Algebra.Lie.GeneralLinear.QuantumMinor.Commutator
 import Mathlib.GroupTheory.Perm.Fin
 import TauCeti.Algebra.Lie.GeneralLinear.QuantumMinor.FirstBorder
 import TauCeti.Data.Fin.Tuple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vector commutators of quantum minors
 
-For a vector operator `y` (so `⁅E i j, y k⁆ = if i = k then -y j else 0`), this file computes
-`⁅y c, Δ_ab(u)⁆` for a quantum minor `Δ_ab(u)` as the sum, over the rows `i` with `a i = c`, of
-the signed row cofactors at the same parameter `u`, each multiplied by the vector on the left
-(`lie_vector_quantumMinor`). For the full quantum determinant `Δ(u)` this gives
-`Δ(u) * y c = y c * Δ(u) - ∑ j, ± y j * Δ_{c,j}(u)` (`quantumMinor_id_mul_vector`). These
+For a vector operator $`y` (so
+$`[E(i, j), y(k)] = \text{if } i = k \text{ then } -y(j) \text{ else } 0`), this file computes
+$`[y(c), \Delta_{ab}(u)]` for a quantum minor $`\Delta_{ab}(u)` as the sum, over the rows $`i` with
+$`a(i) = c`, of the signed row cofactors at the same parameter $`u`, each multiplied by the vector
+on the left ({forward (full := Matrix.lie_vector_quantumMinor)}`lie_vector_quantumMinor`). For the
+full quantum determinant $`\Delta(u)` this gives
+$`\Delta(u) \, y(c) = y(c) \, \Delta(u) - \sum_j \pm\, y(j) \, \Delta_{c,j}(u)`
+({forward (full := Matrix.quantumMinor_id_mul_vector)}`quantumMinor_id_mul_vector`). These
 identities move vector components across quantum (Capelli) determinants in spectral-shift
-computations. In a signed cofactor contraction, moving the vector to the right lowers the
-cofactor parameter by one (`sum_vector_mul_quantumMinor_eq`).
+computations. In a signed cofactor contraction, moving the vector to the right lowers the cofactor
+parameter by one
+({forward (full := Matrix.sum_vector_mul_quantumMinor_eq)}`sum_vector_mul_quantumMinor_eq`).
 
 The full determinant formula and the cofactor movement identity are L. Alpöge's
-`Formalism.FourierDecayAlt.Qr.DetVec` and `PI.MoveVec` in the formalization of the Riemann
+determinant–vector lemma and vector-movement lemma in the formalization of the Riemann
 hypothesis for Dirichlet L-functions.
 -/
 

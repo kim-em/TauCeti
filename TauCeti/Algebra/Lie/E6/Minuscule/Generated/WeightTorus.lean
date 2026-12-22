@@ -10,6 +10,9 @@ import TauCeti.Algebra.Lie.E6.Minuscule.Generated.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.Torus.Basic
 import TauCeti.Algebra.AlgebraicGroup.Hopf.KernelPoints
 import TauCeti.Algebra.Lie.E6.Minuscule.WeightTorus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The closed weight torus of the generated E₆ minuscule subgroup
@@ -25,20 +28,20 @@ carrier or with the pinned simply connected E₆ group.
 
 ## Main declarations
 
-* `TauCeti.E6Minuscule.Generated.weightTorusDefiningIdeal`: the intrinsic closed torus.
-* `TauCeti.E6Minuscule.Generated.weightTorusCoordinateIso`: its rank-six split coordinates.
-* `TauCeti.E6Minuscule.Generated.carrierDefiningIdeal_le_weightTorusDefiningIdeal`:
+* {forward}`TauCeti.E6Minuscule.Generated.weightTorusDefiningIdeal`: the intrinsic closed torus.
+* {forward}`TauCeti.E6Minuscule.Generated.weightTorusCoordinateIso`: its rank-six split coordinates.
+* {forward}`TauCeti.E6Minuscule.Generated.carrierDefiningIdeal_le_weightTorusDefiningIdeal`:
   containment in the generated positive subgroup.
-* `TauCeti.E6Minuscule.Generated.map_baseChange_weightTorusDefiningIdeal`:
+* {forward}`TauCeti.E6Minuscule.Generated.map_baseChange_weightTorusDefiningIdeal`:
   compatibility with free scalar extension.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 3 and 17.
-* The construction adapts `TauCeti.Algebra.Lie.E7.Minuscule.Generated.WeightTorus`, using the
-  existing generator lifts and the integral-carrier torus comparison in
-  `TauCeti.Algebra.Lie.E6.Minuscule.WeightTorus`. The generator-lift base-change argument follows
-  the E₆ generated positive-subgroup comparison.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 3 and 17.
+* The construction adapts {module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Generated.WeightTorus`,
+  using the existing generator lifts and the integral-carrier torus comparison in
+  {module}`TauCeti.Algebra.Lie.E6.Minuscule.WeightTorus`. The generator-lift base-change argument
+  follows the E₆ generated positive-subgroup comparison.
 -/
 
 public section
@@ -135,8 +138,8 @@ theorem pointsMulEquiv_mapPointsFunctor_generatedCoordinateLift_torus
   exact (congrArg (GeneralLinear.pointsMulEquiv 27) (hg.symm.trans hs)).trans
     (E6Minuscule.pointsMulEquiv_mapPointsFunctor_weightTorusToBaseChangeCoordinateMap R A q)
 
-/-- The closed generated torus maps to precisely the named weight-torus matrices in `GL₂₇`.
-The value algebra need not be reduced or a field. -/
+/-- The closed generated torus maps to precisely the named weight-torus matrices in
+$`\operatorname{GL}_{27}`. The value algebra need not be reduced or a field. -/
 theorem map_quotientPointsSubgroup_weightTorusDefiningIdeal (A : CommAlgCat.{v} R) :
     (CommHopfAlgCat.quotientPointsSubgroup (generatedCoordinateHopfAlgebra R)
         (weightTorusDefiningIdeal R) A).map

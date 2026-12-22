@@ -12,6 +12,8 @@ import TauCeti.Algebra.Lie.GeneralLinear.QuantumMinor.Vector
 import Mathlib.Data.Fin.Parity
 import Mathlib.Tactic.NoncommRing
 
+set_option doc.verso true
+
 /-!
 # Bordered quantum Jacobi identity
 
@@ -21,9 +23,10 @@ Unlike in a commutative determinant identity, moving the operators past the cofa
 changes the spectral parameters. The correction from moving the covector past a cofactor
 is precisely the correction from moving the vector past the full determinant.
 
-This is L. Alpöge's bordered identity (`Formalism.FourierDecayAlt.Qr.AlgDet` in
-`Formalism/HermitianCurvature/StatementQr.lean` of the formalization announced in
-<https://alpo.ge/remark.pdf>). We use `Matrix.quantumComatrix_jacobi` for its unbordered form.
+This is L. Alpöge's bordered identity (the declaration Formalism.FourierDecayAlt.Qr.AlgDet in
+the file Formalism/HermitianCurvature/StatementQr.lean of the formalization announced in
+{url}`https://alpo.ge/remark.pdf`). We use {name}`Matrix.quantumComatrix_jacobi` for its unbordered
+form.
 -/
 
 public section
@@ -36,8 +39,8 @@ open scoped BigOperators
 
 variable {K A : Type*} [CommRing K] [Ring A] [Algebra K A] {n : ℕ}
 
-/-- The signed double cofactor with first deleted column `d` and first deleted row `s`.
-The second deleted column and row are `j` and `i`, in the original coordinates. The
+/-- The signed double cofactor with first deleted column {lean}`d` and first deleted row {lean}`s`.
+The second deleted column and row are {lean}`j` and {lean}`i`, in the original coordinates. The
 cofactor is zero for repeated deletions. -/
 noncomputable def quantumDoubleCofactor (E : Matrix (Fin (n + 2)) (Fin (n + 2)) A)
     (u : K) (d s j i : Fin (n + 2)) : A :=
@@ -56,7 +59,7 @@ noncomputable def quantumDoubleCofactor (E : Matrix (Fin (n + 2)) (Fin (n + 2)) 
   rcases Fin.eq_self_or_eq_succAbove s i with rfl | ⟨i, rfl⟩ <;> simp [quantumDoubleCofactor]
 
 /-- In the coordinates after the first deletion, the double cofactor is the signed minor
-obtained by deleting row `i` and column `j` of the remaining submatrix. -/
+obtained by deleting row {lean}`i` and column {lean}`j` of the remaining submatrix. -/
 @[simp] theorem quantumDoubleCofactor_succAbove (E : Matrix (Fin (n + 2)) (Fin (n + 2)) A)
     (u : K) (d s : Fin (n + 2)) (j i : Fin (n + 1)) :
     E.quantumDoubleCofactor u d s (d.succAbove j) (s.succAbove i) =
@@ -181,10 +184,10 @@ private theorem quantumComatrix_mul_covector_mul [HasUniqueDiv A]
   rw [← hc, ← hj]
   noncomm_ring
 
-/-- Bordered Jacobi with the scalar borders supported at column `d` and row `s`.
-The remaining borders are a vector operator `y` and covector operator `η`. Only the
-mixed commutators `Commute (η i) (y j)` are needed, not pairwise commutativity within
-`y` or within `η`. -/
+/-- Bordered Jacobi with the scalar borders supported at column {lean}`d` and row {lean}`s`.
+The remaining borders are a vector operator {lean}`y` and covector operator {lean}`η`. Only the
+mixed commutators {lean}`∀ i j, Commute (η i) (y j)` are needed, not pairwise commutativity within
+{lean}`y` or within {lean}`η`. -/
 theorem quantumComatrix_bordered_jacobi_single [HasUniqueDiv A]
     (E : Matrix (Fin (n + 2)) (Fin (n + 2)) A) (hE : E.HasMatrixUnitLieRelations) (u : K)
     (d s : Fin (n + 2)) (y η : Fin (n + 2) → A)
@@ -243,10 +246,10 @@ theorem quantumComatrix_bordered_jacobi_single [HasUniqueDiv A]
       simp only [hsum, mul_add, mul_sub, Finset.sum_sub_distrib, Finset.sum_add_distrib]
       abel
 
-/-- The bordered quantum Jacobi identity. The scalar borders are `x` and `ξ`, and the
-operator borders are `y` and `η`. The doubly bordered term is the signed double cofactor
-contracted against all four borders, summing over ordered pairs of deleted indices.
-The only mutual commutations required of the operator components are between `y` and `η`. -/
+/-- The bordered quantum Jacobi identity. The scalar borders are {lean}`x` and {lean}`ξ`, and the
+operator borders are {lean}`y` and {lean}`η`. The doubly bordered term is the signed double cofactor
+contracted against all four borders, summing over ordered pairs of deleted indices. The only mutual
+commutations required of the operator components are between {lean}`y` and {lean}`η`. -/
 theorem quantumComatrix_bordered_jacobi [HasUniqueDiv A]
     (E : Matrix (Fin (n + 2)) (Fin (n + 2)) A) (hE : E.HasMatrixUnitLieRelations) (u : K)
     (x ξ : Fin (n + 2) → K) (y η : Fin (n + 2) → A)

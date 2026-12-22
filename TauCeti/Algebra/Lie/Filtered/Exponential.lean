@@ -8,26 +8,36 @@ module
 public import TauCeti.Algebra.Lie.Filtered.Algebra
 public import TauCeti.Algebra.Lie.Filtered.Module
 public import TauCeti.LinearAlgebra.End.Exp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponentiating finite-order coefficient actions
 
 Each element of a positively graded Lie algebra acting by filtration-raising derivations
-exponentiates to an algebra automorphism of every finite coefficient quotient. The inverse
-is obtained by negating the Lie element. Quotient transitions intertwine these automorphisms and
-their inverses, and the action depends only on the corresponding Lie truncation. The coefficient
-algebra may be noncommutative, and the original derivations need not be nilpotent. The
-coefficient algebra must be a `ℚ`-module, `[Module ℚ A]`, to divide by factorials; the base ring
-`R` can be any commutative ring independently of this rational structure.
+exponentiates to an algebra automorphism of every finite coefficient quotient. The inverse is
+obtained by negating the Lie element. Quotient transitions intertwine these automorphisms and their
+inverses, and the action depends only on the corresponding Lie truncation. The coefficient algebra
+may be noncommutative, and the original derivations need not be nilpotent. The coefficient algebra
+must be a $`\mathbb{Q}`-module, a {name}`Module` instance of $`A` over $`\mathbb{Q}`, to divide by
+factorials; the base ring $`R` can be any commutative ring independently of this rational structure.
 
-`AlgFiltration.quotientExpLieAction` and `AlgFiltration.truncatedExpLieAction` are obtained by
-applying `Module.End.expAlgEquiv` to `AlgFiltration.quotientLieAction` and
-`AlgFiltration.truncatedLieAction`. Compatibility with quotient transitions is naturality of the
-exponential, `Module.End.map_exp`, applied to the transition map.
+{forward (full := TauCeti.AlgFiltration.quotientExpLieAction)}`AlgFiltration.quotientExpLieAction`
+and
+{forward (full := TauCeti.AlgFiltration.truncatedExpLieAction)}`AlgFiltration.truncatedExpLieAction`
+are obtained by applying {name}`Module.End.expAlgEquiv` to
+{name (full := TauCeti.AlgFiltration.quotientLieAction)}`AlgFiltration.quotientLieAction` and
+{name (full := TauCeti.AlgFiltration.truncatedLieAction)}`AlgFiltration.truncatedLieAction`.
+Compatibility with quotient transitions is naturality of the exponential,
+{name}`Module.End.map_exp`, applied to the transition map.
 
-Adapted from `Mei/Algebra/Lie/Filtered/Exponential.lean` in
+Adapted from [Mei/Algebra/Lie/Filtered/Exponential.lean][Exponential] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca` (Apache 2.0).
+[3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca][Mei-3d2e9c8] (Apache 2.0).
+
+[Exponential]: https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/Algebra/Lie/Filtered/Exponential.lean
+[Mei-3d2e9c8]: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca
 -/
 
 public section
@@ -51,7 +61,8 @@ variable [DirectSum.Decomposition ℒ]
 -- may be an arbitrary commutative ring, independently of this rational module structure.
 variable [Module ℚ A]
 
-/-- The exponential of the order-`k` coefficient representation, as an algebra automorphism. -/
+/-- The exponential of the order-{lean}`k` coefficient representation, as an algebra automorphism.
+-/
 noncomputable def quotientExpLieAction (k : ℕ) (x : L) :
     (A ⧸ F.ideal (k + 1)) ≃ₐ[R] (A ⧸ F.ideal (k + 1)) :=
   (F.quotientLieAction d ℒ k x).expAlgEquiv (F.quotientLieAction_mul d ℒ k x)
@@ -141,7 +152,7 @@ section ModuleComparison
 
 variable [Algebra ℚ R]
 
-/-- The module quotient uses rational scalars induced by `R`, as in the module exponential. -/
+/-- The module quotient uses rational scalars induced by {lean}`R`, as in the module exponential. -/
 local instance moduleQuotientRatModule (k : ℕ) : Module ℚ (A ⧸ F.toSubmodule R (k + 1)) :=
   Module.compHom _ (algebraMap ℚ R)
 

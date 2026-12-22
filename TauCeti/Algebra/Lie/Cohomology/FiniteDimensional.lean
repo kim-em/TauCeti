@@ -7,38 +7,45 @@ module
 
 public import TauCeti.Algebra.Lie.Cohomology.ChevalleyEilenberg
 public import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Chevalley–Eilenberg differential on continuous forms with trivial coefficients
 
-Let `L` be a finite-dimensional Hausdorff topological Lie algebra over a complete nontrivially
-normed field `𝕜`, and `N` a topological vector space over `𝕜`. Every alternating map on `L` is
-continuous (`AlternatingMap.toContinuousAlternatingMap`), so the Chevalley–Eilenberg differential
-`TauCeti.LieModule.Cohomology.d` with coefficients in `N`, regarded as a trivial `L`-module through
-Mathlib's type synonym `TrivialLieModule 𝕜 L N`, acts on continuous alternating forms
-`L [⋀^Fin n]→L[𝕜] N`. This is `TauCeti.LieModule.Cohomology.trivialD`. No Lie module structure on
-`N` itself is needed. Since `L` acts trivially, the differential has only bracket terms:
+Let $`L` be a finite-dimensional Hausdorff topological Lie algebra over a complete nontrivially
+normed field $`\mathbb{k}`, and $`N` a topological vector space over $`\mathbb{k}`. Every
+alternating map on $`L` is continuous ({name}`AlternatingMap.toContinuousAlternatingMap`), so the
+Chevalley–Eilenberg differential {name}`TauCeti.LieModule.Cohomology.d` with coefficients in $`N`,
+regarded as a trivial $`L`-module through Mathlib's type synonym
+{forward_lean}`TrivialLieModule 𝕜 L N`, acts on continuous alternating forms continuous alternating
+$`\mathbb{k}`-multilinear maps from $`L^n` to $`N` ({name}`ContinuousAlternatingMap`). This is
+{forward}`TauCeti.LieModule.Cohomology.trivialD`. No Lie module structure on $`N` itself is needed.
+Since $`L` acts trivially, the differential has only bracket terms:
 
-`(d ω)(x₀, …, xₙ₊₁) = ∑_{i < j} (-1)^(i + j) ω (⁅xᵢ, xⱼ⁆, x₀, …, x̂ᵢ, …, x̂ⱼ, …, xₙ₊₁)`,
+$`(d\omega)(x_0, \ldots, x_{n+1}) = \sum_{i < j} (-1)^{i + j} \omega([x_i, x_j], x_0, \ldots, \hat{x}_i, \ldots, \hat{x}_j, \ldots, x_{n+1})`,
 
 and it vanishes in degree zero.
 
 ## Main definitions
 
-* `TauCeti.LieModule.Cohomology.trivialD`: the Chevalley–Eilenberg differential with trivial
-  coefficients on continuous alternating forms.
+* {forward}`TauCeti.LieModule.Cohomology.trivialD`: the Chevalley–Eilenberg differential with
+  trivial coefficients on continuous alternating forms.
 
 ## Main results
 
-* `TauCeti.LieModule.Cohomology.trivialD_apply`: `trivialD` is `d` with coefficients in
-  `TrivialLieModule 𝕜 L N`, transported along `TrivialLieModule.equiv`.
-* `TauCeti.LieModule.Cohomology.trivialD_zero`, `TauCeti.LieModule.Cohomology.trivialD_succ_apply`:
-  the explicit formula.
-* `TauCeti.LieModule.Cohomology.trivialD_trivialD`: `trivialD` squares to zero.
+* {forward}`TauCeti.LieModule.Cohomology.trivialD_apply`:
+  {forward (full := TauCeti.LieModule.Cohomology.trivialD)}`trivialD` is $`d` with coefficients in
+  {forward_lean}`TrivialLieModule 𝕜 L N`, transported along {name}`TrivialLieModule.equiv`.
+* {forward}`TauCeti.LieModule.Cohomology.trivialD_zero`,
+  {forward}`TauCeti.LieModule.Cohomology.trivialD_succ_apply`: the explicit formula.
+* {forward}`TauCeti.LieModule.Cohomology.trivialD_trivialD`:
+  {forward (full := TauCeti.LieModule.Cohomology.trivialD)}`trivialD` squares to zero.
 
 ## References
 
-* C. Chevalley and S. Eilenberg, *Cohomology theory of Lie groups and Lie algebras*,
+* C. Chevalley and S. Eilenberg, _Cohomology theory of Lie groups and Lie algebras_,
   Trans. Amer. Math. Soc. 63 (1948), 85–124.
 -/
 
@@ -54,8 +61,9 @@ variable (𝕜 L N : Type*) [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   [AddCommGroup N] [Module 𝕜 N] [TopologicalSpace N] [IsTopologicalAddGroup N]
   [ContinuousSMul 𝕜 N]
 
-/-- The Chevalley–Eilenberg differential on continuous alternating forms on a finite-dimensional
-Lie algebra `L`, with values in `N` regarded as a trivial `L`-module (`TrivialLieModule`). -/
+/-- The Chevalley–Eilenberg differential on continuous alternating forms on a finite-dimensional Lie
+algebra {lean}`L`, with values in {lean}`N` regarded as a trivial {lean}`L`-module
+({name}`TrivialLieModule`). -/
 def trivialD (n : ℕ) : (L [⋀^Fin n]→L[𝕜] N) →ₗ[𝕜] L [⋀^Fin (n + 1)]→L[𝕜] N :=
   AlternatingMap.toContinuousAlternatingMap.toLinearMap ∘ₗ
     (TrivialLieModule.equiv 𝕜 L N).alternatingMapCongrRight.toLinearMap ∘ₗ
@@ -65,8 +73,8 @@ def trivialD (n : ℕ) : (L [⋀^Fin n]→L[𝕜] N) →ₗ[𝕜] L [⋀^Fin (n 
 
 variable {𝕜 L N}
 
-/-- `trivialD` is the Chevalley–Eilenberg differential `d` with coefficients in the trivial
-module `TrivialLieModule 𝕜 L N`, transported along `TrivialLieModule.equiv`. -/
+/-- {name}`trivialD` is the Chevalley–Eilenberg differential {name}`d` with coefficients in the
+trivial module {lean}`TrivialLieModule 𝕜 L N`, transported along {name}`TrivialLieModule.equiv`. -/
 theorem trivialD_apply {n : ℕ} (ω : L [⋀^Fin n]→L[𝕜] N) (v : Fin (n + 1) → L) :
     trivialD 𝕜 L N n ω v = TrivialLieModule.equiv 𝕜 L N (d 𝕜 L (TrivialLieModule 𝕜 L N) n
       ((TrivialLieModule.equiv 𝕜 L N).alternatingMapCongrRight.symm ω.toAlternatingMap) v) := by
@@ -80,9 +88,10 @@ theorem trivialD_zero : trivialD 𝕜 L N 0 = 0 := by
   ext ω v
   simp [trivialD_apply, trivial_lie_zero]
 
-/-- **The Chevalley–Eilenberg formula with trivial coefficients**:
-`(d ω)(x₀, …, xₙ₊₁) = ∑_{i < j} (-1)^(i + j) ω (⁅xᵢ, xⱼ⁆, …)`, where the pairs `i < j` are written
-as `(i.castSucc, j.succ)` with `i ≤ j`. -/
+/-- *The Chevalley–Eilenberg formula with trivial coefficients*:
+$`(d\omega)(x_0, \ldots, x_{n+1}) = \sum_{i < j} (-1)^{i + j} \omega([x_i, x_j], \ldots)`, where the
+pairs $`i < j` are written as {lean}`fun (i j : Fin (n + 1)) => (i.castSucc, j.succ)` with
+$`i \le j`. -/
 theorem trivialD_succ_apply {n : ℕ} (ω : L [⋀^Fin (n + 1)]→L[𝕜] N) (v : Fin (n + 2) → L) :
     trivialD 𝕜 L N (n + 1) ω v =
       ∑ i : Fin (n + 1), ∑ j ≥ i, (-1 : ℤ) ^ (i + j + 1 : ℕ) •

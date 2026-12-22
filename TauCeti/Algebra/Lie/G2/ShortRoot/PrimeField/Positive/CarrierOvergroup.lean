@@ -7,33 +7,41 @@ module
 
 public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Positive.SolvableOvergroup
 import TauCeti.Algebra.AlgebraicGroup.Smooth.GeometricallyReduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Solvable overgroups in the short-root G₂ carrier
 
-The scalar extension of the positive short-root `G₂` subgroup embeds in the scalar-extended
+The scalar extension of the positive short-root $`G_2` subgroup embeds in the scalar-extended
 carrier. This file packages its defining ideal in the generated-coordinate presentation and
 transports the ambient Lie--Kolchin overgroup theorem to the carrier.
 
-Consequently, over an algebraically closed field of characteristic three, every Borel candidate
-in the carrier which contains the positive subgroup pulls back to an upper-triangular subgroup
-of `GL₇`. Combined with `generatedPositiveDefiningIdeal_le_of_upperTriangular_le`, which puts
-every such upper-triangular closed subgroup inside the positive subgroup, this containment gives
-the Borel maximality `isBorelOverAlgClosed_generatedPositiveDefiningIdeal` in
-`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Positive.Borel.Basic`.
+Consequently, over an algebraically closed field of characteristic three, every Borel candidate in
+the carrier which contains the positive subgroup pulls back to an upper-triangular subgroup of
+$`\operatorname{GL}_7`. Combined with
+{name (scope := "TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Positive.Borel.Basic")}`TauCeti.G2ShortRoot.PrimeField.Positive.generatedPositiveDefiningIdeal_le_of_upperTriangular_le`,
+which puts every such upper-triangular closed subgroup inside the positive subgroup, this
+containment gives the Borel maximality
+{name (scope := "TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Positive.Borel.Basic")}`TauCeti.G2ShortRoot.PrimeField.Positive.isBorelOverAlgClosed_generatedPositiveDefiningIdeal`
+in {module -checked}`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Positive.Borel.Basic`.
 
 ## Main declarations
 
-* `generatedPositiveDefiningIdeal`: the positive subgroup's ideal in the generated carrier.
-* `upperTriangular_le_comapOfSurjective_of_geometricallySolvable_of_le`: a reduced connected
-  solvable carrier overgroup pulls back to an upper-triangular subgroup of `GL₇`.
-* `upperTriangular_le_comapOfSurjective_of_isBorelCandidate_of_le`: a Borel candidate containing
-  the positive subgroup pulls back to an upper-triangular subgroup of `GL₇`.
+* {forward (full := TauCeti.G2ShortRoot.PrimeField.Positive.generatedPositiveDefiningIdeal)}`generatedPositiveDefiningIdeal`:
+  the positive subgroup's ideal in the generated carrier.
+* {forward (full := TauCeti.G2ShortRoot.PrimeField.Positive.upperTriangular_le_comapOfSurjective_of_geometricallySolvable_of_le)}`upperTriangular_le_comapOfSurjective_of_geometricallySolvable_of_le`:
+  a reduced connected solvable carrier overgroup pulls back to an upper-triangular subgroup of
+  $`\operatorname{GL}_7`.
+* {forward (full := TauCeti.G2ShortRoot.PrimeField.Positive.upperTriangular_le_comapOfSurjective_of_isBorelCandidate_of_le)}`upperTriangular_le_comapOfSurjective_of_isBorelCandidate_of_le`:
+  a Borel candidate containing the positive subgroup pulls back to an upper-triangular subgroup of
+  $`\operatorname{GL}_7`.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §§17 and 21.
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 16.30 and §17.a.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§17 and 21.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 16.30 and §17.a.
 -/
 
 public section
@@ -105,8 +113,8 @@ theorem mem_generatedPositiveDefiningIdeal (x : generatedCoordinateHopfAlgebra k
     x ∈ generatedPositiveDefiningIdeal k ↔ (generatedPositiveRestriction k).hom x = 0 := by
   rw [generatedPositiveDefiningIdeal, HopfIdeal.mem_kerOfSurjective]
 
-/-- The inverse image of the positive ideal in ambient `GL₇` is the kernel of the positive
-subgroup's standard coordinate map. -/
+/-- The inverse image of the positive ideal in ambient $`\operatorname{GL}_7` is the kernel of the
+positive subgroup's standard coordinate map. -/
 theorem comapOfSurjective_generatedPositiveDefiningIdeal_eq_ker_standardCoordinateMap :
     (generatedPositiveDefiningIdeal k).comapOfSurjective (generatedCoordinateMap k).hom
         (generatedCoordinateMap_surjective k) =
@@ -124,7 +132,7 @@ section AlgebraicallyClosed
 variable (k : Type u) [Field k] [Algebra (ZMod 3) k] [IsAlgClosed k]
 
 /-- A reduced connected solvable subgroup of the scalar-extended carrier which contains the
-positive subgroup pulls back to an upper-triangular subgroup of `GL₇`. -/
+positive subgroup pulls back to an upper-triangular subgroup of $`\operatorname{GL}_7`. -/
 theorem upperTriangular_le_comapOfSurjective_of_geometricallySolvable_of_le
     (I : HopfIdeal k (generatedCoordinateHopfAlgebra k))
     [IsReduced (CommHopfAlgCat.quotient (generatedCoordinateHopfAlgebra k) I)]
@@ -156,11 +164,14 @@ theorem upperTriangular_le_comapOfSurjective_of_geometricallySolvable_of_le
   exact (HopfIdeal.mem_kerOfSurjective _ _).mp (hcomap hx)
 
 /-- A Borel candidate in the scalar-extended carrier which contains the positive subgroup
-pulls back to an upper-triangular subgroup of `GL₇`.
+pulls back to an upper-triangular subgroup of $`\operatorname{GL}_7`.
 
-The conclusion is contravariant: the ambient upper-triangular ideal lies below the inverse image
-of the candidate ideal. Combined with `generatedPositiveDefiningIdeal_le_of_upperTriangular_le`,
-this containment gives `isBorelOverAlgClosed_generatedPositiveDefiningIdeal`. -/
+The conclusion is contravariant: the ambient upper-triangular ideal lies below the inverse image of
+the candidate ideal. Combined with
+{name (scope := "TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Positive.Borel.Basic")}`TauCeti.G2ShortRoot.PrimeField.Positive.generatedPositiveDefiningIdeal_le_of_upperTriangular_le`,
+this containment gives
+{name (scope := "TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Positive.Borel.Basic")}`TauCeti.G2ShortRoot.PrimeField.Positive.isBorelOverAlgClosed_generatedPositiveDefiningIdeal`.
+-/
 theorem upperTriangular_le_comapOfSurjective_of_isBorelCandidate_of_le
     (I : HopfIdeal k (generatedCoordinateHopfAlgebra k))
     (hI : HopfIdeal.IsBorelCandidate k (finiteTypeGeneratedCoordinateHopfAlgebra k) I)

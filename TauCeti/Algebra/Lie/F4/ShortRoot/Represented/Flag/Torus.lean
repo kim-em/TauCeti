@@ -9,12 +9,14 @@ public import TauCeti.Algebra.Lie.F4.ShortRoot.Represented.Flag.Span
 public import TauCeti.Algebra.Lie.F4.ShortRoot.TorusAction
 public import TauCeti.LinearAlgebra.LinearEquiv.Basic
 
+set_option doc.verso true
+
 /-!
 # Weight-torus stability of the represented modular F4 flag
 
 The short-root weight torus preserves the represented ideal and range in matrix coordinates.
 Transporting those two facts through the cotangent-dual matrix equivalence makes its adjoint
-coefficient matrix block triangular for the adapted weights `2, 1, 0`.
+coefficient matrix block triangular for the adapted weights $`2, 1, 0`.
 -/
 
 public section

@@ -10,23 +10,27 @@ public import TauCeti.Algebra.Lie.Abelian
 public import TauCeti.Algebra.Lie.Hom
 public import TauCeti.Algebra.Lie.KacMoody.Functoriality
 public import TauCeti.LinearAlgebra.Matrix.Cartan.Realization.CentralSplitting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Central splittings of presented Kac–Moody algebras
 
-If a realization splits as `H = M ⊕ Z`, with all coroots in `M` and every root vanishing
-on `Z`, its presented Lie algebra splits as the product of the algebra of the restricted
-realization and the abelian Lie algebra on `Z`. The isomorphism retains the specified
+If a realization splits as $`H = M \oplus Z`, with all coroots in $`M` and every root vanishing
+on $`Z`, its presented Lie algebra splits as the product of the algebra of the restricted
+realization and the abelian Lie algebra on $`Z`. The isomorphism retains the specified
 Cartan coordinates and the raising and lowering generators. In particular, applying this
 to a minimal sub-realization isolates precisely the extra central directions.
 
-This reduces constructions on an enlarged realization to the algebra of a smaller realization
-and an abelian central factor. The splitting `centralSplitting` holds over an arbitrary field
-and index type, for any integer matrix, including a singular one;
-`exists_isMinimal_restrict_lieEquiv_prod` additionally assumes a finite index type, so that
-each realization has a minimal sub-realization.
+This reduces constructions on an enlarged realization to the algebra of a smaller realization and an
+abelian central factor. The splitting
+{forward (full := TauCeti.KacMoody.centralSplitting)}`centralSplitting` holds over an arbitrary
+field and index type, for any integer matrix, including a singular one;
+{forward (full := TauCeti.KacMoody.exists_isMinimal_restrict_lieEquiv_prod)}`exists_isMinimal_restrict_lieEquiv_prod`
+additionally assumes a finite index type, so that each realization has a minimal sub-realization.
 
-Reference: V. G. Kac, *Infinite-dimensional Lie algebras*, third edition, §§1.1–1.3.
+Reference: V. G. Kac, _Infinite-dimensional Lie algebras_, third edition, §§1.1–1.3.
 -/
 
 public section

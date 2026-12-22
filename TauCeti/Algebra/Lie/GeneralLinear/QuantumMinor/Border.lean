@@ -9,15 +9,17 @@ public import TauCeti.Algebra.Lie.GeneralLinear.QuantumMinor.Basic
 import TauCeti.Data.Fin.SuccAbove
 import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso true
+
 /-!
 # Moving a covector border across a quantum minor
 
-An unshifted covector column can pass each adjacent shifted column in an ordered quantum
-minor, at the cost of the transposition sign. The first- and last-column expansions then
-identify the two signed cofactor contractions, with a shift of one in the spectral parameter.
-This is the covector movement identity of L. Alpöge (`PI.MoveCov`); it needs only the mixed
-commutators with the border, not any commutation relations among the original entries or
-among the covector components.
+An unshifted covector column can pass each adjacent shifted column in an ordered quantum minor, at
+the cost of the transposition sign. The first- and last-column expansions then identify the two
+signed cofactor contractions, with a shift of one in the spectral parameter. This is the covector
+movement identity of L. Alpöge (the source's lemma PI.MoveCov); it needs only the mixed commutators
+with the border, not any commutation relations among the original entries or among the covector
+components.
 -/
 
 public section
@@ -26,8 +28,8 @@ namespace Matrix
 
 variable {ι K A : Type*} [DecidableEq ι] [CommRing K] [Ring A] [Algebra K A] {n : ℕ}
 
-/-- Insert the unshifted covector at `k`. The ordinary columns use the shifts of their positions
-in the enlarged matrix. -/
+/-- Insert the unshifted covector at {lean}`k`. The ordinary columns use the shifts of their
+positions in the enlarged matrix. -/
 private def covectorBorder (E : Matrix ι ι A) (u : K) (a : Fin (n + 1) → ι) (b : Fin n → ι)
     (η : ι → A) (k : Fin (n + 1)) : Matrix (Fin (n + 1)) (Fin (n + 1)) A :=
   of fun i ↦ k.insertNth (η (a i)) fun j ↦

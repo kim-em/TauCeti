@@ -9,21 +9,28 @@ public import TauCeti.Algebra.Lie.Graded.Hom
 public import TauCeti.Algebra.Module.GradedModule.Quotient
 public import Mathlib.Algebra.Lie.Quotient
 
+set_option doc.verso true
+
 /-!
 # Lie gradings on homogeneous quotients
 
 The quotient by a homogeneous Lie ideal inherits a Lie grading on the images of the
-homogeneous pieces. This file equips the existing `TauCeti.InternalGrading.quotient` with
+homogeneous pieces. This file equips the existing {name}`TauCeti.InternalGrading.quotient` with
 bracket compatibility, retaining its module decomposition and homogeneous projection API.
 Zero pieces remain zero, so support restrictions pass to the quotient.
 
-Use `TauCeti.InternalGrading.ofDecomposition` to start from a `GradedLieAlgebra`.
-The existing `quotient_piece`, `mem_quotient_piece_iff`, and `decompose_quotient_mk`
-characterize the pieces and compute their projections.
+Use {name}`TauCeti.InternalGrading.ofDecomposition` to start from a {name}`GradedLieAlgebra`. The
+existing {name (full := TauCeti.InternalGrading.quotient_piece)}`quotient_piece`,
+{name (full := TauCeti.InternalGrading.mem_quotient_piece_iff)}`mem_quotient_piece_iff`, and
+{name (full := TauCeti.InternalGrading.decompose_quotient_mk)}`decompose_quotient_mk` characterize
+the pieces and compute their projections.
 
-Adapted from `Mei/Algebra/Lie/Graded/Quotient.lean` in
+Adapted from [Mei/Algebra/Lie/Graded/Quotient.lean][Quotient] in
 [Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`68536122a97fed8e87bc6870b9427151971b9ab2` (Apache 2.0).
+[68536122a97fed8e87bc6870b9427151971b9ab2][Mei-6853612] (Apache 2.0).
+
+[Quotient]: https://github.com/yuma-mizuno-lean/Mei/blob/68536122a97fed8e87bc6870b9427151971b9ab2/Mei/Algebra/Lie/Graded/Quotient.lean
+[Mei-6853612]: https://github.com/yuma-mizuno-lean/Mei/tree/68536122a97fed8e87bc6870b9427151971b9ab2
 -/
 
 public section

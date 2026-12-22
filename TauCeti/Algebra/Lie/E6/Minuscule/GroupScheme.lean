@@ -14,18 +14,21 @@ import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.Close
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Relations
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Rigidity
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Torus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The full-weight type-E6 minuscule carrier
 
-This file feeds the explicit `27`-dimensional type-`E₆` minuscule representation, its admissible
+This file feeds the explicit $`27`-dimensional type-$`E_6` minuscule representation, its admissible
 coordinate lattice, and its full set of weights into the Kostant toral-closure construction. The
-result is an explicit affine group scheme over `ℤ`, cut out inside `GL₂₇` by the largest Hopf
-ideal killed by the twelve numbered simple-root subgroups and the represented rank-six split
-torus.
+result is an explicit affine group scheme over $`\mathbb{Z}`, cut out inside
+$`\operatorname{GL}_{27}` by the largest Hopf ideal killed by the twelve numbered simple-root
+subgroups and the represented rank-six split torus.
 
 The root-subgroup characters are identified with the positive and negative simple roots of
-`TauCeti.DynkinType.e6SimplyConnectedRootDatum`. Since the minuscule weights span the entire
+{name}`TauCeti.DynkinType.e6SimplyConnectedRootDatum`. Since the minuscule weights span the entire
 character lattice, the represented split torus is a closed immersion. The scheme-level pinning
 equation records its conjugation action on every numbered root subgroup.
 
@@ -34,29 +37,31 @@ is asserted here. Those are subsequent steps in the pinned Chevalley--Demazure c
 
 ## Main declarations
 
-* `TauCeti.E6Minuscule.groupScheme`: the minuscule Kostant toral-closure carrier over `ℤ`.
-* `TauCeti.E6Minuscule.rootSubgroup`: its twelve numbered simple-root subgroup morphisms.
-* `TauCeti.E6Minuscule.weightTorus`: its closed rank-six split torus.
-* `TauCeti.E6Minuscule.points`: its matrix-valued points over a commutative ring.
-* `TauCeti.E6Minuscule.rootSubgroupPoints`: its numbered root subgroups on matrix-valued points.
-* `TauCeti.E6Minuscule.coe_rootSubgroupPoints_inl` and
-  `TauCeti.E6Minuscule.coe_rootSubgroupPoints_inr`: their positive and negative simple-root
+* {forward}`TauCeti.E6Minuscule.groupScheme`: the minuscule Kostant toral-closure carrier over
+  $`\mathbb{Z}`.
+* {forward}`TauCeti.E6Minuscule.rootSubgroup`: its twelve numbered simple-root subgroup morphisms.
+* {forward}`TauCeti.E6Minuscule.weightTorus`: its closed rank-six split torus.
+* {forward}`TauCeti.E6Minuscule.points`: its matrix-valued points over a commutative ring.
+* {forward}`TauCeti.E6Minuscule.rootSubgroupPoints`: its numbered root subgroups on matrix-valued
+  points.
+* {forward}`TauCeti.E6Minuscule.coe_rootSubgroupPoints_inl` and
+  {forward}`TauCeti.E6Minuscule.coe_rootSubgroupPoints_inr`: their positive and negative simple-root
   matrices in the minuscule basis.
-* `TauCeti.E6Minuscule.rootSubgroupPoints_injective`: each of them is injective over every
+* {forward}`TauCeti.E6Minuscule.rootSubgroupPoints_injective`: each of them is injective over every
   commutative ring.
-* `TauCeti.E6Minuscule.weightTorus_conj_rootSubgroup`: the scheme-level pinning equation.
+* {forward}`TauCeti.E6Minuscule.weightTorus_conj_rootSubgroup`: the scheme-level pinning equation.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate V.
-* J. E. Humphreys, *Linear Algebraic Groups*, §26.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1--2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate V.
+* J. E. Humphreys, _Linear Algebraic Groups_, §26.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1--2.
 * The carrier API follows the formal templates in
-  `TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.Basic` and
-  `TauCeti.Algebra.Lie.Symplectic.StandardCarrier.Scheme`, specialized here using the
-  type-`E₆` minuscule representation, lattice, weights, and root characters.
+  {module -checked}`TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.Basic` and
+  {module -checked}`TauCeti.Algebra.Lie.Symplectic.StandardCarrier.Scheme`, specialized here using
+  the type-$`E_6` minuscule representation, lattice, weights, and root characters.
 * The simple-root matrix formulas follow the parallel calculation in
-  `TauCeti.Algebra.Lie.E7.Minuscule.Carrier`.
+  {module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Carrier`.
 -/
 
 public section
@@ -83,7 +88,8 @@ attribute [local instance high] Algebra.toModule
 
 /-! ## The pinned carrier -/
 
-/-- The Hopf ideal cutting out the type-`E₆` minuscule carrier inside `GL₂₇`. -/
+/-- The Hopf ideal cutting out the type-$`E_6` minuscule carrier inside $`\operatorname{GL}_{27}`.
+-/
 noncomputable def definingIdeal :
     HopfIdeal ℤ (TauCeti.GeneralLinear.coordinateHopfAlgebra ℤ 27) :=
   TauCeti.UniversalEnvelopingAlgebra.kostantToralDefiningIdeal
@@ -106,8 +112,9 @@ theorem definingIdeal_def :
         weightTable.isNilpotent_rep_serreRootGenerator 𝓑 weightTable.weight := by
   rw [definingIdeal]
 
-/-- The full-weight type-`E₆` minuscule carrier over `ℤ`, obtained as the smallest closed
-subgroup scheme of `GL₂₇` containing the represented numbered root subgroups and weight torus. -/
+/-- The full-weight type-$`E_6` minuscule carrier over $`\mathbb{Z}`, obtained as the smallest
+closed subgroup scheme of $`\operatorname{GL}_{27}` containing the represented numbered root
+subgroups and weight torus. -/
 noncomputable abbrev groupScheme : Grp (Over (Spec (CommRingCat.of ℤ))) :=
   TauCeti.UniversalEnvelopingAlgebra.kostantToralGroupScheme
     (TauCeti.serreRootGenerator weightTable.cartanMatrix)
@@ -117,13 +124,13 @@ noncomputable abbrev groupScheme : Grp (Over (Spec (CommRingCat.of ℤ))) :=
       exact hu) hv)
     weightTable.isNilpotent_rep_serreRootGenerator 𝓑 weightTable.weight
 
-/-- The quotient-spectrum presentation of the type-`E₆` minuscule carrier. -/
+/-- The quotient-spectrum presentation of the type-$`E_6` minuscule carrier. -/
 theorem groupScheme_def :
     groupScheme = CommHopfAlgCat.quotientSpec
       (TauCeti.GeneralLinear.coordinateHopfAlgebra ℤ 27) definingIdeal := by
   rw [groupScheme, definingIdeal]
 
-/-- The canonical inclusion of the type-`E₆` minuscule carrier into `GL₂₇`. -/
+/-- The canonical inclusion of the type-$`E_6` minuscule carrier into $`\operatorname{GL}_{27}`. -/
 noncomputable def carrierι : groupScheme ⟶ TauCeti.GeneralLinear.groupScheme ℤ 27 :=
   TauCeti.UniversalEnvelopingAlgebra.kostantToralGroupSchemeι
     (TauCeti.serreRootGenerator weightTable.cartanMatrix)
@@ -144,13 +151,13 @@ theorem carrierι_def :
       weightTable.isNilpotent_rep_serreRootGenerator 𝓑 weightTable.weight := by
   rw [carrierι]
 
-/-- The type-`E₆` minuscule carrier is a closed subgroup scheme of `GL₂₇`. -/
+/-- The type-$`E_6` minuscule carrier is a closed subgroup scheme of $`\operatorname{GL}_{27}`. -/
 instance isClosedImmersion_carrierι : IsClosedImmersion carrierι.hom.hom.left := by
   rw [carrierι]
   exact TauCeti.UniversalEnvelopingAlgebra.isClosedImmersion_kostantToralGroupSchemeι
     _ _ _ _ _ _ _ _
 
-/-- A positive or negative numbered simple-root subgroup of the type-`E₆` carrier. -/
+/-- A positive or negative numbered simple-root subgroup of the type-$`E_6` carrier. -/
 noncomputable def rootSubgroup (k : Fin 6 ⊕ Fin 6) :
     AdditiveGroup.groupScheme ℤ ⟶ groupScheme :=
   TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupToToral
@@ -173,8 +180,8 @@ theorem rootSubgroup_def (k : Fin 6 ⊕ Fin 6) :
         weightTable.isNilpotent_rep_serreRootGenerator 𝓑 weightTable.weight k := by
   rw [rootSubgroup]
 
-/-- Including a numbered root subgroup into `GL₂₇` recovers its represented divided-power
-exponential subgroup. -/
+/-- Including a numbered root subgroup into $`\operatorname{GL}_{27}` recovers its represented
+divided-power exponential subgroup. -/
 @[simp]
 theorem rootSubgroup_comp_carrierι (k : Fin 6 ⊕ Fin 6) :
     rootSubgroup k ≫ carrierι =
@@ -189,7 +196,7 @@ theorem rootSubgroup_comp_carrierι (k : Fin 6 ⊕ Fin 6) :
   exact TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupToToral_comp_ι
     _ _ _ _ _ _ _ _ k
 
-/-- The represented rank-six split weight torus in the type-`E₆` carrier. -/
+/-- The represented rank-six split weight torus in the type-$`E_6` carrier. -/
 noncomputable def weightTorus : SplitTorus.groupScheme ℤ (Fin 6) ⟶ groupScheme :=
   TauCeti.UniversalEnvelopingAlgebra.kostantWeightTorusToToral
     (TauCeti.serreRootGenerator weightTable.cartanMatrix)
@@ -211,8 +218,8 @@ theorem weightTorus_def :
         weightTable.isNilpotent_rep_serreRootGenerator 𝓑 weightTable.weight := by
   rw [weightTorus]
 
-/-- Including the weight torus into `GL₂₇` recovers the diagonal torus of the minuscule
-weights. -/
+/-- Including the weight torus into $`\operatorname{GL}_{27}` recovers the diagonal torus of the
+minuscule weights. -/
 @[simp]
 theorem weightTorus_comp_carrierι :
     weightTorus ≫ carrierι =
@@ -229,7 +236,7 @@ instance isClosedImmersion_weightTorus : IsClosedImmersion weightTorus.hom.hom.l
       rw [weightTable_weight]
       exact span_range_e6MinusculeWeight_eq_top)
 
-/-- Two morphisms out of the type-`E₆` carrier agree when they agree on its numbered root
+/-- Two morphisms out of the type-$`E_6` carrier agree when they agree on its numbered root
 subgroups and represented split torus. -/
 @[ext]
 theorem groupScheme_hom_ext {Y : _root_.CommHopfAlgCat.{0} ℤ}
@@ -242,7 +249,7 @@ theorem groupScheme_hom_ext {Y : _root_.CommHopfAlgCat.{0} ℤ}
 
 /-! ## Matrix-valued points -/
 
-/-- The matrix-valued points of the type-`E₆` minuscule carrier. -/
+/-- The matrix-valued points of the type-$`E_6` minuscule carrier. -/
 noncomputable def points (A : Type v) [CommRing A] :
     Subgroup (_root_.Matrix.GeneralLinearGroup (Fin 27) A) :=
   TauCeti.UniversalEnvelopingAlgebra.kostantToralPointsSubgroup
@@ -272,7 +279,7 @@ theorem mem_points_iff (A : Type v) [CommRing A]
   exact TauCeti.UniversalEnvelopingAlgebra.mem_kostantToralPointsSubgroup_iff
     _ _ _ _ _ _ _ _ A g
 
-/-- The parametrized numbered root subgroup inside the type-`E₆` minuscule carrier points. -/
+/-- The parametrized numbered root subgroup inside the type-$`E_6` minuscule carrier points. -/
 noncomputable def rootSubgroupPoints (k : Fin 6 ⊕ Fin 6) (A : Type v) [CommRing A] :
     Multiplicative A →* points A :=
   TauCeti.UniversalEnvelopingAlgebra.kostantToralRootSubgroupPoints
@@ -297,7 +304,7 @@ theorem coe_rootSubgroupPoints (k : Fin 6 ⊕ Fin 6) (A : Type v) [CommRing A]
   exact TauCeti.UniversalEnvelopingAlgebra.coe_kostantToralRootSubgroupPoints
     _ _ _ _ _ _ _ _ k A u
 
-/-- A positive simple-root point has matrix `1 + uEᵢ` in the minuscule basis. -/
+/-- A positive simple-root point has matrix $`1 + uE_i` in the minuscule basis. -/
 theorem coe_rootSubgroupPoints_inl (i : Fin 6) (A : Type v) [CommRing A]
     (u : Multiplicative A) :
     ((rootSubgroupPoints (.inl i) A u : Matrix.GeneralLinearGroup (Fin 27) A) :
@@ -316,7 +323,7 @@ theorem coe_rootSubgroupPoints_inl (i : Fin 6) (A : Type v) [CommRing A]
       (weightTable.rep_serreRootGenerator_inl_coordinateLatticeBasis_eq_sum i)
       ((AdditiveGroup.gaPointsMulEquiv (R := ℤ) (A := A)).symm u))
 
-/-- A negative simple-root point has matrix `1 + uFᵢ` in the minuscule basis. -/
+/-- A negative simple-root point has matrix $`1 + uF_i` in the minuscule basis. -/
 theorem coe_rootSubgroupPoints_inr (i : Fin 6) (A : Type v) [CommRing A]
     (u : Multiplicative A) :
     ((rootSubgroupPoints (.inr i) A u : Matrix.GeneralLinearGroup (Fin 27) A) :
@@ -335,9 +342,9 @@ theorem coe_rootSubgroupPoints_inr (i : Fin 6) (A : Type v) [CommRing A]
       (weightTable.rep_serreRootGenerator_inr_coordinateLatticeBasis_eq_sum i)
       ((AdditiveGroup.gaPointsMulEquiv (R := ℤ) (A := A)).symm u))
 
-/-- **Every numbered simple-root subgroup of the type-`E₆` minuscule carrier is injective**, over
+/-- *Every numbered simple-root subgroup of the type-$`E_6` minuscule carrier is injective*, over
 every commutative ring. Each simple root moves some minuscule weight to its reflection, so its
-matrix `1 + uEᵢ` or `1 + uFᵢ` determines `u`. -/
+matrix $`1 + uE_i` or $`1 + uF_i` determines $`u`. -/
 theorem rootSubgroupPoints_injective (k : Fin 6 ⊕ Fin 6) (A : Type v) [CommRing A] :
     Function.Injective (rootSubgroupPoints k A) := by
   intro u v huv
@@ -356,7 +363,7 @@ theorem rootSubgroupPoints_injective (k : Fin 6 ⊕ Fin 6) (A : Type v) [CommRin
       rw [weightTable_weight]
       exact (by decide : ∀ i : Fin 6, ∃ b, e6MinusculeWeight b i = 1) i
 
-/-- The split weight torus on matrix-valued points of the type-`E₆` carrier. -/
+/-- The split weight torus on matrix-valued points of the type-$`E_6` carrier. -/
 noncomputable def weightTorusPoints (A : Type v) [CommRing A] :
     (Fin 6 → Aˣ) →* points A :=
   TauCeti.UniversalEnvelopingAlgebra.kostantToralWeightTorusPoints
@@ -377,8 +384,8 @@ theorem coe_weightTorusPoints (A : Type v) [CommRing A] (s : Fin 6 → Aˣ) :
 
 /-! ## The pinning equation -/
 
-/-- **Conjugation by the minuscule weight torus acts on each numbered root subgroup through its
-positive or negative pinned simple-root character.** -/
+/-- *Conjugation by the minuscule weight torus acts on each numbered root subgroup through its
+positive or negative pinned simple-root character.* -/
 -- Not `@[simp]`: `simp` does not match its left-hand side, even with the lemma alone; use `rw`.
 theorem weightTorus_conj_rootSubgroup (k : Fin 6 ⊕ Fin 6) (A : Type) [CommRing A]
     (s : (Spec (CommRingCat.of A)).asOver (Spec (CommRingCat.of ℤ)) ⟶

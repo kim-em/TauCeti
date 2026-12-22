@@ -142,7 +142,8 @@ namespace IsMaximalAbelianInP
 variable {𝔞 : Submodule R L}
 
 include hc in
-/-- *$`\mathfrak{a} = (\mathfrak{p} \cap \mathfrak{z}(\mathfrak{g}_0)) + (\mathfrak{a} \cap [\mathfrak{g}_0, \mathfrak{g}_0])`*
+/-- *$`\mathfrak{a} = (\mathfrak{p} \cap \mathfrak{z}(\mathfrak{g}_0)) +{}`
+$`(\mathfrak{a} \cap [\mathfrak{g}_0, \mathfrak{g}_0])`*
 for a maximal abelian subspace {lean}`𝔞` of $`\mathfrak{p}`, when
 $`\mathfrak{g}_0 = \mathfrak{z}(\mathfrak{g}_0) \oplus [\mathfrak{g}_0, \mathfrak{g}_0]`. The two
 summands meet trivially. -/
@@ -244,7 +245,8 @@ namespace IsMaximalAbelianInP
 
 variable {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L] {θ : L ≃ₗ⁅K⁆ L} {𝔞 : Submodule K L}
 
-/-- *$`\dim \mathfrak{a} = \dim (\mathfrak{p} \cap \mathfrak{z}(\mathfrak{g}_0)) + \dim (\mathfrak{a} \cap [\mathfrak{g}_0, \mathfrak{g}_0])`*
+/-- *$`\dim \mathfrak{a} = \dim (\mathfrak{p} \cap \mathfrak{z}(\mathfrak{g}_0)) +{}`
+$`\dim (\mathfrak{a} \cap [\mathfrak{g}_0, \mathfrak{g}_0])`*
 for a finite-dimensional maximal abelian subspace {lean}`𝔞` of $`\mathfrak{p}`, when
 $`\mathfrak{g}_0 = \mathfrak{z}(\mathfrak{g}_0) \oplus [\mathfrak{g}_0, \mathfrak{g}_0]`; the second
 summand is the dimension of a maximal abelian subspace of the $`-1`-eigenspace of the restriction of

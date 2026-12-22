@@ -8,28 +8,30 @@ module
 public import TauCeti.Algebra.Lie.E6.DoubledMinuscule.Generated.Basic
 public import TauCeti.Algebra.Lie.E6.DoubledMinuscule.CompletelyReducible
 
+set_option doc.verso true
+
 /-!
 # The standard representation of the generated doubled E₆ subgroup
 
-The subgroup of `GL₅₄` generated over a commutative ring by the numbered doubled minuscule
-root subgroups and weight torus has a faithful standard comodule. Over every field it is
-completely reducible: its distinct torus characters extract coordinate lines, root matrices
-connect each of the two minuscule blocks, and its matrix coefficients preserve those blocks.
+The subgroup of $`\operatorname{GL}_{54}` generated over a commutative ring by the numbered doubled
+minuscule root subgroups and weight torus has a faithful standard comodule. Over every field it is
+completely reducible: its distinct torus characters extract coordinate lines, root matrices connect
+each of the two minuscule blocks, and its matrix coefficients preserve those blocks.
 
 This concerns the subgroup generated over the coefficient ring, not the specialization of the
 integral toral closure. No equality between these subgroup schemes or identification with the
-pinned simply connected group scheme of type `E₆` is asserted.
+pinned simply connected group scheme of type $`E_6` is asserted.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2 and II.2.
-* J. E. Humphreys, *Linear Algebraic Groups*, §§19 and 26.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2 and II.2.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§19 and 26.
 
 The quotient-comodule and generator-lift construction follows
-`TauCeti.Algebra.Lie.E6.Minuscule.Generated.StandardComodule` and
-`TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.Generated.StandardComodule`.
+{module -checked}`TauCeti.Algebra.Lie.E6.Minuscule.Generated.StandardComodule` and
+{module -checked}`TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.Generated.StandardComodule`.
 The weight-graph argument is shared with
-`TauCeti.Algebra.Lie.E6.DoubledMinuscule.CompletelyReducible`.
+{module}`TauCeti.Algebra.Lie.E6.DoubledMinuscule.CompletelyReducible`.
 -/
 
 public section
@@ -109,7 +111,7 @@ theorem pointToGeneralLinear_mapDomain_generatedCoordinateLift_inl_eq_rootSubgro
   erw [CommHopfAlgCat.quotientPointsHom_apply]
   exact h
 
-/-- The standard right comodule of the generated doubled minuscule subgroup on `R⁵⁴`. -/
+/-- The standard right comodule of the generated doubled minuscule subgroup on $`R^{54}`. -/
 @[instance_reducible]
 noncomputable def generatedStandardComodule :
     Comodule R (generatedCoordinateHopfAlgebra R) (Fin 54 → R) :=

@@ -8,13 +8,15 @@ module
 public import TauCeti.Algebra.Lie.Derivation.Basic
 public import TauCeti.RingTheory.Derivation.LocallyNilpotent
 
+set_option doc.verso true
+
 /-!
 # Local nilpotence of algebra derivations
 
 For a derivation of a possibly noncommutative algebra, the elements annihilated by some power
 are closed under multiplication. Consequently, local nilpotence can be checked on algebra
 generators. Both facts specialise the corresponding results for linear endomorphisms satisfying
-the Leibniz rule in `TauCeti.RingTheory.Derivation.LocallyNilpotent`.
+the Leibniz rule in {module}`TauCeti.RingTheory.Derivation.LocallyNilpotent`.
 
 These facts allow nilpotent Lie derivations to act nilpotently on finite stable quotients of
 universal enveloping algebras, even though the lifted derivations on the enveloping algebras
@@ -22,7 +24,7 @@ need not have a uniform nilpotence bound.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Appendix E, §E.2,
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Appendix E, §E.2,
   Proposition E.5, for the use of nilpotent derivations on finite enveloping quotients.
 -/
 
@@ -33,8 +35,8 @@ namespace TauCeti.derivationLieAlgebra
 variable {R A : Type*} [CommRing R] [NonUnitalNonAssocRing A] [Module R A]
   [SMulCommClass R A A] [IsScalarTower R A A]
 
-/-- If powers `n` and `m` of a derivation kill the two factors, power `n + m` kills their
-product. Neither associativity nor commutativity of multiplication is required. -/
+/-- If powers {lean}`n` and {lean}`m` of a derivation kill the two factors, power $`n + m` kills
+their product. Neither associativity nor commutativity of multiplication is required. -/
 theorem pow_apply_mul_eq_zero (D : derivationLieAlgebra R A) {x y : A} {n m : ℕ}
     (hx : ((D : Module.End R A) ^ n) x = 0)
     (hy : ((D : Module.End R A) ^ m) y = 0) :

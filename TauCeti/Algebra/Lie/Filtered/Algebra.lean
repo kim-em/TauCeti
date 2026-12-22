@@ -9,32 +9,41 @@ public import TauCeti.Algebra.Lie.Filtered.Action
 public import TauCeti.Algebra.Lie.Derivation.Action
 public import TauCeti.RingTheory.FilteredAlgebra.Basic
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Filtration-raising actions on coefficient algebra quotients
 
-A positively graded Lie algebra acting on a filtered coefficient algebra `A` by
-filtration-raising maps induces representations on the quotient rings `A ⧸ F.ideal (k + 1)`
-(`AlgFiltration.quotientLieAction`). Each Lie element acts nilpotently on every such quotient,
-and the representations intertwine the quotient-ring transitions `Ideal.Quotient.factor`. No
-derivation assumption is needed for these linear representations; when the Lie algebra acts by
-derivations, they also satisfy the Leibniz rule. The quotient rings thus carry nilpotent
-derivations, which can be exponentiated to algebra automorphisms.
+A positively graded Lie algebra acting on a filtered coefficient algebra $`A` by filtration-raising
+maps induces representations on the quotient rings $`A / F.\operatorname{ideal}(k + 1)`
+({forward (full := TauCeti.AlgFiltration.quotientLieAction)}`AlgFiltration.quotientLieAction`). Each
+Lie element acts nilpotently on every such quotient, and the representations intertwine the
+quotient-ring transitions {name}`Ideal.Quotient.factor`. No derivation assumption is needed for
+these linear representations; when the Lie algebra acts by derivations, they also satisfy the
+Leibniz rule. The quotient rings thus carry nilpotent derivations, which can be exponentiated to
+algebra automorphisms.
 
-When the grading is a `GradedLieAlgebra`, the order-`k` representation factors through the Lie
-truncation `d.truncatedLie ℒ k` (`AlgFiltration.truncatedLieAction`). It agrees with the
-quotient action on Lie representatives, is nilpotent, satisfies the Leibniz rule under the
-derivation assumption, and is compatible with both Lie and coefficient truncations
-(`AlgFiltration.factor_truncatedLieAction`).
+When the grading is a {name}`GradedLieAlgebra`, the order-$`k` representation factors through the
+Lie truncation $`\operatorname{truncatedLie}(d, \mathcal{L}, k)`
+({forward (full := TauCeti.AlgFiltration.truncatedLieAction)}`AlgFiltration.truncatedLieAction`). It
+agrees with the quotient action on Lie representatives, is nilpotent, satisfies the Leibniz rule
+under the derivation assumption, and is compatible with both Lie and coefficient truncations
+({forward (full := TauCeti.AlgFiltration.factor_truncatedLieAction)}`AlgFiltration.factor_truncatedLieAction`).
 
 Both constructions transport the quotient-module representations
-`PositiveDegrees.quotientLieAction` and `PositiveDegrees.truncatedLieAction` of the
-scalar-restricted filtration `F.toSubmodule R` to the quotient rings along Mathlib's
-`Submodule.Quotient.restrictScalarsEquiv`, using `LinearEquiv.conjAlgEquiv`.
+{name (full := TauCeti.PositiveDegrees.quotientLieAction)}`PositiveDegrees.quotientLieAction` and
+{name (full := TauCeti.PositiveDegrees.truncatedLieAction)}`PositiveDegrees.truncatedLieAction` of
+the scalar-restricted filtration $`\operatorname{toSubmodule}(F, R)` to the quotient rings along
+Mathlib's {name}`Submodule.Quotient.restrictScalarsEquiv`, using {name}`LinearEquiv.conjAlgEquiv`.
 
-Adapted from `Mei/Algebra/Lie/Filtered/Algebra.lean` in
+Adapted from [Mei/Algebra/Lie/Filtered/Algebra.lean][Algebra] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca` (Apache 2.0).
+[3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca][Mei-3d2e9c8] (Apache 2.0).
+
+[Algebra]: https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/Algebra/Lie/Filtered/Algebra.lean
+[Mei-3d2e9c8]: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca
 -/
 
 public section
@@ -112,7 +121,7 @@ theorem quotientLieAction_mul [IsDerivationAction L A]
   rw [← map_mul, quotientLieAction_mk]
   simp only [IsDerivationAction.lie_mul, map_add, map_mul, quotientLieAction_mk]
 
-/-- At order `k`, every acting endomorphism has `(k + 1)`st power zero. -/
+/-- At order {lean}`k`, every acting endomorphism has $`(k + 1)`st power zero. -/
 @[simp]
 theorem quotientLieAction_pow_eq_zero (k : ℕ) (x : L) :
     F.quotientLieAction d ℒ k x ^ (k + 1) = 0 := by
@@ -143,7 +152,8 @@ section Truncated
 
 variable [GradedLieAlgebra ℒ]
 
-/-- The representation of the order-`k` Lie truncation on the matching coefficient quotient. -/
+/-- The representation of the order-{lean}`k` Lie truncation on the matching coefficient quotient.
+-/
 def truncatedLieAction (k : ℕ) :
     d.truncatedLie ℒ k →ₗ⁅R⁆ Module.End R (A ⧸ F.ideal (k + 1)) :=
   ((Submodule.Quotient.restrictScalarsEquiv R (F.ideal (k + 1))).conjAlgEquiv R).toLieEquiv
@@ -195,7 +205,7 @@ theorem truncatedLieAction_mul [IsDerivationAction L A]
   rw [LieIdeal.mkQ_apply, truncatedLieAction_mk]
   exact F.quotientLieAction_mul d ℒ k x a b
 
-/-- At order `k`, every truncated-Lie endomorphism has `(k + 1)`st power zero. -/
+/-- At order {lean}`k`, every truncated-Lie endomorphism has $`(k + 1)`st power zero. -/
 @[simp]
 theorem truncatedLieAction_pow_eq_zero (k : ℕ) (x : d.truncatedLie ℒ k) :
     F.truncatedLieAction d ℒ k x ^ (k + 1) = 0 := by

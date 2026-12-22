@@ -8,23 +8,27 @@ module
 public import Mathlib.Algebra.Lie.Abelian
 public import TauCeti.Algebra.Lie.LowerCentralSeries
 
+set_option doc.verso true
+
 /-!
 # Descending Lie algebra filtrations
 
-A `TauCeti.LieFiltration` is a descending family of submodules with additive bracket degrees,
-the Lie-algebra analogue of the group filtrations in Green–Tao–Ziegler,
-*An inverse theorem for the Gowers U^{s+1}[N]-norm*, Definition 6.8.
-`TauCeti.LieFiltration.layerLieIdeal` identifies each layer as a `LieIdeal`
+A {forward}`TauCeti.LieFiltration` is a descending family of submodules with additive bracket
+degrees, the Lie-algebra analogue of the group filtrations in Green–Tao–Ziegler,
+_An inverse theorem for the Gowers $`U^{s+1}[N]`-norm_, Definition 6.8.
+{forward}`TauCeti.LieFiltration.layerLieIdeal` identifies each layer as a {name}`LieIdeal`
 when degree zero is full.
-For natural-number indices with a full degree-one layer, `TauCeti.LieFiltration.lie_mem_succ`
-gives the successor bound, and `TauCeti.LieFiltration.layer_le_center_of_layer_succ_eq_bot`
-puts a layer with zero successor in `LieAlgebra.center`.
-`TauCeti.LieFiltration.lowerCentral` packages `LieModule.lowerCentralSeries` as a
-filtration with full layers in degrees zero and one, using `TauCeti.lie_lowerCentralSeries_le`.
-`TauCeti.LieFiltration.lowerCentral_layer_le` shows it is termwise least among
+For natural-number indices with a full degree-one layer,
+{forward}`TauCeti.LieFiltration.lie_mem_succ` gives the successor bound, and
+{forward}`TauCeti.LieFiltration.layer_le_center_of_layer_succ_eq_bot` puts a layer with zero
+successor in {name}`LieAlgebra.center`.
+{forward}`TauCeti.LieFiltration.lowerCentral` packages {name}`LieModule.lowerCentralSeries` as a
+filtration with full layers in degrees zero and one, using
+{name}`TauCeti.lie_lowerCentralSeries_le`.
+{forward}`TauCeti.LieFiltration.lowerCentral_layer_le` shows it is termwise least among
 filtrations with a full degree-one layer, so that a filtration with a full degree-one layer and
-`F.layer (s + 1) = ⊥` makes the Lie algebra nilpotent of class at most `s`
-(`TauCeti.LieFiltration.lowerCentralSeries_eq_bot_of_layer_eq_bot`).
+$`F.\mathrm{layer}(s + 1) = \bot` makes the Lie algebra nilpotent of class at most $`s`
+({forward}`TauCeti.LieFiltration.lowerCentralSeries_eq_bot_of_layer_eq_bot`).
 -/
 
 public section
@@ -47,8 +51,9 @@ namespace LieFiltration
 
 variable {R L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
 
-/-- The lower central series as a `LieFiltration`: layer `n` is the underlying submodule
-of `LieModule.lowerCentralSeries R L L (n - 1)`, so both initial layers are full. -/
+/-- The lower central series as a {name}`LieFiltration`: layer $`n` is the underlying submodule of
+{lean}`fun n : ℕ => LieModule.lowerCentralSeries R L L (n - 1)` evaluated at $`n`, so both initial
+layers are full. -/
 def lowerCentral (R L : Type*) [CommRing R] [LieRing L] [LieAlgebra R L] : LieFiltration ℕ R L where
   layer n := (LieModule.lowerCentralSeries R L L (n - 1)).toSubmodule
   antitone i j hij :=
@@ -63,8 +68,8 @@ def lowerCentral (R L : Type*) [CommRing R] [LieRing L] [LieAlgebra R L] : LieFi
     (LieSubmodule.mem_toSubmodule _).mpr
       (LieModule.antitone_lowerCentralSeries R L L hindex hbracket)
 
-/-- Layer `n` of the lower central filtration is the underlying submodule of the
-`(n - 1)`-st term of `LieModule.lowerCentralSeries`. -/
+/-- Layer {lean}`n` of the lower central filtration is the underlying submodule of the
+$`(n - 1)`-st term of {name}`LieModule.lowerCentralSeries`. -/
 @[simp low] theorem lowerCentral_layer_eq_toSubmodule (n : ℕ) :
     (lowerCentral R L).layer n = (LieModule.lowerCentralSeries R L L (n - 1)).toSubmodule := by
   rfl
@@ -79,7 +84,7 @@ def lowerCentral (R L : Type*) [CommRing R] [LieRing L] [LieAlgebra R L] : LieFi
   rw [lowerCentral_layer_eq_toSubmodule]
   simp only [Nat.sub_self, LieModule.lowerCentralSeries_zero, LieSubmodule.top_toSubmodule]
 
-/-- If the degree-zero layer is the whole algebra, bracketing any `x` with an element
+/-- If the degree-zero layer is the whole algebra, bracketing any {lean}`x` with an element
 of a layer stays in that layer. -/
 theorem lie_mem_of_layer_zero_eq_top {I : Type*} [Preorder I] [AddZeroClass I]
     (F : LieFiltration I R L) (h0 : F.layer 0 = ⊤)
@@ -88,31 +93,31 @@ theorem lie_mem_of_layer_zero_eq_top {I : Type*} [Preorder I] [AddZeroClass I]
   have hxy : ⁅x, y⁆ ∈ F.layer (0 + i) := F.lie_mem hx hy
   rwa [zero_add] at hxy
 
-/-- The ideal with underlying submodule `F.layer i` when the degree-zero layer
+/-- The ideal with underlying submodule {lean}`F.layer i` when the degree-zero layer
 is the whole algebra. -/
 def layerLieIdeal {I : Type*} [Preorder I] [AddZeroClass I]
     (F : LieFiltration I R L) (h0 : F.layer 0 = ⊤) (i : I) : LieIdeal R L where
   toSubmodule := F.layer i
   lie_mem := fun {x _} hy ↦ F.lie_mem_of_layer_zero_eq_top h0 x hy
 
-/-- The underlying submodule of `layerLieIdeal` is the corresponding filtration layer. -/
+/-- The underlying submodule of {name}`layerLieIdeal` is the corresponding filtration layer. -/
 @[simp] theorem layerLieIdeal_toSubmodule {I : Type*} [Preorder I] [AddZeroClass I]
     (F : LieFiltration I R L) (h0 : F.layer 0 = ⊤) (i : I) :
     (F.layerLieIdeal h0 i).toSubmodule = F.layer i := (rfl)
 
-/-- Membership in `layerLieIdeal` is membership in the corresponding filtration layer. -/
+/-- Membership in {name}`layerLieIdeal` is membership in the corresponding filtration layer. -/
 @[simp] theorem mem_layerLieIdeal_iff {I : Type*} [Preorder I] [AddZeroClass I]
     (F : LieFiltration I R L) (h0 : F.layer 0 = ⊤) (i : I) {x : L} :
     x ∈ F.layerLieIdeal h0 i ↔ x ∈ F.layer i := by
   rw [← LieSubmodule.mem_toSubmodule, layerLieIdeal_toSubmodule]
 
 /-- A natural-number filtration whose degree-one layer is the whole algebra also has a full
-degree-zero layer, so `layerLieIdeal` applies to it. -/
+degree-zero layer, so {name}`layerLieIdeal` applies to it. -/
 theorem layer_zero_eq_top_of_layer_one_eq_top (F : LieFiltration ℕ R L) (h1 : F.layer 1 = ⊤) :
     F.layer 0 = ⊤ :=
   top_le_iff.mp (h1 ▸ F.antitone (Nat.zero_le 1))
 
-/-- When the degree-one term is the whole algebra, the Lie bracket `⁅x, y⁆` with any `x`
+/-- When the degree-one term is the whole algebra, the Lie bracket {lean}`⁅x, y⁆` with any {lean}`x`
 sends each layer into its successor. -/
 theorem lie_mem_succ (F : LieFiltration ℕ R L) (h1 : F.layer 1 = ⊤)
     {i : ℕ} (x : L) {y : L} (hy : y ∈ F.layer i) : ⁅x, y⁆ ∈ F.layer (i + 1) := by
@@ -139,8 +144,8 @@ theorem lowerCentral_layer_le (F : LieFiltration ℕ R L) (h1 : F.layer 1 = ⊤)
       apply ih
       rwa [lowerCentral_layer_eq_toSubmodule, Nat.succ_sub_one, LieSubmodule.mem_toSubmodule]
 
-/-- A filtration with a full degree-one layer and `F.layer (s + 1) = ⊥` forces the
-Lie algebra to have nilpotency class at most `s`: the `s`-th term of the (zero-based)
+/-- A filtration with a full degree-one layer and {lean}`F.layer (s + 1) = ⊥` forces the
+Lie algebra to have nilpotency class at most {lean}`s`: the {lean}`s`-th term of the (zero-based)
 lower central series vanishes. -/
 theorem lowerCentralSeries_eq_bot_of_layer_eq_bot (F : LieFiltration ℕ R L)
     (h1 : F.layer 1 = ⊤) {s : ℕ} (hs : F.layer (s + 1) = ⊥) :
@@ -155,8 +160,8 @@ theorem isNilpotent_of_layer_eq_bot (F : LieFiltration ℕ R L) (h1 : F.layer 1 
     (hs : F.layer (s + 1) = ⊥) : LieRing.IsNilpotent L :=
   (LieModule.isNilpotent_iff R L L).mpr ⟨s, F.lowerCentralSeries_eq_bot_of_layer_eq_bot h1 hs⟩
 
-/-- When the degree-one layer is the whole algebra and `F.layer (s + 1) = ⊥`,
-the layer `F.layer s` lies in `LieAlgebra.center`. -/
+/-- When the degree-one layer is the whole algebra and {lean}`F.layer (s + 1) = ⊥`,
+the layer {lean}`F.layer s` lies in {name}`LieAlgebra.center`. -/
 theorem layer_le_center_of_layer_succ_eq_bot (F : LieFiltration ℕ R L) (h1 : F.layer 1 = ⊤)
     {s : ℕ} (hs : F.layer (s + 1) = ⊥) : F.layer s ≤ (LieAlgebra.center R L).toSubmodule := by
   intro y hy

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Lie.E7.Minuscule.Basic
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.KostantForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral support of the numbered E₇ root matrices
@@ -18,7 +21,7 @@ subgroup's adjoint-weight proofs, before any change of coefficient ring.
 
 ## Main declarations
 
-* `TauCeti.E7Minuscule.rootMatrix_apply_eq_zero_of_weight_sub_ne`: the integral support
+* {forward}`TauCeti.E7Minuscule.rootMatrix_apply_eq_zero_of_weight_sub_ne`: the integral support
   criterion for a numbered raising or lowering matrix.
 -/
 

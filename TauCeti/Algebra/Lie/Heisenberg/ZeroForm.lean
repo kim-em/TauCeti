@@ -9,12 +9,14 @@ public import TauCeti.Algebra.Lie.Heisenberg.VertexAlgebra.Basic
 public import TauCeti.Algebra.Vertex.Commutative
 import Mathlib.Algebra.Module.Rat
 
+set_option doc.verso true
+
 /-!
 # The zero-form Heisenberg vertex algebra
 
 The Heisenberg vertex algebra for the zero bilinear form is commutative: every mode acts by
 multiplication by its value on the vacuum. Consequently all nonnegative products vanish and
-the `(-1)` product is the symmetric-algebra multiplication. These statements retain the
+the $`(-1)` product is the symmetric-algebra multiplication. These statements retain the
 native reconstruction's additive torsion-freeness assumption and need no rational algebra,
 finite dimension or nondegeneracy.
 
@@ -105,7 +107,7 @@ theorem ncoeff_formalVertexAxioms_zero_apply_of_nonneg (a b : HeisenbergFockSpac
     simpa [A] using A.ncoeff_field_apply_vacuum_of_nonneg a n hn
   rw [ncoeff_formalVertexAxioms_zero_apply, h, zero_mul]
 
-/-- The `(-1)` product in the zero-form Heisenberg vertex algebra is ordinary multiplication. -/
+/-- The $`(-1)` product in the zero-form Heisenberg vertex algebra is ordinary multiplication. -/
 @[simp]
 theorem ncoeff_neg_one_formalVertexAxioms_zero_apply (a b : HeisenbergFockSpace R H) :
     (((formalVertexAxioms (0 : LinearMap.BilinForm R H) (by simp)).field a)[[-1]]) b =

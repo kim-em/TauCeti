@@ -12,58 +12,65 @@ import TauCeti.Algebra.Lie.HighestWeight.Presentation
 import TauCeti.Algebra.Lie.HighestWeight.Weight.Lattice
 import TauCeti.Algebra.Lie.ModuleHom
 import TauCeti.LinearAlgebra.RootSystem.Weyl.DominantIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Verma embeddings along the Bruhat order
 
-Let `lam` be a dominant integral weight, and write `w·lam = w(lam + ρ) - ρ` for the dot action of
-the Weyl group. If `u ≤ v` in the Bruhat order, the Verma module `M(v·lam)` embeds in `M(u·lam)`.
-Along an edge `v = s_β u` of the Bruhat graph, for a positive root `β`, the coroot of `β` takes a
-natural number value on `u·lam + ρ`, and the embedding is Verma's embedding of `M(s_β·mu)` in
-`M(mu)` for `mu = u·lam` (`TauCeti.exists_injective_vermaModuleHom_dotAction_ofIdx`).
+Let $`lam` be a dominant integral weight, and write $`w \cdot lam = w(lam + \rho) - \rho` for the
+dot action of the Weyl group. If $`u \le v` in the Bruhat order, the Verma module $`M(v \cdot lam)`
+embeds in $`M(u \cdot lam)`. Along an edge $`v = s_{\beta} u` of the Bruhat graph, for a positive
+root $`\beta`, the coroot of $`\beta` takes a natural number value on $`u \cdot lam + \rho`, and the
+embedding is Verma's embedding of $`M(s_{\beta}\cdot mu)` in $`M(mu)` for $`mu = u \cdot lam`
+({name}`TauCeti.exists_injective_vermaModuleHom_dotAction_ofIdx`).
 
-For any weight `lam`, `TauCeti.VermaModule.dotHom` chooses an embedding of `M(w·lam)` in `M(lam)`
-when there is one, and is zero otherwise, and `TauCeti.VermaModule.dotTransition` chooses a map
-`M(v·lam) → M(u·lam)` through which the chosen map of `M(v·lam)` factors through that of `M(u·lam)`
-when there is one, and is zero otherwise. For `lam` dominant integral and `u ≤ v`, such a
+For any weight $`lam`, {forward}`TauCeti.VermaModule.dotHom` chooses an embedding of
+$`M(w \cdot lam)` in $`M(lam)` when there is one, and is zero otherwise, and
+{forward}`TauCeti.VermaModule.dotTransition` chooses a map $`M(v \cdot lam) \to M(u \cdot lam)`
+through which the chosen map of $`M(v \cdot lam)` factors through that of $`M(u \cdot lam)` when
+there is one, and is zero otherwise. For $`lam` dominant integral and $`u \le v`, such a
 factorisation exists, because nonzero homomorphisms between Verma modules are injective and unique
-up to a scalar (`TauCeti.VermaModule.exists_comp_eq_of_ne_zero`), and it is unique; these transition
-maps are injective and compose along the Bruhat order. The differential of the
+up to a scalar ({name}`TauCeti.VermaModule.exists_comp_eq_of_ne_zero`), and it is unique; these
+transition maps are injective and compose along the Bruhat order. The differential of the
 Bernstein–Gelfand–Gelfand complex has the transition maps, up to sign, as its components along the
 edges of the Bruhat graph.
 
-Along a simple root `αᵢ`, the chosen embedding of `M(sᵢ·lam)` has the same image as the embedding
-`TauCeti.simpleRootVermaHom`. So for `lam` dominant integral, the kernel of `M(lam) → L(lam)` is the
-sum of the images of the chosen embeddings of the `M(s·lam)` over the simple reflections `s`
-(`TauCeti.ker_irreducibleQuotientMk_eq_iSup_range_simpleRootVermaHom`).
+Along a simple root $`\alpha_i`, the chosen embedding of $`M(s_i \cdot lam)` has the same image as
+the embedding {name}`TauCeti.simpleRootVermaHom`. So for $`lam` dominant integral, the kernel of
+$`M(lam) \to L(lam)` is the sum of the images of the chosen embeddings of the $`M(s \cdot lam)` over
+the simple reflections $`s`
+({name}`TauCeti.ker_irreducibleQuotientMk_eq_iSup_range_simpleRootVermaHom`).
 
 ## Main definitions
 
-* `TauCeti.VermaModule.dotHom`: a chosen embedding of `M(w·lam)` in `M(lam)` if there is one, and
-  zero otherwise.
-* `TauCeti.VermaModule.dotTransition`: a chosen map `M(v·lam) → M(u·lam)` through which the chosen
-  map of `M(v·lam)` factors through that of `M(u·lam)` if there is one, and zero otherwise.
+* {forward}`TauCeti.VermaModule.dotHom`: a chosen embedding of $`M(w \cdot lam)` in $`M(lam)` if
+  there is one, and zero otherwise.
+* {forward}`TauCeti.VermaModule.dotTransition`: a chosen map $`M(v \cdot lam) \to M(u \cdot lam)`
+  through which the chosen map of $`M(v \cdot lam)` factors through that of $`M(u \cdot lam)` if
+  there is one, and zero otherwise.
 
 ## Main results
 
-* `TauCeti.IsDominantIntegral.exists_injective_vermaModuleHom_of_bruhatLE`: **Verma embeddings
-  along the Bruhat order**.
-* `TauCeti.IsDominantIntegral.injective_dotHom` and
-  `TauCeti.IsDominantIntegral.dotHom_comp_dotTransition`: for `lam` dominant integral, the chosen
-  maps are embeddings, and they factor through the transition maps.
-* `TauCeti.IsDominantIntegral.dotTransition_comp_dotTransition` and
-  `TauCeti.IsDominantIntegral.injective_dotTransition`: the transition maps compose, and are
-  injective.
-* `TauCeti.VermaModule.bijective_dotHom_one` and
-  `TauCeti.VermaModule.dotHom_one_comp_dotTransition`: the chosen embedding of `M(1·lam)` in
-  `M(lam)` is bijective, so every chosen map factors through it.
-* `TauCeti.VermaModule.range_dotHom_ofIdx` and
-  `TauCeti.IsDominantIntegral.ker_irreducibleQuotientMk_eq_iSup_range_dotHom`: the image of the
-  chosen embedding along a simple root, and the kernel of `M(lam) → L(lam)`.
+* {forward}`TauCeti.IsDominantIntegral.exists_injective_vermaModuleHom_of_bruhatLE`: *Verma
+  embeddings along the Bruhat order*.
+* {forward}`TauCeti.IsDominantIntegral.injective_dotHom` and
+  {forward}`TauCeti.IsDominantIntegral.dotHom_comp_dotTransition`: for $`lam` dominant integral, the
+  chosen maps are embeddings, and they factor through the transition maps.
+* {forward}`TauCeti.IsDominantIntegral.dotTransition_comp_dotTransition` and
+  {forward}`TauCeti.IsDominantIntegral.injective_dotTransition`: the transition maps compose, and
+  are injective.
+* {forward}`TauCeti.VermaModule.bijective_dotHom_one` and
+  {forward}`TauCeti.VermaModule.dotHom_one_comp_dotTransition`: the chosen embedding of
+  $`M(1 \cdot lam)` in $`M(lam)` is bijective, so every chosen map factors through it.
+* {forward}`TauCeti.VermaModule.range_dotHom_ofIdx` and
+  {forward}`TauCeti.IsDominantIntegral.ker_irreducibleQuotientMk_eq_iSup_range_dotHom`: the image of
+  the chosen embedding along a simple root, and the kernel of $`M(lam) \to L(lam)`.
 
 ## References
 
-* J. E. Humphreys, *Representations of Semisimple Lie Algebras in the BGG Category `O`*, GSM 94,
+* J. E. Humphreys, _Representations of Semisimple Lie Algebras in the BGG Category $`O`_, GSM 94,
   Theorem 4.2, Theorem 4.6 and §6.3.
 -/
 
@@ -80,8 +87,9 @@ variable {K : Type u} {L : Type v} [Field K] [CharZero K] [LieRing L] [LieAlgebr
   {H : LieSubalgebra K L} [H.IsCartanSubalgebra] [IsTriangularizable K H L]
   {b : (IsKilling.rootSystem H).Base} {lam : Dual K H}
 
-/-- **Verma embeddings along a step of the Bruhat order**: if `lam` is dominant integral and `u < v`
-is a step of the Bruhat order of the Weyl group, `M(v·lam)` embeds in `M(u·lam)`. -/
+/-- *Verma embeddings along a step of the Bruhat order*: if {lean}`lam` is dominant integral and
+$`u < v` is a step of the Bruhat order of the Weyl group, $`M(v \cdot lam)` embeds in
+$`M(u \cdot lam)`. -/
 theorem IsDominantIntegral.exists_injective_vermaModuleHom_of_bruhatStep
     (hlam : IsDominantIntegral b lam) {u v : (IsKilling.rootSystem H).weylGroup}
     (h : (weylCoxeterSystem (IsKilling.rootSystem H) b).BruhatStep u v) :
@@ -99,8 +107,8 @@ theorem IsDominantIntegral.exists_injective_vermaModuleHom_of_bruhatStep
   exact exists_injective_vermaModuleHom_dotAction_ofIdx (hlam.isIntegralWeight.dotAction u)
     (by rwa [mem_posRoots]) hn
 
-/-- **Verma embeddings along the Bruhat order**: if `lam` is dominant integral and `u ≤ v` in the
-Bruhat order of the Weyl group, `M(v·lam)` embeds in `M(u·lam)`. -/
+/-- *Verma embeddings along the Bruhat order*: if {lean}`lam` is dominant integral and $`u \le v` in
+the Bruhat order of the Weyl group, $`M(v \cdot lam)` embeds in $`M(u \cdot lam)`. -/
 theorem IsDominantIntegral.exists_injective_vermaModuleHom_of_bruhatLE
     (hlam : IsDominantIntegral b lam) {u v : (IsKilling.rootSystem H).weylGroup}
     (h : (weylCoxeterSystem (IsKilling.rootSystem H) b).BruhatLE u v) :
@@ -118,19 +126,20 @@ namespace VermaModule
 variable (b lam)
 
 open scoped Classical in
-/-- A chosen embedding of `M(w·lam)` in `M(lam)` if there is one, and `0` otherwise. When `lam` is
-dominant integral there is one for every `w` (`TauCeti.IsDominantIntegral.injective_dotHom`). -/
+/-- A chosen embedding of $`M(w \cdot lam)` in $`M(lam)` if there is one, and $`0` otherwise. When
+{lean}`lam` is dominant integral there is one for every {lean}`w`
+({forward}`TauCeti.IsDominantIntegral.injective_dotHom`). -/
 noncomputable def dotHom (w : (IsKilling.rootSystem H).weylGroup) :
     VermaModule b (dotAction (IsKilling.rootSystem H) b w lam) →ₗ⁅K,L⁆ VermaModule b lam :=
   if h : ∃ φ : VermaModule b (dotAction (IsKilling.rootSystem H) b w lam) →ₗ⁅K,L⁆
       VermaModule b lam, Function.Injective φ then h.choose else 0
 
 open scoped Classical in
-/-- A chosen map `M(v·lam) → M(u·lam)` through which the chosen map of `M(v·lam)` to `M(lam)`
-factors through that of `M(u·lam)` if there is such a factorisation, and `0` otherwise. When `lam`
-is dominant integral and `u ≤ v` in the Bruhat order, the factorisation exists and is unique, and
-these maps are injective and compose
-(`TauCeti.IsDominantIntegral.dotTransition_comp_dotTransition`). -/
+/-- A chosen map $`M(v \cdot lam) \to M(u \cdot lam)` through which the chosen map of
+$`M(v \cdot lam)` to $`M(lam)` factors through that of $`M(u \cdot lam)` if there is such a
+factorisation, and $`0` otherwise. When {lean}`lam` is dominant integral and $`u \le v` in the
+Bruhat order, the factorisation exists and is unique, and these maps are injective and compose
+({forward}`TauCeti.IsDominantIntegral.dotTransition_comp_dotTransition`). -/
 noncomputable def dotTransition (u v : (IsKilling.rootSystem H).weylGroup) :
     VermaModule b (dotAction (IsKilling.rootSystem H) b v lam) →ₗ⁅K,L⁆
       VermaModule b (dotAction (IsKilling.rootSystem H) b u lam) :=
@@ -138,7 +147,7 @@ noncomputable def dotTransition (u v : (IsKilling.rootSystem H).weylGroup) :
 
 variable {b lam}
 
-/-- If `M(w·lam)` embeds in `M(lam)`, the chosen map is injective. -/
+/-- If $`M(w \cdot lam)` embeds in $`M(lam)`, the chosen map is injective. -/
 theorem injective_dotHom_of_exists {w : (IsKilling.rootSystem H).weylGroup}
     (h : ∃ φ : VermaModule b (dotAction (IsKilling.rootSystem H) b w lam) →ₗ⁅K,L⁆
       VermaModule b lam, Function.Injective φ) :
@@ -147,7 +156,7 @@ theorem injective_dotHom_of_exists {w : (IsKilling.rootSystem H).weylGroup}
   rw [dotHom, dite_eq_left h]
   exact h.choose_spec
 
-/-- If `M(w·lam)` does not embed in `M(lam)`, the chosen map is zero. -/
+/-- If $`M(w \cdot lam)` does not embed in $`M(lam)`, the chosen map is zero. -/
 theorem dotHom_eq_zero_of_not_exists {w : (IsKilling.rootSystem H).weylGroup}
     (h : ¬∃ φ : VermaModule b (dotAction (IsKilling.rootSystem H) b w lam) →ₗ⁅K,L⁆
       VermaModule b lam, Function.Injective φ) :
@@ -155,8 +164,8 @@ theorem dotHom_eq_zero_of_not_exists {w : (IsKilling.rootSystem H).weylGroup}
   classical
   rw [dotHom, dite_eq_right h]
 
-/-- If the chosen map of `M(v·lam)` to `M(lam)` factors through that of `M(u·lam)`, the transition
-map is such a factorisation. -/
+/-- If the chosen map of $`M(v \cdot lam)` to $`M(lam)` factors through that of $`M(u \cdot lam)`,
+the transition map is such a factorisation. -/
 theorem dotHom_comp_dotTransition_of_exists {u v : (IsKilling.rootSystem H).weylGroup}
     (h : ∃ φ, (dotHom b lam u).comp φ = dotHom b lam v) :
     (dotHom b lam u).comp (dotTransition b lam u v) = dotHom b lam v := by
@@ -164,8 +173,8 @@ theorem dotHom_comp_dotTransition_of_exists {u v : (IsKilling.rootSystem H).weyl
   rw [dotTransition, dite_eq_left h]
   exact h.choose_spec
 
-/-- If the chosen map of `M(v·lam)` to `M(lam)` does not factor through that of `M(u·lam)`, the
-transition map is zero. -/
+/-- If the chosen map of $`M(v \cdot lam)` to $`M(lam)` does not factor through that of
+$`M(u \cdot lam)`, the transition map is zero. -/
 theorem dotTransition_eq_zero_of_not_exists {u v : (IsKilling.rootSystem H).weylGroup}
     (h : ¬∃ φ, (dotHom b lam u).comp φ = dotHom b lam v) :
     dotTransition b lam u v = 0 := by
@@ -174,8 +183,8 @@ theorem dotTransition_eq_zero_of_not_exists {u v : (IsKilling.rootSystem H).weyl
 
 variable (b lam)
 
-/-- The chosen map of `M(1·lam)` to `M(lam)` is injective: as `1·lam = lam`, the generator of
-`M(lam)` is a highest weight vector of weight `1·lam`. -/
+/-- The chosen map of $`M(1 \cdot lam)` to $`M(lam)` is injective: as $`1 \cdot lam = lam`, the
+generator of $`M(lam)` is a highest weight vector of weight $`1 \cdot lam`. -/
 theorem injective_dotHom_one : Function.Injective (dotHom b lam 1) := by
   have hv : IsHighestWeightVector b (dotAction (IsKilling.rootSystem H) b 1 lam)
       (vermaGenerator b lam) := by
@@ -183,8 +192,8 @@ theorem injective_dotHom_one : Function.Injective (dotHom b lam 1) := by
     exact isHighestWeightVector_vermaGenerator b lam
   exact injective_dotHom_of_exists ⟨_, hv.injective_lift⟩
 
-/-- The chosen embedding of `M(1·lam)` in `M(lam)` sends the generator to a nonzero multiple of the
-generator. -/
+/-- The chosen embedding of $`M(1 \cdot lam)` in $`M(lam)` sends the generator to a nonzero multiple
+of the generator. -/
 theorem exists_dotHom_one_vermaGenerator_eq_smul :
     ∃ c : K, c ≠ 0 ∧ dotHom b lam 1 (vermaGenerator b _) = c • vermaGenerator b lam := by
   -- The image of the generator is a highest weight vector of weight `1·lam = lam`.
@@ -195,7 +204,7 @@ theorem exists_dotHom_one_vermaGenerator_eq_smul :
     exact (dotAction_one _ b lam).symm
   exact exists_eq_smul_of_isHighestWeightVector (isHighestWeightVector_vermaGenerator b lam) hv
 
-/-- The chosen embedding of `M(1·lam)` in `M(lam)` is bijective. -/
+/-- The chosen embedding of $`M(1 \cdot lam)` in $`M(lam)` is bijective. -/
 theorem bijective_dotHom_one : Function.Bijective (dotHom b lam 1) := by
   refine ⟨injective_dotHom_one b lam,
     (LieModuleHom.range_eq_top _).mp (top_le_iff.mp ?_)⟩
@@ -204,8 +213,9 @@ theorem bijective_dotHom_one : Function.Bijective (dotHom b lam 1) := by
     LieSubmodule.lieSpan_le, Set.singleton_subset_iff]
   exact ⟨c⁻¹ • vermaGenerator b _, by rw [map_smul, hgen, inv_smul_smul₀ hc]⟩
 
-/-- The chosen map of `M(v·lam)` to `M(lam)` factors through the chosen embedding of `M(1·lam)` by
-the transition map: it is the bijection `M(1·lam) → M(lam)` composed with its inverse. -/
+/-- The chosen map of $`M(v \cdot lam)` to $`M(lam)` factors through the chosen embedding of
+$`M(1 \cdot lam)` by the transition map: it is the bijection $`M(1 \cdot lam) \to M(lam)` composed
+with its inverse. -/
 theorem dotHom_one_comp_dotTransition (v : (IsKilling.rootSystem H).weylGroup) :
     (dotHom b lam 1).comp (dotTransition b lam 1 v) = dotHom b lam v := by
   let e := LieModuleEquiv.ofBijective _ (bijective_dotHom_one b lam)
@@ -215,7 +225,7 @@ theorem dotHom_one_comp_dotTransition (v : (IsKilling.rootSystem H).weylGroup) :
     ← LieModuleEquiv.ofBijective_apply _ (bijective_dotHom_one b lam)]
   exact e.apply_symm_apply _
 
-/-- The pointwise form of `TauCeti.VermaModule.dotHom_one_comp_dotTransition`. -/
+/-- The pointwise form of {name}`TauCeti.VermaModule.dotHom_one_comp_dotTransition`. -/
 @[simp]
 theorem dotHom_one_dotTransition_apply (v : (IsKilling.rootSystem H).weylGroup)
     (x : VermaModule b (dotAction (IsKilling.rootSystem H) b v lam)) :
@@ -224,9 +234,9 @@ theorem dotHom_one_dotTransition_apply (v : (IsKilling.rootSystem H).weylGroup)
 
 variable {b lam}
 
-/-- Along a simple root `αᵢ` on whose coroot `lam` takes a natural number value, the chosen map of
-`M(sᵢ·lam)` to `M(lam)` is a nonzero multiple of the embedding `TauCeti.simpleRootVermaHom` built
-from any nonzero `f`. -/
+/-- Along a simple root $`\alpha_i` on whose coroot {lean}`lam` takes a natural number value, the
+chosen map of $`M(s_i \cdot lam)` to $`M(lam)` is a nonzero multiple of the embedding
+{name}`TauCeti.simpleRootVermaHom` built from any nonzero {lean}`f`. -/
 theorem exists_dotHom_ofIdx_eq_smul {i : H.root} (hi : i ∈ b.support) {n : ℕ}
     (hn : lam ((IsKilling.rootSystem H).coroot i) = (n : K)) {f : L}
     (hf : f ∈ rootSpace H ((-(i : Weight K H L) : Weight K H L) : H → K)) (hf0 : f ≠ 0) :
@@ -241,9 +251,9 @@ theorem exists_dotHom_ofIdx_eq_smul {i : H.root} (hi : i ∈ b.support) {n : ℕ
   obtain ⟨c, hc⟩ := exists_eq_smul_of_ne_zero hφ0 (dotHom b lam _)
   exact ⟨c, fun hc0 ↦ hd0 (by rw [hc, hc0, zero_smul]), hc⟩
 
-/-- Along a simple root `αᵢ` on whose coroot `lam` takes a natural number value, the chosen
-embedding of `M(sᵢ·lam)` in `M(lam)` has the same image as the embedding
-`TauCeti.simpleRootVermaHom` built from any nonzero `f`. -/
+/-- Along a simple root $`\alpha_i` on whose coroot {lean}`lam` takes a natural number value, the
+chosen embedding of $`M(s_i \cdot lam)` in $`M(lam)` has the same image as the embedding
+{name}`TauCeti.simpleRootVermaHom` built from any nonzero {lean}`f`. -/
 theorem range_dotHom_ofIdx {i : H.root} (hi : i ∈ b.support) {n : ℕ}
     (hn : lam ((IsKilling.rootSystem H).coroot i) = (n : K)) {f : L}
     (hf : f ∈ rootSpace H ((-(i : Weight K H L) : Weight K H L) : H → K)) (hf0 : f ≠ 0) :
@@ -264,15 +274,16 @@ namespace IsDominantIntegral
 variable (hlam : IsDominantIntegral b lam)
 include hlam
 
-/-- For `lam` dominant integral, the chosen map of `M(w·lam)` to `M(lam)` is injective. -/
+/-- For {lean}`lam` dominant integral, the chosen map of $`M(w \cdot lam)` to $`M(lam)` is
+injective. -/
 theorem injective_dotHom (w : (IsKilling.rootSystem H).weylGroup) :
     Function.Injective (dotHom b lam w) := by
   obtain ⟨φ, hφ⟩ :=
     hlam.exists_injective_vermaModuleHom_of_bruhatLE (CoxeterSystem.one_bruhatLE _ w)
   exact injective_dotHom_of_exists ⟨(dotHom b lam 1).comp φ, (injective_dotHom_one b lam).comp hφ⟩
 
-/-- For `lam` dominant integral and `u ≤ v` in the Bruhat order, the embedding of `M(v·lam)` in
-`M(lam)` is that of `M(u·lam)` composed with the transition map. -/
+/-- For {lean}`lam` dominant integral and $`u \le v` in the Bruhat order, the embedding of
+$`M(v \cdot lam)` in $`M(lam)` is that of $`M(u \cdot lam)` composed with the transition map. -/
 theorem dotHom_comp_dotTransition {u v : (IsKilling.rootSystem H).weylGroup}
     (h : (weylCoxeterSystem (IsKilling.rootSystem H) b).BruhatLE u v) :
     (dotHom b lam u).comp (dotTransition b lam u v) = dotHom b lam v := by
@@ -282,16 +293,17 @@ theorem dotHom_comp_dotTransition {u v : (IsKilling.rootSystem H).weylGroup}
   have hu0 : dotHom b lam u ≠ 0 := LieModuleHom.ne_zero_of_injective (hlam.injective_dotHom u)
   exact dotHom_comp_dotTransition_of_exists (exists_comp_eq_of_ne_zero hψ0 hu0 _)
 
-/-- For `lam` dominant integral and `u ≤ v` in the Bruhat order, the embedding of `M(u·lam)` in
-`M(lam)` takes the image of `x` under the transition map to the image of `x` under the embedding
-of `M(v·lam)`. -/
+/-- For {lean}`lam` dominant integral and $`u \le v` in the Bruhat order, the embedding of
+$`M(u \cdot lam)` in $`M(lam)` takes the image of {lean}`x` under the transition map to the image of
+{lean}`x` under the embedding of $`M(v \cdot lam)`. -/
 theorem dotHom_dotTransition_apply {u v : (IsKilling.rootSystem H).weylGroup}
     (h : (weylCoxeterSystem (IsKilling.rootSystem H) b).BruhatLE u v) (x) :
     dotHom b lam u (dotTransition b lam u v x) = dotHom b lam v x :=
   DFunLike.congr_fun (hlam.dotHom_comp_dotTransition h) x
 
-/-- **The transition maps compose**: for `lam` dominant integral and `u ≤ v ≤ w` in the Bruhat
-order, the transition `M(w·lam) → M(u·lam)` is the composite of those through `M(v·lam)`. -/
+/-- *The transition maps compose*: for {lean}`lam` dominant integral and $`u \le v \le w` in the
+Bruhat order, the transition $`M(w \cdot lam) \to M(u \cdot lam)` is the composite of those through
+$`M(v \cdot lam)`. -/
 theorem dotTransition_comp_dotTransition {u v w : (IsKilling.rootSystem H).weylGroup}
     (huv : (weylCoxeterSystem (IsKilling.rootSystem H) b).BruhatLE u v)
     (hvw : (weylCoxeterSystem (IsKilling.rootSystem H) b).BruhatLE v w) :
@@ -300,8 +312,8 @@ theorem dotTransition_comp_dotTransition {u v w : (IsKilling.rootSystem H).weylG
     rw [LieModuleHom.comp_apply, hlam.dotHom_dotTransition_apply huv,
       hlam.dotHom_dotTransition_apply hvw, hlam.dotHom_dotTransition_apply (huv.trans hvw)]
 
-/-- For `lam` dominant integral and `u ≤ v` in the Bruhat order, the transition map
-`M(v·lam) → M(u·lam)` is injective. -/
+/-- For {lean}`lam` dominant integral and $`u \le v` in the Bruhat order, the transition map
+$`M(v \cdot lam) \to M(u \cdot lam)` is injective. -/
 theorem injective_dotTransition {u v : (IsKilling.rootSystem H).weylGroup}
     (h : (weylCoxeterSystem (IsKilling.rootSystem H) b).BruhatLE u v) :
     Function.Injective (dotTransition b lam u v) := by
@@ -309,17 +321,19 @@ theorem injective_dotTransition {u v : (IsKilling.rootSystem H).weylGroup}
   rw [← hlam.dotHom_comp_dotTransition h, LieModuleHom.coe_comp] at hv
   exact hv.of_comp
 
-/-- For `lam` dominant integral, the transition map from `M(u·lam)` to itself is the identity. -/
+/-- For {lean}`lam` dominant integral, the transition map from $`M(u \cdot lam)` to itself is the
+identity.
+-/
 @[simp]
 theorem dotTransition_self (u : (IsKilling.rootSystem H).weylGroup) :
     dotTransition b lam u u = LieModuleHom.id :=
   LieModuleHom.ext fun x ↦ hlam.injective_dotHom u <|
     hlam.dotHom_dotTransition_apply (CoxeterSystem.bruhatLE_refl _ u) x
 
-/-- For `lam` dominant integral, the kernel of `M(lam) → L(lam)` is the sum of the images of the
-chosen embeddings of the `M(s·lam)` in `M(lam)`, over the simple reflections `s`: along a simple
-root they have the images of the embeddings `TauCeti.simpleRootVermaHom`
-(`TauCeti.ker_irreducibleQuotientMk_eq_iSup_range_simpleRootVermaHom`). -/
+/-- For {lean}`lam` dominant integral, the kernel of $`M(lam) \to L(lam)` is the sum of the images
+of the chosen embeddings of the $`M(s \cdot lam)` in $`M(lam)`, over the simple reflections $`s`:
+along a simple root they have the images of the embeddings {name}`TauCeti.simpleRootVermaHom`
+({name}`TauCeti.ker_irreducibleQuotientMk_eq_iSup_range_simpleRootVermaHom`). -/
 theorem ker_irreducibleQuotientMk_eq_iSup_range_dotHom :
     (irreducibleQuotientMk b lam).ker =
       ⨆ w : {w // (weylCoxeterSystem (IsKilling.rootSystem H) b).length w = 1},

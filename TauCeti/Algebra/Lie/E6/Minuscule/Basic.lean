@@ -7,44 +7,54 @@ module
 
 public import TauCeti.Algebra.Lie.Presentation.MinusculeWeightTable.Basic
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E6.MinusculeWeight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 
 /-!
 # A 27-dimensional representation of the type-E6 Serre presentation
 
-This file constructs a 27-dimensional representation of the type-`E₆` Serre presentation. The
+This file constructs a 27-dimensional representation of the type-$`E_6` Serre presentation. The
 coordinate basis is indexed by the Weyl orbit of the first fundamental weight enumerated by
-`TauCeti.DynkinType.e6MinusculeWeight`.
+{name}`TauCeti.DynkinType.e6MinusculeWeight`.
 
-For a simple root `i`, the raising matrix sends the basis vector of weight `μ` to the basis vector
-of weight `μ + αᵢ` when `⟨μ, αᵢ∨⟩ = -1`, and to zero otherwise. The lowering matrix is defined
-dually. The Cartan generator acts diagonally by the simple-coroot coordinate of the weight. These
-integral matrices satisfy the Serre relations for the transposed type-`E₆` Cartan matrix.
-Identifying this presentation with the split semisimple Lie algebra of type `E₆`, and hence
-interpreting these matrices as a representation of that algebra, remains downstream.
+For a simple root $`i`, the raising matrix sends the basis vector of weight $`\mu` to the basis
+vector of weight $`\mu + \alpha_i` when $`\langle\mu, \alpha_i\lor\rangle = -1`, and to zero
+otherwise. The lowering matrix is defined dually. The Cartan generator acts diagonally by the
+simple-coroot coordinate of the weight. These integral matrices satisfy the Serre relations for the
+transposed type-$`E_6` Cartan matrix. Identifying this presentation with the split semisimple Lie
+algebra of type $`E_6`, and hence interpreting these matrices as a representation of that algebra,
+remains downstream.
 
-This is the representation-theoretic input for the full-weight type-`E₆` Chevalley--Demazure
+This is the representation-theoretic input for the full-weight type-$`E_6` Chevalley--Demazure
 carrier. The weights span the full character lattice by
-`TauCeti.DynkinType.span_range_e6MinusculeWeight_eq_top`.
+{name}`TauCeti.DynkinType.span_range_e6MinusculeWeight_eq_top`.
 
 ## Main declarations
 
-* `TauCeti.E6Minuscule.raisingMatrix`, `loweringMatrix`, and `cartanGeneratorMatrix`: the
-  integral Chevalley generators on the minuscule weight basis.
-* `TauCeti.E6Minuscule.weightTable`: the minuscule weight table the construction reads, with
-  `weightTable_cartanMatrix`, `weightTable_weight` and `weightTable_reflection` evaluating its
-  three data fields.
-* `TauCeti.E6Minuscule.weightTable_raisingMatrix` and `weightTable_loweringMatrix`: the weight
-  table's raising and lowering matrices are the named ones.
-* `TauCeti.E6Minuscule.isSerreSystem`: the generators satisfy the type-`E₆` Serre relations.
-* `TauCeti.E6Minuscule.serreRepresentation`: the induced homomorphism from the integral
-  type-`E₆` Serre presentation.
+* {forward}`TauCeti.E6Minuscule.raisingMatrix`,
+  {forward (full := TauCeti.E6Minuscule.loweringMatrix)}`loweringMatrix`, and
+  {forward (full := TauCeti.E6Minuscule.cartanGeneratorMatrix)}`cartanGeneratorMatrix`: the integral
+  Chevalley generators on the minuscule weight basis.
+* {forward}`TauCeti.E6Minuscule.weightTable`: the minuscule weight table the construction reads,
+  with {forward (full := TauCeti.E6Minuscule.weightTable_cartanMatrix)}`weightTable_cartanMatrix`,
+  {forward (full := TauCeti.E6Minuscule.weightTable_weight)}`weightTable_weight` and
+  {forward (full := TauCeti.E6Minuscule.weightTable_reflection)}`weightTable_reflection` evaluating
+  its three data fields.
+* {forward}`TauCeti.E6Minuscule.weightTable_raisingMatrix` and
+  {forward (full := TauCeti.E6Minuscule.weightTable_loweringMatrix)}`weightTable_loweringMatrix`:
+  the weight table's raising and lowering matrices are the named ones.
+* {forward}`TauCeti.E6Minuscule.isSerreSystem`: the generators satisfy the type-$`E_6` Serre
+  relations.
+* {forward}`TauCeti.E6Minuscule.serreRepresentation`: the induced homomorphism from the integral
+  type-$`E_6` Serre presentation.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate V.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§13.4 and 27.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate V.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§13.4 and 27.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.2.
 -/
 
 public section
@@ -67,7 +77,7 @@ private theorem e6MinusculeWeight_reflection_apply (i : Fin 6) (a : Fin 27) (j :
   rw [root_e6SimpleIndex] at h
   simpa using h
 
-/-- **The twenty-seven minuscule weights of type `E₆`, as a minuscule weight table.** The Cartan
+/-- *The twenty-seven minuscule weights of type $`E_6`, as a minuscule weight table.* The Cartan
 matrix is transposed, which is the convention placing the coroot index first. -/
 def weightTable : TauCeti.MinusculeWeightTable (Fin 6) (Fin 27) where
   cartanMatrix := (CartanMatrix.E 6)ᵀ
@@ -87,18 +97,18 @@ def weightTable : TauCeti.MinusculeWeightTable (Fin 6) (Fin 27) where
     exact e6MinusculeWeight_reflection_apply i a j
   weight_injective := e6MinusculeWeight_injective
 
-/-- The Cartan matrix of the type-`E₆` minuscule weight table is the transposed `E₆` Cartan
+/-- The Cartan matrix of the type-$`E_6` minuscule weight table is the transposed $`E_6` Cartan
 matrix. -/
 @[simp]
 theorem weightTable_cartanMatrix : weightTable.cartanMatrix = (CartanMatrix.E 6)ᵀ :=
   (rfl)
 
-/-- The weights of the type-`E₆` minuscule weight table are the minuscule weights. -/
+/-- The weights of the type-$`E_6` minuscule weight table are the minuscule weights. -/
 @[simp]
 theorem weightTable_weight : weightTable.weight = e6MinusculeWeight :=
   (rfl)
 
-/-- The simple reflections of the type-`E₆` minuscule weight table are the minuscule
+/-- The simple reflections of the type-$`E_6` minuscule weight table are the minuscule
 reflections. -/
 @[simp]
 theorem weightTable_reflection (i : Fin 6) :
@@ -114,26 +124,26 @@ theorem e6MinusculeWeight_reflection_apply_self (i : Fin 6) (a : Fin 27) :
 
 /-! ## The Chevalley generators -/
 
-/-- The raising matrix of the `i`-th simple root on the integral minuscule weight basis. -/
+/-- The raising matrix of the {lean}`i`-th simple root on the integral minuscule weight basis. -/
 def raisingMatrix (i : Fin 6) : Matrix (Fin 27) (Fin 27) ℤ :=
   weightTable.raisingMatrix i
 
-/-- The lowering matrix of the `i`-th simple root on the integral minuscule weight basis. -/
+/-- The lowering matrix of the {lean}`i`-th simple root on the integral minuscule weight basis. -/
 def loweringMatrix (i : Fin 6) : Matrix (Fin 27) (Fin 27) ℤ :=
   weightTable.loweringMatrix i
 
-/-- The diagonal matrix of the `i`-th simple coroot on the integral minuscule weight basis. -/
+/-- The diagonal matrix of the {lean}`i`-th simple coroot on the integral minuscule weight basis. -/
 def cartanGeneratorMatrix (i : Fin 6) : Matrix (Fin 27) (Fin 27) ℤ :=
   weightTable.cartanGeneratorMatrix i
 
-/-- The raising matrices of the type-`E₆` minuscule weight table are the named raising
+/-- The raising matrices of the type-$`E_6` minuscule weight table are the named raising
 matrices. -/
 @[simp]
 theorem weightTable_raisingMatrix (i : Fin 6) :
     weightTable.raisingMatrix i = raisingMatrix i :=
   (rfl)
 
-/-- The lowering matrices of the type-`E₆` minuscule weight table are the named lowering
+/-- The lowering matrices of the type-$`E_6` minuscule weight table are the named lowering
 matrices. -/
 @[simp]
 theorem weightTable_loweringMatrix (i : Fin 6) :
@@ -189,19 +199,19 @@ theorem loweringMatrix_pow_two (i : Fin 6) : loweringMatrix i ^ 2 = 0 :=
 
 /-! ## The Serre relations -/
 
-/-- At each simple node, the three integral minuscule matrices form an `sl₂` triple. -/
+/-- At each simple node, the three integral minuscule matrices form an $`sl_2` triple. -/
 theorem isSl2Triple (i : Fin 6) :
     _root_.IsSl2Triple (cartanGeneratorMatrix i) (raisingMatrix i) (loweringMatrix i) :=
   weightTable.isSl2Triple i (exists_e6MinusculeWeight_apply_eq_neg_one i)
 
-/-- **The integral `27`-dimensional minuscule matrices satisfy the Serre relations of type
-`E₆`.** The transpose is the convention in which the coroot index precedes the root index. -/
+/-- *The integral $`27`-dimensional minuscule matrices satisfy the Serre relations of type
+$`E_6`.* The transpose is the convention in which the coroot index precedes the root index. -/
 theorem isSerreSystem :
     TauCeti.IsSerreSystem ℤ (CartanMatrix.E 6)ᵀ cartanGeneratorMatrix raisingMatrix
       loweringMatrix :=
   weightTable.isSerreSystem
 
-/-- The integral `27`-dimensional minuscule representation of the type-`E₆` Serre
+/-- The integral $`27`-dimensional minuscule representation of the type-$`E_6` Serre
 presentation. -/
 noncomputable def serreRepresentation :
     Matrix.ToLieAlgebra ℤ (CartanMatrix.E 6)ᵀ →ₗ⁅ℤ⁆ Matrix (Fin 27) (Fin 27) ℤ :=

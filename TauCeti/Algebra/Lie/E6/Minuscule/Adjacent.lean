@@ -9,11 +9,13 @@ public import TauCeti.Algebra.Lie.E6.Minuscule.GroupScheme
 public import TauCeti.LinearAlgebra.Matrix.Cartan.Basic
 import TauCeti.LinearAlgebra.Matrix.UnipotentCommutator
 
+set_option doc.verso true
+
 /-!
 # Nested commutators in the E₆ minuscule carrier
 
 At adjacent simple nodes, the numbered root points satisfy
-`⁅⁅xᵢ(t), xⱼ(s)⁆, x₋ⱼ(r)⁆ = xᵢ(t * s * r)`, and the analogous identity with
+$`[[x_i(t), x_j(s)], x_{-j}(r)] = x_i(t s r)`, and the analogous identity with
 all root signs reversed. These identities hold over every commutative ring, including rings
 with torsion. They recover a simple-root parameter from the commutator at the sum of two
 adjacent roots, without choosing a parametrization of that nonsimple root subgroup.
@@ -24,11 +26,11 @@ translation. No identification with the pinned simply connected group scheme is 
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§25–26.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§25–26.
 * The proofs adapt the nested-commutator argument in
-  `TauCeti.Algebra.Lie.E7.Minuscule.ChevalleyRelations`, using the shared integral matrix
-  identity `Matrix.coe_commutatorElement_commutatorElement_eq_one_add_smul`.
+  {module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.ChevalleyRelations`, using the shared integral
+  matrix identity {name}`Matrix.coe_commutatorElement_commutatorElement_eq_one_add_smul`.
 -/
 
 public section

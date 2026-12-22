@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Lie.GeneralLinear.QuantumMinor.Alternating
 import Mathlib.Algebra.Ring.NegOnePow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The comatrix identity for quantum minors
@@ -16,10 +19,12 @@ shift, give the full minor on the diagonal and zero off the diagonal. The proof 
 minor along its last column after moving the column to be replaced there. A duplicate column
 accounts for the zero terms. The Capelli comatrix is the case of the full row and column tuples.
 
-`Matrix.quantumComatrix` packages the transposed signed cofactors of the full minor as a matrix,
-and `Matrix.quantumComatrix_mul_add_scalar` states the comatrix identity in matrix form.
+{forward}`Matrix.quantumComatrix` packages the transposed signed cofactors of the full minor as a
+matrix, and {forward}`Matrix.quantumComatrix_mul_add_scalar` states the comatrix identity in matrix
+form.
 
-The quantum comatrix convention is that of L. Alpöge's `Formalism.REAL.QComatrix`.
+The quantum comatrix convention is that of L. Alpöge's the quantum comatrix module of the source
+formalization.
 -/
 
 public section
@@ -30,8 +35,9 @@ namespace Matrix
 
 variable {ι K A : Type*} [DecidableEq ι] [CommRing K] [Ring A] [Algebra K A] {n : ℕ}
 
-/-- The quantum comatrix identity on any row and column tuples. The last shifted entry
-multiplies its cofactor on the right. For `a = b = id` this is the Capelli comatrix identity. -/
+/-- The quantum comatrix identity on any row and column tuples. The last shifted entry multiplies
+its cofactor on the right. For $`a = b = \operatorname{id}` this is the Capelli comatrix identity.
+-/
 theorem quantumMinor_comatrix (E : Matrix ι ι A) (hE : E.HasMatrixUnitLieRelations)
     (u : K) (a b : Fin (n + 1) → ι) (i l : Fin (n + 1)) :
     (∑ j : Fin (n + 1), (-1 : ℤ) ^ (i.val + j.val) •
@@ -66,7 +72,7 @@ noncomputable def quantumComatrix (E : Matrix (Fin (n + 1)) (Fin (n + 1)) A) (u 
     Matrix (Fin (n + 1)) (Fin (n + 1)) A :=
   of fun i j ↦ (-1 : ℤ) ^ (i.val + j.val) • E.quantumMinor u (j.removeNth id) (i.removeNth id)
 
-/-- The `(i,j)` entry deletes row `j` and column `i` and applies the cofactor sign. -/
+/-- The $`(i,j)` entry deletes row {lean}`j` and column {lean}`i` and applies the cofactor sign. -/
 @[simp] theorem quantumComatrix_apply (E : Matrix (Fin (n + 1)) (Fin (n + 1)) A) (u : K)
     (i j : Fin (n + 1)) :
     E.quantumComatrix u i j =

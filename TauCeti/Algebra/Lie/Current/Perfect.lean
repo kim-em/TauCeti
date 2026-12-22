@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Lie.Current.ResidueCocycle
 public import TauCeti.Algebra.Lie.Extension.Basic
 public import Mathlib.Algebra.Lie.Solvable
 
+set_option doc.verso true
+
 /-!
 # Perfectness of residue central extensions
 
@@ -16,16 +18,17 @@ Over a field, the residue central extension of the formal current algebra of a p
 algebra is perfect exactly when the invariant symmetric form is nonzero. This is the
 perfectness condition needed for the universal central extension of a loop algebra.
 
-We use Mathlib's `LieAlgebra.ofTwoCocycle` directly. The form `Φ` has Mathlib's residue
-convention `Res(f dg) Φ(x, y)`; the affine convention with level form `κ` uses `Φ = -κ`.
-No degree derivation is adjoined. Perfectness is expressed by `derivedSeries R L 1 = ⊤`.
+We use Mathlib's {name}`LieAlgebra.ofTwoCocycle` directly. The form $`\Phi` has Mathlib's residue
+convention $`\operatorname{Res}(f dg) \Phi(x, y)`; the affine convention with level form $`\kappa`
+uses $`\Phi = -\kappa`. No degree derivation is adjoined. Perfectness is expressed by
+$`\operatorname{derivedSeries}(R, L, 1) = \top`.
 
 The derived-algebra membership lemmas can also be used over commutative rings to study the
 current summand and central form values separately, including the split extension at zero level.
 
 ## References
 
-* V. Kac, *Infinite-Dimensional Lie Algebras*, Chapter 7 (central extensions of loop algebras).
+* V. Kac, _Infinite-Dimensional Lie Algebras_, Chapter 7 (central extensions of loop algebras).
 -/
 
 public section
@@ -65,7 +68,7 @@ theorem ofProd_form_mem_derivedSeries (x y : L) :
     simp [bracket_ofTwoCocycle, residuePairing_tmul]
   rwa [← he] at hd
 
-/-- When `L` is perfect, the entire current summand lies in the derived algebra of its
+/-- When {lean}`L` is perfect, the entire current summand lies in the derived algebra of its
 residue central extension, including at zero level. -/
 theorem ofProd_current_mem_derivedSeries (hperfect : derivedSeries R L 1 = ⊤) (u : C) :
     ofProd c (u, 0) ∈ derivedSeries R E 1 := by

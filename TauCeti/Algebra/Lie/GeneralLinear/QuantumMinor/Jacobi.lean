@@ -11,6 +11,9 @@ import TauCeti.Algebra.MonoidAlgebra.Basic
 import TauCeti.Algebra.Lie.GeneralLinear.QuantumMinor.Polynomial
 import TauCeti.Algebra.Lie.GeneralLinear.QuantumMinor.Row
 import TauCeti.LinearAlgebra.Matrix.Nonsingular.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quantum Jacobi identity
@@ -20,7 +23,8 @@ spectral parameters. Expand along the last row, then use right cancellation afte
 a central indeterminate. The columns can be any permutation of the rows, so the identity
 applies to any pair of deleted columns and any pair of deleted rows after reordering.
 
-This is the complementary-minor identity of L. Alpöge (`Formalism.FourierDecayAlt.Qr.QJacobi`).
+This is the complementary-minor identity of L. Alpöge (the external declaration
+Formalism.FourierDecayAlt.Qr.QJacobi).
 -/
 
 public section
@@ -223,13 +227,13 @@ private theorem quantumMinor_jacobi_snoc [HasUniqueDiv A]
       · simp [E.quantumMinor_eq_zero_of_not_injective_left _ _ _ hr]
       · simp [E.quantumMinor_eq_zero_of_not_injective_left _ _ _ hs]
 
-/-- Quantum Jacobi identity in oriented tuple form. Move the two row labels to be deleted to
-the end (`r`, `s`) of the row tuple `R = Fin.snoc (Fin.snoc a r) s`, and move the first column
-label to be deleted to the end of the column tuple `C = R ∘ σ`. If the other deleted column is
-at an interior position `j.castSucc`, the alternating sum of products of minors is the full
-determinant times the minor with both rows and both columns deleted. The tuple order absorbs
-the orientation signs. See `quantumMinor_jacobi_last` for the case where the two deleted columns
-coincide. -/
+/-- Quantum Jacobi identity in oriented tuple form. Move the two row labels to be deleted to the end
+({lean}`r`, {lean}`s`) of the row tuple {forward_lean}`R = Fin.snoc (Fin.snoc a r) s`, and move the
+first column label to be deleted to the end of the column tuple $`C = R \circ \sigma`. If the other
+deleted column is at an interior position {lean}`j.castSucc`, the alternating sum of products of
+minors is the full determinant times the minor with both rows and both columns deleted. The tuple
+order absorbs the orientation signs. See {forward}`quantumMinor_jacobi_last` for the case where the
+two deleted columns coincide. -/
 theorem quantumMinor_jacobi [HasUniqueDiv A]
     (E : Matrix ι ι A) (hE : E.HasMatrixUnitLieRelations)
     (u : K) (a : Fin n → ι) (r s : ι) (σ : Equiv.Perm (Fin (n + 2))) (j : Fin (n + 1)) :
@@ -243,9 +247,9 @@ theorem quantumMinor_jacobi [HasUniqueDiv A]
   dsimp only at h
   rwa [Fin.snoc_castSucc] at h
 
-/-- The degenerate case of the quantum Jacobi identity (`quantumMinor_jacobi`): if the second
-deleted column is the last position of `C = R ∘ σ`, it coincides with the first one and the
-alternating sum of products of minors vanishes. -/
+/-- The degenerate case of the quantum Jacobi identity ({name}`quantumMinor_jacobi`): if the second
+deleted column is the last position of $`C = R \circ \sigma`, it coincides with the first one and
+the alternating sum of products of minors vanishes. -/
 theorem quantumMinor_jacobi_last [HasUniqueDiv A]
     (E : Matrix ι ι A) (hE : E.HasMatrixUnitLieRelations)
     (u : K) (a : Fin n → ι) (r s : ι) (σ : Equiv.Perm (Fin (n + 2))) :

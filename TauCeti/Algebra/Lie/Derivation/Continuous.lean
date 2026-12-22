@@ -7,58 +7,66 @@ module
 
 public import TauCeti.Algebra.Lie.Derivation.Center
 public import TauCeti.Topology.Algebra.Lie.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous derivations and continuous outer derivations
 
-For an algebra `A` with a topology, the continuous derivations form a Lie subalgebra
-`Der_cont(A)` of the derivation Lie algebra `Der(A)`. We give it the topology of pointwise
-convergence, induced from the product topology on `A → A`. For an associative topological algebra
-every inner derivation `ad z = ⁅z, -⁆` is continuous, and the bracket identity
-`⁅D, ad z⁆ = ad (D z)` shows that the image of `z ↦ ad z` is a Lie ideal of `Der_cont(A)`. The
-quotient by that image is the Lie algebra of **continuous outer derivations**
+For an algebra $`A` with a topology, the continuous derivations form a Lie subalgebra
+$`\operatorname{Der}_{\mathrm{cont}}(A)` of the derivation Lie algebra $`\operatorname{Der}(A)`. We
+give it the topology of pointwise convergence, induced from the product topology on $`A \to A`. For
+an associative topological algebra every inner derivation $`\operatorname{ad}(z) = [z, -]` is
+continuous, and the bracket identity $`[D, \operatorname{ad}(z)] = \operatorname{ad}(D(z))` shows
+that the image of $`z \mapsto ad z` is a Lie ideal of $`\operatorname{Der}_{\mathrm{cont}}(A)`. The
+quotient by that image is the Lie algebra of *continuous outer derivations*
 
-`OutDer_cont(A) = Der_cont(A) ⧸ ad(A)`,
+$`\operatorname{OutDer}_{\mathrm{cont}}(A) = \operatorname{Der}_{\mathrm{cont}}(A) / \operatorname{ad}(A)`,
 
 with the quotient topology, for which the class map is an open quotient map
-(`LieIdeal.isOpenQuotientMap_mkQ`).
+({name}`LieIdeal.isOpenQuotientMap_mkQ`).
 
-Two continuous derivations have the same class in `OutDer_cont(A)` exactly when they differ by an
-inner derivation `ad b` with `b ∈ A`. This is the form in which the class of a derivation is used:
-changing `δ` to `δ + ad b` changes the self-extension `E_δ(M)` of `TauCeti.DerivationExtension` only
-up to the isomorphism `TauCeti.DerivationExtension.innerEquiv` built from the actual element `b`.
-For that reason the ideal is the image of `ad` itself, not its closure, and `OutDer_cont(A)` need
-not be Hausdorff.
+Two continuous derivations have the same class in $`\operatorname{OutDer}_{\mathrm{cont}}(A)`
+exactly when they differ by an inner derivation $`\operatorname{ad}(b)` with $`b \in A`. This is the
+form in which the class of a derivation is used: changing $`\delta` to $`\delta + ad b` changes the
+self-extension $`E_{\delta}(M)` of
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.DerivationExtension.Basic")}`TauCeti.DerivationExtension`
+only up to the isomorphism
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.DerivationExtension.Basic")}`TauCeti.DerivationExtension.innerEquiv`
+built from the actual element $`b`. For that reason the ideal is the image of $`\operatorname{ad}`
+itself, not its closure, and $`\operatorname{OutDer}_{\mathrm{cont}}(A)` need not be Hausdorff.
 
 Continuous derivations and their outer classes are modules over the center: the identity
-`z • ad b = ad (z * b)` makes the action descend through the actual inner image.
-Multiplication by each fixed central coefficient is continuous for both topologies.
-Continuous derivations satisfy the Lie–Rinehart coefficient identity with restriction to
-the center as anchor; the corresponding outer anchor identities are in `OuterCenter`.
+$`z \cdot ad(b) = ad(z \cdot b)` makes the action descend through the actual inner image.
+Multiplication by each fixed central coefficient is continuous for both topologies. Continuous
+derivations satisfy the Lie–Rinehart coefficient identity with restriction to the center as anchor;
+the corresponding outer anchor identities are in the companion file on the outer center.
 
 ## Main definitions
 
-* `TauCeti.continuousDerivationLieAlgebra R A`: the continuous derivations, as a Lie subalgebra of
-  `TauCeti.derivationLieAlgebra R A`, with the topology of pointwise convergence.
-* `TauCeti.continuousInnerDerivation`: `z ↦ ad z`, as a continuous homomorphism of Lie algebras
-  from `A` to the continuous derivations.
-* `TauCeti.ContinuousOuterDerivation R A`: the quotient of the continuous derivations by the
-  inner derivations, with its quotient topology.
+* {forward}`TauCeti.continuousDerivationLieAlgebra` of $`R` and $`A`: the continuous derivations, as
+  a Lie subalgebra of {name}`TauCeti.derivationLieAlgebra` of $`R` and $`A`, with the topology of
+  pointwise convergence.
+* {forward}`TauCeti.continuousInnerDerivation`: $`z \mapsto ad z`, as a continuous homomorphism of
+  Lie algebras from $`A` to the continuous derivations.
+* {forward}`TauCeti.ContinuousOuterDerivation` of $`R` and $`A`: the quotient of the continuous
+  derivations by the inner derivations, with its quotient topology.
 
 ## Main results
 
-* `TauCeti.continuousDerivationLieAlgebra.continuous_iff`: a map into the continuous derivations is
-  continuous exactly when each evaluation `D ↦ D a` of it is.
-* `TauCeti.continuousInnerDerivation_isIdealMorphism`: the inner derivations form a Lie ideal of
-  the continuous derivations, with no closure taken.
-* `TauCeti.ContinuousOuterDerivation.mkQ_eq_mkQ_iff`: two continuous derivations have the same
-  outer class exactly when they differ by an inner derivation `ad b`.
+* {forward}`TauCeti.continuousDerivationLieAlgebra.continuous_iff`: a map into the continuous
+  derivations is continuous exactly when each evaluation $`D \mapsto D a` of it is.
+* {forward}`TauCeti.continuousInnerDerivation_isIdealMorphism`: the inner derivations form a Lie
+  ideal of the continuous derivations, with no closure taken.
+* {forward}`TauCeti.ContinuousOuterDerivation.mkQ_eq_mkQ_iff`: two continuous derivations have the
+  same outer class exactly when they differ by an inner derivation $`\operatorname{ad}(b)`.
 
 ## References
 
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, Cambridge University Press (2007),
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, Cambridge University Press (2007),
   for outer derivations of the completed enveloping algebra at the critical level.
-* G. S. Rinehart, *Differential forms on general commutative algebras*, Transactions of the
+* G. S. Rinehart, _Differential forms on general commutative algebras_, Transactions of the
   American Mathematical Society 108 (1963), 195–222.
 -/
 
@@ -96,8 +104,9 @@ variable (R : Type u) (A : Type v) [CommRing R] [NonUnitalNonAssocRing A] [Modul
   [SMulCommClass R A A] [IsScalarTower R A A] [TopologicalSpace A] [IsTopologicalAddGroup A]
   [ContinuousConstSMul R A]
 
-/-- **The continuous derivations** of a topological algebra `A`: the derivations whose underlying
-map `A → A` is continuous, as a Lie subalgebra of `TauCeti.derivationLieAlgebra R A`. -/
+/-- *The continuous derivations* of a topological algebra {lean}`A`: the derivations whose
+underlying map $`A \to A` is continuous, as a Lie subalgebra of
+{lean}`TauCeti.derivationLieAlgebra R A`. -/
 def continuousDerivationLieAlgebra : LieSubalgebra R (derivationLieAlgebra R A) where
   carrier := {D | Continuous (D : Module.End R A)}
   zero_mem' := continuous_zero
@@ -132,18 +141,18 @@ theorem ext {D E : continuousDerivationLieAlgebra R A}
       ((E : derivationLieAlgebra R A) : Module.End R A) a) : D = E :=
   Subtype.ext (derivationLieAlgebra.ext h)
 
-/-- **The topology of pointwise convergence** on the continuous derivations: the topology induced
-by the underlying maps from the product topology on `A → A`. -/
+/-- *The topology of pointwise convergence* on the continuous derivations: the topology induced
+by the underlying maps from the product topology on $`A \to A`. -/
 instance : TopologicalSpace (continuousDerivationLieAlgebra R A) :=
   .induced (fun D => ⇑((D : derivationLieAlgebra R A) : Module.End R A)) inferInstance
 
-/-- The topology on the continuous derivations is induced by their underlying maps `A → A`. -/
+/-- The topology on the continuous derivations is induced by their underlying maps $`A \to A`. -/
 theorem isInducing_coeFn :
     IsInducing fun D : continuousDerivationLieAlgebra R A =>
       ⇑((D : derivationLieAlgebra R A) : Module.End R A) :=
   ⟨rfl⟩
 
-/-- **The universal property of pointwise convergence**: a map into the continuous derivations is
+/-- *The universal property of pointwise convergence*: a map into the continuous derivations is
 continuous exactly when each of its evaluations is. -/
 theorem continuous_iff {X : Type*} [TopologicalSpace X]
     {f : X → continuousDerivationLieAlgebra R A} :
@@ -159,7 +168,8 @@ theorem continuous_apply (a : A) :
       ((D : derivationLieAlgebra R A) : Module.End R A) a :=
   continuous_iff.mp continuous_id a
 
-/-- The underlying maps, as an additive homomorphism `Der_cont(A) →+ (A → A)`. -/
+/-- The underlying maps, as an additive homomorphism from $`\operatorname{Der}_{\mathrm{cont}}(A)`
+to $`A \to A`. -/
 private def coeFnAddMonoidHom : continuousDerivationLieAlgebra R A →+ (A → A) where
   toFun D := ⇑((D : derivationLieAlgebra R A) : Module.End R A)
   map_zero' := rfl
@@ -180,22 +190,23 @@ section Inner
 variable (R : Type u) {A : Type v} [CommRing R] [Ring A] [Algebra R A] [TopologicalSpace A]
   [IsTopologicalAddGroup A] [SeparatelyContinuousMul A] [ContinuousConstSMul R A]
 
-/-- **Inner derivations are continuous**: `ad z = (z * ·) - (· * z)` is continuous as soon as
-multiplication is separately continuous. -/
+/-- *Inner derivations are continuous*: $`ad(z) = (z \cdot \cdot) - (\cdot \cdot z)` is continuous
+as soon as multiplication is separately continuous. -/
 theorem innerDerivation_mem_continuousDerivationLieAlgebra (z : A) :
     innerDerivation R z ∈ continuousDerivationLieAlgebra R A := by
   rw [mem_continuousDerivationLieAlgebra]
   refine ((continuous_const_mul z).sub (continuous_mul_const z)).congr fun a => ?_
   simp [Ring.lie_def]
 
-/-- **The continuous inner derivations**: `z ↦ ad z = ⁅z, -⁆`, as a homomorphism of Lie algebras
-from `A` under its commutator bracket to the continuous derivations. -/
+/-- *The continuous inner derivations*: $`z \mapsto \operatorname{ad}(z) = [z, -]`, as a
+homomorphism of Lie algebras from {lean}`A` under its commutator bracket to the continuous
+derivations. -/
 def continuousInnerDerivation : A →ₗ⁅R⁆ continuousDerivationLieAlgebra R A :=
   { (innerDerivation R).toLinearMap.codRestrict (continuousDerivationLieAlgebra R A).toSubmodule
       (innerDerivation_mem_continuousDerivationLieAlgebra R) with
     map_lie' := fun {z w} => Subtype.ext ((innerDerivation R).map_lie z w) }
 
-/-- The continuous inner derivation by `z` is the inner derivation by `z`. -/
+/-- The continuous inner derivation by {lean}`z` is the inner derivation by {lean}`z`. -/
 @[simp]
 theorem coe_continuousInnerDerivation (z : A) :
     (continuousInnerDerivation R z : derivationLieAlgebra R A) = innerDerivation R z :=
@@ -203,8 +214,8 @@ theorem coe_continuousInnerDerivation (z : A) :
 
 variable {R}
 
-/-- **The bracket of a continuous derivation with an inner derivation is inner**:
-`⁅D, ad z⁆ = ad (D z)`. -/
+/-- *The bracket of a continuous derivation with an inner derivation is inner*:
+$`[D, \operatorname{ad}(z)] = \operatorname{ad}(D(z))`. -/
 theorem lie_continuousInnerDerivation (D : continuousDerivationLieAlgebra R A) (z : A) :
     ⁅D, continuousInnerDerivation R z⁆ =
       continuousInnerDerivation R (((D : derivationLieAlgebra R A) : Module.End R A) z) :=
@@ -212,24 +223,28 @@ theorem lie_continuousInnerDerivation (D : continuousDerivationLieAlgebra R A) (
 
 variable (R A)
 
-/-- **The inner derivations form a Lie ideal of the continuous derivations**: the image of
-`continuousInnerDerivation` is already an ideal, so its ideal range adds nothing to it. This
-follows Mathlib's `LieDerivation.ad_isIdealMorphism`. -/
+/-- *The inner derivations form a Lie ideal of the continuous derivations*: the image of
+{name}`continuousInnerDerivation` is already an ideal, so its ideal range adds nothing to it. This
+follows Mathlib's
+{name (scope := "Mathlib.Algebra.Lie.AdjointAction.Derivation")}`LieDerivation.ad_isIdealMorphism`.
+-/
 theorem continuousInnerDerivation_isIdealMorphism :
     (continuousInnerDerivation R : A →ₗ⁅R⁆ continuousDerivationLieAlgebra R A).IsIdealMorphism :=
   (LieHom.isIdealMorphism_iff _).mpr fun D z => ⟨_, lie_continuousInnerDerivation D z⟩
 
 variable {R A}
 
-/-- A continuous derivation lies in the ideal of inner derivations exactly when it is `ad z` for
-some `z ∈ A`. This follows Mathlib's `LieDerivation.mem_ad_idealRange_iff`. -/
+/-- A continuous derivation lies in the ideal of inner derivations exactly when it is
+$`\operatorname{ad}(z)` for some $`z \in A`. This follows Mathlib's
+{name (scope := "Mathlib.Algebra.Lie.AdjointAction.Derivation")}`LieDerivation.mem_ad_idealRange_iff`.
+-/
 theorem mem_continuousInnerDerivation_idealRange_iff {D : continuousDerivationLieAlgebra R A} :
     D ∈ (continuousInnerDerivation R : A →ₗ⁅R⁆ continuousDerivationLieAlgebra R A).idealRange ↔
       ∃ z : A, continuousInnerDerivation R z = D :=
   LieHom.mem_idealRange_iff _ (continuousInnerDerivation_isIdealMorphism R A)
 
 /-- The inner derivations are continuous in the topology of pointwise convergence:
-`z ↦ z * a - a * z` is continuous for each `a`. -/
+$`z \mapsto z \cdot a - a \cdot z` is continuous for each $`a`. -/
 theorem continuous_continuousInnerDerivation :
     Continuous (continuousInnerDerivation R : A → continuousDerivationLieAlgebra R A) := by
   refine continuousDerivationLieAlgebra.continuous_iff.mpr fun a => ?_
@@ -239,10 +254,10 @@ theorem continuous_continuousInnerDerivation :
 
 variable (R A)
 
-/-- **The continuous outer derivations** `OutDer_cont(A)`: the quotient Lie algebra of the
-continuous derivations by the Lie ideal of inner derivations, with the quotient topology. The
-ideal is the image of `ad` itself rather than its closure, so this quotient need not be
-Hausdorff. -/
+/-- *The continuous outer derivations* $`\operatorname{OutDer}_{\mathrm{cont}}(A)`: the quotient Lie
+algebra of the continuous derivations by the Lie ideal of inner derivations, with the quotient
+topology. The ideal is the image of $`\operatorname{ad}` itself rather than its closure, so this
+quotient need not be Hausdorff. -/
 abbrev ContinuousOuterDerivation : Type v :=
   continuousDerivationLieAlgebra R A ⧸
     (continuousInnerDerivation R : A →ₗ⁅R⁆ continuousDerivationLieAlgebra R A).idealRange
@@ -257,8 +272,8 @@ theorem mkQ_eq_zero_iff {D : continuousDerivationLieAlgebra R A} :
       ∃ z : A, continuousInnerDerivation R z = D := by
   rw [LieIdeal.mkQ_eq_zero, mem_continuousInnerDerivation_idealRange_iff]
 
-/-- **Two continuous derivations have the same outer class exactly when they differ by an inner
-derivation** `ad b` with `b ∈ A`. -/
+/-- *Two continuous derivations have the same outer class exactly when they differ by an inner
+derivation* $`\operatorname{ad}(b)` with $`b \in A`. -/
 theorem mkQ_eq_mkQ_iff {D D' : continuousDerivationLieAlgebra R A} :
     (LieIdeal.mkQ _ D : ContinuousOuterDerivation R A) = LieIdeal.mkQ _ D' ↔
       ∃ b : A, D' = D + continuousInnerDerivation R b := by

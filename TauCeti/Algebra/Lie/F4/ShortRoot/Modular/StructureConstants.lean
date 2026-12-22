@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.F4.ShortRoot.Modular.Bracket
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinates of the short-root F₄ bracket in characteristic two
@@ -16,22 +19,24 @@ tables. For two nonopposite short roots, a short-root sum has coefficient one; a
 coordinates vanish. Opposite roots give the two short-simple-coroot coordinates. The remaining
 entries are the Cartan integers and zero brackets between Cartan vectors.
 
-These formulas retain integral weight labels even though their coefficients lie in `𝔽₂`.
+These formulas retain integral weight labels even though their coefficients lie in $`\mathbb{F}_2`.
 They make the bracket equations available for explicit calculations of derivations and root
 spaces, without unfolding the rational Lie algebra or choosing Chevalley signs.
 
 ## Main declarations
 
-* `f4ShortRootBracketCoeff`: computable coefficients in the root--Cartan labels.
-* `f4ShortRootBracketMatrix_eq_coeff`: their agreement with the actual Lie bracket tensor.
+* {forward (full := TauCeti.DynkinType.f4ShortRootBracketCoeff)}`f4ShortRootBracketCoeff`:
+  computable coefficients in the root--Cartan labels.
+* {forward (full := TauCeti.DynkinType.f4ShortRootBracketMatrix_eq_coeff)}`f4ShortRootBracketMatrix_eq_coeff`:
+  their agreement with the actual Lie bracket tensor.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §12.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate VIII.
+* R. Steinberg, _Lectures on Chevalley Groups_, §12.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate VIII.
 
 The calculation uses the bracket and weight-support results in
-`TauCeti.Algebra.Lie.F4.ShortRoot.Modular.Bracket`.
+{module}`TauCeti.Algebra.Lie.F4.ShortRoot.Modular.Bracket`.
 -/
 
 public section
@@ -127,7 +132,7 @@ private theorem coroot_coordinate (α : Fin 48) (i : Fin 26) :
 
 /-- The root--root entries of the bracket tensor. A nonzero output weight occurs exactly
 when it is the sum of the two input roots. Opposite inputs instead give the coroot, whose
-only possible coordinates in the short-root ideal are `12` and `13`. -/
+only possible coordinates in the short-root ideal are $`12` and $`13`. -/
 private theorem f4ShortRootBracketMatrix_root_root (α β : F4ShortRootIndex) (i : Fin 26) :
     f4ShortRootBracketMatrix (f4ShortRootWeightIndexEquiv.symm (Sum.inl α)) i
         (f4ShortRootWeightIndexEquiv.symm (Sum.inl β)) =

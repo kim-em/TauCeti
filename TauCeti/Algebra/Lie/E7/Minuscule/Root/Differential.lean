@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.Differential
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.DerivationMap
 public import TauCeti.Algebra.Lie.E7.Minuscule.ClosedGenerators
 
+set_option doc.verso true
+
 /-!
 # Numbered root differentials of the minuscule E₇ carrier
 
@@ -23,15 +25,15 @@ comparison. No assertion is made that the specialized integral carrier is reduct
 its torus is maximal, or that these vectors span full adjoint root spaces.
 
 The universal-point calculation follows
-`TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.Root.Differential`. The interpretation of the
-linear coefficient as the root vector follows
-`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.Tangent`.
+{module -checked}`TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.Root.Differential`. The interpretation
+of the linear coefficient as the root vector follows
+{module -checked}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.Tangent`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §10.a and §21.1.
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §10.a and §21.1.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section

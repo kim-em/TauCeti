@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Lie.Graded.Truncation
 public import TauCeti.Algebra.PositiveDegrees.Ray.Basic
 
+set_option doc.verso true
+
 /-!
 # Lie subalgebras on supported rays
 
@@ -18,13 +20,16 @@ The construction commutes with homogeneous images and degree truncations.
 
 The abelian criterion checks commutation on pairs of homogeneous elements at
 actual allowed ray degrees. Both the construction and this criterion specialize
-`TauCeti.supportedLieSubalgebra`.
+{name}`TauCeti.supportedLieSubalgebra`.
 
-Adapted from `Mei/Algebra/Lie/Graded/Ray.lean` in
+Adapted from [Mei/Algebra/Lie/Graded/Ray.lean][Ray] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` (Apache 2.0).
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] (Apache 2.0).
 Original notice: Copyright (c) 2026 Mei contributors. All rights reserved.
 Authors: Codex.
+
+[Ray]: https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/Algebra/Lie/Graded/Ray.lean
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section

@@ -11,6 +11,8 @@ import TauCeti.Algebra.Lie.HighestWeight.Endomorphism
 import TauCeti.Algebra.Lie.Dual
 import TauCeti.Algebra.Lie.HighestWeight.CompleteReducibility
 
+set_option doc.verso true
+
 /-!
 # Invariant forms on cyclic highest weight modules
 
@@ -19,12 +21,13 @@ finite-dimensional cyclic highest weight modules over a characteristic-zero spli
 The flip scalar is detected on any subspace with nonzero restriction, without stability under
 the whole Lie algebra.
 
-Irreducibility is supplied by `HighestWeight.CompleteReducibility`, scalar endomorphisms by
-`HighestWeight.Endomorphism`, and nondegeneracy and proportionality by `Algebra.Lie.Dual`.
+Irreducibility is supplied by {module}`TauCeti.Algebra.Lie.HighestWeight.CompleteReducibility`,
+scalar endomorphisms by {module}`TauCeti.Algebra.Lie.HighestWeight.Endomorphism`, and nondegeneracy
+and proportionality by {module}`TauCeti.Algebra.Lie.Dual`.
 
 ## References
 
-* P. Etingof, *Lie Groups and Lie Algebras*, Proposition 32.14.
+* P. Etingof, _Lie Groups and Lie Algebras_, Proposition 32.14.
 -/
 
 public section
@@ -41,7 +44,7 @@ variable {K L M : Type*} [Field K] [CharZero K] [LieRing L] [LieAlgebra K L]
 
 /-- In the characteristic-zero splitting Cartan setting, the flip scalar of an invariant form on
 a finite-dimensional cyclic highest weight module is detected on any subspace with nonzero
-restriction, in particular on a distinguished principal `sl₂` summand. -/
+restriction, in particular on a distinguished principal $`sl_2` summand. -/
 theorem IsHighestWeightVector.flip_eq_smul_iff_restrict_of_lieInvariant
     (hv : IsHighestWeightVector b lam v) (hgen : LieSubmodule.lieSpan K L {v} = ⊤)
     {B : LinearMap.BilinForm K M} (hBL : B.lieInvariant L)

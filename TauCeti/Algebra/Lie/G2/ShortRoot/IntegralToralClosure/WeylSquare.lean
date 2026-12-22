@@ -8,25 +8,27 @@ module
 public import TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.Basic
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.RankOne
 
+set_option doc.verso true
+
 /-!
 # Squares of the pinned rank-one words in the short-root G₂ carrier
 
-For each Bourbaki node `i` and every unit `u`, the word
-`nᵢ(u) = xᵢ(u) x₋ᵢ(-u⁻¹) xᵢ(u)` in the seven-dimensional integral toral closure
-satisfies `nᵢ(u)² = αᵢ∨(-1)`. The coroot value is the weight-torus point with
-coordinate `-1` at `i` and `1` elsewhere. Thus these reflection lifts need not be
+For each Bourbaki node $`i` and every unit $`u`, the word
+$`n_i(u) = x_i(u) x_{-i}(-u^{-1}) x_i(u)` in the seven-dimensional integral toral closure
+satisfies $`n_i(u)^2 = \alpha_i\lor(-1)`. The coroot value is the weight-torus point with
+coordinate $`-1` at $`i` and $`1` elsewhere. Thus these reflection lifts need not be
 involutions, even though their Weyl classes are.
 
 The relation holds over every commutative coefficient ring, including rings with
 nilpotents. It is the specialization of the Kostant rank-one relation using the
-represented `sl₂` triples, so includes the quadratic short-root terms without
+represented $`sl_2` triples, so includes the quadratic short-root terms without
 recomputing their matrices. No identification of this carrier with an independently
 constructed pinned group scheme is asserted.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemmas 19 and 20.
-* R. W. Carter, *Simple Groups of Lie Type*, §6.4.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemmas 19 and 20.
+* R. W. Carter, _Simple Groups of Lie Type_, §6.4.
 -/
 
 public section
@@ -38,7 +40,7 @@ open TauCeti.UniversalEnvelopingAlgebra
 attribute [local instance 100] LieRing.ofAssociativeRing
 attribute [local instance high] Algebra.toModule
 
-/-- The square of the pinned rank-one word at any unit is the simple-coroot value at `-1`. -/
+/-- The square of the pinned rank-one word at any unit is the simple-coroot value at $`-1`. -/
 @[simp↓]
 theorem rootSubgroupPoints_weylWord_sq (i : Fin 2) (A : Type*) [CommRing A] (u : Aˣ) :
     (rootSubgroupPoints (.inl i) A (Multiplicative.ofAdd (u : A)) *

@@ -11,25 +11,29 @@ public import Mathlib.Algebra.Lie.TensorProduct
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.LinearAlgebra.Isomorphisms
 import TauCeti.Algebra.Lie.BaseChange.Perfect
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Low-degree Lie algebra cochains
 
-Complements to Mathlib's low-degree cochain complex `LieModule.Cohomology` of a Lie algebra `L`
-with values in an `L`-module `M`.
+Complements to Mathlib's low-degree cochain complex LieModule.Cohomology of a Lie algebra $`L`
+with values in an $`L`-module $`M`.
 
-* `LieModule.Cohomology.range_d₁₂_le_twoCocycle`: every coboundary is a 2-cocycle.
-* `LieModule.Cohomology.d₁₂_comp_lieHom_apply_apply_ofTrivial`: with trivial coefficients, `d₁₂`
-  commutes with pulling back along a Lie algebra morphism and pushing forward along a linear map.
-* `LieModule.Cohomology.twoCochainMap`: pulling 2-cochains back along a Lie algebra morphism and
-  pushing them forward along a linear map; with trivial coefficients it preserves 2-cocycles
-  (`LieModule.Cohomology.twoCochainMap_mem_twoCocycle`).
+* {forward}`LieModule.Cohomology.range_d₁₂_le_twoCocycle`: every coboundary is a 2-cocycle.
+* {forward}`LieModule.Cohomology.d₁₂_comp_lieHom_apply_apply_ofTrivial`: with trivial coefficients,
+  $`d_{12}` commutes with pulling back along a Lie algebra morphism and pushing forward along a
+  linear map.
+* {forward}`LieModule.Cohomology.twoCochainMap`: pulling 2-cochains back along a Lie algebra
+  morphism and pushing them forward along a linear map; with trivial coefficients it preserves
+  2-cocycles ({forward}`LieModule.Cohomology.twoCochainMap_mem_twoCocycle`).
 * An additive group structure on every submodule of 2-cochains, such as the 2-cocycles, so that
   quotients of such submodules can be formed.
-* `LieModule.Cohomology.sub_apply_apply`: the values of a difference of 2-cochains.
-* `LieModule.Cohomology.exists_d₁₂_eq_of_forall_dual`: on a perfect Lie algebra, a 2-cochain with
-  trivial projective coefficients is a coboundary once its image under every linear functional is
-  one.
+* {forward}`LieModule.Cohomology.sub_apply_apply`: the values of a difference of 2-cochains.
+* {forward}`LieModule.Cohomology.exists_d₁₂_eq_of_forall_dual`: on a perfect Lie algebra, a
+  2-cochain with trivial projective coefficients is a coboundary once its image under every linear
+  functional is one.
 -/
 
 public section
@@ -39,8 +43,8 @@ variable {R L M : Type*} [CommRing R] [LieRing L] [LieAlgebra R L] [AddCommGroup
 namespace LieModule.Cohomology
 
 /-- Submodules of 2-cochains are additive groups. Instance search does not find
-`Submodule.addCommGroup` here on its own: it cannot recover the ambient module `twoCochain R L M`
-by unification, so it is named explicitly. -/
+{name}`Submodule.addCommGroup` here on its own: it cannot recover the ambient module
+{lean}`twoCochain R L M` by unification, so it is named explicitly. -/
 instance instAddCommGroupSubmoduleTwoCochain (S : Submodule R (twoCochain R L M)) :
     AddCommGroup S :=
   Submodule.addCommGroup (M := twoCochain R L M) S
@@ -51,8 +55,8 @@ lemma sub_apply_apply (a b : twoCochain R L M) (x y : L) : (a - b) x y = a x y -
 
 variable {L' M' : Type*} [LieRing L'] [LieAlgebra R L'] [AddCommGroup M'] [Module R M']
 
-/-- Pull a 2-cochain back along a Lie algebra morphism `φ` and push it forward along a linear map
-`e` of coefficients: `(x, y) ↦ e (c (φ x) (φ y))`. -/
+/-- Pull a 2-cochain back along a Lie algebra morphism {lean}`φ` and push it forward along a linear
+map {lean}`e` of coefficients: $`(x, y) \mapsto e(c(\varphi(x), \varphi(y)))`. -/
 def twoCochainMap (e : M →ₗ[R] M') (φ : L' →ₗ⁅R⁆ L) :
     twoCochain R L M →ₗ[R] twoCochain R L' M' where
   toFun c := ⟨(c.val.compl₁₂ φ.toLinearMap φ.toLinearMap).compr₂ e, fun x ↦ by simp⟩
@@ -87,8 +91,9 @@ lemma range_d₁₂_le_twoCocycle : LinearMap.range (d₁₂ R L M) ≤ twoCocyc
   rintro _ ⟨f, rfl⟩
   rw [mem_twoCocycle_iff, ← LinearMap.comp_apply, d₂₃_comp_d₁₂, LinearMap.zero_apply]
 
-/-- With trivial coefficients, the differential `d₁₂` commutes with pulling one-cochains back along
-a Lie algebra morphism `φ` and pushing them forward along a linear map `e` of coefficients. -/
+/-- With trivial coefficients, the differential {name}`d₁₂` commutes with pulling one-cochains back
+along a Lie algebra morphism {lean}`φ` and pushing them forward along a linear map {lean}`e` of
+coefficients. -/
 lemma d₁₂_comp_lieHom_apply_apply_ofTrivial [LieRingModule L' M'] [LieModule R L' M']
     [LieModule.IsTrivial L M] [LieModule.IsTrivial L' M'] (e : M →ₗ[R] M') (φ : L' →ₗ⁅R⁆ L)
     (f : oneCochain R L M) (x y : L') :
@@ -96,7 +101,7 @@ lemma d₁₂_comp_lieHom_apply_apply_ofTrivial [LieRingModule L' M'] [LieModule
   simp only [d₁₂_apply_apply_ofTrivial, LinearMap.comp_apply, LieHom.coe_toLinearMap,
     LieHom.map_lie, map_neg]
 
-/-- With trivial coefficients, pullback and coefficient pushforward commute with `d₁₂`. -/
+/-- With trivial coefficients, pullback and coefficient pushforward commute with {name}`d₁₂`. -/
 lemma twoCochainMap_d₁₂ [LieRingModule L' M'] [LieModule R L' M']
     [LieModule.IsTrivial L M] [LieModule.IsTrivial L' M'] (e : M →ₗ[R] M')
     (φ : L' →ₗ⁅R⁆ L) (f : oneCochain R L M) :
@@ -114,12 +119,13 @@ lemma twoCochainMap_mem_twoCocycle [LieRingModule L' M'] [LieModule R L' M']
   intro x y z
   simp only [twoCochainMap_apply_apply, LieHom.map_lie, hc (φ x) (φ y) (φ z), map_add]
 
-/-- **On a perfect Lie algebra, coboundaries are detected by functionals.** Let `L` be a perfect Lie
-algebra and `M` a projective module with trivial action, for instance a vector space. A 2-cochain
-`c` with values in `M` is a coboundary as soon as, for every linear functional `φ` on `M`, the
-scalar cochain `φ ∘ c` is the coboundary `(x, y) ↦ -g ⁅x, y⁆` of some linear form `g` on `L`. The
-coefficients may be infinitely generated: since `L` is perfect, `c` descends along the bracket
-`L ⊗ L → L`, because functionals separate the points of `M`. -/
+/-- *On a perfect Lie algebra, coboundaries are detected by functionals.* Let {lean}`L` be a perfect
+Lie algebra and {lean}`M` a projective module with trivial action, for instance a vector space. A
+2-cochain {lean}`c` with values in {lean}`M` is a coboundary as soon as, for every linear functional
+$`\varphi` on {lean}`M`, the scalar cochain $`\varphi \circ c` is the coboundary
+$`(x, y) \mapsto -g([x, y])` of some linear form $`g` on {lean}`L`. The coefficients may be
+infinitely generated: since {lean}`L` is perfect, {lean}`c` descends along the bracket
+$`L \otimes L \to L`, because functionals separate the points of {lean}`M`. -/
 theorem exists_d₁₂_eq_of_forall_dual [LieModule.IsTrivial L M] [Module.Projective R M]
     (hL : LieAlgebra.derivedSeries R L 1 = ⊤) (c : twoCochain R L M)
     (hc : ∀ φ : Module.Dual R M, ∃ g : Module.Dual R L, ∀ x y : L, φ (c x y) = -g ⁅x, y⁆) :

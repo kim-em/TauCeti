@@ -10,31 +10,35 @@ public import TauCeti.Algebra.Lie.HighestWeight.CentralCharacter.Linear
 import TauCeti.Algebra.Lie.Weights.InvariantForm
 import TauCeti.LinearAlgebra.RootSystem.Weyl.Group
 import TauCeti.RingTheory.Invariant.OrbitSeparation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dot-invariant and Weyl-invariant polynomials separate orbits
 
-Via `TauCeti.linearInvariants_eq_symmetricAlgebraInvariants`, the linear Weyl invariants `S(H)^W`
-coincide with the fixed points of the coroot representation `RootPairing.weylGroupCorootRep`, so
-`FixedPoints.exists_mem_subalgebra_eq_zero_and_eq_one` and
-`FixedPoints.forall_mem_subalgebra_eq_iff` show that distinct linear Weyl orbits on `H*` are
-separated by a Weyl invariant taking value `0` at one weight and `1` at the other
-(`TauCeti.exists_mem_linearInvariants_lift_eq_zero_one`,
-`TauCeti.forall_mem_linearInvariants_lift_eq_iff`), and via `LieAlgebra.IsKilling.cartanEquivDual`
-they separate Weyl orbits on `H`
-(`TauCeti.forall_mem_linearInvariants_lift_cartanEquivDual_eq_iff`).
+Via {name}`TauCeti.linearInvariants_eq_symmetricAlgebraInvariants`, the linear Weyl invariants
+$`S(H)^W` coincide with the fixed points of the coroot representation
+{name}`RootPairing.weylGroupCorootRep`, so
+{name}`FixedPoints.exists_mem_subalgebra_eq_zero_and_eq_one` and
+{name}`FixedPoints.forall_mem_subalgebra_eq_iff` show that distinct linear Weyl orbits on $`H^*` are
+separated by a Weyl invariant taking value $`0` at one weight and $`1` at the other
+({forward}`TauCeti.exists_mem_linearInvariants_lift_eq_zero_one`,
+{forward}`TauCeti.forall_mem_linearInvariants_lift_eq_iff`), and via
+{name}`LieAlgebra.IsKilling.cartanEquivDual` they separate Weyl orbits on $`H`
+({forward}`TauCeti.forall_mem_linearInvariants_lift_cartanEquivDual_eq_iff`).
 
-Transporting linear Weyl separation along translation by `ρ`
-(`TauCeti.translation_neg_weylVector_mem_linearInvariants_iff`) gives the analogous separation for
-dot-invariant polynomials (`TauCeti.exists_mem_dotInvariants_lift_eq_zero_one`,
-`TauCeti.forall_mem_dotInvariants_lift_eq_iff`).
+Transporting linear Weyl separation along translation by $`\rho`
+({name}`TauCeti.translation_neg_weylVector_mem_linearInvariants_iff`) gives the analogous separation
+for dot-invariant polynomials ({forward}`TauCeti.exists_mem_dotInvariants_lift_eq_zero_one`,
+{forward}`TauCeti.forall_mem_dotInvariants_lift_eq_iff`).
 
 This is the invariant-theoretic step of the Harish-Chandra central-character orbit theorem.
 It is independent of surjectivity of the Harish-Chandra projection.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras*, Chapter VIII, §8, central characters.
+* N. Bourbaki, _Lie Groups and Lie Algebras_, Chapter VIII, §8, central characters.
 -/
 
 public section
@@ -53,7 +57,8 @@ section Linear
 
 open LieAlgebra.IsKilling
 
-/-- Precomposing evaluation at `lam` with the coroot action of `w` is evaluation at `w • lam`. -/
+/-- Precomposing evaluation at {lean}`lam` with the coroot action of {lean}`w` is evaluation at
+{lean}`w • lam`. -/
 private theorem symmetricAlgebraLift_comp_corootRep_eq
     (w : (rootSystem H).weylGroup) (lam : Dual K H) :
     letI := (rootSystem H).weylGroupCorootRep.symmetricAlgebraMulSemiringAction
@@ -72,8 +77,8 @@ private theorem symmetricAlgebraLift_comp_corootRep_eq
     RootPairing.weylGroupCorootRep_equivOp_apply]
   exact (RootPairing.Equiv.toLinearMap_weightEquiv (w : (rootSystem H).Aut) lam h).symm
 
-/-- **Distinct linear Weyl orbits on `H*` are separated by a Weyl invariant** taking value `0` at
-`lam` and `1` at `mu`. -/
+/-- *Distinct linear Weyl orbits on $`H^*` are separated by a Weyl invariant* taking value $`0` at
+{lean}`lam` and $`1` at {lean}`mu`. -/
 theorem exists_mem_linearInvariants_lift_eq_zero_one {lam mu : Dual K H}
     (h : ¬ ∃ w : (rootSystem H).weylGroup, w • lam = mu) :
     ∃ p ∈ linearInvariants H,
@@ -91,7 +96,7 @@ theorem exists_mem_linearInvariants_lift_eq_zero_one {lam mu : Dual K H}
   rw [hgw, symmetricAlgebraLift_comp_corootRep_eq] at hg
   exact ⟨w, SymmetricAlgebra.lift.injective hg⟩
 
-/-- **The Weyl invariants `S(H)^W` separate linear Weyl orbits on `H*`.** -/
+/-- *The Weyl invariants $`S(H)^W` separate linear Weyl orbits on $`H^*`.* -/
 theorem forall_mem_linearInvariants_lift_eq_iff {lam mu : Dual K H} :
     (∀ p ∈ linearInvariants H,
         SymmetricAlgebra.lift lam p = SymmetricAlgebra.lift mu p) ↔
@@ -104,8 +109,8 @@ theorem forall_mem_linearInvariants_lift_eq_iff {lam mu : Dual K H} :
   · rintro ⟨w, rfl⟩ p hp
     exact (mem_linearInvariants_iff.mp hp w lam).symm
 
-/-- **The Weyl invariants `S(H)^W` separate Weyl orbits on `H`** when read through
-`LieAlgebra.IsKilling.cartanEquivDual`. -/
+/-- *The Weyl invariants $`S(H)^W` separate Weyl orbits on {lean}`H`* when read through
+{name}`LieAlgebra.IsKilling.cartanEquivDual`. -/
 theorem forall_mem_linearInvariants_lift_cartanEquivDual_eq_iff {h₁ h₂ : H} :
     (∀ p ∈ linearInvariants H,
         SymmetricAlgebra.lift (cartanEquivDual H h₁) p =

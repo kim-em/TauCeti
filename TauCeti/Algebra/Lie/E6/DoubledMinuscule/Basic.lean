@@ -8,36 +8,42 @@ module
 public import TauCeti.Algebra.Lie.E6.Minuscule.Basic
 
 import Mathlib.Data.Matrix.Block
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The doubled minuscule representation of type E6
 
-The nontrivial diagram automorphism of type `E₆` exchanges the minuscule representations `V(ϖ₁)`
-and `V(ϖ₆) = V(ϖ₁)ˣ`. Consequently the `27`-dimensional carrier alone does not admit the pinned
-diagram symmetry. This file constructs the graph-stable direct sum `V(ϖ₁) ⊕ V(ϖ₆)` over `ℤ`.
+The nontrivial diagram automorphism of type $`E_6` exchanges the minuscule representations
+$`V(\varpi_1)` and $`V(\varpi_6) = V(\varpi_1)^x`. Consequently the $`27`-dimensional carrier alone
+does not admit the pinned diagram symmetry. This file constructs the graph-stable direct sum
+$`V(\varpi_1) \oplus V(\varpi_6)` over $`\mathbb{Z}`.
 
-The first block is `TauCeti.E6Minuscule.serreRepresentation`. The second is its contragredient:
-the Cartan matrices are negated and the raising and lowering matrices are exchanged and negated.
-The resulting `54`-dimensional block matrices satisfy the type-`E₆` Serre relations and have the
-weights `TauCeti.DynkinType.e6DoubledMinusculeWeight`.
+The first block is {name}`TauCeti.E6Minuscule.serreRepresentation`. The second is its
+contragredient: the Cartan matrices are negated and the raising and lowering matrices are exchanged
+and negated. The resulting $`54`-dimensional block matrices satisfy the type-$`E_6` Serre relations
+and have the weights {name}`TauCeti.DynkinType.e6DoubledMinusculeWeight`.
 
-This is the representation input for the graph-stable full-weight type-`E₆`
+This is the representation input for the graph-stable full-weight type-$`E_6`
 Chevalley--Demazure carrier.
 
 ## Main declarations
 
-* `TauCeti.E6DoubledMinuscule.serreRepresentation`: the integral doubled minuscule
+* {forward}`TauCeti.E6DoubledMinuscule.serreRepresentation`: the integral doubled minuscule
   representation.
-* `TauCeti.E6DoubledMinuscule.cartanGeneratorMatrix`, `raisingMatrix`, and `loweringMatrix`: its
-  block-diagonal Chevalley generators.
-* `TauCeti.E6DoubledMinuscule.isSerreSystem`: these generators satisfy the type-`E₆` Serre
-  relations.
+* {forward}`TauCeti.E6DoubledMinuscule.cartanGeneratorMatrix`,
+  {forward (full := TauCeti.E6DoubledMinuscule.raisingMatrix)}`raisingMatrix`, and
+  {forward (full := TauCeti.E6DoubledMinuscule.loweringMatrix)}`loweringMatrix`: its block-diagonal
+  Chevalley generators.
+* {forward}`TauCeti.E6DoubledMinuscule.isSerreSystem`: these generators satisfy the type-$`E_6`
+  Serre relations.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate V.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§13.4 and 27.
-* R. W. Carter, *Simple Groups of Lie Type*, §12.2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate V.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§13.4 and 27.
+* R. W. Carter, _Simple Groups of Lie Type_, §12.2.
 -/
 
 public section
@@ -73,18 +79,18 @@ private theorem dualSerreRepresentation_serreF (i : Fin 6) :
       -TauCeti.E6Minuscule.raisingMatrix i :=
   TauCeti.serreLift_serreF TauCeti.E6Minuscule.isSerreSystem.neg_swap i
 
-/-- The integral Cartan generators on `V(ϖ₁) ⊕ V(ϖ₆)`. -/
+/-- The integral Cartan generators on $`V(\varpi_1) \oplus V(\varpi_6)`. -/
 def cartanGeneratorMatrix (i : Fin 6) :
     Matrix (Fin 27 ⊕ Fin 27) (Fin 27 ⊕ Fin 27) ℤ :=
   Matrix.fromBlocks (TauCeti.E6Minuscule.cartanGeneratorMatrix i) 0 0
     (-TauCeti.E6Minuscule.cartanGeneratorMatrix i)
 
-/-- The integral raising matrices on `V(ϖ₁) ⊕ V(ϖ₆)`. -/
+/-- The integral raising matrices on $`V(\varpi_1) \oplus V(\varpi_6)`. -/
 def raisingMatrix (i : Fin 6) : Matrix (Fin 27 ⊕ Fin 27) (Fin 27 ⊕ Fin 27) ℤ :=
   Matrix.fromBlocks (TauCeti.E6Minuscule.raisingMatrix i) 0 0
     (-TauCeti.E6Minuscule.loweringMatrix i)
 
-/-- The integral lowering matrices on `V(ϖ₁) ⊕ V(ϖ₆)`. -/
+/-- The integral lowering matrices on $`V(\varpi_1) \oplus V(\varpi_6)`. -/
 def loweringMatrix (i : Fin 6) : Matrix (Fin 27 ⊕ Fin 27) (Fin 27 ⊕ Fin 27) ℤ :=
   Matrix.fromBlocks (TauCeti.E6Minuscule.loweringMatrix i) 0 0
     (-TauCeti.E6Minuscule.raisingMatrix i)
@@ -103,8 +109,8 @@ theorem loweringMatrix_eq_fromBlocks (i : Fin 6) :
       (-TauCeti.E6Minuscule.raisingMatrix i) := by
   rw [loweringMatrix]
 
-/-- The integral `54`-dimensional representation `V(ϖ₁) ⊕ V(ϖ₆)` of the type-`E₆` Serre
-presentation. -/
+/-- The integral $`54`-dimensional representation $`V(\varpi_1) \oplus V(\varpi_6)` of the
+type-$`E_6` Serre presentation. -/
 noncomputable def serreRepresentation :
     Matrix.ToLieAlgebra ℤ (CartanMatrix.E 6)ᵀ →ₗ⁅ℤ⁆
       Matrix (Fin 27 ⊕ Fin 27) (Fin 27 ⊕ Fin 27) ℤ where
@@ -169,7 +175,7 @@ theorem loweringMatrix_pow_two (i : Fin 6) : loweringMatrix i ^ 2 = 0 := by
   simp [← pow_two, TauCeti.E6Minuscule.raisingMatrix_pow_two,
     TauCeti.E6Minuscule.loweringMatrix_pow_two]
 
-/-- **The integral doubled minuscule matrices satisfy the type-`E₆` Serre relations.** -/
+/-- *The integral doubled minuscule matrices satisfy the type-$`E_6` Serre relations.* -/
 theorem isSerreSystem :
     TauCeti.IsSerreSystem ℤ (CartanMatrix.E 6)ᵀ cartanGeneratorMatrix raisingMatrix
       loweringMatrix := by
@@ -191,13 +197,13 @@ theorem isSerreSystem :
 def reflection (i : Fin 6) : Equiv.Perm (Fin 27 ⊕ Fin 27) :=
   Equiv.sumCongr (e6MinusculeReflection i) (e6MinusculeReflection i)
 
-/-- A simple reflection acts on the `V(ϖ₁)` block by the minuscule reflection. -/
+/-- A simple reflection acts on the $`V(\varpi_1)` block by the minuscule reflection. -/
 @[simp]
 theorem reflection_inl (i : Fin 6) (a : Fin 27) :
     reflection i (.inl a) = .inl (e6MinusculeReflection i a) :=
   (rfl)
 
-/-- A simple reflection acts on the `V(ϖ₆)` block by the minuscule reflection. -/
+/-- A simple reflection acts on the $`V(\varpi_6)` block by the minuscule reflection. -/
 @[simp]
 theorem reflection_inr (i : Fin 6) (a : Fin 27) :
     reflection i (.inr a) = .inr (e6MinusculeReflection i a) :=
@@ -224,11 +230,12 @@ def summandSign : Fin 27 ⊕ Fin 27 → ℤ
   | .inl _ => 1
   | .inr _ => -1
 
-/-- The structure constants of the `V(ϖ₁)` block are those of the minuscule representation. -/
+/-- The structure constants of the $`V(\varpi_1)` block are those of the minuscule representation.
+-/
 @[simp]
 theorem summandSign_inl (a : Fin 27) : summandSign (.inl a) = 1 := (rfl)
 
-/-- The structure constants of the `V(ϖ₆)` block are the negatives of the minuscule ones. -/
+/-- The structure constants of the $`V(\varpi_6)` block are the negatives of the minuscule ones. -/
 @[simp]
 theorem summandSign_inr (a : Fin 27) : summandSign (.inr a) = -1 := (rfl)
 

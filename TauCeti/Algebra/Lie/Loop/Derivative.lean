@@ -10,46 +10,50 @@ public import TauCeti.Algebra.Lie.Loop.HahnModule
 public import TauCeti.RingTheory.LaurentSeries.HahnModuleDerivative
 -- Proof-only: the loop residue pairing on modes.
 import TauCeti.Algebra.Lie.Loop.Cocycle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derivative and residue pairing of the formal loop algebra
 
-Let `L` be a Lie algebra over a commutative ring `R`. The formal loop algebra `L((t))` is
+Let $`L` be a Lie algebra over a commutative ring $`R`. The formal loop algebra $`L((t))` is
 `HahnModule ℤ R L` with the coefficient convolution bracket. Its derivative
 `D = HahnModule.derivative R`, the coefficientwise derivative `d/dt`, is a derivation of this Lie
 algebra:
 
 `D ⁅x, y⁆ = ⁅D x, y⁆ + ⁅x, D y⁆`.
 
-On the polynomial loops `t ^ n ⊗ x`, embedded by `LieAlgebra.LoopAlgebra.toHahnModule`, the
-derivative is `D (t ^ n ⊗ x) = t ^ (n - 1) ⊗ n x`. Accordingly, for a bilinear form `Φ` on `L`,
-the residue pairing `(x, y) ↦ Res Φ(x, D y) dt` of formal loops restricts along this embedding to
-Mathlib's residue pairing `LieAlgebra.LoopAlgebra.residuePairing` on `loopAlgebra R ℤ L`. In
-particular a mode `x t ^ (-n)` pairs with a mode `y t ^ n` to `n Φ(x, y)`.
+On the polynomial loops $`t^n \otimes x`, embedded by {name}`LieAlgebra.LoopAlgebra.toHahnModule`,
+the derivative is $`D (t^n \otimes x) = t^{n - 1} \otimes n x`. Accordingly, for a bilinear form
+$`\Phi` on $`L`, the residue pairing $`(x, y) \mapsto \operatorname{Res} \Phi(x, D y) dt` of formal
+loops restricts along this embedding to Mathlib's residue pairing
+{name}`LieAlgebra.LoopAlgebra.residuePairing` on $`\operatorname{loopAlgebra}(R, \mathbb{Z}, L)`. In
+particular a mode $`x t^{-n}` pairs with a mode $`y t^n` to $`n \Phi(x, y)`.
 
-Both are natural in `L`: the morphism of formal loop algebras induced by a morphism of Lie
-algebras `f : L → L'` is the coefficientwise extension of the underlying linear map, so it
-commutes with `D`, and the residue pairing of a form on `L'` pulls back along it to the residue
-pairing of the pulled-back form (`HahnModule.residuePairing_hahnModuleMap`).
+Both are natural in $`L`: the morphism of formal loop algebras induced by a morphism of Lie
+algebras $`f : L \to L'` is the coefficientwise extension of the underlying linear map, so it
+commutes with $`D`, and the residue pairing of a form on $`L'` pulls back along it to the residue
+pairing of the pulled-back form ({name}`HahnModule.residuePairing_hahnModuleMap`).
 
 ## Main definitions
 
-* `HahnModule.lieDerivation R L`: the derivative of `L((t))` as a Lie derivation.
+* `HahnModule.lieDerivation R L`: the derivative of $`L((t))` as a Lie derivation.
 
 ## Main results
 
-* `HahnModule.derivative_lie`: the Leibniz rule `D ⁅x, y⁆ = ⁅D x, y⁆ + ⁅x, D y⁆`.
-* `LieAlgebra.LoopAlgebra.derivative_toHahnModule_single_tmul`: the derivative of a polynomial
-  loop `t ^ n ⊗ x` is the image of `t ^ (n - 1) ⊗ n x`.
-* `LieAlgebra.LoopAlgebra.residuePairing_toHahnModule`: the residue pairing of formal loops
+* {forward}`HahnModule.derivative_lie`: the Leibniz rule `D ⁅x, y⁆ = ⁅D x, y⁆ + ⁅x, D y⁆`.
+* {forward}`LieAlgebra.LoopAlgebra.derivative_toHahnModule_single_tmul`: the derivative of a
+  polynomial loop $`t^n \otimes x` is the image of $`t^{n - 1} \otimes n x`.
+* {forward}`LieAlgebra.LoopAlgebra.residuePairing_toHahnModule`: the residue pairing of formal loops
   restricts to Mathlib's residue pairing of polynomial loops.
-* `LieHom.hahnModuleMap_int_apply`: on formal loops, the morphism induced by a morphism of Lie
-  algebras is the coefficientwise linear map `LinearMap.hahnModuleMap`.
-* `LieHom.derivative_hahnModuleMap`: the induced morphism commutes with the derivative.
+* {forward}`LieHom.hahnModuleMap_int_apply`: on formal loops, the morphism induced by a morphism of
+  Lie algebras is the coefficientwise linear map {name}`LinearMap.hahnModuleMap`.
+* {forward}`LieHom.derivative_hahnModuleMap`: the induced morphism commutes with the derivative.
 
 ## References
 
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, §1.2 and §1.3.
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, §1.2 and §1.3.
 -/
 
 public section
@@ -62,9 +66,9 @@ namespace HahnModule
 
 variable {R L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
 
-/-- **The Leibniz rule** for the derivative of the formal loop algebra:
+/-- *The Leibniz rule* for the derivative of the formal loop algebra:
 `D ⁅x, y⁆ = ⁅D x, y⁆ + ⁅x, D y⁆`. The bracket is the coefficientwise extension of the bracket
-of `L`. -/
+of {lean}`L`. -/
 theorem derivative_lie (x y : HahnModule ℤ R L) :
     derivative R ⁅x, y⁆ = ⁅derivative R x, y⁆ + ⁅x, derivative R y⁆ :=
   (of R).symm.injective <| by
@@ -72,7 +76,7 @@ theorem derivative_lie (x y : HahnModule ℤ R L) :
     exact derivative_convolutionAddMonoidHom _ x y
 
 variable (R L) in
-/-- The derivative `d/dt` of the formal loop algebra `L((t))`, as a derivation of its Lie
+/-- The derivative `d/dt` of the formal loop algebra $`L((t))`, as a derivation of its Lie
 bracket. -/
 def lieDerivation : LieDerivation R (HahnModule ℤ R L) (HahnModule ℤ R L) where
   toLinearMap := derivative R
@@ -93,15 +97,16 @@ open HahnModule
 
 variable {R L L' : Type*} [CommRing R] [LieRing L] [LieAlgebra R L] [LieRing L'] [LieAlgebra R L']
 
-/-- On formal loops, the morphism induced by `f` is the coefficientwise extension
-`LinearMap.hahnModuleMap` of the underlying linear map, so the continuity and lattice estimates
-of the latter apply to it. -/
+/-- On formal loops, the morphism induced by {lean}`f` is the coefficientwise extension
+{name}`LinearMap.hahnModuleMap` of the underlying linear map, so the continuity and lattice
+estimates of the latter apply to it. -/
 theorem hahnModuleMap_int_apply (f : L →ₗ⁅R⁆ L') (x : HahnModule ℤ R L) :
     f.hahnModuleMap ℤ x = (f : L →ₗ[R] L').hahnModuleMap x := by
   ext n
   simp
 
-/-- The morphism of formal loop algebras induced by `f` commutes with the derivative `d/dt`. -/
+/-- The morphism of formal loop algebras induced by {lean}`f` commutes with the derivative `d/dt`.
+-/
 theorem derivative_hahnModuleMap (f : L →ₗ⁅R⁆ L') (x : HahnModule ℤ R L) :
     derivative R (f.hahnModuleMap ℤ x) = f.hahnModuleMap ℤ (derivative R x) := by
   ext n
@@ -113,15 +118,16 @@ namespace LieAlgebra.LoopAlgebra
 
 variable {R L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
 
-/-- The derivative of the polynomial loop `t ^ n ⊗ x` in the formal loop algebra is the image of
-the polynomial loop `t ^ (n - 1) ⊗ n x`. -/
+/-- The derivative of the polynomial loop $`t^n \otimes x` in the formal loop algebra is the image
+of the polynomial loop $`t^{n - 1} \otimes n x`. -/
 theorem derivative_toHahnModule_single_tmul (n : ℤ) (x : L) :
     HahnModule.derivative R (toHahnModule R ℤ L (AddMonoidAlgebra.single n 1 ⊗ₜ[R] x)) =
       toHahnModule R ℤ L (AddMonoidAlgebra.single (n - 1) 1 ⊗ₜ[R] (n • x)) := by
   rw [toHahnModule_single_tmul, toHahnModule_single_tmul, HahnModule.derivative_single]
 
-/-- The residue pairing `(x, y) ↦ Res Φ(x, D y) dt` of formal loops restricts along the embedding
-of polynomial loops to Mathlib's residue pairing of polynomial loops. -/
+/-- The residue pairing $`(x, y) \mapsto \operatorname{Res} \Phi(x, D y) dt` of formal loops
+restricts along the embedding of polynomial loops to Mathlib's residue pairing of polynomial loops.
+-/
 theorem residuePairing_toHahnModule (Φ : LinearMap.BilinForm R L) (p q : loopAlgebra R ℤ L) :
     HahnModule.residuePairing R Φ (toHahnModule R ℤ L p) (toHahnModule R ℤ L q) =
       residuePairing R ℤ L Φ p q := by

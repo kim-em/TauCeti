@@ -7,23 +7,27 @@ module
 
 public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.PointsFunctor
 public import TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.Root.NegativeCollection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Negative-root Chevalley collection over the prime field of characteristic three
 
-The two negative simple-root points of the carrier generated over `𝔽₃` satisfy the
+The two negative simple-root points of the carrier generated over $`\mathbb{F}_3` satisfy the
 four-factor Chevalley collection formula, with the nonsimple-root factors normalized
-by explicit Weyl words. The identity holds over every commutative `𝔽₃`-algebra,
+by explicit Weyl words. The identity holds over every commutative $`\mathbb{F}_3`-algebra,
 including nonreduced algebras, and retains the cubic short-root parameter.
 
-`commutatorElement_rootSubgroupPoints_inr_zero_inr_one` transfers the integral identity through
-the existing comparisons of the simple-root matrices. It does not identify this
-carrier with the specialization of the integral toral closure or with an independently
-pinned simply connected group.
+{forward (full := TauCeti.G2ShortRoot.PrimeField.commutatorElement_rootSubgroupPoints_inr_zero_inr_one)}`commutatorElement_rootSubgroupPoints_inr_zero_inr_one`
+transfers the integral identity through the existing comparisons of the simple-root matrices. It
+does not identify this carrier with the specialization of the integral toral closure or with an
+independently pinned simply connected group.
 
 The formal input is the integral collection theorem in the imported module and
-`PrimeField.coe_rootSubgroupPoints`. See R. W. Carter, *Simple Groups of Lie Type*,
-Theorem 5.2.2, and R. Steinberg, *Lectures on Chevalley Groups*, §§3 and 6.
+{name (full := TauCeti.G2ShortRoot.PrimeField.coe_rootSubgroupPoints)}`PrimeField.coe_rootSubgroupPoints`.
+See R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2, and R. Steinberg, _Lectures on
+Chevalley Groups_, §§3 and 6.
 -/
 
 public section

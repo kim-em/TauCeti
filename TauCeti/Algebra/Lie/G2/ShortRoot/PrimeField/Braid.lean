@@ -8,13 +8,15 @@ module
 public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.PointsFunctor
 import TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.Braid
 
+set_option doc.verso true
+
 /-!
 # The six-term braid relation in the characteristic-three G₂ carrier
 
-The pinned root words `nᵢ = xᵢ(1) x₋ᵢ(-1) xᵢ(1)` satisfy the type-G₂ braid relation
-`(n₀ n₁)³ = (n₁ n₀)³` in the short-root carrier generated over `𝔽₃`, over every
-commutative `𝔽₃`-algebra. This controls the relation between the two numbered reflections,
-not only their separate actions on simple root subgroups.
+The pinned root words $`n_i = x_i(1) x_{-i}(-1) x_i(1)` satisfy the type-G₂ braid relation
+$`(n_0 n_1)^3 = (n_1 n_0)^3` in the short-root carrier generated over $`\mathbb{F}_3`, over every
+commutative $`\mathbb{F}_3`-algebra. This controls the relation between the two numbered
+reflections, not only their separate actions on simple root subgroups.
 
 The equality is transferred through the faithful matrix inclusions from the integral
 root-word calculation. It does not assert that the generated carrier is the base change of
@@ -22,8 +24,8 @@ the integral toral closure, or identify it with an independently pinned group sc
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Section 3.
-* R. W. Carter, *Simple Groups of Lie Type*, Section 7.2.
+* R. Steinberg, _Lectures on Chevalley Groups_, Section 3.
+* R. W. Carter, _Simple Groups of Lie Type_, Section 7.2.
 -/
 
 public section

@@ -8,15 +8,17 @@ module
 public import TauCeti.Algebra.Lie.GeneralLinear.GelfandInvariant.Basic
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Module
 
+set_option doc.verso true
+
 /-!
 # Highest-weight eigenvalues of the Gelfand invariants
 
-For a highest-weight vector of weight `μ`, the strictly upper-triangular entries of powers of the
-generator matrix annihilate the vector. The diagonal entries act by scalars `aᵣ(i)`, given by
+For a highest-weight vector of weight $`\mu`, the strictly upper-triangular entries of powers of the
+generator matrix annihilate the vector. The diagonal entries act by scalars $`a_r(i)`, given by
 
-`a₀(i) = 1`, `aᵣ₊₁(i) = μ(i) aᵣ(i) + ∑ j > i, (aᵣ(i) - aᵣ(j))`.
+$`a_0(i) = 1`, $`a_{r+1}(i) = \mu(i) a_r(i) + \sum_{j > i} (a_r(i) - a_r(j))`.
 
-Consequently the Gelfand invariant `trace (𝔼 ^ r)` acts by `∑ i, aᵣ(i)`. This recurrence
+Consequently the Gelfand invariant {tactic}`trace (𝔼 ^ r)` acts by $`\sum_i a_r(i)`. This recurrence
 computes its highest-weight eigenvalue using only additions and multiplications, over every
 commutative ring, so the eigenvalue commutes with ring homomorphisms. Centrality extends the
 scalar action to the whole cyclic highest-weight module. Applied at the successive
@@ -24,12 +26,14 @@ general-linear corners, these are the scalars needed for the Gelfand-Tsetlin joi
 eigencharacters. The diagonal scalars and the eigenvalues are natural
 in order isomorphisms of the index type, so they only depend on its order.
 
-The calculation uses `lie_ι_single_glGeneratorMatrix_pow_apply` and the enveloping-algebra
-action on Lie modules from `TauCeti.Algebra.Lie.UniversalEnveloping.Module`.
+The calculation uses
+{name (full := TauCeti.lie_ι_single_glGeneratorMatrix_pow_apply)}`lie_ι_single_glGeneratorMatrix_pow_apply`
+and the enveloping-algebra action on Lie modules from
+{module}`TauCeti.Algebra.Lie.UniversalEnveloping.Module`.
 
 ## References
 
-* A. Molev, *Yangians and Classical Lie Algebras* (2007), Chapter 7.
+* A. Molev, _Yangians and Classical Lie Algebras_ (2007), Chapter 7.
 -/
 
 public section
@@ -42,8 +46,8 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable {K n : Type*} [CommRing K] [Fintype n] [LinearOrder n]
 
-/-- The scalar by which the `i`-th diagonal entry of the `r`-th power of the generator matrix
-acts on a highest-weight vector of weight `μ`. -/
+/-- The scalar by which the $`i`-th diagonal entry of the $`r`-th power of the generator matrix
+acts on a highest-weight vector of weight {lean}`μ`. -/
 def gelfandEigenvalueEntry (μ : n → K) : ℕ → n → K
   | 0, _ => 1
   | r + 1, i => μ i * gelfandEigenvalueEntry μ r i +
@@ -61,7 +65,7 @@ theorem gelfandEigenvalueEntry_succ (μ : n → K) (r : ℕ) (i : n) :
     gelfandEigenvalueEntry μ 1 i = μ i := by
   simp [gelfandEigenvalueEntry_succ]
 
-/-- The highest-weight eigenvalue of the Gelfand invariant of degree `r`. -/
+/-- The highest-weight eigenvalue of the Gelfand invariant of degree {lean}`r`. -/
 def gelfandEigenvalue (μ : n → K) (r : ℕ) : K := ∑ i, gelfandEigenvalueEntry μ r i
 
 /-- The eigenvalue is the sum of the diagonal scalars. -/
@@ -165,7 +169,7 @@ theorem representation_glGeneratorMatrix_pow_apply_eq_zero
       simp [hij.ne', ih hij]
 
 /-- Diagonal entries of powers of the generator matrix act on a highest-weight vector by the
-scalars given by `gelfandEigenvalueEntry`. -/
+scalars given by {name}`gelfandEigenvalueEntry`. -/
 theorem representation_glGeneratorMatrix_pow_apply_eq_smul
     (hv : IsGlHighestWeightVector μ v) (r : ℕ) (i : n) :
     ρ ((glGeneratorMatrix K n ^ r) i i) v = gelfandEigenvalueEntry μ r i • v := by

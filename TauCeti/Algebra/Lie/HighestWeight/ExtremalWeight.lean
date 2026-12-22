@@ -11,29 +11,33 @@ import TauCeti.Algebra.Lie.HighestWeight.Reflection
 import TauCeti.Algebra.Lie.Submodule.Finrank
 import TauCeti.LinearAlgebra.RootSystem.Height
 import TauCeti.LinearAlgebra.RootSystem.Weyl.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extremal weights
 
-Let `M` be an irreducible module over a split semisimple Lie algebra, with a highest weight vector
-of dominant integral weight `lam` for the base `b`. The **extremal weights** of `M` are the Weyl
-translates `w lam`. A vector of weight `w lam` is a highest weight vector for the conjugate base
-`w b`: the positive roots of `w b` are the `w β` for `β` a positive root of `b`, and
-`w lam + w β = w (lam + β)` is not a weight of `M`, because `lam + β` is not. So the weight space of
-`w lam` is a line, like that of `lam`.
+Let $`M` be an irreducible module over a split semisimple Lie algebra, with a highest weight vector
+of dominant integral weight $`\mathit{lam}` for the base $`b`. The *extremal weights* of $`M` are
+the Weyl translates $`w\,\mathit{lam}`. A vector of weight $`w\,\mathit{lam}` is a highest weight
+vector for the conjugate base $`w\,b`: the positive roots of $`w\,b` are the $`w \beta` for $`\beta`
+a positive root of $`b`, and $`w\,\mathit{lam} + w\beta = w(\mathit{lam} + \beta)` is not a weight
+of $`M`, because $`\mathit{lam} + \beta` is not. So the weight space of $`w\,\mathit{lam}` is a
+line, like that of $`\mathit{lam}`.
 
 The field only has to split the Cartan subalgebra; it need not be algebraically closed.
 
 ## Main results
 
-* `TauCeti.IsHighestWeightVector.isHighestWeightVector_map_weylGroup_smul`: a nonzero vector of
-  weight `w lam` is a highest weight vector for the base `w b`.
-* `TauCeti.IsHighestWeightVector.finrank_weightSpace_weylGroup_smul_eq_one`: the weight space of
-  `w lam` is one-dimensional.
+* {forward}`TauCeti.IsHighestWeightVector.isHighestWeightVector_map_weylGroup_smul`: a nonzero
+  vector of weight $`w\,\mathit{lam}` is a highest weight vector for the base $`w\,b`.
+* {forward}`TauCeti.IsHighestWeightVector.finrank_weightSpace_weylGroup_smul_eq_one`: the weight
+  space of $`w\,\mathit{lam}` is one-dimensional.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §21.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §21.2.
 -/
 
 public section
@@ -53,9 +57,10 @@ variable {K : Type u} {L : Type v} [Field K] [CharZero K] [LieRing L] [LieAlgebr
 
 namespace IsHighestWeightVector
 
-/-- **A vector of extremal weight is a highest weight vector for the conjugate base.** Let `M` be
-irreducible with a highest weight vector of dominant integral weight `lam` for the base `b`. Then
-every nonzero vector of weight `w lam` is a highest weight vector for the base `w b`. -/
+/-- *A vector of extremal weight is a highest weight vector for the conjugate base.* Let {lean}`M`
+be irreducible with a highest weight vector of dominant integral weight {lean}`lam` for the base
+{lean}`b`. Then every nonzero vector of weight $`w\,\mathit{lam}` is a highest weight vector for the
+base $`w\,b`. -/
 theorem isHighestWeightVector_map_weylGroup_smul (hv : IsHighestWeightVector b lam v)
     (hlam : IsDominantIntegral b lam) (w : (IsKilling.rootSystem H).weylGroup) {u : M}
     (hu₀ : u ≠ 0) (hu : ∀ h : H, ⁅(h : L), u⁆ = (w • lam) h • u) :
@@ -77,9 +82,9 @@ theorem isHighestWeightVector_map_weylGroup_smul (hv : IsHighestWeightVector b l
     (weightSpace_le_genWeightSpace M (w • lam) ((mem_weightSpace _ _).mpr hu))
   exact (LieSubmodule.mem_bot _).mp (hbot ▸ hmem)
 
-/-- **Extremal weights have multiplicity one.** If `M` is irreducible with a highest weight vector
-of dominant integral weight `lam`, then the weight space of every Weyl translate `w lam` is
-one-dimensional. -/
+/-- *Extremal weights have multiplicity one.* If {lean}`M` is irreducible with a highest weight
+vector of dominant integral weight {lean}`lam`, then the weight space of every Weyl translate
+$`w\,\mathit{lam}` is one-dimensional. -/
 theorem finrank_weightSpace_weylGroup_smul_eq_one (hv : IsHighestWeightVector b lam v)
     (hlam : IsDominantIntegral b lam) (w : (IsKilling.rootSystem H).weylGroup) :
     finrank K (weightSpace M ⇑(w • lam)) = 1 := by

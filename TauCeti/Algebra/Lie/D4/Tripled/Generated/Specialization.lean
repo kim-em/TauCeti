@@ -7,15 +7,18 @@ module
 
 public import TauCeti.Algebra.Lie.D4.Tripled.Generated.BaseChange
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Specialization of the generated tripled D₄ subgroup
 
-For any extension of commutative ground rings `R → S`, the subgroup generated over `S` by the
+For any extension of commutative ground rings $`R \to S`, the subgroup generated over $`S` by the
 numbered root subgroups and weight torus is a closed subgroup of the scalar extension of the
-subgroup generated over `R`. This file constructs its surjective coordinate comparison, proves
+subgroup generated over $`R`. This file constructs its surjective coordinate comparison, proves
 its compatibility with the ambient general-linear coordinates and all generators, and identifies
-it with the existing base-change isomorphism when `S` is free over `R`.
+it with the existing base-change isomorphism when $`S` is free over $`R`.
 
 In particular this constructs a surjection from the scalar-extended coordinate algebra of the
 integral generated subgroup to the coordinate algebra of the subgroup generated over any field,
@@ -26,19 +29,21 @@ independently pinned simply connected group, are not asserted.
 
 The construction uses the common-kernel base-change inequality and quotient maps for nested Hopf
 ideals, rather than assuming flatness of the integral carrier. The generator comparisons extend
-those in `TauCeti.Algebra.Lie.D4.Tripled.Generated.BaseChange`.
+those in {module}`TauCeti.Algebra.Lie.D4.Tripled.Generated.BaseChange`.
 
 ## Main declarations
 
-* `generatedCoordinateHopfAlgebraBaseChangeMap`: the canonical surjection of coordinate algebras.
-* `generatedCoordinateHopfAlgebraBaseChangeMap_unique`: its ambient-coordinate characterization.
-* `generatedCoordinateHopfAlgebraBaseChangeMap_comp_generatedCoordinateLift`: compatibility with
-  each numbered root subgroup and the weight torus.
+* {forward (full := TauCeti.D4Tripled.generatedCoordinateHopfAlgebraBaseChangeMap)}`generatedCoordinateHopfAlgebraBaseChangeMap`:
+  the canonical surjection of coordinate algebras.
+* {forward (full := TauCeti.D4Tripled.generatedCoordinateHopfAlgebraBaseChangeMap_unique)}`generatedCoordinateHopfAlgebraBaseChangeMap_unique`:
+  its ambient-coordinate characterization.
+* {forward (full := TauCeti.D4Tripled.generatedCoordinateHopfAlgebraBaseChangeMap_comp_generatedCoordinateLift)}`generatedCoordinateHopfAlgebraBaseChangeMap_comp_generatedCoordinateLift`:
+  compatibility with each numbered root subgroup and the weight torus.
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes* (2014), §1.
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
+* B. Conrad, _Reductive Group Schemes_ (2014), §1.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
 -/
 
 public section
@@ -53,8 +58,9 @@ noncomputable section
 
 variable (R : Type u) (S : Type max u v) [CommRing R] [CommRing S] [Algebra R S]
 
-/-- Without any flatness hypothesis, the generated subgroup over `S` is contained in the scalar
-extension of the generated subgroup over `R`, expressed contravariantly on defining ideals. -/
+/-- Without any flatness hypothesis, the generated subgroup over {lean}`S` is contained in the
+scalar extension of the generated subgroup over {lean}`R`, expressed contravariantly on defining
+ideals. -/
 theorem map_baseChangeHopfIdeal_generatedDefiningIdeal_le :
     (CommHopfAlgCat.baseChangeHopfIdeal (K := S) (generatedDefiningIdeal R)).map
         (GeneralLinear.coordinateHopfAlgebraBaseChangeIso R S 24).hom.hom ≤
@@ -69,7 +75,7 @@ theorem map_baseChangeHopfIdeal_generatedDefiningIdeal_le :
       (ConcreteCategory.bijective_of_isIso
         (generatorCoordinateAlgebraBaseChangeIso R S j).hom).1]
 
-/-- **The canonical specialization comparison.** On coordinate algebras it is a surjection from
+/-- *The canonical specialization comparison.* On coordinate algebras it is a surjection from
 scalar extension of the generated tripled D₄ subgroup to the subgroup generated after scalar
 extension. No freeness, flatness or field hypothesis is required. -/
 def generatedCoordinateHopfAlgebraBaseChangeMap :

@@ -6,11 +6,14 @@ Authors: Codex
 module
 
 public import TauCeti.Algebra.Lie.Graded.Truncation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded Lie homomorphisms and their truncations
 
-A `TauCeti.GradedLieHom` carries homogeneous pieces along a specified positive degree
+A {forward}`TauCeti.GradedLieHom` carries homogeneous pieces along a specified positive degree
 map. Its cutoff modulus controls the degree ideals, so the homomorphism descends
 from the source truncation at the prescribed order to each target truncation.
 These induced maps respect homogeneous pieces, identities, and composition.
@@ -22,17 +25,23 @@ The cutoff estimate needs only positivity of the source pieces; it does not need
 an internal decomposition or injectivity of the degree map. In particular,
 distinct source degrees may merge in the target.
 
-The induced maps use `LieIdeal.liftQ`, the universal property of the Lie quotient.
-They give the finite-order maps needed to act on compatible families of truncations.
-`exists_truncatedMap_iff` characterizes when the underlying map descends at the same
-order, independently of the chosen modulus.
+The induced maps use {name}`LieIdeal.liftQ`, the universal property of the Lie quotient. They give
+the finite-order maps needed to act on compatible families of truncations.
+{forward (full := TauCeti.GradedLieHom.exists_truncatedMap_iff)}`exists_truncatedMap_iff`
+characterizes when the underlying map descends at the same order, independently of the chosen
+modulus.
 
-Adapted from `Mei/Algebra/Lie/Graded/PositiveDegreeHom.lean` in
-[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` (Apache 2.0).
-The scaled truncation comparison is adapted from `Mei/Algebra/Lie/BCH/ChangeDegree.lean` in the
-same repository, commit `b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+Adapted from
+[Mei/Algebra/Lie/Graded/PositiveDegreeHom.lean](https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/Algebra/Lie/Graded/PositiveDegreeHom.lean)
+in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] (Apache 2.0). The scaled truncation
+comparison is adapted from
+[Mei/Algebra/Lie/BCH/ChangeDegree.lean](https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Algebra/Lie/BCH/ChangeDegree.lean)
+in the same repository, commit [b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
 Original notice: Copyright (c) 2026 Mei contributors. All rights reserved. Authors: Codex, Claude.
+
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -47,7 +56,7 @@ variable {N M P R L L' L'' : Type*}
   [LieRing L''] [LieAlgebra R L'']
   {d : PositiveDegrees N} {e : PositiveDegrees M} {p : PositiveDegrees P}
 
-/-- A Lie homomorphism carrying degree `n` to degree `T n`, where `T` includes
+/-- A Lie homomorphism carrying degree $`n` to degree $`T(n)`, where {lean}`T` includes
 the cutoff modulus needed for maps of truncations. -/
 structure GradedLieHom (T : PositiveDegreeMap d e)
     (ℒ : N → Submodule R L) (ℳ : M → Submodule R L') extends L →ₗ⁅R⁆ L' where
@@ -217,7 +226,7 @@ theorem exists_truncatedMap_iff (f : GradedLieHom T ℒ ℳ) (k : ℕ) :
     exact (d.degreeIdeal ℒ k).lieHom_qext fun x => (hψ x).trans (hφ x).symm
 
 /-- The finite-order Lie homomorphism induced by a graded Lie homomorphism.
-The source order may be any `a ≥ T.modulus k`, allowing comparison of cutoffs
+The source order may be any {lean}`a ≥ T.modulus k`, allowing comparison of cutoffs
 without transporting maps between propositionally equal quotient types. -/
 def truncatedMap (f : GradedLieHom T ℒ ℳ) {a : ℕ} (k : ℕ) (h : T.modulus k ≤ a) :
     d.truncatedLie ℒ a →ₗ⁅R⁆ e.truncatedLie ℳ k :=
@@ -330,7 +339,7 @@ theorem truncationMap_comp_truncatedMap (f : GradedLieHom T ℒ ℳ)
   exact f.truncationMap_comp_truncatedMap_of_le (T.monotone_modulus h) h le_rfl le_rfl
 
 variable (d ℒ) in
-/-- The quotient map onto the order-`k` truncation `L / F^{k+1}L`, as a graded Lie
+/-- The quotient map onto the order-{lean}`k` truncation $`L / F^{k+1}L`, as a graded Lie
 homomorphism over the identity degree map. -/
 def truncation (k : ℕ) :
     GradedLieHom (PositiveDegreeMap.id d) ℒ (d.truncatedGrading ℒ k) where

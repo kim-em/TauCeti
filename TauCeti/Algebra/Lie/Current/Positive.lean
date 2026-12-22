@@ -11,26 +11,29 @@ public import TauCeti.Algebra.Lie.Current.Topology
 public import TauCeti.Algebra.Lie.Extension.Topology
 public import TauCeti.Algebra.Lie.Abelian
 
+set_option doc.verso true
+
 /-!
 # Canonical splittings over nonnegative-order currents
 
-The currents of order at least `n ≥ 0` form a Lie subalgebra `a_n`. The residue cocycle
+The currents of order at least $`n \ge 0` form a Lie subalgebra $`a_n`. The residue cocycle
 vanishes on this subalgebra, so the zero-central-coordinate section is a Lie homomorphism.
-The preimage of `a_n` in the residue extension is canonically the direct product `a_n × R`.
+The preimage of $`a_n` in the residue extension is canonically the direct product $`a_n \times R`.
 The zero-central-coordinate sections agree under inclusion of higher-order currents and are
-continuous. The product splitting is continuous when `R` is discrete, and its inverse is
-continuous for any topology on `R`.
+continuous. The product splitting is continuous when $`R` is discrete, and its inverse is
+continuous for any topology on $`R`.
 
-The central-coordinate character, scaled by any `a : R`, kills `a_n` and takes the value
-`a` on the distinguished central generator. It specifies the one-dimensional representation
-used to induce vacuum and congruence modules. All constructions include `n = 0`, arbitrary
+The central-coordinate character, scaled by any $`a : R`, kills $`a_n` and takes the value
+$`a` on the distinguished central generator. It specifies the one-dimensional representation
+used to induce vacuum and congruence modules. All constructions include $`n = 0`, arbitrary
 invariant symmetric forms (including zero), and arbitrary commutative coefficient rings.
 
-The residue convention is `Res(f dg) Φ(x,y)`, so the affine level form is `κ = -Φ`.
+The residue convention is $`\operatorname{Res}(f dg) \Phi(x,y)`, so the affine level form is
+$`\kappa = -\Phi`.
 
 ## References
 
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, §2.1 and §3.2.
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, §2.1 and §3.2.
 -/
 
 public section
@@ -53,7 +56,7 @@ local notation "C" => currentAlgebra R L
 local notation "c" => twoCocycleOfBilinear R L Φ hΦ hΦs
 local notation "E" => ofTwoCocycle c
 
-/-- The preimage `a_n ⊕ R K` of the order Lie subalgebra in the residue extension. -/
+/-- The preimage $`a_n \oplus R K` of the order Lie subalgebra in the residue extension. -/
 def orderExtensionLieSubalgebra (n : ℕ) : LieSubalgebra R E :=
   (orderLieSubalgebra R L n).comap (ofTwoCocycle.proj c)
 
@@ -123,18 +126,18 @@ theorem orderSection_inclusion {m n : ℕ} (h : n ≤ m) (u : orderLieSubalgebra
         orderSection Φ hΦ hΦs m u := by
   simp
 
-/-- `a` times the central coordinate of the residue extension. -/
+/-- {lean}`a` times the central coordinate of the residue extension. -/
 def centralCoordinateForm (a : R) : E →ₗ[R] R :=
   a • ((TrivialLieModule.equiv R C R).toLinearMap ∘ₗ LinearMap.snd R _ _ ∘ₗ
     (ofProdLinearEquiv c).symm.toLinearMap)
 
-/-- The scaled central-coordinate form is `a` times the coefficient coordinate. -/
+/-- The scaled central-coordinate form is {lean}`a` times the coefficient coordinate. -/
 theorem centralCoordinateForm_apply (a : R) (v : E) :
     centralCoordinateForm Φ hΦ hΦs a v =
       a * TrivialLieModule.equiv R C R ((ofProd c).symm v).2 := by
   simp [centralCoordinateForm, coe_ofProdLinearEquiv_symm]
 
-/-- The scaled central-coordinate form evaluates to `a z` in product coordinates. -/
+/-- The scaled central-coordinate form evaluates to {lean}`a • z` in product coordinates. -/
 @[simp]
 theorem centralCoordinateForm_ofProd (a : R) (u : C) (z : TrivialLieModule R C R) :
     centralCoordinateForm Φ hΦ hΦs a (ofProd c (u, z)) =
@@ -155,14 +158,14 @@ theorem centralCoordinateForm_lie_eq_zero (a : R) (n : ℕ) :
     orderExtensionEquiv_symm_apply, LieSubalgebra.coe_bracket] at h
   rw [centralCoordinateForm_apply, h, mul_zero]
 
-/-- The central-coordinate character with central value `a`, killing the order currents. -/
+/-- The central-coordinate character with central value {lean}`a`, killing the order currents. -/
 def orderCharacter (a : R) (n : ℕ) :
     LieCharacter R (orderExtensionLieSubalgebra Φ hΦ hΦs n) :=
   (orderExtensionLieSubalgebra Φ hΦ hΦs n).restrictCharacter
     (centralCoordinateForm Φ hΦ hΦs a)
     (centralCoordinateForm_lie_eq_zero Φ hΦ hΦs a n)
 
-/-- The inducing character is `a` times the central coordinate. -/
+/-- The inducing character is {lean}`a` times the central coordinate. -/
 theorem orderCharacter_apply (a : R) (n : ℕ)
     (v : orderExtensionLieSubalgebra Φ hΦ hΦs n) :
     orderCharacter Φ hΦ hΦs a n v =
@@ -176,7 +179,7 @@ theorem centralElement_mem_orderExtensionLieSubalgebra (n : ℕ) :
     ofProd_symm_centralElement]
   exact zero_mem _
 
-/-- The global central-coordinate form takes the value `a` on the central generator. -/
+/-- The global central-coordinate form takes the value {lean}`a` on the central generator. -/
 @[simp]
 theorem centralCoordinateForm_centralElement (a : R) :
     centralCoordinateForm Φ hΦ hΦs a (centralElement c) = a := by
@@ -190,7 +193,7 @@ theorem orderCharacter_centralElement (a : R) (n : ℕ) :
         a := by
   simp [orderCharacter]
 
-/-- In split coordinates, the inducing character is `a` times the scalar coordinate. -/
+/-- In split coordinates, the inducing character is {lean}`a` times the scalar coordinate. -/
 @[simp]
 theorem orderCharacter_orderExtensionEquiv (a : R) (n : ℕ)
     (p : orderLieSubalgebra R L n × R) :

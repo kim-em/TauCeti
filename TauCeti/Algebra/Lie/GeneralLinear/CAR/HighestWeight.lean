@@ -9,42 +9,48 @@ public import TauCeti.Algebra.Lie.GeneralLinear.Fock
 public import TauCeti.Algebra.Lie.GeneralLinear.HighestWeight
 import TauCeti.LinearAlgebra.CliffordAlgebra.Annihilation
 import TauCeti.LinearAlgebra.CliffordAlgebra.PBW
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A highest-weight vector in the CAR algebra
 
-For the left `gl_n`-action on the Clifford algebra of the trace quadratic form, this file
+For the left $`gl_n`-action on the Clifford algebra of the trace quadratic form, this file
 constructs the ordered-product candidate
 
-`∏_{i < j} dᵢⱼ`,
+$`\prod_{i < j} d_{ij}`,
 
-where `dᵢⱼ = ι(Eᵢⱼ)`, for any finite linearly ordered index type. Over any field, the candidate
-is nonzero. When `2` is invertible, it is a highest-weight vector of weight
-`i ↦ 1/2 * (1 + 2 * #{j | i < j})`. For `n = Fin N`, this is the half-shifted staircase
-`(N - 1/2, N - 3/2, …, 1/2)`; in characteristic zero it is also the scalar extension of the
-rational staircase required by the later CAR simple-submodule and isotypy results.
+where $`d_{ij} = \iota(E_{ij})`, for any finite linearly ordered index type. Over any field, the
+candidate is nonzero. When $`2` is invertible, it is a highest-weight vector of weight
+$`i \mapsto 1/2 \cdot (1 + 2 \cdot \#\{j \mid i < j\})`. For {forward_lean}`n = Fin N`, this is the
+half-shifted staircase $`(N - 1/2, N - 3/2, \ldots, 1/2)`; in characteristic zero it is also the
+scalar extension of the rational staircase required by the later CAR simple-submodule and isotypy
+results.
 
 ## Main definitions
 
-* `TauCeti.carPositiveMatrixUnitFamily`: the canonically ordered positive matrix units.
-* `TauCeti.carHighestWeightVector`: their ordered Clifford product candidate.
+* {forward}`TauCeti.carPositiveMatrixUnitFamily`: the canonically ordered positive matrix units.
+* {forward}`TauCeti.carHighestWeightVector`: their ordered Clifford product candidate.
 
 ## Main results
 
-* `TauCeti.carHighestWeightVector_ne_zero`: the candidate is nonzero over any field.
-* `TauCeti.carHighestWeightVector_eq_one_of_subsingleton`: in ranks zero and one the empty
-  ordered product is `1`.
-* `TauCeti.isGlHighestWeightVector_carHighestWeightVector`: its direct highest-weight equation.
-* `TauCeti.isGlHighestWeightVector_glHalfStaircase_carHighestWeightVector`: the `Fin N`
-  half-staircase form over any field in which two is invertible.
-* `TauCeti.isGlHighestWeightVector_glStaircase_carHighestWeightVector`: the `Fin N` staircase form.
+* {forward}`TauCeti.carHighestWeightVector_ne_zero`: the candidate is nonzero over any field.
+* {forward}`TauCeti.carHighestWeightVector_eq_one_of_subsingleton`: in ranks zero and one the empty
+  ordered product is $`1`.
+* {forward}`TauCeti.isGlHighestWeightVector_carHighestWeightVector`: its direct highest-weight
+  equation.
+* {forward}`TauCeti.isGlHighestWeightVector_glHalfStaircase_carHighestWeightVector`: the
+  {forward_lean}`Fin N` half-staircase form over any field in which two is invertible.
+* {forward}`TauCeti.isGlHighestWeightVector_glStaircase_carHighestWeightVector`: the
+  {forward_lean}`Fin N` staircase form.
 
 ## References
 
-* D. Panyushev, *The exterior algebra and "spin" of an orthogonal g-module*, Transform. Groups 6
-  (2001), Proposition 2.4 and Example 2.5(1). The construction below formalizes its `gl_N` on
-  `M_N` worked instance.
-* C. Chevalley, *The Algebraic Theory of Spinors* (1954), Chapter II.
+* D. Panyushev, _The exterior algebra and "spin" of an orthogonal g-module_, Transform. Groups 6
+  (2001), Proposition 2.4 and Example 2.5(1). The construction below formalizes its $`gl_N` on
+  $`M_N` worked instance.
+* C. Chevalley, _The Algebraic Theory of Spinors_ (1954), Chapter II.
 -/
 
 public section
@@ -58,11 +64,12 @@ noncomputable section
 attribute [local instance 100] LieRing.ofAssociativeRing
 /-! ### The ordered positive-root product -/
 
-/-- The positive roots of `gl_n`, represented by strictly upper-triangular index pairs. -/
+/-- The positive roots of $`gl_n`, represented by strictly upper-triangular index pairs. -/
 def carPositiveRootPairs (n : Type*) [Fintype n] [LinearOrder n] : Finset (n × n) :=
   Finset.univ.filter fun ij => ij.1 < ij.2
 
-/-- Membership in `carPositiveRootPairs` means that the first index is strictly below the second. -/
+/-- Membership in {name}`carPositiveRootPairs` means that the first index is strictly below the
+second. -/
 @[simp]
 theorem mem_carPositiveRootPairs {n : Type*} [Fintype n] [LinearOrder n] {i j : n} :
     (i, j) ∈ carPositiveRootPairs n ↔ i < j := by
@@ -101,7 +108,7 @@ private theorem carPositiveRootPair_eq_orderEmbOfFin (n : Type*) [Fintype n] [Li
         (carPositiveRootPairs n).card rfl) r := by
   rw [carPositiveRootPair.eq_def]
 
-/-- The order embedding enumerates the same pair as `carPositiveRootPair`. -/
+/-- The order embedding enumerates the same pair as {name}`carPositiveRootPair`. -/
 @[simp]
 theorem carPositiveRootPairOrderEmbedding_apply (n : Type*) [Fintype n] [LinearOrder n]
     (r : Fin (carPositiveRootPairs n).card) :
@@ -132,7 +139,7 @@ noncomputable def carPositiveMatrixUnitFamily (K : Type*) [CommRing K]
     Fin (carPositiveRootPairs n).card → Matrix n n K := by
   exact fun r => Matrix.stdBasis K n n (carPositiveRootPair n r)
 
-/-- The positive matrix-unit family is obtained by applying `Matrix.stdBasis` to the canonical
+/-- The positive matrix-unit family is obtained by applying {name}`Matrix.stdBasis` to the canonical
 positive-root enumeration. -/
 @[simp]
 theorem carPositiveMatrixUnitFamily_apply (K : Type*) [CommRing K]
@@ -141,14 +148,14 @@ theorem carPositiveMatrixUnitFamily_apply (K : Type*) [CommRing K]
   carPositiveMatrixUnitFamily.eq_def K n r
 
 /-- The ordered product candidate formed from all positive matrix-unit Clifford generators. Over a
-field with invertible `2`, it is a highest-weight vector. -/
+field with invertible $`2`, it is a highest-weight vector. -/
 noncomputable def carHighestWeightVector (K : Type*) [CommRing K]
     (n : Type*) [Fintype n] [LinearOrder n] :
     CliffordAlgebra (traceQuadraticForm K n) :=
   ((List.ofFn (carPositiveMatrixUnitFamily K n)).map
     (CliffordAlgebra.ι (traceQuadraticForm K n))).prod
 
-/-- The defining ordered-product equation for `carHighestWeightVector`. -/
+/-- The defining ordered-product equation for {name}`carHighestWeightVector`. -/
 theorem carHighestWeightVector_def (K : Type*) [CommRing K]
     (n : Type*) [Fintype n] [LinearOrder n] :
     carHighestWeightVector K n =
@@ -157,7 +164,7 @@ theorem carHighestWeightVector_def (K : Type*) [CommRing K]
   carHighestWeightVector.eq_def K n
 
 /-- If the index type has at most one element, there are no positive roots and the ordered-product
-candidate is `1`. This includes both the rank-zero and rank-one boundary cases. -/
+candidate is $`1`. This includes both the rank-zero and rank-one boundary cases. -/
 @[simp]
 theorem carHighestWeightVector_eq_one_of_subsingleton (K : Type*) [CommRing K]
     (n : Type*) [Fintype n] [LinearOrder n] [Subsingleton n] :
@@ -365,8 +372,8 @@ private theorem diagonal_lie_carHighestWeightVector (i : n) :
         carHighestWeightVector K n := by rw [smul_smul]
 
 /-- The ordered product of all positive matrix-unit Clifford generators is a highest-weight vector
-for the left `gl_n`-action on the CAR algebra. Its weight at `i` is half of one plus twice the
-number of indices strictly above `i`. -/
+for the left $`gl_n`-action on the CAR algebra. Its weight at $`i` is half of one plus twice the
+number of indices strictly above $`i`. -/
 theorem isGlHighestWeightVector_carHighestWeightVector :
     IsGlHighestWeightVector (fun i : n =>
       (2 : K)⁻¹ * (1 + 2 * ((Finset.univ.filter fun k : n => i < k).card : K)))
@@ -387,7 +394,7 @@ private theorem half_diagonalScalarSum {N : ℕ} (i : Fin N) :
   field_simp
   ring
 
-/-- For `Fin N`, the direct cardinality weight is the half-shifted staircase over any field in
+/-- For {lean}`Fin N`, the direct cardinality weight is the half-shifted staircase over any field in
 which two is invertible. -/
 theorem isGlHighestWeightVector_glHalfStaircase_carHighestWeightVector (N : ℕ) :
     IsGlHighestWeightVector (glHalfStaircase K N)
@@ -403,8 +410,8 @@ section CharZero
 
 variable [CharZero K]
 
-/-- For `Fin N` in characteristic zero, the direct cardinality weight is the scalar extension of
-the rational staircase `TauCeti.glStaircase N`. -/
+/-- For {lean}`Fin N` in characteristic zero, the direct cardinality weight is the scalar extension
+of the rational staircase {lean}`TauCeti.glStaircase N`. -/
 theorem isGlHighestWeightVector_glStaircase_carHighestWeightVector (N : ℕ) :
     IsGlHighestWeightVector (fun i => algebraMap ℚ K (glStaircase N i))
       (carHighestWeightVector K (Fin N)) := by

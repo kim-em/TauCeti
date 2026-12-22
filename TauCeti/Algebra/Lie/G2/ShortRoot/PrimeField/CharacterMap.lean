@@ -8,26 +8,29 @@ module
 public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.SpecialIsogeny
 public import TauCeti.LinearAlgebra.Basis.DiagonalTorus.CharacterMap
 
+set_option doc.verso true
+
 /-!
 # Character pullback of the short-root G₂ special isogeny
 
-The signed-minor special isogeny on the characteristic-three short-root carrier pulls
-characters back by `TauCeti.DynkinType.g2SpecialIsogeny.weightMap`. Its torus action
-`(s₀, s₁) ↦ (s₁, s₀³)` uses the same fundamental-weight coordinates as the simply connected
-root datum, with the short node first. The character matrix is therefore
-`!![0, 3; 1, 0]`, not its transpose.
+The signed-minor special isogeny on the characteristic-three short-root carrier pulls characters
+back by {lean}`TauCeti.DynkinType.g2SpecialIsogeny.weightMap`. Its torus action
+$`(s_0, s_1) \mapsto (s_1, s_0^3)` uses the same fundamental-weight coordinates as the simply
+connected root datum, with the short node first. The character matrix is therefore
+{lean}`!![0, 3; 1, 0]`, not its transpose.
 
 The comparison uses the torus equation
-`TauCeti.G2ShortRoot.PrimeField.specialIsogeny_weightTorusPoints`.
+{name}`TauCeti.G2ShortRoot.PrimeField.specialIsogeny_weightTorusPoints`.
 For iterates, including the odd powers defining the Ree Steinberg maps, apply
-`(isCharacterMap_specialIsogeny A).pow n` using `TauCeti.IsCharacterMap.pow`.
+{name}`TauCeti.IsCharacterMap.pow` to
+{forward}`TauCeti.G2ShortRoot.PrimeField.isCharacterMap_specialIsogeny`.
 The comparison is on the existing represented carrier; no identification with a canonical
 Chevalley–Demazure group is asserted.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 10, Theorem 28.
-* R. W. Carter, *Simple Groups of Lie Type*, §§12.3 and 13.4.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 10, Theorem 28.
+* R. W. Carter, _Simple Groups of Lie Type_, §§12.3 and 13.4.
 -/
 
 public section

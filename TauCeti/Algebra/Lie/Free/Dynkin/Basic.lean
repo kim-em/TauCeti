@@ -9,30 +9,35 @@ public import TauCeti.Algebra.Lie.Free.Enveloping
 public import TauCeti.Algebra.Lie.Subalgebra.LieSpan
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Dynkin
 import Mathlib.Algebra.Lie.Graded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dynkin–Specht–Wever bracketing for free Lie algebras
 
 In the enveloping algebra of a free Lie algebra, the right Dynkin operator sends
 a nonempty associative word in the generators to its right-normed Lie bracket.
-On the image of the homogeneous Lie piece of degree `n`, it acts as multiplication
-by `n`. This is the Dynkin–Specht–Wever identity used to read Lie polynomials
+On the image of the homogeneous Lie piece of degree $`n`, it acts as multiplication
+by $`n`. This is the Dynkin–Specht–Wever identity used to read Lie polynomials
 from associative series such as the logarithm of a product of exponentials.
 
-The construction uses the Euler derivation for the word-length grading and
-the antipode convolution from
-`TauCeti.HopfAlgebra.dynkinOperator`. The antipode converts the left-normed
-convolution recurrence to the right-normed convention. Dividing by the length
-in each positive degree gives `truncatedDynkinBracketing`, which recovers Lie
-elements modulo the discarded degrees.
+The construction uses the Euler derivation for the word-length grading and the antipode convolution
+from {name}`TauCeti.HopfAlgebra.dynkinOperator`. The antipode converts the left-normed convolution
+recurrence to the right-normed convention. Dividing by the length in each positive degree gives
+{forward (full := TauCeti.FreeLieAlgebra.truncatedDynkinBracketing)}`truncatedDynkinBracketing`,
+which recovers Lie elements modulo the discarded degrees.
 
 ## References
 
-* C. Reutenauer, *Free Lie Algebras*, Oxford University Press (1993), Theorem 1.4(v).
+* C. Reutenauer, _Free Lie Algebras_, Oxford University Press (1993), Theorem 1.4(v).
 * The use of the Euler derivation with antipode convolution follows
-  `Mei/Algebra/Lie/UniversalEnveloping/Dynkin/Reconstruction.lean` in
+  [Mei/Algebra/Lie/UniversalEnveloping/Dynkin/Reconstruction.lean][Reconstruction] in
   [Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-  `b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache-2.0).
+  [b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache-2.0).
+
+[Reconstruction]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Algebra/Lie/UniversalEnveloping/Dynkin/Reconstruction.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -96,7 +101,7 @@ theorem dynkinBracketing_ι_mul (x : F) (a : U) (ha : ε a = 0) :
   rw [neg_sub_neg]
 
 /-- On a nonempty associative word, the right Dynkin operator brackets the letters
-from the right. The trailing letter is `s`. -/
+from the right. The trailing letter is {lean}`s`. -/
 theorem dynkinBracketing_list_prod_mul_ι_of (s : S) (w : List S) :
     dynkinBracketing R S ((w.map (ι R ∘ of R)).prod * ι R (of R s)) =
       ι R (rightNormedBracket (of R) s w) := by
@@ -116,7 +121,7 @@ local notation "𝒰" => TauCeti.UniversalEnvelopingAlgebra.homogeneousSubmodule
   (homogeneousSubmodule R S)
 local notation "J" => HopfIdeal.toIdeal (HopfIdeal.augmentation R U)
 
-/-- Apply the right Dynkin operator to each component through degree `c` and divide
+/-- Apply the right Dynkin operator to each component through degree {lean}`c` and divide
 its value in each positive degree by the degree. -/
 noncomputable def truncatedDynkinBracketing (c : ℕ) : U →ₗ[R] U :=
   ∑ n ∈ Finset.range (c + 1), algebraMap ℚ R (n : ℚ)⁻¹ •
@@ -167,7 +172,7 @@ theorem truncatedDynkinBracketing_list_prod_mul_ι_of (c : ℕ) (s : S) (w : Lis
     dynkinBracketing_list_prod_mul_ι_of]
 
 /-- The normalized bracketing depends only on the class of its argument modulo the
-`(c + 1)`-st power of the augmentation ideal. -/
+$`(c + 1)`-st power of the augmentation ideal. -/
 theorem truncatedDynkinBracketing_eq_of_mk_eq (c : ℕ) {a b : U}
     (h : Ideal.Quotient.mk (J ^ (c + 1)) a = Ideal.Quotient.mk (J ^ (c + 1)) b) :
     truncatedDynkinBracketing S c a = truncatedDynkinBracketing S c b := by

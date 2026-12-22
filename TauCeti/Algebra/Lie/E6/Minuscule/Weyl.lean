@@ -9,10 +9,12 @@ public import TauCeti.Algebra.Group.Subgroup.Normalizer
 public import TauCeti.Algebra.Lie.E6.Minuscule.PointsFunctor
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Weyl.Basic
 
+set_option doc.verso true
+
 /-!
 # Weyl representatives in the E₆ minuscule carrier
 
-The pinned word `xᵢ(1) x₋ᵢ(-1) xᵢ(1)` in the twenty-seven-dimensional integral carrier
+The pinned word $`x_i(1) x_{-i}(-1) x_i(1)` in the twenty-seven-dimensional integral carrier
 normalizes its weight torus and acts on it by the corresponding simple reflection of the
 named simply connected root datum. It sends the positive simple root subgroup at its node
 to the negative one, negating the parameter. Products of these representatives realize the
@@ -23,17 +25,17 @@ subgroups to nonsimple roots. Representatives are indexed by words, not Weyl-gro
 no word independence in the carrier or splitting of the normalizer quotient is asserted.
 Nor is the carrier identified here with an independently pinned reductive group.
 
-The formal construction specializes the Kostant `sl₂` conjugation theorems, following
-`TauCeti.Algebra.Lie.F4.ShortRoot.Weyl.Basic`. The torus reflection and word action are the
-root-datum constructions in
-`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Weyl.Basic`;
-they do not depend on a choice of representation.
+The formal construction specializes the Kostant $`sl_2` conjugation theorems, following
+{module -checked}`TauCeti.Algebra.Lie.F4.ShortRoot.Weyl.Basic`. The torus reflection and word action
+are the root-datum constructions in
+{module}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Weyl.Basic`; they do
+not depend on a choice of representation.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
-* R. W. Carter, *Simple Groups of Lie Type*, §§6.4 and 7.2.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate V.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
+* R. W. Carter, _Simple Groups of Lie Type_, §§6.4 and 7.2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate V.
 -/
 
 public section
@@ -63,7 +65,7 @@ private theorem representedSl2Triple (i : Fin 6) :
   obtain ⟨a, ha⟩ := exists_e6MinusculeWeight_apply_eq_neg_one i
   exact ⟨a, by simp only [weightTable_weight, ha]; omega⟩
 
-/-- The pinned simple Weyl representative `xᵢ(1) x₋ᵢ(-1) xᵢ(1)` in the
+/-- The pinned simple Weyl representative $`x_i(1) x_{-i}(-1) x_i(1)` in the
 E₆ minuscule carrier. -/
 def simpleWeylPoint (i : Fin 6) (A : Type v) [CommRing A] : points A :=
   rootSubgroupPoints (.inl i) A (Multiplicative.ofAdd 1) *

@@ -17,51 +17,60 @@ import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.RightFree
 import TauCeti.LinearAlgebra.Eigenspace.DiagonalBasis
 import TauCeti.LinearAlgebra.RootSystem.Dominance
 import TauCeti.LinearAlgebra.TensorProduct.Balanced.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Verma flags
 
-Let `L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field `K` of
-characteristic zero, with a splitting Cartan subalgebra `H`, a base `b` of its root system and the
-corresponding Borel subalgebra `𝔟`. A **Verma flag** of a `U(L)`-module, also called a standard
-filtration, is a finite filtration by submodules whose successive quotients are Verma modules.
+Let $`L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field $`K` of
+characteristic zero, with a splitting Cartan subalgebra $`H`, a base $`b` of its root system and the
+corresponding Borel subalgebra $`\mathfrak{b}`. A *Verma flag* of a $`U(L)`-module, also called a
+standard filtration, is a finite filtration by submodules whose successive quotients are Verma
+modules.
 
-This file proves that the modules induced from `𝔟` have Verma flags. If a `U(𝔟)`-module `E` has a
-finite basis of weight vectors, of weights `μ i`, then `U(L) ⊗_{U(𝔟)} E` has a Verma flag with one
-factor `M(μ i)` for each basis vector. So the number of factors `M(χ)` is the dimension of the
-weight space `E_χ`. Nothing is assumed about the action of the positive nilradical on `E`.
+This file proves that the modules induced from $`\mathfrak{b}` have Verma flags. If a
+$`U(\mathfrak{b})`-module $`E` has a finite basis of weight vectors, of weights $`\mu i`, then
+$`U(L) \otimes_{U(\mathfrak{b})} E` has a Verma flag with one factor $`M(\mu i)` for each basis
+vector. So the number of factors $`M(\chi)` is the dimension of the weight space $`E_{\chi}`.
+Nothing is assumed about the action of the positive nilradical on $`E`.
 
-The induced module is the extension of scalars `TauCeti.BalancedExtension` along `U(𝔟) → U(L)`. It
-is exact in `E`, since `U(L)` is a free right `U(𝔟)`-module, and it sends the one-dimensional module
-of weight `lam` to `M(lam)`. A basis vector of maximal weight spans a submodule of `E`, so the flag
-is built by induction on the dimension of `E`.
+The induced module is the extension of scalars {name}`TauCeti.BalancedExtension` along
+$`U(\mathfrak{b}) \to U(L)`. It is exact in $`E`, since $`U(L)` is a free right
+$`U(\mathfrak{b})`-module, and it sends the one-dimensional module of weight $`\lambda` to
+$`M(\lambda)`. A basis vector of maximal weight spans a submodule of $`E`, so the flag is built by
+induction on the dimension of $`E`.
 
-Verma flags pass to the generalized eigenspaces of the centre `Z(U(L))`. The centre acts on `M(lam)`
-through the central character `chi_lam`, and the kernels of distinct characters are coprime maximal
-ideals of `Z(U(L))`. So for a character `χ`, the generalized eigenspace `M_χ` of a module `M` with a
-Verma flag, a `U(L)`-submodule, has a filtration whose factors are the factors `M(lam)` of the flag
-of `M` with `chi_lam = χ`: the intersection of the flag of `M` with `M_χ`
-(`Submodule.HasFiltrationFactors.inf_primaryComponent`).
+Verma flags pass to the generalized eigenspaces of the centre $`Z(U(L))`. The centre acts on
+$`M(\lambda)` through the central character $`\chi_{\lambda}`, and the kernels of distinct
+characters are coprime maximal ideals of $`Z(U(L))`. So for a character $`\chi`, the generalized
+eigenspace $`M_{\chi}` of a module $`M` with a Verma flag, a $`U(L)`-submodule, has a filtration
+whose factors are the factors $`M(\lambda)` of the flag of $`M` with $`\chi_{\lambda} = \chi`: the
+intersection of the flag of $`M` with $`M_{\chi}`
+({name}`Submodule.HasFiltrationFactors.inf_primaryComponent`).
 
 ## Main definitions
 
-* `TauCeti.HasVermaFlag`: a `U(L)`-module has a Verma flag with factors `M(lam)`, for `lam` in a
-  multiset of weights.
+* {forward}`TauCeti.HasVermaFlag`: a $`U(L)`-module has a Verma flag with factors $`M(\lambda)`, for
+  $`\lambda` in a multiset of weights.
 
 ## Main results
 
-* `Module.Basis.hasVermaFlag_balancedExtension`: the Verma flag of the module induced from a
-  `U(𝔟)`-module with a finite basis of weight vectors.
-* `TauCeti.exists_hasVermaFlag_balancedExtension`: for a finite-dimensional `U(𝔟)`-module which is
-  the sum of its weight spaces, the Verma module `M(χ)` occurs `dim E_χ` times.
-* `TauCeti.HasVermaFlag.hasFiltrationFactors_generalizedCharacter`: the generalized eigenspace `M_χ`
-  has a filtration whose factors are the factors `M(lam)` of the flag of `M` with `chi_lam = χ`, and
-  `TauCeti.HasVermaFlag.hasFiltrationFactors_generalizedCharacter_subtype`, the same for a flag
-  indexed by a finite type.
+* {forward}`Module.Basis.hasVermaFlag_balancedExtension`: the Verma flag of the module induced from
+  a $`U(\mathfrak{b})`-module with a finite basis of weight vectors.
+* {forward}`TauCeti.exists_hasVermaFlag_balancedExtension`: for a finite-dimensional
+  $`U(\mathfrak{b})`-module which is the sum of its weight spaces, the Verma module $`M(\chi)`
+  occurs $`\dim E_{\chi}` times.
+* {forward}`TauCeti.HasVermaFlag.hasFiltrationFactors_generalizedCharacter`: the generalized
+  eigenspace $`M_{\chi}` has a filtration whose factors are the factors $`M(\lambda)` of the flag of
+  $`M` with $`\chi_{\lambda} = \chi`, and
+  {forward}`TauCeti.HasVermaFlag.hasFiltrationFactors_generalizedCharacter_subtype`, the same for a
+  flag indexed by a finite type.
 
 ## References
 
-* J. E. Humphreys, *Representations of Semisimple Lie Algebras in the BGG Category `O`*, GSM 94,
+* J. E. Humphreys, _Representations of Semisimple Lie Algebras in the BGG Category $`O`_, GSM 94,
   §§3.6–3.7.
 -/
 
@@ -84,10 +93,11 @@ local notation "U" => _root_.UniversalEnvelopingAlgebra K L
 local notation "Φ" => RingHomClass.toRingHom
   (UniversalEnvelopingAlgebra.map K (LieSubalgebra.incl (borelSubalgebra H b)))
 
-/-- `HasVermaFlag b M s` means that the `U(L)`-module `M` has a **Verma flag** with factors the
-Verma modules `M(lam)` for `lam` in the multiset `s`, counted with multiplicity: a finite chain of
-submodules from `0` to `M` whose successive quotients are isomorphic to these modules, in some order
-(`Submodule.hasFiltrationFactors_iff_exists_chain`). -/
+/-- {lean}`HasVermaFlag b M s` means that the $`U(L)`-module {lean}`M` has a *Verma flag* with
+factors the Verma modules $`M(\lambda)` for $`\lambda` in the multiset {lean}`s`, counted with
+multiplicity: a finite chain of submodules from $`0` to {lean}`M` whose successive quotients are
+isomorphic to these modules, in some order
+({name}`Submodule.hasFiltrationFactors_iff_exists_chain`). -/
 abbrev HasVermaFlag (M : Type*) [AddCommGroup M] [Module U M] (s : Multiset (Dual K H)) : Prop :=
   (⊤ : Submodule U M).HasFiltrationFactors (VermaModule b) s
 
@@ -99,8 +109,9 @@ variable {E ι : Type*} [AddCommGroup E] [Module K E]
 
 variable {b}
 
-/-- Let `E` have a basis of weight vectors `e i`, of weights `μ i`. If no basis vector has weight
-`μ i + α`, then the elements of `𝔟` in the root space of `α` annihilate `e i`. -/
+/-- Let {lean}`E` have a basis of weight vectors {lean}`e i`, of weights {lean}`μ i`. If no basis
+vector has weight {lean}`μ i + α`, then the elements of $`\mathfrak{b}` in the root space of
+{lean}`α` annihilate {lean}`e i`. -/
 private theorem ι_smul_eq_zero_of_mem_rootSpace (e : Basis ι K E) {μ : ι → Dual K H}
     (he : ∀ i (x : borelSubalgebra H b) (hx : (x : L) ∈ H),
       UniversalEnvelopingAlgebra.ι K x • e i = μ i ⟨x, hx⟩ • e i)
@@ -126,9 +137,9 @@ private theorem ι_smul_eq_zero_of_mem_rootSpace (e : Basis ι K E) {μ : ι →
     (f := fun h : H ↦ Algebra.lsmul K K E (UniversalEnvelopingAlgebra.ι K (f h)))
     (a := fun i h ↦ μ i h) hf hw fun hj ↦ hα j (LinearMap.ext (congrFun hj))
 
-/-- Let `E` have a basis of weight vectors `e i`, of weights `μ i`. If no basis vector has weight
-`μ i + α` for a positive root `α`, then `𝔟` acts on `e i` through its character of weight
-`μ i`. -/
+/-- Let {lean}`E` have a basis of weight vectors {lean}`e i`, of weights {lean}`μ i`. If no basis
+vector has weight $`\mu i + \alpha` for a positive root $`\alpha`, then $`\mathfrak{b}` acts on
+{lean}`e i` through its character of weight {lean}`μ i`. -/
 private theorem ι_smul_eq_borelCharacter_smul (e : Basis ι K E) {μ : ι → Dual K H}
     (he : ∀ i (x : borelSubalgebra H b) (hx : (x : L) ∈ H),
       UniversalEnvelopingAlgebra.ι K x • e i = μ i ⟨x, hx⟩ • e i)
@@ -163,9 +174,10 @@ private theorem ι_smul_eq_borelCharacter_smul (e : Basis ι K E) {μ : ι → D
   rw [show x = ⟨y, le_borelSubalgebra H b hy⟩ + ⟨n, hn'⟩ from Subtype.ext hyn.symm]
   simp only [map_add, add_smul, hy', hn₁]
 
-/-- **Induced modules have Verma flags.** Let `E` be a `U(𝔟)`-module with a finite basis of weight
-vectors `e i`, of weights `μ i`. Then the induced module `U(L) ⊗_{U(𝔟)} E` has a Verma flag with
-factors the Verma modules `M(μ i)`, one for each `i`. -/
+/-- *Induced modules have Verma flags.* Let {lean}`E` be a $`U(\mathfrak{b})`-module with a finite
+basis of weight vectors $`e(i)`, of weights $`\mu i`. Then the induced module
+$`U(L) \otimes_{U(\mathfrak{b})} E` has a Verma flag with factors the Verma modules $`M(\mu i)`, one
+for each $`i`. -/
 theorem _root_.Module.Basis.hasVermaFlag_balancedExtension [Fintype ι] (e : Basis ι K E)
     {μ : ι → Dual K H} (he : ∀ i (x : borelSubalgebra H b) (hx : (x : L) ∈ H),
       UniversalEnvelopingAlgebra.ι K x • e i = μ i ⟨x, hx⟩ • e i) :
@@ -212,10 +224,10 @@ theorem _root_.Module.Basis.hasVermaFlag_balancedExtension [Fintype ι] (e : Bas
       (BalancedExtension.map_surjective (LinearMap.range φ).mkQ_surjective)
       (BalancedExtension.map_exact_of_projective hexact) hflag
 
-/-- **Multiplicities in the Verma flag of an induced module.** Let `E` be a finite-dimensional
-`U(𝔟)`-module which is the sum of its weight spaces `E_χ` for `H`, where `H` acts on `E` through
-`U(𝔟)`. Then `U(L) ⊗_{U(𝔟)} E` has a Verma flag in which each Verma module `M(χ)` occurs `dim E_χ`
-times. -/
+/-- *Multiplicities in the Verma flag of an induced module.* Let {lean}`E` be a finite-dimensional
+$`U(\mathfrak{b})`-module which is the sum of its weight spaces $`E_{\chi}` for {lean}`H`, where
+{lean}`H` acts on {lean}`E` through $`U(\mathfrak{b})`. Then $`U(L) \otimes_{U(\mathfrak{b})} E` has
+a Verma flag in which each Verma module $`M(\chi)` occurs $`\dim E_{\chi}` times. -/
 theorem exists_hasVermaFlag_balancedExtension [FiniteDimensional K E] [LieRingModule H E]
     [LieModule K H E] [DecidableEq (Dual K H)]
     (hH : ∀ (x : borelSubalgebra H b) (hx : (x : L) ∈ H) (m : E),
@@ -252,13 +264,13 @@ variable {b} {M : Type*} [AddCommGroup M] [Module K M] [LieRingModule L M] [LieM
   [Module (_root_.UniversalEnvelopingAlgebra K L) M]
   [IsScalarTower K (_root_.UniversalEnvelopingAlgebra K L) M]
 
-/-- **The generalized eigenspaces of the centre inherit Verma flags.** Let `M` be a `U(L)`-module
-whose action extends the Lie action of `L` on `M`, with a Verma flag with factors `M(lam)`,
-`lam ∈ s`, and let `χ` be a character of the centre of `U(L)`. Then the generalized eigenspace
-`M_χ` has a filtration by `U(L)`-submodules whose factors are the `M(lam)` with `chi_lam = χ`,
-counted with multiplicity. Here `M_χ` is
-`TauCeti.UniversalEnvelopingAlgebra.generalizedCharacter`, a `U(L)`-submodule of `M` through
-`TauCeti.UniversalEnvelopingAlgebra.lieSubmoduleOrderIso`. -/
+/-- *The generalized eigenspaces of the centre inherit Verma flags.* Let {lean}`M` be a
+$`U(L)`-module whose action extends the Lie action of {lean}`L` on {lean}`M`, with a Verma flag with
+factors $`M(\lambda)`, $`\lambda \in s`, and let {lean}`χ` be a character of the centre of $`U(L)`.
+Then the generalized eigenspace $`M_{\chi}` has a filtration by $`U(L)`-submodules whose factors are
+the $`M(\lambda)` with $`\chi_{\lambda} = \chi`, counted with multiplicity. Here $`M_{\chi}` is
+{name}`TauCeti.UniversalEnvelopingAlgebra.generalizedCharacter`, a $`U(L)`-submodule of {lean}`M`
+through {name}`TauCeti.UniversalEnvelopingAlgebra.lieSubmoduleOrderIso`. -/
 theorem HasVermaFlag.hasFiltrationFactors_generalizedCharacter {s : Multiset (Dual K H)}
     (h : HasVermaFlag b M s)
     (hcompat : ∀ (x : L) (m : M), _root_.UniversalEnvelopingAlgebra.ι K x • m = ⁅x, m⁆)
@@ -284,10 +296,10 @@ theorem HasVermaFlag.hasFiltrationFactors_generalizedCharacter {s : Multiset (Du
     exact Ideal.isCoprime_iff_codisjoint.mpr
       ((AlgHom.isCoprime_ker (Ne.symm hlam)).codisjoint.mono_right (hker lam))
 
-/-- **The generalized eigenspaces of the centre inherit Verma flags**, for a flag indexed by a
-finite type: if the factors of a Verma flag of `M` are the `M(μ i)`, one for each `i : ι`, then
-`M_χ` has a filtration by `U(L)`-submodules whose factors are the `M(μ i)` with `chi_{μ i} = χ`, one
-for each such `i`. -/
+/-- *The generalized eigenspaces of the centre inherit Verma flags*, for a flag indexed by a finite
+type: if the factors of a Verma flag of {lean}`M` are the $`M(\mu i)`, one for each $`i : \iota`,
+then $`M_{\chi}` has a filtration by $`U(L)`-submodules whose factors are the $`M(\mu i)` with
+$`\chi_{\mu i} = \chi`, one for each such $`i`. -/
 theorem HasVermaFlag.hasFiltrationFactors_generalizedCharacter_subtype {ι : Type*} [Fintype ι]
     {μ : ι → Dual K H} (h : HasVermaFlag b M (Finset.univ.val.map μ))
     (hcompat : ∀ (x : L) (m : M), _root_.UniversalEnvelopingAlgebra.ι K x • m = ⁅x, m⁆)

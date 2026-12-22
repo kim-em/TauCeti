@@ -8,13 +8,15 @@ module
 public import TauCeti.Algebra.Lie.Current.Basic
 public import TauCeti.RingTheory.LaurentSeries.Multiplication
 
+set_option doc.verso true
+
 /-!
 # Coefficients and finite cutoffs of current brackets
 
-The bracket of formal currents is coefficient convolution. For currents `u` and `v` of orders
-at least `M` and `N`, its coefficient at `n` is the finite sum
-`∑ i ∈ Finset.Icc M (n - N), ⁅uᵢ, vₙ₋ᵢ⁆`. This works over a commutative ring, without freeness
-or finite generation of the coefficient Lie algebra.
+The bracket of formal currents is coefficient convolution. For currents $`u` and $`v` of orders at
+least $`M` and $`N`, its coefficient at $`n` is the finite sum
+$`\sum_{i \in \operatorname{Icc}(M, n - N)} [u_i, v_{n-i}]`. This works over a commutative ring,
+without freeness or finite generation of the coefficient Lie algebra.
 
 Truncating both inputs sufficiently far out preserves the bracket below a prescribed order.
 The estimates keep track of the lower orders of both inputs: a fixed output cutoff generally
@@ -23,7 +25,7 @@ for actions defined by finite truncation to be checked on polynomial currents.
 
 ## References
 
-* V. Kac, *Infinite-Dimensional Lie Algebras*, Chapter 7 (current algebras).
+* V. Kac, _Infinite-Dimensional Lie Algebras_, Chapter 7 (current algebras).
 -/
 
 public section
@@ -65,7 +67,7 @@ theorem coeff_lie_eq_sum {M N : ℤ} {u v : currentAlgebra R L}
   | smul_right r u v _ _ h =>
     simp only [lie_smul, map_smul, h, Finset.smul_sum]
 
-/-- Truncating both inputs preserves their bracket modulo currents of order at least `T`,
+/-- Truncating both inputs preserves their bracket modulo currents of order at least {lean}`T`,
 provided the input cutoffs account for the other input's lower order. -/
 theorem lie_ofLoop_trunc_sub_mem_orderSubmodule {M N P Q T : ℤ}
     {u v : currentAlgebra R L} (hu : u ∈ orderSubmodule R L M)

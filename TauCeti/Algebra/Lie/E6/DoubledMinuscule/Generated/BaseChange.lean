@@ -8,25 +8,28 @@ module
 public import TauCeti.Algebra.Lie.E6.DoubledMinuscule.Generated.Basic
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange.Free
 
+set_option doc.verso true
+
 /-!
 # Arbitrary base change of the generated doubled E₆ subgroup
 
-The subgroup generated over an extension ring by the numbered roots and weight torus is a
-closed subgroup of the scalar extension of the generated subgroup. The coordinate comparison
-constructed here is surjective, commutes with the ambient `GL₅₄` coordinate maps, and respects
-every generator. For free extensions it agrees with the existing base-change isomorphism.
+The subgroup generated over an extension ring by the numbered roots and weight torus is a closed
+subgroup of the scalar extension of the generated subgroup. The coordinate comparison constructed
+here is surjective, commutes with the ambient $`\operatorname{GL}_{54}` coordinate maps, and
+respects every generator. For free extensions it agrees with the existing base-change isomorphism.
 
 In particular the comparison is available for specialization from ℤ to a prime field. Neither
 its injectivity nor agreement with the specialized integral toral closure is asserted.
 
-The construction uses `CommHopfAlgCat.baseChangeHopfIdeal_commonKernelHopfIdeal_le` and the
-quotient universal property. The generator compatibility argument follows
-`TauCeti.Algebra.Lie.E7.Minuscule.Generated.RelativeBaseChange`.
+The construction uses
+{name (full := TauCeti.CommHopfAlgCat.baseChangeHopfIdeal_commonKernelHopfIdeal_le)}`CommHopfAlgCat.baseChangeHopfIdeal_commonKernelHopfIdeal_le`
+and the quotient universal property. The generator compatibility argument follows
+{module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Generated.RelativeBaseChange`.
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes*, §1 (base change and closed subgroup schemes).
-* J. S. Milne, *Algebraic Groups*, Chapter 2 (affine groups and their coordinate algebras).
+* B. Conrad, _Reductive Group Schemes_, §1 (base change and closed subgroup schemes).
+* J. S. Milne, _Algebraic Groups_, Chapter 2 (affine groups and their coordinate algebras).
 -/
 
 public section
@@ -152,7 +155,7 @@ theorem generatedCoordinateHopfAlgebraBaseChangeHom_surjective :
 
 /-- Every numbered root-subgroup and weight-torus coordinate lift commutes with the
 arbitrary-extension comparison. This is not a simp rule: over free extensions the simplifier
-uses `baseChangeMap_generatedCoordinateLift_comp_generatorCoordinateAlgebraBaseChangeIso_hom`,
+uses {name}`baseChangeMap_generatedCoordinateLift_comp_generatorCoordinateAlgebraBaseChangeIso_hom`,
 which has the same left-hand side and keeps the existing isomorphism. -/
 @[reassoc]
 theorem baseChangeMap_generatedCoordinateLift_comp_baseChangeIso_hom_eq_baseChangeHom_comp

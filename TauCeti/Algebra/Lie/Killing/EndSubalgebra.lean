@@ -14,35 +14,39 @@ import TauCeti.Algebra.Lie.HighestWeight.CompleteReducibility
 import TauCeti.Algebra.Lie.Killing.Perfect
 import TauCeti.Algebra.Lie.TraceForm
 import TauCeti.Algebra.Lie.Weights.Central
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Killing Lie subalgebras of `𝔤𝔩(V)`
+# Killing Lie subalgebras of $`\mathfrak{gl}(V)`
 
-Let `L ⊆ 𝔤𝔩(V)` be a Lie subalgebra with nondegenerate Killing form, acting on the
-finite-dimensional vector space `V`. This file records how the `L`-submodules of `V` control
-membership in `L`, following the key step of Humphreys' proof that `L` contains the Jordan–Chevalley
-parts of its elements.
+Let $`L \subseteq \mathfrak{gl}(V)` be a Lie subalgebra with nondegenerate Killing form, acting on
+the finite-dimensional vector space $`V`. This file records how the $`L`-submodules of $`V` control
+membership in $`L`, following the key step of Humphreys' proof that $`L` contains the
+Jordan–Chevalley parts of its elements.
 
-Every element of `L` preserves each `L`-submodule `W ⊆ V` (`LieSubalgebra.apply_mem_of_mem`), and
-has trace zero on it because `L` is perfect (`LieSubalgebra.trace_restrict_eq_zero_of_mem`).
-Conversely, over an algebraically closed field of characteristic zero, an
-endomorphism `y` of `V` lies in `L` as soon as it normalizes `L`, preserves every `L`-submodule of
-`V` and has trace zero on each of them. By Weyl's theorem `L` has an `L`-stable complement `Q` in
-`𝔤𝔩(V)`; write `y = a + q` with `a ∈ L` and `q ∈ Q`. The bracket of `q` with `L` lies in
-`L ∩ Q = 0`, so `q` commutes with `L`. Schur's lemma makes `q` a scalar on each irreducible
-`L`-submodule, and that scalar vanishes by the trace condition. Since `V` is a sum of irreducible
-submodules, again by Weyl's theorem, `q = 0`.
+Every element of $`L` preserves each $`L`-submodule $`W \subseteq V`
+({name}`LieSubalgebra.apply_mem_of_mem`), and has trace zero on it because $`L` is perfect
+({name}`LieSubalgebra.trace_restrict_eq_zero_of_mem`). Conversely, over an algebraically closed
+field of characteristic zero, an endomorphism $`y` of $`V` lies in $`L` as soon as it normalizes
+$`L`, preserves every $`L`-submodule of $`V` and has trace zero on each of them. By Weyl's theorem
+$`L` has an $`L`-stable complement $`Q` in $`\mathfrak{gl}(V)`; write $`y = a + q` with $`a \in L`
+and $`q \in Q`. The bracket of $`q` with $`L` lies in $`L \cap Q = 0`, so $`q` commutes with $`L`.
+Schur's lemma makes $`q` a scalar on each irreducible $`L`-submodule, and that scalar vanishes by
+the trace condition. Since $`V` is a sum of irreducible submodules, again by Weyl's theorem,
+$`q = 0`.
 
 ## Main results
 
-* `LieSubalgebra.eq_zero_of_forall_commute`: an endomorphism commuting with `L` and having trace
-  zero on every `L`-submodule vanishes.
-* `LieSubalgebra.mem_of_forall_lie_mem`: an endomorphism normalizing `L`, preserving every
-  `L`-submodule and having trace zero on each lies in `L`.
+* {forward}`LieSubalgebra.eq_zero_of_forall_commute`: an endomorphism commuting with $`L` and having
+  trace zero on every $`L`-submodule vanishes.
+* {forward}`LieSubalgebra.mem_of_forall_lie_mem`: an endomorphism normalizing $`L`, preserving every
+  $`L`-submodule and having trace zero on each lies in $`L`.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §6.4.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §6.4.
 -/
 
 public section
@@ -58,9 +62,10 @@ variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
 
 variable [FiniteDimensional K V] [CharZero K] [IsAlgClosed K] [IsKilling K L]
 
-/-- An endomorphism `q` of `V` that commutes with a Killing Lie subalgebra `L` of `𝔤𝔩(V)`, preserves
-every `L`-submodule and has trace zero on each of them vanishes: by Schur's lemma it is a scalar on
-each irreducible summand of `V`, and the trace condition forces that scalar to be zero. -/
+/-- An endomorphism {lean}`q` of {lean}`V` that commutes with a Killing Lie subalgebra {lean}`L` of
+$`\mathfrak{gl}(V)`, preserves every {lean}`L`-submodule and has trace zero on each of them
+vanishes: by Schur's lemma it is a scalar on each irreducible summand of {lean}`V`, and the trace
+condition forces that scalar to be zero. -/
 theorem eq_zero_of_forall_commute (q : Module.End K V) (hcomm : ∀ z ∈ L, Commute z q)
     (hinv : ∀ W : LieSubmodule K L V, ∀ w ∈ W, q w ∈ W)
     (htr : ∀ W : LieSubmodule K L V, LinearMap.trace K W (q.restrict (hinv W)) = 0) :
@@ -88,10 +93,11 @@ theorem eq_zero_of_forall_commute (q : Module.End K V) (hcomm : ∀ z ∈ L, Com
   intro v hv
   simpa [LinearMap.coe_restrict_apply, hc0] using congr(($hres ⟨v, hv⟩ : V))
 
-/-- An endomorphism of `V` that normalizes a Killing Lie subalgebra `L` of `𝔤𝔩(V)`, preserves every
-`L`-submodule of `V` and has trace zero on each of them lies in `L`. Split it along an `L`-stable
-complement of `L` in `𝔤𝔩(V)`: the complementary component commutes with `L`, so it vanishes by
-`LieSubalgebra.eq_zero_of_forall_commute`. -/
+/-- An endomorphism of {lean}`V` that normalizes a Killing Lie subalgebra {lean}`L` of
+$`\mathfrak{gl}(V)`, preserves every {lean}`L`-submodule of {lean}`V` and has trace zero on each of
+them lies in {lean}`L`. Split it along an {lean}`L`-stable complement of {lean}`L` in
+$`\mathfrak{gl}(V)`: the complementary component commutes with {lean}`L`, so it vanishes by
+{name}`LieSubalgebra.eq_zero_of_forall_commute`. -/
 theorem mem_of_forall_lie_mem (y : Module.End K V) (hnorm : ∀ z ∈ L, ⁅y, z⁆ ∈ L)
     (hinv : ∀ W : LieSubmodule K L V, ∀ w ∈ W, y w ∈ W)
     (htr : ∀ W : LieSubmodule K L V, LinearMap.trace K W (y.restrict (hinv W)) = 0) : y ∈ L := by

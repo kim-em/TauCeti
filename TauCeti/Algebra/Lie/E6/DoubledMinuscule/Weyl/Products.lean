@@ -7,33 +7,36 @@ module
 
 public import TauCeti.Algebra.Lie.E6.DoubledMinuscule.GroupScheme
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Weyl.Coordinate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unit-parameter Weyl products in the doubled E₆ carrier
 
 For the numbered positive and negative simple-root maps of the doubled minuscule carrier,
-write `nᵢ(u) = xᵢ(u) x₋ᵢ(-u⁻¹) xᵢ(u)`. This file identifies the products
-`nᵢ(u) nᵢ(v)⁻¹` and `nᵢ(u) nᵢ(v)` with the corresponding coordinate values of the
+write $`n_i(u) = x_i(u) x_{-i}(-u^{-1}) x_i(u)`. This file identifies the products
+$`n_i(u) n_i(v)^{-1}` and $`n_i(u) n_i(v)` with the corresponding coordinate values of the
 represented weight torus. The identities fix the group-level normalization of the simple
 coroots against the root parameters, over every commutative coefficient ring.
 
 The quotient identity transports
-`TauCeti.UniversalEnvelopingAlgebra.kostantWeylParam_mul_inv_kostantWeylParam`
+{name}`TauCeti.UniversalEnvelopingAlgebra.kostantWeylParam_mul_inv_kostantWeylParam`
 through the doubled carrier's admissible lattice basis; the product identity follows by
 inversion of the second root word. No identification with an independently pinned simply
 connected group scheme is asserted.
 
 ## Main results
 
-* `TauCeti.E6DoubledMinuscule.rootSubgroupPoints_weylWord_mul_inv`:
-  `nᵢ(u) nᵢ(v)⁻¹ = hᵢ(u v⁻¹)`.
-* `TauCeti.E6DoubledMinuscule.rootSubgroupPoints_weylWord_mul`:
-  `nᵢ(u) nᵢ(v) = hᵢ(-u v⁻¹)`.
+* {forward}`TauCeti.E6DoubledMinuscule.rootSubgroupPoints_weylWord_mul_inv`:
+  $`n_i(u) n_i(v)^{-1} = h_i(u v^{-1})`.
+* {forward}`TauCeti.E6DoubledMinuscule.rootSubgroupPoints_weylWord_mul`:
+  $`n_i(u) n_i(v) = h_i(-u v^{-1})`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemmas 19–20.
-* R. W. Carter, *Simple Groups of Lie Type*, §§6.4 and 12.2.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemmas 19–20.
+* R. W. Carter, _Simple Groups of Lie Type_, §§6.4 and 12.2.
 -/
 
 public section
@@ -49,7 +52,7 @@ private noncomputable abbrev rootGen := TauCeti.serreRootGenerator (CartanMatrix
 private noncomputable abbrev cartanGen := TauCeti.serreH ℚ (CartanMatrix.E 6).transpose
 
 /-- Quotients of unit-parameter pinned Weyl words are simple-coroot values:
-`nᵢ(u) nᵢ(v)⁻¹ = hᵢ(u v⁻¹)`. The coroot is the coordinate cocharacter of the
+$`n_i(u) n_i(v)^{-1} = h_i(u v^{-1})`. The coroot is the coordinate cocharacter of the
 carrier's represented rank-six weight torus. -/
 theorem rootSubgroupPoints_weylWord_mul_inv (A : Type*) [CommRing A]
     (i : Fin 6) (u v : Aˣ) :
@@ -75,7 +78,7 @@ theorem rootSubgroupPoints_weylWord_mul_inv (A : Type*) [CommRing A]
     coe_weightTorusPoints] using h
 
 /-- Products of unit-parameter pinned Weyl words are simple-coroot values:
-`nᵢ(u) nᵢ(v) = hᵢ(-u v⁻¹)`, including their signs on both minuscule summands. -/
+$`n_i(u) n_i(v) = h_i(-u v^{-1})`, including their signs on both minuscule summands. -/
 theorem rootSubgroupPoints_weylWord_mul (A : Type*) [CommRing A]
     (i : Fin 6) (u v : Aˣ) :
     (rootSubgroupPoints (.inl i) A (Multiplicative.ofAdd (u : A)) *

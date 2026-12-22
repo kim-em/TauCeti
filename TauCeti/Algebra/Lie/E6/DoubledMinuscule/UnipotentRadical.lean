@@ -7,19 +7,22 @@ module
 
 public import TauCeti.Algebra.Lie.E6.DoubledMinuscule.CompletelyReducible
 public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Faithful
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unipotent radical obstruction for the doubled minuscule E6 carrier
 
-Let `H` be the coordinate Hopf algebra of the specialized doubled minuscule type-`E₆` carrier.
-Over an algebraically closed field, if `H` is reduced, every normal smooth unipotent closed subgroup
-of the carrier is trivial. Consequently its unipotent radical is trivial.
+Let $`H` be the coordinate Hopf algebra of the specialized doubled minuscule type-$`E_6` carrier.
+Over an algebraically closed field, if $`H` is reduced, every normal smooth unipotent closed
+subgroup of the carrier is trivial. Consequently its unipotent radical is trivial.
 
 The mathematical input is the carrier's standard 54-dimensional comodule
-`V(ϖ₁) ⊕ V(ϖ₆)`. It is faithful and, by
-`TauCeti.E6DoubledMinuscule.isCompletelyReducible_standardComodule`, completely reducible.
+$`V(\varpi_1) \oplus V(\varpi_6)`. It is faithful and, by
+{name}`TauCeti.E6DoubledMinuscule.isCompletelyReducible_standardComodule`, completely reducible.
 The generic normal-unipotent elimination theorem
-`TauCeti.HopfIdeal.eq_augmentation_of_isNormal_of_smoothUnipotent_of_isFaithful` then applies:
+{name}`TauCeti.HopfIdeal.eq_augmentation_of_isNormal_of_smoothUnipotent_of_isFaithful` then applies:
 normality makes the fixed vectors of a smooth unipotent closed subgroup an ambient subcomodule,
 Kolchin's fixed-vector theorem and complete reducibility force the subgroup to act trivially, and
 faithfulness identifies its defining ideal with the augmentation ideal.
@@ -30,18 +33,18 @@ the carrier is reductive.
 
 ## Main declarations
 
-* `TauCeti.E6DoubledMinuscule.eq_augmentation_of_isNormal_of_smoothUnipotent`: every normal smooth
-  unipotent closed subgroup of a reduced specialized carrier is trivial.
-* `TauCeti.E6DoubledMinuscule.unipotentRadicalDefiningIdeal_eq_augmentation`: the unipotent
+* {forward}`TauCeti.E6DoubledMinuscule.eq_augmentation_of_isNormal_of_smoothUnipotent`: every normal
+  smooth unipotent closed subgroup of a reduced specialized carrier is trivial.
+* {forward}`TauCeti.E6DoubledMinuscule.unipotentRadicalDefiningIdeal_eq_augmentation`: the unipotent
   radical of a reduced specialized carrier is trivial.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §§19 and 26.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2 and II.2.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§19 and 26.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2 and II.2.
 
-The statements follow `TauCeti.Algebra.Lie.D4.Tripled.UnipotentRadical` and
-`TauCeti.Algebra.Lie.E6.Minuscule.UnipotentRadical`.
+The statements follow {module -checked}`TauCeti.Algebra.Lie.D4.Tripled.UnipotentRadical` and
+{module -checked}`TauCeti.Algebra.Lie.E6.Minuscule.UnipotentRadical`.
 -/
 
 public section
@@ -59,7 +62,7 @@ variable (k : Type u) [Field k] [IsAlgClosed k]
 attribute [local instance] standardComodule
 
 /-- Every normal smooth unipotent closed subgroup of a reduced specialized doubled minuscule
-type-`E₆` carrier is trivial.
+type-$`E_6` carrier is trivial.
 
 The conclusion is stated contravariantly: the subgroup's defining Hopf ideal is the augmentation
 ideal of the carrier's coordinate algebra. -/
@@ -73,8 +76,8 @@ theorem eq_augmentation_of_isNormal_of_smoothUnipotent
     (finiteTypeCoordinateHopfAlgebra k) (Fin 54 → k)
     (isCompletelyReducible_standardComodule k) (isFaithful_standardComodule k) I hI hU
 
-/-- **The unipotent radical of a reduced specialized doubled minuscule type-`E₆` carrier over an
-algebraically closed field is trivial.** -/
+/-- *The unipotent radical of a reduced specialized doubled minuscule type-$`E_6` carrier over an
+algebraically closed field is trivial.* -/
 theorem unipotentRadicalDefiningIdeal_eq_augmentation
     [IsReduced (coordinateHopfAlgebra k)] :
     FiniteTypeCommHopfAlgCat.unipotentRadicalDefiningIdeal

@@ -9,66 +9,79 @@ public import Mathlib.Algebra.Lie.Weights.Cartan
 public import Mathlib.LinearAlgebra.Dual.Basis
 public import Mathlib.LinearAlgebra.Matrix.IsDiag
 public import Mathlib.Data.Fintype.Sort
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The diagonal Cartan subalgebra of `gl n R`
+# The diagonal Cartan subalgebra of $`\operatorname{gl}(n, R)`
 
-The general linear Lie algebra `gl n R` is `Matrix n n R` with the commutator bracket. This file
-builds its *diagonal Cartan subalgebra*: the diagonal matrices form an abelian, self-normalizing
-Lie subalgebra, hence a Cartan subalgebra in the sense of `LieSubalgebra.IsCartanSubalgebra`. It
-also records the resulting dictionary between `n`-tuples and weights, and computes the adjoint
-action of the diagonal on the matrix units, which places each matrix unit in the root space of a
-difference of coordinate functionals. For linearly ordered indices it also constructs the shared
-diagonal height operator used in highest-weight existence and uniqueness arguments.
+The general linear Lie algebra $`\operatorname{gl}(n, R)` is {forward_lean}`Matrix n n R` with the
+commutator bracket. This file builds its _diagonal Cartan subalgebra_: the diagonal matrices form an
+abelian, self-normalizing Lie subalgebra, hence a Cartan subalgebra in the sense of
+{name}`LieSubalgebra.IsCartanSubalgebra`. It also records the resulting dictionary between
+$`n`-tuples and weights, and computes the adjoint action of the diagonal on the matrix units, which
+places each matrix unit in the root space of a difference of coordinate functionals. For linearly
+ordered indices it also constructs the shared diagonal height operator used in highest-weight
+existence and uniqueness arguments.
 
-This development cannot assume `LieAlgebra.IsKilling` for `gl n R`: whenever `R` is nontrivial and
-`n` is nonempty the identity matrix is a nonzero element of the radical of the Killing form of
-`gl n R`, since it is central and so has vanishing adjoint action. So none of Mathlib's
-`LieAlgebra.IsKilling` machinery (in particular `LieAlgebra.IsKilling.rootSystem`) is available
-here, and the Cartan subalgebra has to be produced by hand.
+This development cannot assume {name (scope := "Mathlib.Algebra.Lie.Killing")}`LieAlgebra.IsKilling`
+for $`\operatorname{gl}(n, R)`: whenever $`R` is nontrivial and $`n` is nonempty the identity matrix
+is a nonzero element of the radical of the Killing form of $`\operatorname{gl}(n, R)`, since it is
+central and so has vanishing adjoint action. So none of Mathlib's
+{name (scope := "Mathlib.Algebra.Lie.Killing")}`LieAlgebra.IsKilling` machinery (in particular
+{name (scope := "Mathlib.Algebra.Lie.Weights.RootSystem")}`LieAlgebra.IsKilling.rootSystem`) is
+available here, and the Cartan subalgebra has to be produced by hand.
 
 ## Main definitions
 
-* `TauCeti.diagonalCartan R n`: the diagonal matrices, as a `LieSubalgebra R (Matrix n n R)`.
-* `TauCeti.diagonalEquiv R n`: the linear equivalence `(n → R) ≃ₗ[R] diagonalCartan R n` given by
-  `Matrix.diagonal`.
-* `TauCeti.diagonalCartanBasis R n`: the basis of `diagonalCartan R n` by the diagonal matrix
-  units, whence `TauCeti.finrank_diagonalCartan`.
-* `TauCeti.glWeightEquiv R n`: the linear equivalence between `n`-tuples and weights, sending
-  `μ : n → R` to the functional `A ↦ ∑ i, μ i * A i i` on the diagonal Cartan.
-* `TauCeti.glWeightSub R n i j`: the weight `εᵢ - εⱼ` of `gl n R`.
-* `TauCeti.glHeightLabel n` and `TauCeti.glHeightMatrix R n`: strictly decreasing integer labels
-  and the diagonal height operator they determine.
-* `TauCeti.glHeight R n`: evaluation of a weight on the height operator, as a linear functional.
+* {forward}`TauCeti.diagonalCartan` applied to $`R` and $`n`: the diagonal matrices, as a
+  {name}`LieSubalgebra` over $`R` of $`\operatorname{Matrix}(n, n, R)`.
+* {forward}`TauCeti.diagonalEquiv` applied to $`R` and $`n`: the linear equivalence from $`n \to R`
+  to {forward_lean (ns := TauCeti)}`diagonalCartan R n` given by {name}`Matrix.diagonal`.
+* {forward}`TauCeti.diagonalCartanBasis` applied to $`R` and $`n`: the basis of
+  $`\operatorname{diagonalCartan}(R, n)` by the diagonal matrix units, whence
+  {forward}`TauCeti.finrank_diagonalCartan`.
+* {forward}`TauCeti.glWeightEquiv` applied to $`R` and $`n`: the linear equivalence between
+  $`n`-tuples and weights, sending $`\mu : n \to R` to the functional
+  $`A \mapsto \sum_i \mu(i) \cdot A(i, i)` on the diagonal Cartan.
+* {forward}`TauCeti.glWeightSub` applied to $`R`, $`n`, $`i` and $`j`: the weight
+  $`\varepsilon_i - \varepsilon_j` of $`\operatorname{gl}(n, R)`.
+* {forward}`TauCeti.glHeightLabel` applied to $`n`, and {forward}`TauCeti.glHeightMatrix` applied
+  to $`R` and $`n`: strictly decreasing integer labels and the diagonal height operator they
+  determine.
+* {forward}`TauCeti.glHeight` applied to $`R` and $`n`: evaluation of a weight on the height
+  operator, as a linear functional.
 
 ## Main results
 
-* `TauCeti.instIsCartanSubalgebraDiagonalCartan`: `diagonalCartan R n` is a Cartan subalgebra.
-* `TauCeti.diagonalCartan_normalizer_eq_self`: the diagonal Cartan is self-normalizing.
-* `TauCeti.lie_apply_of_mem_diagonalCartan`: the adjoint action of a diagonal matrix is entrywise
-  scaling, by `A a a - A b b` in the `(a, b)` entry.
-* `TauCeti.lie_single_of_mem_diagonalCartan`: for diagonal `A`, the matrix unit `Eᵢⱼ` is an
-  eigenvector of `ad A` with eigenvalue the difference `A i i - A j j`.
-* `TauCeti.single_mem_rootSpace`: consequently `Eᵢⱼ` lies in the root space for the weight
-  `εᵢ - εⱼ`.
-* `TauCeti.lie_single_self_lie_single_eq_smul`: a matrix unit `Eₚq` shifts the diagonal eigenvalue
-  equations by `εₚ - ε_q` in any Lie module.
-* `TauCeti.mem_weightSpace_glWeightEquiv_iff`: membership in a weight space is equivalent to the
-  coordinate eigenvalue equations for the diagonal matrix units.
-* `TauCeti.lie_glHeightMatrix_eq_smul`: a vector of weight `μ` has height eigenvalue
-  `glHeight R n μ`.
-* `TauCeti.lie_glHeightMatrix_lie_single_eq_smul`: each matrix unit shifts that eigenvalue by the
-  difference of its integer labels.
+* {forward}`TauCeti.instIsCartanSubalgebraDiagonalCartan`: $`\operatorname{diagonalCartan}(R, n)` is
+  a Cartan subalgebra.
+* {forward}`TauCeti.diagonalCartan_normalizer_eq_self`: the diagonal Cartan is self-normalizing.
+* {forward}`TauCeti.lie_apply_of_mem_diagonalCartan`: the adjoint action of a diagonal matrix is
+  entrywise scaling, by $`A(a, a) - A(b, b)` in the $`(a, b)` entry.
+* {forward}`TauCeti.lie_single_of_mem_diagonalCartan`: for diagonal $`A`, the matrix unit $`E_{ij}`
+  is an eigenvector of $`\operatorname{ad}(A)` with eigenvalue the difference $`A(i, i) - A(j, j)`.
+* {forward}`TauCeti.single_mem_rootSpace`: consequently $`E_{ij}` lies in the root space for the
+  weight $`\varepsilon_i - \varepsilon_j`.
+* {forward}`TauCeti.lie_single_self_lie_single_eq_smul`: a matrix unit $`E_pq` shifts the diagonal
+  eigenvalue equations by $`\varepsilon_p - \varepsilon_q` in any Lie module.
+* {forward}`TauCeti.mem_weightSpace_glWeightEquiv_iff`: membership in a weight space is equivalent
+  to the coordinate eigenvalue equations for the diagonal matrix units.
+* {forward}`TauCeti.lie_glHeightMatrix_eq_smul`: a vector of weight $`\mu` has height eigenvalue
+  $`\operatorname{glHeight}(R, n, \mu)`.
+* {forward}`TauCeti.lie_glHeightMatrix_lie_single_eq_smul`: each matrix unit shifts that eigenvalue
+  by the difference of its integer labels.
 
 ## Implementation notes
 
-The scalars form an arbitrary commutative ring `R`; no field, characteristic, or algebraic closure
-hypothesis is used. The index type `n` is finite, with a linear order additionally required for
-the height operator. The self-normalizing argument needs only the single matrix unit `Eᵢᵢ` as a
-test element, and abelianness is `Matrix.commute_diagonal`.
+The scalars form an arbitrary commutative ring $`R`; no field, characteristic, or algebraic closure
+hypothesis is used. The index type $`n` is finite, with a linear order additionally required for
+the height operator. The self-normalizing argument needs only the single matrix unit $`E_{ii}` as a
+test element, and abelianness is {name}`Matrix.commute_diagonal`.
 
-Mathlib does not register `LieRing.ofAssociativeRing` as a global instance, so, as in
-`Mathlib/Algebra/Lie/Matrix.lean`, it is a local instance here.
+Mathlib does not register {name}`LieRing.ofAssociativeRing` as a global instance, so, as in
+{module -checked}`Mathlib.Algebra.Lie.Matrix`, it is a local instance here.
 -/
 
 public section
@@ -90,10 +103,10 @@ theorem lie_eq_zero_of_isDiag {A B : Matrix n n R} (hA : A.IsDiag) (hB : B.IsDia
 
 variable (R n)
 
-/-- The diagonal matrices, as a Lie subalgebra of `gl n R = Matrix n n R`.
+/-- The diagonal matrices, as a Lie subalgebra of $`\operatorname{gl}(n, R)` = {lean}`Matrix n n R`.
 
-This is the standard Cartan subalgebra of `gl n R`; see
-`TauCeti.instIsCartanSubalgebraDiagonalCartan`. -/
+This is the standard Cartan subalgebra of $`\operatorname{gl}(n, R)`; see
+{forward}`TauCeti.instIsCartanSubalgebraDiagonalCartan`. -/
 def diagonalCartan : LieSubalgebra R (Matrix n n R) where
   carrier := {A | A.IsDiag}
   add_mem' hA hB := hA.add hB
@@ -103,7 +116,7 @@ def diagonalCartan : LieSubalgebra R (Matrix n n R) where
 
 variable {R n}
 
-/-- Membership in the diagonal Cartan subalgebra is `Matrix.IsDiag`. -/
+/-- Membership in the diagonal Cartan subalgebra is {name}`Matrix.IsDiag`. -/
 @[simp]
 theorem mem_diagonalCartan_iff_isDiag {A : Matrix n n R} :
     A ∈ diagonalCartan R n ↔ A.IsDiag := Iff.rfl
@@ -127,9 +140,9 @@ instance : IsLieAbelian (diagonalCartan R n) where
 
 /-! ### The adjoint action of the diagonal -/
 
-/-- The adjoint action of a diagonal matrix is entrywise scaling: `⁅A, B⁆` has `(a, b)` entry
-`(A a a - A b b) * B a b`. Every statement about weight spaces of `gl n R` for the diagonal Cartan
-subalgebra ultimately comes from this formula. -/
+/-- The adjoint action of a diagonal matrix is entrywise scaling: {lean}`⁅A, B⁆` has $`(a, b)` entry
+{lean}`(A a a - A b b) * B a b`. Every statement about weight spaces of $`\operatorname{gl}(n, R)`
+for the diagonal Cartan subalgebra ultimately comes from this formula. -/
 theorem lie_apply_of_mem_diagonalCartan {A : Matrix n n R} (hA : A ∈ diagonalCartan R n)
     (B : Matrix n n R) (a b : n) : ⁅A, B⁆ a b = (A a a - A b b) * B a b := by
   obtain ⟨d, rfl⟩ : ∃ d, A = diagonal d :=
@@ -138,9 +151,9 @@ theorem lie_apply_of_mem_diagonalCartan {A : Matrix n n R} (hA : A ∈ diagonalC
     diagonal_apply_eq]
   ring
 
-/-- The matrix unit `Eᵢⱼ` is an eigenvector of `ad A` for every diagonal `A`, with eigenvalue the
-difference `A i i - A j j` of the corresponding diagonal entries. This is the computation
-underlying `TauCeti.single_mem_rootSpace`. -/
+/-- The matrix unit $`E_{ij}` is an eigenvector of $`\operatorname{ad}(A)` for every diagonal
+{lean}`A`, with eigenvalue the difference {lean}`A i i - A j j` of the corresponding diagonal
+entries. This is the computation underlying {forward}`TauCeti.single_mem_rootSpace`. -/
 theorem lie_single_of_mem_diagonalCartan {A : Matrix n n R} (hA : A ∈ diagonalCartan R n)
     (i j : n) (c : R) : ⁅A, single i j c⁆ = (A i i - A j j) • single i j c := by
   ext a b
@@ -154,9 +167,9 @@ section Raising
 variable {M : Type*} [AddCommGroup M] [Module R M] [LieRingModule (Matrix n n R) M]
   [LieModule R (Matrix n n R) M]
 
-/-- **Raising a weight vector.** Bracketing a simultaneous eigenvector of the diagonal matrix units
-of weight `μ` with the matrix unit `Eₚq` satisfies the diagonal eigenvalue equations for
-`μ + εₚ - ε_q`, even if the resulting vector is zero. -/
+/-- *Raising a weight vector.* Bracketing a simultaneous eigenvector of the diagonal matrix units
+of weight $`\mu` with the matrix unit $`E_pq` satisfies the diagonal eigenvalue equations for
+$`\mu + \varepsilon_p - \varepsilon_q`, even if the resulting vector is zero. -/
 theorem lie_single_self_lie_single_eq_smul {mu : n → R} {v : M}
     (hv : ∀ i : n, ⁅(single i i 1 : Matrix n n R), v⁆ = mu i • v) (p q : n) (i : n) :
     ⁅(single i i 1 : Matrix n n R), ⁅(single p q 1 : Matrix n n R), v⁆⁆
@@ -193,15 +206,15 @@ theorem diagonalCartan_normalizer_eq_self :
     simp [Ne.symm hij]
   simpa [hentry] using h i j hij
 
-/-- The diagonal matrices form a Cartan subalgebra of `gl n R`: they are nilpotent (indeed abelian)
-and self-normalizing. -/
+/-- The diagonal matrices form a Cartan subalgebra of $`\operatorname{gl}(n, R)`: they are nilpotent
+(indeed abelian) and self-normalizing. -/
 instance instIsCartanSubalgebraDiagonalCartan : (diagonalCartan R n).IsCartanSubalgebra where
   nilpotent := inferInstance
   self_normalizing := diagonalCartan_normalizer_eq_self R n
 
 /-! ### Coordinates on the diagonal Cartan -/
 
-/-- The diagonal matrices are the image of `n → R` under `Matrix.diagonal`, as a linear
+/-- The diagonal matrices are the image of $`n \to R` under {name}`Matrix.diagonal`, as a linear
 equivalence. -/
 def diagonalEquiv : (n → R) ≃ₗ[R] diagonalCartan R n where
   toFun d := ⟨diagonal d, diagonal_mem_diagonalCartan d⟩
@@ -211,12 +224,12 @@ def diagonalEquiv : (n → R) ≃ₗ[R] diagonalCartan R n where
   left_inv _ := diag_diagonal _
   right_inv A := Subtype.ext (mem_diagonalCartan_iff_isDiag.mp A.property).diagonal_diag
 
-/-- `diagonalEquiv` sends a tuple to the corresponding diagonal matrix. -/
+/-- {name}`diagonalEquiv` sends a tuple to the corresponding diagonal matrix. -/
 @[simp]
 theorem diagonalEquiv_apply (d : n → R) :
     (diagonalEquiv R n d : Matrix n n R) = diagonal d := (rfl)
 
-/-- The inverse of `diagonalEquiv` reads off the diagonal of a matrix. -/
+/-- The inverse of {name}`diagonalEquiv` reads off the diagonal of a matrix. -/
 @[simp]
 theorem diagonalEquiv_symm_apply (A : diagonalCartan R n) :
     (diagonalEquiv R n).symm A = diag (A : Matrix n n R) := (rfl)
@@ -225,14 +238,14 @@ theorem diagonalEquiv_symm_apply (A : diagonalCartan R n) :
 noncomputable def diagonalCartanBasis : Module.Basis n R (diagonalCartan R n) :=
   Module.Basis.ofEquivFun (diagonalEquiv R n).symm
 
-/-- The `i`-th vector of `diagonalCartanBasis` is the diagonal matrix unit `Eᵢᵢ`. -/
+/-- The {lean}`i`-th vector of {name}`diagonalCartanBasis` is the diagonal matrix unit $`E_{ii}`. -/
 @[simp]
 theorem diagonalCartanBasis_apply (i : n) :
     (diagonalCartanBasis R n i : Matrix n n R) = single i i 1 := by
   rw [diagonalCartanBasis, Module.Basis.coe_ofEquivFun, LinearEquiv.symm_symm, diagonalEquiv_apply,
     diagonal_single]
 
-/-- The coordinates of a diagonal matrix in `diagonalCartanBasis` are its diagonal entries. -/
+/-- The coordinates of a diagonal matrix in {name}`diagonalCartanBasis` are its diagonal entries. -/
 @[simp]
 theorem diagonalCartanBasis_repr_apply (A : diagonalCartan R n) (i : n) :
     (diagonalCartanBasis R n).repr A i = (A : Matrix n n R) i i := by
@@ -244,7 +257,7 @@ instance : Module.Free R (diagonalCartan R n) :=
 instance : Module.Finite R (diagonalCartan R n) :=
   Module.Finite.of_basis (diagonalCartanBasis R n)
 
-/-- The diagonal Cartan subalgebra of `gl n R` has rank the number of indices. -/
+/-- The diagonal Cartan subalgebra of $`\operatorname{gl}(n, R)` has rank the number of indices. -/
 theorem finrank_diagonalCartan [StrongRankCondition R] :
     Module.finrank R (diagonalCartan R n) = Fintype.card n := by
   rw [Module.finrank_eq_card_basis (diagonalCartanBasis R n)]
@@ -257,19 +270,20 @@ theorem sum_smul_diagonalCartanBasis (A : diagonalCartan R n) :
     ∑ i, (A : Matrix n n R) i i • diagonalCartanBasis R n i = A := by
   simpa using (diagonalCartanBasis R n).sum_repr A
 
-/-! ### Weights of `gl n R` are `n`-tuples -/
+/-! ### Weights of $`\operatorname{gl}(n, R)` are $`n`-tuples -/
 
 variable (R n)
 
-/-- Weights of `gl n R` are `n`-tuples: the linear equivalence sending `μ : n → R` to the functional
-`A ↦ ∑ i, μ i * A i i` on the diagonal Cartan subalgebra, obtained by transporting the self-duality
-`Module.Basis.toDualEquiv` of `diagonalCartanBasis` along `diagonalEquiv`. -/
+/-- Weights of $`\operatorname{gl}(n, R)` are {lean}`n`-tuples: the linear equivalence sending
+$`\mu : n \to R` to the functional $`A \mapsto \sum_i \mu(i) \cdot A(i, i)` on the diagonal Cartan
+subalgebra, obtained by transporting the self-duality {name}`Module.Basis.toDualEquiv` of
+{name}`diagonalCartanBasis` along {name}`diagonalEquiv`. -/
 noncomputable def glWeightEquiv : (n → R) ≃ₗ[R] Module.Dual R (diagonalCartan R n) :=
   (diagonalEquiv R n).trans (diagonalCartanBasis R n).toDualEquiv
 
 variable {R n}
 
-/-- The weight attached to `μ : n → R` pairs `μ` with the diagonal entries. -/
+/-- The weight attached to $`\mu : n \to R` pairs $`\mu` with the diagonal entries. -/
 @[simp]
 theorem glWeightEquiv_apply (mu : n → R) (A : diagonalCartan R n) :
     glWeightEquiv R n mu A = ∑ i, mu i * (A : Matrix n n R) i i := by
@@ -284,8 +298,8 @@ theorem glWeightEquiv_symm_apply (f : Module.Dual R (diagonalCartan R n)) (i : n
     ← diagonalCartanBasis_repr_apply, ← Module.Basis.toDual_apply_left,
     ← Module.Basis.toDualEquiv_apply, LinearEquiv.apply_symm_apply]
 
-/-- A vector has general-linear weight `μ` if and only if each diagonal matrix unit acts on it by
-the corresponding coordinate `μ i`. -/
+/-- A vector has general-linear weight $`\mu` if and only if each diagonal matrix unit acts on it by
+the corresponding coordinate $`\mu i`. -/
 @[simp]
 theorem mem_weightSpace_glWeightEquiv_iff
     {K M n : Type*} [CommRing K] [Fintype n] [DecidableEq n]
@@ -335,9 +349,9 @@ section Height
 variable [LinearOrder n]
 
 variable (n) in
-/-- The integer labels for the height operator of `gl n`: the negative positions of the indices
-in increasing order. Their differences are positive for raising matrix units and negative for
-lowering matrix units. -/
+/-- The integer labels for the height operator of $`\operatorname{gl}(n)`: the negative positions of
+the indices in increasing order. Their differences are positive for raising matrix units and
+negative for lowering matrix units. -/
 noncomputable def glHeightLabel : n → ℤ :=
   fun i => -(((monoEquivOfFin n rfl).symm i : Fin (Fintype.card n)) : ℕ)
 
@@ -353,9 +367,9 @@ theorem strictAnti_glHeightLabel : StrictAnti (glHeightLabel n) := fun a b hab =
   simpa only [glHeightLabel, neg_lt_neg_iff, Nat.cast_lt] using h
 
 variable (R n) in
-/-- The diagonal height operator of `gl n`, with the strictly decreasing integer entries
-`TauCeti.glHeightLabel`. It assigns positive shifts to raising matrix units and negative shifts
-to lowering matrix units, without requiring an order on the scalar ring. -/
+/-- The diagonal height operator of $`\operatorname{gl}(n)`, with the strictly decreasing integer
+entries {name}`TauCeti.glHeightLabel`. It assigns positive shifts to raising matrix units and
+negative shifts to lowering matrix units, without requiring an order on the scalar ring. -/
 noncomputable def glHeightMatrix : Matrix n n R :=
   diagonal fun i => (glHeightLabel n i : R)
 
@@ -421,31 +435,33 @@ end Height
 
 variable (R n)
 
-/-- The weight `εᵢ - εⱼ` of `gl n R`, as a functional on the diagonal Cartan subalgebra. This is a
-weight, not a root: for `i = j` the functional is zero, and the zero weight is never a root. For
-`i ≠ j` over a nontrivial ring it is a root, since `TauCeti.single_mem_rootSpace` places the nonzero
-matrix unit `Eᵢⱼ` in the root space. -/
+/-- The weight $`\varepsilon_i - \varepsilon_j` of $`\operatorname{gl}(n, R)`, as a functional on
+the diagonal Cartan subalgebra. This is a weight, not a root: for $`i = j` the functional is zero,
+and the zero weight is never a root. For $`i \ne j` over a nontrivial ring it is a root, since
+{forward}`TauCeti.single_mem_rootSpace` places the nonzero matrix unit $`E_{ij}` in the root space.
+-/
 noncomputable def glWeightSub (i j : n) : Module.Dual R (diagonalCartan R n) :=
   glWeightEquiv R n (Pi.single i 1 - Pi.single j 1)
 
 variable {R n}
 
-/-- The functional `εᵢ - εⱼ` reads off the difference of two diagonal entries. -/
+/-- The functional $`\varepsilon_i - \varepsilon_j` reads off the difference of two diagonal
+entries. -/
 @[simp]
 theorem glWeightSub_apply (i j : n) (A : diagonalCartan R n) :
     glWeightSub R n i j A = (A : Matrix n n R) i i - (A : Matrix n n R) j j := by
   simp only [glWeightSub, glWeightEquiv_apply, Pi.sub_apply, Pi.single_apply, sub_mul, ite_mul,
     one_mul, zero_mul, Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
 
-/-- The functionals `εᵢ - εᵢ` vanish. -/
+/-- The functionals $`\varepsilon_i - \varepsilon_i` vanish. -/
 @[simp]
 theorem glWeightSub_self (i : n) : glWeightSub R n i i = 0 := by
   ext A
   simp
 
-/-- The matrix unit `Eᵢⱼ` lies in the root space of `gl n R`, relative to the diagonal Cartan, for
-the weight `εᵢ - εⱼ`. For `i = j` this says that the diagonal Cartan lies in the zero root
-space. -/
+/-- The matrix unit $`E_{ij}` lies in the root space of $`\operatorname{gl}(n, R)`, relative to the
+diagonal Cartan, for the weight $`\varepsilon_i - \varepsilon_j`. For $`i = j` this says that the
+diagonal Cartan lies in the zero root space. -/
 theorem single_mem_rootSpace (i j : n) (c : R) :
     single i j c ∈ LieAlgebra.rootSpace (diagonalCartan R n) (glWeightSub R n i j) := by
   rw [LieAlgebra.rootSpace, LieModule.mem_genWeightSpace]

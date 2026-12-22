@@ -12,50 +12,57 @@ public import TauCeti.Algebra.Lie.Reductive.Enveloping.Filtration
 import TauCeti.LinearAlgebra.SymmetricAlgebra.BasisComparison
 import TauCeti.LinearAlgebra.SymmetricAlgebra.HomogeneousBasis
 import TauCeti.LinearAlgebra.TensorProduct.Filtration.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degrees under the Harish-Chandra isomorphisms of a reductive Lie algebra
 
-Let `L` be a finite-dimensional reductive Lie algebra over an algebraically closed field `K` of
+Let $`L` be a finite-dimensional reductive Lie algebra over an algebraically closed field $`K` of
 characteristic zero, with Harish-Chandra isomorphisms
-`Z(U(L)) ≃ₐ[K] Sym(z(L)) ⊗ S(H)^{W·}` and `Z(U(L)) ≃ₐ[K] Sym(z(L)) ⊗ S(H)^W`
-(`TauCeti.reductiveHarishChandraIso`, `TauCeti.reductiveHarishChandraLinearIso`). Filter the
-target by the total tensor filtration of the degree filtration of `Sym(z(L))` and the degree
-filtration of `S(H)` restricted to the invariants. The inverse isomorphisms send total degree `n`
-into PBW degree `n` of `U(L)` (`TauCeti.reductiveHarishChandraIso_symm_mem_pbwFiltration`,
-`TauCeti.reductiveHarishChandraLinearIso_symm_mem_pbwFiltration`), and conversely a central element
-of PBW degree `n` has image of total degree `n`
-(`TauCeti.reductiveHarishChandraIso_mem_tensorFiltration_iff`,
-`TauCeti.reductiveHarishChandraLinearIso_mem_tensorFiltration_iff`): the isomorphisms identify the
-two filtrations.
+$`Z(U(L)) \simeq_{K\text{-alg}} \operatorname{Sym}(z(L)) \otimes S(H)^{W\cdot}` and
+$`Z(U(L)) \simeq_{K\text{-alg}} \operatorname{Sym}(z(L)) \otimes S(H)^W`
+({name}`TauCeti.reductiveHarishChandraIso`, {name}`TauCeti.reductiveHarishChandraLinearIso`). Filter
+the target by the total tensor filtration of the degree filtration of $`\operatorname{Sym}(z(L))`
+and the degree filtration of $`S(H)` restricted to the invariants. The inverse isomorphisms send
+total degree $`n` into PBW degree $`n` of $`U(L)`
+({forward}`TauCeti.reductiveHarishChandraIso_symm_mem_pbwFiltration`,
+{forward}`TauCeti.reductiveHarishChandraLinearIso_symm_mem_pbwFiltration`), and conversely a central
+element of PBW degree $`n` has image of total degree $`n`
+({forward}`TauCeti.reductiveHarishChandraIso_mem_tensorFiltration_iff`,
+{forward}`TauCeti.reductiveHarishChandraLinearIso_mem_tensorFiltration_iff`): the isomorphisms
+identify the two filtrations.
 
-On a pure tensor `a ⊗ p`, the inverse is the product of the image of `a ∈ Sym(z(L)) = U(z(L))`
-and of the central element of `U([L, L])` with Harish-Chandra image `p`
-(`TauCeti.reductiveHarishChandraIso_symm_tmul`); the first has PBW degree the degree of `a`
-(`TauCeti.UniversalEnvelopingAlgebra.symmetricAlgebraEquiv_mem_pbwFiltration_iff`), the
-second the degree of `p` (`TauCeti.harishChandraIso_symm_mem_pbwFiltration`), the inclusions of
-`z(L)` and `[L, L]` preserve PBW degrees, and PBW degrees add under multiplication.
+On a pure tensor $`a \otimes p`, the inverse is the product of the image of
+$`a \in \operatorname{Sym}(z(L)) = U(z(L))` and of the central element of $`U([L, L])` with
+Harish-Chandra image $`p` ({name}`TauCeti.reductiveHarishChandraIso_symm_tmul`); the first has PBW
+degree the degree of $`a`
+({name}`TauCeti.UniversalEnvelopingAlgebra.symmetricAlgebraEquiv_mem_pbwFiltration_iff`), the second
+the degree of $`p` ({name}`TauCeti.harishChandraIso_symm_mem_pbwFiltration`), the inclusions of
+$`z(L)` and $`[L, L]` preserve PBW degrees, and PBW degrees add under multiplication.
 
-For the forward direction, `U(L) ≅ Sym(z(L)) ⊗ U([L, L])` identifies PBW degree `n` with total
-degree `n` (`TauCeti.UniversalEnvelopingAlgebra.reductiveEnveloping_mem_tensorFiltration_iff`), and
-the total filtration is strict along the inclusion `Z(U([L, L])) ⊆ U([L, L])` of the second factor
-(`TauCeti.lTensor_mem_tensorFiltration_iff_of_basis`, for the monomial basis of `Sym(z(L))`
-induced by a basis of `z(L)`, which is adapted to the degree filtration by
-`TauCeti.SymmetricAlgebra.wordFiltration_eq_span_basis_image`): so the centre comparison sends PBW
-degree `n` to total degree `n` for the PBW filtration restricted to `Z(U([L, L]))`
-(`TauCeti.reductiveCenterEquiv_mem_tensorFiltration_iff`), and the Harish-Chandra isomorphism of
-`[L, L]` preserves degrees.
+For the forward direction, $`U(L) \cong \operatorname{Sym}(z(L)) \otimes U([L, L])` identifies PBW
+degree $`n` with total degree $`n`
+({name}`TauCeti.UniversalEnvelopingAlgebra.reductiveEnveloping_mem_tensorFiltration_iff`), and the
+total filtration is strict along the inclusion $`Z(U([L, L])) \subseteq U([L, L])` of the second
+factor ({name}`TauCeti.lTensor_mem_tensorFiltration_iff_of_basis`, for the monomial basis of
+$`\operatorname{Sym}(z(L))` induced by a basis of $`z(L)`, which is adapted to the degree filtration
+by {name}`TauCeti.SymmetricAlgebra.wordFiltration_eq_span_basis_image`): so the centre comparison
+sends PBW degree $`n` to total degree $`n` for the PBW filtration restricted to $`Z(U([L, L]))`
+({forward}`TauCeti.reductiveCenterEquiv_mem_tensorFiltration_iff`), and the Harish-Chandra
+isomorphism of $`[L, L]` preserves degrees.
 
 ## Main results
 
-* `TauCeti.reductiveHarishChandraIso_symm_mem_pbwFiltration`: the inverse Harish-Chandra
-  isomorphism of `L` sends total degree `n` into PBW degree `n`.
-* `TauCeti.reductiveHarishChandraLinearIso_symm_mem_pbwFiltration`: the same for the linear
+* {forward}`TauCeti.reductiveHarishChandraIso_symm_mem_pbwFiltration`: the inverse Harish-Chandra
+  isomorphism of $`L` sends total degree $`n` into PBW degree $`n`.
+* {forward}`TauCeti.reductiveHarishChandraLinearIso_symm_mem_pbwFiltration`: the same for the linear
   Harish-Chandra isomorphism.
-* `TauCeti.reductiveCenterEquiv_mem_tensorFiltration_iff`: the centre comparison identifies PBW
-  degree with total degree.
-* `TauCeti.reductiveHarishChandraIso_mem_tensorFiltration_iff`,
-  `TauCeti.reductiveHarishChandraLinearIso_mem_tensorFiltration_iff`: the Harish-Chandra
+* {forward}`TauCeti.reductiveCenterEquiv_mem_tensorFiltration_iff`: the centre comparison identifies
+  PBW degree with total degree.
+* {forward}`TauCeti.reductiveHarishChandraIso_mem_tensorFiltration_iff`,
+  {forward}`TauCeti.reductiveHarishChandraLinearIso_mem_tensorFiltration_iff`: the Harish-Chandra
   isomorphisms identify PBW degree with total degree.
 -/
 
@@ -82,9 +89,10 @@ local notation "SZ" => _root_.SymmetricAlgebra K (center K L)
 local notation "FZ" => wordFiltration (_root_.SymmetricAlgebra.ι K (center K L))
 
 omit [CharZero K] [IsAlgClosed K] [FiniteDimensional K L] [HasCentralRadical K L] in
-/-- The product of the image in `U(L)` of an element of `Sym(z(L))` of degree at most `i` and of
-the image of an element of `U([L, L])` of PBW degree at most `j` has PBW degree at most `n` when
-`i + j ≤ n`. Both inverse Harish-Chandra isomorphisms take this form on pure tensors. -/
+/-- The product of the image in $`U(L)` of an element of $`\operatorname{Sym}(z(L))` of degree at
+most {lean}`i` and of the image of an element of $`U([L, L])` of PBW degree at most {lean}`j` has
+PBW degree at most {lean}`n` when $`i + j \le n`. Both inverse Harish-Chandra isomorphisms take this
+form on pure tensors. -/
 private theorem map_mul_map_mem_pbwFiltration {i j n : ℕ} (hij : i + j ≤ n) {a : SZ}
     (ha : a ∈ FZ i) {c : U (derivedSeries K L 1)}
     (hc : c ∈ pbwFiltration K (derivedSeries K L 1) j) :
@@ -94,9 +102,9 @@ private theorem map_mul_map_mem_pbwFiltration {i j n : ℕ} (hij : i + j ≤ n) 
     (map_mem_pbwFiltration K _ ((symmetricAlgebraEquiv_mem_pbwFiltration_iff K _).mpr ha))
     (map_mem_pbwFiltration K _ hc))
 
-/-- **The inverse Harish-Chandra isomorphism of a reductive Lie algebra preserves degrees**: an
-element of `Sym(z(L)) ⊗ S(H)^{W·}` of total degree at most `n` is sent to a central element of PBW
-degree at most `n`. -/
+/-- *The inverse Harish-Chandra isomorphism of a reductive Lie algebra preserves degrees*: an
+element of $`\operatorname{Sym}(z(L)) \otimes S(H)^{W\cdot}` of total degree at most {lean}`n` is
+sent to a central element of PBW degree at most {lean}`n`. -/
 theorem reductiveHarishChandraIso_symm_mem_pbwFiltration {n : ℕ}
     {t : SZ ⊗[K] dotInvariants b}
     (ht : t ∈ tensorFiltration FZ (fun j ↦ (wordFiltration
@@ -112,9 +120,9 @@ theorem reductiveHarishChandraIso_symm_mem_pbwFiltration {n : ℕ}
   rw [reductiveHarishChandraIso_symm_tmul]
   exact map_mul_map_mem_pbwFiltration hij ha ((harishChandraIso_symm_mem_pbwFiltration b p).mpr hp)
 
-/-- **The inverse linear Harish-Chandra isomorphism of a reductive Lie algebra preserves
-degrees**: an element of `Sym(z(L)) ⊗ S(H)^W` of total degree at most `n` is sent to a central
-element of PBW degree at most `n`. -/
+/-- *The inverse linear Harish-Chandra isomorphism of a reductive Lie algebra preserves degrees*: an
+element of $`\operatorname{Sym}(z(L)) \otimes S(H)^W` of total degree at most {lean}`n` is sent to a
+central element of PBW degree at most {lean}`n`. -/
 theorem reductiveHarishChandraLinearIso_symm_mem_pbwFiltration {n : ℕ}
     {t : SZ ⊗[K] linearInvariants H}
     (ht : t ∈ tensorFiltration FZ (fun j ↦ (wordFiltration
@@ -132,10 +140,11 @@ theorem reductiveHarishChandraLinearIso_symm_mem_pbwFiltration {n : ℕ}
     ((harishChandraLinearIso_symm_mem_pbwFiltration b q).mpr hq)
 
 omit [IsAlgClosed K] in
-/-- **The centre comparison identifies PBW degree with total degree**: a central element of `U(L)`
-has PBW degree at most `n` exactly when its image in `Sym(z(L)) ⊗ Z(U([L, L]))` has total degree
-at most `n`, for the degree filtration of `Sym(z(L))` and the PBW filtration of `U([L, L])`
-restricted to its centre. -/
+/-- *The centre comparison identifies PBW degree with total degree*: a central element of $`U(L)`
+has PBW degree at most {lean}`n` exactly when its image in
+$`\operatorname{Sym}(z(L)) \otimes Z(U([L, L]))` has total degree at most {lean}`n`, for the degree
+filtration of $`\operatorname{Sym}(z(L))` and the PBW filtration of $`U([L, L])` restricted to its
+centre. -/
 theorem reductiveCenterEquiv_mem_tensorFiltration_iff {n : ℕ}
     {z : Subalgebra.center K (U L)} :
     reductiveCenterEquiv K L z ∈ tensorFiltration FZ (fun j ↦
@@ -151,9 +160,11 @@ theorem reductiveCenterEquiv_mem_tensorFiltration_iff {n : ℕ}
     Subtype.val_injective |>.symm
 
 omit [IsAlgClosed K] in
-/-- An algebra isomorphism out of `Z(U([L, L]))` whose inverse detects `G j` by PBW degree `j`,
-applied to the second factor of the centre comparison, sends a central element of PBW degree `n`
-to total degree `n`. Both Harish-Chandra isomorphisms of `L` take this form. -/
+/-- An algebra isomorphism out of $`Z(U([L, L]))` whose inverse detects {lean}`G` evaluated at $`j`
+by PBW degree $`j`, applied to the second factor of the centre comparison, sends a central element
+of PBW degree {lean}`n` to total degree {lean}`n`. Both Harish-Chandra isomorphisms of {lean}`L`
+take this form.
+-/
 private theorem congr_reductiveCenterEquiv_mem_tensorFiltration {A : Type*} [Semiring A]
     [Algebra K A] (e : Subalgebra.center K (U (derivedSeries K L 1)) ≃ₐ[K] A)
     {G : ℕ → Submodule K A}
@@ -167,9 +178,9 @@ private theorem congr_reductiveCenterEquiv_mem_tensorFiltration {A : Type*} [Sem
     (fun j c hc ↦ he j (e c) (by rwa [AlgEquiv.symm_apply_apply])) n
     (reductiveCenterEquiv_mem_tensorFiltration_iff.mpr hz)
 
-/-- **The Harish-Chandra isomorphism of a reductive Lie algebra identifies the filtrations**: a
-central element has PBW degree at most `n` exactly when its image in `Sym(z(L)) ⊗ S(H)^{W·}` has
-total degree at most `n`. -/
+/-- *The Harish-Chandra isomorphism of a reductive Lie algebra identifies the filtrations*: a
+central element has PBW degree at most {lean}`n` exactly when its image in
+$`\operatorname{Sym}(z(L)) \otimes S(H)^{W\cdot}` has total degree at most {lean}`n`. -/
 theorem reductiveHarishChandraIso_mem_tensorFiltration_iff {n : ℕ}
     {z : Subalgebra.center K (U L)} :
     reductiveHarishChandraIso b z ∈ tensorFiltration FZ (fun j ↦ (wordFiltration
@@ -181,9 +192,9 @@ theorem reductiveHarishChandraIso_mem_tensorFiltration_iff {n : ℕ}
   exact congr_reductiveCenterEquiv_mem_tensorFiltration _
     (fun _ p ↦ (harishChandraIso_symm_mem_pbwFiltration b p).mp) h
 
-/-- **The linear Harish-Chandra isomorphism of a reductive Lie algebra identifies the
-filtrations**: a central element has PBW degree at most `n` exactly when its image in
-`Sym(z(L)) ⊗ S(H)^W` has total degree at most `n`. -/
+/-- *The linear Harish-Chandra isomorphism of a reductive Lie algebra identifies the
+filtrations*: a central element has PBW degree at most {lean}`n` exactly when its image in
+$`\operatorname{Sym}(z(L)) \otimes S(H)^W` has total degree at most {lean}`n`. -/
 theorem reductiveHarishChandraLinearIso_mem_tensorFiltration_iff {n : ℕ}
     {z : Subalgebra.center K (U L)} :
     reductiveHarishChandraLinearIso b z ∈ tensorFiltration FZ (fun j ↦ (wordFiltration

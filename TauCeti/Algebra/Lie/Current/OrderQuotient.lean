@@ -7,28 +7,30 @@ module
 
 public import TauCeti.Algebra.Lie.Current.LeftIdeal
 
+set_option doc.verso true
+
 /-!
 # Currents in congruence quotients
 
-The quotient `Q_N = U / I_N` of a level enveloping algebra is a left module. Over a field, its
-degree-one current subspace is exactly `L((t)) / a_N` when `N ≥ 0`: the current-generator map
+The quotient $`Q_N = U / I_N` of a level enveloping algebra is a left module. Over a field, its
+degree-one current subspace is exactly $`L((t)) / a_N` when $`N \ge 0`: the current-generator map
 induces an injective linear map from this quotient. This is the first part of the PBW description
 of the congruence-induced module, and detects currents acting nontrivially on its cyclic vector.
 
-Over any field at nonnegative order, `I_N` is two-sided precisely when `L`
-is abelian and the central term `a • Φ` vanishes. For a nonabelian coefficient Lie algebra
+Over any field at nonnegative order, $`I_N` is two-sided precisely when $`L`
+is abelian and the central term $`a \cdot \Phi` vanishes. For a nonabelian coefficient Lie algebra
 over any field it is never two-sided, even at level zero. Thus these completion stages
 cannot be treated as quotient rings.
 The obstructions are visible on pairs of Laurent modes.
 
 The degree-one calculation uses the induced-module PBW theorem
-`TauCeti.UniversalEnvelopingAlgebra.ι_sub_algebraMap_mem_span_range_ι_sub_algebraMap_iff`.
+{name}`TauCeti.UniversalEnvelopingAlgebra.ι_sub_algebraMap_mem_span_range_ι_sub_algebraMap_iff`.
 
 ## References
 
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, §2.1.2 and §3.2.1,
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, §2.1.2 and §3.2.1,
   for congruence-induced modules and the left-ideal completion.
-* J. Dixmier, *Enveloping Algebras*, Chapter 5, for induced modules and their PBW filtration.
+* J. Dixmier, _Enveloping Algebras_, Chapter 5, for induced modules and their PBW filtration.
 -/
 
 public section
@@ -155,7 +157,7 @@ theorem smul_form_eq_zero_of_isTwoSided_orderLeftIdeal {N : ℤ} (hN : 0 ≤ N)
   simp only [LinearMap.smul_apply, LinearMap.zero_apply, smul_eq_mul]
   linear_combination h₀ - h₁
 
-/-- **Exactly when a congruence ideal is two-sided.** At nonnegative order over a field,
+/-- *Exactly when a congruence ideal is two-sided.* At nonnegative order over a field,
 this happens precisely for abelian currents with zero central commutator term. -/
 @[simp]
 theorem isTwoSided_orderLeftIdeal_iff {N : ℤ} (hN : 0 ≤ N) :

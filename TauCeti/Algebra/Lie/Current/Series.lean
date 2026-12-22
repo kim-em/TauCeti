@@ -8,21 +8,23 @@ module
 public import TauCeti.Algebra.Lie.Current.Completion
 public import TauCeti.Algebra.Category.ModuleCat.Tower.Summation
 
+set_option doc.verso true
+
 /-!
 # High-order series in completed enveloping algebras
 
-For currents `uₙ` of order at least `n`, and completely arbitrary elements `Pₙ` of the
-level enveloping algebra, the series `∑ₙ Pₙ ι(uₙ)` converges in its left-ideal completion.
-Its coordinate modulo `I_N` is represented by the first `N` terms. On a smooth module,
-its action on a vector killed by `I_N` is the corresponding finite sum.
+For currents $`u_n` of order at least $`n`, and completely arbitrary elements $`P_n` of the level
+enveloping algebra, the series $`\sum_n P_n \iota(u_n)` converges in its left-ideal completion. Its
+coordinate modulo $`I_N` is represented by the first $`N` terms. On a smooth module, its action on a
+vector killed by $`I_N` is the corresponding finite sum.
 
-In particular this constructs the series `P₀ + ∑_{N ≥ 1} P_N ι((A_N)_N)` with no growth
-conditions on `P_N` or `A_N`. The reason is left-ideal membership, not a norm estimate:
-`P_N ι((A_N)_N)` belongs to `I_N` regardless of `P_N`.
+In particular this constructs the series $`P_0 + \sum_{N \ge 1} P_N \iota((A_N)_N)` with no growth
+conditions on $`P_N` or $`A_N`. The reason is left-ideal membership, not a norm estimate:
+$`P_N \iota((A_N)_N)` belongs to $`I_N` regardless of $`P_N`.
 
 ## References
 
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, §2.1.2 and §3.2.1, for
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, §2.1.2 and §3.2.1, for
   high-order series and their finite-cutoff action in the completed enveloping algebra.
 -/
 

@@ -9,14 +9,16 @@ public import TauCeti.Algebra.Group.Subgroup.Normalizer
 public import TauCeti.Algebra.Lie.F4.ShortRoot.PointsFunctor
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Weyl.Basic
 
+set_option doc.verso true
+
 /-!
 # Simple Weyl representatives in the short-root F₄ carrier
 
-The pinned word `xᵢ(1) x₋ᵢ(-1) xᵢ(1)` normalizes the weight torus of the
+The pinned word $`x_i(1) x_{-i}(-1) x_i(1)` normalizes the weight torus of the
 twenty-six-dimensional integral carrier. Its action is the simple reflection of the
 simply connected type-F₄ root datum, and it sends the corresponding positive
 root subgroup to the negative one, negating the parameter. Its square is the simple coroot
-at `-1`, the rank-one relation controlling repeated simple reflections in Weyl words.
+at $`-1`, the rank-one relation controlling repeated simple reflections in Weyl words.
 All equations hold over every
 commutative ring, including rings with nilpotents and rings of characteristic two.
 
@@ -26,15 +28,15 @@ simple reflections act on the weight torus through the corresponding Weyl-word a
 normalize it. They do not identify the
 normalizer quotient with the Weyl group or identify the carrier with a pinned reductive group.
 
-The proofs specialize the integral `sl₂` conjugation results in
-`TauCeti.UniversalEnvelopingAlgebra.kostantToralWeylPoint_conj_weightTorusPoints`.
+The proofs specialize the integral $`sl_2` conjugation results in
+{name}`TauCeti.UniversalEnvelopingAlgebra.kostantToralWeylPoint_conj_weightTorusPoints`.
 The corresponding formal template is
-`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Weyl.Basic`.
+{module}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Weyl.Basic`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
-* R. W. Carter, *Simple Groups of Lie Type*, §§6.4 and 7.2.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
+* R. W. Carter, _Simple Groups of Lie Type_, §§6.4 and 7.2.
 -/
 
 public section
@@ -54,7 +56,7 @@ local notation "rootGen" => serreRootGenerator CartanMatrix.F₄.transpose
 local notation "cartanGen" => serreH ℚ CartanMatrix.F₄.transpose
 local notation "rootWeight" => F4.rootGeneratorWeight valid_F4
 
-/-- The pinned simple Weyl representative `xᵢ(1) x₋ᵢ(-1) xᵢ(1)` in the
+/-- The pinned simple Weyl representative $`x_i(1) x_{-i}(-1) x_i(1)` in the
 short-root type-F₄ carrier. -/
 def simpleWeylPoint (i : Fin 4) (A : Type v) [CommRing A] : points A :=
   rootSubgroupPoints (.inl i) A (Multiplicative.ofAdd 1) *
@@ -127,7 +129,7 @@ private theorem lie_cartanGen_lowering (i q : Fin 4) :
     _ = -((CartanMatrix.F₄ i q : ℤ) : ℚ) • rootGen (.inr i) := by rw [hneg, Int.cast_neg]
     _ = _ := neg_smul _ _
 
-/-- The square of a pinned Weyl representative is the simple coroot evaluated at `-1`.
+/-- The square of a pinned Weyl representative is the simple coroot evaluated at $`-1`.
 This need not be the identity over a general commutative ring. -/
 @[simp]
 theorem simpleWeylPoint_sq (i : Fin 4) (A : Type v) [CommRing A] :
@@ -184,7 +186,7 @@ theorem simpleWeylPoint_mem_normalizer_weightTorusPoints (i : Fin 4) (A : Type v
 
 /-! ## Products along words -/
 
-/-- **The point of the short-root carrier represented by a word in the simple reflections.** -/
+/-- *The point of the short-root carrier represented by a word in the simple reflections.* -/
 def weylWordPoint (l : List (Fin 4)) (A : Type v) [CommRing A] : points A :=
   (l.map fun i ↦ simpleWeylPoint i A).prod
 
@@ -216,8 +218,8 @@ theorem map_weylWordPoint {A : Type v} {B : Type w} [CommRing A] [CommRing B]
   | cons i l ih =>
     rw [weylWordPoint_cons, map_mul, map_simpleWeylPoint, ih, weylWordPoint_cons]
 
-/-- **Conjugation by a Weyl-word representative realizes the corresponding abstract Weyl-word
-action on the represented weight torus.** -/
+/-- *Conjugation by a Weyl-word representative realizes the corresponding abstract Weyl-word
+action on the represented weight torus.* -/
 @[simp]
 theorem weylWordPoint_conj_weightTorusPoints (l : List (Fin 4))
     (A : Type v) [CommRing A] (s : Fin 4 → Aˣ) :

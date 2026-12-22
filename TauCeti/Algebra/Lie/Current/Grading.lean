@@ -8,14 +8,16 @@ module
 public import TauCeti.Algebra.Lie.Current.CentralExtension
 public import TauCeti.Algebra.DirectSum.Internal
 
+set_option doc.verso true
+
 /-!
 # Natural-degree grading of negative currents
 
-The mode `-n-1` has degree `n+1`. Coefficient extraction identifies the negative-current
+The mode $`-n-1` has degree $`n+1`. Coefficient extraction identifies the negative-current
 Lie algebra with the direct sum of its individual modes over any commutative ring.
 The degree-zero Lie piece is zero, and bracketing modes adds their positive natural degrees.
 This is the negative-current grading used in Popov's complex affine-vacuum argument in
-`VOA/Foundations/AffineLie.lean`, revision faedf8eb9e3fe275d3ac09e645aac694e496e965.
+the source file VOA/Foundations/AffineLie.lean, revision faedf8eb9e3fe275d3ac09e645aac694e496e965.
 Fedor Popov supplied the formal source; Leonardo Rastelli supplied informal mathematics.
 -/
 
@@ -57,7 +59,7 @@ theorem isInternal_negativeModePiece : DirectSum.IsInternal (negativeModePiece �
   rw [negativeModeEquiv_lof]
   exact (LinearEquiv.ofInjective_apply _ x).symm
 
-/-- The natural degree-zero component is zero; degree `n+1` is mode `-n-1`. -/
+/-- The natural degree-zero component is zero; degree $`n+1` is mode $`-n-1`. -/
 def negativeDegreePiece : ℕ → Submodule R N
   | 0 => ⊥
   | n + 1 => negativeModePiece Φ hΦ hΦs n

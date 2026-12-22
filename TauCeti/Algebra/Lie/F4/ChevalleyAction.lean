@@ -12,6 +12,8 @@ public import TauCeti.RingTheory.DividedPowers.Associative
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.F4.RootString
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.Root.System
 
+set_option doc.verso true
+
 /-!
 # Exact low-degree Chevalley action in type F₄
 
@@ -21,8 +23,8 @@ short-root submodule.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §12.3.
-* R. Steinberg, *Endomorphisms of linear algebraic groups*, Memoirs AMS 80 (1968), §11.
+* R. W. Carter, _Simple Groups of Lie Type_, §12.3.
+* R. Steinberg, _Endomorphisms of linear algebraic groups_, Memoirs AMS 80 (1968), §11.
 
 -/
 
@@ -34,7 +36,7 @@ open _root_.LieAlgebra _root_.LieAlgebra.IsKilling LieModule
 
 noncomputable section
 
-/-- Identify the fixed forty-eight F₄ root labels with the root index of `DynkinType.F4`. -/
+/-- Identify the fixed forty-eight F₄ root labels with the root index of {name}`DynkinType.F4`. -/
 abbrev f4RootIndex (i : Fin 48) : Fin F4.numRoots :=
   Fin.cast numRoots_F4.symm i
 
@@ -256,7 +258,7 @@ theorem exists_f4_lie_rootVector_eq_smul_of_add_of_chainBotCoeff_eq_zero (α β 
   simpa only [hbot, zero_add] using hε
 
 /-- Along a two-step F₄ string from a long root in a short-root direction, the square of the
-adjoint root-vector action has coefficient of absolute value two. Dividing by `2!` therefore has
+adjoint root-vector action has coefficient of absolute value two. Dividing by $`2!` therefore has
 unit coefficient, which becomes exactly one after reduction modulo two. -/
 theorem exists_f4_ad_sq_rootVector_eq_smul_of_long_add_two_short (α β γ : Fin 48)
     (hα : f4Length α = 1) (hβ : f4Length β = 2)

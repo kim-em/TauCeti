@@ -11,13 +11,17 @@ public import TauCeti.Algebra.Lie.E7.Minuscule.WeightAction
 import TauCeti.Algebra.Coalgebra.Comodule.GroupLike
 import TauCeti.Algebra.Coalgebra.Subcomodule.Corestrict
 import TauCeti.Algebra.Lie.E7.Minuscule.PointsFunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard representation of the type-E7 minuscule carrier
 
-The full-weight type-`E₇` minuscule carrier is a closed subgroup of `GL₅₆`.  After base
-change to a commutative ring `R`, its standard representation is therefore the corestriction of
-the standard `O(GL₅₆)`-comodule along the quotient coordinate morphism.
+The full-weight type-$`E_7` minuscule carrier is a closed subgroup of $`\operatorname{GL}_{56}`.
+After base change to a commutative ring $`R`, its standard representation is therefore the
+corestriction of the standard $`O(\operatorname{GL}_{56})`-comodule along the quotient coordinate
+morphism.
 
 This file proves that the resulting representation is faithful over every commutative ring and
 simple over every field.  For simplicity, restriction to the rank-seven weight torus separates a
@@ -26,27 +30,28 @@ simple-root elements then move a coordinate vector across the connected minuscul
 
 ## Main declarations
 
-* `TauCeti.E7Minuscule.standardComodule`: its standard comodule on `R⁵⁶`.
-* `TauCeti.E7Minuscule.isFaithful_standardComodule`: faithfulness of the standard comodule.
-* `TauCeti.E7Minuscule.specializedPointsMulEquiv`: specialized coordinate-algebra points are
-  identified with concrete carrier points.
-* `TauCeti.E7Minuscule.points_mulVec_mem`: invariant submodules are stable under concrete carrier
-  points.
-* `TauCeti.E7Minuscule.isSimpleOrder_of_minusculeWeights_of_rootSubgroupPoints`: a comodule
+* {forward}`TauCeti.E7Minuscule.standardComodule`: its standard comodule on $`R^{56}`.
+* {forward}`TauCeti.E7Minuscule.isFaithful_standardComodule`: faithfulness of the standard comodule.
+* {forward}`TauCeti.E7Minuscule.specializedPointsMulEquiv`: specialized coordinate-algebra points
+  are identified with concrete carrier points.
+* {forward}`TauCeti.E7Minuscule.points_mulVec_mem`: invariant submodules are stable under concrete
+  carrier points.
+* {forward}`TauCeti.E7Minuscule.isSimpleOrder_of_minusculeWeights_of_rootSubgroupPoints`: a comodule
   with the minuscule weight decomposition whose subcomodules are stable under the numbered root
   matrices is simple.
-* `TauCeti.E7Minuscule.instIsSimpleOrderSubcomodule`: simplicity over a field.
+* {forward}`TauCeti.E7Minuscule.instIsSimpleOrderSubcomodule`: simplicity over a field.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §26.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2 and II.2.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate VI.
+* J. E. Humphreys, _Linear Algebraic Groups_, §26.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2 and II.2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate VI.
 
 The corestriction and point-action interface follows
-`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.StandardComodule` and is adapted from
-`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.StandardComodule`; the specialized point
-identification uses `TauCeti.Algebra.AlgebraicGroup.GeneralLinear.HopfIdealPoints.BaseChange`.
+{module}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.StandardComodule` and is adapted from
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.SpecialLinear.StandardComodule`; the specialized
+point identification uses
+{module}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.HopfIdealPoints.BaseChange`.
 -/
 
 public section
@@ -60,7 +65,7 @@ universe u
 
 variable (R : Type u) [CommRing R]
 
-/-- The standard right comodule of the specialized type-`E₇` minuscule carrier. -/
+/-- The standard right comodule of the specialized type-$`E_7` minuscule carrier. -/
 @[instance_reducible]
 noncomputable def standardComodule :
     Comodule R (coordinateHopfAlgebra R) (Fin 56 → R) :=
@@ -68,7 +73,7 @@ noncomputable def standardComodule :
 
 attribute [local instance] GeneralLinear.standardComodule standardComodule
 
-/-- **The standard comodule of the specialized type-`E₇` minuscule carrier is faithful.** -/
+/-- *The standard comodule of the specialized type-$`E_7` minuscule carrier is faithful.* -/
 theorem isFaithful_standardComodule :
     Comodule.IsFaithful (k := R) (H := coordinateHopfAlgebra R)
       (V := Fin 56 → R) :=
@@ -80,7 +85,7 @@ section PointAction
 variable {A : Type*} [CommRing A] [Algebra R A]
 
 /-- Under scalar extension, a carrier-valued point acts on the standard comodule by the matrix
-obtained from its ambient `GL₅₆` point. -/
+obtained from its ambient $`\operatorname{GL}_{56}` point. -/
 theorem piScalarRight_comp_endOfPoint
     (g : WithConv (coordinateHopfAlgebra R →ₐ[R] A)) :
     (TensorProduct.piScalarRight R A A (Fin 56)).toLinearMap.comp
@@ -107,8 +112,8 @@ theorem piScalarRight_comp_endOfPoint
 
 end PointAction
 
-/-- **A subcomodule of the standard carrier comodule is stable under every carrier-valued
-point.** -/
+/-- *A subcomodule of the standard carrier comodule is stable under every carrier-valued
+point.* -/
 theorem mulVec_mem
     (N : Subcomodule R (coordinateHopfAlgebra R) (Fin 56 → R))
     (g : WithConv (coordinateHopfAlgebra R →ₐ[R] R)) {w : Fin 56 → R} (hw : w ∈ N) :
@@ -216,7 +221,7 @@ private theorem single_reflection_mem
     have hsub := N.sub_mem hact ha
     rwa [negativeRoot_mulVec_single_sub k i a hpos] at hsub
 
-/-- A comodule with the type-`E₇` minuscule weight decomposition is simple if its subcomodules
+/-- A comodule with the type-$`E_7` minuscule weight decomposition is simple if its subcomodules
 are stable under the numbered positive and negative minuscule root matrices at parameter one.
 This applies both to the integral carrier's specialization and to the subgroup generated directly
 over the field. -/
@@ -238,8 +243,8 @@ theorem isSimpleOrder_of_minusculeWeights_of_rootSubgroupPoints
     (fun N a i ↦ single_reflection_mem k N.toSubmodule (hroot N) a i) 0
     DynkinType.exists_e7MinusculeReflections_eq
 
-/-- **The standard comodule of the specialized type-`E₇` minuscule carrier is simple over
-every field.** -/
+/-- *The standard comodule of the specialized type-$`E_7` minuscule carrier is simple over
+every field.* -/
 instance instIsSimpleOrderSubcomodule :
     IsSimpleOrder (Subcomodule k (coordinateHopfAlgebra k) (Fin 56 → k)) :=
   isSimpleOrder_of_minusculeWeights_of_rootSubgroupPoints k

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Lie.Abelian
 public import Mathlib.Algebra.Lie.Derivation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivations of an abelian Lie algebra
@@ -17,7 +20,7 @@ from linear actions.
 
 ## Main declarations
 
-* `LieDerivation.ofIsLieAbelian`: a linear endomorphism of an abelian Lie algebra, as a Lie
+* {forward}`LieDerivation.ofIsLieAbelian`: a linear endomorphism of an abelian Lie algebra, as a Lie
   derivation.
 -/
 

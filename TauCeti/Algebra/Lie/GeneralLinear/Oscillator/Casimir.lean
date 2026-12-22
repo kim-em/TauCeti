@@ -8,48 +8,54 @@ module
 public import TauCeti.Algebra.Lie.GeneralLinear.Casimir.Basic
 public import TauCeti.Algebra.Lie.GeneralLinear.Oscillator.DualPair
 import Mathlib.Tactic.NoncommRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Casimir operators of the dual pair `(U(p, q), U(r, s))` on its Fock module
+# The Casimir operators of the dual pair $`(U(p, q), U(r, s))` on its Fock module
 
-On the Fock module `MvPolynomial (I × I') K` of
-`TauCeti/Algebra/Lie/GeneralLinear/Oscillator/DualPair.lean`, with `n` rows and `n'` columns,
-the trace-form Casimir elements `TauCeti.glCasimir` of `gl I` and of
-`gl I'` act through the row action `TauCeti.fockRowHom` and the column action
-`TauCeti.fockColHom`. Both images are, after normal ordering,
+On the Fock module $`\operatorname{MvPolynomial}(I \times I', K)` of
+{module}`TauCeti.Algebra.Lie.GeneralLinear.Oscillator.DualPair`, with $`n` rows and $`n'` columns,
+the trace-form Casimir elements {name}`TauCeti.glCasimir` of $`\operatorname{gl}(I)` and of
+$`\operatorname{gl}(I')` act through the row action {name}`TauCeti.fockRowHom` and the column action
+{name}`TauCeti.fockColHom`. Both images are, after normal ordering,
 
-`D₄ + (n + n') D₂ + c`, with `D₄ = ∑ R a c R b c' L b c L a c'` and `D₂ = ∑ R a c L a c`,
+$`D_4 + (n + n') D_2 + c`, with $`D_4 = \sum R(a, c) R(b, c') L(b, c) L(a, c')` and
+$`D_2 = \sum R(a, c) L(a, c)`,
 
-with the constants `c = n n'² / 4` for the rows and `c = n² n' / 4` for the columns. So the two
-Casimir operators differ by a scalar (`TauCeti.lift_fockColHom_glCasimir`):
+with the constants $`c = n n'^2 / 4` for the rows and $`c = n^2 n' / 4` for the columns. So the two
+Casimir operators differ by a scalar ({forward}`TauCeti.lift_fockColHom_glCasimir`):
 
-`Ω' = Ω + n n' (n - n') / 4`.
+$`\Omega' = \Omega + n n' (n - n') / 4`.
 
-On a common eigenvector the two Casimir eigenvalues therefore differ by `n n' (n - n') / 4`. This
-matches the parameters: if `λ'` is `λ` with the string `σ_t = ((t - 1) / 2, …, -(t - 1) / 2)`
-inserted, then `|λ'|² - |ρ_{n'}|² = |λ|² - |ρ_n|² - n n' (n' - n) / 4`
-(`TauCeti.sum_sq_sub_eq_of_equiv_sum` in `TauCeti/Algebra/Lie/GeneralLinear/Casimir/Basic.lean`),
-and `|λ|² - |ρ|²` is the eigenvalue of `TauCeti.glCasimir` on a highest weight vector of weight
-`λ - ρ` (`TauCeti.glCasimir_eigenvalue_eq_sum_sq_sub`).
+On a common eigenvector the two Casimir eigenvalues therefore differ by $`n n' (n - n') / 4`. This
+matches the parameters: if $`\lambda'` is $`\lambda` with the string
+$`\sigma_t = ((t - 1) / 2, \ldots, -(t - 1) / 2)` inserted, then
+$`|\lambda'|^2 - |\rho_{n'}|^2 = |\lambda|^2 - |\rho_n|^2 - n n' (n' - n) / 4`
+({name}`TauCeti.sum_sq_sub_eq_of_equiv_sum` in
+{module}`TauCeti.Algebra.Lie.GeneralLinear.Casimir.Basic`), and $`|\lambda|^2 - |\rho|^2` is the
+eigenvalue of {name}`TauCeti.glCasimir` on a highest weight vector of weight $`\lambda - \rho`
+({name}`TauCeti.glCasimir_eigenvalue_eq_sum_sq_sub`).
 
 ## Main results
 
-* `TauCeti.sum_mul_eq_normal_order`: normal ordering of a Casimir sum of elements `∑ c, x a c d b c`
-  under the canonical commutation relations.
-* `TauCeti.lift_fockRowHom_glCasimir`, `TauCeti.lift_fockColHom_glCasimir`: the Casimir operators
-  on the Fock module, and their difference.
-* `TauCeti.casimir_eigenvalue_fockCol_eq`: on a common eigenvector the eigenvalues differ by
-  `n n' (n - n') / 4`.
+* {forward}`TauCeti.sum_mul_eq_normal_order`: normal ordering of a Casimir sum of elements
+  $`\sum_c x(a, c) d(b, c)` under the canonical commutation relations.
+* {forward}`TauCeti.lift_fockRowHom_glCasimir`, {forward}`TauCeti.lift_fockColHom_glCasimir`: the
+  Casimir operators on the Fock module, and their difference.
+* {forward}`TauCeti.casimir_eigenvalue_fockCol_eq`: on a common eigenvector the eigenvalues differ
+  by $`n n' (n - n') / 4`.
 
 ## References
 
-* A. Paul, *First occurrence for the dual pairs `(U(p, q), U(r, s))`*, Canad. J. Math. 51
+* A. Paul, _First occurrence for the dual pairs $`(U(p, q), U(r, s))`_, Canad. J. Math. 51
   (1999), 636--657, Theorem 2.11.
-* The normal ordering argument is adapted from `New.FockDualPair.centredCasimir_oscRows`,
-  `New.FockDualPair.centredCasimir_swap_oscRows_eq_add` and `New.sum_mul_eq_normal_order` in
-  `src/Lib/DiscreteSeries/Theta/CasimirComparison.lean` of grh-lean
-  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC). The
-  parameter identity `TauCeti.sum_sq_sub_eq_of_equiv_sum` is credited in its own file.
+* The normal ordering argument is adapted from the source's lemma on the centred Casimir of the
+  oscillator rows, the source's lemma comparing the swapped centred Casimir with it and the source's
+  normal ordering lemma in the file src/Lib/DiscreteSeries/Theta/CasimirComparison.lean of grh-lean
+  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC). The parameter
+  identity {name}`TauCeti.sum_sq_sub_eq_of_equiv_sum` is credited in its own file.
 -/
 
 public section
@@ -69,8 +75,9 @@ section NormalOrder
 variable {K A R C : Type*} [CommRing K] [Ring A] [Algebra K A] [Fintype R] [DecidableEq R]
   [Fintype C] [DecidableEq C]
 
-/-- Adding a scalar `t` to the diagonal of a square array `F` adds `2 t ∑ F a a + n t²` to the
-sum `∑ F a b F b a`, where `n` is the size of the array. -/
+/-- Adding a scalar {lean}`t` to the diagonal of a square array {lean}`F` adds
+$`2 t \sum_a F(a, a) + n t^2` to the sum $`\sum F(a, b) F(b, a)`, where $`n` is the size of the
+array. -/
 theorem sum_add_scalar_mul_add_scalar (F : R → R → A) (t : K) :
     ∑ a, ∑ b, (F a b + if a = b then t • 1 else 0) * (F b a + if b = a then t • 1 else 0) =
       ∑ a, ∑ b, F a b * F b a + (2 * t) • ∑ a, F a a + (card R * t ^ 2) • (1 : A) := by
@@ -85,10 +92,11 @@ theorem sum_add_scalar_mul_add_scalar (F : R → R → A) (t : K) :
     card_univ, ← Nat.cast_smul_eq_nsmul K]
   module
 
-/-- **Normal ordering.** Let `x`, `d` be arrays in an algebra with
-`d r c x r c' = x r c' d r c + δ c c'`. Then the Casimir sum of the elements
-`∑ c, x a c d b c + t δ a b` is `D₄ + (n + 2 t) D₂ + n t²`, where
-`D₄ = ∑ x a c x b c' d b c d a c'`, `D₂ = ∑ x r c d r c`, and `n` is the number of rows. -/
+/-- *Normal ordering.* Let {lean}`x`, {lean}`d` be arrays in an algebra with
+$`d r c x r c' = x r c' d r c + \delta c c'`. Then the Casimir sum of the elements
+$`\sum_c x(a, c) d(b, c) + t \delta(a, b)` is $`D_4 + (n + 2 t) D_2 + n t^2`, where
+$`D_4 = \sum x(a, c) x(b, c') d(b, c) d(a, c')`, $`D_2 = \sum x(r, c) d(r, c)`, and $`n` is the
+number of rows. -/
 theorem sum_mul_eq_normal_order (x d : R → C → A) (t : K)
     (h_comm : ∀ (r : R) (c c' : C), d r c * x r c' = x r c' * d r c + if c = c' then 1 else 0) :
     ∑ a, ∑ b, (∑ c, x a c * d b c + if a = b then t • 1 else 0) *
@@ -114,9 +122,9 @@ end NormalOrder
 variable {K : Type*} [Field K] {I I' : Type*} [Fintype I] [DecidableEq I] [Fintype I']
   [DecidableEq I'] {ε : I → Bool} {ε' : I' → Bool}
 
-/-- **The Casimir operator of `gl I` on the Fock module**, in normal order: with `n` rows and `n'`
-columns it is `D₄ + (n + n') D₂ + n n'² / 4`, where `D₄ = ∑ R a c R b c' L b c L a c'` and
-`D₂ = ∑ R a c L a c`. -/
+/-- *The Casimir operator of $`\operatorname{gl}(I)` on the Fock module*, in normal order: with $`n`
+rows and $`n'` columns it is $`D_4 + (n + n') D_2 + n n'^2 / 4`, where
+$`D_4 = \sum R(a, c) R(b, c') L(b, c) L(a, c')` and $`D_2 = \sum R(a, c) L(a, c)`. -/
 theorem lift_fockRowHom_glCasimir [NeZero (2 : K)] :
     UniversalEnvelopingAlgebra.lift K (fockRowHom K ε ε') (glCasimir K I) =
       (∑ a : I, ∑ b : I, ∑ c : I', ∑ c' : I',
@@ -135,8 +143,8 @@ theorem lift_fockRowHom_glCasimir [NeZero (2 : K)] :
   norm_num
   ring
 
-/-- The Casimir operator of `gl I'` on the Fock module, in the normal order of
-`TauCeti.lift_fockRowHom_glCasimir`: `D₄ + (n + n') D₂ + n² n' / 4`. -/
+/-- The Casimir operator of $`\operatorname{gl}(I')` on the Fock module, in the normal order of
+{name}`TauCeti.lift_fockRowHom_glCasimir`: $`D_4 + (n + n') D_2 + n^2 n' / 4`. -/
 private theorem lift_fockColHom_glCasimir_eq [NeZero (2 : K)] :
     UniversalEnvelopingAlgebra.lift K (fockColHom K ε ε') (glCasimir K I') =
       (∑ a : I, ∑ b : I, ∑ c : I', ∑ c' : I',
@@ -171,8 +179,9 @@ private theorem lift_fockColHom_glCasimir_eq [NeZero (2 : K)] :
     norm_num
     ring
 
-/-- **The comparison of the Casimir operators on the Fock module.** With `n` rows and `n'`
-columns, the Casimir operator of `gl I'` is that of `gl I` plus the scalar `n n' (n - n') / 4`. -/
+/-- *The comparison of the Casimir operators on the Fock module.* With $`n` rows and $`n'` columns,
+the Casimir operator of $`\operatorname{gl}(I')` is that of $`\operatorname{gl}(I)` plus the scalar
+$`n n' (n - n') / 4`. -/
 theorem lift_fockColHom_glCasimir [NeZero (2 : K)] :
     UniversalEnvelopingAlgebra.lift K (fockColHom K ε ε') (glCasimir K I') =
       UniversalEnvelopingAlgebra.lift K (fockRowHom K ε ε') (glCasimir K I) +
@@ -180,8 +189,9 @@ theorem lift_fockColHom_glCasimir [NeZero (2 : K)] :
   rw [lift_fockColHom_glCasimir_eq, lift_fockRowHom_glCasimir]
   module
 
-/-- On a nonzero vector of the Fock module on which the Casimir operators of `gl I` and `gl I'`
-act by scalars `κ` and `κ'`, these satisfy `κ' = κ + n n' (n - n') / 4`. -/
+/-- On a nonzero vector of the Fock module on which the Casimir operators of $`\operatorname{gl}(I)`
+and $`\operatorname{gl}(I')` act by scalars {lean}`κ` and {lean}`κ'`, these satisfy
+$`\kappa' = \kappa + n n' (n - n') / 4`. -/
 theorem casimir_eigenvalue_fockCol_eq [NeZero (2 : K)] {v : MvPolynomial (I × I') K} (hv : v ≠ 0)
     {κ κ' : K} (h : UniversalEnvelopingAlgebra.lift K (fockRowHom K ε ε') (glCasimir K I) v = κ • v)
     (h' : UniversalEnvelopingAlgebra.lift K (fockColHom K ε ε') (glCasimir K I') v = κ' • v) :

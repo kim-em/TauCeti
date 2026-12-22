@@ -7,24 +7,26 @@ module
 
 public import TauCeti.Algebra.Lie.E7.Minuscule.Carrier
 
+set_option doc.verso true
+
 /-!
 # Opposite-root Gauss factorization in the E₇ minuscule carrier
 
 At each numbered simple root, a product of positive and negative root points admits a
-negative–torus–positive factorization whenever `1 + a * b` is a unit. The middle factor is
+negative–torus–positive factorization whenever $`1 + a \cdot b` is a unit. The middle factor is
 its simple-coroot value in the existing weight torus. The reverse multiplication order gives
 the inverse coroot. Both identities hold over arbitrary commutative rings, including rings
 with nilpotents and rings of characteristic two.
 
-The calculation uses the nontrivial length-two weight strings of `E7Minuscule.weightTable`,
-the root matrices and diagonal weight torus of `TauCeti.Algebra.Lie.E7.Minuscule.Carrier`.
-It does not identify this explicit carrier with an independently pinned simply connected group
-scheme.
+The calculation uses the nontrivial length-two weight strings of
+{name (full := TauCeti.E7Minuscule.weightTable)}`E7Minuscule.weightTable`, the root matrices and
+diagonal weight torus of {module}`TauCeti.Algebra.Lie.E7.Minuscule.Carrier`. It does not identify
+this explicit carrier with an independently pinned simply connected group scheme.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, the rank-one relations.
-* R. W. Carter, *Simple Groups of Lie Type*.
+* R. Steinberg, _Lectures on Chevalley Groups_, the rank-one relations.
+* R. W. Carter, _Simple Groups of Lie Type_.
 -/
 
 public section
@@ -70,7 +72,7 @@ private theorem coroot_mulVec_single (i : Fin 7) (u : Aˣ) (c : A) (w : Fin 56) 
   simp
 
 /-- Opposite simple-root points factor in negative–coroot–positive order on the open set
-where `1 + a * b` is invertible. The torus parameter is the numbered simple coroot. -/
+where $`1 + a \cdot b` is invertible. The torus parameter is the numbered simple coroot. -/
 theorem rootSubgroupPoints_inl_mul_inr (i : Fin 7) (a b : A) (u : Aˣ)
     (hu : (u : A) = 1 + a * b) :
     rootSubgroupPoints (.inl i) A (ofAdd a) * rootSubgroupPoints (.inr i) A (ofAdd b) =

@@ -7,15 +7,17 @@ module
 
 public import TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.Basic
 
+set_option doc.verso true
+
 /-!
 # Opposite short-root multiplication in the seven-dimensional G₂ carrier
 
-The short simple-root subgroup has quadratic, rather than linear, matrices. We prove its
-rank-one Gauss relation over every commutative ring: when `u = 1 + ab` is a unit,
-`x₁(a)x₋₁(b) = x₋₁(b/u) h₁(u) x₁(a/u)`. Here `h₁(u)` is the value of the first coordinate
-cocharacter of the weight torus. We also prove uniqueness of the lower–torus–upper parameters.
-These identities retain the integral divided-square terms and hence apply in characteristic
-three and over nonreduced rings.
+The short simple-root subgroup has quadratic, rather than linear, matrices. We prove its rank-one
+Gauss relation over every commutative ring: when $`u = 1 + ab` is a unit,
+$`x_1(a)x_{-1}(b) = x_{-1}(b/u) h_1(u) x_1(a/u)`. Here $`h_1(u)` is the value of the first
+coordinate cocharacter of the weight torus. We also prove uniqueness of the lower–torus–upper
+parameters. These identities retain the integral divided-square terms and hence apply in
+characteristic three and over nonreduced rings.
 
 The carrier is the integral toral closure of the seven-dimensional module, not an independently
 identified pinned simply connected group scheme. The identities transfer to such a group only
@@ -23,11 +25,11 @@ along an identification matching the numbered root subgroups and torus.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §3, for the rank-one relations.
-* R. W. Carter, *Simple Groups of Lie Type*, §6.4, for opposite-root collection.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3, for the rank-one relations.
+* R. W. Carter, _Simple Groups of Lie Type_, §6.4, for opposite-root collection.
 
 The matrices and numbering are those of
-`TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.Basic`.
+{module}`TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.Basic`.
 -/
 
 public section
@@ -40,7 +42,7 @@ namespace TauCeti.G2ShortRoot.IntegralToralClosure
 
 variable {A : Type v} [CommRing A]
 
-/-- The first coordinate cocharacter acts with weights `1,-1,2,0,-2,1,-1` on the
+/-- The first coordinate cocharacter acts with weights $`1,-1,2,0,-2,1,-1` on the
 seven-dimensional short-root module. -/
 theorem coe_weightTorusPoints_mulSingle_zero (u : Aˣ) :
     ((weightTorusPoints A (Pi.mulSingle 0 u) : Matrix.GeneralLinearGroup (Fin 7) A) :
@@ -51,8 +53,8 @@ theorem coe_weightTorusPoints_mulSingle_zero (u : Aˣ) :
   ext i
   fin_cases i <;> simp [torusCharacter_mulSingle, weight_apply, zpow_neg, zpow_ofNat]
 
-/-- **Gauss factorization for the short simple root.** The invertibility assumption is on
-`1 + ab`, not on either root parameter. Division is multiplication by the specified unit inverse. -/
+/-- *Gauss factorization for the short simple root.* The invertibility assumption is on $`1 + ab`,
+not on either root parameter. Division is multiplication by the specified unit inverse. -/
 theorem rootSubgroupPoints_inl_zero_mul_inr_zero (a b : A) (u : Aˣ)
     (hu : (u : A) = 1 + a * b) :
     rootSubgroupPoints (.inl 0) A (Multiplicative.ofAdd a) *
@@ -74,7 +76,7 @@ theorem rootSubgroupPoints_inl_zero_mul_inr_zero (a b : A) (u : Aˣ)
       Matrix.cons_val_zero, Matrix.cons_val_succ] <;> grind
 
 /-- A lower–torus–upper expression equals the product of the two opposite short-root points
-exactly at the Gauss parameters. In particular the factorization exists only when `1 + ab` is a
+exactly at the Gauss parameters. In particular the factorization exists only when $`1 + ab` is a
 unit, and all three factors are uniquely determined. -/
 @[simp↓]
 theorem rootSubgroupPoints_inl_zero_mul_inr_zero_eq_iff (a b c d : A) (u : Aˣ) :

@@ -10,19 +10,23 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.Differential
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Adjoint.WeightSpace
 public import TauCeti.Algebra.Lie.D4.Tripled.Generated.StandardComodule
 public import TauCeti.Algebra.Lie.D4.Tripled.Root.Differential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root differentials and adjoint weights of the generated tripled D₄ subgroup
 
-The subgroup of `GL₂₄` generated over a commutative ring by the eight numbered root subgroups
-and the weight torus has injective root differentials. Their matrices are the tangent parameter
-times the integral tripled raising or lowering matrix. The image of the additive unit tangent
-vector defines `TauCeti.D4Tripled.generatedRootVector`. It generates the differential's image
-and is nonzero over every nontrivial value algebra, including nonreduced algebras.
+The subgroup of $`\operatorname{GL}_{24}` generated over a commutative ring by the eight numbered
+root subgroups and the weight torus has injective root differentials. Their matrices are the tangent
+parameter times the integral tripled raising or lowering matrix. The image of the additive unit
+tangent vector defines {forward}`TauCeti.D4Tripled.generatedRootVector`. It generates the
+differential's image and is nonzero over every nontrivial value algebra, including nonreduced
+algebras.
 
 When the augmentation cotangent module is projective, these vectors have the integral signed
 simple-root characters for the generated weight torus. In particular, all eight characters are
-nontrivial adjoint weights over every field in `Type`, including characteristic two. The
+nontrivial adjoint weights over every field in {lean}`Type`, including characteristic two. The
 differential statements allow arbitrary universes for the base ring and value algebra.
 
 This concerns the subgroup generated over the base ring, not the specialization of the integral
@@ -31,25 +35,27 @@ connected group of type D₄. Nor does it assert that the root lines exhaust the
 that the torus is maximal, or that the group has a Borel or a pinning.
 
 The differential and quotient-weight interface follows
-`TauCeti.Algebra.Lie.E7.Minuscule.Generated.RootWeight`. The integral matrix normalization and
-weight support come from `TauCeti.Algebra.Lie.D4.Tripled.Root.Differential`.
+{module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Generated.RootWeight`. The integral matrix
+normalization and weight support come from
+{module}`TauCeti.Algebra.Lie.D4.Tripled.Root.Differential`.
 
 ## Main declarations
 
-* `TauCeti.D4Tripled.generatedRootVector`: the normalized numbered root vector.
-* `TauCeti.D4Tripled.tangentMatrix_derivationComp_generatedCoordinateLift`: its differential
-  matrix over every value algebra.
-* `TauCeti.D4Tripled.range_derivationCompLieHom_generatedCoordinateLift_eq_span`: the exact
+* {forward}`TauCeti.D4Tripled.generatedRootVector`: the normalized numbered root vector.
+* {forward}`TauCeti.D4Tripled.tangentMatrix_derivationComp_generatedCoordinateLift`: its
+  differential matrix over every value algebra.
+* {forward}`TauCeti.D4Tripled.range_derivationCompLieHom_generatedCoordinateLift_eq_span`: the exact
   root-line image.
-* `TauCeti.D4Tripled.generatedRootVector_mem_adjointWeightSpace`: the signed simple-root weight.
-* `TauCeti.D4Tripled.weightCharacter_rootGeneratorWeight_mem_nontrivialAdjointWeights`:
+* {forward}`TauCeti.D4Tripled.generatedRootVector_mem_adjointWeightSpace`: the signed simple-root
+  weight.
+* {forward}`TauCeti.D4Tripled.weightCharacter_rootGeneratorWeight_mem_nontrivialAdjointWeights`:
   occurrence of all eight signed simple-root characters.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§10.a and 21.1.
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IV.
+* J. S. Milne, _Algebraic Groups_ (2017), §§10.a and 21.1.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IV.
 -/
 
 public section
@@ -117,7 +123,7 @@ theorem tangentMatrix_derivationComp_generatedCoordinateLift (k : Fin 4 ⊕ Fin 
   exact GeneralLinear.tangentMatrix_derivationComp_eq_smul_of_map_genericMatrix _ _
     (map_genericMatrix_generatedCoordinateLift R k) d
 
-/-- The normalized root vector of the generated tripled subgroup, with values in `B`, is the
+/-- The normalized root vector of the generated tripled subgroup, with values in {name}`B`, is the
 image of the additive unit tangent vector under its numbered root-subgroup differential. -/
 def generatedRootVector (k : Fin 4 ⊕ Fin 4) :
     Derivation R (generatedCoordinateHopfAlgebra R)
@@ -180,8 +186,8 @@ variable (R : Type) [CommRing R]
 variable [Module.Projective R
   (Bialgebra.CotangentSpace R (generatedCoordinateHopfAlgebra R))]
 
-/-- A generated tangent vector has character `α` exactly when its matrix is supported on pairs
-of tripled weights with difference `α`. -/
+/-- A generated tangent vector has character {lean}`α` exactly when its matrix is supported on pairs
+of tripled weights with difference {lean}`α`. -/
 theorem mem_adjointWeightSpace_generatedWeightTorusCoordinateMap_iff
     (α : Multiplicative (Fin 4 →₀ ℤ))
     (x : Module.Dual R (Bialgebra.CotangentSpace R (generatedCoordinateHopfAlgebra R))) :

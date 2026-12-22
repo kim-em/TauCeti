@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.Lie.Killing.JordanDecomposition.Basic
 
+set_option doc.verso true
+
 /-!
 # Canonical internal Jordan decomposition
 
@@ -17,12 +19,13 @@ characterization by commuting parts makes the construction independent of the ch
 its existence proof. Lie algebra isomorphisms preserve both parts, so in particular every action
 by Lie algebra automorphisms preserves the decomposition.
 
-The existence and uniqueness results in `JordanDecomposition.Basic` are the central inputs.
-No assertion is made here about transport through a general Lie homomorphism or representation.
+The existence and uniqueness results in
+{module}`TauCeti.Algebra.Lie.Killing.JordanDecomposition.Basic` are the central inputs. No assertion
+is made here about transport through a general Lie homomorphism or representation.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §5.4.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §5.4.
 -/
 
 public section

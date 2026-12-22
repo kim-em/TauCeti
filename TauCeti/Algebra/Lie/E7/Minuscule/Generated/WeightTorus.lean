@@ -11,6 +11,9 @@ public import TauCeti.Algebra.Lie.E7.Minuscule.Generated.RelativeBaseChange
 public import TauCeti.Algebra.AlgebraicGroup.Torus.Basic
 import TauCeti.Algebra.AlgebraicGroup.Hopf.KernelPoints
 import TauCeti.Algebra.Lie.E7.Minuscule.WeightTorus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The closed weight torus of the generated E₇ subgroup
@@ -19,13 +22,15 @@ Restriction from the ground-ring-generated E₇ carrier to its weight torus is s
 Its kernel defines a closed rank-seven split torus contained in the generated positive subgroup.
 The torus ideal commutes with free scalar extension.
 
-This is the torus inside `generatedCoordinateHopfAlgebra`, not the specialization of the
-integral carrier studied in `E7.Minuscule.WeightTorus`. No equality of those carriers or
-maximality of this torus is asserted.
+This is the torus inside
+{forward_lean (ns := TauCeti.E7Minuscule.Generated)}`generatedCoordinateHopfAlgebra`, not the
+specialization of the integral carrier studied in
+{module}`TauCeti.Algebra.Lie.E7.Minuscule.WeightTorus`. No equality of those carriers or maximality
+of this torus is asserted.
 
-The quotient uses the Hopf-algebra first isomorphism theorem. The split-torus property and
-point comparison are transported from `E7.Minuscule.WeightTorus` through the common torus
-coordinates.
+The quotient uses the Hopf-algebra first isomorphism theorem. The split-torus property and point
+comparison are transported from {module}`TauCeti.Algebra.Lie.E7.Minuscule.WeightTorus` through the
+common torus coordinates.
 -/
 
 public section
@@ -120,8 +125,8 @@ theorem pointsMulEquiv_mapPointsFunctor_generatedCoordinateLift_torus
   exact (congrArg (GeneralLinear.pointsMulEquiv 56) (hg.symm.trans hs)).trans
     (E7Minuscule.pointsMulEquiv_mapPointsFunctor_weightTorusToBaseChangeCoordinateMap R A q)
 
-/-- The closed generated torus maps to precisely the named weight-torus matrices in `GL₅₆`.
-The value algebra need not be reduced or a field. -/
+/-- The closed generated torus maps to precisely the named weight-torus matrices in
+$`\operatorname{GL}_{56}`. The value algebra need not be reduced or a field. -/
 theorem map_quotientPointsSubgroup_weightTorusDefiningIdeal (A : CommAlgCat.{v} R) :
     (CommHopfAlgCat.quotientPointsSubgroup (generatedCoordinateHopfAlgebra R)
         (weightTorusDefiningIdeal R) A).map

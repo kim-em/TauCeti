@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Lie.Derivation.Basic
 public import Mathlib.RingTheory.Ideal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivations and powers of ideals
@@ -15,24 +18,28 @@ A derivation that preserves two ideals also preserves their product: the Leibniz
 places its two summands in the product by differentiating one factor at a time. Consequently, a
 derivation preserving an ideal preserves every power of that ideal.
 
-The stronger condition that the whole range of a derivation lies in an ideal automatically gives
-the required stability: a derivation taking values in an ideal `I` preserves every power `I ^ n`.
-An ideal here is a left ideal; when `I` is moreover two-sided, so is each `I ^ n`, and the
-derivation then descends to the quotient by that power along `TauCeti.derivationQuotientHom`.
+The stronger condition that the whole range of a derivation lies in an ideal automatically gives the
+required stability: a derivation taking values in an ideal $`I` preserves every power $`I^n`. An
+ideal here is a left ideal; when $`I` is moreover two-sided, so is each $`I^n`, and the derivation
+then descends to the quotient by that power along
+{name (scope := "TauCeti.Algebra.Lie.Derivation.Quotient")}`TauCeti.derivationQuotientHom`.
 
 ## Main results
 
-* `TauCeti.mem_stableDerivations_mul`: a derivation preserving two ideals preserves their product.
-* `TauCeti.mem_stableDerivations_pow`: a derivation preserving an ideal preserves all its powers.
-* `TauCeti.mem_stableDerivations_pow_of_range_le`: if the range of a derivation lies in an ideal,
-  every power of that ideal is stable under the derivation.
+* {forward}`TauCeti.mem_stableDerivations_mul`: a derivation preserving two ideals preserves their
+  product.
+* {forward}`TauCeti.mem_stableDerivations_pow`: a derivation preserving an ideal preserves all its
+  powers.
+* {forward}`TauCeti.mem_stableDerivations_pow_of_range_le`: if the range of a derivation lies in an
+  ideal, every power of that ideal is stable under the derivation.
 
 ## Implementation notes
 
-Stability is phrased throughout as membership in the Lie subalgebra `TauCeti.stableDerivations`,
-the form in which `TauCeti.derivationQuotientHom` consumes it, rather than as a bare `Set.MapsTo`.
-The stabilizer is indexed by a submodule over the base ring, so an ideal `I` of `A` enters it as
-`I.restrictScalars R`.
+Stability is phrased throughout as membership in the Lie subalgebra
+{name}`TauCeti.stableDerivations`, the form in which
+{name (scope := "TauCeti.Algebra.Lie.Derivation.Quotient")}`TauCeti.derivationQuotientHom` consumes
+it, rather than as a bare {name}`Set.MapsTo`. The stabilizer is indexed by a submodule over the base
+ring, so an ideal $`I` of $`A` enters it as {name}`Submodule.restrictScalars` of $`I` to $`R`.
 -/
 
 public section
@@ -43,7 +50,7 @@ universe u v
 
 variable (R : Type u) {A : Type v} [CommRing R] [Ring A] [Algebra R A]
 
-/-- **A derivation preserving two ideals preserves their product.** -/
+/-- *A derivation preserving two ideals preserves their product.* -/
 theorem mem_stableDerivations_mul {D : derivationLieAlgebra R A} {I J : Ideal A}
     (hI : D ∈ stableDerivations R (I.restrictScalars R))
     (hJ : D ∈ stableDerivations R (J.restrictScalars R)) :
@@ -60,7 +67,7 @@ theorem mem_stableDerivations_mul {D : derivationLieAlgebra R A} {I J : Ideal A}
   · rw [map_add]
     exact (I * J).add_mem hy hz
 
-/-- **A derivation preserving an ideal preserves each power of that ideal.** -/
+/-- *A derivation preserving an ideal preserves each power of that ideal.* -/
 theorem mem_stableDerivations_pow {D : derivationLieAlgebra R A} {I : Ideal A}
     (hI : D ∈ stableDerivations R (I.restrictScalars R)) (n : ℕ) :
     D ∈ stableDerivations R ((I ^ n).restrictScalars R) := by

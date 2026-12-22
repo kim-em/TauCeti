@@ -8,13 +8,15 @@ module
 public import TauCeti.Algebra.Lie.F4.ShortRoot.Weyl.RootSubgroup
 import Mathlib.GroupTheory.Commutator.Basic
 
+set_option doc.verso true
+
 /-!
 # The negative double-bond Chevalley relation in the short-root F₄ carrier
 
 At Bourbaki nodes one and two (zero based), the first root is long and the second short.
 The commutator of their negative root subgroups has factors at the roots -α₂ - α₃ and
--α₂ - 2α₃. These factors use the existing Weyl presentations `[1, 2], 2` and `[2, 1], 1`.
-Their parameters are `ab` and `ab²`, with signs fixed by those particular presentations.
+-α₂ - 2α₃. These factors use the existing Weyl presentations $`[1, 2], 2` and $`[2, 1], 1`.
+Their parameters are $`ab` and $`ab^2`, with signs fixed by those particular presentations.
 The identity holds over every commutative ring, with the short-root divided square retained.
 
 These equations concern the explicit twenty-six-dimensional carrier, not an identification
@@ -22,12 +24,12 @@ with an independently pinned simply connected group scheme.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2.
-* R. Steinberg, *Lectures on Chevalley Groups*, §§3 and 6.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2.
+* R. Steinberg, _Lectures on Chevalley Groups_, §§3 and 6.
 
 The calculation uses the integral generator tables in
-`TauCeti.Algebra.Lie.F4.ShortRoot.Basic` and the Weyl transports in
-`TauCeti.Algebra.Lie.F4.ShortRoot.Weyl.RootSubgroup`.
+{module}`TauCeti.Algebra.Lie.F4.ShortRoot.Basic` and the Weyl transports in
+{module}`TauCeti.Algebra.Lie.F4.ShortRoot.Weyl.RootSubgroup`.
 -/
 
 public section

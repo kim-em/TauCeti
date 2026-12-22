@@ -14,6 +14,9 @@ import TauCeti.Algebra.Coalgebra.Subcomodule.Coordinate
 import TauCeti.Algebra.Coalgebra.Subcomodule.Corestrict
 import TauCeti.Algebra.Lie.Presentation.MinusculeWeightTable.Raising
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.D.TripledWeight.Dominance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Solvable overgroups of the positive tripled D₄ subgroup
@@ -33,21 +36,21 @@ agreement with the specialization of the integral carrier is asserted.
 
 ## Main results
 
-* `quotient_genericMatrix_eq_zero_of_posRootCone`: universal vanishing
-  opposite the strict root order.
-* `quotient_adjointWeightSpace_neg_eq_bot_of_posRootCone`: negative root-cone weight
-  exclusion for reduced connected solvable overgroups.
-* `borelCandidate_adjointWeightSpace_neg_eq_bot_of_posRootCone`: the Borel-candidate
-  specialization.
+* {forward (full := TauCeti.D4Tripled.Generated.Positive.quotient_genericMatrix_eq_zero_of_posRootCone)}`quotient_genericMatrix_eq_zero_of_posRootCone`:
+  universal vanishing opposite the strict root order.
+* {forward (full := TauCeti.D4Tripled.Generated.Positive.quotient_adjointWeightSpace_neg_eq_bot_of_posRootCone)}`quotient_adjointWeightSpace_neg_eq_bot_of_posRootCone`:
+  negative root-cone weight exclusion for reduced connected solvable overgroups.
+* {forward (full := TauCeti.D4Tripled.Generated.Positive.borelCandidate_adjointWeightSpace_neg_eq_bot_of_posRootCone)}`borelCandidate_adjointWeightSpace_neg_eq_bot_of_posRootCone`:
+  the Borel-candidate specialization.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §§21 and 27.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§21 and 27.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
 
 The flag argument follows
-`TauCeti.Algebra.Lie.E7.Minuscule.Generated.Positive.SolvableOvergroup`, using the tripled
-minuscule weight table and the existing generated-carrier root-point comparison.
+{module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Generated.Positive.SolvableOvergroup`, using the
+tripled minuscule weight table and the existing generated-carrier root-point comparison.
 -/
 
 public section

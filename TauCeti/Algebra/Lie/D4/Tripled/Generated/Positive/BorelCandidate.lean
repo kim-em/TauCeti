@@ -13,6 +13,9 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.UpperTriangular.Conju
 public import TauCeti.Algebra.AlgebraicGroup.Solvable.UpperTriangular
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Normalizer
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.WeightDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A Borel candidate in the generated tripled D₄ group
@@ -23,17 +26,19 @@ simple-root height. Every positive simple-root subgroup then becomes upper unitr
 while the weight torus stays diagonal. This gives a closed inclusion of the positive subgroup
 into a conjugate of the upper-triangular subgroup and proves geometric solvability.
 
-The resulting `isBorelCandidate_definingIdeal` supplies the three geometric properties of
-the Borel member of a pinning. Borel maximality and comparison with the specialization of the
-integral carrier are separate assertions.
+The resulting
+{forward (full := TauCeti.D4Tripled.Generated.Positive.isBorelCandidate_definingIdeal)}`isBorelCandidate_definingIdeal`
+supplies the three geometric properties of the Borel member of a pinning. Borel maximality and
+comparison with the specialization of the integral carrier are separate assertions.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §§21 and 26–28.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 17.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§21 and 26–28.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 17.
 * The weight-ordering argument follows
-  `TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.Generated.Positive.BorelCandidate`, using
-  `isUpperUnitriangular_kostantRootSubgroupMatrix_orderedWeightBasis`.
+  {module -checked}`TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.Generated.Positive.BorelCandidate`,
+  using
+  {name (full := TauCeti.UniversalEnvelopingAlgebra.isUpperUnitriangular_kostantRootSubgroupMatrix_orderedWeightBasis)}`isUpperUnitriangular_kostantRootSubgroupMatrix_orderedWeightBasis`.
 -/
 
 public section
@@ -52,7 +57,7 @@ universe u
 noncomputable section
 
 /-- Number the tripled weight basis by decreasing simple-root height. Equal heights are
-ordered by the finite numbering used by `orderedWeightIndexEquiv`. -/
+ordered by the finite numbering used by {name}`orderedWeightIndexEquiv`. -/
 def weightOrderEquiv : Fin 24 ≃ Fin 24 :=
   orderedWeightIndexEquiv ((D 4).weightDegree (by decide)) d4TripledWeight
 
@@ -108,8 +113,9 @@ theorem isUpperUnitriangular_reindexGL_rootSubgroupPoints_inl (i : Fin 4) (A : T
 variable (A : Type u) [CommRing A]
 
 /-- After conjugation by the weight-ordering permutation matrix, the positive subgroup lies
-scheme-theoretically in the upper-triangular subgroup of `GL₂₄`. The right side is its defining
-ideal pulled back from the full generated carrier to the ambient general linear group. -/
+scheme-theoretically in the upper-triangular subgroup of $`\operatorname{GL}_{24}`. The right side
+is its defining ideal pulled back from the full generated carrier to the ambient general linear
+group. -/
 theorem upperTriangular_comap_le_definingIdeal_comap :
     (GeneralLinear.UpperTriangular.definingHopfIdeal A 24).comapOfSurjective
       (GeneralLinear.conjCoordinateIso (permutationGL (k := A) weightOrderEquiv)).inv.hom

@@ -7,40 +7,45 @@ module
 
 public import Mathlib.Algebra.Lie.Weights.Killing
 public import Mathlib.LinearAlgebra.JordanChevalley
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cartan subalgebras of linear Killing Lie algebras are toral
 
-Let `L ⊆ 𝔤𝔩(V)` be a Lie algebra of endomorphisms of a finite-dimensional vector space over a
-perfect field, with nondegenerate Killing form, which contains the nilpotent part of the
-Jordan–Chevalley decomposition of each of its elements. This file shows that every element of a
-Cartan subalgebra `H` of `L` is a semisimple endomorphism of `V`
-(`LieSubalgebra.isSemisimple_of_mem_isCartanSubalgebra`).
+Let $`L \subseteq \mathfrak{gl}(V)` be a Lie algebra of endomorphisms of a finite-dimensional vector
+space over a perfect field, with nondegenerate Killing form, which contains the nilpotent part of
+the Jordan–Chevalley decomposition of each of its elements. This file shows that every element of a
+Cartan subalgebra $`H` of $`L` is a semisimple endomorphism of $`V`
+({forward}`LieSubalgebra.isSemisimple_of_mem_isCartanSubalgebra`).
 
-Write `x = n + s` for the Jordan–Chevalley decomposition of `x ∈ H`. The Cartan subalgebra `H` is
-abelian (`LieAlgebra.IsKilling.instIsLieAbelianOfIsCartanSubalgebra`), so every element of `H`
-commutes with `x`, hence with the polynomial `n` in `x`. So `n`, which lies in `L` by hypothesis,
-normalizes `H` and therefore lies in `H`. Its adjoint action on `L` is nilpotent, and the only such
-element of a Cartan subalgebra of a Killing Lie algebra is zero
-(`LieAlgebra.IsKilling.eq_zero_of_isNilpotent_ad_of_mem_isCartanSubalgebra`). Hence `x = s`.
+Write $`x = n + s` for the Jordan–Chevalley decomposition of $`x \in H`. The Cartan subalgebra $`H`
+is abelian ({name}`LieAlgebra.IsKilling.instIsLieAbelianOfIsCartanSubalgebra`), so every element of
+$`H` commutes with $`x`, hence with the polynomial $`n` in $`x`. So $`n`, which lies in $`L` by
+hypothesis, normalizes $`H` and therefore lies in $`H`. Its adjoint action on $`L` is nilpotent, and
+the only such element of a Cartan subalgebra of a Killing Lie algebra is zero
+({name}`LieAlgebra.IsKilling.eq_zero_of_isNilpotent_ad_of_mem_isCartanSubalgebra`). Hence $`x = s`.
 
-No splitting of `H` is assumed, unlike Mathlib's
-`LieAlgebra.IsKilling.isSemisimple_ad_of_mem_isCartanSubalgebra`, which needs the action of `H`
-to be triangularizable. The closure hypothesis replaces it, and holds for the Lie algebras of
-skew-adjoint endomorphisms of nondegenerate forms (`LinearMap.IsSkewAdjoint.of_isNilpotent_of_add`)
+No splitting of $`H` is assumed, unlike Mathlib's
+{name}`LieAlgebra.IsKilling.isSemisimple_ad_of_mem_isCartanSubalgebra`, which needs the action of
+$`H` to be triangularizable. The closure hypothesis replaces it, and holds for the Lie algebras of
+skew-adjoint endomorphisms of nondegenerate forms
+({name (scope := "TauCeti.LinearAlgebra.JordanChevalley.AdjointPair")}`LinearMap.IsSkewAdjoint.of_isNilpotent_of_add`)
 over any perfect field, such as the real symplectic Lie algebras, whose Cartan subalgebras are in
-general not split over `ℝ`. Over an algebraically closed field of characteristic zero every Killing
-Lie subalgebra of `𝔤𝔩(V)` satisfies it (`LieSubalgebra.mem_of_isNilpotent_of_add_mem`).
+general not split over $`\mathbb{R}`. Over an algebraically closed field of characteristic zero
+every Killing Lie subalgebra of $`\mathfrak{gl}(V)` satisfies it
+({name (scope := "TauCeti.Algebra.Lie.Killing.JordanDecomposition.Representation")}`LieSubalgebra.mem_of_isNilpotent_of_add_mem`).
 
 ## Main results
 
-* `LieSubalgebra.isSemisimple_of_mem_isCartanSubalgebra`: the elements of a Cartan subalgebra are
-  semisimple endomorphisms.
-* `LieSubalgebra.commute_of_mem_isCartanSubalgebra`: they commute with each other.
+* {forward}`LieSubalgebra.isSemisimple_of_mem_isCartanSubalgebra`: the elements of a Cartan
+  subalgebra are semisimple endomorphisms.
+* {forward}`LieSubalgebra.commute_of_mem_isCartanSubalgebra`: they commute with each other.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §8.1 and §15.3
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §8.1 and §15.3
   (Cartan subalgebras of semisimple Lie algebras are toral).
 -/
 
@@ -56,17 +61,18 @@ variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensiona
   {L : LieSubalgebra K (Module.End K V)} [IsKilling K L] (H : LieSubalgebra K L)
   [H.IsCartanSubalgebra]
 
-/-- **Elements of a Cartan subalgebra commute** as endomorphisms, for a Lie algebra `L ⊆ 𝔤𝔩(V)`
-with nondegenerate Killing form: the Cartan subalgebra is abelian. -/
+/-- *Elements of a Cartan subalgebra commute* as endomorphisms, for a Lie algebra
+$`L \subseteq \mathfrak{gl}(V)` with nondegenerate Killing form: the Cartan subalgebra is abelian.
+-/
 theorem commute_of_mem_isCartanSubalgebra {x y : L} (hx : x ∈ H) (hy : y ∈ H) :
     Commute (x : Module.End K V) y := by
   have h : ⁅x, y⁆ = 0 := congrArg Subtype.val (trivial_lie_zero H H (⟨x, hx⟩ : H) ⟨y, hy⟩)
   rw [commute_iff_lie_eq, ← coe_bracket, h, ZeroMemClass.coe_zero]
 
-/-- **Cartan subalgebras of linear Killing Lie algebras are toral.** Let `L ⊆ 𝔤𝔩(V)` be a Lie
-algebra over a perfect field with nondegenerate Killing form that contains the nilpotent part of
-the Jordan–Chevalley decomposition of each of its elements. Then every element of a Cartan
-subalgebra of `L` is a semisimple endomorphism of `V`. -/
+/-- *Cartan subalgebras of linear Killing Lie algebras are toral.* Let
+$`L \subseteq \mathfrak{gl}(V)` be a Lie algebra over a perfect field with nondegenerate Killing
+form that contains the nilpotent part of the Jordan–Chevalley decomposition of each of its elements.
+Then every element of a Cartan subalgebra of {lean}`L` is a semisimple endomorphism of {lean}`V`. -/
 theorem isSemisimple_of_mem_isCartanSubalgebra [PerfectField K]
     (hL : ∀ ⦃n s : Module.End K V⦄, Commute n s → IsNilpotent n → s.IsSemisimple → n + s ∈ L →
       n ∈ L)

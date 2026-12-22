@@ -10,27 +10,31 @@ public import TauCeti.Algebra.Lie.E6.DoubledMinuscule.IntegralMatrix
 public import TauCeti.Algebra.Lie.E6.Minuscule.CubicForm
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.ConstantMultiplication
 public import TauCeti.LinearAlgebra.Matrix.PartialMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cross product on the doubled type-E6 minuscule module
 
-The invariant cubic form `TauCeti.E6Minuscule.cubicForm` on `V = V(ϖ₁)` defines a bilinear map
-`V × V → Vˣ`, and the same coefficients read on the dual define `Vˣ × Vˣ → V`. Together they form a
-commutative bilinear product on the doubled module `V(ϖ₁) ⊕ V(ϖ₆) = V ⊕ Vˣ`, in the basis of the
-doubled carrier: with `eᵢ` the basis of `V` and `fᵢ` that of `Vˣ`,
+The invariant cubic form {name}`TauCeti.E6Minuscule.cubicForm` on $`V = V(\varpi_1)` defines a
+bilinear map $`V \times V \to V^x`, and the same coefficients read on the dual define
+$`V^x \times V^x \to V`. Together they form a commutative bilinear product on the doubled module
+$`V(\varpi_1) \oplus V(\varpi_6) = V \oplus V^x`, in the basis of the doubled carrier: with $`e_i`
+the basis of $`V` and $`f_i` that of $`V^x`,
 
-```text
+```
 e_k * e_j = ∑ᵢ c(k, j, i) fᵢ,    f_k * f_j = ∑ᵢ c(k, j, i) eᵢ,    e_k * f_j = 0,
 ```
 
-where `c` is the cubic form. The product is homogeneous for the doubled weights, and every
-structure constant is `-1`, `0` or `1`.
+where $`c` is the cubic form. The product is homogeneous for the doubled weights, and every
+structure constant is $`-1`, $`0` or $`1`.
 
-The main result is that the doubled carrier `TauCeti.E6DoubledMinuscule.groupScheme` preserves
+The main result is that the doubled carrier {name}`TauCeti.E6DoubledMinuscule.groupScheme` preserves
 this product, as a group scheme: every matrix-valued point over every commutative ring is
 multiplicative for it. It suffices to check the generators. A numbered root subgroup has points
-`1 + uX` with `X` a signed raising or lowering matrix; on `V` it is the minuscule raising or
-lowering matrix and on `Vˣ` the negative transpose, so `X` is a derivation of the product exactly
+$`1 + uX` with $`X` a signed raising or lowering matrix; on $`V` it is the minuscule raising or
+lowering matrix and on $`V^x` the negative transpose, so $`X` is a derivation of the product exactly
 because both are derivations of the cubic form, and the second-order terms vanish for weight
 reasons. A weight-torus point is diagonal, and the product is homogeneous for the weights.
 
@@ -39,28 +43,29 @@ be multiplicative along every nonzero structure constant, which pins it to the w
 
 ## Main declarations
 
-* `TauCeti.E6DoubledMinuscule.crossProductCoefficient`: the structure constants on the block
-  indices of `V ⊕ Vˣ`.
-* `TauCeti.E6DoubledMinuscule.crossProductMatrix`: the structure matrices in the fifty-four
+* {forward}`TauCeti.E6DoubledMinuscule.crossProductCoefficient`: the structure constants on the
+  block indices of $`V \oplus V^x`.
+* {forward}`TauCeti.E6DoubledMinuscule.crossProductMatrix`: the structure matrices in the fifty-four
   matrix coordinates of the carrier.
-* `TauCeti.E6DoubledMinuscule.crossProductMatrix_apply_eq_zero_of_weight_ne`: the product is
-  homogeneous for the weights.
-* `TauCeti.E6DoubledMinuscule.eq_of_eq_mul_of_crossProductMatrix_ne_zero`: a function
-  multiplicative along the product is determined by its values at six basis indices of `V(ϖ₁)`.
-* `TauCeti.E6DoubledMinuscule.preserves_crossProductMatrix_rootSubgroupPoints` and
-  `TauCeti.E6DoubledMinuscule.preserves_crossProductMatrix_weightTorusPoints`: the generators
-  preserve the product.
-* `TauCeti.E6DoubledMinuscule.constantMultiplicationDefiningHopfIdeal_le_definingIdeal`: the
-  carrier is a closed subgroup scheme of the stabilizer of the product.
-* `TauCeti.E6DoubledMinuscule.preserves_crossProductMatrix_of_mem_points`: every carrier point
-  preserves the product.
+* {forward}`TauCeti.E6DoubledMinuscule.crossProductMatrix_apply_eq_zero_of_weight_ne`: the product
+  is homogeneous for the weights.
+* {forward}`TauCeti.E6DoubledMinuscule.eq_of_eq_mul_of_crossProductMatrix_ne_zero`: a function
+  multiplicative along the product is determined by its values at six basis indices of
+  $`V(\varpi_1)`.
+* {forward}`TauCeti.E6DoubledMinuscule.preserves_crossProductMatrix_rootSubgroupPoints` and
+  {forward}`TauCeti.E6DoubledMinuscule.preserves_crossProductMatrix_weightTorusPoints`: the
+  generators preserve the product.
+* {forward}`TauCeti.E6DoubledMinuscule.constantMultiplicationDefiningHopfIdeal_le_definingIdeal`:
+  the carrier is a closed subgroup scheme of the stabilizer of the product.
+* {forward}`TauCeti.E6DoubledMinuscule.preserves_crossProductMatrix_of_mem_points`: every carrier
+  point preserves the product.
 
 ## References
 
-* T. A. Springer and F. D. Veldkamp, *Octonions, Jordan Algebras and Exceptional Groups*,
+* T. A. Springer and F. D. Veldkamp, _Octonions, Jordan Algebras and Exceptional Groups_,
   Chapter 5, for the cross product of the exceptional Jordan algebra and its dual.
-* The structure of the argument follows the triality product of the tripled type-`D₄` carrier in
-  `TauCeti.Algebra.Lie.D4.Tripled.Triality.Product`.
+* The structure of the argument follows the triality product of the tripled type-$`D_4` carrier in
+  {module -checked}`TauCeti.Algebra.Lie.D4.Tripled.Triality.Product`.
 -/
 
 public section
@@ -75,66 +80,71 @@ universe v
 
 /-! ## The product -/
 
-/-- **The structure constants of the cross product on `V(ϖ₁) ⊕ V(ϖ₆)`**, on the block indices:
-the coefficient of the basis vector at `i` in the product of the basis vectors at `k` and `j`.
-Two vectors of `V(ϖ₁)` multiply into `V(ϖ₆)` and two vectors of `V(ϖ₆)` into `V(ϖ₁)`, both through
-the invariant cubic form; a vector of one block times a vector of the other is zero. -/
+/-- *The structure constants of the cross product on $`V(\varpi_1) \oplus V(\varpi_6)`*, on the
+block indices: the coefficient of the basis vector at $`i` in the product of the basis vectors at
+$`k` and $`j`. Two vectors of $`V(\varpi_1)` multiply into $`V(\varpi_6)` and two vectors of
+$`V(\varpi_6)` into $`V(\varpi_1)`, both through the invariant cubic form; a vector of one block
+times a vector of the other is zero. -/
 def crossProductCoefficient : Fin 27 ⊕ Fin 27 → Fin 27 ⊕ Fin 27 → Fin 27 ⊕ Fin 27 → ℤ
   | .inl k, .inr i, .inl j => E6Minuscule.cubicForm k j i
   | .inr k, .inl i, .inr j => E6Minuscule.cubicForm k j i
   | _, _, _ => 0
 
-/-- Two vectors of `V(ϖ₁)` multiply into `V(ϖ₆)` through the cubic form. -/
+/-- Two vectors of $`V(\varpi_1)` multiply into $`V(\varpi_6)` through the cubic form. -/
 @[simp]
 theorem crossProductCoefficient_inl_inr_inl (k i j : Fin 27) :
     crossProductCoefficient (.inl k) (.inr i) (.inl j) = E6Minuscule.cubicForm k j i :=
   (rfl)
 
-/-- Two vectors of `V(ϖ₆)` multiply into `V(ϖ₁)` through the cubic form. -/
+/-- Two vectors of $`V(\varpi_6)` multiply into $`V(\varpi_1)` through the cubic form. -/
 @[simp]
 theorem crossProductCoefficient_inr_inl_inr (k i j : Fin 27) :
     crossProductCoefficient (.inr k) (.inl i) (.inr j) = E6Minuscule.cubicForm k j i :=
   (rfl)
 
-/-- Two vectors of `V(ϖ₁)` have no component in `V(ϖ₁)`. -/
+/-- Two vectors of $`V(\varpi_1)` have no component in $`V(\varpi_1)`. -/
 @[simp]
 theorem crossProductCoefficient_inl_inl_inl (k i j : Fin 27) :
     crossProductCoefficient (.inl k) (.inl i) (.inl j) = 0 :=
   (rfl)
 
-/-- A vector of `V(ϖ₁)` times a vector of `V(ϖ₆)` has no component in `V(ϖ₁)`. -/
+/-- A vector of $`V(\varpi_1)` times a vector of $`V(\varpi_6)` has no component in $`V(\varpi_1)`.
+-/
 @[simp]
 theorem crossProductCoefficient_inl_inl_inr (k i j : Fin 27) :
     crossProductCoefficient (.inl k) (.inl i) (.inr j) = 0 :=
   (rfl)
 
-/-- A vector of `V(ϖ₁)` times a vector of `V(ϖ₆)` has no component in `V(ϖ₆)`. -/
+/-- A vector of $`V(\varpi_1)` times a vector of $`V(\varpi_6)` has no component in $`V(\varpi_6)`.
+-/
 @[simp]
 theorem crossProductCoefficient_inl_inr_inr (k i j : Fin 27) :
     crossProductCoefficient (.inl k) (.inr i) (.inr j) = 0 :=
   (rfl)
 
-/-- A vector of `V(ϖ₆)` times a vector of `V(ϖ₁)` has no component in `V(ϖ₁)`. -/
+/-- A vector of $`V(\varpi_6)` times a vector of $`V(\varpi_1)` has no component in $`V(\varpi_1)`.
+-/
 @[simp]
 theorem crossProductCoefficient_inr_inl_inl (k i j : Fin 27) :
     crossProductCoefficient (.inr k) (.inl i) (.inl j) = 0 :=
   (rfl)
 
-/-- A vector of `V(ϖ₆)` times a vector of `V(ϖ₁)` has no component in `V(ϖ₆)`. -/
+/-- A vector of $`V(\varpi_6)` times a vector of $`V(\varpi_1)` has no component in $`V(\varpi_6)`.
+-/
 @[simp]
 theorem crossProductCoefficient_inr_inr_inl (k i j : Fin 27) :
     crossProductCoefficient (.inr k) (.inr i) (.inl j) = 0 :=
   (rfl)
 
-/-- Two vectors of `V(ϖ₆)` have no component in `V(ϖ₆)`. -/
+/-- Two vectors of $`V(\varpi_6)` have no component in $`V(\varpi_6)`. -/
 @[simp]
 theorem crossProductCoefficient_inr_inr_inr (k i j : Fin 27) :
     crossProductCoefficient (.inr k) (.inr i) (.inr j) = 0 :=
   (rfl)
 
-/-- **The structure matrices of the cross product** in the fifty-four matrix coordinates of the
-doubled carrier. The entry `(i, j)` of the matrix at `k` is the coefficient of `eᵢ` in
-`e_k * e_j`. -/
+/-- *The structure matrices of the cross product* in the fifty-four matrix coordinates of the
+doubled carrier. The entry $`(i, j)` of the matrix at {lean}`k` is the coefficient of $`e_i` in
+$`e_k \cdot e_j`. -/
 def crossProductMatrix (k : Fin 54) : Matrix (Fin 54) (Fin 54) ℤ :=
   Matrix.of fun i j =>
     crossProductCoefficient (matrixIndexEquiv.symm k) (matrixIndexEquiv.symm i)
@@ -167,8 +177,9 @@ private theorem e6DoubledMinusculeWeight_eq_add_of_crossProductCoefficient_ne_ze
   · linear_combination -hw
   · linear_combination hw
 
-/-- **The cross product is homogeneous for the weights**: the coefficient of `eᵢ` in `e_k * e_j`
-vanishes unless the weight of `i` is the sum of the weights of `k` and `j`. -/
+/-- *The cross product is homogeneous for the weights*: the coefficient of $`e_i` in
+$`e_k \cdot e_j` vanishes unless the weight of {lean}`i` is the sum of the weights of {lean}`k` and
+{lean}`j`. -/
 theorem crossProductMatrix_apply_eq_zero_of_weight_ne {k i j : Fin 54}
     (h : matrixWeight i ≠ matrixWeight k + matrixWeight j) :
     crossProductMatrix k i j = 0 :=
@@ -176,7 +187,7 @@ theorem crossProductMatrix_apply_eq_zero_of_weight_ne {k i j : Fin 54}
     simpa only [matrixWeight_apply] using
       e6DoubledMinusculeWeight_eq_add_of_crossProductCoefficient_ne_zero hne
 
-/-- Every structure constant of the cross product is `-1`, `0` or `1`. -/
+/-- Every structure constant of the cross product is $`-1`, $`0` or $`1`. -/
 theorem crossProductMatrix_apply_eq_neg_one_or_eq_zero_or_eq_one (k i j : Fin 54) :
     crossProductMatrix k i j = -1 ∨ crossProductMatrix k i j = 0 ∨
       crossProductMatrix k i j = 1 := by
@@ -187,17 +198,17 @@ theorem crossProductMatrix_apply_eq_neg_one_or_eq_zero_or_eq_one (k i j : Fin 54
 
 /-! ## Functions multiplicative along the product
 
-A function `t` on the basis indices is multiplicative along the product when `tᵢ = tₖ tⱼ` whenever
-`eᵢ` occurs in `e_k * e_j`. Starting from the six indices `0`, `1`, `2`, `4`, `5`, `11` of
-`V(ϖ₁)`, whose weights form a basis of the weight lattice, every other index is reached in four
-rounds, each new index occurring in a nonzero structure constant together with two indices already
-reached. The rounds are computed on the block indices. -/
+A function $`t` on the basis indices is multiplicative along the product when $`t_i = t_k t_j`
+whenever $`e_i` occurs in $`e_k \cdot e_j`. Starting from the six indices $`0`, $`1`, $`2`, $`4`,
+$`5`, $`11` of $`V(\varpi_1)`, whose weights form a basis of the weight lattice, every other index
+is reached in four rounds, each new index occurring in a nonzero structure constant together with
+two indices already reached. The rounds are computed on the block indices. -/
 
-/-- The basis indices of `V(ϖ₁)` from which multiplicativity along the product propagates. -/
+/-- The basis indices of $`V(\varpi_1)` from which multiplicativity along the product propagates. -/
 private def seedIndices : Finset (Fin 27 ⊕ Fin 27) :=
   {.inl 0, .inl 1, .inl 2, .inl 4, .inl 5, .inl 11}
 
-/-- The block indices reached from `seedIndices` in one round. -/
+/-- The block indices reached from {name}`seedIndices` in one round. -/
 private def firstIndices : Finset (Fin 27 ⊕ Fin 27) :=
   {.inl 0, .inl 1, .inl 2, .inl 4, .inl 5, .inl 11, .inr 23, .inr 25, .inr 26}
 
@@ -207,12 +218,12 @@ private def secondIndices : Finset (Fin 27 ⊕ Fin 27) :=
     .inl 15, .inl 18, .inl 19, .inr 2, .inr 4, .inr 5, .inr 7, .inr 8, .inr 10, .inr 11, .inr 12,
     .inr 13, .inr 15, .inr 18, .inr 19, .inr 23, .inr 25, .inr 26}
 
-/-- The block indices reached in three rounds: all but `3`, `22` and `24` of each block. -/
+/-- The block indices reached in three rounds: all but $`3`, $`22` and $`24` of each block. -/
 private def thirdIndices : Finset (Fin 27 ⊕ Fin 27) :=
   Finset.univ.filter fun x => Sum.elim id id x ∉ ({3, 22, 24} : Finset (Fin 27))
 
 /-- One round of propagation: an index occurring in a nonzero structure constant together with
-two indices of `S` is reached from `S`. -/
+two indices of {lean}`S` is reached from {lean}`S`. -/
 private def Reached (S : Finset (Fin 27 ⊕ Fin 27)) (x : Fin 27 ⊕ Fin 27) : Prop :=
   x ∈ S ∨ ∃ k ∈ S, ∃ j ∈ S, crossProductCoefficient k x j ≠ 0 ∨
     crossProductCoefficient x k j ≠ 0 ∨ crossProductCoefficient k j x ≠ 0
@@ -233,18 +244,18 @@ private theorem thirdIndices_reached : ∀ x ∈ thirdIndices, Reached secondInd
 private theorem all_reached : ∀ x, Reached thirdIndices x := by
   decide +kernel
 
-/-- A function multiplicative along the block structure constants and trivial on `S` is trivial
-on every index reached from `S`. -/
+/-- A function multiplicative along the block structure constants and trivial on {lean}`S` is
+trivial on every index reached from {lean}`S`. -/
 private theorem eq_one_of_reached {G : Type*} [CommGroup G] {f : Fin 27 ⊕ Fin 27 → G}
     (hf : ∀ k i j, crossProductCoefficient k i j ≠ 0 → f i = f k * f j)
     {S : Finset (Fin 27 ⊕ Fin 27)} (hS : ∀ a ∈ S, f a = 1) {x : Fin 27 ⊕ Fin 27}
     (hx : Reached S x) : f x = 1 :=
   hx.elim (hS x) (ConstantMultiplication.eq_one_of_eq_mul_of_ne_zero (T := S) hf hS)
 
-/-- **A function multiplicative along the cross product is determined by its values at the
-indices `0`, `1`, `2`, `4`, `5` and `11` of `V(ϖ₁)`.** Here `t` and `u` take values in a
-commutative group and satisfy `tᵢ = tₖ tⱼ` and `uᵢ = uₖ uⱼ` whenever the coefficient of `eᵢ` in
-`e_k * e_j` is nonzero. -/
+/-- *A function multiplicative along the cross product is determined by its values at the indices
+$`0`, $`1`, $`2`, $`4`, $`5` and $`11` of $`V(\varpi_1)`.* Here {lean}`t` and {lean}`u` take values
+in a commutative group and satisfy $`t_i = t_k t_j` and $`u_i = u_k u_j` whenever the coefficient of
+$`e_i` in $`e_k \cdot e_j` is nonzero. -/
 theorem eq_of_eq_mul_of_crossProductMatrix_ne_zero {G : Type*} [CommGroup G]
     {t u : Fin 54 → G}
     (ht : ∀ k i j, crossProductMatrix k i j ≠ 0 → t i = t k * t j)
@@ -294,8 +305,9 @@ private theorem rootIntMatrix_apply_eq_ite (k : Fin 6 ⊕ Fin 6) (a b : Fin 54) 
   split_ifs <;> simp_all
 
 /-- The block form of the derivation equation for a numbered root operator. On the pattern
-`V(ϖ₁) × V(ϖ₁) → V(ϖ₆)` it is the invariance of the cubic form under the operator itself, and on
-`V(ϖ₆) × V(ϖ₆) → V(ϖ₁)` its invariance under the opposite operator. -/
+$`V(\varpi_1) \times V(\varpi_1) \to V(\varpi_6)` it is the invariance of the cubic form under the
+operator itself, and on $`V(\varpi_6) \times V(\varpi_6) \to V(\varpi_1)` its invariance under the
+opposite operator. -/
 private theorem crossProductCoefficient_derivation (k : Fin 6 ⊕ Fin 6)
     (z x y : Fin 27 ⊕ Fin 27) :
     (if e6DoubledMinusculeWeight (reflection (Sum.elim id id k) x) (Sum.elim id id k) =
@@ -343,7 +355,7 @@ private theorem rootIntMatrix_mul_crossProductMatrix (k : Fin 6 ⊕ Fin 6) (c : 
     (matrixIndexEquiv.symm a) (matrixIndexEquiv.symm b)
 
 /-- The second-order terms of a numbered root-operator matrix on the cross product vanish: two
-moves by the same simple root would raise a weight coordinate to `±2`. -/
+moves by the same simple root would raise a weight coordinate to $`\pm2`. -/
 private theorem sum_smul_crossProductMatrix_mul_rootIntMatrix (k : Fin 6 ⊕ Fin 6) (c : Fin 54) :
     (∑ d, rootIntMatrix k d c • crossProductMatrix d) * rootIntMatrix k = 0 := by
   ext a b
@@ -364,7 +376,7 @@ private theorem sum_smul_crossProductMatrix_mul_rootIntMatrix (k : Fin 6 ⊕ Fin
 
 /-! ## Invariance under the generators -/
 
-/-- **A numbered root-subgroup point preserves the cross product.** -/
+/-- *A numbered root-subgroup point preserves the cross product.* -/
 theorem preserves_crossProductMatrix_rootSubgroupPoints (k : Fin 6 ⊕ Fin 6) (A : Type v)
     [CommRing A] (u : Multiplicative A) :
     ConstantMultiplication.Preserves ℤ 54 crossProductMatrix
@@ -378,7 +390,7 @@ theorem preserves_crossProductMatrix_rootSubgroupPoints (k : Fin 6 ⊕ Fin 6) (A
   exact ConstantMultiplication.preserves_one_add_smul crossProductMatrix
     (rootIntMatrix_mul_crossProductMatrix k) (sum_smul_crossProductMatrix_mul_rootIntMatrix k) _
 
-/-- **A weight-torus point preserves the cross product**, because the product is homogeneous for
+/-- *A weight-torus point preserves the cross product*, because the product is homogeneous for
 the weights. -/
 theorem preserves_crossProductMatrix_weightTorusPoints (A : Type v) [CommRing A]
     (s : Fin 6 → Aˣ) :
@@ -425,9 +437,9 @@ private theorem preserves_crossProductMatrix_kostantTorusMatrix :
   congr
   exact Subsingleton.elim _ _
 
-/-- **The doubled carrier is a closed subgroup scheme of the stabilizer of the cross product.**
-The Hopf ideal cutting out the subgroup scheme of `GL₅₄` preserving the product is contained in
-the defining ideal of the carrier. -/
+/-- *The doubled carrier is a closed subgroup scheme of the stabilizer of the cross product.* The
+Hopf ideal cutting out the subgroup scheme of $`\operatorname{GL}_{54}` preserving the product is
+contained in the defining ideal of the carrier. -/
 theorem constantMultiplicationDefiningHopfIdeal_le_definingIdeal :
     ConstantMultiplication.definingHopfIdeal ℤ 54 crossProductMatrix ≤ definingIdeal := by
   rw [definingIdeal_def]
@@ -436,7 +448,7 @@ theorem constantMultiplicationDefiningHopfIdeal_le_definingIdeal :
     _ _ _ _ _ _ _ _ _ preserves_crossProductMatrix_kostantRootSubgroupMatrix
     preserves_crossProductMatrix_kostantTorusMatrix
 
-/-- **Every point of the doubled carrier preserves the cross product**, over every commutative
+/-- *Every point of the doubled carrier preserves the cross product*, over every commutative
 ring, including nonreduced ones. -/
 theorem preserves_crossProductMatrix_of_mem_points {A : Type v} [CommRing A]
     {g : Matrix.GeneralLinearGroup (Fin 54) A} (hg : g ∈ points A) :

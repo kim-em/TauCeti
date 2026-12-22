@@ -10,19 +10,24 @@ public import TauCeti.LinearAlgebra.Matrix.Cartan.Realization.Weyl.RealRoot
 public import TauCeti.Algebra.Lie.InnerAutomorphism
 public import TauCeti.Algebra.Lie.Sl2.Weyl.Automorphism
 public import TauCeti.Algebra.Lie.Weights.Eigenvector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weyl symmetry of Kac–Moody root spaces
 
 The locally nilpotent adjoint actions of the Chevalley generators exponentiate to
-`exp (ad eᵢ) exp (ad (-fᵢ)) exp (ad eᵢ)`. This automorphism acts on the **whole** Cartan
-realization by the simple coreflection, including the degree directions in affine type.
-Consequently it carries the root space of `α` onto that of `sᵢ α`.
+$`\exp(\operatorname{ad}(e_i)) \exp(\operatorname{ad}(-f_i)) \exp(\operatorname{ad}(e_i))`. This
+automorphism acts on the *whole* Cartan realization by the simple coreflection, including the degree
+directions in affine type. Consequently it carries the root space of $`\alpha` onto that of
+$`s_i \alpha`.
 
-This extends the construction of `TauCeti.IsSerreSystem.weylAut` in
-`TauCeti.Algebra.Lie.Presentation.Serre.Reflection` from the derived presentation to the full
-realization. In particular, the weights used here are functionals on the full realization,
-not just their values on simple coroots, which need not distinguish affine roots.
+This extends the construction of
+{name (scope := "TauCeti.Algebra.Lie.Presentation.Serre.Reflection")}`TauCeti.IsSerreSystem.weylAut`
+in {module -checked}`TauCeti.Algebra.Lie.Presentation.Serre.Reflection` from the derived
+presentation to the full realization. In particular, the weights used here are functionals on the
+full realization, not just their values on simple coroots, which need not distinguish affine roots.
 
 We prove Weyl invariance of root multiplicities, multiplicity one for real roots, and
 vanishing of the root spaces of higher multiples of real roots, and Weyl stability of the
@@ -31,7 +36,7 @@ or multiplicative.
 
 ## References
 
-* V. G. Kac, *Infinite-dimensional Lie algebras*, third edition, §§3.5–3.8 and Propositions 5.1–5.2.
+* V. G. Kac, _Infinite-dimensional Lie algebras_, third edition, §§3.5–3.8 and Propositions 5.1–5.2.
 -/
 
 public section
@@ -46,10 +51,12 @@ variable {I K H : Type*} [Field K] [CharZero K] [AddCommGroup H] [Module K H]
 /-- Rational scalar restriction for exponentiating the locally nilpotent adjoint actions. -/
 noncomputable local instance : LieAlgebra ℚ (PresentedLieAlgebra R) := ratLieAlgebra K _
 
-/-- Kac's simple Weyl automorphism `exp (ad eᵢ) exp (ad (-fᵢ)) exp (ad eᵢ)` of the algebra on the
-full realization. It is the same composite as `TauCeti.weylAut` (and equals it whenever the
-generators form an `sl₂` triple, see `TauCeti.KacMoody.weylAut_eq_weylAut`), but is defined
-without the triple, whose coroot image need not be nonzero for a general realization. -/
+/-- Kac's simple Weyl automorphism
+$`\exp(\operatorname{ad}(e_i)) \exp(\operatorname{ad}(-f_i)) \exp(\operatorname{ad}(e_i))` of the
+algebra on the full realization. It is the same composite as {name}`TauCeti.weylAut` (and equals it
+whenever the generators form an $`sl_2` triple, see {forward}`TauCeti.KacMoody.weylAut_eq_weylAut`),
+but is defined without the triple, whose coroot image need not be nonzero for a general realization.
+-/
 noncomputable def weylAut (i : I) : PresentedLieAlgebra R ≃ₗ⁅K⁆ PresentedLieAlgebra R :=
   (expAd _ (locallyNilpotent_positiveGenerator R i)).trans
     ((expAd (-negativeGenerator R i) fun y ↦
@@ -67,8 +74,8 @@ theorem weylAut_apply (i : I) (y : PresentedLieAlgebra R) :
   rw [weylAut]
   rfl
 
-/-- Whenever the generators form an `sl₂` triple, Kac's simple Weyl automorphism is the Weyl
-automorphism `TauCeti.weylAut` of that triple, so the `sl₂` API applies to it. -/
+/-- Whenever the generators form an $`sl_2` triple, Kac's simple Weyl automorphism is the Weyl
+automorphism {name}`TauCeti.weylAut` of that triple, so the $`sl_2` API applies to it. -/
 theorem weylAut_eq_weylAut (i : I) {h : PresentedLieAlgebra R}
     (t : IsSl2Triple h (positiveGenerator R i) (negativeGenerator R i))
     (he : ∀ y, ∃ n, (ad K _ (positiveGenerator R i) ^ n) y = 0)
@@ -121,7 +128,7 @@ theorem weylAut_symm_cartanElement (i : I) (x : H) :
 
 omit [CharZero K] in
 /-- An automorphism whose inverse acts on the Cartan realization by the simple coreflection
-carries the root space of `α` into that of its simple reflection. -/
+carries the root space of {lean}`α` into that of its simple reflection. -/
 private theorem apply_mem_rootSpace_of_symm_cartanElement (i : I)
     (τ : PresentedLieAlgebra R ≃ₗ⁅K⁆ PresentedLieAlgebra R)
     (hτ : ∀ x, τ.symm (cartanElement R x) =
@@ -214,9 +221,10 @@ theorem rootSpace_smul_eq_bot_iff
   rw [← he]
   exact Submodule.map_eq_bot_iff (e := e.toLinearEquiv)
 
-/-- Every real root has a one-dimensional root space in the full Kac–Moody algebra, whenever
-the Cartan realization embeds (for instance for a generalized Cartan matrix, by
-`TauCeti.KacMoody.cartanElement_injective`). -/
+/-- Every real root has a one-dimensional root space in the full Kac–Moody algebra, whenever the
+Cartan realization embeds (for instance for a generalized Cartan matrix, by
+{name (scope := "TauCeti.Algebra.Lie.KacMoody.CartanInjective")}`TauCeti.KacMoody.cartanElement_injective`).
+-/
 theorem finrank_rootSpace_of_mem_realRoots (hinj : Function.Injective (cartanElement R))
     {α : Module.Dual K H}
     (hα : α ∈ R.realRoots (CartanRealization.diag_map_intCast hdiag)) :
@@ -225,7 +233,7 @@ theorem finrank_rootSpace_of_mem_realRoots (hinj : Function.Injective (cartanEle
   rw [finrank_rootSpace_smul R hdiag]
   exact finrank_rootSpace_root hinj i
 
-/-- For a real root `α` and `n ≥ 2`, the root space of `n • α` vanishes. -/
+/-- For a real root {lean}`α` and $`n \ge 2`, the root space of $`n \cdot \alpha` vanishes. -/
 theorem rootSpace_nsmul_eq_bot_of_mem_realRoots {α : Module.Dual K H}
     (hα : α ∈ R.realRoots (CartanRealization.diag_map_intCast hdiag))
     {n : ℕ} (hn : 2 ≤ n) : rootSpace R (n • α) = ⊥ := by
@@ -234,7 +242,7 @@ theorem rootSpace_nsmul_eq_bot_of_mem_realRoots {α : Module.Dual K H}
   exact rootSpace_nsmul_root_eq_bot R i hn
 
 /-- The root space of a nonzero integer multiple of a real root vanishes unless the
-integer is `1` or `-1`. The nonzero condition excludes the Cartan weight space. -/
+integer is $`1` or $`-1`. The nonzero condition excludes the Cartan weight space. -/
 theorem rootSpace_zsmul_eq_bot_of_mem_realRoots {α : Module.Dual K H}
     (hα : α ∈ R.realRoots (CartanRealization.diag_map_intCast hdiag))
     {n : ℤ} (hn₀ : n ≠ 0) (hn₁ : n ≠ 1) (hn₂ : n ≠ -1) :

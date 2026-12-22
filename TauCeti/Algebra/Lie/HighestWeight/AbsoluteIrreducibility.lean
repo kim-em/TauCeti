@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.Density
 public import TauCeti.Algebra.Lie.BaseChange.Irreducible
 import TauCeti.Algebra.Lie.HighestWeight.Endomorphism
 
+set_option doc.verso true
+
 /-!
 # Scalar endomorphisms and absolute irreducibility of highest weight modules
 
@@ -21,12 +23,12 @@ Jacobson density then identifies the image of the enveloping algebra with all li
 and the module remains irreducible after every field extension.
 
 The highest weight line is the one constructed in
-`TauCeti.genWeightSpace_eq_span_singleton_of_isHighestWeightVector_of_lieSpan_eq_top`.
+{name}`TauCeti.genWeightSpace_eq_span_singleton_of_isHighestWeightVector_of_lieSpan_eq_top`.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §20.2.
-* J. C. Jantzen, *Representations of Algebraic Groups*, Part II, §1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §20.2.
+* J. C. Jantzen, _Representations of Algebraic Groups_, Part II, §1.
 -/
 
 public section

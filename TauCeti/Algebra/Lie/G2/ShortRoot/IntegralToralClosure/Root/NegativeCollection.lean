@@ -6,28 +6,32 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Negative-root Chevalley collection in the seven-dimensional G₂ carrier
 
 The commutator of the two negative simple-root points is the ordered product of four
 Weyl-conjugated root points. The conjugating words fix the signs of the nonsimple-root
-parameters: in order of increasing height the parameters are `ab`, `a²b`, `-a³b`, and
-`2a³b²`. The coefficient two is retained over arbitrary commutative rings.
+parameters: in order of increasing height the parameters are $`ab`, $`a^2b`, $`-a^3b`, and
+$`2a^3b^2`. The coefficient two is retained over arbitrary commutative rings.
 
-`commutatorElement_rootSubgroupPoints_inr_zero_inr_one` states this group identity, not just an
-identity of tangent vectors or selected matrix entries. The roots of the four factors
-are `-(α₁+α₂)`, `-(2α₁+α₂)`, `-(3α₁+α₂)`, and `-(3α₁+2α₂)`.
+{forward (full := TauCeti.G2ShortRoot.IntegralToralClosure.commutatorElement_rootSubgroupPoints_inr_zero_inr_one)}`commutatorElement_rootSubgroupPoints_inr_zero_inr_one`
+states this group identity, not just an identity of tangent vectors or selected matrix entries. The
+roots of the four factors are $`-(\alpha_1+\alpha_2)`, $`-(2\alpha_1+\alpha_2)`,
+$`-(3\alpha_1+\alpha_2)`, and $`-(3\alpha_1+2\alpha_2)`.
 
 The carrier and divided-power matrices are those of
-`TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.Basic`. No identification with an
+{module}`TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.Basic`. No identification with an
 independently pinned simply connected group is asserted here.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2 (Chevalley commutators).
-* R. Steinberg, *Lectures on Chevalley Groups*, §§3 and 6 (root words and their signs).
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IX (numbering).
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2 (Chevalley commutators).
+* R. Steinberg, _Lectures on Chevalley Groups_, §§3 and 6 (root words and their signs).
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IX (numbering).
 -/
 
 public section

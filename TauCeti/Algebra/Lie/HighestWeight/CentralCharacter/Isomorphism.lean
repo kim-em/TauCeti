@@ -8,46 +8,52 @@ module
 public import TauCeti.Algebra.Lie.HighestWeight.CentralCharacter.Injective
 public import TauCeti.Algebra.Lie.HighestWeight.CentralCharacter.OrbitSeparation
 public import TauCeti.Algebra.Lie.HighestWeight.CentralCharacter.Surjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Harish-Chandra isomorphism
 
-Let `L` be a finite-dimensional Lie algebra with non-degenerate Killing form over an algebraically
-closed field `K` of characteristic zero, `H` a Cartan subalgebra and `b` a base of its root system,
-with Weyl vector `ρ`. The Harish-Chandra projection `TauCeti.hcProjection b : Z(U(L)) →ₐ[K] S(H)`
-records the central characters, `χ_λ(z) = (hcProjection b z)(λ)`, and lands in the
-dot-invariants `S(H)^{W·}`; its linear normalization `TauCeti.hcProjectionLinear b`, the
-translate by `-ρ`, lands in the Weyl invariants `S(H)^W`. Both are injective
-(`TauCeti.hcProjection_injective`) and onto (`TauCeti.range_hcProjection` and
-`TauCeti.range_hcProjectionLinear`). This file packages them as isomorphisms
+Let $`L` be a finite-dimensional Lie algebra with non-degenerate Killing form over an algebraically
+closed field $`K` of characteristic zero, $`H` a Cartan subalgebra and $`b` a base of its root
+system, with Weyl vector $`\rho`. The Harish-Chandra projection {name}`TauCeti.hcProjection` of
+$`b`, a $`K`-algebra homomorphism $`Z(U(L)) \to S(H)`, records the central characters,
+$`\chi_\lambda(z) = \operatorname{hcProjection}(b, z)(\lambda)`, and lands in the dot-invariants
+$`S(H)^{W\cdot}`; its linear normalization {name}`TauCeti.hcProjectionLinear` of $`b`, the translate
+by $`-\rho`, lands in the Weyl invariants $`S(H)^W`. Both are injective
+({name}`TauCeti.hcProjection_injective`) and onto ({name}`TauCeti.range_hcProjection` and
+{name}`TauCeti.range_hcProjectionLinear`). This file packages them as isomorphisms
 
-`Z(U(L)) ≃ₐ[K] S(H)^{W·}` and `Z(U(L)) ≃ₐ[K] S(H)^W`
+$`Z(U(L)) \simeq_{K\text{-alg}} S(H)^{W\cdot}` and $`Z(U(L)) \simeq_{K\text{-alg}} S(H)^W`
 
-(`TauCeti.harishChandraIso` and `TauCeti.harishChandraLinearIso`), and derives the
-central-character orbit theorem: `χ_λ = χ_μ` exactly when `μ` lies in the dot orbit `W · λ`
-(`TauCeti.vermaCentralCharacter_eq_iff`). Given equal central characters, every dot-invariant
-`p` is `hcProjection b z` for a central `z`, so `p` takes the same value at `λ` and `μ`; since the
-dot-invariants separate dot orbits (`TauCeti.forall_mem_dotInvariants_lift_eq_iff`), `μ ∈ W · λ`.
+({forward}`TauCeti.harishChandraIso` and {forward}`TauCeti.harishChandraLinearIso`), and derives the
+central-character orbit theorem: $`\chi_\lambda = \chi_\mu` exactly when $`\mu` lies in the dot
+orbit $`W \cdot \lambda` ({forward}`TauCeti.vermaCentralCharacter_eq_iff`). Given equal central
+characters, every dot-invariant $`p` is $`\operatorname{hcProjection}(b, z)` for a central $`z`, so
+$`p` takes the same value at $`\lambda` and $`\mu`; since the dot-invariants separate dot orbits
+({name}`TauCeti.forall_mem_dotInvariants_lift_eq_iff`), $`\mu \in W \cdot \lambda`.
 
 ## Main definitions
 
-* `TauCeti.harishChandraLinearIso b`: the linear Harish-Chandra isomorphism
-  `Z(U(L)) ≃ₐ[K] S(H)^W`.
-* `TauCeti.harishChandraIso b`: the Harish-Chandra isomorphism `Z(U(L)) ≃ₐ[K] S(H)^{W·}`.
+* {forward}`TauCeti.harishChandraLinearIso` of $`b`: the linear Harish-Chandra isomorphism
+  $`Z(U(L)) \simeq_{K\text{-alg}} S(H)^W`.
+* {forward}`TauCeti.harishChandraIso` of $`b`: the Harish-Chandra isomorphism
+  $`Z(U(L)) \simeq_{K\text{-alg}} S(H)^{W\cdot}`.
 
 ## Main results
 
-* `TauCeti.harishChandraLinearIso_symm_mem_pbwFiltration` and
-  `TauCeti.harishChandraIso_symm_mem_pbwFiltration`: the inverse isomorphisms send an invariant of
-  degree at most `n` to a central element of PBW degree at most `n`.
-* `TauCeti.vermaCentralCharacter_eq_iff`: **two weights have the same central character exactly
-  when they lie in one dot orbit.**
+* {forward}`TauCeti.harishChandraLinearIso_symm_mem_pbwFiltration` and
+  {forward}`TauCeti.harishChandraIso_symm_mem_pbwFiltration`: the inverse isomorphisms send an
+  invariant of degree at most $`n` to a central element of PBW degree at most $`n`.
+* {forward}`TauCeti.vermaCentralCharacter_eq_iff`: *two weights have the same central character
+  exactly when they lie in one dot orbit.*
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §23.3.
-* J. Dixmier, *Enveloping Algebras*, §7.4.
-* N. Bourbaki, *Lie Groups and Lie Algebras*, Chapter VIII, §8.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §23.3.
+* J. Dixmier, _Enveloping Algebras_, §7.4.
+* N. Bourbaki, _Lie Groups and Lie Algebras_, Chapter VIII, §8.
 -/
 
 public section
@@ -79,8 +85,9 @@ private theorem exists_hcProjection_eq {p : _root_.SymmetricAlgebra K H}
 
 /-! ### The isomorphisms -/
 
-/-- **The linear Harish-Chandra isomorphism** `Z(U(L)) ≃ₐ[K] S(H)^W`: the linear Harish-Chandra
-projection `TauCeti.hcProjectionLinear b`, with its values in the Weyl invariants. -/
+/-- *The linear Harish-Chandra isomorphism* $`Z(U(L)) \simeq_{K\text{-alg}} S(H)^W`: the linear
+Harish-Chandra projection {lean}`TauCeti.hcProjectionLinear b`, with its values in the Weyl
+invariants. -/
 noncomputable def harishChandraLinearIso : Subalgebra.center K (U L) ≃ₐ[K] linearInvariants H :=
   AlgEquiv.ofBijective
     ((hcProjectionLinear b).codRestrict (linearInvariants H)
@@ -101,8 +108,8 @@ theorem hcProjectionLinear_harishChandraLinearIso_symm_apply (q : linearInvarian
     hcProjectionLinear b ((harishChandraLinearIso b).symm q) = q := by
   rw [← coe_harishChandraLinearIso_apply, AlgEquiv.apply_symm_apply]
 
-/-- **The Harish-Chandra isomorphism** `Z(U(L)) ≃ₐ[K] S(H)^{W·}`: the Harish-Chandra projection
-`TauCeti.hcProjection b`, with its values in the dot-invariants. -/
+/-- *The Harish-Chandra isomorphism* $`Z(U(L)) \simeq_{K\text{-alg}} S(H)^{W\cdot}`: the
+Harish-Chandra projection {lean}`TauCeti.hcProjection b`, with its values in the dot-invariants. -/
 noncomputable def harishChandraIso : Subalgebra.center K (U L) ≃ₐ[K] dotInvariants b :=
   AlgEquiv.ofBijective
     ((hcProjection b).codRestrict (dotInvariants b) hcProjection_mem_dotInvariants)
@@ -122,9 +129,9 @@ theorem hcProjection_harishChandraIso_symm_apply (p : dotInvariants b) :
     hcProjection b ((harishChandraIso b).symm p) = p := by
   rw [← coe_harishChandraIso_apply, AlgEquiv.apply_symm_apply]
 
-/-- The two Harish-Chandra isomorphisms differ by the translation by `-ρ` from the dot-invariants
-to the Weyl invariants: the linear one is the Harish-Chandra isomorphism followed by
-`TauCeti.dotInvariantsEquivLinearInvariants b`. -/
+/-- The two Harish-Chandra isomorphisms differ by the translation by $`-\rho` from the
+dot-invariants to the Weyl invariants: the linear one is the Harish-Chandra isomorphism followed by
+{lean}`TauCeti.dotInvariantsEquivLinearInvariants b`. -/
 theorem harishChandraIso_trans_dotInvariantsEquivLinearInvariants :
     (harishChandraIso b).trans (dotInvariantsEquivLinearInvariants b) =
       harishChandraLinearIso b :=
@@ -132,8 +139,9 @@ theorem harishChandraIso_trans_dotInvariantsEquivLinearInvariants :
 
 /-! ### Inverse filtration -/
 
-/-- **The inverse linear Harish-Chandra isomorphism preserves degrees**: a Weyl invariant has
-degree at most `n` exactly when the corresponding central element has PBW degree at most `n`. -/
+/-- *The inverse linear Harish-Chandra isomorphism preserves degrees*: a Weyl invariant has degree
+at most {lean}`n` exactly when the corresponding central element has PBW degree at most {lean}`n`.
+-/
 @[simp]
 theorem harishChandraLinearIso_symm_mem_pbwFiltration {n : ℕ} (q : linearInvariants H) :
     (((harishChandraLinearIso b).symm q : Subalgebra.center K (U L)) : U L) ∈
@@ -142,8 +150,8 @@ theorem harishChandraLinearIso_symm_mem_pbwFiltration {n : ℕ} (q : linearInvar
   rw [← hcProjectionLinear_mem_wordFiltration_iff b,
     hcProjectionLinear_harishChandraLinearIso_symm_apply]
 
-/-- **The inverse Harish-Chandra isomorphism preserves degrees**: a dot-invariant has degree at
-most `n` exactly when the corresponding central element has PBW degree at most `n`. -/
+/-- *The inverse Harish-Chandra isomorphism preserves degrees*: a dot-invariant has degree at
+most {lean}`n` exactly when the corresponding central element has PBW degree at most {lean}`n`. -/
 @[simp]
 theorem harishChandraIso_symm_mem_pbwFiltration {n : ℕ} (p : dotInvariants b) :
     (((harishChandraIso b).symm p : Subalgebra.center K (U L)) : U L) ∈
@@ -153,9 +161,11 @@ theorem harishChandraIso_symm_mem_pbwFiltration {n : ℕ} (p : dotInvariants b) 
 
 /-! ### Central characters and dot orbits -/
 
-/-- **Harish-Chandra's theorem on central characters**: two weights `lam` and `mu` have the same
-central character, `χ_lam = χ_mu`, exactly when `mu` lies in the dot orbit of `lam`, that is
-`mu = w · lam = w (lam + ρ) - ρ` for an element `w` of the Weyl group. -/
+/-- *Harish-Chandra's theorem on central characters*: two weights {lean}`lam` and {lean}`mu` have
+the same central character, $`\chi_{\mathit{lam}} = \chi_{\mathit{mu}}`, exactly when {lean}`mu`
+lies in the dot orbit of {lean}`lam`, that is
+$`\mathit{mu} = w \cdot \mathit{lam} = w(\mathit{lam} + \rho) - \rho` for an element $`w` of the
+Weyl group. -/
 theorem vermaCentralCharacter_eq_iff {lam mu : Module.Dual K H} :
     vermaCentralCharacter b lam = vermaCentralCharacter b mu ↔
       ∃ w, dotAction (IsKilling.rootSystem H) b w lam = mu := by

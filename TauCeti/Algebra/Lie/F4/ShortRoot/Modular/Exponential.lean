@@ -13,6 +13,8 @@ public import TauCeti.Algebra.Lie.BaseChange.Module
 public import TauCeti.LinearAlgebra.TensorProduct.Basis
 public import Mathlib.Algebra.Field.ZMod
 
+set_option doc.verso true
+
 /-!
 # Integral root exponentials on the modular F₄ short-root ideal
 
@@ -21,8 +23,8 @@ with the existing sparse linear and divided-square matrices.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §12, for integral divided powers.
-* R. W. Carter, *Simple Groups of Lie Type*, §12.3.
+* R. Steinberg, _Lectures on Chevalley Groups_, §12, for integral divided powers.
+* R. W. Carter, _Simple Groups of Lie Type_, §12.3.
 -/
 
 public section
@@ -56,7 +58,7 @@ noncomputable def f4ShortRootExponential {A : Type*} [CommRing A] [Algebra (ZMod
     LinearMap.baseChange_tmul]
 
 /-- Include the scalar-extended short-root ideal in the integral Chevalley lattice after
-canceling the intermediate base change through `ZMod 2`. -/
+canceling the intermediate base change through {lean}`ZMod 2`. -/
 noncomputable def f4ShortRootBaseChangeInclusion {A : Type*} [CommRing A]
     [Algebra (ZMod 2) A] :
     A ⊗[ZMod 2] f4ShortRootLieIdeal →ₗ[A] A ⊗[ℤ] f4ChevalleyLieLattice :=
@@ -105,7 +107,7 @@ theorem f4ShortRootBaseChangeInclusion_injective {A : Type*} [CommRing A]
   exact hxy
 
 /-- The scalar-extended adjoint action on the modular short-root ideal, with the ambient
-Chevalley lattice written directly as `A ⊗[ℤ] Lℤ`. -/
+Chevalley lattice written directly as $`A \otimes_{\mathbb{Z}} L_{\mathbb{Z}}`. -/
 noncomputable def f4ShortRootBaseChangeAdjoint {A : Type*} [CommRing A]
     [Algebra (ZMod 2) A] :
     A ⊗[ℤ] f4ChevalleyLieLattice →ₗ[A]

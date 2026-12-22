@@ -18,48 +18,53 @@ import TauCeti.Data.Fintype.Fiber
 import TauCeti.LinearAlgebra.Eigenspace.JointEigenvector.Basic
 import TauCeti.LinearAlgebra.Quotient.Subquotient
 import TauCeti.LinearAlgebra.Span.Triangular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weight bases of modules with Verma flags
 
-Let `L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field `K` of
-characteristic zero, with a splitting Cartan subalgebra `H`, a base `b` of its root system and the
-corresponding negative nilradical `n⁻`. A Verma module `M(λ)` is a free `U(n⁻)`-module of rank
-one on its canonical generator, a weight vector of weight `λ`. This file shows that a module with a
-Verma flag is free over `U(n⁻)` on weight vectors, one of weight `λ` for each factor `M(λ)`, when it
-is the sum of its weight spaces. It then gives a criterion for a family of weight vectors in such a
-module to be another `U(n⁻)`-basis.
+Let $`L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field $`K` of
+characteristic zero, with a splitting Cartan subalgebra $`H`, a base $`b` of its root system and the
+corresponding negative nilradical $`n^-`. A Verma module $`M(\lambda)` is a free $`U(n^-)`-module of
+rank one on its canonical generator, a weight vector of weight $`\lambda`. This file shows that a
+module with a Verma flag is free over $`U(n^-)` on weight vectors, one of weight $`\lambda` for each
+factor $`M(\lambda)`, when it is the sum of its weight spaces. It then gives a criterion for a
+family of weight vectors in such a module to be another $`U(n^-)`-basis.
 
-The criterion rests on a triangularity. Let `e` be a `U(n⁻)`-basis of weight vectors, of weights
-`μ i`. Reading the `j`-th coordinate in `M(μ j) ≅ U(n⁻)` preserves weights, so a weight vector of
-weight `χ` has a nonzero `j`-th coordinate only if `χ ≤ μ j` in the dominance order
-`RootPairing.rootLE` (`μ j - χ` lies in the positive root cone), and its
-coordinate at a basis vector of the same weight is a scalar, since the top weight space of `M(μ j)`
-is a line. A family `v` with `v i` of weight `μ i` is therefore triangular with respect to `e` for
-the dominance order of the weights, with scalar diagonal blocks, and
-`Submodule.span_range_eq_top_of_triangular` shows that it spans. Having as many vectors as the
-basis `e`, it is then a basis, `U(n⁻)` being Noetherian.
+The criterion rests on a triangularity. Let $`e` be a $`U(n^-)`-basis of weight vectors, of weights
+$`\mu i`. Reading the $`j`-th coordinate in $`M(\mu j) \cong U(n^-)` preserves weights, so a weight
+vector of weight $`\chi` has a nonzero $`j`-th coordinate only if $`\chi \le \mu j` in the dominance
+order {name}`RootPairing.rootLE` ($`\mu j - \chi` lies in the positive root cone), and its
+coordinate at a basis vector of the same weight is a scalar, since the top weight space of
+$`M(\mu j)` is a line. A family $`v` with $`v i` of weight $`\mu i` is therefore triangular with
+respect to $`e` for the dominance order of the weights, with scalar diagonal blocks, and
+{name}`Submodule.span_range_eq_top_of_triangular` shows that it spans. Having as many vectors as the
+basis $`e`, it is then a basis, $`U(n^-)` being Noetherian.
 
-The `U(n⁻)`-module structures are arbitrary instances, tied to the action of `L` by hypotheses:
-`a • m = map incl a • m` for a `U(L)`-module, and `ι x • m = ⁅x, m⁆` for `x ∈ n⁻`
-(`TauCeti.UniversalEnvelopingAlgebra.ι_smul_eq_lie_of_smul_eq_map_smul` derives the second from
-the first).
+The $`U(n^-)`-module structures are arbitrary instances, tied to the action of $`L` by hypotheses:
+$`a \bullet m = \operatorname{map}(\operatorname{incl}, a) \bullet m` for a $`U(L)`-module, and
+$`\iota(x) \bullet m = [x, m]` for $`x \in n^-`
+({name}`TauCeti.UniversalEnvelopingAlgebra.ι_smul_eq_lie_of_smul_eq_map_smul` derives the second
+from the first).
 
 ## Main definitions
 
-* `Module.Basis.ofWeightVectors`: let `e` be a finite `U(n⁻)`-basis of weight vectors, of weights
-  `μ i`. A family `v` with `v i` of weight `μ i` is a `U(n⁻)`-basis as soon as no `v i` lies in
-  the `U(n⁻)`-span of the `v j` with `j ≠ i` and `μ i ≤ μ j` in the dominance order.
+* {forward}`Module.Basis.ofWeightVectors`: let $`e` be a finite $`U(n^-)`-basis of weight vectors,
+  of weights $`\mu i`. A family $`v` with $`v i` of weight $`\mu i` is a $`U(n^-)`-basis as soon as
+  no $`v i` lies in the $`U(n^-)`-span of the $`v j` with $`j \ne i` and $`\mu i \le \mu j` in the
+  dominance order.
 
 ## Main results
 
-* `TauCeti.HasVermaFlag.exists_basis_mem_weightSpace`: a module which is the sum of its weight
-  spaces and has a Verma flag with factors `M(μ i)` has a `U(n⁻)`-basis `e` with `e i` of weight
-  `μ i`.
+* {forward}`TauCeti.HasVermaFlag.exists_basis_mem_weightSpace`: a module which is the sum of its
+  weight spaces and has a Verma flag with factors $`M(\mu i)` has a $`U(n^-)`-basis $`e` with $`e i`
+  of weight $`\mu i`.
 
 ## References
 
-* J. E. Humphreys, *Representations of Semisimple Lie Algebras in the BGG Category `O`*, GSM 94,
+* J. E. Humphreys, _Representations of Semisimple Lie Algebras in the BGG Category $`O`_, GSM 94,
   §§3.7, 6.1.
 -/
 
@@ -90,8 +95,8 @@ section Coordinates
 variable {ι : Type*}
 
 variable (b) in
-/-- The `j`-th coordinate for a `U(n⁻)`-basis, read in the Verma module `M(lam)` through the
-isomorphism `U(n⁻) ≃ M(lam)`. -/
+/-- The {lean}`j`-th coordinate for a $`U(n^-)`-basis, read in the Verma module $`M(\mathit{lam})`
+through the isomorphism $`U(n^-) \simeq M(\mathit{lam})`. -/
 private noncomputable def vermaCoord (e : Basis ι U⁻ M) (j : ι) (lam : Dual K H) :
     M →ₗ[U⁻] VermaModule b lam :=
   (universalEnvelopingEquivVermaModule b lam).toLinearMap ∘ₗ e.coord j
@@ -102,9 +107,9 @@ private theorem vermaCoord_apply (e : Basis ι U⁻ M) (j : ι) (lam : Dual K H)
     vermaCoord b e j lam m = universalEnvelopingEquivVermaModule b lam (e.repr m j) :=
   rfl
 
-/-- For a `U(n⁻)`-basis of weight vectors `e i`, of weights `μ i`, the `j`-th coordinate read in
-`M(μ j)` preserves weights: it commutes with the Cartan subalgebra on the basis vectors, hence
-everywhere. -/
+/-- For a $`U(n^-)`-basis of weight vectors $`e i`, of weights $`\mu i`, the {lean}`j`-th coordinate
+read in $`M(\mu j)` preserves weights: it commutes with the Cartan subalgebra on the basis vectors,
+hence everywhere. -/
 private theorem vermaCoord_mem_weightSpace
     (hM : ∀ (x : negativeNilradical H b) (m : M),
       _root_.UniversalEnvelopingAlgebra.ι K x • m = ⁅(x : L), m⁆)
@@ -132,8 +137,9 @@ private theorem vermaCoord_mem_weightSpace
     rw [universalEnvelopingEquivVermaModule_one, lie_vermaGenerator_eq_smul]
   · rw [map_zero, lie_zero, smul_zero]
 
-/-- A weight vector of weight `χ` has a nonzero coordinate at a basis vector of weight `μ j` only if
-`χ ≤ μ j` in the dominance order, that is, `μ j - χ` lies in the positive root cone. -/
+/-- A weight vector of weight {lean}`χ` has a nonzero coordinate at a basis vector of weight
+{lean}`μ j` only if $`\chi \le \mu j` in the dominance order, that is, {lean}`μ j - χ` lies in the
+positive root cone. -/
 private theorem rootLE_of_repr_ne_zero
     (hM : ∀ (x : negativeNilradical H b) (m : M),
       _root_.UniversalEnvelopingAlgebra.ι K x • m = ⁅(x : L), m⁆)
@@ -175,10 +181,10 @@ section Criterion
 
 variable {ι : Type*} [Finite ι]
 
-/-- Weight vectors `v i`, of the weights `μ i` of a `U(n⁻)`-basis `e` of weight vectors, span over
-`U(n⁻)` as soon as no `v i` lies in the span of the `v j` with `j ≠ i` and `μ i ≤ μ j` in the
-dominance order: for that order, `v` is triangular with respect to `e`, with scalar diagonal
-blocks. -/
+/-- Weight vectors $`v i`, of the weights $`\mu i` of a $`U(n^-)`-basis {lean}`e` of weight vectors,
+span over $`U(n^-)` as soon as no $`v i` lies in the span of the $`v j` with $`j \ne i` and
+$`\mu i \le \mu j` in the dominance order: for that order, {lean}`v` is triangular with respect to
+{lean}`e`, with scalar diagonal blocks. -/
 private theorem span_range_eq_top_of_notMem_span
     (hM : ∀ (x : negativeNilradical H b) (m : M),
       _root_.UniversalEnvelopingAlgebra.ι K x • m = ⁅(x : L), m⁆)
@@ -214,8 +220,9 @@ private theorem span_range_eq_top_of_notMem_span
     (Finset.mem_filter.mp hj).2 ((IsKilling.rootSystem H).rootLE_antisymm b hle hge).symm
   exact smul_mem _ _ (subset_span ⟨j, hlt, rfl⟩)
 
-/-- Weight vectors as in `TauCeti.span_range_eq_top_of_notMem_span` are linearly independent over
-`U(n⁻)`: they are as many as the vectors of the basis `e` and span, and `U(n⁻)` is Noetherian. -/
+/-- Weight vectors as in {name}`TauCeti.span_range_eq_top_of_notMem_span` are linearly independent
+over $`U(n^-)`: they are as many as the vectors of the basis {lean}`e` and span, and $`U(n^-)` is
+Noetherian. -/
 private theorem linearIndependent_of_notMem_span
     (hM : ∀ (x : negativeNilradical H b) (m : M),
       _root_.UniversalEnvelopingAlgebra.ι K x • m = ⁅(x : L), m⁆)
@@ -228,14 +235,14 @@ private theorem linearIndependent_of_notMem_span
   exact linearIndependent_of_top_le_span_of_card_eq_finrank
     (span_range_eq_top_of_notMem_span hM e he hv hv').ge (finrank_eq_card_basis e).symm
 
-/-- **A criterion for weight vectors to form a `U(n⁻)`-basis.** Let `e` be a `U(n⁻)`-basis of `M`
-made of weight vectors `e i`, of weights `μ i`, and let each `v i` be a weight vector of weight
-`μ i`. If no `v i` lies in the `U(n⁻)`-span of the `v j` with `j ≠ i` and `μ i ≤ μ j` in the
-dominance order `RootPairing.rootLE`, that is, with `μ j - μ i` in the positive root cone, then `v`
-is a `U(n⁻)`-basis of `M` (`Module.Basis.coe_ofWeightVectors`). The
-weights need not be distinct. The family `v` spans, being triangular with respect to `e` for the
-dominance order of the weights, with scalar diagonal blocks; it is then linearly independent,
-`U(n⁻)` being Noetherian. -/
+/-- *A criterion for weight vectors to form a $`U(n^-)`-basis.* Let {lean}`e` be a $`U(n^-)`-basis
+of {lean}`M` made of weight vectors $`e i`, of weights $`\mu i`, and let each $`v i` be a weight
+vector of weight $`\mu i`. If no $`v i` lies in the $`U(n^-)`-span of the $`v j` with $`j \ne i` and
+$`\mu i \le \mu j` in the dominance order {name}`RootPairing.rootLE`, that is, with $`\mu j - \mu i`
+in the positive root cone, then {lean}`v` is a $`U(n^-)`-basis of {lean}`M`
+({forward}`Module.Basis.coe_ofWeightVectors`). The weights need not be distinct. The family
+{lean}`v` spans, being triangular with respect to {lean}`e` for the dominance order of the weights,
+with scalar diagonal blocks; it is then linearly independent, $`U(n^-)` being Noetherian. -/
 noncomputable def _root_.Module.Basis.ofWeightVectors (e : Basis ι U⁻ M)
     (hM : ∀ (x : negativeNilradical H b) (m : M),
       _root_.UniversalEnvelopingAlgebra.ι K x • m = ⁅(x : L), m⁆)
@@ -247,7 +254,7 @@ noncomputable def _root_.Module.Basis.ofWeightVectors (e : Basis ι U⁻ M)
   .mk (linearIndependent_of_notMem_span hM e he hv hv')
     (span_range_eq_top_of_notMem_span hM e he hv hv').ge
 
-/-- The basis `Module.Basis.ofWeightVectors` is the family `v`. -/
+/-- The basis {name}`Module.Basis.ofWeightVectors` is the family {lean}`v`. -/
 @[simp]
 theorem _root_.Module.Basis.coe_ofWeightVectors (e : Basis ι U⁻ M)
     (hM : ∀ (x : negativeNilradical H b) (m : M),
@@ -270,9 +277,9 @@ variable [Module (_root_.UniversalEnvelopingAlgebra K L) M]
 
 omit [Module (_root_.UniversalEnvelopingAlgebra K (negativeNilradical H b)) M]
   [IsScalarTower K (_root_.UniversalEnvelopingAlgebra K (negativeNilradical H b)) M] in
-/-- A subquotient `Q / P` of `M` isomorphic to `M(lam)` has a lift of the canonical generator of
-`M(lam)` which is a weight vector of weight `lam`, when `M` is the sum of its weight spaces: the
-components of another weight of any lift lie in `P`. -/
+/-- A subquotient $`Q / P` of {lean}`M` isomorphic to $`M(\mathit{lam})` has a lift of the canonical
+generator of $`M(\mathit{lam})` which is a weight vector of weight {lean}`lam`, when {lean}`M` is
+the sum of its weight spaces: the components of another weight of any lift lie in {lean}`P`. -/
 private theorem exists_mem_weightSpace_mk_eq_vermaGenerator
     (hM : ∀ (x : L) (m : M), _root_.UniversalEnvelopingAlgebra.ι K x • m = ⁅x, m⁆)
     (hW : ⨆ χ : Dual K H, weightSpace M (χ : H → K) = ⊤) {P Q : Submodule U M} (hPQ : P ≤ Q)
@@ -330,9 +337,9 @@ private theorem exists_mem_weightSpace_mk_eq_vermaGenerator
   rw [hmk, hq, LinearEquiv.apply_symm_apply]
 
 omit [IsScalarTower K (_root_.UniversalEnvelopingAlgebra K (negativeNilradical H b)) M] in
-/-- The inductive form of `TauCeti.HasVermaFlag.exists_basis_mem_weightSpace`: a submodule with a
-Verma flag has, over `U(n⁻)`, linearly independent weight vectors spanning it, one of weight `lam`
-for each factor `M(lam)`. -/
+/-- The inductive form of {forward}`TauCeti.HasVermaFlag.exists_basis_mem_weightSpace`: a submodule
+with a Verma flag has, over $`U(n^-)`, linearly independent weight vectors spanning it, one of
+weight $`\mathit{lam}` for each factor $`M(\mathit{lam})`. -/
 private theorem exists_linearIndependent_of_hasFiltrationFactors
     (hM : ∀ (x : L) (m : M), _root_.UniversalEnvelopingAlgebra.ι K x • m = ⁅x, m⁆)
     (hn : ∀ (a : U⁻) (m : M),
@@ -387,11 +394,11 @@ private theorem exists_linearIndependent_of_hasFiltrationFactors
       exact ⟨a, x - a • m, hspan _ (by simpa using neg_mem h1), by abel⟩
 
 omit [IsScalarTower K (_root_.UniversalEnvelopingAlgebra K (negativeNilradical H b)) M] in
-/-- **A module with a Verma flag is free over `U(n⁻)` on weight vectors.** Let `M` be a
-`U(L)`-module which is the sum of its weight spaces, with a Verma flag whose factors are the Verma
-modules `M(μ i)`. Then `M` has a `U(n⁻)`-basis `e` with `e i` a weight vector of weight `μ i`:
-each factor `M(μ i)` is free of rank one over `U(n⁻)` on its canonical generator, which lifts to a
-weight vector of `M`. -/
+/-- *A module with a Verma flag is free over $`U(n^-)` on weight vectors.* Let {lean}`M` be a
+$`U(L)`-module which is the sum of its weight spaces, with a Verma flag whose factors are the Verma
+modules $`M(\mu i)`. Then {lean}`M` has a $`U(n^-)`-basis $`e` with $`e i` a weight vector of weight
+$`\mu i`: each factor $`M(\mu i)` is free of rank one over $`U(n^-)` on its canonical generator,
+which lifts to a weight vector of {lean}`M`. -/
 theorem HasVermaFlag.exists_basis_mem_weightSpace {ι : Type*} [Fintype ι] {μ : ι → Dual K H}
     (h : HasVermaFlag b M (Finset.univ.val.map μ))
     (hM : ∀ (x : L) (m : M), _root_.UniversalEnvelopingAlgebra.ι K x • m = ⁅x, m⁆)

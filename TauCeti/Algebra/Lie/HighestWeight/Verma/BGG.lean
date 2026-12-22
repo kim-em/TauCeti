@@ -10,72 +10,83 @@ public import Mathlib.Algebra.Homology.HomologicalComplex
 public import TauCeti.Algebra.Lie.HighestWeight.Verma.Bruhat
 public import TauCeti.GroupTheory.Coxeter.Bruhat.Complex
 import Mathlib.Data.Int.Order.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Bernstein–Gelfand–Gelfand complex
 
-Let `L` be a Lie algebra over a field `K` of characteristic zero with nondegenerate Killing form,
-`H` a splitting Cartan subalgebra and `b` a base of the root system, and let `lam` be a dominant
-integral weight. Write `w·lam = w(lam + ρ) - ρ` for the dot action of the Weyl group. The
-Bernstein–Gelfand–Gelfand complex of `lam` has in degree `i` the direct sum of the Verma modules
-`M(w·lam)` over the elements `w` of length `i` of the Weyl group. Its differential is the
-differential `CoxeterSystem.bruhatDifferential` of this family of Verma modules along the Bruhat
-order: the component `M(w·lam) → M(u·lam)` is `ε u w` times the transition map
-`TauCeti.VermaModule.dotTransition` when `u ≤ w` in the Bruhat order, and zero otherwise, and for
-balanced signs `ε` it is a chain complex of `U(L)`-modules. Its augmentation is a morphism of
-`U(L)`-modules from the term of degree zero, `M(1·lam)`, onto the irreducible quotient `L(lam)` of
-`M(lam)`, so that the augmented complex can be formed with `ChainComplex.augment`.
+Let $`L` be a Lie algebra over a field $`K` of characteristic zero with nondegenerate Killing form,
+$`H` a splitting Cartan subalgebra and $`b` a base of the root system, and let $`\mathrm{lam}` be a
+dominant integral weight. Write $`w \cdot \mathrm{lam} = w(\mathrm{lam} + \rho) - \rho` for the dot
+action of the Weyl group. The Bernstein–Gelfand–Gelfand complex of $`\mathrm{lam}` has in degree
+$`i` the direct sum of the Verma modules $`M(w \cdot \mathrm{lam})` over the elements $`w` of length
+$`i` of the Weyl group. Its differential is the differential
+{name}`CoxeterSystem.bruhatDifferential` of this family of Verma modules along the Bruhat order: the
+component $`M(w \cdot \mathrm{lam}) \to M(u \cdot \mathrm{lam})` is $`\varepsilon u w` times the
+transition map {name}`TauCeti.VermaModule.dotTransition` when $`u \le w` in the Bruhat order, and
+zero otherwise, and for balanced signs $`\varepsilon` it is a chain complex of $`U(L)`-modules. Its
+augmentation is a morphism of $`U(L)`-modules from the term of degree zero,
+$`M(1 \cdot \mathrm{lam})`, onto the irreducible quotient $`L(\mathrm{lam})` of $`M(\mathrm{lam})`,
+so that the augmented complex can be formed with
+{name (scope := "Mathlib.Algebra.Homology.Augment")}`ChainComplex.augment`.
 
-The augmented complex is exact in degree zero, because the kernel of `M(lam) → L(lam)` is the sum
-of the images of the `M(s·lam)` over the simple reflections `s`
-(`TauCeti.IsDominantIntegral.ker_irreducibleQuotientMk_eq_iSup_range_dotHom`, which rests on
-`TauCeti.ker_irreducibleQuotientMk_eq_iSup_range_simpleRootVermaHom`); so the augmentation
-identifies the homology of the complex in degree zero with `L(lam)`.
+The augmented complex is exact in degree zero, because the kernel of
+$`M(\mathrm{lam}) \to L(\mathrm{lam})` is the sum of the images of the $`M(s \cdot \mathrm{lam})`
+over the simple reflections $`s`
+({name}`TauCeti.IsDominantIntegral.ker_irreducibleQuotientMk_eq_iSup_range_dotHom`, which rests on
+{name (scope := "TauCeti.Algebra.Lie.HighestWeight.Presentation")}`TauCeti.ker_irreducibleQuotientMk_eq_iSup_range_simpleRootVermaHom`);
+so the augmentation identifies the homology of the complex in degree zero with $`L(\mathrm{lam})`.
 
-When `w` is one longer than `u`, the component `M(w·lam) → M(u·lam)` is nonzero exactly when
-`w = s_β u` for a positive root `β`, and under the identifications of both Verma modules with
-`U(n⁻)` it is right multiplication by an element of `U(n⁻)` of weight `w·lam - u·lam`. If the base
-has a single simple root `αᵢ`, the augmented complex is the exact sequence
-`0 → M(sᵢ·lam) → M(1·lam) → L(lam) → 0`. Exactness in positive degrees in higher rank is not
-proved here.
+When $`w` is one longer than $`u`, the component
+$`M(w \cdot \mathrm{lam}) \to M(u \cdot \mathrm{lam})` is nonzero exactly when $`w = s_{\beta} u`
+for a positive root $`\beta`, and under the identifications of both Verma modules with $`U(n^-)` it
+is right multiplication by an element of $`U(n^-)` of weight
+$`w \cdot \mathrm{lam} - u \cdot \mathrm{lam}`. If the base has a single simple root $`\alpha_i`,
+the augmented complex is the exact sequence
+$`0 \to M(s_i \cdot \mathrm{lam}) \to M(1 \cdot \mathrm{lam}) \to L(\mathrm{lam}) \to 0`. Exactness
+in positive degrees in higher rank is not proved here.
 
 ## Main definitions
 
-* `TauCeti.bggDifferential`: the differential.
-* `TauCeti.IsDominantIntegral.bggComplex`: the complex, as a chain complex of `U(L)`-modules, with
-  its terms and differentials `TauCeti.IsDominantIntegral.bggComplex_X` and
-  `TauCeti.IsDominantIntegral.bggComplex_d`.
-* `TauCeti.IsDominantIntegral.bggAugmentation`: the augmentation, a morphism of `U(L)`-modules from
-  the term of degree zero onto `L(lam)`, with
-  `TauCeti.IsDominantIntegral.bggAugmentation_hom_apply`. Here `L(lam)` is a `U(L)`-module through
-  `TauCeti.UniversalEnvelopingAlgebra.asModule`.
+* {forward}`TauCeti.bggDifferential`: the differential.
+* {forward}`TauCeti.IsDominantIntegral.bggComplex`: the complex, as a chain complex of
+  $`U(L)`-modules, with its terms and differentials
+  {forward}`TauCeti.IsDominantIntegral.bggComplex_X` and
+  {forward}`TauCeti.IsDominantIntegral.bggComplex_d`.
+* {forward}`TauCeti.IsDominantIntegral.bggAugmentation`: the augmentation, a morphism of
+  $`U(L)`-modules from the term of degree zero onto $`L(\mathrm{lam})`, with
+  {forward}`TauCeti.IsDominantIntegral.bggAugmentation_hom_apply`. Here $`L(\mathrm{lam})` is a
+  $`U(L)`-module through {name}`TauCeti.UniversalEnvelopingAlgebra.asModule`.
 
 ## Main results
 
-* `TauCeti.IsDominantIntegral.bggDifferential_comp_bggDifferential`: the differential squares to
-  zero.
-* `TauCeti.IsDominantIntegral.bggComplex_d_comp_bggAugmentation`,
-  `TauCeti.IsDominantIntegral.exact_bggComplex_d_bggAugmentation` and
-  `TauCeti.IsDominantIntegral.surjective_bggAugmentation`: **the augmented complex is exact in
-  degree zero**.
-* `TauCeti.IsDominantIntegral.isHighestWeightVector_bggAugmentation_hom_lof_vermaGenerator`: the
-  augmentation sends the generator to a highest weight vector.
-* `TauCeti.IsDominantIntegral.component_comp_bggDifferential_comp_lof_ne_zero_iff` and
-  `TauCeti.exists_component_bggDifferential_lof_eq_mul`: **the components of the differential**.
-* `TauCeti.exists_dotHom_component_bggDifferential_zero_lof_eq_smul`: along a simple root, the
-  component into degree zero, followed by the embedding of `M(1·lam)` in `M(lam)`, is a nonzero
-  multiple of `TauCeti.simpleRootVermaHom`.
-* `TauCeti.IsDominantIntegral.injective_bggDifferential_zero_of_subsingleton`: **the resolution in
-  rank one**.
+* {forward}`TauCeti.IsDominantIntegral.bggDifferential_comp_bggDifferential`: the differential
+  squares to zero.
+* {forward}`TauCeti.IsDominantIntegral.bggComplex_d_comp_bggAugmentation`,
+  {forward}`TauCeti.IsDominantIntegral.exact_bggComplex_d_bggAugmentation` and
+  {forward}`TauCeti.IsDominantIntegral.surjective_bggAugmentation`: *the augmented complex is exact
+  in degree zero*.
+* {forward}`TauCeti.IsDominantIntegral.isHighestWeightVector_bggAugmentation_hom_lof_vermaGenerator`:
+  the augmentation sends the generator to a highest weight vector.
+* {forward}`TauCeti.IsDominantIntegral.component_comp_bggDifferential_comp_lof_ne_zero_iff` and
+  {forward}`TauCeti.exists_component_bggDifferential_lof_eq_mul`: *the components of the
+  differential*.
+* {forward}`TauCeti.exists_dotHom_component_bggDifferential_zero_lof_eq_smul`: along a simple root,
+  the component into degree zero, followed by the embedding of $`M(1 \cdot \mathrm{lam})` in
+  $`M(\mathrm{lam})`, is a nonzero multiple of {name}`TauCeti.simpleRootVermaHom`.
+* {forward}`TauCeti.IsDominantIntegral.injective_bggDifferential_zero_of_subsingleton`: *the
+  resolution in rank one*.
 
 ## References
 
 * J. Bernstein, I. M. Gelfand and S. I. Gelfand, *Differential operators on the base affine space
-  and a study of 𝔤-modules*, in *Lie Groups and their Representations* (Budapest, 1971), Halsted
+  and a study of 𝔤-modules*, in _Lie Groups and their Representations_ (Budapest, 1971), Halsted
   (1975), 21–64, §10.
-* J. E. Humphreys, *Representations of Semisimple Lie Algebras in the BGG Category `O`*, GSM 94,
+* J. E. Humphreys, _Representations of Semisimple Lie Algebras in the BGG Category $`O`_, GSM 94,
   §§6.1–6.3.
-* O. T. R. Jones, *An analogue of the BGG resolution for locally analytic principal series*,
+* O. T. R. Jones, _An analogue of the BGG resolution for locally analytic principal series_,
   J. Number Theory 131 (2011), 1616–1640, §5, display (4).
 -/
 
@@ -96,12 +107,14 @@ variable {K : Type u} {L : Type v} [Field K] [CharZero K] [LieRing L] [LieAlgebr
 
 local notation "U" => _root_.UniversalEnvelopingAlgebra K L
 
-/-- **The differential of the Bernstein–Gelfand–Gelfand complex**, from the direct sum of the
-Verma modules `M(w·lam)` over the elements `w` of length `i + 1` of the Weyl group to the direct sum
-over those of length `i`, for signs `ε`: the differential `CoxeterSystem.bruhatDifferential` of the
-Verma modules `M(w·lam)` with the transition maps. Its component `M(w·lam) → M(u·lam)` is `ε u w`
-times the transition map `TauCeti.VermaModule.dotTransition` when `u ≤ w` in the Bruhat order, and
-zero otherwise. -/
+/-- *The differential of the Bernstein–Gelfand–Gelfand complex*, from the direct sum of the Verma
+modules $`M(w \cdot \mathrm{lam})` over the elements $`w` of length $`i + 1` of the Weyl group to
+the direct sum over those of length {lean}`i`, for signs {lean}`ε`: the differential
+{name}`CoxeterSystem.bruhatDifferential` of the Verma modules $`M(w \cdot \mathrm{lam})` with the
+transition maps. Its component $`M(w \cdot \mathrm{lam}) \to M(u \cdot \mathrm{lam})` is
+$`\varepsilon u w` times the transition map {name}`TauCeti.VermaModule.dotTransition` when
+$`u \le w` in the Bruhat order, and zero otherwise.
+-/
 noncomputable def bggDifferential
     (ε : (IsKilling.rootSystem H).weylGroup → (IsKilling.rootSystem H).weylGroup → ℤˣ) (i : ℕ) :
     (⨁ w : {w // (weylCoxeterSystem (IsKilling.rootSystem H) b).length w = i + 1},
@@ -114,7 +127,7 @@ noncomputable def bggDifferential
 
 variable {b lam}
 
-/-- **The BGG complex is a complex**: for `lam` dominant integral and balanced signs, two
+/-- *The BGG complex is a complex*: for {lean}`lam` dominant integral and balanced signs, two
 consecutive differentials compose to zero. -/
 theorem IsDominantIntegral.bggDifferential_comp_bggDifferential (hlam : IsDominantIntegral b lam)
     {ε : (IsKilling.rootSystem H).weylGroup → (IsKilling.rootSystem H).weylGroup → ℤˣ}
@@ -126,9 +139,10 @@ theorem IsDominantIntegral.bggDifferential_comp_bggDifferential (hlam : IsDomina
       simpa only [LinearMap.comp_apply, coe_lieModuleHomEquiv, LieModuleHom.comp_apply] using
         DFunLike.congr_fun (hlam.dotTransition_comp_dotTransition huv hvw) x) i
 
-/-- **The Bernstein–Gelfand–Gelfand complex** of `U(L)`-modules, for `lam` dominant integral and
-balanced signs `ε`: in degree `i` the direct sum of the Verma modules `M(w·lam)` over the elements
-`w` of length `i` of the Weyl group, with the differential `TauCeti.bggDifferential`. -/
+/-- *The Bernstein–Gelfand–Gelfand complex* of $`U(L)`-modules, for {lean}`lam` dominant integral
+and balanced signs {lean}`ε`: in degree $`i` the direct sum of the Verma modules
+$`M(w \cdot \mathrm{lam})` over the elements $`w` of length $`i` of the Weyl group, with the
+differential {name}`TauCeti.bggDifferential`. -/
 noncomputable def IsDominantIntegral.bggComplex (hlam : IsDominantIntegral b lam)
     {ε : (IsKilling.rootSystem H).weylGroup → (IsKilling.rootSystem H).weylGroup → ℤˣ}
     (hε : (weylCoxeterSystem (IsKilling.rootSystem H) b).IsBalancedSign ε) :
@@ -140,8 +154,8 @@ noncomputable def IsDominantIntegral.bggComplex (hlam : IsDominantIntegral b lam
       rw [← ModuleCat.ofHom_comp, hlam.bggDifferential_comp_bggDifferential hε,
         ModuleCat.ofHom_zero]
 
-/-- The term of degree `i` of the BGG complex is the direct sum of the Verma modules `M(w·lam)` over
-the elements `w` of length `i` of the Weyl group. -/
+/-- The term of degree {lean}`i` of the BGG complex is the direct sum of the Verma modules
+$`M(w \cdot \mathrm{lam})` over the elements $`w` of length {lean}`i` of the Weyl group. -/
 @[simp]
 theorem IsDominantIntegral.bggComplex_X (hlam : IsDominantIntegral b lam)
     {ε : (IsKilling.rootSystem H).weylGroup → (IsKilling.rootSystem H).weylGroup → ℤˣ}
@@ -151,8 +165,8 @@ theorem IsDominantIntegral.bggComplex_X (hlam : IsDominantIntegral b lam)
         VermaModule b (dotAction (IsKilling.rootSystem H) b w lam)) := by
   rw [bggComplex, ChainComplex.of_X]
 
-/-- The differential of the BGG complex out of degree `i + 1` is `TauCeti.bggDifferential`, between
-the direct sums of `TauCeti.IsDominantIntegral.bggComplex_X`. -/
+/-- The differential of the BGG complex out of degree $`i + 1` is {name}`TauCeti.bggDifferential`,
+between the direct sums of {name}`TauCeti.IsDominantIntegral.bggComplex_X`. -/
 theorem IsDominantIntegral.bggComplex_d (hlam : IsDominantIntegral b lam)
     {ε : (IsKilling.rootSystem H).weylGroup → (IsKilling.rootSystem H).weylGroup → ℤˣ}
     (hε : (weylCoxeterSystem (IsKilling.rootSystem H) b).IsBalancedSign ε) (i : ℕ) :
@@ -166,8 +180,8 @@ section Lof
 variable [DecidableEq (IsKilling.rootSystem H).weylGroup]
   {ε : (IsKilling.rootSystem H).weylGroup → (IsKilling.rootSystem H).weylGroup → ℤˣ}
 
-/-- The differential of the BGG complex on the summand `M(w·lam)`: the sum over the elements `u ≤ w`
-one shorter than `w` of `ε u w` times the transition map. -/
+/-- The differential of the BGG complex on the summand $`M(w \cdot \mathrm{lam})`: the sum over the
+elements $`u \le w` one shorter than {lean}`w` of $`\varepsilon u w` times the transition map. -/
 @[simp]
 theorem bggDifferential_lof {i : ℕ}
     (w : {w // (weylCoxeterSystem (IsKilling.rootSystem H) b).length w = i + 1})
@@ -181,8 +195,8 @@ theorem bggDifferential_lof {i : ℕ}
   rw [bggDifferential, CoxeterSystem.bruhatDifferential_lof]
   simp only [coe_lieModuleHomEquiv]
 
-/-- The differential of the BGG complex in degree zero sends `x ∈ M(w·lam)` to `ε 1 w` times its
-image in `M(1·lam)`. -/
+/-- The differential of the BGG complex in degree zero sends $`x \in M(w \cdot \mathrm{lam})` to
+{lean}`ε 1 w` times its image in $`M(1 \cdot \mathrm{lam})`. -/
 theorem bggDifferential_zero_lof
     (w : {w // (weylCoxeterSystem (IsKilling.rootSystem H) b).length w = 0 + 1})
     (x : VermaModule b (dotAction (IsKilling.rootSystem H) b w lam)) :
@@ -193,8 +207,8 @@ theorem bggDifferential_zero_lof
         ⟨1, CoxeterSystem.length_one _⟩ (dotTransition b lam 1 w x) := by
   rw [bggDifferential_lof, CoxeterSystem.bruhatLevel_zero, Finset.sum_singleton]
 
-/-- The component `M(w·lam) → M(u·lam)` of the BGG differential is `ε u w` times the transition map
-if `u ≤ w` in the Bruhat order, and zero otherwise. -/
+/-- The component $`M(w \cdot \mathrm{lam}) \to M(u \cdot \mathrm{lam})` of the BGG differential is
+{lean}`ε u w` times the transition map if $`u \le w` in the Bruhat order, and zero otherwise. -/
 theorem component_bggDifferential_lof {i : ℕ}
     (u : {u // (weylCoxeterSystem (IsKilling.rootSystem H) b).length u = i})
     (w : {w // (weylCoxeterSystem (IsKilling.rootSystem H) b).length w = i + 1})
@@ -216,10 +230,13 @@ end Lof
 
 section Components
 
-/-- **The components of the BGG differential are right multiplications in `U(n⁻)`.** Under the
-identifications of `M(w·lam)` and `M(u·lam)` with `U(n⁻)`, the component `M(w·lam) → M(u·lam)` of
-the BGG differential is right multiplication by an element `a` of `U(n⁻)` of weight
-`w·lam - u·lam`: `⁅ι x, a⁆ = (w·lam - u·lam)(x) a` in `U(L)` for `x` in the Cartan subalgebra. -/
+/-- *The components of the BGG differential are right multiplications in $`U(n^-)`.* Under the
+identifications of $`M(w \cdot \mathrm{lam})` and $`M(u \cdot \mathrm{lam})` with $`U(n^-)`, the
+component $`M(w \cdot \mathrm{lam}) \to M(u \cdot \mathrm{lam})` of the BGG differential is right
+multiplication by an element $`a` of $`U(n^-)` of weight
+$`w \cdot \mathrm{lam} - u \cdot \mathrm{lam}`:
+$`[\iota(x), a] = (w \cdot \mathrm{lam} - u \cdot \mathrm{lam})(x)\, a` in $`U(L)` for $`x` in the
+Cartan subalgebra. -/
 theorem exists_component_bggDifferential_lof_eq_mul [DecidableEq (IsKilling.rootSystem H).weylGroup]
     (ε : (IsKilling.rootSystem H).weylGroup → (IsKilling.rootSystem H).weylGroup → ℤˣ) {i : ℕ}
     (u : {u // (weylCoxeterSystem (IsKilling.rootSystem H) b).length u = i})
@@ -249,9 +266,10 @@ theorem exists_component_bggDifferential_lof_eq_mul [DecidableEq (IsKilling.root
     ψ.lie_ι_map_symm_universalEnvelopingEquivVermaModule, fun y ↦ ?_⟩
   rw [hψ, LieModuleHom.apply_universalEnvelopingEquivVermaModule]
 
-/-- **The nonzero components of the BGG differential.** For `lam` dominant integral, the component
-`M(w·lam) → M(u·lam)` of the BGG differential, between elements of lengths `i + 1` and `i`, is
-nonzero exactly when `w = s_β u` for a positive root `β`. -/
+/-- *The nonzero components of the BGG differential.* For {lean}`lam` dominant integral, the
+component $`M(w \cdot \mathrm{lam}) \to M(u \cdot \mathrm{lam})` of the BGG differential, between
+elements of lengths $`i + 1` and {lean}`i`, is nonzero exactly when $`w = s_{\beta} u` for a
+positive root $`\beta`. -/
 theorem IsDominantIntegral.component_comp_bggDifferential_comp_lof_ne_zero_iff
     (hlam : IsDominantIntegral b lam) [DecidableEq (IsKilling.rootSystem H).weylGroup]
     (ε : (IsKilling.rootSystem H).weylGroup → (IsKilling.rootSystem H).weylGroup → ℤˣ) {i : ℕ}
@@ -286,8 +304,8 @@ section Augmentation
 
 variable (b lam) in
 /-- The augmentation on the direct sum underlying the term of degree zero: the projection onto the
-summand `M(1·lam)`, followed by the chosen embedding in `M(lam)` and the projection onto `L(lam)`,
-a map of Lie modules read as a `U(L)`-linear map. -/
+summand $`M(1 \cdot \mathrm{lam})`, followed by the chosen embedding in $`M(\mathrm{lam})` and the
+projection onto $`L(\mathrm{lam})`, a map of Lie modules read as a $`U(L)`-linear map. -/
 private noncomputable def bggAugmentationAux :
     (⨁ u : {u // (weylCoxeterSystem (IsKilling.rootSystem H) b).length u = 0},
       VermaModule b (dotAction (IsKilling.rootSystem H) b u lam)) →ₗ[U]
@@ -305,8 +323,9 @@ private theorem bggAugmentationAux_apply
       (DirectSum.component U _ _ ⟨1, CoxeterSystem.length_one _⟩ y)) := by
   rw [bggAugmentationAux, LinearMap.comp_apply, coe_lieModuleHomEquiv, LieModuleHom.comp_apply]
 
-/-- On the summand `M(w·lam)` in degree one, the BGG differential followed by the embedding of
-`M(1·lam)` in `M(lam)` is `ε 1 w` times the embedding of `M(w·lam)`. -/
+/-- On the summand $`M(w \cdot \mathrm{lam})` in degree one, the BGG differential followed by the
+embedding of $`M(1 \cdot \mathrm{lam})` in $`M(\mathrm{lam})` is {lean}`ε 1 w` times the embedding
+of $`M(w \cdot \mathrm{lam})`. -/
 theorem dotHom_component_bggDifferential_zero_lof
     [DecidableEq (IsKilling.rootSystem H).weylGroup]
     {ε : (IsKilling.rootSystem H).weylGroup → (IsKilling.rootSystem H).weylGroup → ℤˣ}
@@ -318,9 +337,10 @@ theorem dotHom_component_bggDifferential_zero_lof
   rw [bggDifferential_zero_lof, map_zsmul, DirectSum.component.lof_self, map_zsmul,
     dotHom_one_dotTransition_apply]
 
-/-- Along a simple root `αᵢ` on whose coroot `lam` takes a natural number value, the component
-`M(sᵢ·lam) → M(1·lam)` of the BGG differential, followed by the embedding of `M(1·lam)` in `M(lam)`,
-is a nonzero multiple of the map `TauCeti.simpleRootVermaHom` built from any nonzero `f`. -/
+/-- Along a simple root $`\alpha_i` on whose coroot {lean}`lam` takes a natural number value, the
+component $`M(s_i \cdot \mathrm{lam}) \to M(1 \cdot \mathrm{lam})` of the BGG differential, followed
+by the embedding of $`M(1 \cdot \mathrm{lam})` in $`M(\mathrm{lam})`, is a nonzero multiple of the
+map {name}`TauCeti.simpleRootVermaHom` built from any nonzero {lean}`f`. -/
 theorem exists_dotHom_component_bggDifferential_zero_lof_eq_smul
     [DecidableEq (IsKilling.rootSystem H).weylGroup] {i : H.root} (hi : i ∈ b.support) {n : ℕ}
     (hn : lam ((IsKilling.rootSystem H).coroot i) = (n : K)) {f : L}
@@ -374,22 +394,24 @@ private theorem exact_bggDifferential_bggAugmentationAux (hlam : IsDominantInteg
       exact zsmul_mem (LieSubmodule.mem_iSup_of_mem w ((LieModuleHom.mem_range _ _).mpr ⟨x, rfl⟩)) _
     | add z z' hz hz' => rw [map_add, map_add, map_add]; exact add_mem hz hz'
 
-/-- **The augmentation of the BGG complex**, from its term of degree zero onto the irreducible
-quotient `L(lam)` of `M(lam)`, as a morphism of `U(L)`-modules. The identity is the only element of
-length zero of the Weyl group, and on the summand `M(1·lam)` the augmentation is the chosen
-embedding in `M(lam)` followed by the projection `M(lam) → L(lam)`
-(`TauCeti.IsDominantIntegral.bggAugmentation_hom_lof`). As for the differential, this map of Lie
-modules is read as a `U(L)`-linear map through
-`TauCeti.UniversalEnvelopingAlgebra.lieModuleHomEquiv`. -/
+/-- *The augmentation of the BGG complex*, from its term of degree zero onto the irreducible
+quotient $`L(\mathrm{lam})` of $`M(\mathrm{lam})`, as a morphism of $`U(L)`-modules. The identity is
+the only element of length zero of the Weyl group, and on the summand $`M(1 \cdot \mathrm{lam})` the
+augmentation is the chosen embedding in $`M(\mathrm{lam})` followed by the projection
+$`M(\mathrm{lam}) \to L(\mathrm{lam})`
+({forward}`TauCeti.IsDominantIntegral.bggAugmentation_hom_lof`). As for the differential, this map
+of Lie modules is read as a $`U(L)`-linear map through
+{name}`TauCeti.UniversalEnvelopingAlgebra.lieModuleHomEquiv`. -/
 noncomputable def IsDominantIntegral.bggAugmentation (hlam : IsDominantIntegral b lam)
     {ε : (IsKilling.rootSystem H).weylGroup → (IsKilling.rootSystem H).weylGroup → ℤˣ}
     (hε : (weylCoxeterSystem (IsKilling.rootSystem H) b).IsBalancedSign ε) :
     (hlam.bggComplex hε).X 0 ⟶ ModuleCat.of U (irreducibleQuotient b lam) :=
   eqToHom (hlam.bggComplex_X hε 0) ≫ ModuleCat.ofHom (bggAugmentationAux b lam)
 
-/-- The augmentation of the BGG complex on an element `y` of its term of degree zero, read in the
-direct sum of `TauCeti.IsDominantIntegral.bggComplex_X`: the component of `y` in `M(1·lam)`,
-followed by the chosen embedding in `M(lam)` and the projection `M(lam) → L(lam)`. -/
+/-- The augmentation of the BGG complex on an element {lean}`y` of its term of degree zero, read in
+the direct sum of {name}`TauCeti.IsDominantIntegral.bggComplex_X`: the component of {lean}`y` in
+$`M(1 \cdot \mathrm{lam})`, followed by the chosen embedding in $`M(\mathrm{lam})` and the
+projection $`M(\mathrm{lam}) \to L(\mathrm{lam})`. -/
 theorem IsDominantIntegral.bggAugmentation_hom_apply (hlam : IsDominantIntegral b lam)
     {ε : (IsKilling.rootSystem H).weylGroup → (IsKilling.rootSystem H).weylGroup → ℤˣ}
     (hε : (weylCoxeterSystem (IsKilling.rootSystem H) b).IsBalancedSign ε)
@@ -400,8 +422,9 @@ theorem IsDominantIntegral.bggAugmentation_hom_apply (hlam : IsDominantIntegral 
   rw [bggAugmentation, ModuleCat.hom_comp, ModuleCat.hom_ofHom, LinearMap.comp_apply,
     bggAugmentationAux_apply]
 
-/-- The augmentation of the BGG complex on the summand `M(1·lam)` of its term of degree zero: the
-chosen embedding in `M(lam)` followed by the projection `M(lam) → L(lam)`. -/
+/-- The augmentation of the BGG complex on the summand $`M(1 \cdot \mathrm{lam})` of its term of
+degree zero: the chosen embedding in $`M(\mathrm{lam})` followed by the projection
+$`M(\mathrm{lam}) \to L(\mathrm{lam})`. -/
 @[simp]
 theorem IsDominantIntegral.bggAugmentation_hom_lof (hlam : IsDominantIntegral b lam)
     {ε : (IsKilling.rootSystem H).weylGroup → (IsKilling.rootSystem H).weylGroup → ℤˣ}
@@ -419,10 +442,11 @@ theorem IsDominantIntegral.bggAugmentation_hom_lof (hlam : IsDominantIntegral b 
     eqToHom_trans, eqToHom_refl, ModuleCat.hom_id, LinearMap.id_apply,
     DirectSum.component.lof_self]
 
-/-- **The augmented BGG complex is exact in degree zero**: for `lam` dominant integral, the kernel
-of the augmentation onto `L(lam)` is the image of the differential out of degree one. With the
-surjectivity of the augmentation (`TauCeti.IsDominantIntegral.surjective_bggAugmentation`), the
-augmentation identifies the homology of the complex in degree zero with `L(lam)`. -/
+/-- *The augmented BGG complex is exact in degree zero*: for {lean}`lam` dominant integral, the
+kernel of the augmentation onto $`L(\mathrm{lam})` is the image of the differential out of degree
+one. With the surjectivity of the augmentation
+({forward}`TauCeti.IsDominantIntegral.surjective_bggAugmentation`), the augmentation identifies the
+homology of the complex in degree zero with $`L(\mathrm{lam})`. -/
 theorem IsDominantIntegral.exact_bggComplex_d_bggAugmentation (hlam : IsDominantIntegral b lam)
     {ε : (IsKilling.rootSystem H).weylGroup → (IsKilling.rootSystem H).weylGroup → ℤˣ}
     (hε : (weylCoxeterSystem (IsKilling.rootSystem H) b).IsBalancedSign ε) :
@@ -443,8 +467,9 @@ theorem IsDominantIntegral.exact_bggComplex_d_bggAugmentation (hlam : IsDominant
   rw [hd, ha, LinearEquiv.conj_symm_exact_iff_exact, LinearEquiv.precomp_exact_iff_exact]
   exact exact_bggDifferential_bggAugmentationAux hlam ε
 
-/-- The augmentation of the BGG complex vanishes on the image of the differential out of degree
-one, so that the augmented complex `ChainComplex.augment` can be formed. -/
+/-- The augmentation of the BGG complex vanishes on the image of the differential out of degree one,
+so that the augmented complex
+{name (scope := "Mathlib.Algebra.Homology.Augment")}`ChainComplex.augment` can be formed. -/
 @[reassoc (attr := simp)]
 theorem IsDominantIntegral.bggComplex_d_comp_bggAugmentation (hlam : IsDominantIntegral b lam)
     {ε : (IsKilling.rootSystem H).weylGroup → (IsKilling.rootSystem H).weylGroup → ℤˣ}
@@ -465,8 +490,9 @@ theorem IsDominantIntegral.surjective_bggAugmentation (hlam : IsDominantIntegral
   obtain ⟨x, rfl⟩ := (bijective_dotHom_one b lam).2 m
   exact ⟨_, hlam.bggAugmentation_hom_lof hε x⟩
 
-/-- The augmentation of the BGG complex sends the generator of the summand `M(1·lam)` of its term
-of degree zero to a highest weight vector of `L(lam)`. -/
+/-- The augmentation of the BGG complex sends the generator of the summand
+$`M(1 \cdot \mathrm{lam})` of its term of degree zero to a highest weight vector of
+$`L(\mathrm{lam})`. -/
 theorem IsDominantIntegral.isHighestWeightVector_bggAugmentation_hom_lof_vermaGenerator
     (hlam : IsDominantIntegral b lam)
     {ε : (IsKilling.rootSystem H).weylGroup → (IsKilling.rootSystem H).weylGroup → ℤˣ}
@@ -485,14 +511,15 @@ end Augmentation
 
 /-! ### Rank one -/
 
-/-- **The BGG resolution in rank one.** If the base has at most one simple root and `lam` is
+/-- *The BGG resolution in rank one.* If the base has at most one simple root and {lean}`lam` is
 dominant integral, the BGG differential out of degree one is injective. Every element of the Weyl
-group then has length at most one (`CoxeterSystem.length_le_one_of_subsingleton`), so the complex
-vanishes in degrees two and above. For a simple root `αᵢ`, the reflection `sᵢ` is the only element
-of length one (`CoxeterSystem.length_eq_one_iff_of_subsingleton` and
-`TauCeti.weylCoxeterSystem_simple`), so the term of degree one is the single summand `M(sᵢ·lam)`.
-With the exactness of the augmented complex in degree zero, the augmented complex is then the exact
-sequence `0 → M(sᵢ·lam) → M(1·lam) → L(lam) → 0`. -/
+group then has length at most one ({name}`CoxeterSystem.length_le_one_of_subsingleton`), so the
+complex vanishes in degrees two and above. For a simple root $`\alpha_i`, the reflection $`s_i` is
+the only element of length one ({name}`CoxeterSystem.length_eq_one_iff_of_subsingleton` and
+{name}`TauCeti.weylCoxeterSystem_simple`), so the term of degree one is the single summand
+$`M(s_i \cdot \mathrm{lam})`. With the exactness of the augmented complex in degree zero, the
+augmented complex is then the exact sequence
+$`0 \to M(s_i \cdot \mathrm{lam}) \to M(1 \cdot \mathrm{lam}) \to L(\mathrm{lam}) \to 0`. -/
 theorem IsDominantIntegral.injective_bggDifferential_zero_of_subsingleton [Subsingleton b.support]
     (hlam : IsDominantIntegral b lam)
     (ε : (IsKilling.rootSystem H).weylGroup → (IsKilling.rootSystem H).weylGroup → ℤˣ) :

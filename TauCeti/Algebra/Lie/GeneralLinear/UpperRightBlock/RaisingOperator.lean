@@ -8,55 +8,63 @@ module
 public import TauCeti.Algebra.Lie.GeneralLinear.UpperRightBlock.Basic
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Abelian
 public import TauCeti.LinearAlgebra.Matrix.MvPolynomial.LeadingMinor.DiagonalBlocks
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebraic raising operators from leading principal minors
 
-Let `a` and `b` be finite linearly ordered index types and `n = a ⊕ b`. The upper right block
-`𝔭⁺ = TauCeti.upperRightBlockSubalgebra R n n` of `gl (n ⊕ n) R` is the holomorphic tangent space
-of the unitary group `U(n, n)`; it is abelian, so its enveloping algebra `U(𝔭⁺)` is its symmetric
-algebra, the polynomial algebra on the matrix units `E_{ij}` of `𝔭⁺ ≅ Matrix n n R`
-(`TauCeti.UniversalEnvelopingAlgebra.mvPolynomialEquiv` for the basis
-`TauCeti.upperRightBlockBasis`). Under this identification a polynomial on `n × n` matrices
-becomes an element of `U(𝔭⁺)`: a holomorphic differential operator, acting by right
-differentiation on functions on the group.
+Let $`a` and $`b` be finite linearly ordered index types and $`n = a \oplus b`. The upper right
+block $`\mathfrak{p}^+ =` {name}`TauCeti.upperRightBlockSubalgebra` applied to $`R`, $`n`, $`n` of
+$`gl (n \oplus n) R` is the holomorphic tangent space of the unitary group $`U(n, n)`; it is
+abelian, so its enveloping algebra $`U(\mathfrak{p}^+)` is its symmetric algebra, the polynomial
+algebra on the matrix units $`E_{ij}` of $`\mathfrak{p}^+ \cong \operatorname{Matrix}(n, n, R)`
+({name}`TauCeti.UniversalEnvelopingAlgebra.mvPolynomialEquiv` for the basis
+{name}`TauCeti.upperRightBlockBasis`). Under this identification a polynomial on $`n \times n`
+matrices becomes an element of $`U(\mathfrak{p}^+)`: a holomorphic differential operator, acting by
+right differentiation on functions on the group.
 
-For partitions `r₁ ≥ ⋯ ≥ r_a` and `s₁ ≥ ⋯ ≥ s_b`, Eischen, Harris, Li and Skinner apply the operator
-attached to the product of leading principal minors of the two diagonal blocks of `n × n`,
+For partitions $`r_1 \ge \cdots \ge r_a` and $`s_1 \ge \cdots \ge s_b`, Eischen, Harris, Li and
+Skinner apply the operator attached to the product of leading principal minors of the two diagonal
+blocks of $`n \times n`,
 
-`p_{r,s} = ∏ᵢ Δᵢ ^ (rᵢ - rᵢ₊₁) ∏ⱼ Δ'ⱼ ^ (sⱼ - sⱼ₊₁)`
+$`p_{r,s} = \prod_i \Delta_i^{r_i - r_{i+1}} \prod_j {\Delta'_j}^{s_j - s_{j+1}}`
 
-(`TauCeti.diagonalBlocksLeadingMinorProd` with exponents `TauCeti.leadingMinorExponent r` and
-`TauCeti.leadingMinorExponent s`; the minors `Δ'ⱼ` are leading for the chosen order on `b`, so
-the trailing minors of the lower right block are those of the dual order), to the scalar
-holomorphic generator of a holomorphic discrete
-series of `U(n, n)`, to reach the highest weight vectors of its branching to `U(a, b) × U(b, a)`.
-This file defines that operator, `TauCeti.leadingMinorRaisingOperator R r s`, and proves its
-algebraic properties: its symbol is `p_{r,s}`, it is multiplicative in the partitions, and it has
-PBW degree exactly `∑ᵢ rᵢ + ∑ⱼ sⱼ`. The symbol has integer coefficients
-(`TauCeti.map_diagonalBlocksLeadingMinorProd`): it is the image of the polynomial over `ℤ`, so the
-operator is defined uniformly over every commutative coefficient ring.
+({name}`TauCeti.diagonalBlocksLeadingMinorProd` with exponents {name}`TauCeti.leadingMinorExponent`
+applied to $`r` and {name}`TauCeti.leadingMinorExponent` applied to $`s`; the minors $`\Delta'_j`
+are leading for the chosen order on $`b`, so the trailing minors of the lower right block are those
+of the dual order), to the scalar holomorphic generator of a holomorphic discrete series of
+$`U(n, n)`, to reach the highest weight vectors of its branching to $`U(a, b) \times U(b, a)`. This
+file defines that operator, {forward_lean}`TauCeti.leadingMinorRaisingOperator R r s`, and proves
+its algebraic properties: its symbol is $`p_{r,s}`, it is multiplicative in the partitions, and
+it has PBW degree exactly $`\sum_i r_i + \sum_j s_j`. The symbol has integer coefficients
+({name}`TauCeti.map_diagonalBlocksLeadingMinorProd`): it is the image of the polynomial over
+$`\mathbb{Z}`, so the operator is defined uniformly over every commutative coefficient ring.
 
 ## Main definitions
 
-* `TauCeti.leadingMinorRaisingOperator R r s`: the element of the enveloping algebra of the upper
-  right block attached to the product of leading principal minors of the two diagonal blocks.
+* {forward}`TauCeti.leadingMinorRaisingOperator` applied to $`R`, $`r` and $`s`: the element of the
+  enveloping algebra of the upper right block attached to the product of leading principal minors of
+  the two diagonal blocks.
 
 ## Main results
 
-* `TauCeti.mvPolynomialEquiv_symm_leadingMinorRaisingOperator`: its symbol is the product of
-  leading principal minors `p_{r,s}`, so the operator and its symbol determine each other.
-* `TauCeti.leadingMinorRaisingOperator_zero` and `TauCeti.leadingMinorRaisingOperator_add`: it is
-  `1` for the zero partitions and multiplicative in the partitions.
-* `TauCeti.leadingMinorRaisingOperator_mem_pbwFiltration` and
-  `TauCeti.leadingMinorRaisingOperator_notMem_pbwFiltrationPrevious`: its PBW degree is exactly the
-  sum of all the parts of `r` and `s`.
-* `TauCeti.leadingMinorRaisingOperator_one_zero`: for the partition of `a` with all parts `1` and
-  the zero partition of `b` it is the determinant of the generators in the upper left block.
+* {forward}`TauCeti.mvPolynomialEquiv_symm_leadingMinorRaisingOperator`: its symbol is the product
+  of leading principal minors $`p_{r,s}`, so the operator and its symbol determine each other.
+* {forward}`TauCeti.leadingMinorRaisingOperator_zero` and
+  {forward}`TauCeti.leadingMinorRaisingOperator_add`: it is $`1` for the zero partitions and
+  multiplicative in the partitions.
+* {forward}`TauCeti.leadingMinorRaisingOperator_mem_pbwFiltration` and
+  {forward}`TauCeti.leadingMinorRaisingOperator_notMem_pbwFiltrationPrevious`: its PBW degree is
+  exactly the sum of all the parts of $`r` and $`s`.
+* {forward}`TauCeti.leadingMinorRaisingOperator_one_zero`: for the partition of $`a` with all parts
+  $`1` and the zero partition of $`b` it is the determinant of the generators in the upper left
+  block.
 
 ## References
 
-* E. Eischen, M. Harris, J.-S. Li and C. Skinner, *p-adic L-functions for unitary groups*,
+* E. Eischen, M. Harris, J.-S. Li and C. Skinner, _p-adic L-functions for unitary groups_,
   Forum Math. Pi 8 (2020), §§4.4.5–4.4.9, (98)–(100).
 -/
 
@@ -69,17 +77,18 @@ open MvPolynomial
 variable (R : Type*) [CommRing R] {a b : Type*} [Fintype a] [LinearOrder a] [Fintype b]
   [LinearOrder b]
 
-/-- The **algebraic raising operator** attached to partitions `r` of `a` and `s` of `b`: the
-element of the enveloping algebra of the upper right block `𝔭⁺ ≅ Matrix (a ⊕ b) (a ⊕ b) R` of
-`gl ((a ⊕ b) ⊕ (a ⊕ b)) R` whose symbol, under the identification of `U(𝔭⁺)` with polynomials in
-the matrix units, is the product of leading principal minors of the two diagonal blocks
-`∏ᵢ Δᵢ ^ (rᵢ - rᵢ₊₁) ∏ⱼ Δ'ⱼ ^ (sⱼ - sⱼ₊₁)`. -/
+/-- The *algebraic raising operator* attached to partitions {lean}`r` of {lean}`a` and {lean}`s` of
+{lean}`b`: the element of the enveloping algebra of the upper right block $`\mathfrak{p}^+ \cong`
+{lean}`Matrix (a ⊕ b) (a ⊕ b) R` of $`gl ((a \oplus b) \oplus (a \oplus b)) R` whose symbol, under
+the identification of $`U(\mathfrak{p}^+)` with polynomials in the matrix units, is the product of
+leading principal minors of the two diagonal blocks
+$`\prod_i \Delta_i^{r_i - r_{i+1}} \prod_j {\Delta'_j}^{s_j - s_{j+1}}`. -/
 noncomputable def leadingMinorRaisingOperator (r : a → ℕ) (s : b → ℕ) :
     _root_.UniversalEnvelopingAlgebra R (upperRightBlockSubalgebra R (a ⊕ b) (a ⊕ b)) :=
   UniversalEnvelopingAlgebra.mvPolynomialEquiv R _ (upperRightBlockBasis R (a ⊕ b) (a ⊕ b))
     (diagonalBlocksLeadingMinorProd R (leadingMinorExponent r) (leadingMinorExponent s))
 
-/-- The defining formula of `TauCeti.leadingMinorRaisingOperator`. -/
+/-- The defining formula of {name}`TauCeti.leadingMinorRaisingOperator`. -/
 theorem leadingMinorRaisingOperator_def (r : a → ℕ) (s : b → ℕ) :
     leadingMinorRaisingOperator R r s =
       UniversalEnvelopingAlgebra.mvPolynomialEquiv R _ (upperRightBlockBasis R (a ⊕ b) (a ⊕ b))
@@ -88,10 +97,10 @@ theorem leadingMinorRaisingOperator_def (r : a → ℕ) (s : b → ℕ) :
 
 variable {R}
 
-/-- **The symbol of the raising operator is the product of leading principal minors** of the two
+/-- *The symbol of the raising operator is the product of leading principal minors* of the two
 diagonal blocks: under the identification of the enveloping algebra of the upper right block with
-polynomials in the matrix units, the operator for the partitions `r` and `s` corresponds to
-`∏ᵢ Δᵢ ^ (rᵢ - rᵢ₊₁) ∏ⱼ Δ'ⱼ ^ (sⱼ - sⱼ₊₁)`. -/
+polynomials in the matrix units, the operator for the partitions {lean}`r` and {lean}`s` corresponds
+to $`\prod_i \Delta_i^{r_i - r_{i+1}} \prod_j {\Delta'_j}^{s_j - s_{j+1}}`. -/
 @[simp]
 theorem mvPolynomialEquiv_symm_leadingMinorRaisingOperator (r : a → ℕ) (s : b → ℕ) :
     (UniversalEnvelopingAlgebra.mvPolynomialEquiv R _
@@ -106,8 +115,9 @@ theorem leadingMinorRaisingOperator_zero :
   rw [leadingMinorRaisingOperator_def, leadingMinorExponent_zero, leadingMinorExponent_zero,
     diagonalBlocksLeadingMinorProd_zero, map_one]
 
-/-- **The raising operators are multiplicative in the partitions**: the operator for the sums
-`r + r'` and `s + s'` of partitions is the product of the operators for `r, s` and for `r', s'`. -/
+/-- *The raising operators are multiplicative in the partitions*: the operator for the sums
+$`r + r'` and $`s + s'` of partitions is the product of the operators for $`r, s` and for $`r', s'`.
+-/
 theorem leadingMinorRaisingOperator_add {r r' : a → ℕ} {s s' : b → ℕ} (hr : Antitone r)
     (hr' : Antitone r') (hs : Antitone s) (hs' : Antitone s') :
     leadingMinorRaisingOperator R (r + r') (s + s') =
@@ -116,8 +126,8 @@ theorem leadingMinorRaisingOperator_add {r r' : a → ℕ} {s s' : b → ℕ} (h
     leadingMinorExponent_add hs hs', diagonalBlocksLeadingMinorProd_add, map_mul,
     ← leadingMinorRaisingOperator_def, ← leadingMinorRaisingOperator_def]
 
-/-- The raising operator for partitions `r` and `s` has PBW filtration degree at most the sum of
-all their parts. -/
+/-- The raising operator for partitions {lean}`r` and {lean}`s` has PBW filtration degree at most
+the sum of all their parts. -/
 theorem leadingMinorRaisingOperator_mem_pbwFiltration {r : a → ℕ} {s : b → ℕ} (hr : Antitone r)
     (hs : Antitone s) :
     leadingMinorRaisingOperator R r s ∈
@@ -126,8 +136,9 @@ theorem leadingMinorRaisingOperator_mem_pbwFiltration {r : a → ℕ} {s : b →
   UniversalEnvelopingAlgebra.mvPolynomialEquiv_mem_pbwFiltration R _ _
     (isHomogeneous_diagonalBlocksLeadingMinorProd_leadingMinorExponent hr hs)
 
-/-- **The raising operator for partitions `r` and `s` has PBW degree exactly the sum of all their
-parts**: over a nontrivial ring it does not lie in the preceding step of the PBW filtration. -/
+/-- *The raising operator for partitions {lean}`r` and {lean}`s` has PBW degree exactly the sum of
+all their parts*: over a nontrivial ring it does not lie in the preceding step of the PBW
+filtration. -/
 theorem leadingMinorRaisingOperator_notMem_pbwFiltrationPrevious [Nontrivial R] {r : a → ℕ}
     {s : b → ℕ} (hr : Antitone r) (hs : Antitone s) :
     leadingMinorRaisingOperator R r s ∉
@@ -138,9 +149,9 @@ theorem leadingMinorRaisingOperator_notMem_pbwFiltrationPrevious [Nontrivial R] 
       (isHomogeneous_diagonalBlocksLeadingMinorProd_leadingMinorExponent hr hs)]
   exact diagonalBlocksLeadingMinorProd_ne_zero _ _
 
-/-- For the partition of `a` with all parts `1` and the zero partition of `b`, the raising operator
-is the determinant of the canonical generators `ι E_{ij}`, for `i, j : a`, of the upper left
-`a × a` block of `𝔭⁺`. -/
+/-- For the partition of {lean}`a` with all parts $`1` and the zero partition of {lean}`b`, the
+raising operator is the determinant of the canonical generators $`\iota E_{ij}`, for $`i, j : a`, of
+the upper left $`a \times a` block of $`\mathfrak{p}^+`. -/
 theorem leadingMinorRaisingOperator_one_zero :
     leadingMinorRaisingOperator R (1 : a → ℕ) (0 : b → ℕ) =
       (Matrix.of fun i j : a ↦ _root_.UniversalEnvelopingAlgebra.ι R

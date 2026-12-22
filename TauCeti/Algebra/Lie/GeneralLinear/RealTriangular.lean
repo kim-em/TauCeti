@@ -13,33 +13,39 @@ public import Mathlib.LinearAlgebra.Eigenspace.Charpoly
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.RCLike.Lemmas
 import TauCeti.LinearAlgebra.Charpoly.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complete solvability of the real-diagonal upper-triangular Lie algebra
 
-Upper-triangular matrices over an `RCLike` field whose diagonal entries are real form a real
+Upper-triangular matrices over an {name}`RCLike` field whose diagonal entries are real form a real
 Lie algebra. It is solvable and each adjoint characteristic polynomial splits over the reals.
 Equivalently, every eigenvalue of the complexified real adjoint operator is real.
-The coefficient field may be any `RCLike` field and the index type may be any finite linearly
+The coefficient field may be any {name}`RCLike` field and the index type may be any finite linearly
 ordered type. For any faithful real Lie representation, the same adjoint conclusions hold at
 each vector whose matrix image is upper triangular with real diagonal.
 
 ## Main definitions and results
 
-* `TauCeti.upperTriangularRealDiagonalLieSubalgebra`: the actual real matrix Lie subalgebra.
-* `TauCeti.isSolvable_upperTriangularRealDiagonalLieSubalgebra`: its solvability instance.
-* `LieHom.splits_charpoly_ad_of_isUpperTriangular_of_im_diag_eq_zero`: if `f` is injective and
-  `f X` is upper triangular with real diagonal, the characteristic polynomial of `ad X` splits.
-* `LieHom.im_eq_zero_of_hasEigenvalue_baseChange_ad_of_isUpperTriangular_of_im_diag_eq_zero`:
-  under those same hypotheses at `X`, every eigenvalue of the complexified `ad X` is real.
-* `TauCeti.splits_charpoly_ad_upperTriangularRealDiagonalLieSubalgebra`:
+* {forward}`TauCeti.upperTriangularRealDiagonalLieSubalgebra`: the actual real matrix Lie
+  subalgebra.
+* {forward}`TauCeti.isSolvable_upperTriangularRealDiagonalLieSubalgebra`: its solvability instance.
+* {forward}`LieHom.splits_charpoly_ad_of_isUpperTriangular_of_im_diag_eq_zero`: if $`f` is injective
+  and $`f(X)` is upper triangular with real diagonal, the characteristic polynomial of
+  $`\operatorname{ad}(X)` splits.
+* {forward}`LieHom.im_eq_zero_of_hasEigenvalue_baseChange_ad_of_isUpperTriangular_of_im_diag_eq_zero`:
+  under those same hypotheses at $`X`, every eigenvalue of the complexified $`\operatorname{ad}(X)`
+  is real.
+* {forward}`TauCeti.splits_charpoly_ad_upperTriangularRealDiagonalLieSubalgebra`:
   real splitting for the matrix Lie algebra itself.
-* `TauCeti.im_eq_zero_of_hasEigenvalue_baseChange_ad_upperTriangularRealDiagonalLieSubalgebra`:
+* {forward}`TauCeti.im_eq_zero_of_hasEigenvalue_baseChange_ad_upperTriangularRealDiagonalLieSubalgebra`:
   reality of the complexified adjoint eigenvalues.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, first edition (1996), Chapter I, §5,
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, first edition (1996), Chapter I, §5,
   Corollary 1.30, p.22, for split solvability and real adjoint eigenvalues; p.21 for the
   characteristic-polynomial product on an invariant subspace and its quotient.
 -/
@@ -88,8 +94,8 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {𝕜 : Type*} [RCLike 𝕜]
 
 variable {L : Type*} [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L] [LinearOrder ι]
 
-/-- If `f` is injective and `f X` is upper triangular with real diagonal entries, the
-characteristic polynomial of `ad X` splits over the reals. -/
+/-- If {lean}`f` is injective and {lean}`f X` is upper triangular with real diagonal entries, the
+characteristic polynomial of $`\operatorname{ad}(X)` splits over the reals. -/
 theorem splits_charpoly_ad_of_isUpperTriangular_of_im_diag_eq_zero
     (f : L →ₗ⁅ℝ⁆ Matrix ι ι 𝕜) (hf : Function.Injective f)
     (X : L) (hX : (f X).IsUpperTriangular) (hr : ∀ i, RCLike.im (f X i i) = 0) :
@@ -108,8 +114,8 @@ theorem splits_charpoly_ad_of_isUpperTriangular_of_im_diag_eq_zero
     (LinearMap.charpoly_monic _).ne_zero
     (LinearMap.charpoly_dvd_of_injective_of_comp_eq_comp _ _ _ hj hcomm)
 
-/-- If `f` is injective and `f X` is upper triangular with real diagonal entries, every
-eigenvalue of the complexified real adjoint operator at `X` has zero imaginary part. -/
+/-- If {lean}`f` is injective and {lean}`f X` is upper triangular with real diagonal entries, every
+eigenvalue of the complexified real adjoint operator at {name}`X` has zero imaginary part. -/
 theorem im_eq_zero_of_hasEigenvalue_baseChange_ad_of_isUpperTriangular_of_im_diag_eq_zero
     (f : L →ₗ⁅ℝ⁆ Matrix ι ι 𝕜) (hf : Function.Injective f)
     (X : L) (z : ℂ)

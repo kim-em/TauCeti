@@ -12,66 +12,73 @@ public import TauCeti.Algebra.Lie.InvariantForm.Reflection
 public import TauCeti.Algebra.Lie.InvariantForm.RootPlane.Center
 public import Mathlib.LinearAlgebra.RootSystem.Basic
 import TauCeti.LinearAlgebra.Dual.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The root pairing of a compact Lie algebra
 
-Let `B` be a symmetric positive definite invariant form on a finite-dimensional real Lie algebra
-`L`, the Lie algebra of a compact Lie group for instance, and let
-`L = t + E₁ + ⋯ + E_r` be a root-plane decomposition
-(`TauCeti.IsRootPlaneDecomposition B t α E J`) with nonzero planes and nonzero roots `α_i ∈ t*`:
-every `H ∈ t` acts on `E_i` by `ad H = α_i(H) J_i`. This is the real root decomposition of the Lie
-algebra of a compact Lie group with respect to a maximal torus
-(`TauCeti.Lie.IsMaximalTorus.exists_isRootPlaneDecomposition`). The **real roots** are the forms
-`±α_i`, the set `range α ∪ -range α`. This file shows that they form a finite crystallographic root
-pairing for the evaluation pairing of `t*` with `t`
-(`TauCeti.IsRootPlaneDecomposition.rootPairing`), with the coroots of the invariant metric.
+Let $`B` be a symmetric positive definite invariant form on a finite-dimensional real Lie algebra
+$`L`, the Lie algebra of a compact Lie group for instance, and let $`L = t + E_1 + \cdots + E_r` be
+a root-plane decomposition
+({name}`TauCeti.IsRootPlaneDecomposition` of $`B`, $`t`, $`\alpha`, $`E`, $`J`) with nonzero planes
+and nonzero roots $`\alpha_i \in t^*`: every $`H \in t` acts on $`E_i` by $`ad H = \alpha_i(H) J_i`.
+This is the real root decomposition of the Lie algebra of a compact Lie group with respect to a
+maximal torus
+({name (scope := "TauCeti.Geometry.Lie.Subgroup.Torus.Root.Plane")}`TauCeti.Lie.IsMaximalTorus.exists_isRootPlaneDecomposition`).
+The *real roots* are the forms $`\pm\alpha_i`, the set
+$`\operatorname{range}(\alpha) \cup -\operatorname{range}(\alpha)`. This file shows that they form a
+finite crystallographic root pairing for the evaluation pairing of $`t^*` with $`t`
+({forward}`TauCeti.IsRootPlaneDecomposition.rootPairing`), with the coroots of the invariant metric.
 
-* **Coroots.** For the vector `a ∈ t` representing a real root `γ` through `B`, the coroot is
-  `γ^∨ = 2 a / B(a, a)` (`LinearMap.BilinForm.coroot`), with `γ(γ^∨) = 2`. Coroots determine
-  their roots, and the coroot of a reflected root is the reflected coroot
-  (`LinearMap.BilinForm.coroot_sub_smul`), because the reflections are isometries of `B`.
-* **Roots of nonzero root planes are real roots.** Let `E'` be a nonzero root plane of
-  `t` with a nonzero root `γ`. If `γ` were neither `α_i` nor `-α_i`, then `γ(H)² ≠ α_i(H)²` for
-  some `H`, so `E'` would be orthogonal to `E_i` (`TauCeti.IsRootPlane.le_orthogonal`); it is
-  also orthogonal to `t`. As `t` and the planes span `L`, a nonzero `w ∈ E'` would have
-  `B(w, w) = 0`. Hence `γ = ±α_i` for some `i`
-  (`TauCeti.IsRootPlaneDecomposition.exists_eq_or_eq_neg_of_isRootPlane`).
-* **The roots are closed under the reflections.** The reflection of a real root in another is the
-  root of a nonzero root plane (`TauCeti.IsRootPlane.exists_isRootPlane_sub_smul`), so it is again
-  a real root (`TauCeti.IsRootPlaneDecomposition.sub_smul_mem`).
-* **Integrality.** The pairings `δ(γ^∨)` are the Cartan integers, integers by
-  `TauCeti.IsRootPlane.exists_int_two_mul_apply_eq_mul`, so the root pairing is crystallographic
-  (`TauCeti.IsRootPlaneDecomposition.isCrystallographic_rootPairing`).
+* *Coroots.* For the vector $`a \in t` representing a real root $`\gamma` through $`B`, the coroot
+  is $`\gamma^\vee = 2 a / B(a, a)` ({name}`LinearMap.BilinForm.coroot`), with
+  $`\gamma(\gamma^\vee) = 2`. Coroots determine their roots, and the coroot of a reflected root is
+  the reflected coroot ({name}`LinearMap.BilinForm.coroot_sub_smul`), because the reflections are
+  isometries of $`B`.
+* *Roots of nonzero root planes are real roots.* Let $`E'` be a nonzero root plane of $`t` with a
+  nonzero root $`\gamma`. If $`\gamma` were neither $`\alpha_i` nor $`-\alpha_i`, then
+  $`\gamma(H)^2 \ne \alpha_i(H)^2` for some $`H`, so $`E'` would be orthogonal to $`E_i`
+  ({name}`TauCeti.IsRootPlane.le_orthogonal`); it is also orthogonal to $`t`. As $`t` and the planes
+  span $`L`, a nonzero $`w \in E'` would have $`B(w, w) = 0`. Hence $`\gamma = \pm\alpha_i` for some
+  $`i` ({forward}`TauCeti.IsRootPlaneDecomposition.exists_eq_or_eq_neg_of_isRootPlane`).
+* *The roots are closed under the reflections.* The reflection of a real root in another is the root
+  of a nonzero root plane ({name}`TauCeti.IsRootPlane.exists_isRootPlane_sub_smul`), so it is again
+  a real root ({forward}`TauCeti.IsRootPlaneDecomposition.sub_smul_mem`).
+* *Integrality.* The pairings $`\delta(\gamma^\vee)` are the Cartan integers, integers by
+  {name}`TauCeti.IsRootPlane.exists_int_two_mul_apply_eq_mul`, so the root pairing is
+  crystallographic ({forward}`TauCeti.IsRootPlaneDecomposition.isCrystallographic_rootPairing`).
 
-The roots span the annihilator of the centre in `t*`
-(`TauCeti.IsRootPlaneDecomposition.rootSpan_rootPairing`), not all of `t*` when `L` has a centre,
-so this is a root pairing on `(t*, t)` and not a root system there. Reducedness, that `2γ` is never
-a root, needs an `𝔰𝔩₂` argument in the complexification and is proved in
-`TauCeti.Algebra.Lie.InvariantForm.RootPlane.Reduced`
-(`TauCeti.IsRootPlaneDecomposition.isReduced_rootPairing`).
+The roots span the annihilator of the centre in $`t^*`
+({forward}`TauCeti.IsRootPlaneDecomposition.rootSpan_rootPairing`), not all of $`t^*` when $`L` has
+a centre, so this is a root pairing on $`(t^*, t)` and not a root system there. Reducedness, that
+$`2\gamma` is never a root, needs an $`\mathfrak{sl}_2` argument in the complexification and is
+proved in {module -checked}`TauCeti.Algebra.Lie.InvariantForm.RootPlane.Reduced`
+({name (scope := "TauCeti.Algebra.Lie.InvariantForm.RootPlane.Reduced")}`TauCeti.IsRootPlaneDecomposition.isReduced_rootPairing`).
 
 ## Main definitions
 
-* `TauCeti.IsRootPlaneDecomposition.rootPairing`: the root pairing of the real roots `±α_i` on
-  `(t*, t)`.
+* {forward}`TauCeti.IsRootPlaneDecomposition.rootPairing`: the root pairing of the real roots
+  $`\pm\alpha_i` on $`(t^*, t)`.
 
 ## Main results
 
-* `TauCeti.IsRootPlaneDecomposition.exists_eq_or_eq_neg_of_isRootPlane`: the root of a nonzero root
-  plane with nonzero root is `±α_i` for some `i`.
-* `TauCeti.IsRootPlaneDecomposition.sub_smul_mem`: the real roots are closed under the root
+* {forward}`TauCeti.IsRootPlaneDecomposition.exists_eq_or_eq_neg_of_isRootPlane`: the root of a
+  nonzero root plane with nonzero root is $`\pm\alpha_i` for some $`i`.
+* {forward}`TauCeti.IsRootPlaneDecomposition.sub_smul_mem`: the real roots are closed under the root
   reflections.
-* `TauCeti.IsRootPlaneDecomposition.isCrystallographic_rootPairing`: the root pairing is
+* {forward}`TauCeti.IsRootPlaneDecomposition.isCrystallographic_rootPairing`: the root pairing is
   crystallographic.
-* `TauCeti.IsRootPlaneDecomposition.rootSpan_rootPairing`: the roots span the forms on `t`
+* {forward}`TauCeti.IsRootPlaneDecomposition.rootSpan_rootPairing`: the roots span the forms on $`t`
   vanishing on its central elements.
-* `TauCeti.IsRootPlaneDecomposition.coreflection_rootPairing_eq_reflection`: the coreflection of
-  `±α_i` is the reflection along any `c` with `α_i(c) = 2` that is orthogonal to `ker α_i`.
+* {forward}`TauCeti.IsRootPlaneDecomposition.coreflection_rootPairing_eq_reflection`: the
+  coreflection of $`\pm\alpha_i` is the reflection along any $`c` with $`\alpha_i(c) = 2` that is
+  orthogonal to $`\ker \alpha_i`.
 
 ## References
 
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Graduate Texts in
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Graduate Texts in
   Mathematics 98, Springer, 1985, Chapter V, §2 (the roots of a compact Lie group form a root
   system).
 -/
@@ -91,9 +98,10 @@ variable {K L ι : Type*} [Field K] [PartialOrder K] [LieRing L] [LieAlgebra K L
   {B : LinearMap.BilinForm K L} {t : Submodule K L} {α : ι → Dual K t} {E : ι → Submodule K L}
   {J : ∀ i, Module.End K (E i)}
 
-/-- **The root of every nonzero root plane is a real root `±α_i`.** Let `B` be an invariant form
-with `B(w, w) ≠ 0` for `w ≠ 0`, and `L = t + E₁ + ⋯ + E_r` a root-plane decomposition. If `E'` is a
-nonzero root plane of `t` with a nonzero root `γ`, then `γ` is one of the roots `±α_i`. -/
+/-- *The root of every nonzero root plane is a real root $`\pm\alpha_i`.* Let {lean}`B` be an
+invariant form with $`B(w, w) \ne 0` for $`w \ne 0`, and $`L = t + E_1 + \cdots + E_r` a root-plane
+decomposition. If {lean}`E'` is a nonzero root plane of {lean}`t` with a nonzero root {lean}`γ`,
+then {lean}`γ` is one of the roots $`\pm\alpha_i`. -/
 theorem exists_eq_or_eq_neg_of_isRootPlane (hD : IsRootPlaneDecomposition B t α E J)
     (hB : B.lieInvariant L) (hBa : B.toQuadraticMap.Anisotropic) {γ : Dual K t}
     {E' : Submodule K L} {J' : Module.End K E'} (hE' : IsRootPlane B t γ E' J') (hE'0 : E' ≠ ⊥)
@@ -118,7 +126,8 @@ theorem exists_eq_or_eq_neg_of_isRootPlane (hD : IsRootPlaneDecomposition B t α
   rw [LinearMap.mem_ker, LinearMap.BilinForm.flip_apply] at hww
   exact hw0 (hBa w hww)
 
-/-- Each real root `±α_i` is the root of a nonzero root plane: `E_i` with the rotation `±J_i`. -/
+/-- Each real root $`\pm\alpha_i` is the root of a nonzero root plane: $`E_i` with the rotation
+$`\pm J_i`. -/
 theorem exists_isRootPlane_of_mem (hD : IsRootPlaneDecomposition B t α E J)
     (hE : ∀ i, E i ≠ ⊥) {γ : Dual K t} (hγ : γ ∈ range α ∪ -range α) :
     ∃ (E' : Submodule K L) (J' : Module.End K E'), IsRootPlane B t γ E' J' ∧ E' ≠ ⊥ := by
@@ -127,18 +136,18 @@ theorem exists_isRootPlane_of_mem (hD : IsRootPlaneDecomposition B t α E J)
   · rw [← neg_neg γ, ← hi]
     exact ⟨E i, -J i, (hD.isRootPlane i).neg, hE i⟩
 
-/-- The root `α_i`, as an index of the real roots `range α ∪ -range α`. -/
+/-- The root $`\alpha_i`, as an index of the real roots {lean}`range α ∪ -range α`. -/
 def rootIndex (i : ι) : ↥(range α ∪ -range α) :=
   ⟨α i, Or.inl (mem_range_self i)⟩
 
 omit [PartialOrder K] in
-/-- The real root `rootIndex i` is `α_i`. -/
+/-- The real root {lean}`(rootIndex i : ↥(range α ∪ -range α))` is $`\alpha_i`. -/
 @[simp]
 theorem coe_rootIndex (i : ι) : ((rootIndex i : ↥(range α ∪ -range α)) : Dual K t) = α i :=
   (rfl)
 
 omit [PartialOrder K] in
-/-- Every real root is `α_i` or `-α_i`. -/
+/-- Every real root is $`\alpha_i` or $`-\alpha_i`. -/
 theorem exists_coe_eq_or_eq_neg (γ : ↥(range α ∪ -range α)) :
     ∃ i, (γ : Dual K t) = α i ∨ (γ : Dual K t) = -α i := by
   rcases γ.property with ⟨i, hi⟩ | ⟨i, hi⟩
@@ -146,7 +155,7 @@ theorem exists_coe_eq_or_eq_neg (γ : ↥(range α ∪ -range α)) :
   · exact ⟨i, Or.inr (by rw [hi, neg_neg])⟩
 
 omit [PartialOrder K] in
-/-- The real roots are nonzero when the roots `α_i` are. -/
+/-- The real roots are nonzero when the roots $`\alpha_i` are. -/
 private theorem ne_zero_of_mem (hα : ∀ i, α i ≠ 0) {γ : Dual K t} (hγ : γ ∈ range α ∪ -range α) :
     γ ≠ 0 := by
   rcases hγ with ⟨i, rfl⟩ | ⟨i, hi⟩
@@ -160,9 +169,10 @@ variable {L ι : Type*} [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L]
   {B : LinearMap.BilinForm ℝ L} {t : Submodule ℝ L} {α : ι → Dual ℝ t} {E : ι → Submodule ℝ L}
   {J : ∀ i, Module.End ℝ (E i)}
 
-/-- **The real roots are closed under the root reflections.** For a symmetric positive definite
+/-- *The real roots are closed under the root reflections.* For a symmetric positive definite
 invariant form and a root-plane decomposition with nonzero planes and nonzero roots, the reflection
-`s_γ(δ) = δ - δ(γ^∨) γ` of a real root `δ` in a real root `γ` is again a real root. -/
+$`s_\gamma(\delta) = \delta - \delta(\gamma^\vee) \gamma` of a real root {lean}`δ` in a real root
+{lean}`γ` is again a real root. -/
 theorem sub_smul_mem (hD : IsRootPlaneDecomposition B t α E J) (hBs : B.IsSymm)
     (hBp : B.toQuadraticMap.PosDef) (hB : B.lieInvariant L) (hE : ∀ i, E i ≠ ⊥)
     (hα : ∀ i, α i ≠ 0) [Finite ι] {γ δ : Dual ℝ t} (hγ : γ ∈ range α ∪ -range α)
@@ -199,11 +209,11 @@ theorem corootEmbedding_apply (hBp : B.toQuadraticMap.PosDef) (hα : ∀ i, α i
       B.coroot (B.anisotropic_toQuadraticMap_restrict hBp.anisotropic t) γ :=
   (rfl)
 
-/-- **The root pairing of a compact Lie algebra.** For a symmetric positive definite invariant form
-`B` on a finite-dimensional real Lie algebra and a root-plane decomposition
-`L = t + E₁ + ⋯ + E_r` with nonzero planes and nonzero roots, the root pairing indexed by the real
-roots `±α_i`, on `(t*, t)` with the evaluation pairing, with roots `γ` and coroots
-`γ^∨ = 2 a / B(a, a)` for the vector `a ∈ t` representing `γ`. -/
+/-- *The root pairing of a compact Lie algebra.* For a symmetric positive definite invariant form
+{lean}`B` on a finite-dimensional real Lie algebra and a root-plane decomposition
+$`L = t + E_1 + \cdots + E_r` with nonzero planes and nonzero roots, the root pairing indexed by the
+real roots $`\pm\alpha_i`, on $`(t^*, t)` with the evaluation pairing, with roots $`\gamma` and
+coroots $`\gamma^\vee = 2 a / B(a, a)` for the vector $`a \in t` representing $`\gamma`. -/
 noncomputable def rootPairing [Finite ι] (hD : IsRootPlaneDecomposition B t α E J)
     (hBs : B.IsSymm) (hBp : B.toQuadraticMap.PosDef) (hB : B.lieInvariant L) (hE : ∀ i, E i ≠ ⊥)
     (hα : ∀ i, α i ≠ 0) : RootPairing ↥(range α ∪ -range α) ℝ (Dual ℝ t) t :=
@@ -234,8 +244,8 @@ theorem rootPairing_root (γ : ↥(range α ∪ -range α)) :
     (hD.rootPairing hBs hBp hB hE hα).root γ = γ :=
   (rfl)
 
-/-- On `t`, the weight space of the coroot pairing, the coroot functional of a real root `γ` is
-evaluation of `γ`. -/
+/-- On {lean}`t`, the weight space of the coroot pairing, the coroot functional of a real root
+{lean}`γ` is evaluation of {lean}`γ`. -/
 theorem rootPairing_flip_coroot'_apply (γ : ↥(range α ∪ -range α)) (X : t) :
     (hD.rootPairing hBs hBp hB hE hα).flip.coroot' γ X = (γ : Dual ℝ t) X :=
   (rfl)
@@ -246,15 +256,15 @@ theorem rootPairing_coroot (γ : ↥(range α ∪ -range α)) :
       B.coroot (B.anisotropic_toQuadraticMap_restrict hBp.anisotropic t) γ :=
   (rfl)
 
-/-- The pairing of the root `δ` with the coroot of `γ` is `δ(γ^∨)`. -/
+/-- The pairing of the root {lean}`δ` with the coroot of {lean}`γ` is $`\delta(\gamma^\vee)`. -/
 @[simp]
 theorem rootPairing_pairing (δ γ : ↥(range α ∪ -range α)) :
     (hD.rootPairing hBs hBp hB hE hα).pairing δ γ =
       (δ : Dual ℝ t) (B.coroot (B.anisotropic_toQuadraticMap_restrict hBp.anisotropic t) γ) :=
   (rfl)
 
-/-- **The root pairing of a compact Lie algebra is crystallographic**: the pairings `δ(γ^∨)` are
-the Cartan integers `2 B(a, b) / B(a, a)`, which are integers. -/
+/-- *The root pairing of a compact Lie algebra is crystallographic*: the pairings
+$`\delta(\gamma^\vee)` are the Cartan integers $`2 B(a, b) / B(a, a)`, which are integers. -/
 instance isCrystallographic_rootPairing :
     (hD.rootPairing hBs hBp hB hE hα).IsCrystallographic := by
   refine ⟨fun δ γ ↦ ?_⟩
@@ -274,8 +284,8 @@ instance isCrystallographic_rootPairing :
   field_simp
   linarith
 
-/-- **The roots span the annihilator of the centre.** The real roots span the forms on `t`
-vanishing on the central elements of `t`. -/
+/-- *The roots span the annihilator of the centre.* The real roots span the forms on {lean}`t`
+vanishing on the central elements of {lean}`t`. -/
 theorem rootSpan_rootPairing :
     (hD.rootPairing hBs hBp hB hE hα).rootSpan ℝ =
       ((LieAlgebra.center ℝ L).toSubmodule.comap t.subtype).dualAnnihilator := by
@@ -285,9 +295,10 @@ theorem rootSpan_rootPairing :
     simp only [rootPairing_root, mem_range, Subtype.exists, exists_prop, exists_eq_right]
   rw [this, Submodule.span_union, Submodule.span_neg, sup_idem]
 
-/-- **The coreflections are the orthogonal reflections in the root hyperplanes.** If `c ∈ t` has
-`α_i(c) = 2` and is `B`-orthogonal to `ker α_i`, then the coreflection `X ↦ X - γ(X) γ^∨` of the
-real root `γ = ±α_i` is the reflection `X ↦ X - α_i(X) c`: such a `c` is the coroot of `α_i`. -/
+/-- *The coreflections are the orthogonal reflections in the root hyperplanes.* If $`c \in t` has
+$`\alpha_i(c) = 2` and is {lean}`B`-orthogonal to $`\ker \alpha_i`, then the coreflection
+$`X \mapsto X - \gamma(X) \gamma^\vee` of the real root $`\gamma = \pm\alpha_i` is the reflection
+$`X \mapsto X - \alpha_i(X) c`: such a {lean}`c` is the coroot of $`\alpha_i`. -/
 theorem coreflection_rootPairing_eq_reflection {i : ι} {γ : ↥(range α ∪ -range α)}
     (hi : (γ : Dual ℝ t) = α i ∨ (γ : Dual ℝ t) = -α i) {c : t} (hc : α i c = 2)
     (hcB : ∀ X : t, α i X = 0 → B (X : L) c = 0) :

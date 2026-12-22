@@ -9,37 +9,43 @@ public import TauCeti.Algebra.AlgebraicGroup.Pinning.Basic
 public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Positive.Borel.Basic
 public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Reductive
 public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Root.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A pinning of the short-root G₂ carrier over 𝔽₃
 
-The short-root type-`G₂` carrier over `𝔽₃` is pinned by its rank-two split maximal weight torus,
-its positive subgroup as Borel subgroup, and the differentials of its two numbered raising root
-subgroups as simple root vectors. The carrier is reductive over `𝔽₃`, the positive subgroup is a
-Borel subgroup containing the torus, and the intrinsic simple-root spaces of this torus and Borel
-are trivialized by the numbered root vectors, so these data form a `TauCeti.Pinning`.
+The short-root type-$`G_2` carrier over $`\mathbb{F}_3` is pinned by its rank-two split maximal
+weight torus, its positive subgroup as Borel subgroup, and the differentials of its two numbered
+raising root subgroups as simple root vectors. The carrier is reductive over $`\mathbb{F}_3`, the
+positive subgroup is a Borel subgroup containing the torus, and the intrinsic simple-root spaces of
+this torus and Borel are trivialized by the numbered root vectors, so these data form a
+{name}`TauCeti.Pinning`.
 
 The intrinsic simple roots are numbered by the Bourbaki nodes through
-`simpleRootCharacterEquiv`, and the stored root vector at node `i` is the tangent vector of the
-numbered root subgroup `x_{αᵢ}` at parameter zero. The carrier is not identified here with an
-independently constructed pinned group scheme of type `G₂`.
+{forward_lean (ns := TauCeti.G2ShortRoot.PrimeField)}`simpleRootCharacterEquiv`, and the stored root
+vector at node $`i` is the tangent vector of the numbered root subgroup $`x_{\alpha_i}` at parameter
+zero. The carrier is not identified here with an independently constructed pinned group scheme of
+type $`G_2`.
 
 The structure of the construction and its characteristic lemmas follows the pinning
-`TauCeti.SlStd.pinning` of the standard special linear carrier in
-`TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.SpecialLinear.Pinning`.
+{name (scope := "TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.SpecialLinear.Pinning")}`TauCeti.SlStd.pinning`
+of the standard special linear carrier in
+{module -checked}`TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.SpecialLinear.Pinning`.
 
 ## Main declarations
 
-* `TauCeti.G2ShortRoot.PrimeField.pinning`: the pinning of the carrier.
-* `TauCeti.G2ShortRoot.PrimeField.pinningSimpleRootEquiv`: Bourbaki numbering of its simple
+* {forward}`TauCeti.G2ShortRoot.PrimeField.pinning`: the pinning of the carrier.
+* {forward}`TauCeti.G2ShortRoot.PrimeField.pinningSimpleRootEquiv`: Bourbaki numbering of its simple
   roots.
-* `TauCeti.G2ShortRoot.PrimeField.pinning_rootVector`: its root vector at node `i` is the
+* {forward}`TauCeti.G2ShortRoot.PrimeField.pinning_rootVector`: its root vector at node $`i` is the
   numbered root vector.
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
-* J. S. Milne, *Algebraic Groups* (2017), §§21.1 and 23.a.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §§21.1 and 23.a.
 -/
 
 public section
@@ -48,8 +54,8 @@ namespace TauCeti.G2ShortRoot.PrimeField
 
 noncomputable section
 
-/-- The pinning of the short-root G₂ carrier over `𝔽₃`: the split maximal weight torus, the
-positive subgroup as Borel subgroup, and the numbered raising root vectors. -/
+/-- The pinning of the short-root G₂ carrier over $`\mathbb{F}_3`: the split maximal weight torus,
+the positive subgroup as Borel subgroup, and the numbered raising root vectors. -/
 def pinning : Pinning (ZMod 3) carrierAlgebra 2 where
   reductive := reductiveCommHopfAlgPropertyOver_finiteTypeCarrierAlgebra
   torus := splitMaximalTorus
@@ -70,14 +76,14 @@ theorem pinning_borel : pinning.borel = positiveDefiningIdeal := (rfl)
 def pinningSimpleRootEquiv : Fin 2 ≃ {α // pinning.torus.IsSimpleRoot pinning.borel α} :=
   simpleRootCharacterEquiv
 
-/-- The simple root of the pinning at node `i` is the numbered raising root. -/
+/-- The simple root of the pinning at node {lean}`i` is the numbered raising root. -/
 @[simp]
 theorem pinningSimpleRootEquiv_apply (i : Fin 2) :
     (pinningSimpleRootEquiv i).val = simpleRootCharacter i :=
   simpleRootCharacterEquiv_apply i
 
-/-- The root vector of the pinning at node `i` is the tangent vector of the numbered raising root
-subgroup. -/
+/-- The root vector of the pinning at node {lean}`i` is the tangent vector of the numbered raising
+root subgroup. -/
 @[simp↓ 1100]
 theorem pinning_rootVector (i : Fin 2) :
     pinning.rootVector (pinningSimpleRootEquiv i) = rootVector (.inl i) := by

@@ -12,69 +12,80 @@ public import
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ClosedImmersion
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Relations
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Torus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tripled type-D4 carrier
 
-This file feeds the explicit `24`-dimensional type-`D₄` representation `V(ϖ₁) ⊕ V(ϖ₃) ⊕ V(ϖ₄)`,
-its admissible coordinate lattice, and its full set of weights into the Kostant toral-closure
-construction. The result is an explicit affine group scheme over `ℤ`, cut out inside `GL₂₄` by
-the largest Hopf ideal killed by the eight numbered simple-root subgroups and the represented
-rank-four split torus, together with its matrix-valued points and the pinning equation on both.
+This file feeds the explicit $`24`-dimensional type-$`D_4` representation
+$`V(\varpi_1) \oplus V(\varpi_3) \oplus V(\varpi_4)`, its admissible coordinate lattice, and its
+full set of weights into the Kostant toral-closure construction. The result is an explicit affine
+group scheme over $`\mathbb{Z}`, cut out inside $`\operatorname{GL}_{24}` by the largest Hopf ideal
+killed by the eight numbered simple-root subgroups and the represented rank-four split torus,
+together with its matrix-valued points and the pinning equation on both.
 
-The type-`D₄` diagram carries three families of finite groups of Lie type, and the full-weight
-spin carrier `TauCeti.TypeDSpinCarrier.groupScheme` at rank four serves the untwisted and the
-graph-twisted ones. It cannot serve the triality-twisted family: triality permutes the three
-eight-dimensional representations of `D₄`, so neither the natural representation nor the full spin
-module is stable under it, while the tripled module is a full-weight module that is. On
-the twenty-four tripled weights triality acts by
-`TauCeti.DynkinType.d4TripledWeight_d4TripledTrialityPerm_apply`, the equivariance
-`wt (π x) (σ i) = wt x i`. That equivariance is the weight-level hypothesis of the
-numbered-symmetry construction on a Kostant toral-closure carrier; its remaining inputs, a linear
-automorphism of the module intertwining the Serre root generators along the permutation and
-acting monomially on the lattice basis, are supplied in
-`TauCeti.Algebra.Lie.D4.Tripled.Triality.Basic`, which builds the triality automorphism of the
-carrier.
+The type-$`D_4` diagram carries three families of finite groups of Lie type, and the full-weight
+spin carrier
+{name (scope := "TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.Basic")}`TauCeti.TypeDSpinCarrier.groupScheme`
+at rank four serves the untwisted and the graph-twisted ones. It cannot serve the triality-twisted
+family: triality permutes the three eight-dimensional representations of $`D_4`, so neither the
+natural representation nor the full spin module is stable under it, while the tripled module is a
+full-weight module that is. On the twenty-four tripled weights triality acts by
+{name}`TauCeti.DynkinType.d4TripledWeight_d4TripledTrialityPerm_apply`, the equivariance
+$`\operatorname{wt}(\pi(x), \sigma(i)) = \operatorname{wt}(x, i)`. That equivariance is the
+weight-level hypothesis of the numbered-symmetry construction on a Kostant toral-closure carrier;
+its remaining inputs, a linear automorphism of the module intertwining the Serre root generators
+along the permutation and acting monomially on the lattice basis, are supplied in
+{module -checked}`TauCeti.Algebra.Lie.D4.Tripled.Triality.Basic`, which builds the triality
+automorphism of the carrier.
 
 The character by which the split torus rescales a numbered root subgroup is
-`TauCeti.TypeDStd.rootGeneratorWeight`, a row of the type-`D₄` Cartan matrix, identified with the
-simple roots of `TauCeti.DynkinType.simplyConnectedRootDatum` at `D 4` by
-`TauCeti.TypeDStd.rootGeneratorWeight_inl_eq_root_simpleIndex`; the Cartan action on the numbered
-root generators is `TauCeti.TypeDStd.lie_serreH_serreRootGenerator`, and the pinning equation
-below is stated against them.
+{name}`TauCeti.TypeDStd.rootGeneratorWeight`, a row of the type-$`D_4` Cartan matrix, identified
+with the simple roots of {name}`TauCeti.DynkinType.simplyConnectedRootDatum` at
+{lean}`TauCeti.DynkinType.D 4` by
+{name}`TauCeti.TypeDStd.rootGeneratorWeight_inl_eq_root_simpleIndex`; the Cartan action on the
+numbered root generators is {name}`TauCeti.TypeDStd.lie_serreH_serreRootGenerator`, and the pinning
+equation below is stated against them.
 
 No reductivity, smoothness, maximality of the torus, or identification of the carrier with the
-pinned simply connected group scheme of type `D₄` is asserted here. Constructions on this carrier
+pinned simply connected group scheme of type $`D_4` is asserted here. Constructions on this carrier
 transfer to that pinned group only along such an identification.
 
 ## Main declarations
 
-* `TauCeti.D4Tripled.groupScheme`: the tripled Kostant toral-closure carrier over `ℤ`.
-* `TauCeti.D4Tripled.rootSubgroup`: its eight numbered simple-root subgroup morphisms.
-* `TauCeti.D4Tripled.weightTorus`: its closed rank-four split torus.
-* `TauCeti.D4Tripled.points`: its matrix-valued points over a commutative ring.
-* `TauCeti.D4Tripled.rootSubgroupPoints` and `TauCeti.D4Tripled.weightTorusPoints`: its
-  numbered root subgroups and weight torus on matrix-valued points.
-* `TauCeti.D4Tripled.coe_rootSubgroupPoints_inl` and
-  `TauCeti.D4Tripled.coe_rootSubgroupPoints_inr`: a simple-root point of parameter `u` is the
-  matrix `1 + uEᵢ` or `1 + uFᵢ`.
-* `TauCeti.D4Tripled.weightTorus_conj_rootSubgroup` and
-  `TauCeti.D4Tripled.weightTorusPoints_conj_rootSubgroupPoints`: the pinning equation on scheme
-  points and on matrix-valued points.
+* {forward}`TauCeti.D4Tripled.groupScheme`: the tripled Kostant toral-closure carrier over
+  $`\mathbb{Z}`.
+* {forward}`TauCeti.D4Tripled.rootSubgroup`: its eight numbered simple-root subgroup morphisms.
+* {forward}`TauCeti.D4Tripled.weightTorus`: its closed rank-four split torus.
+* {forward}`TauCeti.D4Tripled.points`: its matrix-valued points over a commutative ring.
+* {forward}`TauCeti.D4Tripled.rootSubgroupPoints` and
+  {forward}`TauCeti.D4Tripled.weightTorusPoints`: its numbered root subgroups and weight torus on
+  matrix-valued points.
+* {forward}`TauCeti.D4Tripled.coe_rootSubgroupPoints_inl` and
+  {forward}`TauCeti.D4Tripled.coe_rootSubgroupPoints_inr`: a simple-root point of parameter $`u` is
+  the matrix $`1 + uE_i` or $`1 + uF_i`.
+* {forward}`TauCeti.D4Tripled.weightTorus_conj_rootSubgroup` and
+  {forward}`TauCeti.D4Tripled.weightTorusPoints_conj_rootSubgroupPoints`: the pinning equation on
+  scheme points and on matrix-valued points.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IV.
-* J. E. Humphreys, *Linear Algebraic Groups*, §26.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1--2.
-* R. W. Carter, *Simple Groups of Lie Type*, §12.2, for triality and the family it defines.
-* The carrier API follows the formal template of `TauCeti.Algebra.Lie.E6.Minuscule.GroupScheme`,
-  specialized here to the tripled type-`D₄` representation, lattice, and weights.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IV.
+* J. E. Humphreys, _Linear Algebraic Groups_, §26.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1--2.
+* R. W. Carter, _Simple Groups of Lie Type_, §12.2, for triality and the family it defines.
+* The carrier API follows the formal template of
+  {module -checked}`TauCeti.Algebra.Lie.E6.Minuscule.GroupScheme`, specialized here to the tripled
+  type-$`D_4` representation, lattice, and weights.
 * The symmetry-carrying full-weight design follows
-  `TauCeti.Algebra.Lie.E6.DoubledMinuscule.GroupScheme` and its `GraphAutomorphism` module.
-* The pinning section follows `TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.Basic`, and its
+  {module -checked}`TauCeti.Algebra.Lie.E6.DoubledMinuscule.GroupScheme` and its
+  {module -checked}`TauCeti.Algebra.Lie.E6.DoubledMinuscule.GraphAutomorphism` module.
+* The pinning section follows
+  {module -checked}`TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.Basic`, and its
   named-simple-root equations follow
-  `TauCeti.Algebra.Lie.Symplectic.StandardCarrier.RootDatum`.
+  {module -checked}`TauCeti.Algebra.Lie.Symplectic.StandardCarrier.RootDatum`.
 -/
 
 public section
@@ -96,7 +107,7 @@ attribute [local instance high] Algebra.toModule
 
 /-! ## The pinned carrier -/
 
-/-- The Hopf ideal cutting out the tripled type-`D₄` carrier inside `GL₂₄`. -/
+/-- The Hopf ideal cutting out the tripled type-$`D_4` carrier inside $`\operatorname{GL}_{24}`. -/
 noncomputable def definingIdeal :
     HopfIdeal ℤ (TauCeti.GeneralLinear.coordinateHopfAlgebra ℤ 24) :=
   TauCeti.UniversalEnvelopingAlgebra.kostantToralDefiningIdeal
@@ -114,21 +125,22 @@ theorem definingIdeal_def :
         d4TripledWeight := by
   rw [definingIdeal]
 
-/-- The tripled type-`D₄` carrier over `ℤ`, obtained as the smallest closed subgroup scheme of
-`GL₂₄` containing the represented numbered root subgroups and weight torus. -/
+/-- The tripled type-$`D_4` carrier over $`\mathbb{Z}`, obtained as the smallest closed subgroup
+scheme of $`\operatorname{GL}_{24}` containing the represented numbered root subgroups and weight
+torus. -/
 noncomputable abbrev groupScheme : Grp (Over (Spec (CommRingCat.of ℤ))) :=
   TauCeti.UniversalEnvelopingAlgebra.kostantToralGroupScheme
     (TauCeti.serreRootGenerator weightTable.cartanMatrix)
     (TauCeti.serreH ℚ weightTable.cartanMatrix) rep lattice.toAddSubgroup
     rep_kostantForm_mem_lattice isNilpotent_rep_serreRootGenerator latticeBasis d4TripledWeight
 
-/-- The quotient-spectrum presentation of the tripled type-`D₄` carrier. -/
+/-- The quotient-spectrum presentation of the tripled type-$`D_4` carrier. -/
 theorem groupScheme_def :
     groupScheme = CommHopfAlgCat.quotientSpec
       (TauCeti.GeneralLinear.coordinateHopfAlgebra ℤ 24) definingIdeal := by
   rw [groupScheme, definingIdeal]
 
-/-- The canonical inclusion of the tripled type-`D₄` carrier into `GL₂₄`. -/
+/-- The canonical inclusion of the tripled type-$`D_4` carrier into $`\operatorname{GL}_{24}`. -/
 noncomputable def carrierι : groupScheme ⟶ TauCeti.GeneralLinear.groupScheme ℤ 24 :=
   TauCeti.UniversalEnvelopingAlgebra.kostantToralGroupSchemeι
     (TauCeti.serreRootGenerator weightTable.cartanMatrix)
@@ -144,13 +156,13 @@ theorem carrierι_def :
       d4TripledWeight := by
   rw [carrierι]
 
-/-- The tripled type-`D₄` carrier is a closed subgroup scheme of `GL₂₄`. -/
+/-- The tripled type-$`D_4` carrier is a closed subgroup scheme of $`\operatorname{GL}_{24}`. -/
 instance isClosedImmersion_carrierι : IsClosedImmersion carrierι.hom.hom.left := by
   rw [carrierι]
   exact TauCeti.UniversalEnvelopingAlgebra.isClosedImmersion_kostantToralGroupSchemeι
     _ _ _ _ _ _ _ _
 
-/-- A positive or negative numbered simple-root subgroup of the tripled type-`D₄` carrier. -/
+/-- A positive or negative numbered simple-root subgroup of the tripled type-$`D_4` carrier. -/
 noncomputable def rootSubgroup (k : Fin 4 ⊕ Fin 4) :
     AdditiveGroup.groupScheme ℤ ⟶ groupScheme :=
   TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupToToral
@@ -168,8 +180,8 @@ theorem rootSubgroup_def (k : Fin 4 ⊕ Fin 4) :
         d4TripledWeight k := by
   rw [rootSubgroup]
 
-/-- Including a numbered root subgroup into `GL₂₄` recovers its represented divided-power
-exponential subgroup. -/
+/-- Including a numbered root subgroup into $`\operatorname{GL}_{24}` recovers its represented
+divided-power exponential subgroup. -/
 @[simp]
 theorem rootSubgroup_comp_carrierι (k : Fin 4 ⊕ Fin 4) :
     rootSubgroup k ≫ carrierι =
@@ -181,7 +193,7 @@ theorem rootSubgroup_comp_carrierι (k : Fin 4 ⊕ Fin 4) :
   exact TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupToToral_comp_ι
     _ _ _ _ _ _ _ _ k
 
-/-- The represented rank-four split weight torus in the tripled type-`D₄` carrier. -/
+/-- The represented rank-four split weight torus in the tripled type-$`D_4` carrier. -/
 noncomputable def weightTorus : SplitTorus.groupScheme ℤ (Fin 4) ⟶ groupScheme :=
   TauCeti.UniversalEnvelopingAlgebra.kostantWeightTorusToToral
     (TauCeti.serreRootGenerator weightTable.cartanMatrix)
@@ -198,7 +210,8 @@ theorem weightTorus_def :
         d4TripledWeight := by
   rw [weightTorus]
 
-/-- Including the weight torus into `GL₂₄` recovers the diagonal torus of the tripled weights. -/
+/-- Including the weight torus into $`\operatorname{GL}_{24}` recovers the diagonal torus of the
+tripled weights. -/
 @[simp]
 theorem weightTorus_comp_carrierι :
     weightTorus ≫ carrierι = TauCeti.GeneralLinear.weightTorus (R := ℤ) d4TripledWeight := by
@@ -214,7 +227,7 @@ instance isClosedImmersion_weightTorus : IsClosedImmersion weightTorus.hom.hom.l
 
 /-! ## Matrix-valued points -/
 
-/-- The matrix-valued points of the tripled type-`D₄` carrier. -/
+/-- The matrix-valued points of the tripled type-$`D_4` carrier. -/
 noncomputable def points (A : Type v) [CommRing A] :
     Subgroup (_root_.Matrix.GeneralLinearGroup (Fin 24) A) :=
   TauCeti.UniversalEnvelopingAlgebra.kostantToralPointsSubgroup
@@ -241,7 +254,7 @@ theorem mem_points_iff (A : Type v) [CommRing A]
   exact TauCeti.UniversalEnvelopingAlgebra.mem_kostantToralPointsSubgroup_iff
     _ _ _ _ _ _ _ _ A g
 
-/-- The parametrized numbered root subgroup inside the tripled type-`D₄` carrier points. -/
+/-- The parametrized numbered root subgroup inside the tripled type-$`D_4` carrier points. -/
 noncomputable def rootSubgroupPoints (k : Fin 4 ⊕ Fin 4) (A : Type v) [CommRing A] :
     Multiplicative A →* points A :=
   TauCeti.UniversalEnvelopingAlgebra.kostantToralRootSubgroupPoints
@@ -263,7 +276,7 @@ theorem coe_rootSubgroupPoints (k : Fin 4 ⊕ Fin 4) (A : Type v) [CommRing A]
   TauCeti.UniversalEnvelopingAlgebra.coe_kostantToralRootSubgroupPoints
     _ _ _ _ _ _ _ _ k A u
 
-/-- A positive simple-root point has matrix `1 + uEᵢ` in the tripled weight basis. -/
+/-- A positive simple-root point has matrix $`1 + uE_i` in the tripled weight basis. -/
 theorem coe_rootSubgroupPoints_inl (i : Fin 4) (A : Type v) [CommRing A]
     (u : Multiplicative A) :
     ((rootSubgroupPoints (.inl i) A u : _root_.Matrix.GeneralLinearGroup (Fin 24) A) :
@@ -280,7 +293,7 @@ theorem coe_rootSubgroupPoints_inl (i : Fin 4) (A : Type v) [CommRing A]
       (rep_serreRootGenerator_inl_latticeBasis_eq_sum i)
       ((AdditiveGroup.gaPointsMulEquiv (R := ℤ) (A := A)).symm u)
 
-/-- A negative simple-root point has matrix `1 + uFᵢ` in the tripled weight basis. -/
+/-- A negative simple-root point has matrix $`1 + uF_i` in the tripled weight basis. -/
 theorem coe_rootSubgroupPoints_inr (i : Fin 4) (A : Type v) [CommRing A]
     (u : Multiplicative A) :
     ((rootSubgroupPoints (.inr i) A u : _root_.Matrix.GeneralLinearGroup (Fin 24) A) :
@@ -297,7 +310,7 @@ theorem coe_rootSubgroupPoints_inr (i : Fin 4) (A : Type v) [CommRing A]
       (rep_serreRootGenerator_inr_latticeBasis_eq_sum i)
       ((AdditiveGroup.gaPointsMulEquiv (R := ℤ) (A := A)).symm u)
 
-/-- The split weight torus on matrix-valued points of the tripled type-`D₄` carrier. -/
+/-- The split weight torus on matrix-valued points of the tripled type-$`D_4` carrier. -/
 noncomputable def weightTorusPoints (A : Type v) [CommRing A] :
     (Fin 4 → Aˣ) →* points A :=
   TauCeti.UniversalEnvelopingAlgebra.kostantToralWeightTorusPoints
@@ -316,9 +329,9 @@ theorem coe_weightTorusPoints (A : Type v) [CommRing A] (s : Fin 4 → Aˣ) :
 
 /-! ## The pinning equation -/
 
-/-- The numbered Serre root generators of the tripled type-`D₄` presentation are Cartan weight
-vectors with weight `TauCeti.TypeDStd.rootGeneratorWeight`: the Cartan matrix of the tripled
-weight table is the type-`D₄` Cartan matrix. -/
+/-- The numbered Serre root generators of the tripled type-$`D_4` presentation are Cartan weight
+vectors with weight {name}`TauCeti.TypeDStd.rootGeneratorWeight`: the Cartan matrix of the tripled
+weight table is the type-$`D_4` Cartan matrix. -/
 theorem lie_serreH_serreRootGenerator (k : Fin 4 ⊕ Fin 4) :
     ∀ j : Fin 4,
       ⁅TauCeti.serreH ℚ weightTable.cartanMatrix j,
@@ -328,11 +341,12 @@ theorem lie_serreH_serreRootGenerator (k : Fin 4 ⊕ Fin 4) :
   rw [weightTable_cartanMatrix]
   exact TypeDStd.lie_serreH_serreRootGenerator 4 k
 
-/-- **Conjugation by the tripled weight torus acts on each numbered root subgroup through its
-positive or negative simple-root character, on matrix-valued points.** A torus point `s` carries
-the root-subgroup point of parameter `u` to the one of parameter `α_k(s) u`, where the character
-`α_k` is `TauCeti.TypeDStd.rootGeneratorWeight`, the positive or negative `k`-th simple root of
-`TauCeti.DynkinType.simplyConnectedRootDatum` at `D 4`. -/
+/-- *Conjugation by the tripled weight torus acts on each numbered root subgroup through its
+positive or negative simple-root character, on matrix-valued points.* A torus point {lean}`s`
+carries the root-subgroup point of parameter {lean}`u` to the one of parameter $`\alpha_k(s) u`,
+where the character $`\alpha_k` is {name}`TauCeti.TypeDStd.rootGeneratorWeight`, the positive or
+negative {lean}`k`-th simple root of {name}`TauCeti.DynkinType.simplyConnectedRootDatum` at
+{lean}`D 4`. -/
 @[simp]
 theorem weightTorusPoints_conj_rootSubgroupPoints (k : Fin 4 ⊕ Fin 4) (A : Type v) [CommRing A]
     (s : Fin 4 → Aˣ) (u : Multiplicative A) :
@@ -348,8 +362,8 @@ theorem weightTorusPoints_conj_rootSubgroupPoints (k : Fin 4 ⊕ Fin 4) (A : Typ
     latticeBasis d4TripledWeight isCartanWeightVector_latticeBasis
     (lie_serreH_serreRootGenerator k) A s u
 
-/-- **Conjugation by the tripled weight torus acts on each numbered root subgroup through its
-positive or negative simple-root character, on scheme points.** -/
+/-- *Conjugation by the tripled weight torus acts on each numbered root subgroup through its
+positive or negative simple-root character, on scheme points.* -/
 -- Not `@[simp]`: `simp` does not match its left-hand side, even with the lemma alone; use `rw`.
 theorem weightTorus_conj_rootSubgroup (k : Fin 4 ⊕ Fin 4) (A : Type) [CommRing A]
     (s : (Spec (CommRingCat.of A)).asOver (Spec (CommRingCat.of ℤ)) ⟶

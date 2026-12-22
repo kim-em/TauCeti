@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Lie.G2.ShortRoot.CrossProduct.Basic
 public import TauCeti.Algebra.AlgebraicGroup.ConstantMultiplication.Basic
 import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso true
+
 /-!
 # Weight support of cross-product derivations
 
@@ -20,15 +22,15 @@ preservation excludes the six doubled short roots from the adjoint weights of an
 subgroup preserving this tensor, including the short-root G₂ carrier.
 
 The computation extends the three positive-weight calculations in
-`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Root.Simple` to both signs, without assuming
-that a matrix is homogeneous. Coefficients may lie in any commutative ring
-in which two is regular, including the integers.
+{module -checked}`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Root.Simple` to both signs, without
+assuming that a matrix is homogeneous. Coefficients may lie in any commutative ring in which two is
+regular, including the integers.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IX.
-* S. Garibaldi and R. M. Guralnick, *Simple groups stabilizing polynomials*,
-  Forum of Mathematics Pi **3** (2015), §6.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IX.
+* S. Garibaldi and R. M. Guralnick, _Simple groups stabilizing polynomials_,
+  Forum of Mathematics Pi *3* (2015), §6.
 -/
 
 public section

@@ -8,26 +8,30 @@ module
 public import TauCeti.Algebra.Lie.F4.ShortRoot.Carrier
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Elementary
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Diagonal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rank-one integration at the short nodes of the F₄ short-root module
 
-The two short simple roots act on the twenty-six-dimensional integral module by eight
-standard two-dimensional blocks, six fixed vectors, and a four-dimensional conjugation
-block. In the latter block the ordered basis is
-`E₀₁, diag(-1,1), E₁₁, -E₁₀`. In particular its zero-weight lattice is not split into a
-trivial summand and an adjoint summand by dividing by two.
+The two short simple roots act on the twenty-six-dimensional integral module by eight standard
+two-dimensional blocks, six fixed vectors, and a four-dimensional conjugation block. In the latter
+block the ordered basis is $`E_{01}, \operatorname{diag}(-1,1), E_{11}, -E_{10}`. In particular its
+zero-weight lattice is not split into a trivial summand and an adjoint summand by dividing by two.
 
-`shortRankOneGL` integrates these actions over every commutative ring, including
-characteristic two. Its upper and lower unipotents have exactly the parameters of the
-numbered root subgroups, and its diagonal is the numbered simple coroot. The index
-`i : Fin 2` denotes `i.natAdd 2 : Fin 4`, namely Bourbaki nodes three and four.
+{forward (full := TauCeti.F4ShortRoot.shortRankOneGL)}`shortRankOneGL` integrates these actions over
+every commutative ring, including characteristic two. Its upper and lower unipotents have exactly
+the parameters of the numbered root subgroups, and its diagonal is the numbered simple coroot. The
+index {forward_lean (ns := TauCeti.F4ShortRoot)}`(i : Fin 2)` denotes
+{forward_lean (ns := TauCeti.F4ShortRoot)}`((i : Fin 2).natAdd 2 : Fin 4)`, namely Bourbaki nodes
+three and four.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §12.
-* R. W. Carter, *Simple Groups of Lie Type*, §5.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate VIII.
+* R. Steinberg, _Lectures on Chevalley Groups_, §12.
+* R. W. Carter, _Simple Groups of Lie Type_, §5.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate VIII.
 -/
 
 public section

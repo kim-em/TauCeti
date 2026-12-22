@@ -10,13 +10,15 @@ public import Mathlib.GroupTheory.Commutator.Basic
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # The long–short simple-root commutator in the F₄ short-root carrier
 
 At Bourbaki nodes 2 and 3 (indices 1 and 2), the commutator has two root factors.
 We use the existing parametrizations obtained by conjugating the short root by the
 long-root Weyl representative, and the long root by the short-root representative.
-With these parametrizations their parameters are respectively `a * b` and `-(a * b²)`.
+With these parametrizations their parameters are respectively $`a \cdot b` and $`-(a \cdot b^2)`.
 The signs refer to the actual integral pinning, not just the two abstract root lines.
 
 The identities hold over every commutative ring, including rings with nilpotents.
@@ -29,12 +31,12 @@ transfer to that group requires such an identification.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2.
-* R. Steinberg, *Lectures on Chevalley Groups*, §§3 and 6.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2.
+* R. Steinberg, _Lectures on Chevalley Groups_, §§3 and 6.
 
 The formal inputs are the integral root and divided-square tables of
-`TauCeti.F4ShortRoot.Basic` and the Weyl-transported root parametrizations of
-`TauCeti.F4ShortRoot.Weyl.RootSubgroup`.
+the basic $`F_4` short-root module and the Weyl-transported root parametrizations of
+{module}`TauCeti.Algebra.Lie.F4.ShortRoot.Weyl.RootSubgroup`.
 -/
 
 public section
@@ -243,7 +245,7 @@ private theorem wordEntry_commutator_eq_collected {A : Type v} [CommRing A]
   · exact wordEntry_column_25 a b r
 
 /-- The commutator at the long–short bond is the product of the transported
-`α₂ + α₃` and `α₂ + 2α₃` root points, with their integral pinned signs. -/
+$`\alpha_2 + \alpha_3` and $`\alpha_2 + 2\alpha_3` root points, with their integral pinned signs. -/
 theorem commutatorElement_rootSubgroupPoints_long_short (A : Type v) [CommRing A]
     (a b : A) :
     ⁅rootSubgroupPoints (.inl 1) A (Multiplicative.ofAdd a),

@@ -8,31 +8,33 @@ module
 public import TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.SimpleWeylPoint
 import TauCeti.Algebra.Ring.Commutator
 
+set_option doc.verso true
+
 /-!
 # The long-root A₂ commutator in the short-root G₂ carrier
 
-The positive long roots of G₂ form an A₂ subsystem. Write `y` for the numbered long
-simple-root parametrization, and `nᵢ = xᵢ(1) x₋ᵢ(-1) xᵢ(1)` for the pinned rank-one words.
+The positive long roots of G₂ form an A₂ subsystem. Write $`y` for the numbered long
+simple-root parametrization, and $`n_i = x_i(1) x_{-i}(-1) x_i(1)` for the pinned rank-one words.
 This file proves
 
-```text
+```
 [y(a), n₁ y(b) n₁⁻¹] = (n₂ n₁) y(ab) (n₂ n₁)⁻¹.
 ```
 
-Thus the root at `3α₁ + α₂` and the highest root at `3α₁ + 2α₂` are normalized by actual
-words in the simple pinning, not independently chosen matrix signs. The identity holds over
-arbitrary commutative rings, including characteristics two and three and nonreduced rings.
-It concerns the integral toral closure, without identifying it with an independently
-constructed pinned simply connected group scheme.
+Thus the root at $`3\alpha_1 + \alpha_2` and the highest root at $`3\alpha_1 + 2\alpha_2` are
+normalized by actual words in the simple pinning, not independently chosen matrix signs. The
+identity holds over arbitrary commutative rings, including characteristics two and three and
+nonreduced rings. It concerns the integral toral closure, without identifying it with an
+independently constructed pinned simply connected group scheme.
 
 The construction uses the root matrices of
-`TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.Basic` and the square-zero
-commutator identity `Units.val_commutatorElement_eq_one_add_lie`.
+{module}`TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.Basic` and the square-zero
+commutator identity {name}`Units.val_commutatorElement_eq_one_add_lie`.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2.
-* R. Steinberg, *Lectures on Chevalley Groups*, §§3 and 6.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2.
+* R. Steinberg, _Lectures on Chevalley Groups_, §§3 and 6.
 -/
 
 public section

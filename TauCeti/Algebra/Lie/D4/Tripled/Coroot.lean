@@ -11,6 +11,9 @@ public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Tangent
 public import TauCeti.Algebra.Lie.D4.Tripled.Root.Differential
 import TauCeti.Algebra.Lie.Matrix.IntegralCast
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Assembly
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple-coroot differentials of the integral tripled D₄ carrier
@@ -27,20 +30,25 @@ transfer to that pinned group only along such an identification, once proved.
 
 ## Main declarations
 
-* `corootCocharacter`: the cocharacter from a fundamental-weight coordinate.
-* `corootCocharacter_eq_cocharacter_coroot_simpleIndex`: identification with the named coroot.
-* `cartanVector_eq_derivationComp_corootCocharacter`: the opposite-root bracket identity.
-* `range_derivationCompLieHom_weightTorusIntegralCoordinateMap_eq_span`: the toral tangent image.
-* `cartanBasis`: the basis of this image given by the normalized Cartan vectors.
+* {forward (full := TauCeti.D4Tripled.corootCocharacter)}`corootCocharacter`: the cocharacter from a
+  fundamental-weight coordinate.
+* {forward (full := TauCeti.D4Tripled.corootCocharacter_eq_cocharacter_coroot_simpleIndex)}`corootCocharacter_eq_cocharacter_coroot_simpleIndex`:
+  identification with the named coroot.
+* {forward (full := TauCeti.D4Tripled.cartanVector_eq_derivationComp_corootCocharacter)}`cartanVector_eq_derivationComp_corootCocharacter`:
+  the opposite-root bracket identity.
+* {forward (full := TauCeti.D4Tripled.range_derivationCompLieHom_weightTorusIntegralCoordinateMap_eq_span)}`range_derivationCompLieHom_weightTorusIntegralCoordinateMap_eq_span`:
+  the toral tangent image.
+* {forward (full := TauCeti.D4Tripled.cartanBasis)}`cartanBasis`: the basis of this image given by
+  the normalized Cartan vectors.
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
-* J. S. Milne, *Algebraic Groups* (2017), §21.1.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IV.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §21.1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IV.
 
-The construction adapts `TauCeti.Algebra.Lie.E7.Minuscule.Generated.Coroot`, using the
-integral tripled root differentials and the tripled minuscule Serre matrices.
+The construction adapts {module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Generated.Coroot`, using
+the integral tripled root differentials and the tripled minuscule Serre matrices.
 -/
 
 public section
@@ -54,7 +62,7 @@ noncomputable section
 attribute [local instance high] Algebra.toModule
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-- The simple cocharacter obtained by evaluating the `i`-th fundamental-weight coordinate
+/-- The simple cocharacter obtained by evaluating the {lean}`i`-th fundamental-weight coordinate
 and then including the weight torus in the integral carrier. -/
 def corootCocharacter (i : Fin 4) :
     (GeneralLinear.coordinateHopfAlgebra ℤ 24 ⧸ definingIdeal.toIdeal) →ₐc[ℤ]
@@ -70,7 +78,7 @@ theorem corootCocharacter_def (i : Fin 4) :
   (rfl)
 
 /-- The coordinate cocharacter is the named simple coroot of the simply connected D₄ datum,
-with the node numbering of `CartanMatrix.D 4`. -/
+with the node numbering of {lean}`CartanMatrix.D 4`. -/
 theorem corootCocharacter_eq_cocharacter_coroot_simpleIndex
     (ht : (D 4).Valid) (i : Fin 4) :
     corootCocharacter i =

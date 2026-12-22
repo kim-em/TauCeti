@@ -9,27 +9,32 @@ public import TauCeti.Algebra.Lie.Killing.JordanDecomposition.Canonical
 public import TauCeti.Algebra.Lie.Killing.Prod
 import TauCeti.Algebra.Lie.AdjointAction.Prod
 import TauCeti.LinearAlgebra.End.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The internal Jordan decomposition of a product
 
-For finite-dimensional Killing Lie algebras `L` and `L'` over an algebraically closed field, the
-product `L × L'` is again Killing, and its internal Jordan decomposition is computed factor by
-factor: the nilpotent and semisimple parts of `(x, x')` are the pairs of the nilpotent and
-semisimple parts of `x` and `x'`. Since the adjoint action of the product is the componentwise
+For finite-dimensional Killing Lie algebras $`L` and $`L'` over an algebraically closed field, the
+product $`L \times L'` is again Killing, and its internal Jordan decomposition is computed factor by
+factor: the nilpotent and semisimple parts of $`(x, x')` are the pairs of the nilpotent and
+semisimple parts of $`x` and $`x'`. Since the adjoint action of the product is the componentwise
 product of the adjoint actions, componentwise nilpotence and semisimplicity give a commuting
 decomposition of the right kind, and the uniqueness characterization of the canonical parts does
 the rest.
 
 ## Main statements
 
-* `TauCeti.LieAlgebra.jordanDecomposition_prod`: the internal Jordan decomposition of a product.
-* `TauCeti.LieAlgebra.nilpotentPart_prod` and `TauCeti.LieAlgebra.semisimplePart_prod`: the
-  nilpotent and semisimple parts of an element of a product.
+* {forward}`TauCeti.LieAlgebra.jordanDecomposition_prod`: the internal Jordan decomposition of a
+  product.
+* {forward}`TauCeti.LieAlgebra.nilpotentPart_prod` and
+  {forward}`TauCeti.LieAlgebra.semisimplePart_prod`: the nilpotent and semisimple parts of an
+  element of a product.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §5.4.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §5.4.
 -/
 
 public section

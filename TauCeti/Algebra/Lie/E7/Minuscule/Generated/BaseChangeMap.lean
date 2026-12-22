@@ -7,14 +7,18 @@ module
 
 public import TauCeti.Algebra.Lie.E7.Minuscule.Generated.RelativeBaseChange
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The generated E₇ subgroup under arbitrary base change
 
-For any algebra of commutative rings `R → S`, the subgroup generated over `S` by the numbered
+For any algebra of commutative rings $`R \to S`, the subgroup generated over $`S` by the numbered
 root subgroups and weight torus is a closed subgroup of the base change of the subgroup generated
-over `R`. Its coordinate map is the surjection `generatedCoordinateBaseChangeMap`, characterized
-by its compatibility with the ambient general-linear quotient maps.
+over $`R`. Its coordinate map is the surjection
+{forward (full := TauCeti.E7Minuscule.generatedCoordinateBaseChangeMap)}`generatedCoordinateBaseChangeMap`,
+characterized by its compatibility with the ambient general-linear quotient maps.
 
 This direction requires no flatness or freeness, so it applies to reduction of the integral
 carrier modulo a prime. Under free base change the map agrees with the existing coordinate
@@ -22,11 +26,11 @@ isomorphism. Equality of the two subgroups under arbitrary base change is a sepa
 
 ## Main declarations
 
-* `TauCeti.E7Minuscule.generatedCoordinateBaseChangeMap`: the coordinate comparison.
-* `TauCeti.E7Minuscule.generatedCoordinateBaseChangeMap_surjective`: the comparison defines a
-  closed immersion.
-* `TauCeti.E7Minuscule.generatedCoordinateBaseChangeMap_eq_iso_hom`: agreement with the free
-  base-change comparison.
+* {forward}`TauCeti.E7Minuscule.generatedCoordinateBaseChangeMap`: the coordinate comparison.
+* {forward}`TauCeti.E7Minuscule.generatedCoordinateBaseChangeMap_surjective`: the comparison defines
+  a closed immersion.
+* {forward}`TauCeti.E7Minuscule.generatedCoordinateBaseChangeMap_eq_iso_hom`: agreement with the
+  free base-change comparison.
 -/
 
 public section
@@ -42,7 +46,7 @@ attribute [local instance high] Algebra.toModule
 variable (R S : Type u) [CommRing R] [CommRing S] [Algebra R S]
 
 /-- The base change of the defining Hopf ideal lies in the defining Hopf ideal of the subgroup
-generated over `S`. -/
+generated over {lean}`S`. -/
 theorem map_baseChange_generatedDefiningIdeal_le :
     (CommHopfAlgCat.baseChangeHopfIdeal (K := S) (generatedDefiningIdeal R)).map
         (GeneralLinear.coordinateHopfAlgebraBaseChangeIso R S 56).hom.hom ≤

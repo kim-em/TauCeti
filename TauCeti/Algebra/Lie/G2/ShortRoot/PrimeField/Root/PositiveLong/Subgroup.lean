@@ -9,13 +9,16 @@ public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.ClosedGenerators
 public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.PointsFunctor
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.InnerConjugation
 
+set_option doc.verso true
+
 /-!
 # Positive nonsimple long-root subgroups of the short-root G₂ carrier
 
-Conjugating the positive simple long-root subgroup by explicit rank-one words gives closed
-additive subgroups at `3α₁ + α₂` and `3α₁ + 2α₂`. Their matrices are respectively
-`1 + t(E₀₄ - E₂₆)` and `1 - t(E₀₅ + E₁₆)` in the ordered seven-dimensional weight basis.
-The formulas hold over every commutative `𝔽₃`-algebra, not just over the prime field.
+Conjugating the positive simple long-root subgroup by explicit rank-one words gives closed additive
+subgroups at $`3\alpha_1 + \alpha_2` and $`3\alpha_1 + 2\alpha_2`. Their matrices are respectively
+$`1 + t(E_{04} - E_{26})` and $`1 - t(E_{05} + E_{16})` in the ordered seven-dimensional weight
+basis. The formulas hold over every commutative $`\mathbb{F}_3`-algebra, not just over the prime
+field.
 
 The coordinate maps, closed immersions and matrix-valued point homomorphisms describe the
 same subgroups. The torus-conjugation equations identify their integral characters and the
@@ -24,11 +27,11 @@ carrier, not an identification with an independently pinned simply connected gro
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §§4.4 and 5.2.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IX.
+* R. W. Carter, _Simple Groups of Lie Type_, §§4.4 and 5.2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IX.
 
 The coordinate construction follows the Weyl-transported root subgroups in
-`TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.Root.Subgroup`.
+{module -checked}`TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.Root.Subgroup`.
 -/
 
 public section
@@ -43,7 +46,7 @@ universe v w
 noncomputable section
 
 /-- The conjugating root word for the first (index zero) or second (index one) nonsimple
-positive long root. The rank-one words are `xⱼ(1) x₋ⱼ(-1) xⱼ(1)`. -/
+positive long root. The rank-one words are $`x_j(1) x_{-j}(-1) x_j(1)`. -/
 def positiveLongRootConjugator (i : Fin 2) (A : Type v) [CommRing A] [Algebra (ZMod 3) A] :
     points A :=
   let n := fun j : Fin 2 =>
@@ -71,8 +74,8 @@ theorem pointsMap_positiveLongRootConjugator {A : Type v} {B : Type w}
     pointsMap f (positiveLongRootConjugator i A) = positiveLongRootConjugator i B := by
   fin_cases i <;> simp [positiveLongRootConjugator]
 
-/-- The positive long-root homomorphism at `3α₁ + α₂` (index zero) or `3α₁ + 2α₂`
-(index one), normalized by the displayed conjugating word. -/
+/-- The positive long-root homomorphism at $`3\alpha_1 + \alpha_2` (index zero) or
+$`3\alpha_1 + 2\alpha_2` (index one), normalized by the displayed conjugating word. -/
 def positiveLongRootSubgroupPoints (i : Fin 2) (A : Type v) [CommRing A]
     [Algebra (ZMod 3) A] : Multiplicative A →* points A :=
   (MulAut.conj (positiveLongRootConjugator i A)).toMonoidHom.comp
@@ -154,7 +157,7 @@ theorem positiveLongRootSubgroupPoints_injective (i : Fin 2) (A : Type v) [CommR
   · simpa [Matrix.single_apply] using congrFun (congrFun hm 0) 5
 
 /-- Conjugation by the weight torus rescales each long-root parameter by its integral
-character, `(3,-1)` or `(0,1)` in fundamental-weight coordinates. -/
+character, $`(3,-1)` or $`(0,1)` in fundamental-weight coordinates. -/
 theorem weightTorusPoints_conj_positiveLongRootSubgroupPoints (i : Fin 2)
     (A : Type v) [CommRing A] [Algebra (ZMod 3) A] (s : Fin 2 → Aˣ) (t : A) :
     weightTorusPoints A s * positiveLongRootSubgroupPoints i A (Multiplicative.ofAdd t) *
@@ -242,7 +245,7 @@ theorem pointsMulEquiv_positiveLongRootSubgroupCoordinateMap (i : Fin 2)
     pointsMap_positiveLongRootConjugator, pointsMulEquiv_commonKernelLift_root]
   exact (positiveLongRootSubgroupPoints_apply i A _).symm
 
-/-- The positive long-root subgroup as a morphism of group schemes over `𝔽₃`. -/
+/-- The positive long-root subgroup as a morphism of group schemes over $`\mathbb{F}_3`. -/
 def positiveLongRootSubgroup (i : Fin 2) :
     AdditiveGroup.groupScheme (ZMod 3) ⟶ groupScheme :=
   eqToHom (AdditiveGroup.groupScheme_def (ZMod 3)) ≫

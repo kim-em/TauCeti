@@ -23,8 +23,8 @@ set_option doc.verso true
 
 Let $`\mathfrak{l}` be a complex Lie subalgebra of $`\mathfrak{gl}_n(\mathbb{C})`, closed under
 conjugate transpose and with trivial centre. Viewed as a real Lie algebra (the range of
-`LieSubalgebra.restrictScalarsIncl ℝ`), its centre is still trivial, because the real and complex
-brackets agree. So the matrix Cartan criterion
+{name}`LieSubalgebra.restrictScalarsIncl` with scalars restricted to $`\mathbb{R}`), its centre is
+still trivial, because the real and complex brackets agree. So the matrix Cartan criterion
 {name}`LieSubalgebra.isCartanInvolution_restrictNegConjTranspose_iff` makes
 $`\theta(X) = -X^{\mathsf{H}}` a Cartan involution of $`\mathfrak{l}` as a real Lie algebra (Knapp,
 Prop. 6.28).

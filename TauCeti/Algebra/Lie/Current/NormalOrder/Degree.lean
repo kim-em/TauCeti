@@ -9,19 +9,23 @@ public import TauCeti.Algebra.Lie.Current.CompletedDerivation
 public import TauCeti.Algebra.Lie.Current.NormalOrder.Basic
 
 import Mathlib.Topology.Algebra.InfiniteSum.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degree of normally ordered modes in the completed enveloping algebra
 
-Over any commutative ring `R`, the completed degree derivation `t d/dt`
-(`TauCeti.CurrentAlgebra.vectorFieldCompletedEnvelopingDerivation`) multiplies every normally
-ordered summand of `:x y:_n` by `n`, so by continuity it sends `:x y:_n` to `n • :x y:_n`
-(`TauCeti.CurrentAlgebra.vectorFieldCompletedEnvelopingDerivation_single_one_normalOrderedMode`).
+Over any commutative ring $`R`, the completed degree derivation $`t \frac{d}{dt}`
+({name}`TauCeti.CurrentAlgebra.vectorFieldCompletedEnvelopingDerivation`) multiplies every normally
+ordered summand of $`{:}x\,y{:}_n` by $`n`, so by continuity it sends $`{:}x\,y{:}_n` to
+$`n \cdot {:}x\,y{:}_n`
+({forward}`TauCeti.CurrentAlgebra.vectorFieldCompletedEnvelopingDerivation_single_one_normalOrderedMode`).
 
 ## Main results
 
-* `TauCeti.CurrentAlgebra.vectorFieldCompletedEnvelopingDerivation_single_one_normalOrderedMode`:
-  the completed degree derivation `t d/dt` acts by `n` on `:x y:_n`.
+* {forward}`TauCeti.CurrentAlgebra.vectorFieldCompletedEnvelopingDerivation_single_one_normalOrderedMode`:
+  the completed degree derivation $`t \frac{d}{dt}` acts by $`n` on $`{:}x\,y{:}_n`.
 -/
 
 public section
@@ -43,8 +47,8 @@ variable {R L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
 local notation "UK" => CentralQuotient R (centralElement (twoCocycleOfBilinear R L Φ hΦ hΦs)) a
 local notation "Û" => CompletedEnveloping Φ hΦ hΦs a
 
-/-- On the uncompleted level algebra, the degree derivation `t d/dt` multiplies every summand of
-`:x y:_n` at any cut `p` by `n`. -/
+/-- On the uncompleted level algebra, the degree derivation $`t \frac{d}{dt}` multiplies every
+summand of $`{:}x\,y{:}_n` at any cut {lean}`p` by {lean}`n`. -/
 private theorem vectorFieldEnvelopingDerivation_single_one_normalOrderedSummand
     (p n m : ℤ) (x y : L) :
     (vectorFieldEnvelopingDerivation Φ hΦ hΦs a (HahnSeries.single 1 1) : Module.End R UK)
@@ -59,8 +63,8 @@ private theorem vectorFieldEnvelopingDerivation_single_one_normalOrderedSummand
     congr 1
     ring
 
-/-- **The completed degree derivation multiplies `:x y:_n` by `n`**, over any commutative ring and
-at every central value `a`. -/
+/-- *The completed degree derivation multiplies $`{:}x\,y{:}_n` by {lean}`n`*, over any commutative
+ring and at every central value {lean}`a`. -/
 @[simp]
 theorem vectorFieldCompletedEnvelopingDerivation_single_one_normalOrderedMode
     (n : ℤ) (x y : L) :

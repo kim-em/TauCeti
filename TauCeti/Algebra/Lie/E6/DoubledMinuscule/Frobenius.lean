@@ -11,20 +11,24 @@ public import TauCeti.Algebra.Lie.E6.DoubledMinuscule.PointsFunctor
 -- The toral-closure Frobenius is used only inside the proof of `frobenius_weightTorusPoints`, so
 -- it is imported privately rather than re-exported to consumers of this module.
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Frobenius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Frobenius of the doubled type-E6 minuscule carrier
 
-`TauCeti.E6DoubledMinuscule.groupScheme` is the explicit full-weight type-`E₆` carrier over `ℤ`
-built from `V(ϖ₁) ⊕ V(ϖ₆)`, and `TauCeti.E6DoubledMinuscule.points A` realizes its `A`-valued
-points as a subgroup of `GL₅₄(A)`. Over a commutative ring `A` of exponential characteristic `p`,
-entrywise `p ^ k`-th powers are a homomorphism of value rings, so the carrier's functoriality
+{name}`TauCeti.E6DoubledMinuscule.groupScheme` is the explicit full-weight type-$`E_6` carrier over
+$`\mathbb{Z}` built from $`V(\varpi_1) \oplus V(\varpi_6)`, and
+{name}`TauCeti.E6DoubledMinuscule.points` applied to $`A` realizes its $`A`-valued points as a
+subgroup of $`\operatorname{GL}_{54}(A)`. Over a commutative ring $`A` of exponential characteristic
+$`p`, entrywise $`p^k`-th powers are a homomorphism of value rings, so the carrier's functoriality
 turns them into a group endomorphism of its points.
 
-This file names that endomorphism `TauCeti.E6DoubledMinuscule.frobenius` and records its
+This file names that endomorphism {forward}`TauCeti.E6DoubledMinuscule.frobenius` and records its
 characteristic equations:
 
-```text
+```
 F (g)ᵢⱼ = gᵢⱼ ^ (p ^ k),
 F (xᵢ(u)) = xᵢ(u ^ (p ^ k)),
 F (t(s)) = t(s ^ (p ^ k)).
@@ -34,59 +38,67 @@ The zeroth iterate is the identity, exponents add under composition and multiply
 powers in the endomorphism monoid, and the fixed points are the points of the same carrier over
 the Frobenius-fixed subring.
 
-The `27`-dimensional carrier already carries a Frobenius, `TauCeti.E6Minuscule.frobenius`, and it
-is the one the untwisted family `E₆(q)` is built from. What the doubled carrier adds is the index
-set on which the `E₆` diagram symmetry acts, by
-`TauCeti.DynkinType.e6DoubledMinusculeWeight_e6DoubledMinusculeGraphPerm`, whereas that symmetry
-moves every minuscule weight off the twenty-seven-element table by
-`TauCeti.DynkinType.e6MinusculeWeight_comp_graphPermE6_notMem_range`. A Steinberg map composing a
-graph automorphism with a field Frobenius therefore needs the Frobenius of *this* carrier, which
-is what is built here. The graph automorphism is built in a separate module, and no declaration
-below mentions the diagram symmetry.
+The $`27`-dimensional carrier already carries a Frobenius,
+{name (scope := "TauCeti.Algebra.Lie.E6.Minuscule.Frobenius")}`TauCeti.E6Minuscule.frobenius`, and
+it is the one the untwisted family $`E_6(q)` is built from. What the doubled carrier adds is the
+index set on which the $`E_6` diagram symmetry acts, by
+{name}`TauCeti.DynkinType.e6DoubledMinusculeWeight_e6DoubledMinusculeGraphPerm`, whereas that
+symmetry moves every minuscule weight off the twenty-seven-element table by
+{name}`TauCeti.DynkinType.e6MinusculeWeight_comp_graphPermE6_notMem_range`. A Steinberg map
+composing a graph automorphism with a field Frobenius therefore needs the Frobenius of _this_
+carrier, which is what is built here. The graph automorphism is built in a separate module, and no
+declaration below mentions the diagram symmetry.
 
 Nothing here asserts reductivity, maximality of the weight torus, an identification of the
 carrier's root datum, or any finiteness or simplicity statement.
 
 ## Main declarations
 
-* `TauCeti.E6DoubledMinuscule.frobenius`: the `p ^ k`-power Frobenius on the carrier's points.
-* `TauCeti.E6DoubledMinuscule.coe_frobenius` and `coe_frobenius_apply`: its matrix and entrywise
-  actions.
-* `TauCeti.E6DoubledMinuscule.frobenius_eq_map`: it is the functorial map on points induced
+* {forward}`TauCeti.E6DoubledMinuscule.frobenius`: the $`p^k`-power Frobenius on the carrier's
+  points.
+* {forward}`TauCeti.E6DoubledMinuscule.coe_frobenius` and
+  {forward (full := TauCeti.E6DoubledMinuscule.coe_frobenius_apply)}`coe_frobenius_apply`: its
+  matrix and entrywise actions.
+* {forward}`TauCeti.E6DoubledMinuscule.frobenius_eq_map`: it is the functorial map on points induced
   by the iterated Frobenius of the value ring.
-* `TauCeti.E6DoubledMinuscule.frobenius_rootSubgroupPoints`: its action on every numbered
+* {forward}`TauCeti.E6DoubledMinuscule.frobenius_rootSubgroupPoints`: its action on every numbered
   simple-root subgroup.
-* `TauCeti.E6DoubledMinuscule.frobenius_weightTorusPoints`: its action on the split weight torus.
-* `TauCeti.E6DoubledMinuscule.frobenius_zero`, `frobenius_add` and `frobenius_pow`: its iteration
-  laws.
-* `TauCeti.E6DoubledMinuscule.frobenius_eq_self_iff` and
-  `TauCeti.E6DoubledMinuscule.map_subtype_fixedSubgroup_frobenius_eq`: which points it fixes, and
-  the identification of the fixed subgroup with the points over the Frobenius-fixed subring.
+* {forward}`TauCeti.E6DoubledMinuscule.frobenius_weightTorusPoints`: its action on the split weight
+  torus.
+* {forward}`TauCeti.E6DoubledMinuscule.frobenius_zero`,
+  {forward (full := TauCeti.E6DoubledMinuscule.frobenius_add)}`frobenius_add` and
+  {forward (full := TauCeti.E6DoubledMinuscule.frobenius_pow)}`frobenius_pow`: its iteration laws.
+* {forward}`TauCeti.E6DoubledMinuscule.frobenius_eq_self_iff` and
+  {forward}`TauCeti.E6DoubledMinuscule.map_subtype_fixedSubgroup_frobenius_eq`: which points it
+  fixes, and the identification of the fixed subgroup with the points over the Frobenius-fixed
+  subring.
 
 ## References
 
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*, §1.17.
-* R. W. Carter, *Simple Groups of Lie Type*, §12.2, for the doubled minuscule realization on
-  which the twisted family `²E₆(q)` is built.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_, §1.17.
+* R. W. Carter, _Simple Groups of Lie Type_, §12.2, for the doubled minuscule realization on
+  which the twisted family $`{}^2E_6(q)` is built.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 * The formal organization follows the carrier specializations
-  `TauCeti.Algebra.Lie.E6.Minuscule.Frobenius`,
-  `TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.Frobenius` and
-  `TauCeti.Algebra.Lie.Symplectic.StandardCarrier.Frobenius`, and the power law follows
-  `TauCeti.DynkinType.geckFrobenius_pow` in
-  `TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Frobenius`. Every
-  general fact used about entrywise Frobenius is consumed rather than reproved: the facts about
-  the points cut out by a Hopf ideal from
-  `TauCeti.Algebra.AlgebraicGroup.Frobenius.GeneralLinear`, and the entrywise Frobenius of a
+  {module -checked}`TauCeti.Algebra.Lie.E6.Minuscule.Frobenius`,
+  {module -checked}`TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.Frobenius` and
+  {module -checked}`TauCeti.Algebra.Lie.Symplectic.StandardCarrier.Frobenius`, and the power law
+  follows
+  {name (scope := "TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Frobenius")}`TauCeti.DynkinType.geckFrobenius_pow`
+  in
+  {module -checked}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Frobenius`.
+  Every general fact used about entrywise Frobenius is consumed rather than reproved: the facts
+  about the points cut out by a Hopf ideal from
+  {module}`TauCeti.Algebra.AlgebraicGroup.Frobenius.GeneralLinear`, and the entrywise Frobenius of a
   weight-torus matrix from
-  `TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Frobenius`.
+  {module}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Frobenius`.
 
 ## Applications
 
-The Steinberg map of the twisted family `²E₆(q)` is `γ ∘ Frob_q`, the graph automorphism `γ` after
-the `q`-power Frobenius, on the points of a carrier for the `E₆` diagram over an algebraic closure
-of `ZMod p`. This file does not identify the carrier with the pinned simply connected
-Chevalley--Demazure group.
+The Steinberg map of the twisted family $`{}^2E_6(q)` is $`\gamma \circ \operatorname{Frob}_q`, the
+graph automorphism $`\gamma` after the $`q`-power Frobenius, on the points of a carrier for the
+$`E_6` diagram over an algebraic closure of {forward_lean}`ZMod p`. This file does not identify the
+carrier with the pinned simply connected Chevalley--Demazure group.
 -/
 
 public section
@@ -99,32 +111,32 @@ noncomputable section
 
 variable (p k : ℕ) (A : Type v) [CommRing A] [ExpChar A p]
 
-/-- **The `p ^ k`-power Frobenius endomorphism of the full-weight doubled type-`E₆` minuscule
-carrier**, the functorial map on points induced by the iterated Frobenius endomorphism of the
+/-- *The $`p^k`-power Frobenius endomorphism of the full-weight doubled type-$`E_6` minuscule
+carrier*, the functorial map on points induced by the iterated Frobenius endomorphism of the
 value ring.
 
-For `p` prime, `0 < k`, and `A` an algebraic closure of `ZMod p`, this is the Frobenius factor of
-the Steinberg map that a future construction of the twisted family `²E₆(p ^ k)` composes with the
-`E₆` graph automorphism. -/
+For {lean}`p` prime, $`0 < k`, and {lean}`A` an algebraic closure of {lean}`ZMod p`, this is the
+Frobenius factor of the Steinberg map that a future construction of the twisted family
+$`{}^2E_6(p^k)` composes with the $`E_6` graph automorphism. -/
 def frobenius : points A →* points A :=
   (pointsPresentation A).map (pointsPresentation A) (iterateFrobenius A p k)
 
 /-- The Frobenius endomorphism of the doubled minuscule carrier acts by entrywise Frobenius.
 
-This is not a `simp` lemma because `coe_frobenius_apply` is the canonical coefficient-level
-normal form. -/
+This is not a {tactic}`simp` lemma because {forward}`coe_frobenius_apply` is the canonical
+coefficient-level normal form. -/
 theorem coe_frobenius (g : points A) :
     (frobenius p k A g : _root_.Matrix.GeneralLinearGroup (Fin 54) A) =
       _root_.Matrix.GeneralLinearGroup.map (iterateFrobenius A p k) g := by
   rw [frobenius, GeneralLinear.IntegralPointsPresentation.coe_map]
 
-/-- **The carrier Frobenius is the functorial map on points** induced by the iterated Frobenius
+/-- *The carrier Frobenius is the functorial map on points* induced by the iterated Frobenius
 endomorphism of the value ring. -/
 theorem frobenius_eq_map : frobenius p k A =
       (pointsPresentation A).map (pointsPresentation A) (iterateFrobenius A p k) := by
   rw [frobenius]
 
-/-- Entrywise, the Frobenius endomorphism raises each matrix coefficient to its `p ^ k`-th
+/-- Entrywise, the Frobenius endomorphism raises each matrix coefficient to its $`p^k`-th
 power. -/
 @[simp]
 theorem coe_frobenius_apply (g : points A) (i j : Fin 54) :
@@ -134,8 +146,8 @@ theorem coe_frobenius_apply (g : points A) (i j : Fin 54) :
         _root_.Matrix (Fin 54) (Fin 54) A) i j ^ p ^ k := by
   rw [coe_frobenius, _root_.Matrix.GeneralLinearGroup.map_apply, iterateFrobenius_def]
 
-/-- **Frobenius raises the parameter of every numbered doubled type-`E₆` simple-root subgroup to
-its `p ^ k`-th power.** -/
+/-- *Frobenius raises the parameter of every numbered doubled type-$`E_6` simple-root subgroup to
+its $`p^k`-th power.* -/
 @[simp]
 theorem frobenius_rootSubgroupPoints (i : Fin 6 ⊕ Fin 6) (u : Multiplicative A) :
     frobenius p k A (rootSubgroupPoints i A u) =
@@ -144,8 +156,8 @@ theorem frobenius_rootSubgroupPoints (i : Fin 6 ⊕ Fin 6) (u : Multiplicative A
   rw [frobenius, map_rootSubgroupPoints]
   exact Subtype.ext (by rw [iterateFrobenius_def])
 
-/-- **Frobenius raises every coordinate of the pinned split weight torus to its `p ^ k`-th
-power.** -/
+/-- *Frobenius raises every coordinate of the pinned split weight torus to its $`p^k`-th
+power.* -/
 @[simp]
 theorem frobenius_weightTorusPoints (s : Fin 6 → Aˣ) :
     frobenius p k A (weightTorusPoints A s) = weightTorusPoints A (s ^ p ^ k) :=
@@ -165,9 +177,9 @@ theorem frobenius_add (m : ℕ) :
   rw [frobenius, frobenius, frobenius, iterateFrobenius_add,
     GeneralLinear.IntegralPointsPresentation.map_comp (Q := pointsPresentation A)]
 
-/-- **Frobenius exponents multiply under taking powers**: the `m`-th power of the `p ^ k`-power
+/-- *Frobenius exponents multiply under taking powers*: the {lean}`m`-th power of the $`p^k`-power
 Frobenius of the doubled minuscule carrier, in the endomorphism monoid of its points, is its
-`p ^ (k * m)`-power Frobenius. -/
+$`p^{k \cdot m}`-power Frobenius. -/
 -- `Monoid.End` is definitionally a bundled `MonoidHom`; the `show` picks its composition monoid
 -- structure before the power is elaborated.
 theorem frobenius_pow (m : ℕ) :
@@ -185,8 +197,8 @@ theorem frobenius_eq_self_iff (g : points A) :
   rw [← SetLike.coe_eq_coe, coe_frobenius,
     _root_.Matrix.GeneralLinearGroup.map_iterateFrobenius_eq_self_iff]
 
-/-- **The Frobenius-fixed points of the full-weight doubled minuscule carrier are its points over
-the Frobenius-fixed subring.** -/
+/-- *The Frobenius-fixed points of the full-weight doubled minuscule carrier are its points over
+the Frobenius-fixed subring.* -/
 theorem map_subtype_fixedSubgroup_frobenius_eq :
     (fixedSubgroup (frobenius p k A)).map (points A).subtype =
       (points ↥(frobeniusFixedSubring A p k)).map

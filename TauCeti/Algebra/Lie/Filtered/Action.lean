@@ -8,28 +8,35 @@ module
 public import TauCeti.Algebra.Lie.Graded.Truncation
 public import TauCeti.Algebra.PositiveDegrees.RestrictScalars
 public import TauCeti.LinearAlgebra.Submodule.CompleteFiltration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-order filtration-raising Lie actions
 
 A filtration-raising action of a positively graded Lie algebra on a filtered module descends
 to the finite-order coefficient modules for any decreasing coefficient filtration, and the
-quotient transitions intertwine the actions. If `F 0 = ⊤`, the order-`k` action also factors
-through the order-`k` Lie truncation and every acting endomorphism has `(k + 1)`st power zero.
+quotient transitions intertwine the actions. If $`F 0 = \top`, the order-$`k` action also factors
+through the order-$`k` Lie truncation and every acting endomorphism has $`(k + 1)`st power zero.
 These are the finite-order representations needed for exponentiating actions on completed
 coefficient modules.
 
-The quotient representation uses Mathlib's `LieSubmodule.Quotient.actionAsEndoMap`.
-Products of acting endomorphisms raise the coefficient order by at least their length.
-The coefficient filtration is an arbitrary decreasing family of submodules, as used by
-`ModuleTower.quotients`. The adjoint action is filtration-raising for its own degree filtration.
-The detection predicate `IsFiltrationDetected` records when coefficients at some order witness
-the action of each Lie element surviving a degree cutoff. No freeness, separatedness,
-finite-dimensionality, or characteristic-zero assumption is needed.
+The quotient representation uses Mathlib's {name}`LieSubmodule.Quotient.actionAsEndoMap`. Products
+of acting endomorphisms raise the coefficient order by at least their length. The coefficient
+filtration is an arbitrary decreasing family of submodules, as used by
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.Tower.Quotient")}`ModuleTower.quotients`. The
+adjoint action is filtration-raising for its own degree filtration. The detection predicate
+{forward (full := TauCeti.IsFiltrationDetected)}`IsFiltrationDetected` records when coefficients at
+some order witness the action of each Lie element surviving a degree cutoff. No freeness,
+separatedness, finite-dimensionality, or characteristic-zero assumption is needed.
 
-Adapted from `Mei/Algebra/Lie/Filtered/Action.lean` in
+Adapted from [Mei/Algebra/Lie/Filtered/Action.lean][Action] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` (Apache 2.0).
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] (Apache 2.0).
+
+[Action]: https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/Algebra/Lie/Filtered/Action.lean
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section
@@ -42,9 +49,9 @@ variable {N R L M : Type*} [AddCommMonoid N] [CommRing R]
   [LieRing L] [LieAlgebra R L] [AddCommGroup M] [Module R M]
   [LieRingModule L M]
 
-/-- An action raises filtration orders when Lie terms of degree at least `a + 1` send
-module terms of order `b` into order `a + b + 1`. The successor convention agrees with
-`PositiveDegrees.degreeSubmodule`, which consists of Lie degrees strictly above its cutoff. -/
+/-- An action raises filtration orders when Lie terms of degree at least $`a + 1` send
+module terms of order $`b` into order $`a + b + 1`. The successor convention agrees with
+{name}`PositiveDegrees.degreeSubmodule`, which consists of Lie degrees strictly above its cutoff. -/
 class IsFiltrationRaising (d : PositiveDegrees N) (ℒ : N → Submodule R L)
     (F : ℕ → Submodule R M) : Prop where
   /-- Lie and module filtration orders add under the action. -/
@@ -52,8 +59,8 @@ class IsFiltrationRaising (d : PositiveDegrees N) (ℒ : N → Submodule R L)
     x ∈ d.degreeSubmodule ℒ a → m ∈ F b →
       ⁅x, m⁆ ∈ F (a + b + 1)
 
-/-- The filtration detects the Lie action when each element surviving order `k` acts
-nontrivially on some term of order `b` modulo order `b + k + 2`. -/
+/-- The filtration detects the Lie action when each element surviving order $`k` acts
+nontrivially on some term of order $`b` modulo order $`b + k + 2`. -/
 class IsFiltrationDetected (d : PositiveDegrees N) (ℒ : N → Submodule R L)
     (F : ℕ → Submodule R M) : Prop where
   /-- A coefficient at some order detects a Lie element surviving the specified degree cutoff. -/
@@ -85,7 +92,7 @@ instance IsFiltrationRaising.restrictScalars {S : Type*} [CommRing S] [SMul S R]
     exact IsFiltrationRaising.lie_mem (d := d) (ℒ := ℒ) (F := F) hx hm
 
 /-- Bracketing raises the degree filtration on the Lie algebra itself. At positive
-order `b`, the family retains degrees at least `b`. For a positive grading its
+order $`b`, the family retains degrees at least $`b`. For a positive grading its
 zeroth term is the whole algebra. -/
 instance IsFiltrationRaising.adjoint (d : PositiveDegrees N) (ℒ : N → Submodule R L)
     [SetLike.GradedBracket ℒ ℒ] :
@@ -145,7 +152,7 @@ theorem mem_filtrationLieSubmodule {b : ℕ} {m : M} :
 
 variable [LieModule R L M]
 
-/-- The representation on the module retaining coefficient orders at most `k`. -/
+/-- The representation on the module retaining coefficient orders at most {lean}`k`. -/
 def quotientLieAction (k : ℕ) : L →ₗ⁅R⁆ Module.End R (M ⧸ F (k + 1)) :=
   LieSubmodule.Quotient.actionAsEndoMap (d.filtrationLieSubmodule ℒ F hF (k + 1))
 
@@ -156,7 +163,7 @@ theorem quotientLieAction_mk (k : ℕ) (x : L) (m : M) :
       Submodule.Quotient.mk ⁅x, m⁆ := (rfl)
 
 open scoped Pointwise in
-/-- At order `k`, every product of `k + 1` acting endomorphisms vanishes. -/
+/-- At order {lean}`k`, every product of $`k + 1` acting endomorphisms vanishes. -/
 theorem pow_range_quotientLieAction_subset_zero (hF0 : F 0 = ⊤) (k : ℕ) :
     Set.range (d.quotientLieAction ℒ F hF k) ^ (k + 1) ⊆ {0} := by
   have step (n b : ℕ) (u : Module.End R (M ⧸ F (k + 1)))
@@ -183,7 +190,7 @@ theorem pow_range_quotientLieAction_subset_zero (hF0 : F 0 = ⊤) (k : ℕ) :
   simpa using hm'
 
 open scoped Pointwise in
-/-- At order `k`, the `(k + 1)`st power of every acting endomorphism vanishes. -/
+/-- At order {lean}`k`, the $`(k + 1)`st power of every acting endomorphism vanishes. -/
 @[simp]
 theorem quotientLieAction_pow_eq_zero (hF0 : F 0 = ⊤) (k : ℕ) (x : L) :
     d.quotientLieAction ℒ F hF k x ^ (k + 1) = 0 :=
@@ -235,7 +242,7 @@ include hF0
 variable [LieModule R L M] [DecidableEq N] [GradedLieAlgebra ℒ]
   [IsPositiveGrading d ℒ] [IsFiltrationRaising d ℒ F]
 
-/-- Lie terms above order `k` act trivially on the order-`k` coefficient module. -/
+/-- Lie terms above order {lean}`k` act trivially on the order-{lean}`k` coefficient module. -/
 theorem degreeIdeal_le_ker_quotientLieAction (k : ℕ) :
     d.degreeIdeal ℒ k ≤ (d.quotientLieAction ℒ F hF k).ker := by
   intro x hx
@@ -252,7 +259,7 @@ theorem degreeIdeal_le_ker_quotientLieAction (k : ℕ) :
     IsFiltrationRaising.lie_mem (d := d) (ℒ := ℒ) (F := F) hx'
       (by simp [hF0] : m ∈ F 0)
 
-/-- The action of the order-`k` Lie truncation on the order-`k` coefficient module. -/
+/-- The action of the order-{lean}`k` Lie truncation on the order-{lean}`k` coefficient module. -/
 def truncatedLieAction (k : ℕ) :
     d.truncatedLie ℒ k →ₗ⁅R⁆ Module.End R (M ⧸ F (k + 1)) :=
   (d.degreeIdeal ℒ k).liftQ (d.quotientLieAction ℒ F hF k)

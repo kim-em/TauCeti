@@ -10,124 +10,155 @@ public import Mathlib.Algebra.Lie.Nilpotent
 public import Mathlib.Algebra.Lie.Solvable
 -- Private: `fin_cases` is used only inside proofs.
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The standard Borel subalgebra of `gl n R`, and the two nilpotent triangles
+# The standard Borel subalgebra of $`\operatorname{gl}(n, R)`, and the two nilpotent triangles
 
-Order the index type `n` linearly. The upper triangular matrices form a Lie subalgebra
-`TauCeti.upperTriangular R n` of `gl n R = Matrix n n R`, and the strictly upper triangular
-matrices form a Lie subalgebra `TauCeti.strictUpperTriangular R n` inside it. This is the *matrix
-unit positive system* of `gl n R`: the raising operators are the matrix units `Eᵢⱼ` with `i < j`,
-and `strictUpperTriangular R n` is the span of those. Over a domain away from characteristic two,
-that span is the sum of the root spaces of the positive roots `εᵢ - εⱼ`, `i < j`, for the diagonal
-Cartan subalgebra `TauCeti.diagonalCartan R n`; without those hypotheses the root spaces can be
-larger (in characteristic two the root space of `εᵢ - εⱼ` also contains the lowering matrix unit
-`Eⱼᵢ`), as explained in the implementation notes below.
+Order the index type $`n` linearly. The upper triangular matrices form a Lie subalgebra
+{forward}`TauCeti.upperTriangular` applied to $`R` and $`n` of
+$`\operatorname{gl}(n, R) = \operatorname{Matrix}(n, n, R)`, and the strictly upper triangular
+matrices form a Lie subalgebra {forward}`TauCeti.strictUpperTriangular` applied to $`R` and $`n`
+inside it. This is the *matrix unit positive system* of $`\operatorname{gl}(n, R)`: the raising
+operators are the matrix units $`E_{ij}` with $`i < j`, and
+{forward}`TauCeti.strictUpperTriangular` applied to $`R` and $`n` is the span of those. Over a
+domain away from characteristic two, that span is the sum of the root spaces of the positive roots
+$`\varepsilon_i - \varepsilon_j`, $`i < j`, for the diagonal Cartan subalgebra
+{name}`TauCeti.diagonalCartan` applied to $`R` and $`n`; without those hypotheses the root spaces
+can be larger (in characteristic two the root space of $`\varepsilon_i - \varepsilon_j` also
+contains the lowering matrix unit $`E_{ji}`), as explained in the implementation notes below.
 
 The two subalgebras fit together in the usual way. The upper triangular matrices are the direct sum
 of the diagonal ones and the strictly upper triangular ones
-(`TauCeti.upperTriangular_toSubmodule_eq_sup` and
-`TauCeti.disjoint_diagonalCartan_strictUpperTriangular`), which is the decomposition `𝔟 = 𝔥 ⊕ 𝔫⁺`.
-The Borel subalgebra is self-normalizing (`TauCeti.upperTriangular_normalizer_eq_self`), and the
-bracket of *any two* upper triangular matrices is already strictly upper triangular
-(`TauCeti.lie_mem_strictUpperTriangular`), because the diagonal of a commutator of upper triangular
-matrices is the commutator of the diagonals and `R` is commutative. In particular the strictly upper
-triangular matrices are a Lie ideal of the Borel subalgebra,
-`TauCeti.strictUpperTriangularIdeal`.
+({forward}`TauCeti.upperTriangular_toSubmodule_eq_sup` and
+{forward}`TauCeti.disjoint_diagonalCartan_strictUpperTriangular`), which is the decomposition
+$`\mathfrak{b} = \mathfrak{h} \oplus \mathfrak{n}^+`. The Borel subalgebra is self-normalizing
+({forward}`TauCeti.upperTriangular_normalizer_eq_self`), and the bracket of _any two_ upper
+triangular matrices is already strictly upper triangular
+({forward}`TauCeti.lie_mem_strictUpperTriangular`), because the diagonal of a commutator of upper
+triangular matrices is the commutator of the diagonals and $`R` is commutative. In particular the
+strictly upper triangular matrices are a Lie ideal of the Borel subalgebra,
+{forward}`TauCeti.strictUpperTriangularIdeal`.
 
 On the other side of the diagonal, the strictly lower triangular matrices form the opposite
-nilpotent subalgebra `TauCeti.strictLowerTriangular R n = 𝔫⁻`, and together with the Borel
-subalgebra they exhaust `gl n R`
-(`TauCeti.exists_mem_strictLowerTriangular_add_mem_upperTriangular`). That triangular decomposition
-`gl n R = 𝔫⁻ + 𝔟` is what reduces the stability of a submodule of a `gl n R`-module under all of
-`gl n R` to its stability under the two triangles, which is how the highest weight theory of
-`gl n` uses this file.
+nilpotent subalgebra $`\mathfrak{n}^-`, {forward}`TauCeti.strictLowerTriangular` applied to $`R`
+and $`n`, and together with the Borel
+subalgebra they exhaust $`\operatorname{gl}(n, R)`
+({forward}`TauCeti.exists_mem_strictLowerTriangular_add_mem_upperTriangular`). That triangular
+decomposition $`gl n R = \mathfrak{n}^- + \mathfrak{b}` is what reduces the stability of a submodule
+of a $`\operatorname{gl}(n, R)`-module under all of $`\operatorname{gl}(n, R)` to its stability
+under the two triangles, which is how the highest weight theory of $`\operatorname{gl}(n)` uses this
+file.
 
 ## Main definitions
 
-* `TauCeti.upperTriangular R n`: the upper triangular matrices, as a
-  `LieSubalgebra R (Matrix n n R)`. This is the standard Borel subalgebra of `gl n R`.
-* `TauCeti.strictUpperTriangular R n`: the strictly upper triangular matrices, as a
-  `LieSubalgebra R (Matrix n n R)`. This is the positive nilpotent ideal `𝔫⁺` of the standard
-  Borel subalgebra.
-* `TauCeti.strictUpperTriangularIdeal R n`: the same subalgebra, packaged as a Lie ideal of
-  `upperTriangular R n`.
-* `TauCeti.strictLowerTriangular R n`: the strictly lower triangular matrices, as a
-  `LieSubalgebra R (Matrix n n R)`. This is the opposite nilpotent subalgebra `𝔫⁻`.
+* {forward}`TauCeti.upperTriangular` applied to $`R` and $`n`: the upper triangular matrices, as a
+  {name}`LieSubalgebra` over $`R` of the {name}`Matrix` algebra $`\operatorname{Matrix}(n, n, R)`.
+  This is the standard Borel subalgebra of $`\operatorname{gl}(n, R)`.
+* {forward}`TauCeti.strictUpperTriangular` applied to $`R` and $`n`: the strictly upper triangular
+  matrices, as a {name}`LieSubalgebra` over $`R` of the {name}`Matrix` algebra
+  $`\operatorname{Matrix}(n, n, R)`. This is the positive nilpotent ideal $`\mathfrak{n}^+` of the
+  standard Borel subalgebra.
+* {forward}`TauCeti.strictUpperTriangularIdeal` applied to $`R` and $`n`: the same subalgebra,
+  packaged as a Lie ideal of {forward (full := TauCeti.upperTriangular)}`upperTriangular` applied to
+  $`R` and $`n`.
+* {forward}`TauCeti.strictLowerTriangular` applied to $`R` and $`n`: the strictly lower triangular
+  matrices, as a {name}`LieSubalgebra` over $`R` of the {name}`Matrix` algebra
+  $`\operatorname{Matrix}(n, n, R)`. This is the opposite nilpotent subalgebra $`\mathfrak{n}^-`.
 
 ## Main results
 
-* `TauCeti.lie_mem_strictUpperTriangular`: the bracket of two upper triangular matrices is strictly
-  upper triangular.
-* `TauCeti.exists_mem_strictLowerTriangular_add_mem_upperTriangular`: the triangular decomposition
-  `gl n R = 𝔫⁻ + 𝔟`, in the form the highest weight theory uses it.
-* `TauCeti.upperTriangular_toSubmodule_eq_sup` and
-  `TauCeti.disjoint_diagonalCartan_strictUpperTriangular`: the decomposition `𝔟 = 𝔥 ⊕ 𝔫⁺`.
-* `TauCeti.upperTriangular_normalizer_eq_self`: the Borel subalgebra is self-normalizing.
-* `TauCeti.strictUpperTriangular_toSubmodule_eq_iSup`: `𝔫⁺` is spanned by the matrix units `Eᵢⱼ`
-  with `i < j`, and, over a domain away from characteristic two,
-  `TauCeti.strictUpperTriangular_toSubmodule_eq_iSup_rootSpace` reads this as the sum of the root
-  spaces of the positive roots.
-* `𝔫⁺` is a free module of finite rank over any commutative ring, the entries strictly above the
-  diagonal being free coordinates: this is where the `Module.Free` and `Module.Finite` instances
-  for `TauCeti.strictUpperTriangular R n` come from.
+* {forward}`TauCeti.lie_mem_strictUpperTriangular`: the bracket of two upper triangular matrices is
+  strictly upper triangular.
+* {forward}`TauCeti.exists_mem_strictLowerTriangular_add_mem_upperTriangular`: the triangular
+  decomposition $`gl n R = \mathfrak{n}^- + \mathfrak{b}`, in the form the highest weight theory
+  uses it.
+* {forward}`TauCeti.upperTriangular_toSubmodule_eq_sup` and
+  {forward}`TauCeti.disjoint_diagonalCartan_strictUpperTriangular`: the decomposition
+  $`\mathfrak{b} = \mathfrak{h} \oplus \mathfrak{n}^+`.
+* {forward}`TauCeti.upperTriangular_normalizer_eq_self`: the Borel subalgebra is self-normalizing.
+* {forward}`TauCeti.strictUpperTriangular_toSubmodule_eq_iSup`: $`\mathfrak{n}^+` is spanned by the
+  matrix units $`E_{ij}` with $`i < j`, and, over a domain away from characteristic two,
+  {forward}`TauCeti.strictUpperTriangular_toSubmodule_eq_iSup_rootSpace` reads this as the sum of
+  the root spaces of the positive roots.
+* $`\mathfrak{n}^+` is a free module of finite rank over any commutative ring, the entries strictly
+  above the diagonal being free coordinates: this is where the {name}`Module.Free` and
+  {name}`Module.Finite` instances for {forward}`TauCeti.strictUpperTriangular` applied to $`R` and
+  $`n` come from.
 
 ## Implementation notes
 
-`𝔫⁺` is called here the *positive nilpotent ideal* of the Borel subalgebra, never its nilradical:
-for `gl n R` the two differ as soon as `n` is nonempty and `R` is nontrivial, because the nonzero
-scalar matrices are then central in `gl n R` and so span a further nilpotent ideal of
-`upperTriangular R n` outside `strictUpperTriangular R n`; for an empty index type, or over the
-trivial ring, `gl n R` is zero and the two agree. For a singleton index type this is the whole
-story: `upperTriangular R n` is then all of `gl n R`, which is abelian and hence its own
-nilradical, while `strictUpperTriangular R n` is zero. It is in
-`sl n R`, over a field whose characteristic does not divide the cardinality of `n`, that the strict
-upper triangle is the nilradical of the Borel: only under such a hypothesis are the scalar matrices
-really gone, since the trace of `r • 1` is `n • r`, so when the characteristic divides the
-cardinality of `n` the nonzero scalar matrices are traceless and remain central in `sl n R`. What
-makes `𝔫⁺` the right object here regardless is that it is the span of the raising matrix units
-(`TauCeti.strictUpperTriangular_toSubmodule_eq_iSup`), which over a domain away from characteristic
-two is the sum of the positive root spaces
-(`TauCeti.strictUpperTriangular_toSubmodule_eq_iSup_rootSpace`), and which is what the highest
-weight theory downstream uses. The filtration by distance above the diagonal proves that
-`𝔫⁺` is nilpotent over every commutative ring, and containment of brackets in `𝔫⁺` proves that
-the upper triangular Lie algebra is solvable.
+$`\mathfrak{n}^+` is called here the _positive nilpotent ideal_ of the Borel subalgebra, never its
+nilradical: for $`\operatorname{gl}(n, R)` the two differ as soon as $`n` is nonempty and $`R` is
+nontrivial, because the nonzero scalar matrices are then central in $`\operatorname{gl}(n, R)` and
+so span a further nilpotent ideal of {forward (full := TauCeti.upperTriangular)}`upperTriangular`
+applied to $`R` and $`n` outside
+{forward (full := TauCeti.strictUpperTriangular)}`strictUpperTriangular` applied to $`R` and $`n`;
+for an empty index type, or over the trivial ring, $`\operatorname{gl}(n, R)` is zero and the two
+agree. For a singleton index type this is the whole story:
+{forward (full := TauCeti.upperTriangular)}`upperTriangular` applied to $`R` and $`n` is then all of
+$`\operatorname{gl}(n, R)`, which is abelian and hence its own nilradical, while
+{forward (full := TauCeti.strictUpperTriangular)}`strictUpperTriangular` applied to $`R` and $`n` is
+zero. It is in $`\operatorname{sl}(n, R)`, over a field whose characteristic does not divide the
+cardinality of $`n`, that the strict upper triangle is the nilradical of the Borel: only under such
+a hypothesis are the scalar matrices really gone, since the trace of $`r \cdot 1` is $`n \cdot r`,
+so when the characteristic divides the cardinality of $`n` the nonzero scalar matrices are traceless
+and remain central in $`\operatorname{sl}(n, R)`. What makes $`\mathfrak{n}^+` the right object here
+regardless is that it is the span of the raising matrix units
+({forward}`TauCeti.strictUpperTriangular_toSubmodule_eq_iSup`), which over a domain away from
+characteristic two is the sum of the positive root spaces
+({forward}`TauCeti.strictUpperTriangular_toSubmodule_eq_iSup_rootSpace`), and which is what the
+highest weight theory downstream uses. The filtration by distance above the diagonal proves that
+$`\mathfrak{n}^+` is nilpotent over every commutative ring, and containment of brackets in
+$`\mathfrak{n}^+` proves that the upper triangular Lie algebra is solvable.
 
-The index type carries both `[DecidableEq n]`, for the matrix units, and `[LinearOrder n]`, which
-is what "upper triangular" refers to. The decidable equality stays a hypothesis of its own rather
-than being read off `LinearOrder.toDecidableEq`, exactly as in Mathlib's
-`Matrix.BlockTriangular.det`: the ring structure on `Matrix n n R` and the matrix units depend on it
-as data, so pinning it to the one the order carries would leave everything here inapplicable in the
-ambient `[DecidableEq n]` contexts of `TauCeti.Algebra.Lie.GeneralLinear.Basic`, `.DiagonalCartan`
-and `.RootSpace`, which this file continues and consumes. Upper triangularity is Mathlib's
-`Matrix.BlockTriangular _ id`, and `TauCeti.upperTriangular` is literally Mathlib's associative
-subalgebra `Matrix.blockTriangularSubalgebra` read as a Lie subalgebra along
-`lieSubalgebraOfSubalgebra`. Strict upper triangularity is not a `Matrix.BlockTriangular` condition
-for any block map, so `TauCeti.strictUpperTriangular` is spelled out. It is closed under the
-associative product (`TauCeti.mul_mem_strictUpperTriangular`) as well as under the bracket, and so
-is a nonunital associative subalgebra; but over a nontrivial `R` it does not contain
-`1` unless `n` is empty (over the trivial ring `1 = 0` lies in it for every `n`), so it is not a
-Mathlib `Subalgebra`, which is unital, and it cannot be read off one along
-`lieSubalgebraOfSubalgebra` the way `TauCeti.upperTriangular` is.
+The index type carries both {forward_lean}`[DecidableEq n]`, for the matrix units, and
+{forward_lean}`[LinearOrder n]`, which is what "upper triangular" refers to. The decidable equality
+stays a hypothesis of its own rather than being read off {name}`LinearOrder.toDecidableEq`, exactly
+as in Mathlib's {name}`Matrix.BlockTriangular.det`: the ring structure on
+{forward_lean}`Matrix n n R` and the matrix units depend on it as data, so pinning it to the one the
+order carries would leave everything here inapplicable in the ambient
+{forward_lean}`[DecidableEq n]` contexts of
+{module -checked}`TauCeti.Algebra.Lie.GeneralLinear.Basic`,
+{module}`TauCeti.Algebra.Lie.GeneralLinear.DiagonalCartan` and
+{module}`TauCeti.Algebra.Lie.GeneralLinear.RootSpace`, which this file continues and consumes. Upper
+triangularity is Mathlib's {name}`Matrix.BlockTriangular` with block map {name}`id`, and
+{forward}`TauCeti.upperTriangular` is literally Mathlib's associative subalgebra
+{name}`Matrix.blockTriangularSubalgebra` read as a Lie subalgebra along
+{name}`lieSubalgebraOfSubalgebra`. Strict upper triangularity is not a
+{name}`Matrix.BlockTriangular` condition for any block map, so
+{forward}`TauCeti.strictUpperTriangular` is spelled out. It is closed under the associative product
+({forward}`TauCeti.mul_mem_strictUpperTriangular`) as well as under the bracket, and so is a
+nonunital associative subalgebra; but over a nontrivial $`R` it does not contain $`1` unless $`n` is
+empty (over the trivial ring $`1 = 0` lies in it for every $`n`), so it is not a Mathlib
+{name}`Subalgebra`, which is unital, and it cannot be read off one along
+{name}`lieSubalgebraOfSubalgebra` the way {forward}`TauCeti.upperTriangular` is.
 
 Everything here holds over an arbitrary commutative ring, except for
-`TauCeti.strictUpperTriangular_toSubmodule_eq_iSup_rootSpace`, which identifies the individual
-summands with root spaces and so inherits the `[IsDomain R]` and `(2 : R) ≠ 0` hypotheses of
-`TauCeti.rootSpace_glWeightSub_eq_span`: in characteristic two `εᵢ - εⱼ = εⱼ - εᵢ`, so the root
-space of a positive root also contains a lowering operator and is not contained in `𝔫⁺` at all.
+{forward}`TauCeti.strictUpperTriangular_toSubmodule_eq_iSup_rootSpace`, which identifies the
+individual summands with root spaces and so inherits the {name}`IsDomain` on $`R` and
+$`(2 : R) \ne 0` hypotheses of {name}`TauCeti.rootSpace_glWeightSub_eq_span`: in characteristic two
+$`\varepsilon_i - \varepsilon_j = \varepsilon_j - \varepsilon_i`, so the root space of a positive
+root also contains a lowering operator and is not contained in $`\mathfrak{n}^+` at all.
 
-As in `TauCeti.Algebra.Lie.GeneralLinear.DiagonalCartan`, none of Mathlib's
-`LieAlgebra.IsKilling` machinery is available for `gl n R`, whose Killing form is degenerate; in
-particular the positive system here is the matrix unit order rather than a
-`LieAlgebra.IsKilling.rootSystem` base.
+As in {module}`TauCeti.Algebra.Lie.GeneralLinear.DiagonalCartan`, none of Mathlib's
+{name (scope := "Mathlib.Algebra.Lie.Killing")}`LieAlgebra.IsKilling` machinery is available for
+$`\operatorname{gl}(n, R)`, whose Killing form is degenerate; in particular the positive system here
+is the matrix unit order rather than a
+{name (scope := "Mathlib.Algebra.Lie.Weights.RootSystem")}`LieAlgebra.IsKilling.rootSystem` base.
 
 ## Highest weight vectors
 
-The matrix unit positive system is the convention that the positive system of `gl n` is generated
-by the `Matrix.single i j 1` with `i < j`, and the highest weight vectors of `gl n` are defined
-against it: `TauCeti.IsGlHighestWeightVector` asks for a simultaneous eigenvector of the diagonal
-killed by the strict upper triangle. The diagonal is `TauCeti.diagonalCartan`, and the strict upper
-triangle is `TauCeti.strictUpperTriangular` built here.
+The matrix unit positive system is the convention that the positive system of
+$`\operatorname{gl}(n)` is generated by the matrix units $`E_{ij}`, that is
+{name}`Matrix.single` with entry $`1`, with $`i < j`, and the highest weight vectors of
+$`\operatorname{gl}(n)` are defined against it:
+{name (scope := "TauCeti.Algebra.Lie.GeneralLinear.HighestWeight")}`TauCeti.IsGlHighestWeightVector`
+asks for a simultaneous eigenvector of the diagonal killed by the strict upper triangle. The
+diagonal is {name}`TauCeti.diagonalCartan`, and the strict upper triangle is
+{forward}`TauCeti.strictUpperTriangular` built here.
 -/
 
 public section
@@ -142,19 +173,20 @@ variable {R : Type*} [CommRing R] {n : Type*} [DecidableEq n] [Fintype n] [Linea
 
 variable (R n)
 
-/-- The upper triangular matrices, as a Lie subalgebra of `gl n R = Matrix n n R`.
+/-- The upper triangular matrices, as a Lie subalgebra of
+$`\operatorname{gl}(n, R) = \operatorname{Matrix}(n, n, R)`.
 
-This is the standard Borel subalgebra of `gl n R` attached to the matrix unit positive system: it
-is the sum of the diagonal Cartan subalgebra and the span of the raising matrix units `Eᵢⱼ` with
-`i < j`, which over a domain away from characteristic two is the sum of the root spaces of the
-roots `εᵢ - εⱼ` with `i < j`. -/
+This is the standard Borel subalgebra of $`\operatorname{gl}(n, R)` attached to the matrix unit
+positive system: it is the sum of the diagonal Cartan subalgebra and the span of the raising matrix
+units $`E_{ij}` with $`i < j`, which over a domain away from characteristic two is the sum of the
+root spaces of the roots $`\varepsilon_i - \varepsilon_j` with $`i < j`. -/
 def upperTriangular : LieSubalgebra R (Matrix n n R) :=
   lieSubalgebraOfSubalgebra R (Matrix n n R) (blockTriangularSubalgebra R R (id : n → n))
 
 variable {R n}
 
-/-- Membership in the Borel subalgebra is Mathlib's `Matrix.BlockTriangular` for the identity block
-map. -/
+/-- Membership in the Borel subalgebra is Mathlib's {name}`Matrix.BlockTriangular` for the identity
+block map. -/
 @[simp]
 theorem mem_upperTriangular_iff_blockTriangular {A : Matrix n n R} :
     A ∈ upperTriangular R n ↔ A.BlockTriangular id := Iff.rfl
@@ -190,13 +222,15 @@ theorem lie_apply_eq_zero_of_mem_upperTriangular {A B : Matrix n n R}
 
 variable (R n)
 
-/-- The strictly upper triangular matrices, as a Lie subalgebra of `gl n R = Matrix n n R`.
+/-- The strictly upper triangular matrices, as a Lie subalgebra of
+$`\operatorname{gl}(n, R) = \operatorname{Matrix}(n, n, R)`.
 
-This is the positive nilpotent ideal `𝔫⁺` of the standard Borel subalgebra
-`TauCeti.upperTriangular R n`: it is the span of the raising matrix units `Eᵢⱼ` with `i < j`, with
-no Cartan part, and over a domain away from characteristic two that is the sum of the root spaces
-of the roots `εᵢ - εⱼ` with `i < j`. It is not the nilradical of `TauCeti.upperTriangular R n`,
-which is in general larger; see the implementation notes of this file. -/
+This is the positive nilpotent ideal $`\mathfrak{n}^+` of the standard Borel subalgebra
+{lean}`TauCeti.upperTriangular R n`: it is the span of the raising matrix units $`E_{ij}` with
+$`i < j`, with no Cartan part, and over a domain away from characteristic two that is the sum of the
+root spaces of the roots $`\varepsilon_i - \varepsilon_j` with $`i < j`. It is not the nilradical of
+{lean}`TauCeti.upperTriangular R n`, which is in general larger; see the implementation notes of
+this file. -/
 def strictUpperTriangular : LieSubalgebra R (Matrix n n R) where
   carrier := {A | ∀ i j, j ≤ i → A i j = 0}
   add_mem' hA hB := fun i j hij => by simp [hA i j hij, hB i j hij]
@@ -210,7 +244,7 @@ def strictUpperTriangular : LieSubalgebra R (Matrix n n R) where
 
 variable {R n}
 
-/-- The entrywise description of `𝔫⁺`. -/
+/-- The entrywise description of $`\mathfrak{n}^+`. -/
 @[simp]
 theorem mem_strictUpperTriangular_iff {A : Matrix n n R} :
     A ∈ strictUpperTriangular R n ↔ ∀ i j, j ≤ i → A i j = 0 := Iff.rfl
@@ -220,12 +254,12 @@ theorem apply_diag_eq_zero_of_mem_strictUpperTriangular {A : Matrix n n R}
     (hA : A ∈ strictUpperTriangular R n) (i : n) : A i i = 0 :=
   hA i i le_rfl
 
-/-- `𝔫⁺` is contained in the Borel subalgebra. -/
+/-- $`\mathfrak{n}^+` is contained in the Borel subalgebra. -/
 theorem strictUpperTriangular_le_upperTriangular :
     strictUpperTriangular R n ≤ upperTriangular R n :=
   fun _ hA _ _ hij => hA _ _ hij.le
 
-/-- `𝔫⁺` is closed under the associative product. -/
+/-- $`\mathfrak{n}^+` is closed under the associative product. -/
 theorem mul_mem_strictUpperTriangular {A B : Matrix n n R}
     (hA : A ∈ strictUpperTriangular R n) (hB : B ∈ strictUpperTriangular R n) :
     A * B ∈ strictUpperTriangular R n := by
@@ -240,9 +274,9 @@ theorem mul_mem_strictUpperTriangular {A B : Matrix n n R}
     simp only [Pi.mul_apply, Matrix.diag_apply] at h
     rw [h, apply_diag_eq_zero_of_mem_strictUpperTriangular hA, zero_mul]
 
-/-- **The bracket of two upper triangular matrices is strictly upper triangular.** So the derived
-subalgebra of the Borel subalgebra lies in `𝔫⁺`; in particular `𝔫⁺` is a Lie ideal of the Borel
-subalgebra, `TauCeti.strictUpperTriangularIdeal`. -/
+/-- *The bracket of two upper triangular matrices is strictly upper triangular.* So the derived
+subalgebra of the Borel subalgebra lies in $`\mathfrak{n}^+`; in particular $`\mathfrak{n}^+` is a
+Lie ideal of the Borel subalgebra, {forward}`TauCeti.strictUpperTriangularIdeal`. -/
 theorem lie_mem_strictUpperTriangular {A B : Matrix n n R} (hA : A ∈ upperTriangular R n)
     (hB : B ∈ upperTriangular R n) : ⁅A, B⁆ ∈ strictUpperTriangular R n :=
   mem_strictUpperTriangular_iff.mpr fun _ _ hij =>
@@ -256,13 +290,13 @@ theorem diagonalCartan_le_upperTriangular : diagonalCartan R n ≤ upperTriangul
 
 /-! ### Matrix units -/
 
-/-- The matrix unit `Eᵢⱼ` is upper triangular when `i ≤ j`. -/
+/-- The matrix unit $`E_{ij}` is upper triangular when $`i \le j`. -/
 theorem single_mem_upperTriangular {i j : n} (hij : i ≤ j) (c : R) :
     single i j c ∈ upperTriangular R n :=
   mem_upperTriangular_iff_blockTriangular.mpr
     (blockTriangular_single (b := (id : n → n)) hij c)
 
-/-- The matrix unit `Eᵢⱼ` is strictly upper triangular when `i < j`; these are the raising
+/-- The matrix unit $`E_{ij}` is strictly upper triangular when $`i < j`; these are the raising
 operators of the matrix unit positive system. -/
 theorem single_mem_strictUpperTriangular {i j : n} (hij : i < j) (c : R) :
     single i j c ∈ strictUpperTriangular R n := by
@@ -274,7 +308,7 @@ theorem single_mem_strictUpperTriangular {i j : n} (hij : i < j) (c : R) :
     · simp [hjb]
   · simp [hia]
 
-/-- A nonzero matrix unit `Eᵢⱼ` is upper triangular exactly when `i ≤ j`. -/
+/-- A nonzero matrix unit $`E_{ij}` is upper triangular exactly when $`i \le j`. -/
 theorem single_mem_upperTriangular_iff {i j : n} {c : R} (hc : c ≠ 0) :
     single i j c ∈ upperTriangular R n ↔ i ≤ j := by
   refine ⟨fun h => ?_, fun h => single_mem_upperTriangular h c⟩
@@ -282,7 +316,7 @@ theorem single_mem_upperTriangular_iff {i j : n} {c : R} (hc : c ≠ 0) :
   rw [mem_upperTriangular_iff] at h
   exact hc (by simpa using h i j (not_le.mp hij))
 
-/-- A nonzero matrix unit `Eᵢⱼ` is strictly upper triangular exactly when `i < j`. -/
+/-- A nonzero matrix unit $`E_{ij}` is strictly upper triangular exactly when $`i < j`. -/
 theorem single_mem_strictUpperTriangular_iff {i j : n} {c : R} (hc : c ≠ 0) :
     single i j c ∈ strictUpperTriangular R n ↔ i < j := by
   refine ⟨fun h => ?_, fun h => single_mem_strictUpperTriangular h c⟩
@@ -291,8 +325,9 @@ theorem single_mem_strictUpperTriangular_iff {i j : n} {c : R} (hc : c ≠ 0) :
 
 variable (R n)
 
-/-- The positive nilpotent ideal `𝔫⁺` of the standard Borel subalgebra of `gl n R`, as a Lie ideal
-of that Borel subalgebra. Its underlying set is `TauCeti.strictUpperTriangular R n`. -/
+/-- The positive nilpotent ideal $`\mathfrak{n}^+` of the standard Borel subalgebra of
+$`\operatorname{gl}(n, R)`, as a Lie ideal of that Borel subalgebra. Its underlying set is
+{lean}`TauCeti.strictUpperTriangular R n`. -/
 def strictUpperTriangularIdeal : LieIdeal R (upperTriangular R n) where
   carrier := {A | (A : Matrix n n R) ∈ strictUpperTriangular R n}
   add_mem' hA hB := (strictUpperTriangular R n).add_mem hA hB
@@ -308,7 +343,7 @@ theorem mem_strictUpperTriangularIdeal_iff {A : upperTriangular R n} :
     A ∈ strictUpperTriangularIdeal R n ↔ (A : Matrix n n R) ∈ strictUpperTriangular R n :=
   Iff.rfl
 
-/-! ### The decomposition `𝔟 = 𝔥 ⊕ 𝔫⁺` -/
+/-! ### The decomposition $`\mathfrak{b} = \mathfrak{h} \oplus \mathfrak{n}^+` -/
 
 /-- Subtracting its diagonal makes an upper triangular matrix strictly upper triangular. -/
 theorem sub_diagonal_diag_mem_strictUpperTriangular {A : Matrix n n R}
@@ -318,7 +353,7 @@ theorem sub_diagonal_diag_mem_strictUpperTriangular {A : Matrix n n R}
   · simp [hA h, diagonal_apply_ne' _ h.ne]
   · simp
 
-/-- **The Borel subalgebra is the sum of the diagonal Cartan subalgebra and `𝔫⁺`**: every
+/-- *The Borel subalgebra is the sum of the diagonal Cartan subalgebra and $`\mathfrak{n}^+`*: every
 upper triangular matrix is its diagonal plus a strictly upper triangular matrix. -/
 theorem upperTriangular_toSubmodule_eq_sup :
     (upperTriangular R n).toSubmodule
@@ -330,7 +365,8 @@ theorem upperTriangular_toSubmodule_eq_sup :
   · exact diagonalCartan_le_upperTriangular
   · exact strictUpperTriangular_le_upperTriangular
 
-/-- **The sum `𝔟 = 𝔥 ⊕ 𝔫⁺` is direct**: a diagonal matrix with zero diagonal is zero. -/
+/-- *The sum $`\mathfrak{b} = \mathfrak{h} \oplus \mathfrak{n}^+` is direct*: a diagonal matrix with
+zero diagonal is zero. -/
 theorem disjoint_diagonalCartan_strictUpperTriangular :
     Disjoint (diagonalCartan R n).toSubmodule (strictUpperTriangular R n).toSubmodule := by
   rw [Submodule.disjoint_def]
@@ -344,7 +380,7 @@ theorem disjoint_diagonalCartan_strictUpperTriangular :
 
 variable (R n)
 
-/-- **The standard Borel subalgebra of `gl n R` is self-normalizing.** -/
+/-- *The standard Borel subalgebra of $`\operatorname{gl}(n, R)` is self-normalizing.* -/
 @[simp]
 theorem upperTriangular_normalizer_eq_self :
     (upperTriangular R n).normalizer = upperTriangular R n := by
@@ -360,9 +396,9 @@ theorem upperTriangular_normalizer_eq_self :
   rw [mem_upperTriangular_iff] at h
   simpa [hentry] using h i j hij
 
-/-! ### `𝔫⁺` as the span of the raising operators -/
+/-! ### $`\mathfrak{n}^+` as the span of the raising operators -/
 
-/-- **`𝔫⁺` is spanned by the raising matrix units** `Eᵢⱼ`, `i < j`. -/
+/-- *$`\mathfrak{n}^+` is spanned by the raising matrix units* $`E_{ij}`, $`i < j`. -/
 theorem strictUpperTriangular_toSubmodule_eq_iSup :
     (strictUpperTriangular R n).toSubmodule
       = ⨆ i : n, ⨆ j : n, ⨆ _ : i < j, R ∙ single i j (1 : R) := by
@@ -384,12 +420,14 @@ theorem strictUpperTriangular_toSubmodule_eq_iSup :
     rw [Submodule.span_le, Set.singleton_subset_iff]
     exact single_mem_strictUpperTriangular hij 1
 
-/-- **`𝔫⁺` is the sum of the positive root spaces.** Over a domain, away from
-characteristic two, the root space of `εᵢ - εⱼ` is the line spanned by `Eᵢⱼ`
-(`TauCeti.rootSpace_glWeightSub_eq_span`), so
-`TauCeti.strictUpperTriangular_toSubmodule_eq_iSup` says exactly that `𝔫⁺` is the sum of the root
-spaces of the positive roots `εᵢ - εⱼ`, `i < j`. Both hypotheses are needed: in characteristic two
-`εᵢ - εⱼ = εⱼ - εᵢ`, so that root space also contains the lowering operator `Eⱼᵢ`. -/
+/-- *$`\mathfrak{n}^+` is the sum of the positive root spaces.* Over a domain, away from
+characteristic two, the root space of $`\varepsilon_i - \varepsilon_j` is the line spanned by
+$`E_{ij}` ({name}`TauCeti.rootSpace_glWeightSub_eq_span`), so
+{name}`TauCeti.strictUpperTriangular_toSubmodule_eq_iSup` says exactly that $`\mathfrak{n}^+` is the
+sum of the root spaces of the positive roots $`\varepsilon_i - \varepsilon_j`, $`i < j`. Both
+hypotheses are needed: in characteristic two
+$`\varepsilon_i - \varepsilon_j = \varepsilon_j - \varepsilon_i`, so that root space also contains
+the lowering operator $`E_{ji}`. -/
 theorem strictUpperTriangular_toSubmodule_eq_iSup_rootSpace [IsDomain R] (h2 : (2 : R) ≠ 0) :
     (strictUpperTriangular R n).toSubmodule
       = ⨆ i : n, ⨆ j : n, ⨆ _ : i < j,
@@ -398,14 +436,16 @@ theorem strictUpperTriangular_toSubmodule_eq_iSup_rootSpace [IsDomain R] (h2 : (
   exact iSup_congr fun i => iSup_congr fun j => iSup_congr fun hij =>
     (rootSpace_glWeightSub_eq_span h2 hij.ne).symm
 
-/-! ### `𝔫⁺` is free on the raising operators -/
+/-! ### $`\mathfrak{n}^+` is free on the raising operators -/
 
-/-- **Coordinates on `𝔫⁺`.** A strictly upper triangular matrix is exactly its family of entries
-strictly above the diagonal, and those entries are arbitrary.
+/-- *Coordinates on $`\mathfrak{n}^+`.* A strictly upper triangular matrix is exactly its family of
+entries strictly above the diagonal, and those entries are arbitrary.
 
-This is the coordinate system behind the `Module.Free` and `Module.Finite` instances below, and,
-as with the coordinates on `sl n R` in `TauCeti/Algebra/Lie/GeneralLinear/Finrank.lean`, it is
-private: the two instances are the public content. -/
+This is the coordinate system behind the {name}`Module.Free` and {name}`Module.Finite` instances
+below, and, as with the coordinates on $`\operatorname{sl}(n, R)` in
+{Lean.Doc.module -checked}`TauCeti.Algebra.Lie.GeneralLinear.Finrank`,
+it is private: the two instances are
+the public content. -/
 private def strictUpperTriangularEquivFun :
     strictUpperTriangular R n ≃ₗ[R] ({p : n × n // p.1 < p.2} → R) where
   toFun A p := (A : Matrix n n R) p.val.1 p.val.2
@@ -419,27 +459,30 @@ private def strictUpperTriangularEquivFun :
     · simp [hij, mem_strictUpperTriangular_iff.mp A.property i j (not_lt.mp hij)]
   right_inv g := funext fun _ => dite_eq_left _
 
-/-- **`𝔫⁺` is a free module**, on the raising matrix units `Eᵢⱼ` with `i < j`: the entries above
-the diagonal are free coordinates. -/
+/-- *$`\mathfrak{n}^+` is a free module*, on the raising matrix units $`E_{ij}` with $`i < j`: the
+entries above the diagonal are free coordinates. -/
 instance : Module.Free R (strictUpperTriangular R n) :=
   Module.Free.of_basis (Module.Basis.ofEquivFun (strictUpperTriangularEquivFun R n))
 
-/-- **`𝔫⁺` is a finite module**, the entries above the diagonal being finite in number. -/
+/-- *$`\mathfrak{n}^+` is a finite module*, the entries above the diagonal being finite in number.
+-/
 instance : Module.Finite R (strictUpperTriangular R n) :=
   Module.Finite.of_basis (Module.Basis.ofEquivFun (strictUpperTriangularEquivFun R n))
 
-/-! ### The opposite nilpotent subalgebra `𝔫⁻` -/
+/-! ### The opposite nilpotent subalgebra $`\mathfrak{n}^-` -/
 
-/-- The strictly lower triangular matrices, as a Lie subalgebra of `gl n R = Matrix n n R`: those
-vanishing on and above the diagonal.
+/-- The strictly lower triangular matrices, as a Lie subalgebra of
+$`\operatorname{gl}(n, R) = \operatorname{Matrix}(n, n, R)`: those vanishing on and above the
+diagonal.
 
-This is the opposite nilpotent subalgebra `𝔫⁻`; it contains the lowering matrix units `Eᵢⱼ` with
-`j < i` (`TauCeti.single_mem_strictLowerTriangular`). It is `TauCeti.strictUpperTriangular R n`
-read for the reversed order on the index type, but that order lives on `nᵒᵈ` rather than on `n`, so
-it is spelled out here rather than transported. Its role is the triangular decomposition
-`gl n R = 𝔫⁻ + 𝔟` of `TauCeti.exists_mem_strictLowerTriangular_add_mem_upperTriangular`: a
-submodule of a `gl n R`-module stable under `𝔫⁻` and under the Borel subalgebra is stable under all
-of `gl n R`. -/
+This is the opposite nilpotent subalgebra $`\mathfrak{n}^-`; it contains the lowering matrix units
+$`E_{ij}` with $`j < i` ({forward}`TauCeti.single_mem_strictLowerTriangular`). It is
+{lean}`TauCeti.strictUpperTriangular R n` read for the reversed order on the index type, but that
+order lives on $`n^{od}` rather than on {lean}`n`, so it is spelled out here rather than
+transported. Its role is the triangular decomposition $`gl n R = \mathfrak{n}^- + \mathfrak{b}` of
+{forward}`TauCeti.exists_mem_strictLowerTriangular_add_mem_upperTriangular`: a submodule of a
+$`\operatorname{gl}(n, R)`-module stable under $`\mathfrak{n}^-` and under the Borel subalgebra is
+stable under all of $`\operatorname{gl}(n, R)`. -/
 def strictLowerTriangular : LieSubalgebra R (Matrix n n R) where
   carrier := {A | ∀ i j, i ≤ j → A i j = 0}
   add_mem' hA hB := fun i j hij => by simp [hA i j hij, hB i j hij]
@@ -462,12 +505,12 @@ def strictLowerTriangular : LieSubalgebra R (Matrix n n R) where
 
 variable {R n}
 
-/-- The entrywise description of `𝔫⁻`. -/
+/-- The entrywise description of $`\mathfrak{n}^-`. -/
 @[simp]
 theorem mem_strictLowerTriangular_iff {A : Matrix n n R} :
     A ∈ strictLowerTriangular R n ↔ ∀ i j, i ≤ j → A i j = 0 := Iff.rfl
 
-/-- A lowering matrix unit `Eᵢⱼ`, `j < i`, lies in `𝔫⁻`. -/
+/-- A lowering matrix unit $`E_{ij}`, $`j < i`, lies in $`\mathfrak{n}^-`. -/
 theorem single_mem_strictLowerTriangular {i j : n} (hij : j < i) (c : R) :
     single i j c ∈ strictLowerTriangular R n := by
   intro a b hab
@@ -475,8 +518,8 @@ theorem single_mem_strictLowerTriangular {i j : n} (hij : j < i) (c : R) :
   rintro rfl rfl
   exact absurd hab (not_le.mpr hij)
 
-/-- **The triangular decomposition `gl n R = 𝔫⁻ + 𝔟`**: every matrix is the sum of its strictly
-lower triangular part and an upper triangular matrix. -/
+/-- *The triangular decomposition $`gl n R = \mathfrak{n}^- + \mathfrak{b}`*: every matrix is the
+sum of its strictly lower triangular part and an upper triangular matrix. -/
 theorem exists_mem_strictLowerTriangular_add_mem_upperTriangular (A : Matrix n n R) :
     ∃ x ∈ strictLowerTriangular R n, ∃ y ∈ upperTriangular R n, x + y = A := by
   refine ⟨Matrix.of fun i j => if j < i then A i j else 0, fun i j hij => ?_,
@@ -486,8 +529,9 @@ theorem exists_mem_strictLowerTriangular_add_mem_upperTriangular (A : Matrix n n
     exact fun h => absurd hij (not_le.mpr h)
   · simp [hij]
 
-/-- **A strictly lower triangular `3 × 3` matrix is the combination of `E₁₀`, `E₂₁` and `E₂₀`
-with its entries as coefficients**; these three lowering matrix units span `𝔫⁻` for `n = Fin 3`. -/
+/-- *A strictly lower triangular $`3 \times 3` matrix is the combination of $`E_{10}`, $`E_{21}` and
+$`E_{20}` with its entries as coefficients*; these three lowering matrix units span
+$`\mathfrak{n}^-` for {forward_lean}`n = Fin 3`. -/
 theorem eq_smul_single_add_smul_single_add_smul_single_of_mem_strictLowerTriangular
     {Λ : Matrix (Fin 3) (Fin 3) R} (hΛ : Λ ∈ strictLowerTriangular R (Fin 3)) :
     Λ = Λ 1 0 • single 1 0 1 + Λ 2 1 • single 2 1 1 + Λ 2 0 • single 2 0 1 := by

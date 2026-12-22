@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Lie.Current.Vacuum.Grading
 public import TauCeti.Algebra.Lie.Current.Vacuum.VertexAlgebra
 public import TauCeti.Algebra.Vertex.WeightOne
 
+set_option doc.verso true
+
 /-!
 # The affine vertex algebra is graded, with weight-one Lie algebra `L`
 
@@ -27,8 +29,8 @@ the generation of `V` by the modes shows that the field of every state of degree
 The weight bookkeeping is `VertexOperator.HasWeight`, adapted from F. K. Popov's VOA project, as in
 the Heisenberg case `TauCeti.HeisenbergFockSpace.gradedFormalVertexAxioms`. The graded structure and
 the weight argument complete Popov's affine-vacuum argument in `VOA/Foundations/AffineLie.lean` of
-Lean_VOA, revision faedf8eb9e3fe275d3ac09e645aac694e496e965. Fedor Popov supplied the formal source;
-Leonardo Rastelli supplied informal mathematics.
+Lean\_VOA, revision faedf8eb9e3fe275d3ac09e645aac694e496e965. Fedor Popov supplied the formal
+source; Leonardo Rastelli supplied informal mathematics.
 
 The weight-one space consists of the generating states `x₋₁|0⟩`, and its Lie bracket
 `x₍₀₎ y = [x, y]₋₁|0⟩` is the bracket of `L`. So `x ↦ x₋₁|0⟩` is a Lie algebra isomorphism from `L`
@@ -51,12 +53,12 @@ product on weight one is the invariant form, `x₍₁₎ y = -a Φ(x, y) |0⟩`.
 
 ## References
 
-* E. Frenkel, D. Ben-Zvi, *Vertex Algebras and Algebraic Curves*, 2nd ed., §2.4, for the grading of
+* E. Frenkel, D. Ben-Zvi, _Vertex Algebras and Algebraic Curves_, 2nd ed., §2.4, for the grading of
   the affine vertex algebra.
-* V. Kac, *Vertex Algebras for Beginners*, 2nd ed., §4.7, for the affine vertex algebras.
+* V. Kac, _Vertex Algebras for Beginners_, 2nd ed., §4.7, for the affine vertex algebras.
 * V. Kac, *Introduction to vertex algebras, Poisson vertex algebras, and integrable Hamiltonian
   PDE*, Proposition 4.5 and Theorem 4.1(a), for the Lie algebra on weight one.
-* F. K. Popov and L. Rastelli, [Lean_VOA](https://github.com/Fedor-Popov/Lean_VOA),
+* F. K. Popov and L. Rastelli, [Lean\_VOA](https://github.com/Fedor-Popov/Lean_VOA),
   VOA/Foundations/AffineLie.lean, revision faedf8eb9e3fe275d3ac09e645aac694e496e965.
 -/
 
@@ -79,7 +81,7 @@ local notation "J" => currentField (envelopingAction (M := VacuumModule Φ hΦ h
 /-- The eigenspaces of the degree operator `L₀`, indexed by integers. -/
 local notation "G" => fun q : ℤ ↦ Module.End.eigenspace (vacuumDegreeOperator Φ hΦ hΦs a) (q : K)
 
-/-- The states whose field has weight `p` for the eigenspace grading of `L₀`. -/
+/-- The states whose field has weight {lean}`p` for the eigenspace grading of $`L_0`. -/
 private def weightSubmodule (p : ℤ) : Submodule K (VacuumModule Φ hΦ hΦs a) where
   carrier := {v | HasWeight G p ((vacuumFormalVertexAxioms Φ hΦ hΦs a).field v)}
   add_mem' {v w} hv hw := by
@@ -97,8 +99,8 @@ private theorem mem_weightSubmodule_iff (p : ℤ) (v : VacuumModule Φ hΦ hΦs 
       HasWeight G p ((vacuumFormalVertexAxioms Φ hΦ hΦs a).field v) :=
   Iff.rfl
 
-/-- A mode applied to a vector of degree `p` whose field has weight `p` stays among such vectors,
-in the appropriate degree. -/
+/-- A mode applied to a vector of degree {lean}`p` whose field has weight {lean}`p` stays among such
+vectors, in the appropriate degree. -/
 private theorem ncoeff_currentField_apply_mem_iSup (x : L) (n : ℤ) {p : ℕ}
     {v : VacuumModule Φ hΦ hΦs a} (hv : v ∈ vacuumDegreePiece Φ hΦ hΦs a p)
     (hw : v ∈ weightSubmodule Φ hΦ hΦs a p) :
@@ -123,9 +125,9 @@ private theorem ncoeff_currentField_apply_mem_iSup (x : L) (n : ℤ) {p : ℕ}
     rw [(Submodule.mem_bot K).mp hmem]
     exact Submodule.zero_mem _
 
-/-- **Field weights in the affine vertex algebra.** The field of a state of creation degree `p` has
-weight `p` for the eigenspace grading of the degree operator `L₀`: its mode `n` maps the
-`q`-eigenspace to the `(q + p - n - 1)`-eigenspace. -/
+/-- *Field weights in the affine vertex algebra.* The field of a state of creation degree {lean}`p`
+has weight {lean}`p` for the eigenspace grading of the degree operator $`L_0`: its mode {lean}`n`
+maps the $`q`-eigenspace to the $`(q + p - n - 1)`-eigenspace. -/
 theorem hasWeight_vacuumFormalVertexAxioms_field {p : ℕ} {v : VacuumModule Φ hΦ hΦs a}
     (hv : v ∈ vacuumDegreePiece Φ hΦ hΦs a p) :
     HasWeight (fun q : ℤ ↦ (vacuumDegreeOperator Φ hΦ hΦs a).eigenspace (q : K)) p
@@ -151,10 +153,10 @@ theorem hasWeight_vacuumFormalVertexAxioms_field {p : ℕ} {v : VacuumModule Φ 
   rw [← heq] at hv
   exact (Submodule.mem_inf.mp hv).2
 
-/-- **The graded affine vertex algebra.** Over a field of characteristic zero, the affine vertex
-algebra on the vacuum module is graded by creation degree, in which `x₋ₙ` raises the degree by `n`:
-degree zero is the vacuum line, and for `b` of degree `p` the mode `b₍ₙ₎` shifts the degree by
-`p - n - 1`. This holds at every level and central value. -/
+/-- *The graded affine vertex algebra.* Over a field of characteristic zero, the affine vertex
+algebra on the vacuum module is graded by creation degree, in which $`x_{-n}` raises the degree by
+$`n`: degree zero is the vacuum line, and for $`b` of degree $`p` the mode $`b_{(n)}` shifts the
+degree by $`p - n - 1`. This holds at every level and central value. -/
 def vacuumGradedFormalVertexAxioms : GradedFormalVertexAxioms K (VacuumModule Φ hΦ hΦs a) where
   toFormalVertexAxioms := vacuumFormalVertexAxioms Φ hΦ hΦs a
   grading := vacuumDegreePiece Φ hΦ hΦs a
@@ -189,13 +191,14 @@ theorem vacuumGradedFormalVertexAxioms_grading :
 
 /-! ### The weight-one Lie algebra -/
 
-/-- The generating state `x₋₁|0⟩` has weight one. -/
+/-- The generating state $`x_{-1}|0\rangle` has weight one. -/
 private theorem ncoeff_currentField_vacuum_mem_grading_one (x : L) :
     ((J x)[[-1]]) (vacuum Φ hΦ hΦs a) ∈ (vacuumGradedFormalVertexAxioms Φ hΦ hΦs a).grading 1 := by
   rw [vacuumGradedFormalVertexAxioms_grading, mem_vacuumDegreePiece_one_iff]
   exact ⟨x, by rw [ncoeff_currentField, envelopingAction_apply]⟩
 
-/-- The Lie algebra morphism `x ↦ x₋₁|0⟩` from `L` to the weight-one Lie algebra. -/
+/-- The Lie algebra morphism $`x \mapsto x_{-1}|0\rangle` from {lean}`L` to the weight-one Lie
+algebra. -/
 private def vacuumWeightOneLieHom :
     L →ₗ⁅K⁆ (vacuumGradedFormalVertexAxioms Φ hΦ hΦs a).grading 1 where
   toFun x := ⟨((J x)[[-1]]) (vacuum Φ hΦ hΦs a),
@@ -207,17 +210,18 @@ private def vacuumWeightOneLieHom :
       vacuumFormalVertexAxioms_field_ncoeff_currentField_vacuum,
       ncoeff_zero_currentField_ncoeff_currentField_vacuum]
 
-/-- The morphism `x ↦ x₋₁|0⟩`, written as the action of `x ⊗ t⁻¹` on the vacuum. -/
+/-- The morphism $`x \mapsto x_{-1}|0\rangle`, written as the action of $`x \otimes t^{-1}` on the
+vacuum. -/
 private theorem coe_vacuumWeightOneLieHom_apply (x : L) :
     (vacuumWeightOneLieHom Φ hΦ hΦs a x : VacuumModule Φ hΦ hΦs a) =
       ofTwoCocycle.envelopingι (twoCocycleOfBilinear K L Φ hΦ hΦs) a
         (HahnSeries.single (-1) (1 : K) ⊗ₜ[K] x) • vacuum Φ hΦ hΦs a := by
   simp only [vacuumWeightOneLieHom, LieHom.coe_mk, ncoeff_currentField, envelopingAction_apply]
 
-/-- **The weight-one Lie algebra of the affine vertex algebra is `L`.** The map `x ↦ x₋₁|0⟩` is a
-Lie algebra isomorphism from `L` onto the weight-one space of the graded affine vertex algebra, with
-its bracket `x₍₀₎ y`. This holds at every level and central value, including the critical level and
-`a = 0`. -/
+/-- *The weight-one Lie algebra of the affine vertex algebra is {lean}`L`.* The map
+$`x \mapsto x_{-1}|0\rangle` is a Lie algebra isomorphism from {lean}`L` onto the weight-one space
+of the graded affine vertex algebra, with its bracket $`x_{(0)} y`. This holds at every level and
+central value, including the critical level and $`a = 0`. -/
 def vacuumWeightOneLieEquiv : L ≃ₗ⁅K⁆ (vacuumGradedFormalVertexAxioms Φ hΦ hΦs a).grading 1 :=
   LieEquiv.ofBijective (vacuumWeightOneLieHom Φ hΦ hΦs a)
     ⟨fun x y hxy ↦ envelopingι_single_smul_vacuum_injective (Φ := Φ) (hΦ := hΦ) (hΦs := hΦs)
@@ -229,15 +233,15 @@ def vacuumWeightOneLieEquiv : L ≃ₗ⁅K⁆ (vacuumGradedFormalVertexAxioms Φ
       obtain ⟨x, hx⟩ := (mem_vacuumDegreePiece_one_iff Φ hΦ hΦs a v).mp hv
       exact ⟨x, Subtype.ext <| (coe_vacuumWeightOneLieHom_apply Φ hΦ hΦs a x).trans hx⟩⟩
 
-/-- The isomorphism sends `x` to the generating state `x₋₁|0⟩`. -/
+/-- The isomorphism sends {lean}`x` to the generating state $`x_{-1}|0\rangle`. -/
 @[simp]
 theorem coe_vacuumWeightOneLieEquiv_apply (x : L) :
     (vacuumWeightOneLieEquiv Φ hΦ hΦs a x : VacuumModule Φ hΦ hΦs a) =
       ((J x)[[-1]]) (vacuum Φ hΦ hΦs a) :=
   (rfl)
 
-/-- **The first product on weight one is the invariant form:** `x₍₁₎ y = -a Φ(x, y) |0⟩` for the
-weight-one states `x₋₁|0⟩` and `y₋₁|0⟩`. -/
+/-- *The first product on weight one is the invariant form:* $`x_{(1)} y = -a \Phi(x, y) |0\rangle`
+for the weight-one states $`x_{-1}|0\rangle` and $`y_{-1}|0\rangle`. -/
 theorem ncoeff_one_field_vacuumWeightOneLieEquiv_apply (x y : L) :
     (((vacuumGradedFormalVertexAxioms Φ hΦ hΦs a).field
         (vacuumWeightOneLieEquiv Φ hΦ hΦs a x))[[1]]) (vacuumWeightOneLieEquiv Φ hΦ hΦs a y) =

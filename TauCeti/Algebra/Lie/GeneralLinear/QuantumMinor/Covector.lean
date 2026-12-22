@@ -9,14 +9,16 @@ public import TauCeti.Algebra.Lie.GeneralLinear.QuantumMinor.Comatrix
 public import Mathlib.Algebra.Lie.OfAssociative
 import TauCeti.Algebra.Lie.GeneralLinear.QuantumMinor.Border
 
+set_option doc.verso true
+
 /-!
 # Covector commutators of quantum minors
 
-A covector component with index `c` commutes with a quantum minor unless the column tuple
-contains `c`. If it occurs once, the commutator deletes that column and contracts the signed
+A covector component with index $`c` commutes with a quantum minor unless the column tuple
+contains $`c`. If it occurs once, the commutator deletes that column and contracts the signed
 cofactors with the covector on the right. This is the cofactor rule used when a quantum minor
 is bordered by a covector. The normalization is that of L. Alpöge's covector commutator in
-`Formalism/HermitianCurvature/StatementQr.lean`.
+the source file StatementQr.lean of the HermitianCurvature formalism.
 
 Contracting a row of the quantum comatrix with a covector, the covector moves from the left
 to the right of the row at the cost of raising the spectral parameter by one.
@@ -39,8 +41,8 @@ theorem quantumMinor_lie_covector_of_notMem_range (E : Matrix ι ι A) (u : K)
   have hne : b j ≠ c := fun h ↦ hc ⟨j, h⟩
   exact commute_iff_lie_eq.mpr (by simpa [hne] using hη i j)
 
-/-- If the index of a covector component occurs only at column `k`, its commutator with the
-minor is the signed cofactor expansion along `k`, with the covector on the right. Neither
+/-- If the index of a covector component occurs only at column {lean}`k`, its commutator with the
+minor is the signed cofactor expansion along {lean}`k`, with the covector on the right. Neither
 injectivity of the row tuple nor distinctness of any of the other columns is required. -/
 theorem quantumMinor_lie_covector (E : Matrix ι ι A) (hE : E.HasMatrixUnitLieRelations) (u : K)
     (a b : Fin (n + 1) → ι) (η : ι → A) (k : Fin (n + 1))
@@ -77,7 +79,7 @@ theorem quantumMinor_lie_covector (E : Matrix ι ι A) (hE : E.HasMatrixUnitLieR
 
 /-- Move a covector from the left to the right of a row of the quantum comatrix by increasing
 the spectral parameter by one. This is the comatrix form of
-`Matrix.sum_covector_mul_quantumMinor_eq`. -/
+{name}`Matrix.sum_covector_mul_quantumMinor_eq`. -/
 theorem sum_covector_mul_quantumComatrix_eq (E : Matrix (Fin (n + 1)) (Fin (n + 1)) A) (u : K)
     (d : Fin (n + 1)) (η : Fin (n + 1) → A)
     (hη : ∀ a b c, ⁅E a b, η c⁆ = if b = c then η a else 0) :

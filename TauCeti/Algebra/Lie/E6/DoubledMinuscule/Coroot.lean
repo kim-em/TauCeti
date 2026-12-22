@@ -13,37 +13,45 @@ public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Tangent
 public import TauCeti.Algebra.Lie.E6.DoubledMinuscule.Root.Differential
 public import TauCeti.Algebra.Lie.Matrix.IntegralCast
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Assembly
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple-coroot differentials of the integral doubled E₆ carrier
 
-The simple coroots in fundamental-weight coordinates define cocharacters of the integral
-carrier on `V(ϖ₁) ⊕ V(ϖ₆)`. Their unit tangent vectors are exactly the brackets of the normalized
-opposite simple-root differentials. This normalization holds over every commutative value ring,
-including rings of characteristic three and nonreduced rings.
+The simple coroots in fundamental-weight coordinates define cocharacters of the integral carrier on
+$`V(\varpi_1) \oplus V(\varpi_6)`. Their unit tangent vectors are exactly the brackets of the
+normalized opposite simple-root differentials. This normalization holds over every commutative value
+ring, including rings of characteristic three and nonreduced rings.
 
 The six brackets form a basis of the tangent image of the weight torus. The calculation uses
-the integral doubled minuscule Serre matrices, their reindexing into the carrier's `Fin 54`
+the integral doubled minuscule Serre matrices, their reindexing into the carrier's {lean}`Fin 54`
 coordinates, and the injective tangent inclusion into matrices. It does not identify the torus
 with a maximal torus, assert that root lines exhaust weight spaces, or identify the carrier
 with an independently pinned simply connected group scheme.
 
 ## Main declarations
 
-* `corootCocharacter`: the cocharacters associated to the named simple coroots.
-* `cartanVector_eq_derivationComp_corootCocharacter`: the opposite-root bracket normalization.
-* `range_derivationCompLieHom_weightTorusIntegralCoordinateMap_eq_span`: the toral tangent image.
-* `cartanBasis`: the basis of that image given by the normalized Cartan vectors.
+* {forward (full := TauCeti.E6DoubledMinuscule.corootCocharacter)}`corootCocharacter`: the
+  cocharacters associated to the named simple coroots.
+* {forward (full := TauCeti.E6DoubledMinuscule.cartanVector_eq_derivationComp_corootCocharacter)}`cartanVector_eq_derivationComp_corootCocharacter`:
+  the opposite-root bracket normalization.
+* {forward (full := TauCeti.E6DoubledMinuscule.range_derivationCompLieHom_weightTorusIntegralCoordinateMap_eq_span)}`range_derivationCompLieHom_weightTorusIntegralCoordinateMap_eq_span`:
+  the toral tangent image.
+* {forward (full := TauCeti.E6DoubledMinuscule.cartanBasis)}`cartanBasis`: the basis of that image
+  given by the normalized Cartan vectors.
 
 The cocharacter calculation adapts
-`TauCeti.Algebra.Lie.E7.Minuscule.Generated.Coroot` to the integral doubled carrier, using
-its existing root differentials rather than differentials of a ground-ring-generated subgroup.
+{module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Generated.Coroot` to the integral doubled
+carrier, using its existing root differentials rather than differentials of a ground-ring-generated
+subgroup.
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
-* J. S. Milne, *Algebraic Groups* (2017), §§10.a and 21.1.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate V.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §§10.a and 21.1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate V.
 -/
 
 public section
@@ -62,7 +70,8 @@ local notation "H" => CommHopfAlgCat.quotient
 
 variable {B : Type*} [CommRing B]
 
-/-- The differential of the integral carrier's closed immersion into `GL₅₄`, in matrix form. -/
+/-- The differential of the integral carrier's closed immersion into $`\operatorname{GL}_{54}`, in
+matrix form. -/
 def tangentMatrixLieHom :
     Derivation ℤ H (Bialgebra.CounitAlgebra ℤ H B) →ₗ⁅B⁆ Matrix (Fin 54) (Fin 54) B :=
   GeneralLinear.tangentMatrixLieHom (Bialgebra.Quotient.mkBialgHom definingIdeal.toIdeal)
@@ -113,7 +122,7 @@ theorem tangentMatrixLieHom_cartanVector (i : Fin 6) :
     cartanGeneratorMatrix_apply, Matrix.diagonal_apply, matrixWeight_apply]
   split_ifs <;> simp_all
 
-/-- The cocharacter obtained by evaluating the `i`th fundamental-weight coordinate in the
+/-- The cocharacter obtained by evaluating the {lean}`i`th fundamental-weight coordinate in the
 integral carrier's weight torus. -/
 def corootCocharacter (i : Fin 6) : H →ₐc[ℤ] LaurentPolynomial ℤ :=
   weightTorusIntegralCoordinateMap.hom.cocharacter

@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.F4.ModularLattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The modular short-root coordinate space in type F₄
@@ -23,13 +26,13 @@ the generated image and reducing the full integral lattice need not commute.
 
 ## Main declaration
 
-* `TauCeti.DynkinType.f4ShortRootLieIdeal`: the characteristic-two short-root ideal of the reduced
-  integral Chevalley algebra, used in the construction of the F₄ special isogeny.
+* {forward}`TauCeti.DynkinType.f4ShortRootLieIdeal`: the characteristic-two short-root ideal of the
+  reduced integral Chevalley algebra, used in the construction of the F₄ special isogeny.
 
 ## References
 
-* R. Steinberg, *Endomorphisms of linear algebraic groups*, Memoirs AMS 80 (1968), §11.
-* R. W. Carter, *Simple Groups of Lie Type*, §12.3.
+* R. Steinberg, _Endomorphisms of linear algebraic groups_, Memoirs AMS 80 (1968), §11.
+* R. W. Carter, _Simple Groups of Lie Type_, §12.3.
 -/
 
 public section
@@ -64,7 +67,7 @@ def f4ShortChevalleyIndices : Set f4ChevalleyIndex :=
     i ∈ f4ShortChevalleyIndices ↔ F4ChevalleyIndexIsShort i := Iff.rfl
 
 /-- The modular coordinate subspace spanned by short root vectors and the two short simple
-coroots. It is a Lie ideal; see `f4ShortRootLieIdeal`. -/
+coroots. It is a Lie ideal; see {forward}`f4ShortRootLieIdeal`. -/
 def f4ShortRootSubspace : Submodule (ZMod 2) f4ModularChevalleyLieAlgebra :=
   Submodule.span (ZMod 2) (f4ModularChevalleyBasis '' f4ShortChevalleyIndices)
 

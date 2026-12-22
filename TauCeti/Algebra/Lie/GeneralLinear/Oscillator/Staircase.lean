@@ -8,82 +8,93 @@ module
 public import TauCeti.Algebra.Lie.GeneralLinear.Oscillator.Highest
 import TauCeti.Data.Finset.Basic
 import TauCeti.RingTheory.MvPolynomial.DeterminantalIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of staircase minors are jointly highest vectors
 
-Consider the Fock module `MvPolynomial (I × I') K` of the dual pair of a definite and an
-indefinite unitary group (`TauCeti/Algebra/Lie/GeneralLinear/Oscillator/DualPair.lean`): the rows
-`I` all have the sign `true`, the columns `I'` have the signs `ε'`. Let `l' : I → ℤ` and
-`l : I' → ℤ` be injective. Read the rows in the decreasing order of `l'`, and the columns of each
-sign `η` in the decreasing order of `η · l` (decreasing `l` for `η = true`, increasing for
-`η = false`).
+Consider the Fock module $`\operatorname{MvPolynomial}(I \times I', K)` of the dual pair of a
+definite and an indefinite unitary group
+({module}`TauCeti.Algebra.Lie.GeneralLinear.Oscillator.DualPair`): the rows $`I` all have the sign
+{name}`true`, the columns $`I'` have the signs $`\varepsilon'`. Let $`l' : I \to \mathbb{Z}` and
+$`l : I' \to \mathbb{Z}` be injective. Read the rows in the decreasing order of $`l'`, and the
+columns of each sign $`\eta` in the decreasing order of $`\eta \cdot l` (decreasing $`l` for
+{forward_lean}`η = true`, increasing for {forward_lean}`η = false`).
 
-The **staircase minor** `M_p` (`TauCeti.staircaseMinor`) is the `p × p` minor of the matrix of
-variables on the first `p` rows in the decreasing order of `l'` and the first `p` columns `c` with
-`ε' c` in the decreasing order of `l`, the `i`-th row paired with the `i`-th column; it is indexed
-by the pairs of a row and a column at the same position (`TauCeti.staircasePairs`). The minor
-`M_{-,p}` on the first `p` rows in the decreasing order of `-l'` and the first `p` columns of sign
-`false` in the decreasing order of `-l` is the same construction for the signs `!ε'` and the keys
-`-l'`, `-l`. For exponents `k : Bool → ℕ → ℕ` the **staircase product**
-(`TauCeti.staircaseProd`) is
+The *staircase minor* $`M_p` ({forward}`TauCeti.staircaseMinor`) is the $`p \times p` minor of the
+matrix of variables on the first $`p` rows in the decreasing order of $`l'` and the first $`p`
+columns $`c` with $`\varepsilon' c` in the decreasing order of $`l`, the $`i`-th row paired with the
+$`i`-th column; it is indexed by the pairs of a row and a column at the same position
+({forward}`TauCeti.staircasePairs`). The minor $`M_{-,p}` on the first $`p` rows in the decreasing
+order of $`-l'` and the first $`p` columns of sign {name}`false` in the decreasing order of $`-l` is
+the same construction for the signs {forward_lean}`!ε'` and the keys $`-l'`, $`-l`. For exponents
+$`k : \mathrm{Bool} \to \mathbb{N} \to \mathbb{N}` the *staircase product*
+({forward}`TauCeti.staircaseProd`) is
 
-`P = ∏_{p < |I|} M_{+,p} ^ k true p * ∏_{p < |I|} M_{-,p} ^ k false p`.
+$`P = \prod_{p < |I|} M_{+,p}^{k(\mathrm{true}, p)} \cdot \prod_{p < |I|} M_{-,p}^{k(\mathrm{false}, p)}`.
 
-The main results say that `P` is a joint highest vector of the dual pair:
+The main results say that $`P` is a joint highest vector of the dual pair:
 
-* `P ≠ 0` (`TauCeti.staircaseProd_ne_zero`);
-* `P` is termwise harmonic for the columns when `k true i = 0` or `k false j = 0` for
-  `i, j < |I|` with `|I| < i + j` (`TauCeti.isColTermwiseHarmonic_staircaseProd`), while every
-  polynomial is termwise harmonic for the rows, which all have one sign
-  (`TauCeti.isRowTermwiseHarmonic_const`);
-* when `k η p = 0` for `p < |I|` whenever fewer than `p` columns have the sign `η`, `P` is
-  `K`-highest for the row action in the order of `l'`, of weight
-  `ν₀ + ∑_{q₊(a) < j < |I|} k true j - ∑_{q₋(a) < j < |I|} k false j` at the row `a`, where `ν₀` is
-  the weight of the vacuum and `q₊(a)`, `q₋(a)` are the positions of `a` in the decreasing and the
-  increasing order of `l'` (`TauCeti.isKHighest_fockRowHom_staircaseProd`);
-* `P` is `K`-highest for the column action in the order of `l`, of weight
-  `ν'₀(c) + s_c ∑_{o(c) < j < |I|} k (ε' c) j` at the column `c`, where `s_c = ±1` is the sign of
-  `c` and `o(c)` is the position of `c` among the columns of its sign in the decreasing order of
-  `s_c · l` (`TauCeti.isKHighest_fockColHom_staircaseProd`).
+* $`P \ne 0` ({forward}`TauCeti.staircaseProd_ne_zero`);
+* $`P` is termwise harmonic for the columns when $`k(\mathrm{true}, i) = 0` or
+  $`k(\mathrm{false}, j) = 0` for $`i, j < |I|` with $`|I| < i + j`
+  ({forward}`TauCeti.isColTermwiseHarmonic_staircaseProd`), while every polynomial is termwise
+  harmonic for the rows, which all have one sign ({name}`TauCeti.isRowTermwiseHarmonic_const`);
+* when $`k \eta p = 0` for $`p < |I|` whenever fewer than $`p` columns have the sign $`\eta`, $`P`
+  is $`K`-highest for the row action in the order of $`l'`, of weight
+  $`\nu_0 + \sum_{q_+(a) < j < |I|} k(\mathrm{true}, j) - \sum_{q_-(a) < j < |I|} k(\mathrm{false}, j)`
+  at the row $`a`, where $`\nu_0` is the weight of the vacuum and $`q_+(a)`, $`q_-(a)` are the
+  positions of $`a` in the decreasing and the increasing order of $`l'`
+  ({forward}`TauCeti.isKHighest_fockRowHom_staircaseProd`);
+* $`P` is $`K`-highest for the column action in the order of $`l`, of weight
+  $`\nu'_0(c) + s_c \sum_{o(c) < j < |I|} k (\varepsilon' c) j` at the column $`c`, where
+  $`s_c = \pm1` is the sign of $`c` and $`o(c)` is the position of $`c` among the columns of its
+  sign in the decreasing order of $`s_c \cdot l`
+  ({forward}`TauCeti.isKHighest_fockColHom_staircaseProd`).
 
 Each minor is killed by the compact raising operators of both actions because its rows and its
 columns are initial segments of their orders, and it is a polynomial in variables of one parity;
 powers and products keep these properties, and the weights relative to the vacuum add
-(`TauCeti/Algebra/Lie/GeneralLinear/Oscillator/Highest.lean`). The rows of the minors of the two
-signs are disjoint under the condition on `k`, which gives the termwise harmonicity.
+({module}`TauCeti.Algebra.Lie.GeneralLinear.Oscillator.Highest`). The rows of the minors of the two
+signs are disjoint under the condition on $`k`, which gives the termwise harmonicity.
 
 ## Conventions
 
-The row action `TauCeti.fockRowHom` is that of the Fock datum with the sign `σ = 1` and the shift
-`γ = |I'| / 2`; since the weights are stated relative to the weight of the vacuum, they do not
-depend on the shift. The column action `TauCeti.fockColHom` is normalised as
-`E c d ↦ ∑ a, R a c L a d + (n / 2) δ c d`, with `n = |I|`. In the convention where the column
-action is `E c d ↦ -∑ a, L a c R a d + γ' δ c d`, which is its contragredient `X ↦ -Xᵀ` shifted
-by `γ' - n / 2`, a vector `K`-highest of weight `ν'` in the order
-of `l` here is `K`-highest of weight `γ' - n / 2 - ν'` in the order of `-l` there, and the weight
-of the column `c` reads `ν'₀(c) - s_c ∑_{o(c) < j < |I|} k (ε' c) j` with `ν'₀` the weight of the
+The row action {name}`TauCeti.fockRowHom` is that of the Fock datum with the sign $`\sigma = 1` and
+the shift $`\gamma = |I'| / 2`; since the weights are stated relative to the weight of the vacuum,
+they do not depend on the shift. The column action {name}`TauCeti.fockColHom` is normalised as
+$`E(c, d) \mapsto \sum_a R(a, c) L(a, d) + (n / 2) \delta(c, d)`, with $`n = |I|`. In the convention
+where the column action is $`E(c, d) \mapsto -\sum_a L(a, c) R(a, d) + \gamma' \delta(c, d)`, which
+is its contragredient $`X \mapsto -X^T` shifted by $`\gamma' - n / 2`, a vector $`K`-highest of
+weight $`\nu'` in the order of $`l` here is $`K`-highest of weight $`\gamma' - n / 2 - \nu'` in the
+order of $`-l` there, and the weight of the column $`c` reads
+$`\nu'_0(c) - s_c \sum_{o(c) < j < |I|} k (\varepsilon' c) j` with $`\nu'_0` the weight of the
 vacuum there.
 
 ## Main definitions
 
-* `TauCeti.staircasePairs`, `TauCeti.staircaseMinor`: the staircase minor `M_p`.
-* `TauCeti.staircaseProd`: the staircase product `P`.
+* {forward}`TauCeti.staircasePairs`, {forward}`TauCeti.staircaseMinor`: the staircase minor $`M_p`.
+* {forward}`TauCeti.staircaseProd`: the staircase product $`P`.
 
 ## Main results
 
-* `TauCeti.staircaseMinor_ne_zero`, `TauCeti.staircaseProd_ne_zero`: nonvanishing.
-* `TauCeti.isColTermwiseHarmonic_staircaseProd`: termwise harmonicity for the columns.
-* `TauCeti.isKHighest_fockRowHom_staircaseProd`, `TauCeti.isKHighest_fockColHom_staircaseProd`:
-  the staircase product is `K`-highest for both actions, with its two weights.
+* {forward}`TauCeti.staircaseMinor_ne_zero`, {forward}`TauCeti.staircaseProd_ne_zero`: nonvanishing.
+* {forward}`TauCeti.isColTermwiseHarmonic_staircaseProd`: termwise harmonicity for the columns.
+* {forward}`TauCeti.isKHighest_fockRowHom_staircaseProd`,
+  {forward}`TauCeti.isKHighest_fockColHom_staircaseProd`: the staircase product is $`K`-highest for
+  both actions, with its two weights.
 
 ## References
 
-* R. Howe, *Transcending classical invariant theory*, J. Amer. Math. Soc. 2 (1989), 535--552.
+* R. Howe, _Transcending classical invariant theory_, J. Amer. Math. Soc. 2 (1989), 535--552.
 * M. Kashiwara and M. Vergne, *On the Segal–Shale–Weil representations and harmonic
   polynomials*, Invent. Math. 44 (1978), 1--47.
-* The result corresponds to `New.isJointHighest_prod_det_pow_staircaseWeight`, with the minors
-  `New.staircaseBlock` and the weights `New.staircaseWeight`, in `src/Lib/Weil/Lift.lean` of
+* The result corresponds to the source's theorem on the joint highest weight of products of powers
+  of staircase determinants, with the minors the source's staircase blocks and the weights
+  the source's staircase weights, in
+  [src/Lib/Weil/Lift.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/Weil/Lift.lean) of
   grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
@@ -103,15 +114,16 @@ section Minor
 
 variable (ε' : I' → Bool) (l' : I → ℤ) (l : I' → ℤ)
 
-/-- The pairs `(a, c)` of a row and a column of the staircase minor `M_p` of
-`TauCeti.staircaseMinor`: `c` is among the first `p` columns with `ε' c` in the decreasing order
-of `l`, and `a` is the row at the same position in the decreasing order of `l'`. -/
+/-- The pairs $`(a, c)` of a row and a column of the staircase minor $`M_p` of
+{forward}`TauCeti.staircaseMinor`: $`c` is among the first {lean}`p` columns with $`\varepsilon' c`
+in the decreasing order of {lean}`l`, and $`a` is the row at the same position in the decreasing
+order of {lean}`l'`. -/
 def staircasePairs (p : ℕ) : Finset (I × I') :=
   {x | ε' x.2 ∧ #{d | ε' d ∧ l x.2 < l d} < p ∧ #{b | l' x.1 < l' b} = #{d | ε' d ∧ l x.2 < l d}}
 
-/-- Membership in `TauCeti.staircasePairs`: the column has `ε'`, its position among those columns
-in the decreasing order of `l` is less than `p`, and the row has the same position in the
-decreasing order of `l'`. -/
+/-- Membership in {name}`TauCeti.staircasePairs`: the column has {lean}`ε'`, its position among
+those columns in the decreasing order of {lean}`l` is less than {lean}`p`, and the row has the same
+position in the decreasing order of {lean}`l'`. -/
 @[simp]
 theorem mem_staircasePairs {p : ℕ} {x : I × I'} :
     x ∈ staircasePairs ε' l' l p ↔ ε' x.2 ∧ #{d | ε' d ∧ l x.2 < l d} < p ∧
@@ -120,7 +132,7 @@ theorem mem_staircasePairs {p : ℕ} {x : I × I'} :
 
 variable {ε' l' l} {p : ℕ}
 
-/-- The columns of the staircase minor have `ε'`. -/
+/-- The columns of the staircase minor have {lean}`ε'`. -/
 private theorem staircasePairs_snd (x : staircasePairs ε' l' l p) : ε' x.val.2 = true :=
   ((mem_staircasePairs ε' l' l).1 x.property).1
 
@@ -151,8 +163,8 @@ private theorem injective_staircasePairs_snd (hl' : Injective l') :
       (by simp only [hx.2.2, hy.2.2]; rw [hxy])
   exact Subtype.ext (Prod.ext hrow hxy)
 
-/-- The rows of the staircase minor `M_p` are the rows at the positions below `p` and below the
-number of columns with `ε'`. -/
+/-- The rows of the staircase minor $`M_p` are the rows at the positions below {lean}`p` and below
+the number of columns with {lean}`ε'`. -/
 private theorem mem_range_staircasePairs_fst (hl : Set.InjOn l {c | ε' c}) {a : I} :
     a ∈ Set.range (fun x : staircasePairs ε' l' l p ↦ x.val.1) ↔
       #{b | l' a < l' b} < p ∧ #{b | l' a < l' b} < #{c | ε' c} := by
@@ -171,8 +183,8 @@ private theorem mem_range_staircasePairs_fst (hl : Set.InjOn l {c | ε' c}) {a :
     · simpa [hpos] using hp
     · simpa using hpos.symm
 
-/-- The columns of the staircase minor `M_p` are the columns with `ε'` at the positions below `p`
-and below the number of rows. -/
+/-- The columns of the staircase minor $`M_p` are the columns with {lean}`ε'` at the positions below
+{lean}`p` and below the number of rows. -/
 private theorem mem_range_staircasePairs_snd (hl' : Injective l') {c : I'} :
     c ∈ Set.range (fun x : staircasePairs ε' l' l p ↦ x.val.2) ↔
       ε' c ∧ #{d | ε' d ∧ l c < l d} < p ∧ #{d | ε' d ∧ l c < l d} < Fintype.card I := by
@@ -186,7 +198,7 @@ private theorem mem_range_staircasePairs_snd (hl' : Injective l') {c : I'} :
       (by simpa using hn)
     exact ⟨⟨(a, c), (mem_staircasePairs ε' l' l).2 ⟨hc, hp, by simpa using hpos⟩⟩, rfl⟩
 
-/-- The rows of the staircase minor `M_p` are at the positions below `p`. -/
+/-- The rows of the staircase minor $`M_p` are at the positions below {lean}`p`. -/
 private theorem card_lt_of_mem_range_staircasePairs_fst {a : I}
     (ha : a ∈ Set.range (fun x : staircasePairs ε' l' l p ↦ x.val.1)) : #{b | l' a < l' b} < p := by
   obtain ⟨x, rfl⟩ := ha
@@ -195,31 +207,32 @@ private theorem card_lt_of_mem_range_staircasePairs_fst {a : I}
 
 variable (ε' l' l) [DecidableEq I] [DecidableEq I'] (K : Type*) [CommRing K]
 
-/-- **The staircase minor** `M_p`: the `p × p` minor of the matrix of variables `(X (a, c))` on
-the first `p` rows in the decreasing order of `l'` and the first `p` columns `c` with `ε' c` in
-the decreasing order of `l`, the `i`-th row paired with the `i`-th column. It is indexed by the
-pairs `TauCeti.staircasePairs` of a row and a column at the same position. If fewer than `p`
-columns have `ε'`, or fewer than `p` rows exist, it is the minor on as many rows and columns as
-there are. -/
+/-- *The staircase minor* $`M_p`: the $`p \times p` minor of the matrix of variables $`(X(a, c))` on
+the first {lean}`p` rows in the decreasing order of {lean}`l'` and the first {lean}`p` columns $`c`
+with $`\varepsilon' c` in the decreasing order of {lean}`l`, the $`i`-th row paired with the $`i`-th
+column. It is indexed by the pairs {name}`TauCeti.staircasePairs` of a row and a column at the same
+position. If fewer than {lean}`p` columns have {lean}`ε'`, or fewer than {lean}`p` rows exist, it is
+the minor on as many rows and columns as there are. -/
 noncomputable def staircaseMinor (p : ℕ) : MvPolynomial (I × I') K :=
   mvPolynomialMinor K (fun x : staircasePairs ε' l' l p ↦ x.val.1) (fun x ↦ x.val.2)
 
-/-- Unfolds `TauCeti.staircaseMinor`. -/
+/-- Unfolds {name}`TauCeti.staircaseMinor`. -/
 theorem staircaseMinor_def (p : ℕ) :
     staircaseMinor ε' l' l K p =
       mvPolynomialMinor K (fun x : staircasePairs ε' l' l p ↦ x.val.1) (fun x ↦ x.val.2) :=
   (rfl)
 
-/-- **The staircase product** `∏_{p < |I|} M_{+,p} ^ k true p * ∏_{p < |I|} M_{-,p} ^ k false p`,
-where `M_{+,p}` is the staircase minor `TauCeti.staircaseMinor` on the first `p` rows in the
-decreasing order of `l'` and the first `p` columns of sign `true` in the decreasing order of `l`,
-and `M_{-,p}` the one on the first `p` rows in the increasing order of `l'` and the first `p`
-columns of sign `false` in the increasing order of `l`. -/
+/-- *The staircase product*
+$`\prod_{p < |I|} M_{+,p}^{k(\mathrm{true}, p)} \cdot \prod_{p < |I|} M_{-,p}^{k(\mathrm{false}, p)}`,
+where $`M_{+,p}` is the staircase minor {name}`TauCeti.staircaseMinor` on the first $`p` rows in the
+decreasing order of {lean}`l'` and the first $`p` columns of sign {name}`true` in the decreasing
+order of {lean}`l`, and $`M_{-,p}` the one on the first $`p` rows in the increasing order of
+{lean}`l'` and the first $`p` columns of sign {name}`false` in the increasing order of {lean}`l`. -/
 noncomputable def staircaseProd (k : Bool → ℕ → ℕ) : MvPolynomial (I × I') K :=
   (∏ p ∈ range (Fintype.card I), staircaseMinor ε' l' l K p ^ k true p) *
     ∏ p ∈ range (Fintype.card I), staircaseMinor (fun c ↦ !ε' c) (-l') (-l) K p ^ k false p
 
-/-- Unfolds `TauCeti.staircaseProd`. -/
+/-- Unfolds {name}`TauCeti.staircaseProd`. -/
 theorem staircaseProd_def (k : Bool → ℕ → ℕ) :
     staircaseProd ε' l' l K k =
       (∏ p ∈ range (Fintype.card I), staircaseMinor ε' l' l K p ^ k true p) *
@@ -227,7 +240,7 @@ theorem staircaseProd_def (k : Bool → ℕ → ℕ) :
   (rfl)
 
 variable {l' l} in
-/-- **The staircase minor is not zero** for injective keys. -/
+/-- *The staircase minor is not zero* for injective keys. -/
 theorem staircaseMinor_ne_zero [Nontrivial K] (p : ℕ) (hl' : Injective l') (hl : Injective l) :
     staircaseMinor ε' l' l K p ≠ 0 :=
   mvPolynomialMinor_ne_zero (injective_staircasePairs_fst hl.injOn)
@@ -242,7 +255,7 @@ section Product
 variable [DecidableEq I] [DecidableEq I'] {ε' : I' → Bool} {l' : I → ℤ} {l : I' → ℤ}
 
 variable (ε' K) in
-/-- **The staircase product is not zero** for injective keys. -/
+/-- *The staircase product is not zero* for injective keys. -/
 theorem staircaseProd_ne_zero [CommRing K] [IsDomain K] (hl' : Injective l') (hl : Injective l)
     (k : Bool → ℕ → ℕ) : staircaseProd ε' l' l K k ≠ 0 := by
   rw [staircaseProd_def]
@@ -251,8 +264,8 @@ theorem staircaseProd_ne_zero [CommRing K] [IsDomain K] (hl' : Injective l') (hl
   · exact staircaseMinor_ne_zero ε' K p hl' hl
   · exact staircaseMinor_ne_zero _ K p (neg_injective.comp hl') (neg_injective.comp hl)
 
-/-- The staircase minor `M_p` is a polynomial in the variables of its rows, at the positions below
-`p`, and its columns, which have `ε'`. -/
+/-- The staircase minor $`M_p` is a polynomial in the variables of its rows, at the positions below
+{lean}`p`, and its columns, which have {lean}`ε'`. -/
 private theorem staircaseMinor_mem_supported [CommRing K] (p : ℕ) :
     staircaseMinor ε' l' l K p ∈
       supported K {x | #{b | l' x.1 < l' b} < p ∧ ε' x.2 = true} := by
@@ -260,9 +273,9 @@ private theorem staircaseMinor_mem_supported [CommRing K] (p : ℕ) :
   rintro ⟨a, c⟩ ⟨ha, ⟨y, hy⟩⟩
   exact ⟨card_lt_of_mem_range_staircasePairs_fst ha, hy ▸ staircasePairs_snd y⟩
 
-/-- **The staircase product is termwise harmonic for the columns** when `k true i = 0` or
-`k false j = 0` for `i, j < |I|` whenever `|I| < i + j`: then the rows of the minors of the two
-signs that occur are disjoint, so no row has variables in columns of both signs. -/
+/-- *The staircase product is termwise harmonic for the columns* when $`k(\mathrm{true}, i) = 0` or
+$`k(\mathrm{false}, j) = 0` for $`i, j < |I|` whenever $`|I| < i + j`: then the rows of the minors
+of the two signs that occur are disjoint, so no row has variables in columns of both signs. -/
 theorem isColTermwiseHarmonic_staircaseProd [CommRing K] (hl' : Injective l')
     {k : Bool → ℕ → ℕ} (hk : ∀ i < Fintype.card I, ∀ j < Fintype.card I,
       Fintype.card I < i + j → k true i = 0 ∨ k false j = 0) :
@@ -306,10 +319,10 @@ theorem isColTermwiseHarmonic_staircaseProd [CommRing K] (hl' : Injective l')
       · simpa using hx.1
       · simpa using hx.2
 
-/-! ### `K`-highest weights -/
+/-! ### $`K`-highest weights -/
 
-/-- A sum over the positions `p < n` of `k p` times the indicator of `q < p` and `q < C`, where
-`k p = 0` for the positions `C < p`, is the sum of the `k p` over `q < p < n`. -/
+/-- A sum over the positions $`p < n` of $`k(p)` times the indicator of $`q < p` and $`q < C`, where
+$`k(p) = 0` for the positions $`C < p`, is the sum of the $`k(p)` over $`q < p < n`. -/
 private theorem sum_range_mul_ite_eq_sum_Ioo {K : Type*} [Semiring K] {n q C : ℕ} {k : ℕ → ℕ}
     (hk : ∀ p ∈ range n, C < p → k p = 0) :
     ∑ p ∈ range n, (k p : K) * (if q < p ∧ q < C then 1 else 0) = ∑ p ∈ Ioo q n, (k p : K) := by
@@ -325,7 +338,8 @@ private theorem sum_range_mul_ite_eq_sum_Ioo {K : Type*} [Semiring K] {n q C : �
     · simp [hqp, hqC, hk p hp (by omega)]
   · simp [hqp]
 
-/-- The sum of `sum_range_mul_ite_eq_sum_Ioo` with a further condition `P` in the indicator. -/
+/-- The sum of {name}`sum_range_mul_ite_eq_sum_Ioo` with a further condition {lean}`P` in the
+indicator. -/
 private theorem sum_range_mul_ite_and_eq {K : Type*} [Semiring K] {n q C : ℕ} {k : ℕ → ℕ}
     (P : Prop) [Decidable P] (hk : ∀ p ∈ range n, C < p → k p = 0) :
     ∑ p ∈ range n, (k p : K) * (if P ∧ q < p ∧ q < C then 1 else 0) =
@@ -336,8 +350,8 @@ private theorem sum_range_mul_ite_and_eq {K : Type*} [Semiring K] {n q C : ℕ} 
 
 variable [Field K] [NeZero (2 : K)]
 
-/-- The staircase minor `M_{+,p}` is `K`-highest for the rows in the order of `l'`, of the weight
-of the vacuum plus one on its rows. -/
+/-- The staircase minor $`M_{+,p}` is {lean}`K`-highest for the rows in the order of {lean}`l'`, of
+the weight of the vacuum plus one on its rows. -/
 private theorem isKHighest_fockRowHom_staircaseMinor (hl : Set.InjOn l {c | ε' c}) (p : ℕ) :
     IsKHighest (fockRowHom K (fun _ ↦ true) ε') (fun _ ↦ true) l'
       ((fun a ↦ ((#{c | (fun _ : I ↦ true) a = ε' c} : K) -
@@ -351,8 +365,8 @@ private theorem isKHighest_fockRowHom_staircaseMinor (hl : Set.InjOn l {c | ε' 
   have := card_filter_apply_lt_lt_card_filter_apply_lt (s := univ) (mem_univ a) hlt
   exact ⟨this.trans hb.1, this.trans hb.2⟩
 
-/-- The staircase minor `M_{-,p}` is `K`-highest for the rows in the order of `l'`, of the weight
-of the vacuum minus one on its rows. -/
+/-- The staircase minor $`M_{-,p}` is {lean}`K`-highest for the rows in the order of {lean}`l'`, of
+the weight of the vacuum minus one on its rows. -/
 private theorem isKHighest_fockRowHom_staircaseMinor_not (hl : Injective l) (p : ℕ) :
     IsKHighest (fockRowHom K (fun _ ↦ true) ε') (fun _ ↦ true) l'
       ((fun a ↦ ((#{c | (fun _ : I ↦ true) a = ε' c} : K) -
@@ -370,12 +384,13 @@ private theorem isKHighest_fockRowHom_staircaseMinor_not (hl : Injective l) (p :
     (by simpa using hlt)
   exact ⟨this.trans ha.1, this.trans ha.2⟩
 
-/-- **The staircase product is `K`-highest for the rows.** Let `l` be injective, and let
-`k η p = 0` for `p < |I|` whenever fewer than `p` columns have the sign `η`. Then the staircase
-product is `K`-highest for the row action in the order of `l'`, of weight
-`ν₀ + ∑_{q₊(a) < j < |I|} k true j - ∑_{q₋(a) < j < |I|} k false j` at the row `a`, where
-`ν₀ = (#{c | ε' c} - #{c | ¬ε' c}) / 2` is the weight of the vacuum and `q₊(a)`, `q₋(a)` are the
-positions of `a` in the decreasing and the increasing order of `l'`. -/
+/-- *The staircase product is {lean}`K`-highest for the rows.* Let {lean}`l` be injective, and let
+$`k \eta p = 0` for $`p < |I|` whenever fewer than $`p` columns have the sign $`\eta`. Then the
+staircase product is {lean}`K`-highest for the row action in the order of {lean}`l'`, of weight
+$`\nu_0 + \sum_{q_+(a) < j < |I|} k(\mathrm{true}, j) - \sum_{q_-(a) < j < |I|} k(\mathrm{false}, j)`
+at the row $`a`, where $`\nu_0 =` {lean}`((#{c | ε' c} : K) - #{c | ¬ε' c}) / 2` is the weight of
+the vacuum and $`q_+(a)`, $`q_-(a)` are the positions of $`a` in the decreasing and the increasing
+order of {lean}`l'`. -/
 theorem isKHighest_fockRowHom_staircaseProd (hl : Injective l) {k : Bool → ℕ → ℕ}
     (hk : ∀ η, ∀ p < Fintype.card I, #{c | ε' c = η} < p → k η p = 0) :
     IsKHighest (fockRowHom K (fun _ ↦ true) ε') (fun _ ↦ true) l'
@@ -399,8 +414,9 @@ theorem isKHighest_fockRowHom_staircaseProd (hl : Injective l) {k : Bool → ℕ
     sum_range_mul_ite_eq_sum_Ioo fun p hp hlt ↦ hk false p (mem_range.1 hp) (by simpa using hlt)]
   simp [sub_eq_add_neg, add_assoc]
 
-/-- The transpose of the staircase minor `M_{+,p}` is `K`-highest for the rows of the exchanged
-pair in the order of `l`, of the weight of the vacuum plus one on the columns of `M_{+,p}`. -/
+/-- The transpose of the staircase minor $`M_{+,p}` is {lean}`K`-highest for the rows of the
+exchanged pair in the order of {lean}`l`, of the weight of the vacuum plus one on the columns of
+$`M_{+,p}`. -/
 private theorem isKHighest_rename_swap_staircaseMinor (hl' : Injective l') (p : ℕ) :
     IsKHighest (fockRowHom K ε' (fun _ : I ↦ true)) ε' l
       ((fun c ↦ ((#{a : I | ε' c = (fun _ ↦ true) a} : K) -
@@ -418,8 +434,9 @@ private theorem isKHighest_rename_swap_staircaseMinor (hl' : Injective l') (p : 
   simp only [filter_filter] at this
   exact ⟨hc, this.trans hd.2.1, this.trans hd.2.2⟩
 
-/-- The transpose of the staircase minor `M_{-,p}` is `K`-highest for the rows of the exchanged
-pair in the order of `l`, of the weight of the vacuum minus one on the columns of `M_{-,p}`. -/
+/-- The transpose of the staircase minor $`M_{-,p}` is {lean}`K`-highest for the rows of the
+exchanged pair in the order of {lean}`l`, of the weight of the vacuum minus one on the columns of
+$`M_{-,p}`. -/
 private theorem isKHighest_rename_swap_staircaseMinor_not (hl' : Injective l') (p : ℕ) :
     IsKHighest (fockRowHom K ε' (fun _ : I ↦ true)) ε' l
       ((fun c ↦ ((#{a : I | ε' c = (fun _ ↦ true) a} : K) -
@@ -439,11 +456,11 @@ private theorem isKHighest_rename_swap_staircaseMinor_not (hl' : Injective l') (
   simp only [filter_filter] at this
   exact ⟨hd, this.trans hc.2.1, this.trans hc.2.2⟩
 
-/-- **The staircase product is `K`-highest for the columns.** Let `l'` be injective. Then the
-staircase product is `K`-highest for the column action in the order of `l`, of weight
-`s_c (|I| / 2 + ∑_{o(c) < j < |I|} k (ε' c) j)` at the column `c`, where `s_c = ±1` is the sign
-of `c`, `s_c |I| / 2` is the weight of the vacuum and `o(c)` is the position of `c` among the
-columns of its sign in the decreasing order of `s_c · l`. -/
+/-- *The staircase product is {lean}`K`-highest for the columns.* Let {lean}`l'` be injective. Then
+the staircase product is {lean}`K`-highest for the column action in the order of {lean}`l`, of
+weight $`s_c (|I| / 2 + \sum_{o(c) < j < |I|} k (\varepsilon' c) j)` at the column $`c`, where
+$`s_c = \pm1` is the sign of $`c`, $`s_c |I| / 2` is the weight of the vacuum and $`o(c)` is the
+position of $`c` among the columns of its sign in the decreasing order of $`s_c \cdot l`. -/
 theorem isKHighest_fockColHom_staircaseProd (hl' : Injective l') (k : Bool → ℕ → ℕ) :
     IsKHighest (fockColHom K (fun _ ↦ true) ε') ε' l
       (fun c ↦ if ε' c then

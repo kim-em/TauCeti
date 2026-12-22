@@ -7,12 +7,14 @@ module
 
 public import TauCeti.Algebra.Lie.D4.Tripled.GroupScheme
 
+set_option doc.verso true
+
 /-!
 # Braid relations in the tripled D₄ carrier
 
-The pinned words `xᵢ(1) x₋ᵢ(-1) xᵢ(1)` in the tripled representation
-`V(ϖ₁) ⊕ V(ϖ₃) ⊕ V(ϖ₄)` satisfy the commuting and length-three braid relations.
-These identities make Weyl-word transport of the numbered root subgroups compatible with
+The pinned words $`x_i(1) x_{-i}(-1) x_i(1)` in the tripled representation
+$`V(\varpi_1) \oplus V(\varpi_3) \oplus V(\varpi_4)` satisfy the commuting and length-three braid
+relations. These identities make Weyl-word transport of the numbered root subgroups compatible with
 braid moves. They hold over every commutative ring, including nonreduced rings and rings of
 characteristic two; they do not identify this carrier with an independently pinned group.
 
@@ -22,11 +24,11 @@ are checked, before changing coefficients.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
-* R. W. Carter, *Simple Groups of Lie Type*, §6.4.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IV.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
+* R. W. Carter, _Simple Groups of Lie Type_, §6.4.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IV.
 * The matrices and weight basis are those of
-  `TauCeti.Algebra.Lie.D4.Tripled.Basic`.
+  {module}`TauCeti.Algebra.Lie.D4.Tripled.Basic`.
 -/
 
 public section

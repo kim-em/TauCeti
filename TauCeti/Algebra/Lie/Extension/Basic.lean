@@ -9,54 +9,65 @@ public import Mathlib.Algebra.Lie.Derivation.Basic
 public import Mathlib.Algebra.Lie.Extension
 public import Mathlib.Algebra.Lie.Prod
 public import Mathlib.RingTheory.Finiteness.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extensions built from 2-cocycles
 
-A 2-cocycle `c` of a Lie algebra `L` with values in an `L`-module `M` shears the bracket of `L × M`.
-Mathlib's `LieAlgebra.ofTwoCocycle c` is this Lie algebra, and Mathlib packages it as an extension
-(`LieAlgebra.Extension.ofTwoCocycle`) only when `M` is itself given the structure of an abelian Lie
-algebra.
+A 2-cocycle $`c` of a Lie algebra $`L` with values in an $`L`-module $`M` shears the bracket of
+$`L \times M`. Mathlib's {name}`LieAlgebra.ofTwoCocycle` $`c` is this Lie algebra, and Mathlib
+packages it as an extension ({name}`LieAlgebra.Extension.ofTwoCocycle`) only when $`M` is itself
+given the structure of an abelian Lie algebra.
 
-This file supplies cocycle-model constructions for arbitrary coefficient modules `M`,
+This file supplies cocycle-model constructions for arbitrary coefficient modules $`M`,
 and comparisons with extensions whose kernels are themselves abelian Lie algebras:
 
-* `LieAlgebra.ofProdLinearEquiv`: the identification `LieAlgebra.ofProd` with `L × M` as a linear
-  equivalence, so that finiteness transfers to `LieAlgebra.ofTwoCocycle c`;
-* `LieAlgebra.ofTwoCocycle.proj`: the projection onto `L` as a surjective Lie algebra
-  homomorphism, whose kernel `0 × M` is an abelian ideal;
-* `LieAlgebra.ofTwoCocycle.map` and `LieAlgebra.ofTwoCocycle.mapEquiv`: for trivial coefficients,
-  the morphisms and isomorphisms of central extensions `(x, m) ↦ (φ x, e m)` induced by a map `φ`
-  of the quotients and a linear map `e` of the kernels carrying one cocycle to the other;
-* `LieAlgebra.ofTwoCocycle.mapEquivAdd`: for trivial coefficients, the isomorphism
-  `(x, m) ↦ (φ x, e m + l x)` when `φ` and `e` carry one cocycle to the other up to the coboundary
-  of a cochain `l`;
-* `LieAlgebra.ofTwoCocycle.sectionOfVanishing` and
-  `LieAlgebra.ofTwoCocycle.splitEquivOfVanishing`: the zero-coefficient Lie section over a
+* {forward}`LieAlgebra.ofProdLinearEquiv`: the identification {name}`LieAlgebra.ofProd` with
+  $`L \times M` as a linear equivalence, so that finiteness transfers to
+  {name}`LieAlgebra.ofTwoCocycle` $`c`;
+* {forward}`LieAlgebra.ofTwoCocycle.proj`: the projection onto $`L` as a surjective Lie algebra
+  homomorphism, whose kernel $`0 \times M` is an abelian ideal;
+* {forward}`LieAlgebra.ofTwoCocycle.map` and {forward}`LieAlgebra.ofTwoCocycle.mapEquiv`: for
+  trivial coefficients, the morphisms and isomorphisms of central extensions
+  $`(x, m) \mapsto (\varphi x, e m)` induced by a map $`\varphi` of the quotients and a linear map
+  $`e` of the kernels carrying one cocycle to the other;
+* {forward}`LieAlgebra.ofTwoCocycle.mapEquivAdd`: for trivial coefficients, the isomorphism
+  $`(x, m) \mapsto (\varphi x, e m + l x)` when $`\varphi` and $`e` carry one cocycle to the other
+  up to the coboundary of a cochain $`l`;
+* {forward}`LieAlgebra.ofTwoCocycle.sectionOfVanishing` and
+  {forward}`LieAlgebra.ofTwoCocycle.splitEquivOfVanishing`: the zero-coefficient Lie section over a
   subalgebra where the cocycle vanishes, and, for trivial coefficients, the direct-product
   splitting of its preimage;
-* `LieAlgebra.ofTwoCocycle.derivation`: for trivial coefficients, the derivation
-  `(x, m) ↦ (D x, 0)` induced by a derivation `D` of the quotient for which the cocycle is skew;
-* `LieAlgebra.ofTwoCocycle.centralElement`: for coefficients the trivial module `R`, the central
-  element `K = (0, 1)`, which is nonzero over a nontrivial ring, and in terms of which every
-  element is an element of `L` plus a multiple of `K`
-  (`LieAlgebra.ofTwoCocycle.ofProd_eq_add_smul_centralElement`);
-* `LieAlgebra.Extension.ofTwoCocycleEquiv`: the comparison of an extension with abelian kernel
-  and a linear section with the model of Mathlib's native `Extension.twoCocycleOf`.
+* {forward}`LieAlgebra.ofTwoCocycle.derivation`: for trivial coefficients, the derivation
+  $`(x, m) \mapsto (D x, 0)` induced by a derivation $`D` of the quotient for which the cocycle is
+  skew;
+* {forward}`LieAlgebra.ofTwoCocycle.centralElement`: for coefficients the trivial module $`R`, the
+  central element $`K = (0, 1)`, which is nonzero over a nontrivial ring, and in terms of which
+  every element is an element of $`L` plus a multiple of $`K`
+  ({forward}`LieAlgebra.ofTwoCocycle.ofProd_eq_add_smul_centralElement`);
+* {forward}`LieAlgebra.Extension.ofTwoCocycleEquiv`: the comparison of an extension with abelian
+  kernel and a linear section with the model of Mathlib's native
+  {name (full := LieAlgebra.Extension.twoCocycleOf)}`Extension.twoCocycleOf`.
 
-The construction of `map` and `mapEquiv` follows Mathlib's `LieAlgebra.LieEquiv.ofCoboundary`,
-which identifies the extensions of cohomologous cocycles by acting on the coordinates of `ofProd`.
-Here the coordinates are instead transformed by a map of quotients and a map of kernels.
+The construction of {forward (full := LieAlgebra.ofTwoCocycle.map)}`map` and
+{forward (full := LieAlgebra.ofTwoCocycle.mapEquiv)}`mapEquiv` follows Mathlib's
+{name}`LieAlgebra.LieEquiv.ofCoboundary`, which identifies the extensions of cohomologous cocycles
+by acting on the coordinates of {name (full := LieAlgebra.ofProd)}`ofProd`. Here the coordinates are
+instead transformed by a map of quotients and a map of kernels.
 
 These let structure theorems about abelian ideals, such as the existence of Levi complements, be
 applied to the sheared Lie algebra, for instance to show that a 2-cocycle is a coboundary. The
 morphisms of central extensions compare the extensions attached to proportional cocycles, and an
-extension with its restriction to a subalgebra. The degree-one counterpart, the module sheared by
-a Lie derivation, is `LieDerivation.ShearedModule` in `TauCeti.Algebra.Lie.Derivation.Cocycle`.
+extension with its restriction to a subalgebra. The degree-one counterpart, the module sheared by a
+Lie derivation, is
+{name (scope := "TauCeti.Algebra.Lie.Derivation.Cocycle")}`LieDerivation.ShearedModule` in
+{module -checked}`TauCeti.Algebra.Lie.Derivation.Cocycle`.
 
 ## References
 
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, §1.3, for cocycle models of extensions.
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, §1.3, for cocycle models of extensions.
 -/
 
 public section
@@ -70,8 +81,8 @@ namespace LieAlgebra
 
 variable (c : twoCocycle R L M)
 
-/-- The identification `LieAlgebra.ofProd` of `L × M` with the Lie algebra sheared by a 2-cocycle,
-as a linear equivalence. -/
+/-- The identification {name}`LieAlgebra.ofProd` of $`L \times M` with the Lie algebra sheared by a
+2-cocycle, as a linear equivalence. -/
 def ofProdLinearEquiv : (L × M) ≃ₗ[R] ofTwoCocycle c where
   __ := ofProd c
   map_add' := of_add c
@@ -88,7 +99,7 @@ instance [Module.Finite R L] [Module.Finite R M] : Module.Finite R (ofTwoCocycle
 
 namespace ofTwoCocycle
 
-/-- The projection of the Lie algebra sheared by a 2-cocycle onto `L`, as a Lie algebra
+/-- The projection of the Lie algebra sheared by a 2-cocycle onto {lean}`L`, as a Lie algebra
 homomorphism. -/
 def proj : ofTwoCocycle c →ₗ⁅R⁆ L where
   toFun x := ((ofProd c).symm x).1
@@ -105,7 +116,7 @@ lemma proj_surjective : Function.Surjective (proj c) :=
 lemma mem_ker_proj {x : ofTwoCocycle c} : x ∈ (proj c).ker ↔ ((ofProd c).symm x).1 = 0 :=
   LieHom.mem_ker
 
-/-- The kernel `0 × M` of the projection is an abelian ideal. -/
+/-- The kernel $`0 \times M` of the projection is an abelian ideal. -/
 instance : IsLieAbelian (proj c).ker where
   trivial a b := by
     have ha := (mem_ker_proj c).1 a.property
@@ -130,7 +141,8 @@ lemma sectionOfVanishing_apply (S : LieSubalgebra R L)
     sectionOfVanishing c S hc x = ofProd c (x, 0) := (rfl)
 
 /-- A central extension splits over a subalgebra where its cocycle vanishes. The coefficient
-coordinate is expressed in any chosen abelian Lie algebra `N` linearly equivalent to `M`. -/
+coordinate is expressed in any chosen abelian Lie algebra {lean}`N` linearly equivalent to
+{lean}`M`. -/
 def splitEquivOfVanishing [LieModule.IsTrivial L M]
     {N : Type*} [LieRing N] [LieAlgebra R N] [IsLieAbelian N]
     (S : LieSubalgebra R L) (e : M ≃ₗ[R] N)
@@ -173,12 +185,13 @@ section Trivial
 variable {L' M' : Type*} [LieRing L'] [LieAlgebra R L'] [AddCommGroup M'] [Module R M']
   [LieRingModule L' M'] [LieModule R L' M'] [LieModule.IsTrivial L M] [LieModule.IsTrivial L' M']
 
-/-- The morphism of central extensions `(x, m) ↦ (φ x, e m)` from the Lie algebra sheared by a
-2-cocycle `c` with trivial coefficients to the one sheared by `c'`, for a Lie algebra morphism `φ`
-and a linear map `e` of coefficients such that `c' (φ x) (φ y) = e (c x y)`.
+/-- The morphism of central extensions $`(x, m) \mapsto (\varphi x, e m)` from the Lie algebra
+sheared by a 2-cocycle {lean}`c` with trivial coefficients to the one sheared by {lean}`c'`, for a
+Lie algebra morphism {lean}`φ` and a linear map {lean}`e` of coefficients such that
+{lean}`∀ x y : L, (c' : twoCochain R L' M') (φ x) (φ y) = e ((c : twoCochain R L M) x y)`.
 
-With `φ` the identity this pushes an extension forward along a map of its kernels; with `e` the
-identity it compares an extension with the pullback of another along `φ`. -/
+With {lean}`φ` the identity this pushes an extension forward along a map of its kernels; with
+{lean}`e` the identity it compares an extension with the pullback of another along {lean}`φ`. -/
 def map (φ : L →ₗ⁅R⁆ L') (e : M →ₗ[R] M') (c' : twoCocycle R L' M')
     (h : ∀ x y, (c' : twoCochain R L' M') (φ x) (φ y) = e ((c : twoCochain R L M) x y)) :
     ofTwoCocycle c →ₗ⁅R⁆ ofTwoCocycle c' where
@@ -192,7 +205,7 @@ section Map
 variable (φ : L →ₗ⁅R⁆ L') (e : M →ₗ[R] M') (c' : twoCocycle R L' M')
   (h : ∀ x y, (c' : twoCochain R L' M') (φ x) (φ y) = e ((c : twoCochain R L M) x y))
 
-/-- A morphism of central extensions acts by `φ` on the first coordinate and `e` on the
+/-- A morphism of central extensions acts by {lean}`φ` on the first coordinate and {lean}`e` on the
 second. -/
 @[simp]
 lemma map_ofProd (x : L) (m : M) : map c φ e c' h (ofProd c (x, m)) = ofProd c' (φ x, e m) :=
@@ -203,7 +216,7 @@ lemma ofProd_symm_map (v : ofTwoCocycle c) :
     (ofProd c').symm (map c φ e c' h v) = (φ ((ofProd c).symm v).1, e ((ofProd c).symm v).2) :=
   (rfl)
 
-/-- A morphism of central extensions lies over the morphism `φ` of the quotients. -/
+/-- A morphism of central extensions lies over the morphism {lean}`φ` of the quotients. -/
 lemma proj_map (v : ofTwoCocycle c) : proj c' (map c φ e c' h v) = φ (proj c v) :=
   (rfl)
 
@@ -236,8 +249,9 @@ end Map
 variable (φ : L ≃ₗ⁅R⁆ L') (e : M ≃ₗ[R] M') (c' : twoCocycle R L' M')
   (h : ∀ x y, (c' : twoCochain R L' M') (φ x) (φ y) = e ((c : twoCochain R L M) x y))
 
-/-- The isomorphism of central extensions `(x, m) ↦ (φ x, e m)` induced by isomorphisms `φ` of
-the quotients and `e` of the kernels such that `c' (φ x) (φ y) = e (c x y)`. -/
+/-- The isomorphism of central extensions $`(x, m) \mapsto (\varphi x, e m)` induced by isomorphisms
+{lean}`φ` of the quotients and {lean}`e` of the kernels such that
+{lean}`∀ x y : L, (c' : twoCochain R L' M') (φ x) (φ y) = e ((c : twoCochain R L M) x y)`. -/
 def mapEquiv : ofTwoCocycle c ≃ₗ⁅R⁆ ofTwoCocycle c' where
   __ := map c φ.toLieHom e.toLinearMap c' h
   invFun := map c' φ.symm.toLieHom e.symm.toLinearMap c fun x y ↦ by
@@ -271,13 +285,15 @@ variable (l : L →ₗ[R] M')
   (hl : ∀ x y, (c' : twoCochain R L' M') (φ x) (φ y) =
     e ((c : twoCochain R L M) x y) + l ⁅x, y⁆)
 
-/-- The isomorphism of central extensions `(x, m) ↦ (φ x, e m + l x)` induced by isomorphisms `φ`
-of the quotients and `e` of the kernels which carry the cocycle `c` to `c'` up to the coboundary
-of the cochain `l`, that is `c' (φ x) (φ y) = e (c x y) + l ⁅x, y⁆`.
+/-- The isomorphism of central extensions $`(x, m) \mapsto (\varphi x, e m + l x)` induced by
+isomorphisms {lean}`φ` of the quotients and {lean}`e` of the kernels which carry the cocycle
+{lean}`c` to {lean}`c'` up to the coboundary of the cochain {lean}`l`, that is
+{lean}`∀ x y : L, (c' : twoCochain R L' M') (φ x) (φ y) = e ((c : twoCochain R L M) x y) + l ⁅x, y⁆`.
 
-For `l = 0` it is `LieAlgebra.ofTwoCocycle.mapEquiv` (`LieAlgebra.ofTwoCocycle.mapEquivAdd_zero`).
-For `φ` and `e` the identities it is the comparison of cohomologous cocycles,
-`LieAlgebra.LieEquiv.ofCoboundary` for the cochain `-l`. -/
+For $`l = 0` it is {name}`LieAlgebra.ofTwoCocycle.mapEquiv`
+({forward}`LieAlgebra.ofTwoCocycle.mapEquivAdd_zero`). For {lean}`φ` and {lean}`e` the identities it
+is the comparison of cohomologous cocycles, {name}`LieAlgebra.LieEquiv.ofCoboundary` for the cochain
+$`-l`. -/
 def mapEquivAdd : ofTwoCocycle c ≃ₗ⁅R⁆ ofTwoCocycle c' where
   toFun v := ofProd c' (φ ((ofProd c).symm v).1, e ((ofProd c).symm v).2 + l ((ofProd c).symm v).1)
   invFun w := ofProd c (φ.symm ((ofProd c').symm w).1,
@@ -308,18 +324,18 @@ lemma mapEquivAdd_symm_ofProd (x : L') (m : M') :
       ofProd c (φ.symm x, e.symm (m - l (φ.symm x))) :=
   (rfl)
 
-/-- The isomorphism lies over `φ`. -/
+/-- The isomorphism lies over {lean}`φ`. -/
 lemma proj_mapEquivAdd (v : ofTwoCocycle c) :
     proj c' (mapEquivAdd c φ e c' l hl v) = φ (proj c v) :=
   (rfl)
 
-/-- With the zero cochain, `mapEquivAdd` is `mapEquiv`. -/
+/-- With the zero cochain, {name}`mapEquivAdd` is {name}`mapEquiv`. -/
 lemma mapEquivAdd_zero :
     mapEquivAdd c φ e c' 0 (fun x y ↦ by simpa using h x y) = mapEquiv c φ e c' h :=
   LieEquiv.ext fun v ↦ (ofProd c').symm.injective (by simp)
 
-/-- The isomorphisms `mapEquivAdd` compose by composing the maps of quotients and of kernels, the
-cochains adding up as `e' ∘ l + l' ∘ φ`. -/
+/-- The isomorphisms {name}`mapEquivAdd` compose by composing the maps of quotients and of kernels,
+the cochains adding up as $`e' \circ l + l' \circ \varphi`. -/
 lemma mapEquivAdd_trans {L'' M'' : Type*} [LieRing L''] [LieAlgebra R L''] [AddCommGroup M'']
     [Module R M''] [LieRingModule L'' M''] [LieModule R L'' M''] [LieModule.IsTrivial L'' M'']
     (φ' : L' ≃ₗ⁅R⁆ L'') (e' : M' ≃ₗ[R] M'') (c'' : twoCocycle R L'' M'') (l' : L' →ₗ[R] M'')
@@ -342,9 +358,10 @@ variable (D : LieDerivation R L L)
   (hD : ∀ x y, (c : twoCochain R L M) (D x) y + (c : twoCochain R L M) x (D y) = 0)
 include hD
 
-/-- The derivation `(x, m) ↦ (D x, 0)` of the Lie algebra sheared by a 2-cocycle `c` with trivial
-coefficients, for a derivation `D` of `L` which is skew for `c`:
-`c (D x) y + c x (D y) = 0`. It kills the central kernel `0 × M`. -/
+/-- The derivation $`(x, m) \mapsto (D x, 0)` of the Lie algebra sheared by a 2-cocycle {lean}`c`
+with trivial coefficients, for a derivation {lean}`D` of {lean}`L` which is skew for {lean}`c`:
+{lean}`∀ x y : L, (c : twoCochain R L M) (D x) y + (c : twoCochain R L M) x (D y) = 0`. It kills the
+central kernel $`0 \times M`. -/
 def derivation : LieDerivation R (ofTwoCocycle c) (ofTwoCocycle c) where
   toFun v := ofProd c (D ((ofProd c).symm v).1, 0)
   map_add' _ _ := by simp [← of_add]
@@ -363,7 +380,7 @@ def derivation : LieDerivation R (ofTwoCocycle c) (ofTwoCocycle c) where
       rw [← h]
       abel
 
-/-- The derivation acts by `D` on the first coordinate and kills the second. -/
+/-- The derivation acts by {lean}`D` on the first coordinate and kills the second. -/
 @[simp]
 lemma derivation_ofProd (x : L) (m : M) :
     derivation c D hD (ofProd c (x, m)) = ofProd c (D x, 0) :=
@@ -374,7 +391,7 @@ lemma ofProd_symm_derivation (v : ofTwoCocycle c) :
     (ofProd c).symm (derivation c D hD v) = (D ((ofProd c).symm v).1, 0) :=
   (rfl)
 
-/-- The derivation lies over `D`. -/
+/-- The derivation lies over {lean}`D`. -/
 lemma proj_derivation (v : ofTwoCocycle c) : proj c (derivation c D hD v) = D (proj c v) :=
   (rfl)
 
@@ -403,7 +420,7 @@ theorem incl_toKer_symm (v : E.proj.ker) : E.incl (E.toKer.symm v) = v := by
 
 variable {s : L →ₗ[R] E.L} (hs : LeftInverse E.proj s)
 
-/-- The kernel coordinate relative to a linear section, namely `x - s (proj x)`. -/
+/-- The kernel coordinate relative to a linear section, namely $`x - s(\operatorname{proj}(x))`. -/
 def splittingCoordinate : E.L →ₗ[R] M :=
   E.toKer.symm.toLinearMap.comp
     ((LinearMap.id - s.comp E.proj.toLinearMap).codRestrict E.proj.ker.toSubmodule
@@ -458,8 +475,8 @@ theorem incl_lie (hs : LeftInverse E.proj s) (x : L) (m : M) :
   rw [hs x] at h
   rw [h, incl_toKer_symm, LieSubmodule.coe_bracket, lie_toKer_apply]
 
-/-- A split extension with abelian kernel is isomorphic to the model of its native cocycle.
-The coordinates are `s x + incl m`; the section itself need not preserve brackets. -/
+/-- A split extension with abelian kernel is isomorphic to the model of its native cocycle. The
+coordinates are $`s(x) + \operatorname{incl}(m)`; the section itself need not preserve brackets. -/
 def ofTwoCocycleEquiv :
     letI := E.ringModuleOf
     letI := E.lieModuleOf
@@ -526,38 +543,38 @@ end Extension
 
 end LieAlgebra
 
-/-! ### The central element of an extension by `R` -/
+/-! ### The central element of an extension by $`R` -/
 
 namespace LieAlgebra.ofTwoCocycle
 
 variable (c : twoCocycle R L (TrivialLieModule R L R))
 
-/-- The central element `K = (0, 1)` of the central extension of a Lie algebra by `R` defined by a
-2-cocycle `c` with trivial coefficients, such as the residue cocycle of formal or of polynomial
-currents. -/
+/-- The central element $`K = (0, 1)` of the central extension of a Lie algebra by {lean}`R` defined
+by a 2-cocycle {lean}`c` with trivial coefficients, such as the residue cocycle of formal or of
+polynomial currents. -/
 def centralElement : ofTwoCocycle c :=
   ofProd c (0, (TrivialLieModule.equiv R L R).symm 1)
 
-/-- The coordinates of `K` are `(0, 1)`. -/
+/-- The coordinates of $`K` are $`(0, 1)`. -/
 @[simp]
 theorem ofProd_symm_centralElement :
     (ofProd c).symm (centralElement c) = (0, (TrivialLieModule.equiv R L R).symm 1) := by
   rw [centralElement, Equiv.symm_apply_apply]
 
-/-- The element `K` is central. -/
+/-- The element $`K` is central. -/
 theorem centralElement_mem_center : centralElement c ∈ center R (ofTwoCocycle c) :=
   (LieModule.mem_maxTrivSubmodule R _ _ _).2 fun v ↦ by
     simp only [centralElement, bracket_ofTwoCocycle, Equiv.symm_apply_apply, lie_zero,
       trivial_lie_zero, map_zero, sub_zero, add_zero]
     exact of_zero c
 
-/-- The element `K` is nonzero over a nontrivial ring. -/
+/-- The element $`K` is nonzero over a nontrivial ring. -/
 theorem centralElement_ne_zero [Nontrivial R] : centralElement c ≠ 0 := by
   intro h
   have h' := congrArg (fun v ↦ TrivialLieModule.equiv R L R ((ofProd c).symm v).2) h
   simp [centralElement] at h'
 
-/-- Every element of the extension is an element of `L` plus a multiple of `K`. -/
+/-- Every element of the extension is an element of {lean}`L` plus a multiple of $`K`. -/
 theorem ofProd_eq_add_smul_centralElement (u : L) (z : TrivialLieModule R L R) :
     ofProd c (u, z) = ofProd c (u, 0) + TrivialLieModule.equiv R L R z • centralElement c := by
   apply (ofProd c).symm.injective

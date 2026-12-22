@@ -7,28 +7,31 @@ module
 
 public import TauCeti.Algebra.Lie.F4.ShortRoot.Weyl.Basic
 public import TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.PointsFunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple Weyl representatives in the F₄ carrier generated over 𝔽₂
 
-The word `xᵢ(1) x₋ᵢ(-1) xᵢ(1)` belongs to the carrier generated over the prime
+The word $`x_i(1) x_{-i}(-1) x_i(1)` belongs to the carrier generated over the prime
 field because each factor is a named root-subgroup point. Its matrix agrees with the
 integral Weyl representative, so the integral conjugation equations give the simple
 reflection on the weight torus and the map from the positive simple-root subgroup to its opposite.
 
-These statements hold over all commutative 𝔽₂-algebras. They supply explicit normalizing
-points for transporting the numbered simple-root subgroups to other roots. Their products
-`weylWordPoint` along words agree with the integral Weyl words and commute with change of
-coefficient algebra. No equality between the prime-field carrier and the scalar extension
-of the integral carrier is used.
+These statements hold over all commutative 𝔽₂-algebras. They supply explicit normalizing points for
+transporting the numbered simple-root subgroups to other roots. Their products
+{forward (full := TauCeti.F4ShortRoot.PrimeField.weylWordPoint)}`weylWordPoint` along words agree
+with the integral Weyl words and commute with change of coefficient algebra. No equality between the
+prime-field carrier and the scalar extension of the integral carrier is used.
 
-The formal inputs are `TauCeti.F4ShortRoot.simpleWeylPoint_conj_weightTorusPoints`
+The formal inputs are {name}`TauCeti.F4ShortRoot.simpleWeylPoint_conj_weightTorusPoints`
 and the matrix comparison for the named prime-field root subgroups.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
-* R. W. Carter, *Simple Groups of Lie Type*, §§6.4 and 7.2.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
+* R. W. Carter, _Simple Groups of Lie Type_, §§6.4 and 7.2.
 -/
 
 public section

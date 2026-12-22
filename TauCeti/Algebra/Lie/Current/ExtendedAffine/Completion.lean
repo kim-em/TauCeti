@@ -8,19 +8,26 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.Tower.Summation
 public import TauCeti.Algebra.Lie.Current.CompletedDerivation
 public import TauCeti.Algebra.Lie.Current.ExtendedAffine.LeftIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The completed enveloping algebra of the extended affine algebra at a fixed level
 
-For `U = U(ĝ) / (ι K - a)`, `U' = U(ĝ') / (ι K - a)`, and `I'_n = U' · ι(a_n)`, this file builds
-the **completed extended enveloping algebra** `Û' = lim_n U' / I'_n`
-(`TauCeti.CurrentAlgebra.ExtendedCompletedEnveloping`), the closed uniform embedding `Û →ₐ[R] Û'`
-(`TauCeti.CurrentAlgebra.completedToExtended`), the completed degree element `d̂ ∈ Û'` and its
-coordinates `completedDegreeCoeff`, functoriality, and `extendedLevelCompletedEnvelopingEquiv`.
+For $`U = U(\hat{g}) / (\iota K - a)`, $`U' = U(\hat{g}') / (\iota K - a)`, and
+$`I'_n = U' \cdot \iota(a_n)`, this file builds the *completed extended enveloping algebra*
+$`\hat{U}' = \lim_n U' / I'_n` ({forward}`TauCeti.CurrentAlgebra.ExtendedCompletedEnveloping`), the
+closed uniform embedding $`\hat{U} \to \hat{U}'` of $`R`-algebras
+({forward}`TauCeti.CurrentAlgebra.completedToExtended`), the completed degree element
+$`\hat{d} \in \hat{U}'` and its coordinates
+{forward (full := TauCeti.CurrentAlgebra.completedDegreeCoeff)}`completedDegreeCoeff`,
+functoriality, and
+{forward (full := TauCeti.CurrentAlgebra.extendedLevelCompletedEnvelopingEquiv)}`extendedLevelCompletedEnvelopingEquiv`.
 
 ## References
 
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, §4.3.2.
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, §4.3.2.
 -/
 
 public section
@@ -47,12 +54,14 @@ local notation "oAnti" => orderLeftIdeal_natCast_antitone Φ hΦ hΦs a
 local notation "eAnti" => extendedOrderLeftIdeal_natCast_antitone Φ hΦ hΦs a
 local notation "oTower" => orderQuotientTower Φ hΦ hΦs a
 
-/-- The tower `U' / I'_0 ← U' / I'_1 ← ⋯` of quotients of `U(ĝ') / (ι K - a)`. -/
+/-- The tower $`U' / I'_0 \leftarrow U' / I'_1 \leftarrow \cdots` of quotients of
+$`U(\hat{g}') / (\iota K - a)`. -/
 abbrev extendedOrderQuotientTower : ModuleTower UK' := ModuleTower.quotients _ eAnti
 
 local notation "eTower" => extendedOrderQuotientTower Φ hΦ hΦs a
 
-/-- **The completed extended enveloping algebra** `Û' = lim_n U' / I'_n` at level `a`. -/
+/-- *The completed extended enveloping algebra* $`\hat{U}' = \lim_n U' / I'_n` at level {lean}`a`.
+-/
 abbrev ExtendedCompletedEnveloping : Type _ := (eTower).lim
 
 local notation "Û" => CompletedEnveloping Φ hΦ hΦs a
@@ -89,7 +98,8 @@ instance : Algebra R Û' where
 
 instance : IsScalarTower R UK' Û' := .of_algebraMap_smul fun _ _ ↦ rfl
 
-/-- **The canonical algebra map** `U' →ₐ[R] Û'` into the completed extended enveloping algebra. -/
+/-- *The canonical algebra map* $`U' \to \hat{U}'` of $`R`-algebras into the completed extended
+enveloping algebra. -/
 def toExtendedCompletedEnveloping : UK' →ₐ[R] Û' :=
   { ModuleTower.toLimRingHom
       (exists_forall_mul_mem_extendedOrderLeftIdeal_natCast Φ hΦ hΦs a) with
@@ -110,7 +120,8 @@ theorem limπ_toExtendedCompletedEnveloping (n : ℕ) (b : UK') :
   rw [coe_toExtendedCompletedEnveloping, ← LinearMap.comp_apply,
     ModuleTower.limπ_comp_toLimQuotients]
 
-/-- **The kernel of the stage projection** `Û' → U' / I'_n`, an open and closed left ideal. -/
+/-- *The kernel of the stage projection* $`\hat{U}' \to U' / I'_n`, an open and closed left ideal.
+-/
 def completedExtendedOrderLeftIdeal (n : ℕ) : Submodule Û' Û' where
   carrier := LinearMap.ker ((eTower).limπ n)
   add_mem' := add_mem
@@ -169,7 +180,8 @@ private theorem completedToExtendedFun_toCompletedEnveloping (x : UK) :
   rw [completedToExtendedFun, coe_toCompletedEnveloping, coe_toExtendedCompletedEnveloping,
     ModuleTower.limQuotientsMap_toLimQuotients]; rfl
 
-/-- **The canonical continuous algebra map** `Û →ₐ[R] Û'` extending `U → U'`. -/
+/-- *The canonical continuous algebra map* $`\hat{U} \to \hat{U}'` of $`R`-algebras extending
+$`U \to U'`. -/
 def completedToExtended : Û →ₐ[R] Û' where
   toFun := completedToExtendedFun Φ hΦ hΦs a
   map_one' := by
@@ -212,7 +224,7 @@ theorem completedToExtended_mem_completedExtendedOrderLeftIdeal_iff {n : ℕ} {x
     ModuleTower.quotientsπ_eq_zero_iff, ModuleTower.quotientsπ_eq_zero_iff,
     toExtendedEnveloping_mem_extendedOrderLeftIdeal_iff]
 
-/-- **The completed degree element** `d̂ ∈ Û'`, image of `d = t d/dt`. -/
+/-- *The completed degree element* $`\hat{d} \in \hat{U}'`, image of $`d = t \frac{d}{dt}`. -/
 def completedDegreeElement : Û' := ι' (CentralQuotient.ι _ a (degreeElement Φ hΦ hΦs))
 
 theorem completedDegreeElement_def : completedDegreeElement Φ hΦ hΦs a =
@@ -239,7 +251,7 @@ theorem mul_completedDegreeElement_pow_mem_completedExtendedOrderLeftIdeal {n : 
     rw [pow_succ, ← mul_assoc]
     exact mul_completedDegreeElement_mem_completedExtendedOrderLeftIdeal ih
 
-/-- **Inner derivation by `d̂` restricts on `Û` to the completed degree derivation.** -/
+/-- *Inner derivation by $`\hat{d}` restricts on $`\hat{U}` to the completed degree derivation.* -/
 theorem completedDegreeElement_mul_completedToExtended_sub_mul (x : Û) :
     d̂ * ι̂ x - ι̂ x * d̂ =
       ι̂ ((vectorFieldCompletedEnvelopingDerivation Φ hΦ hΦs a (HahnSeries.single 1 1) :
@@ -265,7 +277,7 @@ theorem adjoin_insert_ι_degreeElement_range_toExtendedEnveloping :
     mul_mem (Algebra.subset_adjoin (Set.mem_insert_of_mem _ ⟨_, rfl⟩))
       (pow_mem (Algebra.subset_adjoin (Set.mem_insert _ _)) n)
 
-/-- **Topological generation of `Û'`** by `d̂` and the image of `Û`. -/
+/-- *Topological generation of $`\hat{U}'`* by $`\hat{d}` and the image of $`\hat{U}`. -/
 theorem topologicalClosure_adjoin_insert_completedDegreeElement_range_completedToExtended :
     (Algebra.adjoin R (insert d̂ (Set.range ι̂))).topologicalClosure = ⊤ := by
   have hle : (ι').range ≤ Algebra.adjoin R (insert d̂ (Set.range ι̂)) := by
@@ -303,7 +315,7 @@ private def completedDegreeCoeffAux (j : ℕ) (w : Û') : Û :=
   ⟨fun n ↦ stageDegreeCoeff Φ hΦ hΦs a j n ((eTower).limπ n w), (oTower).mem_lim.2 fun n ↦ by
     rw [transition_stageDegreeCoeff, ← LinearMap.comp_apply, ModuleTower.transition_comp_limπ]⟩
 
-/-- **The `j`-th completed `d̂`-coefficient** `Û' →ₗ[R] Û`. -/
+/-- *The {lean}`j`-th completed $`\hat{d}`-coefficient* $`\hat{U}' \to \hat{U}` ($`R`-linear). -/
 def completedDegreeCoeff (j : ℕ) : Û' →ₗ[R] Û where
   toFun := completedDegreeCoeffAux Φ hΦ hΦs a j
   map_add' _ _ := ModuleTower.lim_ext _ fun n ↦ by
@@ -336,7 +348,8 @@ theorem completedDegreeCoeff_toExtendedCompletedEnveloping (j : ℕ) (x : UK') :
     completedDegreeCoeff_toLimQuotients]
 
 variable {Φ hΦ hΦs a} in
-/-- An element of `Û'` lies in `Î'_n` iff all of its completed `d̂`-coefficients lie in `Î_n`. -/
+/-- An element of $`\hat{U}'` lies in $`\hat{I}'_n` iff all of its completed $`\hat{d}`-coefficients
+lie in $`\hat{I}_n`. -/
 theorem mem_completedExtendedOrderLeftIdeal_iff_forall_completedDegreeCoeff {n : ℕ} {w : Û'} :
     w ∈ Î' n ↔ ∀ j, coeff̂ j w ∈ completedOrderLeftIdeal Φ hΦ hΦs a n := by
   rw [mem_completedExtendedOrderLeftIdeal,
@@ -384,21 +397,22 @@ theorem leftInverse_completedDegreeCoeff_zero_completedToExtended :
     Function.LeftInverse (coeff̂ 0) ι̂ :=
   completedDegreeCoeff_zero_completedToExtended Φ hΦ hΦs a
 
-/-- **`Û` embeds injectively into `Û'`** over every commutative ring and at every level `a`. -/
+/-- *$`\hat{U}` embeds injectively into $`\hat{U}'`* over every commutative ring and at every level
+{lean}`a`. -/
 theorem completedToExtended_injective : Function.Injective ι̂ :=
   (leftInverse_completedDegreeCoeff_zero_completedToExtended Φ hΦ hΦs a).injective
 
-/-- **`completedToExtended : Û → Û'` is a closed embedding.** -/
+/-- *{name}`completedToExtended` : $`\hat{U} \to \hat{U}'` is a closed embedding.* -/
 theorem isClosedEmbedding_completedToExtended : IsClosedEmbedding ι̂ :=
   (leftInverse_completedDegreeCoeff_zero_completedToExtended Φ hΦ hΦs a).isClosedEmbedding
     (continuous_completedDegreeCoeff Φ hΦ hΦs a 0) (continuous_completedToExtended Φ hΦ hΦs a)
 
-/-- **`completedToExtended : Û → Û'` is a uniform embedding.** -/
+/-- *{name}`completedToExtended` : $`\hat{U} \to \hat{U}'` is a uniform embedding.* -/
 theorem isUniformEmbedding_completedToExtended : IsUniformEmbedding ι̂ :=
   AddMonoidHom.isUniformEmbedding_of_isEmbedding (f := (ι̂).toAddMonoidHom)
     (isClosedEmbedding_completedToExtended Φ hΦ hΦs a).isEmbedding
 
-/-- **The completed `d̂`-coefficients of every element of `Û'` tend to `0`.** -/
+/-- *The completed $`\hat{d}`-coefficients of every element of $`\hat{U}'` tend to $`0`.* -/
 theorem tendsto_completedDegreeCoeff_atTop (w : Û') : Tendsto (fun j ↦ coeff̂ j w) atTop (𝓝 0) := by
   rw [ModuleTower.tendsto_nhds_iff]; intro n
   obtain ⟨x, hx⟩ := ModuleTower.quotientsπ_surjective _ _ n ((eTower).limπ n w)
@@ -428,7 +442,7 @@ theorem completedDegreeCoeff_tsum_completedToExtended_mul_completedDegreeElement
   simpa only [LinearMap.toAddMonoidHom_coe, Function.comp_apply,
     completedDegreeCoeff_completedToExtended_mul_pow, tsum_ite_eq] using hmap.symm
 
-/-- **Every element of `Û'` is the sum of its `d̂`-power series.** -/
+/-- *Every element of $`\hat{U}'` is the sum of its $`\hat{d}`-power series.* -/
 @[simp]
 theorem tsum_completedDegreeCoeff_mul_completedDegreeElement_pow (w : Û') :
     (∑' j, ι̂ (coeff̂ j w) * d̂ ^ j) = w :=
@@ -443,7 +457,8 @@ section Field
 variable {K : Type*} [Field K] [LieAlgebra K L]
   (Φ : LinearMap.BilinForm K L) (hΦ : Φ.lieInvariant L) (hΦs : Φ.IsSymm) (a : K)
 
-/-- Over a field, `U(ĝ') / (ι K - a) → Û'` is injective at every level `a`. -/
+/-- Over a field, $`U(\hat{g}') / (\iota K - a) \to \hat{U}'` is injective at every level {lean}`a`.
+-/
 theorem toExtendedCompletedEnveloping_injective :
     Function.Injective (toExtendedCompletedEnveloping Φ hΦ hΦs a) := by
   rw [coe_toExtendedCompletedEnveloping, ModuleTower.toLimQuotients_injective_iff,
@@ -486,7 +501,7 @@ private theorem extendedCompletedEnvelopingMapFun_toExtendedCompletedEnveloping 
   rw [extendedCompletedEnvelopingMapFun, coe_toExtendedCompletedEnveloping,
     coe_toExtendedCompletedEnveloping, ModuleTower.limQuotientsMap_toLimQuotients]; rfl
 
-/-- **Functoriality of the completed extended enveloping algebra.** -/
+/-- *Functoriality of the completed extended enveloping algebra.* -/
 def extendedCompletedEnvelopingMap : Û'Ψ →ₐ[R] Û'Φ where
   toFun := extendedCompletedEnvelopingMapFun g hg
   map_one' := by
@@ -558,7 +573,7 @@ variable (e : CentralQuotient R (toExtendedResidueExtension Ψ hΨ hΨs
     (extendedOrderLeftIdeal Ψ hΨ hΨs b n).comap e.symm.toAlgHom.toRingHom.toSemilinearMap)
 include e he he'
 
-/-- **Isomorphisms of completed extended enveloping algebras.** -/
+/-- *Isomorphisms of completed extended enveloping algebras.* -/
 def extendedCompletedEnvelopingEquiv : Û'Ψ ≃ₐ[R] Û'Φ :=
   AlgEquiv.ofAlgHom (extendedCompletedEnvelopingMap e.toAlgHom he)
     (extendedCompletedEnvelopingMap e.symm.toAlgHom he')
@@ -614,7 +629,8 @@ private theorem le_comap_eL_symm (h : Ψ = k • Φ) (n : ℕ) : extendedOrderLe
       AlgHom.coe_toRingHom, AlgEquiv.coe_toAlgHom]
     rwa [← extendedLevelEnvelopingEquiv_mem_extendedOrderLeftIdeal_iff h, AlgEquiv.apply_symm_apply]
 
-/-- **The completed level comparison for the extended affine algebra** at `(Ψ, 1)` and `(Φ, k)`. -/
+/-- *The completed level comparison for the extended affine algebra* at $`(\Psi, 1)` and
+$`(\Phi, k)`. -/
 def extendedLevelCompletedEnvelopingEquiv (h : Ψ = k • Φ) :
     ExtendedCompletedEnveloping Ψ hΨ hΨs 1 ≃ₐ[R] ExtendedCompletedEnveloping Φ hΦ hΦs k :=
   extendedCompletedEnvelopingEquiv (eL h) (fun n ↦ ⟨n, le_comap_eL hΦ hΦs hΨ hΨs h n⟩)

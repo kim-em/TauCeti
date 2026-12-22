@@ -6,17 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Lie.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of Lie modules
 
-General lemmas on morphisms of Lie modules `M →ₗ⁅R,L⁆ N` that `Mathlib/Algebra/Lie/Basic.lean`
+General lemmas on morphisms of Lie modules `M →ₗ⁅R,L⁆ N` that {module}`Mathlib.Algebra.Lie.Basic`
 does not provide.
 
 ## Main results
 
-* `LieModuleHom.ne_zero_of_injective`: an injective morphism out of a nontrivial Lie module is
-  nonzero, the analogue of `LinearMap.ne_zero_of_injective`.
+* {forward}`LieModuleHom.ne_zero_of_injective`: an injective morphism out of a nontrivial Lie module
+  is nonzero, the analogue of {name}`LinearMap.ne_zero_of_injective`.
 -/
 
 public section
@@ -26,8 +29,8 @@ namespace LieModuleHom
 variable {R L M N : Type*} [CommRing R] [LieRing L] [AddCommGroup M] [Module R M]
   [LieRingModule L M] [AddCommGroup N] [Module R N] [LieRingModule L N]
 
-/-- **An injective morphism out of a nontrivial Lie module is nonzero**: the analogue of
-`LinearMap.ne_zero_of_injective`. -/
+/-- *An injective morphism out of a nontrivial Lie module is nonzero*: the analogue of
+{name}`LinearMap.ne_zero_of_injective`. -/
 theorem ne_zero_of_injective [Nontrivial M] {f : M →ₗ⁅R,L⁆ N} (hf : Function.Injective f) :
     f ≠ 0 := by
   rintro rfl

@@ -9,83 +9,92 @@ public import TauCeti.Algebra.Lie.HighestWeight.Module
 public import TauCeti.Algebra.Lie.Quotient
 public import TauCeti.Algebra.Lie.Submodule.Atom
 import TauCeti.LinearAlgebra.Eigenspace.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The maximal submodule of a highest weight module, and its irreducible quotient
 
-A highest weight module has a *greatest* proper submodule, namely the sum of all the submodules
+A highest weight module has a _greatest_ proper submodule, namely the sum of all the submodules
 that meet its top weight space trivially, and therefore a unique irreducible quotient. This file
-builds that submodule, `TauCeti.maximalSubmodule`, and proves both statements.
+builds that submodule, {forward}`TauCeti.maximalSubmodule`, and proves both statements.
 
 ## The argument
 
-The `lam`-weight space of a highest weight module is the line `K ∙ v` spanned by the generator
-(`TauCeti.genWeightSpace_eq_span_singleton_of_isHighestWeightVector_of_lieSpan_eq_top`), so a
-submodule meets it trivially exactly when it misses `v`, which in turn is exactly when it is
-proper. What is not formal is that the *sum* of such submodules still misses `v`, and that is the
-content of the file: a Lie submodule missing `v` is contained in the span of the weight spaces at
-the weights other than `lam`, a submodule which misses `v` for the trivial reason that the weight
-spaces are independent.
+The $`\operatorname{lam}`-weight space of a highest weight module is the line $`K \cdot v` spanned
+by the generator
+({name}`TauCeti.genWeightSpace_eq_span_singleton_of_isHighestWeightVector_of_lieSpan_eq_top`), so a
+submodule meets it trivially exactly when it misses $`v`, which in turn is exactly when it is
+proper. What is not formal is that the _sum_ of such submodules still misses $`v`, and that is the
+content of the file: a Lie submodule missing $`v` is contained in the span of the weight spaces at
+the weights other than $`\operatorname{lam}`, a submodule which misses $`v` for the trivial reason
+that the weight spaces are independent.
 
-That containment is the statement that a submodule is compatible with the weight grading, in the
-one degree where it is needed. Since a highest weight module is spanned by the weight spaces below
-`lam` and its `lam`-weight space is `K ∙ v`, an element of a submodule `N` can be written as
-`c • v + m` with `m` a sum of finitely many vectors of weights other than `lam`, and the claim is
-that already `c • v ∈ N`. One weight of `m` is removed at a time. If `m` has a component `m₀` of
-weight `chi ≠ lam`, pick `x : H` with `chi x ≠ lam x` and a `k` with `(x - chi x)^k` killing `m₀`;
-applying that operator to `c • v + m` leaves an element of `N` of the same shape, with `m₀` gone
-and `c` multiplied by `(lam x - chi x)^k ≠ 0`, since `v` is an honest eigenvector of `x`. Both
-`N` and the span of the remaining weight spaces are stable under the operator, so the induction
-goes through.
+That containment is the statement that a submodule is compatible with the weight grading, in the one
+degree where it is needed. Since a highest weight module is spanned by the weight spaces below
+$`\operatorname{lam}` and its $`\operatorname{lam}`-weight space is $`K \cdot v`, an element of a
+submodule $`N` can be written as $`c \cdot v + m` with $`m` a sum of finitely many vectors of
+weights other than $`\operatorname{lam}`, and the claim is that already $`c \cdot v \in N`. One
+weight of $`m` is removed at a time. If $`m` has a component $`m_0` of weight
+$`\operatorname{chi} \ne \operatorname{lam}`, pick $`x : H` with
+$`\operatorname{chi}(x) \ne \operatorname{lam}(x)` and a $`k` with $`(x - \operatorname{chi}(x))^k`
+killing $`m_0`; applying that operator to $`c \cdot v + m` leaves an element of $`N` of the same
+shape, with $`m_0` gone and $`c` multiplied by
+$`(\operatorname{lam}(x) - \operatorname{chi}(x))^k \ne 0`, since $`v` is an honest eigenvector of
+$`x`. Both $`N` and the span of the remaining weight spaces are stable under the operator, so the
+induction goes through.
 
 ## Main definitions
 
-* `TauCeti.maximalSubmodule H M lam`: the sum of all Lie submodules of `M` meeting the
-  `lam`-weight space trivially.
+* {forward}`TauCeti.maximalSubmodule` applied to $`H`, $`M` and $`\operatorname{lam}`: the sum of
+  all Lie submodules of $`M` meeting the $`\operatorname{lam}`-weight space trivially.
 
 ## Main results
 
-* `TauCeti.genWeightSpace_sup_genWeightSpaceSpan_eq_top_of_isHighestWeightVector_of_lieSpan_eq_top`:
-  a highest weight module is the sum of its `lam`-weight space and the span of its other weight
-  spaces, which meet trivially by `TauCeti.disjoint_genWeightSpace_genWeightSpaceSpan`.
-* `TauCeti.le_genWeightSpaceSpan_ne_of_notMem_of_isHighestWeightVector_of_lieSpan_eq_top`: **a Lie
-  submodule of a highest weight module which misses the generator misses the whole top weight
-  space**, being contained in the span of the other weight spaces.
-* `TauCeti.disjoint_genWeightSpace_iff_notMem_of_isHighestWeightVector_of_lieSpan_eq_top`: for a
-  Lie submodule of a highest weight module, missing the generator and meeting the top weight space
-  trivially are the same condition.
-* `TauCeti.notMem_maximalSubmodule_of_isHighestWeightVector_of_lieSpan_eq_top` and
-  `TauCeti.isGreatest_maximalSubmodule_of_isHighestWeightVector_of_lieSpan_eq_top`: **the maximal
-  submodule of a highest weight module is its greatest proper submodule**, so by
-  `TauCeti.eq_top_of_maximalSubmodule_lt_of_isHighestWeightVector_of_lieSpan_eq_top` anything
-  strictly above it is everything.
-* `TauCeti.isCoatom_maximalSubmodule_of_isHighestWeightVector_of_lieSpan_eq_top`: **it is a coatom**
-  of the lattice of Lie submodules, so by `TauCeti.isIrreducible_quotient_iff_isCoatom` the quotient
-  by it is irreducible.
-* `TauCeti.isIrreducible_quotient_maximalSubmodule_of_isHighestWeightVector_of_lieSpan_eq_top`:
-  **the quotient by it is irreducible**, and
-  `TauCeti.isHighestWeightVector_mk_of_isHighestWeightVector_of_lieSpan_eq_top` together with
-  `TauCeti.lieSpan_apply_eq_top_of_lieSpan_eq_top` exhibit that quotient as again a highest weight
-  module of weight `lam`, generated by the image of the generator.
+* {forward}`TauCeti.genWeightSpace_sup_genWeightSpaceSpan_eq_top_of_isHighestWeightVector_of_lieSpan_eq_top`:
+  a highest weight module is the sum of its $`\operatorname{lam}`-weight space and the span of its
+  other weight spaces, which meet trivially by
+  {name}`TauCeti.disjoint_genWeightSpace_genWeightSpaceSpan`.
+* {forward}`TauCeti.le_genWeightSpaceSpan_ne_of_notMem_of_isHighestWeightVector_of_lieSpan_eq_top`:
+  *a Lie submodule of a highest weight module which misses the generator misses the whole top weight
+  space*, being contained in the span of the other weight spaces.
+* {forward}`TauCeti.disjoint_genWeightSpace_iff_notMem_of_isHighestWeightVector_of_lieSpan_eq_top`:
+  for a Lie submodule of a highest weight module, missing the generator and meeting the top weight
+  space trivially are the same condition.
+* {forward}`TauCeti.notMem_maximalSubmodule_of_isHighestWeightVector_of_lieSpan_eq_top` and
+  {forward}`TauCeti.isGreatest_maximalSubmodule_of_isHighestWeightVector_of_lieSpan_eq_top`: *the
+  maximal submodule of a highest weight module is its greatest proper submodule*, so by
+  {forward}`TauCeti.eq_top_of_maximalSubmodule_lt_of_isHighestWeightVector_of_lieSpan_eq_top`
+  anything strictly above it is everything.
+* {forward}`TauCeti.isCoatom_maximalSubmodule_of_isHighestWeightVector_of_lieSpan_eq_top`: *it is a
+  coatom* of the lattice of Lie submodules, so by
+  {name}`TauCeti.isIrreducible_quotient_iff_isCoatom` the quotient by it is irreducible.
+* {forward}`TauCeti.isIrreducible_quotient_maximalSubmodule_of_isHighestWeightVector_of_lieSpan_eq_top`:
+  *the quotient by it is irreducible*, and
+  {forward}`TauCeti.isHighestWeightVector_mk_of_isHighestWeightVector_of_lieSpan_eq_top` together
+  with {name}`TauCeti.lieSpan_apply_eq_top_of_lieSpan_eq_top` exhibit that quotient as again a
+  highest weight module of weight $`\operatorname{lam}`, generated by the image of the generator.
 
 ## Implementation notes
 
-`TauCeti.maximalSubmodule` is defined for an arbitrary module, as the sum of the submodules meeting
-the `lam`-weight space trivially; it is only for a highest weight module of weight `lam` that it is
-the greatest proper submodule, and the results asserting that carry the hypotheses. Defining it
-intrinsically, rather than as the sum of the submodules missing a chosen generator, is what makes
-it manifestly independent of the choice of generator.
+{forward}`TauCeti.maximalSubmodule` is defined for an arbitrary module, as the sum of the submodules
+meeting the $`\operatorname{lam}`-weight space trivially; it is only for a highest weight module of
+weight $`\operatorname{lam}` that it is the greatest proper submodule, and the results asserting
+that carry the hypotheses. Defining it intrinsically, rather than as the sum of the submodules
+missing a chosen generator, is what makes it manifestly independent of the choice of generator.
 
-Nothing here needs the module to be finite-dimensional: the Verma module
-`TauCeti.VermaModule b lam`, whose quotient by `TauCeti.maximalSubmodule` is `L(lam)`
-(`TauCeti.irreducibleQuotient b lam`), is in general infinite-dimensional, and it is the module this
-file is applied to. In particular the weight spaces are the *generalized* ones throughout, and the
-one place where an honest eigenvector is needed is the generator itself, which is one by the
-definition of `TauCeti.IsHighestWeightVector`.
+Nothing here needs the module to be finite-dimensional: the Verma module for $`b` and
+$`\operatorname{lam}`, whose quotient by {forward}`TauCeti.maximalSubmodule` is
+$`L(\operatorname{lam})` (the irreducible quotient for $`b` and $`\operatorname{lam}`), is in
+general infinite-dimensional, and it is the module this file is applied to. In particular the weight
+spaces are the _generalized_ ones throughout, and the one place where an honest eigenvector is
+needed is the generator itself, which is one by the definition of
+{name}`TauCeti.IsHighestWeightVector`.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §20.3.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §20.3.
 -/
 
 public section
@@ -106,17 +115,17 @@ variable {K : Type u} {L : Type v} [CommRing K] [LieRing L] [LieAlgebra K L]
   {lam : Dual K H}
 
 variable (H M) in
-/-- **The sum of all the Lie submodules meeting the `lam`-weight space trivially.** For a highest
-weight module of weight `lam` this is the greatest proper submodule
-(`TauCeti.isGreatest_maximalSubmodule_of_isHighestWeightVector_of_lieSpan_eq_top`), and the
-quotient by it is the unique irreducible quotient; for an arbitrary module it is only the sum
-named. -/
+/-- *The sum of all the Lie submodules meeting the {lean}`lam`-weight space trivially.* For a
+highest weight module of weight {lean}`lam` this is the greatest proper submodule
+({forward}`TauCeti.isGreatest_maximalSubmodule_of_isHighestWeightVector_of_lieSpan_eq_top`), and the
+quotient by it is the unique irreducible quotient; for an arbitrary module it is only the sum named.
+-/
 def maximalSubmodule (lam : Dual K H) : LieSubmodule K L M :=
   sSup {N : LieSubmodule K L M |
     Disjoint (N : Submodule K M)
       (genWeightSpace M ((lam : Dual K H) : H → K) : Submodule K M)}
 
-/-- The supremum description underlying `maximalSubmodule`. -/
+/-- The supremum description underlying {name}`maximalSubmodule`. -/
 theorem maximalSubmodule_eq_sSup :
     maximalSubmodule H M lam =
       sSup {N : LieSubmodule K L M |
@@ -124,15 +133,15 @@ theorem maximalSubmodule_eq_sSup :
           (genWeightSpace M ((lam : Dual K H) : H → K) : Submodule K M)} := by
   rw [maximalSubmodule]
 
-/-- A Lie submodule meeting the `lam`-weight space trivially lies in the maximal submodule. -/
+/-- A Lie submodule meeting the {lean}`lam`-weight space trivially lies in the maximal submodule. -/
 theorem le_maximalSubmodule {N : LieSubmodule K L M}
     (h : Disjoint (N : Submodule K M)
       (genWeightSpace M ((lam : Dual K H) : H → K) : Submodule K M)) :
     N ≤ maximalSubmodule H M lam :=
   le_sSup h
 
-/-- The maximal submodule lies in `P` exactly when every submodule meeting the `lam`-weight space
-trivially lies in `P`. -/
+/-- The maximal submodule lies in {lean}`P` exactly when every submodule meeting the
+{lean}`lam`-weight space trivially lies in {lean}`P`. -/
 @[simp]
 theorem maximalSubmodule_le_iff {P : LieSubmodule K L M} :
     maximalSubmodule H M lam ≤ P ↔
@@ -152,9 +161,10 @@ variable {K : Type u} {L : Type v} [Field K] [LieRing L] [LieAlgebra K L]
   [H.IsCartanSubalgebra] [IsTriangularizable K H L]
   {b : (IsKilling.rootSystem H).Base}
 
-/-- **A highest weight module is the sum of its top weight space and the span of its other weight
-spaces.** Every weight space of a highest weight module sits at a weight `lam - nu`, which is
-either `lam` itself or one of the others. -/
+/-- *A highest weight module is the sum of its top weight space and the span of its other weight
+spaces.* Every weight space of a highest weight module sits at a weight
+$`\operatorname{lam} - \operatorname{nu}`, which is either {lean}`lam` itself or one of the others.
+-/
 theorem genWeightSpace_sup_genWeightSpaceSpan_eq_top_of_isHighestWeightVector_of_lieSpan_eq_top
     (hv : IsHighestWeightVector b lam v) (hgen : LieSubmodule.lieSpan K L {v} = ⊤) :
     genWeightSpace M ((lam : Dual K H) : H → K)
@@ -170,11 +180,11 @@ theorem genWeightSpace_sup_genWeightSpaceSpan_eq_top_of_isHighestWeightVector_of
 
 /-! ### Submodules missing the generator -/
 
-/-- The heart of the file: if an element of a Lie submodule `N` is `c • v` plus a vector supported
-on finitely many weights other than `lam`, then already `c • v ∈ N`.
+/-- The heart of the file: if an element of a Lie submodule {lean}`N` is $`c \cdot v` plus a vector
+supported on finitely many weights other than {lean}`lam`, then already $`c \cdot v \in N`.
 
-The induction removes one weight at a time, by applying a power of `⁅x, -⁆ - chi x` for an `x : H`
-separating that weight from `lam`. -/
+The induction removes one weight at a time, by applying a power of $`[x, -] - \operatorname{chi}(x)`
+for an $`x : H` separating that weight from {lean}`lam`. -/
 private theorem smul_mem_of_add_mem_iSup (hv : IsHighestWeightVector b lam v)
     {N : LieSubmodule K L M}
     (s : Finset {chi : H → K // chi ≠ ((lam : Dual K H) : H → K)}) :
@@ -227,12 +237,12 @@ private theorem smul_mem_of_add_mem_iSup (hv : IsHighestWeightVector b lam v)
     have hscalar : d⁻¹ * (c * d) = c := by field_simp
     rwa [smul_smul, hscalar] at hfinal
 
-/-- **A Lie submodule of a highest weight module which misses the generator misses the whole top
-weight space**: it is contained in the span of the weight spaces at the other weights.
+/-- *A Lie submodule of a highest weight module which misses the generator misses the whole top
+weight space*: it is contained in the span of the weight spaces at the other weights.
 
-This is the weight-compatibility of submodules, in the degree where it is needed: the `lam`-part of
-an element of a submodule already lies in that submodule, so a submodule with no `lam`-part at all
-is supported on the other weights. -/
+This is the weight-compatibility of submodules, in the degree where it is needed: the
+{lean}`lam`-part of an element of a submodule already lies in that submodule, so a submodule with no
+{lean}`lam`-part at all is supported on the other weights. -/
 theorem le_genWeightSpaceSpan_ne_of_notMem_of_isHighestWeightVector_of_lieSpan_eq_top
     (hv : IsHighestWeightVector b lam v) (hgen : LieSubmodule.lieSpan K L {v} = ⊤)
     {N : LieSubmodule K L M} (hvN : v ∉ N) :
@@ -275,9 +285,9 @@ theorem disjoint_genWeightSpace_iff_notMem_of_isHighestWeightVector_of_lieSpan_e
     Submodule.disjoint_span_singleton]
   exact ⟨fun h hvN => hv.ne_zero (h hvN), fun h hvN => absurd hvN h⟩
 
-/-- **The maximal submodule of a highest weight module misses the generator**: each of the
-submodules summed to build it is supported on the weights other than `lam`, hence so is the sum,
-and the generator is not. -/
+/-- *The maximal submodule of a highest weight module misses the generator*: each of the submodules
+summed to build it is supported on the weights other than {lean}`lam`, hence so is the sum, and the
+generator is not. -/
 theorem notMem_maximalSubmodule_of_isHighestWeightVector_of_lieSpan_eq_top
     (hv : IsHighestWeightVector b lam v) (hgen : LieSubmodule.lieSpan K L {v} = ⊤) :
     v ∉ maximalSubmodule H M lam := by
@@ -302,7 +312,7 @@ theorem notMem_maximalSubmodule_of_isHighestWeightVector_of_lieSpan_eq_top
     hbot ▸ Submodule.mem_inf.mpr ⟨hv.mem_genWeightSpace, hle hmem⟩
   exact hv.ne_zero (by simpa using hvbot)
 
-/-- **The maximal submodule of a highest weight module is its greatest proper submodule.** -/
+/-- *The maximal submodule of a highest weight module is its greatest proper submodule.* -/
 theorem isGreatest_maximalSubmodule_of_isHighestWeightVector_of_lieSpan_eq_top
     (hv : IsHighestWeightVector b lam v) (hgen : LieSubmodule.lieSpan K L {v} = ⊤) :
     IsGreatest {N : LieSubmodule K L M | N ≠ ⊤} (maximalSubmodule H M lam) := by
@@ -356,9 +366,9 @@ theorem eq_top_of_maximalSubmodule_lt_of_isHighestWeightVector_of_lieSpan_eq_top
 
 /-! ### The irreducible quotient -/
 
-/-- **The image of the generator in the quotient by the maximal submodule is again a highest weight
-vector of weight `lam`.** It is nonzero because the maximal submodule misses the generator, and the
-two equations defining a highest weight vector pass to the quotient. -/
+/-- *The image of the generator in the quotient by the maximal submodule is again a highest weight
+vector of weight {lean}`lam`.* It is nonzero because the maximal submodule misses the generator, and
+the two equations defining a highest weight vector pass to the quotient. -/
 theorem isHighestWeightVector_mk_of_isHighestWeightVector_of_lieSpan_eq_top
     (hv : IsHighestWeightVector b lam v) (hgen : LieSubmodule.lieSpan K L {v} = ⊤) :
     IsHighestWeightVector b lam
@@ -369,7 +379,7 @@ theorem isHighestWeightVector_mk_of_isHighestWeightVector_of_lieSpan_eq_top
   · rw [← LieModuleHom.map_lie, hv.lie_eq_smul x, map_smul]
   · rw [← LieModuleHom.map_lie, hv.lie_eq_zero_of_mem_positiveNilradical hx, map_zero]
 
-/-- **The maximal submodule of a highest weight module is a coatom** of its lattice of Lie
+/-- *The maximal submodule of a highest weight module is a coatom* of its lattice of Lie
 submodules: it is proper because it misses the generator, and anything strictly above it is
 everything. -/
 theorem isCoatom_maximalSubmodule_of_isHighestWeightVector_of_lieSpan_eq_top
@@ -380,7 +390,7 @@ theorem isCoatom_maximalSubmodule_of_isHighestWeightVector_of_lieSpan_eq_top
     fun _ hN =>
       eq_top_of_maximalSubmodule_lt_of_isHighestWeightVector_of_lieSpan_eq_top hv hgen hN⟩
 
-/-- **The quotient of a highest weight module by its maximal submodule is irreducible**, the
+/-- *The quotient of a highest weight module by its maximal submodule is irreducible*, the
 maximal submodule being a coatom. -/
 theorem isIrreducible_quotient_maximalSubmodule_of_isHighestWeightVector_of_lieSpan_eq_top
     (hv : IsHighestWeightVector b lam v) (hgen : LieSubmodule.lieSpan K L {v} = ⊤) :

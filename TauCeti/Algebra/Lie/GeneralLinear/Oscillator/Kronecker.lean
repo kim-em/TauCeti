@@ -8,11 +8,13 @@ module
 public import TauCeti.Algebra.Lie.GeneralLinear.Oscillator.Basic
 public import Mathlib.LinearAlgebra.Matrix.Kronecker
 
+set_option doc.verso true
+
 /-!
 # The oscillator action of Kronecker factors
 
-On polynomials in matrix entries, the oscillator action of `A ⊗ 1` is a sum
-over columns, and that of `1 ⊗ B` is a sum over rows. These formulas compute
+On polynomials in matrix entries, the oscillator action of $`A \otimes 1` is a sum
+over columns, and that of $`1 \otimes B` is a sum over rows. These formulas compute
 the infinitesimal row and column actions without expanding matrix units.
 The parity of the variables is arbitrary.
 -/
@@ -27,7 +29,7 @@ namespace TauCeti
 variable {K R C : Type*} [CommRing K] [Fintype R] [Fintype C]
   [DecidableEq R] [DecidableEq C] (p : R × C → Prop) [DecidablePred p]
 
-/-- The oscillator action of `A ⊗ 1` sums the same row operator over all columns. -/
+/-- The oscillator action of $`A \otimes 1` sums the same row operator over all columns. -/
 theorem oscillatorHom_kronecker_one_apply (A : Matrix R R K) (P : MvPolynomial (R × C) K) :
     oscillatorHom K p (A ⊗ₖ (1 : Matrix C C K)) P =
       ∑ a, ∑ b, ∑ c, A a b • (oscRaise K p (a, c) (oscLower K p (b, c) P)) := by
@@ -37,7 +39,7 @@ theorem oscillatorHom_kronecker_one_apply (A : Matrix R R K) (P : MvPolynomial (
     Finset.mem_univ, ite_true]
   exact Finset.sum_congr rfl fun a _ ↦ Finset.sum_comm
 
-/-- The oscillator action of `1 ⊗ B` sums the same column operator over all rows. -/
+/-- The oscillator action of $`1 \otimes B` sums the same column operator over all rows. -/
 theorem oscillatorHom_one_kronecker_apply (B : Matrix C C K) (P : MvPolynomial (R × C) K) :
     oscillatorHom K p ((1 : Matrix R R K) ⊗ₖ B) P =
       ∑ a, ∑ b, ∑ r, B a b • (oscRaise K p (r, a) (oscLower K p (r, b) P)) := by

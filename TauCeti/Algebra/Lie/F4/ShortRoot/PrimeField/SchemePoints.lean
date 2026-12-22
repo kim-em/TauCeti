@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.PointsFunctor
 
+set_option doc.verso true
+
 /-!
 # Scheme-valued points of the prime-field F4 carrier
 

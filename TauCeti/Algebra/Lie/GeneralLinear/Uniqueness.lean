@@ -14,84 +14,96 @@ public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 public import Mathlib.LinearAlgebra.Dimension.Torsion.Finite
 import TauCeti.Algebra.Lie.Submodule.Atom
 import TauCeti.Algebra.Lie.Submodule.Torsion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The highest weight of a `gl n`-module determines it
+# The highest weight of a $`\operatorname{gl}(n)`-module determines it
 
-A highest weight vector `v` of weight `μ` for the matrix unit positive system
-(`TauCeti.IsGlHighestWeightVector`) generates a module in which `v` is, up to a scalar, the *only*
-vector of weight `μ`: this file proves
-`TauCeti.exists_eq_smul_of_isGlHighestWeightVector_of_mem_lieSpan`, and reads off from it that two
-irreducible `gl n R`-modules carrying highest weight vectors of the same weight are isomorphic
-(`TauCeti.nonempty_lieModuleEquiv_of_isGlHighestWeightVector`), and that an irreducible one has the
-smallest rank among the finitely generated modules carrying such a vector
-(`TauCeti.finrank_le_of_isGlHighestWeightVector`). The scalars form a commutative domain of
-characteristic zero acting without torsion on the modules; no field is needed. The rank bound
-needs no torsion-freeness at all.
+A highest weight vector $`v` of weight $`\mu` for the matrix unit positive system
+({name}`TauCeti.IsGlHighestWeightVector`) generates a module in which $`v` is, up to a scalar, the
+_only_ vector of weight $`\mu`: this file proves
+{forward}`TauCeti.exists_eq_smul_of_isGlHighestWeightVector_of_mem_lieSpan`, and reads off from it
+that two irreducible $`\operatorname{gl}(n, R)`-modules carrying highest weight vectors of the same
+weight are isomorphic ({forward}`TauCeti.nonempty_lieModuleEquiv_of_isGlHighestWeightVector`), and
+that an irreducible one has the smallest rank among the finitely generated modules carrying such a
+vector ({forward}`TauCeti.finrank_le_of_isGlHighestWeightVector`). The scalars form a commutative
+domain of characteristic zero acting without torsion on the modules; no field is needed. The rank
+bound needs no torsion-freeness at all.
 
-The Killing form of `gl n R` is degenerate as soon as the index type is nonempty, the scalar
-matrices being central, so none of Mathlib's `LieAlgebra.IsKilling` machinery applies to it and the
-corresponding results for a Killing-semisimple Lie algebra
-(`TauCeti.genWeightSpace_eq_span_singleton_of_isHighestWeightVector_of_lieSpan_eq_top` and
-`TauCeti.nonempty_lieModuleEquiv_of_isHighestWeightVector`) are not available here: their positive
-system is a `RootPairing.Base`, and the positive system of `gl n R` is the matrix unit order. The
-statements below are the `gl n R` face of that theory, proved directly from the matrix units.
+The Killing form of $`\operatorname{gl}(n, R)` is degenerate as soon as the index type is nonempty,
+the scalar matrices being central, so none of Mathlib's
+{name (scope := "Mathlib.Algebra.Lie.Killing")}`LieAlgebra.IsKilling` machinery applies to it and
+the corresponding results for a Killing-semisimple Lie algebra
+({name (scope := "TauCeti.Algebra.Lie.HighestWeight.Module")}`TauCeti.genWeightSpace_eq_span_singleton_of_isHighestWeightVector_of_lieSpan_eq_top`
+and
+{name (scope := "TauCeti.Algebra.Lie.HighestWeight.Irreducible")}`TauCeti.nonempty_lieModuleEquiv_of_isHighestWeightVector`)
+are not available here: their positive system is a
+{name (scope := "Mathlib.LinearAlgebra.RootSystem.Base")}`RootPairing.Base`, and the positive system
+of $`\operatorname{gl}(n, R)` is the matrix unit order. The statements below are the
+$`\operatorname{gl}(n, R)` face of that theory, proved directly from the matrix units.
 
 ## The argument
 
 Two ingredients, neither of which needs the module to be finitely generated.
 
-The first is that everything a highest weight vector generates under `gl n R` it already generates
-under the opposite nilpotent subalgebra `𝔫⁻` of strictly lower triangular matrices
-(`TauCeti.lieSpan_toSubmodule_le_of_isGlHighestWeightVector`), which is the statement `M = U(𝔫⁻)·v`
-in matrix-unit form. The proof uses the triangular decomposition
-`gl n R = 𝔫⁻ + 𝔟` (`TauCeti.exists_mem_strictLowerTriangular_add_mem_upperTriangular`): the
-`𝔫⁻`-span of `v` is stable under the Borel subalgebra `𝔟`, by induction over the elements of a Lie
-span, because moving `x ∈ 𝔟` past a bracket with `f ∈ 𝔫⁻` costs a term `⁅⁅x, f⁆, -⁆` whose bracket
-splits again along that decomposition.
+The first is that everything a highest weight vector generates under $`\operatorname{gl}(n, R)` it
+already generates under the opposite nilpotent subalgebra $`\mathfrak{n}^-` of strictly lower
+triangular matrices ({forward}`TauCeti.lieSpan_toSubmodule_le_of_isGlHighestWeightVector`), which is
+the statement $`M = U(\mathfrak{n}^-)\cdot v` in matrix-unit form. The proof uses the triangular
+decomposition $`gl n R = \mathfrak{n}^- + \mathfrak{b}`
+({name}`TauCeti.exists_mem_strictLowerTriangular_add_mem_upperTriangular`): the
+$`\mathfrak{n}^-`-span of $`v` is stable under the Borel subalgebra $`\mathfrak{b}`, by induction
+over the elements of a Lie span, because moving $`x \in \mathfrak{b}` past a bracket with
+$`f \in \mathfrak{n}^-` costs a term $`[[x, f], -]` whose bracket splits again along that
+decomposition.
 
-The second is a *height operator*: the diagonal matrix `D` whose entries are a strictly decreasing
-integer labelling of the index type. Its adjoint action scales the matrix unit `Eᵢⱼ` by the integer
-`d i - d j`, which is negative exactly for the lowering matrix units, so the span of `v` together
-with the eigenspaces of `D` for the eigenvalues strictly below that of `v` is stable under `𝔫⁻`. By
-the first ingredient it is therefore everything, and since eigenspaces for distinct eigenvalues are
-independent, a vector of weight `μ` — which is automatically a `D`-eigenvector for the eigenvalue of
-`v` — is a multiple of `v`. The integer labelling supplies a notion of strictly below
-even when the weight entries lie in an unordered ring. Characteristic zero makes `ℤ → R` injective;
-eigenspace independence requires `R` to be a domain acting on the module without torsion.
+The second is a _height operator_: the diagonal matrix $`D` whose entries are a strictly decreasing
+integer labelling of the index type. Its adjoint action scales the matrix unit $`E_{ij}` by the
+integer $`d(i) - d(j)`, which is negative exactly for the lowering matrix units, so the span of $`v`
+together with the eigenspaces of $`D` for the eigenvalues strictly below that of $`v` is stable
+under $`\mathfrak{n}^-`. By the first ingredient it is therefore everything, and since eigenspaces
+for distinct eigenvalues are independent, a vector of weight $`\mu` — which is automatically a
+$`D`-eigenvector for the eigenvalue of $`v` — is a multiple of $`v`. The integer labelling supplies
+a notion of strictly below even when the weight entries lie in an unordered ring. Characteristic
+zero makes $`\mathbb{Z} \to R` injective; eigenspace independence requires $`R` to be a domain
+acting on the module without torsion.
 
-With that, the classical diagonal argument applies verbatim: for highest weight vectors `v : M` and
-`v' : M'` of the same weight, the submodule of `M × M'` generated by `(v, v')` contains neither
-`(v, 0)` nor `(0, v')`, because both are vectors of weight `μ` in it and are not multiples of
-`(v, v')`. So the two projections restricted to it are injective, and irreducibility makes them
-surjective.
+With that, the classical diagonal argument applies verbatim: for highest weight vectors $`v : M` and
+$`v' : M'` of the same weight, the submodule of $`M \times M'` generated by $`(v, v')` contains
+neither $`(v, 0)` nor $`(0, v')`, because both are vectors of weight $`\mu` in it and are not
+multiples of $`(v, v')`. So the two projections restricted to it are injective, and irreducibility
+makes them surjective.
 
 ## Main results
 
-* `TauCeti.lieSpan_toSubmodule_le_of_isGlHighestWeightVector`: a submodule containing a highest
-  weight vector and stable under `𝔫⁻` contains everything that vector generates under `gl n R`.
-* `TauCeti.exists_eq_smul_of_isGlHighestWeightVector_of_mem_lieSpan`: **the highest weight line.** A
-  vector of weight `μ` in the module a highest weight vector `v` of weight `μ` generates is a
-  multiple of `v`.
-* `TauCeti.IsGlHighestWeightVector.weight_eq_of_mem_lieSpan` and
-  `TauCeti.IsGlHighestWeightVector.weight_eq_of_isIrreducible`: two highest weight vectors that
-  generate each other, in particular any two highest weight vectors of an irreducible module, have
-  the same weight.
-* `TauCeti.weightSpace_eq_span_singleton_of_isGlHighestWeightVector_of_lieSpan_eq_top` and
-  `TauCeti.finrank_weightSpace_eq_one_of_isGlHighestWeightVector_of_lieSpan_eq_top`: in a cyclic
-  highest weight module, the top weight space is exactly the generator line and has rank one.
-* `TauCeti.nonempty_lieModuleEquiv_of_isGlHighestWeightVector`: **the highest weight determines the
-  irreducible.** Two irreducible `gl n R`-modules carrying highest weight vectors of the same
-  weight are isomorphic, with
-  `TauCeti.lieModuleEquivOfIsGlHighestWeightVector` the equivalence matching the two vectors.
-* `TauCeti.finrank_le_of_isGlHighestWeightVector`: **the universality substitute.** An irreducible
-  module with a highest weight vector of weight `μ` has the smallest rank among the finitely
-  generated modules carrying one.
+* {forward}`TauCeti.lieSpan_toSubmodule_le_of_isGlHighestWeightVector`: a submodule containing a
+  highest weight vector and stable under $`\mathfrak{n}^-` contains everything that vector generates
+  under $`\operatorname{gl}(n, R)`.
+* {forward}`TauCeti.exists_eq_smul_of_isGlHighestWeightVector_of_mem_lieSpan`: *the highest weight
+  line.* A vector of weight $`\mu` in the module a highest weight vector $`v` of weight $`\mu`
+  generates is a multiple of $`v`.
+* {forward}`TauCeti.IsGlHighestWeightVector.weight_eq_of_mem_lieSpan` and
+  {forward}`TauCeti.IsGlHighestWeightVector.weight_eq_of_isIrreducible`: two highest weight vectors
+  that generate each other, in particular any two highest weight vectors of an irreducible module,
+  have the same weight.
+* {forward}`TauCeti.weightSpace_eq_span_singleton_of_isGlHighestWeightVector_of_lieSpan_eq_top` and
+  {forward}`TauCeti.finrank_weightSpace_eq_one_of_isGlHighestWeightVector_of_lieSpan_eq_top`: in a
+  cyclic highest weight module, the top weight space is exactly the generator line and has rank one.
+* {forward}`TauCeti.nonempty_lieModuleEquiv_of_isGlHighestWeightVector`: *the highest weight
+  determines the irreducible.* Two irreducible $`\operatorname{gl}(n, R)`-modules carrying highest
+  weight vectors of the same weight are isomorphic, with
+  {forward}`TauCeti.lieModuleEquivOfIsGlHighestWeightVector` the equivalence matching the two
+  vectors.
+* {forward}`TauCeti.finrank_le_of_isGlHighestWeightVector`: *the universality substitute.* An
+  irreducible module with a highest weight vector of weight $`\mu` has the smallest rank among the
+  finitely generated modules carrying one.
 
 ## References
 
-* R. Goodman, N. R. Wallach, *Symmetry, Representations, and Invariants*, GTM 255, §5.5.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §20.3, for the
+* R. Goodman, N. R. Wallach, _Symmetry, Representations, and Invariants_, GTM 255, §5.5.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §20.3, for the
   Killing-semisimple original of the argument.
 -/
 
@@ -112,8 +124,9 @@ variable {M : Type*} [AddCommGroup M] [Module R M] [LieRingModule (Matrix n n R)
 
 /-! ### A highest weight vector generates under the lowering operators alone -/
 
-/-- **A submodule stable under `𝔫⁻` and under `𝔟` is stable under `gl n R`**, by the triangular
-decomposition `gl n R = 𝔫⁻ + 𝔟`. -/
+/-- *A submodule stable under $`\mathfrak{n}^-` and under $`\mathfrak{b}` is stable under
+$`\operatorname{gl}(n, R)`*, by the triangular decomposition
+$`gl n R = \mathfrak{n}^- + \mathfrak{b}`. -/
 private theorem lie_mem_of_lie_mem_strictLowerTriangular_of_lie_mem_upperTriangular
     (N : Submodule R M)
     (hlow : ∀ x ∈ strictLowerTriangular R n, ∀ m ∈ N, ⁅x, m⁆ ∈ N)
@@ -125,7 +138,7 @@ private theorem lie_mem_of_lie_mem_strictLowerTriangular_of_lie_mem_upperTriangu
 
 variable [LieModule R (Matrix n n R) M]
 
-/-- A submodule stable under the lowering matrix units is stable under all of `𝔫⁻`. -/
+/-- A submodule stable under the lowering matrix units is stable under all of $`\mathfrak{n}^-`. -/
 private theorem lie_mem_of_mem_strictLowerTriangular {N : Submodule R M}
     (h : ∀ a b : n, b < a → ∀ m ∈ N, ⁅(single a b (1 : R) : Matrix n n R), m⁆ ∈ N)
     {x : Matrix n n R} (hx : x ∈ strictLowerTriangular R n) {m : M} (hm : m ∈ N) :
@@ -147,10 +160,11 @@ private theorem lie_mem_of_mem_strictLowerTriangular {N : Submodule R M}
 
 variable {mu : n → R} {v : M}
 
-/-- **The `𝔫⁻`-submodule generated by a highest weight vector is stable under the Borel
-subalgebra.** For `x ∈ 𝔟` and a member `⁅f, m⁆` of the span with `f ∈ 𝔫⁻`, the Leibniz rule replaces
-`⁅x, ⁅f, m⁆⁆` by `⁅⁅x, f⁆, m⁆ + ⁅f, ⁅x, m⁆⁆`; the second term stays inside the span by the inductive
-hypothesis, and the first is handled by splitting `⁅x, f⁆` along `gl n R = 𝔫⁻ + 𝔟`. -/
+/-- *The $`\mathfrak{n}^-`-submodule generated by a highest weight vector is stable under the Borel
+subalgebra.* For $`x \in \mathfrak{b}` and a member $`[f, m]` of the span with
+$`f \in \mathfrak{n}^-`, the Leibniz rule replaces $`[x, [f, m]]` by $`[[x, f], m] + [f, [x, m]]`;
+the second term stays inside the span by the inductive hypothesis, and the first is handled by
+splitting $`[x, f]` along $`gl n R = \mathfrak{n}^- + \mathfrak{b}`. -/
 private theorem lie_mem_lieSpan_of_mem_upperTriangular (hv : IsGlHighestWeightVector mu v) {m : M}
     (hm : m ∈ LieSubmodule.lieSpan R ↥(strictLowerTriangular R n) {v}) :
     ∀ x ∈ upperTriangular R n,
@@ -179,9 +193,10 @@ private theorem lie_mem_lieSpan_of_mem_upperTriangular (hv : IsGlHighestWeightVe
     exact add_mem
       (LieSubmodule.lie_mem _ (x := (⟨g, hg⟩ : ↥(strictLowerTriangular R n))) hy) (ih z hz)
 
-/-- **A submodule containing a highest weight vector and stable under `𝔫⁻` contains everything that
-vector generates under all of `gl n R`.** This is the content of `M = U(𝔫⁻) · v` in Lie-span form;
-no finiteness hypothesis on the module is needed. -/
+/-- *A submodule containing a highest weight vector and stable under $`\mathfrak{n}^-` contains
+everything that vector generates under all of $`\operatorname{gl}(n, R)`.* This is the content of
+$`M = U(\mathfrak{n}^-) \cdot v` in Lie-span form; no finiteness hypothesis on the module is needed.
+-/
 theorem lieSpan_toSubmodule_le_of_isGlHighestWeightVector (hv : IsGlHighestWeightVector mu v)
     {N : Submodule R M} (hvN : v ∈ N)
     (hstab : ∀ x ∈ strictLowerTriangular R n, ∀ m ∈ N, ⁅x, m⁆ ∈ N) :
@@ -223,8 +238,8 @@ variable {M : Type w} [AddCommGroup M] [Module R M] [LieRingModule (Matrix n n R
   [LieModule R (Matrix n n R) M]
 
 variable (mu M) in
-/-- The eigenspace of the height operator for the eigenvalue `k` steps below that of a vector of
-weight `μ`. -/
+/-- The eigenspace of the height operator for the eigenvalue {lean}`k` steps below that of a vector
+of weight $`\mu`. -/
 private noncomputable def heightEigenspace (k : ℤ) : Submodule R M :=
   Module.End.eigenspace (toEnd R (Matrix n n R) M (glHeightMatrix R n)) (glHeight R n mu + (k : R))
 
@@ -233,8 +248,8 @@ private theorem mem_heightEigenspace {k : ℤ} {m : M} :
       ⁅glHeightMatrix R n, m⁆ = (glHeight R n mu + (k : R)) • m := by
   simp [heightEigenspace]
 
-/-- **Any vector of weight `μ` is a height eigenvector at height `0`**: the height operator is
-diagonal, so it acts by the corresponding combination of the entries of `μ`. -/
+/-- *Any vector of weight $`\mu` is a height eigenvector at height $`0`*: the height operator is
+diagonal, so it acts by the corresponding combination of the entries of $`\mu`. -/
 private theorem mem_heightEigenspace_zero_of_forall_lie_single_self {w : M}
     (hw : ∀ i : n, ⁅(single i i (1 : R) : Matrix n n R), w⁆ = mu i • w) :
     w ∈ heightEigenspace mu M 0 := by
@@ -242,13 +257,14 @@ private theorem mem_heightEigenspace_zero_of_forall_lie_single_self {w : M}
 
 variable {v : M}
 
-/-- A highest weight vector is a height eigenvector, at height `0` by definition of
-`TauCeti.glHeight`. -/
+/-- A highest weight vector is a height eigenvector, at height $`0` by definition of
+{name}`TauCeti.glHeight`. -/
 private theorem mem_heightEigenspace_zero_of_isGlHighestWeightVector
     (hv : IsGlHighestWeightVector mu v) : v ∈ heightEigenspace mu M 0 :=
   mem_heightEigenspace_zero_of_forall_lie_single_self hv.lie_single_self_eq_smul
 
-/-- The matrix unit `Eₐᵦ` moves the height eigenspaces by `glHeightLabel a - glHeightLabel b`. -/
+/-- The matrix unit {forward_lean}`Eₐᵦ` moves the height eigenspaces by
+$`\operatorname{glHeightLabel}(a) - \operatorname{glHeightLabel}(b)`. -/
 private theorem lie_single_mem_heightEigenspace {a b : n} {k : ℤ} {m : M}
     (hm : m ∈ heightEigenspace mu M k) :
     ⁅(single a b (1 : R) : Matrix n n R), m⁆
@@ -301,8 +317,8 @@ private theorem lieSpan_toSubmodule_le_lowerHeightSubmodule (hv : IsGlHighestWei
 variable [IsDomain R] [CharZero R] [Module.IsTorsionFree R M]
 
 /-- Height eigenspaces for distinct integer heights are independent; this is where characteristic
-zero is used, through the injectivity of `ℤ → R`, and where `R` must be a domain acting without
-torsion on `M`. -/
+zero is used, through the injectivity of $`\mathbb{Z} \to R`, and where {lean}`R` must be a domain
+acting without torsion on {lean}`M`. -/
 private theorem disjoint_heightEigenspace_zero :
     Disjoint (heightEigenspace mu M 0) (⨆ (k : ℤ) (_ : k < 0), heightEigenspace mu M k) := by
   have hne : glHeight R n mu + ((0 : ℤ) : R)
@@ -317,8 +333,8 @@ private theorem disjoint_heightEigenspace_zero :
   exact le_iSup₂ (f := fun (c : R) (_ : c ∈ {c : R | c ≠ glHeight R n mu + ((0 : ℤ) : R)}) =>
     Module.End.eigenspace (toEnd R (Matrix n n R) M (glHeightMatrix R n)) c) _ hmem
 
-/-- A vector at height `0` in the span of `v` and the lower height eigenspaces is a multiple of
-`v`. -/
+/-- A vector at height $`0` in the span of {lean}`v` and the lower height eigenspaces is a multiple
+of {lean}`v`. -/
 private theorem exists_eq_smul_of_mem_lowerHeightSubmodule_of_mem_heightEigenspace_zero
     (hv : IsGlHighestWeightVector mu v) {w : M} (hwN : w ∈ lowerHeightSubmodule mu M v)
     (hw0 : w ∈ heightEigenspace mu M 0) : ∃ c : R, w = c • v := by
@@ -335,8 +351,8 @@ private theorem exists_eq_smul_of_mem_lowerHeightSubmodule_of_mem_heightEigenspa
   rw [Submodule.disjoint_def.mp disjoint_heightEigenspace_zero z hz0 hz, add_zero]
 
 omit [CharZero R] in
-/-- A nonzero height eigenvector in the span of `v` and the lower height eigenspaces has its
-eigenvalue a nonpositive integer step away from the height of `v`. -/
+/-- A nonzero height eigenvector in the span of {lean}`v` and the lower height eigenspaces has its
+eigenvalue a nonpositive integer step away from the height of {lean}`v`. -/
 private theorem exists_nonpos_of_mem_lowerHeightSubmodule (hv : IsGlHighestWeightVector mu v)
     {c : R} {w : M} (hw : w ≠ 0)
     (hwc : ⁅glHeightMatrix R n, w⁆ = c • w) (hwN : w ∈ lowerHeightSubmodule mu M v) :
@@ -360,9 +376,10 @@ private theorem exists_nonpos_of_mem_lowerHeightSubmodule (hv : IsGlHighestWeigh
     ((Module.End.eigenspaces_iSupIndep
       (toEnd R (Matrix n n R) M (glHeightMatrix R n))).disjoint_biSup hcS) w hwc' (hle hwN))
 
-/-- **The highest weight line.** In the module a highest weight vector `v` of weight `μ` generates,
-every vector on which the diagonal matrix units act by `μ` is a multiple of `v`. In particular `v`
-really is, up to a scalar, the only highest weight vector of weight `μ` there. -/
+/-- *The highest weight line.* In the module a highest weight vector {lean}`v` of weight $`\mu`
+generates, every vector on which the diagonal matrix units act by $`\mu` is a multiple of {lean}`v`.
+In particular {lean}`v` really is, up to a scalar, the only highest weight vector of weight $`\mu`
+there. -/
 theorem exists_eq_smul_of_isGlHighestWeightVector_of_mem_lieSpan
     (hv : IsGlHighestWeightVector mu v) {w : M}
     (hw : w ∈ LieSubmodule.lieSpan R (Matrix n n R) {v})
@@ -372,7 +389,7 @@ theorem exists_eq_smul_of_isGlHighestWeightVector_of_mem_lieSpan
     (lieSpan_toSubmodule_le_lowerHeightSubmodule hv hw)
     (mem_heightEigenspace_zero_of_forall_lie_single_self hweight)
 
-/-- **Two highest weight vectors that generate each other have the same weight.** Each lies in the
+/-- *Two highest weight vectors that generate each other have the same weight.* Each lies in the
 module the other generates, so each height is at most the other and the two heights agree; the
 first vector is then at the top height of the module the second generates, hence a multiple of
 it. -/
@@ -398,8 +415,8 @@ theorem IsGlHighestWeightVector.weight_eq_of_mem_lieSpan {nu : n → R} {u : M}
   have hc : c ≠ 0 := fun hc => hu.ne_zero (by rw [hc, zero_smul])
   exact hu.weight_eq (hv.smul hc)
 
-/-- **All highest weight vectors of an irreducible `gl n R`-module have the same weight**, since
-each of them generates the module. -/
+/-- *All highest weight vectors of an irreducible $`\operatorname{gl}(n, R)`-module have the same
+weight*, since each of them generates the module. -/
 theorem IsGlHighestWeightVector.weight_eq_of_isIrreducible
     [LieModule.IsIrreducible R (Matrix n n R) M] {nu : n → R} {u : M}
     (hv : IsGlHighestWeightVector mu v) (hu : IsGlHighestWeightVector nu u) : nu = mu :=
@@ -407,8 +424,9 @@ theorem IsGlHighestWeightVector.weight_eq_of_isIrreducible
     (by simp [lieSpan_singleton_eq_top_of_ne_zero hv.ne_zero])
     (by simp [lieSpan_singleton_eq_top_of_ne_zero hu.ne_zero])
 
-/-- **The top weight space is the highest weight line.** If a highest weight vector `v` generates
-its `gl n R`-module, then the honest weight space of its weight is exactly `R · v`. -/
+/-- *The top weight space is the highest weight line.* If a highest weight vector {lean}`v`
+generates its $`\operatorname{gl}(n, R)`-module, then the honest weight space of its weight is
+exactly $`R \cdot v`. -/
 theorem weightSpace_eq_span_singleton_of_isGlHighestWeightVector_of_lieSpan_eq_top
     (hv : IsGlHighestWeightVector mu v)
     (hspan : LieSubmodule.lieSpan R (Matrix n n R) {v} = ⊤) :
@@ -427,7 +445,7 @@ theorem weightSpace_eq_span_singleton_of_isGlHighestWeightVector_of_lieSpan_eq_t
     subst w
     exact (mem_weightSpace_glWeightEquiv_iff mu v).mpr hv.lie_single_self_eq_smul
 
-/-- **The top weight has multiplicity one in a cyclic highest weight module.** -/
+/-- *The top weight has multiplicity one in a cyclic highest weight module.* -/
 theorem finrank_weightSpace_eq_one_of_isGlHighestWeightVector_of_lieSpan_eq_top
     (hv : IsGlHighestWeightVector mu v)
     (hspan : LieSubmodule.lieSpan R (Matrix n n R) {v} = ⊤) :
@@ -468,9 +486,9 @@ private theorem isGlHighestWeightVector_prod (hv : IsGlHighestWeightVector mu v)
 variable [IsDomain R] [CharZero R] [Module.IsTorsionFree R M] [Module.IsTorsionFree R M']
 variable [LieModule R (Matrix n n R) M] [LieModule R (Matrix n n R) M']
 
-/-- **The diagonal submodule does not contain the first factor's vector.** It contains `(v, v')`,
-whose height line is the whole weight-`μ` part of it, and `(v, 0)` has weight `μ` but is not a
-multiple of `(v, v')`. -/
+/-- *The diagonal submodule does not contain the first factor's vector.* It contains $`(v, v')`,
+whose height line is the whole weight-$`\mu` part of it, and $`(v, 0)` has weight $`\mu` but is not
+a multiple of $`(v, v')`. -/
 private theorem inl_notMem_lieSpan_prod (hv : IsGlHighestWeightVector mu v)
     (hv' : IsGlHighestWeightVector mu v') :
     ((v, 0) : M × M') ∉ LieSubmodule.lieSpan R (Matrix n n R) {((v, v') : M × M')} := by
@@ -484,7 +502,7 @@ private theorem inl_notMem_lieSpan_prod (hv : IsGlHighestWeightVector mu v)
   rw [hc1, one_smul] at h2
   exact hv'.ne_zero h2.symm
 
-/-- **The diagonal submodule does not contain the second factor's vector**, by the same argument. -/
+/-- *The diagonal submodule does not contain the second factor's vector*, by the same argument. -/
 private theorem inr_notMem_lieSpan_prod (hv : IsGlHighestWeightVector mu v)
     (hv' : IsGlHighestWeightVector mu v') :
     ((0, v') : M × M') ∉ LieSubmodule.lieSpan R (Matrix n n R) {((v, v') : M × M')} := by
@@ -564,8 +582,8 @@ private theorem bijective_prodSnd [LieModule.IsIrreducible R (Matrix n n R) M]
 
 /-! ### The classification -/
 
-/-- **The equivalence between two irreducible `gl n R`-modules of the same highest weight**,
-obtained by identifying both with the submodule of their product generated by the diagonal
+/-- *The equivalence between two irreducible $`\operatorname{gl}(n, R)`-modules of the same highest
+weight*, obtained by identifying both with the submodule of their product generated by the diagonal
 vector. -/
 noncomputable def lieModuleEquivOfIsGlHighestWeightVector
     [LieModule.IsIrreducible R (Matrix n n R) M] [LieModule.IsIrreducible R (Matrix n n R) M']
@@ -591,10 +609,11 @@ theorem lieModuleEquivOfIsGlHighestWeightVector_apply
   simpa only [lieModuleEquivOfIsGlHighestWeightVector, LieModuleEquiv.trans_apply, eF, eS]
     using hresult
 
-/-- **The highest weight determines the irreducible `gl n R`-module.** Two irreducible
-`gl n R`-modules carrying highest weight vectors of the same weight `μ` are isomorphic. Neither is
-assumed finitely generated, and `R` need not be a field or algebraically closed: the highest
-weight vectors are the data that would otherwise have to be produced. -/
+/-- *The highest weight determines the irreducible $`\operatorname{gl}(n, R)`-module.* Two
+irreducible $`\operatorname{gl}(n, R)`-modules carrying highest weight vectors of the same weight
+$`\mu` are isomorphic. Neither is assumed finitely generated, and {lean}`R` need not be a field or
+algebraically closed: the highest weight vectors are the data that would otherwise have to be
+produced. -/
 theorem nonempty_lieModuleEquiv_of_isGlHighestWeightVector
     [LieModule.IsIrreducible R (Matrix n n R) M] [LieModule.IsIrreducible R (Matrix n n R) M']
     (hv : IsGlHighestWeightVector mu v) (hv' : IsGlHighestWeightVector mu v') :
@@ -602,14 +621,15 @@ theorem nonempty_lieModuleEquiv_of_isGlHighestWeightVector
   ⟨lieModuleEquivOfIsGlHighestWeightVector hv hv'⟩
 
 omit [Module.IsTorsionFree R M] [Module.IsTorsionFree R M'] in
-/-- **An irreducible highest weight module is the smallest one of its weight.** If `M` is an
-irreducible `gl n R`-module with a highest weight vector of weight `μ`, then every finitely
-generated module carrying a highest weight vector of weight `μ` has at least the rank of `M`.
-Cyclicity of the second vector is not needed: the submodule it generates already has rank at
-least that of `M`, and has finite rank even though it need not be finitely generated.
-Torsion-freeness of neither module is needed: an irreducible torsion module has rank zero, and
-when `M` is irreducible and torsion-free every nonzero scalar is a unit (the line through `v` is
-the whole top weight space of the module `r • v` generates), so `M'` is torsion-free as well. -/
+/-- *An irreducible highest weight module is the smallest one of its weight.* If {lean}`M` is an
+irreducible $`\operatorname{gl}(n, R)`-module with a highest weight vector of weight $`\mu`, then
+every finitely generated module carrying a highest weight vector of weight $`\mu` has at least the
+rank of {lean}`M`. Cyclicity of the second vector is not needed: the submodule it generates already
+has rank at least that of {lean}`M`, and has finite rank even though it need not be finitely
+generated. Torsion-freeness of neither module is needed: an irreducible torsion module has rank
+zero, and when {lean}`M` is irreducible and torsion-free every nonzero scalar is a unit (the line
+through {lean}`v` is the whole top weight space of the module $`r \cdot v` generates), so {lean}`M'`
+is torsion-free as well. -/
 theorem finrank_le_of_isGlHighestWeightVector [LieModule.IsIrreducible R (Matrix n n R) M]
     [Module.Finite R M'] (hv : IsGlHighestWeightVector mu v)
     (hv' : IsGlHighestWeightVector mu v') : finrank R M ≤ finrank R M' := by

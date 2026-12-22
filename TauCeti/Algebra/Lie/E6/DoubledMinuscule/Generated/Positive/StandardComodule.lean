@@ -11,16 +11,18 @@ public import TauCeti.Algebra.Coalgebra.Subcomodule.Coordinate
 import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.StandardComodule.Quotient
 import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Parabolic.StandardComodule
 import TauCeti.Algebra.Coalgebra.Subcomodule.Corestrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant subspaces of the positive doubled E₆ subgroup
 
 The subcomodules of the positive subgroup's standard representation on
-`V(ϖ₁) ⊕ V(ϖ₆)` over a field are exactly the coordinate spans closed under positive
-simple-root steps. Its weight torus separates the fifty-four coordinate lines, including
-lines in different summands. Raising on the dual summand means lowering on the original
-minuscule weight diagram, with coefficient `-1`; that coefficient is a unit in every
-characteristic.
+$`V(\varpi_1) \oplus V(\varpi_6)` over a field are exactly the coordinate spans closed under
+positive simple-root steps. Its weight torus separates the fifty-four coordinate lines, including
+lines in different summands. Raising on the dual summand means lowering on the original minuscule
+weight diagram, with coefficient $`-1`; that coefficient is a unit in every characteristic.
 
 The coordinate-span criterion holds over every nontrivial commutative ring and tests the
 universal coaction, not just rational points. The assertion that every invariant subspace
@@ -32,18 +34,21 @@ of the integral carrier or a Borel of an independently pinned E₆ group is asse
 
 ## Main results
 
-* `coordinateSpanIsStable_iff`: coordinate spans are invariant exactly when their indices
-  are closed under positive simple-root steps.
-* `exists_subcomodule_iff`: the invariant-subspace classification over every field.
+* {forward (full := TauCeti.E6DoubledMinuscule.Generated.Positive.coordinateSpanIsStable_iff)}`coordinateSpanIsStable_iff`:
+  coordinate spans are invariant exactly when their indices are closed under positive simple-root
+  steps.
+* {forward (full := TauCeti.E6DoubledMinuscule.Generated.Positive.exists_subcomodule_iff)}`exists_subcomodule_iff`:
+  the invariant-subspace classification over every field.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* J. E. Humphreys, *Linear Algebraic Groups*, §§21 and 27.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§21 and 27.
 
-The proof follows `TauCeti.Algebra.Lie.E6.Minuscule.Generated.Positive.StandardComodule`,
-using the signed root matrices of
-`TauCeti.Algebra.Lie.E6.DoubledMinuscule.IntegralMatrix` for both minuscule blocks.
+The proof follows
+{module -checked}`TauCeti.Algebra.Lie.E6.Minuscule.Generated.Positive.StandardComodule`, using the
+signed root matrices of {module}`TauCeti.Algebra.Lie.E6.DoubledMinuscule.IntegralMatrix` for both
+minuscule blocks.
 -/
 
 public section
@@ -60,7 +65,8 @@ noncomputable section
 
 variable (R : Type u) [CommRing R]
 
-/-- The standard representation of the positive doubled minuscule subgroup generated over `R`. -/
+/-- The standard representation of the positive doubled minuscule subgroup generated over {lean}`R`.
+-/
 @[instance_reducible]
 def standardComodule : Comodule R (coordinateHopfAlgebra R) (Fin 54 → R) :=
   GeneralLinear.corestrictStandardComodule R 54
@@ -119,7 +125,7 @@ theorem rootSubgroupPoints_mulVec_mem
     MulEquiv.apply_symm_apply] using h
 
 /-- A positive subcomodule containing a coordinate vector contains its next raising vector,
-including in the contragredient block, whose root coefficient is `-1`. -/
+including in the contragredient block, whose root coefficient is $`-1`. -/
 theorem single_reflection_mem
     (N : Subcomodule R (coordinateHopfAlgebra R) (Fin 54 → R))
     (i : Fin 6) (a : Fin 54) (ha : matrixWeight a i = -1)
@@ -217,7 +223,7 @@ theorem toSubmodule_eq_span
     (CommHopfAlgCat.commonKernelLift (generator k) (.inr ())).hom.toCoalgHom
     minusculeCharacter minusculeCharacter_injective (torusCorestrict_eq_ofWeights k) N
 
-/-- **Invariant-subspace classification for the positive doubled E₆ subgroup.** A subspace
+/-- *Invariant-subspace classification for the positive doubled E₆ subgroup.* A subspace
 is invariant precisely when it is a coordinate span closed under positive simple-root steps. -/
 theorem exists_subcomodule_iff (W : Submodule k (Fin 54 → k)) :
     (∃ N : Subcomodule k (coordinateHopfAlgebra k) (Fin 54 → k), N.toSubmodule = W) ↔

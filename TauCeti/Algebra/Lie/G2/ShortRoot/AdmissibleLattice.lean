@@ -11,48 +11,56 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Serre
 
 import TauCeti.Algebra.Lie.Matrix.IntegralCast
 import TauCeti.Algebra.Lie.Sl2.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The admissible lattice in the seven-dimensional representation of type G2
 
-This file extends the integral seven-dimensional representation of the type-`G₂` Serre
-presentation to the rational Serre algebra and proves that its coordinate `ℤ`-lattice is
+This file extends the integral seven-dimensional representation of the type-$`G_2` Serre
+presentation to the rational Serre algebra and proves that its coordinate $`\mathbb{Z}`-lattice is
 preserved by the Serre Kostant form. The raising and lowering matrices have integral entries and
 cube to zero; the two long-root generators square to zero, while each short-root generator squares
 to twice a single unit matrix, so its divided square is again an integral matrix. The Cartan
-matrices act diagonally through the weights `TauCeti.G2ShortRoot.weight`.
+matrices act diagonally through the weights {name}`TauCeti.G2ShortRoot.weight`.
 
 Thus the coordinate lattice is an admissible lattice for the explicit Serre-generator Kostant
-form. Its weights span the full type-`G₂` character lattice by
-`TauCeti.G2ShortRoot.span_range_weight_eq_top`. These are the lattice inputs of the Kostant
-toral-closure construction for the short-root type-`G₂` representation. That integral toral
-closure is not identified with the pinned simply connected group scheme of type `G₂`, and
+form. Its weights span the full type-$`G_2` character lattice by
+{name}`TauCeti.G2ShortRoot.span_range_weight_eq_top`. These are the lattice inputs of the Kostant
+toral-closure construction for the short-root type-$`G_2` representation. That integral toral
+closure is not identified with the pinned simply connected group scheme of type $`G_2`, and
 constructions on it transfer to that scheme only along such an identification.
 
 ## Main declarations
 
-* `TauCeti.G2ShortRoot.rationalSerreRepresentation`: the rational seven-dimensional
+* {forward}`TauCeti.G2ShortRoot.rationalSerreRepresentation`: the rational seven-dimensional
   representation.
-* `TauCeti.G2ShortRoot.rep`: its extension to the universal enveloping algebra, acting through
-  the rational matrix of its argument by `TauCeti.G2ShortRoot.rep_ι_eq_toLinAlgEquiv'`.
-* `TauCeti.G2ShortRoot.isSl2Triple_rep_serreRootGenerator`: the represented Cartan, raising and
-  lowering generators at each node form an `sl₂` triple.
-* `TauCeti.G2ShortRoot.rootMatrix` and
-  `TauCeti.G2ShortRoot.rootDividedSquareMatrix`: the integral matrix of each numbered simple-root
-  generator and of its divided square.
-* `TauCeti.G2ShortRoot.isNilpotent_rep_serreRootGenerator`: the simple-root generators act
-  nilpotently, with `pow_three_rep_serreRootGenerator_eq_zero` giving the cube.
-* `TauCeti.G2ShortRoot.lattice`: the coordinate `ℤ`-lattice in the rational module.
-* `TauCeti.G2ShortRoot.rep_serreKostantForm_apply_mem_lattice`: the Serre Kostant form preserves
-  the lattice.
+* {forward}`TauCeti.G2ShortRoot.rep`: its extension to the universal enveloping algebra, acting
+  through the rational matrix of its argument by
+  {forward}`TauCeti.G2ShortRoot.rep_ι_eq_toLinAlgEquiv'`.
+* {forward}`TauCeti.G2ShortRoot.isSl2Triple_rep_serreRootGenerator`: the represented Cartan, raising
+  and lowering generators at each node form an $`sl_2` triple.
+* {forward}`TauCeti.G2ShortRoot.rootMatrix` and
+  {forward}`TauCeti.G2ShortRoot.rootDividedSquareMatrix`: the integral matrix of each numbered
+  simple-root generator and of its divided square.
+* {forward}`TauCeti.G2ShortRoot.isNilpotent_rep_serreRootGenerator`: the simple-root generators act
+  nilpotently, with
+  {forward (full := TauCeti.G2ShortRoot.pow_three_rep_serreRootGenerator_eq_zero)}`pow_three_rep_serreRootGenerator_eq_zero`
+  giving the cube.
+* {forward}`TauCeti.G2ShortRoot.lattice`: the coordinate $`\mathbb{Z}`-lattice in the rational
+  module.
+* {forward}`TauCeti.G2ShortRoot.rep_serreKostantForm_apply_mem_lattice`: the Serre Kostant form
+  preserves the lattice.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IX.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§22.3 and 26--27.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1--2.
-* The formal organization follows `TauCeti.Algebra.Lie.F4.ShortRoot.AdmissibleLattice` and
-  `TauCeti.Algebra.Lie.E7.Minuscule.AdmissibleLattice`.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IX.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§22.3 and 26--27.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1--2.
+* The formal organization follows
+  {module -checked}`TauCeti.Algebra.Lie.F4.ShortRoot.AdmissibleLattice` and
+  {module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.AdmissibleLattice`.
 -/
 
 public section
@@ -98,13 +106,13 @@ theorem cartanMatrixRat_apply (i : Fin 2) (a b : Fin 7) :
   rw [cartanMatrixRat, matrixIntCastLieHom_apply, cartanMatrix_apply]
   split_ifs <;> norm_num
 
-/-- The rational matrices satisfy the type-`G₂` Serre relations. -/
+/-- The rational matrices satisfy the type-$`G_2` Serre relations. -/
 theorem isSerreSystemRat :
     TauCeti.IsSerreSystem ℚ CartanMatrix.G₂ cartanMatrixRat raisingMatrixRat
       loweringMatrixRat :=
   (isSerreSystem.map (matrixIntCastLieHom ℚ)).changeScalars
 
-/-- At each simple node, the three rational matrices form an `sl₂` triple. -/
+/-- At each simple node, the three rational matrices form an $`sl_2` triple. -/
 theorem isSl2TripleRat (i : Fin 2) :
     _root_.IsSl2Triple (cartanMatrixRat i) (raisingMatrixRat i) (loweringMatrixRat i) :=
   (isSl2Triple i).map (matrixIntCastLieHom ℚ) fun hzero ↦
@@ -112,24 +120,24 @@ theorem isSl2TripleRat (i : Fin 2) :
       ext a b
       simpa using congrFun (congrFun hzero a) b
 
-/-- The rational seven-dimensional representation of the type-`G₂` Serre presentation. -/
+/-- The rational seven-dimensional representation of the type-$`G_2` Serre presentation. -/
 noncomputable def rationalSerreRepresentation :
     Matrix.ToLieAlgebra ℚ CartanMatrix.G₂ →ₗ⁅ℚ⁆ Matrix (Fin 7) (Fin 7) ℚ :=
   TauCeti.serreLift isSerreSystemRat
 
-/-- The rational Serre representation sends `H_i` to the rational Cartan matrix. -/
+/-- The rational Serre representation sends $`H_i` to the rational Cartan matrix. -/
 @[simp]
 theorem rationalSerreRepresentation_serreH (i : Fin 2) :
     rationalSerreRepresentation (TauCeti.serreH ℚ CartanMatrix.G₂ i) = cartanMatrixRat i :=
   TauCeti.serreLift_serreH isSerreSystemRat i
 
-/-- The rational Serre representation sends `E_i` to the rational raising matrix. -/
+/-- The rational Serre representation sends $`E_i` to the rational raising matrix. -/
 @[simp]
 theorem rationalSerreRepresentation_serreE (i : Fin 2) :
     rationalSerreRepresentation (TauCeti.serreE ℚ CartanMatrix.G₂ i) = raisingMatrixRat i :=
   TauCeti.serreLift_serreE isSerreSystemRat i
 
-/-- The rational Serre representation sends `F_i` to the rational lowering matrix. -/
+/-- The rational Serre representation sends $`F_i` to the rational lowering matrix. -/
 @[simp]
 theorem rationalSerreRepresentation_serreF (i : Fin 2) :
     rationalSerreRepresentation (TauCeti.serreF ℚ CartanMatrix.G₂ i) = loweringMatrixRat i :=
@@ -219,7 +227,7 @@ theorem rep_serreRootGenerator_apply (k : Fin 2 ⊕ Fin 2) (v : Fin 7 → ℚ) :
       v = (rootMatrix k).map (Int.castRingHom ℚ) *ᵥ v := by
   rw [rep_ι_apply, rationalSerreRepresentation_serreRootGenerator]
 
-/-- **A represented Lie-algebra element is the linear map of its rational matrix.** Reading the
+/-- *A represented Lie-algebra element is the linear map of its rational matrix.* Reading the
 operator this way transports identities between matrices to identities between operators. -/
 theorem rep_ι_eq_toLinAlgEquiv' (x : Matrix.ToLieAlgebra ℚ CartanMatrix.G₂) :
     rep (_root_.UniversalEnvelopingAlgebra.ι ℚ x) =
@@ -234,8 +242,8 @@ theorem rep_serreRootGenerator_eq_toLinAlgEquiv' (k : Fin 2 ⊕ Fin 2) :
       Matrix.toLinAlgEquiv' ((rootMatrix k).map (Int.castRingHom ℚ)) := by
   rw [rep_ι_eq_toLinAlgEquiv', rationalSerreRepresentation_serreRootGenerator]
 
-/-- The represented Cartan, positive and negative simple generators at a common type-`G₂` node
-form an `sl₂` triple. -/
+/-- The represented Cartan, positive and negative simple generators at a common type-$`G_2` node
+form an $`sl_2` triple. -/
 theorem isSl2Triple_rep_serreRootGenerator (i : Fin 2) :
     _root_.IsSl2Triple
       (rep (_root_.UniversalEnvelopingAlgebra.ι ℚ (TauCeti.serreH ℚ CartanMatrix.G₂ i)))
@@ -297,7 +305,7 @@ theorem isNilpotent_rep_serreRootGenerator (k : Fin 2 ⊕ Fin 2) :
 
 /-! ## The admissible coordinate lattice -/
 
-/-- The coordinate `ℤ`-lattice in the rational module. -/
+/-- The coordinate $`\mathbb{Z}`-lattice in the rational module. -/
 noncomputable def lattice : Submodule ℤ (Fin 7 → ℚ) :=
   TauCeti.coordinateLattice (Fin 7)
 
@@ -371,7 +379,7 @@ theorem isCartanWeightVector_latticeBasis (a : Fin 7) :
   rw [coe_latticeBasis]
   exact isCartanWeightVector_single a
 
-/-- **The coordinate lattice is admissible for the type-`G₂` Serre Kostant form.** -/
+/-- *The coordinate lattice is admissible for the type-$`G_2` Serre Kostant form.* -/
 theorem rep_serreKostantForm_apply_mem_lattice
     {u : _root_.UniversalEnvelopingAlgebra ℚ (Matrix.ToLieAlgebra ℚ CartanMatrix.G₂)}
     (hu : u ∈ TauCeti.serreKostantForm CartanMatrix.G₂) {v : Fin 7 → ℚ}

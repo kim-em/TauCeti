@@ -10,15 +10,19 @@ public import TauCeti.Algebra.Lie.Current.Vacuum.VectorField
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 public import Mathlib.RingTheory.Finiteness.Bilinear
 
+set_option doc.verso true
+
 /-!
 # Finite energy eigenspaces of the affine vacuum module
 
-Each `vacuumDegreePiece` and each eigenspace of `vacuumDegreeOperator` is
-finite-dimensional when the Lie algebra is finite-dimensional.
+Each {forward}`TauCeti.CurrentAlgebra.vacuumDegreePiece` and each eigenspace of
+{forward}`TauCeti.CurrentAlgebra.vacuumDegreeOperator` is finite-dimensional when the Lie algebra is
+finite-dimensional.
 
-The finite-dimensionality results follow Fedor Popov's `degSpan_fg` and
-`eigenspace_finiteDimensional` in `VOA/Foundations/AffineLie.lean`, revision
-faedf8eb9e3fe275d3ac09e645aac694e496e965. Leonardo Rastelli supplied the informal mathematics.
+The finite-dimensionality results follow Fedor Popov's finite-generation lemma for degree spans and
+finite-dimensionality lemma for eigenspaces in the source file VOA/Foundations/AffineLie.lean,
+revision faedf8eb9e3fe275d3ac09e645aac694e496e965. Leonardo Rastelli supplied the informal
+mathematics.
 -/
 
 public section

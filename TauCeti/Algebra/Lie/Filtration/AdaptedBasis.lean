@@ -10,36 +10,40 @@ public import TauCeti.Algebra.Lie.Basis.Nesting
 public import TauCeti.Algebra.Lie.Filtration.Basic
 public import TauCeti.LinearAlgebra.Basis.Filtration
 
+set_option doc.verso true
+
 /-!
 # Bases adapted to a filtration of a Lie algebra
 
-A basis `e` of a Lie algebra `L` with weights `ω` is *adapted* to a natural-number filtration `F`
-(`TauCeti.LieFiltration.IsAdapted`) when every weight is positive and each layer `F j`, `j ≥ 1`, is
-spanned by the basis vectors of weight at least `j`. Equivalently, `x ∈ F j` exactly when the
-coordinates of `x` of weight less than `j` vanish (`TauCeti.LieFiltration.isAdapted_iff`). Such
-bases are the coordinates in which the polynomial sequences and Mal'cev coordinates of filtered
-nilmanifolds are written down, following Green and Tao.
+A basis $`e` of a Lie algebra $`L` with weights $`\omega` is _adapted_ to a natural-number
+filtration $`F` ({forward}`TauCeti.LieFiltration.IsAdapted`) when every weight is positive and
+each layer $`F_j`, $`j \ge 1`, is spanned by the basis vectors of weight at least $`j`.
+Equivalently, $`x \in F_j` exactly when the coordinates of $`x` of weight less than $`j` vanish
+({forward}`TauCeti.LieFiltration.isAdapted_iff`). Such bases are the coordinates in which the
+polynomial sequences and Mal'cev coordinates of filtered nilmanifolds are written down, following
+Green and Tao.
 
 ## Main results
 
-* `TauCeti.LieFiltration.IsAdapted.repr_lie_eq_zero_of_lt`: in an adapted basis, the coordinate of
-  `⁅e i, e j⁆` at `e l` vanishes unless `ω i + ω j ≤ ω l`.
-* `TauCeti.LieFiltration.IsAdapted.isNesting`: an adapted basis with monotone weights has the
-  nesting property `Module.Basis.IsNesting`.
-* `TauCeti.LieFiltration.exists_isAdapted_isNesting`: a filtration of a finite-dimensional Lie
-  algebra over a field with `F 1 = L` and `F (s + 1) = 0` has an adapted basis indexed by
-  `Fin (finrank K L)`, with monotone weights in `[1, s]`; it has the nesting property.
-* `TauCeti.exists_basis_weight_lowerCentralSeries`: a finite-dimensional nilpotent Lie algebra
-  has a basis with positive bounded weights describing every term of the lower central series by
-  coordinate vanishing, so brackets of basis vectors have no coordinates below the sum of their
-  weights. This is the weight bound needed to straighten PBW monomials without lowering weight,
-  and to construct finite weighted enveloping-algebra quotients.
+* {forward}`TauCeti.LieFiltration.IsAdapted.repr_lie_eq_zero_of_lt`: in an adapted basis, the
+  coordinate of $`[e_i, e_j]` at $`e_l` vanishes unless $`\omega_i + \omega_j \le \omega_l`.
+* {forward}`TauCeti.LieFiltration.IsAdapted.isNesting`: an adapted basis with monotone weights has
+  the nesting property {name}`Module.Basis.IsNesting`.
+* {forward}`TauCeti.LieFiltration.exists_isAdapted_isNesting`: a filtration of a finite-dimensional
+  Lie algebra over a field with $`F_1 = L` and $`F_{s+1} = 0` has an adapted basis indexed by
+  $`\operatorname{Fin}(\operatorname{finrank}_K L)`, with monotone weights in $`[1, s]`; it has
+  the nesting property.
+* {forward}`TauCeti.exists_basis_weight_lowerCentralSeries`: a finite-dimensional nilpotent Lie
+  algebra has a basis with positive bounded weights describing every term of the lower central
+  series by coordinate vanishing, so brackets of basis vectors have no coordinates below the sum
+  of their weights. This is the weight bound needed to straighten PBW monomials without lowering
+  weight, and to construct finite weighted enveloping-algebra quotients.
 
 ## References
 
-* B. Green and T. Tao, *The quantitative behaviour of polynomial orbits on nilmanifolds*,
+* B. Green and T. Tao, _The quantitative behaviour of polynomial orbits on nilmanifolds_,
   Ann. of Math. 175 (2012), Appendix A.
-* B. Green, T. Tao and T. Ziegler, *An inverse theorem for the Gowers U^{s+1}[N]-norm*,
+* B. Green, T. Tao and T. Ziegler, _An inverse theorem for the Gowers $`U^{s+1}[N]`-norm_,
   Ann. of Math. 176 (2012), §6.
 -/
 
@@ -53,13 +57,15 @@ namespace LieFiltration
 
 variable {ι R L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
 
-/-- A basis `e` with weights `ω` is *adapted* to a natural-number filtration `F` when every weight
-is positive and, for `j ≥ 1`, the layer `F j` is spanned by the basis vectors `e i` with
-`j ≤ ω i`. -/
+/-- A basis {lean}`e` with weights {lean}`ω` is _adapted_ to a natural-number filtration {lean}`F`
+when every weight is positive and, for $`j \ge 1`, the layer $`F(j)` is spanned by the basis vectors
+$`e(i)` with $`j \le \omega i`. -/
 structure IsAdapted (F : LieFiltration ℕ R L) (e : Basis ι R L) (ω : ι → ℕ) : Prop where
   /-- Every weight is positive. -/
   one_le : ∀ i, 1 ≤ ω i
-  /-- For `j ≥ 1`, the layer `F j` is spanned by the basis vectors of weight at least `j`. -/
+  /-- For $`j \ge 1`, the layer $`F(j)` is spanned by the basis vectors of weight at least
+  {lean}`j`.
+-/
   layer_eq_span : ∀ j, 1 ≤ j → F.layer j = span R (e '' {i | j ≤ ω i})
 
 variable {F : LieFiltration ℕ R L} {e : Basis ι R L} {ω : ι → ℕ}
@@ -69,16 +75,16 @@ theorem IsAdapted.layer_one_eq_top (h : F.IsAdapted e ω) : F.layer 1 = ⊤ := b
   have huniv : {i | 1 ≤ ω i} = univ := eq_univ_of_forall h.one_le
   rw [h.layer_eq_span 1 le_rfl, huniv, image_univ, e.span_eq]
 
-/-- In an adapted basis, `x` lies in the layer `F j` exactly when its coordinates of weight less
-than `j` vanish. -/
+/-- In an adapted basis, {lean}`x` lies in the layer $`F(j)` exactly when its coordinates of weight
+less than {lean}`j` vanish. -/
 theorem IsAdapted.mem_layer_iff (h : F.IsAdapted e ω) {j : ℕ} {x : L} :
     x ∈ F.layer j ↔ ∀ i, ω i < j → e.repr x i = 0 := by
   rcases Nat.eq_zero_or_pos j with rfl | hj
   · simp [F.layer_zero_eq_top_of_layer_one_eq_top h.layer_one_eq_top]
   · simp only [h.layer_eq_span j hj, e.mem_span_image_iff_repr_eq_zero, mem_ofPred_eq, not_le]
 
-/-- A basis with positive weights is adapted to `F` exactly when each layer `F j` consists of the
-vectors whose coordinates of weight less than `j` vanish. -/
+/-- A basis with positive weights is adapted to {lean}`F` exactly when each layer $`F(j)` consists
+of the vectors whose coordinates of weight less than $`j` vanish. -/
 theorem isAdapted_iff :
     F.IsAdapted e ω ↔
       (∀ i, 1 ≤ ω i) ∧ ∀ j (x : L), x ∈ F.layer j ↔ ∀ i, ω i < j → e.repr x i = 0 := by
@@ -91,14 +97,14 @@ theorem IsAdapted.basis_mem_layer (h : F.IsAdapted e ω) (i : ι) : e i ∈ F.la
   rw [h.layer_eq_span _ (h.one_le i)]
   exact subset_span ⟨i, by simp, rfl⟩
 
-/-- In an adapted basis, the bracket `⁅e i, e j⁆` has no coordinate of weight less than
-`ω i + ω j`. -/
+/-- In an adapted basis, the bracket {lean}`⁅e i, e j⁆` has no coordinate of weight less than
+{lean}`ω i + ω j`. -/
 theorem IsAdapted.repr_lie_eq_zero_of_lt (h : F.IsAdapted e ω) {i j l : ι}
     (hl : ω l < ω i + ω j) : e.repr ⁅e i, e j⁆ l = 0 :=
   h.mem_layer_iff.mp (F.lie_mem (h.basis_mem_layer i) (h.basis_mem_layer j)) l hl
 
-/-- Over a nontrivial ring, a filtration with an adapted basis vanishes in degree `s + 1` exactly
-when every weight is at most `s`. -/
+/-- Over a nontrivial ring, a filtration with an adapted basis vanishes in degree $`s + 1` exactly
+when every weight is at most {lean}`s`. -/
 theorem IsAdapted.layer_succ_eq_bot_iff [Nontrivial R] (h : F.IsAdapted e ω) {s : ℕ} :
     F.layer (s + 1) = ⊥ ↔ ∀ i, ω i ≤ s := by
   rw [h.layer_eq_span _ (Nat.le_add_left 1 s), span_eq_bot]
@@ -113,8 +119,8 @@ theorem IsAdapted.isNesting [LinearOrder ι] (h : F.IsAdapted e ω) (hω : Monot
     h.repr_lie_eq_zero_of_lt (lt_add_of_pos_of_le (h.one_le i) (hω hl))
 
 /-- A filtration of a finite-dimensional Lie algebra over a field with full degree-one layer and
-`F (s + 1) = 0` has an adapted basis indexed by `Fin (finrank K L)`, with monotone weights at
-most `s`; such a basis has the nesting property. -/
+$`F(s + 1) = 0` has an adapted basis indexed by {lean}`Fin (finrank K L)`, with monotone weights at
+most {lean}`s`; such a basis has the nesting property. -/
 theorem exists_isAdapted_isNesting {K : Type*} [Field K] [LieAlgebra K L] [FiniteDimensional K L]
     (F : LieFiltration ℕ K L) {s : ℕ} (h1 : F.layer 1 = ⊤) (hs : F.layer (s + 1) = ⊥) :
     ∃ (e : Basis (Fin (finrank K L)) K L) (ω : Fin (finrank K L) → ℕ),

@@ -33,8 +33,9 @@ No splitting of the integral cocharacter lattice is required.
 
 The scalar-extension coordinates {forward}`RootPairing.ChevalleyLieAlgebra.baseChangeEquiv` are the
 generic full-Cartan coordinates {name}`TauCeti.FullCartan.baseChangeEquiv`, shared with
-{name}`Matrix.FullShellLieAlgebra.baseChangeEquiv`. The generator calculation of the derived ideal
-follows the proofs in {module -checked}`TauCeti.Algebra.Lie.NormTwoShell.FullCartan.Derived`.
+{name (scope := "TauCeti.Algebra.Lie.NormTwoShell.FullCartan.BaseChange")}`Matrix.FullShellLieAlgebra.baseChangeEquiv`.
+The generator calculation of the derived ideal follows the proofs in
+{module -checked}`TauCeti.Algebra.Lie.NormTwoShell.FullCartan.Derived`.
 -/
 
 public section
@@ -379,7 +380,7 @@ theorem isCompl_center_derivedSeries_one :
 
 /-- The splitting of the full scalar-extended Chevalley Lie algebra into its center and derived
 ideal, retaining every central toral direction. It is the inverse of addition, in the same
-direction as {name}`TauCeti.centerDerivedEquiv`. -/
+direction as {name (scope := "TauCeti.Algebra.Lie.Reductive.Basic")}`TauCeti.centerDerivedEquiv`. -/
 def centerDerivedEquiv :
     A ⊗[ℤ] ChevalleyLieAlgebra c ≃ₗ⁅A⁆
       LieAlgebra.center A (A ⊗[ℤ] ChevalleyLieAlgebra c) ×

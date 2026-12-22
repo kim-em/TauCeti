@@ -12,6 +12,9 @@ public import TauCeti.Algebra.Lie.D4.Tripled.Generated.RootWeight
 public import TauCeti.Algebra.Lie.D4.Tripled.Generated.WeightTorus
 import TauCeti.Algebra.Lie.Matrix.IntegralCast
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Assembly
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple-coroot differentials of the generated tripled D₄ group
@@ -27,22 +30,26 @@ The generated subgroup is not identified with the specialization of the integral
 nor with the independently pinned simply connected group scheme. Transport to that pinned group
 requires such an identification. No exhaustion of root spaces or Borel recognition is asserted.
 
-The construction follows `TauCeti.Algebra.Lie.D4.Tripled.Coroot` and
-`TauCeti.Algebra.Lie.E7.Minuscule.Generated.Coroot`, using the generated tripled root vectors
-and its surjective weight-torus restriction.
+The construction follows {module -checked}`TauCeti.Algebra.Lie.D4.Tripled.Coroot` and
+{module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Generated.Coroot`, using the generated tripled
+root vectors and its surjective weight-torus restriction.
 
 ## Main declarations
 
-* `generatedCorootCocharacter`: the actual numbered cocharacter through the generated torus.
-* `generatedCartanVector_eq_derivationComp_generatedCorootCocharacter`: the opposite-root bracket.
-* `range_derivationCompLieHom_generatedWeightTorusCoordinateMap_eq_span`: the toral tangent image.
-* `generatedCartanBasis`: its basis of normalized Cartan vectors.
+* {forward (full := TauCeti.D4Tripled.generatedCorootCocharacter)}`generatedCorootCocharacter`: the
+  actual numbered cocharacter through the generated torus.
+* {forward (full := TauCeti.D4Tripled.generatedCartanVector_eq_derivationComp_generatedCorootCocharacter)}`generatedCartanVector_eq_derivationComp_generatedCorootCocharacter`:
+  the opposite-root bracket.
+* {forward (full := TauCeti.D4Tripled.range_derivationCompLieHom_generatedWeightTorusCoordinateMap_eq_span)}`range_derivationCompLieHom_generatedWeightTorusCoordinateMap_eq_span`:
+  the toral tangent image.
+* {forward (full := TauCeti.D4Tripled.generatedCartanBasis)}`generatedCartanBasis`: its basis of
+  normalized Cartan vectors.
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
-* J. S. Milne, *Algebraic Groups* (2017), §21.1.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IV.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §21.1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IV.
 -/
 
 public section
@@ -59,7 +66,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 variable (R : Type*) [CommRing R]
 
 /-- The numbered simple cocharacter evaluates a fundamental-weight coordinate and then
-includes the weight torus in the group generated over `R`. -/
+includes the weight torus in the group generated over {lean}`R`. -/
 def generatedCorootCocharacter (i : Fin 4) :
     generatedCoordinateHopfAlgebra R →ₐc[R] LaurentPolynomial R :=
   (generatedWeightTorusCoordinateMap R).hom.cocharacter
@@ -73,7 +80,7 @@ theorem generatedCorootCocharacter_def (i : Fin 4) :
   (rfl)
 
 /-- The coordinate cocharacter is the named simple coroot of the simply connected D₄ datum,
-with the node numbering of `CartanMatrix.D 4`. -/
+with the node numbering of {lean}`CartanMatrix.D 4`. -/
 theorem generatedCorootCocharacter_eq_cocharacter_coroot_simpleIndex
     (ht : (D 4).Valid) (i : Fin 4) :
     generatedCorootCocharacter R i =

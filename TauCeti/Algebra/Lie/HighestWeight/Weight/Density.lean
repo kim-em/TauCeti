@@ -11,39 +11,43 @@ import TauCeti.LinearAlgebra.SymmetricAlgebra.Evaluation
 import TauCeti.LinearAlgebra.SymmetricAlgebra.Functoriality
 import TauCeti.LinearAlgebra.SymmetricAlgebra.Polarization
 import TauCeti.LinearAlgebra.SymmetricAlgebra.Semilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dominant integral weights are polynomially dense
 
-Let `L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field `K` of
-characteristic zero, let `H` be a splitting Cartan subalgebra and let `b` be a base of its root
-system. The symmetric algebra `S(H)` is the algebra of polynomial functions on the weights `H*`:
-a weight `lam` evaluates `p : S(H)` through `SymmetricAlgebra.lift lam`.
+Let $`L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field $`K` of
+characteristic zero, let $`H` be a splitting Cartan subalgebra and let $`b` be a base of its root
+system. The symmetric algebra $`S(H)` is the algebra of polynomial functions on the weights $`H^*`:
+a weight $`\mathit{lam}` evaluates $`p : S(H)` through {name}`SymmetricAlgebra.lift` applied to
+$`\mathit{lam}`.
 
 A polynomial function on the weights is determined by its values at the dominant integral weights
-alone. In the basis of `H` formed by the simple coroots, a weight has as coordinates its values on
+alone. In the basis of $`H` formed by the simple coroots, a weight has as coordinates its values on
 the simple coroots, and the dominant integral weights are exactly the weights whose coordinates are
 natural numbers. A polynomial vanishing on that box of natural numbers, which is infinite in every
-direction because `K` has characteristic zero, is zero.
+direction because $`K` has characteristic zero, is zero.
 
-By polarization, the `n`-th powers of the dominant integral weights therefore span the whole
-degree-`n` component of `S(H*)`. This is the form in which the density is used to show that the
-restrictions to `H` of the trace polynomials `x ↦ tr (ρ(x) ^ n)` of the finite-dimensional
+By polarization, the $`n`-th powers of the dominant integral weights therefore span the whole
+degree-$`n` component of $`S(H^*)`. This is the form in which the density is used to show that the
+restrictions to $`H` of the trace polynomials $`x \mapsto tr (\rho(x)^n)` of the finite-dimensional
 representations span the Weyl-invariant polynomials, the surjectivity half of Chevalley's
 restriction theorem.
 
 ## Main results
 
-* `TauCeti.polynomial_eq_zero_of_dominantIntegral`: an element of `S(H)` vanishing at every
-  dominant integral weight is zero.
-* `TauCeti.span_pow_eq_homogeneousSubmodule_of_isDominantIntegral`: the `n`-th powers of the
-  dominant integral weights span the degree-`n` component of `S(H*)`.
-* `TauCeti.span_pow_cartanEquivDual_symm_eq_homogeneousSubmodule`: the same in `S(H)`, for the
-  vectors `t_λ ∈ H` representing the dominant integral weights under the Killing form.
+* {forward}`TauCeti.polynomial_eq_zero_of_dominantIntegral`: an element of $`S(H)` vanishing at
+  every dominant integral weight is zero.
+* {forward}`TauCeti.span_pow_eq_homogeneousSubmodule_of_isDominantIntegral`: the $`n`-th powers of
+  the dominant integral weights span the degree-$`n` component of $`S(H^*)`.
+* {forward}`TauCeti.span_pow_cartanEquivDual_symm_eq_homogeneousSubmodule`: the same in $`S(H)`, for
+  the vectors $`t_\lambda \in H` representing the dominant integral weights under the Killing form.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §23.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §23.1.
 -/
 
 public section
@@ -57,8 +61,8 @@ variable {K L : Type*} [Field K] [CharZero K] [LieRing L] [LieAlgebra K L]
   {H : LieSubalgebra K L} [H.IsCartanSubalgebra] [IsTriangularizable K H L]
   (b : (IsKilling.rootSystem H).Base)
 
-/-- **The dominant integral weights are polynomially dense.** An element of the symmetric algebra
-`S(H)`, viewed as a polynomial function on the weights `H*`, that vanishes at every dominant
+/-- *The dominant integral weights are polynomially dense.* An element of the symmetric algebra
+$`S(H)`, viewed as a polynomial function on the weights $`H^*`, that vanishes at every dominant
 integral weight is zero. -/
 theorem polynomial_eq_zero_of_dominantIntegral {p : SymmetricAlgebra K H}
     (hp : ∀ lam : Dual K H, IsDominantIntegral b lam → SymmetricAlgebra.lift lam p = 0) :
@@ -71,9 +75,9 @@ theorem polynomial_eq_zero_of_dominantIntegral {p : SymmetricAlgebra K H}
       obtain ⟨n, hn⟩ := hlam ⟨i, hi⟩
       exact ⟨n, by simpa using hn.symm⟩
 
-/-- **The powers of the dominant integral weights span each symmetric power of `H*`.** The
-`n`-th powers of the dominant integral weights span the degree-`n` component of the symmetric
-algebra `S(H*)`. -/
+/-- *The powers of the dominant integral weights span each symmetric power of $`H^*`.* The
+{lean}`n`-th powers of the dominant integral weights span the degree-{lean}`n` component of the
+symmetric algebra $`S(H^*)`. -/
 theorem span_pow_eq_homogeneousSubmodule_of_isDominantIntegral (n : ℕ) :
     Submodule.span K ((fun lam ↦ SymmetricAlgebra.ι K (Dual K H) lam ^ n) ''
         {lam | IsDominantIntegral b lam}) =
@@ -92,10 +96,10 @@ theorem span_pow_eq_homogeneousSubmodule_of_isDominantIntegral (n : ℕ) :
     polynomial_eq_zero_of_dominantIntegral b fun lam hlam ↦ by rw [hlift]; exact hp lam hlam
   simpa using hzero
 
-/-- **The powers `t_λ ^ n` of the dominant integral weights span `Sⁿ(H)`.** Here `t_λ ∈ H`
-represents the weight `λ` under the Killing form; this is
-`TauCeti.span_pow_eq_homogeneousSubmodule_of_isDominantIntegral` transported along the Killing
-duality `H ≃ H*`. -/
+/-- *The powers $`t_\lambda ^ n` of the dominant integral weights span $`S^n(H)`.* Here
+$`t_\lambda \in H` represents the weight $`\lambda` under the Killing form; this is
+{name}`TauCeti.span_pow_eq_homogeneousSubmodule_of_isDominantIntegral` transported along the Killing
+duality $`H \simeq H^*`. -/
 theorem span_pow_cartanEquivDual_symm_eq_homogeneousSubmodule (n : ℕ) :
     Submodule.span K ((fun lam ↦ SymmetricAlgebra.ι K H ((IsKilling.cartanEquivDual H).symm lam) ^
         n) '' {lam | IsDominantIntegral b lam}) =

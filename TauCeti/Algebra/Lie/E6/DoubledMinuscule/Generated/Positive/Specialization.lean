@@ -7,15 +7,18 @@ module
 
 public import TauCeti.Algebra.Lie.E6.DoubledMinuscule.Generated.Positive.BaseChange
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Specialization of the generated positive doubled E₆ subgroup
 
-For any extension of commutative rings, the subgroup of `GL₅₄` generated after extension
-by the six positive numbered root subgroups and weight torus lies in the scalar extension
-of the subgroup generated before extension. The comparison is a surjection on coordinate
-Hopf algebras, hence a closed immersion in the opposite group-scheme direction. It respects
-all seven generating maps and is uniquely characterized by its ambient general-linear square.
+For any extension of commutative rings, the subgroup of $`\operatorname{GL}_{54}` generated after
+extension by the six positive numbered root subgroups and weight torus lies in the scalar extension
+of the subgroup generated before extension. The comparison is a surjection on coordinate Hopf
+algebras, hence a closed immersion in the opposite group-scheme direction. It respects all seven
+generating maps and is uniquely characterized by its ambient general-linear square.
 
 Unlike the free-extension isomorphism, this comparison applies to reduction modulo a prime.
 It supplies one direction of the comparison needed to recognize the positive subgroup after
@@ -25,22 +28,27 @@ existing isomorphism.
 
 ## Main declarations
 
-* `generatorCodomainBaseChangeIso`: scalar extension of each positive generator's codomain.
-* `map_baseChangeHopfIdeal_definingIdeal_le`: containment of the extended defining ideal.
-* `coordinateHopfAlgebraBaseChangeMap`: the canonical, surjective comparison of coordinates.
-* `baseChangeMap_commonKernelLift_comp_generatorCodomainBaseChangeIso_hom`:
+* {forward (full := TauCeti.E6DoubledMinuscule.Generated.Positive.generatorCodomainBaseChangeIso)}`generatorCodomainBaseChangeIso`:
+  scalar extension of each positive generator's codomain.
+* {forward (full := TauCeti.E6DoubledMinuscule.Generated.Positive.map_baseChangeHopfIdeal_definingIdeal_le)}`map_baseChangeHopfIdeal_definingIdeal_le`:
+  containment of the extended defining ideal.
+* {forward (full := TauCeti.E6DoubledMinuscule.Generated.Positive.coordinateHopfAlgebraBaseChangeMap)}`coordinateHopfAlgebraBaseChangeMap`:
+  the canonical, surjective comparison of coordinates.
+* {forward (full := TauCeti.E6DoubledMinuscule.Generated.Positive.baseChangeMap_commonKernelLift_comp_generatorCodomainBaseChangeIso_hom)}`baseChangeMap_commonKernelLift_comp_generatorCodomainBaseChangeIso_hom`:
   compatibility with every positive root and weight-torus generator.
-* `coordinateHopfAlgebraBaseChangeMap_eq_iso_hom`: agreement with the free comparison.
+* {forward (full := TauCeti.E6DoubledMinuscule.Generated.Positive.coordinateHopfAlgebraBaseChangeMap_eq_iso_hom)}`coordinateHopfAlgebraBaseChangeMap_eq_iso_hom`:
+  agreement with the free comparison.
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes*, §1.
-* J. E. Humphreys, *Linear Algebraic Groups*, §§26–28.
+* B. Conrad, _Reductive Group Schemes_, §1.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§26–28.
 
 The generator-compatibility argument follows the full generated E₇ comparison in
-`TauCeti.Algebra.Lie.E7.Minuscule.Generated.RelativeBaseChange`. The construction uses the
-common-kernel inclusion of `TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange.Free` and the
-quotient comparison of `TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange`.
+{module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Generated.RelativeBaseChange`. The construction
+uses the common-kernel inclusion of
+{module}`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange.Free` and the quotient comparison of
+{module}`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange`.
 -/
 
 public section
@@ -119,7 +127,7 @@ def coordinateHopfAlgebraBaseChangeMap :
         CommHopfAlgCat.mkQuotient _ (definingIdeal K))
       (baseChangeDefiningIdeal_le_ker k K)
 
-/-- The canonical comparison respects the ambient `GL₅₄` quotient maps. -/
+/-- The canonical comparison respects the ambient $`\operatorname{GL}_{54}` quotient maps. -/
 @[reassoc (attr := simp)]
 theorem baseChangeMap_mkQuotient_comp_coordinateHopfAlgebraBaseChangeMap :
     CommHopfAlgCat.baseChangeMap (K := K)

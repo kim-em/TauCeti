@@ -8,6 +8,9 @@ module
 public import Mathlib.Basic.Sign.Basic
 public import TauCeti.Algebra.DirectSum.Internal
 public import TauCeti.Algebra.Lie.Graded.Supported
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sign subalgebras of a graded Lie algebra
@@ -18,24 +21,31 @@ internal direct sum. Thus every element has unique sign components, even though
 the three projections need not be Lie homomorphisms. This is the linear splitting
 used when factoring nilpotent group elements by the signs of their degrees.
 
-The construction uses Mathlib's `SignType.sign` and graded bracket, and collects
-the homogeneous decomposition with `DirectSum.IsInternal.iSup_fiber`.
+The construction uses Mathlib's {name}`SignType.sign` and graded bracket, and collects
+the homogeneous decomposition with {name}`DirectSum.IsInternal.iSup_fiber`.
 No positivity, nilpotency, dimension or freeness assumption is needed here.
 
 ## Main results
 
-* `TauCeti.signSubalgebra`: the Lie subalgebra of the pieces whose degree has a given sign.
-* `TauCeti.isInternal_signSubalgebra`: the three sign subalgebras form an internal direct sum.
-* `TauCeti.signDecomposition`: the resulting linear splitting into sign components.
-* `TauCeti.signSubalgebra_eq_top_of_sign_eq`: a functional of one sign on every nonzero piece has
-  the whole Lie algebra as its sign subalgebra.
+* {forward}`TauCeti.signSubalgebra`: the Lie subalgebra of the pieces whose degree has a given sign.
+* {forward}`TauCeti.isInternal_signSubalgebra`: the three sign subalgebras form an internal direct
+  sum.
+* {forward}`TauCeti.signDecomposition`: the resulting linear splitting into sign components.
+* {forward}`TauCeti.signSubalgebra_eq_top_of_sign_eq`: a functional of one sign on every nonzero
+  piece has the whole Lie algebra as its sign subalgebra.
 
 ## Provenance
 
-Adapted from `Mei/Algebra/Lie/Graded/Sign/{Basic,Chamber}.lean` (the latter gives
-`signSubalgebra_eq_top_of_sign_eq`) in
+Adapted from
+[Mei/Algebra/Lie/Graded/Sign/Basic.lean](https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/Algebra/Lie/Graded/Sign/Basic.lean)
+and
+[Mei/Algebra/Lie/Graded/Sign/Chamber.lean](https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/Algebra/Lie/Graded/Sign/Chamber.lean)
+(the latter gives
+{forward (full := TauCeti.signSubalgebra_eq_top_of_sign_eq)}`signSubalgebra_eq_top_of_sign_eq`) in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca` (Apache 2.0).
+[3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca][Mei-3d2e9c8] (Apache 2.0).
+
+[Mei-3d2e9c8]: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca
 -/
 
 public section
@@ -51,7 +61,7 @@ variable {ι R L A : Type*} [AddCommMonoid ι]
   [AddCommMonoid A] [LinearOrder A] [IsOrderedAddMonoid A]
   (ℒ : ι → Submodule R L) [SetLike.GradedBracket ℒ ℒ] (θ : ι →+ A)
 
-/-- The sum of homogeneous pieces whose degree has sign `s` under `θ`.
+/-- The sum of homogeneous pieces whose degree has sign {lean}`s` under {lean}`θ`.
 The positive, zero and negative sums are each closed under the Lie bracket. -/
 def signSubalgebra (s : SignType) : LieSubalgebra R L :=
   supportedLieSubalgebra ℒ {

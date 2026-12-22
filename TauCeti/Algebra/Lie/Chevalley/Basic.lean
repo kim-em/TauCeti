@@ -21,13 +21,15 @@ set_option doc.verso true
 /-!
 # The integral Chevalley Lie algebra over a full cocharacter lattice
 
-For a finite integral root datum `P : RootPairing ι ℤ X Y`, this file defines extensional integer
-Chevalley structure-constant tables `P.ChevalleyConstants`, proves
+For a finite integral root datum $`P` of type {forward_lean}`RootPairing ι ℤ X Y`, this file defines
+extensional integer Chevalley structure-constant tables {forward}`RootPairing.ChevalleyConstants` of
+$`P`, proves
 {forward (full := RootPairing.ChevalleyConstants.isReduced)}`ChevalleyConstants.isReduced`, and
-constructs the $`\mathbb{Z}`-Lie algebra `RootPairing.ChevalleyLieAlgebra c` on
+constructs the $`\mathbb{Z}`-Lie algebra {forward}`RootPairing.ChevalleyLieAlgebra` $`c` on
 {forward_lean}`TauCeti.FullCartan Y ι` (sharing the full-Cartan carrier and generator-reduction
-axioms with `Matrix.FullShellLieAlgebra` without assuming coroots span or split off in $`Y`),
-together with its center
+axioms with
+{name (scope := "TauCeti.Algebra.Lie.NormTwoShell.FullCartan.Basic")}`Matrix.FullShellLieAlgebra`
+without assuming coroots span or split off in $`Y`), together with its center
 ({forward (full := RootPairing.ChevalleyLieAlgebra.mem_center_iff)}`mem_center_iff`,
 {forward (full := RootPairing.ChevalleyLieAlgebra.center_eq_map_iInf_ker)}`center_eq_map_iInf_ker`),
 root-free case
@@ -51,10 +53,10 @@ namespace RootPairing
 variable {ι X Y : Type*} [AddCommGroup X] [AddCommGroup Y]
 
 open Classical in
-/-- The {lean}`l`-th root coordinate of `⁅eᵢ, ⁅eⱼ, eₖ⁆⁆` for a candidate integer structure-constant
-table {lean}`N` on {lean}`P`: $`-\langle\alpha_i, \alpha_j\lor\rangle` at $`l = i` when
-$`\alpha_j + \alpha_k = 0`, $`N_{im} \cdot N_{jk}` when $`\alpha_m = \alpha_j + \alpha_k` and
-$`\alpha_l = \alpha_i + \alpha_m`, and $`0` otherwise. -/
+/-- The {lean}`l`-th root coordinate of $`[e_i, [e_j, e_k]]` for a candidate integer
+structure-constant table {lean}`N` on {lean}`P`: $`-\langle\alpha_i, \alpha_j\lor\rangle` at
+$`l = i` when $`\alpha_j + \alpha_k = 0`, $`N_{im} \cdot N_{jk}` when
+$`\alpha_m = \alpha_j + \alpha_k` and $`\alpha_l = \alpha_i + \alpha_m`, and $`0` otherwise. -/
 noncomputable def tripleRootCoeff (P : RootPairing ι ℤ X Y) (N : ι → ι → ℤ) (i j k l : ι) : ℤ :=
   (if P.root j + P.root k = 0 ∧ l = i then -P.pairing i j else 0) +
     P.rootSumElim j k fun m _ ↦ if P.root l = P.root i + P.root m then N i m * N j k else 0
@@ -121,12 +123,14 @@ theorem tripleRootCoeff_congr (P : RootPairing ι ℤ X Y) {N N' : ι → ι →
 variable [Finite ι]
 
 /-- *Chevalley integer structure constants* on a finite integral root pairing {lean}`P`: an
-extensional table `structConst : ι → ι → ℤ` vanishing outside root sums, skew-symmetric, having
-absolute value `P.chainBotCoeff i j + 1` on root sums, negated by root opposition, and satisfying
-the three-root Jacobi identities on coroot and root coordinates. -/
+extensional table {forward}`RootPairing.ChevalleyConstants.structConst` of type {lean}`ι → ι → ℤ`
+vanishing outside root sums, skew-symmetric, having absolute value
+$`\operatorname{chainBotCoeff}(i, j) + 1` (with {name}`RootPairing.chainBotCoeff` of {lean}`P`) on
+root sums, negated by root opposition, and satisfying the three-root Jacobi identities on coroot and
+root coordinates. -/
 @[ext]
 structure ChevalleyConstants (P : RootPairing ι ℤ X Y) where
-  /-- The integer coefficient $`N_{ij}` of $`e_k` in `⁅eᵢ, eⱼ⁆` when
+  /-- The integer coefficient $`N_{ij}` of $`e_k` in $`[e_i, e_j]` when
   $`\alpha_k = \alpha_i + \alpha_j`, else $`0`. -/
   structConst : ι → ι → ℤ
   /-- Non-root sums carry zero structure constant, leaving no unconstrained entries. -/
@@ -290,8 +294,9 @@ theorem linearMap_ext {N : Type*} [AddCommGroup N] {f g : ChevalleyLieAlgebra c 
   FullCartan.linearMap_ext hc hr
 
 open Classical in
-/-- The bracket `⁅eᵢ, eⱼ⁆` of two root vectors: $`H_{\alpha_i\lor}` when $`\alpha_i + \alpha_j = 0`,
-$`N_{ij} e_k` when $`\alpha_k = \alpha_i + \alpha_j`, and $`0` otherwise. -/
+/-- The bracket $`[e_i, e_j]` of two root vectors: $`H_{\alpha_i\lor}` when
+$`\alpha_i + \alpha_j = 0`, $`N_{ij} e_k` when $`\alpha_k = \alpha_i + \alpha_j`, and $`0`
+otherwise. -/
 noncomputable def rootBracket (i j : ι) : ChevalleyLieAlgebra c :=
   if P.root i + P.root j = 0 then cartan c (P.coroot i)
   else P.rootSumElim i j fun k _ ↦ c.structConst i j • root c k
@@ -355,8 +360,9 @@ theorem rootBracket_swap (i j : ι) : rootBracket c j i = -rootBracket c i j := 
     split_ifs <;> simp
 
 /-- The $`\mathbb{Z}`-bilinear bracket on {lean}`ChevalleyLieAlgebra c`, determined by
-`⁅H_y, H_z⁆ = 0`, `⁅H_y, eⱼ⁆ = ⟨αⱼ, y⟩ eⱼ`, `⁅eᵢ, H_z⁆ = -⟨αᵢ, z⟩ eᵢ`, and
-`⁅eᵢ, eⱼ⁆ = rootBracket c i j`. -/
+$`[H_y, H_z] = 0`, $`[H_y, e_j] = \langle\alpha_j, y\rangle e_j`,
+$`[e_i, H_z] = -\langle\alpha_i, z\rangle e_i`, and
+$`[e_i, e_j] = \operatorname{rootBracket}(c, i, j)`. -/
 noncomputable def bracketBilin :
     ChevalleyLieAlgebra c →ₗ[ℤ] ChevalleyLieAlgebra c →ₗ[ℤ] ChevalleyLieAlgebra c :=
   FullCartan.bracketBilin (fun i ↦ P.toLinearMap (P.root i)) (rootBracket c)

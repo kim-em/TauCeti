@@ -11,86 +11,101 @@ public import TauCeti.Algebra.Lie.GeneralLinear.Oscillator.Basic
 public import TauCeti.Algebra.Lie.GeneralLinear.Twist
 import Mathlib.RingTheory.MvPolynomial.EulerIdentity
 import TauCeti.Algebra.MvPolynomial.Coeff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Fock module of the dual pair `(U(p, q), U(r, s))`
+# The Fock module of the dual pair $`(U(p, q), U(r, s))`
 
-Let `I = I₊ ⊔ I₋` and `I' = I'₊ ⊔ I'₋` be finite sets of sizes `n = p + q` and `n' = r + s`, the
-blocks being recorded by sign functions `ε : I → Bool` and `ε' : I' → Bool` (`true` for the
-positive block). A pair `(a, c) ∈ I × I'` is *even* when `a` and `c` have the same sign, and *odd*
-otherwise (`TauCeti.IsEvenPair`). The **Fock module** of the pair is the polynomial ring
-`MvPolynomial (I × I') K` in the variables `z a c`, with the oscillator operators `R a c`, `L a c`
-of `TauCeti/Algebra/Lie/GeneralLinear/Oscillator/Basic.lean` for this parity: `R = z ·`,
-`L = ∂ / ∂ z` on even variables and `R = -∂ / ∂ z`, `L = z ·` on odd ones. It carries the two
-commuting actions
+Let $`I = I_+ \sqcup I_-` and $`I' = I'_+ \sqcup I'_-` be finite sets of sizes $`n = p + q` and
+$`n' = r + s`, the blocks being recorded by sign functions
+$`\varepsilon : I \to \operatorname{Bool}` and $`\varepsilon' : I' \to \operatorname{Bool}`
+({name}`true` for the positive block). A pair $`(a, c) \in I \times I'` is _even_ when $`a` and $`c`
+have the same sign, and _odd_ otherwise ({forward}`TauCeti.IsEvenPair`). The *Fock module* of the
+pair is the polynomial ring $`K[I \times I']` in the variables $`z(a, c)`, with the oscillator
+operators $`R(a, c)`, $`L(a, c)` of {module}`TauCeti.Algebra.Lie.GeneralLinear.Oscillator.Basic` for
+this parity: $`R = z \cdot`, $`L = \partial / \partial z` on even variables and
+$`R = -\partial / \partial z`, $`L = z \cdot` on odd ones. It carries the two commuting actions
 
-* `E a b ↦ ∑ c, R a c L b c + (n' / 2) δ a b` of `gl I` (`TauCeti.fockRowHom`), and
-* `E c d ↦ ∑ a, R a c L a d + (n / 2) δ c d` of `gl I'` (`TauCeti.fockColHom`),
+* $`E(a, b) \mapsto \sum_c R(a, c) L(b, c) + (n' / 2) \delta(a, b)` of $`\operatorname{gl}(I)`
+  ({forward}`TauCeti.fockRowHom`), and
+* $`E(c, d) \mapsto \sum_a R(a, c) L(a, d) + (n / 2) \delta(c, d)` of $`\operatorname{gl}(I')`
+  ({forward}`TauCeti.fockColHom`),
 
-which together form the action `TauCeti.fockHom` of `gl I × gl I'`. These are the derivatives
-of the oscillator representation of the double cover of `U(p, q) × U(r, s)` on its polynomial Fock
-vectors, normalised so that each matrix unit acts by a sum of products `R L` plus a half-integral
-multiple of the identity on the diagonal, with no further sign or shift. Both actions are the
-oscillator representation of `gl (I × I')` restricted along the embeddings `A ↦ A ⊗ 1`
-(`TauCeti.glBlockDiagonal`) and `B ↦ 1 ⊗ B` (`TauCeti.glOneKronecker`), which commute, and twisted
-by a multiple of the trace (`TauCeti.glTraceTwistHom`); these half-integral shifts are what give
-the vacuum its weight.
+which together form the action {forward}`TauCeti.fockHom` of $`gl I \times gl I'`. These are the
+derivatives of the oscillator representation of the double cover of $`U(p, q) \times U(r, s)` on its
+polynomial Fock vectors, normalised so that each matrix unit acts by a sum of products $`R L` plus a
+half-integral multiple of the identity on the diagonal, with no further sign or shift. Both actions
+are the oscillator representation of $`gl (I \times I')` restricted along the embeddings
+$`A \mapsto A \otimes 1` ({name}`TauCeti.glBlockDiagonal`) and $`B \mapsto 1 \otimes B`
+({name}`TauCeti.glOneKronecker`), which commute, and twisted by a multiple of the trace
+({name}`TauCeti.glTraceTwistHom`); these half-integral shifts are what give the vacuum its weight.
 
-The situation is symmetric: renaming `z a c` as `z c a` exchanges the two actions
-(`TauCeti.rename_swap_fockColHom`).
+The situation is symmetric: renaming $`z(a, c)` as $`z(c, a)` exchanges the two actions
+({forward}`TauCeti.rename_swap_fockColHom`).
 
-The compact Lie algebra `𝔨 = gl I₊ × gl I₋` is spanned by the matrix units `E a b` with
-`ε a = ε b`. These preserve the degree (`TauCeti.fockRowHom_single_mem_homogeneousSubmodule`),
-and the vacuum `1` is a weight vector for them, of weight `(r - s) / 2` on `I₊` and `(s - r) / 2`
-on `I₋` (`TauCeti.fockRowHom_single_self_one`); every monomial is a weight vector
-(`TauCeti.fockRowHom_single_self_monomial`). The noncompact part `𝔭` is spanned by the `E a b`
-with `ε a ≠ ε b`, and each of them is the sum of a degree-raising part, multiplication by the
-quadratic polynomial `TauCeti.fockRowRaise a b`, and a degree-lowering part, minus the second-order
-operator `TauCeti.fockRowLower a b` (`TauCeti.fockRowHom_single_of_ne`). The same holds for the
-columns. Since every monomial is a weight vector, the weight of a nonzero weight vector bounds its
-degree from below (`TauCeti.sum_abs_le_of_fockRowHom_single_self`).
+The compact Lie algebra $`\mathfrak{k} = gl I_+ \times gl I_-` is spanned by the matrix units
+$`E(a, b)` with $`\varepsilon a = \varepsilon b`. These preserve the degree
+({forward}`TauCeti.fockRowHom_single_mem_homogeneousSubmodule`), and the vacuum $`1` is a weight
+vector for them, of weight $`(r - s) / 2` on $`I_+` and $`(s - r) / 2` on $`I_-`
+({forward}`TauCeti.fockRowHom_single_self_one`); every monomial is a weight vector
+({forward}`TauCeti.fockRowHom_single_self_monomial`). The noncompact part $`\mathfrak{p}` is spanned
+by the $`E(a, b)` with $`\varepsilon a \ne \varepsilon b`, and each of them is the sum of a
+degree-raising part, multiplication by the quadratic polynomial
+{forward}`TauCeti.fockRowRaise` of $`a` and $`b`, and a degree-lowering part, minus the
+second-order operator {forward}`TauCeti.fockRowLower` of $`a` and $`b`
+({forward}`TauCeti.fockRowHom_single_of_ne`). The same holds for the columns. Since every
+monomial is a weight vector, the weight of a nonzero weight vector bounds its degree from below
+({forward}`TauCeti.sum_abs_le_of_fockRowHom_single_self`).
 
 ## Main definitions
 
-* `TauCeti.IsEvenPair ε ε'`: the even variables.
-* `TauCeti.fockRowHom`, `TauCeti.fockColHom`: the actions of `gl I` and `gl I'`.
-* `TauCeti.fockHom`: the joint action of `gl I × gl I'`.
-* `TauCeti.fockRowRaise`, `TauCeti.fockRowLower`, `TauCeti.fockColRaise`, `TauCeti.fockColLower`:
-  the degree-raising and degree-lowering components of the noncompact matrix units.
+* {forward_lean}`TauCeti.IsEvenPair ε ε'`: the even variables.
+* {forward}`TauCeti.fockRowHom`, {forward}`TauCeti.fockColHom`: the actions of
+  $`\operatorname{gl}(I)` and $`\operatorname{gl}(I')`.
+* {forward}`TauCeti.fockHom`: the joint action of $`gl I \times gl I'`.
+* {forward}`TauCeti.fockRowRaise`, {forward}`TauCeti.fockRowLower`, {forward}`TauCeti.fockColRaise`,
+  {forward}`TauCeti.fockColLower`: the degree-raising and degree-lowering components of the
+  noncompact matrix units.
 
 ## Main results
 
-* `TauCeti.fockRowHom_single`, `TauCeti.fockColHom_single`: the images of matrix units.
-* `TauCeti.commute_fockRowHom_fockColHom`: the two actions commute.
-* `TauCeti.fockRowHom_single_self_one`, `TauCeti.fockColHom_single_self_one`: the weight of the
-  vacuum.
-* `TauCeti.fockRowHom_single_self_monomial`, `TauCeti.fockColHom_single_self_monomial`: the
-  weights of monomials.
-* `TauCeti.fockRowHom_single_mem_homogeneousSubmodule`,
-  `TauCeti.fockColHom_single_mem_homogeneousSubmodule`: `𝔨` and `𝔨'` preserve the degree.
-* `TauCeti.fockRowHom_single_of_ne`, `TauCeti.fockColHom_single_of_ne`: the decomposition of the
-  noncompact matrix units into a degree-raising and a degree-lowering part.
-* `TauCeti.sum_abs_le_of_fockRowHom_single_self`, `TauCeti.sum_abs_le_of_fockColHom_single_self`:
-  a weight vector of degree `d` whose weight differs from that of the vacuum by `ν` has
-  `∑ |ν| ≤ d`; so a `K`-type of highest weight `μ` occurs only in degrees at least
-  `∑_{a ∈ I₊} |μ a - (r - s) / 2| + ∑_{a ∈ I₋} |μ a + (r - s) / 2|`.
-* `TauCeti.rename_swap_fockColHom`, `TauCeti.rename_swap_fockRowHom`: exchanging the two members
-  of the pair, by renaming `z a c` as `z c a`, exchanges the two actions.
+* {forward}`TauCeti.fockRowHom_single`, {forward}`TauCeti.fockColHom_single`: the images of matrix
+  units.
+* {forward}`TauCeti.commute_fockRowHom_fockColHom`: the two actions commute.
+* {forward}`TauCeti.fockRowHom_single_self_one`, {forward}`TauCeti.fockColHom_single_self_one`: the
+  weight of the vacuum.
+* {forward}`TauCeti.fockRowHom_single_self_monomial`,
+  {forward}`TauCeti.fockColHom_single_self_monomial`: the weights of monomials.
+* {forward}`TauCeti.fockRowHom_single_mem_homogeneousSubmodule`,
+  {forward}`TauCeti.fockColHom_single_mem_homogeneousSubmodule`: $`\mathfrak{k}` and
+  $`\mathfrak{k}'` preserve the degree.
+* {forward}`TauCeti.fockRowHom_single_of_ne`, {forward}`TauCeti.fockColHom_single_of_ne`: the
+  decomposition of the noncompact matrix units into a degree-raising and a degree-lowering part.
+* {forward}`TauCeti.sum_abs_le_of_fockRowHom_single_self`,
+  {forward}`TauCeti.sum_abs_le_of_fockColHom_single_self`: a weight vector of degree $`d` whose
+  weight differs from that of the vacuum by $`\nu` has $`\sum |\nu| \le d`; so a $`K`-type of
+  highest weight $`\mu` occurs only in degrees at least
+  $`\sum_{a \in I_+} |\mu a - (r - s) / 2| + \sum_{a \in I_-} |\mu a + (r - s) / 2|`.
+* {forward}`TauCeti.rename_swap_fockColHom`, {forward}`TauCeti.rename_swap_fockRowHom`: exchanging
+  the two members of the pair, by renaming $`z(a, c)` as $`z(c, a)`, exchanges the two actions.
 
 ## References
 
-* R. Howe, *Transcending classical invariant theory*, J. Amer. Math. Soc. 2 (1989), 535--552.
+* R. Howe, _Transcending classical invariant theory_, J. Amer. Math. Soc. 2 (1989), 535--552.
 * M. Kashiwara and M. Vergne, *On the Segal–Shale–Weil representations and harmonic
   polynomials*, Invent. Math. 44 (1978), 1--47.
-* The oscillator actions are adapted from `New.FockDualPair.oscRows` and
-  `New.FockDualPair.swap_oscRows_E`, the vacuum weights (`TauCeti.fockRowHom_single_self_one`)
-  from `New.FockDualPair.vacuumWeight`, and the degree-lowering operators
-  (`TauCeti.fockRowLower`, `TauCeti.fockColLower`) from `New.FockDualPair.fockLaplacian`, all in
-  `src/Lib/DiscreteSeries/Theta/FockDualPair.lean` of grh-lean
-  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), and the
-  oscillator operators from `New.Fock.raiseOp` and `New.Fock.lowerOp` in
-  `src/Lib/Weil/Fock/Basic.lean`; there the column action is the contragredient of the one here
-  and the pair carries a free global sign and free shifts.
+* The oscillator actions are adapted from the source's row oscillator action oscRows and
+  the source's lemma on its matrix units $`E`, the vacuum weights
+  ({forward}`TauCeti.fockRowHom_single_self_one`) from the source's definition vacuumWeight, and the
+  degree-lowering operators ({forward}`TauCeti.fockRowLower`, {forward}`TauCeti.fockColLower`) from
+  the source's definition fockLaplacian, all in the file
+  src/Lib/DiscreteSeries/Theta/FockDualPair.lean of grh-lean (https://github.com/lsernau/grh-lean,
+  Apache 2.0, Copyright 2026 Anthropic, PBC), and the oscillator operators from the source's raising
+  operator raiseOp and the source's lowering operator lowerOp in the file
+  src/Lib/Weil/Fock/Basic.lean; there the column action is the contragredient of the one here and
+  the pair carries a free global sign and free shifts.
 -/
 
 public section
@@ -105,7 +120,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable {I I' : Type*}
 
-/-- The variable `z a c` of the Fock module is *even* when `a` and `c` have the same sign. -/
+/-- The variable $`z(a, c)` of the Fock module is _even_ when $`a` and $`c` have the same sign. -/
 def IsEvenPair (ε : I → Bool) (ε' : I' → Bool) (x : I × I') : Prop :=
   ε x.1 = ε' x.2
 
@@ -116,33 +131,35 @@ theorem isEvenPair_iff {ε : I → Bool} {ε' : I' → Bool} {x : I × I'} :
 instance (ε : I → Bool) (ε' : I' → Bool) : DecidablePred (IsEvenPair ε ε') :=
   fun _ ↦ decidable_of_iff _ isEvenPair_iff.symm
 
-/-- The variables `z a c` and `z b c` have the same parity when `a` and `b` have the same sign. -/
+/-- The variables $`z(a, c)` and $`z(b, c)` have the same parity when {lean}`a` and {lean}`b` have
+the same sign. -/
 theorem isEvenPair_iff_of_eq {ε : I → Bool} {ε' : I' → Bool} {a b : I} (h : ε a = ε b) (c : I') :
     IsEvenPair ε ε' (a, c) ↔ IsEvenPair ε ε' (b, c) := by
   simp [isEvenPair_iff, h]
 
-/-- The variables `z a c` and `z a d` have the same parity when `c` and `d` have the same sign. -/
+/-- The variables $`z(a, c)` and $`z(a, d)` have the same parity when {lean}`c` and {lean}`d` have
+the same sign. -/
 theorem isEvenPair_iff_of_eq' {ε : I → Bool} {ε' : I' → Bool} {c d : I'} (h : ε' c = ε' d)
     (a : I) : IsEvenPair ε ε' (a, c) ↔ IsEvenPair ε ε' (a, d) := by
   simp [isEvenPair_iff, h]
 
-/-- The variables `z a c` and `z b c` have opposite parities when `a` and `b` have opposite
-signs. -/
+/-- The variables $`z(a, c)` and $`z(b, c)` have opposite parities when {lean}`a` and {lean}`b` have
+opposite signs. -/
 theorem not_isEvenPair_iff_of_ne {ε : I → Bool} {ε' : I' → Bool} {a b : I} (h : ε a ≠ ε b)
     (c : I') : ¬(IsEvenPair ε ε' (a, c) ↔ IsEvenPair ε ε' (b, c)) := by
   simp only [isEvenPair_iff]
   revert h
   cases ε a <;> cases ε b <;> cases ε' c <;> simp
 
-/-- The variables `z a c` and `z a d` have opposite parities when `c` and `d` have opposite
-signs. -/
+/-- The variables $`z(a, c)` and $`z(a, d)` have opposite parities when {lean}`c` and {lean}`d` have
+opposite signs. -/
 theorem not_isEvenPair_iff_of_ne' {ε : I → Bool} {ε' : I' → Bool} {c d : I'} (h : ε' c ≠ ε' d)
     (a : I) : ¬(IsEvenPair ε ε' (a, c) ↔ IsEvenPair ε ε' (a, d)) := by
   simp only [isEvenPair_iff]
   revert h
   cases ε' c <;> cases ε' d <;> cases ε a <;> simp
 
-/-- Renaming `z a c` as `z c a` preserves the parity of the variables. -/
+/-- Renaming $`z(a, c)` as $`z(c, a)` preserves the parity of the variables. -/
 @[simp]
 theorem isEvenPair_swap {ε : I → Bool} {ε' : I' → Bool} (x : I × I') :
     IsEvenPair ε' ε x.swap ↔ IsEvenPair ε ε' x := by
@@ -154,27 +171,29 @@ section RaiseLower
 
 variable (K : Type*) [CommRing K] (ε : I → Bool) (ε' : I' → Bool)
 
-/-- The degree-raising component of the noncompact matrix unit `E a b` of the rows
-(`ε a ≠ ε b`): the quadratic polynomial `∑ z a c z b c` over the columns `c` of the sign of `a`,
-by which it multiplies. -/
+/-- The degree-raising component of the noncompact matrix unit $`E(a, b)` of the rows
+({lean}`ε a ≠ ε b`): the quadratic polynomial $`\sum z(a, c) z(b, c)` over the columns $`c` of the
+sign of {lean}`a`, by which it multiplies. -/
 noncomputable def fockRowRaise [Fintype I'] (a b : I) : MvPolynomial (I × I') K :=
   ∑ c with ε a = ε' c, X (a, c) * X (b, c)
 
-/-- The degree-lowering component of the noncompact matrix unit `E a b` of the rows
-(`ε a ≠ ε b`), up to sign: the operator `∑ ∂ ∂ / ∂ z a c ∂ z b c` over the columns `c` of the
-sign of `b`. -/
+/-- The degree-lowering component of the noncompact matrix unit $`E(a, b)` of the rows
+({lean}`ε a ≠ ε b`), up to sign: the operator
+$`\sum \partial \partial / \partial z(a, c) \partial z(b, c)` over the columns $`c` of the sign of
+{lean}`b`. -/
 noncomputable def fockRowLower [Fintype I'] (a b : I) : Module.End K (MvPolynomial (I × I') K) :=
   ∑ c with ε a ≠ ε' c, (pderiv (a, c)).toLinearMap * (pderiv (b, c)).toLinearMap
 
-/-- The degree-raising component of the noncompact matrix unit `E c d` of the columns
-(`ε' c ≠ ε' d`): the quadratic polynomial `∑ z a c z a d` over the rows `a` of the sign of `c`,
-by which it multiplies. -/
+/-- The degree-raising component of the noncompact matrix unit $`E(c, d)` of the columns
+({lean}`ε' c ≠ ε' d`): the quadratic polynomial $`\sum z(a, c) z(a, d)` over the rows $`a` of the
+sign of {lean}`c`, by which it multiplies. -/
 noncomputable def fockColRaise [Fintype I] (c d : I') : MvPolynomial (I × I') K :=
   ∑ a with ε a = ε' c, X (a, c) * X (a, d)
 
-/-- The degree-lowering component of the noncompact matrix unit `E c d` of the columns
-(`ε' c ≠ ε' d`), up to sign: the operator `∑ ∂ ∂ / ∂ z a c ∂ z a d` over the rows `a` of the sign
-of `d`. -/
+/-- The degree-lowering component of the noncompact matrix unit $`E(c, d)` of the columns
+({lean}`ε' c ≠ ε' d`), up to sign: the operator
+$`\sum \partial \partial / \partial z(a, c) \partial z(a, d)` over the rows $`a` of the sign of
+{lean}`d`. -/
 noncomputable def fockColLower [Fintype I] (c d : I') : Module.End K (MvPolynomial (I × I') K) :=
   ∑ a with ε a ≠ ε' c, (pderiv (a, c)).toLinearMap * (pderiv (a, d)).toLinearMap
 
@@ -237,22 +256,24 @@ variable (K : Type*) [Field K] [Fintype I] [DecidableEq I] [Fintype I'] [Decidab
 
 /-! ### The two actions -/
 
-/-- **The action of `gl I` on the Fock module**: the matrix unit `E a b` acts by
-`∑ c, R a c L b c + (n' / 2) δ a b`, where `n'` is the number of elements of `I'`. -/
+/-- *The action of $`\operatorname{gl}(I)` on the Fock module*: the matrix unit $`E(a, b)` acts by
+$`\sum_c R(a, c) L(b, c) + (n' / 2) \delta(a, b)`, where $`n'` is the number of elements of
+{lean}`I'`. -/
 noncomputable def fockRowHom : Matrix I I K →ₗ⁅K⁆ Module.End K (MvPolynomial (I × I') K) :=
   glTraceTwistHom ((oscillatorHom K (IsEvenPair ε ε')).comp (glBlockDiagonal K I I'))
     (Fintype.card I' / 2)
 
-/-- **The action of `gl I'` on the Fock module**: the matrix unit `E c d` acts by
-`∑ a, R a c L a d + (n / 2) δ c d`, where `n` is the number of elements of `I`. -/
+/-- *The action of $`\operatorname{gl}(I')` on the Fock module*: the matrix unit $`E(c, d)` acts by
+$`\sum_a R(a, c) L(a, d) + (n / 2) \delta(c, d)`, where $`n` is the number of elements of {lean}`I`.
+-/
 noncomputable def fockColHom : Matrix I' I' K →ₗ⁅K⁆ Module.End K (MvPolynomial (I × I') K) :=
   glTraceTwistHom ((oscillatorHom K (IsEvenPair ε ε')).comp (glOneKronecker K I I'))
     (Fintype.card I / 2)
 
 variable {K ε ε'}
 
-/-- The matrix unit `E a b` of `gl I` acts on the Fock module by
-`∑ c, R a c L b c + (n' / 2) δ a b`. -/
+/-- The matrix unit $`E(a, b)` of $`\operatorname{gl}(I)` acts on the Fock module by
+$`\sum_c R(a, c) L(b, c) + (n' / 2) \delta(a, b)`. -/
 theorem fockRowHom_single (a b : I) :
     fockRowHom K ε ε' (single a b 1) =
       ∑ c : I', oscRaise K (IsEvenPair ε ε') (a, c) * oscLower K (IsEvenPair ε ε') (b, c) +
@@ -263,8 +284,8 @@ theorem fockRowHom_single (a b : I) :
   · simp [hab]
   · simp [hab]
 
-/-- The matrix unit `E c d` of `gl I'` acts on the Fock module by
-`∑ a, R a c L a d + (n / 2) δ c d`. -/
+/-- The matrix unit $`E(c, d)` of $`\operatorname{gl}(I')` acts on the Fock module by
+$`\sum_a R(a, c) L(a, d) + (n / 2) \delta(c, d)`. -/
 theorem fockColHom_single (c d : I') :
     fockColHom K ε ε' (single c d 1) =
       ∑ a : I, oscRaise K (IsEvenPair ε ε') (a, c) * oscLower K (IsEvenPair ε ε') (a, d) +
@@ -275,21 +296,24 @@ theorem fockColHom_single (c d : I') :
   · simp [hcd]
   · simp [hcd]
 
-/-- The Fock row action is the oscillator action of `A ⊗ 1`, shifted by `(|I'| / 2) tr A`. -/
+/-- The Fock row action is the oscillator action of $`A \otimes 1`, shifted by
+$`(|I'| / 2) \operatorname{tr} A`. -/
 theorem fockRowHom_apply (A : Matrix I I K) :
     fockRowHom K ε ε' A = oscillatorHom K (IsEvenPair ε ε') (A ⊗ₖ (1 : Matrix I' I' K)) +
       ((Fintype.card I' / 2 : K) * A.trace) • 1 := by
   rw [fockRowHom, glTraceTwistHom_apply, LieHom.comp_apply, glBlockDiagonal_apply_eq_kronecker]
 
-/-- The Fock column action is the oscillator action of `1 ⊗ B`, shifted by `(|I| / 2) tr B`. -/
+/-- The Fock column action is the oscillator action of $`1 \otimes B`, shifted by
+$`(|I| / 2) \operatorname{tr} B`.
+-/
 theorem fockColHom_apply (B : Matrix I' I' K) :
     fockColHom K ε ε' B = oscillatorHom K (IsEvenPair ε ε') ((1 : Matrix I I K) ⊗ₖ B) +
       ((Fintype.card I / 2 : K) * B.trace) • 1 := by
   rw [fockColHom, glTraceTwistHom_apply, LieHom.comp_apply, glOneKronecker_apply]
 
-/-- **The actions of `gl I` and `gl I'` on the Fock module commute.** Both come from the
-oscillator representation of `gl (I × I')`, along the embeddings `A ↦ A ⊗ 1` and `B ↦ 1 ⊗ B`,
-whose images commute. -/
+/-- *The actions of $`\operatorname{gl}(I)` and $`\operatorname{gl}(I')` on the Fock module
+commute.* Both come from the oscillator representation of $`gl (I \times I')`, along the embeddings
+$`A \mapsto A \otimes 1` and $`B \mapsto 1 \otimes B`, whose images commute. -/
 theorem commute_fockRowHom_fockColHom (A : Matrix I I K) (B : Matrix I' I' K) :
     Commute (fockRowHom K ε ε' A) (fockColHom K ε ε' B) := by
   have h' : Commute (oscillatorHom K (IsEvenPair ε ε') (glBlockDiagonal K I I' A))
@@ -302,9 +326,10 @@ theorem commute_fockRowHom_fockColHom (A : Matrix I I K) (B : Matrix I' I' K) :
 
 /-! ### Exchanging the two members of the pair -/
 
-/-- **Exchanging the two members of the pair, columns to rows.** Renaming each variable `z a c`
-as `z c a` carries the action of `gl I'` on the Fock module of `(ε, ε')` to the action of `gl I'`
-on the rows of the Fock module of `(ε', ε)`. -/
+/-- *Exchanging the two members of the pair, columns to rows.* Renaming each variable $`z(a, c)` as
+$`z(c, a)` carries the action of $`\operatorname{gl}(I')` on the Fock module of
+$`(\varepsilon, \varepsilon')` to the action of $`\operatorname{gl}(I')` on the rows of the Fock
+module of $`(\varepsilon', \varepsilon)`. -/
 theorem rename_swap_fockColHom (B : Matrix I' I' K) (P : MvPolynomial (I × I') K) :
     rename Prod.swap (fockColHom K ε ε' B P) = fockRowHom K ε' ε B (rename Prod.swap P) := by
   induction B using Matrix.induction_on' with
@@ -321,9 +346,10 @@ theorem rename_swap_fockColHom (B : Matrix I' I' K) (P : MvPolynomial (I × I') 
         (fun _ _ hij ↦ Prod.swap_injective hij), Prod.swap_prod_mk]
     split_ifs <;> simp
 
-/-- **Exchanging the two members of the pair, rows to columns.** Renaming each variable `z a c`
-as `z c a` carries the action of `gl I` on the Fock module of `(ε, ε')` to the action of `gl I`
-on the columns of the Fock module of `(ε', ε)`. -/
+/-- *Exchanging the two members of the pair, rows to columns.* Renaming each variable $`z(a, c)` as
+$`z(c, a)` carries the action of $`\operatorname{gl}(I)` on the Fock module of
+$`(\varepsilon, \varepsilon')` to the action of $`\operatorname{gl}(I)` on the columns of the Fock
+module of $`(\varepsilon', \varepsilon)`. -/
 theorem rename_swap_fockRowHom (A : Matrix I I K) (P : MvPolynomial (I × I') K) :
     rename Prod.swap (fockRowHom K ε ε' A P) = fockColHom K ε' ε A (rename Prod.swap P) := by
   -- Apply `TauCeti.rename_swap_fockColHom` to the exchanged pair; renaming twice is the identity.
@@ -333,9 +359,9 @@ theorem rename_swap_fockRowHom (A : Matrix I I K) (P : MvPolynomial (I × I') K)
 
 /-! ### The compact parts: weights and degrees -/
 
-/-- **The weight of the vacuum for the rows.** The diagonal matrix unit `E a a` multiplies `1`
-by half the number of columns of the sign of `a` minus half the number of the other sign: by
-`(r - s) / 2` for `a ∈ I₊` and by `(s - r) / 2` for `a ∈ I₋`. -/
+/-- *The weight of the vacuum for the rows.* The diagonal matrix unit $`E(a, a)` multiplies $`1`
+by half the number of columns of the sign of {lean}`a` minus half the number of the other sign: by
+$`(r - s) / 2` for $`a \in I_+` and by $`(s - r) / 2` for $`a \in I_-`. -/
 theorem fockRowHom_single_self_one [NeZero (2 : K)] (a : I) :
     fockRowHom K ε ε' (single a a 1) 1 =
       (((#{c | ε a = ε' c} : K) - #{c | ε a ≠ ε' c}) / 2) • 1 := by
@@ -356,7 +382,7 @@ theorem fockRowHom_single_self_one [NeZero (2 : K)] (a : I) :
   field_simp
   ring
 
-/-- **The vacuum is killed by the compact off-diagonal matrix units of the rows.** -/
+/-- *The vacuum is killed by the compact off-diagonal matrix units of the rows.* -/
 theorem fockRowHom_single_one_of_ne {a b : I} (hab : a ≠ b) (h : ε a = ε b) :
     fockRowHom K ε ε' (single a b 1) 1 = 0 := by
   rw [fockRowHom_single]
@@ -364,9 +390,9 @@ theorem fockRowHom_single_one_of_ne {a b : I} (hab : a ≠ b) (h : ε a = ε b) 
   exact sum_eq_zero fun c _ ↦ oscRaise_mul_oscLower_one_of_ne (by simp [hab])
     (isEvenPair_iff_of_eq h c)
 
-/-- **Monomials are weight vectors for the rows.** The diagonal matrix unit `E a a` multiplies a
-monomial `z ^ m` by `n' / 2 + ∑ c, ±m a c`, where an odd variable contributes
-`-(m a c + 1)` in place of `m a c`. -/
+/-- *Monomials are weight vectors for the rows.* The diagonal matrix unit $`E(a, a)` multiplies a
+monomial $`z^m` by $`n' / 2 + \sum_c \pm m(a, c)`, where an odd variable contributes
+$`-(m(a, c) + 1)` in place of $`m(a, c)`. -/
 theorem fockRowHom_single_self_monomial (a : I) (m : I × I' →₀ ℕ) (r : K) :
     fockRowHom K ε ε' (single a a 1) (monomial m r) =
       ((Fintype.card I' / 2 : K) +
@@ -377,7 +403,7 @@ theorem fockRowHom_single_self_monomial (a : I) (m : I × I' →₀ ℕ) (r : K)
     add_smul, sum_smul]
   rw [add_comm]
 
-/-- **The compact matrix units of the rows preserve the degree.** -/
+/-- *The compact matrix units of the rows preserve the degree.* -/
 theorem fockRowHom_single_mem_homogeneousSubmodule {a b : I} (h : ε a = ε b) {d : ℕ}
     {P : MvPolynomial (I × I') K} (hP : P ∈ homogeneousSubmodule (I × I') K d) :
     fockRowHom K ε ε' (single a b 1) P ∈ homogeneousSubmodule (I × I') K d := by
@@ -388,9 +414,9 @@ theorem fockRowHom_single_mem_homogeneousSubmodule {a b : I} (h : ε a = ε b) {
   · exact Submodule.smul_mem _ _ hP
   · exact zero_mem _
 
-/-- **The weight of the vacuum for the columns.** The diagonal matrix unit `E c c` multiplies
-`1` by half the number of rows of the sign of `c` minus half the number of the other sign: by
-`(p - q) / 2` for `c ∈ I'₊` and by `(q - p) / 2` for `c ∈ I'₋`. -/
+/-- *The weight of the vacuum for the columns.* The diagonal matrix unit $`E(c, c)` multiplies
+$`1` by half the number of rows of the sign of {lean}`c` minus half the number of the other sign: by
+$`(p - q) / 2` for $`c \in I'_+` and by $`(q - p) / 2` for $`c \in I'_-`. -/
 theorem fockColHom_single_self_one [NeZero (2 : K)] (c : I') :
     fockColHom K ε ε' (single c c 1) 1 =
       (((#{a | ε a = ε' c} : K) - #{a | ε a ≠ ε' c}) / 2) • 1 := by
@@ -399,7 +425,7 @@ theorem fockColHom_single_self_one [NeZero (2 : K)] (c : I') :
   rw [rename_swap_fockColHom, map_one, fockRowHom_single_self_one, map_smul, map_one]
   simp_rw [@eq_comm _ (ε' c), @ne_comm _ (ε' c)]
 
-/-- **The vacuum is killed by the compact off-diagonal matrix units of the columns.** -/
+/-- *The vacuum is killed by the compact off-diagonal matrix units of the columns.* -/
 theorem fockColHom_single_one_of_ne {c d : I'} (hcd : c ≠ d) (h : ε' c = ε' d) :
     fockColHom K ε ε' (single c d 1) 1 = 0 := by
   rw [fockColHom_single]
@@ -407,9 +433,9 @@ theorem fockColHom_single_one_of_ne {c d : I'} (hcd : c ≠ d) (h : ε' c = ε' 
   exact sum_eq_zero fun a _ ↦ oscRaise_mul_oscLower_one_of_ne (by simp [hcd])
     (isEvenPair_iff_of_eq' h a)
 
-/-- **Monomials are weight vectors for the columns.** The diagonal matrix unit `E c c` multiplies
-a monomial `z ^ m` by `n / 2 + ∑ a, ±m a c`, where an odd variable contributes `-(m a c + 1)` in
-place of `m a c`. -/
+/-- *Monomials are weight vectors for the columns.* The diagonal matrix unit $`E(c, c)` multiplies a
+monomial $`z^m` by $`n / 2 + \sum_a \pm m(a, c)`, where an odd variable contributes
+$`-(m(a, c) + 1)` in place of $`m(a, c)`. -/
 theorem fockColHom_single_self_monomial (c : I') (m : I × I' →₀ ℕ) (r : K) :
     fockColHom K ε ε' (single c c 1) (monomial m r) =
       ((Fintype.card I / 2 : K) +
@@ -420,7 +446,7 @@ theorem fockColHom_single_self_monomial (c : I') (m : I × I' →₀ ℕ) (r : K
     add_smul, sum_smul]
   rw [add_comm]
 
-/-- **The compact matrix units of the columns preserve the degree.** -/
+/-- *The compact matrix units of the columns preserve the degree.* -/
 theorem fockColHom_single_mem_homogeneousSubmodule {c d : I'} (h : ε' c = ε' d) {e : ℕ}
     {P : MvPolynomial (I × I') K} (hP : P ∈ homogeneousSubmodule (I × I') K e) :
     fockColHom K ε ε' (single c d 1) P ∈ homogeneousSubmodule (I × I') K e := by
@@ -433,10 +459,11 @@ theorem fockColHom_single_mem_homogeneousSubmodule {c d : I'} (h : ε' c = ε' d
 
 /-! ### Weights bound the degree -/
 
-/-- **Weights bound the degree, for the rows.** Let `P ≠ 0` be homogeneous of degree `d` and a
-weight vector for the diagonal matrix units of `gl I`, of weight `ν a` relative to the weight of
-the vacuum. Then `∑ |ν a| ≤ d`. So a `K`-type of highest weight `μ` occurs only in degrees at
-least `∑_{a ∈ I₊} |μ a - (r - s) / 2| + ∑_{a ∈ I₋} |μ a + (r - s) / 2|`. -/
+/-- *Weights bound the degree, for the rows.* Let $`P \ne 0` be homogeneous of degree {lean}`d` and
+a weight vector for the diagonal matrix units of $`\operatorname{gl}(I)`, of weight $`\nu a`
+relative to the weight of the vacuum. Then {lean}`∑ a, |ν a| ≤ d`. So a {lean}`K`-type of highest
+weight $`\mu` occurs only in degrees at least
+$`\sum_{a \in I_+} |\mu a - (r - s) / 2| + \sum_{a \in I_-} |\mu a + (r - s) / 2|`. -/
 theorem sum_abs_le_of_fockRowHom_single_self [CharZero K] {d : ℕ} {P : MvPolynomial (I × I') K}
     (hP : P ∈ homogeneousSubmodule (I × I') K d) (hP₀ : P ≠ 0) (ν : I → ℤ)
     (hν : ∀ a, fockRowHom K ε ε' (single a a 1) P =
@@ -477,9 +504,9 @@ theorem sum_abs_le_of_fockRowHom_single_self [CharZero K] {d : ℕ} {P : MvPolyn
   calc ∑ a, |ν a| ≤ ∑ a, ∑ c, (m (a, c) : ℤ) := sum_le_sum fun a _ ↦ h_le a
     _ = d := by exact_mod_cast h_deg
 
-/-- **Weights bound the degree, for the columns.** Let `P ≠ 0` be homogeneous of degree `d` and
-a weight vector for the diagonal matrix units of `gl I'`, of weight `ν c` relative to the weight
-of the vacuum. Then `∑ |ν c| ≤ d`. -/
+/-- *Weights bound the degree, for the columns.* Let $`P \ne 0` be homogeneous of degree {lean}`d`
+and a weight vector for the diagonal matrix units of $`\operatorname{gl}(I')`, of weight $`\nu c`
+relative to the weight of the vacuum. Then {lean}`∑ c, |ν c| ≤ d`. -/
 theorem sum_abs_le_of_fockColHom_single_self [CharZero K] {d : ℕ} {P : MvPolynomial (I × I') K}
     (hP : P ∈ homogeneousSubmodule (I × I') K d) (hP₀ : P ≠ 0) (ν : I' → ℤ)
     (hν : ∀ c, fockColHom K ε ε' (single c c 1) P =
@@ -494,9 +521,9 @@ theorem sum_abs_le_of_fockColHom_single_self [CharZero K] {d : ℕ} {P : MvPolyn
 
 /-! ### The noncompact parts -/
 
-/-- **The noncompact matrix units of the rows split into a degree-raising and a degree-lowering
-part.** For `ε a ≠ ε b`, `E a b` acts by multiplication by `TauCeti.fockRowRaise a b` minus
-`TauCeti.fockRowLower a b`. -/
+/-- *The noncompact matrix units of the rows split into a degree-raising and a degree-lowering
+part.* For {lean}`ε a ≠ ε b`, $`E(a, b)` acts by multiplication by {forward}`TauCeti.fockRowRaise`
+of $`a` and $`b` minus {forward}`TauCeti.fockRowLower` of $`a` and $`b`. -/
 theorem fockRowHom_single_of_ne {a b : I} (h : ε a ≠ ε b) (P : MvPolynomial (I × I') K) :
     fockRowHom K ε ε' (single a b 1) P =
       fockRowRaise K ε ε' a b * P - fockRowLower K ε ε' a b P := by
@@ -509,9 +536,9 @@ theorem fockRowHom_single_of_ne {a b : I} (h : ε a ≠ ε b) (P : MvPolynomial 
   rw [oscRaise_mul_oscLower_of_not_iff (not_isEvenPair_iff_of_ne h c)]
   simp [isEvenPair_iff]
 
-/-- **The noncompact matrix units of the columns split into a degree-raising and a
-degree-lowering part.** For `ε' c ≠ ε' d`, `E c d` acts by multiplication by
-`TauCeti.fockColRaise c d` minus `TauCeti.fockColLower c d`. -/
+/-- *The noncompact matrix units of the columns split into a degree-raising and a
+degree-lowering part.* For {lean}`ε' c ≠ ε' d`, $`E(c, d)` acts by multiplication by
+{lean}`TauCeti.fockColRaise K ε ε' c d` minus {lean}`TauCeti.fockColLower K ε ε' c d`. -/
 theorem fockColHom_single_of_ne {c d : I'} (h : ε' c ≠ ε' d) (P : MvPolynomial (I × I') K) :
     fockColHom K ε ε' (single c d 1) P =
       fockColRaise K ε ε' c d * P - fockColLower K ε ε' c d P := by
@@ -525,8 +552,8 @@ theorem fockColHom_single_of_ne {c d : I'} (h : ε' c ≠ ε' d) (P : MvPolynomi
   simp [isEvenPair_iff]
 
 variable (K ε ε') in
-/-- **The action of `gl I × gl I'` on the Fock module**: `(A, B)` acts by the sum of the two
-commuting actions `TauCeti.fockRowHom` and `TauCeti.fockColHom`. -/
+/-- *The action of $`gl I \times gl I'` on the Fock module*: $`(A, B)` acts by the sum of the two
+commuting actions {name}`TauCeti.fockRowHom` and {name}`TauCeti.fockColHom`. -/
 noncomputable def fockHom :
     Matrix I I K × Matrix I' I' K →ₗ⁅K⁆ Module.End K (MvPolynomial (I × I') K) where
   __ := (fockRowHom K ε ε').toLinearMap.coprod (fockColHom K ε ε').toLinearMap

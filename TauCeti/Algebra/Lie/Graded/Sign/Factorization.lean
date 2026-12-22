@@ -11,6 +11,8 @@ public import TauCeti.Algebra.Lie.Graded.Sign
 import TauCeti.Data.SignType.Finite
 import TauCeti.GroupTheory.GroupExtension.Factorization
 
+set_option doc.verso true
+
 /-!
 # Sign factorization at finite degree
 
@@ -21,14 +23,18 @@ factorization through each central truncation kernel, where the group law is add
 of the logarithms. The grading may consist of submodules over any commutative ring with
 compatible rational scalars, while the BCH group law uses the rational scalars.
 
-This is the finite-order factorization of T. Bridgeland, *Scattering diagrams, Hall algebras
-and stability conditions*, §3.2 ([arXiv:1603.00416v4](https://arxiv.org/abs/1603.00416v4)).
-Adapted from `Mei/Algebra/Lie/BCH/Sign/Basic.lean` in
-[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
-The sign-factor naturality lemmas are adapted from `Mei/Algebra/Lie/BCH/Sign/Map.lean` in the
-same repository at commit `89e818a8131530bb5a695081c1a5b01653ff6fea` (Apache 2.0).
-Original copyright (c) 2026 Mei contributors. Original author of the map lemmas: Codex.
+This is the finite-order factorization of T. Bridgeland, *Scattering diagrams, Hall algebras and
+stability conditions*, §3.2 ([arXiv:1603.00416v4](https://arxiv.org/abs/1603.00416v4)). Adapted from
+[Mei/Algebra/Lie/BCH/Sign/Basic.lean](https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Algebra/Lie/BCH/Sign/Basic.lean)
+in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0). The sign-factor naturality
+lemmas are adapted from
+[Mei/Algebra/Lie/BCH/Sign/Map.lean](https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8131530bb5a695081c1a5b01653ff6fea/Mei/Algebra/Lie/BCH/Sign/Map.lean)
+in the same repository at commit [89e818a8131530bb5a695081c1a5b01653ff6fea][Mei-89e818a] (Apache
+2.0). Original copyright (c) 2026 Mei contributors. Original author of the map lemmas: Codex.
+
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
+[Mei-89e818a]: https://github.com/yuma-mizuno-lean/Mei/tree/89e818a8131530bb5a695081c1a5b01653ff6fea
 -/
 
 public section
@@ -45,8 +51,8 @@ variable {N R L A : Type*} [AddCommMonoid N] [DecidableEq N] [CommRing R] [SMul 
   (d : PositiveDegrees N) (ℒ : N → Submodule R L) [GradedLieAlgebra ℒ] [IsPositiveGrading d ℒ]
   (θ : N →+ A)
 
-/-- The subgroup at order `k` whose logarithms are supported in degrees of sign `s`. The BCH
-multiplication uses rational scalars, so the sign subalgebra is viewed as a rational Lie
+/-- The subgroup at order {lean}`k` whose logarithms are supported in degrees of sign {lean}`s`. The
+BCH multiplication uses rational scalars, so the sign subalgebra is viewed as a rational Lie
 subalgebra, the range of its inclusion with restricted scalars. -/
 noncomputable def truncatedSignSubgroup (k : ℕ) (s : SignType) :
     Subgroup (BCHGroup (d.truncatedLie ℒ k)) :=
@@ -179,8 +185,8 @@ theorem signFactorizationEquiv_apply (k : ℕ) (a : ∀ s, d.truncatedSignSubgro
     d.signFactorizationEquiv ℒ θ k a =
       (a .pos : BCHGroup (d.truncatedLie ℒ k)) * a .zero * a .neg := (rfl)
 
-/-- An element in the sign-`s` subgroup has itself as its `s`-factor and identity factors at
-the other signs. -/
+/-- An element in the sign-{lean}`s` subgroup has itself as its {lean}`s`-factor and identity
+factors at the other signs. -/
 theorem signFactorizationEquiv_symm_of_mem {k : ℕ} {s : SignType}
     {a : BCHGroup (d.truncatedLie ℒ k)} (ha : a ∈ d.truncatedSignSubgroup ℒ θ k s)
     (t : SignType) :

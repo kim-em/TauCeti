@@ -8,13 +8,15 @@ module
 public import TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.WeylSquare
 public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.PointsFunctor
 
+set_option doc.verso true
+
 /-!
 # Squares of the pinned rank-one words in the characteristic-three G₂ carrier
 
-At every unit `u`, the word `nᵢ(u) = xᵢ(u) x₋ᵢ(-u⁻¹) xᵢ(u)` in the short-root
-carrier generated over `𝔽₃` squares to the simple-coroot value `αᵢ∨(-1)`.
+At every unit $`u`, the word $`n_i(u) = x_i(u) x_{-i}(-u^{-1}) x_i(u)` in the short-root
+carrier generated over $`\mathbb{F}_3` squares to the simple-coroot value $`\alpha_i\lor(-1)`.
 This supplies the rank-one square relation for the numbered root subgroups over
-every commutative `𝔽₃`-algebra.
+every commutative $`\mathbb{F}_3`-algebra.
 
 The proof transfers the integral identity through the faithful matrix realizations.
 It does not identify the carrier generated over the prime field with the base change
@@ -22,15 +24,15 @@ of the integral toral closure, nor with an independently constructed pinned grou
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
-* R. W. Carter, *Simple Groups of Lie Type*, §6.4.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
+* R. W. Carter, _Simple Groups of Lie Type_, §6.4.
 -/
 
 public section
 
 namespace TauCeti.G2ShortRoot.PrimeField
 
-/-- The square of the pinned rank-one word is the simple-coroot value at `-1`,
+/-- The square of the pinned rank-one word is the simple-coroot value at $`-1`,
 also over nonreduced coefficient algebras. -/
 @[simp↓]
 theorem rootSubgroupPoints_weylWord_sq (i : Fin 2) (A : Type*) [CommRing A]

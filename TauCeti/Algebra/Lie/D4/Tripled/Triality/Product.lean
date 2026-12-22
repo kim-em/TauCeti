@@ -10,60 +10,63 @@ public import TauCeti.Algebra.Lie.D4.Tripled.GroupScheme
 public import TauCeti.Algebra.Lie.D4.Tripled.TrilinearForm
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.ConstantMultiplication
 public import TauCeti.LinearAlgebra.Matrix.PartialMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The triality product on the tripled type-D₄ module
 
-The three eight-dimensional blocks `8_v`, `8_s`, `8_c` of the tripled type-`D₄` module carry the
-triality trilinear form `TauCeti.D4Tripled.trialityCoefficient`. Reading its third argument
-through the pairing of each weight vector `e_a` with the weight vector `e_{a*}` of the opposite
-weight, with the signs `TauCeti.D4Tripled.pairingSign`, turns the symmetrized form into a
-commutative bilinear product on the whole twenty-four-dimensional module:
+The three eight-dimensional blocks $`8_v`, $`8_s`, $`8_c` of the tripled type-$`D_4` module carry
+the triality trilinear form {name}`TauCeti.D4Tripled.trialityCoefficient`. Reading its third
+argument through the pairing of each weight vector $`e_a` with the weight vector $`e_{a^*}` of the
+opposite weight, with the signs {forward}`TauCeti.D4Tripled.pairingSign`, turns the symmetrized form
+into a commutative bilinear product on the whole twenty-four-dimensional module:
 
-```text
+```
 e_k * e_j = ∑ᵢ ε(i) t(k, j, i*) eᵢ,
 ```
 
-where `t` is the triality coefficient extended symmetrically to all orderings of the three blocks
-and `ε` is `pairingSign`. The product of two vectors from different blocks lies in the third block,
-the product of two vectors of one block vanishes
-(`TauCeti.D4Tripled.symmetricTrialityCoefficient_eq_zero_of_d4TripledSummand_eq`), and every
-structure constant is `-1`, `0` or `1`.
+where $`t` is the triality coefficient extended symmetrically to all orderings of the three blocks
+and $`\varepsilon` is {forward (full := TauCeti.D4Tripled.pairingSign)}`pairingSign`. The product of
+two vectors from different blocks lies in the third block, the product of two vectors of one block
+vanishes ({forward}`TauCeti.D4Tripled.symmetricTrialityCoefficient_eq_zero_of_d4TripledSummand_eq`),
+and every structure constant is $`-1`, $`0` or $`1`.
 
-The main result is that the tripled carrier `TauCeti.D4Tripled.groupScheme` preserves this product,
-as a group scheme: every matrix-valued point over every commutative ring is multiplicative for it.
-It suffices to check the generators. A numbered root subgroup has points `1 + uX` with `X` a raising
-or lowering matrix, and `X` is a derivation of the product whose second-order terms vanish; a
-weight-torus point is diagonal, and the product is homogeneous for the weights. Both are verified
-on the integral structure constants by kernel computation.
+The main result is that the tripled carrier {name}`TauCeti.D4Tripled.groupScheme` preserves this
+product, as a group scheme: every matrix-valued point over every commutative ring is multiplicative
+for it. It suffices to check the generators. A numbered root subgroup has points $`1 + uX` with $`X`
+a raising or lowering matrix, and $`X` is a derivation of the product whose second-order terms
+vanish; a weight-torus point is diagonal, and the product is homogeneous for the weights. Both are
+verified on the integral structure constants by kernel computation.
 
 The product is a tool for controlling the carrier's points: a diagonal carrier point is forced to
 be multiplicative along every nonzero structure constant, which pins it to the weight torus.
 
 ## Main declarations
 
-* `TauCeti.D4Tripled.oppositeIndex`: the basis index of the opposite weight.
-* `TauCeti.D4Tripled.symmetricTrialityCoefficient`: the triality coefficient on all orderings of
-  the three blocks.
-* `TauCeti.D4Tripled.trialityProductMatrix`: the structure matrices of the product.
-* `TauCeti.D4Tripled.trialityProductMatrix_apply_eq_zero_of_weight_ne`: the product is
+* {forward}`TauCeti.D4Tripled.oppositeIndex`: the basis index of the opposite weight.
+* {forward}`TauCeti.D4Tripled.symmetricTrialityCoefficient`: the triality coefficient on all
+  orderings of the three blocks.
+* {forward}`TauCeti.D4Tripled.trialityProductMatrix`: the structure matrices of the product.
+* {forward}`TauCeti.D4Tripled.trialityProductMatrix_apply_eq_zero_of_weight_ne`: the product is
   homogeneous for the weights.
-* `TauCeti.D4Tripled.eq_of_eq_mul_of_trialityProductMatrix_ne_zero`: a function multiplicative
-  along the product is determined by its values at four basis indices.
-* `TauCeti.D4Tripled.preserves_trialityProductMatrix_rootSubgroupPoints` and
-  `TauCeti.D4Tripled.preserves_trialityProductMatrix_weightTorusPoints`: the generators preserve
-  the product.
-* `TauCeti.D4Tripled.constantMultiplicationDefiningHopfIdeal_le_definingIdeal`: the carrier is a
-  closed subgroup scheme of the stabilizer of the product.
-* `TauCeti.D4Tripled.preserves_trialityProductMatrix_of_mem_points`: every carrier point
+* {forward}`TauCeti.D4Tripled.eq_of_eq_mul_of_trialityProductMatrix_ne_zero`: a function
+  multiplicative along the product is determined by its values at four basis indices.
+* {forward}`TauCeti.D4Tripled.preserves_trialityProductMatrix_rootSubgroupPoints` and
+  {forward}`TauCeti.D4Tripled.preserves_trialityProductMatrix_weightTorusPoints`: the generators
+  preserve the product.
+* {forward}`TauCeti.D4Tripled.constantMultiplicationDefiningHopfIdeal_le_definingIdeal`: the carrier
+  is a closed subgroup scheme of the stabilizer of the product.
+* {forward}`TauCeti.D4Tripled.preserves_trialityProductMatrix_of_mem_points`: every carrier point
   preserves the product.
 
 ## References
 
-* J. F. Adams, *Lectures on Exceptional Lie Groups*, Chapter 3.
-* T. A. Springer and F. D. Veldkamp, *Octonions, Jordan Algebras and Exceptional Groups*, Chapter 3.
-* The reduction to generators follows the tensor-invariance argument for the short-root `G₂`
-  carrier in `TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.PreservesTensors`.
+* J. F. Adams, _Lectures on Exceptional Lie Groups_, Chapter 3.
+* T. A. Springer and F. D. Veldkamp, _Octonions, Jordan Algebras and Exceptional Groups_, Chapter 3.
+* The reduction to generators follows the tensor-invariance argument for the short-root $`G_2`
+  carrier in {module -checked}`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.PreservesTensors`.
 -/
 
 public section
@@ -78,13 +81,14 @@ universe v
 
 /-! ## The product -/
 
-/-- The basis index whose tripled weight is the negative of the weight at `a`. Each block lists
-its eight weights so that opposite weights sit at local positions `ℓ` and `7 - ℓ`. -/
+/-- The basis index whose tripled weight is the negative of the weight at {lean}`a`. Each block
+lists its eight weights so that opposite weights sit at local positions $`\mathcal{l}` and
+$`7 - \mathcal{l}`. -/
 def oppositeIndex (a : Fin 24) : Fin 24 :=
   ⟨8 * (a.val / 8) + (7 - a.val % 8), by omega⟩
 
-/-- The value of the opposite index: position `ℓ` of a block goes to position `7 - ℓ` of the same
-block. -/
+/-- The value of the opposite index: position $`\mathcal{l}` of a block goes to position
+$`7 - \mathcal{l}` of the same block. -/
 theorem val_oppositeIndex (a : Fin 24) :
     (oppositeIndex a).val = 8 * (a.val / 8) + (7 - a.val % 8) :=
   (rfl)
@@ -109,13 +113,13 @@ theorem oppositeIndex_oppositeIndex (a : Fin 24) : oppositeIndex (oppositeIndex 
   revert a
   decide +kernel
 
-/-- The sign with which the product reads the basis vector at `a` against the basis vector of the
-opposite weight. It depends only on the position of `a` inside its block, and agrees at `a` and at
-`oppositeIndex a`. -/
+/-- The sign with which the product reads the basis vector at {lean}`a` against the basis vector of
+the opposite weight. It depends only on the position of {lean}`a` inside its block, and agrees at
+{lean}`a` and at {lean}`oppositeIndex a`. -/
 def pairingSign (a : Fin 24) : ℤ :=
   ![1, -1, 1, -1, -1, 1, -1, 1] ⟨a.val % 8, by omega⟩
 
-/-- Compute the pairing sign from its lookup table at the position of `a` inside its block. -/
+/-- Compute the pairing sign from its lookup table at the position of {lean}`a` inside its block. -/
 theorem pairingSign_apply (a : Fin 24) :
     pairingSign a = ![1, -1, 1, -1, -1, 1, -1, 1] ⟨a.val % 8, by omega⟩ :=
   (rfl)
@@ -126,15 +130,16 @@ theorem pairingSign_oppositeIndex (a : Fin 24) : pairingSign (oppositeIndex a) =
   revert a
   decide +kernel
 
-/-- The triality coefficient of three basis indices read in block order: the coefficient when `a`,
-`b`, `c` lie in the blocks `8_v`, `8_s`, `8_c` respectively, and zero otherwise. -/
+/-- The triality coefficient of three basis indices read in block order: the coefficient when
+{lean}`a`, {lean}`b`, {lean}`c` lie in the blocks $`8_v`, $`8_s`, $`8_c` respectively, and zero
+otherwise. -/
 private def blockTrialityCoefficient (a b c : Fin 24) : ℤ :=
   if h : d4TripledSummand a = (0 : Fin 3) ∧ d4TripledSummand b = (1 : Fin 3) ∧
       d4TripledSummand c = (2 : Fin 3) then
     trialityCoefficient ⟨a, h.1⟩ ⟨b, h.2.1⟩ ⟨c, h.2.2⟩
   else 0
 
-/-- **The triality coefficient on all orderings of the three blocks.** It is the triality
+/-- *The triality coefficient on all orderings of the three blocks.* It is the triality
 coefficient of the three indices rearranged into block order when they lie in three different
 blocks, and zero otherwise. -/
 def symmetricTrialityCoefficient (a b c : Fin 24) : ℤ :=
@@ -171,9 +176,9 @@ theorem symmetricTrialityCoefficient_eq_zero_of_d4TripledSummand_eq {a b : Fin 2
   simp only [symmetricTrialityCoefficient, blockTrialityCoefficient, trialityCoefficient_apply]
   decide +kernel
 
-/-- **The structure matrices of the triality product.** The entry `(i, j)` of the matrix at `k` is
-the coefficient of `eᵢ` in `e_k * e_j`, namely `pairingSign i` times the symmetric triality
-coefficient of `k`, `j` and the index opposite to `i`. -/
+/-- *The structure matrices of the triality product.* The entry $`(i, j)` of the matrix at {lean}`k`
+is the coefficient of $`e_i` in $`e_k \cdot e_j`, namely {forward_lean}`pairingSign i` times the
+symmetric triality coefficient of {lean}`k`, $`j` and the index opposite to $`i`. -/
 def trialityProductMatrix (k : Fin 24) : Matrix (Fin 24) (Fin 24) ℤ :=
   Matrix.of fun i j => pairingSign i * symmetricTrialityCoefficient k j (oppositeIndex i)
 
@@ -191,8 +196,8 @@ theorem trialityProductMatrix_apply_comm (k i j : Fin 24) :
     symmetricTrialityCoefficient_swap_left]
 
 /-! The finite checks below are kernel computations on the integral structure constants. The
-triality coefficient is unfolded first through `trialityCoefficient_apply`, its computation lemma,
-since its body is not exposed outside its defining module. -/
+triality coefficient is unfolded first through {name}`trialityCoefficient_apply`, its computation
+lemma, since its body is not exposed outside its defining module. -/
 
 /-- Every nonzero structure constant of the product is homogeneous for the weights. -/
 private theorem weight_eq_add_of_trialityProductMatrix_apply_ne_zero :
@@ -202,14 +207,15 @@ private theorem weight_eq_add_of_trialityProductMatrix_apply_ne_zero :
     blockTrialityCoefficient, trialityCoefficient_apply]
   decide +kernel
 
-/-- **The triality product is homogeneous for the weights**: the coefficient of `eᵢ` in
-`e_k * e_j` vanishes unless the weight of `i` is the sum of the weights of `k` and `j`. -/
+/-- *The triality product is homogeneous for the weights*: the coefficient of $`e_i` in
+$`e_k \cdot e_j` vanishes unless the weight of {lean}`i` is the sum of the weights of {lean}`k` and
+{lean}`j`. -/
 theorem trialityProductMatrix_apply_eq_zero_of_weight_ne {k i j : Fin 24}
     (h : d4TripledWeight i ≠ d4TripledWeight k + d4TripledWeight j) :
     trialityProductMatrix k i j = 0 :=
   not_not.mp fun hne => h (weight_eq_add_of_trialityProductMatrix_apply_ne_zero k i j hne)
 
-/-- Every structure constant of the triality product is `-1`, `0` or `1`. -/
+/-- Every structure constant of the triality product is $`-1`, $`0` or $`1`. -/
 theorem trialityProductMatrix_apply_eq_neg_one_or_eq_zero_or_eq_one (k i j : Fin 24) :
     trialityProductMatrix k i j = -1 ∨ trialityProductMatrix k i j = 0 ∨
       trialityProductMatrix k i j = 1 := by
@@ -220,16 +226,16 @@ theorem trialityProductMatrix_apply_eq_neg_one_or_eq_zero_or_eq_one (k i j : Fin
 
 /-! ## Functions multiplicative along the product
 
-A function `t` on the basis indices is multiplicative along the product when `tᵢ = tₖ tⱼ` whenever
-`eᵢ` occurs in `e_k * e_j`. Starting from the four indices `0`, `1`, `8`, `16`, whose weights
-`ϖ₁`, `ϖ₂ - ϖ₁`, `ϖ₃`, `ϖ₄` form a basis of the weight lattice, every other index is reached in two
-rounds, each new index occurring in a nonzero structure constant together with two indices
-already reached. -/
+A function $`t` on the basis indices is multiplicative along the product when $`t_i = t_k t_j`
+whenever $`e_i` occurs in $`e_k \cdot e_j`. Starting from the four indices $`0`, $`1`, $`8`, $`16`,
+whose weights $`\varpi_1`, $`\varpi_2 - \varpi_1`, $`\varpi_3`, $`\varpi_4` form a basis of the
+weight lattice, every other index is reached in two rounds, each new index occurring in a nonzero
+structure constant together with two indices already reached. -/
 
 /-- The four basis indices from which multiplicativity along the product propagates. -/
 private def seedIndices : Finset (Fin 24) := {0, 1, 8, 16}
 
-/-- The basis indices reached from `seedIndices` in one round. -/
+/-- The basis indices reached from {name}`seedIndices` in one round. -/
 private def firstIndices : Finset (Fin 24) := {0, 1, 3, 4, 8, 10, 11, 12, 13, 16, 18, 19, 20, 21}
 
 private theorem firstIndices_reached : ∀ x ∈ firstIndices, x ∈ seedIndices ∨
@@ -246,9 +252,10 @@ private theorem all_reached : ∀ x : Fin 24, x ∈ firstIndices ∨
     blockTrialityCoefficient, trialityCoefficient_apply]
   decide +kernel
 
-/-- **A function multiplicative along the triality product is determined by its values at the
-indices `0`, `1`, `8` and `16`.** Here `t` and `u` take values in a commutative group and satisfy
-`tᵢ = tₖ tⱼ` and `uᵢ = uₖ uⱼ` whenever the coefficient of `eᵢ` in `e_k * e_j` is nonzero. -/
+/-- *A function multiplicative along the triality product is determined by its values at the indices
+$`0`, $`1`, $`8` and $`16`.* Here {lean}`t` and {lean}`u` take values in a commutative group and
+satisfy $`t_i = t_k t_j` and $`u_i = u_k u_j` whenever the coefficient of $`e_i` in $`e_k \cdot e_j`
+is nonzero. -/
 theorem eq_of_eq_mul_of_trialityProductMatrix_ne_zero {G : Type*} [CommGroup G]
     {t u : Fin 24 → G}
     (ht : ∀ k i j, trialityProductMatrix k i j ≠ 0 → t i = t k * t j)
@@ -272,9 +279,9 @@ theorem eq_of_eq_mul_of_trialityProductMatrix_ne_zero {G : Type*} [CommGroup G]
 
 /-! ## Products with a raising or lowering matrix
 
-A raising or lowering matrix has a single entry `1` in each column on which its simple root acts,
+A raising or lowering matrix has a single entry $`1` in each column on which its simple root acts,
 placed at the reflected index. The matrix products in the derivation equation for such a matrix
-are evaluated by the lemmas of `TauCeti.LinearAlgebra.Matrix.PartialMap`. -/
+are evaluated by the lemmas of {module}`TauCeti.LinearAlgebra.Matrix.PartialMap`. -/
 
 section Edge
 
@@ -318,7 +325,7 @@ that the kernel checks each in its own declaration: one check over all four simp
 many intermediate terms in memory at once. -/
 
 /-- The entrywise derivation equation, and the vanishing of the entrywise second-order terms, for
-the raising (`s = -1`) or lowering (`s = 1`) matrix of the simple root `i`. -/
+the raising ($`s = -1`) or lowering ($`s = 1`) matrix of the simple root {lean}`i`. -/
 private def EdgeChecks (s : ℤ) (i : Fin 4) : Prop :=
   (∀ c a b : Fin 24,
     (if d4TripledWeight (d4TripledReflection i a) i = s then
@@ -400,7 +407,7 @@ private theorem sum_smul_trialityProductMatrix_mul_rootMatrix (k : Fin 4 ⊕ Fin
   · rw [rootMatrix_inr]
     exact edge_secondOrder (loweringMatrix_apply i) (edgeChecks_one i).2 c
 
-/-- **A numbered root-subgroup point preserves the triality product.** -/
+/-- *A numbered root-subgroup point preserves the triality product.* -/
 theorem preserves_trialityProductMatrix_rootSubgroupPoints (k : Fin 4 ⊕ Fin 4) (A : Type v)
     [CommRing A] (u : Multiplicative A) :
     ConstantMultiplication.Preserves ℤ 24 trialityProductMatrix
@@ -421,7 +428,7 @@ theorem preserves_trialityProductMatrix_rootSubgroupPoints (k : Fin 4 ⊕ Fin 4)
   exact ConstantMultiplication.preserves_one_add_smul trialityProductMatrix
     (rootMatrix_mul_trialityProductMatrix k) (sum_smul_trialityProductMatrix_mul_rootMatrix k) _
 
-/-- **A weight-torus point preserves the triality product**, because the product is homogeneous
+/-- *A weight-torus point preserves the triality product*, because the product is homogeneous
 for the weights. -/
 theorem preserves_trialityProductMatrix_weightTorusPoints (A : Type v) [CommRing A]
     (s : Fin 4 → Aˣ) :
@@ -438,8 +445,8 @@ theorem preserves_trialityProductMatrix_weightTorusPoints (A : Type v) [CommRing
   · rw [trialityProductMatrix_apply_eq_zero_of_weight_ne h, map_zero, mul_zero, mul_zero,
       zero_mul]
 
-/-- **The tripled carrier is a closed subgroup scheme of the stabilizer of the triality
-product.** The Hopf ideal cutting out the subgroup scheme of `GL₂₄` preserving the product is
+/-- *The tripled carrier is a closed subgroup scheme of the stabilizer of the triality product.* The
+Hopf ideal cutting out the subgroup scheme of $`\operatorname{GL}_{24}` preserving the product is
 contained in the defining ideal of the carrier. -/
 theorem constantMultiplicationDefiningHopfIdeal_le_definingIdeal :
     ConstantMultiplication.definingHopfIdeal ℤ 24 trialityProductMatrix ≤ definingIdeal := by
@@ -458,7 +465,7 @@ theorem constantMultiplicationDefiningHopfIdeal_le_definingIdeal :
     congr
     exact Subsingleton.elim _ _
 
-/-- **Every point of the tripled carrier preserves the triality product**, over every commutative
+/-- *Every point of the tripled carrier preserves the triality product*, over every commutative
 ring, including nonreduced ones. -/
 theorem preserves_trialityProductMatrix_of_mem_points {A : Type v} [CommRing A]
     {g : Matrix.GeneralLinearGroup (Fin 24) A} (hg : g ∈ points A) :

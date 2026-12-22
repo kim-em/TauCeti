@@ -9,22 +9,25 @@ public import TauCeti.Algebra.Lie.F4.ShortRoot.Weyl.RootSubgroup
 import Mathlib.GroupTheory.Commutator.Basic
 import TauCeti.LinearAlgebra.Matrix.Step
 
+set_option doc.verso true
+
 /-!
 # The adjacent short-root Chevalley relation in the F₄ carrier
 
 The two short simple roots, Bourbaki nodes three and four, span a subsystem of type A₂.
-Their positive root points have commutator `n₂ x₃(ab) n₂⁻¹`, where `n₂` is the pinned
+Their positive root points have commutator $`n_2 x_3(ab) n_2^{-1}`, where $`n_2` is the pinned
 simple Weyl representative at zero-based node two. The quadratic divided-square terms of
 these root points are retained over arbitrary commutative rings.
 
-The calculation uses the integral weight tables of `F4ShortRoot.Basic` and the existing
-Weyl-transported root parametrization, so it fixes the sign relative to that parametrization.
+The calculation uses the integral weight tables of
+{module}`TauCeti.Algebra.Lie.F4.ShortRoot.Basic` and the existing Weyl-transported root
+parametrization, so it fixes the sign relative to that parametrization.
 It does not identify the carrier with an independently constructed pinned group scheme.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2.
-* R. Steinberg, *Lectures on Chevalley Groups*, §§3 and 6.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2.
+* R. Steinberg, _Lectures on Chevalley Groups_, §§3 and 6.
 -/
 
 public section
@@ -166,7 +169,7 @@ private theorem short_relation_certificate (r s : Fin 26) : shortRelationAt a b 
   · exact short_relation_row25 a b s
 
 /-- The commutator at the adjacent short simple roots is the sum-root point with parameter
-`a * b`, normalized by the pinned Weyl representative at node two. -/
+$`a \cdot b`, normalized by the pinned Weyl representative at node two. -/
 theorem commutatorElement_rootSubgroupPoints_inl_two_three
     (A : Type v) [CommRing A] (a b : A) :
     ⁅rootSubgroupPoints (.inl 2) A (Multiplicative.ofAdd a),

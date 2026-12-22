@@ -7,73 +7,85 @@ module
 
 public import TauCeti.Algebra.Lie.Current.Sugawara.Degree
 public import TauCeti.Algebra.Lie.Current.Vacuum.VectorField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Segal--Sugawara operators and quadratic state on the vacuum module
 
-Let `V = U / I₀` be the vacuum module (`TauCeti.CurrentAlgebra.VacuumModule`) of the residue central
-extension of an invariant symmetric bilinear form `Φ` on `L` at central value `a`, with vacuum
-vector `|0⟩` (`TauCeti.CurrentAlgebra.vacuum`). Because `V` is smooth for the natural-order left
-ideals `I_n` (`TauCeti.CurrentAlgebra.smoothModules_natCast_vacuumModule`), the completed enveloping
-algebra `Û = lim_N U / I_N` acts on `V` through `TauCeti.ModuleTower.limSmul`.
+Let $`V = U / I_0` be the vacuum module ({name}`TauCeti.CurrentAlgebra.VacuumModule`) of the residue
+central extension of an invariant symmetric bilinear form $`\Phi` on $`L` at central value $`a`,
+with vacuum vector $`|0\rangle` ({name}`TauCeti.CurrentAlgebra.vacuum`). Because $`V` is smooth for
+the natural-order left ideals $`I_n`
+({name}`TauCeti.CurrentAlgebra.smoothModules_natCast_vacuumModule`), the completed enveloping
+algebra $`\hat{U} = \lim_N U / I_N` acts on $`V` through {name}`TauCeti.ModuleTower.limSmul`.
 
-When `L` is finite-dimensional over a field `K` with nondegenerate Killing form `κ_L`, this file
-studies the action of the Segal--Sugawara modes `Sₙ` and normalised Virasoro modes `Lₙ` on `V`, as
-well as the quadratic Segal--Sugawara state `S₋₂ |0⟩` (`TauCeti.CurrentAlgebra.sugawaraVacuum`).
+When $`L` is finite-dimensional over a field $`K` with nondegenerate Killing form $`\kappa_L`, this
+file studies the action of the Segal--Sugawara modes $`S_n` and normalised Virasoro modes $`L_n` on
+$`V`, as well as the quadratic Segal--Sugawara state $`S_{-2} |0\rangle`
+({forward}`TauCeti.CurrentAlgebra.sugawaraVacuum`).
 
-* **Action of regular Virasoro modes and conformal vector fields.** For `n ≥ -1`, all summands of
-  `Sₙ` modulo `I₀` vanish, so `Sₙ` and `Lₙ` kill the vacuum `|0⟩`
-  (`TauCeti.CurrentAlgebra.limSmul_sugawaraMode_vacuum_eq_zero`). Combining this with the inner
-  derivation identity `ad(Sₘ) = (1 - 2 a c) • (-t^{m+1} d/dt)` shows that for `Φ = c • κ_L` and
-  `m ≥ -1`, `Sₘ` acts on `V` as `(1 - 2 a c)` times the regular vector field `-t^{m+1} d/dt`
-  (`TauCeti.CurrentAlgebra.limSmul_sugawaraMode_eq_smul_vacuumVectorField`). Away from the critical
-  level (`1 - 2 a c ≠ 0`), `L₋₁` acts on `V` as the translation operator `T = -d/dt`
-  (`TauCeti.CurrentAlgebra.limSmul_sugawaraVirasoro_neg_one`), `L₀` acts as the conformal-weight
-  operator `-t d/dt` (`TauCeti.CurrentAlgebra.limSmul_sugawaraVirasoro_zero`), and `D_κ = -L₀` acts
-  as `t d/dt`.
-* **The quadratic Segal--Sugawara vacuum vector and current action.** At `n = -2`, the only
-  surviving index modulo `I₀` is `m = -1`, so `S₋₂ |0⟩ = ∑ᵢ (bᵢ)₋₁ (b'ᵢ)₋₁ |0⟩` in every basis `b`
-  of `L` and its Killing-dual basis `b'` (`TauCeti.CurrentAlgebra.sugawaraVacuum_eq_sum`), of
-  conformal weight `2`
-  (`TauCeti.CurrentAlgebra.sugawaraVacuum_mem_eigenspace_vacuumDegreeOperator`).
-  Current modes of order `k = 0` or `k ≥ 2` annihilate `S₋₂ |0⟩` at every level, while at `k = 1`
-  and `Φ = c • κ_L` one has `z₁ (S₋₂ |0⟩) = (1 - 2 a c) • z₋₁ |0⟩`
-  (`TauCeti.CurrentAlgebra.envelopingι_single_one_smul_sugawaraVacuum_of_eq_smul_killingForm`).
-  Hence `S₋₂ |0⟩` is killed by all nonnegative currents `L[[t]]` at the critical level `2 a Φ = κ_L`
-  (`TauCeti.CurrentAlgebra.envelopingι_smul_sugawaraVacuum_eq_zero`), and is not killed by all of
-  `L[[t]]` whenever `2 a Φ ≠ κ_L`
-  (`TauCeti.CurrentAlgebra.not_forall_envelopingι_smul_sugawaraVacuum_eq_zero`), so
-  `S₋₂ ∉ Z(Û)` (`TauCeti.CurrentAlgebra.sugawaraMode_neg_two_notMem_center`), yielding the exact
-  characterizations `TauCeti.CurrentAlgebra.forall_envelopingι_smul_sugawaraVacuum_eq_zero_iff` and
-  `TauCeti.CurrentAlgebra.sugawaraMode_neg_two_mem_center_iff`.
+* *Action of regular Virasoro modes and conformal vector fields.* For $`n \ge -1`, all summands of
+  $`S_n` modulo $`I_0` vanish, so $`S_n` and $`L_n` kill the vacuum $`|0\rangle`
+  ({forward}`TauCeti.CurrentAlgebra.limSmul_sugawaraMode_vacuum_eq_zero`). Combining this with the
+  inner derivation identity $`ad(S_m) = (1 - 2 a c) \cdot (-t^{m+1} d/dt)` shows that for
+  $`\Phi = c \cdot \kappa_L` and $`m \ge -1`, $`S_m` acts on $`V` as $`(1 - 2 a c)` times the
+  regular vector field $`-t^{m+1} d/dt`
+  ({forward}`TauCeti.CurrentAlgebra.limSmul_sugawaraMode_eq_smul_vacuumVectorField`). Away from the
+  critical level ($`1 - 2 a c \ne 0`), $`L_{-1}` acts on $`V` as the translation operator
+  $`T = -d/dt` ({forward}`TauCeti.CurrentAlgebra.limSmul_sugawaraVirasoro_neg_one`), $`L_0` acts as
+  the conformal-weight operator $`-t\, d/dt`
+  ({forward}`TauCeti.CurrentAlgebra.limSmul_sugawaraVirasoro_zero`), and $`D_{\kappa} = -L_0` acts
+  as $`t\, d/dt`.
+* *The quadratic Segal--Sugawara vacuum vector and current action.* At $`n = -2`, the only surviving
+  index modulo $`I_0` is $`m = -1`, so $`S_{-2} |0\rangle = \sum_i (b_i)_{-1} (b'_i)_{-1} |0\rangle`
+  in every basis $`b` of $`L` and its Killing-dual basis $`b'`
+  ({forward}`TauCeti.CurrentAlgebra.sugawaraVacuum_eq_sum`), of conformal weight $`2`
+  ({forward}`TauCeti.CurrentAlgebra.sugawaraVacuum_mem_eigenspace_vacuumDegreeOperator`). Current
+  modes of order $`k = 0` or $`k \ge 2` annihilate $`S_{-2} |0\rangle` at every level, while at
+  $`k = 1` and $`\Phi = c \cdot \kappa_L` one has
+  $`z_1 (S_{-2} |0\rangle) = (1 - 2 a c) \cdot z_{-1} |0\rangle`
+  ({forward}`TauCeti.CurrentAlgebra.envelopingι_single_one_smul_sugawaraVacuum_of_eq_smul_killingForm`).
+  Hence $`S_{-2} |0\rangle` is killed by all nonnegative currents $`L[[t]]` at the critical level
+  $`2 a \Phi = \kappa_L`
+  ({forward}`TauCeti.CurrentAlgebra.envelopingι_smul_sugawaraVacuum_eq_zero`), and is not killed by
+  all of $`L[[t]]` whenever $`2 a \Phi \ne \kappa_L`
+  ({forward}`TauCeti.CurrentAlgebra.not_forall_envelopingι_smul_sugawaraVacuum_eq_zero`), so
+  $`S_{-2} \notin Z(\hat{U})`
+  ({forward}`TauCeti.CurrentAlgebra.sugawaraMode_neg_two_notMem_center`), yielding the exact
+  characterizations
+  {forward}`TauCeti.CurrentAlgebra.forall_envelopingι_smul_sugawaraVacuum_eq_zero_iff` and
+  {forward}`TauCeti.CurrentAlgebra.sugawaraMode_neg_two_mem_center_iff`.
 
 ## Main definitions
 
-* `TauCeti.CurrentAlgebra.sugawaraVacuum`: the quadratic Segal--Sugawara vector `S₋₂ |0⟩` in the
-  vacuum module.
+* {forward}`TauCeti.CurrentAlgebra.sugawaraVacuum`: the quadratic Segal--Sugawara vector
+  $`S_{-2} |0\rangle` in the vacuum module.
 
 ## Main results
 
-* `TauCeti.CurrentAlgebra.limSmul_sugawaraMode_eq_smul_vacuumVectorField`,
-  `TauCeti.CurrentAlgebra.limSmul_sugawaraVirasoro_eq_vacuumVectorField`,
-  `TauCeti.CurrentAlgebra.limSmul_sugawaraVirasoro_neg_one`,
-  `TauCeti.CurrentAlgebra.limSmul_sugawaraVirasoro_zero`: for `Φ = c • κ_L` and `m ≥ -1`, `Sₘ`
-  acts on `V` as `(1 - 2 a c)` times the regular Witt vector field `-t^{m+1} d/dt`, and when
-  additionally `1 - 2 a c ≠ 0`, `Lₘ` acts as `-t^{m+1} d/dt`, with `L₋₁ = T` and `L₀ = -t d/dt` as
-  special cases.
-* `TauCeti.CurrentAlgebra.sugawaraVacuum_eq_sum`: `S₋₂ |0⟩ = ∑ᵢ (bᵢ)₋₁ (b'ᵢ)₋₁ |0⟩`.
-* `TauCeti.CurrentAlgebra.envelopingι_smul_sugawaraVacuum_eq_zero`,
-  `TauCeti.CurrentAlgebra.not_forall_envelopingι_smul_sugawaraVacuum_eq_zero`,
-  `TauCeti.CurrentAlgebra.forall_envelopingι_smul_sugawaraVacuum_eq_zero_iff`,
-  `TauCeti.CurrentAlgebra.sugawaraMode_neg_two_notMem_center`,
-  `TauCeti.CurrentAlgebra.sugawaraMode_neg_two_mem_center_iff`: `L[[t]]`-invariance of `S₋₂ |0⟩`
-  and centrality of `S₋₂` hold if and only if `2 a Φ = κ_L`.
+* {forward}`TauCeti.CurrentAlgebra.limSmul_sugawaraMode_eq_smul_vacuumVectorField`,
+  {forward}`TauCeti.CurrentAlgebra.limSmul_sugawaraVirasoro_eq_vacuumVectorField`,
+  {forward}`TauCeti.CurrentAlgebra.limSmul_sugawaraVirasoro_neg_one`,
+  {forward}`TauCeti.CurrentAlgebra.limSmul_sugawaraVirasoro_zero`: for $`\Phi = c \cdot \kappa_L`
+  and $`m \ge -1`, $`S_m` acts on $`V` as $`(1 - 2 a c)` times the regular Witt vector field
+  $`-t^{m+1} d/dt`, and when additionally $`1 - 2 a c \ne 0`, $`L_m` acts as $`-t^{m+1} d/dt`, with
+  $`L_{-1} = T` and $`L_0 = -t d/dt` as special cases.
+* {forward}`TauCeti.CurrentAlgebra.sugawaraVacuum_eq_sum`:
+  $`S_{-2} |0\rangle = \sum_i (b_i)_{-1} (b'_i)_{-1} |0\rangle`.
+* {forward}`TauCeti.CurrentAlgebra.envelopingι_smul_sugawaraVacuum_eq_zero`,
+  {forward}`TauCeti.CurrentAlgebra.not_forall_envelopingι_smul_sugawaraVacuum_eq_zero`,
+  {forward}`TauCeti.CurrentAlgebra.forall_envelopingι_smul_sugawaraVacuum_eq_zero_iff`,
+  {forward}`TauCeti.CurrentAlgebra.sugawaraMode_neg_two_notMem_center`,
+  {forward}`TauCeti.CurrentAlgebra.sugawaraMode_neg_two_mem_center_iff`: $`L[[t]]`-invariance of
+  $`S_{-2} |0\rangle` and centrality of $`S_{-2}` hold if and only if $`2 a \Phi = \kappa_L`.
 
 ## References
 
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, §2.2, §3.1, and §3.2.2.
-* E. Frenkel, D. Ben-Zvi, *Vertex Algebras and Algebraic Curves*, 2nd ed., §2.4 and §2.5.10.
-* V. G. Kac, *Vertex Algebras for Beginners*, 2nd ed., §4.7 and §5.7.
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, §2.2, §3.1, and §3.2.2.
+* E. Frenkel, D. Ben-Zvi, _Vertex Algebras and Algebraic Curves_, 2nd ed., §2.4 and §2.5.10.
+* V. G. Kac, _Vertex Algebras for Beginners_, 2nd ed., §4.7 and §5.7.
 -/
 
 public section
@@ -104,23 +116,24 @@ local notation "V" => VacuumModule Φ hΦ hΦs a
 local notation "hV" => smoothModules_natCast_vacuumModule Φ hΦ hΦs a
 local notation "ι[" x ", " m "]" => envelopingι c₀ a (HahnSeries.single m (1 : K) ⊗ₜ[K] x)
 
-/-- **The quadratic Segal--Sugawara vector** `S₋₂ |0⟩` in the vacuum module `V = U / I₀`, defined at
-every level `Φ` and central value `a`. When `Φ = c • κ_L` and `1 - 2 a c ≠ 0`, rescaling by
-`(1 - 2 a c)⁻¹` gives the normalised quadratic state `L₋₂ |0⟩` (the candidate Virasoro
-conformal vector); at the critical level `2 a Φ = κ_L`, it is annihilated by `L[[t]]` (making it
-a nonzero quadratic `L[[t]]`-singular vector when `2 ≠ 0` and `L` is nontrivial). -/
+/-- *The quadratic Segal--Sugawara vector* $`S_{-2} |0\rangle` in the vacuum module $`V = U / I_0`,
+defined at every level {lean}`Φ` and central value {lean}`a`. When $`\Phi = c \cdot \kappa_L` and
+$`1 - 2 a c \ne 0`, rescaling by $`(1 - 2 a c)^{-1}` gives the normalised quadratic state
+$`L_{-2} |0\rangle` (the candidate Virasoro conformal vector); at the critical level
+$`2 a \Phi = \kappa_L`, it is annihilated by $`L[[t]]` (making it a nonzero quadratic
+$`L[[t]]`-singular vector when $`2 \ne 0` and {lean}`L` is nontrivial). -/
 def sugawaraVacuum : V :=
   ModuleTower.limSmul hV (sugawaraMode Φ hΦ hΦs a (-2)) (vacuum Φ hΦ hΦs a)
 
 variable {Φ hΦ hΦs a}
 
-/-- `sugawaraVacuum` is the action of `S₋₂` on the vacuum vector `|0⟩`. -/
+/-- {name}`sugawaraVacuum` is the action of $`S_{-2}` on the vacuum vector $`|0\rangle`. -/
 theorem sugawaraVacuum_def :
     sugawaraVacuum Φ hΦ hΦs a =
       ModuleTower.limSmul hV (sugawaraMode Φ hΦ hΦs a (-2)) (vacuum Φ hΦ hΦs a) :=
   (rfl)
 
-/-- **Segal--Sugawara modes of index `n ≥ -1` kill the vacuum vector**, at every level and central
+/-- *Segal--Sugawara modes of index $`n \ge -1` kill the vacuum vector*, at every level and central
 value. -/
 theorem limSmul_sugawaraMode_vacuum_eq_zero {n : ℤ} (hn : -1 ≤ n) :
     ModuleTower.limSmul hV (sugawaraMode Φ hΦ hΦs a n) (vacuum Φ hΦ hΦs a) = 0 := by
@@ -129,21 +142,22 @@ theorem limSmul_sugawaraMode_vacuum_eq_zero {n : ℤ} (hn : -1 ≤ n) :
   have hIco : Finset.Ico (min (n + 1) 0) 0 = ∅ := Finset.Ico_eq_empty (by omega)
   simp [hIco]
 
-/-- **Normalised Segal--Sugawara Virasoro modes of index `n ≥ -1` kill the vacuum vector.** -/
+/-- *Normalised Segal--Sugawara Virasoro modes of index $`n \ge -1` kill the vacuum vector.* -/
 theorem limSmul_sugawaraVirasoro_vacuum_eq_zero (c : K) {n : ℤ} (hn : -1 ≤ n) :
     ModuleTower.limSmul hV (sugawaraVirasoro Φ hΦ hΦs a c n) (vacuum Φ hΦ hΦs a) = 0 := by
   rw [sugawaraVirasoro_def, ModuleTower.smul_limSmul, limSmul_sugawaraMode_vacuum_eq_zero hn,
     smul_zero]
 
-/-- **The Sugawara degree element `D_κ = -L₀` kills the vacuum vector.** -/
+/-- *The Sugawara degree element $`D_{\kappa} = -L_0` kills the vacuum vector.* -/
 @[simp]
 theorem limSmul_sugawaraDegree_vacuum_eq_zero (c : K) :
     ModuleTower.limSmul hV (sugawaraDegree Φ hΦ hΦs a c) (vacuum Φ hΦ hΦs a) = 0 := by
   rw [sugawaraDegree_def, ModuleTower.neg_limSmul,
     limSmul_sugawaraVirasoro_vacuum_eq_zero c (by omega), neg_zero]
 
-/-- **For `Φ = c • κ_L` and `m ≥ -1`, `Sₘ` acts on the vacuum module as `(1 - 2 a c)` times the
-regular Witt vector field `-t^{m+1} d/dt`**, at every level including the critical level. -/
+/-- *For $`\Phi = c \cdot \kappa_L` and $`m \ge -1`, $`S_m` acts on the vacuum module as
+$`(1 - 2 a c)` times the regular Witt vector field $`-t^{m+1} d/dt`*, at every level including the
+critical level. -/
 theorem limSmul_sugawaraMode_eq_smul_vacuumVectorField {c : K}
     (h : Φ = c • killingForm K L) {m : ℤ} (hm : -1 ≤ m) (v : V) :
     ModuleTower.limSmul hV (sugawaraMode Φ hΦ hΦs a m) v =
@@ -164,8 +178,8 @@ theorem limSmul_sugawaraMode_eq_smul_vacuumVectorField {c : K}
     ← vacuumVectorField_smul_vacuum] at hv
   exact hv
 
-/-- **For `Φ = c • κ_L` away from the critical level (`1 - 2 a c ≠ 0`), `Lₘ` (`m ≥ -1`) acts on the
-vacuum module as the regular Witt vector field `-t^{m+1} d/dt`.** -/
+/-- *For $`\Phi = c \cdot \kappa_L` away from the critical level ($`1 - 2 a c \ne 0`), $`L_m`
+($`m \ge -1`) acts on the vacuum module as the regular Witt vector field $`-t^{m+1} d/dt`.* -/
 theorem limSmul_sugawaraVirasoro_eq_vacuumVectorField {c : K}
     (h : Φ = c • killingForm K L) (hc : 1 - 2 * a * c ≠ 0) {m : ℤ} (hm : -1 ≤ m) (v : V) :
     ModuleTower.limSmul hV (sugawaraVirasoro Φ hΦ hΦs a c m) v =
@@ -175,8 +189,8 @@ theorem limSmul_sugawaraVirasoro_eq_vacuumVectorField {c : K}
   rw [sugawaraVirasoro_def, ModuleTower.smul_limSmul,
     limSmul_sugawaraMode_eq_smul_vacuumVectorField h hm, smul_smul, inv_mul_cancel₀ hc, one_smul]
 
-/-- **For `Φ = c • κ_L` away from the critical level (`1 - 2 a c ≠ 0`), `L₋₁` acts on the vacuum
-module as the translation operator `T = -d/dt`.** -/
+/-- *For $`\Phi = c \cdot \kappa_L` away from the critical level ($`1 - 2 a c \ne 0`), $`L_{-1}`
+acts on the vacuum module as the translation operator $`T = -d/dt`.* -/
 theorem limSmul_sugawaraVirasoro_neg_one {c : K}
     (h : Φ = c • killingForm K L) (hc : 1 - 2 * a * c ≠ 0) (v : V) :
     ModuleTower.limSmul hV (sugawaraVirasoro Φ hΦ hΦs a c (-1)) v =
@@ -186,8 +200,8 @@ theorem limSmul_sugawaraVirasoro_neg_one {c : K}
   rw [limSmul_sugawaraVirasoro_eq_vacuumVectorField h hc le_rfl,
     vacuumVectorField_congr _ (by simp) h1, ← vacuumTranslation_def]
 
-/-- **For `Φ = c • κ_L` away from the critical level (`1 - 2 a c ≠ 0`), `L₀` acts on the vacuum
-module as the degree operator `-t d/dt`.** -/
+/-- *For $`\Phi = c \cdot \kappa_L` away from the critical level ($`1 - 2 a c \ne 0`), $`L_0` acts
+on the vacuum module as the degree operator $`-t\, d/dt`.* -/
 theorem limSmul_sugawaraVirasoro_zero {c : K}
     (h : Φ = c • killingForm K L) (hc : 1 - 2 * a * c ≠ 0) (v : V) :
     ModuleTower.limSmul hV (sugawaraVirasoro Φ hΦ hΦs a c 0) v =
@@ -197,24 +211,26 @@ theorem limSmul_sugawaraVirasoro_zero {c : K}
   rw [limSmul_sugawaraVirasoro_eq_vacuumVectorField h hc (by omega),
     vacuumVectorField_congr _ (by simp) h1, ← vacuumDegreeOperator_def]
 
-/-- **For `Φ = c • κ_L` away from the critical level (`1 - 2 a c ≠ 0`), `D_κ = -L₀` acts on the
-vacuum module as `-vacuumDegreeOperator` (`t d/dt`).** -/
+/-- *For $`\Phi = c \cdot \kappa_L` away from the critical level ($`1 - 2 a c \ne 0`),
+$`D_{\kappa} = -L_0` acts on the vacuum module as {lean}`-vacuumDegreeOperator Φ hΦ hΦs a`
+($`t\, d/dt`).* -/
 theorem limSmul_sugawaraDegree {c : K}
     (h : Φ = c • killingForm K L) (hc : 1 - 2 * a * c ≠ 0) (v : V) :
     ModuleTower.limSmul hV (sugawaraDegree Φ hΦ hΦs a c) v =
       -vacuumDegreeOperator Φ hΦ hΦs a v := by
   rw [sugawaraDegree_def, ModuleTower.neg_limSmul, limSmul_sugawaraVirasoro_zero h hc]
 
-/-! ### Basis expansion, conformal weight, and current action on `S₋₂ |0⟩` -/
+/-! ### Basis expansion, conformal weight, and current action on $`S_{-2} |0\rangle` -/
 
-/-- The Virasoro mode `L₋₂` sends `|0⟩` to `(1 - 2 a c)⁻¹ • S₋₂ |0⟩`. -/
+/-- The Virasoro mode $`L_{-2}` sends $`|0\rangle` to $`(1 - 2 a c)^{-1} \cdot S_{-2} |0\rangle`. -/
 @[simp]
 theorem limSmul_sugawaraVirasoro_neg_two_vacuum (c : K) :
     ModuleTower.limSmul hV (sugawaraVirasoro Φ hΦ hΦs a c (-2)) (vacuum Φ hΦ hΦs a) =
       (1 - 2 * a * c)⁻¹ • sugawaraVacuum Φ hΦ hΦs a := by
   rw [sugawaraVirasoro_def, ModuleTower.smul_limSmul, sugawaraVacuum_def]
 
-/-- **In any basis `b` of `L` with Killing-dual basis `b'`, `S₋₂ |0⟩ = ∑ᵢ (bᵢ)₋₁ (b'ᵢ)₋₁ |0⟩`.** -/
+/-- *In any basis {lean}`b` of {lean}`L` with Killing-dual basis $`b'`,
+$`S_{-2} |0\rangle = \sum_i (b_i)_{-1} (b'_i)_{-1} |0\rangle`.* -/
 theorem sugawaraVacuum_eq_sum {ι : Type*} [DecidableEq ι] [Fintype ι] (b : Module.Basis ι K L) :
     sugawaraVacuum Φ hΦ hΦs a =
       ∑ i, (ι[b i, -1] * ι[killingDualBasis b i, -1]) • vacuum Φ hΦ hΦs a := by
@@ -229,8 +245,8 @@ theorem sugawaraVacuum_eq_sum {ι : Type*} [DecidableEq ι] [Fintype ι] (b : Mo
   simp only [hIco, Finset.sum_singleton, normalOrderedSummand_apply, neg_one_lt_zero, ↓reduceIte,
     hsub]
 
-/-- **The quadratic Segal--Sugawara vector `S₋₂ |0⟩` has conformal weight `2`** for
-`vacuumDegreeOperator`, at every level and central value. -/
+/-- *The quadratic Segal--Sugawara vector $`S_{-2} |0\rangle` has conformal weight $`2`* for
+{name}`vacuumDegreeOperator`, at every level and central value. -/
 theorem sugawaraVacuum_mem_eigenspace_vacuumDegreeOperator :
     sugawaraVacuum Φ hΦ hΦs a ∈ (vacuumDegreeOperator Φ hΦ hΦs a).eigenspace 2 := by
   rw [sugawaraVacuum_eq_sum (Module.finBasis K L)]
@@ -246,8 +262,8 @@ theorem sugawaraVacuum_mem_eigenspace_vacuumDegreeOperator :
   have hwt : (0 - -(1 : K) - -(1 : K)) = 2 := by norm_num
   rwa [hwt] at h2
 
-/-- **Action of a nonnegative current mode on `S₋₂ |0⟩`**: if `w` is Killing-dual to `Φ(z, ·)` and
-`0 ≤ k`, then `z_k (S₋₂ |0⟩) = k (z - 2 a w)_{k-2} |0⟩`. -/
+/-- *Action of a nonnegative current mode on $`S_{-2} |0\rangle`*: if {lean}`w` is Killing-dual to
+$`\Phi(z, \cdot)` and $`0 \le k`, then $`z_k (S_{-2} |0\rangle) = k (z - 2 a w)_{k-2} |0\rangle`. -/
 theorem envelopingι_single_smul_sugawaraVacuum_of_nonneg {z w : L}
     (hw : ∀ y, killingForm K L w y = Φ z y) {k : ℤ} (hk : 0 ≤ k) :
     ι[z, k] • sugawaraVacuum Φ hΦ hΦs a =
@@ -262,29 +278,30 @@ theorem envelopingι_single_smul_sugawaraVacuum_of_nonneg {z w : L}
     ModuleTower.add_limSmul, ModuleTower.smul_limSmul, hzk, ModuleTower.limSmul_zero,
     add_zero] using hv
 
-/-- **Zero-mode currents `z₀` annihilate `S₋₂ |0⟩` (`L`-invariance)**, at every level and central
-value. -/
+/-- *Zero-mode currents $`z_0` annihilate $`S_{-2} |0\rangle` ({lean}`L`-invariance)*, at every
+level and central value. -/
 theorem envelopingι_single_zero_smul_sugawaraVacuum (z : L) :
     ι[z, 0] • sugawaraVacuum Φ hΦ hΦs a = 0 := by
   rw [envelopingι_single_smul_sugawaraVacuum_of_nonneg
     (killingForm_killingDuality_symm_apply K L (Φ z)) le_rfl, Int.cast_zero, zero_smul]
 
-/-- **Constant currents `1 ⊗ z` annihilate `S₋₂ |0⟩` (`L`-invariance)**, at every level and central
-value. -/
+/-- *Constant currents $`1 \otimes z` annihilate $`S_{-2} |0\rangle` ({lean}`L`-invariance)*, at
+every level and central value. -/
 @[simp]
 theorem envelopingι_one_tmul_smul_sugawaraVacuum (z : L) :
     envelopingι c₀ a ((1 : K⸨X⸩) ⊗ₜ[K] z) • sugawaraVacuum Φ hΦ hΦs a = 0 := by
   rw [← HahnSeries.single_zero_one, envelopingι_single_zero_smul_sugawaraVacuum]
 
-/-- **Current modes `z_k` of order `k ≥ 2` annihilate `S₋₂ |0⟩`**, at every level and central
-value. -/
+/-- *Current modes $`z_k` of order $`k \ge 2` annihilate $`S_{-2} |0\rangle`*, at every level and
+central value. -/
 theorem envelopingι_single_smul_sugawaraVacuum_eq_zero_of_two_le (z : L) {k : ℤ} (hk : 2 ≤ k) :
     ι[z, k] • sugawaraVacuum Φ hΦ hΦs a = 0 := by
   rw [envelopingι_single_smul_sugawaraVacuum_of_nonneg
     (killingForm_killingDuality_symm_apply K L (Φ z)) (by omega),
     envelopingι_smul_vacuum (single_tmul_mem_orderSubmodule K L (by omega) 1 _), smul_zero]
 
-/-- **Action of `z₁` on `S₋₂ |0⟩` for `Φ = c • κ_L`**: `z₁ (S₋₂ |0⟩) = (1 - 2 a c) • z₋₁ |0⟩`. -/
+/-- *Action of $`z_1` on $`S_{-2} |0\rangle` for $`\Phi = c \cdot \kappa_L`*:
+$`z_1 (S_{-2} |0\rangle) = (1 - 2 a c) \cdot z_{-1} |0\rangle`. -/
 theorem envelopingι_single_one_smul_sugawaraVacuum_of_eq_smul_killingForm {c : K}
     (h : Φ = c • killingForm K L) (z : L) :
     ι[z, 1] • sugawaraVacuum Φ hΦ hΦs a = (1 - 2 * a * c) • (ι[z, -1] • vacuum Φ hΦ hΦs a) := by
@@ -297,18 +314,19 @@ theorem envelopingι_single_one_smul_sugawaraVacuum_of_eq_smul_killingForm {c : 
   generalize ι[z, -1] • vacuum Φ hΦ hΦs a = v₀
   module
 
-/-- **At the critical level `2 a Φ = κ_L`, every nonnegative current in `L[[t]]` annihilates
-`S₋₂ |0⟩`** (making it a nonzero `L[[t]]`-singular vector when `2 ≠ 0` in `K` and `L` is
-nontrivial). -/
+/-- *At the critical level $`2 a \Phi = \kappa_L`, every nonnegative current in $`L[[t]]`
+annihilates $`S_{-2} |0\rangle`* (making it a nonzero $`L[[t]]`-singular vector when $`2 \ne 0` in
+{lean}`K` and {lean}`L` is nontrivial). -/
 theorem envelopingι_smul_sugawaraVacuum_eq_zero (h : (2 * a) • Φ = killingForm K L)
     {u : currentAlgebra K L} (hu : u ∈ orderSubmodule K L 0) :
     envelopingι c₀ a u • sugawaraVacuum Φ hΦ hΦs a = 0 := by
   rw [sugawaraVacuum_def, ← limSmul_smul_of_mem_center hV (sugawaraMode_mem_center h (-2)),
     envelopingι_smul_vacuum hu, ModuleTower.limSmul_zero]
 
-/-- **Away from the critical level `2 a Φ = κ_L`, `S₋₂ |0⟩` is not annihilated by `L[[t]]`**:
-if `2 a Φ ≠ κ_L`, some first-order current mode `z₁` sends `S₋₂ |0⟩` to the nonzero vector
-`(z - 2 a w)₋₁ |0⟩`, where `κ_L(w, ·) = Φ(z, ·)`. -/
+/-- *Away from the critical level $`2 a \Phi = \kappa_L`, $`S_{-2} |0\rangle` is not annihilated by
+$`L[[t]]`*: if $`2 a \Phi \ne \kappa_L`, some first-order current mode $`z_1` sends
+$`S_{-2} |0\rangle` to the nonzero vector $`(z - 2 a w)_{-1} |0\rangle`, where
+$`\kappa_L(w, \cdot) = \Phi(z, \cdot)`. -/
 theorem not_forall_envelopingι_smul_sugawaraVacuum_eq_zero (h : (2 * a) • Φ ≠ killingForm K L) :
     ¬ ∀ u ∈ orderSubmodule K L 0, envelopingι c₀ a u • sugawaraVacuum Φ hΦ hΦs a = 0 := by
   intro hall
@@ -332,8 +350,8 @@ theorem not_forall_envelopingι_smul_sugawaraVacuum_eq_zero (h : (2 * a) • Φ 
   rw [hidx] at h1
   exact hzw (envelopingι_single_smul_vacuum_injective neg_one_lt_zero (h1.trans (by simp)))
 
-/-- **`S₋₂ |0⟩` is annihilated by all nonnegative currents `L[[t]]` if and only if the level is
-critical (`2 a Φ = κ_L`).** -/
+/-- *$`S_{-2} |0\rangle` is annihilated by all nonnegative currents $`L[[t]]` if and only if the
+level is critical ($`2 a \Phi = \kappa_L`).* -/
 theorem forall_envelopingι_smul_sugawaraVacuum_eq_zero_iff :
     (∀ u ∈ orderSubmodule K L 0, envelopingι c₀ a u • sugawaraVacuum Φ hΦ hΦs a = 0) ↔
       (2 * a) • Φ = killingForm K L :=
@@ -341,8 +359,8 @@ theorem forall_envelopingι_smul_sugawaraVacuum_eq_zero_iff :
       not_forall_envelopingι_smul_sugawaraVacuum_eq_zero (hΦ := hΦ) (hΦs := hΦs) hne hall,
     fun h _ hu ↦ envelopingι_smul_sugawaraVacuum_eq_zero h hu⟩
 
-/-- **Away from the critical level `2 a Φ = κ_L`, `S₋₂` does not lie in the completed center
-`Z(Û)`.** -/
+/-- *Away from the critical level $`2 a \Phi = \kappa_L`, $`S_{-2}` does not lie in the completed
+center $`Z(\hat{U})`.* -/
 theorem sugawaraMode_neg_two_notMem_center (h : (2 * a) • Φ ≠ killingForm K L) :
     sugawaraMode Φ hΦ hΦs a (-2) ∉ Subalgebra.center K Û := by
   intro hz
@@ -351,8 +369,8 @@ theorem sugawaraMode_neg_two_notMem_center (h : (2 * a) • Φ ≠ killingForm K
   rw [sugawaraVacuum_def, ← limSmul_smul_of_mem_center hV hz, envelopingι_smul_vacuum hu,
     ModuleTower.limSmul_zero]
 
-/-- **`S₋₂` lies in the completed center `Z(Û)` if and only if the level is critical
-(`2 a Φ = κ_L`).** -/
+/-- *$`S_{-2}` lies in the completed center $`Z(\hat{U})` if and only if the level is critical
+($`2 a \Phi = \kappa_L`).* -/
 theorem sugawaraMode_neg_two_mem_center_iff :
     sugawaraMode Φ hΦ hΦs a (-2) ∈ Subalgebra.center K Û ↔ (2 * a) • Φ = killingForm K L :=
   ⟨fun hz ↦ not_not.1 fun hne ↦

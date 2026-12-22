@@ -7,37 +7,41 @@ module
 
 public import TauCeti.Algebra.Lie.D4.Tripled.GroupScheme
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.ChevalleyRelations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Commuting simple-root subgroups of the tripled type-D₄ carrier
 
-The numbered positive and negative simple-root subgroups of the integral tripled type-`D₄` carrier
-on `8_v ⊕ 8_s ⊕ 8_c` satisfy the zero-commutator Chevalley relations. Root subgroups of the same
-sign commute when their nodes are not joined in the Dynkin diagram, that is when the corresponding
-entry of `CartanMatrix.D 4` vanishes, and root subgroups of opposite signs commute at distinct
-nodes. These are equalities in the carrier's group of points over every commutative ring,
-including rings of positive characteristic.
+The numbered positive and negative simple-root subgroups of the integral tripled type-$`D_4` carrier
+on $`8_v \oplus 8_s \oplus 8_c` satisfy the zero-commutator Chevalley relations. Root subgroups of
+the same sign commute when their nodes are not joined in the Dynkin diagram, that is when the
+corresponding entry of {lean}`CartanMatrix.D 4` vanishes, and root subgroups of opposite signs
+commute at distinct nodes. These are equalities in the carrier's group of points over every
+commutative ring, including rings of positive characteristic.
 
 Together with the torus conjugation equations, these relations are part of the pinned
 root-subgroup data used to compare the carrier with a simply connected group scheme of type
-`D₄`. The nonzero commutator formulas at adjacent nodes involve nonsimple root subgroups and are
+$`D_4`. The nonzero commutator formulas at adjacent nodes involve nonsimple root subgroups and are
 not asserted here.
 
 ## Main results
 
-* `TauCeti.D4Tripled.commute_rootSubgroupPoints_inl_inl`: positive root subgroups at
+* {forward}`TauCeti.D4Tripled.commute_rootSubgroupPoints_inl_inl`: positive root subgroups at
   nonadjacent nodes commute.
-* `TauCeti.D4Tripled.commute_rootSubgroupPoints_inr_inr`: negative root subgroups at
+* {forward}`TauCeti.D4Tripled.commute_rootSubgroupPoints_inr_inr`: negative root subgroups at
   nonadjacent nodes commute.
-* `TauCeti.D4Tripled.commute_rootSubgroupPoints_inl_inr` and
-  `TauCeti.D4Tripled.commute_rootSubgroupPoints_inr_inl`: opposite-sign root subgroups at
+* {forward}`TauCeti.D4Tripled.commute_rootSubgroupPoints_inl_inr` and
+  {forward}`TauCeti.D4Tripled.commute_rootSubgroupPoints_inr_inl`: opposite-sign root subgroups at
   distinct nodes commute.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§25--26.
-* The formal argument follows `TauCeti.Algebra.Lie.E7.Minuscule.ChevalleyRelations`.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§25--26.
+* The formal argument follows
+  {module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.ChevalleyRelations`.
 -/
 
 public section
@@ -50,7 +54,7 @@ universe u
 
 local notation "rootGen" => TauCeti.serreRootGenerator weightTable.cartanMatrix
 
-/-- The entries of the carrier's Cartan matrix are those of `CartanMatrix.D 4`. -/
+/-- The entries of the carrier's Cartan matrix are those of {lean}`CartanMatrix.D 4`. -/
 private theorem cartanMatrix_apply (i j : Fin 4) :
     weightTable.cartanMatrix i j = CartanMatrix.D 4 i j := by
   rw [weightTable_cartanMatrix]

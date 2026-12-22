@@ -10,15 +10,18 @@ import TauCeti.Algebra.Lie.GeneralLinear.QuantumMinor.FirstBorder
 import TauCeti.Algebra.Lie.GeneralLinear.QuantumMinor.LastBorder
 import TauCeti.Data.Fin.Tuple.Basic
 
+set_option doc.verso true
+
 /-!
 # Double-border expansions of quantum minors
 
-Expand a quantum minor with a common first and last border. Successive deletions use the
-induced order on the surviving positions, so cofactor signs need no sorting of labels.
-The source identity is L. Alpöge's `Formalism.FourierDecayAlt.P.border_full_expansion`
+Expand a quantum minor with a common first and last border. Successive deletions use the induced
+order on the surviving positions, so cofactor signs need no sorting of labels. The source identity
+is L. Alpöge's full border expansion identity
 ([`OperatorPreservesFusionForms.lean`][alpoege-identity]) in his formalization of the Riemann
-hypothesis for Dirichlet L-functions (<https://github.com/leanprover-community/riemann-hypothesis>).
-The proof follows his outline in `PI.qmBorderFull_of` ([`QmBorderFullOf.lean`][alpoege-outline]).
+hypothesis for Dirichlet L-functions
+({url}`https://github.com/leanprover-community/riemann-hypothesis`). The proof follows his outline
+in outline lemma for the full border expansion ([`QmBorderFullOf.lean`][alpoege-outline]).
 
 [alpoege-identity]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/HermitianCurvature/HermitianCurvatureProofs/OperatorPreservesFusionForms.lean
 [alpoege-outline]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/PeriodIntegrals/UnitaryGroupMassFormula/BorderMinorRotation/QmBorderFullOf.lean
@@ -37,8 +40,8 @@ private theorem exteriorRow_commutator {E : Matrix ι ι A} (hE : E.HasMatrixUni
   rw [Ring.lie_def, hasMatrixUnitLieRelations_iff.mp hE, ite_eq_right hc, sub_zero]
 
 /-- With neither exterior row label occurring in the column tuple, expand the last row
-on the left and the first row on the right. The two deletions are ordered: remove `j`
-first, then remove `l` from the surviving columns. -/
+on the left and the first row on the right. The two deletions are ordered: remove $`j`
+first, then remove $`l` from the surviving columns. -/
 theorem quantumMinor_snoc_cons_left_eq_sum (E : Matrix ι ι A) (hE : E.HasMatrixUnitLieRelations)
     {n : ℕ} (u : K) (a : Fin n → ι) (b : Fin (n + 2) → ι) (e f : ι)
     (he : ∀ j, b j ≠ e) (hf : ∀ j, b j ≠ f) :

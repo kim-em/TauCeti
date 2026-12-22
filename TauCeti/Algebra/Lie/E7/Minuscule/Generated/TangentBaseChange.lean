@@ -9,15 +9,18 @@ public import TauCeti.Algebra.Lie.E7.Minuscule.Generated.BaseChangeMap
 public import TauCeti.Algebra.Lie.E7.Minuscule.Generated.Coroot
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of generated E₇ tangent vectors under arbitrary base change
 
-For every algebra of commutative rings `R → S`, the coordinate comparison induces an injective
-`S`-linear Lie map from the tangent algebra generated over `S` to the `S`-valued tangent algebra
-of the group generated over `R`. Its ambient matrix is unchanged. Consequently it sends each
+For every algebra of commutative rings $`R \to S`, the coordinate comparison induces an injective
+$`S`-linear Lie map from the tangent algebra generated over $`S` to the $`S`-valued tangent algebra
+of the group generated over $`R`. Its ambient matrix is unchanged. Consequently it sends each
 normalized root vector, Cartan bracket, and simple-coroot differential to the coefficient
-extension of its counterpart over `R`.
+extension of its counterpart over $`R`.
 
 These identities apply to integral reduction in every characteristic, without a freeness or
 nontriviality assumption. They give compatibility of the numbered candidate pinning vectors
@@ -26,10 +29,14 @@ change or identify its Lie algebra with the full Serre presentation.
 
 ## Main declarations
 
-* `TauCeti.E7Minuscule.generatedTangentRestriction`: the injective coefficient-valued Lie map.
-* `TauCeti.E7Minuscule.tangentMatrix_generatedTangentRestriction`: its ambient matrix formula.
-* `TauCeti.E7Minuscule.generatedTangentRestriction_generatedRootVector`: root normalization.
-* `TauCeti.E7Minuscule.generatedTangentRestriction_generatedCartanVector`: Cartan normalization.
+* {forward}`TauCeti.E7Minuscule.generatedTangentRestriction`: the injective coefficient-valued Lie
+  map.
+* {forward}`TauCeti.E7Minuscule.tangentMatrix_generatedTangentRestriction`: its ambient matrix
+  formula.
+* {forward}`TauCeti.E7Minuscule.generatedTangentRestriction_generatedRootVector`: root
+  normalization.
+* {forward}`TauCeti.E7Minuscule.generatedTangentRestriction_generatedCartanVector`: Cartan
+  normalization.
 -/
 
 public section
@@ -47,7 +54,7 @@ attribute [local instance high] Algebra.toModule
 variable (R S : Type u) [CommRing R] [CommRing S] [Algebra R S]
 
 /-- Restriction from the newly generated tangent algebra to coefficient-valued tangent vectors
-of the original generated group. The coefficient ring of this Lie map is `S`. -/
+of the original generated group. The coefficient ring of this Lie map is {lean}`S`. -/
 def generatedTangentRestriction :
     Derivation S (generatedCoordinateHopfAlgebra S)
         (Bialgebra.CounitAlgebra S (generatedCoordinateHopfAlgebra S) S) →ₗ⁅S⁆
@@ -144,8 +151,8 @@ theorem generatedTangentRestriction_generatedCartanVector (i : Fin 7) :
     LieHom.map_lie, generatedTangentRestriction_generatedRootVector,
     generatedTangentRestriction_generatedRootVector]
 
-/-- Restriction sends the normalized simple-coroot differential over `S` to the coefficient
-extension of the corresponding differential over `R`. -/
+/-- Restriction sends the normalized simple-coroot differential over {lean}`S` to the coefficient
+extension of the corresponding differential over {lean}`R`. -/
 theorem generatedTangentRestriction_corootDifferential (i : Fin 7) :
     generatedTangentRestriction R S
         (derivationComp (generatedCorootCocharacter S i)

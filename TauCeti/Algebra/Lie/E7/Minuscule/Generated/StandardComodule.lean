@@ -7,40 +7,43 @@ module
 
 public import TauCeti.Algebra.Lie.E7.Minuscule.Generated.Basic
 public import TauCeti.Algebra.Lie.E7.Minuscule.StandardComodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard comodule of the generated type-E₇ minuscule subgroup
 
-The subgroup of `GL₅₆` generated directly over a commutative ring by the fourteen numbered
-minuscule root subgroups and the weight torus has a faithful standard comodule. Over any field
-this comodule is simple: the torus separates the 56 weight lines, and the root matrices connect
-them along the minuscule weight graph.
+The subgroup of $`\operatorname{GL}_{56}` generated directly over a commutative ring by the fourteen
+numbered minuscule root subgroups and the weight torus has a faithful standard comodule. Over any
+field this comodule is simple: the torus separates the 56 weight lines, and the root matrices
+connect them along the minuscule weight graph.
 
 This subgroup is not identified here with the specialization of the integral minuscule carrier.
 The two comodules share their weight decomposition and root matrices, so the simplicity criterion
-`TauCeti.E7Minuscule.isSimpleOrder_of_minusculeWeights_of_rootSubgroupPoints` applies to both
+{name}`TauCeti.E7Minuscule.isSimpleOrder_of_minusculeWeights_of_rootSubgroupPoints` applies to both
 without repeating the weight-graph argument.
 
 ## Main declarations
 
-* `TauCeti.E7Minuscule.generatedWeightTorusCoordinateMap`: the weight torus factored through the
-  generated subgroup.
-* `TauCeti.E7Minuscule.generatedStandardComodule`: the standard comodule on `R⁵⁶`.
-* `TauCeti.E7Minuscule.isFaithful_generatedStandardComodule`: faithfulness over every
+* {forward}`TauCeti.E7Minuscule.generatedWeightTorusCoordinateMap`: the weight torus factored
+  through the generated subgroup.
+* {forward}`TauCeti.E7Minuscule.generatedStandardComodule`: the standard comodule on $`R^{56}`.
+* {forward}`TauCeti.E7Minuscule.isFaithful_generatedStandardComodule`: faithfulness over every
   commutative ring.
-* `TauCeti.E7Minuscule.generatedRootSubgroupPoints_mulVec_mem`: subcomodules are stable under
-  the numbered root-subgroup matrices.
-* `TauCeti.E7Minuscule.generatedTorusCorestrict_eq_ofWeights`: the weight decomposition under
-  the weight torus.
-* `TauCeti.E7Minuscule.instIsSimpleOrderGeneratedSubcomodule`: simplicity over every field.
+* {forward}`TauCeti.E7Minuscule.generatedRootSubgroupPoints_mulVec_mem`: subcomodules are stable
+  under the numbered root-subgroup matrices.
+* {forward}`TauCeti.E7Minuscule.generatedTorusCorestrict_eq_ofWeights`: the weight decomposition
+  under the weight torus.
+* {forward}`TauCeti.E7Minuscule.instIsSimpleOrderGeneratedSubcomodule`: simplicity over every field.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §26.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2 and II.2.
+* J. E. Humphreys, _Linear Algebraic Groups_, §26.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2 and II.2.
 
-The construction is adapted from the generated type-`E₆` minuscule subgroup in
-`TauCeti.Algebra.Lie.E6.Minuscule.Generated.StandardComodule`.
+The construction is adapted from the generated type-$`E_6` minuscule subgroup in
+{module -checked}`TauCeti.Algebra.Lie.E6.Minuscule.Generated.StandardComodule`.
 -/
 
 public section
@@ -54,7 +57,7 @@ universe u v
 
 variable (R : Type u) [CommRing R]
 
-/-- The weight torus factored through the subgroup generated over `R`. -/
+/-- The weight torus factored through the subgroup generated over {lean}`R`. -/
 noncomputable def generatedWeightTorusCoordinateMap :
     generatedCoordinateHopfAlgebra R ⟶
       (DiagonalizableGroup.coordinateRing R (SplitTorus.characterGroup (Fin 7))).obj :=
@@ -95,7 +98,7 @@ theorem pointToGeneralLinear_mapDomain_generatedCoordinateLift_inl_eq_rootSubgro
   rw [hpoint,
     pointToGeneralLinear_mapDomain_rootSubgroupToBaseChangeCoordinateMap_eq_rootSubgroupPoints]
 
-/-- The standard right comodule of the generated type-`E₇` minuscule subgroup on `R⁵⁶`. -/
+/-- The standard right comodule of the generated type-$`E_7` minuscule subgroup on $`R^{56}`. -/
 @[instance_reducible]
 noncomputable def generatedStandardComodule :
     Comodule R (generatedCoordinateHopfAlgebra R) (Fin 56 → R) :=
@@ -103,8 +106,8 @@ noncomputable def generatedStandardComodule :
 
 attribute [local instance] generatedStandardComodule
 
-/-- **The standard comodule of the generated type-`E₇` minuscule subgroup is faithful over every
-commutative ring.** -/
+/-- *The standard comodule of the generated type-$`E_7` minuscule subgroup is faithful over every
+commutative ring.* -/
 theorem isFaithful_generatedStandardComodule :
     Comodule.IsFaithful (k := R) (H := generatedCoordinateHopfAlgebra R) (V := Fin 56 → R) :=
   GeneralLinear.isFaithful_corestrictStandardComodule R 56 (generatedCoordinateMap R).hom
@@ -125,8 +128,8 @@ theorem generatedRootSubgroupPoints_mulVec_mem
     (CommAlgCat.of R R) q, MulEquiv.apply_symm_apply] at h
   exact h
 
-/-- **Restricting the generated subgroup's standard comodule to the weight torus gives the direct
-sum of the 56 minuscule weight lines.** -/
+/-- *Restricting the generated subgroup's standard comodule to the weight torus gives the direct
+sum of the 56 minuscule weight lines.* -/
 theorem generatedTorusCorestrict_eq_ofWeights :
     Comodule.Corestrict (generatedWeightTorusCoordinateMap R).hom.toCoalgHom =
       Comodule.ofWeights (Pi.basisFun R (Fin 56)) minusculeCharacter := by
@@ -137,8 +140,8 @@ theorem generatedTorusCorestrict_eq_ofWeights :
     generatedCoordinateMap_comp_generatedWeightTorusCoordinateMap,
     GeneralLinear.hom_weightTorusBaseChangeCoordinateMap]
 
-/-- **The standard comodule of the generated type-`E₇` minuscule subgroup is simple over every
-field**, including characteristics two and three. -/
+/-- *The standard comodule of the generated type-$`E_7` minuscule subgroup is simple over every
+field*, including characteristics two and three. -/
 instance instIsSimpleOrderGeneratedSubcomodule (k : Type u) [Field k] :
     let _ := generatedStandardComodule k
     IsSimpleOrder (Subcomodule k (generatedCoordinateHopfAlgebra k) (Fin 56 → k)) :=

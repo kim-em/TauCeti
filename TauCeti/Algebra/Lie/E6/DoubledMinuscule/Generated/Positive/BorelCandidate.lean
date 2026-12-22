@@ -13,46 +13,51 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.UpperTriangular.Conju
 public import TauCeti.Algebra.AlgebraicGroup.Solvable.UpperTriangular
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Normalizer
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.WeightDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A Borel candidate in the generated doubled E₆ group
 
-The positive subgroup generated over any field by the six positive numbered simple-root
-subgroups and the weight torus of the doubled minuscule carrier on `V(ϖ₁) ⊕ V(ϖ₆)` is a Borel
-candidate: it is smooth, geometrically connected and geometrically solvable.
+The positive subgroup generated over any field by the six positive numbered simple-root subgroups
+and the weight torus of the doubled minuscule carrier on $`V(\varpi_1) \oplus V(\varpi_6)` is a
+Borel candidate: it is smooth, geometrically connected and geometrically solvable.
 
-The fifty-four matrix coordinates lay out `V(ϖ₁)` and then `V(ϖ₆)`. On the second block the
-positive root generators act by the negated lowering matrices of `V(ϖ₁)`, so the two blocks
-need different orderings. Renumbering all fifty-four coordinates by decreasing
-simple-root height of their weights, `weightOrderEquiv`, makes every positive numbered root
-subgroup upper unitriangular, since a raising operator adds a simple root to the weight. The
-weight torus stays diagonal. Conjugation by the corresponding permutation matrix,
-`TauCeti.permutationGL` of `weightOrderEquiv`, therefore carries the positive subgroup
-scheme-theoretically into the upper-triangular subgroup of `GL₅₄`, and its geometric points form
-solvable groups.
+The fifty-four matrix coordinates lay out $`V(\varpi_1)` and then $`V(\varpi_6)`. On the second
+block the positive root generators act by the negated lowering matrices of $`V(\varpi_1)`, so the
+two blocks need different orderings. Renumbering all fifty-four coordinates by decreasing
+simple-root height of their weights,
+{forward (full := TauCeti.E6DoubledMinuscule.Generated.Positive.weightOrderEquiv)}`weightOrderEquiv`,
+makes every positive numbered root subgroup upper unitriangular, since a raising operator adds a
+simple root to the weight. The weight torus stays diagonal. Conjugation by the corresponding
+permutation matrix, {name}`TauCeti.permutationGL` of
+{forward (full := TauCeti.E6DoubledMinuscule.Generated.Positive.weightOrderEquiv)}`weightOrderEquiv`,
+therefore carries the positive subgroup scheme-theoretically into the upper-triangular subgroup of
+$`\operatorname{GL}_{54}`, and its geometric points form solvable groups.
 
-`isBorelCandidate_carrierDefiningIdeal` expresses this inside the generated doubled carrier.
-Maximality among smooth connected solvable subgroups is not asserted, and neither the generated
-carrier nor this subgroup is identified with the pinned simply connected group scheme of type
-`E₆` or its Borel subgroup.
+{forward (full := TauCeti.E6DoubledMinuscule.Generated.Positive.isBorelCandidate_carrierDefiningIdeal)}`isBorelCandidate_carrierDefiningIdeal`
+expresses this inside the generated doubled carrier. Maximality among smooth connected solvable
+subgroups is not asserted, and neither the generated carrier nor this subgroup is identified with
+the pinned simply connected group scheme of type $`E_6` or its Borel subgroup.
 
 ## Main declarations
 
-* `TauCeti.E6DoubledMinuscule.Generated.Positive.weightOrderEquiv`: the renumbering of the
+* {forward}`TauCeti.E6DoubledMinuscule.Generated.Positive.weightOrderEquiv`: the renumbering of the
   matrix coordinates by decreasing weight height.
-* `TauCeti.E6DoubledMinuscule.Generated.Positive.upperTriangular_comap_le_definingIdeal`: after
-  that conjugation, the positive subgroup lies in the upper-triangular subgroup.
-* `TauCeti.E6DoubledMinuscule.Generated.Positive.isBorelCandidate_carrierDefiningIdeal`: the
-  positive subgroup is a Borel candidate in the generated doubled carrier over every field.
+* {forward}`TauCeti.E6DoubledMinuscule.Generated.Positive.upperTriangular_comap_le_definingIdeal`:
+  after that conjugation, the positive subgroup lies in the upper-triangular subgroup.
+* {forward}`TauCeti.E6DoubledMinuscule.Generated.Positive.isBorelCandidate_carrierDefiningIdeal`:
+  the positive subgroup is a Borel candidate in the generated doubled carrier over every field.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §§21 and 26–28.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 17.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§21 and 26–28.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 17.
 * The argument is that of
-  `TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.Generated.Positive.BorelCandidate`, with the
-  doubled minuscule weights and the type-`E₆` root generators, and uses
-  `isUpperUnitriangular_kostantRootSubgroupMatrix_orderedWeightBasis`.
+  {module -checked}`TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.Generated.Positive.BorelCandidate`,
+  with the doubled minuscule weights and the type-$`E_6` root generators, and uses
+  {name (full := TauCeti.UniversalEnvelopingAlgebra.isUpperUnitriangular_kostantRootSubgroupMatrix_orderedWeightBasis)}`isUpperUnitriangular_kostantRootSubgroupMatrix_orderedWeightBasis`.
 -/
 
 public section
@@ -70,14 +75,15 @@ universe u
 
 noncomputable section
 
-/-- The simple-root height of an integral type-`E₆` weight, `DynkinType.weightDegree` of
-`DynkinType.E6` read on weights indexed by `Fin 6`. The rank of `DynkinType.E6` is `6` only up to
-unfolding, so this restatement is what lets it order the doubled minuscule weights `matrixWeight`.
+/-- The simple-root height of an integral type-$`E_6` weight, {name}`DynkinType.weightDegree` of
+{name}`DynkinType.E6` read on weights indexed by {lean}`Fin 6`. The rank of {name}`DynkinType.E6` is
+$`6` only up to unfolding, so this restatement is what lets it order the doubled minuscule weights
+{name}`matrixWeight`.
 -/
 def weightDegree : (Fin 6 → ℤ) →+ ℚ :=
   DynkinType.E6.weightDegree DynkinType.valid_E6
 
-/-- The height is the generic type-`E₆` simple-root height `DynkinType.weightDegree`. -/
+/-- The height is the generic type-$`E_6` simple-root height {name}`DynkinType.weightDegree`. -/
 theorem weightDegree_def : weightDegree = DynkinType.E6.weightDegree DynkinType.valid_E6 := (rfl)
 
 /-- Each positive numbered root generator has a simple root as weight, of height one. -/
@@ -97,11 +103,11 @@ finite numbering. -/
 def weightOrderEquiv : Fin 54 ≃ Fin 54 :=
   orderedWeightIndexEquiv weightDegree matrixWeight
 
-/-- The weight ordering is the generic ordering of `matrixWeight` by `weightDegree`. -/
+/-- The weight ordering is the generic ordering of {name}`matrixWeight` by {name}`weightDegree`. -/
 theorem weightOrderEquiv_def :
     weightOrderEquiv = orderedWeightIndexEquiv weightDegree matrixWeight := (rfl)
 
-/-- Renumbering the matrix basis by `weightOrderEquiv` gives the ordered weight basis. -/
+/-- Renumbering the matrix basis by {name}`weightOrderEquiv` gives the ordered weight basis. -/
 theorem matrixBasis_reindex_weightOrderEquiv :
     matrixBasis.reindex weightOrderEquiv =
       orderedWeightBasis weightDegree matrixWeight matrixBasis := by
@@ -145,8 +151,8 @@ theorem isUpperUnitriangular_reindexGL_rootSubgroupPoints_inl (i : Fin 6) (A : T
 
 variable (A : Type u) [CommRing A]
 
-/-- After conjugation by the permutation matrix of `weightOrderEquiv`, the generated positive
-subgroup lies scheme-theoretically in the upper-triangular subgroup of `GL₅₄`. -/
+/-- After conjugation by the permutation matrix of {name}`weightOrderEquiv`, the generated positive
+subgroup lies scheme-theoretically in the upper-triangular subgroup of $`\operatorname{GL}_{54}`. -/
 theorem upperTriangular_comap_le_definingIdeal :
     (GeneralLinear.UpperTriangular.definingHopfIdeal A 54).comapOfSurjective
       (GeneralLinear.conjCoordinateIso (permutationGL (k := A) weightOrderEquiv)).inv.hom
@@ -180,8 +186,9 @@ theorem upperTriangular_comap_le_definingIdeal :
       generatorCoordinateMap_inr, GeneralLinear.hom_weightTorusBaseChangeCoordinateMap,
       DiagonalizableGroup.diagonalCoordinateMap_X, hsr.ne']
 
-/-- The surjective coordinate map from the upper-triangular subgroup of `GL₅₄` onto the positive
-subgroup, induced by conjugation by the permutation matrix of `weightOrderEquiv`. -/
+/-- The surjective coordinate map from the upper-triangular subgroup of $`\operatorname{GL}_{54}`
+onto the positive subgroup, induced by conjugation by the permutation matrix of
+{name}`weightOrderEquiv`. -/
 def upperTriangularCoordinateMap :
     GeneralLinear.UpperTriangular.coordinateHopfAlgebra A 54 ⟶ coordinateHopfAlgebra A :=
   (CommHopfAlgCat.quotientIsoOfIso
@@ -191,7 +198,7 @@ def upperTriangularCoordinateMap :
       (upperTriangular_comap_le_definingIdeal A)
 
 /-- The coordinate map from the upper-triangular subgroup onto the positive subgroup is induced
-by conjugation by the permutation matrix of `weightOrderEquiv`: precomposed with the
+by conjugation by the permutation matrix of {name}`weightOrderEquiv`: precomposed with the
 upper-triangular quotient map, it is that conjugation followed by the positive quotient map. -/
 @[reassoc (attr := simp)]
 theorem coordinateMap_comp_upperTriangularCoordinateMap :

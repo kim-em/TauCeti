@@ -7,49 +7,56 @@ module
 
 public import TauCeti.Algebra.Lie.InvariantForm.RankOne
 import TauCeti.Algebra.Lie.Orthogonal.CrossProduct.Spectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cartan integers of a compact Lie algebra
 
-Let `L` be a finite-dimensional real Lie algebra with a symmetric positive definite invariant
-bilinear form `B`, the Lie algebra of a compact Lie group for instance, and let `t` be a subspace,
-such as a maximal commutative subspace. A **root pair** of `t` with root `α ∈ t*` is a pair `x, y`
-that every `H ∈ t` rotates by the angle `α(H)`: `⁅H, x⁆ = α(H) y` and `⁅H, y⁆ = -α(H) x`. These
-are the bases `v, J v` of the real root planes `TauCeti.IsRootPlane B t α E J`.
+Let $`L` be a finite-dimensional real Lie algebra with a symmetric positive definite invariant
+bilinear form $`B`, the Lie algebra of a compact Lie group for instance, and let $`t` be a subspace,
+such as a maximal commutative subspace. A *root pair* of $`t` with root $`\alpha \in t^*` is a pair
+$`x, y` that every $`H \in t` rotates by the angle $`\alpha(H)`: $`[H, x] = \alpha(H) y` and
+$`[H, y] = -\alpha(H) x`. These are the bases $`v, J(v)` of the real root planes $`E` of $`t`
+for $`B`, with rotation $`J` and root $`\alpha` ({name}`TauCeti.IsRootPlane`).
 
-This file proves that the real roots are **crystallographic**. If `x ≠ 0, y` is a root pair with
-root `α` whose bracket `Z = ⁅x, y⁆` lies in `t`, and `u ≠ 0, w` is a root pair with root `β`, then
+This file proves that the real roots are *crystallographic*. If $`x \ne 0, y` is a root pair with
+root $`\alpha` whose bracket $`Z = [x, y]` lies in $`t`, and $`u \ne 0, w` is a root pair with root
+$`\beta`, then
 
-`2 β(Z) / α(Z) ∈ ℤ`
+$`2 \beta(Z) / \alpha(Z) \in \mathbb{Z}`
 
-(`LinearMap.BilinForm.exists_int_two_mul_root_apply_lie_eq_mul_of_lie_eq_smul`). In terms of the
-vectors `a, b ∈ t` representing `α, β` through `B`, this is the integrality of the Cartan integer
+({forward}`LinearMap.BilinForm.exists_int_two_mul_root_apply_lie_eq_mul_of_lie_eq_smul`). In terms
+of the vectors $`a, b \in t` representing $`\alpha, \beta` through $`B`, this is the integrality of
+the Cartan integer
 
-`⟨β, α^∨⟩ = 2 B(a, b) / B(a, a)`
+$`\langle \beta, \alpha^\vee \rangle = 2 B(a, b) / B(a, a)`
 
-(`LinearMap.BilinForm.exists_int_two_mul_apply_eq_mul_of_lie_eq_smul`), where `α^∨ = 2 a / B(a, a)`
-is the coroot of `α`. For root planes of a maximal commutative subspace this is
-`TauCeti.IsRootPlane.exists_int_two_mul_apply_eq_mul`.
+({forward}`LinearMap.BilinForm.exists_int_two_mul_apply_eq_mul_of_lie_eq_smul`), where
+$`\alpha^\vee = 2 a / B(a, a)` is the coroot of $`\alpha`. For root planes of a maximal commutative
+subspace this is {forward}`TauCeti.IsRootPlane.exists_int_two_mul_apply_eq_mul`.
 
-The proof uses the rank-one subalgebra of the root pair `x, y`
-(`LinearMap.BilinForm.exists_injective_lieHom_soThree_of_lie_eq_smul`): a copy of `so(3)` in `L`
-whose third basis vector `K` is the element of `t` with `α(K) = 1`, a positive multiple of `Z`. Its
-adjoint action makes `L` a finite-dimensional representation of `so(3)`, in which `K` rotates the
-pair `u, w` at the speed `β(K)`. Such speeds are half-integers
-(`TauCeti.exists_int_two_mul_eq_of_lie_eq_smul`), because the complexification of `so(3)` is
-`𝔰𝔩₂(ℂ)`; so `2 β(K) = 2 β(Z) / α(Z)` is an integer.
+The proof uses the rank-one subalgebra of the root pair $`x, y`
+({name}`LinearMap.BilinForm.exists_injective_lieHom_soThree_of_lie_eq_smul`): a copy of
+$`\operatorname{so}(3)` in $`L` whose third basis vector $`K` is the element of $`t` with
+$`\alpha(K) = 1`, a positive multiple of $`Z`. Its adjoint action makes $`L` a finite-dimensional
+representation of $`\operatorname{so}(3)`, in which $`K` rotates the pair $`u, w` at the speed
+$`\beta(K)`. Such speeds are half-integers ({name}`TauCeti.exists_int_two_mul_eq_of_lie_eq_smul`),
+because the complexification of $`\operatorname{so}(3)` is $`\mathfrak{sl}_2(\mathbb{C})`; so
+$`2 \beta(K) = 2 \beta(Z) / \alpha(Z)` is an integer.
 
 ## Main results
 
-* `LinearMap.BilinForm.exists_int_two_mul_root_apply_lie_eq_mul_of_lie_eq_smul`:
-  `2 β(⁅x, y⁆) / α(⁅x, y⁆)` is an integer.
-* `LinearMap.BilinForm.exists_int_two_mul_apply_eq_mul_of_lie_eq_smul`: the Cartan integer
-  `2 B(a, b) / B(a, a)` is an integer.
-* `TauCeti.IsRootPlane.exists_int_two_mul_apply_eq_mul`: the same for two root planes.
+* {forward}`LinearMap.BilinForm.exists_int_two_mul_root_apply_lie_eq_mul_of_lie_eq_smul`:
+  $`2 \beta([x, y]) / \alpha([x, y])` is an integer.
+* {forward}`LinearMap.BilinForm.exists_int_two_mul_apply_eq_mul_of_lie_eq_smul`: the Cartan integer
+  $`2 B(a, b) / B(a, a)` is an integer.
+* {forward}`TauCeti.IsRootPlane.exists_int_two_mul_apply_eq_mul`: the same for two root planes.
 
 ## References
 
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Graduate Texts in
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Graduate Texts in
   Mathematics 98, Springer, 1985, Chapter V, §2 (the roots of a compact Lie group form a root
   system).
 -/
@@ -65,12 +72,13 @@ variable {L : Type*} [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L]
 
 open TauCeti
 
-/-- **The real roots are crystallographic.** Let `B` be a symmetric positive definite invariant
-form on a finite-dimensional real Lie algebra `L` and `t` a subspace. Let `x, y` be a root pair of
-`t` with root `α` whose bracket `⁅x, y⁆` lies in `t`, and let `u ≠ 0, w` be a root pair with root
-`β`. Then `2 β(⁅x, y⁆)` is an integer multiple of `α(⁅x, y⁆)`. When `x ≠ 0` and `α ≠ 0`,
-`α(⁅x, y⁆) > 0` (`LinearMap.BilinForm.lieInvariant.root_apply_lie_pos_of_lie_eq_smul`), and the
-integer is the Cartan integer `2 β(⁅x, y⁆) / α(⁅x, y⁆)`. -/
+/-- *The real roots are crystallographic.* Let {lean}`B` be a symmetric positive definite invariant
+form on a finite-dimensional real Lie algebra {lean}`L` and {lean}`t` a subspace. Let $`x, y` be a
+root pair of {lean}`t` with root {lean}`α` whose bracket {lean}`⁅x, y⁆` lies in {lean}`t`, and let
+$`u \ne 0, w` be a root pair with root {lean}`β`. Then $`2 \beta([x, y])` is an integer multiple of
+$`\alpha([x, y])`. When $`x \ne 0` and $`\alpha \ne 0`, $`\alpha([x, y]) > 0`
+({name}`LinearMap.BilinForm.lieInvariant.root_apply_lie_pos_of_lie_eq_smul`), and the integer is the
+Cartan integer $`2 \beta([x, y]) / \alpha([x, y])`. -/
 theorem exists_int_two_mul_root_apply_lie_eq_mul_of_lie_eq_smul (B : LinearMap.BilinForm ℝ L)
     (hBs : B.IsSymm) (hBp : B.toQuadraticMap.PosDef) (hB : B.lieInvariant L)
     (hx : ∀ H : t, ⁅(H : L), x⁆ = α H • y) (hy : ∀ H : t, ⁅(H : L), y⁆ = -(α H • x))
@@ -100,11 +108,13 @@ theorem exists_int_two_mul_root_apply_lie_eq_mul_of_lie_eq_smul (B : LinearMap.B
   rw [← hn]
   linear_combination (-2 * β Z) * hcZ
 
-/-- **The Cartan integers of a compact Lie algebra are integers.** Let `B` be a symmetric positive
-definite invariant form on a finite-dimensional real Lie algebra `L` and `t` a subspace. Let
-`x ≠ 0, y` be a root pair of `t` with root `α` whose bracket `⁅x, y⁆` lies in `t`, and `u ≠ 0, w`
-a root pair with root `β`. If `a, b ∈ t` represent `α` and `β` through `B`, then `2 B(a, b)` is an
-integer multiple of `B(a, a)`: the Cartan integer `⟨β, α^∨⟩ = 2 B(a, b) / B(a, a)` is an integer.
+/-- *The Cartan integers of a compact Lie algebra are integers.* Let {lean}`B` be a symmetric
+positive definite invariant form on a finite-dimensional real Lie algebra {lean}`L` and {lean}`t` a
+subspace. Let $`x \ne 0, y` be a root pair of {lean}`t` with root {lean}`α` whose bracket
+{lean}`⁅x, y⁆` lies in {lean}`t`, and $`u \ne 0, w` a root pair with root {lean}`β`. If
+$`a, b \in t` represent {lean}`α` and {lean}`β` through {lean}`B`, then $`2 B(a, b)` is an integer
+multiple of $`B(a, a)`: the Cartan integer
+$`\langle \beta, \alpha^\vee \rangle = 2 B(a, b) / B(a, a)` is an integer.
 -/
 theorem exists_int_two_mul_apply_eq_mul_of_lie_eq_smul (B : LinearMap.BilinForm ℝ L)
     (hBs : B.IsSymm) (hBp : B.toQuadraticMap.PosDef) (hB : B.lieInvariant L) (hx0 : x ≠ 0)
@@ -137,11 +147,12 @@ variable {L : Type*} [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L]
   {B : LinearMap.BilinForm ℝ L} {t : Submodule ℝ L} {α β : Dual ℝ t} {E E' : Submodule ℝ L}
   {J : Module.End ℝ E} {J' : Module.End ℝ E'}
 
-/-- **The Cartan integers of two root planes are integers.** Let `B` be a symmetric positive
-definite invariant form on a finite-dimensional real Lie algebra `L` and `t` a subspace containing
-every element that commutes with it, such as a maximal commutative subspace. If `E` and `E'` are
-nonzero root planes of `t` with roots `α` and `β`, and `a, b ∈ t` represent `α` and `β` through
-`B`, then the Cartan integer `⟨β, α^∨⟩ = 2 B(a, b) / B(a, a)` is an integer. -/
+/-- *The Cartan integers of two root planes are integers.* Let {lean}`B` be a symmetric positive
+definite invariant form on a finite-dimensional real Lie algebra {lean}`L` and {lean}`t` a subspace
+containing every element that commutes with it, such as a maximal commutative subspace. If {lean}`E`
+and {lean}`E'` are nonzero root planes of {lean}`t` with roots {lean}`α` and {lean}`β`, and
+$`a, b \in t` represent {lean}`α` and {lean}`β` through {lean}`B`, then the Cartan integer
+$`\langle \beta, \alpha^\vee \rangle = 2 B(a, b) / B(a, a)` is an integer. -/
 theorem exists_int_two_mul_apply_eq_mul (hE : IsRootPlane B t α E J)
     (hE' : IsRootPlane B t β E' J') (hBs : B.IsSymm) (hBp : B.toQuadraticMap.PosDef)
     (hB : B.lieInvariant L) (ht : ∀ z : L, (∀ H : t, ⁅(H : L), z⁆ = 0) → z ∈ t) (hE0 : E ≠ ⊥)

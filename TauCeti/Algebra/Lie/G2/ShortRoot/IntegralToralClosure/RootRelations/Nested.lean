@@ -8,13 +8,15 @@ module
 public import TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.Basic
 public import Mathlib.GroupTheory.Commutator.Basic
 
+set_option doc.verso true
+
 /-!
 # A highest-root commutator in the short-root G₂ carrier
 
-Write `x(t) = x_{α₁}(t)` and `y(t) = x_{α₂}(t)`, where `α₁` is short. The nested
-commutator `[y(b), [y(c), x(a)]]` belongs to the highest-root subgroup, with parameter
-`-a³bc` in the parametrization obtained by conjugating `y` by `n₂ n₁`. Here
-`nᵢ = x_{αᵢ}(1) x_{-αᵢ}(-1) x_{αᵢ}(1)`; the minus sign is fixed by these actual
+Write $`x(t) = x_{\alpha_1}(t)` and $`y(t) = x_{\alpha_2}(t)`, where $`\alpha_1` is short. The
+nested commutator $`[y(b), [y(c), x(a)]]` belongs to the highest-root subgroup, with parameter
+$`-a^3bc` in the parametrization obtained by conjugating $`y` by $`n_2 n_1`. Here
+$`n_i = x_{\alpha_i}(1) x_{-\alpha_i}(-1) x_{\alpha_i}(1)`; the minus sign is fixed by these actual
 root words rather than by an arbitrary choice of highest-root vector.
 
 The identity is integral and therefore retains the cubic parameter in characteristic three
@@ -24,11 +26,11 @@ its diagram; transfer to that group requires such an identification.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2 (Chevalley commutator relations).
-* R. Steinberg, *Lectures on Chevalley Groups*, §§3 and 6.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2 (Chevalley commutator relations).
+* R. Steinberg, _Lectures on Chevalley Groups_, §§3 and 6.
 
 The calculation uses the integral divided-power matrices of
-`TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.Basic`.
+{module}`TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.Basic`.
 -/
 
 public section
@@ -158,7 +160,7 @@ private theorem inner_commutator_matrix (a c : A) :
 
 /-- The nested long-long-short commutator is a highest-root point. The highest-root
 parametrization is the conjugate of the long simple-root parametrization by the pinned
-root word `n₂ n₁`, and its parameter is `-a³bc`. -/
+root word $`n_2 n_1`, and its parameter is $`-a^3bc`. -/
 theorem commutatorElement_long_commutatorElement_long_short (a b c : A) :
     ⁅y (Multiplicative.ofAdd b),
       ⁅y (Multiplicative.ofAdd c), x (Multiplicative.ofAdd a)⁆⁆ =

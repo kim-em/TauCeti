@@ -7,56 +7,71 @@ module
 
 public import TauCeti.Algebra.Lie.Presentation.MinusculeWeightTable.Basic
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.D.TripledWeight.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 
 /-!
 # A tripled weight representation of the type-D4 Serre presentation
 
-This file constructs a `24`-dimensional integral representation of the type-`D₄` Serre
+This file constructs a $`24`-dimensional integral representation of the type-$`D_4` Serre
 presentation. Its coordinate basis is indexed by the table
-`TauCeti.DynkinType.d4TripledWeight`, whose three blocks are the weights of the natural and two
-half-spin representations.
+{name}`TauCeti.DynkinType.d4TripledWeight`, whose three blocks are the weights of the natural and
+two half-spin representations.
 
-For a simple root `i`, the raising matrix sends the basis vector of weight `μ` to the basis vector
-of weight `μ + αᵢ` when `⟨μ, αᵢ∨⟩ = -1`, and to zero otherwise. The lowering matrix is defined
-dually. The Cartan generator acts diagonally by the simple-coroot coordinate of the weight. Every
-nonzero entry of a raising or lowering matrix is `1`, and the diagonal entries of the Cartan
-generators are the weight coordinates, in `{-1, 0, 1}`: on a minuscule weight table no sign is
-needed, which is what makes the triality symmetry of the table an unsigned symmetry of this
-representation, recorded entrywise in `raisingMatrix_trialityPerm`,
-`loweringMatrix_trialityPerm` and `cartanGeneratorMatrix_trialityPerm`. These integral matrices
-satisfy the Serre relations for the type-`D₄` Cartan matrix. Identifying this
-presentation with the split semisimple Lie algebra of type `D₄`, and hence interpreting these
+For a simple root $`i`, the raising matrix sends the basis vector of weight $`\mu` to the basis
+vector of weight $`\mu + \alpha_i` when $`\langle\mu, \alpha_i\lor\rangle = -1`, and to zero
+otherwise. The lowering matrix is defined dually. The Cartan generator acts diagonally by the
+simple-coroot coordinate of the weight. Every nonzero entry of a raising or lowering matrix is $`1`,
+and the diagonal entries of the Cartan generators are the weight coordinates, in $`\{-1, 0, 1\}`: on
+a minuscule weight table no sign is needed, which is what makes the triality symmetry of the table
+an unsigned symmetry of this representation, recorded entrywise in
+{forward (full := TauCeti.D4Tripled.raisingMatrix_trialityPerm)}`raisingMatrix_trialityPerm`,
+{forward (full := TauCeti.D4Tripled.loweringMatrix_trialityPerm)}`loweringMatrix_trialityPerm` and
+{forward (full := TauCeti.D4Tripled.cartanGeneratorMatrix_trialityPerm)}`cartanGeneratorMatrix_trialityPerm`.
+These integral matrices satisfy the Serre relations for the type-$`D_4` Cartan matrix. Identifying
+this presentation with the split semisimple Lie algebra of type $`D_4`, and hence interpreting these
 matrices as a representation of that algebra, remains downstream.
 
-This is the representation-theoretic input for the tripled type-`D₄` Chevalley carrier, a
+This is the representation-theoretic input for the tripled type-$`D_4` Chevalley carrier, a
 full-weight carrier stable under triality. The weights span the full character lattice
-by `TauCeti.DynkinType.span_range_d4TripledWeight_eq_top`; constructing the associated Kostant
+by {name}`TauCeti.DynkinType.span_range_d4TripledWeight_eq_top`; constructing the associated Kostant
 carrier, its group scheme and its triality automorphism remains downstream.
 
 ## Main declarations
 
-* `TauCeti.D4Tripled.weightTable`: the minuscule weight table the construction reads, with
-  `weightTable_cartanMatrix`, `weightTable_weight` and `weightTable_reflection` evaluating its
-  three data fields.
-* `TauCeti.D4Tripled.raisingMatrix`, `loweringMatrix`, and `cartanGeneratorMatrix`: the integral
+* {forward}`TauCeti.D4Tripled.weightTable`: the minuscule weight table the construction reads, with
+  {forward (full := TauCeti.D4Tripled.weightTable_cartanMatrix)}`weightTable_cartanMatrix`,
+  {forward (full := TauCeti.D4Tripled.weightTable_weight)}`weightTable_weight` and
+  {forward (full := TauCeti.D4Tripled.weightTable_reflection)}`weightTable_reflection` evaluating
+  its three data fields.
+* {forward}`TauCeti.D4Tripled.raisingMatrix`,
+  {forward (full := TauCeti.D4Tripled.loweringMatrix)}`loweringMatrix`, and
+  {forward (full := TauCeti.D4Tripled.cartanGeneratorMatrix)}`cartanGeneratorMatrix`: the integral
   Chevalley generators on the tripled weight basis.
-* `TauCeti.D4Tripled.rootMatrix`: the raising and lowering matrices as one family indexed by
-  signed nodes.
-* `TauCeti.D4Tripled.raisingMatrix_trialityPerm`, `loweringMatrix_trialityPerm`, and
-  `cartanGeneratorMatrix_trialityPerm`: triality carries each generator at node `i` to the
-  generator at node `trialityPermD4 i`, entrywise along `d4TripledTrialityPerm`.
-* `TauCeti.D4Tripled.isSerreSystem`: the generators satisfy the type-`D₄` Serre relations.
-* `TauCeti.D4Tripled.serreRepresentation`: the induced homomorphism from the integral type-`D₄`
-  Serre presentation.
+* {forward}`TauCeti.D4Tripled.rootMatrix`: the raising and lowering matrices as one family indexed
+  by signed nodes.
+* {forward}`TauCeti.D4Tripled.raisingMatrix_trialityPerm`,
+  {forward (full := TauCeti.D4Tripled.loweringMatrix_trialityPerm)}`loweringMatrix_trialityPerm`,
+  and
+  {forward (full := TauCeti.D4Tripled.cartanGeneratorMatrix_trialityPerm)}`cartanGeneratorMatrix_trialityPerm`:
+  triality carries each generator at node $`i` to the generator at node
+  {forward_lean (ns := TauCeti.D4Tripled)}`trialityPermD4 i`, entrywise along
+  {name}`TauCeti.DynkinType.d4TripledTrialityPerm`.
+* {forward}`TauCeti.D4Tripled.isSerreSystem`: the generators satisfy the type-$`D_4` Serre
+  relations.
+* {forward}`TauCeti.D4Tripled.serreRepresentation`: the induced homomorphism from the integral
+  type-$`D_4` Serre presentation.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IV.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§13.4 and 27.
-* R. W. Carter, *Simple Groups of Lie Type*, §12.2.
-* The construction follows the formal template of `TauCeti.Algebra.Lie.E6.Minuscule.Basic`,
-  specialized to the tripled weight table of type `D₄`.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IV.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§13.4 and 27.
+* R. W. Carter, _Simple Groups of Lie Type_, §12.2.
+* The construction follows the formal template of
+  {module -checked}`TauCeti.Algebra.Lie.E6.Minuscule.Basic`, specialized to the tripled weight table
+  of type $`D_4`.
 -/
 
 public section
@@ -71,7 +86,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 /-! ## The weight table -/
 
-/-- **The twenty-four tripled weights of type `D₄`, as a minuscule weight table.** The type-`D₄`
+/-- *The twenty-four tripled weights of type $`D_4`, as a minuscule weight table.* The type-$`D_4`
 Cartan matrix is symmetric, so no transpose is needed to place the coroot index first. -/
 def weightTable : TauCeti.MinusculeWeightTable (Fin 4) (Fin 24) where
   cartanMatrix := CartanMatrix.D 4
@@ -87,17 +102,17 @@ def weightTable : TauCeti.MinusculeWeightTable (Fin 4) (Fin 24) where
     exact d4TripledWeight_reflection_apply i a j
   weight_injective := d4TripledWeight_injective
 
-/-- The Cartan matrix of the tripled type-`D₄` weight table is the `D₄` Cartan matrix. -/
+/-- The Cartan matrix of the tripled type-$`D_4` weight table is the $`D_4` Cartan matrix. -/
 @[simp]
 theorem weightTable_cartanMatrix : weightTable.cartanMatrix = CartanMatrix.D 4 :=
   (rfl)
 
-/-- The weights of the tripled type-`D₄` weight table are the tripled weights. -/
+/-- The weights of the tripled type-$`D_4` weight table are the tripled weights. -/
 @[simp]
 theorem weightTable_weight : weightTable.weight = d4TripledWeight :=
   (rfl)
 
-/-- The simple reflections of the tripled type-`D₄` weight table are the tripled reflections. -/
+/-- The simple reflections of the tripled type-$`D_4` weight table are the tripled reflections. -/
 @[simp]
 theorem weightTable_reflection (i : Fin 4) :
     weightTable.reflection i = d4TripledReflection i :=
@@ -105,8 +120,8 @@ theorem weightTable_reflection (i : Fin 4) :
 
 /-! ## Triality symmetry -/
 
-/-- **Triality as a symmetry of the tripled minuscule weight table.** It acts simultaneously on
-the type-`D₄` nodes and on the twenty-four weight indices. -/
+/-- *Triality as a symmetry of the tripled minuscule weight table.* It acts simultaneously on
+the type-$`D_4` nodes and on the twenty-four weight indices. -/
 def trialitySymmetry : weightTable.Symmetry where
   nodePerm := trialityPermD4
   indexPerm := d4TripledTrialityPerm
@@ -142,15 +157,15 @@ theorem trialitySymmetry_pow_three : trialitySymmetry ^ 3 = 1 := by
 
 /-! ## The Chevalley generators -/
 
-/-- The raising matrix of the `i`-th simple root on the integral tripled weight basis. -/
+/-- The raising matrix of the {lean}`i`-th simple root on the integral tripled weight basis. -/
 def raisingMatrix (i : Fin 4) : Matrix (Fin 24) (Fin 24) ℤ :=
   weightTable.raisingMatrix i
 
-/-- The lowering matrix of the `i`-th simple root on the integral tripled weight basis. -/
+/-- The lowering matrix of the {lean}`i`-th simple root on the integral tripled weight basis. -/
 def loweringMatrix (i : Fin 4) : Matrix (Fin 24) (Fin 24) ℤ :=
   weightTable.loweringMatrix i
 
-/-- The diagonal matrix of the `i`-th simple coroot on the integral tripled weight basis. -/
+/-- The diagonal matrix of the {lean}`i`-th simple coroot on the integral tripled weight basis. -/
 def cartanGeneratorMatrix (i : Fin 4) : Matrix (Fin 24) (Fin 24) ℤ :=
   weightTable.cartanGeneratorMatrix i
 
@@ -198,41 +213,42 @@ theorem cartanGeneratorMatrix_apply (i : Fin 4) (a b : Fin 24) :
 
 /-! ## Triality on the generators
 
-Triality permutes the weight basis by `d4TripledTrialityPerm` and the nodes by `trialityPermD4`,
-and it carries each Chevalley generator at a node to the generator at the image node, with no
-change of sign: reading a generator at the image node in the image basis gives back the generator
-at the original node.
+Triality permutes the weight basis by {name}`d4TripledTrialityPerm` and the nodes by
+{name}`trialityPermD4`, and it carries each Chevalley generator at a node to the generator at the
+image node, with no change of sign: reading a generator at the image node in the image basis gives
+back the generator at the original node.
 
-None of the three equations is a `simp` lemma: the entry formulas `raisingMatrix_apply`,
-`loweringMatrix_apply` and `cartanGeneratorMatrix_apply` are, and they already rewrite both sides
-to conditions on the weight table, so the left-hand sides below are not `simp`-normal. -/
+None of the three equations is a {tactic}`simp` lemma: the entry formulas
+{forward}`raisingMatrix_apply`, {forward}`loweringMatrix_apply` and
+{forward}`cartanGeneratorMatrix_apply` are, and they already rewrite both sides to conditions on the
+weight table, so the left-hand sides below are not {tactic}`simp`-normal. -/
 
-/-- Triality carries the raising matrix at node `i` to the raising matrix at node
-`trialityPermD4 i`, entrywise along `d4TripledTrialityPerm`. -/
+/-- Triality carries the raising matrix at node {lean}`i` to the raising matrix at node
+{lean}`trialityPermD4 i`, entrywise along {name}`d4TripledTrialityPerm`. -/
 theorem raisingMatrix_trialityPerm (i : Fin 4) (a b : Fin 24) :
     raisingMatrix (trialityPermD4 i) (d4TripledTrialityPerm a) (d4TripledTrialityPerm b) =
       raisingMatrix i a b :=
   TauCeti.MinusculeWeightTable.Symmetry.raisingMatrix_apply
     (T := weightTable) trialitySymmetry i a b
 
-/-- Triality carries the lowering matrix at node `i` to the lowering matrix at node
-`trialityPermD4 i`, entrywise along `d4TripledTrialityPerm`. -/
+/-- Triality carries the lowering matrix at node {lean}`i` to the lowering matrix at node
+{lean}`trialityPermD4 i`, entrywise along {name}`d4TripledTrialityPerm`. -/
 theorem loweringMatrix_trialityPerm (i : Fin 4) (a b : Fin 24) :
     loweringMatrix (trialityPermD4 i) (d4TripledTrialityPerm a) (d4TripledTrialityPerm b) =
       loweringMatrix i a b :=
   TauCeti.MinusculeWeightTable.Symmetry.loweringMatrix_apply
     (T := weightTable) trialitySymmetry i a b
 
-/-- Triality carries the Cartan generator at node `i` to the Cartan generator at node
-`trialityPermD4 i`, entrywise along `d4TripledTrialityPerm`. -/
+/-- Triality carries the Cartan generator at node {lean}`i` to the Cartan generator at node
+{lean}`trialityPermD4 i`, entrywise along {name}`d4TripledTrialityPerm`. -/
 theorem cartanGeneratorMatrix_trialityPerm (i : Fin 4) (a b : Fin 24) :
     cartanGeneratorMatrix (trialityPermD4 i) (d4TripledTrialityPerm a) (d4TripledTrialityPerm b) =
       cartanGeneratorMatrix i a b :=
   TauCeti.MinusculeWeightTable.Symmetry.cartanGeneratorMatrix_apply
     (T := weightTable) trialitySymmetry i a b
 
-/-- Triality carries the raising matrix at node `i` to the raising matrix at node
-`trialityPermD4 i`, as a matrix reindexing identity. -/
+/-- Triality carries the raising matrix at node {lean}`i` to the raising matrix at node
+{lean}`trialityPermD4 i`, as a matrix reindexing identity. -/
 @[simp]
 theorem raisingMatrix_trialityPerm_submatrix (i : Fin 4) :
     (raisingMatrix (trialityPermD4 i)).submatrix d4TripledTrialityPerm
@@ -240,8 +256,8 @@ theorem raisingMatrix_trialityPerm_submatrix (i : Fin 4) :
   TauCeti.MinusculeWeightTable.Symmetry.raisingMatrix_submatrix
     (T := weightTable) trialitySymmetry i
 
-/-- Triality carries the lowering matrix at node `i` to the lowering matrix at node
-`trialityPermD4 i`, as a matrix reindexing identity. -/
+/-- Triality carries the lowering matrix at node {lean}`i` to the lowering matrix at node
+{lean}`trialityPermD4 i`, as a matrix reindexing identity. -/
 @[simp]
 theorem loweringMatrix_trialityPerm_submatrix (i : Fin 4) :
     (loweringMatrix (trialityPermD4 i)).submatrix d4TripledTrialityPerm
@@ -249,8 +265,8 @@ theorem loweringMatrix_trialityPerm_submatrix (i : Fin 4) :
   TauCeti.MinusculeWeightTable.Symmetry.loweringMatrix_submatrix
     (T := weightTable) trialitySymmetry i
 
-/-- Triality carries the Cartan generator at node `i` to the Cartan generator at node
-`trialityPermD4 i`, as a matrix reindexing identity. -/
+/-- Triality carries the Cartan generator at node {lean}`i` to the Cartan generator at node
+{lean}`trialityPermD4 i`, as a matrix reindexing identity. -/
 @[simp]
 theorem cartanGeneratorMatrix_trialityPerm_submatrix (i : Fin 4) :
     (cartanGeneratorMatrix (trialityPermD4 i)).submatrix d4TripledTrialityPerm
@@ -270,20 +286,20 @@ theorem loweringMatrix_pow_two (i : Fin 4) : loweringMatrix i ^ 2 = 0 :=
 
 /-! ## The Serre relations -/
 
-/-- At each simple node, the three integral tripled matrices form an `sl₂` triple. -/
+/-- At each simple node, the three integral tripled matrices form an $`sl_2` triple. -/
 theorem isSl2Triple (i : Fin 4) :
     _root_.IsSl2Triple (cartanGeneratorMatrix i) (raisingMatrix i) (loweringMatrix i) :=
   weightTable.isSl2Triple i (exists_d4TripledWeight_apply_eq_neg_one i)
 
-/-- **The integral `24`-dimensional tripled matrices satisfy the Serre relations of type
-`D₄`.** The type-`D₄` Cartan matrix is symmetric, so no transpose is needed to place the coroot
+/-- *The integral $`24`-dimensional tripled matrices satisfy the Serre relations of type
+$`D_4`.* The type-$`D_4` Cartan matrix is symmetric, so no transpose is needed to place the coroot
 index first. -/
 theorem isSerreSystem :
     TauCeti.IsSerreSystem ℤ (CartanMatrix.D 4) cartanGeneratorMatrix raisingMatrix
       loweringMatrix :=
   weightTable.isSerreSystem
 
-/-- The integral `24`-dimensional tripled representation of the type-`D₄` Serre presentation. -/
+/-- The integral $`24`-dimensional tripled representation of the type-$`D_4` Serre presentation. -/
 noncomputable def serreRepresentation :
     Matrix.ToLieAlgebra ℤ (CartanMatrix.D 4) →ₗ⁅ℤ⁆ Matrix (Fin 24) (Fin 24) ℤ :=
   weightTable.serreRepresentation

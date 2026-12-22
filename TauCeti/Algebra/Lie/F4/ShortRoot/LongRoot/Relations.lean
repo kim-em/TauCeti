@@ -7,14 +7,17 @@ module
 
 public import TauCeti.Algebra.Lie.F4.ShortRoot.Carrier
 import TauCeti.LinearAlgebra.Matrix.UnipotentCommutator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nested commutators at the long simple roots of the short-root F₄ carrier
 
 The two long simple roots, Bourbaki nodes one and two (indices zero and one), form an
-`A₂` subsystem. Their positive and negative root points satisfy
-`⁅⁅xᵢ(t), xⱼ(s)⁆, x₋ⱼ(r)⁆ = xᵢ(t * s * r)` and its negative-root counterpart.
-These nonzero Chevalley relations fix the normalization of the root at `αᵢ + αⱼ`
+$`A_2` subsystem. Their positive and negative root points satisfy
+$`[[x_i(t), x_j(s)], x_{-j}(r)] = x_i(t \cdot s \cdot r)` and its negative-root counterpart.
+These nonzero Chevalley relations fix the normalization of the root at $`\alpha_i + \alpha_j`
 against the numbered simple-root parameters.
 
 The identities hold over every commutative ring, including rings with two-torsion.
@@ -26,17 +29,17 @@ scheme, and these relations transfer to that group only along such an identifica
 
 ## Main results
 
-* `TauCeti.F4ShortRoot.commutatorElement_commutatorElement_rootSubgroupPoints_inl_of_lt_two`
-* `TauCeti.F4ShortRoot.commutatorElement_commutatorElement_rootSubgroupPoints_inr_of_lt_two`
+* {forward}`TauCeti.F4ShortRoot.commutatorElement_commutatorElement_rootSubgroupPoints_inl_of_lt_two`
+* {forward}`TauCeti.F4ShortRoot.commutatorElement_commutatorElement_rootSubgroupPoints_inr_of_lt_two`
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§25–26.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§25–26.
 
 The proof specializes the integral unipotent calculation of
-`TauCeti.LinearAlgebra.Matrix.UnipotentCommutator`, following the carrier-level transport in
-`TauCeti.Algebra.Lie.E7.Minuscule.ChevalleyRelations`.
+{module}`TauCeti.LinearAlgebra.Matrix.UnipotentCommutator`, following the carrier-level transport in
+{module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.ChevalleyRelations`.
 -/
 
 public section
@@ -57,7 +60,7 @@ private theorem cartanMatrix_eq_neg_one_of_lt_two {i j : Fin 4}
   rcases hnodes with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> decide
 
 /-- At the distinct long simple nodes, the positive nested commutator recovers the first
-positive root point with parameter `t * s * r`, over every commutative ring. -/
+positive root point with parameter $`t \cdot s \cdot r`, over every commutative ring. -/
 theorem commutatorElement_commutatorElement_rootSubgroupPoints_inl_of_lt_two {i j : Fin 4}
     (hi : (i : ℕ) < 2) (hj : (j : ℕ) < 2) (hij : i ≠ j)
     (A : Type u) [CommRing A] (t s r : A) :
@@ -85,7 +88,7 @@ theorem commutatorElement_commutatorElement_rootSubgroupPoints_inl_of_lt_two {i 
     (by rw [coe_rootSubgroupPoints_inr_of_lt_two j hj, toAdd_ofAdd])
 
 /-- At the distinct long simple nodes, the negative nested commutator recovers the first
-negative root point with parameter `t * s * r`, over every commutative ring. -/
+negative root point with parameter $`t \cdot s \cdot r`, over every commutative ring. -/
 theorem commutatorElement_commutatorElement_rootSubgroupPoints_inr_of_lt_two {i j : Fin 4}
     (hi : (i : ℕ) < 2) (hj : (j : ℕ) < 2) (hij : i ≠ j)
     (A : Type u) [CommRing A] (t s r : A) :

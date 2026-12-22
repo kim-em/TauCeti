@@ -11,52 +11,60 @@ import TauCeti.Algebra.DirectSum.Internal
 import TauCeti.Analysis.InnerProductSpace.Spectral.Relative
 import TauCeti.LinearAlgebra.BilinearForm.LinearIndependent
 import TauCeti.LinearAlgebra.BilinearForm.QuarterTurn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of root-plane decompositions
 
-Let `L` be a finite-dimensional real Lie algebra with a symmetric positive definite bilinear form
-`B` which is invariant, `B ⁅x, y⁆ z = -B y ⁅x, z⁆`, as for the Lie algebra of a compact Lie group
-with an `Ad`-invariant inner product. Let `t` be a commutative subspace of `L`, such as the Lie
-algebra of a torus. The maps `ad H`, for `H ∈ t`, are then pairwise commuting and skew for `B`.
+Let $`L` be a finite-dimensional real Lie algebra with a symmetric positive definite bilinear form
+$`B` which is invariant, $`B([x, y], z) = -B(y, [x, z])`, as for the Lie algebra of a compact Lie
+group with an $`\operatorname{Ad}`-invariant inner product. Let $`t` be a commutative subspace of
+$`L`, such as the Lie algebra of a torus. The maps $`\operatorname{ad}(H)`, for $`H \in t`, are then
+pairwise commuting and skew for $`B`.
 
-This file proves that `L` splits as a `B`-orthogonal direct sum
+This file proves that $`L` splits as a $`B`-orthogonal direct sum
 
-`L = 𝔷(t) ⊕ E₁ ⊕ ⋯ ⊕ E_r`
+$`L = \mathfrak{z}(t) \oplus E_1 \oplus \cdots \oplus E_r`
 
-of the centralizer `𝔷(t) = {x | ⁅H, x⁆ = 0 for all H ∈ t}` and finitely many planes `E_k`, each a
-**root plane** of `t` (`TauCeti.IsRootPlane B t α_k E_k J_k`): `J_k` is a `B`-skew complex
-structure on `E_k` and every `H ∈ t` acts on `E_k` by `ad H = α_k(H) J_k`, for a nonzero linear
-functional `α_k` on `t` (`TauCeti.exists_isInternal_isRootPlane`). These are the real root planes
-and the real roots of `t`; a root may occur on several planes.
+of the centralizer $`\mathfrak{z}(t) = \{x \mid [H, x] = 0 \text{ for all } H \in t\}` and finitely
+many planes $`E_k`, each a *root plane* of $`t`
+({name}`TauCeti.IsRootPlane` for $`B`, $`t`, $`\alpha_k`, $`E_k` and $`J_k`): $`J_k` is a
+$`B`-skew complex structure on $`E_k` and every $`H \in t` acts on $`E_k` by
+$`ad H = \alpha_k(H) J_k`, for a nonzero linear functional $`\alpha_k` on $`t`
+({forward}`TauCeti.exists_isInternal_isRootPlane`). These are the real root planes and the real
+roots of $`t`; a root may occur on several planes.
 
-This is the real form of the weight decomposition of the complexified adjoint action: over `ℂ`
-each plane `E_k ⊗ ℂ` is the sum of the weight lines of `±i α_k`. For the Lie algebra of a maximal
-torus of a compact Lie group, the centralizer `𝔷(t)` is `t` itself, which gives the root-plane
-decomposition `𝔤 = t ⊕ ⨁ E_k` (`TauCeti.Lie.IsMaximalTorus.exists_isInternal_isRootPlane`, in
-`TauCeti.Geometry.Lie.Subgroup.Torus.Root.Plane`). The formulas of
-`TauCeti.Algebra.Lie.Coadjoint.RootPlane` for the Kirillov–Kostant–Souriau form and the height
-Hessians of coadjoint orbits through `t` take such planes as input.
+This is the real form of the weight decomposition of the complexified adjoint action: over
+$`\mathbb{C}` each plane $`E_k \otimes \mathbb{C}` is the sum of the weight lines of
+$`\pm i \alpha_k`. For the Lie algebra of a maximal torus of a compact Lie group, the centralizer
+$`\mathfrak{z}(t)` is $`t` itself, which gives the root-plane decomposition
+$`\mathfrak{g} = t \oplus \bigoplus E_k`
+({name (scope := "TauCeti.Geometry.Lie.Subgroup.Torus.Root.Plane")}`TauCeti.Lie.IsMaximalTorus.exists_isInternal_isRootPlane`,
+in {module -checked}`TauCeti.Geometry.Lie.Subgroup.Torus.Root.Plane`). The formulas of
+{module}`TauCeti.Algebra.Lie.Coadjoint.RootPlane` for the Kirillov–Kostant–Souriau form and the
+height Hessians of coadjoint orbits through $`t` take such planes as input.
 
 ## Main results
 
-* `TauCeti.exists_isInternal_isRootPlane`: a commutative subspace `t` of a Lie algebra with a
-  positive definite invariant form splits the Lie algebra into the centralizer of `t` and
+* {forward}`TauCeti.exists_isInternal_isRootPlane`: a commutative subspace $`t` of a Lie algebra
+  with a positive definite invariant form splits the Lie algebra into the centralizer of $`t` and
   pairwise orthogonal two-dimensional root planes with nonzero roots.
 
 ## Implementation notes
 
-The proof transports the problem to Euclidean space through a linear isometry from `B`
-(`LinearMap.BilinForm.exists_linearEquiv_euclideanSpace_apply_apply`) and applies the real normal
-form of a commuting linear family of skew-symmetric maps
-(`TauCeti.exists_orthonormal_apply_eq_smul_of_skew_of_linearMap`) to `H ↦ ad H`, with the
-orthogonal direct sum of its planes (`TauCeti.isInternal_planeDecomposition`). The planes are
-spanned by the images `q_k, p_k` of its orthonormal pairs, and `J_k` is the quarter turn
-`v ↦ B(q_k, v) p_k - B(p_k, v) q_k` (`LinearMap.BilinForm.quarterTurn`).
+The proof transports the problem to Euclidean space through a linear isometry from $`B`
+({name}`LinearMap.BilinForm.exists_linearEquiv_euclideanSpace_apply_apply`) and applies the real
+normal form of a commuting linear family of skew-symmetric maps
+({name}`TauCeti.exists_orthonormal_apply_eq_smul_of_skew_of_linearMap`) to $`H \mapsto ad H`, with
+the orthogonal direct sum of its planes ({name}`TauCeti.isInternal_planeDecomposition`). The planes
+are spanned by the images $`q_k, p_k` of its orthonormal pairs, and $`J_k` is the quarter turn
+$`v \mapsto B(q_k, v) p_k - B(p_k, v) q_k` ({name}`LinearMap.BilinForm.quarterTurn`).
 
 ## References
 
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Graduate Texts in
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Graduate Texts in
   Mathematics 98, Springer, 1985, Chapter IV, § 1 and Chapter V, § 1 (the real root
   decomposition of a compact Lie algebra).
 -/
@@ -74,8 +82,8 @@ namespace TauCeti
 
 variable {L : Type*} [LieRing L] [LieAlgebra ℝ L] {B : LinearMap.BilinForm ℝ L}
 
-/-- On the plane of a `B`-orthonormal pair `(q, p)` with `⁅H, q⁆ = a p` and `⁅H, p⁆ = -a q`, the
-map `ad H` is `a` times the quarter turn. -/
+/-- On the plane of a {lean}`B`-orthonormal pair $`(q, p)` with {lean}`⁅H, q⁆ = a • p` and
+{lean}`⁅H, p⁆ = -(a • q)`, the map $`\operatorname{ad}(H)` is {lean}`a` times the quarter turn. -/
 private theorem lie_eq_smul_quarterTurn {q p H v : L} {a : ℝ} (hqq : B q q = 1) (hqp : B q p = 0)
     (hpq : B p q = 0) (hpp : B p p = 1) (hq : ⁅H, q⁆ = a • p) (hp : ⁅H, p⁆ = -(a • q))
     (hv : v ∈ Submodule.span ℝ {q, p}) : ⁅H, v⁆ = a • B.quarterTurn q p v := by
@@ -86,14 +94,15 @@ private theorem lie_eq_smul_quarterTurn {q p H v : L} {a : ℝ} (hqq : B q q = 1
 
 variable [FiniteDimensional ℝ L]
 
-/-- The centralizer of `t`, together with the planes spanned by the pairs `(q k, p k)`. -/
+/-- The centralizer of {lean}`t`, together with the planes spanned by the pairs $`(q(k), p(k))`. -/
 private def rootPlaneFamily (t : Submodule ℝ L) {r : ℕ} (q p : Fin r → L) (o : Option (Fin r)) :
     Submodule ℝ L :=
   o.elim (⨅ H : t, LinearMap.ker (LieAlgebra.ad ℝ L H)) fun k ↦ Submodule.span ℝ {q k, p k}
 
-/-- The real normal form of `H ↦ ad H` on `L`, transported from Euclidean space: `B`-orthonormal
-pairs `(q k, p k)` with `⁅H, q k⁆ = α_k(H) p k` and `⁅H, p k⁆ = -α_k(H) q k`, whose planes together
-with the centralizer of `t` form a `B`-orthogonal direct sum decomposition of `L`. -/
+/-- The real normal form of $`H \mapsto ad H` on {lean}`L`, transported from Euclidean space:
+{lean}`B`-orthonormal pairs $`(q(k), p(k))` with $`[H, q(k)] = \alpha_k(H) p(k)` and
+$`[H, p(k)] = -\alpha_k(H) q(k)`, whose planes together with the centralizer of {lean}`t` form a
+{lean}`B`-orthogonal direct sum decomposition of {lean}`L`. -/
 private theorem exists_isInternal_rootPlaneFamily (hB : B.IsSymm)
     (hpos : ∀ x, x ≠ 0 → 0 < B x x) (hinv : B.lieInvariant L) {t : Submodule ℝ L}
     (ht : ∀ H ∈ t, ∀ H' ∈ t, ⁅H, H'⁆ = 0) :
@@ -142,11 +151,12 @@ private theorem exists_isInternal_rootPlaneFamily (hB : B.IsSymm)
     rw [← e.apply_symm_apply v, ← e.apply_symm_apply w, he]
     exact (pairwise_isOrtho_planeDecomposition hon hoo').symm.inner_eq hw hv
 
-/-- **Root-plane decomposition.** Let `B` be a symmetric positive definite invariant bilinear form
-on a finite-dimensional real Lie algebra `L` and let `t` be a subspace whose elements commute. Then
-`L` is the internal direct sum of the centralizer `𝔷(t) = ⋂_{H ∈ t} ker (ad H)` and finitely many
-two-dimensional root planes `E_k` of `t` with nonzero roots `α_k`, on which `ad H = α_k(H) J_k`;
-the planes are `B`-orthogonal to each other and to `𝔷(t)`. -/
+/-- *Root-plane decomposition.* Let {lean}`B` be a symmetric positive definite invariant bilinear
+form on a finite-dimensional real Lie algebra {lean}`L` and let {lean}`t` be a subspace whose
+elements commute. Then {lean}`L` is the internal direct sum of the centralizer
+$`\mathfrak{z}(t) = \bigcap_{H \in t} \ker(\operatorname{ad}(H))` and finitely many two-dimensional
+root planes $`E_k` of {lean}`t` with nonzero roots $`\alpha_k`, on which $`ad H = \alpha_k(H) J_k`;
+the planes are {lean}`B`-orthogonal to each other and to $`\mathfrak{z}(t)`. -/
 theorem exists_isInternal_isRootPlane (hB : B.IsSymm) (hpos : ∀ x, x ≠ 0 → 0 < B x x)
     (hinv : B.lieInvariant L) {t : Submodule ℝ L} (ht : ∀ H ∈ t, ∀ H' ∈ t, ⁅H, H'⁆ = 0) :
     ∃ (r : ℕ) (α : Fin r → Dual ℝ t) (E : Fin r → Submodule ℝ L)

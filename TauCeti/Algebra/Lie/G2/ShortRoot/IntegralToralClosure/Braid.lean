@@ -7,11 +7,13 @@ module
 
 public import TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.Basic
 
+set_option doc.verso true
+
 /-!
 # The six-term braid relation in the short-root G₂ carrier
 
-The pinned root words `nᵢ = xᵢ(1) x₋ᵢ(-1) xᵢ(1)` in the seven-dimensional short-root
-module satisfy `(n₀ n₁)³ = (n₁ n₀)³`. This is the type-G₂ braid relation, with six
+The pinned root words $`n_i = x_i(1) x_{-i}(-1) x_i(1)` in the seven-dimensional short-root
+module satisfy $`(n_0 n_1)^3 = (n_1 n_0)^3`. This is the type-G₂ braid relation, with six
 alternating factors, not the three-factor relation for a single bond.
 
 The identity holds in the integral toral-closure carrier over every commutative ring,
@@ -21,11 +23,11 @@ It does not identify the carrier with an independently pinned group scheme.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Section 3.
-* R. W. Carter, *Simple Groups of Lie Type*, Section 7.2.
+* R. Steinberg, _Lectures on Chevalley Groups_, Section 3.
+* R. W. Carter, _Simple Groups of Lie Type_, Section 7.2.
 
 The root parametrizations and their integral matrix formulas are those of
-`TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.Basic`.
+{module}`TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.Basic`.
 -/
 
 public section
@@ -74,7 +76,7 @@ private theorem coe_root_word (A : Type*) [CommRing A] (i : Fin 2) :
       ← Matrix.ext_iff, Fin.forall_fin_succ]
 
 /-- The pinned simple-root words satisfy the six-term type-G₂ braid relation over every
-commutative ring. Node `0` is short and node `1` is long in Bourbaki numbering. -/
+commutative ring. Node $`0` is short and node $`1` is long in Bourbaki numbering. -/
 theorem rootSubgroupPoints_braid (A : Type*) [CommRing A] :
     let n := fun i : Fin 2 =>
       rootSubgroupPoints (.inl i) A (Multiplicative.ofAdd 1) *

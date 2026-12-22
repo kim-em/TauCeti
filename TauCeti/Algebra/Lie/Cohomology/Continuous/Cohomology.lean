@@ -10,63 +10,82 @@ public import TauCeti.Algebra.Lie.Cohomology.Continuous.Map
 public import TauCeti.Topology.Algebra.Lie.Discrete
 
 import Mathlib.Topology.LocallyConstant.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous Lie algebra cohomology in all degrees
 
-Let `L` be a Lie algebra carrying a topology and `M` an `L`-module regarded as discrete. In
-`TauCeti.Algebra.Lie.Cohomology.Continuous.Cochain`, the continuous `n`-cochains with values in `M`
-were defined as the submodule `continuousCochain R L M n` of locally constant alternating maps
-`L [⋀^Fin n]→ₗ[R] M`. This file determines when the Chevalley–Eilenberg differential preserves
-continuous cochains, defines continuous cocycles, coboundaries, and cohomology in every degree with
-their functoriality, and identifies degrees zero and two with `L`-invariants and
-`continuousSecondCohomology`.
+Let $`L` be a Lie algebra carrying a topology and $`M` an $`L`-module regarded as discrete. In
+{module}`TauCeti.Algebra.Lie.Cohomology.Continuous.Cochain`, the continuous $`n`-cochains with
+values in $`M` were defined as the submodule $`\operatorname{continuousCochain}(R, L, M, n)` of
+locally constant alternating maps from $`L^n` to $`M`, $`R`-linear and alternating in $`n`
+arguments. This file determines when the Chevalley–Eilenberg differential preserves continuous
+cochains, defines continuous cocycles, coboundaries, and cohomology in every degree with their
+functoriality, and identifies degrees zero and two with $`L`-invariants and
+{forward_lean (ns := TauCeti.LieModule.Cohomology)}`continuousSecondCohomology`.
 
-For a fixed element `x : L`, the Lie derivative `ω ↦ ⁅x, ω⁆` preserves continuous `n`-cochains as
-soon as `⁅x, ·⁆ : L → L` is continuous (`lie_mem_continuousCochain`), with no continuity assumption
-on `M`. By contrast, in degree zero `(d ω) ![x] = ⁅x, ω ![]⁆` preserves continuous cochains if and
-only if every orbit map `⁅·, m⁆ : L → M` is locally constant
-(`forall_d_zero_mem_continuousCochain_iff`). Together with continuity of the Lie bracket on `L`,
-this condition makes `d R L M n` map `continuousCochain R L M n` into
-`continuousCochain R L M (n + 1)` in every degree (`d_mem_continuousCochain`).
+For a fixed element $`x : L`, the Lie derivative $`\omega \mapsto [x, \omega]` preserves continuous
+$`n`-cochains as soon as $`[x, \cdot] \colon L \to L` is continuous
+({forward (full := TauCeti.LieModule.Cohomology.lie_mem_continuousCochain)}`lie_mem_continuousCochain`),
+with no continuity assumption on $`M`. By contrast, in degree zero $`(d\omega)(x) = [x, \omega()]`
+preserves continuous cochains if and only if every orbit map $`[\cdot, m] \colon L \to M` is locally
+constant
+({forward (full := TauCeti.LieModule.Cohomology.forall_d_zero_mem_continuousCochain_iff)}`forall_d_zero_mem_continuousCochain_iff`).
+Together with continuity of the Lie bracket on $`L`, this condition makes $`d(R, L, M, n)` map
+$`\operatorname{continuousCochain}(R, L, M, n)` into
+$`\operatorname{continuousCochain}(R, L, M, n + 1)` in every degree
+({forward (full := TauCeti.LieModule.Cohomology.d_mem_continuousCochain)}`d_mem_continuousCochain`).
 
-As in `TauCeti.Algebra.Lie.Cohomology.Continuous.Basic`, the carrier modules
-`continuousCocycle R L M n`, `continuousCoboundary R L M n`, and `continuousCohomology R L M n`
-carry no proof hypotheses in their types, and are functorial along any continuous Lie algebra
-morphism `φ : L' →ₗ⁅R⁆ L` and intertwining linear map `e : M →ₗ[R] M'` (`continuousCohomologyMap`,
-`continuousCohomologyEquiv`). The categorical cochain complex and homology comparison are developed
-in `TauCeti.Algebra.Lie.Cohomology.Continuous.Complex`.
+As in {module}`TauCeti.Algebra.Lie.Cohomology.Continuous.Basic`, the carrier modules
+{forward (full := TauCeti.LieModule.Cohomology.continuousCocycle)}`continuousCocycle` of $`R`, $`L`,
+$`M`, $`n`,
+{forward (full := TauCeti.LieModule.Cohomology.continuousCoboundary)}`continuousCoboundary` of $`R`,
+$`L`, $`M`, $`n`, and
+{forward (full := TauCeti.LieModule.Cohomology.continuousCohomology)}`continuousCohomology` of $`R`,
+$`L`, $`M`, $`n` carry no proof hypotheses in their types, and are functorial along any continuous
+Lie algebra morphism $`\varphi` from $`L'` to $`L` over $`R` and intertwining linear map $`e` from
+$`M` to $`M'` over $`R`
+({forward (full := TauCeti.LieModule.Cohomology.continuousCohomologyMap)}`continuousCohomologyMap`,
+{forward (full := TauCeti.LieModule.Cohomology.continuousCohomologyEquiv)}`continuousCohomologyEquiv`).
+The categorical cochain complex and homology comparison are developed in
+{module -checked}`TauCeti.Algebra.Lie.Cohomology.Continuous.Complex`.
 
 ## Main definitions
 
-* `TauCeti.LieModule.Cohomology.continuousCocycle`,
-  `TauCeti.LieModule.Cohomology.continuousCoboundary`,
-  `TauCeti.LieModule.Cohomology.continuousCohomology`: continuous cocycles, coboundaries, and
-  cohomology of `L` with discrete coefficients in `M` in every degree.
-* `TauCeti.LieModule.Cohomology.continuousCocycleMap`,
-  `TauCeti.LieModule.Cohomology.continuousCohomologyMap`,
-  `TauCeti.LieModule.Cohomology.continuousCohomologyEquiv`: functoriality of continuous cocycles and
-  continuous cohomology.
-* `TauCeti.LieModule.Cohomology.continuousCohomologyZeroEquiv`,
-  `TauCeti.LieModule.Cohomology.continuousCohomologyTwoEquiv`: identifications with
-  `LieModule.maxTrivSubmodule` in degree zero and `continuousSecondCohomology` in degree two.
+* {forward}`TauCeti.LieModule.Cohomology.continuousCocycle`,
+  {forward}`TauCeti.LieModule.Cohomology.continuousCoboundary`,
+  {forward}`TauCeti.LieModule.Cohomology.continuousCohomology`: continuous cocycles, coboundaries,
+  and cohomology of $`L` with discrete coefficients in $`M` in every degree.
+* {forward}`TauCeti.LieModule.Cohomology.continuousCocycleMap`,
+  {forward}`TauCeti.LieModule.Cohomology.continuousCohomologyMap`,
+  {forward}`TauCeti.LieModule.Cohomology.continuousCohomologyEquiv`: functoriality of continuous
+  cocycles and continuous cohomology.
+* {forward}`TauCeti.LieModule.Cohomology.continuousCohomologyZeroEquiv`,
+  {forward}`TauCeti.LieModule.Cohomology.continuousCohomologyTwoEquiv`: identifications with
+  {name}`LieModule.maxTrivSubmodule` in degree zero and
+  {forward_lean (ns := TauCeti.LieModule.Cohomology)}`continuousSecondCohomology` in degree two.
 
 ## Main results
 
-* `TauCeti.LieModule.Cohomology.lie_mem_continuousCochain`: Lie derivatives along `x` preserve
-  continuous cochains when `⁅x, ·⁆ : L → L` is continuous.
-* `TauCeti.LieModule.Cohomology.forall_d_zero_mem_continuousCochain_iff`: `d` preserves continuous
-  `0`-cochains if and only if every orbit map `⁅·, m⁆ : L → M` is locally constant.
-* `TauCeti.LieModule.Cohomology.d_mem_continuousCochain`: under continuous bracket on `L` and
-  locally constant orbit maps on `M`, `d` preserves continuous cochains in every degree.
-* `TauCeti.LieModule.Cohomology.continuousCohomologyTwoEquiv_continuousCohomologyMap`: compatibility
-  of `continuousCohomologyMap` in degree two with `continuousSecondCohomologyMap`.
+* {forward}`TauCeti.LieModule.Cohomology.lie_mem_continuousCochain`: Lie derivatives along $`x`
+  preserve continuous cochains when $`[x, \cdot] \colon L \to L` is continuous.
+* {forward}`TauCeti.LieModule.Cohomology.forall_d_zero_mem_continuousCochain_iff`: $`d` preserves
+  continuous $`0`-cochains if and only if every orbit map $`[\cdot, m] \colon L \to M` is locally
+  constant.
+* {forward}`TauCeti.LieModule.Cohomology.d_mem_continuousCochain`: under continuous bracket on $`L`
+  and locally constant orbit maps on $`M`, $`d` preserves continuous cochains in every degree.
+* {forward}`TauCeti.LieModule.Cohomology.continuousCohomologyTwoEquiv_continuousCohomologyMap`:
+  compatibility of
+  {forward (full := TauCeti.LieModule.Cohomology.continuousCohomologyMap)}`continuousCohomologyMap`
+  in degree two with {name}`TauCeti.LieModule.Cohomology.continuousSecondCohomologyMap`.
 
 ## References
 
-* C. Chevalley and S. Eilenberg, *Cohomology theory of Lie groups and Lie algebras*,
+* C. Chevalley and S. Eilenberg, _Cohomology theory of Lie groups and Lie algebras_,
   Trans. Amer. Math. Soc. 63 (1948), 85–124.
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, §1.3.
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, §1.3.
 -/
 
 public section
@@ -80,8 +99,9 @@ section Preservation
 variable {R L M : Type*} [CommRing R] [LieRing L] [LieAlgebra R L] [TopologicalSpace L]
   [AddCommGroup M] [Module R M] [LieRingModule L M] [LieModule R L M]
 
-/-- If the adjoint map `⁅x, ·⁆ : L → L` is continuous, the Lie derivative along `x` preserves
-continuous `n`-cochains, with no continuity hypothesis on the action on `M`. -/
+/-- If the adjoint map $`[x, \cdot] \colon L \to L` is continuous, the Lie derivative along
+{lean}`x` preserves continuous {lean}`n`-cochains, with no continuity hypothesis on the action on
+{lean}`M`. -/
 theorem lie_mem_continuousCochain {x : L} (hx : Continuous (⁅x, ·⁆ : L → L)) {n : ℕ}
     {ω : L [⋀^Fin n]→ₗ[R] M} (hω : ω ∈ continuousCochain R L M n) :
     ⁅x, ω⁆ ∈ continuousCochain R L M n := by
@@ -100,8 +120,8 @@ theorem lie_mem_continuousCochain {x : L} (hx : Continuous (⁅x, ·⁆ : L → 
     rw [AlternatingMap.lie_apply, hv, map_sub, map_sum]; rfl
   exact hg ▸ g.isLocallyConstant
 
-/-- The degree-zero Chevalley–Eilenberg differential maps continuous `0`-cochains into continuous
-`1`-cochains if and only if every orbit map `⁅·, m⁆ : L → M` is locally constant. -/
+/-- The degree-zero Chevalley–Eilenberg differential maps continuous $`0`-cochains into continuous
+$`1`-cochains if and only if every orbit map $`[\cdot, m] \colon L \to M` is locally constant. -/
 theorem forall_d_zero_mem_continuousCochain_iff :
     (∀ ω ∈ continuousCochain R L M 0, d R L M 0 ω ∈ continuousCochain R L M 1) ↔
       ∀ m : M, IsLocallyConstant (⁅·, m⁆ : L → M) := by
@@ -118,9 +138,10 @@ theorem forall_d_zero_mem_continuousCochain_iff :
     rw [mem_continuousCochain_iff, heq]
     exact (hM (ω ![])).comp_continuous (continuous_apply 0)
 
-/-- **The Chevalley–Eilenberg differential preserves continuous cochains.** If the Lie bracket of
-`L` is continuous and every orbit map `⁅·, m⁆ : L → M` is locally constant, then `d R L M n` maps
-`continuousCochain R L M n` into `continuousCochain R L M (n + 1)` in every degree. -/
+/-- *The Chevalley–Eilenberg differential preserves continuous cochains.* If the Lie bracket of
+{lean}`L` is continuous and every orbit map $`[\cdot, m] \colon L \to M` is locally constant, then
+{lean}`d R L M n` maps {lean}`continuousCochain R L M n` into
+{lean}`continuousCochain R L M (n + 1)` in every degree. -/
 theorem d_mem_continuousCochain (hL : Continuous fun p : L × L ↦ ⁅p.1, p.2⁆)
     (hM : ∀ m : M, IsLocallyConstant (⁅·, m⁆ : L → M)) {n : ℕ} {ω : L [⋀^Fin n]→ₗ[R] M}
     (hω : ω ∈ continuousCochain R L M n) :
@@ -162,9 +183,9 @@ theorem d_mem_continuousCochain (hL : Continuous fun p : L × L ↦ ⁅p.1, p.2�
       rw [map_sum]; rfl
     exact hg ▸ g.isLocallyConstant
 
-/-- When addition on `L` is separately continuous, `d R L M n` preserves continuous cochains
-whenever the bracket of `L` is continuous and every element of `M` is annihilated by a
-neighbourhood of zero. -/
+/-- When addition on {lean}`L` is separately continuous, {lean}`d R L M n` preserves continuous
+cochains whenever the bracket of {lean}`L` is continuous and every element of {lean}`M` is
+annihilated by a neighbourhood of zero. -/
 theorem d_mem_continuousCochain_of_nhds_zero [SeparatelyContinuousAdd L]
     (hL : Continuous fun p : L × L ↦ ⁅p.1, p.2⁆)
     (hM : ∀ m : M, ∀ᶠ x in 𝓝 (0 : L), ⁅x, m⁆ = 0) {n : ℕ} {ω : L [⋀^Fin n]→ₗ[R] M}
@@ -179,28 +200,29 @@ section Cohomology
 variable (R L M : Type*) [CommRing R] [LieRing L] [LieAlgebra R L] [TopologicalSpace L]
   [AddCommGroup M] [Module R M] [LieRingModule L M] [LieModule R L M]
 
-/-- Continuous Chevalley–Eilenberg `n`-cocycles: continuous `n`-cochains annihilated by the
-differential `d R L M n`. -/
+/-- Continuous Chevalley–Eilenberg {lean}`n`-cocycles: continuous {lean}`n`-cochains annihilated by
+the differential {lean}`d R L M n`. -/
 def continuousCocycle (n : ℕ) : Submodule R (L [⋀^Fin n]→ₗ[R] M) :=
   continuousCochain R L M n ⊓ LinearMap.ker (d R L M n)
 
-/-- Every continuous `n`-cocycle is a continuous `n`-cochain. -/
+/-- Every continuous {lean}`n`-cocycle is a continuous {lean}`n`-cochain. -/
 theorem continuousCocycle_le_continuousCochain (n : ℕ) :
     continuousCocycle R L M n ≤ continuousCochain R L M n := inf_le_left
 
-/-- Continuous Chevalley–Eilenberg coboundaries as a submodule of continuous cocycles: `⊥` in
-degree zero, and in degree `n + 1` those continuous cocycles that are differentials of continuous
-`n`-cochains. -/
+/-- Continuous Chevalley–Eilenberg coboundaries as a submodule of continuous cocycles:
+{lean}`(⊥ : Submodule R (continuousCocycle R L M 0))` in degree zero, and in degree $`n + 1` those
+continuous cocycles that are differentials of continuous {lean}`n`-cochains. -/
 def continuousCoboundary : (n : ℕ) → Submodule R (continuousCocycle R L M n)
   | 0 => ⊥
   | n + 1 => ((continuousCochain R L M n).map (d R L M n)).comap
       (continuousCocycle R L M (n + 1)).subtype
 
-/-- Continuous Lie algebra cohomology in degree `n` with discrete coefficients: continuous
-`n`-cocycles modulo continuous `n`-coboundaries. -/
+/-- Continuous Lie algebra cohomology in degree {lean}`n` with discrete coefficients: continuous
+{lean}`n`-cocycles modulo continuous {lean}`n`-coboundaries. -/
 abbrev continuousCohomology (n : ℕ) := continuousCocycle R L M n ⧸ continuousCoboundary R L M n
 
-/-- The quotient map from continuous `n`-cocycles to degree-`n` continuous cohomology. -/
+/-- The quotient map from continuous {lean}`n`-cocycles to degree-{lean}`n` continuous cohomology.
+-/
 def continuousCohomologyMk (n : ℕ) :
     continuousCocycle R L M n →ₗ[R] continuousCohomology R L M n :=
   (continuousCoboundary R L M n).mkQ
@@ -208,7 +230,8 @@ def continuousCohomologyMk (n : ℕ) :
 theorem continuousCohomologyMk_eq_mkQ (n : ℕ) :
     continuousCohomologyMk R L M n = (continuousCoboundary R L M n).mkQ := (rfl)
 
-/-- Every degree-`n` continuous cohomology class is represented by a continuous `n`-cocycle. -/
+/-- Every degree-{lean}`n` continuous cohomology class is represented by a continuous
+{lean}`n`-cocycle. -/
 theorem continuousCohomologyMk_surjective (n : ℕ) :
     Function.Surjective (continuousCohomologyMk R L M n) :=
   (continuousCoboundary R L M n).mkQ_surjective
@@ -221,8 +244,8 @@ variable {R L M}
 theorem mem_continuousCocycle_iff {n : ℕ} {ω : L [⋀^Fin n]→ₗ[R] M} :
     ω ∈ continuousCocycle R L M n ↔ ω ∈ continuousCochain R L M n ∧ d R L M n ω = 0 := Iff.rfl
 
-/-- Under continuous bracket on `L` and locally constant orbit maps on `M`, differentials of
-continuous `n`-cochains are continuous `(n + 1)`-cocycles. -/
+/-- Under continuous bracket on {lean}`L` and locally constant orbit maps on {lean}`M`,
+differentials of continuous {lean}`n`-cochains are continuous $`(n + 1)`-cocycles. -/
 theorem d_mem_continuousCocycle (hL : Continuous fun p : L × L ↦ ⁅p.1, p.2⁆)
     (hM : ∀ m : M, IsLocallyConstant (⁅·, m⁆ : L → M)) {n : ℕ} {ω : L [⋀^Fin n]→ₗ[R] M}
     (hω : ω ∈ continuousCochain R L M n) :
@@ -237,8 +260,9 @@ theorem mem_continuousCoboundary_succ_iff {n : ℕ} {z : continuousCocycle R L M
     z ∈ continuousCoboundary R L M (n + 1) ↔
       ∃ ω ∈ continuousCochain R L M n, d R L M n ω = z := by simp [continuousCoboundary]
 
-/-- Since every `0`-cochain is continuous, a continuous `1`-cocycle is a continuous coboundary if
-and only if it corresponds under `oneCochainEquiv` to a principal `1`-cochain `d₀₁ R L M m`. -/
+/-- Since every $`0`-cochain is continuous, a continuous $`1`-cocycle is a continuous coboundary if
+and only if it corresponds under {name}`oneCochainEquiv` to a principal $`1`-cochain
+$`d_{01} R L M m`. -/
 theorem mem_continuousCoboundary_one_iff {z : continuousCocycle R L M 1} :
     z ∈ continuousCoboundary R L M 1 ↔
       ∃ m : M, d₀₁ R L M m = oneCochainEquiv R L M z.val := by
@@ -253,8 +277,8 @@ section Lift
 
 variable {N : Type*} [AddCommGroup N] [Module R N]
 
-/-- Descend a linear map on continuous `n`-cocycles that vanishes on continuous coboundaries to
-degree-`n` continuous cohomology. -/
+/-- Descend a linear map on continuous {lean}`n`-cocycles that vanishes on continuous coboundaries
+to degree-{lean}`n` continuous cohomology. -/
 def continuousCohomologyLift {n : ℕ} (g : continuousCocycle R L M n →ₗ[R] N)
     (h : ∀ z ∈ continuousCoboundary R L M n, g z = 0) :
     continuousCohomology R L M n →ₗ[R] N := (continuousCoboundary R L M n).liftQ g h
@@ -269,7 +293,7 @@ theorem continuousCohomologyLift_unique {n : ℕ} (g : continuousCocycle R L M n
     (hf : f ∘ₗ continuousCohomologyMk R L M n = g) : f = continuousCohomologyLift g h :=
   Submodule.linearMap_qext _ hf
 
-/-- Two linear maps out of `continuousCohomology R L M n` agree once they agree on cocycle
+/-- Two linear maps out of {lean}`continuousCohomology R L M n` agree once they agree on cocycle
 representatives. -/
 @[ext]
 theorem continuousCohomology_hom_ext {n : ℕ} {f₁ f₂ : continuousCohomology R L M n →ₗ[R] N}
@@ -321,8 +345,9 @@ variable {R L L' L'' M M' M'' : Type*} [CommRing R]
   [AddCommGroup M'] [Module R M'] [LieRingModule L' M'] [LieModule R L' M']
   [AddCommGroup M''] [Module R M''] [LieRingModule L'' M''] [LieModule R L'' M'']
 
-/-- Pulling a continuous `n`-cocycle back along a continuous Lie algebra morphism `φ` and pushing
-its values forward along an intertwining linear map `e` yields a continuous `n`-cocycle. -/
+/-- Pulling a continuous {lean}`n`-cocycle back along a continuous Lie algebra morphism {lean}`φ`
+and pushing its values forward along an intertwining linear map {lean}`e` yields a continuous
+{lean}`n`-cocycle. -/
 theorem cochainMap_mem_continuousCocycle (e : M →ₗ[R] M') {φ : L' →ₗ⁅R⁆ L}
     (he : ∀ (x : L') (m : M), e ⁅φ x, m⁆ = ⁅x, e m⁆) (hφ : Continuous φ) {n : ℕ}
     {ω : L [⋀^Fin n]→ₗ[R] M} (hω : ω ∈ continuousCocycle R L M n) :
@@ -331,8 +356,8 @@ theorem cochainMap_mem_continuousCocycle (e : M →ₗ[R] M') {φ : L' →ₗ⁅
   refine ⟨cochainMap_mem_continuousCochain e hφ hω.1, ?_⟩
   rw [← cochainMap_d e φ he, hω.2, map_zero]
 
-/-- Pullback along `φ` and coefficient pushforward along `e`, restricted to continuous
-`n`-cocycles. -/
+/-- Pullback along {lean}`φ` and coefficient pushforward along {lean}`e`, restricted to continuous
+{lean}`n`-cocycles. -/
 def continuousCocycleMap (e : M →ₗ[R] M') (φ : L' →ₗ⁅R⁆ L)
     (he : ∀ (x : L') (m : M), e ⁅φ x, m⁆ = ⁅x, e m⁆) (hφ : Continuous φ) (n : ℕ) :
     continuousCocycle R L M n →ₗ[R] continuousCocycle R L' M' n :=
@@ -365,7 +390,7 @@ theorem continuousCocycleMap_comp (e : M →ₗ[R] M') (e' : M' →ₗ[R] M'')
   ext z : 1
   exact Subtype.ext <| LinearMap.congr_fun (cochainMap_comp e e' φ ψ n) z.val
 
-/-- `continuousCocycleMap` maps continuous coboundaries into continuous coboundaries. -/
+/-- {name}`continuousCocycleMap` maps continuous coboundaries into continuous coboundaries. -/
 theorem continuousCocycleMap_mem_continuousCoboundary (e : M →ₗ[R] M') (φ : L' →ₗ⁅R⁆ L)
     (he : ∀ (x : L') (m : M), e ⁅φ x, m⁆ = ⁅x, e m⁆) (hφ : Continuous φ) {n : ℕ}
     {z : continuousCocycle R L M n} (hz : z ∈ continuousCoboundary R L M n) :
@@ -380,8 +405,8 @@ theorem continuousCocycleMap_mem_continuousCoboundary (e : M →ₗ[R] M') (φ :
       ⟨cochainMap e φ n ω, cochainMap_mem_continuousCochain e hφ hω, by
         rw [← cochainMap_d e φ he, hdω, coe_continuousCocycleMap]⟩
 
-/-- The linear map on degree-`n` continuous cohomology induced by a continuous Lie algebra morphism
-`φ : L' →ₗ⁅R⁆ L` and an intertwining linear map `e : M →ₗ[R] M'`. -/
+/-- The linear map on degree-{lean}`n` continuous cohomology induced by a continuous Lie algebra
+morphism {lean}`φ : L' →ₗ⁅R⁆ L` and an intertwining linear map {lean}`e : M →ₗ[R] M'`. -/
 def continuousCohomologyMap (e : M →ₗ[R] M') (φ : L' →ₗ⁅R⁆ L)
     (he : ∀ (x : L') (m : M), e ⁅φ x, m⁆ = ⁅x, e m⁆) (hφ : Continuous φ) (n : ℕ) :
     continuousCohomology R L M n →ₗ[R] continuousCohomology R L' M' n :=
@@ -420,7 +445,7 @@ theorem continuousCohomologyMap_comp (e : M →ₗ[R] M') (e' : M' →ₗ[R] M''
       (fun _ hz ↦ continuousCocycleMap_mem_continuousCoboundary e φ he hφ hz)
       (fun _ hz ↦ continuousCocycleMap_mem_continuousCoboundary e' ψ he' hψ hz)).symm
 
-/-- Transport of degree-`n` continuous cohomology along a bicontinuous Lie equivalence and an
+/-- Transport of degree-{lean}`n` continuous cohomology along a bicontinuous Lie equivalence and an
 intertwining linear equivalence of coefficients. -/
 def continuousCohomologyEquiv (e : M ≃ₗ[R] M') (φ : L' ≃ₗ⁅R⁆ L)
     (he : ∀ (x : L') (m : M), e ⁅φ x, m⁆ = ⁅x, e m⁆)
@@ -479,8 +504,8 @@ section DegreeZero
 variable {R L M : Type*} [CommRing R] [LieRing L] [LieAlgebra R L] [TopologicalSpace L]
   [AddCommGroup M] [Module R M] [LieRingModule L M] [LieModule R L M]
 
-/-- A constant `0`-cochain with value `m` is a continuous `0`-cocycle if and only if `m` lies in
-`LieModule.maxTrivSubmodule R L M`. -/
+/-- A constant $`0`-cochain with value {lean}`m` is a continuous $`0`-cocycle if and only if
+{lean}`m` lies in {lean}`LieModule.maxTrivSubmodule R L M`. -/
 @[simp]
 theorem constOfIsEmpty_mem_continuousCocycle_iff {m : M} :
     AlternatingMap.constOfIsEmpty R L (Fin 0) m ∈ continuousCocycle R L M 0 ↔
@@ -490,15 +515,16 @@ theorem constOfIsEmpty_mem_continuousCocycle_iff {m : M} :
 
 variable (R L M)
 
-/-- Continuous `0`-cocycles are linearly equivalent to the submodule `LieModule.maxTrivSubmodule`
-of `L`-invariant elements of `M`. -/
+/-- Continuous $`0`-cocycles are linearly equivalent to the submodule
+{name}`LieModule.maxTrivSubmodule` of {lean}`L`-invariant elements of {lean}`M`. -/
 def continuousCocycleZeroEquiv :
     continuousCocycle R L M 0 ≃ₗ[R] LieModule.maxTrivSubmodule R L M :=
   (AlternatingMap.constLinearEquivOfIsEmpty (R' := R) (M'' := L) (N'' := M) (ι := Fin 0)).symm
     |>.ofSubmodules (continuousCocycle R L M 0) (LieModule.maxTrivSubmodule R L M)
     (by ext m; simp)
 
-/-- Degree-`0` continuous cohomology is linearly equivalent to `LieModule.maxTrivSubmodule`. -/
+/-- Degree-$`0` continuous cohomology is linearly equivalent to {name}`LieModule.maxTrivSubmodule`.
+-/
 def continuousCohomologyZeroEquiv :
     continuousCohomology R L M 0 ≃ₗ[R] LieModule.maxTrivSubmodule R L M :=
   ((continuousCoboundary R L M 0).quotEquivOfEqBot rfl).trans (continuousCocycleZeroEquiv R L M)
@@ -534,8 +560,8 @@ section DegreeTwo
 variable {R L M : Type*} [CommRing R] [LieRing L] [LieAlgebra R L] [TopologicalSpace L]
   [IsTopologicalAddGroup L] [AddCommGroup M] [Module R M] [LieRingModule L M] [LieModule R L M]
 
-/-- Over a topological additive group `L`, `twoCochainEquiv` maps `continuousCocycle R L M 2` onto
-`continuousTwoCocycle R L M`. -/
+/-- Over a topological additive group {lean}`L`, {name}`twoCochainEquiv` maps
+{lean}`continuousCocycle R L M 2` onto {lean}`continuousTwoCocycle R L M`. -/
 @[simp]
 theorem twoCochainEquiv_mem_continuousTwoCocycle_iff {ω : L [⋀^Fin 2]→ₗ[R] M} :
     twoCochainEquiv R L M ω ∈ continuousTwoCocycle R L M ↔
@@ -549,8 +575,8 @@ theorem twoCochainEquiv_mem_continuousTwoCocycle_iff {ω : L [⋀^Fin 2]→ₗ[R
   · ext x y z
     rw [d₂₃_twoCochainEquiv, h]; rfl
 
-/-- Over a topological additive group `L`, `(twoCochainEquiv R L M).symm` maps
-`continuousTwoCocycle R L M` onto `continuousCocycle R L M 2`. -/
+/-- Over a topological additive group {lean}`L`, {lean}`(twoCochainEquiv R L M).symm` maps
+{lean}`continuousTwoCocycle R L M` onto {lean}`continuousCocycle R L M 2`. -/
 @[simp]
 theorem twoCochainEquiv_symm_mem_continuousCocycle_iff {c : twoCochain R L M} :
     (twoCochainEquiv R L M).symm c ∈ continuousCocycle R L M 2 ↔
@@ -559,7 +585,7 @@ theorem twoCochainEquiv_symm_mem_continuousCocycle_iff {c : twoCochain R L M} :
 
 variable (R L M)
 
-/-- Continuous `2`-cocycles are linearly equivalent to `continuousTwoCocycle R L M`. -/
+/-- Continuous $`2`-cocycles are linearly equivalent to {lean}`continuousTwoCocycle R L M`. -/
 def continuousCocycleTwoEquiv :
     continuousCocycle R L M 2 ≃ₗ[R] continuousTwoCocycle R L M :=
   (twoCochainEquiv R L M).ofSubmodules (continuousCocycle R L M 2) (continuousTwoCocycle R L M)
@@ -576,8 +602,8 @@ theorem coe_continuousCocycleTwoEquiv_symm (c : continuousTwoCocycle R L M) :
     ((continuousCocycleTwoEquiv R L M).symm c : L [⋀^Fin 2]→ₗ[R] M) =
       (twoCochainEquiv R L M).symm c.val := (rfl)
 
-/-- `continuousCocycleTwoEquiv` carries `continuousCoboundary R L M 2` onto
-`continuousTwoCoboundary R L M`. -/
+/-- {name}`continuousCocycleTwoEquiv` carries {lean}`continuousCoboundary R L M 2` onto
+{lean}`continuousTwoCoboundary R L M`. -/
 @[simp]
 theorem map_continuousCocycleTwoEquiv_continuousCoboundary :
     (continuousCoboundary R L M 2).map (continuousCocycleTwoEquiv R L M).toLinearMap =
@@ -598,9 +624,9 @@ theorem map_continuousCocycleTwoEquiv_continuousCoboundary :
 
 variable (R L M)
 
-/-- **Degree-two comparison.** Over a topological additive group `L`, degree-two continuous
-cohomology `continuousCohomology R L M 2` is linearly equivalent to
-`continuousSecondCohomology R L M`. -/
+/-- *Degree-two comparison.* Over a topological additive group {lean}`L`, degree-two continuous
+cohomology {lean}`continuousCohomology R L M 2` is linearly equivalent to
+{lean}`continuousSecondCohomology R L M`. -/
 def continuousCohomologyTwoEquiv :
     continuousCohomology R L M 2 ≃ₗ[R] continuousSecondCohomology R L M :=
   Submodule.Quotient.equiv (continuousCoboundary R L M 2) (continuousTwoCoboundary R L M)
@@ -622,8 +648,8 @@ theorem continuousCohomologyTwoEquiv_symm_mk (c : continuousTwoCocycle R L M) :
   rw [continuousCohomologyTwoEquiv, continuousCohomologyMk_eq_mkQ,
     continuousSecondCohomologyMk_eq_mkQ]; rfl
 
-/-- With discrete trivial coefficients, `continuousCohomologyTwoEquiv` intertwines
-`continuousCohomologyMap` in degree two with `continuousSecondCohomologyMap`. -/
+/-- With discrete trivial coefficients, {name}`continuousCohomologyTwoEquiv` intertwines
+{name}`continuousCohomologyMap` in degree two with {name}`continuousSecondCohomologyMap`. -/
 theorem continuousCohomologyTwoEquiv_continuousCohomologyMap {L' M' : Type*}
     [LieRing L'] [LieAlgebra R L'] [TopologicalSpace L'] [IsTopologicalAddGroup L']
     [AddCommGroup M'] [Module R M'] [LieRingModule L' M'] [LieModule R L' M']

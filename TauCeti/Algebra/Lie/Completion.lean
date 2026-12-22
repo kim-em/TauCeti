@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.Tower.Quotient
 public import TauCeti.Algebra.Lie.Quotient
 
+set_option doc.verso true
+
 /-!
 # Completions along decreasing Lie ideals
 
@@ -17,13 +19,16 @@ the universal property for compatible families of Lie homomorphisms. The canonic
 map sends an element to its quotient classes. No separatedness or nilpotence is
 required.
 
-The carrier is the existing `TauCeti.ModuleTower.lim`, retaining its module and
+The carrier is the existing {name}`TauCeti.ModuleTower.lim`, retaining its module and
 topological structures. The quotient terms are accessed through their universal
 property, so the construction does not depend on the implementation of the tower.
 
-Adapted from `Mei/Algebra/Lie/Completion/Basic.lean` in
+Adapted from [Mei/Algebra/Lie/Completion/Basic.lean][Basic] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` (Apache 2.0).
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] (Apache 2.0).
+
+[Basic]: https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/Algebra/Lie/Completion/Basic.lean
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section

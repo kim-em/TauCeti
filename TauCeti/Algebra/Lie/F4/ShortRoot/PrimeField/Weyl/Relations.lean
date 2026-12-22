@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.Weyl.Basic
 public import TauCeti.Algebra.Lie.F4.ShortRoot.Weyl.Relations
 
+set_option doc.verso true
+
 /-!
 # Braid relations in the F₄ carrier generated over 𝔽₂
 
@@ -17,14 +19,14 @@ This permits braid moves in the words used to conjugate numbered root subgroups.
 The relations hold over every commutative 𝔽₂-algebra, including nonreduced algebras.
 
 The matrix comparison with the integral representatives transfers
-`TauCeti.F4ShortRoot.weylWordPoint_braid`. No identification of the prime-field generated
+{name}`TauCeti.F4ShortRoot.weylWordPoint_braid`. No identification of the prime-field generated
 carrier with the reduction of the integral carrier, or with the pinned simply connected
 group scheme, is asserted.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
-* R. W. Carter, *Simple Groups of Lie Type*, §6.4.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
+* R. W. Carter, _Simple Groups of Lie Type_, §6.4.
 -/
 
 public section

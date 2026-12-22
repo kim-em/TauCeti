@@ -9,24 +9,26 @@ public import TauCeti.Algebra.Lie.F4.ShortRoot.Carrier
 import Mathlib.Tactic.FinCases
 import TauCeti.LinearAlgebra.Matrix.Step
 
+set_option doc.verso true
+
 /-!
 # Opposite long-root Gauss relations in the short-root F₄ carrier
 
 At either long simple node, multiplication of opposite root points admits the rank-one
-Gauss factorization wherever `1 + a * b` is a unit. The torus factor is the simple coroot,
+Gauss factorization wherever $`1 + a \cdot b` is a unit. The torus factor is the simple coroot,
 in fundamental-weight coordinates. Both multiplication orders are given over every
 commutative ring, including nonreduced rings and rings of characteristic two.
 
 The proof uses the integral raising and lowering tables of
-`TauCeti.F4ShortRoot.raisingMatrix` and `TauCeti.F4ShortRoot.loweringMatrix`.
+{name}`TauCeti.F4ShortRoot.raisingMatrix` and {name}`TauCeti.F4ShortRoot.loweringMatrix`.
 Their long-root strings have length at most one. A finite certificate records the six
 possible matrix-entry patterns, leaving only the scalar unit identities to check.
 No identification of the carrier with an independently pinned reductive group is asserted.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §6.
-* R. W. Carter, *Simple Groups of Lie Type*, §6.1.
+* R. Steinberg, _Lectures on Chevalley Groups_, §6.
+* R. W. Carter, _Simple Groups of Lie Type_, §6.1.
 -/
 
 public section
@@ -158,7 +160,7 @@ private theorem longGaussMatrix (i : Fin 2) {A : Type v} [CommRing A]
   exact longGaussEntry i r c a b u hu
 
 /-- At a long simple node, the positive-negative product has the lower-torus-upper
-Gauss factorization. Only `1 + a * b`, not either root parameter, must be a unit. -/
+Gauss factorization. Only $`1 + a \cdot b`, not either root parameter, must be a unit. -/
 theorem rootSubgroupPoints_inl_mul_inr_of_lt_two (i : Fin 4) (hi : (i : ℕ) < 2)
     {A : Type v} [CommRing A] (a b : A) (u : Aˣ) (hu : (u : A) = 1 + a * b) :
     rootSubgroupPoints (.inl i) A (Multiplicative.ofAdd a) *

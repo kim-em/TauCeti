@@ -8,13 +8,16 @@ module
 public import TauCeti.Algebra.Lie.GeneralLinear.QuantumMinor.Commutator
 import TauCeti.Data.Fin.Tuple.Basic
 
+set_option doc.verso true
+
 /-!
 # Last-border expansion of a quantum minor
 
-An exterior row admits a left cofactor expansion at the unchanged spectral parameter. When a
-minor is bordered by an exterior row and column, expanding the last column and then this row
-expresses the result as its corner term minus a contraction of interior cofactors.
-This is the last-border identity in L. Alpöge's `Formalism.FourierDecayAlt.Q.IsBorder`.
+An exterior row admits a left cofactor expansion at the unchanged spectral parameter. When a minor
+is bordered by an exterior row and column, expanding the last column and then this row expresses the
+result as its corner term minus a contraction of interior cofactors. This is the last-border
+identity in L. Alpöge's the border predicate Formalism.FourierDecayAlt.Q.IsBorder of the external
+Formalism project.
 -/
 
 public section
@@ -118,7 +121,7 @@ private theorem quantumMinor_cons_left_of_notMem_range (E : Matrix ι ι A) {n :
       (fun k j l h ↦ hE (i.succAbove k) j.castSucc l.castSucc (Fin.castSucc_lt_castSucc_iff.mpr h))
 
 /-- Expand along an inserted row whose label is absent from the columns. Its entries multiply
-on the left, and the cofactors retain `u`. Only the commutators of an exterior entry with
+on the left, and the cofactors retain {lean}`u`. Only the commutators of an exterior entry with
 entries in preceding columns of the other rows are required. -/
 theorem quantumMinor_insertNth_left_of_notMem_range (E : Matrix ι ι A) {n : ℕ} (u : K)
     (a : Fin n → ι) (b : Fin (n + 1) → ι) (p : Fin (n + 1)) {r : ι} (hr : r ∉ Set.range b)
@@ -129,11 +132,11 @@ theorem quantumMinor_insertNth_left_of_notMem_range (E : Matrix ι ι A) {n : �
     Finset.smul_sum]
   simp only [smul_smul, ← pow_add]
 
-/-- The last-border expansion with independent interior row and column tuples `a` and `b`.
-The corner term has the last spectral shift, and the correction contracts interior cofactors
-(at the original spectral parameter) between the two off-diagonal borders. The two border
-labels `r` and `c` may coincide, which gives the principal formula when `a = b`.
-For empty interior tuples the corner term alone is `quantumMinor_fin_one`. -/
+/-- The last-border expansion with independent interior row and column tuples {lean}`a` and
+{lean}`b`. The corner term has the last spectral shift, and the correction contracts interior
+cofactors (at the original spectral parameter) between the two off-diagonal borders. The two border
+labels {lean}`r` and {lean}`c` may coincide, which gives the principal formula when $`a = b`. For
+empty interior tuples the corner term alone is {name}`quantumMinor_fin_one`. -/
 theorem quantumMinor_snoc (E : Matrix ι ι A) {n : ℕ} (u : K) (a b : Fin (n + 1) → ι)
     {r c : ι} (hr : r ∉ Set.range b) (hc : c ∉ Set.range a)
     (hE : ∀ i j k, k < j → ⁅E r (b j), E (a i) (b k)⁆ = if b j = a i then E r (b k) else 0) :

@@ -8,33 +8,36 @@ module
 public import TauCeti.Algebra.Group.Subgroup.Normalizer
 public import TauCeti.Algebra.Lie.E6.DoubledMinuscule.PointsFunctor
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Weyl.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weyl representatives in the doubled minuscule E₆ carrier
 
-`TauCeti.E6DoubledMinuscule.simpleWeylPoint` is the pinned word
-`xᵢ(1) x₋ᵢ(-1) xᵢ(1)` in the full-weight carrier on `V(ϖ₁) ⊕ V(ϖ₆)`.
+{forward}`TauCeti.E6DoubledMinuscule.simpleWeylPoint` is the pinned word
+$`x_i(1) x_{-i}(-1) x_i(1)` in the full-weight carrier on $`V(\varpi_1) \oplus V(\varpi_6)`.
 Its conjugation sends the positive simple-root parameter to the negative of that
 parameter in the opposite subgroup, and acts on the rank-six weight torus by the
 corresponding reflection of the named simply connected root datum.
 
-`TauCeti.E6DoubledMinuscule.weylWordPoint` multiplies these representatives along
+{forward}`TauCeti.E6DoubledMinuscule.weylWordPoint` multiplies these representatives along
 words. The conjugation and normalizer equations supply Weyl transport for constructing
 nonsimple root subgroups. They hold over arbitrary commutative rings and are natural
 under change of value ring. Representatives are indexed by words, not by Weyl elements:
 no equality of lifts of different expressions, splitting of the torus normalizer, or
 identification with an independently pinned reductive group is asserted.
 
-The specialization follows
-`TauCeti.Algebra.Lie.F4.ShortRoot.Weyl.Basic`, using the general integral conjugation
-theorems `TauCeti.UniversalEnvelopingAlgebra.kostantToralWeylPoint_conj_rootSubgroupPoints`
-and `TauCeti.UniversalEnvelopingAlgebra.kostantToralWeylPoint_conj_weightTorusPoints`.
+The specialization follows {module -checked}`TauCeti.Algebra.Lie.F4.ShortRoot.Weyl.Basic`, using the
+general integral conjugation theorems
+{name}`TauCeti.UniversalEnvelopingAlgebra.kostantToralWeylPoint_conj_rootSubgroupPoints` and
+{name}`TauCeti.UniversalEnvelopingAlgebra.kostantToralWeylPoint_conj_weightTorusPoints`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
-* R. W. Carter, *Simple Groups of Lie Type*, §§6.4 and 7.2.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate V.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
+* R. W. Carter, _Simple Groups of Lie Type_, §§6.4 and 7.2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate V.
 -/
 
 public section
@@ -53,7 +56,7 @@ attribute [local instance high] Algebra.toModule
 local notation "rootGen" => serreRootGenerator (Matrix.transpose (CartanMatrix.E 6))
 local notation "cartanGen" => serreH ℚ (Matrix.transpose (CartanMatrix.E 6))
 
-/-- The pinned representative `xᵢ(1) x₋ᵢ(-1) xᵢ(1)` in the doubled E₆ carrier. -/
+/-- The pinned representative $`x_i(1) x_{-i}(-1) x_i(1)` in the doubled E₆ carrier. -/
 def simpleWeylPoint (i : Fin 6) (A : Type v) [CommRing A] : points A :=
   rootSubgroupPoints (.inl i) A (Multiplicative.ofAdd 1) *
     rootSubgroupPoints (.inr i) A (Multiplicative.ofAdd (-1)) *

@@ -9,13 +9,15 @@ public import TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.Basic
 public import TauCeti.Algebra.Lie.G2.ShortRoot.CrossProduct.Unitriangular
 public import Mathlib.Algebra.Group.Commutator
 
+set_option doc.verso true
+
 /-!
 # The triple-bond commutator on the short-root G₂ module
 
 Compute the commutator of the two positive numbered simple-root subgroups on the integral
 seven-dimensional module. The formula retains the mixed terms of degrees two through five,
 including the quadratic divided-power contribution of the short root. It supplies an explicit
-matrix identity in the six-parameter normal form `TauCeti.G2ShortRoot.crossUnipotentMatrix`
+matrix identity in the six-parameter normal form {name}`TauCeti.G2ShortRoot.crossUnipotentMatrix`
 for collecting these root elements without inverting two or three.
 
 All identities hold over arbitrary commutative rings, including nonreduced rings. The integral
@@ -24,11 +26,11 @@ transfer to that group requires such an identification.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2.
-* R. Steinberg, *Lectures on Chevalley Groups*, §§3 and 6.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2.
+* R. Steinberg, _Lectures on Chevalley Groups_, §§3 and 6.
 
-The normalization uses the matrices in `TauCeti.Algebra.Lie.G2.ShortRoot.Basic` and the
-root-subgroup formulas in `TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.Basic`.
+The normalization uses the matrices in {module}`TauCeti.Algebra.Lie.G2.ShortRoot.Basic` and the
+root-subgroup formulas in {module}`TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.Basic`.
 -/
 
 public section
@@ -40,8 +42,8 @@ namespace TauCeti.G2ShortRoot.IntegralToralClosure
 
 universe v
 
-/-- The positive short simple-root point `x_{α₁}(t)` is the normal form with parameters
-`(t, 0, 0, 0, 0, 0)`. -/
+/-- The positive short simple-root point $`x_{\alpha_1}(t)` is the normal form with parameters
+$`(t, 0, 0, 0, 0, 0)`. -/
 theorem coe_rootSubgroupPoints_inl_zero_eq_crossUnipotentMatrix
     {A : Type v} [CommRing A] (t : A) :
     ((rootSubgroupPoints (.inl 0) A (ofAdd t) : Matrix.GeneralLinearGroup (Fin 7) A) :
@@ -50,8 +52,8 @@ theorem coe_rootSubgroupPoints_inl_zero_eq_crossUnipotentMatrix
   ext i j
   fin_cases i <;> fin_cases j <;> simp
 
-/-- The positive long simple-root point `x_{α₂}(t)` is the normal form with parameters
-`(0, t, 0, 0, 0, 0)`. -/
+/-- The positive long simple-root point $`x_{\alpha_2}(t)` is the normal form with parameters
+$`(0, t, 0, 0, 0, 0)`. -/
 theorem coe_rootSubgroupPoints_inl_one_eq_crossUnipotentMatrix
     {A : Type v} [CommRing A] (t : A) :
     ((rootSubgroupPoints (.inl 1) A (ofAdd t) : Matrix.GeneralLinearGroup (Fin 7) A) :
@@ -60,8 +62,8 @@ theorem coe_rootSubgroupPoints_inl_one_eq_crossUnipotentMatrix
   ext i j
   fin_cases i <;> fin_cases j <;> simp
 
-/-- The exact normal form of `[x_{α₁}(a), x_{α₂}(b)]`, with `α₁` short and `α₂` long in
-Bourbaki numbering. No characteristic assumption or division is required. -/
+/-- The exact normal form of $`[x_{\alpha_1}(a), x_{\alpha_2}(b)]`, with $`\alpha_1` short and
+$`\alpha_2` long in Bourbaki numbering. No characteristic assumption or division is required. -/
 theorem coe_commutatorElement_rootSubgroupPoints_inl_zero_inl_one
     (A : Type v) [CommRing A] (a b : A) :
     (((⁅rootSubgroupPoints (.inl 0) A (ofAdd a),

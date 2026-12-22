@@ -19,7 +19,7 @@ $`H_0 \in \mathfrak{a}`. The restricted roots $`\lambda` with $`\lambda(H_0) > 0
 system $`\Sigma^+` cut out by $`H_0`, and the sum of their restricted root spaces is
 
 $`\mathfrak{n} = \bigoplus_{\lambda \in \Sigma^+} \mathfrak{g}_{\lambda}`
-(`Submodule.positiveRestrictedRootSpace 𝔞 H₀`).
+({forward}`Submodule.positiveRestrictedRootSpace` applied to $`\mathfrak{a}` and $`H_0`).
 
 Since $`[\mathfrak{g}_{\lambda}, \mathfrak{g}_{\mu}] \subseteq \mathfrak{g}_{\lambda + \mu}` and
 $`\lambda(H_0) > 0`, $`\mu(H_0) \ge 0` give $`(\lambda + \mu)(H_0) > 0`, the space $`\mathfrak{n}`

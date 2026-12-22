@@ -14,53 +14,60 @@ import TauCeti.Algebra.Lie.Killing.ChevalleyRestriction
 import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Center.Basic
 import TauCeti.LinearAlgebra.SymmetricAlgebra.DegreeFiltration
 import TauCeti.LinearAlgebra.SymmetricAlgebra.Evaluation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Harish-Chandra projection is injective
 
-Let `L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field `K` of
-characteristic zero, `H` a splitting Cartan subalgebra and `b` a base of its root system. This file
-proves that the Harish-Chandra projection `TauCeti.hcProjection b : Z(U(L)) →ₐ[K] S(H)` is injective
-(`TauCeti.hcProjection_injective`), and so is its linear normalization
-`TauCeti.hcProjectionLinear b` (`TauCeti.hcProjectionLinear_injective`).
+Let $`L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field $`K` of
+characteristic zero, $`H` a splitting Cartan subalgebra and $`b` a base of its root system. This
+file proves that the Harish-Chandra projection the map $`\operatorname{hcProjection}(b)`, a
+$`K`-algebra homomorphism from $`Z(U(L))` to $`S(H)` is injective
+({forward}`TauCeti.hcProjection_injective`), and so is its linear normalization
+{forward}`TauCeti.hcProjectionLinear` of $`b` ({forward}`TauCeti.hcProjectionLinear_injective`).
 
 More precisely, the projection matches the PBW filtration of the centre with the degree filtration
-of `S(H)` exactly: a central element `z` has PBW degree at most `n` if and only if its projection
-has degree at most `n` (`TauCeti.hcProjection_mem_wordFiltration_iff`). One direction is
-`TauCeti.hcProjection_mem_wordFiltration`. For the other, it suffices to show that the degree of a
-central element `z` drops below `m` once its projection does. Let `p ∈ S^m(L)` be the PBW symbol of
-`z`; it is a Lie invariant
-(`TauCeti.UniversalEnvelopingAlgebra.mem_lieInvariants_of_pbwHomogeneousComponentMap_eq_mk`), so its
-symmetrization `s` is central and agrees with `z` up to degree below `m`. The projection of `s` is
-the Chevalley restriction of `p` up to degree below `m`
-(`TauCeti.hcProjection_sub_lieCartanRestriction_mem_wordFiltrationPrevious`), so the restriction of
-`p`, which is homogeneous of degree `m`, has degree below `m` and therefore vanishes. Chevalley's
-restriction theorem is injective on the invariants
-(`LieSubalgebra.lieCartanRestriction_injOn_lieInvariants`), so `p = 0` and `z` has degree below `m`.
+of $`S(H)` exactly: a central element $`z` has PBW degree at most $`n` if and only if its projection
+has degree at most $`n` ({forward}`TauCeti.hcProjection_mem_wordFiltration_iff`). One direction is
+{name}`TauCeti.hcProjection_mem_wordFiltration`. For the other, it suffices to show that the degree
+of a central element $`z` drops below $`m` once its projection does. Let $`p \in S^m(L)` be the PBW
+symbol of $`z`; it is a Lie invariant
+({name}`TauCeti.UniversalEnvelopingAlgebra.mem_lieInvariants_of_pbwHomogeneousComponentMap_eq_mk`),
+so its symmetrization $`s` is central and agrees with $`z` up to degree below $`m`. The projection
+of $`s` is the Chevalley restriction of $`p` up to degree below $`m`
+({name}`TauCeti.hcProjection_sub_lieCartanRestriction_mem_wordFiltrationPrevious`), so the
+restriction of $`p`, which is homogeneous of degree $`m`, has degree below $`m` and therefore
+vanishes. Chevalley's restriction theorem is injective on the invariants
+({name}`LieSubalgebra.lieCartanRestriction_injOn_lieInvariants`), so $`p = 0` and $`z` has degree
+below $`m`.
 
-Injectivity is one half of the Harish-Chandra isomorphism `Z(U(L)) ≃ S(H)^{W·}`, the other being
-that the projection is onto the dot-invariants (`TauCeti.range_hcProjection`, over an
-algebraically closed field). Since the projection records the central characters
-`χ_λ`, a central element is determined by its central characters
-(`TauCeti.eq_of_forall_vermaCentralCharacter_eq`).
+Injectivity is one half of the Harish-Chandra isomorphism $`Z(U(L)) \simeq S(H)^{W\cdot}`, the other
+being that the projection is onto the dot-invariants
+({name (scope := "TauCeti.Algebra.Lie.HighestWeight.CentralCharacter.Surjective")}`TauCeti.range_hcProjection`,
+over an algebraically closed field). Since the projection records the central characters
+$`\chi_\lambda`, a central element is determined by its central characters
+({forward}`TauCeti.eq_of_forall_vermaCentralCharacter_eq`).
 
 ## Main results
 
-* `TauCeti.hcProjection_mem_wordFiltrationPrevious_iff` and
-  `TauCeti.hcProjection_mem_wordFiltration_iff`: the Harish-Chandra projection matches the PBW
-  filtration of the centre with the degree filtration of `S(H)`.
-* `TauCeti.hcProjection_injective`: the Harish-Chandra projection is injective.
-* `TauCeti.eq_of_forall_vermaCentralCharacter_eq`: a central element is determined by its central
-  characters.
-* `TauCeti.hcProjectionLinear_mem_wordFiltration_iff` and `TauCeti.hcProjectionLinear_injective`:
-  the same for the linear Harish-Chandra projection.
-* `TauCeti.hcProjectionLinear_sub_lieCartanRestriction_mem_wordFiltrationPrevious`: the leading
-  term of the linear Harish-Chandra projection is the Chevalley restriction.
+* {forward}`TauCeti.hcProjection_mem_wordFiltrationPrevious_iff` and
+  {forward}`TauCeti.hcProjection_mem_wordFiltration_iff`: the Harish-Chandra projection matches the
+  PBW filtration of the centre with the degree filtration of $`S(H)`.
+* {forward}`TauCeti.hcProjection_injective`: the Harish-Chandra projection is injective.
+* {forward}`TauCeti.eq_of_forall_vermaCentralCharacter_eq`: a central element is determined by its
+  central characters.
+* {forward}`TauCeti.hcProjectionLinear_mem_wordFiltration_iff` and
+  {forward}`TauCeti.hcProjectionLinear_injective`: the same for the linear Harish-Chandra
+  projection.
+* {forward}`TauCeti.hcProjectionLinear_sub_lieCartanRestriction_mem_wordFiltrationPrevious`: the
+  leading term of the linear Harish-Chandra projection is the Chevalley restriction.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §23.3.
-* J. Dixmier, *Enveloping Algebras*, §7.4.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §23.3.
+* J. Dixmier, _Enveloping Algebras_, §7.4.
 -/
 
 public section
@@ -78,8 +85,9 @@ variable {K : Type u} {L : Type v} [Field K] [CharZero K] [LieRing L] [LieAlgebr
 
 local notation "U" => _root_.UniversalEnvelopingAlgebra K
 
-/-- **The degree of a central element drops with that of its Harish-Chandra projection**: a central
-element of PBW degree at most `m` whose projection has degree below `m` has PBW degree below `m`. -/
+/-- *The degree of a central element drops with that of its Harish-Chandra projection*: a central
+element of PBW degree at most {lean}`m` whose projection has degree below {lean}`m` has PBW degree
+below {lean}`m`. -/
 private theorem mem_pbwFiltrationPrevious_of_hcProjection_mem {m : ℕ}
     {z : Subalgebra.center K (U L)}
     (hzm : (z : U L) ∈ UniversalEnvelopingAlgebra.pbwFiltration K L m)
@@ -121,8 +129,8 @@ private theorem mem_pbwFiltrationPrevious_of_hcProjection_mem {m : ℕ}
     simp only [s, hp0, map_zero]
   simpa [hs0] using hsz
 
-/-- **The Harish-Chandra projection detects the PBW degree**: a central element has PBW degree at
-most `n` exactly when its Harish-Chandra projection has degree at most `n` in `S(H)`. -/
+/-- *The Harish-Chandra projection detects the PBW degree*: a central element has PBW degree at most
+{lean}`n` exactly when its Harish-Chandra projection has degree at most {lean}`n` in $`S(H)`. -/
 @[simp]
 theorem hcProjection_mem_wordFiltration_iff {n : ℕ} {z : Subalgebra.center K (U L)} :
     hcProjection b z ∈ wordFiltration (_root_.SymmetricAlgebra.ι K H) n ↔
@@ -141,8 +149,8 @@ theorem hcProjection_mem_wordFiltration_iff {n : ℕ} {z : Subalgebra.center K (
         rw [wordFiltrationPrevious_succ]
         exact wordFiltration_mono _ (Nat.le_of_lt_succ hnm) hz
 
-/-- **The Harish-Chandra projection detects the strict PBW degree**: a central element has PBW
-degree below `n` exactly when its Harish-Chandra projection has degree below `n` in `S(H)`. -/
+/-- *The Harish-Chandra projection detects the strict PBW degree*: a central element has PBW degree
+below {lean}`n` exactly when its Harish-Chandra projection has degree below {lean}`n` in $`S(H)`. -/
 @[simp]
 theorem hcProjection_mem_wordFiltrationPrevious_iff {n : ℕ} {z : Subalgebra.center K (U L)} :
     hcProjection b z ∈ wordFiltrationPrevious (_root_.SymmetricAlgebra.ι K H) n ↔
@@ -158,7 +166,7 @@ theorem hcProjection_mem_wordFiltrationPrevious_iff {n : ℕ} {z : Subalgebra.ce
       rw [wordFiltrationPrevious_succ, UniversalEnvelopingAlgebra.pbwFiltrationPrevious_succ,
         hcProjection_mem_wordFiltration_iff]
 
-/-- **The Harish-Chandra projection is injective**: a central element of `U(L)` is determined by
+/-- *The Harish-Chandra projection is injective*: a central element of $`U(L)` is determined by
 its Harish-Chandra projection. -/
 theorem hcProjection_injective : Function.Injective (hcProjection b) := by
   refine (injective_iff_map_eq_zero _).mpr fun z hz ↦ ?_
@@ -167,16 +175,17 @@ theorem hcProjection_injective : Function.Injective (hcProjection b) := by
   rw [UniversalEnvelopingAlgebra.pbwFiltrationPrevious_zero, Submodule.mem_bot] at h
   exact Subtype.ext h
 
-/-- **A central element is determined by its central characters**: if `χ_lam(z) = χ_lam(w)` for
-every weight `lam`, then `z = w`. -/
+/-- *A central element is determined by its central characters*: if
+$`\chi_{\mathrm{lam}}(z) = \chi_{\mathrm{lam}}(w)` for every weight $`\mathrm{lam}`, then $`z = w`.
+-/
 theorem eq_of_forall_vermaCentralCharacter_eq {z w : Subalgebra.center K (U L)}
     (h : ∀ lam : Module.Dual K H, vermaCentralCharacter b lam z = vermaCentralCharacter b lam w) :
     z = w :=
   hcProjection_injective b <| eq_of_forall_lift_apply_eq fun lam ↦ by
     rw [lift_hcProjection, lift_hcProjection, h]
 
-/-- **The linear Harish-Chandra projection detects the PBW degree**: a central element has PBW
-degree at most `n` exactly when its linear Harish-Chandra projection has degree at most `n`. -/
+/-- *The linear Harish-Chandra projection detects the PBW degree*: a central element has PBW degree
+at most {lean}`n` exactly when its linear Harish-Chandra projection has degree at most {lean}`n`. -/
 @[simp]
 theorem hcProjectionLinear_mem_wordFiltration_iff {n : ℕ} {z : Subalgebra.center K (U L)} :
     hcProjectionLinear b z ∈ wordFiltration (_root_.SymmetricAlgebra.ι K H) n ↔
@@ -184,11 +193,12 @@ theorem hcProjectionLinear_mem_wordFiltration_iff {n : ℕ} {z : Subalgebra.cent
   rw [hcProjectionLinear_apply, _root_.SymmetricAlgebra.translation_mem_wordFiltration_iff,
     hcProjection_mem_wordFiltration_iff]
 
-/-- **The leading term of the linear Harish-Chandra projection is the Chevalley restriction**: if
-the central element `z` is the PBW symmetrization of `p`, homogeneous of degree `n`, then
-`hcProjectionLinear b z` agrees with the restriction `TauCeti.lieCartanRestriction H p` up to
-degree strictly less than `n` in `S(H)`, since translation by `-ρ` only changes lower-degree terms
-(compare `TauCeti.hcProjection_sub_lieCartanRestriction_mem_wordFiltrationPrevious`). -/
+/-- *The leading term of the linear Harish-Chandra projection is the Chevalley restriction*: if the
+central element {lean}`z` is the PBW symmetrization of {lean}`p`, homogeneous of degree {lean}`n`,
+then {lean}`hcProjectionLinear b z` agrees with the restriction
+{lean}`TauCeti.lieCartanRestriction H p` up to degree strictly less than {lean}`n` in $`S(H)`, since
+translation by $`-\rho` only changes lower-degree terms (compare
+{name}`TauCeti.hcProjection_sub_lieCartanRestriction_mem_wordFiltrationPrevious`). -/
 theorem hcProjectionLinear_sub_lieCartanRestriction_mem_wordFiltrationPrevious {n : ℕ}
     (hn : IsUnit (n.factorial : K)) (p : homogeneousSubmodule K L n)
     {z : Subalgebra.center K (U L)}
@@ -203,7 +213,7 @@ theorem hcProjectionLinear_sub_lieCartanRestriction_mem_wordFiltrationPrevious {
       (hcProjection_mem_wordFiltration b hzn))
     (hcProjection_sub_lieCartanRestriction_mem_wordFiltrationPrevious b hn p hz)
 
-/-- **The linear Harish-Chandra projection is injective.** -/
+/-- *The linear Harish-Chandra projection is injective.* -/
 theorem hcProjectionLinear_injective : Function.Injective (hcProjectionLinear b) := by
   intro z w h
   rw [hcProjectionLinear_apply, hcProjectionLinear_apply] at h

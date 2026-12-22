@@ -10,6 +10,9 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Differential
 public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Cocharacter
 public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Tangent
 public import TauCeti.Algebra.Lie.Matrix.IntegralCast
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coroot differentials of the short-root G₂ carrier over 𝔽₃
@@ -25,21 +28,26 @@ with an independently constructed pinned simply connected group scheme is assert
 
 ## Main declarations
 
-* `corootCocharacter`: the numbered simple-coroot cocharacters through the weight torus.
-* `corootVector`: their differentials at the unit tangent vector of `𝔾ₘ`.
-* `lie_rootSubgroup_differentials_eq_corootVector`: opposite-root bracket normalization.
-* `range_derivationCompLieHom_weightTorusCoordinateMap_eq_span`: the toral tangent image.
-* `corootBasis`: a basis of that image, expressed as the span of the coroot vectors.
+* {forward (full := TauCeti.G2ShortRoot.PrimeField.corootCocharacter)}`corootCocharacter`: the
+  numbered simple-coroot cocharacters through the weight torus.
+* {forward (full := TauCeti.G2ShortRoot.PrimeField.corootVector)}`corootVector`: their differentials
+  at the unit tangent vector of $`\mathbb{G}_m`.
+* {forward (full := TauCeti.G2ShortRoot.PrimeField.lie_rootSubgroup_differentials_eq_corootVector)}`lie_rootSubgroup_differentials_eq_corootVector`:
+  opposite-root bracket normalization.
+* {forward (full := TauCeti.G2ShortRoot.PrimeField.range_derivationCompLieHom_weightTorusCoordinateMap_eq_span)}`range_derivationCompLieHom_weightTorusCoordinateMap_eq_span`:
+  the toral tangent image.
+* {forward (full := TauCeti.G2ShortRoot.PrimeField.corootBasis)}`corootBasis`: a basis of that
+  image, expressed as the span of the coroot vectors.
 
 The construction follows the E₇ coroot calculation in
-`TauCeti.Algebra.Lie.E7.Minuscule.Generated.Coroot`, using the integral short-root matrices
-of `TauCeti.Algebra.Lie.G2.ShortRoot.Basic`.
+{module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Generated.Coroot`, using the integral short-root
+matrices of {module}`TauCeti.Algebra.Lie.G2.ShortRoot.Basic`.
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
-* J. S. Milne, *Algebraic Groups* (2017), §21.1.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IX.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §21.1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IX.
 -/
 
 public section
@@ -50,7 +58,7 @@ noncomputable section
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-- The cocharacter obtained by evaluating the `i`-th fundamental-weight coordinate and
+/-- The cocharacter obtained by evaluating the {lean}`i`-th fundamental-weight coordinate and
 including the weight torus in the short-root carrier. -/
 def corootCocharacter (i : Fin 2) :
     carrierAlgebra →ₐc[ZMod 3] LaurentPolynomial (ZMod 3) :=
@@ -142,7 +150,7 @@ theorem mapValue_corootVector {C : Type*} [CommRing C] [Algebra (ZMod 3) C]
     Derivation.mapValue φ (corootVector B i) = corootVector C i :=
   MultiplicativeGroup.mapValue_derivationComp_tangentLinearEquiv_symm_one φ (corootCocharacter i)
 
-/-- **Opposite-root bracket normalization over every coefficient algebra.** The positive and
+/-- *Opposite-root bracket normalization over every coefficient algebra.* The positive and
 negative root-subgroup differentials at additive tangent parameter one bracket to the
 simple-coroot differential at multiplicative tangent parameter one. -/
 theorem lie_rootSubgroup_differentials_eq_corootVector (i : Fin 2) :

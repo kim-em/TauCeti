@@ -6,39 +6,45 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.D4.Tripled.GroupScheme
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Presented points of the tripled type-D4 carrier
 
-`TauCeti.D4Tripled.groupScheme` is the explicit tripled type-`D₄` carrier over `ℤ`, and
-`TauCeti.D4Tripled.points A` realizes its `A`-valued points as a subgroup of `GL₂₄(A)`.
-`TauCeti.D4Tripled.pointsPresentation` presents these points by the carrier's defining integral
-Hopf ideal. The shared `GeneralLinear.IntegralPointsPresentation` API supplies the maps of points
-induced by homomorphisms of value rings, their functoriality, and the representing equivalence
-with points of the quotient coordinate Hopf algebra. This file proves that those maps preserve
-the two pinned families:
+{name}`TauCeti.D4Tripled.groupScheme` is the explicit tripled type-$`D_4` carrier over
+$`\mathbb{Z}`, and {name}`TauCeti.D4Tripled.points` $`A` realizes its $`A`-valued points as a
+subgroup of $`\operatorname{GL}_{24}(A)`. {forward}`TauCeti.D4Tripled.pointsPresentation` presents
+these points by the carrier's defining integral Hopf ideal. The shared
+{name (full := TauCeti.GeneralLinear.IntegralPointsPresentation)}`GeneralLinear.IntegralPointsPresentation`
+API supplies the maps of points induced by homomorphisms of value rings, their functoriality, and
+the representing equivalence with points of the quotient coordinate Hopf algebra. This file proves
+that those maps preserve the two pinned families:
 
-```text
+```
 f (x_i(u)) = x_i(f(u)),        f (t(s)) = t(Units.map f ∘ s).
 ```
 
 The coordinates of a weight-torus point are unit-valued, so the map induced on them is the map
-`Units.map f` of unit groups rather than `f` itself.
+{name}`Units.map` $`f` of unit groups rather than $`f` itself.
 
 Nothing here asserts reductivity, maximality of the weight torus, or an identification of the
-carrier with the pinned simply connected group scheme of type `D₄`.
+carrier with the pinned simply connected group scheme of type $`D_4`.
 
 ## Main declarations
 
-* `TauCeti.D4Tripled.pointsPresentation`: the carrier's points, presented by its defining ideal.
-* `TauCeti.D4Tripled.map_rootSubgroupPoints` and `TauCeti.D4Tripled.map_weightTorusPoints`: the
-  induced maps on the numbered root subgroups and on the weight torus.
+* {forward}`TauCeti.D4Tripled.pointsPresentation`: the carrier's points, presented by its defining
+  ideal.
+* {forward}`TauCeti.D4Tripled.map_rootSubgroupPoints` and
+  {forward}`TauCeti.D4Tripled.map_weightTorusPoints`: the induced maps on the numbered root
+  subgroups and on the weight torus.
 
 ## References
 
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*,
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_,
   Sections 1.15 and 1.17.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1--2.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1--2.
 -/
 
 -- Adapted from `TauCeti.Algebra.Lie.E6.Minuscule.PointsFunctor`.

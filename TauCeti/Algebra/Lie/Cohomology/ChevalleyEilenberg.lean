@@ -16,62 +16,77 @@ public import TauCeti.Algebra.Lie.AlternatingMap
 public import TauCeti.Data.Fin.Tuple.Basic
 import TauCeti.LinearAlgebra.Alternating.Basic
 public import TauCeti.LinearAlgebra.Alternating.Curry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Chevalley–Eilenberg complex of a Lie algebra
 
-Let `L` be a Lie algebra over a commutative ring `R` and `M` an `L`-module. The
-Chevalley–Eilenberg cochains of degree `n` are the alternating maps `L [⋀^Fin n]→ₗ[R] M`, and the
-differential `d R L M n` sends an `n`-cochain `ω` to the `(n + 1)`-cochain
-`(d ω)(x₀, …, xₙ) = ∑ i, (-1)^i ⁅xᵢ, ω(x₀, …, x̂ᵢ, …, xₙ)⁆`
-`  + ∑_{i < j} (-1)^(i + j) ω(⁅xᵢ, xⱼ⁆, x₀, …, x̂ᵢ, …, x̂ⱼ, …, xₙ)`
-(`d_zero_apply`, `d_succ_apply`). This file constructs the differential in every degree and
-proves `d ∘ d = 0` (`d_d`).
+Let $`L` be a Lie algebra over a commutative ring $`R` and $`M` an $`L`-module. The
+Chevalley–Eilenberg cochains of degree $`n` are the alternating maps
+$`L^{\operatorname{Fin}(n)} \to M` over $`R`, and the differential
+{forward (full := TauCeti.LieModule.Cohomology.d)}`d` (with arguments $`R`, $`L`, $`M`, $`n`) sends
+an $`n`-cochain $`\omega` to the $`(n + 1)`-cochain
+$`(d\omega)(x_0, \ldots, x_n) = \sum_i (-1)^i [x_i, \omega(x_0, \ldots, \hat{x}_i, \ldots, x_n)]`
+$`+ \sum_{i < j} (-1)^{i + j} \omega([x_i, x_j], x_0, \ldots, \hat{x}_i, \ldots, \hat{x}_j, \ldots, x_n)`
+({forward (full := TauCeti.LieModule.Cohomology.d_zero_apply)}`d_zero_apply`,
+{forward (full := TauCeti.LieModule.Cohomology.d_succ_apply)}`d_succ_apply`). This file constructs
+the differential in every degree and proves $`d \circ d = 0`
+({forward (full := TauCeti.LieModule.Cohomology.d_d)}`d_d`).
 
-The differential is constructed one degree at a time from the interior products
-`ω.curryLeft x` and the Lie derivatives `⁅x, ω⁆` of `AlternatingMap.instLieRingModule`, through
-Cartan's formula `ι_x d ω = ⁅x, ω⁆ - d ι_x ω` (`curryLeft_d_zero`, `curryLeft_d_succ`). This
-formula, together with `[L_x, ι_y] = ι_{[x, y]}`, shows that the differential commutes with the
-Lie derivatives (`lie_d`), and then that it squares to zero, both by induction on the degree.
-The explicit formula is then deduced from Cartan's formula.
+The differential is constructed one degree at a time from the interior products $`\iota_x \omega`
+and the Lie derivatives $`[x, \omega]` of {name}`AlternatingMap.instLieRingModule`, through Cartan's
+formula $`\iota_x d\omega = [x, \omega] - d \iota_x \omega`
+({forward (full := TauCeti.LieModule.Cohomology.curryLeft_d_zero)}`curryLeft_d_zero`,
+{forward (full := TauCeti.LieModule.Cohomology.curryLeft_d_succ)}`curryLeft_d_succ`). This formula,
+together with $`[L_x, \iota_y] = \iota_{[x, y]}`, shows that the differential commutes with the Lie
+derivatives ({forward (full := TauCeti.LieModule.Cohomology.lie_d)}`lie_d`), and then that it
+squares to zero, both by induction on the degree. The explicit formula is then deduced from Cartan's
+formula.
 
-The differentials assemble into a cochain complex of `R`-modules, whose cohomology is the Lie
-algebra cohomology of `L` with coefficients in `M` in every degree. In degrees one and two, the
-cochains are identified with Mathlib's low-degree cochains `oneCochain` and `twoCochain`, and
-the differential with `d₀₁`, Mathlib's `d₁₂` and, after forgetting alternation, `d₂₃`.
-In degree zero, `cohomologyZeroEquiv` identifies cohomology with `LieModule.maxTrivSubmodule`,
-using `HomologicalComplex.homologyEquivOfIncomingDEqZero` and the comparison
-`oneCochainEquiv_d_zero`.
+The differentials assemble into a cochain complex of $`R`-modules, whose cohomology is the Lie
+algebra cohomology of $`L` with coefficients in $`M` in every degree. In degrees one and two, the
+cochains are identified with Mathlib's low-degree cochains
+{name (full := LieModule.Cohomology.oneCochain)}`oneCochain` and
+{name (full := LieModule.Cohomology.twoCochain)}`twoCochain`, and the differential with $`d_{01}`,
+Mathlib's $`d_{12}` and, after forgetting alternation, $`d_{23}`. In degree zero,
+{forward (full := TauCeti.LieModule.Cohomology.cohomologyZeroEquiv)}`cohomologyZeroEquiv` identifies
+cohomology with {name}`LieModule.maxTrivSubmodule`, using
+{name}`HomologicalComplex.homologyEquivOfIncomingDEqZero` and the comparison
+{forward (full := TauCeti.LieModule.Cohomology.oneCochainEquiv_d_zero)}`oneCochainEquiv_d_zero`.
 
 ## Main definitions
 
-* `TauCeti.LieModule.Cohomology.d`: the Chevalley–Eilenberg differential in degree `n`.
-* `TauCeti.LieModule.Cohomology.cochainComplex`: the Chevalley–Eilenberg cochain complex.
-* `TauCeti.LieModule.Cohomology.cohomology`: Lie algebra cohomology in degree `n`.
-* `TauCeti.LieModule.Cohomology.cocyclesMk`: a cochain with vanishing differential, as a cycle of
-  the complex.
-* `TauCeti.LieModule.Cohomology.oneCochainEquiv`, `TauCeti.LieModule.Cohomology.twoCochainEquiv`:
-  the comparison with the low-degree cochains.
+* {forward}`TauCeti.LieModule.Cohomology.d`: the Chevalley–Eilenberg differential in degree $`n`.
+* {forward}`TauCeti.LieModule.Cohomology.cochainComplex`: the Chevalley–Eilenberg cochain complex.
+* {forward}`TauCeti.LieModule.Cohomology.cohomology`: Lie algebra cohomology in degree $`n`.
+* {forward}`TauCeti.LieModule.Cohomology.cocyclesMk`: a cochain with vanishing differential, as a
+  cycle of the complex.
+* {forward}`TauCeti.LieModule.Cohomology.oneCochainEquiv`,
+  {forward}`TauCeti.LieModule.Cohomology.twoCochainEquiv`: the comparison with the low-degree
+  cochains.
 
 ## Main results
 
-* `TauCeti.LieModule.Cohomology.d_succ_apply`: the explicit formula for the differential.
-* `TauCeti.LieModule.Cohomology.curryLeft_d_succ`: Cartan's formula.
-* `TauCeti.LieModule.Cohomology.lie_d`: the differential is a map of `L`-modules, and more
-  generally commutes with a Lie algebra acting on `L` by derivations.
-* `TauCeti.LieModule.Cohomology.d_mem_maxTrivSubmodule`: the differential preserves the cochains
-  invariant under a Lie algebra acting on `L` by derivations.
-* `TauCeti.LieModule.Cohomology.d_d`: the differential squares to zero.
-* `TauCeti.LieModule.Cohomology.compLinearMap_d_eq_compAlternatingMap_d`: naturality of the
+* {forward}`TauCeti.LieModule.Cohomology.d_succ_apply`: the explicit formula for the differential.
+* {forward}`TauCeti.LieModule.Cohomology.curryLeft_d_succ`: Cartan's formula.
+* {forward}`TauCeti.LieModule.Cohomology.lie_d`: the differential is a map of $`L`-modules, and more
+  generally commutes with a Lie algebra acting on $`L` by derivations.
+* {forward}`TauCeti.LieModule.Cohomology.d_mem_maxTrivSubmodule`: the differential preserves the
+  cochains invariant under a Lie algebra acting on $`L` by derivations.
+* {forward}`TauCeti.LieModule.Cohomology.d_d`: the differential squares to zero.
+* {forward}`TauCeti.LieModule.Cohomology.compLinearMap_d_eq_compAlternatingMap_d`: naturality of the
   differential along a Lie algebra morphism and a compatible map of coefficients.
-* `TauCeti.LieModule.Cohomology.twoCochainEquiv_d_one`,
-  `TauCeti.LieModule.Cohomology.d₂₃_twoCochainEquiv`: the comparison with `d₁₂` and `d₂₃`.
+* {forward}`TauCeti.LieModule.Cohomology.twoCochainEquiv_d_one`,
+  {forward}`TauCeti.LieModule.Cohomology.d₂₃_twoCochainEquiv`: the comparison with $`d_{12}` and
+  $`d_{23}`.
 
 ## References
 
-* C. Chevalley and S. Eilenberg, *Cohomology theory of Lie groups and Lie algebras*,
+* C. Chevalley and S. Eilenberg, _Cohomology theory of Lie groups and Lie algebras_,
   Trans. Amer. Math. Soc. 63 (1948), 85–124.
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge University Press, 1994,
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge University Press, 1994,
   §7.7.
 -/
 
@@ -89,7 +104,7 @@ section Differential
 
 variable [LieRingModule L M] [LieModule R L M]
 
-/-- The Lie derivatives `x ↦ ⁅x, ω⁆` of a cochain, as a linear map. -/
+/-- The Lie derivatives {lean}`fun x : L ↦ ⁅x, ω⁆` of a cochain, as a linear map. -/
 private def lieFamily {n : ℕ} (ω : L [⋀^Fin n]→ₗ[R] M) : L →ₗ[R] L [⋀^Fin n]→ₗ[R] M :=
   (LieModule.toEnd R L (L [⋀^Fin n]→ₗ[R] M) : L →ₗ[R] Module.End R _).flip ω
 
@@ -97,7 +112,7 @@ private theorem lieFamily_apply {n : ℕ} (ω : L [⋀^Fin n]→ₗ[R] M) (x : L
     lieFamily R L M ω x = ⁅x, ω⁆ := (rfl)
 
 /-- The differential with values in multilinear maps, defined by Cartan's formula
-`ι_x d ω = ⁅x, ω⁆ - d ι_x ω` before alternation is known. -/
+$`\iota_x d\omega = [x, \omega] - d \iota_x \omega` before alternation is known. -/
 private def dAux :
     (n : ℕ) → (L [⋀^Fin n]→ₗ[R] M) →ₗ[R] MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ L) M
   | 0 =>
@@ -155,8 +170,8 @@ private theorem dAux_map_eq_zero_of_eq :
 
 variable (R L M)
 
-/-- The Chevalley–Eilenberg differential from `n`-cochains to `(n + 1)`-cochains of `L` with
-coefficients in `M`. -/
+/-- The Chevalley–Eilenberg differential from {lean}`n`-cochains to $`(n + 1)`-cochains of {lean}`L`
+with coefficients in {lean}`M`. -/
 def d (n : ℕ) : (L [⋀^Fin n]→ₗ[R] M) →ₗ[R] L [⋀^Fin (n + 1)]→ₗ[R] M where
   toFun ω := ⟨dAux R L M n ω, dAux_map_eq_zero_of_eq n ω⟩
   map_add' ω ω' := by ext; simp
@@ -167,28 +182,28 @@ variable {R L M}
 private theorem d_apply_eq_dAux {n : ℕ} (ω : L [⋀^Fin n]→ₗ[R] M) (v : Fin (n + 1) → L) :
     d R L M n ω v = dAux R L M n ω v := (rfl)
 
-/-- Cartan's formula in degree zero: the interior product of `d ω` is the Lie derivative. -/
+/-- Cartan's formula in degree zero: the interior product of $`d \omega` is the Lie derivative. -/
 @[simp]
 theorem curryLeft_d_zero (ω : L [⋀^Fin 0]→ₗ[R] M) (x : L) :
     (d R L M 0 ω).curryLeft x = ⁅x, ω⁆ := by
   ext w
   simp [d_apply_eq_dAux, dAux_zero_apply]
 
-/-- **Cartan's formula** `ι_x d ω = L_x ω - d ι_x ω`. -/
+/-- *Cartan's formula* $`\iota_x d \omega = L_x \omega - d \iota_x \omega`. -/
 @[simp]
 theorem curryLeft_d_succ {n : ℕ} (ω : L [⋀^Fin (n + 1)]→ₗ[R] M) (x : L) :
     (d R L M (n + 1) ω).curryLeft x = ⁅x, ω⁆ - d R L M n (ω.curryLeft x) := by
   ext w
   simp [d_apply_eq_dAux, dAux_succ_apply]
 
-/-- The differential of a `0`-cochain, that is of an element `ω ![]` of `M`. -/
+/-- The differential of a $`0`-cochain, that is of an element {lean}`ω ![]` of {lean}`M`. -/
 @[simp]
 theorem d_zero_apply (ω : L [⋀^Fin 0]→ₗ[R] M) (v : Fin 1 → L) :
     d R L M 0 ω v = ⁅v 0, ω ![]⁆ := by
   simp [d_apply_eq_dAux, dAux_zero_apply, Subsingleton.elim (tail v) ![]]
 
-/-- A Chevalley–Eilenberg `0`-cochain has zero differential exactly when its value at the
-empty tuple belongs to `LieModule.maxTrivSubmodule`. -/
+/-- A Chevalley–Eilenberg $`0`-cochain has zero differential exactly when its value at the
+empty tuple belongs to {name}`LieModule.maxTrivSubmodule`. -/
 theorem d_zero_eq_zero_iff (ω : L [⋀^Fin 0]→ₗ[R] M) :
     d R L M 0 ω = 0 ↔ ω ![] ∈ LieModule.maxTrivSubmodule R L M := by
   rw [LieModule.mem_maxTrivSubmodule]
@@ -201,10 +216,10 @@ theorem d_zero_eq_zero_iff (ω : L [⋀^Fin 0]→ₗ[R] M) :
     rw [d_zero_apply, zero_apply]
     exact h (v 0)
 
-/-- The differential commutes with the action of a Lie algebra `L'` acting on `L` by derivations
-and on `M` compatibly (`IsLieTower L' L L`, `IsLieTower L' L M`). For `L' = L` this says that the
-differential is a map of `L`-modules; for an ideal `L` of `L'`, that `L'` acts on the
-Chevalley–Eilenberg complex of `L` by chain maps. -/
+/-- The differential commutes with the action of a Lie algebra {lean}`L'` acting on {lean}`L` by
+derivations and on {lean}`M` compatibly ({lean}`IsLieTower L' L L`, {lean}`IsLieTower L' L M`). For
+$`L' = L` this says that the differential is a map of {lean}`L`-modules; for an ideal {lean}`L` of
+{lean}`L'`, that {lean}`L'` acts on the Chevalley–Eilenberg complex of {lean}`L` by chain maps. -/
 @[simp]
 theorem lie_d {L' : Type*} [LieRing L'] [LieAlgebra R L'] [LieRingModule L' L] [LieModule R L' L]
     [LieRingModule L' M] [LieModule R L' M] [IsLieTower L' L L] [IsLieTower L' L M]
@@ -220,8 +235,8 @@ theorem lie_d {L' : Type*} [LieRing L'] [LieAlgebra R L'] [LieRingModule L' L] [
     simp only [curryLeft_lie, curryLeft_d_succ, lie_sub, ih, map_sub, leibniz_lie x y ω]
     abel
 
-/-- **The differential preserves invariant cochains**, for a Lie algebra `L'` acting on `L` by
-derivations and on `M` compatibly. -/
+/-- *The differential preserves invariant cochains*, for a Lie algebra {lean}`L'` acting on
+{lean}`L` by derivations and on {lean}`M` compatibly. -/
 theorem d_mem_maxTrivSubmodule {L' : Type*} [LieRing L'] [LieAlgebra R L'] [LieRingModule L' L]
     [LieModule R L' L] [LieRingModule L' M] [LieModule R L' M] [IsLieTower L' L L]
     [IsLieTower L' L M] {n : ℕ} {ω : L [⋀^Fin n]→ₗ[R] M}
@@ -244,9 +259,10 @@ theorem d_d (n : ℕ) (ω : L [⋀^Fin n]→ₗ[R] M) : d R L M (n + 1) (d R L M
 theorem d_comp_d (n : ℕ) : d R L M (n + 1) ∘ₗ d R L M n = 0 :=
   LinearMap.ext (d_d n)
 
-/-- Naturality of the differential: if `φ : L' → L` is a morphism of Lie algebras and
-`f : M' → M` intertwines the action of each `y` on `M'` with that of `φ y` on `M`, then a relation
-`ω ∘ φ = f ∘ ω'` between cochains of `L` and of `L'` passes to their differentials. -/
+/-- Naturality of the differential: if $`\varphi : L' \to L` is a morphism of Lie algebras and
+$`f : M' \to M` intertwines the action of each $`y` on {lean}`M'` with that of $`\varphi y` on
+{lean}`M`, then a relation $`\omega \circ \varphi = f \circ \omega'` between cochains of {lean}`L`
+and of {lean}`L'` passes to their differentials. -/
 theorem compLinearMap_d_eq_compAlternatingMap_d {L' M' : Type*} [LieRing L'] [LieAlgebra R L']
     [AddCommGroup M'] [Module R M'] [LieRingModule L' M'] [LieModule R L' M']
     (φ : L' →ₗ⁅R⁆ L) {f : M' →ₗ[R] M} (hf : ∀ y m, f ⁅y, m⁆ = ⁅φ y, f m⁆) {n : ℕ}
@@ -289,8 +305,8 @@ private theorem sum_lie_vecCons {n : ℕ} (ω : L [⋀^Fin (n + 1)]→ₗ[R] M) 
   rw [Fin.sum_univ_succ]
   simp [Matrix.vecCons, removeNth_succ_cons, pow_succ, curryLeft_apply_apply, sub_eq_add_neg]
 
-/-- The pairs of the Chevalley–Eilenberg formula containing the first argument `x` give the
-action of `x` on the remaining arguments. -/
+/-- The pairs of the Chevalley–Eilenberg formula containing the first argument {lean}`x` give the
+action of {lean}`x` on the remaining arguments. -/
 private theorem sum_pair_vecCons_zero {n : ℕ} (ω : L [⋀^Fin (n + 1)]→ₗ[R] M) (x : L)
     (w : Fin (n + 1) → L) :
     ∑ j ≥ (0 : Fin (n + 1)), (-1 : ℤ) ^ ((0 : Fin (n + 1)) + j + 1 : ℕ) •
@@ -301,8 +317,8 @@ private theorem sum_pair_vecCons_zero {n : ℕ} (ω : L [⋀^Fin (n + 1)]→ₗ[
   simp [Matrix.vecCons, pow_succ, Finset.sum_neg_distrib]
 
 /-- Splitting off the first argument in the sum over pairs of the Chevalley–Eilenberg formula:
-the pairs containing it give the action of `x` on the remaining arguments, and the others the
-corresponding sum for the interior product `ω.curryLeft x`. -/
+the pairs containing it give the action of {lean}`x` on the remaining arguments, and the others the
+corresponding sum for the interior product {lean}`ω.curryLeft x`. -/
 private theorem sum_pair_vecCons {n : ℕ} (ω : L [⋀^Fin (n + 2)]→ₗ[R] M) (x : L)
     (w : Fin (n + 2) → L) :
     ∑ i : Fin (n + 2), ∑ j ≥ i, (-1 : ℤ) ^ (i + j + 1 : ℕ) •
@@ -328,9 +344,10 @@ private theorem sum_pair_vecCons {n : ℕ} (ω : L [⋀^Fin (n + 2)]→ₗ[R] M)
     hω, smul_neg]
 
 variable [LieRingModule L M] [LieModule R L M] in
-/-- **The Chevalley–Eilenberg formula** for the differential of a cochain of positive degree:
-`(d ω)(x₀, …, xₙ₊₁) = ∑ i, (-1)^i ⁅xᵢ, ω(…, x̂ᵢ, …)⁆ + ∑_{i < j} (-1)^(i + j) ω(⁅xᵢ, xⱼ⁆, …)`,
-where the pairs `i < j` are written as `(i.castSucc, j.succ)` with `i ≤ j`. -/
+/-- *The Chevalley–Eilenberg formula* for the differential of a cochain of positive degree:
+$`(d\omega)(x_0, \ldots, x_{n+1}) = \sum_i (-1)^i [x_i, \omega(\ldots, \hat{x}_i, \ldots)] + \sum_{i < j} (-1)^{i + j} \omega([x_i, x_j], \ldots)`,
+where the pairs $`i < j` are written as $`(\operatorname{castSucc}(i), \operatorname{succ}(j))`
+(using {name}`Fin.castSucc` and {name}`Fin.succ`) with $`i \le j`. -/
 theorem d_succ_apply {n : ℕ} (ω : L [⋀^Fin (n + 1)]→ₗ[R] M) (v : Fin (n + 2) → L) :
     d R L M (n + 1) ω v =
       ∑ i : Fin (n + 2), (-1 : ℤ) ^ (i : ℕ) • ⁅v i, ω (i.removeNth v)⁆ +
@@ -359,40 +376,41 @@ section Complex
 
 variable [LieRingModule L M] [LieModule R L M]
 
-/-- The Chevalley–Eilenberg cochain complex of `L` with coefficients in `M`, whose degree `n`
-term is the module of alternating maps `L [⋀^Fin n]→ₗ[R] M`. -/
+/-- The Chevalley–Eilenberg cochain complex of {lean}`L` with coefficients in {lean}`M`, whose
+degree $`n` term is the module of alternating maps $`L^{\operatorname{Fin}(n)} \to M` over $`R`. -/
 @[expose] noncomputable def cochainComplex : CochainComplex (ModuleCat R) ℕ :=
   CochainComplex.of (fun n ↦ ModuleCat.of R (L [⋀^Fin n]→ₗ[R] M))
     (fun n ↦ ModuleCat.ofHom (d R L M n)) fun n ↦ by
       rw [← ModuleCat.ofHom_comp, d_comp_d, ModuleCat.ofHom_zero]
 
-/-- The degree `n` term of the Chevalley–Eilenberg complex is the module of `n`-cochains. -/
+/-- The degree {lean}`n` term of the Chevalley–Eilenberg complex is the module of
+{lean}`n`-cochains. -/
 @[simp]
 theorem cochainComplex_X (n : ℕ) :
     (cochainComplex R L M).X n = ModuleCat.of R (L [⋀^Fin n]→ₗ[R] M) := (rfl)
 
-/-- The differential of the Chevalley–Eilenberg complex from degree `n` to degree `n + 1`. -/
+/-- The differential of the Chevalley–Eilenberg complex from degree {lean}`n` to degree $`n + 1`. -/
 @[simp]
 theorem cochainComplex_d_succ (n : ℕ) :
     (cochainComplex R L M).d n (n + 1) = ModuleCat.ofHom (d R L M n) := by
   simp [cochainComplex]
 
-/-- The `n`-th Lie algebra cohomology of `L` with coefficients in `M`, the homology of the
-Chevalley–Eilenberg complex in degree `n`. -/
+/-- The {lean}`n`-th Lie algebra cohomology of {lean}`L` with coefficients in {lean}`M`, the
+homology of the Chevalley–Eilenberg complex in degree {lean}`n`. -/
 noncomputable abbrev cohomology (n : ℕ) : ModuleCat R :=
   (cochainComplex R L M).homology n
 
 variable {R L M}
 
-/-- An `n`-cochain whose differential vanishes, as an `n`-cocycle of the Chevalley–Eilenberg
-complex. -/
+/-- An {lean}`n`-cochain whose differential vanishes, as an {lean}`n`-cocycle of the
+Chevalley–Eilenberg complex. -/
 noncomputable def cocyclesMk {n : ℕ} (ω : L [⋀^Fin n]→ₗ[R] M) (hω : d R L M n ω = 0) :
     (cochainComplex R L M).cycles n :=
   (cochainComplex R L M).cyclesMk ω (n + 1) (by simp) (by
     rw [cochainComplex_d_succ]
     exact hω)
 
-/-- `cocyclesMk` is Mathlib's cycle constructor `HomologicalComplex.cyclesMk` for the
+/-- {name}`cocyclesMk` is Mathlib's cycle constructor {name}`HomologicalComplex.cyclesMk` for the
 Chevalley–Eilenberg complex. -/
 theorem cocyclesMk_eq_cyclesMk {n : ℕ} (ω : L [⋀^Fin n]→ₗ[R] M) (hω : d R L M n ω = 0) :
     cocyclesMk ω hω = (cochainComplex R L M).cyclesMk ω (n + 1) (by simp) (by
@@ -400,7 +418,7 @@ theorem cocyclesMk_eq_cyclesMk {n : ℕ} (ω : L [⋀^Fin n]→ₗ[R] M) (hω : 
       exact hω) :=
   (rfl)
 
-/-- The cocycle `cocyclesMk ω hω` is the cochain `ω`. -/
+/-- The cocycle {lean}`cocyclesMk ω hω` is the cochain {lean}`ω`. -/
 @[simp]
 theorem iCycles_cocyclesMk {n : ℕ} (ω : L [⋀^Fin n]→ₗ[R] M) (hω : d R L M n ω = 0) :
     ((cochainComplex R L M).iCycles n).hom (cocyclesMk ω hω) = ω :=
@@ -464,14 +482,14 @@ theorem twoCochainEquiv_symm_apply (c : twoCochain R L M) (v : Fin 2 → L) :
 
 variable [LieRingModule L M] [LieModule R L M]
 
-/-- In degree zero, the differential is the differential `d₀₁` from the module to
+/-- In degree zero, the differential is the differential {name}`d₀₁` from the module to
 one-cochains. -/
 theorem oneCochainEquiv_d_zero (ω : L [⋀^Fin 0]→ₗ[R] M) :
     oneCochainEquiv R L M (d R L M 0 ω) = d₀₁ R L M (ω ![]) := by
   ext x
   simp [d_zero_apply]
 
-/-- In degree one, the differential is Mathlib's `d₁₂`. -/
+/-- In degree one, the differential is Mathlib's {name}`d₁₂`. -/
 theorem twoCochainEquiv_d_one (ω : L [⋀^Fin 1]→ₗ[R] M) :
     twoCochainEquiv R L M (d R L M 1 ω) = d₁₂ R L M (oneCochainEquiv R L M ω) := by
   ext x y
@@ -479,7 +497,7 @@ theorem twoCochainEquiv_d_one (ω : L [⋀^Fin 1]→ₗ[R] M) :
   simp [d_succ_apply, Fin.sum_univ_succ, h]
   abel
 
-/-- In degree two, the differential is Mathlib's `d₂₃`, which takes values in all trilinear
+/-- In degree two, the differential is Mathlib's {name}`d₂₃`, which takes values in all trilinear
 maps. -/
 theorem d₂₃_twoCochainEquiv (ω : L [⋀^Fin 2]→ₗ[R] M) (x y z : L) :
     d₂₃ R L M (twoCochainEquiv R L M ω) x y z = d R L M 2 ω ![x, y, z] := by
@@ -498,7 +516,7 @@ open CategoryTheory
 variable (R L M)
 
 /-- Evaluation on the empty tuple maps the kernel of the degree-zero Chevalley–Eilenberg
-differential onto `LieModule.maxTrivSubmodule`. -/
+differential onto {name}`LieModule.maxTrivSubmodule`. -/
 theorem map_ker_d_zero :
     (d R L M 0).ker.map
       (constLinearEquivOfIsEmpty (R' := R) (ι := Fin 0) (M'' := L) (N'' := M)).symm.toLinearMap =
@@ -512,20 +530,20 @@ theorem map_ker_d_zero :
   rw [LieSubmodule.mem_toSubmodule, LieModule.mem_maxTrivSubmodule, LinearMap.ext_iff]
   simp only [d₀₁_apply, LinearMap.zero_apply, hω]
 
-/-- Evaluating a Chevalley–Eilenberg `0`-cocycle on the empty tuple identifies the kernel of
+/-- Evaluating a Chevalley–Eilenberg $`0`-cocycle on the empty tuple identifies the kernel of
 the first differential with the invariant submodule. -/
 def kerDZeroEquiv : (d R L M 0).ker ≃ₗ[R] LieModule.maxTrivSubmodule R L M :=
   (constLinearEquivOfIsEmpty (R' := R) (ι := Fin 0)).symm.ofSubmodules _ _
     (map_ker_d_zero R L M)
 
-/-- The invariant vector of a Chevalley–Eilenberg `0`-cocycle is its value on the empty tuple. -/
+/-- The invariant vector of a Chevalley–Eilenberg $`0`-cocycle is its value on the empty tuple. -/
 @[simp]
 theorem coe_kerDZeroEquiv_apply (z : (d R L M 0).ker) :
     (kerDZeroEquiv R L M z : M) = (z : L [⋀^Fin 0]→ₗ[R] M) ![] := by
   rw [kerDZeroEquiv, LinearEquiv.ofSubmodules_apply]
   exact constLinearEquivOfIsEmpty_symm_apply_nil z.val
 
-/-- The `0`-cocycle corresponding to an invariant vector is constant with that value. -/
+/-- The $`0`-cocycle corresponding to an invariant vector is constant with that value. -/
 @[simp]
 theorem coe_kerDZeroEquiv_symm_apply
     (m : ↥(LieModule.maxTrivSubmodule R L M)) (x : Fin 0 → L) :
@@ -533,8 +551,8 @@ theorem coe_kerDZeroEquiv_symm_apply
   rw [Subsingleton.elim x ![]]
   rw [← coe_kerDZeroEquiv_apply, LinearEquiv.apply_symm_apply]
 
-/-- The degree-zero Chevalley–Eilenberg cohomology `H⁰(L, M)` is the module of
-`L`-invariant vectors in `M`. -/
+/-- The degree-zero Chevalley–Eilenberg cohomology $`H^0(L, M)` is the module of
+{lean}`L`-invariant vectors in {lean}`M`. -/
 noncomputable def cohomologyZeroEquiv : cohomology R L M 0 ≃ₗ[R] LieModule.maxTrivSubmodule R L M :=
   (cochainComplex R L M).homologyEquivOfIncomingDEqZero (i := 0) (k := 1) (by simp) (by simp)
     (constLinearEquivOfIsEmpty (R' := R) (ι := Fin 0)).symm
@@ -543,7 +561,7 @@ noncomputable def cohomologyZeroEquiv : cohomology R L M 0 ≃ₗ[R] LieModule.m
       rw [cochainComplex_d_succ]
       exact map_ker_d_zero R L M)
 
-/-- The class of a Chevalley–Eilenberg `0`-cocycle corresponds to its value on the empty tuple. -/
+/-- The class of a Chevalley–Eilenberg $`0`-cocycle corresponds to its value on the empty tuple. -/
 @[simp]
 theorem cohomologyZeroEquiv_homologyπ_apply (z : (cochainComplex R L M).cycles 0) :
     (cohomologyZeroEquiv R L M ((cochainComplex R L M).homologyπ 0 z) : M) =
@@ -553,7 +571,7 @@ theorem cohomologyZeroEquiv_homologyπ_apply (z : (cochainComplex R L M).cycles 
   refine (HomologicalComplex.coe_homologyEquivOfIncomingDEqZero_homologyπ _ _ _ _ _ _ z).trans ?_
   exact constLinearEquivOfIsEmpty_symm_apply_nil ω
 
-/-- If a `0`-cocycle evaluates to an invariant vector, the inverse of `cohomologyZeroEquiv`
+/-- If a $`0`-cocycle evaluates to an invariant vector, the inverse of {name}`cohomologyZeroEquiv`
 sends that vector to the class of the cocycle. -/
 theorem cohomologyZeroEquiv_symm_apply (m : LieModule.maxTrivSubmodule R L M)
     (z : (cochainComplex R L M).cycles 0)
@@ -563,8 +581,8 @@ theorem cohomologyZeroEquiv_symm_apply (m : LieModule.maxTrivSubmodule R L M)
   (LinearEquiv.symm_apply_eq _).2
     (Subtype.ext ((cohomologyZeroEquiv_homologyπ_apply R L M z).trans hz).symm)
 
-/-- Under `cohomologyZeroEquiv`, the invariant vector `m` represents the class of `z` exactly
-when it is the value of `z` on the empty tuple. -/
+/-- Under {name}`cohomologyZeroEquiv`, the invariant vector {lean}`m` represents the class of
+{lean}`z` exactly when it is the value of {lean}`z` on the empty tuple. -/
 @[simp]
 theorem cohomologyZeroEquiv_symm_apply_eq_homologyπ_iff
     {m : LieModule.maxTrivSubmodule R L M} (z : (cochainComplex R L M).cycles 0) :

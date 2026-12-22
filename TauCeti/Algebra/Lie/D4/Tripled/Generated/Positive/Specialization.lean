@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Lie.D4.Tripled.Generated.Positive.Presentation
 public import TauCeti.Algebra.Lie.D4.Tripled.Generated.Positive.BaseChange
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange.Free
 
+set_option doc.verso true
+
 /-!
 # Arbitrary base change of the positive tripled D₄ subgroup
 
@@ -24,13 +26,13 @@ from ℤ to a prime field.
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes*, §1.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 2.
+* B. Conrad, _Reductive Group Schemes_, §1.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 2.
 
 The generator compatibility argument follows the existing tripled D₄ and E₇ free-base-change
 comparisons. The construction uses the common-kernel base-change inclusion in
-`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange.Free` and the quotient universal property in
-`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange`.
+{module}`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange.Free` and the quotient universal
+property in {module}`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange`.
 -/
 
 public section

@@ -8,11 +8,13 @@ module
 public import TauCeti.Algebra.Lie.Derivation.Basic
 public import Mathlib.LinearAlgebra.Trace
 
+set_option doc.verso true
+
 /-!
 # Trace of multiplication by a derivation value
 
-The Leibniz rule identifies `[D, L_a]` with `L_{D a}` in any non-associative algebra.
-Cyclicity of trace therefore implies `tr(L_{D a}) = 0`. This supplies the invariance of
+The Leibniz rule identifies $`[D, L_a]` with $`L_{D a}` in any non-associative algebra.
+Cyclicity of trace therefore implies $`tr(L_{D a}) = 0`. This supplies the invariance of
 the trace form for Jordan algebras, without any commutativity or dimension hypothesis here.
 -/
 

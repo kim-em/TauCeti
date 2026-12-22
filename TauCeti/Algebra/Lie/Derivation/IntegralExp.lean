@@ -9,21 +9,25 @@ public import TauCeti.Algebra.BigOperators.Finset.Range
 public import TauCeti.RingTheory.Nilpotent.BaseChangeAction
 public import Mathlib.Algebra.Lie.Derivation.BaseChange
 import Mathlib.Tactic.FieldSimp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral exponentials of nilpotent Lie derivations
 
-Let `D` be a nilpotent derivation of a Lie algebra over `ℚ`, and let an integral Lie subalgebra be
-stable under every divided power `Dⁿ / n!`. The restricted divided powers obey the coefficient-free
-Leibniz rule. Consequently their finite exponential preserves the Lie bracket after scalar
-extension to an arbitrary commutative ring, even when factorials are not invertible in that ring.
+Let $`D` be a nilpotent derivation of a Lie algebra over $`\mathbb{Q}`, and let an integral Lie
+subalgebra be stable under every divided power $`D^n / n!`. The restricted divided powers obey the
+coefficient-free Leibniz rule. Consequently their finite exponential preserves the Lie bracket after
+scalar extension to an arbitrary commutative ring, even when factorials are not invertible in that
+ring.
 
 ## Main declarations
 
-* `LieDerivation.dividedPower_apply_lie`: coefficient-free divided-power Leibniz rule.
-* `TauCeti.integralDividedPower_lie`: the rule on the integral Lie subalgebra.
-* `TauCeti.baseChangeExp_lie`: bracket preservation after arbitrary base change.
-* `TauCeti.baseChangeExpLieEquiv`: the resulting Lie algebra automorphism.
+* {forward}`LieDerivation.dividedPower_apply_lie`: coefficient-free divided-power Leibniz rule.
+* {forward}`TauCeti.integralDividedPower_lie`: the rule on the integral Lie subalgebra.
+* {forward}`TauCeti.baseChangeExp_lie`: bracket preservation after arbitrary base change.
+* {forward}`TauCeti.baseChangeExpLieEquiv`: the resulting Lie algebra automorphism.
 -/
 
 public section

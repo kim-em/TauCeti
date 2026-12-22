@@ -7,17 +7,20 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.MinusculeWeightTable
 public import TauCeti.Algebra.Lie.D4.Tripled.AdmissibleLattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tripled D₄ Chevalley datum
 
-`TauCeti.D4Tripled.chevalleyDatum` equips the rational coordinate space of the natural and
+{forward}`TauCeti.D4Tripled.chevalleyDatum` equips the rational coordinate space of the natural and
 both half-spin representations with an action of the pinned type-D₄ Lie algebra. Its
 admissible lattice is the existing coordinate lattice, with the existing twenty-four weights
 and their full weight lattice in fundamental-weight coordinates. In particular, no orthogonal
 image or single eight-dimensional summand is substituted for the tripled representation.
 
-The construction specializes `TauCeti.MinusculeWeightTable.chevalleyDatum` to the tripled
+The construction specializes {name}`TauCeti.MinusculeWeightTable.chevalleyDatum` to the tripled
 weight table and its weight-span theorem. The generic construction supplies the pinned action,
 Cartan-detected faithfulness and square-zero Kostant lattice stability. These data allow
 Chevalley-datum comparisons to be applied to the tripled model; no comparison of group schemes
@@ -25,9 +28,9 @@ or of their points is asserted here.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, Plate IV.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§18, 27.
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapters 2–3.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, Plate IV.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§18, 27.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapters 2–3.
 -/
 
 public section

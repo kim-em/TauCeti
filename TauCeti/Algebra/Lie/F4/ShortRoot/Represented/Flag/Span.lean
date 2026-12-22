@@ -10,12 +10,14 @@ public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.PointAction
 public import TauCeti.LinearAlgebra.Span.Basic
 import TauCeti.LinearAlgebra.Basis.Flag
 
+set_option doc.verso true
+
 /-!
 # Scalar-extended coordinate spans of the represented modular F4 flag
 
 This file identifies the first two blocks of the adapted represented basis with the concrete
 matrix-coordinate scalar extensions preserved by the F4 generators.  The statements work over
-an arbitrary value algebra over `ZMod 2`; no injectivity or flatness hypothesis is used.
+an arbitrary value algebra over {lean}`ZMod 2`; no injectivity or flatness hypothesis is used.
 -/
 
 public section
@@ -28,7 +30,7 @@ local notation "𝔽₂" => ZMod 2
 local notation "ρ" => (f4ShortRootAdjoint :
   f4ModularChevalleyLieAlgebra →ₗ[𝔽₂] Module.End 𝔽₂ f4ShortRootLieIdeal)
 
-/-- The cotangent-dual adjoint module of `GL₂₆` over `ZMod 2`. -/
+/-- The cotangent-dual adjoint module of $`\operatorname{GL}_{26}` over {lean}`ZMod 2`. -/
 abbrev f4ShortRootCotangentDual :=
   Module.Dual 𝔽₂
     (Bialgebra.CotangentSpace 𝔽₂ (GeneralLinear.coordinateHopfAlgebra 𝔽₂ 26))
@@ -64,12 +66,12 @@ theorem f4ShortRootCotangentFlagBasis_mem_range
       f4ShortRootCotangentFlagRange (A := A) := by
   exact Submodule.subset_span (Set.mem_range_self i)
 
-/-! ### Stability of the represented flag
+/-! ## Stability of the represented flag
 
 The following two submodules are the matrix-coordinate scalar extensions of the represented
-range `M` and its represented ideal `J`.  We give them by the images of their distinguished
+range $`M` and its represented ideal $`J`.  We give them by the images of their distinguished
 bases.  This form makes the torus stability argument valid over an arbitrary value algebra,
-without any flatness or injectivity hypothesis on its structure map from `ZMod 2`.
+without any flatness or injectivity hypothesis on its structure map from {lean}`ZMod 2`.
 -/
 
 /-- The base-changed matrix-coordinate range of the short-root adjoint representation. -/
@@ -136,7 +138,7 @@ noncomputable def f4ShortRootEndMatrixBaseChangeLinearMap :
     LinearMap.toMatrix_apply]
 
 /-- The distinguished-basis definition of the base-changed represented range agrees with the
-`A`-span of every entrywise base-changed matrix in `M`. -/
+{name}`A`-span of every entrywise base-changed matrix in $`M`. -/
 theorem f4ShortRootRepresentedRangeMatrixBaseChange_eq_span :
     f4ShortRootRepresentedRangeMatrixBaseChange (A := A) =
       Submodule.span A (Set.range fun X : f4ModularChevalleyLieAlgebra =>
@@ -153,7 +155,7 @@ theorem f4ShortRootRepresentedRangeMatrixBaseChange_eq_span :
       ((f4ShortRootEndMatrixBaseChangeLinearMap (A := A)).comp ρ)).symm
 
 /-- The distinguished-basis definition of the base-changed represented ideal agrees with the
-`A`-span of every entrywise base-changed matrix in `J`. -/
+{name}`A`-span of every entrywise base-changed matrix in $`J`. -/
 theorem f4ShortRootRepresentedIdealMatrixBaseChange_eq_span :
     f4ShortRootRepresentedIdealMatrixBaseChange (A := A) =
       Submodule.span A (Set.range fun y : f4ShortRootLieIdeal =>

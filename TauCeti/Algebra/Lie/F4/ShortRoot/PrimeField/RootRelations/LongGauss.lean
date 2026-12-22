@@ -8,20 +8,24 @@ module
 public import TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.PointsFunctor
 public import TauCeti.Algebra.Lie.F4.ShortRoot.RootRelations.LongGauss
 
+set_option doc.verso true
+
 /-!
 # Long-root Gauss relations for the F₄ carrier over 𝔽₂
 
-The two multiplication orders of opposite long simple-root points admit Gauss
-factorizations over every commutative 𝔽₂-algebra. The parameters and simple-coroot
-torus factors are those of the integral short-root carrier, transported using
-`PrimeField.coe_rootSubgroupPoints` and `PrimeField.coe_weightTorusPoints`.
-No equality between the generated carrier and the specialization of the integral
-toral closure is needed or asserted.
+The two multiplication orders of opposite long simple-root points admit Gauss factorizations over
+every commutative 𝔽₂-algebra. The parameters and simple-coroot torus factors are those of the
+integral short-root carrier, transported using
+{name (full := TauCeti.F4ShortRoot.PrimeField.coe_rootSubgroupPoints)}`PrimeField.coe_rootSubgroupPoints`
+and
+{name (full := TauCeti.F4ShortRoot.PrimeField.coe_weightTorusPoints)}`PrimeField.coe_weightTorusPoints`.
+No equality between the generated carrier and the specialization of the integral toral closure is
+needed or asserted.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §6.
-* R. W. Carter, *Simple Groups of Lie Type*, §6.1.
+* R. Steinberg, _Lectures on Chevalley Groups_, §6.
+* R. W. Carter, _Simple Groups of Lie Type_, §6.1.
 -/
 
 public section

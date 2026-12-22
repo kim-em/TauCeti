@@ -12,6 +12,8 @@ import TauCeti.Algebra.Lie.Presentation.MinusculeWeightTable.Raising
 import TauCeti.Algebra.Coalgebra.Subcomodule.Corestrict
 import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Parabolic.StandardComodule
 
+set_option doc.verso true
+
 /-!
 # Invariant subspaces of the positive tripled D₄ subgroup
 
@@ -28,11 +30,12 @@ specialization of the integral toral closure or with the pinned simply connected
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* J. E. Humphreys, *Linear Algebraic Groups*, §§21 and 27.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§21 and 27.
 
-The argument adapts `TauCeti.Algebra.Lie.E6.Minuscule.Generated.Positive.StandardComodule`,
-using the tripled carrier's generated-root comparison and distinct torus characters.
+The argument adapts
+{module -checked}`TauCeti.Algebra.Lie.E6.Minuscule.Generated.Positive.StandardComodule`, using the
+tripled carrier's generated-root comparison and distinct torus characters.
 -/
 
 public section
@@ -129,8 +132,8 @@ theorem single_reflection_mem
 
 variable {R}
 
-/-- The weight-parabolic defining Hopf ideal of the indicator weight `w` of a raising-closed set `s`
-of indices lies in the defining ideal of the generated coordinate Hopf algebra. -/
+/-- The weight-parabolic defining Hopf ideal of the indicator weight {lean}`w` of a raising-closed
+set {lean}`s` of indices lies in the defining ideal of the generated coordinate Hopf algebra. -/
 private theorem weightParabolicDefiningHopfIdeal_le_definingIdeal (s : Set (Fin 24))
     (hs : ∀ i a, a ∈ s → d4TripledWeight a i = -1 → d4TripledReflection i a ∈ s)
     (w : Fin 24 → ℤ) (hw : ∀ a, w a = 1 ∧ a ∈ s ∨ w a = 0 ∧ a ∉ s) :
@@ -219,7 +222,7 @@ theorem toSubmodule_eq_span
     (CommHopfAlgCat.commonKernelLift (generator k) (.inr ())).hom.toCoalgHom
     tripledCharacter tripledCharacter_injective (torusCorestrict_eq_ofWeights k) N
 
-/-- **Invariant-subspace classification for the positive tripled D₄ subgroup.** Subcomodules
+/-- *Invariant-subspace classification for the positive tripled D₄ subgroup.* Subcomodules
 are precisely the coordinate spans closed under all four positive simple-root operators. -/
 theorem exists_subcomodule_iff (W : Submodule k (Fin 24 → k)) :
     (∃ N : Subcomodule k (coordinateHopfAlgebra k) (Fin 24 → k), N.toSubmodule = W) ↔

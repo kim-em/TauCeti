@@ -13,6 +13,8 @@ import TauCeti.LinearAlgebra.SymmetricAlgebra.BasisComparison
 import TauCeti.RingTheory.MvPolynomial.WeightedHomogeneous.Derivation
 import TauCeti.RingTheory.Derivation.Basic
 
+set_option doc.verso true
+
 /-!
 # Creation-weight pieces of the Heisenberg Fock space
 
@@ -34,7 +36,7 @@ The creation and annihilation degree laws, signed grading, exponent fibres and d
 calculation adapt Fedor K. Popov's VOA/Examples/HeisenbergNFock.lean,
 VOA/Examples/HeisenbergGrading.lean and VOA/Examples/HeisenbergStructure.lean at revision
 faedf8eb9e3fe275d3ac09e645aac694e496e965 of
-[Lean_VOA](https://github.com/Fedor-Popov/Lean_VOA). Leonardo Rastelli is credited for
+[Lean\_VOA](https://github.com/Fedor-Popov/Lean_VOA). Leonardo Rastelli is credited for
 informal mathematical contributions in the source project.
 -/
 

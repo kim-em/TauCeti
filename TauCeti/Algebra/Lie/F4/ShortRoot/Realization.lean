@@ -10,13 +10,15 @@ public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Frobenius.Basic
 public import TauCeti.Algebra.Lie.F4.ShortRoot.Frobenius
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.OperatorCongr
 
+set_option doc.verso true
+
 /-!
 # Integral realization of the short-root F₄ Chevalley datum
 
-The pinned Chevalley datum on the twenty-six-dimensional short-root module defines the same
-integral closed subgroup of `GL₂₆` as the represented short-root carrier. Their defining Hopf
-ideals agree because both signs of every simple root act by the same rational endomorphism
-on the same admissible coordinate lattice, and their weight-torus coordinates agree.
+The pinned Chevalley datum on the twenty-six-dimensional short-root module defines the same integral
+closed subgroup of $`\operatorname{GL}_{26}` as the represented short-root carrier. Their defining
+Hopf ideals agree because both signs of every simple root act by the same rational endomorphism on
+the same admissible coordinate lattice, and their weight-torus coordinates agree.
 
 The resulting identification of point groups preserves every matrix and the actual torus,
 including over nonreduced coefficient rings. This compares the datum with its represented
@@ -24,15 +26,18 @@ carrier, not with the full-weight fundamental-module construction of the simply 
 group. In particular it makes no specialization or point-generation assertion for the
 prime-field generated carrier.
 
-The proof uses `F4ShortRoot.pinnedRepresentation_ι_rootGenerator` and
-`kostantToralDefiningIdeal_eq_of_operator_equiv_linearMap`, which compares closures across
-root-index and character-lattice changes. The point equivalence follows the matrix-preserving
-realization pattern of `DynkinType.geckChevalleyDatumPointsEquiv`.
+The proof uses
+{name (full := TauCeti.F4ShortRoot.pinnedRepresentation_ι_rootGenerator)}`F4ShortRoot.pinnedRepresentation_ι_rootGenerator`
+and
+{name (full := TauCeti.UniversalEnvelopingAlgebra.kostantToralDefiningIdeal_eq_of_operator_equiv_linearMap)}`kostantToralDefiningIdeal_eq_of_operator_equiv_linearMap`,
+which compares closures across root-index and character-lattice changes. The point equivalence
+follows the matrix-preserving realization pattern of
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Chevalley.Geck.Realization")}`TauCeti.DynkinType.geckChevalleyDatumPointsEquiv`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapters 2–3.
-* N. Bourbaki, *Lie Groups and Lie Algebras*, Chapters 4–6, Plate VIII.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapters 2–3.
+* N. Bourbaki, _Lie Groups and Lie Algebras_, Chapters 4–6, Plate VIII.
 -/
 
 public section
@@ -62,12 +67,12 @@ private theorem toralDefiningIdeal_eq :
     rationalSerreRepresentation_serreRootGenerator, he]
 
 /-- The short-root Chevalley datum and the represented integral short-root carrier define the
-same group scheme inside `GL₂₆`. -/
+same group scheme inside $`\operatorname{GL}_{26}`. -/
 theorem chevalleyDatum_groupScheme : chevalleyDatum.groupScheme = groupScheme := by
   rw [DynkinType.ChevalleyDatum.groupScheme, kostantToralGroupScheme, groupScheme_def,
     toralDefiningIdeal_eq]
 
-/-- The integral identification respects the specified inclusions into `GL₂₆`. -/
+/-- The integral identification respects the specified inclusions into $`\operatorname{GL}_{26}`. -/
 @[simp↓] theorem eqToHom_chevalleyDatum_groupScheme_comp_carrierι :
     eqToHom chevalleyDatum_groupScheme ≫ carrierι = chevalleyDatum.groupSchemeι := by
   rw [carrierι_def, DynkinType.ChevalleyDatum.groupSchemeι_def,
@@ -151,7 +156,7 @@ and unchanged additive parameter. -/
   simp
 
 /-- The actual weight torus matches the represented fundamental-weight torus. The tuple
-adapter only changes `Fin F4.rank` to `Fin 4`. -/
+adapter only changes {lean}`Fin F4.rank` to {lean}`Fin 4`. -/
 @[simp↓] theorem chevalleyDatumPointsEquiv_torusPoints
     (A : Type*) [CommRing A] (s : Fin 4 → Aˣ) :
     chevalleyDatumPointsEquiv A

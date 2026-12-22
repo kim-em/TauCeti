@@ -11,55 +11,59 @@ public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Root.Scheme
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Root.Subgroup
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Frobenius.Basic
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.OperatorCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Realization of the minuscule Chevalley datum of E₇
 
-The full-weight Chevalley datum `TauCeti.E7Minuscule.chevalleyDatum` on the pinned rational
-E₇ Lie algebra and the represented fifty-six-dimensional minuscule carrier
-`TauCeti.E7Minuscule.groupScheme` define the same closed subgroup scheme of `GL₅₆` over `ℤ`.
-Their Lie-algebra inputs differ: the datum acts through the pinned Lie algebra and
-`TauCeti.DynkinType.serreLiftEquiv`, the carrier through the Serre presentation of the minuscule
-weight table. Their fourteen signed simple root operators on the integral coordinate lattice
-agree, so their root-subgroup coordinate maps, and hence their defining Hopf ideals, agree. The
-torus uses the same minuscule weights, in the same fundamental-weight coordinates, in both
-constructions.
+The full-weight Chevalley datum {name}`TauCeti.E7Minuscule.chevalleyDatum` on the pinned rational E₇
+Lie algebra and the represented fifty-six-dimensional minuscule carrier
+{name}`TauCeti.E7Minuscule.groupScheme` define the same closed subgroup scheme of
+$`\operatorname{GL}_{56}` over $`\mathbb{Z}`. Their Lie-algebra inputs differ: the datum acts
+through the pinned Lie algebra and {name}`TauCeti.DynkinType.serreLiftEquiv`, the carrier through
+the Serre presentation of the minuscule weight table. Their fourteen signed simple root operators on
+the integral coordinate lattice agree, so their root-subgroup coordinate maps, and hence their
+defining Hopf ideals, agree. The torus uses the same minuscule weights, in the same
+fundamental-weight coordinates, in both constructions.
 
-`TauCeti.E7Minuscule.chevalleyDatumPointsEquiv` identifies their points over every commutative
-ring without changing any matrix. It matches both signs of the simple root subgroups with the
-same node and parameter and the entire torus with the same parameter, is natural in the value
-ring, and intertwines the independently defined Frobenius maps. This is a realization of this
+{forward}`TauCeti.E7Minuscule.chevalleyDatumPointsEquiv` identifies their points over every
+commutative ring without changing any matrix. It matches both signs of the simple root subgroups
+with the same node and parameter and the entire torus with the same parameter, is natural in the
+value ring, and intertwines the independently defined Frobenius maps. This is a realization of this
 particular datum; it does not compare the datum with the simply connected datum
-`TauCeti.DynkinType.scChevalleyDatum`, and it asserts no generation of all points by root
-subgroups.
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Chevalley.SimplyConnected")}`TauCeti.DynkinType.scChevalleyDatum`,
+and it asserts no generation of all points by root subgroups.
 
 ## Main definitions
 
-* `TauCeti.E7Minuscule.chevalleyDatumPointsEquiv`: the matrix-preserving isomorphism between
-  the points of the datum and of the carrier over every commutative ring.
+* {forward}`TauCeti.E7Minuscule.chevalleyDatumPointsEquiv`: the matrix-preserving isomorphism
+  between the points of the datum and of the carrier over every commutative ring.
 
 ## Main results
 
-* `TauCeti.E7Minuscule.kostantToralDefiningIdeal_chevalleyDatum`,
-  `TauCeti.E7Minuscule.chevalleyDatum_groupScheme` and
-  `TauCeti.E7Minuscule.chevalleyDatum_points`: equality of the integral defining Hopf ideals, of
-  the group schemes over `ℤ` and of the matrix point subgroups over every commutative ring.
-* `TauCeti.E7Minuscule.chevalleyDatumPointsEquiv_rootSubgroupPoints_simpleIndex`,
-  `TauCeti.E7Minuscule.chevalleyDatumPointsEquiv_rootSubgroupPoints_neg_simpleIndex` and
-  `TauCeti.E7Minuscule.chevalleyDatumPointsEquiv_torusPoints`, with their inverse forms: the
-  transport equations on simple root subgroups and torus points.
-* `TauCeti.E7Minuscule.chevalleyDatumPointsEquiv_map` and
-  `TauCeti.E7Minuscule.chevalleyDatumPointsEquiv_frobenius`: naturality in the value ring and
-  intertwining of the Frobenius maps.
+* {forward}`TauCeti.E7Minuscule.kostantToralDefiningIdeal_chevalleyDatum`,
+  {forward}`TauCeti.E7Minuscule.chevalleyDatum_groupScheme` and
+  {forward}`TauCeti.E7Minuscule.chevalleyDatum_points`: equality of the integral defining Hopf
+  ideals, of the group schemes over $`\mathbb{Z}` and of the matrix point subgroups over every
+  commutative ring.
+* {forward}`TauCeti.E7Minuscule.chevalleyDatumPointsEquiv_rootSubgroupPoints_simpleIndex`,
+  {forward}`TauCeti.E7Minuscule.chevalleyDatumPointsEquiv_rootSubgroupPoints_neg_simpleIndex` and
+  {forward}`TauCeti.E7Minuscule.chevalleyDatumPointsEquiv_torusPoints`, with their inverse forms:
+  the transport equations on simple root subgroups and torus points.
+* {forward}`TauCeti.E7Minuscule.chevalleyDatumPointsEquiv_map` and
+  {forward}`TauCeti.E7Minuscule.chevalleyDatumPointsEquiv_frobenius`: naturality in the value ring
+  and intertwining of the Frobenius maps.
 
-The organization follows `TauCeti.Algebra.Lie.E6.Minuscule.Realization`, the realization of the
-minuscule E₆ datum.
+The organization follows {module -checked}`TauCeti.Algebra.Lie.E6.Minuscule.Realization`, the
+realization of the minuscule E₆ datum.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Corollary 5 to Theorem 4′.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1–2.
-* R. W. Carter, *Simple Groups of Lie Type*, §12.2.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Corollary 5 to Theorem 4′.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1–2.
+* R. W. Carter, _Simple Groups of Lie Type_, §12.2.
 -/
 
 public section
@@ -86,7 +90,7 @@ private theorem rootAction_eq (k : Fin DynkinType.E7.rank ⊕ Fin DynkinType.E7.
   exact pinnedRep_ι_rootGenerator k
 
 /-- The pinned minuscule datum and the represented carrier have the same integral Hopf ideal in
-`GL₅₆`. -/
+$`\operatorname{GL}_{56}`. -/
 theorem kostantToralDefiningIdeal_chevalleyDatum :
     kostantToralDefiningIdeal (DynkinType.E7.lieBasis valid_E7).rootGenerator
       (DynkinType.E7.lieBasis valid_E7).h chevalleyDatum.representation chevalleyDatum.lattice
@@ -97,7 +101,7 @@ theorem kostantToralDefiningIdeal_chevalleyDatum :
   exact kostantToralDefiningIdeal_eq_of_operator_eq (κ := Fin 7) _ _ _ _ _ _ _ _ _ _ _ _ _
     rootAction_eq
 
-/-- The group scheme of the pinned minuscule datum is the represented carrier over `ℤ`. -/
+/-- The group scheme of the pinned minuscule datum is the represented carrier over $`\mathbb{Z}`. -/
 theorem chevalleyDatum_groupScheme : chevalleyDatum.groupScheme = groupScheme := by
   rw [ChevalleyDatum.groupScheme, kostantToralGroupScheme, kostantToralDefiningIdeal_chevalleyDatum,
     groupScheme_def]

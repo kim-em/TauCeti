@@ -8,25 +8,28 @@ module
 public import TauCeti.Algebra.Lie.F4.ShortRoot.RootDatum
 public import TauCeti.Algebra.Lie.F4.ShortRoot.Weyl.Basic
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Weyl.RootSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root subgroups at every root of the short-root F₄ carrier
 
-The short-root type-`F₄` carrier has pinned root-subgroup homomorphisms at the positive and
+The short-root type-$`F_4` carrier has pinned root-subgroup homomorphisms at the positive and
 negative simple roots and integral representatives of the simple reflections. Multiplying those
-representatives along a word `l` gives a point `n_l`. Conjugating the positive simple-root
-subgroup at node `i` by `n_l` gives
+representatives along a word $`l` gives a point $`n_l`. Conjugating the positive simple-root
+subgroup at node $`i` by $`n_l` gives
 
-```text
+```
 x_{l,i}(u) = n_l xᵢ(u) n_l⁻¹
 ```
 
-at the root `w αᵢ`, where `w` is the Weyl-group element spelled by `l`. Every root of the
-simply connected type-`F₄` root datum has such a presentation. The resulting homomorphisms are
+at the root $`w \alpha_i`, where $`w` is the Weyl-group element spelled by $`l`. Every root of the
+simply connected type-$`F_4` root datum has such a presentation. The resulting homomorphisms are
 natural in the commutative value ring, and the represented weight torus rescales the parameter
-of `x_{l,i}` through the character of the root `w αᵢ`:
+of $`x_{l,i}` through the character of the root $`w \alpha_i`:
 
-```text
+```
 s x_{l,i}(u) s⁻¹ = x_{l,i}((w αᵢ)(s) u).
 ```
 
@@ -38,23 +41,23 @@ morphisms is left to subsequent constructions.
 
 ## Main definitions
 
-* `TauCeti.F4ShortRoot.weylRootSubgroupPoints`: the root-subgroup homomorphism attached to a word
-  and a simple node.
-* `TauCeti.F4ShortRoot.rootSubgroupPointsAt`: a selected root-subgroup homomorphism for every root
-  of the simply connected type-`F₄` root datum.
+* {forward}`TauCeti.F4ShortRoot.weylRootSubgroupPoints`: the root-subgroup homomorphism attached to
+  a word and a simple node.
+* {forward}`TauCeti.F4ShortRoot.rootSubgroupPointsAt`: a selected root-subgroup homomorphism for
+  every root of the simply connected type-$`F_4` root datum.
 
 ## Main results
 
-* `TauCeti.F4ShortRoot.weightTorusPoints_conj_weylRootSubgroupPoints` and
-  `TauCeti.F4ShortRoot.weightTorusPoints_conj_rootSubgroupPointsAt`: the pinning equations at the
-  root attached to a word and node, and at every root index.
-* `TauCeti.F4ShortRoot.map_weylRootSubgroupPoints`: naturality under change of value ring.
+* {forward}`TauCeti.F4ShortRoot.weightTorusPoints_conj_weylRootSubgroupPoints` and
+  {forward}`TauCeti.F4ShortRoot.weightTorusPoints_conj_rootSubgroupPointsAt`: the pinning equations
+  at the root attached to a word and node, and at every root index.
+* {forward}`TauCeti.F4ShortRoot.map_weylRootSubgroupPoints`: naturality under change of value ring.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
-* R. W. Carter, *Simple Groups of Lie Type*, §§6.4 and 7.2.
-* J. E. Humphreys, *Linear Algebraic Groups*, §26.3.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
+* R. W. Carter, _Simple Groups of Lie Type_, §§6.4 and 7.2.
+* J. E. Humphreys, _Linear Algebraic Groups_, §26.3.
 -/
 
 -- This is the short-root-carrier specialization of the formal Geck-carrier construction in
@@ -72,9 +75,9 @@ noncomputable section
 
 /-! ## Root subgroups transported along Weyl words -/
 
-/-- **The short-root carrier's root subgroup attached to a Weyl word and a simple node**:
-`x_{l,i}(u) = n_l xᵢ(u) n_l⁻¹`. Its root is `F4.geckWeylRootIndex valid_F4 l i`, by
-`weightTorusPoints_conj_weylRootSubgroupPoints`. -/
+/-- *The short-root carrier's root subgroup attached to a Weyl word and a simple node*:
+$`x_{l,i}(u) = n_l x_i(u) n_l^{-1}`. Its root is {lean}`F4.geckWeylRootIndex valid_F4 l i`, by
+{forward}`weightTorusPoints_conj_weylRootSubgroupPoints`. -/
 def weylRootSubgroupPoints (l : List (Fin 4)) (i : Fin 4) (A : Type v) [CommRing A] :
     Multiplicative A →* points A :=
   (MulAut.conj (weylWordPoint l A)).toMonoidHom.comp (rootSubgroupPoints (.inl i) A)
@@ -102,14 +105,14 @@ theorem weylRootSubgroupPoints_cons (j : Fin 4) (l : List (Fin 4)) (i : Fin 4)
   simp only [weylRootSubgroupPoints_apply, weylWordPoint_cons]
   group
 
-/-- The word `[i]` gives the numbered negative simple-root subgroup with negated parameter. -/
+/-- The word $`[i]` gives the numbered negative simple-root subgroup with negated parameter. -/
 theorem weylRootSubgroupPoints_singleton_self (i : Fin 4) (A : Type v) [CommRing A] (u : A) :
     weylRootSubgroupPoints [i] i A (Multiplicative.ofAdd u) =
       rootSubgroupPoints (.inr i) A (Multiplicative.ofAdd (-u)) := by
   rw [weylRootSubgroupPoints_cons, weylRootSubgroupPoints_nil,
     simpleWeylPoint_conj_rootSubgroupPoints]
 
-/-- **Weyl-transported root subgroups commute with change of value ring.** -/
+/-- *Weyl-transported root subgroups commute with change of value ring.* -/
 theorem map_weylRootSubgroupPoints {A : Type v} {B : Type w} [CommRing A] [CommRing B]
     (f : A →+* B) (l : List (Fin 4)) (i : Fin 4) (u : Multiplicative A) :
     (pointsPresentation A).map (pointsPresentation B) f (weylRootSubgroupPoints l i A u) =
@@ -120,10 +123,10 @@ theorem map_weylRootSubgroupPoints {A : Type v} {B : Type w} [CommRing A] [CommR
 
 /-! ## The pinning equation at every root -/
 
-/-- **The pinning equation of a Weyl-transported root subgroup.** Conjugation by a weight-torus
-point `s` rescales the parameter of `x_{l,i}` by the character of the root at
-`F4.geckWeylRootIndex valid_F4 l i`, that is `w αᵢ` with `w` the Weyl-group element spelled
-by `l`. -/
+/-- *The pinning equation of a Weyl-transported root subgroup.* Conjugation by a weight-torus point
+{lean}`s` rescales the parameter of $`x_{l,i}` by the character of the root at
+{lean}`F4.geckWeylRootIndex valid_F4 l i`, that is $`w \alpha_i` with $`w` the Weyl-group element
+spelled by {lean}`l`. -/
 theorem weightTorusPoints_conj_weylRootSubgroupPoints (l : List (Fin 4)) (i : Fin 4)
     (A : Type v) [CommRing A] (s : Fin 4 → Aˣ) (u : Multiplicative A) :
     weightTorusPoints A s * weylRootSubgroupPoints l i A u * (weightTorusPoints A s)⁻¹ =
@@ -139,7 +142,7 @@ theorem weightTorusPoints_conj_weylRootSubgroupPoints (l : List (Fin 4)) (i : Fi
 
 /-! ## A selected family indexed by every root -/
 
-/-- A selected Weyl-word presentation of every type-`F₄` root, specialized to the concrete
+/-- A selected Weyl-word presentation of every type-$`F_4` root, specialized to the concrete
 rank-four node type. Positive simple roots use the empty word. -/
 def rootSubgroupPresentation (k : Fin F4.numRoots) : List (Fin 4) × Fin 4 :=
   F4.geckRootSubgroupPresentation valid_F4 k
@@ -161,15 +164,15 @@ theorem weylRootIndex_rootSubgroupPresentation (k : Fin F4.numRoots) :
       (rootSubgroupPresentation k).2 = k :=
   F4.geckWeylRootIndex_geckRootSubgroupPresentation valid_F4 k
 
-/-- **A selected root subgroup of the short-root carrier at every root index.** The selected
-Weyl-word presentation is `rootSubgroupPresentation`; no independence of the presentation is
+/-- *A selected root subgroup of the short-root carrier at every root index.* The selected
+Weyl-word presentation is {name}`rootSubgroupPresentation`; no independence of the presentation is
 asserted. -/
 def rootSubgroupPointsAt (k : Fin F4.numRoots) (A : Type v) [CommRing A] :
     Multiplicative A →* points A :=
   weylRootSubgroupPoints (rootSubgroupPresentation k).1 (rootSubgroupPresentation k).2 A
 
-/-- The selected root subgroup at `k` is the Weyl-transported root subgroup of the selected
-presentation of `k`. -/
+/-- The selected root subgroup at {lean}`k` is the Weyl-transported root subgroup of the selected
+presentation of {lean}`k`. -/
 theorem rootSubgroupPointsAt_def (k : Fin F4.numRoots) (A : Type v) [CommRing A] :
     rootSubgroupPointsAt k A =
       weylRootSubgroupPoints (rootSubgroupPresentation k).1 (rootSubgroupPresentation k).2 A :=
@@ -190,9 +193,9 @@ theorem map_rootSubgroupPointsAt {A : Type v} {B : Type w} [CommRing A] [CommRin
   rw [rootSubgroupPointsAt_def, rootSubgroupPointsAt_def]
   exact map_weylRootSubgroupPoints f _ _ u
 
-/-- **The pinning equation of the selected root subgroup at every root.** Conjugation by a
-weight-torus point `s` rescales the parameter of the selected root subgroup at `k` by the
-character of the root at `k`. -/
+/-- *The pinning equation of the selected root subgroup at every root.* Conjugation by a
+weight-torus point {lean}`s` rescales the parameter of the selected root subgroup at {lean}`k` by
+the character of the root at {lean}`k`. -/
 theorem weightTorusPoints_conj_rootSubgroupPointsAt (k : Fin F4.numRoots)
     (A : Type v) [CommRing A] (s : Fin 4 → Aˣ) (u : Multiplicative A) :
     weightTorusPoints A s * rootSubgroupPointsAt k A u * (weightTorusPoints A s)⁻¹ =

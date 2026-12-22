@@ -7,14 +7,16 @@ module
 
 public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Root.Space
 
+set_option doc.verso true
+
 /-!
 # Negative nonsimple long-root spaces of the short-root G₂ carrier
 
-The characters `-(3α₁ + α₂)` and `-(3α₁ + 2α₂)` occur in the adjoint representation of
-the short-root carrier over `𝔽₃`, and their weight spaces are one-dimensional. Explicit
-conjugates of the negative simple long-root vector span these spaces. Conjugation retains
-these directions even though iterated short-root Lie brackets lose them in characteristic three.
-The upper bounds follow from differentiated cross-product invariance.
+The characters $`-(3\alpha_1 + \alpha_2)` and $`-(3\alpha_1 + 2\alpha_2)` occur in the adjoint
+representation of the short-root carrier over $`\mathbb{F}_3`, and their weight spaces are
+one-dimensional. Explicit conjugates of the negative simple long-root vector span these spaces.
+Conjugation retains these directions even though iterated short-root Lie brackets lose them in
+characteristic three. The upper bounds follow from differentiated cross-product invariance.
 
 Characters are integral torus characters, not eigenvalues of Cartan matrices modulo three.
 These results concern the explicit carrier; they do not identify it with an independently
@@ -22,12 +24,12 @@ pinned simply connected group scheme.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §§4.4 and 5.2 (rank-one representatives).
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IX.
-* S. Garibaldi and R. M. Guralnick, *Simple groups stabilizing polynomials*, §6.
+* R. W. Carter, _Simple Groups of Lie Type_, §§4.4 and 5.2 (rank-one representatives).
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IX.
+* S. Garibaldi and R. M. Guralnick, _Simple groups stabilizing polynomials_, §6.
 
 The tangent-matrix and cross-product computations follow the existing simple-root calculation
-in `TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Root.Space`.
+in {module}`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Root.Space`.
 -/
 
 public section
@@ -44,12 +46,13 @@ private def negativeLongRankOneWord (i : Fin 2) : points (ZMod 3) :=
       rootSubgroupPoints (.inr i) (ZMod 3) (Multiplicative.ofAdd 1)
 
 /-- The explicit product of rank-one root words transporting the negative simple long root
-to `-(3α₁ + α₂)` at index zero and `-(3α₁ + 2α₂)` at index one. -/
+to $`-(3\alpha_1 + \alpha_2)` at index zero and $`-(3\alpha_1 + 2\alpha_2)` at index one. -/
 def negativeLongConjugator (i : Fin 2) : points (ZMod 3) :=
   if i = 0 then negativeLongRankOneWord 0 else negativeLongRankOneWord 1 * negativeLongRankOneWord 0
 
-/-- The tangent vector at `-(3α₁ + α₂)` (index zero) or `-(3α₁ + 2α₂)` (index one),
-obtained by conjugating the negative simple long-root vector by explicit rank-one root words. -/
+/-- The tangent vector at $`-(3\alpha_1 + \alpha_2)` (index zero) or $`-(3\alpha_1 + 2\alpha_2)`
+(index one), obtained by conjugating the negative simple long-root vector by explicit rank-one root
+words. -/
 def negativeLongRootVector (i : Fin 2) :
     Module.Dual (ZMod 3) (Bialgebra.CotangentSpace (ZMod 3) carrierAlgebra) :=
   conjugateTangent (negativeLongConjugator i) (rootVector (.inr 1))
@@ -72,18 +75,18 @@ theorem negativeLongConjugator_def (i : Fin 2) :
 def negativeLongRootWeight (i : Fin 2) : Fin 2 → ℤ :=
   if i = 0 then ![-3, 1] else ![0, -1]
 
-/-- The first negative nonsimple long root has coordinates `(-3, 1)`. -/
+/-- The first negative nonsimple long root has coordinates $`(-3, 1)`. -/
 @[simp]
 theorem negativeLongRootWeight_zero : negativeLongRootWeight 0 = ![-3, 1] := by
   simp only [negativeLongRootWeight, ↓reduceIte]
 
-/-- The second negative nonsimple long root has coordinates `(0, -1)`. -/
+/-- The second negative nonsimple long root has coordinates $`(0, -1)`. -/
 @[simp]
 theorem negativeLongRootWeight_one : negativeLongRootWeight 1 = ![0, -1] := by
   simp only [negativeLongRootWeight, Fin.one_eq_zero_iff, Nat.reduceEqDiff, ↓reduceIte]
 
-/-- In terms of the numbered simple roots, the two weights are `-(3α₁ + α₂)` and
-`-(3α₁ + 2α₂)`, respectively. -/
+/-- In terms of the numbered simple roots, the two weights are $`-(3\alpha_1 + \alpha_2)` and
+$`-(3\alpha_1 + 2\alpha_2)`, respectively. -/
 theorem negativeLongRootWeight_eq_neg_simpleRoots (i : Fin 2) :
     negativeLongRootWeight i =
       -(3 • DynkinType.G2.rootGeneratorWeight DynkinType.valid_G2 (.inl (0 : Fin 2)) +

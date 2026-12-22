@@ -10,62 +10,65 @@ public import TauCeti.Algebra.Lie.Current.Sugawara.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.Module
 import TauCeti.Algebra.BigOperators.Intervals
 import TauCeti.Algebra.Lie.Current.Sugawara.Degree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Segal--Sugawara Virasoro relations
 
-Let `L` be a finite-dimensional Lie algebra over a field `K` whose Killing form `κ_L` is
-nondegenerate, let `Φ` be an invariant symmetric bilinear form on `L`, and let
-`Û = lim_N U / I_N` be the completed enveloping algebra of the residue central extension of `Φ` at
-the central value `a` (`TauCeti.CurrentAlgebra.CompletedEnveloping`). The Segal--Sugawara modes
-`Sₙ = ∑ᵢ :xᵢ yᵢ:_n` (`TauCeti.CurrentAlgebra.sugawaraMode`) are built from any basis `xᵢ` of `L`
-and its Killing-dual basis `yᵢ`.
+Let $`L` be a finite-dimensional Lie algebra over a field $`K` whose Killing form $`\kappa_L` is
+nondegenerate, let $`\Phi` be an invariant symmetric bilinear form on $`L`, and let
+$`\hat{U} = \lim_N U / I_N` be the completed enveloping algebra of the residue central extension of
+$`\Phi` at the central value $`a` ({name}`TauCeti.CurrentAlgebra.CompletedEnveloping`). The
+Segal--Sugawara modes $`S_n = \sum_i {:}x_i y_i{:}_n` ({name}`TauCeti.CurrentAlgebra.sugawaraMode`)
+are built from any basis $`x_i` of $`L` and its Killing-dual basis $`y_i`.
 
-When `Φ = c • κ_L`, the commutator of a current mode with `Sₘ` is
-`[Sₘ, z_k] = -k (1 - 2 a c) z_{m+k}`. Applying this factor by factor to the summands of a normally
-ordered mode `:x y:_n` splits `[Sₘ, :x y:_n]` into a family ordered at the cut `m` with scalar
-weights `(1 - 2 a c) (m - l)` and a family ordered at the cut `0` with scalar weights
-`(1 - 2 a c) (l - n)`. Both weighted families converge in the nonarchimedean inverse-limit topology
-of `Û`. Moving the cut of the first family back to `0` combines the two infinite series into
-`(1 - 2 a c) (m - n) :x y:_{m+n}`, while the finite window between `0` and `m` contributes
-`(1 - 2 a c) (m (m + 1) / 2) ⁅x, y⁆_{m+n}` and a central term equal to `-(1 - 2 a c) a Φ(x, y)`
-times the signed sum of `l (m - l)` between `0` and `m` (which is `(m ^ 3 - m) / 6`) when
-`m + n = 0`, and `0` otherwise. Both quotients `m (m + 1) / 2` and `(m ^ 3 - m) / 6` are exact
-integer divisions computed in `ℤ` before casting to `K`, so summing over Killing-dual bases kills
-the bracket term by `∑ᵢ ⁅xᵢ, yᵢ⁆ = 0` and contracts `∑ᵢ Φ(xᵢ, yᵢ) = c · dim L`, yielding the
-unnormalised commutator
+When $`\Phi = c \cdot \kappa_L`, the commutator of a current mode with $`S_m` is
+$`[S_m, z_k] = -k (1 - 2 a c) z_{m+k}`. Applying this factor by factor to the summands of a normally
+ordered mode $`{:}x y{:}_n` splits $`[S_m, {:}x y{:}_n]` into a family ordered at the cut $`m` with
+scalar weights $`(1 - 2 a c) (m - l)` and a family ordered at the cut $`0` with scalar weights
+$`(1 - 2 a c) (l - n)`. Both weighted families converge in the nonarchimedean inverse-limit topology
+of {forward_lean}`Û`. Moving the cut of the first family back to $`0` combines the two infinite
+series into $`(1 - 2 a c) (m - n) {:}x y{:}_{m+n}`, while the finite window between $`0` and $`m`
+contributes $`(1 - 2 a c) (m (m + 1) / 2) [x, y]_{m+n}` and a central term equal to
+$`-(1 - 2 a c) a \Phi(x, y)` times the signed sum of $`l(m - l)` between $`0` and $`m` (which is
+$`(m^3 - m) / 6`) when $`m + n = 0`, and $`0` otherwise. Both quotients $`m(m + 1) / 2` and
+$`(m^3 - m) / 6` are exact integer divisions computed in $`\mathbb{Z}` before casting to $`K`, so
+summing over Killing-dual bases kills the bracket term by $`\sum_i [x_i, y_i] = 0` and contracts
+$`\sum_i \Phi(x_i, y_i) = c \cdot \dim L`, yielding the unnormalised commutator
 
-`[Sₘ, Sₙ] = (1 - 2 a c) (m - n) S_{m+n} - δ_{m+n, 0} ((m ^ 3 - m) / 6) (1 - 2 a c) a c · dim L`
+$`[S_m, S_n] = (1 - 2 a c) (m - n) S_{m+n} - \delta_{m+n, 0} ((m^3 - m) / 6) (1 - 2 a c) a c \cdot \dim L`
 
-over every field `K` (including characteristics `2` and `3`, where `(m ^ 3 - m) / 6` is still
-evaluated in `ℤ` before casting to `K`), at every level including the critical level `1 - 2 a c = 0`
-and `a = 0`.
+over every field $`K` (including characteristics $`2` and $`3`, where $`(m^3 - m) / 6` is still
+evaluated in $`\mathbb{Z}` before casting to $`K`), at every level including the critical level
+$`1 - 2 a c = 0` and $`a = 0`.
 
-When `Φ = c • κ_L` and `2` and `3` are invertible in `K`, the **Segal--Sugawara Virasoro modes**
-`Lₘ = (1 - 2 a c)⁻¹ Sₘ` (`TauCeti.CurrentAlgebra.sugawaraVirasoro`) satisfy the Virasoro commutation
-relations
+When $`\Phi = c \cdot \kappa_L` and $`2` and $`3` are invertible in $`K`, the *Segal--Sugawara
+Virasoro modes* $`L_m = (1 - 2 a c)^{-1} S_m` ({name}`TauCeti.CurrentAlgebra.sugawaraVirasoro`)
+satisfy the Virasoro commutation relations
 
-`[Lₘ, Lₙ] = (m - n) L_{m+n} + δ_{m+n, 0} ((m ^ 3 - m) / 12) c_{Vir}`
+$`[L_m, L_n] = (m - n) L_{m+n} + \delta_{m+n, 0} ((m^3 - m) / 12) c_{Vir}`
 
-with central charge `c_{Vir} = -(2 a c) / (1 - 2 a c) · dim L`
-(`TauCeti.CurrentAlgebra.sugawaraCentralCharge`); the modes satisfy these commutation relations at
-every level, reducing to `0 = 0` at `1 - 2 a c = 0`.
+with central charge $`c_{Vir} = -(2 a c) / (1 - 2 a c) \cdot \dim L`
+({name}`TauCeti.CurrentAlgebra.sugawaraCentralCharge`); the modes satisfy these commutation
+relations at every level, reducing to $`0 = 0` at $`1 - 2 a c = 0`.
 
 ## Main results
 
-* `TauCeti.CurrentAlgebra.sugawaraMode_mul_normalOrderedMode_sub_mul_of_eq_smul_killingForm`:
-  commutator `[Sₘ, :x y:_n]` for `Φ = c • κ_L`.
-* `TauCeti.CurrentAlgebra.sugawaraMode_mul_sugawaraMode_sub_mul_of_eq_smul_killingForm`:
-  commutator `[Sₘ, Sₙ]` over an arbitrary field.
-* `TauCeti.CurrentAlgebra.sugawaraVirasoro_mul_sugawaraVirasoro_sub_mul`: the Virasoro commutation
-  relations of `Lₘ`.
+* {forward}`TauCeti.CurrentAlgebra.sugawaraMode_mul_normalOrderedMode_sub_mul_of_eq_smul_killingForm`:
+  commutator $`[S_m, {:}x y{:}_n]` for $`\Phi = c \cdot \kappa_L`.
+* {forward}`TauCeti.CurrentAlgebra.sugawaraMode_mul_sugawaraMode_sub_mul_of_eq_smul_killingForm`:
+  commutator $`[S_m, S_n]` over an arbitrary field.
+* {forward}`TauCeti.CurrentAlgebra.sugawaraVirasoro_mul_sugawaraVirasoro_sub_mul`: the Virasoro
+  commutation relations of $`L_m`.
 
 ## References
 
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, §§3.1.1--3.1.4,
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, §§3.1.1--3.1.4,
   equations (3.1-1)--(3.1-3).
-* V. G. Kac, *Vertex Algebras for Beginners*, 2nd ed., §5.7, Theorem 5.7.
-* E. Frenkel, D. Ben-Zvi, *Vertex Algebras and Algebraic Curves*, 2nd ed., §2.5.10.
+* V. G. Kac, _Vertex Algebras for Beginners_, 2nd ed., §5.7, Theorem 5.7.
+* E. Frenkel, D. Ben-Zvi, _Vertex Algebras and Algebraic Curves_, 2nd ed., §2.5.10.
 -/
 
 public section
@@ -93,9 +96,9 @@ local notation "ι[" x ", " m "]" =>
 
 local notation "toC" => toCompletedEnveloping Φ hΦ hΦs a
 
-/-- The commutator of `Sₘ` with the index-`j` summand of `:x y:_n` splits into the index-`(j + m)`
-summand of `:x y:_{m+n}` at the cut `m` weighted by `(1 - 2 a c) (-j)`, plus the index-`j` summand
-at the cut `0` weighted by `(1 - 2 a c) (j - n)`. -/
+/-- The commutator of $`S_m` with the index-{lean}`j` summand of $`{:}x y{:}_n` splits into the
+index-$`(j + m)` summand of $`{:}x y{:}_{m+n}` at the cut {lean}`m` weighted by $`(1 - 2 a c) (-j)`,
+plus the index-{lean}`j` summand at the cut $`0` weighted by $`(1 - 2 a c) (j - n)`. -/
 private theorem sugawaraMode_mul_normalOrderedSummand_sub_mul {c : K}
     (h : Φ = c • killingForm K L) (x y : L) (m n j : ℤ) :
     sugawaraMode Φ hΦ hΦs a m * toC (normalOrderedSummand Φ hΦ hΦs a 0 n j x y) -
@@ -116,9 +119,9 @@ private theorem sugawaraMode_mul_normalOrderedSummand_sub_mul {c : K}
   · simp only [Int.cast_sub, smul_neg, smul_mul_assoc, mul_smul_comm, smul_add, smul_smul]
     module
 
-/-- **The commutator of a Segal--Sugawara mode with a normally ordered mode**, for `Φ = c • κ_L`
-over any field `K` (with `m (m + 1) / 2` and `(m ^ 3 - m) / 6` computed in `ℤ` before casting to
-`K`). -/
+/-- *The commutator of a Segal--Sugawara mode with a normally ordered mode*, for
+$`\Phi = c \cdot \kappa_L` over any field {lean}`K` (with $`m(m + 1) / 2` and $`(m^3 - m) / 6`
+computed in $`\mathbb{Z}` before casting to {lean}`K`). -/
 theorem sugawaraMode_mul_normalOrderedMode_sub_mul_of_eq_smul_killingForm {c : K}
     (h : Φ = c • killingForm K L) (x y : L) (m n : ℤ) :
     sugawaraMode Φ hΦ hΦs a m * normalOrderedMode Φ hΦ hΦs a n x y -
@@ -180,12 +183,12 @@ theorem sugawaraMode_mul_normalOrderedMode_sub_mul_of_eq_smul_killingForm {c : K
   rw [hcent]
   abel
 
-/-- **The commutator of two Segal--Sugawara modes**, for `Φ = c • κ_L` over any field `K` and at
-every level, including the critical level `1 - 2 a c = 0` and `a = 0`:
+/-- *The commutator of two Segal--Sugawara modes*, for $`\Phi = c \cdot \kappa_L` over any field
+{lean}`K` and at every level, including the critical level $`1 - 2 a c = 0` and $`a = 0`:
 
-`[Sₘ, Sₙ] = (1 - 2 a c) (m - n) S_{m+n} - δ_{m+n, 0} ((m ^ 3 - m) / 6) (1 - 2 a c) a c · dim L`,
+$`[S_m, S_n] = (1 - 2 a c) (m - n) S_{m+n} - \delta_{m+n, 0} ((m^3 - m) / 6) (1 - 2 a c) a c \cdot \dim L`,
 
-where `(m ^ 3 - m) / 6` is computed in `ℤ` before casting to `K`. -/
+where $`(m^3 - m) / 6` is computed in $`\mathbb{Z}` before casting to {lean}`K`. -/
 theorem sugawaraMode_mul_sugawaraMode_sub_mul_of_eq_smul_killingForm {c : K}
     (h : Φ = c • killingForm K L) (m n : ℤ) :
     sugawaraMode Φ hΦ hΦs a m * sugawaraMode Φ hΦ hΦs a n -
@@ -233,12 +236,12 @@ variable {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
   [FiniteDimensional K L] [LieAlgebra.IsKilling K L]
   {Φ : LinearMap.BilinForm K L} {hΦ : Φ.lieInvariant L} {hΦs : Φ.IsSymm} {a : K}
 
-/-- **The Virasoro commutation relations of the Segal--Sugawara modes** over any field `K` in which
-`2` and `3` are invertible: if `Φ = c • κ_L`, then
+/-- *The Virasoro commutation relations of the Segal--Sugawara modes* over any field {lean}`K` in
+which $`2` and $`3` are invertible: if $`\Phi = c \cdot \kappa_L`, then
 
-`[Lₘ, Lₙ] = (m - n) L_{m+n} + δ_{m+n, 0} ((m ^ 3 - m) / 12) c_{Vir}`
+$`[L_m, L_n] = (m - n) L_{m+n} + \delta_{m+n, 0} ((m^3 - m) / 12) c_{Vir}`
 
-(totalised to `0 = 0` when `1 - 2 a c = 0`). -/
+(totalised to $`0 = 0` when $`1 - 2 a c = 0`). -/
 theorem sugawaraVirasoro_mul_sugawaraVirasoro_sub_mul [NeZero (2 : K)] [NeZero (3 : K)] {c : K}
     (h : Φ = c • killingForm K L) (m n : ℤ) :
     sugawaraVirasoro Φ hΦ hΦs a c m * sugawaraVirasoro Φ hΦ hΦs a c n -

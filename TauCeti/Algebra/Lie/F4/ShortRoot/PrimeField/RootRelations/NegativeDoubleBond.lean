@@ -8,19 +8,21 @@ module
 public import TauCeti.Algebra.Lie.F4.ShortRoot.RootRelations.NegativeDoubleBond
 public import TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.Root.Subgroup
 
+set_option doc.verso true
+
 /-!
 # The negative double-bond relation in the short-root F₄ carrier over 𝔽₂
 
 The negative long-short simple-root commutator factors into the Weyl-transported root
-subgroups at -α₂ - α₃ and -α₂ - 2α₃, with parameters `ab` and `ab²`. Both commutator
+subgroups at -α₂ - α₃ and -α₂ - 2α₃, with parameters $`ab` and $`ab^2`. Both commutator
 orders are computed in the subgroup scheme generated over 𝔽₂, over arbitrary commutative
 value algebras, including nonreduced algebras. No comparison of this generated scheme with
 the specialization of the integral closure is needed or asserted.
 
 The proof transports the integral relation from
-`TauCeti.Algebra.Lie.F4.ShortRoot.RootRelations.NegativeDoubleBond` by the existing matrix
-comparisons. See Carter, *Simple Groups of Lie Type*, Theorem 5.2.2, and Steinberg,
-*Lectures on Chevalley Groups*, §§3 and 6.
+{module}`TauCeti.Algebra.Lie.F4.ShortRoot.RootRelations.NegativeDoubleBond` by the existing matrix
+comparisons. See Carter, _Simple Groups of Lie Type_, Theorem 5.2.2, and Steinberg,
+_Lectures on Chevalley Groups_, §§3 and 6.
 -/
 
 public section

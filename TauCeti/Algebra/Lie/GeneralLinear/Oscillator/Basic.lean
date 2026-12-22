@@ -13,69 +13,82 @@ import Mathlib.RingTheory.MvPolynomial.EulerIdentity
 import Mathlib.Tactic.NoncommRing
 import TauCeti.Algebra.MvPolynomial.PDeriv
 import TauCeti.Algebra.MvPolynomial.PolynomialOperator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The oscillator representation of `gl ι` on polynomials
+# The oscillator representation of $`gl \iota` on polynomials
 
-Fix a set of variables `ι` and a predicate `p` on it, the *even* variables. The oscillator
-operators on `MvPolynomial ι K` are
+Fix a set of variables $`\iota` and a predicate $`p` on it, the _even_ variables. The oscillator
+operators on $`\operatorname{MvPolynomial}(\iota, K)` are
 
-* `R i = X i ·` and `L i = ∂ / ∂ X i` when `i` is even,
-* `R i = -∂ / ∂ X i` and `L i = X i ·` when `i` is odd.
+* $`R i = X i \cdot` and $`L i = \partial / \partial X i` when $`i` is even,
+* $`R i = -\partial / \partial X i` and $`L i = X i \cdot` when $`i` is odd.
 
-The operators `L i`, their commutation relations and renaming formulas are defined over any
-commutative semiring. The signed operators `R i` and the Lie representation require a commutative
+The operators $`L i`, their commutation relations and renaming formulas are defined over any
+commutative semiring. The signed operators $`R i` and the Lie representation require a commutative
 ring.
 
-They satisfy the canonical commutation relations: the `R i` commute with each other, the `L i`
-commute with each other, and `L i R j - R j L i = δ i j` (`TauCeti.oscLower_mul_oscRaise`). These
-are exactly the relations under which `E i j ↦ R i L j` respects the commutators of the matrix
-units, so
+They satisfy the canonical commutation relations: the $`R i` commute with each other, the $`L i`
+commute with each other, and $`L i R j - R j L i = \delta i j`
+({forward}`TauCeti.oscLower_mul_oscRaise`). These are exactly the relations under which
+$`E i j \mapsto R i L j` respects the commutators of the matrix units, so
 
-`A ↦ ∑ i, ∑ j, A i j • R i L j`
+$`A \mapsto \sum_{i} \sum_{j} A i j \bullet R i L j`
 
-is a Lie algebra homomorphism `TauCeti.oscillatorHom` from `gl ι = Matrix ι ι K` to the
-endomorphisms of `MvPolynomial ι K`. With all variables even it is the polarisation action
-`E i j ↦ X i ∂ j` of `gl ι` on polynomials; the odd variables are what the theta correspondence
-for the dual pairs `(U(p, q), U(r, s))` needs, where `R` and `L` are the two halves of the
-infinitesimal Weil representation in its Fock model.
+is a Lie algebra homomorphism {forward}`TauCeti.oscillatorHom` from
+$`gl \iota = \operatorname{Matrix}(\iota, \iota, K)` to the endomorphisms of
+$`\operatorname{MvPolynomial}(\iota, K)`. With all variables even it is the polarisation action
+$`E i j \mapsto X i \partial j` of $`gl \iota` on polynomials; the odd variables are what the theta
+correspondence for the dual pairs $`(U(p, q), U(r, s))` needs, where $`R` and $`L` are the two
+halves of the infinitesimal Weil representation in its Fock model.
 
-Every monomial is an eigenvector of each `R i L i`, with eigenvalue `m i` for an even `i` and
-`-(m i + 1)` for an odd one (`TauCeti.oscRaise_mul_oscLower_monomial`), and `R i L j` preserves
-the degree when `i` and `j` have the same parity.
+Every monomial is an eigenvector of each $`R i L i`, with eigenvalue $`m i` for an even $`i` and
+$`-(m i + 1)` for an odd one ({forward}`TauCeti.oscRaise_mul_oscLower_monomial`), and $`R i L j`
+preserves the degree when $`i` and $`j` have the same parity.
 
 ## Main definitions
 
-* `TauCeti.oscRaise K p i`, `TauCeti.oscLower K p i`: the oscillator operators `R i`, `L i`.
-* `TauCeti.oscillatorHom K p`: the Lie algebra homomorphism `gl ι → End (MvPolynomial ι K)`,
-  `E i j ↦ R i L j`.
+* {forward}`TauCeti.oscRaise` applied to $`K`, $`p` and $`i`, {forward}`TauCeti.oscLower` applied to
+  $`K`, $`p` and $`i`: the oscillator operators $`R i`, $`L i`.
+* {forward}`TauCeti.oscillatorHom` applied to $`K` and $`p`: the Lie algebra homomorphism
+  $`gl \iota \to \operatorname{End}(\operatorname{MvPolynomial}(\iota, K))`,
+  $`E i j \mapsto R i L j`.
 
 ## Main results
 
-* `TauCeti.commute_oscRaise`, `TauCeti.commute_oscLower`, `TauCeti.oscLower_mul_oscRaise`: the
-  canonical commutation relations.
-* `TauCeti.oscillatorHom_single`: the image of a matrix unit.
-* `TauCeti.oscillatorHom_mul_oscRaise`, `TauCeti.oscillatorHom_mul_oscLower`: the commutators of
-  the image of a matrix with `R j` and `L j`.
-* `TauCeti.eval_zero_oscillatorHom_one`: the constant term of the image of the vacuum `1`.
-* `TauCeti.oscRaise_mul_oscLower_monomial`: monomials are weight vectors.
-* `TauCeti.rename_oscRaise`, `TauCeti.rename_oscLower`: renaming the variables.
-* `TauCeti.oscRaise_mul_oscLower_mem_homogeneousSubmodule`: for two variables of the same parity,
-  `R i L j` preserves the degree.
-* `TauCeti.oscRaise_mul_oscLower_of_not_iff`: for two variables of opposite parity, `R i L j` is
-  multiplication by `X i X j` or the second-order operator `-∂ ∂ / ∂ X i ∂ X j`.
+* {forward}`TauCeti.commute_oscRaise`, {forward}`TauCeti.commute_oscLower`,
+  {forward}`TauCeti.oscLower_mul_oscRaise`: the canonical commutation relations.
+* {forward}`TauCeti.oscillatorHom_single`: the image of a matrix unit.
+* {forward}`TauCeti.oscillatorHom_mul_oscRaise`, {forward}`TauCeti.oscillatorHom_mul_oscLower`: the
+  commutators of the image of a matrix with $`R j` and $`L j`.
+* {forward}`TauCeti.eval_zero_oscillatorHom_one`: the constant term of the image of the vacuum $`1`.
+* {forward}`TauCeti.oscRaise_mul_oscLower_monomial`: monomials are weight vectors.
+* {forward}`TauCeti.rename_oscRaise`, {forward}`TauCeti.rename_oscLower`: renaming the variables.
+* {forward}`TauCeti.oscRaise_mul_oscLower_mem_homogeneousSubmodule`: for two variables of the same
+  parity, $`R i L j` preserves the degree.
+* {forward}`TauCeti.oscRaise_mul_oscLower_of_not_iff`: for two variables of opposite parity,
+  $`R i L j` is multiplication by $`X i X j` or the second-order operator
+  $`-\partial \partial / \partial X i \partial X j`.
 
 ## References
 
-* The operators are adapted from `New.Fock.raiseOp`, `New.Fock.lowerOp` and `New.Fock.glOp` in
-  `src/Lib/Weil/Fock/Basic.lean`, and the commutation relations from `New.Fock.raiseOp_comm`,
-  `New.Fock.lowerOp_comm`, `New.Fock.lowerOp_raiseOp` and `New.Fock.glOp_commutator` in
-  `src/Lib/DiscreteSeries/Theta/FockDualPair.lean`, of grh-lean
-  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC). The
-  commutators `TauCeti.oscillatorHom_mul_oscRaise` and `TauCeti.oscillatorHom_mul_oscLower` are the
-  steps `comm_raise` and `comm_lower` of `New.Fock.hasDerivAt_realWeil` in
-  `src/Lib/Weil/Fock/PolynomialVectors.lean` there.
-* R. Howe, *Transcending classical invariant theory*, J. Amer. Math. Soc. 2 (1989), 535--552.
+* The operators are adapted from the source's raising operator, the source's lowering operator and
+  the source's action of the matrix units in
+  [src/Lib/Weil/Fock/Basic.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/Weil/Fock/Basic.lean),
+  and the commutation relations from the source's lemma that raising operators commute, the source's
+  lemma that lowering operators commute, the source's commutator of a lowering with a raising
+  operator and the source's commutator formula for the matrix-unit action in
+  [src/Lib/DiscreteSeries/Theta/FockDualPair.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/DiscreteSeries/Theta/FockDualPair.lean),
+  of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC). The
+  commutators {forward}`TauCeti.oscillatorHom_mul_oscRaise` and
+  {forward}`TauCeti.oscillatorHom_mul_oscLower` are the steps computing the commutator with a
+  raising operator and computing the commutator with a lowering operator of the source's derivative
+  computation for the real Weil representation in
+  [src/Lib/Weil/Fock/PolynomialVectors.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/Weil/Fock/PolynomialVectors.lean)
+  there.
+* R. Howe, _Transcending classical invariant theory_, J. Amer. Math. Soc. 2 (1989), 535--552.
 * M. Kashiwara and M. Vergne, *On the Segal–Shale–Weil representations and harmonic
   polynomials*, Invent. Math. 44 (1978), 1--47.
 -/
@@ -92,8 +105,9 @@ section Semiring
 
 variable (K : Type*) [CommSemiring K] {ι : Type*} (p : ι → Prop) [DecidablePred p]
 
-/-- The oscillator operator `L i` on `MvPolynomial ι K`: `∂ / ∂ X i` if `i` is even (`p i`), and
-multiplication by `X i` if `i` is odd. -/
+/-- The oscillator operator $`L i` on {lean}`MvPolynomial ι K`: $`\partial / \partial X i` if
+{lean}`i` is even ({lean}`p i`), and multiplication by {lean}`(X i : MvPolynomial ι K)` if {lean}`i`
+is odd. -/
 noncomputable def oscLower (i : ι) : Module.End K (MvPolynomial ι K) :=
   if p i then (pderiv i).toLinearMap else LinearMap.mulLeft K (X i)
 
@@ -137,14 +151,14 @@ private theorem commute_of_mem_oscPieces {i j : ι} (hij : i ≠ j)
   rcases hS with rfl | rfl <;> rcases hT with rfl | rfl <;>
     simp [mul_left_comm, pderiv_comm i j, pderiv_X_mul_of_ne hij, pderiv_X_mul_of_ne hij.symm]
 
-/-- The operators `L i` and `L j` commute over a commutative semiring. -/
+/-- The operators $`L i` and $`L j` commute over a commutative semiring. -/
 theorem commute_oscLower (i j : ι) : Commute (oscLower K p i) (oscLower K p j) := by
   rcases eq_or_ne i j with rfl | hij
   · exact Commute.refl _
   exact commute_of_mem_oscPieces hij (oscLower_mem_oscPieces i) (oscLower_mem_oscPieces j)
 
-/-- Renaming intertwines `L i` when parity agrees at `i`. Only the derivative case requires
-that the fiber of `e i` consist of `i`; other fibers may identify variables. -/
+/-- Renaming intertwines $`L i` when parity agrees at {lean}`i`. Only the derivative case requires
+that the fiber of {lean}`e i` consist of {lean}`i`; other fibers may identify variables. -/
 theorem rename_oscLower {κ : Type*} {e : ι → κ} {q : κ → Prop}
     [DecidablePred q] (i : ι) (h : q (e i) ↔ p i)
     (he : p i → ∀ j, e j = e i → j = i) (P : MvPolynomial ι K) :
@@ -157,8 +171,9 @@ end Semiring
 
 variable (K : Type*) [CommRing K] {ι : Type*} (p : ι → Prop) [DecidablePred p]
 
-/-- The oscillator operator `R i` on `MvPolynomial ι K`: multiplication by `X i` if `i` is even
-(`p i`), and `-∂ / ∂ X i` if `i` is odd. -/
+/-- The oscillator operator $`R i` on {lean}`MvPolynomial ι K`: multiplication by
+{lean}`(X i : MvPolynomial ι K)` if {lean}`i` is even ({lean}`p i`), and $`-\partial / \partial X i`
+if {lean}`i` is odd. -/
 noncomputable def oscRaise (i : ι) : Module.End K (MvPolynomial ι K) :=
   if p i then LinearMap.mulLeft K (X i) else -(pderiv i).toLinearMap
 
@@ -201,8 +216,8 @@ theorem commute_oscRaise (i j : ι) : Commute (oscRaise K p i) (oscRaise K p j) 
   exact commute_of_mem_or_neg_mem_oscPieces hij
     (oscRaise_mem_or_neg_mem i) (oscRaise_mem_or_neg_mem j)
 
-/-- **The canonical commutation relation** `L i R j = R j L i + δ i j`. For `i = j` this is
-Leibniz's rule `∂ (X P) = X ∂ P + P`, whatever the parity of `i`. -/
+/-- *The canonical commutation relation* $`L i R j = R j L i + \delta i j`. For $`i = j` this is
+Leibniz's rule $`\partial (X P) = X \partial P + P`, whatever the parity of {lean}`i`. -/
 theorem oscLower_mul_oscRaise [DecidableEq ι] (i j : ι) :
     oscLower K p i * oscRaise K p j = oscRaise K p j * oscLower K p i + if i = j then 1 else 0 := by
   rcases eq_or_ne i j with rfl | hij
@@ -213,8 +228,8 @@ theorem oscLower_mul_oscRaise [DecidableEq ι] (i j : ι) :
   exact (commute_of_mem_or_neg_mem_oscPieces hij
     (Or.inl (oscLower_mem_oscPieces i)) (oscRaise_mem_or_neg_mem j)).eq
 
-/-- The commutator of two products `R i L j` and `R k L m` follows the rule of the matrix units:
-it is `δ j k R i L m - δ i m R k L j`. -/
+/-- The commutator of two products $`R i L j` and $`R k L m` follows the rule of the matrix units:
+it is $`\delta j k R i L m - \delta i m R k L j`. -/
 theorem oscRaise_mul_oscLower_commutator [DecidableEq ι] (i j k m : ι) :
     oscRaise K p i * oscLower K p j * (oscRaise K p k * oscLower K p m) -
         oscRaise K p k * oscLower K p m * (oscRaise K p i * oscLower K p j) =
@@ -237,8 +252,8 @@ theorem oscRaise_mul_oscLower_commutator [DecidableEq ι] (i j k m : ι) :
 
 /-! ### Renaming the variables -/
 
-/-- Renaming the variables along an injection `e` intertwines the operators `R i` with the
-operators `R (e i)` for a parity `q` with `q (e i) ↔ p i`. -/
+/-- Renaming the variables along an injection {lean}`e` intertwines the operators $`R i` with the
+operators $`R (e i)` for a parity {lean}`q` with {lean}`q (e i) ↔ p i`. -/
 theorem rename_oscRaise {κ : Type*} {e : ι → κ} (he : Function.Injective e) {q : κ → Prop}
     [DecidablePred q] (h : ∀ i, q (e i) ↔ p i) (i : ι) (P : MvPolynomial ι K) :
     rename e (oscRaise K p i P) = oscRaise K q (e i) (rename e P) := by
@@ -248,8 +263,8 @@ theorem rename_oscRaise {κ : Type*} {e : ι → κ} (he : Function.Injective e)
 
 /-! ### Weights and degrees -/
 
-/-- **Monomials are weight vectors.** `R i L i` acts on a monomial with exponent `m` by `m i` if
-`i` is even and by `-(m i + 1)` if `i` is odd. -/
+/-- *Monomials are weight vectors.* $`R i L i` acts on a monomial with exponent {lean}`m` by
+{lean}`m i` if {lean}`i` is even and by $`-(m i + 1)` if {lean}`i` is odd. -/
 theorem oscRaise_mul_oscLower_monomial (i : ι) (m : ι →₀ ℕ) (r : K) :
     (oscRaise K p i * oscLower K p i) (monomial m r) =
       (if p i then (m i : K) else -((m i : K) + 1)) • monomial m r := by
@@ -262,21 +277,22 @@ theorem oscRaise_mul_oscLower_monomial (i : ι) (m : ι →₀ ℕ) (r : K) :
       X_mul_pderiv_monomial, ← Nat.cast_smul_eq_nsmul K]
     simp only [hi, ite_false, neg_smul, add_smul, one_smul, neg_add_rev]
 
-/-- The vacuum `1` is killed by `R i L i` for an even `i`, and multiplied by `-1` for an odd
-one. -/
+/-- The vacuum $`1` is killed by $`R i L i` for an even {lean}`i`, and multiplied by $`-1` for an
+odd one. -/
 theorem oscRaise_mul_oscLower_self_one (i : ι) :
     (oscRaise K p i * oscLower K p i) 1 = if p i then 0 else -1 := by
   by_cases hi : p i <;> simp [hi]
 
-/-- For distinct variables of the same parity, `R i L j` kills the vacuum `1`. -/
+/-- For distinct variables of the same parity, $`R i L j` kills the vacuum $`1`. -/
 theorem oscRaise_mul_oscLower_one_of_ne {i j : ι} (hij : i ≠ j) (h : p i ↔ p j) :
     (oscRaise K p i * oscLower K p j) 1 = 0 := by
   by_cases hj : p j
   · simp [hj]
   · simp [hj, h.not.2 hj, pderiv_X_of_ne hij.symm]
 
-/-- For two variables of opposite parity, `R i L j` is multiplication by `X i X j` if `i` is even,
-and the second-order operator `-∂ ∂ / ∂ X i ∂ X j` if `i` is odd. -/
+/-- For two variables of opposite parity, $`R i L j` is multiplication by $`X i X j` if {lean}`i` is
+even, and the second-order operator $`-\partial \partial / \partial X i \partial X j` if {lean}`i`
+is odd. -/
 theorem oscRaise_mul_oscLower_of_not_iff {i j : ι} (h : ¬(p i ↔ p j)) (P : MvPolynomial ι K) :
     (oscRaise K p i * oscLower K p j) P =
       (if p i then X i * X j * P else 0) - if p i then 0 else pderiv i (pderiv j P) := by
@@ -286,7 +302,7 @@ theorem oscRaise_mul_oscLower_of_not_iff {i j : ι} (h : ¬(p i ↔ p j)) (P : M
   · have hj : p j := by tauto
     simp [hi, hj]
 
-/-- For two variables of the same parity, `R i L j` preserves the degree of homogeneous
+/-- For two variables of the same parity, $`R i L j` preserves the degree of homogeneous
 polynomials. -/
 theorem oscRaise_mul_oscLower_mem_homogeneousSubmodule {i j : ι} (h : p i ↔ p j) {d : ℕ}
     {P : MvPolynomial ι K} (hP : P ∈ homogeneousSubmodule ι K d) :
@@ -304,7 +320,7 @@ theorem oscRaise_mul_oscLower_mem_homogeneousSubmodule {i j : ι} (h : p i ↔ p
 variable [Fintype ι] [DecidableEq ι]
 
 variable (K p) in
-/-- The linear map underlying `TauCeti.oscillatorHom`. -/
+/-- The linear map underlying {forward}`TauCeti.oscillatorHom`. -/
 private noncomputable def oscillatorLinearMap :
     Matrix ι ι K →ₗ[K] Module.End K (MvPolynomial ι K) where
   toFun A := ∑ i, ∑ j, A i j • (oscRaise K p i * oscLower K p j)
@@ -348,8 +364,8 @@ private theorem oscillatorLinearMap_lie (A B : Matrix ι ι K) :
       simpa only [smul_sub, smul_ite, smul_zero, @eq_comm _ d a] using h.symm
 
 variable (K p) in
-/-- **The oscillator representation** of `gl ι` on `MvPolynomial ι K`: the matrix unit `E i j`
-acts by `R i L j`, so a matrix `A` acts by `∑ i, ∑ j, A i j • R i L j`. -/
+/-- *The oscillator representation* of $`gl \iota` on {lean}`MvPolynomial ι K`: the matrix unit
+$`E i j` acts by $`R i L j`, so a matrix $`A` acts by $`\sum_{i} \sum_{j} A i j \bullet R i L j`. -/
 noncomputable def oscillatorHom : Matrix ι ι K →ₗ⁅K⁆ Module.End K (MvPolynomial ι K) :=
   { oscillatorLinearMap K p with map_lie' := oscillatorLinearMap_lie _ _ }
 
@@ -357,7 +373,7 @@ theorem oscillatorHom_apply (A : Matrix ι ι K) :
     oscillatorHom K p A = ∑ i, ∑ j, A i j • (oscRaise K p i * oscLower K p j) :=
   (rfl)
 
-/-- The matrix unit `E i j` acts by `R i L j`. -/
+/-- The matrix unit $`E i j` acts by $`R i L j`. -/
 @[simp]
 theorem oscillatorHom_single (i j : ι) (c : K) :
     oscillatorHom K p (Matrix.single i j c) = c • (oscRaise K p i * oscLower K p j) :=
@@ -371,8 +387,8 @@ theorem oscillatorHom_congr {q q' : ι → Prop} [DecidablePred q] [DecidablePre
   obtain rfl : q = q' := funext fun i ↦ propext (h i)
   congr
 
-/-- The commutator of `A` with `R j` in the oscillator representation:
-`A · R j = R j · A + ∑ i, A i j • R i`. -/
+/-- The commutator of {lean}`A` with $`R j` in the oscillator representation:
+$`A \cdot R j = R j \cdot A + \sum_{i} A i j \bullet R i`. -/
 theorem oscillatorHom_mul_oscRaise (A : Matrix ι ι K) (j : ι) :
     oscillatorHom K p A * oscRaise K p j =
       oscRaise K p j * oscillatorHom K p A + ∑ i, A i j • oscRaise K p i := by
@@ -384,8 +400,8 @@ theorem oscillatorHom_mul_oscRaise (A : Matrix ι ι K) (j : ι) :
   simp only [oscillatorHom_apply, sum_mul, mul_sum, smul_mul_assoc, mul_smul_comm, h, smul_add,
     sum_add_distrib, smul_ite, smul_zero, sum_ite_eq', mem_univ, ite_true]
 
-/-- The commutator of `A` with `L j` in the oscillator representation:
-`A · L j = L j · A - ∑ i, A j i • L i`. -/
+/-- The commutator of {lean}`A` with $`L j` in the oscillator representation:
+$`A \cdot L j = L j \cdot A - \sum_{i} A j i \bullet L i`. -/
 theorem oscillatorHom_mul_oscLower (A : Matrix ι ι K) (j : ι) :
     oscillatorHom K p A * oscLower K p j =
       oscLower K p j * oscillatorHom K p A - ∑ i, A j i • oscLower K p i := by
@@ -399,8 +415,8 @@ theorem oscillatorHom_mul_oscLower (A : Matrix ι ι K) (j : ι) :
     sum_sub_distrib, smul_ite, smul_zero, sum_ite_irrel, sum_const_zero, sum_ite_eq, mem_univ,
     ite_true]
 
-/-- The constant term of `A · 1` in the oscillator representation is minus the sum of the
-diagonal entries of `A` at the odd variables. -/
+/-- The constant term of $`A \cdot 1` in the oscillator representation is minus the sum of the
+diagonal entries of {lean}`A` at the odd variables. -/
 theorem eval_zero_oscillatorHom_one (A : Matrix ι ι K) :
     eval 0 (oscillatorHom K p A 1) = -∑ i with ¬p i, A i i := by
   -- `R a L b 1` has constant term `-1` if `a = b` is odd, and `0` otherwise.

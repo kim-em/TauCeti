@@ -10,26 +10,30 @@ public import TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.Root.Differential
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Generated.Preserves
 import TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.Generation
 
+set_option doc.verso true
+
 /-!
 # Bracket invariance for the short-root F₄ carrier over 𝔽₂
 
-The short-root carrier preserves the bracket tensor of the modular short-root ideal, as a
-group scheme. The assertion holds over every commutative `𝔽₂`-algebra, including nonreduced
-ones. Differentiating it shows that every carrier tangent matrix is a derivation of that
-bracket. Together with the integral torus-weight support, this gives equations for computing
-the carrier's root spaces; no upper bound on their dimensions is asserted here.
+The short-root carrier preserves the bracket tensor of the modular short-root ideal, as a group
+scheme. The assertion holds over every commutative $`\mathbb{F}_2`-algebra, including nonreduced
+ones. Differentiating it shows that every carrier tangent matrix is a derivation of that bracket.
+Together with the integral torus-weight support, this gives equations for computing the carrier's
+root spaces; no upper bound on their dimensions is asserted here.
 
-The proof passes the generator identities in `Modular.Bracket` through the common-kernel
-construction, following the tensor-invariance argument for the short-root G₂ carrier in
-`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.PreservesTensors`. The differentiation argument
-follows `TauCeti.G2ShortRoot.PrimeField.tangentMatrix_mul_crossOperatorPrime` in
-`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Root.Space`, via
-`GeneralLinear.tangentMatrix_mul_of_constantMultiplicationDefiningHopfIdeal_le`.
+The proof passes the generator identities in
+{module}`TauCeti.Algebra.Lie.F4.ShortRoot.Modular.Bracket` through the common-kernel construction,
+following the tensor-invariance argument for the short-root G₂ carrier in
+{module -checked}`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.PreservesTensors`. The differentiation
+argument follows
+{name (scope := "TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Root.Space")}`TauCeti.G2ShortRoot.PrimeField.tangentMatrix_mul_crossOperatorPrime`
+in {module -checked}`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Root.Space`, via
+{name (full := TauCeti.GeneralLinear.tangentMatrix_mul_of_constantMultiplicationDefiningHopfIdeal_le)}`GeneralLinear.tangentMatrix_mul_of_constantMultiplicationDefiningHopfIdeal_le`.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §12.3.
-* J. S. Milne, *Algebraic Groups* (2017), §10.a.
+* R. W. Carter, _Simple Groups of Lie Type_, §12.3.
+* J. S. Milne, _Algebraic Groups_ (2017), §10.a.
 -/
 
 public section
@@ -67,7 +71,7 @@ theorem preservesBracket_of_mem_points {A : Type*} [CommRing A] [Algebra (ZMod 2
     (points_eq_generatedPointsSubgroup_generator_inl A ▸ hg)
 
 /-- Every tangent matrix of the short-root carrier is a derivation of the modular short-root
-bracket: `X [eₐ, -] = [X eₐ, -] + [eₐ, -] X` in structure-matrix coordinates. -/
+bracket: $`X [e_a, -] = [X e_a, -] + [e_a, -] X` in structure-matrix coordinates. -/
 theorem tangentMatrix_mul_f4ShortRootBracketMatrix
     (x : Module.Dual (ZMod 2) (Bialgebra.CotangentSpace (ZMod 2)
       (CommHopfAlgCat.quotient (GeneralLinear.coordinateHopfAlgebra (ZMod 2) 26)

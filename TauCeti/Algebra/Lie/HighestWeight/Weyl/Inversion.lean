@@ -8,51 +8,57 @@ module
 public import TauCeti.Algebra.Lie.HighestWeight.Decomposition
 public import TauCeti.Algebra.Lie.HighestWeight.Weyl.Character
 import Mathlib.LinearAlgebra.RootSystem.BaseExists
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weyl-alternating inversion of isotypic multiplicities
 
-Let `L` be a finite-dimensional Lie algebra with non-degenerate Killing form over an algebraically
-closed field of characteristic zero, let `H` be a Cartan subalgebra and `b` a base of its root
+Let $`L` be a finite-dimensional Lie algebra with non-degenerate Killing form over an algebraically
+closed field of characteristic zero, let $`H` be a Cartan subalgebra and $`b` a base of its root
 system. By Weyl's complete reducibility theorem, the formal character of a finite-dimensional
-`L`-module `M` is the multiplicity-weighted sum of the irreducible characters
-(`TauCeti.formalCharacter_eq_finsum_isotypicMultiplicity_smul`):
+$`L`-module $`M` is the multiplicity-weighted sum of the irreducible characters
+({name}`TauCeti.formalCharacter_eq_finsum_isotypicMultiplicity_smul`):
 
-`ch M = ∑_λ m_λ · ch L(λ)`.
+$`\operatorname{ch}(M) = \sum_\lambda m_\lambda \cdot \operatorname{ch}(L(\lambda))`.
 
-This file proves that multiplication by the Weyl denominator `Δ = ∏_{α>0}(1 - e^{-α})` inverts that
-expansion at the dominant integral weights: for a dominant integral weight `ν`, the coefficient of
-`ch L(λ) · Δ` at `ν` is `1` when `λ = ν` and `0` otherwise, so
+This file proves that multiplication by the Weyl denominator
+$`\Delta = \prod_{\alpha>0}(1 - e^{-\alpha})` inverts that expansion at the dominant integral
+weights: for a dominant integral weight $`\nu`, the coefficient of
+$`\operatorname{ch}(L(\lambda)) \cdot \Delta` at $`\nu` is $`1` when $`\lambda = \nu` and $`0`
+otherwise, so
 
-`[e^ν] (ch M · Δ) = m_ν`,
+$`[e^{\nu}] (ch M \cdot \Delta) = m_{\nu}`,
 
-reading the isotypic multiplicity `m_ν = dim Hom_L(L(ν), M)` off `ch M` by **Weyl-alternating
-inversion** (`TauCeti.coeff_formalCharacter_mul_weylDenominator_eq_isotypicMultiplicity`).
+reading the isotypic multiplicity $`m_{\nu} = \dim \operatorname{Hom}_L(L(\nu), M)` off
+$`\operatorname{ch}(M)` by *Weyl-alternating inversion*
+({forward}`TauCeti.coeff_formalCharacter_mul_weylDenominator_eq_isotypicMultiplicity`).
 
 Consequently the formal character determines a finite-dimensional module up to equivalence. Two
-modules with the same character contain every `L(λ)` equally often, by this inversion, and two
-modules containing every `L(λ)` equally often are equivalent, because their packaged isotypic
-decompositions `M ≃ ⨁ L(λ)^{m_λ}` are the same direct sum
-(`TauCeti.nonempty_lieModuleEquiv_iff_forall_isotypicMultiplicity_irreducibleQuotient_eq`).
-So `M ≃ N` exactly when `ch M = ch N`
-(`TauCeti.nonempty_lieModuleEquiv_iff_formalCharacter_eq`). Equal dimension does not suffice: for
-`sl₂`, `V(1) ⊗ V(1)` and `V(1) × V(1)` both have dimension `4`, but only the first contains the
-weight `0`.
+modules with the same character contain every $`L(\lambda)` equally often, by this inversion, and
+two modules containing every $`L(\lambda)` equally often are equivalent, because their packaged
+isotypic decompositions $`M \simeq \bigoplus L(\lambda)^{m_\lambda}` are the same direct sum
+({name}`TauCeti.nonempty_lieModuleEquiv_iff_forall_isotypicMultiplicity_irreducibleQuotient_eq`). So
+$`M \simeq N` exactly when $`\operatorname{ch}(M) = \operatorname{ch}(N)`
+({forward}`TauCeti.nonempty_lieModuleEquiv_iff_formalCharacter_eq`). Equal dimension does not
+suffice: for $`sl_2`, $`V(1) \otimes V(1)` and $`V(1) \times V(1)` both have dimension $`4`, but
+only the first contains the weight $`0`.
 
 ## Main results
 
-* `TauCeti.coeff_irreducibleFormalCharacter_mul_weylDenominator_of_isDominantIntegral`:
+* {forward}`TauCeti.coeff_irreducibleFormalCharacter_mul_weylDenominator_of_isDominantIntegral`:
   orthogonality of irreducible characters against the Weyl denominator at dominant integral weights.
-* `TauCeti.coeff_formalCharacter_mul_weylDenominator_eq_isotypicMultiplicity`:
+* {forward}`TauCeti.coeff_formalCharacter_mul_weylDenominator_eq_isotypicMultiplicity`:
   multiplication by the Weyl denominator reads off the isotypic multiplicities.
-* `TauCeti.nonempty_lieModuleEquiv_iff_formalCharacter_eq`: **two finite-dimensional modules are
-  equivalent exactly when their formal characters agree.**
+* {forward}`TauCeti.nonempty_lieModuleEquiv_iff_formalCharacter_eq`: *two finite-dimensional modules
+  are equivalent exactly when their formal characters agree.*
 
 ## References
 
-* N. Bourbaki, *Groupes et algèbres de Lie*, Ch. VIII, §9, Exercise 2 (the Brauer–Klimyk formula
+* N. Bourbaki, _Groupes et algèbres de Lie_, Ch. VIII, §9, Exercise 2 (the Brauer–Klimyk formula
   and its specialization to minuscule weights).
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, Ch. VI, §24,
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, Ch. VI, §24,
   Exercise 9.
 -/
 
@@ -75,9 +81,10 @@ variable (b : (IsKilling.rootSystem H).Base)
 
 attribute [local instance] Classical.propDecidable
 
-/-- **Orthogonality of the irreducible characters against the Weyl denominator at dominant integral
-weights**: for dominant integral `lam` and `nu`, the coefficient of `ch L(lam) · Δ` at `nu` is `1`
-when `lam = nu` and `0` otherwise. -/
+/-- *Orthogonality of the irreducible characters against the Weyl denominator at dominant integral
+weights*: for dominant integral {lean}`lam` and {lean}`nu`, the coefficient of
+$`\operatorname{ch}(L(lam)) \cdot \Delta` at {lean}`nu` is $`1` when {lean}`lam = nu` and $`0`
+otherwise. -/
 theorem coeff_irreducibleFormalCharacter_mul_weylDenominator_of_isDominantIntegral
     (lam : {l : Dual K H // IsDominantIntegral b l}) {nu : Dual K H}
     (hnu : IsDominantIntegral b nu) :
@@ -95,14 +102,15 @@ theorem coeff_irreducibleFormalCharacter_mul_weylDenominator_of_isDominantIntegr
   · exact coeff_formalCharacter_mul_weylDenominator_eq_zero_of_isDominantIntegral_of_ne
       hv hgen hnu (Ne.symm h)
 
-/-- **Weyl-alternating inversion of isotypic multiplicity**: for any finite-dimensional `L`-module
-`M` and any dominant integral weight `nu`, the coefficient of `ch M · Δ` at `nu` is the multiplicity
-of `L(nu)` in `M`.
+/-- *Weyl-alternating inversion of isotypic multiplicity*: for any finite-dimensional
+{lean}`L`-module {lean}`M` and any dominant integral weight {lean}`nu`, the coefficient of
+$`ch M \cdot \Delta` at {lean}`nu` is the multiplicity of $`L(nu)` in {lean}`M`.
 
-Expanding `ch M = ∑_λ m_λ · ch L(λ)` by
-`TauCeti.formalCharacter_eq_finsum_isotypicMultiplicity_smul` and multiplying by `Δ`, every summand
-`λ ≠ ν` vanishes at `ν` while the `λ = ν` summand has coefficient `1` there
-(`TauCeti.coeff_irreducibleFormalCharacter_mul_weylDenominator_of_isDominantIntegral`). -/
+Expanding $`\operatorname{ch}(M) = \sum_\lambda m_\lambda \cdot \operatorname{ch}(L(\lambda))` by
+{name}`TauCeti.formalCharacter_eq_finsum_isotypicMultiplicity_smul` and multiplying by $`\Delta`,
+every summand $`\lambda \ne \nu` vanishes at $`\nu` while the $`\lambda = \nu` summand has
+coefficient $`1` there
+({name}`TauCeti.coeff_irreducibleFormalCharacter_mul_weylDenominator_of_isDominantIntegral`). -/
 theorem coeff_formalCharacter_mul_weylDenominator_eq_isotypicMultiplicity [FiniteDimensional K M]
     {nu : Dual K H} (hnu : IsDominantIntegral b nu) :
     (formalCharacter K H M * weylDenominator (IsKilling.rootSystem H) b).coeff nu =
@@ -147,10 +155,10 @@ universe w₁
 variable {N : Type w₁} [AddCommGroup N] [Module K N] [LieRingModule L N] [LieModule K L N]
 
 variable (H) in
-/-- **The formal character determines a finite-dimensional module up to equivalence.** Two
+/-- *The formal character determines a finite-dimensional module up to equivalence.* Two
 finite-dimensional modules over a Lie algebra with non-degenerate Killing form, over an
 algebraically closed field of characteristic zero, are equivalent exactly when their formal
-characters with respect to a Cartan subalgebra `H` agree. -/
+characters with respect to a Cartan subalgebra {lean}`H` agree. -/
 theorem nonempty_lieModuleEquiv_iff_formalCharacter_eq [FiniteDimensional K M]
     [FiniteDimensional K N] :
     Nonempty (M ≃ₗ⁅K,L⁆ N) ↔ formalCharacter K H M = formalCharacter K H N := by

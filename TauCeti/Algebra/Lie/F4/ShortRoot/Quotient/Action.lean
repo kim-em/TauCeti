@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Lie.F4.ShortRoot.Modular.DividedAction
 public import TauCeti.Algebra.Lie.F4.ShortRoot.Quotient.Basis
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.F4.SpecialMap
 
+set_option doc.verso true
+
 /-!
 # Root-action columns on the modular F4 quotient
 
@@ -18,8 +20,8 @@ they do not package quotient endomorphisms or exponentials.
 
 ## References
 
-* R. Steinberg, *Endomorphisms of linear algebraic groups*, Memoirs AMS 80 (1968), §11.
-* R. W. Carter, *Simple Groups of Lie Type*, §12.3.
+* R. Steinberg, _Endomorphisms of linear algebraic groups_, Memoirs AMS 80 (1968), §11.
+* R. W. Carter, _Simple Groups of Lie Type_, §12.3.
 -/
 
 public section
@@ -91,8 +93,8 @@ theorem f4ShortRootSubspace_mkQ_lie_rootVector_eq_zero_of_no_specialMap_edge
     (f4Modular_lie_rootVector_eq_zero_of_rootSpace_add_eq_bot α β hbot)).trans (map_zero _)
 
 /-- Transport a target root edge to a first-order quotient column between source roots of equal
-length. Both sides vanish when the sources are short, since the target `γ` is then short, and when
-the sources are long but `γ` is short. -/
+length. Both sides vanish when the sources are short, since the target {lean}`γ` is then short, and
+when the sources are long but {lean}`γ` is short. -/
 theorem f4ShortRootSubspace_mkQ_lie_rootVector_of_specialMap_add
     (α β γ : Fin 48) (hαβ : f4Length α = f4Length β)
     (hmap : f4SimplyConnectedRootDatum.root (f4SpecialIsogenyIndexEquiv γ) =

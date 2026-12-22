@@ -13,12 +13,14 @@ public import TauCeti.Algebra.Coalgebra.Subcomodule.Transport
 public import TauCeti.Algebra.Module.Submodule.Quotient.Basic
 public import TauCeti.Algebra.Module.Submodule.Map
 
+set_option doc.verso true
+
 /-!
 # The represented flag as a comodule of the prime-field F4 carrier
 
-The adjoint cotangent comodule of `GL₂₆` corestricts to the generated prime-field carrier.
-The root and torus generator calculations make its adapted `2, 1, 0` flag into actual
-subcomodules of that carrier.  The middle subquotient retains the prescribed `Fin 26` basis.
+The adjoint cotangent comodule of $`\operatorname{GL}_{26}` corestricts to the generated prime-field
+carrier. The root and torus generator calculations make its adapted $`2, 1, 0` flag into actual
+subcomodules of that carrier. The middle subquotient retains the prescribed {lean}`Fin 26` basis.
 -/
 
 public section
@@ -40,7 +42,8 @@ abbrev f4ShortRootCarrierCoordinateHopfAlgebra :=
 
 attribute [local instance] f4ShortRootCotangentAdjointComodule
 
-/-- The adjoint cotangent comodule of `GL₂₆`, corestricted to the generated carrier. -/
+/-- The adjoint cotangent comodule of $`\operatorname{GL}_{26}`, corestricted to the generated
+carrier. -/
 noncomputable instance f4ShortRootCarrierCotangentComodule :
     Comodule 𝔽₂ f4ShortRootCarrierCoordinateHopfAlgebra f4ShortRootCotangentDual :=
   Comodule.Corestrict
@@ -57,7 +60,7 @@ theorem f4ShortRootPrimeField_generator_blockTriangular :
   | .inr _ => f4ShortRootPrimeField_weightTorus_blockTriangular
 
 /-- The coefficient matrix of the cotangent representation corestricted to the generated carrier
-is block triangular for the adapted `2, 1, 0` weights. -/
+is block triangular for the adapted $`2, 1, 0` weights. -/
 theorem f4ShortRootCarrier_coefficientMatrix_blockTriangular :
     (Comodule.coefficientMatrix
       (C := f4ShortRootCarrierCoordinateHopfAlgebra)
@@ -213,7 +216,7 @@ noncomputable def f4ShortRootCarrierIdealInRange :
 attribute [local instance 2000] Ring.toAddCommGroup
 
 /-- The carrier cotangent range is an additive group, inheriting additive inverses from its
-module structure over `𝔽₂`. -/
+module structure over $`\mathbb{F}_2`. -/
 noncomputable instance f4ShortRootCarrierCotangentRangeAddCommGroup :
     AddCommGroup f4ShortRootCarrierCotangentRange :=
   Module.addCommMonoidToAddCommGroup 𝔽₂
@@ -234,8 +237,8 @@ abbrev f4ShortRootCarrierMiddle :=
     (f4ShortRootCarrierIdealInRange.toSubmodule :
       Submodule 𝔽₂ f4ShortRootCarrierCotangentRange))
 
-/-- The middle carrier subquotient is the modular quotient `L / I`, through its represented
-realization `M / J`. -/
+/-- The middle carrier subquotient is the modular quotient $`L / I`, through its represented
+realization $`M / J`. -/
 noncomputable def f4ShortRootCarrierMiddleEquivQuotient :
     f4ShortRootCarrierMiddle ≃ₗ[𝔽₂]
       (f4ModularChevalleyLieAlgebra ⧸ f4ShortRootSubspace) := by
@@ -296,7 +299,7 @@ noncomputable def f4ShortRootCarrierMiddleEquivQuotient :
           Module.End 𝔽₂ f4ShortRootLieIdeal) f4ShortRootSubspace
         ker_f4ShortRootAdjoint_le_f4ShortRootSubspace).symm)))
 
-/-- Transport the carrier subquotient comodule to the modular quotient `L / I`. -/
+/-- Transport the carrier subquotient comodule to the modular quotient $`L / I`. -/
 noncomputable instance f4ShortRootQuotientCarrierComodule :
     Comodule 𝔽₂ f4ShortRootCarrierCoordinateHopfAlgebra
       (f4ModularChevalleyLieAlgebra ⧸ f4ShortRootSubspace) :=

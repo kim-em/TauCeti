@@ -6,52 +6,58 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.HighestWeight.Decomposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor multiplicities of irreducible modules
 
-Let `L` be a finite-dimensional Lie algebra with non-degenerate Killing form over an algebraically
-closed field of characteristic zero, `H` a Cartan subalgebra and `b` a base of its root system.
-The **tensor multiplicity** `TauCeti.tensorMultiplicity b lam mu nu` is the dimension of the space
-of morphisms `L(nu) →ₗ⁅K,L⁆ L(lam) ⊗ L(mu)`. For dominant integral `lam` and `mu` the tensor
-product is a finite-dimensional `L`-module, so Weyl's theorem decomposes it into irreducibles, and
-at a `nu` with `L(nu)` nonzero, hence irreducible, that dimension is the number of copies of
-`L(nu)` in the decomposition, the structure constant `c^nu_{lam mu}`. The definition itself, and
-the lemmas reading irreducibility off a nonzero multiplicity, ask only for a triangularizable
-Cartan subalgebra; algebraic closure enters with the character identity, which calls on Weyl's
-complete reducibility theorem.
+Let $`L` be a finite-dimensional Lie algebra with non-degenerate Killing form over an algebraically
+closed field of characteristic zero, $`H` a Cartan subalgebra and $`b` a base of its root system.
+The *tensor multiplicity* {forward}`TauCeti.tensorMultiplicity` applied to $`b`, $`lam`, $`mu` and
+$`nu` is the dimension of the space of morphisms from $`L(nu)` to $`L(lam) \otimes L(mu)`, that is
+the $`K`-linear maps compatible with the $`L`-action. For dominant integral $`lam` and $`mu` the
+tensor product is a finite-dimensional $`L`-module, so Weyl's theorem decomposes it into
+irreducibles, and at a $`nu` with $`L(nu)` nonzero, hence irreducible, that dimension is the number
+of copies of $`L(nu)` in the decomposition, the structure constant $`c^{nu}_{lam\, mu}`. The
+definition itself, and the lemmas reading irreducibility off a nonzero multiplicity, ask only for a
+triangularizable Cartan subalgebra; algebraic closure enters with the character identity, which
+calls on Weyl's complete reducibility theorem.
 
 The theorem about it is the character identity
 
-`ch L(lam) · ch L(mu) = ∑_nu c^nu_{lam mu} · ch L(nu)`,
+$`\operatorname{ch} L(lam) \cdot \operatorname{ch} L(mu) = \sum_{nu} c^{nu}_{lam\, mu} \cdot \operatorname{ch} L(nu)`,
 
 which combines two facts already in place: formal characters are multiplicative on tensor products
-(`TauCeti.formalCharacter_tensor`), and the character of a finite-dimensional module is the
+({name}`TauCeti.formalCharacter_tensor`), and the character of a finite-dimensional module is the
 multiplicity-weighted sum of the irreducible characters
-(`TauCeti.formalCharacter_eq_finsum_isotypicMultiplicity_smul`). It is what makes the tensor
+({name}`TauCeti.formalCharacter_eq_finsum_isotypicMultiplicity_smul`). It is what makes the tensor
 multiplicities computable from characters, and the identity a Pieri or Littlewood-Richardson rule
 evaluates.
 
-Every `L(nu)` is irreducible, the Verma module `M(nu)` being nonzero
-(`TauCeti.vermaGenerator_ne_zero`), so the identity is a statement about honest irreducibles, and
-it never degenerates to `0 = 0`: some `c^nu_{lam mu}` is nonzero
-(`TauCeti.exists_tensorMultiplicity_ne_zero`), because `L(lam) ⊗ L(mu)` is a nonzero
+Every $`L(nu)` is irreducible, the Verma module $`M(nu)` being nonzero
+({name}`TauCeti.vermaGenerator_ne_zero`), so the identity is a statement about honest irreducibles,
+and it never degenerates to $`0 = 0`: some $`c^{nu}_{lam\, mu}` is nonzero
+({forward}`TauCeti.exists_tensorMultiplicity_ne_zero`), because $`L(lam) \otimes L(mu)` is a nonzero
 finite-dimensional module.
 
 ## Main definitions
 
-* `TauCeti.tensorMultiplicity`: the multiplicity `c^nu_{lam mu}` of `L(nu)` in `L(lam) ⊗ L(mu)`.
+* {forward}`TauCeti.tensorMultiplicity`: the multiplicity $`c^{nu}_{lam\, mu}` of $`L(nu)` in
+  $`L(lam) \otimes L(mu)`.
 
 ## Main results
 
-* `TauCeti.irreducibleFormalCharacter_mul_eq_finsum_tensorMultiplicity_smul`: **the character
-  identity** `ch L(lam) · ch L(mu) = ∑_nu c^nu_{lam mu} · ch L(nu)`.
-* `TauCeti.exists_tensorMultiplicity_ne_zero`: **some tensor multiplicity is nonzero**, so the
-  character identity is not a statement about zero modules.
+* {forward}`TauCeti.irreducibleFormalCharacter_mul_eq_finsum_tensorMultiplicity_smul`: *the
+  character identity*
+  $`\operatorname{ch} L(lam) \cdot \operatorname{ch} L(mu) = \sum_{nu} c^{nu}_{lam\, mu} \cdot \operatorname{ch} L(nu)`.
+* {forward}`TauCeti.exists_tensorMultiplicity_ne_zero`: *some tensor multiplicity is nonzero*, so
+  the character identity is not a statement about zero modules.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, Ch. VI, §24.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, Ch. VI, §24.
 -/
 
 public section
@@ -73,13 +79,14 @@ variable {K : Type u} {L : Type v} [Field K] [CharZero K]
 
 variable (b : (IsKilling.rootSystem H).Base)
 
-/-- **The tensor multiplicity** `c^nu_{lam mu}`: the multiplicity of `L(nu)` in
-`L(lam) ⊗ L(mu)` in the sense of `LieModule.isotypicMultiplicity`, that is the dimension of the
-space of morphisms `L(nu) →ₗ⁅K,L⁆ L(lam) ⊗ L(mu)`.
+/-- *The tensor multiplicity* $`c^{nu}_{lam\, mu}`: the multiplicity of $`L(nu)` in
+$`L(lam) \otimes L(mu)` in the sense of {name}`LieModule.isotypicMultiplicity`, that is the
+dimension of the space of morphisms from $`L(nu)` to $`L(lam) \otimes L(mu)`, that is the
+$`K`-linear maps compatible with the $`L`-action.
 
-It is the number of copies of `L(nu)` in a decomposition of the tensor product into irreducibles
-when that reading is available: `lam` and `mu` dominant integral, so that the tensor product is
-finite-dimensional and completely reducible, `L(nu)` being irreducible. -/
+It is the number of copies of $`L(nu)` in a decomposition of the tensor product into irreducibles
+when that reading is available: {lean}`lam` and {lean}`mu` dominant integral, so that the tensor
+product is finite-dimensional and completely reducible, $`L(nu)` being irreducible. -/
 noncomputable def tensorMultiplicity (lam mu nu : Dual K H) : ℕ :=
   LieModule.isotypicMultiplicity K L
     (irreducibleQuotient b lam ⊗[K] irreducibleQuotient b mu) (irreducibleQuotient b nu)
@@ -91,7 +98,7 @@ private theorem tensorMultiplicity_def_aux (lam mu nu : Dual K H) :
       (irreducibleQuotient b lam ⊗[K] irreducibleQuotient b mu) (irreducibleQuotient b nu) :=
   (rfl)
 
-/-- The tensor multiplicity is the multiplicity of `L(nu)` in the tensor product. -/
+/-- The tensor multiplicity is the multiplicity of $`L(nu)` in the tensor product. -/
 @[simp]
 theorem tensorMultiplicity_def (lam mu nu : Dual K H) :
     tensorMultiplicity b lam mu nu = LieModule.isotypicMultiplicity K L
@@ -100,21 +107,21 @@ theorem tensorMultiplicity_def (lam mu nu : Dual K H) :
 
 /-! ### The character identity
 
-The character of `L(lam)` is the character of a decomposition into irreducibles, so from here on
+The character of $`L(lam)` is the character of a decomposition into irreducibles, so from here on
 the field is algebraically closed: that is what Weyl's complete reducibility theorem is available
-over in `TauCeti/Algebra/Lie/HighestWeight/Decomposition.lean`.
+over in {module}`TauCeti.Algebra.Lie.HighestWeight.Decomposition`.
 -/
 
 section CharacterIdentity
 
 variable [IsAlgClosed K]
 
-/-- **The character identity for a tensor product of highest weight modules**: the product of the
-characters of `L(lam)` and `L(mu)` is the sum of the characters of the `L(nu)`, weighted by the
+/-- *The character identity for a tensor product of highest weight modules*: the product of the
+characters of $`L(lam)` and $`L(mu)` is the sum of the characters of the $`L(nu)`, weighted by the
 tensor multiplicities.
 
 Formal characters are multiplicative on tensor products, so the left-hand side is the character of
-`L(lam) ⊗ L(mu)`; that module is finite-dimensional, so its character is the
+$`L(lam) \otimes L(mu)`; that module is finite-dimensional, so its character is the
 multiplicity-weighted sum of the irreducible characters. -/
 theorem irreducibleFormalCharacter_mul_eq_finsum_tensorMultiplicity_smul
     (lam mu : {l : Dual K H // IsDominantIntegral b l}) :
@@ -128,9 +135,10 @@ theorem irreducibleFormalCharacter_mul_eq_finsum_tensorMultiplicity_smul
     ← formalCharacter_tensor]
   exact formalCharacter_eq_finsum_isotypicMultiplicity_smul b
 
-/-- **The character identity is never a statement about zero modules.** `L(lam) ⊗ L(mu)` is a
+/-- *The character identity is never a statement about zero modules.* $`L(lam) \otimes L(mu)` is a
 nonzero finite-dimensional module, so at least one tensor multiplicity is nonzero, and the sum
-`ch L(lam) · ch L(mu) = ∑_nu c^nu_{lam mu} · ch L(nu)` has a term that survives. -/
+$`\operatorname{ch} L(lam) \cdot \operatorname{ch} L(mu) = \sum_{nu} c^{nu}_{lam\, mu} \cdot \operatorname{ch} L(nu)`
+has a term that survives. -/
 theorem exists_tensorMultiplicity_ne_zero (lam mu : {l : Dual K H // IsDominantIntegral b l}) :
     ∃ nu : {l : Dual K H // IsDominantIntegral b l}, tensorMultiplicity b lam.val mu.val nu.val ≠ 0
         := by

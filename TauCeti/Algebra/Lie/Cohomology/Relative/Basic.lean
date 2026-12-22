@@ -10,77 +10,100 @@ public import Mathlib.Algebra.Lie.Quotient
 public import TauCeti.Algebra.Lie.Cohomology.Map
 public import TauCeti.Algebra.Lie.Quotient
 public import TauCeti.LinearAlgebra.Alternating.Conormal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative Lie algebra cohomology
 
-Let `L` be a Lie algebra over a commutative ring `R`, `H ⊆ L` a Lie subalgebra and `M` an
-`L`-module. The relative cochains of the pair `(L, H)` are the Chevalley–Eilenberg cochains
-`ω : L [⋀^Fin n]→ₗ[R] M` that vanish as soon as one argument lies in `H` (they are conormal to
-`H`, `Submodule.conormalForms`) and are annihilated by the Lie derivatives `⁅y, ω⁆` along
-`y ∈ H`. Pulling back along `L → L ⧸ H` identifies them with the `H`-invariant alternating maps
-on `L ⧸ H` (`relativeCochainsEquiv`), that is, with `Hom_H(⋀ⁿ(L/H), M)`. By Cartan's formula
-`ι_y d ω = ⁅y, ω⁆ - d ι_y ω` and the `L`-equivariance of the differential, the relative cochains
-form a subcomplex of the Chevalley–Eilenberg complex, the relative complex `C^•(L, H; M)`; its
-cohomology is the relative Lie algebra cohomology `H^•(L, H; M)`.
+Let $`L` be a Lie algebra over a commutative ring $`R`, $`H \subseteq L` a Lie subalgebra and
+$`M` an $`L`-module. The relative cochains of the pair $`(L, H)` are the Chevalley–Eilenberg
+cochains $`\omega`, the $`R`-linear alternating maps $`L^n \to M`, that vanish as soon as one
+argument lies in $`H` (they are conormal to $`H`, {name}`Submodule.conormalForms`) and are
+annihilated by the Lie derivatives $`[y, \omega]` along $`y \in H`. Pulling back along
+$`L \to L / H` identifies them with the $`H`-invariant alternating maps on $`L / H`
+({forward}`TauCeti.LieModule.Cohomology.relativeCochainsEquiv`), that is, with
+$`\operatorname{Hom}_H(\bigwedge^n(L/H), M)`. By Cartan's formula
+$`\iota_y d\omega = [y, \omega] - d\iota_y\omega` and the $`L`-equivariance of the differential,
+the relative cochains form a subcomplex of the Chevalley–Eilenberg complex, the relative complex
+$`C^\bullet(L, H; M)`; its cohomology is the relative Lie algebra cohomology
+$`H^\bullet(L, H; M)`.
 
-In degree zero the relative cocycles are the `L`-invariant elements of `M`, so `H⁰(L, H; M)` is
-the module `M^L` (`relativeCohomologyZeroEquiv`). This identification is adapted from Mathlib's
-`groupCohomology.cocyclesIso₀`: it compares the categorical cycles with the kernel of the first
-differential by `KernelFork.mapIsoOfIsLimit` against `cyclesIsKernel`.
+In degree zero the relative cocycles are the $`L`-invariant elements of $`M`, so
+$`H^0(L, H; M)` is the module $`M^L`
+({forward}`TauCeti.LieModule.Cohomology.relativeCohomologyZeroEquiv`). This identification is
+adapted from Mathlib's
+{name (scope := "Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree")}`groupCohomology.cocyclesIso₀`:
+it compares the categorical cycles with the kernel of the first differential by
+{name (full := CategoryTheory.Limits.KernelFork.mapIsoOfIsLimit)}`KernelFork.mapIsoOfIsLimit`
+against {name (full := HomologicalComplex.cyclesIsKernel)}`cyclesIsKernel`.
 
-For a `(𝔤, K)`-module `M`, a group `K` acts on `𝔤` through Lie algebra automorphisms `Ad k` and on
-`M` compatibly, `ρ k ⁅x, m⁆ = ⁅Ad k x, ρ k m⁆`, and the complex computing `H^n(𝔤, K; M)` consists
-of the `K`-equivariant alternating maps on `𝔤 ⧸ 𝔨`. Here `K` is an arbitrary index type, with Lie
-algebra morphisms `Ad k : L → L` and linear maps `ρ k : M → M` satisfying this compatibility; for
-a group `K` acting through representations, take the Lie algebra morphisms
-`Representation.toLieHom`. The `K`-equivariant relative cochains, those with
-`ω (Ad k v₁, …, Ad k vₙ) = ρ k (ω (v₁, …, vₙ))`, again form a subcomplex, by the naturality of the
-differential (`compLinearMap_d_eq_compAlternatingMap_d`). When `𝔨` is `Ad(K)`-stable, they are
-`Hom_K(⋀ⁿ(𝔤/𝔨), M)` with `𝔨`-invariance imposed. When moreover `K` is a Lie group with Lie algebra
-`𝔨` and `M` is a `(𝔤, K)`-module, `K`-equivariance implies `𝔨`-invariance, and this is the relative
-complex `C^•(𝔤, K; M)` of the pair `(𝔤, K)`. No Lie group structure on `K` is needed to build the
-complex, so here `𝔨` is a separate datum and the `𝔨`-invariance is imposed. For `K` disconnected,
-as for `O(2)` inside `GL₂(ℝ)`, the `K`-equivariance cuts out more than the `𝔨`-invariance does.
+For a $`(\mathfrak{g}, K)`-module $`M`, a group $`K` acts on $`\mathfrak{g}` through Lie algebra
+automorphisms $`\operatorname{Ad}(k)` and on $`M` compatibly,
+$`\rho(k)[x, m] = [\operatorname{Ad}(k)x, \rho(k)m]`, and the complex computing
+$`H^n(\mathfrak{g}, K; M)` consists of the $`K`-equivariant alternating maps on
+$`\mathfrak{g} / \mathfrak{k}`. Here $`K` is an arbitrary index type, with Lie algebra morphisms
+$`\operatorname{Ad}(k) \colon L \to L` and linear maps $`\rho(k) \colon M \to M` satisfying this
+compatibility; for a group $`K` acting through representations, take the Lie algebra morphisms
+that the representations induce. The $`K`-equivariant relative cochains, those with
+$`\omega(\operatorname{Ad}(k)v_1, \ldots, \operatorname{Ad}(k)v_n) = \rho(k)(\omega(v_1, \ldots, v_n))`,
+again form a subcomplex, by the naturality of the differential
+({name}`TauCeti.LieModule.Cohomology.compLinearMap_d_eq_compAlternatingMap_d`). When
+$`\mathfrak{k}` is $`\operatorname{Ad}(K)`-stable, they are
+$`\operatorname{Hom}_K(\bigwedge^n(\mathfrak{g}/\mathfrak{k}), M)` with $`\mathfrak{k}`-invariance
+imposed. When moreover $`K` is a Lie group with Lie algebra $`\mathfrak{k}` and $`M` is a
+$`(\mathfrak{g}, K)`-module, $`K`-equivariance implies $`\mathfrak{k}`-invariance, and this is the
+relative complex $`C^\bullet(\mathfrak{g}, K; M)` of the pair $`(\mathfrak{g}, K)`. No Lie group
+structure on $`K` is needed to build the complex, so here $`\mathfrak{k}` is a separate datum and
+the $`\mathfrak{k}`-invariance is imposed. For $`K` disconnected, as for $`O(2)` inside
+$`\mathrm{GL}_2(\mathbb{R})`, the $`K`-equivariance cuts out more than the
+$`\mathfrak{k}`-invariance does.
 
 ## Main definitions
 
-* `TauCeti.LieModule.Cohomology.cochainSubcomplex`: the subcomplex of the Chevalley–Eilenberg
-  complex on a family of submodules of cochains stable under the differential.
-* `TauCeti.LieModule.Cohomology.invariantCochainComplex`: the subcomplex `C^•(L, M)^{L'}` of
-  cochains invariant under a Lie algebra `L'` acting on `L` by derivations.
-* `TauCeti.LieModule.Cohomology.relativeCochains`: the relative cochains of a pair `(L, H)`.
-* `TauCeti.LieModule.Cohomology.relativeCochainComplex`,
-  `TauCeti.LieModule.Cohomology.relativeCohomology`: the relative complex and its cohomology.
-* `TauCeti.LieModule.Cohomology.relativeCochainsEquiv`: relative cochains are the `H`-invariant
-  alternating maps on `L ⧸ H`.
-* `TauCeti.LieModule.Cohomology.equivariantRelativeCochains`,
-  `TauCeti.LieModule.Cohomology.equivariantRelativeCochainComplex`,
-  `TauCeti.LieModule.Cohomology.equivariantRelativeCohomology`: the complex of `K`-equivariant
-  relative cochains and its cohomology, the relative complex of a pair `(𝔤, K)` when `𝔨` is the
-  `Ad(K)`-stable Lie algebra of a Lie group `K` and `M` is a `(𝔤, K)`-module.
-* `TauCeti.LieModule.Cohomology.relativeCohomologyZeroEquiv`: `H⁰(L, H; M) ≃ M^L`.
+* {forward}`TauCeti.LieModule.Cohomology.cochainSubcomplex`: the subcomplex of the
+  Chevalley–Eilenberg complex on a family of submodules of cochains stable under the
+  differential.
+* {forward}`TauCeti.LieModule.Cohomology.invariantCochainComplex`: the subcomplex
+  $`C^\bullet(L, M)^{L'}` of cochains invariant under a Lie algebra $`L'` acting on $`L` by
+  derivations.
+* {forward}`TauCeti.LieModule.Cohomology.relativeCochains`: the relative cochains of a pair
+  $`(L, H)`.
+* {forward}`TauCeti.LieModule.Cohomology.relativeCochainComplex`,
+  {forward}`TauCeti.LieModule.Cohomology.relativeCohomology`: the relative complex and its
+  cohomology.
+* {forward}`TauCeti.LieModule.Cohomology.relativeCochainsEquiv`: relative cochains are the
+  $`H`-invariant alternating maps on $`L / H`.
+* {forward}`TauCeti.LieModule.Cohomology.equivariantRelativeCochains`,
+  {forward}`TauCeti.LieModule.Cohomology.equivariantRelativeCochainComplex`,
+  {forward}`TauCeti.LieModule.Cohomology.equivariantRelativeCohomology`: the complex of
+  $`K`-equivariant relative cochains and its cohomology, the relative complex of a pair
+  $`(\mathfrak{g}, K)` when $`\mathfrak{k}` is the $`\operatorname{Ad}(K)`-stable Lie algebra of a
+  Lie group $`K` and $`M` is a $`(\mathfrak{g}, K)`-module.
+* {forward}`TauCeti.LieModule.Cohomology.relativeCohomologyZeroEquiv`:
+  $`H^0(L, H; M) \simeq_{R} M^L`, an $`R`-linear equivalence.
 
 ## Main results
 
-* `TauCeti.LieModule.Cohomology.d_mem_relativeCochains`: the differential preserves relative
-  cochains.
-* `TauCeti.LieModule.Cohomology.d_mem_equivariantRelativeCochains`: the differential preserves
-  `K`-equivariant relative cochains.
-* `TauCeti.LieModule.Cohomology.relativeCochains_bot`,
-  `TauCeti.LieModule.Cohomology.relativeCochains_top_succ`: relative to `⊥` every cochain is
-  relative, and relative to `⊤` there are no nonzero cochains in positive degree.
+* {forward}`TauCeti.LieModule.Cohomology.d_mem_relativeCochains`: the differential preserves
+  relative cochains.
+* {forward}`TauCeti.LieModule.Cohomology.d_mem_equivariantRelativeCochains`: the differential
+  preserves $`K`-equivariant relative cochains.
+* {forward}`TauCeti.LieModule.Cohomology.relativeCochains_bot`,
+  {forward}`TauCeti.LieModule.Cohomology.relativeCochains_top_succ`: relative to $`\bot` every
+  cochain is relative, and relative to $`\top` there are no nonzero cochains in positive degree.
 
 ## References
 
-* G. Hochschild and J.-P. Serre, *Cohomology of Lie algebras*, Ann. of Math. 57 (1953), 591–603.
-* C. Chevalley and S. Eilenberg, *Cohomology theory of Lie groups and Lie algebras*,
+* G. Hochschild and J.-P. Serre, _Cohomology of Lie algebras_, Ann. of Math. 57 (1953), 591–603.
+* C. Chevalley and S. Eilenberg, _Cohomology theory of Lie groups and Lie algebras_,
   Trans. Amer. Math. Soc. 63 (1948), 85–124, §§22–23.
-* A. Borel and N. Wallach, *Continuous cohomology, discrete subgroups, and representations of
-  reductive groups*, second edition, Mathematical Surveys and Monographs 67, American
+* A. Borel and N. Wallach, _Continuous cohomology, discrete subgroups, and representations of
+  reductive groups_, second edition, Mathematical Surveys and Monographs 67, American
   Mathematical Society, 2000, §I.1.1.
-* G. Harder and A. Raghuram, *Eisenstein cohomology for GL_N and the special values of
-  Rankin–Selberg L-functions*, Annals of Mathematics Studies 203, Princeton University Press,
+* G. Harder and A. Raghuram, _Eisenstein cohomology for $`\mathrm{GL}_N` and the special values of
+  Rankin–Selberg L-functions_, Annals of Mathematics Studies 203, Princeton University Press,
   2020, §3.1.1.
 -/
 
@@ -93,7 +116,7 @@ namespace TauCeti.LieModule.Cohomology
 variable {R L M : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
   [AddCommGroup M] [Module R M] [LieRingModule L M] [LieModule R L M]
 
-/-! ### Subcomplexes of the Chevalley–Eilenberg complex -/
+/-! # Subcomplexes of the Chevalley–Eilenberg complex -/
 
 section Subcomplex
 
@@ -167,8 +190,9 @@ theorem cochainSubcomplexInclusion_comp_subtype {S' : ∀ n, Submodule R (L [⋀
   rfl
 
 variable (R L M) in
-/-- The subcomplex `C^•(L, M)^{L'}` of the Chevalley–Eilenberg complex consisting of the cochains
-invariant under a Lie algebra `L'` acting on `L` by derivations and on `M` compatibly. -/
+/-- The subcomplex $`C^\bullet(L, M)^{L'}` of the Chevalley–Eilenberg complex consisting of the
+cochains invariant under a Lie algebra {lean}`L'` acting on {lean}`L` by derivations and on
+{lean}`M` compatibly. -/
 noncomputable abbrev invariantCochainComplex (L' : Type*) [LieRing L'] [LieAlgebra R L']
     [LieRingModule L' L] [LieModule R L' L] [LieRingModule L' M] [LieModule R L' M]
     [IsLieTower L' L L] [IsLieTower L' L M] : CochainComplex (ModuleCat R) ℕ :=
@@ -177,15 +201,15 @@ noncomputable abbrev invariantCochainComplex (L' : Type*) [LieRing L'] [LieAlgeb
 
 end Subcomplex
 
-/-! ### The relative complex of a pair `(L, H)` -/
+/-! # The relative complex of a pair $`(L, H)` -/
 
 section Relative
 
 variable (R M) (H : LieSubalgebra R L)
 
-/-- The relative `n`-cochains of the pair `(L, H)`: the cochains that vanish as soon as one
-argument lies in `H` and are annihilated by the Lie derivatives along `H`. These are the
-`H`-invariant alternating maps on `L ⧸ H` (`relativeCochainsEquiv`). -/
+/-- The relative {lean}`n`-cochains of the pair $`(L, H)`: the cochains that vanish as soon as one
+argument lies in {lean}`H` and are annihilated by the Lie derivatives along {lean}`H`. These are the
+{lean}`H`-invariant alternating maps on $`L / H` ({forward}`relativeCochainsEquiv`). -/
 def relativeCochains (n : ℕ) : Submodule R (L [⋀^Fin n]→ₗ[R] M) :=
   H.toLieSubmodule.toSubmodule.conormalForms (Fin n) M ⊓
     (LieModule.maxTrivSubmodule R H (L [⋀^Fin n]→ₗ[R] M)).toSubmodule
@@ -201,7 +225,7 @@ theorem mem_relativeCochains_iff {n : ℕ} {ω : L [⋀^Fin n]→ₗ[R] M} :
       LieSubalgebra.coe_bracket_of_module]
 
 /-- In positive degree, the first condition on relative cochains says that the interior
-products along `H` vanish. -/
+products along {lean}`H` vanish. -/
 theorem mem_relativeCochains_succ_iff {n : ℕ} {ω : L [⋀^Fin (n + 1)]→ₗ[R] M} :
     ω ∈ relativeCochains R M H (n + 1) ↔
       (∀ y ∈ H, ω.curryLeft y = 0) ∧ ∀ y ∈ H, ⁅y, ω⁆ = 0 := by
@@ -212,7 +236,7 @@ theorem mem_relativeCochains_succ_iff {n : ℕ} {ω : L [⋀^Fin (n + 1)]→ₗ[
   rw [curryLeft_apply_apply, zero_apply]
   exact h _ 0 (by simpa using hy)
 
-/-- A relative `0`-cochain is an element of `M` annihilated by `H`. -/
+/-- A relative $`0`-cochain is an element of {lean}`M` annihilated by {lean}`H`. -/
 theorem mem_relativeCochains_zero_iff {ω : L [⋀^Fin 0]→ₗ[R] M} :
     ω ∈ relativeCochains R M H 0 ↔ ∀ y ∈ H, ⁅y, ω ![]⁆ = 0 := by
   rw [mem_relativeCochains_iff]
@@ -240,8 +264,9 @@ theorem relativeCochains_top_succ (n : ℕ) :
     ext v
     exact (mem_relativeCochains_iff.mp hω).1 v 0 (LieSubalgebra.mem_top _)
 
-/-- **The differential preserves relative cochains**, by Cartan's formula
-`ι_y d ω = ⁅y, ω⁆ - d ι_y ω` and the equivariance `⁅y, d ω⁆ = d ⁅y, ω⁆`. -/
+/-- *The differential preserves relative cochains*, by Cartan's formula
+$`\iota_y d\omega = [y, \omega] - d\,\iota_y \omega` and the equivariance
+$`[y, d\omega] = d[y, \omega]`. -/
 theorem d_mem_relativeCochains {n : ℕ} {ω : L [⋀^Fin n]→ₗ[R] M}
     (hω : ω ∈ relativeCochains R M H n) : d R L M n ω ∈ relativeCochains R M H (n + 1) := by
   have hlie := (mem_relativeCochains_iff.mp hω).2
@@ -255,18 +280,18 @@ theorem d_mem_relativeCochains {n : ℕ} {ω : L [⋀^Fin n]→ₗ[R] M}
 
 variable (R M H)
 
-/-- The relative Chevalley–Eilenberg complex `C^•(L, H; M)` of the pair `(L, H)`. -/
+/-- The relative Chevalley–Eilenberg complex $`C^\bullet(L, H; M)` of the pair $`(L, H)`. -/
 noncomputable abbrev relativeCochainComplex : CochainComplex (ModuleCat R) ℕ :=
   cochainSubcomplex (relativeCochains R M H) fun _ _ ↦ d_mem_relativeCochains
 
-/-- The `n`-th relative Lie algebra cohomology `H^n(L, H; M)` of the pair `(L, H)`. -/
+/-- The {lean}`n`-th relative Lie algebra cohomology $`H^n(L, H; M)` of the pair $`(L, H)`. -/
 noncomputable abbrev relativeCohomology (n : ℕ) : ModuleCat R :=
   (relativeCochainComplex R M H).homology n
 
-/-! ### Relative cohomology in degree zero -/
+/-! # Relative cohomology in degree zero -/
 
-/-- The relative `0`-cocycles are the `L`-invariant elements of `M`: a `0`-cochain `ω` is a
-cocycle exactly when `⁅x, ω ![]⁆ = 0` for every `x : L`. -/
+/-- The relative $`0`-cocycles are the {lean}`L`-invariant elements of {lean}`M`: a $`0`-cochain
+$`\omega` is a cocycle exactly when $`[x, \omega()] = 0` for every $`x : L`. -/
 def kerRelativeDZeroEquiv :
     LinearMap.ker (cochainSubcomplexD (relativeCochains R M H)
         (fun _ _ ↦ d_mem_relativeCochains) 0) ≃ₗ[R]
@@ -287,7 +312,8 @@ def kerRelativeDZeroEquiv :
     simp [Subsingleton.elim v ![]]
   right_inv _ := rfl
 
-/-- A relative `0`-cocycle `ω` corresponds to the invariant element `ω ![]`. -/
+/-- A relative $`0`-cocycle {lean}`ω` corresponds to the invariant element
+{lean}`(ω : L [⋀^Fin 0]→ₗ[R] M) ![]`. -/
 @[simp]
 theorem coe_kerRelativeDZeroEquiv_apply
     (ω : LinearMap.ker (cochainSubcomplexD (relativeCochains R M H)
@@ -295,7 +321,7 @@ theorem coe_kerRelativeDZeroEquiv_apply
     (kerRelativeDZeroEquiv R M H ω : M) = (ω : L [⋀^Fin 0]→ₗ[R] M) ![] :=
   (rfl)
 
-/-- An invariant element `m` corresponds to the constant `0`-cocycle with value `m`. -/
+/-- An invariant element {lean}`m` corresponds to the constant $`0`-cocycle with value {lean}`m`. -/
 @[simp]
 theorem coe_kerRelativeDZeroEquiv_symm_apply (m : LieModule.maxTrivSubmodule R L M) :
     (((kerRelativeDZeroEquiv R M H).symm m : relativeCochains R M H 0) :
@@ -303,7 +329,7 @@ theorem coe_kerRelativeDZeroEquiv_symm_apply (m : LieModule.maxTrivSubmodule R L
       constOfIsEmpty R L (Fin 0) (m : M) :=
   (rfl)
 
-/-- The relative `0`-cycles in the categorical sense are the kernel of the first differential. -/
+/-- The relative $`0`-cycles in the categorical sense are the kernel of the first differential. -/
 private noncomputable def relativeCyclesZeroIso :
     (relativeCochainComplex R M H).cycles 0 ≅
       ModuleCat.of R (LinearMap.ker (cochainSubcomplexD (relativeCochains R M H)
@@ -329,14 +355,14 @@ private theorem relativeCyclesZeroIso_hom_comp :
   simp only [relativeCyclesZeroIso, Limits.KernelFork.mapIsoOfIsLimit_hom]
   exact (Limits.KernelFork.mapOfIsLimit_ι _ _ _).trans (Category.comp_id _)
 
-/-- **Relative cohomology in degree zero**: `H⁰(L, H; M)` is the module `M^L` of `L`-invariant
-elements of `M`. -/
+/-- *Relative cohomology in degree zero*: $`H^0(L, H; M)` is the module $`M^L` of
+{lean}`L`-invariant elements of {lean}`M`. -/
 noncomputable def relativeCohomologyZeroEquiv :
     relativeCohomology R M H 0 ≃ₗ[R] LieModule.maxTrivSubmodule R L M :=
   ((CochainComplex.isoHomologyπ₀ _).symm ≪≫ relativeCyclesZeroIso R M H).toLinearEquiv ≪≫ₗ
     kerRelativeDZeroEquiv R M H
 
-/-- The class of a relative `0`-cocycle `z` corresponds to the invariant element `z ![]`. -/
+/-- The class of a relative $`0`-cocycle {lean}`z` corresponds to the invariant element $`z()`. -/
 @[simp]
 theorem relativeCohomologyZeroEquiv_homologyπ_apply (z : (relativeCochainComplex R M H).cycles 0) :
     (relativeCohomologyZeroEquiv R M H ((relativeCochainComplex R M H).homologyπ 0 z) : M) =
@@ -353,8 +379,8 @@ theorem relativeCohomologyZeroEquiv_homologyπ_apply (z : (relativeCochainComple
     Function.comp_apply, coe_kerRelativeDZeroEquiv_apply, h₂]
   exact congrArg (fun ω : relativeCochains R M H 0 ↦ (ω : L [⋀^Fin 0]→ₗ[R] M) ![]) h₁
 
-/-- An invariant element `m` corresponds to the class of any relative `0`-cocycle `z` with
-`z ![] = m`. -/
+/-- An invariant element {lean}`m` corresponds to the class of any relative $`0`-cocycle {lean}`z`
+with $`z() = m`. -/
 theorem relativeCohomologyZeroEquiv_symm_apply (m : LieModule.maxTrivSubmodule R L M)
     (z : (relativeCochainComplex R M H).cycles 0)
     (hz : ((relativeCochains R M H 0).subtype ∘ₗ ((relativeCochainComplex R M H).iCycles 0).hom)
@@ -363,11 +389,11 @@ theorem relativeCohomologyZeroEquiv_symm_apply (m : LieModule.maxTrivSubmodule R
   (LinearEquiv.symm_apply_eq _).mpr <| Subtype.ext <| by
     rw [relativeCohomologyZeroEquiv_homologyπ_apply, hz]
 
-/-! ### Relative cochains as invariant alternating maps on the quotient -/
+/-! # Relative cochains as invariant alternating maps on the quotient -/
 
 variable {R M H} in
-/-- Pulling back along `L → L ⧸ H` intertwines the action of `y ∈ H` on alternating maps on
-`L ⧸ H` with the action of `y` on cochains of `L`. -/
+/-- Pulling back along $`L \to L / H` intertwines the action of $`y \in H` on alternating maps on
+$`L / H` with the action of {lean}`y` on cochains of {lean}`L`. -/
 theorem lie_compLinearMap_mk' {n : ℕ} (y : H)
     (η : (L ⧸ H.toLieSubmodule) [⋀^Fin n]→ₗ[R] M) :
     ⁅(y : L), η.compLinearMap (LieSubmodule.Quotient.mk' H.toLieSubmodule : L →ₗ[R] _)⁆ =
@@ -381,7 +407,7 @@ theorem lie_compLinearMap_mk' {n : ℕ} (y : H)
   · simp [Function.update_of_ne hj]
 
 variable {R M H} in
-/-- The pullback of an `H`-invariant alternating map on `L ⧸ H` is a relative cochain. -/
+/-- The pullback of an {lean}`H`-invariant alternating map on $`L / H` is a relative cochain. -/
 theorem compLinearMap_mk'_mem_relativeCochains {n : ℕ}
     (η : LieModule.maxTrivSubmodule R H ((L ⧸ H.toLieSubmodule) [⋀^Fin n]→ₗ[R] M)) :
     (η : (L ⧸ H.toLieSubmodule) [⋀^Fin n]→ₗ[R] M).compLinearMap
@@ -393,7 +419,7 @@ theorem compLinearMap_mk'_mem_relativeCochains {n : ℕ}
   rw [LieSubalgebra.coe_bracket_of_module, lie_compLinearMap_mk' y,
     (LieModule.mem_maxTrivSubmodule R H _ _).mp η.property y, zero_compLinearMap]
 
-/-- Pullback along `L → L ⧸ H`, from `H`-invariant alternating maps on `L ⧸ H` to relative
+/-- Pullback along $`L \to L / H`, from {lean}`H`-invariant alternating maps on $`L / H` to relative
 cochains. -/
 def relativeCochainsPullback (n : ℕ) :
     LieModule.maxTrivSubmodule R H ((L ⧸ H.toLieSubmodule) [⋀^Fin n]→ₗ[R] M) →ₗ[R]
@@ -418,7 +444,7 @@ theorem relativeCochainsPullback_injective (n : ℕ) :
     exact congrArg Subtype.val h
 
 variable {R M H} in
-/-- A relative cochain descends to an alternating map on `L ⧸ H`. -/
+/-- A relative cochain descends to an alternating map on $`L / H`. -/
 theorem exists_compLinearMap_mk'_eq {n : ℕ} {ω : L [⋀^Fin n]→ₗ[R] M}
     (hω : ω ∈ relativeCochains R M H n) :
     ∃ η : (L ⧸ H.toLieSubmodule) [⋀^Fin n]→ₗ[R] M,
@@ -435,8 +461,9 @@ theorem relativeCochainsPullback_surjective (n : ℕ) :
   dsimp only
   rw [← lie_compLinearMap_mk', (mem_relativeCochains_iff.mp hω).2 y y.property, zero_compLinearMap]
 
-/-- **Relative cochains are `Hom_H(⋀ⁿ(L/H), M)`**: pullback along `L → L ⧸ H` identifies the
-`H`-invariant alternating maps on `L ⧸ H` with the relative cochains of `(L, H)`. -/
+/-- *Relative cochains are $`\operatorname{Hom}_H(\textstyle\bigwedge^n(L/H), M)`*: pullback along
+$`L \to L / H` identifies the {lean}`H`-invariant alternating maps on $`L / H` with the relative
+cochains of $`(L, H)`. -/
 noncomputable def relativeCochainsEquiv (n : ℕ) :
     LieModule.maxTrivSubmodule R H ((L ⧸ H.toLieSubmodule) [⋀^Fin n]→ₗ[R] M) ≃ₗ[R]
       relativeCochains R M H n :=
@@ -449,7 +476,7 @@ theorem relativeCochainsEquiv_apply {n : ℕ}
     relativeCochainsEquiv R M H n η = relativeCochainsPullback R M H n η :=
   (rfl)
 
-/-- The alternating map on `L ⧸ H` attached to a relative cochain evaluates on classes by the
+/-- The alternating map on $`L / H` attached to a relative cochain evaluates on classes by the
 cochain. -/
 @[simp]
 theorem relativeCochainsEquiv_symm_apply_mk {n : ℕ} (ω : relativeCochains R M H n)
@@ -461,18 +488,20 @@ theorem relativeCochainsEquiv_symm_apply_mk {n : ℕ} (ω : relativeCochains R M
 
 end Relative
 
-/-! ### The relative complex of a pair `(𝔤, K)` -/
+/-! # The relative complex of a pair $`(\mathfrak{g}, K)` -/
 
 section Equivariant
 
 variable (R M) {K : Type*} (Ad : K → L →ₗ⁅R⁆ L) (ρ : K → M →ₗ[R] M) (H : LieSubalgebra R L)
 
-/-- The `K`-equivariant `(L, H)`-relative `n`-cochains, for a family of Lie algebra morphisms
-`Ad k : L → L` and linear maps `ρ k : M → M` indexed by `k : K`: the relative cochains of `(L, H)`
-with `ω (Ad k ∘ v) = ρ k (ω v)`. For a group `K` acting on `L` by Lie algebra automorphisms and on
-`M` compatibly, when `H` is `Ad(K)`-stable, these are `Hom_K(⋀ⁿ(L/H), M)` with `H`-invariance
-imposed, and when moreover `H` is the Lie algebra of a Lie group `K` acting on a `(L, K)`-module
-`M`, they are the relative `n`-cochains of the pair `(L, K)`. -/
+/-- The {lean}`K`-equivariant $`(L, H)`-relative {lean}`n`-cochains, for a family of Lie algebra
+morphisms $`\operatorname{Ad} k : L \to L` and linear maps $`\rho k : M \to M` indexed by $`k : K`:
+the relative cochains of $`(L, H)` with $`\omega(\operatorname{Ad} k \circ v) = \rho k(\omega(v))`.
+For a group {lean}`K` acting on {lean}`L` by Lie algebra automorphisms and on {lean}`M` compatibly,
+when {lean}`H` is $`\operatorname{Ad}(K)`-stable, these are
+$`\operatorname{Hom}_K(\textstyle\bigwedge^n(L/H), M)` with {lean}`H`-invariance imposed, and when
+moreover {lean}`H` is the Lie algebra of a Lie group {lean}`K` acting on a $`(L, K)`-module
+{lean}`M`, they are the relative {lean}`n`-cochains of the pair $`(L, K)`. -/
 def equivariantRelativeCochains (n : ℕ) : Submodule R (L [⋀^Fin n]→ₗ[R] M) :=
   relativeCochains R M H n ⊓
     { carrier := {ω | ∀ (k : K) (v : Fin n → L), ω (fun i ↦ Ad k (v i)) = ρ k (ω v)}
@@ -501,8 +530,8 @@ theorem equivariantRelativeCochains_of_isEmpty [IsEmpty K] (n : ℕ) :
     equivariantRelativeCochains R M Ad ρ H n = relativeCochains R M H n :=
   inf_eq_left.mpr fun _ _ k ↦ isEmptyElim k
 
-/-- **The differential preserves `K`-equivariant relative cochains**, when each `ρ k` intertwines
-the action of `x` on `M` with that of `Ad k x`. -/
+/-- *The differential preserves {lean}`K`-equivariant relative cochains*, when each $`\rho k`
+intertwines the action of $`x` on {lean}`M` with that of $`\operatorname{Ad} k(x)`. -/
 theorem d_mem_equivariantRelativeCochains (hρ : ∀ k x m, ρ k ⁅x, m⁆ = ⁅Ad k x, ρ k m⁆) {n : ℕ}
     {ω : L [⋀^Fin n]→ₗ[R] M} (hω : ω ∈ equivariantRelativeCochains R M Ad ρ H n) :
     d R L M n ω ∈ equivariantRelativeCochains R M Ad ρ H (n + 1) := by
@@ -514,19 +543,20 @@ theorem d_mem_equivariantRelativeCochains (hρ : ∀ k x m, ρ k ⁅x, m⁆ = �
 
 variable (R M Ad ρ H)
 
-/-- The complex of `K`-equivariant `(L, H)`-relative cochains. When `K` is a group acting on `L`
-by Lie algebra automorphisms, `H` is `Ad(K)`-stable and is the Lie algebra of a Lie group `K`, and
-`M` is an `(L, K)`-module, this is the relative Chevalley–Eilenberg complex `C^•(L, K; M)` of the
-pair `(L, K)`. -/
+/-- The complex of {lean}`K`-equivariant $`(L, H)`-relative cochains. When {lean}`K` is a group
+acting on {lean}`L` by Lie algebra automorphisms, {lean}`H` is $`\operatorname{Ad}(K)`-stable and is
+the Lie algebra of a Lie group {lean}`K`, and {lean}`M` is an $`(L, K)`-module, this is the relative
+Chevalley–Eilenberg complex $`C^\bullet(L, K; M)` of the pair $`(L, K)`. -/
 noncomputable abbrev equivariantRelativeCochainComplex
     (hρ : ∀ k x m, ρ k ⁅x, m⁆ = ⁅Ad k x, ρ k m⁆) : CochainComplex (ModuleCat R) ℕ :=
   cochainSubcomplex (equivariantRelativeCochains R M Ad ρ H) fun _ _ ↦
     d_mem_equivariantRelativeCochains hρ
 
-/-- The `n`-th cohomology of the complex of `K`-equivariant `(L, H)`-relative cochains. When `K`
-is a group acting on `L` by Lie algebra automorphisms, `H` is `Ad(K)`-stable and is the Lie
-algebra of a Lie group `K`, and `M` is an `(L, K)`-module, this is the relative Lie algebra
-cohomology `H^n(L, K; M)` of the pair `(L, K)`. -/
+/-- The {lean}`n`-th cohomology of the complex of {lean}`K`-equivariant $`(L, H)`-relative cochains.
+When {lean}`K` is a group acting on {lean}`L` by Lie algebra automorphisms, {lean}`H` is
+$`\operatorname{Ad}(K)`-stable and is the Lie algebra of a Lie group {lean}`K`, and {lean}`M` is an
+$`(L, K)`-module, this is the relative Lie algebra cohomology $`H^n(L, K; M)` of the pair $`(L, K)`.
+-/
 noncomputable abbrev equivariantRelativeCohomology
     (hρ : ∀ k x m, ρ k ⁅x, m⁆ = ⁅Ad k x, ρ k m⁆) (n : ℕ) : ModuleCat R :=
   (equivariantRelativeCochainComplex R M Ad ρ H hρ).homology n

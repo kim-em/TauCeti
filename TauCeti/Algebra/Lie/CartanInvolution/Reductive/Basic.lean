@@ -25,8 +25,8 @@ and its restriction $`\theta|_{[L, L]}` to $`[L, L]` is a Cartan involution.
 
 Over any ordered field $`K`, with no finite-dimensionality assumption on $`L` itself, a reductive
 Cartan involution forces $`[L, L]` to be Killing, finite-dimensional, and semisimple, forces $`L` to
-be reductive (`HasCentralRadical K L`), and splits $`L = Z(L) \oplus [L, L]` (every derivation of
-the finite-dimensional Killing algebra $`[L, L]` is inner). Conversely, whenever
+be reductive ({name}`LieAlgebra.HasCentralRadical`), and splits $`L = Z(L) \oplus [L, L]` (every
+derivation of the finite-dimensional Killing algebra $`[L, L]` is inner). Conversely, whenever
 $`L = Z(L) \oplus [L, L]`, any involutive automorphism of $`Z(L)` and any Cartan involution of
 $`[L, L]` extend uniquely via {name}`LieEquiv.ofIsCompl` to a reductive Cartan involution of $`L`.
 

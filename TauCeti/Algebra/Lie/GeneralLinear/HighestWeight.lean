@@ -12,116 +12,130 @@ public import Mathlib.Combinatorics.Young.YoungDiagram
 public import Mathlib.Data.Rat.Cast.Defs
 import TauCeti.Algebra.Lie.GeneralLinear.Basic
 import TauCeti.Algebra.Lie.Weights.Central
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Dominant weights and highest weight vectors for `gl n`
+# Dominant weights and highest weight vectors for $`\operatorname{gl}(n)`
 
-Weights of `gl n R` for the diagonal Cartan subalgebra are tuples `μ : n → R`
-(`TauCeti.glWeightEquiv`). This file adds the two predicates that highest weight theory for
-`gl n` is stated against, both in the matrix unit positive system of
-`TauCeti/Algebra/Lie/GeneralLinear/Borel.lean`.
+Weights of $`\operatorname{gl}(n, R)` for the diagonal Cartan subalgebra are tuples $`\mu : n \to R`
+({name}`TauCeti.glWeightEquiv`). This file adds the two predicates that highest weight theory for
+$`\operatorname{gl}(n)` is stated against, both in the matrix unit positive system of
+{module}`TauCeti.Algebra.Lie.GeneralLinear.Borel`.
 
-The first is **dominance**. For `gl n` it is a condition on *differences*, not on the entries
-themselves: a tuple `μ : Fin n → R` over a ring of characteristic zero is dominant integral when
-each consecutive difference `μ i - μ (i+1)` is a natural number — characteristic zero is what makes
-"is a natural number" a real condition, since over `ZMod p` every element is a natural number cast
-and every tuple would qualify. The entries are unconstrained, and that slack is exactly the
-central direction: adding a constant tuple `c · (1, …, 1)` — the weight of the centre of `gl n` —
-preserves dominance for every `c : R`. The staircase `(N - 1/2, N - 3/2, …, 1/2)` over `ℚ` is
+The first is *dominance*. For $`\operatorname{gl}(n)` it is a condition on _differences_, not on the
+entries themselves: a tuple $`\mu` of type {forward_lean}`Fin n → R` over a ring of characteristic
+zero is dominant integral when each consecutive difference $`\mu i - \mu (i+1)` is a natural number
+— characteristic zero is what makes "is a natural number" a real condition, since over
+{forward_lean}`ZMod p` every element is a natural number cast and every tuple would qualify. The
+entries are unconstrained, and that slack is exactly the central direction: adding a constant tuple
+$`c \cdot (1, \ldots, 1)` — the weight of the centre of $`\operatorname{gl}(n)` — preserves
+dominance for every $`c : R`. The staircase $`(N - 1/2, N - 3/2, \ldots, 1/2)` over $`\mathbb{Q}` is
 dominant with no integer entry at all, which is what makes the slack visible, and the weakly
-decreasing *integer* tuples sit inside the dominant ones as the weights of the rational
+decreasing _integer_ tuples sit inside the dominant ones as the weights of the rational
 representations of the group.
 
-The second is being a **highest weight vector** of weight `μ`: a nonzero vector which the diagonal
-matrix units `Eᵢᵢ` scale by `μ i` and which the raising matrix units `Eᵢⱼ`, `i < j`, annihilate.
-Those two families are coordinates for the diagonal Cartan subalgebra and generators of the
-positive nilpotent subalgebra `𝔫⁺` of strictly upper triangular matrices — which is a Lie ideal of
-the standard Borel subalgebra, not of `gl n` itself — so the elementwise conditions are equivalent
-to the two coordinate-free ones: the whole Cartan acts by the weight `TauCeti.glWeightEquiv R n μ`,
-and the whole of `𝔫⁺` annihilates (`TauCeti.isGlHighestWeightVector_iff_forall_mem`).
+The second is being a *highest weight vector* of weight $`\mu`: a nonzero vector which the diagonal
+matrix units $`E_{ii}` scale by $`\mu i` and which the raising matrix units $`E_{ij}`, $`i < j`,
+annihilate. Those two families are coordinates for the diagonal Cartan subalgebra and generators of
+the positive nilpotent subalgebra $`\mathfrak{n}^+` of strictly upper triangular matrices — which is
+a Lie ideal of the standard Borel subalgebra, not of $`\operatorname{gl}(n)` itself — so the
+elementwise conditions are equivalent to the two coordinate-free ones: the whole Cartan acts by the
+weight that {name}`TauCeti.glWeightEquiv` attaches to $`\mu`, and the whole of $`\mathfrak{n}^+`
+annihilates ({forward}`TauCeti.isGlHighestWeightVector_iff_forall_mem`).
 
 ## Main definitions
 
-* `TauCeti.IsGlDominantIntegral μ`: the consecutive differences of `μ : Fin n → R` are natural
-  numbers, for `R` of characteristic zero.
-* `TauCeti.glStaircase N`: the staircase tuple `(N - 1/2, N - 3/2, …, 1/2) : Fin N → ℚ`.
-* `TauCeti.glHalfStaircase F N`: the formula `N - 1/2 - i` over any field; when two is
-  invertible, this is the same half-shifted staircase.
-* `Fin.natCast_rev_add_one_div_two_eq_glHalfStaircase`: the reverse finite index, cast to
+* {forward}`TauCeti.IsGlDominantIntegral` $`\mu`: the consecutive differences of
+  $`\mu : \operatorname{Fin}(n) \to R` are natural numbers, for $`R` of characteristic zero.
+* {forward_lean}`TauCeti.glStaircase N`: the staircase tuple
+  $`(N - 1/2, N - 3/2, \ldots, 1/2) : \operatorname{Fin}(N) \to \mathbb{Q}`.
+* {forward}`TauCeti.glHalfStaircase` for a field $`F` and $`N`: the formula $`N - 1/2 - i` over any
+  field; when two is invertible, this is the same half-shifted staircase.
+* {forward}`Fin.natCast_rev_add_one_div_two_eq_glHalfStaircase`: the reverse finite index, cast to
   a field and shifted by one half, is the corresponding half-staircase entry.
-* `TauCeti.IsGlHighestWeightVector μ v`: `v` is nonzero, the diagonal matrix unit `Eᵢᵢ` acts on it
-  by `μ i`, and every raising matrix unit `Eᵢⱼ` with `i < j` annihilates it.
+* {forward}`TauCeti.IsGlHighestWeightVector` $`\mu` $`v`: $`v` is nonzero, the diagonal matrix
+  unit $`E_{ii}` acts on it by $`\mu i`, and every raising matrix unit $`E_{ij}` with $`i < j`
+  annihilates it.
 
 ## Main results
 
-* `TauCeti.IsGlDominantIntegral.exists_natCast_sub_of_le`: dominance propagates from consecutive
-  indices to all pairs, `μ i - μ j ∈ ℕ` whenever `i ≤ j`, and
-  `TauCeti.isGlDominantIntegral_iff_forall_le` records the two forms as equivalent.
-* `TauCeti.isGlDominantIntegral_intCast`: an antitone integer tuple is dominant — the weights of
-  the group level sit inside the dominant ones.
-* `TauCeti.isGlDominantIntegral_rowLen`: the row-length vector of a Young diagram is dominant.
-* `TauCeti.IsGlDominantIntegral.add_const`: dominance is invariant under the central direction, and
-  `TauCeti.IsGlDominantIntegral.exists_antitone_natCast_add_const` is the converse decomposition:
-  every dominant weight is an antitone tuple of natural numbers translated along that direction.
-  `TauCeti.IsGlDominantIntegral.antitone_of_eq_natCast_add_const` recovers antitonicity when that
-  translated tuple is prescribed.
-* `TauCeti.isGlDominantIntegral_glStaircase` and `TauCeti.glStaircase_ne_intCast`: the staircase is
-  dominant and no entry of it is an integer, so dominance genuinely does not force integrality.
-* `TauCeti.isGlDominantIntegral_glHalfStaircase`: the field-valued half-staircase is dominant in
-  characteristic zero.
-* `TauCeti.sum_glStaircase`: the sum of the staircase entries after mapping to a
+* {forward}`TauCeti.IsGlDominantIntegral.exists_natCast_sub_of_le`: dominance propagates from
+  consecutive indices to all pairs, $`\mu i - \mu j \in \mathbb{N}` whenever $`i \le j`, and
+  {forward}`TauCeti.isGlDominantIntegral_iff_forall_le` records the two forms as equivalent.
+* {forward}`TauCeti.isGlDominantIntegral_intCast`: an antitone integer tuple is dominant — the
+  weights of the group level sit inside the dominant ones.
+* {forward}`TauCeti.isGlDominantIntegral_rowLen`: the row-length vector of a Young diagram is
+  dominant.
+* {forward}`TauCeti.IsGlDominantIntegral.add_const`: dominance is invariant under the central
+  direction, and {forward}`TauCeti.IsGlDominantIntegral.exists_antitone_natCast_add_const` is the
+  converse decomposition: every dominant weight is an antitone tuple of natural numbers translated
+  along that direction. {forward}`TauCeti.IsGlDominantIntegral.antitone_of_eq_natCast_add_const`
+  recovers antitonicity when that translated tuple is prescribed.
+* {forward}`TauCeti.isGlDominantIntegral_glStaircase` and {forward}`TauCeti.glStaircase_ne_intCast`:
+  the staircase is dominant and no entry of it is an integer, so dominance genuinely does not force
+  integrality.
+* {forward}`TauCeti.isGlDominantIntegral_glHalfStaircase`: the field-valued half-staircase is
+  dominant in characteristic zero.
+* {forward}`TauCeti.sum_glStaircase`: the sum of the staircase entries after mapping to a
   characteristic-zero field.
-* `TauCeti.sum_glHalfStaircase`: the corresponding sum over any field in which two is
+* {forward}`TauCeti.sum_glHalfStaircase`: the corresponding sum over any field in which two is
   invertible.
-* `TauCeti.IsGlHighestWeightVector.lie_eq_glWeightEquiv_smul` and
-  `TauCeti.IsGlHighestWeightVector.lie_eq_zero_of_mem_strictUpperTriangular`: the whole diagonal
-  Cartan subalgebra acts by the weight, and the whole positive nilpotent subalgebra `𝔫⁺`
-  annihilates.
-* `TauCeti.isGlHighestWeightVector_iff_forall_mem`: those two conditions characterise a highest
-  weight vector, so the elementwise definition loses nothing.
-* `TauCeti.IsGlHighestWeightVector.weight_eq`: a vector is a highest weight vector for at most one
+* {forward}`TauCeti.IsGlHighestWeightVector.lie_eq_glWeightEquiv_smul` and
+  {forward}`TauCeti.IsGlHighestWeightVector.lie_eq_zero_of_mem_strictUpperTriangular`: the whole
+  diagonal Cartan subalgebra acts by the weight, and the whole positive nilpotent subalgebra
+  $`\mathfrak{n}^+` annihilates.
+* {forward}`TauCeti.isGlHighestWeightVector_iff_forall_mem`: those two conditions characterise a
+  highest weight vector, so the elementwise definition loses nothing.
+* {forward}`TauCeti.IsGlHighestWeightVector.weight_eq`: a vector is a highest weight vector for at
+  most one weight.
+* {forward}`TauCeti.IsGlHighestWeightVector.map` and
+  {forward}`TauCeti.IsGlHighestWeightVector.congr`: highest weight vectors transport along module
+  morphisms that preserve nonzeroness, in particular equivalences.
+* {forward}`TauCeti.isGlHighestWeightVector_coe_iff`: a vector of a Lie submodule is a highest
+  weight vector of that submodule exactly when it is one of the ambient module.
+* {forward}`TauCeti.forall_one_lie_eq_sum_smul_of_isGlHighestWeightVector`: on an irreducible module
+  carrying a highest weight vector, the identity matrix acts by the sum of the entries of that
   weight.
-* `TauCeti.IsGlHighestWeightVector.map` and `TauCeti.IsGlHighestWeightVector.congr`: highest weight
-  vectors transport along module morphisms that preserve nonzeroness, in particular equivalences.
-* `TauCeti.isGlHighestWeightVector_coe_iff`: a vector of a Lie submodule is a highest weight vector
-  of that submodule exactly when it is one of the ambient module.
-* `TauCeti.forall_one_lie_eq_sum_smul_of_isGlHighestWeightVector`: on an irreducible module carrying
-  a highest weight vector, the identity matrix acts by the sum of the entries of that weight.
-* `TauCeti.isGlHighestWeightVector_single_bot_top`: the highest root vector `E_{⊥⊤}` is a highest
-  weight vector of the adjoint module, of weight `ε_⊥ - ε_⊤`, so the predicate is not vacuous.
+* {forward}`TauCeti.isGlHighestWeightVector_single_bot_top`: the highest root vector $`E_{\bot\top}`
+  is a highest weight vector of the adjoint module, of weight
+  $`\varepsilon_\bot - \varepsilon_\top`, so the predicate is not vacuous.
 
 ## Implementation notes
 
 Both predicates are stated as conjunctions rather than as structures, so that they are
-definitionally the classical conditions; because the bodies are not exposed, the
-`Iff` restatements `TauCeti.isGlDominantIntegral_iff` and
-`TauCeti.isGlHighestWeightVector_iff` are how they are introduced and eliminated downstream, with
-`TauCeti.IsGlHighestWeightVector.ne_zero`,
-`TauCeti.IsGlHighestWeightVector.lie_single_self_eq_smul` and
-`TauCeti.IsGlHighestWeightVector.lie_single_eq_zero` as the projections.
+definitionally the classical conditions; because the bodies are not exposed, the {name}`Iff`
+restatements {forward}`TauCeti.isGlDominantIntegral_iff` and
+{forward}`TauCeti.isGlHighestWeightVector_iff` are how they are introduced and eliminated
+downstream, with {forward}`TauCeti.IsGlHighestWeightVector.ne_zero`,
+{forward}`TauCeti.IsGlHighestWeightVector.lie_single_self_eq_smul` and
+{forward}`TauCeti.IsGlHighestWeightVector.lie_single_eq_zero` as the projections.
 
-Dominance is stated for `Fin n`, since "consecutive" refers to the successor on the indices, while
-the highest weight condition needs only a linearly ordered index type and is stated for one, as
-`TauCeti.strictUpperTriangular` is. Neither needs a field or an algebraically closed field, so both
-are over a commutative ring and the field case is the instance `R = K`; dominance
-additionally asks for `CharZero R`, because "the difference is a natural number" is a condition on
-`R` only when the cast `ℕ → R` is injective — in characteristic `p` every element of `ZMod p` is
-such a cast and the predicate would be satisfied by every tuple. That hypothesis is used in the
-definition itself, through the injective `Nat.castEmbedding` rather than the bare `Nat.cast`, so
-that no shape of the predicate can drift away from it; `TauCeti.isGlDominantIntegral_iff` puts the
-condition back in the plain form `∃ k : ℕ, μ i - μ j = k`. The two statements that read a scalar
+Dominance is stated for {forward_lean}`Fin n`, since "consecutive" refers to the successor on the
+indices, while the highest weight condition needs only a linearly ordered index type and is stated
+for one, as {name}`TauCeti.strictUpperTriangular` is. Neither needs a field or an algebraically
+closed field, so both are over a commutative ring and the field case is the instance $`R = K`;
+dominance additionally asks for {name}`CharZero` of $`R`, because "the difference is a natural
+number" is a condition on $`R` only when the cast $`\mathbb{N} \to R` is injective — in
+characteristic $`p` every element of {forward_lean}`ZMod p` is such a cast and the predicate would
+be satisfied by every tuple. That hypothesis is used in the definition itself, through the injective
+{name}`Nat.castEmbedding` rather than the bare {name}`Nat.cast`, so that no shape of the predicate
+can drift away from it; {forward}`TauCeti.isGlDominantIntegral_iff` puts the condition back in the
+plain form $`\exists k \in \mathbb{N},\ \mu(i) - \mu(j) = k`. The two statements that read a scalar
 back off a vector — uniqueness of the weight, and that rescaling preserves the predicate — are the
-ones needing more, namely the hypotheses `IsCancelMulZero R` and `Module.IsTorsionFree R M` of
-Mathlib's `smul_left_injective`, without which a torsion vector could carry several weights at
-once.
+ones needing more, namely the hypotheses {name}`IsCancelMulZero` for $`R` and
+{name}`Module.IsTorsionFree` for $`M` over $`R` of Mathlib's {name}`smul_left_injective`, without
+which a torsion vector could carry several weights at once.
 
-As in `TauCeti/Algebra/Lie/GeneralLinear/Basic.lean`, `LieRing.ofAssociativeRing` is a local
-instance, Mathlib not registering it globally; the Lie module hypotheses on `M` are stated against
-it, so a downstream file must install it too before mentioning `IsGlHighestWeightVector`.
+As in {module}`TauCeti.Algebra.Lie.GeneralLinear.Basic`, {name}`LieRing.ofAssociativeRing` is a
+local instance, Mathlib not registering it globally; the Lie module hypotheses on $`M` are stated
+against it, so a downstream file must install it too before mentioning
+{forward (full := TauCeti.IsGlHighestWeightVector)}`IsGlHighestWeightVector`.
 
 ## References
 
-* W. Fulton, J. Harris, *Representation Theory: A First Course*, Springer GTM 129 (1991), §15.
+* W. Fulton, J. Harris, _Representation Theory: A First Course_, Springer GTM 129 (1991), §15.
 -/
 
 public section
@@ -132,32 +146,33 @@ open Matrix
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-! ### Dominant integral weights of `gl n` -/
+/-! ### Dominant integral weights of $`\operatorname{gl}(n)` -/
 
 section Dominant
 
 variable {R : Type*} [CommRing R] [CharZero R] {n : ℕ}
 
-/-- A tuple `μ : Fin n → R` is **dominant integral** for `gl n` when each consecutive difference
-`μ i - μ j`, `j` the successor of `i`, is a natural number.
+/-- A tuple $`\mu` of type {forward_lean}`Fin n → R` is *dominant integral* for
+$`\operatorname{gl}(n)` when each consecutive difference $`\mu i - \mu j`, $`j` the successor of
+$`i`, is a natural number.
 
 The scalars are required to have characteristic zero: that is what makes the condition say what it
-reads as. In characteristic `p` the cast `ℕ → R` is not injective — over `ZMod p` every element is
-the cast of a natural number — so every tuple would be dominant and the notion would be vacuous.
-Accordingly the cast is spelled through `Nat.castEmbedding`, which is `Nat.cast` bundled with its
-injectivity, so that the hypothesis is used by the statement itself;
-`TauCeti.isGlDominantIntegral_iff` restates the condition with the plain cast and is how the
-predicate is introduced and eliminated.
+reads as. In characteristic $`p` the cast $`\mathbb{N} \to R` is not injective — over
+{forward_lean}`ZMod p` every element is the cast of a natural number — so every tuple would be
+dominant and the notion would be vacuous. Accordingly the cast is spelled through
+{name}`Nat.castEmbedding`, which is {name}`Nat.cast` bundled with its injectivity, so that the
+hypothesis is used by the statement itself; {forward}`TauCeti.isGlDominantIntegral_iff` restates the
+condition with the plain cast and is how the predicate is introduced and eliminated.
 
 The entries themselves are unconstrained: dominance is a condition on differences only, so it is
-invariant under the central direction `μ ↦ μ + c · (1, …, 1)`
-(`TauCeti.IsGlDominantIntegral.add_const`) and does not force integrality
-(`TauCeti.glStaircase_ne_intCast`). -/
+invariant under the central direction $`\mu \mapsto \mu + c \cdot (1, \ldots, 1)`
+({forward}`TauCeti.IsGlDominantIntegral.add_const`) and does not force integrality
+({forward}`TauCeti.glStaircase_ne_intCast`). -/
 def IsGlDominantIntegral (mu : Fin n → R) : Prop :=
   ∀ i j : Fin n, (i : ℕ) + 1 = (j : ℕ) → ∃ k : ℕ, mu i - mu j = Nat.castEmbedding k
 
-/-- `TauCeti.IsGlDominantIntegral` unfolded. The predicate is not exposed, so this is how it is
-introduced and eliminated outside this file. -/
+/-- {name}`TauCeti.IsGlDominantIntegral` unfolded. The predicate is not exposed, so this is how it
+is introduced and eliminated outside this file. -/
 theorem isGlDominantIntegral_iff {mu : Fin n → R} :
     IsGlDominantIntegral mu ↔
       ∀ i j : Fin n, (i : ℕ) + 1 = (j : ℕ) → ∃ k : ℕ, mu i - mu j = (k : R) :=
@@ -165,8 +180,9 @@ theorem isGlDominantIntegral_iff {mu : Fin n → R} :
 
 variable {mu nu : Fin n → R}
 
-/-- **Dominance propagates along a chain of consecutive steps**: if `i` is `d` steps below `j` then
-`μ i - μ j` is a natural number, by adding up the `d` consecutive differences. -/
+/-- *Dominance propagates along a chain of consecutive steps*: if {lean}`i` is {lean}`d` steps below
+{lean}`j` then $`\mu i - \mu j` is a natural number, by adding up the {lean}`d` consecutive
+differences. -/
 theorem IsGlDominantIntegral.exists_natCast_sub_of_add_eq (h : IsGlDominantIntegral mu) :
     ∀ (d : ℕ) (i j : Fin n), (i : ℕ) + d = (j : ℕ) → ∃ k : ℕ, mu i - mu j = (k : R) := by
   rw [isGlDominantIntegral_iff] at h
@@ -183,8 +199,8 @@ theorem IsGlDominantIntegral.exists_natCast_sub_of_add_eq (h : IsGlDominantInteg
     obtain ⟨k₂, hk₂⟩ := ih ⟨(i : ℕ) + 1, hlt⟩ j (by simpa using by omega)
     exact ⟨k₁ + k₂, by push_cast [← hk₁, ← hk₂]; ring⟩
 
-/-- **Dominance is a condition on all differences, not just the consecutive ones**: for a dominant
-`μ` and `i ≤ j`, the difference `μ i - μ j` is a natural number. -/
+/-- *Dominance is a condition on all differences, not just the consecutive ones*: for a dominant
+$`\mu` and $`i \le j`, the difference $`\mu i - \mu j` is a natural number. -/
 theorem IsGlDominantIntegral.exists_natCast_sub_of_le (h : IsGlDominantIntegral mu) {i j : Fin n}
     (hij : i ≤ j) : ∃ k : ℕ, mu i - mu j = (k : R) := by
   rw [Fin.le_def] at hij
@@ -197,7 +213,8 @@ theorem isGlDominantIntegral_iff_forall_le :
   ⟨fun h _ _ hij => h.exists_natCast_sub_of_le hij,
     fun h i j hij => h i j (Fin.le_def.mpr (by omega))⟩
 
-/-- A constant tuple is dominant: this is the weight by which the centre of `gl n` acts. -/
+/-- A constant tuple is dominant: this is the weight by which the centre of $`\operatorname{gl}(n)`
+acts. -/
 theorem isGlDominantIntegral_const (c : R) : IsGlDominantIntegral (fun _ : Fin n => c) :=
   fun _ _ _ => ⟨0, by simp⟩
 
@@ -210,16 +227,16 @@ theorem IsGlDominantIntegral.add (h : IsGlDominantIntegral mu) (h' : IsGlDominan
   obtain ⟨k₂, hk₂⟩ := h' i j hij
   exact ⟨k₁ + k₂, by simp only [Pi.add_apply]; push_cast [← hk₁, ← hk₂]; ring⟩
 
-/-- **Dominance is invariant under the central direction.** Adding the constant tuple
-`c · (1, …, 1)` — the weight of the centre of `gl n`, which is invisible to the differences — takes
-dominant weights to dominant weights. -/
+/-- *Dominance is invariant under the central direction.* Adding the constant tuple
+$`c \cdot (1, \ldots, 1)` — the weight of the centre of $`\operatorname{gl}(n)`, which is invisible
+to the differences — takes dominant weights to dominant weights. -/
 theorem IsGlDominantIntegral.add_const (h : IsGlDominantIntegral mu) (c : R) :
     IsGlDominantIntegral (fun i => mu i + c) :=
   h.add (isGlDominantIntegral_const c)
 
-/-- **The integral points.** An antitone tuple of integers is dominant: the weakly decreasing
-integer tuples that index the rational representations of the group `GL n` sit inside the dominant
-weights of `gl n`, the extra directions being the non-integral ones. -/
+/-- *The integral points.* An antitone tuple of integers is dominant: the weakly decreasing integer
+tuples that index the rational representations of the group $`\operatorname{GL} n` sit inside the
+dominant weights of $`\operatorname{gl}(n)`, the extra directions being the non-integral ones. -/
 theorem isGlDominantIntegral_intCast {a : Fin n → ℤ} (ha : Antitone a) :
     IsGlDominantIntegral (fun i => (a i : R)) := by
   rw [isGlDominantIntegral_iff]
@@ -235,11 +252,12 @@ theorem isGlDominantIntegral_rowLen (μ : YoungDiagram) :
   isGlDominantIntegral_iff.mpr fun i j hij =>
     ⟨μ.rowLen i - μ.rowLen j, by rw [Nat.cast_sub (μ.rowLen_anti _ _ (by omega))]⟩
 
-/-- **A dominant weight is a tuple of natural numbers translated along the central direction**, the
-converse of `TauCeti.isGlDominantIntegral_intCast` and `TauCeti.IsGlDominantIntegral.add_const`
-together. Subtracting the last entry `c` of a dominant `μ` leaves the differences `μ i - c`, which
-dominance makes natural numbers, and those decrease weakly because the differences `μ i - μ j`
-along the order are natural numbers too. -/
+/-- *A dominant weight is a tuple of natural numbers translated along the central direction*, the
+converse of {name}`TauCeti.isGlDominantIntegral_intCast` and
+{name}`TauCeti.IsGlDominantIntegral.add_const` together. Subtracting the last entry $`c` of a
+dominant $`\mu` leaves the differences $`\mu i - c`, which dominance makes natural numbers, and
+those decrease weakly because the differences $`\mu i - \mu j` along the order are natural numbers
+too. -/
 theorem IsGlDominantIntegral.exists_antitone_natCast_add_const (hmu : IsGlDominantIntegral mu) :
     ∃ (a : Fin n → ℕ) (c : R), Antitone a ∧ mu = fun i => (a i : R) + c := by
   obtain _ | m := n
@@ -258,7 +276,7 @@ theorem IsGlDominantIntegral.exists_antitone_natCast_add_const (hmu : IsGlDomina
 
 /-- If a dominant integral weight is already expressed as a common translate of a natural tuple,
 that tuple is antitone. This is the prescribed-tuple counterpart to
-`TauCeti.IsGlDominantIntegral.exists_antitone_natCast_add_const`. -/
+{name}`TauCeti.IsGlDominantIntegral.exists_antitone_natCast_add_const`. -/
 theorem IsGlDominantIntegral.antitone_of_eq_natCast_add_const
     (hmu : IsGlDominantIntegral mu) {a : Fin n → ℕ} {c : R}
     (h : mu = fun i => (a i : R) + c) : Antitone a := by
@@ -280,8 +298,8 @@ dominant. -/
 theorem isGlDominantIntegral_of_le_one (hn : n ≤ 1) (mu : Fin n → R) : IsGlDominantIntegral mu :=
   fun _ j hij => absurd (j.isLt) (by omega)
 
-/-- **Dominance in rank two**: `(μ₀, μ₁)` is dominant integral exactly when `μ₀ - μ₁` is a natural
-number. -/
+/-- *Dominance in rank two*: $`(\mu_0, \mu_1)` is dominant integral exactly when $`\mu_0 - \mu_1` is
+a natural number. -/
 theorem isGlDominantIntegral_fin_two_iff {mu : Fin 2 → R} :
     IsGlDominantIntegral mu ↔ ∃ n : ℕ, mu 0 - mu 1 = n := by
   refine ⟨fun h => isGlDominantIntegral_iff.mp h 0 1 rfl, fun h => ?_⟩
@@ -292,21 +310,23 @@ theorem isGlDominantIntegral_fin_two_iff {mu : Fin 2 → R} :
 
 /-! ### The staircase weight -/
 
-/-- The **staircase** weight `(N - 1/2, N - 3/2, …, 1/2) : Fin N → ℚ`, the standard witness that
-dominance for `gl n` does not force the entries to be integers: it is dominant
-(`TauCeti.isGlDominantIntegral_glStaircase`) and none of its entries is an integer
-(`TauCeti.glStaircase_ne_intCast`). Its consecutive differences are all `1`, so it is the half-shift
-of the integral weight `(N - 1, N - 2, …, 0)` by the central direction `1/2 · (1, …, 1)`. -/
+/-- The *staircase* weight
+$`(N - 1/2, N - 3/2, \ldots, 1/2) : \operatorname{Fin}(N) \to \mathbb{Q}`, the standard witness that
+dominance for $`\operatorname{gl}(n)` does not force the entries to be integers: it is dominant
+({forward}`TauCeti.isGlDominantIntegral_glStaircase`) and none of its entries is an integer
+({forward}`TauCeti.glStaircase_ne_intCast`). Its consecutive differences are all $`1`, so it is the
+half-shift of the integral weight $`(N - 1, N - 2, \ldots, 0)` by the central direction
+$`1/2 \cdot (1, \ldots, 1)`. -/
 def glStaircase (N : ℕ) : Fin N → ℚ := fun i => (N : ℚ) - 1 / 2 - (i : ℕ)
 
 @[simp]
 theorem glStaircase_apply (N : ℕ) (i : Fin N) :
     glStaircase N i = (N : ℚ) - 1 / 2 - (i : ℕ) := (rfl)
 
-/-- The formula `N - 1/2 - i` over a field. When two is invertible, this is the half-shifted
-staircase weight `(N - 1/2, N - 3/2, …, 1/2)`. Unlike `TauCeti.glStaircase`, this definition does
-not require a map from the rationals, so it remains available in positive characteristic whenever
-two is invertible. -/
+/-- The formula $`N - 1/2 - i` over a field. When two is invertible, this is the half-shifted
+staircase weight $`(N - 1/2, N - 3/2, \ldots, 1/2)`. Unlike {name}`TauCeti.glStaircase`, this
+definition does not require a map from the rationals, so it remains available in positive
+characteristic whenever two is invertible. -/
 def glHalfStaircase (F : Type*) [Field F] (N : ℕ) : Fin N → F :=
   fun i => (N : F) - 1 / 2 - (i : ℕ)
 
@@ -344,7 +364,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 section Dominant
 
 /-- The entries of the half-shifted staircase over a field in which two is invertible sum to
-`N² / 2`. -/
+$`N^2 / 2`. -/
 theorem sum_glHalfStaircase {F : Type*} [Field F] [Invertible (2 : F)] (N : ℕ) :
     (∑ i : Fin N, glHalfStaircase F N i) = (N : F) ^ 2 / 2 := by
   obtain _ | N := N
@@ -371,7 +391,7 @@ theorem sum_glHalfStaircase {F : Type*} [Field F] [Invertible (2 : F)] (N : ℕ)
       field_simp [Invertible.ne_zero (2 : F)]
       ring
 
-/-- The entries of the staircase weight sum to `N² / 2` after mapping from `ℚ` to any
+/-- The entries of the staircase weight sum to $`N^2 / 2` after mapping from $`\mathbb{Q}` to any
 characteristic-zero field. -/
 theorem sum_glStaircase {F : Type*} [Field F] [CharZero F] (N : ℕ) :
     (∑ i : Fin N, algebraMap ℚ F (glStaircase N i)) = (N : F) ^ 2 / 2 := by
@@ -383,7 +403,7 @@ theorem sum_glStaircase {F : Type*} [Field F] [CharZero F] (N : ℕ) :
   push_cast
   norm_num
 
-/-- The staircase weight is dominant: its consecutive differences are all `1`. -/
+/-- The staircase weight is dominant: its consecutive differences are all $`1`. -/
 theorem isGlDominantIntegral_glStaircase (N : ℕ) : IsGlDominantIntegral (glStaircase N) := by
   rw [isGlDominantIntegral_iff]
   intro i j hij
@@ -391,7 +411,7 @@ theorem isGlDominantIntegral_glStaircase (N : ℕ) : IsGlDominantIntegral (glSta
   exact ⟨1, by rw [glStaircase_apply, glStaircase_apply, hji]; push_cast; ring⟩
 
 /-- The half-staircase weight over a characteristic-zero field is dominant: as for the rational
-staircase, every consecutive difference is `1`. -/
+staircase, every consecutive difference is $`1`. -/
 theorem isGlDominantIntegral_glHalfStaircase {F : Type*} [Field F] [CharZero F] (N : ℕ) :
     IsGlDominantIntegral (glHalfStaircase F N) := by
   rw [isGlDominantIntegral_iff]
@@ -399,7 +419,7 @@ theorem isGlDominantIntegral_glHalfStaircase {F : Type*} [Field F] [CharZero F] 
   have hji : ((j : ℕ) : F) = ((i : ℕ) : F) + 1 := by exact_mod_cast hij.symm
   exact ⟨1, by rw [glHalfStaircase_apply, glHalfStaircase_apply, hji]; push_cast; ring⟩
 
-/-- Lowering one entry of the half-shifted staircase preserves `gl n` dominance. -/
+/-- Lowering one entry of the half-shifted staircase preserves $`\operatorname{gl}(n)` dominance. -/
 theorem isGlDominantIntegral_glHalfStaircase_sub_single {F : Type*} [Field F] [CharZero F]
     (N : ℕ) (t : Fin N) :
     IsGlDominantIntegral (glHalfStaircase F N - (Pi.single t (1 : F) : Fin N → F)) := by
@@ -415,10 +435,10 @@ theorem isGlDominantIntegral_glHalfStaircase_sub_single {F : Type*} [Field F] [C
   all_goals simp [hi, hj]
   all_goals ring
 
-/-- **No entry of the staircase weight is an integer.** Together with
-`TauCeti.isGlDominantIntegral_glStaircase` this pins the difference between dominance for `gl n`
-and dominance for a semisimple Lie algebra: the entries of a dominant `gl n` weight are free, only
-their differences are constrained. -/
+/-- *No entry of the staircase weight is an integer.* Together with
+{name}`TauCeti.isGlDominantIntegral_glStaircase` this pins the difference between dominance for
+$`\operatorname{gl}(n)` and dominance for a semisimple Lie algebra: the entries of a dominant
+$`\operatorname{gl}(n)` weight are free, only their differences are constrained. -/
 theorem glStaircase_ne_intCast {N : ℕ} (i : Fin N) (m : ℤ) : glStaircase N i ≠ (m : ℚ) := by
   intro h
   rw [glStaircase_apply] at h
@@ -430,7 +450,7 @@ theorem glStaircase_ne_intCast {N : ℕ} (i : Fin N) (m : ℤ) : glStaircase N i
 
 end Dominant
 
-/-! ### Highest weight vectors for `gl n` -/
+/-! ### Highest weight vectors for $`\operatorname{gl}(n)` -/
 
 section Diagonal
 
@@ -460,22 +480,23 @@ variable {R : Type*} [CommRing R] {n : Type*} [DecidableEq n] [Fintype n] [Linea
 variable {M : Type*} [AddCommGroup M] [Module R M] [LieRingModule (Matrix n n R) M]
 variable {mu nu : n → R} {v : M}
 
-/-- A vector `v` of a `gl n R`-module is a **highest weight vector of weight `μ`** for the matrix
-unit positive system when it is nonzero, the diagonal matrix unit `Eᵢᵢ` acts on it by the scalar
-`μ i`, and every raising matrix unit `Eᵢⱼ` with `i < j` annihilates it.
+/-- A vector {lean}`v` of a $`\operatorname{gl}(n, R)`-module is a *highest weight vector of weight
+$`\mu`* for the matrix unit positive system when it is nonzero, the diagonal matrix unit $`E_{ii}`
+acts on it by the scalar $`\mu i`, and every raising matrix unit $`E_{ij}` with $`i < j` annihilates
+it.
 
 The two elementwise families are coordinates for the diagonal Cartan subalgebra and generators of
-the positive nilpotent subalgebra `𝔫⁺` — the nilpotent ideal of the standard Borel subalgebra
-`TauCeti.upperTriangular R n`, not an ideal of `gl n R` — so this says exactly that `v` is a
-`𝔫⁺`-annihilated weight
-vector of weight `TauCeti.glWeightEquiv R n μ`; see
-`TauCeti.isGlHighestWeightVector_iff_forall_mem`. -/
+the positive nilpotent subalgebra $`\mathfrak{n}^+` — the nilpotent ideal of the standard Borel
+subalgebra {lean}`TauCeti.upperTriangular R n`, not an ideal of $`\operatorname{gl}(n, R)` — so this
+says exactly that {lean}`v` is a $`\mathfrak{n}^+`-annihilated weight vector of weight
+{lean}`TauCeti.glWeightEquiv R n mu`; see
+{forward}`TauCeti.isGlHighestWeightVector_iff_forall_mem`. -/
 def IsGlHighestWeightVector (mu : n → R) (v : M) : Prop :=
   v ≠ 0 ∧ (∀ i : n, ⁅(single i i 1 : Matrix n n R), v⁆ = mu i • v) ∧
     ∀ i j : n, i < j → ⁅(single i j 1 : Matrix n n R), v⁆ = 0
 
-/-- `TauCeti.IsGlHighestWeightVector` unfolded. The predicate is not exposed, so this is how it is
-introduced outside this file; the three projections below are its elimination API. -/
+/-- {name}`TauCeti.IsGlHighestWeightVector` unfolded. The predicate is not exposed, so this is how
+it is introduced outside this file; the three projections below are its elimination API. -/
 theorem isGlHighestWeightVector_iff :
     IsGlHighestWeightVector mu v ↔
       v ≠ 0 ∧ (∀ i : n, ⁅(single i i 1 : Matrix n n R), v⁆ = mu i • v) ∧
@@ -487,8 +508,8 @@ namespace IsGlHighestWeightVector
 /-- A highest weight vector is nonzero. -/
 theorem ne_zero (hv : IsGlHighestWeightVector mu v) : v ≠ 0 := hv.1
 
-/-- The diagonal matrix unit `Eᵢᵢ` scales a highest weight vector by the `i`-th entry of its
-weight. -/
+/-- The diagonal matrix unit $`E_{ii}` scales a highest weight vector by the {lean}`i`-th entry of
+its weight. -/
 theorem lie_single_self_eq_smul (hv : IsGlHighestWeightVector mu v) (i : n) :
     ⁅(single i i 1 : Matrix n n R), v⁆ = mu i • v := hv.2.1 i
 
@@ -498,9 +519,9 @@ theorem lie_single_eq_zero (hv : IsGlHighestWeightVector mu v) {i j : n} (hij : 
 
 end IsGlHighestWeightVector
 
-/-- **Transport along a map of `gl n R`-modules.** The two weight conditions transport along any
-map; all that is asked of `f` is that it keep the vector nonzero, which for an injective `f` — an
-equivalence `e`, say — is automatic. -/
+/-- *Transport along a map of $`\operatorname{gl}(n, R)`-modules.* The two weight conditions
+transport along any map; all that is asked of {lean}`f` is that it keep the vector nonzero, which
+for an injective {lean}`f` — an equivalence $`e`, say — is automatic. -/
 theorem IsGlHighestWeightVector.map {M' : Type*} [AddCommGroup M'] [Module R M']
     [LieRingModule (Matrix n n R) M']
     (f : M →ₗ⁅R,Matrix n n R⁆ M') (hf : f v ≠ 0)
@@ -512,14 +533,14 @@ theorem IsGlHighestWeightVector.map {M' : Type*} [AddCommGroup M'] [Module R M']
   · rw [← hmap, hv.lie_single_self_eq_smul, map_smul]
   · rw [← hmap, hv.lie_single_eq_zero hij, map_zero]
 
-/-- **Transport along an equivalence of `gl n R`-modules.** -/
+/-- *Transport along an equivalence of $`\operatorname{gl}(n, R)`-modules.* -/
 theorem IsGlHighestWeightVector.congr {M' : Type*} [AddCommGroup M'] [Module R M']
     [LieRingModule (Matrix n n R) M'] (hv : IsGlHighestWeightVector mu v)
     (e : M ≃ₗ⁅R,Matrix n n R⁆ M') : IsGlHighestWeightVector mu (e v) :=
   hv.map (e : M →ₗ⁅R,Matrix n n R⁆ M') fun h =>
     hv.ne_zero (e.injective (h.trans (map_zero e).symm))
 
-/-- **A vector is a highest weight vector for at most one weight.** The diagonal matrix units read
+/-- *A vector is a highest weight vector for at most one weight.* The diagonal matrix units read
 the weight off the vector, so two weights of the same nonzero vector agree entry by entry. -/
 theorem IsGlHighestWeightVector.weight_eq [IsCancelMulZero R] [Module.IsTorsionFree R M]
     (hv : IsGlHighestWeightVector mu v) (hv' : IsGlHighestWeightVector nu v) : mu = nu := by
@@ -532,8 +553,9 @@ variable [LieModule R (Matrix n n R) M]
 
 namespace IsGlHighestWeightVector
 
-/-- **The whole diagonal Cartan subalgebra acts on a highest weight vector by its weight**, not
-just the diagonal matrix units: `⁅A, v⁆ = (∑ i, μ i · Aᵢᵢ) • v` for every diagonal `A`. -/
+/-- *The whole diagonal Cartan subalgebra acts on a highest weight vector by its weight*, not just
+the diagonal matrix units: $`[A, v] = \left(\sum_i \mu(i) \cdot A_{ii}\right) \cdot v` for every
+diagonal {lean}`A`. -/
 theorem lie_eq_smul_of_mem_diagonalCartan (hv : IsGlHighestWeightVector mu v) {A : Matrix n n R}
     (hA : A ∈ diagonalCartan R n) : ⁅A, v⁆ = (∑ i : n, mu i * A i i) • v := by
   conv_lhs => rw [eq_sum_smul_single_self hA]
@@ -541,16 +563,17 @@ theorem lie_eq_smul_of_mem_diagonalCartan (hv : IsGlHighestWeightVector mu v) {A
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [smul_lie, hv.lie_single_self_eq_smul, smul_smul, mul_comm]
 
-/-- The coordinate-free form of `TauCeti.IsGlHighestWeightVector.lie_eq_smul_of_mem_diagonalCartan`:
-an element of the diagonal Cartan subalgebra acts on a highest weight vector by the value of the
-weight `TauCeti.glWeightEquiv R n μ` on it. -/
+/-- The coordinate-free form of
+{name}`TauCeti.IsGlHighestWeightVector.lie_eq_smul_of_mem_diagonalCartan`: an element of the
+diagonal Cartan subalgebra acts on a highest weight vector by the value of the weight
+{lean}`TauCeti.glWeightEquiv R n mu` on it. -/
 theorem lie_eq_glWeightEquiv_smul (hv : IsGlHighestWeightVector mu v) (A : diagonalCartan R n) :
     ⁅(A : Matrix n n R), v⁆ = glWeightEquiv R n mu A • v := by
   rw [glWeightEquiv_apply]
   exact hv.lie_eq_smul_of_mem_diagonalCartan A.property
 
-/-- **The whole positive nilpotent subalgebra `𝔫⁺` annihilates a highest weight vector**, not just
-the raising matrix units that span it. -/
+/-- *The whole positive nilpotent subalgebra $`\mathfrak{n}^+` annihilates a highest weight vector*,
+not just the raising matrix units that span it. -/
 theorem lie_eq_zero_of_mem_strictUpperTriangular (hv : IsGlHighestWeightVector mu v)
     {A : Matrix n n R} (hA : A ∈ strictUpperTriangular R n) : ⁅A, v⁆ = 0 := by
   conv_lhs => rw [Matrix.matrix_eq_sum_single A]
@@ -566,10 +589,10 @@ theorem lie_eq_zero_of_mem_strictUpperTriangular (hv : IsGlHighestWeightVector m
 
 end IsGlHighestWeightVector
 
-/-- **The subalgebra form of the definition**: a highest weight vector is exactly a nonzero vector
-on which the diagonal Cartan subalgebra acts by the weight `TauCeti.glWeightEquiv R n μ` and which
-the positive nilpotent subalgebra `𝔫⁺` annihilates. The elementwise definition therefore loses
-nothing. -/
+/-- *The subalgebra form of the definition*: a highest weight vector is exactly a nonzero vector on
+which the diagonal Cartan subalgebra acts by the weight {lean}`TauCeti.glWeightEquiv R n mu`
+and which the positive nilpotent subalgebra $`\mathfrak{n}^+` annihilates. The elementwise
+definition therefore loses nothing. -/
 theorem isGlHighestWeightVector_iff_forall_mem :
     IsGlHighestWeightVector mu v ↔ v ≠ 0 ∧
       (∀ A : diagonalCartan R n, ⁅(A : Matrix n n R), v⁆ = glWeightEquiv R n mu A • v) ∧
@@ -583,8 +606,8 @@ theorem isGlHighestWeightVector_iff_forall_mem :
   rwa [glWeightEquiv_apply, hsum] at h
 
 omit [LieModule R (Matrix n n R) M] in
-/-- **A vector of a Lie submodule is a highest weight vector of that submodule exactly when it is
-one of the ambient module**: both defining conditions are read off the ambient bracket. -/
+/-- *A vector of a Lie submodule is a highest weight vector of that submodule exactly when it is
+one of the ambient module*: both defining conditions are read off the ambient bracket. -/
 @[simp]
 theorem isGlHighestWeightVector_coe_iff {P : LieSubmodule R (Matrix n n R) M} {w : P} :
     IsGlHighestWeightVector mu (w : M) ↔ IsGlHighestWeightVector mu w := by
@@ -609,7 +632,7 @@ theorem IsGlHighestWeightVector.smul (hv : IsGlHighestWeightVector mu v) {c : R}
 
 end TorsionFree
 
-/-- **The identity matrix acts by the sum of the highest weight entries** on any irreducible module
+/-- *The identity matrix acts by the sum of the highest weight entries* on any irreducible module
 carrying a highest weight vector. The scalar is read off the highest weight vector rather than
 produced by Schur's lemma, so a commutative ring of scalars is all this needs. -/
 theorem forall_one_lie_eq_sum_smul_of_isGlHighestWeightVector
@@ -631,15 +654,17 @@ section Adjoint
 variable {R : Type*} [CommRing R] [Nontrivial R] {n : Type*} [Fintype n]
   [LinearOrder n] [OrderBot n] [OrderTop n]
 
-/-- **The highest root vector is a highest weight vector**, for the adjoint action of `gl n R` on
-itself: the matrix unit `E_{⊥⊤}` in the corner is nonzero, the diagonal acts on it by
-`ε_⊥ - ε_⊤`, and every raising matrix unit annihilates it, since `E_{ij} E_{⊥⊤}` needs `j = ⊥` and
-`E_{⊥⊤} E_{ij}` needs `i = ⊤`, both impossible for `i < j`.
+/-- *The highest root vector is a highest weight vector*, for the adjoint action of
+$`\operatorname{gl}(n, R)` on itself: the matrix unit $`E_{\bot\top}` in the corner is nonzero, the
+diagonal acts on it by $`\varepsilon_\bot - \varepsilon_\top`, and every raising matrix unit
+annihilates it, since $`E_{ij} E_{\bot\top}` needs $`j = \bot` and $`E_{\bot\top} E_{ij}` needs
+$`i = \top`, both impossible for $`i < j`.
 
-`TauCeti.IsGlHighestWeightVector` is therefore not vacuous. For an index type with more than one
-element the weight `ε_⊥ - ε_⊤` is the highest root, the tuple `(1, 0, …, 0, -1)`; for a singleton
-one the two matrix units coincide, the weight degenerates to `0`, and the statement is the (still
-true) assertion that `E_{⊥⊥}` is a highest weight vector of weight `0` of the abelian `gl 1`. -/
+{name}`TauCeti.IsGlHighestWeightVector` is therefore not vacuous. For an index type with more than
+one element the weight $`\varepsilon_\bot - \varepsilon_\top` is the highest root, the tuple
+$`(1, 0, \ldots, 0, -1)`; for a singleton one the two matrix units coincide, the weight degenerates
+to $`0`, and the statement is the (still true) assertion that $`E_{\bot\bot}` is a highest weight
+vector of weight $`0` of the abelian $`\operatorname{gl}(1)`. -/
 theorem isGlHighestWeightVector_single_bot_top :
     IsGlHighestWeightVector
       ((Pi.single (⊥ : n) 1 - Pi.single (⊤ : n) 1 : n → R))

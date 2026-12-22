@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Lie.E7.Minuscule.Generated.Positive.Basic
 public import TauCeti.Algebra.Lie.E7.Minuscule.Generated.RelativeBaseChange
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange.Free
 
+set_option doc.verso true
+
 /-!
 # Scalar extension of the generated positive E₇ subgroup
 

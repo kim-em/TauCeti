@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Lie.E6.DoubledMinuscule.Frobenius
 public import TauCeti.Algebra.Lie.E6.DoubledMinuscule.GraphAutomorphism
 public import TauCeti.LinearAlgebra.Basis.DiagonalTorus.CharacterMap
 
+set_option doc.verso true
+
 /-!
 # Character pullback on the doubled E₆ carrier
 
@@ -20,14 +22,14 @@ by multiplication by its power. These character calculations apply over arbitrar
 value rings and use the torus equations of the independently constructed endomorphisms.
 
 The character calculations follow the organization of
-`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.CharacterMap`, but use
-the full-weight doubled carrier, not the adjoint Geck carrier.
+{module -checked}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.CharacterMap`,
+but use the full-weight doubled carrier, not the adjoint Geck carrier.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 10, Theorem 29.
-* R. W. Carter, *Simple Groups of Lie Type*, §12.2.
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*, §1.17.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 10, Theorem 29.
+* R. W. Carter, _Simple Groups of Lie Type_, §12.2.
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_, §1.17.
 -/
 
 public section
@@ -45,7 +47,7 @@ theorem isCharacterMap_graphAutomorphismPoints (A : Type v) [CommRing A] :
   rw [MulEquiv.coe_toMonoidHom, graphAutomorphismPoints_weightTorusPoints,
     torusPointMap_funCongrLeft, graphPermE6_symm]
 
-/-- The `p ^ k`-power Frobenius pulls characters back by multiplication by `p ^ k`. -/
+/-- The $`p^k`-power Frobenius pulls characters back by multiplication by $`p^k`. -/
 theorem isCharacterMap_frobenius (p k : ℕ) (A : Type v) [CommRing A] [ExpChar A p] :
     IsCharacterMap (weightTorusPoints A) (frobenius p k A) ((p ^ k : ℕ) • 1) :=
   isCharacterMap_iff.mpr fun s => by

@@ -11,6 +11,8 @@ public import TauCeti.Algebra.Vertex.VertexOperatorAlgebra
 public import TauCeti.Algebra.Lie.Current.Sugawara.Vacuum.Field
 public import TauCeti.Algebra.Lie.Current.Sugawara.Virasoro
 
+set_option doc.verso true
+
 /-!
 # The noncritical affine vacuum vertex operator algebra
 
@@ -20,12 +22,12 @@ form and 1-2ac is nonzero, its conformal modes are the native Sugawara modes. Th
 all integer Virasoro identities, L(-1)=T and L(0)=D. Every weight space is finite and all
 negative weights vanish. Finiteness of the Lie algebra follows from its nondegenerate
 Killing form, rather than an extra caller hypothesis. The central charge is the Sugawara
-value `sugawaraCentralCharge K L a c`.
+value $`\operatorname{sugawaraCentralCharge}(K, L, a, c)`.
 
-The energy and finite-piece proofs follow Popov's `VOA/Foundations/AffineLie.lean` at
+The energy and finite-piece proofs follow Popov's the source file VOA/Foundations/AffineLie.lean at
 faedf8eb9e3fe275d3ac09e645aac694e496e965. The conformal assembly uses the already native
 Sugawara and reconstruction identities; it preserves the general VOA/CFT distinction of
-`VOA/Core/VertexOperatorAlgebra.lean`.
+the source file VOA/Core/VertexOperatorAlgebra.lean.
 -/
 
 public section
@@ -174,7 +176,7 @@ theorem vacuumCFTTypeVertexOperatorAlgebraAxioms_L_zero (c : K)
   exact ncoeff_one_field_normalized_sugawaraVacuum Φ hΦ hΦs a c h hc
 
 /-- The affine Virasoro modes act on current modes as on weight-one primary fields:
-`⁅L m, x[[k]]⁆ = -(k : K) • x[[m + k]]`. -/
+$`[L(m), x[[k]]] = -k \cdot x[[m + k]]`. -/
 theorem lie_vacuumCFTTypeVertexOperatorAlgebraAxioms_L_ncoeff_currentField (c : K)
     (h : Φ = c • killingForm K L) (hc : 1 - 2 * a * c ≠ 0)
     (x : L) (m k : ℤ) :

@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.MaximalTorus
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Centralizer.Tangent
 import TauCeti.LinearAlgebra.Matrix.MonoidAlgebra
 
+set_option doc.verso true
+
 /-!
 # The schematic centralizer of the short-root G₂ torus
 
@@ -25,13 +27,13 @@ scheme is asserted.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §21.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §21.1.
 * SGA 3, Exposé XI, on centralizers of diagonalizable subgroups.
 
 The universal-point proof follows
-`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.DiagonalTorus.Centralizer` and uses the
-cross-product calculation in
-`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.TorusCentralizer`.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.DiagonalTorus.Centralizer` and uses
+the cross-product calculation in
+{module}`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.TorusCentralizer`.
 -/
 
 public section

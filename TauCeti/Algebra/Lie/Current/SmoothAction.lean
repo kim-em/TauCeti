@@ -7,71 +7,80 @@ module
 
 public import TauCeti.Algebra.Lie.Current.CentralExtension
 public import TauCeti.Algebra.Lie.Current.Coefficient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth actions of polynomial and formal currents
 
-An action `ρ` of the polynomial loop algebra `L[t, t⁻¹]` on a module `M` is *smooth* if every
-vector `m` is killed by all modes `t^n ⊗ x` with `n` large enough, depending on `m`
-(`TauCeti.CurrentAlgebra.IsLoopSmooth`). An action `σ` of the formal currents
-`L((t)) = R⸨X⸩ ⊗[R] L` is *smooth* if every vector is killed by the currents of some order
-`orderSubmodule R L N` (`TauCeti.CurrentAlgebra.IsSmooth`). Since the order submodules decrease,
-`N` may always be taken positive.
+An action $`\rho` of the polynomial loop algebra $`L[t, t^{-1}]` on a module $`M` is _smooth_ if
+every vector $`m` is killed by all modes $`t^n \otimes x` with $`n` large enough, depending on $`m`
+({forward}`TauCeti.CurrentAlgebra.IsLoopSmooth`). An action $`\sigma` of the formal currents
+$`L((t)) = R⸨X⸩ \otimes_R L` is _smooth_ if every vector is killed by the currents of some order
+$`\operatorname{orderSubmodule}(R, L, N)` ({forward}`TauCeti.CurrentAlgebra.IsSmooth`). Since the
+order submodules decrease, $`N` may always be taken positive.
 
 A smooth action of polynomial currents extends uniquely to a smooth action of formal currents
-(`TauCeti.CurrentAlgebra.extendAction`): a formal current `u` acts on `m` through its polynomial
-truncation `trunc R L N u` for any cutoff `N` of `m`, and the result does not depend on the
-cutoff. Conversely, a smooth action of formal currents restricts along `ofLoop` to a smooth action
-of polynomial currents, and it is the extension of its restriction. Extension preserves
-commutators: the composite of the actions of `u` and `v` on `m` is computed by truncating both at
-a common cutoff, chosen large in terms of `m`, of the vector `v • m`, and of the lower orders of
-`u` and `v`. Hence the extension of a representation is a representation. Linear maps
-intertwining two smooth actions of polynomial currents intertwine their extensions.
+({forward}`TauCeti.CurrentAlgebra.extendAction`): a formal current $`u` acts on $`m` through its
+polynomial truncation $`\operatorname{trunc}(R, L, N, u)` for any cutoff $`N` of $`m`, and the
+result does not depend on the cutoff. Conversely, a smooth action of formal currents restricts along
+{forward_lean (ns := TauCeti.CurrentAlgebra.IsSmooth)}`ofLoop` to a smooth action of polynomial
+currents, and it is the extension of its restriction. Extension preserves commutators: the composite
+of the actions of $`u` and $`v` on $`m` is computed by truncating both at a common cutoff, chosen
+large in terms of $`m`, of the vector $`v \cdot m`, and of the lower orders of $`u` and $`v`. Hence
+the extension of a representation is a representation. Linear maps intertwining two smooth actions
+of polynomial currents intertwine their extensions.
 
-The same holds for the residue central extensions `L[t, t⁻¹] ⊕ R K` and `L((t)) ⊕ R K` of an
-invariant symmetric form `Φ`, embedded in each other by `ofLoopExtension`, with smoothness imposed
-on the currents `(u, 0)`. The extended action (`TauCeti.CurrentAlgebra.extendExtensionAction`)
-lets central elements act as before, so in particular `K` acts by the same operator. Here the
-commutator of truncations also produces the residue cocycle of the truncations, which agrees with
-the residue cocycle of the formal currents once the cutoff exceeds minus their lower orders.
+The same holds for the residue central extensions $`L[t, t^{-1}] \oplus R K` and
+$`L((t)) \oplus R K` of an invariant symmetric form $`\Phi`, embedded in each other by
+{forward}`TauCeti.CurrentAlgebra.ofLoopExtension`, with smoothness imposed on the currents
+$`(u, 0)`. The extended action ({forward}`TauCeti.CurrentAlgebra.extendExtensionAction`) lets
+central elements act as before, so in particular $`K` acts by the same operator. Here the commutator
+of truncations also produces the residue cocycle of the truncations, which agrees with the residue
+cocycle of the formal currents once the cutoff exceeds minus their lower orders.
 
-For representations this gives the bijections `TauCeti.CurrentAlgebra.smoothLieHomEquiv` and
-`TauCeti.CurrentAlgebra.smoothExtensionLieHomEquiv`, by extension and restriction, compatible with
-intertwiners. Only finite sums of modes act on each vector, so no completeness of `M` or of the
-currents is used, and `L` is an arbitrary Lie algebra over a commutative ring, which for the
-residue extensions is additively torsion-free, as Mathlib's polynomial residue cocycle requires.
+For representations this gives the bijections {forward}`TauCeti.CurrentAlgebra.smoothLieHomEquiv`
+and {forward}`TauCeti.CurrentAlgebra.smoothExtensionLieHomEquiv`, by extension and restriction,
+compatible with intertwiners. Only finite sums of modes act on each vector, so no completeness of
+$`M` or of the currents is used, and $`L` is an arbitrary Lie algebra over a commutative ring, which
+for the residue extensions is additively torsion-free, as Mathlib's polynomial residue cocycle
+requires.
 
-The actions are linear maps into `Module.End R M`; representations are Lie algebra morphisms into
-`Module.End R M` with its commutator bracket `LieRing.ofAssociativeRing`.
+The actions are linear maps into $`\operatorname{End}_R(M)`; representations are Lie algebra
+morphisms into $`\operatorname{End}_R(M)` with its commutator bracket
+{name}`LieRing.ofAssociativeRing`.
 
 ## Main definitions
 
-* `TauCeti.CurrentAlgebra.IsLoopSmooth`, `TauCeti.CurrentAlgebra.IsSmooth`: smoothness of actions
-  of polynomial and of formal currents.
-* `TauCeti.CurrentAlgebra.extendAction`, `TauCeti.CurrentAlgebra.extendLieHom`: the extension of a
-  smooth polynomial action or representation.
-* `TauCeti.CurrentAlgebra.extendExtensionAction`, `TauCeti.CurrentAlgebra.extendExtensionLieHom`:
-  the same for the residue central extensions.
-* `TauCeti.CurrentAlgebra.smoothLieHomEquiv`, `TauCeti.CurrentAlgebra.smoothExtensionLieHomEquiv`:
-  smooth representations of polynomial and of formal currents, or of their residue central
-  extensions, correspond by extension and restriction.
+* {forward}`TauCeti.CurrentAlgebra.IsLoopSmooth`, {forward}`TauCeti.CurrentAlgebra.IsSmooth`:
+  smoothness of actions of polynomial and of formal currents.
+* {forward}`TauCeti.CurrentAlgebra.extendAction`, {forward}`TauCeti.CurrentAlgebra.extendLieHom`:
+  the extension of a smooth polynomial action or representation.
+* {forward}`TauCeti.CurrentAlgebra.extendExtensionAction`,
+  {forward}`TauCeti.CurrentAlgebra.extendExtensionLieHom`: the same for the residue central
+  extensions.
+* {forward}`TauCeti.CurrentAlgebra.smoothLieHomEquiv`,
+  {forward}`TauCeti.CurrentAlgebra.smoothExtensionLieHomEquiv`: smooth representations of polynomial
+  and of formal currents, or of their residue central extensions, correspond by extension and
+  restriction.
 
 ## Main results
 
-* `TauCeti.CurrentAlgebra.eventually_apply_trunc_eq`: the extension acts through truncation at all
-  large cutoffs.
-* `TauCeti.CurrentAlgebra.eq_extendAction_iff`,
-  `TauCeti.CurrentAlgebra.eq_extendExtensionAction_iff`: a smooth action is the extension of a
-  polynomial action exactly when it restricts to it.
-* `TauCeti.CurrentAlgebra.extendAction_lie`, `TauCeti.CurrentAlgebra.extendExtensionAction_lie`:
-  extension preserves commutators.
-* `TauCeti.CurrentAlgebra.forall_comp_extendAction_eq_iff`,
-  `TauCeti.CurrentAlgebra.forall_comp_extendExtensionAction_eq_iff`: a linear map intertwines two
-  extensions exactly when it intertwines the polynomial actions.
+* {forward}`TauCeti.CurrentAlgebra.eventually_apply_trunc_eq`: the extension acts through truncation
+  at all large cutoffs.
+* {forward}`TauCeti.CurrentAlgebra.eq_extendAction_iff`,
+  {forward}`TauCeti.CurrentAlgebra.eq_extendExtensionAction_iff`: a smooth action is the extension
+  of a polynomial action exactly when it restricts to it.
+* {forward}`TauCeti.CurrentAlgebra.extendAction_lie`,
+  {forward}`TauCeti.CurrentAlgebra.extendExtensionAction_lie`: extension preserves commutators.
+* {forward}`TauCeti.CurrentAlgebra.forall_comp_extendAction_eq_iff`,
+  {forward}`TauCeti.CurrentAlgebra.forall_comp_extendExtensionAction_eq_iff`: a linear map
+  intertwines two extensions exactly when it intertwines the polynomial actions.
 
 ## References
 
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, §1.3 and §2.1, for smooth modules over
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, §1.3 and §2.1, for smooth modules over
   loop algebras and their affine central extensions, and the extension of polynomial actions by
   finite truncation.
 -/
@@ -94,7 +103,7 @@ local notation "C" => currentAlgebra R L
 section Smooth
 
 /-- An action of polynomial currents is smooth if every vector is killed by all modes
-`t^n ⊗ x` with `n` at least a cutoff depending on the vector. -/
+$`t^n \otimes x` with $`n` at least a cutoff depending on the vector. -/
 def IsLoopSmooth (ρ : P →ₗ[R] Module.End R M) : Prop :=
   ∀ m : M, ∃ N : ℤ, ∀ n, N ≤ n → ∀ x : L, ρ (AddMonoidAlgebra.single n 1 ⊗ₜ x) m = 0
 
@@ -117,8 +126,8 @@ theorem isSmooth_iff {σ : C →ₗ[R] Module.End R M} :
 
 variable {ρ : LieAlgebra.loopAlgebra R ℤ L →ₗ[R] Module.End R M}
 
-/-- If all modes of order at least `N` kill `m`, then so does every polynomial current of order at
-least `N`. -/
+/-- If all modes of order at least {lean}`N` kill {lean}`m`, then so does every polynomial current
+of order at least {lean}`N`. -/
 theorem apply_apply_eq_zero_of_ofLoop_mem_orderSubmodule {N : ℤ} {m : M}
     (hN : ∀ n, N ≤ n → ∀ x : L, ρ (AddMonoidAlgebra.single n 1 ⊗ₜ x) m = 0) {p : P}
     (hp : ofLoop R L p ∈ orderSubmodule R L N) : ρ p m = 0 := by
@@ -138,7 +147,7 @@ theorem IsSmooth.comp_ofLoop {σ : C →ₗ[R] Module.End R M} (hσ : IsSmooth �
     IsLoopSmooth (σ ∘ₗ (ofLoop R L).toLinearMap) :=
   isLoopSmooth_iff.mpr fun m ↦ (hσ m).imp fun _ hN _ hp ↦ hN _ hp
 
-/-- Truncations of a current at two cutoffs of `m` act in the same way on `m`. -/
+/-- Truncations of a current at two cutoffs of {lean}`m` act in the same way on {lean}`m`. -/
 private theorem apply_trunc_apply_eq {N N' : ℤ} {m : M}
     (hN : ∀ p : P, ofLoop R L p ∈ orderSubmodule R L N → ρ p m = 0) (hNN' : N ≤ N')
     (u : C) : ρ (trunc R L N' u) m = ρ (trunc R L N u) m := by
@@ -155,16 +164,17 @@ section Extend
 
 variable (ρ : LieAlgebra.loopAlgebra R ℤ L →ₗ[R] Module.End R M) (hρ : IsLoopSmooth ρ)
 
-/-- Truncation at the chosen cutoff of `m` acts on `m` as truncation at any other cutoff. -/
+/-- Truncation at the chosen cutoff of {lean}`m` acts on {lean}`m` as truncation at any other
+cutoff. -/
 private theorem apply_trunc_choose_eq (u : C) {m : M} {N : ℤ}
     (hN : ∀ p : P, ofLoop R L p ∈ orderSubmodule R L N → ρ p m = 0) :
     ρ (trunc R L (isLoopSmooth_iff.mp hρ m).choose u) m = ρ (trunc R L N u) m := by
   rw [← apply_trunc_apply_eq (isLoopSmooth_iff.mp hρ m).choose_spec (le_max_left _ N),
     apply_trunc_apply_eq hN (le_max_right _ N)]
 
-/-- The action of formal currents extending a smooth action of polynomial currents. A current `u`
-acts on `m` through its polynomial truncation below a cutoff of `m`; the result does not depend on
-the cutoff (`TauCeti.CurrentAlgebra.extendAction_apply_of_forall`). -/
+/-- The action of formal currents extending a smooth action of polynomial currents. A current $`u`
+acts on $`m` through its polynomial truncation below a cutoff of $`m`; the result does not depend on
+the cutoff ({forward}`TauCeti.CurrentAlgebra.extendAction_apply_of_forall`). -/
 def extendAction : C →ₗ[R] Module.End R M :=
   LinearMap.mk₂ R (fun u m ↦ ρ (trunc R L (isLoopSmooth_iff.mp hρ m).choose u) m)
     (fun u v m ↦ by simp) (fun r u m ↦ by simp)
@@ -183,14 +193,14 @@ def extendAction : C →ₗ[R] Module.End R M :=
       have hm := (isLoopSmooth_iff.mp hρ m).choose_spec
       rw [apply_trunc_choose_eq ρ hρ u fun p hp ↦ by rw [map_smul, hm p hp, smul_zero], map_smul])
 
-/-- The extension acts on `m` through truncation below any cutoff of `m`. -/
+/-- The extension acts on {lean}`m` through truncation below any cutoff of {lean}`m`. -/
 theorem extendAction_apply_of_forall {N : ℤ} {m : M}
     (hN : ∀ n, N ≤ n → ∀ x : L, ρ (AddMonoidAlgebra.single n 1 ⊗ₜ x) m = 0) (u : C) :
     extendAction ρ hρ u m = ρ (trunc R L N u) m := by
   rw [extendAction, LinearMap.mk₂_apply,
     apply_trunc_choose_eq ρ hρ u fun _ ↦ apply_apply_eq_zero_of_ofLoop_mem_orderSubmodule hN]
 
-/-- The extension acts on `m` through truncation at every sufficiently large cutoff. -/
+/-- The extension acts on {lean}`m` through truncation at every sufficiently large cutoff. -/
 theorem eventually_apply_trunc_eq (u : C) (m : M) :
     ∀ᶠ N in atTop, ρ (trunc R L N u) m = extendAction ρ hρ u m := by
   obtain ⟨N₀, hN₀⟩ := hρ m
@@ -240,8 +250,8 @@ theorem IsSmooth.ext {σ τ : C →ₗ[R] Module.End R M} (hσ : IsSmooth σ) (h
   ((eq_extendAction_iff _ hτ.comp_ofLoop hσ).mpr h).trans
     ((eq_extendAction_iff _ hτ.comp_ofLoop hτ).mpr rfl).symm
 
-/-- The composite of the actions of two currents on `m` is computed by truncating both currents
-at every sufficiently large common cutoff. -/
+/-- The composite of the actions of two currents on {lean}`m` is computed by truncating both
+currents at every sufficiently large common cutoff. -/
 theorem eventually_apply_trunc_apply_trunc_eq (u v : C) (m : M) :
     ∀ᶠ N in atTop, ρ (trunc R L N u) (ρ (trunc R L N v) m) =
       extendAction ρ hρ u (extendAction ρ hρ v m) := by
@@ -249,8 +259,8 @@ theorem eventually_apply_trunc_apply_trunc_eq (u v : C) (m : M) :
     eventually_apply_trunc_eq ρ hρ v m] with N hu hv
   rw [hv, hu]
 
-/-- The bracket of the truncations of two currents acts on `m` as the extension of their bracket,
-at every sufficiently large common cutoff. -/
+/-- The bracket of the truncations of two currents acts on {lean}`m` as the extension of their
+bracket, at every sufficiently large common cutoff. -/
 theorem eventually_apply_lie_trunc_eq (u v : C) (m : M) :
     ∀ᶠ N in atTop, ρ ⁅trunc R L N u, trunc R L N v⁆ m = extendAction ρ hρ ⁅u, v⁆ m := by
   obtain ⟨Mu, hu⟩ := exists_mem_orderSubmodule R L u
@@ -320,7 +330,7 @@ theorem extendLieHom_comp_ofLoop (ρ : P →ₗ⁅R⁆ Module.End R M)
   LieHom.ext fun p ↦ extendAction_ofLoop ρ.toLinearMap hρ p
 
 /-- Smooth representations of polynomial currents correspond to smooth representations of formal
-currents, by extension and by restriction along `ofLoop`. -/
+currents, by extension and by restriction along {name}`ofLoop`. -/
 def smoothLieHomEquiv :
     {ρ : P →ₗ⁅R⁆ Module.End R M // IsLoopSmooth ρ.toLinearMap} ≃
       {σ : C →ₗ⁅R⁆ Module.End R M // IsSmooth σ.toLinearMap} where
@@ -338,7 +348,7 @@ theorem coe_smoothLieHomEquiv_apply
   (rfl)
 
 /-- The inverse correspondence restricts a smooth representation of formal currents along
-`ofLoop`. -/
+{name}`ofLoop`. -/
 @[simp]
 theorem coe_smoothLieHomEquiv_symm_apply
     (σ : {σ : C →ₗ⁅R⁆ Module.End R M // IsSmooth σ.toLinearMap}) :
@@ -364,10 +374,10 @@ local notation "sC" => LinearEquiv.toLinearMap (ofProdLinearEquiv cC) ∘ₗ Lin
 local notation "zP" =>
   LinearEquiv.trans (TrivialLieModule.equiv R C R) (LinearEquiv.symm (TrivialLieModule.equiv R P R))
 
-/-- The action of the residue central extension of formal currents extending an action `ρ` of the
-residue central extension of polynomial currents which is smooth on currents. A pair `(u, z)` of
-a formal current and a central coordinate acts by the extension of `ρ` on `u`, plus the action of
-the central element `(0, z)` under `ρ`. -/
+/-- The action of the residue central extension of formal currents extending an action {lean}`ρ` of
+the residue central extension of polynomial currents which is smooth on currents. A pair $`(u, z)`
+of a formal current and a central coordinate acts by the extension of {lean}`ρ` on $`u`, plus the
+action of the central element $`(0, z)` under {lean}`ρ`. -/
 def extendExtensionAction (ρ : ofTwoCocycle cP →ₗ[R] Module.End R M)
     (hρ : IsLoopSmooth (ρ ∘ₗ sP)) : ofTwoCocycle cC →ₗ[R] Module.End R M :=
   extendAction (ρ ∘ₗ sP) hρ ∘ₗ (ofTwoCocycle.proj cC).toLinearMap +
@@ -375,7 +385,7 @@ def extendExtensionAction (ρ : ofTwoCocycle cP →ₗ[R] Module.End R M)
       LinearEquiv.toLinearMap zP ∘ₗ LinearMap.snd R C ZC ∘ₗ
         LinearEquiv.toLinearMap (ofProdLinearEquiv cC).symm
 
-/-- The extended action of a pair `(u, z)` of a formal current and a central coordinate. -/
+/-- The extended action of a pair $`(u, z)` of a formal current and a central coordinate. -/
 @[simp]
 theorem extendExtensionAction_ofProd (ρ : ofTwoCocycle cP →ₗ[R] Module.End R M)
     (hρ : IsLoopSmooth (ρ ∘ₗ sP)) (u : C) (z : ZC) :
@@ -435,7 +445,7 @@ theorem isSmooth_extendExtensionAction (ρ : ofTwoCocycle cP →ₗ[R] Module.En
   exact isSmooth_extendAction _ hρ
 
 /-- An action of the residue central extension of formal currents which is smooth on currents is
-the extended action exactly when it restricts to `ρ` along the polynomial embedding. -/
+the extended action exactly when it restricts to {lean}`ρ` along the polynomial embedding. -/
 theorem eq_extendExtensionAction_iff (ρ : ofTwoCocycle cP →ₗ[R] Module.End R M)
     (hρ : IsLoopSmooth (ρ ∘ₗ sP)) {τ : ofTwoCocycle cC →ₗ[R] Module.End R M}
     (hτ : IsSmooth (τ ∘ₗ sC)) :
@@ -459,7 +469,7 @@ theorem eq_extendExtensionAction_iff (ρ : ofTwoCocycle cP →ₗ[R] Module.End 
   simpa using congr($h (ofProd cP (0, zP z)))
 
 /-- Central elements of the polynomial extension act by operators commuting with the extension of
-the action on currents, when `ρ` takes brackets to commutators. -/
+the action on currents, when {lean}`ρ` takes brackets to commutators. -/
 private theorem commute_extendAction (ρ : ofTwoCocycle cP →ₗ[R] Module.End R M)
     (hρ : IsLoopSmooth (ρ ∘ₗ sP))
     (hρL : ∀ x y : ofTwoCocycle cP, ρ ⁅x, y⁆ = ρ x * ρ y - ρ y * ρ x) (z : ZP) (u : C) :
@@ -475,7 +485,7 @@ private theorem commute_extendAction (ρ : ofTwoCocycle cP →ₗ[R] Module.End 
     sub_zero, Prod.mk_zero_zero, of_zero] at hc ⊢
   exact (sub_eq_zero.mp hc.symm).symm
 
-/-- The extended action takes brackets to commutators when `ρ` does. -/
+/-- The extended action takes brackets to commutators when {lean}`ρ` does. -/
 theorem extendExtensionAction_lie (ρ : ofTwoCocycle cP →ₗ[R] Module.End R M)
     (hρ : IsLoopSmooth (ρ ∘ₗ sP))
     (hρL : ∀ x y : ofTwoCocycle cP, ρ ⁅x, y⁆ = ρ x * ρ y - ρ y * ρ x)
@@ -564,7 +574,7 @@ theorem extendExtensionLieHom_comp_ofLoopExtension (ρ : ofTwoCocycle cP →ₗ�
 
 /-- Representations of the polynomial residue central extension which are smooth on currents
 correspond to representations of the residue central extension of formal currents which are
-smooth on currents, by extension and by restriction along `ofLoopExtension`. -/
+smooth on currents, by extension and by restriction along {name}`ofLoopExtension`. -/
 def smoothExtensionLieHomEquiv :
     {ρ : ofTwoCocycle cP →ₗ⁅R⁆ Module.End R M // IsLoopSmooth (ρ.toLinearMap ∘ₗ sP)} ≃
       {σ : ofTwoCocycle cC →ₗ⁅R⁆ Module.End R M // IsSmooth (σ.toLinearMap ∘ₗ sC)} where

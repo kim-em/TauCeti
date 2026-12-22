@@ -9,6 +9,9 @@ public import TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.Weyl.Basic
 public import TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.ClosedGenerators
 public import TauCeti.Algebra.Lie.F4.ShortRoot.Weyl.RootSubgroup
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.InnerConjugation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed root subgroups of the short-root F₄ carrier over 𝔽₂
@@ -23,25 +26,33 @@ The coordinate maps are surjective: they are composites of a coordinate automorp
 inner conjugation with a surjective numbered root map. Thus these are actual closed
 subgroup-scheme morphisms, not just homomorphisms on field-valued points.
 
-The root-indexed family uses `F4ShortRoot.rootSubgroupPresentation`, hence recovers the pinned
-positive simple-root maps. No independence of the chosen Weyl presentation, equality with a
-full adjoint root space, or identification with the pinned simply connected group is asserted.
+The root-indexed family uses
+{name (full := TauCeti.F4ShortRoot.rootSubgroupPresentation)}`F4ShortRoot.rootSubgroupPresentation`,
+hence recovers the pinned positive simple-root maps. No independence of the chosen Weyl
+presentation, equality with a full adjoint root space, or identification with the pinned simply
+connected group is asserted.
 
 ## Main declarations
 
-* `rootSubgroupAt` and `isClosedImmersion_rootSubgroupAt`: closed additive subgroup schemes.
-* `rootSubgroupCoordinateMapAt` and `coordinatePointsEquiv_rootSubgroupCoordinateMapAt`:
+* {forward (full := TauCeti.F4ShortRoot.PrimeField.rootSubgroupAt)}`rootSubgroupAt` and
+  {forward (full := TauCeti.F4ShortRoot.PrimeField.isClosedImmersion_rootSubgroupAt)}`isClosedImmersion_rootSubgroupAt`:
+  closed additive subgroup schemes.
+* {forward (full := TauCeti.F4ShortRoot.PrimeField.rootSubgroupCoordinateMapAt)}`rootSubgroupCoordinateMapAt`
+  and
+  {forward (full := TauCeti.F4ShortRoot.PrimeField.coordinatePointsEquiv_rootSubgroupCoordinateMapAt)}`coordinatePointsEquiv_rootSubgroupCoordinateMapAt`:
   their coordinate maps and matrix-valued points.
-* `weightTorusPoints_conj_rootSubgroupPointsAt`: the root character at every index.
+* {forward (full := TauCeti.F4ShortRoot.PrimeField.weightTorusPoints_conj_rootSubgroupPointsAt)}`weightTorusPoints_conj_rootSubgroupPointsAt`:
+  the root character at every index.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
-* R. W. Carter, *Simple Groups of Lie Type*, §§6.4 and 7.2.
-* J. E. Humphreys, *Linear Algebraic Groups*, §26.3.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
+* R. W. Carter, _Simple Groups of Lie Type_, §§6.4 and 7.2.
+* J. E. Humphreys, _Linear Algebraic Groups_, §26.3.
 
-The point formulas follow `TauCeti.Algebra.Lie.F4.ShortRoot.Weyl.RootSubgroup`.
-Their representability uses `HopfAlgebra.pointConjugationBialgEquiv`.
+The point formulas follow {module}`TauCeti.Algebra.Lie.F4.ShortRoot.Weyl.RootSubgroup`. Their
+representability uses
+{name (full := TauCeti.HopfAlgebra.pointConjugationBialgEquiv)}`HopfAlgebra.pointConjugationBialgEquiv`.
 -/
 
 public section
@@ -136,7 +147,8 @@ theorem weylRootSubgroupCoordinateMap_nil (i : Fin 4) :
       CommHopfAlgCat.commonKernelLift generator (.inl (.inl i)) := by
   simp [weylRootSubgroupCoordinateMap]
 
-/-- The transported coordinate map is surjective, so it parametrizes a closed copy of `𝔾ₐ`. -/
+/-- The transported coordinate map is surjective, so it parametrizes a closed copy of
+$`\mathbb{G}_a`. -/
 theorem weylRootSubgroupCoordinateMap_surjective (l : List (Fin 4)) (i : Fin 4) :
     Function.Surjective (weylRootSubgroupCoordinateMap l i).hom := by
   rw [weylRootSubgroupCoordinateMap, CommHopfAlgCat.hom_comp]

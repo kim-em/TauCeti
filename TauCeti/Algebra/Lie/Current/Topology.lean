@@ -10,42 +10,46 @@ public import Mathlib.Topology.Algebra.LinearTopology
 public import Mathlib.Topology.Algebra.Nonarchimedean.Basic
 public import Mathlib.Topology.Algebra.IsUniformGroup.Defs
 public import TauCeti.Algebra.Lie.Current.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The order topology on formal currents
 
-Formal currents `R⸨X⸩ ⊗[R] L` carry the linear topology in which the order submodules
-`orderSubmodule R L N`, the currents of order at least `N`, form a basis of neighbourhoods of
-zero. The coefficient ring `R` and the coefficient module `L` carry no topology: this is the
-`X`-adic topology for discrete coefficients. The order submodules are defined without a choice of
-basis, so neither is the topology.
+Formal currents $`R(\!(X)\!) \otimes_R L` carry the linear topology in which the order submodules
+$`\operatorname{orderSubmodule}(R, L, N)`, the currents of order at least $`N`, form a basis of
+neighbourhoods of zero. The coefficient ring $`R` and the coefficient module $`L` carry no topology:
+this is the $`X`-adic topology for discrete coefficients. The order submodules are defined without a
+choice of basis, so neither is the topology.
 
 This topology makes the formal currents a nonarchimedean topological additive group whose
-topology is `R`-linear, and multiplication by a fixed Laurent series is continuous. For a Lie
-algebra `L` the bracket is jointly continuous, because brackets of currents of orders at least
-`M` and `N` have order at least `M + N` and every current has a finite lower order. Truncations
+topology is $`R`-linear, and multiplication by a fixed Laurent series is continuous. For a Lie
+algebra $`L` the bracket is jointly continuous, because brackets of currents of orders at least
+$`M` and $`N` have order at least $`M + N` and every current has a finite lower order. Truncations
 of a current converge to it, so polynomial currents are dense.
 
-When `L` is a free `R`-module, the topology is Hausdorff. When `L` is finitely generated, it is
+When $`L` is a free $`R`-module, the topology is Hausdorff. When $`L` is finitely generated, it is
 complete: a Cauchy sequence has eventually constant coefficients below every order and a common
 lower order, and every such coefficient family is the coefficient family of a formal current. The
-finiteness assumption cannot be dropped: for infinitely many basis vectors `bᵢ`, the partial sums
-of `∑ᵢ Xⁱ ⊗ bᵢ` form a Cauchy sequence without a limit in the tensor product.
+finiteness assumption cannot be dropped: for infinitely many basis vectors $`b_i`, the partial sums
+of $`\sum_i X^i \otimes b_i` form a Cauchy sequence without a limit in the tensor product.
 
 ## Main results
 
-* `TauCeti.CurrentAlgebra.hasBasis_nhds_zero`: the order submodules form a basis of
+* {forward}`TauCeti.CurrentAlgebra.hasBasis_nhds_zero`: the order submodules form a basis of
   neighbourhoods of zero.
-* `TauCeti.CurrentAlgebra.tendsto_nhds_iff`: convergence of currents in terms of orders.
-* `TauCeti.CurrentAlgebra.continuous_lie`: the bracket of formal currents is continuous.
-* `TauCeti.CurrentAlgebra.instT2Space`, `TauCeti.CurrentAlgebra.instCompleteSpace`: the topology is
-  Hausdorff over a free coefficient module, and complete over a finitely generated one.
-* `TauCeti.CurrentAlgebra.denseRange_ofLoop`: polynomial currents are dense.
+* {forward}`TauCeti.CurrentAlgebra.tendsto_nhds_iff`: convergence of currents in terms of orders.
+* {forward}`TauCeti.CurrentAlgebra.continuous_lie`: the bracket of formal currents is continuous.
+* {forward}`TauCeti.CurrentAlgebra.instT2Space`,
+  {forward}`TauCeti.CurrentAlgebra.instCompleteSpace`: the topology is Hausdorff over a free
+  coefficient module, and complete over a finitely generated one.
+* {forward}`TauCeti.CurrentAlgebra.denseRange_ofLoop`: polynomial currents are dense.
 
 ## References
 
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, §1.3, for the topology of the formal
-  loop algebra `g((t))`.
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, §1.3, for the topology of the formal
+  loop algebra $`g((t))`.
 -/
 
 public section
@@ -110,8 +114,8 @@ theorem hasBasis_nhds (u : currentAlgebra R L) :
   exact (hasBasis_nhds_zero R L).comap _
 
 variable {R L} in
-/-- A family of currents converges to `u` exactly when, for every order `N`, its differences with
-`u` eventually have order at least `N`. -/
+/-- A family of currents converges to {lean}`u` exactly when, for every order $`N`, its differences
+with {lean}`u` eventually have order at least $`N`. -/
 theorem tendsto_nhds_iff {ι : Type*} {l : Filter ι} {f : ι → currentAlgebra R L}
     {u : currentAlgebra R L} :
     Tendsto f l (𝓝 u) ↔ ∀ N : ℤ, ∀ᶠ i in l, f i - u ∈ orderSubmodule R L N := by
@@ -174,7 +178,7 @@ instance : UniformSpace (currentAlgebra R L) :=
 instance : IsUniformAddGroup (currentAlgebra R L) :=
   isUniformAddGroup_of_addCommGroup
 
-/-- In a Cauchy sequence of currents, all coefficients below `N` are eventually constant. -/
+/-- In a Cauchy sequence of currents, all coefficients below {lean}`N` are eventually constant. -/
 private theorem exists_coeff_eq_of_cauchySeq {u : ℕ → currentAlgebra R L} (hu : CauchySeq u)
     (N : ℤ) : ∃ k, ∀ m ≥ k, ∀ n < N, coeff R L n (u m) = coeff R L n (u k) := by
   have hbasis := (uniformity_eq_comap_nhds_zero (currentAlgebra R L)) ▸

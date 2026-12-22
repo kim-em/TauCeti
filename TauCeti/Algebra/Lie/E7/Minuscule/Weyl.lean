@@ -8,17 +8,20 @@ module
 public import TauCeti.Algebra.Group.Subgroup.Normalizer
 public import TauCeti.Algebra.Lie.E7.Minuscule.PointsFunctor
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Weyl.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weyl representatives in the E₇ minuscule carrier
 
-The pinned words `xᵢ(1) x₋ᵢ(-1) xᵢ(1)` normalize the weight torus of the
+The pinned words $`x_i(1) x_{-i}(-1) x_i(1)` normalize the weight torus of the
 56-dimensional integral minuscule carrier. Their conjugation action is the simple
 reflection of the named simply connected E₇ root datum. They also carry the positive
 simple-root subgroup at their node to the negative one, negating its parameter.
 Products along words realize the corresponding Weyl-word action on the torus.
 Each representative lies in every subgroup containing the two unit-parameter root points at
-its node (`TauCeti.E7Minuscule.simpleWeylPoint_mem`).
+its node ({forward}`TauCeti.E7Minuscule.simpleWeylPoint_mem`).
 
 These equations supply normalizer representatives for transporting root subgroups and
 recognizing the carrier's root datum. They hold over arbitrary commutative value rings,
@@ -26,16 +29,17 @@ including nonreduced rings and characteristic two. They do not identify the norm
 quotient with the Weyl group or identify the carrier with the pinned simply connected
 group scheme; transfer to that pinned group requires such an identification.
 
-The construction specializes the Kostant toral-closure Weyl conjugation theorems and
-follows `TauCeti.Algebra.Lie.F4.ShortRoot.Weyl.Basic`. The root-datum torus actions
-`DynkinType.geckSimpleReflectionTorusPoint` and `DynkinType.geckWeylWordTorusAction`
+The construction specializes the Kostant toral-closure Weyl conjugation theorems and follows
+{module -checked}`TauCeti.Algebra.Lie.F4.ShortRoot.Weyl.Basic`. The root-datum torus actions
+{name (full := TauCeti.DynkinType.geckSimpleReflectionTorusPoint)}`DynkinType.geckSimpleReflectionTorusPoint`
+and {name (full := TauCeti.DynkinType.geckWeylWordTorusAction)}`DynkinType.geckWeylWordTorusAction`
 are independent of the Geck representation and apply here without changing carriers.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
-* R. W. Carter, *Simple Groups of Lie Type*, §§6.4 and 7.2.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate VI.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
+* R. W. Carter, _Simple Groups of Lie Type_, §§6.4 and 7.2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate VI.
 -/
 
 public section
@@ -56,7 +60,7 @@ local notation "rootGen" => serreRootGenerator CM
 local notation "cartanGen" => serreH ℚ CM
 local notation "rootWeight" => E7.rootGeneratorWeight valid_E7
 
-/-- The pinned simple Weyl representative `xᵢ(1) x₋ᵢ(-1) xᵢ(1)` in the
+/-- The pinned simple Weyl representative $`x_i(1) x_{-i}(-1) x_i(1)` in the
 E₇ minuscule carrier. -/
 def simpleWeylPoint (i : Fin 7) (A : Type v) [CommRing A] : points A :=
   rootSubgroupPoints (.inl i) A (Multiplicative.ofAdd 1) *
@@ -199,8 +203,8 @@ theorem weylWordPoint_mem_normalizer_weightTorusPoints (l : List (Fin 7))
   Subgroup.list_prod_mem _ (List.forall_mem_map.2 fun i _ ↦
     simpleWeylPoint_mem_normalizer_weightTorusPoints i A)
 
-/-- Every subgroup containing the unit-parameter root points `xᵢ(1)` and `x₋ᵢ(1)` contains the
-simple Weyl representative at `i`. -/
+/-- Every subgroup containing the unit-parameter root points $`x_i(1)` and $`x_{-i}(1)` contains the
+simple Weyl representative at {lean}`i`. -/
 theorem simpleWeylPoint_mem {A : Type v} [CommRing A] {H : Subgroup (points A)} (i : Fin 7)
     (hx : rootSubgroupPoints (.inl i) A (Multiplicative.ofAdd 1) ∈ H)
     (hy : rootSubgroupPoints (.inr i) A (Multiplicative.ofAdd 1) ∈ H) :

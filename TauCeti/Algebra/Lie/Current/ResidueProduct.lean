@@ -8,24 +8,26 @@ module
 public import TauCeti.Algebra.Lie.Current.Field
 public import TauCeti.Algebra.Vertex.ResidueProduct
 
+set_option doc.verso true
+
 /-!
 # Singular products of affine current fields
 
 For a smooth representation of a residue central extension, the zeroth residue
-product of `Jˣ` and `Jʸ` is `J⁅x,y⁆`. The first is the constant field
-`-a Φ(x,y) id`, and all higher nonnegative products vanish. Thus the singular
+product of $`J^x` and $`J^y` is $`J^{[x,y]}`. The first is the constant field
+$`-a \Phi(x,y) id`, and all higher nonnegative products vanish. Thus the singular
 operator product coefficients are themselves native fields, with no formal
 power-series multiplication or analytic convergence assumption.
 
-Here `a` is the central scalar and `Φ` follows Mathlib's positive-residue
-convention. The usual affine form is `κ = -Φ`, so the first product is
-`a κ(x,y) id`. The results include central value zero and arbitrary commutative
+Here $`a` is the central scalar and $`\Phi` follows Mathlib's positive-residue
+convention. The usual affine form is $`\kappa = -\Phi`, so the first product is
+$`a \kappa(x,y) id`. The results include central value zero and arbitrary commutative
 coefficient rings.
 
 ## References
 
-* V. Kac, *Vertex Algebras for Beginners*, 2nd ed., §2.5.
-* E. Frenkel, D. Ben-Zvi, *Vertex Algebras and Algebraic Curves*, 2nd ed., §2.4.
+* V. Kac, _Vertex Algebras for Beginners_, 2nd ed., §2.5.
+* E. Frenkel, D. Ben-Zvi, _Vertex Algebras and Algebraic Curves_, 2nd ed., §2.4.
 -/
 
 public section
@@ -57,8 +59,8 @@ theorem nonnegResidueProduct_currentField_zero (x y : L) :
   rw [ncoeff_currentField_mul_sub_mul Φ a hσ hσc]
   split_ifs with hm <;> simp_all
 
-/-- The first residue product is the constant scalar field `-a Φ(x,y) id`.
-Its only possibly nonzero normalized coefficient has index `-1`. -/
+/-- The first residue product is the constant scalar field $`-a \Phi(x,y) id`.
+Its only possibly nonzero normalized coefficient has index $`-1`. -/
 theorem ncoeff_nonnegResidueProduct_currentField_one (x y : L) (m : ℤ) :
     (nonnegResidueProduct 1 (currentField σ hσ x) (currentField σ hσ y))[[m]] =
       if m = -1 then algebraMap R (Module.End R M) (-a * Φ x y) else 0 := by

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Tangent
 public import TauCeti.Algebra.Lie.E7.Minuscule.Generated.Serre
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple-coroot differentials in the generated E₇ group
@@ -24,21 +27,26 @@ No assertion of torus maximality or of surjectivity of the Serre comparison is n
 
 ## Main declarations
 
-* `generatedCorootCocharacter`: the cocharacter defined by a fundamental-weight coordinate.
-* `generatedCorootCocharacter_eq_cocharacter_coroot_simpleIndex`:
+* {forward (full := TauCeti.E7Minuscule.generatedCorootCocharacter)}`generatedCorootCocharacter`:
+  the cocharacter defined by a fundamental-weight coordinate.
+* {forward (full := TauCeti.E7Minuscule.generatedCorootCocharacter_eq_cocharacter_coroot_simpleIndex)}`generatedCorootCocharacter_eq_cocharacter_coroot_simpleIndex`:
   its identification with the named simple coroot.
-* `generatedTangentMatrixLieHom_derivationComp_generatedCorootCocharacter`:
+* {forward (full := TauCeti.E7Minuscule.generatedTangentMatrixLieHom_derivationComp_generatedCorootCocharacter)}`generatedTangentMatrixLieHom_derivationComp_generatedCorootCocharacter`:
   its matrix of weight–coroot pairings.
-* `generatedCartanVector_eq_derivationComp_generatedCorootCocharacter`:
+* {forward (full := TauCeti.E7Minuscule.generatedCartanVector_eq_derivationComp_generatedCorootCocharacter)}`generatedCartanVector_eq_derivationComp_generatedCorootCocharacter`:
   the normalized opposite-root bracket.
-* `generatedSerreLift_serreH_eq_derivationComp_generatedCorootCocharacter`:
+* {forward (full := TauCeti.E7Minuscule.generatedSerreLift_serreH_eq_derivationComp_generatedCorootCocharacter)}`generatedSerreLift_serreH_eq_derivationComp_generatedCorootCocharacter`:
   the Cartan-generator value of the comparison.
-* `range_derivationCompLieHom_generatedWeightTorusCoordinateMap_eq_span`: the toral tangent image.
-* `range_derivationCompLieHom_generatedWeightTorusCoordinateMap_le_range_generatedSerreLift`:
+* {forward (full := TauCeti.E7Minuscule.range_derivationCompLieHom_generatedWeightTorusCoordinateMap_eq_span)}`range_derivationCompLieHom_generatedWeightTorusCoordinateMap_eq_span`:
+  the toral tangent image.
+* {forward (full := TauCeti.E7Minuscule.range_derivationCompLieHom_generatedWeightTorusCoordinateMap_le_range_generatedSerreLift)}`range_derivationCompLieHom_generatedWeightTorusCoordinateMap_le_range_generatedSerreLift`:
   containment of that image in the Serre image.
-* `linearIndependent_generatedCartanVector`: independence of the numbered Cartan vectors.
-* `generatedCartanBasis`: their basis of the toral tangent image.
-* `linearIndependent_serreH`: independence of the presented E₇ Cartan generators.
+* {forward (full := TauCeti.E7Minuscule.linearIndependent_generatedCartanVector)}`linearIndependent_generatedCartanVector`:
+  independence of the numbered Cartan vectors.
+* {forward (full := TauCeti.E7Minuscule.generatedCartanBasis)}`generatedCartanBasis`: their basis of
+  the toral tangent image.
+* {forward (full := TauCeti.E7Minuscule.linearIndependent_serreH)}`linearIndependent_serreH`:
+  independence of the presented E₇ Cartan generators.
 -/
 
 public section
@@ -51,7 +59,7 @@ noncomputable section
 
 variable (R : Type*) [CommRing R]
 
-/-- The simple cocharacter obtained by evaluating a fundamental-weight coordinate at `i`
+/-- The simple cocharacter obtained by evaluating a fundamental-weight coordinate at {lean}`i`
 and then including the weight torus in the generated group. -/
 def generatedCorootCocharacter (i : Fin 7) :
     generatedCoordinateHopfAlgebra R →ₐc[R] LaurentPolynomial R :=
@@ -78,8 +86,8 @@ theorem generatedCorootCocharacter_eq_cocharacter_coroot_simpleIndex
   congr 1
   exact (cocharEquiv_symm_coroot_simpleIndex ht i).symm
 
-/-- The differential of the `i`-th coroot has diagonal entries given by pairing the
-minuscule weights with the named simple coroot. The tangent vector of `𝔾ₘ` is normalized to one. -/
+/-- The differential of the {lean}`i`-th coroot has diagonal entries given by pairing the minuscule
+weights with the named simple coroot. The tangent vector of $`\mathbb{G}_m` is normalized to one. -/
 theorem generatedTangentMatrixLieHom_derivationComp_generatedCorootCocharacter
     (ht : DynkinType.E7.Valid) (i : Fin 7) :
     generatedTangentMatrixLieHom R

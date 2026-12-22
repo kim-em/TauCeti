@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Lie.Cochain
 public import TauCeti.Algebra.Lie.Abelian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Low-degree Lie algebra cohomology
@@ -22,21 +25,23 @@ and by normalization arguments for Lie algebra two-cocycles.
 
 ## Main definitions
 
-* `TauCeti.LieModule.Cohomology.d₀₁`: the degree-zero Chevalley--Eilenberg differential.
-* `TauCeti.LieModule.Cohomology.oneCocycle`: the kernel of Mathlib's `d₁₂`.
-* `TauCeti.LieModule.Cohomology.d₀₁Cocycle`: the differential with codomain restricted to cocycles.
-* `TauCeti.LieModule.Cohomology.oneCoboundary`: the principal one-cocycles inside the cocycles.
-* `TauCeti.LieModule.Cohomology.firstCohomology`: first Lie algebra cohomology.
-* `TauCeti.LieModule.Cohomology.firstCohomologyLift`: descend a linear map from cocycles to first
-  cohomology.
-* `TauCeti.LieModule.Cohomology.firstCohomologyEquivOfIsLieAbelian`: identify first cohomology
-  with linear maps for an abelian Lie algebra and trivial coefficients.
-* `TauCeti.LieModule.Cohomology.firstCohomologyEquivOfRankOne`: compute first
+* {forward}`TauCeti.LieModule.Cohomology.d₀₁`: the degree-zero Chevalley--Eilenberg differential.
+* {forward}`TauCeti.LieModule.Cohomology.oneCocycle`: the kernel of Mathlib's $`d_{12}`.
+* {forward}`TauCeti.LieModule.Cohomology.d₀₁Cocycle`: the differential with codomain restricted to
+  cocycles.
+* {forward}`TauCeti.LieModule.Cohomology.oneCoboundary`: the principal one-cocycles inside the
+  cocycles.
+* {forward}`TauCeti.LieModule.Cohomology.firstCohomology`: first Lie algebra cohomology.
+* {forward}`TauCeti.LieModule.Cohomology.firstCohomologyLift`: descend a linear map from cocycles to
+  first cohomology.
+* {forward}`TauCeti.LieModule.Cohomology.firstCohomologyEquivOfIsLieAbelian`: identify first
+  cohomology with linear maps for an abelian Lie algebra and trivial coefficients.
+* {forward}`TauCeti.LieModule.Cohomology.firstCohomologyEquivOfRankOne`: compute first
   cohomology with trivial coefficients by evaluation at a chosen generator.
 
 ## References
 
-* [N. Jacobson, *Lie Algebras*][jacobson1979], Chapter III, §7.
+* {cite "jacobson1979"}[N. Jacobson, _Lie Algebras_], Chapter III, §7.
 -/
 
 public section
@@ -50,8 +55,8 @@ variable (L : Type*) [LieRing L] [LieAlgebra R L]
 variable (M : Type*) [AddCommGroup M] [Module R M]
 variable [LieRingModule L M] [LieModule R L M]
 
-/-- The degree-zero Chevalley--Eilenberg differential, sending `m` to the principal cocycle
-`x ↦ ⁅x, m⁆`. -/
+/-- The degree-zero Chevalley--Eilenberg differential, sending $`m` to the principal cocycle
+$`x \mapsto [x, m]`. -/
 def d₀₁ : M →ₗ[R] oneCochain R L M :=
   (LieModule.toEnd R L M : L →ₗ[R] Module.End R M).flip
 
@@ -64,7 +69,7 @@ theorem d₁₂_comp_d₀₁ :
   ext m x y
   simp
 
-/-- Lie algebra one-cocycles: linear maps annihilated by the differential `d₁₂`. -/
+/-- Lie algebra one-cocycles: linear maps annihilated by the differential {name}`d₁₂`. -/
 def oneCocycle : Submodule R (oneCochain R L M) := LinearMap.ker (d₁₂ R L M)
 
 /-- A linear map is a one-cocycle exactly when it satisfies the cocycle identity. -/
@@ -202,8 +207,8 @@ theorem firstCohomologyEquivOfIsLieAbelian_symm_apply [IsLieAbelian L] [LieModul
   simp
 
 variable {R L} in
-/-- Over a commutative ring `R`, a linear equivalence `e : R ≃ₗ[R] L` identifies first
-cohomology with trivial coefficients `M` with `M` by evaluation at `e 1`. -/
+/-- Over a commutative ring {lean}`R`, a linear equivalence {lean}`e : R ≃ₗ[R] L` identifies first
+cohomology with trivial coefficients {lean}`M` with {lean}`M` by evaluation at {lean}`e 1`. -/
 def firstCohomologyEquivOfRankOne [LieModule.IsTrivial L M]
     (e : R ≃ₗ[R] L) : firstCohomology R L M ≃ₗ[R] M :=
   letI := isLieAbelian_of_linearEquiv_self e
@@ -211,7 +216,8 @@ def firstCohomologyEquivOfRankOne [LieModule.IsTrivial L M]
     ((e.symm.arrowCongr (LinearEquiv.refl R M)).trans (LinearMap.ringLmapEquivSelf R R M))
 
 variable {R L M} in
-/-- The rank-one equivalence for `e : R ≃ₗ[R] L` evaluates a cocycle representative at `e 1`. -/
+/-- The rank-one equivalence for {lean}`e : R ≃ₗ[R] L` evaluates a cocycle representative at
+{lean}`e 1`. -/
 @[simp]
 theorem firstCohomologyEquivOfRankOne_apply_mk [LieModule.IsTrivial L M]
     (e : R ≃ₗ[R] L) (f : oneCocycle R L M) :
@@ -222,8 +228,8 @@ theorem firstCohomologyEquivOfRankOne_apply_mk [LieModule.IsTrivial L M]
   simp [LinearEquiv.arrowCongr_apply]
 
 variable {R L M} in
-/-- For `e : R ≃ₗ[R] L`, the inverse rank-one equivalence sends `m` to the class of
-`x ↦ e.symm x • m`. -/
+/-- For {lean}`e : R ≃ₗ[R] L`, the inverse rank-one equivalence sends {lean}`m` to the class of
+{lean}`fun x : L => e.symm x • m`. -/
 @[simp]
 theorem firstCohomologyEquivOfRankOne_symm_apply [LieModule.IsTrivial L M]
     (e : R ≃ₗ[R] L) (m : M) :

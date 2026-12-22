@@ -8,13 +8,15 @@ module
 public import TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.RootRelations.LongGauss
 public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.PointsFunctor
 
+set_option doc.verso true
+
 /-!
 # Long-root Gauss factorization in the G₂ carrier over 𝔽₃
 
-The opposite long simple-root subgroups of the carrier generated over `𝔽₃` satisfy the
+The opposite long simple-root subgroups of the carrier generated over $`\mathbb{F}_3` satisfy the
 rank-one Gauss relation, in both multiplication orders. The lower-root, coroot, upper-root
 parameters are uniquely determined. The formulas hold on points over arbitrary commutative
-`𝔽₃`-algebras, not only fields or reduced rings.
+$`\mathbb{F}_3`-algebras, not only fields or reduced rings.
 
 Transfer uses the existing matrix comparisons with the integral seven-dimensional carrier;
 it does not identify the generated prime-field carrier with the specialization of the
@@ -22,12 +24,12 @@ integral toral closure, or with an independently pinned simply connected group.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §6.
-* R. W. Carter, *Simple Groups of Lie Type*, §6.1.
+* R. Steinberg, _Lectures on Chevalley Groups_, §6.
+* R. W. Carter, _Simple Groups of Lie Type_, §6.1.
 
 The formal inputs are the integral relations in
-`TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.RootRelations.LongGauss` and the matrix
-comparisons in `TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.PointsFunctor`.
+{module}`TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.RootRelations.LongGauss` and the
+matrix comparisons in {module}`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.PointsFunctor`.
 -/
 
 public section
@@ -38,8 +40,8 @@ universe v
 
 variable (A : Type v) [CommRing A] [Algebra (ZMod 3) A]
 
-/-- The long-simple-root Gauss relation in the carrier generated over `𝔽₃`, with only
-`1 + a * b` required to be a unit. -/
+/-- The long-simple-root Gauss relation in the carrier generated over $`\mathbb{F}_3`, with only
+$`1 + a \cdot b` required to be a unit. -/
 theorem rootSubgroupPoints_inl_one_mul_inr_one (a b : A) (z : Aˣ)
     (hz : (z : A) = 1 + a * b) :
     rootSubgroupPoints (.inl 1) A (Multiplicative.ofAdd a) *
@@ -54,7 +56,7 @@ theorem rootSubgroupPoints_inl_one_mul_inr_one (a b : A) (z : Aˣ)
       (IntegralToralClosure.rootSubgroupPoints_inl_one_mul_inr_one A a b z hz)
 
 /-- The three long-root Gauss parameters are uniquely determined, also over nonreduced
-`𝔽₃`-algebras. -/
+$`\mathbb{F}_3`-algebras. -/
 @[simp↓]
 theorem rootSubgroupPoints_inl_one_mul_inr_one_eq_iff (a b c d : A) (z : Aˣ) :
     rootSubgroupPoints (.inl 1) A (Multiplicative.ofAdd a) *

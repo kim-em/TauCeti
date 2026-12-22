@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Lie.Killing
 public import TauCeti.LinearAlgebra.BilinearForm.Dual.Basis
 
 import TauCeti.Algebra.Lie.Killing.Perfect
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dual bases for the Killing form
@@ -16,24 +19,25 @@ import TauCeti.Algebra.Lie.Killing.Perfect
 For a Lie algebra with nondegenerate Killing form, every basis has a Killing-dual basis. The
 coordinate identities and the basis-independent contraction of a bilinear map against a basis and
 its dual hold for every nondegenerate bilinear form; they live in
-`TauCeti.LinearAlgebra.BilinearForm.Dual.Basis` and apply to the Killing-dual basis directly. This
-file adds the facts that use the Lie structure: the trace of `ad x` vanishes along a basis and its
-Killing dual, and the canonical contraction is invariant under the adjoint action, because the
-Killing form is. Consequently the bracket of `∑ᵢ xᵢ ⊗ yᵢ` vanishes, and the Casimir operator
-`z ↦ ∑ᵢ ⁅⁅z, xᵢ⁆, yᵢ⁆` of the adjoint representation is the identity.
+{module}`TauCeti.LinearAlgebra.BilinearForm.Dual.Basis` and apply to the Killing-dual basis
+directly. This file adds the facts that use the Lie structure: the trace of $`\operatorname{ad}(x)`
+vanishes along a basis and its Killing dual, and the canonical contraction is invariant under the
+adjoint action, because the Killing form is. Consequently the bracket of $`\sum_i x_i \otimes y_i`
+vanishes, and the Casimir operator $`z \mapsto \sum_i [[z, x_i], y_i]` of the adjoint representation
+is the identity.
 
 ## Main definitions
 
-* `TauCeti.killingDualBasis`: the basis dual to a given one under the Killing form.
+* {forward}`TauCeti.killingDualBasis`: the basis dual to a given one under the Killing form.
 
 ## Main results
 
-* `TauCeti.sum_killingForm_lie_killingDualBasis_eq_zero`: the trace of `ad x`, written along a basis
-  and its Killing dual, vanishes.
-* `TauCeti.sum_apply_lie_killingDualBasis_add_eq_zero`: the canonical contraction is invariant under
-  the adjoint action.
-* `TauCeti.sum_lie_killingDualBasis_eq_zero`: `∑ᵢ ⁅xᵢ, yᵢ⁆ = 0`.
-* `TauCeti.sum_lie_lie_killingDualBasis`: the adjoint Casimir operator is the identity.
+* {forward}`TauCeti.sum_killingForm_lie_killingDualBasis_eq_zero`: the trace of
+  $`\operatorname{ad}(x)`, written along a basis and its Killing dual, vanishes.
+* {forward}`TauCeti.sum_apply_lie_killingDualBasis_add_eq_zero`: the canonical contraction is
+  invariant under the adjoint action.
+* {forward}`TauCeti.sum_lie_killingDualBasis_eq_zero`: $`\sum_i [x_i, y_i] = 0`.
+* {forward}`TauCeti.sum_lie_lie_killingDualBasis`: the adjoint Casimir operator is the identity.
 -/
 
 public section
@@ -47,16 +51,18 @@ universe u v w
 variable {K : Type u} {L : Type v} [Field K] [LieRing L] [LieAlgebra K L]
   [LieAlgebra.IsKilling K L]
 
-/-- The basis of `L` **dual to `b` under the Killing form**: `κ (killingDualBasis b i) (b j)` is
-`1` when `i = j` and `0` otherwise. It abbreviates `(killingForm K L).dualBasis` with the
-nondegeneracy supplied by `LieAlgebra.IsKilling`, so Mathlib's `LinearMap.BilinForm.dualBasis` API
-and the expansions in `TauCeti.LinearAlgebra.BilinearForm.Dual.Basis` apply to it unchanged. -/
+/-- The basis of {lean}`L` *dual to {lean}`b` under the Killing form*:
+$`\kappa(\operatorname{killingDualBasis}(b, i), b(j))` is $`1` when $`i = j` and $`0` otherwise. It
+abbreviates {name (full := LinearMap.BilinForm.dualBasis)}`dualBasis` of {lean}`killingForm K L`
+with the nondegeneracy supplied by {name}`LieAlgebra.IsKilling`, so Mathlib's
+{name}`LinearMap.BilinForm.dualBasis` API and the expansions in
+{module}`TauCeti.LinearAlgebra.BilinearForm.Dual.Basis` apply to it unchanged. -/
 noncomputable abbrev killingDualBasis {ι : Type*} [DecidableEq ι] [Finite ι]
     (b : Module.Basis ι K L) : Module.Basis ι K L :=
   (killingForm K L).dualBasis (IsKilling.killingForm_nondegenerate K L) b
 
-/-- **The trace of `ad x`, written along a basis and its Killing dual, vanishes**, because a Lie
-algebra with nondegenerate Killing form is perfect. -/
+/-- *The trace of {forward_lean}`ad x`, written along a basis and its Killing dual, vanishes*,
+because a Lie algebra with nondegenerate Killing form is perfect. -/
 theorem sum_killingForm_lie_killingDualBasis_eq_zero {ι : Type*} [DecidableEq ι] [Fintype ι]
     (b : Module.Basis ι K L) (x : L) :
     ∑ i, killingForm K L ⁅x, b i⁆ (killingDualBasis b i) = 0 := by
@@ -70,9 +76,10 @@ theorem sum_killingForm_lie_killingDualBasis_eq_zero {ι : Type*} [DecidableEq �
   rw [derivedSeries_one_eq_top_of_isKilling]
   exact LieSubmodule.mem_top x
 
-/-- **The element `∑ᵢ xᵢ ⊗ yᵢ` is invariant under the adjoint action.**  Read through a bilinear
-map `f`, the Leibniz expansion of the adjoint action of `z` vanishes: `ad z` and `-ad z` are an
-adjoint pair for the Killing form by its invariance, so the two sums are negatives of each other. -/
+/-- *The element $`\sum_i x_i \otimes y_i` is invariant under the adjoint action.* Read through a
+bilinear map {lean}`f`, the Leibniz expansion of the adjoint action of {lean}`z` vanishes:
+{forward_lean}`ad z` and $`-\operatorname{ad}(z)` are an adjoint pair for the Killing form by its
+invariance, so the two sums are negatives of each other. -/
 theorem sum_apply_lie_killingDualBasis_add_eq_zero {W : Type w} [AddCommGroup W] [Module K W]
     (f : L →ₗ[K] L →ₗ[K] W) {ι : Type*} [DecidableEq ι] [Fintype ι] (b : Module.Basis ι K L)
     (z : L) :
@@ -85,8 +92,8 @@ theorem sum_apply_lie_killingDualBasis_add_eq_zero {W : Type w} [AddCommGroup W]
   simp only [LinearMap.neg_apply, ad_apply, map_neg, Finset.sum_neg_distrib] at h
   rw [← h, add_neg_cancel]
 
-/-- **The bracket of `∑ᵢ xᵢ ⊗ yᵢ` vanishes**: `∑ᵢ ⁅xᵢ, yᵢ⁆ = 0` for a basis `x` and its Killing
-dual `y`. -/
+/-- *The bracket of $`\sum_i x_i \otimes y_i` vanishes*: $`\sum_i [x_i, y_i] = 0` for a basis $`x`
+and its Killing dual $`y`. -/
 @[simp]
 theorem sum_lie_killingDualBasis_eq_zero {ι : Type*} [DecidableEq ι] [Fintype ι]
     (b : Module.Basis ι K L) :
@@ -96,8 +103,8 @@ theorem sum_lie_killingDualBasis_eq_zero {ι : Type*} [DecidableEq ι] [Fintype 
   simp only [map_sum, ← LieModule.traceForm_apply_lie_apply]
   exact sum_killingForm_lie_killingDualBasis_eq_zero b w
 
-/-- **The Casimir operator of the adjoint representation is the identity**:
-`∑ᵢ ⁅⁅z, xᵢ⁆, yᵢ⁆ = z` for a basis `x` and its Killing dual `y`. -/
+/-- *The Casimir operator of the adjoint representation is the identity*:
+$`\sum_i [[z, x_i], y_i] = z` for a basis $`x` and its Killing dual $`y`. -/
 theorem sum_lie_lie_killingDualBasis {ι : Type*} [DecidableEq ι] [Fintype ι]
     (b : Module.Basis ι K L) (z : L) :
     ∑ i, ⁅⁅z, b i⁆, killingDualBasis b i⁆ = z := by

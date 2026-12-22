@@ -8,24 +8,26 @@ module
 public import TauCeti.Algebra.Lie.Current.ResidueCocycle
 public import TauCeti.Algebra.Lie.Current.Topology
 
+set_option doc.verso true
+
 /-!
 # Coordinate changes on formal currents
 
-A formal coordinate `φ = a X + ⋯` acts on `K⸨X⸩ ⊗[K] L` by substituting `φ` in the
-scalar series. This is a continuous Lie automorphism, preserves every order submodule,
-and preserves the residue cocycle of every invariant symmetric form. Thus the cocycle
+A formal coordinate $`\varphi = a X + \cdots` acts on $`K(\!(X)\!) \otimes_K L` by substituting
+$`\varphi` in the scalar series. This is a continuous Lie automorphism, preserves every order
+submodule, and preserves the residue cocycle of every invariant symmetric form. Thus the cocycle
 defining an affine central extension is independent of the formal parameter.
 
-The construction uses Mathlib's `LieAlgebra.ExtendScalars.map` and the Laurent-series
-substitution equivalence. Coordinates multiply by composition of parameters, so the
-induced automorphisms reverse products: substitution by `φ * ψ` first substitutes `φ`
-and then `ψ`. The inverse is substitution by the inverse coordinate.
+The construction uses Mathlib's {name}`LieAlgebra.ExtendScalars.map` and the Laurent-series
+substitution equivalence. Coordinates multiply by composition of parameters, so the induced
+automorphisms reverse products: substitution by $`\varphi \cdot \psi` first substitutes $`\varphi`
+and then $`\psi`. The inverse is substitution by the inverse coordinate.
 
 No finite-dimensionality or characteristic assumption is needed.
 
 ## References
 
-* V. G. Kac, *Infinite-Dimensional Lie Algebras*, 3rd ed., Chapter 7, for the
+* V. G. Kac, _Infinite-Dimensional Lie Algebras_, 3rd ed., Chapter 7, for the
   coordinate-invariant residue cocycle of current algebras.
 -/
 

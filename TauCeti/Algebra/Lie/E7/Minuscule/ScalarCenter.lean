@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.Lie.E7.Minuscule.ChevalleyRelations
 public import TauCeti.Algebra.Lie.E7.Minuscule.Frobenius
 public import TauCeti.Algebra.Lie.Presentation.MinusculeWeightTable.Centralizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar centers of the minuscule E7 carrier
@@ -20,21 +23,21 @@ subgroup and its derived subgroup consist precisely of the elements whose matric
 
 ## Main results
 
-* `TauCeti.E7Minuscule.commute_raising_lowering_iff_eq_smul_one`: the joint centralizer of the
-  fourteen simple-root operators is scalar.
-* `TauCeti.E7Minuscule.rootSubgroupPoints_mem_commutator`: in a subgroup containing the
+* {forward}`TauCeti.E7Minuscule.commute_raising_lowering_iff_eq_smul_one`: the joint centralizer of
+  the fourteen simple-root operators is scalar.
+* {forward}`TauCeti.E7Minuscule.rootSubgroupPoints_mem_commutator`: in a subgroup containing the
   parameter-one simple-root points, every simple-root point lies in the derived subgroup.
-* `TauCeti.E7Minuscule.mem_center_iff_eq_smul_one` and
-  `TauCeti.E7Minuscule.mem_center_commutator_iff_eq_smul_one`: the centers of such a subgroup and
-  of its derived subgroup are its scalar elements.
-* `TauCeti.E7Minuscule.mem_center_commutator_fixedSubgroup_frobenius_iff`: the same for the
+* {forward}`TauCeti.E7Minuscule.mem_center_iff_eq_smul_one` and
+  {forward}`TauCeti.E7Minuscule.mem_center_commutator_iff_eq_smul_one`: the centers of such a
+  subgroup and of its derived subgroup are its scalar elements.
+* {forward}`TauCeti.E7Minuscule.mem_center_commutator_fixedSubgroup_frobenius_iff`: the same for the
   derived subgroup of the Frobenius fixed points.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2 for the commutator formula, and
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2 for the commutator formula, and
   Chapter 11 for the centre and perfectness of the Chevalley groups.
-* R. Steinberg, *Lectures on Chevalley Groups*, §3, for the perfectness and the centre.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3, for the perfectness and the centre.
 -/
 
 public section
@@ -143,7 +146,8 @@ theorem mem_center_iff_eq_smul_one {R : Type*} [CommRing R] (H : Subgroup (point
 
 /-- The center of the derived subgroup of a subgroup containing the fourteen parameter-one
 simple-root points is exactly its scalar elements. This is the center
-`TauCeti.DerivedCentralQuotient` quotients the derived subgroup by. -/
+{name (scope := "TauCeti.GroupTheory.DerivedCentralQuotient")}`TauCeti.DerivedCentralQuotient`
+quotients the derived subgroup by. -/
 theorem mem_center_commutator_iff_eq_smul_one {R : Type*} [CommRing R]
     (H : Subgroup (points R))
     (hroots : ∀ k, rootSubgroupPoints k R (Multiplicative.ofAdd 1) ∈ H)

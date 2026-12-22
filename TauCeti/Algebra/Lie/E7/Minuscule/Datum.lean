@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.MinusculeWeightTable
 public import TauCeti.Algebra.Lie.E7.Minuscule.AdmissibleLattice
 
+set_option doc.verso true
+
 /-!
 # The full-weight E₇ minuscule Chevalley datum
 
@@ -17,15 +19,17 @@ span the full weight lattice, so its Chevalley datum has the simply connected ch
 This supplies the representation and lattice input for comparing its integral Chevalley group
 with the simply connected group, without asserting that comparison here.
 
-The datum specializes `MinusculeWeightTable.chevalleyDatum` to the E₇ weight table. Its action
-pulls back `E7Minuscule.rep` via `DynkinType.serreRepresentation`, which also transports
-admissibility for the Kostant form.
+The datum specializes
+{name (full := TauCeti.MinusculeWeightTable.chevalleyDatum)}`MinusculeWeightTable.chevalleyDatum` to
+the E₇ weight table. Its action pulls back {name (full := TauCeti.E7Minuscule.rep)}`E7Minuscule.rep`
+via {name (full := TauCeti.DynkinType.serreRepresentation)}`DynkinType.serreRepresentation`, which
+also transports admissibility for the Kostant form.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, Plate VI.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§18 and 27.
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapters 2–3.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, Plate VI.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§18 and 27.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapters 2–3.
 -/
 
 public section

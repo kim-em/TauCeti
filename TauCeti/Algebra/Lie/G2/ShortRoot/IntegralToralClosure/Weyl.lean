@@ -9,28 +9,30 @@ public import TauCeti.Algebra.Group.Subgroup.Normalizer
 public import TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.Basic
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Weyl
 
+set_option doc.verso true
+
 /-!
 # Simple Weyl representatives of the short-root G₂ carrier
 
-The pinned word `xᵢ(1) x₋ᵢ(-1) xᵢ(1)` in the integral seven-dimensional carrier normalizes its
+The pinned word $`x_i(1) x_{-i}(-1) x_i(1)` in the integral seven-dimensional carrier normalizes its
 weight torus. Its action is the simple reflection of the numbered simply connected root datum,
 and it carries the positive root subgroup at that node to the negative one with parameter negated.
 These equations hold over every commutative ring, including in characteristics two and three.
 They supply normalizer representatives for transporting the simple root subgroups to other roots.
 
-The construction uses the represented integral `sl₂` triples and the generic Kostant Weyl
+The construction uses the represented integral $`sl_2` triples and the generic Kostant Weyl
 conjugation theorems. It does not identify the carrier with an independently constructed pinned
-simply connected group scheme. The characteristic-three generated carrier has the same matrix
-words, but is treated separately in `TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Weyl`.
+simply connected group scheme. The characteristic-three generated carrier has the same matrix words,
+but is treated separately in {module -checked}`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Weyl`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
-* R. W. Carter, *Simple Groups of Lie Type*, §§6.4 and 7.2.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IX.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
+* R. W. Carter, _Simple Groups of Lie Type_, §§6.4 and 7.2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IX.
 
 The specialization of the Kostant Weyl equations follows
-`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Weyl.Basic`.
+{module -checked}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Weyl.Basic`.
 -/
 
 public section
@@ -50,13 +52,13 @@ local notation "rootGen" => TauCeti.serreRootGenerator CartanMatrix.G₂
 local notation "cartanGen" => TauCeti.serreH ℚ CartanMatrix.G₂
 local notation "node" => G2.simpleIndex valid_G2
 
-/-- The simple Weyl representative at Bourbaki node `i`, with the pinned root parameters. -/
+/-- The simple Weyl representative at Bourbaki node {lean}`i`, with the pinned root parameters. -/
 def simpleWeylPoint (i : Fin 2) (A : Type v) [CommRing A] : points A :=
   rootSubgroupPoints (.inl i) A (Multiplicative.ofAdd 1) *
     rootSubgroupPoints (.inr i) A (Multiplicative.ofAdd (-1)) *
     rootSubgroupPoints (.inl i) A (Multiplicative.ofAdd 1)
 
-/-- The simple representative is the word `xᵢ(1) x₋ᵢ(-1) xᵢ(1)`. -/
+/-- The simple representative is the word $`x_i(1) x_{-i}(-1) x_i(1)`. -/
 theorem simpleWeylPoint_def (i : Fin 2) (A : Type v) [CommRing A] :
     simpleWeylPoint i A =
       rootSubgroupPoints (.inl i) A (Multiplicative.ofAdd 1) *

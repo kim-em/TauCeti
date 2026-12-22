@@ -11,16 +11,17 @@ import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Centralizer.Functorial
 import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Centralizer
 import TauCeti.Algebra.Lie.D4.Tripled.MaximalTorus
 
+set_option doc.verso true
+
 /-!
 # The schematic torus centralizer of the generated tripled D₄ carrier
 
 The rank-four weight torus is its own scheme-theoretic centralizer in the subgroup of
-`GL₂₄` generated over any commutative ground ring by the tripled root subgroups and torus.
-The calculation tests all value algebras, not just field-valued points: the distinct
-characters of the vector and two half-spin representations force a centralizing matrix
-to be diagonal. The invariant triality product then identifies those diagonal carrier
-points with the weight torus.
-In particular the equality retains all infinitesimal centralizer structure, including
+$`\operatorname{GL}_{24}` generated over any commutative ground ring by the tripled root subgroups
+and torus. The calculation tests all value algebras, not just field-valued points: the distinct
+characters of the vector and two half-spin representations force a centralizing matrix to be
+diagonal. The invariant triality product then identifies those diagonal carrier points with the
+weight torus. In particular the equality retains all infinitesimal centralizer structure, including
 in characteristic two.
 
 This concerns the generated carrier, without identifying it with the specialization of the
@@ -28,12 +29,12 @@ integral toral closure or with an independently pinned simply connected group.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §21.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §21.1.
 * SGA 3, Exposé XI, for centralizers of diagonalizable subgroups.
 * The matrix centralizer calculation is
-  `TauCeti.GeneralLinear.centralizerHopfIdeal_weightTorus_le_ker_iff_isDiag`;
+  {name}`TauCeti.GeneralLinear.centralizerHopfIdeal_weightTorus_le_ker_iff_isDiag`;
   the triality-product calculation is
-  `TauCeti.D4Tripled.mem_range_weightTorusPoints_iff_isDiag`.
+  {name}`TauCeti.D4Tripled.mem_range_weightTorusPoints_iff_isDiag`.
 -/
 
 public section

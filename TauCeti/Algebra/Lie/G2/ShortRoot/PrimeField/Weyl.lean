@@ -8,29 +8,31 @@ module
 public import TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.Weyl
 public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.PointsFunctor
 
+set_option doc.verso true
+
 /-!
 # Simple Weyl representatives in the characteristic-three G₂ carrier
 
-The short-root G₂ subgroup generated over `𝔽₃` contains the pinned words
-`nᵢ = xᵢ(1) x₋ᵢ(-1) xᵢ(1)`. They normalize its represented weight torus and act on it by the
+The short-root G₂ subgroup generated over $`\mathbb{F}_3` contains the pinned words
+$`n_i = x_i(1) x_{-i}(-1) x_i(1)`. They normalize its represented weight torus and act on it by the
 numbered simple reflections of the simply connected root datum. They also exchange each positive
 simple root subgroup with its opposite, with the sign fixed by that word.
 
 The equations are obtained from the integral seven-dimensional representation by equality of
 matrices, not by identifying the generated carrier with the specialization of the integral toral
-closure. They hold over arbitrary commutative `𝔽₃`-algebras, including nonreduced ones. They give
-normalizer representatives for the root datum and for transporting the numbered root subgroups.
-No identification with an independently constructed pinned simply connected group scheme is
-asserted.
+closure. They hold over arbitrary commutative $`\mathbb{F}_3`-algebras, including nonreduced ones.
+They give normalizer representatives for the root datum and for transporting the numbered root
+subgroups. No identification with an independently constructed pinned simply connected group scheme
+is asserted.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
-* R. W. Carter, *Simple Groups of Lie Type*, §§6.4 and 7.2.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IX.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
+* R. W. Carter, _Simple Groups of Lie Type_, §§6.4 and 7.2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IX.
 
 The root-parameter and torus-action proofs reuse the integral Kostant Weyl equations in
-`TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.Weyl`.
+{module}`TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.Weyl`.
 -/
 
 public section
@@ -45,13 +47,13 @@ noncomputable section
 
 local notation "node" => G2.simpleIndex valid_G2
 
-/-- The pinned simple Weyl representative in the carrier generated over `𝔽₃`. -/
+/-- The pinned simple Weyl representative in the carrier generated over $`\mathbb{F}_3`. -/
 def simpleWeylPoint (i : Fin 2) (A : Type v) [CommRing A] [Algebra (ZMod 3) A] : points A :=
   rootSubgroupPoints (.inl i) A (Multiplicative.ofAdd 1) *
     rootSubgroupPoints (.inr i) A (Multiplicative.ofAdd (-1)) *
     rootSubgroupPoints (.inl i) A (Multiplicative.ofAdd 1)
 
-/-- The representative is the word `xᵢ(1) x₋ᵢ(-1) xᵢ(1)` in the actual generated carrier. -/
+/-- The representative is the word $`x_i(1) x_{-i}(-1) x_i(1)` in the actual generated carrier. -/
 theorem simpleWeylPoint_def (i : Fin 2) (A : Type v) [CommRing A] [Algebra (ZMod 3) A] :
     simpleWeylPoint i A =
       rootSubgroupPoints (.inl i) A (Multiplicative.ofAdd 1) *
@@ -77,7 +79,7 @@ theorem pointsMap_simpleWeylPoint {A : Type v} {B : Type w} [CommRing A] [CommRi
     toAdd_ofAdd, map_one, map_neg]
 
 /-- The simple representative carries its positive simple root subgroup to the negative one,
-with parameter negated, over every commutative `𝔽₃`-algebra. -/
+with parameter negated, over every commutative $`\mathbb{F}_3`-algebra. -/
 @[simp]
 theorem simpleWeylPoint_conj_rootSubgroupPoints (i : Fin 2) (A : Type v) [CommRing A]
     [Algebra (ZMod 3) A] (u : A) :

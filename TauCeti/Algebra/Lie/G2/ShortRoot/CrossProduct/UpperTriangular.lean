@@ -6,37 +6,41 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.G2.ShortRoot.CrossProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Upper-triangular cross-product automorphisms
 
-In the ordered seven-dimensional weight basis, a nonzero coefficient of the type-`G₂`
-cross product has indices satisfying `i + 3 = k + j`, where `k` and `j` are the inputs
-and `i` is the output. Upper-triangular matrices preserve the associated filtration.
+In the ordered seven-dimensional weight basis, a nonzero coefficient of the type-$`G_2`
+cross product has indices satisfying $`i + 3 = k + j`, where $`k` and $`j` are the inputs
+and $`i` is the output. Upper-triangular matrices preserve the associated filtration.
 Their diagonal parts therefore preserve the cross product whenever the matrices do.
 
 This gives the diagonal equations needed to separate an upper-triangular carrier point
 into its weight-torus and upper-unitriangular factors. This statement about diagonal parts does
 not require invertibility, a field, or a characteristic restriction.
 
-The converse criterion does need a hypothesis on `2`. When `2` is regular in `R`, a matrix
-preserving the cross product is upper triangular as soon as its first column is a regular
-multiple of `e₀` and its second column lies in the span of `e₀` and `e₁`: the weight basis vectors
-`e₀`, `e₁`, `e₂` then span the kernel of the cross product with `e₀`, and the products `e₀ × e₃`,
-`e₀ × e₄`, `e₀ × e₅` are multiples of `e₀`, `e₁`, `e₂`. In other words, when `2` is regular, a
-matrix preserving the cross product that stabilizes the flag formed by the line of `e₀` and the
-plane of `e₀` and `e₁`, and whose entry at `(0, 0)` is regular, is upper triangular.
+The converse criterion does need a hypothesis on $`2`. When $`2` is regular in $`R`, a matrix
+preserving the cross product is upper triangular as soon as its first column is a regular multiple
+of $`e_0` and its second column lies in the span of $`e_0` and $`e_1`: the weight basis vectors
+$`e_0`, $`e_1`, $`e_2` then span the kernel of the cross product with $`e_0`, and the products
+$`e_0 \times e_3`, $`e_0 \times e_4`, $`e_0 \times e_5` are multiples of $`e_0`, $`e_1`, $`e_2`. In
+other words, when $`2` is regular, a matrix preserving the cross product that stabilizes the flag
+formed by the line of $`e_0` and the plane of $`e_0` and $`e_1`, and whose entry at $`(0, 0)` is
+regular, is upper triangular.
 
 The cross-product table and normalization are those of
-`TauCeti.Algebra.Lie.G2.ShortRoot.CrossProduct.Basic`.
+{module}`TauCeti.Algebra.Lie.G2.ShortRoot.CrossProduct.Basic`.
 
 ## Main results
 
-* `TauCeti.G2ShortRoot.preservesG2Cross_diagonal_of_isUpperTriangular`: the diagonal part of an
-  upper-triangular matrix preserving the cross product preserves it.
-* `Matrix.PreservesG2Cross.isUpperTriangular_of_apply_zero_eq_zero`: when `2` is regular, a
-  matrix preserving the cross product whose first column is a regular multiple of `e₀` and whose
-  second column lies in the span of `e₀` and `e₁` is upper triangular.
+* {forward}`TauCeti.G2ShortRoot.preservesG2Cross_diagonal_of_isUpperTriangular`: the diagonal part
+  of an upper-triangular matrix preserving the cross product preserves it.
+* {forward}`Matrix.PreservesG2Cross.isUpperTriangular_of_apply_zero_eq_zero`: when $`2` is regular,
+  a matrix preserving the cross product whose first column is a regular multiple of $`e_0` and whose
+  second column lies in the span of $`e_0` and $`e_1` is upper triangular.
 -/
 
 public section
@@ -102,7 +106,7 @@ private theorem diagonal_cross_entry_of_isUpperTriangular
   rw [hleft, hright] at h
   exact h
 
-/-- The diagonal part of an upper-triangular matrix preserving the type-`G₂` cross product
+/-- The diagonal part of an upper-triangular matrix preserving the type-$`G_2` cross product
 also preserves that cross product, over any commutative ring. -/
 theorem preservesG2Cross_diagonal_of_isUpperTriangular
     {g : Matrix (Fin 7) (Fin 7) R} (htri : g.IsUpperTriangular)
@@ -121,17 +125,17 @@ theorem preservesG2Cross_diagonal_of_isUpperTriangular
 
 /-! ### A criterion for upper triangularity -/
 
-/-- The entries of `g (e₀ × eⱼ) = g₀₀ (e₀ × g eⱼ)`, for a matrix `g` preserving the cross product
-whose first column is `g₀₀ e₀`. -/
+/-- The entries of $`g(e_0 \times e_j) = g_{00} (e_0 \times g(e_j))`, for a matrix {lean}`g`
+preserving the cross product whose first column is $`g_{00} e_0`. -/
 private theorem cross_zero_entry {g : Matrix (Fin 7) (Fin 7) R} (h : PreservesG2Cross g)
     (h0 : ∀ i, i ≠ 0 → g i 0 = 0) (i j : Fin 7) :
     ∑ l, g i l * (crossOperator 0 l j : R) = g 0 0 * ∑ l, (crossOperator 0 i l : R) * g l j := by
   have h' := congrFun (congrFun ((preservesG2Cross_def g).mp h 0) i) j
   simpa [Matrix.mul_apply, Fin.sum_univ_seven, h0, mul_assoc, mul_add] using h'
 
-/-- When `2` is regular, a matrix preserving the cross product whose first column is a regular
-multiple of `e₀` maps `e₁` and `e₂` into the kernel of the cross product with `e₀`, the span of
-`e₀`, `e₁` and `e₂`. -/
+/-- When $`2` is regular, a matrix preserving the cross product whose first column is a regular
+multiple of $`e_0` maps $`e_1` and $`e_2` into the kernel of the cross product with $`e_0`, the span
+of $`e_0`, $`e_1` and $`e_2`. -/
 private theorem apply_one_apply_two_eq_zero {g : Matrix (Fin 7) (Fin 7) R}
     (h : PreservesG2Cross g) (h2 : IsRegular (2 : R)) (h00 : IsRegular (g 0 0))
     (h0 : ∀ i, i ≠ 0 → g i 0 = 0) :
@@ -157,10 +161,10 @@ private theorem apply_one_apply_two_eq_zero {g : Matrix (Fin 7) (Fin 7) R}
   · linear_combination e22
   · linear_combination e32
 
-/-- When `2` is regular, a matrix preserving the cross product whose first column is a regular
-multiple of `e₀` and whose second column lies in the span of `e₀` and `e₁` has upper-triangular
-columns `3`, `4` and `5`: the products `e₀ × e₃`, `e₀ × e₄` and `e₀ × e₅` are multiples of `e₀`,
-`e₁` and `e₂`. -/
+/-- When $`2` is regular, a matrix preserving the cross product whose first column is a regular
+multiple of $`e_0` and whose second column lies in the span of $`e_0` and $`e_1` has
+upper-triangular columns $`3`, $`4` and $`5`: the products $`e_0 \times e_3`, $`e_0 \times e_4` and
+$`e_0 \times e_5` are multiples of $`e_0`, $`e_1` and $`e_2`. -/
 private theorem apply_three_apply_four_apply_five_eq_zero {g : Matrix (Fin 7) (Fin 7) R}
     (h : PreservesG2Cross g) (h2 : IsRegular (2 : R)) (h00 : IsRegular (g 0 0))
     (h0 : ∀ i, i ≠ 0 → g i 0 = 0) (h21 : g 2 1 = 0) :
@@ -182,10 +186,10 @@ private theorem apply_three_apply_four_apply_five_eq_zero {g : Matrix (Fin 7) (F
   · linear_combination e34
   · linear_combination e35
 
-/-- **A matrix preserving the cross product is upper triangular as soon as its first two columns
-are, when `2` is regular.** Over a commutative ring in which `2` is regular, if the first column
-of a matrix preserving the type-`G₂` cross product is a regular multiple of the weight basis
-vector `e₀` and its second column lies in the span of `e₀` and `e₁`, then the matrix is upper
+/-- *A matrix preserving the cross product is upper triangular as soon as its first two columns
+are, when $`2` is regular.* Over a commutative ring in which $`2` is regular, if the first column
+of a matrix preserving the type-$`G_2` cross product is a regular multiple of the weight basis
+vector $`e_0` and its second column lies in the span of $`e_0` and $`e_1`, then the matrix is upper
 triangular. -/
 theorem _root_.Matrix.PreservesG2Cross.isUpperTriangular_of_apply_zero_eq_zero
     {g : Matrix (Fin 7) (Fin 7) R} (h : PreservesG2Cross g) (h2 : IsRegular (2 : R))

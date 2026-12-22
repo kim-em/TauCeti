@@ -11,6 +11,9 @@ import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.StandardComodule
 import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Torus
 import TauCeti.Algebra.Coalgebra.Subcomodule.Corestrict
 import Mathlib.Order.Preorder.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant subspaces of the positive short-root G₂ subgroup
@@ -25,18 +28,21 @@ independently pinned group is asserted here.
 
 ## Main declarations
 
-* `standardComodule`: the standard representation after arbitrary scalar extension from 𝔽₃.
-* `exists_flag_eq_toSubmodule`: every invariant subspace is an initial coordinate span.
-* `flagOrderIso`: the complete lattice of subcomodules, identified with `Fin 8` in its usual order.
+* {forward (full := TauCeti.G2ShortRoot.PrimeField.Positive.standardComodule)}`standardComodule`:
+  the standard representation after arbitrary scalar extension from 𝔽₃.
+* {forward (full := TauCeti.G2ShortRoot.PrimeField.Positive.exists_flag_eq_toSubmodule)}`exists_flag_eq_toSubmodule`:
+  every invariant subspace is an initial coordinate span.
+* {forward (full := TauCeti.G2ShortRoot.PrimeField.Positive.flagOrderIso)}`flagOrderIso`: the
+  complete lattice of subcomodules, identified with {lean}`Fin 8` in its usual order.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §§17 and 21.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§17 and 21.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
 
 The weight extraction and root-point action follow
-`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Generated.StandardComodule`.
-The flag construction uses `TauCeti.Comodule.flagSubcomodule`.
+{module}`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Generated.StandardComodule`.
+The flag construction uses {name}`TauCeti.Comodule.flagSubcomodule`.
 -/
 
 public section
@@ -52,7 +58,8 @@ noncomputable section
 
 variable (k : Type u) [CommRing k] [Algebra (ZMod 3) k]
 
-/-- The standard coordinate morphism of the positive subgroup after scalar extension to `k`. -/
+/-- The standard coordinate morphism of the positive subgroup after scalar extension to {lean}`k`.
+-/
 def standardCoordinateMap : GeneralLinear.coordinateHopfAlgebra k 7 ⟶
     CommHopfAlgCat.baseChange (K := k) coordinateHopfAlgebra :=
   (GeneralLinear.coordinateHopfAlgebraBaseChangeIso (ZMod 3) k 7).inv ≫
@@ -95,7 +102,8 @@ theorem standardCoordinateMap_comp_weightTorusCoordinateMap :
     GeneralLinear.weightTorusBaseChangeCoordinateMap_def, Category.assoc,
     ← (CommHopfAlgCat.baseChangeFunctor (K := k)).map_comp_assoc, htorus]
 
-/-- The positive subgroup's standard representation on `k⁷`, including finite coefficient fields. -/
+/-- The positive subgroup's standard representation on $`k^7`, including finite coefficient fields.
+-/
 @[instance_reducible]
 def standardComodule : Comodule k
     (CommHopfAlgCat.baseChange (K := k) coordinateHopfAlgebra) (Fin 7 → k) :=
@@ -277,7 +285,7 @@ noncomputable def flagOrderIso : Fin 8 ≃o
       simp only [OrderEmbedding.coe_ofStrictMono, ← Subcomodule.mem_toSubmodule,
         Comodule.flagSubcomodule_toSubmodule, hr])
 
-/-- The invariant subspace at index `r` is the span of the first `r` weight vectors. -/
+/-- The invariant subspace at index {lean}`r` is the span of the first {lean}`r` weight vectors. -/
 -- Normalize the structure projections in the indexed comodule type before registering the rule:
 -- `simp` performs that normalization on a caller's expression before matching simp lemmas.
 @[simp]

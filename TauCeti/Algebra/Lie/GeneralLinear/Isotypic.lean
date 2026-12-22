@@ -12,9 +12,12 @@ public import TauCeti.Algebra.Lie.Multiplicity
 import TauCeti.Algebra.Lie.GeneralLinear.Existence
 import TauCeti.Algebra.Lie.UniversalEnveloping.Multiplicity
 import TauCeti.Algebra.Lie.Submodule.Decomposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The single-weight isotypy criterion for `gl_n`
+# The single-weight isotypy criterion for $`gl_n`
 
 This file packages highest-weight existence and uniqueness into isotypy criteria for modules over
 the general linear Lie algebra. If every irreducible submodule has the same highest weight, then
@@ -25,35 +28,37 @@ about the named carrier. A multiplicity-free variant decomposes a completely red
 the named irreducibles of a family of weights, once the highest weight vectors of each weight in
 the family are known to be unique up to scalars and to exhaust those of dominant weight.
 
-The foundational `LieModule.IsIsotypic` assertion is pairwise. The counted direct-sum theorem adds
-complete reducibility explicitly, since it is not automatic for representations of a reductive Lie
-algebra unless its centre acts semisimply.
+The foundational {name}`LieModule.IsIsotypic` assertion is pairwise. The counted direct-sum theorem
+adds complete reducibility explicitly, since it is not automatic for representations of a reductive
+Lie algebra unless its centre acts semisimply.
 
 ## Main results
 
-* `isIsotypic_of_forall_irreducible_exists_isGlHighestWeightVector`: a criterion using a supplied
-  highest-weight vector in every irreducible submodule.
-* `isIsotypicOfType_of_forall_irreducible_exists_isGlHighestWeightVector`: the supplied-vector
-  criterion identifying an arbitrary irreducible type.
-* `isIsotypic_of_forall_isGlHighestWeightVector`: the finite-dimensional criterion over an
-  algebraically closed field.
-* `isIsotypicOfType_of_forall_isGlHighestWeightVector`: the criterion identifying an arbitrary
-  irreducible type from one highest-weight vector.
-* `isGlDominantIntegral_of_forall_isGlHighestWeightVector`: the dominance consequence of the
-  finite-dimensional single-weight hypothesis for a nonzero module.
-* `LieSubmodule.exists_isGlHighestWeightVector_of_forall`: the highest-weight existence criterion
-  for a nonzero submodule.
-* `isIsotypicOfType_glIrreducible_of_forall_isGlHighestWeightVector`: the fixed-carrier criterion.
-* `nonempty_lieModuleEquiv_directSum_glIrreducible_of_forall_isGlHighestWeightVector`: the counted
-  direct-sum criterion for a completely reducible module.
-* `nonempty_lieModuleEquiv_directSum_glIrreducible_of_forall_exists_eq_smul`: the multiplicity-free
-  criterion, decomposing a completely reducible module whose highest weight vectors of each weight
-  in a given family are unique up to scalars.
+* {forward (full := TauCeti.isIsotypic_of_forall_irreducible_exists_isGlHighestWeightVector)}`isIsotypic_of_forall_irreducible_exists_isGlHighestWeightVector`:
+  a criterion using a supplied highest-weight vector in every irreducible submodule.
+* {forward (full := TauCeti.isIsotypicOfType_of_forall_irreducible_exists_isGlHighestWeightVector)}`isIsotypicOfType_of_forall_irreducible_exists_isGlHighestWeightVector`:
+  the supplied-vector criterion identifying an arbitrary irreducible type.
+* {forward (full := TauCeti.isIsotypic_of_forall_isGlHighestWeightVector)}`isIsotypic_of_forall_isGlHighestWeightVector`:
+  the finite-dimensional criterion over an algebraically closed field.
+* {forward (full := TauCeti.isIsotypicOfType_of_forall_isGlHighestWeightVector)}`isIsotypicOfType_of_forall_isGlHighestWeightVector`:
+  the criterion identifying an arbitrary irreducible type from one highest-weight vector.
+* {forward (full := TauCeti.isGlDominantIntegral_of_forall_isGlHighestWeightVector)}`isGlDominantIntegral_of_forall_isGlHighestWeightVector`:
+  the dominance consequence of the finite-dimensional single-weight hypothesis for a nonzero module.
+* {forward}`LieSubmodule.exists_isGlHighestWeightVector_of_forall`: the highest-weight existence
+  criterion for a nonzero submodule.
+* {forward (full := TauCeti.isIsotypicOfType_glIrreducible_of_forall_isGlHighestWeightVector)}`isIsotypicOfType_glIrreducible_of_forall_isGlHighestWeightVector`:
+  the fixed-carrier criterion.
+* {forward (full := TauCeti.nonempty_lieModuleEquiv_directSum_glIrreducible_of_forall_isGlHighestWeightVector)}`nonempty_lieModuleEquiv_directSum_glIrreducible_of_forall_isGlHighestWeightVector`:
+  the counted direct-sum criterion for a completely reducible module.
+* {forward (full := TauCeti.nonempty_lieModuleEquiv_directSum_glIrreducible_of_forall_exists_eq_smul)}`nonempty_lieModuleEquiv_directSum_glIrreducible_of_forall_exists_eq_smul`:
+  the multiplicity-free criterion, decomposing a completely reducible module whose highest weight
+  vectors of each weight in a given family are unique up to scalars.
 
 ## References
 
-The formal precedent is `TauCeti.isIsotypicOfType_of_forall_isHighestWeightVector` in
-`TauCeti/Algebra/Lie/HighestWeight/Isotypic.lean`.
+The formal precedent is
+{name (scope := "TauCeti.Algebra.Lie.HighestWeight.Isotypic")}`TauCeti.isIsotypicOfType_of_forall_isHighestWeightVector`
+in {module -checked}`TauCeti.Algebra.Lie.HighestWeight.Isotypic`.
 -/
 
 public section
@@ -77,9 +82,9 @@ variable {S : Type w} [AddCommGroup S] [Module K S]
   [LieModule K (Matrix n n K) S]
 variable {mu : n → K}
 
-/-- If every irreducible submodule of a `gl_n`-module carries a highest-weight vector of weight
-`mu`, and an irreducible module `S` carries one too, then the original module is isotypic of type
-`S`.
+/-- If every irreducible submodule of a $`gl_n`-module carries a highest-weight vector of weight
+{lean}`mu`, and an irreducible module {lean}`S` carries one too, then the original module is
+isotypic of type {lean}`S`.
 
 This supplied-vector form does not require finite-dimensionality or an algebraically closed
 field. -/
@@ -95,8 +100,8 @@ theorem isIsotypicOfType_of_forall_irreducible_exists_isGlHighestWeightVector
   obtain ⟨v, hv⟩ := h P
   exact nonempty_lieModuleEquiv_of_isGlHighestWeightVector hv hw
 
-/-- If every irreducible submodule of a `gl_n`-module carries a highest-weight vector of weight
-`mu`, then the module is isotypic.
+/-- If every irreducible submodule of a $`gl_n`-module carries a highest-weight vector of weight
+{lean}`mu`, then the module is isotypic.
 
 This form does not require finite-dimensionality or an algebraically closed field: those
 hypotheses are only needed to produce the highest-weight vectors, which are supplied here. -/
@@ -121,9 +126,9 @@ variable {S : Type w} [AddCommGroup S] [Module K S]
   [LieModule K (Matrix (Fin N) (Fin N) K) S]
 variable {mu : Fin N → K}
 
-/-- Every nonzero finite-dimensional submodule of a `gl_N`-module over an algebraically closed field
-contains a highest-weight vector of weight `mu`, when all highest-weight vectors in that submodule
-have that weight. -/
+/-- Every nonzero finite-dimensional submodule of a $`gl_N`-module over an algebraically closed
+field contains a highest-weight vector of weight {lean}`mu`, when all highest-weight vectors in that
+submodule have that weight. -/
 theorem _root_.LieSubmodule.exists_isGlHighestWeightVector_of_forall
     [IsAlgClosed K]
     (P : LieSubmodule K (Matrix (Fin N) (Fin N) K) M) [FiniteDimensional K P]
@@ -152,18 +157,18 @@ private theorem exists_isGlHighestWeightVector_irreducible_of_forall
         (R := K) (L := Matrix (Fin N) (Fin N) K) (M := P)))
     (fun nu v hv => h nu (v : M) (isGlHighestWeightVector_coe_iff.mpr hv))
 
-/-- **The single-weight isotypy criterion for `gl_N`.** If every highest-weight vector in a
-finite-dimensional `gl_N`-module over an algebraically closed field has weight `mu`, then every
-pair of irreducible submodules is equivalent. -/
+/-- *The single-weight isotypy criterion for $`gl_N`.* If every highest-weight vector in a
+finite-dimensional $`gl_N`-module over an algebraically closed field has weight {lean}`mu`, then
+every pair of irreducible submodules is equivalent. -/
 theorem isIsotypic_of_forall_isGlHighestWeightVector [IsAlgClosed K] [FiniteDimensional K M]
     (h : ∀ (nu : Fin N → K) (v : M), IsGlHighestWeightVector nu v → nu = mu) :
     _root_.LieModule.IsIsotypic K (Matrix (Fin N) (Fin N) K) M :=
   isIsotypic_of_forall_irreducible_exists_isGlHighestWeightVector
     (exists_isGlHighestWeightVector_irreducible_of_forall h)
 
-/-- If an irreducible `gl_N`-module `S` carries a highest-weight vector of weight `mu`, then a
-finite-dimensional module over an algebraically closed field whose highest-weight vectors all have
-weight `mu` is isotypic of type `S`. -/
+/-- If an irreducible $`gl_N`-module {lean}`S` carries a highest-weight vector of weight {lean}`mu`,
+then a finite-dimensional module over an algebraically closed field whose highest-weight vectors all
+have weight {lean}`mu` is isotypic of type {lean}`S`. -/
 theorem isIsotypicOfType_of_forall_isGlHighestWeightVector
     [IsAlgClosed K] [FiniteDimensional K M]
     [_root_.LieModule.IsIrreducible K (Matrix (Fin N) (Fin N) K) S]
@@ -173,8 +178,8 @@ theorem isIsotypicOfType_of_forall_isGlHighestWeightVector
   isIsotypicOfType_of_forall_irreducible_exists_isGlHighestWeightVector hw
     (exists_isGlHighestWeightVector_irreducible_of_forall h)
 
-/-- If all highest-weight vectors in a nonzero finite-dimensional `gl_N`-module over an
-algebraically closed field have weight `mu`, then `mu` is dominant integral. -/
+/-- If all highest-weight vectors in a nonzero finite-dimensional $`gl_N`-module over an
+algebraically closed field have weight {lean}`mu`, then {lean}`mu` is dominant integral. -/
 theorem isGlDominantIntegral_of_forall_isGlHighestWeightVector
     [IsAlgClosed K] [FiniteDimensional K M] [Nontrivial M]
     (h : ∀ (nu : Fin N → K) (v : M), IsGlHighestWeightVector nu v → nu = mu) :
@@ -182,9 +187,9 @@ theorem isGlDominantIntegral_of_forall_isGlHighestWeightVector
   obtain ⟨nu, v, hv⟩ := exists_isGlHighestWeightVector (K := K) (n := Fin N) (M := M)
   exact h nu v hv ▸ hv.isGlDominantIntegral
 
-/-- **The single-weight fixed-carrier criterion for `gl_N`.** A finite-dimensional module over an
-algebraically closed field whose highest-weight vectors all have weight `mu` is isotypic of type
-`glIrreducible N mu`. For the zero module this holds vacuously. -/
+/-- *The single-weight fixed-carrier criterion for $`gl_N`.* A finite-dimensional module over an
+algebraically closed field whose highest-weight vectors all have weight {lean}`mu` is isotypic of
+type {lean}`glIrreducible N mu`. For the zero module this holds vacuously. -/
 theorem isIsotypicOfType_glIrreducible_of_forall_isGlHighestWeightVector
     [IsAlgClosed K] [FiniteDimensional K M]
     (h : ∀ (nu : Fin N → K) (v : M), IsGlHighestWeightVector nu v → nu = mu) :
@@ -202,10 +207,10 @@ theorem isIsotypicOfType_glIrreducible_of_forall_isGlHighestWeightVector
   exact isIsotypicOfType_of_forall_isGlHighestWeightVector
     (isGlHighestWeightVector_glIrreducibleGenerator hmu) h
 
-/-- **The single-weight direct-sum criterion for `gl_N`.** A finite-dimensional completely
-reducible `gl_N`-module over an algebraically closed field whose highest-weight vectors all have
-weight `mu` is the direct sum of
-`LieModule.isotypicMultiplicity` copies of the named irreducible `glIrreducible N mu`.
+/-- *The single-weight direct-sum criterion for $`gl_N`.* A finite-dimensional completely
+reducible $`gl_N`-module over an algebraically closed field whose highest-weight vectors all have
+weight {lean}`mu` is the direct sum of
+{name}`LieModule.isotypicMultiplicity` copies of the named irreducible {lean}`glIrreducible N mu`.
 
 Complete reducibility is an explicit hypothesis: it is not automatic for a reductive Lie algebra,
 whose centre may act non-semisimply. For a nonzero module the weight is dominant integral, so the
@@ -229,12 +234,13 @@ theorem nonempty_lieModuleEquiv_directSum_glIrreducible_of_forall_isGlHighestWei
   exact _root_.LieModule.nonempty_lieModuleEquiv_of_isIsotypicOfType _
     (isIsotypicOfType_glIrreducible_of_forall_isGlHighestWeightVector h)
 
-/-- **The multiplicity-free direct-sum criterion for `gl_N`.** Let `M` be a finite-dimensional
-completely reducible `gl_N`-module over an algebraically closed field, and `lam` an injective family
-of weights indexed by `T`. Suppose that every highest weight vector of `M` of dominant weight has
-weight some `lam t`, that every `lam t` is the weight of a highest weight vector, and that any two
-highest weight vectors of weight `lam t` are proportional. Then `M` is the direct sum of the named
-irreducibles `glIrreducible N (lam t)`, each occurring once.
+/-- *The multiplicity-free direct-sum criterion for $`gl_N`.* Let {lean}`M` be a finite-dimensional
+completely reducible $`gl_N`-module over an algebraically closed field, and {lean}`lam` an injective
+family of weights indexed by {lean}`T`. Suppose that every highest weight vector of {lean}`M` of
+dominant weight has weight some $`\operatorname{lam}(t)`, that every $`\operatorname{lam}(t)` is the
+weight of a highest weight vector, and that any two highest weight vectors of weight
+$`\operatorname{lam}(t)` are proportional. Then {lean}`M` is the direct sum of the named
+irreducibles $`\operatorname{glIrreducible}(N, \operatorname{lam}(t))`, each occurring once.
 
 Complete reducibility is again an explicit hypothesis. -/
 theorem nonempty_lieModuleEquiv_directSum_glIrreducible_of_forall_exists_eq_smul

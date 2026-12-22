@@ -7,37 +7,43 @@ module
 
 public import Mathlib.Algebra.Lie.Basic
 public import Mathlib.LinearAlgebra.Dual.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The transpose of a morphism of Lie modules and the double dual
 
-The dual `M* = Module.Dual R M` of a Lie module carries the contragredient action
-`⁅x, φ⁆ m = - φ ⁅x, m⁆` (Mathlib's `Module.Dual.instLieRingModule`). This file lifts two
-linear-algebra constructions to morphisms of Lie modules: transposition, which makes `Module.Dual`
-a contravariant functor, and evaluation into the double dual:
+The dual $`M^*` ({name}`Module.Dual`) of a Lie module carries the contragredient action
+$`[x, \varphi](m) = -\varphi([x, m])` (Mathlib's {name}`Module.Dual.instLieRingModule`). This file
+lifts two linear-algebra constructions to morphisms of Lie modules: transposition, which makes
+{name}`Module.Dual` a contravariant functor, and evaluation into the double dual:
 
-* the transpose `f.dualMap : N* → M*` of a morphism of Lie modules `f : M → N` is again a morphism
-  of Lie modules, and the transpose of an equivalence is an equivalence;
-* the evaluation map `M → M**` is a morphism of Lie modules, hence an equivalence of Lie modules
-  when `M` is reflexive (for instance finite-dimensional over a field).
+* the transpose $`f^* : N^* \to M^*` ({forward}`LieModuleHom.dualMap`) of a morphism of Lie modules
+  $`f : M \to N` is again a morphism of Lie modules, and the transpose of an equivalence is an
+  equivalence;
+* the evaluation map $`M \to M\cdot\cdot` is a morphism of Lie modules, hence an equivalence of Lie
+  modules when $`M` is reflexive (for instance finite-dimensional over a field).
 
-Together they identify the morphism spaces `M →ₗ⁅R,L⁆ N` and `N* →ₗ⁅R,L⁆ M*` whenever `N` is
-reflexive (`TauCeti.LieModule.dualMapEquiv`). This is how statements about morphisms *into* a module
-are traded for statements about morphisms *out of* its dual, for instance when comparing the
-multiplicity of an irreducible module in `M*` with a morphism space out of `M`.
+Together they identify the spaces of Lie module morphisms $`\operatorname{Hom}_{R,L}(M, N)` and
+$`\operatorname{Hom}_{R,L}(N^*, M^*)` whenever $`N` is reflexive
+({forward}`TauCeti.LieModule.dualMapEquiv`). This is how statements about morphisms _into_ a module
+are traded for statements about morphisms _out of_ its dual, for instance when comparing the
+multiplicity of an irreducible module in $`M^*` with a morphism space out of $`M`.
 
 ## Main definitions
 
-* `LieModuleHom.dualMap`: the transpose of a morphism of Lie modules.
-* `LieModuleEquiv.dualMap`: the transpose of an equivalence of Lie modules.
-* `TauCeti.LieModule.dualEval`: the evaluation morphism `M → M**`.
-* `TauCeti.LieModule.evalEquiv`: the evaluation equivalence `M ≃ M**` of a reflexive Lie module.
-* `TauCeti.LieModule.dualMapEquiv`: transposition, as a linear equivalence between
-  `M →ₗ⁅R,L⁆ N` and `N* →ₗ⁅R,L⁆ M*` for reflexive `N`.
+* {forward}`LieModuleHom.dualMap`: the transpose of a morphism of Lie modules.
+* {forward}`LieModuleEquiv.dualMap`: the transpose of an equivalence of Lie modules.
+* {forward}`TauCeti.LieModule.dualEval`: the evaluation morphism $`M \to M\cdot\cdot`.
+* {forward}`TauCeti.LieModule.evalEquiv`: the evaluation equivalence $`M \simeq M\cdot\cdot` of a
+  reflexive Lie module.
+* {forward}`TauCeti.LieModule.dualMapEquiv`: transposition, as a linear equivalence between
+  $`\operatorname{Hom}_{R,L}(M, N)` and $`\operatorname{Hom}_{R,L}(N^*, M^*)` for reflexive $`N`.
 
 ## References
 
-* N. Bourbaki, *Groupes et algèbres de Lie*, Chapitre I, §3.3.
+* N. Bourbaki, _Groupes et algèbres de Lie_, Chapitre I, §3.3.
 -/
 
 public section
@@ -54,9 +60,9 @@ variable [AddCommGroup M] [Module R M] [LieRingModule L M] [LieModule R L M]
 variable [AddCommGroup N] [Module R N] [LieRingModule L N] [LieModule R L N]
 variable [AddCommGroup P] [Module R P] [LieRingModule L P] [LieModule R L P]
 
-/-- **The transpose of a morphism of Lie modules.** For a morphism `f : M → N`, this is the
-morphism `φ ↦ φ ∘ f` between the duals with their contragredient actions, lifting
-`LinearMap.dualMap`. -/
+/-- *The transpose of a morphism of Lie modules.* For a morphism $`f : M \to N`, this is the
+morphism $`\varphi \mapsto \varphi \circ f` between the duals with their contragredient actions,
+lifting {name}`LinearMap.dualMap`. -/
 def dualMap (f : M →ₗ⁅R,L⁆ N) : Dual R N →ₗ⁅R,L⁆ Dual R M where
   __ := f.toLinearMap.dualMap
   map_lie' {x φ} := by
@@ -115,9 +121,9 @@ variable [AddCommGroup M] [Module R M] [LieRingModule L M] [LieModule R L M]
 variable [AddCommGroup N] [Module R N] [LieRingModule L N] [LieModule R L N]
 variable [AddCommGroup P] [Module R P] [LieRingModule L P] [LieModule R L P]
 
-/-- **The transpose of an equivalence of Lie modules.** For an equivalence `e : M ≃ N`, this is the
-equivalence `φ ↦ φ ∘ e` between the duals with their contragredient actions, lifting
-`LinearEquiv.dualMap`. -/
+/-- *The transpose of an equivalence of Lie modules.* For an equivalence $`e : M \simeq N`, this is
+the equivalence $`\varphi \mapsto \varphi \circ e` between the duals with their contragredient
+actions, lifting {name}`LinearEquiv.dualMap`. -/
 def dualMap (e : M ≃ₗ⁅R,L⁆ N) : Dual R N ≃ₗ⁅R,L⁆ Dual R M where
   __ := (e : M →ₗ⁅R,L⁆ N).dualMap
   __ := e.toLinearEquiv.dualMap
@@ -157,8 +163,9 @@ variable [CommRing R] [LieRing L] [LieAlgebra R L]
 variable [AddCommGroup M] [Module R M] [LieRingModule L M] [_root_.LieModule R L M]
 variable [AddCommGroup N] [Module R N] [LieRingModule L N] [_root_.LieModule R L N]
 
-/-- **Evaluation into the double dual as a morphism of Lie modules**: the morphism
-`m ↦ (φ ↦ φ m)` from `M` to `M**`, lifting `Module.Dual.eval R M`. -/
+/-- *Evaluation into the double dual as a morphism of Lie modules*: the morphism
+$`m \mapsto (\varphi \mapsto \varphi m)` from {lean}`M` to $`M\cdot\cdot`, lifting
+{lean}`Module.Dual.eval R M`. -/
 def dualEval : M →ₗ⁅R,L⁆ Dual R (Dual R M) where
   __ := Module.Dual.eval R M
   map_lie' {x m} := by
@@ -174,7 +181,7 @@ theorem toLinearMap_dualEval :
     (dualEval R L M : M →ₗ[R] Dual R (Dual R M)) = Module.Dual.eval R M :=
   (rfl)
 
-/-- **A reflexive Lie module is equivalent to its double dual**, by evaluation. -/
+/-- *A reflexive Lie module is equivalent to its double dual*, by evaluation. -/
 noncomputable def evalEquiv [Module.IsReflexive R M] : M ≃ₗ⁅R,L⁆ Dual R (Dual R M) where
   __ := dualEval R L M
   __ := Module.evalEquiv R M
@@ -204,9 +211,9 @@ section DualMapEquiv
 
 variable (N)
 
-/-- **Transposition identifies the morphisms `M → N` with the morphisms `N* → M*`** when `N` is
-reflexive. The inverse sends `g : N* → M*` to the morphism `M → N` corresponding to
-`m ↦ (φ ↦ g φ m)` under `N ≃ N**`. -/
+/-- *Transposition identifies the morphisms $`M \to N` with the morphisms $`N^* \to M^*`* when
+{lean}`N` is reflexive. The inverse sends $`g : N^* \to M^*` to the morphism $`M \to N`
+corresponding to $`m \mapsto (\varphi \mapsto g \varphi m)` under $`N \simeq N\cdot\cdot`. -/
 noncomputable def dualMapEquiv [Module.IsReflexive R N] :
     (M →ₗ⁅R,L⁆ N) ≃ₗ[R] (Dual R N →ₗ⁅R,L⁆ Dual R M) where
   toFun f := f.dualMap
@@ -227,7 +234,8 @@ theorem dualMapEquiv_apply [Module.IsReflexive R N] (f : M →ₗ⁅R,L⁆ N) :
     dualMapEquiv R L M N f = f.dualMap :=
   (rfl)
 
-/-- The morphism corresponding to `g : N* → M*` pairs with a functional `φ` on `N` through `g`. -/
+/-- The morphism corresponding to $`g : N^* \to M^*` pairs with a functional {lean}`φ` on {lean}`N`
+through {lean}`g`. -/
 @[simp]
 theorem apply_dualMapEquiv_symm_apply [Module.IsReflexive R N] (g : Dual R N →ₗ⁅R,L⁆ Dual R M)
     (m : M) (φ : Dual R N) : φ ((dualMapEquiv R L M N).symm g m) = g φ m := by

@@ -13,6 +13,9 @@ public import Mathlib.Algebra.Field.ZMod
 public import TauCeti.Algebra.Lie.F4.ModularLattice
 import TauCeti.Algebra.Lie.F4.ShortRoot.Modular.Matrix
 import TauCeti.Algebra.Lie.F4.ShortRoot.TorusAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Numbered root differentials of the short-root F₄ carrier over 𝔽₂
@@ -30,21 +33,25 @@ simply connected group scheme is asserted.
 
 ## Main declarations
 
-* `tangentMatrix`: the injective matrix realization of the carrier's tangent space.
-* `tangentMatrix_derivationComp_generator_inl`: the numbered differential on matrices,
-  with coefficients in any commutative 𝔽₂-algebra.
-* `rootVector` and `tangentMatrix_rootVector`: the normalized unit tangent vectors.
-* `rootVector_mem_adjointWeightSpace`: each vector has the numbered signed-simple-root character.
+* {forward (full := TauCeti.F4ShortRoot.PrimeField.tangentMatrix)}`tangentMatrix`: the injective
+  matrix realization of the carrier's tangent space.
+* {forward (full := TauCeti.F4ShortRoot.PrimeField.tangentMatrix_derivationComp_generator_inl)}`tangentMatrix_derivationComp_generator_inl`:
+  the numbered differential on matrices, with coefficients in any commutative 𝔽₂-algebra.
+* {forward (full := TauCeti.F4ShortRoot.PrimeField.rootVector)}`rootVector` and
+  {forward (full := TauCeti.F4ShortRoot.PrimeField.tangentMatrix_rootVector)}`tangentMatrix_rootVector`:
+  the normalized unit tangent vectors.
+* {forward (full := TauCeti.F4ShortRoot.PrimeField.rootVector_mem_adjointWeightSpace)}`rootVector_mem_adjointWeightSpace`:
+  each vector has the numbered signed-simple-root character.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §10.a and §21.1.
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate VIII.
+* J. S. Milne, _Algebraic Groups_ (2017), §10.a and §21.1.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate VIII.
 
 The differential calculation follows
-`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Root.Space`, using the existing integral F₄
-root matrices and their quadratic parametrizations.
+{module -checked}`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Root.Space`, using the existing
+integral F₄ root matrices and their quadratic parametrizations.
 -/
 
 public section
@@ -65,7 +72,8 @@ local notation "Q" => CommHopfAlgCat.quotient H₂₆ J
 
 variable (B : Type*) [CommRing B] [Algebra (ZMod 2) B]
 
-/-- The differential of the carrier's closed immersion into `GL₂₆`, in matrix form. -/
+/-- The differential of the carrier's closed immersion into $`\operatorname{GL}_{26}`, in matrix
+form. -/
 def tangentMatrixLieHom :
     Derivation (ZMod 2) Q (Bialgebra.CounitAlgebra (ZMod 2) Q B) →ₗ⁅B⁆
       Matrix (Fin 26) (Fin 26) B :=
@@ -86,7 +94,7 @@ theorem tangentMatrixLieHom_injective : Function.Injective (tangentMatrixLieHom 
     (HopfIdeal.quotientLieHom_injective J)
 
 /-- The tangent matrix of a vector of the prime-field carrier: the differential of its closed
-embedding in `GL₂₆`, after cotangent duality. -/
+embedding in $`\operatorname{GL}_{26}`, after cotangent duality. -/
 def tangentMatrix : Module.Dual (ZMod 2) (Bialgebra.CotangentSpace (ZMod 2) Q) →ₗ[ZMod 2]
     Matrix (Fin 26) (Fin 26) (ZMod 2) :=
   (tangentMatrixLieHom (ZMod 2)).toLinearMap.comp
@@ -164,7 +172,7 @@ theorem rootDerivation_def (k : Fin 4 ⊕ Fin 4) :
         ((AdditiveGroup.gaTangentLinearEquiv (R := ZMod 2) (B := B)).symm 1) :=
   (rfl)
 
-/-- The normalized differential has the integral Chevalley matrix with coefficients in `B`. -/
+/-- The normalized differential has the integral Chevalley matrix with coefficients in {name}`B`. -/
 @[simp]
 theorem tangentMatrixLieHom_rootDerivation (k : Fin 4 ⊕ Fin 4) :
     tangentMatrixLieHom B (rootDerivation B k) =

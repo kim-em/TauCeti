@@ -7,37 +7,40 @@ module
 
 public import TauCeti.Algebra.Lie.D4.Tripled.GroupScheme
 import TauCeti.Algebra.Lie.Presentation.MinusculeWeightTable.NestedCommutator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjacent-root nested commutators in the tripled D₄ carrier
 
 The numbered root subgroups of the tripled representation satisfy
-`⁅⁅xᵢ(t), xⱼ(s)⁆, x₋ⱼ(r)⁆ = xᵢ(t * s * r)` at adjacent nodes, and the corresponding identity
+$`[[x_i(t), x_j(s)], x_{-j}(r)] = x_i(t s r)` at adjacent nodes, and the corresponding identity
 with all root signs reversed. These equations hold over every commutative coefficient ring,
 including characteristic two. They supply nonzero Chevalley relations for the numbered root
 parametrizations used to compare this explicit carrier with a pinned simply connected group.
 
-The carrier is not identified here with the pinned simply connected group scheme of type `D₄`.
+The carrier is not identified here with the pinned simply connected group scheme of type $`D_4`.
 Transport of these equations to that group requires such an identification.
 
 The integral Serre system and square-zero root matrices give the hypotheses of
-`Matrix.coe_commutatorElement_commutatorElement_eq_one_add_smul`. In particular, vanishing of the
-relevant triple products is established integrally, before passing to the coefficient ring;
+{name}`Matrix.coe_commutatorElement_commutatorElement_eq_one_add_smul`. In particular, vanishing of
+the relevant triple products is established integrally, before passing to the coefficient ring;
 there is no division by two in that ring.
 
 ## Main results
 
-* `TauCeti.D4Tripled.commutatorElement_commutatorElement_rootSubgroupPoints_inl`: the
+* {forward}`TauCeti.D4Tripled.commutatorElement_commutatorElement_rootSubgroupPoints_inl`: the
   positive-root identity at adjacent nodes.
-* `TauCeti.D4Tripled.commutatorElement_commutatorElement_rootSubgroupPoints_inr`: the
+* {forward}`TauCeti.D4Tripled.commutatorElement_commutatorElement_rootSubgroupPoints_inr`: the
   negative-root identity at adjacent nodes.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2.
 * The formal argument is adapted from the adjacent-root calculation in
-  `TauCeti.Algebra.Lie.E7.Minuscule.ChevalleyRelations`, using the integral tripled weight table
-  instead of the E₇ minuscule table.
+  {module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.ChevalleyRelations`, using the integral tripled
+  weight table instead of the E₇ minuscule table.
 -/
 
 public section

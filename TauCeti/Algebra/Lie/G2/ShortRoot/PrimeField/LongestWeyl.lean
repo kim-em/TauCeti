@@ -9,45 +9,48 @@ public import TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.LongestWeyl
 public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Braid
 public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.SpecialIsogeny
 public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Weyl
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The longest Weyl representative in the characteristic-three G₂ carrier
 
-The short-root `G₂` carrier generated over `𝔽₃` contains the product
+The short-root $`G_2` carrier generated over $`\mathbb{F}_3` contains the product
 
-```text
+```
 n = (n₀ n₁)³ = (n₁ n₀)³
 ```
 
-of the pinned rank-one words `nᵢ = xᵢ(1) x₋ᵢ(-1) xᵢ(1)`, a representative of the longest element
-of the Weyl group. Over every commutative `𝔽₃`-algebra it is an involution, it inverts the weight
-torus, and it exchanges each numbered simple root subgroup with its opposite. These equations are
-transferred from the integral carrier through the faithful matrix inclusions.
+of the pinned rank-one words $`n_i = x_i(1) x_{-i}(-1) x_i(1)`, a representative of the longest
+element of the Weyl group. Over every commutative $`\mathbb{F}_3`-algebra it is an involution, it
+inverts the weight torus, and it exchanges each numbered simple root subgroup with its opposite.
+These equations are transferred from the integral carrier through the faithful matrix inclusions.
 
-The exceptional isogeny of the carrier exchanges the two pinned words, because `-1` is its own
-cube. By the braid relation it therefore fixes `n`. This is the property that makes `n` a Weyl
-representative inside the Ree groups `²G₂(q)`, whose Steinberg endomorphism is an odd power of
+The exceptional isogeny of the carrier exchanges the two pinned words, because $`-1` is its own
+cube. By the braid relation it therefore fixes $`n`. This is the property that makes $`n` a Weyl
+representative inside the Ree groups $`{}^2G_2(q)`, whose Steinberg endomorphism is an odd power of
 the isogeny.
 
-The carrier is not identified here with an independently pinned group scheme of type `G₂`.
+The carrier is not identified here with an independently pinned group scheme of type $`G_2`.
 
 ## Main declarations
 
-* `TauCeti.G2ShortRoot.PrimeField.longestWeylPoint`: the point `(n₀ n₁)³`.
-* `TauCeti.G2ShortRoot.PrimeField.longestWeylPoint_mul_self`: it is an involution.
-* `TauCeti.G2ShortRoot.PrimeField.longestWeylPoint_conj_weightTorusPoints` and
-  `TauCeti.G2ShortRoot.PrimeField.longestWeylPoint_conj_rootSubgroupPoints`: its action on the
-  weight torus and on the numbered simple root subgroups.
-* `TauCeti.G2ShortRoot.PrimeField.specialIsogeny_simpleWeylPoint` and
-  `TauCeti.G2ShortRoot.PrimeField.specialIsogeny_longestWeylPoint`: the exceptional isogeny
+* {forward}`TauCeti.G2ShortRoot.PrimeField.longestWeylPoint`: the point $`(n_0 n_1)^3`.
+* {forward}`TauCeti.G2ShortRoot.PrimeField.longestWeylPoint_mul_self`: it is an involution.
+* {forward}`TauCeti.G2ShortRoot.PrimeField.longestWeylPoint_conj_weightTorusPoints` and
+  {forward}`TauCeti.G2ShortRoot.PrimeField.longestWeylPoint_conj_rootSubgroupPoints`: its action on
+  the weight torus and on the numbered simple root subgroups.
+* {forward}`TauCeti.G2ShortRoot.PrimeField.specialIsogeny_simpleWeylPoint` and
+  {forward}`TauCeti.G2ShortRoot.PrimeField.specialIsogeny_longestWeylPoint`: the exceptional isogeny
   exchanges the two pinned words and fixes the longest Weyl representative.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §§12.4 and 13.7.
-* R. Steinberg, *Lectures on Chevalley Groups*, §11.
-* R. Ree, *A family of simple groups associated with the simple Lie algebra of type (G₂)*,
-  Amer. J. Math. **83** (1961), 432–462.
+* R. W. Carter, _Simple Groups of Lie Type_, §§12.4 and 13.7.
+* R. Steinberg, _Lectures on Chevalley Groups_, §11.
+* R. Ree, _A family of simple groups associated with the simple Lie algebra of type (G₂)_,
+  Amer. J. Math. *83* (1961), 432–462.
 -/
 
 public section
@@ -58,8 +61,8 @@ universe v w
 
 noncomputable section
 
-/-- The representative `(n₀ n₁)³` of the longest element of the Weyl group of type `G₂`, in the
-carrier generated over `𝔽₃`. -/
+/-- The representative $`(n_0 n_1)^3` of the longest element of the Weyl group of type $`G_2`, in
+the carrier generated over $`\mathbb{F}_3`. -/
 def longestWeylPoint (A : Type v) [CommRing A] [Algebra (ZMod 3) A] : points A :=
   (simpleWeylPoint 0 A * simpleWeylPoint 1 A) ^ 3
 
@@ -70,7 +73,7 @@ theorem longestWeylPoint_def (A : Type v) [CommRing A] [Algebra (ZMod 3) A] :
   (rfl)
 
 /-- The longest Weyl representative is also the cube of the product of the two pinned rank-one
-words in the other order: this is the braid relation of type `G₂`. -/
+words in the other order: this is the braid relation of type $`G_2`. -/
 theorem longestWeylPoint_eq_simpleWeylPoint_one_mul_simpleWeylPoint_zero_pow (A : Type v)
     [CommRing A] [Algebra (ZMod 3) A] :
     longestWeylPoint A = (simpleWeylPoint 1 A * simpleWeylPoint 0 A) ^ 3 := by
@@ -93,8 +96,8 @@ theorem pointsMap_longestWeylPoint {A : Type v} {B : Type w} [CommRing A] [CommR
     pointsMap f (longestWeylPoint A) = longestWeylPoint B := by
   simp only [longestWeylPoint_def, map_pow, map_mul, pointsMap_simpleWeylPoint]
 
-/-- **The longest Weyl representative is an involution**, over every commutative
-`𝔽₃`-algebra. -/
+/-- *The longest Weyl representative is an involution*, over every commutative
+$`\mathbb{F}_3`-algebra. -/
 @[simp]
 theorem longestWeylPoint_mul_self (A : Type v) [CommRing A] [Algebra (ZMod 3) A] :
     longestWeylPoint A * longestWeylPoint A = 1 := by
@@ -109,7 +112,7 @@ theorem inv_longestWeylPoint (A : Type v) [CommRing A] [Algebra (ZMod 3) A] :
 
 variable {A : Type v} [CommRing A] [Algebra (ZMod 3) A]
 
-/-- **The longest Weyl representative inverts the weight torus** of the characteristic-three
+/-- *The longest Weyl representative inverts the weight torus* of the characteristic-three
 carrier. -/
 @[simp]
 theorem longestWeylPoint_conj_weightTorusPoints (s : Fin 2 → Aˣ) :
@@ -128,8 +131,8 @@ theorem longestWeylPoint_mem_normalizer_weightTorusPoints (A : Type v) [CommRing
   (weightTorusPoints A).mem_normalizer_range_of_surjective inv_surjective fun s => by
     rw [longestWeylPoint_conj_weightTorusPoints, map_inv]
 
-/-- Over a nontrivial `𝔽₃`-algebra the longest Weyl representative is not a point of the weight
-torus. -/
+/-- Over a nontrivial $`\mathbb{F}_3`-algebra the longest Weyl representative is not a point of the
+weight torus. -/
 theorem longestWeylPoint_notMem_range_weightTorusPoints [Nontrivial A] :
     longestWeylPoint A ∉ (weightTorusPoints A).range := by
   rintro ⟨s, hs⟩
@@ -137,8 +140,8 @@ theorem longestWeylPoint_notMem_range_weightTorusPoints [Nontrivial A] :
   apply Subtype.ext
   simpa only [coe_weightTorusPoints, coe_longestWeylPoint] using congrArg Subtype.val hs
 
-/-- **The longest Weyl representative exchanges each numbered simple root subgroup with its
-opposite**, negating the root parameter: `n x_{±αᵢ}(t) n⁻¹ = x_{∓αᵢ}(-t)`. -/
+/-- *The longest Weyl representative exchanges each numbered simple root subgroup with its
+opposite*, negating the root parameter: $`n x_{\pm\alpha_i}(t) n^{-1} = x_{\mp\alpha_i}(-t)`. -/
 @[simp]
 theorem longestWeylPoint_conj_rootSubgroupPoints (k : Fin 2 ⊕ Fin 2) (u : Multiplicative A) :
     longestWeylPoint A * rootSubgroupPoints k A u * (longestWeylPoint A)⁻¹ =
@@ -150,14 +153,14 @@ theorem longestWeylPoint_conj_rootSubgroupPoints (k : Fin 2 ⊕ Fin 2) (u : Mult
 
 /-! ### The exceptional isogeny -/
 
-/-- **The exceptional isogeny exchanges the two pinned rank-one words.** The parameters `1` and
-`-1` of the word are their own cubes, so the cubing at the short node is not visible. -/
+/-- *The exceptional isogeny exchanges the two pinned rank-one words.* The parameters $`1` and
+$`-1` of the word are their own cubes, so the cubing at the short node is not visible. -/
 @[simp]
 theorem specialIsogeny_simpleWeylPoint (i : Fin 2) :
     specialIsogeny A (simpleWeylPoint i A) = simpleWeylPoint (Equiv.swap 0 1 i) A := by
   fin_cases i <;> simp [simpleWeylPoint_def]
 
-/-- **The exceptional isogeny fixes the longest Weyl representative**: it exchanges the two
+/-- *The exceptional isogeny fixes the longest Weyl representative*: it exchanges the two
 pinned words, and the two resulting expressions agree by the braid relation. -/
 @[simp]
 theorem specialIsogeny_longestWeylPoint :

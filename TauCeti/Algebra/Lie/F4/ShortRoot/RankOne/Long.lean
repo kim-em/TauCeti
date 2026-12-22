@@ -10,27 +10,31 @@ public import TauCeti.Algebra.Lie.Sl2.Integration
 import TauCeti.LinearAlgebra.Matrix.Step
 import Mathlib.LinearAlgebra.Matrix.Integer
 
+set_option doc.verso true
+
 /-!
 # Long rank-one maps on the short-root F4 module
 
 The two long simple roots of the twenty-six-dimensional F₄ module have square-zero raising and
-lowering operators. Their products are the projections onto weights of coroot coordinate `1`
-and `-1`. Integrating these matrix units gives faithful SL₂ maps over every commutative ring,
+lowering operators. Their products are the projections onto weights of coroot coordinate $`1`
+and $`-1`. Integrating these matrix units gives faithful SL₂ maps over every commutative ring,
 including nonreduced rings and characteristic two. Upper and lower transvections have the
 prescribed root parameters, and the diagonal torus has the prescribed simple-coroot values.
 
-The nodes are indexed by `Fin 2`, embedded in the Bourbaki `Fin 4` by `Fin.castAdd 2`; thus they
-are exactly the long nodes, not a renumbering of the whole diagram. This file constructs matrix
-maps only. Their restriction to the prime-field carrier is in `PrimeField.RankOne.Long`.
+The nodes are indexed by {lean}`Fin 2`, embedded in the Bourbaki {lean}`Fin 4` by
+{lean}`Fin.castAdd 2`; thus they are exactly the long nodes, not a renumbering of the whole diagram.
+This file constructs matrix maps only. Their restriction to the prime-field carrier is in
+the companion module PrimeField.RankOne.Long.
 
-The construction uses `TauCeti.Sl2.squareZeroSL2Hom` and the existing integral short-root matrices.
-The root/coroot comparison follows the rank-one interface in `TauCeti.E7Minuscule`.
+The construction uses {name}`TauCeti.Sl2.squareZeroSL2Hom` and the existing integral short-root
+matrices. The root/coroot comparison follows the rank-one interface in the TauCeti.E7Minuscule
+development.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
-* R. W. Carter, *Simple Groups of Lie Type*, Chapter 6.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate VIII.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
+* R. W. Carter, _Simple Groups of Lie Type_, Chapter 6.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate VIII.
 -/
 
 public section
@@ -157,7 +161,8 @@ theorem longRankOneGL_lower_transvection (t : R) :
   rw [longRankOneGL, Sl2.coe_squareZeroSL2Hom_lower,
     coe_rootSubgroupPoints_inr_of_lt_two _ i.isLt, toAdd_ofAdd]
 
-/-- The diagonal `diag(u,u⁻¹)` maps to the weight-torus value of the numbered simple coroot. -/
+/-- The diagonal $`\operatorname{diag}(u,u^{-1})` maps to the weight-torus value of the numbered
+simple coroot. -/
 @[simp]
 theorem longRankOneGL_diag2nUnit (u : Rˣ) :
     longRankOneGL R i (Matrix.SpecialLinearGroup.diag2nUnit

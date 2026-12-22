@@ -7,59 +7,71 @@ module
 
 public import Mathlib.Algebra.Lie.DirectSum
 public import TauCeti.Algebra.Lie.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # External direct sums of Lie modules
 
-This file supplements `Mathlib/Algebra/Lie/DirectSum.lean`, which puts a Lie module structure on an
-external direct sum `⨁ i, Pᵢ` and provides the inclusion `DirectSum.lieModuleOf` and the projection
-`DirectSum.lieModuleComponent` as morphisms of Lie modules. Those two come with no application
-lemmas; the ones saying they are the underlying `DirectSum.of` and evaluation are recorded here, so
-that no consumer has to unfold either definition.
+This file supplements {module}`Mathlib.Algebra.Lie.DirectSum`, which puts a Lie module structure on
+an external direct sum $`\bigoplus i, P_i` and provides the inclusion {name}`DirectSum.lieModuleOf`
+and the projection {name}`DirectSum.lieModuleComponent` as morphisms of Lie modules. Those two come
+with no application lemmas; the ones saying they are the underlying {name}`DirectSum.of` and
+evaluation are recorded here, so that no consumer has to unfold either definition.
 
-They are what makes the **morphism space additive over a direct sum in its target**: a morphism
-from a Lie module `S` into a finite external direct sum is the family of its components, and a
-finite family of components reassembles to the element it came from. That is
-`TauCeti.LieModule.lieModuleHomDirectSumEquiv`. In its *source* the morphism space is additive over
-any external direct sum: by the universal property `DirectSum.toModule`, a morphism out of `⨁ i, Pᵢ`
-is the family of its restrictions to the summands (`TauCeti.LieModule.directSumLieModuleHomEquiv`).
+They are what makes the *morphism space additive over a direct sum in its target*: a morphism from a
+Lie module $`S` into a finite external direct sum is the family of its components, and a finite
+family of components reassembles to the element it came from. That is
+{forward}`TauCeti.LieModule.lieModuleHomDirectSumEquiv`. In its _source_ the morphism space is
+additive over any external direct sum: by the universal property {name}`DirectSum.toModule`, a
+morphism out of $`\bigoplus i, P_i` is the family of its restrictions to the summands
+({forward}`TauCeti.LieModule.directSumLieModuleHomEquiv`).
 
 The file also refines the two ways an external direct sum is transported to Mathlib's Lie module
-structure: along a family of morphisms of the summands (`DirectSum.lieModuleMap`, refining
-`DirectSum.lmap`, and `DirectSum.lieModuleEquivCongrRight`, refining
-`DirectSum.congrLinearEquiv`) and along an equivalence of the index type
-(`DirectSum.lieModuleEquivCongrLeft`, refining `DirectSum.lequivCongrLeft`). The bracket acts
-summand by summand, so in each case the only thing to check is that Mathlib's underlying linear map
-is equivariant; the `_toLinearMap` and `_toLinearEquiv` lemmas record which map that is, so that
+structure: along a family of morphisms of the summands ({forward}`DirectSum.lieModuleMap`, refining
+{name}`DirectSum.lmap`, and {forward}`DirectSum.lieModuleEquivCongrRight`, refining
+{name}`DirectSum.congrLinearEquiv`) and along an equivalence of the index type
+({forward}`DirectSum.lieModuleEquivCongrLeft`, refining {name}`DirectSum.lequivCongrLeft`). The
+bracket acts summand by summand, so in each case the only thing to check is that Mathlib's
+underlying linear map is equivariant; the lemmas {forward}`DirectSum.lieModuleMap_toLinearMap`,
+{forward}`DirectSum.lieModuleEquivCongrRight_toLinearEquiv` and
+{forward}`DirectSum.lieModuleEquivCongrLeft_toLinearEquiv` record which map that is, so that
 Mathlib's API for it stays reachable.
 
 ## Main definitions
 
-* `TauCeti.LieModule.lieModuleHomDirectSumEquiv`: **the morphism space is additive over a direct
-  sum in its target**, `(S →ₗ⁅R,L⁆ ⨁ i, Pᵢ) ≃ₗ[R] Π i, (S →ₗ⁅R,L⁆ Pᵢ)`.
-* `TauCeti.LieModule.directSumLieModuleHomEquiv`: **the morphism space is additive over a direct
-  sum in its source**, `((⨁ i, Pᵢ) →ₗ⁅R,L⁆ S) ≃ₗ[R] Π i, (Pᵢ →ₗ⁅R,L⁆ S)`.
-* `DirectSum.lieModuleMap` and `DirectSum.lieModuleEquivCongrRight`: a family of morphisms,
-  respectively of equivalences, of the summands acts on the external direct sum.
-* `DirectSum.lieModuleEquivCongrLeft`: **reindexing an external direct sum of Lie modules** along
-  an equivalence of index types.
+* {forward}`TauCeti.LieModule.lieModuleHomDirectSumEquiv`: *the morphism space is additive over a
+  direct sum in its target*, an $`R`-linear equivalence
+  $`\operatorname{Hom}_{R,L}(S, \bigoplus_i P_i) \simeq_R \prod_i \operatorname{Hom}_{R,L}(S, P_i)`
+  of spaces of Lie module morphisms.
+* {forward}`TauCeti.LieModule.directSumLieModuleHomEquiv`: *the morphism space is additive over a
+  direct sum in its source*, an $`R`-linear equivalence
+  $`\operatorname{Hom}_{R,L}(\bigoplus_i P_i, S) \simeq_R \prod_i \operatorname{Hom}_{R,L}(P_i, S)`
+  of spaces of Lie module morphisms.
+* {forward}`DirectSum.lieModuleMap` and {forward}`DirectSum.lieModuleEquivCongrRight`: a family of
+  morphisms, respectively of equivalences, of the summands acts on the external direct sum.
+* {forward}`DirectSum.lieModuleEquivCongrLeft`: *reindexing an external direct sum of Lie modules*
+  along an equivalence of index types.
 
 ## Main results
 
-* `DirectSum.lieModuleOf_apply` and `DirectSum.lieModuleComponent_apply`: the inclusion and the
-  projection of an external direct sum of Lie modules are `DirectSum.of` and evaluation.
-* `DirectSum.lof_lie`: the linear inclusion `DirectSum.lof` of a summand commutes with the Lie
-  action.
-* `DirectSum.isNilpotent_toEnd_iff`: an element acts nilpotently on a finite external direct sum
-  exactly when it acts nilpotently on every summand.
+* {forward}`DirectSum.lieModuleOf_apply` and {forward}`DirectSum.lieModuleComponent_apply`: the
+  inclusion and the projection of an external direct sum of Lie modules are {name}`DirectSum.of` and
+  evaluation.
+* {forward}`DirectSum.lof_lie`: the linear inclusion {name}`DirectSum.lof` of a summand commutes
+  with the Lie action.
+* {forward}`DirectSum.isNilpotent_toEnd_iff`: an element acts nilpotently on a finite external
+  direct sum exactly when it acts nilpotently on every summand.
 
 ## Applications
 
-Additivity of the morphism space is the ingredient that `TauCeti/Algebra/Lie/Schur.lean` names as
-missing from its dimension form of Schur's lemma, and with which
-`TauCeti/Algebra/Lie/Multiplicity.lean` reads a multiplicity off `dim_K (S →ₗ⁅K,L⁆ M)`. The
-transport definitions are what regroup a decomposition of a module into irreducibles by isomorphism
-type, in `TauCeti/Algebra/Lie/Submodule/DirectSum.lean`.
+Additivity of the morphism space is the ingredient that {module -checked}`TauCeti.Algebra.Lie.Schur`
+names as missing from its dimension form of Schur's lemma, and with which
+{module -checked}`TauCeti.Algebra.Lie.Multiplicity` reads a multiplicity off the dimension
+$`\dim_K \operatorname{Hom}_{K,L}(S, M)` of the space of Lie module morphisms.
+The transport definitions are what regroup a decomposition of a module into irreducibles by
+isomorphism type, in {module -checked}`TauCeti.Algebra.Lie.Submodule.DirectSum`.
 -/
 
 public section
@@ -77,14 +89,15 @@ variable [CommRing R] [LieRing L]
 variable [∀ i, AddCommGroup (P i)] [∀ i, Module R (P i)]
 variable [∀ i, LieRingModule L (P i)]
 
-/-- The inclusion of a summand into an external direct sum of Lie modules is `DirectSum.of`. -/
+/-- The inclusion of a summand into an external direct sum of Lie modules is {name}`DirectSum.of`.
+-/
 @[simp]
 theorem lieModuleOf_apply [DecidableEq ι] (i : ι) (x : P i) :
     lieModuleOf R ι L P i x = of P i x :=
   (rfl)
 
-/-- **The inclusion of a summand commutes with the Lie action**: `DirectSum.lof` is the underlying
-linear map of the Lie module morphism `DirectSum.lieModuleOf`. -/
+/-- *The inclusion of a summand commutes with the Lie action*: {name}`DirectSum.lof` is the
+underlying linear map of the Lie module morphism {name}`DirectSum.lieModuleOf`. -/
 @[simp]
 theorem lof_lie [DecidableEq ι] (i : ι) (x : L) (m : P i) :
     lof R ι P i ⁅x, m⁆ = ⁅x, lof R ι P i m⁆ :=
@@ -105,8 +118,8 @@ variable {P : ι → Type w₁} [∀ i, AddCommGroup (P i)] [∀ i, Module R (P 
   [∀ i, LieRingModule L (P i)] [∀ i, LieModule R L (P i)]
 
 open LieModule in
-/-- **An element acts nilpotently on a finite external direct sum of Lie modules exactly when it
-acts nilpotently on every summand.** The action is summand by summand, so a power of it vanishes on
+/-- *An element acts nilpotently on a finite external direct sum of Lie modules exactly when it
+acts nilpotently on every summand.* The action is summand by summand, so a power of it vanishes on
 the sum exactly when it vanishes on each summand, and finitely many summands have a common
 vanishing power. -/
 theorem isNilpotent_toEnd_iff [Finite ι] {x : L} :
@@ -135,9 +148,9 @@ variable {P : ι → Type w₁} [∀ i, AddCommGroup (P i)] [∀ i, Module R (P 
 variable {Q : ι → Type w₄} [∀ i, AddCommGroup (Q i)] [∀ i, Module R (Q i)]
   [∀ i, LieRingModule L (Q i)]
 
-/-- **A family of morphisms of the summands, as a morphism of the external direct sums.** Its
-underlying linear map is Mathlib's `DirectSum.lmap`, so it acts componentwise; the bracket does
-too, which is all that equivariance needs. -/
+/-- *A family of morphisms of the summands, as a morphism of the external direct sums.* Its
+underlying linear map is Mathlib's {name}`DirectSum.lmap`, so it acts componentwise; the bracket
+does too, which is all that equivariance needs. -/
 def lieModuleMap (f : ∀ i, P i →ₗ⁅R,L⁆ Q i) : (⨁ i, P i) →ₗ⁅R,L⁆ ⨁ i, Q i :=
   { lmap fun i ↦ (f i : P i →ₗ[R] Q i) with
     map_lie' := by
@@ -146,7 +159,7 @@ def lieModuleMap (f : ∀ i, P i →ₗ⁅R,L⁆ Q i) : (⨁ i, P i) →ₗ⁅R,
       simp [lie_module_bracket_apply] }
 
 /-- The underlying linear map of a family of morphisms of the summands is Mathlib's
-`DirectSum.lmap`, which is how its API is reached. -/
+{name}`DirectSum.lmap`, which is how its API is reached. -/
 @[simp]
 theorem lieModuleMap_toLinearMap (f : ∀ i, P i →ₗ⁅R,L⁆ Q i) :
     (lieModuleMap f : (⨁ i, P i) →ₗ[R] ⨁ i, Q i) = lmap fun i ↦ (f i : P i →ₗ[R] Q i) :=
@@ -157,15 +170,16 @@ theorem lieModuleMap_apply (f : ∀ i, P i →ₗ⁅R,L⁆ Q i) (x : ⨁ i, P i)
     lieModuleMap f x i = f i (x i) :=
   (rfl)
 
-/-- **A family of equivalences of the summands, as an equivalence of the external direct sums.**
-Its underlying linear equivalence is Mathlib's `DirectSum.congrLinearEquiv`, whose inverse is
-already the family of inverses; equivariance is that of the underlying `DirectSum.lieModuleMap`. -/
+/-- *A family of equivalences of the summands, as an equivalence of the external direct sums.* Its
+underlying linear equivalence is Mathlib's {name}`DirectSum.congrLinearEquiv`, whose inverse is
+already the family of inverses; equivariance is that of the underlying
+{name}`DirectSum.lieModuleMap`. -/
 def lieModuleEquivCongrRight (e : ∀ i, P i ≃ₗ⁅R,L⁆ Q i) : (⨁ i, P i) ≃ₗ⁅R,L⁆ ⨁ i, Q i :=
   { congrLinearEquiv fun i ↦ (e i : P i ≃ₗ[R] Q i) with
     map_lie' := (lieModuleMap fun i ↦ (e i : P i →ₗ⁅R,L⁆ Q i)).map_lie' }
 
 /-- The underlying linear equivalence of a family of equivalences of the summands is Mathlib's
-`DirectSum.congrLinearEquiv`, which is how its API is reached. -/
+{name}`DirectSum.congrLinearEquiv`, which is how its API is reached. -/
 @[simp]
 theorem lieModuleEquivCongrRight_toLinearEquiv (e : ∀ i, P i ≃ₗ⁅R,L⁆ Q i) :
     (lieModuleEquivCongrRight e : (⨁ i, P i) ≃ₗ[R] ⨁ i, Q i)
@@ -184,8 +198,8 @@ theorem lieModuleEquivCongrRight_symm (e : ∀ i, P i ≃ₗ⁅R,L⁆ Q i) :
   (rfl)
 
 variable (R L) in
-/-- **Reindexing an external direct sum of Lie modules** along an equivalence of index types. Its
-underlying linear equivalence is Mathlib's `DirectSum.lequivCongrLeft`. -/
+/-- *Reindexing an external direct sum of Lie modules* along an equivalence of index types. Its
+underlying linear equivalence is Mathlib's {name}`DirectSum.lequivCongrLeft`. -/
 def lieModuleEquivCongrLeft (h : ι ≃ κ) : (⨁ i, P i) ≃ₗ⁅R,L⁆ ⨁ k, P (h.symm k) :=
   { lequivCongrLeft R h with
     map_lie' := by
@@ -194,8 +208,8 @@ def lieModuleEquivCongrLeft (h : ι ≃ κ) : (⨁ i, P i) ≃ₗ⁅R,L⁆ ⨁ k
       simp [lequivCongrLeft_apply, lie_module_bracket_apply] }
 
 variable (R L) in
-/-- The underlying linear equivalence of a reindexing is Mathlib's `DirectSum.lequivCongrLeft`,
-which is how its API is reached. -/
+/-- The underlying linear equivalence of a reindexing is Mathlib's
+{name}`DirectSum.lequivCongrLeft`, which is how its API is reached. -/
 @[simp]
 theorem lieModuleEquivCongrLeft_toLinearEquiv (h : ι ≃ κ) :
     (lieModuleEquivCongrLeft R L (P := P) h : (⨁ i, P i) ≃ₗ[R] ⨁ k, P (h.symm k))
@@ -223,9 +237,9 @@ variable (S : Type w) [AddCommGroup S] [Module R S] [LieRingModule L S] [_root_.
 variable (P : ι → Type w₁) [∀ i, AddCommGroup (P i)] [∀ i, Module R (P i)]
   [∀ i, LieRingModule L (P i)] [∀ i, _root_.LieModule R L (P i)]
 
-/-- **The morphism space is additive over a direct sum in its target.** A morphism from `S` into a
-finite external direct sum of Lie modules is the family of its components, and conversely a family
-of morphisms assembles to one; this is an isomorphism of `R`-modules. -/
+/-- *The morphism space is additive over a direct sum in its target.* A morphism from {lean}`S` into
+a finite external direct sum of Lie modules is the family of its components, and conversely a family
+of morphisms assembles to one; this is an isomorphism of {lean}`R`-modules. -/
 def lieModuleHomDirectSumEquiv :
     (S →ₗ⁅R,L⁆ ⨁ i, P i) ≃ₗ[R] Π i, (S →ₗ⁅R,L⁆ P i) where
   toFun f i := (DirectSum.lieModuleComponent R ι L P i).comp f
@@ -272,9 +286,9 @@ variable (P : ι → Type w₁) [∀ i, AddCommGroup (P i)] [∀ i, Module R (P 
   [∀ i, LieRingModule L (P i)]
 variable (S : Type w) [AddCommGroup S] [Module R S] [LieRingModule L S] [_root_.LieModule R L S]
 
-/-- **The morphism space is additive over a direct sum in its source.** A morphism out of an
+/-- *The morphism space is additive over a direct sum in its source.* A morphism out of an
 external direct sum of Lie modules is the family of its restrictions to the summands; this is an
-isomorphism of `R`-modules. -/
+isomorphism of {lean}`R`-modules. -/
 def directSumLieModuleHomEquiv :
     ((⨁ i, P i) →ₗ⁅R,L⁆ S) ≃ₗ[R] Π i, (P i →ₗ⁅R,L⁆ S) where
   toFun f i := f.comp (DirectSum.lieModuleOf R ι L P i)

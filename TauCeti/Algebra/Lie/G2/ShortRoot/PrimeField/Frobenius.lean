@@ -10,45 +10,59 @@ public import TauCeti.Algebra.CharP.Frobenius.Bialgebra
 public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.PointsFunctor
 public import TauCeti.FieldTheory.Finite.Frobenius
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Subalgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius on the short-root type-G2 prime-field carrier
 
 This file defines the Frobenius endomorphisms of the carrier's matrix-valued points. The
-finite-field Frobenius algebra homomorphism exists for every `ZMod 3`-algebra, including the zero
-ring, so the coefficient formula and all functor laws need no separate characteristic hypothesis.
-It also records the cubic Frobenius of the carrier itself, as an endomorphism of its coordinate
-Hopf algebra and of the group scheme, and identifies the induced action on scheme-valued points
-with the point map at `m = 1`.
+finite-field Frobenius algebra homomorphism exists for every {lean}`ZMod 3`-algebra, including the
+zero ring, so the coefficient formula and all functor laws need no separate characteristic
+hypothesis. It also records the cubic Frobenius of the carrier itself, as an endomorphism of its
+coordinate Hopf algebra and of the group scheme, and identifies the induced action on scheme-valued
+points with the point map at $`m = 1`.
 
-Over an algebraic closure of `𝔽₃`, and for `0 < m`, the points fixed by the `3 ^ m`-power
-Frobenius are those with entries in the field of `3 ^ m` elements, which is how a group of type
-`G₂` over a finite field is cut out of the carrier. The twisted groups of the same diagram need
+Over an algebraic closure of $`\mathbb{F}_3`, and for $`0 < m`, the points fixed by the $`3^m`-power
+Frobenius are those with entries in the field of $`3^m` elements, which is how a group of type
+$`G_2` over a finite field is cut out of the carrier. The twisted groups of the same diagram need
 one further ingredient, the length-exchanging special isogeny of characteristic three, whose
-square is the `3`-power Frobenius defined here.
+square is the $`3`-power Frobenius defined here.
 
 ## Main declarations
 
-* `PrimeField.frobenius` is the point map induced by an iterate of the finite-field Frobenius.
-* `PrimeField.coe_frobenius_apply` is its entrywise `3 ^ m`-power formula.
-* `PrimeField.frobenius_zero`, `PrimeField.frobenius_add`, and `PrimeField.frobenius_pow` are the
+* {forward (full := TauCeti.G2ShortRoot.PrimeField.frobenius)}`PrimeField.frobenius` is the point
+  map induced by an iterate of the finite-field Frobenius.
+* {forward (full := TauCeti.G2ShortRoot.PrimeField.coe_frobenius_apply)}`PrimeField.coe_frobenius_apply`
+  is its entrywise $`3^m`-power formula.
+* {forward (full := TauCeti.G2ShortRoot.PrimeField.frobenius_zero)}`PrimeField.frobenius_zero`,
+  {forward (full := TauCeti.G2ShortRoot.PrimeField.frobenius_add)}`PrimeField.frobenius_add`, and
+  {forward (full := TauCeti.G2ShortRoot.PrimeField.frobenius_pow)}`PrimeField.frobenius_pow` are the
   iteration laws inherited from point functoriality.
-* `PrimeField.frobenius_rootSubgroupPoints` and `PrimeField.frobenius_weightTorusPoints` describe
-  the action on the pinned generators.
-* `PrimeField.frobenius_eq_self_iff` and `PrimeField.map_subtype_fixedSubgroup_frobenius_eq` say
-  which points it fixes, and identify the fixed subgroup with the carrier's points over the
+* {forward (full := TauCeti.G2ShortRoot.PrimeField.frobenius_rootSubgroupPoints)}`PrimeField.frobenius_rootSubgroupPoints`
+  and
+  {forward (full := TauCeti.G2ShortRoot.PrimeField.frobenius_weightTorusPoints)}`PrimeField.frobenius_weightTorusPoints`
+  describe the action on the pinned generators.
+* {forward (full := TauCeti.G2ShortRoot.PrimeField.frobenius_eq_self_iff)}`PrimeField.frobenius_eq_self_iff`
+  and
+  {forward (full := TauCeti.G2ShortRoot.PrimeField.map_subtype_fixedSubgroup_frobenius_eq)}`PrimeField.map_subtype_fixedSubgroup_frobenius_eq`
+  say which points it fixes, and identify the fixed subgroup with the carrier's points over the
   Frobenius-fixed subalgebra. No finiteness of either side is asserted.
-* `PrimeField.frobeniusCoordinateMap` and `PrimeField.frobeniusHom` are the cubic Frobenius of the
-  carrier's coordinate Hopf algebra and of the carrier group scheme, with
-  `PrimeField.map_carrierGenericMatrix_frobeniusCoordinateMap` its action on the universal point
-  and `PrimeField.schemePointsMulEquiv_comp_frobeniusHom` identifying the induced action on
-  scheme-valued points with `PrimeField.frobenius 1`.
+* {forward (full := TauCeti.G2ShortRoot.PrimeField.frobeniusCoordinateMap)}`PrimeField.frobeniusCoordinateMap`
+  and {forward (full := TauCeti.G2ShortRoot.PrimeField.frobeniusHom)}`PrimeField.frobeniusHom` are
+  the cubic Frobenius of the carrier's coordinate Hopf algebra and of the carrier group scheme, with
+  {forward (full := TauCeti.G2ShortRoot.PrimeField.map_carrierGenericMatrix_frobeniusCoordinateMap)}`PrimeField.map_carrierGenericMatrix_frobeniusCoordinateMap`
+  its action on the universal point and
+  {forward (full := TauCeti.G2ShortRoot.PrimeField.schemePointsMulEquiv_comp_frobeniusHom)}`PrimeField.schemePointsMulEquiv_comp_frobeniusHom`
+  identifying the induced action on scheme-valued points with
+  {forward_lean (ns := TauCeti.G2ShortRoot.PrimeField)}`PrimeField.frobenius 1`.
 
 ## References
 
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*, §1.17.
-* R. W. Carter, *Simple Groups of Lie Type*, §§4.4 and 11.3.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_, §1.17.
+* R. W. Carter, _Simple Groups of Lie Type_, §§4.4 and 11.3.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 /- Formal source: the declaration order, statements and proof plan follow the type-`F₄` sibling
@@ -67,16 +81,16 @@ universe v
 
 namespace PrimeField
 
-/-- **The `3 ^ m`-power Frobenius endomorphism of the carrier over `𝔽₃`**, the map on points
+/-- *The $`3^m`-power Frobenius endomorphism of the carrier over $`\mathbb{F}_3`*, the map on points
 induced by the iterated Frobenius of the value algebra.
 
-For `m` positive this is the `3 ^ m`-power Frobenius of the carrier's points; at `m = 0` it is the
-identity. -/
+For {lean}`m` positive this is the $`3^m`-power Frobenius of the carrier's points; at $`m = 0` it is
+the identity. -/
 noncomputable def frobenius (m : ℕ) (A : Type v) [CommRing A] [Algebra (ZMod 3) A] :
     points A →* points A := pointsMap ((FiniteField.frobeniusAlgHom (ZMod 3) A) ^ m)
 
-/-- The Frobenius endomorphism of the carrier over `𝔽₃` maps matrices entrywise by the finite-field
-Frobenius algebra homomorphism. -/
+/-- The Frobenius endomorphism of the carrier over $`\mathbb{F}_3` maps matrices entrywise by the
+finite-field Frobenius algebra homomorphism. -/
 theorem coe_frobenius (m : ℕ) (A : Type v) [CommRing A] [Algebra (ZMod 3) A]
     (g : points A) :
     (frobenius m A g : _root_.Matrix.GeneralLinearGroup (Fin 7) A) =
@@ -85,8 +99,8 @@ theorem coe_frobenius (m : ℕ) (A : Type v) [CommRing A] [Algebra (ZMod 3) A]
   simpa only [frobenius] using
     coe_pointsMap ((FiniteField.frobeniusAlgHom (ZMod 3) A) ^ m) g
 
-/-- Entrywise, the Frobenius endomorphism of the carrier over `𝔽₃` raises each matrix coefficient
-to its `3 ^ m`-th power. -/
+/-- Entrywise, the Frobenius endomorphism of the carrier over $`\mathbb{F}_3` raises each matrix
+coefficient to its $`3^m`-th power. -/
 @[simp]
 theorem coe_frobenius_apply (m : ℕ) (A : Type v) [CommRing A] [Algebra (ZMod 3) A]
     (g : points A) (i j : Fin 7) :
@@ -113,16 +127,16 @@ theorem frobenius_add (m k : ℕ) (A : Type v) [CommRing A] [Algebra (ZMod 3) A]
   have hcomp : F ^ m * F ^ k = (F ^ m).comp (F ^ k) := rfl
   rw [frobenius, frobenius, frobenius, pow_add, hcomp, pointsMap_comp]
 
-/-- **Frobenius exponents multiply under taking powers**: the `m`-th power of the `3 ^ k`-power
-Frobenius of the carrier, in the endomorphism monoid of its points, is its `3 ^ (k * m)`-power
+/-- *Frobenius exponents multiply under taking powers*: the {lean}`m`-th power of the $`3^k`-power
+Frobenius of the carrier, in the endomorphism monoid of its points, is its $`3^{k \cdot m}`-power
 Frobenius. -/
 theorem frobenius_pow (k m : ℕ) (A : Type v) [CommRing A] [Algebra (ZMod 3) A] :
     (show Monoid.End _ from frobenius k A) ^ m = frobenius (k * m) A :=
   Monoid.End.pow_eq_of_add_eq_comp (fun j => frobenius j A) (frobenius_zero A)
     (fun a b => frobenius_add a b A) k m
 
-/-- **Frobenius raises the parameter of every numbered simple root subgroup to its `3 ^ m`-th
-power.** -/
+/-- *Frobenius raises the parameter of every numbered simple root subgroup to its $`3^m`-th
+power.* -/
 @[simp]
 theorem frobenius_rootSubgroupPoints (m : ℕ) (A : Type v) [CommRing A] [Algebra (ZMod 3) A]
     (k : Fin 2 ⊕ Fin 2) (u : Multiplicative A) :
@@ -133,8 +147,8 @@ theorem frobenius_rootSubgroupPoints (m : ℕ) (A : Type v) [CommRing A] [Algebr
   simpa using TauCeti.FiniteField.frobeniusAlgHom_pow_apply
     (ZMod 3) A m (Multiplicative.toAdd u)
 
-/-- **Frobenius raises every coordinate of the pinned split weight torus to its `3 ^ m`-th
-power.** -/
+/-- *Frobenius raises every coordinate of the pinned split weight torus to its $`3^m`-th
+power.* -/
 @[simp]
 theorem frobenius_weightTorusPoints (m : ℕ) (A : Type v) [CommRing A] [Algebra (ZMod 3) A]
     (s : Fin 2 → Aˣ) :
@@ -145,8 +159,8 @@ theorem frobenius_weightTorusPoints (m : ℕ) (A : Type v) [CommRing A] [Algebra
   apply Units.ext
   simpa using TauCeti.FiniteField.frobeniusAlgHom_pow_apply (ZMod 3) A m (s i)
 
-/-- **A point of the carrier over `𝔽₃` is fixed by the `3 ^ m`-power Frobenius exactly when all of
-its matrix entries lie in the Frobenius-fixed subalgebra.** -/
+/-- *A point of the carrier over $`\mathbb{F}_3` is fixed by the $`3^m`-power Frobenius exactly when
+all of its matrix entries lie in the Frobenius-fixed subalgebra.* -/
 @[simp]
 theorem frobenius_eq_self_iff (m : ℕ) (A : Type v) [CommRing A] [Algebra (ZMod 3) A]
     (g : points A) :
@@ -157,9 +171,9 @@ theorem frobenius_eq_self_iff (m : ℕ) (A : Type v) [CommRing A] [Algebra (ZMod
   rw [← SetLike.coe_eq_coe, coe_frobenius, TauCeti.FiniteField.frobeniusFixedSubalgebra_def,
     _root_.Matrix.GeneralLinearGroup.map_eq_self_iff_mem_equalizer]
 
-/-- **The Frobenius-fixed points of the carrier over `𝔽₃` are its points over the Frobenius-fixed
-subalgebra.** For `A` an algebraic closure of `𝔽₃` and `0 < m` that subalgebra is the field of
-`3 ^ m` elements, but no finiteness of either side is asserted here. -/
+/-- *The Frobenius-fixed points of the carrier over $`\mathbb{F}_3` are its points over the
+Frobenius-fixed subalgebra.* For {lean}`A` an algebraic closure of $`\mathbb{F}_3` and $`0 < m` that
+subalgebra is the field of $`3^m` elements, but no finiteness of either side is asserted here. -/
 theorem map_subtype_fixedSubgroup_frobenius_eq (m : ℕ) (A : Type v) [CommRing A]
     [Algebra (ZMod 3) A] :
     (fixedSubgroup (frobenius m A)).map (points A).subtype =
@@ -176,8 +190,8 @@ theorem map_subtype_fixedSubgroup_frobenius_eq (m : ℕ) (A : Type v) [CommRing 
 
 /-! ## Frobenius on the coordinate Hopf algebra and on the carrier -/
 
-/-- **The cubic Frobenius endomorphism of the carrier coordinate Hopf algebra**, the `3`-power
-map of the coordinate Hopf algebra over `𝔽₃`. -/
+/-- *The cubic Frobenius endomorphism of the carrier coordinate Hopf algebra*, the $`3`-power
+map of the coordinate Hopf algebra over $`\mathbb{F}_3`. -/
 noncomputable def frobeniusCoordinateMap : carrierAlgebra ⟶ carrierAlgebra :=
   CommHopfAlgCat.ofHom (TauCeti.frobeniusBialgHom (ZMod 3) carrierAlgebra)
 
@@ -195,13 +209,14 @@ theorem map_carrierGenericMatrix_frobeniusCoordinateMap :
   ext i j
   rw [Matrix.map_apply, Matrix.map_apply, BialgHom.coe_toAlgHom, frobeniusCoordinateMap_apply]
 
-/-- **The cubic Frobenius as an endomorphism of the short-root type-`G₂` carrier over `𝔽₃`.** -/
+/-- *The cubic Frobenius as an endomorphism of the short-root type-$`G_2` carrier over
+$`\mathbb{F}_3`.* -/
 noncomputable def frobeniusHom : groupScheme ⟶ groupScheme :=
   eqToHom groupScheme_eq_commonKernelSpec ≫
     (hopfSpec (CommRingCat.of (ZMod 3))).map frobeniusCoordinateMap.op ≫
       eqToHom groupScheme_eq_commonKernelSpec.symm
 
-/-- The carrier Frobenius is the scheme morphism induced by `frobeniusCoordinateMap`. -/
+/-- The carrier Frobenius is the scheme morphism induced by {name}`frobeniusCoordinateMap`. -/
 theorem frobeniusHom_eq_map_frobeniusCoordinateMap :
     frobeniusHom =
       eqToHom groupScheme_eq_commonKernelSpec ≫
@@ -222,8 +237,8 @@ private theorem pointsMulEquiv_map_frobeniusCoordinateMap
     Matrix.map_apply, pow_one, ← map_pow, ← frobeniusCoordinateMap_apply]
   exact BialgHom.mapDomain_apply_apply frobeniusCoordinateMap.hom q (carrierGenericMatrix i j)
 
-/-- The action induced by `frobeniusHom` on scheme-valued carrier points is the cubic Frobenius
-`frobenius 1` of matrix-valued points. -/
+/-- The action induced by {name}`frobeniusHom` on scheme-valued carrier points is the cubic
+Frobenius {lean}`frobenius 1` of matrix-valued points. -/
 @[simp]
 theorem schemePointsMulEquiv_comp_frobeniusHom
     (B : Type) [CommRing B] [Algebra (ZMod 3) B]

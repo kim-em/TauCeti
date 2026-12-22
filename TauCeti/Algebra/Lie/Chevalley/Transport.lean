@@ -10,19 +10,30 @@ public import TauCeti.Algebra.Lie.Chevalley.Basic
 
 import TauCeti.Algebra.Lie.Hom
 import TauCeti.LinearAlgebra.RootSystem.PairingInvariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Universal property, symmetries, and transport of full-Cartan Chevalley Lie algebras
 
-This file develops sign twists (`ChevalleyConstants.twist`, `ChevalleyLieAlgebra.twistLieEquiv`),
-Cartan-pairing transport (`ChevalleyConstants.reindex`), the universal property and Chevalley
-involution (`liftLieHom`, `chevalleyInvolution`), and functoriality (`mapLieHom`, `mapLieEquiv`,
-`equivOfRootPairingEquiv`) over arbitrary cocharacter lattices `Y`.
+This file develops sign twists
+({forward (full := RootPairing.ChevalleyConstants.twist)}`ChevalleyConstants.twist`,
+{forward (full := RootPairing.ChevalleyLieAlgebra.twistLieEquiv)}`ChevalleyLieAlgebra.twistLieEquiv`),
+Cartan-pairing transport
+({forward (full := RootPairing.ChevalleyConstants.reindex)}`ChevalleyConstants.reindex`), the
+universal property and Chevalley involution
+({forward (full := RootPairing.ChevalleyLieAlgebra.liftLieHom)}`liftLieHom`,
+{forward (full := RootPairing.ChevalleyLieAlgebra.chevalleyInvolution)}`chevalleyInvolution`), and
+functoriality ({forward (full := RootPairing.ChevalleyLieAlgebra.mapLieHom)}`mapLieHom`,
+{forward (full := RootPairing.ChevalleyLieAlgebra.mapLieEquiv)}`mapLieEquiv`,
+{forward (full := RootPairing.ChevalleyLieAlgebra.equivOfRootPairingEquiv)}`equivOfRootPairingEquiv`)
+over arbitrary cocharacter lattices $`Y`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, AMS University Lecture Series 66 (2016), §§1--3.
-* M. Demazure, *SGA III, Exposé XXI, Données Radicielles*.
+* R. Steinberg, _Lectures on Chevalley Groups_, AMS University Lecture Series 66 (2016), §§1--3.
+* M. Demazure, _SGA III, Exposé XXI, Données Radicielles_.
 -/
 
 public section
@@ -80,7 +91,8 @@ private theorem tripleRootCoeff_twistConst (c : P.ChevalleyConstants) (s : ι �
     · rw [P.tripleRootCoeff_of_notMem_of_add_ne_zero _ hmem hjk0,
         P.tripleRootCoeff_of_notMem_of_add_ne_zero _ hmem hjk0, mul_zero]
 
-/-- **Sign twist of Chevalley structure constants** by opposition-invariant signs `s : ι → ℤˣ`. -/
+/-- *Sign twist of Chevalley structure constants* by opposition-invariant signs
+$`s : \iota \to \mathbb{Z}^x`. -/
 noncomputable def twist (c : P.ChevalleyConstants) (s : ι → ℤˣ)
     (hs : ∀ i, s (P.reflectionPerm i i) = s i) : P.ChevalleyConstants where
   structConst := twistConst P c.structConst s
@@ -132,7 +144,7 @@ theorem twist_structConst_of_root_eq_add (c : P.ChevalleyConstants) (s : ι → 
         ac_rfl]
     simp [Int.units_mul_self]
 
-/-- **Two sign twists of one table are equal** exactly when the product of the two sign functions
+/-- *Two sign twists of one table are equal* exactly when the product of the two sign functions
 is multiplicative on every root that is a sum of two roots. -/
 theorem twist_eq_twist_iff (c : P.ChevalleyConstants) {s s' : ι → ℤˣ}
     (hs : ∀ i, s (P.reflectionPerm i i) = s i) (hs' : ∀ i, s' (P.reflectionPerm i i) = s' i) :
@@ -191,7 +203,8 @@ private theorem tripleRootCoeff_comp_symm (e : ι ≃ ι₂)
 
 variable [Finite ι₂]
 
-/-- **Transport of Chevalley structure constants along a Cartan-matching root bijection `e`.** -/
+/-- *Transport of Chevalley structure constants along a Cartan-matching root bijection {lean}`e`.*
+-/
 def reindex (c : P.ChevalleyConstants) (e : ι ≃ ι₂)
     (he : ∀ i j, P₂.pairing (e i) (e j) = P.pairing i j) : P₂.ChevalleyConstants :=
   let heIn := pairingIn_eq_of_pairing_eq he
@@ -221,7 +234,7 @@ def reindex (c : P.ChevalleyConstants) (e : ι ≃ ι₂)
       obtain ⟨k, rfl⟩ := e.surjective k₂; obtain ⟨l, rfl⟩ := e.surjective l₂
       simpa only [tripleRootCoeff_comp_symm e he] using c.root_jacobi i j k l }
 
-/-- Structure constants of `c.reindex e he` pull back via `e.symm`. -/
+/-- Structure constants of {lean}`c.reindex e he` pull back via {lean}`e.symm`. -/
 @[simp] theorem reindex_structConst_apply (c : P.ChevalleyConstants) (e : ι ≃ ι₂)
     (he : ∀ i j, P₂.pairing (e i) (e j) = P.pairing i j) (i₂ j₂ : ι₂) :
     (c.reindex e he).structConst i₂ j₂ = c.structConst (e.symm i₂) (e.symm j₂) := (rfl)
@@ -230,14 +243,15 @@ end Reindex
 
 end ChevalleyConstants
 
-/-! ## Universal property and functoriality of `ChevalleyLieAlgebra` -/
+/-! ## Universal property and functoriality of {name}`ChevalleyLieAlgebra` -/
 
 namespace ChevalleyLieAlgebra
 
 variable {ι X Y : Type*} [Finite ι] [AddCommGroup X] [AddCommGroup Y]
   {P : RootPairing ι ℤ X Y} (c : P.ChevalleyConstants)
 
-/-- Unique `ℤ`-linear map out of `ChevalleyLieAlgebra c` sending `Y` via `γ` and `eᵢ` to `r i`. -/
+/-- Unique $`\mathbb{Z}`-linear map out of {lean}`ChevalleyLieAlgebra c` sending {lean}`Y` via
+{lean}`γ` and $`e_i` to $`r(i)`. -/
 noncomputable def liftLinear {M : Type*} [AddCommGroup M] (γ : Y →ₗ[ℤ] M) (r : ι → M) :
     ChevalleyLieAlgebra c →ₗ[ℤ] M :=
   (γ.coprod (Finsupp.linearCombination ℤ r)) ∘ₗ (equivProd c).toLinearMap
@@ -248,8 +262,9 @@ noncomputable def liftLinear {M : Type*} [AddCommGroup M] (γ : Y →ₗ[ℤ] M)
 @[simp] theorem liftLinear_root {M : Type*} [AddCommGroup M] (γ : Y →ₗ[ℤ] M) (r : ι → M) (i : ι) :
     liftLinear c γ r (root c i) = r i := by simp [liftLinear]
 
-/-- **Universal property of `ChevalleyLieAlgebra c`.** Any `γ : Y →ₗ[ℤ] L` and `r : ι → L` in a Lie
-ring `L` satisfying the Chevalley bracket relations extend to `ChevalleyLieAlgebra c →ₗ⁅ℤ⁆ L`. -/
+/-- *Universal property of {lean}`ChevalleyLieAlgebra c`.* Any {lean}`γ : Y →ₗ[ℤ] L` and
+$`r : \iota \to L` in a Lie ring {lean}`L` satisfying the Chevalley bracket relations extend to
+{lean}`ChevalleyLieAlgebra c →ₗ⁅ℤ⁆ L`. -/
 noncomputable def liftLieHom {L : Type*} [LieRing L] (γ : Y →ₗ[ℤ] L) (r : ι → L)
     (hcc : ∀ y z, ⁅γ y, γ z⁆ = 0)
     (hcr : ∀ y i, ⁅γ y, r i⁆ = P.toLinearMap (P.root i) y • r i)
@@ -294,7 +309,8 @@ theorem lieHom_ext {L : Type*} [LieRing L] {f g : ChevalleyLieAlgebra c →ₗ�
     (hc : ∀ y, f (cartan c y) = g (cartan c y)) (hr : ∀ i, f (root c i) = g (root c i)) : f = g :=
   LieHom.ext fun x ↦ LinearMap.congr_fun (linearMap_ext hc hr) x
 
-/-- **The Chevalley involution** of `ChevalleyLieAlgebra c` (`H_y ↦ -H_y`, `eᵢ ↦ -e_{-i}`). -/
+/-- *The Chevalley involution* of {lean}`ChevalleyLieAlgebra c` ($`H_y \mapsto -H_y`,
+$`e_i \mapsto -e_{-i}`). -/
 noncomputable def chevalleyInvolution : ChevalleyLieAlgebra c ≃ₗ⁅ℤ⁆ ChevalleyLieAlgebra c :=
   let φ : ChevalleyLieAlgebra c →ₗ⁅ℤ⁆ ChevalleyLieAlgebra c :=
     liftLieHom c (-cartan c) (fun i ↦ -root c (P.reflectionPerm i i)) (fun _ _ ↦ by simp)
@@ -347,7 +363,8 @@ private noncomputable def twistLieHomOfEq {c₁ c₂ : P.ChevalleyConstants} (s 
       rw [smul_lie, lie_smul, root_lie_root_of_notMem_of_add_ne_zero c₂ hnot hne, smul_zero,
         smul_zero])
 
-/-- **Lie isomorphism from an opposition-invariant sign twist** (`H_y ↦ H_y`, `eᵢ ↦ s i • eᵢ`). -/
+/-- *Lie isomorphism from an opposition-invariant sign twist* ($`H_y \mapsto H_y`,
+$`e_i \mapsto s i \cdot e_i`). -/
 noncomputable def twistLieEquiv (s : ι → ℤˣ) (hs : ∀ i, s (P.reflectionPerm i i) = s i) :
     ChevalleyLieAlgebra (c.twist s hs) ≃ₗ⁅ℤ⁆ ChevalleyLieAlgebra c :=
   LieEquiv.ofLieHoms (twistLieHomOfEq s hs rfl) (twistLieHomOfEq s hs (c.twist_twist s hs).symm)
@@ -374,7 +391,8 @@ noncomputable def twistLieEquiv (s : ι → ℤˣ) (hs : ∀ i, s (P.reflectionP
 variable {ι₂ X₂ Y₂ : Type*} [Finite ι₂] [AddCommGroup X₂] [AddCommGroup Y₂]
   {P₂ : RootPairing ι₂ ℤ X₂ Y₂} (c₂ : P₂.ChevalleyConstants)
 
-/-- **Covariant functoriality of `ChevalleyLieAlgebra`** along `γ : Y →ₗ[ℤ] Y₂` and `e : ι ≃ ι₂`. -/
+/-- *Covariant functoriality of {name}`ChevalleyLieAlgebra`* along {lean}`γ : Y →ₗ[ℤ] Y₂` and
+$`e : \iota \simeq \iota_2`. -/
 noncomputable def mapLieHom (γ : Y →ₗ[ℤ] Y₂) (e : ι ≃ ι₂)
     (hpair : ∀ i y, P₂.toLinearMap (P₂.root (e i)) (γ y) = P.toLinearMap (P.root i) y)
     (hcoroot : ∀ i, γ (P.coroot i) = P₂.coroot (e i))
@@ -400,7 +418,7 @@ noncomputable def mapLieHom (γ : Y →ₗ[ℤ] Y₂) (e : ι ≃ ι₂)
 @[simp] theorem mapLieHom_root (γ : Y →ₗ[ℤ] Y₂) (e : ι ≃ ι₂) (hpair) (hcoroot) (hconst) (i : ι) :
     mapLieHom c c₂ γ e hpair hcoroot hconst (root c i) = root c₂ (e i) := by simp [mapLieHom]
 
-/-- **Lie algebra equivalence** induced by `γ : Y ≃ₗ[ℤ] Y₂` and `e : ι ≃ ι₂`. -/
+/-- *Lie algebra equivalence* induced by {lean}`γ : Y ≃ₗ[ℤ] Y₂` and $`e : \iota \simeq \iota_2`. -/
 noncomputable def mapLieEquiv (γ : Y ≃ₗ[ℤ] Y₂) (e : ι ≃ ι₂)
     (hpair : ∀ i y, P₂.toLinearMap (P₂.root (e i)) (γ y) = P.toLinearMap (P.root i) y)
     (hcoroot : ∀ i, γ (P.coroot i) = P₂.coroot (e i))
@@ -433,7 +451,8 @@ noncomputable def mapLieEquiv (γ : Y ≃ₗ[ℤ] Y₂) (e : ι ≃ ι₂)
     (i₂ : ι₂) : (mapLieEquiv c c₂ γ e hpair hcoroot hconst).symm (root c₂ i₂) =
       root c (e.symm i₂) := by simp [mapLieEquiv]
 
-/-- **Transport of `ChevalleyLieAlgebra` along a root-pairing equivalence `g : P.Equiv P₂`.** -/
+/-- *Transport of {name}`ChevalleyLieAlgebra` along a root-pairing equivalence
+{lean}`g : P.Equiv P₂`.* -/
 noncomputable def equivOfRootPairingEquiv (g : P.Equiv P₂) :
     ChevalleyLieAlgebra c ≃ₗ⁅ℤ⁆
       ChevalleyLieAlgebra (c.reindex g.indexEquiv fun _ _ ↦ g.toHom.pairing) :=

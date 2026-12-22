@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.Lie.Graded.Sign.Factorization
 
+set_option doc.verso true
+
 /-!
 # Changes of signs in truncated BCH factorizations
 
@@ -17,12 +19,15 @@ at a wall.
 
 ## References
 
-* T. Bridgeland, *Scattering diagrams, Hall algebras and stability conditions*, §3.4,
+* T. Bridgeland, _Scattering diagrams, Hall algebras and stability conditions_, §3.4,
   [arXiv:1603.00416v4](https://arxiv.org/abs/1603.00416v4).
-* Adapted from `Mei/Algebra/Lie/BCH/Sign/WallCrossing.lean` in
+* Adapted from [Mei/Algebra/Lie/BCH/Sign/WallCrossing.lean][WallCrossing] in
   [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-  `b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+  [b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
   Original copyright (c) 2026 Mei contributors. Original author: Codex.
+
+[WallCrossing]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Algebra/Lie/BCH/Sign/WallCrossing.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -39,8 +44,8 @@ variable {N R L A : Type*} [AddCommMonoid N] [DecidableEq N] [CommRing R] [SMul 
 
 local notation "G" => BCHGroup (d.truncatedLie ℒ k)
 
-/-- If every retained degree of sign `s` for `θ` has sign `t` for `φ`,
-then the `s`-factor for `θ` belongs to the sign-`t` subgroup for `φ`. -/
+/-- If every retained degree of sign {lean}`s` for {lean}`θ` has sign {lean}`t` for {lean}`φ`,
+then the {lean}`s`-factor for {lean}`θ` belongs to the sign-{lean}`t` subgroup for {lean}`φ`. -/
 theorem signFactor_mem_of_sign_imp (g : G) {s t : SignType}
     (hst : ∀ n ∈ d.cutoff k \ {0}, sign (θ n) = s → sign (φ n) = t) :
     ((d.signFactorizationEquiv ℒ θ k).symm g s : G) ∈ d.truncatedSignSubgroup ℒ φ k t := by
@@ -123,9 +128,9 @@ theorem signFactorizationEquiv_symm_of_neg_refinement (g : G)
   rw [hb]
   cases s <;> rfl
 
-/-- The negative factor for `ψ` times the inverse of the negative factor for `φ`
-is the middle factor for `θ` when `ψ` sends zero signs to `.neg`, `φ` sends them to
-`.pos`, and both preserve the nonzero signs. -/
+/-- The negative factor for {lean}`ψ` times the inverse of the negative factor for {lean}`φ` is the
+middle factor for {lean}`θ` when {lean}`ψ` sends zero signs to {name}`SignType.neg`, {lean}`φ` sends
+them to {name}`SignType.pos`, and both preserve the nonzero signs. -/
 theorem signFactorizationEquiv_neg_mul_inv_eq_middle {ψ : N →+ A} (g : G)
     (hpos : ∀ n ∈ d.cutoff k \ {0}, sign (φ n) = if θ n = 0 then .pos else sign (θ n))
     (hneg : ∀ n ∈ d.cutoff k \ {0}, sign (ψ n) = if θ n = 0 then .neg else sign (θ n)) :

@@ -7,36 +7,41 @@ module
 
 public import TauCeti.Algebra.Lie.InvariantForm.RootPlane.Center
 public import TauCeti.Geometry.Convex.Cone.ClosedChamber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lines in the closed chambers of a root-plane decomposition
 
-Let `L = t + E₁ + ⋯ + E_r` be a root-plane decomposition
-(`TauCeti.IsRootPlaneDecomposition B t α E J`) of a real Lie algebra, with nonzero planes, and let
-`X ∈ t` be an element at which no root vanishes. Its closed chamber
-`C_X = {p ∈ t | α_i(p) α_i(X) ≥ 0 for every i}` (`TauCeti.closedChamber α X`) is the closed Weyl
-chamber containing `X`. This file determines the lines through `0` that it contains.
+Let $`L = t + E_1 + \cdots + E_r` be a root-plane decomposition
+({forward_lean}`TauCeti.IsRootPlaneDecomposition B t α E J`) of a real Lie algebra, with nonzero
+planes, and let $`X \in t` be an element at which no root vanishes. Its closed chamber
+$`C_X = \{p \in t \mid \alpha_i(p)\,\alpha_i(X) \ge 0 \text{ for every } i\}`
+({forward_lean}`TauCeti.closedChamber α X`) is the closed Weyl chamber containing $`X`. This file
+determines the lines through $`0` that it contains.
 
-* **The lines in the chamber are the central directions.** The lineality space of `C_X`, the
-  largest subspace it contains, is the common kernel of the roots
-  (`TauCeti.lineal_closedChamber`), which is the part `𝔷 ∩ t` of the centre in `t`
-  (`TauCeti.IsRootPlaneDecomposition.dualCoannihilator_span_range`). So `C_X` is pointed exactly
-  when `L` has trivial centre (`TauCeti.IsRootPlaneDecomposition.salient_closedChamber_iff`): for a
-  compact Lie algebra with nonzero centre, such as `𝔲(n)`, a chamber taken in all of `t` contains
-  the whole central line through each of its points.
-* **The chamber of the semisimple part is pointed.** For a reflexive invariant form with
-  anisotropic diagonal, the roots restricted to the semisimple part `t_ss = t ∩ [L, L]` span its
-  dual (`TauCeti.IsRootPlaneDecomposition.span_range_domRestrict_eq_top`), so the closed chamber
-  of the restricted roots contains no line
-  (`TauCeti.IsRootPlaneDecomposition.salient_closedChamber_domRestrict`).
+* *The lines in the chamber are the central directions.* The lineality space of $`C_X`, the largest
+  subspace it contains, is the common kernel of the roots ({name}`TauCeti.lineal_closedChamber`),
+  which is the part $`\mathfrak{z} \cap t` of the centre in $`t`
+  ({name}`TauCeti.IsRootPlaneDecomposition.dualCoannihilator_span_range`). So $`C_X` is pointed
+  exactly when $`L` has trivial centre
+  ({forward}`TauCeti.IsRootPlaneDecomposition.salient_closedChamber_iff`): for a compact Lie algebra
+  with nonzero centre, such as $`\mathfrak{u}(n)`, a chamber taken in all of $`t` contains the whole
+  central line through each of its points.
+* *The chamber of the semisimple part is pointed.* For a reflexive invariant form with anisotropic
+  diagonal, the roots restricted to the semisimple part $`t_{ss} = t \cap [L, L]` span its dual
+  ({name}`TauCeti.IsRootPlaneDecomposition.span_range_domRestrict_eq_top`), so the closed chamber of
+  the restricted roots contains no line
+  ({forward}`TauCeti.IsRootPlaneDecomposition.salient_closedChamber_domRestrict`).
 
 The centre is therefore carried as an unrestricted Euclidean factor beside the pointed chamber of
-`t_ss`: the closed chamber is the product of the two
-(`TauCeti.closedChamberProdHomeomorph`).
+$`t_{ss}`: the closed chamber is the product of the two
+({name}`TauCeti.closedChamberProdHomeomorph`).
 
 ## References
 
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Graduate Texts in
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Graduate Texts in
   Mathematics 98, Springer, 1985, Chapter V, § 2 (Weyl chambers).
 -/
 
@@ -50,18 +55,17 @@ namespace TauCeti.IsRootPlaneDecomposition
 variable {L ι : Type*} [LieRing L] [LieAlgebra ℝ L] {B : LinearMap.BilinForm ℝ L}
   {t : Submodule ℝ L} {α : ι → Dual ℝ t} {E : ι → Submodule ℝ L} {J : ∀ i, Module.End ℝ (E i)}
 
-/-- **The lines in a closed Weyl chamber are the central directions.** In a root-plane
-decomposition with nonzero planes, the lineality space of the closed chamber of an element `X ∈ t`
-at which no root vanishes, the largest subspace the chamber contains, is the part of the centre in
-`t`. -/
+/-- *The lines in a closed Weyl chamber are the central directions.* In a root-plane decomposition
+with nonzero planes, the lineality space of the closed chamber of an element $`X \in t` at which no
+root vanishes, the largest subspace the chamber contains, is the part of the centre in {lean}`t`. -/
 theorem lineal_closedChamber [Finite ι] (hD : IsRootPlaneDecomposition B t α E J)
     (hE : ∀ i, E i ≠ ⊥) {X : t} (hX : ∀ i, α i X ≠ 0) :
     (closedChamber α X).lineal = (center ℝ L).toSubmodule.comap t.subtype := by
   rw [TauCeti.lineal_closedChamber hX, hD.dualCoannihilator_span_range hE]
 
-/-- **A closed Weyl chamber is pointed exactly when the centre is trivial.** In a root-plane
-decomposition with nonzero planes, the closed chamber of an element `X ∈ t` at which no root
-vanishes contains no line through `0` exactly when `L` has trivial centre. -/
+/-- *A closed Weyl chamber is pointed exactly when the centre is trivial.* In a root-plane
+decomposition with nonzero planes, the closed chamber of an element $`X \in t` at which no root
+vanishes contains no line through $`0` exactly when {lean}`L` has trivial centre. -/
 theorem salient_closedChamber_iff [Finite ι] (hD : IsRootPlaneDecomposition B t α E J)
     (hE : ∀ i, E i ≠ ⊥) {X : t} (hX : ∀ i, α i X ≠ 0) :
     (closedChamber α X : ConvexCone ℝ t).Salient ↔ center ℝ L = ⊥ := by
@@ -75,10 +79,10 @@ theorem salient_closedChamber_iff [Finite ι] (hD : IsRootPlaneDecomposition B t
     exact congrArg Subtype.val hz'
   · rw [h, LieSubmodule.bot_toSubmodule, Submodule.comap_bot, Submodule.ker_subtype]
 
-/-- **The closed chamber of the semisimple part is pointed.** For a reflexive invariant form with
+/-- *The closed chamber of the semisimple part is pointed.* For a reflexive invariant form with
 anisotropic diagonal on a finite-dimensional real Lie algebra and a root-plane decomposition, the
-closed chamber of the roots restricted to the semisimple part `t ∩ [L, L]` of `t`, at an element
-`X` of it where no root vanishes, contains no line through `0`. -/
+closed chamber of the roots restricted to the semisimple part $`t \cap [L, L]` of {lean}`t`, at an
+element {lean}`X` of it where no root vanishes, contains no line through $`0`. -/
 theorem salient_closedChamber_domRestrict [Finite ι] [FiniteDimensional ℝ L]
     (hD : IsRootPlaneDecomposition B t α E J) (hrefl : B.IsRefl)
     (hani : B.toQuadraticMap.Anisotropic) (hinv : B.lieInvariant L)

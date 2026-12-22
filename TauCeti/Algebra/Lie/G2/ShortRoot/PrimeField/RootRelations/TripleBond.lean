@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.PointsFunctor
 public import TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.RootRelations.TripleBond
 
+set_option doc.verso true
+
 /-!
 # The triple-bond commutator in the characteristic-three G₂ carrier
 
@@ -21,11 +23,11 @@ connected group scheme.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2.
-* R. Steinberg, *Lectures on Chevalley Groups*, §§3 and 6.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2.
+* R. Steinberg, _Lectures on Chevalley Groups_, §§3 and 6.
 
 The calculation is the one in
-`TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.RootRelations.TripleBond`.
+{module}`TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.RootRelations.TripleBond`.
 -/
 
 public section
@@ -37,8 +39,8 @@ namespace TauCeti.G2ShortRoot.PrimeField
 
 universe v
 
-/-- The positive short simple-root point `x_{α₁}(t)` is the normal form with parameters
-`(t, 0, 0, 0, 0, 0)`. -/
+/-- The positive short simple-root point $`x_{\alpha_1}(t)` is the normal form with parameters
+$`(t, 0, 0, 0, 0, 0)`. -/
 theorem coe_rootSubgroupPoints_inl_zero_eq_crossUnipotentMatrix
     {A : Type v} [CommRing A] [Algebra (ZMod 3) A] (t : A) :
     ((rootSubgroupPoints (.inl 0) A (ofAdd t) : Matrix.GeneralLinearGroup (Fin 7) A) :
@@ -46,8 +48,8 @@ theorem coe_rootSubgroupPoints_inl_zero_eq_crossUnipotentMatrix
   rw [coe_rootSubgroupPoints]
   exact IntegralToralClosure.coe_rootSubgroupPoints_inl_zero_eq_crossUnipotentMatrix t
 
-/-- The positive long simple-root point `x_{α₂}(t)` is the normal form with parameters
-`(0, t, 0, 0, 0, 0)`. -/
+/-- The positive long simple-root point $`x_{\alpha_2}(t)` is the normal form with parameters
+$`(0, t, 0, 0, 0, 0)`. -/
 theorem coe_rootSubgroupPoints_inl_one_eq_crossUnipotentMatrix
     {A : Type v} [CommRing A] [Algebra (ZMod 3) A] (t : A) :
     ((rootSubgroupPoints (.inl 1) A (ofAdd t) : Matrix.GeneralLinearGroup (Fin 7) A) :

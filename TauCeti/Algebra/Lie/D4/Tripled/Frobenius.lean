@@ -10,19 +10,23 @@ import Mathlib.Algebra.Group.AddChar
 public import TauCeti.Algebra.CharP.Frobenius.Basic
 public import TauCeti.Algebra.Lie.D4.Tripled.PointsFunctor
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Frobenius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Frobenius of the tripled type-D4 carrier
 
-The tripled type-`D₄` carrier is the explicit Kostant toral closure over `ℤ` built from the
-`24`-dimensional representation `V(ϖ₁) ⊕ V(ϖ₃) ⊕ V(ϖ₄)` and its admissible full-weight lattice.
-Over a commutative ring `A` of exponential characteristic `p`, entrywise `p ^ k`-th powers
-preserve its defining Hopf ideal and therefore give a group endomorphism of its `A`-valued points.
+The tripled type-$`D_4` carrier is the explicit Kostant toral closure over $`\mathbb{Z}` built from
+the $`24`-dimensional representation $`V(\varpi_1) \oplus V(\varpi_3) \oplus V(\varpi_4)` and its
+admissible full-weight lattice. Over a commutative ring $`A` of exponential characteristic $`p`,
+entrywise $`p^k`-th powers preserve its defining Hopf ideal and therefore give a group endomorphism
+of its $`A`-valued points.
 
-This file names that endomorphism `TauCeti.D4Tripled.frobenius` and records its characteristic
-equations:
+This file names that endomorphism {forward}`TauCeti.D4Tripled.frobenius` and records its
+characteristic equations:
 
-```text
+```
 F (g)ᵢⱼ = gᵢⱼ ^ (p ^ k),
 F (xᵢ(u)) = xᵢ(u ^ (p ^ k)),
 F (t(s)) = t(s ^ (p ^ k)).
@@ -32,31 +36,35 @@ The zeroth iterate is the identity, exponents add under composition and multiply
 The fixed points are the points of the same carrier over the Frobenius-fixed subring. No
 reductivity, finiteness, or simplicity statement is involved; no triality automorphism of the
 carrier is constructed here, so no Steinberg map is formed, and the carrier is not identified
-with the pinned simply connected group scheme of type `D₄`.
+with the pinned simply connected group scheme of type $`D_4`.
 
 ## Main declarations
 
-* `TauCeti.D4Tripled.frobenius`: the `p ^ k`-power Frobenius on the carrier's points.
-* `TauCeti.D4Tripled.frobenius_eq_map`: it is the map on points induced by the iterated
+* {forward}`TauCeti.D4Tripled.frobenius`: the $`p^k`-power Frobenius on the carrier's points.
+* {forward}`TauCeti.D4Tripled.frobenius_eq_map`: it is the map on points induced by the iterated
   Frobenius of the value ring.
-* `TauCeti.D4Tripled.coe_frobenius` and `coe_frobenius_apply`: its matrix and entrywise actions.
-* `TauCeti.D4Tripled.frobenius_rootSubgroupPoints`: its action on every numbered simple-root
-  subgroup.
-* `TauCeti.D4Tripled.frobenius_weightTorusPoints`: its action on the split weight torus.
-* `TauCeti.D4Tripled.frobenius_zero`, `frobenius_add` and `frobenius_pow`: its iteration laws.
-* `TauCeti.D4Tripled.frobenius_eq_self_iff` and
-  `TauCeti.D4Tripled.map_subtype_fixedSubgroup_frobenius_eq`: which points it fixes, and the
-  identification of the fixed subgroup with the points over the Frobenius-fixed subring.
+* {forward}`TauCeti.D4Tripled.coe_frobenius` and
+  {forward (full := TauCeti.D4Tripled.coe_frobenius_apply)}`coe_frobenius_apply`: its matrix and
+  entrywise actions.
+* {forward}`TauCeti.D4Tripled.frobenius_rootSubgroupPoints`: its action on every numbered
+  simple-root subgroup.
+* {forward}`TauCeti.D4Tripled.frobenius_weightTorusPoints`: its action on the split weight torus.
+* {forward}`TauCeti.D4Tripled.frobenius_zero`,
+  {forward (full := TauCeti.D4Tripled.frobenius_add)}`frobenius_add` and
+  {forward (full := TauCeti.D4Tripled.frobenius_pow)}`frobenius_pow`: its iteration laws.
+* {forward}`TauCeti.D4Tripled.frobenius_eq_self_iff` and
+  {forward}`TauCeti.D4Tripled.map_subtype_fixedSubgroup_frobenius_eq`: which points it fixes, and
+  the identification of the fixed subgroup with the points over the Frobenius-fixed subring.
 
 ## References
 
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*, §1.17.
-* R. W. Carter, *Simple Groups of Lie Type*, §12.2, for the triality-twisted family.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_, §1.17.
+* R. W. Carter, _Simple Groups of Lie Type_, §12.2, for the triality-twisted family.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 * The entrywise Frobenius of the points cut out by a Hopf ideal in a general linear group is
-  `TauCeti.Algebra.AlgebraicGroup.Frobenius.GeneralLinear`, and its action on a weight-torus
+  {module}`TauCeti.Algebra.AlgebraicGroup.Frobenius.GeneralLinear`, and its action on a weight-torus
   matrix is
-  `TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Frobenius`.
+  {module}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Frobenius`.
 -/
 
 -- Adapted from `TauCeti.Algebra.Lie.E6.DoubledMinuscule.Frobenius`.
@@ -71,7 +79,7 @@ noncomputable section
 
 variable (p k : ℕ) (A : Type v) [CommRing A] [ExpChar A p]
 
-/-- **The `p ^ k`-power Frobenius endomorphism of the tripled type-`D₄` carrier**, the functorial
+/-- *The $`p^k`-power Frobenius endomorphism of the tripled type-$`D_4` carrier*, the functorial
 map on points induced by the iterated Frobenius endomorphism of the value ring. -/
 def frobenius : points A →* points A :=
   (pointsPresentation A).map (pointsPresentation A) (iterateFrobenius A p k)
@@ -90,7 +98,7 @@ theorem coe_frobenius (g : points A) :
       _root_.Matrix.GeneralLinearGroup.map (iterateFrobenius A p k) g := by
   rw [frobenius, GeneralLinear.IntegralPointsPresentation.coe_map]
 
-/-- Entrywise, the Frobenius endomorphism raises each matrix coefficient to its `p ^ k`-th
+/-- Entrywise, the Frobenius endomorphism raises each matrix coefficient to its $`p^k`-th
 power. -/
 @[simp]
 theorem coe_frobenius_apply (g : points A) (i j : Fin 24) :
@@ -100,8 +108,8 @@ theorem coe_frobenius_apply (g : points A) (i j : Fin 24) :
         _root_.Matrix (Fin 24) (Fin 24) A) i j ^ p ^ k := by
   rw [coe_frobenius, _root_.Matrix.GeneralLinearGroup.map_apply, iterateFrobenius_def]
 
-/-- **Frobenius raises the parameter of every numbered tripled type-`D₄` simple-root subgroup to
-its `p ^ k`-th power.** -/
+/-- *Frobenius raises the parameter of every numbered tripled type-$`D_4` simple-root subgroup to
+its $`p^k`-th power.* -/
 @[simp]
 theorem frobenius_rootSubgroupPoints (i : Fin 4 ⊕ Fin 4) (u : Multiplicative A) :
     frobenius p k A (rootSubgroupPoints i A u) =
@@ -110,8 +118,8 @@ theorem frobenius_rootSubgroupPoints (i : Fin 4 ⊕ Fin 4) (u : Multiplicative A
   rw [frobenius, map_rootSubgroupPoints]
   exact Subtype.ext (by rw [iterateFrobenius_def])
 
-/-- **Frobenius raises every coordinate of the pinned split weight torus to its `p ^ k`-th
-power.** -/
+/-- *Frobenius raises every coordinate of the pinned split weight torus to its $`p^k`-th
+power.* -/
 @[simp]
 theorem frobenius_weightTorusPoints (s : Fin 4 → Aˣ) :
     frobenius p k A (weightTorusPoints A s) = weightTorusPoints A (s ^ p ^ k) :=
@@ -130,9 +138,9 @@ theorem frobenius_add (m : ℕ) :
   rw [frobenius, frobenius, frobenius, iterateFrobenius_add,
     GeneralLinear.IntegralPointsPresentation.map_comp (Q := pointsPresentation A)]
 
-/-- **Frobenius exponents multiply under taking powers**: the `m`-th power of the `p ^ k`-power
+/-- *Frobenius exponents multiply under taking powers*: the {lean}`m`-th power of the $`p^k`-power
 Frobenius of the tripled carrier, in the endomorphism monoid of its points, is its
-`p ^ (k * m)`-power Frobenius. -/
+$`p^{k \cdot m}`-power Frobenius. -/
 -- `Monoid.End` is definitionally a bundled `MonoidHom`; the `show` picks its composition monoid
 -- structure before the power is elaborated.
 theorem frobenius_pow (m : ℕ) :
@@ -158,8 +166,8 @@ theorem frobenius_eq_self_iff (g : points A) :
   rw [← SetLike.coe_eq_coe, coe_frobenius,
     _root_.Matrix.GeneralLinearGroup.map_iterateFrobenius_eq_self_iff]
 
-/-- **The Frobenius-fixed points of the tripled carrier are its points over the Frobenius-fixed
-subring.** -/
+/-- *The Frobenius-fixed points of the tripled carrier are its points over the Frobenius-fixed
+subring.* -/
 theorem map_subtype_fixedSubgroup_frobenius_eq :
     (fixedSubgroup (frobenius p k A)).map (points A).subtype =
       (points ↥(frobeniusFixedSubring A p k)).map

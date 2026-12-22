@@ -6,48 +6,55 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.E6.MinusculeWeight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The invariant cubic form on the type-E6 minuscule module
 
-The `27`-dimensional minuscule module `V(ϖ₁)` of type `E₆` carries an invariant cubic form,
-classically the cubic norm of the exceptional Jordan algebra. This file records an integral
-normalization of its symmetric trilinear coefficients `cubicForm a b c` in the minuscule weight
-basis indexed by `TauCeti.DynkinType.e6MinusculeWeight`, on which the raising and lowering matrices
-`TauCeti.E6Minuscule.raisingMatrix` and `TauCeti.E6Minuscule.loweringMatrix` act by moving a basis
-vector along a simple reflection `TauCeti.DynkinType.e6MinusculeReflection`.
+The $`27`-dimensional minuscule module $`V(\varpi_1)` of type $`E_6` carries an invariant cubic
+form, classically the cubic norm of the exceptional Jordan algebra. This file records an integral
+normalization of its symmetric trilinear coefficients
+{forward_lean (ns := TauCeti.E6Minuscule)}`cubicForm a b c` in the minuscule weight basis indexed by
+{name}`TauCeti.DynkinType.e6MinusculeWeight`, on which the raising and lowering matrices
+{name (scope := "TauCeti.Algebra.Lie.E6.Minuscule.Basic")}`TauCeti.E6Minuscule.raisingMatrix` and
+{name (scope := "TauCeti.Algebra.Lie.E6.Minuscule.Basic")}`TauCeti.E6Minuscule.loweringMatrix` act
+by moving a basis vector along a simple reflection {name}`TauCeti.DynkinType.e6MinusculeReflection`.
 
-A coefficient is nonzero exactly when the three weights sum to zero. There are `45` such unordered
-triples of basis indices, the triads of the `27` weights, and every nonzero coefficient is `1` or
-`-1`. Each index lies in five triads, and two distinct indices lie in at most one, so the
-coefficients are stored as a signed lookup table: the entry at `(a, b)` is `±(c + 1)` for the
-third index `c` of the triad through `a` and `b`, and `0` when there is none. The signs are chosen
-so that every positive and negative Chevalley generator acts as a derivation of the form; this
-invariance is checked on the integral coefficients by kernel computation.
+A coefficient is nonzero exactly when the three weights sum to zero. There are $`45` such unordered
+triples of basis indices, the triads of the $`27` weights, and every nonzero coefficient is $`1` or
+$`-1`. Each index lies in five triads, and two distinct indices lie in at most one, so the
+coefficients are stored as a signed lookup table: the entry at $`(a, b)` is $`\pm(c + 1)` for the
+third index $`c` of the triad through $`a` and $`b`, and $`0` when there is none. The signs are
+chosen so that every positive and negative Chevalley generator acts as a derivation of the form;
+this invariance is checked on the integral coefficients by kernel computation.
 
-The form is the input for an `E₆`-invariant product on the doubled module `V(ϖ₁) ⊕ V(ϖ₆)`,
-which pins the diagonal points of the doubled carrier to its weight torus.
+The form is the input for an $`E_6`-invariant product on the doubled module
+$`V(\varpi_1) \oplus V(\varpi_6)`, which pins the diagonal points of the doubled carrier to its
+weight torus.
 
 ## Main declarations
 
-* `TauCeti.E6Minuscule.cubicForm`: the symmetric trilinear coefficients of the invariant cubic
-  form.
-* `TauCeti.E6Minuscule.cubicForm_swap_left` and `TauCeti.E6Minuscule.cubicForm_swap_right`: the
-  coefficients are symmetric.
-* `TauCeti.E6Minuscule.cubicForm_ne_zero_iff`: a coefficient is nonzero exactly when the three
-  weights sum to zero.
-* `TauCeti.E6Minuscule.cubicForm_eq_neg_one_or_eq_zero_or_eq_one`: every coefficient is `-1`, `0`
-  or `1`.
-* `TauCeti.E6Minuscule.cubicForm_raising_invariant` and
-  `TauCeti.E6Minuscule.cubicForm_lowering_invariant`: every positive and negative Chevalley
+* {forward}`TauCeti.E6Minuscule.cubicForm`: the symmetric trilinear coefficients of the invariant
+  cubic form.
+* {forward}`TauCeti.E6Minuscule.cubicForm_swap_left` and
+  {forward}`TauCeti.E6Minuscule.cubicForm_swap_right`: the coefficients are symmetric.
+* {forward}`TauCeti.E6Minuscule.cubicForm_ne_zero_iff`: a coefficient is nonzero exactly when the
+  three weights sum to zero.
+* {forward}`TauCeti.E6Minuscule.cubicForm_eq_neg_one_or_eq_zero_or_eq_one`: every coefficient is
+  $`-1`, $`0` or $`1`.
+* {forward}`TauCeti.E6Minuscule.cubicForm_raising_invariant` and
+  {forward}`TauCeti.E6Minuscule.cubicForm_lowering_invariant`: every positive and negative Chevalley
   generator is a derivation of the form.
 
 ## References
 
-* T. A. Springer and F. D. Veldkamp, *Octonions, Jordan Algebras and Exceptional Groups*,
+* T. A. Springer and F. D. Veldkamp, _Octonions, Jordan Algebras and Exceptional Groups_,
   Chapters 5 and 7.
-* M. Aschbacher, *The 27-dimensional module for E6. I*, Invent. Math. **89** (1987), 159--195.
-* The signed lookup table follows `TauCeti.D4Tripled.trialityCoefficient`.
+* M. Aschbacher, _The 27-dimensional module for E6. I_, Invent. Math. *89* (1987), 159--195.
+* The signed lookup table follows
+  {name (scope := "TauCeti.Algebra.Lie.D4.Tripled.TrilinearForm")}`TauCeti.D4Tripled.trialityCoefficient`.
 -/
 
 public section
@@ -56,10 +63,10 @@ namespace TauCeti.E6Minuscule
 
 open TauCeti.DynkinType
 
-/-- **The symmetric trilinear coefficients of the invariant cubic form on `V(ϖ₁)`**, in the
-minuscule weight basis. The entry of the signed lookup table at `(a, b)` is `±(c + 1)` for the
-unique index `c` whose weight is minus the sum of the weights of `a` and `b`, when such a triad
-exists, and `0` otherwise; its sign is the coefficient. -/
+/-- *The symmetric trilinear coefficients of the invariant cubic form on $`V(\varpi_1)`*, in the
+minuscule weight basis. The entry of the signed lookup table at $`(a, b)` is $`\pm(c + 1)` for the
+unique index {lean}`c` whose weight is minus the sum of the weights of {lean}`a` and {lean}`b`, when
+such a triad exists, and $`0` otherwise; its sign is the coefficient. -/
 @[expose] def cubicForm (a b c : Fin 27) : ℤ :=
   -- The table is a list of lists rather than a `![...]` vector because the kernel certificates
   -- below look up list entries faster.
@@ -124,8 +131,8 @@ exists, and `0` otherwise; its sign is the coefficient. -/
 /-!
 ## Kernel certificates
 
-The identities below are checked by `decide +kernel`. Each certificate is split so that one
-kernel check enumerates at most `27 ^ 3` cases: the symmetry and support certificates fix the first
+The identities below are checked by {tactic}`decide +kernel`. Each certificate is split so that one
+kernel check enumerates at most $`27^3` cases: the symmetry and support certificates fix the first
 index, and the derivation certificates fix the node and the sign of the root move, with one
 declaration per node to stay within the default heartbeat budget. A single check over all cases
 keeps the intermediate terms of the whole enumeration in the kernel's caches at once, which nearly
@@ -142,7 +149,7 @@ theorem cubicForm_swap_right (a b c : Fin 27) : cubicForm a b c = cubicForm a c 
   revert b c
   fin_cases a <;> decide +kernel
 
-/-- **A cubic form coefficient is nonzero exactly when the three minuscule weights sum to zero.**
+/-- *A cubic form coefficient is nonzero exactly when the three minuscule weights sum to zero.*
 -/
 theorem cubicForm_ne_zero_iff (a b c : Fin 27) :
     cubicForm a b c ≠ 0 ↔
@@ -150,14 +157,14 @@ theorem cubicForm_ne_zero_iff (a b c : Fin 27) :
   revert b c
   fin_cases a <;> decide +kernel
 
-/-- Every cubic form coefficient is `-1`, `0` or `1`. -/
+/-- Every cubic form coefficient is $`-1`, $`0` or $`1`. -/
 theorem cubicForm_eq_neg_one_or_eq_zero_or_eq_one (a b c : Fin 27) :
     cubicForm a b c = -1 ∨ cubicForm a b c = 0 ∨ cubicForm a b c = 1 := by
   revert b c
   fin_cases a <;> decide +kernel
 
-/-- The move of the minuscule weight basis along the `i`-th simple root, raising when `ε = -1` and
-lowering when `ε = 1`, is a derivation of the cubic form. -/
+/-- The move of the minuscule weight basis along the {lean}`i`-th simple root, raising when
+$`\varepsilon = -1` and lowering when $`\varepsilon = 1`, is a derivation of the cubic form. -/
 private def IsDerivationAt (i : Fin 6) (ε : ℤ) : Prop :=
   ∀ a b c : Fin 27,
     ((if e6MinusculeWeight a i = ε then cubicForm (e6MinusculeReflection i a) b c else 0) +
@@ -200,10 +207,10 @@ private theorem isDerivationAt (i : Fin 6) {ε : ℤ} (hε : ε = -1 ∨ ε = 1)
   exacts [isDerivationAt_zero hε, isDerivationAt_one hε, isDerivationAt_two hε,
     isDerivationAt_three hε, isDerivationAt_four hε, isDerivationAt_five hε]
 
-/-- **Every positive Chevalley generator is a derivation of the cubic form**:
-`c(X a, b, c) + c(a, X b, c) + c(a, b, X c) = 0` for the `i`-th raising matrix `X`, which sends the
-basis vector at `a` to the one at `e6MinusculeReflection i a` when the weight of `a` pairs to `-1`
-with the `i`-th simple coroot, and to zero otherwise. -/
+/-- *Every positive Chevalley generator is a derivation of the cubic form*:
+$`c(X a, b, c) + c(a, X b, c) + c(a, b, X c) = 0` for the {lean}`i`-th raising matrix $`X`, which
+sends the basis vector at {lean}`a` to the one at {lean}`e6MinusculeReflection i a` when the weight
+of {lean}`a` pairs to $`-1` with the {lean}`i`-th simple coroot, and to zero otherwise. -/
 theorem cubicForm_raising_invariant : ∀ (i : Fin 6) (a b c : Fin 27),
     ((if e6MinusculeWeight a i = -1 then cubicForm (e6MinusculeReflection i a) b c else 0) +
       (if e6MinusculeWeight b i = -1 then cubicForm a (e6MinusculeReflection i b) c else 0) +
@@ -211,10 +218,10 @@ theorem cubicForm_raising_invariant : ∀ (i : Fin 6) (a b c : Fin 27),
       0 :=
   fun i => isDerivationAt i (.inl rfl)
 
-/-- **Every negative Chevalley generator is a derivation of the cubic form**:
-`c(Y a, b, c) + c(a, Y b, c) + c(a, b, Y c) = 0` for the `i`-th lowering matrix `Y`, which sends the
-basis vector at `a` to the one at `e6MinusculeReflection i a` when the weight of `a` pairs to `1`
-with the `i`-th simple coroot, and to zero otherwise. -/
+/-- *Every negative Chevalley generator is a derivation of the cubic form*:
+$`c(Y a, b, c) + c(a, Y b, c) + c(a, b, Y c) = 0` for the {lean}`i`-th lowering matrix $`Y`, which
+sends the basis vector at {lean}`a` to the one at {lean}`e6MinusculeReflection i a` when the weight
+of {lean}`a` pairs to $`1` with the {lean}`i`-th simple coroot, and to zero otherwise. -/
 theorem cubicForm_lowering_invariant : ∀ (i : Fin 6) (a b c : Fin 27),
     ((if e6MinusculeWeight a i = 1 then cubicForm (e6MinusculeReflection i a) b c else 0) +
       (if e6MinusculeWeight b i = 1 then cubicForm a (e6MinusculeReflection i b) c else 0) +

@@ -9,59 +9,68 @@ public import Mathlib.LinearAlgebra.BilinearForm.TensorProduct
 public import TauCeti.Algebra.Lie.Cochain
 public import TauCeti.Algebra.Lie.Current.Basic
 public import TauCeti.RingTheory.LaurentSeries.ResiduePairing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The residue 2-cocycle on formal currents
 
-For a bilinear form `Φ` on a Lie algebra `L` over a commutative ring `R`, the residue pairing on
-formal currents `R⸨X⸩ ⊗[R] L` is
+For a bilinear form $`\Phi` on a Lie algebra $`L` over a commutative ring $`R`, the residue pairing
+on formal currents $`R(\!(X)\!) \otimes_R L` is
 
-`(f ⊗ x, g ⊗ y) ↦ Res(f dg) Φ(x, y)`,
+$`(f \otimes x, g \otimes y) \mapsto \operatorname{Res}(f dg) \Phi(x, y)`,
 
-the tensor product of the Laurent residue pairing `LaurentSeries.residuePairing` with `Φ`. It has
-the finite coefficient formula `(u, v) ↦ ∑ n Φ(u₋ₙ, vₙ)`, where `uₖ` is the `L`-valued coefficient
-of `Xᵏ` and only finitely many `n` contribute, because both currents have finite lower order. When
-`Φ` is symmetric the pairing is alternating, hence a 2-cochain with trivial coefficients, and when
-`Φ` is moreover invariant it is a 2-cocycle. Its restriction to polynomial currents is Mathlib's
-residue pairing `LieAlgebra.LoopAlgebra.residuePairing` on `loopAlgebra R ℤ L`, and so its cochain
-restricts to Mathlib's `LieAlgebra.LoopAlgebra.twoCochainOfBilinear`.
+the tensor product of the Laurent residue pairing {name}`LaurentSeries.residuePairing` with $`\Phi`.
+It has the finite coefficient formula $`(u, v) \mapsto \sum_n \Phi(u_{-n}, v_n)`, where $`u_k` is
+the $`L`-valued coefficient of $`X^k` and only finitely many $`n` contribute, because both currents
+have finite lower order. When $`\Phi` is symmetric the pairing is alternating, hence a 2-cochain
+with trivial coefficients, and when $`\Phi` is moreover invariant it is a 2-cocycle. Its restriction
+to polynomial currents is Mathlib's residue pairing {name}`LieAlgebra.LoopAlgebra.residuePairing` on
+$`\operatorname{loopAlgebra}(R, \mathbb{Z}, L)`, and so its cochain restricts to Mathlib's
+{name}`LieAlgebra.LoopAlgebra.twoCochainOfBilinear`.
 
-The pairing vanishes on currents of orders at least `M` and `N` with `M + N > 0`, and on two
+The pairing vanishes on currents of orders at least $`M` and $`N` with $`M + N > 0`, and on two
 currents of nonnegative order. In particular every current pairs to zero with all currents of
 sufficiently high order, and the pairing vanishes on the positive currents, those of order at
-least zero. Dually, it vanishes on polynomial currents of orders below `M` and `N` with
-`M + N ≤ 1`, in particular on the negative currents `t⁻¹ L[t⁻¹]`.
+least zero. Dually, it vanishes on polynomial currents of orders below $`M` and $`N` with
+$`M + N \le 1`, in particular on the negative currents $`t^{-1} L[t^{-1}]`.
 
-The sign convention is Mathlib's: on modes `x_m = Xᵐ ⊗ x`, the pairing is
-`(x_m, y_n) ↦ n Φ(x, y) δ_{m + n, 0}`. The central extension cocycle `c_κ = -κ(x, y) Res(f dg)`
-of an invariant symmetric form `κ` is the cocycle attached here to `Φ = -κ`.
+The sign convention is Mathlib's: on modes $`x_m = X^m \otimes x`, the pairing is
+$`(x_m, y_n) \mapsto n \Phi(x, y) \delta_{m + n, 0}`. The central extension cocycle
+$`c_{\kappa} = -\kappa(x, y) \operatorname{Res}(f dg)` of an invariant symmetric form $`\kappa` is
+the cocycle attached here to $`\Phi = -\kappa`.
 
 ## Main results
 
-* `TauCeti.CurrentAlgebra.residuePairing`: the residue pairing on formal currents.
-* `TauCeti.CurrentAlgebra.residueProductPairing`: the residue product pairing
-  `(f ⊗ x, g ⊗ y) ↦ Res(f g dt) Φ(x, y)`, invariant when `Φ` is.
-* `TauCeti.CurrentAlgebra.residuePairing_eq_sum`: its finite coefficient formula.
-* `TauCeti.CurrentAlgebra.residuePairing_ofLoop`: its restriction to polynomial currents.
-* `TauCeti.CurrentAlgebra.residuePairing_ofLoop_trunc`: truncating both currents far enough out
-  preserves their pairing.
-* `TauCeti.CurrentAlgebra.residuePairing_eq_zero_of_mem_orderSubmodule`: vanishing on currents of
-  orders summing to a positive integer.
-* `TauCeti.CurrentAlgebra.residuePairing_eq_zero_of_mem_truncSubmodule`: vanishing on polynomial
-  currents of orders below `M` and `N` with `M + N ≤ 1`.
-* `TauCeti.CurrentAlgebra.residuePairing_lie`: the 2-cocycle identity for an invariant form.
-* `TauCeti.CurrentAlgebra.twoCochainOfBilinear`: the alternating 2-cochain of a symmetric form.
-* `TauCeti.CurrentAlgebra.twoCocycleOfBilinear`: the 2-cocycle of an invariant symmetric form.
-* `TauCeti.CurrentAlgebra.twoCochainOfBilinearSMulRight`: the residue 2-cochain
-  `(u, v) ↦ Res(f dg) Φ(x, y) • z` with coefficients in a module `Z` with trivial action, linear
-  in `z` and natural in `Z`.
+* {forward}`TauCeti.CurrentAlgebra.residuePairing`: the residue pairing on formal currents.
+* {forward}`TauCeti.CurrentAlgebra.residueProductPairing`: the residue product pairing
+  $`(f \otimes x, g \otimes y) \mapsto \operatorname{Res}(f g dt) \Phi(x, y)`, invariant when
+  $`\Phi` is.
+* {forward}`TauCeti.CurrentAlgebra.residuePairing_eq_sum`: its finite coefficient formula.
+* {forward}`TauCeti.CurrentAlgebra.residuePairing_ofLoop`: its restriction to polynomial currents.
+* {forward}`TauCeti.CurrentAlgebra.residuePairing_ofLoop_trunc`: truncating both currents far enough
+  out preserves their pairing.
+* {forward}`TauCeti.CurrentAlgebra.residuePairing_eq_zero_of_mem_orderSubmodule`: vanishing on
+  currents of orders summing to a positive integer.
+* {forward}`TauCeti.CurrentAlgebra.residuePairing_eq_zero_of_mem_truncSubmodule`: vanishing on
+  polynomial currents of orders below $`M` and $`N` with $`M + N \le 1`.
+* {forward}`TauCeti.CurrentAlgebra.residuePairing_lie`: the 2-cocycle identity for an invariant
+  form.
+* {forward}`TauCeti.CurrentAlgebra.twoCochainOfBilinear`: the alternating 2-cochain of a symmetric
+  form.
+* {forward}`TauCeti.CurrentAlgebra.twoCocycleOfBilinear`: the 2-cocycle of an invariant symmetric
+  form.
+* {forward}`TauCeti.CurrentAlgebra.twoCochainOfBilinearSMulRight`: the residue 2-cochain
+  $`(u, v) \mapsto \operatorname{Res}(f dg) \Phi(x, y) \cdot z` with coefficients in a module $`Z`
+  with trivial action, linear in $`z` and natural in $`Z`.
 
 ## References
 
-* V. G. Kac, *Infinite-Dimensional Lie Algebras*, 3rd ed., Chapter 7, for the residue cocycle
+* V. G. Kac, _Infinite-Dimensional Lie Algebras_, 3rd ed., Chapter 7, for the residue cocycle
   defining the affine central extension.
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, §1.3, for the residue cocycle on the
-  formal loop algebra `g((t))`.
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, §1.3, for the residue cocycle on the
+  formal loop algebra $`g((t))`.
 -/
 
 public section
@@ -83,7 +92,8 @@ section Module
 
 variable [AddCommGroup L] [Module R L] (Φ : LinearMap.BilinForm R L)
 
-/-- The residue pairing `(f ⊗ x, g ⊗ y) ↦ Res(f dg) Φ(x, y)` on formal currents. -/
+/-- The residue pairing $`(f \otimes x, g \otimes y) \mapsto \operatorname{Res}(f dg) \Phi(x, y)` on
+formal currents. -/
 def residuePairing : LinearMap.BilinForm R (currentAlgebra R L) :=
   (LaurentSeries.residuePairing R).tmul Φ
 
@@ -93,7 +103,8 @@ theorem residuePairing_tmul (f g : R⸨X⸩) (x y : L) :
     residuePairing R L Φ (f ⊗ₜ x) (g ⊗ₜ y) = LaurentSeries.residuePairing R f g * Φ x y := by
   rw [residuePairing, LinearMap.BilinForm.tensorDistrib_tmul, smul_eq_mul, mul_comm]
 
-/-- The residue product pairing `(f ⊗ x, g ⊗ y) ↦ Res(f g dt) Φ(x, y)` on formal currents. -/
+/-- The residue product pairing
+$`(f \otimes x, g \otimes y) \mapsto \operatorname{Res}(f g dt) \Phi(x, y)` on formal currents. -/
 def residueProductPairing : LinearMap.BilinForm R (currentAlgebra R L) :=
   (LaurentSeries.residueProductPairing R).tmul Φ
 
@@ -104,8 +115,8 @@ theorem residueProductPairing_tmul (f g : R⸨X⸩) (x y : L) :
       LaurentSeries.residueProductPairing R f g * Φ x y := by
   rw [residueProductPairing, LinearMap.BilinForm.tensorDistrib_tmul, smul_eq_mul, mul_comm]
 
-/-- The residue product pairing `Res(f g dt) Φ(x, y)` is the residue of the `R⸨t⸩`-bilinear
-extension of `Φ`. -/
+/-- The residue product pairing $`\operatorname{Res}(f g dt) \Phi(x, y)` is the residue of the
+$`R(\!(t)\!)`-bilinear extension of {lean}`Φ`. -/
 theorem residueProductPairing_apply_eq_coeff_baseChange (u v : currentAlgebra R L) :
     residueProductPairing R L Φ u v = (LinearMap.BilinForm.baseChange R⸨X⸩ Φ u v).coeff (-1) := by
   induction u using TensorProduct.inductionOn with
@@ -118,8 +129,8 @@ theorem residueProductPairing_apply_eq_coeff_baseChange (u v : currentAlgebra R 
         LaurentSeries.residueProductPairing_apply, HahnSeries.coeff_smul, smul_eq_mul, mul_comm]
 
 variable {R L} in
-/-- The residue pairing of `X⁻¹ ⊗ x` with `X ⊗ y` exceeds that of `1 ⊗ x` with `1 ⊗ y` by
-`Φ(x, y)`. -/
+/-- The residue pairing of $`X^{-1} \otimes x` with $`X \otimes y` exceeds that of $`1 \otimes x`
+with $`1 \otimes y` by $`\Phi(x, y)`. -/
 lemma residuePairing_single_neg_one_sub (x y : L) :
     residuePairing R L Φ (HahnSeries.single (-1) 1 ⊗ₜ x) (HahnSeries.single 1 1 ⊗ₜ y) -
       residuePairing R L Φ (HahnSeries.single 0 1 ⊗ₜ x) (HahnSeries.single 0 1 ⊗ₜ y) = Φ x y := by
@@ -141,8 +152,9 @@ theorem residuePairing_add (Ψ : LinearMap.BilinForm R L) :
     residuePairing R L (Φ + Ψ) = residuePairing R L Φ + residuePairing R L Ψ := by
   simp [residuePairing, LinearMap.BilinForm.tmul, TensorProduct.tmul_add]
 
-/-- The finite coefficient formula for the residue pairing: if `u` has order at least `M` and `v`
-has order at least `N`, then the pairing is `∑_{N ≤ n ≤ -M} n Φ(u₋ₙ, vₙ)`. -/
+/-- The finite coefficient formula for the residue pairing: if {lean}`u` has order at least
+{lean}`M` and {lean}`v` has order at least {lean}`N`, then the pairing is
+$`\sum_{N \le n \le -M} n \Phi(u_{-n}, v_n)`. -/
 theorem residuePairing_eq_sum {M N : ℤ} {u v : currentAlgebra R L}
     (hu : u ∈ orderSubmodule R L M) (hv : v ∈ orderSubmodule R L N) :
     residuePairing R L Φ u v =
@@ -166,7 +178,8 @@ theorem residuePairing_eq_sum {M N : ℤ} {u v : currentAlgebra R L}
   simp only [coeff_tmul, map_smul, LinearMap.smul_apply, smul_eq_mul, smul_mul_assoc]
   ring
 
-/-- The residue pairing vanishes on currents of orders at least `M` and `N` when `M + N > 0`. -/
+/-- The residue pairing vanishes on currents of orders at least {lean}`M` and {lean}`N` when
+$`M + N > 0`. -/
 theorem residuePairing_eq_zero_of_mem_orderSubmodule {M N : ℤ} {u v : currentAlgebra R L}
     (hu : u ∈ orderSubmodule R L M) (hv : v ∈ orderSubmodule R L N) (hMN : 0 < M + N) :
     residuePairing R L Φ u v = 0 := by
@@ -179,8 +192,8 @@ theorem residuePairing_eq_zero_of_mem_orderSubmodule_zero {u v : currentAlgebra 
   rw [residuePairing_eq_sum R L Φ hu hv, neg_zero, Finset.Icc_self, Finset.sum_singleton,
     zero_smul]
 
-/-- The residue pairing vanishes on polynomial currents of orders below `M` and `N` when
-`M + N ≤ 1`. In particular it vanishes on two negative currents. -/
+/-- The residue pairing vanishes on polynomial currents of orders below {lean}`M` and {lean}`N` when
+$`M + N \le 1`. In particular it vanishes on two negative currents. -/
 theorem residuePairing_eq_zero_of_mem_truncSubmodule {M N : ℤ} {u v : currentAlgebra R L}
     (hu : u ∈ truncSubmodule R L M) (hv : v ∈ truncSubmodule R L N) (hMN : M + N ≤ 1) :
     residuePairing R L Φ u v = 0 := by
@@ -319,7 +332,7 @@ theorem residuePairing_ofLoop_trunc (Φ : LinearMap.BilinForm R L) {M N P Q : �
   rw [h₁, h₂]
 
 /-- The alternating residue 2-cochain with trivial coefficients attached to a symmetric bilinear
-form on `L`: `(f ⊗ x, g ⊗ y) ↦ Res(f dg) Φ(x, y)`. -/
+form on {lean}`L`: $`(f \otimes x, g \otimes y) \mapsto \operatorname{Res}(f dg) \Phi(x, y)`. -/
 def twoCochainOfBilinear (Φ : LinearMap.BilinForm R L) (hΦ : Φ.IsSymm) :
     twoCochain R (currentAlgebra R L) (TrivialLieModule R (currentAlgebra R L) R) where
   val := (residuePairing R L Φ).compr₂ (TrivialLieModule.equiv R (currentAlgebra R L) R).symm
@@ -350,9 +363,9 @@ theorem twoCochainOfBilinear_smul (r : R) (Φ : LinearMap.BilinForm R L) (hΦ : 
   simpa using map_smul (TrivialLieModule.equiv R (currentAlgebra R L) R).symm r
     (residuePairing R L Φ u v)
 
-/-- The residue 2-cocycle with trivial coefficients attached to an invariant symmetric bilinear
-form on `L`. For `Φ = -κ` it is the cocycle `-κ(x, y) Res(f dg)` defining the affine central
-extension of level `κ`. -/
+/-- The residue 2-cocycle with trivial coefficients attached to an invariant symmetric bilinear form
+on {lean}`L`. For $`\Phi = -\kappa` it is the cocycle $`-\kappa(x, y) \operatorname{Res}(f dg)`
+defining the affine central extension of level $`\kappa`. -/
 def twoCocycleOfBilinear (Φ : LinearMap.BilinForm R L) (hΦ : Φ.lieInvariant L)
     (hΦs : Φ.IsSymm) :
     twoCocycle R (currentAlgebra R L) (TrivialLieModule R (currentAlgebra R L) R) where
@@ -378,10 +391,10 @@ section Coefficients
 
 variable {Z Z' : Type*} [AddCommGroup Z] [Module R Z] [AddCommGroup Z'] [Module R Z']
 
-/-- The residue 2-cochain with coefficients in a module `Z` with trivial action, attached to a
-symmetric bilinear form `Φ` on `L` and a vector `z : Z`:
-`(f ⊗ x, g ⊗ y) ↦ Res(f dg) Φ(x, y) • z`. It is linear in `z`; for `Z = R` and `z = 1` it is
-`twoCochainOfBilinear`. -/
+/-- The residue 2-cochain with coefficients in a module {lean}`Z` with trivial action, attached to a
+symmetric bilinear form {lean}`Φ` on {lean}`L` and a vector $`z : Z`:
+$`(f \otimes x, g \otimes y) \mapsto \operatorname{Res}(f dg) \Phi(x, y) \cdot z`. It is linear in
+$`z`; for $`Z = R` and $`z = 1` it is {name}`twoCochainOfBilinear`. -/
 def twoCochainOfBilinearSMulRight (Φ : LinearMap.BilinForm R L) (hΦ : Φ.IsSymm) :
     Z →ₗ[R] twoCochain R (currentAlgebra R L) (TrivialLieModule R (currentAlgebra R L) Z) where
   toFun z :=
@@ -391,8 +404,8 @@ def twoCochainOfBilinearSMulRight (Φ : LinearMap.BilinForm R L) (hΦ : Φ.IsSym
   map_add' _ _ := Subtype.ext (LinearMap.ext₂ fun _ _ ↦ by simp)
   map_smul' _ _ := Subtype.ext (LinearMap.ext₂ fun _ _ ↦ by simp [smul_smul, mul_comm])
 
-/-- The values of the residue cochain with coefficients in `Z` are the values of the residue
-pairing times `z`. -/
+/-- The values of the residue cochain with coefficients in {lean}`Z` are the values of the residue
+pairing times {lean}`z`. -/
 @[simp]
 theorem twoCochainOfBilinearSMulRight_apply_apply (Φ : LinearMap.BilinForm R L) (hΦ : Φ.IsSymm)
     (z : Z) (u v : currentAlgebra R L) :
@@ -400,15 +413,15 @@ theorem twoCochainOfBilinearSMulRight_apply_apply (Φ : LinearMap.BilinForm R L)
       (TrivialLieModule.equiv R (currentAlgebra R L) Z).symm (residuePairing R L Φ u v • z) :=
   (rfl)
 
-/-- For `Z = R`, the residue cochain with coefficient `1` is the scalar residue cochain. -/
+/-- For $`Z = R`, the residue cochain with coefficient $`1` is the scalar residue cochain. -/
 @[simp]
 theorem twoCochainOfBilinearSMulRight_one (Φ : LinearMap.BilinForm R L) (hΦ : Φ.IsSymm) :
     twoCochainOfBilinearSMulRight R L Φ hΦ (1 : R) = twoCochainOfBilinear R L Φ hΦ :=
   Subtype.ext (LinearMap.ext₂ fun _ _ ↦ by simp)
 
-/-- **Naturality of the residue cochain in its coefficients.** Pushing the residue cochain with
-coefficient `z` forward along a linear map `g : Z → Z'` gives the residue cochain with coefficient
-`g z`. -/
+/-- *Naturality of the residue cochain in its coefficients.* Pushing the residue cochain with
+coefficient {lean}`z` forward along a linear map $`g : Z \to Z'` gives the residue cochain with
+coefficient {lean}`g z`. -/
 theorem twoCochainMap_twoCochainOfBilinearSMulRight (Φ : LinearMap.BilinForm R L)
     (hΦ : Φ.IsSymm) (g : Z →ₗ[R] Z') (z : Z) :
     twoCochainMap ((TrivialLieModule.equiv R (currentAlgebra R L) Z').symm.toLinearMap ∘ₗ g ∘ₗ
@@ -418,7 +431,8 @@ theorem twoCochainMap_twoCochainOfBilinearSMulRight (Φ : LinearMap.BilinForm R 
       twoCochainOfBilinearSMulRight R L Φ hΦ (g z) :=
   Subtype.ext (LinearMap.ext₂ fun _ _ ↦ by simp)
 
-/-- The residue cochain with coefficients in `Z` of an invariant symmetric form is a 2-cocycle. -/
+/-- The residue cochain with coefficients in {lean}`Z` of an invariant symmetric form is a
+2-cocycle. -/
 theorem twoCochainOfBilinearSMulRight_mem_twoCocycle (Φ : LinearMap.BilinForm R L)
     (hΦ : Φ.lieInvariant L) (hΦs : Φ.IsSymm) (z : Z) :
     twoCochainOfBilinearSMulRight R L Φ hΦs z ∈
@@ -430,10 +444,11 @@ theorem twoCochainOfBilinearSMulRight_mem_twoCocycle (Φ : LinearMap.BilinForm R
 end Coefficients
 
 variable {R L} in
-/-- **A trivial-coefficient coboundary cannot equal a residue cocycle.** If `-F [u, v]` is
-`Res(u, v) • z` for all currents `u, v`, then `Φ(x, y) • z = 0`: the coboundary takes equal values
-on `(X⁻¹ ⊗ x, X ⊗ y)` and `(1 ⊗ x, 1 ⊗ y)`, whose brackets agree, while the residue cocycle takes
-the values `Φ(x, y) • z` and `0` there. -/
+/-- *A trivial-coefficient coboundary cannot equal a residue cocycle.* If $`-F([u, v])` is
+$`\operatorname{Res}(u, v) \cdot z` for all currents $`u, v`, then $`\Phi(x, y) \cdot z = 0`: the
+coboundary takes equal values on $`(X^{-1} \otimes x, X \otimes y)` and
+$`(1 \otimes x, 1 \otimes y)`, whose brackets agree, while the residue cocycle takes the values
+$`\Phi(x, y) \cdot z` and $`0` there. -/
 lemma smul_eq_zero_of_neg_apply_lie_eq {Z : Type*} [AddCommGroup Z] [Module R Z]
     (Φ : LinearMap.BilinForm R L) (F : currentAlgebra R L → Z) (z : Z)
     (hF : ∀ u v, -F ⁅u, v⁆ = residuePairing R L Φ u v • z) (x y : L) : Φ x y • z = 0 := by

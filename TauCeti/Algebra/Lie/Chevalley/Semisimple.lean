@@ -11,21 +11,31 @@ public import TauCeti.Algebra.Lie.Weights.Root.IntegralBasis
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.Root.Vector
 
 import TauCeti.LinearAlgebra.RootSystem.PairingInvariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Realizing Chevalley structure constants from a Killing Chevalley system
 
-Given a finite-dimensional characteristic-zero Killing Lie algebra `L` with splitting Cartan
-subalgebra `H` and `hx : TauCeti.IsChevalleySystem ω x`, this file extracts
-`IsChevalleySystem.chevalleyConstants` on `P : RootPairing ι ℤ X Y` along `e : ι ≃ H.root`,
-compares `ChevalleyLieAlgebra` with `hx.chevalleyLieLattice` (`toChevalleyLieLattice`,
-`toChevalleyLieLatticeEquiv`), and specializes to `TauCeti.DynkinType`
-(`simplyConnectedChevalleyConstants`, `simplyConnectedChevalleyLieEquiv`, `chevalleyConstants`).
+Given a finite-dimensional characteristic-zero Killing Lie algebra $`L` with splitting Cartan
+subalgebra $`H` and $`hx` : {name}`TauCeti.IsChevalleySystem` $`\omega` $`x`, this file extracts
+{forward (full := TauCeti.IsChevalleySystem.chevalleyConstants)}`IsChevalleySystem.chevalleyConstants`
+on $`P` : {name}`RootPairing` $`\iota` $`\mathbb{Z}` $`X` $`Y` along an equivalence $`e` between
+$`\iota` and the roots of $`H`, compares
+{name (full := RootPairing.ChevalleyLieAlgebra)}`ChevalleyLieAlgebra` with
+{name}`TauCeti.IsChevalleySystem.chevalleyLieLattice` of $`hx`
+({forward (full := TauCeti.IsChevalleySystem.toChevalleyLieLattice)}`toChevalleyLieLattice`,
+{forward (full := TauCeti.IsChevalleySystem.toChevalleyLieLatticeEquiv)}`toChevalleyLieLatticeEquiv`),
+and specializes to {name}`TauCeti.DynkinType`
+({forward (full := TauCeti.DynkinType.simplyConnectedChevalleyConstants)}`simplyConnectedChevalleyConstants`,
+{forward (full := TauCeti.DynkinType.simplyConnectedChevalleyLieEquiv)}`simplyConnectedChevalleyLieEquiv`,
+{forward_lean (ns := TauCeti.DynkinType)}`chevalleyConstants`).
 
 ## References
 
-* C. Chevalley, *Sur certains groupes simples*, Tohoku Math. J. (2) **7** (1955), 14--66.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §25.2.
+* C. Chevalley, _Sur certains groupes simples_, Tohoku Math. J. (2) *7* (1955), 14--66.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §25.2.
 -/
 
 public section
@@ -172,7 +182,7 @@ private theorem rawStructConst_coroot_jacobi {i j k : ι} (h : P.root i + P.root
     ← Int.cast_add] at hs
   simp only [P.pairingIn_eq_pairing]; exact Int.cast_eq_zero.mp hs
 
-/-- **Chevalley structure constants from a Killing Chevalley system `hx` along `e`.** -/
+/-- *Chevalley structure constants from a Killing Chevalley system {lean}`hx` along {lean}`e`.* -/
 noncomputable def chevalleyConstants : P.ChevalleyConstants where
   structConst := hx.rawStructConst P e he
   structConst_eq_zero_of_notMem_range _ _ := hx.rawStructConst_of_notMem P e he
@@ -182,14 +192,15 @@ noncomputable def chevalleyConstants : P.ChevalleyConstants where
   coroot_jacobi := hx.rawStructConst_coroot_jacobi P e he
   root_jacobi := hx.rawStructConst_root_jacobi P e he
 
-/-- On root sums, `(hx.chevalleyConstants P e he).structConst` equals `hx.intStructureConstant`. -/
+/-- On root sums, {lean}`(hx.chevalleyConstants P e he).structConst` equals
+{lean}`hx.intStructureConstant`. -/
 theorem chevalleyConstants_structConst_of_root_eq_add {i j k : ι}
     (hk : P.root k = P.root i + P.root j) :
     (hx.chevalleyConstants P e he).structConst i j = hx.intStructureConstant (e i) (e j) (e k)
       (H.isNonZero_coe_root _) (coe_weight_eq_add_of_root_eq_add e he hk) :=
   hx.rawStructConst_of_root_eq_add P e he hk
 
-/-- On `P.root k = P.root i + P.root j`, `⁅x (e i), x (e j)⁆ = Nᵢⱼ • x (e k)`. -/
+/-- On {lean}`P.root k = P.root i + P.root j`, $`[x(e(i)), x(e(j))] = N_{ij} \cdot x(e(k))`. -/
 theorem lie_eq_chevalleyConstants_structConst_zsmul {i j k : ι}
     (hk : P.root k = P.root i + P.root j) :
     ⁅x (e i), x (e j)⁆ = (hx.chevalleyConstants P e he).structConst i j • x (e k) :=
@@ -315,8 +326,8 @@ private theorem simpleCorootCoweightMap_pair (y : Y) (i : ι) :
       P.root_coroot_eq_pairing, ← coe_root_coroot_eq_pairing e he, e.apply_symm_apply]
   simpa [lhs, rhs] using DFunLike.congr_fun h y
 
-/-- **Simply connected identification with `hx.chevalleyLieLattice`** when `Y` has a `ℤ`-basis `bY`
-of simple coroots indexed by `J ≃ b.support`. -/
+/-- *Simply connected identification with {lean}`hx.chevalleyLieLattice`* when {lean}`Y` has a
+$`\mathbb{Z}`-basis {lean}`bY` of simple coroots indexed by {lean}`J ≃ b.support`. -/
 noncomputable def toChevalleyLieLatticeEquiv :
     ChevalleyLieAlgebra (hx.chevalleyConstants P e he) ≃ₗ⁅ℤ⁆ hx.chevalleyLieLattice :=
   let f := hx.toChevalleyLieLattice P e he (simpleCorootCoweightMap b bY s)
@@ -336,8 +347,9 @@ noncomputable def toChevalleyLieLatticeEquiv :
   simp [toChevalleyLieLatticeEquiv, map_coroot_eq_rootSystem_coroot e he _
     (simpleCorootCoweightMap_pair P e he b bY s hbY), rootSystem_coroot_apply]
 
-/-- Not `@[simp]` because `hbY` is an explicit hypothesis rewriting `bY j` under `simpNF`; see
-`coe_toChevalleyLieLatticeEquiv_cartan_coroot`. -/
+/-- Not {attr}`@[simp]` because {lean}`hbY` is an explicit hypothesis rewriting {lean}`bY j`
+under {name (full := Batteries.Linter.simpNF)}`simpNF`; see
+{name}`coe_toChevalleyLieLatticeEquiv_cartan_coroot`. -/
 theorem coe_toChevalleyLieLatticeEquiv_cartan_basis (j : J) :
     (hx.toChevalleyLieLatticeEquiv P e he b bY s hbY (ChevalleyLieAlgebra.cartan _ (bY j)) : L) =
       (coroot ((s j : H.root) : Weight K H L) : L) := by simp [hbY]
@@ -354,14 +366,15 @@ namespace DynkinType
 
 variable (t : DynkinType) (ht : t.Valid)
 
-/-- **The canonical Chevalley structure-constant table on the pinned simply connected root datum**
-of type `t`, extracted from `TauCeti.DynkinType.isChevalleySystem_chevalleySystem`. -/
+/-- *The canonical Chevalley structure-constant table on the pinned simply connected root datum*
+of type {lean}`t`, extracted from {name}`TauCeti.DynkinType.isChevalleySystem_chevalleySystem`. -/
 noncomputable def simplyConnectedChevalleyConstants :
     (t.simplyConnectedRootDatum ht).ChevalleyConstants :=
   (t.isChevalleySystem_chevalleySystem ht).chevalleyConstants
     (t.simplyConnectedRootDatum ht) (t.rootEquiv ht) (t.pairingIn_rootEquiv ht)
 
-/-- On root sums, `t.simplyConnectedChevalleyConstants ht` equals `intStructureConstant`. -/
+/-- On root sums, {lean}`t.simplyConnectedChevalleyConstants ht` equals
+{name (full := TauCeti.IsChevalleySystem.intStructureConstant)}`intStructureConstant`. -/
 theorem simplyConnectedChevalleyConstants_structConst_of_root_eq_add {i j k : Fin t.numRoots}
     (hk : (t.simplyConnectedRootDatum ht).root k =
       (t.simplyConnectedRootDatum ht).root i + (t.simplyConnectedRootDatum ht).root j) :
@@ -394,8 +407,8 @@ private theorem killingSimpleCoroot_eq (j : Fin t.rank) :
   rw [t.coe_killingSimpleSupportEquiv ht j, (t.rootEquiv ht).symm_apply_apply,
     t.coroot_simpleIndex ht, Pi.basisFun_apply]
 
-/-- **The abstract simply connected `ChevalleyLieAlgebra` of type `t` is canonically isomorphic over
-`ℤ` to the Chevalley lattice of the pinned rational Lie algebra.** -/
+/-- *The abstract simply connected {name}`ChevalleyLieAlgebra` of type {lean}`t` is canonically
+isomorphic over $`\mathbb{Z}` to the Chevalley lattice of the pinned rational Lie algebra.* -/
 noncomputable def simplyConnectedChevalleyLieEquiv :
     ChevalleyLieAlgebra (t.simplyConnectedChevalleyConstants ht) ≃ₗ⁅ℤ⁆
       (t.isChevalleySystem_chevalleySystem ht).chevalleyLieLattice :=
@@ -403,7 +416,9 @@ noncomputable def simplyConnectedChevalleyLieEquiv :
     ((t.rationalBase ht).map (t.rationalRootSystemEquiv ht))
     (Pi.basisFun ℤ (Fin t.rank)) (t.killingSimpleSupportEquiv ht) (t.killingSimpleCoroot_eq ht)
 
-/-- `simplyConnectedChevalleyLieEquiv` maps `cartan _ (Pi.basisFun _ _ j)` to `h j`. -/
+/-- {name}`simplyConnectedChevalleyLieEquiv` maps
+{lean}`ChevalleyLieAlgebra.cartan (t.simplyConnectedChevalleyConstants ht) (Pi.basisFun ℤ _ j)`
+to {lean}`(t.lieBasis ht).h j`. -/
 theorem coe_simplyConnectedChevalleyLieEquiv_cartan_basisFun (j : Fin t.rank) :
     (t.simplyConnectedChevalleyLieEquiv ht
       (ChevalleyLieAlgebra.cartan _ (Pi.basisFun ℤ (Fin t.rank) j)) : t.lieAlgebra ht) =
@@ -425,8 +440,8 @@ theorem coe_simplyConnectedChevalleyLieEquiv_cartan_basisFun (j : Fin t.rank) :
   ((t.isChevalleySystem_chevalleySystem ht).coe_toChevalleyLieLatticeEquiv_root _ _ _ _ _ _ _
     i).trans (extendRootFamily_rootEquiv _ i)
 
-/-- **Chevalley structure constants on an integral root datum of Dynkin type `t`**, transported from
-`simplyConnectedChevalleyConstants` along `e`. -/
+/-- *Chevalley structure constants on an integral root datum of Dynkin type {lean}`t`*, transported
+from {name}`simplyConnectedChevalleyConstants` along {lean}`e`. -/
 noncomputable def chevalleyConstants {ι X Y : Type*} [AddCommGroup X] [AddCommGroup Y]
     (P : RootPairing ι ℤ X Y) (e : ι ≃ Fin t.numRoots)
     (he : ∀ i j, P.pairing i j = (t.simplyConnectedRootDatum ht).pairing (e i) (e j)) :

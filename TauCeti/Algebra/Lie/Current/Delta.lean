@@ -8,24 +8,27 @@ module
 public import TauCeti.Algebra.Lie.Current.Field
 public import TauCeti.Algebra.Vertex.FormalDistribution
 
+set_option doc.verso true
+
 /-!
 # The delta expansion of affine current commutators
 
 The mode commutator of smooth currents assembles into the formal-distribution identity
 
-`[J^x(z), J^y(w)] = J^[x,y](w) δ(z,w) - a Φ(x,y) ∂_w δ(z,w)`.
+$`[J^x(z), J^y(w)] = J^{[x,y]}(w)\, \delta(z,w) - a\, \Phi(x,y)\, \partial_w \delta(z,w)`.
 
-Here `Φ` follows Mathlib's positive-residue convention, and `a` is the scalar by which the
-central generator acts. For the affine level form `κ`, take `Φ = -κ`. The simple-pole residue
-is the bracket field and the double-pole residue is the constant scalar field `-a Φ(x,y)`.
-These are actual equalities of coefficient families, not products of incompatible Hahn series.
-The generic uniqueness theorem for delta expansions identifies these two singular coefficients
-canonically. No characteristic, finite-dimensionality or nonzero-level hypothesis is required.
+Here $`\Phi` follows Mathlib's positive-residue convention, and $`a` is the scalar by which the
+central generator acts. For the affine level form $`\kappa`, take $`\Phi = -\kappa`. The simple-pole
+residue is the bracket field and the double-pole residue is the constant scalar field
+$`-a \Phi(x,y)`. These are actual equalities of coefficient families, not products of incompatible
+Hahn series. The generic uniqueness theorem for delta expansions identifies these two singular
+coefficients canonically. No characteristic, finite-dimensionality or nonzero-level hypothesis is
+required.
 
 ## References
 
-* E. Frenkel, D. Ben-Zvi, *Vertex Algebras and Algebraic Curves*, 2nd ed., §2.4.
-* V. Kac, *Vertex Algebras for Beginners*, 2nd ed., §2.5.
+* E. Frenkel, D. Ben-Zvi, _Vertex Algebras and Algebraic Curves_, 2nd ed., §2.4.
+* V. Kac, _Vertex Algebras for Beginners_, 2nd ed., §2.5.
 -/
 
 public section
@@ -76,7 +79,7 @@ theorem residue_commutatorDistribution_currentField (x y : L) :
   simp only [map_add, residue_deltaTerm_zero, residue_deltaTerm_succ, add_zero]
 
 /-- The double-pole residue of the current commutator is the constant scalar field
-`-a Φ(x,y)`. A constant field has its only normalized coefficient at index `-1`. -/
+$`-a \Phi(x,y)`. A constant field has its only normalized coefficient at index $`-1`. -/
 theorem residue_mulSub_commutatorDistribution_currentField (x y : L) :
     residue (mulSub ((currentField σ hσ x).commutatorDistribution (currentField σ hσ y))) =
       fun n ↦ if n = -1 then -algebraMap R (Module.End R M) (a * Φ x y) else 0 := by

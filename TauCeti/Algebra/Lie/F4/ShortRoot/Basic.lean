@@ -9,22 +9,25 @@ public import Mathlib.Algebra.Lie.Sl2
 public import TauCeti.Algebra.Lie.Presentation.Serre
 import TauCeti.LinearAlgebra.Matrix.Step
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.F4.ShortRootWeight.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral short-root representation of type F4
 
-This file realizes the Chevalley generators of type `F₄` on the twenty-six-element weight
-diagram `TauCeti.DynkinType.f4ShortRootWeight`, whose weights are the twenty-four short roots
-and the zero weight taken twice. On the coordinate vector belonging to the `b`th weight, the
-Cartan generator `H_i` acts by the simple-coroot coordinate of that weight, and each raising
-generator `E_i` and lowering generator `F_i` carries the coordinate vector to an integer
+This file realizes the Chevalley generators of type $`F_4` on the twenty-six-element weight
+diagram {name}`TauCeti.DynkinType.f4ShortRootWeight`, whose weights are the twenty-four short roots
+and the zero weight taken twice. On the coordinate vector belonging to the $`b`th weight, the
+Cartan generator $`H_i` acts by the simple-coroot coordinate of that weight, and each raising
+generator $`E_i` and lowering generator $`F_i` carries the coordinate vector to an integer
 multiple of a single coordinate vector, read from explicit target and coefficient tables. Every
-generator is therefore a *step matrix*, a matrix each of whose columns has at most one nonzero
+generator is therefore a _step matrix_, a matrix each of whose columns has at most one nonzero
 entry, and products of step matrices are again step matrices.
 
 The resulting integer matrices satisfy the Chevalley--Serre relations for the transpose of the
-Bourbaki Cartan matrix of type `F₄`, which is the convention under which `⁅H_i, E_j⁆` is the
-pairing of the `j`th simple root with the `i`th simple coroot times `E_j`. The universal
+Bourbaki Cartan matrix of type $`F_4`, which is the convention under which $`[H_i, E_j]` is the
+pairing of the $`j`th simple root with the $`i`th simple coroot times $`E_j`. The universal
 property of the Serre presentation gives the explicit integral twenty-six-dimensional
 representation. The two long simple raising and lowering generators square to zero. The two
 short ones do not: their squares are twice an integral matrix, the divided square, and their
@@ -43,32 +46,38 @@ coefficient tables.
 
 ## Main definitions
 
-* `TauCeti.F4ShortRoot.cartanMatrix`, `raisingMatrix`, and `loweringMatrix`: the integral
-  Cartan, raising, and lowering matrices.
-* `TauCeti.F4ShortRoot.raisingDividedSquareMatrix` and `loweringDividedSquareMatrix`: the
-  divided squares of the raising and lowering matrices.
-* `TauCeti.F4ShortRoot.isSerreSystem`: the Chevalley--Serre relations between them over `ℤ`,
-  with `TauCeti.F4ShortRoot.isSl2Triple` the `sl₂` triple at each node.
-* `TauCeti.F4ShortRoot.serreRepresentation`: the induced representation of the type-`F₄` Serre
-  Lie algebra.
+* {forward}`TauCeti.F4ShortRoot.cartanMatrix`,
+  {forward (full := TauCeti.F4ShortRoot.raisingMatrix)}`raisingMatrix`, and
+  {forward (full := TauCeti.F4ShortRoot.loweringMatrix)}`loweringMatrix`: the integral Cartan,
+  raising, and lowering matrices.
+* {forward}`TauCeti.F4ShortRoot.raisingDividedSquareMatrix` and
+  {forward (full := TauCeti.F4ShortRoot.loweringDividedSquareMatrix)}`loweringDividedSquareMatrix`:
+  the divided squares of the raising and lowering matrices.
+* {forward}`TauCeti.F4ShortRoot.isSerreSystem`: the Chevalley--Serre relations between them over
+  $`\mathbb{Z}`, with {forward}`TauCeti.F4ShortRoot.isSl2Triple` the $`sl_2` triple at each node.
+* {forward}`TauCeti.F4ShortRoot.serreRepresentation`: the induced representation of the type-$`F_4`
+  Serre Lie algebra.
 
 ## Main results
 
-* `TauCeti.F4ShortRoot.raisingMatrix_mul_self` and `loweringMatrix_mul_self`: each square is
-  twice the divided square.
-* `TauCeti.F4ShortRoot.raisingMatrix_mul_raisingDividedSquareMatrix` and its three siblings: each
-  generator annihilates its own divided square on either side, so each generator cubes to zero.
-* `TauCeti.F4ShortRoot.raisingMatrix_mul_self_of_lt_two` and `loweringMatrix_mul_self_of_lt_two`:
+* {forward}`TauCeti.F4ShortRoot.raisingMatrix_mul_self` and
+  {forward (full := TauCeti.F4ShortRoot.loweringMatrix_mul_self)}`loweringMatrix_mul_self`: each
+  square is twice the divided square.
+* {forward}`TauCeti.F4ShortRoot.raisingMatrix_mul_raisingDividedSquareMatrix` and its three
+  siblings: each generator annihilates its own divided square on either side, so each generator
+  cubes to zero.
+* {forward}`TauCeti.F4ShortRoot.raisingMatrix_mul_self_of_lt_two` and
+  {forward (full := TauCeti.F4ShortRoot.loweringMatrix_mul_self_of_lt_two)}`loweringMatrix_mul_self_of_lt_two`:
   the two long simple generators square to zero.
 
 ## References
 
-The numbering follows Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate VIII. The
-admissible lattice generated from a highest weight vector by divided-power lowering operators is
-the one of B. Kostant, *Groups over `ℤ`*, and R. Steinberg, *Lectures on Chevalley Groups*,
-§12. The construction of the twenty-six-dimensional module from its weight diagram and the
-Serre presentation follows J. E. Humphreys, *Introduction to Lie Algebras and Representation
-Theory*, §§18 and 27.
+The numbering follows Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate VIII. The
+admissible lattice generated from a highest weight vector by divided-power lowering operators is the
+one of B. Kostant, _Groups over $`\mathbb{Z}`_, and R. Steinberg, _Lectures on Chevalley Groups_,
+§12. The construction of the twenty-six-dimensional module from its weight diagram and the Serre
+presentation follows J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§18
+and 27.
 -/
 
 public section
@@ -83,7 +92,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 /-! ## Step matrices -/
 
-/-- The matrix whose `b`th column is `c b` times the `t b`th coordinate vector. -/
+/-- The matrix whose $`b`th column is $`c(b)` times the $`t(b)`th coordinate vector. -/
 private def stepMatrix (t : Fin 26 → Fin 26) (c : Fin 26 → ℤ) : Matrix (Fin 26) (Fin 26) ℤ :=
   Matrix.of fun a b => if a = t b then c b else 0
 
@@ -123,7 +132,7 @@ private theorem stepMatrix_mul_diagonal (t : Fin 26 → Fin 26) (c : Fin 26 → 
 
 /-! ## The tables -/
 
-/-- The target index of each coordinate vector under the `i`th raising generator; a column with
+/-- The target index of each coordinate vector under the $`i`th raising generator; a column with
 coefficient zero has itself as its target. -/
 @[expose] def raisingTarget : Fin 4 → Fin 26 → Fin 26 := ![
   ![0, 1, 2, 3, 3, 5, 5, 7, 8, 7, 10, 11, 12, 13, 14, 15, 16, 17, 16, 19, 19, 21, 21, 23, 24, 25],
@@ -131,14 +140,14 @@ coefficient zero has itself as its target. -/
   ![0, 1, 1, 3, 4, 3, 4, 7, 8, 9, 8, 11, 11, 11, 12, 15, 16, 15, 18, 19, 20, 19, 20, 23, 23, 25],
   ![0, 0, 2, 3, 4, 5, 6, 5, 8, 6, 10, 8, 10, 10, 14, 13, 16, 14, 18, 16, 18, 21, 22, 23, 24, 24]]
 
-/-- The coefficient of each coordinate vector under the `i`th raising generator. -/
+/-- The coefficient of each coordinate vector under the $`i`th raising generator. -/
 @[expose] def raisingCoeff : Fin 4 → Fin 26 → ℤ := ![
   ![0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0],
   ![0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0],
   ![0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 2, 1, 1, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 0],
   ![0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 1, 2, 0, 1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 1]]
 
-/-- The target index of each coordinate vector under the `i`th lowering generator; a column
+/-- The target index of each coordinate vector under the $`i`th lowering generator; a column
 with coefficient zero has itself as its target. -/
 @[expose] def loweringTarget : Fin 4 → Fin 26 → Fin 26 := ![
   ![0, 1, 2, 4, 4, 6, 6, 9, 8, 9, 10, 11, 12, 13, 14, 15, 18, 17, 18, 20, 20, 22, 22, 23, 24, 25],
@@ -146,14 +155,14 @@ with coefficient zero has itself as its target. -/
   ![0, 2, 2, 5, 6, 5, 6, 7, 10, 9, 10, 12, 14, 14, 14, 17, 16, 17, 18, 21, 22, 21, 22, 24, 24, 25],
   ![1, 1, 2, 3, 4, 7, 9, 7, 11, 9, 13, 11, 15, 15, 17, 15, 19, 17, 20, 19, 20, 21, 22, 23, 25, 25]]
 
-/-- The coefficient of each coordinate vector under the `i`th lowering generator. -/
+/-- The coefficient of each coordinate vector under the $`i`th lowering generator. -/
 @[expose] def loweringCoeff : Fin 4 → Fin 26 → ℤ := ![
   ![0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0],
   ![0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0],
   ![0, 1, 0, 1, 1, 0, 0, 0, 1, 0, 0, 1, 2, 1, 0, 1, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0],
   ![1, 0, 0, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 2, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0]]
 
-/-- The target index of each coordinate vector under the divided square of the `i`th raising
+/-- The target index of each coordinate vector under the divided square of the $`i`th raising
 generator. Only the two short simple roots contribute, each moving the coordinate vector of the
 negative of its root to that of the root itself. -/
 @[expose] def raisingDividedSquareTarget : Fin 4 → Fin 26 → Fin 26 := ![
@@ -162,7 +171,7 @@ negative of its root to that of the root itself. -/
   ![0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 11, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25],
   ![0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 10, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]]
 
-/-- The coefficient of each coordinate vector under the divided square of the `i`th raising
+/-- The coefficient of each coordinate vector under the divided square of the $`i`th raising
 generator. -/
 @[expose] def raisingDividedSquareCoeff : Fin 4 → Fin 26 → ℤ := ![
   ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
@@ -170,7 +179,7 @@ generator. -/
   ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
   ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]
 
-/-- The target index of each coordinate vector under the divided square of the `i`th lowering
+/-- The target index of each coordinate vector under the divided square of the $`i`th lowering
 generator. -/
 @[expose] def loweringDividedSquareTarget : Fin 4 → Fin 26 → Fin 26 := ![
   ![0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25],
@@ -178,7 +187,7 @@ generator. -/
   ![0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 14, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25],
   ![0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 15, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]]
 
-/-- The coefficient of each coordinate vector under the divided square of the `i`th lowering
+/-- The coefficient of each coordinate vector under the divided square of the $`i`th lowering
 generator. -/
 @[expose] def loweringDividedSquareCoeff : Fin 4 → Fin 26 → ℤ := ![
   ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
@@ -188,23 +197,23 @@ generator. -/
 
 /-! ## The integral generator matrices -/
 
-/-- The Cartan generator `H_i` in the short-root weight basis. -/
+/-- The Cartan generator $`H_i` in the short-root weight basis. -/
 def cartanMatrix (i : Fin 4) : Matrix (Fin 26) (Fin 26) ℤ :=
   Matrix.diagonal fun a => f4ShortRootWeight a i
 
-/-- The raising generator `E_i` in the short-root weight basis. -/
+/-- The raising generator $`E_i` in the short-root weight basis. -/
 def raisingMatrix (i : Fin 4) : Matrix (Fin 26) (Fin 26) ℤ :=
   stepMatrix (raisingTarget i) (raisingCoeff i)
 
-/-- The lowering generator `F_i` in the short-root weight basis. -/
+/-- The lowering generator $`F_i` in the short-root weight basis. -/
 def loweringMatrix (i : Fin 4) : Matrix (Fin 26) (Fin 26) ℤ :=
   stepMatrix (loweringTarget i) (loweringCoeff i)
 
-/-- The divided square `E_i^(2) = E_i² / 2` of the raising generator, an integral matrix. -/
+/-- The divided square $`E_i^2 = E_i^2 / 2` of the raising generator, an integral matrix. -/
 def raisingDividedSquareMatrix (i : Fin 4) : Matrix (Fin 26) (Fin 26) ℤ :=
   stepMatrix (raisingDividedSquareTarget i) (raisingDividedSquareCoeff i)
 
-/-- The divided square `F_i^(2) = F_i² / 2` of the lowering generator, an integral matrix. -/
+/-- The divided square $`F_i^2 = F_i^2 / 2` of the lowering generator, an integral matrix. -/
 def loweringDividedSquareMatrix (i : Fin 4) : Matrix (Fin 26) (Fin 26) ℤ :=
   stepMatrix (loweringDividedSquareTarget i) (loweringDividedSquareCoeff i)
 
@@ -284,7 +293,7 @@ private theorem cartanMatrix_lie_F (i j : Fin 4) :
   revert a b i j
   decide +kernel
 
-/-- The exponents `(-(F₄ᵀ i j)).toNat` of the Serre relations, tabulated. -/
+/-- The exponents {forward_lean}`(-(F₄ᵀ i j)).toNat` of the Serre relations, tabulated. -/
 private theorem toNat_neg_cartan (i j : Fin 4) :
     (-(CartanMatrix.F₄ᵀ i j)).toNat =
       ![![0, 1, 0, 0], ![1, 0, 1, 0], ![0, 2, 0, 1], ![0, 0, 1, 0]] i j := by
@@ -320,7 +329,7 @@ private theorem loweringMatrix_lie_F_lie_F (i j : Fin 4) :
     decide +kernel
 
 /-- The integral short-root generator matrices satisfy the Chevalley--Serre relations of type
-`F₄`, for the transpose of the Bourbaki Cartan matrix, in Bourbaki numbering. -/
+$`F_4`, for the transpose of the Bourbaki Cartan matrix, in Bourbaki numbering. -/
 theorem isSerreSystem :
     IsSerreSystem ℤ CartanMatrix.F₄ᵀ cartanMatrix raisingMatrix loweringMatrix where
   lie_H_H := cartanMatrix_lie_H
@@ -331,9 +340,9 @@ theorem isSerreSystem :
   ad_pow_lie_E_E := raisingMatrix_lie_E_lie_E
   ad_pow_lie_F_F := loweringMatrix_lie_F_lie_F
 
-/-- At each simple node, the integral Cartan, raising and lowering matrices form an `sl₂`
+/-- At each simple node, the integral Cartan, raising and lowering matrices form an $`sl_2`
 triple: the raising and lowering matrices bracket to the nonzero Cartan matrix, which brackets
-with them to `2` and `-2` times themselves. So each node spans a copy of `sl₂` inside the matrix
+with them to $`2` and $`-2` times themselves. So each node spans a copy of $`sl_2` inside the matrix
 Lie algebra of the integral short-root module. -/
 theorem isSl2Triple (i : Fin 4) :
     _root_.IsSl2Triple (cartanMatrix i) (raisingMatrix i) (loweringMatrix i) where
@@ -346,25 +355,25 @@ theorem isSl2Triple (i : Fin 4) :
     rw [isSerreSystem.lie_H_F i i, Matrix.transpose_apply, CartanMatrix.F₄_diag, two_smul,
       two_nsmul]
 
-/-- The explicit integral twenty-six-dimensional representation of the type-`F₄` Serre Lie
+/-- The explicit integral twenty-six-dimensional representation of the type-$`F_4` Serre Lie
 algebra. -/
 noncomputable def serreRepresentation :
     Matrix.ToLieAlgebra ℤ CartanMatrix.F₄ᵀ →ₗ⁅ℤ⁆ Matrix (Fin 26) (Fin 26) ℤ :=
   serreLift isSerreSystem
 
-/-- The integral Serre representation sends `H_i` to the Cartan generator matrix. -/
+/-- The integral Serre representation sends $`H_i` to the Cartan generator matrix. -/
 @[simp]
 theorem serreRepresentation_serreH (i : Fin 4) :
     serreRepresentation (serreH ℤ CartanMatrix.F₄ᵀ i) = cartanMatrix i :=
   serreLift_serreH isSerreSystem i
 
-/-- The integral Serre representation sends `E_i` to the raising generator matrix. -/
+/-- The integral Serre representation sends $`E_i` to the raising generator matrix. -/
 @[simp]
 theorem serreRepresentation_serreE (i : Fin 4) :
     serreRepresentation (serreE ℤ CartanMatrix.F₄ᵀ i) = raisingMatrix i :=
   serreLift_serreE isSerreSystem i
 
-/-- The integral Serre representation sends `F_i` to the lowering generator matrix. -/
+/-- The integral Serre representation sends $`F_i` to the lowering generator matrix. -/
 @[simp]
 theorem serreRepresentation_serreF (i : Fin 4) :
     serreRepresentation (serreF ℤ CartanMatrix.F₄ᵀ i) = loweringMatrix i :=

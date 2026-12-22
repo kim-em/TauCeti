@@ -9,16 +9,18 @@ public import TauCeti.Algebra.Lie.F4.ShortRoot.Modular.Exponential
 public import TauCeti.Algebra.Lie.F4.ShortRoot.Quotient.Pinning.First
 public import TauCeti.Algebra.Lie.F4.ShortRoot.Quotient.Pinning.DividedSquare
 
+set_option doc.verso true
+
 /-!
 # Integral root exponentials on the modular F₄ quotient
 
 The reduced integral Chevalley root exponential acts on the modular F4 short-root quotient by a
-three-term quadratic formula over every commutative `ZMod 2`-algebra. The formula identifies the
-quotient root columns used in the special-isogeny pinning.
+three-term quadratic formula over every commutative {lean}`ZMod 2`-algebra. The formula identifies
+the quotient root columns used in the special-isogeny pinning.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §4.4, for Chevalley root exponentials.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.4, for Chevalley root exponentials.
 -/
 
 public section
@@ -112,7 +114,7 @@ theorem f4ShortRootBaseChangeQuotient_rootExponential_tmul
   simp only [f4RootExponential_one_tmul, map_add, map_smul, f4ShortRootBaseChangeQuotient_tmul]
 
 /-- The canonical integral lift of a quotient basis coordinate: a long root vector, or the long
-simple coroot `h₁`, `h₀` at coordinates `12`, `13`. -/
+simple coroot $`h_1`, $`h_0` at coordinates $`12`, $`13`. -/
 noncomputable def f4IntegralShortRootQuotientLift (a : Fin 26) : f4ChevalleyLieLattice :=
   match f4ShortRootWeightIndexEquiv a with
   | Sum.inl i => f4IntegralRootVector (f4SpecialIsogenyIndexEquiv i)

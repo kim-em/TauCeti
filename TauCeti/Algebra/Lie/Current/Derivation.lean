@@ -11,84 +11,98 @@ public import TauCeti.RingTheory.LaurentSeries.Derivative
 public import Mathlib.Algebra.Lie.Derivation.BaseChange
 -- Private: the dual numbers appear only in the construction below, never in a statement.
 import Mathlib.Algebra.DualNumber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vector fields and the degree derivation on currents and level enveloping algebras
 
-A Laurent series `h` defines the vector field `h d/dt`, which acts on the formal currents
-`L((t)) = R⸨X⸩ ⊗[R] L` of a Lie algebra `L` by differentiating the scalar factor,
-`f ⊗ x ↦ h f' ⊗ x`. This is a derivation of the current Lie algebra
-(`TauCeti.CurrentAlgebra.vectorFieldDerivation`). It is skew for the residue pairing of every
-bilinear form, `Res(δu dv) + Res(u d(δv)) = 0`, because `Res(h f' dg) + Res(f d(h g'))` is the
-residue of the exact differential `d(f h g')`. Hence it lifts to a derivation of the residue
-central extension `ĝ = L((t)) ⊕ R K` acting by `h d/dt` on currents and killing `K`
-(`TauCeti.CurrentAlgebra.vectorFieldExtensionDerivation`), and to a derivation of the level
-enveloping algebra `U(ĝ) / (ι K - a)` acting by `h d/dt` on the current generators
-(`TauCeti.CurrentAlgebra.vectorFieldEnvelopingDerivation`), at every central value `a`, including
-`a = 0`. This lift is unique, since a derivation of `U(ĝ) / (ι K - a)` is determined by its values
-on the current generators (`LieAlgebra.ofTwoCocycle.derivation_ext_envelopingι`).
+A Laurent series $`h` defines the vector field $`h \frac{d}{dt}`, which acts on the formal currents
+$`L((t)) = R((X)) \otimes_R L` of a Lie algebra $`L` by differentiating the scalar factor,
+$`f \otimes x \mapsto h f' \otimes x`. This is a derivation of the current Lie algebra
+({forward}`TauCeti.CurrentAlgebra.vectorFieldDerivation`). It is skew for the residue pairing of
+every bilinear form,
+$`\operatorname{Res}(\delta u \, dv) + \operatorname{Res}(u \, d(\delta v)) = 0`, because
+$`\operatorname{Res}(h f' \, dg) + \operatorname{Res}(f \, d(h g'))` is the residue of the exact
+differential $`d(f h g')`. Hence it lifts to a derivation of the residue central extension
+$`\hat{g} = L((t)) \oplus R K` acting by $`h \frac{d}{dt}` on currents and killing $`K`
+({forward}`TauCeti.CurrentAlgebra.vectorFieldExtensionDerivation`), and to a derivation of the level
+enveloping algebra $`U(\hat{g}) / (\iota K - a)` acting by $`h \frac{d}{dt}` on the current
+generators ({forward}`TauCeti.CurrentAlgebra.vectorFieldEnvelopingDerivation`), at every central
+value $`a`, including $`a = 0`. This lift is unique, since a derivation of
+$`U(\hat{g}) / (\iota K - a)` is determined by its values on the current generators
+({name}`LieAlgebra.ofTwoCocycle.derivation_ext_envelopingι`).
 
-If `h` has order at least `P`, the vector field `h d/dt` sends currents of order at least `N` to
-currents of order at least `P + N - 1`. So when `h` has positive order it preserves each order
-submodule `a_N` and each left ideal `I_N = U · ι(a_N)`
-(`TauCeti.CurrentAlgebra.vectorFieldEnvelopingDerivation_mem_orderLeftIdeal`). When `h` has order
-at least `0`, that is `h ∈ R[[t]]`, it preserves the power-series currents `a_0 = L[[t]]`, since
-the derivative of a power series is a power series, and hence the left ideal `I₀`
-(`TauCeti.CurrentAlgebra.vectorFieldEnvelopingDerivation_mem_orderLeftIdeal_zero`). The lifts
-satisfy the commutator relations of vector fields, `[δ_{h₁}, δ_{h₂}] = δ_{h₁ h₂' - h₂ h₁'}`
-(`TauCeti.CurrentAlgebra.lie_vectorFieldEnvelopingDerivation`). The lifts commute
-with the level comparison `TauCeti.CurrentAlgebra.levelEnvelopingEquiv` between
-`U(ĝ_Ψ) / (ι K - 1)` and `U(ĝ_Φ) / (ι K - k)` for `Ψ = k • Φ`, for every `k`, including `k = 0`
-(`TauCeti.CurrentAlgebra.levelEnvelopingEquiv_vectorFieldEnvelopingDerivation`).
+If $`h` has order at least $`P`, the vector field $`h \frac{d}{dt}` sends currents of order at least
+$`N` to currents of order at least $`P + N - 1`. So when $`h` has positive order it preserves each
+order submodule $`a_N` and each left ideal $`I_N = U \cdot \iota(a_N)`
+({forward}`TauCeti.CurrentAlgebra.vectorFieldEnvelopingDerivation_mem_orderLeftIdeal`). When $`h`
+has order at least $`0`, that is $`h \in R[[t]]`, it preserves the power-series currents
+$`a_0 = L[[t]]`, since the derivative of a power series is a power series, and hence the left ideal
+$`I_0` ({forward}`TauCeti.CurrentAlgebra.vectorFieldEnvelopingDerivation_mem_orderLeftIdeal_zero`).
+The lifts satisfy the commutator relations of vector fields,
+$`[\delta_{h_1}, \delta_{h_2}] = \delta_{h_1 h_2' - h_2 h_1'}`
+({forward}`TauCeti.CurrentAlgebra.lie_vectorFieldEnvelopingDerivation`). The lifts commute with the
+level comparison {name}`TauCeti.CurrentAlgebra.levelEnvelopingEquiv` between
+$`U(\hat{g}_\Psi) / (\iota K - 1)` and $`U(\hat{g}_\Phi) / (\iota K - k)` for
+$`\Psi = k \cdot \Phi`, for every $`k`, including $`k = 0`
+({forward}`TauCeti.CurrentAlgebra.levelEnvelopingEquiv_vectorFieldEnvelopingDerivation`).
 
-The main example is the **degree derivation** `d = t d/dt`, the vector field of `h = t`. It
-multiplies the coefficient of `tⁿ` by `n`, so on modes `x_n = tⁿ ⊗ x` it acts by `[d, x_n] = n x_n`
-(`TauCeti.CurrentAlgebra.vectorFieldDerivation_single_one_single_tmul`). Since `t` has order one,
-`d` preserves every `I_N`. The vector field `h = 1` is the translation `d/dt`, which lowers orders
-by one: `d/dt` sends `x_n` to `n x_{n - 1}`
-(`TauCeti.CurrentAlgebra.vectorFieldDerivation_one_single_tmul`).
+The main example is the *degree derivation* $`d = t \frac{d}{dt}`, the vector field of $`h = t`. It
+multiplies the coefficient of $`t^n` by $`n`, so on modes $`x_n = t^n \otimes x` it acts by
+$`[d, x_n] = n x_n`
+({forward}`TauCeti.CurrentAlgebra.vectorFieldDerivation_single_one_single_tmul`). Since $`t` has
+order one, $`d` preserves every $`I_N`. The vector field $`h = 1` is the translation
+$`\frac{d}{dt}`, which lowers orders by one: $`\frac{d}{dt}` sends $`x_n` to $`n x_{n - 1}`
+({forward}`TauCeti.CurrentAlgebra.vectorFieldDerivation_one_single_tmul`).
 
-The current derivation is Mathlib's `Lie.Derivation.ofDerivation` of the derivation `h d/dt` of
-`R⸨X⸩`, written as `h t⁻¹` times the Euler operator `HahnSeries.weightDerivation` of the integer
-cast. This is a derivation for the coefficientwise algebra structure `HahnSeries.instAlgebra` used
-by the currents, which is not definitionally the algebra structure for which
-`TauCeti.laurentSeriesDerivation` is a derivation. The lift to the enveloping algebra applies the
-universal property `TauCeti.CurrentAlgebra.liftOfCurrents` to `u ↦ ι u + ε ι(h u')` with values in
-the dual numbers, as in `TauCeti.UniversalEnvelopingAlgebra.envelopingDerivation`.
+The current derivation is Mathlib's {name}`Lie.Derivation.ofDerivation` of the derivation
+$`h \frac{d}{dt}` of $`R((X))`, written as $`h t^{-1}` times the Euler operator
+{name}`HahnSeries.weightDerivation` of the integer cast. This is a derivation for the
+coefficientwise algebra structure {name}`HahnSeries.instAlgebra` used by the currents, which is not
+definitionally the algebra structure for which {name}`TauCeti.laurentSeriesDerivation` is a
+derivation. The lift to the enveloping algebra applies the universal property
+{name}`TauCeti.CurrentAlgebra.liftOfCurrents` to $`u \mapsto \iota u + \varepsilon \iota(h u')` with
+values in the dual numbers, as in
+{name (scope := "TauCeti.Algebra.Lie.UniversalEnveloping.Derivation.Basic")}`TauCeti.UniversalEnvelopingAlgebra.envelopingDerivation`.
 
 ## Main definitions
 
-* `TauCeti.CurrentAlgebra.vectorFieldDerivation`: the derivation `h d/dt` of formal currents.
-* `TauCeti.CurrentAlgebra.vectorFieldExtensionDerivation`: its lift to the residue central
-  extension, killing `K`.
-* `TauCeti.CurrentAlgebra.vectorFieldEnvelopingDerivation`: its lift to `U(ĝ) / (ι K - a)`.
+* {forward}`TauCeti.CurrentAlgebra.vectorFieldDerivation`: the derivation $`h \frac{d}{dt}` of
+  formal currents.
+* {forward}`TauCeti.CurrentAlgebra.vectorFieldExtensionDerivation`: its lift to the residue central
+  extension, killing $`K`.
+* {forward}`TauCeti.CurrentAlgebra.vectorFieldEnvelopingDerivation`: its lift to
+  $`U(\hat{g}) / (\iota K - a)`.
 
 ## Main results
 
-* `TauCeti.CurrentAlgebra.residuePairing_vectorFieldDerivation_add`: vector fields are skew for
-  the residue pairing.
-* `TauCeti.CurrentAlgebra.residuePairing_eq_residueProductPairing`: the residue pairing is the
-  residue product pairing against the derivative `d/dt`.
-* `TauCeti.CurrentAlgebra.vectorFieldEnvelopingDerivation_envelopingι`: the lift acts by `h d/dt`
-  on the current generators.
-* `TauCeti.CurrentAlgebra.lie_vectorFieldDerivation` and
-  `TauCeti.CurrentAlgebra.lie_vectorFieldEnvelopingDerivation`: the commutator of the vector fields
-  of `h₁` and `h₂` is the vector field of `h₁ h₂' - h₂ h₁'`.
-* `TauCeti.CurrentAlgebra.vectorFieldEnvelopingDerivation_mem_orderLeftIdeal`: vector fields of
-  positive order preserve each `I_N`.
-* `TauCeti.CurrentAlgebra.vectorFieldEnvelopingDerivation_mem_orderLeftIdeal_zero`: vector fields
-  of order at least `0` preserve `I₀`.
-* `TauCeti.CurrentAlgebra.levelEnvelopingEquiv_vectorFieldEnvelopingDerivation`: the lifts commute
-  with the level comparison.
-* `TauCeti.CurrentAlgebra.coeff_vectorFieldDerivation_single_one`: the degree derivation multiplies
-  the coefficient of `tⁿ` by `n`.
+* {forward}`TauCeti.CurrentAlgebra.residuePairing_vectorFieldDerivation_add`: vector fields are skew
+  for the residue pairing.
+* {forward}`TauCeti.CurrentAlgebra.residuePairing_eq_residueProductPairing`: the residue pairing is
+  the residue product pairing against the derivative $`\frac{d}{dt}`.
+* {forward}`TauCeti.CurrentAlgebra.vectorFieldEnvelopingDerivation_envelopingι`: the lift acts by
+  $`h \frac{d}{dt}` on the current generators.
+* {forward}`TauCeti.CurrentAlgebra.lie_vectorFieldDerivation` and
+  {forward}`TauCeti.CurrentAlgebra.lie_vectorFieldEnvelopingDerivation`: the commutator of the
+  vector fields of $`h_1` and $`h_2` is the vector field of $`h_1 h_2' - h_2 h_1'`.
+* {forward}`TauCeti.CurrentAlgebra.vectorFieldEnvelopingDerivation_mem_orderLeftIdeal`: vector
+  fields of positive order preserve each $`I_N`.
+* {forward}`TauCeti.CurrentAlgebra.vectorFieldEnvelopingDerivation_mem_orderLeftIdeal_zero`: vector
+  fields of order at least $`0` preserve $`I_0`.
+* {forward}`TauCeti.CurrentAlgebra.levelEnvelopingEquiv_vectorFieldEnvelopingDerivation`: the lifts
+  commute with the level comparison.
+* {forward}`TauCeti.CurrentAlgebra.coeff_vectorFieldDerivation_single_one`: the degree derivation
+  multiplies the coefficient of $`t^n` by $`n`.
 
 ## References
 
-* V. G. Kac, *Infinite-Dimensional Lie Algebras*, 3rd ed., Chapter 7, for the derivation `t d/dt`
-  of the affine algebra and the extended affine algebra it defines.
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, for the action of the Lie algebra of
-  vector fields `Der K` on the affine Kac--Moody algebra and its enveloping algebras.
+* V. G. Kac, _Infinite-Dimensional Lie Algebras_, 3rd ed., Chapter 7, for the derivation
+  $`t \frac{d}{dt}` of the affine algebra and the extended affine algebra it defines.
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, for the action of the Lie algebra of
+  vector fields $`\operatorname{Der} K` on the affine Kac--Moody algebra and its enveloping
+  algebras.
 -/
 
 public section
@@ -118,23 +132,25 @@ local notation "C" => currentAlgebra R L
 section Currents
 
 variable (R L) in
-/-- **The vector field `h d/dt` on formal currents**: the derivation `f ⊗ x ↦ h f' ⊗ x`, which
-differentiates the scalar factor and multiplies by the Laurent series `h`. For `h = t` it is the
-degree derivation, and for `h = 1` the translation `d/dt`. -/
+/-- *The vector field $`h \frac{d}{dt}` on formal currents*: the derivation
+$`f \otimes x \mapsto h f' \otimes x`, which differentiates the scalar factor and multiplies by the
+Laurent series {lean}`h`. For $`h = t` it is the degree derivation, and for $`h = 1` the translation
+$`\frac{d}{dt}`. -/
 def vectorFieldDerivation (h : R⸨X⸩) : LieDerivation R C C :=
   -- `h d/dt` is `h t⁻¹` times the Euler operator `t d/dt`, a derivation for the coefficientwise
   -- algebra structure used by the currents.
   Lie.Derivation.ofDerivation L ((h * single (-1) 1) • weightDerivation (Int.castAddHom R))
 
-/-- The vector field `h d/dt` differentiates the scalar factor of a pure tensor. -/
+/-- The vector field $`h \frac{d}{dt}` differentiates the scalar factor of a pure tensor. -/
 @[simp]
 theorem vectorFieldDerivation_tmul (h f : R⸨X⸩) (x : L) :
     vectorFieldDerivation R L h (f ⊗ₜ x) = (h * LaurentSeries.derivative R f) ⊗ₜ x := by
   simp [vectorFieldDerivation, mul_smul, LaurentSeries.weightDerivation_intCastAddHom, ← mul_assoc,
     single_mul_single]
 
-/-- **Vector fields lower orders by one less than their own order.** If `h` has order at least
-`P` and `u` has order at least `N`, then `h u'` has order at least `P + N - 1`. -/
+/-- *Vector fields lower orders by one less than their own order.* If {lean}`h` has order at least
+{lean}`P` and {lean}`u` has order at least {lean}`N`, then $`h u'` has order at least $`P + N - 1`.
+-/
 theorem vectorFieldDerivation_mem_orderSubmodule {P N : ℤ} {h : R⸨X⸩}
     (hh : (P : WithTop ℤ) ≤ h.orderTop) {u : C} (hu : u ∈ orderSubmodule R L N) :
     vectorFieldDerivation R L h u ∈ orderSubmodule R L (P + N - 1) := by
@@ -160,8 +176,9 @@ theorem vectorFieldDerivation_mem_orderSubmodule {P N : ℤ} {h : R⸨X⸩}
   | add u v _ _ hu hv => simpa only [map_add] using add_mem hu hv
   | smul r u _ hu => simpa only [map_smul] using Submodule.smul_mem _ r hu
 
-/-- **Vector fields are skew for the residue pairing**:
-`Res(δu dv) + Res(u d(δv)) = 0` for `δ = h d/dt` and every bilinear form `Φ`. -/
+/-- *Vector fields are skew for the residue pairing*:
+$`\operatorname{Res}(\delta u \, dv) + \operatorname{Res}(u \, d(\delta v)) = 0` for
+$`\delta = h d/dt` and every bilinear form {lean}`Φ`. -/
 theorem residuePairing_vectorFieldDerivation_add (Φ : LinearMap.BilinForm R L) (h : R⸨X⸩)
     (u v : C) :
     residuePairing R L Φ (vectorFieldDerivation R L h u) v +
@@ -180,8 +197,8 @@ theorem residuePairing_vectorFieldDerivation_add (Φ : LinearMap.BilinForm R L) 
         residuePairing_tmul, ← add_mul, LaurentSeries.residuePairing_mul_derivative_add,
         zero_mul]
 
-/-- The residue pairing `Res(f dg) Φ(x, y)` is the residue product pairing of `f ⊗ x` with the
-derivative `g' ⊗ y`. -/
+/-- The residue pairing $`\operatorname{Res}(f dg) \Phi(x, y)` is the residue product pairing of
+$`f \otimes x` with the derivative $`g' \otimes y`. -/
 theorem residuePairing_eq_residueProductPairing (Φ : LinearMap.BilinForm R L) (u v : C) :
     residuePairing R L Φ u v = residueProductPairing R L Φ u (vectorFieldDerivation R L 1 v) := by
   induction u using TensorProduct.inductionOn with
@@ -193,7 +210,8 @@ theorem residuePairing_eq_residueProductPairing (Φ : LinearMap.BilinForm R L) (
       rw [vectorFieldDerivation_tmul, one_mul, residuePairing_tmul, residueProductPairing_tmul,
         LaurentSeries.residuePairing_eq_residueProductPairing]
 
-/-- **Monomial vector fields on modes**: `tᵐ d/dt` sends `x_n = r tⁿ ⊗ x` to `n x_{m + n - 1}`. -/
+/-- *Monomial vector fields on modes*: $`t^m d/dt` sends $`x_n = r t^n \otimes x` to
+$`n x_{m + n - 1}`. -/
 theorem vectorFieldDerivation_single_single_tmul (m n : ℤ) (r : R) (x : L) :
     vectorFieldDerivation R L (single m 1) (single n r ⊗ₜ x) =
       n • (single (m + n - 1) r ⊗ₜ x) := by
@@ -202,13 +220,14 @@ theorem vectorFieldDerivation_single_single_tmul (m n : ℤ) (r : R) (x : L) :
     single_mul_single, one_mul, ← add_sub_assoc, TensorProduct.smul_tmul']
   exact congrArg (· ⊗ₜ x) (map_zsmul (HahnSeries.single.addMonoidHom (m + n - 1)) n r)
 
-/-- **The degree derivation on modes**: `t d/dt` sends `x_n = r tⁿ ⊗ x` to `n x_n`. -/
+/-- *The degree derivation on modes*: $`t \frac{d}{dt}` sends $`x_n = r t^n \otimes x` to $`n x_n`.
+-/
 theorem vectorFieldDerivation_single_one_single_tmul (n : ℤ) (r : R) (x : L) :
     vectorFieldDerivation R L (single 1 1) (single n r ⊗ₜ x) = n • (single n r ⊗ₜ x) := by
   simpa only [add_comm 1 n, add_sub_cancel_right] using
     vectorFieldDerivation_single_single_tmul 1 n r x
 
-/-- **The degree derivation multiplies the coefficient of `tⁿ` by `n`.** -/
+/-- *The degree derivation multiplies the coefficient of $`t^n` by {lean}`n`.* -/
 theorem coeff_vectorFieldDerivation_single_one (n : ℤ) (u : C) :
     coeff R L n (vectorFieldDerivation R L (single 1 1) u) = n • coeff R L n u := by
   induction u using TensorProduct.inductionOn with
@@ -217,7 +236,7 @@ theorem coeff_vectorFieldDerivation_single_one (n : ℤ) (u : C) :
     rw [vectorFieldDerivation_tmul, coeff_tmul, coeff_tmul,
       LaurentSeries.coeff_single_one_mul_derivative, smul_assoc]
 
-/-- The vector field of `-h` is the negative of the vector field of `h`. -/
+/-- The vector field of $`-h` is the negative of the vector field of {lean}`h`. -/
 @[simp]
 theorem vectorFieldDerivation_neg (h : R⸨X⸩) :
     vectorFieldDerivation R L (-h) = -vectorFieldDerivation R L h := by
@@ -226,12 +245,12 @@ theorem vectorFieldDerivation_neg (h : R⸨X⸩) :
   | add u v hu hv => rw [map_add, map_add, hu, hv]
   | tmul f x => simp [TensorProduct.neg_tmul]
 
-/-- **The translation on modes**: `d/dt` sends `x_n = r tⁿ ⊗ x` to `n x_{n - 1}`. -/
+/-- *The translation on modes*: $`\frac{d}{dt}` sends $`x_n = r t^n \otimes x` to $`n x_{n - 1}`. -/
 theorem vectorFieldDerivation_one_single_tmul (n : ℤ) (r : R) (x : L) :
     vectorFieldDerivation R L 1 (single n r ⊗ₜ x) = n • (single (n - 1) r ⊗ₜ x) := by
   simpa only [single_zero_one, zero_add] using vectorFieldDerivation_single_single_tmul 0 n r x
 
-/-- **The commutator of vector fields**: `[h₁ d/dt, h₂ d/dt] = (h₁ h₂' - h₂ h₁') d/dt`. -/
+/-- *The commutator of vector fields*: $`[h_1 d/dt, h_2 d/dt] = (h_1 h_2' - h_2 h_1') d/dt`. -/
 theorem lie_vectorFieldDerivation (h₁ h₂ : R⸨X⸩) :
     ⁅vectorFieldDerivation R L h₁, vectorFieldDerivation R L h₂⁆ =
       vectorFieldDerivation R L
@@ -245,8 +264,9 @@ theorem lie_vectorFieldDerivation (h₁ h₂ : R⸨X⸩) :
     congr 1
     ring
 
-/-- **Vector fields regular at the origin preserve the power-series currents**: if `h` has order
-at least `0`, then `h d/dt` maps the currents `L[[t]]` of order at least `0` into themselves. -/
+/-- *Vector fields regular at the origin preserve the power-series currents*: if {lean}`h` has order
+at least $`0`, then $`h \frac{d}{dt}` maps the currents $`L[[t]]` of order at least $`0` into
+themselves. -/
 theorem vectorFieldDerivation_mem_orderSubmodule_zero {h : R⸨X⸩} (hh : 0 ≤ h.orderTop) {u : C}
     (hu : u ∈ orderSubmodule R L 0) : vectorFieldDerivation R L h u ∈ orderSubmodule R L 0 := by
   rw [orderSubmodule_def] at hu
@@ -271,14 +291,16 @@ variable (Φ : LinearMap.BilinForm R L) (hΦ : Φ.lieInvariant L) (hΦs : Φ.IsS
 local notation "c" => twoCocycleOfBilinear R L Φ hΦ hΦs
 local notation "E" => ofTwoCocycle c
 
-/-- **The vector field `h d/dt` on the residue central extension**: the derivation
-`(u, z) ↦ (h u', 0)`, which acts by `h d/dt` on currents and kills the central line `R K`. -/
+/-- *The vector field $`h \frac{d}{dt}` on the residue central extension*: the derivation
+$`(u, z) \mapsto (h u', 0)`, which acts by $`h \frac{d}{dt}` on currents and kills the central line
+$`R K`. -/
 def vectorFieldExtensionDerivation (h : R⸨X⸩) : LieDerivation R E E :=
   ofTwoCocycle.derivation c (vectorFieldDerivation R L h) fun u v ↦ by
     simp only [twoCocycleOfBilinear_coe, twoCochainOfBilinear_apply_apply, ← map_add,
       residuePairing_vectorFieldDerivation_add, map_zero]
 
-/-- In product coordinates the lift acts by `h d/dt` on the current and kills the scalar. -/
+/-- In product coordinates the lift acts by $`h \frac{d}{dt}` on the current and kills the scalar.
+-/
 @[simp]
 theorem vectorFieldExtensionDerivation_ofProd (h : R⸨X⸩) (u : C)
     (z : TrivialLieModule R C R) :
@@ -299,7 +321,7 @@ theorem proj_vectorFieldExtensionDerivation (h : R⸨X⸩) (v : E) :
       vectorFieldDerivation R L h (ofTwoCocycle.proj c v) :=
   ofTwoCocycle.proj_derivation _ _ _ v
 
-/-- The lift kills the central element `K`. -/
+/-- The lift kills the central element $`K`. -/
 @[simp]
 theorem vectorFieldExtensionDerivation_centralElement (h : R⸨X⸩) :
     vectorFieldExtensionDerivation Φ hΦ hΦs h (centralElement c) = 0 :=
@@ -316,8 +338,8 @@ variable (Φ : LinearMap.BilinForm R L) (hΦ : Φ.lieInvariant L) (hΦs : Φ.IsS
 local notation "c" => twoCocycleOfBilinear R L Φ hΦ hΦs
 local notation "UK" => CentralQuotient R (centralElement c) a
 
-/-- The linear map `u ↦ ι u + ε ι(h u')` from the currents to the dual numbers over
-`U(ĝ) / (ι K - a)`. -/
+/-- The linear map $`u \mapsto \iota u + \varepsilon \iota(h u')` from the currents to the dual
+numbers over $`U(\hat{g}) / (\iota K - a)`. -/
 private def dualMap (h : R⸨X⸩) : C →ₗ[R] DualNumber UK where
   toFun u := TrivSqZeroExt.inl (envelopingι c a u) +
     TrivSqZeroExt.inr (envelopingι c a (vectorFieldDerivation R L h u))
@@ -334,8 +356,9 @@ private theorem snd_dualMap (h : R⸨X⸩) (u : C) :
     (dualMap Φ hΦ hΦs a h u).snd = envelopingι c a (vectorFieldDerivation R L h u) := by
   simp [dualMap]
 
-/-- The map `u ↦ ι u + ε ι(h u')` satisfies the commutator relations of the currents: on
-`ε`-components the residue terms cancel because `h d/dt` is skew for the residue pairing. -/
+/-- The map $`u \mapsto \iota u + \varepsilon \iota(h u')` satisfies the commutator relations of the
+currents: on $`\varepsilon`-components the residue terms cancel because $`h \frac{d}{dt}` is skew
+for the residue pairing. -/
 private theorem dualMap_mul_sub_mul (h : R⸨X⸩) (u v : C) :
     dualMap Φ hΦ hΦs a h u * dualMap Φ hΦ hΦs a h v -
         dualMap Φ hΦ hΦs a h v * dualMap Φ hΦ hΦs a h u =
@@ -359,22 +382,22 @@ private theorem dualMap_mul_sub_mul (h : R⸨X⸩) (u v : C) :
       LinearEquiv.apply_symm_apply] at h₁ h₂
     linear_combination (norm := abel) h₁ + h₂ + hres
 
-/-- The algebra morphism `U(ĝ) / (ι K - a) → (U(ĝ) / (ι K - a))[ε]` lifting
-`u ↦ ι u + ε ι(h u')`. -/
+/-- The algebra morphism $`U(\hat{g}) / (\iota K - a) \to (U(\hat{g}) / (\iota K - a))[\varepsilon]`
+lifting $`u \mapsto \iota u + \varepsilon \iota(h u')`. -/
 private def dualAlgHom (h : R⸨X⸩) : UK →ₐ[R] DualNumber UK :=
   liftOfCurrents Φ hΦ hΦs a (dualMap Φ hΦ hΦs a h) (dualMap_mul_sub_mul Φ hΦ hΦs a h)
 
-/-- The first component of `dualAlgHom` is the identity. -/
+/-- The first component of {name}`dualAlgHom` is the identity. -/
 @[simp]
 private theorem fst_dualAlgHom (h : R⸨X⸩) (x : UK) : (dualAlgHom Φ hΦ hΦs a h x).fst = x := by
   have hid : (TrivSqZeroExt.fstHom R UK UK).comp (dualAlgHom Φ hΦ hΦs a h) = AlgHom.id R UK :=
     algHom_ext_envelopingι c a fun u ↦ by simp [dualAlgHom]
   exact AlgHom.congr_fun hid x
 
-/-- **The vector field `h d/dt` on the level enveloping algebra**: the derivation of
-`U(ĝ) / (ι K - a)` acting by `ι u ↦ ι(h u')` on the current generators, for every central value
-`a`, including `a = 0`. It is the unique such derivation by
-`LieAlgebra.ofTwoCocycle.derivation_ext_envelopingι`. -/
+/-- *The vector field $`h \frac{d}{dt}` on the level enveloping algebra*: the derivation of
+$`U(\hat{g}) / (\iota K - a)` acting by $`\iota u \mapsto \iota(h u')` on the current generators,
+for every central value {lean}`a`, including $`a = 0`. It is the unique such derivation by
+{name}`LieAlgebra.ofTwoCocycle.derivation_ext_envelopingι`. -/
 def vectorFieldEnvelopingDerivation (h : R⸨X⸩) : derivationLieAlgebra R UK :=
   ⟨{ toFun x := (dualAlgHom Φ hΦ hΦs a h x).snd
      map_add' x y := by rw [map_add, TrivSqZeroExt.snd_add]
@@ -390,7 +413,8 @@ private theorem vectorFieldEnvelopingDerivation_apply (h : R⸨X⸩) (x : UK) :
       (dualAlgHom Φ hΦ hΦs a h x).snd :=
   (rfl)
 
-/-- **The lift acts by `h d/dt` on the current generators**: `ι u ↦ ι(h u')`. -/
+/-- *The lift acts by $`h \frac{d}{dt}` on the current generators*: $`\iota u \mapsto \iota(h u')`.
+-/
 @[simp]
 theorem vectorFieldEnvelopingDerivation_envelopingι (h : R⸨X⸩) (u : C) :
     (vectorFieldEnvelopingDerivation Φ hΦ hΦs a h : Module.End R UK) (envelopingι c a u) =
@@ -409,7 +433,7 @@ theorem vectorFieldEnvelopingDerivation_ι (h : R⸨X⸩) (x : ofTwoCocycle c) :
     vectorFieldExtensionDerivation_ofProd, ι_ofProd, Algebra.algebraMap_eq_smul_one, map_smul,
     derivationLieAlgebra.apply_one_eq_zero, smul_zero, map_zero, mul_zero, map_zero]
 
-/-- A vector field of order at least `P` carries `I_N` into `I_(min N (P + N - 1))`.
+/-- A vector field of order at least {lean}`P` carries $`I_N` into $`I_{\min N (P + N - 1)}`.
 The minimum accounts for differentiating the left factor in a left-ideal generator. -/
 theorem vectorFieldEnvelopingDerivation_mem_orderLeftIdeal_min {P N : ℤ} {h : R⸨X⸩}
     (hh : (P : WithTop ℤ) ≤ h.orderTop) {x : UK} (hx : x ∈ orderLeftIdeal Φ hΦ hΦs a N) :
@@ -430,17 +454,17 @@ theorem vectorFieldEnvelopingDerivation_mem_orderLeftIdeal_min {P N : ℤ} {h : 
       (orderLeftIdeal_antitone Φ hΦ hΦs a (min_le_left _ _)
         (by rwa [orderLeftIdeal_def]))) (Submodule.smul_mem _ y hx)
 
-/-- **Vector fields of positive order preserve the left ideals.** If `h` has order at least one,
-for instance for the degree derivation `t d/dt`, the lift carries each `I_N = U · ι(a_N)` into
-itself. -/
+/-- *Vector fields of positive order preserve the left ideals.* If {lean}`h` has order at least one,
+for instance for the degree derivation $`t \frac{d}{dt}`, the lift carries each
+$`I_N = U \cdot \iota(a_N)` into itself. -/
 theorem vectorFieldEnvelopingDerivation_mem_orderLeftIdeal {h : R⸨X⸩}
     (hh : (1 : WithTop ℤ) ≤ h.orderTop) {N : ℤ} {x : UK} (hx : x ∈ orderLeftIdeal Φ hΦ hΦs a N) :
     (vectorFieldEnvelopingDerivation Φ hΦ hΦs a h : Module.End R UK) x ∈
       orderLeftIdeal Φ hΦ hΦs a N := by
   simpa using vectorFieldEnvelopingDerivation_mem_orderLeftIdeal_min Φ hΦ hΦs a hh hx
 
-/-- If the vector field `h d/dt` maps the currents of order at least `N` into themselves, its lift
-carries the left ideal `I_N = U · ι(a_N)` into itself. -/
+/-- If the vector field $`h \frac{d}{dt}` maps the currents of order at least {lean}`N` into
+themselves, its lift carries the left ideal $`I_N = U \cdot \iota(a_N)` into itself. -/
 theorem vectorFieldEnvelopingDerivation_mem_orderLeftIdeal_of_mapsTo {h : R⸨X⸩} {N : ℤ}
     (hN : Set.MapsTo (vectorFieldDerivation R L h) (orderSubmodule R L N) (orderSubmodule R L N))
     {x : UK} (hx : x ∈ orderLeftIdeal Φ hΦ hΦs a N) :
@@ -458,9 +482,9 @@ theorem vectorFieldEnvelopingDerivation_mem_orderLeftIdeal_of_mapsTo {h : R⸨X�
     rw [smul_eq_mul, derivationLieAlgebra.leibniz]
     exact add_mem (Submodule.smul_mem _ _ (by rwa [orderLeftIdeal_def])) (Submodule.smul_mem _ y hx)
 
-/-- **Vector fields regular at the origin preserve `I₀`.** If `h` has order at least `0`, for
-instance for the translation `d/dt`, the lift carries the left ideal `I₀ = U · ι(L[[t]])` into
-itself. -/
+/-- *Vector fields regular at the origin preserve $`I_0`.* If {lean}`h` has order at least $`0`, for
+instance for the translation $`\frac{d}{dt}`, the lift carries the left ideal
+$`I_0 = U \cdot \iota(L[[t]])` into itself. -/
 theorem vectorFieldEnvelopingDerivation_mem_orderLeftIdeal_zero {h : R⸨X⸩} (hh : 0 ≤ h.orderTop)
     {x : UK} (hx : x ∈ orderLeftIdeal Φ hΦ hΦs a 0) :
     (vectorFieldEnvelopingDerivation Φ hΦ hΦs a h : Module.End R UK) x ∈
@@ -468,8 +492,8 @@ theorem vectorFieldEnvelopingDerivation_mem_orderLeftIdeal_zero {h : R⸨X⸩} (
   vectorFieldEnvelopingDerivation_mem_orderLeftIdeal_of_mapsTo Φ hΦ hΦs a
     (fun _ hu ↦ vectorFieldDerivation_mem_orderSubmodule_zero hh hu) hx
 
-/-- **The lifts of vector fields satisfy the commutator relations of vector fields**:
-`[δ_{h₁}, δ_{h₂}] = δ_{h₁ h₂' - h₂ h₁'}` on `U(ĝ) / (ι K - a)`. -/
+/-- *The lifts of vector fields satisfy the commutator relations of vector fields*:
+$`[\delta_{h_1}, \delta_{h_2}] = \delta_{h_1 h_2' - h_2 h_1'}` on $`U(\hat{g}) / (\iota K - a)`. -/
 theorem lie_vectorFieldEnvelopingDerivation (h₁ h₂ : R⸨X⸩) :
     ⁅vectorFieldEnvelopingDerivation Φ hΦ hΦs a h₁, vectorFieldEnvelopingDerivation Φ hΦ hΦs a h₂⁆ =
       vectorFieldEnvelopingDerivation Φ hΦ hΦs a
@@ -480,7 +504,7 @@ theorem lie_vectorFieldEnvelopingDerivation (h₁ h₂ : R⸨X⸩) :
     simp only [LieDerivation.commutator_apply, map_sub, LieSubalgebra.coe_bracket, Ring.lie_def,
       LinearMap.sub_apply, mul_apply_eq_comp, vectorFieldEnvelopingDerivation_envelopingι]
 
-/-- **The degree derivation on the mode generators**: `[d, x_n] = n x_n`. -/
+/-- *The degree derivation on the mode generators*: $`[d, x_n] = n x_n`. -/
 theorem vectorFieldEnvelopingDerivation_single_one_envelopingι_single_tmul (n : ℤ) (r : R)
     (x : L) :
     (vectorFieldEnvelopingDerivation Φ hΦ hΦs a (single 1 1) : Module.End R UK)
@@ -501,10 +525,10 @@ variable {Φ Ψ : LinearMap.BilinForm R L} (hΦ : Φ.lieInvariant L) (hΦs : Φ.
 local notation "cΦ" => twoCocycleOfBilinear R L Φ hΦ hΦs
 local notation "cΨ" => twoCocycleOfBilinear R L Ψ hΨ hΨs
 
-/-- **Vector fields commute with the level comparison.** If `Ψ = k • Φ`, the isomorphism
-`levelEnvelopingEquiv` from `U(ĝ_Ψ) / (ι K - 1)` to `U(ĝ_Φ) / (ι K - k)` intertwines the lifts of
-every vector field `h d/dt`, in particular of the degree derivation, for every `k`, including
-`k = 0`. -/
+/-- *Vector fields commute with the level comparison.* If $`\Psi = k \cdot \Phi`, the isomorphism
+{name}`levelEnvelopingEquiv` from $`U(\hat{g}_\Psi) / (\iota K - 1)` to
+$`U(\hat{g}_\Phi) / (\iota K - k)` intertwines the lifts of every vector field $`h \frac{d}{dt}`, in
+particular of the degree derivation, for every {lean}`k`, including $`k = 0`. -/
 theorem levelEnvelopingEquiv_vectorFieldEnvelopingDerivation (h : Ψ = k • Φ) (f : R⸨X⸩)
     (x : CentralQuotient R (centralElement cΨ) 1) :
     levelEnvelopingEquiv hΦ hΦs hΨ hΨs h

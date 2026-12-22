@@ -8,42 +8,48 @@ module
 public import Mathlib.Algebra.Lie.CartanCriterion
 public import TauCeti.Algebra.Lie.LeviDecomposition.Abelian
 public import TauCeti.Algebra.Lie.SemiDirect.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Levi's theorem
 
-Let `L` be a finite-dimensional Lie algebra over a field of characteristic zero. **Levi's
-theorem** says that the solvable radical `R` of `L` has a complementary Lie subalgebra `S`, a
-*Levi complement*. Such an `S` is isomorphic to `L ⧸ R`, so it is semisimple, and `L` is the
-semidirect sum `R ⋊ S` for the adjoint action of `S` on `R`.
+Let $`L` be a finite-dimensional Lie algebra over a field of characteristic zero. *Levi's
+theorem* says that the solvable radical $`R` of $`L` has a complementary Lie subalgebra $`S`, a
+_Levi complement_. Such an $`S` is isomorphic to $`L / R`, so it is semisimple, and $`L` is the
+semidirect sum $`R \rtimes S` for the adjoint action of $`S` on $`R`.
 
-The theorem is proved more generally for a solvable ideal `I` whose quotient `L ⧸ I` has
-nondegenerate Killing form (`LieIdeal.exists_lieSubalgebra_isCompl_of_isSolvable`); the radical is
-such an ideal by Cartan's criterion. The general form is the one that admits an induction.
+The theorem is proved more generally for a solvable ideal $`I` whose quotient $`L / I` has
+nondegenerate Killing form ({forward}`LieIdeal.exists_lieSubalgebra_isCompl_of_isSolvable`); the
+radical is such an ideal by Cartan's criterion. The general form is the one that admits an
+induction.
 
 ## The argument
 
-Induct on the dimension of `L`. Let `A` be the last nonzero term of the derived series of `I`: an
-abelian ideal of `L` contained in `I`. If `I = 0` there is nothing to prove. Otherwise `A ≠ 0`, so
-`L ⧸ A` has smaller dimension, and its solvable ideal `I ⧸ A` has quotient `L ⧸ I`; by induction it
-has a complement `S₁`. The preimage `P` of `S₁` in `L` is a Lie subalgebra with `I + P = L` and
-`I ∩ P = A`. The abelian ideal `A` of `P` has quotient `P ⧸ A ≃ L ⧸ I`, so the abelian case
-(`LieIdeal.exists_lieSubalgebra_isCompl_of_isLieAbelian`) complements it inside `P`, and that
-complement is a complement of `I` in `L` (`LieIdeal.isCompl_map_incl`).
+Induct on the dimension of $`L`. Let $`A` be the last nonzero term of the derived series of $`I`: an
+abelian ideal of $`L` contained in $`I`. If $`I = 0` there is nothing to prove. Otherwise
+$`A \ne 0`, so $`L / A` has smaller dimension, and its solvable ideal $`I / A` has quotient
+$`L / I`; by induction it has a complement $`S_1`. The preimage $`P` of $`S_1` in $`L` is a Lie
+subalgebra with $`I + P = L` and $`I \cap P = A`. The abelian ideal $`A` of $`P` has quotient
+$`P / A \simeq L / I`, so the abelian case
+({name}`LieIdeal.exists_lieSubalgebra_isCompl_of_isLieAbelian`) complements it inside $`P`, and that
+complement is a complement of $`I` in $`L` ({name}`LieIdeal.isCompl_map_incl`).
 
 ## Main results
 
-* `LieIdeal.exists_lieSubalgebra_isCompl_of_isSolvable`: a solvable ideal with Killing quotient has
-  a complementary Lie subalgebra.
-* `TauCeti.exists_leviComplement`: **Levi's theorem**, the radical has a complementary Lie
+* {forward}`LieIdeal.exists_lieSubalgebra_isCompl_of_isSolvable`: a solvable ideal with Killing
+  quotient has a complementary Lie subalgebra.
+* {forward}`TauCeti.exists_leviComplement`: *Levi's theorem*, the radical has a complementary Lie
   subalgebra.
-* `TauCeti.exists_leviDecomposition`: **the Levi decomposition**, `L ≃ R ⋊ S` with `S` semisimple.
+* {forward}`TauCeti.exists_leviDecomposition`: *the Levi decomposition*, $`L \simeq R \rtimes S`
+  with $`S` semisimple.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Springer GTM 129, Appendix E,
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Springer GTM 129, Appendix E,
   for the proof of Levi's theorem by induction on the dimension.
-* N. Jacobson, *Lie Algebras*, Chapter III, §9.
+* N. Jacobson, _Lie Algebras_, Chapter III, §9.
 -/
 
 public section
@@ -56,9 +62,10 @@ universe u v
 
 variable {K : Type u} [Field K]
 
-/-- **The inductive step.** Let `A ≤ I` be ideals of `L` with `A` abelian and `L ⧸ I` Killing. A
-complement of `I ⧸ A` in `L ⧸ A` lifts to a complement of `I` in `L`: its preimage `P` satisfies
-`I + P = L` and `I ∩ P = A`, and the abelian case complements `A` inside `P`. -/
+/-- *The inductive step.* Let $`A \le I` be ideals of {lean}`L` with {lean}`A` abelian and $`L / I`
+Killing. A complement of $`I / A` in $`L / A` lifts to a complement of {lean}`I` in {lean}`L`: its
+preimage $`P` satisfies $`I + P = L` and $`I \cap P = A`, and the abelian case complements {lean}`A`
+inside $`P`. -/
 private theorem exists_lieSubalgebra_isCompl_of_isCompl_map_mkQ [CharZero K] {L : Type v}
     [LieRing L] [LieAlgebra K L] [FiniteDimensional K L] {I A : LieIdeal K L} [IsLieAbelian A]
     [IsKilling K (L ⧸ I)] (hAI : A ≤ I) {S₁ : LieSubalgebra K (L ⧸ A)}
@@ -89,8 +96,8 @@ private theorem exists_lieSubalgebra_isCompl_of_isCompl_map_mkQ [CharZero K] {L 
   obtain ⟨T, hT⟩ := (I.comap P.incl).exists_lieSubalgebra_isCompl_of_isLieAbelian
   exact ⟨T.map P.incl, I.isCompl_map_incl hIP hT⟩
 
-/-- The induction behind `LieIdeal.exists_lieSubalgebra_isCompl_of_isSolvable`, on the dimension
-of the ambient Lie algebra. -/
+/-- The induction behind {forward}`LieIdeal.exists_lieSubalgebra_isCompl_of_isSolvable`, on the
+dimension of the ambient Lie algebra. -/
 private theorem exists_lieSubalgebra_isCompl_of_isSolvable_of_finrank_eq [CharZero K] (n : ℕ) :
     ∀ (L : Type v) [LieRing L] [LieAlgebra K L] [FiniteDimensional K L], finrank K L = n →
       ∀ (I : LieIdeal K L) [IsSolvable I] [IsKilling K (L ⧸ I)],
@@ -127,9 +134,9 @@ private theorem exists_lieSubalgebra_isCompl_of_isSolvable_of_finrank_eq [CharZe
 
 variable {L : Type v} [LieRing L] [LieAlgebra K L]
 
-/-- **A Levi complement of a solvable ideal.** Over a field of characteristic zero, a solvable
-ideal `I` of a finite-dimensional Lie algebra `L` whose quotient `L ⧸ I` has nondegenerate Killing
-form has a complementary Lie subalgebra. -/
+/-- *A Levi complement of a solvable ideal.* Over a field of characteristic zero, a solvable ideal
+{lean}`I` of a finite-dimensional Lie algebra {lean}`L` whose quotient $`L / I` has nondegenerate
+Killing form has a complementary Lie subalgebra. -/
 theorem _root_.LieIdeal.exists_lieSubalgebra_isCompl_of_isSolvable [CharZero K]
     [FiniteDimensional K L] (I : LieIdeal K L) [IsSolvable I] [IsKilling K (L ⧸ I)] :
     ∃ S : LieSubalgebra K L, IsCompl I.toSubmodule S.toSubmodule :=
@@ -137,13 +144,13 @@ theorem _root_.LieIdeal.exists_lieSubalgebra_isCompl_of_isSolvable [CharZero K]
 
 variable (K L)
 
-/-- **Levi's theorem.** Over a field of characteristic zero, the solvable radical of a
+/-- *Levi's theorem.* Over a field of characteristic zero, the solvable radical of a
 finite-dimensional Lie algebra has a complementary Lie subalgebra, a Levi complement. -/
 theorem exists_leviComplement [CharZero K] [FiniteDimensional K L] :
     ∃ S : LieSubalgebra K L, IsCompl (radical K L).toSubmodule S.toSubmodule :=
   (radical K L).exists_lieSubalgebra_isCompl_of_isSolvable
 
-/-- **The Levi decomposition.** Over a field of characteristic zero, a finite-dimensional Lie
+/-- *The Levi decomposition.* Over a field of characteristic zero, a finite-dimensional Lie
 algebra is the semidirect sum of its solvable radical and a semisimple Lie subalgebra acting on
 the radical by the adjoint action. -/
 theorem exists_leviDecomposition [CharZero K] [FiniteDimensional K L] :

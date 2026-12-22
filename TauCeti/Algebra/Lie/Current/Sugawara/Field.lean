@@ -10,23 +10,25 @@ public import TauCeti.Algebra.Lie.Current.NormalOrder.Field
 public import TauCeti.Algebra.Lie.Current.Sugawara.Basic
 public import TauCeti.Algebra.Lie.Killing.Basic
 
+set_option doc.verso true
+
 /-!
 # The Sugawara current field on a smooth module
 
 For a Killing Lie algebra L over a field K and an invariant symmetric form Φ,
 contracting the normally ordered current fields with the Killing Casimir tensor
-produces a field whose coefficient `[[n + 1]]` acts by the completed Sugawara mode S_n
+produces a field whose coefficient of index $`n + 1` acts by the completed Sugawara mode $`S_n`
 on every smooth module over the level-a central quotient. Finite-dimensionality
 of L follows from the Killing property.
 
 ## References
 
-* E. Frenkel, D. Ben-Zvi, *Vertex Algebras and Algebraic Curves*, 2nd ed., §2.5.10.
-* V. G. Kac, *Vertex Algebras for Beginners*, 2nd ed., §2.3 and §5.7.
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, §3.1.
-* F. K. Popov and L. Rastelli, [Lean_VOA](https://github.com/Fedor-Popov/Lean_VOA),
-  VOA/Examples/HeisenbergConformal.lean, Y_omega_eq_sugawara and
-  Lvir_eq_mode_Y_omega,
+* E. Frenkel, D. Ben-Zvi, _Vertex Algebras and Algebraic Curves_, 2nd ed., §2.5.10.
+* V. G. Kac, _Vertex Algebras for Beginners_, 2nd ed., §2.3 and §5.7.
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, §3.1.
+* F. K. Popov and L. Rastelli, [Lean\_VOA](https://github.com/Fedor-Popov/Lean_VOA),
+  VOA/Examples/HeisenbergConformal.lean, Y\_omega\_eq\_sugawara and
+  Lvir\_eq\_mode\_Y\_omega,
   revision faedf8eb9e3fe275d3ac09e645aac694e496e965.
 -/
 
@@ -58,7 +60,7 @@ variable [Module (CentralQuotient K
 local notation "J" => currentField (envelopingAction (M := M) Φ hΦ hΦs a)
   (isSmooth_envelopingAction_of_smoothModules_natCast Φ hΦ hΦs a hM)
 
-/-- The Casimir contraction of normally ordered currents acts coefficientwise by S_n. -/
+/-- The Casimir contraction of normally ordered currents acts coefficientwise by $`S_n`. -/
 theorem ncoeff_normalOrder_currentField_casimir_apply_eq_limSmul (n : ℤ) (v : M) :
     ((TensorProduct.lift (normalOrderₗ.compl₁₂ J J) (killingForm K L).casimir)[[n + 1]]) v =
       ModuleTower.limSmul hM (sugawaraMode Φ hΦ hΦs a n) v := by

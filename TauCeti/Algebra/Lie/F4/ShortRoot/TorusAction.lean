@@ -10,11 +10,13 @@ public import Mathlib.Algebra.Lie.Matrix
 public import TauCeti.LinearAlgebra.Basis.DiagonalTorus.Basic
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic
 
+set_option doc.verso true
+
 /-!
 # Torus weights of the modular short-root adjoint representation
 
 This file records the integral weight support of the adjoint representation on the modular
-short-root ideal.  The support statement is kept over `ZMod 2`, while the labels remain in the
+short-root ideal.  The support statement is kept over {lean}`ZMod 2`, while the labels remain in the
 integral character lattice so that they can be used for torus conjugation after scalar extension.
 -/
 

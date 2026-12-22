@@ -10,23 +10,28 @@ public import TauCeti.Algebra.Lie.Matrix.NegTranspose
 
 import TauCeti.Algebra.Lie.GeneralLinear.Basic
 import TauCeti.Algebra.Lie.SpecialLinear.Cartan.Killing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cartan involutions of the general linear Lie algebra
 
-The negative-transpose automorphism `TauCeti.negTransposeLieEquiv n K K` is a reductive Cartan
-involution of `gl n K` over every ordered field `K`, because it is involutive and restricts on the
-derived algebra `[gl n K, gl n K] = sl n K` to `LieAlgebra.SpecialLinear.cartanInvolution`
-(`TauCeti.isReductiveCartanInvolution_negTransposeLieEquiv`).
+The negative-transpose automorphism {name}`TauCeti.negTransposeLieEquiv` applied to $`n`, $`K` and
+$`K` is a reductive Cartan involution of $`\operatorname{gl}(n, K)` over every ordered field $`K`,
+because it is involutive and restricts on the derived algebra
+$`[\operatorname{gl}(n, K), \operatorname{gl}(n, K)] = \operatorname{sl}(n, K)` to
+{name}`LieAlgebra.SpecialLinear.cartanInvolution`
+({forward}`TauCeti.isReductiveCartanInvolution_negTransposeLieEquiv`).
 
 ## Main results
 
-* `TauCeti.isReductiveCartanInvolution_negTransposeLieEquiv`: `X ↦ -Xᵀ` is a reductive Cartan
-  involution of `gl n K`.
+* {forward}`TauCeti.isReductiveCartanInvolution_negTransposeLieEquiv`: $`X \mapsto -X^T` is a
+  reductive Cartan involution of $`\operatorname{gl}(n, K)`.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, 2nd ed., Progress in Mathematics 140,
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, 2nd ed., Progress in Mathematics 140,
   Birkhäuser, 2002, Chapter VI, §1–2 and Chapter VII, §2.
 -/
 
@@ -38,9 +43,10 @@ open LieAlgebra
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-- **Negative transpose is a reductive Cartan involution of `gl n K`** over every ordered field
-`K`, since its restriction to `[gl n K, gl n K] = sl n K` is
-`LieAlgebra.SpecialLinear.cartanInvolution`. -/
+/-- *Negative transpose is a reductive Cartan involution of $`\operatorname{gl}(n, K)`* over every
+ordered field {lean}`K`, since its restriction to
+$`[\operatorname{gl}(n, K), \operatorname{gl}(n, K)] = \operatorname{sl}(n, K)` is
+{name}`LieAlgebra.SpecialLinear.cartanInvolution`. -/
 theorem isReductiveCartanInvolution_negTransposeLieEquiv
     {n K : Type*} [Fintype n] [DecidableEq n] [Field K] [LinearOrder K] [IsStrictOrderedRing K] :
     (negTransposeLieEquiv n K K).IsReductiveCartanInvolution := by

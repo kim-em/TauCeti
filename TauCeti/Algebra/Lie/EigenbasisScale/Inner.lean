@@ -12,38 +12,46 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import TauCeti.Algebra.Lie.EigenbasisScale
 import Mathlib.Analysis.SpecialFunctions.Exponential
 import TauCeti.LinearAlgebra.Matrix.Diagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The eigenbasis scaling `sqrtAbsLieEquiv` is inner
+# The eigenbasis scaling {name (full := Module.Basis.sqrtAbsLieEquiv)}`sqrtAbsLieEquiv` is inner
 
-Let `b` be a basis of eigenvectors of a bracket-preserving endomorphism `N` of a complex Lie
-algebra `L` with nonzero real eigenvalues `ν`. Since `log √|s t| = log √|s| + log √|t|` for
-nonzero `s` and `t`, the scaling of each eigenvector of eigenvalue `ν` by `log √|ν|` is a derivation
-of `L` (`Module.Basis.logSqrtAbsLieDerivation`, an instance of `Module.Basis.scaleLieDerivation`),
-the logarithm of the automorphism `Module.Basis.sqrtAbsLieEquiv` scaling each eigenvector of
-eigenvalue `ν` by `√|ν|`.
+Let $`b` be a basis of eigenvectors of a bracket-preserving endomorphism $`N` of a complex Lie
+algebra $`L` with nonzero real eigenvalues $`\nu`. Since
+$`\log \sqrt{|}s t| = \log \sqrt{|}s| + \log \sqrt{|}t|` for nonzero $`s` and $`t`, the scaling of
+each eigenvector of eigenvalue $`\nu` by $`\log \sqrt{|}\nu|` is a derivation of $`L`
+({forward}`Module.Basis.logSqrtAbsLieDerivation`, an instance of
+{name}`Module.Basis.scaleLieDerivation`), the logarithm of the automorphism
+{name}`Module.Basis.sqrtAbsLieEquiv` scaling each eigenvector of eigenvalue $`\nu` by
+$`\sqrt{|}\nu|`.
 
-When the Killing form of `L` is nondegenerate every derivation is inner
-(`LieDerivation.IsKilling.exists_eq_ad`), so `log √|·|` scaling is `ad X` for some `X ∈ L`, and
-`sqrtAbsLieEquiv` is the inner automorphism `exp (ad X)`: in the basis `b`, its matrix is the
-matrix exponential of the matrix of `ad X`
-(`Module.Basis.exists_toMatrix_sqrtAbsLieEquiv_eq_exp_ad`). Both matrices are diagonal, with entries
-`√|ν i|` and `log √|ν i|`.
+When the Killing form of $`L` is nondegenerate every derivation is inner
+({name}`LieDerivation.IsKilling.exists_eq_ad`), so $`\log \sqrt{|}\cdot|` scaling is
+$`\operatorname{ad}(X)` for some $`X \in L`, and
+{name (full := Module.Basis.sqrtAbsLieEquiv)}`sqrtAbsLieEquiv` is the inner automorphism
+$`\exp(\operatorname{ad}(X))`: in the basis $`b`, its matrix is the matrix exponential of the matrix
+of $`\operatorname{ad}(X)` ({forward}`Module.Basis.exists_toMatrix_sqrtAbsLieEquiv_eq_exp_ad`). Both
+matrices are diagonal, with entries $`\sqrt{|}\nu i|` and $`\log \sqrt{|}\nu i|`.
 
 ## Main definitions
 
-* `Module.Basis.logSqrtAbsLieDerivation`: the derivation scaling each eigenvector of eigenvalue
-  `ν ≠ 0` by `log √|ν|`.
+* {forward}`Module.Basis.logSqrtAbsLieDerivation`: the derivation scaling each eigenvector of
+  eigenvalue $`\nu \ne 0` by $`\log \sqrt{|}\nu|`.
 
 ## Main results
 
-* `Module.Basis.logSqrtAbsLieDerivation_apply_of_eigenvector`: `logSqrtAbsLieDerivation` acts on
-  an eigenvector of eigenvalue `μ` by `log √|μ|`.
-* `Module.Basis.exists_toMatrix_sqrtAbsLieEquiv_eq_exp_ad`: `sqrtAbsLieEquiv` is `exp (ad X)`.
+* {forward}`Module.Basis.logSqrtAbsLieDerivation_apply_of_eigenvector`:
+  {forward (full := Module.Basis.logSqrtAbsLieDerivation)}`logSqrtAbsLieDerivation` acts on an
+  eigenvector of eigenvalue $`\mu` by $`\log \sqrt{|}\mu|`.
+* {forward}`Module.Basis.exists_toMatrix_sqrtAbsLieEquiv_eq_exp_ad`:
+  {name (full := Module.Basis.sqrtAbsLieEquiv)}`sqrtAbsLieEquiv` is $`\exp(\operatorname{ad}(X))`.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, 2nd ed., Birkhäuser, 2002, Chapter VI, §2.
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, 2nd ed., Birkhäuser, 2002, Chapter VI, §2.
 -/
 
 public section
@@ -54,8 +62,8 @@ variable {ι L : Type*} [LieRing L] [LieAlgebra ℂ L] (b : Basis ι ℂ L) (ν 
   {N : L →ₗ[ℂ] L} (hb : ∀ i, N (b i) = (ν i : ℂ) • b i)
 include hb
 
-/-- The derivation scaling each eigenvector of eigenvalue `ν ≠ 0` of a bracket-preserving
-endomorphism by `log √|ν|`, the logarithm of `Module.Basis.sqrtAbsLieEquiv`. -/
+/-- The derivation scaling each eigenvector of eigenvalue $`\nu \ne 0` of a bracket-preserving
+endomorphism by $`\log \sqrt{|}\nu|`, the logarithm of {name}`Module.Basis.sqrtAbsLieEquiv`. -/
 noncomputable def logSqrtAbsLieDerivation (hN : ∀ x y, N ⁅x, y⁆ = ⁅N x, N y⁆)
     (hν : ∀ i, ν i ≠ 0) : LieDerivation ℂ L L :=
   b.scaleLieDerivation ν (b.apply_eq_algebraMap_smul_of_apply_eq_ofReal_smul ν hb) hN hν
@@ -66,28 +74,30 @@ noncomputable def logSqrtAbsLieDerivation (hN : ∀ x y, N ⁅x, y⁆ = ⁅N x, 
 
 variable (hN : ∀ x y, N ⁅x, y⁆ = ⁅N x, N y⁆) (hν : ∀ i, ν i ≠ 0)
 
-/-- `logSqrtAbsLieDerivation` is the scaling by `log √|·|`. -/
+/-- {name}`logSqrtAbsLieDerivation` is the scaling by $`\log \sqrt{|}\cdot|`. -/
 @[simp]
 theorem logSqrtAbsLieDerivation_apply (x : L) :
     b.logSqrtAbsLieDerivation ν hb hN hν x = b.scale ν (fun t ↦ Real.log √|t|) x := by
   rw [logSqrtAbsLieDerivation, scaleLieDerivation_apply]
 
-/-- `logSqrtAbsLieDerivation` scales an eigenvector of eigenvalue `μ` by `log √|μ|`. -/
+/-- {name}`logSqrtAbsLieDerivation` scales an eigenvector of eigenvalue {lean}`μ` by
+$`\log \sqrt{|}\mu|`. -/
 theorem logSqrtAbsLieDerivation_apply_of_eigenvector {v : L} {μ : ℝ} (hv : N v = (μ : ℂ) • v) :
     b.logSqrtAbsLieDerivation ν hb hN hν v = ((Real.log √|μ| : ℝ) : ℂ) • v := by
   rw [logSqrtAbsLieDerivation_apply,
     b.scale_apply_of_eigenvector ν (b.apply_eq_algebraMap_smul_of_apply_eq_ofReal_smul ν hb) _
     (by rwa [Complex.coe_algebraMap]), Complex.coe_algebraMap]
 
-/-- `logSqrtAbsLieDerivation` scales `b i` by `log √|ν i|`. -/
+/-- {name}`logSqrtAbsLieDerivation` scales {lean}`b i` by $`\log \sqrt{|}\nu i|`. -/
 theorem logSqrtAbsLieDerivation_apply_basis (i : ι) :
     b.logSqrtAbsLieDerivation ν hb hN hν (b i) = ((Real.log √|ν i| : ℝ) : ℂ) • b i :=
   b.logSqrtAbsLieDerivation_apply_of_eigenvector ν hb hN hν (hb i)
 
-/-- **`sqrtAbsLieEquiv` is inner.** For a Lie algebra with nondegenerate Killing form, the
-automorphism `b.sqrtAbsLieEquiv ν`, scaling each eigenvector of eigenvalue `ν i` by `√|ν i|`, is
-`exp (ad X)` for some `X ∈ L`, with `⁅X, b i⁆ = log √|ν i| • b i`: in the basis `b`, its matrix
-is the matrix exponential of the matrix of `ad X`. -/
+/-- *{name}`sqrtAbsLieEquiv` is inner.* For a Lie algebra with nondegenerate Killing form, the
+automorphism {lean}`b.sqrtAbsLieEquiv ν`, scaling each eigenvector of eigenvalue $`\nu i` by
+$`\sqrt{|}\nu i|`, is $`\exp(\operatorname{ad}(X))` for some $`X \in L`, with
+$`[X, b(i)] = \log \sqrt{|\nu(i)|} \cdot b(i)`: in the basis {lean}`b`, its matrix is the matrix
+exponential of the matrix of $`\operatorname{ad}(X)`. -/
 theorem exists_toMatrix_sqrtAbsLieEquiv_eq_exp_ad [Fintype ι] [DecidableEq ι]
     [LieAlgebra.IsKilling ℂ L] :
     ∃ X : L, (∀ i, ⁅X, b i⁆ = ((Real.log √|ν i| : ℝ) : ℂ) • b i) ∧

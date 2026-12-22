@@ -12,6 +12,9 @@ public import TauCeti.Algebra.AlgebraicGroup.Connected.Generated
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.CommonKernel.GeometricallyReduced
 import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.SmoothConnected
 import TauCeti.RingTheory.Smooth.GeometricallyReduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The positive subgroup generated over a field in the E₇ minuscule carrier
@@ -28,10 +31,10 @@ simply connected E₇ group. These comparisons require additional results.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §2.h and Chapter 17.
-* J. E. Humphreys, *Linear Algebraic Groups*, §§26–28.
-* Related formalizations: `TauCeti.E6Minuscule.Generated.Positive` and
-  `TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Positive.Basic`.
+* J. S. Milne, _Algebraic Groups_ (2017), §2.h and Chapter 17.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§26–28.
+* Related formalizations: {module -checked}`TauCeti.E6Minuscule.Generated.Positive` and
+  {module -checked}`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Positive.Basic`.
 -/
 
 public section
@@ -54,7 +57,7 @@ abbrev generatorCodomain (j : Fin 7 ⊕ Unit) : CommHopfAlgCat A :=
     | .inl i => .inl (.inl i)
     | .inr u => .inr u)
 
-/-- The positive root and weight-torus coordinate maps into `GL₅₆`. -/
+/-- The positive root and weight-torus coordinate maps into $`\operatorname{GL}_{56}`. -/
 def generator : ∀ j, GeneralLinear.coordinateHopfAlgebra A 56 ⟶ generatorCodomain A j
   | .inl i => generatorCoordinateMap A (.inl (.inl i))
   | .inr u => generatorCoordinateMap A (.inr u)
@@ -66,9 +69,10 @@ theorem generator_inl (i : Fin 7) :
 @[simp]
 theorem generator_inr : generator A (.inr ()) = generatorCoordinateMap A (.inr ()) := (rfl)
 
-/-- The largest Hopf ideal in the `GL₅₆` coordinate algebra killed by the seven positive
-numbered root coordinate maps and the weight-torus coordinate map. It defines the smallest closed
-subgroup containing those roots and the torus, as characterized by `le_definingIdeal_iff`. -/
+/-- The largest Hopf ideal in the $`\operatorname{GL}_{56}` coordinate algebra killed by the seven
+positive numbered root coordinate maps and the weight-torus coordinate map. It defines the smallest
+closed subgroup containing those roots and the torus, as characterized by
+{forward}`le_definingIdeal_iff`. -/
 abbrev definingIdeal : HopfIdeal A (GeneralLinear.coordinateHopfAlgebra A 56) :=
   CommHopfAlgCat.commonKernelHopfIdeal (generator A)
 
@@ -93,9 +97,10 @@ theorem generatedDefiningIdeal_le : generatedDefiningIdeal A ≤ definingIdeal A
   exact ⟨fun i ↦ generatedDefiningIdeal_toIdeal_le_ker A (.inl (.inl i)),
     generatedDefiningIdeal_toIdeal_le_ker A (.inr ())⟩
 
-/-- The coordinate Hopf algebra of the positive subgroup generated over the ground ring.
-It is the quotient of the `GL₅₆` coordinate algebra by the common-kernel ideal `definingIdeal`.
-The positive root and weight-torus coordinate maps factor through this quotient. -/
+/-- The coordinate Hopf algebra of the positive subgroup generated over the ground ring. It is the
+quotient of the $`\operatorname{GL}_{56}` coordinate algebra by the common-kernel ideal
+{name}`definingIdeal`. The positive root and weight-torus coordinate maps factor through this
+quotient. -/
 abbrev coordinateHopfAlgebra : CommHopfAlgCat A :=
   CommHopfAlgCat.quotient (GeneralLinear.coordinateHopfAlgebra A 56) (definingIdeal A)
 

@@ -7,27 +7,31 @@ module
 
 public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Root.NegativeLong.Basic
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.InnerConjugation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Negative nonsimple long-root subgroups of the short-root G₂ carrier
 
-The roots `-(3α₁ + α₂)` and `-(3α₁ + 2α₂)` have closed additive root subgroups in the
-short-root carrier over `𝔽₃`. The parametrizations are obtained by conjugating the numbered
-negative long simple-root subgroup by `negativeLongConjugator`, the same root words used to
-normalize `negativeLongRootVector`. The coordinate maps are surjective, so these are closed
-subgroup schemes, not merely subgroups of rational points. Their evaluation formulas hold over
-all commutative `𝔽₃`-algebras.
+The roots $`-(3\alpha_1 + \alpha_2)` and $`-(3\alpha_1 + 2\alpha_2)` have closed additive root
+subgroups in the short-root carrier over $`\mathbb{F}_3`. The parametrizations are obtained by
+conjugating the numbered negative long simple-root subgroup by
+{forward_lean (ns := TauCeti.G2ShortRoot.PrimeField)}`negativeLongConjugator`, the same root words
+used to normalize {forward_lean (ns := TauCeti.G2ShortRoot.PrimeField)}`negativeLongRootVector`. The
+coordinate maps are surjective, so these are closed subgroup schemes, not merely subgroups of
+rational points. Their evaluation formulas hold over all commutative $`\mathbb{F}_3`-algebras.
 
 These constructions concern the explicit carrier; it is not identified with the independently
-pinned simply connected group scheme of type `G₂`.
+pinned simply connected group scheme of type $`G_2`.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §§4.4 and 5.2.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IX.
+* R. W. Carter, _Simple Groups of Lie Type_, §§4.4 and 5.2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IX.
 
 The coordinate construction follows
-`TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.Root.Subgroup`.
+{module -checked}`TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.Root.Subgroup`.
 -/
 
 public section
@@ -40,8 +44,8 @@ universe v w
 
 noncomputable section
 
-/-- The negative nonsimple long-root point with the normalization of `negativeLongRootVector`.
-Index zero denotes `-(3α₁ + α₂)` and index one denotes `-(3α₁ + 2α₂)`. -/
+/-- The negative nonsimple long-root point with the normalization of {name}`negativeLongRootVector`.
+Index zero denotes $`-(3\alpha_1 + \alpha_2)` and index one denotes $`-(3\alpha_1 + 2\alpha_2)`. -/
 def negativeLongRootSubgroupPoints (i : Fin 2) (A : Type v) [CommRing A]
     [Algebra (ZMod 3) A] : Multiplicative A →* points A :=
   (MulAut.conj (pointsMap (Algebra.ofId (ZMod 3) A) (negativeLongConjugator i))).toMonoidHom.comp

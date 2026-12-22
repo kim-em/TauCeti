@@ -7,43 +7,49 @@ module
 
 public import TauCeti.Algebra.Lie.HighestWeight.Tensor
 public import TauCeti.Algebra.Lie.HighestWeight.Weyl.Inversion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Brauer–Klimyk and Racah–Speiser formulas
 
-Let `L` be a finite-dimensional Lie algebra with non-degenerate Killing form over an algebraically
-closed field of characteristic zero, `H` a Cartan subalgebra, and `b` a base of its root system.
+Let $`L` be a finite-dimensional Lie algebra with non-degenerate Killing form over an algebraically
+closed field of characteristic zero, $`H` a Cartan subalgebra, and $`b` a base of its root system.
 
-Weyl-alternating inversion reads the isotypic multiplicities of a finite-dimensional `L`-module from
-its formal character times the Weyl denominator `Δ`. Applied to the tensor product `L(λ) ⊗ M` of a
-finite-dimensional irreducible `L(λ)` with an arbitrary finite-dimensional `L`-module `M`, it gives
-a closed form for the multiplicity `[L(λ) ⊗ M : L(ν)]` of `L(ν)` in `L(λ) ⊗ M`. Formal characters
-are multiplicative on tensor products (`TauCeti.formalCharacter_tensor`), and the Weyl character
-formula rewrites the first factor as `ch L(λ) · Δ = N(λ)`
-(`TauCeti.formalCharacter_mul_weylDenominator_eq_weylNumerator`), so
+Weyl-alternating inversion reads the isotypic multiplicities of a finite-dimensional $`L`-module
+from its formal character times the Weyl denominator $`\Delta`. Applied to the tensor product
+$`L(\lambda) \otimes M` of a finite-dimensional irreducible $`L(\lambda)` with an arbitrary
+finite-dimensional $`L`-module $`M`, it gives a closed form for the multiplicity
+$`[L(\lambda) \otimes M : L(\nu)]` of $`L(\nu)` in $`L(\lambda) \otimes M`. Formal characters are
+multiplicative on tensor products ({name}`TauCeti.formalCharacter_tensor`), and the Weyl character
+formula rewrites the first factor as $`\operatorname{ch} L(\lambda) \cdot \Delta = N(\lambda)`
+({name}`TauCeti.formalCharacter_mul_weylDenominator_eq_weylNumerator`), so
 
-`[L(λ) ⊗ M : L(ν)] = [e^ν] (ch M · N(λ)) = ∑_{w ∈ W} sgn(w) · [e^{ν - w ⬝ λ}] ch M`.
+$`[L(\lambda) \otimes M : L(\nu)] = [e^\nu] (\operatorname{ch} M \cdot N(\lambda)) = \sum_{w \in W} \operatorname{sgn}(w) \cdot [e^{\nu - w \bullet \lambda}] \operatorname{ch} M`.
 
-This is the **Brauer–Klimyk** formula: to compute the multiplicity of `L(ν)` in `L(λ) ⊗ M`, shift
-the weights of `M` by `λ`, fold those that land outside the dominant chamber back into it by the dot
-action of the Weyl group with signs `sgn(w)`, and read off the resulting coefficient at `ν`. Its
-case `M = L(μ)` is the **Racah–Speiser** formula for the tensor multiplicity
-`c^ν_{λμ} = TauCeti.tensorMultiplicity b λ μ ν`.
+This is the *Brauer–Klimyk* formula: to compute the multiplicity of $`L(\nu)` in
+$`L(\lambda) \otimes M`, shift the weights of $`M` by $`\lambda`, fold those that land outside the
+dominant chamber back into it by the dot action of the Weyl group with signs
+$`\operatorname{sgn}(w)`, and read off the resulting coefficient at $`\nu`. Its case $`M = L(\mu)`
+is the *Racah–Speiser* formula for the tensor multiplicity $`c^\nu_{\lambda\mu}`, given by
+{name}`TauCeti.tensorMultiplicity` at $`b`, $`\lambda`, $`\mu`, $`\nu`.
 
 ## Main results
 
-* `TauCeti.isotypicMultiplicity_tensor_eq_coeff_formalCharacter_mul_weylNumerator` and
-  `TauCeti.isotypicMultiplicity_tensor_eq_sum_weylSign_mul_formalCharacter_coeff`: the
-  Brauer–Klimyk formula for `L(λ) ⊗ M`, in group-algebra form and expanded over the Weyl group.
-* `TauCeti.tensorMultiplicity_eq_coeff_formalCharacter_mul_weylNumerator` and
-  `TauCeti.tensorMultiplicity_eq_sum_weylSign_mul_formalCharacter_coeff`: the Racah–Speiser
-  formula, the case `M = L(μ)`.
+* {forward}`TauCeti.isotypicMultiplicity_tensor_eq_coeff_formalCharacter_mul_weylNumerator` and
+  {forward}`TauCeti.isotypicMultiplicity_tensor_eq_sum_weylSign_mul_formalCharacter_coeff`: the
+  Brauer–Klimyk formula for $`L(\lambda) \otimes M`, in group-algebra form and expanded over the
+  Weyl group.
+* {forward}`TauCeti.tensorMultiplicity_eq_coeff_formalCharacter_mul_weylNumerator` and
+  {forward}`TauCeti.tensorMultiplicity_eq_sum_weylSign_mul_formalCharacter_coeff`: the Racah–Speiser
+  formula, the case $`M = L(\mu)`.
 
 ## References
 
-* N. Bourbaki, *Groupes et algèbres de Lie*, Ch. VIII, §9, Exercise 2 (the Brauer–Klimyk formula
+* N. Bourbaki, _Groupes et algèbres de Lie_, Ch. VIII, §9, Exercise 2 (the Brauer–Klimyk formula
   and its specialization to minuscule weights).
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, Ch. VI, §24,
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, Ch. VI, §24,
   Exercise 9.
 -/
 
@@ -68,14 +74,15 @@ section BrauerKlimyk
 variable {M : Type w} [AddCommGroup M] [Module K M] [LieRingModule L M] [LieModule K L M]
   [FiniteDimensional K M]
 
-/-- **The Brauer–Klimyk formula, in group-algebra form**: for dominant integral weights `lam` and
-`nu` and a finite-dimensional `L`-module `M`, the multiplicity of `L(nu)` in `L(lam) ⊗ M` is the
-coefficient at `nu` of `ch M · N(lam)`.
+/-- *The Brauer–Klimyk formula, in group-algebra form*: for dominant integral weights {lean}`lam`
+and {lean}`nu` and a finite-dimensional {lean}`L`-module {lean}`M`, the multiplicity of $`L(\nu)` in
+$`L(\lambda) \otimes M` is the coefficient at {lean}`nu` of $`\operatorname{ch} M \cdot N(\lambda)`.
 
 This combines Weyl-alternating inversion
-(`TauCeti.coeff_formalCharacter_mul_weylDenominator_eq_isotypicMultiplicity`) on `L(lam) ⊗ M`,
-multiplicativity of formal characters (`TauCeti.formalCharacter_tensor`), and the Weyl character
-formula `ch L(lam) · Δ = N(lam)`. -/
+({name}`TauCeti.coeff_formalCharacter_mul_weylDenominator_eq_isotypicMultiplicity`) on
+$`L(\lambda) \otimes M`, multiplicativity of formal characters
+({name}`TauCeti.formalCharacter_tensor`), and the Weyl character formula
+$`\operatorname{ch} L(\lambda) \cdot \Delta = N(\lambda)`. -/
 theorem isotypicMultiplicity_tensor_eq_coeff_formalCharacter_mul_weylNumerator
     [Fintype (IsKilling.rootSystem H).weylGroup]
     {lam nu : Dual K H} (hlam : IsDominantIntegral b lam) (hnu : IsDominantIntegral b nu) :
@@ -92,9 +99,10 @@ theorem isotypicMultiplicity_tensor_eq_coeff_formalCharacter_mul_weylNumerator
       (isHighestWeightVector_irreducibleQuotientGenerator b lam)
       (lieSpan_irreducibleQuotientGenerator_eq_top b lam)]
 
-/-- **The Brauer–Klimyk formula, expanded over the Weyl group**: for dominant integral weights
-`lam` and `nu` and a finite-dimensional `L`-module `M`, the multiplicity of `L(nu)` in
-`L(lam) ⊗ M` is `∑_{w ∈ W} sgn(w) · [e^{nu - w ⬝ lam}] ch M`. -/
+/-- *The Brauer–Klimyk formula, expanded over the Weyl group*: for dominant integral weights
+{lean}`lam` and {lean}`nu` and a finite-dimensional {lean}`L`-module {lean}`M`, the multiplicity of
+$`L(\nu)` in $`L(\lambda) \otimes M` is
+$`\sum_{w \in W} \operatorname{sgn}(w) \cdot [e^{\nu - w \bullet \lambda}] \operatorname{ch} M`. -/
 theorem isotypicMultiplicity_tensor_eq_sum_weylSign_mul_formalCharacter_coeff
     [Fintype (IsKilling.rootSystem H).weylGroup]
     {lam nu : Dual K H} (hlam : IsDominantIntegral b lam) (hnu : IsDominantIntegral b nu) :
@@ -112,13 +120,14 @@ end BrauerKlimyk
 
 section RacahSpeiser
 
-/-- **The Racah–Speiser formula, in group-algebra form**: for dominant integral weights `lam`,
-`mu`, and `nu`, the tensor multiplicity `c^nu_{lam mu}` of `L(nu)` in `L(lam) ⊗ L(mu)` is the
-coefficient at `nu` of `ch L(mu) · N(lam)`.
+/-- *The Racah–Speiser formula, in group-algebra form*: for dominant integral weights {lean}`lam`,
+{lean}`mu`, and {lean}`nu`, the tensor multiplicity $`c^\nu_{\lambda\mu}` of $`L(\nu)` in
+$`L(\lambda) \otimes L(\mu)` is the coefficient at {lean}`nu` of
+$`\operatorname{ch} L(\mu) \cdot N(\lambda)`.
 
 This is the Brauer–Klimyk formula
-`TauCeti.isotypicMultiplicity_tensor_eq_coeff_formalCharacter_mul_weylNumerator` for
-`M = L(mu)`. -/
+{name}`TauCeti.isotypicMultiplicity_tensor_eq_coeff_formalCharacter_mul_weylNumerator` for
+$`M = L(\mu)`. -/
 theorem tensorMultiplicity_eq_coeff_formalCharacter_mul_weylNumerator
     [Fintype (IsKilling.rootSystem H).weylGroup]
     {lam mu nu : Dual K H} (hlam : IsDominantIntegral b lam) (hmu : IsDominantIntegral b mu)
@@ -131,12 +140,13 @@ theorem tensorMultiplicity_eq_coeff_formalCharacter_mul_weylNumerator
   rw [tensorMultiplicity_def]
   exact isotypicMultiplicity_tensor_eq_coeff_formalCharacter_mul_weylNumerator b hlam hnu
 
-/-- **The Racah–Speiser formula, expanded over the Weyl group**: for dominant integral weights
-`lam`, `mu`, and `nu`, `c^nu_{lam mu} = ∑_{w ∈ W} sgn(w) · [e^{nu - w ⬝ lam}] ch L(mu)`.
+/-- *The Racah–Speiser formula, expanded over the Weyl group*: for dominant integral weights
+{lean}`lam`, {lean}`mu`, and {lean}`nu`,
+$`c^\nu_{\lambda\mu} = \sum_{w \in W} \operatorname{sgn}(w) \cdot [e^{\nu - w \bullet \lambda}] \operatorname{ch} L(\mu)`.
 
 This is the Brauer–Klimyk formula
-`TauCeti.isotypicMultiplicity_tensor_eq_sum_weylSign_mul_formalCharacter_coeff` for
-`M = L(mu)`. -/
+{name}`TauCeti.isotypicMultiplicity_tensor_eq_sum_weylSign_mul_formalCharacter_coeff` for
+$`M = L(\mu)`. -/
 theorem tensorMultiplicity_eq_sum_weylSign_mul_formalCharacter_coeff
     [Fintype (IsKilling.rootSystem H).weylGroup]
     {lam mu nu : Dual K H} (hlam : IsDominantIntegral b lam) (hmu : IsDominantIntegral b mu)

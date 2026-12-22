@@ -12,53 +12,60 @@ public import TauCeti.Algebra.Lie.NilpotentExtension
 public import TauCeti.Algebra.Lie.Quotient
 public import TauCeti.Algebra.Lie.SemiDirect.Basic
 public import TauCeti.Algebra.Lie.Solvable.Derived
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivations carry the solvable radical into the nilradical
 
-Over a field of characteristic zero, every derivation of a finite-dimensional Lie algebra `L`
-maps the solvable radical `radical K L` into the nilradical `nilradical K L`. In particular every
-derivation of a solvable Lie algebra has image in the nilradical, the nilradical is stable under
-all derivations, and `⁅L, radical K L⁆ ≤ nilradical K L`. The last inclusion gives the radical
-criterion: an element of the radical with nilpotent adjoint action lies in the nilradical.
-Stability under derivations gives the nilradical of an ideal: for every ideal `I` of `L`, the
-nilradical of `I` consists of the elements of `I` lying in the nilradical of `L`.
+Over a field of characteristic zero, every derivation of a finite-dimensional Lie algebra $`L` maps
+the solvable radical $`\operatorname{radical}(K, L)` into the nilradical
+$`\operatorname{nilradical}(K, L)`. In particular every derivation of a solvable Lie algebra has
+image in the nilradical, the nilradical is stable under all derivations, and
+$`[L, \operatorname{radical}(K, L)] \le \operatorname{nilradical}(K, L)`. The last inclusion gives
+the radical criterion: an element of the radical with nilpotent adjoint action lies in the
+nilradical. Stability under derivations gives the nilradical of an ideal: for every ideal $`I` of
+$`L`, the nilradical of $`I` consists of the elements of $`I` lying in the nilradical of $`L`.
 
-These are the facts on derivation values used to refine a cofinite enveloping ideal into one
-stable under all lifted derivations, without assuming that the original ideal is stable, and to
-compare nilradicals along a flag of ideals between the nilradical and the radical. The radical
-criterion places the radical component of an `ad`-nilpotent element in the nilradical, which is
-how Hochschild shows that `ad`-nilpotent elements act nilpotently on modules where the nilradical
-does.
+These are the facts on derivation values used to refine a cofinite enveloping ideal into one stable
+under all lifted derivations, without assuming that the original ideal is stable, and to compare
+nilradicals along a flag of ideals between the nilradical and the radical. The radical criterion
+places the radical component of an {name (full := LieAlgebra.ad)}`ad`-nilpotent element in the
+nilradical, which is how Hochschild shows that {name (full := LieAlgebra.ad)}`ad`-nilpotent elements
+act nilpotently on modules where the nilradical does.
 
 ## Main results
 
-* `LieIdeal.nilradical_le_restrict_nilradical_of_forall`: if the nilradical of an ideal `I` of a
-  Noetherian Lie algebra is stable under every derivation of `I`, it lies in the nilradical of the
-  ambient Lie algebra.
-* `LieDerivation.apply_mem_nilradical_of_isSolvable`: every derivation of a finite-dimensional
-  solvable Lie algebra in characteristic zero takes values in its nilradical.
-* `TauCeti.LieAlgebra.lie_radical_le_nilradical`: `⁅L, radical K L⁆ ≤ nilradical K L`.
-* `TauCeti.LieAlgebra.mem_nilradical_of_mem_radical_of_isNilpotent_ad`: **the radical
-  criterion**, an `ad`-nilpotent element of the radical lies in the nilradical.
-* `LieDerivation.apply_mem_nilradical_of_mem_radical`: **every derivation maps the radical into
-  the nilradical.**
-* `LieDerivation.apply_mem_nilradical_of_mem_nilradical`: the nilradical is stable under every
-  derivation.
-* `LieIdeal.restrict_nilradical`: the nilradical of an ideal `I` is the nilradical of `L` read
-  inside `I`.
-* `LieIdeal.map_incl_nilradical`: the nilradical of an ideal `I`, read inside `L`, is
-  `I ⊓ nilradical K L`.
-* `LieIdeal.map_incl_nilradical_of_le` and `TauCeti.LieAlgebra.map_incl_nilradical_radical`: the
-  nilradical of an ideal containing the nilradical, such as the radical, is the nilradical of `L`.
+* {forward}`LieIdeal.nilradical_le_restrict_nilradical_of_forall`: if the nilradical of an ideal
+  $`I` of a Noetherian Lie algebra is stable under every derivation of $`I`, it lies in the
+  nilradical of the ambient Lie algebra.
+* {forward}`LieDerivation.apply_mem_nilradical_of_isSolvable`: every derivation of a
+  finite-dimensional solvable Lie algebra in characteristic zero takes values in its nilradical.
+* {forward}`TauCeti.LieAlgebra.lie_radical_le_nilradical`:
+  $`[L, \operatorname{radical}(K, L)] \le \operatorname{nilradical}(K, L)`.
+* {forward}`TauCeti.LieAlgebra.mem_nilradical_of_mem_radical_of_isNilpotent_ad`: *the radical
+  criterion*, an {name (full := LieAlgebra.ad)}`ad`-nilpotent element of the radical lies in the
+  nilradical.
+* {forward}`LieDerivation.apply_mem_nilradical_of_mem_radical`: *every derivation maps the radical
+  into the nilradical.*
+* {forward}`LieDerivation.apply_mem_nilradical_of_mem_nilradical`: the nilradical is stable under
+  every derivation.
+* {forward}`LieIdeal.restrict_nilradical`: the nilradical of an ideal $`I` is the nilradical of $`L`
+  read inside $`I`.
+* {forward}`LieIdeal.map_incl_nilradical`: the nilradical of an ideal $`I`, read inside $`L`, is
+  $`I \sqcap \operatorname{nilradical}(K, L)`.
+* {forward}`LieIdeal.map_incl_nilradical_of_le` and
+  {forward}`TauCeti.LieAlgebra.map_incl_nilradical_radical`: the nilradical of an ideal containing
+  the nilradical, such as the radical, is the nilradical of $`L`.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Appendix E, §E.2,
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Appendix E, §E.2,
   the derivation argument in the proof of Proposition E.5.
-* [N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 1-3*][bourbaki1975], Chapter I, §5, for
-  the radical and the nilradical under derivations.
-* G. Hochschild, *An Addition to Ado's Theorem*, Proc. Amer. Math. Soc. **17** (1966), 531–533,
+* {cite "bourbaki1975"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 1-3_], Chapter I, §5,
+  for the radical and the nilradical under derivations.
+* G. Hochschild, _An Addition to Ado's Theorem_, Proc. Amer. Math. Soc. *17* (1966), 531–533,
   for the radical criterion.
 -/
 
@@ -74,8 +81,9 @@ section CommRing
 
 variable {R M : Type*} [CommRing R] [LieRing M] [LieAlgebra R M]
 
-/-- If the nilradical of an ideal `I` of a Noetherian Lie algebra `M` is stable under every
-derivation of `I`, then it is an ideal of `M`, hence contained in the nilradical of `M`. -/
+/-- If the nilradical of an ideal {lean}`I` of a Noetherian Lie algebra {lean}`M` is stable under
+every derivation of {lean}`I`, then it is an ideal of {lean}`M`, hence contained in the nilradical
+of {lean}`M`. -/
 theorem _root_.LieIdeal.nilradical_le_restrict_nilradical_of_forall [IsNoetherian R M]
     (I : LieIdeal R M)
     (h : ∀ (D : LieDerivation R I I) (z : I), z ∈ LieAlgebra.nilradical R I →
@@ -112,8 +120,8 @@ variable {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
 -- The field is used as a one-dimensional abelian Lie algebra.
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-- If a nilpotent ideal of the semidirect sum adjoining `D` contains the bracket of the adjoined
-generator with `x`, then `D x` lies in the nilradical. -/
+/-- If a nilpotent ideal of the semidirect sum adjoining {lean}`D` contains the bracket of the
+adjoined generator with {lean}`x`, then {lean}`D x` lies in the nilradical. -/
 private theorem apply_mem_nilradical_of_lie_mem (D : LieDerivation K L L) (x : L)
     (J : LieIdeal K (L ⋊⁅D.lineHom⁆ K)) [LieRing.IsNilpotent J]
     (hJ : ⁅inr D.lineHom (1 : K), inl D.lineHom x⁆ ∈ J) :
@@ -141,7 +149,7 @@ theorem _root_.LieDerivation.apply_mem_nilradical_of_isSolvable [IsSolvable L]
 namespace LieAlgebra
 
 variable (K L) in
-/-- **The bracket of a Lie algebra with its radical lies in the nilradical**, over a field of
+/-- *The bracket of a Lie algebra with its radical lies in the nilradical*, over a field of
 characteristic zero. -/
 theorem lie_radical_le_nilradical : ⁅(⊤ : LieIdeal K L), radical K L⁆ ≤ nilradical K L := by
   rw [LieSubmodule.lie_le_iff]
@@ -151,7 +159,7 @@ theorem lie_radical_le_nilradical : ⁅(⊤ : LieIdeal K L), radical K L⁆ ≤ 
     ((LieIdeal.ad (radical K L) x).apply_mem_nilradical_of_isSolvable ⟨r, hr⟩)
   rwa [LieIdeal.ad_apply_apply, LieSubmodule.coe_bracket] at h
 
-/-- **The radical criterion**: over a field of characteristic zero, an element of the solvable
+/-- *The radical criterion*: over a field of characteristic zero, an element of the solvable
 radical of a finite-dimensional Lie algebra whose adjoint action is nilpotent lies in the
 nilradical. -/
 theorem mem_nilradical_of_mem_radical_of_isNilpotent_ad {x : L} (hx : x ∈ radical K L)
@@ -177,9 +185,9 @@ theorem mem_nilradical_of_mem_radical_of_isNilpotent_ad {x : L} (hx : x ∈ radi
 
 end LieAlgebra
 
-/-- **Every derivation maps the radical into the nilradical**: for a derivation `D` of a
-finite-dimensional Lie algebra over a field of characteristic zero, `D (radical K L)` is contained
-in `nilradical K L`. -/
+/-- *Every derivation maps the radical into the nilradical*: for a derivation {lean}`D` of a
+finite-dimensional Lie algebra over a field of characteristic zero,
+$`D(\operatorname{radical}(K, L))` is contained in $`\operatorname{nilradical}(K, L)`. -/
 theorem _root_.LieDerivation.apply_mem_nilradical_of_mem_radical (D : LieDerivation K L L)
     {x : L} (hx : x ∈ radical K L) : D x ∈ LieAlgebra.nilradical K L := by
   have := isLieAbelian_of_commRing K
@@ -225,9 +233,9 @@ theorem _root_.LieDerivation.apply_mem_nilradical_of_mem_nilradical (D : LieDeri
     {x : L} (hx : x ∈ LieAlgebra.nilradical K L) : D x ∈ LieAlgebra.nilradical K L :=
   D.apply_mem_nilradical_of_mem_radical (LieAlgebra.nilradical_le_radical K L hx)
 
-/-- **The nilradical of an ideal**: over a field of characteristic zero, the nilradical of an
-ideal `I` of a finite-dimensional Lie algebra `L` consists of the elements of `I` lying in the
-nilradical of `L`. -/
+/-- *The nilradical of an ideal*: over a field of characteristic zero, the nilradical of an ideal
+{lean}`I` of a finite-dimensional Lie algebra {lean}`L` consists of the elements of {lean}`I` lying
+in the nilradical of {lean}`L`. -/
 @[simp]
 theorem _root_.LieIdeal.restrict_nilradical (I : LieIdeal K L) :
     I.restrict (LieAlgebra.nilradical K L) = LieAlgebra.nilradical K I := by
@@ -237,9 +245,9 @@ theorem _root_.LieIdeal.restrict_nilradical (I : LieIdeal K L) :
     ((LieAlgebra.nilradical K L).isNilpotent_comap_of_injective I.incl I.incl_injective)
     (LieIdeal.mem_comap.mpr (LieIdeal.mem_restrict.mp hz))
 
-/-- **The nilradical of an ideal**: over a field of characteristic zero, the nilradical of an ideal
-`I` of a finite-dimensional Lie algebra `L`, read inside `L`, is the part of the nilradical of `L`
-lying in `I`. -/
+/-- *The nilradical of an ideal*: over a field of characteristic zero, the nilradical of an ideal
+{lean}`I` of a finite-dimensional Lie algebra {lean}`L`, read inside {lean}`L`, is the part of the
+nilradical of {lean}`L` lying in {lean}`I`. -/
 @[simp]
 theorem _root_.LieIdeal.map_incl_nilradical (I : LieIdeal K L) :
     (LieAlgebra.nilradical K I).map I.incl = I ⊓ LieAlgebra.nilradical K L := by
@@ -249,18 +257,19 @@ theorem _root_.LieIdeal.map_incl_nilradical (I : LieIdeal K L) :
     rw [LieIdeal.mem_restrict, LieIdeal.mem_comap, LieIdeal.incl_apply]
   rw [← I.restrict_nilradical, hcomap, LieIdeal.map_comap_incl]
 
-/-- **The nilradical of an ideal containing the nilradical**: over a field of characteristic zero,
-if an ideal `I` of a finite-dimensional Lie algebra `L` contains the nilradical of `L`, then the
-nilradical of `I`, read inside `L`, is the nilradical of `L`. -/
+/-- *The nilradical of an ideal containing the nilradical*: over a field of characteristic zero, if
+an ideal {lean}`I` of a finite-dimensional Lie algebra {lean}`L` contains the nilradical of
+{lean}`L`, then the nilradical of {lean}`I`, read inside {lean}`L`, is the nilradical of {lean}`L`.
+-/
 theorem _root_.LieIdeal.map_incl_nilradical_of_le {I : LieIdeal K L}
     (h : LieAlgebra.nilradical K L ≤ I) :
     (LieAlgebra.nilradical K I).map I.incl = LieAlgebra.nilradical K L := by
   rw [I.map_incl_nilradical, inf_eq_right.mpr h]
 
 variable (K L) in
-/-- **The nilradical of the radical is the nilradical**: over a field of characteristic zero, the
-nilradical of the solvable radical of a finite-dimensional Lie algebra `L`, read inside `L`, is the
-nilradical of `L`. -/
+/-- *The nilradical of the radical is the nilradical*: over a field of characteristic zero, the
+nilradical of the solvable radical of a finite-dimensional Lie algebra {lean}`L`, read inside
+{lean}`L`, is the nilradical of {lean}`L`. -/
 theorem LieAlgebra.map_incl_nilradical_radical :
     (LieAlgebra.nilradical K (radical K L)).map (radical K L).incl = LieAlgebra.nilradical K L :=
   LieIdeal.map_incl_nilradical_of_le (LieAlgebra.nilradical_le_radical K L)

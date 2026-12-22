@@ -12,28 +12,31 @@ import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootNormalization
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.SerrePresentation
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.Killing
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.Chevalley
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The seven-dimensional Chevalley datum of type G₂
 
-The integral short-root representation gives a faithful representation of the independently
-pinned rational Lie algebra of type G₂. Together with its admissible coordinate lattice and
-seven weight vectors it defines `TauCeti.G2ShortRoot.chevalleyDatum`. Its weights span the full
-weight lattice, so its torus uses fundamental-weight coordinates without an isogeny kernel.
-This is the representation-theoretic input for comparing the short-root group with other
-simply connected realizations; no comparison of group schemes is asserted here.
+The integral short-root representation gives a faithful representation of the independently pinned
+rational Lie algebra of type G₂. Together with its admissible coordinate lattice and seven weight
+vectors it defines {forward}`TauCeti.G2ShortRoot.chevalleyDatum`. Its weights span the full weight
+lattice, so its torus uses fundamental-weight coordinates without an isogeny kernel. This is the
+representation-theoretic input for comparing the short-root group with other simply connected
+realizations; no comparison of group schemes is asserted here.
 
-The action is transported through `TauCeti.DynkinType.serreLiftEquiv` from
-`TauCeti.G2ShortRoot.rep`. Lattice stability and the integral weight vectors come from
-`TauCeti.G2ShortRoot.rep_serreKostantForm_apply_mem_lattice` and
-`TauCeti.G2ShortRoot.isCartanWeightVector_latticeBasis`. Faithfulness is detected on the
-splitting Cartan subalgebra using `TauCeti.isFaithful_of_isFaithful_cartanSubalgebra`.
+The action is transported through {name}`TauCeti.DynkinType.serreLiftEquiv` from
+{name}`TauCeti.G2ShortRoot.rep`. Lattice stability and the integral weight vectors come from
+{name}`TauCeti.G2ShortRoot.rep_serreKostantForm_apply_mem_lattice` and
+{name}`TauCeti.G2ShortRoot.isCartanWeightVector_latticeBasis`. Faithfulness is detected on the
+splitting Cartan subalgebra using {name}`TauCeti.isFaithful_of_isFaithful_cartanSubalgebra`.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, Plate IX.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§19 and 27.
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapters 2–3.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, Plate IX.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§19 and 27.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapters 2–3.
 -/
 
 public section

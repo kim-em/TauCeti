@@ -11,6 +11,8 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Tangent
 public import TauCeti.Algebra.Lie.E6.Minuscule.ClosedRootSubgroup
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.Tangent
 
+set_option doc.verso true
+
 /-!
 # Normalized root differentials of the integral E₆ minuscule carrier
 
@@ -25,14 +27,14 @@ lines with entire adjoint weight spaces, prove maximality of the torus, or ident
 with an independently pinned simply connected group scheme.
 
 The interface follows the doubled carrier in
-`TauCeti.Algebra.Lie.E6.DoubledMinuscule.Root.Differential`. The matrix calculation uses the
-Kostant root-subgroup tangent theorem and the minuscule table's integral basis action.
+{module -checked}`TauCeti.Algebra.Lie.E6.DoubledMinuscule.Root.Differential`. The matrix calculation
+uses the Kostant root-subgroup tangent theorem and the minuscule table's integral basis action.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§10.a and 21.1.
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1–2.
+* J. S. Milne, _Algebraic Groups_ (2017), §§10.a and 21.1.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1–2.
 -/
 
 public section
@@ -119,7 +121,7 @@ theorem tangentMatrix_rootVector (k : Fin 6 ⊕ Fin 6) :
   rw [rootVector, tangentMatrix_derivationComp_rootSubgroup,
     LinearEquiv.apply_symm_apply, one_smul]
 
-/-- The differential with additive parameter `c` is `c` times the normalized root vector. -/
+/-- The differential with additive parameter $`c` is $`c` times the normalized root vector. -/
 theorem derivationComp_rootSubgroup_eq_smul_rootVector (k : Fin 6 ⊕ Fin 6)
     (d : Derivation ℤ (AdditiveGroup.coordinateHopfAlgebra ℤ)
       (Bialgebra.CounitAlgebra ℤ (AdditiveGroup.coordinateHopfAlgebra ℤ) B)) :

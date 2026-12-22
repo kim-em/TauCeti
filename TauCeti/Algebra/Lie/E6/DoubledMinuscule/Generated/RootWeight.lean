@@ -10,16 +10,20 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.Differential
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Adjoint.WeightSpace
 public import TauCeti.Algebra.Lie.E6.DoubledMinuscule.ClosedRootSubgroup
 public import TauCeti.Algebra.Lie.E6.DoubledMinuscule.Generated.StandardComodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root vectors and adjoint weights of the generated doubled E₆ subgroup
 
-The subgroup of `GL₅₄` generated over a commutative ring by the twelve numbered root subgroups
-and weight torus has injective root differentials. Their matrices are the additive tangent
-parameter times `rootIntMatrix`, in the carrier's `Fin 54` coordinates. The image of the unit
-tangent vector defines `generatedRootVector`. Each differential has the normalized root line
-as its image, and change of value algebra preserves the normalization, including for nonreduced
-algebras.
+The subgroup of $`\operatorname{GL}_{54}` generated over a commutative ring by the twelve numbered
+root subgroups and weight torus has injective root differentials. Their matrices are the additive
+tangent parameter times {forward_lean (ns := TauCeti.E6DoubledMinuscule)}`rootIntMatrix`, in the
+carrier's {lean}`Fin 54` coordinates. The image of the unit tangent vector defines
+{forward (full := TauCeti.E6DoubledMinuscule.generatedRootVector)}`generatedRootVector`. Each
+differential has the normalized root line as its image, and change of value algebra preserves the
+normalization, including for nonreduced algebras.
 
 Over a nontrivial base ring with projective augmentation cotangent module, each signed
 simple-root character is a nontrivial adjoint weight. In particular these statements apply
@@ -31,25 +35,30 @@ They do not identify the root lines with entire weight spaces, prove maximality 
 or construct a Borel. The subgroup generated over the base ring is not identified with the
 specialized integral carrier or with an independently pinned simply connected E₆ group scheme.
 
-The construction follows `TauCeti.Algebra.Lie.E6.Minuscule.Generated.RootWeight` and
-`TauCeti.Algebra.Lie.E7.Minuscule.Generated.RootWeight`, using the doubled carrier's integral
-root matrices and their existing weight-support theorem. The generic additive differential
-and closed-subgroup adjoint-weight criteria supply the line and weight-space calculations.
+The construction follows {module -checked}`TauCeti.Algebra.Lie.E6.Minuscule.Generated.RootWeight`
+and {module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Generated.RootWeight`, using the doubled
+carrier's integral root matrices and their existing weight-support theorem. The generic additive
+differential and closed-subgroup adjoint-weight criteria supply the line and weight-space
+calculations.
 
 ## Main declarations
 
-* `generatedRootVector`: the normalized numbered root differential with arbitrary value algebra.
-* `tangentMatrix_derivationComp_generatedCoordinateLift`: its matrix formula.
-* `range_derivationCompLieHom_generatedCoordinateLift_eq_span`: its image is a root line.
-* `generatedRootVector_mem_adjointWeightSpace`: its signed simple-root character.
-* `weightCharacter_rootGeneratorWeight_mem_nontrivialAdjointWeights`: occurrence of all twelve
-  signed simple roots as actual nontrivial adjoint weights.
+* {forward (full := TauCeti.E6DoubledMinuscule.generatedRootVector)}`generatedRootVector`: the
+  normalized numbered root differential with arbitrary value algebra.
+* {forward (full := TauCeti.E6DoubledMinuscule.tangentMatrix_derivationComp_generatedCoordinateLift)}`tangentMatrix_derivationComp_generatedCoordinateLift`:
+  its matrix formula.
+* {forward (full := TauCeti.E6DoubledMinuscule.range_derivationCompLieHom_generatedCoordinateLift_eq_span)}`range_derivationCompLieHom_generatedCoordinateLift_eq_span`:
+  its image is a root line.
+* {forward (full := TauCeti.E6DoubledMinuscule.generatedRootVector_mem_adjointWeightSpace)}`generatedRootVector_mem_adjointWeightSpace`:
+  its signed simple-root character.
+* {forward (full := TauCeti.E6DoubledMinuscule.weightCharacter_rootGeneratorWeight_mem_nontrivialAdjointWeights)}`weightCharacter_rootGeneratorWeight_mem_nontrivialAdjointWeights`:
+  occurrence of all twelve signed simple roots as actual nontrivial adjoint weights.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§10.a and 21.1.
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate V.
+* J. S. Milne, _Algebraic Groups_ (2017), §§10.a and 21.1.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate V.
 -/
 
 public section
@@ -115,7 +124,7 @@ theorem tangentMatrix_derivationComp_generatedCoordinateLift (k : Fin 6 ⊕ Fin 
     (map_genericMatrix_generatedCoordinateLift R k) d
 
 /-- The normalized root vector is the differential of the numbered root subgroup at the
-additive unit tangent vector, with values in `B`. -/
+additive unit tangent vector, with values in {lean}`B`. -/
 def generatedRootVector (k : Fin 6 ⊕ Fin 6) :
     Derivation R (generatedCoordinateHopfAlgebra R)
       (Bialgebra.CounitAlgebra R (generatedCoordinateHopfAlgebra R) B) :=
@@ -129,7 +138,7 @@ theorem generatedRootVector_def (k : Fin 6 ⊕ Fin 6) :
         ((AdditiveGroup.gaTangentLinearEquiv (R := R) (B := B)).symm 1) :=
   (rfl)
 
-/-- The root differential with parameter `c` is `c` times the normalized root vector. -/
+/-- The root differential with parameter $`c` is $`c` times the normalized root vector. -/
 theorem derivationComp_generatedCoordinateLift_eq_smul_generatedRootVector
     (k : Fin 6 ⊕ Fin 6)
     (d : Derivation R (AdditiveGroup.coordinateHopfAlgebra R)

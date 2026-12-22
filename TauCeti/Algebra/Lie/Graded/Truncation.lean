@@ -12,54 +12,66 @@ public import TauCeti.Algebra.Lie.Quotient
 public import TauCeti.Algebra.PositiveDegrees.Scale.Grading
 public import Mathlib.Algebra.Lie.Nilpotent
 import TauCeti.Algebra.DirectSum.Internal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degree ideals and nilpotent truncations
 
 For a positively graded Lie algebra, the sum of the homogeneous pieces above a degree cutoff is a
-homogeneous Lie ideal `PositiveDegrees.degreeIdeal`. Bracketing adds degrees, so the lower central
-series lies in these ideals and every degree truncation `PositiveDegrees.truncatedLie` is
-nilpotent. The truncations inherit a positive grading, and the surjective transitions between
-cutoffs are the quotient maps `LieIdeal.factor`. Degree quotients and cutoff transitions
-also commute with selecting an additive set of supported degrees.
+homogeneous Lie ideal
+{forward (full := TauCeti.PositiveDegrees.degreeIdeal)}`PositiveDegrees.degreeIdeal`. Bracketing
+adds degrees, so the lower central series lies in these ideals and every degree truncation
+{forward (full := TauCeti.PositiveDegrees.truncatedLie)}`PositiveDegrees.truncatedLie` is nilpotent.
+The truncations inherit a positive grading, and the surjective transitions between cutoffs are the
+quotient maps {name}`LieIdeal.factor`. Degree quotients and cutoff transitions also commute with
+selecting an additive set of supported degrees.
 
-The transition from order `k + 1` to order `k` has central kernel, equal to the sum of the
-surviving pieces of degree exactly `k + 1`. Each stage of the tower of truncations is therefore a
+The transition from order $`k + 1` to order $`k` has central kernel, equal to the sum of the
+surviving pieces of degree exactly $`k + 1`. Each stage of the tower of truncations is therefore a
 central extension of the previous one.
 
-Scaling the degree by a positive integer `c` identifies the order-`k` truncation for the
-scaled degree with the order-`⌊k / c⌋` truncation for the original degree.
+Scaling the degree by a positive integer $`c` identifies the order-$`k` truncation for the
+scaled degree with the order-$`\lfloor k / c\rfloor` truncation for the original degree.
 
 No freeness, finite rank, or assumption on the coefficient ring beyond commutativity is needed.
 
 ## Main definitions
 
-* `TauCeti.PositiveDegrees.degreeIdeal`: the homogeneous Lie ideal of terms of degree above `k`.
-* `TauCeti.PositiveDegrees.truncatedLie`: the quotient by the degree ideal.
-* `TauCeti.PositiveDegrees.truncatedGrading`: the images of the homogeneous pieces in the
+* {forward}`TauCeti.PositiveDegrees.degreeIdeal`: the homogeneous Lie ideal of terms of degree above
+  $`k`.
+* {forward}`TauCeti.PositiveDegrees.truncatedLie`: the quotient by the degree ideal.
+* {forward}`TauCeti.PositiveDegrees.truncatedGrading`: the images of the homogeneous pieces in the
   truncation, which is again a graded Lie algebra.
-* `TauCeti.PositiveDegrees.truncationMap`: the transition between truncations.
+* {forward}`TauCeti.PositiveDegrees.truncationMap`: the transition between truncations.
 
 ## Main results
 
-* `TauCeti.PositiveDegrees.lowerCentralSeries_le_degreeIdeal`: the `k`-th term of the lower
-  central series lies in the degree ideal of cutoff `k`.
-* `TauCeti.PositiveDegrees.ker_truncationMap_eq_iSup`: the kernel of a transition is the sum of
-  the surviving pieces with degrees in the interval between the two cutoffs.
-* `TauCeti.PositiveDegrees.ker_truncationMap_succ_le_center`: the kernel of the transition from
-  order `k + 1` to order `k` is central.
+* {forward}`TauCeti.PositiveDegrees.lowerCentralSeries_le_degreeIdeal`: the $`k`-th term of the
+  lower central series lies in the degree ideal of cutoff $`k`.
+* {forward}`TauCeti.PositiveDegrees.ker_truncationMap_eq_iSup`: the kernel of a transition is the
+  sum of the surviving pieces with degrees in the interval between the two cutoffs.
+* {forward}`TauCeti.PositiveDegrees.ker_truncationMap_succ_le_center`: the kernel of the transition
+  from order $`k + 1` to order $`k` is central.
 
-Adapted from `Mei/Algebra/Lie/Graded/Truncation/{Basic,Transition}.lean` in
-[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7`, released under Apache 2.0.
-The supported-degree image results are adapted from
-`Mei/Algebra/Lie/Graded/Supported.lean` in the same repository, commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` (Apache 2.0).
-Original notice: Copyright (c) 2026 Mei contributors. All rights reserved.
-Authors: Codex.
-The scaling comparison is adapted from `Mei/Algebra/Lie/BCH/ChangeDegree.lean` in the same
-repository, commit `b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+Adapted from
+[Mei/Algebra/Lie/Graded/Truncation/Basic.lean](https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/Algebra/Lie/Graded/Truncation/Basic.lean)
+and
+[Mei/Algebra/Lie/Graded/Truncation/Transition.lean](https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/Algebra/Lie/Graded/Truncation/Transition.lean)
+in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571], released under Apache 2.0. The
+supported-degree image results are adapted from [Mei/Algebra/Lie/Graded/Supported.lean][Supported]
+in the same repository, commit [a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] (Apache 2.0).
+Original notice: Copyright (c) 2026 Mei contributors. All rights reserved. Authors: Codex. The
+scaling comparison is adapted from
+[Mei/Algebra/Lie/BCH/ChangeDegree.lean](https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Algebra/Lie/BCH/ChangeDegree.lean)
+in the same repository, commit [b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
 Original notice: Copyright (c) 2026 Mei contributors. All rights reserved. Authors: Codex, Claude.
+
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
+[Supported]: https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/Algebra/Lie/Graded/Supported.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -69,7 +81,7 @@ namespace TauCeti.PositiveDegrees
 variable {N : Type*} [AddCommMonoid N] {R L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
   (d : PositiveDegrees N) (ℒ : N → Submodule R L)
 
-/-- Bracketing terms above cutoffs `k` and `l` gives terms above `k + l + 1`. -/
+/-- Bracketing terms above cutoffs {lean}`k` and {lean}`l` gives terms above $`k + l + 1`. -/
 theorem lie_mem_degreeSubmodule [SetLike.GradedBracket ℒ ℒ] {k l : ℕ} {x y : L}
     (hx : x ∈ d.degreeSubmodule ℒ k) (hy : y ∈ d.degreeSubmodule ℒ l) :
     ⁅x, y⁆ ∈ d.degreeSubmodule ℒ (k + l + 1) := by
@@ -87,7 +99,8 @@ theorem lie_mem_degreeSubmodule [SetLike.GradedBracket ℒ ℒ] {k l : ℕ} {x y
 
 variable [DecidableEq N] [GradedLieAlgebra ℒ] [IsPositiveGrading d ℒ]
 
-/-- The homogeneous Lie ideal of terms of degree above `k`, denoted `F^{k+1}` in the literature. -/
+/-- The homogeneous Lie ideal of terms of degree above {lean}`k`, denoted $`F^{k+1}` in the
+literature. -/
 def degreeIdeal (k : ℕ) : LieIdeal R L where
   toSubmodule := d.degreeSubmodule ℒ k
   lie_mem := by
@@ -101,8 +114,8 @@ theorem degreeIdeal_toSubmodule (k : ℕ) :
     (d.degreeIdeal ℒ k).toSubmodule = d.degreeSubmodule ℒ k := (rfl)
 
 variable (c : ℕ) [NeZero c] in
-/-- The order-`k` degree ideal for the scaled degree function is the order-`⌊k / c⌋`
-degree ideal for the original one. -/
+/-- The order-{lean}`k` degree ideal for the scaled degree function is the
+order-$`\lfloor k / c\rfloor` degree ideal for the original one. -/
 @[simp]
 theorem degreeIdeal_scale (k : ℕ) :
     (d.scale c).degreeIdeal ℒ k = d.degreeIdeal ℒ (k / c) :=
@@ -147,7 +160,7 @@ theorem lowerCentralSeries_le_degreeIdeal (k : ℕ) :
     rw [LieModule.lowerCentralSeries_succ, ← d.degreeIdeal_zero ℒ]
     exact (LieSubmodule.mono_lie le_rfl ih).trans (by simpa using d.lie_degreeIdeal_le ℒ 0 k)
 
-/-- The order-`k` Lie truncation, retaining the homogeneous degrees at most `k`. -/
+/-- The order-{lean}`k` Lie truncation, retaining the homogeneous degrees at most {lean}`k`. -/
 abbrev truncatedLie (k : ℕ) := L ⧸ d.degreeIdeal ℒ k
 
 section Scale
@@ -176,7 +189,7 @@ theorem truncatedScaleEquiv_symm_mk (k : ℕ) (x : L) :
 
 end Scale
 
-/-- The `k`-th lower central term of the order-`k` truncation vanishes. -/
+/-- The {lean}`k`-th lower central term of the order-{lean}`k` truncation vanishes. -/
 theorem lowerCentralSeries_truncatedLie_eq_bot (k : ℕ) :
     LieModule.lowerCentralSeries R (d.truncatedLie ℒ k) (d.truncatedLie ℒ k) k = ⊥ := by
   rw [← LieIdeal.lowerCentralSeries_map_eq k (d.degreeIdeal ℒ k).surjective_mkQ,
@@ -198,7 +211,8 @@ instance truncatedLie_one_isLieAbelian : IsLieAbelian (d.truncatedLie ℒ 1) :=
   (LieModule.trivial_iff_lower_central_eq_bot R _ _).mpr
     (d.lowerCentralSeries_truncatedLie_eq_bot ℒ 1)
 
-/-- The degree-`n` piece of the truncation is the image of the degree-`n` piece of `L`. -/
+/-- The degree-{lean}`n` piece of the truncation is the image of the degree-{lean}`n` piece of
+{lean}`L`. -/
 def truncatedGrading (k : ℕ) (n : N) : Submodule R (d.truncatedLie ℒ k) :=
   (ℒ n).map (d.degreeIdeal ℒ k).toSubmodule.mkQ
 
@@ -206,8 +220,8 @@ def truncatedGrading (k : ℕ) (n : N) : Submodule R (d.truncatedLie ℒ k) :=
 theorem truncatedGrading_eq (k : ℕ) (n : N) :
     d.truncatedGrading ℒ k n = (ℒ n).map (d.degreeIdeal ℒ k).toSubmodule.mkQ := (rfl)
 
-/-- An element of the truncation has degree `n` exactly when it has a representative of degree
-`n`. -/
+/-- An element of the truncation has degree {lean}`n` exactly when it has a representative of degree
+{lean}`n`. -/
 theorem mem_truncatedGrading_iff {k : ℕ} {n : N} {y : d.truncatedLie ℒ k} :
     y ∈ d.truncatedGrading ℒ k n ↔ ∃ x ∈ ℒ n, LieSubmodule.Quotient.mk x = y :=
   Submodule.mem_map
@@ -286,8 +300,8 @@ theorem sum_homogeneousComponent_cutoff (k : ℕ) (z : d.truncatedLie ℒ k) :
     (g := fun n (a : G n) => a.val) hs
     (fun n _ => ZeroMemClass.coe_zero (G n))).symm.trans (DirectSum.sum_support_decompose G z)
 
-/-- The surjective transition from the truncation of order `l` to the truncation of order
-`k ≤ l`. -/
+/-- The surjective transition from the truncation of order {lean}`l` to the truncation of order
+$`k \le l`. -/
 def truncationMap {k l : ℕ} (h : k ≤ l) : d.truncatedLie ℒ l →ₗ⁅R⁆ d.truncatedLie ℒ k :=
   LieIdeal.factor (d.degreeIdeal_antitone ℒ h)
 
@@ -315,8 +329,8 @@ theorem truncationMap_surjective {k l : ℕ} (h : k ≤ l) :
     Function.Surjective (d.truncationMap ℒ h) :=
   LieIdeal.factor_surjective _
 
-/-- Only the degrees in `(k, l]` survive in the kernel of the transition from order `l` to
-order `k`. -/
+/-- Only the degrees in $`(k, l]` survive in the kernel of the transition from order {lean}`l` to
+order {lean}`k`. -/
 theorem ker_truncationMap_eq_iSup {k l : ℕ} (h : k ≤ l) :
     (d.truncationMap ℒ h).ker.toSubmodule =
       ⨆ n : {n : N // (k : ℤ) < d.degree n ∧ d.degree n ≤ l}, d.truncatedGrading ℒ l n := by
@@ -378,8 +392,8 @@ theorem map_truncationMap_supportedLieSubalgebra (S : AddSubsemigroup N)
   simpa only [d.map_truncationMap_truncatedGrading ℒ h] using
     map_supportedLieSubalgebra (d.truncatedGrading ℒ l) S (d.truncationMap ℒ h)
 
-/-- The kernel of the transition from order `k + 1` to order `k` is exactly the sum of the pieces
-of the newly retained degree `k + 1`. -/
+/-- The kernel of the transition from order $`k + 1` to order {lean}`k` is exactly the sum of the
+pieces of the newly retained degree $`k + 1`. -/
 theorem ker_truncationMap_succ (k : ℕ) :
     (d.truncationMap ℒ (Nat.le_succ k)).ker.toSubmodule =
       ⨆ n : {n : N // d.degree n = (k : ℤ) + 1}, d.truncatedGrading ℒ (k + 1) n := by
@@ -393,15 +407,15 @@ theorem ker_truncationMap_succ (k : ℕ) :
     have := n.property
     constructor <;> omega
 
-/-- Successive truncations are central extensions: the kernel of the transition from order `k + 1`
-to order `k` is central. -/
+/-- Successive truncations are central extensions: the kernel of the transition from order $`k + 1`
+to order {lean}`k` is central. -/
 theorem ker_truncationMap_succ_le_center (k : ℕ) :
     (d.truncationMap ℒ (Nat.le_succ k)).ker ≤ LieAlgebra.center R (d.truncatedLie ℒ (k + 1)) := by
   rw [truncationMap, LieIdeal.ker_factor_le_center_iff]
   simpa only [degreeIdeal_zero, zero_add] using d.lie_degreeIdeal_le ℒ 0 k
 
-/-- In the truncation of order `m ≤ k + l + 1`, the kernels of the transitions to orders `k` and
-`l` have zero bracket. -/
+/-- In the truncation of order $`m \le k + l + 1`, the kernels of the transitions to orders
+{lean}`k` and {lean}`l` have zero bracket. -/
 theorem lie_ker_truncationMap_eq_bot {k l m : ℕ} (hk : k ≤ m) (hl : l ≤ m) (hm : m ≤ k + l + 1) :
     ⁅(d.truncationMap ℒ hk).ker, (d.truncationMap ℒ hl).ker⁆ = ⊥ := by
   rw [eq_bot_iff, LieSubmodule.lie_le_iff]
@@ -415,7 +429,7 @@ theorem lie_ker_truncationMap_eq_bot {k l m : ℕ} (hk : k ≤ m) (hl : l ≤ m)
     LieSubmodule.Quotient.mk_eq_zero']
   exact d.degreeIdeal_antitone ℒ hm (d.lie_degreeIdeal_le ℒ k l (LieSubmodule.lie_mem_lie hx hy))
 
-/-- The kernel of the transition from order `k + 1` to order `k` is abelian. -/
+/-- The kernel of the transition from order $`k + 1` to order {lean}`k` is abelian. -/
 instance isLieAbelian_ker_truncationMap_succ (k : ℕ) :
     IsLieAbelian (d.truncationMap ℒ (Nat.le_succ k)).ker :=
   LieAlgebra.abelian_of_le_center R _ _ (d.ker_truncationMap_succ_le_center ℒ k)

@@ -11,81 +11,89 @@ public import TauCeti.Algebra.Lie.Heisenberg.Affine
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Derivation.OfEnd
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Derivation.PDeriv
 public import TauCeti.RingTheory.Derivation.FirstOrder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Fock module of the Heisenberg Lie algebra
 
-Let `H` be a module over a commutative ring `R` with a bilinear form `B`. The (uncharged)
-**Fock module of the Heisenberg algebra** of `H` is the symmetric algebra
+Let $`H` be a module over a commutative ring $`R` with a bilinear form $`B`. The (uncharged)
+*Fock module of the Heisenberg algebra* of $`H` is the symmetric algebra
 
-`π = Sym(⊕_{n > 0} H t⁻ⁿ) = SymmetricAlgebra R (ℕ →₀ H)`
+$`\pi = \operatorname{Sym}(\bigoplus_{n > 0} H t^{-n})`, that is {name}`SymmetricAlgebra` over $`R`
+of $`\mathbb{N} \to_0 H`
 
-(`TauCeti.HeisenbergFockSpace`), in which the generator `ι (single j h)` stands for the state
-`h(-(j+1)) |0⟩` and the vacuum `|0⟩` is `1`. It is the bosonic Fock space of the negative
-modes `t⁻¹ H[t⁻¹]`, not of `H` itself. The **mode operators** `h(n)` of
-`TauCeti.HeisenbergFockSpace.modeOperator` act on it as follows:
+({forward}`TauCeti.HeisenbergFockSpace`), in which the generator
+$`\iota(\operatorname{single}(j, h))` stands for the state $`h(-(j+1)) |0\rangle` and the vacuum
+$`|0\rangle` is $`1`. It is the bosonic Fock space of the negative modes $`t^{-1} H[t^{-1}]`, not of
+$`H` itself. The *mode operators* $`h(n)` of {forward}`TauCeti.HeisenbergFockSpace.modeOperator` act
+on it as follows:
 
-* a negative mode `h(-(j+1))` multiplies by the generator `ι (single j h)`;
-* the zero mode `h(0)` acts by zero;
-* a positive mode `h(j+1)` acts by the derivation sending each generator `ι v` to the scalar
-  `(j+1) B(h, v j)`, contracting against the negative mode of the same index.
+* a negative mode $`h(-(j+1))` multiplies by the generator $`\iota(\operatorname{single}(j, h))`;
+* the zero mode $`h(0)` acts by zero;
+* a positive mode $`h(j+1)` acts by the derivation sending each generator $`\iota v` to the scalar
+  $`(j+1) B(h, v(j))`, contracting against the negative mode of the same index.
 
-When `B` is symmetric these operators satisfy the Heisenberg relations
-`[h(m), k(n)] = m B(h, k) δ_{m+n,0}` (`TauCeti.HeisenbergFockSpace.modeOperator_commutator`), so
-for an abelian Lie algebra `H` the Fock space is a representation of the Heisenberg Lie algebra
-`TauCeti.HeisenbergAlgebra B hB` in which the central element acts by `1`
-(`TauCeti.HeisenbergAlgebra.fockRepresentation`). For `m, n > 0`,
+When $`B` is symmetric these operators satisfy the Heisenberg relations
+$`[h(m), k(n)] = m B(h, k) \delta_{m+n,0}`
+({forward}`TauCeti.HeisenbergFockSpace.modeOperator_commutator`), so for an abelian Lie algebra $`H`
+the Fock space is a representation of the Heisenberg Lie algebra {name}`TauCeti.HeisenbergAlgebra`
+of $`B` (with symmetry proof hB) in which the central element acts by $`1`
+({forward}`TauCeti.HeisenbergAlgebra.fockRepresentation`). For $`m, n > 0`,
 
-`h(n) k(-m) |0⟩ = n B(h, k) δ_{n,m} |0⟩`
+$`h(n) k(-m) |0\rangle = n B(h, k) \delta_{n,m} |0\rangle`
 
-(`TauCeti.HeisenbergFockSpace.modeOperator_modeOperator_one`). The Fock space is generated from
-the vacuum by the negative modes (`TauCeti.HeisenbergFockSpace.eq_top_of_one_mem`), and every state
-is killed by all sufficiently high modes
-(`TauCeti.HeisenbergFockSpace.exists_forall_modeOperator_eq_zero`), so the fields
-`h(z) = ∑ₙ h(n) z^{-n-1}` are lower truncated on every state.
+({forward}`TauCeti.HeisenbergFockSpace.modeOperator_modeOperator_one`). The Fock space is generated
+from the vacuum by the negative modes ({forward}`TauCeti.HeisenbergFockSpace.eq_top_of_one_mem`),
+and every state is killed by all sufficiently high modes
+({forward}`TauCeti.HeisenbergFockSpace.exists_forall_modeOperator_eq_zero`), so the fields
+$`h(z) = \sum_n h(n) z^{-n-1}` are lower truncated on every state.
 
-The **translation** operator `T` of `TauCeti.HeisenbergFockSpace.translation` is the derivation with
-`T h(-(j+1))|0⟩ = (j+1) h(-(j+2))|0⟩`, the derivation induced on the symmetric algebra by
-`t⁻ⁿ ↦ -d/dt t⁻ⁿ`. It kills the vacuum and satisfies the translation covariance
-`[T, h(n)] = -n h(n-1)` (`TauCeti.HeisenbergFockSpace.translation_commutator`).
+The *translation* operator $`T` of {forward}`TauCeti.HeisenbergFockSpace.translation` is the
+derivation with $`T h(-(j+1))|0\rangle = (j+1) h(-(j+2))|0\rangle`, the derivation induced on the
+symmetric algebra by $`t^{-n} \mapsto -d/dt t^{-n}`. It kills the vacuum and satisfies the
+translation covariance $`[T, h(n)] = -n h(n-1)`
+({forward}`TauCeti.HeisenbergFockSpace.translation_commutator`).
 
-The form `B` may be degenerate, including zero. The mode operators and their relations need no
-characteristic assumption; the Fock representation, like `TauCeti.HeisenbergAlgebra`, needs `R`
-to be additively torsion-free (`HasUniqueDiv R`). For `B = 0` every positive mode vanishes, while
-`h(-1)|0⟩ = ι (single 0 h)` is nonzero when `h` is.
+The form $`B` may be degenerate, including zero. The mode operators and their relations need no
+characteristic assumption; the Fock representation, like {name}`TauCeti.HeisenbergAlgebra`, needs
+$`R` to be additively torsion-free ({name}`HasUniqueDiv` $`R`). For $`B = 0` every positive mode
+vanishes, while $`h(-1)|0\rangle = \iota(\operatorname{single}(0, h))` is nonzero when $`h` is.
 
 ## Main definitions
 
-* `TauCeti.HeisenbergFockSpace`: the Fock module `Sym(⊕_{n > 0} H t⁻ⁿ)` of the Heisenberg
-  algebra.
-* `TauCeti.HeisenbergFockSpace.modeOperator`: the action of the modes `h(n)` on the Fock space.
-* `TauCeti.HeisenbergFockSpace.translation`: the translation operator `T`.
-* `TauCeti.HeisenbergAlgebra.fockRepresentation`: the Fock representation of the Heisenberg Lie
-  algebra.
+* {forward}`TauCeti.HeisenbergFockSpace`: the Fock module
+  $`\operatorname{Sym}(\bigoplus_{n > 0} H t^{-n})` of the Heisenberg algebra.
+* {forward}`TauCeti.HeisenbergFockSpace.modeOperator`: the action of the modes $`h(n)` on the Fock
+  space.
+* {forward}`TauCeti.HeisenbergFockSpace.translation`: the translation operator $`T`.
+* {forward}`TauCeti.HeisenbergAlgebra.fockRepresentation`: the Fock representation of the Heisenberg
+  Lie algebra.
 
 ## Main results
 
-* `TauCeti.HeisenbergFockSpace.modeOperator_commutator`: the Heisenberg relations.
-* `TauCeti.HeisenbergFockSpace.map_modeOperator`: isometries intertwine the modes.
-* `TauCeti.HeisenbergAlgebra.fockRepresentation_mode` and
-  `TauCeti.HeisenbergAlgebra.fockRepresentation_centralElement`: the modes act by the mode
-  operators and the central element acts by `1`.
-* `TauCeti.HeisenbergFockSpace.modeOperator_modeOperator_one`:
-  `h(n) k(-m)|0⟩ = n B(h, k) δ_{n,m}|0⟩`.
-* `TauCeti.HeisenbergFockSpace.eq_top_of_one_mem`: the negative modes generate the Fock space from
-  the vacuum.
-* `TauCeti.HeisenbergFockSpace.exists_forall_modeOperator_eq_zero`: every state is killed by all
-  high modes.
-* `TauCeti.HeisenbergFockSpace.translation_commutator`: the translation covariance
-  `[T, h(n)] = -n h(n-1)`.
+* {forward}`TauCeti.HeisenbergFockSpace.modeOperator_commutator`: the Heisenberg relations.
+* {forward}`TauCeti.HeisenbergFockSpace.map_modeOperator`: isometries intertwine the modes.
+* {forward}`TauCeti.HeisenbergAlgebra.fockRepresentation_mode` and
+  {forward}`TauCeti.HeisenbergAlgebra.fockRepresentation_centralElement`: the modes act by the mode
+  operators and the central element acts by $`1`.
+* {forward}`TauCeti.HeisenbergFockSpace.modeOperator_modeOperator_one`:
+  $`h(n) k(-m)|0\rangle = n B(h, k) \delta_{n,m}|0\rangle`.
+* {forward}`TauCeti.HeisenbergFockSpace.eq_top_of_one_mem`: the negative modes generate the Fock
+  space from the vacuum.
+* {forward}`TauCeti.HeisenbergFockSpace.exists_forall_modeOperator_eq_zero`: every state is killed
+  by all high modes.
+* {forward}`TauCeti.HeisenbergFockSpace.translation_commutator`: the translation covariance
+  $`[T, h(n)] = -n h(n-1)`.
 
 ## References
 
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, Cambridge University Press (2007),
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, Cambridge University Press (2007),
   §6.2.1, for the Fock representation of the Heisenberg Lie algebra.
-* E. Frenkel and D. Ben-Zvi, *Vertex Algebras and Algebraic Curves*, 2nd ed., American
+* E. Frenkel and D. Ben-Zvi, _Vertex Algebras and Algebraic Curves_, 2nd ed., American
   Mathematical Society (2004), §2.1, for the Fock representation and its translation operator.
-* V. G. Kac, *Vertex Algebras for Beginners*, 2nd ed., American Mathematical Society (1998), §3.5,
+* V. G. Kac, _Vertex Algebras for Beginners_, 2nd ed., American Mathematical Society (1998), §3.5,
   for the free boson.
 -/
 
@@ -101,9 +109,10 @@ namespace TauCeti
 
 variable (R H : Type*) [CommRing R] [AddCommGroup H] [Module R H]
 
-/-- The (uncharged) **Fock module of the Heisenberg algebra** of a module `H`: the symmetric
-algebra `Sym(⊕_{n > 0} H t⁻ⁿ)` on `ℕ →₀ H`, in which the generator `ι (single j h)` is the state
-`h(-(j+1))|0⟩` and the vacuum `|0⟩` is `1`. -/
+/-- The (uncharged) *Fock module of the Heisenberg algebra* of a module {lean}`H`: the symmetric
+algebra $`\operatorname{Sym}(\bigoplus_{n > 0} H t^{-n})` on {lean}`ℕ →₀ H`, in which the generator
+$`\iota(\operatorname{single}(j, h))` is the state $`h(-(j+1))|0\rangle` and the vacuum $`|0\rangle`
+is $`1`. -/
 abbrev HeisenbergFockSpace : Type _ := SymmetricAlgebra R (ℕ →₀ H)
 
 namespace HeisenbergFockSpace
@@ -135,22 +144,22 @@ end PolynomialChart
 
 variable {R H} (B : LinearMap.BilinForm R H)
 
-/-- The derivation by which the positive mode `h(j+1)` acts: it sends each generator `ι v` to the
-scalar `(j+1) B(h, v j)`. -/
+/-- The derivation by which the positive mode $`h(j+1)` acts: it sends each generator $`\iota v` to
+the scalar $`(j+1) B(h, v(j))`. -/
 def annihilation (j : ℕ) :
     H →ₗ[R] Derivation R (HeisenbergFockSpace R H) (HeisenbergFockSpace R H) :=
   pderiv ∘ₗ (((j : R) + 1) • LinearMap.lcomp R R (FunLike.evalLinearMap _ _ j) ∘ₗ B)
 
-/-- The positive mode `h(j+1)` sends the generator `ι v` to the scalar `(j+1) B(h, v j)`. -/
+/-- The positive mode $`h(j+1)` sends the generator $`\iota v` to the scalar $`(j+1) B(h, v(j))`. -/
 @[simp]
 theorem annihilation_ι (j : ℕ) (h : H) (v : ℕ →₀ H) :
     annihilation B j h (ι R (ℕ →₀ H) v) =
       algebraMap R (HeisenbergFockSpace R H) (((j : R) + 1) * B h (v j)) := by
   simp [annihilation, Algebra.smul_def]
 
-/-- The **mode operator** `h(n)` on the Fock space: for `n = -(j+1) < 0` multiplication by the
-generator `ι (single j h)`, for `n = 0` zero, and for `n = j + 1 > 0` the derivation
-`TauCeti.HeisenbergFockSpace.annihilation B j h`. -/
+/-- The *mode operator* $`h(n)` on the Fock space: for $`n = -(j+1) < 0` multiplication by the
+generator $`\iota(\operatorname{single}(j, h))`, for $`n = 0` zero, and for $`n = j + 1 > 0` the
+derivation {name}`TauCeti.HeisenbergFockSpace.annihilation` applied to $`B`, $`j` and $`h`. -/
 def modeOperator : ℤ → H →ₗ[R] Module.End R (HeisenbergFockSpace R H)
   | .ofNat 0 => 0
   | .ofNat (j + 1) =>
@@ -160,8 +169,8 @@ def modeOperator : ℤ → H →ₗ[R] Module.End R (HeisenbergFockSpace R H)
   | .negSucc j =>
     LinearMap.mul R (HeisenbergFockSpace R H) ∘ₗ ι R (ℕ →₀ H) ∘ₗ Finsupp.lsingle j
 
-/-- The negative mode `h(-(j+1))`, indexed by the constructor `Int.negSucc j`, is left
-multiplication by the generator `ι (single j h)`. -/
+/-- The negative mode $`h(-(j+1))`, indexed by the constructor {lean}`Int.negSucc j`, is left
+multiplication by the generator $`\iota(\operatorname{single}(j, h))`. -/
 theorem modeOperator_negSucc (j : ℕ) (h : H) :
     modeOperator B (Int.negSucc j) h =
       LinearMap.mulLeft R (ι R (ℕ →₀ H) (Finsupp.single j h)) := by
@@ -170,13 +179,15 @@ theorem modeOperator_negSucc (j : ℕ) (h : H) :
   rw [LinearMap.comp_apply, LinearMap.comp_apply, Finsupp.lsingle_apply, LinearMap.mul_apply',
     LinearMap.mulLeft_apply]
 
-/-- The negative mode `h(-(j+1))` is left multiplication by the generator `ι (single j h)`. -/
+/-- The negative mode $`h(-(j+1))` is left multiplication by the generator
+$`\iota(\operatorname{single}(j, h))`. -/
 theorem modeOperator_neg_natCast_sub_one (j : ℕ) (h : H) :
     modeOperator B (-(j : ℤ) - 1) h =
       LinearMap.mulLeft R (ι R (ℕ →₀ H) (Finsupp.single j h)) := by
   rw [show -(j : ℤ) - 1 = Int.negSucc j by omega, modeOperator_negSucc]
 
-/-- The negative mode `h(-(j+1))` multiplies by the generator `ι (single j h)`. -/
+/-- The negative mode $`h(-(j+1))` multiplies by the generator
+$`\iota(\operatorname{single}(j, h))`. -/
 @[simp]
 theorem modeOperator_neg_natCast_sub_one_apply (j : ℕ) (h : H) (p : HeisenbergFockSpace R H) :
     modeOperator B (-(j : ℤ) - 1) h p = ι R (ℕ →₀ H) (Finsupp.single j h) * p := by
@@ -187,22 +198,22 @@ theorem modeOperator_neg_natCast_sub_one_apply (j : ℕ) (h : H) (p : Heisenberg
 theorem modeOperator_zero : modeOperator B 0 = 0 :=
   (rfl)
 
-/-- The positive mode `h(j+1)`, indexed by the constructor `Int.ofNat (j + 1)`, acts by the
-derivation `TauCeti.HeisenbergFockSpace.annihilation B j h`. -/
+/-- The positive mode $`h(j+1)`, indexed by the constructor {lean}`Int.ofNat (j + 1)`, acts by the
+derivation {lean}`TauCeti.HeisenbergFockSpace.annihilation B j h`. -/
 theorem modeOperator_ofNat_succ (j : ℕ) (h : H) :
     modeOperator B (Int.ofNat (j + 1)) h =
       (annihilation B j h : Module.End R (HeisenbergFockSpace R H)) := by
   rw [modeOperator, LinearMap.coe_mk, AddHom.coe_mk]
 
-/-- The positive mode `h(j+1)` acts by the derivation
-`TauCeti.HeisenbergFockSpace.annihilation B j h`. -/
+/-- The positive mode $`h(j+1)` acts by the derivation
+{lean}`TauCeti.HeisenbergFockSpace.annihilation B j h`. -/
 theorem modeOperator_natCast_add_one (j : ℕ) (h : H) :
     modeOperator B ((j : ℤ) + 1) h =
       (annihilation B j h : Module.End R (HeisenbergFockSpace R H)) := by
   rw [← Nat.cast_succ, ← Int.ofNat_eq_natCast, modeOperator_ofNat_succ]
 
-/-- The positive mode `h(j+1)` acts by the derivation
-`TauCeti.HeisenbergFockSpace.annihilation B j h`. -/
+/-- The positive mode $`h(j+1)` acts by the derivation
+{lean}`TauCeti.HeisenbergFockSpace.annihilation B j h`. -/
 @[simp]
 theorem modeOperator_natCast_add_one_apply (j : ℕ) (h : H) (p : HeisenbergFockSpace R H) :
     modeOperator B ((j : ℤ) + 1) h p = annihilation B j h p := by
@@ -223,8 +234,8 @@ theorem modeOperator_one_of_nonneg {n : ℤ} (hn : 0 ≤ n) (h : H) :
   · simp
   · simp
 
-/-- The positive mode `h(j+1)` contracts the generator `k(-(i+1))|0⟩` to `(j+1) B(h, k)` when
-`i = j`, and kills it otherwise. -/
+/-- The positive mode $`h(j+1)` contracts the generator $`k(-(i+1))|0\rangle` to $`(j+1) B(h, k)`
+when $`i = j`, and kills it otherwise. -/
 theorem annihilation_ι_single (j i : ℕ) (h k : H) :
     annihilation B j h (ι R (ℕ →₀ H) (Finsupp.single i k)) =
       if i = j then algebraMap R (HeisenbergFockSpace R H) (((j : R) + 1) * B h k) else 0 := by
@@ -233,7 +244,8 @@ theorem annihilation_ι_single (j i : ℕ) (h k : H) :
   · rw [hij, Finsupp.single_eq_same]
   · rw [Finsupp.single_eq_of_ne (Ne.symm hij), map_zero, mul_zero, map_zero]
 
-/-- **The Fock vacuum computation.** For `m, n > 0`, `h(n) k(-m)|0⟩ = n B(h, k) δ_{n,m}|0⟩`. -/
+/-- *The Fock vacuum computation.* For $`m, n > 0`,
+$`h(n) k(-m)|0\rangle = n B(h, k) \delta_{n,m}|0\rangle`. -/
 theorem modeOperator_modeOperator_one (j i : ℕ) (h k : H) :
     modeOperator B ((j : ℤ) + 1) h (modeOperator B (-(i : ℤ) - 1) k 1) =
       if i = j then algebraMap R (HeisenbergFockSpace R H) (((j : R) + 1) * B h k) else 0 := by
@@ -249,8 +261,8 @@ private theorem annihilation_commute (j i : ℕ) (h k : H) :
   rw [← LieRing.of_associative_ring_bracket, ← Derivation.commutator_coe_linear_map, this,
     Derivation.coe_zero_linearMap]
 
-/-- The positive mode `h(j+1)` and the negative mode `k(-(i+1))` commute up to the scalar
-`(j+1) B(h, k) δ_{i,j}`. -/
+/-- The positive mode $`h(j+1)` and the negative mode $`k(-(i+1))` commute up to the scalar
+$`(j+1) B(h, k) \delta_{i,j}`. -/
 private theorem annihilation_commutator_mulLeft (j i : ℕ) (h k : H) :
     (annihilation B j h : Module.End R (HeisenbergFockSpace R H)) *
           LinearMap.mulLeft R (ι R (ℕ →₀ H) (Finsupp.single i k)) -
@@ -264,8 +276,8 @@ private theorem annihilation_commutator_mulLeft (j i : ℕ) (h k : H) :
   · ext p
     simp
 
-/-- **The Heisenberg relations** on the Fock space: for a symmetric form `B`,
-`[h(m), k(n)] = m B(h, k) δ_{m+n,0}`. -/
+/-- *The Heisenberg relations* on the Fock space: for a symmetric form {lean}`B`,
+$`[h(m), k(n)] = m B(h, k) \delta_{m+n,0}`. -/
 theorem modeOperator_commutator (hB : B.IsSymm) (m n : ℤ) (h k : H) :
     modeOperator B m h * modeOperator B n k - modeOperator B n k * modeOperator B m h =
       (if m + n = 0 then (m : R) * B h k else 0) • 1 := by
@@ -309,8 +321,8 @@ theorem modeOperator_commutator (hB : B.IsSymm) (m n : ℤ) (h k : H) :
     simp [mul_left_comm]
 
 variable {B} in
-/-- **Isometries intertwine the modes.** For an isometry `f : (H, B) → (H', B')`, the induced map
-of Fock spaces carries `h(n) p` to `(f h)(n) f(p)`. -/
+/-- *Isometries intertwine the modes.* For an isometry $`f : (H, B) \to (H', B')`, the induced map
+of Fock spaces carries $`h(n) p` to $`f(h)(n) f(p)`. -/
 theorem map_modeOperator {H' : Type*} [AddCommGroup H'] [Module R H']
     {B' : LinearMap.BilinForm R H'} (f : B →bᵢ B') (n : ℤ) (h : H) (p : HeisenbergFockSpace R H) :
     SymmetricAlgebra.map R (Finsupp.mapRange.linearMap f.toLinearMap) (modeOperator B n h p) =
@@ -328,7 +340,7 @@ theorem map_modeOperator {H' : Type*} [AddCommGroup H'] [Module R H']
     | add p q hp hq => simp [hp, hq]
   · simp [modeOperator_negSucc]
 
-/-- **The negative modes generate the Fock space from the vacuum**: a submodule containing the
+/-- *The negative modes generate the Fock space from the vacuum*: a submodule containing the
 vacuum and stable under every negative mode is the whole Fock space. -/
 theorem eq_top_of_one_mem (W : Submodule R (HeisenbergFockSpace R H)) (h1 : 1 ∈ W)
     (hW : ∀ n < 0, ∀ (h : H), ∀ p ∈ W, modeOperator B n h p ∈ W) : W = ⊤ := by
@@ -345,7 +357,7 @@ theorem eq_top_of_one_mem (W : Submodule R (HeisenbergFockSpace R H)) (h1 : 1 �
     | add a b ha hb => exact fun p hp ↦ by simpa [add_mul] using W.add_mem (ha p hp) (hb p hp)
   exact eq_top_iff.mpr fun p _ ↦ by simpa using hmul p 1 h1
 
-/-- **Smoothness of the Fock space**: every state is killed by all sufficiently high modes. -/
+/-- *Smoothness of the Fock space*: every state is killed by all sufficiently high modes. -/
 theorem exists_forall_modeOperator_eq_zero (p : HeisenbergFockSpace R H) :
     ∃ N : ℕ, ∀ n : ℤ, N < n → ∀ h : H, modeOperator B n h p = 0 := by
   suffices ∃ N : ℕ, ∀ j : ℕ, N ≤ j → ∀ h : H, annihilation B j h p = 0 by
@@ -372,17 +384,18 @@ theorem exists_forall_modeOperator_eq_zero (p : HeisenbergFockSpace R H) :
     exact ⟨max M N, fun j hj h ↦ by
       simp [hM j (le_of_max_le_left hj) h, hN j (le_of_max_le_right hj) h]⟩
 
-/-- The endomorphism `single j h ↦ (j+1) • single (j+1) h` of `ℕ →₀ H`, the action of `-d/dt` on
-the negative powers `t^{-(j+1)}`. -/
+/-- The endomorphism
+$`\operatorname{single}(j, h) \mapsto (j+1) \cdot \operatorname{single}(j+1, h)` of {lean}`ℕ →₀ H`,
+the action of $`-d/dt` on the negative powers $`t^{-(j+1)}`. -/
 private def translationShift : Module.End R (ℕ →₀ H) :=
   Finsupp.lsum R fun j ↦ ((j : R) + 1) • Finsupp.lsingle (j + 1)
 
-/-- The **translation** operator `T` of the Fock space: the derivation with
-`T h(-(j+1))|0⟩ = (j+1) h(-(j+2))|0⟩`. -/
+/-- The *translation* operator $`T` of the Fock space: the derivation with
+$`T h(-(j+1))|0\rangle = (j+1) h(-(j+2))|0\rangle`. -/
 def translation : Derivation R (HeisenbergFockSpace R H) (HeisenbergFockSpace R H) :=
   derivationOfEnd R (ℕ →₀ H) translationShift
 
-/-- `T h(-(j+1))|0⟩ = (j+1) h(-(j+2))|0⟩`. -/
+/-- $`T h(-(j+1))|0\rangle = (j+1) h(-(j+2))|0\rangle`. -/
 @[simp]
 theorem translation_ι_single (j : ℕ) (h : H) :
     translation (ι R (ℕ →₀ H) (Finsupp.single j h)) =
@@ -405,7 +418,7 @@ theorem iterate_translation_ι_single (n j : ℕ) (h : H) :
       rw [Nat.mul_comm, Nat.add_assoc, hindex]
 
 
-/-- **Translation covariance** of the modes: `[T, h(n)] = -n h(n-1)`. -/
+/-- *Translation covariance* of the modes: $`[T, h(n)] = -n h(n-1)`. -/
 theorem translation_commutator (n : ℤ) (h : H) :
     (translation (R := R) (H := H) : Module.End R (HeisenbergFockSpace R H)) *
           modeOperator B n h -
@@ -451,8 +464,8 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 variable {R H : Type*} [CommRing R] [HasUniqueDiv R] [LieRing H] [LieAlgebra R H]
   [IsLieAbelian H] (B : LinearMap.BilinForm R H) (hB : B.IsSymm)
 
-/-- The underlying linear map of the Fock representation: a pair `(u, z)` of a Laurent polynomial
-`u = ∑ₙ uₙ tⁿ` and a central coordinate `z` acts by `∑ₙ uₙ(n) + z`. -/
+/-- The underlying linear map of the Fock representation: a pair $`(u, z)` of a Laurent polynomial
+$`u = \sum_n u_n t^n` and a central coordinate $`z` acts by $`\sum_n u_n(n) + z`. -/
 private def fockAction : HeisenbergAlgebra B hB →ₗ[R] Module.End R (HeisenbergFockSpace R H) :=
   (Finsupp.lsum R (HeisenbergFockSpace.modeOperator B) ∘ₗ (toFinsupp R ℤ H).toLinearMap) ∘ₗ
       (ofTwoCocycle.proj (heisenbergCocycle B hB)).toLinearMap +
@@ -497,21 +510,21 @@ private theorem fockAction_lie (x y : HeisenbergAlgebra B hB) :
     · simp [F]
   simpa [F, sub_eq_zero] using congr($hF x y)
 
-/-- The **Fock representation** of the Heisenberg Lie algebra: the mode `h(n)` acts by
-`TauCeti.HeisenbergFockSpace.modeOperator B n h` and the central element `K` acts by `1`. -/
+/-- The *Fock representation* of the Heisenberg Lie algebra: the mode $`h(n)` acts by
+$`\operatorname{modeOperator}(B, n, h)` and the central element $`K` acts by $`1`. -/
 def fockRepresentation : HeisenbergAlgebra B hB →ₗ⁅R⁆ Module.End R (HeisenbergFockSpace R H) where
   __ := fockAction B hB
   map_lie' {x y} := by
     rw [LieRing.of_associative_ring_bracket]
     exact fockAction_lie B hB x y
 
-/-- The mode `h(n)` acts on the Fock space by the mode operator `h(n)`. -/
+/-- The mode $`h(n)` acts on the Fock space by the mode operator $`h(n)`. -/
 @[simp]
 theorem fockRepresentation_mode (n : ℤ) (h : H) :
     fockRepresentation B hB (mode B hB n h) = HeisenbergFockSpace.modeOperator B n h :=
   fockAction_mode B hB n h
 
-/-- The central element `K` acts on the Fock space by `1`. -/
+/-- The central element $`K` acts on the Fock space by $`1`. -/
 @[simp]
 theorem fockRepresentation_centralElement :
     fockRepresentation B hB (centralElement (heisenbergCocycle B hB)) = 1 :=

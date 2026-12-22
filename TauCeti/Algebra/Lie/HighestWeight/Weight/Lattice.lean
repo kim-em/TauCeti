@@ -10,46 +10,54 @@ public import TauCeti.Algebra.Lie.HighestWeight.Basic
 public import TauCeti.Algebra.Lie.Weights.WeightLattice
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.DotAction
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Vector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weyl vector and dominance through the coroot pairings
 
-Let `L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field `K` of
-characteristic zero, let `H` be a splitting Cartan subalgebra and let `b` be a base of its root
-system. `TauCeti/Algebra/Lie/Weights/WeightLattice.lean` builds the integral weight lattice
-`TauCeti.integralWeightLattice H` and the integer coroot pairings
-`TauCeti.coweightPairing lam i = ⟨lam, αᵢ^∨⟩`; this file adds what the highest-weight theory needs
-of them, namely the Weyl vector `ρ` of `b`, the integrality of the positive root cone and of the
-translates of a weight under the Weyl group, and the reading of dominance through those integers.
+Let $`L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field $`K` of
+characteristic zero, let $`H` be a splitting Cartan subalgebra and let $`b` be a base of its root
+system. {module}`TauCeti.Algebra.Lie.Weights.WeightLattice` builds the integral weight lattice
+{name}`TauCeti.integralWeightLattice` of $`H` and the integer coroot pairings
+$`\operatorname{coweightPairing}(lam, i) = \langle lam, \alpha_i^\vee \rangle`; this file adds what
+the highest-weight theory needs of them, namely the Weyl vector $`\rho` of $`b`, the integrality of
+the positive root cone and of the translates of a weight under the Weyl group, and the reading of
+dominance through those integers.
 
-The Weyl vector pairs to `1` with every simple coroot, so it is a dominant integral weight and in
-particular lies in the lattice. Dominance itself becomes an inequality *between integers*:
-`TauCeti.IsDominantIntegral b lam` says exactly that `lam` is integral and that every simple coroot
-pairing `⟨lam, αᵢ^∨⟩` is nonnegative. That reformulation is what makes the `ρ`-shift usable: the
-pairings of `lam + ρ` are those of `lam` raised by one, hence *strictly* positive. Over a field
-with no order none of this can be said about the values in `K` at all.
+The Weyl vector pairs to $`1` with every simple coroot, so it is a dominant integral weight and in
+particular lies in the lattice. Dominance itself becomes an inequality _between integers_:
+{name}`TauCeti.IsDominantIntegral` applied to $`b` and $`lam` says exactly that $`lam` is integral
+and that every simple coroot pairing $`\langle lam, \alpha_i^\vee \rangle` is nonnegative. That
+reformulation is what makes the $`\rho`-shift usable: the pairings of $`lam + \rho` are those of
+$`lam` raised by one, hence _strictly_ positive. Over a field with no order none of this can be said
+about the values in $`K` at all.
 
 ## Main results
 
-* `TauCeti.isDominantIntegral_weylVector` and `TauCeti.weylVector_mem_integralWeightLattice`: the
-  Weyl vector `ρ` is a dominant integral weight, and so lies in the integral weight lattice.
-* `TauCeti.coweightPairing_weylVector`: `⟨ρ, αᵢ^∨⟩ = 1` for a simple root `αᵢ`, as an integer,
-  and `TauCeti.coweightPairing_weylVector_ne_zero`: `⟨ρ, α^∨⟩ ≠ 0` for every root `α`.
-* `TauCeti.coweightPairing_add_weylVector`: the `ρ`-shift raises every simple coroot pairing by
-  one.
-* `TauCeti.isIntegralWeight_of_mem_posRootCone`: the positive root cone consists of integral
-  weights.
-* `TauCeti.IsIntegralWeight.weylGroup_smul` and `TauCeti.IsIntegralWeight.dotAction`: the Weyl
-  group preserves integral weights, through its linear action and through its dot action.
-* `TauCeti.isDominantIntegral_iff_isIntegralWeight_and_forall_coweightPairing_nonneg`: a weight
-  is dominant exactly when it is integral and its simple coroot pairings are nonnegative
+* {forward}`TauCeti.isDominantIntegral_weylVector` and
+  {forward}`TauCeti.weylVector_mem_integralWeightLattice`: the Weyl vector $`\rho` is a dominant
+  integral weight, and so lies in the integral weight lattice.
+* {forward}`TauCeti.coweightPairing_weylVector`: $`\langle \rho, \alpha_i^\vee \rangle = 1` for a
+  simple root $`\alpha_i`, as an integer, and {forward}`TauCeti.coweightPairing_weylVector_ne_zero`:
+  $`\langle \rho, \alpha^\vee \rangle \ne 0` for every root $`\alpha`.
+* {forward}`TauCeti.coweightPairing_add_weylVector`: the $`\rho`-shift raises every simple coroot
+  pairing by one.
+* {forward}`TauCeti.isIntegralWeight_of_mem_posRootCone`: the positive root cone consists of
+  integral weights.
+* {forward}`TauCeti.IsIntegralWeight.weylGroup_smul` and
+  {forward}`TauCeti.IsIntegralWeight.dotAction`: the Weyl group preserves integral weights, through
+  its linear action and through its dot action.
+* {forward}`TauCeti.isDominantIntegral_iff_isIntegralWeight_and_forall_coweightPairing_nonneg`: a
+  weight is dominant exactly when it is integral and its simple coroot pairings are nonnegative
   integers.
-* `TauCeti.IsDominantIntegral.coweightPairing_add_weylVector_pos`: the `ρ`-shift of a dominant
-  integral weight has *strictly* positive simple coroot pairings.
+* {forward}`TauCeti.IsDominantIntegral.coweightPairing_add_weylVector_pos`: the $`\rho`-shift of a
+  dominant integral weight has _strictly_ positive simple coroot pairings.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §13.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §13.2.
 -/
 
 public section
@@ -71,29 +79,30 @@ section WeylVector
 
 variable [Invertible (2 : K)]
 
-/-- **The Weyl vector is dominant integral**: it pairs to `1` with every simple coroot. -/
+/-- *The Weyl vector is dominant integral*: it pairs to $`1` with every simple coroot. -/
 theorem isDominantIntegral_weylVector :
     IsDominantIntegral b (weylVector (IsKilling.rootSystem H) b) :=
   isDominantIntegral_iff.mpr fun i hi =>
     ⟨1, by rw [← rootSystem_coroot'_apply, coroot'_weylVector (IsKilling.rootSystem H) b hi,
       Nat.cast_one]⟩
 
-/-- **The Weyl vector lies in the integral weight lattice.** Dominance gives its values on the
-simple coroots, and `TauCeti.IsDominantIntegral.isIntegralWeight` propagates integrality to all of
+/-- *The Weyl vector lies in the integral weight lattice.* Dominance gives its values on the simple
+coroots, and {name}`TauCeti.IsDominantIntegral.isIntegralWeight` propagates integrality to all of
 them. -/
 theorem weylVector_mem_integralWeightLattice :
     weylVector (IsKilling.rootSystem H) b ∈ integralWeightLattice H :=
   mem_integralWeightLattice_iff.mpr isDominantIntegral_weylVector.isIntegralWeight
 
-/-- **The Weyl vector pairs to one with every simple coroot**, `⟨ρ, αᵢ^∨⟩ = 1`, as an integer. -/
+/-- *The Weyl vector pairs to one with every simple coroot*,
+$`\langle \rho, \alpha_i^\vee \rangle = 1`, as an integer. -/
 @[simp]
 theorem coweightPairing_weylVector {i : H.root} (hi : i ∈ b.support) :
     coweightPairing (weylVector (IsKilling.rootSystem H) b) i = 1 :=
   coweightPairing_eq_of_apply_coroot_eq_intCast <| by
     rw [← rootSystem_coroot'_apply, coroot'_weylVector (IsKilling.rootSystem H) b hi, Int.cast_one]
 
-/-- **The Weyl vector pairs to a nonzero integer with every coroot**, simple or not: the pairing
-is the height of the coroot (`TauCeti.coroot'_weylVector_eq_height_flip`). These are the
+/-- *The Weyl vector pairs to a nonzero integer with every coroot*, simple or not: the pairing
+is the height of the coroot ({name}`TauCeti.coroot'_weylVector_eq_height_flip`). These are the
 denominators of the Weyl dimension formula. -/
 theorem coweightPairing_weylVector_ne_zero (i : H.root) :
     coweightPairing (weylVector (IsKilling.rootSystem H) b) i ≠ 0 := by
@@ -102,7 +111,7 @@ theorem coweightPairing_weylVector_ne_zero (i : H.root) :
     ← intCast_coweightPairing isDominantIntegral_weylVector.isIntegralWeight] at h
   exact_mod_cast h
 
-/-- **The `ρ`-shift raises every simple coroot pairing by one**, as an identity of integers. -/
+/-- *The $`\rho`-shift raises every simple coroot pairing by one*, as an identity of integers. -/
 @[simp]
 theorem coweightPairing_add_weylVector {lam : Dual K H} (hlam : IsIntegralWeight lam)
     {i : H.root} (hi : i ∈ b.support) :
@@ -115,7 +124,7 @@ end WeylVector
 
 /-! ### The positive root cone -/
 
-/-- **The positive root cone consists of integral weights.** -/
+/-- *The positive root cone consists of integral weights.* -/
 theorem isIntegralWeight_of_mem_posRootCone {u : Dual K H}
     (hu : u ∈ posRootCone (IsKilling.rootSystem H) b) : IsIntegralWeight u := by
   obtain ⟨f, rfl⟩ := (mem_posRootCone (IsKilling.rootSystem H) b).mp hu
@@ -124,7 +133,7 @@ theorem isIntegralWeight_of_mem_posRootCone {u : Dual K H}
 
 /-! ### The Weyl group and the dot action -/
 
-/-- **The Weyl group preserves integral weights.** A simple reflection moves an integral weight by
+/-- *The Weyl group preserves integral weights.* A simple reflection moves an integral weight by
 an integer multiple of a root, and the reflections generate the Weyl group. -/
 theorem IsIntegralWeight.weylGroup_smul {lam : Dual K H} (hlam : IsIntegralWeight lam)
     (w : (IsKilling.rootSystem H).weylGroup) : IsIntegralWeight (w • lam) := by
@@ -140,8 +149,9 @@ theorem IsIntegralWeight.weylGroup_smul {lam : Dual K H} (hlam : IsIntegralWeigh
     rw [← Submonoid.mk_mul_mk _ _ _ ha hc, mul_smul]
     exact iha (ihc hlam)
 
-/-- **The dot translates of an integral weight are integral**: `w·lam` is `w lam` minus a sum of
-roots (`TauCeti.dotAction_eq_smul_sub_sum`). -/
+/-- *The dot translates of an integral weight are integral*:
+{lean}`dotAction (IsKilling.rootSystem H) b w lam` is {lean}`w • lam` minus a sum of roots
+({name}`TauCeti.dotAction_eq_smul_sub_sum`). -/
 theorem IsIntegralWeight.dotAction {lam : Dual K H} (hlam : IsIntegralWeight lam)
     (w : (IsKilling.rootSystem H).weylGroup) :
     IsIntegralWeight (dotAction (IsKilling.rootSystem H) b w lam) := by
@@ -151,7 +161,7 @@ theorem IsIntegralWeight.dotAction {lam : Dual K H} (hlam : IsIntegralWeight lam
 
 /-! ### Dominance through the coroot pairings -/
 
-/-- **A dominant integral weight has nonnegative pairings against every positive coroot**, not
+/-- *A dominant integral weight has nonnegative pairings against every positive coroot*, not
 only the simple ones. -/
 theorem IsDominantIntegral.coweightPairing_nonneg_of_mem_posRoots {lam : Dual K H}
     (hlam : IsDominantIntegral b lam) {i : H.root}
@@ -160,7 +170,7 @@ theorem IsDominantIntegral.coweightPairing_nonneg_of_mem_posRoots {lam : Dual K 
   rw [coweightPairing_eq_of_apply_coroot_eq_intCast (n := (n : ℤ)) (by rw [hn, Int.cast_natCast])]
   exact Int.natCast_nonneg n
 
-/-- **A dominant integral weight has nonnegative simple coroot pairings**, a simple root being
+/-- *A dominant integral weight has nonnegative simple coroot pairings*, a simple root being
 positive. -/
 theorem IsDominantIntegral.coweightPairing_nonneg {lam : Dual K H}
     (hlam : IsDominantIntegral b lam) {i : H.root} (hi : i ∈ b.support) :
@@ -168,8 +178,8 @@ theorem IsDominantIntegral.coweightPairing_nonneg {lam : Dual K H}
   hlam.coweightPairing_nonneg_of_mem_posRoots
     (support_subset_posRoots (IsKilling.rootSystem H) b hi)
 
-/-- **Dominance is integrality together with nonnegativity of the simple coroot pairings.** The
-dominance condition of `TauCeti.IsDominantIntegral` is exactly an inequality between integers,
+/-- *Dominance is integrality together with nonnegativity of the simple coroot pairings.* The
+dominance condition of {name}`TauCeti.IsDominantIntegral` is exactly an inequality between integers,
 dominance supplying the integrality that makes those integers meaningful. -/
 theorem isDominantIntegral_iff_isIntegralWeight_and_forall_coweightPairing_nonneg {lam : Dual K H} :
     IsDominantIntegral b lam ↔
@@ -179,9 +189,9 @@ theorem isDominantIntegral_iff_isIntegralWeight_and_forall_coweightPairing_nonne
   rw [← intCast_coweightPairing h.1 i]
   exact_mod_cast (Int.toNat_of_nonneg (h.2 i hi)).symm
 
-/-- **The `ρ`-shift of a dominant integral weight is strictly dominant.** This is the role of `ρ`
-in the highest-weight theory, and it is an inequality between integers: over a field with no order
-it cannot be stated about the values in `K` at all. -/
+/-- *The $`\rho`-shift of a dominant integral weight is strictly dominant.* This is the role of
+$`\rho` in the highest-weight theory, and it is an inequality between integers: over a field with no
+order it cannot be stated about the values in {lean}`K` at all. -/
 theorem IsDominantIntegral.coweightPairing_add_weylVector_pos [Invertible (2 : K)] {lam : Dual K H}
     (hlam : IsDominantIntegral b lam) {i : H.root} (hi : i ∈ b.support) :
     0 < coweightPairing (lam + weylVector (IsKilling.rootSystem H) b) i := by

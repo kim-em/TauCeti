@@ -14,67 +14,72 @@ import TauCeti.Algebra.Lie.Matrix.IntegralCast
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Relations
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Rigidity
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Torus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral toral closure of the short-root type-G2 representation
 
-This file feeds the explicit seven-dimensional representation of type `G₂`, its admissible
+This file feeds the explicit seven-dimensional representation of type $`G_2`, its admissible
 coordinate lattice, and its weights, the six short roots and zero, into the Kostant toral-closure
-construction. The result is an affine group scheme over `ℤ`, explicitly cut out inside `GL₇` by
-the largest Hopf ideal killed by all represented simple-root and weight-torus coordinate maps.
-Because the short roots generate the root lattice of `G₂`, which is its weight lattice, the
-weights of this module span the full character lattice, and the weight torus is a closed rank-two
-split torus in the integral toral closure.
+construction. The result is an affine group scheme over $`\mathbb{Z}`, explicitly cut out inside
+$`\operatorname{GL}_7` by the largest Hopf ideal killed by all represented simple-root and
+weight-torus coordinate maps. Because the short roots generate the root lattice of $`G_2`, which is
+its weight lattice, the weights of this module span the full character lattice, and the weight torus
+is a closed rank-two split torus in the integral toral closure.
 
 The construction exposes the positive and negative numbered simple root subgroups, the closed
 weight torus, matrix-valued points over every commutative ring, and the scheme-level pinning
 equation. The two short-root generators are cube-zero and their subgroup matrices are quadratic,
-`x(t) = 1 + t X + t² Y`; the two long-root subgroup matrices are linear. Every ingredient is
+$`x(t) = 1 + t X + t^2 Y`; the two long-root subgroup matrices are linear. Every ingredient is
 explicit data from
-`TauCeti.Algebra.Lie.G2.ShortRoot.AdmissibleLattice`; no group scheme is selected from an
+{module}`TauCeti.Algebra.Lie.G2.ShortRoot.AdmissibleLattice`; no group scheme is selected from an
 existence theorem.
 
 Nothing here asserts reductivity, identifies the root datum of the integral toral closure, or
 constructs root subgroups for nonsimple roots. In particular this construction is not identified
-with the pinned simply connected group scheme of type `G₂`, and constructions on it transfer to
+with the pinned simply connected group scheme of type $`G_2`, and constructions on it transfer to
 that scheme only along such an identification. It is also distinct from the designated
 characteristic-three carrier generated over the prime field; no identification with a base change
 of this integral toral closure is claimed.
 
 ## Main definitions
 
-* `TauCeti.G2ShortRoot.IntegralToralClosure.groupScheme`: the short-root integral toral closure
-  in `GL₇`.
-* `TauCeti.G2ShortRoot.IntegralToralClosure.rootSubgroup`: its four numbered simple root
+* {forward}`TauCeti.G2ShortRoot.IntegralToralClosure.groupScheme`: the short-root integral toral
+  closure in $`\operatorname{GL}_7`.
+* {forward}`TauCeti.G2ShortRoot.IntegralToralClosure.rootSubgroup`: its four numbered simple root
   subgroups.
-* `TauCeti.G2ShortRoot.IntegralToralClosure.weightTorus`: its rank-two split weight torus.
-* `TauCeti.G2ShortRoot.IntegralToralClosure.points`: its matrix-valued points over a commutative
-  ring.
+* {forward}`TauCeti.G2ShortRoot.IntegralToralClosure.weightTorus`: its rank-two split weight torus.
+* {forward}`TauCeti.G2ShortRoot.IntegralToralClosure.points`: its matrix-valued points over a
+  commutative ring.
 
 ## Main results
 
-* `TauCeti.G2ShortRoot.IntegralToralClosure.isClosedImmersion_rootSubgroup`: each numbered root
-  subgroup is a closed copy of the additive group.
-* `TauCeti.G2ShortRoot.IntegralToralClosure.isClosedImmersion_weightTorus`: the weights make the
-  split torus a closed subgroup of the integral toral closure.
-* `TauCeti.G2ShortRoot.IntegralToralClosure.coe_rootSubgroupPoints`: the numbered simple-root
-  matrices `1 + t X + t² Y` in the weight basis, written out one index at a time in
-  `TauCeti.G2ShortRoot.IntegralToralClosure.coe_rootSubgroupPoints_inl_zero` and its three siblings.
-* `TauCeti.G2ShortRoot.IntegralToralClosure.coe_weightTorusPoints_eq_diagonal`: a point of the
-  split weight torus is the diagonal matrix of the weight characters at that point.
-* `TauCeti.G2ShortRoot.IntegralToralClosure.weightTorus_conj_rootSubgroup`: the scheme-level
-  pinning equation.
-* `TauCeti.G2ShortRoot.IntegralToralClosure.weightTorusPoints_conj_rootSubgroupPoints`: the same
-  equation on matrix-valued points.
+* {forward}`TauCeti.G2ShortRoot.IntegralToralClosure.isClosedImmersion_rootSubgroup`: each numbered
+  root subgroup is a closed copy of the additive group.
+* {forward}`TauCeti.G2ShortRoot.IntegralToralClosure.isClosedImmersion_weightTorus`: the weights
+  make the split torus a closed subgroup of the integral toral closure.
+* {forward}`TauCeti.G2ShortRoot.IntegralToralClosure.coe_rootSubgroupPoints`: the numbered
+  simple-root matrices $`1 + t X + t^2 Y` in the weight basis, written out one index at a time in
+  {forward}`TauCeti.G2ShortRoot.IntegralToralClosure.coe_rootSubgroupPoints_inl_zero` and its three
+  siblings.
+* {forward}`TauCeti.G2ShortRoot.IntegralToralClosure.coe_weightTorusPoints_eq_diagonal`: a point of
+  the split weight torus is the diagonal matrix of the weight characters at that point.
+* {forward}`TauCeti.G2ShortRoot.IntegralToralClosure.weightTorus_conj_rootSubgroup`: the
+  scheme-level pinning equation.
+* {forward}`TauCeti.G2ShortRoot.IntegralToralClosure.weightTorusPoints_conj_rootSubgroupPoints`: the
+  same equation on matrix-valued points.
 
 ## References
 
-The Kostant toral-closure construction is motivated by the Chevalley--Demazure construction on
-the seven-dimensional module; see J. E. Humphreys, *Linear Algebraic Groups*, §26, and R. W.
-Carter, *Simple Groups of Lie Type*, §§4.4 and 7.1. The representation and weight conventions
-follow N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IX, and J. C. Jantzen,
-*Representations of Algebraic Groups*, II.2. The formal carrier interface follows
-`TauCeti.Algebra.Lie.F4.ShortRoot.Carrier` and `TauCeti.Algebra.Lie.E7.Minuscule.Carrier`.
+The Kostant toral-closure construction is motivated by the Chevalley--Demazure construction on the
+seven-dimensional module; see J. E. Humphreys, _Linear Algebraic Groups_, §26, and R. W. Carter,
+_Simple Groups of Lie Type_, §§4.4 and 7.1. The representation and weight conventions follow N.
+Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IX, and J. C. Jantzen,
+_Representations of Algebraic Groups_, II.2. The formal carrier interface follows
+{module -checked}`TauCeti.Algebra.Lie.F4.ShortRoot.Carrier` and
+{module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Carrier`.
 -/
 
 public section
@@ -115,8 +120,8 @@ theorem rep_kostantForm_mem_lattice
 /-! ## Root characters and the unit root steps -/
 
 /-- The Cartan generators act on the numbered simple root generators through their root
-characters: the character of the `i`-th raising generator is the `i`-th row of the Bourbaki
-Cartan matrix of type `G₂`, and that of the `i`-th lowering generator is its negative. -/
+characters: the character of the $`i`-th raising generator is the $`i`-th row of the Bourbaki
+Cartan matrix of type $`G_2`, and that of the $`i`-th lowering generator is its negative. -/
 theorem lie_cartanGenerator_rootGenerator (k : Fin 2 ⊕ Fin 2) (j : Fin 2) :
     ⁅cartanGen j, rootGen k⁆ = ((rootWeight k j : ℤ) : ℚ) • rootGen k := by
   cases k with
@@ -249,7 +254,7 @@ namespace IntegralToralClosure
 
 /-! ## The integral toral closure -/
 
-/-- The Hopf ideal cutting out the integral toral closure inside `GL₇`. -/
+/-- The Hopf ideal cutting out the integral toral closure inside $`\operatorname{GL}_7`. -/
 noncomputable def definingIdeal :
     HopfIdeal ℤ (TauCeti.GeneralLinear.coordinateHopfAlgebra ℤ 7) :=
   TauCeti.UniversalEnvelopingAlgebra.kostantToralDefiningIdeal rootGen cartanGen rep
@@ -279,8 +284,9 @@ theorem le_definingIdeal_iff
   rw [definingIdeal,
     TauCeti.UniversalEnvelopingAlgebra.le_kostantToralDefiningIdeal_iff]
 
-/-- The integral toral closure: the smallest closed subgroup scheme of `GL₇` containing the
-represented simple root subgroups and the weight torus of the seven-dimensional module. -/
+/-- The integral toral closure: the smallest closed subgroup scheme of $`\operatorname{GL}_7`
+containing the represented simple root subgroups and the weight torus of the seven-dimensional
+module. -/
 noncomputable abbrev groupScheme : Grp (Over (Spec (CommRingCat.of ℤ))) :=
   TauCeti.UniversalEnvelopingAlgebra.kostantToralGroupScheme rootGen cartanGen rep
     lattice.toAddSubgroup rep_kostantForm_mem_lattice
@@ -292,7 +298,7 @@ theorem groupScheme_def :
       (TauCeti.GeneralLinear.coordinateHopfAlgebra ℤ 7) definingIdeal := by
   rw [groupScheme, definingIdeal]
 
-/-- The canonical inclusion of the integral toral closure into `GL₇`. -/
+/-- The canonical inclusion of the integral toral closure into $`\operatorname{GL}_7`. -/
 noncomputable def carrierι : groupScheme ⟶ TauCeti.GeneralLinear.groupScheme ℤ 7 :=
   TauCeti.UniversalEnvelopingAlgebra.kostantToralGroupSchemeι rootGen cartanGen rep
     lattice.toAddSubgroup rep_kostantForm_mem_lattice
@@ -306,7 +312,7 @@ theorem carrierι_def :
       isNilpotent_rep_serreRootGenerator latticeBasis weight := by
   rw [carrierι]
 
-/-- The integral toral closure is a closed subgroup scheme of `GL₇`. -/
+/-- The integral toral closure is a closed subgroup scheme of $`\operatorname{GL}_7`. -/
 instance isClosedImmersion_carrierι : IsClosedImmersion carrierι.hom.hom.left := by
   rw [carrierι]
   exact TauCeti.UniversalEnvelopingAlgebra.isClosedImmersion_kostantToralGroupSchemeι
@@ -330,8 +336,8 @@ theorem rootSubgroup_def (k : Fin 2 ⊕ Fin 2) :
         isNilpotent_rep_serreRootGenerator latticeBasis weight k := by
   rw [rootSubgroup]
 
-/-- Including a numbered root subgroup into `GL₇` recovers its represented Kostant root
-subgroup. -/
+/-- Including a numbered root subgroup into $`\operatorname{GL}_7` recovers its represented Kostant
+root subgroup. -/
 @[simp]
 theorem rootSubgroup_comp_carrierι (k : Fin 2 ⊕ Fin 2) :
     rootSubgroup k ≫ carrierι =
@@ -358,7 +364,8 @@ theorem weightTorus_def :
         isNilpotent_rep_serreRootGenerator latticeBasis weight := by
   rw [weightTorus]
 
-/-- Including the split weight torus into `GL₇` recovers the diagonal torus of the weights. -/
+/-- Including the split weight torus into $`\operatorname{GL}_7` recovers the diagonal torus of the
+weights. -/
 @[simp]
 theorem weightTorus_comp_carrierι :
     weightTorus ≫ carrierι = TauCeti.GeneralLinear.weightTorus (R := ℤ) weight := by
@@ -432,7 +439,8 @@ theorem coe_rootSubgroupPoints_eq_kostantRootSubgroupMatrix (k : Fin 2 ⊕ Fin 2
         ((AdditiveGroup.gaPointsMulEquiv (R := ℤ) (A := A)).symm u) :=
   TauCeti.UniversalEnvelopingAlgebra.coe_kostantToralRootSubgroupPoints _ _ _ _ _ _ _ _ k A u
 
-/-- The rank-one word `x_{-αⱼ}(1) x_{αⱼ}(-1) x_{-αⱼ}(1)` in the integral toral closure. -/
+/-- The rank-one word $`x_{-\alpha_j}(1) x_{\alpha_j}(-1) x_{-\alpha_j}(1)` in the integral toral
+closure. -/
 noncomputable def rankOneWordPoints (j : Fin 2) (A : Type v) [CommRing A] : points A :=
   rootSubgroupPoints (.inr j) A (Multiplicative.ofAdd 1) *
     rootSubgroupPoints (.inl j) A (Multiplicative.ofAdd (-1)) *
@@ -454,8 +462,8 @@ private theorem nilpotencyClass_rep_rootGenerator_le_three (k : Fin 2 ⊕ Fin 2)
     nilpotencyClass (rep (_root_.UniversalEnvelopingAlgebra.ι ℚ (rootGen k))) ≤ 3 := by
   exact nilpotencyClass_le_of_pow_eq_zero (pow_three_rep_serreRootGenerator_eq_zero k)
 
-/-- **A numbered simple-root point is `1 + t X + t² Y`** in the weight basis, for `X` the
-integral matrix of the generator and `Y` that of its divided square; `Y` vanishes at the two
+/-- *A numbered simple-root point is $`1 + t X + t^2 Y`* in the weight basis, for $`X` the
+integral matrix of the generator and $`Y` that of its divided square; $`Y` vanishes at the two
 long-root indices. -/
 @[simp]
 theorem coe_rootSubgroupPoints (k : Fin 2 ⊕ Fin 2) (A : Type v) [CommRing A]
@@ -490,7 +498,7 @@ theorem coe_weightTorusPoints (A : Type v) [CommRing A] (s : Fin 2 → Aˣ) :
         lattice.toAddSubgroup latticeBasis weight s :=
   TauCeti.UniversalEnvelopingAlgebra.coe_kostantToralWeightTorusPoints _ _ _ _ _ _ _ _ A s
 
-/-- The short positive simple-root point `x_{α₁}(t)`, written out. -/
+/-- The short positive simple-root point $`x_{\alpha_1}(t)`, written out. -/
 theorem coe_rootSubgroupPoints_inl_zero (A : Type v) [CommRing A] (t : A) :
     ((rootSubgroupPoints (.inl 0) A (Multiplicative.ofAdd t) :
         _root_.Matrix.GeneralLinearGroup (Fin 7) A) : Matrix (Fin 7) (Fin 7) A) =
@@ -505,7 +513,7 @@ theorem coe_rootSubgroupPoints_inl_zero (A : Type v) [CommRing A] (t : A) :
   ext i j
   fin_cases i <;> fin_cases j <;> simp [raisingMatrix, Matrix.single, mul_comm]
 
-/-- The long positive simple-root point `x_{α₂}(t)`, written out. -/
+/-- The long positive simple-root point $`x_{\alpha_2}(t)`, written out. -/
 theorem coe_rootSubgroupPoints_inl_one (A : Type v) [CommRing A] (t : A) :
     ((rootSubgroupPoints (.inl 1) A (Multiplicative.ofAdd t) :
         _root_.Matrix.GeneralLinearGroup (Fin 7) A) : Matrix (Fin 7) (Fin 7) A) =
@@ -520,7 +528,7 @@ theorem coe_rootSubgroupPoints_inl_one (A : Type v) [CommRing A] (t : A) :
   ext i j
   fin_cases i <;> fin_cases j <;> simp [raisingMatrix]
 
-/-- The short negative simple-root point `x_{-α₁}(t)`, written out. -/
+/-- The short negative simple-root point $`x_{-\alpha_1}(t)`, written out. -/
 theorem coe_rootSubgroupPoints_inr_zero (A : Type v) [CommRing A] (t : A) :
     ((rootSubgroupPoints (.inr 0) A (Multiplicative.ofAdd t) :
         _root_.Matrix.GeneralLinearGroup (Fin 7) A) : Matrix (Fin 7) (Fin 7) A) =
@@ -535,7 +543,7 @@ theorem coe_rootSubgroupPoints_inr_zero (A : Type v) [CommRing A] (t : A) :
   ext i j
   fin_cases i <;> fin_cases j <;> simp [loweringMatrix, Matrix.single, mul_comm]
 
-/-- The long negative simple-root point `x_{-α₂}(t)`, written out. -/
+/-- The long negative simple-root point $`x_{-\alpha_2}(t)`, written out. -/
 theorem coe_rootSubgroupPoints_inr_one (A : Type v) [CommRing A] (t : A) :
     ((rootSubgroupPoints (.inr 1) A (Multiplicative.ofAdd t) :
         _root_.Matrix.GeneralLinearGroup (Fin 7) A) : Matrix (Fin 7) (Fin 7) A) =
@@ -597,7 +605,7 @@ instance isClosedImmersion_weightTorus : IsClosedImmersion weightTorus.hom.hom.l
     _ _ _ _ _ _ _ _ span_range_weight_eq_top
 
 /-- The scheme-level pinning equation: conjugation by the weight torus acts on each numbered
-simple root subgroup through the corresponding type-`G₂` root character. -/
+simple root subgroup through the corresponding type-$`G_2` root character. -/
 -- Not `@[simp]`: `simp` does not match its left-hand side, even with the lemma alone; use `rw`.
 theorem weightTorus_conj_rootSubgroup (k : Fin 2 ⊕ Fin 2)
     (A : Type) [CommRing A]
@@ -619,9 +627,9 @@ theorem weightTorus_conj_rootSubgroup (k : Fin 2 ⊕ Fin 2)
     _ _ _ _ _ _ _ isCartanWeightVector_latticeBasis
     isNilpotent_rep_serreRootGenerator A (lie_cartanGenerator_rootGenerator k) s u
 
-/-- The pinning equation on matrix-valued points: conjugation by a point `s` of the weight torus
-rescales the parameter of each numbered simple root subgroup by the corresponding type-`G₂` root
-character evaluated at `s`. -/
+/-- The pinning equation on matrix-valued points: conjugation by a point {lean}`s` of the weight
+torus rescales the parameter of each numbered simple root subgroup by the corresponding type-$`G_2`
+root character evaluated at {lean}`s`. -/
 @[simp]
 theorem weightTorusPoints_conj_rootSubgroupPoints (k : Fin 2 ⊕ Fin 2) (A : Type v) [CommRing A]
     (s : Fin 2 → Aˣ) (u : Multiplicative A) :

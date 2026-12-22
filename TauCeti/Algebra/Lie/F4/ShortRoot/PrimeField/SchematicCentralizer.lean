@@ -9,10 +9,12 @@ public import TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.WeightTorus
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Centralizer.Functorial
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Centralizer
 
+set_option doc.verso true
+
 /-!
 # Schematic weight blocks in the short-root F₄ torus centralizer
 
-Over every commutative `𝔽₂`-algebra, schematic centralization of the short-root carrier's
+Over every commutative $`\mathbb{F}_2`-algebra, schematic centralization of the short-root carrier's
 weight torus is equivalent to the vanishing of matrix entries between distinct integral
 weights. Testing the universal torus point separates those weights even over finite fields
 and nonreduced value algebras, where rational torus points alone need not separate them.
@@ -25,11 +27,11 @@ no identification with an independently pinned group is asserted.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §§16 and 26.
-* J. S. Milne, *Algebraic Groups* (2017), §21.1.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§16 and 26.
+* J. S. Milne, _Algebraic Groups_ (2017), §21.1.
 * The closed-immersion transport follows
-  `TauCeti.Algebra.Lie.E7.Minuscule.Generated.TorusCentralizer`; the weight-block argument
-  uses `TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Centralizer`.
+  {module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Generated.TorusCentralizer`; the weight-block
+  argument uses {module}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Centralizer`.
 -/
 
 public section

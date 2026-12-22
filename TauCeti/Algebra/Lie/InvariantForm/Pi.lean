@@ -9,22 +9,25 @@ public import TauCeti.Algebra.Lie.InvariantForm.Basic
 public import TauCeti.Algebra.Lie.Pi.Basic
 public import TauCeti.Algebra.Lie.BaseChange.Perfect
 import TauCeti.LinearAlgebra.BilinearForm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant forms on finite products of perfect Lie algebras
 
 An invariant bilinear form pairs distinct perfect factors to zero. Consequently an invariant
-symmetric form on a finite product of perfect Lie algebras is uniquely the sum of the pullbacks
-of its restrictions to the factors. `TauCeti.LieModule.invariantFormsPiEquiv` packages this as a
-linear equivalence, with forward and inverse evaluation formulas and a dimension formula.
-This describes the independent level parameters for semisimple current algebras.
+symmetric form on a finite product of perfect Lie algebras is uniquely the sum of the pullbacks of
+its restrictions to the factors. {forward}`TauCeti.LieModule.invariantFormsPiEquiv` packages this as
+a linear equivalence, with forward and inverse evaluation formulas and a dimension formula. This
+describes the independent level parameters for semisimple current algebras.
 
 The orthogonality argument uses only perfectness, not nondegeneracy of the form, characteristic
 zero, or simplicity of the factors.
 
 ## References
 
-* V. G. Kac, *Infinite-Dimensional Lie Algebras*, Chapter 7, for invariant forms and levels
+* V. G. Kac, _Infinite-Dimensional Lie Algebras_, Chapter 7, for invariant forms and levels
   on semisimple current algebras.
 -/
 

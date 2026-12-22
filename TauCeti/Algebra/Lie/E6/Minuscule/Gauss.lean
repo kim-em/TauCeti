@@ -9,13 +9,15 @@ public import TauCeti.Algebra.Lie.E6.Minuscule.GroupScheme
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Opposite-root Gauss factorization in the E₆ minuscule carrier
 
-At each numbered simple root, collect a positive root point followed by a negative root point
-into negative-root, coroot, and positive-root factors. Only `1 + a * b` must be a unit;
-the root parameters themselves need not be units. The coroot is evaluated through the existing
-weight torus in fundamental-weight coordinates, so its value is `Pi.mulSingle i u`.
+At each numbered simple root, collect a positive root point followed by a negative root point into
+negative-root, coroot, and positive-root factors. Only $`1 + a \cdot b` must be a unit; the root
+parameters themselves need not be units. The coroot is evaluated through the existing weight torus
+in fundamental-weight coordinates, so its value is {name}`Pi.mulSingle` applied to $`i` and $`u`.
 The reverse multiplication order uses the inverse coroot value.
 
 The identities hold over every commutative ring, including nonreduced rings and rings of bad
@@ -24,11 +26,12 @@ identification with the pinned simply connected group scheme.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §6.
-* R. W. Carter, *Simple Groups of Lie Type*, §6.1.
-* The formal construction uses `TauCeti.E6Minuscule.rootSubgroupPoints`, its minuscule matrix
-  formulas, and `TauCeti.MinusculeWeightTable.raisingMatrix_map_col` and
-  `loweringMatrix_map_col` for the sparse action on weight vectors.
+* R. Steinberg, _Lectures on Chevalley Groups_, §6.
+* R. W. Carter, _Simple Groups of Lie Type_, §6.1.
+* The formal construction uses {name}`TauCeti.E6Minuscule.rootSubgroupPoints`, its minuscule matrix
+  formulas, and {name}`TauCeti.MinusculeWeightTable.raisingMatrix_map_col` and
+  {name (full := TauCeti.MinusculeWeightTable.loweringMatrix_map_col)}`loweringMatrix_map_col` for
+  the sparse action on weight vectors.
 -/
 
 public section
@@ -87,8 +90,8 @@ private theorem coroot_mulVec_single (i : Fin 6) (u : Aˣ) (c : A) (a : Fin 27) 
   · simp [Matrix.mulVec_single, h]
 
 /-- The opposite-simple-root Gauss relation in the E₆ minuscule carrier. In fundamental-weight
-coordinates `Pi.mulSingle i u` is the value of the numbered simple coroot. No invertibility of
-`a` or `b` is required. -/
+coordinates {name}`Pi.mulSingle` applied to $`i` and $`u` is the value of the numbered simple
+coroot. No invertibility of {lean}`a` or {lean}`b` is required. -/
 theorem rootSubgroupPoints_inl_mul_inr (i : Fin 6) (a b : A) (u : Aˣ)
     (hu : (u : A) = 1 + a * b) :
     rootSubgroupPoints (.inl i) A (.ofAdd a) *
@@ -132,7 +135,7 @@ theorem rootSubgroupPoints_inl_mul_inr (i : Fin 6) (a b : A) (u : Aˣ)
       first | ring1 | linear_combination -hinv
 
 /-- The reverse opposite-simple-root Gauss relation. The middle factor is the inverse
-simple-coroot value, while the two root parameters are divided by `1 + a * b`. -/
+simple-coroot value, while the two root parameters are divided by $`1 + a \cdot b`. -/
 theorem rootSubgroupPoints_inr_mul_inl (i : Fin 6) (a b : A) (u : Aˣ)
     (hu : (u : A) = 1 + a * b) :
     rootSubgroupPoints (.inr i) A (.ofAdd a) *

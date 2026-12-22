@@ -14,56 +14,61 @@ import TauCeti.Algebra.Coalgebra.Subcomodule.Corestrict
 import TauCeti.Algebra.Lie.D4.Tripled.Levi
 import TauCeti.Algebra.Lie.Presentation.MinusculeWeightTable.Raising
 import TauCeti.Data.List.Involutive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard representation of the tripled type-D4 carrier
 
-The tripled type-`D₄` carrier is a closed subgroup of `GL₂₄`, constructed from the direct sum
-of the vector and two half-spin eight-dimensional representations. After base change to a
-commutative ring `R`, its standard representation is the corestriction of the standard
-`O(GL₂₄)`-comodule along the quotient coordinate morphism.
+The tripled type-$`D_4` carrier is a closed subgroup of $`\operatorname{GL}_{24}`, constructed from
+the direct sum of the vector and two half-spin eight-dimensional representations. After base change
+to a commutative ring $`R`, its standard representation is the corestriction of the standard
+$`O(\operatorname{GL}_{24})`-comodule along the quotient coordinate morphism.
 
 This file proves that the resulting representation is faithful over every commutative ring. It
 also identifies the action of an algebra-valued point with multiplication by its ambient
-`24 × 24` matrix and deduces that subcomodules are stable under the concrete carrier points.
+$`24 \times 24` matrix and deduces that subcomodules are stable under the concrete carrier points.
 
-The tripled representation is designed to have three eight-dimensional constituents, and it is
-not simple. Instead, every union of the summands `V(ϖ₁)`, `V(ϖ₃)` and `V(ϖ₄)` spans a subcomodule
-over every commutative ring, because the carrier lies in the block-diagonal subgroup of the
-summands. Over a field the representation is completely reducible. Restriction to the weight
-torus separates the twenty-four distinct weight lines, so a subcomodule is spanned by the
-coordinate vectors it contains. The positive and negative simple-root points move a coordinate
-vector to that of each reflected weight, and the simple reflections act transitively on each
-summand. Hence every subcomodule is the span of a union of summands, and the remaining summands
-span a complement. The criterion
-`TauCeti.D4Tripled.isCompletelyReducible_of_tripledWeights_of_rootSubgroupPoints` uses only the
-torus weights, numbered root actions, and absence of coefficients between summands; it applies
-also to the subgroup generated directly over the coefficient field.
+The tripled representation is designed to have three eight-dimensional constituents, and it is not
+simple. Instead, every union of the summands $`V(\varpi_1)`, $`V(\varpi_3)` and $`V(\varpi_4)` spans
+a subcomodule over every commutative ring, because the carrier lies in the block-diagonal subgroup
+of the summands. Over a field the representation is completely reducible. Restriction to the weight
+torus separates the twenty-four distinct weight lines, so a subcomodule is spanned by the coordinate
+vectors it contains. The positive and negative simple-root points move a coordinate vector to that
+of each reflected weight, and the simple reflections act transitively on each summand. Hence every
+subcomodule is the span of a union of summands, and the remaining summands span a complement. The
+criterion {forward}`TauCeti.D4Tripled.isCompletelyReducible_of_tripledWeights_of_rootSubgroupPoints`
+uses only the torus weights, numbered root actions, and absence of coefficients between summands; it
+applies also to the subgroup generated directly over the coefficient field.
 
 ## Main declarations
 
-* `TauCeti.D4Tripled.standardComodule`: the standard comodule on `R²⁴`.
-* `TauCeti.D4Tripled.isFaithful_standardComodule`: faithfulness of the standard comodule.
-* `TauCeti.D4Tripled.piScalarRight_comp_endOfPoint`: algebra-valued points act through their
-  ambient matrices.
-* `TauCeti.D4Tripled.points_mulVec_mem`: invariant submodules are stable under concrete carrier
-  points.
-* `TauCeti.D4Tripled.summandSubcomodule`: the subcomodule spanned by a union of summands.
-* `TauCeti.D4Tripled.torusCorestrict_eq_ofWeights`: the weight decomposition under the weight
-  torus, over every commutative ring.
-* `TauCeti.D4Tripled.isCompletelyReducible_standardComodule`: complete reducibility over a field.
+* {forward}`TauCeti.D4Tripled.standardComodule`: the standard comodule on $`R^{24}`.
+* {forward}`TauCeti.D4Tripled.isFaithful_standardComodule`: faithfulness of the standard comodule.
+* {forward}`TauCeti.D4Tripled.piScalarRight_comp_endOfPoint`: algebra-valued points act through
+  their ambient matrices.
+* {forward}`TauCeti.D4Tripled.points_mulVec_mem`: invariant submodules are stable under concrete
+  carrier points.
+* {forward}`TauCeti.D4Tripled.summandSubcomodule`: the subcomodule spanned by a union of summands.
+* {forward}`TauCeti.D4Tripled.torusCorestrict_eq_ofWeights`: the weight decomposition under the
+  weight torus, over every commutative ring.
+* {forward}`TauCeti.D4Tripled.isCompletelyReducible_standardComodule`: complete reducibility over a
+  field.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §26.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2 and II.2.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IV.
+* J. E. Humphreys, _Linear Algebraic Groups_, §26.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2 and II.2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IV.
 
 The corestriction and point-action interface follows
-`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.StandardComodule`; the organization is adapted from
-`TauCeti.Algebra.Lie.E7.Minuscule.StandardComodule`. The weight-line and reflection steps follow
-the simplicity proof in `TauCeti.Algebra.Lie.E6.Minuscule.StandardComodule`, and the complement
-construction follows `TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Levi.StandardComodule`.
+{module}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.StandardComodule`; the organization is adapted
+from {module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.StandardComodule`. The weight-line and
+reflection steps follow the simplicity proof in
+{module -checked}`TauCeti.Algebra.Lie.E6.Minuscule.StandardComodule`, and the complement
+construction follows
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Levi.StandardComodule`.
 -/
 
 public section
@@ -78,7 +83,7 @@ universe u
 
 variable (R : Type u) [CommRing R]
 
-/-- The standard right comodule of the specialized tripled type-`D₄` carrier. -/
+/-- The standard right comodule of the specialized tripled type-$`D_4` carrier. -/
 @[instance_reducible]
 noncomputable def standardComodule :
     Comodule R (coordinateHopfAlgebra R) (Fin 24 → R) :=
@@ -86,7 +91,7 @@ noncomputable def standardComodule :
 
 attribute [local instance] GeneralLinear.standardComodule standardComodule
 
-/-- **The standard comodule of the specialized tripled type-`D₄` carrier is faithful.** -/
+/-- *The standard comodule of the specialized tripled type-$`D_4` carrier is faithful.* -/
 theorem isFaithful_standardComodule :
     Comodule.IsFaithful (k := R) (H := coordinateHopfAlgebra R)
       (V := Fin 24 → R) :=
@@ -98,7 +103,7 @@ section PointAction
 variable {A : Type*} [CommRing A] [Algebra R A]
 
 /-- Under scalar extension, a carrier-valued point acts on the standard comodule by the matrix
-obtained from its ambient `GL₂₄` point. -/
+obtained from its ambient $`\operatorname{GL}_{24}` point. -/
 theorem piScalarRight_comp_endOfPoint
     (g : WithConv (coordinateHopfAlgebra R →ₐ[R] A)) :
     (TensorProduct.piScalarRight R A A (Fin 24)).toLinearMap.comp
@@ -141,7 +146,7 @@ theorem mulVec_mem
   rwa [hpoint] at h
 
 /-- A subcomodule of the standard carrier comodule is stable under every concrete tripled
-type-`D₄` carrier point. -/
+type-$`D_4` carrier point. -/
 theorem points_mulVec_mem
     (N : Subcomodule R (coordinateHopfAlgebra R) (Fin 24 → R))
     (g : points R) {w : Fin 24 → R} (hw : w ∈ N) :
@@ -154,8 +159,9 @@ theorem points_mulVec_mem
 
 /-! ## The summand subcomodules -/
 
-/-- **A union of summands spans a subcomodule of the standard carrier comodule**, over every
-commutative ring: the carrier preserves each of `V(ϖ₁)`, `V(ϖ₃)` and `V(ϖ₄)`. -/
+/-- *A union of summands spans a subcomodule of the standard carrier comodule*, over every
+commutative ring: the carrier preserves each of $`V(\varpi_1)`, $`V(\varpi_3)` and $`V(\varpi_4)`.
+-/
 noncomputable def summandSubcomodule (s : Set (Fin 24))
     (hs : ∀ a b, d4TripledSummand a = d4TripledSummand b → b ∈ s → a ∈ s) :
     Subcomodule R (coordinateHopfAlgebra R) (Fin 24 → R) :=
@@ -193,9 +199,9 @@ theorem mem_summandSubcomodule (s : Set (Fin 24))
 noncomputable abbrev tripledCharacter (a : Fin 24) : Multiplicative (Fin 4 →₀ ℤ) :=
   Multiplicative.ofAdd (Finsupp.equivFunOnFinite.symm (d4TripledWeight a))
 
-/-- **Restricting the standard carrier comodule to the rank-four weight torus gives the direct sum
-of the twenty-four distinct tripled weight comodules.** The coordinate vector at `a` spans the
-weight line of the torus character `tripledCharacter a`, over every commutative ring. -/
+/-- *Restricting the standard carrier comodule to the rank-four weight torus gives the direct sum of
+the twenty-four distinct tripled weight comodules.* The coordinate vector at $`a` spans the weight
+line of the torus character {forward_lean}`tripledCharacter a`, over every commutative ring. -/
 theorem torusCorestrict_eq_ofWeights :
     let _ := standardComodule R
     Comodule.Corestrict (weightTorusToBaseChangeCoordinateMap R).hom.toCoalgHom =
@@ -326,8 +332,8 @@ theorem isCompletelyReducible_of_tripledWeights_of_rootSubgroupPoints
   exact (Pi.basisFun k (Fin 24)).linearIndependent.isCompl_span_image
     (Pi.basisFun k (Fin 24)).span_eq isCompl_compl
 
-/-- **The standard comodule of the specialized tripled type-`D₄` carrier is completely reducible
-over every field.** Every subcomodule is the span of a union of the three summands, and the
+/-- *The standard comodule of the specialized tripled type-$`D_4` carrier is completely reducible
+over every field.* Every subcomodule is the span of a union of the three summands, and the
 remaining summands span a complementary subcomodule. -/
 theorem isCompletelyReducible_standardComodule :
     Comodule.IsCompletelyReducible k (coordinateHopfAlgebra k) (Fin 24 → k) :=

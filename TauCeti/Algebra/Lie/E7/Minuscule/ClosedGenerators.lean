@@ -7,13 +7,16 @@ module
 
 public import TauCeti.Algebra.Lie.E7.Minuscule.BaseChange
 public import TauCeti.AlgebraicGeometry.GroupScheme.ClosedSubgroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed generators of the type-E7 minuscule carrier after base change
 
-The integral type-`E₇` minuscule carrier comes with fourteen numbered simple-root subgroups
-and a rank-seven weight torus. This file proves that their transported coordinate maps remain
-surjective after base change from `ℤ` to an arbitrary commutative ring. Contravariantly, the
+The integral type-$`E_7` minuscule carrier comes with fourteen numbered simple-root subgroups and a
+rank-seven weight torus. This file proves that their transported coordinate maps remain surjective
+after base change from $`\mathbb{Z}` to an arbitrary commutative ring. Contravariantly, the
 transported root subgroups and weight torus are closed immersions into the specialized carrier.
 
 The resulting morphisms are the scheme-theoretic base changes of the integral pinning generators,
@@ -22,21 +25,21 @@ reductive, or geometrically connected, nor that its weight torus is maximal.
 
 ## Main declarations
 
-* `TauCeti.E7Minuscule.rootSubgroupToBaseChangeCoordinateMap_surjective`: every transported
+* {forward}`TauCeti.E7Minuscule.rootSubgroupToBaseChangeCoordinateMap_surjective`: every transported
   numbered root-subgroup coordinate map is surjective.
-* `TauCeti.E7Minuscule.weightTorusToBaseChangeCoordinateMap_surjective`: the transported
+* {forward}`TauCeti.E7Minuscule.weightTorusToBaseChangeCoordinateMap_surjective`: the transported
   weight-torus coordinate map is surjective.
-* `TauCeti.E7Minuscule.baseChangeRootSubgroup` and
-  `TauCeti.E7Minuscule.baseChangeWeightTorus`: the corresponding morphisms into the specialized
-  carrier.
-* `TauCeti.E7Minuscule.baseChangeRootSubgroupClosedSubgroup`: each numbered root subgroup as a
-  bundled closed subgroup scheme.
+* {forward}`TauCeti.E7Minuscule.baseChangeRootSubgroup` and
+  {forward}`TauCeti.E7Minuscule.baseChangeWeightTorus`: the corresponding morphisms into the
+  specialized carrier.
+* {forward}`TauCeti.E7Minuscule.baseChangeRootSubgroupClosedSubgroup`: each numbered root subgroup
+  as a bundled closed subgroup scheme.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §26.
-* R. W. Carter, *Simple Groups of Lie Type*, §§4.4 and 7.1.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.2.
+* J. E. Humphreys, _Linear Algebraic Groups_, §26.
+* R. W. Carter, _Simple Groups of Lie Type_, §§4.4 and 7.1.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.2.
 -/
 
 public section
@@ -81,9 +84,9 @@ private theorem rootSubgroupIntegralCoordinateMap_surjective (k : Fin 7 ⊕ Fin 
     exact hrepresented
   simpa only [_root_.CommHopfAlgCat.hom_comp, BialgHom.coe_comp] using hcomp
 
-/-- **Every transported numbered type-`E₇` root-subgroup coordinate map is surjective.**
-Thus the simple-root copy of `𝔾ₐ` remains scheme-theoretically closed after arbitrary base
-change from `ℤ`. -/
+/-- *Every transported numbered type-$`E_7` root-subgroup coordinate map is surjective.* Thus the
+simple-root copy of $`\mathbb{G}_a` remains scheme-theoretically closed after arbitrary base change
+from $`\mathbb{Z}`. -/
 theorem rootSubgroupToBaseChangeCoordinateMap_surjective (k : Fin 7 ⊕ Fin 7) :
     Function.Surjective (rootSubgroupToBaseChangeCoordinateMap A k).hom := by
   rw [← baseChangeCoordinateIso_hom_comp_rootSubgroupBaseChangeMap A k]
@@ -109,7 +112,7 @@ theorem weightTorusIntegralCoordinateMap_surjective :
   rw [← mkQuotient_comp_weightTorusIntegralCoordinateMap] at h
   simpa only [_root_.CommHopfAlgCat.hom_comp, BialgHom.coe_comp] using h
 
-/-- **The transported rank-seven weight-torus coordinate map is surjective.** Thus the weight
+/-- *The transported rank-seven weight-torus coordinate map is surjective.* Thus the weight
 torus remains a closed split torus in every specialized carrier. -/
 theorem weightTorusToBaseChangeCoordinateMap_surjective :
     Function.Surjective (weightTorusToBaseChangeCoordinateMap A).hom := by
@@ -136,9 +139,9 @@ theorem weightTorusToBaseChangeCoordinateMap_surjective :
 
 /-! ## Scheme-theoretic closed generators
 
-The current `hopfSpec` bridge requires the base ring and all coordinate rings to inhabit the
-same universe. The concrete pinning uses the finite index types `Fin 7` and `Fin 56`, so its
-scheme-level packaging is correspondingly stated in the base universe. -/
+The current {name}`hopfSpec` bridge requires the base ring and all coordinate rings to inhabit the
+same universe. The concrete pinning uses the finite index types {lean}`Fin 7` and {lean}`Fin 56`, so
+its scheme-level packaging is correspondingly stated in the base universe. -/
 
 end
 
@@ -147,14 +150,14 @@ noncomputable section
 
 variable (A : Type) [CommRing A]
 
-/-- The type-`E₇` minuscule carrier specialized to the commutative ring `A`, in its transported
-quotient presentation inside `GL₅₆/A`. -/
+/-- The type-$`E_7` minuscule carrier specialized to the commutative ring {name}`A`, in its
+transported quotient presentation inside $`\operatorname{GL}_{56}/A`. -/
 noncomputable abbrev baseChangeGroupScheme : Grp (Over (Spec (CommRingCat.of A))) :=
   CommHopfAlgCat.quotientSpec (GeneralLinear.coordinateHopfAlgebra A 56)
     (baseChangeDefiningIdeal A)
 
 /-- A transported positive or negative numbered simple root subgroup of the specialized
-type-`E₇` minuscule carrier. -/
+type-$`E_7` minuscule carrier. -/
 noncomputable def baseChangeRootSubgroup (k : Fin 7 ⊕ Fin 7) :
     AdditiveGroup.groupScheme A ⟶ baseChangeGroupScheme A :=
   eqToHom (AdditiveGroup.groupScheme_def A) ≫
@@ -162,7 +165,7 @@ noncomputable def baseChangeRootSubgroup (k : Fin 7 ⊕ Fin 7) :
       (rootSubgroupToBaseChangeCoordinateMap A k).op
 
 /-- Every transported numbered simple root subgroup is a closed immersion into the specialized
-type-`E₇` minuscule carrier. -/
+type-$`E_7` minuscule carrier. -/
 instance isClosedImmersion_baseChangeRootSubgroup (k : Fin 7 ⊕ Fin 7) :
     IsClosedImmersion (baseChangeRootSubgroup A k).hom.hom.left := by
   rw [baseChangeRootSubgroup]
@@ -172,7 +175,7 @@ instance isClosedImmersion_baseChangeRootSubgroup (k : Fin 7 ⊕ Fin 7) :
       (rootSubgroupToBaseChangeCoordinateMap_surjective A k)
 
 /-- A transported numbered simple root subgroup as a closed subgroup scheme of the specialized
-type-`E₇` minuscule carrier. -/
+type-$`E_7` minuscule carrier. -/
 noncomputable def baseChangeRootSubgroupClosedSubgroup (k : Fin 7 ⊕ Fin 7) :
     ClosedSubgroupScheme (baseChangeGroupScheme A) :=
   ClosedSubgroupScheme.mk (baseChangeRootSubgroup A k)
@@ -201,7 +204,7 @@ theorem baseChangeRootSubgroupClosedSubgroupIso_inv_comp_arrow (k : Fin 7 ⊕ Fi
       baseChangeRootSubgroup A k :=
   ClosedSubgroupScheme.mkIso_inv_comp_arrow (baseChangeRootSubgroup A k)
 
-/-- The transported rank-seven weight torus of the specialized type-`E₇` minuscule carrier. -/
+/-- The transported rank-seven weight torus of the specialized type-$`E_7` minuscule carrier. -/
 noncomputable def baseChangeWeightTorus :
     SplitTorus.groupScheme A (Fin 7) ⟶ baseChangeGroupScheme A :=
   eqToHom (DiagonalizableGroup.groupScheme_def A

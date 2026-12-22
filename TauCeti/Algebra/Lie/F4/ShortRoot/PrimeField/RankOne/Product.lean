@@ -10,39 +10,43 @@ public import TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.RankOne.Long
 public import TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.RankOne.Short
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.RankOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Commuting rank-one subgroups in the characteristic-two F₄ carrier
 
-In the Dynkin diagram of type `F₄`, numbered `0 — 1 ⇒ 2 — 3`, the long nodes are `0` and `1` and
-the short nodes are `2` and `3`. A long node and a short node are joined only in the pair
-`(1, 2)`; for each of the other three pairs the two simple roots are orthogonal, and neither their
-sum nor their difference is a root.
+In the Dynkin diagram of type $`F_4`, numbered $`0 - 1 \Rightarrow 2 - 3`, the long nodes are $`0`
+and $`1` and the short nodes are $`2` and $`3`. A long node and a short node are joined only in the
+pair $`(1, 2)`; for each of the other three pairs the two simple roots are orthogonal, and neither
+their sum nor their difference is a root.
 
 For such a pair, this file shows that the two rank-one subgroups of the carrier generated over
-`𝔽₂`, the images of `TauCeti.F4ShortRoot.PrimeField.longRankOnePoints` and of
-`TauCeti.F4ShortRoot.PrimeField.shortRankOnePoints`, commute elementwise and meet trivially.
-Multiplication therefore embeds the product of two copies of `SL₂` into the carrier. The
-intersection is trivial because the centre of `SL₂` is trivial in characteristic two; in the
-carrier over a ring where `-1 ≠ 1` the two central involutions could coincide.
+$`\mathbb{F}_2`, the images of {name}`TauCeti.F4ShortRoot.PrimeField.longRankOnePoints` and of
+{name}`TauCeti.F4ShortRoot.PrimeField.shortRankOnePoints`, commute elementwise and meet trivially.
+Multiplication therefore embeds the product of two copies of $`\operatorname{SL}_2` into the
+carrier. The intersection is trivial because the centre of $`\operatorname{SL}_2` is trivial in
+characteristic two; in the carrier over a ring where $`-1 \ne 1` the two central involutions could
+coincide.
 
-The pair `(0, 3)` of end nodes is the one exchanged by the exceptional isogeny, so the product of
-its two rank-one subgroups carries the rank-one subgroup of the Ree groups `²F₄(q)` attached to
+The pair $`(0, 3)` of end nodes is the one exchanged by the exceptional isogeny, so the product of
+its two rank-one subgroups carries the rank-one subgroup of the Ree groups $`{}^2F_4(q)` attached to
 that orbit of nodes.
 
 ## Main results
 
-* `TauCeti.F4ShortRoot.PrimeField.commute_longRankOnePoints_shortRankOnePoints`: the two rank-one
-  subgroups at nonadjacent nodes commute.
-* `TauCeti.F4ShortRoot.PrimeField.longRankOnePoints_eq_shortRankOnePoints_iff`: they meet only in
-  the identity.
-* `TauCeti.F4ShortRoot.PrimeField.longRankOnePoints_mul_shortRankOnePoints_inj`: a product of an
-  element of the first and an element of the second determines both.
+* {forward}`TauCeti.F4ShortRoot.PrimeField.commute_longRankOnePoints_shortRankOnePoints`: the two
+  rank-one subgroups at nonadjacent nodes commute.
+* {forward}`TauCeti.F4ShortRoot.PrimeField.longRankOnePoints_eq_shortRankOnePoints_iff`: they meet
+  only in the identity.
+* {forward}`TauCeti.F4ShortRoot.PrimeField.longRankOnePoints_mul_shortRankOnePoints_inj`: a product
+  of an element of the first and an element of the second determines both.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §3 and §6.
-* R. W. Carter, *Simple Groups of Lie Type*, Chapter 6.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3 and §6.
+* R. W. Carter, _Simple Groups of Lie Type_, Chapter 6.
 -/
 
 public section
@@ -54,9 +58,9 @@ namespace TauCeti.F4ShortRoot.PrimeField
 
 variable (K : Type*) [Field K] [Algebra (ZMod 2) K] {i j : Fin 2}
 
-/-- **Rank-one subgroups at nonadjacent nodes commute.** For a long node and a short node of the
-`F₄` diagram that are not joined, every element of the long-node copy of `SL₂` commutes with
-every element of the short-node copy. -/
+/-- *Rank-one subgroups at nonadjacent nodes commute.* For a long node and a short node of the
+$`F_4` diagram that are not joined, every element of the long-node copy of $`\operatorname{SL}_2`
+commutes with every element of the short-node copy. -/
 theorem commute_longRankOnePoints_shortRankOnePoints
     (hij : CartanMatrix.F₄ (i.castAdd 2) (j.natAdd 2) = 0) (g h : SL(2, K)) :
     Commute (longRankOnePoints K i g) (shortRankOnePoints K j h) := by
@@ -90,9 +94,10 @@ theorem commute_longRankOnePoints_shortRankOnePoints
           (fun s ↦ commute_rootSubgroupPoints_inr_inr hij K s _) g).symm)
   exact (Subgroup.mem_centralizer_singleton_iff.mp (hle ⟨h, rfl⟩)).symm
 
-/-- **Rank-one subgroups at nonadjacent nodes meet trivially.** An element of the long-node copy
-of `SL₂` equal to an element of the short-node copy is central in `SL₂`, and in characteristic two
-the centre of `SL₂` is trivial. -/
+/-- *Rank-one subgroups at nonadjacent nodes meet trivially.* An element of the long-node copy of
+$`\operatorname{SL}_2` equal to an element of the short-node copy is central in
+$`\operatorname{SL}_2`, and in characteristic two the centre of $`\operatorname{SL}_2` is trivial.
+-/
 theorem longRankOnePoints_eq_shortRankOnePoints_iff
     (hij : CartanMatrix.F₄ (i.castAdd 2) (j.natAdd 2) = 0) (g h : SL(2, K)) :
     longRankOnePoints K i g = shortRankOnePoints K j h ↔ g = 1 ∧ h = 1 := by
@@ -114,9 +119,9 @@ theorem longRankOnePoints_eq_shortRankOnePoints_iff
   refine ⟨rfl, shortRankOnePoints_injective K j ?_⟩
   rw [← hgh, map_one, map_one]
 
-/-- **Multiplication embeds the product of the two rank-one subgroups at nonadjacent nodes.** A
-product of an element of the long-node copy of `SL₂` and an element of the short-node copy
-determines both factors. -/
+/-- *Multiplication embeds the product of the two rank-one subgroups at nonadjacent nodes.* A
+product of an element of the long-node copy of $`\operatorname{SL}_2` and an element of the
+short-node copy determines both factors. -/
 theorem longRankOnePoints_mul_shortRankOnePoints_inj
     (hij : CartanMatrix.F₄ (i.castAdd 2) (j.natAdd 2) = 0) {g g' h h' : SL(2, K)} :
     longRankOnePoints K i g * shortRankOnePoints K j h =

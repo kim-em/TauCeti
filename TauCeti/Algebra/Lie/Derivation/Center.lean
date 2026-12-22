@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.Lie.Derivation.Basic
 
+set_option doc.verso true
+
 /-!
 # Restricting associative-algebra derivations to the center
 
@@ -17,7 +19,7 @@ Derivations also form a module over the center by pointwise multiplication of th
 
 ## References
 
-* N. Jacobson, *Lie Algebras* (1962), Chapter I, §2.
+* N. Jacobson, _Lie Algebras_ (1962), Chapter I, §2.
 -/
 
 public section

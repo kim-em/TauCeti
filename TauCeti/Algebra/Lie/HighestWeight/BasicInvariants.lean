@@ -12,58 +12,63 @@ import TauCeti.Algebra.Lie.CartanExists
 import TauCeti.Algebra.Lie.Weights.Rank
 import TauCeti.Algebra.MvPolynomial.Eval
 import TauCeti.LinearAlgebra.SymmetricAlgebra.Semilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic invariants of a Lie algebra with nondegenerate Killing form
 
-Let `L` be a finite-dimensional Lie algebra over an algebraically closed field `K` of
-characteristic zero whose Killing form is nondegenerate, and `H` a Cartan subalgebra, with root
-system `R = LieAlgebra.IsKilling.rootSystem H` and Weyl group `W`. **Chevalley's theorem** says that
-the invariant polynomials form a polynomial algebra: there are homogeneous invariants
-`f₁, …, f_r` of positive degree, `r = rank L`, such that `K[X₁, …, X_r] → S(L)^L`, `Xᵢ ↦ fᵢ`, is an
-isomorphism (`TauCeti.exists_bijective_aeval_lieInvariants`). The same holds for the invariant
-polynomial functions `S(L*)^L` on `L` (`TauCeti.exists_bijective_aeval_lieInvariants_dual`), the
-form in which the generators cut out the nilpotent cone.
+Let $`L` be a finite-dimensional Lie algebra over an algebraically closed field $`K` of
+characteristic zero whose Killing form is nondegenerate, and $`H` a Cartan subalgebra, with root
+system $`R`, given by {name}`LieAlgebra.IsKilling.rootSystem` applied to $`H`, and Weyl group $`W`.
+*Chevalley's theorem* says that the invariant polynomials form a polynomial algebra: there are
+homogeneous invariants $`f_1, \ldots, f_r` of positive degree, $`r = \operatorname{rank} L`, such
+that $`K[X_1, \ldots, X_r] \to S(L)^L`, $`X_i \mapsto f_i`, is an isomorphism
+({forward}`TauCeti.exists_bijective_aeval_lieInvariants`). The same holds for the invariant
+polynomial functions $`S(L^*)^L` on $`L`
+({forward}`TauCeti.exists_bijective_aeval_lieInvariants_dual`), the form in which the generators cut
+out the nilpotent cone.
 
 The proof combines Chevalley's restriction theorem with Chevalley's theorem for the Weyl group.
 
-* Restriction to `H` is a degree-preserving isomorphism `S(L)^L ≃ S(H)^W`
-  (`LieSubalgebra.lieChevalleyRestrictionIso`,
-  `LieSubalgebra.lieChevalleyRestrictionIso_mem_homogeneousSubmodule_iff`). So a system of basic
-  invariants of `W` acting on `H` gives one of `L`, with the same degrees
-  (`LieSubalgebra.exists_bijective_aeval_lieInvariants_of_linearInvariants`).
-* `S(H)^W` is the invariant algebra of the Weyl group acting on `H`, the coroot space of `R`
-  (`TauCeti.linearInvariants_eq_symmetricAlgebraInvariants`), which the root pairing identifies with
-  the Weyl invariant polynomials on the weight space
-  (`RootPairing.weylGroupCorootRepInvariantsEquiv`). These form a polynomial algebra on `dim H`
-  generators (`RootPairing.exists_bijective_aeval_weylGroupCorootRep_of_base`).
+* Restriction to $`H` is a degree-preserving isomorphism $`S(L)^L \simeq S(H)^W`
+  ({name}`LieSubalgebra.lieChevalleyRestrictionIso`,
+  {name}`LieSubalgebra.lieChevalleyRestrictionIso_mem_homogeneousSubmodule_iff`). So a system of
+  basic invariants of $`W` acting on $`H` gives one of $`L`, with the same degrees
+  ({forward}`LieSubalgebra.exists_bijective_aeval_lieInvariants_of_linearInvariants`).
+* $`S(H)^W` is the invariant algebra of the Weyl group acting on $`H`, the coroot space of $`R`
+  ({name}`TauCeti.linearInvariants_eq_symmetricAlgebraInvariants`), which the root pairing
+  identifies with the Weyl invariant polynomials on the weight space
+  ({name}`RootPairing.weylGroupCorootRepInvariantsEquiv`). These form a polynomial algebra on
+  $`\dim H` generators ({name}`RootPairing.exists_bijective_aeval_weylGroupCorootRep_of_base`).
 
-So every system of basic invariants of the Weyl invariants `Sym(M*)^W` of `R` gives a system of
-basic invariants of `S(L)^L` with exactly the same degrees
-(`LieSubalgebra.exists_bijective_aeval_lieInvariants_of_weylGroupRootRep_dual`), and any degree
-identity proved for a system of basic invariants of a root system holds for the system of `L` built
-from it.
+So every system of basic invariants of the Weyl invariants $`\operatorname{Sym}(M^*)^W` of $`R`
+gives a system of basic invariants of $`S(L)^L` with exactly the same degrees
+({forward}`LieSubalgebra.exists_bijective_aeval_lieInvariants_of_weylGroupRootRep_dual`), and any
+degree identity proved for a system of basic invariants of a root system holds for the system of
+$`L` built from it.
 
 ## Main results
 
-* `LieSubalgebra.exists_bijective_aeval_lieInvariants_of_linearInvariants`: basic invariants of the
-  Weyl group acting on `H` give basic invariants of `L` of the same degrees.
-* `LieSubalgebra.exists_bijective_aeval_lieInvariants_of_weylGroupCorootRep`: basic invariants of
-  the coroot representation of the root system of `H` give basic invariants of `L` of the same
-  degrees.
-* `LieSubalgebra.exists_bijective_aeval_lieInvariants_of_weylGroupRootRep_dual`: basic invariants
-  of the root system give basic invariants of `L` of the same degrees.
-* `TauCeti.exists_bijective_aeval_lieInvariants`: **Chevalley's theorem**, `S(L)^L` is a polynomial
-  algebra on `rank L` homogeneous invariants of positive degree.
-* `TauCeti.exists_bijective_aeval_lieInvariants_dual`: the same for the invariant polynomial
-  functions `S(L*)^L`.
+* {forward}`LieSubalgebra.exists_bijective_aeval_lieInvariants_of_linearInvariants`: basic
+  invariants of the Weyl group acting on $`H` give basic invariants of $`L` of the same degrees.
+* {forward}`LieSubalgebra.exists_bijective_aeval_lieInvariants_of_weylGroupCorootRep`: basic
+  invariants of the coroot representation of the root system of $`H` give basic invariants of $`L`
+  of the same degrees.
+* {forward}`LieSubalgebra.exists_bijective_aeval_lieInvariants_of_weylGroupRootRep_dual`: basic
+  invariants of the root system give basic invariants of $`L` of the same degrees.
+* {forward}`TauCeti.exists_bijective_aeval_lieInvariants`: *Chevalley's theorem*, $`S(L)^L` is a
+  polynomial algebra on $`\operatorname{rank} L` homogeneous invariants of positive degree.
+* {forward}`TauCeti.exists_bijective_aeval_lieInvariants_dual`: the same for the invariant
+  polynomial functions $`S(L^*)^L`.
 
 ## References
 
-* C. Chevalley, *Invariants of finite groups generated by reflections*, Amer. J. Math. **77**
+* C. Chevalley, _Invariants of finite groups generated by reflections_, Amer. J. Math. *77*
   (1955), 778–782.
-* J. Dixmier, *Enveloping Algebras*, §7.3.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 7–9*, Ch. VIII, §8, no. 3.
+* J. Dixmier, _Enveloping Algebras_, §7.3.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 7–9_, Ch. VIII, §8, no. 3.
 -/
 
 public section
@@ -77,10 +82,10 @@ namespace LieSubalgebra
 
 variable (H : LieSubalgebra K L) [H.IsCartanSubalgebra]
 
-/-- **A system of basic invariants of the Weyl group acting on `H` gives one of `L`.** If
-homogeneous Weyl invariants `f k ∈ S(H)^W` of degrees `d k` are polynomial generators of `S(H)^W`,
-then their preimages under Chevalley's restriction isomorphism are homogeneous invariants of `L`
-of the same degrees and polynomial generators of `S(L)^L`. -/
+/-- *A system of basic invariants of the Weyl group acting on {lean}`H` gives one of {lean}`L`.* If
+homogeneous Weyl invariants $`f k \in S(H)^W` of degrees $`d(k)` are polynomial generators of
+$`S(H)^W`, then their preimages under Chevalley's restriction isomorphism are homogeneous invariants
+of {lean}`L` of the same degrees and polynomial generators of $`S(L)^L`. -/
 theorem exists_bijective_aeval_lieInvariants_of_linearInvariants {κ : Type*}
     {f : κ → linearInvariants H} {d : κ → ℕ}
     (hf : ∀ k, (f k : _root_.SymmetricAlgebra K H) ∈ homogeneousSubmodule K H (d k))
@@ -94,10 +99,11 @@ theorem exists_bijective_aeval_lieInvariants_of_linearInvariants {κ : Type*}
     AlgEquiv.apply_symm_apply]
   exact hf k
 
-/-- **A system of basic invariants of the coroot representation gives one of `L`.** If
-homogeneous invariants `f k` of degrees `d k` of the Weyl group acting on `H`, the coroot space of
-the root system of `H`, are polynomial generators of these invariants, then the corresponding
-homogeneous invariants of `L` of the same degrees are polynomial generators of `S(L)^L`. -/
+/-- *A system of basic invariants of the coroot representation gives one of {lean}`L`.* If
+homogeneous invariants $`f(k)` of degrees $`d(k)` of the Weyl group acting on {lean}`H`, the coroot
+space of the root system of {lean}`H`, are polynomial generators of these invariants, then the
+corresponding homogeneous invariants of {lean}`L` of the same degrees are polynomial generators of
+$`S(L)^L`. -/
 theorem exists_bijective_aeval_lieInvariants_of_weylGroupCorootRep {κ : Type*}
     {f : κ → (rootSystem H).weylGroupCorootRep.symmetricAlgebraInvariants} {d : κ → ℕ}
     (hf : ∀ k, (f k : _root_.SymmetricAlgebra K H) ∈ homogeneousSubmodule K H (d k))
@@ -111,10 +117,10 @@ theorem exists_bijective_aeval_lieInvariants_of_weylGroupCorootRep {κ : Type*}
     (fun k ↦ by simpa only [Function.comp_apply, e, Subalgebra.equivOfEq_apply] using hf k)
     ((MvPolynomial.bijective_aeval_algEquiv_comp_iff e).mpr hbij)
 
-/-- **A system of basic invariants of the root system gives one of `L` with the same degrees.**
-Every system of basic invariants of the Weyl invariant polynomials `Sym(M*)^W` on the weight space
-`M = H*` of the root system of `H` gives a system of basic invariants of `S(L)^L` with the same
-degrees. -/
+/-- *A system of basic invariants of the root system gives one of {lean}`L` with the same degrees.*
+Every system of basic invariants of the Weyl invariant polynomials $`\operatorname{Sym}(M^*)^W` on
+the weight space $`M = H^*` of the root system of {lean}`H` gives a system of basic invariants of
+$`S(L)^L` with the same degrees. -/
 theorem exists_bijective_aeval_lieInvariants_of_weylGroupRootRep_dual {κ : Type*}
     {f : κ → (rootSystem H).weylGroupRootRep.dual.symmetricAlgebraInvariants} {d : κ → ℕ}
     (hf : ∀ k, (f k : _root_.SymmetricAlgebra K (Dual K (Dual K H))) ∈
@@ -133,10 +139,10 @@ namespace TauCeti
 
 variable (K L)
 
-/-- **Chevalley's theorem: the invariants of `L` form a polynomial algebra.** For a
-finite-dimensional Lie algebra `L` with nondegenerate Killing form over an algebraically closed
-field of characteristic zero, there are `rank L` homogeneous invariants of positive degree in
-`S(L)^L` that are polynomial generators of `S(L)^L`. -/
+/-- *Chevalley's theorem: the invariants of {lean}`L` form a polynomial algebra.* For a
+finite-dimensional Lie algebra {lean}`L` with nondegenerate Killing form over an algebraically
+closed field of characteristic zero, there are {lean}`rank L` homogeneous invariants of positive
+degree in $`S(L)^L` that are polynomial generators of $`S(L)^L`. -/
 theorem exists_bijective_aeval_lieInvariants :
     ∃ f : Fin (LieAlgebra.rank K L) → lieInvariants K L L,
       (∀ i, ∃ d, 0 < d ∧ (f i : _root_.SymmetricAlgebra K L) ∈ homogeneousSubmodule K L d) ∧
@@ -148,10 +154,10 @@ theorem exists_bijective_aeval_lieInvariants :
   obtain ⟨g, hg, hgbij⟩ := H.exists_bijective_aeval_lieInvariants_of_weylGroupCorootRep hfd hbij
   exact ⟨g, fun i ↦ ⟨d i, hd i, hg i⟩, hgbij⟩
 
-/-- **Chevalley's theorem for the invariant polynomial functions on `L`.** For a
-finite-dimensional Lie algebra `L` with nondegenerate Killing form over an algebraically closed
-field of characteristic zero, there are `rank L` homogeneous invariant polynomial functions of
-positive degree in `S(L*)^L` that are polynomial generators of `S(L*)^L`. -/
+/-- *Chevalley's theorem for the invariant polynomial functions on {lean}`L`.* For a
+finite-dimensional Lie algebra {lean}`L` with nondegenerate Killing form over an algebraically
+closed field of characteristic zero, there are {lean}`rank L` homogeneous invariant polynomial
+functions of positive degree in $`S(L^*)^L` that are polynomial generators of $`S(L^*)^L`. -/
 theorem exists_bijective_aeval_lieInvariants_dual :
     ∃ f : Fin (LieAlgebra.rank K L) → lieInvariants K L (Dual K L),
       (∀ i, ∃ d, 0 < d ∧

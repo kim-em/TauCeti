@@ -14,60 +14,65 @@ public import TauCeti.Algebra.Lie.Weights.Positivity.RootVector
 public import TauCeti.Algebra.Lie.Weights.Root.IntegralBasis
 import TauCeti.Algebra.Lie.Killing.Basic
 import TauCeti.Algebra.Lie.Weights.Killing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of a compact real form
 
-Every finite-dimensional complex Lie algebra `L` with nondegenerate Killing form has a compact real
+Every finite-dimensional complex Lie algebra $`L` with nondegenerate Killing form has a compact real
 form (Knapp, Theorem 6.11; Helgason, Chapter III, Theorem 6.3).
 
-Choose a splitting Cartan subalgebra `H`, a base `b` of its root system, and a Chevalley system:
-a Lie automorphism `ω` acting by `-1` on `H` together with root vectors `x α`, normalised by
-`⁅x α, x (-α)⁆ = α∨`, with `ω (x α) = -x (-α)`. The automorphism `ω` is the Chevalley involution
-of the Serre presentation of `L`, transported along Serre's theorem
-(`LieSubalgebra.exists_lieEquiv_forall_mem_apply_eq_neg`); over an algebraically closed field the
-root vectors can then be rescaled into a Chevalley system for it
-(`TauCeti.exists_isChevalleySystem_of_isAlgClosed`).
+Choose a splitting Cartan subalgebra $`H`, a base $`b` of its root system, and a Chevalley system: a
+Lie automorphism $`\omega` acting by $`-1` on $`H` together with root vectors $`x \alpha`,
+normalised by $`[x(\alpha), x(-\alpha)] = \alpha^\vee`, with $`\omega(x(\alpha)) = -x(-\alpha)`. The
+automorphism $`\omega` is the Chevalley involution of the Serre presentation of $`L`, transported
+along Serre's theorem ({name}`LieSubalgebra.exists_lieEquiv_forall_mem_apply_eq_neg`); over an
+algebraically closed field the root vectors can then be rescaled into a Chevalley system for it
+({name}`TauCeti.exists_isChevalleySystem_of_isAlgClosed`).
 
-The root vectors and the simple coroots form a basis of `L` whose structure constants are integers.
-The conjugation `σ` of the coordinates in this basis (`Module.Basis.coordConj`) therefore preserves
-brackets (`Module.Basis.isLieConjugation_coordConj`), and it commutes with `ω`, which preserves the
-integral span of the basis. Their composite `τ = σ ∘ ω`
-(`TauCeti.IsChevalleySystem.compactConjugation`) is a conjugation with `τ (x α) = -x (-α)` and
-`τ α∨ = -α∨`.
+The root vectors and the simple coroots form a basis of $`L` whose structure constants are integers.
+The conjugation $`\sigma` of the coordinates in this basis ({name}`Module.Basis.coordConj`)
+therefore preserves brackets ({name}`Module.Basis.isLieConjugation_coordConj`), and it commutes with
+$`\omega`, which preserves the integral span of the basis. Their composite
+$`\tau = \sigma \circ \omega` ({forward}`TauCeti.IsChevalleySystem.compactConjugation`) is a
+conjugation with $`\tau(x(\alpha)) = -x(-\alpha)` and $`\tau \alpha\lor = -\alpha\lor`.
 
-Its Hermitian Killing form `H_τ(v, v) = -B(v, τ v)` is positive definite
-(`TauCeti.IsChevalleySystem.isCompactConjugation_compactConjugation`). Writing
-`v = ∑ a_α x α + ∑ a_i αᵢ∨`, the root spaces of `α` and `-β` are Killing-orthogonal unless
-`α = β`, and orthogonal to `H`, so
+Its Hermitian Killing form $`H_{\tau}(v, v) = -B(v, \tau v)` is positive definite
+({forward}`TauCeti.IsChevalleySystem.isCompactConjugation_compactConjugation`). Writing
+$`v = \sum a_\alpha x(\alpha) + \sum a_i \alpha_i^\vee`, the root spaces of $`\alpha` and $`-\beta`
+are Killing-orthogonal unless $`\alpha = \beta`, and orthogonal to $`H`, so
 
-```text
+```
 H_τ(v, v) = ∑_α |a_α|² B(x α, x (-α)) + ∑_γ |γ(h)|²,    h = ∑ a_i αᵢ∨,
 ```
 
-the second sum running over the roots and coming from `B(h, h') = ∑_γ γ(h) γ(h')` on `H` and the
-integrality of `γ(αᵢ∨)`. Each `B(x α, x (-α)) = 2 / ⟨α, α⟩` is a positive rational, and the roots
-separate the points of `H`.
+the second sum running over the roots and coming from
+$`B(h, h') = \sum_{\gamma} \gamma(h) \gamma(h')` on $`H` and the integrality of
+$`\gamma(\alpha_i\lor)`. Each $`B(x \alpha, x (-\alpha)) = 2 / \langle\alpha, \alpha\rangle` is a
+positive rational, and the roots separate the points of $`H`.
 
 ## Main definitions
 
-* `TauCeti.IsChevalleySystem.compactConjugation`: the compact conjugation of a Chevalley system.
+* {forward}`TauCeti.IsChevalleySystem.compactConjugation`: the compact conjugation of a Chevalley
+  system.
 
 ## Main results
 
-* `TauCeti.IsChevalleySystem.killingHermitianForm_compactConjugation_self`: the formula for
-  `H_τ(v, v)` above.
-* `TauCeti.IsChevalleySystem.isCompactConjugation_compactConjugation`: the compact conjugation
-  of a Chevalley system is compact.
-* `TauCeti.exists_isCompactConjugation`: every finite-dimensional complex Lie algebra with
+* {forward}`TauCeti.IsChevalleySystem.killingHermitianForm_compactConjugation_self`: the formula for
+  $`H_{\tau}(v, v)` above.
+* {forward}`TauCeti.IsChevalleySystem.isCompactConjugation_compactConjugation`: the compact
+  conjugation of a Chevalley system is compact.
+* {forward}`TauCeti.exists_isCompactConjugation`: every finite-dimensional complex Lie algebra with
   nondegenerate Killing form has a compact real form.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, 2nd ed., Birkhäuser, 2002, Section VI.1.
-* S. Helgason, *Differential Geometry, Lie Groups, and Symmetric Spaces*, Academic Press, 1978,
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, 2nd ed., Birkhäuser, 2002, Section VI.1.
+* S. Helgason, _Differential Geometry, Lie Groups, and Symmetric Spaces_, Academic Press, 1978,
   Chapter III, Section 6.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §25.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §25.2.
 -/
 
 public section
@@ -133,32 +138,32 @@ theorem coordConj_apply_comm (z : L) :
         (hx.apply_rootSimpleCorootFieldBasis_mem_chevalleyLieLattice b k)
   exact DFunLike.congr_fun h z
 
-/-- The **compact conjugation** of a Chevalley system: the Chevalley involution `ω`, followed by
-the conjugation of the coordinates in the basis of root vectors and simple coroots of `b`. It sends
-`x α` to `-x (-α)` and `α∨` to `-α∨`. -/
+/-- The *compact conjugation* of a Chevalley system: the Chevalley involution {lean}`ω`, followed by
+the conjugation of the coordinates in the basis of root vectors and simple coroots of {lean}`b`. It
+sends $`x \alpha` to $`-x (-\alpha)` and $`\alpha\lor` to $`-\alpha\lor`. -/
 noncomputable def compactConjugation : L →ₛₗ[starRingEnd ℂ] L :=
   (hx.toIsSl2System.rootSimpleCorootFieldBasis b).coordConj.toLinearMap.comp ω.toLieHom.toLinearMap
 
-/-- The compact conjugation is `ω` followed by the conjugation of coordinates. -/
+/-- The compact conjugation is {lean}`ω` followed by the conjugation of coordinates. -/
 theorem compactConjugation_apply (z : L) :
     hx.compactConjugation b z = (hx.toIsSl2System.rootSimpleCorootFieldBasis b).coordConj (ω z) :=
   (rfl)
 
-/-- The compact conjugation sends `x α` to `-x (-α)`. -/
+/-- The compact conjugation sends {lean}`x α` to $`-x (-\alpha)`. -/
 @[simp]
 theorem compactConjugation_rootVector (α : Weight ℂ H L) :
     hx.compactConjugation b (x α) = -x (-α) := by
   rw [compactConjugation_apply, hx.map_root, map_neg,
     hx.coordConj_eq_self_of_mem_chevalleyLieLattice b (hx.rootVector_mem_chevalleyLieLattice _)]
 
-/-- The compact conjugation sends `α∨` to `-α∨`. -/
+/-- The compact conjugation sends $`\alpha\lor` to $`-\alpha\lor`. -/
 @[simp]
 theorem compactConjugation_coroot (α : Weight ℂ H L) :
     hx.compactConjugation b (coroot α) = -(coroot α : L) := by
   rw [compactConjugation_apply, hx.map_coroot, map_neg,
     hx.coordConj_eq_self_of_mem_chevalleyLieLattice b (hx.coroot_mem_chevalleyLieLattice _)]
 
-/-- **The compact conjugation is a conjugation.** -/
+/-- *The compact conjugation is a conjugation.* -/
 theorem isLieConjugation_compactConjugation : IsLieConjugation (hx.compactConjugation b) where
   map_lie y z := by
     have hσ := (hx.toIsSl2System.rootSimpleCorootFieldBasis b).isLieConjugation_coordConj
@@ -193,8 +198,10 @@ theorem killingHermitianForm_compactConjugation_eq_sum (v : L) :
       (hx.apply_rootSimpleCorootFieldBasis_mem_chevalleyLieLattice b l),
     RingHom.id_apply, starRingEnd_apply, smul_eq_mul, smul_eq_mul, mul_assoc]
 
-/-- **The Hermitian Killing form of the compact conjugation.** For `v = ∑ a_α x α + ∑ aᵢ αᵢ∨`,
-`H_τ(v, v) = ∑_α |a_α|² B(x α, x (-α)) + ∑_γ |γ(h)|²` with `h = ∑ aᵢ αᵢ∨`. -/
+/-- *The Hermitian Killing form of the compact conjugation.* For
+$`v = \sum a_\alpha x(\alpha) + \sum a_i \alpha_i^\vee`,
+$`H_\tau(v, v) = \sum_\alpha |a_\alpha|^2 B(x(\alpha), x(-\alpha)) + \sum_\gamma |\gamma(h)|^2` with
+$`h = \sum a_i \alpha_i^\vee`. -/
 theorem killingHermitianForm_compactConjugation_self (v : L) :
     (hx.compactConjugation b).killingHermitianForm v v =
       ∑ α : H.root, (Complex.normSq
@@ -224,8 +231,8 @@ theorem killingHermitianForm_compactConjugation_self (v : L) :
       (by simp), ← Complex.mul_conj, starRingEnd_apply]
   · exact Finset.sum_congr rfl fun γ _ ↦ Complex.mul_conj _
 
-/-- **The compact conjugation of a Chevalley system is compact**: its Hermitian Killing form
-`-B(v, τ v)` is positive definite. -/
+/-- *The compact conjugation of a Chevalley system is compact*: its Hermitian Killing form
+$`-B(v, \tau v)` is positive definite. -/
 theorem isCompactConjugation_compactConjugation :
     IsCompactConjugation (hx.compactConjugation b) where
   toIsLieConjugation := hx.isLieConjugation_compactConjugation b
@@ -269,9 +276,10 @@ theorem isCompactConjugation_compactConjugation :
 
 end IsChevalleySystem
 
-/-- **Existence of a compact real form.** Every finite-dimensional complex Lie algebra with
+/-- *Existence of a compact real form.* Every finite-dimensional complex Lie algebra with
 nondegenerate Killing form has a compact conjugation, whose fixed points are a real form of it with
-negative definite Killing form (`TauCeti.IsCompactConjugation.killingForm_realForm_self_neg`). -/
+negative definite Killing form ({name}`TauCeti.IsCompactConjugation.killingForm_realForm_self_neg`).
+-/
 theorem exists_isCompactConjugation (L : Type*) [LieRing L] [LieAlgebra ℂ L] [IsKilling ℂ L] :
     ∃ τ : L →ₛₗ[starRingEnd ℂ] L, IsCompactConjugation τ := by
   have := finite_of_isKilling (R := ℂ) (L := L)

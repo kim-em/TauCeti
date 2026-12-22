@@ -9,41 +9,45 @@ public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 public import Mathlib.Topology.LocallyConstant.Basic
 public import TauCeti.Algebra.Lie.Cohomology.Continuous.Basic
 public import TauCeti.Algebra.Lie.Extension.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The topology of an extension by a discrete module
 
-Let `L` be a Lie algebra with a topology and `c` a 2-cocycle of `L` with values in an `L`-module
-`M`. This file gives Mathlib's sheared Lie algebra `LieAlgebra.ofTwoCocycle c` the topology of
-`L × M` in which `M` is **discrete**, transported along `LieAlgebra.ofProd`. This is the
-convention of continuous cohomology with discrete coefficients
-(`TauCeti.LieModule.Cohomology.continuousTwoCochain`): no topology on `M` is used, so an existing
-topology on `M` (for instance on `ℂ`) is ignored rather than changed.
+Let $`L` be a Lie algebra with a topology and $`c` a 2-cocycle of $`L` with values in an $`L`-module
+$`M`. This file gives Mathlib's sheared Lie algebra {name}`LieAlgebra.ofTwoCocycle` $`c` the
+topology of $`L \times M` in which $`M` is *discrete*, transported along {name}`LieAlgebra.ofProd`.
+This is the convention of continuous cohomology with discrete coefficients
+({name}`TauCeti.LieModule.Cohomology.continuousTwoCochain`): no topology on $`M` is used, so an
+existing topology on $`M` (for instance on $`\mathbb{C}`) is ignored rather than changed.
 
 In this topology:
 
-* the identification `ofProd` with `L × M` is a homeomorphism as soon as `M` carries some discrete
-  topology (`LieAlgebra.ofTwoCocycle.ofProdContinuousLinearEquiv`), and a map into the extension
-  is continuous exactly when its `L`-coordinate is continuous and its `M`-coordinate is locally
-  constant (`LieAlgebra.ofTwoCocycle.continuous_iff`);
-* the projection onto `L` is a continuous open quotient map, the linear section
-  `x ↦ (x, 0)` (`LieAlgebra.ofTwoCocycle.inl`) is a continuous open embedding, and its image is an
-  open subspace meeting the kernel `0 × M` only in zero. The kernel of the projection is discrete
-  in its subspace topology, and closed when the points of `L` are closed;
-* the extension is a topological additive group when `L` is, and it is Hausdorff when `L` is;
-* the bracket of the extension is continuous exactly when the bracket of `L` is continuous, the
-  cocycle `c` is continuous, and every element of `M` is annihilated by a neighbourhood of zero
-  (`LieAlgebra.ofTwoCocycle.continuous_lie_iff`).
+* the identification {name (full := LieAlgebra.ofProd)}`ofProd` with $`L \times M` is a
+  homeomorphism as soon as $`M` carries some discrete topology
+  ({forward}`LieAlgebra.ofTwoCocycle.ofProdContinuousLinearEquiv`), and a map into the extension is
+  continuous exactly when its $`L`-coordinate is continuous and its $`M`-coordinate is locally
+  constant ({forward}`LieAlgebra.ofTwoCocycle.continuous_iff`);
+* the projection onto $`L` is a continuous open quotient map, the linear section $`x \mapsto (x, 0)`
+  ({forward}`LieAlgebra.ofTwoCocycle.inl`) is a continuous open embedding, and its image is an open
+  subspace meeting the kernel $`0 \times M` only in zero. The kernel of the projection is discrete
+  in its subspace topology, and closed when the points of $`L` are closed;
+* the extension is a topological additive group when $`L` is, and it is Hausdorff when $`L` is;
+* the bracket of the extension is continuous exactly when the bracket of $`L` is continuous, the
+  cocycle $`c` is continuous, and every element of $`M` is annihilated by a neighbourhood of zero
+  ({forward}`LieAlgebra.ofTwoCocycle.continuous_lie_iff`).
 
-The isomorphism `LieAlgebra.LieEquiv.ofCoboundary` between the extensions of two cohomologous
-cocycles `c' = c + d₁₂ f` is a homeomorphism exactly when the one-cochain `f` is continuous, and
-the morphisms of central extensions `LieAlgebra.ofTwoCocycle.map` are continuous whenever the map
-of quotients is. Thus cocycles with the same class in continuous second cohomology give
+The isomorphism {name}`LieAlgebra.LieEquiv.ofCoboundary` between the extensions of two cohomologous
+cocycles $`c' = c + d_{12} f` is a homeomorphism exactly when the one-cochain $`f` is continuous,
+and the morphisms of central extensions {name}`LieAlgebra.ofTwoCocycle.map` are continuous whenever
+the map of quotients is. Thus cocycles with the same class in continuous second cohomology give
 isomorphic topological Lie algebras.
 
 ## References
 
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, §1.3, for central extensions of the
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, §1.3, for central extensions of the
   formal loop algebra as topological Lie algebras with a discrete central kernel.
 -/
 
@@ -58,14 +62,14 @@ namespace LieAlgebra.ofTwoCocycle
 
 variable (c : twoCocycle R L M)
 
-/-- The topology on the Lie algebra sheared by a 2-cocycle: the product of the topology of `L`
-and the discrete topology of the coefficients `M`, transported along `ofProd`. Any topology on
-`M` itself is ignored. -/
+/-- The topology on the Lie algebra sheared by a 2-cocycle: the product of the topology of {lean}`L`
+and the discrete topology of the coefficients {lean}`M`, transported along {name}`ofProd`. Any
+topology on {lean}`M` itself is ignored. -/
 instance instTopologicalSpace : TopologicalSpace (ofTwoCocycle c) :=
   .induced (ofProd c).symm (@instTopologicalSpaceProd L M _ ⊥)
 
-/-- For any discrete topology on the coefficients, the identification `ofProd` of `L × M` with the
-sheared Lie algebra is a continuous linear equivalence. -/
+/-- For any discrete topology on the coefficients, the identification {name}`ofProd` of
+$`L \times M` with the sheared Lie algebra is a continuous linear equivalence. -/
 def ofProdContinuousLinearEquiv [TopologicalSpace M] [DiscreteTopology M] :
     (L × M) ≃L[R] ofTwoCocycle c where
   toFun := ofProd c
@@ -93,8 +97,8 @@ lemma coe_ofProdContinuousLinearEquiv_symm [TopologicalSpace M] [DiscreteTopolog
 
 variable {c}
 
-/-- **Continuity of maps into an extension.** A map into the sheared Lie algebra is continuous
-exactly when its `L`-coordinate is continuous and its coefficient coordinate is locally
+/-- *Continuity of maps into an extension.* A map into the sheared Lie algebra is continuous
+exactly when its {lean}`L`-coordinate is continuous and its coefficient coordinate is locally
 constant. -/
 theorem continuous_iff {X : Type*} [TopologicalSpace X] {f : X → ofTwoCocycle c} :
     Continuous f ↔ Continuous (fun x ↦ ((ofProd c).symm (f x)).1) ∧
@@ -107,11 +111,11 @@ theorem continuous_iff {X : Type*} [TopologicalSpace X] {f : X → ofTwoCocycle 
 
 variable (c)
 
-/-- The `L`-coordinate is continuous. -/
+/-- The {lean}`L`-coordinate is continuous. -/
 theorem continuous_ofProd_symm_fst : Continuous fun v : ofTwoCocycle c ↦ ((ofProd c).symm v).1 :=
   (continuous_iff.mp continuous_id').1
 
-/-- The projection onto `L` is continuous. -/
+/-- The projection onto {lean}`L` is continuous. -/
 theorem continuous_proj : Continuous (proj c) := by
   simpa only [funext (proj_apply c)] using continuous_ofProd_symm_fst c
 
@@ -119,7 +123,7 @@ theorem continuous_proj : Continuous (proj c) := by
 theorem isLocallyConstant_snd : IsLocallyConstant fun v : ofTwoCocycle c ↦ ((ofProd c).symm v).2 :=
   (continuous_iff.mp continuous_id').2
 
-/-- The projection onto `L` is an open quotient map. -/
+/-- The projection onto {lean}`L` is an open quotient map. -/
 theorem isOpenQuotientMap_proj : IsOpenQuotientMap (proj c) := by
   let : TopologicalSpace M := ⊥
   have : DiscreteTopology M := ⟨rfl⟩
@@ -127,7 +131,7 @@ theorem isOpenQuotientMap_proj : IsOpenQuotientMap (proj c) := by
   exact isOpenQuotientMap_fst.comp
     (ofProdContinuousLinearEquiv c).symm.toHomeomorph.isOpenQuotientMap
 
-/-- The linear section `x ↦ (x, 0)` of the projection, as a continuous linear map. -/
+/-- The linear section $`x \mapsto (x, 0)` of the projection, as a continuous linear map. -/
 def inl : L →L[R] ofTwoCocycle c where
   toFun x := ofProd c (x, 0)
   map_add' x y := by simp [← of_add]
@@ -171,11 +175,11 @@ theorem continuous_splitEquivOfVanishing_symm [LieModule.IsTrivial L M]
     (((isLocallyConstant_snd c).comp_continuous continuous_subtypeVal).comp e).continuous).congr
       fun v ↦ (splitEquivOfVanishing_symm_apply c S e hc v).symm
 
-/-- The section `inl` is a right inverse of the projection. -/
+/-- The section {name}`inl` is a right inverse of the projection. -/
 lemma proj_inl (x : L) : proj c (inl c x) = x := by
   simp
 
-/-- The image of the section `inl` is the open subspace `L × 0`. -/
+/-- The image of the section {name}`inl` is the open subspace $`L \times 0`. -/
 theorem isOpen_range_inl : IsOpen (Set.range (inl c)) := by
   have h : Set.range (inl c) = (fun v ↦ ((ofProd c).symm v).2) ⁻¹' {0} := by
     ext v
@@ -186,8 +190,8 @@ theorem isOpen_range_inl : IsOpen (Set.range (inl c)) := by
   rw [h]
   exact (isLocallyConstant_snd c).isOpen_fiber 0
 
-/-- **The section is an open embedding.** The linear section `x ↦ (x, 0)` of the projection is a
-homeomorphism onto the open subspace `L × 0`. -/
+/-- *The section is an open embedding.* The linear section $`x \mapsto (x, 0)` of the projection is
+a homeomorphism onto the open subspace $`L \times 0`. -/
 theorem isOpenEmbedding_inl : IsOpenEmbedding (inl c) :=
   .of_continuous_injective_isOpenMap (inl c).continuous
     (Function.LeftInverse.injective (proj_inl c)) fun U hU ↦ by
@@ -211,7 +215,7 @@ theorem range_inl_inter_ker_proj :
   · rintro rfl
     exact ⟨⟨0, by simp [← of_zero]⟩, by simp⟩
 
-/-- The kernel `0 × M` of the projection is discrete in its subspace topology. -/
+/-- The kernel $`0 \times M` of the projection is discrete in its subspace topology. -/
 instance : DiscreteTopology (proj c).ker := by
   refine discreteTopology_iff_isOpen_singleton.mpr fun v ↦ ?_
   have h : ({v} : Set (proj c).ker) =
@@ -223,7 +227,7 @@ instance : DiscreteTopology (proj c).ker := by
   rw [h]
   exact ((isLocallyConstant_snd c).isOpen_fiber _).preimage continuous_subtypeVal
 
-/-- The kernel `0 × M` of the projection is closed when the points of `L` are closed. -/
+/-- The kernel $`0 \times M` of the projection is closed when the points of {lean}`L` are closed. -/
 theorem isClosed_ker_proj [T1Space L] : IsClosed ((proj c).ker : Set (ofTwoCocycle c)) :=
   isClosed_singleton.preimage (continuous_proj c)
 
@@ -262,9 +266,9 @@ end Trivial
 
 variable [IsTopologicalAddGroup L]
 
-/-- **Continuity of the bracket of an extension.** The bracket of the sheared Lie algebra is
-continuous exactly when the bracket of `L` is continuous, the cocycle `c` is continuous, and every
-element of `M` is annihilated by a neighbourhood of zero in `L`. -/
+/-- *Continuity of the bracket of an extension.* The bracket of the sheared Lie algebra is
+continuous exactly when the bracket of {lean}`L` is continuous, the cocycle {lean}`c` is continuous,
+and every element of {lean}`M` is annihilated by a neighbourhood of zero in {lean}`L`. -/
 theorem continuous_lie_iff :
     (Continuous fun p : ofTwoCocycle c × ofTwoCocycle c ↦ ⁅p.1, p.2⁆) ↔
       (Continuous fun p : L × L ↦ ⁅p.1, p.2⁆) ∧
@@ -309,9 +313,10 @@ theorem continuous_lie_iff :
 
 /-! ### Cohomologous cocycles -/
 
-/-- **Cohomologous cocycles give homeomorphic extensions.** The isomorphism
-`LieEquiv.ofCoboundary` from the extension of `c` to that of `c' = c + d₁₂ f`, which is
-`(x, m) ↦ (x, m - f x)`, is continuous exactly when `f` is a continuous one-cochain. -/
+/-- *Cohomologous cocycles give homeomorphic extensions.* The isomorphism
+{name}`LieEquiv.ofCoboundary` from the extension of {lean}`c` to that of $`c' = c + d_{12} f`, which
+is $`(x, m) \mapsto (x, m - f x)`, is continuous exactly when {lean}`f` is a continuous one-cochain.
+-/
 theorem continuous_ofCoboundary_iff (c' : twoCocycle R L M) (f : oneCochain R L M)
     (h : c' = c + d₁₂ R L M f) :
     Continuous (LieEquiv.ofCoboundary c c' f h) ↔ f ∈ continuousOneCochain R L M := by
@@ -327,8 +332,8 @@ theorem continuous_ofCoboundary_iff (c' : twoCocycle R L M) (f : oneCochain R L 
   -- On the section `x ↦ (x, 0)` the coefficient coordinate is `-f x`.
   simpa [Function.comp_def] using (hf.comp (inl c).continuous).neg
 
-/-- The inverse `(x, m) ↦ (x, m + f x)` of the isomorphism `LieEquiv.ofCoboundary` is continuous
-when `f` is a continuous one-cochain. -/
+/-- The inverse $`(x, m) \mapsto (x, m + f x)` of the isomorphism {name}`LieEquiv.ofCoboundary` is
+continuous when {lean}`f` is a continuous one-cochain. -/
 theorem continuous_ofCoboundary_symm (c' : twoCocycle R L M) {f : oneCochain R L M}
     (h : c' = c + d₁₂ R L M f) (hf : f ∈ continuousOneCochain R L M) :
     Continuous (LieEquiv.ofCoboundary c c' f h).symm := by

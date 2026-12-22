@@ -8,38 +8,44 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Generated.Preserves
 public import TauCeti.Algebra.Lie.G2.ShortRoot.CrossProduct.Generators
 public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.PointsFunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor invariance for the short-root type-G2 carrier over the prime field
 
-The four numbered simple root subgroups and the weight torus of the short-root type-`G₂` carrier
-over `𝔽₃` preserve the type-`G₂` cross product and fix the invariant dual form by congruence.
-Both statements are equations between matrices, so they pass from the generators to the whole
-generated subgroup of points, and hence to the universal point of the carrier's coordinate Hopf
-algebra.
+The four numbered simple root subgroups and the weight torus of the short-root type-$`G_2` carrier
+over $`\mathbb{F}_3` preserve the type-$`G_2` cross product and fix the invariant dual form by
+congruence. Both statements are equations between matrices, so they pass from the generators to the
+whole generated subgroup of points, and hence to the universal point of the carrier's coordinate
+Hopf algebra.
 
-This is what the special isogeny of characteristic three needs: by `Matrix.g2SpecialIsogeny_mul`,
-the matrix `Matrix.g2SpecialIsogeny` of signed two-by-two minors is multiplicative on a product
-`g * h` of matrices preserving the cross product whenever the left factor `g` also fixes the
-invariant dual form by congruence. Points of the carrier satisfy both hypotheses.
+This is what the special isogeny of characteristic three needs: by
+{name (scope := "TauCeti.Algebra.Lie.G2.ShortRoot.IsogenyMultiplicative")}`Matrix.g2SpecialIsogeny_mul`,
+the matrix
+{name (scope := "TauCeti.Algebra.Lie.G2.ShortRoot.SpecialIsogeny")}`Matrix.g2SpecialIsogeny` of
+signed two-by-two minors is multiplicative on a product $`g \cdot h` of matrices preserving the
+cross product whenever the left factor $`g` also fixes the invariant dual form by congruence. Points
+of the carrier satisfy both hypotheses.
 
 ## Main results
 
-* `TauCeti.G2ShortRoot.PrimeField.preservesG2Cross_of_mem_points` and
-  `TauCeti.G2ShortRoot.PrimeField.preservesDualForm_of_mem_points`: every matrix-valued point of
-  the carrier preserves both tensors.
-* `TauCeti.G2ShortRoot.PrimeField.preservesG2Cross_carrierGenericMatrix` and
-  `TauCeti.G2ShortRoot.PrimeField.preservesDualForm_carrierGenericMatrix`: the universal point
-  does too.
-* `TauCeti.G2ShortRoot.PrimeField.constantMultiplicationDefiningHopfIdeal_le_definingIdeal`: the
-  carrier is a closed subgroup scheme of the stabilizer of the reduced cross product
-  `TauCeti.G2ShortRoot.PrimeField.crossOperatorPrime`.
+* {forward}`TauCeti.G2ShortRoot.PrimeField.preservesG2Cross_of_mem_points` and
+  {forward}`TauCeti.G2ShortRoot.PrimeField.preservesDualForm_of_mem_points`: every matrix-valued
+  point of the carrier preserves both tensors.
+* {forward}`TauCeti.G2ShortRoot.PrimeField.preservesG2Cross_carrierGenericMatrix` and
+  {forward}`TauCeti.G2ShortRoot.PrimeField.preservesDualForm_carrierGenericMatrix`: the universal
+  point does too.
+* {forward}`TauCeti.G2ShortRoot.PrimeField.constantMultiplicationDefiningHopfIdeal_le_definingIdeal`:
+  the carrier is a closed subgroup scheme of the stabilizer of the reduced cross product
+  {forward}`TauCeti.G2ShortRoot.PrimeField.crossOperatorPrime`.
 
 ## References
 
-* S. Garibaldi and R. M. Guralnick, *Simple groups stabilizing polynomials*, Forum of Mathematics
-  Pi **3** (2015), §6.
-* R. W. Carter, *Simple Groups of Lie Type*, §§12.3 and 13.4.
+* S. Garibaldi and R. M. Guralnick, _Simple groups stabilizing polynomials_, Forum of Mathematics
+  Pi *3* (2015), §6.
+* R. W. Carter, _Simple Groups of Lie Type_, §§12.3 and 13.4.
 -/
 
 public section
@@ -59,8 +65,9 @@ universe v
 
 variable {A : Type v} [CommRing A] [Algebra (ZMod 3) A]
 
-/-- The cross-product operators `TauCeti.G2ShortRoot.crossOperator` reduced to `𝔽₃`: the structure
-matrices of the cross product as a constant bilinear multiplication over the prime field. -/
+/-- The cross-product operators {name}`TauCeti.G2ShortRoot.crossOperator` reduced to
+$`\mathbb{F}_3`: the structure matrices of the cross product as a constant bilinear multiplication
+over the prime field. -/
 noncomputable def crossOperatorPrime : Fin 7 → Matrix (Fin 7) (Fin 7) (ZMod 3) :=
   fun a => (crossOperator a).map (Int.cast : ℤ → ZMod 3)
 
@@ -101,8 +108,9 @@ private theorem preserves_crossOperatorPrime_iff (g : Matrix (Fin 7) (Fin 7) A) 
     simpa only [ConstantMultiplication.imageStructureMatrix_def,
       map_algebraMap_crossOperatorPrime] using h k
 
-/-- The generic matrix of `GL₇` pushed along the coordinate map of a numbered simple root
-subgroup is the matrix of the root-subgroup point at the coordinate function of `𝔾ₐ`. -/
+/-- The generic matrix of $`\operatorname{GL}_7` pushed along the coordinate map of a numbered
+simple root subgroup is the matrix of the root-subgroup point at the coordinate function of
+$`\mathbb{G}_a`. -/
 theorem map_genericMatrix_generator_inl (k : Fin 2 ⊕ Fin 2) :
     (TauCeti.GeneralLinear.genericMatrix (ZMod 3) 7).map (generator (.inl k)).hom.toAlgHom =
       ((rootSubgroupPoints k (AdditiveGroup.coordinateHopfAlgebra (ZMod 3))
@@ -126,8 +134,8 @@ theorem map_genericMatrix_generator_inl (k : Fin 2 ⊕ Fin 2) :
     TauCeti.GeneralLinear.map_genericMatrix_eq_coe_pointToGeneralLinear,
     TauCeti.GeneralLinear.pointsMulEquiv_apply]
 
-/-- The generic matrix of `GL₇` pushed along the coordinate map of the weight torus is the
-matrix of a torus point at universal coordinates. -/
+/-- The generic matrix of $`\operatorname{GL}_7` pushed along the coordinate map of the weight torus
+is the matrix of a torus point at universal coordinates. -/
 theorem exists_map_genericMatrix_generator_inr :
     ∃ s : Fin 2 → ((DiagonalizableGroup.coordinateRing (ZMod 3)
       (SplitTorus.characterGroup (Fin 2))).obj)ˣ,
@@ -157,7 +165,8 @@ theorem exists_map_genericMatrix_generator_inr :
     TauCeti.GeneralLinear.map_genericMatrix_eq_coe_pointToGeneralLinear,
     TauCeti.GeneralLinear.pointsMulEquiv_apply]
 
-/-- The matrix of the point at parameter `t` of the root subgroup numbered `inl 0`. -/
+/-- The matrix of the point at parameter {lean}`t` of the root subgroup numbered
+{name (full := Sum.inl)}`inl` $`0`. -/
 theorem coe_rootSubgroupPoints_inl_zero (t : A) :
     ((rootSubgroupPoints (.inl 0) A (Multiplicative.ofAdd t) :
         _root_.Matrix.GeneralLinearGroup (Fin 7) A) : Matrix (Fin 7) (Fin 7) A) =
@@ -166,7 +175,8 @@ theorem coe_rootSubgroupPoints_inl_zero (t : A) :
   ext i j
   fin_cases i <;> fin_cases j <;> simp [raisingMatrix, Matrix.single, mul_comm]
 
-/-- The matrix of the point at parameter `t` of the root subgroup numbered `inl 1`. -/
+/-- The matrix of the point at parameter {lean}`t` of the root subgroup numbered
+{name (full := Sum.inl)}`inl` $`1`. -/
 theorem coe_rootSubgroupPoints_inl_one (t : A) :
     ((rootSubgroupPoints (.inl 1) A (Multiplicative.ofAdd t) :
         _root_.Matrix.GeneralLinearGroup (Fin 7) A) : Matrix (Fin 7) (Fin 7) A) =
@@ -175,7 +185,8 @@ theorem coe_rootSubgroupPoints_inl_one (t : A) :
   ext i j
   fin_cases i <;> fin_cases j <;> simp [raisingMatrix]
 
-/-- The matrix of the point at parameter `t` of the root subgroup numbered `inr 0`. -/
+/-- The matrix of the point at parameter {lean}`t` of the root subgroup numbered
+{name (full := Sum.inr)}`inr` $`0`. -/
 theorem coe_rootSubgroupPoints_inr_zero (t : A) :
     ((rootSubgroupPoints (.inr 0) A (Multiplicative.ofAdd t) :
         _root_.Matrix.GeneralLinearGroup (Fin 7) A) : Matrix (Fin 7) (Fin 7) A) =
@@ -184,7 +195,8 @@ theorem coe_rootSubgroupPoints_inr_zero (t : A) :
   ext i j
   fin_cases i <;> fin_cases j <;> simp [loweringMatrix, Matrix.single, mul_comm]
 
-/-- The matrix of the point at parameter `t` of the root subgroup numbered `inr 1`. -/
+/-- The matrix of the point at parameter {lean}`t` of the root subgroup numbered
+{name (full := Sum.inr)}`inr` $`1`. -/
 theorem coe_rootSubgroupPoints_inr_one (t : A) :
     ((rootSubgroupPoints (.inr 1) A (Multiplicative.ofAdd t) :
         _root_.Matrix.GeneralLinearGroup (Fin 7) A) : Matrix (Fin 7) (Fin 7) A) =
@@ -251,16 +263,16 @@ private theorem preserves_crossOperatorPrime_map_genericMatrix_generator
       coe_weightTorusPoints, IntegralToralClosure.coe_weightTorusPoints_eq_diagonal]
     exact preservesG2Cross_diagonal_torusCharacter s
 
-/-- **The carrier preserves the cross product as a group scheme**: the Hopf ideal cutting out the
-subgroup scheme of `GL₇` preserving the reduced cross product is contained in the defining ideal
-of the carrier, so the carrier is a closed subgroup scheme of that stabilizer. -/
+/-- *The carrier preserves the cross product as a group scheme*: the Hopf ideal cutting out the
+subgroup scheme of $`\operatorname{GL}_7` preserving the reduced cross product is contained in the
+defining ideal of the carrier, so the carrier is a closed subgroup scheme of that stabilizer. -/
 theorem constantMultiplicationDefiningHopfIdeal_le_definingIdeal :
     ConstantMultiplication.definingHopfIdeal (ZMod 3) 7 crossOperatorPrime ≤ definingIdeal := by
   rw [definingIdeal_def]
   exact TauCeti.GeneralLinear.constantMultiplicationDefiningHopfIdeal_le_commonKernelHopfIdeal 7
     generator crossOperatorPrime preserves_crossOperatorPrime_map_genericMatrix_generator
 
-/-- Every point of the short-root type-`G₂` carrier preserves the invariant cross product. -/
+/-- Every point of the short-root type-$`G_2` carrier preserves the invariant cross product. -/
 theorem preservesG2Cross_of_mem_points {g : _root_.Matrix.GeneralLinearGroup (Fin 7) A}
     (hg : g ∈ points A) :
     PreservesG2Cross ((g : _root_.Matrix.GeneralLinearGroup (Fin 7) A) :
@@ -270,7 +282,7 @@ theorem preservesG2Cross_of_mem_points {g : _root_.Matrix.GeneralLinearGroup (Fi
     crossOperatorPrime preserves_crossOperatorPrime_map_genericMatrix_generator A
     (points_def A ▸ hg)
 
-/-- Every point of the short-root type-`G₂` carrier fixes the invariant dual form by
+/-- Every point of the short-root type-$`G_2` carrier fixes the invariant dual form by
 congruence. -/
 theorem preservesDualForm_of_mem_points {g : _root_.Matrix.GeneralLinearGroup (Fin 7) A}
     (hg : g ∈ points A) :

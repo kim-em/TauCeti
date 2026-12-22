@@ -8,36 +8,43 @@ module
 public import TauCeti.Algebra.DirectSum.DegreeTail
 public import TauCeti.Algebra.Lie.Free.Grading
 public import TauCeti.Algebra.Lie.LowerCentralSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Word length and the lower central series of a free Lie algebra
 
-Mathlib numbers the lower central series from zero. Its `k`-th term in a
-free Lie algebra is precisely the span of bracketed words with at least `k + 1`
+Mathlib numbers the lower central series from zero. Its $`k`-th term in a
+free Lie algebra is precisely the span of bracketed words with at least $`k + 1`
 leaves. This description holds over every commutative ring.
 
-This identifies lower central quotients with word-length truncations, so their
-elements can be studied through the homogeneous pieces of the free Lie algebra. In the language
-of degree tails, `TauCeti.FreeLieAlgebra.degreeTail_eq_lowerCentralSeries` states that the degree
-tail of word length at least `c + 1` is the `c`-th term of the lower central series.
-Thus two representatives give the same class exactly when their components agree through
-degree `c` (`TauCeti.FreeLieAlgebra.mk_eq_mk_iff_forall_decompose_eq`).
+This identifies lower central quotients with word-length truncations, so their elements can be
+studied through the homogeneous pieces of the free Lie algebra. In the language of degree tails,
+{forward}`TauCeti.FreeLieAlgebra.degreeTail_eq_lowerCentralSeries` states that the degree tail of
+word length at least $`c + 1` is the $`c`-th term of the lower central series. Thus two
+representatives give the same class exactly when their components agree through degree $`c`
+({forward}`TauCeti.FreeLieAlgebra.mk_eq_mk_iff_forall_decompose_eq`).
 
-On the free Lie algebra on two generators, evaluation at a pair `(x, y)` whose bracket `⁅x, y⁆`
-commutes with `x` and `y` kills the second term of the lower central series
-(`TauCeti.FreeLieAlgebra.lowerCentralSeries_two_le_ker_lift`). This is what reduces the BCH
+On the free Lie algebra on two generators, evaluation at a pair $`(x, y)` whose bracket $`[x, y]`
+commutes with $`x` and $`y` kills the second term of the lower central series
+({forward}`TauCeti.FreeLieAlgebra.lowerCentralSeries_two_le_ker_lift`). This is what reduces the BCH
 product of such a pair to its terms of degree at most two.
 
-Adapted from `Mei/Algebra/Lie/Free/LowerCentral.lean` in
-[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`68536122a97fed8e87bc6870b9427151971b9ab2` (Apache 2.0). The degree-tail form
-`TauCeti.FreeLieAlgebra.degreeTail_eq_lowerCentralSeries` is adapted from
-`Mei/Algebra/Lie/Free/Enveloping.lean` in the same repository, commit
-`9cf969cdee9748087aae45dbf4888a130890655c` (Apache 2.0).
+Adapted from
+[Mei/Algebra/Lie/Free/LowerCentral.lean](https://github.com/yuma-mizuno-lean/Mei/blob/68536122a97fed8e87bc6870b9427151971b9ab2/Mei/Algebra/Lie/Free/LowerCentral.lean)
+in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[68536122a97fed8e87bc6870b9427151971b9ab2][Mei-6853612] (Apache 2.0). The degree-tail form
+{forward}`TauCeti.FreeLieAlgebra.degreeTail_eq_lowerCentralSeries` is adapted from
+[Mei/Algebra/Lie/Free/Enveloping.lean](https://github.com/yuma-mizuno-lean/Mei/blob/9cf969cdee9748087aae45dbf4888a130890655c/Mei/Algebra/Lie/Free/Enveloping.lean)
+in the same repository, commit [9cf969cdee9748087aae45dbf4888a130890655c][Mei-9cf969c] (Apache 2.0).
 
 ## References
 
-* `TauCeti.lie_lowerCentralSeries_le`: bracket estimate for lower central terms.
+* {name}`TauCeti.lie_lowerCentralSeries_le`: bracket estimate for lower central terms.
+
+[Mei-6853612]: https://github.com/yuma-mizuno-lean/Mei/tree/68536122a97fed8e87bc6870b9427151971b9ab2
+[Mei-9cf969c]: https://github.com/yuma-mizuno-lean/Mei/tree/9cf969cdee9748087aae45dbf4888a130890655c
 -/
 
 public section
@@ -51,7 +58,7 @@ local notation "F" => _root_.FreeLieAlgebra R S
 -- Supply the endomorphism Lie ring required by `LieAlgebra.ad`.
 attribute [local instance] LieRing.ofAssociativeRing
 
-/-- A bracketed word of length `n` belongs to lower-central order `n - 1`. -/
+/-- A bracketed word of length $`n` belongs to lower-central order $`n - 1`. -/
 theorem word_mem_lowerCentralSeries (w : FreeMagma S) :
     word R w ∈ LieModule.lowerCentralSeries R F F (w.length - 1) := by
   induction w with
@@ -100,8 +107,8 @@ theorem lowerCentralSeries_toSubmodule_eq_span_words (k : ℕ) :
     exact LieModule.antitone_lowerCentralSeries R F F (by omega : k ≤ w.length - 1)
       (word_mem_lowerCentralSeries R w)
 
-/-- Lower-central order `k` is the sum of the homogeneous pieces of lengths
-strictly greater than `k`. Thus quotienting by that order truncates word length at `k`. -/
+/-- Lower-central order {lean}`k` is the sum of the homogeneous pieces of lengths strictly greater
+than {lean}`k`. Thus quotienting by that order truncates word length at {lean}`k`. -/
 theorem lowerCentralSeries_toSubmodule_eq_iSup (k : ℕ) :
     (LieModule.lowerCentralSeries R F F k).toSubmodule =
       ⨆ n : ℕ, ⨆ (_ : k < n), homogeneousSubmodule R S n := by
@@ -119,8 +126,8 @@ theorem lowerCentralSeries_toSubmodule_eq_iSup (k : ℕ) :
     simp only [Set.mem_ofPred_eq] at hw ⊢
     omega
 
-/-- The span of the homogeneous pieces of word length at least `c + 1` is the `c`-th term of the
-lower central series. -/
+/-- The span of the homogeneous pieces of word length at least $`c + 1` is the {lean}`c`-th term of
+the lower central series. -/
 theorem degreeTail_eq_lowerCentralSeries (c : ℕ) :
     DirectSum.degreeTail (homogeneousSubmodule R S) (Nat.castAddMonoidHom ℤ) (c + 1) =
       (LieModule.lowerCentralSeries R F F c).toSubmodule := by
@@ -129,8 +136,8 @@ theorem degreeTail_eq_lowerCentralSeries (c : ℕ) :
   simp only [Nat.coe_castAddMonoidHom]
   omega
 
-/-- Two elements have the same image in the free nilpotent quotient of class at most `c`
-exactly when their homogeneous components agree in every degree at most `c`. -/
+/-- Two elements have the same image in the free nilpotent quotient of class at most {lean}`c`
+exactly when their homogeneous components agree in every degree at most {lean}`c`. -/
 theorem mk_eq_mk_iff_forall_decompose_eq {c : ℕ} {z w : F} :
     (LieSubmodule.Quotient.mk z : F ⧸ LieModule.lowerCentralSeries R F F c) =
       LieSubmodule.Quotient.mk w ↔
@@ -145,8 +152,8 @@ section ClassTwo
 
 variable {R} {L : Type*} [LieRing L] [LieAlgebra R L]
 
-/-- If `⁅x, y⁆` commutes with `x` and `y`, then evaluation at `(x, y)` kills the second term of
-the lower central series of the free Lie algebra on two generators. -/
+/-- If $`[x, y]` commutes with {lean}`x` and {lean}`y`, then evaluation at $`(x, y)` kills the
+second term of the lower central series of the free Lie algebra on two generators. -/
 theorem lowerCentralSeries_two_le_ker_lift {x y : L} (hx : ⁅x, ⁅x, y⁆⁆ = 0)
     (hy : ⁅y, ⁅x, y⁆⁆ = 0) :
     LieModule.lowerCentralSeries R (_root_.FreeLieAlgebra R (Fin 2))

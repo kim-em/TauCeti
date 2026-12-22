@@ -8,23 +8,25 @@ module
 public import TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.Weyl.Basic
 import Mathlib.Algebra.CharP.Two
 
+set_option doc.verso true
+
 /-!
 # Involutive Weyl representatives in the short-root F₄ carrier over 𝔽₂
 
-The pinned representative `nᵢ = xᵢ(1) x₋ᵢ(-1) xᵢ(1)` is an involution over every
-commutative 𝔽₂-algebra: its integral square is the simple coroot at `-1`, which becomes
+The pinned representative $`n_i = x_i(1) x_{-i}(-1) x_i(1)` is an involution over every
+commutative 𝔽₂-algebra: its integral square is the simple coroot at $`-1`, which becomes
 the identity in characteristic two. Consequently reversing any Weyl word gives its inverse.
 These equations control cancellation of repeated simple reflections when transporting root
 subgroups. They do not assert independence of the chosen word for an abstract Weyl element.
 
-The proof uses `TauCeti.F4ShortRoot.simpleWeylPoint_sq` on the admissible
+The proof uses {name}`TauCeti.F4ShortRoot.simpleWeylPoint_sq` on the admissible
 26-dimensional integral lattice and the existing matrix comparison. No identification of
 the generated prime-field carrier with the specialization of the integral closure is needed.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemmas 19--20.
-* R. W. Carter, *Simple Groups of Lie Type*, §6.4.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemmas 19--20.
+* R. W. Carter, _Simple Groups of Lie Type_, §6.4.
 -/
 
 public section

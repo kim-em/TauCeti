@@ -9,44 +9,54 @@ public import TauCeti.Algebra.Lie.GeneralLinear.Finrank
 public import TauCeti.LinearAlgebra.End.Nilpotent.Centralizer
 import TauCeti.Algebra.Lie.OfAssociative
 import TauCeti.Combinatorics.Enumerative.Partition.ColumnSquares
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Dimensions of nilpotent orbits in `gl n` and `sl n`
+# Dimensions of nilpotent orbits in $`\operatorname{gl}(n)` and $`\operatorname{sl}(n)`
 
-Let `x : Matrix n n K` be a nilpotent matrix with Jordan partition `λ`, and write `λ'` for the
-conjugate partition. In `gl n K`, the centralizer `ker (ad x)` has dimension `∑ⱼ (λ'ⱼ)²`, so the
-tangent space `[gl n K, x]` to the adjoint orbit of `x` has dimension `n² - ∑ⱼ (λ'ⱼ)²` over every
-field.
+Let $`x : \operatorname{Matrix}(n, n, K)` be a nilpotent matrix with Jordan partition $`\lambda`,
+and write $`\lambda'` for the conjugate partition. In $`\operatorname{gl}(n, K)`, the centralizer
+$`\ker(\operatorname{ad}(x))` has dimension $`\sum_j (\lambda'_j)^2`, so the tangent space
+$`[\operatorname{gl}(n, K), x]` to the adjoint orbit of $`x` has dimension
+$`n^2 - \sum_j (\lambda'_j)^2` over every field.
 
-For `x ∈ sl n K`, when the size of the matrices is nonzero in `K`, the centralizer of `x` in
-`sl n K` has dimension `∑ⱼ (λ'ⱼ)² - 1`, so the tangent space `[sl n K, x]` to the adjoint orbit
-of `x` has dimension `n² - ∑ⱼ (λ'ⱼ)²`. Over every field this is an upper bound, because
-`[sl n K, x]` lies in `[gl n K, x]`.
+For $`x \in sl n K`, when the size of the matrices is nonzero in $`K`, the centralizer of $`x` in
+$`\operatorname{sl}(n, K)` has dimension $`\sum_j (\lambda'_j)^2 - 1`, so the tangent space
+$`[\operatorname{sl}(n, K), x]` to the adjoint orbit of $`x` has dimension
+$`n^2 - \sum_j (\lambda'_j)^2`. Over every field this is an upper bound, because
+$`[\operatorname{sl}(n, K), x]` lies in $`[\operatorname{gl}(n, K), x]`.
 
-Over every field, the tangent space has dimension at most `n² - n`, and at most `n² - n - 2`
-away from the regular Jordan type `(n)`. When the size of the matrices is nonzero in `K`, the
-regular Jordan type gives exactly `n² - n`. Under the same assumption, for `n ≥ 2` the next
-largest dimension is `n² - n - 2`, attained exactly at the subregular type `(n - 1, 1)`.
+Over every field, the tangent space has dimension at most $`n^2 - n`, and at most $`n^2 - n - 2`
+away from the regular Jordan type $`(n)`. When the size of the matrices is nonzero in $`K`, the
+regular Jordan type gives exactly $`n^2 - n`. Under the same assumption, for $`n \ge 2` the next
+largest dimension is $`n^2 - n - 2`, attained exactly at the subregular type $`(n - 1, 1)`.
 
 All statements are written additively, so no truncated subtraction occurs. The Jordan partition
-is that of the endomorphism `Matrix.toLinAlgEquiv' x` of `n → K`.
+is that of the endomorphism $`\operatorname{toLinAlgEquiv'}(x)` of $`n \to K`.
 
 ## Main results
 
-* `Matrix.finrank_ker_ad_eq_sum_sq_conjugate_parts`: the centralizer dimension in `gl n`.
-* `Matrix.finrank_range_ad_add_sum_sq_conjugate_parts`: the dimension of `[gl n K, x]`.
-* `TauCeti.finrank_ker_ad_sl_add_one_eq_sum_sq_conjugate_parts`: the centralizer dimension in
-  `sl n`.
-* `TauCeti.finrank_range_ad_sl_add_sum_sq_conjugate_parts`: the dimension of `[sl n K, x]`.
-* `TauCeti.finrank_range_ad_sl_add_sum_sq_conjugate_parts_le`: the upper bound over every field.
-* `TauCeti.finrank_range_ad_sl_add_card_eq_iff`: the regular Jordan type `(n)`.
-* `TauCeti.finrank_range_ad_sl_add_card_add_two_eq_iff`: the subregular Jordan type
-  `(n - 1, 1)`.
+* {forward}`Matrix.finrank_ker_ad_eq_sum_sq_conjugate_parts`: the centralizer dimension in
+  $`\operatorname{gl}(n)`.
+* {forward}`Matrix.finrank_range_ad_add_sum_sq_conjugate_parts`: the dimension of
+  $`[\operatorname{gl}(n, K), x]`.
+* {forward}`TauCeti.finrank_ker_ad_sl_add_one_eq_sum_sq_conjugate_parts`: the centralizer dimension
+  in $`\operatorname{sl}(n)`.
+* {forward}`TauCeti.finrank_range_ad_sl_add_sum_sq_conjugate_parts`: the dimension of
+  $`[\operatorname{sl}(n, K), x]`.
+* {forward}`TauCeti.finrank_range_ad_sl_add_sum_sq_conjugate_parts_le`: the upper bound over every
+  field.
+* {forward}`TauCeti.finrank_range_ad_sl_add_card_eq_iff`: the regular Jordan type $`(n)`.
+* {forward}`TauCeti.finrank_range_ad_sl_add_card_add_two_eq_iff`: the subregular Jordan type
+  $`(n - 1, 1)`.
 
 ## References
 
-* D. H. Collingwood and W. M. McGovern, *Nilpotent Orbits in Semisimple Lie Algebras*,
-  §6.1: dimensions of nilpotent orbits in `gl n` and `sl n` from the conjugate partition.
+* D. H. Collingwood and W. M. McGovern, _Nilpotent Orbits in Semisimple Lie Algebras_, §6.1:
+  dimensions of nilpotent orbits in $`\operatorname{gl}(n)` and $`\operatorname{sl}(n)` from the
+  conjugate partition.
 -/
 
 public section
@@ -60,8 +70,9 @@ namespace Matrix
 
 variable {K : Type*} [Field K] {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- **The centralizer of a nilpotent matrix in `gl n`.** The kernel of `ad x` on all matrices has
-dimension `∑ⱼ (λ'ⱼ)²`, where `λ'` is the conjugate of the Jordan partition of `x`. -/
+/-- *The centralizer of a nilpotent matrix in $`\operatorname{gl}(n)`.* The kernel of
+{forward_lean}`ad x` on all matrices has dimension $`\sum_j (\lambda'_j)^2`, where $`\lambda'` is
+the conjugate of the Jordan partition of {lean}`x`. -/
 theorem finrank_ker_ad_eq_sum_sq_conjugate_parts (x : Matrix n n K)
     (hx : IsNilpotent (toLinAlgEquiv' x)) :
     finrank K (LinearMap.ker (ad K (Matrix n n K) x)) =
@@ -69,9 +80,10 @@ theorem finrank_ker_ad_eq_sum_sq_conjugate_parts (x : Matrix n n K)
   rw [ker_ad_eq_centralizer, Subalgebra.finrank_toSubmodule,
     finrank_centralizer_eq_sum_sq_conjugate_jordanPartition]
 
-/-- **The dimension of a nilpotent orbit in `gl n`.** The tangent space `[gl n K, x]` to the
-adjoint orbit of a nilpotent matrix `x` has dimension `n² - ∑ⱼ (λ'ⱼ)²`, where `λ'` is the
-conjugate of the Jordan partition of `x`. -/
+/-- *The dimension of a nilpotent orbit in $`\operatorname{gl}(n)`.* The tangent space
+$`[\operatorname{gl}(n, K), x]` to the adjoint orbit of a nilpotent matrix {lean}`x` has dimension
+$`n^2 - \sum_j (\lambda'_j)^2`, where $`\lambda'` is the conjugate of the Jordan partition of
+{lean}`x`. -/
 theorem finrank_range_ad_add_sum_sq_conjugate_parts (x : Matrix n n K)
     (hx : IsNilpotent (toLinAlgEquiv' x)) :
     finrank K (LinearMap.range (ad K (Matrix n n K) x)) +
@@ -88,9 +100,10 @@ namespace TauCeti
 
 variable {K : Type*} [Field K] {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- **The centralizer of a nilpotent matrix in `sl n`.** If the size of the matrices is nonzero
-in `K`, the centralizer of a nilpotent `x ∈ sl n K` has dimension `∑ⱼ (λ'ⱼ)² - 1`, where `λ'` is
-the conjugate of the Jordan partition of `x`. -/
+/-- *The centralizer of a nilpotent matrix in $`\operatorname{sl}(n)`.* If the size of the matrices
+is nonzero in {lean}`K`, the centralizer of a nilpotent $`x \in sl n K` has dimension
+$`\sum_j (\lambda'_j)^2 - 1`, where $`\lambda'` is the conjugate of the Jordan partition of
+{lean}`x`. -/
 theorem finrank_ker_ad_sl_add_one_eq_sum_sq_conjugate_parts (hn : (Fintype.card n : K) ≠ 0)
     (x : SpecialLinear.sl n K) (hx : IsNilpotent (toLinAlgEquiv' (x : Matrix n n K))) :
     finrank K (LinearMap.ker (ad K (SpecialLinear.sl n K) x)) + 1 =
@@ -99,9 +112,10 @@ theorem finrank_ker_ad_sl_add_one_eq_sum_sq_conjugate_parts (hn : (Fintype.card 
   rw [finrank_ker_ad_sl_add_one hn,
     (x : Matrix n n K).finrank_ker_ad_eq_sum_sq_conjugate_parts hx]
 
-/-- **The dimension of a nilpotent orbit in `sl n`.** If the size of the matrices is nonzero in
-`K`, the tangent space `[sl n K, x]` to the adjoint orbit of a nilpotent `x` has dimension
-`n² - ∑ⱼ (λ'ⱼ)²`, where `λ'` is the conjugate of the Jordan partition of `x`. -/
+/-- *The dimension of a nilpotent orbit in $`\operatorname{sl}(n)`.* If the size of the matrices is
+nonzero in {lean}`K`, the tangent space $`[\operatorname{sl}(n, K), x]` to the adjoint orbit of a
+nilpotent {lean}`x` has dimension $`n^2 - \sum_j (\lambda'_j)^2`, where $`\lambda'` is the conjugate
+of the Jordan partition of {lean}`x`. -/
 theorem finrank_range_ad_sl_add_sum_sq_conjugate_parts (hn : (Fintype.card n : K) ≠ 0)
     (x : SpecialLinear.sl n K) (hx : IsNilpotent (toLinAlgEquiv' (x : Matrix n n K))) :
     finrank K (LinearMap.range (ad K (SpecialLinear.sl n K) x)) +
@@ -114,10 +128,10 @@ theorem finrank_range_ad_sl_add_sum_sq_conjugate_parts (hn : (Fintype.card n : K
   have hsl := finrank_sl_add_one K n
   omega
 
-/-- Over every field, the tangent space `[sl n K, x]` to the adjoint orbit of a nilpotent `x` has
-dimension at most `n² - ∑ⱼ (λ'ⱼ)²`, where `λ'` is the conjugate of the Jordan partition of `x`.
-Equality holds when the size of the matrices is nonzero in `K`
-(`finrank_range_ad_sl_add_sum_sq_conjugate_parts`). -/
+/-- Over every field, the tangent space $`[\operatorname{sl}(n, K), x]` to the adjoint orbit of a
+nilpotent {lean}`x` has dimension at most $`n^2 - \sum_j (\lambda'_j)^2`, where $`\lambda'` is the
+conjugate of the Jordan partition of {lean}`x`. Equality holds when the size of the matrices is
+nonzero in {lean}`K` ({name}`finrank_range_ad_sl_add_sum_sq_conjugate_parts`). -/
 theorem finrank_range_ad_sl_add_sum_sq_conjugate_parts_le
     (x : SpecialLinear.sl n K) (hx : IsNilpotent (toLinAlgEquiv' (x : Matrix n n K))) :
     finrank K (LinearMap.range (ad K (SpecialLinear.sl n K) x)) +
@@ -139,8 +153,8 @@ theorem finrank_range_ad_sl_add_sum_sq_conjugate_parts_le
   exact (Nat.add_le_add_right hmono _).trans
     ((x : Matrix n n K).finrank_range_ad_add_sum_sq_conjugate_parts hx).le
 
-/-- For a nilpotent `x ∈ sl n K`, the tangent space `[sl n K, x]` has dimension at most
-`n² - n`. -/
+/-- For a nilpotent $`x \in sl n K`, the tangent space $`[\operatorname{sl}(n, K), x]` has dimension
+at most $`n^2 - n`. -/
 theorem finrank_range_ad_sl_add_card_le
     (x : SpecialLinear.sl n K) (hx : IsNilpotent (toLinAlgEquiv' (x : Matrix n n K))) :
     finrank K (LinearMap.range (ad K (SpecialLinear.sl n K) x)) + Fintype.card n ≤
@@ -151,9 +165,10 @@ theorem finrank_range_ad_sl_add_card_le
   have hcard := Module.finrank_fintype_fun_eq_card (R := K) (η := n)
   omega
 
-/-- **The regular nilpotent orbit in `sl n`.** When the size of the matrices is nonzero in `K`, the
-tangent space `[sl n K, x]` of a nilpotent `x` has the maximal dimension `n² - n` exactly when the
-Jordan partition of `x` is the one-row partition `(n)`. -/
+/-- *The regular nilpotent orbit in $`\operatorname{sl}(n)`.* When the size of the matrices is
+nonzero in {lean}`K`, the tangent space $`[\operatorname{sl}(n, K), x]` of a nilpotent {lean}`x` has
+the maximal dimension $`n^2 - n` exactly when the Jordan partition of {lean}`x` is the one-row
+partition $`(n)`. -/
 theorem finrank_range_ad_sl_add_card_eq_iff (hn : (Fintype.card n : K) ≠ 0)
     (x : SpecialLinear.sl n K) (hx : IsNilpotent (toLinAlgEquiv' (x : Matrix n n K))) :
     finrank K (LinearMap.range (ad K (SpecialLinear.sl n K) x)) + Fintype.card n =
@@ -164,8 +179,8 @@ theorem finrank_range_ad_sl_add_card_eq_iff (hn : (Fintype.card n : K) ≠ 0)
   rw [← Nat.Partition.sum_pow_conjugate_parts_eq_self_iff _ (by decide : 2 ≠ 1)]
   omega
 
-/-- Away from the regular Jordan type, the tangent space `[sl n K, x]` of a nilpotent `x` has
-dimension at most `n² - n - 2`. -/
+/-- Away from the regular Jordan type, the tangent space $`[\operatorname{sl}(n, K), x]` of a
+nilpotent {lean}`x` has dimension at most $`n^2 - n - 2`. -/
 theorem finrank_range_ad_sl_add_card_add_two_le
     (x : SpecialLinear.sl n K) (hx : IsNilpotent (toLinAlgEquiv' (x : Matrix n n K)))
     (hreg : jordanPartition (toLinAlgEquiv' (x : Matrix n n K)) hx ≠ Nat.Partition.indiscrete _) :
@@ -176,10 +191,10 @@ theorem finrank_range_ad_sl_add_card_add_two_le
   have hcard := Module.finrank_fintype_fun_eq_card (R := K) (η := n)
   omega
 
-/-- **The subregular nilpotent orbit in `sl n`.** When the size of the matrices is nonzero in
-`K`, the tangent space `[sl n K, x]` of a nilpotent `x` has dimension two less than in the regular
-case exactly when the Jordan partition of `x` is `(n - 1, 1)`. Neither condition holds for
-`n < 2`. -/
+/-- *The subregular nilpotent orbit in $`\operatorname{sl}(n)`.* When the size of the matrices is
+nonzero in {lean}`K`, the tangent space $`[\operatorname{sl}(n, K), x]` of a nilpotent {lean}`x` has
+dimension two less than in the regular case exactly when the Jordan partition of {lean}`x` is
+$`(n - 1, 1)`. Neither condition holds for $`n < 2`. -/
 theorem finrank_range_ad_sl_add_card_add_two_eq_iff (hn : (Fintype.card n : K) ≠ 0)
     (x : SpecialLinear.sl n K) (hx : IsNilpotent (toLinAlgEquiv' (x : Matrix n n K))) :
     finrank K (LinearMap.range (ad K (SpecialLinear.sl n K) x)) + Fintype.card n + 2 =

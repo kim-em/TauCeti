@@ -8,23 +8,25 @@ module
 public import TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.Root.Subgroup
 public import TauCeti.Algebra.Lie.F4.ShortRoot.RootRelations.Short
 
+set_option doc.verso true
+
 /-!
 # The adjacent short-root relation in the characteristic-two F₄ carrier
 
-The two adjacent short simple-root subgroups of the carrier generated over `𝔽₂` have
-commutator equal to the Weyl-transported sum-root point with parameter `a * b`. Both orders
+The two adjacent short simple-root subgroups of the carrier generated over $`\mathbb{F}_2` have
+commutator equal to the Weyl-transported sum-root point with parameter $`a \cdot b`. Both orders
 have the same parameter in characteristic two. The statements hold over every commutative
-`𝔽₂`-algebra, including nonreduced algebras.
+$`\mathbb{F}_2`-algebra, including nonreduced algebras.
 
 The relations follow from the integral matrix calculation in
-`TauCeti.Algebra.Lie.F4.ShortRoot.RootRelations.Short` through the existing root-point
+{module}`TauCeti.Algebra.Lie.F4.ShortRoot.RootRelations.Short` through the existing root-point
 comparisons. They do not identify the generated carrier with a specialization of the integral
 closure, or with an independently constructed pinned group scheme.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2.
-* R. Steinberg, *Lectures on Chevalley Groups*, §§3 and 6.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2.
+* R. Steinberg, _Lectures on Chevalley Groups_, §§3 and 6.
 -/
 
 public section
@@ -35,7 +37,7 @@ namespace TauCeti.F4ShortRoot.PrimeField
 
 universe v
 
-/-- The adjacent short-root commutator has sum-root parameter `a * b`. -/
+/-- The adjacent short-root commutator has sum-root parameter $`a \cdot b`. -/
 theorem commutatorElement_rootSubgroupPoints_inl_two_three
     (A : Type v) [CommRing A] [Algebra (ZMod 2) A] (a b : A) :
     ⁅rootSubgroupPoints (.inl 2) A (Multiplicative.ofAdd a),

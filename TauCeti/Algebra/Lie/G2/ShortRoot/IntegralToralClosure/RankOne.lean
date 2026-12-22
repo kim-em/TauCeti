@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.Basic
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Diagonal.Basic
 
+set_option doc.verso true
+
 /-!
 # Rank-one maps for the short-root G₂ carrier
 
@@ -19,16 +21,16 @@ The upper and lower transvections have exactly the existing numbered root parame
 the diagonal acts through the corresponding simple coroot of the weight torus.
 
 The carrier-valued maps over fields of characteristic three and their exact images are
-constructed in `TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.RankOne`.
+constructed in {module -checked}`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.RankOne`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
-* R. W. Carter, *Simple Groups of Lie Type*, §6.4.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IX.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
+* R. W. Carter, _Simple Groups of Lie Type_, §6.4.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IX.
 
-The root coefficients and weight basis are those of `TauCeti.G2ShortRoot.raisingMatrix` and
-`TauCeti.G2ShortRoot.weight`.
+The root coefficients and weight basis are those of {name}`TauCeti.G2ShortRoot.raisingMatrix` and
+{name}`TauCeti.G2ShortRoot.weight`.
 -/
 
 public section

@@ -8,12 +8,14 @@ module
 public import TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.Root.Relations.LongPair
 public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Weyl
 
+set_option doc.verso true
+
 /-!
 # The long-root A₂ commutator in the characteristic-three G₂ carrier
 
 The three positive long-root parametrizations, normalized by pinned rank-one words,
-satisfy the A₂ commutator relation in the short-root carrier generated over `𝔽₃`.
-The parameter is the product `ab`, with no restriction on the commutative value algebra.
+satisfy the A₂ commutator relation in the short-root carrier generated over $`\mathbb{F}_3`.
+The parameter is the product $`ab`, with no restriction on the commutative value algebra.
 
 The proof transfers the integral matrix identity through the faithful matrix inclusion.
 It uses only the existing agreement of the numbered root matrices; it does not identify
@@ -22,8 +24,8 @@ independently constructed pinned simply connected group scheme.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2.
-* R. Steinberg, *Lectures on Chevalley Groups*, §§3 and 6.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2.
+* R. Steinberg, _Lectures on Chevalley Groups_, §§3 and 6.
 -/
 
 public section
@@ -34,7 +36,7 @@ namespace TauCeti.G2ShortRoot.PrimeField
 
 universe v
 
-/-- The long-root A₂ Chevalley commutator in the carrier generated over `𝔽₃`, with its
+/-- The long-root A₂ Chevalley commutator in the carrier generated over $`\mathbb{F}_3`, with its
 nonsimple root parametrizations normalized by the numbered rank-one words. -/
 theorem commutatorElement_rootSubgroupPoints_simpleWeylPoint_conj_rootSubgroupPoints
     (A : Type v) [CommRing A] [Algebra (ZMod 3) A] (a b : A) :

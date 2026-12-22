@@ -12,15 +12,19 @@ import TauCeti.Algebra.Lie.GeneralLinear.CAR.HighestWeight
 import TauCeti.Algebra.Lie.GeneralLinear.Basic
 import TauCeti.Data.Fin.Basic
 import TauCeti.LinearAlgebra.CliffordAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trace-form Casimir on the CAR module
 
-Let `Fᵢⱼ` be the normal-ordered quadratic lift of the matrix unit `Eᵢⱼ` to the Clifford
+Let $`F_{ij}` be the normal-ordered quadratic lift of the matrix unit $`E_{ij}` to the Clifford
 algebra of the trace form. The trace-form Casimir acts on the left-regular CAR module by left
-multiplication with `∑ i, j, Fᵢⱼ Fⱼᵢ`. This file proves that this Clifford element is the scalar
+multiplication with $`\sum_{i, j} F_{ij} F_{ji}`. This file proves that this Clifford element is the
+scalar
 
-`N (2 N² - 1) / 4`.
+$`N (2 N^2 - 1) / 4`.
 
 This scalar is the Casimir invariant used with the CAR occupation spectrum to constrain the
 highest weights of irreducible constituents. It is therefore an input to the constituent-weight
@@ -28,14 +32,14 @@ comparison and the resulting isotypic decomposition of the left-regular CAR modu
 
 ## Main results
 
-* `TauCeti.representation_glCasimir_car_apply`: the Casimir acts on every CAR vector by the
-  scalar `N (2 N² - 1) / 4`.
+* {forward}`TauCeti.representation_glCasimir_car_apply`: the Casimir acts on every CAR vector by the
+  scalar $`N (2 N^2 - 1) / 4`.
 
 ## References
 
-* D. Panyushev, *The exterior algebra and "spin" of an orthogonal g-module*,
+* D. Panyushev, _The exterior algebra and "spin" of an orthogonal g-module_,
   Transformation Groups 6 (2001), 371–396, Proposition 2.4 and Example 2.5(1).
-* B. Kostant, *Clifford algebra analogue of the Hopf--Koszul--Samelson theorem*,
+* B. Kostant, _Clifford algebra analogue of the Hopf--Koszul--Samelson theorem_,
   Advances in Mathematics 125 (1997), 275–350.
 -/
 
@@ -100,7 +104,7 @@ private theorem sum_carGenerator_cycle (a b : Fin N) :
   simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib]
   simp
 
-/-- The four sums left by the Leibniz rule for `⁅F_{ij} F_{ji}, E_{ab}⁆` cancel in pairs, by
+/-- The four sums left by the Leibniz rule for $`[F_{ij} F_{ji}, E_{ab}]` cancel in pairs, by
 the cyclic CAR identity. -/
 private theorem sum_carF_cancel (a b : Fin N) :
     (∑ j : Fin N, carF (K := K) a j * carGenerator j b) -
@@ -250,7 +254,7 @@ private theorem carCasimirElement_eq_scalar :
   rwa [hr'] at hr
 
 /-- The trace-form Casimir acts on the left-regular CAR module by the scalar
-`N (2 N² - 1) / 4`. -/
+$`N (2 N^2 - 1) / 4`. -/
 @[simp]
 theorem representation_glCasimir_car_apply (F : Type u) [Field F] [Invertible (2 : F)] (N : ℕ)
     (c : CliffordAlgebra (traceQuadraticForm F (Fin N))) :
@@ -265,7 +269,7 @@ namespace IsGlHighestWeightVector
 variable [CharZero K]
 
 /-- The trace-form Casimir scalar of a CAR highest-weight vector, written in the coordinates
-`a i + 1/2`, agrees with that of the reversed staircase. -/
+$`a(i) + 1/2`, agrees with that of the reversed staircase. -/
 theorem casimir_sum_eq_rev {μ : Fin N → K}
     {v : CliffordAlgebra (traceQuadraticForm K (Fin N))}
     (hv : IsGlHighestWeightVector μ v) {a : Fin N → ℕ} (hμ : ∀ i, μ i = (a i : K) + (2 : K)⁻¹) :

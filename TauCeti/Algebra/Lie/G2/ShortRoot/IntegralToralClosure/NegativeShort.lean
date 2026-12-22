@@ -6,23 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Negative nonsimple short-root subgroups of the integral G₂ toral closure
 
-Rank-one conjugation constructs the subgroups at `-(α₁ + α₂)` and `-(2α₁ + α₂)`.
-Their exact quadratic matrices, parameter recovery and torus action hold over every
-commutative ring, including nonreduced rings. These are points of the explicit integral
+Rank-one conjugation constructs the subgroups at $`-(\alpha_1 + \alpha_2)` and
+$`-(2\alpha_1 + \alpha_2)`. Their exact quadratic matrices, parameter recovery and torus action hold
+over every commutative ring, including nonreduced rings. These are points of the explicit integral
 toral closure, not an identification with an independently pinned group scheme.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §§4.4 and 5.2.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IX.
+* R. W. Carter, _Simple Groups of Lie Type_, §§4.4 and 5.2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IX.
 
 The rank-one-word construction follows
-`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Root.NegativeLong`.
-The coefficient matrices use the weight basis of `TauCeti.Algebra.Lie.G2.ShortRoot.Basic`.
+{module -checked}`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Root.NegativeLong.Basic`.
+The coefficient matrices use the weight basis of {module}`TauCeti.Algebra.Lie.G2.ShortRoot.Basic`.
 -/
 
 public section
@@ -46,27 +49,27 @@ def negativeShortRootMatrix (i : Fin 2) : Matrix (Fin 7) (Fin 7) ℤ :=
 def negativeShortRootDividedSquareMatrix (i : Fin 2) : Matrix (Fin 7) (Fin 7) ℤ :=
   if i = 0 then -Matrix.single 5 1 1 else Matrix.single 6 0 1
 
-/-- The linear coefficient at `-(α₁ + α₂)`. -/
+/-- The linear coefficient at $`-(\alpha_1 + \alpha_2)`. -/
 @[simp]
 theorem negativeShortRootMatrix_zero :
     negativeShortRootMatrix 0 = Matrix.single 2 0 1 - Matrix.single 3 1 1 +
       Matrix.single 5 3 2 - Matrix.single 6 4 1 := by
   rfl
 
-/-- The linear coefficient at `-(2α₁ + α₂)`. -/
+/-- The linear coefficient at $`-(2\alpha_1 + \alpha_2)`. -/
 @[simp]
 theorem negativeShortRootMatrix_one :
     negativeShortRootMatrix 1 = -Matrix.single 3 0 1 + Matrix.single 4 1 1 +
       Matrix.single 5 2 1 - Matrix.single 6 3 2 := by
   rfl
 
-/-- The divided square at `-(α₁ + α₂)`. -/
+/-- The divided square at $`-(\alpha_1 + \alpha_2)`. -/
 @[simp]
 theorem negativeShortRootDividedSquareMatrix_zero :
     negativeShortRootDividedSquareMatrix 0 = -Matrix.single 5 1 1 := by
   rfl
 
-/-- The divided square at `-(2α₁ + α₂)`. -/
+/-- The divided square at $`-(2\alpha_1 + \alpha_2)`. -/
 @[simp]
 theorem negativeShortRootDividedSquareMatrix_one :
     negativeShortRootDividedSquareMatrix 1 = Matrix.single 6 0 1 := by
@@ -79,10 +82,11 @@ noncomputable section
 private def shortConjugator (i : Fin 2) (A : Type v) [CommRing A] : points A :=
   if i = 0 then rankOneWordPoints 1 A else rankOneWordPoints 0 A * rankOneWordPoints 1 A
 
-/-- The negative short-root homomorphism at `-(α₁ + α₂)` (index zero) or
-`-(2α₁ + α₂)` (index one). Conjugate `rootSubgroupPoints (.inr 0)` by `w₂` or `w₁w₂`,
-respectively, where `w₁ = rankOneWordPoints 0 A` and `w₂ = rankOneWordPoints 1 A`.
-See `negativeShortRootSubgroupPoints_apply` for the normalization. -/
+/-- The negative short-root homomorphism at $`-(\alpha_1 + \alpha_2)` (index zero) or
+$`-(2\alpha_1 + \alpha_2)` (index one). Conjugate {lean}`rootSubgroupPoints (.inr 0)` by $`w_2` or
+$`w_1w_2`, respectively, where $`w_1 = \operatorname{rankOneWordPoints}(0, A)` and
+$`w_2 = \operatorname{rankOneWordPoints}(1, A)`. See
+{forward}`negativeShortRootSubgroupPoints_apply` for the normalization. -/
 def negativeShortRootSubgroupPoints (i : Fin 2) (A : Type v) [CommRing A] :
     Multiplicative A →* points A :=
   (MulAut.conj (shortConjugator i A)).toMonoidHom.comp (rootSubgroupPoints (.inr 0) A)
@@ -182,7 +186,7 @@ theorem negativeShortRootSubgroupPoints_entry (i : Fin 2) (A : Type v) [CommRing
   rw [coe_negativeShortRootSubgroupPoints]
   fin_cases i <;> simp
 
-/-- Entry `(2, 0)` recovers the parameter at `-(α₁ + α₂)`. -/
+/-- Entry $`(2, 0)` recovers the parameter at $`-(\alpha_1 + \alpha_2)`. -/
 @[simp↓]
 theorem negativeShortRootSubgroupPoints_zero_entry (A : Type v) [CommRing A]
     (u : Multiplicative A) :
@@ -190,7 +194,7 @@ theorem negativeShortRootSubgroupPoints_zero_entry (A : Type v) [CommRing A]
       Matrix (Fin 7) (Fin 7) A) 2 0 = u.toAdd :=
   negativeShortRootSubgroupPoints_entry 0 A u
 
-/-- Entry `(4, 1)` recovers the parameter at `-(2α₁ + α₂)`. -/
+/-- Entry $`(4, 1)` recovers the parameter at $`-(2\alpha_1 + \alpha_2)`. -/
 @[simp↓]
 theorem negativeShortRootSubgroupPoints_one_entry (A : Type v) [CommRing A]
     (u : Multiplicative A) :
@@ -242,7 +246,8 @@ private theorem diagonal_mul_of_shortRoot_support (i : Fin 2)
       smul_eq_mul, Matrix.map_apply, hc, Units.val_mul, Units.val_pow_eq_pow_val]
     ac_rfl
 
-/-- The torus acts by `-(α₁ + α₂)` or `-(2α₁ + α₂)`, entries five and six of the weight diagram. -/
+/-- The torus acts by $`-(\alpha_1 + \alpha_2)` or $`-(2\alpha_1 + \alpha_2)`, entries five and six
+of the weight diagram. -/
 @[simp]
 theorem weightTorusPoints_conj_negativeShortRootSubgroupPoints (i : Fin 2) (A : Type v)
     [CommRing A] (s : Fin 2 → Aˣ) (u : Multiplicative A) :

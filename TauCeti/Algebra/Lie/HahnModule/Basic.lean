@@ -9,54 +9,64 @@ public import Mathlib.Algebra.Lie.Basic
 public import TauCeti.RingTheory.HahnSeries.Bilinear
 -- Proof-only: reindexing double sums over antidiagonals.
 import TauCeti.Data.Finset.MulAntidiagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lie algebras of Hahn series with Lie algebra coefficients
 
-For a Lie ring `L` and an ordered cancellative monoid `Γ`, the Hahn series `HahnModule Γ R L` with
-coefficients in `L` form a Lie ring under the coefficient convolution
-`⁅x, y⁆_c = ∑_{a + b = c} ⁅x_a, y_b⁆`.
-Each sum is finite, because the supports are partially well-ordered, and the support of the
-bracket lies in the sum of the supports. For `Γ = ℤ` and a Lie algebra `L` over a field `K`, this is
-the formal loop algebra `L((t))`.
+For a Lie ring $`L` and an ordered cancellative monoid $`\Gamma`, the Hahn series
+$`\operatorname{HahnModule}(\Gamma, R, L)` with coefficients in $`L` form a Lie ring under the
+coefficient convolution $`[x, y]_c = \sum_{a + b = c} [x_a, y_b]`. Each sum is finite, because the
+supports are partially well-ordered, and the support of the bracket lies in the sum of the supports.
+For $`\Gamma = \mathbb{Z}` and a Lie algebra $`L` over a field $`K`, this is the formal loop algebra
+$`L((t))`.
 
-If `L` is a Lie algebra over a commutative ring `R`, the bracket is bilinear for the
-coefficientwise action of `R`, and also for the convolution action of the Hahn series
-`HahnSeries Γ R`, so `HahnModule Γ R L` is a Lie algebra over both. On monomials,
-`⁅single a x, single b y⁆ = single (a + b) ⁅x, y⁆`.
+If $`L` is a Lie algebra over a commutative ring $`R`, the bracket is bilinear for the
+coefficientwise action of $`R`, and also for the convolution action of the Hahn series
+$`\operatorname{HahnSeries}(\Gamma, R)`, so $`\operatorname{HahnModule}(\Gamma, R, L)` is a Lie
+algebra over both. On monomials,
+$`[\operatorname{single}(a, x), \operatorname{single}(b, y)] = \operatorname{single}(a + b, [x, y])`.
 
-The construction is functorial in `L`: a morphism `f : L → L'` of Lie algebras over `R`, applied
-to every coefficient, is a morphism of Lie algebras `HahnModule Γ R L → HahnModule Γ R L'` over
-`HahnSeries Γ R`, and isomorphisms of Lie algebras induce isomorphisms. This rests on the
-naturality of the coefficientwise extension of biadditive maps
-(`HahnModule.convolutionAddMonoidHom_map_map`, `HahnModule.map_convolutionAddMonoidHom`).
+The construction is functorial in $`L`: a morphism $`f : L \to L'` of Lie algebras over $`R`,
+applied to every coefficient, is a morphism of Lie algebras
+$`\operatorname{HahnModule}(\Gamma, R, L) \to \operatorname{HahnModule}(\Gamma, R, L')` over
+$`\operatorname{HahnSeries}(\Gamma, R)`, and isomorphisms of Lie algebras induce isomorphisms. This
+rests on the naturality of the coefficientwise extension of biadditive maps
+({name}`HahnModule.convolutionAddMonoidHom_map_map`,
+{name}`HahnModule.map_convolutionAddMonoidHom`).
 
 ## Main definitions and results
 
-* `HahnModule.instBracket`: the coefficient convolution bracket, the coefficientwise extension
-  `HahnModule.convolutionAddMonoidHom` of the bracket of `L`.
-* `HahnModule.of_symm_lie`: the bracket is the coefficientwise extension of the bracket of `L`.
-* `HahnModule.coeff_lie`: the coefficient formula for the bracket.
-* `HahnModule.support_lie_subset`: the support of a bracket lies in the sum of the supports.
-* `HahnModule.orderTop_add_le_lie`: over a linearly ordered `Γ`, the order of a bracket is at
-  least the sum of the orders.
-* `HahnModule.instLieRing`: the Lie ring of `L`-valued Hahn series.
-* `HahnModule.instLieAlgebra`, `HahnModule.instLieAlgebraHahnSeries`: the Lie algebra structures
-  over `R` and over `HahnSeries Γ R`.
-* `HahnModule.single_lie_single`: the bracket of two monomials.
-* `LieHom.hahnModuleMap Γ f`: the morphism of Lie algebras of Hahn series induced by `f`, with
-  coefficients `LieHom.coeff_hahnModuleMap`, compatible with identities and composition
-  (`LieHom.hahnModuleMap_id`, `LieHom.hahnModuleMap_comp`) and injective when `f` is
-  (`LieHom.hahnModuleMap_injective`).
-* `LieEquiv.hahnModuleCongr Γ e`: the isomorphism of Lie algebras of Hahn series induced by an
-  isomorphism `e`.
+* {forward}`HahnModule.instBracket`: the coefficient convolution bracket, the coefficientwise
+  extension {name}`HahnModule.convolutionAddMonoidHom` of the bracket of $`L`.
+* {forward}`HahnModule.of_symm_lie`: the bracket is the coefficientwise extension of the bracket of
+  $`L`.
+* {forward}`HahnModule.coeff_lie`: the coefficient formula for the bracket.
+* {forward}`HahnModule.support_lie_subset`: the support of a bracket lies in the sum of the
+  supports.
+* {forward}`HahnModule.orderTop_add_le_lie`: over a linearly ordered $`\Gamma`, the order of a
+  bracket is at least the sum of the orders.
+* {forward}`HahnModule.instLieRing`: the Lie ring of $`L`-valued Hahn series.
+* {forward}`HahnModule.instLieAlgebra`, {forward}`HahnModule.instLieAlgebraHahnSeries`: the Lie
+  algebra structures over $`R` and over $`\operatorname{HahnSeries}(\Gamma, R)`.
+* {forward}`HahnModule.single_lie_single`: the bracket of two monomials.
+* {forward}`LieHom.hahnModuleMap` (for Γ and $`f`): the morphism of Lie algebras of Hahn series
+  induced by $`f`, with coefficients {forward}`LieHom.coeff_hahnModuleMap`, compatible with
+  identities and composition ({forward}`LieHom.hahnModuleMap_id`,
+  {forward}`LieHom.hahnModuleMap_comp`) and injective when $`f` is
+  ({forward}`LieHom.hahnModuleMap_injective`).
+* {forward}`LieEquiv.hahnModuleCongr` (for Γ and $`e`): the isomorphism of Lie algebras of Hahn
+  series induced by an isomorphism $`e`.
 
 ## References
 
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, §1.2.
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, §1.2.
 
-The proof of the Leibniz rule reindexes double sums over antidiagonals, following the proof of
-`HahnSeries.mul_assoc` in Mathlib's `Mathlib/RingTheory/HahnSeries/Multiplication.lean`.
+The proof of the Leibniz rule reindexes double sums over antidiagonals, following Mathlib's proof
+that multiplication on {name}`HahnSeries` is associative (for its {name}`NonUnitalSemiring`
+instance) in {module}`Mathlib.RingTheory.HahnSeries.Multiplication`.
 -/
 
 public section
@@ -73,19 +83,19 @@ section LieRing
 
 variable [SMul R L] [LieRing L]
 
-/-- The coefficient convolution bracket `⁅x, y⁆_c = ∑_{a + b = c} ⁅x_a, y_b⁆` of Hahn series
-with coefficients in a Lie ring: the coefficientwise extension `convolutionAddMonoidHom` of the
-biadditive bracket of `L`. -/
+/-- The coefficient convolution bracket $`[x, y]_c = \sum_{a + b = c} [x_a, y_b]` of Hahn series
+with coefficients in a Lie ring: the coefficientwise extension {name}`convolutionAddMonoidHom` of
+the biadditive bracket of {lean}`L`. -/
 instance instBracket : Bracket (HahnModule Γ R L) (HahnModule Γ R L) where
   bracket x y := of R (convolutionAddMonoidHom Γ R (LieRingModule.toEnd L L) x y)
 
-/-- Read through `HahnModule.of`, the bracket is the coefficientwise extension
-`convolutionAddMonoidHom` of the bracket of `L`. -/
+/-- Read through {name}`HahnModule.of`, the bracket is the coefficientwise extension
+{name}`convolutionAddMonoidHom` of the bracket of {lean}`L`. -/
 theorem of_symm_lie (x y : HahnModule Γ R L) :
     (of R).symm ⁅x, y⁆ = convolutionAddMonoidHom Γ R (LieRingModule.toEnd L L) x y :=
   rfl
 
-/-- The coefficient formula `⁅x, y⁆_c = ∑_{a + b = c} ⁅x_a, y_b⁆`. -/
+/-- The coefficient formula $`[x, y]_c = \sum_{a + b = c} [x_a, y_b]`. -/
 theorem coeff_lie (x y : HahnModule Γ R L) (c : Γ) :
     ((of R).symm ⁅x, y⁆).coeff c =
       ∑ ij ∈ antidiagonal ((of R).symm x).isPWO_support ((of R).symm y).isPWO_support c,
@@ -120,7 +130,7 @@ theorem support_lie_subset (x y : HahnModule Γ R L) :
   rw [of_symm_lie]
   exact support_convolutionAddMonoidHom_subset _ x y
 
-/-- The bracket of two monomials: `⁅x t ^ a, y t ^ b⁆ = ⁅x, y⁆ t ^ (a + b)`. -/
+/-- The bracket of two monomials: $`[x t^a, y t^b] = [x, y] t^{a + b}`. -/
 @[simp]
 theorem single_lie_single (a b : Γ) (x y : L) :
     ⁅of R (HahnSeries.single a x), of R (HahnSeries.single b y)⁆ =
@@ -173,7 +183,7 @@ instance instLieRing : LieRing (HahnModule Γ R L) where
     · exact (sum_sigma_antidiagonal_left_comm hy hx hz d fun j i k ↦
         ⁅((of R).symm y).coeff j, ⁅((of R).symm x).coeff i, ((of R).symm z).coeff k⁆⁆).symm
 
-/-- Over a linearly ordered `Γ`, the order of a bracket is at least the sum of the orders. -/
+/-- Over a linearly ordered {lean}`Γ`, the order of a bracket is at least the sum of the orders. -/
 theorem orderTop_add_le_lie {Γ : Type*} [AddCommMonoid Γ] [LinearOrder Γ]
     [IsOrderedCancelAddMonoid Γ] (x y : HahnModule Γ R L) :
     ((of R).symm x).orderTop + ((of R).symm y).orderTop ≤ ((of R).symm ⁅x, y⁆).orderTop := by
@@ -197,7 +207,7 @@ section LieAlgebra
 
 variable [CommRing R] [LieRing L] [LieAlgebra R L]
 
-/-- The convolution bracket is bilinear for the coefficientwise action of `R`. -/
+/-- The convolution bracket is bilinear for the coefficientwise action of {lean}`R`. -/
 instance instLieAlgebra : LieAlgebra R (HahnModule Γ R L) where
   lie_smul r x y := by
     ext c
@@ -206,8 +216,8 @@ instance instLieAlgebra : LieAlgebra R (HahnModule Γ R L) where
     simp only [of_symm_smul', HahnSeries.coeff_smul, lie_smul]
 
 /-- The convolution bracket is bilinear for the convolution action of the Hahn series
-`HahnSeries Γ R`. For `Γ = ℤ` this makes the formal loop algebra `L((t))` a Lie algebra over the
-Laurent series `R((t))`. -/
+{lean}`HahnSeries Γ R`. For $`\Gamma = \mathbb{Z}` this makes the formal loop algebra $`L((t))` a
+Lie algebra over the Laurent series $`R((t))`. -/
 instance instLieAlgebraHahnSeries : LieAlgebra (HahnSeries Γ R) (HahnModule Γ R L) where
   lie_smul f x y := by
     ext d
@@ -237,10 +247,10 @@ variable {Γ R L L' L'' : Type*} [AddCommMonoid Γ] [PartialOrder Γ] [IsOrdered
   [LieAlgebra R L'']
 
 variable (Γ) in
-/-- A morphism `f : L → L'` of Lie algebras over `R` induces, coefficient by coefficient, a
-morphism of Lie algebras `HahnModule Γ R L → HahnModule Γ R L'` over `HahnSeries Γ R`, sending
-`∑ xₐ tᵃ` to `∑ f (xₐ) tᵃ`. For `Γ = ℤ` this is the functoriality of the formal loop algebra
-`L((t))` in `L`. -/
+/-- A morphism $`f : L \to L'` of Lie algebras over {lean}`R` induces, coefficient by coefficient, a
+morphism of Lie algebras {lean}`HahnModule Γ R L → HahnModule Γ R L'` over {lean}`HahnSeries Γ R`,
+sending $`\sum x_a t^a` to $`\sum f(x_a) t^a`. For $`\Gamma = \mathbb{Z}` this is the functoriality
+of the formal loop algebra $`L((t))` in {lean}`L`. -/
 def hahnModuleMap (f : L →ₗ⁅R⁆ L') : HahnModule Γ R L →ₗ⁅HahnSeries Γ R⁆ HahnModule Γ R L' where
   toFun x := of R (((of R).symm x).map f)
   map_add' x y := by
@@ -261,23 +271,25 @@ def hahnModuleMap (f : L →ₗ⁅R⁆ L') : HahnModule Γ R L →ₗ⁅HahnSeri
     ext u v
     simp
 
-/-- Reading `f.hahnModuleMap Γ x` through `HahnModule.of` applies `f` to every coefficient. -/
+/-- Reading {lean}`f.hahnModuleMap Γ x` through {name}`HahnModule.of` applies {lean}`f` to every
+coefficient. -/
 @[simp]
 theorem of_symm_hahnModuleMap (f : L →ₗ⁅R⁆ L') (x : HahnModule Γ R L) :
     (of R).symm (f.hahnModuleMap Γ x) = ((of R).symm x).map f :=
   (rfl)
 
-/-- The coefficients of `f.hahnModuleMap Γ x` are the images under `f` of those of `x`. -/
+/-- The coefficients of {lean}`f.hahnModuleMap Γ x` are the images under {lean}`f` of those of
+{lean}`x`. -/
 theorem coeff_hahnModuleMap (f : L →ₗ⁅R⁆ L') (x : HahnModule Γ R L) (a : Γ) :
     ((of R).symm (f.hahnModuleMap Γ x)).coeff a = f (((of R).symm x).coeff a) :=
   (rfl)
 
-/-- On the series attached to `x`, the induced map applies `f` to every coefficient. -/
+/-- On the series attached to {lean}`x`, the induced map applies {lean}`f` to every coefficient. -/
 theorem hahnModuleMap_of (f : L →ₗ⁅R⁆ L') (x : HahnSeries Γ L) :
     f.hahnModuleMap Γ (of R x) = of R (x.map f) :=
   (rfl)
 
-/-- The monomial `x tᵃ` goes to the monomial `f (x) tᵃ`. -/
+/-- The monomial $`x t^a` goes to the monomial $`f (x) t^a`. -/
 @[simp]
 theorem hahnModuleMap_single (f : L →ₗ⁅R⁆ L') (a : Γ) (x : L) :
     f.hahnModuleMap Γ (of R (HahnSeries.single a x)) = of R (HahnSeries.single a (f x)) := by
@@ -285,7 +297,7 @@ theorem hahnModuleMap_single (f : L →ₗ⁅R⁆ L') (a : Γ) (x : L) :
   by_cases h : b = a <;> simp [h]
 
 variable (Γ R L) in
-/-- The identity of `L` induces the identity of `HahnModule Γ R L`. -/
+/-- The identity of {lean}`L` induces the identity of {lean}`HahnModule Γ R L`. -/
 @[simp]
 theorem hahnModuleMap_id :
     (LieHom.id : L →ₗ⁅R⁆ L).hahnModuleMap Γ = LieHom.id := by
@@ -316,8 +328,9 @@ variable {Γ R L L' L'' : Type*} [AddCommMonoid Γ] [PartialOrder Γ] [IsOrdered
   [LieAlgebra R L'']
 
 variable (Γ) in
-/-- An isomorphism `e : L ≃ L'` of Lie algebras over `R` induces, coefficient by coefficient, an
-isomorphism of Lie algebras `HahnModule Γ R L ≃ HahnModule Γ R L'` over `HahnSeries Γ R`. -/
+/-- An isomorphism $`e : L \simeq L'` of Lie algebras over {lean}`R` induces, coefficient by
+coefficient, an isomorphism of Lie algebras {lean}`HahnModule Γ R L ≃ HahnModule Γ R L'` over
+{lean}`HahnSeries Γ R`. -/
 def hahnModuleCongr (e : L ≃ₗ⁅R⁆ L') :
     HahnModule Γ R L ≃ₗ⁅HahnSeries Γ R⁆ HahnModule Γ R L' where
   __ := (e : L →ₗ⁅R⁆ L').hahnModuleMap Γ
@@ -336,7 +349,8 @@ theorem coe_hahnModuleCongr (e : L ≃ₗ⁅R⁆ L') :
       (e : L →ₗ⁅R⁆ L').hahnModuleMap Γ :=
   (rfl)
 
-/-- Reading `e.hahnModuleCongr Γ x` through `HahnModule.of` applies `e` to every coefficient. -/
+/-- Reading {lean}`e.hahnModuleCongr Γ x` through {name}`HahnModule.of` applies {lean}`e` to every
+coefficient. -/
 @[simp]
 theorem of_symm_hahnModuleCongr (e : L ≃ₗ⁅R⁆ L') (x : HahnModule Γ R L) :
     (of R).symm (e.hahnModuleCongr Γ x) = ((of R).symm x).map e :=
@@ -349,7 +363,8 @@ theorem hahnModuleCongr_symm (e : L ≃ₗ⁅R⁆ L') :
   (rfl)
 
 variable (Γ R L) in
-/-- The identity isomorphism of `L` induces the identity isomorphism of `HahnModule Γ R L`. -/
+/-- The identity isomorphism of {lean}`L` induces the identity isomorphism of
+{lean}`HahnModule Γ R L`. -/
 @[simp]
 theorem hahnModuleCongr_refl : (LieEquiv.refl : L ≃ₗ⁅R⁆ L).hahnModuleCongr Γ = LieEquiv.refl := by
   ext x a

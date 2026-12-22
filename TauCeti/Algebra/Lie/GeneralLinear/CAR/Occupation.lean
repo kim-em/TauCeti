@@ -6,47 +6,54 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.GeneralLinear.Clifford
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Occupation elements in the CAR algebra
 
-For the Clifford algebra of the trace form on matrices, write `dᵢⱼ = ι(Eᵢⱼ)`. This file studies
-the normalized quadratic elements
+For the Clifford algebra of the trace form on matrices, write $`d_{ij} = \iota(E_{ij})`. This file
+studies the normalized quadratic elements
 
-`pᵢⱼ = 1/2 dᵢⱼ dⱼᵢ`.
+$`p_{ij} = 1/2 d_{ij} d_{ji}`.
 
-When `i ≠ j`, these are occupation projections for the hyperbolic plane spanned by `Eᵢⱼ` and
-`Eⱼᵢ`. Their two orders are orthogonal. When `2` is invertible, the CAR relations also give
-`pᵢⱼ + pⱼᵢ = 1`; in characteristic two the normalization vanishes instead, so the elements remain
-idempotent in every characteristic. All of the occupation elements commute with one another.
-Finally, the diagonal normal-ordered lift is the sum `Fᵢᵢ = ∑ k, pᵢₖ`; for a linearly ordered index
-type this can be oriented using only the positive pairs. These formulas supply the commuting
-off-diagonal zero-one operators used to calculate weights in the left regular CAR module.
+When $`i \ne j`, these are occupation projections for the hyperbolic plane spanned by $`E_{ij}` and
+$`E_{ji}`. Their two orders are orthogonal. When $`2` is invertible, the CAR relations also give
+$`p_{ij} + p_{ji} = 1`; in characteristic two the normalization vanishes instead, so the elements
+remain idempotent in every characteristic. All of the occupation elements commute with one another.
+Finally, the diagonal normal-ordered lift is the sum $`F_{ii} = \sum_k p_{ik}`; for a linearly
+ordered index type this can be oriented using only the positive pairs. These formulas supply the
+commuting off-diagonal zero-one operators used to calculate weights in the left regular CAR module.
 
 ## Main definitions
 
-* `TauCeti.carOccupationElement`: the normalized quadratic element `pᵢⱼ`.
+* {forward}`TauCeti.carOccupationElement`: the normalized quadratic element $`p_{ij}`.
 
 ## Main results
 
-* `TauCeti.carOccupationElement_add_swap`: `pᵢⱼ + pⱼᵢ = 1`.
-* `TauCeti.isIdempotentElem_carOccupationElement`: off-diagonal `pᵢⱼ` are idempotent.
-* `TauCeti.carOccupationElement_mul_self`: the corresponding multiplication normal form.
-* `TauCeti.commute_carOccupationElement`: all occupation elements commute.
-* `TauCeti.glCliffordHom_single_self_eq_sum_occupation`: `Fᵢᵢ = ∑ k, pᵢₖ`.
-* `TauCeti.sum_glCliffordHom_single_self_eq_cut_occupation`: summing the diagonal lifts over a
-  subset leaves a scalar internal contribution and the occupation elements crossing its cut.
+* {forward}`TauCeti.carOccupationElement_add_swap`: $`p_{ij} + p_{ji} = 1`.
+* {forward}`TauCeti.isIdempotentElem_carOccupationElement`: off-diagonal $`p_{ij}` are idempotent.
+* {forward}`TauCeti.carOccupationElement_mul_self`: the corresponding multiplication normal form.
+* {forward}`TauCeti.commute_carOccupationElement`: all occupation elements commute.
+* {forward}`TauCeti.glCliffordHom_single_self_eq_sum_occupation`: $`F_{ii} = \sum_k p_{ik}`.
+* {forward}`TauCeti.sum_glCliffordHom_single_self_eq_cut_occupation`: summing the diagonal lifts
+  over a subset leaves a scalar internal contribution and the occupation elements crossing its cut.
 
 ## References
 
-* D. Panyushev, *The exterior algebra and "spin" of an orthogonal g-module*,
+* D. Panyushev, _The exterior algebra and "spin" of an orthogonal g-module_,
   Transformation Groups 6 (2001), 371–396, Proposition 2.4 and Example 2.5(1).
-* D. Shlyakhtenko, *Failure of Strong Convergence of Matrices with Fermionic Entries*,
+* D. Shlyakhtenko, _Failure of Strong Convergence of Matrices with Fermionic Entries_,
   arXiv:2606.28648, §2.3.
-* D. Shlyakhtenko, [`car-matrices`](https://github.com/shlyakhtenko/car-matrices),
-  `MatrixNormShort/SpinExtraction.lean` at commit `659be0c6466c3ef9dbbe0e0a313f2cbb2c37d5f9`,
-  the related Lean formalization of pair projectors and their commutation and idempotence.
-* C. Chevalley, *The Algebraic Theory of Spinors*, Columbia University Press, 1954.
+* D. Shlyakhtenko, [car-matrices](https://github.com/shlyakhtenko/car-matrices),
+  [MatrixNormShort/SpinExtraction.lean][SpinExtraction] at commit
+  [659be0c6466c3ef9dbbe0e0a313f2cbb2c37d5f9][carmatrices-659be0c], the related Lean formalization of
+  pair projectors and their commutation and idempotence.
+* C. Chevalley, _The Algebraic Theory of Spinors_, Columbia University Press, 1954.
+
+[SpinExtraction]: https://github.com/shlyakhtenko/car-matrices/blob/659be0c6466c3ef9dbbe0e0a313f2cbb2c37d5f9/MatrixNormShort/SpinExtraction.lean
+[carmatrices-659be0c]: https://github.com/shlyakhtenko/car-matrices/tree/659be0c6466c3ef9dbbe0e0a313f2cbb2c37d5f9
 -/
 
 public section
@@ -65,8 +72,8 @@ private theorem polar_single_single_eq_zero [DecidableEq n] (i j k l : n)
     ← traceBilinForm_apply, traceBilinForm_single_single, ite_eq_right h]
   simp
 
-/-- The occupation element for the ordered matrix-unit pair `(i, j)`, normalized so that it is an
-idempotent off the diagonal. For `i = j` it is the scalar `1/2`. -/
+/-- The occupation element for the ordered matrix-unit pair $`(i, j)`, normalized so that it is an
+idempotent off the diagonal. For $`i = j` it is the scalar $`1/2`. -/
 noncomputable def carOccupationElement (i j : n) :
     CliffordAlgebra (traceQuadraticForm K n) :=
   (2 : K)⁻¹ • (carGenerator (R := K) i j * carGenerator j i)
@@ -78,7 +85,7 @@ theorem carOccupationElement_def (i j : n) :
         (carGenerator (R := K) i j * carGenerator j i) := by
   rfl
 
-/-- The diagonal occupation element is the scalar `1/2`. -/
+/-- The diagonal occupation element is the scalar $`1/2`. -/
 @[simp]
 theorem carOccupationElement_self (i : n) :
     carOccupationElement (K := K) i i = (2 : K)⁻¹ • 1 := by
@@ -101,7 +108,7 @@ section Half
 variable [Invertible (2 : K)]
 
 /-- The two orientations of an occupation element are complementary. This also holds on the
-diagonal, where both terms are the scalar `1/2`. -/
+diagonal, where both terms are the scalar $`1/2`. -/
 @[simp]
 theorem carOccupationElement_add_swap (i j : n) :
     carOccupationElement (K := K) i j + carOccupationElement (K := K) j i = 1 := by
@@ -189,14 +196,14 @@ section Diagonal
 variable [DecidableEq n] [Invertible (2 : K)]
 
 /-- A diagonal normal-ordered generator is the sum of all occupation elements with its first
-index fixed. The diagonal summand is the scalar `1/2`. -/
+index fixed. The diagonal summand is the scalar $`1/2`. -/
 theorem glCliffordHom_single_self_eq_sum_occupation (i : n) :
     glCliffordHom (K := K) (n := n) (Matrix.single i i 1) =
       ∑ k : n, carOccupationElement (K := K) i k := by
   rw [glCliffordHom_single, Finset.smul_sum]
   simp only [carOccupationElement]
 
-/-- Orient the diagonal lift using only positive-pair occupation projections. Below `i`, the
+/-- Orient the diagonal lift using only positive-pair occupation projections. Below {lean}`i`, the
 opposite orientation is replaced by its complement. -/
 theorem glCliffordHom_single_self_eq_sum_positive_occupation
     [LinearOrder n] (i : n) :
@@ -247,9 +254,10 @@ private theorem sum_carOccupationElement_internal (s : Finset n) :
       rw [div_eq_mul_inv]
       ring
 
-/-- Summing the diagonal normal-ordered lifts over `s` leaves the scalar contribution from pairs
-with both indices in `s`, together with the occupation elements whose first index lies in `s` and
-whose second index lies outside it. The scalar is `|s|² / 2`, including the diagonal halves. -/
+/-- Summing the diagonal normal-ordered lifts over {lean}`s` leaves the scalar contribution from
+pairs with both indices in {lean}`s`, together with the occupation elements whose first index lies
+in {lean}`s` and whose second index lies outside it. The scalar is $`|s|^2 / 2`, including the
+diagonal halves. -/
 theorem sum_glCliffordHom_single_self_eq_cut_occupation (s : Finset n) :
     (∑ i ∈ s, glCliffordHom (K := K) (n := n) (Matrix.single i i 1)) =
       ((s.card : K) ^ 2 / 2) • (1 : CliffordAlgebra (traceQuadraticForm K n)) +

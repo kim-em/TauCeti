@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.Lie.F4.ShortRoot.Quotient.Action
 
+set_option doc.verso true
+
 /-!
 # Pinned coordinates on the modular F4 quotient
 
@@ -17,8 +19,8 @@ normalization.
 
 ## References
 
-* R. Steinberg, *Endomorphisms of linear algebraic groups*, Memoirs AMS 80 (1968), §11.
-* R. W. Carter, *Simple Groups of Lie Type*, §12.3.
+* R. Steinberg, _Endomorphisms of linear algebraic groups_, Memoirs AMS 80 (1968), §11.
+* R. W. Carter, _Simple Groups of Lie Type_, §12.3.
 -/
 
 public section
@@ -49,13 +51,13 @@ theorem isogenyExponent_inr (j : Fin 4) :
     isogenyExponent (.inr j) = isogenyExponent (.inl j) :=
   rfl
 
-/-- The special-isogeny parameter exponent is one at the two long nodes `0` and `1`. -/
+/-- The special-isogeny parameter exponent is one at the two long nodes $`0` and $`1`. -/
 @[simp] theorem isogenyExponent_inl_castAdd (i : Fin 2) :
     isogenyExponent (.inl (i.castAdd 2)) = 1 := by
   revert i
   decide
 
-/-- The special-isogeny parameter exponent is two at the two short nodes `2` and `3`. -/
+/-- The special-isogeny parameter exponent is two at the two short nodes $`2` and $`3`. -/
 @[simp] theorem isogenyExponent_inl_addNat (i : Fin 2) :
     isogenyExponent (.inl (i.addNat 2)) = 2 := by
   revert i
@@ -90,7 +92,7 @@ open LieModule
 noncomputable section
 
 /-- The coordinate identification from the long-root quotient to the short-root ideal.  Both
-sides use the same `Fin 26` labels, already normalized by the special root permutation. -/
+sides use the same {lean}`Fin 26` labels, already normalized by the special root permutation. -/
 noncomputable def f4ShortRootQuotientToIdealEquiv :
     (f4ModularChevalleyLieAlgebra ⧸ f4ShortRootSubspace) ≃ₗ[ZMod 2]
       f4ShortRootLieIdeal :=
@@ -274,9 +276,9 @@ theorem f4SpecialIsogenyIndexEquiv_f4SignedSimpleRootIndex
       f4SignedSimpleRootIndex_inr, Fin.revPerm_apply,
       f4SpecialIsogenyIndexEquiv_f4OppositeRootIndex, hpos]
 
-/-- If the special-isogeny images of three roots satisfy `γ' = β' + α'`, with `α'` the image of the
-signed simple root `k`, then the ideal first-order column of the reversed label sends the
-short-root basis vector at `β'` to the one at `γ'`. -/
+/-- If the special-isogeny images of three roots satisfy $`\gamma' = \beta' + \alpha'`, with
+$`\alpha'` the image of the signed simple root {lean}`k`, then the ideal first-order column of the
+reversed label sends the short-root basis vector at $`\beta'` to the one at $`\gamma'`. -/
 theorem f4ShortRootIdealFirstColumn_eq_basis_of_specialMap_add
     (k : Fin 4 ⊕ Fin 4) (iβ iγ : F4ShortRootIndex)
     (hadd : f4SimplyConnectedRootDatum.root iγ.val =

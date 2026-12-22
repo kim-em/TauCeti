@@ -9,15 +9,18 @@ public import TauCeti.Algebra.Lie.E6.DoubledMinuscule.Generated.Positive.Basic
 public import TauCeti.Algebra.Lie.E6.DoubledMinuscule.Generated.StandardComodule
 public import TauCeti.Algebra.AlgebraicGroup.Torus.Basic
 import TauCeti.Algebra.AlgebraicGroup.Hopf.KernelPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The closed weight torus of the generated doubled E₆ subgroup
 
-The weights of `V(ϖ₁) ⊕ V(ϖ₆)` span the full type-E₆ character lattice. Restriction from the
-subgroup generated over the ground ring to its weight torus is therefore surjective. Its kernel
-cuts out a closed rank-six split torus, contained in the generated positive subgroup. The torus
-ideal commutes with free scalar extension, and its points give precisely the named doubled
-minuscule weight-torus matrices over every commutative value algebra.
+The weights of $`V(\varpi_1) \oplus V(\varpi_6)` span the full type-E₆ character lattice.
+Restriction from the subgroup generated over the ground ring to its weight torus is therefore
+surjective. Its kernel cuts out a closed rank-six split torus, contained in the generated positive
+subgroup. The torus ideal commutes with free scalar extension, and its points give precisely the
+named doubled minuscule weight-torus matrices over every commutative value algebra.
 
 These are the closed torus data needed for a pinning. Neither maximality nor identification
 with the pinned simply connected group is asserted. The generated subgroup is not identified
@@ -25,10 +28,12 @@ with the specialization of the integral toral-closure carrier.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 3 and 17.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 3 and 17.
 * The quotient, point and scalar-extension arguments follow
-  `TauCeti.Algebra.Lie.E7.Minuscule.Generated.WeightTorus`, using the doubled E₆ weights and
-  its existing `generatedWeightTorusCoordinateMap` rather than a new torus morphism.
+  {module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Generated.WeightTorus`, using the doubled E₆
+  weights and its existing
+  {forward_lean (ns := TauCeti.E6DoubledMinuscule.Generated)}`generatedWeightTorusCoordinateMap`
+  rather than a new torus morphism.
 -/
 
 public section
@@ -142,8 +147,8 @@ theorem pointsMulEquiv_mapPointsFunctor_generatedWeightTorusCoordinateMap
   rw [coe_weightTorusPoints, UniversalEnvelopingAlgebra.kostantTorusMatrix_apply,
       Matrix.GeneralLinearGroup.coe_diagonal_apply]
 
-/-- The closed generated torus maps to exactly the named weight-torus matrices in `GL₅₄`.
-The value algebra need not be reduced or a field. -/
+/-- The closed generated torus maps to exactly the named weight-torus matrices in
+$`\operatorname{GL}_{54}`. The value algebra need not be reduced or a field. -/
 theorem map_quotientPointsSubgroup_weightTorusDefiningIdeal (A : CommAlgCat.{v} R) :
     (CommHopfAlgCat.quotientPointsSubgroup (generatedCoordinateHopfAlgebra R)
         (weightTorusDefiningIdeal R) A).map

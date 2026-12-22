@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.QuotientSpecialIsogeny
 public import TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.Root.Subgroup
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.F4.Weyl.SpecialMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exceptional F₄ isogeny on Weyl-transported root subgroups
@@ -26,17 +29,21 @@ identified with the pinned simply connected group scheme.
 
 ## Main results
 
-* `specialIsogeny_weylRootSubgroupPoints`: the formula for every Weyl presentation.
-* `specialIsogeny_rootSubgroupPointsAt`: the formula for every selected root map.
-* `geckWeylRootIndex_map_rootSubgroupPresentation`: identification of its target root.
+* {forward (full := TauCeti.F4ShortRoot.PrimeField.specialIsogeny_weylRootSubgroupPoints)}`specialIsogeny_weylRootSubgroupPoints`:
+  the formula for every Weyl presentation.
+* {forward (full := TauCeti.F4ShortRoot.PrimeField.specialIsogeny_rootSubgroupPointsAt)}`specialIsogeny_rootSubgroupPointsAt`:
+  the formula for every selected root map.
+* {forward (full := TauCeti.F4ShortRoot.PrimeField.geckWeylRootIndex_map_rootSubgroupPresentation)}`geckWeylRootIndex_map_rootSubgroupPresentation`:
+  identification of its target root.
 
-The construction uses the simple-root equations of `QuotientSpecialIsogeny` and the
-closed root maps of `PrimeField.Root.Subgroup`.
+The construction uses the simple-root equations of
+{module}`TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.QuotientSpecialIsogeny` and the closed root
+maps of {module}`TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.Root.Subgroup`.
 
 ## References
 
-* R. Steinberg, *Endomorphisms of Linear Algebraic Groups*, §11.
-* R. W. Carter, *Simple Groups of Lie Type*, §§12.3--12.4.
+* R. Steinberg, _Endomorphisms of Linear Algebraic Groups_, §11.
+* R. W. Carter, _Simple Groups of Lie Type_, §§12.3--12.4.
 -/
 
 public section
@@ -66,7 +73,7 @@ variable (A : Type) [CommRing A] [Algebra (ZMod 2) A]
   | cons j l ih => simp [ih]
 
 /-- On every Weyl-transported root subgroup, the special isogeny replaces each node of the
-Weyl word, and its starting node, by `lengthPermF4`, preserving word order and using the
+Weyl word, and its starting node, by {name}`lengthPermF4`, preserving word order and using the
 exponent prescribed at the starting simple root. -/
 @[simp↓] theorem specialIsogeny_weylRootSubgroupPoints (l : List (Fin 4)) (i : Fin 4)
     (u : Multiplicative A) :
@@ -77,7 +84,7 @@ exponent prescribed at the starting simple root. -/
     specialIsogeny_weylWordPoint, specialIsogeny_rootSubgroupPoints,
     isogenyReverse, Sum.map_inl, lengthPermF4_apply, Fin.revPerm_apply]
 
-/-- The Weyl presentation with each node mapped by `lengthPermF4` parametrizes the
+/-- The Weyl presentation with each node mapped by {name}`lengthPermF4` parametrizes the
 length-exchanged root of a selected root. -/
 theorem geckWeylRootIndex_map_rootSubgroupPresentation (k : Fin F4.numRoots) :
     F4.geckWeylRootIndex valid_F4 ((F4ShortRoot.rootSubgroupPresentation k).1.map lengthPermF4)
@@ -101,8 +108,8 @@ private theorem isogenyExponent_eq_f4Length_f4SpecialIsogenyIndex_geckWeylRootIn
     _ = _ := congrArg (fun k => (f4Length k).toNat)
       (f4SpecialIsogenyIndex_geckWeylRootIndex l i).symm
 
-/-- The special isogeny on each of the forty-eight selected root maps. The image is given
-by its Weyl presentation with each node mapped by `lengthPermF4`, at `f4SpecialIsogenyIndex k`;
+/-- The special isogeny on each of the forty-eight selected root maps. The image is given by its
+Weyl presentation with each node mapped by {name}`lengthPermF4`, at {lean}`f4SpecialIsogenyIndex k`;
 the parameter exponent is one on long source roots and two on short source roots. -/
 @[simp↓] theorem specialIsogeny_rootSubgroupPointsAt (k : Fin F4.numRoots) (u : Multiplicative A) :
     specialIsogeny A (rootSubgroupPointsAt k A u) =

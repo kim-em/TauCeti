@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Root.Space
 public import TauCeti.Algebra.Lie.G2.ShortRoot.CrossProduct.Derivation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exhaustion of adjoint weights by the named G₂ roots
@@ -23,17 +26,20 @@ the carrier with an independently constructed pinned group.
 
 ## Main declarations
 
-* `tangentMatrix_apply_eq_zero_of_not_root`: off-diagonal tangent entries have root weights.
-* `adjointWeightSpace_eq_bot_of_not_root`: every nontrivial non-root weight space vanishes.
-* `nontrivialAdjointWeights_subset_range_g2Root`: all intrinsic roots lie in the named root set.
+* {forward (full := TauCeti.G2ShortRoot.PrimeField.tangentMatrix_apply_eq_zero_of_not_root)}`tangentMatrix_apply_eq_zero_of_not_root`:
+  off-diagonal tangent entries have root weights.
+* {forward (full := TauCeti.G2ShortRoot.PrimeField.adjointWeightSpace_eq_bot_of_not_root)}`adjointWeightSpace_eq_bot_of_not_root`:
+  every nontrivial non-root weight space vanishes.
+* {forward (full := TauCeti.G2ShortRoot.PrimeField.nontrivialAdjointWeights_subset_range_g2Root)}`nontrivialAdjointWeights_subset_range_g2Root`:
+  all intrinsic roots lie in the named root set.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IX.
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IX.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
 
 The matrix support and faithful-tangent argument use
-`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Root.Space`.
+{module}`TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Root.Space`.
 -/
 
 public section

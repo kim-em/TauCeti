@@ -8,11 +8,13 @@ module
 public import TauCeti.Algebra.Lie.E6.DoubledMinuscule.CrossProduct
 public import TauCeti.Algebra.Lie.E6.Minuscule.SeedCoordinates
 
+set_option doc.verso true
+
 /-!
 # The diagonal stabilizer of the E₆ cubic coefficients
 
 Over every commutative ring, the diagonal matrices preserving the trilinear coefficients
-`TauCeti.E6Minuscule.cubicForm` are exactly the minuscule weight-torus matrices. This includes
+{name}`TauCeti.E6Minuscule.cubicForm` are exactly the minuscule weight-torus matrices. This includes
 finite and nonreduced rings: the nonzero integral coefficients are units, so their preservation
 is equivalent to the product of the three corresponding diagonal entries being one.
 
@@ -28,11 +30,11 @@ step in recognizing the carrier's weight torus.
 
 ## References
 
-* T. A. Springer and F. D. Veldkamp, *Octonions, Jordan Algebras and Exceptional Groups*,
+* T. A. Springer and F. D. Veldkamp, _Octonions, Jordan Algebras and Exceptional Groups_,
   Chapters 5 and 7.
 * The rigidity argument and the six-coordinate recovery follow
-  `TauCeti.Algebra.Lie.E6.DoubledMinuscule.CrossProduct` and
-  `TauCeti.Algebra.Lie.E6.DoubledMinuscule.MaximalTorus`.
+  {module}`TauCeti.Algebra.Lie.E6.DoubledMinuscule.CrossProduct` and
+  {module -checked}`TauCeti.Algebra.Lie.E6.DoubledMinuscule.MaximalTorus`.
 -/
 
 public section

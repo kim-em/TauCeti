@@ -7,14 +7,16 @@ module
 
 public import TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.Basic
 
+set_option doc.verso true
+
 /-!
 # Opposite long-root factorization in the seven-dimensional G₂ carrier
 
 The positive and negative long simple-root subgroups act on two two-dimensional weight
-strings. Their Gauss relation has the usual simple-coroot factor: if `z = 1 + a * b` is a
+strings. Their Gauss relation has the usual simple-coroot factor: if $`z = 1 + a \cdot b` is a
 unit, then
 
-`x₂(a) x₋₂(b) = x₋₂(b / z) h₂(z) x₂(a / z)`.
+$`x_2(a) x_{-2}(b) = x_{-2}(b / z) h_2(z) x_2(a / z)`.
 
 Here division means multiplication by the inverse of the specified unit, not inversion in a
 field. The relation and uniqueness of its three parameters hold over every commutative ring,
@@ -23,13 +25,13 @@ torus, since the weights use fundamental-weight coordinates. These equations des
 explicit integral toral closure, not an identification with an independently pinned group.
 
 The calculation uses the existing root matrices and diagonal weight-torus formula from
-`TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.Basic`.
+{module}`TauCeti.Algebra.Lie.G2.ShortRoot.IntegralToralClosure.Basic`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §6 (rank-one relations).
-* R. W. Carter, *Simple Groups of Lie Type*, §6.1.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IX.
+* R. Steinberg, _Lectures on Chevalley Groups_, §6 (rank-one relations).
+* R. W. Carter, _Simple Groups of Lie Type_, §6.1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IX.
 -/
 
 public section
@@ -40,7 +42,7 @@ universe v
 
 variable (A : Type v) [CommRing A]
 
-/-- **The long-simple-root Gauss relation.** Only `1 + a * b` must be a unit; neither root
+/-- *The long-simple-root Gauss relation.* Only $`1 + a \cdot b` must be a unit; neither root
 parameter is required to be invertible. The torus parameter is the numbered simple coroot. -/
 theorem rootSubgroupPoints_inl_one_mul_inr_one (a b : A) (z : Aˣ)
     (hz : (z : A) = 1 + a * b) :
@@ -69,8 +71,8 @@ theorem rootSubgroupPoints_inl_one_mul_inr_one (a b : A) (z : Aˣ)
     simp [Matrix.mul_apply, Matrix.vecMul_diagonal, Fin.sum_univ_succ,
       torusCharacter_mulSingle, weight, ha, hb, hab, ← hz]
 
-/-- **Uniqueness of the long-root Gauss parameters.** A lower-root, coroot, upper-root product
-is equal to `x₂(a) x₋₂(b)` precisely for the usual three parameters. -/
+/-- *Uniqueness of the long-root Gauss parameters.* A lower-root, coroot, upper-root product
+is equal to $`x_2(a) x_{-2}(b)` precisely for the usual three parameters. -/
 @[simp↓]
 theorem rootSubgroupPoints_inl_one_mul_inr_one_eq_iff (a b c d : A) (z : Aˣ) :
     rootSubgroupPoints (.inl 1) A (Multiplicative.ofAdd a) *
@@ -105,7 +107,7 @@ theorem rootSubgroupPoints_inl_one_mul_inr_one_eq_iff (a b c d : A) (z : Aˣ) :
     exact rootSubgroupPoints_inl_one_mul_inr_one A a b z hz
 
 /-- The opposite multiplication order has the inverse simple-coroot factor. As in the forward
-relation, the only invertibility hypothesis is on `1 + a * b`. -/
+relation, the only invertibility hypothesis is on $`1 + a \cdot b`. -/
 theorem rootSubgroupPoints_inr_one_mul_inl_one (a b : A) (z : Aˣ)
     (hz : (z : A) = 1 + a * b) :
     rootSubgroupPoints (.inr 1) A (Multiplicative.ofAdd a) *
