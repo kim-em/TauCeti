@@ -8,50 +8,62 @@ module
 public import TauCeti.Analysis.Complex.UpperHalfPlane.PeriodPair
 public import TauCeti.RingTheory.IntegralOrder.LeftOrder
 import Mathlib.RingTheory.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homothety classes and multiplier orders of period pairs
 
-Two period pairs `L` and `L'` are homothetic (`PeriodPair.Homothetic`) when `L'.lattice = c Λ` for
-some `c : ℂˣ`. Quotienting `PeriodPair` by homothety yields `TauCeti.PeriodPairHomothetyClass`,
-whose elements correspond to `SL(2, ℤ)`-orbits in the upper half-plane `ℍ`.
+Two period pairs $`L` and $`L'` are homothetic ({forward}`PeriodPair.Homothetic`) when the lattice
+of $`L'` is $`c \Lambda` for some $`c : \mathbb{C}^x`. Quotienting {name}`PeriodPair` by homothety
+yields {forward}`TauCeti.PeriodPairHomothetyClass`, whose elements correspond to
+$`\operatorname{SL}(2, \mathbb{Z})`-orbits in the upper half-plane $`\mathbb{H}`.
 
-The complex scalar multiplier order (`Submodule.leftOrder`) of a period lattice is invariant under
-rescaling, homothety, and the `SL(2, ℤ)` action on `ℍ`, so it descends to
-`TauCeti.PeriodPairHomothetyClass.leftOrder`. Every multiplier `α` satisfies the quadratic
-characteristic equation `α² - (2 Re α) α + |α|² = 0` with integer trace and norm, hence is an
-algebraic integer; the real multipliers are the integers, and the multiplier order is `ℤ` exactly
-when all multipliers are real. Ring endomorphisms of `ℂ` preserve `leftOrder`, and any ring
-endomorphism fixing one non-real multiplier fixes the entire multiplier order.
+The complex scalar multiplier order ({name}`Submodule.leftOrder`) of a period lattice is invariant
+under rescaling, homothety, and the $`\operatorname{SL}(2, \mathbb{Z})` action on $`\mathbb{H}`, so
+it descends to {forward}`TauCeti.PeriodPairHomothetyClass.leftOrder`. Every multiplier $`\alpha`
+satisfies the quadratic characteristic equation
+$`\alpha^2 - (2 \operatorname{Re} \alpha) \alpha + |\alpha|^2 = 0` with integer trace and norm,
+hence is an algebraic integer; the real multipliers are the integers, and the multiplier order is
+$`\mathbb{Z}` exactly when all multipliers are real. Ring endomorphisms of $`\mathbb{C}` preserve
+{forward (full := TauCeti.PeriodPairHomothetyClass.leftOrder)}`leftOrder`, and any ring endomorphism
+fixing one non-real multiplier fixes the entire multiplier order.
 
 ## Main definitions
 
-* `PeriodPair.Homothetic`: homothety `∃ c : ℂˣ, L'.lattice = (c • L).lattice` between period pairs.
-* `TauCeti.PeriodPairHomothetyClass`: the quotient of `PeriodPair` by homothety, with universal map
-  `TauCeti.PeriodPairHomothetyClass.lift` and multiplier order
-  `TauCeti.PeriodPairHomothetyClass.leftOrder`.
+* {forward}`PeriodPair.Homothetic`: homothety the existence of $`c \in \mathbb{C}^\times` such that
+  the lattice of $`L'` equals the lattice of $`c \cdot L` between period pairs.
+* {forward}`TauCeti.PeriodPairHomothetyClass`: the quotient of {name}`PeriodPair` by homothety, with
+  universal map {forward}`TauCeti.PeriodPairHomothetyClass.lift` and multiplier order
+  {forward}`TauCeti.PeriodPairHomothetyClass.leftOrder`.
 
 ## Main results
 
-* `UpperHalfPlane.homothetic_periodPair_iff`: `ℤ τ + ℤ` and `ℤ τ' + ℤ` are homothetic iff `τ'` lies
-  in the `SL(2, ℤ)`-orbit of `τ`.
-* `PeriodPair.leftOrder_lattice_smul`, `PeriodPair.Homothetic.leftOrder_lattice_eq`,
-  `UpperHalfPlane.leftOrder_lattice_periodPair_smul`,
-  `UpperHalfPlane.mem_leftOrder_lattice_periodPair_iff`: rescaling, homothety, and `SL(2, ℤ)`
-  invariance and generator characterization of the complex scalar multiplier order `leftOrder`.
-* `PeriodPair.intCast_mul_sub_mul_eq_normSq`,
-  `PeriodPair.exists_sq_sub_intCast_mul_add_intCast_eq_zero`: the integer matrix of a
-  multiplier `α` has determinant `|α|²`, and `α² - (2 Re α) α + |α|² = 0` with
-  integer trace and norm.
-* `PeriodPair.isIntegral_of_mem_leftOrder_lattice`: every multiplier is an algebraic integer.
-* `PeriodPair.exists_intCast_eq_of_mem_leftOrder_lattice_of_im_eq_zero`,
-  `PeriodPair.leftOrder_lattice_eq_bot_iff`: the real multipliers are the integers, and the
-  multiplier order is `ℤ` exactly when all multipliers are real.
-* `PeriodPair.map_mem_leftOrder_lattice`,
-  `PeriodPair.exists_add_intCast_mul_mul_eq_intCast_mul_of_mem_leftOrder_lattice`,
-  `PeriodPair.map_eq_self_of_mem_leftOrder_lattice`: ring endomorphisms of `ℂ` preserve `leftOrder`;
-  a nonzero integer multiple of the lattice lies in `(ℤ + ℤ ω) · Ω`; fixing one non-real multiplier
-  fixes all of them.
+* {forward}`UpperHalfPlane.homothetic_periodPair_iff`: $`\mathbb{Z} \tau + \mathbb{Z}` and
+  $`\mathbb{Z} \tau' + \mathbb{Z}` are homothetic iff $`\tau'` lies in the
+  $`\operatorname{SL}(2, \mathbb{Z})`-orbit of $`\tau`.
+* {forward}`PeriodPair.leftOrder_lattice_smul`,
+  {forward}`PeriodPair.Homothetic.leftOrder_lattice_eq`,
+  {forward}`UpperHalfPlane.leftOrder_lattice_periodPair_smul`,
+  {forward}`UpperHalfPlane.mem_leftOrder_lattice_periodPair_iff`: rescaling, homothety, and
+  $`\operatorname{SL}(2, \mathbb{Z})` invariance and generator characterization of the complex
+  scalar multiplier order {forward (full := TauCeti.PeriodPairHomothetyClass.leftOrder)}`leftOrder`.
+* {forward}`PeriodPair.intCast_mul_sub_mul_eq_normSq`,
+  {forward}`PeriodPair.exists_sq_sub_intCast_mul_add_intCast_eq_zero`: the integer matrix of a
+  multiplier $`\alpha` has determinant $`|\alpha|^2`, and
+  $`\alpha^2 - (2 \operatorname{Re} \alpha) \alpha + |\alpha|^2 = 0` with integer trace and norm.
+* {forward}`PeriodPair.isIntegral_of_mem_leftOrder_lattice`: every multiplier is an algebraic
+  integer.
+* {forward}`PeriodPair.exists_intCast_eq_of_mem_leftOrder_lattice_of_im_eq_zero`,
+  {forward}`PeriodPair.leftOrder_lattice_eq_bot_iff`: the real multipliers are the integers, and the
+  multiplier order is $`\mathbb{Z}` exactly when all multipliers are real.
+* {forward}`PeriodPair.map_mem_leftOrder_lattice`,
+  {forward}`PeriodPair.exists_add_intCast_mul_mul_eq_intCast_mul_of_mem_leftOrder_lattice`,
+  {forward}`PeriodPair.map_eq_self_of_mem_leftOrder_lattice`: ring endomorphisms of $`\mathbb{C}`
+  preserve {forward (full := TauCeti.PeriodPairHomothetyClass.leftOrder)}`leftOrder`; a nonzero
+  integer multiple of the lattice lies in $`(\mathbb{Z} + \mathbb{Z} \omega) \cdot \Omega`; fixing
+  one non-real multiplier fixes all of them.
 -/
 
 public section
@@ -63,11 +75,11 @@ open scoped MatrixGroups
 
 namespace PeriodPair
 
-/-- Two period pairs `L` and `L'` are **homothetic** when `L'.lattice = (c • L).lattice` for some
-nonzero complex number `c ∈ ℂˣ`. -/
+/-- Two period pairs {lean}`L` and {lean}`L'` are *homothetic* when {lean}`L'.lattice` equals the
+lattice of $`c \cdot L` for some nonzero complex number $`c \in \mathbb{C}^x`. -/
 def Homothetic (L L' : PeriodPair) : Prop := ∃ c : ℂˣ, L'.lattice = (c • L).lattice
 
-/-- Unfolding `PeriodPair.Homothetic`. -/
+/-- Unfolding {name}`PeriodPair.Homothetic`. -/
 theorem homothetic_def {L L' : PeriodPair} :
     L.Homothetic L' ↔ ∃ c : ℂˣ, L'.lattice = (c • L).lattice := Iff.rfl
 
@@ -96,7 +108,8 @@ theorem Homothetic.of_lattice_eq {L L' : PeriodPair} (h : L.lattice = L'.lattice
   (L.homothetic_smul_right c).symm
 
 open scoped Pointwise in
-/-- Rescaling a period pair by `c ∈ ℂˣ` does not change the left order of its lattice. -/
+/-- Rescaling a period pair by $`c \in \mathbb{C}^x` does not change the left order of its lattice.
+-/
 @[simp]
 theorem leftOrder_lattice_smul (c : ℂˣ) (L : PeriodPair) :
     (c • L).lattice.leftOrder = L.lattice.leftOrder := by
@@ -112,18 +125,18 @@ section Multipliers
 
 /-! ### Multipliers are algebraic integers of degree at most two
 
-This follows J. H. Silverman, *The Arithmetic of Elliptic Curves*, 2nd ed., Graduate Texts in
-Mathematics 106, Springer, 2009, §VI.5: write `α ω₁ = a ω₁ + b ω₂` and
-`α ω₂ = e ω₁ + f ω₂` with integers `a, b, e, f`; then `α` is a root of the characteristic
-polynomial of this integer matrix, whose determinant is `|α|²`, and a real multiplier is an
-integer. -/
+This follows J. H. Silverman, _The Arithmetic of Elliptic Curves_, 2nd ed., Graduate Texts in
+Mathematics 106, Springer, 2009, §VI.5: write $`\alpha \omega_1 = a \omega_1 + b \omega_2` and
+$`\alpha \omega_2 = e \omega_1 + f \omega_2` with integers $`a, b, e, f`; then $`\alpha` is a root
+of the characteristic polynomial of this integer matrix, whose determinant is $`|\alpha|^2`, and a
+real multiplier is an integer. -/
 
 open ComplexConjugate
 
 variable {L : PeriodPair}
 
-/-- The integer matrix `[[a, e], [b, f]]` of a multiplier `α` is the matrix of multiplication by
-`α` in the `ℝ`-basis `ω₁, ω₂` of `ℂ`. -/
+/-- The integer matrix $`[[a, e], [b, f]]` of a multiplier {lean}`α` is the matrix of multiplication
+by {lean}`α` in the $`\mathbb{R}`-basis $`\omega_1, \omega_2` of $`\mathbb{C}`. -/
 private lemma leftMulMatrix_basis {α : ℂ} {a b e f : ℤ}
     (hab : (a : ℂ) * L.ω₁ + b * L.ω₂ = α * L.ω₁) (hef : (e : ℂ) * L.ω₁ + f * L.ω₂ = α * L.ω₂) :
     Algebra.leftMulMatrix L.basis α = !![(a : ℝ), e; b, f] := by
@@ -136,8 +149,9 @@ private lemma leftMulMatrix_basis {α : ℂ} {a b e f : ℤ}
     simp only [Algebra.leftMulMatrix_eq_repr_mul, Fin.zero_eta, Fin.mk_one, h₁, h₂, map_add,
       map_smul, Module.Basis.repr_self, add_apply, smul_apply] <;> simp
 
-/-- **The determinant is the norm.** If `α ω₁ = a ω₁ + b ω₂` and `α ω₂ = e ω₁ + f ω₂`, the
-determinant `a f - b e` of the integer matrix of `α` is its norm `|α|²` over `ℝ`. -/
+/-- *The determinant is the norm.* If $`\alpha \omega_1 = a \omega_1 + b \omega_2` and
+$`\alpha \omega_2 = e \omega_1 + f \omega_2`, the determinant {lean}`a * f - b * e` of the integer
+matrix of {lean}`α` is its norm $`|\alpha|^2` over $`\mathbb{R}`. -/
 theorem intCast_mul_sub_mul_eq_normSq {α : ℂ} {a b e f : ℤ}
     (hab : (a : ℂ) * L.ω₁ + b * L.ω₂ = α * L.ω₁) (hef : (e : ℂ) * L.ω₁ + f * L.ω₂ = α * L.ω₂) :
     ((a * f - b * e : ℤ) : ℝ) = Complex.normSq α := by
@@ -146,7 +160,8 @@ theorem intCast_mul_sub_mul_eq_normSq {α : ℂ} {a b e f : ℤ}
   push_cast
   ring
 
-/-- The trace `a + f` of the integer matrix of a multiplier `α` is its trace `2 Re α` over `ℝ`. -/
+/-- The trace $`a + f` of the integer matrix of a multiplier {lean}`α` is its trace
+$`2 \operatorname{Re} \alpha` over $`\mathbb{R}`. -/
 private lemma intCast_add_eq_two_mul_re {α : ℂ} {a b e f : ℤ}
     (hab : (a : ℂ) * L.ω₁ + b * L.ω₂ = α * L.ω₁) (hef : (e : ℂ) * L.ω₁ + f * L.ω₂ = α * L.ω₂) :
     ((a + f : ℤ) : ℝ) = 2 * α.re := by
@@ -155,7 +170,7 @@ private lemma intCast_add_eq_two_mul_re {α : ℂ} {a b e f : ℤ}
   push_cast
   rfl
 
-/-- A real multiplier is the integer `a = f`, with `b = e = 0`. -/
+/-- A real multiplier is the integer $`a = f`, with $`b = e = 0`. -/
 private lemma eq_intCast_of_im_eq_zero {α : ℂ} (him : α.im = 0) {a b e f : ℤ}
     (hab : (a : ℂ) * L.ω₁ + b * L.ω₂ = α * L.ω₁) (hef : (e : ℂ) * L.ω₁ + f * L.ω₂ = α * L.ω₂) :
     α = a ∧ b = 0 ∧ e = 0 ∧ α = f := by
@@ -173,8 +188,9 @@ private lemma eq_intCast_of_im_eq_zero {α : ℂ} (him : α.im = 0) {a b e f : �
   · rw [hα, sub_eq_zero.mp h₁, Complex.ofReal_intCast]
   · rw [hα, sub_eq_zero.mp h₄, Complex.ofReal_intCast]
 
-/-- **The characteristic equation of a multiplier.** A multiplier `α` satisfies
-`α² - t α + n = 0` with integers `t = 2 Re α` and `n = |α|²`. -/
+/-- *The characteristic equation of a multiplier.* A multiplier {lean}`α` satisfies
+$`\alpha^2 - t \alpha + n = 0` with integers $`t = 2 \operatorname{Re} \alpha` and
+$`n = |\alpha|^2`. -/
 theorem exists_sq_sub_intCast_mul_add_intCast_eq_zero {α : ℂ} (hα : α ∈ L.lattice.leftOrder) :
     ∃ t n : ℤ, α ^ 2 - t * α + n = 0 ∧ (t : ℝ) = 2 * α.re ∧ (n : ℝ) = Complex.normSq α := by
   obtain ⟨a, b, hab⟩ := mem_lattice.mp (Submodule.mem_leftOrder_iff.mp hα _ L.ω₁_mem_lattice)
@@ -195,9 +211,10 @@ theorem isIntegral_of_mem_leftOrder_lattice {α : ℂ} (hα : α ∈ L.lattice.l
     (Submodule.fg_span (Set.toFinite _)) α (Submodule.mem_leftOrder_iff.mp hα)
 
 variable (L) in
-/-- Some half-period is moved out of the lattice by `α`, if `α + conj(α) = 1`: otherwise `α / 2`
-would be a multiplier of the lattice, hence an algebraic integer, and so would be
-`α / 2 + conj(α) / 2 = 1 / 2`. -/
+/-- Some half-period is moved out of the lattice by {lean}`α`, if
+$`\alpha + \operatorname{conj}(\alpha) = 1`: otherwise $`\alpha / 2` would be a multiplier of the
+lattice, hence an algebraic integer, and so would be
+$`\alpha / 2 + \operatorname{conj}(\alpha) / 2 = 1 / 2`. -/
 theorem exists_two_mul_mem_mul_notMem {α : ℂ} (hα : α + (starRingEnd ℂ) α = 1) :
     ∃ x : ℂ, 2 * x ∈ L.lattice ∧ α * x ∉ L.lattice := by
   by_contra! h
@@ -228,8 +245,8 @@ theorem exists_intCast_eq_of_mem_leftOrder_lattice_of_im_eq_zero {α : ℂ}
   exact ⟨a, (eq_intCast_of_im_eq_zero him hab hef).1.symm⟩
 
 variable (L) in
-/-- **No complex multiplication.** The multiplier ring is `ℤ` exactly when every multiplier is
-real. -/
+/-- *No complex multiplication.* The multiplier ring is $`\mathbb{Z}` exactly when every multiplier
+is real. -/
 theorem leftOrder_lattice_eq_bot_iff :
     L.lattice.leftOrder = ⊥ ↔ ∀ α ∈ L.lattice.leftOrder, α.im = 0 := by
   refine ⟨fun h α hα ↦ ?_, fun h ↦ ?_⟩
@@ -240,7 +257,8 @@ theorem leftOrder_lattice_eq_bot_iff :
     obtain ⟨m, hm⟩ := exists_intCast_eq_of_mem_leftOrder_lattice_of_im_eq_zero hα (h α hα)
     exact Algebra.mem_bot.mpr ⟨m, by simpa using hm⟩
 
-/-- Any ring endomorphism of `ℂ` preserves the multiplier order `L.lattice.leftOrder`. -/
+/-- Any ring endomorphism of $`\mathbb{C}` preserves the multiplier order
+{lean}`L.lattice.leftOrder`. -/
 theorem map_mem_leftOrder_lattice {σ : ℂ →+* ℂ} {a : ℂ} (ha : a ∈ L.lattice.leftOrder) :
     σ a ∈ L.lattice.leftOrder := by
   obtain ⟨T, N, hquad, -, -⟩ := L.exists_sq_sub_intCast_mul_add_intCast_eq_zero ha
@@ -255,9 +273,11 @@ private theorem eq_zero_of_intCast_add_intCast_mul_eq_zero {x y : ℤ} {ω : ℂ
     (hω : ω.im ≠ 0) (h : (x : ℂ) + (y : ℂ) * ω = 0) : y = 0 := by
   simpa [hω] using congrArg Complex.im h
 
-/-- Given a non-real multiplier `ω ∈ L.lattice.leftOrder` and a nonzero period `Ω ∈ L.lattice`,
-there is a nonzero integer `m` such that every `l ∈ L.lattice` satisfies
-`((x : ℂ) + (y : ℂ) * ω) * Ω = (m : ℂ) * l` for some integers `x, y : ℤ`. -/
+/-- Given a non-real multiplier {lean}`ω ∈ L.lattice.leftOrder` and a nonzero period
+{lean}`Ω ∈ L.lattice`, there is a nonzero integer $`m` such that every $`l` in {lean}`L.lattice`
+satisfies
+$`((x : \mathbb{C}) + (y : \mathbb{C}) \cdot \omega) \cdot \Omega = (m : \mathbb{C}) \cdot l` for
+some integers $`x, y : \mathbb{Z}`. -/
 theorem exists_add_intCast_mul_mul_eq_intCast_mul_of_mem_leftOrder_lattice {ω : ℂ}
     (hω : ω ∈ L.lattice.leftOrder) (hω_im : ω.im ≠ 0) {Ω : ℂ} (hΩ : Ω ∈ L.lattice)
     (hΩ_ne : Ω ≠ 0) :
@@ -286,8 +306,8 @@ theorem exists_add_intCast_mul_mul_eq_intCast_mul_of_mem_leftOrder_lattice {ω :
   push_cast
   linear_combination (x * e - y * c : ℂ) * hab.symm + (y * a - x * b : ℂ) * hce.symm
 
-/-- A ring endomorphism `σ` of `ℂ` fixing one non-real multiplier `ω ∈ L.lattice.leftOrder` fixes
-every multiplier in `L.lattice.leftOrder`. -/
+/-- A ring endomorphism {name}`σ` of $`\mathbb{C}` fixing one non-real multiplier
+{lean}`ω ∈ L.lattice.leftOrder` fixes every multiplier in {lean}`L.lattice.leftOrder`. -/
 theorem map_eq_self_of_mem_leftOrder_lattice {ω : ℂ} (hω : ω ∈ L.lattice.leftOrder)
     (hω_im : ω.im ≠ 0) {σ : ℂ →+* ℂ} (hσ : σ ω = ω) {a : ℂ} (ha : a ∈ L.lattice.leftOrder) :
     σ a = a := by
@@ -309,8 +329,9 @@ end PeriodPair
 
 namespace UpperHalfPlane
 
-/-- **Two upper-half-plane lattices `ℤ τ + ℤ` and `ℤ τ' + ℤ` are homothetic if and only if `τ'`
-lies in the `SL(2, ℤ)`-orbit of `τ`.** -/
+/-- *Two upper-half-plane lattices $`\mathbb{Z} \tau + \mathbb{Z}` and
+$`\mathbb{Z} \tau' + \mathbb{Z}` are homothetic if and only if {lean}`τ'` lies in the
+$`\operatorname{SL}(2, \mathbb{Z})`-orbit of {lean}`τ`.* -/
 theorem homothetic_periodPair_iff {τ τ' : ℍ} :
     τ.periodPair.Homothetic τ'.periodPair ↔ ∃ γ : SL(2, ℤ), γ • τ = τ' := by
   refine ⟨fun ⟨c, hc⟩ ↦ ?_, fun ⟨γ, hγ⟩ ↦ hγ ▸ ⟨(Units.mk0 _ (denom_ne_zero γ τ))⁻¹,
@@ -319,13 +340,14 @@ theorem homothetic_periodPair_iff {τ τ' : ℍ} :
   exact ⟨γ⁻¹, by rw [← hγ, inv_smul_smul]⟩
 
 -- Not `@[simp]`: `ModularGroup.sl_moeb` simplifies its left side, so it fails `simpNF`.
-/-- The complex multiplier order of `ℤ τ + ℤ` is invariant under the Möbius action of `SL(2, ℤ)`. -/
+/-- The complex multiplier order of $`\mathbb{Z} \tau + \mathbb{Z}` is invariant under the Möbius
+action of $`\operatorname{SL}(2, \mathbb{Z})`. -/
 theorem leftOrder_lattice_periodPair_smul (γ : SL(2, ℤ)) (τ : ℍ) :
     (γ • τ).periodPair.lattice.leftOrder = τ.periodPair.lattice.leftOrder := by
   rw [lattice_periodPair_smul, PeriodPair.leftOrder_lattice_smul]
 
-/-- A complex number `x` preserves `ℤ τ + ℤ` under multiplication if and only if `x` and `x τ` both
-lie in `ℤ τ + ℤ`. -/
+/-- A complex number {lean}`x` preserves $`\mathbb{Z} \tau + \mathbb{Z}` under multiplication if and
+only if {lean}`x` and $`x \tau` both lie in $`\mathbb{Z} \tau + \mathbb{Z}`. -/
 theorem mem_leftOrder_lattice_periodPair_iff {τ : ℍ} {x : ℂ} :
     x ∈ τ.periodPair.lattice.leftOrder ↔
       x ∈ τ.periodPair.lattice ∧ x * (τ : ℂ) ∈ τ.periodPair.lattice := by
@@ -342,32 +364,34 @@ end UpperHalfPlane
 
 namespace TauCeti
 
-/-- The equivalence relation of homothety on `PeriodPair`. -/
+/-- The equivalence relation of homothety on {name}`PeriodPair`. -/
 private def periodPairHomotheticSetoid : Setoid PeriodPair :=
   ⟨PeriodPair.Homothetic, PeriodPair.Homothetic.refl, PeriodPair.Homothetic.symm,
     PeriodPair.Homothetic.trans⟩
 
-/-- A **homothety class** of complex period lattices: the quotient of `PeriodPair` by
-`PeriodPair.Homothetic`. -/
+/-- A *homothety class* of complex period lattices: the quotient of {name}`PeriodPair` by
+{name}`PeriodPair.Homothetic`. -/
 def PeriodPairHomothetyClass : Type := Quotient periodPairHomotheticSetoid
 
 namespace PeriodPairHomothetyClass
 
-/-- The homothety class of a period pair `L`. -/
+/-- The homothety class of a period pair {lean}`L`. -/
 def mk (L : PeriodPair) : PeriodPairHomothetyClass := Quotient.mk periodPairHomotheticSetoid L
 
 /-- Every homothety class is represented by a period pair. -/
 theorem mk_surjective : Function.Surjective mk := Quotient.mk_surjective
 
-/-- Induction principle for `TauCeti.PeriodPairHomothetyClass`. -/
+/-- Induction principle for {name}`TauCeti.PeriodPairHomothetyClass`. -/
 @[elab_as_elim] protected theorem ind {motive : PeriodPairHomothetyClass → Prop}
     (h : ∀ L, motive (mk L)) (x : PeriodPairHomothetyClass) : motive x := Quotient.ind h x
 
-/-- Lift a homothety-invariant function on `PeriodPair` to `TauCeti.PeriodPairHomothetyClass`. -/
+/-- Lift a homothety-invariant function on {name}`PeriodPair` to
+{name}`TauCeti.PeriodPairHomothetyClass`. -/
 def lift {α : Sort*} (f : PeriodPair → α) (hf : ∀ L L', L.Homothetic L' → f L = f L') :
     PeriodPairHomothetyClass → α := Quotient.lift f hf
 
-/-- Evaluating `PeriodPairHomothetyClass.lift` on `mk L` applies the underlying function to `L`. -/
+/-- Evaluating {name}`PeriodPairHomothetyClass.lift` on {lean}`mk L` applies the underlying function
+to {lean}`L`. -/
 @[simp] theorem lift_mk {α : Sort*} (f : PeriodPair → α)
     (hf : ∀ L L', L.Homothetic L' → f L = f L') (L : PeriodPair) :
     lift f hf (mk L) = f L := (rfl)
@@ -384,28 +408,32 @@ theorem mk_eq_of_lattice_eq {L L' : PeriodPair} (h : L.lattice = L'.lattice) :
     mk L = mk L' :=
   mk_eq_mk_iff.mpr (.of_lattice_eq h)
 
-/-- Every homothety class is represented by `ℤ τ + ℤ` for some `τ ∈ ℍ`. -/
+/-- Every homothety class is represented by $`\mathbb{Z} \tau + \mathbb{Z}` for some
+$`\tau \in \mathbb{H}`. -/
 theorem mk_periodPair_surjective : Function.Surjective fun τ : ℍ ↦ mk τ.periodPair := fun x ↦ by
   obtain ⟨L, rfl⟩ := mk_surjective x
   obtain ⟨c, τ, hL⟩ := L.exists_lattice_eq_smul_periodPair
   exact ⟨τ, (mk_smul c τ.periodPair).symm.trans (mk_eq_of_lattice_eq hL.symm)⟩
 
 -- Not `@[simp]`: `ModularGroup.sl_moeb` simplifies its left side, so it fails `simpNF`.
-/-- The Möbius action of `SL(2, ℤ)` preserves the homothety class of `ℤ τ + ℤ`. -/
+/-- The Möbius action of $`\operatorname{SL}(2, \mathbb{Z})` preserves the homothety class of
+$`\mathbb{Z} \tau + \mathbb{Z}`. -/
 theorem mk_periodPair_smul (γ : SL(2, ℤ)) (τ : ℍ) : mk (γ • τ).periodPair = mk τ.periodPair :=
   mk_eq_mk_iff.mpr (UpperHalfPlane.homothetic_periodPair_iff.mpr ⟨γ⁻¹, inv_smul_smul γ τ⟩)
 
 /-- Upper-half-plane points have the same lattice homothety class iff they lie in the same
-`SL(2, ℤ)`-orbit. -/
+$`\operatorname{SL}(2, \mathbb{Z})`-orbit. -/
 theorem mk_periodPair_eq_mk_periodPair_iff {τ τ' : ℍ} :
     mk τ.periodPair = mk τ'.periodPair ↔ ∃ γ : SL(2, ℤ), γ • τ = τ' :=
   mk_eq_mk_iff.trans UpperHalfPlane.homothetic_periodPair_iff
 
-/-- The complex multiplier order (`Submodule.leftOrder`) of a homothety class of period lattices. -/
+/-- The complex multiplier order ({name}`Submodule.leftOrder`) of a homothety class of period
+lattices. -/
 def leftOrder : PeriodPairHomothetyClass → Subalgebra ℤ ℂ :=
   lift (fun L ↦ L.lattice.leftOrder) fun _ _ h ↦ h.leftOrder_lattice_eq
 
-/-- On the homothety class of `L`, `leftOrder` is the left order of `L.lattice`. -/
+/-- On the homothety class of {lean}`L`, {name}`leftOrder` is the left order of {lean}`L.lattice`.
+-/
 @[simp] theorem leftOrder_mk (L : PeriodPair) : (mk L).leftOrder = L.lattice.leftOrder :=
   lift_mk _ _ L
 

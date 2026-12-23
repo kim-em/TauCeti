@@ -7,33 +7,36 @@ module
 
 public import TauCeti.Analysis.Complex.RiemannSurface.Differential.Divisor
 public import TauCeti.Analysis.Complex.RiemannSurface.Differential.Ratio
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Canonical divisors of a compact Riemann surface
 
-Two `1`-forms `η` and `ω` on a Riemann surface have, at every point, coefficients in a chart whose
-ratio does not depend on the chart: changing chart multiplies both coefficients by the same
-nonzero derivative of the transition map. This ratio is the function `η / ω`
-(`TauCeti.RiemannSurface.OneForm.ratio`), meromorphic where `η` and `ω` are, and of order
-`ord_x η - ord_x ω` at every point where `ω` has finite order
-(`TauCeti.RiemannSurface.OneForm.meromorphicOrderAt_ratio_add_order`).
+Two $`1`-forms $`\eta` and $`\omega` on a Riemann surface have, at every point, coefficients in a
+chart whose ratio does not depend on the chart: changing chart multiplies both coefficients by the
+same nonzero derivative of the transition map. This ratio is the function $`\eta / \omega`
+({name}`TauCeti.RiemannSurface.OneForm.ratio`), meromorphic where $`\eta` and $`\omega` are, and of
+order $`\operatorname{ord}_x \eta - \operatorname{ord}_x \omega` at every point where $`\omega` has
+finite order ({name}`TauCeti.RiemannSurface.OneForm.meromorphicOrderAt_ratio_add_order`).
 
-On a compact connected Riemann surface it follows that any two `1`-forms which are meromorphic and
-of finite order everywhere differ by a nonzero meromorphic function, so their divisors differ by
-the principal divisor of that function and are linearly equivalent
-(`TauCeti.RiemannSurface.OneForm.linearlyEquivalent_divisor`). A **canonical divisor**
-(`TauCeti.RiemannSurface.IsCanonicalDivisor`) is the divisor of such a `1`-form. The canonical
-divisors form exactly one linear equivalence class: any two are linearly equivalent, and a divisor
-linearly equivalent to a canonical divisor `div ω` is canonical, being the divisor of `f ω` for a
-meromorphic function `f` (`TauCeti.RiemannSurface.IsCanonicalDivisor.isCanonicalDivisor_iff`).
-That a canonical divisor exists, i.e. that a nonzero meromorphic `1`-form exists, is not proved
-here.
+On a compact connected Riemann surface it follows that any two $`1`-forms which are meromorphic and
+of finite order everywhere differ by a nonzero meromorphic function, so their divisors differ by the
+principal divisor of that function and are linearly equivalent
+({forward}`TauCeti.RiemannSurface.OneForm.linearlyEquivalent_divisor`). A *canonical divisor*
+({forward}`TauCeti.RiemannSurface.IsCanonicalDivisor`) is the divisor of such a $`1`-form. The
+canonical divisors form exactly one linear equivalence class: any two are linearly equivalent, and a
+divisor linearly equivalent to a canonical divisor $`\operatorname{div}(\omega)` is canonical, being
+the divisor of $`f \omega` for a meromorphic function $`f`
+({forward}`TauCeti.RiemannSurface.IsCanonicalDivisor.isCanonicalDivisor_iff`). That a canonical
+divisor exists, i.e. that a nonzero meromorphic $`1`-form exists, is not proved here.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
-  §17 (the divisor of a meromorphic `1`-form and the canonical divisor class).
-* Rick Miranda, *Algebraic Curves and Riemann Surfaces*, Graduate Studies in Mathematics 5,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
+  §17 (the divisor of a meromorphic $`1`-form and the canonical divisor class).
+* Rick Miranda, _Algebraic Curves and Riemann Surfaces_, Graduate Studies in Mathematics 5,
   American Mathematical Society, 1995, Chapter V §1 (canonical divisors).
 -/
 
@@ -57,7 +60,8 @@ section Connected
 
 variable [ConnectedSpace X]
 
-/-- The ratio `η / ω` of two `1`-forms meromorphic everywhere, as a meromorphic function. -/
+/-- The ratio $`\eta / \omega` of two $`1`-forms meromorphic everywhere, as a meromorphic function.
+-/
 def ratioFunction (η ω : OneForm X) (hη : ∀ x, η.MeromorphicAt x) (hω : ∀ x, ω.MeromorphicAt x) :
     MeromorphicFunction X :=
   MeromorphicFunction.ofMeromorphic fun x ↦ meromorphicAt_ratio (hη x) (hω x)
@@ -91,22 +95,22 @@ theorem ratioFunction_smul (c : ℂ) (hη : ∀ x, η.MeromorphicAt x)
 variable (hη : ∀ x, η.MeromorphicAt x) (hω : ∀ x, ω.MeromorphicAt x)
 include hη hω
 
-/-- The finite part of the meromorphic function `η / ω` agrees with the pointwise ratio
-`TauCeti.RiemannSurface.OneForm.ratio η ω` on a punctured neighbourhood of every point. -/
+/-- The finite part of the meromorphic function $`\eta / \omega` agrees with the pointwise ratio
+{lean}`TauCeti.RiemannSurface.OneForm.ratio η ω` on a punctured neighbourhood of every point. -/
 theorem finitePart_ratioFunction_eventuallyEq (x : X) :
     (ratioFunction η ω hη hω).finitePart =ᶠ[𝓝[≠] x] ratio η ω :=
   MeromorphicFunction.finitePart_ofMeromorphic_eventuallyEq _ x
 
-/-- **`ord_x (η / ω) + ord_x ω = ord_x η`** for the ratio as a meromorphic function, at a point
-where `ω` has finite order. -/
+/-- *$`\mathrm{ord}_x (\eta / \omega) + \mathrm{ord}_x \omega = \mathrm{ord}_x \eta`*
+for the ratio as a meromorphic function, at a point where {lean}`ω` has finite order. -/
 theorem order_ratioFunction_add_order {x : X} (hx : ω.order x ≠ ⊤) :
     MeromorphicFunction.order x (ratioFunction η ω hη hω) + ω.order x = η.order x := by
   rw [MeromorphicFunction.order_apply, RiemannSurface.meromorphicOrderAt_congr
     (finitePart_ratioFunction_eventuallyEq hη hω x)]
   exact meromorphicOrderAt_ratio_add_order (hη x) (hω x) hx
 
-/-- If `η` and `ω` both have finite order at some point, their ratio is a nonzero meromorphic
-function. -/
+/-- If {lean}`η` and {lean}`ω` both have finite order at some point, their ratio is a nonzero
+meromorphic function. -/
 theorem ratioFunction_ne_zero (h : ∃ x, ω.order x ≠ ⊤ ∧ η.order x ≠ ⊤) :
     ratioFunction η ω hη hω ≠ 0 := by
   intro hf
@@ -119,9 +123,9 @@ variable [CompactSpace X] (hω₀ : ∀ x, ω.order x ≠ ⊤)
 include hω₀
 
 
-/-- **Divisors of `1`-forms differ by a principal divisor.** On a compact connected Riemann
-surface, if `η` and `ω` are meromorphic and of finite order everywhere then
-`div η = div (η / ω) + div ω`. -/
+/-- *Divisors of $`1`-forms differ by a principal divisor.* On a compact connected Riemann
+surface, if {lean}`η` and {lean}`ω` are meromorphic and of finite order everywhere then
+$`\operatorname{div}(\eta) = \operatorname{div}(\eta / \omega) + \operatorname{div}(\omega)`. -/
 theorem divisor_eq_principalDivisor_add (hη₀ : ∀ x, η.order x ≠ ⊤) :
     η.divisor = (MeromorphicFunction.orderSystem X).principalDivisor
       (Additive.ofMul (Units.mk0 _ (ratioFunction_ne_zero hη hω
@@ -137,8 +141,8 @@ theorem divisor_eq_principalDivisor_add (hη₀ : ∀ x, η.order x ≠ ⊤) :
     ← order_ratioFunction_add_order hη hω (hω₀ x), WithTop.untop₀_add hf₀ (hω₀ x), ← hp,
     WithTop.untop₀_coe]
 
-/-- **Divisors of `1`-forms are linearly equivalent.** On a compact connected Riemann surface, the
-divisors of two `1`-forms meromorphic and of finite order everywhere are linearly equivalent. -/
+/-- *Divisors of $`1`-forms are linearly equivalent.* On a compact connected Riemann surface, the
+divisors of two $`1`-forms meromorphic and of finite order everywhere are linearly equivalent. -/
 theorem linearlyEquivalent_divisor (hη₀ : ∀ x, η.order x ≠ ⊤) :
     (MeromorphicFunction.orderSystem X).LinearlyEquivalent η.divisor ω.divisor :=
   (MeromorphicFunction.orderSystem X).linearlyEquivalent_iff_exists_principalDivisor.2
@@ -152,17 +156,17 @@ section Canonical
 
 variable [IsManifold 𝓘(ℂ) 1 X] [CompactSpace X]
 
-/-- A divisor `K` on a compact Riemann surface is **canonical** if it is the divisor of
-a `1`-form which is meromorphic and of finite order at every point. -/
+/-- A divisor {lean}`K` on a compact Riemann surface is *canonical* if it is the divisor of
+a $`1`-form which is meromorphic and of finite order at every point. -/
 def IsCanonicalDivisor (K : WeilDivisor X) : Prop :=
   ∃ ω : OneForm X, (∀ x, ω.MeromorphicAt x) ∧ (∀ x, ω.order x ≠ ⊤) ∧ ω.divisor = K
 
-/-- The divisor of a `1`-form meromorphic and of finite order everywhere is canonical. -/
+/-- The divisor of a $`1`-form meromorphic and of finite order everywhere is canonical. -/
 theorem isCanonicalDivisor_divisor {ω : OneForm X} (hω : ∀ x, ω.MeromorphicAt x)
     (hω₀ : ∀ x, ω.order x ≠ ⊤) : IsCanonicalDivisor ω.divisor :=
   ⟨ω, hω, hω₀, rfl⟩
 
-/-- A canonical divisor is the divisor of a `1`-form meromorphic and of finite order
+/-- A canonical divisor is the divisor of a $`1`-form meromorphic and of finite order
 everywhere. -/
 theorem IsCanonicalDivisor.exists_divisor_eq {K : WeilDivisor X} (hK : IsCanonicalDivisor K) :
     ∃ ω : OneForm X, (∀ x, ω.MeromorphicAt x) ∧ (∀ x, ω.order x ≠ ⊤) ∧ ω.divisor = K :=
@@ -172,7 +176,7 @@ namespace IsCanonicalDivisor
 
 variable [ConnectedSpace X] {K K' D : WeilDivisor X}
 
-/-- **Any two canonical divisors are linearly equivalent.** -/
+/-- *Any two canonical divisors are linearly equivalent.* -/
 theorem linearlyEquivalent (hK : IsCanonicalDivisor K) (hK' : IsCanonicalDivisor K') :
     (MeromorphicFunction.orderSystem X).LinearlyEquivalent K K' := by
   obtain ⟨η, hη, hη₀, rfl⟩ := hK
@@ -200,8 +204,8 @@ theorem of_linearlyEquivalent (hK : IsCanonicalDivisor K)
       rfl
     rw [hu', hu, sub_add_cancel]
 
-/-- **The canonical divisors form one linear equivalence class.** Given a canonical divisor `K`,
-a divisor is canonical exactly when it is linearly equivalent to `K`. -/
+/-- *The canonical divisors form one linear equivalence class.* Given a canonical divisor {lean}`K`,
+a divisor is canonical exactly when it is linearly equivalent to {lean}`K`. -/
 theorem isCanonicalDivisor_iff (hK : IsCanonicalDivisor K) :
     IsCanonicalDivisor D ↔ (MeromorphicFunction.orderSystem X).LinearlyEquivalent D K :=
   ⟨fun hD ↦ hD.linearlyEquivalent hK, hK.of_linearlyEquivalent⟩

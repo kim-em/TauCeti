@@ -13,46 +13,51 @@ import TauCeti.Analysis.Complex.RiemannSurface.Ramification
 import TauCeti.Geometry.Manifold.ChartedSpace
 import TauCeti.Geometry.Manifold.Complex.Analytic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic descent along finite holomorphic maps
 
-Let `f : X → Y` be a finite holomorphic map from a compact Riemann surface to a connected one
-(`TauCeti.RiemannSurface.FiniteHolomorphicMap`). This file shows that `f` behaves like a quotient
-map in the holomorphic category, and records how germs of maps behave under precomposition with
-`f` at its unramified points.
+Let $`f : X \to Y` be a finite holomorphic map from a compact Riemann surface to a connected one
+({name}`TauCeti.RiemannSurface.FiniteHolomorphicMap`). This file shows that $`f` behaves like a
+quotient map in the holomorphic category, and records how germs of maps behave under precomposition
+with $`f` at its unramified points.
 
-* **Descent.** A holomorphic map `g : X → Z` to a Riemann surface which is constant on the fibres
-  of `f` is `h ∘ f` for a holomorphic `h : Y → Z`
-  (`TauCeti.RiemannSurface.FiniteHolomorphicMap.exists_mdifferentiable_comp_eq`). The map `h` is
-  continuous because `f` is an open surjection, hence a quotient map. Near a point `f x` at which
-  `f` is a local biholomorphism, `h` is `g` composed with a local inverse of `f`, and the finitely
-  many remaining points, images of ramification points, are removable singularities. So a map
-  `h : Y → Z` is holomorphic exactly when `h ∘ f` is
-  (`TauCeti.RiemannSurface.FiniteHolomorphicMap.mdifferentiable_comp_iff`).
-* **Fibres agreeing off a finite set.** If a continuous map `g` to a Hausdorff space is constant
-  on the fibres of `f` as soon as these fibres are taken off a finite set, then it is constant on
-  all fibres of `f`
-  (`TauCeti.RiemannSurface.FiniteHolomorphicMap.apply_eq_of_apply_eq_of_finite`). Near any two
-  points of a fibre, the open mapping theorem provides pairs of points with the same image that
+* *Descent.* A holomorphic map $`g : X \to Z` to a Riemann surface which is constant on the fibres
+  of $`f` is $`h \circ f` for a holomorphic $`h : Y \to Z`
+  ({forward}`TauCeti.RiemannSurface.FiniteHolomorphicMap.exists_mdifferentiable_comp_eq`). The map
+  $`h` is continuous because $`f` is an open surjection, hence a quotient map. Near a point $`f(x)`
+  at which $`f` is a local biholomorphism, $`h` is $`g` composed with a local inverse of $`f`, and
+  the finitely many remaining points, images of ramification points, are removable singularities. So
+  a map $`h : Y \to Z` is holomorphic exactly when $`h \circ f` is
+  ({forward}`TauCeti.RiemannSurface.FiniteHolomorphicMap.mdifferentiable_comp_iff`).
+* *Fibres agreeing off a finite set.* If a continuous map $`g` to a Hausdorff space is constant on
+  the fibres of $`f` as soon as these fibres are taken off a finite set, then it is constant on all
+  fibres of $`f`
+  ({forward}`TauCeti.RiemannSurface.FiniteHolomorphicMap.apply_eq_of_apply_eq_of_finite`). Near any
+  two points of a fibre, the open mapping theorem provides pairs of points with the same image that
   avoid the finite set.
-* **Maps with the same fibres.** Two finite holomorphic maps `f₁ : X → Y₁` and `f₂ : X → Y₂` with
-  the same fibres differ by exactly one biholomorphism `a : Y₁ → Y₂`, with `a ∘ f₁ = f₂`
-  (`TauCeti.RiemannSurface.FiniteHolomorphicMap.existsUnique_biholomorph_comp_eq`).
-* **Germs at unramified points.** If `π : X → Y` is a local biholomorphism at `a` and at `b`, the
-  germ of `v ∘ π` at `b` factors holomorphically through its germ at `a` exactly when the germ of
-  `v` at `π b` factors through its germ at `π a`
-  (`TauCeti.RiemannSurface.germFactorsThrough_comp_iff`): a holomorphic change of coordinate
-  upstairs is pushed down through local inverses of `π`, and conversely lifted through them.
+* *Maps with the same fibres.* Two finite holomorphic maps $`f_1 : X \to Y_1` and $`f_2 : X \to Y_2`
+  with the same fibres differ by exactly one biholomorphism $`a : Y_1 \to Y_2`, with
+  $`a \circ f_1 = f_2`
+  ({forward}`TauCeti.RiemannSurface.FiniteHolomorphicMap.existsUnique_biholomorph_comp_eq`).
+* *Germs at unramified points.* If $`\pi : X \to Y` is a local biholomorphism at $`a` and at $`b`,
+  the germ of $`v \circ \pi` at $`b` factors holomorphically through its germ at $`a` exactly when
+  the germ of $`v` at $`\pi b` factors through its germ at $`\pi a`
+  ({forward}`TauCeti.RiemannSurface.germFactorsThrough_comp_iff`): a holomorphic change of
+  coordinate upstairs is pushed down through local inverses of $`\pi`, and conversely lifted through
+  them.
 
 These are the steps in which the factorization of a closed pseudoholomorphic curve through a
 simple curve (McDuff–Salamon, Proposition 2.5.1) is compared across two branched covers.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer,
   1981, §§2 and 4.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Proposition 2.5.1.
 -/
 
@@ -73,10 +78,11 @@ section Germ
 
 variable {N : Type*} {π : X → Y} {v : Y → N} {a b : X}
 
-/-- **Germs at unramified points.** Let `π : X → Y` be holomorphic near `a` and `b`, with local
-multiplicity `1` at both points, so that it is a local biholomorphism there. Then the germ of
-`v ∘ π` at `b` factors holomorphically through the germ of `v ∘ π` at `a` exactly when the germ of
-`v` at `π b` factors holomorphically through the germ of `v` at `π a`. -/
+/-- *Germs at unramified points.* Let $`\pi : X \to Y` be holomorphic near {lean}`a` and {lean}`b`,
+with local multiplicity $`1` at both points, so that it is a local biholomorphism there. Then the
+germ of $`v \circ \pi` at {lean}`b` factors holomorphically through the germ of $`v \circ \pi` at
+{lean}`a` exactly when the germ of {lean}`v` at {lean}`π b` factors holomorphically through the germ
+of {lean}`v` at {lean}`π a`. -/
 theorem germFactorsThrough_comp_iff (hπa : ∀ᶠ x in 𝓝 a, MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) π x)
     (hπb : ∀ᶠ x in 𝓝 b, MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) π x) (ha : localMultiplicity π a = 1)
     (hb : localMultiplicity π b = 1) :
@@ -128,10 +134,10 @@ namespace FiniteHolomorphicMap
 
 variable (f : FiniteHolomorphicMap X Y)
 
-/-- **Holomorphic descent.** Let `f : X → Y` be a finite holomorphic map from a compact Riemann
-surface to a connected one. A holomorphic map `g : X → Z` to a Riemann surface which takes the same
-value at any two points with the same image under `f` is `h ∘ f` for a holomorphic map
-`h : Y → Z`. -/
+/-- *Holomorphic descent.* Let $`f : X \to Y` be a finite holomorphic map from a compact Riemann
+surface to a connected one. A holomorphic map $`g : X \to Z` to a Riemann surface which takes the
+same value at any two points with the same image under {lean}`f` is $`h \circ f` for a holomorphic
+map $`h : Y \to Z`. -/
 theorem exists_mdifferentiable_comp_eq [CompactSpace X] [T2Space Y] [PreconnectedSpace Y]
     [TopologicalSpace Z] [ChartedSpace ℂ Z] [IsManifold 𝓘(ℂ) 1 Z] {g : X → Z}
     (hg : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) g) (hfg : ∀ x x', f x = f x' → g x = g x') :
@@ -152,9 +158,9 @@ theorem exists_mdifferentiable_comp_eq [CompactSpace X] [T2Space Y] [Preconnecte
     (.of_forall fun z ↦ f.holomorphic z)).1 ((f.notMem_branchValues_iff _).1 hy x rfl)
   exact ((hL.mdifferentiableAt_comp_iff one_ne_zero).1 (hhf ▸ hg x)).mdifferentiableWithinAt
 
-/-- **Holomorphic descent, as a criterion.** Let `f : X → Y` be a finite holomorphic map from a
-compact Riemann surface to a connected one. A map `g : Y → Z` to a Riemann surface is holomorphic
-if and only if its pullback `g ∘ f` is. -/
+/-- *Holomorphic descent, as a criterion.* Let $`f : X \to Y` be a finite holomorphic map from a
+compact Riemann surface to a connected one. A map $`g : Y \to Z` to a Riemann surface is holomorphic
+if and only if its pullback $`g \circ f` is. -/
 theorem mdifferentiable_comp_iff [CompactSpace X] [T2Space Y] [PreconnectedSpace Y]
     [TopologicalSpace Z] [ChartedSpace ℂ Z] [IsManifold 𝓘(ℂ) 1 Z] {g : Y → Z} :
     MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (g ∘ f) ↔ MDifferentiable 𝓘(ℂ) 𝓘(ℂ) g := by
@@ -163,10 +169,10 @@ theorem mdifferentiable_comp_iff [CompactSpace X] [T2Space Y] [PreconnectedSpace
     simp only [comp_apply, hxx']
   rwa [f.surjective.injective_comp_right hhf] at hh
 
-/-- **Fibres agreeing off a finite set.** Let `f : X → Y` be a finite holomorphic map. If a
-continuous map `g` to a Hausdorff space takes the same value at any two points outside a finite set
-`F` which have the same image under `f`, then it takes the same value at any two points with the
-same image under `f`. -/
+/-- *Fibres agreeing off a finite set.* Let $`f : X \to Y` be a finite holomorphic map. If a
+continuous map {lean}`g` to a Hausdorff space takes the same value at any two points outside a
+finite set {lean}`F` which have the same image under {lean}`f`, then it takes the same value at any
+two points with the same image under {lean}`f`. -/
 theorem apply_eq_of_apply_eq_of_finite {W : Type*} [TopologicalSpace W] [T2Space W] {g : X → W}
     (hg : Continuous g) {F : Set X} (hF : F.Finite)
     (hfg : ∀ x ∉ F, ∀ x' ∉ F, f x = f x' → g x = g x') {x x' : X} (hxx' : f x = f x') :
@@ -192,10 +198,11 @@ theorem apply_eq_of_apply_eq_of_finite {W : Type*} [TopologicalSpace W] [T2Space
   have hz' : z' ∉ F := fun h ↦ hzF z' ⟨h, hz'z⟩
   exact hAB.ne_of_mem hzA hz'B (hfg z hz z' hz' hz'z.symm)
 
-/-- **Finite holomorphic maps with the same fibres differ by a biholomorphism.** Let
-`f₁ : X → Y₁` and `f₂ : X → Y₂` be finite holomorphic maps from a compact Riemann surface to
-connected ones. If two points have the same image under `f₁` exactly when they have the same image
-under `f₂`, there is exactly one biholomorphism `a : Y₁ → Y₂` with `a ∘ f₁ = f₂`. -/
+/-- *Finite holomorphic maps with the same fibres differ by a biholomorphism.* Let
+$`f_1 : X \to Y_1` and $`f_2 : X \to Y_2` be finite holomorphic maps from a compact Riemann surface
+to connected ones. If two points have the same image under {lean}`f₁` exactly when they have the
+same image under {lean}`f₂`, there is exactly one biholomorphism $`a : Y_1 \to Y_2` with
+$`a \circ f_1 = f_2`. -/
 theorem existsUnique_biholomorph_comp_eq [CompactSpace X] {Y₁ Y₂ : Type*} [TopologicalSpace Y₁]
     [ChartedSpace ℂ Y₁] [IsManifold 𝓘(ℂ) 1 Y₁] [T2Space Y₁] [PreconnectedSpace Y₁]
     [TopologicalSpace Y₂] [ChartedSpace ℂ Y₂] [IsManifold 𝓘(ℂ) 1 Y₂] [T2Space Y₂]

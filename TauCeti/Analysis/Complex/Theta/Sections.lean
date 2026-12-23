@@ -6,39 +6,47 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Complex.ThetaLine.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Holomorphic sections of the level-`k` theta line
+# Holomorphic sections of the level-$`k` theta line
 
-Fix `k : ℕ`, `τ : ℂ`, and real characteristics `α, β`. The submodule `TauCeti.thetaSections k τ α β`
-consists of all entire functions `s : ℂ → ℂ` satisfying the two automorphy laws
-`s (z + 1) = e^{2πiα} s z` and `s (z + τ) = e^{2πiβ - πikτ - 2πikz} s z` for all `z : ℂ`.
-When `τ.im > 0`, `ℤ + τℤ` is a lattice in `ℂ` and these functions are the holomorphic sections,
-pulled back to the universal cover `ℂ`, of the degree-`k` theta line on the complex torus
-`ℂ / (ℤ + τℤ)`.
+Fix $`k : \mathbb{N}`, $`\tau : \mathbb{C}`, and real characteristics $`\alpha, \beta`. The
+submodule {forward_lean}`TauCeti.thetaSections k τ α β` consists of all entire functions
+$`s : \mathbb{C} \to \mathbb{C}` satisfying the two automorphy laws
+$`s(z + 1) = e^{2\pi i\alpha} s(z)` and
+$`s(z + \tau) = e^{2\pi i\beta - \pi i k\tau - 2\pi i k z} s(z)` for all $`z : \mathbb{C}`. When
+$`\operatorname{Im}(\tau) > 0`, $`\mathbb{Z} + \tau\mathbb{Z}` is a lattice in $`\mathbb{C}` and
+these functions are the holomorphic sections, pulled back to the universal cover $`\mathbb{C}`, of
+the degree-$`k` theta line on the complex torus $`\mathbb{C} / (\mathbb{Z} + \tau\mathbb{Z})`.
 
 ## Main definitions
 
-* `TauCeti.thetaSections k τ α β`: the submodule of entire functions satisfying the two
-  automorphy laws.
+* {forward_lean}`TauCeti.thetaSections k τ α β`: the submodule of entire functions satisfying the
+  two automorphy laws.
 
 ## Main results
 
-* `TauCeti.mem_thetaSections_iff`: membership criterion in `thetaSections`.
-* `TauCeti.add_eq_thetaFactor_mul_of_mem_thetaSections` and
-  `TauCeti.mem_thetaSections_iff_differentiable_and_forall_add_eq_thetaFactor_mul`: bridging
-  `thetaSections` with full `ℤ²`-automorphy via `thetaFactor`.
-* `TauCeti.thetaSections_add_intCast_left`, `TauCeti.thetaSections_add_intCast_right`,
-  `TauCeti.thetaSections_add_intCast`, and `TauCeti.mul_mem_thetaSections`: integer characteristic
-  invariance and level-additive multiplication of theta sections.
-* `TauCeti.prod_comp_add_mem_thetaSections`: a finite product of translated theta sections is a
-  theta section when the translations, weighted by the levels, add up to zero.
+* {forward}`TauCeti.mem_thetaSections_iff`: membership criterion in
+  {forward (full := TauCeti.thetaSections)}`thetaSections`.
+* {forward}`TauCeti.add_eq_thetaFactor_mul_of_mem_thetaSections` and
+  {forward}`TauCeti.mem_thetaSections_iff_differentiable_and_forall_add_eq_thetaFactor_mul`:
+  bridging {forward (full := TauCeti.thetaSections)}`thetaSections` with full
+  $`\mathbb{Z}^2`-automorphy via {forward_lean (ns := TauCeti)}`thetaFactor`.
+* {forward}`TauCeti.thetaSections_add_intCast_left`,
+  {forward}`TauCeti.thetaSections_add_intCast_right`, {forward}`TauCeti.thetaSections_add_intCast`,
+  and {forward}`TauCeti.mul_mem_thetaSections`: integer characteristic invariance and level-additive
+  multiplication of theta sections.
+* {forward}`TauCeti.prod_comp_add_mem_thetaSections`: a finite product of translated theta sections
+  is a theta section when the translations, weighted by the levels, add up to zero.
 
 ## References
 
-* David Mumford, *Tata Lectures on Theta I*, Progress in Mathematics 28, Birkhäuser, 1983,
+* David Mumford, _Tata Lectures on Theta I_, Progress in Mathematics 28, Birkhäuser, 1983,
   Chapter I, §§1–4.
-* Christina Birkenhake and Herbert Lange, *Complex Abelian Varieties*, second edition,
+* Christina Birkenhake and Herbert Lange, _Complex Abelian Varieties_, second edition,
   Grundlehren der mathematischen Wissenschaften 302, Springer, 2004, Chapter 2 and Chapter 3.
 -/
 
@@ -49,11 +57,13 @@ open scoped Real
 
 namespace TauCeti
 
-/-- For `k : ℕ`, `τ : ℂ`, and real characteristics `α, β`, the complex vector space of entire
-functions `s : ℂ → ℂ` satisfying `s (z + 1) = e^{2πiα} s z` and
-`s (z + τ) = e^{2πiβ - πikτ - 2πikz} s z` for all `z : ℂ`. When `τ.im > 0`, these are the
-holomorphic sections of the level-`k` theta line on the complex torus `ℂ / (ℤ + τℤ)`, pulled back
-to the universal cover `ℂ`. -/
+/-- For $`k : \mathbb{N}`, $`\tau : \mathbb{C}`, and real characteristics $`\alpha, \beta`, the
+complex vector space of entire functions $`s : \mathbb{C} \to \mathbb{C}` satisfying
+$`s(z + 1) = e^{2\pi i\alpha} s(z)` and
+$`s(z + \tau) = e^{2\pi i\beta - \pi i k\tau - 2\pi i k z} s(z)` for all $`z : \mathbb{C}`. When
+{lean}`τ.im > 0`, these are the holomorphic sections of the level-{lean}`k` theta line on the
+complex torus $`\mathbb{C} / (\mathbb{Z} + \tau\mathbb{Z})`, pulled back to the universal cover
+$`\mathbb{C}`. -/
 def thetaSections (k : ℕ) (τ : ℂ) (α β : ℝ) : Submodule ℂ (ℂ → ℂ) where
   carrier := {s | Differentiable ℂ s ∧ (∀ z, s (z + 1) = cexp (2 * π * I * α) * s z) ∧
     ∀ z, s (z + τ) = cexp (2 * π * I * β - π * I * k * τ - 2 * π * I * k * z) * s z}
@@ -67,22 +77,22 @@ def thetaSections (k : ℕ) (τ : ℂ) (α β : ℝ) : Submodule ℂ (ℂ → �
 
 variable {k : ℕ} {τ : ℂ} {α β : ℝ} {s : ℂ → ℂ}
 
-/-- Membership in `thetaSections k τ α β`: being entire with the two automorphy laws. -/
+/-- Membership in {lean}`thetaSections k τ α β`: being entire with the two automorphy laws. -/
 theorem mem_thetaSections_iff : s ∈ thetaSections k τ α β ↔ Differentiable ℂ s ∧
     (∀ z, s (z + 1) = cexp (2 * π * I * α) * s z) ∧
     ∀ z, s (z + τ) = cexp (2 * π * I * β - π * I * k * τ - 2 * π * I * k * z) * s z :=
   Iff.rfl
 
-/-- Full `ℤ²`-automorphy law for a holomorphic theta section under any translation
-`z ↦ z + m + n * τ`. -/
+/-- Full $`\mathbb{Z}^2`-automorphy law for a holomorphic theta section under any translation
+$`z \mapsto z + m + n \cdot \tau`. -/
 theorem add_eq_thetaFactor_mul_of_mem_thetaSections
     (hs : s ∈ thetaSections k τ α β) (m n : ℤ) (z : ℂ) :
     s (z + m + n * τ) = thetaFactor k τ α β m n z * s z := by
   rcases mem_thetaSections_iff.mp hs with ⟨_, h1, hτ⟩
   exact forall_add_eq_thetaFactor_mul_iff.mpr ⟨h1, by simpa only [Int.cast_natCast] using hτ⟩ m n z
 
-/-- Membership in `thetaSections` is equivalent to being entire and satisfying the full
-`ℤ²`-automorphy law with factor `thetaFactor`. -/
+/-- Membership in {name}`thetaSections` is equivalent to being entire and satisfying the full
+$`\mathbb{Z}^2`-automorphy law with factor {name}`thetaFactor`. -/
 theorem mem_thetaSections_iff_differentiable_and_forall_add_eq_thetaFactor_mul :
     s ∈ thetaSections k τ α β ↔
       Differentiable ℂ s ∧
@@ -90,7 +100,7 @@ theorem mem_thetaSections_iff_differentiable_and_forall_add_eq_thetaFactor_mul :
   rw [mem_thetaSections_iff, forall_add_eq_thetaFactor_mul_iff]
   simp only [Int.cast_natCast]
 
-/-- Shifting the first characteristic `α` by an integer does not change the space of theta
+/-- Shifting the first characteristic {lean}`α` by an integer does not change the space of theta
 sections. -/
 @[simp]
 theorem thetaSections_add_intCast_left (k : ℕ) (τ : ℂ) (α β : ℝ) (a : ℤ) :
@@ -100,7 +110,7 @@ theorem thetaSections_add_intCast_left (k : ℕ) (τ : ℂ) (α β : ℝ) (a : �
     simpa only [thetaFactor_one_zero] using thetaFactor_add_intCast_left k τ α β a 1 0 0
   simp only [mem_thetaSections_iff, hα]
 
-/-- Shifting the second characteristic `β` by an integer does not change the space of theta
+/-- Shifting the second characteristic {lean}`β` by an integer does not change the space of theta
 sections. -/
 @[simp]
 theorem thetaSections_add_intCast_right (k : ℕ) (τ : ℂ) (α β : ℝ) (b : ℤ) :
@@ -113,7 +123,7 @@ theorem thetaSections_add_intCast_right (k : ℕ) (τ : ℂ) (α β : ℝ) (b : 
       thetaFactor_add_intCast_right k τ α β b 0 1 z
   simp only [mem_thetaSections_iff, hβ]
 
-/-- Shifting the characteristics `(α, β)` by integers does not change the space of theta
+/-- Shifting the characteristics $`(\alpha, \beta)` by integers does not change the space of theta
 sections. -/
 theorem thetaSections_add_intCast (k : ℕ) (τ : ℂ) (α β : ℝ) (a b : ℤ) :
     thetaSections k τ (α + a) (β + b) = thetaSections k τ α β := by
@@ -137,9 +147,10 @@ theorem mul_mem_thetaSections {k₁ k₂ : ℕ} {τ : ℂ} {α₁ β₁ α₂ β
     simp only [thetaFactor_zero_one, Int.cast_add, Int.cast_natCast, Nat.cast_add] at hmul ⊢
     rw [mul_mul_mul_comm, hmul]
 
-/-- **Product rule.** Let `fᵢ`, `i ∈ S`, be theta sections of levels `kᵢ` and characteristics
-`(αᵢ, βᵢ)`, and let the translations `cᵢ` satisfy `∑ kᵢ cᵢ = 0`. Then `z ↦ ∏ᵢ fᵢ (z + cᵢ)` is a
-theta section of level `∑ kᵢ` and characteristics `(∑ αᵢ, ∑ βᵢ)`. -/
+/-- *Product rule.* Let $`f_i`, $`i \in S`, be theta sections of levels $`k_i` and characteristics
+$`(\alpha_i, \beta_i)`, and let the translations $`c_i` satisfy $`\sum_i k_i c_i = 0`. Then
+$`z \mapsto \prod_i f_i(z + c_i)` is a theta section of level $`\sum_i k_i` and characteristics
+$`(\sum_i \alpha_i, \sum_i \beta_i)`. -/
 theorem prod_comp_add_mem_thetaSections {ι : Type*} {S : Finset ι} {k : ι → ℕ} {τ : ℂ}
     {α β : ι → ℝ} {c : ι → ℂ} {f : ι → ℂ → ℂ}
     (hf : ∀ i ∈ S, f i ∈ thetaSections (k i) τ (α i) (β i)) (hc : ∑ i ∈ S, k i * c i = 0) :

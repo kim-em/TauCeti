@@ -15,30 +15,35 @@ import TauCeti.Analysis.Complex.UpperHalfPlane.Isometry.Orientation
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Covering.Criterion
 import TauCeti.Geometry.Manifold.Riemannian.Isometry.Distance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Based comparison of local isometric coverings of the upper half-plane
 
-A local Riemannian isometry `p : ℍ → X` and a Riemannian covering `q : ℍ → X`
-have a based comparison; completeness of `ℍ` makes it an isometry. If their
-real differentials have compatible orientation signs at the chosen basepoints, this comparison
-is the action of an element of `PSL(2, ℝ)`.
+A local Riemannian isometry $`p : \mathbb{H} \to X` and a Riemannian covering
+$`q : \mathbb{H} \to X` have a based comparison; completeness of $`\mathbb{H}` makes it an isometry.
+If their real differentials have compatible orientation signs at the chosen basepoints, this
+comparison is the action of an element of $`\operatorname{PSL}(2, \mathbb{R})`.
 
 ## Main results
 
-* `TauCeti.UpperHalfPlane.existsUnique_psl_comp_eq`: the unique based `PSL(2, ℝ)` comparison
-  when the relative differential preserves orientation.
+* {forward}`TauCeti.UpperHalfPlane.existsUnique_psl_comp_eq`: the unique based
+  $`\operatorname{PSL}(2, \mathbb{R})` comparison when the relative differential preserves
+  orientation.
 
 The target need not carry a chosen orientation or a distance realizing its Riemannian metric.
 
 ## References
 
-Mathematical analogues in Lean Low-Dimensional Topology include the
-[based analytic comparison of universal covers](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/Geometry/Surfaces/Riemann/AnalyticLifting.lean#L108)
-and the
-[comparison of uniformizing covers by a Möbius isometry](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/Geometry/Surfaces/Hyperbolic/UniformizationCoveringIsometry.lean#L21).
-The reference development is released under the
-[Apache License 2.0](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LICENSE).
+Mathematical analogues in Lean Low-Dimensional Topology include the [based analytic comparison of
+universal
+covers](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/Geometry/Surfaces/Riemann/AnalyticLifting.lean#L108)
+and the [comparison of uniformizing covers by a Möbius
+isometry](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/Geometry/Surfaces/Hyperbolic/UniformizationCoveringIsometry.lean#L21).
+The reference development is released under the [Apache License
+2.0](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LICENSE).
 -/
 
 public section
@@ -56,13 +61,15 @@ variable {E H X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [RiemannianBundle (fun x : X ↦ TangentSpace J x)]
   {p q : ℍ → X} {a b : ℍ}
 
-/-- A local Riemannian isometry and a local isometric covering out of `ℍ`, with matching
-basepoints and compatible orientation signs, differ by a unique based element of `PSL(2, ℝ)`.
+/-- A local Riemannian isometry and a local isometric covering out of $`\mathbb{H}`, with matching
+basepoints and compatible orientation signs, differ by a unique based element of
+$`\operatorname{PSL}(2, \mathbb{R})`.
 
 The orientation hypothesis is positivity of the determinant of the relative differential
-`(dq_b)⁻¹ ∘ dp_a`. The equal target fibers are identified explicitly; the source tangent
-spaces are read in the canonical inclusion coordinates of `ℍ`. Thus this condition requires
-no orientation or frame on the target and also allows both covering maps to reverse orientation. -/
+$`(dq_b)^{-1} \circ dp_a`. The equal target fibers are identified explicitly; the source tangent
+spaces are read in the canonical inclusion coordinates of $`\mathbb{H}`. Thus this condition
+requires no orientation or frame on the target and also allows both covering maps to reverse
+orientation. -/
 theorem existsUnique_psl_comp_eq
     (hq : IsCoveringMap q)
     (hp' : IsLocalRiemannianIsometry 𝓘(ℝ, ℂ) J p)

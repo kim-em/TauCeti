@@ -9,32 +9,37 @@ public import TauCeti.Analysis.Complex.UpperHalfPlane.Poisson.Function
 public import TauCeti.Analysis.PDE.PoissonIntegral.HalfSpace
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import TauCeti.Analysis.InnerProductSpace.Projection.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundary values of the Poisson integral at points of continuity
 
-For a bounded measurable `h : ℝ → ℂ` continuous at `x₀`, the Poisson integral
-`P[h](z) = ∫ P(z, x) h(x) dx` tends to `h(x₀)` as `z → x₀` through the open upper half-plane,
-without any restriction on the approach (`TauCeti.tendsto_upperHalfPlanePoissonIntegralFun`).
+For a bounded measurable $`h : \mathbb{R} \to \mathbb{C}` continuous at $`x_0`, the Poisson integral
+$`P[h](z) = \int P(z, x)\, h(x)\, dx` tends to $`h(x_0)` as $`z \to x_0` through the open upper
+half-plane, without any restriction on the approach
+({forward}`TauCeti.tendsto_upperHalfPlanePoissonIntegralFun`).
 
-This is the two-dimensional case of `TauCeti.tendsto_halfSpacePoissonIntegral`, transported along
-the coordinates `Complex.orthonormalBasisOneI`: the upper half-plane Poisson kernel is the
-half-space kernel with inward normal `i` (`TauCeti.upperHalfPlanePoissonKernel_def`), and the
-bounding line `(ℝ ∙ i)ᗮ` carries Lebesgue measure as the image of `t ↦ t • 1`
-(`MeasureTheory.volume_eq_of_finrank_eq_one`). The real form is
-`TauCeti.tendsto_integral_upperHalfPlanePoissonKernel_mul`; the complex form applies it to the
-real and imaginary parts.
+This is the two-dimensional case of {name}`TauCeti.tendsto_halfSpacePoissonIntegral`, transported
+along the coordinates {name}`Complex.orthonormalBasisOneI`: the upper half-plane Poisson kernel is
+the half-space kernel with inward normal $`i` ({name}`TauCeti.upperHalfPlanePoissonKernel_def`), and
+the bounding line $`(\mathbb{R} \cdot i)^{\perp}` carries Lebesgue measure as the image of
+$`t \mapsto t \cdot 1` ({name}`MeasureTheory.volume_eq_of_finrank_eq_one`). The real form is
+{forward}`TauCeti.tendsto_integral_upperHalfPlanePoissonKernel_mul`; the complex form applies it to
+the real and imaginary parts.
 
 ## Main declarations
 
-* `TauCeti.upperHalfPlaneLineCoord`: the real coordinate of the bounding line, which preserves
-  Lebesgue measure (`TauCeti.measurePreserving_upperHalfPlaneLineCoord`); integrals over the line
-  are integrals over `ℝ` (`TauCeti.integral_upperHalfPlaneLine_eq`).
-* `TauCeti.integral_upperHalfPlanePoissonKernel_mul_eq_halfSpacePoissonIntegral`: the Poisson
-  integral of the upper half-plane is the two-dimensional half-space Poisson integral.
-* `TauCeti.tendsto_integral_upperHalfPlanePoissonKernel_mul`: boundary values of the Poisson
-  integral of bounded real data at a point of continuity.
-* `TauCeti.tendsto_upperHalfPlanePoissonIntegralFun`: the same for bounded complex data.
+* {forward}`TauCeti.upperHalfPlaneLineCoord`: the real coordinate of the bounding line, which
+  preserves Lebesgue measure ({forward}`TauCeti.measurePreserving_upperHalfPlaneLineCoord`);
+  integrals over the line are integrals over $`\mathbb{R}`
+  ({forward}`TauCeti.integral_upperHalfPlaneLine_eq`).
+* {forward}`TauCeti.integral_upperHalfPlanePoissonKernel_mul_eq_halfSpacePoissonIntegral`: the
+  Poisson integral of the upper half-plane is the two-dimensional half-space Poisson integral.
+* {forward}`TauCeti.tendsto_integral_upperHalfPlanePoissonKernel_mul`: boundary values of the
+  Poisson integral of bounded real data at a point of continuity.
+* {forward}`TauCeti.tendsto_upperHalfPlanePoissonIntegralFun`: the same for bounded complex data.
 -/
 
 public section
@@ -47,17 +52,18 @@ open scoped InnerProductSpace
 
 namespace TauCeti
 
-/-- The point `1` of the real axis, as a unit vector of the bounding line `(ℝ ∙ i)ᗮ`. -/
+/-- The point $`1` of the real axis, as a unit vector of the bounding line
+$`(\mathbb{R} \cdot i)^{\perp}`. -/
 def upperHalfPlaneLineUnit : (ℝ ∙ (upperHalfPlaneNormal : EuclideanSpace ℝ (Fin 2)))ᗮ :=
   ⟨Complex.orthonormalBasisOneI.repr 1, Submodule.mem_orthogonal_singleton_iff_inner_right.2 <| by
     simp⟩
 
-/-- The defining formula of `TauCeti.upperHalfPlaneLineUnit`. -/
+/-- The defining formula of {name}`TauCeti.upperHalfPlaneLineUnit`. -/
 theorem coe_upperHalfPlaneLineUnit :
     (upperHalfPlaneLineUnit : EuclideanSpace ℝ (Fin 2)) = Complex.orthonormalBasisOneI.repr 1 := by
   rw [upperHalfPlaneLineUnit]
 
-/-- The point `t` of the real axis is `t` times the unit vector of the bounding line. -/
+/-- The point {lean}`t` of the real axis is {lean}`t` times the unit vector of the bounding line. -/
 theorem coe_smul_upperHalfPlaneLineUnit (t : ℝ) :
     ((t • upperHalfPlaneLineUnit : (ℝ ∙ (upperHalfPlaneNormal : EuclideanSpace ℝ (Fin 2)))ᗮ) :
       EuclideanSpace ℝ (Fin 2)) = Complex.orthonormalBasisOneI.repr t := by
@@ -69,7 +75,7 @@ theorem norm_upperHalfPlaneLineUnit :
     ‖(upperHalfPlaneLineUnit : EuclideanSpace ℝ (Fin 2))‖ = 1 := by
   simp [upperHalfPlaneLineUnit]
 
-/-- Lebesgue measure on the bounding line is the image of Lebesgue measure on `ℝ`. -/
+/-- Lebesgue measure on the bounding line is the image of Lebesgue measure on $`\mathbb{R}`. -/
 theorem volume_upperHalfPlaneLine :
     (volume : Measure (ℝ ∙ (upperHalfPlaneNormal : EuclideanSpace ℝ (Fin 2)))ᗮ) =
       (volume : Measure ℝ).map (· • upperHalfPlaneLineUnit) := by
@@ -86,25 +92,25 @@ private theorem isometry_smul_upperHalfPlaneLineUnit :
   AddMonoidHomClass.isometry_of_norm ((LinearMap.lsmul ℝ _).flip upperHalfPlaneLineUnit) fun t ↦ by
     simp [norm_smul]
 
-/-- An integral over the bounding line is the integral over `ℝ` along its unit vector. -/
+/-- An integral over the bounding line is the integral over $`\mathbb{R}` along its unit vector. -/
 theorem integral_upperHalfPlaneLine_eq {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     (F : (ℝ ∙ (upperHalfPlaneNormal : EuclideanSpace ℝ (Fin 2)))ᗮ → G) :
     ∫ y, F y = ∫ t : ℝ, F (t • upperHalfPlaneLineUnit) := by
   rw [volume_upperHalfPlaneLine,
     isometry_smul_upperHalfPlaneLineUnit.isClosedEmbedding.measurableEmbedding.integral_map]
 
-/-- The real coordinate on the bounding line `(ℝ ∙ i)ᗮ`. -/
+/-- The real coordinate on the bounding line $`(\mathbb{R} \cdot i)^{\perp}`. -/
 def upperHalfPlaneLineCoord (y : (ℝ ∙ (upperHalfPlaneNormal : EuclideanSpace ℝ (Fin 2)))ᗮ) : ℝ :=
   (Complex.orthonormalBasisOneI.repr.symm (y : EuclideanSpace ℝ (Fin 2))).re
 
-/-- The defining formula of `TauCeti.upperHalfPlaneLineCoord`. -/
+/-- The defining formula of {name}`TauCeti.upperHalfPlaneLineCoord`. -/
 theorem upperHalfPlaneLineCoord_apply
     (y : (ℝ ∙ (upperHalfPlaneNormal : EuclideanSpace ℝ (Fin 2)))ᗮ) :
     upperHalfPlaneLineCoord y =
       (Complex.orthonormalBasisOneI.repr.symm (y : EuclideanSpace ℝ (Fin 2))).re := by
   rw [upperHalfPlaneLineCoord]
 
-/-- The real coordinate of `t` times the unit vector of the bounding line is `t`. -/
+/-- The real coordinate of {lean}`t` times the unit vector of the bounding line is {lean}`t`. -/
 @[simp]
 theorem upperHalfPlaneLineCoord_smul (t : ℝ) :
     upperHalfPlaneLineCoord (t • upperHalfPlaneLineUnit) = t := by
@@ -130,7 +136,7 @@ theorem continuous_upperHalfPlaneLineCoord : Continuous upperHalfPlaneLineCoord 
   continuous_re.comp (Complex.orthonormalBasisOneI.repr.symm.continuous.comp continuous_subtypeVal)
 
 /-- The real coordinate of the bounding line carries Lebesgue measure on the line to Lebesgue
-measure on `ℝ`. -/
+measure on $`\mathbb{R}`. -/
 theorem measurePreserving_upperHalfPlaneLineCoord :
     MeasurePreserving upperHalfPlaneLineCoord := by
   refine ⟨continuous_upperHalfPlaneLineCoord.measurable, ?_⟩
@@ -138,9 +144,9 @@ theorem measurePreserving_upperHalfPlaneLineCoord :
     isometry_smul_upperHalfPlaneLineUnit.continuous.measurable]
   simp [Function.comp_def, upperHalfPlaneLineCoord_smul]
 
-/-- **The Poisson integral of the upper half-plane is the half-space Poisson integral** in
-dimension two, with inward normal `i`, in the coordinates `Complex.orthonormalBasisOneI`, for
-boundary data `f` read on the bounding line through its real coordinate. -/
+/-- *The Poisson integral of the upper half-plane is the half-space Poisson integral* in
+dimension two, with inward normal $`i`, in the coordinates {name}`Complex.orthonormalBasisOneI`, for
+boundary data {lean}`f` read on the bounding line through its real coordinate. -/
 theorem integral_upperHalfPlanePoissonKernel_mul_eq_halfSpacePoissonIntegral (f : ℝ → ℝ)
     (z : ℂ) :
     ∫ x, upperHalfPlanePoissonKernel z x * f x =
@@ -150,9 +156,9 @@ theorem integral_upperHalfPlanePoissonKernel_mul_eq_halfSpacePoissonIntegral (f 
   simp only [Function.comp_apply, upperHalfPlaneLineCoord_smul, coe_smul_upperHalfPlaneLineUnit,
     upperHalfPlanePoissonKernel_def]
 
-/-- **Boundary values at a point of continuity.** For bounded measurable real data `f`
-continuous at `x₀`, the Poisson integral `∫ P(z, x) f(x) dx` tends to `f(x₀)` as `z → x₀` through
-the open upper half-plane. -/
+/-- *Boundary values at a point of continuity.* For bounded measurable real data {lean}`f`
+continuous at {lean}`x₀`, the Poisson integral $`\int P(z, x)\, f(x)\, dx` tends to $`f(x_0)` as
+$`z \to x_0` through the open upper half-plane. -/
 theorem tendsto_integral_upperHalfPlanePoissonKernel_mul {f : ℝ → ℝ} {C : ℝ}
     (hf : AEStronglyMeasurable f) (hC : ∀ x, |f x| ≤ C) {x₀ : ℝ} (hx₀ : ContinuousAt f x₀) :
     Tendsto (fun z ↦ ∫ x, upperHalfPlanePoissonKernel z x * f x)
@@ -169,9 +175,9 @@ theorem tendsto_integral_upperHalfPlanePoissonKernel_mul {f : ℝ → ℝ} {C : 
       nhdsWithin_le_nhds
   · simpa using hz
 
-/-- **Boundary values at a point of continuity.** For bounded measurable `h : ℝ → ℂ` continuous
-at `x₀`, `P[h](z) → h(x₀)` as `z → x₀` through the open upper half-plane, with no restriction on
-the approach. -/
+/-- *Boundary values at a point of continuity.* For bounded measurable
+$`h : \mathbb{R} \to \mathbb{C}` continuous at {lean}`x₀`, $`P[h](z) \to h(x_0)` as $`z \to x_0`
+through the open upper half-plane, with no restriction on the approach. -/
 theorem tendsto_upperHalfPlanePoissonIntegralFun {h : ℝ → ℂ} {C : ℝ}
     (hh : AEStronglyMeasurable h) (hC : ∀ x, ‖h x‖ ≤ C) {x₀ : ℝ} (hx₀ : ContinuousAt h x₀) :
     Tendsto (upperHalfPlanePoissonIntegralFun h) (𝓝[{z : ℂ | 0 < z.im}] (x₀ : ℂ))

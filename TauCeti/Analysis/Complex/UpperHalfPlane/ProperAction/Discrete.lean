@@ -13,13 +13,15 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.ProjGenLinGroup.SignDet
 import TauCeti.Topology.Algebra.ConstMulAction
 import TauCeti.Topology.Algebra.Group.DiscontinuousSubgroup
 
+set_option doc.verso true
+
 /-!
 # Proper discontinuity of discrete projective subgroups
 
-A discrete subgroup of the full projective isometry group `PGL(2, ℝ)` acts properly
-discontinuously on the upper half-plane. Its positive-determinant part has index at
-most two and pulls back to a discrete subgroup of `PSL(2, ℝ)`. Proper discontinuity
-passes to its image under the equivariant projective inclusion and then to the
+A discrete subgroup of the full projective isometry group $`\operatorname{PGL}(2, \mathbb{R})` acts
+properly discontinuously on the upper half-plane. Its positive-determinant part has index at most
+two and pulls back to a discrete subgroup of $`\operatorname{PSL}(2, \mathbb{R})`. Proper
+discontinuity passes to its image under the equivariant projective inclusion and then to the
 finite-index overgroup. Orientation-reversing elements are included.
 -/
 

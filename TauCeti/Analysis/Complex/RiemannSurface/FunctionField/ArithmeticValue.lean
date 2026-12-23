@@ -9,13 +9,14 @@ public import TauCeti.Analysis.Complex.RiemannSurface.FunctionField.BivariatePol
 public import TauCeti.Algebra.Polynomial.Bivariate.Specialization
 public import TauCeti.FieldTheory.RatFunc.Polynomial.Relation
 
+set_option doc.verso true
+
 /-!
 # Algebraic values of meromorphic functions
 
-Let `k` be a subfield of `ℂ`, and let `f` be algebraic over `k(g)` in the meromorphic function
-field of a connected Riemann surface. At any point where
-both functions are finite, algebraicity of the value of `g` over `k` implies algebraicity of
-the value of `f` over `k`.
+Let $`k` be a subfield of $`\mathbb{C}`, and let $`f` be algebraic over $`k(g)` in the meromorphic
+function field of a connected Riemann surface. At any point where both functions are finite,
+algebraicity of the value of $`g` over $`k` implies algebraicity of the value of $`f` over $`k`.
 
 The polynomial relation is made primitive before specialization. Thus the conclusion also
 holds at zeros of denominators of its original coefficients; excluding those points would
@@ -44,8 +45,8 @@ theorem isAlgebraic_of_isPrimitive_aevalAeval_eq_zero {k : Subfield ℂ}
     exact OnePoint.coe_injective h.symm
   exact hP.isAlgebraic_of_aevalAeval_eq_zero hval hw
 
-/-- A finite value of a function algebraic over `k(g)` is algebraic over `k` whenever the
-finite value of `g` is algebraic over `k`. -/
+/-- A finite value of a function algebraic over $`k(g)` is algebraic over {lean}`k` whenever the
+finite value of {lean}`g` is algebraic over {lean}`k`. -/
 theorem isAlgebraic_of_isAlgebraic_adjoin {k : Subfield ℂ}
     {f g : MeromorphicFunction X} (hf : IsAlgebraic k⟮g⟯ f) {x : X} {z w : ℂ}
     (hfx : f x = z) (hgx : g x = w) (hw : IsAlgebraic k w) : IsAlgebraic k z := by

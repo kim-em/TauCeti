@@ -9,52 +9,61 @@ public import Mathlib.MeasureTheory.Integral.Layercake
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Poisson.Basic
 public import TauCeti.MeasureTheory.Integral.MaximalFunction
 import TauCeti.Basic.Complex.OfRealSub
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nontangential cones and the maximal bound for Poisson integrals
 
-For `x ∈ ℝ`, an aperture `α` and a height `0 < h ≤ ∞`, the *cone*
-`Γ^α_h(x) = {z ∈ ℂ₊ : |Re z - x| < α Im z, Im z < h}` is
-`TauCeti.nontangentialCone α h x`; the cone `Γ_h(x)` of aperture one is `nontangentialCone 1 h x`.
-The *nontangential maximal function* of `u : ℂ → E` is `M^α_h u(x) = sup_{z ∈ Γ^α_h(x)} ‖u z‖`,
-with values in `[0, ∞]` (`TauCeti.nontangentialMaximalFunction`).
+For $`x \in \mathbb{R}`, an aperture $`\alpha` and a height $`0 < h \le \infty`, the _cone_
+$`\Gamma^{\alpha}_h(x) = \{z \in \mathbb{C}_+ : |\operatorname{Re} z - x| < \alpha \operatorname{Im} z, \operatorname{Im} z < h\}`
+is {forward_lean}`TauCeti.nontangentialCone α h x`; the cone $`\Gamma_h(x)` of aperture one is
+{forward_lean (ns := TauCeti)}`nontangentialCone 1 h x`. The _nontangential maximal function_ of
+$`u : \mathbb{C} \to E` is $`M^{\alpha}_h u(x) = \sup_{z \in \Gamma^{\alpha}_h(x)} \|u z\|`, with
+values in $`[0, \infty]` ({forward}`TauCeti.nontangentialMaximalFunction`).
 
-The Poisson kernel `P(z, s) = Im z / (π |s - z| ^ 2)` is compared along a cone with the kernel at
-the vertical pole of the same height: for `z = x' + iy ∈ Γ^α_∞(x)`,
-`P(x' + iy, s) ≤ max 2 (1 + 2 α ^ 2) · P(x + iy, s)`, which is `3 P(x + iy, s)` for `α = 1`,
-since `(s - x) ^ 2 ≤ 2 (s - x') ^ 2 + 2 α ^ 2 y ^ 2`. The kernel `P(x + iy, ·)` is radially
-decreasing about `x` with mass one, so its superlevel sets are balls centred at `x` and the layer
-cake formula bounds its integral against `|g|` by the Hardy–Littlewood maximal function
-`TauCeti.maximalFunction volume g x`. Together:
-`M^α_∞ P[|g| dx](x) ≤ max 2 (1 + 2 α ^ 2) · M g(x)`, in particular `M_∞ P[|g| dx] ≤ 3 M g`.
+The Poisson kernel $`P(z, s) = \operatorname{Im} z / (\pi |s - z|^2)` is compared along a cone with
+the kernel at the vertical pole of the same height: for
+$`z = x' + iy \in \Gamma^{\alpha}_{\infty}(x)`,
+$`P(x' + iy, s) \le \max 2 (1 + 2 \alpha^2) \cdot P(x + iy, s)`, which is $`3 P(x + iy, s)` for
+$`\alpha = 1`, since $`(s - x)^2 \le 2 (s - x')^2 + 2 \alpha^2 y^2`. The kernel $`P(x + iy, \cdot)`
+is radially decreasing about $`x` with mass one, so its superlevel sets are balls centred at $`x`
+and the layer cake formula bounds its integral against $`|g|` by the Hardy–Littlewood maximal
+function $`M g(x)`. Together:
+$`M^{\alpha}_{\infty} P[|g| dx](x) \le \max 2 (1 + 2 \alpha^2) \cdot M g(x)`, in particular
+$`M_{\infty} P[|g| dx] \le 3 M g`.
 
 ## Main definitions
 
-* `TauCeti.nontangentialCone`: the cone `Γ^α_h(x)`.
-* `TauCeti.nontangentialMaximalFunction`: the nontangential maximal function `M^α_h u`.
+* {forward}`TauCeti.nontangentialCone`: the cone $`\Gamma^{\alpha}_h(x)`.
+* {forward}`TauCeti.nontangentialMaximalFunction`: the nontangential maximal function
+  $`M^{\alpha}_h u`.
 
 ## Main results
 
-* `TauCeti.upperHalfPlanePoissonKernel_le_mul_of_mem_nontangentialCone`: the cone comparison of
-  Poisson kernels, and `TauCeti.upperHalfPlanePoissonKernel_le_three_mul_of_mem_nontangentialCone`
-  its form with constant `3` for aperture one.
-* `TauCeti.upperHalfPlanePoissonLIntegral_le_mul_of_mem_nontangentialCone`: the cone comparison
-  for the Poisson integral of a measure.
-* `TauCeti.upperHalfPlanePoissonLIntegral_le_of_measure_ball_le`: the Poisson integral of a
-  measure `μ` at `z` is at most any `M` with `μ(B(Re z, r)) ≤ M |B(Re z, r)|` for all `r > 0`;
-  in particular (`TauCeti.upperHalfPlanePoissonLIntegral_withDensity_le_maximalFunction`) the
-  Poisson integral of `|g| dx` at a pole `z` is at most `M g(Re z)`.
-* `TauCeti.nontangentialMaximalFunction_upperHalfPlanePoissonLIntegral_le` and
-  `TauCeti.nontangentialMaximalFunction_upperHalfPlanePoissonIntegral_le`: the maximal bound
-  `M^α_h P[|g| dx] ≤ max 2 (1 + 2 α ^ 2) · M g`, and their forms
-  `M_h P[|g| dx] ≤ 3 M g` for aperture one,
-  `TauCeti.nontangentialMaximalFunction_one_upperHalfPlanePoissonLIntegral_le` and
-  `TauCeti.nontangentialMaximalFunction_one_upperHalfPlanePoissonIntegral_le`.
+* {forward}`TauCeti.upperHalfPlanePoissonKernel_le_mul_of_mem_nontangentialCone`: the cone
+  comparison of Poisson kernels, and
+  {forward}`TauCeti.upperHalfPlanePoissonKernel_le_three_mul_of_mem_nontangentialCone` its form with
+  constant $`3` for aperture one.
+* {forward}`TauCeti.upperHalfPlanePoissonLIntegral_le_mul_of_mem_nontangentialCone`: the cone
+  comparison for the Poisson integral of a measure.
+* {forward}`TauCeti.upperHalfPlanePoissonLIntegral_le_of_measure_ball_le`: the Poisson integral of a
+  measure $`\mu` at $`z` is at most any $`M` with
+  $`\mu(B(\operatorname{Re} z, r)) \le M |B(\operatorname{Re} z, r)|` for all $`r > 0`; in
+  particular ({forward}`TauCeti.upperHalfPlanePoissonLIntegral_withDensity_le_maximalFunction`) the
+  Poisson integral of $`|g| dx` at a pole $`z` is at most $`M g(\operatorname{Re} z)`.
+* {forward}`TauCeti.nontangentialMaximalFunction_upperHalfPlanePoissonLIntegral_le` and
+  {forward}`TauCeti.nontangentialMaximalFunction_upperHalfPlanePoissonIntegral_le`: the maximal
+  bound $`M^{\alpha}_h P[|g| dx] \le \max 2 (1 + 2 \alpha^2) \cdot M g`, and their forms
+  $`M_h P[|g| dx] \le 3 M g` for aperture one,
+  {forward}`TauCeti.nontangentialMaximalFunction_one_upperHalfPlanePoissonLIntegral_le` and
+  {forward}`TauCeti.nontangentialMaximalFunction_one_upperHalfPlanePoissonIntegral_le`.
 
 ## References
 
-* J. B. Garnett, *Bounded Analytic Functions*, revised 1st ed., Springer (2007), Chapter I, §4.
-* A. Poltoratski, *Pointwise convergence of the non-linear Fourier transform*, Ann. of Math. **200**
+* J. B. Garnett, _Bounded Analytic Functions_, revised 1st ed., Springer (2007), Chapter I, §4.
+* A. Poltoratski, _Pointwise convergence of the non-linear Fourier transform_, Ann. of Math. *200*
   (2024), Section 2.
 -/
 
@@ -68,8 +77,9 @@ open Complex MeasureTheory Metric Set
 
 open scoped Real ENNReal
 
-/-- The **nontangential cone** `Γ^α_h(x) = {z : 0 < Im z, |Re z - x| < α Im z, Im z < h}` with
-vertex `x ∈ ℝ`, aperture `α` and height `h ∈ [0, ∞]`. -/
+/-- The *nontangential cone*
+$`\Gamma^{\alpha}_h(x) = \{z : 0 < \operatorname{Im} z, |\operatorname{Re} z - x| < \alpha \operatorname{Im} z, \operatorname{Im} z < h\}`
+with vertex $`x \in \mathbb{R}`, aperture {lean}`α` and height $`h \in [0, \infty]`. -/
 def nontangentialCone (α : ℝ) (h : ℝ≥0∞) (x : ℝ) : Set ℂ :=
   {z | 0 < z.im ∧ |z.re - x| < α * z.im ∧ ENNReal.ofReal z.im < h}
 
@@ -79,7 +89,8 @@ theorem mem_nontangentialCone {α : ℝ} {h : ℝ≥0∞} {x : ℝ} {z : ℂ} :
       0 < z.im ∧ |z.re - x| < α * z.im ∧ ENNReal.ofReal z.im < h :=
   Iff.rfl
 
-/-- A point of the cone `Γ^α_h(x)` lies within `(|α| + 1) Im z` of the vertex. -/
+/-- A point of the cone $`\Gamma^{\alpha}_h(x)` lies within $`(|\alpha| + 1) \operatorname{Im} z` of
+the vertex. -/
 theorem dist_lt_of_mem_nontangentialCone {α : ℝ} {h : ℝ≥0∞} {x : ℝ} {z : ℂ}
     (hz : z ∈ nontangentialCone α h x) : dist z x < (|α| + 1) * z.im := by
   obtain ⟨hz0, hzα, -⟩ := mem_nontangentialCone.1 hz
@@ -96,8 +107,9 @@ theorem nontangentialCone_mono {α β : ℝ} {h k : ℝ≥0∞} (hαβ : α ≤ 
     nontangentialCone α h x ⊆ nontangentialCone β k x := fun _ hz =>
   ⟨hz.1, hz.2.1.trans_le (mul_le_mul_of_nonneg_right hαβ hz.1.le), hz.2.2.trans_le hhk⟩
 
-/-- The **nontangential maximal function** `M^α_h u(x) = sup_{z ∈ Γ^α_h(x)} ‖u z‖ₑ` of a function
-on `ℂ`, with values in `[0, ∞]`. -/
+/-- The *nontangential maximal function*
+$`M^{\alpha}_h u(x) = \sup_{z \in \Gamma^{\alpha}_h(x)} \|u(z)\|_e` of a function on $`\mathbb{C}`,
+with values in $`[0, \infty]`. -/
 def nontangentialMaximalFunction {E : Type*} [ENorm E] (α : ℝ) (h : ℝ≥0∞) (u : ℂ → E)
     (x : ℝ) : ℝ≥0∞ :=
   ⨆ z ∈ nontangentialCone α h x, ‖u z‖ₑ
@@ -106,13 +118,14 @@ theorem nontangentialMaximalFunction_def {E : Type*} [ENorm E] (α : ℝ) (h : �
     (x : ℝ) : nontangentialMaximalFunction α h u x = ⨆ z ∈ nontangentialCone α h x, ‖u z‖ₑ :=
   (rfl)
 
-/-- The nontangential maximal function bounds `‖u z‖ₑ` at every point of the cone. -/
+/-- The nontangential maximal function bounds {lean}`‖u z‖ₑ` at every point of the cone. -/
 theorem le_nontangentialMaximalFunction {E : Type*} [ENorm E] {α : ℝ} {h : ℝ≥0∞} {u : ℂ → E}
     {x : ℝ} {z : ℂ} (hz : z ∈ nontangentialCone α h x) :
     ‖u z‖ₑ ≤ nontangentialMaximalFunction α h u x :=
   le_iSup₂ (f := fun z (_ : z ∈ nontangentialCone α h x) => ‖u z‖ₑ) z hz
 
-/-- The nontangential maximal function is at most `c` exactly when `‖u‖ₑ ≤ c` on the cone. -/
+/-- The nontangential maximal function is at most {lean}`c` exactly when
+{lean}`∀ z ∈ nontangentialCone α h x, ‖u z‖ₑ ≤ c` on the cone. -/
 theorem nontangentialMaximalFunction_le_iff {E : Type*} [ENorm E] {α : ℝ} {h : ℝ≥0∞}
     {u : ℂ → E} {x : ℝ} {c : ℝ≥0∞} :
     nontangentialMaximalFunction α h u x ≤ c ↔ ∀ z ∈ nontangentialCone α h x, ‖u z‖ₑ ≤ c :=
@@ -140,9 +153,9 @@ theorem nontangentialMaximalFunction_upperHalfPlanePoissonIntegral_le_upperHalfP
   nontangentialMaximalFunction_mono_fun fun z hz => by
     simpa using enorm_upperHalfPlanePoissonIntegral_le ν (mem_nontangentialCone.1 hz).1.le
 
-/-- **The cone comparison.** For `z = x' + iy` in the cone `Γ^α_∞(x)`, the Poisson kernel with
-pole `z` is at most `max 2 (1 + 2 α ^ 2)` times the Poisson kernel with pole `x + iy`. For
-`α = 1` the constant is `3`. -/
+/-- *The cone comparison.* For $`z = x' + iy` in the cone $`\Gamma^{\alpha}_{\infty}(x)`, the
+Poisson kernel with pole {lean}`z` is at most $`\max 2 (1 + 2 \alpha^2)` times the Poisson kernel
+with pole $`x + iy`. For $`\alpha = 1` the constant is $`3`. -/
 theorem upperHalfPlanePoissonKernel_le_mul_of_mem_nontangentialCone {α : ℝ} {h : ℝ≥0∞} {x : ℝ}
     {z : ℂ} (hz : z ∈ nontangentialCone α h x) (s : ℝ) :
     upperHalfPlanePoissonKernel z s ≤
@@ -167,16 +180,16 @@ theorem upperHalfPlanePoissonKernel_le_mul_of_mem_nontangentialCone {α : ℝ} {
       ≤ y * (π * (max 2 (1 + 2 * α ^ 2) * ((s - a) ^ 2 + y ^ 2))) := by gcongr
     _ = max 2 (1 + 2 * α ^ 2) * y * (π * ((s - a) ^ 2 + y ^ 2)) := by ring
 
-/-- **The cone comparison for aperture one.** For `z = x' + iy` in the cone `Γ_h(x)`, the Poisson
-kernel with pole `z` is at most `3` times the Poisson kernel with pole `x + iy`. -/
+/-- *The cone comparison for aperture one.* For $`z = x' + iy` in the cone $`\Gamma_h(x)`, the
+Poisson kernel with pole {lean}`z` is at most $`3` times the Poisson kernel with pole $`x + iy`. -/
 theorem upperHalfPlanePoissonKernel_le_three_mul_of_mem_nontangentialCone {h : ℝ≥0∞} {x : ℝ}
     {z : ℂ} (hz : z ∈ nontangentialCone 1 h x) (s : ℝ) :
     upperHalfPlanePoissonKernel z s ≤ 3 * upperHalfPlanePoissonKernel (x + z.im * I) s :=
   (upperHalfPlanePoissonKernel_le_mul_of_mem_nontangentialCone hz s).trans_eq (by norm_num)
 
-/-- **The cone comparison for the Poisson integral of a measure.** For `z` in the cone `Γ^α_h(x)`,
-the extended Poisson integral of `μ` at `z` is at most `max 2 (1 + 2 α ^ 2)` times that at the
-vertical pole `x + i Im z`. -/
+/-- *The cone comparison for the Poisson integral of a measure.* For {lean}`z` in the cone
+$`\Gamma^{\alpha}_h(x)`, the extended Poisson integral of {lean}`μ` at {lean}`z` is at most
+$`\max 2 (1 + 2 \alpha^2)` times that at the vertical pole $`x + i \operatorname{Im} z`. -/
 theorem upperHalfPlanePoissonLIntegral_le_mul_of_mem_nontangentialCone (μ : Measure ℝ) {α : ℝ}
     {h : ℝ≥0∞} {x : ℝ} {z : ℂ} (hz : z ∈ nontangentialCone α h x) :
     upperHalfPlanePoissonLIntegral μ z ≤
@@ -188,9 +201,9 @@ theorem upperHalfPlanePoissonLIntegral_le_mul_of_mem_nontangentialCone (μ : Mea
   rw [← ENNReal.ofReal_mul (by positivity)]
   exact ENNReal.ofReal_le_ofReal (upperHalfPlanePoissonKernel_le_mul_of_mem_nontangentialCone hz s)
 
-/-- **The Poisson integral of a measure is dominated by its ball averages.** If
-`μ(B(Re z, r)) ≤ M |B(Re z, r)|` for every open ball of radius `r > 0`, then the extended Poisson
-integral of `μ` at `z` is at most `M`. -/
+/-- *The Poisson integral of a measure is dominated by its ball averages.* If
+$`\mu(B(\operatorname{Re} z, r)) \le M |B(\operatorname{Re} z, r)|` for every open ball of radius
+$`r > 0`, then the extended Poisson integral of {lean}`μ` at {lean}`z` is at most {lean}`M`. -/
 theorem upperHalfPlanePoissonLIntegral_le_of_measure_ball_le {μ : Measure ℝ} {z : ℂ}
     {M : ℝ≥0∞} (hM : ∀ r > 0, μ (ball z.re r) ≤ M * volume (ball z.re r)) :
     upperHalfPlanePoissonLIntegral μ z ≤ M := by
@@ -219,9 +232,9 @@ theorem upperHalfPlanePoissonLIntegral_le_of_measure_ball_le {μ : Measure ℝ} 
 
 variable {F : Type*} [ENorm F]
 
-/-- **The Poisson integral is dominated by the maximal function.** At every pole `z`, the
-extended Poisson integral of `‖g‖ dx` is at most the Hardy–Littlewood maximal function of `g` at
-`Re z`; off the upper half-plane the left side is `0`. -/
+/-- *The Poisson integral is dominated by the maximal function.* At every pole {lean}`z`, the
+extended Poisson integral of $`\|g\| dx` is at most the Hardy–Littlewood maximal function of
+{lean}`g` at $`\operatorname{Re} z`; off the upper half-plane the left side is $`0`. -/
 theorem upperHalfPlanePoissonLIntegral_withDensity_le_maximalFunction (g : ℝ → F) (z : ℂ) :
     upperHalfPlanePoissonLIntegral (volume.withDensity fun s => ‖g s‖ₑ) z ≤
       maximalFunction volume g z.re :=
@@ -229,10 +242,10 @@ theorem upperHalfPlanePoissonLIntegral_withDensity_le_maximalFunction (g : ℝ �
     rw [withDensity_apply _ measurableSet_ball, mul_comm]
     exact setLIntegral_ball_le_measure_mul_maximalFunction measure_ball_lt_top.ne
 
-/-- **The nontangential maximal bound for the extended Poisson integral.** The nontangential
-maximal function of the Poisson integral of `‖g‖ dx`, over cones of aperture `α` and any height,
-is at most `max 2 (1 + 2 α ^ 2)` times the Hardy–Littlewood maximal function of `g`; for `α = 1`
-the constant is `3`. -/
+/-- *The nontangential maximal bound for the extended Poisson integral.* The nontangential maximal
+function of the Poisson integral of $`\|g\| dx`, over cones of aperture {lean}`α` and any height, is
+at most $`\max 2 (1 + 2 \alpha^2)` times the Hardy–Littlewood maximal function of {lean}`g`; for
+$`\alpha = 1` the constant is $`3`. -/
 theorem nontangentialMaximalFunction_upperHalfPlanePoissonLIntegral_le (α : ℝ) (h : ℝ≥0∞)
     (g : ℝ → F) (x : ℝ) :
     nontangentialMaximalFunction α h
@@ -250,10 +263,10 @@ theorem nontangentialMaximalFunction_upperHalfPlanePoissonLIntegral_le (α : ℝ
         simpa using upperHalfPlanePoissonLIntegral_withDensity_le_maximalFunction g
           ((x : ℂ) + z.im * I)
 
-/-- **The nontangential maximal bound.** The nontangential maximal function of the Poisson
-integral `P[‖g‖ dx]`, over cones of aperture `α` and any height, is at most
-`max 2 (1 + 2 α ^ 2)` times the Hardy–Littlewood maximal function of `g`; for `α = 1` it is at
-most `3 M g`. -/
+/-- *The nontangential maximal bound.* The nontangential maximal function of the Poisson integral
+$`P[\|g\| dx]`, over cones of aperture {lean}`α` and any height, is at most
+$`\max 2 (1 + 2 \alpha^2)` times the Hardy–Littlewood maximal function of {lean}`g`; for
+$`\alpha = 1` it is at most $`3 M g`. -/
 theorem nontangentialMaximalFunction_upperHalfPlanePoissonIntegral_le (α : ℝ) (h : ℝ≥0∞)
     (g : ℝ → F) (x : ℝ) :
     nontangentialMaximalFunction α h
@@ -262,9 +275,9 @@ theorem nontangentialMaximalFunction_upperHalfPlanePoissonIntegral_le (α : ℝ)
   (nontangentialMaximalFunction_upperHalfPlanePoissonIntegral_le_upperHalfPlanePoissonLIntegral
     α h _ x).trans (nontangentialMaximalFunction_upperHalfPlanePoissonLIntegral_le α h g x)
 
-/-- **The nontangential maximal bound for aperture one.** The nontangential maximal function of
-the Poisson integral of `‖g‖ dx`, over cones of aperture one and any height, is at most `3` times
-the Hardy–Littlewood maximal function of `g`. -/
+/-- *The nontangential maximal bound for aperture one.* The nontangential maximal function of the
+Poisson integral of $`\|g\| dx`, over cones of aperture one and any height, is at most $`3` times
+the Hardy–Littlewood maximal function of {lean}`g`. -/
 theorem nontangentialMaximalFunction_one_upperHalfPlanePoissonLIntegral_le (h : ℝ≥0∞)
     (g : ℝ → F) (x : ℝ) :
     nontangentialMaximalFunction 1 h
@@ -272,8 +285,8 @@ theorem nontangentialMaximalFunction_one_upperHalfPlanePoissonLIntegral_le (h : 
       3 * maximalFunction volume g x :=
   (nontangentialMaximalFunction_upperHalfPlanePoissonLIntegral_le 1 h g x).trans_eq (by norm_num)
 
-/-- **The nontangential maximal bound for aperture one.** The nontangential maximal function of
-the Poisson integral `P[‖g‖ dx]`, over cones of aperture one and any height, is at most `3 M g`. -/
+/-- *The nontangential maximal bound for aperture one.* The nontangential maximal function of the
+Poisson integral $`P[\|g\| dx]`, over cones of aperture one and any height, is at most $`3 M g`. -/
 theorem nontangentialMaximalFunction_one_upperHalfPlanePoissonIntegral_le (h : ℝ≥0∞)
     (g : ℝ → F) (x : ℝ) :
     nontangentialMaximalFunction 1 h

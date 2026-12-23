@@ -10,31 +10,37 @@ public import TauCeti.Analysis.Fourier.PaleyWiener
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Paley–Wiener functions in the Hardy space of the upper half-plane
 
-For `t ≥ 0`, a density `φ ∈ L²(-t, t)` and its Paley–Wiener function
-`F(z) = ∫_{-t}^{t} φ(s) e^{isz} ds` (`TauCeti.paleyWienerFunction`), the function `e^{itz} F(z)`
-lies in `H²(ℂ₊)` with `‖e^{itz} F‖_{H²} ≤ √(2π) ‖φ‖₂`.
+For $`t \ge 0`, a density $`\varphi \in L^2(-t, t)` and its Paley–Wiener function
+$`F(z) = \int_{-t}^{t} \varphi(s) e^{isz} \, ds` ({name}`TauCeti.paleyWienerFunction`), the function
+$`e^{itz} F(z)` lies in $`H^2(\mathbb{C}_+)` with
+$`\|e^{itz} F\|_{H^2} \le \sqrt{2\pi} \|\varphi\|_2`.
 
-On the line `Im z = y > 0`, `e^{itz} F(z)` is `e^{itx}` times the Paley–Wiener function of the
-damped density `φ(s) e^{-(s + t) y}` (`TauCeti.cexp_mul_paleyWienerFunction_add_mul_I`). Its
-`L²(ℝ)` norm is therefore `√(2π)` times the `L²(-t, t)` norm of the damped density by Parseval's
-identity (`TauCeti.integral_norm_paleyWienerFunction_sq`), and the damping factor is at most `1`
-on `(-t, t]`.
+On the line $`\operatorname{Im} z = y > 0`, $`e^{itz} F(z)` is $`e^{itx}` times the Paley–Wiener
+function of the damped density $`\varphi(s) e^{-(s + t) y}`
+({forward}`TauCeti.cexp_mul_paleyWienerFunction_add_mul_I`). Its $`L^2(\mathbb{R})` norm is
+therefore $`\sqrt{2\pi}` times the $`L^2(-t, t)` norm of the damped density by Parseval's identity
+({name}`TauCeti.integral_norm_paleyWienerFunction_sq`), and the damping factor is at most $`1` on
+$`(-t, t]`.
 
 ## Main results
 
-* `TauCeti.upperHalfPlaneHardyNorm_cexp_mul_paleyWienerFunction_le`:
-  `‖e^{itz} F‖_{H²} ≤ √(2π ∫_{-t}^{t} |φ|²)`.
-* `TauCeti.memUpperHalfPlaneHardy_cexp_mul_paleyWienerFunction`: `e^{itz} F ∈ H²(ℂ₊)`.
+* {forward}`TauCeti.upperHalfPlaneHardyNorm_cexp_mul_paleyWienerFunction_le`:
+  $`\|e^{itz} F\|_{H^2} \le \sqrt{2\pi \int_{-t}^{t} |\varphi|^2}`.
+* {forward}`TauCeti.memUpperHalfPlaneHardy_cexp_mul_paleyWienerFunction`:
+  $`e^{itz} F \in H^2(\mathbb{C}_+)`.
 
 ## References
 
-* L. Mauth, *On pointwise convergence of the non-linear Fourier transform*, arXiv:2210.12286,
-  Lemma 10 (first half: `e^{itz} F ∈ H²(ℂ₊)` for `F ∈ PW_t`).
-* R. E. A. C. Paley, N. Wiener, *Fourier transforms in the complex domain*, Amer. Math. Soc.
+* L. Mauth, _On pointwise convergence of the non-linear Fourier transform_, arXiv:2210.12286,
+  Lemma 10 (first half: $`e^{itz} F \in H^2(\mathbb{C}_+)` for $`F \in PW_t`).
+* R. E. A. C. Paley, N. Wiener, _Fourier transforms in the complex domain_, Amer. Math. Soc.
   Colloq. Publ. 19, 1934.
 -/
 
@@ -49,8 +55,8 @@ namespace TauCeti
 
 variable {t : ℝ} {φ : ℝ → ℂ}
 
-/-- On the line `Im z = y`, `e^{itz} F(z)` is `e^{itx}` times the Paley–Wiener function of the
-damped density `φ(s) e^{-(s + t) y}`. -/
+/-- On the line $`\operatorname{Im} z = y`, $`e^{itz} F(z)` is $`e^{itx}` times the Paley–Wiener
+function of the damped density $`\varphi(s) e^{-(s + t) y}`. -/
 theorem cexp_mul_paleyWienerFunction_add_mul_I (t : ℝ) (φ : ℝ → ℂ) (x y : ℝ) :
     cexp (I * t * (x + y * I)) * paleyWienerFunction t φ (x + y * I) =
       cexp (I * t * x) *
@@ -64,8 +70,8 @@ theorem cexp_mul_paleyWienerFunction_add_mul_I (t : ℝ) (φ : ℝ → ℂ) (x y
   rw [ofReal_exp, mul_left_comm, ← Complex.exp_add, h, Complex.exp_add, Complex.exp_add]
   ring
 
-/-- **`e^{itz} F` in the Hardy space, norm bound.** For `t ≥ 0` and `φ ∈ L²(-t, t)` with
-Paley–Wiener function `F`, `‖e^{itz} F‖_{H²} ≤ √(2π ∫_{-t}^{t} |φ|²)`. -/
+/-- *$`e^{itz} F` in the Hardy space, norm bound.* For $`t \ge 0` and $`\varphi \in L^2(-t, t)` with
+Paley–Wiener function $`F`, $`\|e^{itz} F\|_{H^2} \le \sqrt{2\pi \int_{-t}^{t} |\varphi|^2}`. -/
 theorem upperHalfPlaneHardyNorm_cexp_mul_paleyWienerFunction_le (ht : 0 ≤ t)
     (hφ : MemLp φ 2 (volume.restrict (Ioc (-t) t))) :
     upperHalfPlaneHardyNorm 2 (fun z ↦ cexp (I * t * z) * paleyWienerFunction t φ z) ≤
@@ -99,8 +105,8 @@ theorem upperHalfPlaneHardyNorm_cexp_mul_paleyWienerFunction_le (ht : 0 ≤ t)
   refine integral_mono_ae hψ2 hφ2 ((ae_restrict_mem measurableSet_Ioc).mono fun s hs ↦ ?_)
   exact pow_le_pow_left₀ (norm_nonneg _) (hle s hs) 2
 
-/-- **`e^{itz} F ∈ H²(ℂ₊)`** for the Paley–Wiener function `F` of a density `φ ∈ L²(-t, t)`,
-`t ≥ 0`. -/
+/-- *$`e^{itz} F \in H^2(\mathbb{C}_+)`* for the Paley–Wiener function $`F` of a density
+$`\varphi \in L^2(-t, t)`, $`t \ge 0`. -/
 theorem memUpperHalfPlaneHardy_cexp_mul_paleyWienerFunction (ht : 0 ≤ t)
     (hφ : MemLp φ 2 (volume.restrict (Ioc (-t) t))) :
     MemUpperHalfPlaneHardy 2 (fun z ↦ cexp (I * t * z) * paleyWienerFunction t φ z) :=

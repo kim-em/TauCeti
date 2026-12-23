@@ -17,52 +17,64 @@ import TauCeti.LinearAlgebra.Matrix.Trace.TransposeMul
 import TauCeti.Topology.Algebra.Group.DiscontinuousSubgroup
 import TauCeti.Topology.Algebra.SymplecticGroup
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The proper action of `Sp_{2g}(ℝ)` on the Siegel upper half space
+# The proper action of $`\operatorname{Sp}_{2g}(\mathbb{R})` on the Siegel upper half space
 
-The real symplectic group `Sp_{2g}(ℝ)` acts properly on the Siegel upper half space `H_g`, and
-hence every discrete subgroup of `Sp_{2g}(ℝ)` acts properly discontinuously on `H_g`. This is the
-genus-`g` analogue of Mathlib's `UpperHalfPlane.instProperSMul` and
-`UpperHalfPlane.instProperlyDiscontinuousSL2RSubgroup`.
+The real symplectic group $`\operatorname{Sp}_{2g}(\mathbb{R})` acts properly on the Siegel upper
+half space $`H_g`, and hence every discrete subgroup of $`\operatorname{Sp}_{2g}(\mathbb{R})` acts
+properly discontinuously on $`H_g`. This is the genus-$`g` analogue of Mathlib's
+{name (scope := "Mathlib.Analysis.Complex.UpperHalfPlane.ProperAction")}`UpperHalfPlane.instProperSMul`
+and
+{name (scope := "Mathlib.Analysis.Complex.UpperHalfPlane.ProperAction")}`UpperHalfPlane.instProperlyDiscontinuousSL2RSubgroup`.
 
-The proof follows Mathlib's genus-one argument. Since the action is transitive, it suffices that
-the orbit map `γ ↦ γ · i·1` is proper (`MulAction.properSMul_of_proper_orbitMap`). For
-`γ = [[A, B], [C, D]]` the imaginary part of `γ · i·1` is `((C i + D)(C i + D)ᴴ)⁻¹`, and the
-symplectic relation `C Dᵀ = D Cᵀ` makes this
+The proof follows Mathlib's genus-one argument. Since the action is transitive, it suffices that the
+orbit map $`\gamma \mapsto \gamma \cdot i\cdot1` is proper
+({name}`MulAction.properSMul_of_proper_orbitMap`). For $`\gamma = [[A, B], [C, D]]` the imaginary
+part of $`\gamma \cdot i\cdot1` is $`((C i + D)(C i + D)^{\mathsf{H}})^{-1}`, and the symplectic
+relation $`C D^T = D C^T` makes this
 
-```text
+```
 Im(γ · i·1)⁻¹ = C Cᵀ + D Dᵀ
 ```
 
-(`TauCeti.SiegelUpperHalfSpace.inv_map_im_smul_basePoint`). The diagonal of the right-hand side
-bounds every entry of `C` and `D`, and on a compact set of `H_g` the trace of `Im(Ω)⁻¹` is
-bounded; so the `γ` with `γ · i·1` in a compact set have bounded `C` and `D`. Applying this to
-`J γ = [[-C, -D], [A, B]]`, which carries `i·1` into the image of the compact set under
-`Ω ↦ -Ω⁻¹`, bounds `A` and `B`. Since `Sp_{2g}(ℝ)` is closed in the matrices, a closed set of
-symplectic matrices with bounded entries is compact.
+({forward}`TauCeti.SiegelUpperHalfSpace.inv_map_im_smul_basePoint`). The diagonal of the right-hand
+side bounds every entry of $`C` and $`D`, and on a compact set of $`H_g` the trace of
+$`\operatorname{Im}(\Omega)^{-1}` is bounded; so the $`\gamma` with $`\gamma \cdot i\cdot1` in a
+compact set have bounded $`C` and $`D`. Applying this to $`J \gamma = [[-C, -D], [A, B]]`, which
+carries $`i\cdot1` into the image of the compact set under $`\Omega \mapsto -\Omega^{-1}`, bounds
+$`A` and $`B`. Since $`\operatorname{Sp}_{2g}(\mathbb{R})` is closed in the matrices, a closed set
+of symplectic matrices with bounded entries is compact.
 
 ## Main results
 
-* `TauCeti.SiegelUpperHalfSpace.inv_map_im_smul_basePoint`: `Im(γ · i·1)⁻¹ = C Cᵀ + D Dᵀ`.
-* `TauCeti.SiegelUpperHalfSpace.isProperMap_smul_basePoint`: the orbit map `γ ↦ γ · i·1` of
-  `Sp_{2g}(ℝ)` is proper.
-* The instance `ProperSMul (TauCeti.GLSymplectic (Fin g) ℝ) (TauCeti.SiegelUpperHalfSpace g)`.
-* The instance `ProperlyDiscontinuousSMul Γ (TauCeti.SiegelUpperHalfSpace g)` for every discrete
-  subgroup `Γ` of `Sp_{2g}(ℝ)`. Conversely a subgroup acting properly discontinuously is discrete
-  (`Subgroup.properlyDiscontinuousSMul_iff_discreteTopology`).
+* {forward}`TauCeti.SiegelUpperHalfSpace.inv_map_im_smul_basePoint`:
+  $`\operatorname{Im}(\gamma \cdot i\cdot1)^{-1} = C C^T + D D^T`.
+* {forward}`TauCeti.SiegelUpperHalfSpace.isProperMap_smul_basePoint`: the orbit map
+  $`\gamma \mapsto \gamma \cdot i\cdot1` of $`\operatorname{Sp}_{2g}(\mathbb{R})` is proper.
+* The instance
+  {forward_lean}`ProperSMul (TauCeti.GLSymplectic (Fin g) ℝ) (TauCeti.SiegelUpperHalfSpace g)`.
+* The instance
+  {forward_lean}`∀ (Γ : Subgroup (TauCeti.GLSymplectic (Fin g) ℝ)) [DiscreteTopology Γ], ProperlyDiscontinuousSMul Γ (TauCeti.SiegelUpperHalfSpace g)`
+  for every discrete subgroup $`\Gamma` of $`\operatorname{Sp}_{2g}(\mathbb{R})`. Conversely a
+  subgroup acting properly discontinuously is discrete
+  ({name}`Subgroup.properlyDiscontinuousSMul_iff_discreteTopology`).
 
-For `g > 0` the action of `GSp⁺_{2g}(ℝ)` is not proper: the positive scalars act trivially
-(`TauCeti.SiegelUpperHalfSpace.smul_eq_self_of_coe_eq_smul_one`), so every stabilizer is
-noncompact.
+For $`g > 0` the action of $`\operatorname{GSp}^{+}_{2g}(\mathbb{R})` is not proper: the positive
+scalars act trivially ({name}`TauCeti.SiegelUpperHalfSpace.smul_eq_self_of_coe_eq_smul_one`), so
+every stabilizer is noncompact.
 
 ## References
 
-* G. van der Geer, *Siegel modular forms and their applications*, in *The 1-2-3 of Modular
+* G. van der Geer, _Siegel modular forms and their applications_, in *The 1-2-3 of Modular
   Forms* (2008), §2.
-* H. Klingen, *Introductory lectures on Siegel modular forms* (1990), Chapter I, §2.
-* The genus-one argument is Mathlib's `UpperHalfPlane.isProperMap_smul_I`, in
-  `Mathlib.Analysis.Complex.UpperHalfPlane.ProperAction` (David Loeffler).
+* H. Klingen, _Introductory lectures on Siegel modular forms_ (1990), Chapter I, §2.
+* The genus-one argument is Mathlib's
+  {name (scope := "Mathlib.Analysis.Complex.UpperHalfPlane.ProperAction")}`UpperHalfPlane.isProperMap_smul_I`,
+  in {module -checked}`Mathlib.Analysis.Complex.UpperHalfPlane.ProperAction` (David Loeffler).
 -/
 
 public section
@@ -75,10 +87,11 @@ namespace SiegelUpperHalfSpace
 
 variable {g : ℕ}
 
-/-! ### The imaginary part of `γ · i·1` -/
+/-! ### The imaginary part of $`\gamma \cdot i\cdot1` -/
 
-/-- **The imaginary part of `γ · i·1`.** For `γ = [[A, B], [C, D]]` in `Sp_{2g}(ℝ)`,
-`Im(γ · i·1)⁻¹ = C Cᵀ + D Dᵀ`. -/
+/-- *The imaginary part of $`\gamma \cdot i\cdot1`.* For $`\gamma = [[A, B], [C, D]]` in
+$`\operatorname{Sp}_{2g}(\mathbb{R})`,
+$`\operatorname{Im}(\gamma \cdot i\cdot1)^{-1} = C C^T + D D^T`. -/
 theorem inv_map_im_smul_basePoint (γ : GLSymplectic (Fin g) ℝ) :
     (((γ • basePoint : SiegelUpperHalfSpace g) : Matrix (Fin g) (Fin g) ℂ).map Complex.im)⁻¹ =
       ((γ : GL (Fin g ⊕ Fin g) ℝ) : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℝ).toBlocks₂₁ *
@@ -124,9 +137,9 @@ theorem inv_map_im_smul_basePoint (γ : GLSymplectic (Fin g) ℝ) :
     Matrix.mul_assoc, nonsing_inv_mul_cancel_left _ _ hQ, ← conjTranspose_mul,
     mul_nonsing_inv _ hQ, conjTranspose_one]
 
-/-! ### The orbit map of `i·1` is proper -/
+/-! ### The orbit map of $`i\cdot1` is proper -/
 
-/-- On a compact set of `H_g`, the trace of `Im(Ω)⁻¹` is bounded above. -/
+/-- On a compact set of $`H_g`, the trace of $`\operatorname{Im}(\Omega)^{-1}` is bounded above. -/
 private theorem exists_trace_inv_map_im_le {K : Set (SiegelUpperHalfSpace g)} (hK : IsCompact K) :
     ∃ c, ∀ Ω ∈ K, ((Ω : Matrix (Fin g) (Fin g) ℂ).map Complex.im)⁻¹.trace ≤ c := by
   have hcont : Continuous fun Ω : SiegelUpperHalfSpace g ↦
@@ -136,8 +149,10 @@ private theorem exists_trace_inv_map_im_le {K : Set (SiegelUpperHalfSpace g)} (h
   obtain ⟨c, hc⟩ := hK.exists_bound_of_continuousOn hcont.continuousOn
   exact ⟨c, fun Ω hΩ ↦ (le_abs_self _).trans (by simpa only [Real.norm_eq_abs] using hc Ω hΩ)⟩
 
-/-- The elements `γ = [[A, B], [C, D]]` of `Sp_{2g}(ℝ)` carrying `i·1` into a compact set have
-bounded `C` and `D`: their squared entries are bounded by `tr(Im(γ · i·1)⁻¹) = ‖C‖² + ‖D‖²`. -/
+/-- The elements $`\gamma = [[A, B], [C, D]]` of $`\operatorname{Sp}_{2g}(\mathbb{R})` carrying
+$`i\cdot1` into a compact set have bounded $`C` and $`D`: their squared entries are bounded by
+$`\operatorname{tr}(\operatorname{Im}(\gamma \cdot i\cdot1)^{-1}) = \|C\|^2 + \|D\|^2`.
+-/
 private theorem exists_abs_apply_inr_le {K : Set (SiegelUpperHalfSpace g)} (hK : IsCompact K) :
     ∃ c, ∀ γ : GLSymplectic (Fin g) ℝ, γ • basePoint ∈ K → ∀ i j,
       |((γ : GL (Fin g ⊕ Fin g) ℝ) : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℝ) (.inr i) j| ≤ c := by
@@ -156,9 +171,10 @@ private theorem exists_abs_apply_inr_le {K : Set (SiegelUpperHalfSpace g)} (hK :
   · exact (mul_self_le_trace_transpose_mul_self M.toBlocks₂₁ i j).trans (by linarith)
   · exact (mul_self_le_trace_transpose_mul_self M.toBlocks₂₂ i j).trans (by linarith)
 
-/-- The elements of `Sp_{2g}(ℝ)` carrying `i·1` into a compact set have bounded entries. The
-bottom rows are bounded by `exists_abs_apply_inr_le`; the top rows of `γ` are the bottom rows of
-`J γ`, which carries `i·1` into the compact image of the set under `J`. -/
+/-- The elements of $`\operatorname{Sp}_{2g}(\mathbb{R})` carrying $`i\cdot1` into a compact set
+have bounded entries. The bottom rows are bounded by {name}`exists_abs_apply_inr_le`; the top rows
+of $`\gamma` are the bottom rows of $`J \gamma`, which carries $`i\cdot1` into the compact image of
+the set under {name}`J`. -/
 private theorem exists_abs_apply_le {K : Set (SiegelUpperHalfSpace g)} (hK : IsCompact K) :
     ∃ c, ∀ γ : GLSymplectic (Fin g) ℝ, γ • basePoint ∈ K → ∀ i j,
       |((γ : GL (Fin g ⊕ Fin g) ℝ) : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℝ) i j| ≤ c := by
@@ -172,9 +188,12 @@ private theorem exists_abs_apply_le {K : Set (SiegelUpperHalfSpace g)} (hK : IsC
     simp [GLSymplectic.coe_symJ, J, Matrix.mul_apply, Fintype.sum_sum_type, Matrix.one_apply]
   · exact le_max_of_le_left (hc₁ γ hγ i j)
 
-/-- **The orbit map of `i·1` is proper.** The map `Sp_{2g}(ℝ) → H_g`, `γ ↦ γ · i·1`, is proper:
-the `γ` carrying `i·1` into a compact set form a closed set of symplectic matrices with bounded
-entries. This is the genus-`g` analogue of Mathlib's `UpperHalfPlane.isProperMap_smul_I`. -/
+/-- *The orbit map of $`i\cdot1` is proper.* The map $`\operatorname{Sp}_{2g}(\mathbb{R}) \to H_g`,
+$`\gamma \mapsto \gamma \cdot i\cdot1`, is proper: the $`\gamma` carrying $`i\cdot1` into a compact
+set form a closed set of symplectic matrices with bounded entries. This is the genus-{lean}`g`
+analogue of Mathlib's
+{name (scope := "Mathlib.Analysis.Complex.UpperHalfPlane.ProperAction")}`UpperHalfPlane.isProperMap_smul_I`.
+-/
 theorem isProperMap_smul_basePoint :
     IsProperMap fun γ : GLSymplectic (Fin g) ℝ ↦ γ • (basePoint : SiegelUpperHalfSpace g) := by
   have hcont : Continuous fun γ : GLSymplectic (Fin g) ℝ ↦
@@ -190,16 +209,18 @@ theorem isProperMap_smul_basePoint :
   exact ((GLSymplectic.isClosedEmbedding_coe (Fin g) ℝ).isCompact_preimage hbox).of_isClosed_subset
     (hK.isClosed.preimage hcont) fun γ hγ ↦ hc γ hγ
 
-/-- **`Sp_{2g}(ℝ)` acts properly on the Siegel upper half space.** -/
+/-- *$`\operatorname{Sp}_{2g}(\mathbb{R})` acts properly on the Siegel upper half space.* -/
 instance : ProperSMul (GLSymplectic (Fin g) ℝ) (SiegelUpperHalfSpace g) :=
   MulAction.properSMul_of_proper_orbitMap isProperMap_smul_basePoint
 
 /-! ### Discrete subgroups act properly discontinuously -/
 
-/-- **Discrete subgroups of `Sp_{2g}(ℝ)` act properly discontinuously** on the Siegel upper half
-space. Conversely, by `Subgroup.properlyDiscontinuousSMul_iff_discreteTopology`, a subgroup acting
-properly discontinuously is discrete. This is the genus-`g` analogue of Mathlib's
-`UpperHalfPlane.instProperlyDiscontinuousSL2RSubgroup`. -/
+/-- *Discrete subgroups of $`\operatorname{Sp}_{2g}(\mathbb{R})` act properly discontinuously* on
+the Siegel upper half space. Conversely, by
+{name}`Subgroup.properlyDiscontinuousSMul_iff_discreteTopology`, a subgroup acting properly
+discontinuously is discrete. This is the genus-{lean}`g` analogue of Mathlib's
+{name (scope := "Mathlib.Analysis.Complex.UpperHalfPlane.ProperAction")}`UpperHalfPlane.instProperlyDiscontinuousSL2RSubgroup`.
+-/
 instance (Γ : Subgroup (GLSymplectic (Fin g) ℝ)) [DiscreteTopology Γ] :
     ProperlyDiscontinuousSMul Γ (SiegelUpperHalfSpace g) :=
   Γ.properlyDiscontinuousSMul_iff_discreteTopology.2 ‹_›

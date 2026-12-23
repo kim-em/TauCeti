@@ -11,60 +11,69 @@ import TauCeti.Analysis.Contour.Cycle.Grid
 import TauCeti.Analysis.Contour.Cycle.HomologyCauchy
 import TauCeti.Analysis.Contour.Cycle.Residue
 import Mathlib.Analysis.Complex.Liouville
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separation of singularities along a compact set
 
-Let `K` be a compact subset of an open set `V ⊆ ℂ` and let `f` be holomorphic on `V ∖ K`. Then
-`f` splits as `f = g + h` on `V ∖ K`, where `g` is holomorphic on all of `V` and `h` is holomorphic
-on `ℂ ∖ K` and tends to `0` at infinity, and the two parts are unique: `g` on `V` and `h` on
-`ℂ ∖ K`. Thus the quotient `O(V ∖ K) / O(V)` is identified with the space of holomorphic functions
-on `ℂ ∖ K` vanishing at infinity, independently of `V`. This is the form in which a holomorphic
-function near a compact set `K` determines its singular part along `K`, as the classical Laurent
-decomposition does on an annulus around a point.
+Let $`K` be a compact subset of an open set $`V \subseteq \mathbb{C}` and let $`f` be holomorphic on
+$`V \setminus K`. Then $`f` splits as $`f = g + h` on $`V \setminus K`, where $`g` is holomorphic on
+all of $`V` and $`h` is holomorphic on $`\mathbb{C} \setminus K` and tends to $`0` at infinity, and
+the two parts are unique: $`g` on $`V` and $`h` on $`\mathbb{C} \setminus K`. Thus the quotient
+$`O(V \setminus K) / O(V)` is identified with the space of holomorphic functions on
+$`\mathbb{C} \setminus K` vanishing at infinity, independently of $`V`. This is the form in which a
+holomorphic function near a compact set $`K` determines its singular part along $`K`, as the
+classical Laurent decomposition does on an annulus around a point.
 
-Both parts are Cauchy integrals. Choose a cycle `Γ` in `V ∖ K`, null-homologous in `V`, winding
-once around every point of `K`. Then
+Both parts are Cauchy integrals. Choose a cycle $`\Gamma` in $`V \setminus K`, null-homologous in
+$`V`, winding once around every point of $`K`. Then
 
-* `g(w) = (2πi)⁻¹ ∮_Γ f(z)/(z - w) dz` when `Γ` winds once around `w`, and
-* `h(w) = -(2πi)⁻¹ ∮_Γ f(z)/(z - w) dz` when `Γ` winds zero times around `w`.
+* $`g(w) = (2\pi i)^{-1} \oint_\Gamma \frac{f(z)}{z - w}\, dz` when $`\Gamma` winds once around
+  $`w`, and
+* $`h(w) = -(2\pi i)^{-1} \oint_\Gamma \frac{f(z)}{z - w}\, dz` when $`\Gamma` winds zero times
+  around $`w`.
 
-In the language of analytic functionals, the second formula says that `h(w)` is the pairing of the
-class of `f` in `O(V ∖ K) / O(V)` with the germ along `K` of the Cauchy kernel `z ↦ (w - z)⁻¹`.
+In the language of analytic functionals, the second formula says that $`h(w)` is the pairing of the
+class of $`f` in $`O(V \setminus K) / O(V)` with the germ along $`K` of the Cauchy kernel
+$`z \mapsto (w - z)^{-1}`.
 
 ## Main results
 
-* `IsCompact.exists_eqOn_add_tendsto_cocompact`: existence of the decomposition `f = g + h`.
-* `IsCompact.eqOn_zero_of_eqOn_of_tendsto_cocompact`: uniqueness. If `g` is holomorphic on `V`,
-  `h` is holomorphic on `ℂ ∖ K` and tends to `0` at infinity, and `g = h` on `V ∖ K`, then `g = 0`
-  on `V` and `h = 0` on `ℂ ∖ K`.
-* `IsClosed.integral_div_sub_eq`: the Cauchy integral formula for every such decomposition,
-  `∮_Γ f(z)/(z - w) dz = 2πi (n g(w) + (n - 1) h(w))` where `Γ` winds `n` times around `w`, with
-  the special cases `IsClosed.integral_div_sub_eq_of_windingNumber_eq_one` and
-  `IsClosed.integral_div_sub_eq_of_windingNumber_eq_zero` for the two parts.
+* {forward}`IsCompact.exists_eqOn_add_tendsto_cocompact`: existence of the decomposition
+  $`f = g + h`.
+* {forward}`IsCompact.eqOn_zero_of_eqOn_of_tendsto_cocompact`: uniqueness. If $`g` is holomorphic on
+  $`V`, $`h` is holomorphic on $`\mathbb{C} \setminus K` and tends to $`0` at infinity, and $`g = h`
+  on $`V \setminus K`, then $`g = 0` on $`V` and $`h = 0` on $`\mathbb{C} \setminus K`.
+* {forward}`IsClosed.integral_div_sub_eq`: the Cauchy integral formula for every such decomposition,
+  $`\oint_\Gamma \frac{f(z)}{z - w}\, dz = 2\pi i \, (n g(w) + (n - 1) h(w))` where $`\Gamma` winds
+  $`n` times around $`w`, with the special cases
+  {forward}`IsClosed.integral_div_sub_eq_of_windingNumber_eq_one` and
+  {forward}`IsClosed.integral_div_sub_eq_of_windingNumber_eq_zero` for the two parts.
 
 ## Implementation notes
 
-The cycles are those of `IsCompact.exists_cycle_windingNumber_eq_one`. The Cauchy integral over
-such a cycle depends only on the winding number of the cycle about the point `w`, by the homology
-form of Cauchy's theorem applied off `K ∪ {w}`; it is holomorphic in `w` off the trace and vanishes
-at infinity (`TauCeti.Contour.Cycle.differentiableOn_integral_div_sub`,
-`TauCeti.Contour.Cycle.tendsto_integral_div_sub_cocompact`). Near a point of `V`, a single cycle
-winding once around a closed disc about the point computes `g`; near a point off `K`, a single
-cycle avoiding a closed disc about the point computes `h`. Uniqueness is Liouville's theorem for
-the entire function equal to `g` on `V` and to `h` off `K`.
+The cycles are those of {name}`IsCompact.exists_cycle_windingNumber_eq_one`. The Cauchy integral
+over such a cycle depends only on the winding number of the cycle about the point $`w`, by the
+homology form of Cauchy's theorem applied off $`K \cup \{w\}`; it is holomorphic in $`w` off the
+trace and vanishes at infinity ({name}`TauCeti.Contour.Cycle.differentiableOn_integral_div_sub`,
+{name}`TauCeti.Contour.Cycle.tendsto_integral_div_sub_cocompact`). Near a point of $`V`, a single
+cycle winding once around a closed disc about the point computes $`g`; near a point off $`K`, a
+single cycle avoiding a closed disc about the point computes $`h`. Uniqueness is Liouville's theorem
+for the entire function equal to $`g` on $`V` and to $`h` off $`K`.
 
 ## References
 
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, third edition,
-  Theorem 1.2.2 (the solution of the inhomogeneous Cauchy-Riemann equation with compactly supported
-  right-hand side, by the Cauchy transform). Applied to the Cauchy-Riemann derivative of `χ f` for
-  a cutoff `χ` equal to `1` near `K` and supported in `V`, it gives the decomposition; this file
-  obtains it from Cauchy integrals over cycles instead.
-* H. Komatsu, *An introduction to the theory of hyperfunctions*, in *Hyperfunctions and
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, third edition, Theorem
+  1.2.2 (the solution of the inhomogeneous Cauchy-Riemann equation with compactly supported
+  right-hand side, by the Cauchy transform). Applied to the Cauchy-Riemann derivative of $`\chi f`
+  for a cutoff $`\chi` equal to $`1` near $`K` and supported in $`V`, it gives the decomposition;
+  this file obtains it from Cauchy integrals over cycles instead.
+* H. Komatsu, _An introduction to the theory of hyperfunctions_, in *Hyperfunctions and
   pseudo-differential equations*, Lecture Notes in Mathematics 287 (1973), 3–40, §1 (the
-  identification of `O(V ∖ K) / O(V)` with holomorphic functions on `ℂ ∖ K` vanishing at
-  infinity).
+  identification of $`O(V \setminus K) / O(V)` with holomorphic functions on
+  $`\mathbb{C} \setminus K` vanishing at infinity).
 -/
 
 public section
@@ -79,9 +88,10 @@ namespace TauCeti
 
 variable {K V : Set ℂ} {f : ℂ → ℂ}
 
-/-- Over two cycles in `V ∖ K`, null-homologous in `V` and winding once around every point of
-`K`, the Cauchy integral of `f` at a point `w` off both traces agrees when both cycles have the
-same winding number about `w`: Cauchy's theorem applies off the closed set `K ∪ {w}`. -/
+/-- Over two cycles in $`V \setminus K`, null-homologous in {lean}`V` and winding once around every
+point of {lean}`K`, the Cauchy integral of {lean}`f` at a point {lean}`w` off both traces agrees
+when both cycles have the same winding number about {lean}`w`: Cauchy's theorem applies off the
+closed set {lean}`K ∪ {w}`. -/
 private theorem integral_div_sub_eq_of_windingNumber_eq (hV : IsOpen V) (hK : IsClosed K)
     (hf : DifferentiableOn ℂ f (V \ K)) {Γ Γ' : Cycle} (hΓ : Γ.IsIn (V \ K))
     (hΓ' : Γ'.IsIn (V \ K)) (hΓV : Γ.IsNullHomologous V) (hΓ'V : Γ'.IsNullHomologous V)
@@ -104,16 +114,17 @@ private theorem integral_div_sub_eq_of_windingNumber_eq (hV : IsOpen V) (hK : Is
     exacts [(hΓK z hz).trans (hΓ'K z hz).symm, hww]
 
 open Classical in
-/-- The Cauchy integral `(2πi)⁻¹ ∮_Γ f(z)/(z - w) dz` over a cycle `Γ` in `V ∖ K`, null-homologous
-in `V`, winding once around every point of `K` and `n` times around `w`, or `0` when there is no
-such cycle. It does not depend on the choice of `Γ` (`cauchyPart_eq`). -/
+/-- The Cauchy integral $`(2\pi i)^{-1} \oint_\Gamma \frac{f(z)}{z - w}\, dz` over a cycle $`\Gamma`
+in $`V \setminus K`, null-homologous in {lean}`V`, winding once around every point of {lean}`K` and
+{lean}`n` times around {lean}`w`, or $`0` when there is no such cycle. It does not depend on the
+choice of $`\Gamma` ({forward}`TauCeti.cauchyPart_eq`). -/
 private def cauchyPart (V K : Set ℂ) (f : ℂ → ℂ) (n : ℂ) (w : ℂ) : ℂ :=
   if h : ∃ Γ : Cycle, Γ.IsIn (V \ K) ∧ Γ.IsNullHomologous V ∧
       (∀ z ∈ K, Cycle.windingNumber z Γ = 1) ∧ w ∉ Cycle.trace Γ ∧ Cycle.windingNumber w Γ = n
   then (2 * π * I)⁻¹ * Cycle.integral (fun z ↦ f z / (z - w)) h.choose
   else 0
 
-/-- `cauchyPart` is computed by every admissible cycle. -/
+/-- {name}`cauchyPart` is computed by every admissible cycle. -/
 private theorem cauchyPart_eq (hV : IsOpen V) (hK : IsClosed K)
     (hf : DifferentiableOn ℂ f (V \ K)) {Γ : Cycle} (hΓ : Γ.IsIn (V \ K))
     (hΓV : Γ.IsNullHomologous V) (hΓK : ∀ z ∈ K, Cycle.windingNumber z Γ = 1) {w : ℂ}
@@ -127,8 +138,9 @@ private theorem cauchyPart_eq (hV : IsOpen V) (hK : IsClosed K)
   rw [cauchyPart, dite_eq_left h,
     integral_div_sub_eq_of_windingNumber_eq hV hK hf h₁ hΓ h₂ hΓV h₃ hΓK h₄ hw h₅]
 
-/-- A cycle in `V ∖ L`, null-homologous in `V`, winding once around the compact set `L ⊆ V`. When
-`K ⊆ L`, it computes `cauchyPart V K f 1` at every point of `L`. -/
+/-- A cycle in $`V \setminus L`, null-homologous in {lean}`V`, winding once around the compact set
+$`L \subseteq V`. When $`K \subseteq L`, it computes {lean}`cauchyPart V K f 1` at every point of
+{lean}`L`. -/
 private theorem cauchyPart_one_eq (hV : IsOpen V) (hK : IsClosed K)
     (hf : DifferentiableOn ℂ f (V \ K)) {L : Set ℂ} (hKL : K ⊆ L) {Γ : Cycle}
     (hΓ : Γ.IsIn (V \ L)) (hΓV : Γ.IsNullHomologous V)
@@ -138,8 +150,8 @@ private theorem cauchyPart_one_eq (hV : IsOpen V) (hK : IsClosed K)
   rw [← hΓL w hw, cauchyPart_eq hV hK hf (hΓ.mono (sdiff_subset_sdiff_right hKL)) hΓV
     (fun z hz ↦ hΓL z (hKL hz)) hwΓ]
 
-/-- A cycle in `V' ∖ K`, null-homologous in an open `V' ⊆ V`, winding once around `K`. It computes
-`cauchyPart V K f 0` at every point outside `V'`. -/
+/-- A cycle in $`V' \setminus K`, null-homologous in an open $`V' \subseteq V`, winding once around
+{lean}`K`. It computes {lean}`cauchyPart V K f 0` at every point outside {lean}`V'`. -/
 private theorem cauchyPart_zero_eq (hV : IsOpen V) (hK : IsClosed K)
     (hf : DifferentiableOn ℂ f (V \ K)) {V' : Set ℂ} (hV'V : V' ⊆ V) {Γ : Cycle}
     (hΓ : Γ.IsIn (V' \ K)) (hΓV' : Γ.IsNullHomologous V')
@@ -149,8 +161,8 @@ private theorem cauchyPart_zero_eq (hV : IsOpen V) (hK : IsClosed K)
   rw [← Cycle.isNullHomologous_iff.mp hΓV' w hw, cauchyPart_eq hV hK hf
     (hΓ.mono (sdiff_subset_sdiff_left hV'V)) (hΓV'.mono hV'V) hΓK hwΓ]
 
-/-- A function agreeing near a point `w₀` off the trace of `Γ` with the Cauchy integral
-`(2πi)⁻¹ ∮_Γ f(z)/(z - w) dz` is differentiable at `w₀`. -/
+/-- A function agreeing near a point {lean}`w₀` off the trace of {lean}`Γ` with the Cauchy integral
+$`(2\pi i)^{-1} \oint_\Gamma \frac{f(z)}{z - w}\, dz` is differentiable at {lean}`w₀`. -/
 private theorem differentiableWithinAt_of_eventuallyEq_integral {F : ℂ → ℂ} {Γ : Cycle}
     {s : Set ℂ} {w₀ : ℂ} (hw₀ : w₀ ∉ Cycle.trace Γ)
     (hF : F =ᶠ[𝓝 w₀] fun w ↦ (2 * π * I)⁻¹ * Cycle.integral (fun z ↦ f z / (z - w)) Γ) :
@@ -159,7 +171,7 @@ private theorem differentiableWithinAt_of_eventuallyEq_integral {F : ℂ → ℂ
     ((Cycle.isCompact_trace Γ).isClosed.isOpen_compl.mem_nhds hw₀)).const_mul
       (2 * π * I)⁻¹).congr_of_eventuallyEq hF |>.differentiableWithinAt
 
-/-- The part of `f` holomorphic on `V` is holomorphic there. -/
+/-- The part of {lean}`f` holomorphic on {lean}`V` is holomorphic there. -/
 private theorem differentiableOn_cauchyPart_one (hK : IsCompact K) (hV : IsOpen V)
     (hKV : K ⊆ V) (hf : DifferentiableOn ℂ f (V \ K)) :
     DifferentiableOn ℂ (cauchyPart V K f 1) V := by
@@ -176,7 +188,7 @@ private theorem differentiableOn_cauchyPart_one (hK : IsCompact K) (hV : IsOpen 
   exact cauchyPart_one_eq hV hK.isClosed hf subset_union_left hΓ hΓV hΓL
     (Or.inr (Metric.ball_subset_closedBall hw))
 
-/-- The part of `f` holomorphic off `K` is holomorphic there. -/
+/-- The part of {lean}`f` holomorphic off {lean}`K` is holomorphic there. -/
 private theorem differentiableOn_cauchyPart_zero (hK : IsCompact K) (hV : IsOpen V)
     (hKV : K ⊆ V) (hf : DifferentiableOn ℂ f (V \ K)) :
     DifferentiableOn ℂ (cauchyPart V K f 0) Kᶜ := by
@@ -194,7 +206,7 @@ private theorem differentiableOn_cauchyPart_zero (hK : IsCompact K) (hV : IsOpen
   exact cauchyPart_zero_eq hV hK.isClosed hf sdiff_subset hΓ hΓV hΓK
     fun h ↦ h.2 (Metric.ball_subset_closedBall hw)
 
-/-- The part of `f` holomorphic off `K` tends to `0` at infinity. -/
+/-- The part of {lean}`f` holomorphic off {lean}`K` tends to $`0` at infinity. -/
 private theorem tendsto_cauchyPart_zero (hK : IsCompact K) (hV : IsOpen V) (hKV : K ⊆ V)
     (hf : DifferentiableOn ℂ f (V \ K)) :
     Tendsto (cauchyPart V K f 0) (cocompact ℂ) (𝓝 0) := by
@@ -205,9 +217,9 @@ private theorem tendsto_cauchyPart_zero (hK : IsCompact K) (hV : IsOpen V) (hKV 
   filter_upwards [Cycle.windingNumber_eventually_zero_cocompact Γ] with w hw
   rw [← hw.2, cauchyPart_eq hV hK.isClosed hf hΓ hΓV hΓK hw.1]
 
-/-- For a cycle `Γ` as in `cauchyPart` and a point `w ∈ V ∖ K` off its trace, the Cauchy integral
-over `Γ` is `n f(w)` plus the part of `f` holomorphic off `K`, where `n` is the winding number of
-`Γ` about `w`. -/
+/-- For a cycle {lean}`Γ` as in {name}`cauchyPart` and a point $`w \in V \setminus K` off its trace,
+the Cauchy integral over {lean}`Γ` is $`n f(w)` plus the part of {lean}`f` holomorphic off
+{lean}`K`, where $`n` is the winding number of {lean}`Γ` about {lean}`w`. -/
 private theorem integral_div_sub_eq_mul_add_cauchyPart_zero (hK : IsCompact K) (hV : IsOpen V)
     (hKV : K ⊆ V) (hf : DifferentiableOn ℂ f (V \ K)) {Γ : Cycle} (hΓ : Γ.IsIn (V \ K))
     (hΓV : Γ.IsNullHomologous V) (hΓK : ∀ z ∈ K, Cycle.windingNumber z Γ = 1) {w : ℂ}
@@ -237,7 +249,7 @@ private theorem integral_div_sub_eq_mul_add_cauchyPart_zero (hK : IsCompact K) (
     sub_eq_iff_eq_add.mp hdiff, mul_add]
   field_simp [Real.pi_ne_zero, I_ne_zero]
 
-/-- On `V ∖ K`, the function `f` is the sum of its two Cauchy parts. -/
+/-- On $`V \setminus K`, the function {lean}`f` is the sum of its two Cauchy parts. -/
 private theorem eqOn_cauchyPart_one_sub_cauchyPart_zero (hK : IsCompact K) (hV : IsOpen V)
     (hKV : K ⊆ V) (hf : DifferentiableOn ℂ f (V \ K)) :
     EqOn f (fun w ↦ cauchyPart V K f 1 w - cauchyPart V K f 0 w) (V \ K) := by
@@ -254,9 +266,10 @@ private theorem eqOn_cauchyPart_one_sub_cauchyPart_zero (hK : IsCompact K) (hV :
   dsimp only
   rw [h, add_sub_cancel_right]
 
-/-- **Uniqueness of the separation of singularities.** Let `K` be a compact subset of an open set
-`V ⊆ ℂ`. If `g` is holomorphic on `V`, `h` is holomorphic on `ℂ ∖ K` and tends to `0` at
-infinity, and `g = h` on `V ∖ K`, then `g = 0` on `V` and `h = 0` on `ℂ ∖ K`. -/
+/-- *Uniqueness of the separation of singularities.* Let {lean}`K` be a compact subset of an open
+set $`V \subseteq \mathbb{C}`. If {lean}`g` is holomorphic on {lean}`V`, {lean}`h` is holomorphic on
+$`\mathbb{C} \setminus K` and tends to $`0` at infinity, and $`g = h` on $`V \setminus K`, then
+$`g = 0` on {lean}`V` and $`h = 0` on $`\mathbb{C} \setminus K`. -/
 theorem _root_.IsCompact.eqOn_zero_of_eqOn_of_tendsto_cocompact (hK : IsCompact K) (hV : IsOpen V)
     (hKV : K ⊆ V) {g h : ℂ → ℂ} (hg : DifferentiableOn ℂ g V) (hh : DifferentiableOn ℂ h Kᶜ)
     (hgh : EqOn g h (V \ K)) (hlim : Tendsto h (cocompact ℂ) (𝓝 0)) :
@@ -277,11 +290,12 @@ theorem _root_.IsCompact.eqOn_zero_of_eqOn_of_tendsto_cocompact (hK : IsCompact 
     (hlim.congr' (eventuallyEq_of_mem hK.compl_mem_cocompact hFh).symm)
   exact ⟨fun z hz ↦ (hFg hz).symm.trans (hF0 z), fun z hz ↦ (hFh hz).symm.trans (hF0 z)⟩
 
-/-- **Separation of singularities along a compact set.** Let `K` be a compact subset of an open
-set `V ⊆ ℂ` and let `f` be holomorphic on `V ∖ K`. Then `f = g + h` on `V ∖ K` for a function `g`
-holomorphic on `V` and a function `h` holomorphic on `ℂ ∖ K` that tends to `0` at infinity. The
-two parts are unique by `IsCompact.eqOn_zero_of_eqOn_of_tendsto_cocompact`, and are given by
-Cauchy integrals (`IsClosed.integral_div_sub_eq`). -/
+/-- *Separation of singularities along a compact set.* Let {lean}`K` be a compact subset of an open
+set $`V \subseteq \mathbb{C}` and let {lean}`f` be holomorphic on $`V \setminus K`. Then
+$`f = g + h` on $`V \setminus K` for a function $`g` holomorphic on {lean}`V` and a function $`h`
+holomorphic on $`\mathbb{C} \setminus K` that tends to $`0` at infinity. The two parts are unique by
+{name}`IsCompact.eqOn_zero_of_eqOn_of_tendsto_cocompact`, and are given by Cauchy integrals
+({forward}`IsClosed.integral_div_sub_eq`). -/
 theorem _root_.IsCompact.exists_eqOn_add_tendsto_cocompact (hK : IsCompact K) (hV : IsOpen V)
     (hKV : K ⊆ V) (hf : DifferentiableOn ℂ f (V \ K)) :
     ∃ g h : ℂ → ℂ, DifferentiableOn ℂ g V ∧ DifferentiableOn ℂ h Kᶜ ∧
@@ -293,8 +307,8 @@ theorem _root_.IsCompact.exists_eqOn_add_tendsto_cocompact (hK : IsCompact K) (h
     fun w hw ↦ by
       simpa [sub_eq_add_neg] using eqOn_cauchyPart_one_sub_cauchyPart_zero hK hV hKV hf hw⟩
 
-/-- In a decomposition `f = g + h` of a function holomorphic on `V ∖ K` as in
-`IsCompact.exists_eqOn_add_tendsto_cocompact`, the parts agree with the Cauchy parts. -/
+/-- In a decomposition $`f = g + h` of a function holomorphic on $`V \setminus K` as in
+{name}`IsCompact.exists_eqOn_add_tendsto_cocompact`, the parts agree with the Cauchy parts. -/
 private theorem eqOn_cauchyPart (hK : IsCompact K) (hV : IsOpen V) (hKV : K ⊆ V)
     {g h : ℂ → ℂ} (hg : DifferentiableOn ℂ g V) (hh : DifferentiableOn ℂ h Kᶜ)
     (hlim : Tendsto h (cocompact ℂ) (𝓝 0)) (hfgh : EqOn f (g + h) (V \ K)) :
@@ -312,12 +326,13 @@ private theorem eqOn_cauchyPart (hK : IsCompact K) (hV : IsOpen V) (hKV : K ⊆ 
     (by simpa using (tendsto_cauchyPart_zero hK hV hKV hf).neg.sub hlim)
   exact ⟨fun w hw ↦ sub_eq_zero.mp (key.1 hw), fun w hw ↦ (sub_eq_zero.mp (key.2 hw)).symm⟩
 
-/-- **The Cauchy integral formula for a separation of singularities.** Let `f = g + h` on `V ∖ K`,
-for a closed set `K`, a function `g` holomorphic on the open set `V` and a function `h`
-holomorphic on `ℂ ∖ K` and vanishing at infinity. For a cycle `Γ` in `V ∖ K`, null-homologous in
-`V` and winding once around every point of `K`, and a point `w` off `Γ` around which `Γ` winds
-`n` times, `∮_Γ f(z)/(z - w) dz = 2πi (n g(w) + (n - 1) h(w))`. Such a cycle forces `K ⊆ V` and
-`K` compact. -/
+/-- *The Cauchy integral formula for a separation of singularities.* Let $`f = g + h` on
+$`V \setminus K`, for a closed set {lean}`K`, a function {lean}`g` holomorphic on the open set
+{lean}`V` and a function {lean}`h` holomorphic on $`\mathbb{C} \setminus K` and vanishing at
+infinity. For a cycle {lean}`Γ` in $`V \setminus K`, null-homologous in {lean}`V` and winding once
+around every point of {lean}`K`, and a point {lean}`w` off {lean}`Γ` around which {lean}`Γ` winds
+$`n` times, $`\oint_\Gamma \frac{f(z)}{z - w}\, dz = 2\pi i \, (n g(w) + (n - 1) h(w))`. Such a
+cycle forces $`K \subseteq V` and {lean}`K` compact. -/
 theorem _root_.IsClosed.integral_div_sub_eq (hK : IsClosed K) (hV : IsOpen V) {g h : ℂ → ℂ}
     (hg : DifferentiableOn ℂ g V) (hh : DifferentiableOn ℂ h Kᶜ)
     (hlim : Tendsto h (cocompact ℂ) (𝓝 0)) (hfgh : EqOn f (g + h) (V \ K)) {Γ : Cycle}
@@ -351,11 +366,12 @@ theorem _root_.IsClosed.integral_div_sub_eq (hK : IsClosed K) (hV : IsOpen V) {g
   · rw [← cauchyPart_eq hV hK hf hΓ hΓV hΓK hw, Cycle.isNullHomologous_iff.mp hΓV w hwV, h₀]
     ring
 
-/-- **The Cauchy integral formula for the regular part.** Let `f = g + h` on `V ∖ K` be the
-separation of singularities of `f` along the closed set `K`, with `g` holomorphic on `V` and `h`
-holomorphic on `ℂ ∖ K` and vanishing at infinity. For a cycle `Γ` in `V ∖ K`, null-homologous
-in `V` and winding once around every point of `K`, and a point `w` off `Γ` around which `Γ` winds
-once, `∮_Γ f(z)/(z - w) dz = 2πi g(w)`. -/
+/-- *The Cauchy integral formula for the regular part.* Let $`f = g + h` on $`V \setminus K` be the
+separation of singularities of {lean}`f` along the closed set {lean}`K`, with {lean}`g` holomorphic
+on {lean}`V` and {lean}`h` holomorphic on $`\mathbb{C} \setminus K` and vanishing at infinity. For a
+cycle {lean}`Γ` in $`V \setminus K`, null-homologous in {lean}`V` and winding once around every
+point of {lean}`K`, and a point {lean}`w` off {lean}`Γ` around which {lean}`Γ` winds once,
+$`\oint_\Gamma \frac{f(z)}{z - w}\, dz = 2\pi i \, g(w)`. -/
 theorem _root_.IsClosed.integral_div_sub_eq_of_windingNumber_eq_one (hK : IsClosed K)
     (hV : IsOpen V) {g h : ℂ → ℂ} (hg : DifferentiableOn ℂ g V) (hh : DifferentiableOn ℂ h Kᶜ)
     (hlim : Tendsto h (cocompact ℂ) (𝓝 0)) (hfgh : EqOn f (g + h) (V \ K)) {Γ : Cycle}
@@ -366,11 +382,12 @@ theorem _root_.IsClosed.integral_div_sub_eq_of_windingNumber_eq_one (hK : IsClos
   rw [hK.integral_div_sub_eq hV hg hh hlim hfgh hΓ hΓV hΓK hw, hw₁]
   ring
 
-/-- **The Cauchy integral formula for the singular part.** Let `f = g + h` on `V ∖ K` be the
-separation of singularities of `f` along the closed set `K`, with `g` holomorphic on `V` and `h`
-holomorphic on `ℂ ∖ K` and vanishing at infinity. For a cycle `Γ` in `V ∖ K`, null-homologous
-in `V` and winding once around every point of `K`, and a point `w` off `Γ` around which `Γ` winds
-zero times, `∮_Γ f(z)/(z - w) dz = -2πi h(w)`. -/
+/-- *The Cauchy integral formula for the singular part.* Let $`f = g + h` on $`V \setminus K` be the
+separation of singularities of {lean}`f` along the closed set {lean}`K`, with {lean}`g` holomorphic
+on {lean}`V` and {lean}`h` holomorphic on $`\mathbb{C} \setminus K` and vanishing at infinity. For a
+cycle {lean}`Γ` in $`V \setminus K`, null-homologous in {lean}`V` and winding once around every
+point of {lean}`K`, and a point {lean}`w` off {lean}`Γ` around which {lean}`Γ` winds zero times,
+$`\oint_\Gamma \frac{f(z)}{z - w}\, dz = -2\pi i \, h(w)`. -/
 theorem _root_.IsClosed.integral_div_sub_eq_of_windingNumber_eq_zero (hK : IsClosed K)
     (hV : IsOpen V) {g h : ℂ → ℂ} (hg : DifferentiableOn ℂ g V) (hh : DifferentiableOn ℂ h Kᶜ)
     (hlim : Tendsto h (cocompact ℂ) (𝓝 0)) (hfgh : EqOn f (g + h) (V \ K)) {Γ : Cycle}

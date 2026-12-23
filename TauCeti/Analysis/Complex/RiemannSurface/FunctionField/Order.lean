@@ -9,59 +9,66 @@ public import Mathlib.RingTheory.Valuation.Integers
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Principal.Basic
 public import TauCeti.Analysis.Complex.RiemannSurface.FunctionField
 import Mathlib.Topology.DiscreteSubset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orders and divisors of meromorphic functions on a Riemann surface
 
-Let `X` be a connected Riemann surface and `M(X)` its field of meromorphic functions
-(`TauCeti.RiemannSurface.MeromorphicFunction X`). The order `ord_x f` of a meromorphic function `f`
-at a point `x` is the order of its finite part read in a chart at `x`, an element of `WithTop ℤ`
-which is `⊤` only for `f = 0`. This file shows that `f ↦ ord_x f` is an additive valuation on
-`M(X)` (`TauCeti.RiemannSurface.MeromorphicFunction.order`): orders of products add, the order of a
-sum is at least the minimum of the orders, and nonzero constants have order `0`. The sign of the
-order records the value of `f` at `x`: it is positive exactly at the zeros of `f`, negative exactly
-at its poles, and zero elsewhere.
+Let $`X` be a connected Riemann surface and $`M(X)` its field of meromorphic functions
+({name}`TauCeti.RiemannSurface.MeromorphicFunction` $`X`). The order $`\operatorname{ord}_x f` of a
+meromorphic function $`f` at a point $`x` is the order of its finite part read in a chart at $`x`,
+an element of {lean}`WithTop ℤ` which is {lean}`(⊤ : WithTop ℤ)` only for $`f = 0`. This file shows
+that $`f \mapsto \operatorname{ord}_x f` is an additive valuation on $`M(X)`
+({forward}`TauCeti.RiemannSurface.MeromorphicFunction.order`): orders of products add, the order of
+a sum is at least the minimum of the orders, and nonzero constants have order $`0`. The sign of the
+order records the value of $`f` at $`x`: it is positive exactly at the zeros of $`f`, negative
+exactly at its poles, and zero elsewhere.
 
 On a compact connected Riemann surface a nonzero meromorphic function has nonzero order at only
 finitely many points: its zeros and its poles are isolated, so the points of nonzero order form a
 closed discrete set, which is finite by compactness. The orders therefore form an order system on
-the multiplicative group of `M(X)` in the sense of `TauCeti.AlgebraicGeometry.WeilDivisor`
-(`TauCeti.RiemannSurface.MeromorphicFunction.orderSystem`). Its principal divisor at a nonzero
-meromorphic function `f` is the divisor `Σ_x ord_x(f) · [x]` of `f`, whose positive part is
-supported on the zeros of `f` and whose negative part is supported on its poles. Through the order
-system, the divisor class group and linear equivalence of divisors become available on compact
-Riemann surfaces.
+the multiplicative group of $`M(X)` in the sense of {name}`TauCeti.AlgebraicGeometry.WeilDivisor`
+({forward}`TauCeti.RiemannSurface.MeromorphicFunction.orderSystem`). Its principal divisor at a
+nonzero meromorphic function $`f` is the divisor $`\Sigma_x \operatorname{ord}_x(f) \cdot [x]` of
+$`f`, whose positive part is supported on the zeros of $`f` and whose negative part is supported on
+its poles. Through the order system, the divisor class group and linear equivalence of divisors
+become available on compact Riemann surfaces.
 
 ## Main definitions
 
-* `TauCeti.RiemannSurface.MeromorphicFunction.order x`: the order at `x`, as an additive valuation
-  `M(X) → WithTop ℤ`.
-* `TauCeti.RiemannSurface.MeromorphicFunction.orderSystem X`: on a compact connected Riemann
-  surface, the order system whose principal divisors are the divisors of meromorphic functions.
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.order` $`x`: the order at $`x`, as an
+  additive valuation from $`M(X)` to {lean}`WithTop ℤ`.
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.orderSystem` $`X`: on a compact connected
+  Riemann surface, the order system whose principal divisors are the divisors of meromorphic
+  functions.
 
 ## Main results
 
-* `TauCeti.RiemannSurface.MeromorphicFunction.order_pos_iff`,
-  `TauCeti.RiemannSurface.MeromorphicFunction.order_neg_iff` and
-  `TauCeti.RiemannSurface.MeromorphicFunction.order_eq_zero_iff`: the order is positive at the
-  zeros, negative at the poles, and zero at the other points.
-* `TauCeti.RiemannSurface.MeromorphicFunction.mem_integer_toValuation_order_iff`: the valuation
-  integers of `ord_x` are the meromorphic functions without a pole at `x`.
-* `TauCeti.RiemannSurface.MeromorphicFunction.order_algebraMap`: nonzero constants have order `0`.
-* `TauCeti.RiemannSurface.MeromorphicFunction.setOf_order_eq_zero_mem_codiscrete`: a nonzero
-  meromorphic function has order `0` away from a closed discrete set.
-* `TauCeti.RiemannSurface.MeromorphicFunction.mem_support_principalDivisor_orderSystem_iff`: the
-  support of the divisor of `f` consists of the zeros and the poles of `f`.
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.order_pos_iff`,
+  {forward}`TauCeti.RiemannSurface.MeromorphicFunction.order_neg_iff` and
+  {forward}`TauCeti.RiemannSurface.MeromorphicFunction.order_eq_zero_iff`: the order is positive at
+  the zeros, negative at the poles, and zero at the other points.
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.mem_integer_toValuation_order_iff`: the
+  valuation integers of $`\operatorname{ord}_x` are the meromorphic functions without a pole at
+  $`x`.
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.order_algebraMap`: nonzero constants have
+  order $`0`.
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.setOf_order_eq_zero_mem_codiscrete`: a
+  nonzero meromorphic function has order $`0` away from a closed discrete set.
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.mem_support_principalDivisor_orderSystem_iff`:
+  the support of the divisor of $`f` consists of the zeros and the poles of $`f`.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
   §16 (the order of a meromorphic function and the divisor of a meromorphic function).
-* Rick Miranda, *Algebraic Curves and Riemann Surfaces*, Graduate Studies in Mathematics 5,
+* Rick Miranda, _Algebraic Curves and Riemann Surfaces_, Graduate Studies in Mathematics 5,
   American Mathematical Society, 1995, Chapter II §1 (orders of meromorphic functions) and
   Chapter V §1 (principal divisors).
-* Mathlib's `MeromorphicOn.divisor` in `Mathlib/Analysis/Meromorphic/Divisor.lean` is the analogous
-  construction for meromorphic functions on an open subset of a field.
+* Mathlib's {name}`MeromorphicOn.divisor` in {module}`Mathlib.Analysis.Meromorphic.Divisor` is the
+  analogous construction for meromorphic functions on an open subset of a field.
 -/
 
 public noncomputable section
@@ -79,9 +86,10 @@ variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(
 
 /-! ### The order at a point -/
 
-/-- The **order** `ord_x` at a point `x` of a connected Riemann surface, as an additive valuation
-on the field of meromorphic functions: `ord_x f` is the order at `x` of the finite part of `f`. It
-is `⊤` only for `f = 0`, positive at the zeros of `f` and negative at its poles. -/
+/-- The *order* $`\operatorname{ord}_x` at a point {lean}`x` of a connected Riemann surface, as an
+additive valuation on the field of meromorphic functions: $`\operatorname{ord}_x f` is the order at
+{lean}`x` of the finite part of $`f`. It is {lean}`(⊤ : WithTop ℤ)` only for $`f = 0`, positive at
+the zeros of $`f` and negative at its poles. -/
 def order (x : X) : AddValuation (MeromorphicFunction X) (WithTop ℤ) :=
   AddValuation.of (fun f ↦ meromorphicOrderAt f.finitePart x)
     (by
@@ -97,40 +105,44 @@ def order (x : X) : AddValuation (MeromorphicFunction X) (WithTop ℤ) :=
       rw [meromorphicOrderAt_congr (finitePart_mul_eventuallyEq f g x)]
       exact meromorphicOrderAt_mul (f.meromorphicAt_finitePart x) (g.meromorphicAt_finitePart x))
 
-/-- The order of `f` at `x` is the order at `x` of its finite part. -/
+/-- The order of {lean}`f` at {lean}`x` is the order at {lean}`x` of its finite part. -/
 theorem order_apply (x : X) (f : MeromorphicFunction X) :
     order x f = meromorphicOrderAt f.finitePart x :=
   AddValuation.of_apply _
 
-/-- The order of a meromorphic function at `x` is negative exactly when `x` is a pole. -/
+/-- The order of a meromorphic function at {lean}`x` is negative exactly when {lean}`x` is a pole.
+-/
 @[simp]
 theorem order_neg_iff : order x f < 0 ↔ f x = ∞ := by
   rw [order_apply, ← sphereMap_eq_infty_iff (f.meromorphicAt_finitePart x), sphereMap_finitePart]
 
-/-- The order of a meromorphic function at `x` is nonnegative exactly when `x` is not a pole. -/
+/-- The order of a meromorphic function at {lean}`x` is nonnegative exactly when {lean}`x` is not a
+pole. -/
 @[simp]
 theorem order_nonneg_iff : 0 ≤ order x f ↔ f x ≠ ∞ := by
   rw [← not_lt, order_neg_iff]
 
-/-- The integers of the valuation `ord_x`, written multiplicatively, are the meromorphic functions
-without a pole at `x`. -/
+/-- The integers of the valuation $`\operatorname{ord}_x`, written multiplicatively, are the
+meromorphic functions without a pole at {lean}`x`. -/
 theorem mem_integer_toValuation_order_iff :
     f ∈ (order x).toValuation.integer ↔ f x ≠ ∞ := by
   simp [Valuation.mem_integer_iff, ← order_nonneg_iff, ← ofAdd_zero, ← toDual_zero]
 
-/-- The order of a meromorphic function at `x` is positive exactly when `x` is a zero. -/
+/-- The order of a meromorphic function at {lean}`x` is positive exactly when {lean}`x` is a zero.
+-/
 @[simp]
 theorem order_pos_iff : 0 < order x f ↔ f x = ((0 : ℂ) : OnePoint ℂ) := by
   have hf := f.meromorphicAt_finitePart x
   rw [order_apply, ← tendsto_zero_iff_meromorphicOrderAt_pos hf, ← sphereMap_eq_coe_iff hf,
     sphereMap_finitePart]
 
-/-- The order of a meromorphic function at `x` is zero exactly when `x` is neither a zero nor a
-pole. -/
+/-- The order of a meromorphic function at {lean}`x` is zero exactly when {lean}`x` is neither a
+zero nor a pole. -/
 theorem order_eq_zero_iff : order x f = 0 ↔ f x ≠ ((0 : ℂ) : OnePoint ℂ) ∧ f x ≠ ∞ := by
   rw [eq_comm, eq_iff_le_not_lt, order_nonneg_iff, order_pos_iff, and_comm]
 
-/-- Nonzero constants have order `0` at every point: the valuation `ord_x` is trivial on `ℂ`. -/
+/-- Nonzero constants have order $`0` at every point: the valuation $`\operatorname{ord}_x` is
+trivial on $`\mathbb{C}`. -/
 @[simp]
 theorem order_algebraMap {c : ℂ} (hc : c ≠ 0) :
     order x (algebraMap ℂ (MeromorphicFunction X) c) = 0 := by
@@ -139,7 +151,7 @@ theorem order_algebraMap {c : ℂ} (hc : c ≠ 0) :
 
 /-! ### The divisor of a meromorphic function on a compact Riemann surface -/
 
-/-- A nonzero meromorphic function has order `0` at every point of a punctured neighbourhood of
+/-- A nonzero meromorphic function has order $`0` at every point of a punctured neighbourhood of
 any point, since its zeros and its poles are isolated. -/
 theorem setOf_order_eq_zero_mem_codiscrete (hf : f ≠ 0) :
     {y | order y f = 0} ∈ codiscrete X :=
@@ -149,10 +161,11 @@ theorem setOf_order_eq_zero_mem_codiscrete (hf : f ≠ 0) :
 
 variable (X) [CompactSpace X]
 
-/-- The **order system** of a compact connected Riemann surface `X`: the order at `x` of a nonzero
-meromorphic function, as a homomorphism from the multiplicative group of `M(X)` to `ℤ`. A nonzero
-meromorphic function has nonzero order at only finitely many points, its zeros and its poles. The
-principal divisor of `f` is the divisor `Σ_x ord_x(f) · [x]` of `f`. -/
+/-- The *order system* of a compact connected Riemann surface {lean}`X`: the order at $`x` of a
+nonzero meromorphic function, as a homomorphism from the multiplicative group of $`M(X)` to
+$`\mathbb{Z}`. A nonzero meromorphic function has nonzero order at only finitely many points, its
+zeros and its poles. The principal divisor of $`f` is the divisor
+$`\Sigma_x \operatorname{ord}_x(f) \cdot [x]` of $`f`. -/
 def orderSystem : OrderSystem X (Additive (MeromorphicFunction X)ˣ) where
   ord x :=
     { toFun u := (order x (u.toMul : MeromorphicFunction X)).untop
@@ -168,20 +181,22 @@ def orderSystem : OrderSystem X (Additive (MeromorphicFunction X)ˣ) where
 
 variable {X}
 
-/-- The order map of the order system at `x` is the order `ord_x`, read in `ℤ`. -/
+/-- The order map of the order system at {lean}`x` is the order $`\operatorname{ord}_x`, read in
+$`\mathbb{Z}`. -/
 @[simp]
 theorem coe_ord_orderSystem (x : X) (u : Additive (MeromorphicFunction X)ˣ) :
     ((orderSystem X).ord x u : WithTop ℤ) = order x (u.toMul : MeromorphicFunction X) :=
   WithTop.coe_untop _ _
 
-/-- The coefficient at `x` of the divisor of a nonzero meromorphic function is its order at `x`. -/
+/-- The coefficient at {lean}`x` of the divisor of a nonzero meromorphic function is its order at
+{lean}`x`. -/
 theorem coe_coeff_principalDivisor_orderSystem (u : Additive (MeromorphicFunction X)ˣ) (x : X) :
     (coeff ((orderSystem X).principalDivisor u) x : WithTop ℤ) =
       order x (u.toMul : MeromorphicFunction X) := by
   rw [OrderSystem.coeff_principalDivisor, coe_ord_orderSystem]
 
-/-- The order at `x` of a nonzero meromorphic function `f` is the coefficient at `x` of its
-principal divisor. -/
+/-- The order at {lean}`x` of a nonzero meromorphic function {lean}`f` is the coefficient at
+{lean}`x` of its principal divisor. -/
 theorem order_eq_principalDivisor_mk0 (hf : f ≠ 0) (x : X) :
     order x f =
       ((orderSystem X).principalDivisor (Additive.ofMul (Units.mk0 f hf)) x : WithTop ℤ) := by

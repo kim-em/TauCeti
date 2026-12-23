@@ -16,14 +16,17 @@ public import TauCeti.Algebra.Category.ModuleCat.FilteredColimits
 import TauCeti.Geometry.Manifold.ChartedSpace
 import TauCeti.Geometry.Manifold.ContMDiff.Analytic
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Point twists of divisor sheaves
 
 This file constructs the actual short exact sequence of complex-vector-space sheaves
-`0 → O(D) → O(D+x) → C_x → 0` for every divisor `D` on a Riemann surface. It uses the
-preferred coordinate `chartAt ℂ x` to extract the coefficient of exponent `-D(x)-1`.
-The target is Mathlib's skyscraper sheaf with universe-lifted complex coefficients.
+$`0 \to O(D) \to O(D+x) \to C_x \to 0` for every divisor $`D` on a Riemann surface. It uses the
+preferred coordinate $`\operatorname{chartAt}(\mathbb{C}, x)` to extract the coefficient of exponent
+$`-D(x)-1`. The target is Mathlib's skyscraper sheaf with universe-lifted complex coefficients.
 
 Divisor sections are functions normalized to zero at allowed poles. The inclusion can therefore
 change their centre values; it preserves their punctured coordinate germs. The kernel argument
@@ -34,22 +37,28 @@ assumption on the divisor is needed, and negative coefficients are included.
 
 ## Main declarations
 
-* `divisorSections.toChartGerm`: the coordinate meromorphic germ of a normalized local section,
-  compatible with restriction and divisor inclusions.
-* `divisorSections.pointTwistCoefficient`: extraction of the newly permitted coefficient;
-  `divisorSections.pointTwistCoefficient_eq_apply` identifies it with the value at `x` where
-  `D + [x]` vanishes at `x`.
-* `exists_section_toChartGerm_eq`: every meromorphic coordinate germ satisfying the divisor
-  bound has an actual local divisor-section representative.
-* `pointTwistMap` and `pointTwistCoefficientStalk`: the coefficient morphisms of sheaves and
-  stalks; `pointTwistMap_stalk_surjective` proves local surjectivity.
-* `pointTwistSequence_shortExact`: the actual divisor-sheaf short exact sequence. This supplies
-  the sheaf-theoretic input to the Riemann–Roch induction, not its cohomology sequence or
-  analytic finiteness theorem.
+* {name (full := TauCeti.RiemannSurface.divisorSections.toChartGerm)}`divisorSections.toChartGerm`:
+  the coordinate meromorphic germ of a normalized local section, compatible with restriction and
+  divisor inclusions.
+* {forward (full := TauCeti.RiemannSurface.divisorSections.pointTwistCoefficient)}`divisorSections.pointTwistCoefficient`:
+  extraction of the newly permitted coefficient;
+  {forward (full := TauCeti.RiemannSurface.divisorSections.pointTwistCoefficient_eq_apply)}`divisorSections.pointTwistCoefficient_eq_apply`
+  identifies it with the value at $`x` where $`D + [x]` vanishes at $`x`.
+* {name (full := TauCeti.RiemannSurface.exists_section_toChartGerm_eq)}`exists_section_toChartGerm_eq`:
+  every meromorphic coordinate germ satisfying the divisor bound has an actual local divisor-section
+  representative.
+* {forward (full := TauCeti.RiemannSurface.pointTwistMap)}`pointTwistMap` and
+  {forward (full := TauCeti.RiemannSurface.pointTwistCoefficientStalk)}`pointTwistCoefficientStalk`:
+  the coefficient morphisms of sheaves and stalks;
+  {forward (full := TauCeti.RiemannSurface.pointTwistMap_stalk_surjective)}`pointTwistMap_stalk_surjective`
+  proves local surjectivity.
+* {forward (full := TauCeti.RiemannSurface.pointTwistSequence_shortExact)}`pointTwistSequence_shortExact`:
+  the actual divisor-sheaf short exact sequence. This supplies the sheaf-theoretic input to the
+  Riemann–Roch induction, not its cohomology sequence or analytic finiteness theorem.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, GTM 81, §16.
+* O. Forster, _Lectures on Riemann Surfaces_, GTM 81, §16.
 -/
 
 public noncomputable section
@@ -118,8 +127,8 @@ theorem pointTwistCoefficient_restrict {V : Opens X} (h : V ≤ U) (hx : x ∈ V
   apply Subtype.ext
   simpa only [LinearMap.codRestrict_apply] using toChartGerm_restrict h hx f
 
-/-- Where `D + [x]` vanishes at `x`, the newly permitted coefficient at `x` of a section of
-`𝒪(D + [x])` is its value at `x`. -/
+/-- Where $`D + [x]` vanishes at {lean}`x`, the newly permitted coefficient at {lean}`x` of a
+section of $`\mathcal{O}(D + [x])` is its value at {lean}`x`. -/
 theorem pointTwistCoefficient_eq_apply {x : U} (hD : D x.val = -1)
     (f : divisorSections (D + WeilDivisor.ofPoint x.val) U) :
     pointTwistCoefficient D U x f = f.val x := by
@@ -373,7 +382,7 @@ private theorem old_order_bound_of_pointTwistMap_eq_zero (D : WeilDivisor X) (x 
     simpa only [add_apply, hp, add_zero] using ho
 
 
-/-- **Exactness at the middle of the point-twist sequence.** A zero new coefficient is exactly
+/-- *Exactness at the middle of the point-twist sequence.* A zero new coefficient is exactly
 the local lifting condition through the old divisor sheaf. -/
 theorem pointTwistSequence_exact (D : WeilDivisor X) (x : X)
     [∀ U : Opens X, Decidable (x ∈ U)] : (pointTwistSequence D x).Exact :=
@@ -382,7 +391,7 @@ theorem pointTwistSequence_exact (D : WeilDivisor X) (x : X)
 
 
 /-- Every scalar coefficient lifts to a germ of the point-twisted divisor sheaf. The lift is
-represented by the local coordinate monomial of exponent `-D(x)-1`. -/
+represented by the local coordinate monomial of exponent $`-D(x)-1`. -/
 theorem pointTwistCoefficientStalk_surjective (D : WeilDivisor X) (x : X) :
     Function.Surjective (pointTwistCoefficientStalk D x) := by
   classical
@@ -453,8 +462,8 @@ instance pointTwistMap_epi (D : WeilDivisor X) (x : X)
       (fun y ↦ pointTwistMap_stalk_surjective D x y)
   infer_instance
 
-/-- **The point-twist short exact sequence** of divisor sheaves on a Riemann surface,
-`0 → O(D) → O(D+x) → C_x → 0`, using local coefficient extraction at `x`. -/
+/-- *The point-twist short exact sequence* of divisor sheaves on a Riemann surface,
+$`0 \to O(D) \to O(D+x) \to C_x \to 0`, using local coefficient extraction at {lean}`x`. -/
 theorem pointTwistSequence_shortExact (D : WeilDivisor X) (x : X)
     [∀ U : Opens X, Decidable (x ∈ U)] : (pointTwistSequence D x).ShortExact := by
   have : Mono (pointTwistSequence D x).f := inferInstanceAs

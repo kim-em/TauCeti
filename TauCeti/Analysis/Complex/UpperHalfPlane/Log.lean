@@ -11,28 +11,32 @@ public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import Mathlib.Topology.Bornology.BoundedOperation
 import TauCeti.Analysis.Complex.UpperHalfPlane.MoebiusAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logarithm maps the upper half-plane onto a strip
 
 The principal logarithm is a holomorphic bijection from the open upper half-plane
-onto the horizontal strip with imaginary part between `0` and `π`. Its inverse is
+onto the horizontal strip with imaginary part between $`0` and $`\pi`. Its inverse is
 complex exponentiation. This supplies the logarithmic coordinate for parallel-sided
 conformal ends.
 
-The rescaled exponential `z ↦ exp (π z) + a` is the corresponding coordinate on the strip
-`0 < z.im < 1` of height `1`: it maps the open strip onto the upper half-plane, the closed strip
-onto the closed upper half-plane with `a` removed, the two boundary lines onto the real line with
-`a` removed, and the negative and positive ends of the strip to `a` and to infinity. In the
-rotated form `z ↦ exp (π i z)` on the vertical strip `0 ≤ re z ≤ 1`, the closed strip, the open
-strip and the two boundary lines go to the closed upper half-plane, the open upper half-plane and
-the real axis (`TauCeti.exp_pi_mul_I_mul_im_nonneg`, `TauCeti.exp_pi_mul_I_mul_im_pos`,
-`TauCeti.exp_pi_mul_I_mul_im_eq_zero`).
+The rescaled exponential $`z \mapsto \exp(\pi z) + a` is the corresponding coordinate on the strip
+$`0 < \operatorname{Im}(z) < 1` of height $`1`: it maps the open strip onto the upper half-plane,
+the closed strip onto the closed upper half-plane with $`a` removed, the two boundary lines onto the
+real line with $`a` removed, and the negative and positive ends of the strip to $`a` and to
+infinity. In the rotated form $`z \mapsto \exp(\pi i z)` on the vertical strip $`0 \le re z \le 1`,
+the closed strip, the open strip and the two boundary lines go to the closed upper half-plane, the
+open upper half-plane and the real axis ({forward}`TauCeti.exp_pi_mul_I_mul_im_nonneg`,
+{forward}`TauCeti.exp_pi_mul_I_mul_im_pos`, {forward}`TauCeti.exp_pi_mul_I_mul_im_eq_zero`).
 
-Conversely, for real `p < q` the coordinate `w ↦ log ((w - q) / (w - p)) / π` is a holomorphic
-bijection of the upper half-plane onto that strip. It sends the real points `q` and `p` to the
-negative and positive ends of the strip, and is continuous at every real point `r ∉ [p, q]`, which
-it sends to the point `log ((r - q) / (r - p)) / π` of the lower boundary line.
+Conversely, for real $`p < q` the coordinate $`w \mapsto \log ((w - q) / (w - p)) / \pi` is a
+holomorphic bijection of the upper half-plane onto that strip. It sends the real points $`q` and
+$`p` to the negative and positive ends of the strip, and is continuous at every real point
+$`r \notin [p, q]`, which it sends to the point $`\log ((r - q) / (r - p)) / \pi` of the lower
+boundary line.
 -/
 
 public section
@@ -47,7 +51,7 @@ theorem upperHalfPlaneSet_subset_im_nonneg : upperHalfPlaneSet ⊆ {z : ℂ | 0 
   ofPred_subset_ofPred.mpr fun _ => le_of_lt
 
 /-- The principal logarithm maps the upper half-plane bijectively onto the open
-horizontal strip of height `π`. -/
+horizontal strip of height $`\pi`. -/
 theorem bijOn_log_upperHalfPlaneSet :
     BijOn Complex.log upperHalfPlaneSet {w : ℂ | w.im ∈ Ioo 0 Real.pi} := by
   refine InvOn.bijOn ⟨fun z hz => exp_log (ne_of_apply_ne Complex.im hz.ne'),
@@ -59,19 +63,19 @@ theorem bijOn_log_upperHalfPlaneSet :
   · simpa only [upperHalfPlaneSet, mem_ofPred_eq, exp_im] using
       mul_pos (Real.exp_pos _) (Real.sin_pos_of_pos_of_lt_pi hw.1 hw.2)
 
-/-! ### The exponential coordinate of the strip of height `1` -/
+/-! ## The exponential coordinate of the strip of height $`1` -/
 
-/-- The imaginary part of `exp (π z) + a` for real `a`. -/
+/-- The imaginary part of $`\exp(\pi(z)) + a` for real {lean}`a`. -/
 theorem exp_pi_mul_add_im (a : ℝ) (z : ℂ) :
     (cexp (π * z) + a).im = Real.exp (π * z.re) * Real.sin (π * z.im) := by
   simp [exp_im]
 
-/-- The imaginary part of `log (w - a) / π` for real `a`. -/
+/-- The imaginary part of {lean}`log (w - a) / π` for real {lean}`a`. -/
 theorem log_sub_div_pi_im (a : ℝ) (w : ℂ) : (log (w - a) / π).im = arg (w - a) / π := by
   rw [div_ofReal_im, log_im]
 
-/-- The map `w ↦ log (w - a) / π` inverts `z ↦ exp (π z) + a` between the closed strip and the
-closed upper half-plane with `a` removed. -/
+/-- The map $`w \mapsto \log (w - a) / \pi` inverts $`z \mapsto \exp(\pi z) + a` between the closed
+strip and the closed upper half-plane with {lean}`a` removed. -/
 theorem invOn_log_sub_div_pi_exp_pi_mul_add (a : ℝ) :
     InvOn (fun w : ℂ => log (w - a) / π) (fun z : ℂ => cexp (π * z) + a)
       {z : ℂ | z.im ∈ Icc 0 1} ({w : ℂ | 0 ≤ w.im} \ {(a : ℂ)}) := by
@@ -87,8 +91,8 @@ theorem invOn_log_sub_div_pi_exp_pi_mul_add (a : ℝ) :
     simp only
     rw [mul_div_cancel₀ _ (ofReal_ne_zero.mpr Real.pi_ne_zero), exp_log hw, sub_add_cancel]
 
-/-- The inverse pair of `invOn_log_sub_div_pi_exp_pi_mul_add` restricted to the open strip and the
-open upper half-plane. -/
+/-- The inverse pair of {name}`invOn_log_sub_div_pi_exp_pi_mul_add` restricted to the open strip and
+the open upper half-plane. -/
 theorem invOn_log_sub_div_pi_exp_pi_mul_add_strip (a : ℝ) :
     InvOn (fun w : ℂ => log (w - a) / π) (fun z : ℂ => cexp (π * z) + a)
       {z : ℂ | z.im ∈ Ioo 0 1} upperHalfPlaneSet :=
@@ -97,7 +101,7 @@ theorem invOn_log_sub_div_pi_exp_pi_mul_add_strip (a : ℝ) :
       rw [mem_singleton_iff] at h
       simp [h] at hw⟩
 
-/-- `exp (π z) + a` maps the open strip of height `1` bijectively onto the upper half-plane. -/
+/-- $`\exp(\pi(z)) + a` maps the open strip of height $`1` bijectively onto the upper half-plane. -/
 theorem bijOn_exp_pi_mul_add_strip (a : ℝ) :
     BijOn (fun z : ℂ => cexp (π * z) + a) {z : ℂ | z.im ∈ Ioo 0 1} upperHalfPlaneSet := by
   refine (invOn_log_sub_div_pi_exp_pi_mul_add_strip a).bijOn
@@ -112,8 +116,8 @@ theorem bijOn_exp_pi_mul_add_strip (a : ℝ) :
     simp only [mem_ofPred_eq, log_sub_div_pi_im, mem_Ioo]
     exact ⟨div_pos harg.1 Real.pi_pos, (div_lt_one Real.pi_pos).mpr harg.2⟩
 
-/-- `exp (π z) + a` maps the closed strip of height `1` bijectively onto the closed upper
-half-plane with `a` removed. -/
+/-- $`\exp(\pi(z)) + a` maps the closed strip of height $`1` bijectively onto the closed upper
+half-plane with {lean}`a` removed. -/
 theorem bijOn_exp_pi_mul_add_closedStrip (a : ℝ) :
     BijOn (fun z : ℂ => cexp (π * z) + a) {z : ℂ | z.im ∈ Icc 0 1}
       ({w : ℂ | 0 ≤ w.im} \ {(a : ℂ)}) := by
@@ -127,8 +131,8 @@ theorem bijOn_exp_pi_mul_add_closedStrip (a : ℝ) :
     exact ⟨div_nonneg (arg_nonneg_iff.mpr hw') Real.pi_pos.le,
       (div_le_one Real.pi_pos).mpr (arg_le_pi _)⟩
 
-/-- `exp (π z) + a` maps the union of the two boundary lines of the strip of height `1`
-bijectively onto the real line with `a` removed. -/
+/-- $`\exp(\pi(z)) + a` maps the union of the two boundary lines of the strip of height $`1`
+bijectively onto the real line with {lean}`a` removed. -/
 theorem bijOn_exp_pi_mul_add_strip_boundary (a : ℝ) :
     BijOn (fun z : ℂ => cexp (π * z) + a) {z : ℂ | z.im = 0 ∨ z.im = 1}
       ({w : ℂ | w.im = 0} \ {(a : ℂ)}) := by
@@ -148,28 +152,28 @@ theorem bijOn_exp_pi_mul_add_strip_boundary (a : ℝ) :
     · exact .inr (by rw [arg_eq_pi_iff.mpr ⟨h, him⟩, div_self Real.pi_ne_zero])
     · exact .inl (by rw [arg_eq_zero_iff.mpr ⟨h.le, him⟩, zero_div])
 
-/-- On the vertical strip `0 ≤ re z ≤ 1`, the rotated coordinate `exp (π i z)` lies in the closed
-upper half-plane. -/
+/-- On the vertical strip $`0 \le re z \le 1`, the rotated coordinate $`\exp(\pi(i, z))` lies in the
+closed upper half-plane. -/
 theorem exp_pi_mul_I_mul_im_nonneg {z : ℂ} (hz : z.re ∈ Icc 0 1) :
     0 ≤ (cexp (π * I * z)).im := by
   have h := ((bijOn_exp_pi_mul_add_closedStrip 0).mapsTo (x := I * z) (by simpa using hz)).1
   simpa [mul_assoc] using h
 
-/-- On the open vertical strip `0 < re z < 1`, the rotated coordinate `exp (π i z)` lies in the
-open upper half-plane. -/
+/-- On the open vertical strip $`0 < \operatorname{re} z < 1`, the rotated coordinate
+$`\exp(\pi(i, z))` lies in the open upper half-plane. -/
 theorem exp_pi_mul_I_mul_im_pos {z : ℂ} (hz : z.re ∈ Ioo 0 1) :
     0 < (cexp (π * I * z)).im := by
   have h := (bijOn_exp_pi_mul_add_strip 0).mapsTo (x := I * z) (by simpa using hz)
   simpa [mul_assoc] using h
 
-/-- On the two boundary lines `re z = 0` and `re z = 1` of the vertical strip, the rotated
-coordinate `exp (π i z)` is real. -/
+/-- On the two boundary lines {lean}`re z = 0` and {lean}`re z = 1` of the vertical strip, the
+rotated coordinate $`\exp(\pi(i, z))` is real. -/
 theorem exp_pi_mul_I_mul_im_eq_zero {z : ℂ} (hz : z.re = 0 ∨ z.re = 1) :
     (cexp (π * I * z)).im = 0 := by
   have h := ((bijOn_exp_pi_mul_add_strip_boundary 0).mapsTo (x := I * z) (by simpa using hz)).1
   simpa [mul_assoc] using h
 
-/-- `exp (π z) + a` tends to `a` at the negative end of the strip. -/
+/-- $`\exp(\pi(z)) + a` tends to {lean}`a` at the negative end of the strip. -/
 theorem tendsto_exp_pi_mul_add_comap_re_atBot (a : ℝ) :
     Tendsto (fun z : ℂ => cexp (π * z) + a) (comap re atBot) (𝓝 a) := by
   have h : Tendsto (fun z : ℂ => (π : ℂ) * z) (comap re atBot) (comap re atBot) :=
@@ -177,7 +181,7 @@ theorem tendsto_exp_pi_mul_add_comap_re_atBot (a : ℝ) :
       simpa [comp_def] using tendsto_comap.const_mul_atBot Real.pi_pos)
   simpa using (tendsto_exp_comap_re_atBot.comp h).add_const (a : ℂ)
 
-/-- `exp (π z) + a` tends to infinity at the positive end of the strip. -/
+/-- $`\exp(\pi(z)) + a` tends to infinity at the positive end of the strip. -/
 theorem tendsto_exp_pi_mul_add_comap_re_atTop (a : ℝ) :
     Tendsto (fun z : ℂ => cexp (π * z) + a) (comap re atTop) (cobounded ℂ) := by
   have h : Tendsto (fun z : ℂ => (π : ℂ) * z) (comap re atTop) (comap re atTop) :=
@@ -187,8 +191,8 @@ theorem tendsto_exp_pi_mul_add_comap_re_atTop (a : ℝ) :
 
 /-! ### A logarithmic coordinate of the upper half-plane -/
 
-/-- For `p < q`, the coordinate `w ↦ log ((w - q) / (w - p)) / π` maps the upper half-plane
-bijectively onto the open strip of height `1`. -/
+/-- For $`p < q`, the coordinate $`w \mapsto \log ((w - q) / (w - p)) / \pi` maps the upper
+half-plane bijectively onto the open strip of height $`1`. -/
 theorem bijOn_log_sub_div_sub_div_pi {p q : ℝ} (hpq : p < q) :
     BijOn (fun w : ℂ => log ((w - q) / (w - p)) / π) upperHalfPlaneSet
       {z : ℂ | z.im ∈ Ioo 0 1} := by
@@ -197,8 +201,8 @@ theorem bijOn_log_sub_div_sub_div_pi {p q : ℝ} (hpq : p < q) :
       (bijOn_exp_pi_mul_add_strip 0).symm (invOn_log_sub_div_pi_exp_pi_mul_add_strip 0).symm
   exact hL.comp (bijOn_sub_div_sub_upperHalfPlaneSet hpq)
 
-/-- For `p < q`, the coordinate `w ↦ log ((w - q) / (w - p)) / π` is holomorphic on the upper
-half-plane. -/
+/-- For $`p < q`, the coordinate $`w \mapsto \log ((w - q) / (w - p)) / \pi` is holomorphic on the
+upper half-plane. -/
 theorem differentiableOn_log_sub_div_sub_div_pi {p q : ℝ} (hpq : p < q) :
     DifferentiableOn ℂ (fun w : ℂ => log ((w - q) / (w - p)) / π) upperHalfPlaneSet := by
   intro w hw
@@ -208,8 +212,8 @@ theorem differentiableOn_log_sub_div_sub_div_pi {p q : ℝ} (hpq : p < q) :
     fun_prop (disch := exact sub_ofReal_ne_zero_of_mem_upperHalfPlaneSet hw p)
   exact ((hd.clog (mem_slitPlane_iff.mpr (.inr hm.ne'))).div_const _).differentiableWithinAt
 
-/-- For `p < q`, the coordinate `w ↦ log ((w - q) / (w - p)) / π` tends to the negative end of the
-strip at the real point `q`. -/
+/-- For $`p < q`, the coordinate $`w \mapsto \log ((w - q) / (w - p)) / \pi` tends to the negative
+end of the strip at the real point {lean}`q`. -/
 theorem tendsto_log_sub_div_sub_div_pi_comap_re_atBot {p q : ℝ} (hpq : p < q) :
     Tendsto (fun w : ℂ => log ((w - q) / (w - p)) / π) (𝓝[upperHalfPlaneSet] q)
       (comap re atBot ⊓ 𝓟 {z : ℂ | z.im ∈ Ioo 0 1}) := by
@@ -228,8 +232,8 @@ theorem tendsto_log_sub_div_sub_div_pi_comap_re_atBot {p q : ℝ} (hpq : p < q) 
   simpa [comp_def, div_ofReal_re, log_re] using
     (Real.tendsto_log_nhdsGT_zero.comp hnorm).atBot_div_const Real.pi_pos
 
-/-- For `p < q`, the coordinate `w ↦ log ((w - q) / (w - p)) / π` tends to the positive end of the
-strip at the real point `p`. -/
+/-- For $`p < q`, the coordinate $`w \mapsto \log ((w - q) / (w - p)) / \pi` tends to the positive
+end of the strip at the real point {lean}`p`. -/
 theorem tendsto_log_sub_div_sub_div_pi_comap_re_atTop {p q : ℝ} (hpq : p < q) :
     Tendsto (fun w : ℂ => log ((w - q) / (w - p)) / π) (𝓝[upperHalfPlaneSet] p)
       (comap re atTop ⊓ 𝓟 {z : ℂ | z.im ∈ Ioo 0 1}) := by
@@ -249,9 +253,9 @@ theorem tendsto_log_sub_div_sub_div_pi_comap_re_atTop {p q : ℝ} (hpq : p < q) 
   simpa [comp_def, div_ofReal_re, log_re] using
     (Real.tendsto_log_atTop.comp hnorm).atTop_div_const Real.pi_pos
 
-/-- For `p < q` and a real point `r` outside `[p, q]`, the coordinate
-`w ↦ log ((w - q) / (w - p)) / π` tends to the point `log ((r - q) / (r - p)) / π` of the lower
-boundary line of the strip at `r`. -/
+/-- For $`p < q` and a real point {lean}`r` outside $`[p, q]`, the coordinate
+$`w \mapsto \log ((w - q) / (w - p)) / \pi` tends to the point {lean}`log ((r - q) / (r - p)) / π`
+of the lower boundary line of the strip at {lean}`r`. -/
 theorem tendsto_log_sub_div_sub_div_pi_of_notMem_Icc {p q r : ℝ} (hpq : p < q)
     (hr : r ∉ Icc p q) :
     Tendsto (fun w : ℂ => log ((w - q) / (w - p)) / π) (𝓝[upperHalfPlaneSet] r)

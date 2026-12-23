@@ -7,30 +7,38 @@ module
 
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Vertex.Stabilizer
 import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite vertex cycles are vertex orbits
 
-Let `σ` pair the sides of a convex hyperbolic polygon `P`, and let `Γ` contain its side-pairing
-maps, with distinct translates of the interior disjoint. Two finite vertices of `P` are
-`Γ`-equivalent exactly when their indices lie in the same vertex cycle. More precisely, every
-transformation identifying two finite vertices is one of the partial cycle products met during
+Let $`\sigma` pair the sides of a convex hyperbolic polygon $`P`, and let $`\Gamma` contain its
+side-pairing maps, with distinct translates of the interior disjoint. Two finite vertices of $`P`
+are $`\Gamma`-equivalent exactly when their indices lie in the same vertex cycle. More precisely,
+every transformation identifying two finite vertices is one of the partial cycle products met during
 one full turn about the first vertex.
 
 Together with the vertex stabilizer theorem, this identifies the finite vertex cycles and their
-cycle orders with the corresponding orbits and stabilizer orders in the coarse quotient. It does
-not assert that every elliptic orbit meets a vertex: a self-paired side can also have an elliptic
-midpoint. `FiniteVertexCycle` is the type of finite vertex cycles, counted vertex by vertex in
-`natCard_finiteVertexCycle_eq_sum`, an instance of `natCard_vertexCycle_eq_sum` for the vertex
-cycles through any cycle-invariant set of vertices, and `EllipticVertexCycle` restricts the finite
-cycles to those with nonidentity cycle transformation. Neither discreteness nor local finiteness
-is needed for the finite vertex result.
+cycle orders with the corresponding orbits and stabilizer orders in the coarse quotient. It does not
+assert that every elliptic orbit meets a vertex: a self-paired side can also have an elliptic
+midpoint.
+{forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.FiniteVertexCycle)}`FiniteVertexCycle`
+is the type of finite vertex cycles, counted vertex by vertex in
+{forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.natCard_finiteVertexCycle_eq_sum)}`natCard_finiteVertexCycle_eq_sum`,
+an instance of
+{forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.natCard_vertexCycle_eq_sum)}`natCard_vertexCycle_eq_sum`
+for the vertex cycles through any cycle-invariant set of vertices, and
+{forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.EllipticVertexCycle)}`EllipticVertexCycle`
+restricts the finite cycles to those with nonidentity cycle transformation. Neither discreteness nor
+local finiteness is needed for the finite vertex result.
 
 ## References
 
-* Alan Beardon, *The Geometry of Discrete Groups*, Chapter 9 (vertex cycles of a fundamental
+* Alan Beardon, _The Geometry of Discrete Groups_, Chapter 9 (vertex cycles of a fundamental
   polygon).
-* Svetlana Katok, *Fuchsian Groups*, Chapter 3 (side identifications and elliptic cycles).
+* Svetlana Katok, _Fuchsian Groups_, Chapter 3 (side identifications and elliptic cycles).
 -/
 
 public section
@@ -81,15 +89,15 @@ theorem finiteVertex_quotientMk_eq_quotientMk_iff_sameCycle
   exact ⟨fun ⟨m, hm⟩ ↦ hm ▸ Equiv.Perm.sameCycle_pow_right.2 (.refl _ _),
     Equiv.Perm.SameCycle.exists_nat_pow_eq⟩
 
-/-- The same-cycle quotient of the finite vertices: the finite vertex cycles of `σ`, including
+/-- The same-cycle quotient of the finite vertices: the finite vertex cycles of {name}`σ`, including
 those whose cycle transformation is the identity. It is independent of the ambient subgroup and
 of the fundamental-polygon hypotheses. -/
 abbrev FiniteVertexCycle : Type :=
   Quotient (Setoid.comap Subtype.val (Equiv.Perm.SameCycle.setoid σ.next) :
     Setoid {i : Fin n // (P.vertex i).isLeft})
 
-/-- The number of vertex cycles of `σ` through the vertices satisfying a property `p` constant
-along cycles is the sum, over those vertices, of the inverse lengths of their cycles. -/
+/-- The number of vertex cycles of {name}`σ` through the vertices satisfying a property {lean}`p`
+constant along cycles is the sum, over those vertices, of the inverse lengths of their cycles. -/
 theorem natCard_vertexCycle_eq_sum {K : Type*} [Semifield K] [CharZero K] {p : Fin n → Prop}
     [DecidablePred p] (hp : ∀ {j i}, i ∈ σ.cycle j → (p i ↔ p j)) :
     (Nat.card (Quotient (Setoid.comap Subtype.val (Equiv.Perm.SameCycle.setoid σ.next) :
@@ -114,7 +122,7 @@ abbrev EllipticVertexCycle : Type :=
     Setoid {i : Fin n // (P.vertex i).isLeft ∧ σ.cycleMap i ≠ 1})
 
 /-- Finite vertex cycles correspond bijectively to the coarse quotient orbits meeting a finite
-vertex of `P`. The domain is Mathlib's same-cycle quotient, restricted to finite vertices; the
+vertex of {lean}`P`. The domain is Mathlib's same-cycle quotient, restricted to finite vertices; the
 codomain is the image of those vertices under the ordinary orbit projection. In particular,
 cycles of stabilizer order one are retained, and no assertion about elliptic side midpoints is
 made. -/

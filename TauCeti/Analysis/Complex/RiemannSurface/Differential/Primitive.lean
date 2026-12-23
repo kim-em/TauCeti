@@ -9,44 +9,51 @@ public import TauCeti.Analysis.Complex.RiemannSurface.Differential.Basic
 public import TauCeti.Analysis.Complex.RiemannSurface.LocalNormalForm
 import Mathlib.Analysis.Complex.HasPrimitives
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Local primitives of holomorphic `1`-forms and flat charts
+# Local primitives of holomorphic $`1`-forms and flat charts
 
-A holomorphic `1`-form `ω` on a Riemann surface `X` is locally the differential of a holomorphic
-function: in a chart `z` with `ω = c(z) dz`, a primitive of `c` on a disc is such a function
-(`TauCeti.RiemannSurface.OneForm.HolomorphicAt.exists_mvfderiv_eventuallyEq`, from Mathlib's
-`DifferentiableOn.isExactOn_ball`). Two functions with the same differential near a point differ
-by a constant near that point
-(`TauCeti.RiemannSurface.sub_eventuallyEq_const_of_mvfderiv_eventuallyEq`).
+A holomorphic $`1`-form $`\omega` on a Riemann surface $`X` is locally the differential of a
+holomorphic function: in a chart $`z` with $`\omega = c(z) dz`, a primitive of $`c` on a disc is
+such a function
+({forward}`TauCeti.RiemannSurface.OneForm.HolomorphicAt.exists_mvfderiv_eventuallyEq`, from
+Mathlib's {name}`DifferentiableOn.isExactOn_ball`). Two functions with the same differential near a
+point differ by a constant near that point
+({forward}`TauCeti.RiemannSurface.sub_eventuallyEq_const_of_mvfderiv_eventuallyEq`).
 
-Where `ω` does not vanish, a primitive has nonzero differential, so it is a local coordinate. This
-gives a **flat chart** of `ω`: a chart `e` of the maximal holomorphic atlas with `de = ω` on its
-whole domain, which may be centred at any point and chosen inside any neighbourhood
-(`TauCeti.RiemannSurface.OneForm.HolomorphicAt.exists_mem_maximalAtlas_mvfderiv_eq`). Two flat
-charts of the same `1`-form differ by a translation near each common point
-(`TauCeti.RiemannSurface.OneForm.sub_eventuallyEq_const_of_mvfderiv_eq`). So a nowhere vanishing
-holomorphic `1`-form gives a translation atlas, in which `ω = dz` in every chart; this is the local
-structure behind integrating a holomorphic `1`-form on a surface of genus one.
+Where $`\omega` does not vanish, a primitive has nonzero differential, so it is a local coordinate.
+This gives a *flat chart* of $`\omega`: a chart $`e` of the maximal holomorphic atlas with
+$`de = \omega` on its whole domain, which may be centred at any point and chosen inside any
+neighbourhood
+({forward}`TauCeti.RiemannSurface.OneForm.HolomorphicAt.exists_mem_maximalAtlas_mvfderiv_eq`). Two
+flat charts of the same $`1`-form differ by a translation near each common point
+({forward}`TauCeti.RiemannSurface.OneForm.sub_eventuallyEq_const_of_mvfderiv_eq`). So a nowhere
+vanishing holomorphic $`1`-form gives a translation atlas, in which $`\omega = dz` in every chart;
+this is the local structure behind integrating a holomorphic $`1`-form on a surface of genus one.
 
 ## Main results
 
-* `TauCeti.RiemannSurface.OneForm.HolomorphicAt.exists_mvfderiv_eventuallyEq`: local primitives.
-* `TauCeti.RiemannSurface.sub_eventuallyEq_const_of_mvfderiv_eventuallyEq`: primitives are unique
-  up to a locally constant function.
-* `TauCeti.RiemannSurface.OneForm.HolomorphicAt.exists_mem_maximalAtlas_mvfderiv_eq`: flat charts.
-* `TauCeti.RiemannSurface.OneForm.exists_pos_forall_exists_mem_maximalAtlas_ball_subset_target`:
+* {forward}`TauCeti.RiemannSurface.OneForm.HolomorphicAt.exists_mvfderiv_eventuallyEq`: local
+  primitives.
+* {forward}`TauCeti.RiemannSurface.sub_eventuallyEq_const_of_mvfderiv_eventuallyEq`: primitives are
+  unique up to a locally constant function.
+* {forward}`TauCeti.RiemannSurface.OneForm.HolomorphicAt.exists_mem_maximalAtlas_mvfderiv_eq`: flat
+  charts.
+* {forward}`TauCeti.RiemannSurface.OneForm.exists_pos_forall_exists_mem_maximalAtlas_ball_subset_target`:
   flat charts of uniform size on a compact surface.
-* `TauCeti.RiemannSurface.OneForm.sub_eventuallyEq_const_of_mvfderiv_eq`: flat charts of one
-  `1`-form differ locally by translations.
+* {forward}`TauCeti.RiemannSurface.OneForm.sub_eventuallyEq_const_of_mvfderiv_eq`: flat charts of
+  one $`1`-form differ locally by translations.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
   §10 (local primitives of closed differential forms).
-* Rick Miranda, *Algebraic Curves and Riemann Surfaces*, Graduate Studies in Mathematics 5,
+* Rick Miranda, _Algebraic Curves and Riemann Surfaces_, Graduate Studies in Mathematics 5,
   American Mathematical Society, 1995, Chapter VIII §1 (local primitives of holomorphic
-  `1`-forms and the Abel–Jacobi map).
+  $`1`-forms and the Abel–Jacobi map).
 -/
 
 public noncomputable section
@@ -59,8 +66,8 @@ namespace TauCeti.RiemannSurface
 
 variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(ℂ) 1 X]
 
-/-- **Primitives are locally unique up to a constant.** Two functions holomorphic near `y` with the
-same differential near `y` differ by a constant near `y`. -/
+/-- *Primitives are locally unique up to a constant.* Two functions holomorphic near {lean}`y` with
+the same differential near {lean}`y` differ by a constant near {lean}`y`. -/
 theorem sub_eventuallyEq_const_of_mvfderiv_eventuallyEq {f g : X → ℂ} {y : X}
     (hf : ∀ᶠ z in 𝓝 y, MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) f z)
     (hg : ∀ᶠ z in 𝓝 y, MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) g z)
@@ -110,8 +117,8 @@ namespace OneForm
 
 variable {ω : OneForm X} {x : X}
 
-/-- **Local primitives.** A `1`-form holomorphic at `x` is, near `x`, the differential of a
-function holomorphic near `x`. -/
+/-- *Local primitives.* A $`1`-form holomorphic at {lean}`x` is, near {lean}`x`, the differential of
+a function holomorphic near {lean}`x`. -/
 theorem HolomorphicAt.exists_mvfderiv_eventuallyEq (hω : ω.HolomorphicAt x) :
     ∃ f : X → ℂ, (∀ᶠ y in 𝓝 x, MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) f y) ∧
       ∀ᶠ y in 𝓝 x, mvfderiv 𝓘(ℂ) f y = ω y := by
@@ -139,9 +146,9 @@ theorem HolomorphicAt.exists_mvfderiv_eventuallyEq (hω : ω.HolomorphicAt x) :
     rw [mvfderiv_eq_deriv_smul hc hy.1, ← (coeff_eq_iff ω hc hy.1).1 rfl, comp_assoc,
       hrep.deriv_eq, (hG _ hy.2).deriv]
 
-/-- **Flat charts.** If a `1`-form `ω` is holomorphic and nonzero at `x`, there is a chart `e` of
-the maximal holomorphic atlas, centred at `x` and with domain inside any prescribed neighbourhood
-of `x`, in which `ω = de` on the whole domain of `e`. -/
+/-- *Flat charts.* If a $`1`-form {lean}`ω` is holomorphic and nonzero at {lean}`x`, there is a
+chart $`e` of the maximal holomorphic atlas, centred at {lean}`x` and with domain inside any
+prescribed neighbourhood of {lean}`x`, in which $`\omega = de` on the whole domain of $`e`. -/
 theorem HolomorphicAt.exists_mem_maximalAtlas_mvfderiv_eq (hω : ω.HolomorphicAt x)
     (hx : ω x ≠ 0) {W : Set X} (hW : W ∈ 𝓝 x) :
     ∃ e : OpenPartialHomeomorph X ℂ, e ∈ maximalAtlas 𝓘(ℂ) 1 X ∧ x ∈ e.source ∧ e x = 0 ∧
@@ -168,10 +175,10 @@ theorem HolomorphicAt.exists_mem_maximalAtlas_mvfderiv_eq (hω : ω.HolomorphicA
     rw [← sub_eq_add_neg, hpow z hz]
   rw [← Filter.EventuallyEq.mvfderiv_eq heq, TauCeti.mvfderiv_add_const, (hU y (hsub hy).2).2]
 
-/-- **Flat charts of uniform size.** On a compact Riemann surface, a nowhere vanishing holomorphic
-`1`-form `ω` has flat charts of a uniform size: there is `r > 0` such that every point `x` lies in
-the domain of a chart `e` of the maximal atlas with `de = ω` on its domain, whose image contains
-the disc of radius `r` about `e x`. -/
+/-- *Flat charts of uniform size.* On a compact Riemann surface, a nowhere vanishing holomorphic
+$`1`-form {lean}`ω` has flat charts of a uniform size: there is $`r > 0` such that every point $`x`
+lies in the domain of a chart $`e` of the maximal atlas with $`de = \omega` on its domain, whose
+image contains the disc of radius $`r` about $`e(x)`. -/
 theorem exists_pos_forall_exists_mem_maximalAtlas_ball_subset_target [CompactSpace X]
     (hω : ∀ x, ω.HolomorphicAt x) (hω₀ : ∀ x, ω x ≠ 0) :
     ∃ r > 0, ∀ x, ∃ e : OpenPartialHomeomorph X ℂ, e ∈ maximalAtlas 𝓘(ℂ) 1 X ∧ x ∈ e.source ∧
@@ -201,8 +208,8 @@ theorem exists_pos_forall_exists_mem_maximalAtlas_ball_subset_target [CompactSpa
   rw [Metric.mem_ball, dist_eq_norm] at hz
   linarith [norm_le_norm_sub_add z (e i x), hrt i hit]
 
-/-- **Flat charts differ by translations.** Two charts with `ω = de` and `ω = de'` on their
-domains differ by a constant near each common point of their domains. -/
+/-- *Flat charts differ by translations.* Two charts with $`\omega = de` and $`\omega = de'` on
+their domains differ by a constant near each common point of their domains. -/
 theorem sub_eventuallyEq_const_of_mvfderiv_eq {e e' : OpenPartialHomeomorph X ℂ}
     (he : e ∈ maximalAtlas 𝓘(ℂ) 1 X) (he' : e' ∈ maximalAtlas 𝓘(ℂ) 1 X)
     (hω : ∀ y ∈ e.source, mvfderiv 𝓘(ℂ) e y = ω y)

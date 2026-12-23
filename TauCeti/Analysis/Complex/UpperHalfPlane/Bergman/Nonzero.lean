@@ -10,43 +10,49 @@ import Mathlib.Analysis.Calculus.FDeriv.Pow
 import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
 import TauCeti.Analysis.Complex.UpperHalfPlane.Cayley
 import TauCeti.Analysis.Distribution.SchwartzSpace.SingularWeight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonvanishing of the weighted Bergman spaces of the upper half-plane
 
-For `α > -1` the weighted Bergman space of the upper half-plane for the measure `y ^ α dx dy`
-(`TauCeti.upperHalfPlaneWeightedMeasure α`), with values in any nontrivial complex normed space,
-is nonzero: for every natural number `m` with `α + 2 < 2 m`, the function `z ↦ (z + i) ^ (-m)`,
-holomorphic on the upper half-plane, is square integrable for `y ^ α dx dy`.
+For $`\alpha > -1` the weighted Bergman space of the upper half-plane for the measure
+$`y^{\alpha} dx dy` ({forward_lean}`TauCeti.upperHalfPlaneWeightedMeasure α`), with values in any
+nontrivial complex normed space, is nonzero: for every natural number $`m` with $`\alpha + 2 < 2 m`,
+the function $`z \mapsto (z + i)^{-m}`, holomorphic on the upper half-plane, is square integrable
+for $`y^{\alpha} dx dy`.
 
-With `z = x + i y` and `b = y + 1 ≥ 1` one has `|z + i| ^ 2 = x ^ 2 + b ^ 2`, and for `0 ≤ r ≤ 2 m`
+With $`z = x + i y` and $`b = y + 1 \ge 1` one has $`|z + i|^2 = x^2 + b^2`, and for
+$`0 \le r \le 2 m`
 
-`(x ^ 2 + b ^ 2) ^ (-m) ≤ (1 + x ^ 2) ^ (-r / 2) · b ^ (-(2 m - r))`,
+$`(x^2 + b^2)^{-m} \le (1 + x^2)^{-r / 2} \cdot b^{-(2 m - r)}`,
 
-a product of a function of `x` and a function of `y`. Taking `r = (2 m - α) / 2`, the first factor
-is integrable on `ℝ` because `r > 1`, and `y ^ α (1 + y) ^ (-(2 m - r))` is integrable on `(0, ∞)`
-because `α > -1` and `2 m - r = (2 m + α) / 2 > α + 1`.
+a product of a function of $`x` and a function of $`y`. Taking $`r = (2 m - \alpha) / 2`, the first
+factor is integrable on $`\mathbb{R}` because $`r > 1`, and $`y^{\alpha} (1 + y)^{-(2 m - r)}` is
+integrable on $`(0, \infty)` because $`\alpha > -1` and
+$`2 m - r = (2 m + \alpha) / 2 > \alpha + 1`.
 
-For the holomorphic discrete series of `SL(2, ℝ)` of weight `n` on `y ^ (n - 2) dx dy`, this gives
-the nonvanishing of the representation space for `n ≥ 2`
-(`TauCeti.weightedBergmanSpace_upperHalfPlaneWeightedMeasure_natCast_sub_two_ne_bot`); there
-`(z + i) ^ (-n)` is square integrable by
-`TauCeti.memLp_add_I_pow_inv_upperHalfPlaneWeightedMeasure` with `m = n`.
+For the holomorphic discrete series of $`\operatorname{SL}(2, \mathbb{R})` of weight $`n` on
+$`y^{n - 2} dx dy`, this gives the nonvanishing of the representation space for $`n \ge 2`
+({forward}`TauCeti.weightedBergmanSpace_upperHalfPlaneWeightedMeasure_natCast_sub_two_ne_bot`);
+there $`(z + i)^{-n}` is square integrable by
+{forward}`TauCeti.memLp_add_I_pow_inv_upperHalfPlaneWeightedMeasure` with $`m = n`.
 
 ## Main results
 
-* `TauCeti.enorm_add_I_pow_inv_sq`: `‖(z + i) ^ (-m)‖ₑ ^ 2 = (x ^ 2 + (y + 1) ^ 2) ^ (-m)`.
-* `TauCeti.memLp_add_I_pow_inv_upperHalfPlaneWeightedMeasure`: `(z + i) ^ (-m)` lies in
-  `L²(y ^ α dx dy)` when `-1 < α` and `α + 2 < 2 m`.
-* `TauCeti.weightedBergmanSpace_upperHalfPlaneWeightedMeasure_ne_bot`: the weighted Bergman space
-  of `y ^ α dx dy` is nonzero for `α > -1`.
-* `TauCeti.weightedBergmanSpace_upperHalfPlaneWeightedMeasure_natCast_sub_two_ne_bot`: the space
-  `A²_n` of `y ^ (n - 2) dx dy` is nonzero for `n ≥ 2`.
+* {forward}`TauCeti.enorm_add_I_pow_inv_sq`: $`\|(z + i)^{-m}\|_e^2 = (x^2 + (y + 1)^2)^{-m}`.
+* {forward}`TauCeti.memLp_add_I_pow_inv_upperHalfPlaneWeightedMeasure`: $`(z + i)^{-m}` lies in
+  $`L^2(y^{\alpha} dx dy)` when $`-1 < \alpha` and $`\alpha + 2 < 2 m`.
+* {forward}`TauCeti.weightedBergmanSpace_upperHalfPlaneWeightedMeasure_ne_bot`: the weighted Bergman
+  space of $`y^{\alpha} dx dy` is nonzero for $`\alpha > -1`.
+* {forward}`TauCeti.weightedBergmanSpace_upperHalfPlaneWeightedMeasure_natCast_sub_two_ne_bot`: the
+  space $`A^2_n` of $`y^{n - 2} dx dy` is nonzero for $`n \ge 2`.
 
 ## References
 
-* Goodman–de la Harpe–Jones, *Coxeter Graphs and Towers of Algebras*, §3.3, pp. 142–148
-  (the holomorphic discrete series of `PSL₂(ℝ)` on weighted Bergman spaces).
+* Goodman–de la Harpe–Jones, _Coxeter Graphs and Towers of Algebras_, §3.3, pp. 142–148 (the
+  holomorphic discrete series of $`\operatorname{PSL}_2(\mathbb{R})` on weighted Bergman spaces).
 -/
 
 public noncomputable section
@@ -56,8 +62,8 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- The product bound `(x ^ 2 + b ^ 2) ^ (-m) ≤ (1 + x ^ 2) ^ (-r / 2) · b ^ (-(2 m - r))` for
-`b ≥ 1` and `0 ≤ r ≤ 2 m`. -/
+/-- The product bound $`(x^2 + b^2)^{-m} \le (1 + x^2)^{-r / 2} \cdot b^{-(2 m - r)}` for
+$`b \ge 1` and $`0 \le r \le 2 m`. -/
 private theorem sq_add_sq_pow_inv_le {x b r : ℝ} {m : ℕ} (hb : 1 ≤ b) (hr0 : 0 ≤ r)
     (hrm : r ≤ 2 * m) :
     ((x ^ 2 + b ^ 2) ^ m)⁻¹ ≤ (1 + x ^ 2) ^ (-r / 2) * b ^ (-(2 * m - r)) := by
@@ -77,7 +83,7 @@ private theorem sq_add_sq_pow_inv_le {x b r : ℝ} {m : ℕ} (hb : 1 ≤ b) (hr0
   exact mul_le_mul (Real.rpow_le_rpow_of_nonpos h1 hle1 (by linarith))
     (Real.rpow_le_rpow_of_nonpos hb2 hle2 (by linarith)) (by positivity) (by positivity)
 
-/-- The integrand `‖(z + i) ^ (-m)‖ ^ 2 = (x ^ 2 + (y + 1) ^ 2) ^ (-m)`, for `z = x + i y`, as an
+/-- The integrand $`\|(z + i)^{-m}\|^2 = (x^2 + (y + 1)^2)^{-m}`, for $`z = x + i y`, as an
 extended nonnegative real. -/
 theorem enorm_add_I_pow_inv_sq (z : ℂ) (m : ℕ) :
     ‖((z + I) ^ m)⁻¹‖ₑ ^ 2 = ENNReal.ofReal ((z.re ^ 2 + (z.im + 1) ^ 2) ^ m)⁻¹ := by
@@ -89,8 +95,8 @@ theorem enorm_add_I_pow_inv_sq (z : ℂ) (m : ℕ) :
     ring
   rw [← hnorm, ENNReal.ofReal_pow (norm_nonneg _), ofReal_norm]
 
-/-- The function `(z + i) ^ (-m)` is square integrable on the upper half-plane for the measure
-`y ^ α dx dy` when `-1 < α` and `α + 2 < 2 m`. -/
+/-- The function $`(z + i)^{-m}` is square integrable on the upper half-plane for the measure
+$`y^{\alpha} dx dy` when $`-1 < \alpha` and $`\alpha + 2 < 2 m`. -/
 theorem memLp_add_I_pow_inv_upperHalfPlaneWeightedMeasure {α : ℝ} (hα : -1 < α) {m : ℕ}
     (hm : α + 2 < 2 * m) :
     MemLp (fun z : ℂ ↦ ((z + I) ^ m)⁻¹) 2 (upperHalfPlaneWeightedMeasure α) := by
@@ -142,10 +148,11 @@ theorem memLp_add_I_pow_inv_upperHalfPlaneWeightedMeasure {α : ℝ} (hα : -1 <
 
 variable (F : Type*) [NormedAddCommGroup F] [NormedSpace ℂ F] [Nontrivial F]
 
-/-- **The weighted Bergman space of `y ^ α dx dy` on the upper half-plane is nonzero** for
-`α > -1` and every nontrivial complex normed space `F` of values, since `(z + i) ^ (-m)` is square
-integrable for `m` with `α + 2 < 2 m` (`memLp_add_I_pow_inv_upperHalfPlaneWeightedMeasure`), and
-so is `z ↦ (z + i) ^ (-m) • v` for a nonzero `v : F`. -/
+/-- *The weighted Bergman space of $`y^{\alpha} dx dy` on the upper half-plane is nonzero* for
+$`\alpha > -1` and every nontrivial complex normed space {lean}`F` of values, since $`(z + i)^{-m}`
+is square integrable for $`m` with $`\alpha + 2 < 2 m`
+({name}`memLp_add_I_pow_inv_upperHalfPlaneWeightedMeasure`), and so is
+$`z \mapsto (z + i)^{-m} \cdot v` for a nonzero $`v : F`. -/
 theorem weightedBergmanSpace_upperHalfPlaneWeightedMeasure_ne_bot {α : ℝ} (hα : -1 < α) :
     weightedBergmanSpace F upperHalfPlaneOpens (upperHalfPlaneWeightedMeasure α) ≠ ⊥ := by
   obtain ⟨m, hm⟩ := exists_nat_gt ((α + 2) / 2)
@@ -167,9 +174,9 @@ theorem weightedBergmanSpace_upperHalfPlaneWeightedMeasure_ne_bot {α : ℝ} (h�
   have h2 : (I + I) ^ m ≠ 0 := pow_ne_zero m (by simp [← two_mul, I_ne_zero])
   exact smul_ne_zero (inv_ne_zero h2) hv h.symm
 
-/-- **The holomorphic discrete series space `A²_n` is nonzero for `n ≥ 2`**: the weighted Bergman
-space of `y ^ (n - 2) dx dy` on the upper half-plane, with values in a nontrivial complex normed
-space `F`, is not `⊥`. -/
+/-- *The holomorphic discrete series space $`A^2_n` is nonzero for $`n \ge 2`*: the weighted Bergman
+space of $`y^{n - 2} dx dy` on the upper half-plane, with values in a nontrivial complex normed
+space {lean}`F`, is not {lean}`(⊥ : Submodule ℂ (ℂ → F))`. -/
 theorem weightedBergmanSpace_upperHalfPlaneWeightedMeasure_natCast_sub_two_ne_bot {n : ℕ}
     (hn : 2 ≤ n) :
     weightedBergmanSpace F upperHalfPlaneOpens (upperHalfPlaneWeightedMeasure ((n : ℝ) - 2)) ≠

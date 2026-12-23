@@ -11,6 +11,9 @@ public import TauCeti.Analysis.Complex.RiemannSurface.Differential.Sheaf
 public import TauCeti.Analysis.Complex.RiemannSurface.Divisor.Meromorphic
 import TauCeti.Analysis.Complex.RiemannSurface.Differential.Twist
 import TauCeti.Analysis.Complex.RiemannSurface.Divisor.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-dimensionality of holomorphic differentials
@@ -19,21 +22,23 @@ The holomorphic differentials on a compact connected Riemann surface form a fini
 complex vector space. This is the space of global sections of the holomorphic cotangent sheaf,
 whose dimension is compared with the genus by Serre duality.
 
-If there is a nonzero holomorphic differential `ω`, division by `ω` embeds this space into
-meromorphic functions with poles bounded by `div ω`. These are precisely the image of the
-finite-dimensional divisor-section space `𝒪_(div ω)(X)`. Unique continuation ensures that
-`ω` has finite order everywhere. If there is no nonzero differential, the conclusion is
-immediate. No existence of a nonzero differential or meromorphic map is assumed.
+If there is a nonzero holomorphic differential $`\omega`, division by $`\omega` embeds this space
+into meromorphic functions with poles bounded by $`\operatorname{div}(\omega)`. These are precisely
+the image of the finite-dimensional divisor-section space
+$`\mathcal{O}_{\operatorname{div}(\omega)}(X)`. Unique continuation ensures that $`\omega` has
+finite order everywhere. If there is no nonzero differential, the conclusion is immediate. No
+existence of a nonzero differential or meromorphic map is assumed.
 
-More generally, the global sections of the sheaf `Ω_D` of meromorphic differentials with divisor
-at least `-D` form a finite-dimensional space for every divisor `D`
-(`TauCeti.RiemannSurface.finiteDimensional_differentialSheaf_globalSections`). A nonzero global
-section `θ` has finite order everywhere by unique continuation, and `Ω_D ≅ 𝒪_(D + div θ)`
-(`TauCeti.RiemannSurface.differentialSheafIsoDivisorSheafAdd`) reduces to divisor sections.
+More generally, the global sections of the sheaf $`\Omega_D` of meromorphic differentials with
+divisor at least $`-D` form a finite-dimensional space for every divisor $`D`
+({forward}`TauCeti.RiemannSurface.finiteDimensional_differentialSheaf_globalSections`). A nonzero
+global section $`\theta` has finite order everywhere by unique continuation, and
+$`\Omega_D \cong \mathcal{O}_{D + \operatorname{div}(\theta)}`
+({name}`TauCeti.RiemannSurface.differentialSheafIsoDivisorSheafAdd`) reduces to divisor sections.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, §§16–17, for divisor section spaces and
+* O. Forster, _Lectures on Riemann Surfaces_, §§16–17, for divisor section spaces and
   holomorphic differentials.
 -/
 
@@ -81,8 +86,8 @@ theorem ratioLinearMap_injective (ω : OneForm X) (hω : ∀ x, ω.MeromorphicAt
   rw [← ratioLinearMap_apply, hzero, AddValuation.map_zero, WithTop.top_add] at ho
   exact ho.symm
 
-/-- The quotient of a holomorphic differential by `ω` lies in the image of the divisor-section
-space with pole bound `div ω`. -/
+/-- The quotient of a holomorphic differential by {lean}`ω` lies in the image of the divisor-section
+space with pole bound $`\operatorname{div}(\omega)`. -/
 theorem ratioLinearMap_mem_range_toMeromorphic [CompactSpace X] (ω : OneForm X)
     (hω : ∀ x, ω.MeromorphicAt x) (hω₀ : ∀ x, ω.order x ≠ ⊤)
     (η : holomorphicOneForms X) :
@@ -126,10 +131,11 @@ instance finiteDimensional_holomorphicOneForms [CompactSpace X] :
       (OneForm.meromorphicAt_of_mem_holomorphicOneForms ω.property)
       (hω₀ (Classical.arbitrary X)) (congrArg Subtype.val heq)
 
-/-- **Finite-dimensionality of `H⁰(X, Ω_D)`.** On a compact connected Riemann surface the global
-sections of `Ω_D` form a finite-dimensional complex vector space, for every divisor `D`. No
-nonzero meromorphic `1`-form is assumed to exist: if there is a nonzero section `θ`, it serves as
-the `1`-form in `Ω_D ≅ 𝒪_(D + div θ)`. -/
+/-- *Finite-dimensionality of $`H^0(X, \Omega_D)`.* On a compact connected Riemann surface the
+global sections of $`\Omega_D` form a finite-dimensional complex vector space, for every divisor
+{lean}`D`. No nonzero meromorphic $`1`-form is assumed to exist: if there is a nonzero section
+$`\theta`, it serves as the $`1`-form in
+$`\Omega_D \cong \mathcal{O}_{D + \operatorname{div}(\theta)}`. -/
 instance finiteDimensional_differentialSheaf_globalSections [CompactSpace X]
     (D : AlgebraicGeometry.WeilDivisor X) :
     FiniteDimensional ℂ ((differentialSheaf D).obj.obj (Opposite.op ⊤)) := by

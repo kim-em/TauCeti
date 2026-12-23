@@ -12,72 +12,83 @@ import TauCeti.Algebra.Field.Basic
 import TauCeti.Analysis.Complex.Basic
 import TauCeti.Analysis.Complex.UpperHalfPlane.Manifold
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Cotangent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lattice series and row sums on the upper-half-plane period lattice
 
-This file records the Weierstrass functions `℘(x; ℤ z + ℤ)`, `℘'(x; ℤ z + ℤ)`, `ζ(x; ℤ z + ℤ)`,
-and the quasi-periods `η(l; ℤ z + ℤ)` of `UpperHalfPlane.periodPair` in the coordinates of modular
-forms:
+This file records the Weierstrass functions $`\wp(x; \mathbb{Z} z + \mathbb{Z})`,
+$`\wp'(x; \mathbb{Z} z + \mathbb{Z})`, $`\zeta(x; \mathbb{Z} z + \mathbb{Z})`, and the quasi-periods
+$`\eta(l; \mathbb{Z} z + \mathbb{Z})` of {name}`UpperHalfPlane.periodPair` in the coordinates of
+modular forms:
 
-* as series over integer pairs `y`,
-  `℘(x; ℤ z + ℤ) = ∑_y ((x - (y₀ z + y₁))⁻² - (y₀ z + y₁)⁻²)`,
-  `℘'(x; ℤ z + ℤ) = ∑_y -2 / (x - (y₀ z + y₁))³`, and
-  `ζ(x; ℤ z + ℤ) = ∑_y (1 / (x - (y₀ z + y₁)) + 1 / (y₀ z + y₁) + x / (y₀ z + y₁)²)`;
-* under `γ ∈ SL(2, ℤ)` the lattice of `γ z` is `(c z + d)⁻¹ (ℤ z + ℤ)`, giving the modular
-  transformation laws `℘(x / (c z + d); ℤ γz + ℤ) = (c z + d)² ℘(x; ℤ z + ℤ)`,
-  `ζ(x / (c z + d); ℤ γz + ℤ) = (c z + d) ζ(x; ℤ z + ℤ)`, and
-  `η(l / (c z + d); ℤ γz + ℤ) = (c z + d) η(l; ℤ z + ℤ)`;
-* summing first along the rows `y₀ = m`,
-  `℘(x; ℤ z + ℤ) = ∑_m (P(x - m z) - P(m z))` with `P(w) = ∑_n (w + n)⁻²`
-  (`TauCeti.UpperHalfPlane.rowSum`), and `P(w)` decays like `e^(-2π |Im w|)` as `|Im w| → ∞`
-  (`TauCeti.UpperHalfPlane.norm_rowSum_le`,
-  `TauCeti.UpperHalfPlane.norm_rowSum_le_of_le_abs_im`);
-* in exponential form, `P(w) = (2π i)² e / (1 - e)²` and
-  `∑_n (w + n)⁻³ = -(2π i)³ e (1 + e) / (2 (1 - e)³)` with `e = e^(2π i w)`, for every `w ∉ ℤ`;
-  similarly `℘'(x; ℤ z + ℤ) = ∑_m -2 ∑_n (x - m z + n)⁻³`. Summed along the rows, these
-  exponential forms are the series of the Tate coordinates;
-* for `ζ`, summing along the rows `y₀ = m` gives a series of cotangents,
-  `ζ(x; ℤ z + ℤ) = ∑_m (π cot (π (x - m z)) + π cot (π m z) + x P(m z))` for `x ∉ ℤ z + ℤ`, and
-  the lattice series of `ζ` at a division point `(b₀ z + b₁) / M` converges locally uniformly in
-  `z`, so these division values are holomorphic on `ℍ`.
+* as series over integer pairs $`y`,
+  $`\wp(x; \mathbb{Z} z + \mathbb{Z}) = \sum_y \left((x - (y_0 z + y_1))^{-2} - (y_0 z + y_1)^{-2}\right)`,
+  $`\wp'(x; \mathbb{Z} z + \mathbb{Z}) = \sum_y -2 / (x - (y_0 z + y_1))^3`, and
+  $`\zeta(x; \mathbb{Z} z + \mathbb{Z}) = \sum_y \left(1 / (x - (y_0 z + y_1)) + 1 / (y_0 z + y_1) + x / (y_0 z + y_1)^2\right)`;
+* under $`\gamma \in \operatorname{SL}(2, \mathbb{Z})` the lattice of $`\gamma z` is
+  $`(c z + d)^{-1} (\mathbb{Z} z + \mathbb{Z})`, giving the modular transformation laws
+  $`\wp(x / (c z + d); \mathbb{Z} \gamma z + \mathbb{Z}) = (c z + d)^2 \wp(x; \mathbb{Z} z + \mathbb{Z})`,
+  $`\zeta(x / (c z + d); \mathbb{Z} \gamma z + \mathbb{Z}) = (c z + d) \zeta(x; \mathbb{Z} z + \mathbb{Z})`,
+  and
+  $`\eta(l / (c z + d); \mathbb{Z} \gamma z + \mathbb{Z}) = (c z + d) \eta(l; \mathbb{Z} z + \mathbb{Z})`;
+* summing first along the rows $`y_0 = m`,
+  $`\wp(x; \mathbb{Z} z + \mathbb{Z}) = \sum_m (P(x - m z) - P(m z))` with
+  $`P(w) = \sum_n (w + n)^{-2}` ({forward}`TauCeti.UpperHalfPlane.rowSum`), and $`P(w)` decays like
+  $`e^{-2\pi |\operatorname{Im} w|}` as $`|\operatorname{Im} w| \to \infty`
+  ({forward}`TauCeti.UpperHalfPlane.norm_rowSum_le`,
+  {forward}`TauCeti.UpperHalfPlane.norm_rowSum_le_of_le_abs_im`);
+* in exponential form, $`P(w) = (2\pi i)^2 e / (1 - e)^2` and
+  $`\sum_n (w + n)^{-3} = -(2\pi i)^3 e (1 + e) / (2 (1 - e)^3)` with $`e = e^{2\pi i w}`, for every
+  $`w \notin \mathbb{Z}`; similarly
+  $`\wp'(x; \mathbb{Z} z + \mathbb{Z}) = \sum_m -2 \sum_n (x - m z + n)^{-3}`. Summed along the
+  rows, these exponential forms are the series of the Tate coordinates;
+* for $`\zeta`, summing along the rows $`y_0 = m` gives a series of cotangents,
+  $`\zeta(x; \mathbb{Z} z + \mathbb{Z}) = \sum_m \left(\pi \cot(\pi (x - m z)) + \pi \cot(\pi m z) + x P(m z)\right)`
+  for $`x \notin \mathbb{Z} z + \mathbb{Z}`, and the lattice series of $`\zeta` at a division point
+  $`(b_0 z + b_1) / M` converges locally uniformly in $`z`, so these division values are holomorphic
+  on $`\mathbb{H}`.
 
-These are the inputs that make the values of `℘` at the `N`-division points of `ℤ z + ℤ`
-weight-two modular forms of level `Γ(N)`, and supply the inputs for weight one (division values of
-`ζ` corrected by quasi-periods).
+These are the inputs that make the values of {forward_lean}`℘` at the $`N`-division points of
+$`\mathbb{Z} z + \mathbb{Z}` weight-two modular forms of level $`\Gamma(N)`, and supply the inputs
+for weight one (division values of $`\zeta` corrected by quasi-periods).
 
 ## Main definitions
 
-* `TauCeti.UpperHalfPlane.rowSum`: a row `∑_n (w + n)⁻²` of the lattice series.
+* {forward}`TauCeti.UpperHalfPlane.rowSum`: a row $`\sum_n (w + n)^{-2}` of the lattice series.
 
 ## Main results
 
-* `UpperHalfPlane.hasSum_weierstrassP_periodPair`,
-  `UpperHalfPlane.hasSum_derivWeierstrassP_periodPair`,
-  `UpperHalfPlane.hasSum_weierstrassZeta_periodPair`: the series of `℘`, `℘'`, and `ζ` over integer
-  pairs.
-* `UpperHalfPlane.weierstrassP_periodPair_smul`,
-  `UpperHalfPlane.weierstrassZeta_periodPair_smul`,
-  `UpperHalfPlane.quasiPeriod_periodPair_smul`: the modular transformation laws of `℘`, `ζ`, and the
-  quasi-periods.
-* `UpperHalfPlane.hasSum_weierstrassP_periodPair_rows`,
-  `UpperHalfPlane.hasSum_derivWeierstrassP_periodPair_rows`,
-  `UpperHalfPlane.hasSum_weierstrassZeta_periodPair_rows`: the sums along rows.
-* `TauCeti.UpperHalfPlane.rowSum_eq_cexp`,
-  `TauCeti.UpperHalfPlane.tsum_one_div_add_intCast_pow_three_eq_cexp`: the rows `∑_n (w + n)⁻²`
-  and `∑_n (w + n)⁻³` as rational functions of `e^(2π i w)`, for every `w ∉ ℤ`.
-* `TauCeti.UpperHalfPlane.norm_rowSum_le`, `TauCeti.UpperHalfPlane.norm_rowSum_le_of_le_abs_im`:
-  the exponential decay of the rows.
-* `TauCeti.UpperHalfPlane.tendsto_pi_mul_cot_pi_mul_add_pi_mul_I_atImInfty`,
-  `TauCeti.UpperHalfPlane.tendsto_pi_mul_cot_pi_mul_sub_pi_mul_I_atImInfty`: cotangents of points
-  whose imaginary part grows linearly in `Im z` tend to `∓ π i` at `i∞`.
-* `TauCeti.UpperHalfPlane.tendsto_rowSum_atImInfty`: rows whose imaginary part grows linearly in
-  `Im z` vanish at `i∞`.
-* `TauCeti.UpperHalfPlane.rowSum_zero`: the row at `0` is `2 ζ(2)`.
-* `TauCeti.UpperHalfPlane.tendstoLocallyUniformly_weierstrassZeta_periodPair_div`,
-  `TauCeti.UpperHalfPlane.mdifferentiable_weierstrassZeta_periodPair_div`: the division values
-  `z ↦ ζ((b₀ z + b₁) / M; ℤ z + ℤ)` are locally uniform limits of their partial sums, hence
-  holomorphic on `ℍ`.
+* {forward}`UpperHalfPlane.hasSum_weierstrassP_periodPair`,
+  {forward}`UpperHalfPlane.hasSum_derivWeierstrassP_periodPair`,
+  {forward}`UpperHalfPlane.hasSum_weierstrassZeta_periodPair`: the series of {forward_lean}`℘`,
+  {forward_lean}`℘'`, and $`\zeta` over integer pairs.
+* {forward}`UpperHalfPlane.weierstrassP_periodPair_smul`,
+  {forward}`UpperHalfPlane.weierstrassZeta_periodPair_smul`,
+  {forward}`UpperHalfPlane.quasiPeriod_periodPair_smul`: the modular transformation laws of
+  {forward_lean}`℘`, $`\zeta`, and the quasi-periods.
+* {forward}`UpperHalfPlane.hasSum_weierstrassP_periodPair_rows`,
+  {forward}`UpperHalfPlane.hasSum_derivWeierstrassP_periodPair_rows`,
+  {forward}`UpperHalfPlane.hasSum_weierstrassZeta_periodPair_rows`: the sums along rows.
+* {forward}`TauCeti.UpperHalfPlane.rowSum_eq_cexp`,
+  {forward}`TauCeti.UpperHalfPlane.tsum_one_div_add_intCast_pow_three_eq_cexp`: the rows
+  $`\sum_n (w + n)^{-2}` and $`\sum_n (w + n)^{-3}` as rational functions of $`e^{2\pi i w}`, for
+  every $`w \notin \mathbb{Z}`.
+* {forward}`TauCeti.UpperHalfPlane.norm_rowSum_le`,
+  {forward}`TauCeti.UpperHalfPlane.norm_rowSum_le_of_le_abs_im`: the exponential decay of the rows.
+* {forward}`TauCeti.UpperHalfPlane.tendsto_pi_mul_cot_pi_mul_add_pi_mul_I_atImInfty`,
+  {forward}`TauCeti.UpperHalfPlane.tendsto_pi_mul_cot_pi_mul_sub_pi_mul_I_atImInfty`: cotangents of
+  points whose imaginary part grows linearly in $`\operatorname{Im} z` tend to $`\mp \pi i` at
+  $`i\infty`.
+* {forward}`TauCeti.UpperHalfPlane.tendsto_rowSum_atImInfty`: rows whose imaginary part grows
+  linearly in $`\operatorname{Im} z` vanish at $`i\infty`.
+* {forward}`TauCeti.UpperHalfPlane.rowSum_zero`: the row at $`0` is $`2 \zeta(2)`.
+* {forward}`TauCeti.UpperHalfPlane.tendstoLocallyUniformly_weierstrassZeta_periodPair_div`,
+  {forward}`TauCeti.UpperHalfPlane.mdifferentiable_weierstrassZeta_periodPair_div`: the division
+  values $`z \mapsto \zeta((b_0 z + b_1) / M; \mathbb{Z} z + \mathbb{Z})` are locally uniform limits
+  of their partial sums, hence holomorphic on $`\mathbb{H}`.
 -/
 
 public section
@@ -89,7 +100,8 @@ open scoped MatrixGroups Real
 
 namespace UpperHalfPlane
 
-/-- A point `x ∉ ℤ z + ℤ` stays off the integers after subtracting an integer multiple of `z`. -/
+/-- A point $`x \notin \mathbb{Z} z + \mathbb{Z}` stays off the integers after subtracting an
+integer multiple of {lean}`z`. -/
 lemma sub_intCast_mul_mem_integerComplement (z : ℍ) {x : ℂ}
     (hx : x ∉ z.periodPair.lattice) (m : ℤ) : x - m * z ∈ integerComplement := by
   rintro ⟨n, hn⟩
@@ -97,7 +109,8 @@ lemma sub_intCast_mul_mem_integerComplement (z : ℍ) {x : ℂ}
   rw [show x = m * z + n by rw [hn]; ring]
   exact intCast_mul_add_intCast_mem_lattice_periodPair z m n
 
-/-- The integer pairs parametrize the lattice of `z.periodPair` by `y ↦ y₀ z + y₁`. -/
+/-- The integer pairs parametrize the lattice of {lean}`z.periodPair` by $`y \mapsto y_0 z + y_1`.
+-/
 private def latticeEquiv (z : ℍ) : (Fin 2 → ℤ) ≃ z.periodPair.lattice :=
   (finTwoArrowEquiv ℤ).trans z.periodPair.latticeEquivProd.symm.toEquiv
 
@@ -105,8 +118,9 @@ private lemma coe_latticeEquiv (z : ℍ) (y : Fin 2 → ℤ) :
     (latticeEquiv z y : ℂ) = y 0 * z + y 1 := by
   simp [latticeEquiv, latticeEquiv_symm_apply]
 
-/-- **The Weierstrass function of `ℤ z + ℤ` as a series over integer pairs**:
-`℘(x; ℤ z + ℤ) = ∑_y ((x - (y₀ z + y₁))⁻² - (y₀ z + y₁)⁻²)`, the series converging absolutely. -/
+/-- *The Weierstrass function of $`\mathbb{Z} z + \mathbb{Z}` as a series over integer pairs*:
+$`\wp(x; \mathbb{Z} z + \mathbb{Z}) = \sum_y \left((x - (y_0 z + y_1))^{-2} - (y_0 z + y_1)^{-2}\right)`,
+the series converging absolutely. -/
 theorem hasSum_weierstrassP_periodPair (z : ℍ) (x : ℂ) :
     HasSum (fun y : Fin 2 → ℤ ↦ 1 / (x - (y 0 * z + y 1)) ^ 2 - 1 / ((y 0 : ℂ) * z + y 1) ^ 2)
       (℘[z.periodPair] x) := by
@@ -114,8 +128,11 @@ theorem hasSum_weierstrassP_periodPair (z : ℍ) (x : ℂ) :
   rw [← (latticeEquiv z).hasSum_iff] at h
   simpa only [Function.comp_def, coe_latticeEquiv] using h
 
-/-- **The modular transformation of `℘`.** For `γ ∈ SL(2, ℤ)` the lattice of `γ z` is
-`(c z + d)⁻¹ (ℤ z + ℤ)`, so `℘(x / (c z + d); ℤ γz + ℤ) = (c z + d)² ℘(x; ℤ z + ℤ)`. -/
+/-- *The modular transformation of {forward_lean}`℘`.* For
+$`\gamma \in \operatorname{SL}(2, \mathbb{Z})` the lattice of $`\gamma z` is
+$`(c z + d)^{-1} (\mathbb{Z} z + \mathbb{Z})`, so
+$`\wp(x / (c z + d); \mathbb{Z} \gamma z + \mathbb{Z}) = (c z + d)^2 \wp(x; \mathbb{Z} z + \mathbb{Z})`.
+-/
 theorem weierstrassP_periodPair_smul (γ : SL(2, ℤ)) (z : ℍ) (x : ℂ) :
     ℘[(γ • z).periodPair] (x / denom γ z) = denom γ z ^ 2 * ℘[z.periodPair] x := by
   have _ := denom_ne_zero γ z
@@ -134,9 +151,10 @@ theorem weierstrassP_periodPair_smul (γ : SL(2, ℤ)) (z : ℍ) (x : ℂ) :
   rw [← sub_div, div_pow, div_pow, one_div_div, one_div_div]
   ring
 
-/-- **The Weierstrass `ζ` function of `ℤ z + ℤ` as a series over integer pairs**:
-`ζ(x; ℤ z + ℤ) = ∑_y (1 / (x - (y₀ z + y₁)) + 1 / (y₀ z + y₁) + x / (y₀ z + y₁)²)`, the series
-converging absolutely. -/
+/-- *The Weierstrass $`\zeta` function of $`\mathbb{Z} z + \mathbb{Z}` as a series over integer
+pairs*:
+$`\zeta(x; \mathbb{Z} z + \mathbb{Z}) = \sum_y \left(1 / (x - (y_0 z + y_1)) + 1 / (y_0 z + y_1) + x / (y_0 z + y_1)^2\right)`,
+the series converging absolutely. -/
 theorem hasSum_weierstrassZeta_periodPair (z : ℍ) (x : ℂ) :
     HasSum (fun y : Fin 2 → ℤ ↦ 1 / (x - (y 0 * z + y 1)) + 1 / ((y 0 : ℂ) * z + y 1) +
       x / ((y 0 : ℂ) * z + y 1) ^ 2) (z.periodPair.weierstrassZeta x) := by
@@ -144,16 +162,19 @@ theorem hasSum_weierstrassZeta_periodPair (z : ℍ) (x : ℂ) :
   rw [← (latticeEquiv z).hasSum_iff] at h
   simpa only [Function.comp_def, coe_latticeEquiv] using h
 
-/-- **The Weierstrass derivative of `ℤ z + ℤ` as a series over integer pairs**:
-`℘'(x; ℤ z + ℤ) = ∑_y -2 / (x - (y₀ z + y₁))³`, the series converging absolutely. -/
+/-- *The Weierstrass derivative of $`\mathbb{Z} z + \mathbb{Z}` as a series over integer pairs*:
+$`\wp'(x; \mathbb{Z} z + \mathbb{Z}) = \sum_y -2 / (x - (y_0 z + y_1))^3`, the series converging
+absolutely. -/
 theorem hasSum_derivWeierstrassP_periodPair (z : ℍ) (x : ℂ) :
     HasSum (fun y : Fin 2 → ℤ ↦ -2 / (x - (y 0 * z + y 1)) ^ 3) (℘'[z.periodPair] x) := by
   have h := z.periodPair.hasSum_derivWeierstrassP x
   rw [← (latticeEquiv z).hasSum_iff] at h
   simpa only [Function.comp_def, coe_latticeEquiv] using h
 
-/-- **The modular transformation of `ζ`.** For `γ ∈ SL(2, ℤ)` the lattice of `γ z` is
-`(c z + d)⁻¹ (ℤ z + ℤ)`, so `ζ(x / (c z + d); ℤ γz + ℤ) = (c z + d) ζ(x; ℤ z + ℤ)`. -/
+/-- *The modular transformation of $`\zeta`.* For $`\gamma \in \operatorname{SL}(2, \mathbb{Z})` the
+lattice of $`\gamma z` is $`(c z + d)^{-1} (\mathbb{Z} z + \mathbb{Z})`, so
+$`\zeta(x / (c z + d); \mathbb{Z} \gamma z + \mathbb{Z}) = (c z + d) \zeta(x; \mathbb{Z} z + \mathbb{Z})`.
+-/
 theorem weierstrassZeta_periodPair_smul (γ : SL(2, ℤ)) (z : ℍ) (x : ℂ) :
     (γ • z).periodPair.weierstrassZeta (x / denom γ z) =
       denom γ z * z.periodPair.weierstrassZeta x := by
@@ -175,8 +196,9 @@ theorem weierstrassZeta_periodPair_smul (γ : SL(2, ℤ)) (z : ℍ) (x : ℂ) :
     ← mul_assoc, mul_comm (denom γ z) (_ ^ 2), mul_div_mul_right _ _ hD]
   ring
 
-/-- **The modular transformation of the quasi-periods.** The quasi-period of the lattice
-point `l / (c z + d)` of `ℤ γz + ℤ` is `(c z + d)` times that of `l` in `ℤ z + ℤ`. -/
+/-- *The modular transformation of the quasi-periods.* The quasi-period of the lattice point
+$`l / (c z + d)` of $`\mathbb{Z} \gamma z + \mathbb{Z}` is $`(c z + d)` times that of {lean}`l` in
+$`\mathbb{Z} z + \mathbb{Z}`. -/
 theorem quasiPeriod_periodPair_smul (γ : SL(2, ℤ)) (z : ℍ) (l : z.periodPair.lattice) :
     (γ • z).periodPair.quasiPeriod
         ⟨l / denom γ z, (div_denom_mem_lattice_periodPair_smul_iff γ z l).mpr l.property⟩ =
@@ -187,18 +209,18 @@ end UpperHalfPlane
 
 namespace TauCeti.UpperHalfPlane
 
-/-- A row `P(w) = ∑_n (w + n)⁻²` of the lattice series of `ℤ z + ℤ`: the row `y₀ = m` of
-`℘(x; ℤ z + ℤ)` is `P(x - m z) - P(m z)`. -/
+/-- A row $`P(w) = \sum_n (w + n)^{-2}` of the lattice series of $`\mathbb{Z} z + \mathbb{Z}`: the
+row $`y_0 = m` of $`\wp(x; \mathbb{Z} z + \mathbb{Z})` is $`P(x - m z) - P(m z)`. -/
 def rowSum (w : ℂ) : ℂ := ∑' n : ℤ, 1 / (w + n) ^ 2
 
 lemma rowSum_def (w : ℂ) : rowSum w = ∑' n : ℤ, 1 / (w + n) ^ 2 := (rfl)
 
-/-- The rows `∑_n (w + n)⁻²` of the lattice series are absolutely convergent. -/
+/-- The rows $`\sum_n (w + n)^{-2}` of the lattice series are absolutely convergent. -/
 lemma summable_one_div_add_intCast_sq (w : ℂ) :
     Summable fun n : ℤ ↦ 1 / (w + n) ^ 2 := by
   simpa [one_div] using EisensteinSeries.linear_right_summable w 1 (k := 2) le_rfl
 
-/-- The row `∑_n (w + n)⁻²` converges to `rowSum w`. -/
+/-- The row $`\sum_n (w + n)^{-2}` converges to {lean}`rowSum w`. -/
 lemma hasSum_rowSum (w : ℂ) : HasSum (fun n : ℤ ↦ 1 / (w + n) ^ 2) (rowSum w) := by
   rw [rowSum_def]
   exact (summable_one_div_add_intCast_sq w).hasSum
@@ -210,8 +232,8 @@ lemma rowSum_neg (w : ℂ) : rowSum (-w) = rowSum w := by
   simp only [Equiv.neg_apply, Int.cast_neg]
   ring
 
-/-- **The rows decay exponentially**: for `w` in the upper half-plane and `q = e^(2π i w)`,
-`‖∑_n (w + n)⁻²‖ ≤ 4 π² ‖q‖ / (1 - ‖q‖)²`. -/
+/-- *The rows decay exponentially*: for {lean}`w` in the upper half-plane and $`q = e^{2\pi i w}`,
+$`\|\sum_n (w + n)^{-2}\| \le 4 \pi^2 \|q\| / (1 - \|q\|)^2`. -/
 theorem norm_rowSum_le (w : ℍ) :
     ‖rowSum w‖ ≤
       4 * π ^ 2 * ‖cexp (2 * π * Complex.I * w)‖ /
@@ -229,8 +251,9 @@ theorem norm_rowSum_le (w : ℍ) :
     norm_pow, h2, mul_div_assoc]
   gcongr
 
-/-- **The rows decay exponentially away from the real axis**: if `0 < t ≤ |Im w|`, then
-`‖∑_n (w + n)⁻²‖ ≤ 4 π² e^(-2π |Im w|) / (1 - e^(-2π t))²`. -/
+/-- *The rows decay exponentially away from the real axis*: if $`0 < t \le |\operatorname{Im} w|`,
+then $`\|\sum_n (w + n)^{-2}\| \le 4 \pi^2 e^{-2\pi |\operatorname{Im} w|} / (1 - e^{-2\pi t})^2`.
+-/
 theorem norm_rowSum_le_of_le_abs_im {w : ℂ} {t : ℝ} (ht : 0 < t) (hw : t ≤ |w.im|) :
     ‖rowSum w‖ ≤ 4 * π ^ 2 / (1 - Real.exp (-2 * π * t)) ^ 2 * Real.exp (-2 * π * |w.im|) := by
   have hθ : Real.exp (-2 * π * t) < 1 :=
@@ -258,8 +281,10 @@ theorem norm_rowSum_le_of_le_abs_im {w : ℂ} {t : ℝ} (ht : 0 < t) (hw : t ≤
   rw [div_mul_eq_mul_div, mul_div_assoc, mul_div_assoc]
   gcongr
 
-/-- The row at `0` is `P(0) = ∑_{n ≠ 0} n⁻² = 2 ζ(2)`, the value at `i∞` of Mathlib's
-`EisensteinSeries.G2`. -/
+/-- The row at $`0` is $`P(0) = \sum_{n \ne 0} n^{-2} = 2 \zeta(2)`, the value at $`i\infty` of
+Mathlib's
+{name (scope := "Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Defs")}`EisensteinSeries.G2`.
+-/
 @[simp]
 lemma rowSum_zero : rowSum 0 = 2 * riemannZeta 2 := by
   have h := two_mul_riemannZeta_eq_tsum_int_inv_pow_of_even (k := 2) le_rfl even_two
@@ -268,8 +293,9 @@ lemma rowSum_zero : rowSum 0 = 2 * riemannZeta 2 := by
   exact tsum_congr fun n ↦ by simp
 
 open Filter Topology in
-/-- The row series `∑_n (w + n)^(-k)` is continuous along vertical approach to a real point `w`
-off the integers: the terms `(w + i ε + n)^(-k)` are dominated by `|w + n|^(-k)`. -/
+/-- The row series $`\sum_n (w + n)^{-k}` is continuous along vertical approach to a real point
+{lean}`w` off the integers: the terms $`(w + i \varepsilon + n)^{-k}` are dominated by
+$`|w + n|^{-k}`. -/
 private theorem tendsto_tsum_one_div_add_intCast_pow {w : ℂ} (hw₀ : w.im = 0)
     (hw : w ∈ integerComplement) {k : ℕ} (hk : 2 ≤ k) :
     Tendsto (fun ε : ℝ ↦ ∑' n : ℤ, 1 / (w + ε * Complex.I + n) ^ k) (𝓝 0)
@@ -296,10 +322,10 @@ private theorem tendsto_tsum_one_div_add_intCast_pow {w : ℂ} (hw₀ : w.im = 0
     gcongr
 
 open Filter Topology in
-/-- A closed form `g(e^(2π i w))` for the row series `∑_n (w + n)^(-k)`, proved in the upper
-half-plane, extends to every `w ∉ ℤ` when `g(e⁻¹) = (-1)ᵏ g(e)` and `g` is continuous away
-from `1`: the lower half-plane follows by `w ↦ -w`, and the real axis by approaching it
-vertically. -/
+/-- A closed form $`g(e^{2\pi i w})` for the row series $`\sum_n (w + n)^{-k}`, proved in the upper
+half-plane, extends to every $`w \notin \mathbb{Z}` when $`g(e^{-1}) = (-1)^k g(e)` and {lean}`g` is
+continuous away from $`1`: the lower half-plane follows by $`w \mapsto -w`, and the real axis by
+approaching it vertically. -/
 private theorem tsum_one_div_add_intCast_pow_eq {k : ℕ} (hk : 2 ≤ k) {g : ℂ → ℂ}
     (hg : ∀ w : ℂ, 0 < w.im → ∑' n : ℤ, 1 / (w + n) ^ k = g (cexp (2 * π * Complex.I * w)))
     (hinv : ∀ e : ℂ, e ≠ 0 → e ≠ 1 → g e⁻¹ = (-1) ^ k * g e)
@@ -335,8 +361,8 @@ private theorem tsum_one_div_add_intCast_pow_eq {k : ℕ} (hk : 2 ≤ k) {g : �
     rw [← hg (w + ε * Complex.I) (by simpa [h] using hε)]
   · exact hg w h
 
-/-- **The rows in exponential form**: for `w ∉ ℤ` and `e = e^(2π i w)`,
-`∑_n (w + n)⁻² = (2π i)² e / (1 - e)²`, which is `π² / sin² (π w)`. -/
+/-- *The rows in exponential form*: for $`w \notin \mathbb{Z}` and $`e = e^{2\pi i w}`,
+$`\sum_n (w + n)^{-2} = (2\pi i)^2 e / (1 - e)^2`, which is $`\pi^2 / \sin^2(\pi(w))`. -/
 theorem rowSum_eq_cexp {w : ℂ} (hw : w ∈ integerComplement) :
     rowSum w = (2 * π * Complex.I) ^ 2 *
       (cexp (2 * π * Complex.I * w) / (1 - cexp (2 * π * Complex.I * w)) ^ 2) := by
@@ -354,8 +380,8 @@ theorem rowSum_eq_cexp {w : ℂ} (hw : w ∈ integerComplement) :
   · have : (1 - e) ^ 2 ≠ 0 := pow_ne_zero 2 (sub_ne_zero.mpr (Ne.symm he))
     fun_prop (disch := exact this)
 
-/-- **The cubic rows in exponential form**: for `w ∉ ℤ` and `e = e^(2π i w)`,
-`∑_n (w + n)⁻³ = -(2π i)³ e (1 + e) / (2 (1 - e)³)`. -/
+/-- *The cubic rows in exponential form*: for $`w \notin \mathbb{Z}` and $`e = e^{2\pi i w}`,
+$`\sum_n (w + n)^{-3} = -(2\pi i)^3 e (1 + e) / (2 (1 - e)^3)`. -/
 theorem tsum_one_div_add_intCast_pow_three_eq_cexp {w : ℂ} (hw : w ∈ integerComplement) :
     ∑' n : ℤ, 1 / (w + n) ^ 3 = -(2 * π * Complex.I) ^ 3 / 2 *
       (cexp (2 * π * Complex.I * w) * (1 + cexp (2 * π * Complex.I * w)) /
@@ -375,8 +401,9 @@ theorem tsum_one_div_add_intCast_pow_three_eq_cexp {w : ℂ} (hw : w ∈ integer
     fun_prop (disch := exact this)
 
 open Filter Topology in
-/-- **The rows vanish at `i∞`**: if the imaginary part of `w(z)` grows at least like `c Im z` for
-some `c > 0`, then `P(w(z)) → 0` as `Im z → ∞`. -/
+/-- *The rows vanish at $`i\infty`*: if the imaginary part of $`w(z)` grows at least like
+$`c \operatorname{Im} z` for some $`c > 0`, then $`P(w(z)) \to 0` as
+$`\operatorname{Im} z \to \infty`. -/
 theorem tendsto_rowSum_atImInfty {w : ℍ → ℂ} {c : ℝ} (hc : 0 < c)
     (hw : ∀ z, c * z.im ≤ |(w z).im|) :
     Tendsto (fun z ↦ rowSum (w z)) atImInfty (𝓝 0) := by
@@ -396,8 +423,9 @@ theorem tendsto_rowSum_atImInfty {w : ℍ → ℂ} {c : ℝ} (hc : 0 < c)
       (div_nonneg (by positivity) (sq_nonneg _)))
 
 open Filter Topology in
-/-- **The cotangent tends to `-i` at `i∞`**: if the imaginary part of `w(z)` grows at least like
-`c Im z` for some `c > 0`, then `π cot (π w(z)) → -π i` as `Im z → ∞`. -/
+/-- *The cotangent tends to $`-i` at $`i\infty`*: if the imaginary part of $`w(z)` grows at least
+like $`c \operatorname{Im} z` for some $`c > 0`, then $`\pi \cot(\pi w(z)) \to -\pi i` as
+$`\operatorname{Im} z \to \infty`. -/
 theorem tendsto_pi_mul_cot_pi_mul_add_pi_mul_I_atImInfty {w : ℍ → ℂ} {c : ℝ} (hc : 0 < c)
     (hw : ∀ z, c * z.im ≤ (w z).im) :
     Tendsto (fun z ↦ π * cot (π * w z) + π * Complex.I) atImInfty (𝓝 0) := by
@@ -415,9 +443,9 @@ theorem tendsto_pi_mul_cot_pi_mul_add_pi_mul_I_atImInfty {w : ℍ → ℂ} {c : 
   nlinarith [hw z, Real.pi_pos]
 
 open Filter Topology in
-/-- **The cotangent tends to `i` at `i∞` in the lower half-plane**: if the imaginary part of
-`w(z)` decreases at least like `-c Im z` for some `c > 0`, then `π cot (π w(z)) → π i` as
-`Im z → ∞`. -/
+/-- *The cotangent tends to $`i` at $`i\infty` in the lower half-plane*: if the imaginary part of
+$`w(z)` decreases at least like $`-c \operatorname{Im} z` for some $`c > 0`, then
+$`\pi \cot(\pi w(z)) \to \pi i` as $`\operatorname{Im} z \to \infty`. -/
 theorem tendsto_pi_mul_cot_pi_mul_sub_pi_mul_I_atImInfty {w : ℍ → ℂ} {c : ℝ} (hc : 0 < c)
     (hw : ∀ z, c * z.im ≤ -(w z).im) :
     Tendsto (fun z ↦ π * cot (π * w z) - π * Complex.I) atImInfty (𝓝 0) := by
@@ -434,8 +462,9 @@ namespace UpperHalfPlane
 
 open TauCeti.UpperHalfPlane
 
-/-- **The Weierstrass function of `ℤ z + ℤ` summed along rows**:
-`℘(x; ℤ z + ℤ) = ∑_m (∑_n (x - m z + n)⁻² - ∑_n (m z + n)⁻²)`. -/
+/-- *The Weierstrass function of $`\mathbb{Z} z + \mathbb{Z}` summed along rows*:
+$`\wp(x; \mathbb{Z} z + \mathbb{Z}) = \sum_m \left(\sum_n (x - m z + n)^{-2} - \sum_n (m z + n)^{-2}\right)`.
+-/
 theorem hasSum_weierstrassP_periodPair_rows (z : ℍ) (x : ℂ) :
     HasSum (fun m : ℤ ↦ rowSum (x - m * z) - rowSum (m * z)) (℘[z.periodPair] x) := by
   have h := hasSum_weierstrassP_periodPair z x
@@ -447,8 +476,8 @@ theorem hasSum_weierstrassP_periodPair_rows (z : ℍ) (x : ℂ) :
     ring
   simpa [Function.comp_def] using h₁.sub (hasSum_rowSum ((m : ℂ) * z))
 
-/-- **The derivative of the Weierstrass function of `ℤ z + ℤ` summed along rows**:
-`℘'(x; ℤ z + ℤ) = ∑_m -2 ∑_n (x - m z + n)⁻³`. -/
+/-- *The derivative of the Weierstrass function of $`\mathbb{Z} z + \mathbb{Z}` summed along rows*:
+$`\wp'(x; \mathbb{Z} z + \mathbb{Z}) = \sum_m -2 \sum_n (x - m z + n)^{-3}`. -/
 theorem hasSum_derivWeierstrassP_periodPair_rows (z : ℍ) (x : ℂ) :
     HasSum (fun m : ℤ ↦ -2 * ∑' n : ℤ, 1 / (x - m * z + n) ^ 3) (℘'[z.periodPair] x) := by
   have h := hasSum_derivWeierstrassP_periodPair z x
@@ -465,10 +494,11 @@ theorem hasSum_derivWeierstrassP_periodPair_rows (z : ℍ) (x : ℂ) :
     Matrix.cons_val_one, Equiv.neg_apply, Int.cast_neg]
   ring
 
-/-- **The Weierstrass `ζ` function of `ℤ z + ℤ` summed along rows**: for `x ∉ ℤ z + ℤ`,
-`ζ(x; ℤ z + ℤ) = ∑_m (π cot (π (x - m z)) + π cot (π m z) + x ∑_n (m z + n)⁻²)`. Each row of the
-lattice series is summed by the expansion of the cotangent over `ℤ`; the row `m = 0` is
-`π cot (π x) + x ∑_{n ≠ 0} n⁻²`, as `cot 0 = 0`. -/
+/-- *The Weierstrass $`\zeta` function of $`\mathbb{Z} z + \mathbb{Z}` summed along rows*: for
+$`x \notin \mathbb{Z} z + \mathbb{Z}`,
+$`\zeta(x; \mathbb{Z} z + \mathbb{Z}) = \sum_m \left(\pi \cot(\pi (x - m z)) + \pi \cot(\pi m z) + x \sum_n (m z + n)^{-2}\right)`.
+Each row of the lattice series is summed by the expansion of the cotangent over $`\mathbb{Z}`; the
+row $`m = 0` is $`\pi \cot(\pi x) + x \sum_{n \ne 0} n^{-2}`, as {lean}`cot 0 = 0`. -/
 theorem hasSum_weierstrassZeta_periodPair_rows (z : ℍ) {x : ℂ} (hx : x ∉ z.periodPair.lattice) :
     HasSum (fun m : ℤ ↦ π * cot (π * (x - m * z)) + π * cot (π * (m * z)) + x * rowSum (m * z))
       (z.periodPair.weierstrassZeta x) := by
@@ -504,8 +534,8 @@ namespace TauCeti.UpperHalfPlane
 open EisensteinSeries Filter
 open scoped Topology Manifold
 
-/-- Subtracting the lattice point `y₀ z + y₁` from the division point `(b₀ z + b₁) / N` and
-scaling by `N` gives the point of the integer pair `b - N y`. -/
+/-- Subtracting the lattice point $`y_0 z + y_1` from the division point $`(b_0 z + b_1) / N` and
+scaling by {lean}`N` gives the point of the integer pair $`b - N y`. -/
 lemma intCast_sub_nsmul_mul_add_intCast {N : ℕ} [NeZero N] (b y : Fin 2 → ℤ) (z : ℂ) :
     ((b - N • y) 0 : ℂ) * z + (b - N • y) 1 =
       N * (((b 0 : ℂ) * z + b 1) / N - (y 0 * z + y 1)) := by
@@ -515,8 +545,8 @@ lemma intCast_sub_nsmul_mul_add_intCast {N : ℕ} [NeZero N] (b y : Fin 2 → �
   field_simp
   ring
 
-/-- The lattice series of `ζ` at the division point `(b₀ z + b₁) / M` converges locally uniformly
-in `z`. -/
+/-- The lattice series of $`\zeta` at the division point $`(b_0 z + b_1) / M` converges locally
+uniformly in $`z`. -/
 theorem tendstoLocallyUniformly_weierstrassZeta_periodPair_div (M : ℕ) (b : Fin 2 → ℤ) :
     TendstoLocallyUniformly
       (fun (s : Finset (Fin 2 → ℤ)) (z : ℍ) ↦ ∑ y ∈ s,
@@ -561,8 +591,9 @@ theorem tendstoLocallyUniformly_weierstrassZeta_periodPair_div (M : ℕ) (b : Fi
   exact mul_le_mul_of_nonneg_left
     (Real.rpow_le_rpow_of_nonpos (by positivity) hl (by norm_num)) (by positivity)
 
-/-- The partial sums of the lattice series of `ζ` at a division point are holomorphic: in
-Eisenstein summands, the terms are `M (b - M y)⁻¹ + y⁻¹ + x y⁻²` with `x = (b₀ z + b₁) / M`. -/
+/-- The partial sums of the lattice series of $`\zeta` at a division point are holomorphic: in
+Eisenstein summands, the terms are $`M (b - M y)^{-1} + y^{-1} + x y^{-2}` with
+$`x = (b_0 z + b_1) / M`. -/
 private lemma mdifferentiable_weierstrassZeta_periodPair_div_term (M : ℕ) [NeZero M]
     (b y : Fin 2 → ℤ) :
     MDiff fun z : ℍ ↦ (1 / (((b 0 : ℂ) * z + b 1) / M - (y 0 * z + y 1)) +
@@ -585,7 +616,7 @@ private lemma mdifferentiable_weierstrassZeta_periodPair_div_term (M : ℕ) [NeZ
   rw [h]
   exact ((mdifferentiable_const.mul (hS 1 _)).add (hS 1 y)).add (hx.mul (hS 2 y))
 
-/-- Each division value of `ζ` is holomorphic on `ℍ`. -/
+/-- Each division value of $`\zeta` is holomorphic on $`\mathbb{H}`. -/
 theorem mdifferentiable_weierstrassZeta_periodPair_div (M : ℕ) (b : Fin 2 → ℤ) :
     MDiff fun z : ℍ ↦ z.periodPair.weierstrassZeta (((b 0 : ℂ) * z + b 1) / M) := by
   rcases eq_or_ne M 0 with rfl | hM

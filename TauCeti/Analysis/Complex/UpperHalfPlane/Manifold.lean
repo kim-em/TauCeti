@@ -19,65 +19,81 @@ import TauCeti.Geometry.Manifold.ContMDiff.RestrictScalars
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 import TauCeti.Topology.DiscreteSeparation
 
+set_option doc.verso true
+
 /-!
-# Smoothness and analyticity through `ofComplex`
+# Smoothness and analyticity through {name (full := UpperHalfPlane.ofComplex)}`ofComplex`
 
-Near `τ`, the chart of `ℍ` at `τ` reads a function `f` as its extension `f ∘ ofComplex`
-(`comp_chartAt_symm_eventuallyEq` and `UpperHalfPlane.writtenInExtChartAt_eventuallyEq`), so its
-manifold derivative in tangent coordinates is the Fréchet derivative of
-`extChartAt J (f τ) ∘ f ∘ ofComplex` (`UpperHalfPlane.tangentSpaceCastModel_mfderiv_apply`), and
-the real coordinate functions `z ↦ Im z` and `z ↦ log (Im z)` are real-analytic (`contMDiff_im`,
-`contMDiff_log_im`). A function holomorphic on the upper half-plane, extended to `ℂ` by
-`ofComplex`, is analytic at every point of the open upper half-plane, and a locally uniform limit
-of holomorphic functions on `ℍ` is holomorphic.
+Near $`\tau`, the chart of $`\mathbb{H}` at $`\tau` reads a function $`f` as its extension
+{forward_lean}`f ∘ UpperHalfPlane.ofComplex`
+({forward}`TauCeti.UpperHalfPlane.comp_chartAt_symm_eventuallyEq` and
+{forward}`UpperHalfPlane.writtenInExtChartAt_eventuallyEq`), so its manifold derivative in tangent
+coordinates is the Fréchet derivative of
+$`\operatorname{extChartAt}(J, f(\tau)) \circ f \circ \operatorname{ofComplex}`
+({forward}`UpperHalfPlane.tangentSpaceCastModel_mfderiv_apply`), and the real coordinate functions
+$`z \mapsto \operatorname{Im} z` and $`z \mapsto \log(\operatorname{Im} z)` are real-analytic
+({forward (full := TauCeti.UpperHalfPlane.contMDiff_im)}`contMDiff_im`,
+{forward (full := TauCeti.UpperHalfPlane.contMDiff_log_im)}`contMDiff_log_im`). A function
+holomorphic on the upper half-plane, extended to $`\mathbb{C}` by
+{name (full := UpperHalfPlane.ofComplex)}`ofComplex`, is analytic at every point of the open upper
+half-plane, and a locally uniform limit of holomorphic functions on $`\mathbb{H}` is holomorphic.
 
-Holomorphy on `ℍ` is invariant under the Möbius action of a positive-determinant real matrix, the
-biholomorphism `UpperHalfPlane.mdifferentiable_smul` exhibits (`mdifferentiable_comp_smul_iff`),
-while the reflection `UpperHalfPlane.J : z ↦ -conj z` is real-analytic (`contMDiff_J_smul`), so
-every element of `GL(2, ℝ)`, `PGL(2, ℝ)`, and `SL(2, R)` acts on `ℍ` by a real-analytic map for
-`𝓘(ℝ, ℂ)`. Polynomial functions of the coordinate, such as `z ↦ P(z, 1)` for a binary form `P`,
-are holomorphic, and so are the coefficients of a product `∏ (X - aᵢ(τ))` of linear factors whose
-roots `aᵢ` are holomorphic.
+Holomorphy on $`\mathbb{H}` is invariant under the Möbius action of a positive-determinant real
+matrix, the biholomorphism {name}`UpperHalfPlane.mdifferentiable_smul` exhibits
+({forward}`TauCeti.UpperHalfPlane.mdifferentiable_comp_smul_iff`), while the reflection
+{name}`UpperHalfPlane.J` : $`z \mapsto -\operatorname{conj}(z)` is real-analytic
+({forward (full := TauCeti.UpperHalfPlane.contMDiff_J_smul)}`contMDiff_J_smul`), so every element
+of $`\operatorname{GL}(2, \mathbb{R})`, $`\operatorname{PGL}(2, \mathbb{R})`, and
+$`\operatorname{SL}(2, R)` acts on $`\mathbb{H}` by a real-analytic map for
+$`\mathcal{I}(\mathbb{R}, \mathbb{C})`. Polynomial functions of the coordinate, such as
+$`z \mapsto P(z, 1)` for a binary form $`P`, are holomorphic, and so are the coefficients of a
+product $`\prod_i (X - a_i(\tau))` of linear factors whose roots $`a_i` are holomorphic.
 
 ## Main declarations
 
-* `TauCeti.UpperHalfPlane.comp_chartAt_symm_eventuallyEq`,
-  `UpperHalfPlane.writtenInExtChartAt_eventuallyEq`, and
-  `UpperHalfPlane.tangentSpaceCastModel_mfderiv_apply` — near `τ`, a function read in the chart of
-  `ℍ` at `τ` is its extension by `ofComplex`, and its differential in tangent coordinates is the
-  Fréchet derivative of `extChartAt J (f τ) ∘ f ∘ ofComplex`.
-* `TauCeti.UpperHalfPlane.contMDiff_im` and `TauCeti.UpperHalfPlane.contMDiff_log_im` — `Im` and
-  `log ∘ Im` are real-analytic on `ℍ`.
-* `TauCeti.UpperHalfPlane.mdifferentiableAt_iff_differentiableAt_comp_ofComplex` and
-  `TauCeti.UpperHalfPlane.mdifferentiable_iff_differentiableOn_comp_ofComplex` —
+* {forward}`TauCeti.UpperHalfPlane.comp_chartAt_symm_eventuallyEq`,
+  {forward}`UpperHalfPlane.writtenInExtChartAt_eventuallyEq`, and
+  {forward}`UpperHalfPlane.tangentSpaceCastModel_mfderiv_apply` — near $`\tau`, a function read
+  in the chart of $`\mathbb{H}` at $`\tau` is its extension by
+  {name (full := UpperHalfPlane.ofComplex)}`ofComplex`, and its differential in tangent
+  coordinates is the Fréchet derivative of
+  $`\operatorname{extChartAt}(J, f(\tau)) \circ f \circ \operatorname{ofComplex}`.
+* {forward}`TauCeti.UpperHalfPlane.contMDiff_im` and
+  {forward}`TauCeti.UpperHalfPlane.contMDiff_log_im` — $`\operatorname{Im}` and
+  $`\log \circ \operatorname{Im}` are real-analytic on $`\mathbb{H}`.
+* {forward}`TauCeti.UpperHalfPlane.mdifferentiableAt_iff_differentiableAt_comp_ofComplex` and
+  {forward}`TauCeti.UpperHalfPlane.mdifferentiable_iff_differentiableOn_comp_ofComplex` —
   canonical complex-chart differentiability for normed-space targets, without completeness.
-* `TauCeti.UpperHalfPlane.analyticAt_comp_ofComplex` — analyticity of the canonical extension
-  for complete normed-space targets.
-* `MvPolynomial.mdifferentiable_aeval_coe` — `z ↦ P(z, 1)` is holomorphic for a polynomial `P`
-  in two variables.
-* `TauCeti.UpperHalfPlane.mdifferentiable_coeff_prod_X_sub_C` — the coefficients of
-  `∏ (X - aᵢ(τ))` are holomorphic when every `aᵢ` is.
-* `TauCeti.UpperHalfPlane.mdifferentiable_comp_smul_iff` — `τ ↦ f (g • τ)` is holomorphic
-  exactly when `f` is, for `g : GL (Fin 2) ℝ` of positive determinant.
-* `TauCeti.UpperHalfPlane.contMDiff_J_smul`,
-  `TauCeti.UpperHalfPlane.instContMDiffConstSMulGLReal`,
-  `TauCeti.UpperHalfPlane.instContMDiffConstSMulPGLReal`, and
-  `TauCeti.UpperHalfPlane.instContMDiffConstSMulSL2Real` — `J`, `GL(2, ℝ)`, `PGL(2, ℝ)`, and
-  `SL(2, R)` act on `ℍ` by real-analytic maps (`𝓘(ℝ, ℂ)`).
-* `TauCeti.UpperHalfPlane.not_accPt_zeros_comp_ofComplex` and
-  `TauCeti.UpperHalfPlane.exists_isOpen_zeros_inter` — a subset's zeros isolate in an
+* {forward}`TauCeti.UpperHalfPlane.analyticAt_comp_ofComplex` — analyticity of the canonical
+  extension for complete normed-space targets.
+* {forward}`MvPolynomial.mdifferentiable_aeval_coe` — $`z \mapsto P(z, 1)` is holomorphic for a
+  polynomial $`P` in two variables.
+* {forward}`TauCeti.UpperHalfPlane.mdifferentiable_coeff_prod_X_sub_C` — the coefficients of
+  $`\prod_i (X - a_i(\tau))` are holomorphic when every $`a_i` is.
+* {forward}`TauCeti.UpperHalfPlane.mdifferentiable_comp_smul_iff` —
+  $`\tau \mapsto f(g \cdot \tau)` is holomorphic exactly when $`f` is, for
+  {forward_lean}`(g : GL (Fin 2) ℝ)` of positive determinant.
+* {forward}`TauCeti.UpperHalfPlane.contMDiff_J_smul`,
+  {forward}`TauCeti.UpperHalfPlane.instContMDiffConstSMulGLReal`,
+  {forward}`TauCeti.UpperHalfPlane.instContMDiffConstSMulPGLReal`, and
+  {forward}`TauCeti.UpperHalfPlane.instContMDiffConstSMulSL2Real` —
+  {name (full := UpperHalfPlane.J)}`J`, $`\operatorname{GL}(2, \mathbb{R})`,
+  $`\operatorname{PGL}(2, \mathbb{R})`, and $`\operatorname{SL}(2, R)` act on $`\mathbb{H}` by
+  real-analytic maps ($`\mathcal{I}(\mathbb{R}, \mathbb{C})`).
+* {forward}`TauCeti.UpperHalfPlane.not_accPt_zeros_comp_ofComplex` and
+  {forward}`TauCeti.UpperHalfPlane.exists_isOpen_zeros_inter` — a subset's zeros isolate in an
   open neighbourhood.
 
 The two canonical complex-chart differentiability lemmas generalize and adapt Mathlib
-`UpperHalfPlane.mdifferentiableAt_iff` and `UpperHalfPlane.mdifferentiable_iff` from scalar
-complex targets to complex normed-space targets.
+{name}`UpperHalfPlane.mdifferentiableAt_iff` and {name}`UpperHalfPlane.mdifferentiable_iff` from
+scalar complex targets to complex normed-space targets.
 
 ## References
 
-* [AINTLIB `LeanModularForms`](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
+* [AINTLIB LeanModularForms](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
   development this file ports onto the current Mathlib pin.
-* Svetlana Katok, *Fuchsian Groups*, University of Chicago Press (1992), §1.1.
-* Alan Beardon, *The Geometry of Discrete Groups*, Springer GTM 91 (1983), §7.2.
+* Svetlana Katok, _Fuchsian Groups_, University of Chicago Press (1992), §1.1.
+* Alan Beardon, _The Geometry of Discrete Groups_, Springer GTM 91 (1983), §7.2.
 -/
 
 public section
@@ -88,7 +104,8 @@ open scoped ContDiff Manifold MatrixGroups
 
 namespace TauCeti.UpperHalfPlane
 
-/-- The representative of `f` in the chart of `ℍ` at `τ` agrees with `f ∘ ofComplex` near `τ`. -/
+/-- The representative of {lean}`f` in the chart of $`\mathbb{H}` at {lean}`τ` agrees with
+{lean}`f ∘ ofComplex` near {lean}`τ`. -/
 theorem comp_chartAt_symm_eventuallyEq {α : Type*} (f : ℍ → α) (τ : ℍ) :
     f ∘ (chartAt ℂ τ).symm =ᶠ[𝓝 (τ : ℂ)] f ∘ ofComplex := by
   filter_upwards [isOpen_upperHalfPlaneSet.mem_nhds τ.im_pos] with w hw
@@ -98,9 +115,9 @@ theorem comp_chartAt_symm_eventuallyEq {α : Type*} (f : ℍ → α) (τ : ℍ) 
   ext
   simpa using (chartAt ℂ τ).right_inv hwt
 
-/-- In the inclusion chart of `ℍ` at `z` for the manifold structure `𝓘(𝕜, ℂ)`,
-`writtenInExtChartAt 𝓘(𝕜, ℂ) J z f` agrees near `(z : ℂ)` with
-`extChartAt J (f z) ∘ f ∘ ofComplex`. -/
+/-- In the inclusion chart of $`\mathbb{H}` at {lean}`z` for the manifold structure
+$`\mathcal{I}(\mathbb{k}, \mathbb{C})`, {lean}`writtenInExtChartAt 𝓘(𝕜, ℂ) J z f` agrees near
+$`(z : \mathbb{C})` with {lean}`extChartAt J (f z) ∘ f ∘ ofComplex`. -/
 theorem _root_.UpperHalfPlane.writtenInExtChartAt_eventuallyEq (z : ℍ)
     {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 ℂ]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -114,9 +131,9 @@ theorem _root_.UpperHalfPlane.writtenInExtChartAt_eventuallyEq (z : ℍ)
     simpa using (extChartAt 𝓘(𝕜, ℂ) z).right_inv (by simpa using hw)
   simp only [writtenInExtChartAt, Function.comp_apply, hsymm]
 
-/-- In the inclusion chart of `ℍ` at `z`, the manifold derivative of a differentiable map
-`f : ℍ → N` read through `tangentSpaceCastModel` is the Fréchet derivative of
-`extChartAt J (f z) ∘ f ∘ ofComplex` at `(z : ℂ)`. -/
+/-- In the inclusion chart of $`\mathbb{H}` at {lean}`z`, the manifold derivative of a
+differentiable map $`f : \mathbb{H} \to N` read through {name}`tangentSpaceCastModel` is the Fréchet
+derivative of {lean}`extChartAt J (f z) ∘ f ∘ ofComplex` at $`(z : \mathbb{C})`. -/
 theorem _root_.UpperHalfPlane.tangentSpaceCastModel_mfderiv_apply (z : ℍ)
     {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 ℂ]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -130,20 +147,20 @@ theorem _root_.UpperHalfPlane.tangentSpaceCastModel_mfderiv_apply (z : ℍ)
   rw [hf.tangentSpaceCastModel_mfderiv_apply, hchart,
     (z.writtenInExtChartAt_eventuallyEq J f).fderiv_eq]
 
-/-- The imaginary-part coordinate `z ↦ Im z` is real-analytic on `ℍ` (and hence `C^n` of every
-order `n : ℕ∞ω`). -/
+/-- The imaginary-part coordinate $`z \mapsto \operatorname{Im} z` is real-analytic on $`\mathbb{H}`
+(and hence $`C^n` of every order {lean}`n : ℕ∞ω`). -/
 theorem contMDiff_im {n : ℕ∞ω} :
     ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ) n UpperHalfPlane.im := fun z ↦
   Complex.imCLM.contMDiff.contMDiffAt.comp z contMDiffAt_extChartAt
 
-/-- The logarithmic height `z ↦ log (Im z)` is real-analytic on `ℍ` (and hence `C^n` of every
-order `n : ℕ∞ω`). -/
+/-- The logarithmic height $`z \mapsto \log(\operatorname{Im}(z))` is real-analytic on $`\mathbb{H}`
+(and hence $`C^n` of every order {lean}`n : ℕ∞ω`). -/
 theorem contMDiff_log_im {n : ℕ∞ω} :
     ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ) n (fun z : ℍ ↦ Real.log z.im) := fun z ↦
   (Real.contDiffAt_log.2 z.im_ne_zero).contMDiffAt.comp z (contMDiff_im z)
 
-/-- For a polynomial `P` in two variables with coefficients mapping to `ℂ`, the function
-`z ↦ P(z, 1)` is holomorphic on `ℍ`. -/
+/-- For a polynomial {lean}`P` in two variables with coefficients mapping to $`\mathbb{C}`, the
+function $`z \mapsto P(z, 1)` is holomorphic on $`\mathbb{H}`. -/
 lemma _root_.MvPolynomial.mdifferentiable_aeval_coe {R : Type*} [CommSemiring R] [Algebra R ℂ]
     (P : MvPolynomial (Fin 2) R) : MDiff fun z : ℍ ↦ MvPolynomial.aeval ![(z : ℂ), 1] P := by
   induction P using MvPolynomial.induction_on with
@@ -159,7 +176,8 @@ lemma _root_.MvPolynomial.mdifferentiable_aeval_coe {R : Type*} [CommSemiring R]
     · simpa using mdifferentiable_const
 
 open _root_.Polynomial in
-/-- The coefficients of `∏ (X - C (aᵢ τ))` are holomorphic functions of `τ` when every `aᵢ` is. -/
+/-- The coefficients of $`\prod_i (X - C(a_i(\tau)))` are holomorphic functions of $`\tau` when
+every $`a_i` is. -/
 theorem mdifferentiable_coeff_prod_X_sub_C {ι : Type*} (s : Finset ι) {a : ι → ℍ → ℂ}
     (ha : ∀ i ∈ s, MDiff (a i)) (k : ℕ) :
     MDiff fun τ : ℍ ↦ ((∏ i ∈ s, (X - C (a i τ))).coeff k : ℂ) := by
@@ -239,8 +257,8 @@ lemma exists_isOpen_zeros_inter {g : ℍ → ℂ} (hg : MDiff g) (hg0 : g ≠ 0)
     exact ⟨fun hz => ⟨hz.1, hW hz.1, hz.2⟩, fun hz => ⟨hz.1, hz.2.2⟩⟩
   rw [hmassage hUV, hmassage hK, hUZ]
 
-/-- **A locally uniform limit of holomorphic functions on `ℍ` is holomorphic**: the limit is
-transported to the open upper half-plane of `ℂ` by `ofComplex`. -/
+/-- *A locally uniform limit of holomorphic functions on $`\mathbb{H}` is holomorphic*: the limit is
+transported to the open upper half-plane of $`\mathbb{C}` by {name}`ofComplex`. -/
 lemma mdifferentiable_of_tendstoLocallyUniformly {ι : Type*} {l : Filter ι} [l.NeBot]
     {F : ι → ℍ → ℂ} {f : ℍ → ℂ} (hF : TendstoLocallyUniformly F f l)
     (hFd : ∀ᶠ i in l, MDiff (F i)) : MDiff f := by
@@ -255,12 +273,12 @@ lemma mdifferentiable_of_tendstoLocallyUniformly {ι : Type*} {l : Filter ι} [l
   exact hloc.differentiableOn (hFd.mono fun i hi ↦ UpperHalfPlane.mdifferentiable_iff.mp hi)
     isOpen_upperHalfPlaneSet
 
-/-! ### Holomorphy and smoothness of the Möbius action -/
+/-! # Holomorphy and smoothness of the Möbius action -/
 
-/-- **Holomorphy is invariant under a positive-determinant Möbius action.** For any
-`g : GL (Fin 2) ℝ` with `0 < det g`, the function `τ ↦ f (g • τ)` is holomorphic exactly when
-`f` is: `g` acts on `ℍ` by a biholomorphism, whose inverse is the action of `g⁻¹`, again of
-positive determinant. -/
+/-- *Holomorphy is invariant under a positive-determinant Möbius action.* For any
+{lean}`g : GL (Fin 2) ℝ` with $`0 < \det g`, the function $`\tau \mapsto f (g \cdot \tau)` is
+holomorphic exactly when {lean}`f` is: {lean}`g` acts on $`\mathbb{H}` by a biholomorphism, whose
+inverse is the action of $`g^{-1}`, again of positive determinant. -/
 lemma mdifferentiable_comp_smul_iff {g : GL (Fin 2) ℝ} (hg : 0 < (g.det : ℝ)) {f : ℍ → ℂ} :
     MDiff (fun τ ↦ f (g • τ)) ↔ MDiff f := by
   have hg' : 0 < ((g⁻¹).det : ℝ) := by
@@ -273,8 +291,8 @@ lemma mdifferentiable_comp_smul_iff {g : GL (Fin 2) ℝ} (hg : 0 < (g.det : ℝ)
   rw [hcomp]
   exact hf.comp (mdifferentiable_smul hg')
 
-/-- The reflection `UpperHalfPlane.J : z ↦ -conj z` is real-analytic on `ℍ` (and hence `C^n` of
-every order `n : ℕ∞ω`). -/
+/-- The reflection {name}`UpperHalfPlane.J` : $`z \mapsto -\operatorname{conj}(z)` is real-analytic
+on $`\mathbb{H}` (and hence $`C^n` of every order {lean}`n : ℕ∞ω`). -/
 theorem contMDiff_J_smul {n : ℕ∞ω} : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) n (J • · : ℍ → ℍ) := by
   apply ContMDiff.of_comp_isOpenEmbedding isOpenEmbedding_coe
   have hcoe : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) n UpperHalfPlane.coe := fun _ ↦ contMDiffAt_extChartAt
@@ -285,8 +303,8 @@ theorem contMDiff_J_smul {n : ℕ∞ω} : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ
   rw [hfun]
   exact (-Complex.conjCLE : ℂ →L[ℝ] ℂ).contDiff.contMDiff.comp hcoe
 
-/-- Every element of `GL(2, ℝ)` acts on `ℍ` by a real-analytic map (and hence smoothly of every
-order `n : ℕ∞ω`). -/
+/-- Every element of $`\operatorname{GL}(2, \mathbb{R})` acts on $`\mathbb{H}` by a real-analytic
+map (and hence smoothly of every order {lean}`n : ℕ∞ω`). -/
 instance instContMDiffConstSMulGLReal {n : ℕ∞ω} :
     ContMDiffConstSMul 𝓘(ℝ, ℂ) n (GL (Fin 2) ℝ) ℍ where
   contMDiff_const_smul g := by
@@ -304,14 +322,15 @@ instance instContMDiffConstSMulGLReal {n : ℕ∞ω} :
       exact contMDiff_J_smul.comp (hpos hJg)
     · exact hpos hg
 
-/-- Every element of `PGL(2, ℝ)` acts on `ℍ` by a real-analytic map. -/
+/-- Every element of $`\operatorname{PGL}(2, \mathbb{R})` acts on $`\mathbb{H}` by a real-analytic
+map. -/
 instance instContMDiffConstSMulPGLReal {n : ℕ∞ω} :
     ContMDiffConstSMul 𝓘(ℝ, ℂ) n PGL(2, ℝ) ℍ where
   contMDiff_const_smul q := by
     induction q using Matrix.ProjGenLinGroup.induction_on with | mk g =>
     simpa only [pglMk_smul] using contMDiff_const_smul (I := 𝓘(ℝ, ℂ)) (n := n) g
 
-/-- Every element of `SL(2, R)` acts on `ℍ` by a real-analytic map. -/
+/-- Every element of $`\operatorname{SL}(2, R)` acts on $`\mathbb{H}` by a real-analytic map. -/
 instance instContMDiffConstSMulSL2Real {R : Type*} [CommRing R] [Algebra R ℝ] {n : ℕ∞ω} :
     ContMDiffConstSMul 𝓘(ℝ, ℂ) n SL(2, R) ℍ :=
   MulAction.contMDiffConstSMul_compHom (I := 𝓘(ℝ, ℂ)) (f := Matrix.SpecialLinearGroup.mapGL ℝ)

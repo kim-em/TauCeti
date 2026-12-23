@@ -10,71 +10,77 @@ public import TauCeti.Geometry.Manifold.Instances.OnePoint.Automorphism
 import TauCeti.Geometry.Manifold.ChartedSpace
 import TauCeti.Geometry.Manifold.Complex.Analytic
 import TauCeti.Topology.Perfect
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mapping degree of a holomorphic map between compact Riemann surfaces
 
 A compact Riemann surface carries the canonical orientation of its complex structure
-(`TauCeti.complexManifoldOrientation`), here reindexed from `Fin (2 * finrank ℂ ℂ)` to `Fin 2`,
-the degree of top forms on the underlying real surface. For these orientations a smooth map
-`f : X → Y` between compact Riemann surfaces, with `Y` connected, has a mapping degree
-`TauCeti.degree`, the signed count of the preimages of a regular value. This is the degree of the
-degree formula `∫_X f^* φ = deg(f) ∫_Y φ` (`TauCeti.integralTopForm_mpullback_eq_degree_mul`),
-through which symplectic areas of maps from a surface are computed.
+({name}`TauCeti.complexManifoldOrientation`), here reindexed from
+{lean}`Fin (2 * Module.finrank ℂ ℂ)` to {lean}`Fin 2`, the degree of top forms on the underlying
+real surface. For these orientations a smooth map $`f : X \to Y` between compact Riemann surfaces,
+with $`Y` connected, has a mapping degree {name}`TauCeti.degree`, the signed count of the preimages
+of a regular value. This is the degree of the degree formula
+$`\int_X f^* \varphi = \deg(f) \int_Y \varphi`
+({name}`TauCeti.integralTopForm_mpullback_eq_degree_mul`), through which symplectic areas of maps
+from a surface are computed.
 
 This file shows that for a holomorphic map the mapping degree is the analytic degree
-`TauCeti.RiemannSurface.degree`, the number of preimages of any point counted with local
+{name}`TauCeti.RiemannSurface.degree`, the number of preimages of any point counted with local
 multiplicities
-(`TauCeti.RiemannSurface.FiniteHolomorphicMap.degree_reindex_complexManifoldOrientation`). Both
-are the degree defined through local homology: the mapping degree by
-`TauCeti.Manifold.Orientation.degree_toHomologicalOrientation_eq_degree`, and the analytic degree
-by `TauCeti.RiemannSurface.FiniteHolomorphicMap.degree_complexHomologicalOrientation`.
+({forward}`TauCeti.RiemannSurface.FiniteHolomorphicMap.degree_reindex_complexManifoldOrientation`).
+Both are the degree defined through local homology: the mapping degree by
+{name}`TauCeti.Manifold.Orientation.degree_toHomologicalOrientation_eq_degree`, and the analytic
+degree by {name}`TauCeti.RiemannSurface.FiniteHolomorphicMap.degree_complexHomologicalOrientation`.
 
-Consequently, for a holomorphic map `f : X → Y` from a compact connected Riemann surface to a
+Consequently, for a holomorphic map $`f : X \to Y` from a compact connected Riemann surface to a
 connected one, the mapping degree has the rigidity of the analytic degree:
 
-* it is nonnegative (`MDifferentiable.degree_reindex_complexManifoldOrientation_nonneg`), and it
-  vanishes exactly when `f` is constant
-  (`MDifferentiable.degree_reindex_complexManifoldOrientation_eq_zero_iff`);
-* it is `1` exactly when `f` is a biholomorphism
-  (`MDifferentiable.degree_reindex_complexManifoldOrientation_eq_one_iff`).
+* it is nonnegative ({forward}`MDifferentiable.degree_reindex_complexManifoldOrientation_nonneg`),
+  and it vanishes exactly when $`f` is constant
+  ({forward}`MDifferentiable.degree_reindex_complexManifoldOrientation_eq_zero_iff`);
+* it is $`1` exactly when $`f` is a biholomorphism
+  ({forward}`MDifferentiable.degree_reindex_complexManifoldOrientation_eq_one_iff`).
 
-On the Riemann sphere `OnePoint ℂ`, whose biholomorphisms are the Möbius transformations
-(`Diffeomorph.exists_coe_eq_smul`), a holomorphic map therefore has mapping degree one exactly when
-it is `z ↦ g • z` for some `g ∈ GL(2, ℂ)`
-(`MDifferentiable.degree_reindex_complexManifoldOrientation_eq_one_iff_exists_smul`). So a
-holomorphic map whose degree is read off from an area, as for the projection of a
-pseudoholomorphic sphere to a sphere factor of the target, is a biholomorphism, and on the sphere a
-Möbius transformation, when that degree is `1`. A map between complex manifolds is
-pseudoholomorphic for their almost complex structures exactly when it is holomorphic
-(`TauCeti.isPseudoholomorphic_ofComplexManifold_iff`), so these statements apply to
-pseudoholomorphic maps as well.
+On the Riemann sphere {lean}`OnePoint ℂ`, whose biholomorphisms are the Möbius transformations
+({name}`Diffeomorph.exists_coe_eq_smul`), a holomorphic map therefore has mapping degree one exactly
+when it is $`z \mapsto g \cdot z` for some $`g \in \operatorname{GL}(2, \mathbb{C})`
+({forward}`MDifferentiable.degree_reindex_complexManifoldOrientation_eq_one_iff_exists_smul`). So a
+holomorphic map whose degree is read off from an area, as for the projection of a pseudoholomorphic
+sphere to a sphere factor of the target, is a biholomorphism, and on the sphere a Möbius
+transformation, when that degree is $`1`. A map between complex manifolds is pseudoholomorphic for
+their almost complex structures exactly when it is holomorphic
+({name (scope := "TauCeti.Geometry.Manifold.Complex.AlmostComplexStructure")}`TauCeti.isPseudoholomorphic_ofComplexManifold_iff`),
+so these statements apply to pseudoholomorphic maps as well.
 
 ## Main results
 
-* `TauCeti.RiemannSurface.FiniteHolomorphicMap.degree_reindex_complexManifoldOrientation`: the
-  mapping degree of a finite holomorphic map is its analytic degree.
-* `MDifferentiable.degree_reindex_complexManifoldOrientation_of_ne`: the same for a nonconstant
-  holomorphic map from a compact connected Riemann surface.
-* `MDifferentiable.degree_reindex_complexManifoldOrientation_nonneg`: the mapping degree of a
-  holomorphic map is nonnegative.
-* `MDifferentiable.degree_reindex_complexManifoldOrientation_eq_zero_iff`: it vanishes exactly for
-  constant maps.
-* `MDifferentiable.degree_reindex_complexManifoldOrientation_eq_one_iff`: it is `1` exactly for
-  biholomorphisms.
-* `MDifferentiable.degree_reindex_complexManifoldOrientation_eq_one_iff_exists_smul`: a holomorphic
-  map of the Riemann sphere has mapping degree one exactly when it is a Möbius transformation.
-* `Matrix.ProjectiveSpecialLinearGroup.degree_reindex_complexManifoldOrientation_smul`: a Möbius
-  transformation of `PSL(2, ℂ)` has mapping degree one.
-* `Matrix.ProjectiveSpecialLinearGroup.degree_reindex_complexManifoldOrientation_comp_smul`:
+* {forward}`TauCeti.RiemannSurface.FiniteHolomorphicMap.degree_reindex_complexManifoldOrientation`:
+  the mapping degree of a finite holomorphic map is its analytic degree.
+* {forward}`MDifferentiable.degree_reindex_complexManifoldOrientation_of_ne`: the same for a
+  nonconstant holomorphic map from a compact connected Riemann surface.
+* {forward}`MDifferentiable.degree_reindex_complexManifoldOrientation_nonneg`: the mapping degree of
+  a holomorphic map is nonnegative.
+* {forward}`MDifferentiable.degree_reindex_complexManifoldOrientation_eq_zero_iff`: it vanishes
+  exactly for constant maps.
+* {forward}`MDifferentiable.degree_reindex_complexManifoldOrientation_eq_one_iff`: it is $`1`
+  exactly for biholomorphisms.
+* {forward}`MDifferentiable.degree_reindex_complexManifoldOrientation_eq_one_iff_exists_smul`: a
+  holomorphic map of the Riemann sphere has mapping degree one exactly when it is a Möbius
+  transformation.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.degree_reindex_complexManifoldOrientation_smul`: a
+  Möbius transformation of $`\operatorname{PSL}(2, \mathbb{C})` has mapping degree one.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.degree_reindex_complexManifoldOrientation_comp_smul`:
   precomposing a smooth map from the Riemann sphere with a Möbius transformation preserves its
   mapping degree.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
   §4 (the degree of a holomorphic map between compact Riemann surfaces).
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 17 (the degree of a smooth map).
 -/
 
@@ -90,11 +96,11 @@ variable {X Y : Type} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘
 
 namespace FiniteHolomorphicMap
 
-/-- **The mapping degree of a finite holomorphic map is its analytic degree.** For the canonical
-orientations of compact Riemann surfaces `X` and `Y`, with `Y` connected, the signed count
-`TauCeti.degree` of the preimages of a regular value of a finite holomorphic map `f : X → Y` is
-the number `TauCeti.RiemannSurface.degree f` of preimages of any point counted with local
-multiplicities. -/
+/-- *The mapping degree of a finite holomorphic map is its analytic degree.* For the canonical
+orientations of compact Riemann surfaces {lean}`X` and {lean}`Y`, with {lean}`Y` connected, the
+signed count {name}`TauCeti.degree` of the preimages of a regular value of a finite holomorphic map
+$`f : X \to Y` is the number {lean}`TauCeti.RiemannSurface.degree f` of preimages of any point
+counted with local multiplicities. -/
 theorem degree_reindex_complexManifoldOrientation [CompactSpace X] [PreconnectedSpace Y]
     (f : FiniteHolomorphicMap X Y) :
     TauCeti.degree ((complexManifoldOrientation ℂ X).reindex
@@ -142,7 +148,7 @@ theorem degree_reindex_complexManifoldOrientation_of_ne (hf : MDifferentiable �
   simpa using
     (FiniteHolomorphicMap.ofMDifferentiable hf hne).degree_reindex_complexManifoldOrientation
 
-/-- **The mapping degree of a holomorphic map is nonnegative**, for the canonical orientations of
+/-- *The mapping degree of a holomorphic map is nonnegative*, for the canonical orientations of
 a compact connected Riemann surface and a connected one. -/
 theorem degree_reindex_complexManifoldOrientation_nonneg (hf : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) f) :
     0 ≤ TauCeti.degree ((complexManifoldOrientation ℂ X).reindex
@@ -155,7 +161,7 @@ theorem degree_reindex_complexManifoldOrientation_nonneg (hf : MDifferentiable �
     rw [degree_reindex_complexManifoldOrientation_of_ne hf hc]
     exact Int.natCast_nonneg _
 
-/-- **A holomorphic map has mapping degree zero exactly when it is constant**, for the canonical
+/-- *A holomorphic map has mapping degree zero exactly when it is constant*, for the canonical
 orientations of a compact connected Riemann surface and a connected one. -/
 theorem degree_reindex_complexManifoldOrientation_eq_zero_iff
     (hf : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) f) :
@@ -172,7 +178,7 @@ theorem degree_reindex_complexManifoldOrientation_eq_zero_iff
   rw [FiniteHolomorphicMap.coe_ofMDifferentiable] at hpos
   omega
 
-/-- **A holomorphic map has mapping degree one exactly when it is a biholomorphism**, for the
+/-- *A holomorphic map has mapping degree one exactly when it is a biholomorphism*, for the
 canonical orientations of a nonempty compact connected Riemann surface and a connected one. -/
 theorem degree_reindex_complexManifoldOrientation_eq_one_iff [Nonempty X]
     (hf : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) f) :
@@ -207,9 +213,10 @@ theorem degree_reindex_complexManifoldOrientation_eq_one_iff [Nonempty X]
       fun _ h ↦ Φ.injective (by simpa using h)
     rwa [FiniteHolomorphicMap.coe_ofMDifferentiable] at h
 
-/-- **The holomorphic maps of the Riemann sphere of degree one are the Möbius transformations.** A
-holomorphic map `f` of the Riemann sphere has mapping degree one, for the canonical orientation of
-the sphere, exactly when it is `z ↦ g • z` for some `g ∈ GL(2, ℂ)`. -/
+/-- *The holomorphic maps of the Riemann sphere of degree one are the Möbius transformations.* A
+holomorphic map {lean}`f` of the Riemann sphere has mapping degree one, for the canonical
+orientation of the sphere, exactly when it is $`z \mapsto g \cdot z` for some
+$`g \in \operatorname{GL}(2, \mathbb{C})`. -/
 theorem degree_reindex_complexManifoldOrientation_eq_one_iff_exists_smul
     {f : OnePoint ℂ → OnePoint ℂ} (hf : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) f) :
     TauCeti.degree ((complexManifoldOrientation ℂ (OnePoint ℂ)).reindex
@@ -227,7 +234,7 @@ theorem degree_reindex_complexManifoldOrientation_eq_one_iff_exists_smul
 end MDifferentiable
 
 open scoped MatrixGroups in
-/-- **A Möbius transformation has mapping degree one**, for the canonical orientation of the
+/-- *A Möbius transformation has mapping degree one*, for the canonical orientation of the
 Riemann sphere. -/
 theorem Matrix.ProjectiveSpecialLinearGroup.degree_reindex_complexManifoldOrientation_smul
     (g : PSL(2, ℂ)) :
@@ -242,9 +249,10 @@ theorem Matrix.ProjectiveSpecialLinearGroup.degree_reindex_complexManifoldOrient
   | H s => exact ⟨s, funext fun z ↦ OnePoint.pslMk_smul s z⟩
 
 open scoped MatrixGroups in
-/-- **Möbius reparametrization preserves the mapping degree.** For a smooth map `f` from the
-Riemann sphere, with its canonical orientation, to a connected oriented boundaryless surface `P`,
-precomposing `f` with a Möbius transformation does not change its mapping degree. -/
+/-- *Möbius reparametrization preserves the mapping degree.* For a smooth map {lean}`f` from the
+Riemann sphere, with its canonical orientation, to a connected oriented boundaryless surface
+{lean}`P`, precomposing {lean}`f` with a Möbius transformation does not change its mapping degree.
+-/
 theorem Matrix.ProjectiveSpecialLinearGroup.degree_reindex_complexManifoldOrientation_comp_smul
     {E H P : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace P] [ChartedSpace H P]

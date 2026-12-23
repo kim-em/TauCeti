@@ -9,22 +9,26 @@ public import TauCeti.Analysis.Complex.RiemannSurface.Differential.Canonical.Bas
 import Mathlib.Analysis.Complex.Liouville
 import TauCeti.Analysis.Complex.RiemannSurface.Differential.IdentityTheorem
 import TauCeti.Analysis.Complex.RiemannSurface.RationalFunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A canonical divisor on the Riemann sphere
 
-The differential `dz` of the affine coordinate on `OnePoint ℂ` has no zeros or poles at
-finite points and has a double pole at infinity. In the coordinate `w = 1/z` it is
-`-w⁻² dw`, an instance of the transformation law `ω = -g(1/w) / w² dw` for a `1`-form
-`ω = g(z) dz` (`TauCeti.RiemannSurface.OneForm.coeff_invChart_eq_neg_inv_sq_mul`). Thus its
-divisor is `-2[∞]`, an explicit canonical divisor of degree `-2`.
-This is the sphere contribution in the canonical-divisor form of Riemann–Hurwitz.
+The differential $`dz` of the affine coordinate on {lean}`OnePoint ℂ` has no zeros or poles at
+finite points and has a double pole at infinity. In the coordinate $`w = 1/z` it is $`-w^{-2} dw`,
+an instance of the transformation law $`\omega = -g(1/w) / w^2 dw` for a $`1`-form
+$`\omega = g(z) dz` ({forward}`TauCeti.RiemannSurface.OneForm.coeff_invChart_eq_neg_inv_sq_mul`).
+Thus its divisor is $`-2[\infty]`, an explicit canonical divisor of degree $`-2`. This is the sphere
+contribution in the canonical-divisor form of Riemann–Hurwitz.
 
-The sphere has no nonzero holomorphic `1`-form
-(`TauCeti.RiemannSurface.holomorphicOneForms_onePoint_eq_bot`). If `η = f dz` is holomorphic, then
-`f` is entire, and in the coordinate `w = 1/z` the form is `-f(1/w) w⁻² dw` with holomorphic
-coefficient `g`, so `f(z) = -g(1/z) z⁻²` tends to zero at infinity and vanishes by Liouville's
-theorem. So `h⁰(K) = 0` on the sphere, the genus-zero case of `h⁰(K) = g`.
+The sphere has no nonzero holomorphic $`1`-form
+({forward}`TauCeti.RiemannSurface.holomorphicOneForms_onePoint_eq_bot`). If $`\eta = f dz` is
+holomorphic, then $`f` is entire, and in the coordinate $`w = 1/z` the form is $`-f(1/w) w^{-2} dw`
+with holomorphic coefficient $`g`, so $`f(z) = -g(1/z) z^{-2}` tends to zero at infinity and
+vanishes by Liouville's theorem. So $`h^0(K) = 0` on the sphere, the genus-zero case of
+$`h^0(K) = g`.
 
 The affine coordinate itself is assigned the value zero at infinity. Its manifold
 differential there is likewise a junk value; meromorphy, order and divisor only depend
@@ -32,7 +36,7 @@ on punctured neighbourhoods, so the double pole is retained.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, GTM 81, §§9 and 17
+* Otto Forster, _Lectures on Riemann Surfaces_, GTM 81, §§9 and 17
   (meromorphic differentials and the canonical divisor of the sphere, and the absence of
   holomorphic differentials on it).
 -/
@@ -46,12 +50,12 @@ namespace TauCeti.RiemannSurface
 
 open AlgebraicGeometry WeilDivisor
 
-/-- The meromorphic differential `dz` on the sphere, obtained by differentiating the
+/-- The meromorphic differential $`dz` on the sphere, obtained by differentiating the
 affine coordinate. Its value at infinity is irrelevant to its meromorphic germ. -/
 def sphereCoordinateDifferential : OneForm (OnePoint ℂ) :=
   mvfderiv 𝓘(ℂ) (affineChart : OnePoint ℂ → ℂ)
 
-/-- In the affine chart the coefficient of `dz` is the constant one. -/
+/-- In the affine chart the coefficient of $`dz` is the constant one. -/
 @[simp]
 theorem coeff_sphereCoordinateDifferential_affineChart :
     sphereCoordinateDifferential.coeff affineChart = fun _ => 1 := by
@@ -60,8 +64,8 @@ theorem coeff_sphereCoordinateDifferential_affineChart :
   rw [sphereCoordinateDifferential, OneForm.coeff_mvfderiv he (by simp)]
   simp [comp_def]
 
-/-- **The transformation law between the two charts of the sphere.** If `ω = g(z) dz` in the
-affine chart, then `ω = -g(1/w) / w² dw` in the inverted chart, at every `w ≠ 0`. -/
+/-- *The transformation law between the two charts of the sphere.* If $`\omega = g(z) dz` in the
+affine chart, then $`\omega = -g(1/w) / w^2 dw` in the inverted chart, at every $`w \ne 0`. -/
 theorem OneForm.coeff_invChart_eq_neg_inv_sq_mul (ω : OneForm (OnePoint ℂ)) {w : ℂ}
     (hw : w ≠ 0) : ω.coeff invChart w = -(w ^ 2)⁻¹ * ω.coeff affineChart w⁻¹ := by
   have hw' : w⁻¹ ≠ 0 := inv_ne_zero hw
@@ -71,7 +75,7 @@ theorem OneForm.coeff_invChart_eq_neg_inv_sq_mul (ω : OneForm (OnePoint ℂ)) {
   rw [invChart_coe, inv_inv, affineChart_coe, affineChart_comp_invChart_symm, deriv_inv] at h
   rw [h, mul_comm]
 
-/-- The coefficient of an everywhere meromorphic `1`-form in the inverted chart is meromorphic. -/
+/-- The coefficient of an everywhere meromorphic $`1`-form in the inverted chart is meromorphic. -/
 theorem OneForm.meromorphicAt_coeff_invChart {ω : OneForm (OnePoint ℂ)}
     (hω : ∀ x, ω.MeromorphicAt x) (w : ℂ) : _root_.MeromorphicAt (ω.coeff invChart) w := by
   rcases eq_or_ne w 0 with rfl | hw
@@ -98,14 +102,14 @@ theorem OneForm.meromorphicOrderAt_coeff_invChart_nonneg {ω : OneForm (OnePoint
   have := order_nonneg_of_notMem_support hω hwS
   rwa [order_eq_of_mem_maximalAtlas invChart_mem_maximalAtlas hsrc, invChart_coe, inv_inv] at this
 
-/-- The differential `dz` is holomorphic at every finite point of the sphere. -/
+/-- The differential $`dz` is holomorphic at every finite point of the sphere. -/
 theorem holomorphicAt_sphereCoordinateDifferential_coe (z : ℂ) :
     sphereCoordinateDifferential.HolomorphicAt (z : OnePoint ℂ) := by
   rw [OneForm.holomorphicAt_def, chartAt_coe,
     coeff_sphereCoordinateDifferential_affineChart]
   exact analyticAt_const
 
-/-- The differential `dz` has order zero at every finite point. -/
+/-- The differential $`dz` has order zero at every finite point. -/
 @[simp]
 theorem order_sphereCoordinateDifferential_coe (z : ℂ) :
     sphereCoordinateDifferential.order (z : OnePoint ℂ) = 0 := by
@@ -113,14 +117,14 @@ theorem order_sphereCoordinateDifferential_coe (z : ℂ) :
   rw [_root_.meromorphicOrderAt_const]
   norm_num
 
-/-- In the inverted coordinate, `dz = -w⁻² dw`, so `dz` has a double pole at infinity. -/
+/-- In the inverted coordinate, $`dz = -w^{-2} dw`, so $`dz` has a double pole at infinity. -/
 @[simp]
 theorem order_sphereCoordinateDifferential_infty :
     sphereCoordinateDifferential.order ∞ = (-2 : ℤ) := by
   exact OneForm.order_mvfderiv (by norm_num : (-1 : ℤ) ≠ 0)
     meromorphicOrderAt_affineChart_infty
 
-/-- The differential `dz` is meromorphic everywhere on the sphere. -/
+/-- The differential $`dz` is meromorphic everywhere on the sphere. -/
 theorem meromorphicAt_sphereCoordinateDifferential (x : OnePoint ℂ) :
     sphereCoordinateDifferential.MeromorphicAt x := by
   apply OneForm.meromorphicAt_mvfderiv
@@ -129,12 +133,12 @@ theorem meromorphicAt_sphereCoordinateDifferential (x : OnePoint ℂ) :
     rw [MeromorphicFunction.finitePart_def, MeromorphicFunction.coordinate_apply]
   simpa only [hcoord] using MeromorphicFunction.coordinate.meromorphicAt_finitePart x
 
-/-- The differential `dz` has finite order at every point. -/
+/-- The differential $`dz` has finite order at every point. -/
 theorem order_sphereCoordinateDifferential_ne_top (x : OnePoint ℂ) :
     sphereCoordinateDifferential.order x ≠ ⊤ := by
   induction x using OnePoint.rec <;> simp
 
-/-- The divisor of `dz` on the sphere is `-2[∞]`. -/
+/-- The divisor of $`dz` on the sphere is $`-2[\infty]`. -/
 @[simp]
 theorem divisor_sphereCoordinateDifferential :
     sphereCoordinateDifferential.divisor = (-2 : ℤ) • ofPoint (∞ : OnePoint ℂ) := by
@@ -148,21 +152,21 @@ theorem divisor_sphereCoordinateDifferential :
   | coe z => simp only [order_sphereCoordinateDifferential_coe, WithTop.untop₀_zero,
       coeff_zsmul, coeff_ofPoint_of_ne (coe_ne_infty z), mul_zero]
 
-/-- The sphere has the explicit canonical divisor `-2[∞]`. -/
+/-- The sphere has the explicit canonical divisor $`-2[\infty]`. -/
 theorem isCanonicalDivisor_neg_two_infty :
     IsCanonicalDivisor ((-2 : ℤ) • ofPoint (∞ : OnePoint ℂ)) := by
   rw [← divisor_sphereCoordinateDifferential]
   exact isCanonicalDivisor_divisor meromorphicAt_sphereCoordinateDifferential
     order_sphereCoordinateDifferential_ne_top
 
-/-- The explicit canonical divisor of the sphere has degree `-2`. -/
+/-- The explicit canonical divisor of the sphere has degree $`-2`. -/
 theorem degree_divisor_sphereCoordinateDifferential :
     WeilDivisor.degree sphereCoordinateDifferential.divisor = -2 := by
   simp [divisor_sphereCoordinateDifferential, degree_ofPoint]
 
-/-- **The sphere has no nonzero holomorphic `1`-form.** A holomorphic `η = f dz` has entire
-coefficient `f` with `f(z) = -g(1/z) z⁻²` for the holomorphic coefficient `g` at infinity, so `f`
-tends to zero at infinity and vanishes by Liouville's theorem. -/
+/-- *The sphere has no nonzero holomorphic $`1`-form.* A holomorphic $`\eta = f dz` has entire
+coefficient $`f` with $`f(z) = -g(1/z) z^{-2}` for the holomorphic coefficient $`g` at infinity, so
+$`f` tends to zero at infinity and vanishes by Liouville's theorem. -/
 theorem holomorphicOneForms_onePoint_eq_bot : holomorphicOneForms (OnePoint ℂ) = ⊥ := by
   refine (Submodule.eq_bot_iff _).2 fun η hη ↦ ?_
   have hη' := mem_holomorphicOneForms.1 hη
@@ -195,8 +199,8 @@ theorem holomorphicOneForms_onePoint_eq_bot : holomorphicOneForms (OnePoint ℂ)
     exact _root_.meromorphicOrderAt_eq_top_iff.2 (Eventually.of_forall fun z ↦ congrFun hf0 z)
   exact (OneForm.order_eq_top_iff_eq_zero hη' _).1 hord
 
-/-- **`h⁰(K) = 0` on the sphere**: the space of holomorphic `1`-forms on `OnePoint ℂ` has
-dimension zero, the genus-zero case of `h⁰(K) = g`. -/
+/-- *$`h^0(K) = 0` on the sphere*: the space of holomorphic $`1`-forms on {lean}`OnePoint ℂ` has
+dimension zero, the genus-zero case of $`h^0(K) = g`. -/
 theorem finrank_holomorphicOneForms_onePoint :
     Module.finrank ℂ (holomorphicOneForms (OnePoint ℂ)) = 0 := by
   rw [holomorphicOneForms_onePoint_eq_bot, finrank_bot]

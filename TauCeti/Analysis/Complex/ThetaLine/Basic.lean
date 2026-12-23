@@ -13,83 +13,103 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import TauCeti.Analysis.Complex.UpperHalfPlane.PeriodPair
 import TauCeti.Analysis.SpecialFunctions.Exp.Periodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The level-`k` theta line on a complex torus
+# The level-$`k` theta line on a complex torus
 
-Fix `τ ∈ ℂ`, an integer level `k` and real characteristics `α, β`. The group `ℤ × ℤ` acts on
-`ℂ × ℂ` by `(m, n) · (z, v) = (z + m + n τ, e_(m,n)(z) v)` through the factor of automorphy
-(`TauCeti.thetaFactor`)
+Fix $`\tau \in \mathbb{C}`, an integer level $`k` and real characteristics $`\alpha, \beta`. The
+group $`\mathbb{Z} \times \mathbb{Z}` acts on $`\mathbb{C} \times \mathbb{C}` by
+$`(m, n) \cdot (z, v) = (z + m + n \tau, e_{m,n}(z) v)` through the factor of automorphy
+({forward}`TauCeti.thetaFactor`)
 
-`e_(m,n)(z) = exp (2πi(mα + nβ) - πikn²τ - 2πiknz)`,
+$`e_{m,n}(z) = \exp(2\pi i(m\alpha + n\beta) - \pi i k n^2 \tau - 2\pi i k n z)`,
 
-whose generators are `e_(1,0)(z) = exp (2πiα)` and `e_(0,1)(z) = exp (2πiβ - πikτ - 2πikz)`.
-The cocycle law `e_(m + m', n + n')(z) = e_(m,n)(z + m' + n' τ) e_(m',n')(z)`
-(`TauCeti.thetaFactor_add`) makes this a `ℤ²`-action for every `τ ∈ ℂ`. When `Im τ ≠ 0`, `ℤ + τℤ`
-is a lattice in `ℂ` and the quotient of `ℂ × ℂ` by this action is the theta line of level `k` and
-characteristics `(α, β)` on the complex torus `ℂ / (ℤ + τℤ)`. The cocycle law uses that `k` is an
-integer: for an arbitrary real level `k : ℝ`, the two ways of composing the `1`- and
-`τ`-translations differ by `exp (-2πik)`
-(`TauCeti.thetaGeneratorFactor_mul_add_one_eq_exp_neg_mul`), so they commute if and only if `k` is
-an integer (`TauCeti.thetaGeneratorFactor_mul_add_one_eq_mul_iff_exists_intCast_eq`).
-Shifting `(α, β)` by integers leaves `thetaFactor` invariant (`TauCeti.thetaFactor_add_intCast`).
-Functions `s` on `ℂ` satisfying `s (z + m + nτ) = e_(m,n)(z) s z` for all `(m, n) ∈ ℤ²` are
-precisely those satisfying the two generator laws (`TauCeti.forall_add_eq_thetaFactor_mul_iff`).
-Multiplying factors adds levels and characteristics (`TauCeti.thetaFactor_mul_thetaFactor`),
-corresponding to the tensor product of theta lines when `Im τ ≠ 0`.
+whose generators are $`e_{1,0}(z) = \exp(2\pi i \alpha)` and
+$`e_{0,1}(z) = \exp(2\pi i \beta - \pi i k \tau - 2\pi i k z)`. The cocycle law
+$`e_{m + m', n + n'}(z) = e_{m,n}(z + m' + n' \tau) e_{m',n'}(z)`
+({forward}`TauCeti.thetaFactor_add`) makes this a $`\mathbb{Z}^2`-action for every
+$`\tau \in \mathbb{C}`. When $`\operatorname{Im} \tau \ne 0`, $`\mathbb{Z} + \tau\mathbb{Z}` is a
+lattice in $`\mathbb{C}` and the quotient of $`\mathbb{C} \times \mathbb{C}` by this action is the
+theta line of level $`k` and characteristics $`(\alpha, \beta)` on the complex torus
+$`\mathbb{C} / (\mathbb{Z} + \tau\mathbb{Z})`. The cocycle law uses that $`k` is an integer: for an
+arbitrary real level $`k : \mathbb{R}`, the two ways of composing the $`1`- and $`\tau`-translations
+differ by $`\exp(-2\pi i k)` ({forward}`TauCeti.thetaGeneratorFactor_mul_add_one_eq_exp_neg_mul`),
+so they commute if and only if $`k` is an integer
+({forward}`TauCeti.thetaGeneratorFactor_mul_add_one_eq_mul_iff_exists_intCast_eq`). Shifting
+$`(\alpha, \beta)` by integers leaves {forward (full := TauCeti.thetaFactor)}`thetaFactor` invariant
+({forward}`TauCeti.thetaFactor_add_intCast`). Functions $`s` on $`\mathbb{C}` satisfying
+$`s(z + m + n\tau) = e_{m,n}(z) s(z)` for all $`(m, n) \in \mathbb{Z}^2` are precisely those
+satisfying the two generator laws ({forward}`TauCeti.forall_add_eq_thetaFactor_mul_iff`).
+Multiplying factors adds levels and characteristics
+({forward}`TauCeti.thetaFactor_mul_thetaFactor`), corresponding to the tensor product of theta lines
+when $`\operatorname{Im} \tau \ne 0`.
 
-For `Im τ ≠ 0` the function `h(z) = exp (-2πk (Im z)² / Im τ)` (`TauCeti.thetaMetric`) satisfies
-`h(z + λ) |e_λ(z)|² = h(z)` (`TauCeti.thetaMetric_add_mul_norm_thetaFactor_sq`), so it is a
-Hermitian metric on the theta line: for two sections `s, t` the pairing `h s conj t` is invariant
-under the lattice, that is, it descends to the torus (`TauCeti.thetaMetric_add_mul_mul_conj`).
-For `Im τ ≠ 0` the pointwise norm `h |s|²` of a continuous section is therefore bounded
-(`TauCeti.exists_thetaMetric_mul_norm_sq_le`).
+For $`\operatorname{Im} \tau \ne 0` the function
+$`h(z) = \exp(-2\pi k (\operatorname{Im} z)^2 / \operatorname{Im} \tau)`
+({forward}`TauCeti.thetaMetric`) satisfies $`h(z + \lambda) |e_\lambda(z)|^2 = h(z)`
+({forward}`TauCeti.thetaMetric_add_mul_norm_thetaFactor_sq`), so it is a Hermitian metric on the
+theta line: for two sections $`s, t` the pairing $`h \, s \, \overline{t}` is invariant under the
+lattice, that is, it descends to the torus ({forward}`TauCeti.thetaMetric_add_mul_mul_conj`). For
+$`\operatorname{Im} \tau \ne 0` the pointwise norm $`h |s|^2` of a continuous section is therefore
+bounded ({forward}`TauCeti.exists_thetaMetric_mul_norm_sq_le`).
 
-The Chern connection of `h` on holomorphic sections is `d + A dz` with
-`A = ∂ log h = 2πik Im z / Im τ` (`TauCeti.thetaConnectionForm`,
-`TauCeti.wirtingerDeriv_apply_one_log_thetaMetric`), computed from the Wirtinger derivatives
-`∂ Im = -i/2` and `∂bar Im = i/2` (`TauCeti.wirtingerDeriv_apply_one_ofReal_im`,
-`TauCeti.conjWirtingerDeriv_apply_one_ofReal_im`). It is compatible with the factor of automorphy:
-`A(z + λ) + e_λ'(z) / e_λ(z) = A(z)` (`TauCeti.thetaConnectionForm_add_add_logDeriv_thetaFactor`),
-which is the transformation law of a connection form under the transition function `e_λ`, so the
-connection descends to the theta line. Its curvature is `∂bar A d(conj z) ∧ dz` with
-`∂bar A = -πk / Im τ` (`TauCeti.conjWirtingerDeriv_apply_one_thetaConnectionForm`). In the real
-coordinates `z = q + τ p`, `d(conj z) ∧ dz = 2i Im τ dq ∧ dp`, so the curvature is
-`-2πik dq ∧ dp`; this is `-(i/ℏ) ω` for the symplectic form `ω = 2πℏk dq ∧ dp`, so the theta line
-of level `k` is a prequantum line of `ω`.
+The Chern connection of $`h` on holomorphic sections is $`d + A \, dz` with
+$`A = \partial \log h = 2\pi i k \operatorname{Im} z / \operatorname{Im} \tau`
+({forward}`TauCeti.thetaConnectionForm`,
+{forward}`TauCeti.wirtingerDeriv_apply_one_log_thetaMetric`), computed from the Wirtinger
+derivatives $`\partial \operatorname{Im} = -i/2` and $`\bar\partial \operatorname{Im} = i/2`
+({name}`TauCeti.wirtingerDeriv_apply_one_ofReal_im`,
+{name}`TauCeti.conjWirtingerDeriv_apply_one_ofReal_im`). It is compatible with the factor of
+automorphy: $`A(z + \lambda) + e_\lambda'(z) / e_\lambda(z) = A(z)`
+({forward}`TauCeti.thetaConnectionForm_add_add_logDeriv_thetaFactor`), which is the transformation
+law of a connection form under the transition function $`e_\lambda`, so the connection descends to
+the theta line. Its curvature is $`\bar\partial A \, d\overline{z} \wedge dz` with
+$`\bar\partial A = -\pi k / \operatorname{Im} \tau`
+({forward}`TauCeti.conjWirtingerDeriv_apply_one_thetaConnectionForm`). In the real coordinates
+$`z = q + \tau p`, $`d\overline{z} \wedge dz = 2i \operatorname{Im} \tau \, dq \wedge dp`, so the
+curvature is $`-2\pi i k \, dq \wedge dp`; this is $`-(i/\hbar) \omega` for the symplectic form
+$`\omega = 2\pi\hbar k \, dq \wedge dp`, so the theta line of level $`k` is a prequantum line of
+$`\omega`.
 
 ## Main definitions
 
-* `TauCeti.thetaFactor k τ α β m n z`: the factor of automorphy `e_(m,n)(z)`.
-* `TauCeti.thetaMetric k τ z`: the Hermitian metric `exp (-2πk (Im z)² / Im τ)`.
-* `TauCeti.thetaConnectionForm k τ z`: the `dz`-coefficient `2πik Im z / Im τ` of its Chern
-  connection form.
+* {forward_lean}`TauCeti.thetaFactor k τ α β m n z`: the factor of automorphy $`e_{m,n}(z)`.
+* {forward_lean}`TauCeti.thetaMetric k τ z`: the Hermitian metric
+  $`\exp(-2\pi k (\operatorname{Im} z)^2 / \operatorname{Im} \tau)`.
+* {forward_lean}`TauCeti.thetaConnectionForm k τ z`: the $`dz`-coefficient
+  $`2\pi i k \operatorname{Im} z / \operatorname{Im} \tau` of its Chern connection form.
 
 ## Main results
 
-* `TauCeti.thetaFactor_add`: the cocycle law.
-* `TauCeti.thetaFactor_add_intCast_left`, `TauCeti.thetaFactor_add_intCast_right`, and
-  `TauCeti.thetaFactor_add_intCast`: shifting characteristics by integers leaves `thetaFactor`
-  unchanged.
-* `TauCeti.thetaFactor_mul_thetaFactor`: multiplying factors adds levels and characteristics.
-* `TauCeti.thetaGeneratorFactor_mul_add_one_eq_exp_neg_mul` and
-  `TauCeti.thetaGeneratorFactor_mul_add_one_eq_mul_iff_exists_intCast_eq`: integrality
+* {forward}`TauCeti.thetaFactor_add`: the cocycle law.
+* {forward}`TauCeti.thetaFactor_add_intCast_left`, {forward}`TauCeti.thetaFactor_add_intCast_right`,
+  and {forward}`TauCeti.thetaFactor_add_intCast`: shifting characteristics by integers leaves
+  {forward (full := TauCeti.thetaFactor)}`thetaFactor` unchanged.
+* {forward}`TauCeti.thetaFactor_mul_thetaFactor`: multiplying factors adds levels and
+  characteristics.
+* {forward}`TauCeti.thetaGeneratorFactor_mul_add_one_eq_exp_neg_mul` and
+  {forward}`TauCeti.thetaGeneratorFactor_mul_add_one_eq_mul_iff_exists_intCast_eq`: integrality
   obstruction at real level.
-* `TauCeti.forall_add_eq_thetaFactor_mul_iff`: the `ℤ²`-automorphy law is equivalent to the
-  two generator laws.
-* `TauCeti.thetaMetric_add_mul_norm_thetaFactor_sq`, `TauCeti.thetaMetric_add_mul_mul_conj`,
-  `TauCeti.thetaMetric_add_mul_norm_sq`: the metric descends to the torus.
-* `TauCeti.exists_thetaMetric_mul_norm_sq_le`: continuous sections have bounded pointwise norm.
-* `TauCeti.wirtingerDeriv_apply_one_log_thetaMetric`,
-  `TauCeti.thetaConnectionForm_add_add_logDeriv_thetaFactor`,
-  `TauCeti.conjWirtingerDeriv_apply_one_thetaConnectionForm`: the Chern connection form, its
-  gauge law, and its curvature.
+* {forward}`TauCeti.forall_add_eq_thetaFactor_mul_iff`: the $`\mathbb{Z}^2`-automorphy law is
+  equivalent to the two generator laws.
+* {forward}`TauCeti.thetaMetric_add_mul_norm_thetaFactor_sq`,
+  {forward}`TauCeti.thetaMetric_add_mul_mul_conj`, {forward}`TauCeti.thetaMetric_add_mul_norm_sq`:
+  the metric descends to the torus.
+* {forward}`TauCeti.exists_thetaMetric_mul_norm_sq_le`: continuous sections have bounded pointwise
+  norm.
+* {forward}`TauCeti.wirtingerDeriv_apply_one_log_thetaMetric`,
+  {forward}`TauCeti.thetaConnectionForm_add_add_logDeriv_thetaFactor`,
+  {forward}`TauCeti.conjWirtingerDeriv_apply_one_thetaConnectionForm`: the Chern connection form,
+  its gauge law, and its curvature.
 
 ## References
 
-* David Mumford, *Tata Lectures on Theta I*, Progress in Mathematics 28, Birkhäuser, 1983,
+* David Mumford, _Tata Lectures on Theta I_, Progress in Mathematics 28, Birkhäuser, 1983,
   Chapter I, §§1–3 (theta functions with characteristics and their functional equations).
-* Christina Birkenhake and Herbert Lange, *Complex Abelian Varieties*, second edition,
+* Christina Birkenhake and Herbert Lange, _Complex Abelian Varieties_, second edition,
   Grundlehren der mathematischen Wissenschaften 302, Springer, 2004, Chapter 2 (factors of
   automorphy, the canonical factor and its Hermitian metric).
 -/
@@ -102,10 +122,13 @@ namespace TauCeti
 
 variable (k : ℤ) (τ : ℂ) (α β : ℝ)
 
-/-- The **factor of automorphy** `e_(m,n)(z) = exp (2πi(mα + nβ) - πikn²τ - 2πiknz)` for the
-`ℤ²`-action `(m, n) · z = z + m + nτ` of level `k` and characteristics `(α, β)`. When `Im τ ≠ 0`,
-`ℤ + τℤ` is a lattice and this is the transition multiplier defining the level-`k` theta line on
-the complex torus `ℂ / (ℤ + τℤ)`. -/
+/-- The *factor of automorphy*
+$`e_{m,n}(z) = \exp(2\pi i(m\alpha + n\beta) - \pi i k n^2 \tau - 2\pi i k n z)` for the
+$`\mathbb{Z}^2`-action $`(m, n) \cdot z = z + m + n\tau` of level {lean}`k` and characteristics
+$`(\alpha, \beta)`. When $`\operatorname{Im} \tau \ne 0`, $`\mathbb{Z} + \tau\mathbb{Z}` is a
+lattice and this is the transition multiplier defining the level-{lean}`k` theta line on the complex
+torus $`\mathbb{C} / (\mathbb{Z} + \tau\mathbb{Z})`.
+-/
 noncomputable def thetaFactor (m n : ℤ) (z : ℂ) : ℂ :=
   cexp (2 * π * I * (m * α + n * β) - π * I * k * n ^ 2 * τ - 2 * π * I * k * n * z)
 
@@ -124,18 +147,19 @@ theorem thetaFactor_ne_zero (m n : ℤ) (z : ℂ) : thetaFactor k τ α β m n z
 theorem thetaFactor_zero_zero (z : ℂ) : thetaFactor k τ α β 0 0 z = 1 := by
   simp [thetaFactor_def]
 
-/-- The factor of the first generator `(1, 0)` (translation by `1`). -/
+/-- The factor of the first generator $`(1, 0)` (translation by $`1`). -/
 @[simp]
 theorem thetaFactor_one_zero (z : ℂ) : thetaFactor k τ α β 1 0 z = cexp (2 * π * I * α) := by
   simp [thetaFactor_def]
 
-/-- The factor of the second generator `(0, 1)` (translation by `τ`). -/
+/-- The factor of the second generator $`(0, 1)` (translation by {lean}`τ`). -/
 @[simp]
 theorem thetaFactor_zero_one (z : ℂ) :
     thetaFactor k τ α β 0 1 z = cexp (2 * π * I * β - π * I * k * τ - 2 * π * I * k * z) := by
   simp [thetaFactor_def]
 
-/-- Shifting the first characteristic `α` by an integer leaves `thetaFactor` unchanged. -/
+/-- Shifting the first characteristic {lean}`α` by an integer leaves {name}`thetaFactor` unchanged.
+-/
 @[simp]
 theorem thetaFactor_add_intCast_left (k : ℤ) (τ : ℂ) (α β : ℝ) (a m n : ℤ) (z : ℂ) :
     thetaFactor k τ (α + a) β m n z = thetaFactor k τ α β m n z := by
@@ -147,7 +171,8 @@ theorem thetaFactor_add_intCast_left (k : ℤ) (τ : ℂ) (α β : ℝ) (a m n :
   push_cast
   ring
 
-/-- Shifting the second characteristic `β` by an integer leaves `thetaFactor` unchanged. -/
+/-- Shifting the second characteristic {lean}`β` by an integer leaves {name}`thetaFactor` unchanged.
+-/
 @[simp]
 theorem thetaFactor_add_intCast_right (k : ℤ) (τ : ℂ) (α β : ℝ) (b m n : ℤ) (z : ℂ) :
     thetaFactor k τ α (β + b) m n z = thetaFactor k τ α β m n z := by
@@ -159,13 +184,14 @@ theorem thetaFactor_add_intCast_right (k : ℤ) (τ : ℂ) (α β : ℝ) (b m n 
   push_cast
   ring
 
-/-- Shifting the characteristics `(α, β)` by integers leaves `thetaFactor` unchanged. -/
+/-- Shifting the characteristics $`(\alpha, \beta)` by integers leaves {name}`thetaFactor`
+unchanged. -/
 theorem thetaFactor_add_intCast (k : ℤ) (τ : ℂ) (α β : ℝ) (a b m n : ℤ) (z : ℂ) :
     thetaFactor k τ (α + a) (β + b) m n z = thetaFactor k τ α β m n z := by
   rw [thetaFactor_add_intCast_left, thetaFactor_add_intCast_right]
 
-/-- **The cocycle law** `e_(m + m', n + n')(z) = e_(m,n)(z + m' + n'τ) e_(m',n')(z)` for
-`(m, n), (m', n') ∈ ℤ²`. It holds because the level `k` is an integer. -/
+/-- *The cocycle law* $`e_{m + m', n + n'}(z) = e_{m,n}(z + m' + n'\tau) e_{m',n'}(z)` for
+$`(m, n), (m', n') \in \mathbb{Z}^2`. It holds because the level {lean}`k` is an integer. -/
 theorem thetaFactor_add (m n m' n' : ℤ) (z : ℂ) :
     thetaFactor k τ α β (m + m') (n + n') z =
       thetaFactor k τ α β m n (z + m' + n' * τ) * thetaFactor k τ α β m' n' z := by
@@ -174,7 +200,7 @@ theorem thetaFactor_add (m n m' n' : ℤ) (z : ℂ) :
   exact ⟨k * n * m', by push_cast; ring⟩
 
 /-- Multiplying factors of automorphy adds levels and characteristics (corresponding to tensor
-product of theta lines when `Im τ ≠ 0`). -/
+product of theta lines when $`\operatorname{Im} \tau \ne 0`). -/
 theorem thetaFactor_mul_thetaFactor (k' : ℤ) (α' β' : ℝ) (m n : ℤ) (z : ℂ) :
     thetaFactor k τ α β m n z * thetaFactor k' τ α' β' m n z =
       thetaFactor (k + k') τ (α + α') (β + β') m n z := by
@@ -183,7 +209,8 @@ theorem thetaFactor_mul_thetaFactor (k' : ℤ) (α' β' : ℝ) (m n : ℤ) (z : 
   push_cast
   ring
 
-/-- The modulus of the factor of automorphy: `|e_(m,n)(z)| = exp (πkn (n Im τ + 2 Im z))`. -/
+/-- The modulus of the factor of automorphy:
+$`|e_{m,n}(z)| = \exp(\pi k n (n \operatorname{Im} \tau + 2 \operatorname{Im} z))`. -/
 theorem norm_thetaFactor (m n : ℤ) (z : ℂ) :
     ‖thetaFactor k τ α β m n z‖ = Real.exp (π * k * n * (n * τ.im + 2 * z.im)) := by
   rw [thetaFactor_def, Complex.norm_exp]
@@ -192,7 +219,8 @@ theorem norm_thetaFactor (m n : ℤ) (z : ℂ) :
     intCast_re, intCast_im, re_ofNat, im_ofNat, sq]
   ring
 
-/-- The factor of automorphy is holomorphic in `z`, with derivative `-2πikn e_(m,n)(z)`. -/
+/-- The factor of automorphy is holomorphic in {lean}`z`, with derivative
+$`-2\pi i k n \, e_{m,n}(z)`. -/
 theorem hasDerivAt_thetaFactor (m n : ℤ) (z : ℂ) :
     HasDerivAt (thetaFactor k τ α β m n)
       (-(2 * π * I * k * n) * thetaFactor k τ α β m n z) z := by
@@ -204,15 +232,16 @@ theorem hasDerivAt_thetaFactor (m n : ℤ) (z : ℂ) :
   rw [mul_comm]
   exact h.cexp
 
-/-- The logarithmic derivative of the factor of automorphy is the constant `-2πikn`. -/
+/-- The logarithmic derivative of the factor of automorphy is the constant $`-2\pi i k n`. -/
 @[simp]
 theorem logDeriv_thetaFactor (m n : ℤ) (z : ℂ) :
     logDeriv (thetaFactor k τ α β m n) z = -(2 * π * I * k * n) := by
   rw [logDeriv_apply, (hasDerivAt_thetaFactor m n z).deriv,
     mul_div_cancel_right₀ _ (thetaFactor_ne_zero m n z)]
 
-/-- For an arbitrary real level `k : ℝ`, composing the `z ↦ z + 1` and `z ↦ z + τ` automorphy
-factors in the two orders differs by the constant phase `exp (-2πik)`. -/
+/-- For an arbitrary real level $`k : \mathbb{R}`, composing the $`z \mapsto z + 1` and
+$`z \mapsto z + \tau` automorphy factors in the two orders differs by the constant phase
+$`\exp(-2\pi i k)`. -/
 theorem thetaGeneratorFactor_mul_add_one_eq_exp_neg_mul (k : ℝ) (τ : ℂ) (α β : ℝ) (z : ℂ) :
     cexp (2 * π * I * β - π * I * k * τ - 2 * π * I * k * (z + 1)) * cexp (2 * π * I * α) =
       cexp (-2 * π * I * k) *
@@ -221,9 +250,9 @@ theorem thetaGeneratorFactor_mul_add_one_eq_exp_neg_mul (k : ℝ) (τ : ℂ) (α
   congr 1
   ring
 
-/-- **Integrality obstruction for the torus automorphy factor.** The `z ↦ z + 1` and `z ↦ z + τ`
-generator factors at real level `k : ℝ` satisfy the abelian compatibility relation if and only if
-`k` is an integer. -/
+/-- *Integrality obstruction for the torus automorphy factor.* The $`z \mapsto z + 1` and
+$`z \mapsto z + \tau` generator factors at real level $`k : \mathbb{R}` satisfy the abelian
+compatibility relation if and only if {lean}`k` is an integer. -/
 theorem thetaGeneratorFactor_mul_add_one_eq_mul_iff_exists_intCast_eq (k : ℝ) (τ : ℂ) (α β : ℝ)
     (z : ℂ) :
     cexp (2 * π * I * β - π * I * k * τ - 2 * π * I * k * (z + 1)) * cexp (2 * π * I * α) =
@@ -237,8 +266,8 @@ theorem thetaGeneratorFactor_mul_add_one_eq_mul_iff_exists_intCast_eq (k : ℝ) 
     Complex.exp_two_pi_mul_I_mul_ofReal_eq_one_iff]
   exact exists_congr fun _ => eq_comm
 
-/-- The automorphy law propagates along the cocycle law: if it holds at `(m, n)` and `(m', n')`
-it holds at `(m + m', n + n')`. -/
+/-- The automorphy law propagates along the cocycle law: if it holds at $`(m, n)` and $`(m', n')`
+it holds at $`(m + m', n + n')`. -/
 private theorem add_eq_thetaFactor_mul_of_add {s : ℂ → ℂ} {m n m' n' : ℤ}
     (h : ∀ z, s (z + m + n * τ) = thetaFactor k τ α β m n z * s z)
     (h' : ∀ z, s (z + m' + n' * τ) = thetaFactor k τ α β m' n' z * s z) (z : ℂ) :
@@ -250,7 +279,8 @@ private theorem add_eq_thetaFactor_mul_of_add {s : ℂ → ℂ} {m n m' n' : ℤ
   rw [harg, h' z] at hz
   rw [hz, thetaFactor_add, mul_assoc]
 
-/-- The pairs `(m, n) ∈ ℤ²` at which a function satisfies the automorphy law form a subgroup. -/
+/-- The pairs $`(m, n) \in \mathbb{Z}^2` at which a function satisfies the automorphy law form a
+subgroup. -/
 private noncomputable def automorphySubgroup (s : ℂ → ℂ) : AddSubgroup (ℤ × ℤ) where
   carrier := {p | ∀ z, s (z + p.1 + p.2 * τ) = thetaFactor k τ α β p.1 p.2 z * s z}
   zero_mem' := fun z ↦ by simp
@@ -274,11 +304,12 @@ private theorem mem_automorphySubgroup {s : ℂ → ℂ} {p : ℤ × ℤ} :
       ∀ z, s (z + p.1 + p.2 * τ) = thetaFactor k τ α β p.1 p.2 z * s z :=
   Iff.rfl
 
-/-- **Generator criterion for `ℤ²`-automorphy.** For any `τ : ℂ`, a function satisfies the
-`ℤ²`-automorphy law `s (z + m + nτ) = e_(m,n)(z) s z` for every `(m, n) ∈ ℤ²` exactly when it
-satisfies it for the generators: `s (z + 1) = exp (2πiα) s z` and
-`s (z + τ) = exp (2πiβ - πikτ - 2πikz) s z` (defining a section of the theta line when
-`Im τ ≠ 0`). -/
+/-- *Generator criterion for $`\mathbb{Z}^2`-automorphy.* For any $`\tau : \mathbb{C}`, a function
+satisfies the $`\mathbb{Z}^2`-automorphy law $`s(z + m + n\tau) = e_{m,n}(z) s(z)` for every
+$`(m, n) \in \mathbb{Z}^2` exactly when it satisfies it for the generators:
+$`s(z + 1) = \exp(2\pi i \alpha) s(z)` and
+$`s(z + \tau) = \exp(2\pi i \beta - \pi i k \tau - 2\pi i k z) s(z)` (defining a section of the
+theta line when $`\operatorname{Im} \tau \ne 0`). -/
 theorem forall_add_eq_thetaFactor_mul_iff {s : ℂ → ℂ} :
     (∀ (m n : ℤ) z, s (z + m + n * τ) = thetaFactor k τ α β m n z * s z) ↔
       (∀ z, s (z + 1) = cexp (2 * π * I * α) * s z) ∧
@@ -294,8 +325,9 @@ theorem forall_add_eq_thetaFactor_mul_iff {s : ℂ → ℂ} :
   rw [← hmn] at h
   exact mem_automorphySubgroup.mp h
 
-/-- The **Hermitian metric** `h(z) = exp (-2πk (Im z)² / Im τ)` of the level-`k` theta line on
-`ℂ / (ℤ + τℤ)`, in the trivialization of its pull-back to `ℂ`. -/
+/-- The *Hermitian metric* $`h(z) = \exp(-2\pi k (\operatorname{Im} z)^2 / \operatorname{Im} \tau)`
+of the level-{lean}`k` theta line on $`\mathbb{C} / (\mathbb{Z} + \tau\mathbb{Z})`, in the
+trivialization of its pull-back to $`\mathbb{C}`. -/
 noncomputable def thetaMetric (k : ℤ) (τ z : ℂ) : ℝ :=
   Real.exp (-2 * π * k * z.im ^ 2 / τ.im)
 
@@ -310,8 +342,8 @@ theorem continuous_thetaMetric : Continuous (thetaMetric k τ) := by
   simp only [funext thetaMetric_def]
   fun_prop
 
-/-- **The metric descends**: `h(z + λ) |e_λ(z)|² = h(z)` for every lattice vector
-`λ = m + nτ`. -/
+/-- *The metric descends*: $`h(z + \lambda) |e_\lambda(z)|^2 = h(z)` for every lattice vector
+$`\lambda = m + n\tau`. -/
 theorem thetaMetric_add_mul_norm_thetaFactor_sq (hτ : τ.im ≠ 0) (m n : ℤ) (z : ℂ) :
     thetaMetric k τ (z + m + n * τ) * ‖thetaFactor k τ α β m n z‖ ^ 2 = thetaMetric k τ z := by
   rw [thetaMetric_def, thetaMetric_def, norm_thetaFactor, sq (Real.exp _), ← Real.exp_add,
@@ -321,9 +353,9 @@ theorem thetaMetric_add_mul_norm_thetaFactor_sq (hτ : τ.im ≠ 0) (m n : ℤ) 
   field_simp
   ring
 
-/-- **The Hermitian pairing of two sections descends to the torus**: if `s` and `t` satisfy the
-automorphy law at the lattice vector `λ = m + nτ`, then
-`h(z + λ) s(z + λ) conj (t (z + λ)) = h(z) s(z) conj (t z)`. -/
+/-- *The Hermitian pairing of two sections descends to the torus*: if {lean}`s` and {lean}`t`
+satisfy the automorphy law at the lattice vector $`\lambda = m + n\tau`, then
+$`h(z + \lambda) s(z + \lambda) \overline{t(z + \lambda)} = h(z) s(z) \overline{t(z)}`. -/
 theorem thetaMetric_add_mul_mul_conj (hτ : τ.im ≠ 0) {s t : ℂ → ℂ} {m n : ℤ} {z : ℂ}
     (hs : s (z + m + n * τ) = thetaFactor k τ α β m n z * s z)
     (ht : t (z + m + n * τ) = thetaFactor k τ α β m n z * t z) :
@@ -333,8 +365,9 @@ theorem thetaMetric_add_mul_mul_conj (hτ : τ.im ≠ 0) {s t : ℂ → ℂ} {m 
     ofReal_mul, ofReal_pow, ← Complex.mul_conj']
   ring
 
-/-- **The pointwise norm of a section descends to the torus**: if `s` satisfies the automorphy
-law at the lattice vector `λ = m + nτ`, then `h(z + λ) |s(z + λ)|² = h(z) |s(z)|²`. -/
+/-- *The pointwise norm of a section descends to the torus*: if {lean}`s` satisfies the automorphy
+law at the lattice vector $`\lambda = m + n\tau`, then
+$`h(z + \lambda) |s(z + \lambda)|^2 = h(z) |s(z)|^2`. -/
 theorem thetaMetric_add_mul_norm_sq (hτ : τ.im ≠ 0) {s : ℂ → ℂ} {m n : ℤ} {z : ℂ}
     (hs : s (z + m + n * τ) = thetaFactor k τ α β m n z * s z) :
     thetaMetric k τ (z + m + n * τ) * ‖s (z + m + n * τ)‖ ^ 2 =
@@ -343,9 +376,9 @@ theorem thetaMetric_add_mul_norm_sq (hτ : τ.im ≠ 0) {s : ℂ → ℂ} {m n :
   push_cast
   simpa only [Complex.mul_conj'] using thetaMetric_add_mul_mul_conj hτ hs hs
 
-/-- **Sections have bounded pointwise norm.** For `Im τ ≠ 0`, a continuous function satisfying
-the two automorphy laws of the theta line has bounded pointwise norm `h(z) |s(z)|²`, since that
-norm is a continuous function on the compact torus. -/
+/-- *Sections have bounded pointwise norm.* For $`\operatorname{Im} \tau \ne 0`, a continuous
+function satisfying the two automorphy laws of the theta line has bounded pointwise norm
+$`h(z) |s(z)|^2`, since that norm is a continuous function on the compact torus. -/
 theorem exists_thetaMetric_mul_norm_sq_le (hτ : τ.im ≠ 0) {s : ℂ → ℂ} (hc : Continuous s)
     (h1 : ∀ z, s (z + 1) = cexp (2 * π * I * α) * s z)
     (h2 : ∀ z, s (z + τ) = cexp (2 * π * I * β - π * I * k * τ - 2 * π * I * k * z) * s z) :
@@ -372,9 +405,10 @@ theorem exists_thetaMetric_mul_norm_sq_le (hτ : τ.im ≠ 0) {s : ℂ → ℂ} 
     (continuous_thetaMetric.mul (hc.norm.pow 2)) hper).isBounded.bddAbove
   exact ⟨C, fun z ↦ hC ⟨z, rfl⟩⟩
 
-/-- The `dz`-coefficient `A(z) = 2πik Im z / Im τ` of the Chern connection form of the metric
-`TauCeti.thetaMetric` on the theta line: on holomorphic sections the Chern connection is
-`d + A dz`, with `A = ∂ log h` (`TauCeti.wirtingerDeriv_apply_one_log_thetaMetric`). -/
+/-- The $`dz`-coefficient $`A(z) = 2\pi i k \operatorname{Im} z / \operatorname{Im} \tau` of the
+Chern connection form of the metric {name}`TauCeti.thetaMetric` on the theta line: on holomorphic
+sections the Chern connection is $`d + A \, dz`, with $`A = \partial \log h`
+({forward}`TauCeti.wirtingerDeriv_apply_one_log_thetaMetric`). -/
 noncomputable def thetaConnectionForm (k : ℤ) (τ z : ℂ) : ℂ :=
   2 * π * I * k * z.im / τ.im
 
@@ -382,7 +416,7 @@ theorem thetaConnectionForm_def (z : ℂ) :
     thetaConnectionForm k τ z = 2 * π * I * k * z.im / τ.im :=
   (rfl)
 
-/-- **The Chern connection form**: `∂ log h = A`, where `h` is the theta metric. -/
+/-- *The Chern connection form*: $`\partial \log h = A`, where $`h` is the theta metric. -/
 theorem wirtingerDeriv_apply_one_log_thetaMetric (z : ℂ) :
     wirtingerDeriv (fun w ↦ (Real.log (thetaMetric k τ w) : ℂ)) z 1 =
       thetaConnectionForm k τ z := by
@@ -399,9 +433,10 @@ theorem wirtingerDeriv_apply_one_log_thetaMetric (z : ℂ) :
   simp only [smul_eq_mul]
   ring
 
-/-- **The Chern connection descends to the theta line**: `A(z + λ) + e_λ'(z) / e_λ(z) = A(z)`
-for every lattice vector `λ = m + nτ`, the transformation law of a connection form under the
-transition function `e_λ`. -/
+/-- *The Chern connection descends to the theta line*:
+$`A(z + \lambda) + e_\lambda'(z) / e_\lambda(z) = A(z)` for every lattice vector
+$`\lambda = m + n\tau`, the transformation law of a connection form under the transition function
+$`e_\lambda`. -/
 theorem thetaConnectionForm_add_add_logDeriv_thetaFactor (hτ : τ.im ≠ 0) (m n : ℤ) (z : ℂ) :
     thetaConnectionForm k τ (z + m + n * τ) + logDeriv (thetaFactor k τ α β m n) z =
       thetaConnectionForm k τ z := by
@@ -412,8 +447,9 @@ theorem thetaConnectionForm_add_add_logDeriv_thetaFactor (hτ : τ.im ≠ 0) (m 
   push_cast
   ring
 
-/-- **The curvature of the theta line**: `∂bar A = -πk / Im τ`. The curvature form is
-`∂bar A d(conj z) ∧ dz`, which in the coordinates `z = q + τ p` is `-2πik dq ∧ dp`. -/
+/-- *The curvature of the theta line*: $`\bar\partial A = -\pi k / \operatorname{Im} \tau`. The
+curvature form is $`\bar\partial A \, d\overline{z} \wedge dz`, which in the coordinates
+$`z = q + \tau p` is $`-2\pi i k \, dq \wedge dp`. -/
 theorem conjWirtingerDeriv_apply_one_thetaConnectionForm (z : ℂ) :
     conjWirtingerDeriv (thetaConnectionForm k τ) z 1 = -(π * k / τ.im) := by
   have hfun : thetaConnectionForm k τ = (2 * π * I * k / τ.im : ℂ) • fun w : ℂ ↦ (w.im : ℂ) := by

@@ -10,50 +10,56 @@ import Mathlib.Analysis.Complex.Convex
 import TauCeti.Analysis.Complex.Harmonic.Conjugate
 import TauCeti.Analysis.Convex.SimplyConnected
 import TauCeti.Basic.Complex.OfRealSub
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonnegative harmonic functions on the upper half-plane
 
-A nonnegative harmonic function `u` on the upper half-plane `ℂ₊` is
+A nonnegative harmonic function $`u` on the upper half-plane $`\mathbb{C}_+` is
 
-`u(z) = c Im z + P[ν](z)`
+$`u(z) = c \operatorname{Im} z + P[\nu](z)`
 
-for some `c ≥ 0` and some Poisson-finite measure `ν` on `ℝ`, where `P[ν]` is the Poisson integral
-`TauCeti.upperHalfPlanePoissonIntegral`
-(`TauCeti.exists_eq_mul_im_add_upperHalfPlanePoissonIntegral`).
+for some $`c \ge 0` and some Poisson-finite measure $`\nu` on $`\mathbb{R}`, where $`P[\nu]` is the
+Poisson integral {name}`TauCeti.upperHalfPlanePoissonIntegral`
+({forward}`TauCeti.exists_eq_mul_im_add_upperHalfPlanePoissonIntegral`).
 
-The proof goes through holomorphic functions. A harmonic `u` on `ℂ₊` is `Re G` for an analytic
-`G` on `ℂ₊`, since `ℂ₊` is convex and hence simply connected
-(`InnerProductSpace.HarmonicOnNhd.exists_analyticOnNhd_re_eq_of_isSimplyConnected`), so `u = Im F`
-for the holomorphic `F = i G`.
-Since `Im F ≥ 0`, the Herglotz representation `TauCeti.exists_eq_subtractedResolventKernel_add`
-applies to `F`, and its imaginary part is the representation of `u`, because the imaginary part of
-the Schwarz kernel is `π` times the Poisson kernel
-(`TauCeti.im_integral_subtractedResolventKernel`).
+The proof goes through holomorphic functions. A harmonic $`u` on $`\mathbb{C}_+` is
+$`\operatorname{Re} G` for an analytic $`G` on $`\mathbb{C}_+`, since $`\mathbb{C}_+` is convex and
+hence simply connected
+({name}`InnerProductSpace.HarmonicOnNhd.exists_analyticOnNhd_re_eq_of_isSimplyConnected`), so
+$`u = \operatorname{Im} F` for the holomorphic $`F = i G`. Since $`\operatorname{Im} F \ge 0`, the
+Herglotz representation {name}`TauCeti.exists_eq_subtractedResolventKernel_add` applies to $`F`, and
+its imaginary part is the representation of $`u`, because the imaginary part of the Schwarz kernel
+is $`\pi` times the Poisson kernel ({name}`TauCeti.im_integral_subtractedResolventKernel`).
 
-The constants are read off along the imaginary axis. For a Poisson-finite `ν` and `y > 0`,
-`π y P[ν](iy) = ∫ y² / (x² + y²) dν(x)`, which is monotone in `y` and tends to `ν(ℝ)` as `y → ∞`
-(`TauCeti.tendsto_ofReal_pi_mul_mul_upperHalfPlanePoissonIntegral_mul_I`), while
-`P[ν](iy) / y → 0` by the Herglotz linear-coefficient limit
-`TauCeti.tendsto_im_div_of_eq_subtractedResolventKernel_add`. So in a representation
-`u = c Im + P[ν]`, `π y u(iy) - π c y²` tends to `ν(ℝ)` and `c = lim u(iy) / y`
-(`TauCeti.tendsto_div_of_eq_mul_im_add_upperHalfPlanePoissonIntegral`).
+The constants are read off along the imaginary axis. For a Poisson-finite $`\nu` and $`y > 0`,
+$`\pi y P[\nu](iy) = \int \frac{y^2}{x^2 + y^2} \, d\nu(x)`, which is monotone in $`y` and tends to
+$`\nu(\mathbb{R})` as $`y \to \infty`
+({forward}`TauCeti.tendsto_ofReal_pi_mul_mul_upperHalfPlanePoissonIntegral_mul_I`), while
+$`P[\nu](iy) / y \to 0` by the Herglotz linear-coefficient limit
+{name}`TauCeti.tendsto_im_div_of_eq_subtractedResolventKernel_add`. So in a representation
+$`u = c \operatorname{Im} + P[\nu]`, $`\pi y u(iy) - \pi c y^2` tends to $`\nu(\mathbb{R})` and
+$`c = \lim u(iy) / y`
+({forward}`TauCeti.tendsto_div_of_eq_mul_im_add_upperHalfPlanePoissonIntegral`).
 
 ## Main results
 
-* `TauCeti.exists_eq_mul_im_add_upperHalfPlanePoissonIntegral`: the representation
-  `u = c Im + P[ν]` of a nonnegative harmonic function.
-* `TauCeti.pi_mul_mul_upperHalfPlanePoissonIntegral_mul_I`,
-  `TauCeti.monotoneOn_pi_mul_mul_upperHalfPlanePoissonIntegral_mul_I` and
-  `TauCeti.tendsto_ofReal_pi_mul_mul_upperHalfPlanePoissonIntegral_mul_I`: the mass of `ν` from the
-  Poisson integral on the imaginary axis.
-* `TauCeti.tendsto_upperHalfPlanePoissonIntegral_mul_I_div`: `P[ν](iy) / y → 0`.
-* `TauCeti.tendsto_div_of_eq_mul_im_add_upperHalfPlanePoissonIntegral` and
-  `TauCeti.tendsto_ofReal_of_eq_mul_im_add_upperHalfPlanePoissonIntegral`: `c` and `ν(ℝ)` from `u`.
+* {forward}`TauCeti.exists_eq_mul_im_add_upperHalfPlanePoissonIntegral`: the representation
+  $`u = c \operatorname{Im} + P[\nu]` of a nonnegative harmonic function.
+* {forward}`TauCeti.pi_mul_mul_upperHalfPlanePoissonIntegral_mul_I`,
+  {forward}`TauCeti.monotoneOn_pi_mul_mul_upperHalfPlanePoissonIntegral_mul_I` and
+  {forward}`TauCeti.tendsto_ofReal_pi_mul_mul_upperHalfPlanePoissonIntegral_mul_I`: the mass of
+  $`\nu` from the Poisson integral on the imaginary axis.
+* {forward}`TauCeti.tendsto_upperHalfPlanePoissonIntegral_mul_I_div`: $`P[\nu](iy) / y \to 0`.
+* {forward}`TauCeti.tendsto_div_of_eq_mul_im_add_upperHalfPlanePoissonIntegral` and
+  {forward}`TauCeti.tendsto_ofReal_of_eq_mul_im_add_upperHalfPlanePoissonIntegral`: $`c` and
+  $`\nu(\mathbb{R})` from $`u`.
 
 ## References
 
-* J. B. Garnett, *Bounded Analytic Functions*, revised 1st ed., Springer (2007), Chapter I, §3.
+* J. B. Garnett, _Bounded Analytic Functions_, revised 1st ed., Springer (2007), Chapter I, §3.
 -/
 
 public section
@@ -68,8 +74,9 @@ namespace TauCeti
 
 /-! ### The representation -/
 
-/-- **Nonnegative harmonic functions on the upper half-plane.** A nonnegative harmonic function `u`
-on `ℂ₊` is `u(z) = c Im z + P[ν](z)` for some `c ≥ 0` and some Poisson-finite measure `ν`. -/
+/-- *Nonnegative harmonic functions on the upper half-plane.* A nonnegative harmonic function
+{lean}`u` on $`\mathbb{C}_+` is $`u(z) = c \operatorname{Im} z + P[\nu](z)` for some $`c \ge 0` and
+some Poisson-finite measure $`\nu`. -/
 theorem exists_eq_mul_im_add_upperHalfPlanePoissonIntegral {u : ℂ → ℝ}
     (hu : HarmonicOnNhd u upperHalfPlaneSet) (hpos : ∀ z ∈ upperHalfPlaneSet, 0 ≤ u z) :
     ∃ (c : ℝ) (ν : Measure ℝ), 0 ≤ c ∧ IsPoissonFinite ν ∧
@@ -93,20 +100,21 @@ theorem exists_eq_mul_im_add_upperHalfPlanePoissonIntegral {u : ℂ → ℝ}
 
 /-! ### Reading off the constants on the imaginary axis -/
 
-/-- On the imaginary axis, `π y P(iy, x) = y² / (x² + y²)`. -/
+/-- On the imaginary axis, $`\pi y P(iy, x) = y^2 / (x^2 + y^2)`. -/
 theorem pi_mul_mul_upperHalfPlanePoissonKernel_mul_I (y x : ℝ) :
     π * y * upperHalfPlanePoissonKernel (y * I) x = y ^ 2 / (x ^ 2 + y ^ 2) := by
   simp [upperHalfPlanePoissonKernel_eq, normSq_ofReal_sub]
   field_simp
 
-/-- **The Poisson integral on the imaginary axis.** For a measure `ν` on `ℝ`,
-`π y P[ν](iy) = ∫ y² / (x² + y²) dν(x)`. -/
+/-- *The Poisson integral on the imaginary axis.* For a measure {lean}`ν` on $`\mathbb{R}`,
+$`\pi y P[\nu](iy) = \int \frac{y^2}{x^2 + y^2} \, d\nu(x)`. -/
 theorem pi_mul_mul_upperHalfPlanePoissonIntegral_mul_I (ν : Measure ℝ) (y : ℝ) :
     π * y * upperHalfPlanePoissonIntegral ν (y * I) = ∫ x, y ^ 2 / (x ^ 2 + y ^ 2) ∂ν := by
   rw [upperHalfPlanePoissonIntegral_def, ← integral_const_mul]
   simp_rw [pi_mul_mul_upperHalfPlanePoissonKernel_mul_I]
 
-/-- For a Poisson-finite `ν`, the imaginary-axis weight `x ↦ t² / (x² + t²)` is `ν`-integrable. -/
+/-- For a Poisson-finite {lean}`ν`, the imaginary-axis weight $`x \mapsto t^2 / (x^2 + t^2)` is
+{lean}`ν`-integrable. -/
 theorem IsPoissonFinite.integrable_sq_div_sq_add_sq {ν : Measure ℝ} (hν : IsPoissonFinite ν)
     (t : ℝ) : Integrable (fun x ↦ t ^ 2 / (x ^ 2 + t ^ 2)) ν := by
   simpa only [pi_mul_mul_upperHalfPlanePoissonKernel_mul_I] using
@@ -125,7 +133,7 @@ private theorem monotone_sq_div (x : ℝ) :
       (add_pos_of_nonneg_of_pos (sq_nonneg x) (h0.trans_le hst))]
     nlinarith [sq_nonneg x]
 
-/-- `π y P[ν](iy)` is monotone in `y > 0`. -/
+/-- $`\pi y P[\nu](iy)` is monotone in $`y > 0`. -/
 theorem monotoneOn_pi_mul_mul_upperHalfPlanePoissonIntegral_mul_I (ν : Measure ℝ) :
     MonotoneOn (fun y : ℝ ↦ π * y * upperHalfPlanePoissonIntegral ν (y * I)) (Ioi 0) := by
   by_cases hν : IsPoissonFinite ν
@@ -151,9 +159,10 @@ private theorem tendsto_sq_div (x : ℝ) :
   field_simp
   ring
 
-/-- **The mass of a Poisson-finite measure from its Poisson integral.** As `y → ∞`,
-`π y P[ν](iy) = ∫ y² / (x² + y²) dν(x)` tends to `ν(ℝ)`, which may be infinite; the convergence is
-monotone by `TauCeti.monotoneOn_pi_mul_mul_upperHalfPlanePoissonIntegral_mul_I`. -/
+/-- *The mass of a Poisson-finite measure from its Poisson integral.* As $`y \to \infty`,
+$`\pi y P[\nu](iy) = \int \frac{y^2}{x^2 + y^2} \, d\nu(x)` tends to $`\nu(\mathbb{R})`, which may
+be infinite; the convergence is monotone by
+{name}`TauCeti.monotoneOn_pi_mul_mul_upperHalfPlanePoissonIntegral_mul_I`. -/
 theorem tendsto_ofReal_pi_mul_mul_upperHalfPlanePoissonIntegral_mul_I {ν : Measure ℝ}
     (hν : IsPoissonFinite ν) :
     Tendsto (fun y : ℝ ↦ ENNReal.ofReal (π * y * upperHalfPlanePoissonIntegral ν (y * I))) atTop
@@ -181,8 +190,8 @@ theorem tendsto_ofReal_pi_mul_mul_upperHalfPlanePoissonIntegral_mul_I {ν : Meas
     (hν.integrable_sq_div_sq_add_sq y) (.of_forall fun x ↦ by positivity)]
   simp [f, max_eq_left hy.le]
 
-/-- On the imaginary axis, `P[ν](iy) / y → 0` as `y → ∞`. This holds for every measure `ν`:
-when `ν` is not Poisson-finite, `P[ν]` is the junk value `0`. -/
+/-- On the imaginary axis, $`P[\nu](iy) / y \to 0` as $`y \to \infty`. This holds for every measure
+{lean}`ν`: when {lean}`ν` is not Poisson-finite, $`P[\nu]` is the junk value $`0`. -/
 theorem tendsto_upperHalfPlanePoissonIntegral_mul_I_div (ν : Measure ℝ) :
     Tendsto (fun y : ℝ ↦ upperHalfPlanePoissonIntegral ν (y * I) / y) atTop (𝓝 0) := by
   -- The Herglotz function `z ↦ ∫ t, K(z, t) dν(t)` has imaginary part `π P[ν]`
@@ -198,8 +207,8 @@ section Representation
 
 variable {u : ℂ → ℝ} {c : ℝ} {ν : Measure ℝ}
 
-/-- **The linear coefficient from the imaginary axis.** If `u = c Im + P[ν]` on `ℂ₊`, then
-`c = lim u(iy) / y` as `y → ∞`. -/
+/-- *The linear coefficient from the imaginary axis.* If $`u = c \operatorname{Im} + P[\nu]` on
+$`\mathbb{C}_+`, then $`c = \lim u(iy) / y` as $`y \to \infty`. -/
 theorem tendsto_div_of_eq_mul_im_add_upperHalfPlanePoissonIntegral
     (hrep : ∀ z ∈ upperHalfPlaneSet, u z = c * z.im + upperHalfPlanePoissonIntegral ν z) :
     Tendsto (fun y : ℝ ↦ u (y * I) / y) atTop (𝓝 c) := by
@@ -210,8 +219,9 @@ theorem tendsto_div_of_eq_mul_im_add_upperHalfPlanePoissonIntegral
   rw [hrep _ (by simpa using hy), mul_I_im, ofReal_re]
   field_simp
 
-/-- **The mass from the imaginary axis.** If `u = c Im + P[ν]` on `ℂ₊` with `ν` Poisson-finite,
-then `π y u(iy) - π c y²` tends to `ν(ℝ)` as `y → ∞`. -/
+/-- *The mass from the imaginary axis.* If $`u = c \operatorname{Im} + P[\nu]` on $`\mathbb{C}_+`
+with {lean}`ν` Poisson-finite, then $`\pi y u(iy) - \pi c y^2` tends to $`\nu(\mathbb{R})` as
+$`y \to \infty`. -/
 theorem tendsto_ofReal_of_eq_mul_im_add_upperHalfPlanePoissonIntegral (hν : IsPoissonFinite ν)
     (hrep : ∀ z ∈ upperHalfPlaneSet, u z = c * z.im + upperHalfPlanePoissonIntegral ν z) :
     Tendsto (fun y : ℝ ↦ ENNReal.ofReal (π * y * u (y * I) - π * c * y ^ 2)) atTop

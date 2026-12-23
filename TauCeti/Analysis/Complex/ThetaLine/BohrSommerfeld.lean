@@ -18,76 +18,85 @@ import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import Mathlib.Topology.Algebra.Module.Cardinality
 import TauCeti.Analysis.Calculus.MeanValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bohr–Sommerfeld quantization of the theta line
 
-Identify the torus `ℝ² / ℤ²` with `ℂ / (ℤ + τℤ)` through `z = q + τ p`, for `Im τ ≠ 0`, and equip
-it with the level-`k` theta line with characteristics `(α, β)` and its Chern connection
-(`TauCeti.thetaFactor`, `TauCeti.thetaConnectionForm`). The circles `{p = const}` are the leaves of
-the real polarization spanned by `∂/∂q`. This file computes the real (Bohr–Sommerfeld)
-quantization of the torus for this polarization and compares it with the space of smooth global
-polarized sections.
+Identify the torus $`\mathbb{R}^2 / \mathbb{Z}^2` with $`\mathbb{C} / (\mathbb{Z} + \tau\mathbb{Z})`
+through $`z = q + \tau p`, for $`\operatorname{Im} \tau \ne 0`, and equip it with the level-$`k`
+theta line with characteristics $`(\alpha, \beta)` and its Chern connection
+({name}`TauCeti.thetaFactor`, {name}`TauCeti.thetaConnectionForm`). The circles
+$`\{p = \text{const}\}` are the leaves of the real polarization spanned by $`\partial/\partial q`.
+This file computes the real (Bohr–Sommerfeld) quantization of the torus for this polarization and
+compares it with the space of smooth global polarized sections.
 
-On the leaf through `p`, lifted to the line `q ↦ q + pτ` of `ℂ`, the theta line restricts to the
-line over the circle `ℝ / ℤ` with transition `e_(1,0) = exp (2πiα)`: its sections are the functions
-`f : ℝ → ℂ` with `f (q + 1) = exp (2πiα) f q`. The Chern connection is `d + A dz` in the
-trivialization of the pull-back to `ℂ`, and `dz (∂/∂q) = 1`, so a section is parallel along the leaf
-exactly when `f' q + A (q + pτ) f q = 0`. On the leaf `A (q + pτ) = 2πikp`
-(`TauCeti.thetaConnectionForm_ofReal_add_ofReal_mul`), so the parallel sections are the multiples of
-`q ↦ exp (-2πikpq)`
-(`TauCeti.apply_eq_apply_zero_mul_cexp_of_hasDerivAt_thetaConnectionForm`), and parallel transport
-once around the leaf multiplies by the line holonomy `exp (-2πi(kp + α))`
-(`TauCeti.thetaLeafHolonomy`, `TauCeti.thetaLeafHolonomy_mul_apply_zero`).
+On the leaf through $`p`, lifted to the line $`q \mapsto q + p\tau` of $`\mathbb{C}`, the theta line
+restricts to the line over the circle $`\mathbb{R} / \mathbb{Z}` with transition
+$`e_{(1,0)} = \exp(2\pi i\alpha)`: its sections are the functions $`f : \mathbb{R} \to \mathbb{C}`
+with $`f(q + 1) = \exp(2\pi i\alpha) f(q)`. The Chern connection is $`d + A\,dz` in the
+trivialization of the pull-back to $`\mathbb{C}`, and $`dz (\partial/\partial q) = 1`, so a section
+is parallel along the leaf exactly when $`f'(q) + A(q + p\tau) f(q) = 0`. On the leaf
+$`A(q + p\tau) = 2\pi i k p` ({forward}`TauCeti.thetaConnectionForm_ofReal_add_ofReal_mul`), so the
+parallel sections are the multiples of $`q \mapsto \exp(-2\pi i k p q)`
+({forward}`TauCeti.apply_eq_apply_zero_mul_cexp_of_hasDerivAt_thetaConnectionForm`), and parallel
+transport once around the leaf multiplies by the line holonomy $`\exp(-2\pi i(kp + \alpha))`
+({forward}`TauCeti.thetaLeafHolonomy`, {forward}`TauCeti.thetaLeafHolonomy_mul_apply_zero`).
 
 A leaf carries a nonzero parallel section exactly when its holonomy is trivial
-(`TauCeti.thetaLeafSections_eq_bot_iff`), that is when `kp + α` is an integer
-(`TauCeti.thetaLeafHolonomy_eq_one_iff`); the parallel sections then form a line
-(`TauCeti.finrank_thetaLeafSections`). These are the **Bohr–Sommerfeld leaves**. For `k ≠ 0` there
-are exactly `|k|` of them in `0 ≤ p < 1` (`TauCeti.ncard_thetaBohrSommerfeldLeaves`); for `k > 0`
-they are the leaves `p = (m - α) / k` with `⌈α⌉ ≤ m < ⌈α⌉ + k`
-(`TauCeti.thetaBohrSommerfeldLeaves_eq_image`), so changing the characteristic `α`, a flat twist of
-the line, shifts them. The Bohr–Sommerfeld quantization, the direct sum of the parallel lines over
-the Bohr–Sommerfeld leaves, therefore has dimension `|k|`
-(`TauCeti.finrank_thetaBohrSommerfeldQuantization`); for `k > 0` and `Im τ > 0` this is the
-dimension `k` of the Kähler quantization `TauCeti.thetaSections` (`TauCeti.finrank_thetaSections`).
+({forward}`TauCeti.thetaLeafSections_eq_bot_iff`), that is when $`kp + \alpha` is an integer
+({forward}`TauCeti.thetaLeafHolonomy_eq_one_iff`); the parallel sections then form a line
+({forward}`TauCeti.finrank_thetaLeafSections`). These are the *Bohr–Sommerfeld leaves*. For
+$`k \ne 0` there are exactly $`|k|` of them in $`0 \le p < 1`
+({forward}`TauCeti.ncard_thetaBohrSommerfeldLeaves`); for $`k > 0` they are the leaves
+$`p = (m - \alpha) / k` with $`\lceil\alpha\rceil \le m < \lceil\alpha\rceil + k`
+({forward}`TauCeti.thetaBohrSommerfeldLeaves_eq_image`), so changing the characteristic $`\alpha`, a
+flat twist of the line, shifts them. The Bohr–Sommerfeld quantization, the direct sum of the
+parallel lines over the Bohr–Sommerfeld leaves, therefore has dimension $`|k|`
+({forward}`TauCeti.finrank_thetaBohrSommerfeldQuantization`); for $`k > 0` and
+$`\operatorname{Im} \tau > 0` this is the dimension $`k` of the Kähler quantization
+{name (scope := "TauCeti.Analysis.Complex.Theta.Sections")}`TauCeti.thetaSections`
+({name (scope := "TauCeti.NumberTheory.ModularForms.JacobiTheta.Sections")}`TauCeti.finrank_thetaSections`).
 
 In contrast, a continuous section of the theta line that is parallel along every leaf vanishes
-(`TauCeti.eq_zero_of_forall_mem_thetaLeafSections`): it vanishes on every leaf with nontrivial
-holonomy, and for `k ≠ 0` those leaves are dense. In particular the space of smooth global
-polarized sections is zero (`TauCeti.thetaPolarizedSections_eq_bot`); the Bohr–Sommerfeld
-quantization is not a space of global sections.
+({forward}`TauCeti.eq_zero_of_forall_mem_thetaLeafSections`): it vanishes on every leaf with
+nontrivial holonomy, and for $`k \ne 0` those leaves are dense. In particular the space of smooth
+global polarized sections is zero ({forward}`TauCeti.thetaPolarizedSections_eq_bot`); the
+Bohr–Sommerfeld quantization is not a space of global sections.
 
 ## Main definitions
 
-* `TauCeti.thetaLeafSections k τ α p`: the parallel sections of the theta line along the leaf
-  through `p`.
-* `TauCeti.thetaLeafHolonomy k α p`: the holonomy `exp (-2πi(kp + α))` of the theta line around
-  that leaf.
-* `TauCeti.thetaBohrSommerfeldLeaves k α`: the Bohr–Sommerfeld leaves `0 ≤ p < 1`.
-* `TauCeti.ThetaBohrSommerfeldQuantization k τ α`: the direct sum of the parallel lines over the
-  Bohr–Sommerfeld leaves.
-* `TauCeti.thetaPolarizedSections k τ α β`: the smooth global sections of the theta line that are
-  parallel along every leaf.
+* {forward_lean}`TauCeti.thetaLeafSections k τ α p`: the parallel sections of the theta line along
+  the leaf through $`p`.
+* {forward_lean}`TauCeti.thetaLeafHolonomy k α p`: the holonomy $`\exp(-2\pi i(kp + \alpha))` of the
+  theta line around that leaf.
+* {forward_lean}`TauCeti.thetaBohrSommerfeldLeaves k α`: the Bohr–Sommerfeld leaves $`0 \le p < 1`.
+* {forward_lean}`TauCeti.ThetaBohrSommerfeldQuantization k τ α`: the direct sum of the parallel
+  lines over the Bohr–Sommerfeld leaves.
+* {forward_lean}`TauCeti.thetaPolarizedSections k τ α β`: the smooth global sections of the theta
+  line that are parallel along every leaf.
 
 ## Main results
 
-* `TauCeti.thetaLeafHolonomy_mul_apply_zero`: the holonomy is the parallel transport once around
-  the leaf.
-* `TauCeti.thetaLeafSections_eq_bot_iff`, `TauCeti.finrank_thetaLeafSections`: a leaf carries a
-  line of parallel sections if its holonomy is trivial, and none otherwise.
-* `TauCeti.thetaLeafHolonomy_eq_one_iff`: the Bohr–Sommerfeld condition `kp + α ∈ ℤ`.
-* `TauCeti.ncard_thetaBohrSommerfeldLeaves`: there are `|k|` Bohr–Sommerfeld leaves.
-* `TauCeti.finrank_thetaBohrSommerfeldQuantization`: the Bohr–Sommerfeld quantization has
-  dimension `|k|`.
-* `TauCeti.thetaPolarizedSections_eq_bot`: every smooth global polarized section vanishes.
+* {forward}`TauCeti.thetaLeafHolonomy_mul_apply_zero`: the holonomy is the parallel transport once
+  around the leaf.
+* {forward}`TauCeti.thetaLeafSections_eq_bot_iff`, {forward}`TauCeti.finrank_thetaLeafSections`: a
+  leaf carries a line of parallel sections if its holonomy is trivial, and none otherwise.
+* {forward}`TauCeti.thetaLeafHolonomy_eq_one_iff`: the Bohr–Sommerfeld condition
+  $`kp + \alpha \in \mathbb{Z}`.
+* {forward}`TauCeti.ncard_thetaBohrSommerfeldLeaves`: there are $`|k|` Bohr–Sommerfeld leaves.
+* {forward}`TauCeti.finrank_thetaBohrSommerfeldQuantization`: the Bohr–Sommerfeld quantization has
+  dimension $`|k|`.
+* {forward}`TauCeti.thetaPolarizedSections_eq_bot`: every smooth global polarized section vanishes.
 
 ## References
 
-* Martin Schottenloher, *Lecture Notes on Geometric Quantization*, version 15.6, 2025,
+* Martin Schottenloher, _Lecture Notes on Geometric Quantization_, version 15.6, 2025,
   Definition 11.4 and Proposition 11.5 (Bohr–Sommerfeld leaves and the vanishing of polarized
   sections on leaves with nontrivial holonomy).
-* Jędrzej Śniatycki, *Geometric Quantization and Quantum Mechanics*, Applied Mathematical
+* Jędrzej Śniatycki, _Geometric Quantization and Quantum Mechanics_, Applied Mathematical
   Sciences 30, Springer, 1980 (Bohr–Sommerfeld conditions for real polarizations).
 -/
 
@@ -102,13 +111,14 @@ variable {k : ℤ} {τ : ℂ} {α β p : ℝ}
 
 /-! ### The connection along a leaf -/
 
-/-- The connection form is invariant under real translations, along the leaves `{p = const}`. -/
+/-- The connection form is invariant under real translations, along the leaves
+$`\{p = \text{const}\}`. -/
 @[simp]
 theorem thetaConnectionForm_ofReal_add (q : ℝ) (z : ℂ) :
     thetaConnectionForm k τ (q + z) = thetaConnectionForm k τ z := by
   simp [thetaConnectionForm_def]
 
-/-- At the point `pτ` of the leaf through `p`, the connection form is `2πikp`. -/
+/-- At the point $`p\tau` of the leaf through {lean}`p`, the connection form is $`2\pi i k p`. -/
 theorem thetaConnectionForm_ofReal_mul (hτ : τ.im ≠ 0) (p : ℝ) :
     thetaConnectionForm k τ (p * τ) = 2 * π * I * k * p := by
   have : (τ.im : ℂ) ≠ 0 := ofReal_ne_zero.mpr hτ
@@ -116,14 +126,14 @@ theorem thetaConnectionForm_ofReal_mul (hτ : τ.im ≠ 0) (p : ℝ) :
   simp only [mul_im, ofReal_re, ofReal_im, zero_mul, add_zero, ofReal_mul]
   field_simp
 
-/-- On the leaf through `p`, the connection form is the constant `2πikp`. -/
+/-- On the leaf through {lean}`p`, the connection form is the constant $`2\pi i k p`. -/
 theorem thetaConnectionForm_ofReal_add_ofReal_mul (hτ : τ.im ≠ 0) (q p : ℝ) :
     thetaConnectionForm k τ (q + p * τ) = 2 * π * I * k * p := by
   rw [thetaConnectionForm_ofReal_add, thetaConnectionForm_ofReal_mul hτ]
 
-/-- **Parallel sections along a leaf.** A function `f` on the leaf through `p` that is parallel for
-the Chern connection, `f' q = -A (q + pτ) f q`, is the multiple `f q = f 0 exp (-A (pτ) q)` of a
-single exponential. -/
+/-- *Parallel sections along a leaf.* A function {lean}`f` on the leaf through {lean}`p` that is
+parallel for the Chern connection, $`f'(q) = -A(q + p\tau) f(q)`, is the multiple
+$`f(q) = f(0) \exp(-A(p\tau) q)` of a single exponential. -/
 theorem apply_eq_apply_zero_mul_cexp_of_hasDerivAt_thetaConnectionForm {f : ℝ → ℂ}
     (hf : ∀ q : ℝ, HasDerivAt f (-thetaConnectionForm k τ (q + p * τ) * f q) q) (q : ℝ) :
     f q = f 0 * cexp (-(thetaConnectionForm k τ (p * τ) * q)) := by
@@ -142,10 +152,12 @@ theorem apply_eq_apply_zero_mul_cexp_of_hasDerivAt_thetaConnectionForm {f : ℝ 
 /-! ### Parallel sections and holonomy along a leaf -/
 
 variable (k τ α p) in
-/-- The **parallel sections of the theta line along the leaf** `{p = const}`: the functions
-`f : ℝ → ℂ` on the line `q ↦ q + pτ` with the automorphy law `f (q + 1) = exp (2πiα) f q` of the
-theta line restricted to the leaf, and parallel for its Chern connection:
-`f' q + A (q + pτ) f q = 0`, where `A = TauCeti.thetaConnectionForm k τ`. -/
+/-- The *parallel sections of the theta line along the leaf* $`\{p = \text{const}\}`: the functions
+$`f : \mathbb{R} \to \mathbb{C}` on the line $`q \mapsto q + p\tau` with the automorphy law
+$`f(q + 1) = \exp(2\pi i\alpha) f(q)` of the theta line restricted to the leaf, and parallel for its
+Chern connection: $`f'(q) + A(q + p\tau) f(q) = 0`, where
+{forward_lean}`A = TauCeti.thetaConnectionForm k τ`.
+-/
 def thetaLeafSections : Submodule ℂ (ℝ → ℂ) where
   carrier := {f | (∀ q : ℝ, f (q + 1) = cexp (2 * π * I * α) * f q) ∧
     ∀ q : ℝ, HasDerivAt f (-thetaConnectionForm k τ (q + p * τ) * f q) q}
@@ -176,18 +188,20 @@ instance : FiniteDimensional ℂ (thetaLeafSections k τ α p) :=
   Submodule.finiteDimensional_of_le thetaLeafSections_le_span
 
 variable (k α p) in
-/-- The **holonomy of the theta line around the leaf** `{p = const}`, the circle `q ↦ q + pτ`,
-`0 ≤ q ≤ 1`: the scalar `exp (-2πi(kp + α))` by which parallel transport once around the leaf
-multiplies the fibre (`TauCeti.thetaLeafHolonomy_mul_apply_zero`). -/
+/-- The *holonomy of the theta line around the leaf* $`\{p = \text{const}\}`, the circle
+$`q \mapsto q + p\tau`, $`0 \le q \le 1`: the scalar $`\exp(-2\pi i(kp + \alpha))` by which parallel
+transport once around the leaf multiplies the fibre
+({forward}`TauCeti.thetaLeafHolonomy_mul_apply_zero`). -/
 noncomputable def thetaLeafHolonomy : ℂ :=
   cexp (-(2 * π * I * (k * p + α)))
 
 theorem thetaLeafHolonomy_def : thetaLeafHolonomy k α p = cexp (-(2 * π * I * (k * p + α))) :=
   (rfl)
 
-/-- **Parallel transport around a leaf is its holonomy.** Transport a vector `f 0` along the leaf
-to `f 1`, and identify the fibre at `q = 1` with the fibre at `q = 0` through the automorphy law
-`f (q + 1) = exp (2πiα) f q`: the result is `thetaLeafHolonomy k α p * f 0`. -/
+/-- *Parallel transport around a leaf is its holonomy.* Transport a vector {lean}`f 0` along the
+leaf to {lean}`f 1`, and identify the fibre at $`q = 1` with the fibre at $`q = 0` through the
+automorphy law $`f(q + 1) = \exp(2\pi i\alpha) f(q)`: the result is
+{lean}`thetaLeafHolonomy k α p * f 0`. -/
 theorem thetaLeafHolonomy_mul_apply_zero (hτ : τ.im ≠ 0) {f : ℝ → ℂ}
     (hf : ∀ q : ℝ, HasDerivAt f (-thetaConnectionForm k τ (q + p * τ) * f q) q) :
     thetaLeafHolonomy k α p * f 0 = cexp (-(2 * π * I * α)) * f 1 := by
@@ -198,8 +212,8 @@ theorem thetaLeafHolonomy_mul_apply_zero (hτ : τ.im ≠ 0) {f : ℝ → ℂ}
   push_cast
   ring
 
-/-- **The Bohr–Sommerfeld condition.** The holonomy around the leaf `{p = const}` is trivial exactly
-when `kp + α` is an integer. -/
+/-- *The Bohr–Sommerfeld condition.* The holonomy around the leaf $`\{p = \text{const}\}` is trivial
+exactly when $`kp + \alpha` is an integer. -/
 theorem thetaLeafHolonomy_eq_one_iff : thetaLeafHolonomy k α p = 1 ↔ ∃ m : ℤ, k * p + α = m := by
   rw [thetaLeafHolonomy_def, Complex.exp_eq_one_iff]
   refine ⟨fun ⟨n, hn⟩ ↦ ⟨-n, ?_⟩, fun ⟨m, hm⟩ ↦ ⟨-m, ?_⟩⟩
@@ -213,7 +227,8 @@ theorem thetaLeafHolonomy_eq_one_iff : thetaLeafHolonomy k α p = 1 ↔ ∃ m : 
     push_cast
     ring
 
-/-- For `k ≠ 0` the leaves with trivial holonomy are the leaves `p = (m - α) / k`, `m ∈ ℤ`. -/
+/-- For $`k \ne 0` the leaves with trivial holonomy are the leaves $`p = (m - \alpha) / k`,
+$`m \in \mathbb{Z}`. -/
 theorem setOf_thetaLeafHolonomy_eq_one (hk : k ≠ 0) :
     {p | thetaLeafHolonomy k α p = 1} = range fun m : ℤ ↦ (m - α) / k := by
   have hk' : (k : ℝ) ≠ 0 := Int.cast_ne_zero.mpr hk
@@ -221,14 +236,15 @@ theorem setOf_thetaLeafHolonomy_eq_one (hk : k ≠ 0) :
   simp only [mem_ofPred_eq, thetaLeafHolonomy_eq_one_iff, mem_range, div_eq_iff hk']
   exact exists_congr fun m ↦ ⟨fun h ↦ by linarith, fun h ↦ by linarith⟩
 
-/-- The leaf holonomy is unchanged by `p ↦ p + 1`: the leaves `p` and `p + 1` are the same leaf of
-the torus. -/
+/-- The leaf holonomy is unchanged by $`p \mapsto p + 1`: the leaves {lean}`p` and $`p + 1` are the
+same leaf of the torus. -/
 @[simp]
 theorem thetaLeafHolonomy_add_one : thetaLeafHolonomy k α (p + 1) = thetaLeafHolonomy k α p := by
   rw [thetaLeafHolonomy_def, thetaLeafHolonomy_def, Complex.exp_eq_exp_iff_exists_int]
   exact ⟨-k, by push_cast; ring⟩
 
-/-- On a Bohr–Sommerfeld leaf the parallel sections are the multiples of `q ↦ exp (-2πikpq)`. -/
+/-- On a Bohr–Sommerfeld leaf the parallel sections are the multiples of
+$`q \mapsto \exp(-2\pi i k p q)`. -/
 theorem thetaLeafSections_eq_span (hτ : τ.im ≠ 0) (h : thetaLeafHolonomy k α p = 1) :
     thetaLeafSections k τ α p = ℂ ∙ fun q : ℝ ↦ cexp (-(2 * π * I * k * p * q)) := by
   have hA := thetaConnectionForm_ofReal_mul (k := k) hτ p
@@ -254,7 +270,7 @@ theorem thetaLeafSections_eq_span (hτ : τ.im ≠ 0) (h : thetaLeafHolonomy k �
     · simp only [id_eq, ofReal_one, neg_mul]
       ring
 
-/-- **A leaf carries a nonzero parallel section exactly when its holonomy is trivial.** -/
+/-- *A leaf carries a nonzero parallel section exactly when its holonomy is trivial.* -/
 theorem thetaLeafSections_eq_bot_iff (hτ : τ.im ≠ 0) :
     thetaLeafSections k τ α p = ⊥ ↔ thetaLeafHolonomy k α p ≠ 1 := by
   refine ⟨fun h hhol ↦ ?_, fun hhol ↦ ?_⟩
@@ -281,8 +297,8 @@ theorem finrank_thetaLeafSections (hτ : τ.im ≠ 0) (h : thetaLeafHolonomy k �
 /-! ### The Bohr–Sommerfeld leaves and the real quantization -/
 
 variable (k α) in
-/-- The **Bohr–Sommerfeld leaves** of the theta line: the leaves `{p = const}`, `0 ≤ p < 1`, along
-which the holonomy of the theta line is trivial. -/
+/-- The *Bohr–Sommerfeld leaves* of the theta line: the leaves $`\{p = \text{const}\}`,
+$`0 \le p < 1`, along which the holonomy of the theta line is trivial. -/
 def thetaBohrSommerfeldLeaves : Set ℝ :=
   {p | p ∈ Ico 0 1 ∧ thetaLeafHolonomy k α p = 1}
 
@@ -299,8 +315,8 @@ theorem thetaBohrSommerfeldLeaves_neg :
   refine and_congr_right fun _ ↦ ⟨fun ⟨m, hm⟩ ↦ ⟨-m, ?_⟩, fun ⟨m, hm⟩ ↦ ⟨-m, ?_⟩⟩ <;>
     push_cast at hm ⊢ <;> linarith
 
-/-- **The Bohr–Sommerfeld leaves** for `k > 0`: the leaves `p = (m - α) / k` for the `k` integers
-`⌈α⌉ ≤ m < ⌈α⌉ + k`. -/
+/-- *The Bohr–Sommerfeld leaves* for $`k > 0`: the leaves $`p = (m - \alpha) / k` for the {lean}`k`
+integers $`\lceil\alpha\rceil \le m < \lceil\alpha\rceil + k`. -/
 theorem thetaBohrSommerfeldLeaves_eq_image (hk : 0 < k) :
     thetaBohrSommerfeldLeaves k α =
       (fun m : ℤ ↦ (m - α) / k) '' (Finset.Ico ⌈α⌉ (⌈α⌉ + k) : Set ℤ) := by
@@ -326,7 +342,7 @@ theorem thetaBohrSommerfeldLeaves_eq_image (hk : 0 < k) :
     field_simp
     ring
 
-/-- **There are `|k|` Bohr–Sommerfeld leaves.** -/
+/-- *There are $`|k|` Bohr–Sommerfeld leaves.* -/
 theorem ncard_thetaBohrSommerfeldLeaves (hk : k ≠ 0) :
     (thetaBohrSommerfeldLeaves k α).ncard = k.natAbs := by
   wlog hk' : 0 < k generalizing k α
@@ -339,20 +355,23 @@ theorem ncard_thetaBohrSommerfeldLeaves (hk : k ≠ 0) :
     Int.card_Ico]
   omega
 
-/-- For `k ≠ 0` there are finitely many Bohr–Sommerfeld leaves. -/
+/-- For $`k \ne 0` there are finitely many Bohr–Sommerfeld leaves. -/
 theorem finite_thetaBohrSommerfeldLeaves (hk : k ≠ 0) :
     (thetaBohrSommerfeldLeaves k α).Finite :=
   finite_of_ncard_pos (by rw [ncard_thetaBohrSommerfeldLeaves hk]; omega)
 
 variable (k τ α) in
-/-- The **Bohr–Sommerfeld quantization** of the torus for the real polarization by the leaves
-`{p = const}`: the direct sum of the lines of parallel sections over the Bohr–Sommerfeld leaves. -/
+/-- The *Bohr–Sommerfeld quantization* of the torus for the real polarization by the leaves
+$`\{p = \text{const}\}`: the direct sum of the lines of parallel sections over the Bohr–Sommerfeld
+leaves. -/
 abbrev ThetaBohrSommerfeldQuantization : Type :=
   ⨁ p : thetaBohrSommerfeldLeaves k α, thetaLeafSections k τ α p
 
-/-- **The Bohr–Sommerfeld quantization of the torus has dimension `|k|`.** For `k > 0` and
-`Im τ > 0` this is the dimension `k` of the Kähler quantization `TauCeti.thetaSections`
-(`TauCeti.finrank_thetaSections`). -/
+/-- *The Bohr–Sommerfeld quantization of the torus has dimension $`|k|`.* For $`k > 0` and
+$`\operatorname{Im} \tau > 0` this is the dimension {lean}`k` of the Kähler quantization
+{name (scope := "TauCeti.Analysis.Complex.Theta.Sections")}`TauCeti.thetaSections`
+({name (scope := "TauCeti.NumberTheory.ModularForms.JacobiTheta.Sections")}`TauCeti.finrank_thetaSections`).
+-/
 theorem finrank_thetaBohrSommerfeldQuantization (hk : k ≠ 0) (hτ : τ.im ≠ 0) :
     Module.finrank ℂ (ThetaBohrSommerfeldQuantization k τ α) = k.natAbs := by
   have := (finite_thetaBohrSommerfeldLeaves (α := α) hk).fintype
@@ -362,10 +381,10 @@ theorem finrank_thetaBohrSommerfeldQuantization (hk : k ≠ 0) (hτ : τ.im ≠ 
 
 /-! ### Global polarized sections -/
 
-/-- **A continuous section parallel along every leaf vanishes.** Let `s` be a continuous function
-on `ℂ` whose restriction to each leaf `q ↦ q + pτ` is a parallel section of the theta line along
-that leaf. For `k ≠ 0` the leaves with nontrivial holonomy are dense, and `s` vanishes on each of
-them, so `s = 0`. -/
+/-- *A continuous section parallel along every leaf vanishes.* Let {lean}`s` be a continuous
+function on $`\mathbb{C}` whose restriction to each leaf $`q \mapsto q + p\tau` is a parallel
+section of the theta line along that leaf. For $`k \ne 0` the leaves with nontrivial holonomy are
+dense, and {lean}`s` vanishes on each of them, so $`s = 0`. -/
 theorem eq_zero_of_forall_mem_thetaLeafSections (hk : k ≠ 0) (hτ : τ.im ≠ 0) {s : ℂ → ℂ}
     (hs : Continuous s) (h : ∀ p : ℝ, (fun q : ℝ ↦ s (q + p * τ)) ∈ thetaLeafSections k τ α p) :
     s = 0 := by
@@ -383,9 +402,9 @@ theorem eq_zero_of_forall_mem_thetaLeafSections (hk : k ≠ 0) (hτ : τ.im ≠ 
   exact congrFun (hzero _) _
 
 variable (k τ α β) in
-/-- The **smooth global polarized sections** of the theta line for the real polarization by the
-leaves `{p = const}`: the smooth functions `s` on `ℂ` with the automorphy law of the theta line
-whose restriction to every leaf `q ↦ q + pτ` is parallel. -/
+/-- The *smooth global polarized sections* of the theta line for the real polarization by the leaves
+$`\{p = \text{const}\}`: the smooth functions $`s` on $`\mathbb{C}` with the automorphy law of the
+theta line whose restriction to every leaf $`q \mapsto q + p\tau` is parallel. -/
 def thetaPolarizedSections : Submodule ℂ (ℂ → ℂ) where
   carrier := {s | ContDiff ℝ ∞ s ∧
     (∀ z, s (z + τ) = cexp (2 * π * I * β - π * I * k * τ - 2 * π * I * k * z) * s z) ∧
@@ -405,7 +424,7 @@ theorem mem_thetaPolarizedSections_iff {s : ℂ → ℂ} :
       ∀ p : ℝ, (fun q : ℝ ↦ s (q + p * τ)) ∈ thetaLeafSections k τ α p :=
   Iff.rfl
 
-/-- **Every smooth global polarized section of the theta line vanishes**, for `k ≠ 0`. -/
+/-- *Every smooth global polarized section of the theta line vanishes*, for $`k \ne 0`. -/
 theorem thetaPolarizedSections_eq_bot (hk : k ≠ 0) (hτ : τ.im ≠ 0) :
     thetaPolarizedSections k τ α β = ⊥ :=
   (Submodule.eq_bot_iff _).mpr fun _ hs ↦

@@ -13,48 +13,52 @@ import Mathlib.Analysis.Complex.Polynomial.Basic
 import TauCeti.Analysis.Complex.LogLinearFactor
 import TauCeti.Analysis.Complex.Pompeiu.Discretization
 import TauCeti.Analysis.Complex.Runge.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zero-free Runge approximation
 
-Let `(Ω, K)` be a Runge compact pair in `ℂ` (`TauCeti.IsRungeCompactPair`): `K` is a compact
-subset of the open set `Ω` and no connected component of `Ω \ K` is relatively compact in `Ω`.
-Ordinary Runge approximation (`TauCeti.IsFilledIn.exists_differentiableOn_norm_sub_lt`)
-approximates a function holomorphic near `K` by functions holomorphic on `Ω`, but says nothing
-about the zeros of the approximants away from `K`. This file proves that a function holomorphic
-and nowhere zero near `K` is a uniform limit on `K` of functions holomorphic and nowhere zero on
-all of `Ω` (`TauCeti.IsRungeCompactPair.exists_differentiableOn_ne_zero_norm_sub_lt`). This is the
+Let $`(\Omega, K)` be a Runge compact pair in $`\mathbb{C}` ({name}`TauCeti.IsRungeCompactPair`):
+$`K` is a compact subset of the open set $`\Omega` and no connected component of
+$`\Omega \setminus K` is relatively compact in $`\Omega`. Ordinary Runge approximation
+({name}`TauCeti.IsFilledIn.exists_differentiableOn_norm_sub_lt`) approximates a function holomorphic
+near $`K` by functions holomorphic on $`\Omega`, but says nothing about the zeros of the
+approximants away from $`K`. This file proves that a function holomorphic and nowhere zero near $`K`
+is a uniform limit on $`K` of functions holomorphic and nowhere zero on all of $`\Omega`
+({forward}`TauCeti.IsRungeCompactPair.exists_differentiableOn_ne_zero_norm_sub_lt`). This is the
 approximation step behind the construction of holomorphic functions with prescribed zeros on
 arbitrary open subsets of the plane.
 
-The approximation follows from a factorization: near `K`, a nowhere-zero holomorphic function is a
-function holomorphic and nowhere zero on `Ω` times the exponential of a holomorphic function
-(`TauCeti.IsRungeCompactPair.exists_eqOn_mul_exp`). Approximating the exponent by scalar Runge and
-exponentiating then keeps the approximant zero-free on `Ω`.
+The approximation follows from a factorization: near $`K`, a nowhere-zero holomorphic function is a
+function holomorphic and nowhere zero on $`\Omega` times the exponential of a holomorphic function
+({forward}`TauCeti.IsRungeCompactPair.exists_eqOn_mul_exp`). Approximating the exponent by scalar
+Runge and exponentiating then keeps the approximant zero-free on $`\Omega`.
 
 ## Main results
 
-* `TauCeti.IsRungeCompactPair.exists_eqOn_mul_exp`: the factorization above.
-* `TauCeti.IsRungeCompactPair.exists_differentiableOn_ne_zero_norm_sub_lt`: zero-free Runge
+* {forward}`TauCeti.IsRungeCompactPair.exists_eqOn_mul_exp`: the factorization above.
+* {forward}`TauCeti.IsRungeCompactPair.exists_differentiableOn_ne_zero_norm_sub_lt`: zero-free Runge
   approximation.
 
 ## Implementation notes
 
 For the factorization, the discretized Cauchy–Pompeiu formula
-(`IsCompact.exists_norm_sub_sum_mul_sub_inv_smul_le`) approximates the function on `K` by a
-rational function with poles off `K`. Close enough, the quotient of the two has a principal
-logarithm near `K`, so only the rational function needs factoring. Its numerator splits into
-linear factors `z - b` with `b ∉ K`. When the component of `b` in `Kᶜ` is bounded, filledness of `K`
-in `Ω` puts a point `a ∉ Ω` in that component, and `z - b` is `z - a`, a nowhere-zero function on
-`Ω`, times an exponential near `K`. When the component is unbounded, `z - b` is itself an
-exponential near `K`. These two logarithms are supplied by
-`TauCeti.exists_eqOn_sub_mul_exp_of_mem_connectedComponentIn` and
-`TauCeti.exists_eqOn_sub_exp_of_notMem_filledHull` respectively.
+({name}`IsCompact.exists_norm_sub_sum_mul_sub_inv_smul_le`) approximates the function on $`K` by a
+rational function with poles off $`K`. Close enough, the quotient of the two has a principal
+logarithm near $`K`, so only the rational function needs factoring. Its numerator splits into linear
+factors $`z - b` with $`b \notin K`. When the component of $`b` in $`K^c` is bounded, filledness of
+$`K` in $`\Omega` puts a point $`a \notin \Omega` in that component, and $`z - b` is $`z - a`, a
+nowhere-zero function on $`\Omega`, times an exponential near $`K`. When the component is unbounded,
+$`z - b` is itself an exponential near $`K`. These two logarithms are supplied by
+{name}`TauCeti.exists_eqOn_sub_mul_exp_of_mem_connectedComponentIn` and
+{name}`TauCeti.exists_eqOn_sub_exp_of_notMem_filledHull` respectively.
 
 ## References
 
-* A. Rainer, *Advanced Complex Analysis*, lecture notes, Lemma 15.1 and Proposition 15.2.
-* W. Rudin, *Real and Complex Analysis*, 3rd ed., Theorem 13.9.
+* A. Rainer, _Advanced Complex Analysis_, lecture notes, Lemma 15.1 and Proposition 15.2.
+* W. Rudin, _Real and Complex Analysis_, 3rd ed., Theorem 13.9.
 -/
 
 public section
@@ -66,8 +70,8 @@ namespace TauCeti
 
 variable {K Ω : Set ℂ}
 
-/-- Near `K`, the function `v` is a function holomorphic and nowhere zero on `Ω` times the
-exponential of a function holomorphic on an open neighbourhood of `K`. -/
+/-- Near {lean}`K`, the function {lean}`v` is a function holomorphic and nowhere zero on {lean}`Ω`
+times the exponential of a function holomorphic on an open neighbourhood of {lean}`K`. -/
 private def IsUnitMulExpNear (Ω K : Set ℂ) (v : ℂ → ℂ) : Prop :=
   ∃ H : ℂ → ℂ, DifferentiableOn ℂ H Ω ∧ (∀ z ∈ Ω, H z ≠ 0) ∧
     ∃ W : Set ℂ, IsOpen W ∧ K ⊆ W ∧ ∃ ℓ : ℂ → ℂ, DifferentiableOn ℂ ℓ W ∧
@@ -111,9 +115,9 @@ private theorem isUnitMulExpNear_exp {W : Set ℂ} (hW : IsOpen W) (hKW : K ⊆ 
   ⟨fun _ ↦ 1, differentiableOn_const 1, fun _ _ ↦ one_ne_zero, W, hW, hKW, ℓ, hℓ,
     fun z _ ↦ by simp⟩
 
-/-- A linear factor whose root avoids `K` is, near `K`, a nowhere-zero holomorphic function on `Ω`
-times an exponential: `z - a` with `a ∉ Ω` in the component of the root when that component is
-bounded, and the constant `1` otherwise. -/
+/-- A linear factor whose root avoids {lean}`K` is, near {lean}`K`, a nowhere-zero holomorphic
+function on {lean}`Ω` times an exponential: $`z - a` with $`a \notin \Omega` in the component of the
+root when that component is bounded, and the constant $`1` otherwise. -/
 private theorem IsRungeCompactPair.isUnitMulExpNear_sub (hRunge : IsRungeCompactPair Ω K)
     {b : ℂ} (hb : b ∉ K) : IsUnitMulExpNear Ω K fun z ↦ z - b := by
   obtain ⟨hΩ, hK, hKΩ, hfill⟩ := isRungeCompactPair_iff.mp hRunge
@@ -131,8 +135,8 @@ private theorem IsRungeCompactPair.isUnitMulExpNear_sub (hRunge : IsRungeCompact
   · obtain ⟨W, hW, hKW, ℓ, hℓ, heq⟩ := exists_eqOn_sub_exp_of_notMem_filledHull hK hbH
     exact (isUnitMulExpNear_exp hW hKW hℓ).congr hW hKW heq.symm
 
-/-- A polynomial without zeros on `K` is, near `K`, a nowhere-zero holomorphic function on `Ω`
-times an exponential: it is a product of linear factors with roots off `K`. -/
+/-- A polynomial without zeros on {lean}`K` is, near {lean}`K`, a nowhere-zero holomorphic function
+on {lean}`Ω` times an exponential: it is a product of linear factors with roots off {lean}`K`. -/
 private theorem IsRungeCompactPair.isUnitMulExpNear_eval (hRunge : IsRungeCompactPair Ω K)
     (hKne : K.Nonempty) (p : ℂ[X]) (hp : ∀ z ∈ K, p.eval z ≠ 0) :
     IsUnitMulExpNear Ω K fun z ↦ p.eval z := by
@@ -152,9 +156,9 @@ private theorem IsRungeCompactPair.isUnitMulExpNear_eval (hRunge : IsRungeCompac
     (hprod p.roots fun β hβ hβK ↦ hp β hβK (isRoot_of_mem_roots hβ))).congr isOpen_univ
     (subset_univ K) fun z _ ↦ (heval z).symm
 
-/-- A rational function `∑ i, a i * (z - ζ i)⁻¹` with poles `ζ i ∉ K` and without zeros on `K` is,
-near `K`, a nowhere-zero holomorphic function on `Ω` times an exponential: it is the quotient of two
-polynomials without zeros on `K`. -/
+/-- A rational function {lean}`fun z ↦ ∑ i, a i * (z - ζ i)⁻¹` with poles $`\zeta i \notin K` and
+without zeros on {lean}`K` is, near {lean}`K`, a nowhere-zero holomorphic function on {lean}`Ω`
+times an exponential: it is the quotient of two polynomials without zeros on {lean}`K`. -/
 private theorem IsRungeCompactPair.isUnitMulExpNear_sum_mul_inv_sub
     (hRunge : IsRungeCompactPair Ω K) (hKne : K.Nonempty) {N : ℕ} (ζ a : Fin N → ℂ)
     (hζ : ∀ i, ζ i ∉ K) (hr0 : ∀ z ∈ K, ∑ i, a i * (z - ζ i)⁻¹ ≠ 0) :
@@ -186,10 +190,10 @@ private theorem IsRungeCompactPair.isUnitMulExpNear_sum_mul_inv_sub
     (hRunge.isUnitMulExpNear_eval hKne q fun z hz ↦ hq0 (hKZ hz)).inv).congr hZ hKZ
     fun z hz ↦ by simp only [hpq hz, mul_inv_cancel_right₀ (hq0 hz)]
 
-/-- If `r` is near `K` a nowhere-zero holomorphic function on `Ω` times an exponential, then so is
-every `u` holomorphic and nowhere zero near `K` with `‖u - r‖ < ‖u‖` on `K`: the quotient `r / u`
-takes values in the disc of radius one about `1` near `K`, where the principal logarithm is
-holomorphic. -/
+/-- If {lean}`r` is near {lean}`K` a nowhere-zero holomorphic function on {lean}`Ω` times an
+exponential, then so is every {lean}`u` holomorphic and nowhere zero near {lean}`K` with
+$`\|u - r\| < \|u\|` on {lean}`K`: the quotient $`r / u` takes values in the disc of radius one
+about $`1` near {lean}`K`, where the principal logarithm is holomorphic. -/
 private theorem IsUnitMulExpNear.of_norm_sub_lt {u r : ℂ → ℂ} (hr : IsUnitMulExpNear Ω K r)
     {W₀ : Set ℂ} (hW₀ : IsOpen W₀) (hKW₀ : K ⊆ W₀) (hu : DifferentiableOn ℂ u W₀)
     (hu0 : ∀ z ∈ W₀, u z ≠ 0) (hrd : DifferentiableOn ℂ r W₀)
@@ -210,10 +214,11 @@ private theorem IsUnitMulExpNear.of_norm_sub_lt {u r : ℂ → ℂ} (hr : IsUnit
       simp only [Pi.neg_apply, exp_neg, exp_log (slitPlane_ne_zero (hslit z hz)), inv_div]
       field_simp
 
-/-- **Logarithmic factorization near a Runge compact.** Let `(Ω, K)` be a Runge compact pair and
-let `u` be holomorphic on an open neighbourhood `U` of `K` and nowhere zero on `K`. Then there are
-a function `H` holomorphic and nowhere zero on `Ω` and a function `ℓ` holomorphic on an open
-neighbourhood `W` of `K` with `u = H * exp ℓ` on `W`. -/
+/-- *Logarithmic factorization near a Runge compact.* Let $`(\Omega, K)` be a Runge compact pair and
+let {lean}`u` be holomorphic on an open neighbourhood {lean}`U` of {lean}`K` and nowhere zero on
+{lean}`K`. Then there are a function $`H` holomorphic and nowhere zero on {lean}`Ω` and a function
+$`\mathcal{l}` holomorphic on an open neighbourhood $`W` of {lean}`K` with
+$`u = H \cdot \exp \mathcal{l}` on $`W`. -/
 theorem IsRungeCompactPair.exists_eqOn_mul_exp (hRunge : IsRungeCompactPair Ω K) {U : Set ℂ}
     (hU : IsOpen U) (hKU : K ⊆ U) {u : ℂ → ℂ} (hu : DifferentiableOn ℂ u U)
     (hu0 : ∀ z ∈ K, u z ≠ 0) :
@@ -259,9 +264,10 @@ theorem IsRungeCompactPair.exists_eqOn_mul_exp (hRunge : IsRungeCompactPair Ω K
     (fun i ↦ (hζ i).2) hr0).of_norm_sub_lt hZ hKZ (hu.mono (inter_subset_left.trans hVU'))
     (fun z hz ↦ hV0 z hz.1) hrd hur
 
-/-- **Zero-free Runge approximation.** Let `(Ω, K)` be a Runge compact pair and let `u` be
-holomorphic on an open neighbourhood `U` of `K` and nowhere zero on `K`. Then `u` is uniformly
-approximable on `K` by functions holomorphic and nowhere zero on all of `Ω`. -/
+/-- *Zero-free Runge approximation.* Let $`(\Omega, K)` be a Runge compact pair and let {lean}`u` be
+holomorphic on an open neighbourhood {lean}`U` of {lean}`K` and nowhere zero on {lean}`K`. Then
+{lean}`u` is uniformly approximable on {lean}`K` by functions holomorphic and nowhere zero on all of
+{lean}`Ω`. -/
 theorem IsRungeCompactPair.exists_differentiableOn_ne_zero_norm_sub_lt
     (hRunge : IsRungeCompactPair Ω K) {U : Set ℂ} (hU : IsOpen U) (hKU : K ⊆ U) {u : ℂ → ℂ}
     (hu : DifferentiableOn ℂ u U) (hu0 : ∀ z ∈ K, u z ≠ 0) {ε : ℝ} (hε : 0 < ε) :

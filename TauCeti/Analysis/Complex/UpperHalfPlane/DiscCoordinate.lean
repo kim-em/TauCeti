@@ -12,62 +12,74 @@ public import TauCeti.Algebra.Field.LinearFractional
 public import TauCeti.Analysis.Complex.UpperHalfPlane.MoebiusAction
 public import TauCeti.Analysis.Complex.UpperHalfPlane.SmulDeriv
 public import TauCeti.Analysis.SpecialFunctions.Hyperbolic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The disc coordinate centred at a point of the upper half-plane
 
-For `z ∈ ℍ`, the Cayley transform `τ ↦ (τ - z) / (τ - conj z)` is a bijection from the upper
-half-plane onto the open unit disc sending `z` to `0`, with inverse
-`w ↦ (z - conj z * w) / (1 - w)`; its modulus is `tanh (d / 2)` for the
-hyperbolic distance `d` to `z`. In this coordinate every matrix of positive determinant fixing
-`z` is a rotation of the disc about `0`: if `g • z = z`, then
-`discCoordinate z (g • τ) = conj (denom g z) / denom g z * discCoordinate z τ`. This is the
-special case of the equivariance
-`discCoordinate (g • z) (g • τ) = conj (denom g z) / denom g z * discCoordinate z τ`, which holds
-for every matrix of positive determinant.
+For $`z \in \mathbb{H}`, the Cayley transform
+$`\tau \mapsto (\tau - z) / (\tau - \operatorname{conj}(z))` is a bijection from the upper
+half-plane onto the open unit disc sending $`z` to $`0`, with inverse
+$`w \mapsto (z - \operatorname{conj}(z) \cdot w) / (1 - w)`; its modulus is
+$`\operatorname{tanh}(d / 2)` for the hyperbolic distance $`d` to $`z`. In this coordinate every
+matrix of positive determinant fixing $`z` is a rotation of the disc about $`0`: if
+$`g \cdot z = z`, then
+$`\operatorname{discCoordinate}(z, g \cdot \tau) = \operatorname{conj}(\operatorname{denom}(g, z)) / \operatorname{denom}(g, z) \cdot \operatorname{discCoordinate}(z, \tau)`.
+This is the special case of the equivariance
+$`\operatorname{discCoordinate}(g \cdot z, g \cdot \tau) = \operatorname{conj}(\operatorname{denom}(g, z)) / \operatorname{denom}(g, z) \cdot \operatorname{discCoordinate}(z, \tau)`,
+which holds for every matrix of positive determinant.
 
 This is the local linearizing coordinate at a point with nontrivial stabilizer: the multiplier
-`conj (denom g z) / denom g z` is a complex number of modulus one, and it is exactly the
-derivative `Matrix.ProjectiveSpecialLinearGroup.smulDeriv` of `τ ↦ g • τ` at its fixed
-point `z`.
+$`\operatorname{conj}(\operatorname{denom}(g, z)) / \operatorname{denom}(g, z)` is a complex number
+of modulus one, and it is exactly the derivative
+{name}`Matrix.ProjectiveSpecialLinearGroup.smulDeriv` of $`\tau \mapsto g \cdot \tau` at its fixed
+point $`z`.
 
-Because the modulus of the disc coordinate is `tanh` of half the hyperbolic distance to `z`, the
-hyperbolic discs about `z` are precisely the preimages of the Euclidean discs about `0`.
+Because the modulus of the disc coordinate is {name}`Real.tanh` of half the hyperbolic distance to
+$`z`, the hyperbolic discs about $`z` are precisely the preimages of the Euclidean discs about $`0`.
 
 ## Main declarations
 
-* `UpperHalfPlane.discCoordinate`: the Cayley transform centred at `z`.
-* `UpperHalfPlane.discCoordinate_eq_zero_iff` and `UpperHalfPlane.discCoordinate_injective`.
-* `UpperHalfPlane.norm_discCoordinate`: the modulus of the disc coordinate is
-  `tanh (dist τ z / 2)`, so the coordinate takes values in the unit disc.
-* `UpperHalfPlane.mdifferentiable_discCoordinate` and
-  `UpperHalfPlane.analyticOnNhd_discCoordinateHomeomorph_symm`: the coordinate and its explicit
-  inverse are holomorphic.
-* `UpperHalfPlane.hasDerivAt_discCoordinateHomeomorph_symm`: the derivative of the explicit
+* {forward}`UpperHalfPlane.discCoordinate`: the Cayley transform centred at $`z`.
+* {forward}`UpperHalfPlane.discCoordinate_eq_zero_iff` and
+  {forward}`UpperHalfPlane.discCoordinate_injective`.
+* {forward}`UpperHalfPlane.norm_discCoordinate`: the modulus of the disc coordinate is
+  $`\operatorname{tanh}(\operatorname{dist}(\tau, z) / 2)`, so the coordinate takes values in the
+  unit disc.
+* {forward}`UpperHalfPlane.mdifferentiable_discCoordinate` and
+  {forward}`UpperHalfPlane.analyticOnNhd_discCoordinateHomeomorph_symm`: the coordinate and its
+  explicit inverse are holomorphic.
+* {forward}`UpperHalfPlane.hasDerivAt_discCoordinateHomeomorph_symm`: the derivative of the explicit
   inverse.
-* `UpperHalfPlane.discCoordinateHomeomorph`: the disc coordinate as a homeomorphism `ℍ ≃ₜ 𝔻`,
-  with explicit inverse, and `UpperHalfPlane.range_discCoordinate`: its range is the open unit
-  disc.
-* `UpperHalfPlane.mem_ball_iff_norm_discCoordinate_lt` and
-  `UpperHalfPlane.image_discCoordinate_ball`: the hyperbolic disc of radius `ε` about `z` is
-  carried onto the Euclidean disc of radius `tanh (ε / 2)` about `0`.
-* `UpperHalfPlane.discCoordinate_smul`: a matrix of positive determinant carries the disc
-  coordinate centred at `z` to the one centred at `g • z` up to the multiplier
-  `conj (denom g z) / denom g z`, by the displacement formulas
-  `UpperHalfPlane.coe_smul_sub_coe_smul` and `UpperHalfPlane.coe_smul_sub_conj_smul`.
-* `UpperHalfPlane.discCoordinate_smul_of_smul_eq_self`: a matrix of positive determinant
-  fixing `z` acts in the disc coordinate by multiplication by `conj (denom g z) / denom g z`,
-  with the `SL(2, ℝ)` specialization
-  `UpperHalfPlane.discCoordinate_specialLinearGroup_smul_of_smul_eq_self` and the effective
-  projective form `UpperHalfPlane.discCoordinate_psl_smul_of_smul_eq_self`.
-* `UpperHalfPlane.coe_smul_sub_conj_of_smul_eq_self`: for such a matrix,
-  `g • τ - conj z = det g * (τ - conj z) / (denom g τ * conj (denom g z))`, with the
-  `SL(2, ℝ)` specialization `UpperHalfPlane.coe_specialLinearGroup_smul_sub_conj_of_smul_eq_self`.
+* {forward}`UpperHalfPlane.discCoordinateHomeomorph`: the disc coordinate as a homeomorphism from
+  $`\mathbb{H}` to $`\mathbb{D}`, with explicit inverse, and
+  {forward}`UpperHalfPlane.range_discCoordinate`: its range is the open unit disc.
+* {forward}`UpperHalfPlane.mem_ball_iff_norm_discCoordinate_lt` and
+  {forward}`UpperHalfPlane.image_discCoordinate_ball`: the hyperbolic disc of radius $`\varepsilon`
+  about $`z` is carried onto the Euclidean disc of radius $`\operatorname{tanh}(\varepsilon / 2)`
+  about $`0`.
+* {forward}`UpperHalfPlane.discCoordinate_smul`: a matrix of positive determinant carries the disc
+  coordinate centred at $`z` to the one centred at $`g \cdot z` up to the multiplier
+  $`\operatorname{conj}(\operatorname{denom}(g, z)) / \operatorname{denom}(g, z)`, by the
+  displacement formulas {name}`UpperHalfPlane.coe_smul_sub_coe_smul` and
+  {name}`UpperHalfPlane.coe_smul_sub_conj_smul`.
+* {forward}`UpperHalfPlane.discCoordinate_smul_of_smul_eq_self`: a matrix of positive determinant
+  fixing $`z` acts in the disc coordinate by multiplication by
+  $`\operatorname{conj}(\operatorname{denom}(g, z)) / \operatorname{denom}(g, z)`, with the
+  $`\operatorname{SL}(2, \mathbb{R})` specialization
+  {forward}`UpperHalfPlane.discCoordinate_specialLinearGroup_smul_of_smul_eq_self` and the effective
+  projective form {forward}`UpperHalfPlane.discCoordinate_psl_smul_of_smul_eq_self`.
+* {forward}`UpperHalfPlane.coe_smul_sub_conj_of_smul_eq_self`: for such a matrix,
+  $`g \cdot \tau - \operatorname{conj}(z) = \det g \cdot (\tau - \operatorname{conj}(z)) / (\operatorname{denom}(g, \tau) \cdot \operatorname{conj}(\operatorname{denom}(g, z)))`,
+  with the $`\operatorname{SL}(2, \mathbb{R})` specialization
+  {forward}`UpperHalfPlane.coe_specialLinearGroup_smul_sub_conj_of_smul_eq_self`.
 
 ## References
 
-* S. Katok, *Fuchsian Groups*, University of Chicago Press, 1992, §§1.1 and 2.1.
-* H. Farkas and I. Kra, *Riemann Surfaces*, 2nd ed., Springer, 1992, Chapter I §4.
+* S. Katok, _Fuchsian Groups_, University of Chicago Press, 1992, §§1.1 and 2.1.
+* H. Farkas and I. Kra, _Riemann Surfaces_, 2nd ed., Springer, 1992, Chapter I §4.
 -/
 
 public section
@@ -78,23 +90,24 @@ open scoped Manifold MatrixGroups ComplexConjugate Complex.UnitDisc
 
 namespace UpperHalfPlane
 
-/-- The disc coordinate centred at `z`: the Cayley transform `τ ↦ (τ - z) / (τ - conj z)`, which
-maps the upper half-plane injectively into the unit disc and sends `z` to `0`. -/
+/-- The disc coordinate centred at {lean}`z`: the Cayley transform
+$`\tau \mapsto (\tau - z) / (\tau - \operatorname{conj}(z))`, which maps the upper half-plane
+injectively into the unit disc and sends {lean}`z` to $`0`. -/
 def discCoordinate (z τ : ℍ) : ℂ :=
   ((τ : ℂ) - z) / ((τ : ℂ) - conj (z : ℂ))
 
 theorem discCoordinate_def (z τ : ℍ) :
     discCoordinate z τ = ((τ : ℂ) - z) / ((τ : ℂ) - conj (z : ℂ)) := (rfl)
 
-/-- The denominator of the disc coordinate does not vanish: `conj z` lies in the lower
-half-plane. -/
+/-- The denominator of the disc coordinate does not vanish: $`\operatorname{conj}(z)` lies in the
+lower half-plane. -/
 theorem coe_sub_conj_ne_zero (z τ : ℍ) : (τ : ℂ) - conj (z : ℂ) ≠ 0 := by
   intro h
   have h' := congrArg Complex.im h
   simp only [Complex.sub_im, Complex.conj_im, sub_neg_eq_add, Complex.zero_im, coe_im] at h'
   linarith [τ.im_pos, z.im_pos]
 
-/-- The disc coordinate centred at `z` vanishes exactly at its centre `z`. -/
+/-- The disc coordinate centred at {lean}`z` vanishes exactly at its centre {lean}`z`. -/
 @[simp]
 theorem discCoordinate_eq_zero_iff {z τ : ℍ} : discCoordinate z τ = 0 ↔ τ = z := by
   rw [discCoordinate_def, div_eq_zero_iff, or_iff_left (coe_sub_conj_ne_zero z τ), sub_eq_zero,
@@ -115,8 +128,8 @@ theorem discCoordinate_injective (z : ℍ) : Function.Injective (discCoordinate 
     linear_combination h
   exact UpperHalfPlane.ext (sub_eq_zero.mp ((mul_eq_zero.mp h').resolve_right hz))
 
-/-- The modulus of the disc coordinate centred at `z` is `tanh (d / 2)`, where `d` is the
-hyperbolic distance to `z`. -/
+/-- The modulus of the disc coordinate centred at {lean}`z` is $`\operatorname{tanh}(d / 2)`, where
+$`d` is the hyperbolic distance to {lean}`z`. -/
 theorem norm_discCoordinate (z τ : ℍ) : ‖discCoordinate z τ‖ = Real.tanh (dist τ z / 2) := by
   rw [tanh_half_dist, discCoordinate_def, norm_div, Complex.dist_eq, Complex.dist_eq]
 
@@ -125,8 +138,8 @@ theorem norm_discCoordinate_lt_one (z τ : ℍ) : ‖discCoordinate z τ‖ < 1 
   rw [norm_discCoordinate]
   exact Real.tanh_lt_one _
 
-/-- The imaginary part of the inverse disc coordinate `(z - conj z * w) / (1 - w)` is
-`im z * (1 - |w| ^ 2) / |1 - w| ^ 2`. -/
+/-- The imaginary part of the inverse disc coordinate {forward_lean}`(z - conj z * w) / (1 - w)` is
+$`im z \cdot (1 - |w|^2) / |1 - w|^2`. -/
 private theorem im_discCoordinateInv (z : ℍ) (w : 𝔻) :
     (((z : ℂ) - conj (z : ℂ) * w) / (1 - w)).im =
       z.im * (1 - Complex.normSq (w : ℂ)) / Complex.normSq (1 - w) := by
@@ -141,12 +154,12 @@ private theorem im_discCoordinateInv_pos (z : ℍ) (w : 𝔻) :
   exact div_pos (mul_pos z.im_pos (sub_pos.mpr w.normSq_lt_one))
     (Complex.normSq_pos.mpr (sub_ne_zero.mpr w.coe_ne_one.symm))
 
-/-- The disc coordinate centred at `z` is continuous. -/
+/-- The disc coordinate centred at {lean}`z` is continuous. -/
 @[fun_prop]
 theorem continuous_discCoordinate (z : ℍ) : Continuous (discCoordinate z) :=
   Continuous.div (by fun_prop) (by fun_prop) (coe_sub_conj_ne_zero z)
 
-/-- The disc coordinate centred at `z` is holomorphic. -/
+/-- The disc coordinate centred at {lean}`z` is holomorphic. -/
 theorem mdifferentiable_discCoordinate (z : ℍ) : MDiff (discCoordinate z) := by
   exact (mdifferentiable_coe.sub mdifferentiable_const).div
     (mdifferentiable_coe.sub mdifferentiable_const) (coe_sub_conj_ne_zero z)
@@ -166,8 +179,8 @@ theorem analyticOnNhd_discCoordinateHomeomorph_symm (z : ℍ) :
     ((differentiableAt_const (1 : ℂ)).sub differentiableAt_id)
       (sub_ne_zero.mpr hw1.symm)).differentiableWithinAt
 
-/-- The explicit inverse `w ↦ (z - conj z * w) / (1 - w)` of the disc coordinate has derivative
-`(z - conj z) / (1 - w) ^ 2` at every `w ≠ 1`. -/
+/-- The explicit inverse $`w \mapsto (z - \operatorname{conj}(z) \cdot w) / (1 - w)` of the disc
+coordinate has derivative {forward_lean}`(z - conj z) / (1 - w) ^ 2` at every $`w \ne 1`. -/
 theorem hasDerivAt_discCoordinateHomeomorph_symm (z : ℍ) {w : ℂ} (hw : w ≠ 1) :
     HasDerivAt (fun w : ℂ ↦ ((z : ℂ) - conj (z : ℂ) * w) / (1 - w))
       (((z : ℂ) - conj (z : ℂ)) / (1 - w) ^ 2) w := by
@@ -176,10 +189,11 @@ theorem hasDerivAt_discCoordinateHomeomorph_symm (z : ℍ) {w : ℂ} (hw : w ≠
   convert h using 1
   ring
 
-/-- The disc coordinate centred at `z` as a homeomorphism between the upper half-plane and the
-open unit disc `𝔻`, with inverse `w ↦ (z - conj z * w) / (1 - w)`. Both directions are
-holomorphic, by `UpperHalfPlane.mdifferentiable_discCoordinate` and
-`UpperHalfPlane.analyticOnNhd_discCoordinateHomeomorph_symm`. -/
+/-- The disc coordinate centred at {lean}`z` as a homeomorphism between the upper half-plane and the
+open unit disc $`\mathbb{D}`, with inverse
+$`w \mapsto (z - \operatorname{conj}(z) \cdot w) / (1 - w)`. Both directions are holomorphic, by
+{name}`UpperHalfPlane.mdifferentiable_discCoordinate` and
+{name}`UpperHalfPlane.analyticOnNhd_discCoordinateHomeomorph_symm`. -/
 def discCoordinateHomeomorph (z : ℍ) : ℍ ≃ₜ 𝔻 where
   toFun τ := .mk (discCoordinate z τ) (norm_discCoordinate_lt_one z τ)
   invFun w := ⟨((z : ℂ) - conj (z : ℂ) * w) / (1 - w), im_discCoordinateInv_pos z w⟩
@@ -235,15 +249,16 @@ theorem range_discCoordinate (z : ℍ) : Set.range (discCoordinate z) = Metric.b
     exact ⟨(discCoordinateHomeomorph z).symm w,
       congrArg ((↑) : 𝔻 → ℂ) ((discCoordinateHomeomorph z).apply_symm_apply w)⟩
 
-/-- A point lies in the hyperbolic disc of radius `ε` about `z` exactly when its disc coordinate
-has modulus less than `tanh (ε / 2)`. -/
+/-- A point lies in the hyperbolic disc of radius {lean}`ε` about {lean}`z` exactly when its disc
+coordinate has modulus less than $`\operatorname{tanh}(\varepsilon / 2)`. -/
 theorem mem_ball_iff_norm_discCoordinate_lt {z τ : ℍ} {ε : ℝ} :
     τ ∈ Metric.ball z ε ↔ ‖discCoordinate z τ‖ < Real.tanh (ε / 2) := by
   rw [Metric.mem_ball, norm_discCoordinate, Real.tanh_lt_tanh_iff]
   constructor <;> intro h <;> linarith
 
-/-- **The disc coordinate carries hyperbolic discs to Euclidean discs**: the hyperbolic disc of
-radius `ε` about `z` is mapped onto the Euclidean disc of radius `tanh (ε / 2)` about `0`. -/
+/-- *The disc coordinate carries hyperbolic discs to Euclidean discs*: the hyperbolic disc of radius
+{lean}`ε` about {lean}`z` is mapped onto the Euclidean disc of radius
+$`\operatorname{tanh}(\varepsilon / 2)` about $`0`. -/
 theorem image_discCoordinate_ball (z : ℍ) (ε : ℝ) :
     discCoordinate z '' Metric.ball z ε = Metric.ball 0 (Real.tanh (ε / 2)) := by
   ext u
@@ -256,9 +271,9 @@ theorem image_discCoordinate_ball (z : ℍ) (ε : ℝ) :
       exact mem_ball_zero_iff.mpr (hu.trans (Real.tanh_lt_one _))
     exact ⟨τ, mem_ball_iff_norm_discCoordinate_lt.mpr hu, rfl⟩
 
-/-- **A matrix of positive determinant is a rotation between disc coordinates**: the disc
-coordinate of `g • τ` centred at `g • z` is that of `τ` centred at `z`, multiplied by the
-unimodular multiplier `conj (denom g z) / denom g z`, independent of `τ`. -/
+/-- *A matrix of positive determinant is a rotation between disc coordinates*: the disc coordinate
+of $`g \cdot \tau` centred at $`g \cdot z` is that of {lean}`τ` centred at {lean}`z`, multiplied by
+the unimodular multiplier {lean}`conj (denom g z) / denom g z`, independent of {lean}`τ`. -/
 theorem discCoordinate_smul {g : GL (Fin 2) ℝ} (hdet : 0 < g.det.val) (z τ : ℍ) :
     discCoordinate (g • z) (g • τ) = conj (denom g z) / denom g z * discCoordinate z τ := by
   have hj := denom_ne_zero g z
@@ -270,30 +285,33 @@ theorem discCoordinate_smul {g : GL (Fin 2) ℝ} (hdet : 0 < g.det.val) (z τ : 
     coe_smul_sub_conj_smul hdet]
   field_simp
 
-/-- **The displacement from `conj z` under a matrix of positive determinant fixing `z`.** Such a
-matrix also fixes `conj z` as a Möbius transformation of `ℂ`, so the displacement of `g • τ` from
-`conj z` is that of `τ` scaled by `det g / (denom g τ * conj (denom g z))`. This is the factor by
-which the weight-`k` automorphy factor and the denominator `τ - conj z` of the disc coordinate
-interact. -/
+/-- *The displacement from $`\operatorname{conj}(z)` under a matrix of positive determinant fixing
+{lean}`z`.* Such a matrix also fixes $`\operatorname{conj}(z)` as a Möbius transformation of
+$`\mathbb{C}`, so the displacement of $`g \cdot \tau` from $`\operatorname{conj}(z)` is that of
+{lean}`τ` scaled by
+$`\det g / (\operatorname{denom}(g, \tau) \cdot \operatorname{conj}(\operatorname{denom}(g, z)))`.
+This is the factor by which the weight-$`k` automorphy factor and the denominator
+$`\tau - \operatorname{conj}(z)` of the disc coordinate interact. -/
 theorem coe_smul_sub_conj_of_smul_eq_self {g : GL (Fin 2) ℝ} (hdet : 0 < g.det.val) {z : ℍ}
     (hg : g • z = z) (τ : ℍ) :
     ((g • τ : ℍ) : ℂ) - conj (z : ℂ) =
       g.det.val * ((τ : ℂ) - conj (z : ℂ)) / (denom g τ * conj (denom g z)) := by
   simpa only [hg] using coe_smul_sub_conj_smul hdet z τ
 
-/-- **A matrix of positive determinant fixing `z` is a rotation in the disc coordinate centred
-at `z`**, by the unimodular multiplier `conj (denom g z) / denom g z`.
+/-- *A matrix of positive determinant fixing {lean}`z` is a rotation in the disc coordinate centred
+at {lean}`z`*, by the unimodular multiplier {lean}`conj (denom g z) / denom g z`.
 
-Positive determinant is what makes the Möbius transformation holomorphic; the determinant
-itself cancels, since it scales the displacements from `z` and from `conj z` alike. -/
+Positive determinant is what makes the Möbius transformation holomorphic; the determinant itself
+cancels, since it scales the displacements from {lean}`z` and from $`\operatorname{conj}(z)` alike.
+-/
 theorem discCoordinate_smul_of_smul_eq_self {g : GL (Fin 2) ℝ} (hdet : 0 < g.det.val) {z : ℍ}
     (hg : g • z = z) (τ : ℍ) :
     discCoordinate z (g • τ) = conj (denom g z) / denom g z * discCoordinate z τ := by
   simpa only [hg] using discCoordinate_smul hdet z τ
 
-/-- **An element of `SL(2, ℝ)` fixing `z` is a rotation in the disc coordinate centred at `z`**,
-by the unimodular multiplier `conj (denom g z) / denom g z`: the determinant-one case of
-`UpperHalfPlane.discCoordinate_smul_of_smul_eq_self`. -/
+/-- *An element of $`\operatorname{SL}(2, \mathbb{R})` fixing {lean}`z` is a rotation in the disc
+coordinate centred at {lean}`z`*, by the unimodular multiplier {lean}`conj (denom g z) / denom g z`:
+the determinant-one case of {name}`UpperHalfPlane.discCoordinate_smul_of_smul_eq_self`. -/
 theorem discCoordinate_specialLinearGroup_smul_of_smul_eq_self {g : SL(2, ℝ)} {z : ℍ}
     (hg : g • z = z) (τ : ℍ) :
     discCoordinate z (g • τ) = conj (denom g z) / denom g z * discCoordinate z τ := by
@@ -301,9 +319,10 @@ theorem discCoordinate_specialLinearGroup_smul_of_smul_eq_self {g : SL(2, ℝ)} 
   exact discCoordinate_smul_of_smul_eq_self (by simp)
     (by rwa [Matrix.SpecialLinearGroup.toGL_smul]) τ
 
-/-- **The displacement from `conj z` under an element of `SL(2, ℝ)` fixing `z`**: the
-determinant-one case of `UpperHalfPlane.coe_smul_sub_conj_of_smul_eq_self`, in which the
-automorphy factor at `z` is unimodular, so that its conjugate is its inverse. -/
+/-- *The displacement from $`\operatorname{conj}(z)` under an element of
+$`\operatorname{SL}(2, \mathbb{R})` fixing {lean}`z`*: the determinant-one case of
+{name}`UpperHalfPlane.coe_smul_sub_conj_of_smul_eq_self`, in which the automorphy factor at
+{lean}`z` is unimodular, so that its conjugate is its inverse. -/
 theorem coe_specialLinearGroup_smul_sub_conj_of_smul_eq_self {g : SL(2, ℝ)} {z : ℍ}
     (hg : g • z = z) (τ : ℍ) :
     ((g • τ : ℍ) : ℂ) - conj (z : ℂ) =
@@ -317,10 +336,10 @@ theorem coe_specialLinearGroup_smul_sub_conj_of_smul_eq_self {g : SL(2, ℝ)} {z
   simp only [G, Matrix.SpecialLinearGroup.det_mapGL, Units.val_one, Complex.ofReal_one, one_mul]
   rw [div_eq_mul_inv, mul_inv, inv_inv, mul_assoc]
 
-/-- **An element of `PSL(2, ℝ)` fixing `z` is a rotation in the disc coordinate centred at
-`z`**, by its derivative `Matrix.ProjectiveSpecialLinearGroup.smulDeriv` at `z`, which is a
-complex number of modulus one. This is the linearization of a point stabilizer of the effective
-projective action. -/
+/-- *An element of $`\operatorname{PSL}(2, \mathbb{R})` fixing {lean}`z` is a rotation in the disc
+coordinate centred at {lean}`z`*, by its derivative
+{name}`Matrix.ProjectiveSpecialLinearGroup.smulDeriv` at {lean}`z`, which is a complex number of
+modulus one. This is the linearization of a point stabilizer of the effective projective action. -/
 theorem discCoordinate_psl_smul_of_smul_eq_self {q : PSL(2, ℝ)} {z : ℍ} (hq : q • z = z) (τ : ℍ) :
     discCoordinate z (q • τ) =
       Matrix.ProjectiveSpecialLinearGroup.smulDeriv q z * discCoordinate z τ := by

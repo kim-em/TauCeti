@@ -11,6 +11,8 @@ public import TauCeti.Topology.Algebra.GroupAction.FreeLocus
 import Mathlib.Topology.Order.Compact
 import TauCeti.Analysis.Complex.UpperHalfPlane.Bisector.Intersection
 
+set_option doc.verso true
+
 /-!
 # Geodesic faces of hyperbolic Dirichlet domains
 
@@ -29,10 +31,10 @@ itself, since the face it indexes lies on the boundary; this needs no discretene
 
 ## References
 
-* Alan Beardon, *The Geometry of Discrete Groups*, §9.4.
-* Svetlana Katok, *Fuchsian Groups*, §3.2.
+* Alan Beardon, _The Geometry of Discrete Groups_, §9.4.
+* Svetlana Katok, _Fuchsian Groups_, §3.2.
 
-The construction uses `TauCeti.dirichletFace` and the perpendicular-bisector half-plane API.
+The construction uses {name}`TauCeti.dirichletFace` and the perpendicular-bisector half-plane API.
 -/
 
 public section
@@ -75,8 +77,8 @@ theorem smul_eq_of_nontrivial_dirichletFace_inter {p : ℍ} {g g' : G} (hg : g �
   exact eq_of_dist_eq_dist_of_dist_eq_dist hg.symm hg'.symm hxy (mem_dirichletFace.mp hx.1).2
     (mem_dirichletFace.mp hy.1).2 (mem_dirichletFace.mp hx.2).2 (mem_dirichletFace.mp hy.2).2
 
-/-- Restricted along `geodesicLine (perpBisector p (g • p))`, the face imposes just the
-Dirichlet-domain inequalities. For an index `g` moving the centre this line is the supporting
+/-- Restricted along {lean}`geodesicLine (perpBisector p (g • p))`, the face imposes just the
+Dirichlet-domain inequalities. For an index {lean}`g` moving the centre this line is the supporting
 bisector of the face; for an index fixing the centre it is an arbitrary line through the centre,
 and the face is the whole domain. -/
 @[simp]
@@ -88,9 +90,9 @@ theorem preimage_geodesicLine_dirichletFace {p : ℍ} {g : G} :
   · rw [dirichletFace_eq_inter_range_geodesicLine hg, preimage_inter,
       preimage_range, inter_univ]
 
-/-- The parameters of an equality face along `geodesicLine (perpBisector p (g • p))` form an
-interval. For an index `g` moving the centre this line is the supporting bisector of the face; for
-an index fixing the centre it is an arbitrary line through the centre, and the face is the whole
+/-- The parameters of an equality face along {lean}`geodesicLine (perpBisector p (g • p))` form an
+interval. For an index {lean}`g` moving the centre this line is the supporting bisector of the face;
+for an index fixing the centre it is an arbitrary line through the centre, and the face is the whole
 domain. -/
 theorem ordConnected_preimage_geodesicLine_dirichletFace {p : ℍ} {g : G} :
     (geodesicLine (perpBisector p (g • p)) ⁻¹' dirichletFace p g).OrdConnected := by
@@ -179,9 +181,9 @@ theorem eq_of_nontrivial_dirichletFace_inter {p : ℍ}
 variable [IsIsometricSMul G ℍ]
 
 open scoped Pointwise in
-/-- **An element moving the centre moves the interior of the Dirichlet domain off itself.** If
-`g • p ≠ p`, then the translate `g • interior D` of the interior of the Dirichlet domain `D`
-centred at `p` is disjoint from `interior D`. -/
+/-- *An element moving the centre moves the interior of the Dirichlet domain off itself.* If
+$`g \cdot p \ne p`, then the translate $`g \cdot \operatorname{interior}(D)` of the interior of the
+Dirichlet domain $`D` centred at {lean}`p` is disjoint from $`\operatorname{interior}(D)`. -/
 theorem disjoint_smul_interior_dirichletDomain {p : ℍ} {g : G} (hg : g • p ≠ p) :
     Disjoint (g • interior (dirichletDomain G p)) (interior (dirichletDomain G p)) := by
   -- A point of the interior and its translate, both in the interior, force the point onto the

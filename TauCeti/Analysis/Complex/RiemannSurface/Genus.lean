@@ -17,98 +17,109 @@ import TauCeti.Geometry.Manifold.ChartedSpace
 import TauCeti.Geometry.Manifold.Complex.FundamentalClass
 import TauCeti.Geometry.Manifold.PullbackGroupoid
 import TauCeti.Topology.Instances.Shrink
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The genus of a Riemann surface
 
-The topological genus `TauCeti.RiemannSurface.genus X = ((2 - χ(X)) / 2).toNat` is defined in
-the finite-CW Euler-characteristic library. This file connects it to the complex-analytic theory.
+The topological genus {name}`TauCeti.RiemannSurface.genus`,
+$`\operatorname{genus}(X) = \max(0, \lfloor (2 - \chi(X)) / 2 \rfloor)`, is defined in the finite-CW
+Euler-characteristic library. This file connects it to the complex-analytic theory.
 
-Given `χ = 2 - 2 · genus` on both sides, the branched-cover formula
-`χ(X) = deg f · χ(Y) - R(f)` becomes the Riemann–Hurwitz formula in genus form
-`2 genus X - 2 = deg f · (2 genus Y - 2) + R(f)`
-(`TauCeti.RiemannSurface.FiniteHolomorphicMap.two_mul_genus_sub_two_eq_of_eulerChar_eq`, in
-`TauCeti.Analysis.Complex.RiemannSurface.Branch.EulerCharacteristic`).
+Given $`\chi = 2 - 2 \cdot \operatorname{genus}` on both sides, the branched-cover formula
+$`\chi(X) = \deg f \cdot \chi(Y) - R(f)` becomes the Riemann–Hurwitz formula in genus form
+$`2 \operatorname{genus}(X) - 2 = \deg f \cdot (2 \operatorname{genus}(Y) - 2) + R(f)`
+({name}`TauCeti.RiemannSurface.FiniteHolomorphicMap.two_mul_genus_sub_two_eq_of_eulerChar_eq`, in
+{module}`TauCeti.Analysis.Complex.RiemannSurface.Branch.EulerCharacteristic`).
 
-Every compact connected Hausdorff Riemann surface satisfies `χ(X) = 2 - 2 · genus X`
-(`TauCeti.RiemannSurface.eulerChar_eq_two_sub_two_mul_genus`). For `X : Type` this is read off a
-canonical divisor `K`: `deg K = -χ(X)` by the topological Riemann–Hurwitz formula over the sphere,
-and `deg K = 2 g_an - 2` with `g_an = genus X` by Serre duality. A surface in any universe is
-homeomorphic to one in `Type`, `Shrink.{0} X` with the pulled-back charts, and the Euler
-characteristic does not depend on the universe. So Riemann–Hurwitz holds in genus form for every
-finite holomorphic map of compact connected Riemann surfaces
-(`TauCeti.RiemannSurface.riemannHurwitz`). The same identity `χ = 2 - 2 · genus` holds on every
-closed connected oriented surface, by Poincaré duality
-(`TauCeti.HomologicalOrientation.eulerChar_eq_two_sub_two_mul_genus`); the proof here instead goes
-through the analytic genus.
+Every compact connected Hausdorff Riemann surface satisfies
+$`\chi(X) = 2 - 2 \cdot \operatorname{genus}(X)`
+({forward}`TauCeti.RiemannSurface.eulerChar_eq_two_sub_two_mul_genus`). For $`X` in {lean}`Type`
+this is read off a canonical divisor $`K`: $`\deg K = -\chi(X)` by the topological Riemann–Hurwitz
+formula over the sphere, and $`\deg K = 2 g_{an} - 2` with $`g_{an} = \operatorname{genus}(X)` by
+Serre duality. A surface in any universe is homeomorphic to one in {lean}`Type`,
+{forward_lean}`Shrink.{0} X` with the pulled-back charts, and the Euler characteristic does not
+depend on the universe. So Riemann–Hurwitz holds in genus form for every finite holomorphic map of
+compact connected Riemann surfaces ({forward}`TauCeti.RiemannSurface.riemannHurwitz`). The same
+identity $`\chi = 2 - 2 \cdot \operatorname{genus}` holds on every closed connected oriented
+surface, by Poincaré duality
+({name}`TauCeti.HomologicalOrientation.eulerChar_eq_two_sub_two_mul_genus`); the proof here instead
+goes through the analytic genus.
 
-Since `deg f ≥ 1` and `R(f) ≥ 0`, Riemann–Hurwitz compares the genera of the two surfaces, for
-every finite holomorphic map `f : X → Y` from a compact Riemann surface to a connected one:
+Since $`\deg f \ge 1` and $`R(f) \ge 0`, Riemann–Hurwitz compares the genera of the two surfaces,
+for every finite holomorphic map $`f : X \to Y` from a compact Riemann surface to a connected one:
 
-* `deg f · (genus Y - 1) ≤ genus X - 1`, with equality exactly when `f` is unramified;
-* `genus Y ≤ genus X`, with equality exactly when `deg f = 1`, or `genus Y = 1` and `f` is
-  unramified, or `genus Y = 0` and `R(f) = 2 deg f - 2`.
+* $`\deg f \cdot (\operatorname{genus}(Y) - 1) \le \operatorname{genus}(X) - 1`, with equality
+  exactly when $`f` is unramified;
+* $`\operatorname{genus}(Y) \le \operatorname{genus}(X)`, with equality exactly when $`\deg f = 1`,
+  or $`\operatorname{genus}(Y) = 1` and $`f` is unramified, or $`\operatorname{genus}(Y) = 0` and
+  $`R(f) = 2 \deg f - 2`.
 
-The two inequalities hold for a disconnected source as well: there `χ(X)` need not be
-`2 - 2 · genus X`, but `2 genus X ≥ 1 - χ(X)` always holds, which is enough. The equality cases
-need `X` connected; two disjoint spheres over a sphere are an unramified cover of genus `0`
-over genus `0` with `deg f · (genus Y - 1) = -2 ≠ -1 = genus X - 1`.
+The two inequalities hold for a disconnected source as well: there $`\chi(X)` need not be
+$`2 - 2 \cdot \operatorname{genus}(X)`, but $`2 \operatorname{genus}(X) \ge 1 - \chi(X)` always
+holds, which is enough. The equality cases need $`X` connected; two disjoint spheres over a sphere
+are an unramified cover of genus $`0` over genus $`0` with
+$`\deg f \cdot (\operatorname{genus}(Y) - 1) = -2 \ne -1 = \operatorname{genus}(X) - 1`.
 
-In analytic genus zero, Riemann–Roch gives a finite holomorphic map `X → ℙ¹` of degree one
-(`TauCeti.RiemannSurface.exists_finiteHolomorphicMap_degree_eq_one_of_analyticGenus_eq_zero`).
+In analytic genus zero, Riemann–Roch gives a finite holomorphic map $`X \to \mathbb{P}^1` of degree
+one
+({name}`TauCeti.RiemannSurface.exists_finiteHolomorphicMap_degree_eq_one_of_analyticGenus_eq_zero`).
 It is unramified
-(`TauCeti.RiemannSurface.FiniteHolomorphicMap.ramificationDegree_eq_zero_of_degree_eq_one`), so
-the topological Riemann–Hurwitz formula over the sphere gives `χ(X) = 2` and topological genus
-`0`. Conversely, the analytic genus does not increase under finite holomorphic maps of compact
-connected Riemann surfaces, since it is the topological genus. So a compact Riemann surface that
-is the image of a finite holomorphic map from the Riemann sphere has genus `0` and is the Riemann
-sphere, the Riemann surface form of Lüroth's theorem.
+({name}`TauCeti.RiemannSurface.FiniteHolomorphicMap.ramificationDegree_eq_zero_of_degree_eq_one`),
+so the topological Riemann–Hurwitz formula over the sphere gives $`\chi(X) = 2` and topological
+genus $`0`. Conversely, the analytic genus does not increase under finite holomorphic maps of
+compact connected Riemann surfaces, since it is the topological genus. So a compact Riemann surface
+that is the image of a finite holomorphic map from the Riemann sphere has genus $`0` and is the
+Riemann sphere, the Riemann surface form of Lüroth's theorem.
 
-The topological genus is also half the first rational Betti number, `TauCeti.surfaceGenus X`, by
-Poincaré duality (`TauCeti.HomologicalOrientation.genus_eq_surfaceGenus`). So a compact connected
-Riemann surface whose first rational homology has dimension at most one is the Riemann sphere,
-and in particular simply connected. This is how the components of a nodal curve of arithmetic
-genus zero are recognised as Riemann spheres.
+The topological genus is also half the first rational Betti number, {name}`TauCeti.surfaceGenus` of
+$`X`, by Poincaré duality ({name}`TauCeti.HomologicalOrientation.genus_eq_surfaceGenus`). So a
+compact connected Riemann surface whose first rational homology has dimension at most one is the
+Riemann sphere, and in particular simply connected. This is how the components of a nodal curve of
+arithmetic genus zero are recognised as Riemann spheres.
 
 ## Main results
 
-* `TauCeti.RiemannSurface.eulerChar_eq_two_sub_two_mul_genus`: `χ(X) = 2 - 2 · genus X` for a
-  compact connected Riemann surface.
-* `TauCeti.RiemannSurface.riemannHurwitz`: the Riemann–Hurwitz formula
-  `2 genus X - 2 = deg f · (2 genus Y - 2) + R(f)` for compact connected Riemann surfaces.
-* `TauCeti.RiemannSurface.eulerChar_eq_two_of_analyticGenus_eq_zero` and
-  `TauCeti.RiemannSurface.genus_eq_zero_of_analyticGenus_eq_zero`: a compact connected Riemann
-  surface with analytic genus `0` has `χ(X) = 2` and topological
-  genus `0`.
-* `TauCeti.RiemannSurface.analyticGenus_eq_surfaceGenus`: the analytic genus is half the first
-  rational Betti number, `TauCeti.surfaceGenus X`.
-* `TauCeti.RiemannSurface.surfaceGenus_eq_zero_iff_nonempty_diffeomorph_onePoint` and
-  `TauCeti.RiemannSurface.simplyConnectedSpace_of_surfaceGenus_eq_zero`: a compact connected
-  Riemann surface of genus `TauCeti.surfaceGenus X = 0` is the Riemann sphere, and so is simply
-  connected.
-* `TauCeti.RiemannSurface.FiniteHolomorphicMap.degree_mul_genus_sub_one_le`,
-  `TauCeti.RiemannSurface.FiniteHolomorphicMap.degree_mul_genus_sub_one_eq_iff`: the bound
-  `deg f · (genus Y - 1) ≤ genus X - 1` and its equality case.
-* `TauCeti.RiemannSurface.FiniteHolomorphicMap.genus_le_genus`,
-  `TauCeti.RiemannSurface.FiniteHolomorphicMap.genus_eq_genus_iff`: `genus Y ≤ genus X` and its
-  equality case.
-* `TauCeti.RiemannSurface.FiniteHolomorphicMap.analyticGenus_le_analyticGenus`: the same
+* {forward}`TauCeti.RiemannSurface.eulerChar_eq_two_sub_two_mul_genus`:
+  $`\chi(X) = 2 - 2 \cdot \operatorname{genus}(X)` for a compact connected Riemann surface.
+* {forward}`TauCeti.RiemannSurface.riemannHurwitz`: the Riemann–Hurwitz formula
+  $`2 \operatorname{genus}(X) - 2 = \deg f \cdot (2 \operatorname{genus}(Y) - 2) + R(f)` for compact
+  connected Riemann surfaces.
+* {forward}`TauCeti.RiemannSurface.eulerChar_eq_two_of_analyticGenus_eq_zero` and
+  {forward}`TauCeti.RiemannSurface.genus_eq_zero_of_analyticGenus_eq_zero`: a compact connected
+  Riemann surface with analytic genus $`0` has $`\chi(X) = 2` and topological genus $`0`.
+* {forward}`TauCeti.RiemannSurface.analyticGenus_eq_surfaceGenus`: the analytic genus is half the
+  first rational Betti number, {name}`TauCeti.surfaceGenus` of $`X`.
+* {forward}`TauCeti.RiemannSurface.surfaceGenus_eq_zero_iff_nonempty_diffeomorph_onePoint` and
+  {forward}`TauCeti.RiemannSurface.simplyConnectedSpace_of_surfaceGenus_eq_zero`: a compact
+  connected Riemann surface of genus $`\operatorname{surfaceGenus}(X) = 0`
+  ({name}`TauCeti.surfaceGenus`) is the Riemann sphere, and so is simply connected.
+* {forward}`TauCeti.RiemannSurface.FiniteHolomorphicMap.degree_mul_genus_sub_one_le`,
+  {forward}`TauCeti.RiemannSurface.FiniteHolomorphicMap.degree_mul_genus_sub_one_eq_iff`: the bound
+  $`\deg f \cdot (\operatorname{genus}(Y) - 1) \le \operatorname{genus}(X) - 1` and its equality
+  case.
+* {forward}`TauCeti.RiemannSurface.FiniteHolomorphicMap.genus_le_genus`,
+  {forward}`TauCeti.RiemannSurface.FiniteHolomorphicMap.genus_eq_genus_iff`:
+  $`\operatorname{genus}(Y) \le \operatorname{genus}(X)` and its equality case.
+* {forward}`TauCeti.RiemannSurface.FiniteHolomorphicMap.analyticGenus_le_analyticGenus`: the same
   inequality for the analytic genus.
-* `TauCeti.RiemannSurface.FiniteHolomorphicMap.nonempty_diffeomorph_onePoint`: a Riemann surface
-  covered by the Riemann sphere is biholomorphic to it.
+* {forward}`TauCeti.RiemannSurface.FiniteHolomorphicMap.nonempty_diffeomorph_onePoint`: a Riemann
+  surface covered by the Riemann sphere is biholomorphic to it.
 
 ## Checks
 
-The Riemann sphere and the level-one modular curve have genus `0`: see
-`TauCeti.RiemannSurface.genus_onePoint_complex` (in
-`TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.Genus`) and
-`TauCeti.ModularGroup.genus_compactifiedQuotient`.
+The Riemann sphere and the level-one modular curve have genus $`0`: see
+{name}`TauCeti.RiemannSurface.genus_onePoint_complex` (in
+{module}`TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.Genus`) and
+{name (scope := "TauCeti.Analysis.Complex.Fuchsian.LevelOne.Signature")}`TauCeti.ModularGroup.genus_compactifiedQuotient`.
 
 ## References
 
-* Rick Miranda, *Algebraic Curves and Riemann Surfaces*, Graduate Studies in Mathematics 5,
+* Rick Miranda, _Algebraic Curves and Riemann Surfaces_, Graduate Studies in Mathematics 5,
   American Mathematical Society, 1995, Chapter II §4.
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81,
   Springer, 1981, §17 (Theorem 17.14, the Riemann–Hurwitz formula).
 -/
 
@@ -129,8 +140,8 @@ section AnalyticGenus
 variable {X : Type} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(ℂ) 1 X]
   [CompactSpace X] [T2Space X] [ConnectedSpace X]
 
-/-- **Analytic genus zero gives Euler characteristic two.** A compact connected Riemann surface
-with analytic genus `0` has `χ(X) = 2`. -/
+/-- *Analytic genus zero gives Euler characteristic two.* A compact connected Riemann surface
+with analytic genus $`0` has $`\chi(X) = 2`. -/
 theorem eulerChar_eq_two_of_analyticGenus_eq_zero (h : analyticGenus X = 0) :
     eulerChar X = 2 := by
   obtain ⟨F, hF⟩ := exists_finiteHolomorphicMap_degree_eq_one_of_analyticGenus_eq_zero h
@@ -138,28 +149,29 @@ theorem eulerChar_eq_two_of_analyticGenus_eq_zero (h : analyticGenus X = 0) :
     F.ramificationDegree_eq_zero_of_degree_eq_one hF]
   norm_num
 
-/-- **Analytic genus zero gives topological genus zero.** A compact connected Riemann surface
-with analytic genus `0` has topological genus `0`. -/
+/-- *Analytic genus zero gives topological genus zero.* A compact connected Riemann surface
+with analytic genus $`0` has topological genus $`0`. -/
 theorem genus_eq_zero_of_analyticGenus_eq_zero (h : analyticGenus X = 0) : genus X = 0 :=
   genus_eq_of_eulerChar_eq (by rw [eulerChar_eq_two_of_analyticGenus_eq_zero h]; norm_num)
 
-/-- **The analytic genus is half the first Betti number.** On a compact connected Hausdorff
-Riemann surface, `g_an` is the genus `TauCeti.surfaceGenus X = ⌊dim H₁(X; ℚ) / 2⌋` read off
-rational homology: the analytic genus is the topological genus, which on a closed oriented
-surface is half the first Betti number. -/
+/-- *The analytic genus is half the first Betti number.* On a compact connected Hausdorff Riemann
+surface, $`g_{an}` is the genus
+$`\operatorname{surfaceGenus}(X) = \lfloor \dim H_1(X; \mathbb{Q}) / 2 \rfloor` read off rational
+homology: the analytic genus is the topological genus, which on a closed oriented surface is half
+the first Betti number. -/
 theorem analyticGenus_eq_surfaceGenus : analyticGenus X = surfaceGenus X := by
   rw [analyticGenus_eq_genus,
     (complexHomologicalOrientation X).genus_eq_surfaceGenus Complex.finrank_real_complex]
 
-/-- **A Riemann surface with no first homology is the Riemann sphere.** A compact connected
-Hausdorff Riemann surface has genus `TauCeti.surfaceGenus X = 0`, that is `dim H₁(X; ℚ) ≤ 1`,
-exactly when it is biholomorphic to the Riemann sphere. -/
+/-- *A Riemann surface with no first homology is the Riemann sphere.* A compact connected Hausdorff
+Riemann surface has genus {lean}`TauCeti.surfaceGenus X = 0`, that is
+$`\dim H_1(X; \mathbb{Q}) \le 1`, exactly when it is biholomorphic to the Riemann sphere. -/
 theorem surfaceGenus_eq_zero_iff_nonempty_diffeomorph_onePoint :
     surfaceGenus X = 0 ↔ Nonempty (X ≃ₘ⟮𝓘(ℂ), 𝓘(ℂ)⟯ OnePoint ℂ) := by
   rw [← analyticGenus_eq_surfaceGenus, analyticGenus_eq_zero_iff_nonempty_diffeomorph_onePoint]
 
-/-- **A Riemann surface of genus zero is simply connected.** A compact connected Hausdorff Riemann
-surface with `TauCeti.surfaceGenus X = 0` is biholomorphic, hence homeomorphic, to the Riemann
+/-- *A Riemann surface of genus zero is simply connected.* A compact connected Hausdorff Riemann
+surface with {lean}`TauCeti.surfaceGenus X = 0` is biholomorphic, hence homeomorphic, to the Riemann
 sphere, which is simply connected. -/
 theorem simplyConnectedSpace_of_surfaceGenus_eq_zero (h : surfaceGenus X = 0) :
     SimplyConnectedSpace X := by
@@ -170,9 +182,9 @@ end AnalyticGenus
 
 section EulerNumber
 
-/-- `χ = 2 - 2 · genus` for compact connected Riemann surfaces in `Type`, where the analytic
-theory lives: a canonical divisor `K` has `deg K = 2 g_an - 2` and `deg K = -χ(X)`, and
-`g_an = genus X`. -/
+/-- $`\chi = 2 - 2 \cdot \operatorname{genus}` for compact connected Riemann surfaces in
+{lean}`Type`, where the analytic theory lives: a canonical divisor $`K` has $`\deg K = 2 g_{an} - 2`
+and $`\deg K = -\chi(X)`, and $`g_{an} = \operatorname{genus}(X)`. -/
 private theorem eulerChar_eq_two_sub_two_mul_genus_of_type (X : Type) [TopologicalSpace X]
     [ChartedSpace ℂ X] [IsManifold 𝓘(ℂ) 1 X] [T2Space X] [CompactSpace X] [ConnectedSpace X] :
     eulerChar X = 2 - 2 * (genus X : ℤ) := by
@@ -181,9 +193,9 @@ private theorem eulerChar_eq_two_sub_two_mul_genus_of_type (X : Type) [Topologic
   rw [hK.degree_eq_neg_eulerChar, analyticGenus_eq_genus] at h
   omega
 
-/-- **The Euler number of a compact Riemann surface.** A compact connected Hausdorff Riemann
-surface `X` has Euler characteristic `χ(X) = 2 - 2 · genus X`; equivalently, `χ(X)` is even and
-at most `2` (Miranda, Chapter II §4; Forster, §17). -/
+/-- *The Euler number of a compact Riemann surface.* A compact connected Hausdorff Riemann surface
+{lean}`X` has Euler characteristic $`\chi(X) = 2 - 2 \cdot \operatorname{genus}(X)`; equivalently,
+$`\chi(X)` is even and at most $`2` (Miranda, Chapter II §4; Forster, §17). -/
 theorem eulerChar_eq_two_sub_two_mul_genus (X : Type*) [TopologicalSpace X] [ChartedSpace ℂ X]
     [IsManifold 𝓘(ℂ) 1 X] [T2Space X] [CompactSpace X] [ConnectedSpace X] :
     eulerChar X = 2 - 2 * (genus X : ℤ) := by
@@ -199,10 +211,11 @@ theorem eulerChar_eq_two_sub_two_mul_genus (X : Type*) [TopologicalSpace X] [Cha
   rw [eulerChar_eq_two_sub_two_mul_genus_iff, hχ, ← eulerChar_eq_two_sub_two_mul_genus_iff]
   exact eulerChar_eq_two_sub_two_mul_genus_of_type _
 
-/-- **The Riemann–Hurwitz formula.** For a finite holomorphic map `f : X → Y` of compact connected
-Hausdorff Riemann surfaces, `2 genus X - 2 = deg f · (2 genus Y - 2) + R(f)`, where
-`R(f) = ∑ₓ (eₓ - 1)` is the ramification degree (Forster, Theorem 17.14; Miranda, Chapter II
-§4). `Y` is compact and nonempty as the image of `X`. -/
+/-- *The Riemann–Hurwitz formula.* For a finite holomorphic map $`f : X \to Y` of compact connected
+Hausdorff Riemann surfaces,
+$`2 \operatorname{genus}(X) - 2 = \deg f \cdot (2 \operatorname{genus}(Y) - 2) + R(f)`, where
+$`R(f) = \sum_x (e_x - 1)` is the ramification degree (Forster, Theorem 17.14; Miranda, Chapter II
+§4). {lean}`Y` is compact and nonempty as the image of {lean}`X`. -/
 theorem riemannHurwitz {X Y : Type u} [TopologicalSpace X] [ChartedSpace ℂ X]
     [IsManifold 𝓘(ℂ) 1 X] [T2Space X] [CompactSpace X] [ConnectedSpace X] [TopologicalSpace Y]
     [ChartedSpace ℂ Y] [IsManifold 𝓘(ℂ) 1 Y] [T2Space Y] [PreconnectedSpace Y]
@@ -222,10 +235,11 @@ variable {X Y : Type u} [TopologicalSpace X] [ChartedSpace ℂ X]
   [CompactSpace X] [T2Space X] [T2Space Y] [PreconnectedSpace Y] [FiniteCWType Y]
   (f : FiniteHolomorphicMap X Y)
 
-/-- **The multiplicity bound** of Riemann–Hurwitz: `deg f · (genus Y - 1) ≤ genus X - 1` for a
-finite holomorphic map `f : X → Y` from a compact Riemann surface to a connected one. When
-`genus Y ≥ 2` this bounds the degree of a finite holomorphic map out of `X` by
-`(genus X - 1) / (genus Y - 1)`. The source `X` need not be connected. -/
+/-- *The multiplicity bound* of Riemann–Hurwitz:
+$`\deg f \cdot (\operatorname{genus}(Y) - 1) \le \operatorname{genus}(X) - 1` for a finite
+holomorphic map $`f : X \to Y` from a compact Riemann surface to a connected one. When
+{lean}`genus Y ≥ 2` this bounds the degree of a finite holomorphic map out of {lean}`X` by
+{lean}`(genus X - 1) / (genus Y - 1)`. The source {lean}`X` need not be connected. -/
 theorem degree_mul_genus_sub_one_le : (degree f : ℤ) * (genus Y - 1) ≤ genus X - 1 := by
   have := f.compactSpace_codomain
   have : ConnectedSpace Y := { toNonempty := ⟨f f.nonconstant.choose⟩ }
@@ -237,17 +251,18 @@ theorem degree_mul_genus_sub_one_le : (degree f : ℤ) * (genus Y - 1) ≤ genus
   rw [hY, hd] at h
   omega
 
-/-- The multiplicity bound `deg f · (genus Y - 1) ≤ genus X - 1` is an equality exactly when `f`
-is unramified, for a compact connected source `X`. -/
+/-- The multiplicity bound
+$`\deg f \cdot (\operatorname{genus}(Y) - 1) \le \operatorname{genus}(X) - 1` is an equality exactly
+when {lean}`f` is unramified, for a compact connected source {lean}`X`. -/
 theorem degree_mul_genus_sub_one_eq_iff [ConnectedSpace X] :
     (degree f : ℤ) * (genus Y - 1) = genus X - 1 ↔ ramificationDegree f = 0 := by
   have := riemannHurwitz f
   constructor <;> intro h <;> linarith
 
 include f in
-/-- **The genus does not increase under finite holomorphic maps**: if `f : X → Y` is a finite
-holomorphic map from a compact Riemann surface to a connected one, then `genus Y ≤ genus X`. The
-source `X` need not be connected. -/
+/-- *The genus does not increase under finite holomorphic maps*: if $`f : X \to Y` is a finite
+holomorphic map from a compact Riemann surface to a connected one, then {lean}`genus Y ≤ genus X`.
+The source {lean}`X` need not be connected. -/
 theorem genus_le_genus : genus Y ≤ genus X := by
   have h := f.degree_mul_genus_sub_one_le
   have hd : (1 : ℤ) ≤ degree f := by exact_mod_cast degree_pos f
@@ -257,9 +272,10 @@ theorem genus_le_genus : genus Y ≤ genus X := by
       mul_le_mul_of_nonneg_right hd (by omega)
     omega
 
-/-- **The equality case of `genus Y ≤ genus X`.** A finite holomorphic map `f : X → Y` of compact
-connected Riemann surfaces preserves the genus exactly when it has degree one, or `Y` has genus one
-and `f` is unramified, or `Y` has genus zero and the ramification degree is `2 deg f - 2`. -/
+/-- *The equality case of {lean}`genus Y ≤ genus X`.* A finite holomorphic map $`f : X \to Y` of
+compact connected Riemann surfaces preserves the genus exactly when it has degree one, or {lean}`Y`
+has genus one and {lean}`f` is unramified, or {lean}`Y` has genus zero and the ramification degree
+is $`2 \deg f - 2`. -/
 theorem genus_eq_genus_iff [ConnectedSpace X] :
     genus X = genus Y ↔ degree f = 1 ∨ genus Y = 1 ∧ ramificationDegree f = 0 ∨
       genus Y = 0 ∧ ramificationDegree f + 2 = 2 * degree f := by
@@ -306,9 +322,9 @@ namespace FiniteHolomorphicMap
 variable {X Y : Type} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(ℂ) 1 X]
   [TopologicalSpace Y] [ChartedSpace ℂ Y] [IsManifold 𝓘(ℂ) 1 Y] [T2Space Y] [PreconnectedSpace Y]
 
-/-- **The analytic genus does not increase under finite holomorphic maps**: if `f : X → Y` is a
+/-- *The analytic genus does not increase under finite holomorphic maps*: if $`f : X \to Y` is a
 finite holomorphic map from a compact connected Riemann surface to a connected one, then
-`g_an(Y) ≤ g_an(X)`. Both analytic genera are topological genera. -/
+$`g_{an}(Y) \le g_{an}(X)`. Both analytic genera are topological genera. -/
 theorem analyticGenus_le_analyticGenus [CompactSpace X] [T2Space X] [ConnectedSpace X]
     (f : FiniteHolomorphicMap X Y) : analyticGenus Y ≤ analyticGenus X := by
   have := f.compactSpace_codomain
@@ -316,10 +332,10 @@ theorem analyticGenus_le_analyticGenus [CompactSpace X] [T2Space X] [ConnectedSp
   rw [analyticGenus_eq_genus, analyticGenus_eq_genus]
   exact f.genus_le_genus
 
-/-- **A Riemann surface covered by the Riemann sphere is the Riemann sphere.** If a connected
-Hausdorff Riemann surface `Y` is the target of a finite holomorphic map from the Riemann sphere,
-then `Y` is biholomorphic to the Riemann sphere: its analytic genus is at most that of the sphere,
-which is `0`. This is the Riemann surface form of Lüroth's theorem. -/
+/-- *A Riemann surface covered by the Riemann sphere is the Riemann sphere.* If a connected
+Hausdorff Riemann surface {lean}`Y` is the target of a finite holomorphic map from the Riemann
+sphere, then {lean}`Y` is biholomorphic to the Riemann sphere: its analytic genus is at most that of
+the sphere, which is $`0`. This is the Riemann surface form of Lüroth's theorem. -/
 theorem nonempty_diffeomorph_onePoint (f : FiniteHolomorphicMap (OnePoint ℂ) Y) :
     Nonempty (Y ≃ₘ⟮𝓘(ℂ), 𝓘(ℂ)⟯ OnePoint ℂ) := by
   have := f.compactSpace_codomain

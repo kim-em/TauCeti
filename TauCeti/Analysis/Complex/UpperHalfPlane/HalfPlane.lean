@@ -10,68 +10,120 @@ public import TauCeti.Analysis.Complex.UpperHalfPlane.Topology
 public import TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup.FinTwo
 import TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Affine
 import TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Translation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Half-planes bounded by a geodesic line
 
-The imaginary axis splits `ℍ` into two open half-planes, `{z | 0 < z.re}` and
-`{z | z.re < 0}`, and the axis itself, `{z | z.re = 0}`. This file transports that picture by
-`g : PSL(2, ℝ)`, the same idiom `Geodesic.lean` uses for the line itself: `rightHalfPlane g`
-and `leftHalfPlane g` are the `g`-images of the two canonical sides, `Set.range (geodesicLine g)`
-(via `range_geodesicLine`) is the `g`-image of the axis, and the three are pairwise disjoint and
-cover `ℍ` (`rightHalfPlane_union_range_geodesicLine_union_leftHalfPlane`).
+The imaginary axis splits $`\mathbb{H}` into two open half-planes,
+{lean}`{z : UpperHalfPlane | 0 < z.re}` and {lean}`{z : UpperHalfPlane | z.re < 0}`, and the axis
+itself, {lean}`{z : UpperHalfPlane | z.re = 0}`. This file transports that picture by
+$`g : \operatorname{PSL}(2, \mathbb{R})`, the same idiom
+{module}`TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic` uses for the line itself:
+{forward_lean (ns := TauCeti.UpperHalfPlane)}`rightHalfPlane g` and
+{forward_lean (ns := TauCeti.UpperHalfPlane)}`leftHalfPlane g` are the $`g`-images of the two
+canonical sides, {forward_lean (ns := TauCeti.UpperHalfPlane)}`Set.range (geodesicLine g)` (via
+{name (full := TauCeti.UpperHalfPlane.range_geodesicLine)}`range_geodesicLine`) is the $`g`-image of
+the axis, and the three are pairwise disjoint and cover $`\mathbb{H}`
+({forward (full := TauCeti.UpperHalfPlane.rightHalfPlane_union_range_geodesicLine_union_leftHalfPlane)}`rightHalfPlane_union_range_geodesicLine_union_leftHalfPlane`).
 
-The labelling is not determined by `geodesicLine g` alone: which side is called `right` depends
-on the chosen representing `g`, and the two sides are genuinely distinct
-(`rightHalfPlane_ne_leftHalfPlane`). `pslS`, the element of `PSL(2, ℝ)` representing `z ↦ -1/z`,
-witnesses this non-canonicity: for `g' = g * pslS`,
-`Set.range (geodesicLine g') = Set.range (geodesicLine g)` (`range_geodesicLine_mul_pslS`)
-but `rightHalfPlane g' = leftHalfPlane g` (`rightHalfPlane_mul_pslS`) — `z ↦ -1/z` fixes
-`{z | z.re = 0}` setwise and sends `1 + i` to `-1/2 + i/2`. That every pair of representatives
-with the same line image gives the same *unordered* pair of sides is not proved here.
+The labelling is not determined by {forward_lean (ns := TauCeti.UpperHalfPlane)}`geodesicLine g`
+alone: which side is called {tactic}`right` depends on the chosen representing $`g`, and the two
+sides are genuinely distinct
+({forward (full := TauCeti.UpperHalfPlane.rightHalfPlane_ne_leftHalfPlane)}`rightHalfPlane_ne_leftHalfPlane`).
+{forward_lean (ns := TauCeti.UpperHalfPlane)}`pslS`, the element of
+$`\operatorname{PSL}(2, \mathbb{R})` representing $`z \mapsto -1/z`, witnesses this non-canonicity:
+for {forward_lean (ns := TauCeti.UpperHalfPlane)}`g' = g * pslS`,
+{forward_lean (ns := TauCeti.UpperHalfPlane)}`Set.range (geodesicLine g') = Set.range (geodesicLine g)`
+({name (full := TauCeti.UpperHalfPlane.range_geodesicLine_mul_pslS)}`range_geodesicLine_mul_pslS`)
+but {forward_lean (ns := TauCeti.UpperHalfPlane)}`rightHalfPlane g' = leftHalfPlane g`
+({forward (full := TauCeti.UpperHalfPlane.rightHalfPlane_mul_pslS)}`rightHalfPlane_mul_pslS`) —
+$`z \mapsto -1/z` fixes {lean}`{z : UpperHalfPlane | z.re = 0}` setwise and sends $`1 + i` to
+$`-1/2 + i/2`. That every pair of representatives with the same line image gives the same
+_unordered_ pair of sides is not proved here.
 
-The sides also have an equation. For a representative `!![a, b; c, d]` of `g`, the real part of
-`g⁻¹ • z` is a positive multiple of `sideForm g z = -(c d) |z|² + (a d + b c) Re z - a b`
-(`exists_pos_re_inv_smul_eq`), a quantity unchanged by negating the representative. Hence the
-left half-plane of `g` is `{sideForm g < 0}`, the geodesic line is `{sideForm g = 0}` and the
-right half-plane is `{sideForm g > 0}`.
+The sides also have an equation. For a representative {forward_lean}`!![a, b; c, d]` of $`g`, the
+real part of $`g^{-1} \cdot z` is a positive multiple of
+$`\operatorname{sideForm}(g, z) = -(c d) |z|^2 + (a d + b c) \operatorname{Re} z - a b`
+({forward (full := TauCeti.UpperHalfPlane.exists_pos_re_inv_smul_eq)}`exists_pos_re_inv_smul_eq`), a
+quantity unchanged by negating the representative. Hence the left half-plane of $`g` is
+$`\{\operatorname{sideForm}(g) < 0\}`, the geodesic line is $`\{\operatorname{sideForm}(g) = 0\}`
+and the right half-plane is $`\{\operatorname{sideForm}(g) > 0\}`.
 
 ## Main declarations
 
-* `TauCeti.UpperHalfPlane.rightHalfPlane g`, `TauCeti.UpperHalfPlane.leftHalfPlane g` — the two
-  open half-planes bounded by `geodesicLine g`, as `g`-translates of the canonical pair for the
-  raw imaginary axis; `rightHalfPlane_def`/`leftHalfPlane_def` restate the body.
-  `mem_rightHalfPlane_iff` and `mem_leftHalfPlane_iff` test membership directly, without
-  unfolding the translate;
-  `rightHalfPlane_one`/`leftHalfPlane_one` and `smul_rightHalfPlane`/`smul_leftHalfPlane` give
-  their value at `g = 1` and their equivariance, matching `Geodesic.lean`'s own API for the line.
-* `TauCeti.UpperHalfPlane.isOpen_rightHalfPlane`, `isOpen_leftHalfPlane` — both are open.
-* `TauCeti.UpperHalfPlane.disjoint_rightHalfPlane_leftHalfPlane`,
-  `disjoint_rightHalfPlane_range_geodesicLine`, `disjoint_leftHalfPlane_range_geodesicLine` — the
-  three pieces are pairwise disjoint, and
-  `TauCeti.UpperHalfPlane.rightHalfPlane_union_range_geodesicLine_union_leftHalfPlane` says
-  they cover `ℍ`.
-* `TauCeti.UpperHalfPlane.rightHalfPlane_nonempty`, `leftHalfPlane_nonempty`, and
-  `rightHalfPlane_ne_leftHalfPlane` — the two half-planes are nonempty and genuinely distinct.
-* `TauCeti.UpperHalfPlane.frontier_rightHalfPlane`, `frontier_leftHalfPlane` — the geodesic line
-  is the topological boundary of each half-plane it bounds, via `closure_rightHalfPlane` and
-  `closure_leftHalfPlane`; `mem_closure_rightHalfPlane_iff`/`mem_closure_leftHalfPlane_iff` test
-  membership in the closed half-planes directly.
-* `TauCeti.UpperHalfPlane.rightHalfPlane_mul_pslS`, `leftHalfPlane_mul_pslS` — witness that
-  `rightHalfPlane`/`leftHalfPlane` depend on the chosen representative of a geodesic line, not
-  just its image (`TauCeti.pslS` is the `PSL(2, ℝ)` element of `z ↦ -1/z`;
-  `Geodesic.lean`'s `range_geodesicLine_mul_pslS` is the companion fact for the line itself).
-* `TauCeti.UpperHalfPlane.rightHalfPlane_mul_dilation`, `leftHalfPlane_mul_dilation` — by
-  contrast, reparametrising a geodesic line by a dilation (`geodesicLine_mul_dilation`) changes
-  neither half-plane.
-* `TauCeti.UpperHalfPlane.sideForm g`: the real quadratic form whose sign is the side of
-  `geodesicLine g`, with `sideForm_mk` and `sideForm_mk_ofReal` in the entries of a
-  representative, and `sideForm_one`, `sideForm_pslS` for the imaginary axis and its reversal;
-  `mem_leftHalfPlane_iff_sideForm_neg`, `mem_rightHalfPlane_iff_sideForm_pos`,
-  `mem_range_geodesicLine_iff_sideForm_eq_zero`, `mem_closure_leftHalfPlane_iff_sideForm_nonpos`;
-  `sideForm_mul_dilation`: it too is unchanged by a dilation;
-  `exists_sideForm_eq_mul_normSq_sub`: a side form vanishing at two points of a circle centred on
-  the real axis, with distinct real parts, is a multiple of the circle's equation.
+* {forward_lean}`TauCeti.UpperHalfPlane.rightHalfPlane g`,
+  {forward_lean}`TauCeti.UpperHalfPlane.leftHalfPlane g` — the two open half-planes bounded by
+  {forward_lean (ns := TauCeti.UpperHalfPlane)}`geodesicLine g`, as $`g`-translates of the canonical
+  pair for the raw imaginary axis;
+  {forward (full := TauCeti.UpperHalfPlane.rightHalfPlane_def)}`rightHalfPlane_def` and
+  {forward (full := TauCeti.UpperHalfPlane.leftHalfPlane_def)}`leftHalfPlane_def`
+  restate the body.
+  {forward (full := TauCeti.UpperHalfPlane.mem_rightHalfPlane_iff)}`mem_rightHalfPlane_iff` and
+  {forward (full := TauCeti.UpperHalfPlane.mem_leftHalfPlane_iff)}`mem_leftHalfPlane_iff` test
+  membership directly, without unfolding the translate;
+  {forward (full := TauCeti.UpperHalfPlane.rightHalfPlane_one)}`rightHalfPlane_one` and
+  {forward (full := TauCeti.UpperHalfPlane.leftHalfPlane_one)}`leftHalfPlane_one` give their value
+  at $`g = 1`, and
+  {forward (full := TauCeti.UpperHalfPlane.smul_rightHalfPlane)}`smul_rightHalfPlane` and
+  {forward (full := TauCeti.UpperHalfPlane.smul_leftHalfPlane)}`smul_leftHalfPlane` their
+  equivariance, matching
+  {module}`TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic`'s own API for the line.
+* {forward}`TauCeti.UpperHalfPlane.isOpen_rightHalfPlane`,
+  {forward (full := TauCeti.UpperHalfPlane.isOpen_leftHalfPlane)}`isOpen_leftHalfPlane` — both are
+  open.
+* {forward}`TauCeti.UpperHalfPlane.disjoint_rightHalfPlane_leftHalfPlane`,
+  {forward (full := TauCeti.UpperHalfPlane.disjoint_rightHalfPlane_range_geodesicLine)}`disjoint_rightHalfPlane_range_geodesicLine`,
+  {forward (full := TauCeti.UpperHalfPlane.disjoint_leftHalfPlane_range_geodesicLine)}`disjoint_leftHalfPlane_range_geodesicLine`
+  — the three pieces are pairwise disjoint, and
+  {forward}`TauCeti.UpperHalfPlane.rightHalfPlane_union_range_geodesicLine_union_leftHalfPlane` says
+  they cover $`\mathbb{H}`.
+* {forward}`TauCeti.UpperHalfPlane.rightHalfPlane_nonempty`,
+  {forward (full := TauCeti.UpperHalfPlane.leftHalfPlane_nonempty)}`leftHalfPlane_nonempty`, and
+  {forward (full := TauCeti.UpperHalfPlane.rightHalfPlane_ne_leftHalfPlane)}`rightHalfPlane_ne_leftHalfPlane`
+  — the two half-planes are nonempty and genuinely distinct.
+* {forward}`TauCeti.UpperHalfPlane.frontier_rightHalfPlane`,
+  {forward (full := TauCeti.UpperHalfPlane.frontier_leftHalfPlane)}`frontier_leftHalfPlane` — the
+  geodesic line is the topological boundary of each half-plane it bounds, via
+  {forward (full := TauCeti.UpperHalfPlane.closure_rightHalfPlane)}`closure_rightHalfPlane` and
+  {forward (full := TauCeti.UpperHalfPlane.closure_leftHalfPlane)}`closure_leftHalfPlane`;
+  {forward (full := TauCeti.UpperHalfPlane.mem_closure_rightHalfPlane_iff)}`mem_closure_rightHalfPlane_iff`
+  and
+  {forward (full := TauCeti.UpperHalfPlane.mem_closure_leftHalfPlane_iff)}`mem_closure_leftHalfPlane_iff`
+  test membership in the closed half-planes directly.
+* {forward}`TauCeti.UpperHalfPlane.rightHalfPlane_mul_pslS`,
+  {forward (full := TauCeti.UpperHalfPlane.leftHalfPlane_mul_pslS)}`leftHalfPlane_mul_pslS` —
+  witness that
+  {forward (full := TauCeti.UpperHalfPlane.rightHalfPlane)}`rightHalfPlane` and
+  {forward (full := TauCeti.UpperHalfPlane.leftHalfPlane)}`leftHalfPlane`
+  depend on the chosen representative of a geodesic line, not just its image ({name}`TauCeti.pslS`
+  is the $`\operatorname{PSL}(2, \mathbb{R})` element of $`z \mapsto -1/z`;
+  {module}`TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic`'s
+  {name (full := TauCeti.UpperHalfPlane.range_geodesicLine_mul_pslS)}`range_geodesicLine_mul_pslS`
+  is the companion fact for the line itself).
+* {forward}`TauCeti.UpperHalfPlane.rightHalfPlane_mul_dilation`,
+  {forward (full := TauCeti.UpperHalfPlane.leftHalfPlane_mul_dilation)}`leftHalfPlane_mul_dilation`
+  — by contrast, reparametrising a geodesic line by a dilation
+  ({name (full := TauCeti.UpperHalfPlane.geodesicLine_mul_dilation)}`geodesicLine_mul_dilation`)
+  changes neither half-plane.
+* {forward_lean}`TauCeti.UpperHalfPlane.sideForm g`: the real quadratic form whose sign is the side
+  of {forward_lean (ns := TauCeti.UpperHalfPlane)}`geodesicLine g`, with
+  {forward (full := TauCeti.UpperHalfPlane.sideForm_mk)}`sideForm_mk` and
+  {forward (full := TauCeti.UpperHalfPlane.sideForm_mk_ofReal)}`sideForm_mk_ofReal` in the entries
+  of a representative, and {forward (full := TauCeti.UpperHalfPlane.sideForm_one)}`sideForm_one`,
+  {forward (full := TauCeti.UpperHalfPlane.sideForm_pslS)}`sideForm_pslS` for the imaginary axis and
+  its reversal;
+  {forward (full := TauCeti.UpperHalfPlane.mem_leftHalfPlane_iff_sideForm_neg)}`mem_leftHalfPlane_iff_sideForm_neg`,
+  {forward (full := TauCeti.UpperHalfPlane.mem_rightHalfPlane_iff_sideForm_pos)}`mem_rightHalfPlane_iff_sideForm_pos`,
+  {forward (full := TauCeti.UpperHalfPlane.mem_range_geodesicLine_iff_sideForm_eq_zero)}`mem_range_geodesicLine_iff_sideForm_eq_zero`,
+  {forward (full := TauCeti.UpperHalfPlane.mem_closure_leftHalfPlane_iff_sideForm_nonpos)}`mem_closure_leftHalfPlane_iff_sideForm_nonpos`;
+  {forward (full := TauCeti.UpperHalfPlane.sideForm_mul_dilation)}`sideForm_mul_dilation`: it too is
+  unchanged by a dilation;
+  {forward (full := TauCeti.UpperHalfPlane.exists_sideForm_eq_mul_normSq_sub)}`exists_sideForm_eq_mul_normSq_sub`:
+  a side form vanishing at two points of a circle centred on the real axis, with distinct real
+  parts, is a multiple of the circle's equation.
 -/
 
 public section
@@ -84,19 +136,19 @@ open scoped MatrixGroups Pointwise
 
 namespace TauCeti.UpperHalfPlane
 
-/-- The right half-plane bounded by `geodesicLine g`: the `g`-translate of the points with
-positive real part. -/
+/-- The right half-plane bounded by {lean}`geodesicLine g`: the {lean}`g`-translate of the points
+with positive real part. -/
 def rightHalfPlane (g : PSL(2, ℝ)) : Set ℍ := g • {z : ℍ | 0 < z.re}
 
-/-- The left half-plane bounded by `geodesicLine g`: the `g`-translate of the points with
-negative real part. -/
+/-- The left half-plane bounded by {lean}`geodesicLine g`: the {lean}`g`-translate of the points
+with negative real part. -/
 def leftHalfPlane (g : PSL(2, ℝ)) : Set ℍ := g • {z : ℍ | z.re < 0}
 
-/-- Restatement of the body of `rightHalfPlane`, unfolded from the `def`. -/
+/-- Restatement of the body of {name}`rightHalfPlane`, unfolded from the definition. -/
 theorem rightHalfPlane_def (g : PSL(2, ℝ)) :
     rightHalfPlane g = g • {z : ℍ | 0 < z.re} := by rfl
 
-/-- Restatement of the body of `leftHalfPlane`, unfolded from the `def`. -/
+/-- Restatement of the body of {name}`leftHalfPlane`, unfolded from the definition. -/
 theorem leftHalfPlane_def (g : PSL(2, ℝ)) : leftHalfPlane g = g • {z : ℍ | z.re < 0} := by rfl
 
 /-- Membership test for the right half-plane, without unfolding the smul-image. -/
@@ -111,13 +163,13 @@ theorem mem_leftHalfPlane_iff (g : PSL(2, ℝ)) (z : ℍ) :
     z ∈ leftHalfPlane g ↔ (g⁻¹ • z : ℍ).re < 0 := by
   rw [leftHalfPlane, Set.mem_smul_set_iff_inv_smul_mem, Set.mem_ofPred_eq]
 
-/-- The right half-plane of the translation by `x` is `{x < re}`. -/
+/-- The right half-plane of the translation by {lean}`x` is $`\{x < \operatorname{re}\}`. -/
 theorem mem_rightHalfPlane_upperRightHom_iff (x : ℝ) (z : ℍ) :
     z ∈ rightHalfPlane (upperRightHom x) ↔ x < z.re := by
   rw [mem_rightHalfPlane_iff, ← AddChar.map_neg_eq_inv, upperRightHom_smul, vadd_re,
     neg_add_eq_sub, sub_pos]
 
-/-- The left half-plane of the translation by `x` is `{re < x}`. -/
+/-- The left half-plane of the translation by {lean}`x` is $`\{\operatorname{re} < x\}`. -/
 theorem mem_leftHalfPlane_upperRightHom_iff (x : ℝ) (z : ℍ) :
     z ∈ leftHalfPlane (upperRightHom x) ↔ z.re < x := by
   rw [mem_leftHalfPlane_iff, ← AddChar.map_neg_eq_inv, upperRightHom_smul, vadd_re,
@@ -125,34 +177,35 @@ theorem mem_leftHalfPlane_upperRightHom_iff (x : ℝ) (z : ℍ) :
 
 -- Not `@[simp]`, like `range_geodesicLine_one`: it would strip `rightHalfPlane` before the
 -- `smul`/`closure`/`frontier` simp lemmas about it could fire.
-/-- The right half-plane of the identity is the canonical `{z | 0 < z.re}`. -/
+/-- The right half-plane of the identity is the canonical {lean}`{z : UpperHalfPlane | 0 < z.re}`.
+-/
 theorem rightHalfPlane_one : rightHalfPlane (1 : PSL(2, ℝ)) = {z : ℍ | 0 < z.re} := one_smul _ _
 
 -- Not `@[simp]`, for the same reason as `rightHalfPlane_one`.
-/-- The left half-plane of the identity is the canonical `{z | z.re < 0}`. -/
+/-- The left half-plane of the identity is the canonical {lean}`{z : UpperHalfPlane | z.re < 0}`. -/
 theorem leftHalfPlane_one : leftHalfPlane (1 : PSL(2, ℝ)) = {z : ℍ | z.re < 0} := one_smul _ _
 
-/-- Translating a right half-plane by `h` gives the right half-plane of `h * g`. -/
+/-- Translating a right half-plane by {lean}`h` gives the right half-plane of $`h \cdot g`. -/
 @[simp]
 theorem smul_rightHalfPlane (h g : PSL(2, ℝ)) :
     h • rightHalfPlane g = rightHalfPlane (h * g) := by
   rw [rightHalfPlane, rightHalfPlane, smul_smul]
 
-/-- Translating a left half-plane by `h` gives the left half-plane of `h * g`. -/
+/-- Translating a left half-plane by {lean}`h` gives the left half-plane of $`h \cdot g`. -/
 @[simp]
 theorem smul_leftHalfPlane (h g : PSL(2, ℝ)) :
     h • leftHalfPlane g = leftHalfPlane (h * g) := by
   rw [leftHalfPlane, leftHalfPlane, smul_smul]
 
-/-- The right half-plane bounded by `geodesicLine g` is open. -/
+/-- The right half-plane bounded by {lean}`geodesicLine g` is open. -/
 theorem isOpen_rightHalfPlane (g : PSL(2, ℝ)) : IsOpen (rightHalfPlane g) :=
   (isOpen_lt continuous_const UpperHalfPlane.continuous_re).smul g
 
-/-- The left half-plane bounded by `geodesicLine g` is open. -/
+/-- The left half-plane bounded by {lean}`geodesicLine g` is open. -/
 theorem isOpen_leftHalfPlane (g : PSL(2, ℝ)) : IsOpen (leftHalfPlane g) :=
   (isOpen_lt UpperHalfPlane.continuous_re continuous_const).smul g
 
-/-- The right half-plane bounded by `geodesicLine g` is preconnected. -/
+/-- The right half-plane bounded by {lean}`geodesicLine g` is preconnected. -/
 theorem isPreconnected_rightHalfPlane (g : PSL(2, ℝ)) : IsPreconnected (rightHalfPlane g) := by
   have h : IsPreconnected {z : ℍ | 0 < z.re} := by
     rw [← isOpenEmbedding_coe.isInducing.isPreconnected_image]
@@ -165,7 +218,7 @@ theorem isPreconnected_rightHalfPlane (g : PSL(2, ℝ)) : IsPreconnected (rightH
     exact ((convex_halfSpace_re_gt 0).inter (convex_halfSpace_im_gt 0)).isPreconnected
   exact h.image _ (continuous_const_smul g).continuousOn
 
-/-- The right and left half-planes bounded by the same `geodesicLine g` are disjoint. -/
+/-- The right and left half-planes bounded by the same {lean}`geodesicLine g` are disjoint. -/
 theorem disjoint_rightHalfPlane_leftHalfPlane (g : PSL(2, ℝ)) :
     Disjoint (rightHalfPlane g) (leftHalfPlane g) := by
   rw [Set.disjoint_left]
@@ -174,7 +227,7 @@ theorem disjoint_rightHalfPlane_leftHalfPlane (g : PSL(2, ℝ)) :
   rw [mem_leftHalfPlane_iff] at hz'
   linarith
 
-/-- The right half-plane bounded by `geodesicLine g` is disjoint from the line itself. -/
+/-- The right half-plane bounded by {lean}`geodesicLine g` is disjoint from the line itself. -/
 theorem disjoint_rightHalfPlane_range_geodesicLine (g : PSL(2, ℝ)) :
     Disjoint (rightHalfPlane g) (Set.range (geodesicLine g)) := by
   rw [Set.disjoint_left]
@@ -183,7 +236,7 @@ theorem disjoint_rightHalfPlane_range_geodesicLine (g : PSL(2, ℝ)) :
   rw [mem_range_geodesicLine_iff] at hz'
   linarith
 
-/-- The left half-plane bounded by `geodesicLine g` is disjoint from the line itself. -/
+/-- The left half-plane bounded by {lean}`geodesicLine g` is disjoint from the line itself. -/
 theorem disjoint_leftHalfPlane_range_geodesicLine (g : PSL(2, ℝ)) :
     Disjoint (leftHalfPlane g) (Set.range (geodesicLine g)) := by
   rw [Set.disjoint_left]
@@ -193,8 +246,8 @@ theorem disjoint_leftHalfPlane_range_geodesicLine (g : PSL(2, ℝ)) :
   linarith
 
 /-- The right half-plane, the geodesic line, and the left half-plane, all bounded by
-`geodesicLine g`, cover `ℍ`. With the three `disjoint_*` lemmas above, every point lies in
-exactly one of the three. -/
+{lean}`geodesicLine g`, cover $`\mathbb{H}`. With the three disjointness lemmas above, every point
+lies in exactly one of the three. -/
 theorem rightHalfPlane_union_range_geodesicLine_union_leftHalfPlane (g : PSL(2, ℝ)) :
     rightHalfPlane g ∪ Set.range (geodesicLine g) ∪ leftHalfPlane g = Set.univ := by
   have : ({z : ℍ | 0 < z.re} ∪ {z : ℍ | z.re = 0} ∪ {z : ℍ | z.re < 0}) = Set.univ := by
@@ -215,7 +268,7 @@ theorem rightHalfPlane_nonempty (g : PSL(2, ℝ)) : (rightHalfPlane g).Nonempty 
 theorem leftHalfPlane_nonempty (g : PSL(2, ℝ)) : (leftHalfPlane g).Nonempty :=
   ⟨g • UpperHalfPlane.mk ⟨-1, 1⟩ one_pos, by simp⟩
 
-/-- The right and left half-planes bounded by the same `geodesicLine g` are genuinely distinct
+/-- The right and left half-planes bounded by the same {lean}`geodesicLine g` are genuinely distinct
 sets, not merely disjoint. -/
 theorem rightHalfPlane_ne_leftHalfPlane (g : PSL(2, ℝ)) : rightHalfPlane g ≠ leftHalfPlane g :=
   (disjoint_rightHalfPlane_leftHalfPlane g).ne (rightHalfPlane_nonempty g).ne_empty
@@ -240,7 +293,7 @@ theorem closure_leftHalfPlane (g : PSL(2, ℝ)) :
   ext z
   simp only [Set.mem_ofPred_eq, Set.mem_union, le_iff_lt_or_eq]
 
-/-- The right half-plane bounded by `geodesicLine g` is disjoint from the closed left
+/-- The right half-plane bounded by {lean}`geodesicLine g` is disjoint from the closed left
 half-plane. -/
 theorem disjoint_rightHalfPlane_closure_leftHalfPlane (g : PSL(2, ℝ)) :
     Disjoint (rightHalfPlane g) (closure (leftHalfPlane g)) := by
@@ -248,7 +301,7 @@ theorem disjoint_rightHalfPlane_closure_leftHalfPlane (g : PSL(2, ℝ)) :
   exact (disjoint_rightHalfPlane_leftHalfPlane g).union_right
     (disjoint_rightHalfPlane_range_geodesicLine g)
 
-/-- The left half-plane bounded by `geodesicLine g` is disjoint from the closed right
+/-- The left half-plane bounded by {lean}`geodesicLine g` is disjoint from the closed right
 half-plane. -/
 theorem disjoint_leftHalfPlane_closure_rightHalfPlane (g : PSL(2, ℝ)) :
     Disjoint (leftHalfPlane g) (closure (rightHalfPlane g)) := by
@@ -257,14 +310,16 @@ theorem disjoint_leftHalfPlane_closure_rightHalfPlane (g : PSL(2, ℝ)) :
     (disjoint_leftHalfPlane_range_geodesicLine g)
 
 -- Not `@[simp]`: `closure_rightHalfPlane` already rewrites `closure (rightHalfPlane g)` first.
-/-- A point `z` lies in the closed right half-plane of `g` iff `0 ≤ (g⁻¹ • z).re`. -/
+/-- A point {lean}`z` lies in the closed right half-plane of {lean}`g` iff {lean}`0 ≤ (g⁻¹ • z).re`.
+-/
 theorem mem_closure_rightHalfPlane_iff (g : PSL(2, ℝ)) (z : ℍ) :
     z ∈ closure (rightHalfPlane g) ↔ 0 ≤ (g⁻¹ • z : ℍ).re := by
   simp only [closure_rightHalfPlane, Set.mem_union, mem_rightHalfPlane_iff,
     mem_range_geodesicLine_iff, le_iff_lt_or_eq, eq_comm]
 
 -- Not `@[simp]`, for the same reason as `mem_closure_rightHalfPlane_iff`.
-/-- A point `z` lies in the closed left half-plane of `g` iff `(g⁻¹ • z).re ≤ 0`. -/
+/-- A point {lean}`z` lies in the closed left half-plane of {lean}`g` iff {lean}`(g⁻¹ • z).re ≤ 0`.
+-/
 theorem mem_closure_leftHalfPlane_iff (g : PSL(2, ℝ)) (z : ℍ) :
     z ∈ closure (leftHalfPlane g) ↔ (g⁻¹ • z : ℍ).re ≤ 0 := by
   simp only [closure_leftHalfPlane, Set.mem_union, mem_leftHalfPlane_iff,
@@ -299,13 +354,13 @@ theorem interior_closure_leftHalfPlane (g : PSL(2, ℝ)) :
 
 /-! ### The non-canonicity witness
 
-`pslS` is the `PSL(2, ℝ)` element of `z ↦ -1/z`. Multiplying any
-representative `g` by it fixes the geodesic line's image (`range_geodesicLine_mul_pslS` in
-`Geodesic.lean`) but swaps which half-plane is called `right`, so the labelling is a choice of
-representative, not an invariant of the line. -/
+{name}`pslS` is the $`\operatorname{PSL}(2, \mathbb{R})` element of $`z \mapsto -1/z`. Multiplying
+any representative $`g` by it fixes the geodesic line's image ({name}`range_geodesicLine_mul_pslS`
+in {module}`TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic`) but swaps which half-plane is called
+{tactic}`right`, so the labelling is a choice of representative, not an invariant of the line. -/
 
-/-- Multiplying by `pslS` swaps the right half-plane into the left one, although the geodesic
-line's image is unchanged (`range_geodesicLine_mul_pslS`). -/
+/-- Multiplying by {name}`pslS` swaps the right half-plane into the left one, although the geodesic
+line's image is unchanged ({name}`range_geodesicLine_mul_pslS`). -/
 @[simp]
 theorem rightHalfPlane_mul_pslS (g : PSL(2, ℝ)) :
     rightHalfPlane (g * pslS) = leftHalfPlane g := by
@@ -313,13 +368,13 @@ theorem rightHalfPlane_mul_pslS (g : PSL(2, ℝ)) :
   rw [mem_rightHalfPlane_iff, mem_leftHalfPlane_iff, re_mul_pslS_inv_smul,
     div_pos_iff_of_pos_right (UpperHalfPlane.normSq_pos _), neg_pos]
 
-/-- Multiplying by `pslS` swaps the left half-plane into the right one. -/
+/-- Multiplying by {name}`pslS` swaps the left half-plane into the right one. -/
 @[simp]
 theorem leftHalfPlane_mul_pslS (g : PSL(2, ℝ)) :
     leftHalfPlane (g * pslS) = rightHalfPlane g := by
   rw [← rightHalfPlane_mul_pslS (g * pslS), mul_assoc, pslS_mul_self, mul_one]
 
-/-- The left half-plane bounded by `geodesicLine g` is preconnected. -/
+/-- The left half-plane bounded by {lean}`geodesicLine g` is preconnected. -/
 theorem isPreconnected_leftHalfPlane (g : PSL(2, ℝ)) : IsPreconnected (leftHalfPlane g) := by
   rw [← rightHalfPlane_mul_pslS]
   exact isPreconnected_rightHalfPlane _
@@ -365,9 +420,10 @@ section SideForm
 
 open Matrix.SpecialLinearGroup (dilation)
 
-/-- The real quadratic form `-(c d) |z|² + (a d + b c) Re z - a b` of a representative
-`!![a, b; c, d]` of `g`, which does not depend on the representative. Its sign on `ℍ` is the side
-of `geodesicLine g` (`mem_leftHalfPlane_iff_sideForm_neg`). -/
+/-- The real quadratic form $`-(c d) |z|^2 + (a d + b c) \operatorname{Re} z - a b` of a
+representative {forward_lean}`!![a, b; c, d]` of {lean}`g`, which does not depend on the
+representative. Its sign on $`\mathbb{H}` is the side of {lean}`geodesicLine g`
+({forward}`mem_leftHalfPlane_iff_sideForm_neg`). -/
 def sideForm (g : PSL(2, ℝ)) (z : ℂ) : ℝ :=
   Quotient.liftOn' g (fun A : SL(2, ℝ) ↦ -(A 1 0 * A 1 1) * Complex.normSq z +
       (A 0 0 * A 1 1 + A 0 1 * A 1 0) * z.re - A 0 0 * A 0 1) fun A B hAB ↦ by
@@ -386,7 +442,7 @@ theorem sideForm_mk (A : SL(2, ℝ)) (z : ℂ) :
       (A 0 0 * A 1 1 + A 0 1 * A 1 0) * z.re - A 0 0 * A 0 1 :=
   (rfl)
 
-/-- At a real point the side form factors as `(d x - b) (a - c x)`. -/
+/-- At a real point the side form factors as $`(d x - b) (a - c x)`. -/
 theorem sideForm_mk_ofReal (A : SL(2, ℝ)) (x : ℝ) :
     sideForm (A : PSL(2, ℝ)) x = (A 1 1 * x - A 0 1) * (-A 1 0 * x + A 0 0) := by
   rw [sideForm_mk, Complex.normSq_ofReal, Complex.ofReal_re]
@@ -404,7 +460,7 @@ theorem sideForm_pslS (z : ℂ) : sideForm pslS z = -z.re := by
   rw [pslS_def, psl2zToPSL2R_mk, sl2zToPSL2R_apply, sideForm_mk]
   simp [ModularGroup.coe_S]
 
-/-- The real part of `g⁻¹ • z` is a positive multiple of the side form at `z`. -/
+/-- The real part of $`g^{-1} \cdot z` is a positive multiple of the side form at {lean}`z`. -/
 theorem exists_pos_re_inv_smul_eq (g : PSL(2, ℝ)) (z : ℍ) :
     ∃ κ : ℝ, 0 < κ ∧ (g⁻¹ • z : ℍ).re = κ * sideForm g z := by
   induction g using QuotientGroup.induction_on with | H A => ?_
@@ -420,26 +476,26 @@ theorem exists_pos_re_inv_smul_eq (g : PSL(2, ℝ)) (z : ℍ) :
   simp [Complex.div_re, Complex.normSq_apply]
   ring
 
-/-- The left half-plane of `geodesicLine g` is where the side form is negative. -/
+/-- The left half-plane of {lean}`geodesicLine g` is where the side form is negative. -/
 theorem mem_leftHalfPlane_iff_sideForm_neg (g : PSL(2, ℝ)) (z : ℍ) :
     z ∈ leftHalfPlane g ↔ sideForm g z < 0 := by
   obtain ⟨κ, hκ, h⟩ := exists_pos_re_inv_smul_eq g z
   rw [mem_leftHalfPlane_iff, h]
   exact ⟨fun h' ↦ neg_of_mul_neg_right h' hκ.le, mul_neg_of_pos_of_neg hκ⟩
 
-/-- The right half-plane of `geodesicLine g` is where the side form is positive. -/
+/-- The right half-plane of {lean}`geodesicLine g` is where the side form is positive. -/
 theorem mem_rightHalfPlane_iff_sideForm_pos (g : PSL(2, ℝ)) (z : ℍ) :
     z ∈ rightHalfPlane g ↔ 0 < sideForm g z := by
   obtain ⟨κ, hκ, h⟩ := exists_pos_re_inv_smul_eq g z
   rw [mem_rightHalfPlane_iff, h, mul_pos_iff_of_pos_left hκ]
 
-/-- The geodesic line of `g` is the zero set of the side form in `ℍ`. -/
+/-- The geodesic line of {lean}`g` is the zero set of the side form in $`\mathbb{H}`. -/
 theorem mem_range_geodesicLine_iff_sideForm_eq_zero (g : PSL(2, ℝ)) (z : ℍ) :
     z ∈ Set.range (geodesicLine g) ↔ sideForm g z = 0 := by
   obtain ⟨κ, hκ, h⟩ := exists_pos_re_inv_smul_eq g z
   rw [mem_range_geodesicLine_iff, h, mul_eq_zero, or_iff_right hκ.ne']
 
-/-- The closed left half-plane of `geodesicLine g` is where the side form is nonpositive. -/
+/-- The closed left half-plane of {lean}`geodesicLine g` is where the side form is nonpositive. -/
 theorem mem_closure_leftHalfPlane_iff_sideForm_nonpos (g : PSL(2, ℝ)) (z : ℍ) :
     z ∈ closure (leftHalfPlane g) ↔ sideForm g z ≤ 0 := by
   obtain ⟨κ, hκ, h⟩ := exists_pos_re_inv_smul_eq g z

@@ -7,10 +7,12 @@ module
 
 public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 
+set_option doc.verso true
+
 /-!
 # Affine images of functions on the upper half-plane
 
-An affine image `A * f + B` that is injective on the upper half-plane must have `A ≠ 0`.
+An affine image $`A \cdot f + B` that is injective on the upper half-plane must have $`A \ne 0`.
 -/
 
 public section

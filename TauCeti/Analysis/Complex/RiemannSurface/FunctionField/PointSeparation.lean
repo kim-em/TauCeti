@@ -11,55 +11,61 @@ public import TauCeti.Analysis.Complex.RiemannSurface.FunctionField.Order
 public import TauCeti.FieldTheory.FunctionField.Basic
 import TauCeti.Analysis.Complex.RiemannSurface.Divisor.Meromorphic
 import TauCeti.Analysis.Complex.RiemannSurface.FunctionField.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Meromorphic functions with a single pole, and point separation
 
-Let `X` be a compact connected Hausdorff Riemann surface. This file produces meromorphic functions
-on `X` with a pole of exactly prescribed order at one point and no other poles, and deduces the
-separation properties of the field `M(X)` of meromorphic functions on which its algebraic
+Let $`X` be a compact connected Hausdorff Riemann surface. This file produces meromorphic functions
+on $`X` with a pole of exactly prescribed order at one point and no other poles, and deduces the
+separation properties of the field $`M(X)` of meromorphic functions on which its algebraic
 description rests.
 
-Along the staircase `k[x]`, `k = 0, 1, 2, …`, Riemann–Roch eventually raises `h⁰` by one at every
-step (`TauCeti.RiemannSurface.eventually_finrank_divisorSheaf_add_nsmul_ofPoint_succ`), and a
-section of `𝒪((k + 1)[x])` which is not a section of `𝒪(k[x])` is a meromorphic function with a
-pole of order exactly `k + 1` at `x` and no other pole
-(`TauCeti.RiemannSurface.MeromorphicFunction.exists_order_eq_neg_of_finrank_lt`). Consequently:
+Along the staircase $`k[x]`, $`k = 0, 1, 2, \ldots`, Riemann–Roch eventually raises $`h^0` by one at
+every step ({name}`TauCeti.RiemannSurface.eventually_finrank_divisorSheaf_add_nsmul_ofPoint_succ`),
+and a section of $`\mathcal{O}((k + 1)[x])` which is not a section of $`\mathcal{O}(k[x])` is a
+meromorphic function with a pole of order exactly $`k + 1` at $`x` and no other pole
+({name}`TauCeti.RiemannSurface.MeromorphicFunction.exists_order_eq_neg_of_finrank_lt`).
+Consequently:
 
 * the meromorphic functions separate points: every point is the only pole of some meromorphic
   function, so two distinct points take different values under some meromorphic function;
-* the order `ord_x : M(X) → ℤ ∪ {∞}` at a point is surjective, so it is a normalized discrete
-  valuation, and different points have different orders;
-* for a finite holomorphic map `β : X → ℙ¹`, the field `M(X)` has degree exactly `deg β` over the
-  rational functions `ℂ(t)` pulled back along `β`, and is generated over `ℂ(t)` by a single
-  meromorphic function, since the points of an unbranched fibre are pairwise separated. As every
-  compact connected Riemann surface carries such a map, `M(X)` is an algebraic function field over
-  `ℂ`.
+* the order $`\operatorname{ord}_x : M(X) \to \mathbb{Z} \cup \{\infty\}` at a point is surjective,
+  so it is a normalized discrete valuation, and different points have different orders;
+* for a finite holomorphic map $`\beta : X \to \mathbb{P}^1`, the field $`M(X)` has degree exactly
+  $`\deg \beta` over the rational functions $`\mathbb{C}(t)` pulled back along $`\beta`, and is
+  generated over $`\mathbb{C}(t)` by a single meromorphic function, since the points of an
+  unbranched fibre are pairwise separated. As every compact connected Riemann surface carries such a
+  map, $`M(X)` is an algebraic function field over $`\mathbb{C}`.
 
 ## Main results
 
-* `TauCeti.RiemannSurface.MeromorphicFunction.eventually_exists_order_eq_neg`: for all large `k`,
-  a meromorphic function with a pole of order exactly `k` at `x` and no other pole.
-* `TauCeti.RiemannSurface.MeromorphicFunction.exists_apply_eq_infty_and_forall_ne_infty`: a
-  meromorphic function whose only pole is `x`.
-* `TauCeti.RiemannSurface.MeromorphicFunction.exists_apply_ne_apply_of_ne`: meromorphic functions
-  separate points.
-* `TauCeti.RiemannSurface.MeromorphicFunction.order_surjective`: `ord_x` is surjective.
-* `TauCeti.RiemannSurface.MeromorphicFunction.order_injective`: `x ↦ ord_x` is injective.
-* `TauCeti.RiemannSurface.MeromorphicFunction.exists_adjoin_simple_eq_top`: `M(X)` is a simple
-  extension of `ℂ(t)`.
-* `TauCeti.RiemannSurface.MeromorphicFunction.finrank_ratFunc_eq_degree`: the degree theorem
-  `[M(X) : ℂ(t)] = deg β`.
-* `TauCeti.RiemannSurface.MeromorphicFunction.isFunctionField`: `M(X)` is an algebraic function
-  field over `ℂ`.
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.eventually_exists_order_eq_neg`: for all
+  large $`k`, a meromorphic function with a pole of order exactly $`k` at $`x` and no other pole.
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.exists_apply_eq_infty_and_forall_ne_infty`: a
+  meromorphic function whose only pole is $`x`.
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.exists_apply_ne_apply_of_ne`: meromorphic
+  functions separate points.
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.order_surjective`: $`\operatorname{ord}_x` is
+  surjective.
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.order_injective`:
+  $`x \mapsto \operatorname{ord}_x` is injective.
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.exists_adjoin_simple_eq_top`: $`M(X)` is a
+  simple extension of $`\mathbb{C}(t)`.
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.finrank_ratFunc_eq_degree`: the degree
+  theorem $`[M(X) : \mathbb{C}(t)] = \deg \beta`.
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.isFunctionField`: $`M(X)` is an algebraic
+  function field over $`\mathbb{C}`.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, GTM 81, Springer, 1981, §16 (Riemann–Roch for
+* O. Forster, _Lectures on Riemann Surfaces_, GTM 81, Springer, 1981, §16 (Riemann–Roch for
   divisors), Theorem 14.12 (a meromorphic function with a single pole) and Corollary 8.3 with
   Theorem 14.13 (the degree of the field of meromorphic functions).
-* E. Girondo and G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins
-  d'Enfants*, Corollary 1.93, for the equality `[M(X) : ℂ(t)] = degree β`.
+* E. Girondo and G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins d'Enfants*,
+  Corollary 1.93, for the equality $`[M(X) : \mathbb{C}(t)] = \operatorname{degree}(\beta)`.
 -/
 
 public noncomputable section
@@ -73,9 +79,9 @@ namespace TauCeti.RiemannSurface.MeromorphicFunction
 variable {X : Type} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(ℂ) 1 X]
   [CompactSpace X] [T2Space X] [ConnectedSpace X]
 
-/-- **Functions with a single pole of prescribed order.** On a compact connected Riemann surface,
-for all large `k` some meromorphic function has a pole of
-order exactly `k` at `x` and is holomorphic at every other point. -/
+/-- *Functions with a single pole of prescribed order.* On a compact connected Riemann surface,
+for all large $`k` some meromorphic function has a pole of
+order exactly $`k` at {lean}`x` and is holomorphic at every other point. -/
 theorem eventually_exists_order_eq_neg (x : X) :
     ∀ᶠ k : ℕ in atTop, ∃ f : MeromorphicFunction X,
       order x f = ((-k : ℤ) : WithTop ℤ) ∧ ∀ y ≠ x, 0 ≤ order y f := by
@@ -94,8 +100,8 @@ theorem eventually_exists_order_eq_neg (x : X) :
   have hpy : WeilDivisor.ofPoint x y = 0 := WeilDivisor.coeff_ofPoint_of_ne hy
   simpa [hpy] using hf y
 
-/-- **Meromorphic functions separate points.** On a compact connected Riemann surface,
-every point `x` is the only pole of some meromorphic function. -/
+/-- *Meromorphic functions separate points.* On a compact connected Riemann surface,
+every point {lean}`x` is the only pole of some meromorphic function. -/
 theorem exists_apply_eq_infty_and_forall_ne_infty (x : X) :
     ∃ f : MeromorphicFunction X, f x = ∞ ∧ ∀ y ≠ x, f y ≠ ∞ := by
   obtain ⟨N, hN⟩ := eventually_atTop.1 (eventually_exists_order_eq_neg x)
@@ -104,7 +110,7 @@ theorem exists_apply_eq_infty_and_forall_ne_infty (x : X) :
   rw [hfx]
   exact_mod_cast (by omega : (-(N + 1 : ℕ) : ℤ) < 0)
 
-/-- **Meromorphic functions separate points.** On a compact connected Riemann surface,
+/-- *Meromorphic functions separate points.* On a compact connected Riemann surface,
 two distinct points take different values under some meromorphic
 function. -/
 theorem exists_apply_ne_apply_of_ne {x y : X} (hxy : x ≠ y) :
@@ -112,9 +118,9 @@ theorem exists_apply_ne_apply_of_ne {x y : X} (hxy : x ≠ y) :
   obtain ⟨f, hfx, hf⟩ := exists_apply_eq_infty_and_forall_ne_infty x
   exact ⟨f, by rw [hfx]; exact (hf y hxy.symm).symm⟩
 
-/-- **The order at a point is surjective.** On a compact connected Riemann surface,
-every integer is the order at `x` of some meromorphic function, so
-`ord_x` is a normalized discrete valuation of `M(X)`. -/
+/-- *The order at a point is surjective.* On a compact connected Riemann surface,
+every integer is the order at {lean}`x` of some meromorphic function, so
+$`\operatorname{ord}_x` is a normalized discrete valuation of $`M(X)`. -/
 theorem order_surjective (x : X) : Function.Surjective (order (X := X) x) := by
   -- The quotient of functions with poles of orders `N + 1` and `N` at `x` and no other poles
   -- has order `1` at `x`, and its integer powers realize every integer.
@@ -136,8 +142,8 @@ theorem order_surjective (x : X) : Function.Surjective (order (X := X) x) := by
       rw [zpow_negSucc, AddValuation.map_inv, AddValuation.map_pow, ht, nsmul_one]
       norm_cast
 
-/-- **Different points have different orders.** On a compact connected Riemann surface,
-the order `ord_x` determines the point `x`. -/
+/-- *Different points have different orders.* On a compact connected Riemann surface,
+the order $`\operatorname{ord}_x` determines the point $`x`. -/
 theorem order_injective : Function.Injective (order (X := X)) := by
   intro x y hxy
   by_contra hne
@@ -151,9 +157,10 @@ section RatFunc
 variable (β : FiniteHolomorphicMap X (OnePoint ℂ))
   [Algebra (RatFunc ℂ) (MeromorphicFunction X)]
 
-/-- **The meromorphic function field is a simple extension of `ℂ(t)`.** Let `β : X → ℙ¹` be a
-finite holomorphic map from a compact connected Riemann surface, and let `ℂ(t)` act on `M(X)` by
-pullback along `β`. Then some meromorphic function generates `M(X)` over `ℂ(t)`. -/
+/-- *The meromorphic function field is a simple extension of $`\mathbb{C}(t)`.* Let
+$`\beta : X \to \mathbb{P}^1` be a finite holomorphic map from a compact connected Riemann surface,
+and let $`\mathbb{C}(t)` act on $`M(X)` by pullback along {lean}`β`. Then some meromorphic function
+generates $`M(X)` over $`\mathbb{C}(t)`. -/
 theorem exists_adjoin_simple_eq_top
     (h : algebraMap (RatFunc ℂ) (MeromorphicFunction X) =
       ((comap β β.holomorphic β.nonconstant).comp ratFuncEquiv.toAlgHom).toRingHom) :
@@ -163,9 +170,9 @@ theorem exists_adjoin_simple_eq_top
     fun _ _ _ _ hxx' ↦ exists_apply_ne_apply_of_ne hxx'
   exact ⟨f, adjoin_simple_eq_top_of_injOn_fiber β h f hy₀ hf hinj⟩
 
-/-- **The degree theorem.** Let `β : X → ℙ¹` be a finite holomorphic map from a compact connected
-Riemann surface, and let `ℂ(t)` act on `M(X)` by pullback along
-`β`. Then `M(X)` has degree exactly `deg β` over `ℂ(t)`. -/
+/-- *The degree theorem.* Let $`\beta : X \to \mathbb{P}^1` be a finite holomorphic map from a
+compact connected Riemann surface, and let $`\mathbb{C}(t)` act on $`M(X)` by pullback along
+{lean}`β`. Then $`M(X)` has degree exactly $`\deg \beta` over $`\mathbb{C}(t)`. -/
 theorem finrank_ratFunc_eq_degree
     (h : algebraMap (RatFunc ℂ) (MeromorphicFunction X) =
       ((comap β β.holomorphic β.nonconstant).comp ratFuncEquiv.toAlgHom).toRingHom) :
@@ -174,8 +181,8 @@ theorem finrank_ratFunc_eq_degree
   exact finrank_ratFunc_eq_degree_of_pairwise_separated_fiber β h hy₀
     fun _ _ _ _ hxx' ↦ exists_apply_ne_apply_of_ne hxx'
 
-/-- For the `ℂ(t)`-algebra structure on `M(X)` given by pullback along `β`, the field `M(X)` is
-finite-dimensional over `ℂ(t)`. -/
+/-- For the $`\mathbb{C}(t)`-algebra structure on $`M(X)` given by pullback along {lean}`β`, the
+field $`M(X)` is finite-dimensional over $`\mathbb{C}(t)`. -/
 theorem finiteDimensional_ratFunc
     (h : algebraMap (RatFunc ℂ) (MeromorphicFunction X) =
       ((comap β β.holomorphic β.nonconstant).comp ratFuncEquiv.toAlgHom).toRingHom) :
@@ -184,9 +191,9 @@ theorem finiteDimensional_ratFunc
 
 end RatFunc
 
-/-- **The field of meromorphic functions is an algebraic function field over `ℂ`.** A compact
-connected Riemann surface carries a finite holomorphic map `β` to the sphere, and `M(X)` is finite
-over the rational functions pulled back along `β`. -/
+/-- *The field of meromorphic functions is an algebraic function field over $`\mathbb{C}`.* A
+compact connected Riemann surface carries a finite holomorphic map $`\beta` to the sphere, and
+$`M(X)` is finite over the rational functions pulled back along $`\beta`. -/
 theorem isFunctionField : IsFunctionField ℂ (MeromorphicFunction X) := by
   obtain ⟨β, -⟩ := exists_finiteHolomorphicMap_degree_le_analyticGenus_add_one (X := X)
   let := ((comap β β.holomorphic β.nonconstant).comp ratFuncEquiv.toAlgHom).toRingHom.toAlgebra

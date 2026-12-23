@@ -10,43 +10,51 @@ public import TauCeti.Analysis.Complex.Wirtinger.Basic
 import TauCeti.Analysis.Complex.Wirtinger.Green
 import TauCeti.MeasureTheory.Integral.Circle.Integral
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The duality for the rotating-line problem on the disc
 
-On the unit disc with boundary values of `ξ` on the rotating line `w ^ (k / 2) ℝ`, the cokernel of
-`\bar∂` is represented by the adjoint solutions `TauCeti.unitDiscAdjointKernel k`: the forms
-`η = conj g d(conj z)` with `g` holomorphic and `η(∂_θ)` on the same line. The pairing of `η` with
-`\bar∂ξ d(conj z)` is a positive multiple of `∫ Re (g \bar∂ξ)`. By Green's formula for `\bar∂`
-(`TauCeti.integral_ball_smul_conjWirtingerDeriv_eq_circleIntegral_of_diffContOnCl`) it reduces
-to the boundary term `½ ∫ Re (w g ξ) dθ`, and the adjoint boundary condition is exactly the
-condition that makes `w g ξ` purely imaginary on the circle for every admissible `ξ`
-(`TauCeti.adjoint_boundary_iff_forall_re_mul_eq_zero`). So every adjoint solution is orthogonal
-to the image of `\bar∂`: this is one direction of the duality (C.1.3) of McDuff–Salamon on the
-disc model. The other direction, that a function orthogonal to all adjoint solutions lies in the
-image, is the solvability of the Riemann–Hilbert problem and is not treated here.
+On the unit disc with boundary values of $`\xi` on the rotating line $`w^{k / 2} \mathbb{R}`, the
+cokernel of $`\bar{\partial}` is represented by the adjoint solutions
+{forward_lean}`TauCeti.unitDiscAdjointKernel k`: the forms
+$`\eta = \operatorname{conj}(g) \, d(\operatorname{conj}(z))` with $`g` holomorphic and
+$`\eta(\partial_\theta)` on the same line. The pairing of $`\eta` with
+$`\bar{\partial}\xi \, d(\operatorname{conj}(z))` is a positive multiple of
+$`\int \operatorname{Re}(g \, \bar{\partial}\xi)`. By Green's formula for $`\bar{\partial}`
+({name}`TauCeti.integral_ball_smul_conjWirtingerDeriv_eq_circleIntegral_of_diffContOnCl`) it reduces
+to the boundary term $`\frac{1}{2} \int \operatorname{Re}(w g \xi) \, d\theta`, and the adjoint
+boundary condition is exactly the condition that makes $`w g \xi` purely imaginary on the circle for
+every admissible $`\xi` ({name}`TauCeti.adjoint_boundary_iff_forall_re_mul_eq_zero`). So every
+adjoint solution is orthogonal to the image of $`\bar{\partial}`: this is one direction of the
+duality (C.1.3) of McDuff–Salamon on the disc model. The other direction, that a function orthogonal
+to all adjoint solutions lies in the image, is the solvability of the Riemann–Hilbert problem and is
+not treated here.
 
 ## Main results
 
-* `TauCeti.integral_ball_re_mul_conjWirtingerDeriv_eq_zero_of_mem_unitDiscAdjointKernel`: the
-  orthogonality `∫_{|z| < 1} Re (g \bar∂ξ) = 0` for adjoint solutions `g` and `ξ` with boundary
-  values on the rotating line.
+* {forward}`TauCeti.integral_ball_re_mul_conjWirtingerDeriv_eq_zero_of_mem_unitDiscAdjointKernel`:
+  the orthogonality $`\int_{|z| < 1} \operatorname{Re}(g \, \bar{\partial}\xi) = 0` for adjoint
+  solutions $`g` and $`\xi` with boundary values on the rotating line.
 
 ## Checks
 
-* `TauCeti.integral_ball_im_conjWirtingerDeriv_eq_zero_of_eq_zpow_neg_two_mul_conj`: for `k = -2`
-  the adjoint solutions are the real multiples of the constant `-I`
-  (`TauCeti.unitDiscAdjointKernel_neg_two`), and the resulting orthogonality is
-  `∫ Im (\bar∂ξ) = 0`.
-* `TauCeti.exists_mem_unitDiscCauchyRiemannKernel_integral_ball_re_mul_ne_zero`: the unshifted
-  condition `g ∈ unitDiscCauchyRiemannKernel k` is not the dual one. For `k = 0`, `g = 1` and
-  `ξ z = Re z`, real on the circle with `\bar∂ξ = ½`, the pairing is `π / 2`
-  (`TauCeti.integral_ball_re_conjWirtingerDeriv_ofReal_re`).
+* {forward}`TauCeti.integral_ball_im_conjWirtingerDeriv_eq_zero_of_eq_zpow_neg_two_mul_conj`: for
+  $`k = -2` the adjoint solutions are the real multiples of the constant $`-I`
+  ({name}`TauCeti.unitDiscAdjointKernel_neg_two`), and the resulting orthogonality is
+  $`\int \operatorname{Im}(\bar{\partial}\xi) = 0`.
+* {forward}`TauCeti.exists_mem_unitDiscCauchyRiemannKernel_integral_ball_re_mul_ne_zero`: the
+  unshifted condition {forward_lean (ns := TauCeti)}`g ∈ unitDiscCauchyRiemannKernel k` is not the
+  dual one. For $`k = 0`, $`g = 1` and $`\xi z = \operatorname{Re} z`, real on the circle with
+  $`\bar{\partial}\xi = \frac{1}{2}`, the pairing is $`\pi / 2`
+  ({forward}`TauCeti.integral_ball_re_conjWirtingerDeriv_ofReal_re`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix C (the duality (C.1.3)).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix C (the duality (C.1.3)).
 -/
 
 public section
@@ -58,14 +66,16 @@ open scoped ComplexConjugate Real
 
 variable {ξ : ℂ → ℂ}
 
-/-! ### Orthogonality of the adjoint solutions to the image of `\bar∂` -/
+/-! ### Orthogonality of the adjoint solutions to the image of $`\bar{\partial}` -/
 
-/-- **Adjoint solutions are orthogonal to the image of `\bar∂`.** Let `ξ` be real `C¹` near the
-closed unit disc with boundary values on the rotating line `w ^ (k / 2) ℝ`, that is
-`ξ w = w ^ k * conj (ξ w)` for `‖w‖ = 1`, and let `u` restrict on the closed disc to an adjoint
-solution of index `k`. Then `∫_{|z| < 1} Re (u \bar∂ξ) dA = 0`. This is one direction of the
-duality (C.1.3) of McDuff–Salamon on the disc model: the form `conj u d(conj z)` is
-`L²`-orthogonal to `\bar∂ξ d(conj z)`. -/
+/-- *Adjoint solutions are orthogonal to the image of $`\bar{\partial}`.* Let {lean}`ξ` be real
+$`C^1` near the closed unit disc with boundary values on the rotating line $`w^{k / 2} \mathbb{R}`,
+that is $`\xi(w) = w^k \cdot \operatorname{conj}(\xi(w))` for $`\|w\| = 1`, and let {lean}`u`
+restrict on the closed disc to an adjoint solution of index {lean}`k`. Then
+$`\int_{|z| < 1} \operatorname{Re}(u \, \bar{\partial}\xi) \, dA = 0`. This is one direction of the
+duality (C.1.3) of McDuff–Salamon on the disc model: the form
+$`\operatorname{conj}(u) \, d(\operatorname{conj}(z))` is $`L^2`-orthogonal to
+$`\bar{\partial}\xi \, d(\operatorname{conj}(z))`. -/
 theorem integral_ball_re_mul_conjWirtingerDeriv_eq_zero_of_mem_unitDiscAdjointKernel {k : ℤ}
     {u : ℂ → ℂ} (hu : (closedBall (0 : ℂ) 1).domRestrict u ∈ unitDiscAdjointKernel k)
     (hξ : ∀ z ∈ closedBall (0 : ℂ) 1, ContDiffAt ℝ 1 ξ z)
@@ -109,9 +119,11 @@ theorem integral_ball_re_mul_conjWirtingerDeriv_eq_zero_of_mem_unitDiscAdjointKe
 
 /-! ### Checks -/
 
-/-- **Check: orthogonality for `k = -2`.** For `ξ` real `C¹` near the closed unit disc with
-`ξ w = w ^ (-2) * conj (ξ w)` on the circle, `∫_{|z| < 1} Im (\bar∂ξ) dA = 0`: the pairing of
-`\bar∂ξ` with the adjoint solution `-I` of `TauCeti.unitDiscAdjointKernel_neg_two`. -/
+/-- *Check: orthogonality for $`k = -2`.* For {lean}`ξ` real $`C^1` near the closed unit disc with
+$`\xi(w) = w^{-2} \cdot \operatorname{conj}(\xi(w))` on the circle,
+$`\int_{|z| < 1} \operatorname{Im}(\bar{\partial}\xi) \, dA = 0`: the pairing of
+$`\bar{\partial}\xi` with the adjoint solution $`-I` of
+{name}`TauCeti.unitDiscAdjointKernel_neg_two`. -/
 theorem integral_ball_im_conjWirtingerDeriv_eq_zero_of_eq_zpow_neg_two_mul_conj
     (hξ : ∀ z ∈ closedBall (0 : ℂ) 1, ContDiffAt ℝ 1 ξ z)
     (hb : ∀ w ∈ sphere (0 : ℂ) 1, ξ w = w ^ (-2 : ℤ) * conj (ξ w)) :
@@ -121,8 +133,8 @@ theorem integral_ball_im_conjWirtingerDeriv_eq_zero_of_eq_zpow_neg_two_mul_conj
     (by rw [unitDiscAdjointKernel_neg_two]; exact Submodule.mem_span_singleton_self _) hξ hb
   simpa using h
 
-/-- The integral over the unit disc of `\bar∂` of `ξ z = Re z`: since `\bar∂ (Re z) = ½`, it is
-half the area `π`. -/
+/-- The integral over the unit disc of $`\bar{\partial}` of $`\xi z = \operatorname{Re} z`: since
+$`\bar{\partial}(\operatorname{Re} z) = \frac{1}{2}`, it is half the area $`\pi`. -/
 theorem integral_ball_re_conjWirtingerDeriv_ofReal_re :
     ∫ z in ball (0 : ℂ) 1, (conjWirtingerDeriv (fun z : ℂ ↦ (z.re : ℂ)) z 1).re = π / 2 := by
   have h (z : ℂ) : conjWirtingerDeriv (fun z : ℂ ↦ (z.re : ℂ)) z 1 = 2⁻¹ := by
@@ -135,10 +147,11 @@ theorem integral_ball_re_conjWirtingerDeriv_ofReal_re :
   simp [Measure.real]
   ring
 
-/-- **Check: the unshifted condition is not the dual one.** The plausible dual condition
-`g ∈ unitDiscCauchyRiemannKernel k`, without the shift `k ↦ -k - 2`, does not make the pairing
-vanish: for `k = 0`, the real constant `g = 1` is a solution, `ξ z = Re z` is real on the circle,
-and `∫_{|z| < 1} Re (g \bar∂ξ) dA = π / 2 ≠ 0`. -/
+/-- *Check: the unshifted condition is not the dual one.* The plausible dual condition
+{forward_lean}`g ∈ unitDiscCauchyRiemannKernel k`, without the shift $`k \mapsto -k - 2`, does not
+make the pairing vanish: for $`k = 0`, the real constant $`g = 1` is a solution,
+$`\xi z = \operatorname{Re} z` is real on the circle, and
+$`\int_{|z| < 1} \operatorname{Re}(g \, \bar{\partial}\xi) \, dA = \pi / 2 \ne 0`. -/
 theorem exists_mem_unitDiscCauchyRiemannKernel_integral_ball_re_mul_ne_zero :
     ∃ u ξ : ℂ → ℂ, (closedBall (0 : ℂ) 1).domRestrict u ∈ unitDiscCauchyRiemannKernel 0 ∧
       (∀ z ∈ closedBall (0 : ℂ) 1, ContDiffAt ℝ 1 ξ z) ∧

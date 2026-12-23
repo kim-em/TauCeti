@@ -9,29 +9,35 @@ public import TauCeti.Analysis.Complex.UnitDisc.Basic
 import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
 import Mathlib.Topology.Order.Compact
 import TauCeti.Analysis.Normed.Module.Ball.Radial.ProperExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Proper self-maps of the unit disc agreeing with a map near a compact fibre
 
-A positive cohomology assignment (`TauCeti.PositiveCohomologyAssignment`) obeys a degree law only
-for proper reparametrizations `θ : 𝔻 → 𝔻` of the open unit disc, while it is defined on every disc
-whose preimage of its support is compact. This file supplies the bridge between the two: a
-self-map `φ` of `𝔻` whose fibre `φ⁻¹(c)` is compact agrees, on a round disc `‖z‖ < s` with
-`s < 1` containing that fibre, with a proper self-map `θ` of `𝔻` having the same fibre over `c`
-(`TauCeti.Complex.UnitDisc.exists_isProperMap_eqOn_preimage_eq`).
+A positive cohomology assignment
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.PositiveCohomologyAssignment")}`TauCeti.PositiveCohomologyAssignment`)
+obeys a degree law only for proper reparametrizations $`\theta : \mathbb{D} \to \mathbb{D}` of the
+open unit disc, while it is defined on every disc whose preimage of its support is compact. This
+file supplies the bridge between the two: a self-map $`\varphi` of $`\mathbb{D}` whose fibre
+$`\varphi^{-1}(c)` is compact agrees, on a round disc $`\|z\| < s` with $`s < 1` containing that
+fibre, with a proper self-map $`\theta` of $`\mathbb{D}` having the same fibre over $`c`
+({forward}`TauCeti.Complex.UnitDisc.exists_isProperMap_eqOn_preimage_eq`).
 
-Through a homeomorphism `𝔻 ≃ ℂ`, `φ` becomes a map `f` of `ℂ`, and the image of the closed disc
-`‖z‖ ≤ s` lies in a ball `B(0, R)` of `ℂ`, on whose boundary sphere `f` stays at positive distance
-from the image of `c`. The proper radial extension of `f` from the closed ball
-(`ContinuousOn.exists_isProperMap_eqOn_closedBall_and_le_norm_sub`) is then carried back to `𝔻`.
-When the fibre is a single isolated point this is
-`TauCeti.Complex.UnitDisc.exists_isProperMap_eventuallyEq_preimage_eq`.
+Through a homeomorphism $`\mathbb{D} \simeq \mathbb{C}`, $`\varphi` becomes a map $`f` of
+$`\mathbb{C}`, and the image of the closed disc $`\|z\| \le s` lies in a ball $`B(0, R)` of
+$`\mathbb{C}`, on whose boundary sphere $`f` stays at positive distance from the image of $`c`. The
+proper radial extension of $`f` from the closed ball
+({name}`ContinuousOn.exists_isProperMap_eqOn_closedBall_and_le_norm_sub`) is then carried back to
+$`\mathbb{D}`. When the fibre is a single isolated point this is
+{name (scope := "TauCeti.Analysis.Complex.UnitDisc.LocalIndex")}`TauCeti.Complex.UnitDisc.exists_isProperMap_eventuallyEq_preimage_eq`.
 
 ## Main results
 
-* `TauCeti.Complex.UnitDisc.exists_isProperMap_eqOn_preimage_eq`: a self-map of `𝔻` with compact
-  fibre over `c` agrees, on a round disc of radius less than `1` containing that fibre, with a
-  proper self-map of `𝔻` with the same fibre over `c`.
+* {forward}`TauCeti.Complex.UnitDisc.exists_isProperMap_eqOn_preimage_eq`: a self-map of
+  $`\mathbb{D}` with compact fibre over $`c` agrees, on a round disc of radius less than $`1`
+  containing that fibre, with a proper self-map of $`\mathbb{D}` with the same fibre over $`c`.
 -/
 
 public section
@@ -44,9 +50,10 @@ open Complex.UnitDisc
 
 namespace TauCeti.Complex.UnitDisc
 
-/-- **Proper extension of a disc map near a compact fibre.** If the fibre `φ⁻¹(c)` of a self-map
-`φ` of the unit disc is compact, then it lies in a round disc `‖z‖ < s` with `0 < s < 1`, and `φ`
-agrees on that disc with a proper self-map `θ` of the unit disc whose fibre over `c` is `φ⁻¹(c)`.
+/-- *Proper extension of a disc map near a compact fibre.* If the fibre $`\varphi^{-1}(c)` of a
+self-map {lean}`φ` of the unit disc is compact, then it lies in a round disc $`\|z\| < s` with
+$`0 < s < 1`, and {lean}`φ` agrees on that disc with a proper self-map $`\theta` of the unit disc
+whose fibre over {lean}`c` is $`\varphi^{-1}(c)`.
 -/
 theorem exists_isProperMap_eqOn_preimage_eq {φ : C(𝔻, 𝔻)} {c : 𝔻}
     (hK : IsCompact (φ ⁻¹' {c})) :

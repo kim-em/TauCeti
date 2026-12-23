@@ -20,47 +20,56 @@ import TauCeti.Algebra.Module.ZLattice.Quotient
 import TauCeti.Analysis.Calculus.PeriodicDeriv
 import TauCeti.Geometry.Diffeomorphism.RelativeCongr
 import TauCeti.Topology.Covering.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic maps and automorphisms of one-dimensional complex tori
 
-Let `L` and `L'` be lattices in `ℂ`, discrete additive subgroups given as `ℤ`-submodules, with
-`L` of full rank. The complex tori `ℂ / L` and `ℂ / L'` are the orbit spaces
-`AddAction.orbitRel.Quotient L ℂ` with their quotient complex structure. Every holomorphic map
-`f : ℂ / L → ℂ / L'` is induced by an affine map: there are `a b : ℂ` with `a L ⊆ L'` and
-`f [z] = [a z + b]` (`ContMDiff.exists_apply_mk_eq_mul_add`). Lift the composite of `f` with the
-projection `ℂ → ℂ / L` through the covering `ℂ → ℂ / L'` to a holomorphic `F : ℂ → ℂ`; for
-`l ∈ L` the difference `F (z + l) - F z` is a continuous function with values in the discrete set
-`L'`, hence constant, so `F'` is `L`-periodic and bounded, and constant by Liouville's theorem.
+Let $`L` and $`L'` be lattices in $`\mathbb{C}`, discrete additive subgroups given as
+$`\mathbb{Z}`-submodules, with $`L` of full rank. The complex tori $`\mathbb{C} / L` and
+$`\mathbb{C} / L'` are the orbit spaces {name}`AddAction.orbitRel.Quotient` of $`L` (resp. $`L'`)
+acting on $`\mathbb{C}`, with their quotient complex structure.
+Every holomorphic map $`f : \mathbb{C} / L \to \mathbb{C} / L'` is induced by an affine map:
+there are $`a b : \mathbb{C}` with $`a L \subseteq L'` and $`f([z]) = [a z + b]`
+({forward}`ContMDiff.exists_apply_mk_eq_mul_add`). Lift the composite of $`f` with the projection
+$`\mathbb{C} \to \mathbb{C} / L` through the covering $`\mathbb{C} \to \mathbb{C} / L'` to a
+holomorphic $`F : \mathbb{C} \to \mathbb{C}`; for $`l \in L` the difference $`F(z + l) - F(z)` is a
+continuous function with values in the discrete set $`L'`, hence constant, so $`F'` is $`L`-periodic
+and bounded, and constant by Liouville's theorem.
 
-If `f` is injective, then `a ≠ 0`, since `L` is not all of `ℂ`, and `a⁻¹ L' ⊆ L`, so `a L = L'`
-and the two lattices are homothetic (`ContMDiff.exists_units_smul_eq_of_injective`). In particular,
-for a biholomorphism of `ℂ / L` the factor `a` is a unit with `a L = L`, an element of the lattice
-stabilizer `MulAction.stabilizer ℂˣ L` (`Diffeomorph.exists_apply_mk_eq_mul_add`). So every
-automorphism of `ℂ / L` is a translation composed with a linear automorphism `[z] ↦ [u z]`, and
-the stabilizer, which contains `-1`, is finite (`Submodule.finite_stabilizer_units`). An
-automorphism fixing a point `[p]` is `[z] ↦ [u (z - p) + p]`, determined by `u`, so the
-biholomorphisms fixing any nonempty set of points form a finite group, while the translations make
-the full automorphism group infinite (`Diffeomorph.finite_fixingSubgroup_iff_nonempty`). For a
-genus-one component of a marked nodal curve, this is the statement that the component is stable,
-`2 g - 2 + n > 0`, exactly when its automorphisms fixing its special points form a finite group.
+If $`f` is injective, then $`a \ne 0`, since $`L` is not all of $`\mathbb{C}`, and
+$`a^{-1} L' \subseteq L`, so $`a L = L'` and the two lattices are homothetic
+({forward}`ContMDiff.exists_units_smul_eq_of_injective`). In particular, for a biholomorphism of
+$`\mathbb{C} / L` the factor $`a` is a unit with $`a L = L`, an element of the lattice stabilizer
+$`\operatorname{stabilizer}_{\mathbb{C}^\times}(L)`
+({forward}`Diffeomorph.exists_apply_mk_eq_mul_add`). So every automorphism of $`\mathbb{C} / L` is a
+translation composed with a linear automorphism $`[z] \mapsto [u z]`, and the stabilizer, which
+contains $`-1`, is finite ({name}`Submodule.finite_stabilizer_units`). An automorphism fixing a
+point $`[p]` is $`[z] \mapsto [u (z - p) + p]`, determined by $`u`, so the biholomorphisms fixing
+any nonempty set of points form a finite group, while the translations make the full automorphism
+group infinite ({forward}`Diffeomorph.finite_fixingSubgroup_iff_nonempty`). For a genus-one
+component of a marked nodal curve, this is the statement that the component is stable,
+$`2 g - 2 + n > 0`, exactly when its automorphisms fixing its special points form a finite group.
 
-A submodule containing the horizontal exponential period `2π` also gives a continuous
-logarithmic quotient coordinate `z ↦ [-i log z]` off zero. This remains continuous across the
-principal branch cut and requires neither discreteness nor a full lattice.
+A submodule containing the horizontal exponential period $`2\pi` also gives a continuous logarithmic
+quotient coordinate $`z \mapsto [-i \log z]` off zero. This remains continuous across the principal
+branch cut and requires neither discreteness nor a full lattice.
 
 ## Main results
 
-* `ContMDiff.exists_apply_mk_eq_mul_add`: holomorphic maps of one-dimensional complex tori are
-  induced by affine maps `z ↦ a z + b` with `a L ⊆ L'`.
-* `Diffeomorph.exists_apply_mk_eq_mul_add`: biholomorphisms of `ℂ / L` are induced by affine maps
-  `z ↦ u z + b` with `u` in the lattice stabilizer.
-* `Diffeomorph.finite_fixingSubgroup_iff_nonempty`: on a manifold biholomorphic to `ℂ / L`, the
-  biholomorphisms fixing a set `s` pointwise form a finite group exactly when `s` is nonempty.
+* {forward}`ContMDiff.exists_apply_mk_eq_mul_add`: holomorphic maps of one-dimensional complex tori
+  are induced by affine maps $`z \mapsto a z + b` with $`a L \subseteq L'`.
+* {forward}`Diffeomorph.exists_apply_mk_eq_mul_add`: biholomorphisms of $`\mathbb{C} / L` are
+  induced by affine maps $`z \mapsto u z + b` with $`u` in the lattice stabilizer.
+* {forward}`Diffeomorph.finite_fixingSubgroup_iff_nonempty`: on a manifold biholomorphic to
+  $`\mathbb{C} / L`, the biholomorphisms fixing a set $`s` pointwise form a finite group exactly
+  when $`s` is nonempty.
 
 ## References
 
-* Christina Birkenhake and Herbert Lange, *Complex Abelian Varieties*, second edition,
+* Christina Birkenhake and Herbert Lange, _Complex Abelian Varieties_, second edition,
   Grundlehren der mathematischen Wissenschaften 302, Springer, 2004, Proposition 1.2.1, for
   holomorphic maps of complex tori as translates of homomorphisms induced by linear maps.
 -/
@@ -72,9 +81,10 @@ open scoped Manifold ContDiff Pointwise
 
 variable {L L' : Submodule ℤ ℂ} [DiscreteTopology L] [DiscreteTopology L'] {n : ℕ∞ω}
 
-/-- **Holomorphic maps of complex tori are affine.** A holomorphic map `f : ℂ / L → ℂ / L'`
-between one-dimensional complex tori, with `L` a full lattice, is induced by an affine map
-`z ↦ a * z + b` of `ℂ` with `a * l ∈ L'` for every `l ∈ L`. -/
+/-- *Holomorphic maps of complex tori are affine.* A holomorphic map
+$`f : \mathbb{C} / L \to \mathbb{C} / L'` between one-dimensional complex tori, with {lean}`L` a
+full lattice, is induced by an affine map $`z \mapsto a \cdot z + b` of $`\mathbb{C}` with
+$`a \cdot l \in L'` for every $`l \in L`. -/
 theorem ContMDiff.exists_apply_mk_eq_mul_add [IsZLattice ℝ L]
     {f : AddAction.orbitRel.Quotient L ℂ → AddAction.orbitRel.Quotient L' ℂ}
     (hf : ContMDiff 𝓘(ℂ) 𝓘(ℂ) n f) (hn : n ≠ 0) :
@@ -121,10 +131,11 @@ theorem ContMDiff.exists_apply_mk_eq_mul_add [IsZLattice ℝ L]
   have := hmem (z := l) (w := 0) (by simpa using hl)
   rwa [hFa l, add_sub_cancel_right] at this
 
-/-- **Injective holomorphic maps of complex tori.** An injective holomorphic map
-`f : ℂ / L → ℂ / L'` between one-dimensional complex tori, with `L` a full lattice, is induced by
-an affine map `z ↦ u * z + b` of `ℂ` whose linear part is a unit carrying `L` onto `L'`,
-`u • L = L'`. In particular the two lattices are homothetic. -/
+/-- *Injective holomorphic maps of complex tori.* An injective holomorphic map
+$`f : \mathbb{C} / L \to \mathbb{C} / L'` between one-dimensional complex tori, with {lean}`L` a
+full lattice, is induced by an affine map $`z \mapsto u \cdot z + b` of $`\mathbb{C}` whose linear
+part is a unit carrying {lean}`L` onto {lean}`L'`, $`u \cdot L = L'`. In particular the two lattices
+are homothetic. -/
 theorem ContMDiff.exists_units_smul_eq_of_injective [IsZLattice ℝ L]
     {f : AddAction.orbitRel.Quotient L ℂ → AddAction.orbitRel.Quotient L' ℂ}
     (hf : ContMDiff 𝓘(ℂ) 𝓘(ℂ) n f) (hn : n ≠ 0) (hinj : Function.Injective f) :
@@ -153,9 +164,9 @@ theorem ContMDiff.exists_units_smul_eq_of_injective [IsZLattice ℝ L]
 
 namespace Diffeomorph
 
-/-- **Biholomorphisms of a complex torus.** Every biholomorphism of a one-dimensional complex torus
-`ℂ / L` is induced by an affine map `z ↦ u * z + b` of `ℂ` whose linear part `u` is a unit
-stabilizing the lattice, `u • L = L`. -/
+/-- *Biholomorphisms of a complex torus.* Every biholomorphism of a one-dimensional complex torus
+$`\mathbb{C} / L` is induced by an affine map $`z \mapsto u \cdot z + b` of $`\mathbb{C}` whose
+linear part $`u` is a unit stabilizing the lattice, $`u \cdot L = L`. -/
 theorem exists_apply_mk_eq_mul_add [IsZLattice ℝ L]
     (φ : AddAction.orbitRel.Quotient L ℂ ≃ₘ^n⟮𝓘(ℂ), 𝓘(ℂ)⟯ AddAction.orbitRel.Quotient L ℂ)
     (hn : n ≠ 0) :
@@ -165,7 +176,8 @@ theorem exists_apply_mk_eq_mul_add [IsZLattice ℝ L]
     φ.contMDiff.exists_units_smul_eq_of_injective hn φ.injective
 
 /-- The biholomorphisms of a complex torus fixing a point are finite in number: such a map is
-`[z] ↦ [u * (z - p) + p]`, determined by its linear part `u` in the finite lattice stabilizer. -/
+$`[z] \mapsto [u \cdot (z - p) + p]`, determined by its linear part $`u` in the finite lattice
+stabilizer. -/
 private theorem finite_fixingSubgroup_of_nonempty [IsZLattice ℝ L] (hn : n ≠ 0)
     {s : Set (AddAction.orbitRel.Quotient L ℂ)} (hs : s.Nonempty) :
     Finite (fixingSubgroup (I := 𝓘(ℂ)) (n := n) s) := by
@@ -194,10 +206,10 @@ private theorem finite_fixingSubgroup_of_nonempty [IsZLattice ℝ L] (hn : n ≠
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [TopologicalSpace H]
   {I : ModelWithCorners ℂ E H} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- **Automorphisms of a genus-one curve fixing points.** On a manifold biholomorphic to a
-one-dimensional complex torus `ℂ / L`, the biholomorphisms fixing every point of a set `s` form
-a finite group exactly when `s` is nonempty. With no point fixed, the translations of the torus
-give infinitely many. -/
+/-- *Automorphisms of a genus-one curve fixing points.* On a manifold biholomorphic to a
+one-dimensional complex torus $`\mathbb{C} / L`, the biholomorphisms fixing every point of a set
+{lean}`s` form a finite group exactly when {lean}`s` is nonempty. With no point fixed, the
+translations of the torus give infinitely many. -/
 theorem finite_fixingSubgroup_iff_nonempty [IsZLattice ℝ L]
     (e : M ≃ₘ^n⟮I, 𝓘(ℂ)⟯ AddAction.orbitRel.Quotient L ℂ) (hn : n ≠ 0) {s : Set M} :
     Finite (fixingSubgroup (I := I) (n := n) s) ↔ s.Nonempty := by
@@ -227,7 +239,7 @@ theorem Submodule.orbitRelQuotient_mk_eq_of_exp_I_mul_eq (L : Submodule ℤ ℂ)
   rw [hd, ← zsmul_eq_mul]
   exact L.smul_mem m hL
 
-/-- The logarithm multiplied by `-i`, read modulo a horizontal period `2π`, is continuous off
+/-- The logarithm multiplied by $`-i`, read modulo a horizontal period $`2\pi`, is continuous off
 zero, including across the principal logarithm's branch cut. -/
 theorem Submodule.continuousOn_orbitRelQuotient_mk_neg_I_mul_log
     (L : Submodule ℤ ℂ) (hL : (2 * π : ℂ) ∈ L) :

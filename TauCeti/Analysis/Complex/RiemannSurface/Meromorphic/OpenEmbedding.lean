@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Complex.RiemannSurface.Meromorphic
 import TauCeti.Geometry.Manifold.ChartedSpace.OpenEmbedding
 
+set_option doc.verso true
+
 /-!
 # Meromorphy under an open embedding
 

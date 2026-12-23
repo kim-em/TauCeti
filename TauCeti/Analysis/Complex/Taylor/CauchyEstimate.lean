@@ -11,24 +11,28 @@ public import TauCeti.Analysis.Analytic.TaylorSeries
 import TauCeti.Analysis.Analytic.ExtractZeros
 import TauCeti.Analysis.Analytic.IteratedFDeriv
 import TauCeti.Analysis.Complex.UniformLimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cauchy bounds for Taylor coefficients
 
 On each smaller concentric disc, the coefficients of a holomorphic function satisfy a uniform
-geometric upper bound, which can be compared with the contribution of an isolated pole.
-If the function is bounded on the entire open disc, then
-`DifferentiableOn.norm_iteratedDeriv_le_of_forall_mem_ball_norm_le` gives the Cauchy estimate
-at the full radius without assuming continuity at the boundary, and
-`DifferentiableOn.norm_coeff_taylorSeries_le_of_forall_mem_ball_norm_le` gives the corresponding
-bound for `TauCeti.taylorSeries` coefficients.
+geometric upper bound, which can be compared with the contribution of an isolated pole. If the
+function is bounded on the entire open disc, then
+{forward}`DifferentiableOn.norm_iteratedDeriv_le_of_forall_mem_ball_norm_le` gives the Cauchy
+estimate at the full radius without assuming continuity at the boundary, and
+{forward}`DifferentiableOn.norm_coeff_taylorSeries_le_of_forall_mem_ball_norm_le` gives the
+corresponding bound for {name}`TauCeti.taylorSeries` coefficients.
 
-In several variables, `TauCeti.exists_norm_iteratedFDeriv_le_of_analyticOnNhd_ball` gives Cauchy
-estimates for all iterated derivatives at once: on concentric balls `closedBall c r ⊆ ball c R`
-of an arbitrary complex normed space, the `k`-th derivative on the smaller ball of a holomorphic
-map bounded by `M` on the larger one is at most `C * M`, with `C` depending only on `k`, `r` and
-`R`. It follows by induction on `k` from the first-order estimate
-`TauCeti.norm_fderiv_le_of_forall_mem_ball_norm_le`, halving the gap between the radii at each
+In several variables, {forward}`TauCeti.exists_norm_iteratedFDeriv_le_of_analyticOnNhd_ball` gives
+Cauchy estimates for all iterated derivatives at once: on concentric balls
+$`\operatorname{closedBall}(c, r) \subseteq \operatorname{ball}(c, R)` of an arbitrary complex
+normed space, the $`k`-th derivative on the smaller ball of a holomorphic map bounded by $`M` on the
+larger one is at most $`C \cdot M`, with $`C` depending only on $`k`, $`r` and $`R`. It follows by
+induction on $`k` from the first-order estimate
+{name}`TauCeti.norm_fderiv_le_of_forall_mem_ball_norm_le`, halving the gap between the radii at each
 step.
 -/
 
@@ -37,8 +41,9 @@ public section
 open Filter Metric Set
 open scoped Topology
 
-/-- **Cauchy’s estimate on an open disc.** If `f` is holomorphic on `ball c R` with `R > 0` and
-`‖f z‖ ≤ C` throughout that disc, then `‖iteratedDeriv n f c‖ ≤ n.factorial * C / R ^ n`. -/
+/-- *Cauchy’s estimate on an open disc.* If {lean}`f` is holomorphic on {lean}`ball c R` with
+$`R > 0` and $`\|f z\| \le C` throughout that disc, then
+{lean}`‖iteratedDeriv n f c‖ ≤ n.factorial * C / R ^ n`. -/
 theorem DifferentiableOn.norm_iteratedDeriv_le_of_forall_mem_ball_norm_le
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F]
     {f : ℂ → F} {c : ℂ} {R C : ℝ} (hf : DifferentiableOn ℂ f (ball c R)) (hR : 0 < R)
@@ -56,9 +61,9 @@ theorem DifferentiableOn.norm_iteratedDeriv_le_of_forall_mem_ball_norm_le
   exact (le_div_iff₀ (pow_pos hr.1 n)).mp
     (Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le n hr.1 hd hbound)
 
-/-- **Cauchy's estimate for Taylor coefficients on an open disc.** For a holomorphic map into
+/-- *Cauchy's estimate for Taylor coefficients on an open disc.* For a holomorphic map into
 a complex Banach space, the iterated divided differences at the centre are bounded by
-`M / R ^ n` when `M` bounds the function on the open disc of radius `R > 0`. -/
+$`M / R^n` when {lean}`M` bounds the function on the open disc of radius $`R > 0`. -/
 theorem DifferentiableOn.norm_iterate_dslope_le_of_forall_mem_ball_norm_le
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
     {f : ℂ → E} {c : ℂ} {R M : ℝ} (hf : DifferentiableOn ℂ f (ball c R)) (hR : 0 < R)
@@ -71,9 +76,9 @@ theorem DifferentiableOn.norm_iterate_dslope_le_of_forall_mem_ball_norm_le
   rw [hp.iterate_dslope_apply_eq_coeff]
   exact le_of_mul_le_mul_left hle (by positivity)
 
-/-- For a holomorphic function into a complete normed algebra bounded by `M` on an open disc of
-radius `R > 0`, the `n`-th coefficient of its Taylor series at the centre is bounded by
-`M / R ^ n`. -/
+/-- For a holomorphic function into a complete normed algebra bounded by {lean}`M` on an open disc
+of radius $`R > 0`, the {lean}`n`-th coefficient of its Taylor series at the centre is bounded by
+$`M / R^n`. -/
 theorem DifferentiableOn.norm_coeff_taylorSeries_le_of_forall_mem_ball_norm_le
     {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
     {f : ℂ → A} {c : ℂ} {R M : ℝ} (hf : DifferentiableOn ℂ f (ball c R)) (hR : 0 < R)
@@ -82,8 +87,8 @@ theorem DifferentiableOn.norm_coeff_taylorSeries_le_of_forall_mem_ball_norm_le
   rw [TauCeti.coeff_taylorSeries]
   exact hf.norm_iterate_dslope_le_of_forall_mem_ball_norm_le hR hM n
 
-/-- The norm of the `k`-th Taylor coefficient at the centre of a holomorphic disc is bounded by
-`M / r ^ k` at every strictly smaller positive radius `r`, with one `M` for all `k`. -/
+/-- The norm of the $`k`-th Taylor coefficient at the centre of a holomorphic disc is bounded by
+$`M / r^k` at every strictly smaller positive radius {lean}`r`, with one $`M` for all $`k`. -/
 theorem DifferentiableOn.exists_norm_iteratedDeriv_div_factorial_le
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
     {f : ℂ → E} {z : ℂ} {r R : ℝ} (hf : DifferentiableOn ℂ f (ball z R))
@@ -100,9 +105,10 @@ theorem DifferentiableOn.exists_norm_iteratedDeriv_div_factorial_le
 
 namespace TauCeti
 
-/-- **Uniform Cauchy estimates on concentric balls.** For `r < R` and every order `k` there is a
-constant `C`, depending only on `k`, `r` and `R`, such that every holomorphic map on `ball c R`
-bounded there by `M` has `k`-th derivative at most `C * M` on `closedBall c r`. -/
+/-- *Uniform Cauchy estimates on concentric balls.* For $`r < R` and every order {lean}`k` there is
+a constant $`C`, depending only on {lean}`k`, {lean}`r` and {lean}`R`, such that every holomorphic
+map on {lean}`ball c R` bounded there by $`M` has {lean}`k`-th derivative at most $`C \cdot M` on
+{lean}`closedBall c r`. -/
 theorem exists_norm_iteratedFDeriv_le_of_analyticOnNhd_ball
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     [NormedAddCommGroup F] [NormedSpace ℂ F]

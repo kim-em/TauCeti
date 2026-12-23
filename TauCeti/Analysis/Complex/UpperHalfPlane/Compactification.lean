@@ -8,10 +8,12 @@ module
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Topology
 public import TauCeti.Topology.Compactification.OnePoint.Nhds
 
+set_option doc.verso true
+
 /-!
 # The closed upper half-plane in the Riemann sphere
 
-The closure of the open upper half-plane in `OnePoint ℂ` consists of the finite closed
+The closure of the open upper half-plane in {lean}`OnePoint ℂ` consists of the finite closed
 upper half-plane together with infinity. Its approach filter at infinity is the usual
 cobounded filter restricted to the upper half-plane. These descriptions allow analytic
 boundary limits in the plane to be assembled into continuous sphere-valued extensions.

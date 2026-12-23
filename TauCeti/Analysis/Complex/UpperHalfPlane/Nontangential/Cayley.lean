@@ -7,24 +7,27 @@ module
 
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Nontangential.Limit
 import TauCeti.Analysis.Complex.UpperHalfPlane.Cayley
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radii of the disc and nontangential approach
 
-The inverse Cayley transform `w ↦ i (1 + w) / (1 - w)` carries the radius of the unit disc ending at
-`ζ = (x - i) / (x + i)` to a curve tending to `x ∈ ℝ` inside every cone at `x`
-(`TauCeti.tendsto_I_mul_one_add_div_one_sub_nontangentialFilter`). So radial limits of a function
-transported from the upper half-plane to the disc are nontangential limits of the original
-function.
+The inverse Cayley transform $`w \mapsto i (1 + w) / (1 - w)` carries the radius of the unit disc
+ending at $`\zeta = (x - i) / (x + i)` to a curve tending to $`x \in \mathbb{R}` inside every cone
+at $`x` ({forward}`TauCeti.tendsto_I_mul_one_add_div_one_sub_nontangentialFilter`). So radial limits
+of a function transported from the upper half-plane to the disc are nontangential limits of the
+original function.
 
 ## Main results
 
-* `TauCeti.tendsto_I_mul_one_add_div_one_sub_nontangentialFilter`: radii of the disc end
+* {forward}`TauCeti.tendsto_I_mul_one_add_div_one_sub_nontangentialFilter`: radii of the disc end
   nontangentially under the inverse Cayley transform.
 
 ## References
 
-* J. B. Garnett, *Bounded Analytic Functions*, revised 1st ed., Springer (2007), Chapter II.
+* J. B. Garnett, _Bounded Analytic Functions_, revised 1st ed., Springer (2007), Chapter II.
 -/
 
 public section
@@ -35,10 +38,11 @@ open Complex Filter Metric Set Topology
 
 namespace TauCeti
 
-/-- **Radii of the disc end nontangentially.** The inverse Cayley transform `w ↦ i (1 + w)/(1 - w)`
-maps the radius `r ↦ r ζ` of the unit disc ending at `ζ = (x - i) / (x + i)` to a curve tending to
-`x` inside the cone of any aperture `α > 0` at `x`: along it
-`|Re z - x| = |x| (1 - r)/(1 + r) Im z`. -/
+/-- *Radii of the disc end nontangentially.* The inverse Cayley transform
+$`w \mapsto i (1 + w)/(1 - w)` maps the radius $`r \mapsto r \zeta` of the unit disc ending at
+$`\zeta = (x - i) / (x + i)` to a curve tending to {lean}`x` inside the cone of any aperture
+$`\alpha > 0` at {lean}`x`: along it
+$`|\operatorname{Re} z - x| = |x| \frac{1 - r}{1 + r} \operatorname{Im} z`. -/
 theorem tendsto_I_mul_one_add_div_one_sub_nontangentialFilter (x : ℝ) {α : ℝ} (hα : 0 < α) :
     Tendsto (fun r : ℝ ↦ I * (1 + r * (((x : ℂ) - I) / ((x : ℂ) + I))) /
         (1 - r * (((x : ℂ) - I) / ((x : ℂ) + I))))

@@ -12,26 +12,34 @@ import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.MeasureTheory.Function.LpSeminorm.Monotonicity
 import Mathlib.MeasureTheory.Function.LpSeminorm.SMul
 import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear operations and bounded multipliers on Hardy spaces of the upper half-plane
 
-`H^p(ℂ₊)` (`TauCeti.MemUpperHalfPlaneHardy`) is stable under scalar multiplication, negation,
-addition and subtraction (for every `p`, by the quasi-triangle inequality with Mathlib's constant
-`ENNReal.LpAddConst p`), and under multiplication by bounded holomorphic functions.
+$`H^p(\mathbb{C}_+)` ({name}`TauCeti.MemUpperHalfPlaneHardy`) is stable under scalar multiplication,
+negation, addition and subtraction (for every $`p`, by the quasi-triangle inequality with Mathlib's
+constant {forward_lean}`ENNReal.LpAddConst p`), and under multiplication by bounded holomorphic
+functions.
 
 ## Main results
 
-* `TauCeti.upperHalfPlaneHardyNorm_const_smul`: `‖c F‖_p = |c| ‖F‖_p`.
-* `TauCeti.upperHalfPlaneHardyNorm_neg`: `‖-F‖_p = ‖F‖_p`.
-* `TauCeti.upperHalfPlaneHardyNorm_add_le`, `TauCeti.upperHalfPlaneHardyNorm_sub_le`: the triangle
-  inequality `‖F ± G‖_p ≤ ‖F‖_p + ‖G‖_p` for `1 ≤ p`.
-* `TauCeti.upperHalfPlaneHardyNorm_add_le'`, `TauCeti.upperHalfPlaneHardyNorm_sub_le'`: the
-  quasi-triangle inequality `‖F ± G‖_p ≤ ENNReal.LpAddConst p * (‖F‖_p + ‖G‖_p)` for every `p`.
-* `TauCeti.upperHalfPlaneHardyNorm_mul_le`: **bounded multipliers**, `‖G F‖_p ≤ C ‖F‖_p` when
-  `G` and `F` are continuous on `ℂ₊` and `|G| ≤ C` there.
-* `TauCeti.MemUpperHalfPlaneHardy.bdd_mul`: `G F ∈ H^p(ℂ₊)` for `F ∈ H^p(ℂ₊)` and `G`
-  holomorphic and bounded on `ℂ₊`.
+* {forward}`TauCeti.upperHalfPlaneHardyNorm_const_smul`: $`\|c F\|_p = |c| \|F\|_p`.
+* {forward}`TauCeti.upperHalfPlaneHardyNorm_neg`: $`\|-F\|_p = \|F\|_p`.
+* {forward}`TauCeti.upperHalfPlaneHardyNorm_add_le`,
+  {forward}`TauCeti.upperHalfPlaneHardyNorm_sub_le`: the triangle inequality
+  $`\|F \pm G\|_p \le \|F\|_p + \|G\|_p` for $`1 \le p`.
+* {forward}`TauCeti.upperHalfPlaneHardyNorm_add_le'`,
+  {forward}`TauCeti.upperHalfPlaneHardyNorm_sub_le'`: the quasi-triangle inequality
+  $`\|F \pm G\|_p \le C_p (\|F\|_p + \|G\|_p)` with $`C_p` = {name}`ENNReal.LpAddConst` $`p` for
+  every $`p`.
+* {forward}`TauCeti.upperHalfPlaneHardyNorm_mul_le`: *bounded multipliers*,
+  $`\|G F\|_p \le C \|F\|_p` when $`G` and $`F` are continuous on $`\mathbb{C}_+` and $`|G| \le C`
+  there.
+* {forward}`TauCeti.MemUpperHalfPlaneHardy.bdd_mul`: $`G F \in H^p(\mathbb{C}_+)` for
+  $`F \in H^p(\mathbb{C}_+)` and $`G` holomorphic and bounded on $`\mathbb{C}_+`.
 -/
 
 public section
@@ -46,28 +54,30 @@ namespace TauCeti
 
 variable {p : ℝ≥0∞} {F G : ℂ → ℂ}
 
-/-- The Hardy norm is homogeneous: `‖c F‖_p = |c| ‖F‖_p`. -/
+/-- The Hardy norm is homogeneous: $`\|c F\|_p = |c| \|F\|_p`. -/
 theorem upperHalfPlaneHardyNorm_const_smul (c : ℂ) (F : ℂ → ℂ) :
     upperHalfPlaneHardyNorm p (c • F) = ‖c‖ₑ * upperHalfPlaneHardyNorm p F := by
   simp_rw [upperHalfPlaneHardyNorm_def, ENNReal.mul_iSup]
   refine iSup_congr fun y ↦ iSup_congr fun _ ↦ ?_
   exact eLpNorm_const_smul c (fun x : ℝ ↦ F (x + y * I)) p volume
 
-/-- The Hardy norm is invariant under negation: `‖-F‖_p = ‖F‖_p`. -/
+/-- The Hardy norm is invariant under negation: $`\|-F\|_p = \|F\|_p`. -/
 @[simp]
 theorem upperHalfPlaneHardyNorm_neg (F : ℂ → ℂ) :
     upperHalfPlaneHardyNorm p (-F) = upperHalfPlaneHardyNorm p F := by
   simp_rw [upperHalfPlaneHardyNorm_def]
   exact iSup_congr fun y ↦ iSup_congr fun _ ↦ eLpNorm_neg (fun x : ℝ ↦ F (x + y * I)) p volume
 
-/-- **The triangle inequality for the Hardy norm**: `‖F + G‖_p ≤ ‖F‖_p + ‖G‖_p` for `1 ≤ p`. -/
+/-- *The triangle inequality for the Hardy norm*: $`\|F + G\|_p \le \|F\|_p + \|G\|_p` for
+$`1 \le p`. -/
 theorem upperHalfPlaneHardyNorm_add_le (hp : 1 ≤ p) (F G : ℂ → ℂ) :
     upperHalfPlaneHardyNorm p (F + G) ≤ upperHalfPlaneHardyNorm p F + upperHalfPlaneHardyNorm p G :=
   upperHalfPlaneHardyNorm_le_iff.2 fun _ hy ↦ (eLpNorm_add_le hp).trans
     (add_le_add (eLpNorm_le_upperHalfPlaneHardyNorm p hy) (eLpNorm_le_upperHalfPlaneHardyNorm p hy))
 
-/-- **The quasi-triangle inequality for the Hardy norm**: for every `p`,
-`‖F + G‖_p ≤ ENNReal.LpAddConst p * (‖F‖_p + ‖G‖_p)`, where the constant is `1` for `1 ≤ p`. -/
+/-- *The quasi-triangle inequality for the Hardy norm*: for every {lean}`p`,
+$`\|F + G\|_p \le C_p (\|F\|_p + \|G\|_p)` with $`C_p` = {lean}`ENNReal.LpAddConst p`, where the
+constant is $`1` for $`1 \le p`. -/
 theorem upperHalfPlaneHardyNorm_add_le' (p : ℝ≥0∞) (F G : ℂ → ℂ) :
     upperHalfPlaneHardyNorm p (F + G) ≤
       ENNReal.LpAddConst p * (upperHalfPlaneHardyNorm p F + upperHalfPlaneHardyNorm p G) :=
@@ -75,24 +85,24 @@ theorem upperHalfPlaneHardyNorm_add_le' (p : ℝ≥0∞) (F G : ℂ → ℂ) :
     (add_le_add (eLpNorm_le_upperHalfPlaneHardyNorm p hy) (eLpNorm_le_upperHalfPlaneHardyNorm p hy))
     _
 
-/-- The triangle inequality for the Hardy norm of a difference: `‖F - G‖_p ≤ ‖F‖_p + ‖G‖_p` for
-`1 ≤ p`. -/
+/-- The triangle inequality for the Hardy norm of a difference: $`\|F - G\|_p \le \|F\|_p + \|G\|_p`
+for $`1 \le p`. -/
 theorem upperHalfPlaneHardyNorm_sub_le (hp : 1 ≤ p) (F G : ℂ → ℂ) :
     upperHalfPlaneHardyNorm p (F - G) ≤
       upperHalfPlaneHardyNorm p F + upperHalfPlaneHardyNorm p G := by
   simpa only [sub_eq_add_neg, upperHalfPlaneHardyNorm_neg] using
     upperHalfPlaneHardyNorm_add_le hp F (-G)
 
-/-- The quasi-triangle inequality for the Hardy norm of a difference: for every `p`,
-`‖F - G‖_p ≤ ENNReal.LpAddConst p * (‖F‖_p + ‖G‖_p)`. -/
+/-- The quasi-triangle inequality for the Hardy norm of a difference: for every {lean}`p`,
+$`\|F - G\|_p \le C_p (\|F\|_p + \|G\|_p)` with $`C_p` = {lean}`ENNReal.LpAddConst p`. -/
 theorem upperHalfPlaneHardyNorm_sub_le' (p : ℝ≥0∞) (F G : ℂ → ℂ) :
     upperHalfPlaneHardyNorm p (F - G) ≤
       ENNReal.LpAddConst p * (upperHalfPlaneHardyNorm p F + upperHalfPlaneHardyNorm p G) := by
   simpa only [sub_eq_add_neg, upperHalfPlaneHardyNorm_neg] using
     upperHalfPlaneHardyNorm_add_le' p F (-G)
 
-/-- **Bounded multipliers**: if `G` and `F` are continuous on the upper half-plane and `|G| ≤ C`
-there, then `‖G F‖_p ≤ C ‖F‖_p`. -/
+/-- *Bounded multipliers*: if {lean}`G` and {lean}`F` are continuous on the upper half-plane and
+$`|G| \le C` there, then $`\|G F\|_p \le C \|F\|_p`. -/
 theorem upperHalfPlaneHardyNorm_mul_le (hG : ContinuousOn G upperHalfPlaneSet)
     (hF : ContinuousOn F upperHalfPlaneSet) {C : ℝ≥0}
     (hGC : ∀ z ∈ upperHalfPlaneSet, ‖G z‖ ≤ C) :
@@ -110,14 +120,14 @@ theorem upperHalfPlaneHardyNorm_mul_le (hG : ContinuousOn G upperHalfPlaneSet)
     (Eventually.of_forall hle) p).trans
     (mul_le_mul_right (eLpNorm_le_upperHalfPlaneHardyNorm p hy) _)
 
-/-- A constant multiple of a function in `H^p(ℂ₊)` is in `H^p(ℂ₊)`. -/
+/-- A constant multiple of a function in $`H^p(\mathbb{C}_+)` is in $`H^p(\mathbb{C}_+)`. -/
 theorem MemUpperHalfPlaneHardy.const_smul (hF : MemUpperHalfPlaneHardy p F) (c : ℂ) :
     MemUpperHalfPlaneHardy p (c • F) :=
   (memUpperHalfPlaneHardy_iff _ _).2 ⟨hF.differentiableOn.const_smul c, by
     rw [upperHalfPlaneHardyNorm_const_smul]
     exact ENNReal.mul_lt_top eNorm_lt_top hF.upperHalfPlaneHardyNorm_lt_top⟩
 
-/-- `H^p(ℂ₊)` is closed under addition. -/
+/-- $`H^p(\mathbb{C}_+)` is closed under addition. -/
 theorem MemUpperHalfPlaneHardy.add (hF : MemUpperHalfPlaneHardy p F)
     (hG : MemUpperHalfPlaneHardy p G) : MemUpperHalfPlaneHardy p (F + G) :=
   (memUpperHalfPlaneHardy_iff _ _).2 ⟨hF.differentiableOn.add hG.differentiableOn,
@@ -125,20 +135,20 @@ theorem MemUpperHalfPlaneHardy.add (hF : MemUpperHalfPlaneHardy p F)
       (ENNReal.LpAddConst_lt_top p)
       (ENNReal.add_lt_top.2 ⟨hF.upperHalfPlaneHardyNorm_lt_top, hG.upperHalfPlaneHardyNorm_lt_top⟩)⟩
 
-/-- The negative of a function in `H^p(ℂ₊)` is in `H^p(ℂ₊)`. -/
+/-- The negative of a function in $`H^p(\mathbb{C}_+)` is in $`H^p(\mathbb{C}_+)`. -/
 theorem MemUpperHalfPlaneHardy.neg (hF : MemUpperHalfPlaneHardy p F) :
     MemUpperHalfPlaneHardy p (-F) :=
   (memUpperHalfPlaneHardy_iff _ _).2 ⟨hF.differentiableOn.neg, by
     rw [upperHalfPlaneHardyNorm_neg]
     exact hF.upperHalfPlaneHardyNorm_lt_top⟩
 
-/-- `H^p(ℂ₊)` is closed under subtraction. -/
+/-- $`H^p(\mathbb{C}_+)` is closed under subtraction. -/
 theorem MemUpperHalfPlaneHardy.sub (hF : MemUpperHalfPlaneHardy p F)
     (hG : MemUpperHalfPlaneHardy p G) : MemUpperHalfPlaneHardy p (F - G) := by
   simpa only [sub_eq_add_neg] using hF.add hG.neg
 
-/-- **Bounded multipliers**: the product of a function in `H^p(ℂ₊)` with a function holomorphic
-and bounded on the upper half-plane is in `H^p(ℂ₊)`. -/
+/-- *Bounded multipliers*: the product of a function in $`H^p(\mathbb{C}_+)` with a function
+holomorphic and bounded on the upper half-plane is in $`H^p(\mathbb{C}_+)`. -/
 theorem MemUpperHalfPlaneHardy.bdd_mul (hF : MemUpperHalfPlaneHardy p F)
     (hG : DifferentiableOn ℂ G upperHalfPlaneSet) {C : ℝ≥0}
     (hGC : ∀ z ∈ upperHalfPlaneSet, ‖G z‖ ≤ C) : MemUpperHalfPlaneHardy p (G * F) :=

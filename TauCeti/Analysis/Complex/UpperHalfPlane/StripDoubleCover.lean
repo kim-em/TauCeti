@@ -13,46 +13,50 @@ public import Mathlib.Data.Set.Card
 import Mathlib.Algebra.QuadraticDiscriminant
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import Mathlib.Analysis.Complex.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A branched double cover of the strip by the upper half-plane
 
-Let `p`, `q` and `r` be real numbers with `q` strictly between `p` and `r`, that is
-`0 < (q - p) * (r - q)`. The rational function `G w = (w - p) * (w - r) / (w - q)` is real on the
-real line, has zeros at `p` and `r` and poles at `q` and `∞`, and maps the upper half-plane into
-itself, because
-`(G w).im = w.im * (1 + (q - p) * (r - q) / normSq (w - q))`
-(`TauCeti.im_sub_mul_sub_div_sub`). So `Λ w = log (G w) / π` maps the upper half-plane
+Let $`p`, $`q` and $`r` be real numbers with $`q` strictly between $`p` and $`r`, that is
+$`0 < (q - p) \cdot (r - q)`. The rational function $`G(w) = (w - p) \cdot (w - r) / (w - q)` is
+real on the real line, has zeros at $`p` and $`r` and poles at $`q` and $`\infty`, and maps the
+upper half-plane into itself, because `(G w).im = w.im * (1 + (q - p) * (r - q) / normSq (w - q))`
+({forward}`TauCeti.im_sub_mul_sub_div_sub`). So `Λ w = log (G w) / π` maps the upper half-plane
 holomorphically into the strip `0 < z.im < 1`, and:
 
-* `Λ` is continuous on the closed upper half-plane with `p`, `q` and `r` removed, and maps the
-  real points other than `p`, `q` and `r` to the two boundary lines of the strip, according to the
-  sign of `G` (`TauCeti.im_log_sub_mul_sub_div_sub_div_pi_ofReal`);
-* `re (Λ w)` tends to `-∞` as `w` tends to `p` or to `r`, and to `+∞` as `w` tends to `q` or to
-  infinity;
-* every point `ζ` of the strip has exactly two preimages in the upper half-plane, except the image
-  of `b = q + √((q - p) * (r - q)) * I`, which has exactly one
-  (`TauCeti.ncard_inter_preimage_log_sub_mul_sub_div_sub_div_pi`). The preimages of `ζ` are the
-  two roots of the quadratic `(w - p) * (w - r) = exp (π ζ) * (w - q)`; both lie in the upper
-  half-plane, and they coincide exactly at the critical point `b` of `G`;
-* every point `ζ` of a boundary line of the strip has exactly two preimages in the closed upper
-  half-plane with `p`, `q` and `r` removed
-  (`TauCeti.exists_inter_preimage_log_sub_mul_sub_div_sub_div_pi_eq_pair`). They are the two real
-  roots of the same quadratic, now with `exp (π ζ)` real, one on the side of `p` and one on the side
-  of `r`: for `exp (π ζ) > 0`, with `p < q < r`, they lie in `(p, q)` and `(r, ∞)`, and for
-  `exp (π ζ) < 0` in `(-∞, p)` and `(q, r)`.
+* $`\Lambda` is continuous on the closed upper half-plane with $`p`, $`q` and $`r` removed, and maps
+  the real points other than $`p`, $`q` and $`r` to the two boundary lines of the strip, according
+  to the sign of $`G` ({forward}`TauCeti.im_log_sub_mul_sub_div_sub_div_pi_ofReal`);
+* `re (Λ w)` tends to $`-\infty` as $`w` tends to $`p` or to $`r`, and to $`+\infty` as $`w` tends
+  to $`q` or to infinity;
+* every point $`\zeta` of the strip has exactly two preimages in the upper half-plane, except the
+  image of {forward_lean}`b = q + √((q - p) * (r - q)) * I`, which has exactly one
+  ({forward}`TauCeti.ncard_inter_preimage_log_sub_mul_sub_div_sub_div_pi`). The preimages of
+  $`\zeta` are the two roots of the quadratic
+  $`(w - p) \cdot (w - r) = \exp(\pi(\zeta)) \cdot (w - q)`; both lie in the upper half-plane, and
+  they coincide exactly at the critical point $`b` of $`G`;
+* every point $`\zeta` of a boundary line of the strip has exactly two preimages in the closed upper
+  half-plane with $`p`, $`q` and $`r` removed
+  ({forward}`TauCeti.exists_inter_preimage_log_sub_mul_sub_div_sub_div_pi_eq_pair`). They are the
+  two real roots of the same quadratic, now with $`\exp(\pi(\zeta))` real, one on the side of $`p`
+  and one on the side of $`r`: for $`\exp(\pi(\zeta)) > 0`, with $`p < q < r`, they lie in $`(p, q)`
+  and $`(r, \infty)`, and for $`\exp(\pi(\zeta)) < 0` in $`(-\infty, p)` and $`(q, r)`.
 
-So `Λ` is a branched double cover of the strip by the upper half-plane, with one branch point. It
-is the upper half-plane model of the holomorphic strips of Heegaard Floer homology whose domain
-is a rectangle: the boundary of the half-plane, cut at `p`, `q`, `r` and `∞`, consists of four
-arcs mapped alternately to the two boundary lines of the strip, with the two corners `p` and `r`
-at the negative end and the two corners `q` and `∞` at the positive end.
+So $`\Lambda` is a branched double cover of the strip by the upper half-plane, with one branch
+point. It is the upper half-plane model of the holomorphic strips of Heegaard Floer homology whose
+domain is a rectangle: the boundary of the half-plane, cut at $`p`, $`q`, $`r` and $`\infty`,
+consists of four arcs mapped alternately to the two boundary lines of the strip, with the two
+corners $`p` and $`r` at the negative end and the two corners $`q` and $`\infty` at the positive
+end.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
   three-manifolds*, Ann. of Math. 159 (2004), 1027--1158.
-* R. Lipshitz, *A cylindrical reformulation of Heegaard Floer homology*, Geom. Topol. 10 (2006),
+* R. Lipshitz, _A cylindrical reformulation of Heegaard Floer homology_, Geom. Topol. 10 (2006),
   955--1097.
 -/
 
@@ -64,9 +68,10 @@ open scoped Real
 
 namespace TauCeti
 
-/-- The imaginary part of `(w - p) * (w - r) / (w - q)` for real `p`, `q`, `r` and `w ≠ q`. When
-`q` lies between `p` and `r` the factor `1 + (q - p) * (r - q) / normSq (w - q)` is positive, so
-the map preserves the upper and the lower half-plane. -/
+/-- The imaginary part of $`(w - p) \cdot (w - r) / (w - q)` for real {lean}`p`, {lean}`q`,
+{lean}`r` and $`w \ne q`. When {lean}`q` lies between {lean}`p` and {lean}`r` the factor
+{lean}`1 + (q - p) * (r - q) / normSq (w - q)` is positive, so the map preserves the upper and the
+lower half-plane. -/
 theorem im_sub_mul_sub_div_sub (p q r : ℝ) {w : ℂ} (hw : w ≠ q) :
     ((w - p) * (w - r) / (w - q)).im = w.im * (1 + (q - p) * (r - q) / normSq (w - q)) := by
   have hw' : w - q ≠ 0 := sub_ne_zero.mpr hw
@@ -78,31 +83,33 @@ theorem im_sub_mul_sub_div_sub (p q r : ℝ) {w : ℂ} (hw : w ≠ q) :
   simp only [key, add_im, sub_im, div_im, ofReal_re, ofReal_im]
   ring
 
-/-- For `q` strictly between `p` and `r`, the factor in `TauCeti.im_sub_mul_sub_div_sub` is
-positive. -/
+/-- For {lean}`q` strictly between {lean}`p` and {lean}`r`, the factor in
+{name}`TauCeti.im_sub_mul_sub_div_sub` is positive. -/
 private theorem one_add_div_normSq_pos {p q r : ℝ} (hq : 0 < (q - p) * (r - q)) (w : ℂ) :
     0 < 1 + (q - p) * (r - q) / normSq (w - q) :=
   add_pos_of_pos_of_nonneg one_pos (div_nonneg hq.le (normSq_nonneg _))
 
-/-- The function `(w - p) * (w - r) / (w - q)` is nonzero away from `p`, `q` and `r`. -/
+/-- The function $`(w - p) \cdot (w - r) / (w - q)` is nonzero away from {lean}`p`, {lean}`q` and
+{lean}`r`. -/
 private theorem sub_mul_sub_div_sub_ne_zero {p q r : ℝ} {w : ℂ} (hp : w ≠ p) (hq : w ≠ q)
     (hr : w ≠ r) : (w - p) * (w - r) / (w - q) ≠ 0 :=
   div_ne_zero (mul_ne_zero (sub_ne_zero.mpr hp) (sub_ne_zero.mpr hr)) (sub_ne_zero.mpr hq)
 
-/-- The function `(w - p) * (w - r) / (w - q)` is continuous away from the pole `q`. -/
+/-- The function $`(w - p) \cdot (w - r) / (w - q)` is continuous away from the pole {lean}`q`. -/
 private theorem continuousAt_sub_mul_sub_div_sub (p r : ℝ) {q : ℝ} {w : ℂ} (hq : w ≠ q) :
     ContinuousAt (fun w : ℂ => (w - p) * (w - r) / (w - q)) w := by
   fun_prop (disch := exact sub_ne_zero.mpr hq)
 
-/-- For `q` strictly between `p` and `r`, the map `w ↦ (w - p) * (w - r) / (w - q)` sends a point
-`w ≠ q` to the upper half-plane exactly when `w` lies in the upper half-plane. -/
+/-- For {lean}`q` strictly between {lean}`p` and {lean}`r`, the map
+$`w \mapsto (w - p) \cdot (w - r) / (w - q)` sends a point $`w \ne q` to the upper half-plane
+exactly when {lean}`w` lies in the upper half-plane. -/
 theorem im_sub_mul_sub_div_sub_pos_iff {p q r : ℝ} (hq : 0 < (q - p) * (r - q)) {w : ℂ}
     (hw : w ≠ q) : 0 < ((w - p) * (w - r) / (w - q)).im ↔ 0 < w.im := by
   rw [im_sub_mul_sub_div_sub p q r hw]
   exact mul_pos_iff_of_pos_right (one_add_div_normSq_pos hq w)
 
-/-- The map `w ↦ log ((w - p) * (w - r) / (w - q)) / π` sends the upper half-plane into the strip
-`0 < z.im < 1` when `q` lies strictly between `p` and `r`. -/
+/-- The map $`w \mapsto \log ((w - p) \cdot (w - r) / (w - q)) / \pi` sends the upper half-plane
+into the strip `0 < z.im < 1` when {lean}`q` lies strictly between {lean}`p` and {lean}`r`. -/
 theorem mapsTo_log_sub_mul_sub_div_sub_div_pi {p q r : ℝ} (hq : 0 < (q - p) * (r - q)) :
     MapsTo (fun w : ℂ => log ((w - p) * (w - r) / (w - q)) / π) upperHalfPlaneSet
       {z : ℂ | z.im ∈ Ioo 0 1} := by
@@ -113,8 +120,8 @@ theorem mapsTo_log_sub_mul_sub_div_sub_div_pi {p q r : ℝ} (hq : 0 < (q - p) * 
   simp only [mem_ofPred_eq, mem_Ioo, div_ofReal_im] at this ⊢
   exact ⟨div_pos this.1 Real.pi_pos, (div_lt_one Real.pi_pos).mpr this.2⟩
 
-/-- The map `w ↦ log ((w - p) * (w - r) / (w - q)) / π` is holomorphic on the upper half-plane
-when `q` lies strictly between `p` and `r`. -/
+/-- The map $`w \mapsto \log ((w - p) \cdot (w - r) / (w - q)) / \pi` is holomorphic on the upper
+half-plane when {lean}`q` lies strictly between {lean}`p` and {lean}`r`. -/
 theorem differentiableOn_log_sub_mul_sub_div_sub_div_pi {p q r : ℝ}
     (hq : 0 < (q - p) * (r - q)) :
     DifferentiableOn ℂ (fun w : ℂ => log ((w - p) * (w - r) / (w - q)) / π)
@@ -126,9 +133,10 @@ theorem differentiableOn_log_sub_mul_sub_div_sub_div_pi {p q r : ℝ}
     fun_prop (disch := exact hwq)
   exact ((hd.clog (mem_slitPlane_iff.mpr (.inr hG.ne'))).div_const _).differentiableWithinAt
 
-/-- The map `w ↦ log ((w - p) * (w - r) / (w - q)) / π` is continuous on the closed upper
-half-plane with the three points `p`, `q` and `r` removed, when `q` lies strictly between `p` and
-`r`. On the real line the principal logarithm is approached from above. -/
+/-- The map $`w \mapsto \log ((w - p) \cdot (w - r) / (w - q)) / \pi` is continuous on the closed
+upper half-plane with the three points {lean}`p`, {lean}`q` and {lean}`r` removed, when {lean}`q`
+lies strictly between {lean}`p` and {lean}`r`. On the real line the principal logarithm is
+approached from above. -/
 theorem continuousOn_log_sub_mul_sub_div_sub_div_pi {p q r : ℝ} (hq : 0 < (q - p) * (r - q)) :
     ContinuousOn (fun w : ℂ => log ((w - p) * (w - r) / (w - q)) / π)
       ({w : ℂ | 0 ≤ w.im} \ {(p : ℂ), (q : ℂ), (r : ℂ)}) := by
@@ -147,9 +155,10 @@ theorem continuousOn_log_sub_mul_sub_div_sub_div_pi {p q r : ℝ} (hq : 0 < (q -
   exact ((continuousOn_log_im_nonneg_ne_zero _ (hmaps hw)).comp (x := w)
     (continuousAt_sub_mul_sub_div_sub p r hwq).continuousWithinAt hmaps).div_const _
 
-/-- At a real point `t`, the imaginary part of `log ((t - p) * (t - r) / (t - q)) / π` is `1` where
-`(t - p) * (t - r) / (t - q)` is negative and `0` elsewhere. Away from `p`, `q` and `r` this says
-which boundary line of the strip the point `t` is sent to. -/
+/-- At a real point {lean}`t`, the imaginary part of {lean}`log ((t - p) * (t - r) / (t - q)) / π`
+is $`1` where $`(t - p) \cdot (t - r) / (t - q)` is negative and $`0` elsewhere. Away from
+{lean}`p`, {lean}`q` and {lean}`r` this says which boundary line of the strip the point {lean}`t` is
+sent to. -/
 theorem im_log_sub_mul_sub_div_sub_div_pi_ofReal (p q r t : ℝ) :
     (log (((t : ℂ) - p) * ((t : ℂ) - r) / ((t : ℂ) - q)) / π).im =
       if (t - p) * (t - r) / (t - q) < 0 then 1 else 0 := by
@@ -162,10 +171,10 @@ theorem im_log_sub_mul_sub_div_sub_div_pi_ofReal (p q r t : ℝ) :
   · rw [arg_ofReal_of_neg hneg, div_self Real.pi_ne_zero]
   · rw [arg_ofReal_of_nonneg (not_lt.mp hneg), zero_div]
 
-/-- The map `w ↦ log ((w - p) * (w - r) / (w - q)) / π` sends the real line to the two boundary
-lines of the strip: away from `p`, `q` and `r`, to the line `z.im = 0` where
-`(w - p) * (w - r) / (w - q)` is positive, and to the line `z.im = 1` where it is negative
-(`TauCeti.im_log_sub_mul_sub_div_sub_div_pi_ofReal`). -/
+/-- The map $`w \mapsto \log ((w - p) \cdot (w - r) / (w - q)) / \pi` sends the real line to the two
+boundary lines of the strip: away from {lean}`p`, {lean}`q` and {lean}`r`, to the line `z.im = 0`
+where $`(w - p) \cdot (w - r) / (w - q)` is positive, and to the line `z.im = 1` where it is
+negative ({name}`TauCeti.im_log_sub_mul_sub_div_sub_div_pi_ofReal`). -/
 theorem mapsTo_log_sub_mul_sub_div_sub_div_pi_boundary (p q r : ℝ) :
     MapsTo (fun w : ℂ => log ((w - p) * (w - r) / (w - q)) / π) {w : ℂ | w.im = 0}
       {z : ℂ | z.im = 0 ∨ z.im = 1} := by
@@ -174,7 +183,8 @@ theorem mapsTo_log_sub_mul_sub_div_sub_div_pi_boundary (p q r : ℝ) :
   rw [mem_ofPred_eq, ← hwre, im_log_sub_mul_sub_div_sub_div_pi_ofReal]
   split_ifs <;> simp
 
-/-- Near any real point `a`, the function `(w - p) * (w - r) / (w - q)` is nonzero away from `a`. -/
+/-- Near any real point {lean}`a`, the function $`(w - p) \cdot (w - r) / (w - q)` is nonzero away
+from {lean}`a`. -/
 private theorem eventually_sub_mul_sub_div_sub_ne_zero (p q r a : ℝ) :
     ∀ᶠ w : ℂ in 𝓝[≠] (a : ℂ), (w - p) * (w - r) / (w - q) ≠ 0 := by
   have hne (s : ℝ) : ∀ᶠ w : ℂ in 𝓝[≠] (a : ℂ), w ≠ s := by
@@ -184,8 +194,8 @@ private theorem eventually_sub_mul_sub_div_sub_ne_zero (p q r a : ℝ) :
   filter_upwards [hne p, hne q, hne r] with w hp hq hr
   exact sub_mul_sub_div_sub_ne_zero hp hq hr
 
-/-- The real part of `w ↦ log ((w - p) * (w - r) / (w - q)) / π` tends to `-∞` at each of the
-zeros `p` and `r`, provided that zero is not the pole `q`. -/
+/-- The real part of $`w \mapsto \log ((w - p) \cdot (w - r) / (w - q)) / \pi` tends to $`-\infty`
+at each of the zeros {lean}`p` and {lean}`r`, provided that zero is not the pole {lean}`q`. -/
 theorem tendsto_log_sub_mul_sub_div_sub_div_pi_comap_re_atBot {p q r : ℝ} {a : ℝ}
     (ha : a = p ∨ a = r) (haq : a ≠ q) :
     Tendsto (fun w : ℂ => log ((w - p) * (w - r) / (w - q)) / π) (𝓝[≠] (a : ℂ))
@@ -201,8 +211,8 @@ theorem tendsto_log_sub_mul_sub_div_sub_div_pi_comap_re_atBot {p q r : ℝ} {a :
   simpa [comp_def, div_ofReal_re, log_re] using
     (Real.tendsto_log_nhdsGT_zero.comp hnorm).atBot_div_const Real.pi_pos
 
-/-- The real part of `w ↦ log ((w - p) * (w - r) / (w - q)) / π` tends to `+∞` at the pole `q`,
-provided `q` is neither of the zeros `p` and `r`. -/
+/-- The real part of $`w \mapsto \log ((w - p) \cdot (w - r) / (w - q)) / \pi` tends to $`+\infty`
+at the pole {lean}`q`, provided {lean}`q` is neither of the zeros {lean}`p` and {lean}`r`. -/
 theorem tendsto_log_sub_mul_sub_div_sub_div_pi_comap_re_atTop {p q r : ℝ} (hpq : p ≠ q)
     (hqr : q ≠ r) :
     Tendsto (fun w : ℂ => log ((w - p) * (w - r) / (w - q)) / π) (𝓝[≠] (q : ℂ))
@@ -225,7 +235,8 @@ theorem tendsto_log_sub_mul_sub_div_sub_div_pi_comap_re_atTop {p q r : ℝ} (hpq
   simpa [comp_def, div_ofReal_re, log_re] using
     (Real.tendsto_log_atTop.comp hnorm).atTop_div_const Real.pi_pos
 
-/-- The real part of `w ↦ log ((w - p) * (w - r) / (w - q)) / π` tends to `+∞` at infinity. -/
+/-- The real part of $`w \mapsto \log ((w - p) \cdot (w - r) / (w - q)) / \pi` tends to $`+\infty`
+at infinity. -/
 theorem tendsto_log_sub_mul_sub_div_sub_div_pi_cobounded_comap_re_atTop (p q r : ℝ) :
     Tendsto (fun w : ℂ => log ((w - p) * (w - r) / (w - q)) / π) (cobounded ℂ)
       (comap re atTop) := by
@@ -263,10 +274,10 @@ theorem tendsto_log_sub_mul_sub_div_sub_div_pi_cobounded_comap_re_atTop (p q r :
 
 /-! ### The fibres -/
 
-/-- For `ζ` in the strip, the preimage of `ζ` in the upper half-plane under
-`w ↦ log ((w - p) * (w - r) / (w - q)) / π` is the zero set of the quadratic
-`w * w - (p + r + exp (π ζ)) * w + (p * r + exp (π ζ) * q)`: both roots lie in the upper
-half-plane. -/
+/-- For {lean}`ζ` in the strip, the preimage of {lean}`ζ` in the upper half-plane under
+$`w \mapsto \log ((w - p) \cdot (w - r) / (w - q)) / \pi` is the zero set of the quadratic
+$`w \cdot w - (p + r + \exp(\pi(\zeta))) \cdot w + (p \cdot r + \exp(\pi(\zeta)) \cdot q)`: both
+roots lie in the upper half-plane. -/
 private theorem inter_preimage_log_sub_mul_sub_div_sub_div_pi {p q r : ℝ}
     (hq : 0 < (q - p) * (r - q)) {ζ : ℂ} (hζ : ζ ∈ {z : ℂ | z.im ∈ Ioo 0 1}) :
     upperHalfPlaneSet ∩ (fun w : ℂ => log ((w - p) * (w - r) / (w - q)) / π) ⁻¹' {ζ} =
@@ -305,9 +316,9 @@ private theorem inter_preimage_log_sub_mul_sub_div_sub_div_pi {p q r : ℝ}
     rw [hG, log_exp (by rw [im_ofReal_mul]; nlinarith [Real.pi_pos, hζ.1])
       (by rw [im_ofReal_mul]; nlinarith [Real.pi_pos, hζ.2]), mul_div_cancel_left₀ _ hπ]
 
-/-- A root `w₁` of the quadratic of `inter_preimage_log_sub_mul_sub_div_sub_div_pi` is a double
-root, `w₁ = (p + r + exp (π ζ)) - w₁`, exactly when `ζ` is the image of the branch point
-`q + √((q - p) * (r - q)) * I`. -/
+/-- A root {lean}`w₁` of the quadratic of {name}`inter_preimage_log_sub_mul_sub_div_sub_div_pi` is a
+double root, $`w_1 = (p + r + \exp(\pi(\zeta))) - w_1`, exactly when {lean}`ζ` is the image of the
+branch point {lean}`q + √((q - p) * (r - q)) * I`. -/
 private theorem eq_sub_iff_eq_log_branch {p q r : ℝ} (hq : 0 < (q - p) * (r - q)) {ζ : ℂ}
     (hζ : ζ ∈ {z : ℂ | z.im ∈ Ioo 0 1}) {w₁ : ℂ}
     (hw₁ : w₁ * w₁ - (p + r + cexp (π * ζ)) * w₁ + (p * r + cexp (π * ζ) * q) = 0) :
@@ -352,10 +363,10 @@ private theorem eq_sub_iff_eq_log_branch {p q r : ℝ} (hq : 0 < (q - p) * (r - 
     · linear_combination -hσ - 2 * h'
     · linear_combination hσ + 2 * h'
 
-/-- **The fibres of the double cover.** Let `q` lie strictly between `p` and `r`, and let
-`Λ w = log ((w - p) * (w - r) / (w - q)) / π`. Every point `ζ` of the strip `0 < z.im < 1` has
-exactly two preimages under `Λ` in the upper half-plane, except the image of the branch point
-`q + √((q - p) * (r - q)) * I`, which has exactly one. -/
+/-- *The fibres of the double cover.* Let {lean}`q` lie strictly between {lean}`p` and {lean}`r`,
+and let $`\Lambda(w) = \log((w - p) \cdot (w - r) / (w - q)) / \pi`. Every point {lean}`ζ` of the
+strip `0 < z.im < 1` has exactly two preimages under $`\Lambda` in the upper half-plane, except the
+image of the branch point {lean}`q + √((q - p) * (r - q)) * I`, which has exactly one. -/
 theorem ncard_inter_preimage_log_sub_mul_sub_div_sub_div_pi {p q r : ℝ}
     (hq : 0 < (q - p) * (r - q)) {ζ : ℂ} (hζ : ζ ∈ {z : ℂ | z.im ∈ Ioo 0 1}) :
     (upperHalfPlaneSet ∩ (fun w : ℂ => log ((w - p) * (w - r) / (w - q)) / π) ⁻¹' {ζ}).ncard =
@@ -384,11 +395,11 @@ theorem ncard_inter_preimage_log_sub_mul_sub_div_sub_div_pi {p q r : ℝ}
 
 /-! ### The fibres over the boundary lines -/
 
-/-- Over a point `ζ` of a boundary line of the strip, the fibre of
-`w ↦ log ((w - p) * (w - r) / (w - q)) / π` in the closed upper half-plane with `p`, `q` and `r`
-removed consists of the real roots `t` of `(t - p) * (t - r) = η * (t - q)`, where
-`η = exp (π Re ζ) cos (π Im ζ)` is the real number `exp (π ζ)`: the open upper half-plane is sent
-into the open strip. -/
+/-- Over a point {lean}`ζ` of a boundary line of the strip, the fibre of
+$`w \mapsto \log ((w - p) \cdot (w - r) / (w - q)) / \pi` in the closed upper half-plane with
+{lean}`p`, {lean}`q` and {lean}`r` removed consists of the real roots $`t` of
+$`(t - p) \cdot (t - r) = \eta \cdot (t - q)`, where `η = exp (π Re ζ) cos (π Im ζ)` is the real
+number $`\exp(\pi(\zeta))`: the open upper half-plane is sent into the open strip. -/
 private theorem inter_preimage_log_sub_mul_sub_div_sub_div_pi_boundary {p q r : ℝ}
     (hq : 0 < (q - p) * (r - q)) {ζ : ℂ} (hζ : ζ.im = 0 ∨ ζ.im = 1) :
     ({w : ℂ | 0 ≤ w.im} \ {(p : ℂ), (q : ℂ), (r : ℂ)}) ∩
@@ -443,10 +454,11 @@ private theorem inter_preimage_log_sub_mul_sub_div_sub_div_pi_boundary {p q r : 
       (show ((t : ℂ) - p) * ((t : ℂ) - r) = (η : ℂ) * ((t : ℂ) - q) by exact_mod_cast ht), hlog,
       mul_div_cancel_left₀ _ hπ]
 
-/-- For `p < q < r` and `η ≠ 0`, the equation `(t - p) * (t - r) = η * (t - q)` has exactly two
-real roots `t₁` and `t₂`, the interval between `p` and `t₁` avoiding `q` and `r` and the interval
-between `r` and `t₂` avoiding `p` and `q`: for `η > 0` they lie in `(p, q)` and `(r, ∞)`, for
-`η < 0` in `(-∞, p)` and `(q, r)`. -/
+/-- For $`p < q < r` and $`\eta \ne 0`, the equation $`(t - p) \cdot (t - r) = \eta \cdot (t - q)`
+has exactly two real roots $`t_1` and $`t_2`, the interval between {lean}`p` and $`t_1` avoiding
+{lean}`q` and {lean}`r` and the interval between {lean}`r` and $`t_2` avoiding {lean}`p` and
+{lean}`q`: for $`\eta > 0` they lie in $`(p, q)` and $`(r, \infty)`, for $`\eta < 0` in
+$`(-\infty, p)` and $`(q, r)`. -/
 private theorem exists_setOf_sub_mul_sub_eq_mul_sub_eq_pair {p q r η : ℝ} (hpq : p < q)
     (hqr : q < r) (hη : η ≠ 0) :
     ∃ t₁ t₂ : ℝ, t₁ ≠ t₂ ∧ q ∉ uIcc p t₁ ∧ r ∉ uIcc p t₁ ∧ p ∉ uIcc r t₂ ∧ q ∉ uIcc r t₂ ∧
@@ -489,12 +501,13 @@ private theorem exists_setOf_sub_mul_sub_eq_mul_sub_eq_pair {p q r η : ℝ} (hp
       hnot (by constructor <;> intro <;> linarith), hnot (by constructor <;> intro <;> linarith),
       hnot (by constructor <;> intro <;> linarith), hpair hQ₁ hQ₂ (by linarith)⟩
 
-/-- **The fibres over the boundary lines.** Let `q` lie strictly between `p` and `r`, and let
-`Λ w = log ((w - p) * (w - r) / (w - q)) / π`. Every point `ζ` of one of the two boundary lines of
-the strip `0 ≤ z.im ≤ 1` has exactly two preimages under `Λ` in the closed upper half-plane with
-`p`, `q` and `r` removed. They are real and distinct; one of them, `t₁`, lies on the side of `p`:
-the interval between `p` and `t₁` contains neither `q` nor `r`; the other, `t₂`, lies on the side
-of `r`: the interval between `r` and `t₂` contains neither `p` nor `q`. -/
+/-- *The fibres over the boundary lines.* Let {lean}`q` lie strictly between {lean}`p` and
+{lean}`r`, and let $`\Lambda(w) = \log((w - p) \cdot (w - r) / (w - q)) / \pi`. Every point
+{lean}`ζ` of one of the two boundary lines of the strip `0 ≤ z.im ≤ 1` has exactly two preimages
+under $`\Lambda` in the closed upper half-plane with {lean}`p`, {lean}`q` and {lean}`r` removed.
+They are real and distinct; one of them, $`t_1`, lies on the side of {lean}`p`: the interval between
+{lean}`p` and $`t_1` contains neither {lean}`q` nor {lean}`r`; the other, $`t_2`, lies on the side
+of {lean}`r`: the interval between {lean}`r` and $`t_2` contains neither {lean}`p` nor {lean}`q`. -/
 theorem exists_inter_preimage_log_sub_mul_sub_div_sub_div_pi_eq_pair {p q r : ℝ}
     (hq : 0 < (q - p) * (r - q)) {ζ : ℂ} (hζ : ζ.im = 0 ∨ ζ.im = 1) :
     ∃ t₁ t₂ : ℝ, t₁ ≠ t₂ ∧ q ∉ uIcc p t₁ ∧ r ∉ uIcc p t₁ ∧ p ∉ uIcc r t₂ ∧ q ∉ uIcc r t₂ ∧

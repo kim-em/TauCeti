@@ -10,6 +10,9 @@ public import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Tessel
 public import Mathlib.GroupTheory.PresentedGroup
 import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Macbeath
 import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Neighbours
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relator quotient of a side-paired polygon
@@ -24,28 +27,29 @@ An ideal vertex contributes no finite-order relation. At a finite vertex the cyc
 raised to the order of its cycle transformation, so its image is the identity.
 
 Injectivity is deduced from Macbeath's presentation of the group by the translates meeting the
-polygon, `ConvexPolygon.SidePairing.macbeathHom_bijective`. Each such translate is the identity,
-a side neighbour, or an inverse partial cycle tile at a finite vertex, and so has a word in the
-side generators. Distinct descriptions of one translate give the same element of the relator
-quotient: two vertices of one translate are the endpoints of a common side, by convexity. Three
-distinct tiles meet only at a finite vertex, where the Macbeath relation follows from the cycle
-relation. This gives an inverse of the evaluation map.
+polygon,
+{name (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.macbeathHom_bijective)}`ConvexPolygon.SidePairing.macbeathHom_bijective`.
+Each such translate is the identity, a side neighbour, or an inverse partial cycle tile at a finite
+vertex, and so has a word in the side generators. Distinct descriptions of one translate give the
+same element of the relator quotient: two vertices of one translate are the endpoints of a common
+side, by convexity. Three distinct tiles meet only at a finite vertex, where the Macbeath relation
+follows from the cycle relation. This gives an inverse of the evaluation map.
 
 ## Main results
 
-* `ConvexPolygon.SidePairing.relatorQuotientTo_surjective`: the side-pairing maps generate the
-  group of a locally finite fundamental polygon.
-* `ConvexPolygon.SidePairing.relatorQuotientTo_injective`: the side and finite-vertex cycle
-  relations imply every relation among the side-pairing maps.
-* `ConvexPolygon.SidePairing.ker_lift_generatorsIn_eq_normalClosure_relators`: the same statement
-  as an equality of subgroups of the free group on the sides.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.relatorQuotientTo_surjective)}`ConvexPolygon.SidePairing.relatorQuotientTo_surjective`:
+  the side-pairing maps generate the group of a locally finite fundamental polygon.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.relatorQuotientTo_injective)}`ConvexPolygon.SidePairing.relatorQuotientTo_injective`:
+  the side and finite-vertex cycle relations imply every relation among the side-pairing maps.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.ker_lift_generatorsIn_eq_normalClosure_relators)}`ConvexPolygon.SidePairing.ker_lift_generatorsIn_eq_normalClosure_relators`:
+  the same statement as an equality of subgroups of the free group on the sides.
 
 ## References
 
-* A. M. Macbeath, *Groups of homeomorphisms of a simply connected space*, Ann. of Math. (2) 79
+* A. M. Macbeath, _Groups of homeomorphisms of a simply connected space_, Ann. of Math. (2) 79
   (1964), 473–488.
-* Alan Beardon, *The Geometry of Discrete Groups*, Chapter 9.
-* Svetlana Katok, *Fuchsian Groups*, Chapter 3.
+* Alan Beardon, _The Geometry of Discrete Groups_, Chapter 9.
+* Svetlana Katok, _Fuchsian Groups_, Chapter 3.
 -/
 
 public section
@@ -119,7 +123,8 @@ theorem coe_generatorsIn {Γ : Subgroup PSL(2, ℝ)} (hmap : ∀ i, σ.map i ∈
     (i : Fin n) : (σ.generatorsIn hmap i : PSL(2, ℝ)) = σ.map i :=
   by simp [generatorsIn]
 
-/-- Evaluation of side words in a subgroup agrees with evaluation in `PSL(2, ℝ)`. -/
+/-- Evaluation of side words in a subgroup agrees with evaluation in
+$`\operatorname{PSL}(2, \mathbb{R})`. -/
 theorem subtype_comp_lift_generatorsIn {Γ : Subgroup PSL(2, ℝ)}
     (hmap : ∀ i, σ.map i ∈ Γ) :
     Γ.subtype.comp (FreeGroup.lift (σ.generatorsIn hmap)) = σ.pairingHom := by
@@ -203,7 +208,7 @@ theorem relatorQuotientTo_surjective {Γ : Subgroup PSL(2, ℝ)}
 
 /-! ### Injectivity of the evaluation -/
 
-/-- If `d` steps along the cycle of a finite vertex compose to the identity, then the
+/-- If {lean}`d` steps along the cycle of a finite vertex compose to the identity, then the
 corresponding partial cycle word is trivial in the relator quotient. -/
 theorem relatorQuotient_partialCycleWord_eq_one {j : Fin n} {z : ℍ} (hj : P.vertex j = .inl z)
     {d : ℕ} (hd : σ.partialCycleMap j d = 1) :
@@ -262,7 +267,7 @@ private theorem of_eq_inv_mk_partialCycleWord {i j : Fin n} {z : ℍ} (hj : P.ve
 
 variable {Γ : Subgroup PSL(2, ℝ)}
 
-/-- Two inverse partial cycle products at finite vertices which give the same element of `Γ`
+/-- Two inverse partial cycle products at finite vertices which give the same element of {lean}`Γ`
 have the same word in the relator quotient. If the vertices differ, the common translate
 contains both, so they are the endpoints of one side and the translate is its side neighbour. -/
 private theorem mk_partialCycleWord_eq_of_partialCycleMap_eq (hmap : ∀ i, σ.map i ∈ Γ)
@@ -311,9 +316,9 @@ private theorem mk_partialCycleWord_eq_of_partialCycleMap_eq (hmap : ∀ i, σ.m
   rw [← inv_inj, ← σ.of_eq_inv_mk_partialCycleWord hj hgk,
     σ.of_eq_inv_mk_partialCycleWord hj' (h ▸ hgk)]
 
-/-- `x` is a side word of `g` when `g` is the identity and `x = 1`, `g` is the map of a side
-and `x` its generator, or `g` is an inverse partial cycle product at a finite vertex and `x`
-the inverse of the partial cycle word. -/
+/-- {lean}`x` is a side word of {lean}`g` when {lean}`g` is the identity and $`x = 1`, {lean}`g` is
+the map of a side and {lean}`x` its generator, or {lean}`g` is an inverse partial cycle product at a
+finite vertex and {lean}`x` the inverse of the partial cycle word. -/
 private def IsSideWord (g : PSL(2, ℝ)) (x : σ.RelatorQuotient) : Prop :=
   (g = 1 ∧ x = 1) ∨ (∃ i, g = σ.map i ∧ x = PresentedGroup.of i) ∨
     ∃ (j : Fin n) (z : ℍ) (m : ℕ), P.vertex j = .inl z ∧ g = (σ.partialCycleMap j m)⁻¹ ∧
@@ -337,7 +342,7 @@ private theorem isSideWord_unique (hmap : ∀ i, σ.map i ∈ Γ)
   · exact (σ.of_eq_inv_mk_partialCycleWord hj h.symm).symm
   · rw [σ.mk_partialCycleWord_eq_of_partialCycleMap_eq hmap hdisj hj hj' (inv_injective h)]
 
-/-- The side word of `g`, when it has one. -/
+/-- The side word of {lean}`g`, when it has one. -/
 private def sideWord (g : PSL(2, ℝ)) : σ.RelatorQuotient :=
   open Classical in if h : ∃ x, σ.IsSideWord g x then h.choose else 1
 
@@ -396,9 +401,9 @@ private theorem sideWord_mul_sideWord_inv (hmap : ∀ i, σ.map i ∈ Γ)
     simpa [sideRelator_def, PresentedGroup.of] using σ.relatorQuotient_sideRelator (σ.pair i)
   · simpa [σ.sideWord_one hmap hdisj] using σ.sideWord_inv_partialCycleMap_mul hmap hdisj hj hm 0
 
-/-- The Macbeath relations hold between side words: if the polygon meets `s • P` and
-`(s * t) • P` at a common point, the side word of `s * t` is the product of those of `s`
-and `t`. -/
+/-- The Macbeath relations hold between side words: if the polygon meets $`s \cdot P` and
+$`(s \cdot t) \cdot P` at a common point, the side word of $`s \cdot t` is the product of those of
+{lean}`s` and {lean}`t`. -/
 private theorem sideWord_mul_sideWord (hmap : ∀ i, σ.map i ∈ Γ)
     (hdisj : ∀ γ : Γ, γ ≠ 1 →
       Disjoint ((γ : PSL(2, ℝ)) • interior P.carrier) (interior P.carrier))
@@ -442,7 +447,7 @@ private theorem lift_sideWord_eq_one_of_mem_macbeathRels (hmap : ∀ i, σ.map i
     FreeGroup.lift_apply_of, mul_inv_eq_one, hu, Subgroup.coe_mul]
   exact σ.sideWord_mul_sideWord hmap hdisj (s : Γ).property (t : Γ).property hs hmeet
 
-/-- **Poincaré's presentation theorem.** For a locally finite fundamental polygon, every word in
+/-- *Poincaré's presentation theorem.* For a locally finite fundamental polygon, every word in
 the side generators evaluating to the identity is a consequence of the side relations and the
 finite-vertex cycle relations. -/
 theorem relatorQuotientTo_injective (hmap : ∀ i, σ.map i ∈ Γ)
@@ -467,7 +472,7 @@ theorem relatorQuotientTo_injective (hmap : ∀ i, σ.map i ∈ Γ)
     exact σ.sideWord_eq hmap hdisj (Or.inr (Or.inl ⟨i, rfl, rfl⟩))
   exact Function.LeftInverse.injective (g := ψ) fun x ↦ DFunLike.congr_fun hψ x
 
-/-- **Poincaré's presentation theorem.** The group of a locally finite fundamental polygon is
+/-- *Poincaré's presentation theorem.* The group of a locally finite fundamental polygon is
 presented by the side generators, the side relations, and the finite-vertex cycle relations. -/
 theorem relatorQuotientTo_bijective (hmap : ∀ i, σ.map i ∈ Γ)
     (hlf : LocallyFinite fun γ : Γ ↦ (γ : PSL(2, ℝ)) • P.carrier)
@@ -476,7 +481,7 @@ theorem relatorQuotientTo_bijective (hmap : ∀ i, σ.map i ∈ Γ)
     Function.Bijective (σ.relatorQuotientTo hmap) :=
   ⟨σ.relatorQuotientTo_injective hmap hlf hdisj, σ.relatorQuotientTo_surjective hmap hlf hdisj⟩
 
-/-- **Poincaré's presentation theorem**, as a description of the relations: the words in the
+/-- *Poincaré's presentation theorem*, as a description of the relations: the words in the
 side generators evaluating to the identity in the group of a locally finite fundamental polygon
 form the normal closure of the side and finite-vertex cycle relators. -/
 theorem ker_lift_generatorsIn_eq_normalClosure_relators (hmap : ∀ i, σ.map i ∈ Γ)

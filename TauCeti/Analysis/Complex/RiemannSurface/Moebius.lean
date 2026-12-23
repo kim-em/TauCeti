@@ -7,19 +7,22 @@ module
 
 public import TauCeti.Analysis.Complex.RiemannSurface.Degree
 public import TauCeti.Geometry.Manifold.Instances.OnePoint.Moebius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Möbius transformations as finite holomorphic maps
 
-A Möbius transformation `z ↦ g • z`, `g ∈ PSL(2, ℂ)`, is a holomorphic bijection of the Riemann
-sphere `OnePoint ℂ`, so it is a finite holomorphic map of the sphere to itself, and as it is
-injective it has degree one.
+A Möbius transformation $`z \mapsto g \cdot z`, $`g \in \operatorname{PSL}(2, \mathbb{C})`, is a
+holomorphic bijection of the Riemann sphere {lean}`OnePoint ℂ`, so it is a finite holomorphic map of
+the sphere to itself, and as it is injective it has degree one.
 
 ## Main declarations
 
-* `TauCeti.RiemannSurface.FiniteHolomorphicMap.ofPSL`: a Möbius transformation as a finite
+* {forward}`TauCeti.RiemannSurface.FiniteHolomorphicMap.ofPSL`: a Möbius transformation as a finite
   holomorphic map of the Riemann sphere.
-* `TauCeti.RiemannSurface.degree_psl_smul`: a Möbius transformation has degree one.
+* {forward}`TauCeti.RiemannSurface.degree_psl_smul`: a Möbius transformation has degree one.
 -/
 
 public section
@@ -31,8 +34,8 @@ namespace TauCeti.RiemannSurface
 
 namespace FiniteHolomorphicMap
 
-/-- The Möbius transformation `z ↦ g • z` of `g ∈ PSL(2, ℂ)`, as a finite holomorphic map of the
-Riemann sphere. -/
+/-- The Möbius transformation $`z \mapsto g \cdot z` of $`g \in \operatorname{PSL}(2, \mathbb{C})`,
+as a finite holomorphic map of the Riemann sphere. -/
 noncomputable def ofPSL (g : PSL(2, ℂ)) : FiniteHolomorphicMap (OnePoint ℂ) (OnePoint ℂ) :=
   ofMDifferentiable ((contMDiff_const_smul (I := 𝓘(ℂ)) (n := ω) g).mdifferentiable (by simp))
     ⟨(0 : ℂ), (∞ : OnePoint ℂ), (MulAction.injective g).ne (coe_ne_infty 0)⟩

@@ -10,40 +10,44 @@ public import TauCeti.Analysis.Complex.RiemannSurface.Differential.Residue.Duali
 import TauCeti.Analysis.Complex.RiemannSurface.Differential.IdentityTheorem
 import TauCeti.AlgebraicGeometry.WeilDivisor.Degree.Order
 import TauCeti.Analysis.Complex.RiemannSurface.Genus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Holomorphic `1`-forms in genus one
+# Holomorphic $`1`-forms in genus one
 
-Let `X` be a compact connected Hausdorff Riemann surface. Then `X` has genus one, equivalently
-Euler characteristic zero, exactly when it carries a holomorphic `1`-form that vanishes nowhere
-(`TauCeti.RiemannSurface.exists_mem_holomorphicOneForms_forall_apply_ne_zero_iff_genus_eq_one`,
-`TauCeti.RiemannSurface.exists_mem_holomorphicOneForms_forall_apply_ne_zero_iff_eulerChar_eq_zero`).
-In genus one every nonzero holomorphic `1`-form vanishes nowhere
-(`TauCeti.RiemannSurface.OneForm.apply_ne_zero_of_genus_eq_one`).
+Let $`X` be a compact connected Hausdorff Riemann surface. Then $`X` has genus one, equivalently
+Euler characteristic zero, exactly when it carries a holomorphic $`1`-form that vanishes nowhere
+({forward}`TauCeti.RiemannSurface.exists_mem_holomorphicOneForms_forall_apply_ne_zero_iff_genus_eq_one`,
+{forward}`TauCeti.RiemannSurface.exists_mem_holomorphicOneForms_forall_apply_ne_zero_iff_eulerChar_eq_zero`).
+In genus one every nonzero holomorphic $`1`-form vanishes nowhere
+({forward}`TauCeti.RiemannSurface.OneForm.apply_ne_zero_of_genus_eq_one`).
 
-In one direction, `h⁰(Ω) = genus X = 1` gives a nonzero holomorphic `1`-form `ω`. Its divisor is
-effective and canonical, of degree `2 genus X - 2 = 0`, hence zero, so `ω` has order zero, and is
-nonzero, everywhere. Conversely, the divisor of a nowhere vanishing holomorphic `1`-form is zero,
-so the zero divisor is canonical and `0 = 2 genus X - 2`.
+In one direction, $`h^0(\Omega) = \operatorname{genus}(X) = 1` gives a nonzero holomorphic $`1`-form
+$`\omega`. Its divisor is effective and canonical, of degree $`2 \operatorname{genus}(X) - 2 = 0`,
+hence zero, so $`\omega` has order zero, and is nonzero, everywhere. Conversely, the divisor of a
+nowhere vanishing holomorphic $`1`-form is zero, so the zero divisor is canonical and
+$`0 = 2 \operatorname{genus}(X) - 2`.
 
 Such a form is the starting point of the classification of surfaces of genus one by complex tori,
 whose lattice is the group of periods of the form. Its local primitives are flat charts, with
 translations as transition maps
-(`TauCeti.RiemannSurface.OneForm.HolomorphicAt.exists_mem_maximalAtlas_mvfderiv_eq`).
+({name (scope := "TauCeti.Analysis.Complex.RiemannSurface.Differential.Primitive")}`TauCeti.RiemannSurface.OneForm.HolomorphicAt.exists_mem_maximalAtlas_mvfderiv_eq`).
 
 ## Main results
 
-* `TauCeti.RiemannSurface.OneForm.apply_ne_zero_of_genus_eq_one`: in genus one, a nonzero
-  holomorphic `1`-form vanishes nowhere.
-* `TauCeti.RiemannSurface.exists_mem_holomorphicOneForms_forall_apply_ne_zero_iff_genus_eq_one`:
-  genus one is equivalent to the existence of a nowhere vanishing holomorphic `1`-form.
+* {forward}`TauCeti.RiemannSurface.OneForm.apply_ne_zero_of_genus_eq_one`: in genus one, a nonzero
+  holomorphic $`1`-form vanishes nowhere.
+* {forward}`TauCeti.RiemannSurface.exists_mem_holomorphicOneForms_forall_apply_ne_zero_iff_genus_eq_one`:
+  genus one is equivalent to the existence of a nowhere vanishing holomorphic $`1`-form.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
   §17 (the degree of a canonical divisor) and §21 (surfaces of genus one).
-* Rick Miranda, *Algebraic Curves and Riemann Surfaces*, Graduate Studies in Mathematics 5,
-  American Mathematical Society, 1995, Chapter VII §1 (holomorphic `1`-forms in genus one).
+* Rick Miranda, _Algebraic Curves and Riemann Surfaces_, Graduate Studies in Mathematics 5,
+  American Mathematical Society, 1995, Chapter VII §1 (holomorphic $`1`-forms in genus one).
 -/
 
 public section
@@ -57,8 +61,8 @@ open TauCeti.AlgebraicGeometry
 variable {X : Type} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(ℂ) 1 X] [CompactSpace X]
   [T2Space X] [ConnectedSpace X]
 
-/-- **In genus one, nonzero holomorphic `1`-forms vanish nowhere.** On a compact connected
-Hausdorff Riemann surface of genus one, a nonzero holomorphic `1`-form is nonzero at every
+/-- *In genus one, nonzero holomorphic $`1`-forms vanish nowhere.* On a compact connected
+Hausdorff Riemann surface of genus one, a nonzero holomorphic $`1`-form is nonzero at every
 point. -/
 theorem OneForm.apply_ne_zero_of_genus_eq_one (hg : genus X = 1) {ω : OneForm X}
     (hω : ω ∈ holomorphicOneForms X) (hω₀ : ω ≠ 0) (x : X) : ω x ≠ 0 := by
@@ -74,8 +78,8 @@ theorem OneForm.apply_ne_zero_of_genus_eq_one (hg : genus X = 1) {ω : OneForm X
   rw [← hdiv, WeilDivisor.coeff_zero] at hx
   exact ((hhol x).order_eq_zero_iff).1 (by rw [← hx, WithTop.coe_zero])
 
-/-- **Genus one and nowhere vanishing `1`-forms.** A compact connected Hausdorff Riemann surface
-carries a nowhere vanishing holomorphic `1`-form exactly when it has genus one. -/
+/-- *Genus one and nowhere vanishing $`1`-forms.* A compact connected Hausdorff Riemann surface
+carries a nowhere vanishing holomorphic $`1`-form exactly when it has genus one. -/
 theorem exists_mem_holomorphicOneForms_forall_apply_ne_zero_iff_genus_eq_one :
     (∃ ω ∈ holomorphicOneForms X, ∀ x, ω x ≠ 0) ↔ genus X = 1 := by
   refine ⟨fun ⟨ω, hω, hω₀⟩ ↦ ?_, fun hg ↦ ?_⟩
@@ -90,8 +94,8 @@ theorem exists_mem_holomorphicOneForms_forall_apply_ne_zero_iff_genus_eq_one :
     have hω₀ : ω ≠ 0 := fun h ↦ hω₀ (by simp [h])
     exact ⟨ω, hω, OneForm.apply_ne_zero_of_genus_eq_one hg hω hω₀⟩
 
-/-- **Euler characteristic zero and nowhere vanishing `1`-forms.** A compact connected Hausdorff
-Riemann surface carries a nowhere vanishing holomorphic `1`-form exactly when its Euler
+/-- *Euler characteristic zero and nowhere vanishing $`1`-forms.* A compact connected Hausdorff
+Riemann surface carries a nowhere vanishing holomorphic $`1`-form exactly when its Euler
 characteristic is zero. -/
 theorem exists_mem_holomorphicOneForms_forall_apply_ne_zero_iff_eulerChar_eq_zero :
     (∃ ω ∈ holomorphicOneForms X, ∀ x, ω x ≠ 0) ↔ eulerChar X = 0 := by

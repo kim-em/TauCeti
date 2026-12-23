@@ -12,53 +12,59 @@ public import TauCeti.Analysis.Complex.RiemannSurface.Differential.Basic
 import TauCeti.Analysis.Complex.RiemannSurface.Differential.IdentityTheorem
 import TauCeti.Geometry.Manifold.ChartedSpace
 import TauCeti.Topology.ContinuousOn.PuncturedNhds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The sheaf `Ω_D` of meromorphic `1`-forms bounded by a divisor
+# The sheaf $`\Omega_D` of meromorphic $`1`-forms bounded by a divisor
 
-Let `X` be a Riemann surface and `D` a divisor on `X`. The sheaf `Ω_D` assigns to an open set `U`
-the meromorphic `1`-forms `ω` on `U` with `ord_x ω ≥ -D x` at every `x ∈ U`: poles of order at most
-`D x` are allowed where `D x > 0`, and zeros of order at least `-D x` are required where `D x < 0`.
-These are the sheaves in Serre duality `H¹(X, 𝒪_D)^* ≅ H⁰(X, Ω_{-D})` on a compact surface, and
-`Ω_0` is the sheaf of holomorphic `1`-forms.
+Let $`X` be a Riemann surface and $`D` a divisor on $`X`. The sheaf $`\Omega_D` assigns to an open
+set $`U` the meromorphic $`1`-forms $`\omega` on $`U` with $`\operatorname{ord}_x \omega \ge -D x`
+at every $`x \in U`: poles of order at most $`D x` are allowed where $`D x > 0`, and zeros of order
+at least $`-D x` are required where $`D x < 0`. These are the sheaves in Serre duality
+$`H^1(X, \mathcal{O}_D)^* \cong H^0(X, \Omega_{-D})` on a compact surface, and $`\Omega_0` is the
+sheaf of holomorphic $`1`-forms.
 
-The construction mirrors that of the sheaf `𝒪_D` of a divisor
-(`TauCeti.RiemannSurface.divisorSheaf`). A section of `Ω_D` over `U` is represented by an honest
-field of covectors over `U`, normalized as follows
-(`TauCeti.RiemannSurface.IsDifferentialSectionAt`): near each point it is a meromorphic `1`-form
-of order at least `-D x`, at the points where `D x ≤ 0` it is holomorphic, and at the finitely many
-points where `D x > 0` its value is `0`.
-Values are pinned at every point, so a section is determined by its values outside a closed
-discrete set (`TauCeti.RiemannSurface.eq_of_eventually_codiscrete`). The normalization does not
-depend on the form, so these fields form a complex vector space under the pointwise operations,
-and a sheaf, by Mathlib's sheaf of sections satisfying a local predicate
-(`TopCat.subsheafToTypes`).
+The construction mirrors that of the sheaf $`\mathcal{O}_D` of a divisor
+({name (scope := "TauCeti.Analysis.Complex.RiemannSurface.Divisor.Sheaf")}`TauCeti.RiemannSurface.divisorSheaf`).
+A section of $`\Omega_D` over $`U` is represented by an honest field of covectors over $`U`,
+normalized as follows ({forward}`TauCeti.RiemannSurface.IsDifferentialSectionAt`): near each point
+it is a meromorphic $`1`-form of order at least $`-D x`, at the points where $`D x \le 0` it is
+holomorphic, and at the finitely many points where $`D x > 0` its value is $`0`. Values are pinned
+at every point, so a section is determined by its values outside a closed discrete set
+({forward}`TauCeti.RiemannSurface.eq_of_eventually_codiscrete`). The normalization does not depend
+on the form, so these fields form a complex vector space under the pointwise operations, and a
+sheaf, by Mathlib's sheaf of sections satisfying a local predicate ({name}`TopCat.subsheafToTypes`).
 
-For `D ≤ E` the inclusion `Ω_D ⟶ Ω_E` sets to `0` the values at the new poles allowed by `E`
-(`TauCeti.RiemannSurface.differentialSheafMapOfLE_app`). It is injective on sections and
-functorial in the divisor.
+For $`D \le E` the inclusion $`\Omega_D \longrightarrow \Omega_E` sets to $`0` the values at the new
+poles allowed by $`E` ({forward}`TauCeti.RiemannSurface.differentialSheafMapOfLE_app`). It is
+injective on sections and functorial in the divisor.
 
 ## Main definitions
 
-* `TauCeti.RiemannSurface.IsDifferentialSectionAt D ω x`: `ω` is a local section of `Ω_D` at `x`.
-* `TauCeti.RiemannSurface.differentialSections D U`: the complex vector space of sections of `Ω_D`
-  over an open set `U`, as fields of covectors on `U`.
-* `TauCeti.RiemannSurface.differentialSheaf D`: the sheaf `Ω_D` of complex vector spaces.
-* `TauCeti.RiemannSurface.differentialSectionsZeroEquiv`: the global sections of `Ω_0` are the
-  holomorphic `1`-forms `TauCeti.RiemannSurface.holomorphicOneForms`.
-* `TauCeti.RiemannSurface.differentialSheafMapOfLE`: the inclusion `Ω_D ⟶ Ω_E` for `D ≤ E`, a
-  monomorphism.
-* `TauCeti.RiemannSurface.differentialSections.toOneForm`: a global section of `Ω_D`, read as a
-  `1`-form on `X`. On a connected surface a nonzero one has finite order everywhere
-  (`TauCeti.RiemannSurface.differentialSections.order_toOneForm_ne_top`).
+* {forward}`TauCeti.RiemannSurface.IsDifferentialSectionAt` of $`D`, $`\omega` and $`x`:
+  $`\omega` is a local section of $`\Omega_D` at $`x`.
+* {forward}`TauCeti.RiemannSurface.differentialSections` of $`D` and $`U`: the complex vector space
+  of sections of $`\Omega_D` over an open set $`U`, as fields of covectors on $`U`.
+* {forward}`TauCeti.RiemannSurface.differentialSheaf` of $`D`: the sheaf $`\Omega_D` of complex
+  vector spaces.
+* {forward}`TauCeti.RiemannSurface.differentialSectionsZeroEquiv`: the global sections of
+  $`\Omega_0` are the holomorphic $`1`-forms {name}`TauCeti.RiemannSurface.holomorphicOneForms`.
+* {forward}`TauCeti.RiemannSurface.differentialSheafMapOfLE`: the inclusion
+  $`\Omega_D \longrightarrow \Omega_E` for $`D \le E`, a monomorphism.
+* {forward}`TauCeti.RiemannSurface.differentialSections.toOneForm`: a global section of $`\Omega_D`,
+  read as a $`1`-form on $`X`. On a connected surface a nonzero one has finite order everywhere
+  ({forward}`TauCeti.RiemannSurface.differentialSections.order_toOneForm_ne_top`).
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
-  §17 (the sheaves `Ω_D` and Serre duality).
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
+  §17 (the sheaves $`\Omega_D` and Serre duality).
 * The sheaf of vector spaces is assembled from a sheaf of types as for
-  `TauCeti.RiemannSurface.divisorSheaf`, following `smoothSheafCommRing` in
-  `Mathlib/Geometry/Manifold/Sheaf/Smooth.lean`, by Heather Macbeth and Adam Topaz.
+  {name (scope := "TauCeti.Analysis.Complex.RiemannSurface.Divisor.Sheaf")}`TauCeti.RiemannSurface.divisorSheaf`,
+  following {name (scope := "Mathlib.Geometry.Manifold.Sheaf.Smooth")}`smoothSheafCommRing` in
+  {module -checked}`Mathlib.Geometry.Manifold.Sheaf.Smooth`, by Heather Macbeth and Adam Topaz.
 -/
 
 public noncomputable section
@@ -76,25 +82,25 @@ section
 
 variable {X : Type u} [TopologicalSpace X] [ChartedSpace ℂ X]
 
-/-- A `1`-form `ω` is a *local section of `Ω_D` at `x`* when it is meromorphic at `x` with order at
-least `-D x`, it is holomorphic at `x` when `D x ≤ 0`, and it takes the value `0` at `x` when
-`0 < D x`. -/
+/-- A $`1`-form {lean}`ω` is a _local section of $`\Omega_D` at {lean}`x`_ when it is meromorphic at
+{lean}`x` with order at least {lean}`-D x`, it is holomorphic at {lean}`x` when {lean}`D x ≤ 0`, and
+it takes the value $`0` at {lean}`x` when {lean}`0 < D x`. -/
 structure IsDifferentialSectionAt (D : WeilDivisor X) (ω : OneForm X) (x : X) : Prop where
-  /-- The `1`-form is meromorphic at `x`. -/
+  /-- The $`1`-form is meromorphic at {lean}`x`. -/
   meromorphicAt : ω.MeromorphicAt x
-  /-- The order at `x` is at least `-D x`: a pole of order at most `D x` when `0 < D x`, a zero
-  of order at least `-D x` when `D x < 0`. -/
+  /-- The order at {lean}`x` is at least {lean}`-D x`: a pole of order at most {lean}`D x` when
+  {lean}`0 < D x`, a zero of order at least {lean}`-D x` when {lean}`D x < 0`. -/
   neg_le_order : ((-D x : ℤ) : WithTop ℤ) ≤ ω.order x
-  /-- Where `D` allows no pole, the `1`-form is holomorphic at `x`. -/
+  /-- Where {lean}`D` allows no pole, the $`1`-form is holomorphic at {lean}`x`. -/
   holomorphicAt : D x ≤ 0 → ω.HolomorphicAt x
-  /-- Where `D` allows a pole, the value at `x` is the normalized value `0`. -/
+  /-- Where {lean}`D` allows a pole, the value at {lean}`x` is the normalized value $`0`. -/
   apply_eq_zero : 0 < D x → ω x = 0
 
 namespace IsDifferentialSectionAt
 
 variable {D : WeilDivisor X} {ω η : OneForm X} {x : X}
 
-/-- Being a local section of `Ω_D` at `x` only depends on the germ at `x`. -/
+/-- Being a local section of $`\Omega_D` at {lean}`x` only depends on the germ at {lean}`x`. -/
 theorem congr (hω : IsDifferentialSectionAt D ω x) (h : ∀ᶠ y in 𝓝 x, ω y = η y) :
     IsDifferentialSectionAt D η x where
   meromorphicAt := hω.meromorphicAt.congr (h.filter_mono nhdsWithin_le_nhds)
@@ -103,14 +109,14 @@ theorem congr (hω : IsDifferentialSectionAt D ω x) (h : ∀ᶠ y in 𝓝 x, ω
   apply_eq_zero hD := h.self_of_nhds ▸ hω.apply_eq_zero hD
 
 variable (D x) in
-/-- The zero `1`-form is a local section of `Ω_D`. -/
+/-- The zero $`1`-form is a local section of $`\Omega_D`. -/
 theorem zero : IsDifferentialSectionAt D 0 x where
   meromorphicAt := OneForm.meromorphicAt_zero x
   neg_le_order := by simp
   holomorphicAt _ := OneForm.holomorphicAt_zero x
   apply_eq_zero _ := rfl
 
-/-- Local sections of `Ω_D` are closed under addition. -/
+/-- Local sections of $`\Omega_D` are closed under addition. -/
 theorem add (hω : IsDifferentialSectionAt D ω x) (hη : IsDifferentialSectionAt D η x) :
     IsDifferentialSectionAt D (ω + η) x where
   meromorphicAt := hω.meromorphicAt.add hη.meromorphicAt
@@ -119,7 +125,7 @@ theorem add (hω : IsDifferentialSectionAt D ω x) (hη : IsDifferentialSectionA
   holomorphicAt hD := (hω.holomorphicAt hD).add (hη.holomorphicAt hD)
   apply_eq_zero hD := by simp [hω.apply_eq_zero hD, hη.apply_eq_zero hD]
 
-/-- Local sections of `Ω_D` are closed under multiplication by constants. -/
+/-- Local sections of $`\Omega_D` are closed under multiplication by constants. -/
 theorem const_smul (hω : IsDifferentialSectionAt D ω x) (c : ℂ) :
     IsDifferentialSectionAt D (c • ω) x := by
   rcases eq_or_ne c 0 with rfl | hc
@@ -137,8 +143,8 @@ theorem const_smul (hω : IsDifferentialSectionAt D ω x) (c : ℂ) :
       -- `SMulZeroClass` path at reducible transparency, so the fibre type is supplied explicitly.
       exact smul_zero (A := TangentSpace 𝓘(ℂ) x →L[ℂ] ℂ) c }
 
-/-- **Increasing the divisor.** For `D ≤ E`, a local section of `Ω_D` gives a local section of
-`Ω_E` after its values at the poles allowed by `E` are set to `0`. -/
+/-- *Increasing the divisor.* For $`D \le E`, a local section of $`\Omega_D` gives a local section
+of $`\Omega_E` after its values at the poles allowed by {lean}`E` are set to $`0`. -/
 theorem ite_le_zero (hω : IsDifferentialSectionAt D ω x) {E : WeilDivisor X} (h : D ≤ E) :
     IsDifferentialSectionAt E (fun y ↦ if E y ≤ 0 then ω y else 0) x := by
   have hev : ∀ᶠ y in 𝓝[≠] x, ω y = if E y ≤ 0 then ω y else 0 := by
@@ -157,7 +163,8 @@ theorem ite_le_zero (hω : IsDifferentialSectionAt D ω x) {E : WeilDivisor X} (
 
 end IsDifferentialSectionAt
 
-/-- Away from the support of `D`, the local sections of `Ω_D` are the holomorphic `1`-forms. -/
+/-- Away from the support of {lean}`D`, the local sections of $`\Omega_D` are the holomorphic
+$`1`-forms. -/
 theorem isDifferentialSectionAt_iff_of_eq_zero {D : WeilDivisor X} {ω : OneForm X} {x : X}
     (hD : D x = 0) : IsDifferentialSectionAt D ω x ↔ ω.HolomorphicAt x :=
   ⟨fun hω ↦ hω.holomorphicAt hD.le, fun hω ↦
@@ -166,8 +173,9 @@ theorem isDifferentialSectionAt_iff_of_eq_zero {D : WeilDivisor X} {ω : OneForm
       holomorphicAt := fun _ ↦ hω
       apply_eq_zero := fun h ↦ absurd hD h.ne' }⟩
 
-/-- The sections of `Ω_D` over an open set `U`, as fields of covectors over `U`: near each point
-of `U` they agree with a local section of `Ω_D` in the sense of `IsDifferentialSectionAt`. -/
+/-- The sections of $`\Omega_D` over an open set {lean}`U`, as fields of covectors over {lean}`U`:
+near each point of {lean}`U` they agree with a local section of $`\Omega_D` in the sense of
+{name}`IsDifferentialSectionAt`. -/
 def differentialSections (D : WeilDivisor X) (U : Opens X) :
     Submodule ℂ ((x : U) → TangentSpace 𝓘(ℂ) (x : X) →L[ℂ] ℂ) where
   carrier := {s | ∀ x : U, ∃ ω : OneForm X, IsDifferentialSectionAt D ω x ∧
@@ -187,8 +195,8 @@ def differentialSections (D : WeilDivisor X) (U : Opens X) :
 
 variable {D : WeilDivisor X}
 
-/-- Membership in `differentialSections D U`: near every point of `U` the covector field agrees
-with a local section of `Ω_D` on `X`. -/
+/-- Membership in {lean}`differentialSections D U`: near every point of {lean}`U` the covector field
+agrees with a local section of $`\Omega_D` on {lean}`X`. -/
 @[simp]
 theorem mem_differentialSections_iff {U : Opens X}
     {s : (x : U) → TangentSpace 𝓘(ℂ) (x : X) →L[ℂ] ℂ} :
@@ -196,14 +204,14 @@ theorem mem_differentialSections_iff {U : Opens X}
       ∀ x : U, ∃ ω : OneForm X, IsDifferentialSectionAt D ω x ∧ ∀ᶠ y in 𝓝 x, s y = ω y :=
   Iff.rfl
 
-/-- A `1`-form on `X` which is a local section of `Ω_D` at every point of `U` restricts to a
-section of `Ω_D` over `U`. -/
+/-- A $`1`-form on {lean}`X` which is a local section of $`\Omega_D` at every point of {lean}`U`
+restricts to a section of $`\Omega_D` over {lean}`U`. -/
 theorem restrict_mem_differentialSections {U : Opens X} {ω : OneForm X}
     (hω : ∀ x ∈ U, IsDifferentialSectionAt D ω x) :
     (fun x : U ↦ ω x) ∈ differentialSections D U :=
   fun x ↦ ⟨ω, hω x x.property, Eventually.of_forall fun _ ↦ rfl⟩
 
-/-- Sections of `Ω_D` restrict to smaller open sets. -/
+/-- Sections of $`\Omega_D` restrict to smaller open sets. -/
 theorem comp_inclusion_mem_differentialSections {U V : Opens X} (h : V ≤ U)
     {s : (x : U) → TangentSpace 𝓘(ℂ) (x : X) →L[ℂ] ℂ} (hs : s ∈ differentialSections D U) :
     (fun x : V ↦ s (Opens.inclusion h x)) ∈ differentialSections D V := by
@@ -211,14 +219,14 @@ theorem comp_inclusion_mem_differentialSections {U V : Opens X} (h : V ≤ U)
   obtain ⟨ω, hω, e⟩ := hs (Opens.inclusion h x)
   exact ⟨ω, hω, ((continuous_inclusion h).tendsto x).eventually e⟩
 
-/-- A section of `Ω_D` vanishes at the poles allowed by `D`. -/
+/-- A section of $`\Omega_D` vanishes at the poles allowed by {lean}`D`. -/
 theorem apply_eq_zero_of_mem_differentialSections {U : Opens X}
     {s : (x : U) → TangentSpace 𝓘(ℂ) (x : X) →L[ℂ] ℂ} (hs : s ∈ differentialSections D U)
     {x : U} (hx : 0 < D x) : s x = 0 := by
   obtain ⟨ω, hω, e⟩ := hs x
   rw [e.self_of_nhds, hω.apply_eq_zero hx]
 
-/-- Membership in `differentialSections D U` is local on `U`. -/
+/-- Membership in {lean}`differentialSections D U` is local on {lean}`U`. -/
 private theorem mem_differentialSections_of_local {U : Opens X}
     (s : (x : U) → TangentSpace 𝓘(ℂ) (x : X) →L[ℂ] ℂ)
     (hs : ∀ x : U, ∃ (V : Opens X) (_ : x.val ∈ V) (i : V ⟶ U),
@@ -233,14 +241,14 @@ private theorem mem_differentialSections_of_local {U : Opens X}
   rw [← hmap]
   exact e
 
-/-- Membership in `differentialSections` as a local predicate on covector fields. -/
+/-- Membership in {name}`differentialSections` as a local predicate on covector fields. -/
 private def differentialLocalPredicate (D : WeilDivisor X) :
     TopCat.LocalPredicate (fun x : TopCat.of X ↦ TangentSpace 𝓘(ℂ) x →L[ℂ] ℂ) where
   pred {U} s := s ∈ differentialSections D U
   res {_ _} i _ hs := comp_inclusion_mem_differentialSections i.le hs
   locality {_} s hs := mem_differentialSections_of_local s hs
 
-/-- Restriction of sections of `Ω_D` to a smaller open set. -/
+/-- Restriction of sections of $`\Omega_D` to a smaller open set. -/
 private def differentialRestrict (D : WeilDivisor X) {U V : Opens X} (i : V ⟶ U) :
     differentialSections D U →ₗ[ℂ] differentialSections D V where
   toFun s :=
@@ -249,7 +257,7 @@ private def differentialRestrict (D : WeilDivisor X) {U V : Opens X} (i : V ⟶ 
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-/-- The presheaf of complex vector spaces of sections of `Ω_D`. -/
+/-- The presheaf of complex vector spaces of sections of $`\Omega_D`. -/
 private def differentialPresheaf (D : WeilDivisor X) :
     TopCat.Presheaf (ModuleCat.{u} ℂ) (TopCat.of X) where
   obj U := ModuleCat.of ℂ (differentialSections D U.unop)
@@ -262,10 +270,10 @@ private def differentialPresheaf (D : WeilDivisor X) :
     rfl
 
 variable (D) in
-/-- The sheaf `Ω_D` of meromorphic `1`-forms with divisor at least `-D` on a Riemann surface, as a
-sheaf of complex vector spaces. Its sections over `U` are the covector fields of
-`differentialSections D U`: the normalized representatives of meromorphic `1`-forms on `U` with
-divisor at least `-D`. -/
+/-- The sheaf $`\Omega_D` of meromorphic $`1`-forms with divisor at least $`-D` on a Riemann
+surface, as a sheaf of complex vector spaces. Its sections over $`U` are the covector fields of
+{lean}`differentialSections D` at $`U`: the normalized representatives of meromorphic $`1`-forms on
+$`U` with divisor at least $`-D`. -/
 def differentialSheaf : TopCat.Sheaf (ModuleCat.{u} ℂ) (TopCat.of X) where
   obj := differentialPresheaf D
   property := by
@@ -274,16 +282,18 @@ def differentialSheaf : TopCat.Sheaf (ModuleCat.{u} ℂ) (TopCat.of X) where
     exact TopCat.Presheaf.isSheaf_of_iso (NatIso.ofComponents (fun _ ↦ (Equiv.refl _).toIso)
       fun _ ↦ rfl) (TopCat.subsheafToTypes (differentialLocalPredicate D)).property
 
-/-- The sections of `Ω_D` over `U` are the sections of the submodule `differentialSections D U`. -/
+/-- The sections of $`\Omega_D` over {lean}`U` are the sections of the submodule
+{lean}`differentialSections D U`. -/
 theorem differentialSheaf_obj (D : WeilDivisor X) (U : Opens X) :
     (differentialSheaf D).obj.obj (op U) = ModuleCat.of ℂ (differentialSections D U) := (rfl)
 
-/-- Read a section of `Ω_D` over `U` as a covector field on `U` in `differentialSections D U`. -/
+/-- Read a section of $`\Omega_D` over {lean}`U` as a covector field on {lean}`U` in
+{lean}`differentialSections D U`. -/
 def differentialSheafSectionsEquiv (D : WeilDivisor X) (U : Opens X) :
     (differentialSheaf D).obj.obj (op U) ≃ₗ[ℂ] differentialSections D U :=
   LinearEquiv.refl ℂ _
 
-/-- Restriction of sections of `Ω_D` is restriction of covector fields. -/
+/-- Restriction of sections of $`\Omega_D` is restriction of covector fields. -/
 @[simp]
 theorem differentialSheafSectionsEquiv_map (D : WeilDivisor X) {U V : Opens X} (h : V ⟶ U)
     (s : (differentialSheaf D).obj.obj (op U)) (y : V) :
@@ -294,8 +304,8 @@ section IsManifold
 
 variable [IsManifold 𝓘(ℂ) 1 X]
 
-/-- **Sections of `Ω_D` are meromorphic `1`-forms up to discrete sets.** Two sections of `Ω_D`
-over `U` which agree outside a closed discrete subset of `U` are equal. -/
+/-- *Sections of $`\Omega_D` are meromorphic $`1`-forms up to discrete sets.* Two sections of
+$`\Omega_D` over {lean}`U` which agree outside a closed discrete subset of {lean}`U` are equal. -/
 theorem eq_of_eventually_codiscrete {U : Opens X}
     {s t : (x : U) → TangentSpace 𝓘(ℂ) (x : X) →L[ℂ] ℂ} (hs : s ∈ differentialSections D U)
     (ht : t ∈ differentialSections D U) (h : ∀ᶠ y in codiscrete U, s y = t y) : s = t := by
@@ -320,8 +330,8 @@ theorem eq_of_eventually_codiscrete {U : Opens X}
   rw [es.self_of_nhds, et.self_of_nhds]
   exact (hω.holomorphicAt hD).apply_eq_of_eventually (hη.holomorphicAt hD) hωη
 
-/-- Two sections of `Ω_D` over `U` which agree on a punctured neighbourhood of every point of `U`
-are equal. -/
+/-- Two sections of $`\Omega_D` over {lean}`U` which agree on a punctured neighbourhood of every
+point of {lean}`U` are equal. -/
 theorem differentialSections.ext_of_eventually_nhdsNE {U : Opens X} {s t : differentialSections D U}
     (h : ∀ x : U, ∀ᶠ y in 𝓝[≠] x, s.val y = t.val y) : s = t :=
   Subtype.ext (eq_of_eventually_codiscrete s.property t.property
@@ -329,12 +339,12 @@ theorem differentialSections.ext_of_eventually_nhdsNE {U : Opens X} {s t : diffe
 
 end IsManifold
 
-/-! ### Global sections as `1`-forms -/
+/-! ### Global sections as $`1`-forms -/
 
 namespace differentialSections
 
 variable (D) in
-/-- A global section of `Ω_D`, read as a `1`-form on `X`. -/
+/-- A global section of $`\Omega_D`, read as a $`1`-form on {lean}`X`. -/
 def toOneForm : differentialSections D ⊤ →ₗ[ℂ] OneForm X where
   toFun s y := s.val ⟨y, trivial⟩
   map_add' _ _ := rfl
@@ -345,11 +355,12 @@ theorem toOneForm_apply (s : differentialSections D ⊤) (y : X) :
     toOneForm D s y = s.val ⟨y, trivial⟩ :=
   (rfl)
 
-/-- A global section of `Ω_D` is determined by its `1`-form. -/
+/-- A global section of $`\Omega_D` is determined by its $`1`-form. -/
 theorem toOneForm_injective (D : WeilDivisor X) : Function.Injective (toOneForm D) :=
   fun _ _ h ↦ Subtype.ext (funext fun y ↦ congrFun h y.val)
 
-/-- A global section of `Ω_D`, read as a `1`-form, is a local section of `Ω_D` at every point. -/
+/-- A global section of $`\Omega_D`, read as a $`1`-form, is a local section of $`\Omega_D` at every
+point. -/
 theorem isDifferentialSectionAt_toOneForm (s : differentialSections D ⊤) (x : X) :
     IsDifferentialSectionAt D (toOneForm D s) x := by
   obtain ⟨η, hη, e⟩ := mem_differentialSections_iff.1 s.property ⟨x, trivial⟩
@@ -357,7 +368,7 @@ theorem isDifferentialSectionAt_toOneForm (s : differentialSections D ⊤) (x : 
   rw [← (⊤ : Opens X).isOpenEmbedding'.map_nhds_eq ⟨x, trivial⟩, eventually_map]
   exact e.mono fun y hy ↦ hy.symm
 
-/-- On a connected surface, a nonzero global section of `Ω_D` has finite order everywhere. -/
+/-- On a connected surface, a nonzero global section of $`\Omega_D` has finite order everywhere. -/
 theorem order_toOneForm_ne_top [IsManifold 𝓘(ℂ) 1 X] [PreconnectedSpace X]
     {s : differentialSections D ⊤} (hs : s ≠ 0) (x : X) : (toOneForm D s).order x ≠ ⊤ := by
   intro hx
@@ -369,8 +380,8 @@ theorem order_toOneForm_ne_top [IsManifold 𝓘(ℂ) 1 X] [PreconnectedSpace X]
   exact ht.eventually
     (OneForm.eventually_apply_eq_zero_of_order_eq_top (eq_univ_iff_forall.1 hu y))
 
-/-- Two global sections of `Ω_D` whose `1`-forms agree on a punctured neighbourhood of every point
-of `X` are equal: the global form of `ext_of_eventually_nhdsNE`. -/
+/-- Two global sections of $`\Omega_D` whose $`1`-forms agree on a punctured neighbourhood of every
+point of {lean}`X` are equal: the global form of {name}`ext_of_eventually_nhdsNE`. -/
 theorem ext_of_eventually_nhdsNE_toOneForm [IsManifold 𝓘(ℂ) 1 X] {s t : differentialSections D ⊤}
     (h : ∀ x, ∀ᶠ y in 𝓝[≠] x, toOneForm D s y = toOneForm D t y) : s = t :=
   ext_of_eventually_nhdsNE fun x ↦
@@ -379,8 +390,8 @@ theorem ext_of_eventually_nhdsNE_toOneForm [IsManifold 𝓘(ℂ) 1 X] {s t : dif
 
 end differentialSections
 
-/-- **`H⁰(X, Ω) ≅` holomorphic `1`-forms.** The global sections of `Ω_0` are the holomorphic
-`1`-forms on `X`. -/
+/-- *$`H^0(X, \Omega) \cong` holomorphic $`1`-forms.* The global sections of $`\Omega_0` are the
+holomorphic $`1`-forms on {lean}`X`. -/
 def differentialSectionsZeroEquiv :
     differentialSections (0 : WeilDivisor X) ⊤ ≃ₗ[ℂ] holomorphicOneForms X where
   toFun s := ⟨differentialSections.toOneForm 0 s, mem_holomorphicOneForms.2 fun x ↦
@@ -405,8 +416,8 @@ theorem differentialSectionsZeroEquiv_symm_apply (ω : holomorphicOneForms X)
 
 /-! ### Increasing the divisor -/
 
-/-- For `D ≤ E`, a section of `Ω_D` gives a section of `Ω_E` after its values at the poles
-allowed by `E` are set to `0`. -/
+/-- For $`D \le E`, a section of $`\Omega_D` gives a section of $`\Omega_E` after its values at the
+poles allowed by {lean}`E` are set to $`0`. -/
 theorem ite_mem_differentialSections {E : WeilDivisor X} (h : D ≤ E) {U : Opens X}
     {s : (x : U) → TangentSpace 𝓘(ℂ) (x : X) →L[ℂ] ℂ} (hs : s ∈ differentialSections D U) :
     (fun y : U ↦ if E y ≤ 0 then s y else 0) ∈ differentialSections E U := by
@@ -418,7 +429,7 @@ theorem ite_mem_differentialSections {E : WeilDivisor X} (h : D ≤ E) {U : Open
   · rw [ite_eq_left hy', ite_eq_left hy', hy]
   · rw [ite_eq_right hy', ite_eq_right hy']
 
-/-- The map `Ω_D(U) → Ω_E(U)` for `D ≤ E`. -/
+/-- The map $`\Omega_D(U) \to \Omega_E(U)` for $`D \le E`. -/
 private def differentialSectionsMapOfLE {E : WeilDivisor X} (h : D ≤ E) (U : Opens X) :
     differentialSections D U →ₗ[ℂ] differentialSections E U where
   toFun s := ⟨fun y ↦ if E y ≤ 0 then s.val y else 0, ite_mem_differentialSections h s.property⟩
@@ -437,9 +448,9 @@ private def differentialSectionsMapOfLE {E : WeilDivisor X} (h : D ≤ E) (U : O
       -- As in `IsDifferentialSectionAt.const_smul`, `smul_zero` needs the fibre type explicitly.
       exact (smul_zero (A := TangentSpace 𝓘(ℂ) (y : X) →L[ℂ] ℂ) c).symm
 
-/-- **The inclusion `Ω_D ⟶ Ω_E` for `D ≤ E`.** On sections it is the identity on meromorphic
-`1`-forms; as covector fields, the values at the poles allowed by `E` are set to `0`
-(`differentialSheafMapOfLE_app`). -/
+/-- *The inclusion $`\Omega_D \longrightarrow \Omega_E` for $`D \le E`.* On sections it is the
+identity on meromorphic $`1`-forms; as covector fields, the values at the poles allowed by {lean}`E`
+are set to $`0` ({forward}`differentialSheafMapOfLE_app`). -/
 def differentialSheafMapOfLE {E : WeilDivisor X} (h : D ≤ E) :
     differentialSheaf D ⟶ differentialSheaf E where
   hom.app U := ModuleCat.ofHom (differentialSectionsMapOfLE h U.unop)
@@ -452,7 +463,7 @@ def differentialSheafMapOfLE {E : WeilDivisor X} (h : D ≤ E) :
     rfl
 
 -- Index past the unexposed section carriers, so that simp applies the lemma downstream.
-/-- The map of sections underlying `differentialSheafMapOfLE`. -/
+/-- The map of sections underlying {name}`differentialSheafMapOfLE`. -/
 @[simp]
 theorem differentialSheafMapOfLE_app {E : WeilDivisor X} (h : D ≤ E) (U : Opens X)
     (s : (differentialSheaf D).obj.obj (op U)) (y : U) :
@@ -464,7 +475,7 @@ section IsManifold
 
 variable [IsManifold 𝓘(ℂ) 1 X]
 
-/-- The inclusion `Ω_D ⟶ Ω_E` is injective on sections. -/
+/-- The inclusion $`\Omega_D \longrightarrow \Omega_E` is injective on sections. -/
 theorem differentialSheafMapOfLE_app_injective {E : WeilDivisor X} (h : D ≤ E) (U : Opens X) :
     Function.Injective ((differentialSheafMapOfLE h).hom.app (op U)) := by
   intro s t hst
@@ -488,7 +499,7 @@ theorem differentialSheafMapOfLE_app_injective {E : WeilDivisor X} (h : D ≤ E)
 
 end IsManifold
 
-/-- The map `Ω_D ⟶ Ω_D` is the identity. -/
+/-- The map $`\Omega_D \longrightarrow \Omega_D` is the identity. -/
 @[simp]
 theorem differentialSheafMapOfLE_refl :
     differentialSheafMapOfLE (le_refl D) = 𝟙 (differentialSheaf D) := by
@@ -507,7 +518,7 @@ theorem differentialSheafMapOfLE_refl :
   · exact (ite_eq_right hy).trans (apply_eq_zero_of_mem_differentialSections
       (differentialSheafSectionsEquiv D U.unop s).property (not_le.1 hy)).symm
 
-/-- The maps `Ω_D ⟶ Ω_E` compose. -/
+/-- The maps $`\Omega_D \longrightarrow \Omega_E` compose. -/
 @[reassoc (attr := simp)]
 theorem differentialSheafMapOfLE_comp {E F : WeilDivisor X} (hDE : D ≤ E) (hEF : E ≤ F) :
     differentialSheafMapOfLE hDE ≫ differentialSheafMapOfLE hEF =
@@ -531,7 +542,7 @@ section IsManifold
 
 variable [IsManifold 𝓘(ℂ) 1 X]
 
-/-- The map `Ω_D ⟶ Ω_E` is a monomorphism of sheaves. -/
+/-- The map $`\Omega_D \longrightarrow \Omega_E` is a monomorphism of sheaves. -/
 instance differentialSheafMapOfLE_mono {E : WeilDivisor X} (h : D ≤ E) :
     Mono (differentialSheafMapOfLE h) := by
   have (U : (Opens X)ᵒᵖ) : Mono ((differentialSheafMapOfLE h).hom.app U) :=

@@ -21,86 +21,102 @@ import TauCeti.Basic.Complex.OfRealSub
 import TauCeti.Analysis.SpecialFunctions.Integrals.Basic
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Arctan
 import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Poisson and Schwarz integrals on the upper half-plane
 
-For `z` in the upper half-plane `ℂ₊ = {Im z > 0}` and `x ∈ ℝ`, the **Poisson kernel**
+For $`z` in the upper half-plane $`\mathbb{C}_+ = \{\operatorname{Im} z > 0\}` and
+$`x \in \mathbb{R}`, the *Poisson kernel*
 
-`P(z, x) = Im z / (π |x - z| ^ 2)`
+$`P(z, x) = \operatorname{Im} z / (\pi |x - z|^2)`
 
-is the two-dimensional half-space Poisson kernel `TauCeti.halfSpacePoissonKernel 2` with unit
-inward normal `i`, read in the coordinates `Complex.orthonormalBasisOneI`. It has mass one on the
-real line and is dominated by a multiple of `1 / (1 + x ^ 2)`, so it can be integrated against
-every **Poisson-finite** measure `ν`, that is one with `∫ dν / (1 + x ^ 2) < ∞`.
+is the two-dimensional half-space Poisson kernel {lean}`TauCeti.halfSpacePoissonKernel 2` with unit
+inward normal $`i`, read in the coordinates {name}`Complex.orthonormalBasisOneI`. It has mass one on
+the real line and is dominated by a multiple of $`1 / (1 + x^2)`, so it can be integrated against
+every *Poisson-finite* measure $`\nu`, that is one with $`\int d\nu / (1 + x^2) < \infty`.
 
-The **Poisson integral** of `ν` is `P[ν](z) = ∫ P(z, x) dν(x)` and its **Schwarz integral** is
+The *Poisson integral* of $`\nu` is $`P[\nu](z) = \int P(z, x) \, d\nu(x)` and its *Schwarz
+integral* is
 
-`S[ν](z) = (1 / (π i)) ∫ (1 / (x - z) - x / (1 + x ^ 2)) dν(x)`.
+$`S[\nu](z) = (1 / (\pi i)) \int (1 / (x - z) - x / (1 + x^2)) \, d\nu(x)`.
 
-The Schwarz kernel is Tau Ceti's subtracted resolvent kernel `TauCeti.subtractedResolventKernel`,
-the Nevanlinna kernel `(1 + x z) / (x - z)` divided by `1 + x ^ 2`, hence bounded by a multiple of
-`1 / (1 + x ^ 2)`; its imaginary part is `π P(z, x)`. Integrating a locally dominated holomorphic
-kernel, `S[ν]` is holomorphic on `ℂ₊`, and `P[ν] = Re S[ν]` is therefore harmonic there.
+The Schwarz kernel is Tau Ceti's subtracted resolvent kernel
+{name}`TauCeti.subtractedResolventKernel`, the Nevanlinna kernel $`(1 + x z) / (x - z)` divided by
+$`1 + x^2`, hence bounded by a multiple of $`1 / (1 + x^2)`; its imaginary part is $`\pi P(z, x)`.
+Integrating a locally dominated holomorphic kernel, $`S[\nu]` is holomorphic on $`\mathbb{C}_+`, and
+$`P[\nu] = \operatorname{Re} S[\nu]` is therefore harmonic there.
 
 ## Main declarations
 
-* `TauCeti.upperHalfPlanePoissonKernel`: the Poisson kernel `P(z, x)`, with its explicit formula
-  `TauCeti.upperHalfPlanePoissonKernel_eq`.
-* `TauCeti.upperHalfPlanePoissonKernel_eq_cauchyPDFReal`: `P(z, ·)` is `cauchyPDFReal` with
-  location `Re z` and scale `Im z`, the Cauchy density when `Im z > 0` (for `Im z = 0` both vanish);
-  hence `TauCeti.integral_upperHalfPlanePoissonKernel`, `∫ P(z, x) dx = 1` on `ℂ₊`.
-* `TauCeti.upperHalfPlanePoissonKernel_add_mul_I_eq_cauchyPDFReal`: at height `y ≥ 0`,
-  `P(x + iy, t)` is `cauchyPDFReal` with location `0` and scale `y` at `t - x`, the Cauchy density
-  when `y > 0` (for `y = 0` both vanish); with
-  `TauCeti.upperHalfPlanePoissonKernel_add_mul_I_comm`, `P(x + iy, t) = P(t + iy, x)`.
-* `TauCeti.ofReal_upperHalfPlanePoissonKernel`: the Poisson kernel splits into Cauchy kernels,
-  `P(z, x) = (1 / (2πi)) (1 / (x - z) - 1 / (x - conj z))`.
-* `TauCeti.integral_norm_inv_ofReal_sub_sq`, `TauCeti.eLpNorm_inv_ofReal_sub`: off the real axis,
-  `∫ dx / |x - w|² = π / |Im w|`, so the Cauchy kernel `1 / (· - w)` lies in `L²(ℝ)` with norm
-  `√(π / |Im w|)`.
-* `TauCeti.setOf_lt_upperHalfPlanePoissonKernel`: the superlevel sets of `P(z, ·)` are balls
-  centred at `Re z`.
-* `TauCeti.upperHalfPlanePoissonKernel_le`: `P(z, x) ≤ C(z) / (1 + x ^ 2)`.
-* `TauCeti.subtractedResolventKernel_im_eq_pi_mul_upperHalfPlanePoissonKernel`: the imaginary part
-  of the Schwarz kernel is `π P(z, x)`.
-* `TauCeti.upperHalfPlanePoissonMeasure`, `TauCeti.IsPoissonFinite`: the Poisson measure
-  `dx / (1 + x ^ 2)`, which is `π` times the standard Cauchy distribution, and Poisson-finite
-  measures.
-* `TauCeti.IsPoissonFinite.isFiniteMeasureOnCompacts`: a Poisson-finite measure is finite on
-  compact sets, hence σ-finite.
-* `TauCeti.integrable_upperHalfPlanePoissonMeasure_iff_integrable_smul`: `h` is integrable for the
-  Poisson measure exactly when `h(x) / (1 + x ^ 2)` is Lebesgue integrable.
-* `TauCeti.upperHalfPlanePoissonIntegral`, `TauCeti.upperHalfPlaneSchwarzIntegral`: the Poisson and
-  Schwarz integrals of a measure on `ℝ`, which vanish off the real axis for a measure that is not
-  Poisson-finite (`TauCeti.upperHalfPlanePoissonIntegral_of_not_isPoissonFinite`,
-  `TauCeti.upperHalfPlaneSchwarzIntegral_of_not_isPoissonFinite`).
-* `TauCeti.upperHalfPlanePoissonIntegral_dirac`: `P[δₐ](z) = P(z, a)`, which is
-  `Im (-1 / (π (z - a)))` (`TauCeti.upperHalfPlanePoissonIntegral_dirac_eq_im`), with the case
-  `TauCeti.upperHalfPlanePoissonIntegral_dirac_zero_eq_im`: `P[δ₀](z) = Im (-1 / (π z))`.
-* `TauCeti.upperHalfPlanePoissonIntegral_volume_restrict_Icc`: the Poisson integral of Lebesgue
-  measure on `[a, b]` is `(arctan ((b - Re z) / Im z) - arctan ((a - Re z) / Im z)) / π`; as
-  `z → x ∉ {a, b}` through the upper half-plane it tends to `(sign (b - x) - sign (a - x)) / 2`,
-  that is to `1` inside `(a, b)` and to `0` outside `[a, b]`
-  (`TauCeti.tendsto_upperHalfPlanePoissonIntegral_volume_restrict_Icc`).
-* `TauCeti.upperHalfPlanePoissonLIntegral`: the extended Poisson integral in `[0, ∞]`, infinite on
-  `ℂ₊` exactly for measures that are not Poisson-finite
-  (`TauCeti.upperHalfPlanePoissonLIntegral_eq_top_iff`).
-* `TauCeti.isPoissonFinite_iff_integrable_upperHalfPlanePoissonKernel`: `ν` is Poisson-finite
-  exactly when `P(z, ·)` is `ν`-integrable.
-* `TauCeti.integrable_upperHalfPlanePoissonMeasure_iff`: for a.e. strongly measurable `h`,
-  `h ∈ L¹(Π)` for the Poisson measure `Π` exactly when `P[|h| dx](i) < ∞`.
-* `TauCeti.differentiableOn_upperHalfPlaneSchwarzIntegral`: `S[ν]` is holomorphic on `ℂ₊`.
-* `TauCeti.re_upperHalfPlaneSchwarzIntegral`: `Re S[ν] = P[ν]`.
-* `TauCeti.I_mul_upperHalfPlaneSchwarzIntegral`: `i S[ν]` is the integral of the subtracted
-  resolvent kernel against `ν / π`.
-* `TauCeti.harmonicOnNhd_upperHalfPlanePoissonIntegral`: `P[ν]` is harmonic on `ℂ₊`.
+* {forward}`TauCeti.upperHalfPlanePoissonKernel`: the Poisson kernel $`P(z, x)`, with its explicit
+  formula {forward}`TauCeti.upperHalfPlanePoissonKernel_eq`.
+* {forward}`TauCeti.upperHalfPlanePoissonKernel_eq_cauchyPDFReal`: $`P(z, \cdot)` is
+  {name (full := ProbabilityTheory.cauchyPDFReal)}`cauchyPDFReal` with location
+  $`\operatorname{Re} z` and scale $`\operatorname{Im} z`, the Cauchy density when
+  $`\operatorname{Im} z > 0` (for $`\operatorname{Im} z = 0` both vanish); hence
+  {forward}`TauCeti.integral_upperHalfPlanePoissonKernel`, $`\int P(z, x) \, dx = 1` on
+  $`\mathbb{C}_+`.
+* {forward}`TauCeti.upperHalfPlanePoissonKernel_add_mul_I_eq_cauchyPDFReal`: at height $`y \ge 0`,
+  $`P(x + iy, t)` is {name (full := ProbabilityTheory.cauchyPDFReal)}`cauchyPDFReal` with location
+  $`0` and scale $`y` at $`t - x`, the Cauchy density when $`y > 0` (for $`y = 0` both vanish); with
+  {forward}`TauCeti.upperHalfPlanePoissonKernel_add_mul_I_comm`, $`P(x + iy, t) = P(t + iy, x)`.
+* {forward}`TauCeti.ofReal_upperHalfPlanePoissonKernel`: the Poisson kernel splits into Cauchy
+  kernels, $`P(z, x) = (1 / (2\pi i)) (1 / (x - z) - 1 / (x - \operatorname{conj}(z)))`.
+* {forward}`TauCeti.integral_norm_inv_ofReal_sub_sq`, {forward}`TauCeti.eLpNorm_inv_ofReal_sub`: off
+  the real axis, $`\int dx / |x - w|^2 = \pi / |\operatorname{Im} w|`, so the Cauchy kernel
+  $`1 / (\cdot - w)` lies in $`L^2(\mathbb{R})` with norm $`\sqrt{\pi / |\operatorname{Im} w|}`.
+* {forward}`TauCeti.setOf_lt_upperHalfPlanePoissonKernel`: the superlevel sets of $`P(z, \cdot)` are
+  balls centred at $`\operatorname{Re} z`.
+* {forward}`TauCeti.upperHalfPlanePoissonKernel_le`: $`P(z, x) \le C(z) / (1 + x^2)`.
+* {forward}`TauCeti.subtractedResolventKernel_im_eq_pi_mul_upperHalfPlanePoissonKernel`: the
+  imaginary part of the Schwarz kernel is $`\pi P(z, x)`.
+* {forward}`TauCeti.upperHalfPlanePoissonMeasure`, {forward}`TauCeti.IsPoissonFinite`: the Poisson
+  measure $`dx / (1 + x^2)`, which is $`\pi` times the standard Cauchy distribution, and
+  Poisson-finite measures.
+* {forward}`TauCeti.IsPoissonFinite.isFiniteMeasureOnCompacts`: a Poisson-finite measure is finite
+  on compact sets, hence σ-finite.
+* {forward}`TauCeti.integrable_upperHalfPlanePoissonMeasure_iff_integrable_smul`: $`h` is integrable
+  for the Poisson measure exactly when $`h(x) / (1 + x^2)` is Lebesgue integrable.
+* {forward}`TauCeti.upperHalfPlanePoissonIntegral`,
+  {forward}`TauCeti.upperHalfPlaneSchwarzIntegral`: the Poisson and Schwarz integrals of a measure
+  on $`\mathbb{R}`, which vanish off the real axis for a measure that is not Poisson-finite
+  ({forward}`TauCeti.upperHalfPlanePoissonIntegral_of_not_isPoissonFinite`,
+  {forward}`TauCeti.upperHalfPlaneSchwarzIntegral_of_not_isPoissonFinite`).
+* {forward}`TauCeti.upperHalfPlanePoissonIntegral_dirac`: $`P[\delta_a](z) = P(z, a)`, which is
+  $`\operatorname{Im} (-1 / (\pi (z - a)))`
+  ({forward}`TauCeti.upperHalfPlanePoissonIntegral_dirac_eq_im`), with the case
+  {forward}`TauCeti.upperHalfPlanePoissonIntegral_dirac_zero_eq_im`:
+  $`P[\delta_0](z) = \operatorname{Im} (-1 / (\pi z))`.
+* {forward}`TauCeti.upperHalfPlanePoissonIntegral_volume_restrict_Icc`: the Poisson integral of
+  Lebesgue measure on $`[a, b]` is
+  $`(\operatorname{arctan}((b - \operatorname{Re} z) / \operatorname{Im} z) - \operatorname{arctan}((a - \operatorname{Re} z) / \operatorname{Im} z)) / \pi`;
+  as $`z \to x \notin \{a, b\}` through the upper half-plane it tends to
+  $`(\operatorname{sign}(b - x) - \operatorname{sign}(a - x)) / 2`, that is to $`1` inside $`(a, b)`
+  and to $`0` outside $`[a, b]`
+  ({forward}`TauCeti.tendsto_upperHalfPlanePoissonIntegral_volume_restrict_Icc`).
+* {forward}`TauCeti.upperHalfPlanePoissonLIntegral`: the extended Poisson integral in
+  $`[0, \infty]`, infinite on $`\mathbb{C}_+` exactly for measures that are not Poisson-finite
+  ({forward}`TauCeti.upperHalfPlanePoissonLIntegral_eq_top_iff`).
+* {forward}`TauCeti.isPoissonFinite_iff_integrable_upperHalfPlanePoissonKernel`: $`\nu` is
+  Poisson-finite exactly when $`P(z, \cdot)` is $`\nu`-integrable.
+* {forward}`TauCeti.integrable_upperHalfPlanePoissonMeasure_iff`: for a.e. strongly measurable $`h`,
+  $`h \in L^1(\Pi)` for the Poisson measure $`\Pi` exactly when $`P[|h| dx](i) < \infty`.
+* {forward}`TauCeti.differentiableOn_upperHalfPlaneSchwarzIntegral`: $`S[\nu]` is holomorphic on
+  $`\mathbb{C}_+`.
+* {forward}`TauCeti.re_upperHalfPlaneSchwarzIntegral`: $`\operatorname{Re} S[\nu] = P[\nu]`.
+* {forward}`TauCeti.I_mul_upperHalfPlaneSchwarzIntegral`: $`i S[\nu]` is the integral of the
+  subtracted resolvent kernel against $`\nu / \pi`.
+* {forward}`TauCeti.harmonicOnNhd_upperHalfPlanePoissonIntegral`: $`P[\nu]` is harmonic on
+  $`\mathbb{C}_+`.
 
 ## References
 
-* A. Poltoratski, *Pointwise convergence of the non-linear Fourier transform*, Ann. of Math. **200**
+* A. Poltoratski, _Pointwise convergence of the non-linear Fourier transform_, Ann. of Math. *200*
   (2024), Section 2.
-* J. B. Garnett, *Bounded Analytic Functions*, revised 1st ed., Springer (2007), Chapter I, §3.
+* J. B. Garnett, _Bounded Analytic Functions_, revised 1st ed., Springer (2007), Chapter I, §3.
 -/
 
 public section
@@ -115,49 +131,50 @@ namespace TauCeti
 
 /-! ### The Poisson kernel -/
 
-/-- The inward unit normal `i` of the upper half-plane, in the coordinates
-`Complex.orthonormalBasisOneI`. -/
+/-- The inward unit normal $`i` of the upper half-plane, in the coordinates
+{name}`Complex.orthonormalBasisOneI`. -/
 def upperHalfPlaneNormal : {w : EuclideanSpace ℝ (Fin 2) // ‖w‖ = 1} :=
   ⟨Complex.orthonormalBasisOneI.repr I, by simp⟩
 
-/-- The defining formula of `TauCeti.upperHalfPlaneNormal`. -/
+/-- The defining formula of {name}`TauCeti.upperHalfPlaneNormal`. -/
 theorem coe_upperHalfPlaneNormal :
     (upperHalfPlaneNormal : EuclideanSpace ℝ (Fin 2)) = Complex.orthonormalBasisOneI.repr I := by
   rw [upperHalfPlaneNormal]
 
-/-- The coordinate of `z` along the normal `i` is `Im z`. -/
+/-- The coordinate of {lean}`z` along the normal $`i` is $`\operatorname{Im} z`. -/
 @[simp]
 theorem inner_upperHalfPlaneNormal_repr (z : ℂ) :
     ⟪(upperHalfPlaneNormal : EuclideanSpace ℝ (Fin 2)), Complex.orthonormalBasisOneI.repr z⟫_ℝ =
       z.im := by
   simp [coe_upperHalfPlaneNormal, LinearIsometryEquiv.inner_map_map, Complex.inner]
 
-/-- The **Poisson kernel of the upper half-plane**, `P(z, x) = Im z / (π |x - z| ^ 2)` for a pole
-`z ∈ ℂ₊` and a boundary point `x ∈ ℝ`. It is the half-space Poisson kernel
-`TauCeti.halfSpacePoissonKernel 2` with unit inward normal `i` (`TauCeti.upperHalfPlaneNormal`),
-pole `z` and boundary point `x`, read through `Complex.orthonormalBasisOneI`;
-`TauCeti.upperHalfPlanePoissonKernel_eq` gives the explicit formula. -/
+/-- The *Poisson kernel of the upper half-plane*, $`P(z, x) = \operatorname{Im} z / (\pi |x - z|^2)`
+for a pole $`z \in \mathbb{C}_+` and a boundary point $`x \in \mathbb{R}`. It is the half-space
+Poisson kernel {lean}`TauCeti.halfSpacePoissonKernel 2` with unit inward normal $`i`
+({name}`TauCeti.upperHalfPlaneNormal`), pole {lean}`z` and boundary point {lean}`x`, read through
+{name}`Complex.orthonormalBasisOneI`; {forward}`TauCeti.upperHalfPlanePoissonKernel_eq` gives the
+explicit formula. -/
 def upperHalfPlanePoissonKernel (z : ℂ) (x : ℝ) : ℝ :=
   halfSpacePoissonKernel 2 upperHalfPlaneNormal
     (Complex.orthonormalBasisOneI.repr z) (Complex.orthonormalBasisOneI.repr x)
 
-/-- The defining formula of `TauCeti.upperHalfPlanePoissonKernel`. -/
+/-- The defining formula of {name}`TauCeti.upperHalfPlanePoissonKernel`. -/
 theorem upperHalfPlanePoissonKernel_def (z : ℂ) (x : ℝ) :
     upperHalfPlanePoissonKernel z x =
       halfSpacePoissonKernel 2 upperHalfPlaneNormal
         (Complex.orthonormalBasisOneI.repr z) (Complex.orthonormalBasisOneI.repr x) := by
   rw [upperHalfPlanePoissonKernel]
 
-/-- The explicit formula `P(z, x) = Im z / (π |x - z| ^ 2)` for the Poisson kernel of the upper
-half-plane. -/
+/-- The explicit formula $`P(z, x) = \operatorname{Im} z / (\pi |x - z|^2)` for the Poisson kernel
+of the upper half-plane. -/
 theorem upperHalfPlanePoissonKernel_eq (z : ℂ) (x : ℝ) :
     upperHalfPlanePoissonKernel z x = z.im / (π * normSq ((x : ℂ) - z)) := by
   have hinner : ⟪(I : ℂ), z⟫_ℝ = z.im := by simp [Complex.inner]
   rw [upperHalfPlanePoissonKernel_def, upperHalfPlaneNormal,
     halfSpacePoissonKernel_orthonormalBasisOneI_repr ⟨I, norm_I⟩, hinner, normSq_eq_norm_sq]
 
-/-- **The Poisson kernel splits into Cauchy kernels**:
-`P(z, x) = (1 / (2πi)) (1 / (x - z) - 1 / (x - conj z))`. -/
+/-- *The Poisson kernel splits into Cauchy kernels*:
+$`P(z, x) = (1 / (2\pi i)) (1 / (x - z) - 1 / (x - \operatorname{conj}(z)))`. -/
 theorem ofReal_upperHalfPlanePoissonKernel (z : ℂ) (x : ℝ) :
     (upperHalfPlanePoissonKernel z x : ℂ) =
       (2 * π * I)⁻¹ * (((x : ℂ) - z)⁻¹ - ((x : ℂ) - conj z)⁻¹) := by
@@ -207,7 +224,7 @@ theorem upperHalfPlanePoissonKernel_pos {z : ℂ} (hz : 0 < z.im) (x : ℝ) :
   rw [upperHalfPlanePoissonKernel_eq, normSq_ofReal_sub]
   positivity
 
-/-- At the pole `i`, `P(i, x) = 1 / (π (1 + x ^ 2))`. -/
+/-- At the pole $`i`, $`P(i, x) = 1 / (\pi (1 + x^2))`. -/
 @[simp]
 theorem upperHalfPlanePoissonKernel_I (x : ℝ) :
     upperHalfPlanePoissonKernel I x = (π * (1 + x ^ 2))⁻¹ := by
@@ -215,53 +232,56 @@ theorem upperHalfPlanePoissonKernel_I (x : ℝ) :
   simp only [I_im, I_re, sub_zero, one_pow, one_div]
   ring
 
-/-- For a pole `z` in the closed upper half-plane, `P(z, ·)` is `cauchyPDFReal` with location
-`Re z` and scale `Im z`. For `0 < Im z` this is the density of the Cauchy distribution; for
-`Im z = 0` both sides vanish. -/
+/-- For a pole {lean}`z` in the closed upper half-plane, $`P(z, \cdot)` is
+{name (full := ProbabilityTheory.cauchyPDFReal)}`cauchyPDFReal` with location $`\operatorname{Re} z`
+and scale $`\operatorname{Im} z`. For $`0 < \operatorname{Im} z` this is the density of the Cauchy
+distribution; for $`\operatorname{Im} z = 0` both sides vanish. -/
 theorem upperHalfPlanePoissonKernel_eq_cauchyPDFReal {z : ℂ} (hz : 0 ≤ z.im) (x : ℝ) :
     upperHalfPlanePoissonKernel z x = ProbabilityTheory.cauchyPDFReal z.re z.im.toNNReal x := by
   rw [upperHalfPlanePoissonKernel_eq, normSq_ofReal_sub, ProbabilityTheory.cauchyPDFReal_def,
     Real.coe_toNNReal _ hz, div_eq_mul_inv, mul_inv]
   ring
 
-/-- **The Poisson kernel of the upper half-plane has mass one**: `∫ P(z, x) dx = 1` for every pole
-`z ∈ ℂ₊`. -/
+/-- *The Poisson kernel of the upper half-plane has mass one*: $`\int P(z, x) \, dx = 1` for every
+pole $`z \in \mathbb{C}_+`. -/
 theorem integral_upperHalfPlanePoissonKernel {z : ℂ} (hz : 0 < z.im) :
     ∫ x : ℝ, upperHalfPlanePoissonKernel z x = 1 := by
   simp_rw [upperHalfPlanePoissonKernel_eq_cauchyPDFReal hz.le]
   exact ProbabilityTheory.integral_cauchyPDFReal_eq_one _ (Real.toNNReal_pos.2 hz).ne'
 
-/-- At height `y ≥ 0`, the Poisson kernel `P(x + iy, t)` is `cauchyPDFReal` with location `0`
-and scale `y`, evaluated at `t - x`. This is the Cauchy density when `y > 0`; for `y = 0` both
-sides vanish. -/
+/-- At height $`y \ge 0`, the Poisson kernel $`P(x + iy, t)` is
+{name (full := ProbabilityTheory.cauchyPDFReal)}`cauchyPDFReal` with location $`0` and scale
+{lean}`y`, evaluated at $`t - x`. This is the Cauchy density when $`y > 0`; for $`y = 0` both sides
+vanish. -/
 theorem upperHalfPlanePoissonKernel_add_mul_I_eq_cauchyPDFReal {y : ℝ} (hy : 0 ≤ y) (x t : ℝ) :
     upperHalfPlanePoissonKernel (x + y * I) t =
       ProbabilityTheory.cauchyPDFReal 0 y.toNNReal (t - x) := by
   rw [upperHalfPlanePoissonKernel_eq_cauchyPDFReal (by simpa using hy)]
   simp [ProbabilityTheory.cauchyPDFReal_def]
 
-/-- The explicit formula `P(x + iy, t) = y / (π ((t - x) ^ 2 + y ^ 2))`. -/
+/-- The explicit formula $`P(x + iy, t) = y / (\pi ((t - x)^2 + y^2))`. -/
 theorem upperHalfPlanePoissonKernel_add_mul_I_eq (x y t : ℝ) :
     upperHalfPlanePoissonKernel (x + y * I) t = y / (π * ((t - x) ^ 2 + y ^ 2)) := by
   rw [upperHalfPlanePoissonKernel_eq, normSq_ofReal_sub]
   simp
 
-/-- The Poisson kernel at height `y` is symmetric in the two real points:
-`P(x + iy, t) = P(t + iy, x)`. -/
+/-- The Poisson kernel at height {lean}`y` is symmetric in the two real points:
+$`P(x + iy, t) = P(t + iy, x)`. -/
 theorem upperHalfPlanePoissonKernel_add_mul_I_comm (x y t : ℝ) :
     upperHalfPlanePoissonKernel (x + y * I) t = upperHalfPlanePoissonKernel (t + y * I) x := by
   rw [upperHalfPlanePoissonKernel_add_mul_I_eq, upperHalfPlanePoissonKernel_add_mul_I_eq,
     ← neg_sub, neg_sq]
 
-/-- At height `y > 0`, `∫ P(x + iy, t) dx = 1`. -/
+/-- At height $`y > 0`, $`\int P(x + iy, t) \, dx = 1`. -/
 theorem integral_upperHalfPlanePoissonKernel_add_mul_I {y : ℝ} (hy : 0 < y) (t : ℝ) :
     ∫ x : ℝ, upperHalfPlanePoissonKernel (x + y * I) t = 1 := by
   simpa only [upperHalfPlanePoissonKernel_add_mul_I_comm _ y t] using
     integral_upperHalfPlanePoissonKernel (z := t + y * I) (by simpa using hy)
 
 /-- The superlevel sets of the Poisson kernel are balls centred at the real part of the pole: for
-`0 < t`, `t < P(z, s)` exactly when `|s - Re z| < √(Im z / (π t) - Im z ^ 2)`. For `Im z ≤ 0`
-both sides are empty. -/
+$`0 < t`, $`t < P(z, s)` exactly when
+$`|s - \operatorname{Re} z| < \sqrt{\operatorname{Im} z / (\pi t) - (\operatorname{Im} z)^2}`. For
+$`\operatorname{Im} z \le 0` both sides are empty. -/
 theorem setOf_lt_upperHalfPlanePoissonKernel (z : ℂ) {t : ℝ} (ht : 0 < t) :
     {s | t < upperHalfPlanePoissonKernel z s} =
       ball z.re (√(z.im / (π * t) - z.im ^ 2)) := by
@@ -278,9 +298,10 @@ theorem setOf_lt_upperHalfPlanePoissonKernel (z : ℂ) {t : ℝ} (ht : 0 < t) :
     lt_sub_iff_add_lt, lt_div_iff₀ (by positivity)]
   constructor <;> intro h <;> nlinarith [Real.pi_pos]
 
-/-- **The Poisson kernel decays like `1 / (1 + x ^ 2)`**: for a pole in the closed upper
-half-plane, `P(z, x) ≤ C(z) / (1 + x ^ 2)` with
-`C(z) = 2 (1 + (Re z) ^ 2) max (Im z) (1 / Im z) / π`. -/
+/-- *The Poisson kernel decays like $`1 / (1 + x^2)`*: for a pole in the closed upper half-plane,
+$`P(z, x) \le C(z) / (1 + x^2)` with
+$`C(z) = 2 (1 + (\operatorname{Re} z)^2) \max (\operatorname{Im} z) (1 / \operatorname{Im} z) / \pi`.
+-/
 theorem upperHalfPlanePoissonKernel_le {z : ℂ} (hz : 0 ≤ z.im) (x : ℝ) :
     upperHalfPlanePoissonKernel z x ≤
       2 * (1 + z.re ^ 2) * max z.im z.im⁻¹ / π / (1 + x ^ 2) := by
@@ -308,8 +329,9 @@ theorem upperHalfPlanePoissonKernel_le {z : ℂ} (hz : 0 ≤ z.im) (x : ℝ) :
     _ ≤ 2 * (1 + a ^ 2) * π * (max b b⁻¹ * (t + b ^ 2)) := by gcongr
     _ = 2 * (1 + a ^ 2) * max b b⁻¹ * (π * (t + b ^ 2)) := by ring
 
-/-- **The far part of the Poisson kernel.** If `|Re z - x| ≤ δ / 2` and `|s - x| > δ`, then
-`P(z, s) ≤ K Im z / (1 + s ^ 2)` with `K = 4 (2 + (1 + 2 x ^ 2) / δ ^ 2) / π`. -/
+/-- *The far part of the Poisson kernel.* If $`|\operatorname{Re} z - x| \le \delta / 2` and
+$`|s - x| > \delta`, then $`P(z, s) \le K \operatorname{Im} z / (1 + s^2)` with
+$`K = 4 (2 + (1 + 2 x^2) / \delta^2) / \pi`. -/
 theorem upperHalfPlanePoissonKernel_le_of_lt_abs_sub {z : ℂ} {x s δ : ℝ} (hz : 0 ≤ z.im)
     (hδ : 0 < δ) (hzx : |z.re - x| ≤ δ / 2) (hs : δ < |s - x|) :
     upperHalfPlanePoissonKernel z s ≤
@@ -345,7 +367,8 @@ theorem upperHalfPlanePoissonKernel_le_of_lt_abs_sub {z : ℂ} {x s δ : ℝ} (h
         rw [div_le_iff₀ (by positivity)]
         nlinarith [Real.pi_pos]
 
-/-- The imaginary part of the Schwarz kernel `TauCeti.subtractedResolventKernel` is `π P(z, x)`. -/
+/-- The imaginary part of the Schwarz kernel {name}`TauCeti.subtractedResolventKernel` is
+$`\pi P(z, x)`. -/
 theorem subtractedResolventKernel_im_eq_pi_mul_upperHalfPlanePoissonKernel (z : ℂ) (x : ℝ) :
     (subtractedResolventKernel z x).im = π * upperHalfPlanePoissonKernel z x := by
   rw [subtractedResolventKernel_im, upperHalfPlanePoissonKernel_eq]
@@ -355,18 +378,18 @@ theorem subtractedResolventKernel_im_eq_pi_mul_upperHalfPlanePoissonKernel (z : 
 
 /-! ### Poisson-finite measures -/
 
-/-- The **Poisson measure** `Π = dx / (1 + x ^ 2)` on the real line, the boundary weight of the
-upper half-plane Poisson kernel. Defined as `π` times the standard Cauchy distribution; it has
-density `1 / (1 + x ^ 2)` (`TauCeti.upperHalfPlanePoissonMeasure_eq_withDensity`). -/
+/-- The *Poisson measure* $`\Pi = dx / (1 + x^2)` on the real line, the boundary weight of the
+upper half-plane Poisson kernel. Defined as $`\pi` times the standard Cauchy distribution; it has
+density $`1 / (1 + x^2)` ({forward}`TauCeti.upperHalfPlanePoissonMeasure_eq_withDensity`). -/
 def upperHalfPlanePoissonMeasure : Measure ℝ :=
   ENNReal.ofReal π • ProbabilityTheory.cauchyMeasure 0 1
 
-/-- The defining formula of `TauCeti.upperHalfPlanePoissonMeasure`. -/
+/-- The defining formula of {name}`TauCeti.upperHalfPlanePoissonMeasure`. -/
 theorem upperHalfPlanePoissonMeasure_def :
     upperHalfPlanePoissonMeasure = ENNReal.ofReal π • ProbabilityTheory.cauchyMeasure 0 1 := by
   rw [upperHalfPlanePoissonMeasure]
 
-/-- The Poisson measure has density `1 / (1 + x ^ 2)` with respect to Lebesgue measure. -/
+/-- The Poisson measure has density $`1 / (1 + x^2)` with respect to Lebesgue measure. -/
 theorem upperHalfPlanePoissonMeasure_eq_withDensity :
     upperHalfPlanePoissonMeasure = volume.withDensity fun x ↦ ENNReal.ofReal (1 + x ^ 2)⁻¹ := by
   rw [upperHalfPlanePoissonMeasure_def,
@@ -380,7 +403,7 @@ theorem upperHalfPlanePoissonMeasure_eq_withDensity :
   field_simp
   simp [add_comm]
 
-/-- The Poisson measure has total mass `π`. -/
+/-- The Poisson measure has total mass $`\pi`. -/
 @[simp]
 theorem upperHalfPlanePoissonMeasure_univ :
     upperHalfPlanePoissonMeasure univ = ENNReal.ofReal π := by
@@ -391,14 +414,14 @@ instance instIsFiniteMeasureUpperHalfPlanePoissonMeasure :
     IsFiniteMeasure upperHalfPlanePoissonMeasure :=
   ⟨by simp [upperHalfPlanePoissonMeasure_univ]⟩
 
-/-- The Poisson measure `dx / (1 + x ^ 2)` is absolutely continuous with respect to Lebesgue
+/-- The Poisson measure $`dx / (1 + x^2)` is absolutely continuous with respect to Lebesgue
 measure. -/
 theorem upperHalfPlanePoissonMeasure_absolutelyContinuous :
     upperHalfPlanePoissonMeasure ≪ volume := by
   rw [upperHalfPlanePoissonMeasure_eq_withDensity]
   exact withDensity_absolutelyContinuous _ _
 
-/-- The Poisson measure `dx / (1 + x ^ 2)` is at most Lebesgue measure, since its density is at
+/-- The Poisson measure $`dx / (1 + x^2)` is at most Lebesgue measure, since its density is at
 most one. -/
 theorem upperHalfPlanePoissonMeasure_le_volume : upperHalfPlanePoissonMeasure ≤ volume := by
   rw [upperHalfPlanePoissonMeasure_eq_withDensity]
@@ -406,8 +429,8 @@ theorem upperHalfPlanePoissonMeasure_le_volume : upperHalfPlanePoissonMeasure �
   refine .of_forall fun x ↦ ENNReal.ofReal_le_one.mpr ?_
   exact inv_le_one_of_one_le₀ (by linarith [sq_nonneg x])
 
-/-- A function is integrable for the Poisson measure `dx / (1 + x ^ 2)` exactly when
-`h(x) / (1 + x ^ 2)` is Lebesgue integrable. -/
+/-- A function is integrable for the Poisson measure $`dx / (1 + x^2)` exactly when
+$`h(x) / (1 + x^2)` is Lebesgue integrable. -/
 theorem integrable_upperHalfPlanePoissonMeasure_iff_integrable_smul {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] {h : ℝ → E} :
     Integrable h upperHalfPlanePoissonMeasure ↔ Integrable (fun x ↦ (1 + x ^ 2)⁻¹ • h x) := by
@@ -430,8 +453,8 @@ theorem aestronglyMeasurable_of_integrable_upperHalfPlanePoissonMeasure {E : Typ
     withDensity_absolutelyContinuous' (by fun_prop)
       (.of_forall fun _ ↦ (ENNReal.ofReal_pos.2 (by positivity)).ne'))
 
-/-- On `[-R, R]` the Lebesgue integral of `f` is at most `1 + R ^ 2` times its integral against
-the Poisson measure `dx / (1 + x ^ 2)`. -/
+/-- On $`[-R, R]` the Lebesgue integral of {lean}`f` is at most $`1 + R^2` times its integral
+against the Poisson measure $`dx / (1 + x^2)`. -/
 theorem setLIntegral_Icc_le_mul_lintegral_upperHalfPlanePoissonMeasure (f : ℝ → ℝ≥0∞) (R : ℝ) :
     ∫⁻ s in Icc (-R) R, f s ≤
       ENNReal.ofReal (1 + R ^ 2) * ∫⁻ s, f s ∂upperHalfPlanePoissonMeasure := by
@@ -449,7 +472,7 @@ theorem setLIntegral_Icc_le_mul_lintegral_upperHalfPlanePoissonMeasure (f : ℝ 
   calc f s = ENNReal.ofReal 1 * f s := by simp
     _ ≤ _ := by gcongr
 
-/-- A function integrable for the Poisson measure is locally integrable on `ℝ`. -/
+/-- A function integrable for the Poisson measure is locally integrable on $`\mathbb{R}`. -/
 theorem locallyIntegrable_of_integrable_upperHalfPlanePoissonMeasure {E : Type*}
     [NormedAddCommGroup E] {h : ℝ → E} (hh : Integrable h upperHalfPlanePoissonMeasure) :
     LocallyIntegrable h := by
@@ -461,8 +484,9 @@ theorem locallyIntegrable_of_integrable_upperHalfPlanePoissonMeasure {E : Type*}
   exact (setLIntegral_Icc_le_mul_lintegral_upperHalfPlanePoissonMeasure _ R).trans_lt
     (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hh.2)
 
-/-- **The far part of a Poisson integral.** If `P(z, s) ≤ c / (1 + s ^ 2)` for every `s ∉ S`, the
-integral of `f` against the Poisson kernel `P(z, ·)` off `S` is at most `c ∫ f dΠ`. -/
+/-- *The far part of a Poisson integral.* If $`P(z, s) \le c / (1 + s^2)` for every $`s \notin S`,
+the integral of {lean}`f` against the Poisson kernel $`P(z, \cdot)` off {lean}`S` is at most
+$`c \int f \, d\Pi`. -/
 theorem lintegral_indicator_compl_mul_upperHalfPlanePoissonKernel_le {f : ℝ → ℝ≥0∞} {z : ℂ}
     {S : Set ℝ} {c : ℝ}
     (hc : ∀ s ∉ S, upperHalfPlanePoissonKernel z s ≤ c * (1 + s ^ 2)⁻¹) :
@@ -485,17 +509,17 @@ theorem lintegral_indicator_compl_mul_upperHalfPlanePoissonKernel_le {f : ℝ �
         rw [ENNReal.ofReal_mul' (by positivity)]
         ring
 
-/-- A measure `ν` on `ℝ` is **Poisson-finite** when `∫ dν / (1 + x ^ 2) < ∞`, that is when
-`x ↦ 1 / (1 + x ^ 2)` is `ν`-integrable. -/
+/-- A measure {lean}`ν` on $`\mathbb{R}` is *Poisson-finite* when $`\int d\nu / (1 + x^2) < \infty`,
+that is when $`x \mapsto 1 / (1 + x^2)` is {lean}`ν`-integrable. -/
 def IsPoissonFinite (ν : Measure ℝ) : Prop :=
   Integrable (fun x : ℝ ↦ (1 + x ^ 2)⁻¹) ν
 
-/-- The defining property of `TauCeti.IsPoissonFinite`. -/
+/-- The defining property of {name}`TauCeti.IsPoissonFinite`. -/
 theorem isPoissonFinite_iff (ν : Measure ℝ) :
     IsPoissonFinite ν ↔ Integrable (fun x : ℝ ↦ (1 + x ^ 2)⁻¹) ν := by
   rw [IsPoissonFinite]
 
-/-- `ν` is Poisson-finite exactly when `∫⁻ dν / (1 + x ^ 2) < ∞`. -/
+/-- {lean}`ν` is Poisson-finite exactly when $`\int^{-} d\nu / (1 + x^2) < \infty`. -/
 theorem isPoissonFinite_iff_lintegral_lt_top (ν : Measure ℝ) :
     IsPoissonFinite ν ↔ ∫⁻ x, ENNReal.ofReal (1 + x ^ 2)⁻¹ ∂ν < ∞ := by
   rw [isPoissonFinite_iff, Integrable, ← hasFiniteIntegral_iff_ofReal
@@ -521,7 +545,7 @@ theorem IsPoissonFinite.mono {μ ν : Measure ℝ} (hν : IsPoissonFinite ν) (h
     IsPoissonFinite μ :=
   (isPoissonFinite_iff _).2 (((isPoissonFinite_iff ν).1 hν).mono_measure h)
 
-/-- A Poisson-finite measure gives finite mass to every interval `[-R, R]`. -/
+/-- A Poisson-finite measure gives finite mass to every interval $`[-R, R]`. -/
 theorem IsPoissonFinite.measure_Icc_lt_top {ν : Measure ℝ} (hν : IsPoissonFinite ν) (R : ℝ) :
     ν (Icc (-R) R) < ∞ := by
   have hI := (isPoissonFinite_iff_lintegral_lt_top ν).1 hν
@@ -579,8 +603,8 @@ theorem IsPoissonFinite.integrable_upperHalfPlanePoissonKernel {ν : Measure ℝ
   rw [Real.norm_of_nonneg (upperHalfPlanePoissonKernel_nonneg hw x), ← div_eq_mul_inv]
   exact upperHalfPlanePoissonKernel_le hw x
 
-/-- The complex-valued Poisson kernel of a point `z` lies in `L^q` for Lebesgue measure for every
-exponent `q > 1 / 2`, since it is bounded and decays like `1 / x ^ 2`. -/
+/-- The complex-valued Poisson kernel of a point {lean}`z` lies in $`L^q` for Lebesgue measure for
+every exponent $`q > 1 / 2`, since it is bounded and decays like $`1 / x^2`. -/
 theorem _root_.Complex.memLp_upperHalfPlanePoissonKernel_ofReal (z : ℂ) {q : ℝ≥0∞}
     (hq : (1 / 2 : ℝ≥0∞) < q) :
     MemLp (fun x : ℝ ↦ (upperHalfPlanePoissonKernel z x : ℂ)) q volume := by
@@ -614,14 +638,14 @@ theorem _root_.Complex.memLp_upperHalfPlanePoissonKernel_ofReal (z : ℂ) {q : �
         rw [Real.div_rpow hC (by positivity), Real.norm_eq_abs, sq_abs,
           hexp, Real.rpow_neg (by positivity), div_eq_mul_inv]
 
-/-- The complex-valued Poisson kernel of a point `z` lies in `L^q` for Lebesgue measure for every
-exponent `q ≥ 1`. -/
+/-- The complex-valued Poisson kernel of a point {lean}`z` lies in $`L^q` for Lebesgue measure for
+every exponent $`q \ge 1`. -/
 theorem _root_.Complex.memLp_upperHalfPlanePoissonKernel_ofReal_of_one_le (z : ℂ) {q : ℝ≥0∞}
     [Fact (1 ≤ q)] : MemLp (fun x : ℝ ↦ (upperHalfPlanePoissonKernel z x : ℂ)) q volume :=
   z.memLp_upperHalfPlanePoissonKernel_ofReal
     ((ENNReal.half_lt_self one_ne_zero ENNReal.one_ne_top).trans_le Fact.out)
 
-/-- At every height, `x ↦ P(x + iy, t)` is Lebesgue integrable. -/
+/-- At every height, $`x \mapsto P(x + iy, t)` is Lebesgue integrable. -/
 theorem integrable_upperHalfPlanePoissonKernel_add_mul_I (y t : ℝ) :
     Integrable fun x : ℝ ↦ upperHalfPlanePoissonKernel (x + y * I) t := by
   simpa only [upperHalfPlanePoissonKernel_add_mul_I_comm _ y t] using
@@ -642,7 +666,9 @@ theorem isPoissonFinite_iff_integrable_upperHalfPlanePoissonKernel {ν : Measure
 
 /-! ### The Cauchy kernel on the real line -/
 
-/-- Off the real axis, `|1 / (x - w)|² = (π / |Im w|) P(Re w + i |Im w|, x)`. -/
+/-- Off the real axis,
+$`|1 / (x - w)|^2 = (\pi / |\operatorname{Im} w|) P(\operatorname{Re} w + i |\operatorname{Im} w|, x)`.
+-/
 theorem norm_inv_ofReal_sub_sq {w : ℂ} (hw : w.im ≠ 0) (x : ℝ) :
     ‖((x : ℂ) - w)⁻¹‖ ^ 2 =
       π / |w.im| * upperHalfPlanePoissonKernel (w.re + |w.im| * I) x := by
@@ -654,20 +680,21 @@ theorem norm_inv_ofReal_sub_sq {w : ℂ} (hw : w.im ≠ 0) (x : ℝ) :
     add_zero, add_im, mul_im, zero_add, sq_abs]
   field_simp
 
-/-- Off the real axis, `x ↦ |1 / (x - w)|²` is integrable. -/
+/-- Off the real axis, $`x \mapsto |1 / (x - w)|^2` is integrable. -/
 theorem integrable_norm_inv_ofReal_sub_sq {w : ℂ} (hw : w.im ≠ 0) :
     Integrable fun x : ℝ ↦ ‖((x : ℂ) - w)⁻¹‖ ^ 2 := by
   simp_rw [norm_inv_ofReal_sub_sq hw]
   exact (isPoissonFinite_volume.integrable_upperHalfPlanePoissonKernel _).const_mul _
 
-/-- **`∫ dx / |x - w|² = π / |Im w|`** for `w` off the real axis. -/
+/-- *$`\int dx / |x - w|^2 = \pi / |\operatorname{Im} w|`* for {lean}`w` off the real axis. -/
 theorem integral_norm_inv_ofReal_sub_sq {w : ℂ} (hw : w.im ≠ 0) :
     ∫ x : ℝ, ‖((x : ℂ) - w)⁻¹‖ ^ 2 = π / |w.im| := by
   simp_rw [norm_inv_ofReal_sub_sq hw]
   rw [integral_const_mul, integral_upperHalfPlanePoissonKernel (by simpa using hw), mul_one]
 
-/-- **The `L²` norm of the Cauchy kernel**: `‖1 / (· - w)‖_{L²(ℝ)} = √(π / |Im w|)` for `w` off
-the real axis. -/
+/-- *The $`L^2` norm of the Cauchy kernel*:
+$`\|1 / (\cdot - w)\|_{L^2(\mathbb{R})} = \sqrt{\pi / |\operatorname{Im} w|}` for {lean}`w` off the
+real axis. -/
 theorem eLpNorm_inv_ofReal_sub {w : ℂ} (hw : w.im ≠ 0) :
     eLpNorm (fun x : ℝ ↦ ((x : ℂ) - w)⁻¹) 2 volume = ENNReal.ofReal √(π / |w.im|) := by
   have h (x : ℝ) : ‖((x : ℂ) - w)⁻¹‖ₑ ^ (2 : ℝ) = ENNReal.ofReal (‖((x : ℂ) - w)⁻¹‖ ^ 2) := by
@@ -678,7 +705,7 @@ theorem eLpNorm_inv_ofReal_sub {w : ℂ} (hw : w.im ≠ 0) :
     (Eventually.of_forall fun x ↦ by positivity), integral_norm_inv_ofReal_sub_sq hw,
     ENNReal.ofReal_rpow_of_nonneg (by positivity) (by norm_num), Real.sqrt_eq_rpow, one_div]
 
-/-- Off the real axis, the Cauchy kernel `x ↦ 1 / (x - w)` lies in `L²(ℝ)`. -/
+/-- Off the real axis, the Cauchy kernel $`x \mapsto 1 / (x - w)` lies in $`L^2(\mathbb{R})`. -/
 theorem memLp_inv_ofReal_sub {w : ℂ} (hw : w.im ≠ 0) :
     MemLp (fun x : ℝ ↦ ((x : ℂ) - w)⁻¹) 2 volume := by
   rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero, eLpNorm_inv_ofReal_sub hw]
@@ -686,21 +713,23 @@ theorem memLp_inv_ofReal_sub {w : ℂ} (hw : w.im ≠ 0) :
 
 /-! ### The Poisson integral -/
 
-/-- The **Poisson integral** `P[ν](z) = ∫ P(z, x) dν(x)` of a measure `ν` on `ℝ`, as a real
-number. It is meaningful for a Poisson-finite measure `ν`; otherwise the Bochner integral takes the
-junk value `0` (`TauCeti.upperHalfPlanePoissonIntegral_of_not_isPoissonFinite`), and the divergent
-case `P[ν] = ∞` is expressed by the extended integral
-`TauCeti.upperHalfPlanePoissonLIntegral` (`TauCeti.upperHalfPlanePoissonLIntegral_eq_top_iff`). -/
+/-- The *Poisson integral* $`P[\nu](z) = \int P(z, x) \, d\nu(x)` of a measure {lean}`ν` on
+$`\mathbb{R}`, as a real number. It is meaningful for a Poisson-finite measure {lean}`ν`; otherwise
+the Bochner integral takes the junk value $`0`
+({forward}`TauCeti.upperHalfPlanePoissonIntegral_of_not_isPoissonFinite`), and the divergent case
+$`P[\nu] = \infty` is expressed by the extended integral
+{forward}`TauCeti.upperHalfPlanePoissonLIntegral`
+({forward}`TauCeti.upperHalfPlanePoissonLIntegral_eq_top_iff`). -/
 def upperHalfPlanePoissonIntegral (ν : Measure ℝ) (z : ℂ) : ℝ :=
   ∫ x, upperHalfPlanePoissonKernel z x ∂ν
 
-/-- The defining formula of `TauCeti.upperHalfPlanePoissonIntegral`. -/
+/-- The defining formula of {name}`TauCeti.upperHalfPlanePoissonIntegral`. -/
 theorem upperHalfPlanePoissonIntegral_def (ν : Measure ℝ) (z : ℂ) :
     upperHalfPlanePoissonIntegral ν z = ∫ x, upperHalfPlanePoissonKernel z x ∂ν := by
   rw [upperHalfPlanePoissonIntegral]
 
-/-- For a measure that is not Poisson-finite, the Poisson integral takes the junk value `0`: off the
-real axis the Poisson kernel is not integrable, and on it the kernel vanishes. -/
+/-- For a measure that is not Poisson-finite, the Poisson integral takes the junk value $`0`: off
+the real axis the Poisson kernel is not integrable, and on it the kernel vanishes. -/
 theorem upperHalfPlanePoissonIntegral_of_not_isPoissonFinite {ν : Measure ℝ}
     (hν : ¬IsPoissonFinite ν) (z : ℂ) : upperHalfPlanePoissonIntegral ν z = 0 := by
   rcases eq_or_ne z.im 0 with hz | hz
@@ -713,26 +742,27 @@ theorem upperHalfPlanePoissonIntegral_nonneg (ν : Measure ℝ) {z : ℂ} (hz : 
     0 ≤ upperHalfPlanePoissonIntegral ν z :=
   integral_nonneg (upperHalfPlanePoissonKernel_nonneg hz)
 
-/-- The Poisson integral scales with the measure: `P[c • ν] = c.toReal P[ν]`. -/
+/-- The Poisson integral scales with the measure: $`P[c \cdot \nu] =` {lean}`c.toReal` $`P[\nu]`. -/
 @[simp]
 theorem upperHalfPlanePoissonIntegral_smul_measure (ν : Measure ℝ) (c : ℝ≥0∞) (z : ℂ) :
     upperHalfPlanePoissonIntegral (c • ν) z = c.toReal * upperHalfPlanePoissonIntegral ν z := by
   rw [upperHalfPlanePoissonIntegral_def, integral_smul_measure, smul_eq_mul,
     ← upperHalfPlanePoissonIntegral_def]
 
-/-- The Poisson integral of Lebesgue measure is `1` on the upper half-plane. -/
+/-- The Poisson integral of Lebesgue measure is $`1` on the upper half-plane. -/
 @[simp]
 theorem upperHalfPlanePoissonIntegral_volume {z : ℂ} (hz : 0 < z.im) :
     upperHalfPlanePoissonIntegral volume z = 1 :=
   integral_upperHalfPlanePoissonKernel hz
 
-/-- The Poisson integral of the Dirac mass at `a` is the Poisson kernel `P(z, a)`. -/
+/-- The Poisson integral of the Dirac mass at {lean}`a` is the Poisson kernel $`P(z, a)`. -/
 @[simp]
 theorem upperHalfPlanePoissonIntegral_dirac (a : ℝ) (z : ℂ) :
     upperHalfPlanePoissonIntegral (Measure.dirac a) z = upperHalfPlanePoissonKernel z a := by
   rw [upperHalfPlanePoissonIntegral_def, integral_dirac]
 
-/-- The Poisson integral of the Dirac mass at `a` is `Im (-1 / (π (z - a)))`. -/
+/-- The Poisson integral of the Dirac mass at {lean}`a` is
+$`\operatorname{Im} (-1 / (\pi (z - a)))`. -/
 theorem upperHalfPlanePoissonIntegral_dirac_eq_im (a : ℝ) :
     upperHalfPlanePoissonIntegral (Measure.dirac a) =
       fun z => (-((π : ℂ) * (z - a))⁻¹).im := by
@@ -743,14 +773,16 @@ theorem upperHalfPlanePoissonIntegral_dirac_eq_im (a : ℝ) :
   · simp [inv_im]
     field_simp
 
-/-- The Poisson integral of the Dirac mass at `0` is `Im (-1 / (π z))`. -/
+/-- The Poisson integral of the Dirac mass at $`0` is $`\operatorname{Im} (-1 / (\pi z))`. -/
 theorem upperHalfPlanePoissonIntegral_dirac_zero_eq_im :
     upperHalfPlanePoissonIntegral (Measure.dirac 0) = fun z => (-((π : ℂ) * z)⁻¹).im := by
   simpa using upperHalfPlanePoissonIntegral_dirac_eq_im 0
 
-/-- **The Poisson integral of an interval**: for `a ≤ b`, the Poisson integral of Lebesgue measure
-on `[a, b]` is `(arctan ((b - Re z) / Im z) - arctan ((a - Re z) / Im z)) / π`. For `z` in the
-upper half-plane this is the angle under which `[a, b]` is seen from `z`, divided by `π`. -/
+/-- *The Poisson integral of an interval*: for $`a \le b`, the Poisson integral of Lebesgue measure
+on $`[a, b]` is
+$`(\operatorname{arctan}((b - \operatorname{Re} z) / \operatorname{Im} z) - \operatorname{arctan}((a - \operatorname{Re} z) / \operatorname{Im} z)) / \pi`.
+For {lean}`z` in the upper half-plane this is the angle under which $`[a, b]` is seen from
+{lean}`z`, divided by $`\pi`. -/
 theorem upperHalfPlanePoissonIntegral_volume_restrict_Icc {a b : ℝ} (hab : a ≤ b) (z : ℂ) :
     upperHalfPlanePoissonIntegral (volume.restrict (Icc a b)) z =
       (Real.arctan ((b - z.re) / z.im) - Real.arctan ((a - z.re) / z.im)) / π := by
@@ -761,10 +793,10 @@ theorem upperHalfPlanePoissonIntegral_volume_restrict_Icc {a b : ℝ} (hab : a �
   rw [upperHalfPlanePoissonKernel_eq, normSq_ofReal_sub, ← neg_sub z.re s, neg_sq]
   field_simp
 
-/-- **Boundary limits of the Poisson integral of an interval**: for `a ≤ b` and a real point
-`x ∉ {a, b}`, the Poisson integral of Lebesgue measure on `[a, b]` tends to
-`(sign (b - x) - sign (a - x)) / 2` as `z → x` through the upper half-plane, that is to `1` for
-`a < x < b` and to `0` for `x < a` or `x > b`. -/
+/-- *Boundary limits of the Poisson integral of an interval*: for $`a \le b` and a real point
+$`x \notin \{a, b\}`, the Poisson integral of Lebesgue measure on $`[a, b]` tends to
+$`(\operatorname{sign}(b - x) - \operatorname{sign}(a - x)) / 2` as $`z \to x` through the upper
+half-plane, that is to $`1` for $`a < x < b` and to $`0` for $`x < a` or $`x > b`. -/
 theorem tendsto_upperHalfPlanePoissonIntegral_volume_restrict_Icc {a b x : ℝ} (hab : a ≤ b)
     (hxa : x ≠ a) (hxb : x ≠ b) :
     Tendsto (upperHalfPlanePoissonIntegral (volume.restrict (Icc a b)))
@@ -778,20 +810,23 @@ theorem tendsto_upperHalfPlanePoissonIntegral_volume_restrict_Icc {a b x : ℝ} 
       (Real.sign (b - x) - Real.sign (a - x)) / 2 by field_simp] at h
   exact h.congr fun z => (upperHalfPlanePoissonIntegral_volume_restrict_Icc hab z).symm
 
-/-- The **extended Poisson integral** `P[ν](z) = ∫⁻ P(z, x) dν(x) ∈ [0, ∞]` of a measure `ν` on
-`ℝ`. On the upper half-plane it is finite exactly for Poisson-finite `ν`
-(`TauCeti.upperHalfPlanePoissonLIntegral_eq_top_iff`), where it agrees with the real-valued
-`TauCeti.upperHalfPlanePoissonIntegral` (`TauCeti.ofReal_upperHalfPlanePoissonIntegral`). -/
+/-- The *extended Poisson integral* $`P[\nu](z) = \int^{-} P(z, x) \, d\nu(x) \in [0, \infty]` of a
+measure {lean}`ν` on $`\mathbb{R}`. On the upper half-plane it is finite exactly for Poisson-finite
+{lean}`ν` ({forward}`TauCeti.upperHalfPlanePoissonLIntegral_eq_top_iff`), where it agrees with the
+real-valued {name}`TauCeti.upperHalfPlanePoissonIntegral`
+({forward}`TauCeti.ofReal_upperHalfPlanePoissonIntegral`). -/
 def upperHalfPlanePoissonLIntegral (ν : Measure ℝ) (z : ℂ) : ℝ≥0∞ :=
   ∫⁻ x, ENNReal.ofReal (upperHalfPlanePoissonKernel z x) ∂ν
 
-/-- The defining formula of `TauCeti.upperHalfPlanePoissonLIntegral`. -/
+/-- The defining formula of {name}`TauCeti.upperHalfPlanePoissonLIntegral`. -/
 theorem upperHalfPlanePoissonLIntegral_def (ν : Measure ℝ) (z : ℂ) :
     upperHalfPlanePoissonLIntegral ν z =
       ∫⁻ x, ENNReal.ofReal (upperHalfPlanePoissonKernel z x) ∂ν := by
   rw [upperHalfPlanePoissonLIntegral]
 
-/-- The extended Poisson integral of `f dx` is the integral of `f` against the Poisson kernel. -/
+/-- The extended Poisson integral of $`f \, dx` is the integral of {lean}`f` against the Poisson
+kernel.
+-/
 theorem upperHalfPlanePoissonLIntegral_withDensity {f : ℝ → ℝ≥0∞} (hf : AEMeasurable f)
     (z : ℂ) :
     upperHalfPlanePoissonLIntegral (volume.withDensity f) z =
@@ -800,8 +835,8 @@ theorem upperHalfPlanePoissonLIntegral_withDensity {f : ℝ → ℝ≥0∞} (hf 
     (measurable_upperHalfPlanePoissonKernel z).ennreal_ofReal.aemeasurable]
   simp only [Pi.mul_apply]
 
-/-- On the upper half-plane, the extended Poisson integral of `ν` is infinite exactly when `ν` is
-not Poisson-finite. -/
+/-- On the upper half-plane, the extended Poisson integral of {lean}`ν` is infinite exactly when
+{lean}`ν` is not Poisson-finite. -/
 theorem upperHalfPlanePoissonLIntegral_eq_top_iff {ν : Measure ℝ} {z : ℂ} (hz : 0 < z.im) :
     upperHalfPlanePoissonLIntegral ν z = ∞ ↔ ¬IsPoissonFinite ν := by
   rw [isPoissonFinite_iff_integrable_upperHalfPlanePoissonKernel hz.ne', Integrable,
@@ -810,8 +845,8 @@ theorem upperHalfPlanePoissonLIntegral_eq_top_iff {ν : Measure ℝ} {z : ℂ} (
   simp [(measurable_upperHalfPlanePoissonKernel z).aestronglyMeasurable, lt_top_iff_ne_top]
 
 /-- For a Poisson-finite measure, the real-valued Poisson integral is the extended one. In the
-closed lower half-plane both sides are `0`, since the kernel is nonpositive there and
-`ENNReal.ofReal` sends nonpositive reals to `0`. -/
+closed lower half-plane both sides are $`0`, since the kernel is nonpositive there and
+{name}`ENNReal.ofReal` sends nonpositive reals to $`0`. -/
 theorem ofReal_upperHalfPlanePoissonIntegral {ν : Measure ℝ} (hν : IsPoissonFinite ν) (z : ℂ) :
     ENNReal.ofReal (upperHalfPlanePoissonIntegral ν z) = upperHalfPlanePoissonLIntegral ν z := by
   rw [upperHalfPlanePoissonIntegral_def, upperHalfPlanePoissonLIntegral_def]
@@ -822,10 +857,10 @@ theorem ofReal_upperHalfPlanePoissonIntegral {ν : Measure ℝ} (hν : IsPoisson
     rw [ENNReal.ofReal_of_nonpos (integral_nonpos hP)]
     simp [ENNReal.ofReal_of_nonpos, hP]
 
-/-- **Integrability against the Poisson measure through the Poisson integral at `i`.** An almost
-everywhere strongly measurable `h : ℝ → E` lies in `L¹(Π)`, for the Poisson measure
-`Π = dx / (1 + x ^ 2)`, exactly when the extended Poisson integral of `|h| dx` is finite at `i`,
-as `P(i, x) = 1 / (π (1 + x ^ 2))`. -/
+/-- *Integrability against the Poisson measure through the Poisson integral at $`i`.* An almost
+everywhere strongly measurable $`h : \mathbb{R} \to E` lies in $`L^1(\Pi)`, for the Poisson measure
+$`\Pi = dx / (1 + x^2)`, exactly when the extended Poisson integral of $`|h| \, dx` is finite at
+$`i`, as $`P(i, x) = 1 / (\pi (1 + x^2))`. -/
 theorem integrable_upperHalfPlanePoissonMeasure_iff {E : Type*} [NormedAddCommGroup E]
     {h : ℝ → E} (hh : AEStronglyMeasurable h volume) :
     Integrable h upperHalfPlanePoissonMeasure ↔
@@ -847,7 +882,7 @@ theorem integrable_upperHalfPlanePoissonMeasure_iff {E : Type*} [NormedAddCommGr
     (inv_pos.mpr Real.pi_pos), false_or, iff_self_or]
   exact fun h0 ↦ h0 ▸ ENNReal.zero_lt_top
 
-/-- The extended Poisson integral of Lebesgue measure is `1` on the upper half-plane. -/
+/-- The extended Poisson integral of Lebesgue measure is $`1` on the upper half-plane. -/
 @[simp]
 theorem upperHalfPlanePoissonLIntegral_volume {z : ℂ} (hz : 0 < z.im) :
     upperHalfPlanePoissonLIntegral volume z = 1 := by
@@ -855,7 +890,7 @@ theorem upperHalfPlanePoissonLIntegral_volume {z : ℂ} (hz : 0 < z.im) :
     upperHalfPlanePoissonIntegral_volume hz, ENNReal.ofReal_one]
 
 /-- The norm of the Poisson integral is at most the extended Poisson integral in the closed upper
-half-plane: they agree for a Poisson-finite measure, and otherwise the Poisson integral is `0`. -/
+half-plane: they agree for a Poisson-finite measure, and otherwise the Poisson integral is $`0`. -/
 theorem enorm_upperHalfPlanePoissonIntegral_le (ν : Measure ℝ) {z : ℂ} (hz : 0 ≤ z.im) :
     ‖upperHalfPlanePoissonIntegral ν z‖ₑ ≤ upperHalfPlanePoissonLIntegral ν z := by
   by_cases hν : IsPoissonFinite ν
@@ -865,20 +900,22 @@ theorem enorm_upperHalfPlanePoissonIntegral_le (ν : Measure ℝ) {z : ℂ} (hz 
 
 /-! ### The Schwarz integral -/
 
-/-- The **Schwarz integral** `S[ν](z) = (1 / (π i)) ∫ (1 / (x - z) - x / (1 + x ^ 2)) dν(x)` of a
-measure `ν` on `ℝ`, the integral of the subtracted resolvent kernel
-`TauCeti.subtractedResolventKernel` divided by `π i`. -/
+/-- The *Schwarz integral*
+$`S[\nu](z) = (1 / (\pi i)) \int (1 / (x - z) - x / (1 + x^2)) \, d\nu(x)` of a measure {lean}`ν` on
+$`\mathbb{R}`, the integral of the subtracted resolvent kernel
+{name}`TauCeti.subtractedResolventKernel` divided by $`\pi i`. -/
 def upperHalfPlaneSchwarzIntegral (ν : Measure ℝ) (z : ℂ) : ℂ :=
   ((π : ℂ) * I)⁻¹ * ∫ x, subtractedResolventKernel z x ∂ν
 
-/-- The defining formula of `TauCeti.upperHalfPlaneSchwarzIntegral`. -/
+/-- The defining formula of {name}`TauCeti.upperHalfPlaneSchwarzIntegral`. -/
 theorem upperHalfPlaneSchwarzIntegral_def (ν : Measure ℝ) (z : ℂ) :
     upperHalfPlaneSchwarzIntegral ν z =
       ((π : ℂ) * I)⁻¹ * ∫ x, subtractedResolventKernel z x ∂ν := by
   rw [upperHalfPlaneSchwarzIntegral]
 
-/-- `i S[ν](z) = (1 / π) ∫ (1 / (x - z) - x / (1 + x ^ 2)) dν(x)` is the integral of the
-subtracted resolvent kernel against the measure `ν / π`, the form of a Herglotz representation. -/
+/-- $`i S[\nu](z) = (1 / \pi) \int (1 / (x - z) - x / (1 + x^2)) \, d\nu(x)` is the integral of the
+subtracted resolvent kernel against the measure $`\nu / \pi`, the form of a Herglotz representation.
+-/
 theorem I_mul_upperHalfPlaneSchwarzIntegral (ν : Measure ℝ) (z : ℂ) :
     I * upperHalfPlaneSchwarzIntegral ν z =
       ∫ x, subtractedResolventKernel z x ∂(ENNReal.ofReal π⁻¹ • ν) := by
@@ -889,13 +926,13 @@ theorem I_mul_upperHalfPlaneSchwarzIntegral (ν : Measure ℝ) (z : ℂ) :
   field_simp
 
 /-- Off the real axis, the Schwarz integral of a measure that is not Poisson-finite takes the junk
-value `0`, since the subtracted resolvent kernel is not integrable there. -/
+value $`0`, since the subtracted resolvent kernel is not integrable there. -/
 theorem upperHalfPlaneSchwarzIntegral_of_not_isPoissonFinite {ν : Measure ℝ}
     (hν : ¬IsPoissonFinite ν) {z : ℂ} (hz : z.im ≠ 0) : upperHalfPlaneSchwarzIntegral ν z = 0 := by
   rw [upperHalfPlaneSchwarzIntegral_def, integral_subtractedResolventKernel_eq_zero
     (mt (isPoissonFinite_iff_lintegral_lt_top ν).2 hν) hz, mul_zero]
 
-/-- At `z = i` the Schwarz integral is real: `S[ν](i) = (1 / π) ∫ dν / (1 + x ^ 2)`. -/
+/-- At $`z = i` the Schwarz integral is real: $`S[\nu](i) = (1 / \pi) \int d\nu / (1 + x^2)`. -/
 @[simp]
 theorem upperHalfPlaneSchwarzIntegral_I (ν : Measure ℝ) :
     upperHalfPlaneSchwarzIntegral ν I = ((π⁻¹ * ∫ x, (1 + x ^ 2)⁻¹ ∂ν : ℝ) : ℂ) := by
@@ -904,8 +941,9 @@ theorem upperHalfPlaneSchwarzIntegral_I (ν : Measure ℝ) :
   push_cast
   field_simp
 
-/-- **The Poisson integral is the real part of the Schwarz integral**: `Re S[ν] = P[ν]`. For a
-measure that is not Poisson-finite both sides take the junk value `0`. -/
+/-- *The Poisson integral is the real part of the Schwarz integral*:
+$`\operatorname{Re} S[\nu] = P[\nu]`. For a measure that is not Poisson-finite both sides take the
+junk value $`0`. -/
 theorem re_upperHalfPlaneSchwarzIntegral (ν : Measure ℝ) (z : ℂ) :
     (upperHalfPlaneSchwarzIntegral ν z).re = upperHalfPlanePoissonIntegral ν z := by
   rw [upperHalfPlaneSchwarzIntegral_def]
@@ -923,17 +961,18 @@ theorem re_upperHalfPlaneSchwarzIntegral (ν : Measure ℝ) (z : ℂ) :
     · refine (upperHalfPlanePoissonIntegral_of_not_isPoissonFinite (fun hν ↦ hK ?_) z).symm
       exact integrable_subtractedResolventKernel ((isPoissonFinite_iff_lintegral_lt_top ν).1 hν) hz
 
-/-- The imaginary part of the integrated Schwarz kernel `TauCeti.subtractedResolventKernel` is `π`
-times the Poisson integral; this is `TauCeti.re_upperHalfPlaneSchwarzIntegral` before the
-normalization by `(π i)⁻¹`. If `ν` is not Poisson-finite, both sides take the junk value `0`. -/
+/-- The imaginary part of the integrated Schwarz kernel {name}`TauCeti.subtractedResolventKernel` is
+$`\pi` times the Poisson integral; this is {name}`TauCeti.re_upperHalfPlaneSchwarzIntegral` before
+the normalization by $`(\pi i)^{-1}`. If {lean}`ν` is not Poisson-finite, both sides take the junk
+value $`0`. -/
 theorem im_integral_subtractedResolventKernel (ν : Measure ℝ) (z : ℂ) :
     (∫ t, subtractedResolventKernel z t ∂ν).im = π * upperHalfPlanePoissonIntegral ν z := by
   rw [← re_upperHalfPlaneSchwarzIntegral, upperHalfPlaneSchwarzIntegral_def]
   simp [← ofReal_inv]
 
-/-- **The Schwarz integral is holomorphic** on the upper half-plane, for every measure `ν`. For a
-measure that is not Poisson-finite it is the junk value `0` there
-(`TauCeti.upperHalfPlaneSchwarzIntegral_of_not_isPoissonFinite`). -/
+/-- *The Schwarz integral is holomorphic* on the upper half-plane, for every measure {lean}`ν`. For
+a measure that is not Poisson-finite it is the junk value $`0` there
+({name}`TauCeti.upperHalfPlaneSchwarzIntegral_of_not_isPoissonFinite`). -/
 theorem differentiableOn_upperHalfPlaneSchwarzIntegral (ν : Measure ℝ) :
     DifferentiableOn ℂ (upperHalfPlaneSchwarzIntegral ν) UpperHalfPlane.upperHalfPlaneSet := by
   by_cases hν : IsPoissonFinite ν
@@ -966,8 +1005,8 @@ theorem differentiableOn_upperHalfPlaneSchwarzIntegral (ν : Measure ℝ) :
     exact ((((differentiableAt_const _).sub differentiableAt_id).inv hxw).sub_const
       _).differentiableWithinAt
 
-/-- **The Poisson integral is harmonic** on the upper half-plane, for every measure `ν` (for a
-measure that is not Poisson-finite it is the junk value `0` there). -/
+/-- *The Poisson integral is harmonic* on the upper half-plane, for every measure {lean}`ν` (for a
+measure that is not Poisson-finite it is the junk value $`0` there). -/
 theorem harmonicOnNhd_upperHalfPlanePoissonIntegral (ν : Measure ℝ) :
     HarmonicOnNhd (upperHalfPlanePoissonIntegral ν) UpperHalfPlane.upperHalfPlaneSet := by
   intro z hz

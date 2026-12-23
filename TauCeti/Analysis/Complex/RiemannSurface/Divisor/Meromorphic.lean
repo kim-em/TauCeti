@@ -10,42 +10,45 @@ public import TauCeti.Analysis.Complex.RiemannSurface.FunctionField.Order
 public import TauCeti.Analysis.Complex.RiemannSurface.Degree
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import TauCeti.Analysis.Complex.RiemannSurface.FunctionField.Divisor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Divisor sections as meromorphic functions
 
-Global sections of `𝒪_D` use representatives which are zero wherever `D` permits a pole.
-Consequently even a constant meromorphic function need not have a constant representative.
-This file embeds these sections linearly into the field of meromorphic functions using
-`MeromorphicFunction.ofMeromorphic`, which fills removable singularities and poles on the
-native Riemann sphere. The embedding preserves the order bound and is injective despite the
-normalization of representatives.
+Global sections of $`\mathcal{O}_D` use representatives which are zero wherever $`D` permits a pole.
+Consequently even a constant meromorphic function need not have a constant representative. This file
+embeds these sections linearly into the field of meromorphic functions using
+{name (full := TauCeti.RiemannSurface.MeromorphicFunction.ofMeromorphic)}`MeromorphicFunction.ofMeromorphic`,
+which fills removable singularities and poles on the native Riemann sphere. The embedding preserves
+the order bound and is injective despite the normalization of representatives.
 
-If the space of sections has dimension greater than one, its image cannot consist only of
-constants. On a compact connected Riemann surface this produces a finite holomorphic map to
-the sphere, with the prescribed pole bound. This is the linear-algebra step converting a
-lower bound on the dimension of a divisor's section space into an actual finite map. When the
-divisor `D` bounding the poles is effective, the degree of this map is at most `deg D`, so a
-section space of dimension at least two for the divisor of a single point gives a map of degree
-one. More generally, for `D = n[p]`,
-`TauCeti.RiemannSurface.exists_finiteHolomorphicMap_singlePole_of_one_lt_finrank_divisorSections`
-specializes `TauCeti.RiemannSurface.exists_finiteHolomorphicMap_of_one_lt_finrank_divisorSections`:
-it gives a map whose sole pole is `p`, with order minus its degree and degree at most `n`.
-This converts a Riemann–Roch dimension bound into a map with a prescribed pole; the fibre and
-order conclusions come from
-`TauCeti.RiemannSurface.FiniteHolomorphicMap.singlePole_of_neg_le_meromorphicOrderAt` and its
+If the space of sections has dimension greater than one, its image cannot consist only of constants.
+On a compact connected Riemann surface this produces a finite holomorphic map to the sphere, with
+the prescribed pole bound. This is the linear-algebra step converting a lower bound on the dimension
+of a divisor's section space into an actual finite map. When the divisor $`D` bounding the poles is
+effective, the degree of this map is at most $`\deg D`, so a section space of dimension at least two
+for the divisor of a single point gives a map of degree one. More generally, for $`D = n[p]`,
+{forward}`TauCeti.RiemannSurface.exists_finiteHolomorphicMap_singlePole_of_one_lt_finrank_divisorSections`
+specializes
+{forward}`TauCeti.RiemannSurface.exists_finiteHolomorphicMap_of_one_lt_finrank_divisorSections`: it
+gives a map whose sole pole is $`p`, with order minus its degree and degree at most $`n`. This
+converts a Riemann–Roch dimension bound into a map with a prescribed pole; the fibre and order
+conclusions come from
+{name}`TauCeti.RiemannSurface.FiniteHolomorphicMap.singlePole_of_neg_le_meromorphicOrderAt` and its
 underlying pullback-divisor bound
-`FiniteHolomorphicMap.divisorPullback_ofPoint_infty_le_of_neg_le_meromorphicOrderAt`.
+{name (full := TauCeti.RiemannSurface.FiniteHolomorphicMap.divisorPullback_ofPoint_infty_le_of_neg_le_meromorphicOrderAt)}`FiniteHolomorphicMap.divisorPullback_ofPoint_infty_le_of_neg_le_meromorphicOrderAt`.
 
-If adding a point `x` to `D` enlarges the space of sections, a new section is a meromorphic
-function whose order at `x` is exactly the newly allowed `-(D(x) + 1)`.
+If adding a point $`x` to $`D` enlarges the space of sections, a new section is a meromorphic
+function whose order at $`x` is exactly the newly allowed $`-(D(x) + 1)`.
 
 Since principal divisors have degree zero, the same embedding shows that a divisor of negative
 degree on a compact connected Riemann surface has no nonzero global sections.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
   §16, for divisor sections and the construction of meromorphic functions from a dimension bound.
 -/
 
@@ -65,8 +68,8 @@ namespace divisorSections
 
 variable {D : WeilDivisor X}
 
-/-- Embed global sections of `𝒪_D` into meromorphic functions, filling in their normalized
-values at the points where poles are allowed. -/
+/-- Embed global sections of $`\mathcal{O}_D` into meromorphic functions, filling in their
+normalized values at the points where poles are allowed. -/
 def toMeromorphic (D : WeilDivisor X) :
     divisorSections D ⊤ →ₗ[ℂ] MeromorphicFunction X where
   toFun f := MeromorphicFunction.ofMeromorphic fun x ↦ (isDivisorSectionAt f x).meromorphicAt
@@ -113,7 +116,7 @@ theorem order_toMeromorphic (f : divisorSections D ⊤) (x : X) :
   rw [MeromorphicFunction.order_apply,
     meromorphicOrderAt_congr (finitePart_toMeromorphic_eventuallyEq f x)]
 
-/-- The embedding preserves the defining pole and zero bound of `𝒪_D`. -/
+/-- The embedding preserves the defining pole and zero bound of $`\mathcal{O}_D`. -/
 theorem neg_le_order_toMeromorphic (f : divisorSections D ⊤) (x : X) :
     ((-D x : ℤ) : WithTop ℤ) ≤ MeromorphicFunction.order x (toMeromorphic D f) := by
   rw [order_toMeromorphic]
@@ -153,16 +156,16 @@ theorem mem_range_toMeromorphic_iff (f : MeromorphicFunction X) :
     (fun x ↦ (isDivisorSectionAt s x).meromorphicAt) f.meromorphicAt_finitePart hEq).trans
       (MeromorphicFunction.ofMeromorphic_finitePart f)
 
-/-- The images of the section spaces grow with the divisor: if `D ≤ E`, every meromorphic
-function satisfying the bound of `𝒪(D)` satisfies that of `𝒪(E)`. -/
+/-- The images of the section spaces grow with the divisor: if $`D \le E`, every meromorphic
+function satisfying the bound of $`\mathcal{O}(D)` satisfies that of $`\mathcal{O}(E)`. -/
 theorem range_toMeromorphic_mono {D E : WeilDivisor X} (h : D ≤ E) :
     (toMeromorphic D).range ≤ (toMeromorphic E).range := fun f hf ↦ by
   rw [mem_range_toMeromorphic_iff] at hf ⊢
   exact fun y ↦ le_trans (WithTop.coe_le_coe.2 (neg_le_neg (Finsupp.le_def.1 h y))) (hf y)
 
-/-- **A jump in the section spaces gives a function of exact pole order.** If adding a point `x`
-to a divisor `D` raises the dimension of the global sections, then some meromorphic function
-satisfies the bound of `𝒪(D + [x])` and has order exactly `-(D(x) + 1)` at `x`. -/
+/-- *A jump in the section spaces gives a function of exact pole order.* If adding a point {lean}`x`
+to a divisor {lean}`D` raises the dimension of the global sections, then some meromorphic function
+satisfies the bound of $`\mathcal{O}(D + [x])` and has order exactly $`-(D(x) + 1)` at {lean}`x`. -/
 theorem _root_.TauCeti.RiemannSurface.MeromorphicFunction.exists_order_eq_neg_of_finrank_lt
     {D : WeilDivisor X} {x : X}
     (h : Module.finrank ℂ (divisorSections D ⊤) <
@@ -221,7 +224,7 @@ theorem exists_toMeromorphic_notMem_range_algebraMap (D : WeilDivisor X)
   omega
 
 /-- On a compact connected Riemann surface a divisor of negative degree has no nonzero global
-sections: the divisor of the meromorphic image of a nonzero section is bounded below by `-D` and
+sections: the divisor of the meromorphic image of a nonzero section is bounded below by $`-D` and
 has degree zero. -/
 theorem eq_zero_of_degree_neg [CompactSpace X] [T2Space X] (hD : WeilDivisor.degree D < 0)
     (f : divisorSections D ⊤) : f = 0 := by
@@ -242,7 +245,7 @@ section DegreeNeg
 
 variable [CompactSpace X] [T2Space X] {D : WeilDivisor X}
 
-/-- On a compact connected Riemann surface, `H⁰(𝒪(D))` vanishes when `deg D < 0`. -/
+/-- On a compact connected Riemann surface, $`H^0(\mathcal{O}(D))` vanishes when $`\deg D < 0`. -/
 theorem isZero_divisorSheaf_globalSections_of_degree_neg (hD : WeilDivisor.degree D < 0) :
     Limits.IsZero ((divisorSheaf D).obj.obj (op ⊤)) :=
   ModuleCat.isZero_iff_subsingleton.2 ⟨fun f g ↦ (divisorSheafSectionsEquiv D ⊤).injective <| by
@@ -253,7 +256,7 @@ end DegreeNeg
 
 /-- A dimension bound on global divisor sections produces an actual finite holomorphic map
 from a compact connected Riemann surface to the sphere. The order of its affine part is bounded
-below by `-D`, so all poles lie among the points where `D` is positive. -/
+below by $`-D`, so all poles lie among the points where {lean}`D` is positive. -/
 theorem exists_finiteHolomorphicMap_of_one_lt_finrank_divisorSections [CompactSpace X]
     (D : WeilDivisor X) (hD : 1 < Module.finrank ℂ (divisorSections D ⊤)) :
     ∃ F : FiniteHolomorphicMap X (OnePoint ℂ),
@@ -268,16 +271,16 @@ theorem exists_finiteHolomorphicMap_of_one_lt_finrank_divisorSections [CompactSp
     divisorSections.neg_le_order_toMeromorphic s
 
 /-- A divisor of negative degree has no nonzero global sections: a nonzero section is a meromorphic
-function whose principal divisor is at least `-D`, and principal divisors have degree zero. -/
+function whose principal divisor is at least $`-D`, and principal divisors have degree zero. -/
 theorem finrank_divisorSheaf_eq_zero_of_degree_neg [CompactSpace X] [T2Space X]
     {D : WeilDivisor X} (hD : WeilDivisor.degree D < 0) :
     Module.finrank ℂ ((divisorSheaf D).obj.obj (Opposite.op ⊤)) = 0 :=
   have := ModuleCat.isZero_iff_subsingleton.1 (isZero_divisorSheaf_globalSections_of_degree_neg hD)
   Module.finrank_zero_of_subsingleton
 
-/-- **A second section of `𝒪(x)` gives a degree-one map to `ℙ¹`.** If the global sections of the
-divisor of a point `x` on a compact connected Riemann surface have dimension greater than one,
-there is a finite holomorphic map `X → ℙ¹` of degree one. -/
+/-- *A second section of $`\mathcal{O}(x)` gives a degree-one map to $`\mathbb{P}^1`.* If the global
+sections of the divisor of a point {lean}`x` on a compact connected Riemann surface have dimension
+greater than one, there is a finite holomorphic map $`X \to \mathbb{P}^1` of degree one. -/
 theorem exists_finiteHolomorphicMap_degree_eq_one_of_one_lt_finrank_divisorSections_ofPoint
     [CompactSpace X] [T2Space X] {x : X}
     (hx : 1 < Module.finrank ℂ (divisorSections (WeilDivisor.ofPoint x) ⊤)) :
@@ -289,9 +292,9 @@ theorem exists_finiteHolomorphicMap_degree_eq_one_of_one_lt_finrank_divisorSecti
   have := degree_pos F
   omega
 
-/-- If the global sections of `𝒪(n[p])` have complex dimension at least two, there is a finite
-holomorphic map of degree at most `n` whose fibre over infinity is `{p}` and whose affine part
-has meromorphic order minus its degree at `p`. -/
+/-- If the global sections of $`\mathcal{O}(n[p])` have complex dimension at least two, there is a
+finite holomorphic map of degree at most {lean}`n` whose fibre over infinity is
+{lean}`({p} : Set X)` and whose affine part has meromorphic order minus its degree at {lean}`p`. -/
 theorem exists_finiteHolomorphicMap_singlePole_of_one_lt_finrank_divisorSections
     [CompactSpace X] [T2Space X]
     (p : X) (n : ℕ) (h : 1 < Module.finrank ℂ (divisorSections (n • WeilDivisor.ofPoint p) ⊤)) :

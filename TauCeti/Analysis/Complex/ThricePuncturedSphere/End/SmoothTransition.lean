@@ -7,17 +7,21 @@ module
 
 public import TauCeti.Analysis.Complex.ThricePuncturedSphere.End.Coordinate
 public import TauCeti.Analysis.SpecialFunctions.SmoothTransition.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The smooth-transition primitive along the end at `∞`
+# The smooth-transition primitive along the end at $`\infty`
 
 Exponents of weights on spheres with ends, such as those conjugating the formal adjoints of
 quadratic model Floer operators to the Cauchy–Riemann operator, are sums of terms
-`±b G(±s - 1)` in the longitudinal coordinates `s` of the ends, where `G` is the primitive of the
-smooth transition vanishing on `(-∞, 0]` (`TauCeti.smoothTransitionIntegral`). This file bounds the
-term of the end at `∞`: for a slope `b ≥ -2π` it is at most `log (1 + |w|)`
-(`TauCeti.ThricePuncturedSphere.Puncture.neg_mul_smoothTransitionIntegral_endCoord_inf_le_log`),
-since `-s_∞ = log |w / 2| / 2π` there.
+$`\pm b G(\pm s - 1)` in the longitudinal coordinates $`s` of the ends, where $`G` is the primitive
+of the smooth transition vanishing on $`(-\infty, 0]` ({name}`TauCeti.smoothTransitionIntegral`).
+This file bounds the term of the end at $`\infty`: for a slope $`b \ge -2\pi` it is at most
+$`\log (1 + |w|)`
+({forward}`TauCeti.ThricePuncturedSphere.Puncture.neg_mul_smoothTransitionIntegral_endCoord_inf_le_log`),
+since $`-s_{\infty} = \log |w / 2| / 2\pi` there.
 -/
 
 public section
@@ -26,10 +30,11 @@ open Real
 
 namespace TauCeti.ThricePuncturedSphere.Puncture
 
-/-- **The output end term of the model exponents.** For a slope `b ≥ -2π`, the term
-`-b G(-s_∞ - 1)` of the output end at `∞` is at most `log (1 + |w|)`, where `s_∞` is the
-longitudinal coordinate of that end, so that `-s_∞ = log |w / 2| / 2π`, and `G` is the primitive
-of the smooth transition vanishing on `(-∞, 0]` (`TauCeti.smoothTransitionIntegral`). -/
+/-- *The output end term of the model exponents.* For a slope $`b \ge -2\pi`, the term
+$`-b G(-s_{\infty} - 1)` of the output end at $`\infty` is at most $`\log (1 + |w|)`, where
+$`s_{\infty}` is the longitudinal coordinate of that end, so that
+$`-s_{\infty} = \log |w / 2| / 2\pi`, and $`G` is the primitive of the smooth transition vanishing
+on $`(-\infty, 0]` ({name}`TauCeti.smoothTransitionIntegral`). -/
 theorem neg_mul_smoothTransitionIntegral_endCoord_inf_le_log {b : ℝ} (hb : -(2 * π) ≤ b)
     (w : ℂ) : -(b * smoothTransitionIntegral (-(inf.endCoord w).re - 1)) ≤ Real.log (1 + ‖w‖) := by
   rw [← neg_mul, re_endCoord, endCenter_inf, endScale_inf, sub_zero, neg_div, neg_neg]

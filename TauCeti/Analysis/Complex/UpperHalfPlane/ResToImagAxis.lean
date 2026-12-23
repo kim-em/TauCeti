@@ -10,59 +10,80 @@ public import Mathlib.Analysis.Complex.UpperHalfPlane.Manifold
 public import Mathlib.Geometry.Manifold.Notation
 public import TauCeti.Analysis.Asymptotics.MvPolynomial
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of a function on the upper half-plane to the imaginary axis
 
-The Mellin transform computing the completed L-function of a modular form integrates the
-form along the positive imaginary axis: Mathlib's `CuspForm.Λ_eq_mellin` reads
-`Λ hk f = mellin (fun t ↦ f (ofComplex (I * t)))` for a cusp form. This file names that
-restriction,
-`resToImagAxis F t = F (i t)` for `t > 0` (and `0` otherwise, since `i t ∈ ℍ` fails for
-`t ≤ 0`), for an arbitrary `F : ℍ → ℂ`.
+The Mellin transform computing the completed L-function of a modular form integrates the form along
+the positive imaginary axis: Mathlib's
+{name (scope := "Mathlib.NumberTheory.ModularForms.LFunction")}`CuspForm.Λ_eq_mellin` reads
+$`\Lambda(hk, f) = \operatorname{mellin}(t \mapsto f(\operatorname{ofComplex}(I t)))` for a cusp
+form. This file names that restriction, $`\operatorname{resToImagAxis}(F, t) = F(i t)` for $`t > 0`
+(and $`0` otherwise, since $`i t \in \mathbb{H}` fails for $`t \le 0`), for an arbitrary
+$`F : \mathbb{H} \to \mathbb{C}`.
 
-The three predicates `RealOnImagAxis`, `PosOnImagAxis` and `EventuallyPosOnImagAxis` record
-that the restriction is real-valued, real and positive, or real and eventually positive along
-`atTop`. `RealOnImagAxis` is closed under constants, negation, addition, subtraction,
-multiplication, multiplication by a real scalar, and natural powers; the two positivity
-predicates are closed under the operations that preserve strict positivity —
-positive constants, addition, multiplication, multiplication by a positive real scalar, and
-natural powers — but not under negation or subtraction. The closure lemmas are tagged
-`@[fun_prop]`, except `PosOnImagAxis.const` and `EventuallyPosOnImagAxis.const`, whose
-constant is not determined by the goal.
+The three predicates {forward (full := UpperHalfPlane.RealOnImagAxis)}`RealOnImagAxis`,
+{forward (full := UpperHalfPlane.PosOnImagAxis)}`PosOnImagAxis` and
+{forward (full := UpperHalfPlane.EventuallyPosOnImagAxis)}`EventuallyPosOnImagAxis` record that the
+restriction is real-valued, real and positive, or real and eventually positive along
+{name (full := Filter.atTop)}`atTop`.
+{forward (full := UpperHalfPlane.RealOnImagAxis)}`RealOnImagAxis` is closed under constants,
+negation, addition, subtraction, multiplication, multiplication by a real scalar, and natural
+powers; the two positivity predicates are closed under the operations that preserve strict
+positivity — positive constants, addition, multiplication, multiplication by a positive real scalar,
+and natural powers — but not under negation or subtraction. The closure lemmas are tagged
+{attr}`@[fun_prop]`, except
+{forward (full := UpperHalfPlane.PosOnImagAxis.const)}`PosOnImagAxis.const` and
+{forward (full := UpperHalfPlane.EventuallyPosOnImagAxis.const)}`EventuallyPosOnImagAxis.const`,
+whose constant is not determined by the goal.
 
 ## Main definitions
 
-* `UpperHalfPlane.resToImagAxis`: the restriction `t ↦ F (i t)`, extended by `0` on `t ≤ 0`.
-* `UpperHalfPlane.RealOnImagAxis`, `PosOnImagAxis`, `EventuallyPosOnImagAxis`: the restriction
-  is real-valued, positive, or eventually positive along `atTop`.
+* {forward}`UpperHalfPlane.resToImagAxis`: the restriction $`t \mapsto F(i t)`, extended by $`0` on
+  $`t \le 0`.
+* {forward}`UpperHalfPlane.RealOnImagAxis`,
+  {forward (full := UpperHalfPlane.PosOnImagAxis)}`PosOnImagAxis`,
+  {forward (full := UpperHalfPlane.EventuallyPosOnImagAxis)}`EventuallyPosOnImagAxis`: the
+  restriction is real-valued, positive, or eventually positive along
+  {name (full := Filter.atTop)}`atTop`.
 
 ## Main results
 
-* `UpperHalfPlane.resToImagAxis_of_pos`, `resToImagAxis_of_nonpos`: the characteristic
-  equations of the restriction.
-* `UpperHalfPlane.eq_of_resToImagAxis_eq`: the restriction determines a holomorphic function.
-* `UpperHalfPlane.resToImagAxis_zero`, `_add`, `_neg`, `_sub`, `_mul`, `_smul`: the
-  restriction commutes with the pointwise operations, unconditionally.
-* `UpperHalfPlane.differentiableAt_resToImagAxis`: the restriction is real-differentiable at
-  `t > 0` when `F ∘ ofComplex` is, and `differentiableAt_resToImagAxis_of_mDiffAt`: the same
-  from manifold differentiability at the corresponding point.
-* `UpperHalfPlane.tendsto_ofComplex_I_mul_atTop_atImInfty`: `i t → i∞` as `t → ∞`, and
-  `Asymptotics.IsBigO.resToImagAxis`: an asymptotic bound at `i∞` restricts to a bound on the
-  imaginary axis at `+∞`.
-* `UpperHalfPlane.isBigO_aeval_num_denom`: along the imaginary axis, a polynomial in the
+* {forward}`UpperHalfPlane.resToImagAxis_of_pos`,
+  {forward (full := UpperHalfPlane.resToImagAxis_of_nonpos)}`resToImagAxis_of_nonpos`: the
+  characteristic equations of the restriction.
+* {forward}`UpperHalfPlane.eq_of_resToImagAxis_eq`: the restriction determines a holomorphic
+  function.
+* {forward}`UpperHalfPlane.resToImagAxis_zero`,
+  {forward (full := UpperHalfPlane.resToImagAxis_add)}`resToImagAxis_add`,
+  {forward (full := UpperHalfPlane.resToImagAxis_neg)}`resToImagAxis_neg`,
+  {forward (full := UpperHalfPlane.resToImagAxis_sub)}`resToImagAxis_sub`,
+  {forward (full := UpperHalfPlane.resToImagAxis_mul)}`resToImagAxis_mul`,
+  {forward (full := UpperHalfPlane.resToImagAxis_smul)}`resToImagAxis_smul`: the restriction
+  commutes with the pointwise operations, unconditionally.
+* {forward}`UpperHalfPlane.differentiableAt_resToImagAxis`: the restriction is real-differentiable
+  at $`t > 0` when {forward_lean (ns := UpperHalfPlane.PosOnImagAxis)}`F ∘ ofComplex` is, and
+  {forward (full := UpperHalfPlane.differentiableAt_resToImagAxis_of_mDiffAt)}`differentiableAt_resToImagAxis_of_mDiffAt`:
+  the same from manifold differentiability at the corresponding point.
+* {forward}`UpperHalfPlane.tendsto_ofComplex_I_mul_atTop_atImInfty`: $`i t \to i\infty` as
+  $`t \to \infty`, and {forward}`Asymptotics.IsBigO.resToImagAxis`: an asymptotic bound at
+  $`i\infty` restricts to a bound on the imaginary axis at $`+\infty`.
+* {forward}`UpperHalfPlane.isBigO_aeval_num_denom`: along the imaginary axis, a polynomial in the
   numerator and denominator of a Möbius transformation grows at most polynomially.
 
 ## Provenance
 
-Ported from the AINTLIB `LeanModularForms` project
-(`LeanModularForms/Modularforms/ResToImagAxis.lean`, Chris Birkbeck,
-<https://github.com/CBirkbeck/AINTLIB/tree/main/projects/LeanModularForms>), with the
-`Function.resToImagAxis` dot-notation alias dropped in favour of the single definition, the
-repeated unfolding replaced by `resToImagAxis_of_pos`, and eventual positivity phrased with
-the `atTop` filter. The slash-action behaviour of the restriction, the one modular-forms
-statement of the source file, lives in
-`TauCeti/NumberTheory/ModularForms/ResToImagAxis.lean`.
+Ported from the AINTLIB LeanModularForms project (LeanModularForms/Modularforms/ResToImagAxis.lean,
+Chris Birkbeck, {url}`https://github.com/CBirkbeck/AINTLIB/tree/main/projects/LeanModularForms`),
+with the Function.resToImagAxis dot-notation alias dropped in favour of the single definition, the
+repeated unfolding replaced by
+{forward (full := UpperHalfPlane.resToImagAxis_of_pos)}`resToImagAxis_of_pos`, and eventual
+positivity phrased with the {name (full := Filter.atTop)}`atTop` filter. The slash-action behaviour
+of the restriction, the one modular-forms statement of the source file, lives in
+{module -checked}`TauCeti.NumberTheory.ModularForms.ResToImagAxis`.
 -/
 
 public section
@@ -73,17 +94,18 @@ open scoped Manifold
 
 namespace UpperHalfPlane
 
-/-- The restriction of `F : ℍ → ℂ` to the positive imaginary axis, `t ↦ F (i t)`. Since
-`i t` lies in `ℍ` only for `t > 0`, the restriction is extended by `0` on `t ≤ 0`. -/
+/-- The restriction of $`F : \mathbb{H} \to \mathbb{C}` to the positive imaginary axis,
+$`t \mapsto F(i t)`. Since $`i t` lies in $`\mathbb{H}` only for $`t > 0`, the restriction is
+extended by $`0` on $`t \le 0`. -/
 noncomputable def resToImagAxis (F : ℍ → ℂ) : ℝ → ℂ :=
   fun t ↦ if ht : 0 < t then F ⟨Complex.I * t, by simpa using ht⟩ else 0
 
-/-- The characteristic equation of `resToImagAxis` on its domain of interest. -/
+/-- The characteristic equation of {name}`resToImagAxis` on its domain of interest. -/
 @[simp]
 theorem resToImagAxis_of_pos (F : ℍ → ℂ) {t : ℝ} (ht : 0 < t) :
     resToImagAxis F t = F ⟨Complex.I * t, by simpa using ht⟩ := dite_eq_left ht
 
-/-- Off the positive axis the restriction is `0` by convention. -/
+/-- Off the positive axis the restriction is $`0` by convention. -/
 @[simp]
 theorem resToImagAxis_of_nonpos (F : ℍ → ℂ) {t : ℝ} (ht : t ≤ 0) :
     resToImagAxis F t = 0 := dite_eq_right (not_lt.mpr ht)
@@ -106,10 +128,10 @@ theorem eq_of_resToImagAxis_eq {f g : ℍ → ℂ} (hf : MDiff f) (hg : MDiff g)
 
 /-! ### The restriction commutes with the pointwise operations
 
-Each identity is unconditional in `t`: off the positive axis both sides are `0`.
+Each identity is unconditional in $`t`: off the positive axis both sides are $`0`.
 -/
 
-/-- The restriction of `0` is `0`. -/
+/-- The restriction of $`0` is $`0`. -/
 @[simp]
 theorem resToImagAxis_zero : resToImagAxis 0 = 0 := by
   funext t
@@ -142,18 +164,18 @@ theorem resToImagAxis_mul (F G : ℍ → ℂ) :
   funext t
   rcases le_or_gt t 0 with ht | ht <;> simp [resToImagAxis_of_pos, resToImagAxis_of_nonpos, ht]
 
-/-- The restriction commutes with scalar multiplication, by any scalar acting on `ℂ` and
-fixing `0` (in particular complex, real and rational scalars). The scalar generality follows
-Mathlib's `Set.indicator_const_smul` and `Function.extend_smul`. -/
+/-- The restriction commutes with scalar multiplication, by any scalar acting on $`\mathbb{C}` and
+fixing $`0` (in particular complex, real and rational scalars). The scalar generality follows
+Mathlib's {name}`Set.indicator_const_smul` and {name}`Function.extend_smul`. -/
 @[simp]
 theorem resToImagAxis_smul {α : Type*} [SMulZeroClass α ℂ] (c : α) (F : ℍ → ℂ) :
     resToImagAxis (c • F) = c • resToImagAxis F := by
   funext t
   rcases le_or_gt t 0 with ht | ht <;> simp [resToImagAxis_of_pos, resToImagAxis_of_nonpos, ht]
 
-/-! ### Behaviour at `i∞` -/
+/-! ### Behaviour at $`i\infty` -/
 
-/-- Along the imaginary axis, `i t` tends to `i∞` as `t → ∞`. -/
+/-- Along the imaginary axis, $`i t` tends to $`i\infty` as $`t \to \infty`. -/
 theorem tendsto_ofComplex_I_mul_atTop_atImInfty :
     Tendsto (fun t : ℝ ↦ ofComplex (Complex.I * t)) atTop atImInfty := by
   -- the argument of the private lemma behind Mathlib's `ModularForm.weakFEPair`
@@ -162,8 +184,8 @@ theorem tendsto_ofComplex_I_mul_atTop_atImInfty :
   filter_upwards [eventually_gt_atTop 0] with t ht
   simp [ofComplex_apply_of_im_pos, ht, ← coe_im]
 
-/-- **An asymptotic bound at `i∞` restricts to the imaginary axis**: if `F = O(G)` along
-`atImInfty`, then `resToImagAxis F = O(t ↦ G (i t))` along `atTop`. -/
+/-- *An asymptotic bound at $`i\infty` restricts to the imaginary axis*: if $`F = O(G)` along
+{name}`atImInfty`, then {lean}`resToImagAxis F` $`= O(t \mapsto G(i t))` along {name}`atTop`. -/
 theorem _root_.Asymptotics.IsBigO.resToImagAxis {E : Type*} [Norm E] {F : ℍ → ℂ} {G : ℍ → E}
     (h : F =O[atImInfty] G) :
     resToImagAxis F =O[atTop] fun t ↦ G (ofComplex (Complex.I * t)) := by
@@ -173,9 +195,9 @@ theorem _root_.Asymptotics.IsBigO.resToImagAxis {E : Type*} [Norm E] {F : ℍ �
     ofComplex_apply_of_im_pos (by simpa using ht)]
 
 open Asymptotics in
-/-- Along the imaginary axis, a polynomial `P` in the numerator `a i t + b` and denominator
-`c i t + d` of the Möbius transformation of a real matrix grows at most like `t ^ n` for
-`n ≥ P.totalDegree`. -/
+/-- Along the imaginary axis, a polynomial {lean}`P` in the numerator $`a i t + b` and denominator
+$`c i t + d` of the Möbius transformation of a real matrix grows at most like $`t^n` for
+{lean}`n ≥ P.totalDegree`. -/
 theorem isBigO_aeval_num_denom {R : Type*} [CommSemiring R] [Algebra R ℂ]
     {P : MvPolynomial (Fin 2) R} {n : ℕ} (hP : P.totalDegree ≤ n) (g : GL (Fin 2) ℝ) :
     (fun t : ℝ ↦ MvPolynomial.aeval ![num g (Complex.I * t), denom g (Complex.I * t)] P) =O[atTop]
@@ -192,7 +214,7 @@ theorem isBigO_aeval_num_denom {R : Type*} [CommSemiring R] [Algebra R ℂ]
 
 /-! ### Real-valuedness, positivity, and eventual positivity -/
 
-/-- `F` is real-valued on the positive imaginary axis. -/
+/-- {lean}`F` is real-valued on the positive imaginary axis. -/
 @[fun_prop]
 def RealOnImagAxis (F : ℍ → ℂ) : Prop :=
   ∀ t : ℝ, 0 < t → (resToImagAxis F t).im = 0
@@ -203,20 +225,20 @@ theorem realOnImagAxis_iff (F : ℍ → ℂ) :
     RealOnImagAxis F ↔ ∀ t : ℝ, 0 < t → (resToImagAxis F t).im = 0 :=
   Iff.rfl
 
-/-- `F` is real and strictly positive on the positive imaginary axis. -/
+/-- {lean}`F` is real and strictly positive on the positive imaginary axis. -/
 @[fun_prop]
 def PosOnImagAxis (F : ℍ → ℂ) : Prop :=
   RealOnImagAxis F ∧ ∀ t : ℝ, 0 < t → 0 < (resToImagAxis F t).re
 
-/-- `F` is real on the positive imaginary axis and strictly positive far out along it. -/
+/-- {lean}`F` is real on the positive imaginary axis and strictly positive far out along it. -/
 @[fun_prop]
 def EventuallyPosOnImagAxis (F : ℍ → ℂ) : Prop :=
   RealOnImagAxis F ∧ ∀ᶠ t : ℝ in atTop, 0 < (resToImagAxis F t).re
 
 /-! ### Differentiability -/
 
-/-- The restriction is real-differentiable at `t > 0` whenever `F ∘ ofComplex` is: the
-restriction is its composite with `t ↦ i t`, so only real differentiability at the
+/-- The restriction is real-differentiable at $`t > 0` whenever {lean}`F ∘ ofComplex` is: the
+restriction is its composite with $`t \mapsto i t`, so only real differentiability at the
 corresponding point is used — holomorphy is not needed. -/
 theorem differentiableAt_resToImagAxis (F : ℍ → ℂ) {t : ℝ} (ht : 0 < t)
     (hF : DifferentiableAt ℝ (fun z : ℂ ↦ F (ofComplex z)) (Complex.I * t)) :
@@ -248,7 +270,7 @@ theorem const (c : ℝ) : RealOnImagAxis (fun _ ↦ (c : ℂ)) := fun t ht ↦ b
 @[fun_prop]
 theorem zero : RealOnImagAxis (fun _ ↦ 0) := by simpa using const 0
 
-/-- The constant function `1` is real-valued on the imaginary axis. -/
+/-- The constant function $`1` is real-valued on the imaginary axis. -/
 @[fun_prop]
 theorem one : RealOnImagAxis (fun _ ↦ 1) := by simpa using const 1
 
@@ -297,7 +319,7 @@ namespace PosOnImagAxis
 theorem const {c : ℝ} (hc : 0 < c) : PosOnImagAxis (fun _ ↦ (c : ℂ)) :=
   ⟨RealOnImagAxis.const c, fun t ht ↦ by simpa [resToImagAxis_of_pos _ ht] using hc⟩
 
-/-- The constant function `1` is positive on the imaginary axis. -/
+/-- The constant function $`1` is positive on the imaginary axis. -/
 @[fun_prop]
 theorem one : PosOnImagAxis (fun _ ↦ 1) := by simpa using const one_pos
 
@@ -341,7 +363,7 @@ theorem _root_.UpperHalfPlane.PosOnImagAxis.eventuallyPos {F : ℍ → ℂ}
     (hF : PosOnImagAxis F) : EventuallyPosOnImagAxis F :=
   ⟨hF.1, by filter_upwards [eventually_gt_atTop (0 : ℝ)] with t ht using hF.2 t ht⟩
 
-/-- The constant function `1` is eventually positive on the imaginary axis. -/
+/-- The constant function $`1` is eventually positive on the imaginary axis. -/
 @[fun_prop]
 theorem one : EventuallyPosOnImagAxis (fun _ ↦ 1) := PosOnImagAxis.one.eventuallyPos
 
@@ -383,7 +405,7 @@ theorem pow {F : ℍ → ℂ} (hF : EventuallyPosOnImagAxis F) (n : ℕ) :
 
 end EventuallyPosOnImagAxis
 
-/-- Along the vertical ray from `τ₀ ∈ ℍ`, `z - τ₀ = t i`. -/
+/-- Along the vertical ray from $`\tau_0 \in \mathbb{H}`, $`z - \tau_0 = t i`. -/
 theorem coe_ofComplex_add_mul_I_sub (τ₀ : ℍ) {t : ℝ} (ht : 0 < t) :
     ((ofComplex ((τ₀ : ℂ) + t * Complex.I) : ℍ) : ℂ) - τ₀ = t * Complex.I := by
   rw [ofComplex_apply_of_im_pos (by simpa using add_pos τ₀.im_pos ht), coe_mk, add_sub_cancel_left]

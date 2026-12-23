@@ -8,16 +8,19 @@ module
 public import TauCeti.Analysis.Complex.UpperHalfPlane.HalfPlane
 import Mathlib.Analysis.Convex.Mul
 
+set_option doc.verso true
+
 /-!
 # Parabolic coordinates on the upper half-plane
 
-The map `x + iy ↦ x + i(x² + y²)` identifies the upper half-plane with the open region
-above the parabola `v = u²`. Geodesic side forms become affine in these coordinates.
+The map $`x + iy \mapsto x + i(x^2 + y^2)` identifies the upper half-plane with the open region
+above the parabola $`v = u^2`. Geodesic side forms become affine in these coordinates.
 Consequently intersections of closed hyperbolic half-planes have convex images. These
 coordinates allow Euclidean convex-set topology to be applied to hyperbolic polygons.
 
 The coordinate change is elementary: circles with centre on the real axis have equations
-`|z|² - 2c Re z + c² = r²`, which are linear in `Re z` and `|z|²`.
+$`|z|^2 - 2c \operatorname{Re} z + c^2 = r^2`, which are linear in $`\operatorname{Re} z` and
+$`|z|^2`.
 -/
 
 public section
@@ -31,7 +34,7 @@ namespace UpperHalfPlane
 
 open TauCeti.UpperHalfPlane
 
-/-- Parabolic coordinates: the real part is unchanged and the imaginary part becomes `|z|²`. -/
+/-- Parabolic coordinates: the real part is unchanged and the imaginary part becomes $`|z|^2`. -/
 def parabolaMap (z : ℍ) : ℂ := ⟨z.re, Complex.normSq z⟩
 
 @[simp] theorem parabolaMap_re (z : ℍ) : (parabolaMap z).re = z.re := (rfl)

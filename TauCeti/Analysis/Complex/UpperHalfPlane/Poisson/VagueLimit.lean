@@ -8,42 +8,49 @@ module
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Poisson.Basic
 import TauCeti.Probability.Distributions.Cauchy.ApproximateIdentity
 import TauCeti.Topology.Instances.NNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The boundary measure as a vague limit
 
-Let `u = c Im + P[ν]` on the upper half-plane `ℂ₊`, with `c ∈ ℝ` and `ν` a Poisson-finite measure
-on `ℝ`, where `P[ν]` is the Poisson integral `TauCeti.upperHalfPlanePoissonIntegral`. Then `ν` is
-the vague limit of the measures `u(x + iy) dx` as `y → 0⁺`: for every continuous compactly
-supported `φ : ℝ → ℝ`,
+Let $`u = c \operatorname{Im} + P[\nu]` on the upper half-plane $`\mathbb{C}_+`, with
+$`c \in \mathbb{R}` and $`\nu` a Poisson-finite measure on $`\mathbb{R}`, where $`P[\nu]` is the
+Poisson integral {name}`TauCeti.upperHalfPlanePoissonIntegral`. Then $`\nu` is the vague limit of
+the measures $`u(x + iy)\, dx` as $`y \to 0^+`: for every continuous compactly supported
+$`\varphi : \mathbb{R} \to \mathbb{R}`,
 
-`∫ φ(x) u(x + iy) dx → ∫ φ dν`
+$`\int \varphi(x) u(x + iy)\, dx \to \int \varphi\, d\nu`
 
-(`TauCeti.tendsto_integral_mul_of_eq_mul_im_add_upperHalfPlanePoissonIntegral`).
+({forward}`TauCeti.tendsto_integral_mul_of_eq_mul_im_add_upperHalfPlanePoissonIntegral`).
 
 The proof follows the route of Garnett, Chapter I, §3. By Fubini,
-`∫ φ(x) P[ν](x + iy) dx = ∫ g_y dν` with `g_y(t) = ∫ P(x + iy, t) φ(x) dx`, which is the Poisson
-integral of `φ` at `t + iy` (`TauCeti.integral_mul_upperHalfPlanePoissonIntegral_add_mul_I`).
-The Poisson kernel at height `y` is the Cauchy density of scale `y`, an approximate identity, so
-`g_y(t) → φ(t)` (`TauCeti.tendsto_integral_upperHalfPlanePoissonKernel_add_mul_I_mul`). For
-`y ≤ 1`, `(1 + t ^ 2) P(x + iy, t) ≤ 2 (1 + x ^ 2) (P(x + iy, t) + 1 / π)`, so
-`|g_y(t)| ≤ C_φ / (1 + t ^ 2)`
-(`TauCeti.abs_integral_upperHalfPlanePoissonKernel_add_mul_I_mul_le`), which is
-`ν`-integrable, and dominated convergence gives the limit. The term `c y ∫ φ` tends to `0`.
+$`\int \varphi(x) P[\nu](x + iy)\, dx = \int g_y\, d\nu` with
+$`g_y(t) = \int P(x + iy, t) \varphi(x)\, dx`, which is the Poisson integral of $`\varphi` at
+$`t + iy` ({forward}`TauCeti.integral_mul_upperHalfPlanePoissonIntegral_add_mul_I`). The Poisson
+kernel at height $`y` is the Cauchy density of scale $`y`, an approximate identity, so
+$`g_y(t) \to \varphi(t)`
+({forward}`TauCeti.tendsto_integral_upperHalfPlanePoissonKernel_add_mul_I_mul`). For $`y \le 1`,
+$`(1 + t^2) P(x + iy, t) \le 2 (1 + x^2) (P(x + iy, t) + 1 / \pi)`, so
+$`|g_y(t)| \le C_{\varphi} / (1 + t^2)`
+({forward}`TauCeti.abs_integral_upperHalfPlanePoissonKernel_add_mul_I_mul_le`), which is
+$`\nu`-integrable, and dominated convergence gives the limit. The term $`c y \int \varphi` tends to
+$`0`.
 
 Fubini applies because a Poisson-finite measure is finite on compact sets
-(`TauCeti.IsPoissonFinite.isFiniteMeasureOnCompacts`), hence σ-finite.
+({name}`TauCeti.IsPoissonFinite.isFiniteMeasureOnCompacts`), hence σ-finite.
 
 ## Main results
 
-* `TauCeti.tendsto_integral_mul_upperHalfPlanePoissonIntegral_add_mul_I`:
-  `∫ φ(x) P[ν](x + iy) dx → ∫ φ dν` as `y → 0⁺`.
-* `TauCeti.tendsto_integral_mul_of_eq_mul_im_add_upperHalfPlanePoissonIntegral`: the same limit
-  for `u = c Im + P[ν]`.
+* {forward}`TauCeti.tendsto_integral_mul_upperHalfPlanePoissonIntegral_add_mul_I`:
+  $`\int \varphi(x) P[\nu](x + iy)\, dx \to \int \varphi\, d\nu` as $`y \to 0^+`.
+* {forward}`TauCeti.tendsto_integral_mul_of_eq_mul_im_add_upperHalfPlanePoissonIntegral`: the same
+  limit for $`u = c \operatorname{Im} + P[\nu]`.
 
 ## References
 
-* J. B. Garnett, *Bounded Analytic Functions*, revised 1st ed., Springer (2007), Chapter I, §3.
+* J. B. Garnett, _Bounded Analytic Functions_, revised 1st ed., Springer (2007), Chapter I, §3.
 -/
 
 public section
@@ -56,10 +63,10 @@ open scoped Real NNReal ENNReal
 
 namespace TauCeti
 
-/-! ### The Poisson kernel at height `y` -/
+/-! ### The Poisson kernel at height $`y` -/
 
-/-- For `0 < y ≤ 1`, `(1 + t ^ 2) P(x + iy, t) ≤ 2 (1 + x ^ 2) (P(x + iy, t) + 1 / π)`. This
-is the pointwise bound behind the decay `C_φ / (1 + t ^ 2)` of the Poisson integrals of a
+/-- For $`0 < y \le 1`, $`(1 + t^2) P(x + iy, t) \le 2 (1 + x^2) (P(x + iy, t) + 1 / \pi)`. This
+is the pointwise bound behind the decay $`C_{\varphi} / (1 + t^2)` of the Poisson integrals of a
 compactly supported test function. -/
 theorem one_add_sq_mul_upperHalfPlanePoissonKernel_add_mul_I_le {y : ℝ} (hy₀ : 0 < y)
     (hy₁ : y ≤ 1) (x t : ℝ) :
@@ -85,10 +92,10 @@ section TestFunction
 
 variable {φ : ℝ → ℝ}
 
-/-- **The Poisson integrals of a bounded uniformly continuous function converge to it.** For `φ`
+/-- *The Poisson integrals of a bounded uniformly continuous function converge to it.* For {lean}`φ`
 bounded and uniformly continuous, for instance continuous with compact support,
-`∫ P(x + iy, t) φ(x) dx → φ(t)` as `y → 0⁺`: the Poisson kernel at height `y` is the Cauchy
-density of scale `y`, an approximate identity. -/
+$`\int P(x + iy, t) \varphi(x)\, dx \to \varphi(t)` as $`y \to 0^+`: the Poisson kernel at height
+$`y` is the Cauchy density of scale $`y`, an approximate identity. -/
 theorem tendsto_integral_upperHalfPlanePoissonKernel_add_mul_I_mul (hφ : UniformContinuous φ)
     {M : ℝ} (hM : ∀ x, ‖φ x‖ ≤ M) (t : ℝ) :
     Tendsto (fun y : ℝ ↦ ∫ x : ℝ, upperHalfPlanePoissonKernel (x + y * I) t * φ x) (𝓝[>] 0)
@@ -101,9 +108,9 @@ theorem tendsto_integral_upperHalfPlanePoissonKernel_add_mul_I_mul (hφ : Unifor
   rw [← integral_sub_left_eq_self _ volume t]
   simp_rw [upperHalfPlanePoissonKernel_add_mul_I_eq_cauchyPDFReal (le_of_lt hy), sub_sub_cancel]
 
-/-- **Decay of the Poisson integrals of a test function.** For `0 < y ≤ 1`, `φ` measurable with
-`ψ(x) = |φ(x)| (1 + x ^ 2)` integrable and bounded by `M`,
-`|∫ P(x + iy, t) φ(x) dx| ≤ 2 (M + ∫ ψ) / (1 + t ^ 2)`. -/
+/-- *Decay of the Poisson integrals of a test function.* For $`0 < y \le 1`, {lean}`φ` measurable
+with $`\psi(x) = |\varphi(x)| (1 + x^2)` integrable and bounded by {lean}`M`,
+$`\left|\int P(x + iy, t) \varphi(x)\, dx\right| \le 2 (M + \int \psi) / (1 + t^2)`. -/
 theorem abs_integral_upperHalfPlanePoissonKernel_add_mul_I_mul_le
     (hφ : AEStronglyMeasurable φ) (hψ : Integrable fun x ↦ |φ x| * (1 + x ^ 2)) {M : ℝ}
     (hM : ∀ x, |φ x| * (1 + x ^ 2) ≤ M) {y : ℝ} (hy₀ : 0 < y) (hy₁ : y ≤ 1) (t : ℝ) :
@@ -157,25 +164,27 @@ section VagueLimit
 
 variable {ν : Measure ℝ} {φ : ℝ → ℝ}
 
-/-- The weight `|φ(x)| (1 + x ^ 2)` of a compactly supported `φ` has compact support. -/
+/-- The weight $`|\varphi(x)| (1 + x^2)` of a compactly supported {lean}`φ` has compact support. -/
 private theorem hasCompactSupport_abs_mul_one_add_sq (hφc : HasCompactSupport φ) :
     HasCompactSupport fun x ↦ |φ x| * (1 + x ^ 2) :=
   (hφc.comp_left abs_zero).mul_right
 
-/-- The weight `|φ(x)| (1 + x ^ 2)` of a continuous compactly supported `φ` is integrable. -/
+/-- The weight $`|\varphi(x)| (1 + x^2)` of a continuous compactly supported {lean}`φ` is
+integrable. -/
 private theorem integrable_abs_mul_one_add_sq (hφ : Continuous φ) (hφc : HasCompactSupport φ) :
     Integrable fun x ↦ |φ x| * (1 + x ^ 2) :=
   (by fun_prop : Continuous fun x ↦ |φ x| * (1 + x ^ 2)).integrable_of_hasCompactSupport
     (hasCompactSupport_abs_mul_one_add_sq hφc)
 
-/-- At every height `y`, `(x, t) ↦ P(x + iy, t)` is jointly measurable. -/
+/-- At every height {lean}`y`, $`(x, t) \mapsto P(x + iy, t)` is jointly measurable. -/
 private theorem measurable_upperHalfPlanePoissonKernel_add_mul_I (y : ℝ) :
     Measurable fun p : ℝ × ℝ ↦ upperHalfPlanePoissonKernel (p.1 + y * I) p.2 :=
   measurable_uncurry_upperHalfPlanePoissonKernel.comp
     (by fun_prop : Measurable fun p : ℝ × ℝ ↦ ((p.1 + y * I : ℂ), p.2))
 
-/-- For `y > 0`, `(x, t) ↦ P(x + iy, t) φ(x)` is integrable for Lebesgue measure times a
-Poisson-finite `ν`, when `φ` is a.e. strongly measurable and `|φ(x)| (1 + x ^ 2)` is integrable. -/
+/-- For $`y > 0`, $`(x, t) \mapsto P(x + iy, t) \varphi(x)` is integrable for Lebesgue measure times
+a Poisson-finite {lean}`ν`, when {lean}`φ` is a.e. strongly measurable and $`|\varphi(x)| (1 + x^2)`
+is integrable. -/
 private theorem integrable_upperHalfPlanePoissonKernel_add_mul_I_mul_prod (hν : IsPoissonFinite ν)
     (hφ : AEStronglyMeasurable φ) (hψ : Integrable fun x ↦ |φ x| * (1 + x ^ 2)) {y : ℝ}
     (hy : 0 < y) :
@@ -199,9 +208,10 @@ private theorem integrable_upperHalfPlanePoissonKernel_add_mul_I_mul_prod (hν :
           mul_le_mul_of_nonneg_right h (abs_nonneg _)
       _ = ψ p.1 * K * (1 + p.2 ^ 2)⁻¹ := by simp only [ψ, K]; ring
 
-/-- **Fubini for the Poisson integral against a test function.** For `y > 0`, `φ` a.e. strongly
-measurable and `|φ(x)| (1 + x ^ 2)` integrable,
-`∫ φ(x) P[ν](x + iy) dx = ∫ (∫ P(x + iy, t) φ(x) dx) dν(t)`. -/
+/-- *Fubini for the Poisson integral against a test function.* For $`y > 0`, {lean}`φ` a.e. strongly
+measurable and $`|\varphi(x)| (1 + x^2)` integrable,
+$`\int \varphi(x) P[\nu](x + iy)\, dx = \int \left(\int P(x + iy, t) \varphi(x)\, dx\right) d\nu(t)`.
+-/
 theorem integral_mul_upperHalfPlanePoissonIntegral_add_mul_I (hν : IsPoissonFinite ν)
     (hφ : AEStronglyMeasurable φ) (hψ : Integrable fun x ↦ |φ x| * (1 + x ^ 2)) {y : ℝ}
     (hy : 0 < y) :
@@ -214,8 +224,8 @@ theorem integral_mul_upperHalfPlanePoissonIntegral_add_mul_I (hν : IsPoissonFin
   simp only [upperHalfPlanePoissonIntegral_def, integral_mul_const]
   exact mul_comm _ _
 
-/-- For `y > 0`, `φ` a.e. strongly measurable and `|φ(x)| (1 + x ^ 2)` integrable,
-`x ↦ φ(x) P[ν](x + iy)` is Lebesgue integrable. -/
+/-- For $`y > 0`, {lean}`φ` a.e. strongly measurable and $`|\varphi(x)| (1 + x^2)` integrable,
+$`x \mapsto \varphi(x) P[\nu](x + iy)` is Lebesgue integrable. -/
 theorem integrable_mul_upperHalfPlanePoissonIntegral_add_mul_I (hν : IsPoissonFinite ν)
     (hφ : AEStronglyMeasurable φ) (hψ : Integrable fun x ↦ |φ x| * (1 + x ^ 2)) {y : ℝ}
     (hy : 0 < y) :
@@ -226,8 +236,9 @@ theorem integrable_mul_upperHalfPlanePoissonIntegral_add_mul_I (hν : IsPoissonF
   simp only [upperHalfPlanePoissonIntegral_def, integral_mul_const]
   exact mul_comm _ _
 
-/-- **The boundary measure is the vague limit of the Poisson integral.** For a Poisson-finite `ν`
-and `φ` continuous with compact support, `∫ φ(x) P[ν](x + iy) dx → ∫ φ dν` as `y → 0⁺`. -/
+/-- *The boundary measure is the vague limit of the Poisson integral.* For a Poisson-finite
+{lean}`ν` and {lean}`φ` continuous with compact support,
+$`\int \varphi(x) P[\nu](x + iy)\, dx \to \int \varphi\, d\nu` as $`y \to 0^+`. -/
 theorem tendsto_integral_mul_upperHalfPlanePoissonIntegral_add_mul_I (hν : IsPoissonFinite ν)
     (hφ : Continuous φ) (hφc : HasCompactSupport φ) :
     Tendsto (fun y : ℝ ↦ ∫ x, φ x * upperHalfPlanePoissonIntegral ν (x + y * I)) (𝓝[>] 0)
@@ -256,10 +267,11 @@ theorem tendsto_integral_mul_upperHalfPlanePoissonIntegral_add_mul_I (hν : IsPo
     exact (integral_mul_upperHalfPlanePoissonIntegral_add_mul_I hν hφ.aestronglyMeasurable hψ
       hy).symm
 
-/-- **The boundary measure of `c Im + P[ν]` as a vague limit.** If `u = c Im + P[ν]` on the upper
-half-plane, with `c ∈ ℝ` arbitrary and `ν` Poisson-finite, then for `φ` continuous with compact
-support, `∫ φ(x) u(x + iy) dx → ∫ φ dν` as `y → 0⁺`: `ν` is the vague limit of the
-measures `u(x + iy) dx`. -/
+/-- *The boundary measure of $`c \operatorname{Im} + P[\nu]` as a vague limit.* If
+$`u = c \operatorname{Im} + P[\nu]` on the upper half-plane, with $`c \in \mathbb{R}` arbitrary and
+{lean}`ν` Poisson-finite, then for {lean}`φ` continuous with compact support,
+$`\int \varphi(x) u(x + iy)\, dx \to \int \varphi\, d\nu` as $`y \to 0^+`: {lean}`ν` is the vague
+limit of the measures $`u(x + iy)\, dx`. -/
 theorem tendsto_integral_mul_of_eq_mul_im_add_upperHalfPlanePoissonIntegral {u : ℂ → ℝ} {c : ℝ}
     (hν : IsPoissonFinite ν)
     (hrep : ∀ z ∈ upperHalfPlaneSet, u z = c * z.im + upperHalfPlanePoissonIntegral ν z)

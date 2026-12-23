@@ -9,61 +9,75 @@ public import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.Covering
 public import TauCeti.Analysis.Complex.RiemannSurface.Branch.FiberCount
 public import TauCeti.Geometry.Manifold.Complex.FiniteCWType
 import TauCeti.Data.Set.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euler characteristics of branched covers
 
-Let `f : X → Y` be a finite holomorphic map from a compact Riemann surface to a preconnected
-Riemann surface. By surjectivity `Y` is also compact (`FiniteHolomorphicMap.compactSpace_codomain`),
-so `X`, `Y`, and the complement in either surface of any finite set all have finite CW type
-(`TauCeti.ComplexManifold.instFiniteCWType`, `TauCeti.ComplexManifold.instFiniteCWTypeCompl`).
+Let $`f : X \to Y` be a finite holomorphic map from a compact Riemann surface to a preconnected
+Riemann surface. By surjectivity $`Y` is also compact
+({name (full := TauCeti.RiemannSurface.FiniteHolomorphicMap.compactSpace_codomain)}`FiniteHolomorphicMap.compactSpace_codomain`),
+so $`X`, $`Y`, and the complement in either surface of any finite set all have finite CW type
+({name}`TauCeti.ComplexManifold.instFiniteCWType`,
+{name}`TauCeti.ComplexManifold.instFiniteCWTypeCompl`).
 
-Deleting a set `S ⊆ Y` containing every branch value of `f` from the target, and `f⁻¹(S)` from the
-source, leaves a covering map whose fibres all have `degree f` points. Finite-cover multiplicativity
-of the Euler characteristic therefore gives
+Deleting a set $`S \subseteq Y` containing every branch value of $`f` from the target, and
+$`f^{-1}(S)` from the source, leaves a covering map whose fibres all have
+$`\operatorname{degree}(f)` points. Finite-cover multiplicativity of the Euler characteristic
+therefore gives
 
-`χ(X \ f⁻¹(S)) = degree f · χ(Y \ S)`
+$`\chi(X \setminus f^{-1}(S)) = \operatorname{degree}(f) \cdot \chi(Y \setminus S)`
 
-whenever `Y \ S` has finite CW type (in particular whenever `S` is finite).
+whenever $`Y \setminus S` has finite CW type (in particular whenever $`S` is finite).
 
-Puncturing at `S = f.branchValues`, adding the fibre count
-`#f⁻¹(S) + ramificationDegree f = degree f · #S`, and substituting
-`χ(M \ T) = χ(M) - #T` (`TauCeti.ComplexManifold.eulerChar_compl`) yields the unconditional
-topological Riemann--Hurwitz formula `χ(X) = degree f · χ(Y) - ramificationDegree f`. It uses only
-the finite-CW Euler characteristic, local multiplicities and the analytic fibre-sum degree; no
+Puncturing at $`S` equal to {name}`TauCeti.RiemannSurface.FiniteHolomorphicMap.branchValues` of
+$`f`, adding the fibre count
+$`\#f^{-1}(S) + \operatorname{ramificationDegree}(f) = \operatorname{degree}(f) \cdot \#S`, and
+substituting $`\chi(M \setminus T) = \chi(M) - \#T`
+({name}`TauCeti.ComplexManifold.eulerChar_compl`) yields the unconditional topological
+Riemann--Hurwitz formula
+$`\chi(X) = \operatorname{degree}(f) \cdot \chi(Y) - \operatorname{ramificationDegree}(f)`. It uses
+only the finite-CW Euler characteristic, local multiplicities and the analytic fibre-sum degree; no
 canonical divisor and no Riemann--Roch theorem enters. Conversely, applying
-`TauCeti.ComplexManifold.eulerChar_compl` again yields the punctured branched-cover formula
+{name}`TauCeti.ComplexManifold.eulerChar_compl` again yields the punctured branched-cover formula
 
-`(χ(X \ f⁻¹(S)) + #f⁻¹(S)) + ramificationDegree f = degree f · (χ(Y \ S) + #S)`
+$`(\chi(X \setminus f^{-1}(S)) + \#f^{-1}(S)) + \operatorname{ramificationDegree}(f) = \operatorname{degree}(f) \cdot (\chi(Y \setminus S) + \#S)`
 
-for every finite subset `S ⊆ Y`, whether or not `S` contains the branch values.
+for every finite subset $`S \subseteq Y`, whether or not $`S` contains the branch values.
 
 ## Main results
 
-* `FiniteHolomorphicMap.finiteCWType_compl_preimage_of_finite`: `X \ f⁻¹(S)` has finite CW type
-  for any finite `S ⊆ Y`.
-* `FiniteHolomorphicMap.finiteCWType_codomain`, `FiniteHolomorphicMap.finiteCWType_compl_of_finite`,
-  `FiniteHolomorphicMap.finiteCWType_compl_branchValues`: the preconnected target `Y` and `Y \ S`
-  (in particular `Y \ f.branchValues`) have finite CW type for any finite `S ⊆ Y`.
-* `FiniteHolomorphicMap.finiteCWType_compl_preimage`: the punctured source has finite CW type
-  when the punctured target does.
-* `FiniteHolomorphicMap.eulerChar_compl_preimage`: `χ(X \ f⁻¹(S)) = degree f · χ(Y \ S)`.
-* `FiniteHolomorphicMap.eulerChar_eq_degree_mul_eulerChar_sub_ramificationDegree`:
-  `χ(X) = degree f · χ(Y) - ramificationDegree f` unconditionally for every finite holomorphic map
-  `f : X → Y` from a compact Riemann surface to a preconnected Riemann surface.
-* `FiniteHolomorphicMap.two_mul_genus_sub_two_eq_of_eulerChar_eq`: Riemann–Hurwitz in genus form,
-  for surfaces satisfying `χ = 2 - 2 · genus`.
-* `FiniteHolomorphicMap.eulerChar_compl_preimage_add_ncard_add_ramificationDegree`: the punctured
-  branched-cover formula for any finite set `S` of punctures.
+* {forward (full := TauCeti.RiemannSurface.FiniteHolomorphicMap.finiteCWType_compl_preimage_of_finite)}`FiniteHolomorphicMap.finiteCWType_compl_preimage_of_finite`:
+  $`X \setminus f^{-1}(S)` has finite CW type for any finite $`S \subseteq Y`.
+* {forward (full := TauCeti.RiemannSurface.FiniteHolomorphicMap.finiteCWType_codomain)}`FiniteHolomorphicMap.finiteCWType_codomain`,
+  {forward (full := TauCeti.RiemannSurface.FiniteHolomorphicMap.finiteCWType_compl_of_finite)}`FiniteHolomorphicMap.finiteCWType_compl_of_finite`,
+  {forward (full := TauCeti.RiemannSurface.FiniteHolomorphicMap.finiteCWType_compl_branchValues)}`FiniteHolomorphicMap.finiteCWType_compl_branchValues`:
+  the preconnected target $`Y` and $`Y \setminus S` (in particular $`Y` minus
+  {name}`TauCeti.RiemannSurface.FiniteHolomorphicMap.branchValues` of $`f`) have finite CW type for
+  any finite $`S \subseteq Y`.
+* {forward (full := TauCeti.RiemannSurface.FiniteHolomorphicMap.finiteCWType_compl_preimage)}`FiniteHolomorphicMap.finiteCWType_compl_preimage`:
+  the punctured source has finite CW type when the punctured target does.
+* {forward (full := TauCeti.RiemannSurface.FiniteHolomorphicMap.eulerChar_compl_preimage)}`FiniteHolomorphicMap.eulerChar_compl_preimage`:
+  $`\chi(X \setminus f^{-1}(S)) = \operatorname{degree}(f) \cdot \chi(Y \setminus S)`.
+* {forward (full := TauCeti.RiemannSurface.FiniteHolomorphicMap.eulerChar_eq_degree_mul_eulerChar_sub_ramificationDegree)}`FiniteHolomorphicMap.eulerChar_eq_degree_mul_eulerChar_sub_ramificationDegree`:
+  $`\chi(X) = \operatorname{degree}(f) \cdot \chi(Y) - \operatorname{ramificationDegree}(f)`
+  unconditionally for every finite holomorphic map $`f : X \to Y` from a compact Riemann surface to
+  a preconnected Riemann surface.
+* {forward (full := TauCeti.RiemannSurface.FiniteHolomorphicMap.two_mul_genus_sub_two_eq_of_eulerChar_eq)}`FiniteHolomorphicMap.two_mul_genus_sub_two_eq_of_eulerChar_eq`:
+  Riemann–Hurwitz in genus form, for surfaces satisfying $`\chi = 2 - 2 \cdot \operatorname{genus}`.
+* {forward (full := TauCeti.RiemannSurface.FiniteHolomorphicMap.eulerChar_compl_preimage_add_ncard_add_ramificationDegree)}`FiniteHolomorphicMap.eulerChar_compl_preimage_add_ncard_add_ramificationDegree`:
+  the punctured branched-cover formula for any finite set $`S` of punctures.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81,
   Springer, 1981, §17 (the topological proof of the Riemann--Hurwitz formula).
-* Rick Miranda, *Algebraic Curves and Riemann Surfaces*, Graduate Studies in Mathematics 5,
+* Rick Miranda, _Algebraic Curves and Riemann Surfaces_, Graduate Studies in Mathematics 5,
   American Mathematical Society, 1995, Chapter II §4.
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Section 2.2, the Euler characteristic of an `n`-sheeted covering space.
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+  Section 2.2, the Euler characteristic of an $`n`-sheeted covering space.
 -/
 
 public section
@@ -100,14 +114,14 @@ theorem finiteCWType_codomain : FiniteCWType Y := by
   have := f.compactSpace_codomain
   exact inferInstance
 
-/-- Deleting a finite set from the preconnected codomain of `f` leaves an open Riemann surface of
-finite CW type. -/
+/-- Deleting a finite set from the preconnected codomain of {lean}`f` leaves an open Riemann surface
+of finite CW type. -/
 theorem finiteCWType_compl_of_finite (hfin : S.Finite) : FiniteCWType ↥Sᶜ := by
   have := f.compactSpace_codomain
   have := hfin.to_subtype
   exact inferInstance
 
-/-- Deleting the branch values from the preconnected codomain of `f` leaves an open Riemann
+/-- Deleting the branch values from the preconnected codomain of {lean}`f` leaves an open Riemann
 surface of finite CW type. -/
 theorem finiteCWType_compl_branchValues : FiniteCWType ↥f.branchValuesᶜ :=
   f.finiteCWType_compl_of_finite f.finite_branchValues
@@ -133,9 +147,10 @@ theorem finiteCWType_compl_preimage (hS : f.branchValues ⊆ S) [FiniteCWType �
 
 variable [PreconnectedSpace Y]
 
-/-- **Euler characteristics of a punctured branched cover.** Deleting a set `S` containing every
-branch value from the target, and its preimage from the source, multiplies Euler characteristics
-by the degree: `χ(X \ f⁻¹(S)) = degree f · χ(Y \ S)`, provided `Y \ S` has finite CW type. -/
+/-- *Euler characteristics of a punctured branched cover.* Deleting a set {lean}`S` containing every
+branch value from the target, and its preimage from the source, multiplies Euler characteristics by
+the degree: $`\chi(X \setminus f^{-1}(S)) = \operatorname{degree}(f) \cdot \chi(Y \setminus S)`,
+provided $`Y \setminus S` has finite CW type. -/
 theorem eulerChar_compl_preimage (hS : f.branchValues ⊆ S) [FiniteCWType ↥Sᶜ] :
     @eulerChar ↥(f ⁻¹' S)ᶜ _ (f.finiteCWType_compl_preimage hS) = degree f * eulerChar ↥Sᶜ :=
   eulerChar_eq_mul_of_isCoveringMap (f.isCoveringMap_restrictPreimage_compl hS)
@@ -144,9 +159,9 @@ theorem eulerChar_compl_preimage (hS : f.branchValues ⊆ S) [FiniteCWType ↥S�
     fun y ↦ by
       rw [Nat.card_coe_set_eq, f.ncard_fiber_restrictPreimage_compl hS]
 
-/-- **The topological Riemann--Hurwitz formula in Euler-characteristic form.** For any finite
-holomorphic map `f : X → Y` from a compact Riemann surface to a preconnected Riemann surface,
-`χ(X) = deg f · χ(Y) - R(f)`, where `R(f)` is the ramification degree. -/
+/-- *The topological Riemann--Hurwitz formula in Euler-characteristic form.* For any finite
+holomorphic map $`f : X \to Y` from a compact Riemann surface to a preconnected Riemann surface,
+$`\chi(X) = \deg f \cdot \chi(Y) - R(f)`, where $`R(f)` is the ramification degree. -/
 theorem eulerChar_eq_degree_mul_eulerChar_sub_ramificationDegree :
     eulerChar X = degree f * @eulerChar Y _ f.finiteCWType_codomain - ramificationDegree f := by
   have : CompactSpace Y := f.compactSpace_codomain
@@ -160,13 +175,16 @@ theorem eulerChar_eq_degree_mul_eulerChar_sub_ramificationDegree :
   have hY := ComplexManifold.eulerChar_compl f.branchValues
   linear_combination f.eulerChar_compl_preimage Subset.rfl + hcount - hX + degree f * hY
 
-/-- **Riemann--Hurwitz in genus form**, for compact Riemann surfaces whose Euler numbers are
-`2 - 2 · genus`: if `χ(X) = 2 - 2 · genus X` and `χ(Y) = 2 - 2 · genus Y`, then
-`2 genus X - 2 = deg f · (2 genus Y - 2) + R(f)`, where `R(f)` is the ramification degree. The
-two Euler-number hypotheses hold for every compact connected Riemann surface
-(`TauCeti.RiemannSurface.eulerChar_eq_two_sub_two_mul_genus`), so Riemann–Hurwitz holds
-unconditionally there (`TauCeti.RiemannSurface.riemannHurwitz`); here `X` need not be
-connected. -/
+/-- *Riemann--Hurwitz in genus form*, for compact Riemann surfaces whose Euler numbers are
+$`2 - 2 \cdot \operatorname{genus}`: if $`\chi(X) = 2 - 2 \cdot \operatorname{genus}(X)` and
+$`\chi(Y) = 2 - 2 \cdot \operatorname{genus}(Y)`, then
+$`2 \operatorname{genus}(X) - 2 = \deg(f) \cdot (2 \operatorname{genus}(Y) - 2) + R(f)`, where
+$`R(f)` is the ramification degree. The two Euler-number hypotheses hold for every compact connected
+Riemann surface
+({name (scope := "TauCeti.Analysis.Complex.RiemannSurface.Genus")}`TauCeti.RiemannSurface.eulerChar_eq_two_sub_two_mul_genus`),
+so Riemann–Hurwitz holds unconditionally there
+({name (scope := "TauCeti.Analysis.Complex.RiemannSurface.Genus")}`TauCeti.RiemannSurface.riemannHurwitz`);
+here {lean}`X` need not be connected. -/
 theorem two_mul_genus_sub_two_eq_of_eulerChar_eq (hX : eulerChar X = 2 - 2 * genus X)
     (hY : @eulerChar Y _ f.finiteCWType_codomain = 2 - 2 * @genus Y _ f.finiteCWType_codomain) :
     2 * (genus X : ℤ) - 2 =
@@ -174,10 +192,10 @@ theorem two_mul_genus_sub_two_eq_of_eulerChar_eq (hX : eulerChar X = 2 - 2 * gen
   linear_combination -f.eulerChar_eq_degree_mul_eulerChar_sub_ramificationDegree + hX -
     (degree f : ℤ) * hY
 
-/-- **The punctured branched-cover formula.** For any finite set `S ⊆ Y`,
-`(χ(X \ f⁻¹(S)) + #f⁻¹(S)) + ramificationDegree f = degree f · (χ(Y \ S) + #S)`.
-Because deleting a finite set subtracts its cardinality from the Euler characteristic, both
-sides reduce to the unconditional Riemann--Hurwitz formula. -/
+/-- *The punctured branched-cover formula.* For any finite set $`S \subseteq Y`,
+$`(\chi(X \setminus f^{-1}(S)) + \#f^{-1}(S)) + \operatorname{ramificationDegree}(f) = \operatorname{degree}(f) \cdot (\chi(Y \setminus S) + \#S)`.
+Because deleting a finite set subtracts its cardinality from the Euler characteristic, both sides
+reduce to the unconditional Riemann--Hurwitz formula. -/
 theorem eulerChar_compl_preimage_add_ncard_add_ramificationDegree (hfin : S.Finite) :
     @eulerChar ↥(f ⁻¹' S)ᶜ _ (f.finiteCWType_compl_preimage_of_finite hfin) +
         (f ⁻¹' S).ncard + ramificationDegree f =

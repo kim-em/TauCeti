@@ -14,46 +14,52 @@ import TauCeti.Geometry.Manifold.ChartedSpace
 import TauCeti.Geometry.Manifold.Complex.InverseFunction
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 import TauCeti.Topology.Instances.Shrink
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Surfaces of genus one are complex tori
 
-Let `ω` be a nowhere vanishing holomorphic `1`-form on a connected Riemann surface `X`, with
-periods `Λ` at a base point `x₀`. Integration of `ω` from `x₀` modulo `Λ`,
-`TauCeti.integralModPeriods ω.toRoughForm x₀ : X → ℂ ⧸ Λ`, is near every point the class of a
-holomorphic primitive of `ω`, whose differential `ω` vanishes nowhere. So it is a local
-biholomorphism (`TauCeti.RiemannSurface.OneForm.isLocalDiffeomorph_integralModPeriods`).
+Let $`\omega` be a nowhere vanishing holomorphic $`1`-form on a connected Riemann surface $`X`, with
+periods $`\Lambda` at a base point $`x_0`. Integration of $`\omega` from $`x_0` modulo $`\Lambda`,
+$`\operatorname{integralModPeriods}(\omega, x_0) : X \to \mathbb{C} / \Lambda`, is near every point
+the class of a holomorphic primitive of $`\omega`, whose differential $`\omega` vanishes nowhere. So
+it is a local biholomorphism
+({forward}`TauCeti.RiemannSurface.OneForm.isLocalDiffeomorph_integralModPeriods`).
 
-If `X` is compact, the developing map of `ω` is a covering map of `ℂ`
-(`TauCeti.RiemannSurface.OneForm.isCoveringMap_value_toRoughForm`), so integration modulo the
-periods is bijective (`TauCeti.bijective_integralModPeriods`), and `Λ` is a lattice
-(`TauCeti.RiemannSurface.OneForm.isZLattice_range_periodHom_toRoughForm`). Hence `X` is
-biholomorphic to the complex torus `ℂ ⧸ Λ`
-(`TauCeti.RiemannSurface.OneForm.integralModPeriodsDiffeomorph`), the torus being the orbit space
-`AddAction.orbitRel.Quotient Λ ℂ` with its quotient complex structure.
+If $`X` is compact, the developing map of $`\omega` is a covering map of $`\mathbb{C}`
+({name}`TauCeti.RiemannSurface.OneForm.isCoveringMap_value_toRoughForm`), so integration modulo the
+periods is bijective ({name}`TauCeti.bijective_integralModPeriods`), and $`\Lambda` is a lattice
+({name}`TauCeti.RiemannSurface.OneForm.isZLattice_range_periodHom_toRoughForm`). Hence $`X` is
+biholomorphic to the complex torus $`\mathbb{C} / \Lambda`
+({forward}`TauCeti.RiemannSurface.OneForm.integralModPeriodsDiffeomorph`), the torus being the orbit
+space {name}`AddAction.orbitRel.Quotient` of $`\Lambda` acting on $`\mathbb{C}` with its quotient
+complex structure.
 
-A compact connected Riemann surface of genus one, equivalently of Euler characteristic zero,
-carries such a form, so it is biholomorphic to `ℂ ⧸ L` for a lattice `L`
-(`TauCeti.RiemannSurface.exists_zlattice_nonempty_diffeomorph_of_genus_eq_one`,
-`TauCeti.RiemannSurface.exists_zlattice_nonempty_diffeomorph_of_eulerChar_eq_zero`). No
-uniformization theorem and no universal cover of `X` is used: the lattice and the map both come from
-the flat structure of `ω`.
+A compact connected Riemann surface of genus one, equivalently of Euler characteristic zero, carries
+such a form, so it is biholomorphic to $`\mathbb{C} / L` for a lattice $`L`
+({forward}`TauCeti.RiemannSurface.exists_zlattice_nonempty_diffeomorph_of_genus_eq_one`,
+{forward}`TauCeti.RiemannSurface.exists_zlattice_nonempty_diffeomorph_of_eulerChar_eq_zero`). No
+uniformization theorem and no universal cover of $`X` is used: the lattice and the map both come
+from the flat structure of $`\omega`.
 
 ## Main results
 
-* `TauCeti.RiemannSurface.OneForm.isLocalDiffeomorph_integralModPeriods`: integration of a
-  nowhere vanishing holomorphic `1`-form modulo its periods is a local biholomorphism.
-* `TauCeti.RiemannSurface.OneForm.integralModPeriodsDiffeomorph`: on a compact connected surface it
-  is a biholomorphism onto the complex torus of the periods.
-* `TauCeti.RiemannSurface.exists_zlattice_nonempty_diffeomorph_of_eulerChar_eq_zero`: a compact
-  connected Riemann surface of Euler characteristic zero is biholomorphic to a complex torus.
+* {forward}`TauCeti.RiemannSurface.OneForm.isLocalDiffeomorph_integralModPeriods`: integration of a
+  nowhere vanishing holomorphic $`1`-form modulo its periods is a local biholomorphism.
+* {forward}`TauCeti.RiemannSurface.OneForm.integralModPeriodsDiffeomorph`: on a compact connected
+  surface it is a biholomorphism onto the complex torus of the periods.
+* {forward}`TauCeti.RiemannSurface.exists_zlattice_nonempty_diffeomorph_of_eulerChar_eq_zero`: a
+  compact connected Riemann surface of Euler characteristic zero is biholomorphic to a complex
+  torus.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
-  §21 (every Riemann surface of genus one is a torus `ℂ ⧸ Γ`, by integrating a holomorphic
-  `1`-form modulo its periods).
-* Rick Miranda, *Algebraic Curves and Riemann Surfaces*, Graduate Studies in Mathematics 5,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
+  §21 (every Riemann surface of genus one is a torus $`\mathbb{C} / \Gamma`, by integrating a
+  holomorphic $`1`-form modulo its periods).
+* Rick Miranda, _Algebraic Curves and Riemann Surfaces_, Graduate Studies in Mathematics 5,
   American Mathematical Society, 1995, Chapter VIII §1 (the Abel–Jacobi map of a curve of genus
   one).
 -/
@@ -71,13 +77,14 @@ namespace TauCeti.RiemannSurface.OneForm
 variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(ℂ) 1 X] [T2Space X]
   [ConnectedSpace X] {ω : OneForm X}
 
-/-- A complex curve is a smooth real surface (`IsManifold.restrictScalars_of_ne_zero`). -/
+/-- A complex curve is a smooth real surface ({name}`IsManifold.restrictScalars_of_ne_zero`). -/
 local instance : IsManifold 𝓘(ℝ, ℂ) (⊤ : ℕ∞) X :=
   IsManifold.restrictScalars_of_ne_zero _ one_ne_zero ‹_›
 
-/-- **Integration modulo the periods is a local biholomorphism.** On a connected Riemann surface,
-integration from `x₀` of a nowhere vanishing holomorphic `1`-form `ω` modulo its periods at `x₀`
-is a local biholomorphism into the quotient of `ℂ` by the periods, of every class `C^n`. -/
+/-- *Integration modulo the periods is a local biholomorphism.* On a connected Riemann surface,
+integration from {lean}`x₀` of a nowhere vanishing holomorphic $`1`-form {lean}`ω` modulo its
+periods at {lean}`x₀` is a local biholomorphism into the quotient of $`\mathbb{C}` by the periods,
+of every class $`C^n`. -/
 theorem isLocalDiffeomorph_integralModPeriods (hω : ∀ x, ω.HolomorphicAt x)
     (hω₀ : ∀ x, ω x ≠ 0) (x₀ : X)
     [DiscreteTopology (periodHom ω.toRoughForm x₀).range.toIntSubmodule] {n : WithTop ℕ∞} :
@@ -119,11 +126,12 @@ theorem isLocalDiffeomorph_integralModPeriods (hω : ∀ x, ω.HolomorphicAt x)
 
 variable [CompactSpace X]
 
-/-- **The surface is the torus of its periods.** On a compact connected Riemann surface,
-integration from `x₀` of a nowhere vanishing holomorphic `1`-form `ω` modulo its periods `Λ` at
-`x₀` is a biholomorphism `X ≃ ℂ ⧸ Λ`, of every class `C^n`. The periods form a lattice
-(`TauCeti.RiemannSurface.OneForm.isZLattice_range_periodHom_toRoughForm`), so `ℂ ⧸ Λ` is a complex
-torus. -/
+/-- *The surface is the torus of its periods.* On a compact connected Riemann surface, integration
+from {lean}`x₀` of a nowhere vanishing holomorphic $`1`-form {lean}`ω` modulo its periods $`\Lambda`
+at {lean}`x₀` is a biholomorphism $`X \simeq \mathbb{C} / \Lambda`, of every class $`C^n`. The
+periods form a lattice
+({name}`TauCeti.RiemannSurface.OneForm.isZLattice_range_periodHom_toRoughForm`), so
+$`\mathbb{C} / \Lambda` is a complex torus. -/
 def integralModPeriodsDiffeomorph (hω : ∀ x, ω.HolomorphicAt x) (hω₀ : ∀ x, ω x ≠ 0) (x₀ : X)
     [DiscreteTopology (periodHom ω.toRoughForm x₀).range.toIntSubmodule] (n : WithTop ℕ∞) :
     Diffeomorph 𝓘(ℂ) 𝓘(ℂ) X
@@ -132,7 +140,7 @@ def integralModPeriodsDiffeomorph (hω : ∀ x, ω.HolomorphicAt x) (hω₀ : �
     (bijective_integralModPeriods (isSmoothForm_toRoughForm hω) (mextDeriv_toRoughForm hω)
       (isCoveringMap_value_toRoughForm hω hω₀) x₀)
 
-/-- The biholomorphism `TauCeti.RiemannSurface.OneForm.integralModPeriodsDiffeomorph` is
+/-- The biholomorphism {name}`TauCeti.RiemannSurface.OneForm.integralModPeriodsDiffeomorph` is
 integration modulo the periods. -/
 @[simp]
 theorem coe_integralModPeriodsDiffeomorph (hω : ∀ x, ω.HolomorphicAt x) (hω₀ : ∀ x, ω x ≠ 0)
@@ -147,15 +155,15 @@ namespace TauCeti.RiemannSurface
 variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(ℂ) 1 X]
   [CompactSpace X] [T2Space X] [ConnectedSpace X]
 
-/-- A complex curve is a smooth real surface (`IsManifold.restrictScalars_of_ne_zero`). -/
+/-- A complex curve is a smooth real surface ({name}`IsManifold.restrictScalars_of_ne_zero`). -/
 local instance : IsManifold 𝓘(ℝ, ℂ) (⊤ : ℕ∞) X :=
   IsManifold.restrictScalars_of_ne_zero _ one_ne_zero ‹_›
 
 open scoped ContDiff in
-/-- **Classification of compact Riemann surfaces of Euler characteristic zero.** A compact
-connected Riemann surface of Euler characteristic zero, that is of genus one, is biholomorphic to a
-complex torus `ℂ ⧸ L` for a lattice `L ⊂ ℂ`: the lattice of periods of a nonzero holomorphic
-`1`-form. -/
+/-- *Classification of compact Riemann surfaces of Euler characteristic zero.* A compact connected
+Riemann surface of Euler characteristic zero, that is of genus one, is biholomorphic to a complex
+torus $`\mathbb{C} / L` for a lattice $`L \subset \mathbb{C}`: the lattice of periods of a nonzero
+holomorphic $`1`-form. -/
 theorem exists_zlattice_nonempty_diffeomorph_of_eulerChar_eq_zero (hχ : eulerChar X = 0) :
     ∃ (L : Submodule ℤ ℂ) (_ : DiscreteTopology L) (_ : IsZLattice ℝ L),
       Nonempty (X ≃ₘ⟮𝓘(ℂ), 𝓘(ℂ)⟯ AddAction.orbitRel.Quotient L ℂ) := by
@@ -179,8 +187,9 @@ theorem exists_zlattice_nonempty_diffeomorph_of_eulerChar_eq_zero (hχ : eulerCh
       (OneForm.integralModPeriodsDiffeomorph hhol hη₀ x₀ _)⟩⟩
 
 open scoped ContDiff in
-/-- **Classification of compact Riemann surfaces of genus one.** A compact connected Riemann
-surface of genus one is biholomorphic to a complex torus `ℂ ⧸ L` for a lattice `L ⊂ ℂ`. -/
+/-- *Classification of compact Riemann surfaces of genus one.* A compact connected Riemann surface
+of genus one is biholomorphic to a complex torus $`\mathbb{C} / L` for a lattice
+$`L \subset \mathbb{C}`. -/
 theorem exists_zlattice_nonempty_diffeomorph_of_genus_eq_one (hg : genus X = 1) :
     ∃ (L : Submodule ℤ ℂ) (_ : DiscreteTopology L) (_ : IsZLattice ℝ L),
       Nonempty (X ≃ₘ⟮𝓘(ℂ), 𝓘(ℂ)⟯ AddAction.orbitRel.Quotient L ℂ) :=

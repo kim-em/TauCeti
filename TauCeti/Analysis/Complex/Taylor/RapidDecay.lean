@@ -11,20 +11,26 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.Analysis.Complex.Taylor.DSlope
 
+set_option doc.verso true
+
 /-!
 # Rapid decay of normalized Taylor coefficients in a logarithmic region
 
-A holomorphic function with polylogarithmic growth just to the left of the line `Re z = 1`
-has small normalized Taylor coefficients of its divided difference at `1`, when the degree
-and center are chosen as in the Post–Widder method. The estimate supplies the analytic half
-of a quantitative Laplace Tauberian argument: the normalization is the one for which the
-coefficients of a Laplace transform are Gamma averages. The disc estimate comes from
-`TauCeti.Complex.norm_scaled_taylorCoeff_dslope_le_exp`.
+A holomorphic function with polylogarithmic growth just to the left of the line
+$`\operatorname{Re} z = 1` has small normalized Taylor coefficients of its divided difference at
+$`1`, when the degree and center are chosen as in the Post–Widder method. The estimate supplies the
+analytic half of a quantitative Laplace Tauberian argument: the normalization is the one for which
+the coefficients of a Laplace transform are Gamma averages. The disc estimate comes from
+{name}`TauCeti.Complex.norm_scaled_taylorCoeff_dslope_le_exp`.
 
-The target estimate is `New.norm_taylorCoeff_dslope_le_inv_pow` in lsernau/grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC),
-`grh/src/Lib/Analytic/PrimeNumberTheorem/Tauberian.lean` at revision `72fead1`. We use a disc
-extending `1 / √u` to the left of `1`, independent of the logarithmic exponent.
+The target estimate is the source's lemma bounding the norms of the Taylor coefficients of the slope
+function by inverse powers in lsernau/grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0,
+Copyright 2026 Anthropic, PBC), [grh/src/Lib/Analytic/PrimeNumberTheorem/Tauberian.lean][Tauberian]
+at revision [72fead1][grhlean-72fead1]. We use a disc extending $`1 / \sqrt{u}` to the left of $`1`,
+independent of the logarithmic exponent.
+
+[Tauberian]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/PrimeNumberTheorem/Tauberian.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 open Filter Metric Asymptotics
@@ -75,10 +81,10 @@ private theorem eventually_on_postWidder_disc {E : Type*} [NormedAddCommGroup E]
     exact hnorm)
   exact ⟨h.1, h.2.trans hu⟩
 
-/-- For a complex Banach-valued holomorphic continuation with polylogarithmic growth,
-the normalized Taylor coefficient of `dslope F 1` at `1 + H` has rapid decay as `u → ∞`.
-Here the degree is `k = ⌊u ^ (P + 1)⌋₊` and the rate is `H = (k + 1) / u`;
-the sign of the normalization is chosen for use with Laplace derivatives. -/
+/-- For a complex Banach-valued holomorphic continuation with polylogarithmic growth, the normalized
+Taylor coefficient of {lean}`dslope F 1` at $`1 + H` has rapid decay as $`u \to \infty`. Here the
+degree is $`k = \lfloor u^{P + 1}\rfloor_+` and the rate is $`H = (k + 1) / u`; the sign of the
+normalization is chosen for use with Laplace derivatives. -/
 public theorem eventually_norm_normalized_iteratedDeriv_dslope_le_inv_pow {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E] {F : ℂ → E} {A : ℕ}
     (hF : ∀ᶠ l : ℝ in atTop, ∀ z : ℂ, 1 - 1 / l ^ A ≤ z.re → ‖z‖ ≤ Real.exp l →

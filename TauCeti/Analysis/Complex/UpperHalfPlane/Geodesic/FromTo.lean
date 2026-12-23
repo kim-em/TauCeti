@@ -12,67 +12,87 @@ public import TauCeti.Analysis.Complex.UpperHalfPlane.Extended
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Endpoint
 public import Mathlib.Analysis.Complex.UpperHalfPlane.FunctionsBoundedAtInfty
 import TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Oriented geodesics between points of `ℍ ∪ ∂ℍ`
+# Oriented geodesics between points of $`\mathbb{H} \cup \partial\mathbb{H}`
 
-Points of `ℍ ∪ ∂ℍ` are modelled as `ℍ ⊕ OnePoint ℝ`: a point of `ℍ` (`Sum.inl`) or an ideal
-point (`Sum.inr`), on which `PSL(2, ℝ)` acts componentwise. Any two distinct such points lie on a
-unique geodesic (Walkden §7.1). `IsGeodesicFromTo g p q` says that the geodesic line of `g` runs
-from `p` to `q`: a point of `ℍ` lies on the line, an ideal point is its backward endpoint `g • 0`
-(for `p`) or forward endpoint `g • ∞` (for `q`), and two points of `ℍ` occur in this order.
-Such a `g` exists for `p ≠ q` (`exists_isGeodesicFromTo`) and is unique up to reparametrisation
-(`IsGeodesicFromTo.exists_eq_mul_dilation`), so `geodesicFromTo p q`, a choice of it, has
-well-defined half-planes and ideal arcs.
+Points of $`\mathbb{H} \cup \partial\mathbb{H}` are modelled as {forward_lean}`ℍ ⊕ OnePoint ℝ`: a
+point of $`\mathbb{H}` ({name}`Sum.inl`) or an ideal point ({name}`Sum.inr`), on which
+$`\operatorname{PSL}(2, \mathbb{R})` acts componentwise. Any two distinct such points lie on a
+unique geodesic (Walkden §7.1).
+{forward_lean (ns := TauCeti.UpperHalfPlane.IsGeodesicFromTo)}`IsGeodesicFromTo g p q` says that the
+geodesic line of $`g` runs from $`p` to $`q`: a point of $`\mathbb{H}` lies on the line, an ideal
+point is its backward endpoint $`g \cdot 0` (for $`p`) or forward endpoint $`g \cdot \infty` (for
+$`q`), and two points of $`\mathbb{H}` occur in this order. Such a $`g` exists for $`p \ne q`
+({forward (full := TauCeti.UpperHalfPlane.exists_isGeodesicFromTo)}`exists_isGeodesicFromTo`) and is
+unique up to reparametrisation
+({forward (full := TauCeti.UpperHalfPlane.IsGeodesicFromTo.exists_eq_mul_dilation)}`IsGeodesicFromTo.exists_eq_mul_dilation`),
+so {forward_lean (ns := TauCeti.UpperHalfPlane.IsGeodesicFromTo)}`geodesicFromTo p q`, a choice of
+it, has well-defined half-planes and ideal arcs.
 
-`extLeftHalfPlane g` is the open left half-plane of `g` together with the open arc of ideal points
-on its left, as a subset of `ℍ ⊕ OnePoint ℝ`: the points of `ℍ ∪ ∂ℍ` strictly to the left of the
-line. Reading a point of `ℍ ⊕ OnePoint ℝ` other than `∞` as a complex number (`toComplex`, from
-`Extended.lean`), the side form `sideForm g` of `HalfPlane.lean` can be evaluated at vertices: it
-is negative exactly at points strictly to the left of a line
-(`mem_extLeftHalfPlane_iff_sideForm_toComplex_neg`), and zero at the two points a line runs between
-(`IsGeodesicFromTo.sideForm_toComplex_left`, `IsGeodesicFromTo.sideForm_toComplex_right`).
+{forward_lean (ns := TauCeti.UpperHalfPlane.IsGeodesicFromTo)}`extLeftHalfPlane g` is the open left
+half-plane of $`g` together with the open arc of ideal points on its left, as a subset of
+{forward_lean}`ℍ ⊕ OnePoint ℝ`: the points of $`\mathbb{H} \cup \partial\mathbb{H}` strictly to the
+left of the line. Reading a point of {forward_lean}`ℍ ⊕ OnePoint ℝ` other than $`\infty` as a
+complex number ({forward_lean (ns := TauCeti.UpperHalfPlane.IsGeodesicFromTo)}`toComplex`, from
+{module}`TauCeti.Analysis.Complex.UpperHalfPlane.Extended`), the side form
+{forward_lean (ns := TauCeti.UpperHalfPlane.IsGeodesicFromTo)}`sideForm g` of
+{module}`TauCeti.Analysis.Complex.UpperHalfPlane.HalfPlane` can be evaluated at vertices: it is
+negative exactly at points strictly to the left of a line
+({forward (full := TauCeti.UpperHalfPlane.mem_extLeftHalfPlane_iff_sideForm_toComplex_neg)}`mem_extLeftHalfPlane_iff_sideForm_toComplex_neg`),
+and zero at the two points a line runs between
+({forward (full := TauCeti.UpperHalfPlane.IsGeodesicFromTo.sideForm_toComplex_left)}`IsGeodesicFromTo.sideForm_toComplex_left`,
+{forward (full := TauCeti.UpperHalfPlane.IsGeodesicFromTo.sideForm_toComplex_right)}`IsGeodesicFromTo.sideForm_toComplex_right`).
 Geodesic lines with the same image differ by a reparametrisation, up to orientation reversal
-(`exists_eq_mul_dilation_or_eq_mul_pslS_mul_dilation_of_range_eq`), so they have the same extended
-left half-plane up to that reversal (`extLeftHalfPlane_eq_or_eq_mul_pslS_of_range_eq`).
+({forward (full := TauCeti.UpperHalfPlane.exists_eq_mul_dilation_or_eq_mul_pslS_mul_dilation_of_range_eq)}`exists_eq_mul_dilation_or_eq_mul_pslS_mul_dilation_of_range_eq`),
+so they have the same extended left half-plane up to that reversal
+({forward (full := TauCeti.UpperHalfPlane.extLeftHalfPlane_eq_or_eq_mul_pslS_of_range_eq)}`extLeftHalfPlane_eq_or_eq_mul_pslS_of_range_eq`).
 
 ## Main declarations
 
-* `TauCeti.UpperHalfPlane.IsGeodesicFromTo g p q`: the geodesic line of `g` runs from `p` to `q`.
-* `TauCeti.UpperHalfPlane.geodesicFromTo p q`: a geodesic line from `p` to `q`
-  (`isGeodesicFromTo_geodesicFromTo`).
-* `TauCeti.UpperHalfPlane.extLeftHalfPlane g`: the points of `ℍ ∪ ∂ℍ` strictly to the left of
-  `geodesicLine g`.
-* `TauCeti.UpperHalfPlane.extClosedLeftHalfPlane g`: the points of `ℍ ∪ ∂ℍ` weakly to the left
-  of `geodesicLine g`, adding the line and its two endpoints.
-* `TauCeti.UpperHalfPlane.mem_closure_leftHalfPlane_geodesicFromTo_iff`: a point of `ℍ` is weakly
-  to the left of a geodesic exactly when it is not strictly to the left of the reversed geodesic.
-* `TauCeti.UpperHalfPlane.IsGeodesicFromTo.re_toComplex_lt`: on a geodesic with `∞` on its left,
-  points occur from left to right.
-* `TauCeti.UpperHalfPlane.IsGeodesicFromTo.re_toComplex_lt_iff`: a geodesic line through two
-  points with distinct real parts passes its points in order.
-* `TauCeti.UpperHalfPlane.IsGeodesicFromTo.sideForm_eq_of_inr_infty_left`,
-  `TauCeti.UpperHalfPlane.IsGeodesicFromTo.sideForm_eq_of_inr_infty_right`: a geodesic line
-  running from or to `∞` is a vertical line.
-* `TauCeti.UpperHalfPlane.exists_sideForm_eq_of_infty_mem_boundaryLeftHalfPlane`: a geodesic line
-  with `∞` strictly on its left is a semicircle.
-* `TauCeti.UpperHalfPlane.tendsto_geodesicLine_atTop_atImInfty`,
-  `TauCeti.UpperHalfPlane.tendsto_geodesicLine_atBot_atImInfty`: a vertical geodesic line goes to
-  `i∞` along its end at `∞`.
-* `TauCeti.UpperHalfPlane.tendsto_geodesicLine_atBot_coe`,
-  `TauCeti.UpperHalfPlane.tendsto_geodesicLine_atTop_coe`: a geodesic line converges in `ℂ` to its
-  real backward or forward ideal endpoint.
-* `TauCeti.UpperHalfPlane.eventually_mem_leftHalfPlane_of_infty_mem_boundaryLeftHalfPlane`:
+* {forward_lean}`TauCeti.UpperHalfPlane.IsGeodesicFromTo g p q`: the geodesic line of $`g` runs from
+  $`p` to $`q`.
+* {forward_lean}`TauCeti.UpperHalfPlane.geodesicFromTo p q`: a geodesic line from $`p` to $`q`
+  ({forward (full := TauCeti.UpperHalfPlane.isGeodesicFromTo_geodesicFromTo)}`isGeodesicFromTo_geodesicFromTo`).
+* {forward_lean}`TauCeti.UpperHalfPlane.extLeftHalfPlane g`: the points of
+  $`\mathbb{H} \cup \partial\mathbb{H}` strictly to the left of
+  {forward_lean (ns := TauCeti.UpperHalfPlane.IsGeodesicFromTo)}`geodesicLine g`.
+* {forward_lean}`TauCeti.UpperHalfPlane.extClosedLeftHalfPlane g`: the points of
+  $`\mathbb{H} \cup \partial\mathbb{H}` weakly to the left of
+  {forward_lean (ns := TauCeti.UpperHalfPlane.IsGeodesicFromTo)}`geodesicLine g`, adding the line
+  and its two endpoints.
+* {forward}`TauCeti.UpperHalfPlane.mem_closure_leftHalfPlane_geodesicFromTo_iff`: a point of
+  $`\mathbb{H}` is weakly to the left of a geodesic exactly when it is not strictly to the left of
+  the reversed geodesic.
+* {forward}`TauCeti.UpperHalfPlane.IsGeodesicFromTo.re_toComplex_lt`: on a geodesic with $`\infty`
+  on its left, points occur from left to right.
+* {forward}`TauCeti.UpperHalfPlane.IsGeodesicFromTo.re_toComplex_lt_iff`: a geodesic line through
+  two points with distinct real parts passes its points in order.
+* {forward}`TauCeti.UpperHalfPlane.IsGeodesicFromTo.sideForm_eq_of_inr_infty_left`,
+  {forward}`TauCeti.UpperHalfPlane.IsGeodesicFromTo.sideForm_eq_of_inr_infty_right`: a geodesic line
+  running from or to $`\infty` is a vertical line.
+* {forward}`TauCeti.UpperHalfPlane.exists_sideForm_eq_of_infty_mem_boundaryLeftHalfPlane`: a
+  geodesic line with $`\infty` strictly on its left is a semicircle.
+* {forward}`TauCeti.UpperHalfPlane.tendsto_geodesicLine_atTop_atImInfty`,
+  {forward}`TauCeti.UpperHalfPlane.tendsto_geodesicLine_atBot_atImInfty`: a vertical geodesic line
+  goes to $`i\infty` along its end at $`\infty`.
+* {forward}`TauCeti.UpperHalfPlane.tendsto_geodesicLine_atBot_coe`,
+  {forward}`TauCeti.UpperHalfPlane.tendsto_geodesicLine_atTop_coe`: a geodesic line converges in
+  $`\mathbb{C}` to its real backward or forward ideal endpoint.
+* {forward}`TauCeti.UpperHalfPlane.eventually_mem_leftHalfPlane_of_infty_mem_boundaryLeftHalfPlane`:
   all points high enough lie strictly to the left of such a line.
 
 ## Source
 
-Walkden, *Hyperbolic geometry* (MATH32051 lecture notes, Manchester 2019), §7.1 (for
-`z, w ∈ ℍ ∪ ∂ℍ` there is a unique geodesic through both; `[z, w]` is the part between them) and
-§4.3 (geodesics are determined by their endpoints; Lemma 4.3.1, a semicircle with endpoints
-`ζ₋ < ζ₊`); Katok, *Fuchsian groups, geodesic flows on surfaces of constant negative curvature and
-symbolic coding of geodesics*, Clay Math. Proc. 10 (2010), Theorem 3.1 p. 10 (geodesics are
-semicircles and vertical lines).
+Walkden, _Hyperbolic geometry_ (MATH32051 lecture notes, Manchester 2019), §7.1 (for
+$`z, w \in \mathbb{H} \cup \partial\mathbb{H}` there is a unique geodesic through both; $`[z, w]` is
+the part between them) and §4.3 (geodesics are determined by their endpoints; Lemma 4.3.1, a
+semicircle with endpoints $`\zeta_- < \zeta_+`); Katok, *Fuchsian groups, geodesic flows on surfaces
+of constant negative curvature and symbolic coding of geodesics*, Clay Math. Proc. 10 (2010),
+Theorem 3.1 p. 10 (geodesics are semicircles and vertical lines).
 -/
 
 public section
@@ -86,11 +106,12 @@ namespace TauCeti.UpperHalfPlane
 
 open Matrix.SpecialLinearGroup (dilation dilation_add dilation_inv)
 
-/-! ### Geodesic lines running between two points of `ℍ ∪ ∂ℍ` -/
+/-! ### Geodesic lines running between two points of $`\mathbb{H} \cup \partial\mathbb{H}` -/
 
-/-- The geodesic line of `g` runs from `p` to `q`, for points `p`, `q` of `ℍ ∪ ∂ℍ`: a point of `ℍ`
-lies on the line, an ideal starting point is the backward endpoint `g • 0`, an ideal end point is
-the forward endpoint `g • ∞`, and two points of `ℍ` occur in this order along the line. -/
+/-- The geodesic line of {lean}`g` runs from $`p` to $`q`, for points $`p`, $`q` of
+$`\mathbb{H} \cup \partial\mathbb{H}`: a point of $`\mathbb{H}` lies on the line, an ideal starting
+point is the backward endpoint $`g \cdot 0`, an ideal end point is the forward endpoint
+$`g \cdot \infty`, and two points of $`\mathbb{H}` occur in this order along the line. -/
 def IsGeodesicFromTo (g : PSL(2, ℝ)) : ℍ ⊕ OnePoint ℝ → ℍ ⊕ OnePoint ℝ → Prop
   | .inl z, .inl w => ∃ s t : ℝ, s < t ∧ geodesicLine g s = z ∧ geodesicLine g t = w
   | .inl z, .inr η => z ∈ Set.range (geodesicLine g) ∧ g • (∞ : OnePoint ℝ) = η
@@ -132,7 +153,7 @@ theorem IsGeodesicFromTo.ne {g : PSL(2, ℝ)} {p q : ℍ ⊕ OnePoint ℝ}
   · obtain ⟨rfl, rfl⟩ := h
     exact fun hξη ↦ OnePoint.coe_ne_infty 0 (MulAction.injective g (Sum.inr_injective hξη))
 
-/-- A point of `ℍ` from which a geodesic line runs lies on the line. -/
+/-- A point of $`\mathbb{H}` from which a geodesic line runs lies on the line. -/
 theorem IsGeodesicFromTo.left_mem_range {g : PSL(2, ℝ)} {z : ℍ} {q : ℍ ⊕ OnePoint ℝ}
     (hg : IsGeodesicFromTo g (.inl z) q) : z ∈ Set.range (geodesicLine g) := by
   rcases q with w | η
@@ -140,7 +161,7 @@ theorem IsGeodesicFromTo.left_mem_range {g : PSL(2, ℝ)} {z : ℍ} {q : ℍ ⊕
     exact ⟨s, hs⟩
   · exact hg.1
 
-/-- A point of `ℍ` to which a geodesic line runs lies on the line. -/
+/-- A point of $`\mathbb{H}` to which a geodesic line runs lies on the line. -/
 theorem IsGeodesicFromTo.right_mem_range {g : PSL(2, ℝ)} {p : ℍ ⊕ OnePoint ℝ} {w : ℍ}
     (hg : IsGeodesicFromTo g p (.inl w)) : w ∈ Set.range (geodesicLine g) := by
   rcases p with z | ξ
@@ -158,13 +179,14 @@ theorem IsGeodesicFromTo.smul_infty_eq {g : PSL(2, ℝ)} {p : ℍ ⊕ OnePoint �
     (hg : IsGeodesicFromTo g p (.inr η)) : g • (∞ : OnePoint ℝ) = η := by
   rcases p with z | ξ <;> exact hg.2
 
-/-- The geodesic from `z` to `w` runs from `z` to `w`. -/
+/-- The geodesic from {lean}`z` to {lean}`w` runs from {lean}`z` to {lean}`w`. -/
 theorem isGeodesicFromTo_geodesicBetween {z w : ℍ} (hzw : z ≠ w) :
     IsGeodesicFromTo (geodesicBetween z w) (.inl z) (.inl w) :=
   ⟨0, dist z w, dist_pos.2 hzw, geodesicLine_geodesicBetween_zero z w,
     geodesicLine_geodesicBetween_dist z w⟩
 
-/-- Translating by `h` carries a geodesic line from `p` to `q` to one from `h • p` to `h • q`. -/
+/-- Translating by {lean}`h` carries a geodesic line from {lean}`p` to {lean}`q` to one from
+$`h \cdot p` to $`h \cdot q`. -/
 theorem IsGeodesicFromTo.smul {g : PSL(2, ℝ)} {p q : ℍ ⊕ OnePoint ℝ}
     (hg : IsGeodesicFromTo g p q) (h : PSL(2, ℝ)) :
     IsGeodesicFromTo (h * g) (h • p) (h • q) := by
@@ -193,7 +215,8 @@ theorem IsGeodesicFromTo.mul_dilation {g : PSL(2, ℝ)} {p q : ℍ ⊕ OnePoint 
   · obtain ⟨rfl, rfl⟩ := hg
     exact ⟨by rw [mul_smul, dilation_smul_zero], by rw [mul_smul, dilation_smul_infty]⟩
 
-/-- Reversing the orientation of a geodesic line by `pslS` swaps the points it runs between. -/
+/-- Reversing the orientation of a geodesic line by {name}`pslS` swaps the points it runs between.
+-/
 theorem isGeodesicFromTo_mul_pslS_iff {g : PSL(2, ℝ)} {p q : ℍ ⊕ OnePoint ℝ} :
     IsGeodesicFromTo (g * pslS) p q ↔ IsGeodesicFromTo g q p := by
   rcases p with z | ξ <;> rcases q with w | η
@@ -205,7 +228,8 @@ theorem isGeodesicFromTo_mul_pslS_iff {g : PSL(2, ℝ)} {p q : ℍ ⊕ OnePoint 
       exact ⟨-t, -s, neg_lt_neg hst, by rwa [neg_neg], by rwa [neg_neg]⟩
   all_goals simp [range_geodesicLine_mul_pslS, mul_smul, and_comm]
 
-/-- Any two distinct points of `ℍ ∪ ∂ℍ` are joined by a geodesic line. -/
+/-- Any two distinct points of $`\mathbb{H} \cup \partial\mathbb{H}` are joined by a geodesic line.
+-/
 theorem exists_isGeodesicFromTo {p q : ℍ ⊕ OnePoint ℝ} (hpq : p ≠ q) :
     ∃ g : PSL(2, ℝ), IsGeodesicFromTo g p q := by
   rcases p with z | ξ <;> rcases q with w | η
@@ -225,7 +249,7 @@ private theorem exists_eq_mul_dilation_of_mul_dilation_eq {g g' : PSL(2, ℝ)} {
   rw [hd, ← mul_assoc, h]
   group
 
-/-- Uniqueness of the geodesic line from a point of `ℍ` to an ideal point. -/
+/-- Uniqueness of the geodesic line from a point of $`\mathbb{H}` to an ideal point. -/
 private theorem exists_eq_mul_dilation_inl_inr {g g' : PSL(2, ℝ)} {z : ℍ} {η : OnePoint ℝ}
     (hg : IsGeodesicFromTo g (.inl z) (.inr η)) (hg' : IsGeodesicFromTo g' (.inl z) (.inr η)) :
     ∃ s : ℝ, g' = g * ↑(dilation s) := by
@@ -236,8 +260,8 @@ private theorem exists_eq_mul_dilation_inl_inr {g g' : PSL(2, ℝ)} {z : ℍ} {�
   · rw [geodesicLine_mul_dilation, geodesicLine_mul_dilation, add_zero, add_zero, hs']
   · rw [mul_smul, mul_smul, dilation_smul_infty, dilation_smul_infty, h']
 
-/-- **Uniqueness of the geodesic through two points of `ℍ ∪ ∂ℍ`**: two geodesic lines running
-from `p` to `q` differ by a reparametrisation. -/
+/-- *Uniqueness of the geodesic through two points of $`\mathbb{H} \cup \partial\mathbb{H}`*: two
+geodesic lines running from {lean}`p` to {lean}`q` differ by a reparametrisation. -/
 theorem IsGeodesicFromTo.exists_eq_mul_dilation {g g' : PSL(2, ℝ)} {p q : ℍ ⊕ OnePoint ℝ}
     (hg : IsGeodesicFromTo g p q) (hg' : IsGeodesicFromTo g' p q) :
     ∃ s : ℝ, g' = g * ↑(dilation s) := by
@@ -257,65 +281,68 @@ theorem IsGeodesicFromTo.exists_eq_mul_dilation {g g' : PSL(2, ℝ)} {p q : ℍ 
   · obtain ⟨rfl, rfl⟩ := hg
     exact exists_eq_mul_dilation_of_smul_zero_eq_of_smul_infty_eq hg'.1.symm hg'.2.symm
 
-/-- Two geodesic lines running from `p` to `q` have the same left half-plane. -/
+/-- Two geodesic lines running from {lean}`p` to {lean}`q` have the same left half-plane. -/
 theorem IsGeodesicFromTo.leftHalfPlane_eq {g g' : PSL(2, ℝ)} {p q : ℍ ⊕ OnePoint ℝ}
     (hg : IsGeodesicFromTo g p q) (hg' : IsGeodesicFromTo g' p q) :
     leftHalfPlane g' = leftHalfPlane g := by
   obtain ⟨s, rfl⟩ := hg.exists_eq_mul_dilation hg'
   exact leftHalfPlane_mul_dilation g s
 
-/-- Two geodesic lines running from `p` to `q` have the same left ideal arc. -/
+/-- Two geodesic lines running from {lean}`p` to {lean}`q` have the same left ideal arc. -/
 theorem IsGeodesicFromTo.boundaryLeftHalfPlane_eq {g g' : PSL(2, ℝ)} {p q : ℍ ⊕ OnePoint ℝ}
     (hg : IsGeodesicFromTo g p q) (hg' : IsGeodesicFromTo g' p q) :
     boundaryLeftHalfPlane g' = boundaryLeftHalfPlane g := by
   obtain ⟨s, rfl⟩ := hg.exists_eq_mul_dilation hg'
   exact boundaryLeftHalfPlane_mul_dilation g s
 
-/-- Two geodesic lines running from `p` to `q` have the same image. -/
+/-- Two geodesic lines running from {lean}`p` to {lean}`q` have the same image. -/
 theorem IsGeodesicFromTo.range_geodesicLine_eq {g g' : PSL(2, ℝ)} {p q : ℍ ⊕ OnePoint ℝ}
     (hg : IsGeodesicFromTo g p q) (hg' : IsGeodesicFromTo g' p q) :
     Set.range (geodesicLine g') = Set.range (geodesicLine g) := by
   obtain ⟨s, rfl⟩ := hg.exists_eq_mul_dilation hg'
   exact range_geodesicLine_mul_dilation g s
 
-/-! ### The chosen geodesic from `p` to `q` -/
+/-! ### The chosen geodesic from $`p` to $`q` -/
 
 open scoped Classical in
-/-- A geodesic line from `p` to `q`, for distinct points `p`, `q` of `ℍ ∪ ∂ℍ`
-(`isGeodesicFromTo_geodesicFromTo`); the identity if `p = q`. -/
+/-- A geodesic line from {lean}`p` to {lean}`q`, for distinct points {lean}`p`, {lean}`q` of
+$`\mathbb{H} \cup \partial\mathbb{H}` ({forward}`isGeodesicFromTo_geodesicFromTo`); the identity if
+$`p = q`. -/
 def geodesicFromTo (p q : ℍ ⊕ OnePoint ℝ) : PSL(2, ℝ) :=
   if h : ∃ g : PSL(2, ℝ), IsGeodesicFromTo g p q then h.choose else 1
 
-/-- The junk value of `geodesicFromTo` on equal points. -/
+/-- The junk value of {name}`geodesicFromTo` on equal points. -/
 @[simp]
 theorem geodesicFromTo_self (p : ℍ ⊕ OnePoint ℝ) : geodesicFromTo p p = 1 := by
   have h : ¬∃ g : PSL(2, ℝ), IsGeodesicFromTo g p p := fun ⟨_, hg⟩ ↦ hg.ne rfl
   simp only [geodesicFromTo, h, ↓reduceDIte]
 
-/-- `geodesicFromTo p q` runs from `p` to `q`. -/
+/-- {lean}`geodesicFromTo p q` runs from {lean}`p` to {lean}`q`. -/
 theorem isGeodesicFromTo_geodesicFromTo {p q : ℍ ⊕ OnePoint ℝ} (hpq : p ≠ q) :
     IsGeodesicFromTo (geodesicFromTo p q) p q := by
   have h := exists_isGeodesicFromTo hpq
   simp only [geodesicFromTo, h, ↓reduceDIte]
   exact h.choose_spec
 
-/-- Between two points of `ℍ`, `geodesicFromTo` has the half-planes of `geodesicBetween`. -/
+/-- Between two points of $`\mathbb{H}`, {name}`geodesicFromTo` has the half-planes of
+{name}`geodesicBetween`. -/
 theorem leftHalfPlane_geodesicFromTo_inl_inl {z w : ℍ} (hzw : z ≠ w) :
     leftHalfPlane (geodesicFromTo (.inl z) (.inl w)) = leftHalfPlane (geodesicBetween z w) :=
   (isGeodesicFromTo_geodesicBetween hzw).leftHalfPlane_eq
     (isGeodesicFromTo_geodesicFromTo (Sum.inl_injective.ne hzw))
 
-/-- The left half-plane of `geodesicFromTo` transforms naturally under the action. -/
+/-- The left half-plane of {name}`geodesicFromTo` transforms naturally under the action. -/
 theorem leftHalfPlane_geodesicFromTo_smul (h : PSL(2, ℝ)) {p q : ℍ ⊕ OnePoint ℝ} (hpq : p ≠ q) :
     leftHalfPlane (geodesicFromTo (h • p) (h • q)) = h • leftHalfPlane (geodesicFromTo p q) := by
   rw [smul_leftHalfPlane]
   exact ((isGeodesicFromTo_geodesicFromTo hpq).smul h).leftHalfPlane_eq
     (isGeodesicFromTo_geodesicFromTo ((MulAction.injective h).ne hpq))
 
-/-! ### Points of `ℍ ∪ ∂ℍ` strictly to the left of a geodesic line -/
+/-! ### Points of $`\mathbb{H} \cup \partial\mathbb{H}` strictly to the left of a geodesic line -/
 
-/-- The points of `ℍ ∪ ∂ℍ` strictly to the left of `geodesicLine g`: the open left half-plane
-together with the open arc of ideal points on its left. -/
+/-- The points of $`\mathbb{H} \cup \partial\mathbb{H}` strictly to the left of
+{lean}`geodesicLine g`: the open left half-plane together with the open arc of ideal points on its
+left. -/
 def extLeftHalfPlane (g : PSL(2, ℝ)) : Set (ℍ ⊕ OnePoint ℝ) :=
   Set.sumEquiv.symm (leftHalfPlane g, boundaryLeftHalfPlane g)
 
@@ -329,8 +356,8 @@ theorem inr_mem_extLeftHalfPlane_iff {g : PSL(2, ℝ)} {ξ : OnePoint ℝ} :
     Sum.inr ξ ∈ extLeftHalfPlane g ↔ ξ ∈ boundaryLeftHalfPlane g := by
   simp [extLeftHalfPlane, Set.sumEquiv_symm_apply]
 
-/-- Translating the points strictly to the left of `g` by `h` gives those strictly to the left
-of `h * g`. -/
+/-- Translating the points strictly to the left of {lean}`g` by {lean}`h` gives those strictly to
+the left of $`h \cdot g`. -/
 @[simp]
 theorem smul_extLeftHalfPlane (h g : PSL(2, ℝ)) :
     h • extLeftHalfPlane g = extLeftHalfPlane (h * g) := by
@@ -339,7 +366,8 @@ theorem smul_extLeftHalfPlane (h g : PSL(2, ℝ)) :
     ← Set.image_smul_comm _ _ _ fun ξ ↦ (Sum.smul_inr h ξ).symm, smul_leftHalfPlane,
     smul_boundaryLeftHalfPlane]
 
-/-- Two geodesic lines running from `p` to `q` have the same points strictly on their left. -/
+/-- Two geodesic lines running from {lean}`p` to {lean}`q` have the same points strictly on their
+left. -/
 theorem IsGeodesicFromTo.extLeftHalfPlane_eq {g g' : PSL(2, ℝ)} {p q : ℍ ⊕ OnePoint ℝ}
     (hg : IsGeodesicFromTo g p q) (hg' : IsGeodesicFromTo g' p q) :
     extLeftHalfPlane g' = extLeftHalfPlane g := by
@@ -377,7 +405,8 @@ theorem extLeftHalfPlane_eq_or_eq_mul_pslS_of_range_eq {g k : PSL(2, ℝ)}
     rw [extLeftHalfPlane, extLeftHalfPlane, leftHalfPlane_mul_dilation,
       boundaryLeftHalfPlane_mul_dilation]
 
-/-- The points strictly to the left of `geodesicFromTo` transform naturally under the action. -/
+/-- The points strictly to the left of {name}`geodesicFromTo` transform naturally under the action.
+-/
 theorem extLeftHalfPlane_geodesicFromTo_smul (h : PSL(2, ℝ)) {p q : ℍ ⊕ OnePoint ℝ}
     (hpq : p ≠ q) :
     extLeftHalfPlane (geodesicFromTo (h • p) (h • q)) =
@@ -406,32 +435,33 @@ theorem IsGeodesicFromTo.right_notMem_extLeftHalfPlane {g : PSL(2, ℝ)} {p q : 
   · rw [inr_mem_extLeftHalfPlane_iff, ← hg.smul_infty_eq]
     exact smul_infty_notMem_boundaryLeftHalfPlane g
 
-/-! ### Points of `ℍ ∪ ∂ℍ` weakly to the left of a geodesic line -/
+/-! ### Points of $`\mathbb{H} \cup \partial\mathbb{H}` weakly to the left of a geodesic line -/
 
-/-- The points of `ℍ ∪ ∂ℍ` weakly to the left of `geodesicLine g`: the closed left half-plane
-together with the closed arc of ideal points on its left, which is the open arc
-`boundaryLeftHalfPlane g` together with the two endpoints `g • 0` and `g • ∞` of the line. -/
+/-- The points of $`\mathbb{H} \cup \partial\mathbb{H}` weakly to the left of
+{lean}`geodesicLine g`: the closed left half-plane together with the closed arc of ideal points on
+its left, which is the open arc {lean}`boundaryLeftHalfPlane g` together with the two endpoints
+$`g \cdot 0` and $`g \cdot \infty` of the line. -/
 def extClosedLeftHalfPlane (g : PSL(2, ℝ)) : Set (ℍ ⊕ OnePoint ℝ) :=
   Set.sumEquiv.symm (closure (leftHalfPlane g),
     insert (g • ((0 : ℝ) : OnePoint ℝ)) (insert (g • ∞) (boundaryLeftHalfPlane g)))
 
-/-- A point of `ℍ` is weakly to the left of `geodesicLine g` exactly when it lies in the closed
-left half-plane. -/
+/-- A point of $`\mathbb{H}` is weakly to the left of {lean}`geodesicLine g` exactly when it lies in
+the closed left half-plane. -/
 @[simp]
 theorem inl_mem_extClosedLeftHalfPlane_iff {g : PSL(2, ℝ)} {z : ℍ} :
     Sum.inl z ∈ extClosedLeftHalfPlane g ↔ z ∈ closure (leftHalfPlane g) := by
   simp [extClosedLeftHalfPlane, Set.sumEquiv_symm_apply]
 
-/-- An ideal point is weakly to the left of `geodesicLine g` exactly when it is one of the two
-endpoints `g • 0`, `g • ∞` or lies on the open ideal arc to the left. -/
+/-- An ideal point is weakly to the left of {lean}`geodesicLine g` exactly when it is one of the two
+endpoints $`g \cdot 0`, $`g \cdot \infty` or lies on the open ideal arc to the left. -/
 @[simp]
 theorem inr_mem_extClosedLeftHalfPlane_iff {g : PSL(2, ℝ)} {ξ : OnePoint ℝ} :
     Sum.inr ξ ∈ extClosedLeftHalfPlane g ↔
       ξ = g • ((0 : ℝ) : OnePoint ℝ) ∨ ξ = g • ∞ ∨ ξ ∈ boundaryLeftHalfPlane g := by
   simp [extClosedLeftHalfPlane, Set.sumEquiv_symm_apply]
 
-/-- Translating the points weakly to the left of `g` by `h` gives those weakly to the left of
-`h * g`. -/
+/-- Translating the points weakly to the left of {lean}`g` by {lean}`h` gives those weakly to the
+left of $`h \cdot g`. -/
 @[simp]
 theorem smul_extClosedLeftHalfPlane (h g : PSL(2, ℝ)) :
     h • extClosedLeftHalfPlane g = extClosedLeftHalfPlane (h * g) := by
@@ -469,8 +499,8 @@ theorem IsGeodesicFromTo.right_mem_extClosedLeftHalfPlane {g : PSL(2, ℝ)}
   · rw [inr_mem_extClosedLeftHalfPlane_iff]
     exact Or.inr (Or.inl hg.smul_infty_eq.symm)
 
-/-- A point of `ℍ` is weakly to the left of the geodesic from `p` to `q` exactly when it is not
-strictly to the left of the reversed geodesic. -/
+/-- A point of $`\mathbb{H}` is weakly to the left of the geodesic from {lean}`p` to {lean}`q`
+exactly when it is not strictly to the left of the reversed geodesic. -/
 theorem mem_closure_leftHalfPlane_geodesicFromTo_iff {p q : ℍ ⊕ OnePoint ℝ}
     (hpq : p ≠ q) (z : ℍ) :
     z ∈ closure (leftHalfPlane (geodesicFromTo p q)) ↔
@@ -480,10 +510,10 @@ theorem mem_closure_leftHalfPlane_geodesicFromTo_iff {p q : ℍ ⊕ OnePoint ℝ
     inl_mem_extLeftHalfPlane_iff, leftHalfPlane_mul_pslS, mem_closure_leftHalfPlane_iff,
     mem_rightHalfPlane_iff, not_lt]
 
-/-! ### The side form at points of `ℍ ∪ ∂ℍ` -/
+/-! ### The side form at points of $`\mathbb{H} \cup \partial\mathbb{H}` -/
 
-/-- A point other than `∞` is strictly to the left of a geodesic line exactly where the side form
-of the line is negative. -/
+/-- A point other than $`\infty` is strictly to the left of a geodesic line exactly where the side
+form of the line is negative. -/
 theorem mem_extLeftHalfPlane_iff_sideForm_toComplex_neg {g : PSL(2, ℝ)} {p : ℍ ⊕ OnePoint ℝ}
     (hp : p ≠ .inr ∞) : p ∈ extLeftHalfPlane g ↔ sideForm g (toComplex p) < 0 := by
   rcases p with z | ξ
@@ -492,7 +522,7 @@ theorem mem_extLeftHalfPlane_iff_sideForm_toComplex_neg {g : PSL(2, ℝ)} {p : �
     rw [toComplex_inr_coe, inr_mem_extLeftHalfPlane_iff, coe_mem_boundaryLeftHalfPlane_iff]
 
 /-- The side form of a geodesic line vanishes at the point it runs from, unless that point is
-`∞`. -/
+$`\infty`. -/
 theorem IsGeodesicFromTo.sideForm_toComplex_left {g : PSL(2, ℝ)} {p q : ℍ ⊕ OnePoint ℝ}
     (hg : IsGeodesicFromTo g p q) (hp : p ≠ .inr ∞) : sideForm g (toComplex p) = 0 := by
   rcases p with z | ξ
@@ -503,7 +533,7 @@ theorem IsGeodesicFromTo.sideForm_toComplex_left {g : PSL(2, ℝ)} {p q : ℍ �
     exact sideForm_eq_zero_of_smul_zero_eq hg.smul_zero_eq
 
 /-- The side form of a geodesic line vanishes at the point it runs to, unless that point is
-`∞`. -/
+$`\infty`. -/
 theorem IsGeodesicFromTo.sideForm_toComplex_right {g : PSL(2, ℝ)} {p q : ℍ ⊕ OnePoint ℝ}
     (hg : IsGeodesicFromTo g p q) (hq : q ≠ .inr ∞) : sideForm g (toComplex q) = 0 := by
   rcases q with w | η
@@ -513,7 +543,7 @@ theorem IsGeodesicFromTo.sideForm_toComplex_right {g : PSL(2, ℝ)} {p q : ℍ �
     rw [toComplex_inr_coe]
     exact sideForm_eq_zero_of_smul_infty_eq hg.smul_infty_eq
 
-/-- A point other than `∞` weakly to the left of a geodesic line is where its side form is
+/-- A point other than $`\infty` weakly to the left of a geodesic line is where its side form is
 nonpositive. -/
 theorem sideForm_toComplex_nonpos_of_mem_extClosedLeftHalfPlane {g : PSL(2, ℝ)}
     {p : ℍ ⊕ OnePoint ℝ} (hp : p ≠ .inr ∞) (h : p ∈ extClosedLeftHalfPlane g) :
@@ -529,8 +559,8 @@ theorem sideForm_toComplex_nonpos_of_mem_extClosedLeftHalfPlane {g : PSL(2, ℝ)
     · exact (sideForm_eq_zero_of_smul_infty_eq h₁.symm).le
     · exact ((coe_mem_boundaryLeftHalfPlane_iff g x).1 h).le
 
-/-- On a geodesic line with `∞` strictly on its left, the points it runs between occur from left
-to right. -/
+/-- On a geodesic line with $`\infty` strictly on its left, the points it runs between occur from
+left to right. -/
 theorem IsGeodesicFromTo.re_toComplex_lt {g : PSL(2, ℝ)} {p q : ℍ ⊕ OnePoint ℝ}
     (hg : IsGeodesicFromTo g p q) (h : (∞ : OnePoint ℝ) ∈ boundaryLeftHalfPlane g) :
     (toComplex p).re < (toComplex q).re := by
@@ -556,8 +586,8 @@ theorem IsGeodesicFromTo.re_toComplex_lt {g : PSL(2, ℝ)} {p q : ℍ ⊕ OnePoi
     rwa [← he₀, ← he₁, toComplex_inr_coe, toComplex_inr_coe, Complex.ofReal_re,
       Complex.ofReal_re]
 
-/-- A geodesic line running from `p` to `q`, neither of them `∞`, has `∞` strictly on its left
-exactly when `Re p < Re q`. -/
+/-- A geodesic line running from {lean}`p` to {lean}`q`, neither of them $`\infty`, has $`\infty`
+strictly on its left exactly when $`\operatorname{Re} p < \operatorname{Re} q`. -/
 theorem IsGeodesicFromTo.infty_mem_boundaryLeftHalfPlane_iff_re_lt {g : PSL(2, ℝ)}
     {p q : ℍ ⊕ OnePoint ℝ} (hg : IsGeodesicFromTo g p q) (hp : p ≠ .inr ∞) (hq : q ≠ .inr ∞) :
     (∞ : OnePoint ℝ) ∈ boundaryLeftHalfPlane g ↔ (toComplex p).re < (toComplex q).re := by
@@ -587,10 +617,10 @@ theorem IsGeodesicFromTo.infty_mem_boundaryLeftHalfPlane_iff_re_lt {g : PSL(2, �
       (by rw [mul_smul, pslS_smul_infty, he₀])).2 h
   exact (isGeodesicFromTo_mul_pslS_iff.2 hg |>.re_toComplex_lt hinf).not_gt hre
 
-/-! ### Geodesic lines with `∞` as an endpoint -/
+/-! ### Geodesic lines with $`\infty` as an endpoint -/
 
-/-- A geodesic line running from `∞` to a point `q ≠ ∞` is the vertical line through `q`, with
-side form `Re q - Re z`. -/
+/-- A geodesic line running from $`\infty` to a point $`q \ne \infty` is the vertical line through
+{lean}`q`, with side form $`\operatorname{Re} q - \operatorname{Re} z`. -/
 theorem IsGeodesicFromTo.sideForm_eq_of_inr_infty_left {g : PSL(2, ℝ)} {q : ℍ ⊕ OnePoint ℝ}
     (hg : IsGeodesicFromTo g (.inr ∞) q) (z : ℂ) :
     sideForm g z = (toComplex q).re - z.re := by
@@ -602,8 +632,8 @@ theorem IsGeodesicFromTo.sideForm_eq_of_inr_infty_left {g : PSL(2, ℝ)} {q : �
   rw [sideForm_eq_of_smul_zero_eq_infty h₀ he.symm] at hq₀ ⊢
   rw [sub_eq_zero.1 hq₀]
 
-/-- A geodesic line running from a point `p ≠ ∞` to `∞` is the vertical line through `p`, with
-side form `Re z - Re p`. -/
+/-- A geodesic line running from a point $`p \ne \infty` to $`\infty` is the vertical line through
+{lean}`p`, with side form $`\operatorname{Re} z - \operatorname{Re} p`. -/
 theorem IsGeodesicFromTo.sideForm_eq_of_inr_infty_right {g : PSL(2, ℝ)} {p : ℍ ⊕ OnePoint ℝ}
     (hg : IsGeodesicFromTo g p (.inr ∞)) (z : ℂ) :
     sideForm g z = z.re - (toComplex p).re := by
@@ -615,9 +645,9 @@ theorem IsGeodesicFromTo.sideForm_eq_of_inr_infty_right {g : PSL(2, ℝ)} {p : �
   rw [sideForm_eq_of_smul_infty_eq_infty he.symm h₁] at hp₀ ⊢
   rw [sub_eq_zero.1 hp₀]
 
-/-- For a geodesic line running from `p` to `q` and from `p` to `r`, where `q` is not `∞` and `p`
-and `q` have distinct real parts, the real part of `toComplex r` lies on the same side of `Re p` as
-`Re q`. -/
+/-- For a geodesic line running from {lean}`p` to {lean}`q` and from {lean}`p` to {lean}`r`, where
+{lean}`q` is not $`\infty` and {lean}`p` and {lean}`q` have distinct real parts, the real part of
+{lean}`toComplex r` lies on the same side of $`\operatorname{Re} p` as $`\operatorname{Re} q`. -/
 theorem IsGeodesicFromTo.re_toComplex_lt_iff {g : PSL(2, ℝ)} {p q r : ℍ ⊕ OnePoint ℝ}
     (hpq : IsGeodesicFromTo g p q) (hpr : IsGeodesicFromTo g p r) (hq : q ≠ .inr ∞)
     (hre : (toComplex p).re ≠ (toComplex q).re) :
@@ -635,10 +665,10 @@ theorem IsGeodesicFromTo.re_toComplex_lt_iff {g : PSL(2, ℝ)} {p q r : ℍ ⊕ 
     ((isGeodesicFromTo_mul_pslS_iff.2 hpq).infty_mem_boundaryLeftHalfPlane_iff_re_lt hq hp).2 hqp
   exact (isGeodesicFromTo_mul_pslS_iff.2 hpr |>.re_toComplex_lt hinf).not_gt h
 
-/-! ### Geodesic lines with `∞` strictly on their left -/
+/-! ### Geodesic lines with $`\infty` strictly on their left -/
 
-/-- A geodesic line with `∞` strictly on its left is a semicircle: its side form is a positive
-multiple of `ρ² - |z - m|²` for its centre `m` and radius `ρ > 0`. -/
+/-- A geodesic line with $`\infty` strictly on its left is a semicircle: its side form is a positive
+multiple of $`\rho^2 - |z - m|^2` for its centre $`m` and radius $`\rho > 0`. -/
 theorem exists_sideForm_eq_of_infty_mem_boundaryLeftHalfPlane {g : PSL(2, ℝ)}
     (h : (∞ : OnePoint ℝ) ∈ boundaryLeftHalfPlane g) :
     ∃ m ρ κ : ℝ, 0 < ρ ∧ 0 < κ ∧
@@ -654,7 +684,7 @@ theorem exists_sideForm_eq_of_infty_mem_boundaryLeftHalfPlane {g : PSL(2, ℝ)}
   exact ⟨(e₀ + e₁) / 2, (e₁ - e₀) / 2, κ * (e₁ - e₀), by linarith, mul_pos hκ (sub_pos.2 he),
     hform⟩
 
-/-- Along a geodesic line running up to `∞`, the points go to `i∞`. -/
+/-- Along a geodesic line running up to $`\infty`, the points go to $`i\infty`. -/
 theorem tendsto_geodesicLine_atTop_atImInfty {g : PSL(2, ℝ)} (hg : g • (∞ : OnePoint ℝ) = ∞) :
     Filter.Tendsto (geodesicLine g) Filter.atTop atImInfty := by
   obtain ⟨μ, hμ, c, hc⟩ := exists_coe_smul_eq_mul_add_of_smul_infty hg
@@ -665,7 +695,7 @@ theorem tendsto_geodesicLine_atTop_atImInfty {g : PSL(2, ℝ)} (hg : g • (∞ 
   simp only [Function.comp_def, him]
   exact Real.tendsto_exp_atTop.const_mul_atTop hμ
 
-/-- Backwards along a geodesic line running down from `∞`, the points go to `i∞`. -/
+/-- Backwards along a geodesic line running down from $`\infty`, the points go to $`i\infty`. -/
 theorem tendsto_geodesicLine_atBot_atImInfty {g : PSL(2, ℝ)}
     (hg : g • ((0 : ℝ) : OnePoint ℝ) = ∞) :
     Filter.Tendsto (geodesicLine g) Filter.atBot atImInfty := by
@@ -674,8 +704,8 @@ theorem tendsto_geodesicLine_atBot_atImInfty {g : PSL(2, ℝ)}
   refine h.congr fun t ↦ ?_
   rw [Function.comp_apply, geodesicLine_mul_pslS, neg_neg]
 
-/-- Backwards along a geodesic line starting from a real ideal point `x`, the points converge in
-`ℂ` to `x`. -/
+/-- Backwards along a geodesic line starting from a real ideal point {lean}`x`, the points converge
+in $`\mathbb{C}` to {lean}`x`. -/
 theorem tendsto_geodesicLine_atBot_coe {g : PSL(2, ℝ)} {x : ℝ}
     (hg : g • ((0 : ℝ) : OnePoint ℝ) = (x : OnePoint ℝ)) :
     Filter.Tendsto (fun t : ℝ ↦ (geodesicLine g t : ℂ)) Filter.atBot (𝓝 (x : ℂ)) := by
@@ -696,7 +726,8 @@ theorem tendsto_geodesicLine_atBot_coe {g : PSL(2, ℝ)} {x : ℝ}
     simp [geodesicLine_def, UpperHalfPlane.pslMk_smul,
       UpperHalfPlane.coe_specialLinearGroup_apply, hb]
 
-/-- Along a geodesic line ending at a real ideal point `x`, the points converge in `ℂ` to `x`. -/
+/-- Along a geodesic line ending at a real ideal point {lean}`x`, the points converge in
+$`\mathbb{C}` to {lean}`x`. -/
 theorem tendsto_geodesicLine_atTop_coe {g : PSL(2, ℝ)} {x : ℝ}
     (hg : g • (∞ : OnePoint ℝ) = (x : OnePoint ℝ)) :
     Filter.Tendsto (fun t : ℝ ↦ (geodesicLine g t : ℂ)) Filter.atTop (𝓝 (x : ℂ)) := by
@@ -705,8 +736,9 @@ theorem tendsto_geodesicLine_atTop_coe {g : PSL(2, ℝ)} {x : ℝ}
   refine h.congr fun t ↦ ?_
   rw [Function.comp_apply, geodesicLine_mul_pslS, neg_neg]
 
-/-- A geodesic line with `∞` strictly on its left has every sufficiently high point of `ℍ` in its
-open left half-plane: the line is a semicircle, so it lies below the height of its radius. -/
+/-- A geodesic line with $`\infty` strictly on its left has every sufficiently high point of
+$`\mathbb{H}` in its open left half-plane: the line is a semicircle, so it lies below the height of
+its radius. -/
 theorem eventually_mem_leftHalfPlane_of_infty_mem_boundaryLeftHalfPlane {g : PSL(2, ℝ)}
     (h : (∞ : OnePoint ℝ) ∈ boundaryLeftHalfPlane g) :
     ∀ᶠ z in atImInfty, z ∈ leftHalfPlane g := by

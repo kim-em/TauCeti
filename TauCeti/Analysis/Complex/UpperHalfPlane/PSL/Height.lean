@@ -11,30 +11,37 @@ public import TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Action
 public import TauCeti.Topology.Compactification.OnePoint.ProjectiveLine
 import TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Affine
 import TauCeti.Analysis.Complex.UpperHalfPlane.ProperAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Heights after moving a real boundary point to `∞`
+# Heights after moving a real boundary point to $`\infty`
 
-If `g ∈ PSL(2, ℝ)` carries the real boundary point `ξ` to `∞`, then a lift of `g` has lower row
-proportional to `(1, -ξ)`, so `g` acts as `z ↦ (az + b) / (c (z - ξ))`. Its effect on heights is
-therefore `Im (g • z) = Im z / (c² |z - ξ|²)`. For `A > 0` the set `{z | A < Im (g • z)}` is a
-horodisc at `ξ`, a Euclidean disc tangent to `ℝ` at `ξ` (for `A ≤ 0` it is all of `ℍ`), and this
-formula is how a horodisc at a real point is compared with Euclidean distances to that point.
+If $`g \in \operatorname{PSL}(2, \mathbb{R})` carries the real boundary point $`\xi` to $`\infty`,
+then a lift of $`g` has lower row proportional to $`(1, -\xi)`, so $`g` acts as
+$`z \mapsto (az + b) / (c (z - \xi))`. Its effect on heights is therefore
+$`\operatorname{Im}(g \cdot z) = \operatorname{Im}(z) / (c^2 |z - \xi|^2)`. For $`A > 0` the set
+$`\{z \mid A < \operatorname{Im}(g \cdot z)\}` is a horodisc at $`\xi`, a Euclidean disc tangent to
+$`\mathbb{R}` at $`\xi` (for $`A \le 0` it is all of $`\mathbb{H}`), and this formula is how a
+horodisc at a real point is compared with Euclidean distances to that point.
 
-The formula shows that the points of `ℍ` escaping a horodisc are plentiful: all sufficiently high
-points lie outside a horodisc at a real point, and points of a small fixed height lie outside any
-given horodisc once they are far enough to the left. Consequently, a set with points arbitrarily
-high up that stays bounded after removing finitely many horodiscs has one of them centred at `∞`.
+The formula shows that the points of $`\mathbb{H}` escaping a horodisc are plentiful: all
+sufficiently high points lie outside a horodisc at a real point, and points of a small fixed height
+lie outside any given horodisc once they are far enough to the left. Consequently, a set with points
+arbitrarily high up that stays bounded after removing finitely many horodiscs has one of them
+centred at $`\infty`.
 
 ## Main results
 
-* `TauCeti.UpperHalfPlane.exists_im_smul_eq_div_of_smul_coe_eq_infty`: the height formula above.
-* `TauCeti.UpperHalfPlane.eventually_im_smul_le`: high points lie outside a horodisc at a real
-  point.
-* `TauCeti.UpperHalfPlane.exists_pos_eventually_im_smul_le`: points of a small fixed height lie
-  outside a horodisc once they are far enough to the left.
-* `TauCeti.UpperHalfPlane.exists_smul_infty_eq_infty`: a set with points arbitrarily high up that
-  is bounded after removing finitely many horodiscs has one of them centred at `∞`.
+* {forward}`TauCeti.UpperHalfPlane.exists_im_smul_eq_div_of_smul_coe_eq_infty`: the height formula
+  above.
+* {forward}`TauCeti.UpperHalfPlane.eventually_im_smul_le`: high points lie outside a horodisc at a
+  real point.
+* {forward}`TauCeti.UpperHalfPlane.exists_pos_eventually_im_smul_le`: points of a small fixed height
+  lie outside a horodisc once they are far enough to the left.
+* {forward}`TauCeti.UpperHalfPlane.exists_smul_infty_eq_infty`: a set with points arbitrarily high
+  up that is bounded after removing finitely many horodiscs has one of them centred at $`\infty`.
 -/
 
 public section
@@ -44,9 +51,10 @@ open scoped MatrixGroups Pointwise
 
 namespace TauCeti.UpperHalfPlane
 
-/-- If `g ∈ PSL(2, ℝ)` carries the real boundary point `ξ` to `∞`, then there is `c > 0` such that
-`Im (g • z) = Im z / (c |z - ξ|²)` for every `z ∈ ℍ`; here `c` is the square of the lower-left
-entry of a lift of `g`. -/
+/-- If $`g \in \operatorname{PSL}(2, \mathbb{R})` carries the real boundary point {lean}`ξ` to
+$`\infty`, then there is $`c > 0` such that
+$`\operatorname{Im}(g \cdot z) = \operatorname{Im}(z) / (c |z - \xi|^2)` for every
+$`z \in \mathbb{H}`; here $`c` is the square of the lower-left entry of a lift of {lean}`g`. -/
 theorem exists_im_smul_eq_div_of_smul_coe_eq_infty {g : PSL(2, ℝ)} {ξ : ℝ}
     (hg : g • (ξ : OnePoint ℝ) = ∞) :
     ∃ c : ℝ, 0 < c ∧ ∀ z : ℍ, (g • z).im = z.im / (c * Complex.normSq ((z : ℂ) - ξ)) := by
@@ -75,7 +83,8 @@ theorem exists_im_smul_eq_div_of_smul_coe_eq_infty {g : PSL(2, ℝ)} {ξ : ℝ}
 
 /-! ### Points outside horodiscs -/
 
-/-- An element of `PSL(2, ℝ)` not fixing `∞` carries some real point to `∞`. -/
+/-- An element of $`\operatorname{PSL}(2, \mathbb{R})` not fixing $`\infty` carries some real point
+to $`\infty`. -/
 theorem exists_smul_coe_eq_infty {g : PSL(2, ℝ)} (hg : g • (∞ : OnePoint ℝ) ≠ ∞) :
     ∃ ξ : ℝ, g • (ξ : OnePoint ℝ) = ∞ := by
   obtain ⟨ξ, hξ⟩ := OnePoint.ne_infty_iff_exists.1 fun h : g⁻¹ • (∞ : OnePoint ℝ) = ∞ ↦
@@ -83,8 +92,8 @@ theorem exists_smul_coe_eq_infty {g : PSL(2, ℝ)} (hg : g • (∞ : OnePoint �
       _ = ∞ := smul_inv_smul g ∞)
   exact ⟨ξ, by rw [hξ, smul_inv_smul]⟩
 
-/-- For `A > 0`, the points of every sufficiently small height `h` lie outside the horodisc
-`{z | A < Im (g • z)}` once they are far enough to the left. -/
+/-- For $`A > 0`, the points of every sufficiently small height $`h` lie outside the horodisc
+$`\{z \mid A < \operatorname{Im}(g \cdot z)\}` once they are far enough to the left. -/
 theorem exists_pos_eventually_im_smul_le (g : PSL(2, ℝ)) {A : ℝ} (hA : 0 < A) :
     ∃ b > 0, ∀ h, h ≤ b → ∀ᶠ x in atBot, ∀ z : ℍ, z.re = x → z.im = h →
       (g • z).im ≤ A := by
@@ -117,8 +126,8 @@ theorem exists_pos_eventually_im_smul_le (g : PSL(2, ℝ)) {A : ℝ} (hA : 0 < A
   rw [hgc, div_le_iff₀ hpos, hN, hzh]
   nlinarith [mul_nonneg hcA.le (sq_nonneg h)]
 
-/-- For `A > 0`, all sufficiently high points lie outside a horodisc `{z | A < Im (g • z)}` at a
-real point. -/
+/-- For $`A > 0`, all sufficiently high points lie outside a horodisc
+$`\{z \mid A < \operatorname{Im}(g \cdot z)\}` at a real point. -/
 theorem eventually_im_smul_le {g : PSL(2, ℝ)} (hg : g • (∞ : OnePoint ℝ) ≠ ∞) {A : ℝ}
     (hA : 0 < A) : ∀ᶠ z : ℍ in atImInfty, (g • z).im ≤ A := by
   obtain ⟨ξ, hξ⟩ := exists_smul_coe_eq_infty hg
@@ -134,8 +143,8 @@ theorem eventually_im_smul_le {g : PSL(2, ℝ)} (hg : g • (∞ : OnePoint ℝ)
 
 variable {ι : Type*} {K : Set ℍ}
 
-/-- If `K` has points arbitrarily high up and stays bounded after removing finitely many
-horodiscs, one of these horodiscs is centred at `∞`. -/
+/-- If {lean}`K` has points arbitrarily high up and stays bounded after removing finitely many
+horodiscs, one of these horodiscs is centred at $`\infty`. -/
 theorem exists_smul_infty_eq_infty [Finite ι] (hfreq : ∃ᶠ z in atImInfty, z ∈ K)
     (g : ι → PSL(2, ℝ)) {A : ι → ℝ} (hA : ∀ i, 0 < A i)
     (hb : Bornology.IsBounded (K \ ⋃ i, {z : ℍ | A i < (g i • z).im})) :
@@ -160,7 +169,8 @@ theorem exists_smul_infty_eq_infty [Finite ι] (hfreq : ∃ᶠ z in atImInfty, z
   obtain ⟨z, ⟨hzK, hzo⟩, hzT⟩ := ((hfreq.and_eventually hout).and_eventually hhigh).exists
   exact hzT ⟨hzK, hzo⟩
 
-/-- Moving `K` by `h` and the horodiscs along with it preserves boundedness of the truncation. -/
+/-- Moving {lean}`K` by {lean}`h` and the horodiscs along with it preserves boundedness of the
+truncation. -/
 theorem isBounded_smul_sdiff (h : PSL(2, ℝ)) (g : ι → PSL(2, ℝ)) (A : ι → ℝ)
     (hb : Bornology.IsBounded (K \ ⋃ i, {z : ℍ | A i < (g i • z).im})) :
     Bornology.IsBounded (h • K \ ⋃ i, {z : ℍ | A i < ((g i * h⁻¹) • z).im}) := by
@@ -171,7 +181,7 @@ theorem isBounded_smul_sdiff (h : PSL(2, ℝ)) (g : ι → PSL(2, ℝ)) (A : ι 
   rw [heq, ← image_smul]
   exact (isometry_smul ℍ h).lipschitzWith.isBounded_image hb
 
-/-- A set containing all the points of a fixed height `h > 0` and real part at most `X` is
+/-- A set containing all the points of a fixed height $`h > 0` and real part at most {lean}`X` is
 unbounded. -/
 theorem not_isBounded_of_forall_re_le {S : Set ℍ} {h X : ℝ} (hh : 0 < h)
     (hS : ∀ z : ℍ, z.re ≤ X → z.im = h → z ∈ S) : ¬Bornology.IsBounded S := by

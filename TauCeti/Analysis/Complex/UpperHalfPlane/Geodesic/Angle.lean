@@ -9,19 +9,27 @@ public import Mathlib.Analysis.Complex.Angle
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Rotation
 public import TauCeti.Analysis.Complex.UpperHalfPlane.SmulDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Velocities of geodesic lines and the angle between two geodesics
 
-The velocity `velocity g t` of the geodesic line `geodesicLine g` at parameter `t` is the
-derivative of `t ↦ (geodesicLine g t : ℂ)`; it is the derivative of the Möbius map of `g`
-applied to the vertical velocity `I * exp t` (`hasDerivAt_coe_geodesicLine`, `velocity_mul`).
-The angle `geodesicAngle g₁ g₂` between two geodesic lines starting at the same point is the
-Euclidean angle between their velocities at parameter `0`. Since Möbius transformations act on
-velocities by multiplication by the nonzero complex number `smulDeriv`, the angle is invariant
-under the action (`geodesicAngle_mul`): this is the conformality of `PSL(2, ℝ)`.
+The velocity {forward_lean (ns := TauCeti.UpperHalfPlane)}`velocity g t` of the geodesic line
+{forward_lean (ns := TauCeti.UpperHalfPlane)}`geodesicLine g` at parameter $`t` is the derivative of
+{forward_lean (ns := TauCeti.UpperHalfPlane)}`fun t ↦ (geodesicLine g t : ℂ)`; it is the derivative
+of the Möbius map of $`g` applied to the vertical velocity $`I \cdot \exp t`
+({forward (full := TauCeti.UpperHalfPlane.hasDerivAt_coe_geodesicLine)}`hasDerivAt_coe_geodesicLine`,
+{forward (full := TauCeti.UpperHalfPlane.velocity_mul)}`velocity_mul`). The angle
+{forward_lean (ns := TauCeti.UpperHalfPlane)}`geodesicAngle g₁ g₂` between two geodesic lines
+starting at the same point is the Euclidean angle between their velocities at parameter $`0`. Since
+Möbius transformations act on velocities by multiplication by the nonzero complex number
+{name (full := Matrix.ProjectiveSpecialLinearGroup.smulDeriv)}`smulDeriv`, the angle is invariant
+under the action ({forward (full := TauCeti.UpperHalfPlane.geodesicAngle_mul)}`geodesicAngle_mul`):
+this is the conformality of $`\operatorname{PSL}(2, \mathbb{R})`.
 
-Source: Katok, *Fuchsian groups, geodesic flows…*, Clay Math. Proc. 10 (2010): the definition of
+Source: Katok, _Fuchsian groups, geodesic flows…_, Clay Math. Proc. 10 (2010): the definition of
 the angle between geodesics as the angle between tangent vectors, §2 p. 7; Theorem 5.1 and
 Corollary 5.2 (Möbius transformations preserve the norm on tangent spaces, hence angles), p. 17–18.
 -/
@@ -37,19 +45,22 @@ namespace TauCeti.UpperHalfPlane
 
 open Matrix.SpecialLinearGroup (rotation dilation)
 
-/-! ### Velocities -/
+/-! ## Velocities -/
 
-/-- The velocity of the geodesic line `geodesicLine g` at parameter `t`: the derivative of
-`t ↦ (geodesicLine g t : ℂ)`, see `hasDerivAt_coe_geodesicLine`. -/
+/-- The velocity of the geodesic line {lean}`geodesicLine g` at parameter {lean}`t`: the derivative
+of {forward_lean (ns := TauCeti.UpperHalfPlane)}`fun t ↦ (geodesicLine g t : ℂ)`, see
+{forward}`hasDerivAt_coe_geodesicLine`. -/
 def velocity (g : PSL(2, ℝ)) (t : ℝ) : ℂ :=
   smulDeriv g (geodesicLine 1 t) * (Complex.I * Real.exp t)
 
 -- The body of `velocity` is not `@[expose]`d, so downstream modules rewrite with this equation.
-/-- `velocity` is the derivative of the Möbius map applied to the vertical velocity `I * exp t`. -/
+/-- {name}`velocity` is the derivative of the Möbius map applied to the vertical velocity
+$`I \cdot \exp t`. -/
 theorem velocity_def (g : PSL(2, ℝ)) (t : ℝ) :
     velocity g t = smulDeriv g (geodesicLine 1 t) * (Complex.I * Real.exp t) := by rfl
 
-/-- `velocity g t` is the derivative of the geodesic line `geodesicLine g`, as a curve in `ℂ`. -/
+/-- {lean}`velocity g t` is the derivative of the geodesic line {lean}`geodesicLine g`, as a curve
+in $`\mathbb{C}`. -/
 theorem hasDerivAt_coe_geodesicLine (g : PSL(2, ℝ)) (t : ℝ) :
     HasDerivAt (fun s : ℝ ↦ (geodesicLine g s : ℂ)) (velocity g t) t := by
   -- the vertical axis `s ↦ I * exp s`, then the Möbius map of `g`
@@ -74,13 +85,13 @@ theorem velocity_ne_zero (g : PSL(2, ℝ)) (t : ℝ) : velocity g t ≠ 0 :=
   mul_ne_zero (smulDeriv_ne_zero g _)
     (mul_ne_zero Complex.I_ne_zero (Complex.ofReal_ne_zero.2 (Real.exp_pos t).ne'))
 
-/-- The velocity of the upward imaginary axis `t ↦ i exp t`. -/
+/-- The velocity of the upward imaginary axis $`t \mapsto i \exp t`. -/
 @[simp]
 theorem velocity_one (t : ℝ) : velocity 1 t = Complex.I * Real.exp t := by
   rw [velocity, smulDeriv_one, one_mul]
 
-/-- The chain rule: translating a geodesic line by `h` multiplies its velocity by the derivative
-of the Möbius map of `h` at the point. -/
+/-- The chain rule: translating a geodesic line by {lean}`h` multiplies its velocity by the
+derivative of the Möbius map of {lean}`h` at the point. -/
 theorem velocity_mul (h g : PSL(2, ℝ)) (t : ℝ) :
     velocity (h * g) t = smulDeriv h (geodesicLine g t) * velocity g t := by
   have hg : geodesicLine g t = g • geodesicLine 1 t := by rw [smul_geodesicLine, mul_one]
@@ -130,7 +141,7 @@ theorem velocity_rotation (θ t : ℝ) :
   push_cast
   ring
 
-/-- At `I`, the rotation by `θ` turns the vertical velocity `I` by the angle `2θ`. -/
+/-- At $`I`, the rotation by {lean}`θ` turns the vertical velocity $`I` by the angle $`2\theta`. -/
 theorem velocity_rotation_zero (θ : ℝ) :
     velocity (↑(rotation θ)) 0 = Complex.I * Complex.exp (2 * θ * Complex.I) := by
   rw [velocity_rotation, Real.exp_zero, Complex.ofReal_one, mul_one]
@@ -145,13 +156,13 @@ theorem velocity_rotation_zero (θ : ℝ) :
 
 /-! ### The angle between two geodesic lines -/
 
-/-- The angle between the geodesic lines of `g₁` and `g₂` at their common starting point
-`geodesicLine g₁ 0 = geodesicLine g₂ 0`: the Euclidean angle between their velocities. -/
+/-- The angle between the geodesic lines of {lean}`g₁` and {lean}`g₂` at their common starting point
+{lean}`geodesicLine g₁ 0 = geodesicLine g₂ 0`: the Euclidean angle between their velocities. -/
 def geodesicAngle (g₁ g₂ : PSL(2, ℝ)) : ℝ :=
   InnerProductGeometry.angle (velocity g₁ 0) (velocity g₂ 0)
 
 -- The body of `geodesicAngle` is not `@[expose]`d, so downstream modules rewrite with this.
-/-- `geodesicAngle` is the Euclidean angle between the velocities at parameter `0`. -/
+/-- {name}`geodesicAngle` is the Euclidean angle between the velocities at parameter $`0`. -/
 theorem geodesicAngle_def (g₁ g₂ : PSL(2, ℝ)) :
     geodesicAngle g₁ g₂ = InnerProductGeometry.angle (velocity g₁ 0) (velocity g₂ 0) := by rfl
 
@@ -163,11 +174,11 @@ theorem geodesicAngle_comm (g₁ g₂ : PSL(2, ℝ)) : geodesicAngle g₁ g₂ =
 theorem geodesicAngle_nonneg (g₁ g₂ : PSL(2, ℝ)) : 0 ≤ geodesicAngle g₁ g₂ :=
   InnerProductGeometry.angle_nonneg _ _
 
-/-- Angles between geodesic lines are at most `π`. -/
+/-- Angles between geodesic lines are at most $`\pi`. -/
 theorem geodesicAngle_le_pi (g₁ g₂ : PSL(2, ℝ)) : geodesicAngle g₁ g₂ ≤ π :=
   InnerProductGeometry.angle_le_pi _ _
 
-/-- The angle of a geodesic line with itself is `0`. -/
+/-- The angle of a geodesic line with itself is $`0`. -/
 @[simp]
 theorem geodesicAngle_self (g : PSL(2, ℝ)) : geodesicAngle g g = 0 :=
   InnerProductGeometry.angle_self (velocity_ne_zero g 0)
@@ -178,8 +189,8 @@ theorem geodesicAngle_eq_abs_arg (g₁ g₂ : PSL(2, ℝ)) :
     geodesicAngle g₁ g₂ = |(velocity g₁ 0 / velocity g₂ 0).arg| :=
   Complex.angle_eq_abs_arg (velocity_ne_zero _ _) (velocity_ne_zero _ _)
 
-/-- **Möbius transformations preserve angles**: the angle between two geodesic lines through a
-common point is unchanged by translating both by `h`. -/
+/-- *Möbius transformations preserve angles*: the angle between two geodesic lines through a
+common point is unchanged by translating both by {lean}`h`. -/
 theorem geodesicAngle_mul (h g₁ g₂ : PSL(2, ℝ)) (h0 : geodesicLine g₁ 0 = geodesicLine g₂ 0) :
     geodesicAngle (h * g₁) (h * g₂) = geodesicAngle g₁ g₂ := by
   rw [geodesicAngle_eq_abs_arg, geodesicAngle_eq_abs_arg, velocity_mul, velocity_mul, h0,
@@ -191,8 +202,8 @@ theorem geodesicAngle_mul_pslS_left (g₁ g₂ : PSL(2, ℝ)) :
   rw [geodesicAngle, geodesicAngle, velocity_mul_pslS, neg_zero,
     InnerProductGeometry.angle_neg_left]
 
-/-- The angle at `I` between the imaginary axis and its rotation by `θ` is `2 |θ|`, for
-`|θ| ≤ π / 2`. -/
+/-- The angle at $`I` between the imaginary axis and its rotation by {lean}`θ` is $`2 |\theta|`, for
+$`|\theta| \le \pi / 2`. -/
 theorem geodesicAngle_one_rotation {θ : ℝ} (hθ : |θ| ≤ π / 2) :
     geodesicAngle 1 (↑(rotation θ)) = 2 * |θ| := by
   rw [geodesicAngle_eq_abs_arg, velocity_one, velocity_rotation_zero, Real.exp_zero,
@@ -213,7 +224,7 @@ theorem geodesicAngle_one_rotation {θ : ℝ} (hθ : |θ| ≤ π / 2) :
     simp [abs_of_pos Real.pi_pos]
     ring
 
-/-- The angle at `I` between the rotations of the imaginary axis by `θ` and by `φ`. -/
+/-- The angle at $`I` between the rotations of the imaginary axis by {lean}`θ` and by {lean}`φ`. -/
 theorem geodesicAngle_rotation_rotation {θ φ : ℝ} (h : |θ - φ| ≤ π / 2) :
     geodesicAngle (↑(rotation θ)) (↑(rotation φ)) = 2 * |θ - φ| := by
   have hθ : (↑(rotation θ) : PSL(2, ℝ)) = ↑(rotation φ) * ↑(rotation (θ - φ)) := by

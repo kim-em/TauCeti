@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.Instances.Sigma
 import TauCeti.Analysis.Complex.RiemannSurface.Meromorphic.OpenEmbedding
 import TauCeti.Geometry.Manifold.ContMDiff.Sigma
 
+set_option doc.verso true
+
 /-!
 # Restricting a divisor sheaf to a summand
 

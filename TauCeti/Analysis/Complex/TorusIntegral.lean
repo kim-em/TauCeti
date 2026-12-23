@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
 
+set_option doc.verso true
+
 /-!
 # Analytic parameter dependence of torus integrals
 
@@ -22,7 +24,7 @@ Mathlib's Fubini formula for torus integrals.
 
 ## References
 
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, §2.2.
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, §2.2.
 -/
 
 public section
@@ -93,7 +95,7 @@ theorem analyticOnNhd_torusIntegral {f : V × (Fin n → ℂ) → E} {S : Set V}
 
 /-- Every multivariate Cauchy coefficient integral of a jointly analytic family is analytic
 in the parameters. For a family analytic on the closed polydisc, this is the coefficient
-of the monomial with exponent vector `α` in its expansion about `c`. The integral itself
+of the monomial with exponent vector {lean}`α` in its expansion about {lean}`c`. The integral itself
 only requires joint analyticity near the distinguished boundary, and permits any nonzero
 radii. -/
 theorem analyticOnNhd_torusIntegral_cauchyCoeff {f : V × (Fin n → ℂ) → E} {S : Set V}

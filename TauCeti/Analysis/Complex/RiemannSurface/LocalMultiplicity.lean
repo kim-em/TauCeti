@@ -16,64 +16,69 @@ import TauCeti.Geometry.Manifold.ChartedSpace
 import TauCeti.Geometry.Manifold.Complex.Analytic
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Basic
 import TauCeti.Topology.OpenPartialHomeomorph.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local multiplicity of a holomorphic map between Riemann surfaces
 
-Let `f : X → Y` be a map between Riemann surfaces, that is, complex manifolds modelled on `ℂ`, and
-let `x : X`. Reading `f` in a chart `e` at `x` and a chart `e'` at `f x` gives the function
-`e' ∘ f ∘ e.symm` of one complex variable, and the *local multiplicity* of `f` at `x` is the
-order of vanishing of `e' ∘ f ∘ e.symm - e' (f x)` at `e x`, computed with Mathlib's
-`analyticOrderNatAt`. This file defines `TauCeti.RiemannSurface.localMultiplicity` using the
-preferred charts `chartAt ℂ x` and `chartAt ℂ (f x)`, and proves that any two charts of the
-maximal atlases give the same value when `f` is holomorphic near `x`
-(`TauCeti.RiemannSurface.localMultiplicity_eq_analyticOrderNatAt`). Chart independence makes the
-local multiplicity an invariant of the map rather than of the coordinates used to read it, so it
-may be computed in whichever charts are convenient; every result below is obtained by choosing
+Let $`f : X \to Y` be a map between Riemann surfaces, that is, complex manifolds modelled on
+$`\mathbb{C}`, and let $`x : X`. Reading $`f` in a chart $`e` at $`x` and a chart $`e'` at $`f(x)`
+gives the function $`e' \circ f \circ e^{-1}` of one complex variable, and the _local multiplicity_
+of $`f` at $`x` is the order of vanishing of $`e' \circ f \circ e^{-1} - e'(f(x))` at $`e(x)`,
+computed with Mathlib's {name}`analyticOrderNatAt`. This file defines
+{forward}`TauCeti.RiemannSurface.localMultiplicity` using the preferred charts
+$`\operatorname{chartAt}(\mathbb{C}, x)` and $`\operatorname{chartAt}(\mathbb{C}, f(x))`, and proves
+that any two charts of the maximal atlases give the same value when $`f` is holomorphic near $`x`
+({forward}`TauCeti.RiemannSurface.localMultiplicity_eq_analyticOrderNatAt`). Chart independence
+makes the local multiplicity an invariant of the map rather than of the coordinates used to read it,
+so it may be computed in whichever charts are convenient; every result below is obtained by choosing
 suitable charts.
 
-For a map holomorphic near `x`, the local multiplicity vanishes exactly when `f` is constant
-near `x`, and otherwise it is positive; it multiplies under composition; and it equals `1`
-exactly when `f` is injective on a neighbourhood of `x`, so that a holomorphic map is a local
-biholomorphism precisely at its points of multiplicity one. On the model space `ℂ` the local
-multiplicity is the order of vanishing of `f - f z` at `z`, and the power map `z ↦ z ^ m` has
-local multiplicity `m` at the origin.
+For a map holomorphic near $`x`, the local multiplicity vanishes exactly when $`f` is constant near
+$`x`, and otherwise it is positive; it multiplies under composition; and it equals $`1` exactly when
+$`f` is injective on a neighbourhood of $`x`, so that a holomorphic map is a local biholomorphism
+precisely at its points of multiplicity one. On the model space $`\mathbb{C}` the local multiplicity
+is the order of vanishing of $`f - f(z)` at $`z`, and the power map $`z \mapsto z^m` has local
+multiplicity $`m` at the origin.
 
-For a map holomorphic and nonconstant near `x`, the local multiplicity `m ≥ 1` is the
-ramification index of the map at `x`: near such a point the map is `z ↦ z ^ m` in suitable
+For a map holomorphic and nonconstant near $`x`, the local multiplicity $`m \ge 1` is the
+ramification index of the map at $`x`: near such a point the map is $`z \mapsto z^m` in suitable
 coordinates, and the degree of a nonconstant holomorphic map between compact connected Riemann
 surfaces is the sum of the local multiplicities over any fibre. Neither the local normal form nor
 the degree is part of this file.
 
 ## Main declarations
 
-* `TauCeti.RiemannSurface.localMultiplicity`: the local multiplicity of `f : X → Y` at `x`.
-* `TauCeti.RiemannSurface.localMultiplicity_eq_analyticOrderNatAt`: it may be computed in any
-  charts of the maximal atlases at `x` and `f x`. For complex-valued functions,
-  `TauCeti.RiemannSurface.localMultiplicity_eq_analyticOrderNatAt_comp_symm_sub` uses only a
-  source chart.
-* `TauCeti.RiemannSurface.localMultiplicity_eq_zero_iff` and
-  `TauCeti.RiemannSurface.localMultiplicity_pos_iff`: it vanishes exactly at points near which
-  `f` is constant; in particular a constant map has local multiplicity `0`
-  (`TauCeti.RiemannSurface.localMultiplicity_const`).
-* `TauCeti.RiemannSurface.localMultiplicity_comp_of_eventually_mdifferentiableAt`: it multiplies
-  under composition.
-* `TauCeti.RiemannSurface.localMultiplicity_eq_one_iff`: it is `1` exactly when `f` is
-  injective near `x`.
-* `TauCeti.RiemannSurface.localMultiplicity_eq_one_iff_isRegularPoint` and
-  `TauCeti.RiemannSurface.localMultiplicity_eq_one_iff_isLocalDiffeomorphAt`: it is `1` exactly
-  when the complex derivative of `f` at `x` is nonzero, that is, when `f` is a local
-  biholomorphism at `x`.
-* `TauCeti.RiemannSurface.eventually_localMultiplicity_eq_one`: near a point where `f` is not
-  locally constant, it is `1` at every other point, so ramification points are isolated.
-* `TauCeti.RiemannSurface.localMultiplicity_pow_zero`: the power map `z ↦ z ^ m` has local
-  multiplicity `m` at `0`.
+* {forward}`TauCeti.RiemannSurface.localMultiplicity`: the local multiplicity of $`f : X \to Y` at
+  $`x`.
+* {forward}`TauCeti.RiemannSurface.localMultiplicity_eq_analyticOrderNatAt`: it may be computed in
+  any charts of the maximal atlases at $`x` and $`f(x)`. For complex-valued functions,
+  {forward}`TauCeti.RiemannSurface.localMultiplicity_eq_analyticOrderNatAt_comp_symm_sub` uses only
+  a source chart.
+* {forward}`TauCeti.RiemannSurface.localMultiplicity_eq_zero_iff` and
+  {forward}`TauCeti.RiemannSurface.localMultiplicity_pos_iff`: it vanishes exactly at points near
+  which $`f` is constant; in particular a constant map has local multiplicity $`0`
+  ({forward}`TauCeti.RiemannSurface.localMultiplicity_const`).
+* {forward}`TauCeti.RiemannSurface.localMultiplicity_comp_of_eventually_mdifferentiableAt`: it
+  multiplies under composition.
+* {forward}`TauCeti.RiemannSurface.localMultiplicity_eq_one_iff`: it is $`1` exactly when $`f` is
+  injective near $`x`.
+* {forward}`TauCeti.RiemannSurface.localMultiplicity_eq_one_iff_isRegularPoint` and
+  {forward}`TauCeti.RiemannSurface.localMultiplicity_eq_one_iff_isLocalDiffeomorphAt`: it is $`1`
+  exactly when the complex derivative of $`f` at $`x` is nonzero, that is, when $`f` is a local
+  biholomorphism at $`x`.
+* {forward}`TauCeti.RiemannSurface.eventually_localMultiplicity_eq_one`: near a point where $`f` is
+  not locally constant, it is $`1` at every other point, so ramification points are isolated.
+* {forward}`TauCeti.RiemannSurface.localMultiplicity_pow_zero`: the power map $`z \mapsto z^m` has
+  local multiplicity $`m` at $`0`.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81,
   Springer, 1981, §2 and §4.
-* Rick Miranda, *Algebraic Curves and Riemann Surfaces*, Graduate Studies in Mathematics 5,
+* Rick Miranda, _Algebraic Curves and Riemann Surfaces_, Graduate Studies in Mathematics 5,
   American Mathematical Society, 1995, Chapter II §4.
 -/
 
@@ -90,13 +95,15 @@ variable {X Y Z : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] [TopologicalS
 
 /-! ### The local multiplicity -/
 
-/-- The **local multiplicity** of a map `f : X → Y` between Riemann surfaces at `x`: the order of
-vanishing at `chartAt ℂ x x` of `f` read in the charts at `x` and `f x`, recentred at `f x`.
+/-- The *local multiplicity* of a map $`f : X \to Y` between Riemann surfaces at {lean}`x`: the
+order of vanishing at {lean}`chartAt ℂ x x` of {lean}`f` read in the charts at {lean}`x` and
+{lean}`f x`, recentred at {lean}`f x`.
 
-For `f` holomorphic near `x` this does not depend on the charts
-(`TauCeti.RiemannSurface.localMultiplicity_eq_analyticOrderNatAt`) and vanishes exactly when `f`
-is constant near `x` (`TauCeti.RiemannSurface.localMultiplicity_eq_zero_iff`). If `f` is not
-holomorphic near `x`, the value is junk, as for `analyticOrderNatAt`. -/
+For {lean}`f` holomorphic near {lean}`x` this does not depend on the charts
+({forward}`TauCeti.RiemannSurface.localMultiplicity_eq_analyticOrderNatAt`) and vanishes exactly
+when {lean}`f` is constant near {lean}`x`
+({forward}`TauCeti.RiemannSurface.localMultiplicity_eq_zero_iff`). If {lean}`f` is not holomorphic
+near {lean}`x`, the value is junk, as for {name}`analyticOrderNatAt`. -/
 def localMultiplicity (f : X → Y) (x : X) : ℕ :=
   analyticOrderNatAt
     (fun z ↦ chartAt ℂ (f x) (f ((chartAt ℂ x).symm z)) - chartAt ℂ (f x) (f x)) (chartAt ℂ x x)
@@ -107,7 +114,7 @@ theorem localMultiplicity_def (f : X → Y) (x : X) :
       (chartAt ℂ x x) :=
   (rfl)
 
-/-- Two maps that agree near `x` have the same local multiplicity at `x`. -/
+/-- Two maps that agree near {lean}`x` have the same local multiplicity at {lean}`x`. -/
 theorem localMultiplicity_congr {g : X → Y} (h : f =ᶠ[𝓝 x] g) :
     localMultiplicity f x = localMultiplicity g x := by
   have hx : f x = g x := h.self_of_nhds
@@ -117,7 +124,7 @@ theorem localMultiplicity_congr {g : X → Y} (h : f =ᶠ[𝓝 x] g) :
   filter_upwards [((chartAt ℂ x).tendsto_symm (mem_chart_source ℂ x)).eventually h] with z hz
   simp only [hz]
 
-/-- A map that is constant near `x` has local multiplicity `0` at `x`. -/
+/-- A map that is constant near {lean}`x` has local multiplicity $`0` at {lean}`x`. -/
 theorem localMultiplicity_eq_zero_of_eventuallyConst (h : EventuallyConst f (𝓝 x)) :
     localMultiplicity f x = 0 := by
   have hc : EventuallyConst (fun z ↦ chartAt ℂ (f x) (f ((chartAt ℂ x).symm z)))
@@ -127,13 +134,13 @@ theorem localMultiplicity_eq_zero_of_eventuallyConst (h : EventuallyConst f (�
   simp only [(chartAt ℂ x).left_inv (mem_chart_source ℂ x)] at hc
   rw [localMultiplicity_def, analyticOrderNatAt, hc, ENat.toNat_top]
 
-/-- A constant map has local multiplicity `0` everywhere. -/
+/-- A constant map has local multiplicity $`0` everywhere. -/
 @[simp]
 theorem localMultiplicity_const (y : Y) (x : X) : localMultiplicity (fun _ ↦ y) x = 0 :=
   localMultiplicity_eq_zero_of_eventuallyConst (.const y)
 
-/-- A map continuous at `x` whose recentred chart representative at `x` has infinite order of
-vanishing is constant near `x`. -/
+/-- A map continuous at {lean}`x` whose recentred chart representative at {lean}`x` has infinite
+order of vanishing is constant near {lean}`x`. -/
 theorem eventuallyConst_of_analyticOrderAt_eq_top (hf : ContinuousAt f x)
     (htop : analyticOrderAt
       (fun z ↦ chartAt ℂ (f x) (f ((chartAt ℂ x).symm z)) - chartAt ℂ (f x) (f x))
@@ -154,9 +161,9 @@ theorem eventuallyConst_of_analyticOrderAt_eq_top (hf : ContinuousAt f x)
 
 variable [IsManifold 𝓘(ℂ) 1 X] [IsManifold 𝓘(ℂ) 1 Y] [IsManifold 𝓘(ℂ) 1 Z]
 
-/-- **Chart independence of the local multiplicity.** For a map holomorphic near `x`, the local
-multiplicity is the order of vanishing of the recentred chart representative of `f` in any
-charts of the maximal atlases at `x` and `f x`. -/
+/-- *Chart independence of the local multiplicity.* For a map holomorphic near {lean}`x`, the local
+multiplicity is the order of vanishing of the recentred chart representative of {lean}`f` in any
+charts of the maximal atlases at {lean}`x` and {lean}`f x`. -/
 theorem localMultiplicity_eq_analyticOrderNatAt {e : OpenPartialHomeomorph X ℂ}
     {e' : OpenPartialHomeomorph Y ℂ} (he : e ∈ maximalAtlas 𝓘(ℂ) 1 X)
     (he' : e' ∈ maximalAtlas 𝓘(ℂ) 1 Y) (hx : x ∈ e.source) (hfx : f x ∈ e'.source)
@@ -210,8 +217,8 @@ theorem localMultiplicity_eq_analyticOrderNatAt {e : OpenPartialHomeomorph X ℂ
           rw [hFcx, hψa.analyticOrderAt_sub_eq_one_of_deriv_ne_zero hψ', one_mul]
   rw [analyticOrderNatAt, analyticOrderNatAt, key]
 
-/-- For a complex-valued function holomorphic near `x`, its local multiplicity is the order of
-vanishing of the representative in any holomorphic source chart, after subtracting `g x`. -/
+/-- For a complex-valued function holomorphic near {lean}`x`, its local multiplicity is the order of
+vanishing of the representative in any holomorphic source chart, after subtracting {lean}`g x`. -/
 theorem localMultiplicity_eq_analyticOrderNatAt_comp_symm_sub {g : X → ℂ}
     {e : OpenPartialHomeomorph X ℂ} (he : e ∈ maximalAtlas 𝓘(ℂ) 1 X) (hx : x ∈ e.source)
     (hg : ∀ᶠ y in 𝓝 x, MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) g y) :
@@ -237,8 +244,8 @@ theorem localMultiplicity_const_sub {g : X → ℂ} (c : ℂ)
 
 /-! ### Vanishing and positivity -/
 
-/-- For a map holomorphic near `x`, the local multiplicity at `x` vanishes exactly when the map
-is constant near `x`. -/
+/-- For a map holomorphic near {lean}`x`, the local multiplicity at {lean}`x` vanishes exactly when
+the map is constant near {lean}`x`. -/
 theorem localMultiplicity_eq_zero_iff (hf : ∀ᶠ y in 𝓝 x, MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) f y) :
     localMultiplicity f x = 0 ↔ EventuallyConst f (𝓝 x) := by
   refine ⟨fun h ↦ ?_, localMultiplicity_eq_zero_of_eventuallyConst⟩
@@ -254,15 +261,16 @@ theorem localMultiplicity_eq_zero_iff (hf : ∀ᶠ y in 𝓝 x, MDifferentiableA
     rw [hFs.analyticOrderAt_ne_zero, c.left_inv hcx, sub_self]
   exact eventuallyConst_of_analyticOrderAt_eq_top hf.self_of_nhds.continuousAt (h.resolve_left hne)
 
-/-- For a map holomorphic near `x`, the local multiplicity at `x` is positive exactly when the
-map is not constant near `x`. -/
+/-- For a map holomorphic near {lean}`x`, the local multiplicity at {lean}`x` is positive exactly
+when the map is not constant near {lean}`x`. -/
 theorem localMultiplicity_pos_iff (hf : ∀ᶠ y in 𝓝 x, MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) f y) :
     0 < localMultiplicity f x ↔ ¬ EventuallyConst f (𝓝 x) := by
   rw [Nat.pos_iff_ne_zero, not_iff_not, localMultiplicity_eq_zero_iff hf]
 
 omit [IsManifold 𝓘(ℂ) 1 X] [IsManifold 𝓘(ℂ) 1 Y] in
-/-- For a map continuous at `x` and nonconstant near `x`, the local multiplicity is the order of
-vanishing, in `ℕ∞`, of the recentred chart representative in the charts at `x` and `f x`. -/
+/-- For a map continuous at {lean}`x` and nonconstant near {lean}`x`, the local multiplicity is the
+order of vanishing, in {lean}`ℕ∞`, of the recentred chart representative in the charts at {lean}`x`
+and {lean}`f x`. -/
 theorem natCast_localMultiplicity (hf : ContinuousAt f x)
     (hne : ¬ EventuallyConst f (𝓝 x)) :
     (localMultiplicity f x : ℕ∞) = analyticOrderAt
@@ -307,7 +315,7 @@ theorem not_eventuallyConst_chartAt_comp_comp_chartAt_symm
 
 /-! ### Composition -/
 
-/-- **Multiplicativity of the local multiplicity.** The local multiplicity of a composition of
+/-- *Multiplicativity of the local multiplicity.* The local multiplicity of a composition of
 maps holomorphic near the relevant points is the product of the local multiplicities. -/
 theorem localMultiplicity_comp_of_eventually_mdifferentiableAt {g : Y → Z}
     (hg : ∀ᶠ y in 𝓝 (f x), MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) g y)
@@ -341,9 +349,9 @@ theorem localMultiplicity_comp_of_eventually_mdifferentiableAt {g : Y → Z}
 
 /-! ### Multiplicity one -/
 
-/-- **Multiplicity one means local injectivity.** A map holomorphic near `x` has local
-multiplicity `1` at `x` exactly when it is injective on a neighbourhood of `x`; by the inverse
-function theorem, these are the points at which it is a local biholomorphism. -/
+/-- *Multiplicity one means local injectivity.* A map holomorphic near {lean}`x` has local
+multiplicity $`1` at {lean}`x` exactly when it is injective on a neighbourhood of {lean}`x`; by the
+inverse function theorem, these are the points at which it is a local biholomorphism. -/
 theorem localMultiplicity_eq_one_iff (hf : ∀ᶠ y in 𝓝 x, MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) f y) :
     localMultiplicity f x = 1 ↔ ∃ U ∈ 𝓝 x, InjOn f U := by
   rw [localMultiplicity_def]
@@ -377,8 +385,9 @@ theorem localMultiplicity_eq_one_iff (hf : ∀ᶠ y in 𝓝 x, MDifferentiableAt
       fun z₁ hz₁ z₂ hz₂ h ↦ ?_⟩
     exact c.symm.injOn hz₁.1.1 hz₂.1.1 (hinj hz₁.1.2 hz₂.1.2 (c'.injOn hz₁.2 hz₂.2 h))
 
-/-- **Multiplicity one means a regular point.** A map holomorphic near `x` has local multiplicity
-`1` at `x` exactly when its complex derivative at `x` is surjective, that is, nonzero. -/
+/-- *Multiplicity one means a regular point.* A map holomorphic near {lean}`x` has local
+multiplicity $`1` at {lean}`x` exactly when its complex derivative at {lean}`x` is surjective, that
+is, nonzero. -/
 theorem localMultiplicity_eq_one_iff_isRegularPoint
     (hf : ∀ᶠ y in 𝓝 x, MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) f y) :
     localMultiplicity f x = 1 ↔ IsRegularPoint 𝓘(ℂ) 𝓘(ℂ) f x := by
@@ -396,8 +405,8 @@ theorem localMultiplicity_eq_one_iff_isRegularPoint
   exact (ContinuousLinearMap.surjective_iff_ne_zero
     (f := @id (ℂ →L[ℂ] ℂ) (mfderiv 𝓘(ℂ) 𝓘(ℂ) f x))).symm
 
-/-- **Multiplicity one means a local biholomorphism.** A map holomorphic near `x` has local
-multiplicity `1` at `x` exactly when it is a local biholomorphism at `x`. -/
+/-- *Multiplicity one means a local biholomorphism.* A map holomorphic near {lean}`x` has local
+multiplicity $`1` at {lean}`x` exactly when it is a local biholomorphism at {lean}`x`. -/
 theorem localMultiplicity_eq_one_iff_isLocalDiffeomorphAt
     (hf : ∀ᶠ y in 𝓝 x, MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) f y) :
     localMultiplicity f x = 1 ↔ IsLocalDiffeomorphAt 𝓘(ℂ) 𝓘(ℂ) 1 f x := by
@@ -411,8 +420,8 @@ theorem localMultiplicity_eq_one_iff_isLocalDiffeomorphAt
     (MDifferentiableOn.contMDiffOn (fun y hy ↦ (hs y hy).mdifferentiableWithinAt) hso) hso hxs
     BoundarylessManifold.isInteriorPoint le_rfl he
 
-/-- **Ramification points are isolated.** A map holomorphic and not constant near `x` has local
-multiplicity `1` at every point of a punctured neighbourhood of `x`. -/
+/-- *Ramification points are isolated.* A map holomorphic and not constant near {lean}`x` has local
+multiplicity $`1` at every point of a punctured neighbourhood of {lean}`x`. -/
 theorem eventually_localMultiplicity_eq_one
     (hf : ∀ᶠ y in 𝓝 x, MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) f y) (hne : ¬ EventuallyConst f (𝓝 x)) :
     ∀ᶠ y in 𝓝[≠] x, localMultiplicity f y = 1 := by
@@ -446,7 +455,7 @@ theorem eventually_localMultiplicity_eq_one
   rw [h1, ENat.toNat_one]
 
 omit [IsManifold 𝓘(ℂ) 1 X] [IsManifold 𝓘(ℂ) 1 Y] in
-/-- The identity has local multiplicity `1` everywhere. -/
+/-- The identity has local multiplicity $`1` everywhere. -/
 @[simp]
 theorem localMultiplicity_id (x : X) : localMultiplicity (id : X → X) x = 1 := by
   rw [localMultiplicity_def, analyticOrderNatAt,
@@ -460,7 +469,7 @@ theorem not_eventuallyConst_id (x : X) : ¬ EventuallyConst (id : X → X) (𝓝
   (localMultiplicity_pos_iff (.of_forall fun _ ↦ mdifferentiableAt_id)).1
     (by rw [localMultiplicity_id]; exact one_pos)
 
-/-- A chart of the maximal atlas has local multiplicity `1` at every point of its domain. -/
+/-- A chart of the maximal atlas has local multiplicity $`1` at every point of its domain. -/
 theorem localMultiplicity_eq_one_of_mem_maximalAtlas {e : OpenPartialHomeomorph X ℂ}
     (he : e ∈ maximalAtlas 𝓘(ℂ) 1 X) (hx : x ∈ e.source) : localMultiplicity e x = 1 :=
   (localMultiplicity_eq_one_iff ((e.open_source.eventually_mem hx).mono fun _ hy ↦
@@ -469,22 +478,22 @@ theorem localMultiplicity_eq_one_of_mem_maximalAtlas {e : OpenPartialHomeomorph 
 
 /-! ### The model space -/
 
-/-- On the model space `ℂ`, the local multiplicity of `f` at `z` is the order of vanishing of
-`f - f z` at `z`. -/
+/-- On the model space $`\mathbb{C}`, the local multiplicity of {lean}`f` at {lean}`z` is the order
+of vanishing of $`f - f(z)` at {lean}`z`. -/
 @[simp]
 theorem localMultiplicity_eq_analyticOrderNatAt_sub (f : ℂ → ℂ) (z : ℂ) :
     localMultiplicity f z = analyticOrderNatAt (fun w ↦ f w - f z) z := by
   simp [localMultiplicity_def, chartAt_self_eq, OpenPartialHomeomorph.refl_symm]
 
-/-- The power map `z ↦ z ^ m` has local multiplicity `m` at the origin. -/
+/-- The power map $`z \mapsto z^m` has local multiplicity {lean}`m` at the origin. -/
 theorem localMultiplicity_pow_zero (m : ℕ) : localMultiplicity (fun z : ℂ ↦ z ^ m) 0 = m := by
   rcases eq_or_ne m 0 with rfl | hm
   · simp
   · rw [localMultiplicity_eq_analyticOrderNatAt_sub, analyticOrderNatAt,
       analyticOrderAt_pow_sub_zero_pow hm, ENat.toNat_natCast]
 
-/-- If a holomorphic map has coordinate expression `z ↦ z ^ m` in charts that send the source
-point and its image to zero, then its local multiplicity is `m`. -/
+/-- If a holomorphic map has coordinate expression $`z \mapsto z^m` in charts that send the source
+point and its image to zero, then its local multiplicity is {lean}`m`. -/
 theorem localMultiplicity_eq_of_coordinate_eventuallyEq_pow_zero
     {e : OpenPartialHomeomorph X ℂ} {e' : OpenPartialHomeomorph Y ℂ}
     (he : e ∈ maximalAtlas 𝓘(ℂ) 1 X) (he' : e' ∈ maximalAtlas 𝓘(ℂ) 1 Y)

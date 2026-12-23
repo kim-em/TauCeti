@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 import TauCeti.Analysis.Complex.NormSq
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Heights and separation of semicircles centred on the real axis
@@ -15,16 +18,19 @@ A point at height at least one lies outside every open unit half-disc centred on
 Two closed unit half-discs with real centres at least two apart are disjoint in the upper
 half-plane.
 
-Let `z ∈ ℍ` lie on or above the semicircle of centre `m ∈ ℝ` and radius `ρ`, that is
-`ρ² ≤ |z - m|²`. This file bounds the height `Im z` from below when `Re z` lies between `m` and an
-endpoint of an arc of that semicircle.
+Let $`z \in \mathbb{H}` lie on or above the semicircle of centre $`m \in \mathbb{R}` and radius
+$`\rho`, that is $`\rho^2 \le |z - m|^2`. This file bounds the height $`\operatorname{Im} z` from
+below when $`\operatorname{Re} z` lies between $`m` and an endpoint of an arc of that semicircle.
 
-* If the endpoint is a point `p ∈ ℍ` of the semicircle, then `Im p ≤ Im z`
-  (`TauCeti.UpperHalfPlane.im_le_im_of_normSq_sub_le`).
-* If the endpoint is the real point `x` where the semicircle meets `ℝ`, the height is not bounded
-  below near `x`, but it satisfies `ρ |Re z - x| ≤ (Im z)²`. Hence it is bounded below outside a
-  horodisc at `x`: if `Im z ≤ K |z - x|²`, then `min ρ (1 / (2K)) ≤ Im z`
-  (`TauCeti.UpperHalfPlane.min_le_im_of_sq_sub_eq`).
+* If the endpoint is a point $`p \in \mathbb{H}` of the semicircle, then
+  $`\operatorname{Im} p \le \operatorname{Im} z`
+  ({forward}`TauCeti.UpperHalfPlane.im_le_im_of_normSq_sub_le`).
+* If the endpoint is the real point $`x` where the semicircle meets $`\mathbb{R}`, the height is not
+  bounded below near $`x`, but it satisfies
+  $`\rho |\operatorname{Re} z - x| \le (\operatorname{Im} z)^2`. Hence it is bounded below outside a
+  horodisc at $`x`: if $`\operatorname{Im} z \le K |z - x|^2`, then
+  $`\min \rho (1 / (2K)) \le \operatorname{Im} z`
+  ({forward}`TauCeti.UpperHalfPlane.min_le_im_of_sq_sub_eq`).
 
 These are the estimates that make a convex polygon truncated at its ideal vertices compact.
 -/
@@ -48,7 +54,7 @@ theorem one_lt_normSq_sub_of_one_lt_im {z : ℍ} (h : 1 < z.im) (c : ℝ) :
   rw [Complex.normSq_sub_ofReal, coe_re, coe_im]
   nlinarith [sq_nonneg (z.re - c)]
 
-/-- Closed unit half-discs about real centres at least two apart are disjoint in `ℍ`. -/
+/-- Closed unit half-discs about real centres at least two apart are disjoint in $`\mathbb{H}`. -/
 theorem disjoint_setOf_normSq_sub_le_one {a b : ℝ} (h : a + 2 ≤ b ∨ b + 2 ≤ a) :
     Disjoint {z : ℍ | Complex.normSq ((z : ℂ) - a) ≤ 1}
       {z : ℍ | Complex.normSq ((z : ℂ) - b) ≤ 1} := by
@@ -58,16 +64,16 @@ theorem disjoint_setOf_normSq_sub_le_one {a b : ℝ} (h : a + 2 ≤ b ∨ b + 2 
   -- The positive height prevents the two discs from touching in the upper half-plane.
   rcases h with hab | hba <;> nlinarith [z.im_pos, sq_nonneg (z.re - a + (z.re - b))]
 
-/-- A point in the closed unit half-disc about `b` lies strictly outside the unit half-disc about
-`a` when the two real centres are at least two apart. -/
+/-- A point in the closed unit half-disc about {lean}`b` lies strictly outside the unit half-disc
+about {lean}`a` when the two real centres are at least two apart. -/
 theorem one_lt_normSq_sub_of_normSq_sub_le_one {a b : ℝ} {z : ℍ}
     (h : a + 2 ≤ b ∨ b + 2 ≤ a) (hb : Complex.normSq ((z : ℂ) - b) ≤ 1) :
     1 < Complex.normSq ((z : ℂ) - a) :=
   lt_of_not_ge fun ha ↦ Set.disjoint_left.mp (disjoint_setOf_normSq_sub_le_one h) ha hb
 
-/-- A point `z ∈ ℍ` at least as far from `m ∈ ℝ` as `p ∈ ℍ`, that is, on or above the semicircle of
-centre `m` through `p`, and whose real part lies between `Re p` and `m`, is at least as high as
-`p`. -/
+/-- A point $`z \in \mathbb{H}` at least as far from $`m \in \mathbb{R}` as $`p \in \mathbb{H}`,
+that is, on or above the semicircle of centre {lean}`m` through {lean}`p`, and whose real part lies
+between $`\operatorname{Re} p` and {lean}`m`, is at least as high as {lean}`p`. -/
 theorem im_le_im_of_normSq_sub_le {m : ℝ} {p z : ℍ}
     (h : Complex.normSq ((p : ℂ) - m) ≤ Complex.normSq ((z : ℂ) - m))
     (hre : (z.re - p.re) * (z.re - m) ≤ 0) : p.im ≤ z.im := by
@@ -77,9 +83,10 @@ theorem im_le_im_of_normSq_sub_le {m : ℝ} {p z : ℍ}
   have hsq : (z.re - m) ^ 2 ≤ (p.re - m) ^ 2 := by nlinarith
   nlinarith [p.im_pos, z.im_pos]
 
-/-- Above a semicircle of centre `m` and radius `ρ` ending at the real point `x`, a point `z` whose
-real part lies between `x` and `m`, and which lies outside the horodisc `Im z > K |z - x|²` at `x`,
-has height at least `min ρ (1 / (2K))`. -/
+/-- Above a semicircle of centre {lean}`m` and radius {name}`ρ` ending at the real point {lean}`x`,
+a point {lean}`z` whose real part lies between {lean}`x` and {lean}`m`, and which lies outside the
+horodisc $`\operatorname{Im} z > K |z - x|^2` at {lean}`x`, has height at least
+$`\min \rho (1 / (2K))`. -/
 theorem min_le_im_of_sq_sub_eq {m ρ x K : ℝ} {z : ℍ}
     (hx : (x - m) ^ 2 = ρ ^ 2) (hz : ρ ^ 2 ≤ Complex.normSq ((z : ℂ) - m))
     (hre : (z.re - x) * (z.re - m) ≤ 0) (hh : z.im ≤ K * Complex.normSq ((z : ℂ) - x)) :

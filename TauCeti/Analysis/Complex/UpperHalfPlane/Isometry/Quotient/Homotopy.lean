@@ -15,6 +15,8 @@ import TauCeti.Analysis.Complex.UpperHalfPlane.Isometry.Quotient
 import TauCeti.Topology.Algebra.ConstMulAction.TorsionFree
 import TauCeti.Topology.Covering.Homotopy
 
+set_option doc.verso true
+
 /-!
 # Projective lifts of hyperbolic quotient isometries homotopic to the identity
 

@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Complex.RiemannSurface.FunctionField.Germ
 public import TauCeti.Analysis.Complex.RiemannSurface.RationalFunction
 public import TauCeti.Analysis.Meromorphic.AtInfty
 
+set_option doc.verso true
+
 /-!
 # Endpoint germs of rational functions on the Riemann sphere
 
@@ -35,8 +37,8 @@ private theorem cast_toChartGerm_ratFuncEquiv_of_X (x : OnePoint ℂ) {a : ℂ}
     (σ := (AlgEquiv.cast (R := ℂ) (A := fun b ↦ meromorphicGerms ℂ b) ha).toAlgHom.comp
       ((toChartGerm x).comp ratFuncEquiv.toAlgHom)) hX) f
 
-/-- In the affine chart at a finite point `a`, the chart germ of a rational function evaluates
-it in the centered coordinate `z - a` after substituting `X ↦ X + a`. -/
+/-- In the affine chart at a finite point {lean}`a`, the chart germ of a rational function evaluates
+it in the centered coordinate $`z - a` after substituting $`X \mapsto X + a`. -/
 @[simp high] -- Apply before AlgEquiv.cast_apply reduces the cast to core cast.
 theorem cast_toChartGerm_coe_ratFuncEquiv (a : ℂ) (f : RatFunc ℂ) :
     AlgEquiv.cast (R := ℂ) (A := fun b ↦ meromorphicGerms ℂ b)

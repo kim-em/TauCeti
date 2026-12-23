@@ -8,45 +8,59 @@ module
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Triangle.Convex
 
 import TauCeti.Data.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact convex hyperbolic polygons
 
-A compact convex hyperbolic polygon with `n ≥ 3` vertices is given by its vertices
-`v₀, …, vₙ₋₁ ∈ ℍ`, listed counterclockwise: every vertex other than the endpoints of an edge lies
-strictly to the left of the geodesic through that edge (`CompactConvexPolygon`). Its carrier is
-the intersection of the closed left half-planes of its edges (`CompactConvexPolygon.carrier`),
-its sides are the geodesic segments between consecutive vertices (`CompactConvexPolygon.side`,
-via `UpperHalfPlane.geodesicSegment`), and its interior angle at a vertex is the angle between
-the two sides at that vertex (`CompactConvexPolygon.interiorAngle`).
+A compact convex hyperbolic polygon with $`n \ge 3` vertices is given by its vertices
+$`v_0, \ldots, v_{n-1} \in \mathbb{H}`, listed counterclockwise: every vertex other than the
+endpoints of an edge lies strictly to the left of the geodesic through that edge
+({forward (full := TauCeti.UpperHalfPlane.CompactConvexPolygon)}`CompactConvexPolygon`). Its carrier
+is the intersection of the closed left half-planes of its edges
+({forward (full := TauCeti.UpperHalfPlane.CompactConvexPolygon.carrier)}`CompactConvexPolygon.carrier`),
+its sides are the geodesic segments between consecutive vertices
+({forward (full := TauCeti.UpperHalfPlane.CompactConvexPolygon.side)}`CompactConvexPolygon.side`,
+via {name}`UpperHalfPlane.geodesicSegment`), and its interior angle at a vertex is the angle between
+the two sides at that vertex
+({forward (full := TauCeti.UpperHalfPlane.CompactConvexPolygon.interiorAngle)}`CompactConvexPolygon.interiorAngle`).
 
-All vertices lie in `ℍ`, so every interior angle is positive (and the carrier is compact,
-`CompactConvexPolygon.isCompact_carrier` in `Polygon/GaussBonnet.lean`). Hyperbolic polygons in
-general may also have ideal vertices on `∂ℍ`, with interior angle `0` (Walkden §7.1); those are
-not covered here.
+All vertices lie in $`\mathbb{H}`, so every interior angle is positive (and the carrier is compact,
+{name (scope := "TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.GaussBonnet")}`CompactConvexPolygon.isCompact_carrier`
+in {module -checked}`TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.GaussBonnet`). Hyperbolic
+polygons in general may also have ideal vertices on $`\partial\mathbb{H}`, with interior angle $`0`
+(Walkden §7.1); those are not covered here.
 
 ## Main results
 
-* `CompactConvexPolygon.vertex_injective`: the vertices are distinct.
-* `CompactConvexPolygon.isClosed_carrier`, `CompactConvexPolygon.vertex_mem_carrier`,
-  `CompactConvexPolygon.side_subset_carrier`,
-  `CompactConvexPolygon.geodesicSegment_subset_carrier`: the carrier is closed and convex and
-  contains the vertices and the sides.
-* `CompactConvexPolygon.interiorAngle_pos`, `CompactConvexPolygon.interiorAngle_lt_pi`: the interior
-  angles lie strictly between `0` and `π`.
-* The `MulAction` of `PSL(2, ℝ)` on compact convex polygons, with
-  `CompactConvexPolygon.vertex_smul`, `CompactConvexPolygon.carrier_smul`,
-  `CompactConvexPolygon.side_smul`, `CompactConvexPolygon.interiorAngle_smul`: everything
-  transforms naturally under `PSL(2, ℝ)`.
-* `CompactConvexPolygon.carrier_three`, `CompactConvexPolygon.sum_interiorAngle_three`: a polygon
-  with three vertices is the triangle on them, with the same angles.
+* {forward (full := TauCeti.UpperHalfPlane.CompactConvexPolygon.vertex_injective)}`CompactConvexPolygon.vertex_injective`:
+  the vertices are distinct.
+* {forward (full := TauCeti.UpperHalfPlane.CompactConvexPolygon.isClosed_carrier)}`CompactConvexPolygon.isClosed_carrier`,
+  {forward (full := TauCeti.UpperHalfPlane.CompactConvexPolygon.vertex_mem_carrier)}`CompactConvexPolygon.vertex_mem_carrier`,
+  {forward (full := TauCeti.UpperHalfPlane.CompactConvexPolygon.side_subset_carrier)}`CompactConvexPolygon.side_subset_carrier`,
+  {forward (full := TauCeti.UpperHalfPlane.CompactConvexPolygon.geodesicSegment_subset_carrier)}`CompactConvexPolygon.geodesicSegment_subset_carrier`:
+  the carrier is closed and convex and contains the vertices and the sides.
+* {forward (full := TauCeti.UpperHalfPlane.CompactConvexPolygon.interiorAngle_pos)}`CompactConvexPolygon.interiorAngle_pos`,
+  {forward (full := TauCeti.UpperHalfPlane.CompactConvexPolygon.interiorAngle_lt_pi)}`CompactConvexPolygon.interiorAngle_lt_pi`:
+  the interior angles lie strictly between $`0` and $`\pi`.
+* The {name}`MulAction` of $`\operatorname{PSL}(2, \mathbb{R})` on compact convex polygons, with
+  {forward (full := TauCeti.UpperHalfPlane.CompactConvexPolygon.vertex_smul)}`CompactConvexPolygon.vertex_smul`,
+  {forward (full := TauCeti.UpperHalfPlane.CompactConvexPolygon.carrier_smul)}`CompactConvexPolygon.carrier_smul`,
+  {forward (full := TauCeti.UpperHalfPlane.CompactConvexPolygon.side_smul)}`CompactConvexPolygon.side_smul`,
+  {forward (full := TauCeti.UpperHalfPlane.CompactConvexPolygon.interiorAngle_smul)}`CompactConvexPolygon.interiorAngle_smul`:
+  everything transforms naturally under $`\operatorname{PSL}(2, \mathbb{R})`.
+* {forward (full := TauCeti.UpperHalfPlane.CompactConvexPolygon.carrier_three)}`CompactConvexPolygon.carrier_three`,
+  {forward (full := TauCeti.UpperHalfPlane.CompactConvexPolygon.sum_interiorAngle_three)}`CompactConvexPolygon.sum_interiorAngle_three`:
+  a polygon with three vertices is the triangle on them, with the same angles.
 
 The counterclockwise orientation is a convention of this file: a clockwise list of vertices is
-not a `CompactConvexPolygon`.
+not a {forward (full := TauCeti.UpperHalfPlane.CompactConvexPolygon)}`CompactConvexPolygon`.
 
 ## Source
 
-Walkden, *Hyperbolic geometry* (MATH32051 lecture notes, Manchester 2019), §7.1 (polygons with
+Walkden, _Hyperbolic geometry_ (MATH32051 lecture notes, Manchester 2019), §7.1 (polygons with
 given vertices) and §14.2 (a convex hyperbolic polygon is an intersection of finitely many
 half-planes).
 -/
@@ -60,10 +74,11 @@ open scoped MatrixGroups Pointwise Real
 
 namespace TauCeti.UpperHalfPlane
 
-/-- A compact convex hyperbolic polygon: a convex hyperbolic polygon with `n` vertices
-`vertex 0, …, vertex (n - 1)`, all in `ℍ` (no ideal vertices), listed counterclockwise: every vertex
-other than `vertex i` and `vertex (i + 1)` lies strictly to the left of the geodesic from `vertex i`
-to `vertex (i + 1)`. -/
+/-- A compact convex hyperbolic polygon: a convex hyperbolic polygon with {lean}`n` vertices
+$`\operatorname{vertex}(0), \ldots, \operatorname{vertex}(n - 1)`, all in $`\mathbb{H}` (no ideal
+vertices), listed counterclockwise: every vertex other than $`\operatorname{vertex}(i)` and
+$`\operatorname{vertex}(i + 1)` lies strictly to the left of the geodesic from
+$`\operatorname{vertex}(i)` to $`\operatorname{vertex}(i + 1)`. -/
 @[ext]
 structure CompactConvexPolygon (n : ℕ) [NeZero n] where
   /-- The vertices, in counterclockwise order; indices are taken cyclically. -/
@@ -89,18 +104,19 @@ theorem carrier_def :
     P.carrier = ⋂ i, closure (leftHalfPlane (geodesicBetween (P.vertex i) (P.vertex (i + 1)))) := by
   rfl
 
-/-- The side of a convex polygon from `vertex i` to `vertex (i + 1)`. -/
+/-- The side of a convex polygon from $`\operatorname{vertex}(i)` to
+$`\operatorname{vertex}(i + 1)`. -/
 def side (i : Fin n) : Set ℍ :=
   geodesicSegment (P.vertex i) (P.vertex (i + 1))
 
 -- The body of `side` is not `@[expose]`d, so downstream modules rewrite with this.
-/-- The side of a convex polygon, unfolded: the geodesic segment from `vertex i` to
-`vertex (i + 1)`. -/
+/-- The side of a convex polygon, unfolded: the geodesic segment from $`\operatorname{vertex}(i)` to
+$`\operatorname{vertex}(i + 1)`. -/
 theorem side_def (i : Fin n) : P.side i = geodesicSegment (P.vertex i) (P.vertex (i + 1)) := by
   rfl
 
-/-- The interior angle of a convex polygon at `vertex i`: the angle between the sides to
-`vertex (i - 1)` and to `vertex (i + 1)`. -/
+/-- The interior angle of a convex polygon at $`\operatorname{vertex}(i)`: the angle between the
+sides to $`\operatorname{vertex}(i - 1)` and to $`\operatorname{vertex}(i + 1)`. -/
 def interiorAngle (i : Fin n) : ℝ :=
   UpperHalfPlane.interiorAngle (P.vertex i) (P.vertex (i - 1)) (P.vertex (i + 1))
 
@@ -183,7 +199,8 @@ theorem geodesicSegment_subset_carrier {z w : ℍ} (hz : z ∈ P.carrier) (hw : 
 theorem side_subset_carrier (i : Fin n) : P.side i ⊆ P.carrier :=
   P.geodesicSegment_subset_carrier (P.vertex_mem_carrier i) (P.vertex_mem_carrier (i + 1))
 
-/-- `vertex (i + 1)` is not on the geodesic through `vertex i` and `vertex (i - 1)`. -/
+/-- $`\operatorname{vertex}(i + 1)` is not on the geodesic through $`\operatorname{vertex}(i)` and
+$`\operatorname{vertex}(i - 1)`. -/
 private theorem vertex_add_one_notMem_range_geodesicLine (i : Fin n) :
     P.vertex (i + 1) ∉
       Set.range (geodesicLine (geodesicBetween (P.vertex i) (P.vertex (i - 1)))) := by
@@ -196,11 +213,12 @@ private theorem vertex_add_one_notMem_range_geodesicLine (i : Fin n) :
 theorem interiorAngle_pos (i : Fin n) : 0 < P.interiorAngle i :=
   TauCeti.UpperHalfPlane.interiorAngle_pos (P.vertex_add_one_notMem_range_geodesicLine i)
 
-/-- The interior angles are less than `π`. -/
+/-- The interior angles are less than $`\pi`. -/
 theorem interiorAngle_lt_pi (i : Fin n) : P.interiorAngle i < π :=
   TauCeti.UpperHalfPlane.interiorAngle_lt_pi (P.vertex_add_one_notMem_range_geodesicLine i)
 
-/-- `PSL(2, ℝ)` acts on compact convex polygons by moving their vertices. -/
+/-- $`\operatorname{PSL}(2, \mathbb{R})` acts on compact convex polygons by moving their vertices.
+-/
 instance : MulAction PSL(2, ℝ) (CompactConvexPolygon n) where
   smul h Q :=
     { vertex := fun i ↦ h • Q.vertex i
@@ -229,7 +247,7 @@ theorem carrier_smul (h : PSL(2, ℝ)) : (h • P).carrier = h • P.carrier := 
 theorem side_smul (h : PSL(2, ℝ)) (i : Fin n) : (h • P).side i = h • P.side i := by
   rw [side_def, side_def, vertex_smul, vertex_smul, smul_geodesicSegment]
 
-/-- The interior angles are invariant under `PSL(2, ℝ)`. -/
+/-- The interior angles are invariant under $`\operatorname{PSL}(2, \mathbb{R})`. -/
 @[simp]
 theorem interiorAngle_smul (h : PSL(2, ℝ)) (i : Fin n) :
     (h • P).interiorAngle i = P.interiorAngle i :=

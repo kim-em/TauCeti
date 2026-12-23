@@ -19,94 +19,101 @@ import TauCeti.Analysis.Fourier.FourierCoeffOn
 import TauCeti.Analysis.Holder.MeanValue
 import TauCeti.Topology.Circle.Metric
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cauchy integral of Hölder boundary data on the unit circle
 
-For a function `φ` on the unit circle, the **Cauchy integral**
+For a function $`\varphi` on the unit circle, the *Cauchy integral*
 
-`F z = (2 π i)⁻¹ ∮_{|w| = 1} φ(w) / (w - z) dw`
+$`F(z) = (2 \pi i)^{-1} \oint_{|w| = 1} \varphi(w) / (w - z) \, dw`
 
-is holomorphic on the open unit disc, with Taylor coefficients the Fourier coefficients of `φ` of
-nonnegative index. This file proves the theorem of Privalov that the Cauchy integral preserves
-Hölder continuity: if `φ` is `α`-Hölder on the circle with constant `K`, for `0 < α < 1`, then `F`
-is `α`-Hölder on the open disc, with constant `C(α) K`
-(`TauCeti.holderOnWith_ball_two_pi_I_inv_smul_circleIntegral_sub_inv_smul`).
+is holomorphic on the open unit disc, with Taylor coefficients the Fourier coefficients of
+$`\varphi` of nonnegative index. This file proves the theorem of Privalov that the Cauchy integral
+preserves Hölder continuity: if $`\varphi` is $`\alpha`-Hölder on the circle with constant $`K`, for
+$`0 < \alpha < 1`, then $`F` is $`\alpha`-Hölder on the open disc, with constant $`C(\alpha) K`
+({forward}`TauCeti.holderOnWith_ball_two_pi_I_inv_smul_circleIntegral_sub_inv_smul`).
 
-**Boundary values.** Being Hölder, `F` extends to an `α`-Hölder function `G` on the closed disc,
-with the same constant
-(`TauCeti.exists_eqOn_two_pi_I_inv_smul_circleIntegral_sub_inv_smul_holderOnWith_closedBall`). For
-any function `φ` integrable on the circle and any extension `G` of `F` continuous on the closed
-disc, the Fourier coefficients of `θ ↦ G(e^{iθ})` are those of `θ ↦ φ(e^{iθ})` at the indices
-`n ≥ 0` and vanish at the indices `n < 0`
-(`TauCeti.fourierCoeffOn_circleMap_eq_of_eqOn_two_pi_I_inv_smul_circleIntegral_sub_inv_smul`):
-on the circle, `G` is the part of `φ` of nonnegative frequency. The Taylor coefficients of `F` are
-these Fourier coefficients, and a holomorphic function continuous up to the boundary has its
-Taylor coefficients as nonnegative Fourier coefficients of its boundary values.
+*Boundary values.* Being Hölder, $`F` extends to an $`\alpha`-Hölder function $`G` on the closed
+disc, with the same constant
+({forward}`TauCeti.exists_eqOn_two_pi_I_inv_smul_circleIntegral_sub_inv_smul_holderOnWith_closedBall`).
+For any function $`\varphi` integrable on the circle and any extension $`G` of $`F` continuous on
+the closed disc, the Fourier coefficients of $`\theta \mapsto G(e^{i\theta})` are those of
+$`\theta \mapsto \varphi(e^{i\theta})` at the indices $`n \ge 0` and vanish at the indices $`n < 0`
+({forward}`TauCeti.fourierCoeffOn_circleMap_eq_of_eqOn_two_pi_I_inv_smul_circleIntegral_sub_inv_smul`):
+on the circle, $`G` is the part of $`\varphi` of nonnegative frequency. The Taylor coefficients of
+$`F` are these Fourier coefficients, and a holomorphic function continuous up to the boundary has
+its Taylor coefficients as nonnegative Fourier coefficients of its boundary values.
 
-**Derivatives.** Suppose that at every point `w` of the circle `t ↦ φ (e^{it} w)` has a derivative
-`v w` at `t = 0`, with `v` continuous on the circle. Then `φ` is Lipschitz on the circle
-(`TauCeti.lipschitzOnWith_sphere_of_hasDerivAt_exp_I_mul_mul` in
-`TauCeti.Analysis.Complex.Circle.Rotation`), and integrating by parts along the circle shows that
-the tangential derivative `(i z) F'(z)` is the Cauchy integral of `v`
-(`TauCeti.I_mul_smul_deriv_two_pi_I_inv_smul_circleIntegral_sub_inv_smul`). Passing to the limit
-from the circles of radius `r < 1`, the boundary values of the extension `G` of `F` have the
-derivative along the rotations given by the extension of the Cauchy integral of `v`
-(`TauCeti.hasDerivAt_comp_exp_I_mul_mul_of_eqOn_two_pi_I_inv_smul_circleIntegral_sub_inv_smul`).
+*Derivatives.* Suppose that at every point $`w` of the circle $`t \mapsto \varphi (e^{it} w)` has a
+derivative $`v(w)` at $`t = 0`, with $`v` continuous on the circle. Then $`\varphi` is Lipschitz on
+the circle ({name}`TauCeti.lipschitzOnWith_sphere_of_hasDerivAt_exp_I_mul_mul` in
+{module}`TauCeti.Analysis.Complex.Circle.Rotation`), and integrating by parts along the circle shows
+that the tangential derivative $`(i z) F'(z)` is the Cauchy integral of $`v`
+({forward}`TauCeti.I_mul_smul_deriv_two_pi_I_inv_smul_circleIntegral_sub_inv_smul`). Passing to the
+limit from the circles of radius $`r < 1`, the boundary values of the extension $`G` of $`F` have
+the derivative along the rotations given by the extension of the Cauchy integral of $`v`
+({forward}`TauCeti.hasDerivAt_comp_exp_I_mul_mul_of_eqOn_two_pi_I_inv_smul_circleIntegral_sub_inv_smul`).
 These are the inputs that Privalov's theorem for the derivative
-(`DiffContOnCl.exists_holderOnWith_closedBall_deriv` in `TauCeti.Analysis.Complex.BoundaryHolder`)
-needs; the Riemann–Hilbert problem with `C^{1,α}` data
-(`TauCeti.exists_holderOnWith_closedBall_deriv_sub_zpow_mul_conj_eq_of_fourierCoeffOn_eq_zero` in
-`TauCeti.Analysis.Complex.UnitDisc.RiemannHilbert`) combines them.
+({name (scope := "TauCeti.Analysis.Complex.BoundaryHolder")}`DiffContOnCl.exists_holderOnWith_closedBall_deriv`
+in {module -checked}`TauCeti.Analysis.Complex.BoundaryHolder`) needs; the Riemann–Hilbert problem
+with $`C^{1,\alpha}` data
+({name (scope := "TauCeti.Analysis.Complex.UnitDisc.RiemannHilbert")}`TauCeti.exists_holderOnWith_closedBall_deriv_sub_zpow_mul_conj_eq_of_fourierCoeffOn_eq_zero`
+in {module -checked}`TauCeti.Analysis.Complex.UnitDisc.RiemannHilbert`) combines them.
 
 This is the existence half of the Hölder theory of the Riemann–Hilbert problem on the disc: a
 holomorphic function with prescribed Hölder boundary data modulo the boundary condition is built
 from Cauchy integrals, and the theorem of Privalov and of Hardy and Littlewood in
-`TauCeti.Analysis.Complex.BoundaryHolder` then controls such a function on the closed disc from its
-boundary values.
+{module -checked}`TauCeti.Analysis.Complex.BoundaryHolder` then controls such a function on the
+closed disc from its boundary values.
 
-The exponent `1` is excluded: the Cauchy integral of a Lipschitz function on the circle need not be
-Lipschitz, and the constant `C(α)` blows up like `1 / (1 - α)`.
+The exponent $`1` is excluded: the Cauchy integral of a Lipschitz function on the circle need not be
+Lipschitz, and the constant $`C(\alpha)` blows up like $`1 / (1 - \alpha)`.
 
 ## The proof
 
 The proof estimates the derivative and then integrates it.
 
-* **The derivative grows like `(1 - |z|)^(α - 1)`**
-  (`TauCeti.norm_deriv_circleIntegral_sub_inv_smul_le`). The derivative of `F` is the Cauchy
-  integral of `φ` against the kernel `(w - z)⁻²`, whose own integral vanishes, so `φ(w)` may be
-  replaced by `φ(w) - φ(w₀)` for the point `w₀ = e^{i arg z}` of the circle nearest to `z`. With
-  `ε = 1 - |z|` and `w = w₀ e^{is}` for `|s| ≤ π`, the distance `|w - z|` is at least `ε`, and at
-  least `(|s| + ε) / 6`, since `|w - w₀| = 2 |sin (s / 2)| ≥ |s| / 2`, while
-  `|φ(w) - φ(w₀)| ≤ K |w - w₀|^α ≤ K (2 |w - z|)^α`. So the integrand is at most
-  `72 K (|s| + ε)^(α - 2)`, whose integral over `[-π, π]` is at most `144 K ε^(α - 1) / (1 - α)`.
-* **Integrating the derivative** is the lemma of Hardy and Littlewood,
-  `TauCeti.holderOnWith_ball_of_norm_fderiv_le_mul_rpow`.
+* *The derivative grows like $`(1 - |z|)^{\alpha - 1}`*
+  ({forward}`TauCeti.norm_deriv_circleIntegral_sub_inv_smul_le`). The derivative of $`F` is the
+  Cauchy integral of $`\varphi` against the kernel $`(w - z)^{-2}`, whose own integral vanishes, so
+  $`\varphi(w)` may be replaced by $`\varphi(w) - \varphi(w_0)` for the point $`w_0 = e^{i \arg z}`
+  of the circle nearest to $`z`. With $`\varepsilon = 1 - |z|` and $`w = w_0 e^{is}` for
+  $`|s| \le \pi`, the distance $`|w - z|` is at least $`\varepsilon`, and at least
+  $`(|s| + \varepsilon) / 6`, since $`|w - w_0| = 2 |\sin (s / 2)| \ge |s| / 2`, while
+  $`|\varphi(w) - \varphi(w_0)| \le K |w - w_0|^{\alpha} \le K (2 |w - z|)^{\alpha}`. So the
+  integrand is at most $`72 K (|s| + \varepsilon)^{\alpha - 2}`, whose integral over $`[-\pi, \pi]`
+  is at most $`144 K \varepsilon^{\alpha - 1} / (1 - \alpha)`.
+* *Integrating the derivative* is the lemma of Hardy and Littlewood,
+  {name}`TauCeti.holderOnWith_ball_of_norm_fderiv_le_mul_rpow`.
 
 ## Main results
 
-* `TauCeti.norm_deriv_circleIntegral_sub_inv_smul_le`: the derivative of the Cauchy integral of an
-  `α`-Hölder function on the circle is at most `144 K (1 - |z|)^(α - 1) / (1 - α)`.
-* `TauCeti.holderOnWith_ball_two_pi_I_inv_smul_circleIntegral_sub_inv_smul`: **Privalov's
-  theorem.** The Cauchy integral of an `α`-Hölder function on the circle, `0 < α < 1`, is
-  `α`-Hölder on the open disc.
-* `TauCeti.exists_eqOn_two_pi_I_inv_smul_circleIntegral_sub_inv_smul_holderOnWith_closedBall`: it
-  extends to an `α`-Hölder function on the closed disc.
-* `TauCeti.fourierCoeffOn_circleMap_eq_of_eqOn_two_pi_I_inv_smul_circleIntegral_sub_inv_smul`: the
-  boundary values of a continuous extension of the Cauchy integral are the part of `φ` of
+* {forward}`TauCeti.norm_deriv_circleIntegral_sub_inv_smul_le`: the derivative of the Cauchy
+  integral of an $`\alpha`-Hölder function on the circle is at most
+  $`144 K (1 - |z|)^{\alpha - 1} / (1 - \alpha)`.
+* {forward}`TauCeti.holderOnWith_ball_two_pi_I_inv_smul_circleIntegral_sub_inv_smul`: *Privalov's
+  theorem.* The Cauchy integral of an $`\alpha`-Hölder function on the circle, $`0 < \alpha < 1`, is
+  $`\alpha`-Hölder on the open disc.
+* {forward}`TauCeti.exists_eqOn_two_pi_I_inv_smul_circleIntegral_sub_inv_smul_holderOnWith_closedBall`:
+  it extends to an $`\alpha`-Hölder function on the closed disc.
+* {forward}`TauCeti.fourierCoeffOn_circleMap_eq_of_eqOn_two_pi_I_inv_smul_circleIntegral_sub_inv_smul`:
+  the boundary values of a continuous extension of the Cauchy integral are the part of $`\varphi` of
   nonnegative frequency.
-* `TauCeti.I_mul_smul_deriv_two_pi_I_inv_smul_circleIntegral_sub_inv_smul`: the tangential
-  derivative of the Cauchy integral of `φ` is the Cauchy integral of the derivative of `φ` along
-  the rotations.
-* `TauCeti.hasDerivAt_comp_exp_I_mul_mul_of_eqOn_two_pi_I_inv_smul_circleIntegral_sub_inv_smul`: the
-  same holds for the boundary values of the extensions to the closed disc.
+* {forward}`TauCeti.I_mul_smul_deriv_two_pi_I_inv_smul_circleIntegral_sub_inv_smul`: the tangential
+  derivative of the Cauchy integral of $`\varphi` is the Cauchy integral of the derivative of
+  $`\varphi` along the rotations.
+* {forward}`TauCeti.hasDerivAt_comp_exp_I_mul_mul_of_eqOn_two_pi_I_inv_smul_circleIntegral_sub_inv_smul`:
+  the same holds for the boundary values of the extensions to the closed disc.
 
 ## References
 
-* I. I. Privalov, *Sur les fonctions conjuguées*, Bull. Soc. Math. France **44** (1916), 100–103.
-* G. H. Hardy and J. E. Littlewood, *Some properties of fractional integrals. II*, Math. Z. **34**
+* I. I. Privalov, _Sur les fonctions conjuguées_, Bull. Soc. Math. France *44* (1916), 100–103.
+* G. H. Hardy and J. E. Littlewood, _Some properties of fractional integrals. II_, Math. Z. *34*
   (1932), 403–439.
-* P. L. Duren, *Theory of Hᵖ Spaces*, Academic Press, 1970, Chapter 5 (Hölder continuity from the
+* P. L. Duren, _Theory of Hᵖ Spaces_, Academic Press, 1970, Chapter 5 (Hölder continuity from the
   growth of the derivative, and the conjugate function of a Hölder function).
 -/
 
@@ -122,20 +129,20 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 /-- A point of the open unit disc is off the unit circle, in the form that
-`hasDerivAt_circleIntegral_sub_inv_smul` asks for. -/
+{name}`hasDerivAt_circleIntegral_sub_inv_smul` asks for. -/
 private theorem notMem_sphere_abs_one_of_mem_ball {z : ℂ} (hz : z ∈ ball (0 : ℂ) 1) :
     z ∉ sphere (0 : ℂ) |1| := by
   rw [abs_one, mem_sphere_zero_iff_norm]
   exact (mem_ball_zero_iff.1 hz).ne
 
-/-- The kernel bound `s ↦ (|s| + ε)^p` is continuous for `ε > 0`. -/
+/-- The kernel bound $`s \mapsto (|s| + \varepsilon)^p` is continuous for $`\varepsilon > 0`. -/
 private theorem continuous_abs_add_rpow {ε : ℝ} (hε : 0 < ε) (p : ℝ) :
     Continuous fun s : ℝ ↦ (|s| + ε) ^ p :=
   (continuous_abs.add continuous_const).rpow_const fun s ↦
     Or.inl (add_pos_of_nonneg_of_pos (abs_nonneg s) hε).ne'
 
-/-- The integral of `(|s| + ε)^(α - 2)` over `[-π, π]`, for `ε > 0` and `α < 1`, is at most
-`2 ε^(α - 1) / (1 - α)`. -/
+/-- The integral of $`(|s| + \varepsilon)^{\alpha - 2}` over $`[-\pi, \pi]`, for $`\varepsilon > 0`
+and $`\alpha < 1`, is at most $`2 \varepsilon^{\alpha - 1} / (1 - \alpha)`. -/
 private theorem integral_abs_add_rpow_le {ε α : ℝ} (hε : 0 < ε) (hα : α < 1) :
     ∫ s in -π..π, (|s| + ε) ^ (α - 2) ≤ 2 * (ε ^ (α - 1) / (1 - α)) := by
   have hcont := continuous_abs_add_rpow hε (α - 2)
@@ -157,9 +164,10 @@ private theorem integral_abs_add_rpow_le {ε α : ℝ} (hε : 0 < ε) (hα : α 
     (hcont.intervalIntegrable _ _) (hcont.intervalIntegrable _ _), hleft]
   linarith
 
-/-- The pointwise bound on the kernel: if `ε ≤ a`, `b ≤ a + ε` and `t / 2 ≤ b`, for `ε > 0`,
-`t ≥ 0` and `0 ≤ α ≤ 1`, then `b^α / a² ≤ 72 (t + ε)^(α - 2)`. Here `a = |w - z|`,
-`b = |w - w₀|`, `t = |s|` and `ε = 1 - |z|`. -/
+/-- The pointwise bound on the kernel: if $`\varepsilon \le a`, $`b \le a + \varepsilon` and
+$`t / 2 \le b`, for $`\varepsilon > 0`, $`t \ge 0` and $`0 \le \alpha \le 1`, then
+$`b^{\alpha} / a^2 \le 72 (t + \varepsilon)^{\alpha - 2}`. Here $`a = |w - z|`, $`b = |w - w_0|`,
+$`t = |s|` and $`\varepsilon = 1 - |z|`. -/
 private theorem rpow_div_sq_le {a b t ε α : ℝ} (hε : 0 < ε) (hα0 : 0 ≤ α) (hα1 : α ≤ 1)
     (ht : 0 ≤ t) (hεa : ε ≤ a) (hba : b ≤ a + ε) (htb : t / 2 ≤ b) :
     b ^ α / a ^ 2 ≤ 72 * (t + ε) ^ (α - 2) := by
@@ -188,9 +196,10 @@ private theorem rpow_div_sq_le {a b t ε α : ℝ} (hε : 0 < ε) (hα0 : 0 ≤ 
         have : 0 ≤ (t + ε) ^ (α - 2) := Real.rpow_nonneg (by positivity) _
         nlinarith
 
-/-- The geometry of the circle near `z`: for `z` in the open unit disc, its nearest point
-`w₀ = e^{i arg z}` on the circle, and `w = e^{i (arg z + s)}` with `|s| ≤ π`, the distances satisfy
-`1 - |z| ≤ |w - z|`, `|w - w₀| ≤ |w - z| + (1 - |z|)` and `|s| / 2 ≤ |w - w₀|`. -/
+/-- The geometry of the circle near {lean}`z`: for {lean}`z` in the open unit disc, its nearest
+point $`w_0 = e^{i \arg z}` on the circle, and $`w = e^{i(\arg z + s)}` with $`|s| \le \pi`, the
+distances satisfy $`1 - |z| \le |w - z|`, $`|w - w_0| \le |w - z| + (1 - |z|)` and
+$`|s| / 2 \le |w - w_0|`. -/
 private theorem norm_circleMap_sub_le {z : ℂ} (hz : ‖z‖ < 1) {s : ℝ} (hs : |s| ≤ π) :
     1 - ‖z‖ ≤ ‖circleMap 0 1 (arg z + s) - z‖ ∧
       ‖circleMap 0 1 (arg z + s) - circleMap 0 1 (arg z)‖ ≤
@@ -220,10 +229,11 @@ private theorem norm_circleMap_sub_le {z : ℂ} (hz : ‖z‖ < 1) {s : ℝ} (hs
       nlinarith [Real.pi_le_four, abs_nonneg s]
     linarith
 
-/-- The pointwise bound on the integrand of the derivative of the Cauchy integral: for `φ`
-`α`-Hölder on the circle with constant `K`, `z` in the open disc, `w₀ = e^{i arg z}` and
-`w = e^{i (arg z + s)}` with `|s| ≤ π`, the kernel term `(w - z)⁻² (φ(w) - φ(w₀))` has norm at most
-`72 K (|s| + (1 - |z|))^(α - 2)`. -/
+/-- The pointwise bound on the integrand of the derivative of the Cauchy integral: for {lean}`φ`
+{lean}`α`-Hölder on the circle with constant {lean}`K`, {lean}`z` in the open disc,
+$`w_0 = e^{i \arg z}` and $`w = e^{i(\arg z + s)}` with $`|s| \le \pi`, the kernel term
+$`(w - z)^{-2} (\varphi(w) - \varphi(w_0))` has norm at most $`72 K (|s| + (1 - |z|))^{\alpha - 2}`.
+-/
 private theorem norm_zpow_smul_sub_le {φ : ℂ → E} {K α : ℝ≥0} (hα1 : α ≤ 1)
     (hφ : HolderOnWith K α φ (sphere 0 1)) {z : ℂ} (hz : ‖z‖ < 1) {s : ℝ} (hs : |s| ≤ π) :
     ‖(circleMap 0 1 (arg z + s) - z) ^ (-2 : ℤ) •
@@ -246,10 +256,10 @@ private theorem norm_zpow_smul_sub_le {φ : ℂ → E} {K α : ℝ≥0} (hα1 : 
     _ ≤ K * (72 * (|s| + (1 - ‖z‖)) ^ ((α : ℝ) - 2)) := by gcongr
     _ = 72 * K * (|s| + (1 - ‖z‖)) ^ ((α : ℝ) - 2) := by ring
 
-/-- **The derivative of the Cauchy integral of Hölder data.** If `φ` is `α`-Hölder on the unit
-circle with constant `K`, for `0 < α < 1`, then the derivative of its Cauchy integral
-`z ↦ ∮_{|w| = 1} φ(w) / (w - z) dw` at a point `z` of the open unit disc is at most
-`144 K (1 - |z|)^(α - 1) / (1 - α)`. -/
+/-- *The derivative of the Cauchy integral of Hölder data.* If {lean}`φ` is {lean}`α`-Hölder on the
+unit circle with constant {lean}`K`, for $`0 < \alpha < 1`, then the derivative of its Cauchy
+integral $`z \mapsto \oint_{|w| = 1} \varphi(w) / (w - z) \, dw` at a point {lean}`z` of the open
+unit disc is at most $`144 K (1 - |z|)^{\alpha - 1} / (1 - \alpha)`. -/
 theorem norm_deriv_circleIntegral_sub_inv_smul_le [CompleteSpace E] {φ : ℂ → E} {K α : ℝ≥0}
     (hα0 : 0 < α) (hα1 : α < 1) (hφ : HolderOnWith K α φ (sphere 0 1)) {z : ℂ}
     (hz : z ∈ ball (0 : ℂ) 1) :
@@ -294,9 +304,10 @@ theorem norm_deriv_circleIntegral_sub_inv_smul_le [CompleteSpace E] {φ : ℂ �
         ≤ 72 * K * (2 * ((1 - ‖z‖) ^ ((α : ℝ) - 1) / (1 - α))) := by gcongr
       _ = 144 / (1 - α) * K * (1 - ‖z‖) ^ ((α : ℝ) - 1) := by ring
 
-/-- **Privalov's theorem.** If `φ` is `α`-Hölder on the unit circle with constant `K`, for
-`0 < α < 1`, then its Cauchy integral `z ↦ (2 π i)⁻¹ ∮_{|w| = 1} φ(w) / (w - z) dw` is `α`-Hölder
-on the open unit disc, with constant `(3 + 2 / α) · 36 K / (1 - α)`. -/
+/-- *Privalov's theorem.* If {lean}`φ` is {lean}`α`-Hölder on the unit circle with constant
+{lean}`K`, for $`0 < \alpha < 1`, then its Cauchy integral
+$`z \mapsto (2 \pi i)^{-1} \oint_{|w| = 1} \varphi(w) / (w - z) \, dw` is {lean}`α`-Hölder on the
+open unit disc, with constant $`(3 + 2 / \alpha) \cdot 36 K / (1 - \alpha)`. -/
 theorem holderOnWith_ball_two_pi_I_inv_smul_circleIntegral_sub_inv_smul [CompleteSpace E]
     {φ : ℂ → E} {K α : ℝ≥0} (hα0 : 0 < α) (hα1 : α < 1) (hφ : HolderOnWith K α φ (sphere 0 1)) :
     HolderOnWith ((3 + 2 / α) * (36 / (1 - α) * K)) α
@@ -332,8 +343,9 @@ theorem holderOnWith_ball_two_pi_I_inv_smul_circleIntegral_sub_inv_smul [Complet
 
 /-! ### Boundary values -/
 
-/-- The Cauchy integral `z ↦ (2 π i)⁻¹ ∮_{|w - c| = R} φ(w) / (w - z) dw` of a function integrable
-on the circle `C(c, R)` is holomorphic on the open disc `ball c R`. -/
+/-- The Cauchy integral $`z \mapsto (2 \pi i)^{-1} \oint_{|w - c| = R} \varphi(w) / (w - z) \, dw`
+of a function integrable on the circle $`C(c, R)` is holomorphic on the open disc {lean}`ball c R`.
+-/
 theorem differentiableOn_two_pi_I_inv_smul_circleIntegral_sub_inv_smul {φ : ℂ → E} {c : ℂ}
     {R : ℝ} (hφ : CircleIntegrable φ c R) :
     DifferentiableOn ℂ (fun z ↦ (2 * π * I)⁻¹ • ∮ w in C(c, R), (w - z)⁻¹ • φ w) (ball c R) :=
@@ -341,11 +353,11 @@ theorem differentiableOn_two_pi_I_inv_smul_circleIntegral_sub_inv_smul {φ : ℂ
     ((mem_ball.1 hz).trans_le (le_abs_self R)).ne).differentiableAt.const_smul _
     ).differentiableWithinAt
 
-/-- **The Cauchy integral of Hölder data extends to the closed disc.** If `φ` is `α`-Hölder on the
-unit circle with constant `K`, for `0 < α < 1`, then its Cauchy integral
-`z ↦ (2 π i)⁻¹ ∮_{|w| = 1} φ(w) / (w - z) dw` agrees on the open unit disc with a function `G`
-which is `α`-Hölder on the closed disc, with the constant of Privalov's theorem, and hence is
-holomorphic on the open disc and continuous on the closed disc. -/
+/-- *The Cauchy integral of Hölder data extends to the closed disc.* If {lean}`φ` is
+{lean}`α`-Hölder on the unit circle with constant {lean}`K`, for $`0 < \alpha < 1`, then its Cauchy
+integral $`z \mapsto (2 \pi i)^{-1} \oint_{|w| = 1} \varphi(w) / (w - z) \, dw` agrees on the open
+unit disc with a function $`G` which is {lean}`α`-Hölder on the closed disc, with the constant of
+Privalov's theorem, and hence is holomorphic on the open disc and continuous on the closed disc. -/
 theorem exists_eqOn_two_pi_I_inv_smul_circleIntegral_sub_inv_smul_holderOnWith_closedBall
     [CompleteSpace E] {φ : ℂ → E} {K α : ℝ≥0} (hα0 : 0 < α) (hα1 : α < 1)
     (hφ : HolderOnWith K α φ (sphere 0 1)) :
@@ -360,11 +372,13 @@ theorem exists_eqOn_two_pi_I_inv_smul_circleIntegral_sub_inv_smul_holderOnWith_c
   rw [closure_ball (0 : ℂ) one_ne_zero]
   exact hG.continuousOn hα0
 
-/-- **The boundary values of the Cauchy integral.** Let `φ` be integrable on the unit circle, and
-let `G` be continuous on the closed unit disc and equal on the open disc to the Cauchy integral
-`z ↦ (2 π i)⁻¹ ∮_{|w| = 1} φ(w) / (w - z) dw`. Then the Fourier coefficients of
-`θ ↦ G(e^{iθ})` on `[0, 2π]` are those of `θ ↦ φ(e^{iθ})` at the indices `n ≥ 0`, and vanish at
-the indices `n < 0`: on the circle, `G` is the part of `φ` of nonnegative frequency. -/
+/-- *The boundary values of the Cauchy integral.* Let {lean}`φ` be integrable on the unit circle,
+and let {lean}`G` be continuous on the closed unit disc and equal on the open disc to the Cauchy
+integral $`z \mapsto (2 \pi i)^{-1} \oint_{|w| = 1} \varphi(w) / (w - z) \, dw`. Then the Fourier
+coefficients of $`\theta \mapsto G(e^{i\theta})` on $`[0, 2\pi]` are those of
+$`\theta \mapsto \varphi(e^{i\theta})` at the indices $`n \ge 0`, and vanish at the indices
+$`n < 0`: on the circle, {lean}`G` is the part of {lean}`φ` of nonnegative frequency.
+-/
 theorem fourierCoeffOn_circleMap_eq_of_eqOn_two_pi_I_inv_smul_circleIntegral_sub_inv_smul
     [CompleteSpace E] {φ G : ℂ → E} (hφ : CircleIntegrable φ 0 1)
     (hG : ContinuousOn G (closedBall 0 1))
@@ -389,8 +403,8 @@ theorem fourierCoeffOn_circleMap_eq_of_eqOn_two_pi_I_inv_smul_circleIntegral_sub
 
 /-! ### The derivative of the Cauchy integral -/
 
-/-- The kernel `θ ↦ i e^{iθ} / (e^{iθ} - z)` of the Cauchy integral, written in the angle, has
-derivative `z e^{iθ} / (e^{iθ} - z)²`. -/
+/-- The kernel $`\theta \mapsto i e^{i\theta} / (e^{i\theta} - z)` of the Cauchy integral, written
+in the angle, has derivative $`z e^{i\theta} / (e^{i\theta} - z)^2`. -/
 private theorem hasDerivAt_circleMap_mul_I_div_sub {z : ℂ} {θ : ℝ} (hne : circleMap 0 1 θ - z ≠ 0) :
     HasDerivAt (fun θ ↦ circleMap 0 1 θ * I / (circleMap 0 1 θ - z))
       (z * circleMap 0 1 θ / (circleMap 0 1 θ - z) ^ 2) θ := by
@@ -399,11 +413,12 @@ private theorem hasDerivAt_circleMap_mul_I_div_sub {z : ℂ} {θ : ℝ} (hne : c
   field_simp
   linear_combination z * I_sq
 
-/-- **The tangential derivative of the Cauchy integral.** Let `φ` have at every point `w` of the
-unit circle a derivative `v w` along the rotations, that is of `t ↦ φ (e^{it} w)` at `t = 0`, with
-`v` continuous on the circle. Then the tangential derivative `(i z) F'(z)` of the Cauchy integral
-`F z = (2 π i)⁻¹ ∮_{|w| = 1} φ(w) / (w - z) dw` is the Cauchy integral of `v`, at every point `z`
-of the open unit disc. This is an integration by parts along the circle. -/
+/-- *The tangential derivative of the Cauchy integral.* Let {lean}`φ` have at every point $`w` of
+the unit circle a derivative $`v(w)` along the rotations, that is of $`t \mapsto \varphi (e^{it} w)`
+at $`t = 0`, with {lean}`v` continuous on the circle. Then the tangential derivative $`(i z) F'(z)`
+of the Cauchy integral $`F(z) = (2 \pi i)^{-1} \oint_{|w| = 1} \varphi(w) / (w - z) \, dw` is the
+Cauchy integral of {lean}`v`, at every point {lean}`z` of the open unit disc. This is an integration
+by parts along the circle. -/
 theorem I_mul_smul_deriv_two_pi_I_inv_smul_circleIntegral_sub_inv_smul [CompleteSpace E]
     {φ v : ℂ → E}
     (hv : ∀ w ∈ sphere (0 : ℂ) 1, HasDerivAt (fun t : ℝ ↦ φ (exp (I * t) * w)) (v w) 0)
@@ -453,8 +468,8 @@ theorem I_mul_smul_deriv_two_pi_I_inv_smul_circleIntegral_sub_inv_smul [Complete
         refine intervalIntegral.integral_congr fun θ _ ↦ ?_
         rw [smul_smul, div_eq_mul_inv]
 
-/-- Inside the disc, the rotations of a point carry the extension `G` of the Cauchy integral of `φ`
-with derivative the extension `G'` of the Cauchy integral of `v`. -/
+/-- Inside the disc, the rotations of a point carry the extension {lean}`G` of the Cauchy integral
+of {lean}`φ` with derivative the extension {lean}`G'` of the Cauchy integral of {lean}`v`. -/
 private theorem hasDerivAt_comp_exp_I_mul_mul_of_mem_ball [CompleteSpace E] {φ v G G' : ℂ → E}
     (hv : ∀ w ∈ sphere (0 : ℂ) 1, HasDerivAt (fun t : ℝ ↦ φ (exp (I * t) * w)) (v w) 0)
     (hvc : ContinuousOn v (sphere 0 1))
@@ -474,9 +489,10 @@ private theorem hasDerivAt_comp_exp_I_mul_mul_of_mem_ball [CompleteSpace E] {φ 
   · rfl
   · rw [hG'F hξ, I_mul_smul_deriv_two_pi_I_inv_smul_circleIntegral_sub_inv_smul hv hvc hξ]
 
-/-- If `t ↦ G (e^{it} z)` has derivative `G' (e^{it} z)` for every `z` in the open disc, with `G`
-and `G'` continuous on the closed disc, then `G (e^{it} w) - G w = ∫_0^t G' (e^{is} w) ds` also on
-the circle: let the radius `r` of `z = r w` tend to `1`. -/
+/-- If $`t \mapsto G (e^{it} z)` has derivative $`G' (e^{it} z)` for every $`z` in the open disc,
+with {lean}`G` and {lean}`G'` continuous on the closed disc, then
+$`G (e^{it} w) - G w = \int_0^t G' (e^{is} w) ds` also on the circle: let the radius $`r` of
+$`z = r w` tend to $`1`. -/
 private theorem sub_eq_integral_of_mem_sphere [CompleteSpace E] {G G' : ℂ → E}
     (hG : ContinuousOn G (closedBall 0 1)) (hG' : ContinuousOn G' (closedBall 0 1))
     (hderiv : ∀ z ∈ ball (0 : ℂ) 1, ∀ t : ℝ,
@@ -516,12 +532,13 @@ private theorem sub_eq_integral_of_mem_sphere [CompleteSpace E] {G G' : ℂ → 
   have hP1 : P 1 = w := by simp [P]
   simpa only [Ψ, hP1, sub_eq_zero] using h1
 
-/-- **The tangential derivative of the boundary values of the Cauchy integral.** Let `φ` have at
-every point `w` of the unit circle a derivative `v w` along the rotations, that is of
-`t ↦ φ (e^{it} w)` at `t = 0`, with `v` continuous on the circle, and let `G` and `G'` be
-continuous on the closed unit disc and equal on the open disc to the Cauchy integrals of `φ` and of
-`v`. Then at every point `w` of the unit circle, `t ↦ G (e^{it} w)` has derivative `G' w` at
-`t = 0`: the boundary values of `G` have the derivative `G'` along the rotations. -/
+/-- *The tangential derivative of the boundary values of the Cauchy integral.* Let {lean}`φ` have at
+every point {lean}`w` of the unit circle a derivative {lean}`v w` along the rotations, that is of
+$`t \mapsto \varphi (e^{it} w)` at $`t = 0`, with {lean}`v` continuous on the circle, and let
+{lean}`G` and {lean}`G'` be continuous on the closed unit disc and equal on the open disc to the
+Cauchy integrals of {lean}`φ` and of {lean}`v`. Then at every point {lean}`w` of the unit circle,
+$`t \mapsto G (e^{it} w)` has derivative {lean}`G' w` at $`t = 0`: the boundary values of {lean}`G`
+have the derivative {lean}`G'` along the rotations. -/
 theorem hasDerivAt_comp_exp_I_mul_mul_of_eqOn_two_pi_I_inv_smul_circleIntegral_sub_inv_smul
     [CompleteSpace E] {φ v G G' : ℂ → E}
     (hv : ∀ w ∈ sphere (0 : ℂ) 1, HasDerivAt (fun t : ℝ ↦ φ (exp (I * t) * w)) (v w) 0)

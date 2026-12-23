@@ -11,17 +11,19 @@ import TauCeti.Analysis.Calculus.IteratedDeriv.PartialFractions
 import TauCeti.Analysis.Complex.CanonicalFactor
 import TauCeti.Analysis.Meromorphic.Divisor
 
+set_option doc.verso true
+
 /-!
 # Taylor coefficients of a logarithmic derivative
 
 Removing the simple fractions contributed by the zeros in a closed disc leaves a holomorphic
 remainder. Applying Landau's local logarithmic-derivative bound to this remainder and using
-Cauchy's inequality gives a geometric bound `C / t ^ k` on its normalized Taylor coefficients. In
+Cauchy's inequality gives a geometric bound $`C / t^k` on its normalized Taylor coefficients. In
 particular, a relative growth estimate on an outer circle controls the error when replacing the
 Taylor coefficients of a logarithmic derivative by inverse powers of the displacements of its zeros.
 
 The pointwise estimate used here is the finite Blaschke product form of Landau's lemma
-(Montgomery and Vaughan, *Multiplicative Number Theory I*, Lemma 6.3).
+(Montgomery and Vaughan, _Multiplicative Number Theory I_, Lemma 6.3).
 -/
 
 public section
@@ -105,9 +107,10 @@ private theorem norm_iteratedDeriv_logDeriv_sub_finsum_divisor_le
   convert hcauchy using 1
   ring
 
-/-- The reflected Taylor coefficient of `logDeriv f` at `c` differs from the inverse-power sum
-of the displacements of the zeros in the closed disc of radius `r` by a geometrically bounded
-error. The bound is the local Landau estimate at distance `t`, divided by `t ^ k`. -/
+/-- The reflected Taylor coefficient of {lean}`logDeriv f` at {lean}`c` differs from the
+inverse-power sum of the displacements of the zeros in the closed disc of radius {lean}`r` by a
+geometrically bounded error. The bound is the local Landau estimate at distance {lean}`t`, divided
+by $`t^k`. -/
 theorem norm_neg_one_pow_mul_iteratedDeriv_logDeriv_div_factorial_sub_finsum_divisor_le
     (hf : AnalyticOnNhd ℂ f (closedBall c R)) (hf₀ : f c ≠ 0)
     (ht : 0 < t) (htr : t < r) (hrR : r < R)

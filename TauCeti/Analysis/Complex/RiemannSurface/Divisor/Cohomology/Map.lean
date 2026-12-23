@@ -8,33 +8,47 @@ module
 public import TauCeti.Analysis.Complex.RiemannSurface.Divisor.Cohomology.Basic
 public import TauCeti.Analysis.Complex.RiemannSurface.Divisor.LinearEquivalence
 import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Linear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomology maps of divisor inclusions
 
-For divisors `D ≤ E` on a complex curve, the sheaf inclusion `O(D) → O(E)` induces maps
-`Hⁿ(O(D)) → Hⁿ(O(E))` on cover-colimit Čech cohomology. These maps are functorial in the
-inclusion, and the point-twist cohomology map is the case `E = D + x`.
+For divisors $`D \le E` on a complex curve, the sheaf inclusion $`O(D) \to O(E)` induces maps
+$`H^n(O(D)) \to H^n(O(E))` on cover-colimit Čech cohomology. These maps are functorial in the
+inclusion, and the point-twist cohomology map is the case $`E = D + x`.
 
 On a compact Hausdorff complex curve the map on first cohomology is surjective for every
-inclusion `D ≤ E`. This follows by adding the points of `E - D` one at a time, since each
-point twist is surjective on `H¹` (the point skyscraper has no first Čech cohomology).
-Consequently `dim H¹(O(E)) ≤ dim H¹(O(D))`.
+inclusion $`D \le E`. This follows by adding the points of $`E - D` one at a time, since each
+point twist is surjective on $`H^1` (the point skyscraper has no first Čech cohomology).
+Consequently $`\dim H^1(O(E)) \le \dim H^1(O(D))`.
 
 ## Main definitions and results
 
-* `divisorCechCohomologyMapOfLE`: the map `Hⁿ(O(D)) → Hⁿ(O(E))` induced by `D ≤ E`.
-* `divisorCechCohomologyMapOfLE_refl`, `divisorCechCohomologyMapOfLE_comp`: functoriality.
-* `pointTwistCohomologyMap_eq_divisorCechCohomologyMapOfLE`: the point twist is a special case.
-* `divisorCechCohomologyMapOfLE_one_surjective`: surjectivity on `H¹`.
-* `finrank_divisorCechCohomology_one_le_of_le`: `h¹` is antitone in the divisor.
-* `divisorCechCohomologyMeromorphicMul`: the map `Hⁿ(O(D)) → Hⁿ(O(E))` induced by multiplication
-  by a meromorphic function, with `divisorCechCohomologyMeromorphicMul_add`, `_sub`,
-  `_algebraMap`, `_comp`, `_one`, and its compatibility with the inclusion maps.
+* {forward (full := TauCeti.RiemannSurface.divisorCechCohomologyMapOfLE)}`divisorCechCohomologyMapOfLE`:
+  the map $`H^n(O(D)) \to H^n(O(E))` induced by $`D \le E`.
+* {forward (full := TauCeti.RiemannSurface.divisorCechCohomologyMapOfLE_refl)}`divisorCechCohomologyMapOfLE_refl`,
+  {forward (full := TauCeti.RiemannSurface.divisorCechCohomologyMapOfLE_comp)}`divisorCechCohomologyMapOfLE_comp`:
+  functoriality.
+* {forward (full := TauCeti.RiemannSurface.pointTwistCohomologyMap_eq_divisorCechCohomologyMapOfLE)}`pointTwistCohomologyMap_eq_divisorCechCohomologyMapOfLE`:
+  the point twist is a special case.
+* {forward (full := TauCeti.RiemannSurface.divisorCechCohomologyMapOfLE_one_surjective)}`divisorCechCohomologyMapOfLE_one_surjective`:
+  surjectivity on $`H^1`.
+* {forward (full := TauCeti.RiemannSurface.finrank_divisorCechCohomology_one_le_of_le)}`finrank_divisorCechCohomology_one_le_of_le`:
+  $`h^1` is antitone in the divisor.
+* {forward (full := TauCeti.RiemannSurface.divisorCechCohomologyMeromorphicMul)}`divisorCechCohomologyMeromorphicMul`:
+  the map $`H^n(O(D)) \to H^n(O(E))` induced by multiplication by a meromorphic function, with
+  {forward (full := TauCeti.RiemannSurface.divisorCechCohomologyMeromorphicMul_add)}`divisorCechCohomologyMeromorphicMul_add`,
+  {forward (full := TauCeti.RiemannSurface.divisorCechCohomologyMeromorphicMul_sub)}`divisorCechCohomologyMeromorphicMul_sub`,
+  {forward (full := TauCeti.RiemannSurface.divisorCechCohomologyMeromorphicMul_algebraMap)}`divisorCechCohomologyMeromorphicMul_algebraMap`,
+  {forward (full := TauCeti.RiemannSurface.divisorCechCohomologyMeromorphicMul_comp)}`divisorCechCohomologyMeromorphicMul_comp`,
+  {forward (full := TauCeti.RiemannSurface.divisorCechCohomologyMeromorphicMul_one)}`divisorCechCohomologyMeromorphicMul_one`,
+  and its compatibility with the inclusion maps.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, GTM 81, §16 and the proof of Theorem 17.6.
+* O. Forster, _Lectures on Riemann Surfaces_, GTM 81, §16 and the proof of Theorem 17.6.
 -/
 
 public noncomputable section
@@ -47,8 +61,8 @@ namespace TauCeti.RiemannSurface
 
 variable {X : Type} [TopologicalSpace X] [ChartedSpace ℂ X]
 
-/-- The map `Hⁿ(O(D)) → Hⁿ(O(E))` on cover-colimit Čech cohomology induced by the divisor
-inclusion `O(D) → O(E)` for `D ≤ E`. -/
+/-- The map $`H^n(O(D)) \to H^n(O(E))` on cover-colimit Čech cohomology induced by the divisor
+inclusion $`O(D) \to O(E)` for $`D \le E`. -/
 def divisorCechCohomologyMapOfLE {D E : WeilDivisor X} (h : D ≤ E) (n : ℕ) :
     divisorCechCohomology D n →ₗ[ℂ] divisorCechCohomology E n :=
   ((cechCohomology (TopCat.of X) (ModuleCat.{0} ℂ) n).map (divisorSheafMapOfLE h).hom).hom
@@ -60,7 +74,7 @@ theorem divisorCechCohomologyMapOfLE_def {D E : WeilDivisor X} (h : D ≤ E) (n 
       ((cechCohomology (TopCat.of X) (ModuleCat.{0} ℂ) n).map
         (divisorSheafMapOfLE h).hom).hom := (rfl)
 
-/-- The cohomology map of the identity inclusion `D ≤ D` is the identity. -/
+/-- The cohomology map of the identity inclusion $`D \le D` is the identity. -/
 @[simp]
 theorem divisorCechCohomologyMapOfLE_refl (D : WeilDivisor X) (n : ℕ) :
     divisorCechCohomologyMapOfLE (le_refl D) n = LinearMap.id := by
@@ -78,7 +92,7 @@ theorem divisorCechCohomologyMapOfLE_comp {D E F : WeilDivisor X} (hDE : D ≤ E
   exact (congrArg ModuleCat.Hom.hom
     ((cechCohomology (TopCat.of X) (ModuleCat.{0} ℂ) n).map_comp _ _)).symm
 
-/-- Pointwise form of `divisorCechCohomologyMapOfLE_comp`. -/
+/-- Pointwise form of {name}`divisorCechCohomologyMapOfLE_comp`. -/
 @[simp]
 theorem divisorCechCohomologyMapOfLE_comp_apply {D E F : WeilDivisor X} (hDE : D ≤ E)
     (hEF : E ≤ F) (n : ℕ) (c : divisorCechCohomology D n) :
@@ -86,7 +100,7 @@ theorem divisorCechCohomologyMapOfLE_comp_apply {D E F : WeilDivisor X} (hDE : D
       divisorCechCohomologyMapOfLE (hDE.trans hEF) n c := by
   rw [← divisorCechCohomologyMapOfLE_comp hDE hEF n, LinearMap.comp_apply]
 
-/-- The point-twist cohomology map is the cohomology map of the inclusion `D ≤ D + x`. -/
+/-- The point-twist cohomology map is the cohomology map of the inclusion $`D \le D + x`. -/
 theorem pointTwistCohomologyMap_eq_divisorCechCohomologyMapOfLE (D : WeilDivisor X) (x : X)
     (n : ℕ) :
     pointTwistCohomologyMap D x n =
@@ -97,8 +111,9 @@ section Multiplication
 
 variable [IsManifold 𝓘(ℂ) 1 X] [ConnectedSpace X]
 
-/-- The map `Hⁿ(O(D)) → Hⁿ(O(E))` on cover-colimit Čech cohomology induced by multiplication by a
-meromorphic function `g` whose order is at least `D - E` (`divisorSheafMeromorphicMul`). -/
+/-- The map $`H^n(O(D)) \to H^n(O(E))` on cover-colimit Čech cohomology induced by multiplication by
+a meromorphic function {lean}`g` whose order is at least $`D - E`
+({name}`divisorSheafMeromorphicMul`). -/
 def divisorCechCohomologyMeromorphicMul {D E : WeilDivisor X} (g : MeromorphicFunction X)
     (hg : ∀ x, ((D x - E x : ℤ) : WithTop ℤ) ≤ MeromorphicFunction.order x g) (n : ℕ) :
     divisorCechCohomology D n →ₗ[ℂ] divisorCechCohomology E n :=
@@ -112,8 +127,8 @@ theorem divisorCechCohomologyMeromorphicMul_def {D E : WeilDivisor X} (g : Merom
       ((cechCohomology (TopCat.of X) (ModuleCat.{0} ℂ) n).map
         (divisorSheafMeromorphicMul g hg).hom).hom := (rfl)
 
-/-- Multiplication by `g₁ - g₂` on cohomology is the difference of the multiplications by `g₁` and
-by `g₂`. -/
+/-- Multiplication by $`g_1 - g_2` on cohomology is the difference of the multiplications by
+{lean}`g₁` and by {lean}`g₂`. -/
 theorem divisorCechCohomologyMeromorphicMul_sub {D E : WeilDivisor X}
     (g₁ g₂ : MeromorphicFunction X)
     (hg₁ : ∀ x, ((D x - E x : ℤ) : WithTop ℤ) ≤ MeromorphicFunction.order x g₁)
@@ -131,8 +146,8 @@ theorem divisorCechCohomologyMeromorphicMul_sub {D E : WeilDivisor X}
     Functor.map_sub,
     ModuleCat.hom_sub]
 
-/-- Multiplication by `g₁ + g₂` on cohomology is the sum of the multiplications by `g₁` and by
-`g₂`. -/
+/-- Multiplication by $`g_1 + g_2` on cohomology is the sum of the multiplications by {lean}`g₁` and
+by {lean}`g₂`. -/
 theorem divisorCechCohomologyMeromorphicMul_add {D E : WeilDivisor X}
     (g₁ g₂ : MeromorphicFunction X)
     (hg₁ : ∀ x, ((D x - E x : ℤ) : WithTop ℤ) ≤ MeromorphicFunction.order x g₁)
@@ -149,8 +164,8 @@ theorem divisorCechCohomologyMeromorphicMul_add {D E : WeilDivisor X}
     divisorCechCohomologyMeromorphicMul_def, divisorSheafMeromorphicMul_add g₁ g₂ hg₁ hg₂, hadd,
     Functor.map_add, ModuleCat.hom_add]
 
-/-- **Constant multipliers on cohomology.** For `D ≤ E`, multiplication by a constant `c` is `c`
-times the inclusion map `Hⁿ(O(D)) → Hⁿ(O(E))`. -/
+/-- *Constant multipliers on cohomology.* For $`D \le E`, multiplication by a constant {lean}`c` is
+{lean}`c` times the inclusion map $`H^n(O(D)) \to H^n(O(E))`. -/
 theorem divisorCechCohomologyMeromorphicMul_algebraMap {D E : WeilDivisor X} (hDE : D ≤ E)
     (c : ℂ) (n : ℕ) :
     divisorCechCohomologyMeromorphicMul (algebraMap ℂ (MeromorphicFunction X) c)
@@ -158,8 +173,8 @@ theorem divisorCechCohomologyMeromorphicMul_algebraMap {D E : WeilDivisor X} (hD
   rw [divisorCechCohomologyMeromorphicMul_def, divisorSheafMeromorphicMul_algebraMap_hom,
     Functor.map_smul, ModuleCat.hom_smul, divisorCechCohomologyMapOfLE_def]
 
-/-- **Composition on cohomology.** Multiplying by `g₁` and then by `g₂` on cohomology is
-multiplication by `g₁ g₂`. -/
+/-- *Composition on cohomology.* Multiplying by {lean}`g₁` and then by {lean}`g₂` on cohomology is
+multiplication by $`g_1 g_2`. -/
 @[simp]
 theorem divisorCechCohomologyMeromorphicMul_comp {D E F : WeilDivisor X}
     (g₁ g₂ : MeromorphicFunction X)
@@ -172,7 +187,7 @@ theorem divisorCechCohomologyMeromorphicMul_comp {D E F : WeilDivisor X}
     divisorCechCohomologyMeromorphicMul_def, ← ModuleCat.hom_comp, ← Functor.map_comp,
     ← ObjectProperty.FullSubcategory.comp_hom, divisorSheafMeromorphicMul_comp]
 
-/-- Pointwise form of `divisorCechCohomologyMeromorphicMul_comp`. -/
+/-- Pointwise form of {name}`divisorCechCohomologyMeromorphicMul_comp`. -/
 @[simp]
 theorem divisorCechCohomologyMeromorphicMul_comp_apply {D E F : WeilDivisor X}
     (g₁ g₂ : MeromorphicFunction X)
@@ -184,7 +199,7 @@ theorem divisorCechCohomologyMeromorphicMul_comp_apply {D E F : WeilDivisor X}
         (fun x ↦ sub_le_order_mul (hg₁ x) (hg₂ x)) n c := by
   rw [← divisorCechCohomologyMeromorphicMul_comp g₁ g₂ hg₁ hg₂ n, LinearMap.comp_apply]
 
-/-- Multiplication by `g` on cohomology commutes with the inclusion maps in the source. -/
+/-- Multiplication by {lean}`g` on cohomology commutes with the inclusion maps in the source. -/
 @[simp]
 theorem divisorCechCohomologyMeromorphicMul_comp_divisorCechCohomologyMapOfLE
     {D D' E : WeilDivisor X} (hDD' : D ≤ D') (g : MeromorphicFunction X)
@@ -196,7 +211,8 @@ theorem divisorCechCohomologyMeromorphicMul_comp_divisorCechCohomologyMapOfLE
     divisorCechCohomologyMapOfLE_def, ← ModuleCat.hom_comp, ← Functor.map_comp,
     ← ObjectProperty.FullSubcategory.comp_hom, divisorSheafMapOfLE_comp_divisorSheafMeromorphicMul]
 
-/-- Pointwise form of `divisorCechCohomologyMeromorphicMul_comp_divisorCechCohomologyMapOfLE`. -/
+/-- Pointwise form of {name}`divisorCechCohomologyMeromorphicMul_comp_divisorCechCohomologyMapOfLE`.
+-/
 @[simp]
 theorem divisorCechCohomologyMeromorphicMul_divisorCechCohomologyMapOfLE_apply
     {D D' E : WeilDivisor X} (hDD' : D ≤ D') (g : MeromorphicFunction X)
@@ -208,7 +224,7 @@ theorem divisorCechCohomologyMeromorphicMul_divisorCechCohomologyMapOfLE_apply
   rw [← divisorCechCohomologyMeromorphicMul_comp_divisorCechCohomologyMapOfLE hDD' g hg n,
     LinearMap.comp_apply]
 
-/-- Multiplication by `g` on cohomology commutes with the inclusion maps in the target. -/
+/-- Multiplication by {lean}`g` on cohomology commutes with the inclusion maps in the target. -/
 @[simp]
 theorem divisorCechCohomologyMapOfLE_comp_divisorCechCohomologyMeromorphicMul
     {D E E' : WeilDivisor X} (g : MeromorphicFunction X)
@@ -221,7 +237,8 @@ theorem divisorCechCohomologyMapOfLE_comp_divisorCechCohomologyMeromorphicMul
     divisorCechCohomologyMapOfLE_def, ← ModuleCat.hom_comp, ← Functor.map_comp,
     ← ObjectProperty.FullSubcategory.comp_hom, divisorSheafMeromorphicMul_comp_divisorSheafMapOfLE]
 
-/-- Pointwise form of `divisorCechCohomologyMapOfLE_comp_divisorCechCohomologyMeromorphicMul`. -/
+/-- Pointwise form of {name}`divisorCechCohomologyMapOfLE_comp_divisorCechCohomologyMeromorphicMul`.
+-/
 @[simp]
 theorem divisorCechCohomologyMapOfLE_divisorCechCohomologyMeromorphicMul_apply
     {D E E' : WeilDivisor X} (g : MeromorphicFunction X)
@@ -233,7 +250,7 @@ theorem divisorCechCohomologyMapOfLE_divisorCechCohomologyMeromorphicMul_apply
   rw [← divisorCechCohomologyMapOfLE_comp_divisorCechCohomologyMeromorphicMul g hg hEE' n,
     LinearMap.comp_apply]
 
-/-- For `D ≤ E`, multiplication by `1` on cohomology is the inclusion map. -/
+/-- For $`D \le E`, multiplication by $`1` on cohomology is the inclusion map. -/
 @[simp]
 theorem divisorCechCohomologyMeromorphicMul_one {D E : WeilDivisor X} (hDE : D ≤ E) (n : ℕ) :
     divisorCechCohomologyMeromorphicMul 1
@@ -247,8 +264,8 @@ end Multiplication
 
 variable [IsManifold 𝓘(ℂ) 1 X] [CompactSpace X] [T2Space X]
 
-/-- The surjectivity on `H¹` for `D ≤ E`, by induction on the degree of the effective divisor
-`E - D`: remove one point of `E - D` at a time, starting from `D`. -/
+/-- The surjectivity on $`H^1` for $`D \le E`, by induction on the degree of the effective divisor
+$`E - D`: remove one point of $`E - D` at a time, starting from {lean}`D`. -/
 private theorem divisorCechCohomologyMapOfLE_one_surjective_aux (E : WeilDivisor X) :
     ∀ (k : ℕ) (D : WeilDivisor X) (h : D ≤ E), WeilDivisor.degree (E - D) = k →
       Function.Surjective (divisorCechCohomologyMapOfLE h 1) := by
@@ -280,15 +297,15 @@ private theorem divisorCechCohomologyMapOfLE_one_surjective_aux (E : WeilDivisor
       rw [← pointTwistCohomologyMap_eq_divisorCechCohomologyMapOfLE]
       exact pointTwistCohomologyMap_one_surjective D x)
 
-/-- On a compact Hausdorff complex curve, the map `H¹(O(D)) → H¹(O(E))` induced by `D ≤ E` is
-surjective. Each point twist is surjective on `H¹`, and `O(E)` is reached from `O(D)` by
+/-- On a compact Hausdorff complex curve, the map $`H^1(O(D)) \to H^1(O(E))` induced by $`D \le E`
+is surjective. Each point twist is surjective on $`H^1`, and $`O(E)` is reached from $`O(D)` by
 finitely many point twists. -/
 theorem divisorCechCohomologyMapOfLE_one_surjective {D E : WeilDivisor X} (h : D ≤ E) :
     Function.Surjective (divisorCechCohomologyMapOfLE h 1) :=
   divisorCechCohomologyMapOfLE_one_surjective_aux E _ D h
     (Int.toNat_of_nonneg (WeilDivisor.degree_nonneg (sub_nonneg.mpr h))).symm
 
-/-- On a compact Hausdorff complex curve, `h¹(O(E)) ≤ h¹(O(D))` for `D ≤ E`. -/
+/-- On a compact Hausdorff complex curve, $`h^1(O(E)) \le h^1(O(D))` for $`D \le E`. -/
 theorem finrank_divisorCechCohomology_one_le_of_le {D E : WeilDivisor X} (h : D ≤ E) :
     Module.finrank ℂ (divisorCechCohomology E 1) ≤ Module.finrank ℂ (divisorCechCohomology D 1) :=
   LinearMap.finrank_le_finrank_of_surjective (divisorCechCohomologyMapOfLE_one_surjective h)

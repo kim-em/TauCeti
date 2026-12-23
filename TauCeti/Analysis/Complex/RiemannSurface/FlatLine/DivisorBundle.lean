@@ -13,85 +13,97 @@ import TauCeti.Algebra.Module.Submodule.OrbitRelQuotient
 import TauCeti.Geometry.Manifold.Quotient.Descent
 import TauCeti.GroupTheory.GroupAction.Free
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Elementary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The divisor bundle of a flat line over a complex torus
 
-Let `L ⊆ ℂ` be a lattice and `ψ : L → S¹` a unitary character, and let `N = TauCeti.FlatLine ψ`
-be the flat line of holonomy `ψ` over the torus `ℂ / L`: the orbit space of `ℂ × ℂ` under
-`ω +ᵥ (z, v) = (z + ω, ψ ω v)`. Its power `Nʲ` is the flat line of the character `ψ ^ j`.
+Let $`L \subseteq \mathbb{C}` be a lattice and $`\psi : L \to S^1` a unitary character, and let
+{forward_lean}`N = TauCeti.FlatLine ψ` be the flat line of holonomy $`\psi` over the torus
+$`\mathbb{C} / L`: the orbit space of $`\mathbb{C} \times \mathbb{C}` under
+$`\omega +_v (z, v) = (z + \omega, \psi(\omega) v)`. Its power $`N^j` is the flat line of the
+character $`\psi^j`.
 
 This file constructs two spaces over the torus and identifies them.
 
-**Fibrewise divisors.** The *relative symmetric power* `TauCeti.FlatLineSym ψ m` is the space of
-effective divisors of degree `m` in the fibres of `N`: the orbit space of `ℂ × Sym ℂ m` under
-`ω +ᵥ (z, D) = (z + ω, ψ ω • D)`, where `ψ ω • D` multiplies every point of the unordered tuple
-`D` by `ψ ω`. A point `[(z, D)]` is the divisor of the fibre of `N` over `[z]` whose points have
-fibre coordinates `D`. This is the space in which a degree-`m` vortex in the fibres of `N`
-records its zeros.
+*Fibrewise divisors.* The _relative symmetric power_ {forward_lean}`TauCeti.FlatLineSym ψ m` is the
+space of effective divisors of degree $`m` in the fibres of $`N`: the orbit space of
+$`\mathbb{C} \times \operatorname{Sym} \mathbb{C} m` under
+$`\omega +_v (z, D) = (z + \omega, \psi(\omega) \cdot D)`, where $`\psi \omega \cdot D` multiplies
+every point of the unordered tuple $`D` by $`\psi \omega`. A point $`[(z, D)]` is the divisor of the
+fibre of $`N` over $`[z]` whose points have fibre coordinates $`D`. This is the space in which a
+degree-$`m` vortex in the fibres of $`N` records its zeros.
 
-**The divisor bundle.** The *divisor bundle* `TauCeti.DivisorBundle ψ m` is
-`N ⊕ N² ⊕ ⋯ ⊕ Nᵐ`: the orbit space of `ℂ × (Fin m → ℂ)` under
-`ω +ᵥ (z, c) = (z + ω, (ψ ω ^ (j + 1) c j)_j)`, whose `j`-th coordinate is a point of
-`N^(j + 1)`. It is a complex manifold of dimension `m + 1`, like `N` itself
-(`AddAction.instIsManifoldQuotient`); its projection to the torus
-(`TauCeti.DivisorBundle.proj`) and its components `DivisorBundle ψ m → FlatLine (ψ ^ (j + 1))`
-(`TauCeti.DivisorBundle.component`) are holomorphic, and a point is determined by its base point
-and its components (`TauCeti.DivisorBundle.ext_iff`), any compatible family of which occurs
-(`TauCeti.DivisorBundle.exists_proj_eq_and_forall_component_eq`). So, as a set, it is the fibre
-product over the torus of the flat lines `N^(j + 1)`, `j < m`.
+*The divisor bundle.* The _divisor bundle_ {forward_lean}`TauCeti.DivisorBundle ψ m` is
+$`N \oplus N^2 \oplus \cdots \oplus N^m`: the orbit space of {forward_lean}`ℂ × (Fin m → ℂ)` under
+$`\omega +_v (z, c) = (z + \omega, (\psi(\omega)^{j + 1} c(j))_j)`, whose $`j`-th coordinate is a
+point of $`N^{j + 1}`. It is a complex manifold of dimension $`m + 1`, like $`N` itself
+({name}`AddAction.instIsManifoldQuotient`); its projection to the torus
+({forward}`TauCeti.DivisorBundle.proj`) and its components
+{forward_lean (ns := TauCeti.DivisorBundleLattice)}`DivisorBundle ψ m → FlatLine (ψ ^ (j + 1))`
+({forward}`TauCeti.DivisorBundle.component`) are holomorphic, and a point is determined by its base
+point and its components ({forward}`TauCeti.DivisorBundle.ext_iff`), any compatible family of which
+occurs ({forward}`TauCeti.DivisorBundle.exists_proj_eq_and_forall_component_eq`). So, as a set, it
+is the fibre product over the torus of the flat lines $`N^{j + 1}`, $`j < m`.
 
-**Coefficients of divisors.** Multiplying the points of `D` by `a` multiplies its `k`-th
-elementary symmetric function `e_k(D)` by `aᵏ`, so `[(z, D)] ↦ [(z, (e_(j + 1)(D))_j)]` is well
+*Coefficients of divisors.* Multiplying the points of $`D` by $`a` multiplies its $`k`-th elementary
+symmetric function $`e_k(D)` by $`a^k`, so $`[(z, D)] \mapsto [(z, (e_{j + 1}(D))_j)]` is well
 defined, and its inverse takes the unordered tuple with prescribed elementary symmetric functions
-(`Sym.ofEsymm`), which depends continuously on them because the roots of a monic polynomial depend
-continuously on its coefficients. This gives a homeomorphism over the torus
-(`TauCeti.FlatLineSym.divisorBundleHomeomorph`, `TauCeti.FlatLineSym.proj_divisorBundleHomeomorph`)
+({name}`Sym.ofEsymm`), which depends continuously on them because the roots of a monic polynomial
+depend continuously on its coefficients. This gives a homeomorphism over the torus
+({forward}`TauCeti.FlatLineSym.divisorBundleHomeomorph`,
+{forward}`TauCeti.FlatLineSym.proj_divisorBundleHomeomorph`)
 
-`FlatLineSym ψ m ≃ₜ DivisorBundle ψ m`,
+{forward_lean (ns := TauCeti.DivisorBundleLattice)}`FlatLineSym ψ m ≃ₜ DivisorBundle ψ m`,
 
-under which the `(j + 1)`-th elementary symmetric function of a fibre divisor is its component in
-`N^(j + 1)` (`TauCeti.FlatLineSym.divisorBundleHomeomorph_mk`), and the zero section of `N` taken
-with multiplicity `m` is the zero section of the divisor bundle
-(`TauCeti.FlatLineSym.divisorBundleHomeomorph_mk_replicate_zero`). Collisions of points are
+under which the $`(j + 1)`-th elementary symmetric function of a fibre divisor is its component in
+$`N^{j + 1}` ({forward}`TauCeti.FlatLineSym.divisorBundleHomeomorph_mk`), and the zero section of
+$`N` taken with multiplicity $`m` is the zero section of the divisor bundle
+({forward}`TauCeti.FlatLineSym.divisorBundleHomeomorph_mk_replicate_zero`). Collisions of points are
 included: the divisor bundle is a manifold also along the divisors with repeated points, where the
 relative symmetric power has no evident chart.
 
-This is the model of the space of fibrewise divisors in the normal bundle of a square-zero torus
-in Taubes's construction of Seiberg–Witten solutions from a torus taken with multiplicity `m`: the
+This is the model of the space of fibrewise divisors in the normal bundle of a square-zero torus in
+Taubes's construction of Seiberg–Witten solutions from a torus taken with multiplicity $`m`: the
 zeros of the vortices in the fibres of the normal line form a section of the relative symmetric
 power, that is, of the divisor bundle, and the deformations of such a section are governed by the
-Cauchy–Riemann operators `∂bar + j c` of the flat lines `Nʲ` (`TauCeti.torusDivisorOperator`).
+Cauchy–Riemann operators $`\bar\partial + j c` of the flat lines $`N^j`
+({name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Torus.DivisorBundle")}`TauCeti.torusDivisorOperator`).
 
 ## Main definitions
 
-* `TauCeti.DivisorBundle ψ m`: the divisor bundle `N ⊕ N² ⊕ ⋯ ⊕ Nᵐ` of the flat line.
-* `TauCeti.DivisorBundle.proj`, `TauCeti.DivisorBundle.component`: its projection to the torus and
-  its components in the flat lines `N^(j + 1)`.
-* `TauCeti.FlatLineSym ψ m`: the relative `m`-th symmetric power of the flat line, the fibrewise
-  effective divisors of degree `m`.
-* `TauCeti.FlatLineSym.divisorBundleHomeomorph`: the homeomorphism `FlatLineSym ψ m ≃ₜ
-  DivisorBundle ψ m` given by the elementary symmetric functions of the fibre divisors.
+* {forward_lean}`TauCeti.DivisorBundle ψ m`: the divisor bundle
+  $`N \oplus N^2 \oplus \cdots \oplus N^m` of the flat line.
+* {forward}`TauCeti.DivisorBundle.proj`, {forward}`TauCeti.DivisorBundle.component`: its projection
+  to the torus and its components in the flat lines $`N^{j + 1}`.
+* {forward_lean}`TauCeti.FlatLineSym ψ m`: the relative $`m`-th symmetric power of the flat line,
+  the fibrewise effective divisors of degree $`m`.
+* {forward}`TauCeti.FlatLineSym.divisorBundleHomeomorph`: the homeomorphism
+  {forward_lean (ns := TauCeti.DivisorBundleLattice)}`FlatLineSym ψ m ≃ₜ DivisorBundle ψ m` given by
+  the elementary symmetric functions of the fibre divisors.
 
 ## Main results
 
-* `TauCeti.DivisorBundle.contMDiff_proj`, `TauCeti.DivisorBundle.contMDiff_component`: the
-  projection and the components are holomorphic.
-* `TauCeti.DivisorBundle.ext_iff`,
-  `TauCeti.DivisorBundle.exists_proj_eq_and_forall_component_eq`: a point of the divisor bundle is
-  determined by, and can be built from, a compatible family of components, so as a set it is the
-  fibre product of the lines `N^(j + 1)` over the torus.
-* `TauCeti.FlatLineSym.proj_divisorBundleHomeomorph`,
-  `TauCeti.FlatLineSym.divisorBundleHomeomorph_mk`: the homeomorphism lies over the torus and its
-  components are the elementary symmetric functions.
+* {forward}`TauCeti.DivisorBundle.contMDiff_proj`,
+  {forward}`TauCeti.DivisorBundle.contMDiff_component`: the projection and the components are
+  holomorphic.
+* {forward}`TauCeti.DivisorBundle.ext_iff`,
+  {forward}`TauCeti.DivisorBundle.exists_proj_eq_and_forall_component_eq`: a point of the divisor
+  bundle is determined by, and can be built from, a compatible family of components, so as a set it
+  is the fibre product of the lines $`N^{j + 1}` over the torus.
+* {forward}`TauCeti.FlatLineSym.proj_divisorBundleHomeomorph`,
+  {forward}`TauCeti.FlatLineSym.divisorBundleHomeomorph_mk`: the homeomorphism lies over the torus
+  and its components are the elementary symmetric functions.
 
 ## References
 
-* C. H. Taubes, *GR = SW: counting curves and connections*, J. Differential Geom. **52** (1999),
+* C. H. Taubes, _GR = SW: counting curves and connections_, J. Differential Geom. *52* (1999),
   453–609.
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
-  **44** (1996), 818–893.
-* Christina Birkenhake and Herbert Lange, *Complex Abelian Varieties*, second edition,
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
+  *44* (1996), 818–893.
+* Christina Birkenhake and Herbert Lange, _Complex Abelian Varieties_, second edition,
   Grundlehren der mathematischen Wissenschaften 302, Springer, 2004, Chapter 2 (flat line bundles
   on complex tori).
 -/
@@ -109,16 +121,17 @@ variable {L : Submodule ℤ ℂ} (ψ : AddChar L Circle) (m : ℕ)
 
 /-! ### The divisor bundle -/
 
-/-- The lattice `L`, acting on `ℂ × (Fin m → ℂ)` through the powers of the unitary character `ψ`
-by `ω +ᵥ (z, c) = (z + ω, (ψ ω ^ (j + 1) c j)_j)`. The orbit space of this action is the divisor
-bundle `N ⊕ N² ⊕ ⋯ ⊕ Nᵐ` of the flat line `N` of holonomy `ψ` (`TauCeti.DivisorBundle`). -/
+/-- The lattice {lean}`L`, acting on {forward_lean}`ℂ × (Fin m → ℂ)` through the powers of the
+unitary character $`\psi` by $`\omega +_v (z, c) = (z + \omega, (\psi(\omega)^{j + 1} c(j))_j)`. The
+orbit space of this action is the divisor bundle $`N \oplus N^2 \oplus \cdots \oplus N^m` of the
+flat line $`N` of holonomy $`\psi` ({forward}`TauCeti.DivisorBundle`). -/
 def DivisorBundleLattice (_ψ : AddChar L Circle) (_m : ℕ) : Type := L
 
 namespace DivisorBundleLattice
 
 instance : AddCommGroup (DivisorBundleLattice ψ m) := inferInstanceAs (AddCommGroup L)
 
-/-- The lattice vector underlying an element of `DivisorBundleLattice ψ m`. -/
+/-- The lattice vector underlying an element of {lean}`DivisorBundleLattice ψ m`. -/
 def toLattice : DivisorBundleLattice ψ m ≃+ L := AddEquiv.refl _
 
 instance : AddAction (DivisorBundleLattice ψ m) (ℂ × (Fin m → ℂ)) where
@@ -139,15 +152,16 @@ instance : AddAction (DivisorBundleLattice ψ m) (ℂ × (Fin m → ℂ)) where
     simp only [map_add, Submodule.coe_add, AddChar.map_add_eq_mul, Circle.coe_mul, mul_pow]
     exact Prod.ext (by ring) (funext fun _ ↦ by ring)
 
-/-- The lattice vector `ω` acts by `(z, c) ↦ (z + ω, (ψ ω ^ (j + 1) c j)_j)`. -/
+/-- The lattice vector {lean}`ω` acts by
+$`(z, c) \mapsto (z + \omega, (\psi \omega^{j + 1} c j)_j)`. -/
 @[simp]
 theorem vadd_def (ω : DivisorBundleLattice ψ m) (p : ℂ × (Fin m → ℂ)) :
     ω +ᵥ p = (p.1 + (toLattice ψ m ω : ℂ),
       fun j : Fin m ↦ (ψ (toLattice ψ m ω) : ℂ) ^ ((j : ℕ) + 1) * p.2 j) :=
   (rfl)
 
-/-- The first projection `(z, c) ↦ z`, equivariant from the action of `DivisorBundleLattice ψ m`
-to the translation action of `L` on `ℂ`. -/
+/-- The first projection $`(z, c) \mapsto z`, equivariant from the action of
+{lean}`DivisorBundleLattice ψ m` to the translation action of {lean}`L` on $`\mathbb{C}`. -/
 def fstHom : ℂ × (Fin m → ℂ) →ₑ[toLattice ψ m] ℂ where
   toFun := Prod.fst
   map_vadd' ω p := by simp [Submodule.vadd_def, add_comm]
@@ -156,7 +170,8 @@ def fstHom : ℂ × (Fin m → ℂ) →ₑ[toLattice ψ m] ℂ where
 theorem fstHom_apply (p : ℂ × (Fin m → ℂ)) : fstHom ψ m p = p.1 :=
   (rfl)
 
-/-- The action is free: already its first coordinate, a translation by `ω`, determines `ω`. -/
+/-- The action is free: already its first coordinate, a translation by $`\omega`, determines
+$`\omega`. -/
 instance : IsCancelVAdd (DivisorBundleLattice ψ m) (ℂ × (Fin m → ℂ)) :=
   (fstHom ψ m).isCancelVAdd (toLattice ψ m).injective
 
@@ -182,29 +197,31 @@ instance (n : WithTop ℕ∞) :
       (ℂ × (Fin m → ℂ))).restrictScalars ℝ
 
 /-- The action is properly discontinuous because its first coordinate is the translation action
-of the discrete lattice `L` on `ℂ`. -/
+of the discrete lattice {lean}`L` on $`\mathbb{C}`. -/
 instance [DiscreteTopology L] :
     ProperlyDiscontinuousVAdd (DivisorBundleLattice ψ m) (ℂ × (Fin m → ℂ)) :=
   (fstHom ψ m).properlyDiscontinuousVAdd (toLattice ψ m).injective continuous_fst
 
 end DivisorBundleLattice
 
-/-- The **divisor bundle** `N ⊕ N² ⊕ ⋯ ⊕ Nᵐ` of the flat line `N` of holonomy `ψ` over the
-complex torus `ℂ / L`: the orbit space of `ℂ × (Fin m → ℂ)` under
-`ω +ᵥ (z, c) = (z + ω, (ψ ω ^ (j + 1) c j)_j)`, whose `j`-th coordinate is a point of the flat line
-`N^(j + 1)` of holonomy `ψ ^ (j + 1)`. For a full lattice `L` it is a complex manifold of
-dimension `m + 1`, and the orbit projection is a local biholomorphism
-(`AddAction.instIsManifoldQuotient`, `TauCeti.isLocalDiffeomorph_addQuotientMk`). It is the
-space of fibrewise effective divisors of degree `m` of `N`, through their elementary symmetric
-functions (`TauCeti.FlatLineSym.divisorBundleHomeomorph`). -/
+/-- The *divisor bundle* $`N \oplus N^2 \oplus \cdots \oplus N^m` of the flat line $`N` of holonomy
+{lean}`ψ` over the complex torus $`\mathbb{C} / L`: the orbit space of {lean}`ℂ × (Fin m → ℂ)` under
+$`\omega +_v (z, c) = (z + \omega, (\psi(\omega)^{j + 1} c(j))_j)`, whose $`j`-th coordinate is a
+point of the flat line $`N^{j + 1}` of holonomy $`\psi^{j + 1}`. For a full lattice {lean}`L` it is
+a complex manifold of dimension $`m + 1`, and the orbit projection is a local biholomorphism
+({name}`AddAction.instIsManifoldQuotient`, {name}`TauCeti.isLocalDiffeomorph_addQuotientMk`). It is
+the space of fibrewise effective divisors of degree {lean}`m` of $`N`, through their elementary
+symmetric functions ({forward}`TauCeti.FlatLineSym.divisorBundleHomeomorph`). -/
 abbrev DivisorBundle := AddAction.orbitRel.Quotient (DivisorBundleLattice ψ m) (ℂ × (Fin m → ℂ))
 
 namespace DivisorBundle
 
 variable {ψ m}
 
-/-- Two points `p` and `q` of `ℂ × (Fin m → ℂ)` represent the same point of the divisor bundle
-exactly when `p = (q.1 + ω, (ψ ω ^ (j + 1) q.2 j)_j)` for a lattice vector `ω`. -/
+/-- Two points {lean}`p` and {lean}`q` of {lean}`ℂ × (Fin m → ℂ)` represent the same point of the
+divisor bundle exactly when $`p = (q_1 + \omega, (\psi(\omega)^{j + 1} q_2(j))_j)` for a lattice
+vector $`\omega`.
+-/
 theorem mk_eq_mk_iff {p q : ℂ × (Fin m → ℂ)} :
     (Quotient.mk _ p : DivisorBundle ψ m) = Quotient.mk _ q ↔
       ∃ ω : L, p.1 = q.1 + ω ∧ ∀ j : Fin m, p.2 j = (ψ ω : ℂ) ^ ((j : ℕ) + 1) * q.2 j := by
@@ -214,14 +231,14 @@ theorem mk_eq_mk_iff {p q : ℂ × (Fin m → ℂ)} :
   · simpa [Prod.ext_iff, funext_iff, eq_comm] using h
   · simp [Prod.ext_iff, funext_iff, h₁, h₂]
 
-/-- The point `(z + ω, (ψ ω ^ (j + 1) c j)_j)` represents the same point of the divisor bundle as
-`(z, c)`. -/
+/-- The point $`(z + \omega, (\psi \omega^{j + 1} c j)_j)` represents the same point of the divisor
+bundle as $`(z, c)`. -/
 theorem mk_add_mul (z : ℂ) (c : Fin m → ℂ) (ω : L) :
     (Quotient.mk _ (z + ω, fun j : Fin m ↦ (ψ ω : ℂ) ^ ((j : ℕ) + 1) * c j) : DivisorBundle ψ m) =
       Quotient.mk _ (z, c) :=
   mk_eq_mk_iff.2 ⟨ω, rfl, fun _ ↦ rfl⟩
 
-/-- The projection of the divisor bundle to the torus, induced by `(z, c) ↦ z`. -/
+/-- The projection of the divisor bundle to the torus, induced by $`(z, c) \mapsto z`. -/
 def proj : DivisorBundle ψ m → AddAction.orbitRel.Quotient L ℂ :=
   AddActionHom.orbitRelQuotientMap (DivisorBundleLattice.fstHom ψ m)
 
@@ -230,8 +247,8 @@ theorem proj_mk (p : ℂ × (Fin m → ℂ)) :
     proj (Quotient.mk _ p : DivisorBundle ψ m) = Quotient.mk (AddAction.orbitRel L ℂ) p.1 :=
   AddActionHom.orbitRelQuotientMap_mk _ p
 
-/-- The `j`-th component of the divisor bundle, with values in the flat line `N^(j + 1)` of
-holonomy `ψ ^ (j + 1)`, induced by `(z, c) ↦ (z, c j)`. -/
+/-- The {lean}`j`-th component of the divisor bundle, with values in the flat line $`N^{j + 1}` of
+holonomy $`\psi^{j + 1}`, induced by $`(z, c) \mapsto (z, c j)`. -/
 def component (j : Fin m) : DivisorBundle ψ m → FlatLine (ψ ^ ((j : ℕ) + 1)) :=
   AddActionHom.orbitRelQuotientMap
     (⟨fun p ↦ (p.1, p.2 j), fun ω p ↦ by simp [pow_apply, Circle.coe_pow]⟩ :
@@ -250,8 +267,8 @@ theorem proj_component (j : Fin m) (x : DivisorBundle ψ m) :
   obtain ⟨p, rfl⟩ := Quotient.mk_surjective x
   simp
 
-/-- **A point of the divisor bundle is determined by its base point and its components.** For
-`m ≥ 1` the components alone determine it; the base point is needed only for `m = 0`, where the
+/-- *A point of the divisor bundle is determined by its base point and its components.* For
+$`m \ge 1` the components alone determine it; the base point is needed only for $`m = 0`, where the
 divisor bundle is the torus. -/
 theorem ext {x y : DivisorBundle ψ m} (h₀ : proj x = proj y)
     (h : ∀ j, component j x = component j y) : x = y := by
@@ -272,10 +289,10 @@ theorem ext_iff {x y : DivisorBundle ψ m} :
     x = y ↔ proj x = proj y ∧ ∀ j, component j x = component j y :=
   ⟨fun h ↦ h ▸ ⟨rfl, fun _ ↦ rfl⟩, fun h ↦ ext h.1 h.2⟩
 
-/-- **Every compatible family of components occurs.** Given a point `b` of the torus and points
-`n j` of the flat lines `N^(j + 1)` over `b`, there is a point of the divisor bundle over `b` with
-components `n j`. With `TauCeti.DivisorBundle.ext`, the map sending a point to its base point and
-its components is a bijection onto the compatible families. -/
+/-- *Every compatible family of components occurs.* Given a point {lean}`b` of the torus and points
+$`n(j)` of the flat lines $`N^{j + 1}` over {lean}`b`, there is a point of the divisor bundle over
+{lean}`b` with components $`n(j)`. With {name}`TauCeti.DivisorBundle.ext`, the map sending a point
+to its base point and its components is a bijection onto the compatible families. -/
 theorem exists_proj_eq_and_forall_component_eq (b : AddAction.orbitRel.Quotient L ℂ)
     (n : ∀ j : Fin m, FlatLine (ψ ^ ((j : ℕ) + 1))) (hn : ∀ j, FlatLine.proj (n j) = b) :
     ∃ x : DivisorBundle ψ m, proj x = b ∧ ∀ j, component j x = n j := by
@@ -300,17 +317,18 @@ end DivisorBundle
 
 /-! ### Fibrewise divisors -/
 
-/-- The lattice `L`, acting on `ℂ × Sym ℂ m` through the unitary character `ψ` by
-`ω +ᵥ (z, D) = (z + ω, ψ ω • D)`, where `ψ ω • D` multiplies every point of `D` by `ψ ω`. The
-orbit space of this action is the space of fibrewise divisors of degree `m` of the flat line of
-holonomy `ψ` (`TauCeti.FlatLineSym`). -/
+/-- The lattice {lean}`L`, acting on $`\mathbb{C} \times \operatorname{Sym} \mathbb{C} m` through
+the unitary character $`\psi` by $`\omega +_v (z, D) = (z + \omega, \psi(\omega) \cdot D)`, where
+$`\psi \omega \cdot D` multiplies every point of $`D` by $`\psi \omega`. The orbit space of this
+action is the space of fibrewise divisors of degree $`m` of the flat line of holonomy $`\psi`
+({forward}`TauCeti.FlatLineSym`). -/
 def FlatLineSymLattice (_ψ : AddChar L Circle) (_m : ℕ) : Type := L
 
 namespace FlatLineSymLattice
 
 instance : AddCommGroup (FlatLineSymLattice ψ m) := inferInstanceAs (AddCommGroup L)
 
-/-- The lattice vector underlying an element of `FlatLineSymLattice ψ m`. -/
+/-- The lattice vector underlying an element of {lean}`FlatLineSymLattice ψ m`. -/
 def toLattice : FlatLineSymLattice ψ m ≃+ L := AddEquiv.refl _
 
 instance : AddAction (FlatLineSymLattice ψ m) (ℂ × Sym ℂ m) where
@@ -328,14 +346,14 @@ instance : AddAction (FlatLineSymLattice ψ m) (ℂ × Sym ℂ m) where
     simp only [map_add, Submodule.coe_add, AddChar.map_add_eq_mul, Circle.coe_mul, Sym.map_map]
     exact Prod.ext (by ring) (congrArg (Sym.map · p.2) (funext fun _ ↦ by simp [mul_assoc]))
 
-/-- The lattice vector `ω` acts by `(z, D) ↦ (z + ω, ψ ω • D)`. -/
+/-- The lattice vector {lean}`ω` acts by $`(z, D) \mapsto (z + \omega, \psi \omega \cdot D)`. -/
 @[simp]
 theorem vadd_def (ω : FlatLineSymLattice ψ m) (p : ℂ × Sym ℂ m) :
     ω +ᵥ p = (p.1 + (toLattice ψ m ω : ℂ), p.2.map ((ψ (toLattice ψ m ω) : ℂ) * ·)) :=
   (rfl)
 
-/-- The first projection `(z, D) ↦ z`, equivariant from the action of `FlatLineSymLattice ψ m` to
-the translation action of `L` on `ℂ`. -/
+/-- The first projection $`(z, D) \mapsto z`, equivariant from the action of
+{lean}`FlatLineSymLattice ψ m` to the translation action of {lean}`L` on $`\mathbb{C}`. -/
 def fstHom : ℂ × Sym ℂ m →ₑ[toLattice ψ m] ℂ where
   toFun := Prod.fst
   map_vadd' ω p := by simp [Submodule.vadd_def, add_comm]
@@ -346,10 +364,11 @@ theorem fstHom_apply (p : ℂ × Sym ℂ m) : fstHom ψ m p = p.1 :=
 
 end FlatLineSymLattice
 
-/-- The **relative `m`-th symmetric power** of the flat line `N` of holonomy `ψ` over the torus
-`ℂ / L`: the space of effective divisors of degree `m` in the fibres of `N`, the orbit space of
-`ℂ × Sym ℂ m` under `ω +ᵥ (z, D) = (z + ω, ψ ω • D)`. The point `[(z, D)]` is the divisor of the
-fibre of `N` over `[z]` whose points have fibre coordinates `D` over `z`, repeated points
+/-- The *relative {lean}`m`-th symmetric power* of the flat line $`N` of holonomy {lean}`ψ` over the
+torus $`\mathbb{C} / L`: the space of effective divisors of degree {lean}`m` in the fibres of $`N`,
+the orbit space of {lean}`ℂ × Sym ℂ m` under
+$`\omega +_v (z, D) = (z + \omega, \psi(\omega) \cdot D)`. The point $`[(z, D)]` is the divisor of
+the fibre of $`N` over $`[z]` whose points have fibre coordinates $`D` over $`z`, repeated points
 included. -/
 abbrev FlatLineSym := AddAction.orbitRel.Quotient (FlatLineSymLattice ψ m) (ℂ × Sym ℂ m)
 
@@ -357,8 +376,8 @@ namespace FlatLineSym
 
 variable {ψ m}
 
-/-- Two points `p` and `q` of `ℂ × Sym ℂ m` represent the same fibre divisor exactly when
-`p = (q.1 + ω, ψ ω • q.2)` for a lattice vector `ω`. -/
+/-- Two points {lean}`p` and {lean}`q` of {lean}`ℂ × Sym ℂ m` represent the same fibre divisor
+exactly when $`p = (q_1 + \omega, \psi(\omega) \cdot q_2)` for a lattice vector $`\omega`. -/
 theorem mk_eq_mk_iff {p q : ℂ × Sym ℂ m} :
     (Quotient.mk _ p : FlatLineSym ψ m) = Quotient.mk _ q ↔
       ∃ ω : L, p.1 = q.1 + ω ∧ p.2 = q.2.map ((ψ ω : ℂ) * ·) := by
@@ -368,13 +387,13 @@ theorem mk_eq_mk_iff {p q : ℂ × Sym ℂ m} :
   · simpa [Prod.ext_iff, eq_comm] using h
   · simpa [Prod.ext_iff, eq_comm] using h
 
-/-- The fibre divisor with points `ψ ω • D` over `z + ω` is the fibre divisor with points `D` over
-`z`. -/
+/-- The fibre divisor with points $`\psi \omega \cdot D` over $`z + \omega` is the fibre divisor
+with points {lean}`D` over {lean}`z`. -/
 theorem mk_add_map (z : ℂ) (D : Sym ℂ m) (ω : L) :
     (Quotient.mk _ (z + ω, D.map ((ψ ω : ℂ) * ·)) : FlatLineSym ψ m) = Quotient.mk _ (z, D) :=
   mk_eq_mk_iff.2 ⟨ω, rfl, rfl⟩
 
-/-- The projection of the fibrewise divisors to the torus, induced by `(z, D) ↦ z`. -/
+/-- The projection of the fibrewise divisors to the torus, induced by $`(z, D) \mapsto z`. -/
 def proj : FlatLineSym ψ m → AddAction.orbitRel.Quotient L ℂ :=
   AddActionHom.orbitRelQuotientMap (FlatLineSymLattice.fstHom ψ m)
 
@@ -386,7 +405,7 @@ theorem proj_mk (p : ℂ × Sym ℂ m) :
 /-! ### Coefficients of fibrewise divisors -/
 
 /-- The elementary symmetric functions of the fibre coordinates,
-`(z, D) ↦ (z, (e_(j + 1)(D))_j)`, equivariant for the lattice actions. -/
+$`(z, D) \mapsto (z, (e_{j + 1}(D))_j)`, equivariant for the lattice actions. -/
 private def esymmCoord :
     ℂ × Sym ℂ m →ₑ[(DivisorBundleLattice.toLattice ψ m).symm ∘ FlatLineSymLattice.toLattice ψ m]
       ℂ × (Fin m → ℂ) where
@@ -396,8 +415,9 @@ private def esymmCoord :
     simp only [FlatLineSymLattice.vadd_def, DivisorBundleLattice.vadd_def, comp_apply,
       AddEquiv.apply_symm_apply, Sym.coe_map, Multiset.esymm_map_mul]
 
-/-- The fibre divisor with prescribed elementary symmetric functions, `(z, d) ↦ (z, ofEsymm d)`,
-equivariant for the lattice actions. -/
+/-- The fibre divisor with prescribed elementary symmetric functions,
+{lean}`fun ((z, d) : ℂ × (Fin m → ℂ)) => (z, Sym.ofEsymm d)`, equivariant for the lattice actions.
+-/
 private def ofEsymmCoord :
     ℂ × (Fin m → ℂ) →ₑ[(FlatLineSymLattice.toLattice ψ m).symm ∘ DivisorBundleLattice.toLattice ψ m]
       ℂ × Sym ℂ m where
@@ -408,12 +428,12 @@ private def ofEsymmCoord :
       AddEquiv.apply_symm_apply, Sym.coe_map]
     rw [← Sym.esymm_ofEsymm p.2 j, Multiset.esymm_map_mul]
 
-/-- **Fibrewise divisors are points of the divisor bundle.** The homeomorphism
-`[(z, D)] ↦ [(z, (e_(j + 1)(D))_j)]` from the effective divisors of degree `m` in the fibres of the
-flat line `N` to the divisor bundle `N ⊕ N² ⊕ ⋯ ⊕ Nᵐ`, over the torus: the `(j + 1)`-th elementary
-symmetric function of a fibre divisor is a point of `N^(j + 1)`. Its inverse sends
-`[(z, d)]` to the divisor whose points are the roots of `Xᵐ - d₀ Xᵐ⁻¹ + d₁ Xᵐ⁻² - ⋯`, repeated
-roots included. -/
+/-- *Fibrewise divisors are points of the divisor bundle.* The homeomorphism
+$`[(z, D)] \mapsto [(z, (e_{j + 1}(D))_j)]` from the effective divisors of degree {lean}`m` in the
+fibres of the flat line $`N` to the divisor bundle $`N \oplus N^2 \oplus \cdots \oplus N^m`, over
+the torus: the $`(j + 1)`-th elementary symmetric function of a fibre divisor is a point of
+$`N^{j + 1}`. Its inverse sends $`[(z, d)]` to the divisor whose points are the roots of
+$`X^m - d_0 X^{m-1} + d_1 X^{m-2} - \cdots`, repeated roots included. -/
 def divisorBundleHomeomorph : FlatLineSym ψ m ≃ₜ DivisorBundle ψ m where
   toFun := AddActionHom.orbitRelQuotientMap esymmCoord
   invFun := AddActionHom.orbitRelQuotientMap ofEsymmCoord
@@ -449,7 +469,7 @@ theorem proj_divisorBundleHomeomorph (x : FlatLineSym ψ m) :
   obtain ⟨⟨z, D⟩, rfl⟩ := Quotient.mk_surjective x
   simp
 
-/-- The zero section of the flat line taken with multiplicity `m` is the zero section of the
+/-- The zero section of the flat line taken with multiplicity {lean}`m` is the zero section of the
 divisor bundle. -/
 theorem divisorBundleHomeomorph_mk_replicate_zero (z : ℂ) :
     divisorBundleHomeomorph (Quotient.mk _ (z, Sym.replicate m 0) : FlatLineSym ψ m) =

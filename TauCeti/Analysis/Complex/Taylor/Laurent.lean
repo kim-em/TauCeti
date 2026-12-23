@@ -15,29 +15,32 @@ import TauCeti.Analysis.Calculus.IteratedDeriv.ReciprocalPower
 import TauCeti.Analysis.Complex.RemovableSingularity
 import TauCeti.Analysis.Contour.MeromorphicLaurent
 import TauCeti.Analysis.SpecialFunctions.Choose
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Taylor coefficients near a pole of finite order
 
-For a holomorphic function on a disc punctured at `ρ`, subtract its finite principal part
-at `ρ`. Cauchy's estimate bounds the Taylor coefficients of the holomorphic remainder.
-When `ρ` lies inside the disc and away from its centre `z`, the highest-order pole term
-dominates the Taylor coefficients. We use the Taylor variable `t = z - s`, so the
-coefficient of degree `k` contains the sign `(-1) ^ k`.
+For a holomorphic function on a disc punctured at $`\rho`, subtract its finite principal part
+at $`\rho`. Cauchy's estimate bounds the Taylor coefficients of the holomorphic remainder.
+When $`\rho` lies inside the disc and away from its centre $`z`, the highest-order pole term
+dominates the Taylor coefficients. We use the Taylor variable $`t = z - s`, so the
+coefficient of degree $`k` contains the sign $`(-1)^k`.
 
 These estimates are the pole case of Darboux's method (F. W. J. Olver, *Asymptotics and
 Special Functions*, Chapter 8, §9). They give the coefficient lower bounds needed to
 compare a meromorphic Laplace transform with an upper bound coming from its input.
-A simple pole is the case `m = 0` of the order-`m + 1` statements.
+A simple pole is the case $`m = 0` of the order-$`m + 1` statements.
 
 ## References
 
-* F. W. J. Olver, *Asymptotics and Special Functions*, Chapter 8, section 9 (Darboux's method).
+* F. W. J. Olver, _Asymptotics and Special Functions_, Chapter 8, section 9 (Darboux's method).
 * L. Alpöge, Lean formalization of the Riemann hypothesis for Dirichlet L-functions
-  (<https://github.com/leanprover-community/riemann-hypothesis>), `Deduction.landau_pole_asym` in
-  `Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/LandauPoleAsym.lean`: the
-  simple-pole case of the comparison bound `M / r' ^ k` and of the two lower bounds with the
-  factor `1 / 2`.
+  ({url}`https://github.com/leanprover-community/riemann-hypothesis`), the source's lemma on the
+  asymptotics at a Landau pole, in the file LandauPoleAsym.lean of its directory
+  Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems: the simple-pole case of the
+  comparison bound $`M / r'^k` and of the two lower bounds with the factor $`1 / 2`.
 -/
 
 public section
@@ -47,18 +50,20 @@ open scoped Topology
 
 namespace TauCeti.Complex
 
-/-- The binomial normalization `(k + m).choose m` of an order-`m + 1` pole is at least one. -/
+/-- The binomial normalization {lean}`(k + m).choose m` of an order-$`m + 1` pole is at least one.
+-/
 private theorem one_le_cast_choose_add (k m : ℕ) : (1 : ℝ) ≤ ((k + m).choose m : ℝ) := by
   exact_mod_cast Nat.choose_pos (m.le_add_left k)
 
-/-- The binomial normalization `(k + m).choose m` is nonzero in `ℂ`. -/
+/-- The binomial normalization {lean}`(k + m).choose m` is nonzero in $`\mathbb{C}`. -/
 private theorem cast_choose_add_ne_zero (k m : ℕ) : (((k + m).choose m : ℕ) : ℂ) ≠ 0 :=
   Nat.cast_ne_zero.mpr (Nat.choose_pos (m.le_add_left k)).ne'
 
-/-- Subtracting the contribution of a finite principal part leaves Taylor coefficients bounded
-by `M / r' ^ k` on any smaller circle of radius `r'`. The coefficient `c i` multiplies the
-pole term of order `i + 1`. Continuity of the remainder `g` at `ρ` suffices: off `ρ` it agrees
-with `f` minus the principal part, so a pole inside the disc leaves a removable singularity. -/
+/-- Subtracting the contribution of a finite principal part leaves Taylor coefficients bounded by
+$`M / r'^k` on any smaller circle of radius {lean}`r'`. The coefficient $`c_i` multiplies the pole
+term of order $`i + 1`. Continuity of the remainder {lean}`g` at {lean}`ρ` suffices: off {lean}`ρ`
+it agrees with {lean}`f` minus the principal part, so a pole inside the disc leaves a removable
+singularity. -/
 theorem exists_norm_neg_one_pow_mul_iteratedDeriv_div_factorial_sub_laurent_le
     {f g : ℂ → ℂ} {z ρ : ℂ} {r r' : ℝ} {n : ℕ} {c : Fin n → ℂ}
     (hf : DifferentiableOn ℂ f (ball z r \ {ρ})) (hg : ContinuousAt g ρ)
@@ -118,7 +123,7 @@ theorem exists_norm_neg_one_pow_mul_iteratedDeriv_div_factorial_sub_laurent_le
   exact hC.trans_eq (by ring)
 
 /-- The lower pole terms vanish relative to the leading term under the Taylor coefficient
-normalization for an order-`m + 1` pole. -/
+normalization for an order-$`m + 1` pole. -/
 private theorem tendsto_normalized_laurent_sum {m : ℕ} (c : Fin (m + 1) → ℂ) {w : ℂ} (hw : w ≠ 0) :
     Tendsto (fun k : ℕ ↦ (w ^ (k + m + 1) / (↑((k + m).choose m) : ℂ)) *
       ∑ i, (↑((k + i.val).choose i.val) : ℂ) * c i / w ^ (k + i.val + 1))
@@ -161,9 +166,9 @@ private theorem tendsto_normalized_laurent_sum {m : ℕ} (c : Fin (m + 1) → �
     tsub_self, pow_zero, mul_one]
   rw [div_self (cast_choose_add_ne_zero k m), mul_one, add_comm]
 
-/-- The Taylor coefficients of `t ↦ f (z - t)` scaled by
-`(z - ρ) ^ (k + m + 1) / (k + m).choose m` converge to the coefficient of the
-highest pole term, of order `m + 1`. -/
+/-- The Taylor coefficients of $`t \mapsto f (z - t)` scaled by
+{forward_lean}`(z - ρ) ^ (k + m + 1) / (k + m).choose m` converge to the coefficient of the
+highest pole term, of order $`m + 1`. -/
 theorem tendsto_normalized_iteratedDeriv_of_laurent
     {f g : ℂ → ℂ} {z ρ : ℂ} {r : ℝ} {m : ℕ} {c : Fin (m + 1) → ℂ}
     (hf : DifferentiableOn ℂ f (ball z r \ {ρ})) (hg : ContinuousAt g ρ)
@@ -198,9 +203,10 @@ theorem tendsto_normalized_iteratedDeriv_of_laurent
   -- Both summands use the same scale; their sum is the scaled Taylor coefficient.
   exact (mul_add (N k) (S k) (A k - S k)).symm.trans (by rw [add_sub_cancel])
 
-/-- A pole of order `m + 1` inside the disc forces the absolute Taylor coefficients at its
-centre to be at least `‖meromorphicTrailingCoeffAt f ρ‖ / (2 * ‖z - ρ‖ ^ (k + m + 1))`
-for all sufficiently large `k`. At `z = ρ` the bound is just nonnegativity. -/
+/-- A pole of order $`m + 1` inside the disc forces the absolute Taylor coefficients at its centre
+to be at least
+$`\|\operatorname{meromorphicTrailingCoeffAt}(f, \rho)\| / (2 \|z - \rho\|^{k + m + 1})` for all
+sufficiently large $`k`. At $`z = \rho` the bound is just nonnegativity. -/
 theorem eventually_le_norm_iteratedDeriv_div_factorial_of_pole
     {f : ℂ → ℂ} {z ρ : ℂ} {r : ℝ} {m : ℕ}
     (hf : DifferentiableOn ℂ f (ball z r \ {ρ}))
@@ -230,7 +236,7 @@ theorem eventually_le_norm_iteratedDeriv_div_factorial_of_pole
 
 /-- At a real pole to the left of the centre, a leading coefficient with positive real part
 forces a positive lower bound on the real parts of the Taylor coefficients in the variable
-`t = x - s`. No reality condition on the Laurent expansion is needed. -/
+$`t = x - s`. No reality condition on the Laurent expansion is needed. -/
 theorem eventually_le_re_neg_one_pow_mul_iteratedDeriv_div_factorial_of_pole
     {f : ℂ → ℂ} {x y r : ℝ} {m : ℕ}
     (hf : DifferentiableOn ℂ f (ball (x : ℂ) r \ {(y : ℂ)}))

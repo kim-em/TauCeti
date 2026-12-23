@@ -7,23 +7,29 @@ module
 
 public import Mathlib.Analysis.Complex.UpperHalfPlane.Exp
 public import Mathlib.Analysis.Complex.UpperHalfPlane.FunctionsBoundedAtInfty
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The exponential `e^{2π i (x τ + y)}` at `i∞`
+# The exponential $`e^{2\pi i (x \tau + y)}` at $`i\infty`
 
-As `Im τ → ∞` on the upper half-plane, with no restriction on `Re τ`, the exponential
-`e^{2π i (x τ + y)}` for real `x` and a fixed complex shift `y` tends to zero exactly when
-`x > 0`. This complements `Mathlib.Analysis.Complex.UpperHalfPlane.Exp`.
+As $`\operatorname{Im} \tau \to \infty` on the upper half-plane, with no restriction on
+$`\operatorname{Re} \tau`, the exponential $`e^{2\pi i (x \tau + y)}` for real $`x` and a fixed
+complex shift $`y` tends to zero exactly when $`x > 0`. This complements
+{module}`Mathlib.Analysis.Complex.UpperHalfPlane.Exp`.
 
-The identities and norm formulas for `q = e^{2π i τ}` that hold for every complex `τ` are in
-`TauCeti.Analysis.SpecialFunctions.Exp.Periodic`, and the norm criteria characterising the upper
-half-plane by `|q| < 1` are in `TauCeti.Analysis.Complex.Periodic.Basic`, beside the `q`-parameter
-of positive width.
+The identities and norm formulas for $`q = e^{2\pi i \tau}` that hold for every complex $`\tau` are
+in {module -checked}`TauCeti.Analysis.SpecialFunctions.Exp.Periodic`, and the norm criteria
+characterising the upper half-plane by $`|q| < 1` are in
+{module -checked}`TauCeti.Analysis.Complex.Periodic.Basic`, beside the $`q`-parameter of positive
+width.
 
 ## Main results
 
-* `TauCeti.UpperHalfPlane.tendsto_exp_two_pi_I_mul_add_iff`: for real `x` and a fixed complex
-  shift `y`, `e^{2π i (x τ + y)} → 0` as `Im τ → ∞` iff `x > 0`.
+* {forward}`TauCeti.UpperHalfPlane.tendsto_exp_two_pi_I_mul_add_iff`: for real $`x` and a fixed
+  complex shift $`y`, $`e^{2\pi i (x \tau + y)} \to 0` as $`\operatorname{Im} \tau \to \infty` iff
+  $`x > 0`.
 -/
 
 public section
@@ -34,8 +40,9 @@ open scoped Real
 
 namespace TauCeti.UpperHalfPlane
 
-/-- For real `x` and a fixed complex shift `y`, `e^{2π i (x τ + y)}` tends to zero as
-`Im τ → ∞` (with no restriction on `Re τ`) exactly when `x > 0`. -/
+/-- For real {lean}`x` and a fixed complex shift {lean}`y`, $`e^{2\pi i (x \tau + y)}` tends to zero
+as $`\operatorname{Im} \tau \to \infty` (with no restriction on $`\operatorname{Re} \tau`) exactly
+when $`x > 0`. -/
 @[simp]
 theorem tendsto_exp_two_pi_I_mul_add_iff {x : ℝ} (y : ℂ) :
     Filter.Tendsto (fun τ : ℍ ↦ cexp (2 * π * I * (x * (τ : ℂ) + y)))

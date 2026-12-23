@@ -10,20 +10,23 @@ public import TauCeti.AlgebraicTopology.ThricePuncturedSphere.CompactCore
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cylindrical ends of the thrice-punctured sphere
 
-The standard neighborhoods of `0`, `1` and `∞` have actual period-one half-cylinder
-parameterizations. The ends at `0` and `1` use `s > 0`; the end at infinity uses `s < 0`.
+The standard neighborhoods of $`0`, $`1` and $`\infty` have actual period-one half-cylinder
+parameterizations. The ends at $`0` and $`1` use $`s > 0`; the end at infinity uses $`s < 0`.
 Their complex lifts are holomorphic with nonzero derivative. Thus all three coordinates
-preserve the complex orientation, with the same cylinder orientation `ds ∧ dt`.
+preserve the complex orientation, with the same cylinder orientation $`ds \land dt`.
 The three end images are disjoint, and their complement is a compact core.
 
 These are the standard exponential end coordinates on a punctured Riemann surface;
-see Dusa McDuff and Dietmar Salamon, *J-holomorphic Curves and Symplectic Topology*,
+see Dusa McDuff and Dietmar Salamon, _J-holomorphic Curves and Symplectic Topology_,
 Chapter 4. The topology reuses the puncture charts and Mathlib's polar and additive-circle
-homeomorphisms through `TauCeti.Complex.UnitDisc.puncturedCylinder`.
+homeomorphisms through {name}`TauCeti.Complex.UnitDisc.puncturedCylinder`.
 -/
 
 public noncomputable section
@@ -34,7 +37,7 @@ namespace TauCeti.ThricePuncturedSphere.Puncture
 
 /-- Radial cylindrical parameterization of any puncture neighborhood.
 At the two finite punctures this is the positive end coordinate. At infinity the standard
-negative end is obtained by reversing both cylinder coordinates, as in `negativeEnd`. -/
+negative end is obtained by reversing both cylinder coordinates, as in {forward}`negativeEnd`. -/
 def cylindricalEnd (q : Puncture) :
     Ioi (0 : ℝ) × AddCircle (1 : ℝ) ≃ₜ q.neighborhood :=
   Complex.UnitDisc.puncturedCylinder.trans q.coord.symm
@@ -51,9 +54,9 @@ theorem coe_cylindricalEnd (q : Puncture) (p : Ioi (0 : ℝ) × AddCircle (1 : �
       q.coordInv (Complex.UnitDisc.puncturedCylinder p) := by
   rw [← coord_cylindricalEnd, coordInv_coord]
 
-/-- The negative end at infinity, with `s < 0` and period-one angular coordinate.
+/-- The negative end at infinity, with $`s < 0` and period-one angular coordinate.
 Both signs reverse relative to the positive radial coordinate, so its complex lift is
-`z ↦ 2 / exp (2πz)` and remains holomorphic. -/
+$`z \mapsto 2 / \exp(2\pi z)` and remains holomorphic. -/
 def negativeEnd : Iio (0 : ℝ) × AddCircle (1 : ℝ) ≃ₜ inf.neighborhood :=
   (((Homeomorph.neg ℝ).subtype (fun s ↦ by simp)).prodCongr
     (Homeomorph.neg _)).trans inf.cylindricalEnd
@@ -63,7 +66,7 @@ theorem negativeEnd_apply (s : Iio (0 : ℝ)) (t : AddCircle (1 : ℝ)) :
     negativeEnd (s, t) = inf.cylindricalEnd (⟨-(s : ℝ), neg_pos.mpr s.property⟩, -t) := (rfl)
 
 /-- The complex lifts of the two positive ends and the negative end at infinity.
-The lift at infinity is also `2 / exp (2πz)`. -/
+The lift at infinity is also $`2 / \exp(2\pi z)`. -/
 def cylindricalEndLift : Puncture → ℂ → ℂ
   | .zero, z => Complex.exp (-(2 * (Real.pi : ℂ)) * z) / 2
   | .one, z => 1 - Complex.exp (-(2 * (Real.pi : ℂ)) * z) / 2
@@ -87,8 +90,8 @@ theorem cylindricalEndLift_inf_eq (z : ℂ) :
   rw [cylindricalEndLift_inf, coordInv_inf]
   simp only [neg_mul, Complex.exp_neg, div_eq_mul_inv]
 
-/-- The end lifts at `0` and at `∞` are both centred at `0`, so they differ by a translation of the
-cylinder: the end lift at `0` is the end lift at `∞` shifted by `log 4 / (2π)`. -/
+/-- The end lifts at $`0` and at $`\infty` are both centred at $`0`, so they differ by a translation
+of the cylinder: the end lift at $`0` is the end lift at $`\infty` shifted by $`\log 4 / (2\pi)`. -/
 theorem cylindricalEndLift_zero_eq_inf_add (z : ℂ) :
     zero.cylindricalEndLift z =
       inf.cylindricalEndLift (z + (Real.log 4 / (2 * Real.pi) : ℝ)) := by
@@ -179,7 +182,8 @@ theorem deriv_cylindricalEndLift_ne_zero (q : Puncture) (z : ℂ) :
   have hp : (Real.pi : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr Real.pi_ne_zero
   cases q <;> simp [hp, Complex.exp_ne_zero]
 
-/-- The holomorphic lifts are open maps: each is an affine function of `z ↦ exp (-2πz)`. -/
+/-- The holomorphic lifts are open maps: each is an affine function of $`z \mapsto \exp(-2\pi z)`.
+-/
 theorem isOpenMap_cylindricalEndLift (q : Puncture) : IsOpenMap (cylindricalEndLift q) := by
   have hexp : IsOpenMap fun z : ℂ ↦ Complex.exp (-(2 * (Real.pi : ℂ)) * z) :=
     Complex.isOpenMap_exp.comp (Homeomorph.mulLeft₀ _ (by simp [Real.pi_ne_zero])).isOpenMap

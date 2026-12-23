@@ -10,68 +10,74 @@ import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
 import Mathlib.Topology.MetricSpace.Thickening
 import Mathlib.Topology.Bornology.BoundedOperation
 import TauCeti.Analysis.Complex.NormSq
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norm and argument bounds in complex sectors
 
-For a complex number `s` and a real `t`, the norm of the translate `s + t` satisfies
-`√c * (‖s‖ + t) ≤ ‖s + t‖` whenever `(2c - 1) ‖s‖ ≤ re s` and `c ≤ 1`
-(`Complex.sqrt_mul_norm_add_le_norm_add_ofReal`). For `0 ≤ c`, the bound
-`c * (‖s‖ + t) ≤ ‖s + t‖` holds for every real `t`
-(`Complex.mul_norm_add_le_norm_add_ofReal`), and when `‖s‖ + t ≥ 0` the `√c` form is the sharper
-one. More sharply,
-`cos (arg z / 2) * (‖z‖ + t) ≤ ‖z + t‖` for every `z : ℂ` and `t : ℝ`, and on the closed sector
-`|arg z| ≤ π - δ` with `0 ≤ δ` the sharp constant is `sin (δ / 2)`
-(`Complex.sin_half_mul_norm_add_le_norm_add_ofReal_of_abs_arg_le`). The squared constant
-`(1 - cos δ) / 2 = sin (δ / 2) ^ 2` gives a bound for every real `t`
-(`Complex.mul_norm_add_le_norm_add_ofReal_of_abs_arg_le`), which the `sin (δ / 2)` form
-strengthens when `‖z‖ + t ≥ 0`; for `0 < δ` and `t ≥ 0` this bounds the
-reciprocal, `‖z + t‖⁻¹ ≤ sin (δ / 2)⁻¹ (‖z‖ + t)⁻¹`
-(`TauCeti.inv_norm_add_ofReal_le_of_abs_arg_le`), using `0 < sin (δ / 2)`
-(`TauCeti.sin_half_pos_of_abs_arg_le`). For `z` in the sector
-`Re z ≤ c ‖z‖`, `c < 1`, around the negative real axis,
-`(1 - max c (-1)) / 2 * (t + ‖z‖) ≤ ‖t - z‖` for `0 ≤ t`, and in multiplicative form
-`(1 - max c (-1)) / 2 * (1 + ‖z‖ t) ≤ ‖1 - z t‖` for `0 ≤ t`
-(`Complex.mul_one_add_le_norm_one_sub_mul`).
-On a half plane `Re z ≤ r₀` with `Q ≥ 4 r₀` or `‖z‖ ≥ 8 r₀`, a real `Q` satisfies
-`(Q + ‖z‖) / 4 ≤ ‖Q - z‖` (`Complex.add_norm_div_four_le_norm_ofReal_sub`).
-These inequalities control reciprocal kernels in sectorial and Stieltjes integrals and resolvent
-symbols. A nonzero point of such a sector, with `0 < δ`, lies in the slit plane, as does every
-point of an exterior sector `{z : ℂ | r < ‖z‖ ∧ |arg z| < θ}` with `0 ≤ r` and `θ ≤ π`
-(`Complex.setOf_lt_norm_and_abs_arg_lt_subset_inter_slitPlane`), and every
-sector `{z : ℂ | |arg z| < α ∧ r < ‖z‖}` is preconnected
-(`Complex.isPreconnected_setOf_abs_arg_lt_and_lt_norm`).
+For a complex number $`s` and a real $`t`, the norm of the translate $`s + t` satisfies
+$`\sqrt{c} \cdot (\|s\| + t) \le \|s + t\|` whenever $`(2c - 1) \|s\| \le re s` and $`c \le 1`
+({forward}`Complex.sqrt_mul_norm_add_le_norm_add_ofReal`). For $`0 \le c`, the bound
+$`c \cdot (\|s\| + t) \le \|s + t\|` holds for every real $`t`
+({forward}`Complex.mul_norm_add_le_norm_add_ofReal`), and when $`\|s\| + t \ge 0` the $`\sqrt{c}`
+form is the sharper one. More sharply, $`\cos (\arg z / 2) \cdot (\|z\| + t) \le \|z + t\|` for
+every $`z : \mathbb{C}` and $`t : \mathbb{R}`, and on the closed sector $`|\arg z| \le \pi - \delta`
+with $`0 \le \delta` the sharp constant is $`\sin (\delta / 2)`
+({forward}`Complex.sin_half_mul_norm_add_le_norm_add_ofReal_of_abs_arg_le`). The squared constant
+$`(1 - \cos \delta) / 2 = \sin (\delta / 2)^2` gives a bound for every real $`t`
+({forward}`Complex.mul_norm_add_le_norm_add_ofReal_of_abs_arg_le`), which the $`\sin (\delta / 2)`
+form strengthens when $`\|z\| + t \ge 0`; for $`0 < \delta` and $`t \ge 0` this bounds the
+reciprocal, $`\|z + t\|^{-1} \le \sin(\delta / 2)^{-1} (\|z\| + t)^{-1}`
+({forward}`TauCeti.inv_norm_add_ofReal_le_of_abs_arg_le`), using $`0 < \sin (\delta / 2)`
+({forward}`TauCeti.sin_half_pos_of_abs_arg_le`). For $`z` in the sector
+$`\operatorname{Re} z \le c \|z\|`, $`c < 1`, around the negative real axis,
+{forward_lean}`(1 - max c (-1)) / 2 * (t + ‖z‖) ≤ ‖t - z‖` for $`0 \le t`, and in multiplicative
+form $`(1 - \max(c, -1)) / 2 \cdot (1 + \|z\| t) \le \|1 - z t\|` for $`0 \le t`
+({forward}`Complex.mul_one_add_le_norm_one_sub_mul`). On a half plane $`\operatorname{Re} z \le r_0`
+with $`Q \ge 4 r_0` or $`\|z\| \ge 8 r_0`, a real $`Q` satisfies $`(Q + \|z\|) / 4 \le \|Q - z\|`
+({forward}`Complex.add_norm_div_four_le_norm_ofReal_sub`). These inequalities control reciprocal
+kernels in sectorial and Stieltjes integrals and resolvent symbols. A nonzero point of such a
+sector, with $`0 < \delta`, lies in the slit plane, as does every point of an exterior sector
+{forward_lean (ns := Complex)}`{z : ℂ | r < ‖z‖ ∧ |arg z| < θ}` with $`0 \le r` and
+$`\theta \le \pi` ({forward}`Complex.setOf_lt_norm_and_abs_arg_lt_subset_inter_slitPlane`), and
+every sector {forward_lean (ns := Complex)}`{z : ℂ | |arg z| < α ∧ r < ‖z‖}` is preconnected
+({forward}`Complex.isPreconnected_setOf_abs_arg_lt_and_lt_norm`).
 
-For open discs centered in a sector, the tangent angle from the origin to `Metric.ball c r` is
-controlled by `r / ‖c‖`: when `0 ≤ δ` and `r ≤ ‖c‖ * sin δ` (with `arg c ± δ` avoiding the
-branch cut), every `z ∈ Metric.ball c r` satisfies `|arg z - arg c| < δ`
-(`Complex.abs_arg_sub_arg_lt_of_mem_ball`), placing the whole disc inside an open sector
-(`Complex.arg_mem_Ioo_of_mem_ball`).
+For open discs centered in a sector, the tangent angle from the origin to
+{forward_lean (ns := Complex)}`Metric.ball (c : ℂ) (r : ℝ)` is controlled by $`r / \|c\|`: when
+$`0 \le \delta` and $`r \le \|c\| \cdot \sin \delta` (with $`\arg c \pm \delta` avoiding the branch
+cut), every {forward_lean (ns := Complex)}`(z : ℂ) ∈ Metric.ball c r` satisfies
+$`|\arg z - \arg c| < \delta` ({forward}`Complex.abs_arg_sub_arg_lt_of_mem_ball`), placing the whole
+disc inside an open sector ({forward}`Complex.arg_mem_Ioo_of_mem_ball`).
 
-Discs whose radii are a fixed multiple `c ≤ 1 / 2` of the norm of their centers, centered at
-the points of a closed sector `|arg z| ≤ θ'`, stay inside every larger open sector `|arg w| < θ`,
-by compactness of the arc of unit directions of the closed sector, and on such discs the norms
-are comparable to the norm of the center (`TauCeti.exists_pos_forall_mem_closedBall_abs_arg_lt`;
-the disc at the vertex is the vertex itself). Discs centered at points with `2 A < ‖z‖` also lie
-in `{A < ‖w‖}`, hence in the truncated sector `{A < ‖w‖, |arg w| < θ}`
-(`TauCeti.closedBall_subset_setOf_lt_norm_and_abs_arg_lt`). The disc statements and proofs are
-adapted from the lean-DLMF project
-(<https://github.com/bjbraams/lean-DLMF>), file `DLMFMathlib/Analysis/Complex/Sector.lean`, where
-the sectors may have any bisector.
+Discs whose radii are a fixed multiple $`c \le 1 / 2` of the norm of their centers, centered at the
+points of a closed sector $`|\arg z| \le \theta'`, stay inside every larger open sector
+$`|\arg w| < \theta`, by compactness of the arc of unit directions of the closed sector, and on such
+discs the norms are comparable to the norm of the center
+({forward}`TauCeti.exists_pos_forall_mem_closedBall_abs_arg_lt`; the disc at the vertex is the
+vertex itself). Discs centered at points with $`2 A < \|z\|` also lie in $`\{A < \|w\|\}`, hence in
+the truncated sector $`\{A < \|w\|, |\arg w| < \theta\}`
+({forward}`TauCeti.closedBall_subset_setOf_lt_norm_and_abs_arg_lt`). The disc statements and proofs
+are adapted from the lean-DLMF project ({url}`https://github.com/bjbraams/lean-DLMF`), file
+[DLMFMathlib/Analysis/Complex/Sector.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMFMathlib/Analysis/Complex/Sector.lean),
+where the sectors may have any bisector.
 
-`Complex.tendsto_add_const_cobounded_sector` transports a fixed complex translation to any
+{forward}`Complex.tendsto_add_const_cobounded_sector` transports a fixed complex translation to any
 wider sector at infinity. In particular, such translations eventually lie in the slit plane
-(`Complex.eventually_add_mem_slitPlane_cobounded_sector`). The sector is empty exactly when
-`π < δ` (`Complex.setOf_abs_arg_le_pi_sub_eq_empty_iff`), and its filter at infinity is
-nontrivial exactly when `δ ≤ π` (`Complex.cobounded_inf_principal_abs_arg_le_pi_sub_neBot_iff`).
-The positive real ray tends to infinity in every such nonempty sector
-(`Complex.tendsto_ofReal_atTop_cobounded_sector`).
+({forward}`Complex.eventually_add_mem_slitPlane_cobounded_sector`). The sector is empty exactly when
+$`\pi < \delta` ({forward}`Complex.setOf_abs_arg_le_pi_sub_eq_empty_iff`), and its filter at
+infinity is nontrivial exactly when $`\delta \le \pi`
+({forward}`Complex.cobounded_inf_principal_abs_arg_le_pi_sub_neBot_iff`). The positive real ray
+tends to infinity in every such nonempty sector
+({forward}`Complex.tendsto_ofReal_atTop_cobounded_sector`).
 
-Multiplication by `u ≠ 0` carries infinity along a set to infinity in a closed sector as soon as
+Multiplication by $`u \ne 0` carries infinity along a set to infinity in a closed sector as soon as
 it carries the nonzero points of the set into the sector
-(`Complex.tendsto_const_mul_cobounded_sector`). For `c > 0`, `z ↦ (c z)⁻¹` carries infinity in a
-closed sector to the vertex of the same sector
-(`Complex.tendsto_inv_ofReal_mul_cobounded_sector`).
+({forward}`Complex.tendsto_const_mul_cobounded_sector`). For $`c > 0`, $`z \mapsto (c z)^{-1}`
+carries infinity in a closed sector to the vertex of the same sector
+({forward}`Complex.tendsto_inv_ofReal_mul_cobounded_sector`).
 -/
 
 public section
@@ -80,7 +86,7 @@ open Complex Real
 
 namespace Complex
 
-/-- The closed sector `|arg z| ≤ π - δ` is empty exactly when `π < δ`. -/
+/-- The closed sector $`|\arg z| \le \pi - \delta` is empty exactly when $`\pi < \delta`. -/
 @[simp]
 theorem setOf_abs_arg_le_pi_sub_eq_empty_iff {δ : ℝ} :
     {z : ℂ | |arg z| ≤ π - δ} = ∅ ↔ π < δ := by
@@ -93,8 +99,9 @@ theorem setOf_abs_arg_le_pi_sub_eq_empty_iff {δ : ℝ} :
   · intro h z hz
     linarith [abs_nonneg (arg z)]
 
-/-- If `(2c - 1) ‖s‖ ≤ re s` with `c ≤ 1`, then `√c * (‖s‖ + t) ≤ ‖s + t‖` for every real `t`.
-For nonnegative `c` and `t` this sharpens `Complex.mul_norm_add_le_norm_add_ofReal`. -/
+/-- If $`(2c - 1) \|s\| \le re s` with $`c \le 1`, then $`\sqrt{c} \cdot (\|s\| + t) \le \|s + t\|`
+for every real {lean}`t`. For nonnegative {lean}`c` and {lean}`t` this sharpens
+{forward}`Complex.mul_norm_add_le_norm_add_ofReal`. -/
 theorem sqrt_mul_norm_add_le_norm_add_ofReal {s : ℂ} {c t : ℝ}
     (hc1 : c ≤ 1) (hs : (2 * c - 1) * ‖s‖ ≤ s.re) :
     Real.sqrt c * (‖s‖ + t) ≤ ‖s + t‖ := by
@@ -117,8 +124,8 @@ theorem sqrt_mul_norm_add_le_norm_add_ofReal {s : ℂ} {c t : ℝ}
   · rw [Real.sqrt_eq_zero_of_nonpos (le_of_not_ge hc), zero_mul]
     exact norm_nonneg _
 
-/-- If `(2c - 1) ‖s‖ ≤ re s` with `0 ≤ c ≤ 1`, then `c * (‖s‖ + t) ≤ ‖s + t‖` for every real
-`t`. -/
+/-- If $`(2c - 1) \|s\| \le re s` with $`0 \le c \le 1`, then $`c \cdot (\|s\| + t) \le \|s + t\|`
+for every real {lean}`t`. -/
 theorem mul_norm_add_le_norm_add_ofReal {s : ℂ} {c t : ℝ}
     (hc : 0 ≤ c) (hc1 : c ≤ 1) (hs : (2 * c - 1) * ‖s‖ ≤ s.re) :
     c * (‖s‖ + t) ≤ ‖s + t‖ := by
@@ -130,8 +137,8 @@ theorem mul_norm_add_le_norm_add_ofReal {s : ℂ} {c t : ℝ}
     exact mul_le_mul_of_nonneg_right hle hst
   · exact (mul_nonpos_of_nonneg_of_nonpos hc hst.le).trans (norm_nonneg _)
 
-/-- On the closed sector `|arg s| ≤ π - δ`, translation by a real `t` satisfies
-`((1 - cos δ) / 2) * (‖s‖ + t) ≤ ‖s + t‖`. -/
+/-- On the closed sector {lean}`|arg s| ≤ π - δ`, translation by a real {lean}`t` satisfies
+$`((1 - \cos \delta) / 2) \cdot (\|s\| + t) \le \|s + t\|`. -/
 theorem mul_norm_add_le_norm_add_ofReal_of_abs_arg_le {s : ℂ} {δ t : ℝ}
     (hδ : 0 ≤ δ) (hs : |s.arg| ≤ Real.pi - δ) :
     ((1 - Real.cos δ) / 2) * (‖s‖ + t) ≤ ‖s + t‖ := by
@@ -145,9 +152,9 @@ theorem mul_norm_add_le_norm_add_ofReal_of_abs_arg_le {s : ℂ} {δ t : ℝ}
     rw [norm_mul_cos_arg] at h
     nlinarith
 
-/-- On the sector `Re z ≤ c ‖z‖`, the difference `t - z` with a nonnegative real `t` satisfies
-`(1 - max c (-1)) / 2 * (t + ‖z‖) ≤ ‖t - z‖`. For `c < 1` this keeps `t - z` away from `0`; for
-`c ≥ 1` the left side is nonpositive. -/
+/-- On the sector $`\operatorname{Re} z \le c \|z\|`, the difference $`t - z` with a nonnegative
+real {lean}`t` satisfies {lean}`(1 - max c (-1)) / 2 * (t + ‖z‖) ≤ ‖t - z‖`. For $`c < 1` this keeps
+$`t - z` away from $`0`; for $`c \ge 1` the left side is nonpositive. -/
 theorem mul_add_norm_le_norm_ofReal_sub {z : ℂ} {c t : ℝ} (ht : 0 ≤ t) (hz : z.re ≤ c * ‖z‖) :
     (1 - max c (-1)) / 2 * (t + ‖z‖) ≤ ‖(t : ℂ) - z‖ := by
   rcases le_or_gt 1 c with hc | hc
@@ -161,10 +168,11 @@ theorem mul_add_norm_le_norm_ofReal_sub {z : ℂ} {c t : ℝ} (ht : 0 ≤ t) (hz
       nlinarith [mul_le_mul_of_nonneg_right (le_max_left c (-1)) (norm_nonneg z)])
   rwa [norm_neg, neg_add_eq_sub, add_comm ‖z‖ t] at h
 
-/-- **The half plane estimate.** For a real `Q` and `z` in the half plane `Re z ≤ r₀`, the
-difference `Q - z` satisfies `(Q + ‖z‖) / 4 ≤ ‖Q - z‖`, provided `Q ≥ 4 r₀` or `‖z‖ ≥ 8 r₀`. For
-`r₀ > 0` the half plane contains a neighbourhood of the closed negative real axis, `0` included,
-unlike the sectors of `Complex.mul_add_norm_le_norm_ofReal_sub`. -/
+/-- *The half plane estimate.* For a real {lean}`Q` and {lean}`z` in the half plane
+$`\operatorname{Re} z \le r_0`, the difference $`Q - z` satisfies $`(Q + \|z\|) / 4 \le \|Q - z\|`,
+provided $`Q \ge 4 r_0` or $`\|z\| \ge 8 r_0`. For $`r_0 > 0` the half plane contains a
+neighbourhood of the closed negative real axis, $`0` included, unlike the sectors of
+{name}`Complex.mul_add_norm_le_norm_ofReal_sub`. -/
 theorem add_norm_div_four_le_norm_ofReal_sub {Q r₀ : ℝ} {z : ℂ}
     (hz : z.re ≤ r₀) (h : 4 * r₀ ≤ Q ∨ 8 * r₀ ≤ ‖z‖) :
     (Q + ‖z‖) / 4 ≤ ‖(Q : ℂ) - z‖ := by
@@ -194,8 +202,9 @@ theorem add_norm_div_four_le_norm_ofReal_sub {Q r₀ : ℝ} {z : ℂ}
       rwa [norm_sub_rev, Complex.norm_real, Real.norm_of_nonneg hQ] at this
     linarith
 
-/-- On the sector `Re r ≤ c ‖r‖`, the numbers `1 - r t` with a nonnegative real `t` satisfy
-`(1 - max c (-1)) / 2 * (1 + ‖r‖ t) ≤ ‖1 - r t‖`, which keeps them away from `0` for `c < 1`. -/
+/-- On the sector $`\operatorname{Re} r \le c \|r\|`, the numbers {lean}`1 - r * t` with a
+nonnegative real {lean}`t` satisfy {lean}`(1 - max c (-1)) / 2 * (1 + ‖r‖ * t) ≤ ‖1 - r * t‖`, which
+keeps them away from $`0` for $`c < 1`. -/
 theorem mul_one_add_le_norm_one_sub_mul {c : ℝ} {r : ℂ} (hr : r.re ≤ c * ‖r‖) {t : ℝ}
     (ht : 0 ≤ t) : (1 - max c (-1)) / 2 * (1 + ‖r‖ * t) ≤ ‖1 - r * t‖ := by
   have hnorm : ‖r * t‖ = ‖r‖ * t := by rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg ht]
@@ -204,8 +213,8 @@ theorem mul_one_add_le_norm_one_sub_mul {c : ℝ} {r : ℂ} (hr : r.re ≤ c * �
     simpa [mul_assoc] using mul_le_mul_of_nonneg_right hr ht)
   rwa [hnorm, Complex.ofReal_one] at h
 
-/-- For every complex `z` and real `t`,
-`‖z + t‖² - (cos (arg z / 2) * (‖z‖ + t))² = (sin (arg z / 2) * (‖z‖ - t))²`. -/
+/-- For every complex {lean}`z` and real {lean}`t`,
+$`\|z + t\|^2 - (\cos(\arg z / 2) (\|z\| + t))^2 = (\sin(\arg z / 2) (\|z\| - t))^2`. -/
 theorem norm_add_ofReal_sq_sub_cos_half_arg_sq (z : ℂ) (t : ℝ) :
     ‖z + (t : ℂ)‖ ^ 2 - (Real.cos (z.arg / 2) * (‖z‖ + t)) ^ 2 =
       (Real.sin (z.arg / 2) * (‖z‖ - t)) ^ 2 := by
@@ -216,12 +225,13 @@ theorem norm_add_ofReal_sq_sub_cos_half_arg_sq (z : ℂ) (t : ℝ) :
   rw [norm_add_ofReal_sq, hre]
   linear_combination -((‖z‖ - t) ^ 2) * hcs
 
-/-- Because `arg z ∈ (-π, π]`, the half-angle cosine `cos (arg z / 2)` is always nonnegative. -/
+/-- Because $`\arg z \in (-\pi, \pi]`, the half-angle cosine {lean}`cos (arg z / 2)` is always
+nonnegative. -/
 theorem cos_half_arg_nonneg (z : ℂ) : 0 ≤ Real.cos (z.arg / 2) :=
   Real.cos_nonneg_of_mem_Icc ⟨by linarith [neg_pi_lt_arg z], by linarith [arg_le_pi z]⟩
 
-/-- The half-angle cosine `cos (arg z / 2)` is strictly positive iff `z` does not lie on the
-negative real axis (`arg z ≠ π`). -/
+/-- The half-angle cosine {lean}`cos (arg z / 2)` is strictly positive iff {lean}`z` does not lie on
+the negative real axis ({lean}`arg z ≠ π`). -/
 theorem cos_half_arg_pos_iff {z : ℂ} : 0 < Real.cos (z.arg / 2) ↔ z.arg ≠ Real.pi := by
   refine ⟨fun h hpi ↦ ?_, fun hne ↦ ?_⟩
   · rw [hpi, Real.cos_pi_div_two] at h
@@ -229,11 +239,12 @@ theorem cos_half_arg_pos_iff {z : ℂ} : 0 < Real.cos (z.arg / 2) ↔ z.arg ≠ 
   · exact Real.cos_pos_of_mem_Ioo ⟨by linarith [neg_pi_lt_arg z],
       by linarith [lt_of_le_of_ne (arg_le_pi z) hne]⟩
 
-/-- Every point of the slit plane has `0 < cos (arg z / 2)`. -/
+/-- Every point of the slit plane has $`0 < \cos(\arg z / 2)`. -/
 theorem cos_half_arg_pos {z : ℂ} (hz : z ∈ slitPlane) : 0 < Real.cos (z.arg / 2) :=
   cos_half_arg_pos_iff.mpr (mem_slitPlane_iff_arg.mp hz).1
 
-/-- For every complex `z` and real `t`, `|cos (arg z / 2) * (‖z‖ + t)| ≤ ‖z + t‖`. -/
+/-- For every complex {lean}`z` and real {lean}`t`,
+$`|\cos (\arg z / 2) \cdot (\|z\| + t)| \le \|z + t\|`. -/
 theorem abs_cos_half_arg_mul_norm_add_le_norm_add_ofReal (z : ℂ) (t : ℝ) :
     |Real.cos (z.arg / 2) * (‖z‖ + t)| ≤ ‖z + (t : ℂ)‖ := by
   have hsq : (Real.cos (z.arg / 2) * (‖z‖ + t)) ^ 2 ≤ ‖z + (t : ℂ)‖ ^ 2 := by
@@ -241,14 +252,14 @@ theorem abs_cos_half_arg_mul_norm_add_le_norm_add_ofReal (z : ℂ) (t : ℝ) :
       sq_nonneg (Real.sin (z.arg / 2) * (‖z‖ - t))]
   simpa only [abs_norm] using sq_le_sq.mp hsq
 
-/-- Sharp half-angle translation lower bound: `cos (arg z / 2) * (‖z‖ + t) ≤ ‖z + t‖` for every
-complex `z` and real `t`. -/
+/-- Sharp half-angle translation lower bound: $`\cos (\arg z / 2) \cdot (\|z\| + t) \le \|z + t\|`
+for every complex {lean}`z` and real {lean}`t`. -/
 theorem cos_half_arg_mul_norm_add_le_norm_add_ofReal (z : ℂ) (t : ℝ) :
     Real.cos (z.arg / 2) * (‖z‖ + t) ≤ ‖z + (t : ℂ)‖ :=
   (le_abs_self _).trans (abs_cos_half_arg_mul_norm_add_le_norm_add_ofReal z t)
 
-/-- On the closed sector `|arg z| ≤ π - δ` with `0 ≤ δ`, the half-angle cosine satisfies
-`sin (δ / 2) ≤ cos (arg z / 2)`. -/
+/-- On the closed sector {lean}`|arg z| ≤ π - δ` with $`0 \le \delta`, the half-angle cosine
+satisfies $`\sin(\delta / 2) \le \cos(\arg z / 2)`. -/
 theorem sin_half_le_cos_half_arg_of_abs_arg_le {z : ℂ} {δ : ℝ}
     (hδ : 0 ≤ δ) (hs : |z.arg| ≤ Real.pi - δ) :
     Real.sin (δ / 2) ≤ Real.cos (z.arg / 2) := by
@@ -259,8 +270,8 @@ theorem sin_half_le_cos_half_arg_of_abs_arg_le {z : ℂ} {δ : ℝ}
     (by linarith [Real.pi_pos]) hle
   rwa [Real.cos_abs, Real.cos_pi_div_two_sub] at hcos
 
-/-- On the closed sector `|arg z| ≤ π - δ` with `0 ≤ δ`, every real translate `z + t` satisfies
-`sin (δ / 2) * (‖z‖ + t) ≤ ‖z + t‖`. -/
+/-- On the closed sector {lean}`|arg z| ≤ π - δ` with $`0 \le \delta`, every real translate $`z + t`
+satisfies $`\sin (\delta / 2) \cdot (\|z\| + t) \le \|z + t\|`. -/
 theorem sin_half_mul_norm_add_le_norm_add_ofReal_of_abs_arg_le {z : ℂ} {δ : ℝ}
     (hδ : 0 ≤ δ) (hs : |z.arg| ≤ Real.pi - δ) (t : ℝ) :
     Real.sin (δ / 2) * (‖z‖ + t) ≤ ‖z + (t : ℂ)‖ := by
@@ -272,25 +283,26 @@ theorem sin_half_mul_norm_add_le_norm_add_ofReal_of_abs_arg_le {z : ℂ} {δ : �
       (cos_half_arg_mul_norm_add_le_norm_add_ofReal z t)
   · exact (mul_nonpos_of_nonneg_of_nonpos hsin hzt.le).trans (norm_nonneg _)
 
-/-- A nonzero complex number with `|arg s| < π` lies in the slit plane. -/
+/-- A nonzero complex number with {lean}`|arg s| < π` lies in the slit plane. -/
 theorem mem_slitPlane_of_abs_arg_lt {s : ℂ} (hs : |s.arg| < Real.pi) (hs0 : s ≠ 0) :
     s ∈ slitPlane :=
   mem_slitPlane_iff_arg.mpr ⟨fun h ↦ by rw [h, abs_of_pos Real.pi_pos] at hs; exact hs.false, hs0⟩
 
-/-- A nonzero complex number in the closed sector `|arg s| ≤ π - δ`, with `0 < δ`, lies in the
-slit plane. -/
+/-- A nonzero complex number in the closed sector {lean}`|arg s| ≤ π - δ`, with $`0 < \delta`, lies
+in the slit plane. -/
 theorem mem_slitPlane_of_abs_arg_le {s : ℂ} {δ : ℝ} (hδ : 0 < δ) (hs : |s.arg| ≤ Real.pi - δ)
     (hs0 : s ≠ 0) : s ∈ slitPlane :=
   mem_slitPlane_of_abs_arg_lt (by linarith) hs0
 
-/-- For `0 ≤ r` and `θ ≤ π`, the open exterior sector `{z : ℂ | r < ‖z‖ ∧ |arg z| < θ}` lies in
-the slit exterior `{z | r < ‖z‖} ∩ slitPlane`. -/
+/-- For $`0 \le r` and $`\theta \le \pi`, the open exterior sector
+{lean}`{z : ℂ | r < ‖z‖ ∧ |arg z| < θ}` lies in the slit exterior {lean}`{z | r < ‖z‖} ∩ slitPlane`.
+-/
 theorem setOf_lt_norm_and_abs_arg_lt_subset_inter_slitPlane {r θ : ℝ} (hr : 0 ≤ r)
     (hθ : θ ≤ Real.pi) : {z : ℂ | r < ‖z‖ ∧ |z.arg| < θ} ⊆ {z | r < ‖z‖} ∩ slitPlane :=
   fun _ hz ↦ ⟨hz.1, mem_slitPlane_of_abs_arg_lt (hz.2.trans_le hθ)
     (norm_pos_iff.1 (hr.trans_lt hz.1))⟩
 
-/-- Every sector `{z : ℂ | |arg z| < α ∧ r < ‖z‖}` is preconnected. -/
+/-- Every sector {lean}`{z : ℂ | |arg z| < α ∧ r < ‖z‖}` is preconnected. -/
 theorem isPreconnected_setOf_abs_arg_lt_and_lt_norm {α r : ℝ} :
     IsPreconnected {z : ℂ | |z.arg| < α ∧ r < ‖z‖} := by
   let φ : ℝ × ℝ → ℂ := fun p ↦ (p.1 : ℂ) * Complex.exp ((p.2 : ℂ) * Complex.I)
@@ -320,8 +332,9 @@ theorem isPreconnected_setOf_abs_arg_lt_and_lt_norm {α r : ℝ} :
   exact ((Set.ordConnected_Ici.inter Set.ordConnected_Ioi).isPreconnected.prod
     isPreconnected_Ioo).image φ hφ.continuousOn
 
-/-- **Tangent-angle bound on `ball 1 (sin δ)`.** If `0 ≤ δ` and `‖u‖ < sin δ`, then
-`|(1 + u).arg| < δ`; the bound is sharp for `δ ≤ π / 2`. -/
+/-- *Tangent-angle bound on $`\operatorname{ball}(1, \sin \delta)`.* If $`0 \le \delta` and
+$`\|u\| < \sin \delta`, then {lean}`|(1 + u).arg| < δ`; the bound is sharp for
+$`\delta \le \pi / 2`. -/
 theorem abs_arg_one_add_lt_of_norm_lt_sin {u : ℂ} {δ : ℝ}
     (hδ₀ : 0 ≤ δ) (hu : ‖u‖ < Real.sin δ) :
     |(1 + u).arg| < δ := by
@@ -353,8 +366,8 @@ theorem abs_arg_one_add_lt_of_norm_lt_sin {u : ℂ} {δ : ℝ}
     ⟨by linarith [hδ₀, Real.pi_pos], hδ₁⟩
     ⟨by linarith [abs_nonneg (1 + u).arg, Real.pi_pos], harg_pi.le⟩).mpr hge |>.not_gt hsin_lt
 
-/-- If `z ∈ Metric.ball c r` with `r ≤ ‖c‖ * sin δ` (`0 ≤ δ`) and `[arg c - δ, arg c + δ]`
-lies in `[-π, π]`, then `|arg z - arg c| < δ`. -/
+/-- If {lean}`z ∈ Metric.ball c r` with $`r \le \|c\| \cdot \sin \delta` ($`0 \le \delta`) and
+{lean}`[arg c - δ, arg c + δ]` lies in $`[-\pi, \pi]`, then {lean}`|arg z - arg c| < δ`. -/
 theorem abs_arg_sub_arg_lt_of_mem_ball {c z : ℂ} {r δ : ℝ}
     (hδ₀ : 0 ≤ δ)
     (hlo : -Real.pi ≤ c.arg - δ) (hhi : c.arg + δ ≤ Real.pi)
@@ -386,9 +399,10 @@ theorem abs_arg_sub_arg_lt_of_mem_ball {c z : ℂ} {r δ : ℝ}
   rw [hz_eq, arg_mul hc h1u_ne hIoc]
   simpa using harg_u
 
-/-- **Sector containment for an open disc.** If `θ₁` and `θ₂` lie in `[-π, π]`, and
-`0 ≤ δ ≤ min (arg c - θ₁) (θ₂ - arg c)` with `r ≤ ‖c‖ * sin δ`, then every
-`z ∈ Metric.ball c r` satisfies `z.arg ∈ Set.Ioo θ₁ θ₂`. -/
+/-- *Sector containment for an open disc.* If {lean}`θ₁` and {lean}`θ₂` lie in $`[-\pi, \pi]`, and
+$`0 \le \delta \le \min(\arg c - \theta_1, \theta_2 - \arg c)` with
+$`r \le \|c\| \cdot \sin \delta`, then every {lean}`z ∈ Metric.ball c r` satisfies
+{lean}`z.arg ∈ Set.Ioo θ₁ θ₂`. -/
 theorem arg_mem_Ioo_of_mem_ball {θ₁ θ₂ : ℝ} {c z : ℂ} {r δ : ℝ}
     (hθ₁ : -Real.pi ≤ θ₁) (hθ₂ : θ₂ ≤ Real.pi)
     (hδ₀ : 0 ≤ δ)
@@ -405,14 +419,15 @@ namespace TauCeti
 
 open Complex Metric Set
 
-/-- A closed sector `|arg z| ≤ π - δ` with `0 < δ` has `0 < sin (δ / 2)`: the sector forces
-`δ ≤ π`. -/
+/-- A closed sector {lean}`|arg z| ≤ π - δ` with $`0 < \delta` has $`0 < \sin (\delta / 2)`: the
+sector forces $`\delta \le \pi`. -/
 theorem sin_half_pos_of_abs_arg_le {z : ℂ} {δ : ℝ} (hδ : 0 < δ) (hs : |z.arg| ≤ Real.pi - δ) :
     0 < Real.sin (δ / 2) :=
   Real.sin_pos_of_pos_of_lt_pi (by linarith) (by linarith [abs_nonneg z.arg, Real.pi_pos])
 
-/-- On the closed sector `|arg z| ≤ π - δ` with `0 < δ`, the reciprocal of every nonnegative real
-translate satisfies `‖z + t‖⁻¹ ≤ sin (δ / 2)⁻¹ (‖z‖ + t)⁻¹`. -/
+/-- On the closed sector {lean}`|arg z| ≤ π - δ` with $`0 < \delta`, the reciprocal of every
+nonnegative real translate satisfies $`\|z + t\|^{-1} \le \sin(\delta / 2)^{-1} (\|z\| + t)^{-1}`.
+-/
 theorem inv_norm_add_ofReal_le_of_abs_arg_le {z : ℂ} {δ : ℝ} (hδ : 0 < δ)
     (hs : |z.arg| ≤ Real.pi - δ) {t : ℝ} (ht : 0 ≤ t) :
     ‖z + (t : ℂ)‖⁻¹ ≤ (Real.sin (δ / 2))⁻¹ * (‖z‖ + t)⁻¹ := by
@@ -425,8 +440,9 @@ theorem inv_norm_add_ofReal_le_of_abs_arg_le {z : ℂ} {δ : ℝ} (hδ : 0 < δ)
   · exact inv_anti₀ (mul_pos (sin_half_pos_of_abs_arg_le hδ hs) h)
       (sin_half_mul_norm_add_le_norm_add_ofReal_of_abs_arg_le hδ.le hs t)
 
-/-- For `θ' < θ ≤ π`, the closed balls of radius `c ‖z‖` around the points `z` of the closed
-sector `|arg z| ≤ θ'` stay in the open sector `|arg w| < θ`, for some `0 < c ≤ 1 / 2`. -/
+/-- For $`\theta' < \theta \le \pi`, the closed balls of radius $`c \|z\|` around the points $`z` of
+the closed sector $`|\arg z| \le \theta'` stay in the open sector $`|\arg w| < \theta`, for some
+$`0 < c \le 1 / 2`. -/
 private theorem exists_pos_forall_mem_closedBall_abs_arg_lt_of_le_pi {θ θ' : ℝ} (hθ : θ ≤ π)
     (hθ' : θ' < θ) : ∃ c > 0, c ≤ 1 / 2 ∧ ∀ z : ℂ, |z.arg| ≤ θ' →
       ∀ w ∈ closedBall z (c * ‖z‖), |w.arg| < θ := by
@@ -460,9 +476,10 @@ private theorem exists_pos_forall_mem_closedBall_abs_arg_lt_of_le_pi {θ θ' : �
   have hwU := (hδU (mem_cthickening_of_dist_le _ _ _ K hunit hdist)).2
   rwa [Set.mem_preimage, Set.mem_Iio, arg_div_ofReal w hz0] at hwU
 
-/-- For `θ' < θ` there is `0 < c ≤ 1 / 2` such that the closed balls of radius `c ‖z‖` around
-the points `z` of the closed sector `|arg z| ≤ θ'` stay in the open sector `|arg w| < θ`, and the
-norms in these balls lie between `‖z‖ / 2` and `2 ‖z‖`. -/
+/-- For $`\theta' < \theta` there is $`0 < c \le 1 / 2` such that the closed balls of radius
+$`c \|z\|` around the points $`z` of the closed sector $`|\arg z| \le \theta'` stay in the open
+sector $`|\arg w| < \theta`, and the norms in these balls lie between $`\|z\| / 2` and $`2 \|z\|`.
+-/
 theorem exists_pos_forall_mem_closedBall_abs_arg_lt {θ θ' : ℝ} (hθ' : θ' < θ) :
     ∃ c > 0, c ≤ 1 / 2 ∧ ∀ z : ℂ, |z.arg| ≤ θ' → ∀ w ∈ closedBall z (c * ‖z‖),
       |w.arg| < θ ∧ ‖z‖ / 2 ≤ ‖w‖ ∧ ‖w‖ ≤ 2 * ‖z‖ := by
@@ -479,9 +496,9 @@ theorem exists_pos_forall_mem_closedBall_abs_arg_lt {θ θ' : ℝ} (hθ' : θ' <
   rw [norm_sub_rev] at h1
   constructor <;> linarith
 
-/-- If `c ≤ 1 / 2`, the closed ball of radius `c ‖z‖` around `z` lies in the open sector
-`|arg w| < θ`, and `2 A < ‖z‖`, then the ball lies in the truncated sector
-`{A < ‖w‖, |arg w| < θ}`: its points have norm at least `‖z‖ / 2`. -/
+/-- If $`c \le 1 / 2`, the closed ball of radius $`c \|z\|` around {lean}`z` lies in the open sector
+$`|\arg w| < \theta`, and $`2 A < \|z\|`, then the ball lies in the truncated sector
+$`\{A < \|w\|, |\arg w| < \theta\}`: its points have norm at least $`\|z\| / 2`. -/
 theorem closedBall_subset_setOf_lt_norm_and_abs_arg_lt {θ A c : ℝ} {z : ℂ} (hc : c ≤ 1 / 2)
     (hball : ∀ w ∈ closedBall z (c * ‖z‖), |w.arg| < θ) (hz : 2 * A < ‖z‖) :
     closedBall z (c * ‖z‖) ⊆ {w | A < ‖w‖ ∧ |w.arg| < θ} := fun w hw => by
@@ -497,8 +514,8 @@ namespace Complex
 
 open Filter Bornology Topology
 
-/-- The positive real ray tends to infinity in every closed sector `|arg z| ≤ π - δ`
-with `δ ≤ π`, including the boundary case `δ = π`. -/
+/-- The positive real ray tends to infinity in every closed sector $`|\arg z| \le \pi - \delta`
+with $`\delta \le \pi`, including the boundary case $`\delta = \pi`. -/
 theorem tendsto_ofReal_atTop_cobounded_sector {δ : ℝ} (hδ : δ ≤ π) :
     Tendsto (fun x : ℝ => (x : ℂ)) atTop
       (cobounded ℂ ⊓ 𝓟 {z : ℂ | |arg z| ≤ π - δ}) := by
@@ -509,8 +526,8 @@ theorem tendsto_ofReal_atTop_cobounded_sector {δ : ℝ} (hδ : δ ≤ π) :
     simp only [arg_ofReal_of_nonneg hx, abs_zero]
     linarith
 
-/-- The filter at infinity in the closed sector `|arg z| ≤ π - δ` is nontrivial exactly
-when `δ ≤ π`, including the positive real ray at `δ = π`. -/
+/-- The filter at infinity in the closed sector $`|\arg z| \le \pi - \delta` is nontrivial exactly
+when $`\delta \le \pi`, including the positive real ray at $`\delta = \pi`. -/
 @[simp]
 theorem cobounded_inf_principal_abs_arg_le_pi_sub_neBot_iff {δ : ℝ} :
     (cobounded ℂ ⊓ 𝓟 {z : ℂ | |arg z| ≤ π - δ}).NeBot ↔ δ ≤ π := by
@@ -547,9 +564,9 @@ theorem eventually_add_mem_slitPlane_cobounded_sector (a : ℂ) {δ : ℝ} (hδ 
     with z hz0 hz
   exact mem_slitPlane_of_abs_arg_le (half_pos hδ) hz hz0
 
-/-- Multiplication by `u ≠ 0` carries the filter at infinity along a set `S` to the filter at
-infinity in the closed sector `|arg w| ≤ θ`, when it carries the nonzero points of `S` into the
-sector. -/
+/-- Multiplication by $`u \ne 0` carries the filter at infinity along a set {lean}`S` to the filter
+at infinity in the closed sector $`|\arg w| \le \theta`, when it carries the nonzero points of
+{lean}`S` into the sector. -/
 theorem tendsto_const_mul_cobounded_sector {u : ℂ} (hu : u ≠ 0) {S : Set ℂ} {θ : ℝ}
     (hS : ∀ z ∈ S, z ≠ 0 → |arg (u * z)| ≤ θ) :
     Tendsto (fun z : ℂ => u * z) (cobounded ℂ ⊓ 𝓟 S) (cobounded ℂ ⊓ 𝓟 {w : ℂ | |arg w| ≤ θ}) := by
@@ -559,8 +576,8 @@ theorem tendsto_const_mul_cobounded_sector {u : ℂ} (hu : u ≠ 0) {S : Set ℂ
     mem_inf_of_right (mem_principal_self S)] with z hz0 hz
   exact hS z hz hz0
 
-/-- For `c > 0`, as `z → ∞` in the closed sector `|arg z| ≤ θ`, `(c z)⁻¹ → 0` in the same
-sector. -/
+/-- For $`c > 0`, as $`z \to \infty` in the closed sector $`|\arg z| \le \theta`,
+$`(c z)^{-1} \to 0` in the same sector. -/
 theorem tendsto_inv_ofReal_mul_cobounded_sector {c : ℝ} (hc : 0 < c) (θ : ℝ) :
     Tendsto (fun z : ℂ => (c * z)⁻¹) (cobounded ℂ ⊓ 𝓟 {z : ℂ | |arg z| ≤ θ})
       (𝓝 0 ⊓ 𝓟 {w : ℂ | |arg w| ≤ θ}) := by

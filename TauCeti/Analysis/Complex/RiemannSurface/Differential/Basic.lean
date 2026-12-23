@@ -12,62 +12,77 @@ import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 import TauCeti.Geometry.Manifold.ChartedSpace
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Meromorphic and holomorphic `1`-forms on a Riemann surface
+# Meromorphic and holomorphic $`1`-forms on a Riemann surface
 
-A `1`-form on a Riemann surface `X` assigns to each point `x` a complex covector, a `ℂ`-linear map
-`TangentSpace 𝓘(ℂ) x →L[ℂ] ℂ`; these are the fibres of the holomorphic cotangent bundle
-`TauCeti.CotangentBundle 𝓘(ℂ) X`. This file calls such a field of covectors, with no regularity
-imposed, a `TauCeti.RiemannSurface.OneForm X`. In a chart `z = e` of the maximal atlas every
-covector is a multiple of the differential `dz = de` of the chart
-(`TauCeti.RiemannSurface.OneForm.coeff_smul_mvfderiv`), so `ω = f dz` locally, where the
-**coefficient** `f = TauCeti.RiemannSurface.OneForm.coeff ω e` is `ω` evaluated on the coordinate
-vector field `∂/∂z`. Changing to a second chart `w` multiplies the coefficient by the derivative of
-the transition map: if `ω = f dz = g dw` then `g(w) = f(z(w)) · dz/dw`
-(`TauCeti.RiemannSurface.OneForm.coeff_eq_coeff_mul_deriv`). This is the classical description of
-a differential as a family of local expressions `f(z) dz` related by the chain rule.
+A $`1`-form on a Riemann surface $`X` assigns to each point $`x` a complex covector, a
+$`\mathbb{C}`-linear map $`T_x X \to \mathbb{C}`; these are the fibres of the holomorphic
+cotangent bundle of $`X`, built by
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Cotangent.Basic")}`TauCeti.CotangentBundle`.
+This file calls such a field of covectors, with no regularity imposed, a
+{forward}`TauCeti.RiemannSurface.OneForm` $`X`. In a chart $`z = e` of the maximal atlas every
+covector is a multiple of the differential $`dz = de` of the chart
+({forward}`TauCeti.RiemannSurface.OneForm.coeff_smul_mvfderiv`), so $`\omega = f dz` locally, where
+the *coefficient* $`f`, given by {forward}`TauCeti.RiemannSurface.OneForm.coeff` applied to
+$`\omega` and $`e`, is $`\omega` evaluated on the coordinate vector field $`\partial/\partial z`.
+Changing to a second chart $`w` multiplies the coefficient by the derivative of the transition map:
+if $`\omega = f dz = g dw` then $`g(w) = f(z(w)) \cdot dz/dw`
+({forward}`TauCeti.RiemannSurface.OneForm.coeff_eq_coeff_mul_deriv`). This is the classical
+description of a differential as a family of local expressions $`f(z)\, dz` related by the chain
+rule.
 
 Since transition maps are holomorphic with nowhere vanishing derivative, being meromorphic or
-holomorphic at `x`, and the order `ord_x ω ∈ WithTop ℤ`, may be computed from the coefficient in any
-chart of the maximal atlas at `x`
-(`TauCeti.RiemannSurface.OneForm.meromorphicAt_iff_of_mem_maximalAtlas`,
-`TauCeti.RiemannSurface.OneForm.holomorphicAt_iff_of_mem_maximalAtlas` and
-`TauCeti.RiemannSurface.OneForm.order_eq_of_mem_maximalAtlas`). As for functions, meromorphy and the
-order only see a punctured neighbourhood of `x`, so the value of a meromorphic `1`-form at a pole
-is junk.
+holomorphic at $`x`, and the order $`\operatorname{ord}_x \omega` in {lean}`WithTop ℤ`, may be
+computed from the coefficient in any chart of the maximal atlas at $`x`
+({forward}`TauCeti.RiemannSurface.OneForm.meromorphicAt_iff_of_mem_maximalAtlas`,
+{forward}`TauCeti.RiemannSurface.OneForm.holomorphicAt_iff_of_mem_maximalAtlas` and
+{forward}`TauCeti.RiemannSurface.OneForm.order_eq_of_mem_maximalAtlas`). As for functions,
+meromorphy and the order only see a punctured neighbourhood of $`x`, so the value of a meromorphic
+$`1`-form at a pole is junk.
 
-Meromorphic `1`-forms form a module over meromorphic functions, with
-`ord_x (f ω) = ord_x f + ord_x ω` (`TauCeti.RiemannSurface.OneForm.order_smul`). The differential
-`df` of a function `f : X → ℂ` is Mathlib's `mvfderiv 𝓘(ℂ) f`. Its coefficient in a chart is the
-derivative of the chart representative of `f`, so `df` is meromorphic when `f` is, with
-`ord_x df = ord_x f - 1` at the zeros and poles of `f`; at a point where `f` is holomorphic and
-nonconstant, `ord_x df` is one less than the local multiplicity of `f`, the ramification index.
+Meromorphic $`1`-forms form a module over meromorphic functions, with
+$`\operatorname{ord}_x(f(\omega)) = \operatorname{ord}_x f + \operatorname{ord}_x \omega`
+({forward}`TauCeti.RiemannSurface.OneForm.order_smul`). The differential $`df` of a function
+$`f : X \to \mathbb{C}` is Mathlib's {name}`mvfderiv` of $`f` for the model
+{lean}`modelWithCornersSelf ℂ ℂ`. Its coefficient in a chart is the derivative
+of the chart representative of $`f`, so $`df` is meromorphic when $`f` is, with
+$`\operatorname{ord}_x df = \operatorname{ord}_x f - 1` at the zeros and poles of $`f`; at a point
+where $`f` is holomorphic and nonconstant, $`\operatorname{ord}_x df` is one less than the local
+multiplicity of $`f`, the ramification index.
 
 ## Main definitions
 
-* `TauCeti.RiemannSurface.OneForm X`: fields of complex covectors on `X`.
-* `TauCeti.RiemannSurface.OneForm.coeff ω e`: the coefficient of `ω` in the chart `e`.
-* `TauCeti.RiemannSurface.OneForm.MeromorphicAt`, `TauCeti.RiemannSurface.OneForm.HolomorphicAt`
-  and `TauCeti.RiemannSurface.OneForm.order`: meromorphy, holomorphy and the order at a point.
-* `TauCeti.RiemannSurface.holomorphicOneForms X`: the vector space of holomorphic `1`-forms.
+* {forward}`TauCeti.RiemannSurface.OneForm` $`X`: fields of complex covectors on $`X`.
+* {forward}`TauCeti.RiemannSurface.OneForm.coeff` applied to $`\omega` and $`e`: the coefficient of
+  $`\omega` in the chart $`e`.
+* {forward}`TauCeti.RiemannSurface.OneForm.MeromorphicAt`,
+  {forward}`TauCeti.RiemannSurface.OneForm.HolomorphicAt` and
+  {forward}`TauCeti.RiemannSurface.OneForm.order`: meromorphy, holomorphy and the order at a point.
+* {forward}`TauCeti.RiemannSurface.holomorphicOneForms` $`X`: the vector space of holomorphic
+  $`1`-forms.
 
 ## Main results
 
-* `TauCeti.RiemannSurface.OneForm.coeff_smul_mvfderiv`: `ω = f dz` in a chart.
-* `TauCeti.RiemannSurface.OneForm.coeff_eq_coeff_mul_deriv`: the transformation law.
-* `TauCeti.RiemannSurface.OneForm.order_smul`: `ord_x (f ω) = ord_x f + ord_x ω`.
-* `TauCeti.RiemannSurface.OneForm.order_mvfderiv`: `ord_x df = ord_x f - 1` at zeros and poles.
-* `TauCeti.RiemannSurface.OneForm.order_mvfderiv_eq_localMultiplicity_sub_one`: `ord_x df` is the
-  ramification index minus one.
+* {forward}`TauCeti.RiemannSurface.OneForm.coeff_smul_mvfderiv`: $`\omega = f dz` in a chart.
+* {forward}`TauCeti.RiemannSurface.OneForm.coeff_eq_coeff_mul_deriv`: the transformation law.
+* {forward}`TauCeti.RiemannSurface.OneForm.order_smul`:
+  $`\operatorname{ord}_x(f(\omega)) = \operatorname{ord}_x f + \operatorname{ord}_x \omega`.
+* {forward}`TauCeti.RiemannSurface.OneForm.order_mvfderiv`:
+  $`\operatorname{ord}_x df = \operatorname{ord}_x f - 1` at zeros and poles.
+* {forward}`TauCeti.RiemannSurface.OneForm.order_mvfderiv_eq_localMultiplicity_sub_one`:
+  $`\operatorname{ord}_x df` is the ramification index minus one.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
   §9 (holomorphic and meromorphic differential forms, their local expressions and orders).
-* Rick Miranda, *Algebraic Curves and Riemann Surfaces*, Graduate Studies in Mathematics 5,
-  American Mathematical Society, 1995, Chapter IV §1 (holomorphic and meromorphic `1`-forms, the
-  transformation rule, and the order of a meromorphic `1`-form).
+* Rick Miranda, _Algebraic Curves and Riemann Surfaces_, Graduate Studies in Mathematics 5,
+  American Mathematical Society, 1995, Chapter IV §1 (holomorphic and meromorphic $`1`-forms, the
+  transformation rule, and the order of a meromorphic $`1`-form).
 -/
 
 public noncomputable section
@@ -80,11 +95,13 @@ namespace TauCeti.RiemannSurface
 
 variable (X : Type*) [TopologicalSpace X] [ChartedSpace ℂ X]
 
-/-- A **`1`-form** on a Riemann surface `X`, with no regularity imposed: a complex covector
-`TangentSpace 𝓘(ℂ) x →L[ℂ] ℂ` at each point `x`, the fibre of the holomorphic cotangent bundle
-`TauCeti.CotangentBundle 𝓘(ℂ) X`. Meromorphic and holomorphic `1`-forms are the fields satisfying
-`TauCeti.RiemannSurface.OneForm.MeromorphicAt` and `TauCeti.RiemannSurface.OneForm.HolomorphicAt`
-at every point. -/
+/-- A *$`1`-form* on a Riemann surface {lean}`X`, with no regularity imposed: a complex covector
+$`T_x X \to \mathbb{C}` at each point $`x`, the fibre of the holomorphic cotangent bundle
+of {lean}`X`, built by
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Cotangent.Basic")}`TauCeti.CotangentBundle`.
+Meromorphic and holomorphic $`1`-forms are the fields satisfying
+{forward}`TauCeti.RiemannSurface.OneForm.MeromorphicAt` and
+{forward}`TauCeti.RiemannSurface.OneForm.HolomorphicAt` at every point. -/
 abbrev OneForm : Type _ := (x : X) → TangentSpace 𝓘(ℂ) x →L[ℂ] ℂ
 
 variable {X}
@@ -102,16 +119,17 @@ theorem covector_ext {y : X} {p q : TangentSpace 𝓘(ℂ) y →L[ℂ] ℂ} {v :
 
 namespace OneForm
 
-/-- The **coefficient** of a `1`-form `ω` in a chart `z = e`: the function `f` with `ω = f dz`,
-that is, `ω` evaluated on the coordinate vector `∂/∂z = d(e⁻¹)(1)` at `e⁻¹ z`
-(`TauCeti.RiemannSurface.OneForm.coeff_smul_mvfderiv`). -/
+/-- The *coefficient* of a $`1`-form {lean}`ω` in a chart $`z = e`: the function $`f` with
+$`\omega = f dz`, that is, {lean}`ω` evaluated on the coordinate vector
+$`\partial/\partial z = d(e^{-1})(1)` at $`e^{-1} z`
+({forward}`TauCeti.RiemannSurface.OneForm.coeff_smul_mvfderiv`). -/
 def coeff (ω : OneForm X) (e : OpenPartialHomeomorph X ℂ) (z : ℂ) : ℂ :=
   ω (e.symm z) (mfderiv 𝓘(ℂ) 𝓘(ℂ) e.symm z ((NormedSpace.fromTangentSpace z).symm 1))
 
 variable {ω : OneForm X} {e e' : OpenPartialHomeomorph X ℂ}
 
-/-- The differential of a chart takes the value `1` on the coordinate vector `∂/∂z` of the
-chart. -/
+/-- The differential of a chart takes the value $`1` on the coordinate vector $`\partial/\partial z`
+of the chart. -/
 theorem mvfderiv_mfderiv_symm (he : e ∈ maximalAtlas 𝓘(ℂ) 1 X) {z : ℂ} (hz : z ∈ e.target) :
     mvfderiv 𝓘(ℂ) e (e.symm z)
       (mfderiv 𝓘(ℂ) 𝓘(ℂ) e.symm z ((NormedSpace.fromTangentSpace z).symm 1)) = 1 := by
@@ -130,8 +148,8 @@ theorem mvfderiv_ne_zero (he : e ∈ maximalAtlas 𝓘(ℂ) 1 X) {y : X} (hy : y
   rw [e.left_inv hy, h0] at h
   simp at h
 
-/-- **`ω = f dz` in a chart.** At a point of the chart `e`, the covector `ω` is its coefficient in
-`e` times the differential `de` of the chart. -/
+/-- *$`\omega = f dz` in a chart.* At a point of the chart {lean}`e`, the covector {lean}`ω` is its
+coefficient in {lean}`e` times the differential $`de` of the chart. -/
 theorem coeff_smul_mvfderiv (ω : OneForm X) (he : e ∈ maximalAtlas 𝓘(ℂ) 1 X) {z : ℂ}
     (hz : z ∈ e.target) :
     ω.coeff e z • mvfderiv 𝓘(ℂ) e (e.symm z) = ω (e.symm z) := by
@@ -140,8 +158,8 @@ theorem coeff_smul_mvfderiv (ω : OneForm X) (he : e ∈ maximalAtlas 𝓘(ℂ) 
     (fun h0 ↦ by rw [h0, map_zero] at hv; exact zero_ne_one hv) ?_
   rw [smul_apply, hv, smul_eq_mul, mul_one, coeff]
 
-/-- The coefficient of `ω` in a chart is the unique scalar `c` with `ω = c de` at the
-corresponding point. -/
+/-- The coefficient of {lean}`ω` in a chart is the unique scalar {lean}`c` with $`\omega = c de` at
+the corresponding point. -/
 theorem coeff_eq_iff (ω : OneForm X) (he : e ∈ maximalAtlas 𝓘(ℂ) 1 X) {y : X}
     (hy : y ∈ e.source) {c : ℂ} : ω.coeff e (e y) = c ↔ c • mvfderiv 𝓘(ℂ) e y = ω y := by
   have h := ω.coeff_smul_mvfderiv he (e.map_source hy)
@@ -149,7 +167,9 @@ theorem coeff_eq_iff (ω : OneForm X) (he : e ∈ maximalAtlas 𝓘(ℂ) 1 X) {y
   rw [← h]
   exact ⟨fun hc ↦ hc ▸ rfl, fun hc ↦ smul_left_injective ℂ (mvfderiv_ne_zero he hy) hc.symm⟩
 
-/-- **The coefficient of `df`** in a chart is the derivative of the chart representative of `f`. -/
+/-- *The coefficient of $`df`* in a chart is the derivative of the chart representative of
+{lean}`f`.
+-/
 theorem coeff_mvfderiv {f : X → ℂ} (he : e ∈ maximalAtlas 𝓘(ℂ) 1 X) {z : ℂ} (hz : z ∈ e.target) :
     coeff (mvfderiv 𝓘(ℂ) f) e z = deriv (f ∘ e.symm) z := by
   by_cases hf : MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) f (e.symm z)
@@ -163,17 +183,17 @@ theorem coeff_mvfderiv {f : X → ℂ} (he : e ∈ maximalAtlas 𝓘(ℂ) 1 X) {
     TauCeti.mvfderiv_eq_zero_iff.2 (mfderiv_zero_of_not_mdifferentiableAt hf)]
   simp
 
-/-- **`df = (f ∘ e⁻¹)' de` in a chart.** At a point of the chart `e`, the differential of a
-function `f` is the derivative of its chart representative `f ∘ e⁻¹` times the differential `de`
-of the chart. For `f` another chart, this says that the differentials of two charts differ by the
-derivative of the transition map. -/
+/-- *$`df = (f \circ e^{-1})' de` in a chart.* At a point of the chart {lean}`e`, the differential
+of a function {lean}`f` is the derivative of its chart representative $`f \circ e^{-1}` times the
+differential $`de` of the chart. For {lean}`f` another chart, this says that the differentials of
+two charts differ by the derivative of the transition map. -/
 theorem mvfderiv_eq_deriv_smul {f : X → ℂ} (he : e ∈ maximalAtlas 𝓘(ℂ) 1 X) {y : X}
     (hy : y ∈ e.source) :
     mvfderiv 𝓘(ℂ) f y = deriv (f ∘ e.symm) (e y) • mvfderiv 𝓘(ℂ) e y :=
   ((coeff_eq_iff (mvfderiv 𝓘(ℂ) f) he hy).1 (coeff_mvfderiv he (e.map_source hy))).symm
 
-/-- **The transformation law of a `1`-form.** If `ω = f dz` in the chart `z = e` and
-`ω = g dw` in the chart `w = e'`, then `g(w) = f(z(w)) · dz/dw`. -/
+/-- *The transformation law of a $`1`-form.* If $`\omega = f dz` in the chart $`z = e` and
+$`\omega = g dw` in the chart $`w = e'`, then $`g(w) = f(z(w)) \cdot dz/dw`. -/
 theorem coeff_eq_coeff_mul_deriv (ω : OneForm X) (he : e ∈ maximalAtlas 𝓘(ℂ) 1 X)
     (he' : e' ∈ maximalAtlas 𝓘(ℂ) 1 X) {y : X} (hy : y ∈ e.source) (hy' : y ∈ e'.source) :
     ω.coeff e' (e' y) = ω.coeff e (e y) * deriv (e ∘ e'.symm) (e' y) := by
@@ -237,25 +257,26 @@ private theorem meromorphicOrderAt_coeff_eq :
 
 end ChartChange
 
-/-! ### Meromorphic and holomorphic `1`-forms -/
+/-! ### Meromorphic and holomorphic $`1`-forms -/
 
-/-- A `1`-form is **meromorphic at `x`** if its coefficient in the preferred chart at `x` is
-meromorphic at the coordinate of `x`. Any chart of the maximal atlas at `x` gives the same notion
-(`TauCeti.RiemannSurface.OneForm.meromorphicAt_iff_of_mem_maximalAtlas`). -/
+/-- A $`1`-form is *meromorphic at {lean}`x`* if its coefficient in the preferred chart at {lean}`x`
+is meromorphic at the coordinate of {lean}`x`. Any chart of the maximal atlas at {lean}`x` gives the
+same notion ({forward}`TauCeti.RiemannSurface.OneForm.meromorphicAt_iff_of_mem_maximalAtlas`). -/
 def MeromorphicAt (ω : OneForm X) (x : X) : Prop :=
   _root_.MeromorphicAt (ω.coeff (chartAt ℂ x)) (chartAt ℂ x x)
 
-/-- A `1`-form is **holomorphic at `x`** if its coefficient in the preferred chart at `x` is
-analytic at the coordinate of `x`. Any chart of the maximal atlas at `x` gives the same notion
-(`TauCeti.RiemannSurface.OneForm.holomorphicAt_iff_of_mem_maximalAtlas`). -/
+/-- A $`1`-form is *holomorphic at {lean}`x`* if its coefficient in the preferred chart at {lean}`x`
+is analytic at the coordinate of {lean}`x`. Any chart of the maximal atlas at {lean}`x` gives the
+same notion ({forward}`TauCeti.RiemannSurface.OneForm.holomorphicAt_iff_of_mem_maximalAtlas`). -/
 def HolomorphicAt (ω : OneForm X) (x : X) : Prop :=
   AnalyticAt ℂ (ω.coeff (chartAt ℂ x)) (chartAt ℂ x x)
 
-/-- The **order** of a `1`-form at `x`: the meromorphic order of its coefficient in the preferred
-chart at `x`. It is positive at a zero, negative at a pole, and `⊤` when `ω` vanishes on a punctured
-neighbourhood of `x`. Any chart of the maximal atlas at `x` gives the same value
-(`TauCeti.RiemannSurface.OneForm.order_eq_of_mem_maximalAtlas`). If `ω` is not meromorphic at `x`
-the value is the junk value `0`, as for `meromorphicOrderAt`. -/
+/-- The *order* of a $`1`-form at {lean}`x`: the meromorphic order of its coefficient in the
+preferred chart at {lean}`x`. It is positive at a zero, negative at a pole, and
+{lean}`(⊤ : WithTop ℤ)` when {lean}`ω` vanishes on a punctured neighbourhood of {lean}`x`. Any chart
+of the maximal atlas at {lean}`x` gives the same value
+({forward}`TauCeti.RiemannSurface.OneForm.order_eq_of_mem_maximalAtlas`). If {lean}`ω` is not
+meromorphic at {lean}`x` the value is the junk value $`0`, as for {name}`meromorphicOrderAt`. -/
 def order (ω : OneForm X) (x : X) : WithTop ℤ :=
   _root_.meromorphicOrderAt (ω.coeff (chartAt ℂ x)) (chartAt ℂ x x)
 
@@ -275,31 +296,31 @@ section IsManifold
 
 variable [IsManifold 𝓘(ℂ) 1 X] {x : X}
 
-/-- **Chart independence of meromorphy.** A `1`-form is meromorphic at `x` exactly when its
-coefficient in some (equivalently, any) chart of the maximal atlas at `x` is meromorphic at the
-coordinate of `x`. -/
+/-- *Chart independence of meromorphy.* A $`1`-form is meromorphic at {lean}`x` exactly when its
+coefficient in some (equivalently, any) chart of the maximal atlas at {lean}`x` is meromorphic at
+the coordinate of {lean}`x`. -/
 theorem meromorphicAt_iff_of_mem_maximalAtlas (he : e ∈ maximalAtlas 𝓘(ℂ) 1 X)
     (hx : x ∈ e.source) : ω.MeromorphicAt x ↔ _root_.MeromorphicAt (ω.coeff e) (e x) :=
   ⟨meromorphicAt_coeff_of_meromorphicAt ω (chart_mem_maximalAtlas x) he (mem_chart_source ℂ x) hx,
     meromorphicAt_coeff_of_meromorphicAt ω he (chart_mem_maximalAtlas x) hx (mem_chart_source ℂ x)⟩
 
-/-- **Chart independence of holomorphy.** A `1`-form is holomorphic at `x` exactly when its
-coefficient in some (equivalently, any) chart of the maximal atlas at `x` is analytic at the
-coordinate of `x`. -/
+/-- *Chart independence of holomorphy.* A $`1`-form is holomorphic at {lean}`x` exactly when its
+coefficient in some (equivalently, any) chart of the maximal atlas at {lean}`x` is analytic at the
+coordinate of {lean}`x`. -/
 theorem holomorphicAt_iff_of_mem_maximalAtlas (he : e ∈ maximalAtlas 𝓘(ℂ) 1 X)
     (hx : x ∈ e.source) : ω.HolomorphicAt x ↔ AnalyticAt ℂ (ω.coeff e) (e x) :=
   ⟨analyticAt_coeff_of_analyticAt ω (chart_mem_maximalAtlas x) he (mem_chart_source ℂ x) hx,
     analyticAt_coeff_of_analyticAt ω he (chart_mem_maximalAtlas x) hx (mem_chart_source ℂ x)⟩
 
-/-- **Holomorphy in chart coordinates.** A `1`-form is holomorphic at the point `e.symm z` with
-coordinate `z ∈ e.target` exactly when its coefficient in the chart `e` of the maximal atlas is
-analytic at `z`. -/
+/-- *Holomorphy in chart coordinates.* A $`1`-form is holomorphic at the point {lean}`e.symm z` with
+coordinate {lean}`z ∈ e.target` exactly when its coefficient in the chart {lean}`e` of the maximal
+atlas is analytic at {lean}`z`. -/
 theorem holomorphicAt_symm_iff_of_mem_maximalAtlas (he : e ∈ maximalAtlas 𝓘(ℂ) 1 X) {z : ℂ}
     (hz : z ∈ e.target) : ω.HolomorphicAt (e.symm z) ↔ AnalyticAt ℂ (ω.coeff e) z := by
   rw [holomorphicAt_iff_of_mem_maximalAtlas he (e.map_target hz), e.right_inv hz]
 
-/-- **Chart independence of the order.** The order of a `1`-form at `x` is the meromorphic order of
-its coefficient in any chart of the maximal atlas at `x`. -/
+/-- *Chart independence of the order.* The order of a $`1`-form at {lean}`x` is the meromorphic
+order of its coefficient in any chart of the maximal atlas at {lean}`x`. -/
 theorem order_eq_of_mem_maximalAtlas (he : e ∈ maximalAtlas 𝓘(ℂ) 1 X) (hx : x ∈ e.source) :
     ω.order x = _root_.meromorphicOrderAt (ω.coeff e) (e x) :=
   (meromorphicOrderAt_coeff_eq ω (chart_mem_maximalAtlas x) he (mem_chart_source ℂ x) hx).symm
@@ -312,30 +333,30 @@ section Local
 
 variable {η : OneForm X} {x : X}
 
-/-- A holomorphic `1`-form is meromorphic. -/
+/-- A holomorphic $`1`-form is meromorphic. -/
 theorem HolomorphicAt.meromorphicAt (h : ω.HolomorphicAt x) : ω.MeromorphicAt x :=
   AnalyticAt.meromorphicAt h
 
-/-- A holomorphic `1`-form has nonnegative order. -/
+/-- A holomorphic $`1`-form has nonnegative order. -/
 theorem HolomorphicAt.order_nonneg (h : ω.HolomorphicAt x) : 0 ≤ ω.order x :=
   AnalyticAt.meromorphicOrderAt_nonneg h
 
-/-- `1`-forms agreeing on a punctured neighbourhood of `x` have coefficients in the chart at `x`
-agreeing on a punctured neighbourhood of the coordinate of `x`. -/
+/-- $`1`-forms agreeing on a punctured neighbourhood of {lean}`x` have coefficients in the chart at
+{lean}`x` agreeing on a punctured neighbourhood of the coordinate of {lean}`x`. -/
 theorem coeff_chartAt_eventuallyEq (h : ∀ᶠ y in 𝓝[≠] x, ω y = η y) :
     ω.coeff (chartAt ℂ x) =ᶠ[𝓝[≠] (chartAt ℂ x x)] η.coeff (chartAt ℂ x) :=
   ((tendsto_chartAt_symm_nhdsNE x).eventually h).mono fun z hz ↦ by rw [coeff, coeff, hz]
 
-/-- Meromorphy at `x` only depends on the values on a punctured neighbourhood of `x`. -/
+/-- Meromorphy at {lean}`x` only depends on the values on a punctured neighbourhood of {lean}`x`. -/
 theorem MeromorphicAt.congr (hω : ω.MeromorphicAt x) (h : ∀ᶠ y in 𝓝[≠] x, ω y = η y) :
     η.MeromorphicAt x :=
   _root_.MeromorphicAt.congr hω (coeff_chartAt_eventuallyEq h)
 
-/-- The order at `x` only depends on the values on a punctured neighbourhood of `x`. -/
+/-- The order at {lean}`x` only depends on the values on a punctured neighbourhood of {lean}`x`. -/
 theorem order_congr (h : ∀ᶠ y in 𝓝[≠] x, ω y = η y) : ω.order x = η.order x :=
   _root_.meromorphicOrderAt_congr (coeff_chartAt_eventuallyEq h)
 
-/-- Holomorphy at `x` only depends on the values on a neighbourhood of `x`. -/
+/-- Holomorphy at {lean}`x` only depends on the values on a neighbourhood of {lean}`x`. -/
 theorem HolomorphicAt.congr (hω : ω.HolomorphicAt x) (h : ∀ᶠ y in 𝓝 x, ω y = η y) :
     η.HolomorphicAt x :=
   AnalyticAt.congr hω ((((chartAt ℂ x).continuousAt_symm
@@ -343,8 +364,8 @@ theorem HolomorphicAt.congr (hω : ω.HolomorphicAt x) (h : ∀ᶠ y in 𝓝 x, 
       (by rwa [(chartAt ℂ x).left_inv (mem_chart_source ℂ x)])).mono
     fun z hz ↦ by rw [coeff, coeff, hz])
 
-/-- **A holomorphic `1`-form is determined by its values off a point.** Two `1`-forms holomorphic
-at `x` which agree on a punctured neighbourhood of `x` agree at `x`. -/
+/-- *A holomorphic $`1`-form is determined by its values off a point.* Two $`1`-forms holomorphic
+at {lean}`x` which agree on a punctured neighbourhood of {lean}`x` agree at {lean}`x`. -/
 theorem HolomorphicAt.apply_eq_of_eventually [IsManifold 𝓘(ℂ) 1 X] (hω : ω.HolomorphicAt x)
     (hη : η.HolomorphicAt x) (h : ∀ᶠ y in 𝓝[≠] x, ω y = η y) : ω x = η x := by
   have hcx := mem_chart_source ℂ x
@@ -355,21 +376,22 @@ theorem HolomorphicAt.apply_eq_of_eventually [IsManifold 𝓘(ℂ) 1 X] (hω : �
   have h₂ := (coeff_eq_iff η (chart_mem_maximalAtlas x) hcx).1 rfl
   rw [← h₁, ← h₂, hc]
 
-/-- Where `ω` does not vanish, its coefficient in the chart at `x` does not vanish. -/
+/-- Where {lean}`ω` does not vanish, its coefficient in the chart at {lean}`x` does not vanish. -/
 theorem coeff_chartAt_ne_zero [IsManifold 𝓘(ℂ) 1 X] (hω : ω x ≠ 0) :
     ω.coeff (chartAt ℂ x) (chartAt ℂ x x) ≠ 0 := by
   intro h0
   apply hω
   rw [← (coeff_eq_iff ω (chart_mem_maximalAtlas x) (mem_chart_source ℂ x)).1 rfl, h0, zero_smul]
 
-/-- A `1`-form holomorphic at `x` and nonzero at `x` has order zero at `x`. -/
+/-- A $`1`-form holomorphic at {lean}`x` and nonzero at {lean}`x` has order zero at {lean}`x`. -/
 theorem HolomorphicAt.order_eq_zero [IsManifold 𝓘(ℂ) 1 X] (hω : ω.HolomorphicAt x)
     (hx : ω x ≠ 0) : ω.order x = 0 := by
   rw [order_def, ((holomorphicAt_def ω x).1 hω).meromorphicOrderAt_eq,
     analyticOrderAt_eq_zero.2 (Or.inr (coeff_chartAt_ne_zero hx))]
   rfl
 
-/-- A `1`-form holomorphic at `x` has order zero at `x` exactly when it does not vanish at `x`. -/
+/-- A $`1`-form holomorphic at {lean}`x` has order zero at {lean}`x` exactly when it does not vanish
+at {lean}`x`. -/
 theorem HolomorphicAt.order_eq_zero_iff [IsManifold 𝓘(ℂ) 1 X] (hω : ω.HolomorphicAt x) :
     ω.order x = 0 ↔ ω x ≠ 0 := by
   refine ⟨fun h hx ↦ ?_, hω.order_eq_zero⟩
@@ -380,7 +402,8 @@ theorem HolomorphicAt.order_eq_zero_iff [IsManifold 𝓘(ℂ) 1 X] (hω : ω.Hol
     simpa using h
   exact (analyticOrderAt_eq_zero.1 h0).elim (· hω) (· hc)
 
-/-- A `1`-form meromorphic at `x` is holomorphic on a punctured neighbourhood of `x`. -/
+/-- A $`1`-form meromorphic at {lean}`x` is holomorphic on a punctured neighbourhood of {lean}`x`.
+-/
 theorem MeromorphicAt.eventually_holomorphicAt [IsManifold 𝓘(ℂ) 1 X]
     (hω : ω.MeromorphicAt x) :
     ∀ᶠ y in 𝓝[≠] x, ω.HolomorphicAt y := by
@@ -389,7 +412,7 @@ theorem MeromorphicAt.eventually_holomorphicAt [IsManifold 𝓘(ℂ) 1 X]
     nhdsWithin_le_nhds ((chartAt ℂ x).open_source.mem_nhds (mem_chart_source ℂ x))] with y hy hys
   exact (holomorphicAt_iff_of_mem_maximalAtlas (chart_mem_maximalAtlas x) hys).2 hy
 
-/-- A `1`-form holomorphic at `x` is holomorphic at every point near `x`. -/
+/-- A $`1`-form holomorphic at {lean}`x` is holomorphic at every point near {lean}`x`. -/
 theorem HolomorphicAt.eventually_holomorphicAt [IsManifold 𝓘(ℂ) 1 X] (hω : ω.HolomorphicAt x) :
     ∀ᶠ y in 𝓝 x, ω.HolomorphicAt y := by
   filter_upwards [((chartAt ℂ x).continuousAt (mem_chart_source ℂ x)).eventually
@@ -397,20 +420,20 @@ theorem HolomorphicAt.eventually_holomorphicAt [IsManifold 𝓘(ℂ) 1 X] (hω :
     (chartAt ℂ x).open_source.mem_nhds (mem_chart_source ℂ x)] with y hy hys
   exact (holomorphicAt_iff_of_mem_maximalAtlas (chart_mem_maximalAtlas x) hys).2 hy
 
-/-- The points where a `1`-form is holomorphic form an open set. -/
+/-- The points where a $`1`-form is holomorphic form an open set. -/
 theorem isOpen_setOf_holomorphicAt [IsManifold 𝓘(ℂ) 1 X] (ω : OneForm X) :
     IsOpen {x | ω.HolomorphicAt x} :=
   isOpen_iff_mem_nhds.2 fun _ hx ↦ HolomorphicAt.eventually_holomorphicAt hx
 
-/-- On a compact Riemann surface, a `1`-form meromorphic everywhere is holomorphic away from a
+/-- On a compact Riemann surface, a $`1`-form meromorphic everywhere is holomorphic away from a
 finite set. -/
 theorem finite_setOf_not_holomorphicAt [IsManifold 𝓘(ℂ) 1 X] [CompactSpace X]
     (hω : ∀ x, ω.MeromorphicAt x) : {x | ¬ ω.HolomorphicAt x}.Finite :=
   mem_cofinite.1 (cofinite_le_codiscrete
     (mem_codiscrete_iff_forall_mem_nhdsNE.2 fun x ↦ (hω x).eventually_holomorphicAt))
 
-/-- A `1`-form meromorphic and of finite order at `x` does not vanish on a punctured
-neighbourhood of `x`. -/
+/-- A $`1`-form meromorphic and of finite order at {lean}`x` does not vanish on a punctured
+neighbourhood of {lean}`x`. -/
 theorem MeromorphicAt.eventually_apply_ne_zero [IsManifold 𝓘(ℂ) 1 X]
     (hω : ω.MeromorphicAt x) (hx : ω.order x ≠ ⊤) :
     ∀ᶠ y in 𝓝[≠] x, ω y ≠ 0 := by
@@ -421,7 +444,8 @@ theorem MeromorphicAt.eventually_apply_ne_zero [IsManifold 𝓘(ℂ) 1 X]
     with y hy hys h0
   exact hy ((coeff_eq_iff ω (chart_mem_maximalAtlas x) hys).2 (by rw [h0]; exact zero_smul ℂ _))
 
-/-- A `1`-form of infinite order at `x` vanishes on a punctured neighbourhood of `x`. -/
+/-- A $`1`-form of infinite order at {lean}`x` vanishes on a punctured neighbourhood of {lean}`x`.
+-/
 theorem eventually_apply_eq_zero_of_order_eq_top [IsManifold 𝓘(ℂ) 1 X] (hx : ω.order x = ⊤) :
     ∀ᶠ y in 𝓝[≠] x, ω y = 0 := by
   filter_upwards [(tendsto_chartAt_nhdsNE x).eventually (_root_.meromorphicOrderAt_eq_top_iff.1
@@ -462,25 +486,26 @@ theorem coeff_const_smul (c : ℂ) (ω : OneForm X) (e : OpenPartialHomeomorph X
     (c • ω).coeff e = c • ω.coeff e :=
   (rfl)
 
-/-- The coefficient of `f ω` is `f` read in the chart times the coefficient of `ω`. -/
+/-- The coefficient of $`f \omega` is {lean}`f` read in the chart times the coefficient of
+{lean}`ω`. -/
 @[simp]
 theorem coeff_smul (f : X → ℂ) (ω : OneForm X) (e : OpenPartialHomeomorph X ℂ) :
     (f • ω).coeff e = (f ∘ e.symm) * ω.coeff e :=
   (rfl)
 
-/-- The zero `1`-form is holomorphic. -/
+/-- The zero $`1`-form is holomorphic. -/
 @[simp]
 theorem holomorphicAt_zero (x : X) : (0 : OneForm X).HolomorphicAt x := by
   rw [holomorphicAt_def, coeff_zero]
   exact analyticAt_const
 
-/-- The zero `1`-form has order `⊤` everywhere. -/
+/-- The zero $`1`-form has order {lean}`(⊤ : WithTop ℤ)` everywhere. -/
 @[simp]
 theorem order_zero (x : X) : (0 : OneForm X).order x = ⊤ := by
   rw [order_def, coeff_zero]
   exact _root_.meromorphicOrderAt_eq_top_iff.2 (Eventually.of_forall fun _ ↦ rfl)
 
-/-- The zero `1`-form is meromorphic. -/
+/-- The zero $`1`-form is meromorphic. -/
 @[simp]
 theorem meromorphicAt_zero (x : X) : (0 : OneForm X).MeromorphicAt x :=
   (holomorphicAt_zero x).meromorphicAt
@@ -499,7 +524,7 @@ theorem MeromorphicAt.sub (hω : ω.MeromorphicAt x) (hη : η.MeromorphicAt x) 
 theorem MeromorphicAt.const_smul (hω : ω.MeromorphicAt x) (c : ℂ) : (c • ω).MeromorphicAt x :=
   _root_.MeromorphicAt.const_smul hω c
 
-/-- A meromorphic function times a meromorphic `1`-form is meromorphic. -/
+/-- A meromorphic function times a meromorphic $`1`-form is meromorphic. -/
 theorem MeromorphicAt.smul {f : X → ℂ} (hf : RiemannSurface.MeromorphicAt f x)
     (hω : ω.MeromorphicAt x) : (f • ω).MeromorphicAt x := by
   rw [meromorphicAt_def, coeff_smul]
@@ -521,7 +546,7 @@ theorem HolomorphicAt.const_smul (hω : ω.HolomorphicAt x) (c : ℂ) :
   rw [holomorphicAt_def, coeff_const_smul]
   exact AnalyticAt.const_smul hω
 
-/-- The order of a sum of meromorphic `1`-forms is at least the minimum of their orders. -/
+/-- The order of a sum of meromorphic $`1`-forms is at least the minimum of their orders. -/
 theorem order_add (hω : ω.MeromorphicAt x) (hη : η.MeromorphicAt x) :
     min (ω.order x) (η.order x) ≤ (ω + η).order x :=
   _root_.meromorphicOrderAt_add hω hη
@@ -535,8 +560,8 @@ theorem order_neg : (-ω).order x = ω.order x :=
 theorem order_const_smul {c : ℂ} (hc : c ≠ 0) : (c • ω).order x = ω.order x :=
   _root_.meromorphicOrderAt_const_smul_eq_meromorphicOrderAt hc
 
-/-- **`ord_x (f ω) = ord_x f + ord_x ω`.** The order of a meromorphic function times a meromorphic
-`1`-form is the sum of their orders. -/
+/-- *$`\operatorname{ord}_x(f(\omega)) = \operatorname{ord}_x f + \operatorname{ord}_x \omega`.* The
+order of a meromorphic function times a meromorphic $`1`-form is the sum of their orders. -/
 theorem order_smul {f : X → ℂ} (hf : RiemannSurface.MeromorphicAt f x) (hω : ω.MeromorphicAt x) :
     (f • ω).order x = RiemannSurface.meromorphicOrderAt f x + ω.order x := by
   rw [order_def, coeff_smul,
@@ -544,7 +569,7 @@ theorem order_smul {f : X → ℂ} (hf : RiemannSurface.MeromorphicAt f x) (hω 
     RiemannSurface.meromorphicOrderAt_def, order_def]
 
 variable (X) in
-/-- The complex vector space of **holomorphic `1`-forms** on a Riemann surface. -/
+/-- The complex vector space of *holomorphic $`1`-forms* on a Riemann surface. -/
 def _root_.TauCeti.RiemannSurface.holomorphicOneForms : Submodule ℂ (OneForm X) where
   carrier := {ω | ∀ x, ω.HolomorphicAt x}
   zero_mem' := holomorphicAt_zero
@@ -556,7 +581,7 @@ theorem _root_.TauCeti.RiemannSurface.mem_holomorphicOneForms :
     ω ∈ holomorphicOneForms X ↔ ∀ x, ω.HolomorphicAt x :=
   Iff.rfl
 
-/-- A holomorphic global `1`-form is meromorphic at every point. -/
+/-- A holomorphic global $`1`-form is meromorphic at every point. -/
 theorem meromorphicAt_of_mem_holomorphicOneForms
     (hω : ω ∈ holomorphicOneForms X) (x : X) : ω.MeromorphicAt x :=
   (mem_holomorphicOneForms.1 hω x).meromorphicAt
@@ -571,8 +596,8 @@ variable {f : X → ℂ} {x : X}
 
 variable [IsManifold 𝓘(ℂ) 1 X]
 
-/-- Near a point, the coefficient of `df` in the chart at that point is the derivative of the chart
-representative of `f`. -/
+/-- Near a point, the coefficient of $`df` in the chart at that point is the derivative of the chart
+representative of {lean}`f`. -/
 theorem coeff_mvfderiv_eventuallyEq :
     coeff (mvfderiv 𝓘(ℂ) f) (chartAt ℂ x) =ᶠ[𝓝 (chartAt ℂ x x)]
       deriv (f ∘ (chartAt ℂ x).symm) := by
@@ -580,19 +605,19 @@ theorem coeff_mvfderiv_eventuallyEq :
     ((chartAt ℂ x).map_source (mem_chart_source ℂ x))] with z hzt
   exact coeff_mvfderiv (chart_mem_maximalAtlas x) hzt
 
-/-- The differential of a meromorphic function is a meromorphic `1`-form. -/
+/-- The differential of a meromorphic function is a meromorphic $`1`-form. -/
 theorem meromorphicAt_mvfderiv (hf : RiemannSurface.MeromorphicAt f x) :
     MeromorphicAt (mvfderiv 𝓘(ℂ) f) x :=
   ((RiemannSurface.meromorphicAt_def f x).1 hf).deriv.congr
     (coeff_mvfderiv_eventuallyEq.filter_mono nhdsWithin_le_nhds).symm
 
-/-- The differential of a holomorphic function is a holomorphic `1`-form. -/
+/-- The differential of a holomorphic function is a holomorphic $`1`-form. -/
 theorem holomorphicAt_mvfderiv (hf : ∀ᶠ y in 𝓝 x, MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) f y) :
     HolomorphicAt (mvfderiv 𝓘(ℂ) f) x :=
   (TauCeti.analyticAt_comp_chartAt_symm hf).deriv.congr coeff_mvfderiv_eventuallyEq.symm
 
-/-- **`ord_x df = ord_x f - 1`** at a point where `f` has nonzero finite order, that is, at a zero
-or a pole of `f`. -/
+/-- *$`\operatorname{ord}_x df = \operatorname{ord}_x f - 1`* at a point where {lean}`f` has nonzero
+finite order, that is, at a zero or a pole of {lean}`f`. -/
 theorem order_mvfderiv {n : ℤ} (hn : n ≠ 0) (hf : RiemannSurface.meromorphicOrderAt f x = n) :
     order (mvfderiv 𝓘(ℂ) f) x = ↑(n - 1) := by
   rw [order_def, _root_.meromorphicOrderAt_congr
@@ -600,9 +625,9 @@ theorem order_mvfderiv {n : ℤ} (hn : n ≠ 0) (hf : RiemannSurface.meromorphic
   exact _root_.meromorphicOrderAt_deriv_eq_sub_one (by exact_mod_cast hn)
     ((RiemannSurface.meromorphicOrderAt_def f x).symm.trans hf)
 
-/-- **`df` and ramification.** If `f` is holomorphic and nonconstant near `x`, the order of `df` at
-`x` is one less than the local multiplicity of `f` at `x`. In particular `df` vanishes exactly at
-the ramification points of `f`. -/
+/-- *$`df` and ramification.* If {lean}`f` is holomorphic and nonconstant near {lean}`x`, the order
+of $`df` at {lean}`x` is one less than the local multiplicity of {lean}`f` at {lean}`x`. In
+particular $`df` vanishes exactly at the ramification points of {lean}`f`. -/
 theorem order_mvfderiv_eq_localMultiplicity_sub_one
     (hf : ∀ᶠ y in 𝓝 x, MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) f y) (hnc : ¬ EventuallyConst f (𝓝 x)) :
     order (mvfderiv 𝓘(ℂ) f) x = ((localMultiplicity f x : ℤ) - 1 : ℤ) := by

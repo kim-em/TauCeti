@@ -14,66 +14,72 @@ public import TauCeti.RingTheory.RootsOfUnity.PowFiber
 public import TauCeti.Topology.Algebra.GroupAction.FreeLocus
 public import TauCeti.Topology.Homeomorph.Quotient
 public import TauCeti.Topology.Homeomorph.SetCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quotient of a disc by a finite rotation group
 
-The group `rootsOfUnity m ℂ` of the `m`-th roots of unity acts on `ℂ` by rotations. This file
-proves that `u ↦ u ^ m` is the orbit map of that action, topologically: for every invariant set
-`s ⊆ ℂ`, the orbit space of `s` is homeomorphic to the image of `s` under `u ↦ u ^ m`. For the
-open disc of radius `r` about `0` the image is the disc of radius `r ^ m`, so the quotient of a
-disc by a cyclic rotation group of order `m` is again a disc, with coordinate `u ^ m`.
+The group {forward_lean}`rootsOfUnity m ℂ` of the $`m`-th roots of unity acts on $`\mathbb{C}` by
+rotations. This file proves that $`u \mapsto u^m` is the orbit map of that action, topologically:
+for every invariant set $`s \subseteq \mathbb{C}`, the orbit space of $`s` is homeomorphic to the
+image of $`s` under $`u \mapsto u^m`. For the open disc of radius $`r` about $`0` the image is the
+disc of radius $`r^m`, so the quotient of a disc by a cyclic rotation group of order $`m` is again a
+disc, with coordinate $`u^m`.
 
-This is the local model of a quotient Riemann surface at a point whose stabilizer is cyclic of
-order `m`: in a coordinate centred at the fixed point in which a generator acts by a primitive
-`m`-th root of unity, the orbit space near the point is a disc, and the quotient map is
-`u ↦ u ^ m`. For `m ≥ 2`, the only point of the disc with a nontrivial stabilizer is its centre
-(`TauCeti.freeLocus_rootsOfUnity`); on the complementary free locus the orbit projection is a
-covering map by `TauCeti.isCoveringMap_quotientMk_freeLocus`, and `u ↦ u ^ m` itself is a
-covering map of the punctured plane with nonvanishing derivative (Mathlib's
-`isCoveringMapOn_npow`). At the centre, `u ↦ u ^ m` vanishes to order exactly `m`
-(Mathlib's `analyticOrderAt_centeredMonomial`).
+This is the local model of a quotient Riemann surface at a point whose stabilizer is cyclic of order
+$`m`: in a coordinate centred at the fixed point in which a generator acts by a primitive $`m`-th
+root of unity, the orbit space near the point is a disc, and the quotient map is $`u \mapsto u^m`.
+For $`m \ge 2`, the only point of the disc with a nontrivial stabilizer is its centre
+({forward}`TauCeti.freeLocus_rootsOfUnity`); on the complementary free locus the orbit projection is
+a covering map by {name}`TauCeti.isCoveringMap_quotientMk_freeLocus`, and $`u \mapsto u^m` itself is
+a covering map of the punctured plane with nonvanishing derivative (Mathlib's
+{name (scope := "Mathlib.Analysis.Complex.CoveringMap")}`isCoveringMapOn_npow`). At the centre,
+$`u \mapsto u^m` vanishes to order exactly $`m` (Mathlib's
+{name (scope := "Mathlib.Analysis.Analytic.Order")}`analyticOrderAt_centeredMonomial`).
 
 On the disc itself, viewed as a type with the restricted action, the rotations fix the centre and
-are free away from it (`TauCeti.smul_rootsOfUnityBall_of_coe_eq_zero`,
-`TauCeti.stabilizer_rootsOfUnityBall_of_coe_ne_zero`), and they act faithfully when the radius is
-positive (`TauCeti.faithfulSMul_rootsOfUnityBall`).
+are free away from it ({forward}`TauCeti.smul_rootsOfUnityBall_of_coe_eq_zero`,
+{forward}`TauCeti.stabilizer_rootsOfUnityBall_of_coe_ne_zero`), and they act faithfully when the
+radius is positive ({forward}`TauCeti.faithfulSMul_rootsOfUnityBall`).
 
-The homeomorphism is built from Mathlib's theorem that `u ↦ u ^ m` is an open quotient map of
-`ℂ` (`Complex.isOpenQuotientMap_pow`, a consequence of the open mapping theorem), restricted to
-the saturated set `s`, together with the identification of its fibres with the orbits of the
-roots of unity (`TauCeti.orbitRel_rootsOfUnity_apply`). Both steps are Mathlib's generic
-quotient API: `Homeomorph.Quotient.congrRight` replaces the orbit relation by the fibre
-relation, and `Topology.IsQuotientMap.homeomorph` identifies the quotient by the fibres of the
-restricted power map with its image.
+The homeomorphism is built from Mathlib's theorem that $`u \mapsto u^m` is an open quotient map of
+$`\mathbb{C}` ({name}`Complex.isOpenQuotientMap_pow`, a consequence of the open mapping theorem),
+restricted to the saturated set $`s`, together with the identification of its fibres with the orbits
+of the roots of unity ({name}`TauCeti.orbitRel_rootsOfUnity_apply`). Both steps are Mathlib's
+generic quotient API: {name}`Homeomorph.Quotient.congrRight` replaces the orbit relation by the
+fibre relation, and {name}`Topology.IsQuotientMap.homeomorph` identifies the quotient by the fibres
+of the restricted power map with its image.
 
 ## Main declarations
 
-* `SubMulAction.rootsOfUnityQuotientHomeomorph`: the orbit space of an invariant set `s` is
-  homeomorphic to `(· ^ m) '' s`, sending the class of `u` to `u ^ m`.
-* `TauCeti.rootsOfUnityBall`: the open disc of radius `r` about `0`, as an invariant set.
-* `TauCeti.isOpen_rootsOfUnityBall`: the disc is open in `ℂ`, hence locally compact
-  (`TauCeti.rootsOfUnityBall.instLocallyCompactSpace`).
-* `TauCeti.image_pow_ball`: `u ↦ u ^ m` maps the disc of radius `r` onto the disc of radius
-  `r ^ m`.
-* `TauCeti.rootsOfUnityBall.powMap`, `TauCeti.rootsOfUnityBall.rootMap`: the power map from the
-  disc of radius `r` to the disc of radius `r ^ m`, and its principal-root section.
-* `TauCeti.exp_log_add_inv_mul_log_div_pow_mem_rootsOfUnityBall`: the branch
-  `t ↦ exp (log z₀ + (1 / m) log (t / z₀ ^ m))` of the `m`-th root, for a nonzero `z₀` in the
-  disc of radius `r`, maps the disc of radius `r ^ m` into the disc of radius `r`.
-* `TauCeti.rootsOfUnityBallQuotientHomeomorph`: the orbit space of the disc of radius `r` is
-  homeomorphic to the disc of radius `r ^ m`.
-* `TauCeti.freeLocus_rootsOfUnity`: for `m ≥ 2`, the action is free exactly off `0`.
-* `TauCeti.stabilizer_rootsOfUnityBall_of_coe_ne_zero`,
-  `TauCeti.smul_rootsOfUnityBall_of_coe_eq_zero`: on the disc of radius `r`, the rotations are
-  free away from the centre and fix the centre.
-* `TauCeti.faithfulSMul_rootsOfUnityBall`: the rotations act faithfully on a disc of positive
-  radius.
+* {forward}`SubMulAction.rootsOfUnityQuotientHomeomorph`: the orbit space of an invariant set $`s`
+  is homeomorphic to {forward_lean (ns := TauCeti)}`(· ^ m) '' (s : Set ℂ)`, sending the class of
+  $`u` to $`u^m`.
+* {forward}`TauCeti.rootsOfUnityBall`: the open disc of radius $`r` about $`0`, as an invariant set.
+* {forward}`TauCeti.isOpen_rootsOfUnityBall`: the disc is open in $`\mathbb{C}`, hence locally
+  compact ({forward}`TauCeti.rootsOfUnityBall.instLocallyCompactSpace`).
+* {forward}`TauCeti.image_pow_ball`: $`u \mapsto u^m` maps the disc of radius $`r` onto the disc of
+  radius $`r^m`.
+* {forward}`TauCeti.rootsOfUnityBall.powMap`, {forward}`TauCeti.rootsOfUnityBall.rootMap`: the power
+  map from the disc of radius $`r` to the disc of radius $`r^m`, and its principal-root section.
+* {forward}`TauCeti.exp_log_add_inv_mul_log_div_pow_mem_rootsOfUnityBall`: the branch
+  $`t \mapsto \exp (\log z_0 + (1 / m) \log (t / z_0^m))` of the $`m`-th root, for a nonzero $`z_0`
+  in the disc of radius $`r`, maps the disc of radius $`r^m` into the disc of radius $`r`.
+* {forward}`TauCeti.rootsOfUnityBallQuotientHomeomorph`: the orbit space of the disc of radius $`r`
+  is homeomorphic to the disc of radius $`r^m`.
+* {forward}`TauCeti.freeLocus_rootsOfUnity`: for $`m \ge 2`, the action is free exactly off $`0`.
+* {forward}`TauCeti.stabilizer_rootsOfUnityBall_of_coe_ne_zero`,
+  {forward}`TauCeti.smul_rootsOfUnityBall_of_coe_eq_zero`: on the disc of radius $`r`, the rotations
+  are free away from the centre and fix the centre.
+* {forward}`TauCeti.faithfulSMul_rootsOfUnityBall`: the rotations act faithfully on a disc of
+  positive radius.
 
 ## References
 
-* Hershel M. Farkas and Irwin Kra, *Riemann Surfaces*, second edition, Chapter I §4.
-* Rick Miranda, *Algebraic Curves and Riemann Surfaces*, Chapter III §3.
+* Hershel M. Farkas and Irwin Kra, _Riemann Surfaces_, second edition, Chapter I §4.
+* Rick Miranda, _Algebraic Curves and Riemann Surfaces_, Chapter III §3.
 -/
 
 public section
@@ -84,7 +90,8 @@ namespace SubMulAction
 
 variable {m : ℕ}
 
-/-- The `m`-th power map from an invariant set `s ⊆ ℂ` to its image, as a continuous map. -/
+/-- The {lean}`m`-th power map from an invariant set $`s \subseteq \mathbb{C}` to its image, as a
+continuous map. -/
 private def powRestrict (s : SubMulAction (rootsOfUnity m ℂ) ℂ) : C(s, (· ^ m) '' (s : Set ℂ)) :=
   ⟨fun u ↦ ⟨(u : ℂ) ^ m, mem_image_of_mem _ u.property⟩, by fun_prop⟩
 
@@ -95,9 +102,9 @@ private theorem coe_powRestrict (s : SubMulAction (rootsOfUnity m ℂ) ℂ) (u :
 
 variable [NeZero m]
 
-/-- The `m`-th power map from an invariant set `s ⊆ ℂ` onto its image, as a quotient map: it is
-continuous, surjective by construction, and open because `u ↦ u ^ m` is an open map of `ℂ` and
-`s` is saturated (`TauCeti.preimage_image_pow_eq`). -/
+/-- The {lean}`m`-th power map from an invariant set $`s \subseteq \mathbb{C}` onto its image, as a
+quotient map: it is continuous, surjective by construction, and open because $`u \mapsto u^m` is an
+open map of $`\mathbb{C}` and {lean}`s` is saturated ({name}`TauCeti.preimage_image_pow_eq`). -/
 private theorem isQuotientMap_powRestrict (s : SubMulAction (rootsOfUnity m ℂ) ℂ) :
     Topology.IsQuotientMap (powRestrict s) := by
   refine IsOpenMap.isQuotientMap ?_ (powRestrict s).continuous ?_
@@ -108,8 +115,9 @@ private theorem isQuotientMap_powRestrict (s : SubMulAction (rootsOfUnity m ℂ)
   · rintro ⟨_, u, hu, rfl⟩
     exact ⟨⟨u, hu⟩, rfl⟩
 
-/-- The orbit space of a set `s ⊆ ℂ` invariant under the `m`-th roots of unity is homeomorphic to
-the image of `s` under `u ↦ u ^ m`, by sending the orbit of `u` to `u ^ m`. -/
+/-- The orbit space of a set $`s \subseteq \mathbb{C}` invariant under the {lean}`m`-th roots of
+unity is homeomorphic to the image of {lean}`s` under $`u \mapsto u^m`, by sending the orbit of $`u`
+to $`u^m`. -/
 noncomputable def rootsOfUnityQuotientHomeomorph (s : SubMulAction (rootsOfUnity m ℂ) ℂ) :
     orbitRel.Quotient (rootsOfUnity m ℂ) s ≃ₜ (· ^ m) '' (s : Set ℂ) :=
   (Homeomorph.Quotient.congrRight (r' := Setoid.ker (powRestrict s)) fun u v ↦ by
@@ -132,8 +140,8 @@ namespace TauCeti
 variable {m : ℕ} [NeZero m]
 
 omit [NeZero m] in
-/-- Invariance under the `m`-th roots of unity on a punctured neighbourhood of `0` extends to a
-neighbourhood of `0`, since every rotation fixes `0`. -/
+/-- Invariance under the {lean}`m`-th roots of unity on a punctured neighbourhood of $`0` extends to
+a neighbourhood of $`0`, since every rotation fixes $`0`. -/
 theorem eventually_rootsOfUnity_invariant_nhds_of_nhdsNE {E : Type*} {f : ℂ → E}
     (hf : ∀ᶠ u in 𝓝[≠] 0, ∀ ζ : rootsOfUnity m ℂ, f (ζ • u) = f u) :
     ∀ᶠ u in 𝓝 0, ∀ ζ : rootsOfUnity m ℂ, f (ζ • u) = f u := by
@@ -143,7 +151,7 @@ theorem eventually_rootsOfUnity_invariant_nhds_of_nhdsNE {E : Type*} {f : ℂ �
   · exact hu h ζ
 
 variable (m) in
-/-- The open disc of radius `r` about `0`, as a set invariant under the `m`-th roots of
+/-- The open disc of radius {lean}`r` about $`0`, as a set invariant under the {lean}`m`-th roots of
 unity. -/
 noncomputable def rootsOfUnityBall (r : ℝ) : SubMulAction (rootsOfUnity m ℂ) ℂ where
   carrier := Metric.ball 0 r
@@ -161,21 +169,21 @@ theorem coe_rootsOfUnityBall (r : ℝ) :
 theorem mem_rootsOfUnityBall {r : ℝ} {u : ℂ} : u ∈ rootsOfUnityBall m r ↔ ‖u‖ < r := by
   rw [← SetLike.mem_coe, coe_rootsOfUnityBall, mem_ball_zero_iff]
 
-/-- The disc of radius `r` is open in `ℂ`. -/
+/-- The disc of radius {lean}`r` is open in $`\mathbb{C}`. -/
 theorem isOpen_rootsOfUnityBall {r : ℝ} : IsOpen (rootsOfUnityBall m r : Set ℂ) := by
   simp [Metric.isOpen_ball]
 
-/-- The disc of radius `r` is locally compact, as an open subset of `ℂ`. -/
+/-- The disc of radius {lean}`r` is locally compact, as an open subset of $`\mathbb{C}`. -/
 instance rootsOfUnityBall.instLocallyCompactSpace {r : ℝ} :
     LocallyCompactSpace (rootsOfUnityBall m r) :=
   isOpen_rootsOfUnityBall.locallyCompactSpace
-/-- The rotations do not change the coordinate `u ↦ u ^ m` of a point of the disc. -/
+/-- The rotations do not change the coordinate $`u \mapsto u^m` of a point of the disc. -/
 theorem coe_smul_rootsOfUnityBall_pow {r : ℝ} (ζ : rootsOfUnity m ℂ) (u : rootsOfUnityBall m r) :
     ((ζ • u : rootsOfUnityBall m r) : ℂ) ^ m = (u : ℂ) ^ m := by
   rw [SubMulAction.val_smul, rootsOfUnity.smul_pow]
 
-/-- For `0 ≤ r`, the map `u ↦ u ^ m` sends the disc of radius `r` about `0` onto the disc of
-radius `r ^ m`. -/
+/-- For $`0 \le r`, the map $`u \mapsto u^m` sends the disc of radius {lean}`r` about $`0` onto the
+disc of radius $`r^m`. -/
 theorem image_pow_ball {r : ℝ} (hr : 0 ≤ r) :
     (· ^ m) '' Metric.ball (0 : ℂ) r = Metric.ball 0 (r ^ m) := by
   ext w
@@ -189,8 +197,8 @@ theorem image_pow_ball {r : ℝ} (hr : 0 ≤ r) :
     obtain ⟨u, rfl⟩ := (Complex.isOpenQuotientMap_pow m).surjective w
     exact ⟨u, hlt.mp (by rwa [← norm_pow]), rfl⟩
 
-/-- For `0 ≤ r ≤ 1` and `m ≤ n`, every point of the disc of radius `r ^ n` about `0` is the
-`m`-th power of a point of the disc of radius `r`. -/
+/-- For $`0 \le r \le 1` and $`m \le n`, every point of the disc of radius $`r^n` about $`0` is the
+{lean}`m`-th power of a point of the disc of radius {lean}`r`. -/
 theorem ball_subset_image_pow_ball {r : ℝ} {n : ℕ} (hr : 0 ≤ r) (hr1 : r ≤ 1) (hmn : m ≤ n) :
     Metric.ball (0 : ℂ) (r ^ n) ⊆ (· ^ m) '' Metric.ball (0 : ℂ) r := by
   rw [image_pow_ball hr]
@@ -201,9 +209,9 @@ namespace rootsOfUnityBall
 variable {r : ℝ}
 
 variable (m r) in
-/-- The power map `u ↦ u ^ m` from the disc of radius `r` about `0` to the disc of radius
-`r ^ m`. It is invariant under the rotations (`TauCeti.rootsOfUnityBall.powMap_smul`) and, for
-`0 ≤ r`, surjective, with section `TauCeti.rootsOfUnityBall.rootMap`. -/
+/-- The power map $`u \mapsto u^m` from the disc of radius {lean}`r` about $`0` to the disc of
+radius $`r^m`. It is invariant under the rotations ({forward}`TauCeti.rootsOfUnityBall.powMap_smul`)
+and, for $`0 \le r`, surjective, with section {forward}`TauCeti.rootsOfUnityBall.rootMap`. -/
 noncomputable def powMap (u : rootsOfUnityBall m r) : Metric.ball (0 : ℂ) (r ^ m) :=
   ⟨(u : ℂ) ^ m, by
     rw [mem_ball_zero_iff, norm_pow]
@@ -223,10 +231,10 @@ theorem powMap_smul (ζ : rootsOfUnity m ℂ) (u : rootsOfUnityBall m r) :
 theorem continuous_powMap : Continuous (powMap m r) :=
   ((continuous_subtypeVal.pow m)).subtype_mk _
 
-/-- For `0 ≤ r`, the principal `m`-th root `t ↦ t ^ (1 / m)` from the disc of radius `r ^ m`
-to the disc of radius `r`. It is a section of `TauCeti.rootsOfUnityBall.powMap`
-(`TauCeti.rootsOfUnityBall.powMap_rootMap`). For `m = 1` it is the identity; for `m > 1` it is
-not continuous at the strictly negative real points of its domain. -/
+/-- For $`0 \le r`, the principal {lean}`m`-th root $`t \mapsto t^{1 / m}` from the disc of radius
+$`r^m` to the disc of radius {lean}`r`. It is a section of {name}`TauCeti.rootsOfUnityBall.powMap`
+({forward}`TauCeti.rootsOfUnityBall.powMap_rootMap`). For $`m = 1` it is the identity; for $`m > 1`
+it is not continuous at the strictly negative real points of its domain. -/
 noncomputable def rootMap (hr : 0 ≤ r) (t : Metric.ball (0 : ℂ) (r ^ m)) : rootsOfUnityBall m r :=
   ⟨(t : ℂ) ^ ((m : ℂ)⁻¹), by
     have hm : (0 : ℝ) < m := Nat.cast_pos.2 (Nat.pos_of_ne_zero (NeZero.ne m))
@@ -248,10 +256,10 @@ theorem powMap_rootMap (hr : 0 ≤ r) (t : Metric.ball (0 : ℂ) (r ^ m)) :
 end rootsOfUnityBall
 
 open Complex in
-/-- **A holomorphic branch of the `m`-th root.** For a nonzero point `z₀` of the disc of
-radius `r`, the branch `t ↦ exp (log z₀ + (1 / m) log (t / z₀ ^ m))` of the `m`-th root
-(`Complex.exp_log_add_inv_mul_log_div_pow`) maps the disc of radius `r ^ m` into the disc of
-radius `r`; at `t = 0` it takes the value `z₀`. -/
+/-- *A holomorphic branch of the {lean}`m`-th root.* For a nonzero point {lean}`z₀` of the disc of
+radius {lean}`r`, the branch $`t \mapsto \exp (\log z_0 + (1 / m) \log (t / z_0^m))` of the
+{lean}`m`-th root ({name}`Complex.exp_log_add_inv_mul_log_div_pow`) maps the disc of radius $`r^m`
+into the disc of radius {lean}`r`; at $`t = 0` it takes the value {lean}`z₀`. -/
 theorem exp_log_add_inv_mul_log_div_pow_mem_rootsOfUnityBall {r : ℝ} {z₀ : rootsOfUnityBall m r}
     (hz₀ : (z₀ : ℂ) ≠ 0) (t : Metric.ball (0 : ℂ) (r ^ m)) :
     exp (log z₀ + (m : ℂ)⁻¹ * log (t / (z₀ : ℂ) ^ m)) ∈ rootsOfUnityBall m r := by
@@ -263,8 +271,9 @@ theorem exp_log_add_inv_mul_log_div_pow_mem_rootsOfUnityBall {r : ℝ} {z₀ : r
       ← norm_pow, exp_log_add_inv_mul_log_div_pow hz₀ ht, ← mem_ball_zero_iff]
     exact t.property
 
-/-- For `0 ≤ r`, the orbit space of the disc of radius `r` about `0` under the `m`-th roots of
-unity is homeomorphic to the disc of radius `r ^ m`, by sending the orbit of `u` to `u ^ m`. -/
+/-- For $`0 \le r`, the orbit space of the disc of radius {lean}`r` about $`0` under the
+{lean}`m`-th roots of unity is homeomorphic to the disc of radius $`r^m`, by sending the orbit of
+$`u` to $`u^m`. -/
 noncomputable def rootsOfUnityBallQuotientHomeomorph {r : ℝ} (hr : 0 ≤ r) :
     orbitRel.Quotient (rootsOfUnity m ℂ) (rootsOfUnityBall m r) ≃ₜ Metric.ball (0 : ℂ) (r ^ m) :=
   (SubMulAction.rootsOfUnityQuotientHomeomorph (rootsOfUnityBall m r)).trans
@@ -278,8 +287,8 @@ theorem coe_rootsOfUnityBallQuotientHomeomorph_mk {r : ℝ} (hr : 0 ≤ r)
     Homeomorph.setCongr_apply, SubMulAction.coe_rootsOfUnityQuotientHomeomorph_mk]
 
 omit [NeZero m] in
-/-- For `m ≥ 2`, the `m`-th roots of unity act freely exactly on the nonzero complex numbers:
-the centre `0` is the only point with a nontrivial stabilizer. -/
+/-- For $`m \ge 2`, the {lean}`m`-th roots of unity act freely exactly on the nonzero complex
+numbers: the centre $`0` is the only point with a nontrivial stabilizer. -/
 theorem freeLocus_rootsOfUnity (hm : 1 < m) :
     (freeLocus (rootsOfUnity m ℂ) ℂ : Set ℂ) = {0}ᶜ := by
   ext u
@@ -305,7 +314,7 @@ theorem smul_rootsOfUnityBall_of_coe_eq_zero {u : rootsOfUnityBall m r} (hu : (u
   rw [SubMulAction.val_smul, hu, rootsOfUnity.smul_eq_mul, mul_zero]
 
 /-- The rotations act faithfully on a disc of positive radius: a rotation fixing the nonzero point
-`r / 2` is the identity. -/
+$`r / 2` is the identity. -/
 theorem faithfulSMul_rootsOfUnityBall (hr : 0 < r) :
     FaithfulSMul (rootsOfUnity m ℂ) (rootsOfUnityBall m r) := by
   refine faithfulSMul_iff.2 fun ζ hζ ↦ ?_

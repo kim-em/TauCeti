@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Complex.UpperHalfPlane.DirichletDomain.FiniteFaces
 import Mathlib.Order.Minimal
 
+set_option doc.verso true
+
 /-!
 # Irredundant finite Dirichlet descriptions
 
@@ -18,8 +20,8 @@ empty faces nor singleton faces are needed in a finite boundary description.
 
 ## References
 
-* Alan Beardon, *The Geometry of Discrete Groups*, §9.4.
-* Svetlana Katok, *Fuchsian Groups*, §3.2.
+* Alan Beardon, _The Geometry of Discrete Groups_, §9.4.
+* Svetlana Katok, _Fuchsian Groups_, §3.2.
 -/
 
 public section

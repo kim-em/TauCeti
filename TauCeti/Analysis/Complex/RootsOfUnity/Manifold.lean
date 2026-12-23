@@ -16,33 +16,40 @@ public import TauCeti.Analysis.Complex.RootsOfUnity.Quotient
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import TauCeti.Analysis.SpecialFunctions.Exp.Periodic
 import TauCeti.Geometry.Manifold.ContMDiff.Subtype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rotated disc as a complex manifold
 
-The open disc `TauCeti.rootsOfUnityBall m r` of radius `r` about `0` in `ℂ` is an open subset of
-`ℂ`, so it is a complex manifold modelled on `ℂ`, with the charts of `ℂ` restricted to it. The
-group `rootsOfUnity m ℂ` of `m`-th roots of unity acts on it by the rotations `u ↦ ζ u`, which
-are restrictions of complex linear maps of `ℂ`, hence holomorphic.
+The open disc {forward_lean}`TauCeti.rootsOfUnityBall m r` of radius $`r` about $`0` in
+$`\mathbb{C}` is an open subset of $`\mathbb{C}`, so it is a complex manifold modelled on
+$`\mathbb{C}`, with the charts of $`\mathbb{C}` restricted to it. The group
+{forward_lean}`rootsOfUnity m ℂ` of $`m`-th roots of unity acts on it by the rotations
+$`u \mapsto \zeta u`, which are restrictions of complex linear maps of $`\mathbb{C}`, hence
+holomorphic.
 
 These instances make the disc with its rotations a base to which the manifold and quotient
-constructions for actions by `C^n` maps apply, for instance families of complex tori over the disc
+constructions for actions by $`C^n` maps apply, for instance families of complex tori over the disc
 on which the rotations lift.
 
 ## Main declarations
 
-* `TauCeti.rootsOfUnityBall.opens`: the disc as an open subset of `ℂ`, whose subtype is the
-  disc itself.
-* `TauCeti.rootsOfUnityBall.instChartedSpace`, `TauCeti.rootsOfUnityBall.instIsManifold`: the disc
-  is a `C^n` manifold modelled on `ℂ` for every `n`; for `n = ω` it is a complex manifold.
-* `TauCeti.rootsOfUnityBall.contMDiff_val`: the inclusion of the disc into `ℂ` is holomorphic.
-* `TauCeti.rootsOfUnityBall.coe_chartAt_symm`: the inverse of a chart of the disc is the identity
-  of `ℂ` on its target.
-* `TauCeti.rootsOfUnityBall.instContMDiffConstSMul`: the rotations act on the disc by `C^n` maps,
-  that is, by biholomorphisms.
-* `TauCeti.rootsOfUnityBall.exists_contMDiffAt_powMap_eq_and_exp_eq`: near a nonzero point, the
-  power map `u ↦ u ^ m` between the discs has a `C^n` local section together with a `C^n`
-  logarithm of it (holomorphic for `n ≠ 0`).
+* {forward}`TauCeti.rootsOfUnityBall.opens`: the disc as an open subset of $`\mathbb{C}`, whose
+  subtype is the disc itself.
+* {forward}`TauCeti.rootsOfUnityBall.instChartedSpace`,
+  {forward}`TauCeti.rootsOfUnityBall.instIsManifold`: the disc is a $`C^n` manifold modelled on
+  $`\mathbb{C}` for every $`n`; for $`n = \omega` it is a complex manifold.
+* {forward}`TauCeti.rootsOfUnityBall.contMDiff_val`: the inclusion of the disc into $`\mathbb{C}` is
+  holomorphic.
+* {forward}`TauCeti.rootsOfUnityBall.coe_chartAt_symm`: the inverse of a chart of the disc is the
+  identity of $`\mathbb{C}` on its target.
+* {forward}`TauCeti.rootsOfUnityBall.instContMDiffConstSMul`: the rotations act on the disc by
+  $`C^n` maps, that is, by biholomorphisms.
+* {forward}`TauCeti.rootsOfUnityBall.exists_contMDiffAt_powMap_eq_and_exp_eq`: near a nonzero point,
+  the power map $`u \mapsto u^m` between the discs has a $`C^n` local section together with a $`C^n`
+  logarithm of it (holomorphic for $`n \ne 0`).
 -/
 
 public section
@@ -57,23 +64,25 @@ variable {m : ℕ} [NeZero m] {r : ℝ} {n : ℕ∞ω}
 namespace rootsOfUnityBall
 
 variable (m r) in
-/-- The disc of radius `r` as an open subset of `ℂ`. Its carrier is `Metric.ball 0 r`, the carrier
-of `rootsOfUnityBall m r`, so its subtype is definitionally the subtype of `rootsOfUnityBall m r`;
-the instances below transfer the open-subset manifold structure of `ℂ` along this equality. -/
+/-- The disc of radius {lean}`r` as an open subset of $`\mathbb{C}`. Its carrier is
+{lean}`Metric.ball 0 r`, the carrier of {lean}`rootsOfUnityBall m r`, so its subtype is
+definitionally the subtype of {lean}`rootsOfUnityBall m r`; the instances below transfer the
+open-subset manifold structure of $`\mathbb{C}` along this equality. -/
 noncomputable def opens : TopologicalSpace.Opens ℂ :=
   ⟨rootsOfUnityBall m r, isOpen_rootsOfUnityBall⟩
 
-/-- The disc of radius `r` is an open subset of `ℂ`, so it inherits the charts of `ℂ`. -/
+/-- The disc of radius {lean}`r` is an open subset of $`\mathbb{C}`, so it inherits the charts of
+$`\mathbb{C}`. -/
 noncomputable instance instChartedSpace : ChartedSpace ℂ (rootsOfUnityBall m r) :=
   inferInstanceAs (ChartedSpace ℂ (opens m r))
 
-/-- The disc of radius `r` is a `C^n` manifold modelled on `ℂ`; for `n = ω` it is a complex
-manifold. -/
+/-- The disc of radius {lean}`r` is a $`C^n` manifold modelled on $`\mathbb{C}`; for $`n = \omega`
+it is a complex manifold. -/
 instance instIsManifold : IsManifold 𝓘(ℂ) n (rootsOfUnityBall m r) :=
   inferInstanceAs (IsManifold 𝓘(ℂ) n (opens m r))
 
-/-- The rotations by the `m`-th roots of unity act on the disc of radius `r` by `C^n` maps; for
-`n = ω` they are biholomorphisms of the disc. -/
+/-- The rotations by the {lean}`m`-th roots of unity act on the disc of radius {lean}`r` by $`C^n`
+maps; for $`n = \omega` they are biholomorphisms of the disc. -/
 instance instContMDiffConstSMul : ContMDiffConstSMul 𝓘(ℂ) n (rootsOfUnity m ℂ)
     (rootsOfUnityBall m r) where
   contMDiff_const_smul ζ := by
@@ -82,12 +91,13 @@ instance instContMDiffConstSMul : ContMDiffConstSMul 𝓘(ℂ) n (rootsOfUnity m
       (contMDiff_iff_contDiff.2 (contDiff_const_smul ((ζ : ℂˣ) : ℂ))).comp contMDiff_subtypeVal
     exact fun u ↦ (ChartedSpace.liftPropWithinAt_subtypeVal_comp_iff _ _ _).1 (h u)
 
-/-- The inclusion of the disc of radius `r` into `ℂ` is `C^n`; it is holomorphic. -/
+/-- The inclusion of the disc of radius {lean}`r` into $`\mathbb{C}` is $`C^n`; it is holomorphic.
+-/
 theorem contMDiff_val : ContMDiff 𝓘(ℂ) 𝓘(ℂ) n ((↑) : rootsOfUnityBall m r → ℂ) :=
   contMDiff_subtypeVal (U := opens m r)
 
-/-- The charts of the disc are restrictions of the identity chart of `ℂ`: the inverse of a chart
-sends each point of its target to that point of the disc. -/
+/-- The charts of the disc are restrictions of the identity chart of $`\mathbb{C}`: the inverse of a
+chart sends each point of its target to that point of the disc. -/
 theorem coe_chartAt_symm (u : rootsOfUnityBall m r) {w : ℂ} (hw : w ∈ (chartAt ℂ u).target) :
     ((chartAt ℂ u).symm w : ℂ) = w := by
   -- The charts of the disc are by definition those of `opens m r`, which
@@ -100,12 +110,12 @@ theorem coe_chartAt_symm (u : rootsOfUnityBall m r) {w : ℂ} (hw : w ∈ (chart
 
 end rootsOfUnityBall
 
-/-- The inclusion of the rotated disc into `ℂ` is a local biholomorphism. -/
+/-- The inclusion of the rotated disc into $`\mathbb{C}` is a local biholomorphism. -/
 theorem isLocalDiffeomorph_coe_rootsOfUnityBall {n : ℕ∞ω} :
     IsLocalDiffeomorph 𝓘(ℂ) 𝓘(ℂ) n ((↑) : rootsOfUnityBall m r → ℂ) :=
   isLocalDiffeomorph_subtype_val (U := ⟨_, isOpen_rootsOfUnityBall⟩)
 
-/-- The coordinate `u ↦ u ^ m` of the quotient of the rotated disc is holomorphic. -/
+/-- The coordinate $`u \mapsto u^m` of the quotient of the rotated disc is holomorphic. -/
 theorem contMDiff_coe_pow_rootsOfUnityBall {n : ℕ∞ω} :
     ContMDiff 𝓘(ℂ) 𝓘(ℂ) n fun u : rootsOfUnityBall m r ↦ (u : ℂ) ^ m :=
   (contDiff_id.pow m).contMDiff.comp isLocalDiffeomorph_coe_rootsOfUnityBall.contMDiff
@@ -117,18 +127,19 @@ theorem rootsOfUnityBall.contMDiff_powMap {n : ℕ∞ω} :
   simpa only [Function.comp_def, rootsOfUnityBall.coe_powMap] using
     (contMDiff_coe_pow_rootsOfUnityBall (m := m) (r := r) (n := n))
 
-/-- **The quotient coordinate is a local biholomorphism off the centre.** For `1 ≤ n`, the map
-`u ↦ u ^ m` from the rotated disc to `ℂ` is a `C^n` local diffeomorphism at every point other
-than the centre. -/
+/-- *The quotient coordinate is a local biholomorphism off the centre.* For $`1 \le n`, the map
+$`u \mapsto u^m` from the rotated disc to $`\mathbb{C}` is a $`C^n` local diffeomorphism at every
+point other than the centre. -/
 theorem isLocalDiffeomorphAt_coe_pow_rootsOfUnityBall {n : ℕ∞ω} (hn : 1 ≤ n)
     {u : rootsOfUnityBall m r} (hu : (u : ℂ) ≠ 0) :
     IsLocalDiffeomorphAt 𝓘(ℂ) 𝓘(ℂ) n (fun u : rootsOfUnityBall m r ↦ (u : ℂ) ^ m) u :=
   IsLocalDiffeomorphAt.comp (K := 𝓘(ℂ)) (P := ℂ) (isLocalDiffeomorph_coe_rootsOfUnityBall u)
     (isLocalDiffeomorphAt_pow hn (NeZero.ne m) hu)
 
-/-- **Holomorphic local roots and their logarithms.** For `0 ≤ r` and `t₀ ≠ 0` in the disc of
-radius `r ^ m`, there are maps `w` to the disc of radius `r` and `L` to `ℂ`, both `C^n` at `t₀`
-(holomorphic for `n ≠ 0`), such that every `t ≠ 0` has `w t ^ m = t` and `exp (L t) = w t`. -/
+/-- *Holomorphic local roots and their logarithms.* For $`0 \le r` and $`t_0 \ne 0` in the disc of
+radius $`r^m`, there are maps $`w` to the disc of radius {lean}`r` and $`L` to $`\mathbb{C}`, both
+$`C^n` at {lean}`t₀` (holomorphic for $`n \ne 0`), such that every $`t \ne 0` has $`w t^m = t` and
+$`\exp(L(t)) = w(t)`. -/
 theorem rootsOfUnityBall.exists_contMDiffAt_powMap_eq_and_exp_eq (hr : 0 ≤ r)
     {t₀ : Metric.ball (0 : ℂ) (r ^ m)} (ht₀ : (t₀ : ℂ) ≠ 0) :
     ∃ (w : Metric.ball (0 : ℂ) (r ^ m) → rootsOfUnityBall m r)

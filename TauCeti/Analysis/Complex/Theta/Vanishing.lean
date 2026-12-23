@@ -9,39 +9,52 @@ public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 public import TauCeti.Analysis.Complex.Theta.Fourier
 import Mathlib.LinearAlgebra.Dimension.Finite
 import TauCeti.Analysis.SpecialFunctions.Exp.Periodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundary vanishing and level-0 classification of theta sections
 
 Using the twisted Fourier expansion and Fourier uniqueness from
-`TauCeti.Analysis.Complex.QuasiPeriodic.Fourier` together with the shift-by-`k` recurrence from
-`TauCeti.Analysis.Complex.Theta.Fourier`, this file proves vanishing of `thetaSections k τ α β`
-for positive level (`k > 0`) when `τ.im ≤ 0` and classifies level-zero (`k = 0`) sections when
-`τ.im ≠ 0`:
+{module}`TauCeti.Analysis.Complex.QuasiPeriodic.Fourier` together with the shift-by-$`k` recurrence
+from {module}`TauCeti.Analysis.Complex.Theta.Fourier`, this file proves vanishing of
+{forward_lean (ns := TauCeti)}`thetaSections k τ α β` for positive level ($`k > 0`) when
+{forward_lean (ns := TauCeti)}`(τ : ℂ).im ≤ 0` and classifies level-zero ($`k = 0`) sections when
+{forward_lean (ns := TauCeti)}`(τ : ℂ).im ≠ 0`:
 
-* When `k > 0` and `τ.im ≤ 0`, the shift recurrence forces `‖c (n + j k)‖ ≥ ‖c n‖` for large
-  `n`, contradicting Riemann–Lebesgue decay (`tendsto_twistedFourierCoeff_zero`), so
-  `thetaSections k τ α β = ⊥` (`TauCeti.thetaSections_eq_bot_of_im_nonpos`).
-* When `k = 0` and `τ.im ≠ 0`, the recurrence reads `c m = exp (2πi(m + α)τ - 2πiβ) * c m`.
-  For integer characteristics `(α, β) ∈ ℤ × ℤ`, only the mode `m = -α` can be nonzero, so the
-  sections are precisely the constant functions (`TauCeti.mem_thetaSections_zero_iff_const`);
-  otherwise all sections vanish (`TauCeti.thetaSections_zero_eq_bot_of_not_int`).
+* When $`k > 0` and {forward_lean (ns := TauCeti)}`(τ : ℂ).im ≤ 0`, the shift recurrence forces
+  $`\|c (n + j k)\| \ge \|c n\|` for large $`n`, contradicting Riemann–Lebesgue decay
+  ({name (full := TauCeti.tendsto_twistedFourierCoeff_zero)}`tendsto_twistedFourierCoeff_zero`), so
+  {forward_lean (ns := TauCeti)}`thetaSections k τ α β = ⊥`
+  ({forward}`TauCeti.thetaSections_eq_bot_of_im_nonpos`).
+* When $`k = 0` and {forward_lean (ns := TauCeti)}`(τ : ℂ).im ≠ 0`, the recurrence reads
+  $`c(m) = \exp(2\pi i(m + \alpha)\tau - 2\pi i\beta) \cdot c(m)`. For integer characteristics
+  $`(\alpha, \beta) \in \mathbb{Z} \times \mathbb{Z}`, only the mode $`m = -\alpha` can be nonzero,
+  so the sections are precisely the constant functions
+  ({forward}`TauCeti.mem_thetaSections_zero_iff_const`); otherwise all sections vanish
+  ({forward}`TauCeti.thetaSections_zero_eq_bot_of_not_int`).
 
 ## Main results
 
-* `TauCeti.thetaSections_eq_bot_of_im_nonpos`: vanishing for `0 < k` and `τ.im ≤ 0`.
-* `TauCeti.mem_thetaSections_zero_iff_const`: at level `0` with `τ.im ≠ 0` and integer
-  characteristics, the theta sections are the constant functions.
-* `TauCeti.thetaSections_zero_eq_bot_of_not_int`: at level `0` with `τ.im ≠ 0` and non-integer
-  characteristics, `thetaSections 0 τ α β = ⊥`.
-* `TauCeti.finrank_thetaSections_of_im_nonpos`: vanishing dimension for `0 < k` and `τ.im ≤ 0`.
-* `TauCeti.finrank_thetaSections_zero`: complete dimension formula at level `k = 0` for `τ.im ≠ 0`.
+* {forward}`TauCeti.thetaSections_eq_bot_of_im_nonpos`: vanishing for $`0 < k` and
+  {forward_lean (ns := TauCeti)}`(τ : ℂ).im ≤ 0`.
+* {forward}`TauCeti.mem_thetaSections_zero_iff_const`: at level $`0` with
+  {forward_lean (ns := TauCeti)}`(τ : ℂ).im ≠ 0` and integer characteristics, the theta sections are
+  the constant functions.
+* {forward}`TauCeti.thetaSections_zero_eq_bot_of_not_int`: at level $`0` with
+  {forward_lean (ns := TauCeti)}`(τ : ℂ).im ≠ 0` and non-integer characteristics,
+  {forward_lean (ns := TauCeti)}`thetaSections 0 τ α β = ⊥`.
+* {forward}`TauCeti.finrank_thetaSections_of_im_nonpos`: vanishing dimension for $`0 < k` and
+  {forward_lean (ns := TauCeti)}`(τ : ℂ).im ≤ 0`.
+* {forward}`TauCeti.finrank_thetaSections_zero`: complete dimension formula at level $`k = 0` for
+  {forward_lean (ns := TauCeti)}`(τ : ℂ).im ≠ 0`.
 
 ## References
 
-* David Mumford, *Tata Lectures on Theta I*, Progress in Mathematics 28, Birkhäuser, 1983,
+* David Mumford, _Tata Lectures on Theta I_, Progress in Mathematics 28, Birkhäuser, 1983,
   Chapter I, §1–§4.
-* Christina Birkenhake and Herbert Lange, *Complex Abelian Varieties*, 2nd edition, Grundlehren
+* Christina Birkenhake and Herbert Lange, _Complex Abelian Varieties_, 2nd edition, Grundlehren
   der mathematischen Wissenschaften 302, Springer, 2004, Chapter 2 and Chapter 3.
 -/
 
@@ -82,7 +95,7 @@ private lemma norm_twistedFourierCoeff_le_add_nat_mul {k : ℕ} {τ : ℂ} (hτ 
       mul_nonneg_of_nonpos_of_nonpos (by nlinarith [Real.pi_pos, hpos]) hτ
     exact ih.trans (le_mul_of_one_le_left (norm_nonneg _) (Real.one_le_exp harg))
 
-/-- When `k > 0` and `τ.im ≤ 0`, there are no nonzero holomorphic theta sections. -/
+/-- When $`k > 0` and {lean}`τ.im ≤ 0`, there are no nonzero holomorphic theta sections. -/
 theorem thetaSections_eq_bot_of_im_nonpos (k : ℕ) (hk : 0 < k) (τ : ℂ) (hτ : τ.im ≤ 0)
     (α β : ℝ) : thetaSections k τ α β = ⊥ := by
   rw [Submodule.eq_bot_iff]
@@ -131,8 +144,9 @@ private lemma add_eq_zero_and_exists_intCast_eq_of_twistedFourierCoeff_ne_zero
     add_zero, zero_mul, sub_zero, hma, zero_mul, ofReal_re, intCast_re] at hre
   exact ⟨hma, -b, by push_cast; linarith⟩
 
-/-- At level `k = 0` with `τ.im ≠ 0` and integer characteristics `(α, β) ∈ ℤ × ℤ`, the theta
-sections are precisely the constant functions. -/
+/-- At level $`k = 0` with {lean}`τ.im ≠ 0` and integer characteristics
+$`(\alpha, \beta) \in \mathbb{Z} \times \mathbb{Z}`, the theta sections are precisely the constant
+functions. -/
 theorem mem_thetaSections_zero_iff_const {τ : ℂ} (hτ : τ.im ≠ 0) {α β : ℝ}
     (hα : ∃ a : ℤ, (a : ℝ) = α) (hβ : ∃ b : ℤ, (b : ℝ) = β) {s : ℂ → ℂ} :
     s ∈ thetaSections 0 τ α β ↔ ∃ c : ℂ, s = fun _ => c := by
@@ -171,8 +185,9 @@ theorem mem_thetaSections_zero_iff_const {τ : ℂ} (hτ : τ.im ≠ 0) {α β :
         simpa [mul_comm] using Complex.exp_int_mul_two_pi_mul_I b
       simp [hb]
 
-/-- At level `k = 0` with `τ.im ≠ 0`, non-trivial flat characteristics (`α ∉ ℤ` or `β ∉ ℤ`) admit
-no nonzero holomorphic theta sections. -/
+/-- At level $`k = 0` with {lean}`τ.im ≠ 0`, non-trivial flat characteristics
+($`\alpha \notin \mathbb{Z}` or $`\beta \notin \mathbb{Z}`) admit no nonzero holomorphic theta
+sections. -/
 theorem thetaSections_zero_eq_bot_of_not_int {τ : ℂ} (hτ : τ.im ≠ 0) {α β : ℝ}
     (h : ¬ ((∃ a : ℤ, (a : ℝ) = α) ∧ (∃ b : ℤ, (b : ℝ) = β))) :
     thetaSections 0 τ α β = ⊥ := by
@@ -184,15 +199,16 @@ theorem thetaSections_zero_eq_bot_of_not_int {τ : ℂ} (hτ : τ.im ≠ 0) {α 
   obtain ⟨hma, hb⟩ := add_eq_zero_and_exists_intCast_eq_of_twistedFourierCoeff_ne_zero hτ hs hm
   exact h ⟨⟨-m, by push_cast; linarith⟩, hb⟩
 
-/-- For positive level `k > 0` and `τ.im ≤ 0`, `thetaSections k τ α β` has dimension `0`. -/
+/-- For positive level $`k > 0` and {lean}`τ.im ≤ 0`, {lean}`thetaSections k τ α β` has dimension
+$`0`. -/
 theorem finrank_thetaSections_of_im_nonpos (k : ℕ) (hk : 0 < k) (τ : ℂ) (hτ : τ.im ≤ 0)
     (α β : ℝ) : Module.finrank ℂ (thetaSections k τ α β) = 0 := by
   rw [thetaSections_eq_bot_of_im_nonpos k hk τ hτ α β, finrank_bot]
 
 open scoped Classical in
-/-- **Complete dimension formula at level `k = 0`.** For any non-real period `τ` (`τ.im ≠ 0`), the
-space `thetaSections 0 τ α β` has dimension `1` when both characteristics are integers (the
-trivial flat line bundle) and dimension `0` otherwise. -/
+/-- *Complete dimension formula at level $`k = 0`.* For any non-real period {lean}`τ`
+({lean}`τ.im ≠ 0`), the space {lean}`thetaSections 0 τ α β` has dimension $`1` when both
+characteristics are integers (the trivial flat line bundle) and dimension $`0` otherwise. -/
 theorem finrank_thetaSections_zero (τ : ℂ) (hτ : τ.im ≠ 0) (α β : ℝ) :
     Module.finrank ℂ (thetaSections 0 τ α β) =
       if (∃ a : ℤ, (a : ℝ) = α) ∧ (∃ b : ℤ, (b : ℝ) = β) then 1 else 0 := by

@@ -8,6 +8,9 @@ module
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Bisector.Geometry
 public import TauCeti.MeasureTheory.Group.DirichletDomain.Basic
 import Mathlib.Topology.Connected.Clopen
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geodesic convexity of Dirichlet domains
@@ -18,21 +21,21 @@ perpendicular bisector bounds the distance dominance region. Constraints coming 
 stabilizer are automatically satisfied and are omitted from this intersection.
 
 Finitely many of these distance inequalities can be traded for finitely many closed half-planes
-(`UpperHalfPlane.exists_finset_iInter_dist_le_eq_iInter_closure_leftHalfPlane`).
+({forward}`UpperHalfPlane.exists_finset_iInter_dist_le_eq_iInter_closure_leftHalfPlane`).
 
 Consequently the domain contains the geodesic segment between any two of its points. Neither
 this convexity nor the half-plane description requires discreteness or a trivial stabilizer.
 They provide the geometric description of the Dirichlet domain needed to construct its sides.
 
-`UpperHalfPlane.dirichletDomain_eq_iInter_of_inter_eq` gives a globalization criterion:
+{forward}`UpperHalfPlane.dirichletDomain_eq_iInter_of_inter_eq` gives a globalization criterion:
 inequalities agreeing with the domain on an open neighbourhood of the whole domain
 define it globally. This applies when a bounded core and finitely many cusp ends cover the
-domain. The proof uses geodesic convexity and Mathlib's `IsClopen.eq_univ` on a segment.
+domain. The proof uses geodesic convexity and Mathlib's {name}`IsClopen.eq_univ` on a segment.
 
 ## References
 
-* Alan Beardon, *The Geometry of Discrete Groups*, §9.4.
-* Svetlana Katok, *Fuchsian Groups*, §3.2.
+* Alan Beardon, _The Geometry of Discrete Groups_, §9.4.
+* Svetlana Katok, _Fuchsian Groups_, §3.2.
 -/
 
 public section
@@ -44,8 +47,8 @@ namespace TauCeti.UpperHalfPlane
 
 variable (G : Type*) [SMul G ℍ]
 
-/-- A Dirichlet domain in `ℍ` is the intersection of the closed geodesic half-planes bounded
-by the bisectors between its centre and the distinct points of the orbit of that centre.
+/-- A Dirichlet domain in $`\mathbb{H}` is the intersection of the closed geodesic half-planes
+bounded by the bisectors between its centre and the distinct points of the orbit of that centre.
 Translates fixing the centre impose no constraint. -/
 theorem dirichletDomain_eq_iInter_closure_leftHalfPlane (p : ℍ) :
     dirichletDomain G p =
@@ -60,7 +63,7 @@ theorem dirichletDomain_eq_iInter_closure_leftHalfPlane (p : ℍ) :
     · rw [← hg]
     · exact (mem_closure_leftHalfPlane_perpBisector_iff hg z).mp (hz g hg)
 
-/-- **Dirichlet domains in the hyperbolic plane are geodesically convex.** This applies to
+/-- *Dirichlet domains in the hyperbolic plane are geodesically convex.* This applies to
 any family of translates, without discreteness, freeness, or isometry assumptions. -/
 theorem geodesicSegment_subset_dirichletDomain {p z w : ℍ}
     (hz : z ∈ dirichletDomain G p) (hw : w ∈ dirichletDomain G p) :
@@ -81,9 +84,11 @@ theorem ordConnected_preimage_geodesicLine_dirichletDomain {k : PSL(2, ℝ)} {p 
 
 variable {G}
 
-/-- Finitely many distance inequalities `dist z p ≤ dist z (g • p)` define the same set as finitely
-many closed geodesic half-planes: the elements fixing the centre `p` impose no condition, and for
-the others the inequality is the closure of the half-plane left of the perpendicular bisector. -/
+/-- Finitely many distance inequalities
+$`\operatorname{dist} z p \le \operatorname{dist} z (g \cdot p)` define the same set as finitely
+many closed geodesic half-planes: the elements fixing the centre {lean}`p` impose no condition, and
+for the others the inequality is the closure of the half-plane left of the perpendicular bisector.
+-/
 theorem _root_.UpperHalfPlane.exists_finset_iInter_dist_le_eq_iInter_closure_leftHalfPlane
     (p : ℍ) (s : Finset G) :
     ∃ s' : Finset G, (∀ g ∈ s', p ≠ g • p) ∧

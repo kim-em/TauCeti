@@ -11,28 +11,32 @@ public import TauCeti.Topology.FilledHull
 import Mathlib.Analysis.Normed.Algebra.Spectrum
 import Mathlib.Topology.ContinuousMap.Compact
 import Mathlib.Topology.ContinuousMap.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spectral pole pushing for rational simple fractions
 
-Let `K ⊆ ℂ` be a compact set, `A ⊆ ℂ` a prescribed set of poles, and `a ∉ K`. If `A` meets the
-connected component of `a` in `Kᶜ` whenever `a ∈ filledHull K`, then `(z - a)⁻¹` is uniformly
-approximable on `K` by rational functions `p / q` whose finite poles lie in `A \ K`.
+Let $`K \subseteq \mathbb{C}` be a compact set, $`A \subseteq \mathbb{C}` a prescribed set of poles,
+and $`a \notin K`. If $`A` meets the connected component of $`a` in $`K^c` whenever
+$`a \in \operatorname{filledHull}(K)`, then $`(z - a)^{-1}` is uniformly approximable on $`K` by
+rational functions $`p / q` whose finite poles lie in $`A \setminus K`.
 
 The proof applies Mathlib's spectral pole-pushing theorem
-(`Subalgebra.spectrum_eq_union_sUnion_connectedComponentIn` and
-`Subalgebra.isBounded_connectedComponentIn_spectrum_compl`) to the uniform closure in `C(K, ℂ)` of
-the algebra of rational functions with poles in `A \ K`.
+({name}`Subalgebra.spectrum_eq_union_sUnion_connectedComponentIn` and
+{name}`Subalgebra.isBounded_connectedComponentIn_spectrum_compl`) to the uniform closure in
+$`C(K, \mathbb{C})` of the algebra of rational functions with poles in $`A \setminus K`.
 
 ## Main results
 
-* `IsCompact.exists_rational_norm_inv_sub_lt`: uniform rational approximation of a simple fraction
-  `(z - a)⁻¹` on `K` with poles in `A \ K`.
+* {forward}`IsCompact.exists_rational_norm_inv_sub_lt`: uniform rational approximation of a simple
+  fraction $`(z - a)^{-1}` on $`K` with poles in $`A \setminus K`.
 
 ## References
 
-* A. Rainer, *Advanced Complex Analysis*, Theorem 11.7, p. 29.
-* W. Rudin, *Real and Complex Analysis*, 3rd ed., Theorem 13.6.
+* A. Rainer, _Advanced Complex Analysis_, Theorem 11.7, p. 29.
+* W. Rudin, _Real and Complex Analysis_, 3rd ed., Theorem 13.6.
 -/
 
 public section
@@ -41,8 +45,8 @@ open Metric Polynomial Set
 
 namespace TauCeti
 
-/-- The complex subalgebra of `C(K, ℂ)` consisting of functions represented on `K` by a rational
-function `p / q` with `q ≠ 0` and all roots of `q` in `A \ K`. -/
+/-- The complex subalgebra of $`C(K, \mathbb{C})` consisting of functions represented on {lean}`K`
+by a rational function $`p / q` with $`q \ne 0` and all roots of $`q` in {lean}`A \ K`. -/
 private noncomputable def rationalSubalgebra (K A : Set ℂ) : Subalgebra ℂ C(K, ℂ) where
   carrier := {g : C(K, ℂ) | ∃ p q : ℂ[X], q ≠ 0 ∧ (∀ z, q.eval z = 0 → z ∈ A \ K) ∧
     ∀ z : K, g z = p.eval (z : ℂ) / q.eval (z : ℂ)}
@@ -65,12 +69,13 @@ private noncomputable def rationalSubalgebra (K A : Set ℂ) : Subalgebra ℂ C(
       rw [div_add_div _ _ h1 h2, mul_comm (q₁.eval (z : ℂ)) (p₂.eval (z : ℂ))]
   algebraMap_mem' c := ⟨C c, 1, one_ne_zero, fun _ h ↦ by simp at h, fun _ ↦ by simp⟩
 
-/-- The coordinate map `z ↦ z` belongs to `rationalSubalgebra K A`. -/
+/-- The coordinate map $`z \mapsto z` belongs to {lean}`rationalSubalgebra K A`. -/
 private theorem mem_rationalSubalgebra_coord (K A : Set ℂ) :
     (⟨Subtype.val, continuous_subtypeVal⟩ : C(K, ℂ)) ∈ rationalSubalgebra K A :=
   ⟨X, 1, one_ne_zero, fun _ h ↦ by simp at h, fun _ ↦ by simp⟩
 
-/-- For any `b ∈ A \ K`, the simple fraction `z ↦ (b - z)⁻¹` belongs to `rationalSubalgebra K A`. -/
+/-- For any {lean}`b ∈ A \ K`, the simple fraction $`z \mapsto (b - z)^{-1}` belongs to
+{lean}`rationalSubalgebra K A`. -/
 private theorem mem_rationalSubalgebra_inv_sub {K A : Set ℂ} {b : ℂ} (hb : b ∈ A \ K) :
     ∃ y ∈ rationalSubalgebra K A, ∀ z : K, y z = (b - (z : ℂ))⁻¹ := by
   have hcont : Continuous (fun z : K ↦ (b - (z : ℂ))⁻¹) :=
@@ -84,9 +89,10 @@ private theorem mem_rationalSubalgebra_inv_sub {K A : Set ℂ} {b : ℂ} (hb : b
     have hbz : b = z := sub_eq_zero.mp (by simpa using hz)
     exact hbz ▸ hb
 
-/-- **Simple-fraction rational Runge approximation.** If `K ⊆ ℂ` is compact, `a ∉ K`, and `A ⊆ ℂ`
-meets `connectedComponentIn Kᶜ a` whenever `a ∈ filledHull K`, then `(z - a)⁻¹` is uniformly
-approximable on `K` by rational functions whose finite poles lie in `A \ K`. -/
+/-- *Simple-fraction rational Runge approximation.* If $`K \subseteq \mathbb{C}` is compact,
+$`a \notin K`, and $`A \subseteq \mathbb{C}` meets {lean}`connectedComponentIn Kᶜ a` whenever
+{lean}`a ∈ filledHull K`, then $`(z - a)^{-1}` is uniformly approximable on {lean}`K` by rational
+functions whose finite poles lie in {lean}`A \ K`. -/
 theorem _root_.IsCompact.exists_rational_norm_inv_sub_lt {K A : Set ℂ} (hK : IsCompact K)
     {a : ℂ} (ha : a ∉ K) (hA : a ∈ filledHull K → (A ∩ connectedComponentIn Kᶜ a).Nonempty)
     {ε : ℝ} (hε : 0 < ε) :

@@ -16,58 +16,62 @@ public import Mathlib.Algebra.Polynomial.FieldDivision
 public import Mathlib.Analysis.Calculus.Deriv.Polynomial
 public import Mathlib.Topology.Algebra.Polynomial
 import TauCeti.Analysis.Complex.RiemannSurface.CriticalPoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial maps of the Riemann sphere
 
-A nonconstant complex polynomial `p` of degree `d` extends to the Riemann sphere `OnePoint ℂ` by
-sending `∞` to `∞`; this extension is Mathlib's `OnePoint.map`. In the affine chart it is
-`z ↦ p(z)`. In the inverted chart at `∞` it is `w ↦ w ^ d / q(w)`, where `q = p.reverse` is the
-reversed polynomial, `q(w) = w ^ d p(w⁻¹)` for `w ≠ 0`, whose value at `0` is the leading
-coefficient of `p`.
-So the extension is holomorphic, and its local multiplicity is `d` at `∞`. At a finite point `z`
-the local multiplicity is the multiplicity of `z` as a root of `p - p(z)`, and it exceeds `1`
-exactly when `z` is a critical point of `p`, a root of the derivative.
+A nonconstant complex polynomial $`p` of degree $`d` extends to the Riemann sphere
+{lean}`OnePoint ℂ` by sending $`\infty` to $`\infty`; this extension is Mathlib's
+{name}`OnePoint.map`. In the affine chart it is $`z \mapsto p(z)`. In the inverted chart at
+$`\infty` it is $`w \mapsto w^d / q(w)`, where $`q = \operatorname{reverse}(p)` is the reversed
+polynomial, $`q(w) = w^d p(w^{-1})` for $`w \ne 0`, whose value at $`0` is the leading coefficient
+of $`p`. So the extension is holomorphic, and its local multiplicity is $`d` at $`\infty`. At a
+finite point $`z` the local multiplicity is the multiplicity of $`z` as a root of $`p - p(z)`, and
+it exceeds $`1` exactly when $`z` is a critical point of $`p`, a root of the derivative.
 
-The fibre over `∞` is the single point `∞`, so the degree of the extension is `d`, and its branch
-values lie in `∞` together with the critical values of `p`. When `d ≥ 2` they are exactly `∞`
-together with the critical values; when `d = 1` the extension is a Möbius transformation and
-has no branch values. These are the polynomial branched covers of the sphere, among them the
-power maps `z ↦ z ^ n` and the polynomial Belyi maps.
+The fibre over $`\infty` is the single point $`\infty`, so the degree of the extension is $`d`, and
+its branch values lie in $`\infty` together with the critical values of $`p`. When $`d \ge 2` they
+are exactly $`\infty` together with the critical values; when $`d = 1` the extension is a Möbius
+transformation and has no branch values. These are the polynomial branched covers of the sphere,
+among them the power maps $`z \mapsto z^n` and the polynomial Belyi maps.
 
 ## Main declarations
 
-* `TauCeti.RiemannSurface.invChart_onePointMap_eval_invChart_symm`: the extension read in the
-  inverted chart at `∞`.
-* `TauCeti.RiemannSurface.continuous_onePointMap_eval` and
-  `TauCeti.RiemannSurface.mdifferentiable_onePointMap_eval`: the extension is continuous and
-  holomorphic.
-* `TauCeti.RiemannSurface.localMultiplicity_onePointMap_eval_coe`: at a finite point `z` its local
-  multiplicity is the root multiplicity of `p - p(z)` at `z`, and
-  `TauCeti.RiemannSurface.one_lt_localMultiplicity_onePointMap_eval_coe_iff`: it exceeds `1`
-  exactly at the critical points of `p`.
-* `TauCeti.RiemannSurface.localMultiplicity_onePointMap_eval_coe_of_not_isRoot`: away from the
-  critical points it is `1`.
-* `TauCeti.RiemannSurface.localMultiplicity_onePointMap_eval_infty`: its local multiplicity at
-  `∞` is the degree of `p`.
-* `TauCeti.RiemannSurface.mfderiv_real_onePointMap_eval_coe_eq_zero_iff`,
-  `TauCeti.RiemannSurface.mfderiv_real_onePointMap_eval_infty_eq_zero_iff` and
-  `TauCeti.RiemannSurface.setOf_mfderiv_real_onePointMap_eval_eq_zero`: its critical points, where
-  the real derivative vanishes, are the roots of `p'` and, for degree at least `2`, the point `∞`.
-* `TauCeti.RiemannSurface.FiniteHolomorphicMap.spherePolynomial`: the extension as a finite
+* {forward}`TauCeti.RiemannSurface.invChart_onePointMap_eval_invChart_symm`: the extension read in
+  the inverted chart at $`\infty`.
+* {forward}`TauCeti.RiemannSurface.continuous_onePointMap_eval` and
+  {forward}`TauCeti.RiemannSurface.mdifferentiable_onePointMap_eval`: the extension is continuous
+  and holomorphic.
+* {forward}`TauCeti.RiemannSurface.localMultiplicity_onePointMap_eval_coe`: at a finite point $`z`
+  its local multiplicity is the root multiplicity of $`p - p(z)` at $`z`, and
+  {forward}`TauCeti.RiemannSurface.one_lt_localMultiplicity_onePointMap_eval_coe_iff`: it exceeds
+  $`1` exactly at the critical points of $`p`.
+* {forward}`TauCeti.RiemannSurface.localMultiplicity_onePointMap_eval_coe_of_not_isRoot`: away from
+  the critical points it is $`1`.
+* {forward}`TauCeti.RiemannSurface.localMultiplicity_onePointMap_eval_infty`: its local multiplicity
+  at $`\infty` is the degree of $`p`.
+* {forward}`TauCeti.RiemannSurface.mfderiv_real_onePointMap_eval_coe_eq_zero_iff`,
+  {forward}`TauCeti.RiemannSurface.mfderiv_real_onePointMap_eval_infty_eq_zero_iff` and
+  {forward}`TauCeti.RiemannSurface.setOf_mfderiv_real_onePointMap_eval_eq_zero`: its critical
+  points, where the real derivative vanishes, are the roots of $`p'` and, for degree at least $`2`,
+  the point $`\infty`.
+* {forward}`TauCeti.RiemannSurface.FiniteHolomorphicMap.spherePolynomial`: the extension as a finite
   holomorphic map of the Riemann sphere.
-* `TauCeti.RiemannSurface.degree_onePointMap_eval`: its degree is the degree of `p`.
-* `TauCeti.RiemannSurface.FiniteHolomorphicMap.branchValues_spherePolynomial_subset`: its branch
-  values lie in `{∞}` together with the critical values of `p`, and
-  `TauCeti.RiemannSurface.FiniteHolomorphicMap.branchValues_spherePolynomial`: for degree at
-  least `2` they are exactly `∞` together with the critical values of `p`.
+* {forward}`TauCeti.RiemannSurface.degree_onePointMap_eval`: its degree is the degree of $`p`.
+* {forward}`TauCeti.RiemannSurface.FiniteHolomorphicMap.branchValues_spherePolynomial_subset`: its
+  branch values lie in $`\{\infty\}` together with the critical values of $`p`, and
+  {forward}`TauCeti.RiemannSurface.FiniteHolomorphicMap.branchValues_spherePolynomial`: for degree
+  at least $`2` they are exactly $`\infty` together with the critical values of $`p`.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81,
   Springer, 1981, §1.5 (c) (the charts of the Riemann sphere) and §2 (the local behaviour of
   holomorphic maps).
-* Rick Miranda, *Algebraic Curves and Riemann Surfaces*, Graduate Studies in Mathematics 5,
+* Rick Miranda, _Algebraic Curves and Riemann Surfaces_, Graduate Studies in Mathematics 5,
   American Mathematical Society, 1995, Chapter II §4 (multiplicities of polynomial maps of the
   sphere).
 -/
@@ -82,8 +86,9 @@ namespace TauCeti.RiemannSurface
 
 variable {p : ℂ[X]}
 
-/-- In the inverted chart at `∞`, the extension of a nonconstant polynomial `p` to the Riemann
-sphere is `w ↦ w ^ d / p.reverse.eval w`, where `d` is the degree of `p`. -/
+/-- In the inverted chart at $`\infty`, the extension of a nonconstant polynomial {lean}`p` to the
+Riemann sphere is $`w \mapsto w^d / r(w)`, with $`r` = {lean}`p.reverse`,, where $`d` is the degree
+of {lean}`p`. -/
 theorem invChart_onePointMap_eval_invChart_symm (hp : 0 < p.natDegree) (w : ℂ) :
     invChart (OnePoint.map (fun z : ℂ ↦ p.eval z) (invChart.symm w)) =
       w ^ p.natDegree / p.reverse.eval w := by
@@ -92,15 +97,15 @@ theorem invChart_onePointMap_eval_invChart_symm (hp : 0 < p.natDegree) (w : ℂ)
   · rw [invChart_symm_of_ne_zero hw, map_some, invChart_coe, p.eval_reverse_of_ne_zero hw,
       div_mul_cancel_left₀ (pow_ne_zero _ hw)]
 
-/-- **Polynomial maps of the Riemann sphere are continuous.** The extension of a nonconstant
-polynomial to `OnePoint ℂ`, sending `∞` to `∞`, is continuous: a polynomial tends to infinity at
-infinity. -/
+/-- *Polynomial maps of the Riemann sphere are continuous.* The extension of a nonconstant
+polynomial to {lean}`OnePoint ℂ`, sending $`\infty` to $`\infty`, is continuous: a polynomial tends
+to infinity at infinity. -/
 theorem continuous_onePointMap_eval (hp : 0 < p.natDegree) :
     Continuous (OnePoint.map fun z : ℂ ↦ p.eval z) :=
   continuous_onePointMap_of_isProperMap (p.isProperMap_eval (natDegree_pos_iff_degree_pos.1 hp))
 
-/-- Near `∞`, the extension of a nonconstant polynomial to the Riemann sphere is
-`w ↦ w ^ d / p.reverse.eval w` read in the inverted chart. -/
+/-- Near $`\infty`, the extension of a nonconstant polynomial to the Riemann sphere is
+$`w \mapsto w^d / r(w)`, with $`r` = {lean}`p.reverse`, read in the inverted chart. -/
 private theorem onePointMap_eval_eventuallyEq_infty (hp : 0 < p.natDegree) :
     (OnePoint.map fun z : ℂ ↦ p.eval z) =ᶠ[𝓝 (∞ : OnePoint ℂ)]
       ((invChart : OpenPartialHomeomorph (OnePoint ℂ) ℂ).symm ∘
@@ -115,8 +120,8 @@ private theorem onePointMap_eval_eventuallyEq_infty (hp : 0 < p.natDegree) :
   rw [comp_apply, comp_apply, ← invChart_onePointMap_eval_invChart_symm hp, invChart.left_inv hx,
     invChart.left_inv hfx]
 
-/-- **Polynomial maps of the Riemann sphere are holomorphic.** The extension of a nonconstant
-polynomial to `OnePoint ℂ`, sending `∞` to `∞`, is holomorphic. -/
+/-- *Polynomial maps of the Riemann sphere are holomorphic.* The extension of a nonconstant
+polynomial to {lean}`OnePoint ℂ`, sending $`\infty` to $`\infty`, is holomorphic. -/
 theorem mdifferentiable_onePointMap_eval (hp : 0 < p.natDegree) :
     MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (OnePoint.map fun z : ℂ ↦ p.eval z) := by
   intro x
@@ -141,9 +146,9 @@ theorem mdifferentiable_onePointMap_eval (hp : 0 < p.natDegree) :
       (p.differentiableAt.mdifferentiableAt.comp _
         (mdifferentiableAt_atlas (Or.inl rfl) (by simp)))
 
-/-- At a finite point `z`, the local multiplicity of the extension of a polynomial `p` to the
-Riemann sphere is the multiplicity of `z` as a root of `p - p(z)`. For constant `p` both sides
-are `0`. -/
+/-- At a finite point {lean}`z`, the local multiplicity of the extension of a polynomial {lean}`p`
+to the Riemann sphere is the multiplicity of {lean}`z` as a root of $`p - p(z)`. For constant
+{lean}`p` both sides are $`0`. -/
 theorem localMultiplicity_onePointMap_eval_coe (z : ℂ) :
     localMultiplicity (OnePoint.map fun z : ℂ ↦ p.eval z) (z : OnePoint ℂ) =
       (p - C (p.eval z)).rootMultiplicity z := by
@@ -160,8 +165,9 @@ theorem localMultiplicity_onePointMap_eval_coe (z : ℂ) :
     simp only [eval_sub, eval_C] at h
     simp [localMultiplicity_def, analyticOrderNatAt, h]
 
-/-- At a finite point `z`, the extension of a nonconstant polynomial `p` to the Riemann sphere has
-local multiplicity greater than `1` exactly when `z` is a critical point of `p`. -/
+/-- At a finite point {lean}`z`, the extension of a nonconstant polynomial {lean}`p` to the Riemann
+sphere has local multiplicity greater than $`1` exactly when {lean}`z` is a critical point of
+{lean}`p`. -/
 theorem one_lt_localMultiplicity_onePointMap_eval_coe_iff (hp : 0 < p.natDegree) {z : ℂ} :
     1 < localMultiplicity (OnePoint.map fun z : ℂ ↦ p.eval z) (z : OnePoint ℂ) ↔
       p.derivative.IsRoot z := by
@@ -169,8 +175,8 @@ theorem one_lt_localMultiplicity_onePointMap_eval_coe_iff (hp : 0 < p.natDegree)
     one_lt_rootMultiplicity_iff_isRoot (sub_C_ne_zero hp (p.eval z))]
   simp
 
-/-- Away from the critical points of a nonconstant polynomial `p`, its extension to the Riemann
-sphere has local multiplicity `1`. -/
+/-- Away from the critical points of a nonconstant polynomial {lean}`p`, its extension to the
+Riemann sphere has local multiplicity $`1`. -/
 theorem localMultiplicity_onePointMap_eval_coe_of_not_isRoot {z : ℂ}
     (hz : ¬ p.derivative.IsRoot z) :
     localMultiplicity (OnePoint.map fun z : ℂ ↦ p.eval z) (z : OnePoint ℂ) = 1 := by
@@ -184,9 +190,9 @@ theorem localMultiplicity_onePointMap_eval_coe_of_not_isRoot {z : ℂ}
     exact (rootMultiplicity_pos (sub_C_ne_zero hp (p.eval z))).2 (by simp)
   omega
 
-/-- The extension of a polynomial `p` to the Riemann sphere has local multiplicity the degree of
-`p` at `∞`, where for nonconstant `p` it is `w ↦ w ^ d / p.reverse.eval w` in the inverted chart.
-For constant `p` both sides are `0`. -/
+/-- The extension of a polynomial {lean}`p` to the Riemann sphere has local multiplicity the degree
+of {lean}`p` at $`\infty`, where for nonconstant {lean}`p` it is $`w \mapsto w^d / r(w)`, with $`r`
+= {lean}`p.reverse`, in the inverted chart. For constant {lean}`p` both sides are $`0`. -/
 @[simp]
 theorem localMultiplicity_onePointMap_eval_infty :
     localMultiplicity (OnePoint.map fun z : ℂ ↦ p.eval z) (∞ : OnePoint ℂ) = p.natDegree := by
@@ -226,8 +232,8 @@ theorem localMultiplicity_onePointMap_eval_infty :
         .of_forall fun w ↦ by simp [div_eq_mul_inv]⟩
   simp [localMultiplicity_def, invChart_onePointMap_eval_invChart_symm hp, analyticOrderNatAt, h]
 
-/-- A finite point is a critical point of the extension of a nonconstant polynomial `p` to the
-Riemann sphere exactly when it is a root of the derivative `p'`. -/
+/-- A finite point is a critical point of the extension of a nonconstant polynomial {lean}`p` to the
+Riemann sphere exactly when it is a root of the derivative $`p'`. -/
 theorem mfderiv_real_onePointMap_eval_coe_eq_zero_iff (hp : 0 < p.natDegree) {z : ℂ} :
     mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (OnePoint.map fun z : ℂ ↦ p.eval z) (z : OnePoint ℂ) = 0 ↔
       p.derivative.IsRoot z := by
@@ -237,9 +243,10 @@ theorem mfderiv_real_onePointMap_eval_coe_eq_zero_iff (hp : 0 < p.natDegree) {z 
   by_contra hz
   exact h (localMultiplicity_onePointMap_eval_coe_of_not_isRoot hz)
 
-/-- The point `∞` is a critical point of the extension of a nonconstant polynomial `p` to the
-Riemann sphere exactly when `p` has degree at least `2`: in the inverted chart at `∞` the
-extension is `w ↦ w ^ d / p.reverse.eval w`, of order `d` at `0`. -/
+/-- The point $`\infty` is a critical point of the extension of a nonconstant polynomial {lean}`p`
+to the Riemann sphere exactly when {lean}`p` has degree at least $`2`: in the inverted chart at
+$`\infty` the extension is $`w \mapsto w^d / r(w)`, with $`r` = {lean}`p.reverse`,, of order $`d` at
+$`0`. -/
 theorem mfderiv_real_onePointMap_eval_infty_eq_zero_iff (hp : 0 < p.natDegree) :
     mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (OnePoint.map fun z : ℂ ↦ p.eval z) (∞ : OnePoint ℂ) = 0 ↔
       1 < p.natDegree := by
@@ -248,9 +255,9 @@ theorem mfderiv_real_onePointMap_eval_infty_eq_zero_iff (hp : 0 < p.natDegree) :
     localMultiplicity_onePointMap_eval_infty]
   omega
 
-/-- **The critical points of a polynomial map of the Riemann sphere.** For a polynomial `p` of
-degree at least `2`, the critical points of its extension to the Riemann sphere are `∞` and the
-roots of the derivative `p'`. -/
+/-- *The critical points of a polynomial map of the Riemann sphere.* For a polynomial {lean}`p` of
+degree at least $`2`, the critical points of its extension to the Riemann sphere are $`\infty` and
+the roots of the derivative $`p'`. -/
 theorem setOf_mfderiv_real_onePointMap_eval_eq_zero (hp : 1 < p.natDegree) :
     {x | mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (OnePoint.map fun z : ℂ ↦ p.eval z) x = 0} =
       insert ∞ (((↑) : ℂ → OnePoint ℂ) '' {z | p.derivative.IsRoot z}) := by
@@ -263,8 +270,8 @@ theorem setOf_mfderiv_real_onePointMap_eval_eq_zero (hp : 1 < p.natDegree) :
 
 namespace FiniteHolomorphicMap
 
-/-- The extension of a nonconstant polynomial `p` to the Riemann sphere, sending `∞` to `∞`, as a
-finite holomorphic map. -/
+/-- The extension of a nonconstant polynomial {lean}`p` to the Riemann sphere, sending $`\infty` to
+$`\infty`, as a finite holomorphic map. -/
 def spherePolynomial (hp : 0 < p.natDegree) : FiniteHolomorphicMap (OnePoint ℂ) (OnePoint ℂ) :=
   .ofMDifferentiable (mdifferentiable_onePointMap_eval hp) ⟨(0 : ℂ), ∞, by simp⟩
 
@@ -273,8 +280,8 @@ theorem coe_spherePolynomial (hp : 0 < p.natDegree) :
     ⇑(spherePolynomial hp) = OnePoint.map fun z : ℂ ↦ p.eval z :=
   coe_ofMDifferentiable _ _
 
-/-- The branch values of the extension of a nonconstant polynomial `p` to the Riemann sphere lie
-in `{∞}` together with the critical values of `p`. -/
+/-- The branch values of the extension of a nonconstant polynomial {lean}`p` to the Riemann sphere
+lie in $`\{\infty\}` together with the critical values of {lean}`p`. -/
 theorem branchValues_spherePolynomial_subset (hp : 0 < p.natDegree) :
     (spherePolynomial hp).branchValues ⊆ insert ∞ ((↑) '' p.criticalValues ℂ) := by
   intro y hy
@@ -286,9 +293,10 @@ theorem branchValues_spherePolynomial_subset (hp : 0 < p.natDegree) :
     exact mem_insert_of_mem _
       ⟨_, (mem_criticalValues_self_iff (derivative_ne_zero.mpr hp.ne')).2 ⟨z, hx, rfl⟩, by simp⟩
 
-/-- **The branch values of a polynomial map of the Riemann sphere.** For a polynomial `p` of
-degree at least `2`, the branch values of its extension to the Riemann sphere are exactly `∞`,
-where the local multiplicity is the degree, together with the critical values of `p`. -/
+/-- *The branch values of a polynomial map of the Riemann sphere.* For a polynomial {lean}`p` of
+degree at least $`2`, the branch values of its extension to the Riemann sphere are exactly
+$`\infty`, where the local multiplicity is the degree, together with the critical values of
+{lean}`p`. -/
 theorem branchValues_spherePolynomial (hp : 1 < p.natDegree) :
     (spherePolynomial (zero_lt_one.trans hp)).branchValues =
       insert ∞ ((↑) '' p.criticalValues ℂ) := by
@@ -305,9 +313,10 @@ theorem branchValues_spherePolynomial (hp : 1 < p.natDegree) :
 end FiniteHolomorphicMap
 
 open FiniteHolomorphicMap in
-/-- The extension of a polynomial `p` to the Riemann sphere has degree the degree of `p`: for
-nonconstant `p` its fibre over `∞` is the single point `∞`, of local multiplicity the degree of
-`p`. For constant `p` every local multiplicity and the degree are `0`. -/
+/-- The extension of a polynomial {lean}`p` to the Riemann sphere has degree the degree of
+{lean}`p`: for nonconstant {lean}`p` its fibre over $`\infty` is the single point $`\infty`, of
+local multiplicity the degree of {lean}`p`. For constant {lean}`p` every local multiplicity and the
+degree are $`0`. -/
 @[simp]
 theorem degree_onePointMap_eval :
     degree (OnePoint.map fun z : ℂ ↦ p.eval z) = p.natDegree := by

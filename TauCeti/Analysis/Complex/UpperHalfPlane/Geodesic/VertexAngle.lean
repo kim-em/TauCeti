@@ -12,48 +12,56 @@ import TauCeti.Analysis.Complex.Basic
 import TauCeti.Analysis.Complex.NormSq
 import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Orientation
 import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Semicircle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Angles at a vertex of `ℍ ∪ ∂ℍ`
+# Angles at a vertex of $`\mathbb{H} \cup \partial\mathbb{H}`
 
-The angle at a vertex `p` of `ℍ ∪ ∂ℍ` between the directions to `q` and `r`
-(`TauCeti.UpperHalfPlane.vertexAngle p q r`) is the angle between the rays
-`UpperHalfPlane.rayToward` towards `q` and `r` when `p ∈ ℍ`, and `0` at an ideal vertex
-(Walkden §7.1: geodesics meet `∂ℍ` at right angles). The directional reading needs `q ≠ p` and
-`r ≠ p` for `p ∈ ℍ`: a ray towards `p` itself is an arbitrary geodesic line through `p`, so the
-value is then unspecified. On three points of `ℍ` it is `UpperHalfPlane.interiorAngle`
-(`TauCeti.UpperHalfPlane.vertexAngle_inl_inl_inl`).
+The angle at a vertex $`p` of $`\mathbb{H} \cup \partial\mathbb{H}` between the directions to $`q`
+and $`r` ({forward_lean}`TauCeti.UpperHalfPlane.vertexAngle p q r`) is the angle between the rays
+{name}`UpperHalfPlane.rayToward` towards $`q` and $`r` when $`p \in \mathbb{H}`, and $`0` at an
+ideal vertex (Walkden §7.1: geodesics meet $`\partial\mathbb{H}` at right angles). The directional
+reading needs $`q \ne p` and $`r \ne p` for $`p \in \mathbb{H}`: a ray towards $`p` itself is an
+arbitrary geodesic line through $`p`, so the value is then unspecified. On three points of
+$`\mathbb{H}` it is {name}`UpperHalfPlane.interiorAngle`
+({forward}`TauCeti.UpperHalfPlane.vertexAngle_inl_inl_inl`).
 
-When the vertex is a point `w ∈ ℍ` of the semicircle of centre `m` and radius `ρ`, the angle
-between the upward vertical through `w` and the semicircle is an arccosine of `(Re w - m) / ρ`;
-when the vertex is one of the two ideal endpoints of the semicircle the angle is `0`. At a vertex
-where two semicircles meet with the upward vertical inside the angle, the angle is the sum of the
-angles to the vertical. These are the angles of a
-hyperbolic triangle with an ideal vertex at `∞`, in the normal form of Walkden's and Katok's
-proofs of the Gauss–Bonnet formula.
+When the vertex is a point $`w \in \mathbb{H}` of the semicircle of centre $`m` and radius $`\rho`,
+the angle between the upward vertical through $`w` and the semicircle is an arccosine of
+$`(\operatorname{Re} w - m) / \rho`; when the vertex is one of the two ideal endpoints of the
+semicircle the angle is $`0`. At a vertex where two semicircles meet with the upward vertical inside
+the angle, the angle is the sum of the angles to the vertical. These are the angles of a hyperbolic
+triangle with an ideal vertex at $`\infty`, in the normal form of Walkden's and Katok's proofs of
+the Gauss–Bonnet formula.
 
 ## Main declarations
 
-* `TauCeti.UpperHalfPlane.vertexAngle p q r`: the angle at a vertex of `ℍ ∪ ∂ℍ`.
-* `TauCeti.UpperHalfPlane.vertexAngle_comm`, `TauCeti.UpperHalfPlane.vertexAngle_self`,
-  `TauCeti.UpperHalfPlane.vertexAngle_nonneg`, `TauCeti.UpperHalfPlane.vertexAngle_le_pi`,
-  `TauCeti.UpperHalfPlane.vertexAngle_smul`: symmetry, vanishing, bounds and invariance.
-* `TauCeti.UpperHalfPlane.vertexAngle_infty_of_re_lt`,
-  `TauCeti.UpperHalfPlane.vertexAngle_infty_of_lt_re`: the angles at the two finite vertices of a
-  triangle with an ideal vertex at `∞`.
-* `TauCeti.UpperHalfPlane.vertexAngle_eq_add_of_mem_circles`: an angle split by the upward
+* {forward_lean}`TauCeti.UpperHalfPlane.vertexAngle p q r`: the angle at a vertex of
+  $`\mathbb{H} \cup \partial\mathbb{H}`.
+* {forward}`TauCeti.UpperHalfPlane.vertexAngle_comm`,
+  {forward}`TauCeti.UpperHalfPlane.vertexAngle_self`,
+  {forward}`TauCeti.UpperHalfPlane.vertexAngle_nonneg`,
+  {forward}`TauCeti.UpperHalfPlane.vertexAngle_le_pi`,
+  {forward}`TauCeti.UpperHalfPlane.vertexAngle_smul`: symmetry, vanishing, bounds and invariance.
+* {forward}`TauCeti.UpperHalfPlane.vertexAngle_infty_of_re_lt`,
+  {forward}`TauCeti.UpperHalfPlane.vertexAngle_infty_of_lt_re`: the angles at the two finite
+  vertices of a triangle with an ideal vertex at $`\infty`.
+* {forward}`TauCeti.UpperHalfPlane.vertexAngle_eq_add_of_mem_circles`: an angle split by the upward
   vertical.
 
 ## Source
 
-Walkden, *Hyperbolic geometry* (MATH32051 lecture notes, Manchester 2019), §7.1 (the angle at an
+Walkden, _Hyperbolic geometry_ (MATH32051 lecture notes, Manchester 2019), §7.1 (the angle at an
 ideal vertex is zero) and the proof of Theorem 7.2.1 (the angles of a triangle with a vertex at
-`∞`, with the other two vertices on a semicircle, read off as `π - α` and `β` at the endpoints of
-the radius vectors); Katok, *Fuchsian groups, geodesic flows…*, Clay Math. Proc. 10 (2010), §5,
-proof of Theorem 5.4 (Figure 5.2: the angles at the two finite vertices are the angles between the
-radius vectors and the real axis, "as angles with mutually perpendicular sides"), and §13, proof
-of Siegel's theorem (the angle between consecutive sides is the sum `ωₖ = βₖ + γₖ₊₁` of the
-angles they make with the vertical through their common vertex).
+$`\infty`, with the other two vertices on a semicircle, read off as $`\pi - \alpha` and $`\beta` at
+the endpoints of the radius vectors); Katok, _Fuchsian groups, geodesic flows…_, Clay Math. Proc. 10
+(2010), §5, proof of Theorem 5.4 (Figure 5.2: the angles at the two finite vertices are the angles
+between the radius vectors and the real axis, "as angles with mutually perpendicular sides"), and
+§13, proof of Siegel's theorem (the angle between consecutive sides is the sum
+$`\omega_k = \beta_k + \gamma_{k+1}` of the angles they make with the vertical through their common
+vertex).
 -/
 
 public section
@@ -65,28 +73,29 @@ open scoped MatrixGroups Pointwise OnePoint Real
 
 namespace TauCeti.UpperHalfPlane
 
-/-! ### The angle at a vertex of `ℍ ∪ ∂ℍ` -/
+/-! ### The angle at a vertex of $`\mathbb{H} \cup \partial\mathbb{H}` -/
 
-/-- The angle at the vertex `p` of `ℍ ∪ ∂ℍ` between the directions to `q` and `r`: the angle
-between the rays towards `q` and `r` when `p ∈ ℍ`, and `0` when `p` is an ideal point. For
-`p ∈ ℍ` it is an angle between directions only when `q ≠ p` and `r ≠ p`; otherwise the ray towards
-`p` is an arbitrary geodesic line through `p` and the value is unspecified. -/
+/-- The angle at the vertex {lean}`p` of $`\mathbb{H} \cup \partial\mathbb{H}` between the
+directions to {lean}`q` and {lean}`r`: the angle between the rays towards {lean}`q` and {lean}`r`
+when $`p \in \mathbb{H}`, and $`0` when {lean}`p` is an ideal point. For $`p \in \mathbb{H}` it is
+an angle between directions only when $`q \ne p` and $`r \ne p`; otherwise the ray towards {lean}`p`
+is an arbitrary geodesic line through {lean}`p` and the value is unspecified. -/
 def vertexAngle (p q r : ℍ ⊕ OnePoint ℝ) : ℝ :=
   Sum.elim (fun A ↦ geodesicAngle (rayToward A q) (rayToward A r)) (fun _ ↦ 0) p
 
 -- The body of `vertexAngle` is not `@[expose]`d, so downstream modules rewrite with this.
-/-- The angle at a vertex of `ℍ`, unfolded. -/
+/-- The angle at a vertex of $`\mathbb{H}`, unfolded. -/
 theorem vertexAngle_inl (A : ℍ) (q r : ℍ ⊕ OnePoint ℝ) :
     vertexAngle (.inl A) q r = geodesicAngle (rayToward A q) (rayToward A r) := by
   rfl
 
-/-- The angle at an ideal vertex is `0`. -/
+/-- The angle at an ideal vertex is $`0`. -/
 @[simp]
 theorem vertexAngle_inr (ξ : OnePoint ℝ) (q r : ℍ ⊕ OnePoint ℝ) :
     vertexAngle (.inr ξ) q r = 0 := by
   rfl
 
-/-- On three points of `ℍ`, the angle at a vertex is the interior angle. -/
+/-- On three points of $`\mathbb{H}`, the angle at a vertex is the interior angle. -/
 @[simp]
 theorem vertexAngle_inl_inl_inl (A B C : ℍ) :
     vertexAngle (.inl A) (.inl B) (.inl C) = interiorAngle A B C := by
@@ -98,7 +107,7 @@ theorem vertexAngle_comm (p q r : ℍ ⊕ OnePoint ℝ) : vertexAngle p r q = ve
   · rw [vertexAngle_inl, vertexAngle_inl, geodesicAngle_comm]
   · rw [vertexAngle_inr, vertexAngle_inr]
 
-/-- The angle at a vertex between a direction and itself is `0`. -/
+/-- The angle at a vertex between a direction and itself is $`0`. -/
 @[simp]
 theorem vertexAngle_self (p q : ℍ ⊕ OnePoint ℝ) : vertexAngle p q q = 0 := by
   rcases p with A | ξ
@@ -111,14 +120,15 @@ theorem vertexAngle_nonneg (p q r : ℍ ⊕ OnePoint ℝ) : 0 ≤ vertexAngle p 
   · exact vertexAngle_inl A q r ▸ geodesicAngle_nonneg _ _
   · exact (vertexAngle_inr ξ q r).ge
 
-/-- Angles at a vertex are at most `π`. -/
+/-- Angles at a vertex are at most $`\pi`. -/
 theorem vertexAngle_le_pi (p q r : ℍ ⊕ OnePoint ℝ) : vertexAngle p q r ≤ π := by
   rcases p with A | ξ
   · exact vertexAngle_inl A q r ▸ geodesicAngle_le_pi _ _
   · exact (vertexAngle_inr ξ q r).trans_le Real.pi_pos.le
 
-/-- The angle at a vertex of `ℍ` towards two points of `ℍ ∪ ∂ℍ` is the interior angle towards
-the points of the two rays at parameter `1`. -/
+/-- The angle at a vertex of $`\mathbb{H}` towards two points of
+$`\mathbb{H} \cup \partial\mathbb{H}` is the interior angle towards the points of the two rays at
+parameter $`1`. -/
 theorem vertexAngle_inl_eq_interiorAngle (A : ℍ) (q r : ℍ ⊕ OnePoint ℝ) :
     vertexAngle (.inl A) q r =
       interiorAngle A (geodesicLine (rayToward A q) 1) (geodesicLine (rayToward A r) 1) := by
@@ -173,7 +183,7 @@ theorem vertexAngle_pos_of_mem_extLeftHalfPlane {A : ℍ} {q r : ℍ ⊕ OnePoin
   rw [vertexAngle_inl_eq_interiorAngle]
   exact interiorAngle_pos (rayToward_one_notMem_geodesicBetween_of_mem_extLeftHalfPlane hr)
 
-/-- The angle at a finite vertex is less than `π` when the second target lies strictly to the
+/-- The angle at a finite vertex is less than $`\pi` when the second target lies strictly to the
 left of the ray towards the first target. -/
 theorem vertexAngle_lt_pi_of_mem_extLeftHalfPlane {A : ℍ} {q r : ℍ ⊕ OnePoint ℝ}
     (hr : r ∈ extLeftHalfPlane (rayToward A q)) : vertexAngle (.inl A) q r < π := by
@@ -191,9 +201,9 @@ theorem vertexAngle_smul (h : PSL(2, ℝ)) {p q r : ℍ ⊕ OnePoint ℝ} (hpq :
 
 /-! ### Angles with the upward vertical -/
 
-/-- On a circle of centre `m` through `A ∈ ℍ` and a point `q` (other than `∞`) of different real
-part, the point of the ray from `A` towards `q` at parameter `1` is again on the circle, and lies
-on the same side of `A` as `q`. -/
+/-- On a circle of centre {lean}`m` through $`A \in \mathbb{H}` and a point {lean}`q` (other than
+$`\infty`) of different real part, the point of the ray from {lean}`A` towards {lean}`q` at
+parameter $`1` is again on the circle, and lies on the same side of {lean}`A` as {lean}`q`. -/
 private theorem normSq_geodesicLine_rayToward_one_sub {A : ℍ} {q : ℍ ⊕ OnePoint ℝ} {m r : ℝ}
     (hq : q ≠ .inr ∞) (hA : Complex.normSq ((A : ℂ) - m) = r)
     (hqm : Complex.normSq (toComplex q - m) = r) (hre : A.re ≠ (toComplex q).re) :
@@ -229,9 +239,10 @@ private theorem normSq_geodesicLine_rayToward_one_sub {A : ℍ} {q : ℍ ⊕ One
   · exact .inl ⟨h, hlt.1 h⟩
   · exact .inr ⟨h, (lt_or_gt_of_ne hre).resolve_left fun h' ↦ (hlt.2 h').not_gt h⟩
 
-/-- At a point `A` of a semicircle of centre `m`, the ray towards another point `q` of it (or of
-its ideal endpoints) has velocity tangent to the semicircle, clockwise exactly when `q` is to the
-right of `A`; so its angle with the upward vertical is the angle between `I` and that tangent. -/
+/-- At a point {lean}`A` of a semicircle of centre {lean}`m`, the ray towards another point
+{lean}`q` of it (or of its ideal endpoints) has velocity tangent to the semicircle, clockwise
+exactly when {lean}`q` is to the right of {lean}`A`; so its angle with the upward vertical is the
+angle between $`I` and that tangent. -/
 private theorem exists_vertexAngle_inl_infty_eq {A : ℍ} {q : ℍ ⊕ OnePoint ℝ} {m ρ : ℝ}
     (hq : q ≠ .inr ∞) (hA : Complex.normSq ((A : ℂ) - m) = ρ ^ 2)
     (hqm : Complex.normSq (toComplex q - m) = ρ ^ 2) (hre : A.re ≠ (toComplex q).re) :
@@ -251,10 +262,12 @@ private theorem exists_vertexAngle_inl_infty_eq {A : ℍ} {q : ℍ ⊕ OnePoint 
       geodesicAngle_def, hv, velocity_def, smulDeriv_toPoint, Real.exp_zero, Complex.ofReal_one,
       mul_one, ← Complex.real_smul, InnerProductGeometry.angle_smul_left_of_pos _ _ A.im_pos]
 
-/-- **The angle at the left vertex of a triangle with an ideal vertex at `∞`.** If `p` and `q`
-lie on the semicircle of centre `m` and radius `ρ` (or are among its ideal endpoints), with `p` to
-the left of `q`, the angle at `p` between the upward vertical and the direction to `q` is
-`π - arccos ((Re p - m) / ρ)`; it is `0` when `p` is the ideal endpoint `m - ρ`. -/
+/-- *The angle at the left vertex of a triangle with an ideal vertex at $`\infty`.* If {lean}`p` and
+{lean}`q` lie on the semicircle of centre {lean}`m` and radius {name}`ρ` (or are among its ideal
+endpoints), with {lean}`p` to the left of {lean}`q`, the angle at {lean}`p` between the upward
+vertical and the direction to {lean}`q` is
+$`\pi - \operatorname{arccos}((\operatorname{Re} p - m) / \rho)`; it is $`0` when {lean}`p` is the
+ideal endpoint $`m - \rho`. -/
 theorem vertexAngle_infty_of_re_lt {p q : ℍ ⊕ OnePoint ℝ} {m ρ : ℝ} (hρ : 0 < ρ)
     (hp : p ≠ .inr ∞) (hq : q ≠ .inr ∞) (hpm : Complex.normSq (toComplex p - m) = ρ ^ 2)
     (hqm : Complex.normSq (toComplex q - m) = ρ ^ 2) (hpq : (toComplex p).re < (toComplex q).re) :
@@ -280,10 +293,11 @@ theorem vertexAngle_infty_of_re_lt {p q : ℍ ⊕ OnePoint ℝ} {m ρ : ℝ} (h�
     have hxe : x = m - ρ := hx.resolve_right hxρ.ne
     simp [vertexAngle_inr, hxe, hρ.ne']
 
-/-- **The angle at the right vertex of a triangle with an ideal vertex at `∞`.** If `p` and `q`
-lie on the semicircle of centre `m` and radius `ρ` (or are among its ideal endpoints), with `p` to
-the left of `q`, the angle at `q` between the direction to `p` and the upward vertical is
-`arccos ((Re q - m) / ρ)`; it is `0` when `q` is the ideal endpoint `m + ρ`. -/
+/-- *The angle at the right vertex of a triangle with an ideal vertex at $`\infty`.* If {lean}`p`
+and {lean}`q` lie on the semicircle of centre {lean}`m` and radius {name}`ρ` (or are among its ideal
+endpoints), with {lean}`p` to the left of {lean}`q`, the angle at {lean}`q` between the direction to
+{lean}`p` and the upward vertical is $`\operatorname{arccos}((\operatorname{Re} q - m) / \rho)`; it
+is $`0` when {lean}`q` is the ideal endpoint $`m + \rho`. -/
 theorem vertexAngle_infty_of_lt_re {p q : ℍ ⊕ OnePoint ℝ} {m ρ : ℝ} (hρ : 0 < ρ)
     (hp : p ≠ .inr ∞) (hq : q ≠ .inr ∞) (hpm : Complex.normSq (toComplex p - m) = ρ ^ 2)
     (hqm : Complex.normSq (toComplex q - m) = ρ ^ 2) (hpq : (toComplex p).re < (toComplex q).re) :
@@ -309,11 +323,12 @@ theorem vertexAngle_infty_of_lt_re {p q : ℍ ⊕ OnePoint ℝ} {m ρ : ℝ} (h�
     have hxe : x = m + ρ := hx.resolve_left hxρ.ne'
     simp [vertexAngle_inr, hxe, hρ.ne']
 
-/-- **An angle split by the upward vertical.** Let `A ∈ ℍ` lie on two semicircles, of centres
-`m₁`, `m₂` and radii `ρ₁`, `ρ₂`; let `p` lie on the first, to the left of `A`, and `q` on the
-second, to the right of `A` (each possibly an ideal endpoint), with `p` strictly outside the
-second semicircle. Then the angle at `A` between the directions to `p` and `q` is the sum of the
-angles they make with the upward vertical through `A`. -/
+/-- *An angle split by the upward vertical.* Let $`A \in \mathbb{H}` lie on two semicircles, of
+centres {lean}`m₁`, {lean}`m₂` and radii {lean}`ρ₁`, {lean}`ρ₂`; let {lean}`p` lie on the first, to
+the left of {lean}`A`, and {lean}`q` on the second, to the right of {lean}`A` (each possibly an
+ideal endpoint), with {lean}`p` strictly outside the second semicircle. Then the angle at {lean}`A`
+between the directions to {lean}`p` and {lean}`q` is the sum of the angles they make with the upward
+vertical through {lean}`A`. -/
 theorem vertexAngle_eq_add_of_mem_circles {A : ℍ} {p q : ℍ ⊕ OnePoint ℝ} {m₁ ρ₁ m₂ ρ₂ : ℝ}
     (hA₁ : Complex.normSq ((A : ℂ) - m₁) = ρ₁ ^ 2)
     (hp₁ : Complex.normSq (toComplex p - m₁) = ρ₁ ^ 2)

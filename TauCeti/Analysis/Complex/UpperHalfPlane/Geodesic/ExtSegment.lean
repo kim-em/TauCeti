@@ -7,48 +7,62 @@ module
 
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Ray
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Segment
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Geodesic segments, rays and lines between points of `ℍ ∪ ∂ℍ`
+# Geodesic segments, rays and lines between points of $`\mathbb{H} \cup \partial\mathbb{H}`
 
-For points `p`, `q` of `ℍ ∪ ∂ℍ`, modelled as `ℍ ⊕ OnePoint ℝ`, `extGeodesicSegment p q` is the
-closed piece of the geodesic through `p` and `q` lying between them, as a set of points of `ℍ`:
-the segment `geodesicSegment z w` between two points of `ℍ`, the ray from a point of `ℍ` towards
-an ideal point, and the whole geodesic line between two distinct ideal points. Between an ideal
-point and itself it is empty. The piece does not depend on the order of `p` and `q`
-(`extGeodesicSegment_comm`), contains the endpoints that lie in `ℍ`, lies on every geodesic
-line running from `p` to `q` (`extGeodesicSegment_subset_range_geodesicLine`), and is
-equivariant under `PSL(2, ℝ)` (`smul_extGeodesicSegment`).
+For points $`p`, $`q` of $`\mathbb{H} \cup \partial\mathbb{H}`, modelled as
+{forward_lean}`ℍ ⊕ OnePoint ℝ`,
+{forward_lean (ns := TauCeti.UpperHalfPlane.IsGeodesicFromTo)}`extGeodesicSegment p q` is the closed
+piece of the geodesic through $`p` and $`q` lying between them, as a set of points of $`\mathbb{H}`:
+the segment $`\operatorname{geodesicSegment}(z, w)` between two points of $`\mathbb{H}`, the ray
+from a point of $`\mathbb{H}` towards an ideal point, and the whole geodesic line between two
+distinct ideal points. Between an ideal point and itself it is empty. The piece does not depend on
+the order of $`p` and $`q`
+({forward (full := TauCeti.UpperHalfPlane.extGeodesicSegment_comm)}`extGeodesicSegment_comm`),
+contains the endpoints that lie in $`\mathbb{H}`, lies on every geodesic line running from $`p` to
+$`q`
+({forward (full := TauCeti.UpperHalfPlane.extGeodesicSegment_subset_range_geodesicLine)}`extGeodesicSegment_subset_range_geodesicLine`),
+and is equivariant under $`\operatorname{PSL}(2, \mathbb{R})`
+({forward (full := TauCeti.UpperHalfPlane.smul_extGeodesicSegment)}`smul_extGeodesicSegment`).
 
-Closed half-planes are convex in this extended sense: if `p` and `q` are weakly to the left of
-`geodesicLine k` (`extClosedLeftHalfPlane k`), then so is the piece between them
-(`extGeodesicSegment_subset_closure_leftHalfPlane`), and in particular a geodesic ray or line
-whose endpoints are weakly to the left of `geodesicLine k` lies in its closed left half-plane
-(`geodesicLine_image_Ici_subset_closure_leftHalfPlane`,
-`range_geodesicLine_subset_closure_leftHalfPlane`). Away from finite endpoints, this containment
-is strict unless the supporting lines coincide
-(`mem_leftHalfPlane_of_mem_extGeodesicSegment`).
+Closed half-planes are convex in this extended sense: if $`p` and $`q` are weakly to the left of
+{forward_lean (ns := TauCeti.UpperHalfPlane.IsGeodesicFromTo)}`geodesicLine k`
+({forward_lean (ns := TauCeti.UpperHalfPlane.IsGeodesicFromTo)}`extClosedLeftHalfPlane k`), then so
+is the piece between them
+({forward (full := TauCeti.UpperHalfPlane.extGeodesicSegment_subset_closure_leftHalfPlane)}`extGeodesicSegment_subset_closure_leftHalfPlane`),
+and in particular a geodesic ray or line whose endpoints are weakly to the left of
+{forward_lean (ns := TauCeti.UpperHalfPlane.IsGeodesicFromTo)}`geodesicLine k` lies in its closed
+left half-plane
+({forward (full := TauCeti.UpperHalfPlane.geodesicLine_image_Ici_subset_closure_leftHalfPlane)}`geodesicLine_image_Ici_subset_closure_leftHalfPlane`,
+{forward (full := TauCeti.UpperHalfPlane.range_geodesicLine_subset_closure_leftHalfPlane)}`range_geodesicLine_subset_closure_leftHalfPlane`).
+Away from finite endpoints, this containment is strict unless the supporting lines coincide
+({forward (full := TauCeti.UpperHalfPlane.mem_leftHalfPlane_of_mem_extGeodesicSegment)}`mem_leftHalfPlane_of_mem_extGeodesicSegment`).
 
 ## Main declarations
 
-* `TauCeti.UpperHalfPlane.extGeodesicSegment p q`: the closed geodesic piece between two
-  points of `ℍ ∪ ∂ℍ`.
-* `TauCeti.UpperHalfPlane.extGeodesicSegment_comm`,
-  `TauCeti.UpperHalfPlane.smul_extGeodesicSegment`: symmetry and equivariance.
-* `TauCeti.UpperHalfPlane.geodesicLine_image_Ici` and
-  `TauCeti.UpperHalfPlane.geodesicLine_image_Iic`: half-lines in a geodesic parametrization are
-  the canonical extended geodesic segments with one ideal endpoint.
-* `TauCeti.UpperHalfPlane.IsGeodesicFromTo.left_eq_of_extGeodesicSegment_eq` and
-  `TauCeti.UpperHalfPlane.IsGeodesicFromTo.right_eq_of_extGeodesicSegment_eq`: along one oriented
-  geodesic line, the piece determines its two endpoints.
-* `TauCeti.UpperHalfPlane.extGeodesicSegment_subset_closure_leftHalfPlane`: closed
+* {forward_lean}`TauCeti.UpperHalfPlane.extGeodesicSegment p q`: the closed geodesic piece between
+  two points of $`\mathbb{H} \cup \partial\mathbb{H}`.
+* {forward}`TauCeti.UpperHalfPlane.extGeodesicSegment_comm`,
+  {forward}`TauCeti.UpperHalfPlane.smul_extGeodesicSegment`: symmetry and equivariance.
+* {forward}`TauCeti.UpperHalfPlane.geodesicLine_image_Ici` and
+  {forward}`TauCeti.UpperHalfPlane.geodesicLine_image_Iic`: half-lines in a geodesic parametrization
+  are the canonical extended geodesic segments with one ideal endpoint.
+* {forward}`TauCeti.UpperHalfPlane.IsGeodesicFromTo.left_eq_of_extGeodesicSegment_eq` and
+  {forward}`TauCeti.UpperHalfPlane.IsGeodesicFromTo.right_eq_of_extGeodesicSegment_eq`: along one
+  oriented geodesic line, the piece determines its two endpoints.
+* {forward}`TauCeti.UpperHalfPlane.extGeodesicSegment_subset_closure_leftHalfPlane`: closed
   half-planes are convex.
 
 ## Source
 
-Walkden, *Hyperbolic geometry* (MATH32051 lecture notes, Manchester 2019), §7.1 (for
-`z, w ∈ ℍ ∪ ∂ℍ`, the part `[z, w]` of the unique geodesic through `z` and `w` lying between them;
-the sides of a polygon with vertices in `ℍ ∪ ∂ℍ`) and Solution 14.1 (half-planes are convex).
+Walkden, _Hyperbolic geometry_ (MATH32051 lecture notes, Manchester 2019), §7.1 (for
+$`z, w \in \mathbb{H} \cup \partial\mathbb{H}`, the part $`[z, w]` of the unique geodesic through
+$`z` and $`w` lying between them; the sides of a polygon with vertices in
+$`\mathbb{H} \cup \partial\mathbb{H}`) and Solution 14.1 (half-planes are convex).
 -/
 
 public section
@@ -63,13 +77,14 @@ namespace TauCeti.UpperHalfPlane
 open Matrix.ProjectiveSpecialLinearGroup (mk_smul_zero_eq_infty_iff mk_smul_infty_eq_infty_iff
   mk_smul_zero_eq_coe_iff mk_smul_infty_eq_coe_iff)
 
-/-! ### The geodesic piece between two points of `ℍ ∪ ∂ℍ` -/
+/-! ### The geodesic piece between two points of $`\mathbb{H} \cup \partial\mathbb{H}` -/
 
 open scoped Classical in
-/-- The closed piece of the geodesic through `p` and `q` lying between them, for points `p`, `q`
-of `ℍ ∪ ∂ℍ`: the segment `geodesicSegment z w` for `z, w ∈ ℍ` (the point `{z}` if `z = w`), the
-ray from `z ∈ ℍ` towards an ideal point `ξ` (in either order of `p` and `q`), and the whole
-geodesic line between two distinct ideal points. Between an ideal point and itself it is `∅`. -/
+/-- The closed piece of the geodesic through $`p` and $`q` lying between them, for points $`p`, $`q`
+of $`\mathbb{H} \cup \partial\mathbb{H}`: the segment {forward_lean}`geodesicSegment z w` for
+$`z, w \in \mathbb{H}` (the point $`\{z\}` if $`z = w`), the ray from $`z \in \mathbb{H}` towards an
+ideal point $`\xi` (in either order of $`p` and $`q`), and the whole geodesic line between two
+distinct ideal points. Between an ideal point and itself it is {lean}`(∅ : Set ℍ)`. -/
 def extGeodesicSegment : ℍ ⊕ OnePoint ℝ → ℍ ⊕ OnePoint ℝ → Set ℍ
   | .inl z, .inl w => geodesicSegment z w
   | .inl z, .inr η => geodesicLine (rayToward z (.inr η)) '' Set.Ici 0
@@ -79,19 +94,21 @@ def extGeodesicSegment : ℍ ⊕ OnePoint ℝ → ℍ ⊕ OnePoint ℝ → Set �
 
 -- The body of `extGeodesicSegment` is not `@[expose]`d, so downstream modules rewrite with
 -- the following case lemmas.
-/-- Between two points of `ℍ`, the piece is the geodesic segment. -/
+/-- Between two points of $`\mathbb{H}`, the piece is the geodesic segment. -/
 @[simp]
 theorem extGeodesicSegment_inl_inl (z w : ℍ) :
     extGeodesicSegment (.inl z) (.inl w) = geodesicSegment z w := by
   rfl
 
-/-- Between a point `z` of `ℍ` and an ideal point `η`, the piece is the ray from `z` to `η`. -/
+/-- Between a point {lean}`z` of $`\mathbb{H}` and an ideal point {lean}`η`, the piece is the ray
+from {lean}`z` to {lean}`η`. -/
 @[simp]
 theorem extGeodesicSegment_inl_inr (z : ℍ) (η : OnePoint ℝ) :
     extGeodesicSegment (.inl z) (.inr η) = geodesicLine (rayToward z (.inr η)) '' Set.Ici 0 := by
   rfl
 
-/-- Between an ideal point `ξ` and a point `w` of `ℍ`, the piece is the ray from `w` to `ξ`. -/
+/-- Between an ideal point {lean}`ξ` and a point {lean}`w` of $`\mathbb{H}`, the piece is the ray
+from {lean}`w` to {lean}`ξ`. -/
 @[simp]
 theorem extGeodesicSegment_inr_inl (ξ : OnePoint ℝ) (w : ℍ) :
     extGeodesicSegment (.inr ξ) (.inl w) = geodesicLine (rayToward w (.inr ξ)) '' Set.Ici 0 := by
@@ -124,7 +141,7 @@ theorem extGeodesicSegment_comm (p q : ℍ ⊕ OnePoint ℝ) :
     (isGeodesicFromTo_geodesicFromTo (Sum.inr_injective.ne hξη.symm))).trans
     (range_geodesicLine_mul_pslS _)
 
-/-- A starting point in `ℍ` lies on the piece. -/
+/-- A starting point in $`\mathbb{H}` lies on the piece. -/
 @[simp]
 theorem left_mem_extGeodesicSegment (z : ℍ) (q : ℍ ⊕ OnePoint ℝ) :
     z ∈ extGeodesicSegment (.inl z) q := by
@@ -132,14 +149,15 @@ theorem left_mem_extGeodesicSegment (z : ℍ) (q : ℍ ⊕ OnePoint ℝ) :
   · exact left_mem_geodesicSegment z w
   · exact ⟨0, Set.mem_Ici.2 le_rfl, geodesicLine_rayToward_zero z _⟩
 
-/-- An end point in `ℍ` lies on the piece. -/
+/-- An end point in $`\mathbb{H}` lies on the piece. -/
 @[simp]
 theorem right_mem_extGeodesicSegment (p : ℍ ⊕ OnePoint ℝ) (w : ℍ) :
     w ∈ extGeodesicSegment p (.inl w) := by
   rw [extGeodesicSegment_comm]
   exact left_mem_extGeodesicSegment w p
 
-/-- The piece between `p` and `q` lies on every geodesic line running from `p` to `q`. -/
+/-- The piece between {lean}`p` and {lean}`q` lies on every geodesic line running from {lean}`p` to
+{lean}`q`. -/
 theorem extGeodesicSegment_subset_range_geodesicLine {g : PSL(2, ℝ)} {p q : ℍ ⊕ OnePoint ℝ}
     (hg : IsGeodesicFromTo g p q) : extGeodesicSegment p q ⊆ Set.range (geodesicLine g) := by
   rcases p with z | ξ <;> rcases q with w | η
@@ -207,8 +225,8 @@ theorem range_geodesicLine_eq_extGeodesicSegment (g : PSL(2, ℝ)) :
 
 /-! ### Endpoints of an extended segment along an oriented line -/
 
-/-- Along a geodesic line running from a point of `ℍ`, the points of the extended segment occur
-at or after that point. -/
+/-- Along a geodesic line running from a point of $`\mathbb{H}`, the points of the extended segment
+occur at or after that point. -/
 private theorem exists_le_of_mem_extGeodesicSegment {g : PSL(2, ℝ)} {s : ℝ}
     {q : ℍ ⊕ OnePoint ℝ} (hg : IsGeodesicFromTo g (.inl (geodesicLine g s)) q) {x : ℍ}
     (hx : x ∈ extGeodesicSegment (.inl (geodesicLine g s)) q) :
@@ -277,7 +295,7 @@ theorem IsGeodesicFromTo.right_eq_of_extGeodesicSegment_eq {g : PSL(2, ℝ)}
     (isGeodesicFromTo_mul_pslS_iff.2 h')
     (by rw [extGeodesicSegment_comm, he, extGeodesicSegment_comm])
 
-/-- Translating a ray from a point of `ℍ` towards an ideal point gives the ray between the
+/-- Translating a ray from a point of $`\mathbb{H}` towards an ideal point gives the ray between the
 translated points. -/
 private theorem smul_image_rayToward (h : PSL(2, ℝ)) (z : ℍ) (ξ : OnePoint ℝ) :
     h • (geodesicLine (rayToward z (.inr ξ)) '' Set.Ici 0) =
@@ -304,20 +322,20 @@ theorem smul_extGeodesicSegment (h : PSL(2, ℝ)) (p q : ℍ ⊕ OnePoint ℝ) :
 
 /-! ### Closed half-planes are convex -/
 
-/-- Moving a point of the geodesic line of `g` onto the imaginary axis by `g⁻¹`. -/
+/-- Moving a point of the geodesic line of {lean}`g` onto the imaginary axis by $`g^{-1}`. -/
 private theorem geodesicLine_mem_closure_leftHalfPlane_iff (g k : PSL(2, ℝ)) (t : ℝ) :
     geodesicLine g t ∈ closure (leftHalfPlane k) ↔
       geodesicLine 1 t ∈ closure (leftHalfPlane (g⁻¹ * k)) := by
   rw [← smul_leftHalfPlane, closure_smul, Set.mem_smul_set_iff_inv_smul_mem, inv_inv,
     smul_geodesicLine, mul_one]
 
-/-- Moving an ideal point by `g⁻¹`. -/
+/-- Moving an ideal point by $`g^{-1}`. -/
 private theorem inr_smul_mem_extClosedLeftHalfPlane_iff (g k : PSL(2, ℝ)) (ξ : OnePoint ℝ) :
     Sum.inr (g • ξ) ∈ extClosedLeftHalfPlane k ↔
       Sum.inr ξ ∈ extClosedLeftHalfPlane (g⁻¹ * k) := by
   rw [← smul_extClosedLeftHalfPlane, Set.mem_smul_set_iff_inv_smul_mem, inv_inv, Sum.smul_inr]
 
-/-- The side form of the class of `A` along the imaginary axis is `-c d e^{2t} - a b`. -/
+/-- The side form of the class of {lean}`A` along the imaginary axis is $`-c d e^{2t} - a b`. -/
 private theorem sideForm_mk_geodesicLine_one (A : SL(2, ℝ)) (t : ℝ) :
     sideForm (A : PSL(2, ℝ)) (geodesicLine 1 t) =
       -(A 1 0 * A 1 1) * Real.exp t ^ 2 - A 0 0 * A 0 1 := by
@@ -325,7 +343,8 @@ private theorem sideForm_mk_geodesicLine_one (A : SL(2, ℝ)) (t : ℝ) :
   simp only [Complex.normSq_mk]
   ring
 
-/-- If `∞` is weakly to the left of the geodesic line of the class of `A`, then `0 ≤ c d`. -/
+/-- If $`\infty` is weakly to the left of the geodesic line of the class of {lean}`A`, then
+$`0 \le c d`. -/
 private theorem mul_nonneg_of_inr_infty_mem {A : SL(2, ℝ)}
     (h : Sum.inr ∞ ∈ extClosedLeftHalfPlane (A : PSL(2, ℝ))) : 0 ≤ A 1 0 * A 1 1 := by
   rcases inr_mem_extClosedLeftHalfPlane_iff.1 h with h₀ | h₁ | h
@@ -348,7 +367,8 @@ private theorem mul_nonneg_of_inr_infty_mem {A : SL(2, ℝ)}
     linear_combination hdet - A 1 1 * ha + A 1 0 * hb
   exact ((pos_iff_pos_of_mul_pos (hcd.symm ▸ one_pos)).1 (sub_pos.2 he)).le
 
-/-- If `0` is weakly to the left of the geodesic line of the class of `A`, then `0 ≤ a b`. -/
+/-- If $`0` is weakly to the left of the geodesic line of the class of {lean}`A`, then $`0 \le a b`.
+-/
 private theorem mul_nonneg_of_inr_zero_mem {A : SL(2, ℝ)}
     (h : Sum.inr ((0 : ℝ) : OnePoint ℝ) ∈ extClosedLeftHalfPlane (A : PSL(2, ℝ))) :
     0 ≤ A 0 0 * A 0 1 := by
@@ -357,8 +377,8 @@ private theorem mul_nonneg_of_inr_zero_mem {A : SL(2, ℝ)}
   rw [toComplex_inr_coe, sideForm_mk_ofReal] at h₀
   linarith
 
-/-- A geodesic line whose two ideal endpoints are weakly to the left of `geodesicLine k` lies in
-the closed left half-plane of `k`. -/
+/-- A geodesic line whose two ideal endpoints are weakly to the left of {lean}`geodesicLine k` lies
+in the closed left half-plane of {lean}`k`. -/
 theorem range_geodesicLine_subset_closure_leftHalfPlane {g k : PSL(2, ℝ)}
     (h₀ : Sum.inr (g • ((0 : ℝ) : OnePoint ℝ)) ∈ extClosedLeftHalfPlane k)
     (h₁ : Sum.inr (g • (∞ : OnePoint ℝ)) ∈ extClosedLeftHalfPlane k) :
@@ -373,9 +393,9 @@ theorem range_geodesicLine_subset_closure_leftHalfPlane {g k : PSL(2, ℝ)}
   rw [mem_closure_leftHalfPlane_iff_sideForm_nonpos, sideForm_mk_geodesicLine_one]
   nlinarith [mul_nonneg hcd (sq_nonneg (Real.exp t))]
 
-/-- A geodesic ray `geodesicLine g '' [0, ∞)` starting in the closed left half-plane of `k`,
-whose forward endpoint `g • ∞` is weakly to the left of `geodesicLine k`, lies in the closed
-left half-plane of `k`. -/
+/-- A geodesic ray {lean}`geodesicLine g '' Set.Ici 0` starting in the closed left half-plane of
+{lean}`k`, whose forward endpoint $`g \cdot \infty` is weakly to the left of {lean}`geodesicLine k`,
+lies in the closed left half-plane of {lean}`k`. -/
 theorem geodesicLine_image_Ici_subset_closure_leftHalfPlane {g k : PSL(2, ℝ)}
     (h₀ : geodesicLine g 0 ∈ closure (leftHalfPlane k))
     (h₁ : Sum.inr (g • (∞ : OnePoint ℝ)) ∈ extClosedLeftHalfPlane k) :
@@ -391,8 +411,9 @@ theorem geodesicLine_image_Ici_subset_closure_leftHalfPlane {g k : PSL(2, ℝ)}
   have hexp : 1 ≤ Real.exp t ^ 2 := one_le_pow₀ (Real.one_le_exp ht)
   nlinarith [mul_nonneg hcd (sub_nonneg.2 hexp)]
 
-/-- Closed half-planes are convex: the piece between two points of `ℍ ∪ ∂ℍ` weakly to the left of
-`geodesicLine k` lies in the closed left half-plane of `k`. -/
+/-- Closed half-planes are convex: the piece between two points of
+$`\mathbb{H} \cup \partial\mathbb{H}` weakly to the left of {lean}`geodesicLine k` lies in the
+closed left half-plane of {lean}`k`. -/
 theorem extGeodesicSegment_subset_closure_leftHalfPlane {k : PSL(2, ℝ)}
     {p q : ℍ ⊕ OnePoint ℝ} (hp : p ∈ extClosedLeftHalfPlane k)
     (hq : q ∈ extClosedLeftHalfPlane k) :

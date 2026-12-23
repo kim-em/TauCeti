@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Presentation
 import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One relation per finite vertex cycle
@@ -18,21 +21,25 @@ record a single elliptic relation for each elliptic vertex cycle, rather than re
 every vertex of that cycle. Relations at ordinary finite cycles are retained too; ideal cycles
 contribute no power relation.
 
-`SidePairing.relatorsAt` restricts the finite-vertex relations to a specified set of vertices,
-without changing the side-identification relations. If that set meets every finite vertex
-cycle, its normal closure equals the original relator normal closure. The resulting
-`SidePairing.relatorQuotientAtEquiv` preserves every side word. No tessellation hypotheses are
-needed for this algebraic reduction. For a locally finite fundamental polygon,
-`SidePairing.relatorQuotientAtEquivGroup` identifies the reduced presentation with the acting
-group, with its evaluation on each generator specified.
+{forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.relatorsAt)}`SidePairing.relatorsAt`
+restricts the finite-vertex relations to a specified set of vertices, without changing the
+side-identification relations. If that set meets every finite vertex cycle, its normal closure
+equals the original relator normal closure. The resulting
+{forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.relatorQuotientAtEquiv)}`SidePairing.relatorQuotientAtEquiv`
+preserves every side word. No tessellation hypotheses are needed for this algebraic reduction. For a
+locally finite fundamental polygon,
+{forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.relatorQuotientAtEquivGroup)}`SidePairing.relatorQuotientAtEquivGroup`
+identifies the reduced presentation with the acting group, with its evaluation on each generator
+specified.
 
-`SidePairing.cycleRepresentatives` supplies a concrete transversal: the least side index on
-each vertex cycle. Each cycle meets this set exactly once.
+{name (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.cycleRepresentatives)}`SidePairing.cycleRepresentatives`
+supplies a concrete transversal: the least side index on each vertex cycle. Each cycle meets this
+set exactly once.
 
 ## References
 
-* Alan Beardon, *The Geometry of Discrete Groups*, Chapter 9 (polygon presentations).
-* Svetlana Katok, *Fuchsian Groups*, Chapters 3–4 (vertex cycles and presentations).
+* Alan Beardon, _The Geometry of Discrete Groups_, Chapter 9 (polygon presentations).
+* Svetlana Katok, _Fuchsian Groups_, Chapters 3–4 (vertex cycles and presentations).
 -/
 
 public noncomputable section
@@ -44,8 +51,8 @@ namespace TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing
 
 variable {n : ℕ} [NeZero n] {P : ConvexPolygon n} (σ : P.SidePairing)
 
-/-- Side-identification relations, and finite-vertex cycle relations only at vertices in `s`.
-An ideal vertex contributes no relation even if it belongs to `s`. -/
+/-- Side-identification relations, and finite-vertex cycle relations only at vertices in {lean}`s`.
+An ideal vertex contributes no relation even if it belongs to {lean}`s`. -/
 def relatorsAt (s : Set (Fin n)) : Set (FreeGroup (Fin n)) :=
   range σ.sideRelator ∪
     {w | ∃ (j : Fin n) (z : ℍ), j ∈ s ∧ P.vertex j = .inl z ∧

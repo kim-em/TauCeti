@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Complex.UpperHalfPlane.IdealBoundary
 import TauCeti.Analysis.Complex.UpperHalfPlane.ProperAction
 
+set_option doc.verso true
+
 /-!
 # Bounded displacement and the ideal boundary
 

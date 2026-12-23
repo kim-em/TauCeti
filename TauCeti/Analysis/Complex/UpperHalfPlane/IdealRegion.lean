@@ -13,29 +13,42 @@ import TauCeti.MeasureTheory.Measure.Lebesgue.Complex
 import TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Affine
 import TauCeti.Analysis.SpecialFunctions.ImproperIntegrals
 import TauCeti.Analysis.SpecialFunctions.Integrals.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The area of a hyperbolic triangle with a vertex at infinity
 
-`idealRegion a b` is the region of `ℍ` above the unit semicircle and between the vertical lines
-`re = a` and `re = b`. For `-1 ≤ a ≤ b ≤ 1` it is a hyperbolic triangle with vertices
-`a + i √(1 - a²)`, `b + i √(1 - b²)` and the point at infinity, and its invariant area is
-`arccos a - arccos b` (`volume_idealRegion`); this is the base case of the Gauss–Bonnet formula,
-in which the two finite angles are `arccos (-a)` and `arccos b`. For `a = -1` (respectively
-`b = 1`) the left (respectively right) vertex is the ideal point `-1` (respectively `1`), with
-angle `0`; in particular the ideal triangle with vertices `-1`, `1` and `∞` has area `π`
-(`volume_idealRegion_neg_one_one`). Vertical lines are null (`volume_setOf_re_eq`).
+{forward_lean (ns := TauCeti.UpperHalfPlane)}`idealRegion a b` is the region of $`\mathbb{H}` above
+the unit semicircle and between the vertical lines $`\operatorname{re} = a` and
+$`\operatorname{re} = b`. For $`-1 \le a \le b \le 1` it is a hyperbolic triangle with vertices
+$`a + i \sqrt{1 - a^2}`, $`b + i \sqrt{1 - b^2}` and the point at infinity, and its invariant area
+is $`\operatorname{arccos}(a) - \operatorname{arccos}(b)`
+({forward (full := TauCeti.UpperHalfPlane.volume_idealRegion)}`volume_idealRegion`); this is the
+base case of the Gauss–Bonnet formula, in which the two finite angles are
+$`\operatorname{arccos}(-a)` and $`\operatorname{arccos}(b)`. For $`a = -1` (respectively $`b = 1`)
+the left (respectively right) vertex is the ideal point $`-1` (respectively $`1`), with angle $`0`;
+in particular the ideal triangle with vertices $`-1`, $`1` and $`\infty` has area $`\pi`
+({forward (full := TauCeti.UpperHalfPlane.volume_idealRegion_neg_one_one)}`volume_idealRegion_neg_one_one`).
+Vertical lines are null
+({forward (full := TauCeti.UpperHalfPlane.volume_setOf_re_eq)}`volume_setOf_re_eq`).
 
-`idealRegionAbove c r a b` is the same region for the semicircle of centre `c` and radius
-`r > 0`, obtained from `idealRegion` by the affine map `z ↦ r z + c` (`idealRegionAbove_eq_smul`);
-its area is the nonnegative part (`ENNReal.ofReal`) of the same arccos difference in the rescaled
-endpoints when `c - r ≤ a` and `b ≤ c + r`, so it is `0` when `b < a` and the region is empty
-(`volume_idealRegionAbove`). The two one-variable integrals of the computation are
-`TauCeti.lintegral_Ioi_inv_sq` and `TauCeti.integral_one_div_sqrt_one_sub_sq`.
+{forward_lean (ns := TauCeti.UpperHalfPlane)}`idealRegionAbove c r a b` is the same region for the
+semicircle of centre $`c` and radius $`r > 0`, obtained from
+{forward (full := TauCeti.UpperHalfPlane.idealRegion)}`idealRegion` by the affine map
+$`z \mapsto r z + c`
+({forward (full := TauCeti.UpperHalfPlane.idealRegionAbove_eq_smul)}`idealRegionAbove_eq_smul`); its
+area is the nonnegative part ({name}`ENNReal.ofReal`) of the same arccos difference in the rescaled
+endpoints when $`c - r \le a` and $`b \le c + r`, so it is $`0` when $`b < a` and the region is
+empty ({forward (full := TauCeti.UpperHalfPlane.volume_idealRegionAbove)}`volume_idealRegionAbove`).
+The two one-variable integrals of the computation are {name}`TauCeti.lintegral_Ioi_inv_sq` and
+{name}`TauCeti.integral_one_div_sqrt_one_sub_sq`.
 
-Source: Katok, *Fuchsian groups, geodesic flows…*, Clay Math. Proc. 10 (2010), §5: the area
-`μ(A) = ∫_A dx dy / y²` (5.1) and its invariance (Theorem 5.3), p. 18; the computation
-`μ(Δ) = ∫_a^b dx / √(1 - x²) = π - α - β` for a triangle with a vertex at `∞`, p. 19–20.
+Source: Katok, _Fuchsian groups, geodesic flows…_, Clay Math. Proc. 10 (2010), §5: the area
+$`\mu(A) = \int_A dx dy / y^2` (5.1) and its invariance (Theorem 5.3), p. 18; the computation
+$`\mu(\Delta) = \int_a^b dx / \sqrt{1 - x^2} = \pi - \alpha - \beta` for a triangle with a vertex at
+$`\infty`, p. 19–20.
 -/
 
 public section
@@ -50,17 +63,18 @@ namespace TauCeti.UpperHalfPlane
 
 open Matrix.SpecialLinearGroup (dilation)
 
-/-- The region above the unit semicircle between the verticals `re = a` and `re = b`. -/
+/-- The region above the unit semicircle between the verticals {forward_lean}`re = a` and
+{forward_lean}`re = b`. -/
 def idealRegion (a b : ℝ) : Set ℍ :=
   {z | a ≤ z.re ∧ z.re ≤ b ∧ 1 ≤ Complex.normSq (z : ℂ)}
 
 -- The body of `idealRegion` is not `@[expose]`d; downstream modules use this membership test.
-/-- Membership in `idealRegion a b`. -/
+/-- Membership in {lean}`idealRegion a b`. -/
 @[simp]
 theorem mem_idealRegion_iff (a b : ℝ) (z : ℍ) :
     z ∈ idealRegion a b ↔ a ≤ z.re ∧ z.re ≤ b ∧ 1 ≤ Complex.normSq (z : ℂ) := Iff.rfl
 
-/-- `idealRegion a b` is measurable. -/
+/-- {lean}`idealRegion a b` is measurable. -/
 theorem measurableSet_idealRegion (a b : ℝ) : MeasurableSet (idealRegion a b) := by
   have hre : Measurable fun z : ℍ ↦ z.re := UpperHalfPlane.continuous_re.measurable
   have hn : Measurable fun z : ℍ ↦ Complex.normSq (z : ℂ) :=
@@ -76,8 +90,9 @@ theorem volume_setOf_re_eq (x : ℝ) : volume {z : ℍ | z.re = x} = 0 := by
   rw [h]
   exact volume_preimage_coe_null (Complex.volume_setOf_re_eq x)
 
-/-- The image of `idealRegion a b` in `ℂ` is the preimage, under the real-coordinates equivalence,
-of the set of points with `a ≤ x ≤ b` and `√(1 - x²) ≤ y`. -/
+/-- The image of {lean}`idealRegion a b` in $`\mathbb{C}` is the preimage, under the
+real-coordinates equivalence, of the set of points with $`a \le x \le b` and
+$`\sqrt{1 - x^2} \le y`. -/
 private theorem image_idealRegion_eq_preimage {a b : ℝ}
     (hsqrt : ∀ x ∈ Icc a b, 0 < Real.sqrt (1 - x ^ 2)) :
     (↑) '' idealRegion a b = Complex.measurableEquivRealProd ⁻¹'
@@ -98,8 +113,8 @@ private theorem image_idealRegion_eq_preimage {a b : ℝ}
     rw [Complex.normSq_apply]
     nlinarith [hw]
 
-/-- `volume_idealRegion` for `-1 < a` and `b < 1`, where the integrand `1 / √(1 - x²)` is
-continuous on `[a, b]`; for `b < a` both sides vanish. -/
+/-- {forward}`volume_idealRegion` for $`-1 < a` and $`b < 1`, where the integrand
+$`1 / \sqrt{1 - x^2}` is continuous on $`[a, b]`; for $`b < a` both sides vanish. -/
 private theorem volume_idealRegion_of_lt {a b : ℝ} (ha : -1 < a) (hb : b < 1) :
     volume (idealRegion a b) = ENNReal.ofReal (Real.arccos a - Real.arccos b) := by
   rcases lt_or_ge b a with hba | hab
@@ -151,10 +166,11 @@ private theorem volume_idealRegion_of_lt {a b : ℝ} (ha : -1 < a) (hb : b < 1) 
     Real.arccos_eq_pi_div_two_sub_arcsin]
   ring_nf
 
-/-- **The area of a hyperbolic triangle with a vertex at infinity**, in normal form: the region
-above the unit semicircle between the verticals `re = a` and `re = b` has invariant area
-`arccos a - arccos b`, for `-1 ≤ a ≤ b ≤ 1`. For `a = -1` (respectively `b = 1`) the left
-(respectively right) vertex is the ideal point `-1` (respectively `1`), with angle `0`. -/
+/-- *The area of a hyperbolic triangle with a vertex at infinity*, in normal form: the region above
+the unit semicircle between the verticals {forward_lean}`re = a` and {forward_lean}`re = b` has
+invariant area $`\operatorname{arccos}(a) - \operatorname{arccos}(b)`, for $`-1 \le a \le b \le 1`.
+For $`a = -1` (respectively $`b = 1`) the left (respectively right) vertex is the ideal point $`-1`
+(respectively $`1`), with angle $`0`. -/
 theorem volume_idealRegion {a b : ℝ} (ha : -1 ≤ a) (hab : a ≤ b) (hb : b ≤ 1) :
     volume (idealRegion a b) = ENNReal.ofReal (Real.arccos a - Real.arccos b) := by
   rcases hab.eq_or_lt with rfl | _
@@ -209,24 +225,24 @@ theorem volume_idealRegion {a b : ℝ} (ha : -1 ≤ a) (hab : a ≤ b) (hb : b �
     _ ≤ _ := measure_union_le _ _
     _ = _ := by rw [measure_union_null (volume_setOf_re_eq _) (volume_setOf_re_eq _), add_zero]
 
-/-- **The area of the ideal triangle** with vertices `-1`, `1` and `∞` is `π`. -/
+/-- *The area of the ideal triangle* with vertices $`-1`, $`1` and $`\infty` is $`\pi`. -/
 theorem volume_idealRegion_neg_one_one : volume (idealRegion (-1) 1) = ENNReal.ofReal π := by
   rw [volume_idealRegion le_rfl (by norm_num) le_rfl, Real.arccos_neg_one, Real.arccos_one,
     sub_zero]
 
-/-- The region above the semicircle of centre `c` and radius `r` between the verticals `re = a`
-and `re = b`. -/
+/-- The region above the semicircle of centre {lean}`c` and radius {lean}`r` between the verticals
+{forward_lean}`re = a` and {forward_lean}`re = b`. -/
 def idealRegionAbove (c r a b : ℝ) : Set ℍ :=
   {z | a ≤ z.re ∧ z.re ≤ b ∧ r ^ 2 ≤ Complex.normSq ((z : ℂ) - c)}
 
 -- The body of `idealRegionAbove` is not `@[expose]`d; downstream modules use this membership test.
-/-- Membership in `idealRegionAbove c r a b`. -/
+/-- Membership in {lean}`idealRegionAbove c r a b`. -/
 @[simp]
 theorem mem_idealRegionAbove_iff (c r a b : ℝ) (z : ℍ) :
     z ∈ idealRegionAbove c r a b ↔
       a ≤ z.re ∧ z.re ≤ b ∧ r ^ 2 ≤ Complex.normSq ((z : ℂ) - c) := Iff.rfl
 
-/-- `idealRegionAbove c r a b` is measurable. -/
+/-- {lean}`idealRegionAbove c r a b` is measurable. -/
 theorem measurableSet_idealRegionAbove (c r a b : ℝ) :
     MeasurableSet (idealRegionAbove c r a b) := by
   have hre : Measurable fun z : ℍ ↦ z.re := UpperHalfPlane.continuous_re.measurable
@@ -235,8 +251,8 @@ theorem measurableSet_idealRegionAbove (c r a b : ℝ) :
   exact (measurableSet_le measurable_const hre).inter
     ((measurableSet_le hre measurable_const).inter (measurableSet_le measurable_const hn))
 
-/-- `idealRegionAbove c r a b` is the image of `idealRegion` under the affine map
-`z ↦ r z + c`. -/
+/-- {lean}`idealRegionAbove c r a b` is the image of {name}`idealRegion` under the affine map
+$`z \mapsto r z + c`. -/
 theorem idealRegionAbove_eq_smul {c r : ℝ} (hr : 0 < r) (a b : ℝ) :
     idealRegionAbove c r a b =
       (upperRightHom c * ↑(dilation (Real.log r))) • idealRegion ((a - c) / r) ((b - c) / r) := by
@@ -259,7 +275,7 @@ theorem idealRegionAbove_eq_smul {c r : ℝ} (hr : 0 < r) (a b : ℝ) :
     sub_le_sub_iff_right, le_div_iff₀ (by positivity), one_mul]
 
 /-- The area of a hyperbolic triangle with a vertex at infinity, for a general semicircle, for
-`c - r ≤ a` and `b ≤ c + r`; for `b < a` the region is empty and both sides are `0`. -/
+$`c - r \le a` and $`b \le c + r`; for $`b < a` the region is empty and both sides are $`0`. -/
 theorem volume_idealRegionAbove {c r a b : ℝ} (hr : 0 < r) (ha : c - r ≤ a) (hb : b ≤ c + r) :
     volume (idealRegionAbove c r a b) =
       ENNReal.ofReal (Real.arccos ((a - c) / r) - Real.arccos ((b - c) / r)) := by

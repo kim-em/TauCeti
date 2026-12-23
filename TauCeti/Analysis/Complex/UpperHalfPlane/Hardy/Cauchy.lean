@@ -12,42 +12,50 @@ import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
 import TauCeti.Analysis.Complex.ParametricIntegralHolomorphy
 import TauCeti.Analysis.Complex.RealDeriv
 import TauCeti.Analysis.Complex.UpperHalfPlane.Poisson.Function
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Cauchy formula for `H²(ℂ₊)`
+# The Cauchy formula for $`H^2(\mathbb{C}_+)`
 
-For `f ∈ L²(ℝ)` and `w ∉ ℝ`, the Cauchy integral `∫ f(x) / (x - w) dx` converges absolutely, since
-`x ↦ 1 / (x - w)` lies in `L²(ℝ)` with `∫ dx / |x - w|² = π / |Im w|`
-(`TauCeti.integral_norm_inv_ofReal_sub_sq`); it is holomorphic in `w` off the real axis and
-bounded by `√(π / |Im w|) ‖f‖₂`. The Poisson kernel splits as
-`P(z, x) = (1 / (2πi)) (1 / (x - z) - 1 / (x - conj z))`
-(`TauCeti.ofReal_upperHalfPlanePoissonKernel`), so the Poisson integral `P[f]` is the difference
-of two Cauchy integrals
-(`TauCeti.upperHalfPlanePoissonIntegralFun_eq_integral_div_ofReal_sub_sub_integral_conj`).
+For $`f \in L^2(\mathbb{R})` and $`w \notin \mathbb{R}`, the Cauchy integral
+$`\int f(x) / (x - w) \, dx` converges absolutely, since $`x \mapsto 1 / (x - w)` lies in
+$`L^2(\mathbb{R})` with $`\int dx / |x - w|^2 = \pi / |\operatorname{Im} w|`
+({name}`TauCeti.integral_norm_inv_ofReal_sub_sq`); it is holomorphic in $`w` off the real axis and
+bounded by $`\sqrt{\pi / |\operatorname{Im} w|} \, \|f\|_2`. The Poisson kernel splits as
+$`P(z, x) = \frac{1}{2\pi i} \left(\frac{1}{x - z} - \frac{1}{x - \operatorname{conj}(z)}\right)`
+({name}`TauCeti.ofReal_upperHalfPlanePoissonKernel`), so the Poisson integral $`P[f]` is the
+difference of two Cauchy integrals
+({name}`TauCeti.upperHalfPlanePoissonIntegralFun_eq_integral_div_ofReal_sub_sub_integral_conj`).
 
-If `P[f]` is holomorphic on the upper half-plane, the Cauchy integral `K(w)` of `f` is holomorphic
-on the lower half-plane and `w ↦ K(conj w)` is holomorphic on the upper half-plane. Its derivative
-therefore vanishes (`DifferentiableAt.deriv_eq_zero_of_differentiableAt_comp_conj`), so `K` is
-constant on the lower half-plane, and the bound
-`|K(w)| ≤ √(π / |Im w|) ‖f‖₂` makes the constant zero. This gives the Cauchy formula
-`F(z) = (1 / (2πi)) ∫ F*(x) / (x - z) dx` with `∫ F*(x) / (x - conj z) dx = 0` for `F ∈ H²(ℂ₊)`
-with boundary function `F*`, and hence the point bound `|F(z)|² ≤ ‖F‖² / (4π Im z)`.
+If $`P[f]` is holomorphic on the upper half-plane, the Cauchy integral $`K(w)` of $`f` is
+holomorphic on the lower half-plane and $`w \mapsto K(\operatorname{conj}(w))` is holomorphic on the
+upper half-plane. Its derivative therefore vanishes
+({name}`DifferentiableAt.deriv_eq_zero_of_differentiableAt_comp_conj`), so $`K` is constant on the
+lower half-plane, and the bound $`|K(w)| \le \sqrt{\pi / |\operatorname{Im} w|} \, \|f\|_2` makes
+the constant zero. This gives the Cauchy formula
+$`F(z) = \frac{1}{2\pi i} \int F^*(x) / (x - z) \, dx` with
+$`\int F^*(x) / (x - \operatorname{conj}(z)) \, dx = 0` for $`F \in H^2(\mathbb{C}_+)` with boundary
+function $`F^*`, and hence the point bound $`|F(z)|^2 \le \|F\|^2 / (4\pi \operatorname{Im} z)`.
 
 ## Main results
 
-* `TauCeti.norm_integral_div_ofReal_sub_le`: `|∫ f(x) / (x - w) dx| ≤ √(π / |Im w|) ‖f‖₂`.
-* `TauCeti.differentiableOn_integral_div_ofReal_sub`: the Cauchy integral of `f ∈ L²` is
-  holomorphic off the real axis.
-* `TauCeti.integral_div_ofReal_sub_eq_zero`: if `P[f]` is holomorphic on `ℂ₊`, then
-  `∫ f(x) / (x - w) dx = 0` for every `w` in the lower half-plane.
-* `TauCeti.MemUpperHalfPlaneHardy.eq_integral_div_ofReal_sub`,
-  `TauCeti.MemUpperHalfPlaneHardy.integral_div_ofReal_sub_conj_eq_zero`: the Cauchy formula
-  for `H²(ℂ₊)`.
-* `TauCeti.MemUpperHalfPlaneHardy.norm_sq_le`: `|F(z)|² ≤ ‖F‖² / (4π Im z)` for `F ∈ H²(ℂ₊)`.
+* {forward}`TauCeti.norm_integral_div_ofReal_sub_le`:
+  $`\left|\int f(x) / (x - w) \, dx\right| \le \sqrt{\pi / |\operatorname{Im} w|} \, \|f\|_2`.
+* {forward}`TauCeti.differentiableOn_integral_div_ofReal_sub`: the Cauchy integral of $`f \in L^2`
+  is holomorphic off the real axis.
+* {forward}`TauCeti.integral_div_ofReal_sub_eq_zero`: if $`P[f]` is holomorphic on $`\mathbb{C}_+`,
+  then $`\int f(x) / (x - w) \, dx = 0` for every $`w` in the lower half-plane.
+* {forward}`TauCeti.MemUpperHalfPlaneHardy.eq_integral_div_ofReal_sub`,
+  {forward}`TauCeti.MemUpperHalfPlaneHardy.integral_div_ofReal_sub_conj_eq_zero`: the Cauchy formula
+  for $`H^2(\mathbb{C}_+)`.
+* {forward}`TauCeti.MemUpperHalfPlaneHardy.norm_sq_le`:
+  $`|F(z)|^2 \le \|F\|^2 / (4\pi \operatorname{Im} z)` for $`F \in H^2(\mathbb{C}_+)`.
 
 ## References
 
-* J. B. Garnett, *Bounded Analytic Functions*, revised 1st ed., Springer (2007), Chapter II.
+* J. B. Garnett, _Bounded Analytic Functions_, revised 1st ed., Springer (2007), Chapter II.
 -/
 
 public section
@@ -63,8 +71,8 @@ variable {f : ℝ → ℂ} {F : ℂ → ℂ} {w z : ℂ}
 
 /-! ### Cauchy integrals of square-integrable functions -/
 
-/-- **The Cauchy integral bound**: for `f ∈ L²(ℝ)` and `w` off the real axis,
-`|∫ f(x) / (x - w) dx| ≤ √(π / |Im w|) ‖f‖₂`. -/
+/-- *The Cauchy integral bound*: for $`f \in L^2(\mathbb{R})` and {lean}`w` off the real axis,
+$`\left|\int f(x) / (x - w) \, dx\right| \le \sqrt{\pi / |\operatorname{Im} w|} \, \|f\|_2`. -/
 theorem norm_integral_div_ofReal_sub_le (hw : w.im ≠ 0) (hf : MemLp f 2 volume) :
     ‖∫ x : ℝ, f x / ((x : ℂ) - w)‖ ≤ √(π / |w.im|) * (eLpNorm f 2 volume).toReal := by
   -- Hölder's inequality is stated for the product of the kernel with `f`.
@@ -86,7 +94,8 @@ theorem norm_integral_div_ofReal_sub_le (hw : w.im ≠ 0) (hf : MemLp f 2 volume
     _ = √(π / |w.im|) * (eLpNorm f 2 volume).toReal := by
         rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal (Real.sqrt_nonneg _)]
 
-/-- Near a point `w₀` off the real axis, `|x - w₀| ≤ 2 |x - w|` for `|w - w₀| < |Im w₀| / 2`. -/
+/-- Near a point {lean}`w₀` off the real axis, $`|x - w_0| \le 2 |x - w|` for
+$`|w - w_0| < |\operatorname{Im} w_0| / 2`. -/
 private theorem norm_ofReal_sub_le_two_mul {w₀ : ℂ} (hw : w ∈ ball w₀ (|w₀.im| / 2)) (x : ℝ) :
     ‖(x : ℂ) - w₀‖ ≤ 2 * ‖(x : ℂ) - w‖ := by
   rw [mem_ball, dist_eq_norm] at hw
@@ -101,7 +110,7 @@ private theorem norm_ofReal_sub_le_two_mul {w₀ : ℂ} (hw : w ∈ ball w₀ (|
     _ ≤ ‖(x : ℂ) - w‖ + ‖w - w₀‖ := norm_add_le _ _
     _ ≤ 2 * ‖(x : ℂ) - w‖ := by linarith
 
-/-- **The Cauchy integral of `f ∈ L²(ℝ)` is holomorphic off the real axis.** -/
+/-- *The Cauchy integral of $`f \in L^2(\mathbb{R})` is holomorphic off the real axis.* -/
 theorem differentiableOn_integral_div_ofReal_sub (hf : MemLp f 2 volume) :
     DifferentiableOn ℂ (fun w ↦ ∫ x : ℝ, f x / ((x : ℂ) - w)) {w : ℂ | w.im ≠ 0} := by
   intro w₀ hw₀
@@ -133,8 +142,9 @@ theorem differentiableOn_integral_div_ofReal_sub (hf : MemLp f 2 volume) :
 
 /-! ### Vanishing of the conjugate Cauchy integral -/
 
-/-- **The conjugate Cauchy integral vanishes.** If `f ∈ L²(ℝ)` has a Poisson integral holomorphic
-on the upper half-plane, then `∫ f(x) / (x - w) dx = 0` for every `w` in the lower half-plane. -/
+/-- *The conjugate Cauchy integral vanishes.* If $`f \in L^2(\mathbb{R})` has a Poisson integral
+holomorphic on the upper half-plane, then $`\int f(x) / (x - w) \, dx = 0` for every {lean}`w` in
+the lower half-plane. -/
 theorem integral_div_ofReal_sub_eq_zero (hf : MemLp f 2 volume)
     (hF : DifferentiableOn ℂ (upperHalfPlanePoissonIntegralFun f) upperHalfPlaneSet)
     (hw : w.im < 0) : ∫ x : ℝ, f x / ((x : ℂ) - w) = 0 := by
@@ -182,8 +192,9 @@ theorem integral_div_ofReal_sub_eq_zero (hf : MemLp f 2 volume)
     ge_of_tendsto hlim (eventually_ge_atTop 0 |>.mono fun t ht ↦ hbound t ht)
   exact norm_le_zero_iff.1 h0
 
-/-- **The Cauchy formula for Poisson integrals.** If `f ∈ L²(ℝ)` has a Poisson integral
-holomorphic on the upper half-plane, then `P[f](z) = (1 / (2πi)) ∫ f(x) / (x - z) dx` there. -/
+/-- *The Cauchy formula for Poisson integrals.* If $`f \in L^2(\mathbb{R})` has a Poisson integral
+holomorphic on the upper half-plane, then $`P[f](z) = \frac{1}{2\pi i} \int f(x) / (x - z) \, dx`
+there. -/
 theorem upperHalfPlanePoissonIntegralFun_eq_integral_div_ofReal_sub_of_differentiableOn
     (hf : MemLp f 2 volume)
     (hF : DifferentiableOn ℂ (upperHalfPlanePoissonIntegralFun f) upperHalfPlaneSet)
@@ -192,8 +203,9 @@ theorem upperHalfPlanePoissonIntegralFun_eq_integral_div_ofReal_sub_of_different
   rw [upperHalfPlanePoissonIntegralFun_eq_integral_div_ofReal_sub_sub_integral_conj hf hz.ne',
     integral_div_ofReal_sub_eq_zero (w := conj z) hf hF (by simpa using hz), sub_zero]
 
-/-- **The Cauchy point bound for Poisson integrals.** If `f ∈ L²(ℝ)` has a Poisson integral
-holomorphic on the upper half-plane, then `|P[f](z)|² ≤ ‖f‖₂² / (4π Im z)` there. -/
+/-- *The Cauchy point bound for Poisson integrals.* If $`f \in L^2(\mathbb{R})` has a Poisson
+integral holomorphic on the upper half-plane, then
+$`|P[f](z)|^2 \le \|f\|_2^2 / (4\pi \operatorname{Im} z)` there. -/
 theorem norm_upperHalfPlanePoissonIntegralFun_sq_le (hf : MemLp f 2 volume)
     (hF : DifferentiableOn ℂ (upperHalfPlanePoissonIntegralFun f) upperHalfPlaneSet)
     (hz : 0 < z.im) :
@@ -213,11 +225,11 @@ theorem norm_upperHalfPlanePoissonIntegralFun_sq_le (hf : MemLp f 2 volume)
         field_simp
         ring
 
-/-! ### The Cauchy formula for `H²(ℂ₊)` -/
+/-! ### The Cauchy formula for $`H^2(\mathbb{C}_+)` -/
 
 namespace MemUpperHalfPlaneHardy
 
-/-- The Poisson integral of a vertical trace of an `H²` function is holomorphic on the upper
+/-- The Poisson integral of a vertical trace of an $`H^2` function is holomorphic on the upper
 half-plane. -/
 private theorem differentiableOn_upperHalfPlanePoissonIntegralFun_of_ae_tendsto_slice
     (hF : MemUpperHalfPlaneHardy 2 F)
@@ -227,8 +239,8 @@ private theorem differentiableOn_upperHalfPlanePoissonIntegralFun_of_ae_tendsto_
     (hF.eq_upperHalfPlanePoissonIntegralFun_of_ae_tendsto_slice (by norm_num)
       ENNReal.ofNat_ne_top hlim hz).symm
 
-/-- **The Cauchy formula for `H²(ℂ₊)`**: if `F ∈ H²(ℂ₊)` has vertical trace `F*`, then
-`F(z) = (1 / (2πi)) ∫ F*(x) / (x - z) dx` on the upper half-plane. -/
+/-- *The Cauchy formula for $`H^2(\mathbb{C}_+)`*: if $`F \in H^2(\mathbb{C}_+)` has vertical trace
+$`F^*`, then $`F(z) = \frac{1}{2\pi i} \int F^*(x) / (x - z) \, dx` on the upper half-plane. -/
 theorem eq_integral_div_ofReal_sub (hF : MemUpperHalfPlaneHardy 2 F)
     (hlim : ∀ᵐ x : ℝ, Tendsto (fun y : ℝ ↦ F (x + y * I)) (𝓝[>] 0) (𝓝 (f x)))
     (hz : 0 < z.im) :
@@ -239,8 +251,9 @@ theorem eq_integral_div_ofReal_sub (hF : MemUpperHalfPlaneHardy 2 F)
     (hF.memLp_of_ae_tendsto_slice two_ne_zero hlim)
     (hF.differentiableOn_upperHalfPlanePoissonIntegralFun_of_ae_tendsto_slice hlim) hz
 
-/-- **The conjugate half of the Cauchy formula for `H²(ℂ₊)`**: if `F ∈ H²(ℂ₊)` has vertical
-trace `F*`, then `∫ F*(x) / (x - conj z) dx = 0` for `z` in the upper half-plane. -/
+/-- *The conjugate half of the Cauchy formula for $`H^2(\mathbb{C}_+)`*: if
+$`F \in H^2(\mathbb{C}_+)` has vertical trace $`F^*`, then
+$`\int F^*(x) / (x - \operatorname{conj}(z)) \, dx = 0` for {lean}`z` in the upper half-plane. -/
 theorem integral_div_ofReal_sub_conj_eq_zero (hF : MemUpperHalfPlaneHardy 2 F)
     (hlim : ∀ᵐ x : ℝ, Tendsto (fun y : ℝ ↦ F (x + y * I)) (𝓝[>] 0) (𝓝 (f x)))
     (hz : 0 < z.im) :
@@ -249,8 +262,9 @@ theorem integral_div_ofReal_sub_conj_eq_zero (hF : MemUpperHalfPlaneHardy 2 F)
     (hF.differentiableOn_upperHalfPlanePoissonIntegralFun_of_ae_tendsto_slice hlim)
     (by simpa using hz)
 
-/-- **The Cauchy point bound for `H²(ℂ₊)`**: `|F(z)|² ≤ ‖F‖² / (4π Im z)` for `F ∈ H²(ℂ₊)` and
-`z` in the upper half-plane. -/
+/-- *The Cauchy point bound for $`H^2(\mathbb{C}_+)`*:
+$`|F(z)|^2 \le \|F\|^2 / (4\pi \operatorname{Im} z)` for $`F \in H^2(\mathbb{C}_+)` and {lean}`z` in
+the upper half-plane. -/
 theorem norm_sq_le (hF : MemUpperHalfPlaneHardy 2 F) (hz : 0 < z.im) :
     ‖F z‖ ^ 2 ≤ (upperHalfPlaneHardyNorm 2 F).toReal ^ 2 / (4 * π * z.im) := by
   obtain ⟨f, hEq, -, hnorm⟩ :=

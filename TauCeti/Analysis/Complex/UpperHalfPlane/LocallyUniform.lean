@@ -7,14 +7,18 @@ module
 
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally uniform convergence on the upper half-plane
 
-Every point of the open upper half-plane `{z | 0 < Im z}` has a neighbourhood inside a closed
-half-plane `{z | η ≤ Im z}` with `η > 0`. So a family of functions that converges uniformly on each
-such closed half-plane converges locally uniformly on the open upper half-plane
-(`TauCeti.tendstoLocallyUniformlyOn_of_forall_tendstoUniformlyOn_le_im`).
+Every point of the open upper half-plane $`\{z \mid 0 < \operatorname{Im}(z)\}` has a neighbourhood
+inside a closed half-plane $`\{z \mid \eta \le \operatorname{Im}(z)\}` with $`\eta > 0`. So a family
+of functions that converges uniformly on each such closed half-plane converges locally uniformly on
+the open upper half-plane
+({forward}`TauCeti.tendstoLocallyUniformlyOn_of_forall_tendstoUniformlyOn_le_im`).
 -/
 
 public section
@@ -23,8 +27,8 @@ open Complex Filter Set
 
 namespace TauCeti
 
-/-- A family converging uniformly on every half-plane `{z | η ≤ Im z}` with `η > 0` converges
-locally uniformly on the open upper half-plane. -/
+/-- A family converging uniformly on every half-plane $`\{z \mid \eta \le \operatorname{Im}(z)\}`
+with $`\eta > 0` converges locally uniformly on the open upper half-plane. -/
 theorem tendstoLocallyUniformlyOn_of_forall_tendstoUniformlyOn_le_im {ι β : Type*}
     [UniformSpace β] {l : Filter ι} {F : ι → ℂ → β} {f : ℂ → β}
     (h : ∀ η > 0, TendstoUniformlyOn F f l {z | η ≤ z.im}) :

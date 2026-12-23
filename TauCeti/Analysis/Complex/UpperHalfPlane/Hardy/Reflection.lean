@@ -9,12 +9,15 @@ public import TauCeti.Analysis.Complex.UpperHalfPlane.Hardy.Basic
 import TauCeti.Analysis.Complex.Conformal.Reflection.Basic
 import Mathlib.MeasureTheory.Function.LpSeminorm.Monotonicity
 
+set_option doc.verso true
+
 /-!
 # Hardy spaces of the lower half-plane
 
-The reflected function `z ↦ conj (F (conj z))` transports Hardy membership and norm from one
-half-plane to the other. Horizontal slices at opposite heights have equal norms. The point
-bound in the lower half-plane uses the distance `-Im z` from the real axis.
+The reflected function $`z \mapsto \operatorname{conj}(F(\operatorname{conj}(z)))` transports Hardy
+membership and norm from one half-plane to the other. Horizontal slices at opposite heights have
+equal norms. The point bound in the lower half-plane uses the distance $`-\operatorname{Im} z` from
+the real axis.
 -/
 
 public section
@@ -56,7 +59,7 @@ theorem memLowerHalfPlaneHardy_iff_memUpperHalfPlaneHardy (p : ℝ≥0∞) (F : 
   rw [memLowerHalfPlaneHardy_iff_memUpperHalfPlaneHardy]
   simp
 
-/-- A reflected horizontal slice has the same `L^p` norm as the original slice at the opposite
+/-- A reflected horizontal slice has the same $`L^p` norm as the original slice at the opposite
 height. -/
 theorem eLpNorm_conj_conj_add_mul_I (p : ℝ≥0∞) (F : ℂ → ℂ) (y : ℝ) :
     eLpNorm (fun x : ℝ ↦ conj (F (conj (x + y * I)))) p =
@@ -105,13 +108,14 @@ theorem MemLowerHalfPlaneHardy.lowerHalfPlaneHardyNorm_lt_top (hF : MemLowerHalf
     lowerHalfPlaneHardyNorm p F < ∞ :=
   ((memLowerHalfPlaneHardy_iff p F).mp hF).2
 
-/-- The `L^p` norm of a slice at negative height is bounded by the lower Hardy norm. -/
+/-- The $`L^p` norm of a slice at negative height is bounded by the lower Hardy norm. -/
 theorem eLpNorm_le_lowerHalfPlaneHardyNorm (p : ℝ≥0∞) {y : ℝ} (hy : y < 0) :
     eLpNorm (fun x : ℝ ↦ F (x + y * I)) p ≤ lowerHalfPlaneHardyNorm p F := by
   rw [lowerHalfPlaneHardyNorm_def]
   exact le_iSup₂ (f := fun (y : ℝ) (_ : y < 0) ↦ eLpNorm (fun x : ℝ ↦ F (x + y * I)) p) y hy
 
-/-- The lower Hardy norm is at most `C` iff every negative-height slice has norm at most `C`. -/
+/-- The lower Hardy norm is at most {lean}`C` iff every negative-height slice has norm at most
+{lean}`C`. -/
 theorem lowerHalfPlaneHardyNorm_le_iff {C : ℝ≥0∞} :
     lowerHalfPlaneHardyNorm p F ≤ C ↔
       ∀ y : ℝ, y < 0 → eLpNorm (fun x : ℝ ↦ F (x + y * I)) p ≤ C := by
@@ -154,7 +158,7 @@ theorem memLowerHalfPlaneHardy_congr {G : ℂ → ℂ} (h : EqOn F G {z : ℂ | 
 theorem memLowerHalfPlaneHardy_zero (p : ℝ≥0∞) : MemLowerHalfPlaneHardy p 0 :=
   (memLowerHalfPlaneHardy_iff p 0).mpr ⟨differentiableOn_const 0, by simp⟩
 
-/-- On each negative-height slice the integral of the `p`th power is at most the `p`th
+/-- On each negative-height slice the integral of the {lean}`p`th power is at most the {lean}`p`th
 power of the Hardy norm. -/
 theorem lintegral_rpow_eNorm_le_lowerHalfPlaneHardyNorm_rpow {p : ℝ} (hp : 0 < p) {y : ℝ}
     (hy : y < 0) :
@@ -164,7 +168,7 @@ theorem lintegral_rpow_eNorm_le_lowerHalfPlaneHardyNorm_rpow {p : ℝ} (hp : 0 <
   simpa [lowerHalfPlaneHardyNorm_eq_upperHalfPlaneHardyNorm, map_add, map_mul,
     Complex.conj_I, mul_neg, neg_mul] using h
 
-/-- The lower Hardy point bound at `z` uses the height `-Im z`. -/
+/-- The lower Hardy point bound at {lean}`z` uses the height $`-\operatorname{Im} z`. -/
 theorem MemLowerHalfPlaneHardy.rpow_norm_le {p : ℝ} (hp : 0 < p)
     (hF : MemLowerHalfPlaneHardy (ENNReal.ofReal p) F) {z : ℂ} (hz : z.im < 0) :
     ‖F z‖ ^ p ≤
@@ -173,7 +177,7 @@ theorem MemLowerHalfPlaneHardy.rpow_norm_le {p : ℝ} (hp : 0 < p)
   simpa [lowerHalfPlaneHardyNorm_eq_upperHalfPlaneHardyNorm] using
     hU.rpow_norm_le hp (z := conj z) (by simpa only [conj_im, neg_pos] using hz)
 
-/-- A nonzero constant does not belong to the lower Hardy space for `0 < p < ∞`. -/
+/-- A nonzero constant does not belong to the lower Hardy space for $`0 < p < \infty`. -/
 theorem not_memLowerHalfPlaneHardy_const {p : ℝ≥0∞} (hp0 : p ≠ 0) (hp : p ≠ ∞) {c : ℂ}
     (hc : c ≠ 0) : ¬ MemLowerHalfPlaneHardy p (fun _ ↦ c) := by
   rw [memLowerHalfPlaneHardy_iff_memUpperHalfPlaneHardy]

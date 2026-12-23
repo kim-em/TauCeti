@@ -8,11 +8,16 @@ module
 public import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.Genus
 public import TauCeti.Analysis.Complex.RiemannSurface.BelyiPair.Iso
 public import TauCeti.Geometry.Manifold.Complex.FiniteCWType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euler characteristic and genus of analytic Belyi pairs
 
-Invariance and `isoSetoid` descent for `eulerChar` and `genus`.
+Invariance and {forward_lean (ns := TauCeti.AnalyticBelyiPair.Iso)}`isoSetoid` descent for
+{forward_lean (ns := TauCeti.AnalyticBelyiPair.Iso)}`eulerChar` and
+{name (full := TauCeti.RiemannSurface.genus)}`genus`.
 -/
 
 public noncomputable section
@@ -36,23 +41,23 @@ theorem Iso.eulerChar_eq (e : P.Iso Q) :
 theorem Iso.genus_eq (e : P.Iso Q) : genus P.X = genus Q.X := by
   rw [genus_def, genus_def, e.eulerChar_eq]
 
-/-- The Euler characteristic of an isomorphism class of degree-`n` analytic Belyi pairs. -/
+/-- The Euler characteristic of an isomorphism class of degree-{lean}`n` analytic Belyi pairs. -/
 def isoClassEulerChar (n : ℕ) : Quotient (isoSetoid.{u} n) → ℤ :=
   Quotient.lift (fun P ↦ eulerChar P.val.X) fun _ _ h ↦ (isoSetoid_r.1 h).elim Iso.eulerChar_eq
 
-/-- On the class of a pair, `isoClassEulerChar` evaluates to `eulerChar P.val.X`. -/
+/-- On the class of a pair, {name}`isoClassEulerChar` evaluates to {lean}`eulerChar P.val.X`. -/
 @[simp] theorem isoClassEulerChar_mk {n : ℕ} (P : {P : AnalyticBelyiPair.{u} // degree P.β = n}) :
     isoClassEulerChar n ⟦P⟧ = eulerChar P.val.X := (rfl)
 
-/-- The topological genus of an isomorphism class of degree-`n` analytic Belyi pairs. -/
+/-- The topological genus of an isomorphism class of degree-{lean}`n` analytic Belyi pairs. -/
 def isoClassGenus (n : ℕ) : Quotient (isoSetoid.{u} n) → ℕ :=
   Quotient.lift (fun P ↦ genus P.val.X) fun _ _ h ↦ (isoSetoid_r.1 h).elim Iso.genus_eq
 
-/-- On the class of a pair, `isoClassGenus` evaluates to `genus P.val.X`. -/
+/-- On the class of a pair, {name}`isoClassGenus` evaluates to {lean}`genus P.val.X`. -/
 @[simp] theorem isoClassGenus_mk {n : ℕ} (P : {P : AnalyticBelyiPair.{u} // degree P.β = n}) :
     isoClassGenus n ⟦P⟧ = genus P.val.X := (rfl)
 
-/-- The total space of `P.toTopBranchedCover h` has finite CW type. -/
+/-- The total space of {lean}`P.toTopBranchedCover h` has finite CW type. -/
 instance instFiniteCWTypeToTopBranchedCover (P : AnalyticBelyiPair.{u}) {n : ℕ}
     (h : degree P.β = n) : FiniteCWType (P.toTopBranchedCover h).Z :=
   inferInstanceAs (FiniteCWType P.X)

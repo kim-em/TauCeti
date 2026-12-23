@@ -11,33 +11,39 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.Analysis.Complex.HolomorphicFunctions.NormalFamilies
 import TauCeti.Analysis.Complex.Sector.Bounds
 import TauCeti.Analysis.SpecialFunctions.Pow.Scaling
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cauchy's estimate in a sector
 
 Discs whose radii are a fixed multiple of the norm of their centers, centered at the points of a
-closed sector `|arg z| ≤ θ'`, stay inside every larger open sector `|arg w| < θ`, and on them the
-norms are comparable to the norm of the center
-(`TauCeti.exists_pos_forall_mem_closedBall_abs_arg_lt` in
-`TauCeti.Analysis.Complex.Sector.Bounds`). If the open sector is truncated at `A`, the discs
-centered at the points with `2 max A 0 < ‖z‖`, which are nonzero, also lie in the truncated sector
-`{A < ‖w‖, |arg w| < θ}` (`TauCeti.closedBall_subset_setOf_lt_norm_and_abs_arg_lt`). Cauchy's
-estimate for the derivative on these discs turns a power bound `‖f w‖ ≤ B ‖w‖ ^ ν` on the
-truncated sector into the bound `‖f' z‖ ≤ K B ‖z‖ ^ (ν - 1)` for `2 max A 0 < ‖z‖` and
-`|arg z| ≤ θ'`, with `K` depending only on the sectors and `ν`; eventually as `z → ∞`, this holds
-in the closed subsector.
+closed sector $`|\arg z| \le \theta'`, stay inside every larger open sector $`|\arg w| < \theta`,
+and on them the norms are comparable to the norm of the center
+({name}`TauCeti.exists_pos_forall_mem_closedBall_abs_arg_lt` in
+{module}`TauCeti.Analysis.Complex.Sector.Bounds`). If the open sector is truncated at $`A`, the
+discs centered at the points with $`2 \max A 0 < \|z\|`, which are nonzero, also lie in the
+truncated sector $`\{w : A < \|w\|,\ |\arg w| < \theta\}`
+({name}`TauCeti.closedBall_subset_setOf_lt_norm_and_abs_arg_lt`). Cauchy's estimate for the
+derivative on these discs turns a power bound $`\|f w\| \le B \|w\|^{\nu}` on the truncated sector
+into the bound $`\|f' z\| \le K B \|z\|^{\nu - 1}` for $`2 \max A 0 < \|z\|` and
+$`|\arg z| \le \theta'`, with $`K` depending only on the sectors and $`\nu`; eventually as
+$`z \to \infty`, this holds in the closed subsector.
 
 ## Main results
 
-* `TauCeti.exists_pos_norm_deriv_le_of_sector_bound`: a power bound in a truncated open sector
-  gives a derivative bound with the next lower power at the points `z` of a closed subsector with
-  `2 max A 0 < ‖z‖`.
-* `TauCeti.exists_pos_eventually_norm_deriv_le_sector`: the eventual form, along
-  `cobounded ℂ` restricted to the sectors.
+* {forward}`TauCeti.exists_pos_norm_deriv_le_of_sector_bound`: a power bound in a truncated open
+  sector gives a derivative bound with the next lower power at the points $`z` of a closed subsector
+  with $`2 \max A 0 < \|z\|`.
+* {forward}`TauCeti.exists_pos_eventually_norm_deriv_le_sector`: the eventual form, along
+  $`\operatorname{cobounded}(\mathbb{C})` restricted to the sectors.
 
 The statements and proofs are adapted from the lean-DLMF project
-(<https://github.com/bjbraams/lean-DLMF>), files `DLMFMathlib/Analysis/Complex/Sector.lean`, where
-the sectors may have any bisector, and `DLMF/AsymptoticApproximations/Basics/OrderSymbols.lean`.
+({url}`https://github.com/bjbraams/lean-DLMF`), files
+[DLMFMathlib/Analysis/Complex/Sector.lean](https://github.com/bjbraams/lean-DLMF/blob/HEAD/DLMFMathlib/Analysis/Complex/Sector.lean),
+where the sectors may have any bisector, and
+[DLMF/AsymptoticApproximations/Basics/OrderSymbols.lean](https://github.com/bjbraams/lean-DLMF/blob/HEAD/DLMF/AsymptoticApproximations/Basics/OrderSymbols.lean).
 -/
 
 public section
@@ -53,10 +59,10 @@ namespace TauCeti
 
 open Complex
 
-/-- **Cauchy's estimate in a sector.** For `θ' < θ` there is `K > 0` such that every `f`
-holomorphic on `{A < ‖w‖, |arg w| < θ}` and bounded there by `B ‖w‖ ^ ν` satisfies
-`‖f' z‖ ≤ K B ‖z‖ ^ (ν - 1)` for `2 max A 0 < ‖z‖` and `|arg z| ≤ θ'`. The constant does not
-depend on `f`, `A` or `B`. -/
+/-- *Cauchy's estimate in a sector.* For $`\theta' < \theta` there is $`K > 0` such that every $`f`
+holomorphic on $`\{w : A < \|w\|,\ |\arg w| < \theta\}` and bounded there by $`B \|w\|^{\nu}`
+satisfies $`\|f' z\| \le K B \|z\|^{\nu - 1}` for $`2 \max A 0 < \|z\|` and $`|\arg z| \le \theta'`.
+The constant does not depend on $`f`, $`A` or $`B`. -/
 theorem exists_pos_norm_deriv_le_of_sector_bound {θ θ' : ℝ} (hθ' : θ' < θ) (ν : ℝ) :
     ∃ K > 0, ∀ (f : ℂ → E) (A B : ℝ),
       DifferentiableOn ℂ f {w | A < ‖w‖ ∧ |w.arg| < θ} →
@@ -81,10 +87,11 @@ theorem exists_pos_norm_deriv_le_of_sector_bound {θ θ' : ℝ} (hθ' : θ' < θ
   rw [Real.rpow_sub hz0, Real.rpow_one]
   field_simp
 
-/-- The eventual form of Cauchy's estimate in a sector: for `θ' < θ` there is `K > 0` such that
-an eventual bound `‖f z‖ ≤ B ‖z‖ ^ ν` as `z → ∞` in `|arg z| < θ`, for `f` holomorphic on
-`{R < ‖z‖, |arg z| < θ}`, gives `‖f' z‖ ≤ K B ‖z‖ ^ (ν - 1)` as `z → ∞` in `|arg z| ≤ θ'`. The
-constant does not depend on `f`, `R` or `B`. -/
+/-- The eventual form of Cauchy's estimate in a sector: for $`\theta' < \theta` there is $`K > 0`
+such that an eventual bound $`\|f z\| \le B \|z\|^{\nu}` as $`z \to \infty` in $`|\arg z| < \theta`,
+for $`f` holomorphic on $`\{z : R < \|z\|,\ |\arg z| < \theta\}`, gives
+$`\|f' z\| \le K B \|z\|^{\nu - 1}` as $`z \to \infty` in $`|\arg z| \le \theta'`. The constant does
+not depend on $`f`, $`R` or $`B`. -/
 theorem exists_pos_eventually_norm_deriv_le_sector {θ θ' : ℝ} (hθ' : θ' < θ) (ν : ℝ) :
     ∃ K > 0, ∀ (f : ℂ → E) (R B : ℝ),
       DifferentiableOn ℂ f {z | R < ‖z‖ ∧ |arg z| < θ} →

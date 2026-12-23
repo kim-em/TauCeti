@@ -9,11 +9,14 @@ public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Basic.Complex.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Star normalization of inverse square-root units
 
-`Complex.star_mk0_inv_sqrt` expresses the conjugation normalization of the complex unit
+{forward}`Complex.star_mk0_inv_sqrt` expresses the conjugation normalization of the complex unit
 obtained from the inverse square root of a positive real number. In particular, it supplies
 the scalar normalization for orthonormal fundamental representations of quantum groups.
 -/
@@ -23,7 +26,7 @@ public section
 namespace Complex
 
 /-- The unit given by the inverse square root of a positive real number satisfies
-`star β = q⁻¹ * β⁻¹` after coercion to `ℂ`. -/
+$`\operatorname{star}(\beta) = q^{-1} \cdot \beta^{-1}` after coercion to $`\mathbb{C}`. -/
 theorem star_mk0_inv_sqrt {q : ℝ} (hq : 0 < q) :
     star ((Units.mk0 (Real.sqrt q : ℂ)⁻¹
       (inv_ne_zero (Complex.ofReal_ne_zero.mpr (Real.sqrt_pos.mpr hq).ne'))) : ℂ) =

@@ -9,34 +9,38 @@ public import TauCeti.Analysis.Complex.RiemannSurface.Cohomology.PointTwist
 public import TauCeti.Analysis.Complex.RiemannSurface.Meromorphic
 import TauCeti.Geometry.Manifold.ChartedSpace
 import TauCeti.Geometry.Manifold.VectorBundle.Holomorphic.PointTwist.Meromorphic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonzero meromorphic sections of holomorphic vector bundles
 
-Let `V` be a nonzero holomorphic vector bundle of finite rank on a compact Hausdorff Riemann surface
-`X` with finite-dimensional `H¹`, for instance a line bundle
-(`TauCeti.RiemannSurface.finiteDimensional_holomorphicSectionCechCohomology_one`), and let `p : X`.
-Along the staircase `V(p), V(2p), V(3p), …` some twist `V((n + 1) p)` has a nonzero global
-holomorphic section `t`
-(`TauCeti.holomorphicSectionCechCohomology.exists_ne_zero_iteratedPointTwist`).
-Read as a section of `V` through `TauCeti.iteratedPointTwistDiv`, it is a nonzero holomorphic
-section of `V` over the complement of `p`. In the charts at `p` its coordinate is the coordinate of
-`t` divided by the `(n + 1)`-th power of the centred chart coordinate
-(`TauCeti.pointTwistCoord_pow_smul_trivializationAt_iteratedPointTwistDiv`), so it is meromorphic
-at `p` (`TauCeti.RiemannSurface.meromorphicAt_trivializationAt_iteratedPointTwistDiv`). Thus every
+Let $`V` be a nonzero holomorphic vector bundle of finite rank on a compact Hausdorff Riemann
+surface $`X` with finite-dimensional $`H^1`, for instance a line bundle
+({name}`TauCeti.RiemannSurface.finiteDimensional_holomorphicSectionCechCohomology_one`), and let
+$`p : X`. Along the staircase $`V(p), V(2p), V(3p), \ldots` some twist $`V((n + 1) p)` has a nonzero
+global holomorphic section $`t`
+({name}`TauCeti.holomorphicSectionCechCohomology.exists_ne_zero_iteratedPointTwist`). Read as a
+section of $`V` through {name}`TauCeti.iteratedPointTwistDiv`, it is a nonzero holomorphic section
+of $`V` over the complement of $`p`. In the charts at $`p` its coordinate is the coordinate of $`t`
+divided by the $`(n + 1)`-th power of the centred chart coordinate
+({name}`TauCeti.pointTwistCoord_pow_smul_trivializationAt_iteratedPointTwistDiv`), so it is
+meromorphic at $`p`
+({name}`TauCeti.RiemannSurface.meromorphicAt_trivializationAt_iteratedPointTwistDiv`). Thus every
 such bundle has a nonzero meromorphic section, with its only pole at a prescribed point; for line
 bundles this is the step that makes an arbitrary holomorphic line bundle the sheaf of a divisor
 (Forster, §29).
 
 ## Main results
 
-* `TauCeti.RiemannSurface.exists_ne_zero_meromorphicAt_trivializationAt`: such a bundle has a
-  nonzero holomorphic section over the complement of a point whose coordinate in the chart at the
+* {forward}`TauCeti.RiemannSurface.exists_ne_zero_meromorphicAt_trivializationAt`: such a bundle has
+  a nonzero holomorphic section over the complement of a point whose coordinate in the chart at the
   point is meromorphic there.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, §§16, 29.
+* O. Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, §§16, 29.
 -/
 
 public noncomputable section
@@ -54,14 +58,15 @@ variable {X : Type} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(�
   [FiberBundle F V] [∀ x, AddCommGroup (V x)] [∀ x, Module ℂ (V x)] [VectorBundle ℂ F V]
   [CompactSpace X] [T2Space X] [ContMDiffVectorBundle ω F V 𝓘(ℂ)]
 
-/-- **A holomorphic vector bundle has a nonzero meromorphic section.** On a compact Hausdorff
-Riemann surface, every nonzero holomorphic vector bundle `V` of finite rank with finite-dimensional
-`H¹` (for instance a line bundle, by
-`TauCeti.RiemannSurface.finiteDimensional_holomorphicSectionCechCohomology_one`) has, for every
-point `p`, a nonzero holomorphic section over the complement of `p` whose coordinate in the chart of
-`V` at `p` is meromorphic at `p`. It is a nonzero global section of a twist `V((n + 1) p)`
-(`TauCeti.holomorphicSectionCechCohomology.exists_ne_zero_iteratedPointTwist`) read as a section of
-`V`. -/
+/-- *A holomorphic vector bundle has a nonzero meromorphic section.* On a compact Hausdorff Riemann
+surface, every nonzero holomorphic vector bundle {lean}`V` of finite rank with finite-dimensional
+$`H^1` (for instance a line bundle, by
+{name}`TauCeti.RiemannSurface.finiteDimensional_holomorphicSectionCechCohomology_one`) has, for
+every point {lean}`p`, a nonzero holomorphic section over the complement of {lean}`p` whose
+coordinate in the chart of {lean}`V` at {lean}`p` is meromorphic at {lean}`p`. It is a nonzero
+global section of a twist $`V((n + 1) p)`
+({name}`TauCeti.holomorphicSectionCechCohomology.exists_ne_zero_iteratedPointTwist`) read as a
+section of {lean}`V`. -/
 theorem exists_ne_zero_meromorphicAt_trivializationAt [Nontrivial F] [FiniteDimensional ℂ F]
     [FiniteDimensional ℂ (holomorphicSectionCechCohomology 𝓘(ℂ) F V 1)] (p : X) :
     ∃ s : (holomorphicSectionSheaf 𝓘(ℂ) F V).obj.obj

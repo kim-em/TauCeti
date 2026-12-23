@@ -7,15 +7,18 @@ module
 
 public import TauCeti.AlgebraicGeometry.WeilDivisor.FiniteSum
 public import TauCeti.Analysis.Complex.RiemannSurface.Degree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of divisors on Riemann surfaces
 
-A finite holomorphic map `f : X → Y` pulls a divisor on `Y` back to `X` by multiplying the
-coefficient at `f x` by the local multiplicity of `f` at `x`. The resulting function on `X` has
-finite support because `f` has finite fibres. This file packages the construction as the additive
-homomorphism `TauCeti.RiemannSurface.divisorPullback` on the existing finite formal sums
-`TauCeti.AlgebraicGeometry.WeilDivisor`.
+A finite holomorphic map $`f : X \to Y` pulls a divisor on $`Y` back to $`X` by multiplying the
+coefficient at $`f(x)` by the local multiplicity of $`f` at $`x`. The resulting function on $`X` has
+finite support because $`f` has finite fibres. This file packages the construction as the additive
+homomorphism {forward}`TauCeti.RiemannSurface.divisorPullback` on the existing finite formal sums
+{name}`TauCeti.AlgebraicGeometry.WeilDivisor`.
 
 Pullback is contravariantly functorial. On a point divisor it is the sum of the points in the
 fibre, weighted by their local multiplicities, and therefore its divisor degree is the analytic
@@ -25,18 +28,19 @@ multiplicity and are used to construct ramification divisors.
 
 ## Main declarations
 
-* `TauCeti.RiemannSurface.divisorPullback`: pullback of finite formal divisors by a finite
+* {forward}`TauCeti.RiemannSurface.divisorPullback`: pullback of finite formal divisors by a finite
   holomorphic map.
-* `TauCeti.RiemannSurface.coeff_divisorPullback`: the coefficient of the pullback at a point.
-* `TauCeti.RiemannSurface.divisorPullback_comp`: pullback reverses composition.
-* `TauCeti.RiemannSurface.degree_divisorPullback`: pullback multiplies divisor degree
+* {forward}`TauCeti.RiemannSurface.coeff_divisorPullback`: the coefficient of the pullback at a
+  point.
+* {forward}`TauCeti.RiemannSurface.divisorPullback_comp`: pullback reverses composition.
+* {forward}`TauCeti.RiemannSurface.degree_divisorPullback`: pullback multiplies divisor degree
   by the degree of the map.
 
 ## References
 
 * The coefficientwise construction and its API adapt the function-field conorm formalization in
-  `TauCeti.FieldTheory.FunctionField.Divisor.Conorm` to finite holomorphic maps.
-* Rick Miranda, *Algebraic Curves and Riemann Surfaces*, Graduate Studies in Mathematics 5,
+  {module -checked}`TauCeti.FieldTheory.FunctionField.Divisor.Conorm` to finite holomorphic maps.
+* Rick Miranda, _Algebraic Curves and Riemann Surfaces_, Graduate Studies in Mathematics 5,
   American Mathematical Society, 1995, Chapter II §4.
 -/
 
@@ -64,8 +68,8 @@ private theorem finite_support_divisor_pullback (f : FiniteHolomorphicMap X Y)
     exact hx (by simp [h])
   exact Finsupp.mem_support_iff.mpr hD
 
-/-- Pullback of a divisor by a finite holomorphic map. The coefficient at `x` is the coefficient
-at `f x`, multiplied by the local multiplicity of `f` at `x`. -/
+/-- Pullback of a divisor by a finite holomorphic map. The coefficient at $`x` is the coefficient
+at $`f(x)`, multiplied by the local multiplicity of {lean}`f` at $`x`. -/
 def divisorPullback (f : FiniteHolomorphicMap X Y) : WeilDivisor Y →+ WeilDivisor X where
   toFun D := Finsupp.ofSupportFinite
     (fun x ↦ (localMultiplicity f x : ℤ) * D (f x))

@@ -18,21 +18,27 @@ import TauCeti.Analysis.Complex.ParametricIntegralHolomorphy
 import TauCeti.Analysis.Complex.Taylor.CauchyEstimate
 import TauCeti.Analysis.Matrix.ContinuousBilinearForm
 import TauCeti.Analysis.Normed.Operator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The averaged complex Hessian
 
-Taylor's formula with integral remainder writes a holomorphic function `g` on `ball 0 (2 * r)` in
-`ℂⁿ` as `g x = g 0 + Dg 0 x + ½ B x (x, x)`, where `B x = ∫₀¹ 2 (1 - t) D²g (t • x) dt` is the
-averaged Hessian. `TauCeti.exists_bounded_analytic_taylor_matrix` shows that the matrix of `B x`
-is analytic and symmetric on `ball 0 r`, equals the Hessian of `g` at `0`, and is bounded by a
-constant depending only on `n`, `r` and a bound `Λ` for `g`; the bound comes from the Cauchy
-estimates `TauCeti.exists_norm_iteratedFDeriv_le_of_analyticOnNhd_ball`.
+Taylor's formula with integral remainder writes a holomorphic function $`g` on
+$`\operatorname{ball}(0, 2 \cdot r)` in $`\mathbb{C}^n` as
+$`g(x) = g(0) + Dg(0)(x) + \tfrac{1}{2} B(x)(x, x)`, where
+$`B(x) = \int_0^1 2 (1 - t) D^2 g(t \cdot x) \, dt` is the averaged Hessian.
+{forward}`TauCeti.exists_bounded_analytic_taylor_matrix` shows that the matrix of $`B(x)` is
+analytic and symmetric on $`\operatorname{ball}(0, r)`, equals the Hessian of $`g` at $`0`, and is
+bounded by a constant depending only on $`n`, $`r` and a bound $`\Lambda` for $`g`; the bound comes
+from the Cauchy estimates {name}`TauCeti.exists_norm_iteratedFDeriv_le_of_analyticOnNhd_ball`.
 
-In the holomorphic stationary-phase theorem `TauCeti.stationaryPhase_leadingTerm`, this is the
-analytic family of quadratic forms to which the quadratic chart
-`TauCeti.exists_bounded_analytic_quadratic_chart` is applied, producing Morse coordinates for the
-phase.
+In the holomorphic stationary-phase theorem
+{name (scope := "TauCeti.Analysis.Fourier.StationaryPhase.LeadingTerm")}`TauCeti.stationaryPhase_leadingTerm`,
+this is the analytic family of quadratic forms to which the quadratic chart
+{name (scope := "TauCeti.Analysis.Complex.QuadraticChart")}`TauCeti.exists_bounded_analytic_quadratic_chart`
+is applied, producing Morse coordinates for the phase.
 -/
 
 public section

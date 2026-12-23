@@ -26,61 +26,70 @@ import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of stabilizing target cuts
 
-A sphere component `u : ℂ → M` of a pseudoholomorphic curve with a single special point at `∞` is
-stabilized by the full preimage `u⁻¹(D)` of a *target cut* `D`, a closed set of the target that
-`u` meets transversally at each point of `u⁻¹(D)` (`TauCeti.IsTransverseCutAt`). That preimage is
-finite (`TauCeti.finite_preimage_of_isTransverseCutAt`), and as soon as it has two points the
-isotropy of `u` is finite (`TauCeti.card_markedIsotropy_dvd_factorial`). This file proves that such
-cuts exist for every component of rank two somewhere, that is, with a point `z₀` at which the
-derivative of `u` is injective. For a pseudoholomorphic map the derivative is complex linear, so it
-is injective wherever it is nonzero: every nonconstant pseudoholomorphic sphere has rank two
-somewhere.
+A sphere component $`u : \mathbb{C} \to M` of a pseudoholomorphic curve with a single special point
+at $`\infty` is stabilized by the full preimage $`u^{-1}(D)` of a _target cut_ $`D`, a closed set of
+the target that $`u` meets transversally at each point of $`u^{-1}(D)`
+({name}`TauCeti.IsTransverseCutAt`). That preimage is finite
+({name}`TauCeti.finite_preimage_of_isTransverseCutAt`), and as soon as it has two points the
+isotropy of $`u` is finite ({name}`TauCeti.card_markedIsotropy_dvd_factorial`). This file proves
+that such cuts exist for every component of rank two somewhere, that is, with a point $`z_0` at
+which the derivative of $`u` is injective. For a pseudoholomorphic map the derivative is complex
+linear, so it is injective wherever it is nonzero: every nonconstant pseudoholomorphic sphere has
+rank two somewhere.
 
-Let `M` be a finite-dimensional Hausdorff `C¹` manifold, possibly with boundary or corners, and let
-`u : ℂ → M` be `C¹` with injective derivative at `z₀`. For every point `y`, every `n` and every
-`ε > 0` there is a closed set `D ⊆ M`, not containing `y`, which `u` meets transversally at
-every point of `u⁻¹(D)` and which `u` meets in at least `n` points within `ε` of `z₀`
-(`TauCeti.exists_isTransverseCutAt_of_injective_mfderiv`). When `u` has a limit `y` at `∞` the
-full preimage of such a cut is finite, and with `n = 2` it stabilizes `u`: its points together with
-`∞` make the sphere stable, and the isotropy of `u` is finite
-(`TauCeti.exists_isTransverseCutAt_finite_nontrivial_preimage`,
-`TauCeti.finite_markedIsotropy_of_injective_mfderiv`).
+Let $`M` be a finite-dimensional Hausdorff $`C^1` manifold, possibly with boundary or corners, and
+let $`u : \mathbb{C} \to M` be $`C^1` with injective derivative at $`z_0`. For every point $`y`,
+every $`n` and every $`\varepsilon > 0` there is a closed set $`D \subseteq M`, not containing $`y`,
+which $`u` meets transversally at every point of $`u^{-1}(D)` and which $`u` meets in at least $`n`
+points within $`\varepsilon` of $`z_0`
+({forward}`TauCeti.exists_isTransverseCutAt_of_injective_mfderiv`). When $`u` has a limit $`y` at
+$`\infty` the full preimage of such a cut is finite, and with $`n = 2` it stabilizes $`u`: its
+points together with $`\infty` make the sphere stable, and the isotropy of $`u` is finite
+({forward}`TauCeti.exists_isTransverseCutAt_finite_nontrivial_preimage`,
+{forward}`TauCeti.finite_markedIsotropy_of_injective_mfderiv`).
 
-The cut lies in one chart `φ = extChartAt I (u z₀)` of `M` around `u z₀`. Choose a real linear
-map `ℓ : E → ℂ` which is a left inverse of the derivative of `φ ∘ u` at `z₀`, so that
-`f = ℓ ∘ φ ∘ u` is a local diffeomorphism of `ℂ` near `z₀`. For a finite set `C` of values and a
-radius `r` the cut is the image under `φ⁻¹` of the compact set of points `v` of the chart with
-`‖v - φ (u z₀)‖ ≤ r` and `ℓ v ∈ C`. Three choices make it a transverse cut.
+The cut lies in one chart $`\varphi = \operatorname{extChartAt}(I, u(z_0))` of $`M` around $`u z_0`.
+Choose a real linear map $`\mathcal{l} : E \to \mathbb{C}` which is a left inverse of the derivative
+of $`\varphi \circ u` at $`z_0`, so that $`f = \mathcal{l} \circ \varphi \circ u` is a local
+diffeomorphism of $`\mathbb{C}` near $`z_0`. For a finite set $`C` of values and a radius $`r` the
+cut is the image under $`\varphi^{-1}` of the compact set of points $`v` of the chart with
+$`\|v - \varphi (u z_0)\| \le r` and $`\mathcal{l} v \in C`. Three choices make it a transverse cut.
 
-* **Regular values.** By Sard's theorem in equal dimensions
-  (`TauCeti.dense_setOf_forall_surjective_fderiv`) the values of `f` at whose preimages `f` has
-  surjective, hence invertible, derivative are dense. Since `f` maps neighbourhoods of `z₀` onto
-  neighbourhoods of `f z₀` (`HasStrictFDerivAt.map_nhds_eq_of_equiv`), there are `n` such values
-  taken by `f` close to `z₀`; they are the set `C`. Near a point of `u⁻¹(D)` the cut is then the
-  zero set of `ℓ ∘ φ - c` for one `c ∈ C`, and `f - c` has invertible derivative there.
-* **The radius.** The points of `u⁻¹(D)` must not lie on the boundary sphere `‖v - φ (u z₀)‖ = r`,
-  where the cut is not cut out by a single equation. The candidates for such points are isolated,
-  since `f` has invertible derivative there, hence countably many
-  (`TauCeti.countable_of_forall_injective_fderiv`), so all but countably many radii avoid them.
-* **The point `y`.** If `y ≠ u z₀`, the radius is small enough that the inverse of the chart does
-  not take the value `y` on the closed ball around `φ (u z₀)`. If `y = u z₀`, the set `C` avoids
-  `f z₀`, so the only point `φ (u z₀)` of the chart sent to `y` is not on the cut.
+* *Regular values.* By Sard's theorem in equal dimensions
+  ({name}`TauCeti.dense_setOf_forall_surjective_fderiv`) the values of $`f` at whose preimages $`f`
+  has surjective, hence invertible, derivative are dense. Since $`f` maps neighbourhoods of $`z_0`
+  onto neighbourhoods of $`f z_0` ({name}`HasStrictFDerivAt.map_nhds_eq_of_equiv`), there are $`n`
+  such values taken by $`f` close to $`z_0`; they are the set $`C`. Near a point of $`u^{-1}(D)` the
+  cut is then the zero set of $`\mathcal{l} \circ \varphi - c` for one $`c \in C`, and $`f - c` has
+  invertible derivative there.
+* *The radius.* The points of $`u^{-1}(D)` must not lie on the boundary sphere
+  $`\|v - \varphi (u z_0)\| = r`, where the cut is not cut out by a single equation. The candidates
+  for such points are isolated, since $`f` has invertible derivative there, hence countably many
+  ({name}`TauCeti.countable_of_forall_injective_fderiv`), so all but countably many radii avoid
+  them.
+* *The point $`y`.* If $`y \ne u z_0`, the radius is small enough that the inverse of the chart does
+  not take the value $`y` on the closed ball around $`\varphi(u(z_0))`. If $`y = u z_0`, the set
+  $`C` avoids $`f z_0`, so the only point $`\varphi(u(z_0))` of the chart sent to $`y` is not on the
+  cut.
 
-No properness of `u` and no limit at `∞` is needed for the existence of the cut; the limit only
-enters the finiteness of the full preimage.
+No properness of $`u` and no limit at $`\infty` is needed for the existence of the cut; the limit
+only enters the finiteness of the full preimage.
 
 ## Main results
 
-* `TauCeti.exists_isTransverseCutAt_of_injective_mfderiv`: existence of a transverse target cut
-  with at least `n` intersection points near a point of rank two, avoiding a given point.
-* `TauCeti.exists_isTransverseCutAt_finite_nontrivial_preimage`: for a sphere with a limit at `∞`,
-  a transverse target cut whose full preimage is finite and has at least two points.
-* `TauCeti.finite_markedIsotropy_of_injective_mfderiv`: a `C¹` sphere of rank two somewhere with a
-  limit at `∞` has finite isotropy.
+* {forward}`TauCeti.exists_isTransverseCutAt_of_injective_mfderiv`: existence of a transverse target
+  cut with at least $`n` intersection points near a point of rank two, avoiding a given point.
+* {forward}`TauCeti.exists_isTransverseCutAt_finite_nontrivial_preimage`: for a sphere with a limit
+  at $`\infty`, a transverse target cut whose full preimage is finite and has at least two points.
+* {forward}`TauCeti.finite_markedIsotropy_of_injective_mfderiv`: a $`C^1` sphere of rank two
+  somewhere with a limit at $`\infty` has finite isotropy.
 
 ## References
 
@@ -101,7 +110,7 @@ open scoped Manifold
 
 namespace TauCeti
 
-/-- The points equal to `x` or different from `y` form a neighbourhood of `x`. -/
+/-- The points equal to {lean}`x` or different from {lean}`y` form a neighbourhood of {lean}`x`. -/
 private lemma setOf_eq_or_ne_mem_nhds {X : Type*} [TopologicalSpace X] [T1Space X] (x y : X) :
     {z | z = x ∨ z ≠ y} ∈ 𝓝 x := by
   by_cases h : x = y
@@ -111,10 +120,10 @@ private lemma setOf_eq_or_ne_mem_nhds {X : Type*} [TopologicalSpace X] [T1Space 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- The cut of a chart: the image under the inverse of the chart `extChartAt I x₀` of the points `v`
-of the model with `‖v - φ x₀‖ ≤ r` and `ℓ v ∈ C`. If the chart is defined on all these points,
-then a point lies on the cut exactly when it lies in the chart and its image satisfies these
-conditions. -/
+/-- The cut of a chart: the image under the inverse of the chart {lean}`extChartAt I x₀` of the
+points $`v` of the model with $`\|v - \varphi x_0\| \le r` and $`\mathcal{l} v \in C`. If the chart
+is defined on all these points, then a point lies on the cut exactly when it lies in the chart and
+its image satisfies these conditions. -/
 private lemma mem_extChartAt_symm_image_iff {x₀ x : M} {ℓ : E →L[ℝ] ℂ} {C : Set ℂ} {r : ℝ}
     (hK : closedBall (extChartAt I x₀ x₀) r ∩ range I ∩ ℓ ⁻¹' C ⊆ (extChartAt I x₀).target) :
     x ∈ (extChartAt I x₀).symm '' (closedBall (extChartAt I x₀ x₀) r ∩ range I ∩ ℓ ⁻¹' C) ↔
@@ -126,16 +135,17 @@ private lemma mem_extChartAt_symm_image_iff {x₀ x : M} {ℓ : E →L[ℝ] ℂ}
   exact extChartAt_target_subset_range x₀
     ((extChartAt I x₀).map_source (by rw [extChartAt_source]; exact h.1))
 
-/-- The points of a closed ball of radius `r < r₀` in the model range with `ℓ v ∈ C` lie in every
-set containing the open ball of radius `r₀` in the model range. -/
+/-- The points of a closed ball of radius $`r < r_0` in the model range with $`\mathcal{l} v \in C`
+lie in every set containing the open ball of radius {lean}`r₀` in the model range. -/
 private lemma closedBall_inter_range_inter_preimage_subset {c : E} {r r₀ : ℝ} (hr : r < r₀)
     {T : Set E} (hT : ball c r₀ ∩ range I ⊆ T) (ℓ : E →L[ℝ] ℂ) (C : Set ℂ) :
     closedBall c r ∩ range I ∩ ℓ ⁻¹' C ⊆ T :=
   fun _ hv ↦ hT ⟨closedBall_subset_ball hr hv.1.1, hv.1.2⟩
 
 /-- A point of the cut of a chart whose image lies strictly inside the ball, and at which
-`ℓ ∘ φ ∘ u` has invertible derivative, is a transverse intersection point of `u` with the cut:
-near it the cut is the zero set of `ℓ ∘ φ - c` for the value `c ∈ C` taken there. -/
+$`\mathcal{l} \circ \varphi \circ u` has invertible derivative, is a transverse intersection point
+of {lean}`u` with the cut: near it the cut is the zero set of $`\mathcal{l} \circ \varphi - c` for
+the value $`c \in C` taken there. -/
 private lemma isTransverseCutAt_extChartAt_symm_image {u : ℂ → M} {z : ℂ} {x₀ : M}
     {ℓ : E →L[ℝ] ℂ} {C : Set ℂ} (hC : C.Finite) {r : ℝ}
     (hK : closedBall (extChartAt I x₀ x₀) r ∩ range I ∩ ℓ ⁻¹' C ⊆ (extChartAt I x₀).target)
@@ -160,17 +170,19 @@ private lemma isTransverseCutAt_extChartAt_symm_image {u : ℂ → M} {z : ℂ} 
 
 variable [IsManifold I 1 M]
 
-/-- A map `u` into `M` which is differentiable at `z` and sends `z` into the source of a chart `φ`
-gives a map `ℓ ∘ φ ∘ u` differentiable at `z`, for every real linear `ℓ : E → ℂ`. -/
+/-- A map {lean}`u` into {lean}`M` which is differentiable at {lean}`z` and sends {lean}`z` into the
+source of a chart $`\varphi` gives a map $`\mathcal{l} \circ \varphi \circ u` differentiable at
+{lean}`z`, for every real linear $`\mathcal{l} : E \to \mathbb{C}`. -/
 private lemma differentiableAt_comp_extChartAt_comp {u : ℂ → M} {z : ℂ} {x₀ : M}
     (hu : MDifferentiableAt 𝓘(ℝ, ℂ) I u z) (hz : u z ∈ (chartAt H x₀).source) (ℓ : E →L[ℝ] ℂ) :
     DifferentiableAt ℝ (fun w ↦ ℓ (extChartAt I x₀ (u w))) z :=
   ℓ.differentiableAt.comp z
     (mdifferentiableAt_iff_differentiableAt.1 ((mdifferentiableAt_extChartAt hz).comp z hu))
 
-/-- Near a point `z₀` at which the derivative of `u` is injective, a real linear map `ℓ` from the
-model to `ℂ` turns `u`, read in the chart centred at `u z₀`, into a local diffeomorphism of `ℂ`:
-`ℓ ∘ φ ∘ u` has the identity as strict derivative at `z₀`. -/
+/-- Near a point {lean}`z₀` at which the derivative of {lean}`u` is injective, a real linear map
+$`\mathcal{l}` from the model to $`\mathbb{C}` turns {lean}`u`, read in the chart centred at
+{lean}`u z₀`, into a local diffeomorphism of $`\mathbb{C}`: $`\mathcal{l} \circ \varphi \circ u` has
+the identity as strict derivative at {lean}`z₀`. -/
 private lemma exists_hasStrictFDerivAt_extChartAt_comp [FiniteDimensional ℝ E] {u : ℂ → M}
     (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u) {z₀ : ℂ} (hz₀ : Injective (mfderiv 𝓘(ℝ, ℂ) I u z₀)) :
     ∃ ℓ : E →L[ℝ] ℂ, HasStrictFDerivAt (fun w ↦ ℓ (extChartAt I (u z₀) (u w)))
@@ -195,10 +207,11 @@ private lemma exists_hasStrictFDerivAt_extChartAt_comp [FiniteDimensional ℝ E]
   rw [hℓ] at hfd
   exact ⟨ℓ, (ℓ.contDiff.contDiffAt.comp z₀ hcd).hasStrictFDerivAt hfd one_ne_zero⟩
 
-/-- Let `C` be a finite set of regular values of `f = ℓ ∘ φ ∘ u` on the source of the chart `φ`.
-Then for all but countably many radii `r` the cut of the chart of radius `r` and values `C` is met
-transversally by `u` at every point of its full preimage: no point of the preimage lies on the
-sphere of radius `r`, because the candidates are isolated. -/
+/-- Let {lean}`C` be a finite set of regular values of $`f = \mathcal{l} \circ \varphi \circ u` on
+the source of the chart $`\varphi`. Then for all but countably many radii $`r` the cut of the chart
+of radius $`r` and values {lean}`C` is met transversally by {lean}`u` at every point of its full
+preimage: no point of the preimage lies on the sphere of radius $`r`, because the candidates are
+isolated. -/
 private lemma exists_mem_Ioo_forall_isTransverseCutAt {u : ℂ → M}
     (hu : ∀ z, MDifferentiableAt 𝓘(ℝ, ℂ) I u z) {x₀ : M} {ℓ : E →L[ℝ] ℂ} {C : Finset ℂ}
     (hC : ∀ c ∈ C, ∀ z ∈ u ⁻¹' (chartAt H x₀).source, ℓ (extChartAt I x₀ (u z)) = c →
@@ -235,12 +248,12 @@ private lemma exists_mem_Ioo_forall_isTransverseCutAt {u : ℂ → M}
 
 variable [FiniteDimensional ℝ E] [T2Space M]
 
-/-- **Existence of transverse target cuts.** Let `u : ℂ → M` be a `C¹` map into a
+/-- *Existence of transverse target cuts.* Let $`u : \mathbb{C} \to M` be a $`C^1` map into a
 finite-dimensional Hausdorff manifold, possibly with boundary or corners, whose derivative at
-`z₀` is injective. For every point `y`, every `n` and every `ε > 0` there is a closed set `D ⊆ M`
-not containing `y` such that `u` meets `D` transversally at every point of the full
-preimage `u⁻¹(D)` (`TauCeti.IsTransverseCutAt`), and `u⁻¹(D)` contains `n` distinct points within
-`ε` of `z₀`. -/
+{lean}`z₀` is injective. For every point {lean}`y`, every {lean}`n` and every $`\varepsilon > 0`
+there is a closed set $`D \subseteq M` not containing {lean}`y` such that {lean}`u` meets $`D`
+transversally at every point of the full preimage $`u^{-1}(D)` ({name}`TauCeti.IsTransverseCutAt`),
+and $`u^{-1}(D)` contains {lean}`n` distinct points within {lean}`ε` of {lean}`z₀`. -/
 theorem exists_isTransverseCutAt_of_injective_mfderiv {u : ℂ → M}
     (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u) {z₀ : ℂ} (hz₀ : Injective (mfderiv 𝓘(ℝ, ℂ) I u z₀)) {y : M}
     (n : ℕ) {ε : ℝ} (hε : 0 < ε) :
@@ -298,12 +311,13 @@ theorem exists_isTransverseCutAt_of_injective_mfderiv {u : ℂ → M}
     exact ⟨(mem_extChartAt_symm_image_iff hK).2 ⟨hws, hwr.le.trans hr.1.le,
       (congrArg (· ∈ (C : Set ℂ)) (hwf c hc)).mpr hc⟩, mem_ball.1 hwz⟩
 
-/-- **Stabilizing target cuts.** Let `u : ℂ → M` be a `C¹` sphere component into a
-finite-dimensional Hausdorff manifold, with a limit `y` at `∞` and a point `z₀` at which its
-derivative is injective. Then there is a closed set `D ⊆ M` which `u` meets transversally
-at every point of `u⁻¹(D)`, and whose full preimage `u⁻¹(D)` is finite and contains two distinct
-points. These points together with `∞` make the sphere a stable curve, and the isotropy of `u` is
-finite (`TauCeti.finite_markedIsotropy_of_injective_mfderiv`). -/
+/-- *Stabilizing target cuts.* Let $`u : \mathbb{C} \to M` be a $`C^1` sphere component into a
+finite-dimensional Hausdorff manifold, with a limit {lean}`y` at $`\infty` and a point {lean}`z₀` at
+which its derivative is injective. Then there is a closed set $`D \subseteq M` which {lean}`u` meets
+transversally at every point of $`u^{-1}(D)`, and whose full preimage $`u^{-1}(D)` is finite and
+contains two distinct points. These points together with $`\infty` make the sphere a stable curve,
+and the isotropy of {lean}`u` is finite
+({forward}`TauCeti.finite_markedIsotropy_of_injective_mfderiv`). -/
 theorem exists_isTransverseCutAt_finite_nontrivial_preimage {u : ℂ → M}
     (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u) {y : M} (hy : Tendsto u (cocompact ℂ) (𝓝 y)) {z₀ : ℂ}
     (hz₀ : Injective (mfderiv 𝓘(ℝ, ℂ) I u z₀)) :
@@ -316,11 +330,11 @@ theorem exists_isTransverseCutAt_finite_nontrivial_preimage {u : ℂ → M}
   obtain ⟨a, b, hab, rfl⟩ := Finset.card_eq_two.1 ht
   exact ⟨a, (htD a (by simp)).1, b, (htD b (by simp)).1, hab⟩
 
-/-- **Finite isotropy of sphere components of rank two.** A `C¹` map `u : ℂ → M` into a
-finite-dimensional Hausdorff manifold, with a limit `y` at `∞` and a point `z₀` at which its
-derivative is injective, is invariant under only finitely many automorphisms of the
-sphere fixing `∞` and a given set `P` of further special points. Finiteness follows from the
-stabilizing target cut of `TauCeti.exists_isTransverseCutAt_finite_nontrivial_preimage`. -/
+/-- *Finite isotropy of sphere components of rank two.* A $`C^1` map $`u : \mathbb{C} \to M` into a
+finite-dimensional Hausdorff manifold, with a limit {lean}`y` at $`\infty` and a point {lean}`z₀` at
+which its derivative is injective, is invariant under only finitely many automorphisms of the sphere
+fixing $`\infty` and a given set {lean}`P` of further special points. Finiteness follows from the
+stabilizing target cut of {name}`TauCeti.exists_isTransverseCutAt_finite_nontrivial_preimage`. -/
 theorem finite_markedIsotropy_of_injective_mfderiv {u : ℂ → M}
     (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u) {y : M} (hy : Tendsto u (cocompact ℂ) (𝓝 y)) {z₀ : ℂ}
     (hz₀ : Injective (mfderiv 𝓘(ℝ, ℂ) I u z₀)) (P : Set ℂ) :

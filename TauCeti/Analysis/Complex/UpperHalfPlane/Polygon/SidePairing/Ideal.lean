@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ideal vertex cycles of a side-paired hyperbolic polygon
@@ -19,17 +22,19 @@ parabolic.
 
 ## Main results
 
-* `ConvexPolygon.SidePairing.isRight_vertex_of_mem_cycle`: all vertices in a cycle have the
-  same type, finite or ideal; `isLeft_vertex_eq_of_mem_cycle` is the same for finiteness.
-* `ConvexPolygon.SidePairing.cycleMap_smul_eq_self_of_vertex_eq_inr`: an ideal cycle transformation
-  fixes its boundary vertex.
-* `ConvexPolygon.SidePairing.cycleAngleSum_eq_zero_of_isRight_vertex`: an ideal cycle has zero
-  total angle.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.isRight_vertex_of_mem_cycle)}`ConvexPolygon.SidePairing.isRight_vertex_of_mem_cycle`:
+  all vertices in a cycle have the same type, finite or ideal;
+  {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.isLeft_vertex_eq_of_mem_cycle)}`isLeft_vertex_eq_of_mem_cycle`
+  is the same for finiteness.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.cycleMap_smul_eq_self_of_vertex_eq_inr)}`ConvexPolygon.SidePairing.cycleMap_smul_eq_self_of_vertex_eq_inr`:
+  an ideal cycle transformation fixes its boundary vertex.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.cycleAngleSum_eq_zero_of_isRight_vertex)}`ConvexPolygon.SidePairing.cycleAngleSum_eq_zero_of_isRight_vertex`:
+  an ideal cycle has zero total angle.
 
 ## References
 
-Walkden, *Hyperbolic geometry* (MATH32051 lecture notes, Manchester 2019), §§17.1–17.2
-(elliptic and parabolic cycles). Beardon, *The Geometry of Discrete Groups*, Chapter 9.
+Walkden, _Hyperbolic geometry_ (MATH32051 lecture notes, Manchester 2019), §§17.1–17.2
+(elliptic and parabolic cycles). Beardon, _The Geometry of Discrete Groups_, Chapter 9.
 -/
 
 public section

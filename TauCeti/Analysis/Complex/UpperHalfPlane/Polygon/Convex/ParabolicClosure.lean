@@ -12,21 +12,30 @@ import TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Height
 import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex.Disk
 import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex.Sides
 import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex.Truncation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjoining ideal vertices to a convex hyperbolic polygon gives a closed disk
 
-For an arbitrary convex hyperbolic polygon `P : ConvexPolygon n`, adjoining its ideal vertices
-identifies `P.carrier ⊕ {i : Fin n // (P.vertex i).isRight}` with `closedBall (0 : ℂ) 1`
-(`ConvexPolygon.exists_equiv_closedBall`): `P.carrier` embeds openly, `interior P.carrier` maps
-onto `ball (0 : ℂ) 1`, the sides map onto `sphere (0 : ℂ) 1` minus the ideal vertices, and
-punctured neighborhoods of each ideal vertex come from arbitrarily deep horodiscs.
+For an arbitrary convex hyperbolic polygon $`P` of type
+{name (full := TauCeti.UpperHalfPlane.ConvexPolygon)}`ConvexPolygon` $`n`, adjoining its ideal
+vertices identifies
+$`\operatorname{carrier}(P) \oplus \{i : \operatorname{Fin}(n) \mid \operatorname{isRight}(\operatorname{vertex}(P, i))\}`
+with $`\operatorname{closedBall}(0 : \mathbb{C}, 1)`
+({forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.exists_equiv_closedBall)}`ConvexPolygon.exists_equiv_closedBall`):
+the {name (full := TauCeti.UpperHalfPlane.ConvexPolygon.carrier)}`carrier` of $`P` embeds openly,
+the {name}`interior` of the {name (full := TauCeti.UpperHalfPlane.ConvexPolygon.carrier)}`carrier`
+of $`P` maps onto $`\operatorname{ball}(0 : \mathbb{C}, 1)`, the sides map onto
+$`\operatorname{sphere}(0 : \mathbb{C}, 1)` minus the ideal vertices, and punctured neighborhoods of
+each ideal vertex come from arbitrarily deep horodiscs.
 
 ## Main result
 
-* `ConvexPolygon.exists_equiv_closedBall`: adjoining the ideal vertices of a convex hyperbolic
-  polygon compactifies its carrier to the closed unit disk, with horodisc neighborhoods at each
-  ideal vertex.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.exists_equiv_closedBall)}`ConvexPolygon.exists_equiv_closedBall`:
+  adjoining the ideal vertices of a convex hyperbolic polygon compactifies its carrier to the closed
+  unit disk, with horodisc neighborhoods at each ideal vertex.
 -/
 
 public section
@@ -343,11 +352,12 @@ private theorem eventually_horodisc_of_equivClosureParabolaMapImage
 
 end Normalized
 
-/-- **Adjoining the ideal vertices of a convex hyperbolic polygon gives a closed disk.** For every
-convex polygon `P`, there is a bijection `e` from `P.carrier ⊕ {i : Fin n // (P.vertex i).isRight}`
-onto `closedBall (0 : ℂ) 1` embedding `P.carrier` openly, carrying `interior P.carrier` onto
-`ball (0 : ℂ) 1`, the sides onto `sphere (0 : ℂ) 1` minus the adjoined ideal vertices, and
-giving horodisc neighborhoods at every ideal vertex. -/
+/-- *Adjoining the ideal vertices of a convex hyperbolic polygon gives a closed disk.* For every
+convex polygon {lean}`P`, there is a bijection $`e` from
+{lean}`P.carrier ⊕ {i : Fin n // (P.vertex i).isRight}` onto {lean}`closedBall (0 : ℂ) 1` embedding
+{lean}`P.carrier` openly, carrying {lean}`interior P.carrier` onto {lean}`ball (0 : ℂ) 1`, the sides
+onto {lean}`sphere (0 : ℂ) 1` minus the adjoined ideal vertices, and giving horodisc neighborhoods
+at every ideal vertex. -/
 theorem exists_equiv_closedBall (P : ConvexPolygon n) :
     ∃ e : P.carrier ⊕ {i : Fin n // (P.vertex i).isRight} ≃ closedBall (0 : ℂ) 1,
       IsOpenEmbedding (fun z : P.carrier ↦ e (.inl z)) ∧

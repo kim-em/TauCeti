@@ -15,6 +15,8 @@ import TauCeti.Analysis.Meromorphic.Order
 import TauCeti.Analysis.SpecificLimits.Basic
 import TauCeti.Analysis.SpecificLimits.Window
 
+set_option doc.verso true
+
 /-!
 # Comparing window bounds with isolated poles of finite order
 
@@ -24,11 +26,12 @@ shifted disc cannot be hidden by the holomorphic contribution from the real disc
 is real, a leading Laurent coefficient of positive real part instead forces the reflected real
 part itself to grow too fast.
 
-The window estimate at radius `R` is `C * exp (η * U) / R ^ k`, at an index `k ≥ U` for arbitrarily
-large `U` and every positive loss rate `η`.
+The window estimate at radius $`R` is $`C \cdot \exp (\eta \cdot U) / R^k`, at an index $`k \ge U`
+for arbitrarily large $`U` and every positive loss rate $`\eta`.
 
 These extend the two comparisons of Levent Alpöge's windowed Landau argument for simple poles
-(`Deduction.landau_window`, <https://github.com/leanprover-community/riemann-hypothesis>).
+(the source's windowed Landau lemma,
+{url}`https://github.com/leanprover-community/riemann-hypothesis`).
 -/
 
 public section
@@ -38,9 +41,10 @@ open scoped Nat
 
 namespace DifferentiableOn
 
-/-- If a disc about `z` isolates a pole at `ρ` and a disc about `w` of radius greater than
-`‖z - ρ‖` is holomorphic, a window bound on the sum of the coefficient norm at `z` and the
-reflected coefficient's real part at `w` can only hold with `R ≤ ‖z - ρ‖`. -/
+/-- If a disc about {lean}`z` isolates a pole at {lean}`ρ` and a disc about {lean}`w` of radius
+greater than $`\|z - \rho\|` is holomorphic, a window bound on the sum of the coefficient norm at
+{lean}`z` and the reflected coefficient's real part at {lean}`w` can only hold with
+$`R \le \|z - \rho\|`. -/
 theorem le_norm_sub_of_window_taylor_bound_of_pole {F : ℂ → ℂ} {z w ρ : ℂ}
     {rz rw R : ℝ} (hz : DifferentiableOn ℂ F (ball z rz \ {ρ}))
     (hw : DifferentiableOn ℂ F (ball w rw)) (hd : ‖z - ρ‖ < min rz rw) (hzρ : z ≠ ρ)

@@ -8,6 +8,9 @@ module
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex
 import TauCeti.Analysis.Complex.UpperHalfPlane.IdealRegion
 import TauCeti.Data.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sides, boundary and interior of convex hyperbolic polygons
@@ -28,32 +31,39 @@ the polygon is the closure of its interior.
 
 ## Main results
 
-* `ConvexPolygon.range_sideGeodesic_ne`: distinct sides have distinct supporting lines.
-* `ConvexPolygon.mem_leftHalfPlane_of_mem_side`: a nonendpoint side point satisfies every
-  other side inequality strictly.
-* `ConvexPolygon.carrier_inter_range_sideGeodesic`: the polygon meets the supporting line of a
-  side exactly in that side.
-* `ConvexPolygon.isClosed_side`, `ConvexPolygon.eq_of_mem_side_of_mem_side`: sides are closed,
-  and two distinct sides meet only at a finite vertex.
-* `ConvexPolygon.side_nontrivial`, `ConvexPolygon.side_injective`: every side has two distinct
-  points, and distinct sides are distinct sets.
-* `ConvexPolygon.exists_range_sideGeodesic_eq`: a line through two points of the polygon missing
-  its interior supports a side.
-* `ConvexPolygon.geodesicSegment_inter_interior_carrier_nonempty`: two distinct points of the
-  polygon not on a common side span a segment through the interior.
-* `ConvexPolygon.frontier_carrier`: the boundary is the union of the sides.
-* `ConvexPolygon.mem_interior_or_mem_side_or_vertex_eq_inl`: a point of the polygon is interior,
-  a nonendpoint side point, or a finite vertex.
-* `ConvexPolygon.volume_frontier_carrier`: the boundary is a null set.
-* `ConvexPolygon.nonempty_interior_carrier`, `ConvexPolygon.closure_interior_carrier`: the
-  interior is nonempty and dense in the polygon.
-* `ConvexPolygon.isPathConnected_carrier`: the polygon is path-connected.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.range_sideGeodesic_ne)}`ConvexPolygon.range_sideGeodesic_ne`:
+  distinct sides have distinct supporting lines.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.mem_leftHalfPlane_of_mem_side)}`ConvexPolygon.mem_leftHalfPlane_of_mem_side`:
+  a nonendpoint side point satisfies every other side inequality strictly.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.carrier_inter_range_sideGeodesic)}`ConvexPolygon.carrier_inter_range_sideGeodesic`:
+  the polygon meets the supporting line of a side exactly in that side.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.isClosed_side)}`ConvexPolygon.isClosed_side`,
+  {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.eq_of_mem_side_of_mem_side)}`ConvexPolygon.eq_of_mem_side_of_mem_side`:
+  sides are closed, and two distinct sides meet only at a finite vertex.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.side_nontrivial)}`ConvexPolygon.side_nontrivial`,
+  {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.side_injective)}`ConvexPolygon.side_injective`:
+  every side has two distinct points, and distinct sides are distinct sets.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.exists_range_sideGeodesic_eq)}`ConvexPolygon.exists_range_sideGeodesic_eq`:
+  a line through two points of the polygon missing its interior supports a side.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.geodesicSegment_inter_interior_carrier_nonempty)}`ConvexPolygon.geodesicSegment_inter_interior_carrier_nonempty`:
+  two distinct points of the polygon not on a common side span a segment through the interior.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.frontier_carrier)}`ConvexPolygon.frontier_carrier`:
+  the boundary is the union of the sides.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.mem_interior_or_mem_side_or_vertex_eq_inl)}`ConvexPolygon.mem_interior_or_mem_side_or_vertex_eq_inl`:
+  a point of the polygon is interior, a nonendpoint side point, or a finite vertex.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.volume_frontier_carrier)}`ConvexPolygon.volume_frontier_carrier`:
+  the boundary is a null set.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.nonempty_interior_carrier)}`ConvexPolygon.nonempty_interior_carrier`,
+  {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.closure_interior_carrier)}`ConvexPolygon.closure_interior_carrier`:
+  the interior is nonempty and dense in the polygon.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.isPathConnected_carrier)}`ConvexPolygon.isPathConnected_carrier`:
+  the polygon is path-connected.
 
 ## References
 
-Walkden, *Hyperbolic geometry* (Manchester lecture notes, 2019), §14.2 (convex polygons as
+Walkden, _Hyperbolic geometry_ (Manchester lecture notes, 2019), §14.2 (convex polygons as
 intersections of half-planes) and §§19–20 (local tessellation in Poincaré's theorem).
-Beardon, *The Geometry of Discrete Groups*, Chapter 9.
+Beardon, _The Geometry of Discrete Groups_, Chapter 9.
 -/
 
 public section
@@ -135,7 +145,7 @@ theorem exists_mem_side_ne_endpoints (k : Fin n) :
     rw [extGeodesicSegment_inr_inr hξη]
     exact mem_range_self 0
 
-/-- On the supporting geodesic of side `k`, a parameter strictly between two parameters of
+/-- On the supporting geodesic of side {lean}`k`, a parameter strictly between two parameters of
 points of the polygon is not on the supporting geodesic of another side. -/
 private theorem geodesicLine_notMem_range_sideGeodesic {k j : Fin n} (hjk : j ≠ k) {a c b : ℝ}
     (hac : a < c) (hcb : c < b) (ha : geodesicLine (P.sideGeodesic k) a ∈ P.carrier)
@@ -146,11 +156,11 @@ private theorem geodesicLine_notMem_range_sideGeodesic {k j : Fin n} (hjk : j �
       (P.carrier_subset_closure_leftHalfPlane j ha) (P.carrier_subset_closure_leftHalfPlane j hb)
       (P.range_sideGeodesic_ne hjk.symm))
 
-/-- **A point of the polygon on the supporting geodesic of a side running from an ideal point to a
-finite vertex lies on the side.** If the side `ξ → w` of the polygon, where `w` is the finite
-endpoint and lies on the supporting geodesic of the next side, is contained in the polygon, then
-every point of the polygon on the supporting geodesic of the side belongs to the side. This is the
-case of a backward ray `(-∞, t]` in `carrier_inter_range_sideGeodesic`. -/
+/-- *A point of the polygon on the supporting geodesic of a side running from an ideal point to a
+finite vertex lies on the side.* If the side $`\xi \to w` of the polygon, where {lean}`w` is the
+finite endpoint and lies on the supporting geodesic of the next side, is contained in the polygon,
+then every point of the polygon on the supporting geodesic of the side belongs to the side. This is
+the case of a backward ray $`(-\infty, t]` in {forward}`carrier_inter_range_sideGeodesic`. -/
 private theorem mem_extGeodesicSegment_inr_inl_of_mem_carrier {k : Fin n} (hk₁ : k + 1 ≠ k)
     {ξ : OnePoint ℝ} {w : ℍ} {u : ℝ}
     (hg : IsGeodesicFromTo (P.sideGeodesic k) (.inr ξ) (.inl w))
@@ -225,7 +235,7 @@ theorem isClosed_side (k : Fin n) : IsClosed (P.side k) := by
   rw [← P.carrier_inter_range_sideGeodesic]
   exact P.isClosed_carrier.inter (isometry_geodesicLine _).isClosedEmbedding.isClosed_range
 
-/-- A point of side `i` other than its finite endpoints lies on no other side. -/
+/-- A point of side {lean}`i` other than its finite endpoints lies on no other side. -/
 theorem eq_of_mem_side_of_mem_side {z : ℍ} {i k : Fin n} (hi : z ∈ P.side i)
     (hzp : P.vertex i ≠ .inl z) (hzq : P.vertex (i + 1) ≠ .inl z) (hk : z ∈ P.side k) :
     i = k := by

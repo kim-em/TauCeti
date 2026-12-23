@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Complex.UpperHalfPlane.Outer.Basic
 import TauCeti.Analysis.Complex.UpperHalfPlane.Poisson.Normalized
 import TauCeti.Analysis.Complex.UpperHalfPlane.Outer.Unique
 
+set_option doc.verso true
+
 /-!
 # Outer functions normalized at infinity
 
@@ -29,7 +31,7 @@ namespace TauCeti
 
 variable {h : ℝ → ℝ}
 
-/-- The outer function with real log-modulus `h`, normalized at infinity. -/
+/-- The outer function with real log-modulus {lean}`h`, normalized at infinity. -/
 def upperHalfPlaneOuterNormalized (h : ℝ → ℝ) (z : ℂ) : ℂ :=
   exp (upperHalfPlaneSchwarzIntegralFunNormalized (fun x ↦ (h x : ℂ)) z)
 

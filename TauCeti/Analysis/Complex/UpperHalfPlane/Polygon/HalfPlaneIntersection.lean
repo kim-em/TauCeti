@@ -13,51 +13,57 @@ import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Orientation
 import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex.GaussBonnet
 import TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Height
 import TauCeti.Topology.Order.Interval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polygons cut out by finitely many half-planes
 
-A finite intersection `K` of closed geodesic half-planes of `ℍ` with nonempty interior is the
-carrier of a convex polygon, possibly with ideal vertices, as soon as removing finitely many open
-horodiscs from `K` leaves a bounded set
-(`exists_convexPolygon_carrier_eq_iInter_closure_leftHalfPlane`). Each side of the polygon lies on
-the boundary line of one of the half-planes, with the polygon on the left, and is exactly the face
-of `K` along that line; each ideal vertex is the centre of one of the horodiscs. With no horodiscs,
-a bounded intersection is a compact convex polygon
-(`exists_compactConvexPolygon_carrier_eq_iInter_closure_leftHalfPlane`). This converts finite
-half-plane descriptions, such as those of Dirichlet domains truncated at their cusps, into polygons
-with enumerated vertices and sides.
+A finite intersection $`K` of closed geodesic half-planes of $`\mathbb{H}` with nonempty interior is
+the carrier of a convex polygon, possibly with ideal vertices, as soon as removing finitely many
+open horodiscs from $`K` leaves a bounded set
+({forward (full := TauCeti.UpperHalfPlane.exists_convexPolygon_carrier_eq_iInter_closure_leftHalfPlane)}`exists_convexPolygon_carrier_eq_iInter_closure_leftHalfPlane`).
+Each side of the polygon lies on the boundary line of one of the half-planes, with the polygon on
+the left, and is exactly the face of $`K` along that line; each ideal vertex is the centre of one of
+the horodiscs. With no horodiscs, a bounded intersection is a compact convex polygon
+({forward (full := TauCeti.UpperHalfPlane.exists_compactConvexPolygon_carrier_eq_iInter_closure_leftHalfPlane)}`exists_compactConvexPolygon_carrier_eq_iInter_closure_leftHalfPlane`).
+This converts finite half-plane descriptions, such as those of Dirichlet domains truncated at their
+cusps, into polygons with enumerated vertices and sides.
 
 ## Proof
 
-First discard redundant half-planes: in a minimal subfamily with the same intersection `K`, each
-line `L` carries a point strictly inside all the other half-planes, found by crossing `L` on the
-segment from an interior point to a point violating only the half-plane of `L`. The face `K ∩ L`
-is then an extended geodesic segment with two distinct endpoints in `ℍ ∪ ∂ℍ`, traversed with `K`
-on its left. Following faces from their ends to their starts is a permutation of the lines, and
-one of its cycles lists the vertices of a convex polygon. Its carrier contains `K` and, by the hull
-property `ConvexPolygon.carrier_subset_closure_leftHalfPlane_of_forall`, lies in `K`.
+First discard redundant half-planes: in a minimal subfamily with the same intersection $`K`, each
+line $`L` carries a point strictly inside all the other half-planes, found by crossing $`L` on the
+segment from an interior point to a point violating only the half-plane of $`L`. The face
+$`K \cap L` is then an extended geodesic segment with two distinct endpoints in
+$`\mathbb{H} \cup \partial\mathbb{H}`, traversed with $`K` on its left. Following faces from their
+ends to their starts is a permutation of the lines, and one of its cycles lists the vertices of a
+convex polygon. Its carrier contains $`K` and, by the hull property
+{name (full := TauCeti.UpperHalfPlane.ConvexPolygon.carrier_subset_closure_leftHalfPlane_of_forall)}`ConvexPolygon.carrier_subset_closure_leftHalfPlane_of_forall`,
+lies in $`K`.
 
-* An end in `ℍ` lies on some other line `L'`, as otherwise `K` would continue along `L`. It is not
-  inside the face of `L'`, since `L` would then cross into the open right side of `L'`. It is not
-  the end of that face either, since the two faces would then reach it from opposite sides, which
-  the signs of the oriented angles there exclude. So it is the start of the face on `L'`.
-* At an ideal end, move it to `∞`. Two lines of the family never run to the same ideal point, nor
-  from the same ideal point, since each carries a point strictly to the left of the other; one
-  line may run to the ideal point another runs from, as two sides meeting at an ideal vertex do.
-  As `K` has points arbitrarily high up, every semicircle has `∞` on its left, so a vertical line
-  of the family has all its high points in `K`: the vertical constraints only see the real part,
-  and the line meets `K`. If no line ran down from `∞`, `K` would contain every point far enough
-  to the left, and the points of a small fixed height escaping to the left would leave every
-  horodisc while staying in `K`. So some line runs down from `∞`, and its face starts there. If
-  no horodisc were centred at `∞`, the points of `K` high up would leave every horodisc in the
-  same way.
+* An end in $`\mathbb{H}` lies on some other line $`L'`, as otherwise $`K` would continue along
+  $`L`. It is not inside the face of $`L'`, since $`L` would then cross into the open right side of
+  $`L'`. It is not the end of that face either, since the two faces would then reach it from
+  opposite sides, which the signs of the oriented angles there exclude. So it is the start of the
+  face on $`L'`.
+* At an ideal end, move it to $`\infty`. Two lines of the family never run to the same ideal point,
+  nor from the same ideal point, since each carries a point strictly to the left of the other; one
+  line may run to the ideal point another runs from, as two sides meeting at an ideal vertex do. As
+  $`K` has points arbitrarily high up, every semicircle has $`\infty` on its left, so a vertical
+  line of the family has all its high points in $`K`: the vertical constraints only see the real
+  part, and the line meets $`K`. If no line ran down from $`\infty`, $`K` would contain every point
+  far enough to the left, and the points of a small fixed height escaping to the left would leave
+  every horodisc while staying in $`K`. So some line runs down from $`\infty`, and its face starts
+  there. If no horodisc were centred at $`\infty`, the points of $`K` high up would leave every
+  horodisc in the same way.
 
 ## References
 
-* Alan Beardon, *The Geometry of Discrete Groups*, Graduate Texts in Mathematics 91,
+* Alan Beardon, _The Geometry of Discrete Groups_, Graduate Texts in Mathematics 91,
   Springer, 1983, §9.4 (sides and vertices of convex polygons).
-* Svetlana Katok, *Fuchsian Groups*, Chicago Lectures in Mathematics, University of Chicago
+* Svetlana Katok, _Fuchsian Groups_, Chicago Lectures in Mathematics, University of Chicago
   Press, 1992, §§3.2 and 4.2 (Dirichlet regions and their cusps).
 -/
 
@@ -103,25 +109,28 @@ end Essential
 
 /-! ### The endpoints of a face
 
-For a geodesic line `g` and a set `K ⊆ ℍ`, the face of `K` along the line is the set of points
-`geodesicLine g t` in `K`. When `K` is an intersection of closed half-planes, its parameters
-`geodesicLine g ⁻¹' K` form a closed interval, and the face is an extended geodesic segment between
-the two points of `ℍ ∪ ∂ℍ` below. -/
+For a geodesic line $`g` and a set $`K \subseteq \mathbb{H}`, the face of $`K` along the line is the
+set of points {forward_lean}`geodesicLine g t` in $`K`. When $`K` is an intersection of closed
+half-planes, its parameters {forward_lean}`geodesicLine g ⁻¹' K` form a closed interval, and the
+face is an extended geodesic segment between the two points of $`\mathbb{H} \cup \partial\mathbb{H}`
+below. -/
 
 section FaceEndpoints
 
 variable (g : PSL(2, ℝ)) (K : Set ℍ)
 
 open scoped Classical in
-/-- The point of `ℍ ∪ ∂ℍ` at which the face of `K` along `geodesicLine g` starts: its point of
-least parameter, or the backward endpoint `g • 0` if the parameters are unbounded below. -/
+/-- The point of $`\mathbb{H} \cup \partial\mathbb{H}` at which the face of {lean}`K` along
+{lean}`geodesicLine g` starts: its point of least parameter, or the backward endpoint $`g \cdot 0`
+if the parameters are unbounded below. -/
 private noncomputable def faceStart : ℍ ⊕ OnePoint ℝ :=
   if BddBelow (geodesicLine g ⁻¹' K) then .inl (geodesicLine g (sInf (geodesicLine g ⁻¹' K)))
   else .inr (g • ((0 : ℝ) : OnePoint ℝ))
 
 open scoped Classical in
-/-- The point of `ℍ ∪ ∂ℍ` at which the face of `K` along `geodesicLine g` ends: its point of
-greatest parameter, or the forward endpoint `g • ∞` if the parameters are unbounded above. -/
+/-- The point of $`\mathbb{H} \cup \partial\mathbb{H}` at which the face of {lean}`K` along
+{lean}`geodesicLine g` ends: its point of greatest parameter, or the forward endpoint
+$`g \cdot \infty` if the parameters are unbounded above. -/
 private noncomputable def faceEnd : ℍ ⊕ OnePoint ℝ :=
   if BddAbove (geodesicLine g ⁻¹' K) then .inl (geodesicLine g (sSup (geodesicLine g ⁻¹' K)))
   else .inr (g • (∞ : OnePoint ℝ))
@@ -251,13 +260,13 @@ private theorem faceEnd_mul_smul (h : PSL(2, ℝ)) :
 
 end FaceEndpoints
 
-/-! ### Geodesic lines seen from `∞` -/
+/-! ### Geodesic lines seen from $`\infty` -/
 
 section Infinity
 
-/-- Seen from `∞`, a geodesic line is a vertical line running down from `∞` or up to `∞`, or a
-semicircle with `∞` on its left, or a semicircle whose right half-plane contains all sufficiently
-high points. -/
+/-- Seen from $`\infty`, a geodesic line is a vertical line running down from $`\infty` or up to
+$`\infty`, or a semicircle with $`\infty` on its left, or a semicircle whose right half-plane
+contains all sufficiently high points. -/
 private theorem smul_eq_infty_or_or_eventually (g : PSL(2, ℝ)) :
     g • ((0 : ℝ) : OnePoint ℝ) = ∞ ∨ g • (∞ : OnePoint ℝ) = ∞ ∨
       (∞ : OnePoint ℝ) ∈ boundaryLeftHalfPlane g ∨ ∀ᶠ z in atImInfty, z ∈ rightHalfPlane g := by
@@ -279,14 +288,16 @@ private theorem smul_eq_infty_or_or_eventually (g : PSL(2, ℝ)) :
   · rw [mul_smul, pslS_smul_zero, he₁]
   · rw [mul_smul, pslS_smul_infty, he₀]
 
-/-- A geodesic line running up to `∞` is a vertical line with side form `Re z - e`. -/
+/-- A geodesic line running up to $`\infty` is a vertical line with side form
+$`\operatorname{Re} z - e`. -/
 private theorem exists_sideForm_eq_re_sub {g : PSL(2, ℝ)} (hg : g • (∞ : OnePoint ℝ) = ∞) :
     ∃ e : ℝ, ∀ z : ℂ, sideForm g z = z.re - e := by
   obtain ⟨e, he⟩ := OnePoint.ne_infty_iff_exists.1 fun h₀ : g • ((0 : ℝ) : OnePoint ℝ) = ∞ ↦
     OnePoint.coe_ne_infty (0 : ℝ) (MulAction.injective g (h₀.trans hg.symm))
   exact ⟨e, sideForm_eq_of_smul_infty_eq_infty he.symm hg⟩
 
-/-- A geodesic line running down from `∞` is a vertical line with side form `e - Re z`. -/
+/-- A geodesic line running down from $`\infty` is a vertical line with side form
+$`e - \operatorname{Re} z`. -/
 private theorem exists_sideForm_eq_sub_re {g : PSL(2, ℝ)}
     (hg : g • ((0 : ℝ) : OnePoint ℝ) = ∞) : ∃ e : ℝ, ∀ z : ℂ, sideForm g z = e - z.re := by
   obtain ⟨e, he⟩ := OnePoint.ne_infty_iff_exists.1 fun h₁ : g • (∞ : OnePoint ℝ) = ∞ ↦
@@ -318,9 +329,9 @@ private theorem re_eq_of_mem_range {g : PSL(2, ℝ)}
 
 variable {κ : Type*} [Finite κ] {L : κ → PSL(2, ℝ)} {K : Set ℍ}
 
-/-- If an intersection `K` of closed half-planes has points arbitrarily high up, then every
-sufficiently high point satisfying the constraints of the vertical lines lies in `K`: the
-semicircles all have `∞` on their left. -/
+/-- If an intersection {lean}`K` of closed half-planes has points arbitrarily high up, then every
+sufficiently high point satisfying the constraints of the vertical lines lies in {lean}`K`: the
+semicircles all have $`\infty` on their left. -/
 private theorem eventually_mem_of_frequently
     (hK : K = ⋂ j, closure (leftHalfPlane (L j))) (hfreq : ∃ᶠ z in atImInfty, z ∈ K) :
     ∀ᶠ z : ℍ in atImInfty, (∀ m, (L m • ((0 : ℝ) : OnePoint ℝ) = ∞ ∨
@@ -344,8 +355,8 @@ private theorem eventually_mem_of_frequently
   rw [hK, mem_iInter]
   exact fun m ↦ hz m (hv m)
 
-/-- If `K` has points arbitrarily high up, then a vertical line of one of its half-planes, meeting
-`K`, has all its sufficiently high points in `K`. -/
+/-- If {lean}`K` has points arbitrarily high up, then a vertical line of one of its half-planes,
+meeting {lean}`K`, has all its sufficiently high points in {lean}`K`. -/
 private theorem eventually_map_geodesicLine_mem
     (hK : K = ⋂ j, closure (leftHalfPlane (L j))) (hfreq : ∃ᶠ z in atImInfty, z ∈ K) {k : κ}
     (hk : L k • ((0 : ℝ) : OnePoint ℝ) = ∞ ∨ L k • (∞ : OnePoint ℝ) = ∞) {z₀ : ℍ}
@@ -362,10 +373,10 @@ private theorem eventually_map_geodesicLine_mem
 
 variable {ι : Type*} [Finite ι]
 
-/-- An intersection `K` of closed half-planes with points arbitrarily high up, none of whose lines
-runs down from `∞`, does not stay bounded after removing finitely many horodiscs: it contains
-every point far enough to the left, and the points of a small fixed height escape the horodiscs
-towards the left. -/
+/-- An intersection {lean}`K` of closed half-planes with points arbitrarily high up, none of whose
+lines runs down from $`\infty`, does not stay bounded after removing finitely many horodiscs: it
+contains every point far enough to the left, and the points of a small fixed height escape the
+horodiscs towards the left. -/
 private theorem false_of_forall_smul_zero_ne_infty
     (hK : K = ⋂ j, closure (leftHalfPlane (L j))) (hfreq : ∃ᶠ z in atImInfty, z ∈ K)
     (hdown : ∀ m, L m • ((0 : ℝ) : OnePoint ℝ) ≠ ∞) (g : ι → PSL(2, ℝ)) {A : ι → ℝ}
@@ -414,9 +425,9 @@ end Infinity
 
 /-! ### The faces of an irredundant intersection
 
-Throughout, `K` is the intersection of the closed left half-planes of finitely many geodesic lines
-`L k`, and each line `L k` carries the point `geodesicLine (L k) (u k)` strictly inside all the
-other half-planes. -/
+Throughout, $`K` is the intersection of the closed left half-planes of finitely many geodesic lines
+$`L(k)`, and each line $`L(k)` carries the point $`\operatorname{geodesicLine}(L(k), u(k))` strictly
+inside all the other half-planes. -/
 
 section Faces
 
@@ -427,14 +438,14 @@ section Intersection
 variable (hK : K = ⋂ j, closure (leftHalfPlane (L j)))
 include hK
 
-/-- A point of `K` lies in each of the closed half-planes. -/
+/-- A point of {lean}`K` lies in each of the closed half-planes. -/
 private theorem mem_closure_leftHalfPlane_of_mem {z : ℍ} (hz : z ∈ K) (k : κ) :
     z ∈ closure (leftHalfPlane (L k)) := by
   rw [hK] at hz
   exact mem_iInter.1 hz k
 
-/-- A point of the line of `L k` strictly inside all the other half-planes lies in `K`, together
-with the points of the line near it. -/
+/-- A point of the line of {lean}`L k` strictly inside all the other half-planes lies in {lean}`K`,
+together with the points of the line near it. -/
 private theorem exists_pos_ball_subset [Finite κ] {k : κ} {v : ℝ}
     (hv : ∀ j, j ≠ k → geodesicLine (L k) v ∈ leftHalfPlane (L j)) :
     ∃ ε > 0, ∀ τ ∈ Metric.ball v ε, geodesicLine (L k) τ ∈ K := by
@@ -481,7 +492,7 @@ private theorem geodesicLine_mul_mem_leftHalfPlane (h : PSL(2, ℝ)) (k j : κ) 
   rw [← smul_geodesicLine, ← smul_leftHalfPlane]
   exact smul_mem_smul_set (hu k j hjk)
 
-/-- Two different lines do not both run up to `∞`: each would carry a point strictly to the
+/-- Two different lines do not both run up to $`\infty`: each would carry a point strictly to the
 left of the other. -/
 private theorem eq_of_smul_infty_eq_infty {j k : κ} (hj : L j • (∞ : OnePoint ℝ) = ∞)
     (hk : L k • (∞ : OnePoint ℝ) = ∞) : j = k := by
@@ -498,7 +509,7 @@ private theorem eq_of_smul_infty_eq_infty {j k : κ} (hj : L j • (∞ : OnePoi
   rw [hek] at h₂ h₃
   linarith
 
-/-- Two different lines do not both run down from `∞`. -/
+/-- Two different lines do not both run down from $`\infty`. -/
 private theorem eq_of_smul_zero_eq_infty {j k : κ} (hj : L j • ((0 : ℝ) : OnePoint ℝ) = ∞)
     (hk : L k • ((0 : ℝ) : OnePoint ℝ) = ∞) : j = k := by
   by_contra hjk
@@ -533,8 +544,8 @@ variable (hK : K = ⋂ j, closure (leftHalfPlane (L j)))
   (hu : ∀ k j, j ≠ k → geodesicLine (L k) (u k) ∈ leftHalfPlane (L j))
 include hK hu
 
-/-- A point of `K` on the line `L j` lies strictly to the left of another line `L k` meeting `L j`
-at a different point. -/
+/-- A point of {lean}`K` on the line {lean}`L j` lies strictly to the left of another line
+{lean}`L k` meeting {lean}`L j` at a different point. -/
 private theorem mem_leftHalfPlane_of_mem_of_ne {j k : κ} (hjk : j ≠ k) {z w : ℍ} (hz : z ∈ K)
     (hzj : z ∈ range (geodesicLine (L j))) (hwj : w ∈ range (geodesicLine (L j)))
     (hwk : w ∈ range (geodesicLine (L k))) (hzw : z ≠ w) : z ∈ leftHalfPlane (L k) := by
@@ -551,7 +562,7 @@ private theorem geodesicLine_notMem_range_of_lt_of_lt {j k : κ} (hjk : j ≠ k)
     (geodesicLine_mem_leftHalfPlane_of_mem_closure h₁ h₂ (mem_closure_leftHalfPlane_of_mem hK hσ₁ k)
       (mem_closure_leftHalfPlane_of_mem hK hσ₂ k) (range_geodesicLine_ne hu hjk))
 
-/-- A point of `K` on two of the lines is an endpoint of the face of each. -/
+/-- A point of {lean}`K` on two of the lines is an endpoint of the face of each. -/
 private theorem faceStart_eq_or_faceEnd_eq_of_mem_range {j k : κ} (hjk : j ≠ k) {z : ℍ}
     (hz : z ∈ K) (hzj : z ∈ range (geodesicLine (L j))) (hzk : z ∈ range (geodesicLine (L k))) :
     faceStart (L j) K = .inl z ∨ faceEnd (L j) K = .inl z := by
@@ -609,7 +620,7 @@ private theorem exists_lt_of_faceStart_eq_inl {k : κ} {z : ℍ}
   obtain ⟨σ₁, σ₂, h₁₂, h₁, h₂⟩ := exists_lt_and_mem hK hu k
   exact ⟨a, σ₂, (hle σ₁ h₁).trans_lt h₁₂, h₂, haK, ha, hle⟩
 
-/-- The finite end of a face lies on another line: otherwise `K` would continue along the line
+/-- The finite end of a face lies on another line: otherwise {lean}`K` would continue along the line
 beyond it. -/
 private theorem exists_ne_mem_range_of_faceEnd_eq_inl {k : κ} {w : ℍ}
     (h : faceEnd (L k) K = .inl w) : ∃ j, j ≠ k ∧ w ∈ range (geodesicLine (L j)) := by
@@ -626,7 +637,7 @@ private theorem exists_ne_mem_range_of_faceEnd_eq_inl {k : κ} {w : ℍ}
     exact half_lt_self hε))
   linarith
 
-/-- Two faces do not end at the same point of `ℍ`. -/
+/-- Two faces do not end at the same point of $`\mathbb{H}`. -/
 private theorem eq_of_faceEnd_eq_inl {j k : κ} {w : ℍ} (hj : faceEnd (L j) K = .inl w)
     (hk : faceEnd (L k) K = .inl w) : j = k := by
   by_contra hjk
@@ -648,7 +659,7 @@ private theorem eq_of_faceEnd_eq_inl {j k : κ} {w : ℍ} (hj : faceEnd (L j) K 
     leftHalfPlane_geodesicBetween_swap hjab.symm, hv] at hx
   exact notMem_rightHalfPlane_geodesicBetween_of_mem_rightHalfPlane hy hx
 
-/-- Two faces do not start at the same point of `ℍ`. -/
+/-- Two faces do not start at the same point of $`\mathbb{H}`. -/
 private theorem eq_of_faceStart_eq_inl {j k : κ} {z : ℍ}
     (hj : faceStart (L j) K = .inl z) (hk : faceStart (L k) K = .inl z) : j = k := by
   by_contra hjk
@@ -693,7 +704,7 @@ private theorem mem_extLeftHalfPlane_or_of_faceStart_eq_inl {j k : κ} (hjk : j 
 
 /-! #### Ideal endpoints -/
 
-/-- A face ending at `∞` gives points of `K` arbitrarily high up. -/
+/-- A face ending at $`\infty` gives points of {lean}`K` arbitrarily high up. -/
 private theorem frequently_mem_of_faceEnd_eq {k : κ}
     (h : faceEnd (L k) K = .inr ∞) : ∃ᶠ z in atImInfty, z ∈ K := by
   obtain ⟨hk, hb⟩ := of_faceEnd_eq_inr h
@@ -702,7 +713,7 @@ private theorem frequently_mem_of_faceEnd_eq {k : κ}
   obtain ⟨σ, hσ, htσ⟩ := not_bddAbove_iff.1 hb t
   exact (ordConnected_preimage_geodesicLine hK k).out (geodesicLine_mem hK hu k) hσ ⟨ht, htσ.le⟩
 
-/-- A face starting at `∞` gives points of `K` arbitrarily high up. -/
+/-- A face starting at $`\infty` gives points of {lean}`K` arbitrarily high up. -/
 private theorem frequently_mem_of_faceStart_eq {k : κ}
     (h : faceStart (L k) K = .inr ∞) : ∃ᶠ z in atImInfty, z ∈ K := by
   obtain ⟨hk, hb⟩ := of_faceStart_eq_inr h
@@ -711,7 +722,8 @@ private theorem frequently_mem_of_faceStart_eq {k : κ}
   obtain ⟨σ, hσ, hσt⟩ := not_bddBelow_iff.1 hb t
   exact (ordConnected_preimage_geodesicLine hK k).out hσ (geodesicLine_mem hK hu k) ⟨hσt.le, ht⟩
 
-/-- If `K` has points arbitrarily high up, the face of a line running up to `∞` ends there. -/
+/-- If {lean}`K` has points arbitrarily high up, the face of a line running up to $`\infty` ends
+there. -/
 private theorem faceEnd_eq_inr_of_frequently (hfreq : ∃ᶠ z in atImInfty, z ∈ K)
     {k : κ} (hk : L k • (∞ : OnePoint ℝ) = ∞) : faceEnd (L k) K = .inr ∞ := by
   obtain ⟨a, ha⟩ := eventually_atTop.1 ((tendsto_geodesicLine_atTop_atImInfty hk).eventually
@@ -720,8 +732,8 @@ private theorem faceEnd_eq_inr_of_frequently (hfreq : ∃ᶠ z in atImInfty, z �
   rw [faceEnd_eq_inr fun hbdd ↦
     not_bddAbove_Ici a (hbdd.mono fun t ht ↦ ha t ht (mem_range_self t)), hk]
 
-/-- If `K` has points arbitrarily high up, the face of a line running down from `∞` starts
-there. -/
+/-- If {lean}`K` has points arbitrarily high up, the face of a line running down from $`\infty`
+starts there. -/
 private theorem faceStart_eq_inr_of_frequently (hfreq : ∃ᶠ z in atImInfty, z ∈ K)
     {k : κ} (hk : L k • ((0 : ℝ) : OnePoint ℝ) = ∞) : faceStart (L k) K = .inr ∞ := by
   obtain ⟨a, ha⟩ := eventually_atBot.1 ((tendsto_geodesicLine_atBot_atImInfty hk).eventually
@@ -730,8 +742,8 @@ private theorem faceStart_eq_inr_of_frequently (hfreq : ∃ᶠ z in atImInfty, z
   rw [faceStart_eq_inr fun hbdd ↦
     not_bddBelow_Iic a (hbdd.mono fun t ht ↦ ha t ht (mem_range_self t)), hk]
 
-/-- A face starting at `∞` has `∞` strictly to the left of every other line, unless `∞` is an
-endpoint of that line's face. -/
+/-- A face starting at $`\infty` has $`\infty` strictly to the left of every other line, unless
+$`\infty` is an endpoint of that line's face. -/
 private theorem mem_extLeftHalfPlane_or_of_faceStart_eq_infty {j k : κ} (hjk : j ≠ k)
     (h : faceStart (L j) K = .inr ∞) :
     Sum.inr ∞ ∈ extLeftHalfPlane (L k) ∨ faceStart (L k) K = .inr ∞ ∨
@@ -745,7 +757,7 @@ private theorem mem_extLeftHalfPlane_or_of_faceStart_eq_infty {j k : κ} (hjk : 
     exact ((disjoint_rightHalfPlane_closure_leftHalfPlane _).le_bot
       ⟨hzr, mem_closure_leftHalfPlane_of_mem hK hzK k⟩).elim
 
-/-! #### Moving an ideal endpoint to `∞` -/
+/-! #### Moving an ideal endpoint to $`\infty` -/
 
 /-- Two faces do not end at the same point. -/
 private theorem eq_of_faceEnd_eq {j k : κ} (h : faceEnd (L j) K = faceEnd (L k) K) :
@@ -823,8 +835,8 @@ private theorem three_le_minimalPeriod {f : κ → κ} (hfk : ∀ k, f k ≠ k)
 
 variable {ι : Type*} [Finite ι]
 
-/-- If `K` stays bounded after removing finitely many horodiscs, a face ending at `∞` is followed
-by a face starting there. -/
+/-- If {lean}`K` stays bounded after removing finitely many horodiscs, a face ending at $`\infty` is
+followed by a face starting there. -/
 private theorem exists_faceStart_eq_of_faceEnd_eq_infty {k : κ}
     (h : faceEnd (L k) K = .inr ∞) (g : ι → PSL(2, ℝ)) {A : ι → ℝ} (hA : ∀ i, 0 < A i)
     (hb : Bornology.IsBounded (K \ ⋃ i, {z : ℍ | A i < (g i • z).im})) :
@@ -836,8 +848,8 @@ private theorem exists_faceStart_eq_of_faceEnd_eq_infty {k : κ}
   · push Not at hdown
     exact (false_of_forall_smul_zero_ne_infty hK hfreq hdown g hA hb).elim
 
-/-- If `K` stays bounded after removing finitely many horodiscs, the end of each face is the start
-of the face of another line. -/
+/-- If {lean}`K` stays bounded after removing finitely many horodiscs, the end of each face is the
+start of the face of another line. -/
 private theorem exists_ne_faceEnd_eq_faceStart (g : ι → PSL(2, ℝ)) {A : ι → ℝ}
     (hA : ∀ i, 0 < A i) (hb : Bornology.IsBounded (K \ ⋃ i, {z : ℍ | A i < (g i • z).im}))
     (k : κ) : ∃ j, j ≠ k ∧ faceEnd (L k) K = faceStart (L j) K := by
@@ -858,8 +870,8 @@ private theorem exists_ne_faceEnd_eq_faceStart (g : ι → PSL(2, ℝ)) {A : ι 
     subst hjk
     exact (isGeodesicFromTo_face hK hu j).ne (hj'.trans hk.symm)
 
-/-- If `K` stays bounded after removing finitely many horodiscs, every ideal start of a face is
-the centre of one of them. -/
+/-- If {lean}`K` stays bounded after removing finitely many horodiscs, every ideal start of a face
+is the centre of one of them. -/
 private theorem exists_smul_eq_infty_of_faceStart_eq {k : κ} {ξ : OnePoint ℝ}
     (hk : faceStart (L k) K = .inr ξ) (g : ι → PSL(2, ℝ)) {A : ι → ℝ} (hA : ∀ i, 0 < A i)
     (hb : Bornology.IsBounded (K \ ⋃ i, {z : ℍ | A i < (g i • z).im})) :
@@ -874,7 +886,7 @@ private theorem exists_smul_eq_infty_of_faceStart_eq {k : κ} {ξ : OnePoint ℝ
   exact ⟨i, by rwa [mul_smul, hξ] at hi⟩
 
 /-- Following the faces from ends to starts, one cycle of lines gives a convex polygon whose
-carrier is `K` and whose sides are faces. Its ideal vertices are centres of the horodiscs. -/
+carrier is {lean}`K` and whose sides are faces. Its ideal vertices are centres of the horodiscs. -/
 private theorem exists_convexPolygon_of_faces [Nonempty κ] (g : ι → PSL(2, ℝ))
     {A : ι → ℝ} (hA : ∀ i, 0 < A i)
     (hb : Bornology.IsBounded (K \ ⋃ i, {z : ℍ | A i < (g i • z).im})) :
@@ -935,14 +947,14 @@ end Faces
 
 /-! ### The polygon -/
 
-/-- **A finite intersection of closed half-planes with a bounded cusp truncation is a convex
-polygon.** Let `K` be the intersection of the closed left half-planes of the geodesic lines
-`L k`, `k ∈ t`, for a finite set `t`, and suppose that `K` has nonempty interior. Suppose that
-removing from `K` finitely many open horodiscs `{z | A i < Im (g i • z)}` with `A i > 0`, centred
-at the ideal points carried to `∞` by `g i`, leaves a bounded set. Then `K` is the carrier of a
-convex polygon, possibly with ideal vertices. Each side of the polygon is the face `K ∩ L k` of
-`K` along the line of some `k ∈ t`, and the polygon lies to the left of that line. Each ideal vertex
-is the centre of one of the horodiscs. -/
+/-- *A finite intersection of closed half-planes with a bounded cusp truncation is a convex
+polygon.* Let $`K` be the intersection of the closed left half-planes of the geodesic lines $`L(k)`,
+$`k \in t`, for a finite set {lean}`t`, and suppose that $`K` has nonempty interior. Suppose that
+removing from $`K` finitely many open horodiscs $`\{z \mid A(i) < \operatorname{Im}(g(i) \cdot z)\}`
+with $`A(i) > 0`, centred at the ideal points carried to $`\infty` by $`g(i)`, leaves a bounded set.
+Then $`K` is the carrier of a convex polygon, possibly with ideal vertices. Each side of the polygon
+is the face $`K \cap L k` of $`K` along the line of some $`k \in t`, and the polygon lies to the
+left of that line. Each ideal vertex is the centre of one of the horodiscs. -/
 theorem exists_convexPolygon_carrier_eq_iInter_closure_leftHalfPlane {ι ι' : Type*} [Finite ι']
     (t : Finset ι) (L : ι → PSL(2, ℝ))
     (hint : (interior (⋂ k ∈ t, closure (leftHalfPlane (L k)))).Nonempty)
@@ -981,11 +993,11 @@ theorem exists_convexPolygon_carrier_eq_iInter_closure_leftHalfPlane {ι ι' : T
   obtain ⟨k, h₁, h₂⟩ := hPs i
   exact ⟨k, hst k.property, h₁, h₂⟩
 
-/-- **A bounded intersection of finitely many closed half-planes is a compact convex polygon.**
-Let `K` be the intersection of the closed left half-planes of the geodesic lines `L k`, `k ∈ t`,
-for a finite set `t`. If `K` is bounded with nonempty interior, it is the carrier of a compact
-convex polygon. Each side of the polygon is the face `K ∩ L k` of `K` along the line of some
-`k ∈ t`, and the polygon lies to the left of that line. -/
+/-- *A bounded intersection of finitely many closed half-planes is a compact convex polygon.* Let
+$`K` be the intersection of the closed left half-planes of the geodesic lines $`L(k)`, $`k \in t`,
+for a finite set {lean}`t`. If $`K` is bounded with nonempty interior, it is the carrier of a
+compact convex polygon. Each side of the polygon is the face $`K \cap L k` of $`K` along the line of
+some $`k \in t`, and the polygon lies to the left of that line. -/
 theorem exists_compactConvexPolygon_carrier_eq_iInter_closure_leftHalfPlane {ι : Type*}
     (t : Finset ι) (L : ι → PSL(2, ℝ))
     (hint : (interior (⋂ k ∈ t, closure (leftHalfPlane (L k)))).Nonempty)

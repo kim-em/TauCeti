@@ -7,69 +7,78 @@ module
 
 public import TauCeti.Analysis.Complex.UnitDisc.RotatingLine.Boundary
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adjoint problem on the disc with boundary values on a rotating line
 
-Fix an integer `k` and consider the Cauchy–Riemann operator `∂/∂(conj z)` on the closed unit disc
-with boundary values on the rotating line `w ^ (k / 2) ℝ`, whose kernel is
-`TauCeti.unitDiscCauchyRiemannKernel k`. By the duality of McDuff–Salamon (C.1.3), its cokernel is
-the space of adjoint solutions: `(0,1)`-forms `η = conj g d(conj z)` with `g` holomorphic on the
-open disc, continuous up to the boundary, and with `η(∂_θ)` on the same line `w ^ (k / 2) ℝ`
-along the unit circle. Since `d(conj z)(∂_θ) = -I conj w` at `w = e^{iθ}`, the adjoint boundary
-condition reads
+Fix an integer $`k` and consider the Cauchy–Riemann operator
+$`\partial/\partial(\operatorname{conj}(z))` on the closed unit disc with boundary values on the
+rotating line $`w^{k / 2} \mathbb{R}`, whose kernel is
+{forward_lean}`TauCeti.unitDiscCauchyRiemannKernel k`. By the duality of McDuff–Salamon (C.1.3), its
+cokernel is the space of adjoint solutions: $`(0,1)`-forms
+$`\eta = \operatorname{conj}(g) \, d(\operatorname{conj}(z))` with $`g` holomorphic on the open
+disc, continuous up to the boundary, and with $`\eta(\partial_\theta)` on the same line
+$`w^{k / 2} \mathbb{R}` along the unit circle. Since
+$`d(\operatorname{conj}(z))(\partial_\theta) = -I \operatorname{conj}(w)` at $`w = e^{i\theta}`, the
+adjoint boundary condition reads
 
-`v = w ^ k * conj v` for `v = -I * conj w * conj (g w)`, `‖w‖ = 1`.
+$`v = w^k \cdot \operatorname{conj}(v)` for
+$`v = -I \cdot \operatorname{conj}(w) \cdot \operatorname{conj}(g(w))`, $`\|w\| = 1`.
 
-The pointwise computation `TauCeti.adjoint_boundary_iff` shows that this holds exactly when
-`I * g w` lies on the line `w ^ ((-k - 2) / 2) ℝ`. So `g` is an adjoint solution for the index
-`k` exactly when `I • g` is a solution of the original problem for the index `-k - 2`
-(`TauCeti.mem_unitDiscAdjointKernel_iff_smul_mem`), and the adjoint kernel has real dimension
-`max (-1 - k) 0` (`TauCeti.finrank_unitDiscAdjointKernel`). Combined with the kernel dimension
-`max (k + 1) 0`, the dimension of the kernel minus the dimension of the adjoint kernel is `k + 1`
-for every `k` (`TauCeti.finrank_unitDiscCauchyRiemannKernel_sub_finrank_unitDiscAdjointKernel`).
-Under the duality identifying the adjoint kernel with the cokernel, this is the Fredholm index
-`χ(D) + μ` for the disc with a boundary loop of Maslov index `k`. For `k ≥ -1` the adjoint kernel
-vanishes (`TauCeti.unitDiscAdjointKernel_eq_bot`).
+The pointwise computation {forward}`TauCeti.adjoint_boundary_iff` shows that this holds exactly when
+$`I \cdot g(w)` lies on the line $`w^{(-k - 2) / 2} \mathbb{R}`. So $`g` is an adjoint solution for
+the index $`k` exactly when $`I \cdot g` is a solution of the original problem for the index
+$`-k - 2` ({forward}`TauCeti.mem_unitDiscAdjointKernel_iff_smul_mem`), and the adjoint kernel has
+real dimension {forward_lean}`max (-1 - k) 0` ({forward}`TauCeti.finrank_unitDiscAdjointKernel`).
+Combined with the kernel dimension {forward_lean}`max (k + 1) 0`, the dimension of the kernel minus
+the dimension of the adjoint kernel is $`k + 1` for every $`k`
+({forward}`TauCeti.finrank_unitDiscCauchyRiemannKernel_sub_finrank_unitDiscAdjointKernel`). Under
+the duality identifying the adjoint kernel with the cokernel, this is the Fredholm index
+$`\chi(D) + \mu` for the disc with a boundary loop of Maslov index $`k`. For $`k \ge -1` the adjoint
+kernel vanishes ({forward}`TauCeti.unitDiscAdjointKernel_eq_bot`).
 
 The identification of the adjoint kernel with the cokernel of the Sobolev realization of the
 Cauchy–Riemann operator needs the bordered Fredholm theory and is not treated here.
 
 ## Main definitions
 
-* `TauCeti.unitDiscAdjointKernel k`: the real subspace of functions `g` on the closed unit disc
-  that are restrictions of functions holomorphic on the open disc and continuous on its closure,
-  satisfying the adjoint boundary condition on the unit circle.
+* {forward_lean}`TauCeti.unitDiscAdjointKernel k`: the real subspace of functions $`g` on the closed
+  unit disc that are restrictions of functions holomorphic on the open disc and continuous on its
+  closure, satisfying the adjoint boundary condition on the unit circle.
 
 ## Main results
 
-* `TauCeti.adjoint_boundary_iff`: the adjoint boundary condition at a point of the unit circle is
-  the boundary condition of index `-k - 2` for `I` times the value.
-* `TauCeti.adjoint_boundary_iff_forall_re_mul_eq_zero`: at a point `w` of the unit circle, `c`
-  satisfies the adjoint boundary condition exactly when `Re (w c v) = 0` for every `v` on the line
-  `v = w ^ k conj v`; `TauCeti.re_mul_mul_eq_zero_of_adjoint_boundary` is the forward direction,
-  which holds at any `w`. This is the condition that makes the boundary term of Green's formula
-  vanish in the duality of `TauCeti/Analysis/Complex/UnitDisc/Duality.lean`.
-* `TauCeti.mem_unitDiscAdjointKernel_iff`: membership in the adjoint kernel, unfolded.
-* `TauCeti.mem_unitDiscAdjointKernel_iff_smul_mem`: `g` is an adjoint solution for the index `k`
-  if and only if `I • g ∈ unitDiscCauchyRiemannKernel (-k - 2)`.
-* `TauCeti.exists_domRestrict_neg_I_mul_eval_eq_of_mem_unitDiscAdjointKernel`: every adjoint
-  solution is `-I` times a polynomial.
-* `TauCeti.finrank_unitDiscAdjointKernel`: the adjoint kernel has real dimension
-  `(-k - 1).toNat`.
-* `TauCeti.finrank_unitDiscCauchyRiemannKernel_sub_finrank_unitDiscAdjointKernel`: the
-  dimension identity `dim ker - dim (adjoint ker) = k + 1`, which is the index formula once the
-  adjoint kernel is identified with the cokernel.
+* {forward}`TauCeti.adjoint_boundary_iff`: the adjoint boundary condition at a point of the unit
+  circle is the boundary condition of index $`-k - 2` for $`I` times the value.
+* {forward}`TauCeti.adjoint_boundary_iff_forall_re_mul_eq_zero`: at a point $`w` of the unit circle,
+  $`c` satisfies the adjoint boundary condition exactly when $`\operatorname{Re}(w(c, v)) = 0` for
+  every $`v` on the line $`v = w^k \operatorname{conj}(v)`;
+  {forward}`TauCeti.re_mul_mul_eq_zero_of_adjoint_boundary` is the forward direction, which holds at
+  any $`w`. This is the condition that makes the boundary term of Green's formula vanish in the
+  duality of {module -checked}`TauCeti.Analysis.Complex.UnitDisc.Duality`.
+* {forward}`TauCeti.mem_unitDiscAdjointKernel_iff`: membership in the adjoint kernel, unfolded.
+* {forward}`TauCeti.mem_unitDiscAdjointKernel_iff_smul_mem`: $`g` is an adjoint solution for the
+  index $`k` if and only if $`I \cdot g \in \operatorname{unitDiscCauchyRiemannKernel}(-k - 2)`.
+* {forward}`TauCeti.exists_domRestrict_neg_I_mul_eval_eq_of_mem_unitDiscAdjointKernel`: every
+  adjoint solution is $`-I` times a polynomial.
+* {forward}`TauCeti.finrank_unitDiscAdjointKernel`: the adjoint kernel has real dimension
+  {forward_lean}`(-k - 1).toNat`.
+* {forward}`TauCeti.finrank_unitDiscCauchyRiemannKernel_sub_finrank_unitDiscAdjointKernel`: the
+  dimension identity $`\dim \ker - \dim(\text{adjoint } \ker) = k + 1`, which is the index formula
+  once the adjoint kernel is identified with the cokernel.
 
 ## Checks
 
-* `TauCeti.unitDiscAdjointKernel_neg_two`: for `k = -2` the adjoint solutions are the real
-  multiples of the constant `-I`.
+* {forward}`TauCeti.unitDiscAdjointKernel_neg_two`: for $`k = -2` the adjoint solutions are the real
+  multiples of the constant $`-I`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix C (the duality (C.1.3) and Theorem C.1.10).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix C (the duality (C.1.3) and Theorem C.1.10).
 -/
 
 public section
@@ -81,9 +90,11 @@ open scoped ComplexConjugate
 
 variable {k : ℤ}
 
-/-- **The adjoint boundary condition.** At a point `w` of the unit circle, the value
-`v = -I * conj w * conj c` of the form `conj c d(conj z)` on `∂_θ` lies on the line
-`w ^ (k / 2) ℝ` exactly when `I * c` lies on the line `w ^ ((-k - 2) / 2) ℝ`. -/
+/-- *The adjoint boundary condition.* At a point {lean}`w` of the unit circle, the value
+{forward_lean}`v = -I * conj w * conj c` of the form
+$`\operatorname{conj}(c) \, d(\operatorname{conj}(z))` on $`\partial_\theta` lies on the line
+$`w^{k / 2} \mathbb{R}` exactly when $`I \cdot c` lies on the line $`w^{(-k - 2) / 2} \mathbb{R}`.
+-/
 theorem adjoint_boundary_iff {w : ℂ} (hw : ‖w‖ = 1) (c : ℂ) :
     -I * conj w * conj c = w ^ k * conj (-I * conj w * conj c) ↔
       I * c = w ^ (-k - 2) * conj (I * c) := by
@@ -103,7 +114,7 @@ theorem adjoint_boundary_iff {w : ℂ} (hw : ‖w‖ = 1) (c : ℂ) :
       I * conj c * w ^ k * w ^ (-k - 2) * w * e₁
 
 /-- The angular adjoint equation preserves the real coefficient when expressed
-in the half-twist line of index `-k-2`. -/
+in the half-twist line of index $`-k-2`. -/
 theorem adjoint_halfTwist_boundary_iff {w : ℂ} (hw : ‖w‖ = 1) (k : ℤ) (c : ℂ) (r : ℝ) :
     -I * conj w * conj c = w ^ ((k : ℂ) / 2) * (r : ℂ) ↔
       I * c = w ^ (((-k - 2 : ℤ) : ℂ) / 2) * (r : ℂ) := by
@@ -116,7 +127,7 @@ theorem adjoint_halfTwist_boundary_iff {w : ℂ} (hw : ‖w‖ = 1) (k : ℤ) (c
   simp only [map_mul, map_neg, conj_I, _root_.neg_neg, conj_conj, conj_ofReal, hcancel]
   rw [cpow_neg_sub_two_div_two_eq_inv_mul_conj_cpow hw, mul_assoc]
 
-/-- The adjoint boundary condition, solved for `conj w * conj c`. -/
+/-- The adjoint boundary condition, solved for {lean}`conj w * conj c`. -/
 private theorem adjoint_boundary_iff' {w : ℂ} (c : ℂ) :
     -I * conj w * conj c = w ^ k * conj (-I * conj w * conj c) ↔
       conj w * conj c = -(w ^ k * w * c) := by
@@ -127,8 +138,9 @@ private theorem adjoint_boundary_iff' {w : ℂ} (c : ℂ) :
   · intro h
     linear_combination (-I) * h
 
-/-- **The boundary term vanishes.** If `c` satisfies the adjoint boundary condition of index `k`
-at `w` and `v` lies on the line `v = w ^ k * conj v`, then `w c v` is purely imaginary. -/
+/-- *The boundary term vanishes.* If {lean}`c` satisfies the adjoint boundary condition of index
+{lean}`k` at {lean}`w` and {lean}`v` lies on the line {lean}`v = w ^ k * conj v`, then
+{lean}`w * c * v` is purely imaginary. -/
 theorem re_mul_mul_eq_zero_of_adjoint_boundary {w c v : ℂ}
     (hc : -I * conj w * conj c = w ^ k * conj (-I * conj w * conj c))
     (hv : v = w ^ k * conj v) : (w * c * v).re = 0 := by
@@ -139,11 +151,13 @@ theorem re_mul_mul_eq_zero_of_adjoint_boundary {w c v : ℂ}
   rw [add_conj, ofReal_eq_zero] at h
   linarith
 
-/-- **The dual boundary condition is forced.** At a point `w` of the unit circle, `c` satisfies
-the adjoint boundary condition of index `k` exactly when `Re (w c v) = 0` for every `v` on the line
-`v = w ^ k * conj v`. So the adjoint condition of `TauCeti.unitDiscAdjointKernel` is the boundary
-condition that makes the boundary term of Green's formula vanish for every admissible `ξ`; this
-is the disc analogue of the half-plane condition `η(∂_s) ∈ ℝⁿ`. -/
+/-- *The dual boundary condition is forced.* At a point {lean}`w` of the unit circle, {lean}`c`
+satisfies the adjoint boundary condition of index {lean}`k` exactly when
+$`\operatorname{Re}(w(c, v)) = 0` for every $`v` on the line
+$`v = w^k \cdot \operatorname{conj}(v)`. So the adjoint condition of
+{forward}`TauCeti.unitDiscAdjointKernel` is the boundary condition that makes the boundary term of
+Green's formula vanish for every admissible $`\xi`; this is the disc analogue of the half-plane
+condition $`\eta(\partial_s) \in \mathbb{R}^n`. -/
 theorem adjoint_boundary_iff_forall_re_mul_eq_zero {w : ℂ} (hw : ‖w‖ = 1) (c : ℂ) :
     -I * conj w * conj c = w ^ k * conj (-I * conj w * conj c) ↔
       ∀ v, v = w ^ k * conj v → (w * c * v).re = 0 := by
@@ -166,32 +180,33 @@ theorem adjoint_boundary_iff_forall_re_mul_eq_zero {w : ℂ} (hw : ‖w‖ = 1) 
   simp only [hD, map_mul] at hD0
   linear_combination hD0
 
-/-- Multiplication by `I`, as a real-linear automorphism of the functions on the closed disc. -/
+/-- Multiplication by {name}`I`, as a real-linear automorphism of the functions on the closed disc.
+-/
 private noncomputable def mulI : (closedBall (0 : ℂ) 1 → ℂ) ≃ₗ[ℝ] (closedBall (0 : ℂ) 1 → ℂ) :=
   (LinearEquiv.smulOfNeZero ℂ _ I I_ne_zero).restrictScalars ℝ
 
 private theorem mulI_apply (g : closedBall (0 : ℂ) 1 → ℂ) : mulI g = I • g := rfl
 
-/-- The kernel of the adjoint problem on the closed unit disc for the boundary condition of
-Maslov index `k`: the functions `g` on the closed unit disc that are restrictions of functions
-`u` holomorphic on the open disc and continuous on its closure with
-`-I * conj w * conj (u w) = w ^ k * conj (-I * conj w * conj (u w))` for `‖w‖ = 1`
-(`TauCeti.mem_unitDiscAdjointKernel_iff`). It is defined as the preimage of
-`TauCeti.unitDiscCauchyRiemannKernel (-k - 2)` under multiplication by `I`, which is the content
-of `TauCeti.adjoint_boundary_iff`. -/
+/-- The kernel of the adjoint problem on the closed unit disc for the boundary condition of Maslov
+index {lean}`k`: the functions $`g` on the closed unit disc that are restrictions of functions $`u`
+holomorphic on the open disc and continuous on its closure with
+$`-I \cdot \operatorname{conj}(w) \cdot \operatorname{conj}(u(w)) = w^k \cdot \operatorname{conj}(-I \cdot \operatorname{conj}(w) \cdot \operatorname{conj}(u(w)))`
+for $`\|w\| = 1` ({forward}`TauCeti.mem_unitDiscAdjointKernel_iff`). It is defined as the preimage
+of {lean}`TauCeti.unitDiscCauchyRiemannKernel (-k - 2)` under multiplication by {name}`I`, which is
+the content of {name}`TauCeti.adjoint_boundary_iff`. -/
 noncomputable def unitDiscAdjointKernel (k : ℤ) : Submodule ℝ (closedBall (0 : ℂ) 1 → ℂ) :=
   (unitDiscCauchyRiemannKernel (-k - 2)).map (mulI.symm : _ →ₗ[ℝ] _)
 
 variable {g : closedBall (0 : ℂ) 1 → ℂ}
 
-/-- A function `g` is an adjoint solution for the index `k` exactly when `I • g` is a solution of
-the original problem for the index `-k - 2`. -/
+/-- A function {lean}`g` is an adjoint solution for the index {lean}`k` exactly when $`I \cdot g` is
+a solution of the original problem for the index $`-k - 2`. -/
 theorem mem_unitDiscAdjointKernel_iff_smul_mem :
     g ∈ unitDiscAdjointKernel k ↔ I • g ∈ unitDiscCauchyRiemannKernel (-k - 2) := by
   rw [unitDiscAdjointKernel, Submodule.mem_map_equiv, LinearEquiv.symm_symm, mulI_apply]
 
-/-- Membership in the adjoint kernel: `g` is the restriction of a function holomorphic on the open
-disc and continuous on its closure that satisfies the adjoint boundary condition. -/
+/-- Membership in the adjoint kernel: {lean}`g` is the restriction of a function holomorphic on the
+open disc and continuous on its closure that satisfies the adjoint boundary condition. -/
 @[simp]
 theorem mem_unitDiscAdjointKernel_iff :
     g ∈ unitDiscAdjointKernel k ↔ ∃ u : ℂ → ℂ, DiffContOnCl ℂ u (ball 0 1) ∧
@@ -214,8 +229,8 @@ theorem mem_unitDiscAdjointKernel_iff :
     refine ⟨fun z => I * u z, hu.const_smul I, fun w hw => ?_, rfl⟩
     exact (adjoint_boundary_iff (by simpa using hw) (u w)).mp (hb w hw)
 
-/-- **Adjoint solutions are polynomial.** Every adjoint solution is the restriction to the closed
-unit disc of `-I` times a polynomial. -/
+/-- *Adjoint solutions are polynomial.* Every adjoint solution is the restriction to the closed
+unit disc of $`-I` times a polynomial. -/
 theorem exists_domRestrict_neg_I_mul_eval_eq_of_mem_unitDiscAdjointKernel
     (hg : g ∈ unitDiscAdjointKernel k) :
     ∃ p : Polynomial ℂ, (closedBall (0 : ℂ) 1).domRestrict (fun z ↦ -I * p.eval z) = g := by
@@ -226,7 +241,7 @@ theorem exists_domRestrict_neg_I_mul_eval_eq_of_mem_unitDiscAdjointKernel
   simp only [Pi.smul_apply, smul_eq_mul] at this
   simp only [Set.domRestrict_apply, this, ← mul_assoc, neg_mul, I_mul_I, neg_neg, one_mul]
 
-/-- For `k ≥ -1` the adjoint problem has only the zero solution. -/
+/-- For $`k \ge -1` the adjoint problem has only the zero solution. -/
 theorem unitDiscAdjointKernel_eq_bot (hk : -1 ≤ k) : unitDiscAdjointKernel k = ⊥ := by
   rw [unitDiscAdjointKernel, unitDiscCauchyRiemannKernel_eq_bot (by omega), Submodule.map_bot]
 
@@ -236,17 +251,17 @@ instance finiteDimensional_unitDiscAdjointKernel (k : ℤ) :
   rw [unitDiscAdjointKernel]
   infer_instance
 
-/-- **The dimension of the adjoint kernel.** The adjoint problem for the index `k` has real
-dimension `-1 - k` when `k ≤ -1`, and `0` when `k ≥ -1`. -/
+/-- *The dimension of the adjoint kernel.* The adjoint problem for the index {lean}`k` has real
+dimension $`-1 - k` when $`k \le -1`, and $`0` when $`k \ge -1`. -/
 theorem finrank_unitDiscAdjointKernel (k : ℤ) :
     finrank ℝ (unitDiscAdjointKernel k) = (-k - 1).toNat := by
   rw [unitDiscAdjointKernel, LinearEquiv.finrank_map_eq, finrank_unitDiscCauchyRiemannKernel]
   congr 1
   ring
 
-/-- **Check: the adjoint solutions for `k = -2`.** For the boundary condition of index `-2` the
-adjoint problem is the problem of index `0` for `I g`, whose solutions are the real constants, so
-the adjoint solutions are the real multiples of the constant `-I`. -/
+/-- *Check: the adjoint solutions for $`k = -2`.* For the boundary condition of index $`-2` the
+adjoint problem is the problem of index $`0` for $`I g`, whose solutions are the real constants, so
+the adjoint solutions are the real multiples of the constant $`-I`. -/
 theorem unitDiscAdjointKernel_neg_two :
     unitDiscAdjointKernel (-2) = ℝ ∙ (fun _ : closedBall (0 : ℂ) 1 ↦ -I) := by
   have hmem : (fun _ : closedBall (0 : ℂ) 1 ↦ -I) ∈ unitDiscAdjointKernel (-2) := by
@@ -266,9 +281,9 @@ theorem unitDiscAdjointKernel_neg_two :
   rw [finrank_span_singleton hne, finrank_unitDiscAdjointKernel]
   rfl
 
-/-- **Kernel minus adjoint kernel on the disc.** For the boundary condition of Maslov index `k`,
-the dimension of the kernel minus the dimension of the adjoint kernel is `k + 1 = χ(D) + k`, for
-every integer `k`. Under the duality identifying the adjoint kernel with the cokernel (not
+/-- *Kernel minus adjoint kernel on the disc.* For the boundary condition of Maslov index {lean}`k`,
+the dimension of the kernel minus the dimension of the adjoint kernel is $`k + 1 = \chi(D) + k`, for
+every integer {lean}`k`. Under the duality identifying the adjoint kernel with the cokernel (not
 formalized here), this is the Fredholm index of the Cauchy–Riemann operator. -/
 theorem finrank_unitDiscCauchyRiemannKernel_sub_finrank_unitDiscAdjointKernel (k : ℤ) :
     (finrank ℝ (unitDiscCauchyRiemannKernel k) : ℤ) - finrank ℝ (unitDiscAdjointKernel k) =

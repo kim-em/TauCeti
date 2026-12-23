@@ -8,18 +8,20 @@ module
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Isometry.Quotient
 public import TauCeti.Topology.MetricSpace.Orbit.Normalizer
 
+set_option doc.verso true
+
 /-!
 # Normalizers and isometries of hyperbolic quotients
 
-For a discrete torsion-free subgroup `Γ ≤ PGL(2, ℝ)`, the normalizer quotient
-`N(Γ) / Γ` is the full isometry group of the hyperbolic orbit space `ℍ / Γ`.
-A normalizer representative acts by `[z] ↦ [n • z]`. Orientation-reversing
-projective transformations are included, without compactness assumptions.
+For a discrete torsion-free subgroup $`\Gamma \le \operatorname{PGL}(2, \mathbb{R})`, the normalizer
+quotient $`N(\Gamma) / \Gamma` is the full isometry group of the hyperbolic orbit space
+$`\mathbb{H} / \Gamma`. A normalizer representative acts by $`[z] \mapsto [n \cdot z]`.
+Orientation-reversing projective transformations are included, without compactness assumptions.
 
-The identification uses `IsometryEquiv.exists_pgl_lift`: existence of a projective
-lift gives surjectivity, and its uniqueness up to left multiplication by `Γ`
+The identification uses {name}`IsometryEquiv.exists_pgl_lift`: existence of a projective
+lift gives surjectivity, and its uniqueness up to left multiplication by $`\Gamma`
 gives injectivity. The metric descent is supplied by
-`Subgroup.normalizerQuotientOrbitRelQuotientIsometryHom`.
+{name}`Subgroup.normalizerQuotientOrbitRelQuotientIsometryHom`.
 -/
 
 public section
@@ -58,7 +60,8 @@ def normalizerQuotientEquivOrbitRelQuotientIsometryEquiv :
           DFunLike.congr_fun hq (Quotient.mk'' z))
       exact ⟨d, d.property, hd.symm⟩
 
-/-- The normalizer-quotient identification sends `[n]` to the isometry `[z] ↦ [n • z]`. -/
+/-- The normalizer-quotient identification sends $`[n]` to the isometry $`[z] \mapsto [n \cdot z]`.
+-/
 @[simp]
 theorem normalizerQuotientEquivOrbitRelQuotientIsometryEquiv_mk_apply
     (n : normalizer (Γ : Set PGL(2, ℝ))) (z : ℍ) :

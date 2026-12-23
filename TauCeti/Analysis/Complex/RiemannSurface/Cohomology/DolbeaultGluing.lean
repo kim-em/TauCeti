@@ -17,41 +17,48 @@ import TauCeti.Geometry.Manifold.Complex.Analytic
 import TauCeti.Geometry.Manifold.ContMDiff.RestrictScalars
 import TauCeti.Geometry.Manifold.ModelWithCorners.RestrictScalars.Basic
 import TauCeti.Geometry.Manifold.PartitionOfUnity.CechSplitting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth data with holomorphic differences on a chart disc of a Riemann surface
 
-Let `X` be a Riemann surface, and let `g k` be smooth functions on open sets `V k ⊆ X` whose
-pairwise differences are holomorphic. On the preimage `B` of a disc under a holomorphic chart of
-`X` (any member of the maximal atlas), covered by the `V k`, there
-is one smooth `f` with every `f - g k` holomorphic on `B ∩ V k`. In the chart this is
-`IsOpen.exists_contDiffOn_differentiableOn_sub` on the disc, the Dolbeault lemma applied to the
-glued conjugate Wirtinger derivatives.
+Let $`X` be a Riemann surface, and let $`g k` be smooth functions on open sets $`V k \subseteq X`
+whose pairwise differences are holomorphic. On the preimage $`B` of a disc under a holomorphic chart
+of $`X` (any member of the maximal atlas), covered by the $`V k`, there is one smooth $`f` with
+every $`f - g k` holomorphic on $`B \cap V k`. In the chart this is
+{name}`IsOpen.exists_contDiffOn_differentiableOn_sub` on the disc, the Dolbeault lemma applied to
+the glued conjugate Wirtinger derivatives.
 
-Applied on each disc of a cover, this gives Forster, *Lectures on Riemann Surfaces*, 14.7: let
-`V i ⊆ U i` be open, the `V i` covering `X` and each `U i` a chart disc. Cocycles are taken in the
-frames of a line bundle, with holomorphic overlap scalars `ψ i j` satisfying `ψ i i = 1` and
-`ψ i j * ψ j k = ψ i k`; the structure sheaf is `ψ = 1`. A holomorphic Čech `1`-cocycle `ξ` on
-the `V i`, `ξ i j + ψ i j • ξ j k = ξ i k`, splits smoothly, `ξ i j = ψ i j • g j - g i` (a
-partition of unity); the lemma above on `U i`, applied to the `ψ i k • g k`, gives `f i` with
-`f i - ψ i k • g k` holomorphic, and then `ζ i j = ψ i j • f j - f i` is a holomorphic cocycle on
-the `U i` with `ζ = ξ + δη` on the `V i`, where `η i = f i - g i`. When `closure (V i)` is compact
-in `U i` and the `ξ i k` are bounded, `η i` is bounded on `V i`, with no bound on `ψ`: this is the
-estimate that lets the lifting be used on spaces of bounded or square-integrable cochains, such as
-the Bergman cochains of `TauCeti.RiemannSurface.ChartBergman`, in the proof that `H¹` of the
-structure sheaf of a compact Riemann surface is finite dimensional (Forster §14.9).
+Applied on each disc of a cover, this gives Forster, _Lectures on Riemann Surfaces_, 14.7: let
+$`V i \subseteq U i` be open, the $`V i` covering $`X` and each $`U i` a chart disc. Cocycles are
+taken in the frames of a line bundle, with holomorphic overlap scalars $`\psi i j` satisfying
+$`\psi i i = 1` and $`\psi(i, j) \cdot \psi(j, k) = \psi(i, k)`; the structure sheaf is $`\psi = 1`.
+A holomorphic Čech $`1`-cocycle $`\xi` on the $`V i`, $`\xi i j + \psi i j \cdot \xi j k = \xi i k`,
+splits smoothly, $`\xi i j = \psi i j \cdot g j - g i` (a partition of unity); the lemma above on
+$`U i`, applied to the $`\psi i k \cdot g k`, gives $`f i` with $`f i - \psi i k \cdot g k`
+holomorphic, and then $`\zeta i j = \psi i j \cdot f j - f i` is a holomorphic cocycle on the $`U i`
+with $`\zeta = \xi + \delta\eta` on the $`V i`, where $`\eta i = f i - g i`. When
+$`\operatorname{closure}(V(i))` is compact in $`U i` and the $`\xi i k` are bounded, $`\eta i` is
+bounded on $`V i`, with no bound on $`\psi`: this is the estimate that lets the lifting be used on
+spaces of bounded or square-integrable cochains, such as the Bergman cochains of the chart Bergman
+module, in the proof that $`H^1` of the structure sheaf of a compact Riemann surface is finite
+dimensional (Forster §14.9).
 
 ## Main results
 
-* `TauCeti.exists_contMDiffOn_mdifferentiableOn_sub_of_chart_eball`: the gluing on one chart disc.
-* `TauCeti.exists_mdifferentiableOn_cocycle_eq_add_smul_sub_of_chart_eball`: Forster §14.7 in the
-  frames of a line bundle, every holomorphic `1`-cocycle on the `V i` extends, up to a holomorphic
-  coboundary, to a holomorphic `1`-cocycle on the chart discs `U i`.
-* `TauCeti.exists_mdifferentiableOn_cocycle_eq_add_sub_of_chart_eball`: its case `ψ = 1`, for the
-  structure sheaf.
+* {forward}`TauCeti.exists_contMDiffOn_mdifferentiableOn_sub_of_chart_eball`: the gluing on one
+  chart disc.
+* {forward}`TauCeti.exists_mdifferentiableOn_cocycle_eq_add_smul_sub_of_chart_eball`: Forster §14.7
+  in the frames of a line bundle, every holomorphic $`1`-cocycle on the $`V i` extends, up to a
+  holomorphic coboundary, to a holomorphic $`1`-cocycle on the chart discs $`U i`.
+* {forward}`TauCeti.exists_mdifferentiableOn_cocycle_eq_add_sub_of_chart_eball`: its case
+  $`\psi = 1`, for the structure sheaf.
 
-Smoothness is for the underlying real manifold, modelled on `𝓘(ℝ, ℂ)` (see
-`IsManifold.restrictScalars_of_ne_zero`); holomorphy is for the model `𝓘(ℂ)`.
+Smoothness is for the underlying real manifold, modelled on $`\mathcal{I}(\mathbb{R}, \mathbb{C})`
+(see {name}`IsManifold.restrictScalars_of_ne_zero`); holomorphy is for the model
+$`\mathcal{I}(\mathbb{C})`.
 -/
 
 public section
@@ -64,11 +71,11 @@ namespace TauCeti
 variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X]
   {W : Type*} [NormedAddCommGroup W] [NormedSpace ℂ W] [CompleteSpace W]
 
-/-- **Smooth data with holomorphic differences glue on a chart disc.** Let `e` be a holomorphic
-chart of `X` whose target contains the disc `eball c R`, `R ≤ ∞`, and write
-`B = e.source ∩ e ⁻¹' eball c R` for its preimage in the chart source. If `g k` is smooth on the
-open set `V k`, the `g k - g l` are holomorphic on `V k ∩ V l`, and the `V k` cover `B`, then
-some `f`, smooth on `B`, has `f - g k` holomorphic on `B ∩ V k` for every `k`. -/
+/-- *Smooth data with holomorphic differences glue on a chart disc.* Let {lean}`e` be a holomorphic
+chart of {lean}`X` whose target contains the disc {lean}`eball c R`, $`R \le \infty`, and write $`B`
+= {lean}`e.source ∩ e ⁻¹' eball c R` for its preimage in the chart source. If $`g k` is smooth on
+the open set $`V k`, the $`g k - g l` are holomorphic on $`V k \cap V l`, and the $`V k` cover $`B`,
+then some $`f`, smooth on $`B`, has $`f - g k` holomorphic on $`B \cap V k` for every $`k`. -/
 theorem exists_contMDiffOn_mdifferentiableOn_sub_of_chart_eball {ι : Type*} {V : ι → Set X}
     {g : ι → X → W} {e : OpenPartialHomeomorph X ℂ} {c : ℂ} {R : ℝ≥0∞}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℂ) 1 X) (hV : ∀ k, IsOpen (V k))
@@ -105,16 +112,19 @@ theorem exists_contMDiffOn_mdifferentiableOn_sub_of_chart_eball {ι : Type*} {V 
     fun y hy ↦ ?_
   simp [e.left_inv hy.1.1]
 
-/-- **Holomorphic cocycles extend to larger chart discs up to a coboundary** (Forster §14.7), in
-the frames of a line bundle. Let `X` be a Hausdorff σ-compact Riemann surface,
-`U i = (e i).source ∩ e i ⁻¹' eball (c i) (R i)` the preimage of a disc `eball (c i) (R i)`,
-`R i ≤ ∞`, lying in the target of a holomorphic chart `e i`, and `V i ⊆ U i` open sets covering
-`X`. Let `ψ i j`, holomorphic on `U i ∩ U j`, be overlap scalars with `ψ i i = 1` on `V i` and
-`ψ i j * ψ j k = ψ i k` on `U i ∩ U j ∩ U k`. Every holomorphic Čech `1`-cocycle `ξ` on the `V i`
-for `ψ`, that is `ξ i j + ψ i j • ξ j k = ξ i k`, is `ζ i j - (ψ i j • η j - η i)` there, for a
-holomorphic `1`-cocycle `ζ` on the `U i` for `ψ` and holomorphic `η i` on `V i`. Moreover `η i`
-is bounded on `V i` when `closure (V i)` is compact and contained in `U i` and all `ξ i k` are
-bounded on `V i ∩ V k` by one constant; no bound on `ψ` is needed. -/
+/-- *Holomorphic cocycles extend to larger chart discs up to a coboundary* (Forster §14.7), in the
+frames of a line bundle. Let {lean}`X` be a Hausdorff σ-compact Riemann surface,
+{lean}`∀ i, U i = (e i).source ∩ e i ⁻¹' eball (c i) (R i)` the preimage of a disc
+$`\operatorname{eball}(c(i), R(i))`, $`R i \le \infty`, lying in the target of a holomorphic chart
+$`e i`, and $`V i \subseteq U i` open sets covering {lean}`X`. Let $`\psi i j`, holomorphic on
+$`U i \cap U j`, be overlap scalars with $`\psi i i = 1` on $`V i` and
+$`\psi(i, j) \cdot \psi(j, k) = \psi(i, k)` on $`U i \cap U j \cap U k`. Every holomorphic Čech
+$`1`-cocycle {lean}`ξ` on the $`V i` for {lean}`ψ`, that is
+$`\xi i j + \psi i j \cdot \xi j k = \xi i k`, is $`\zeta i j - (\psi i j \cdot \eta j - \eta i)`
+there, for a holomorphic $`1`-cocycle $`\zeta` on the $`U i` for {lean}`ψ` and holomorphic $`\eta i`
+on $`V i`. Moreover $`\eta i` is bounded on $`V i` when $`\operatorname{closure}(V(i))` is compact
+and contained in $`U i` and all $`\xi i k` are bounded on $`V i \cap V k` by one constant; no bound
+on {lean}`ψ` is needed. -/
 theorem exists_mdifferentiableOn_cocycle_eq_add_smul_sub_of_chart_eball [IsManifold 𝓘(ℂ) 1 X]
     [T2Space X] [SigmaCompactSpace X] {ι : Type*} {e : ι → OpenPartialHomeomorph X ℂ}
     {c : ι → ℂ} {R : ι → ℝ≥0∞} {U V : ι → Set X}
@@ -185,12 +195,13 @@ theorem exists_mdifferentiableOn_cocycle_eq_add_smul_sub_of_chart_eball [IsManif
     exact ⟨C' + C, fun y hy ↦ (norm_sub_le (f i y) (g i y)).trans
       (add_le_add (hC' y (subset_closure hy)) (hgC i C hC y hy))⟩
 
-/-- **Holomorphic cocycles extend to larger chart discs up to a coboundary** (Forster §14.7), for
-the structure sheaf: the case `ψ = 1` of
-`TauCeti.exists_mdifferentiableOn_cocycle_eq_add_smul_sub_of_chart_eball`. Every holomorphic Čech
-`1`-cocycle `ξ` on the `V i` is `ζ + δ(-η)` there, for a holomorphic `1`-cocycle `ζ` on the
-chart discs `U i` and holomorphic `η i` on `V i`, with `η i` bounded on `V i` when
-`closure (V i)` is a compact subset of `U i` and the `ξ i k` are bounded on `V i ∩ V k`. -/
+/-- *Holomorphic cocycles extend to larger chart discs up to a coboundary* (Forster §14.7), for the
+structure sheaf: the case $`\psi = 1` of
+{name}`TauCeti.exists_mdifferentiableOn_cocycle_eq_add_smul_sub_of_chart_eball`. Every holomorphic
+Čech $`1`-cocycle {lean}`ξ` on the $`V i` is $`\zeta + \delta(-\eta)` there, for a holomorphic
+$`1`-cocycle $`\zeta` on the chart discs $`U i` and holomorphic $`\eta i` on $`V i`, with $`\eta i`
+bounded on $`V i` when $`\operatorname{closure}(V(i))` is a compact subset of $`U i` and the
+$`\xi i k` are bounded on $`V i \cap V k`. -/
 theorem exists_mdifferentiableOn_cocycle_eq_add_sub_of_chart_eball [IsManifold 𝓘(ℂ) 1 X]
     [T2Space X] [SigmaCompactSpace X] {ι : Type*} {e : ι → OpenPartialHomeomorph X ℂ}
     {c : ι → ℂ} {R : ι → ℝ≥0∞} {U V : ι → Set X}

@@ -8,18 +8,20 @@ module
 public import TauCeti.Analysis.Complex.UpperHalfPlane.PeriodPair.Homothety
 public import TauCeti.LinearAlgebra.Matrix.FixedDetMatrices
 
+set_option doc.verso true
+
 /-!
 # Matrices of period-lattice multipliers and inclusions
 
-Multiplication by a nonzero multiplier of the period lattice of `τ` gives an integral matrix
-fixing `τ`. Its determinant is the squared norm of the multiplier, and its Möbius denominator
-at `τ` is the multiplier itself. A normalized sublattice of positive index `n` gives a matrix
-of determinant `n` carrying the ambient period to the sublattice period.
+Multiplication by a nonzero multiplier of the period lattice of $`\tau` gives an integral matrix
+fixing $`\tau`. Its determinant is the squared norm of the multiplier, and its Möbius denominator
+at $`\tau` is the multiplier itself. A normalized sublattice of positive index $`n` gives a matrix
+of determinant $`n` carrying the ambient period to the sublattice period.
 
 ## Provenance
 
-The multiplier matrix is the lattice construction in Xiangmiao Yin’s
-[prime-norm argument](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/Theorem11_1/Main.lean#L44-L77).
+The multiplier matrix is the lattice construction in Xiangmiao Yin’s [prime-norm
+argument](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/Theorem11_1/Main.lean#L44-L77).
 -/
 
 public section
@@ -29,8 +31,8 @@ open scoped MatrixGroups
 
 namespace UpperHalfPlane
 
-/-- A multiplier of nonzero norm `n` gives a determinant-`n` matrix fixing `τ`, with the
-multiplier itself as the Möbius denominator at `τ`. -/
+/-- A multiplier of nonzero norm {lean}`n` gives a determinant-{lean}`n` matrix fixing {lean}`τ`,
+with the multiplier itself as the Möbius denominator at {lean}`τ`. -/
 theorem exists_smul_eq_and_denom_eq_of_mem_leftOrder {τ : ℍ} {α : ℂ} {n : ℕ}
     (hn : n ≠ 0) (hα : α ∈ τ.periodPair.lattice.leftOrder) (hN : Complex.normSq α = n) :
     ∃ A : FixedDetMatrix (Fin 2) ℤ n, let g := toGLReal (Int.natCast_ne_zero.mpr hn) A

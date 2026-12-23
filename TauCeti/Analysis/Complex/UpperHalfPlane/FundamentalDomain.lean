@@ -8,32 +8,43 @@ module
 public import TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Action
 public import TauCeti.Analysis.Complex.UpperHalfPlane.MoebiusAction
 public import TauCeti.MeasureTheory.Group.FundamentalDomain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Fundamental domains for the two groups acting on `ℍ`
+# Fundamental domains for the two groups acting on $`\mathbb{H}`
 
-A congruence subgroup `Γ ≤ SL(2, ℤ)` reaches `ℍ` two ways: through its image in `PSL(2, ℤ)`, the
-group that acts faithfully and the one every fundamental-domain statement about `ℍ` is phrased
-for, and through `Γ.map (mapGL ℝ)` inside `GL(2, ℝ)`, the group a modular form is slashed by and
-the only one large enough to contain a Hecke double-coset representative. This file records when a
-fundamental domain for the first is one for the second.
+A congruence subgroup $`\Gamma \le \operatorname{SL}(2, \mathbb{Z})` reaches $`\mathbb{H}` two ways:
+through its image in $`\operatorname{PSL}(2, \mathbb{Z})`, the group that acts faithfully and the
+one every fundamental-domain statement about $`\mathbb{H}` is phrased for, and through the image of
+$`\Gamma` under {name}`Matrix.SpecialLinearGroup.mapGL` over $`\mathbb{R}` (via
+{name}`Subgroup.map`) inside $`\operatorname{GL}(2, \mathbb{R})`, the group a modular form is
+slashed by and the only one large enough to contain a Hecke double-coset representative. This file
+records when a fundamental domain for the first is one for the second.
 
-There is no coercion `PSL(2, ℤ) → GL(2, ℝ)` to read that along: opposite lifts `γ` and `-γ` of one
-class have distinct images under `mapGL ℝ`. What is true is that **each class acts as any of its
-lifts does** — `UpperHalfPlane.pslMk_smul` and `Matrix.SpecialLinearGroup.pslMk_smul_set`.
+There is no coercion $`\operatorname{PSL}(2, \mathbb{Z}) \to \operatorname{GL}(2, \mathbb{R})` to
+read that along: opposite lifts $`\gamma` and $`-\gamma` of one class have distinct images under
+$`\operatorname{mapGL}(\mathbb{R})`. What is true is that *each class acts as any of its lifts does*
+— {name}`UpperHalfPlane.pslMk_smul` and {name}`Matrix.SpecialLinearGroup.pslMk_smul_set`.
 
 ## Main results
 
-* `TauCeti.isFundamentalDomain_map_mapGL`: for `Γ ⊓ center = ⊥`, a fundamental domain for
-  the image of `Γ` in `PSL(2, ℤ)` is one for its image in `GL(2, ℝ)`.
+* {forward}`TauCeti.isFundamentalDomain_map_mapGL`: for
+  $`\Gamma \sqcap \operatorname{center} = \bot` (with {name}`Subgroup.center`), a fundamental domain
+  for the image of $`\Gamma` in $`\operatorname{PSL}(2, \mathbb{Z})` is one for its image in
+  $`\operatorname{GL}(2, \mathbb{R})`.
 
-The hypothesis is not a convenience. Without it the statement is false: if `-I ∈ Γ` then `-I` is a
-*non-identity* element of `Γ.map (mapGL ℝ)` acting *trivially* on `ℍ`, so `(-I) • S = S` and
-`MeasureTheory.IsFundamentalDomain` fails its a.e.-disjointness requirement for every `S` of
-positive measure. Passing to `PSL(2, ℤ)` is exactly what removes that element. `Γ ⊓ center = ⊥`
-holds for `Γ₁(N)` and `Γ(N)` at every level except `N = 1` and `N = 2`, the two where `-1 ≡ 1`
-(so level `0`, where the congruence is an equation in `ℤ`, is on the good side alongside `N ≥ 3`);
-`SL(2, ℤ)` is the case `N = 1`, and `Γ₀(N)` fails at every level.
+The hypothesis is not a convenience. Without it the statement is false: if $`-I \in \Gamma` then
+$`-I` is a _non-identity_ element of the image of $`\Gamma` under
+{name}`Matrix.SpecialLinearGroup.mapGL` acting _trivially_ on $`\mathbb{H}`, so
+$`(-I) \cdot S = S` and {name}`MeasureTheory.IsFundamentalDomain` fails its a.e.-disjointness
+requirement for every $`S` of positive measure. Passing to $`\operatorname{PSL}(2, \mathbb{Z})` is
+exactly what removes that element. $`\Gamma \sqcap \operatorname{center} = \bot` (with
+{name}`Subgroup.center`) holds for $`\Gamma_1(N)` and $`\Gamma(N)` at every level except $`N = 1`
+and $`N = 2`, the two where $`-1 \equiv 1` (so level $`0`, where the congruence is an equation in
+$`\mathbb{Z}`, is on the good side alongside $`N \ge 3`); $`\operatorname{SL}(2, \mathbb{Z})` is the
+case $`N = 1`, and $`\Gamma_0(N)` fails at every level.
 -/
 
 public section
@@ -44,12 +55,14 @@ open scoped MatrixGroups Pointwise
 
 namespace TauCeti
 
-/-- **A fundamental domain for the image of `Γ` in `PSL(2, ℤ)` is one for its image in
-`GL(2, ℝ)`**, provided `Γ` meets the centre of `SL(2, ℤ)` trivially.
+/-- *A fundamental domain for the image of {lean}`Γ` in $`\operatorname{PSL}(2, \mathbb{Z})` is one
+for its image in $`\operatorname{GL}(2, \mathbb{R})`*, provided {lean}`Γ` meets the centre of
+$`\operatorname{SL}(2, \mathbb{Z})` trivially.
 
-Without that hypothesis the statement is false: `-I ∈ Γ` would put a non-identity element of
-`Γ.map (mapGL ℝ)` acting trivially on `ℍ`, so `(-I) • S = S` and a.e.-disjointness fails for every
-`S` of positive measure. The module docstring says where each side of the statement is used. -/
+Without that hypothesis the statement is false: $`-I \in \Gamma` would put a non-identity element of
+{lean}`Γ.map (SpecialLinearGroup.mapGL ℝ)` acting trivially on $`\mathbb{H}`, so
+$`(-I) \cdot S = S` and a.e.-disjointness fails for every {name}`S` of positive measure. The module
+docstring says where each side of the statement is used. -/
 theorem isFundamentalDomain_map_mapGL {Γ : Subgroup SL(2, ℤ)} {μ : Measure ℍ}
     (hΓ : Γ ⊓ Subgroup.center SL(2, ℤ) = ⊥) {S : Set ℍ}
     (hS : IsFundamentalDomain (Γ.map (QuotientGroup.mk' (Subgroup.center SL(2, ℤ)))) S μ) :

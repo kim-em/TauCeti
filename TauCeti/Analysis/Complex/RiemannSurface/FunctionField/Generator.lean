@@ -9,27 +9,30 @@ public import TauCeti.Analysis.Complex.RiemannSurface.FunctionField.Degree
 public import TauCeti.FieldTheory.IntermediateField.Adjoin.PrimitiveElement
 import TauCeti.Analysis.Complex.RiemannSurface.FunctionField.Separation
 
+set_option doc.verso true
+
 /-!
 # A separating function generates the meromorphic function field
 
-Let `β : X → OnePoint ℂ` be a finite holomorphic map from a compact connected Riemann surface.
-A meromorphic function taking distinct finite values on an unbranched fibre generates `M(X)`
-over `ℂ(t)`, where the algebra structure is pullback along `β`. Its minimal-polynomial degree
-is `degree β`, and no element of `M(X)` has larger degree. The primitive element theorem in
-each two-generated subextension therefore shows that adjoining any further element adds
-nothing.
+Let $`\beta : X \to \operatorname{OnePoint}(\mathbb{C})` be a finite holomorphic map from a compact
+connected Riemann surface. A meromorphic function taking distinct finite values on an unbranched
+fibre generates $`M(X)` over $`\mathbb{C}(t)`, where the algebra structure is pullback along
+$`\beta`. Its minimal-polynomial degree is $`\operatorname{degree}(\beta)`, and no element of
+$`M(X)` has larger degree. The primitive element theorem in each two-generated subextension
+therefore shows that adjoining any further element adds nothing.
 
 Consequently, pairwise separation of the points of one unbranched fibre suffices for the
-field-degree identity `[M(X) : ℂ(t)] = degree β`. The point-separation hypothesis is explicit:
-this file does not establish the existence of pairwise separators on arbitrary compact surfaces.
+field-degree identity $`[M(X) : \mathbb{C}(t)] = \operatorname{degree}(\beta)`. The point-separation
+hypothesis is explicit: this file does not establish the existence of pairwise separators on
+arbitrary compact surfaces.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, §8,
-  Corollary 8.3, for the polynomial equation of degree `deg β` satisfied by each meromorphic
+* O. Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, §8,
+  Corollary 8.3, for the polynomial equation of degree $`\deg \beta` satisfied by each meromorphic
   function (the upper bound).
-* E. Girondo and G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins
-  d'Enfants*, Corollary 1.93, for the equality `[M(X) : ℂ(t)] = degree β`.
+* E. Girondo and G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins d'Enfants*,
+  Corollary 1.93, for the equality $`[M(X) : \mathbb{C}(t)] = \operatorname{degree}(\beta)`.
 -/
 
 public section
@@ -49,7 +52,7 @@ variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(
 include h
 
 /-- A meromorphic function taking distinct finite values on an unbranched fibre generates the
-meromorphic function field over the rational functions pulled back along `β`. -/
+meromorphic function field over the rational functions pulled back along {lean}`β`. -/
 theorem adjoin_simple_eq_top_of_injOn_fiber (f : MeromorphicFunction X)
     {y₀ : OnePoint ℂ} (hy₀ : y₀ ∉ β.branchValues)
     (hf : ∀ x ∈ β ⁻¹' {y₀}, f x ≠ ∞) (hinj : (β ⁻¹' {y₀}).InjOn f) :

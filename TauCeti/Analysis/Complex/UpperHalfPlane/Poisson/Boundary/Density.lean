@@ -8,19 +8,22 @@ module
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Poisson.Boundary.Function
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Poisson.Function
 import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded holomorphic functions continuous up to the boundary
 
-Let `G` be bounded and holomorphic on the open upper half-plane and continuous on the closed one,
-with `Im G ≥ 0` on the real axis. Then `Im G` is the Poisson integral of the measure `Im G(x) dx`.
-This identifies the measure of the Poisson representation of `Im G` when the boundary values are
-attained continuously.
+Let $`G` be bounded and holomorphic on the open upper half-plane and continuous on the closed one,
+with $`\operatorname{Im} G \ge 0` on the real axis. Then $`\operatorname{Im} G` is the Poisson
+integral of the measure $`\operatorname{Im} G(x)\,dx`. This identifies the measure of the Poisson
+representation of $`\operatorname{Im} G` when the boundary values are attained continuously.
 
 ## Main results
 
-* `TauCeti.im_eq_upperHalfPlanePoissonIntegral_withDensity_of_continuousOn`:
-  `Im G(z) = P[Im G(x) dx](z)` on the upper half-plane.
+* {forward}`TauCeti.im_eq_upperHalfPlanePoissonIntegral_withDensity_of_continuousOn`:
+  $`\operatorname{Im} G(z) = P[\operatorname{Im} G(x)\,dx](z)` on the upper half-plane.
 -/
 
 public section
@@ -32,9 +35,10 @@ namespace TauCeti
 
 variable {G : ℂ → ℂ} {S : ℝ}
 
-/-- **Poisson representation with continuous boundary values.** If `G` is bounded and holomorphic
-on the open upper half-plane and continuous on the closed one, with `Im G ≥ 0` on the real axis,
-then `Im G(z) = P[Im G(x) dx](z)` on the upper half-plane. -/
+/-- *Poisson representation with continuous boundary values.* If {lean}`G` is bounded and
+holomorphic on the open upper half-plane and continuous on the closed one, with
+$`\operatorname{Im} G \ge 0` on the real axis, then
+$`\operatorname{Im} G(z) = P[\operatorname{Im} G(x)\,dx](z)` on the upper half-plane. -/
 theorem im_eq_upperHalfPlanePoissonIntegral_withDensity_of_continuousOn
     (hG : DifferentiableOn ℂ G upperHalfPlaneSet) (hc : ContinuousOn G {z : ℂ | 0 ≤ z.im})
     (hS : ∀ z ∈ upperHalfPlaneSet, ‖G z‖ ≤ S) (hpos : ∀ x : ℝ, 0 ≤ (G x).im) {z : ℂ}

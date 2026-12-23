@@ -9,41 +9,45 @@ public import Mathlib.Probability.Distributions.Beta
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Bergman
 import TauCeti.Analysis.Complex.UpperHalfPlane.Bergman.Nonzero
 import TauCeti.Analysis.SpecialFunctions.Beta.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The norm of the lowest weight vector of `A²_n`
+# The norm of the lowest weight vector of $`A^2_n`
 
-For `α > -1` and a natural number `m` with `α + 2 < 2 m`, the function `(z + i) ^ (-m)` is square
-integrable on the upper half-plane for `y ^ α dx dy`
-(`TauCeti.memLp_add_I_pow_inv_upperHalfPlaneWeightedMeasure`), and its square norm is a product of
-two beta values,
+For $`\alpha > -1` and a natural number $`m` with $`\alpha + 2 < 2 m`, the function $`(z + i)^{-m}`
+is square integrable on the upper half-plane for $`y^{\alpha} dx dy`
+({name}`TauCeti.memLp_add_I_pow_inv_upperHalfPlaneWeightedMeasure`), and its square norm is a
+product of two beta values,
 
-`∫ |z + i| ^ (-2 m) y ^ α dx dy = Β(1/2, m - 1/2) Β(α + 1, 2 m - α - 2)`
+$`\int |z + i|^{-2m} y^{\alpha} \, dx \, dy = \mathrm{B}(1/2, m - 1/2) \, \mathrm{B}(\alpha + 1, 2m - \alpha - 2)`
 
-(`TauCeti.lintegral_enorm_add_I_pow_inv_sq_upperHalfPlaneWeightedMeasure`). With `b = y + 1`, the
-`x`-integral is `∫ (x ^ 2 + b ^ 2) ^ (-m) dx = b ^ (1 - 2 m) Β(1/2, m - 1/2)`
-(`TauCeti.integral_sq_add_sq_rpow`), and the `y`-integral is Euler's second beta integral
-`∫₀^∞ y ^ α (1 + y) ^ (1 - 2 m) dy = Β(α + 1, 2 m - α - 2)`
-(`TauCeti.integral_rpow_mul_one_add_rpow`).
+({forward}`TauCeti.lintegral_enorm_add_I_pow_inv_sq_upperHalfPlaneWeightedMeasure`). With
+$`b = y + 1`, the $`x`-integral is
+$`\int (x^2 + b^2)^{-m} \, dx = b^{1 - 2m} \, \mathrm{B}(1/2, m - 1/2)`
+({name}`TauCeti.integral_sq_add_sq_rpow`), and the $`y`-integral is Euler's second beta integral
+$`\int_0^\infty y^{\alpha} (1 + y)^{1 - 2m} \, dy = \mathrm{B}(\alpha + 1, 2m - \alpha - 2)`
+({name}`TauCeti.integral_rpow_mul_one_add_rpow`).
 
-For a natural number `n ≥ 2`, the weight `α = n - 2` and the power `m = n` give the weighted
-Bergman space `A²_n`, where `(z + i) ^ (-n)` spans the lowest weight of the holomorphic discrete
-series of weight `n`. Legendre's duplication formula
-(`ProbabilityTheory.beta_one_half_mul_beta_sub_one`) evaluates its square norm as
+For a natural number $`n \ge 2`, the weight $`\alpha = n - 2` and the power $`m = n` give the
+weighted Bergman space $`A^2_n`, where $`(z + i)^{-n}` spans the lowest weight of the holomorphic
+discrete series of weight $`n`. Legendre's duplication formula
+({name}`ProbabilityTheory.beta_one_half_mul_beta_sub_one`) evaluates its square norm as
 
-`∫ |z + i| ^ (-2 n) y ^ (n - 2) dx dy = π / ((n - 1) 4 ^ (n - 1))`
+$`\int |z + i|^{-2n} y^{n - 2} \, dx \, dy = \pi / ((n - 1) 4^{n - 1})`
 
-(`TauCeti.lintegral_enorm_add_I_pow_inv_sq_upperHalfPlaneWeightedMeasure_natCast_sub_two`).
+({forward}`TauCeti.lintegral_enorm_add_I_pow_inv_sq_upperHalfPlaneWeightedMeasure_natCast_sub_two`).
 
-The reproducing kernel vector `K_i` of the point `i` in `A²_n` spans the lowest weight, so it is
-a multiple of `(z + i) ^ (-n)`, and then `K(i, i) = |2 i| ^ (-2 n) / ‖(z + i) ^ (-n)‖²`. With the
-value above this is `(n - 1) / (4 π)`, the formal degree of the holomorphic discrete series of
-weight `n` for the Haar measure `dx dy / y ^ 2` on the upper half-plane.
+The reproducing kernel vector $`K_i` of the point $`i` in $`A^2_n` spans the lowest weight, so it is
+a multiple of $`(z + i)^{-n}`, and then $`K(i, i) = |2i|^{-2n} / \|(z + i)^{-n}\|^2`. With the
+value above this is $`(n - 1) / (4 \pi)`, the formal degree of the holomorphic discrete series of
+weight $`n` for the Haar measure $`dx dy / y^2` on the upper half-plane.
 
 ## References
 
-* Goodman–de la Harpe–Jones, *Coxeter Graphs and Towers of Algebras*, §3.3, pp. 142–148
-  (the holomorphic discrete series of `PSL₂(ℝ)` and its formal degree).
+* Goodman–de la Harpe–Jones, _Coxeter Graphs and Towers of Algebras_, §3.3, pp. 142–148
+  (the holomorphic discrete series of $`\operatorname{PSL}_2(\mathbb{R})` and its formal degree).
 -/
 
 public section
@@ -53,8 +57,8 @@ open scoped ENNReal Real
 
 namespace TauCeti
 
-/-- The `x`-integral of the weighted integrand `y ^ α |z + i| ^ (-2 m)` at height `y > 0`, in the
-shape of the integrand of Euler's second beta integral. -/
+/-- The $`x`-integral of the weighted integrand $`y^{\alpha} |z + i|^{-2 m}` at height $`y > 0`, in
+the shape of the integrand of Euler's second beta integral. -/
 private theorem lintegral_slice_eq (α : ℝ) {m : ℕ} (hm : (1 / 2 : ℝ) < m) {y : ℝ} (hy : 0 < y) :
     ∫⁻ x : ℝ, ENNReal.ofReal (y ^ α * ((x ^ 2 + (y + 1) ^ 2) ^ m)⁻¹) =
       ENNReal.ofReal (beta (1 / 2) (m - 1 / 2) *
@@ -71,8 +75,10 @@ private theorem lintegral_slice_eq (α : ℝ) {m : ℕ} (hm : (1 / 2 : ℝ) < m)
     show -(α + 1 + (2 * (m : ℝ) - α - 2)) = 1 - 2 * m by ring]
   ring
 
-/-- **The square norm of `(z + i) ^ (-m)` for `y ^ α dx dy`**: for `α > -1` and `α + 2 < 2 m`,
-`∫ |z + i| ^ (-2 m) y ^ α dx dy = Β(1/2, m - 1/2) Β(α + 1, 2 m - α - 2)`. -/
+/-- *The square norm of $`(z + i)^{-m}` for $`y^{\alpha} dx dy`*: for $`\alpha > -1` and
+$`\alpha + 2 < 2 m`,
+$`\int |z + i|^{-2m} y^{\alpha} \, dx \, dy = \mathrm{B}(1/2, m - 1/2) \, \mathrm{B}(\alpha + 1, 2m - \alpha - 2)`.
+-/
 theorem lintegral_enorm_add_I_pow_inv_sq_upperHalfPlaneWeightedMeasure {α : ℝ} (hα : -1 < α)
     {m : ℕ} (hm : α + 2 < 2 * m) :
     ∫⁻ z, ‖((z + I) ^ m)⁻¹‖ₑ ^ 2 ∂upperHalfPlaneWeightedMeasure α =
@@ -104,8 +110,8 @@ theorem lintegral_enorm_add_I_pow_inv_sq_upperHalfPlaneWeightedMeasure {α : ℝ
           (mul_nonneg (Real.rpow_nonneg hy.le _) (Real.rpow_nonneg (by linarith) _)))),
     integral_const_mul, integral_rpow_mul_one_add_rpow (by linarith) (by linarith)]
 
-/-- **The norm of the lowest weight vector of `A²_n`**: for `n ≥ 2`,
-`∫ |z + i| ^ (-2 n) y ^ (n - 2) dx dy = π / ((n - 1) 4 ^ (n - 1))`. -/
+/-- *The norm of the lowest weight vector of $`A^2_n`*: for $`n \ge 2`,
+$`\int |z + i|^{-2n} y^{n - 2} \, dx \, dy = \pi / ((n - 1) 4^{n - 1})`. -/
 theorem lintegral_enorm_add_I_pow_inv_sq_upperHalfPlaneWeightedMeasure_natCast_sub_two {n : ℕ}
     (hn : 2 ≤ n) :
     ∫⁻ z, ‖((z + I) ^ n)⁻¹‖ₑ ^ 2 ∂upperHalfPlaneWeightedMeasure ((n : ℝ) - 2) =

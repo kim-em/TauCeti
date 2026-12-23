@@ -6,46 +6,56 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Complex.RiemannSurface.Divisor.Cohomology.PrincipalParts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Mittag-Leffler connecting map
 
-Let `X` be a compact Hausdorff Riemann surface and `D` a divisor on `X`. This file constructs the
-**Mittag-Leffler connecting map** `PrincipalParts D → H¹(X, 𝒪_D)`, which sends a Mittag-Leffler
-distribution relative to `D` to its obstruction to being the family of principal parts of a
-meromorphic function (Forster, §17).
+Let $`X` be a compact Hausdorff Riemann surface and $`D` a divisor on $`X`. This file constructs the
+*Mittag-Leffler connecting map* $`\operatorname{PrincipalParts}(D) \to H^1(X, \mathcal{O}_D)`, which
+sends a Mittag-Leffler distribution relative to $`D` to its obstruction to being the family of
+principal parts of a meromorphic function (Forster, §17).
 
-The finite-level connecting maps `principalPartsConnecting (h : D ≤ E)` of the principal-parts
-sequences `0 → 𝒪_D → 𝒪_E → 𝒫_{D,E} → 0` are defined on the families of principal parts with
-poles bounded by `E`. A Mittag-Leffler distribution `μ` has a *least bounding divisor*
-`PrincipalParts.boundingDivisor μ ≥ D`, whose coefficient at `x` is the least pole bound
-`LocalPrincipalPart.poleBound D (μ x)` of the local principal part `μ x`. The connecting map is
-defined as the finite-level connecting map at this divisor. It is computed by the finite-level
-connecting map at every bounding divisor (`mittagLefflerConnecting_eq`), by naturality of the
-Čech connecting map along the morphisms of principal-parts sequences
-(`principalPartsConnecting_naturality`). No colimit over divisors and no choice of a bounding
-divisor are involved.
+The finite-level connecting maps $`\operatorname{principalPartsConnecting}(h : D \le E)` of the
+principal-parts sequences $`0 \to \mathcal{O}_D \to \mathcal{O}_E \to \mathcal{P}_{D,E} \to 0` are
+defined on the families of principal parts with poles bounded by $`E`. A Mittag-Leffler distribution
+$`\mu` has a _least bounding divisor_ $`\operatorname{boundingDivisor}(\mu) \ge D`
+({name (full := TauCeti.RiemannSurface.PrincipalParts.boundingDivisor)}`PrincipalParts.boundingDivisor`),
+whose coefficient at $`x` is the least pole bound $`\operatorname{poleBound}_D(\mu(x))`
+({name (full := TauCeti.RiemannSurface.LocalPrincipalPart.poleBound)}`LocalPrincipalPart.poleBound`)
+of the local principal part $`\mu x`. The connecting map is defined as the finite-level connecting
+map at this divisor. It is computed by the finite-level connecting map at every bounding divisor
+({forward (full := TauCeti.RiemannSurface.mittagLefflerConnecting_eq)}`mittagLefflerConnecting_eq`),
+by naturality of the Čech connecting map along the morphisms of principal-parts sequences
+({name (full := TauCeti.RiemannSurface.principalPartsConnecting_naturality)}`principalPartsConnecting_naturality`).
+No colimit over divisors and no choice of a bounding divisor are involved.
 
 ## Main declarations
 
-* `TauCeti.RiemannSurface.mittagLefflerConnecting`: the connecting map
-  `PrincipalParts D →ₗ[ℂ] H¹(X, 𝒪_D)`, with `mittagLefflerConnecting_eq`.
-* `TauCeti.RiemannSurface.exact_principalParts_mittagLefflerConnecting`: on a connected surface,
-  `𝓜(X) → PrincipalParts D → H¹(X, 𝒪_D)` is exact.
-* `TauCeti.RiemannSurface.range_mittagLefflerConnecting`: the image is the union of the kernels of
-  the maps `H¹(𝒪_D) → H¹(𝒪_E)` for `D ≤ E`.
-* `TauCeti.RiemannSurface.mittagLefflerConnecting_mapOfLE`: naturality in the divisor, and
-  `mittagLefflerConnecting_mapOfLE_add_ofPoint`: its form for a point twist `D ≤ D + x`.
-* `TauCeti.RiemannSurface.mittagLefflerConnecting_meromorphicMul`: naturality under
-  multiplication by a meromorphic function `f` with `ord f ≥ D - D'`.
+* {forward}`TauCeti.RiemannSurface.mittagLefflerConnecting`: the connecting map
+  $`\operatorname{PrincipalParts}(D) \to_{\mathbb{C}} H^1(X, \mathcal{O}_D)`, with
+  {forward (full := TauCeti.RiemannSurface.mittagLefflerConnecting_eq)}`mittagLefflerConnecting_eq`.
+* {forward}`TauCeti.RiemannSurface.exact_principalParts_mittagLefflerConnecting`: on a connected
+  surface, $`\mathcal{M}(X) \to \operatorname{PrincipalParts}(D) \to H^1(X, \mathcal{O}_D)` is
+  exact.
+* {forward}`TauCeti.RiemannSurface.range_mittagLefflerConnecting`: the image is the union of the
+  kernels of the maps $`H^1(\mathcal{O}_D) \to H^1(\mathcal{O}_E)` for $`D \le E`.
+* {forward}`TauCeti.RiemannSurface.mittagLefflerConnecting_mapOfLE`: naturality in the divisor, and
+  {forward (full := TauCeti.RiemannSurface.mittagLefflerConnecting_mapOfLE_add_ofPoint)}`mittagLefflerConnecting_mapOfLE_add_ofPoint`:
+  its form for a point twist $`D \le D + x`.
+* {forward}`TauCeti.RiemannSurface.mittagLefflerConnecting_meromorphicMul`: naturality under
+  multiplication by a meromorphic function $`f` with $`\operatorname{ord} f \ge D - D'`.
 
 Forster's Theorem 17.3, the surjectivity of the connecting map, is
-`TauCeti.RiemannSurface.mittagLefflerConnecting_surjective` in
-`Divisor/Cohomology/Vanishing.lean`: it needs the vanishing of `H¹(X, 𝒪_E)` for large `E`.
+{name (scope := "TauCeti.Analysis.Complex.RiemannSurface.Divisor.Cohomology.Vanishing")}`TauCeti.RiemannSurface.mittagLefflerConnecting_surjective`
+in {module -checked}`TauCeti.Analysis.Complex.RiemannSurface.Divisor.Cohomology.Vanishing`: it needs
+the vanishing of $`H^1(X, \mathcal{O}_E)` for large $`E`.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, GTM 81, §§16-17.
+* O. Forster, _Lectures on Riemann Surfaces_, GTM 81, §§16-17.
 -/
 
 public noncomputable section
@@ -81,9 +91,10 @@ private theorem mittagLefflerConnectingFun_eq (hDE : D ≤ E) (μ : boundedBy D 
   exact h.symm
 
 variable (D) in
-/-- The **Mittag-Leffler connecting map** `PrincipalParts D → H¹(X, 𝒪_D)`: a Mittag-Leffler
-distribution relative to `D` is sent to the connecting obstruction of the principal-parts sequence
-of its least bounding divisor. -/
+/-- The *Mittag-Leffler connecting map*
+$`\operatorname{PrincipalParts}(D) \to H^1(X, \mathcal{O}_D)`: a Mittag-Leffler distribution
+relative to {lean}`D` is sent to the connecting obstruction of the principal-parts sequence of its
+least bounding divisor. -/
 def mittagLefflerConnecting : PrincipalParts D →ₗ[ℂ] divisorCechCohomology D 1 where
   toFun := mittagLefflerConnectingFun
   map_add' μ ν := by
@@ -105,13 +116,13 @@ def mittagLefflerConnecting : PrincipalParts D →ₗ[ℂ] divisorCechCohomology
     exact this
 
 /-- The Mittag-Leffler connecting map is computed by the principal-parts connecting map of every
-bounding divisor `E ≥ D`. -/
+bounding divisor $`E \ge D`. -/
 theorem mittagLefflerConnecting_eq (hDE : D ≤ E) (μ : boundedBy D E) :
     mittagLefflerConnecting D μ = principalPartsConnecting hDE (toBoundedFamily D E μ) :=
   mittagLefflerConnectingFun_eq hDE μ
 
-/-- **Naturality of the Mittag-Leffler connecting map** in the divisor: projecting principal parts
-to `D' ≥ D` corresponds to the map `H¹(𝒪_D) → H¹(𝒪_{D'})`. -/
+/-- *Naturality of the Mittag-Leffler connecting map* in the divisor: projecting principal parts
+to $`D' \ge D` corresponds to the map $`H^1(\mathcal{O}_D) \to H^1(\mathcal{O}_{D'})`. -/
 theorem mittagLefflerConnecting_mapOfLE (h : D ≤ D') (μ : PrincipalParts D) :
     mittagLefflerConnecting D' (mapOfLE h μ) =
       divisorCechCohomologyMapOfLE h 1 (mittagLefflerConnecting D μ) := by
@@ -122,23 +133,23 @@ theorem mittagLefflerConnecting_mapOfLE (h : D ≤ D') (μ : PrincipalParts D) :
     ← principalPartsConnecting_naturality hDE le_sup_right h le_rfl,
     boundedFamilyMap_toBoundedFamily, ← mittagLefflerConnecting_eq]
 
-/-- Linear-map form of `mittagLefflerConnecting_mapOfLE`. -/
+/-- Linear-map form of {name}`mittagLefflerConnecting_mapOfLE`. -/
 theorem mittagLefflerConnecting_comp_mapOfLE (h : D ≤ D') :
     mittagLefflerConnecting D' ∘ₗ mapOfLE h =
       divisorCechCohomologyMapOfLE h 1 ∘ₗ mittagLefflerConnecting D :=
   LinearMap.ext (mittagLefflerConnecting_mapOfLE h)
 
-/-- **Point-twist check.** For the inclusion `D ≤ D + x`, projecting principal parts to `D + x`
-corresponds to the point-twist cohomology map `H¹(𝒪_D) → H¹(𝒪_{D+x})`. -/
+/-- *Point-twist check.* For the inclusion $`D \le D + x`, projecting principal parts to $`D + x`
+corresponds to the point-twist cohomology map $`H^1(\mathcal{O}_D) \to H^1(\mathcal{O}_{D+x})`. -/
 theorem mittagLefflerConnecting_mapOfLE_add_ofPoint (x : X) (μ : PrincipalParts D) :
     mittagLefflerConnecting (D + WeilDivisor.ofPoint x)
         (mapOfLE (WeilDivisor.le_add_ofPoint D x) μ) =
       pointTwistCohomologyMap D x 1 (mittagLefflerConnecting D μ) := by
   rw [mittagLefflerConnecting_mapOfLE, pointTwistCohomologyMap_eq_divisorCechCohomologyMapOfLE]
 
-/-- The **image of the Mittag-Leffler connecting map** is the union of the kernels of the maps
-`H¹(𝒪_D) → H¹(𝒪_E)` for `D ≤ E`: a class is a Mittag-Leffler obstruction exactly when it dies
-after allowing enough poles. -/
+/-- The *image of the Mittag-Leffler connecting map* is the union of the kernels of the maps
+$`H^1(\mathcal{O}_D) \to H^1(\mathcal{O}_E)` for $`D \le E`: a class is a Mittag-Leffler obstruction
+exactly when it dies after allowing enough poles. -/
 theorem range_mittagLefflerConnecting (D : WeilDivisor X) :
     LinearMap.range (mittagLefflerConnecting D) =
       ⨆ (E : WeilDivisor X) (h : D ≤ E), LinearMap.ker (divisorCechCohomologyMapOfLE h 1) := by
@@ -160,8 +171,8 @@ section Exactness
 variable [ConnectedSpace X]
 
 omit [T2Space X] in
-/-- The principal parts of the meromorphic function of a global section of `𝒪_E` are its principal
-parts as a section. -/
+/-- The principal parts of the meromorphic function of a global section of $`\mathcal{O}_E` are its
+principal parts as a section. -/
 private theorem principalParts_toMeromorphic (s : (divisorSheaf E).obj.obj (op ⊤)) (x : X) :
     MeromorphicFunction.principalParts D
         (divisorSections.toMeromorphic E (divisorSheafSectionsEquiv E ⊤ s)) x =
@@ -170,8 +181,8 @@ private theorem principalParts_toMeromorphic (s : (divisorSheaf E).obj.obj (op �
     MeromorphicFunction.toChartGerm_toMeromorphic]
 
 omit [T2Space X] in
-/-- If the principal parts of `f` relative to `D` are bounded by `E ≥ D`, then `f` is a global
-section of `𝒪_E` and they are its principal parts as a section. -/
+/-- If the principal parts of {lean}`f` relative to {lean}`D` are bounded by $`E \ge D`, then
+{lean}`f` is a global section of $`\mathcal{O}_E` and they are its principal parts as a section. -/
 private theorem toBoundedFamily_principalParts_mem_range (hDE : D ≤ E) (f : MeromorphicFunction X)
     (hf : MeromorphicFunction.principalParts D f ∈ boundedBy D E) :
     toBoundedFamily D E ⟨_, hf⟩ ∈ LinearMap.range (globalPrincipalParts D E) := by
@@ -186,9 +197,9 @@ private theorem toBoundedFamily_principalParts_mem_range (hDE : D ≤ E) (f : Me
   rw [coe_toBoundedFamily_apply]
   exact (principalParts_toMeromorphic t x).symm
 
-/-- **Exactness of the Mittag-Leffler sequence at the principal parts.** On a compact connected
+/-- *Exactness of the Mittag-Leffler sequence at the principal parts.* On a compact connected
 Riemann surface, a Mittag-Leffler distribution is the family of principal parts of a meromorphic
-function if and only if its Mittag-Leffler obstruction in `H¹(X, 𝒪_D)` vanishes. -/
+function if and only if its Mittag-Leffler obstruction in $`H^1(X, \mathcal{O}_D)` vanishes. -/
 theorem exact_principalParts_mittagLefflerConnecting (D : WeilDivisor X) :
     Function.Exact (MeromorphicFunction.principalParts D) (mittagLefflerConnecting D) := by
   intro μ
@@ -211,9 +222,10 @@ theorem mittagLefflerConnecting_principalParts (f : MeromorphicFunction X) :
 
 end Exactness
 
-/-- **Naturality of the Mittag-Leffler connecting map under multiplication** by a meromorphic
-function `f` with `ord f ≥ D - D'`: multiplying distributions by `f` corresponds to the map
-`H¹(𝒪_D) → H¹(𝒪_{D'})` induced by multiplication by `f`. -/
+/-- *Naturality of the Mittag-Leffler connecting map under multiplication* by a meromorphic function
+{lean}`f` with $`\operatorname{ord} f \ge D - D'`: multiplying distributions by {lean}`f`
+corresponds to the map $`H^1(\mathcal{O}_D) \to H^1(\mathcal{O}_{D'})` induced by multiplication by
+{lean}`f`. -/
 theorem mittagLefflerConnecting_meromorphicMul [ConnectedSpace X] (f : MeromorphicFunction X)
     (hf : ∀ x, ((D x - D' x : ℤ) : WithTop ℤ) ≤ MeromorphicFunction.order x f)
     (μ : PrincipalParts D) :

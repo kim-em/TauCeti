@@ -12,54 +12,58 @@ public import TauCeti.Geometry.Manifold.Complex.Analytic
 public import TauCeti.Geometry.Manifold.DeRham.Developing
 import TauCeti.Geometry.Manifold.MFDeriv.RestrictScalars
 import TauCeti.Topology.Covering.LocalSection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The period lattice of a nowhere vanishing holomorphic `1`-form
+# The period lattice of a nowhere vanishing holomorphic $`1`-form
 
-Let `ω` be a holomorphic `1`-form on a Riemann surface `X`. Its real form
-`TauCeti.RiemannSurface.OneForm.toRoughForm ω` is a closed smooth complex-valued `1`-form, so it
-has periods `TauCeti.periodHom ω.toRoughForm x` along the loops at each point `x`, and a covering
-space `TauCeti.PrimitiveSpace ω.toRoughForm` of local primitives. The value on that space is the
-developing map of `ω`: on the graph of a holomorphic primitive `f` of `ω` it is `f` of the point
-(`TauCeti.RiemannSurface.OneForm.isPrimitiveOn_toRoughForm` identifies holomorphic primitives
-with primitives of the real form).
+Let $`\omega` be a holomorphic $`1`-form on a Riemann surface $`X`. Its real form
+({name}`TauCeti.RiemannSurface.OneForm.toRoughForm` applied to $`\omega`) is a closed smooth
+complex-valued $`1`-form, so it has periods ({name}`TauCeti.periodHom` of the real form at $`x`)
+along the loops at each point $`x`, and a covering space of local primitives
+({name}`TauCeti.PrimitiveSpace` of the real form). The value on that space is the
+developing map of $`\omega`: on the graph of a holomorphic primitive $`f` of $`\omega` it is $`f` of
+the point ({forward}`TauCeti.RiemannSurface.OneForm.isPrimitiveOn_toRoughForm` identifies
+holomorphic primitives with primitives of the real form).
 
-If `ω` vanishes nowhere, its primitives are local coordinates, the flat charts of `ω`. On a compact
-surface these charts have a uniform size: there is `r > 0` such that every point lies in a flat
-chart whose image contains the disc of radius `r` about the image of the point
-(`TauCeti.RiemannSurface.OneForm.exists_pos_forall_exists_mem_maximalAtlas_ball_subset_target`).
-Inverting these charts gives sections of the developing map over all discs of radius `r`, so the
-developing map is a covering map of `ℂ`
-(`TauCeti.RiemannSurface.OneForm.isCoveringMap_value_toRoughForm`). By the theory of developing
-maps (`TauCeti.Geometry.Manifold.DeRham.Developing`), the periods of `ω` then form a discrete
-subgroup of `ℂ`, and on a compact connected surface a lattice
-(`TauCeti.RiemannSurface.OneForm.discreteTopology_range_periodHom_toRoughForm`,
-`TauCeti.RiemannSurface.OneForm.isZLattice_range_periodHom_toRoughForm`).
+If $`\omega` vanishes nowhere, its primitives are local coordinates, the flat charts of $`\omega`.
+On a compact surface these charts have a uniform size: there is $`r > 0` such that every point lies
+in a flat chart whose image contains the disc of radius $`r` about the image of the point
+({name}`TauCeti.RiemannSurface.OneForm.exists_pos_forall_exists_mem_maximalAtlas_ball_subset_target`).
+Inverting these charts gives sections of the developing map over all discs of radius $`r`, so the
+developing map is a covering map of $`\mathbb{C}`
+({forward}`TauCeti.RiemannSurface.OneForm.isCoveringMap_value_toRoughForm`). By the theory of
+developing maps ({module}`TauCeti.Geometry.Manifold.DeRham.Developing`), the periods of $`\omega`
+then form a discrete subgroup of $`\mathbb{C}`, and on a compact connected surface a lattice
+({forward}`TauCeti.RiemannSurface.OneForm.discreteTopology_range_periodHom_toRoughForm`,
+{forward}`TauCeti.RiemannSurface.OneForm.isZLattice_range_periodHom_toRoughForm`).
 
-On a compact connected surface of genus one, a nonzero holomorphic `1`-form vanishes nowhere, so
-its periods form a lattice `Λ`
-(`TauCeti.RiemannSurface.isZLattice_range_periodHom_of_genus_eq_one`). Integration of `ω` modulo
-`Λ` identifies the surface with the complex torus `ℂ ⧸ Λ`
-(`TauCeti.RiemannSurface.OneForm.integralModPeriodsDiffeomorph`).
+On a compact connected surface of genus one, a nonzero holomorphic $`1`-form vanishes nowhere, so
+its periods form a lattice $`\Lambda`
+({forward}`TauCeti.RiemannSurface.isZLattice_range_periodHom_of_genus_eq_one`). Integration of
+$`\omega` modulo $`\Lambda` identifies the surface with the complex torus $`\mathbb{C} / \Lambda`
+({name (scope := "TauCeti.Analysis.Complex.RiemannSurface.Differential.AbelJacobi")}`TauCeti.RiemannSurface.OneForm.integralModPeriodsDiffeomorph`).
 
 ## Main results
 
-* `TauCeti.RiemannSurface.OneForm.isPrimitiveOn_toRoughForm`: a holomorphic function with
-  differential `ω` on an open set is a primitive of the real form of `ω` there.
-* `TauCeti.RiemannSurface.OneForm.isCoveringMap_value_toRoughForm`: the developing map of a
-  nowhere vanishing holomorphic `1`-form on a compact surface is a covering map.
-* `TauCeti.RiemannSurface.OneForm.discreteTopology_range_periodHom_toRoughForm` and
-  `TauCeti.RiemannSurface.OneForm.isZLattice_range_periodHom_toRoughForm`: its periods form a
-  lattice.
-* `TauCeti.RiemannSurface.discreteTopology_range_periodHom_of_genus_eq_one` and
-  `TauCeti.RiemannSurface.isZLattice_range_periodHom_of_genus_eq_one`: in genus one, the periods
-  of a nonzero holomorphic `1`-form form a lattice.
+* {forward}`TauCeti.RiemannSurface.OneForm.isPrimitiveOn_toRoughForm`: a holomorphic function with
+  differential $`\omega` on an open set is a primitive of the real form of $`\omega` there.
+* {forward}`TauCeti.RiemannSurface.OneForm.isCoveringMap_value_toRoughForm`: the developing map of a
+  nowhere vanishing holomorphic $`1`-form on a compact surface is a covering map.
+* {forward}`TauCeti.RiemannSurface.OneForm.discreteTopology_range_periodHom_toRoughForm` and
+  {forward}`TauCeti.RiemannSurface.OneForm.isZLattice_range_periodHom_toRoughForm`: its periods form
+  a lattice.
+* {forward}`TauCeti.RiemannSurface.discreteTopology_range_periodHom_of_genus_eq_one` and
+  {forward}`TauCeti.RiemannSurface.isZLattice_range_periodHom_of_genus_eq_one`: in genus one, the
+  periods of a nonzero holomorphic $`1`-form form a lattice.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
-  §21 (the periods of a holomorphic `1`-form on a surface of genus one form a lattice).
-* W. P. Thurston, *Three-Dimensional Geometry and Topology*, Vol. 1, Princeton University Press,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
+  §21 (the periods of a holomorphic $`1`-form on a surface of genus one form a lattice).
+* W. P. Thurston, _Three-Dimensional Geometry and Topology_, Vol. 1, Princeton University Press,
   1997, §3.4–§3.5 (developing maps and completeness of geometric structures).
 -/
 
@@ -75,8 +79,9 @@ namespace TauCeti.RiemannSurface.OneForm
 
 variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] {ω : OneForm X}
 
-/-- **Holomorphic primitives are primitives of the real form.** A function holomorphic on an open
-set `U` whose differential is `ω` there is a primitive of the real form of `ω` on `U`. -/
+/-- *Holomorphic primitives are primitives of the real form.* A function holomorphic on an open set
+{lean}`U` whose differential is {lean}`ω` there is a primitive of the real form of {lean}`ω` on
+{lean}`U`. -/
 theorem isPrimitiveOn_toRoughForm {f : X → ℂ} {U : Set X} (hU : IsOpen U)
     (hf : ∀ y ∈ U, MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) f y)
     (hdf : ∀ y ∈ U, mvfderiv 𝓘(ℂ) f y = ω y) : IsPrimitiveOn ω.toRoughForm f U := by
@@ -91,13 +96,13 @@ variable [IsManifold 𝓘(ℂ) 1 X]
 
 variable [T2Space X]
 
-/-- A complex curve is a smooth real surface (`IsManifold.restrictScalars_of_ne_zero`). -/
+/-- A complex curve is a smooth real surface ({name}`IsManifold.restrictScalars_of_ne_zero`). -/
 local instance : IsManifold 𝓘(ℝ, ℂ) (⊤ : ℕ∞) X :=
   IsManifold.restrictScalars_of_ne_zero _ one_ne_zero ‹_›
 
-/-- **The developing map is a covering map.** On a compact Riemann surface, the developing map of
-a nowhere vanishing holomorphic `1`-form, the value on the covering space of local primitives of
-its real form, is a covering map of `ℂ`. -/
+/-- *The developing map is a covering map.* On a compact Riemann surface, the developing map of
+a nowhere vanishing holomorphic $`1`-form, the value on the covering space of local primitives of
+its real form, is a covering map of $`\mathbb{C}`. -/
 theorem isCoveringMap_value_toRoughForm [CompactSpace X] (hω : ∀ x, ω.HolomorphicAt x)
     (hω₀ : ∀ x, ω x ≠ 0) : IsCoveringMap (PrimitiveSpace.value ω.toRoughForm) := by
   have hφ : IsSmoothForm 𝓘(ℝ, ℂ) (1 : ℕ∞) ω.toRoughForm := isSmoothForm_toRoughForm hω
@@ -136,17 +141,17 @@ theorem isCoveringMap_value_toRoughForm [CompactSpace X] (hω : ∀ x, ω.Holomo
     · simp only [sub_add_cancel, add_sub_cancel_right, e.left_inv hy]
   · simp [e.right_inv (hmem z hz)]
 
-/-- **The periods are discrete.** The periods of a nowhere vanishing holomorphic `1`-form on a
-compact Riemann surface form a discrete subgroup of `ℂ`. -/
+/-- *The periods are discrete.* The periods of a nowhere vanishing holomorphic $`1`-form on a
+compact Riemann surface form a discrete subgroup of $`\mathbb{C}`. -/
 theorem discreteTopology_range_periodHom_toRoughForm [CompactSpace X]
     (hω : ∀ x, ω.HolomorphicAt x) (hω₀ : ∀ x, ω x ≠ 0) (x : X) :
     DiscreteTopology (periodHom ω.toRoughForm x).range :=
   discreteTopology_range_periodHom (isSmoothForm_toRoughForm hω) (mextDeriv_toRoughForm hω)
     (isCoveringMap_value_toRoughForm hω hω₀) x
 
-/-- **The periods form a lattice.** The periods of a nowhere vanishing holomorphic `1`-form on a
-compact connected Riemann surface form a lattice in `ℂ`. Their discreteness is
-`TauCeti.RiemannSurface.OneForm.discreteTopology_range_periodHom_toRoughForm`. -/
+/-- *The periods form a lattice.* The periods of a nowhere vanishing holomorphic $`1`-form on a
+compact connected Riemann surface form a lattice in $`\mathbb{C}`. Their discreteness is
+{name}`TauCeti.RiemannSurface.OneForm.discreteTopology_range_periodHom_toRoughForm`. -/
 theorem isZLattice_range_periodHom_toRoughForm [CompactSpace X] [ConnectedSpace X]
     (hω : ∀ x, ω.HolomorphicAt x) (hω₀ : ∀ x, ω x ≠ 0) (x : X)
     [DiscreteTopology (periodHom ω.toRoughForm x).range.toIntSubmodule] :
@@ -161,21 +166,21 @@ namespace TauCeti.RiemannSurface
 variable {X : Type} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(ℂ) 1 X] [CompactSpace X]
   [T2Space X] [ConnectedSpace X]
 
-/-- A complex curve is a smooth real surface (`IsManifold.restrictScalars_of_ne_zero`). -/
+/-- A complex curve is a smooth real surface ({name}`IsManifold.restrictScalars_of_ne_zero`). -/
 local instance : IsManifold 𝓘(ℝ, ℂ) (⊤ : ℕ∞) X :=
   IsManifold.restrictScalars_of_ne_zero _ one_ne_zero ‹_›
 
-/-- **In genus one the periods are discrete.** On a compact connected Riemann surface of genus one,
-the periods of a nonzero holomorphic `1`-form form a discrete subgroup of `ℂ`. -/
+/-- *In genus one the periods are discrete.* On a compact connected Riemann surface of genus one,
+the periods of a nonzero holomorphic $`1`-form form a discrete subgroup of $`\mathbb{C}`. -/
 theorem discreteTopology_range_periodHom_of_genus_eq_one (hg : genus X = 1) {ω : OneForm X}
     (hω : ω ∈ holomorphicOneForms X) (hω₀ : ω ≠ 0) (x : X) :
     DiscreteTopology (periodHom ω.toRoughForm x).range :=
   OneForm.discreteTopology_range_periodHom_toRoughForm (mem_holomorphicOneForms.1 hω)
     (OneForm.apply_ne_zero_of_genus_eq_one hg hω hω₀) x
 
-/-- **In genus one the periods form a lattice.** On a compact connected Riemann surface of genus
-one, the periods of a nonzero holomorphic `1`-form form a lattice in `ℂ`. Their discreteness is
-`TauCeti.RiemannSurface.discreteTopology_range_periodHom_of_genus_eq_one`. -/
+/-- *In genus one the periods form a lattice.* On a compact connected Riemann surface of genus one,
+the periods of a nonzero holomorphic $`1`-form form a lattice in $`\mathbb{C}`. Their discreteness
+is {name}`TauCeti.RiemannSurface.discreteTopology_range_periodHom_of_genus_eq_one`. -/
 theorem isZLattice_range_periodHom_of_genus_eq_one (hg : genus X = 1) {ω : OneForm X}
     (hω : ω ∈ holomorphicOneForms X) (hω₀ : ω ≠ 0) (x : X)
     [DiscreteTopology (periodHom ω.toRoughForm x).range.toIntSubmodule] :

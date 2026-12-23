@@ -10,25 +10,28 @@ import Mathlib.Data.Set.Card.Arithmetic
 import TauCeti.Data.Set.Restrict
 import TauCeti.Geometry.Manifold.ChartedSpace
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The degree of a proper map near a totally ramified point
 
-Let `f` be a proper finite holomorphic map to a connected Riemann surface, and let `b` be a point
-whose fibre `f⁻¹(f b)` is `{b}`, so that `f` is totally ramified at `b` and its degree is the
-local multiplicity of `f` at `b`. Ramification points are isolated, so the points of the fibres
-over values near `f b` that lie near `b` are unramified; since these points carry the whole
-multiplicity of `b`, the degree is at most the number of points of such a fibre, and it is at
+Let $`f` be a proper finite holomorphic map to a connected Riemann surface, and let $`b` be a point
+whose fibre $`f^{-1}(f b)` is $`\{b\}`, so that $`f` is totally ramified at $`b` and its degree is
+the local multiplicity of $`f` at $`b`. Ramification points are isolated, so the points of the
+fibres over values near $`f(b)` that lie near $`b` are unramified; since these points carry the
+whole multiplicity of $`b`, the degree is at most the number of points of such a fibre, and it is at
 least that number because every local multiplicity is positive. Hence, if the fibres over a
-punctured neighbourhood of `f b` all have `n` points, the degree of `f` is `n`
-(`TauCeti.RiemannSurface.FiniteHolomorphicMap.degree_eq_of_preimage_eq_singleton_of_isProperMap`).
+punctured neighbourhood of $`f(b)` all have $`n` points, the degree of $`f` is $`n`
+({forward}`TauCeti.RiemannSurface.FiniteHolomorphicMap.degree_eq_of_preimage_eq_singleton_of_isProperMap`).
 
 This computes the degree of a branched cover from point counts alone, with no compactness of the
-source: for instance the conformal double cover of a strip by a Jordan rectangle, a proper map
-whose fibres have two points except for one, a single branch point. For a proper holomorphic map
-`u` between open subsets `Ω` and `S` of `ℂ`, with one fibre a single point and the others of `n`
-points, `TauCeti.exists_finiteHolomorphicMap_degree_eq` packages `u` as a finite holomorphic map
-of degree `n`.
+source: for instance the conformal double cover of a strip by a Jordan rectangle, a proper map whose
+fibres have two points except for one, a single branch point. For a proper holomorphic map $`u`
+between open subsets $`\Omega` and $`S` of $`\mathbb{C}`, with one fibre a single point and the
+others of $`n` points, {forward}`TauCeti.exists_finiteHolomorphicMap_degree_eq` packages $`u` as a
+finite holomorphic map of degree $`n`.
 -/
 
 public section
@@ -42,9 +45,10 @@ namespace TauCeti.RiemannSurface.FiniteHolomorphicMap
 variable {X Y : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(ℂ) 1 X]
   [T2Space X] [TopologicalSpace Y] [ChartedSpace ℂ Y] [IsManifold 𝓘(ℂ) 1 Y] [PreconnectedSpace Y]
 
-/-- **The degree from a fibre count near a totally ramified point.** Let `f` be a proper finite
-holomorphic map to a connected Riemann surface, whose fibre over `f b` is the single point `b`.
-If every fibre over a punctured neighbourhood of `f b` has `n` points, the degree of `f` is `n`. -/
+/-- *The degree from a fibre count near a totally ramified point.* Let {lean}`f` be a proper finite
+holomorphic map to a connected Riemann surface, whose fibre over {lean}`f b` is the single point
+{lean}`b`. If every fibre over a punctured neighbourhood of {lean}`f b` has {lean}`n` points, the
+degree of {lean}`f` is {lean}`n`. -/
 theorem degree_eq_of_preimage_eq_singleton_of_isProperMap (f : FiniteHolomorphicMap X Y)
     (hp : IsProperMap f) {b : X} (hb : f ⁻¹' {f b} = {b}) {n : ℕ}
     (hn : ∀ᶠ y in 𝓝[≠] (f b), (f ⁻¹' {y}).ncard = n) : degree f = n := by
@@ -75,15 +79,15 @@ theorem degree_eq_of_preimage_eq_singleton_of_isProperMap (f : FiniteHolomorphic
 
 end TauCeti.RiemannSurface.FiniteHolomorphicMap
 
-/-! ### Proper holomorphic maps between open subsets of `ℂ` -/
+/-! ## Proper holomorphic maps between open subsets of $`\mathbb{C}` -/
 
 open TopologicalSpace
 
 namespace TauCeti
 
-/-- A holomorphic map `u` from an open set `Ω` of `ℂ` to a connected open set `S`, proper as a
-map from `Ω` to `S`, whose fibre over `u b` is `{b}` and whose other fibres have `n > 0` points,
-is a finite holomorphic map of degree `n`. -/
+/-- A holomorphic map {lean}`u` from an open set {lean}`Ω` of $`\mathbb{C}` to a connected open set
+{lean}`S`, proper as a map from {lean}`Ω` to {lean}`S`, whose fibre over {lean}`u b` is $`\{b\}` and
+whose other fibres have $`n > 0` points, is a finite holomorphic map of degree {lean}`n`. -/
 theorem exists_finiteHolomorphicMap_degree_eq {Ω S : Set ℂ} (hΩo : IsOpen Ω)
     (hSo : IsOpen S) (hSc : IsConnected S) {u : ℂ → ℂ} (hud : DifferentiableOn ℂ u Ω)
     (huΩ : MapsTo u Ω S) (hp : IsProperMap (huΩ.restrict u Ω S)) {b : ℂ} (hb : b ∈ Ω)

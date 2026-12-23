@@ -11,49 +11,58 @@ public import TauCeti.Geometry.Manifold.Instances.OnePoint.Basic
 import TauCeti.Analysis.Complex.RiemannSurface.Divisor.Meromorphic
 import TauCeti.Analysis.Complex.RiemannSurface.Divisor.Sphere.Basic
 import TauCeti.Topology.Sheaves.Cech.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riemann surfaces of analytic genus zero are the Riemann sphere
 
-A compact connected Hausdorff Riemann surface `X` has analytic genus `g_an = dim H¹(X, 𝒪)`
-equal to `0` exactly when it is biholomorphic to the Riemann sphere `OnePoint ℂ`
-(`TauCeti.RiemannSurface.analyticGenus_eq_zero_iff_nonempty_diffeomorph_onePoint`).
+A compact connected Hausdorff Riemann surface $`X` has analytic genus
+$`g_{\mathrm{an}} = \dim H^1(X, \mathcal{O})` equal to $`0` exactly when it is biholomorphic to the
+Riemann sphere {lean}`OnePoint ℂ`
+({forward}`TauCeti.RiemannSurface.analyticGenus_eq_zero_iff_nonempty_diffeomorph_onePoint`).
 
-* **Genus zero gives the sphere.** For a point `p`, Riemann–Roch for divisor sheaves
-  (`TauCeti.RiemannSurface.degree_add_one_sub_analyticGenus_le_finrank_divisorSheaf`) gives
-  `h⁰(𝒪(p)) ≥ deg p + 1 - g_an = 2`. So `𝒪(p)` has a section which is not constant: a
-  meromorphic function with at most a simple pole at `p` and holomorphic elsewhere. As a finite
-  holomorphic map to the sphere it has degree one
-  (`TauCeti.RiemannSurface.exists_finiteHolomorphicMap_degree_eq_one_of_analyticGenus_eq_zero`),
-  hence is a biholomorphism (`TauCeti.RiemannSurface.biholomorphOfDegreeEqOne`).
-* **The sphere has genus zero.** The analytic genus is invariant under biholomorphisms
-  (`Diffeomorph.analyticGenus_eq`): precomposition with a biholomorphism `φ : X ≃ Y` identifies
-  the structure sheaf of `Y` with the pushforward of that of `X`
-  (`TauCeti.holomorphicStructureSheafModules.isIso_homOfContMDiff`), and Čech cohomology pulls
-  back along it onto that of `X` (`TopCat.Hom.epi_cechCohomologyPullback`). Applied to `φ` and
-  to `φ.symm`, this gives surjections in both directions between `H¹(X, 𝒪)` and `H¹(Y, 𝒪)`, so
-  their dimensions agree, whether or not they are finite. On the sphere `H¹(𝒪) = 0`
-  (`TauCeti.RiemannSurface.analyticGenus_onePoint`).
+* *Genus zero gives the sphere.* For a point $`p`, Riemann–Roch for divisor sheaves
+  ({name}`TauCeti.RiemannSurface.degree_add_one_sub_analyticGenus_le_finrank_divisorSheaf`) gives
+  $`h^0(\mathcal{O}(p)) \ge \deg p + 1 - g_{\mathrm{an}} = 2`. So $`\mathcal{O}(p)` has a section
+  which is not constant: a meromorphic function with at most a simple pole at $`p` and holomorphic
+  elsewhere. As a finite holomorphic map to the sphere it has degree one
+  ({name}`TauCeti.RiemannSurface.exists_finiteHolomorphicMap_degree_eq_one_of_analyticGenus_eq_zero`),
+  hence is a biholomorphism ({name}`TauCeti.RiemannSurface.biholomorphOfDegreeEqOne`).
+* *The sphere has genus zero.* The analytic genus is invariant under biholomorphisms
+  ({forward}`Diffeomorph.analyticGenus_eq`): precomposition with a biholomorphism
+  $`\varphi : X \simeq Y` identifies the structure sheaf of $`Y` with the pushforward of that of
+  $`X` ({name}`TauCeti.holomorphicStructureSheafModules.isIso_homOfContMDiff`), and Čech cohomology
+  pulls back along it onto that of $`X` ({name}`TopCat.Hom.epi_cechCohomologyPullback`). Applied to
+  $`\varphi` and to $`\varphi^{-1}`, this gives surjections in both directions between
+  $`H^1(X, \mathcal{O})` and $`H^1(Y, \mathcal{O})`, so their dimensions agree, whether or not they
+  are finite. On the sphere $`H^1(\mathcal{O}) = 0`
+  ({forward}`TauCeti.RiemannSurface.analyticGenus_onePoint`).
 
 The biholomorphism to the sphere can be normalized at three distinct marked points, which it then
-sends to `0`, `1` and `∞` in exactly one way (`Diffeomorph.existsUnique_apply_eq_zero_one_infty`).
+sends to $`0`, $`1` and $`\infty` in exactly one way
+({name (scope := "TauCeti.Geometry.Manifold.Instances.OnePoint.Automorphism")}`Diffeomorph.existsUnique_apply_eq_zero_one_infty`).
 
 The comparison of the analytic genus with the topological genus
-`TauCeti.RiemannSurface.genus` is not made here.
+{name (scope := "TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.Genus")}`TauCeti.RiemannSurface.genus`
+is not made here.
 
 ## Main results
 
-* `Diffeomorph.analyticGenus_eq`: biholomorphic Riemann surfaces have the same analytic genus.
-* `TauCeti.RiemannSurface.analyticGenus_onePoint`: the Riemann sphere has analytic genus `0`.
-* `TauCeti.RiemannSurface.analyticGenus_eq_zero_iff_nonempty_diffeomorph_onePoint`: a compact
-  connected Riemann surface has analytic genus `0` exactly when
-  it is biholomorphic to the Riemann sphere.
+* {forward}`Diffeomorph.analyticGenus_eq`: biholomorphic Riemann surfaces have the same analytic
+  genus.
+* {forward}`TauCeti.RiemannSurface.analyticGenus_onePoint`: the Riemann sphere has analytic genus
+  $`0`.
+* {forward}`TauCeti.RiemannSurface.analyticGenus_eq_zero_iff_nonempty_diffeomorph_onePoint`: a
+  compact connected Riemann surface has analytic genus $`0` exactly when it is biholomorphic to the
+  Riemann sphere.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, GTM 81, Springer, 1981, §16 (a compact Riemann
+* O. Forster, _Lectures on Riemann Surfaces_, GTM 81, Springer, 1981, §16 (a compact Riemann
   surface of genus zero is biholomorphic to the Riemann sphere, by the Riemann–Roch theorem) and
-  Theorem 13.5 (`H¹(ℙ¹, 𝒪) = 0`).
+  Theorem 13.5 ($`H^1(\mathbb{P}^1, \mathcal{O}) = 0`).
 -/
 
 public noncomputable section
@@ -68,8 +77,8 @@ variable {X : Type} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(�
 
 namespace TauCeti.RiemannSurface
 
-/-- Precomposition with a biholomorphism `φ : X ≃ Y` maps the first Čech cohomology of the
-structure sheaf of `Y` onto that of `X`. -/
+/-- Precomposition with a biholomorphism $`\varphi : X \simeq Y` maps the first Čech cohomology of
+the structure sheaf of {lean}`Y` onto that of {lean}`X`. -/
 private theorem exists_surjective_cechCohomology_one (φ : X ≃ₘ^n⟮𝓘(ℂ), 𝓘(ℂ)⟯ Y) (hn : n ≠ 0) :
     ∃ e : (cechCohomology (TopCat.of Y) (ModuleCat.{0} ℂ) 1).obj
         (holomorphicStructureSheafModules 𝓘(ℂ) Y).obj →ₗ[ℂ]
@@ -87,7 +96,7 @@ private theorem exists_surjective_cechCohomology_one (φ : X ≃ₘ^n⟮𝓘(ℂ
 end TauCeti.RiemannSurface
 
 open TauCeti TauCeti.RiemannSurface in
-/-- **The analytic genus is a biholomorphism invariant.** Biholomorphic Riemann surfaces have
+/-- *The analytic genus is a biholomorphism invariant.* Biholomorphic Riemann surfaces have
 first Čech cohomology of their structure sheaves of the same dimension. -/
 theorem Diffeomorph.analyticGenus_eq (φ : X ≃ₘ^n⟮𝓘(ℂ), 𝓘(ℂ)⟯ Y) (hn : n ≠ 0) :
     analyticGenus X = analyticGenus Y := by
@@ -105,16 +114,16 @@ theorem Diffeomorph.analyticGenus_eq (φ : X ≃ₘ^n⟮𝓘(ℂ), 𝓘(ℂ)⟯ 
 
 namespace TauCeti.RiemannSurface
 
-/-- **The Riemann sphere has analytic genus zero**, since `H¹(ℙ¹, 𝒪) = 0`. -/
+/-- *The Riemann sphere has analytic genus zero*, since $`H^1(\mathbb{P}^1, \mathcal{O}) = 0`. -/
 @[simp]
 theorem analyticGenus_onePoint : analyticGenus (OnePoint ℂ) = 0 :=
   analyticGenus_eq_finrank_divisorCechCohomology.trans finrank_divisorCechCohomology_zero_one_sphere
 
 variable [CompactSpace X] [T2Space X] [ConnectedSpace X]
 
-/-- **Riemann surfaces of genus zero are the Riemann sphere.** A compact connected Riemann surface
-has analytic genus `0` exactly when it is biholomorphic to the
-Riemann sphere `OnePoint ℂ`. -/
+/-- *Riemann surfaces of genus zero are the Riemann sphere.* A compact connected Riemann surface
+has analytic genus $`0` exactly when it is biholomorphic to the
+Riemann sphere {lean}`OnePoint ℂ`. -/
 theorem analyticGenus_eq_zero_iff_nonempty_diffeomorph_onePoint :
     analyticGenus X = 0 ↔ Nonempty (X ≃ₘ⟮𝓘(ℂ), 𝓘(ℂ)⟯ OnePoint ℂ) := by
   refine ⟨fun h ↦ ?_, fun ⟨φ⟩ ↦ (φ.analyticGenus_eq (by simp)).trans analyticGenus_onePoint⟩

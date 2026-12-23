@@ -11,69 +11,94 @@ public import TauCeti.Analysis.Complex.RealChart
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 import Mathlib.MeasureTheory.Measure.WithDensity
 import TauCeti.Topology.Separation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The truncation of a sphere with moving input ends
 
-A sphere with moving input ends is the Riemann sphere with input punctures at points `c i` of `ℂ`
-and an output puncture at `∞`. The input end `i` is the image of the end lift
-`z ↦ c i + a i φ₀(z)` of the end of `0` of the thrice-punctured sphere, scaled by `a i ≠ 0`, and
-the output end is the end lift `φ_∞` of `∞`. A point with longitudinal coordinate `s` on the input
-end `i` lies at distance `‖a i‖ exp (-2πs) / 2` from `c i`
-(`TauCeti.ThricePuncturedSphere.norm_add_mul_cylindricalEndLift_sub`).
+A sphere with moving input ends is the Riemann sphere with input punctures at points $`c(i)` of
+$`\mathbb{C}` and an output puncture at $`\infty`. The input end $`i` is the image of the end lift
+$`z \mapsto c i + a i \varphi_0(z)` of the end of $`0` of the thrice-punctured sphere, scaled by
+$`a i \ne 0`, and the output end is the end lift $`\varphi_{\infty}` of $`\infty`. A point with
+longitudinal coordinate $`s` on the input end $`i` lies at distance $`\|a(i)\| \exp(-2\pi s) / 2`
+from $`c(i)` ({forward}`TauCeti.ThricePuncturedSphere.norm_add_mul_cylindricalEndLift_sub`).
 
-This file defines the truncation `Σ_R` of such a sphere, cut along the circle `s = R` of every input
-end and the circle `s = -R` of the output end. It is the compact domain over which the Floer
-energy and curvature integrals of maps from a sphere with moving input ends are taken, and the
-sphere minus its punctures is the increasing union of the `Σ_R`, so integrals over it are limits
-as `R → ∞`. For centers `0, 1` and scales `1, -1` it is the truncation `S_R` of the
-thrice-punctured sphere.
+This file defines the truncation $`\Sigma_R` of such a sphere, cut along the circle $`s = R` of
+every input end and the circle $`s = -R` of the output end. It is the compact domain over which the
+Floer energy and curvature integrals of maps from a sphere with moving input ends are taken, and the
+sphere minus its punctures is the increasing union of the $`\Sigma_R`, so integrals over it are
+limits as $`R \to \infty`. For centers $`0, 1` and scales $`1, -1` it is the truncation $`S_R` of
+the thrice-punctured sphere.
 
-The perturbation data on such a sphere are cut off by `β(±s - 1)` on the ends, so they vanish
-where `±s ≤ 1`. The file therefore places the parts `1 ≤ s ≤ R` of the input ends and
-`-R ≤ s ≤ -1` of the output end in `Σ_R`, under the hypotheses that the discs
-`‖w - c i‖ < ‖a i‖ / 2` are pairwise disjoint and lie in the disc `‖w‖ ≤ 2 exp (2π)`.
-Conversely, a point of `Σ_R` close to `c i`, or far from `0`, lies on one of these parts, so `Σ_R`
-splits into these end pieces and a core where the cut-off data vanish.
+The perturbation data on such a sphere are cut off by $`\beta(\pm s - 1)` on the ends, so they
+vanish where $`\pm s \le 1`. The file therefore places the parts $`1 \le s \le R` of the input ends
+and $`-R \le s \le -1` of the output end in $`\Sigma_R`, under the hypotheses that the discs
+$`\|w - c i\| < \|a i\| / 2` are pairwise disjoint and lie in the disc $`\|w\| \le 2 \exp (2\pi)`.
+Conversely, a point of $`\Sigma_R` close to $`c(i)`, or far from $`0`, lies on one of these parts,
+so $`\Sigma_R` splits into these end pieces and a core where the cut-off data vanish.
 
 ## Main definitions and results
 
-In the namespace `TauCeti.ThricePuncturedSphere`:
+In the namespace {name}`TauCeti.ThricePuncturedSphere`:
 
-* `puncturedSphereTruncation`: the truncation `Σ_R`, with `mem_puncturedSphereTruncation`,
-  `isCompact_puncturedSphereTruncation` and `ne_of_mem_puncturedSphereTruncation`. It increases
-  with `R` (`puncturedSphereTruncation_mono`), exhausts the sphere minus its punctures
-  (`iUnion_puncturedSphereTruncation`), and specializes to the truncation of the thrice-punctured
-  sphere (`puncturedSphereTruncation_eq_truncation`).
-* `hasDerivAt_add_mul_cylindricalEndLift`: the complex derivative of the end lift of an input end.
-* `det_fderiv_realChart_add_mul_cylindricalEndLift`: its Jacobian in real coordinates is
-  `4π² |w - c|²` at the point `w` it reaches.
-* `injOn_add_mul_cylindricalEndLift` and `injOn_realChart_add_mul_cylindricalEndLift`: the end
-  lift of an input end is injective on every horizontal strip of height one.
-* `realChart_add_mul_cylindricalEndLift_add_one`: in real coordinates it has period one in the
-  angular coordinate.
-* `add_mul_cylindricalEndLift_mem_puncturedSphereTruncation` and
-  `cylindricalEndLift_inf_mem_puncturedSphereTruncation`: the end pieces lie in `Σ_R`.
-* `nonempty_interior_puncturedSphereTruncation`: for finitely many pairwise disjoint input discs
-  with nonzero scales inside the disc `‖w‖ ≤ 2 exp (2π)`, `Σ_R` has nonempty interior for `R ≥ 1`.
-* `exists_add_mul_cylindricalEndLift_eq`: the converse for the input ends; for the output end it
-  is `Puncture.exists_cylindricalEndLift_inf_eq`.
-* `injective_of_pairwise_add_le_norm_sub`: the centers of pairwise disjoint discs are distinct.
-* `add_mul_cylindricalEndLift_ne`: a point with `s > 0` on an input end is no center, and
-  `equivRealProdCLM_symm_realChart_add_mul_cylindricalEndLift_ne`: the same in real coordinates.
-* `realChart_add_mul_cylindricalEndLift_endCoord`: in real coordinates, every point away from the
-  center of an input end is reached by its end lift at the end coordinate.
-* `norm_equivRealProdCLM_symm_realChart_add_mul_cylindricalEndLift_sub`: in real coordinates, the
-  distance to the center along an input end.
-* `exists_forall_comp_realChart_add_mul_cylindricalEndLift_eventuallyEq_zero` gives a height beyond
-  which a field supported away from the input center vanishes locally in its chart.
-* `closedBall_sdiff_iUnion_ball_eq_puncturedSphereTruncation`: `Σ_R` is a closed disc with open
-  discs around the centers removed.
-* `isCompact_preimage_puncturedSphereTruncation`, `preimage_puncturedSphereTruncation_subset`: in
-  real coordinates `Σ_R` is compact and avoids the centers.
-* `iUnion_preimage_puncturedSphereTruncation`: in real coordinates the `Σ_R` exhaust the sphere
-  minus its punctures, and `tendsto_setLIntegral_puncturedSphereTruncation`: so the lower
-  Lebesgue integrals over them converge to the integral over the sphere minus its punctures.
+* {forward (full := TauCeti.ThricePuncturedSphere.puncturedSphereTruncation)}`puncturedSphereTruncation`:
+  the truncation $`\Sigma_R`, with
+  {forward (full := TauCeti.ThricePuncturedSphere.mem_puncturedSphereTruncation)}`mem_puncturedSphereTruncation`,
+  {forward (full := TauCeti.ThricePuncturedSphere.isCompact_puncturedSphereTruncation)}`isCompact_puncturedSphereTruncation`
+  and
+  {forward (full := TauCeti.ThricePuncturedSphere.ne_of_mem_puncturedSphereTruncation)}`ne_of_mem_puncturedSphereTruncation`.
+  It increases with $`R`
+  ({forward (full := TauCeti.ThricePuncturedSphere.puncturedSphereTruncation_mono)}`puncturedSphereTruncation_mono`),
+  exhausts the sphere minus its punctures
+  ({forward (full := TauCeti.ThricePuncturedSphere.iUnion_puncturedSphereTruncation)}`iUnion_puncturedSphereTruncation`),
+  and specializes to the truncation of the thrice-punctured sphere
+  ({forward (full := TauCeti.ThricePuncturedSphere.puncturedSphereTruncation_eq_truncation)}`puncturedSphereTruncation_eq_truncation`).
+* {forward (full := TauCeti.ThricePuncturedSphere.hasDerivAt_add_mul_cylindricalEndLift)}`hasDerivAt_add_mul_cylindricalEndLift`:
+  the complex derivative of the end lift of an input end.
+* {forward (full := TauCeti.ThricePuncturedSphere.det_fderiv_realChart_add_mul_cylindricalEndLift)}`det_fderiv_realChart_add_mul_cylindricalEndLift`:
+  its Jacobian in real coordinates is $`4\pi^2 |w - c|^2` at the point $`w` it reaches.
+* {forward (full := TauCeti.ThricePuncturedSphere.injOn_add_mul_cylindricalEndLift)}`injOn_add_mul_cylindricalEndLift`
+  and
+  {forward (full := TauCeti.ThricePuncturedSphere.injOn_realChart_add_mul_cylindricalEndLift)}`injOn_realChart_add_mul_cylindricalEndLift`:
+  the end lift of an input end is injective on every horizontal strip of height one.
+* {forward (full := TauCeti.ThricePuncturedSphere.realChart_add_mul_cylindricalEndLift_add_one)}`realChart_add_mul_cylindricalEndLift_add_one`:
+  in real coordinates it has period one in the angular coordinate.
+* {forward (full := TauCeti.ThricePuncturedSphere.add_mul_cylindricalEndLift_mem_puncturedSphereTruncation)}`add_mul_cylindricalEndLift_mem_puncturedSphereTruncation`
+  and
+  {forward (full := TauCeti.ThricePuncturedSphere.cylindricalEndLift_inf_mem_puncturedSphereTruncation)}`cylindricalEndLift_inf_mem_puncturedSphereTruncation`:
+  the end pieces lie in $`\Sigma_R`.
+* {forward (full := TauCeti.ThricePuncturedSphere.nonempty_interior_puncturedSphereTruncation)}`nonempty_interior_puncturedSphereTruncation`:
+  for finitely many pairwise disjoint input discs with nonzero scales inside the disc
+  $`\|w\| \le 2 \exp (2\pi)`, $`\Sigma_R` has nonempty interior for $`R \ge 1`.
+* {forward (full := TauCeti.ThricePuncturedSphere.exists_add_mul_cylindricalEndLift_eq)}`exists_add_mul_cylindricalEndLift_eq`:
+  the converse for the input ends; for the output end it is
+  {name (full := TauCeti.ThricePuncturedSphere.Puncture.exists_cylindricalEndLift_inf_eq)}`Puncture.exists_cylindricalEndLift_inf_eq`.
+* {forward (full := TauCeti.ThricePuncturedSphere.injective_of_pairwise_add_le_norm_sub)}`injective_of_pairwise_add_le_norm_sub`:
+  the centers of pairwise disjoint discs are distinct.
+* {forward (full := TauCeti.ThricePuncturedSphere.add_mul_cylindricalEndLift_ne)}`add_mul_cylindricalEndLift_ne`:
+  a point with $`s > 0` on an input end is no center, and
+  {forward (full := TauCeti.ThricePuncturedSphere.equivRealProdCLM_symm_realChart_add_mul_cylindricalEndLift_ne)}`equivRealProdCLM_symm_realChart_add_mul_cylindricalEndLift_ne`:
+  the same in real coordinates.
+* {forward (full := TauCeti.ThricePuncturedSphere.realChart_add_mul_cylindricalEndLift_endCoord)}`realChart_add_mul_cylindricalEndLift_endCoord`:
+  in real coordinates, every point away from the center of an input end is reached by its end lift
+  at the end coordinate.
+* {forward (full := TauCeti.ThricePuncturedSphere.norm_equivRealProdCLM_symm_realChart_add_mul_cylindricalEndLift_sub)}`norm_equivRealProdCLM_symm_realChart_add_mul_cylindricalEndLift_sub`:
+  in real coordinates, the distance to the center along an input end.
+* {forward (full := TauCeti.ThricePuncturedSphere.exists_forall_comp_realChart_add_mul_cylindricalEndLift_eventuallyEq_zero)}`exists_forall_comp_realChart_add_mul_cylindricalEndLift_eventuallyEq_zero`
+  gives a height beyond which a field supported away from the input center vanishes locally in its
+  chart.
+* {forward (full := TauCeti.ThricePuncturedSphere.closedBall_sdiff_iUnion_ball_eq_puncturedSphereTruncation)}`closedBall_sdiff_iUnion_ball_eq_puncturedSphereTruncation`:
+  $`\Sigma_R` is a closed disc with open discs around the centers removed.
+* {forward (full := TauCeti.ThricePuncturedSphere.isCompact_preimage_puncturedSphereTruncation)}`isCompact_preimage_puncturedSphereTruncation`,
+  {forward (full := TauCeti.ThricePuncturedSphere.preimage_puncturedSphereTruncation_subset)}`preimage_puncturedSphereTruncation_subset`:
+  in real coordinates $`\Sigma_R` is compact and avoids the centers.
+* {forward (full := TauCeti.ThricePuncturedSphere.iUnion_preimage_puncturedSphereTruncation)}`iUnion_preimage_puncturedSphereTruncation`:
+  in real coordinates the $`\Sigma_R` exhaust the sphere minus its punctures, and
+  {forward (full := TauCeti.ThricePuncturedSphere.tendsto_setLIntegral_puncturedSphereTruncation)}`tendsto_setLIntegral_puncturedSphereTruncation`:
+  so the lower Lebesgue integrals over them converge to the integral over the sphere minus its
+  punctures.
 -/
 
 public section
@@ -88,30 +113,30 @@ open TauCeti.Complex (realChart injOn_realChart equivRealProdCLM_symm_realChart)
 
 variable {ι : Type*} {c a : ι → ℂ} {R : ℝ}
 
-/-- For a nonzero scale `a`, the radius `‖a‖ exp (-2π) / 2` of the disc around the center
-containing the part `s ≥ 1` of an input end is strictly less than `‖a‖ / 2`. -/
+/-- For a nonzero scale {lean}`a`, the radius $`\|a\| \exp (-2\pi) / 2` of the disc around the
+center containing the part $`s \ge 1` of an input end is strictly less than $`\|a\| / 2`. -/
 theorem norm_mul_exp_neg_two_pi_div_two_lt {a : ℂ} (ha : a ≠ 0) :
     ‖a‖ * Real.exp (-(2 * π)) / 2 < ‖a‖ / 2 := by
   have := norm_pos_iff.2 ha
   have : Real.exp (-(2 * π)) < 1 := Real.exp_lt_one_iff.2 (by linarith [Real.pi_pos])
   nlinarith
 
-/-- **The truncation of a sphere with moving input ends.** For input ends with centers `c i` and
-scales `a i`, the part of the plane cut off along the circle `s = R` of every input end and the
-circle `s = -R` of the output end at `∞`: the points at distance at least `‖a i‖ exp (-2πR) / 2`
-from every center `c i`, in the disc `‖w‖ ≤ 2 exp (2πR)`. -/
+/-- *The truncation of a sphere with moving input ends.* For input ends with centers $`c(i)` and
+scales $`a(i)`, the part of the plane cut off along the circle $`s = R` of every input end and the
+circle $`s = -R` of the output end at $`\infty`: the points at distance at least
+$`\|a(i)\| \exp(-2\pi R) / 2` from every center $`c(i)`, in the disc $`\|w\| \le 2 \exp(2\pi R)`. -/
 def puncturedSphereTruncation (c a : ι → ℂ) (R : ℝ) : Set ℂ :=
   {w | (∀ i, ‖a i‖ * Real.exp (-(2 * π * R)) / 2 ≤ ‖w - c i‖) ∧ ‖w‖ ≤ 2 * Real.exp (2 * π * R)}
 
-/-- Membership in the truncation `Σ_R` of a sphere with moving input ends. -/
+/-- Membership in the truncation $`\Sigma_R` of a sphere with moving input ends. -/
 @[simp]
 theorem mem_puncturedSphereTruncation {w : ℂ} :
     w ∈ puncturedSphereTruncation c a R ↔
       (∀ i, ‖a i‖ * Real.exp (-(2 * π * R)) / 2 ≤ ‖w - c i‖) ∧ ‖w‖ ≤ 2 * Real.exp (2 * π * R) :=
   Iff.rfl
 
-/-- The truncation `Σ_R` of a sphere with moving input ends is the disc `‖w‖ ≤ 2 exp (2πR)` with
-the holes `‖w - c i‖ < ‖a i‖ exp (-2πR) / 2` removed. -/
+/-- The truncation $`\Sigma_R` of a sphere with moving input ends is the disc
+$`\|w\| \le 2 \exp(2\pi R)` with the holes $`\|w - c(i)\| < \|a(i)\| \exp(-2\pi R) / 2` removed. -/
 theorem closedBall_sdiff_iUnion_ball_eq_puncturedSphereTruncation (R : ℝ) :
     Metric.closedBall (0 : ℂ) (2 * Real.exp (2 * π * R)) \
         ⋃ i, Metric.ball (c i) (‖a i‖ * Real.exp (-(2 * π * R)) / 2) =
@@ -132,8 +157,8 @@ theorem isCompact_puncturedSphereTruncation (c a : ι → ℂ) (R : ℝ) :
 theorem puncturedSphereTruncation_mono : Monotone (puncturedSphereTruncation c a) :=
   fun R R' hRR' w hw ↦ ⟨fun i ↦ le_trans (by gcongr) (hw.1 i), hw.2.trans (by gcongr)⟩
 
-/-- For the centers `0, 1` and the scales `1, -1`, the truncation of a sphere with moving input
-ends is the truncation `S_R` of the thrice-punctured sphere. -/
+/-- For the centers $`0, 1` and the scales $`1, -1`, the truncation of a sphere with moving input
+ends is the truncation $`S_R` of the thrice-punctured sphere. -/
 @[simp]
 theorem puncturedSphereTruncation_eq_truncation (R : ℝ) :
     puncturedSphereTruncation ![0, 1] ![1, -1] R = truncation R := by
@@ -172,8 +197,8 @@ theorem iUnion_puncturedSphereTruncation [Finite ι] (ha : ∀ i, a i ≠ 0) :
   obtain ⟨R, hR⟩ := ((eventually_all.2 hin).and hout).exists
   exact ⟨R, hR⟩
 
-/-- A point of the input end with center `c` and scale `a`, at longitudinal coordinate `s`, lies
-at distance `‖a‖ exp (-2πs) / 2` from the center. -/
+/-- A point of the input end with center {lean}`c` and scale {lean}`a`, at longitudinal coordinate
+$`s`, lies at distance $`\|a\| \exp(-2\pi s) / 2` from the center. -/
 theorem norm_add_mul_cylindricalEndLift_sub (c a z : ℂ) :
     ‖c + a * zero.cylindricalEndLift z - c‖ = ‖a‖ * Real.exp (-(2 * π * z.re)) / 2 := by
   have h := norm_cylindricalEndLift_sub_endCenter zero z
@@ -182,14 +207,15 @@ theorem norm_add_mul_cylindricalEndLift_sub (c a z : ℂ) :
   norm_num
   ring
 
-/-- The end lift `z ↦ c + a φ₀(z)` of an input end has complex derivative `a φ₀'(z)`. -/
+/-- The end lift $`z \mapsto c + a \varphi_0(z)` of an input end has complex derivative
+$`a \varphi_0'(z)`. -/
 theorem hasDerivAt_add_mul_cylindricalEndLift (c a w : ℂ) :
     HasDerivAt (fun z ↦ c + a * zero.cylindricalEndLift z)
       (a * deriv zero.cylindricalEndLift w) w :=
   ((zero.hasDerivAt_cylindricalEndLift _).differentiableAt.hasDerivAt.const_mul a).const_add c
 
-/-- The Jacobian of the end lift `z ↦ c + a φ₀(z)` of an input end, in real coordinates, is
-`4π² |w - c|²` at the point `w` it reaches. -/
+/-- The Jacobian of the end lift $`z \mapsto c + a \varphi_0(z)` of an input end, in real
+coordinates, is $`4\pi^2 |w - c|^2` at the point $`w` it reaches. -/
 theorem det_fderiv_realChart_add_mul_cylindricalEndLift (c a : ℂ) (ζ : ℝ × ℝ) :
     (fderiv ℝ (realChart fun z ↦ c + a * zero.cylindricalEndLift z) ζ).det =
       4 * π ^ 2 * ‖Complex.equivRealProdCLM.symm
@@ -201,8 +227,9 @@ theorem det_fderiv_realChart_add_mul_cylindricalEndLift (c a : ℂ) (ζ : ℝ ×
     abs_of_pos Real.pi_pos]
   ring
 
-/-- If the discs `‖w - c i‖ < ‖a i‖ / 2` are pairwise disjoint and lie in the disc
-`‖w‖ ≤ 2 exp (2π)`, then the part `1 ≤ s ≤ R` of every input end lies in the truncation `Σ_R`. -/
+/-- If the discs $`\|w - c i\| < \|a i\| / 2` are pairwise disjoint and lie in the disc
+$`\|w\| \le 2 \exp (2\pi)`, then the part $`1 \le s \le R` of every input end lies in the truncation
+$`\Sigma_R`. -/
 theorem add_mul_cylindricalEndLift_mem_puncturedSphereTruncation
     (hsep : Pairwise fun i j => ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖)
     (hout : ∀ i, ‖c i‖ + ‖a i‖ / 2 ≤ 2 * Real.exp (2 * π)) {i : ι} {z : ℂ}
@@ -230,8 +257,8 @@ theorem add_mul_cylindricalEndLift_mem_puncturedSphereTruncation
   · have htri : ‖w‖ ≤ ‖c i‖ + ‖w - c i‖ := by simpa using norm_add_le (c i) (w - c i)
     linarith [hout i]
 
-/-- If the discs `‖w - c i‖ < ‖a i‖ / 2` lie in the disc `‖w‖ ≤ 2 exp (2π)`, then the part
-`-R ≤ s ≤ -1` of the output end lies in the truncation `Σ_R`. -/
+/-- If the discs $`\|w - c i\| < \|a i\| / 2` lie in the disc $`\|w\| \le 2 \exp (2\pi)`, then the
+part $`-R \le s \le -1` of the output end lies in the truncation $`\Sigma_R`. -/
 theorem cylindricalEndLift_inf_mem_puncturedSphereTruncation
     (hout : ∀ i, ‖c i‖ + ‖a i‖ / 2 ≤ 2 * Real.exp (2 * π)) {z : ℂ} (h₁ : -R ≤ z.re)
     (h₂ : z.re ≤ -1) :
@@ -251,9 +278,9 @@ theorem cylindricalEndLift_inf_mem_puncturedSphereTruncation
     gcongr
     nlinarith
 
-/-- If the discs `‖w - c i‖ < ‖a i‖ / 2` of finitely many input ends with nonzero scales are
-pairwise disjoint and lie in the disc `‖w‖ ≤ 2 exp (2π)`, then for `R ≥ 1` the truncation `Σ_R` has
-nonempty interior. -/
+/-- If the discs $`\|w - c i\| < \|a i\| / 2` of finitely many input ends with nonzero scales are
+pairwise disjoint and lie in the disc $`\|w\| \le 2 \exp (2\pi)`, then for $`R \ge 1` the truncation
+$`\Sigma_R` has nonempty interior. -/
 theorem nonempty_interior_puncturedSphereTruncation [Finite ι] (ha : ∀ i, a i ≠ 0)
     (hsep : Pairwise fun i j => ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖)
     (hout : ∀ i, ‖c i‖ + ‖a i‖ / 2 ≤ 2 * Real.exp (2 * π)) (hR : 1 ≤ R) :
@@ -301,9 +328,9 @@ theorem nonempty_interior_puncturedSphereTruncation [Finite ι] (ha : ∀ i, a i
     rw [hnorm] at htri
     linarith [hout i₀]
 
-/-- For a nonzero scale `a`, a point at distance between `‖a‖ exp (-2πR) / 2` and
-`‖a‖ exp (-2πr) / 2` from `c` is the image of a point with `r ≤ s ≤ R` and `t ∈ [-1/2, 1/2)` on the
-input end with center `c` and scale `a`. -/
+/-- For a nonzero scale {lean}`a`, a point at distance between $`\|a\| \exp(-2\pi R) / 2` and
+$`\|a\| \exp(-2\pi r) / 2` from {lean}`c` is the image of a point with $`r \le s \le R` and
+$`t \in [-1/2, 1/2)` on the input end with center {lean}`c` and scale {lean}`a`. -/
 theorem exists_add_mul_cylindricalEndLift_eq {r : ℝ} {c a w : ℂ} (ha : a ≠ 0)
     (h₁ : ‖a‖ * Real.exp (-(2 * π * R)) / 2 ≤ ‖w - c‖)
     (h₂ : ‖w - c‖ ≤ ‖a‖ * Real.exp (-(2 * π * r)) / 2) :
@@ -327,7 +354,7 @@ theorem exists_add_mul_cylindricalEndLift_eq {r : ℝ} {c a w : ℂ} (ha : a ≠
     linarith
   · rw [cylindricalEndLift_endCoord zero hζ, mul_div_cancel₀ _ ha, add_sub_cancel]
 
-/-- If the discs `‖w - c i‖ < ‖a i‖ / 2` of the input ends, with nonzero scales, are pairwise
+/-- If the discs $`\|w - c i\| < \|a i\| / 2` of the input ends, with nonzero scales, are pairwise
 disjoint, the centers are pairwise distinct. -/
 theorem injective_of_pairwise_add_le_norm_sub (ha : ∀ i, a i ≠ 0)
     (hsep : Pairwise fun i j => ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖) : Function.Injective c :=
@@ -335,8 +362,8 @@ theorem injective_of_pairwise_add_le_norm_sub (ha : ∀ i, a i ≠ 0)
     rw [hc, sub_self, norm_zero] at h
     linarith [half_pos (norm_pos_iff.2 (ha i)), half_pos (norm_pos_iff.2 (ha j))]
 
-/-- If the discs `‖w - c i‖ < ‖a i‖ / 2` are pairwise disjoint, then a point with `s > 0` on an
-input end with nonzero scale is not the center of any input end. -/
+/-- If the discs $`\|w - c i\| < \|a i\| / 2` are pairwise disjoint, then a point with $`s > 0` on
+an input end with nonzero scale is not the center of any input end. -/
 theorem add_mul_cylindricalEndLift_ne
     (hsep : Pairwise fun i j => ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖) {i : ι} (ha : a i ≠ 0)
     {z : ℂ} (hz : 0 < z.re) (j : ι) : c i + a i * zero.cylindricalEndLift z ≠ c j := by
@@ -354,23 +381,23 @@ theorem add_mul_cylindricalEndLift_ne
     have := hsep hji
     linarith [norm_nonneg (a j), norm_sub_rev (c j) (c i)]
 
-/-- The end lift `z ↦ c + a φ₀(z)` of an input end with nonzero scale `a` is injective on every
-horizontal strip `t₀ ≤ Im z < t₀ + 1`. -/
+/-- The end lift $`z \mapsto c + a \varphi_0(z)` of an input end with nonzero scale {lean}`a` is
+injective on every horizontal strip $`t_0 \le \operatorname{Im} z < t_0 + 1`. -/
 theorem injOn_add_mul_cylindricalEndLift {c a : ℂ} (ha : a ≠ 0) (t₀ : ℝ) :
     InjOn (fun z ↦ c + a * zero.cylindricalEndLift z) {z | z.im ∈ Ico t₀ (t₀ + 1)} :=
   fun _ hp _ hq h ↦ zero.injOn_cylindricalEndLift t₀ hp hq <| by
     simpa only [add_right_inj, mul_right_inj' ha] using h
 
-/-- The end lift `z ↦ c + a φ₀(z)` of an input end with nonzero scale `a`, in real coordinates, is
-injective on every horizontal strip `S × [t₀, t₀ + 1)`. -/
+/-- The end lift $`z \mapsto c + a \varphi_0(z)` of an input end with nonzero scale {lean}`a`, in
+real coordinates, is injective on every horizontal strip $`S \times [t_0, t_0 + 1)`. -/
 theorem injOn_realChart_add_mul_cylindricalEndLift {c a : ℂ} (ha : a ≠ 0) {S : Set ℝ} {t₀ : ℝ} :
     InjOn (realChart fun z ↦ c + a * zero.cylindricalEndLift z) (S ×ˢ Ico t₀ (t₀ + 1)) :=
   injOn_realChart <| (injOn_add_mul_cylindricalEndLift ha t₀).mono <| by
     rintro _ ⟨p, hp, rfl⟩
     simpa using hp.2
 
-/-- The end lift `z ↦ c + a φ₀(z)` of an input end, in real coordinates, has period one in the
-angular coordinate. -/
+/-- The end lift $`z \mapsto c + a \varphi_0(z)` of an input end, in real coordinates, has period
+one in the angular coordinate. -/
 theorem realChart_add_mul_cylindricalEndLift_add_one (c a : ℂ) (s t : ℝ) :
     realChart (fun z ↦ c + a * zero.cylindricalEndLift z) (s, t + 1) =
       realChart (fun z ↦ c + a * zero.cylindricalEndLift z) (s, t) := by
@@ -379,8 +406,9 @@ theorem realChart_add_mul_cylindricalEndLift_add_one (c a : ℂ) (s t : ℝ) :
   rw [TauCeti.Complex.realChart_mk, TauCeti.Complex.realChart_mk, Complex.ofReal_add,
     Complex.ofReal_one, h]
 
-/-- In real coordinates, a point `z` away from the center `c` is reached by the end lift
-`w ↦ c + a φ₀(w)` of the input end with nonzero scale `a` at the end coordinate of `(z - c) / a`. -/
+/-- In real coordinates, a point {lean}`z` away from the center {lean}`c` is reached by the end lift
+$`w \mapsto c + a \varphi_0(w)` of the input end with nonzero scale {lean}`a` at the end coordinate
+of $`(z - c) / a`. -/
 theorem realChart_add_mul_cylindricalEndLift_endCoord {c a : ℂ} (ha : a ≠ 0) {z : ℝ × ℝ}
     (hz : Complex.equivRealProdCLM.symm z ≠ c) :
     realChart (fun w ↦ c + a * zero.cylindricalEndLift w)
@@ -393,8 +421,8 @@ theorem realChart_add_mul_cylindricalEndLift_endCoord {c a : ℂ} (ha : a ≠ 0)
     zero.cylindricalEndLift_endCoord hv, mul_div_cancel₀ _ ha, add_sub_cancel,
     ContinuousLinearEquiv.apply_symm_apply]
 
-/-- In real coordinates, a point of the input end with center `c` and scale `a`, at longitudinal
-coordinate `s`, lies at distance `‖a‖ exp (-2πs) / 2` from the center. -/
+/-- In real coordinates, a point of the input end with center {lean}`c` and scale {lean}`a`, at
+longitudinal coordinate $`s`, lies at distance $`\|a\| \exp(-2\pi s) / 2` from the center. -/
 theorem norm_equivRealProdCLM_symm_realChart_add_mul_cylindricalEndLift_sub (c a : ℂ)
     (ζ : ℝ × ℝ) :
     ‖Complex.equivRealProdCLM.symm (realChart (fun z ↦ c + a * zero.cylindricalEndLift z) ζ) - c‖ =
@@ -440,7 +468,7 @@ theorem preimage_puncturedSphereTruncation_subset (ha : ∀ i, a i ≠ 0) (R : �
       {z | ∀ i, Complex.equivRealProdCLM.symm z ≠ c i} :=
   fun _ hz i ↦ ne_of_mem_puncturedSphereTruncation (ha i) hz
 
-/-- For finitely many input ends with nonzero scales, the truncations `Σ_R` read in real
+/-- For finitely many input ends with nonzero scales, the truncations $`\Sigma_R` read in real
 coordinates exhaust the sphere minus its punctures: the points of the plane other than the centers
 of the input ends. -/
 theorem iUnion_preimage_puncturedSphereTruncation [Finite ι] (ha : ∀ i, a i ≠ 0) :
@@ -448,10 +476,11 @@ theorem iUnion_preimage_puncturedSphereTruncation [Finite ι] (ha : ∀ i, a i �
       {z : ℝ × ℝ | ∀ i, Complex.equivRealProdCLM.symm z ≠ c i} := by
   rw [← preimage_iUnion, iUnion_puncturedSphereTruncation ha, preimage_ofPred_eq]
 
-/-- **Integrals over the truncations of a sphere with moving input ends.** In the real coordinates,
-for finitely many input ends with nonzero scales and any measure `μ`, the lower Lebesgue integrals
-of a function `f : ℝ × ℝ → ℝ≥0∞` over the truncations `Σ_R` tend to its integral over the sphere
-minus its punctures, the points of the plane other than the centers, as `R → ∞`. -/
+/-- *Integrals over the truncations of a sphere with moving input ends.* In the real coordinates,
+for finitely many input ends with nonzero scales and any measure {lean}`μ`, the lower Lebesgue
+integrals of a function $`f : \mathbb{R} \times \mathbb{R} \to \mathbb{R}\ge0\infty` over the
+truncations $`\Sigma_R` tend to its integral over the sphere minus its punctures, the points of the
+plane other than the centers, as $`R \to \infty`. -/
 theorem tendsto_setLIntegral_puncturedSphereTruncation [Finite ι] (ha : ∀ i, a i ≠ 0)
     (μ : MeasureTheory.Measure (ℝ × ℝ)) (f : ℝ × ℝ → ENNReal) :
     Tendsto
@@ -465,9 +494,9 @@ theorem tendsto_setLIntegral_puncturedSphereTruncation [Finite ι] (ha : ∀ i, 
   exact h.congr fun R ↦ MeasureTheory.withDensity_apply f
     (isCompact_preimage_puncturedSphereTruncation c a R).isClosed.measurableSet
 
-/-- If the discs `‖w - c i‖ < ‖a i‖ / 2` are pairwise disjoint, then a point with `s > 0` of the
-chart `ψ_i = realChart (z ↦ c i + a i φ₀(z))` of an input end with nonzero scale is not the
-center of any input end. -/
+/-- If the discs $`\|w - c i\| < \|a i\| / 2` are pairwise disjoint, then a point with $`s > 0` of
+the chart $`\psi_i = \operatorname{realChart}(z \mapsto c(i) + a(i) \varphi_0(z))` of an input end
+with nonzero scale is not the center of any input end. -/
 theorem equivRealProdCLM_symm_realChart_add_mul_cylindricalEndLift_ne
     (hsep : Pairwise fun i j => ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖) {i : ι} (ha : a i ≠ 0)
     {ζ : ℝ × ℝ} (hζ : 0 < ζ.1) (j : ι) :

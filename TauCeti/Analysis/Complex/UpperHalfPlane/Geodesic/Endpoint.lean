@@ -12,74 +12,99 @@ import TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Affine
 import TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Translation
 import TauCeti.Analysis.Complex.UpperHalfPlane.Stabilizer
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.FixedPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ideal endpoints of a geodesic line
 
-The geodesic line `geodesicLine g` is the `g`-translate of the upward imaginary axis, which runs
-from the boundary point `0` to the boundary point `∞`. Its ideal endpoints are therefore
-`g • 0` (backward) and `g • ∞` (forward), for the action of `PSL(2, ℝ)` on `OnePoint ℝ`
-(`OnePoint.instMulActionPSL`). This file describes the arc of ideal points on each side of a
-geodesic line, and determines from the endpoints the side form `sideForm g` of `HalfPlane.lean`,
-whose sign on `ℍ` is the side of the line. The open arc of ideal points to the left of the line,
-`boundaryLeftHalfPlane g = g • {x : ℝ | x < 0}`, is described on its finite part by the same form
-(`coe_mem_boundaryLeftHalfPlane_iff`).
+The geodesic line {forward_lean (ns := TauCeti.UpperHalfPlane)}`geodesicLine g` is the
+$`g`-translate of the upward imaginary axis, which runs from the boundary point $`0` to the boundary
+point $`\infty`. Its ideal endpoints are therefore $`g \cdot 0` (backward) and $`g \cdot \infty`
+(forward), for the action of $`\operatorname{PSL}(2, \mathbb{R})` on {lean}`OnePoint ℝ`
+({name}`OnePoint.instMulActionPSL`). This file describes the arc of ideal points on each side of a
+geodesic line, and determines from the endpoints the side form
+{forward_lean (ns := TauCeti.UpperHalfPlane)}`sideForm g` of
+{module}`TauCeti.Analysis.Complex.UpperHalfPlane.HalfPlane`, whose sign on $`\mathbb{H}` is the side
+of the line. The open arc of ideal points to the left of the line,
+$`\operatorname{boundaryLeftHalfPlane}(g) = g \cdot \{x \in \mathbb{R} \mid x < 0\}`, is described
+on its finite part by the same form
+({forward (full := TauCeti.UpperHalfPlane.coe_mem_boundaryLeftHalfPlane_iff)}`coe_mem_boundaryLeftHalfPlane_iff`).
 
-In terms of the endpoints: a geodesic line from `∞` down to the real point `e` has
-`sideForm g z = e - Re z` (`sideForm_eq_of_smul_zero_eq_infty`), one from `e` up to `∞` has
-`sideForm g z = Re z - e` (`sideForm_eq_of_smul_infty_eq_infty`), and one between two real
-points `e₀` and `e₁` is the semicircle on the diameter `[e₀, e₁]`, with `sideForm g` a positive
-multiple of `(e₁ - e₀) (ρ² - |z - m|²)` for the midpoint `m` and the half-length `ρ`
-(`exists_sideForm_eq_of_smul_zero_of_smul_infty`); its left side contains `∞` exactly when
-`e₀ < e₁` (`infty_mem_boundaryLeftHalfPlane_iff`).
+In terms of the endpoints: a geodesic line from $`\infty` down to the real point $`e` has
+$`\operatorname{sideForm}(g, z) = e - \operatorname{Re} z`
+({forward (full := TauCeti.UpperHalfPlane.sideForm_eq_of_smul_zero_eq_infty)}`sideForm_eq_of_smul_zero_eq_infty`),
+one from $`e` up to $`\infty` has $`\operatorname{sideForm}(g, z) = \operatorname{Re} z - e`
+({forward (full := TauCeti.UpperHalfPlane.sideForm_eq_of_smul_infty_eq_infty)}`sideForm_eq_of_smul_infty_eq_infty`),
+and one between two real points $`e_0` and $`e_1` is the semicircle on the diameter $`[e_0, e_1]`,
+with {forward_lean (ns := TauCeti.UpperHalfPlane)}`sideForm g` a positive multiple of
+$`(e_1 - e_0)(\rho^2 - |z - m|^2)` for the midpoint $`m` and the half-length $`\rho`
+({forward (full := TauCeti.UpperHalfPlane.exists_sideForm_eq_of_smul_zero_of_smul_infty)}`exists_sideForm_eq_of_smul_zero_of_smul_infty`);
+its left side contains $`\infty` exactly when $`e_0 < e_1`
+({forward (full := TauCeti.UpperHalfPlane.infty_mem_boundaryLeftHalfPlane_iff)}`infty_mem_boundaryLeftHalfPlane_iff`).
 
 Finally, the endpoints determine the oriented geodesic up to reparametrisation: two elements with
 the same backward and forward endpoints differ by a dilation on the right
-(`exists_eq_mul_dilation_of_smul_zero_eq_of_smul_infty_eq`); in particular a geodesic line ending
-at `∞` is that of a translation (`exists_eq_upperRightHom_mul_dilation`). An element is determined
-by the point at parameter `0` and the forward endpoint
-(`eq_of_geodesicLine_zero_eq_of_smul_infty_eq`). Dually, an element fixing both endpoints of a
-geodesic line is a conjugate of a dilation, translating along that line
-(`exists_eq_conj_dilation_of_smul_eq_self`). Every hyperbolic element, the class of a matrix whose
-trace has absolute value greater than `2`, fixes two distinct ideal points
-(`Matrix.ProjectiveSpecialLinearGroup.exists_ne_smul_eq_self_of_two_lt_abs_trace`) and so is of
-this form (`exists_eq_conj_dilation_of_two_lt_abs_trace`). An element conjugating a nontrivial
-dilation to itself or to its inverse either is a dilation or exchanges `0` and `∞`
-(`exists_eq_dilation_or_antidiag_of_conj_dilation`).
+({forward (full := TauCeti.UpperHalfPlane.exists_eq_mul_dilation_of_smul_zero_eq_of_smul_infty_eq)}`exists_eq_mul_dilation_of_smul_zero_eq_of_smul_infty_eq`);
+in particular a geodesic line ending at $`\infty` is that of a translation
+({forward (full := TauCeti.UpperHalfPlane.exists_eq_upperRightHom_mul_dilation)}`exists_eq_upperRightHom_mul_dilation`).
+An element is determined by the point at parameter $`0` and the forward endpoint
+({forward (full := TauCeti.UpperHalfPlane.eq_of_geodesicLine_zero_eq_of_smul_infty_eq)}`eq_of_geodesicLine_zero_eq_of_smul_infty_eq`).
+Dually, an element fixing both endpoints of a geodesic line is a conjugate of a dilation,
+translating along that line
+({forward (full := TauCeti.UpperHalfPlane.exists_eq_conj_dilation_of_smul_eq_self)}`exists_eq_conj_dilation_of_smul_eq_self`).
+Every hyperbolic element, the class of a matrix whose trace has absolute value greater than $`2`,
+fixes two distinct ideal points
+({name}`Matrix.ProjectiveSpecialLinearGroup.exists_ne_smul_eq_self_of_two_lt_abs_trace`) and so is
+of this form
+({forward (full := TauCeti.UpperHalfPlane.exists_eq_conj_dilation_of_two_lt_abs_trace)}`exists_eq_conj_dilation_of_two_lt_abs_trace`).
+An element conjugating a nontrivial dilation to itself or to its inverse either is a dilation or
+exchanges $`0` and $`\infty`
+({forward (full := TauCeti.UpperHalfPlane.exists_eq_dilation_or_antidiag_of_conj_dilation)}`exists_eq_dilation_or_antidiag_of_conj_dilation`).
 
 ## Main declarations
 
-* `TauCeti.UpperHalfPlane.sideForm_eq_of_smul_zero_eq_infty`,
-  `sideForm_eq_of_smul_infty_eq_infty`, `exists_sideForm_eq_of_smul_zero_of_smul_infty`: the side
-  form of a geodesic line in terms of its endpoints.
-* `TauCeti.UpperHalfPlane.boundaryLeftHalfPlane g`: the open arc of ideal points to the left of
-  `geodesicLine g`, with `coe_mem_boundaryLeftHalfPlane_iff` and
-  `infty_mem_boundaryLeftHalfPlane_iff`.
-* `TauCeti.UpperHalfPlane.exists_geodesicLine_zero_eq_and_smul_infty_eq`: a geodesic line from any
-  point of `ℍ` to any ideal point.
-* `TauCeti.UpperHalfPlane.dilation_smul_eq_self_iff`: a nontrivial dilation fixes exactly the
-  ideal points `0` and `∞`.
-* `TauCeti.UpperHalfPlane.exists_eq_conj_dilation_of_two_lt_abs_trace`: the hyperbolic normal form,
-  every hyperbolic element of `PSL(2, ℝ)` is conjugate to a nontrivial dilation.
-* `TauCeti.UpperHalfPlane.exists_eq_dilation_or_antidiag_of_conj_dilation`: an element normalizing
-  the group generated by a nontrivial dilation is a dilation or exchanges `0` and `∞`.
-* `TauCeti.UpperHalfPlane.strictMono_re_geodesicLine`: along a semicircle from `e₀` to `e₁ > e₀`,
-  the real part increases strictly, between `e₀` and `e₁`.
-* `TauCeti.UpperHalfPlane.mem_range_geodesicLine_iff_normSq_eq`: the geodesic line from the real
-  point `e₀` to the real point `e₁` consists of the points `z` with
-  `|z|² = (e₀ + e₁) Re z - e₀ e₁`; along it the squared distance `|z - c|²` to a real point `c` is
-  an affine function of `Re z` (`normSq_sub_eq_of_mem_range_geodesicLine`), and a point of the
-  line is determined by its real part (`injOn_re_range_geodesicLine`).
-* `UpperHalfPlane.toPoint_smul_infty`: the affine map `toPoint A` fixes the ideal point `∞`.
+* {forward}`TauCeti.UpperHalfPlane.sideForm_eq_of_smul_zero_eq_infty`,
+  {forward (full := TauCeti.UpperHalfPlane.sideForm_eq_of_smul_infty_eq_infty)}`sideForm_eq_of_smul_infty_eq_infty`,
+  {forward (full := TauCeti.UpperHalfPlane.exists_sideForm_eq_of_smul_zero_of_smul_infty)}`exists_sideForm_eq_of_smul_zero_of_smul_infty`:
+  the side form of a geodesic line in terms of its endpoints.
+* {forward_lean}`TauCeti.UpperHalfPlane.boundaryLeftHalfPlane g`: the open arc of ideal points to
+  the left of {forward_lean (ns := TauCeti.UpperHalfPlane)}`geodesicLine g`, with
+  {forward (full := TauCeti.UpperHalfPlane.coe_mem_boundaryLeftHalfPlane_iff)}`coe_mem_boundaryLeftHalfPlane_iff`
+  and
+  {forward (full := TauCeti.UpperHalfPlane.infty_mem_boundaryLeftHalfPlane_iff)}`infty_mem_boundaryLeftHalfPlane_iff`.
+* {forward}`TauCeti.UpperHalfPlane.exists_geodesicLine_zero_eq_and_smul_infty_eq`: a geodesic line
+  from any point of $`\mathbb{H}` to any ideal point.
+* {forward}`TauCeti.UpperHalfPlane.dilation_smul_eq_self_iff`: a nontrivial dilation fixes exactly
+  the ideal points $`0` and $`\infty`.
+* {forward}`TauCeti.UpperHalfPlane.exists_eq_conj_dilation_of_two_lt_abs_trace`: the hyperbolic
+  normal form, every hyperbolic element of $`\operatorname{PSL}(2, \mathbb{R})` is conjugate to a
+  nontrivial dilation.
+* {forward}`TauCeti.UpperHalfPlane.exists_eq_dilation_or_antidiag_of_conj_dilation`: an element
+  normalizing the group generated by a nontrivial dilation is a dilation or exchanges $`0` and
+  $`\infty`.
+* {forward}`TauCeti.UpperHalfPlane.strictMono_re_geodesicLine`: along a semicircle from $`e_0` to
+  $`e_1 > e_0`, the real part increases strictly, between $`e_0` and $`e_1`.
+* {forward}`TauCeti.UpperHalfPlane.mem_range_geodesicLine_iff_normSq_eq`: the geodesic line from the
+  real point $`e_0` to the real point $`e_1` consists of the points $`z` with
+  $`|z|^2 = (e_0 + e_1) \operatorname{Re} z - e_0 e_1`; along it the squared distance $`|z - c|^2`
+  to a real point $`c` is an affine function of $`\operatorname{Re} z`
+  ({forward (full := TauCeti.UpperHalfPlane.normSq_sub_eq_of_mem_range_geodesicLine)}`normSq_sub_eq_of_mem_range_geodesicLine`),
+  and a point of the line is determined by its real part
+  ({forward (full := TauCeti.UpperHalfPlane.injOn_re_range_geodesicLine)}`injOn_re_range_geodesicLine`).
+* {forward}`UpperHalfPlane.toPoint_smul_infty`: the affine map
+  {forward_lean (ns := UpperHalfPlane)}`toPoint A` fixes the ideal point $`\infty`.
 
 ## Source
 
-Walkden, *Hyperbolic geometry* (MATH32051 lecture notes, Manchester 2019), §4.1 (the action of a
-Möbius transformation on `∂ℍ`, `γ(∞) = a/c`, `γ(-d/c) = ∞`) and §4.3 (geodesics are determined by
-their endpoints; Lemma 4.3.1, the semicircle with endpoints `ζ₋ < ζ₊` is carried to the imaginary
-axis by `z ↦ (z - ζ₊)/(z - ζ₋)`); Katok, *Fuchsian groups, geodesic flows on surfaces of
-constant negative curvature and symbolic coding of geodesics*, Clay Math. Proc. 10 (2010),
-Theorem 3.1 p. 10 (geodesics are semicircles and vertical lines).
+Walkden, _Hyperbolic geometry_ (MATH32051 lecture notes, Manchester 2019), §4.1 (the action of a
+Möbius transformation on $`\partial\mathbb{H}`, $`\gamma(\infty) = a/c`, $`\gamma(-d/c) = \infty`)
+and §4.3 (geodesics are determined by their endpoints; Lemma 4.3.1, the semicircle with endpoints
+$`\zeta_- < \zeta_+` is carried to the imaginary axis by $`z \mapsto (z - \zeta_+)/(z - \zeta_-)`);
+Katok, *Fuchsian groups, geodesic flows on surfaces of constant negative curvature and symbolic
+coding of geodesics*, Clay Math. Proc. 10 (2010), Theorem 3.1 p. 10 (geodesics are semicircles and
+vertical lines).
 -/
 
 public section
@@ -96,21 +121,21 @@ open Matrix.ProjectiveSpecialLinearGroup (upperRightHom upperRightHom_smul_coe
   mk_smul_zero_eq_coe_iff mk_smul_infty_eq_coe_iff)
 open Matrix.SpecialLinearGroup (dilation eq_dilation_two_mul_log)
 
-/-! ### Dilations and `pslS` on the ideal boundary -/
+/-! ### Dilations and {name}`pslS` on the ideal boundary -/
 
 -- Not `@[simp]`: `OnePoint.pslMk_smul` rewrites the left-hand sides of these three lemmas, a
 -- class of a matrix acting, into the `GL` action first.
-/-- A dilation fixes the ideal point `0`. -/
+/-- A dilation fixes the ideal point $`0`. -/
 theorem dilation_smul_zero (s : ℝ) :
     ((dilation s : SL(2, ℝ)) : PSL(2, ℝ)) • ((0 : ℝ) : OnePoint ℝ) = ((0 : ℝ) : OnePoint ℝ) := by
   simp [OnePoint.smul_some_eq_ite, Real.exp_ne_zero]
 
-/-- A dilation fixes the ideal point `∞`. -/
+/-- A dilation fixes the ideal point $`\infty`. -/
 theorem dilation_smul_infty (s : ℝ) :
     ((dilation s : SL(2, ℝ)) : PSL(2, ℝ)) • (∞ : OnePoint ℝ) = ∞ := by
   simp [OnePoint.smul_infty_eq_self_iff]
 
-/-- A dilation acts on the real ideal points as multiplication by `exp s`. -/
+/-- A dilation acts on the real ideal points as multiplication by $`\exp s`. -/
 theorem dilation_smul_coe (s x : ℝ) :
     ((dilation s : SL(2, ℝ)) : PSL(2, ℝ)) • (x : OnePoint ℝ) =
       ((Real.exp s * x : ℝ) : OnePoint ℝ) := by
@@ -118,7 +143,7 @@ theorem dilation_smul_coe (s x : ℝ) :
     rw [div_eq_mul_inv, ← Real.exp_neg, neg_neg, mul_right_comm, ← Real.exp_add, add_halves]
   simp [OnePoint.smul_some_eq_ite, Real.exp_ne_zero, h]
 
-/-- A nontrivial dilation fixes exactly the ideal points `0` and `∞`. -/
+/-- A nontrivial dilation fixes exactly the ideal points $`0` and $`\infty`. -/
 theorem dilation_smul_eq_self_iff {s : ℝ} (hs : s ≠ 0) {η : OnePoint ℝ} :
     ((dilation s : SL(2, ℝ)) : PSL(2, ℝ)) • η = η ↔ η = ((0 : ℝ) : OnePoint ℝ) ∨ η = ∞ := by
   induction η using OnePoint.rec with
@@ -136,17 +161,17 @@ theorem dilation_smul_eq_self_iff {s : ℝ} (hs : s ≠ 0) {η : OnePoint ℝ} :
     · rintro rfl
       simp
 
-/-- `pslS`, the class of `z ↦ -1/z`, sends the ideal point `0` to `∞`. -/
+/-- {name}`pslS`, the class of $`z \mapsto -1/z`, sends the ideal point $`0` to $`\infty`. -/
 @[simp]
 theorem pslS_smul_zero : pslS • ((0 : ℝ) : OnePoint ℝ) = ∞ := by
   simp [pslS_eq_mk, ModularGroup.coe_S]
 
-/-- `pslS`, the class of `z ↦ -1/z`, sends the ideal point `∞` to `0`. -/
+/-- {name}`pslS`, the class of $`z \mapsto -1/z`, sends the ideal point $`\infty` to $`0`. -/
 @[simp]
 theorem pslS_smul_infty : pslS • (∞ : OnePoint ℝ) = ((0 : ℝ) : OnePoint ℝ) := by
   simp [pslS_eq_mk, ModularGroup.coe_S, OnePoint.smul_infty_eq_ite]
 
-/-- Conjugating a dilation by `pslS` inverts it. -/
+/-- Conjugating a dilation by {name}`pslS` inverts it. -/
 theorem pslS_mul_dilation_mul_pslS (s : ℝ) :
     pslS * ((dilation s : SL(2, ℝ)) : PSL(2, ℝ)) * pslS =
       ((dilation (-s) : SL(2, ℝ)) : PSL(2, ℝ)) := by
@@ -161,19 +186,20 @@ theorem pslS_mul_dilation_mul_pslS (s : ℝ) :
 
 /-! ### The ideal arc on the left of a geodesic line -/
 
-/-- The open arc of ideal points to the left of `geodesicLine g`: the `g`-translate of the
-negative real numbers. -/
+/-- The open arc of ideal points to the left of {lean}`geodesicLine g`: the {lean}`g`-translate of
+the negative real numbers. -/
 def boundaryLeftHalfPlane (g : PSL(2, ℝ)) : Set (OnePoint ℝ) :=
   g • (((↑) : ℝ → OnePoint ℝ) '' Set.Iio 0)
 
 -- The body of `boundaryLeftHalfPlane` is not `@[expose]`d, so downstream modules rewrite with
 -- this.
-/-- Restatement of the body of `boundaryLeftHalfPlane`, unfolded from the `def`. -/
+/-- Restatement of the body of {name}`boundaryLeftHalfPlane`, unfolded from the definition. -/
 theorem boundaryLeftHalfPlane_def (g : PSL(2, ℝ)) :
     boundaryLeftHalfPlane g = g • (((↑) : ℝ → OnePoint ℝ) '' Set.Iio 0) := by
   rfl
 
-/-- Translating the left ideal arc of `g` by `h` gives the left ideal arc of `h * g`. -/
+/-- Translating the left ideal arc of {lean}`g` by {lean}`h` gives the left ideal arc of
+$`h \cdot g`. -/
 @[simp]
 theorem smul_boundaryLeftHalfPlane (h g : PSL(2, ℝ)) :
     h • boundaryLeftHalfPlane g = boundaryLeftHalfPlane (h * g) := by
@@ -196,8 +222,8 @@ theorem boundaryLeftHalfPlane_mul_dilation (g : PSL(2, ℝ)) (s : ℝ) :
     refine ⟨Real.exp (-s) * x, mul_neg_of_pos_of_neg (Real.exp_pos _) hx, ?_⟩
     rw [← mul_assoc, ← Real.exp_add, add_neg_cancel, Real.exp_zero, one_mul]
 
-/-- A real ideal point lies on the left ideal arc of `g` exactly when the side form is negative
-there. -/
+/-- A real ideal point lies on the left ideal arc of {lean}`g` exactly when the side form is
+negative there. -/
 theorem coe_mem_boundaryLeftHalfPlane_iff (g : PSL(2, ℝ)) (x : ℝ) :
     (x : OnePoint ℝ) ∈ boundaryLeftHalfPlane g ↔ sideForm g x < 0 := by
   induction g using QuotientGroup.induction_on with | H A => ?_
@@ -244,8 +270,9 @@ theorem sideForm_eq_zero_of_smul_infty_eq {g : PSL(2, ℝ)} {e : ℝ}
 
 /-! ### The side form in terms of the endpoints -/
 
-/-- A geodesic line running from `∞` down to the real point `e` is the vertical line `Re z = e`,
-with side form `e - Re z`: its left half-plane is `{Re z > e}`. -/
+/-- A geodesic line running from $`\infty` down to the real point {lean}`e` is the vertical line
+$`\operatorname{Re} z = e`, with side form $`e - \operatorname{Re} z`: its left half-plane is
+$`\{\operatorname{Re} z > e\}`. -/
 theorem sideForm_eq_of_smul_zero_eq_infty {g : PSL(2, ℝ)} {e : ℝ}
     (h₀ : g • ((0 : ℝ) : OnePoint ℝ) = ∞) (h₁ : g • (∞ : OnePoint ℝ) = e) (z : ℂ) :
     sideForm g z = e - z.re := by
@@ -257,8 +284,9 @@ theorem sideForm_eq_of_smul_zero_eq_infty {g : PSL(2, ℝ)} {e : ℝ}
   rw [h₀, ha] at hdet
   linear_combination (e - z.re) * hdet
 
-/-- A geodesic line running from the real point `e` up to `∞` is the vertical line `Re z = e`,
-with side form `Re z - e`: its left half-plane is `{Re z < e}`. -/
+/-- A geodesic line running from the real point {lean}`e` up to $`\infty` is the vertical line
+$`\operatorname{Re} z = e`, with side form $`\operatorname{Re} z - e`: its left half-plane is
+$`\{\operatorname{Re} z < e\}`. -/
 theorem sideForm_eq_of_smul_infty_eq_infty {g : PSL(2, ℝ)} {e : ℝ}
     (h₀ : g • ((0 : ℝ) : OnePoint ℝ) = e) (h₁ : g • (∞ : OnePoint ℝ) = ∞) (z : ℂ) :
     sideForm g z = z.re - e := by
@@ -270,9 +298,10 @@ theorem sideForm_eq_of_smul_infty_eq_infty {g : PSL(2, ℝ)} {e : ℝ}
   rw [h₁, hb] at hdet
   linear_combination (z.re - e) * hdet
 
-/-- A geodesic line running from the real point `e₀` to the real point `e₁` is the semicircle on
-the diameter `[e₀, e₁]`: its side form is a positive multiple of `(e₁ - e₀) (ρ² - |z - m|²)`, for
-the midpoint `m = (e₀ + e₁) / 2` and the half-length `ρ = (e₁ - e₀) / 2`. -/
+/-- A geodesic line running from the real point {lean}`e₀` to the real point {lean}`e₁` is the
+semicircle on the diameter $`[e_0, e_1]`: its side form is a positive multiple of
+$`(e_1 - e_0)(\rho^2 - |z - m|^2)`, for the midpoint $`m = (e_0 + e_1) / 2` and the half-length
+$`\rho = (e_1 - e_0) / 2`. -/
 theorem exists_sideForm_eq_of_smul_zero_of_smul_infty {g : PSL(2, ℝ)} {e₀ e₁ : ℝ}
     (h₀ : g • ((0 : ℝ) : OnePoint ℝ) = e₀) (h₁ : g • (∞ : OnePoint ℝ) = e₁) :
     ∃ κ : ℝ, 0 < κ ∧ ∀ z : ℂ, sideForm g z =
@@ -288,8 +317,8 @@ theorem exists_sideForm_eq_of_smul_zero_of_smul_infty {g : PSL(2, ℝ)} {e₀ e�
   linear_combination (-(A 1 0 * A 1 1) * (((e₁ - e₀) / 2) ^ 2 - ((z.re - (e₀ + e₁) / 2) *
     (z.re - (e₀ + e₁) / 2) + z.im * z.im))) * hdet
 
-/-- The ideal point `∞` lies on the left of the semicircle from `e₀` to `e₁` exactly when the
-semicircle runs from left to right, `e₀ < e₁`. -/
+/-- The ideal point $`\infty` lies on the left of the semicircle from {lean}`e₀` to {lean}`e₁`
+exactly when the semicircle runs from left to right, $`e_0 < e_1`. -/
 theorem infty_mem_boundaryLeftHalfPlane_iff {g : PSL(2, ℝ)} {e₀ e₁ : ℝ}
     (h₀ : g • ((0 : ℝ) : OnePoint ℝ) = e₀) (h₁ : g • (∞ : OnePoint ℝ) = e₁) :
     (∞ : OnePoint ℝ) ∈ boundaryLeftHalfPlane g ↔ e₀ < e₁ := by
@@ -321,8 +350,8 @@ private theorem re_geodesicLine_mk (A : SL(2, ℝ)) (t : ℝ) :
   rw [← add_div]
   congr 1 <;> ring
 
-/-- Along the geodesic line from `e₀` to `e₁`, the real part is the weighted mean of `e₀` and `e₁`
-with weights `d²` and `c² exp (2 t)`. -/
+/-- Along the geodesic line from {lean}`e₀` to {lean}`e₁`, the real part is the weighted mean of
+{lean}`e₀` and {lean}`e₁` with weights $`d^2` and $`c^2 \exp (2 t)`. -/
 private theorem re_geodesicLine_eq_of_smul_zero_of_smul_infty {A : SL(2, ℝ)} {e₀ e₁ : ℝ}
     (h₀ : (A : PSL(2, ℝ)) • ((0 : ℝ) : OnePoint ℝ) = e₀)
     (h₁ : (A : PSL(2, ℝ)) • (∞ : OnePoint ℝ) = e₁)
@@ -334,7 +363,7 @@ private theorem re_geodesicLine_eq_of_smul_zero_of_smul_infty {A : SL(2, ℝ)} {
   rw [re_geodesicLine_mk, ha, hb]
   ring
 
-/-- Along a semicircle running from `e₀` to `e₁ > e₀`, the real part increases strictly. -/
+/-- Along a semicircle running from {lean}`e₀` to $`e_1 > e_0`, the real part increases strictly. -/
 theorem strictMono_re_geodesicLine {g : PSL(2, ℝ)} {e₀ e₁ : ℝ}
     (h₀ : g • ((0 : ℝ) : OnePoint ℝ) = e₀) (h₁ : g • (∞ : OnePoint ℝ) = e₁) (h : e₀ < e₁) :
     StrictMono fun t ↦ (geodesicLine g t).re := by
@@ -351,7 +380,8 @@ theorem strictMono_re_geodesicLine {g : PSL(2, ℝ)} {e₀ e₁ : ℝ}
     positivity
   linear_combination key
 
-/-- Along a semicircle running from `e₀` to `e₁ > e₀`, the real part stays above `e₀`. -/
+/-- Along a semicircle running from {lean}`e₀` to $`e_1 > e_0`, the real part stays above
+{lean}`e₀`. -/
 theorem lt_re_geodesicLine {g : PSL(2, ℝ)} {e₀ e₁ : ℝ}
     (h₀ : g • ((0 : ℝ) : OnePoint ℝ) = e₀) (h₁ : g • (∞ : OnePoint ℝ) = e₁) (h : e₀ < e₁)
     (t : ℝ) : e₀ < (geodesicLine g t).re := by
@@ -363,7 +393,8 @@ theorem lt_re_geodesicLine {g : PSL(2, ℝ)} {e₀ e₁ : ℝ}
     positivity
   linear_combination key
 
-/-- Along a semicircle running from `e₀` to `e₁ > e₀`, the real part stays below `e₁`. -/
+/-- Along a semicircle running from {lean}`e₀` to $`e_1 > e_0`, the real part stays below
+{lean}`e₁`. -/
 theorem re_geodesicLine_lt {g : PSL(2, ℝ)} {e₀ e₁ : ℝ}
     (h₀ : g • ((0 : ℝ) : OnePoint ℝ) = e₀) (h₁ : g • (∞ : OnePoint ℝ) = e₁) (h : e₀ < e₁)
     (t : ℝ) : (geodesicLine g t).re < e₁ := by
@@ -375,9 +406,10 @@ theorem re_geodesicLine_lt {g : PSL(2, ℝ)} {e₀ e₁ : ℝ}
     positivity
   linear_combination key
 
-/-- **A geodesic line between two real points is a semicircle.** The geodesic line running from
-`e₀` to `e₁` consists of the points `z` of `ℍ` with `|z|² = (e₀ + e₁) Re z - e₀ e₁`, that is, on
-the circle with diameter `[e₀, e₁]`. -/
+/-- *A geodesic line between two real points is a semicircle.* The geodesic line running from
+{lean}`e₀` to {lean}`e₁` consists of the points {lean}`z` of $`\mathbb{H}` with
+$`|z|^2 = (e_0 + e_1) \operatorname{Re} z - e_0 e_1`, that is, on the circle with diameter
+$`[e_0, e_1]`. -/
 theorem mem_range_geodesicLine_iff_normSq_eq {g : PSL(2, ℝ)} {e₀ e₁ : ℝ}
     (h₀ : g • ((0 : ℝ) : OnePoint ℝ) = e₀) (h₁ : g • (∞ : OnePoint ℝ) = e₁) (z : ℍ) :
     z ∈ Set.range (geodesicLine g) ↔ Complex.normSq (z : ℂ) = (e₀ + e₁) * z.re - e₀ * e₁ := by
@@ -391,9 +423,9 @@ theorem mem_range_geodesicLine_iff_normSq_eq {g : PSL(2, ℝ)} {e₀ e₁ : ℝ}
     coe_re, coe_im]
   constructor <;> intro h <;> linear_combination (-1 : ℝ) * h
 
-/-- Along the geodesic line from `e₀` to `e₁`, the squared distance to a real point `c` is an
-affine function of the real part, with slope `e₀ + e₁ - 2 c`. So a circle centred at `c` meets
-the line in at most one point unless it is concentric with it. -/
+/-- Along the geodesic line from {lean}`e₀` to {lean}`e₁`, the squared distance to a real point
+{lean}`c` is an affine function of the real part, with slope $`e_0 + e_1 - 2 c`. So a circle centred
+at {lean}`c` meets the line in at most one point unless it is concentric with it. -/
 theorem normSq_sub_eq_of_mem_range_geodesicLine {g : PSL(2, ℝ)} {e₀ e₁ : ℝ}
     (h₀ : g • ((0 : ℝ) : OnePoint ℝ) = e₀) (h₁ : g • (∞ : OnePoint ℝ) = e₁) {z : ℍ}
     (hz : z ∈ Set.range (geodesicLine g)) (c : ℝ) :
@@ -403,8 +435,8 @@ theorem normSq_sub_eq_of_mem_range_geodesicLine {g : PSL(2, ℝ)} {e₀ e₁ : �
   rw [Complex.normSq_sub_ofReal, coe_re, coe_im]
   linear_combination h
 
-/-- **The real part is a coordinate along a semicircular geodesic**: two points of the geodesic
-line from the real point `e₀` to the real point `e₁` with the same real part coincide. -/
+/-- *The real part is a coordinate along a semicircular geodesic*: two points of the geodesic line
+from the real point {lean}`e₀` to the real point {lean}`e₁` with the same real part coincide. -/
 theorem injOn_re_range_geodesicLine {g : PSL(2, ℝ)} {e₀ e₁ : ℝ}
     (h₀ : g • ((0 : ℝ) : OnePoint ℝ) = e₀) (h₁ : g • (∞ : OnePoint ℝ) = e₁) :
     Set.InjOn UpperHalfPlane.re (Set.range (geodesicLine g)) := by
@@ -421,7 +453,8 @@ theorem injOn_re_range_geodesicLine {g : PSL(2, ℝ)} {e₀ e₁ : ℝ}
 
 /-! ### Existence and uniqueness from the endpoints -/
 
-/-- An element of `PSL(2, ℝ)` fixing the ideal points `0` and `∞` is a dilation. -/
+/-- An element of $`\operatorname{PSL}(2, \mathbb{R})` fixing the ideal points $`0` and $`\infty` is
+a dilation. -/
 theorem exists_eq_dilation_of_smul_zero_of_smul_infty {k : PSL(2, ℝ)}
     (h₀ : k • ((0 : ℝ) : OnePoint ℝ) = ((0 : ℝ) : OnePoint ℝ)) (h₁ : k • (∞ : OnePoint ℝ) = ∞) :
     ∃ s : ℝ, k = ((dilation s : SL(2, ℝ)) : PSL(2, ℝ)) := by
@@ -450,8 +483,8 @@ theorem exists_eq_mul_dilation_of_smul_zero_eq_of_smul_infty_eq {g g' : PSL(2, �
     (by rw [mul_smul, ← h₀, inv_smul_smul]) (by rw [mul_smul, ← h₁, inv_smul_smul])
   exact ⟨s, by rw [← hs, mul_inv_cancel_left]⟩
 
-/-- A geodesic line with forward endpoint `∞` is a vertical line: up to reparametrisation, its
-element of `PSL(2, ℝ)` is a translation. -/
+/-- A geodesic line with forward endpoint $`\infty` is a vertical line: up to reparametrisation, its
+element of $`\operatorname{PSL}(2, \mathbb{R})` is a translation. -/
 theorem exists_eq_upperRightHom_mul_dilation {g : PSL(2, ℝ)} (hg : g • (∞ : OnePoint ℝ) = ∞) :
     ∃ a s : ℝ, g = upperRightHom a * ((dilation s : SL(2, ℝ)) : PSL(2, ℝ)) := by
   obtain ⟨a, ha⟩ := OnePoint.ne_infty_iff_exists.1 fun h : g • ((0 : ℝ) : OnePoint ℝ) = ∞ ↦
@@ -461,8 +494,9 @@ theorem exists_eq_upperRightHom_mul_dilation {g : PSL(2, ℝ)} (hg : g • (∞ 
     (by rw [upperRightHom_smul_infty, hg])
   exact ⟨a, s, hs⟩
 
-/-- An element of `PSL(2, ℝ)` fixing both endpoints `g • 0` and `g • ∞` of the geodesic line of
-`g` is the conjugate by `g` of a dilation: it translates along that line. -/
+/-- An element of $`\operatorname{PSL}(2, \mathbb{R})` fixing both endpoints $`g \cdot 0` and
+$`g \cdot \infty` of the geodesic line of {lean}`g` is the conjugate by {lean}`g` of a dilation: it
+translates along that line. -/
 theorem exists_eq_conj_dilation_of_smul_eq_self {k g : PSL(2, ℝ)}
     (h₀ : k • g • ((0 : ℝ) : OnePoint ℝ) = g • ((0 : ℝ) : OnePoint ℝ))
     (h₁ : k • g • (∞ : OnePoint ℝ) = g • (∞ : OnePoint ℝ)) :
@@ -471,10 +505,10 @@ theorem exists_eq_conj_dilation_of_smul_eq_self {k g : PSL(2, ℝ)}
     (by rw [mul_smul, mul_smul, h₀, inv_smul_smul]) (by rw [mul_smul, mul_smul, h₁, inv_smul_smul])
   exact ⟨s, by rw [← hs]; group⟩
 
-/-- **Elements preserving the axis of a dilation.** An element of `PSL(2, ℝ)` conjugating a
-nontrivial dilation to itself or to its inverse preserves the imaginary axis: it is a dilation,
-translating along the axis, or the class of an antidiagonal matrix `!![0, b; c, 0]`, exchanging
-its endpoints `0` and `∞`. -/
+/-- *Elements preserving the axis of a dilation.* An element of $`\operatorname{PSL}(2, \mathbb{R})`
+conjugating a nontrivial dilation to itself or to its inverse preserves the imaginary axis: it is a
+dilation, translating along the axis, or the class of an antidiagonal matrix
+{forward_lean}`!![0, b; c, 0]`, exchanging its endpoints $`0` and $`\infty`. -/
 theorem exists_eq_dilation_or_antidiag_of_conj_dilation {s : ℝ} (hs : s ≠ 0) {h : PSL(2, ℝ)}
     (hconj : h * ((dilation s : SL(2, ℝ)) : PSL(2, ℝ)) * h⁻¹ = dilation s ∨
       h * ((dilation s : SL(2, ℝ)) : PSL(2, ℝ)) * h⁻¹ = ((dilation s : SL(2, ℝ)) : PSL(2, ℝ))⁻¹) :
@@ -498,9 +532,10 @@ theorem exists_eq_dilation_or_antidiag_of_conj_dilation {s : ℝ} (hs : s ≠ 0)
       ((mk_smul_infty_eq_infty_iff X).2 h₁₀))
   · exact Or.inr ⟨X, rfl, h₀₀, h₁₁⟩
 
-/-- **Hyperbolic normal form.** The class in `PSL(2, ℝ)` of a matrix of `SL(2, ℝ)` whose trace has
-absolute value greater than `2` is conjugate to a nontrivial dilation: it fixes two distinct ideal
-points and translates along the geodesic line joining them. -/
+/-- *Hyperbolic normal form.* The class in $`\operatorname{PSL}(2, \mathbb{R})` of a matrix of
+$`\operatorname{SL}(2, \mathbb{R})` whose trace has absolute value greater than $`2` is conjugate to
+a nontrivial dilation: it fixes two distinct ideal points and translates along the geodesic line
+joining them. -/
 theorem exists_eq_conj_dilation_of_two_lt_abs_trace {A : SL(2, ℝ)}
     (h : 2 < |(A : Matrix (Fin 2) (Fin 2) ℝ).trace|) :
     ∃ (g : PSL(2, ℝ)) (s : ℝ), s ≠ 0 ∧
@@ -515,7 +550,8 @@ theorem exists_eq_conj_dilation_of_two_lt_abs_trace {A : SL(2, ℝ)}
     QuotientGroup.eq_one_iff, Matrix.SpecialLinearGroup.mem_center_iff_eq_one_or_eq_neg_one] at hs
   rcases hs with rfl | rfl <;> norm_num at h
 
-/-- A geodesic line from any point of `ℍ` to any ideal point, starting at parameter `0`. -/
+/-- A geodesic line from any point of $`\mathbb{H}` to any ideal point, starting at parameter $`0`.
+-/
 theorem exists_geodesicLine_zero_eq_and_smul_infty_eq (z : ℍ) (ξ : OnePoint ℝ) :
     ∃ g : PSL(2, ℝ), geodesicLine g 0 = z ∧ g • (∞ : OnePoint ℝ) = ξ := by
   obtain ⟨k, hk⟩ := MulAction.exists_smul_eq PSL(2, ℝ) (∞ : OnePoint ℝ) ξ
@@ -530,8 +566,8 @@ theorem exists_geodesicLine_zero_eq_and_smul_infty_eq (z : ℍ) (ξ : OnePoint �
       smul_inv_smul]
   · rw [mul_smul, mul_smul, dilation_smul_infty, upperRightHom_smul_infty, hk]
 
-/-- An element of `PSL(2, ℝ)` is determined by the point of its geodesic line at parameter `0`
-together with its forward endpoint. -/
+/-- An element of $`\operatorname{PSL}(2, \mathbb{R})` is determined by the point of its geodesic
+line at parameter $`0` together with its forward endpoint. -/
 theorem eq_of_geodesicLine_zero_eq_of_smul_infty_eq {g g' : PSL(2, ℝ)}
     (h₀ : geodesicLine g 0 = geodesicLine g' 0) (h₁ : g • (∞ : OnePoint ℝ) = g' • ∞) :
     g = g' := by
@@ -564,7 +600,8 @@ open TauCeti.UpperHalfPlane
 open Matrix.ProjectiveSpecialLinearGroup (upperRightHom upperRightHom_smul_infty)
 open Matrix.SpecialLinearGroup (dilation)
 
-/-- The affine map `toPoint A`, `z ↦ Re A + Im A · z`, fixes the ideal point `∞`. -/
+/-- The affine map {lean}`toPoint A`,
+$`z \mapsto \operatorname{Re} A + \operatorname{Im} A \cdot z`, fixes the ideal point $`\infty`. -/
 @[simp]
 theorem toPoint_smul_infty (A : ℍ) : toPoint A • (∞ : OnePoint ℝ) = ∞ := by
   -- `toPoint A` is the translation by `Re A` after the dilation by `Im A`, by faithfulness

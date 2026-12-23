@@ -24,106 +24,117 @@ import TauCeti.Analysis.SpecialFunctions.Complex.CircleMap
 import TauCeti.MeasureTheory.Integral.Circle.Haar
 import TauCeti.MeasureTheory.Integral.ContinuousMap
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Riemann–Hilbert problem on the disc with boundary values on a rotating line
 
-Fix an integer `k`. The file `TauCeti.Analysis.Complex.UnitDisc.RotatingLine.Boundary` computes the
-kernel of the Cauchy–Riemann operator `∂/∂(conj z)` on the closed unit disc with the boundary
-condition `u w = w ^ k * conj (u w)` on the unit circle, that is `u(e^{iθ}) ∈ e^{ikθ/2} ℝ`, whose
-loop of real lines has Maslov index `k`. This file treats the cokernel side, following the Fourier
-series computation of McDuff and Salamon, Theorem C.4.1.
+Fix an integer $`k`. The file {module}`TauCeti.Analysis.Complex.UnitDisc.RotatingLine.Boundary`
+computes the kernel of the Cauchy–Riemann operator $`\partial/\partial(\operatorname{conj}(z))` on
+the closed unit disc with the boundary condition $`u(w) = w^k \cdot \operatorname{conj}(u(w))` on
+the unit circle, that is $`u(e^{i\theta}) \in e^{ik\theta/2} \mathbb{R}`, whose loop of real lines
+has Maslov index $`k`. This file treats the cokernel side, following the Fourier series computation
+of McDuff and Salamon, Theorem C.4.1.
 
-**The boundary problem.** For a function `φ` on the unit circle, the *Riemann–Hilbert problem*
-asks for `h` holomorphic on the open disc and continuous on the closed disc with
-`h w - w ^ k * conj (h w) = φ w` on the circle. The left side always satisfies
-`ψ w = -(w ^ k * conj (ψ w))`, so `φ(e^{iθ})` is required to lie on the line `i e^{ikθ/2} ℝ`.
-Write `c n` for the `n`-th Fourier coefficient of `θ ↦ φ(e^{iθ})` on `[0, 2π]`. The condition
-on `φ` reads `c n = -conj (c (k - n))`, and for `h = ∑ aₙ zⁿ` the problem reads
-`aₙ - conj a_{k-n} = c n` for every integer `n`, with `aₙ = 0` for `n < 0`. If the Fourier
-coefficients are summable, the problem is solved by
+*The boundary problem.* For a function $`\varphi` on the unit circle, the _Riemann–Hilbert problem_
+asks for $`h` holomorphic on the open disc and continuous on the closed disc with
+$`h(w) - w^k \cdot \operatorname{conj}(h(w)) = \varphi(w)` on the circle. The left side always
+satisfies $`\psi(w) = -(w^k \cdot \operatorname{conj}(\psi(w)))`, so $`\varphi(e^{i\theta})` is
+required to lie on the line $`i e^{ik\theta/2} \mathbb{R}`. Write $`c(n)` for the $`n`-th Fourier
+coefficient of $`\theta \mapsto \varphi(e^{i\theta})` on $`[0, 2\pi]`. The condition on $`\varphi`
+reads $`c(n) = -\operatorname{conj}(c(k - n))`, and for $`h = \sum a_n z^n` the problem reads
+$`a_n - \operatorname{conj}(a_{k-n}) = c(n)` for every integer $`n`, with $`a_n = 0` for $`n < 0`.
+If the Fourier coefficients are summable, the problem is solved by
 
-`aₙ = c n / 2` for `0 ≤ n ≤ k` and `aₙ = c n` for `n > k`
+$`a_n = c n / 2` for $`0 \le n \le k` and $`a_n = c n` for $`n > k`
 
-(`TauCeti.unitDiscRiemannHilbertSolution`), exactly when `c n = 0` for `k < n < 0`. Those
-`-1 - k` complex numbers come in conjugate pairs `c n = -conj (c (k - n))`, so they are `-1 - k`
-real conditions. For `k ≥ -1` there are none and the problem is always solvable
-(`TauCeti.exists_diffContOnCl_sub_zpow_mul_conj_eq`); for `k ≤ -2` the conditions are necessary
-too (`TauCeti.exists_diffContOnCl_sub_zpow_mul_conj_eq_iff`), since a function holomorphic on the
-disc has vanishing negative Fourier coefficients on the circle. A function `φ` with
-`θ ↦ φ(e^{iθ})` of class `C²` has Fourier coefficients of size `O(n⁻²)`, which are summable
-(`TauCeti.summable_fourierCoeffOn_circleMap_of_contDiff`), and summable Fourier coefficients
-of a continuous `θ ↦ φ(e^{iθ})` sum to `φ` on the circle
-(`TauCeti.hasSum_fourierCoeffOn_circleMap_mul_zpow`).
+({forward}`TauCeti.unitDiscRiemannHilbertSolution`), exactly when $`c(n) = 0` for $`k < n < 0`.
+Those $`-1 - k` complex numbers come in conjugate pairs $`c(n) = -\operatorname{conj}(c(k - n))`, so
+they are $`-1 - k` real conditions. For $`k \ge -1` there are none and the problem is always
+solvable ({forward}`TauCeti.exists_diffContOnCl_sub_zpow_mul_conj_eq`); for $`k \le -2` the
+conditions are necessary too ({forward}`TauCeti.exists_diffContOnCl_sub_zpow_mul_conj_eq_iff`),
+since a function holomorphic on the disc has vanishing negative Fourier coefficients on the circle.
+A function $`\varphi` with $`\theta \mapsto \varphi(e^{i\theta})` of class $`C^2` has Fourier
+coefficients of size $`O(n^{-2})`, which are summable
+({name}`TauCeti.summable_fourierCoeffOn_circleMap_of_contDiff`), and summable Fourier coefficients
+of a continuous $`\theta \mapsto \varphi(e^{i\theta})` sum to $`\varphi` on the circle
+({name}`TauCeti.hasSum_fourierCoeffOn_circleMap_mul_zpow`).
 
-**Hölder data.** For `α`-Hölder data, `0 < α < 1`, the Fourier coefficients need not be summable,
-and the solution is built from the Cauchy integral instead: by Privalov's theorem it extends to an
-`α`-Hölder function `G` on the closed disc whose boundary values have the Fourier coefficients `c n`
-for `n ≥ 0` and `0` for `n < 0`. So `h = G - ∑_{0 ≤ n ≤ k} (c n / 2) zⁿ` has on the circle the
-Fourier coefficients `aₙ` above, and solves the problem when `c n = 0` for `k < n < 0`, in
-particular for every `k ≥ -1`
-(`TauCeti.exists_holderOnWith_closedBall_sub_zpow_mul_conj_eq_of_fourierCoeffOn_eq_zero`,
-`TauCeti.exists_holderOnWith_closedBall_sub_zpow_mul_conj_eq`). If moreover `φ` has an
-`α`-Hölder derivative along the rotations, the derivative of `h` extends to an `α`-Hölder function
-on the closed disc
-(`TauCeti.exists_holderOnWith_closedBall_deriv_sub_zpow_mul_conj_eq_of_fourierCoeffOn_eq_zero`,
-`TauCeti.exists_holderOnWith_closedBall_deriv_sub_zpow_mul_conj_eq`):
-the boundary values of `G` then have the extension of the Cauchy integral of that derivative as
-their derivative along the rotations, and `TauCeti.Analysis.Complex.BoundaryHolder` applies.
+*Hölder data.* For $`\alpha`-Hölder data, $`0 < \alpha < 1`, the Fourier coefficients need not be
+summable, and the solution is built from the Cauchy integral instead: by Privalov's theorem it
+extends to an $`\alpha`-Hölder function $`G` on the closed disc whose boundary values have the
+Fourier coefficients $`c(n)` for $`n \ge 0` and $`0` for $`n < 0`. So
+$`h = G - \sum_{0 \le n \le k} (c n / 2) z^n` has on the circle the Fourier coefficients $`a_n`
+above, and solves the problem when $`c(n) = 0` for $`k < n < 0`, in particular for every $`k \ge -1`
+({forward}`TauCeti.exists_holderOnWith_closedBall_sub_zpow_mul_conj_eq_of_fourierCoeffOn_eq_zero`,
+{forward}`TauCeti.exists_holderOnWith_closedBall_sub_zpow_mul_conj_eq`). If moreover $`\varphi` has
+an $`\alpha`-Hölder derivative along the rotations, the derivative of $`h` extends to an
+$`\alpha`-Hölder function on the closed disc
+({forward}`TauCeti.exists_holderOnWith_closedBall_deriv_sub_zpow_mul_conj_eq_of_fourierCoeffOn_eq_zero`,
+{forward}`TauCeti.exists_holderOnWith_closedBall_deriv_sub_zpow_mul_conj_eq`): the boundary values
+of $`G` then have the extension of the Cauchy integral of that derivative as their derivative along
+the rotations, and {module}`TauCeti.Analysis.Complex.BoundaryHolder` applies.
 
-**Surjectivity.** For `k ≥ -1` the operator `∂/∂(conj z)` with this boundary condition is
-onto, on compactly supported `C²` data
-(`TauCeti.exists_conjWirtingerDeriv_eq_and_eq_zpow_mul_conj`): a solution of
-`∂u/∂(conj z) = f` on the open disc with `u w = w ^ k * conj (u w)` on the circle is
-`u = T f + h`, where `T f` is the Cauchy transform of `f`, which inverts `∂/∂(conj z)` on the whole
-plane and is `C²`, and `h` solves the Riemann–Hilbert problem with
-`φ w = w ^ k * conj (T f w) - T f w`, correcting the boundary values. The solution is unique up
-to the kernel `TauCeti.unitDiscCauchyRiemannKernel k`
-(`TauCeti.domRestrict_sub_mem_unitDiscCauchyRiemannKernel`); for `k = 3` the kernel consists of
-the cubics `a₀ + a₁ z + conj a₁ z ^ 2 + conj a₀ z ^ 3`, so a solution is determined by its centre
-value and first jet
-(`TauCeti.eqOn_of_conjWirtingerDeriv_eq_of_eq_zpow_mul_conj_of_eq_of_fderiv_eq`). So for `k ≥ -1`
-the operator has no cokernel on this class of data, and the index `k + 1` predicted by the
-Riemann–Roch formula `n χ + μ` with `n = 1`, `χ = 1`, `μ = k` is the dimension of its kernel.
+*Surjectivity.* For $`k \ge -1` the operator $`\partial/\partial(\operatorname{conj}(z))` with this
+boundary condition is onto, on compactly supported $`C^2` data
+({forward}`TauCeti.exists_conjWirtingerDeriv_eq_and_eq_zpow_mul_conj`): a solution of
+$`\partial u/\partial(\operatorname{conj}(z)) = f` on the open disc with
+$`u(w) = w^k \cdot \operatorname{conj}(u(w))` on the circle is $`u = T(f) + h`, where $`T(f)` is the
+Cauchy transform of $`f`, which inverts $`\partial/\partial(\operatorname{conj}(z))` on the whole
+plane and is $`C^2`, and $`h` solves the Riemann–Hilbert problem with
+$`\varphi(w) = w^k \cdot \operatorname{conj}(T(f, w)) - T(f, w)`, correcting the boundary values.
+The solution is unique up to the kernel {forward_lean}`TauCeti.unitDiscCauchyRiemannKernel k`
+({forward}`TauCeti.domRestrict_sub_mem_unitDiscCauchyRiemannKernel`); for $`k = 3` the kernel
+consists of the cubics
+$`a_0 + a_1(z) + \operatorname{conj}(a_1, z)^2 + \operatorname{conj}(a_0, z)^3`, so a solution is
+determined by its centre value and first jet
+({forward}`TauCeti.eqOn_of_conjWirtingerDeriv_eq_of_eq_zpow_mul_conj_of_eq_of_fderiv_eq`). So for
+$`k \ge -1` the operator has no cokernel on this class of data, and the index $`k + 1` predicted by
+the Riemann–Roch formula $`n \chi + \mu` with $`n = 1`, $`\chi = 1`, $`\mu = k` is the dimension of
+its kernel.
 
 ## Main definitions
 
-* `TauCeti.unitDiscRiemannHilbertSolution k φ`: the power series `∑ aₙ zⁿ` with `aₙ = c n / 2`
-  for `0 ≤ n ≤ k` and `aₙ = c n` for `n > k`.
+* {forward_lean}`TauCeti.unitDiscRiemannHilbertSolution k φ`: the power series $`\sum a_n z^n` with
+  $`a_n = c n / 2` for $`0 \le n \le k` and $`a_n = c n` for $`n > k`.
 
 ## Main results
 
-* `TauCeti.hasSum_unitDiscRiemannHilbertSolution`: for summable nonnegative-index Fourier
+* {forward}`TauCeti.hasSum_unitDiscRiemannHilbertSolution`: for summable nonnegative-index Fourier
   coefficients the series converges on the closed disc.
-* `TauCeti.diffContOnCl_unitDiscRiemannHilbertSolution`: for summable nonnegative-index Fourier
-  coefficients the series is holomorphic on the open disc and continuous on the closed disc.
-* `TauCeti.unitDiscRiemannHilbertSolution_sub_zpow_mul_conj`: it solves the Riemann–Hilbert
-  problem when `c n = 0` for `k < n < 0`.
-* `TauCeti.exists_diffContOnCl_sub_zpow_mul_conj_eq_iff`: the problem is solvable exactly when
-  `c n = 0` for `k < n < 0`.
-* `TauCeti.exists_diffContOnCl_sub_zpow_mul_conj_eq`: for `k ≥ -1` it is always solvable.
-* `TauCeti.exists_holderOnWith_closedBall_sub_zpow_mul_conj_eq_of_fourierCoeffOn_eq_zero`,
-  `TauCeti.exists_holderOnWith_closedBall_sub_zpow_mul_conj_eq`: for `α`-Hölder data there is a
-  solution `α`-Hölder on the closed disc.
-* `TauCeti.exists_holderOnWith_closedBall_deriv_sub_zpow_mul_conj_eq_of_fourierCoeffOn_eq_zero`,
-  `TauCeti.exists_holderOnWith_closedBall_deriv_sub_zpow_mul_conj_eq`: for data with an `α`-Hölder
-  derivative along the rotations there is a solution whose derivative is `α`-Hölder on the closed
-  disc.
-* `TauCeti.exists_conjWirtingerDeriv_eq_and_eq_zpow_mul_conj_of_fourierCoeffOn_eq_zero`: for every
-  `k`, `∂u/∂(conj z) = f` with boundary values `u(e^{iθ}) ∈ e^{ikθ/2} ℝ` is solvable when the
-  boundary defect of the Cauchy transform of `f` has vanishing Fourier coefficients for
-  `k < n < 0`.
-* `TauCeti.exists_conjWirtingerDeriv_eq_and_eq_zpow_mul_conj`: for `k ≥ -1`, `∂/∂(conj z)` with
-  boundary values `u(e^{iθ}) ∈ e^{ikθ/2} ℝ` is onto on compactly supported `C²` data.
-* `TauCeti.domRestrict_sub_mem_unitDiscCauchyRiemannKernel`: two solutions differ by an element of
-  the kernel `TauCeti.unitDiscCauchyRiemannKernel k`.
-* `TauCeti.eqOn_of_conjWirtingerDeriv_eq_of_eq_zpow_mul_conj_of_eq_of_fderiv_eq`: for `k = 3` a
-  solution is determined by its centre value and its first jet.
+* {forward}`TauCeti.diffContOnCl_unitDiscRiemannHilbertSolution`: for summable nonnegative-index
+  Fourier coefficients the series is holomorphic on the open disc and continuous on the closed disc.
+* {forward}`TauCeti.unitDiscRiemannHilbertSolution_sub_zpow_mul_conj`: it solves the Riemann–Hilbert
+  problem when $`c(n) = 0` for $`k < n < 0`.
+* {forward}`TauCeti.exists_diffContOnCl_sub_zpow_mul_conj_eq_iff`: the problem is solvable exactly
+  when $`c(n) = 0` for $`k < n < 0`.
+* {forward}`TauCeti.exists_diffContOnCl_sub_zpow_mul_conj_eq`: for $`k \ge -1` it is always
+  solvable.
+* {forward}`TauCeti.exists_holderOnWith_closedBall_sub_zpow_mul_conj_eq_of_fourierCoeffOn_eq_zero`,
+  {forward}`TauCeti.exists_holderOnWith_closedBall_sub_zpow_mul_conj_eq`: for $`\alpha`-Hölder data
+  there is a solution $`\alpha`-Hölder on the closed disc.
+* {forward}`TauCeti.exists_holderOnWith_closedBall_deriv_sub_zpow_mul_conj_eq_of_fourierCoeffOn_eq_zero`,
+  {forward}`TauCeti.exists_holderOnWith_closedBall_deriv_sub_zpow_mul_conj_eq`: for data with an
+  $`\alpha`-Hölder derivative along the rotations there is a solution whose derivative is
+  $`\alpha`-Hölder on the closed disc.
+* {forward}`TauCeti.exists_conjWirtingerDeriv_eq_and_eq_zpow_mul_conj_of_fourierCoeffOn_eq_zero`:
+  for every $`k`, $`\partial u/\partial(\operatorname{conj}(z)) = f` with boundary values
+  $`u(e^{i\theta}) \in e^{ik\theta/2} \mathbb{R}` is solvable when the boundary defect of the Cauchy
+  transform of $`f` has vanishing Fourier coefficients for $`k < n < 0`.
+* {forward}`TauCeti.exists_conjWirtingerDeriv_eq_and_eq_zpow_mul_conj`: for $`k \ge -1`,
+  $`\partial/\partial(\operatorname{conj}(z))` with boundary values
+  $`u(e^{i\theta}) \in e^{ik\theta/2} \mathbb{R}` is onto on compactly supported $`C^2` data.
+* {forward}`TauCeti.domRestrict_sub_mem_unitDiscCauchyRiemannKernel`: two solutions differ by an
+  element of the kernel {forward_lean}`TauCeti.unitDiscCauchyRiemannKernel k`.
+* {forward}`TauCeti.eqOn_of_conjWirtingerDeriv_eq_of_eq_zpow_mul_conj_of_eq_of_fderiv_eq`: for
+  $`k = 3` a solution is determined by its centre value and its first jet.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Theorem C.4.1 (p. 598) and its proof by Fourier series.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Theorem C.4.1 (p. 598) and its proof by Fourier series.
 -/
 
 public section
@@ -136,33 +147,35 @@ open scoped ComplexConjugate NNReal Real
 /-! ### The explicit solution -/
 
 /-- The explicit solution of the Riemann–Hilbert problem on the unit disc with boundary values on
-the rotating lines `e^{ikθ/2} ℝ` at `w = e^{iθ}`: the power series `∑ aₙ zⁿ` whose coefficient
-`aₙ` is the `n`-th Fourier coefficient `c n` of `θ ↦ φ(e^{iθ})` on `[0, 2π]`, halved for `n ≤ k`.
-When the Fourier coefficients `c n` with `n ≥ 0` are summable, it is holomorphic on the open disc
-and continuous on the closed disc (`TauCeti.diffContOnCl_unitDiscRiemannHilbertSolution`). If
-moreover `θ ↦ φ(e^{iθ})` is continuous with summable Fourier coefficients over `ℤ`,
-`φ w = -(w ^ k * conj (φ w))` on the unit circle and `c n = 0` for `k < n < 0`, it
-satisfies `h w - w ^ k * conj (h w) = φ w` on the unit circle
-(`TauCeti.unitDiscRiemannHilbertSolution_sub_zpow_mul_conj`). -/
+the rotating lines $`e^{ik\theta/2} \mathbb{R}` at $`w = e^{i\theta}`: the power series
+$`\sum a_n z^n` whose coefficient $`a_n` is the $`n`-th Fourier coefficient $`c(n)` of
+$`\theta \mapsto \varphi(e^{i\theta})` on $`[0, 2\pi]`, halved for $`n \le k`. When the Fourier
+coefficients $`c(n)` with $`n \ge 0` are summable, it is holomorphic on the open disc and continuous
+on the closed disc ({forward}`TauCeti.diffContOnCl_unitDiscRiemannHilbertSolution`). If moreover
+$`\theta \mapsto \varphi(e^{i\theta})` is continuous with summable Fourier coefficients over
+$`\mathbb{Z}`, $`\varphi(w) = -(w^k \cdot \operatorname{conj}(\varphi(w)))` on the unit circle and
+$`c(n) = 0` for $`k < n < 0`, it satisfies
+$`h(w) - w^k \cdot \operatorname{conj}(h(w)) = \varphi(w)` on the unit circle
+({forward}`TauCeti.unitDiscRiemannHilbertSolution_sub_zpow_mul_conj`). -/
 noncomputable def unitDiscRiemannHilbertSolution (k : ℤ) (φ : ℂ → ℂ) (z : ℂ) : ℂ :=
   ∑' n : ℕ, ((if (n : ℤ) ≤ k then 2⁻¹ else 1) *
     AddCircle.fourierCoeffOn Real.two_pi_pos (fun θ ↦ φ (circleMap 0 1 θ)) n) * z ^ n
 
 variable {k : ℤ} {φ : ℂ → ℂ}
 
-/-- The positivity of the period `2π`, as an instance for the Fourier theory of
-`AddCircle (2 * π)`. -/
+/-- The positivity of the period $`2\pi`, as an instance for the Fourier theory of
+$`\operatorname{AddCircle}(2\pi)`. -/
 private theorem fact_two_pi_pos : Fact (0 < 2 * π) := ⟨Real.two_pi_pos⟩
 
 attribute [local instance] fact_two_pi_pos
 
-/-- The points of `toCircle` lie on the unit circle of `ℂ`. -/
+/-- The points of {name}`toCircle` lie on the unit circle of $`\mathbb{C}`. -/
 private theorem coe_toCircle_mem_sphere (x : AddCircle (2 * π)) :
     (toCircle x : ℂ) ∈ sphere (0 : ℂ) 1 := by
   simp
 
-/-- The boundary condition `φ w = -(w ^ k * conj (φ w))` in terms of Fourier coefficients:
-`c n = -conj (c (k - n))`. -/
+/-- The boundary condition $`\varphi(w) = -(w^k \cdot \operatorname{conj}(\varphi(w)))` in terms of
+Fourier coefficients: $`c(n) = -\operatorname{conj}(c(k - n))`. -/
 private theorem fourierCoeffOn_eq_neg_conj
     (hb : ∀ w ∈ sphere (0 : ℂ) 1, φ w = -(w ^ k * conj (φ w))) (n : ℤ) :
     AddCircle.fourierCoeffOn Real.two_pi_pos (fun θ ↦ φ (circleMap 0 1 θ)) n =
@@ -179,8 +192,8 @@ private theorem fourierCoeffOn_eq_neg_conj
 private noncomputable def solutionCoeff (k : ℤ) (b : ℤ → ℂ) (n : ℤ) : ℂ :=
   if 0 ≤ n then (if n ≤ k then 2⁻¹ else 1) * b n else 0
 
-/-- The coefficients of the explicit solution satisfy `aₙ - conj a_{k-n} = bₙ` when
-`bₙ = -conj b_{k-n}` for every `n` and `bₙ = 0` for `k < n < 0`. -/
+/-- The coefficients of the explicit solution satisfy $`a_n - \operatorname{conj}(a_{k-n}) = b_n`
+when $`b_n = -\operatorname{conj}(b_{k-n})` for every {lean}`n` and $`b_n = 0` for $`k < n < 0`. -/
 private theorem solutionCoeff_sub_conj {b : ℤ → ℂ} (hsym : ∀ n, b n = -conj (b (k - n)))
     (hvan : ∀ n, k < n → n < 0 → b n = 0) (n : ℤ) :
     solutionCoeff k b n - conj (solutionCoeff k b (k - n)) = b n := by
@@ -205,8 +218,8 @@ private theorem norm_coeff_mul_pow_le {b : ℂ} (n : ℕ) {z : ℂ} (hz : ‖z�
   calc _ ≤ 1 * ‖b‖ * 1 := by gcongr; exact pow_le_one₀ (norm_nonneg _) hz
     _ = ‖b‖ := by ring
 
-/-- **The power series of the explicit solution** converges on the closed unit disc when the
-Fourier coefficients `c n` of `θ ↦ φ(e^{iθ})` with `n ≥ 0` are summable. -/
+/-- *The power series of the explicit solution* converges on the closed unit disc when the Fourier
+coefficients $`c(n)` of $`\theta \mapsto \varphi(e^{i\theta})` with $`n \ge 0` are summable. -/
 theorem hasSum_unitDiscRiemannHilbertSolution
     (hs : Summable fun n : ℕ ↦ AddCircle.fourierCoeffOn Real.two_pi_pos (fun θ ↦ φ (circleMap 0 1
         θ)) n)
@@ -216,8 +229,9 @@ theorem hasSum_unitDiscRiemannHilbertSolution
       (unitDiscRiemannHilbertSolution k φ z) :=
   ((summable_norm_iff.mpr hs).of_norm_bounded fun n ↦ norm_coeff_mul_pow_le n hz).hasSum
 
-/-- **The explicit solution is holomorphic on the disc and continuous up to the boundary**, when
-the Fourier coefficients `c n` of `θ ↦ φ(e^{iθ})` with `n ≥ 0` are summable. -/
+/-- *The explicit solution is holomorphic on the disc and continuous up to the boundary*, when the
+Fourier coefficients $`c(n)` of $`\theta \mapsto \varphi(e^{i\theta})` with $`n \ge 0` are summable.
+-/
 theorem diffContOnCl_unitDiscRiemannHilbertSolution
     (hs : Summable fun n : ℕ ↦ AddCircle.fourierCoeffOn Real.two_pi_pos (fun θ ↦ φ (circleMap 0 1
         θ)) n) :
@@ -231,10 +245,11 @@ theorem diffContOnCl_unitDiscRiemannHilbertSolution
     exact continuousOn_tsum (fun n ↦ (continuous_const.mul (continuous_id.pow n)).continuousOn)
       hn fun n z hz ↦ norm_coeff_mul_pow_le n (mem_closedBall_zero_iff.mp hz)
 
-/-- **The explicit solution solves the Riemann–Hilbert problem.** Let `θ ↦ φ(e^{iθ})` be
-continuous with summable Fourier coefficients `c n`, let `φ w = -(w ^ k * conj (φ w))` on the unit
-circle, and let `c n = 0` for `k < n < 0`. Then
-`h w - w ^ k * conj (h w) = φ w` on the unit circle for `h = unitDiscRiemannHilbertSolution k φ`. -/
+/-- *The explicit solution solves the Riemann–Hilbert problem.* Let
+$`\theta \mapsto \varphi(e^{i\theta})` be continuous with summable Fourier coefficients $`c(n)`, let
+{lean}`φ w = -(w ^ k * conj (φ w))` on the unit circle, and let $`c(n) = 0` for $`k < n < 0`. Then
+$`h(w) - w^k \cdot \operatorname{conj}(h(w)) = \varphi(w)` on the unit circle for
+{forward_lean}`h = unitDiscRiemannHilbertSolution k φ`. -/
 theorem unitDiscRiemannHilbertSolution_sub_zpow_mul_conj
     (hφ : Continuous fun θ ↦ φ (circleMap 0 1 θ))
     (hs : Summable fun n : ℤ ↦ AddCircle.fourierCoeffOn Real.two_pi_pos (fun θ ↦ φ (circleMap 0 1
@@ -271,9 +286,11 @@ theorem unitDiscRiemannHilbertSolution_sub_zpow_mul_conj
 
 /-! ### Solvability -/
 
-/-- A function `h` holomorphic on the open unit disc and continuous on the closed disc has
-continuous boundary values `x ↦ h (toCircle x)` on `AddCircle (2 * π)`, and so does their product
-`x ↦ fourier k x * conj (h (toCircle x))` with a Fourier monomial. -/
+/-- A function {lean}`h` holomorphic on the open unit disc and continuous on the closed disc has
+continuous boundary values $`x \mapsto h(\operatorname{toCircle}(x))` on
+$`\operatorname{AddCircle}(2\pi)`, and so does their product
+$`x \mapsto \operatorname{fourier}(k, x) \cdot \operatorname{conj}(h(\operatorname{toCircle}(x)))`
+with a Fourier monomial. -/
 private theorem continuous_comp_toCircle_and_fourier_mul_conj {h : ℂ → ℂ}
     (hh : DiffContOnCl ℂ h (ball 0 1)) :
     Continuous (fun x : AddCircle (2 * π) ↦ h (toCircle x)) ∧
@@ -285,11 +302,12 @@ private theorem continuous_comp_toCircle_and_fourier_mul_conj {h : ℂ → ℂ}
     exact sphere_subset_closedBall (coe_toCircle_mem_sphere x)
   exact ⟨hc, (map_continuous (AddCircle.fourier k)).mul (continuous_conj.comp hc)⟩
 
-/-- **Solvability of the Riemann–Hilbert problem on the disc.** Let `θ ↦ φ(e^{iθ})` be continuous
-with summable Fourier coefficients `c n`, and let `φ w = -(w ^ k * conj (φ w))` on the unit
-circle. There is a function `h`, holomorphic on the open disc and continuous on the closed disc,
-with `h w - w ^ k * conj (h w) = φ w` on the circle exactly when `c n = 0` for `k < n < 0`. These
-are `-1 - k` real conditions for `k ≤ -2`, and none for `k ≥ -1`. -/
+/-- *Solvability of the Riemann–Hilbert problem on the disc.* Let
+$`\theta \mapsto \varphi(e^{i\theta})` be continuous with summable Fourier coefficients $`c(n)`, and
+let $`\varphi(w) = -(w^k \cdot \operatorname{conj}(\varphi(w)))` on the unit circle. There is a
+function $`h`, holomorphic on the open disc and continuous on the closed disc, with
+$`h(w) - w^k \cdot \operatorname{conj}(h(w)) = \varphi(w)` on the circle exactly when $`c(n) = 0`
+for $`k < n < 0`. These are $`-1 - k` real conditions for $`k \le -2`, and none for $`k \ge -1`. -/
 theorem exists_diffContOnCl_sub_zpow_mul_conj_eq_iff
     (hφ : Continuous fun θ ↦ φ (circleMap 0 1 θ))
     (hs : Summable fun n : ℤ ↦ AddCircle.fourierCoeffOn Real.two_pi_pos (fun θ ↦ φ (circleMap 0 1
@@ -312,10 +330,11 @@ theorem exists_diffContOnCl_sub_zpow_mul_conj_eq_iff
     hh.fourierCoeff_comp_toCircle_eq_zero (by omega)]
   simp
 
-/-- **The Riemann–Hilbert problem is solvable for `k ≥ -1`.** If `θ ↦ φ(e^{iθ})` is continuous
-with summable Fourier coefficients and `φ w = -(w ^ k * conj (φ w))` on the unit circle, there is
-`h`, holomorphic on the open disc and continuous on the closed disc, with
-`h w - w ^ k * conj (h w) = φ w` on the circle. -/
+/-- *The Riemann–Hilbert problem is solvable for $`k \ge -1`.* If
+$`\theta \mapsto \varphi(e^{i\theta})` is continuous with summable Fourier coefficients and
+$`\varphi(w) = -(w^k \cdot \operatorname{conj}(\varphi(w)))` on the unit circle, there is $`h`,
+holomorphic on the open disc and continuous on the closed disc, with
+$`h(w) - w^k \cdot \operatorname{conj}(h(w)) = \varphi(w)` on the circle. -/
 theorem exists_diffContOnCl_sub_zpow_mul_conj_eq (hk : -1 ≤ k)
     (hφ : Continuous fun θ ↦ φ (circleMap 0 1 θ))
     (hs : Summable fun n : ℤ ↦ AddCircle.fourierCoeffOn Real.two_pi_pos (fun θ ↦ φ (circleMap 0 1
@@ -327,8 +346,9 @@ theorem exists_diffContOnCl_sub_zpow_mul_conj_eq (hk : -1 ≤ k)
 
 /-! ### Hölder boundary data -/
 
-/-- The power series of the Hölder solution: on the open disc, the Cauchy integral `G` of `φ`
-minus the polynomial `∑_{0 ≤ n ≤ k} (c n / 2) zⁿ` has the coefficients of the explicit solution. -/
+/-- The power series of the Hölder solution: on the open disc, the Cauchy integral {lean}`G` of
+$`\varphi` minus the polynomial $`\sum_{0 \le n \le k} (c n / 2) z^n` has the coefficients of the
+explicit solution. -/
 private theorem hasSum_sub_sum_range_toNat {c : ℤ → ℂ} {G : ℂ → ℂ} {z : ℂ}
     (hG : HasSum (fun n : ℕ ↦ z ^ n * c n) (G z)) :
     HasSum (fun n : ℕ ↦ z ^ n * ((if (n : ℤ) ≤ k then 2⁻¹ else 1) * c n))
@@ -350,10 +370,11 @@ private theorem hasSum_sub_sum_range_toNat {c : ℤ → ℂ} {G : ℂ → ℂ} {
   convert hG.sub hp using 2 with n
   split_ifs <;> ring
 
-/-- The boundary identity of the Hölder solution: if `G` is holomorphic on the open disc,
-continuous on the closed disc and equal on the open disc to the Cauchy integral of `φ`, then
-`h = G - ∑_{0 ≤ n ≤ k} (c n / 2) zⁿ` satisfies `h w - w ^ k * conj (h w) = φ w` on the unit
-circle, by comparing Fourier coefficients. -/
+/-- The boundary identity of the Hölder solution: if {lean}`G` is holomorphic on the open disc,
+continuous on the closed disc and equal on the open disc to the Cauchy integral of {lean}`φ`, then
+$`h = G - \sum_{0 \le n \le k} (c n / 2) z^n` satisfies
+$`h(w) - w^k \cdot \operatorname{conj}(h(w)) = \varphi(w)` on the unit circle, by comparing Fourier
+coefficients. -/
 private theorem sub_sum_range_toNat_sub_zpow_mul_conj_eq {G : ℂ → ℂ}
     (hφc : ContinuousOn φ (sphere 0 1)) (hb : ∀ w ∈ sphere (0 : ℂ) 1, φ w = -(w ^ k * conj (φ w)))
     (hvan : ∀ n : ℤ, k < n → n < 0 →
@@ -412,10 +433,11 @@ private theorem sub_sum_range_toNat_sub_zpow_mul_conj_eq {G : ℂ → ℂ}
     toCircle_arg_of_mem_sphere hw] at this
   exact sub_eq_zero.1 this
 
-/-- The Hölder solution: if `G` is `α`-Hölder on the closed disc, holomorphic on the open disc
-and equal there to the Cauchy integral of `φ`, then `h = G - ∑_{0 ≤ n ≤ k} (c n / 2) zⁿ` is
-holomorphic on the open disc, `α`-Hölder on the closed disc and satisfies
-`h w - w ^ k * conj (h w) = φ w` on the unit circle. -/
+/-- The Hölder solution: if {lean}`G` is {lean}`α`-Hölder on the closed disc, holomorphic on the
+open disc and equal there to the Cauchy integral of {lean}`φ`, then
+$`h = G - \sum_{0 \le n \le k} (c n / 2) z^n` is holomorphic on the open disc, {lean}`α`-Hölder on
+the closed disc and satisfies $`h(w) - w^k \cdot \operatorname{conj}(h(w)) = \varphi(w)` on the unit
+circle. -/
 private theorem diffContOnCl_holderOnWith_sub_sum_range_toNat {G : ℂ → ℂ} {K α : ℝ≥0}
     (hα1 : α < 1) (hφc : ContinuousOn φ (sphere 0 1))
     (hb : ∀ w ∈ sphere (0 : ℂ) 1, φ w = -(w ^ k * conj (φ w)))
@@ -442,14 +464,15 @@ private theorem diffContOnCl_holderOnWith_sub_sum_range_toNat {G : ℂ → ℂ} 
     (convex_closedBall 0 1) (isCompact_closedBall 0 1) hα1.le
   exact ⟨hGd.sub (hp.differentiable one_ne_zero).diffContOnCl, ⟨_, hG.sub hpC⟩, hb'⟩
 
-/-- **The Riemann–Hilbert problem with Hölder data.** Let `φ` be `α`-Hölder on the unit circle,
-for `0 < α < 1`, with `φ w = -(w ^ k * conj (φ w))` there, and let the Fourier coefficients `c n` of
-`θ ↦ φ(e^{iθ})` on `[0, 2π]` vanish for `k < n < 0`. Then there is `h`, holomorphic on the open
-disc and `α`-Hölder on the closed disc, with `h w - w ^ k * conj (h w) = φ w` on the unit circle.
-The solution can be taken to be the Cauchy integral of `φ` minus the polynomial
-`∑_{0 ≤ n ≤ k} (c n / 2) zⁿ` on the open disc; its Fourier coefficients on the circle are then those
-of the explicit solution `TauCeti.unitDiscRiemannHilbertSolution`, whose series need not converge
-for Hölder data. -/
+/-- *The Riemann–Hilbert problem with Hölder data.* Let {lean}`φ` be {lean}`α`-Hölder on the unit
+circle, for $`0 < \alpha < 1`, with $`\varphi(w) = -(w^k \cdot \operatorname{conj}(\varphi(w)))`
+there, and let the Fourier coefficients $`c(n)` of $`\theta \mapsto \varphi(e^{i\theta})` on
+$`[0, 2\pi]` vanish for $`k < n < 0`. Then there is $`h`, holomorphic on the open disc and
+{lean}`α`-Hölder on the closed disc, with $`h(w) - w^k \cdot \operatorname{conj}(h(w)) = \varphi(w)`
+on the unit circle. The solution can be taken to be the Cauchy integral of {lean}`φ` minus the
+polynomial $`\sum_{0 \le n \le k} (c n / 2) z^n` on the open disc; its Fourier coefficients on the
+circle are then those of the explicit solution {name}`TauCeti.unitDiscRiemannHilbertSolution`, whose
+series need not converge for Hölder data. -/
 theorem exists_holderOnWith_closedBall_sub_zpow_mul_conj_eq_of_fourierCoeffOn_eq_zero
     {K α : ℝ≥0} (hα0 : 0 < α) (hα1 : α < 1) (hφ : HolderOnWith K α φ (sphere 0 1))
     (hb : ∀ w ∈ sphere (0 : ℂ) 1, φ w = -(w ^ k * conj (φ w)))
@@ -462,14 +485,14 @@ theorem exists_holderOnWith_closedBall_sub_zpow_mul_conj_eq_of_fourierCoeffOn_eq
   exact ⟨_, diffContOnCl_holderOnWith_sub_sum_range_toNat hα1 (hφ.continuousOn hα0) hb hvan hG hGd
     hGF⟩
 
-/-- **The Riemann–Hilbert problem with `C^{1,α}` data.** Let `φ` have at every point `w` of the
-unit circle a derivative `v w` along the rotations, that is of `t ↦ φ (e^{it} w)` at `t = 0`, where
-`v` is `α`-Hölder on the circle, for `0 < α < 1`. Let
-`φ w = -(w ^ k * conj (φ w))` on the circle, and let the Fourier coefficients `c n` of
-`θ ↦ φ(e^{iθ})` on `[0, 2π]` vanish for `k < n < 0`. Then there is `h`, holomorphic on the open
-disc and `α`-Hölder on the closed disc, whose derivative extends from the open disc to an
-`α`-Hölder function on the closed disc, with `h w - w ^ k * conj (h w) = φ w` on the unit
-circle. -/
+/-- *The Riemann–Hilbert problem with $`C^{1,\alpha}` data.* Let {lean}`φ` have at every point $`w`
+of the unit circle a derivative $`v(w)` along the rotations, that is of
+$`t \mapsto \varphi (e^{it} w)` at $`t = 0`, where {lean}`v` is {lean}`α`-Hölder on the circle, for
+$`0 < \alpha < 1`. Let $`\varphi(w) = -(w^k \cdot \operatorname{conj}(\varphi(w)))` on the circle,
+and let the Fourier coefficients $`c(n)` of $`\theta \mapsto \varphi(e^{i\theta})` on $`[0, 2\pi]`
+vanish for $`k < n < 0`. Then there is $`h`, holomorphic on the open disc and {lean}`α`-Hölder on
+the closed disc, whose derivative extends from the open disc to an {lean}`α`-Hölder function on the
+closed disc, with $`h(w) - w^k \cdot \operatorname{conj}(h(w)) = \varphi(w)` on the unit circle. -/
 theorem exists_holderOnWith_closedBall_deriv_sub_zpow_mul_conj_eq_of_fourierCoeffOn_eq_zero
     {L α : ℝ≥0} (hα0 : 0 < α) (hα1 : α < 1) {v : ℂ → ℂ}
     (hv : ∀ w ∈ sphere (0 : ℂ) 1, HasDerivAt (fun t : ℝ ↦ φ (exp (I * t) * w)) (v w) 0)
@@ -521,12 +544,13 @@ theorem exists_holderOnWith_closedBall_deriv_sub_zpow_mul_conj_eq_of_fourierCoef
     ((hG'.mono sphere_subset_closedBall).sub (hpC'.mono sphere_subset_closedBall))
   exact ⟨h, hhd, hhH, ⟨h', K', hh', hh'd⟩, hhb⟩
 
-/-- **The Riemann–Hilbert problem with `C^{1,α}` data is solvable for `k ≥ -1`.** If `φ` has at
-every point `w` of the unit circle a derivative `v w` along the rotations, where `v` is `α`-Hölder
-on the circle, for `0 < α < 1`, and `φ w = -(w ^ k * conj (φ w))` there, then there is `h`,
-holomorphic on the open disc and `α`-Hölder on the closed disc, whose derivative extends from the
-open disc to an `α`-Hölder function on the closed disc, with `h w - w ^ k * conj (h w) = φ w` on
-the unit circle. -/
+/-- *The Riemann–Hilbert problem with $`C^{1,\alpha}` data is solvable for $`k \ge -1`.* If
+{lean}`φ` has at every point $`w` of the unit circle a derivative $`v(w)` along the rotations, where
+{lean}`v` is {lean}`α`-Hölder on the circle, for $`0 < \alpha < 1`, and
+$`\varphi(w) = -(w^k \cdot \operatorname{conj}(\varphi(w)))` there, then there is $`h`, holomorphic
+on the open disc and {lean}`α`-Hölder on the closed disc, whose derivative extends from the open
+disc to an {lean}`α`-Hölder function on the closed disc, with
+$`h(w) - w^k \cdot \operatorname{conj}(h(w)) = \varphi(w)` on the unit circle. -/
 theorem exists_holderOnWith_closedBall_deriv_sub_zpow_mul_conj_eq (hk : -1 ≤ k) {L α : ℝ≥0}
     (hα0 : 0 < α) (hα1 : α < 1) {v : ℂ → ℂ}
     (hv : ∀ w ∈ sphere (0 : ℂ) 1, HasDerivAt (fun t : ℝ ↦ φ (exp (I * t) * w)) (v w) 0)
@@ -539,10 +563,11 @@ theorem exists_holderOnWith_closedBall_deriv_sub_zpow_mul_conj_eq (hk : -1 ≤ k
   exists_holderOnWith_closedBall_deriv_sub_zpow_mul_conj_eq_of_fourierCoeffOn_eq_zero hα0 hα1 hv
     hvH hb fun _ _ _ ↦ by omega
 
-/-- **The Riemann–Hilbert problem with Hölder data is solvable for `k ≥ -1`.** If `φ` is
-`α`-Hölder on the unit circle, for `0 < α < 1`, and `φ w = -(w ^ k * conj (φ w))` there, then
-there is `h`, holomorphic on the open disc and `α`-Hölder on the closed disc, with
-`h w - w ^ k * conj (h w) = φ w` on the unit circle. -/
+/-- *The Riemann–Hilbert problem with Hölder data is solvable for $`k \ge -1`.* If {lean}`φ` is
+{lean}`α`-Hölder on the unit circle, for $`0 < \alpha < 1`, and
+$`\varphi(w) = -(w^k \cdot \operatorname{conj}(\varphi(w)))` there, then there is $`h`, holomorphic
+on the open disc and {lean}`α`-Hölder on the closed disc, with
+$`h(w) - w^k \cdot \operatorname{conj}(h(w)) = \varphi(w)` on the unit circle. -/
 theorem exists_holderOnWith_closedBall_sub_zpow_mul_conj_eq (hk : -1 ≤ k) {K α : ℝ≥0}
     (hα0 : 0 < α) (hα1 : α < 1) (hφ : HolderOnWith K α φ (sphere 0 1))
     (hb : ∀ w ∈ sphere (0 : ℂ) 1, φ w = -(w ^ k * conj (φ w))) :
@@ -551,13 +576,14 @@ theorem exists_holderOnWith_closedBall_sub_zpow_mul_conj_eq (hk : -1 ≤ k) {K �
   exists_holderOnWith_closedBall_sub_zpow_mul_conj_eq_of_fourierCoeffOn_eq_zero hα0 hα1 hφ hb
     fun _ _ _ ↦ by omega
 
-/-! ### Solving `∂u/∂(conj z) = f` with boundary values on a rotating line -/
+/-! ### Solving $`\partial u/\partial(\operatorname{conj}(z)) = f` with boundary values on a
+rotating line -/
 
-/-- **Correcting boundary values.** For a `C²` function `v` whose boundary defect
-`θ ↦ e^{ikθ} conj (v(e^{iθ})) - v(e^{iθ})` has vanishing Fourier coefficients in the range
-`k < n < 0`, there is `h`, holomorphic on the open disc and continuous on the closed disc, such
-that `v + h` satisfies the boundary condition `(v + h) w = w ^ k * conj ((v + h) w)` on the unit
-circle. -/
+/-- *Correcting boundary values.* For a $`C^2` function {lean}`v` whose boundary defect
+$`\theta \mapsto e^{ik\theta} \operatorname{conj}(v(e^{i\theta})) - v(e^{i\theta})` has vanishing
+Fourier coefficients in the range $`k < n < 0`, there is $`h`, holomorphic on the open disc and
+continuous on the closed disc, such that $`v + h` satisfies the boundary condition
+$`(v + h)(w) = w^k \cdot \operatorname{conj}((v + h)(w))` on the unit circle. -/
 private theorem exists_diffContOnCl_add_eq_zpow_mul_conj {v : ℂ → ℂ} (hv : ContDiff ℝ 2 v)
     (hvan : ∀ n : ℤ, k < n → n < 0 → AddCircle.fourierCoeffOn Real.two_pi_pos
       (fun θ ↦ circleMap 0 1 θ ^ k * conj (v (circleMap 0 1 θ)) - v (circleMap 0 1 θ)) n = 0) :
@@ -577,14 +603,15 @@ private theorem exists_diffContOnCl_add_eq_zpow_mul_conj {v : ℂ → ℂ} (hv :
   rw [map_add, mul_add]
   linear_combination this
 
-/-- **Solving the boundary problem from the Fourier conditions.** Let `f` be compactly supported
-`C²` with Cauchy transform `T f`, and let the boundary defect
-`θ ↦ e^{ikθ} conj (T f (e^{iθ})) - T f (e^{iθ})` have vanishing Fourier coefficients in the range
-`k < n < 0`. Then there is `u`, continuous on the closed unit disc and real differentiable on the
-open disc, with `∂u/∂(conj z) = f` on the open disc and `u w = w ^ k * conj (u w)` on the unit
-circle: `u = T f + h`, where `h` solves the Riemann–Hilbert problem correcting the boundary values
-of `T f`. For `k ≥ -1` the range `k < n < 0` is empty
-(`TauCeti.exists_conjWirtingerDeriv_eq_and_eq_zpow_mul_conj`). -/
+/-- *Solving the boundary problem from the Fourier conditions.* Let {lean}`f` be compactly supported
+$`C^2` with Cauchy transform $`T(f)`, and let the boundary defect
+$`\theta \mapsto e^{ik\theta} \operatorname{conj}(T(f, e^{i\theta})) - T(f, e^{i\theta})` have
+vanishing Fourier coefficients in the range $`k < n < 0`. Then there is $`u`, continuous on the
+closed unit disc and real differentiable on the open disc, with
+$`\partial u/\partial(\operatorname{conj}(z)) = f` on the open disc and
+$`u(w) = w^k \cdot \operatorname{conj}(u(w))` on the unit circle: $`u = T(f) + h`, where $`h` solves
+the Riemann–Hilbert problem correcting the boundary values of $`T(f)`. For $`k \ge -1` the range
+$`k < n < 0` is empty ({forward}`TauCeti.exists_conjWirtingerDeriv_eq_and_eq_zpow_mul_conj`). -/
 theorem exists_conjWirtingerDeriv_eq_and_eq_zpow_mul_conj_of_fourierCoeffOn_eq_zero {f : ℂ → ℂ}
     (hc : HasCompactSupport f) (hf : ContDiff ℝ 2 f)
     (hvan : ∀ n : ℤ, k < n → n < 0 → AddCircle.fourierCoeffOn Real.two_pi_pos
@@ -606,13 +633,15 @@ theorem exists_conjWirtingerDeriv_eq_and_eq_zpow_mul_conj_of_fourierCoeffOn_eq_z
     hc.conjWirtingerDeriv_cauchyTransform (hf.of_le (by simp))]
   simp
 
-/-- **The Cauchy–Riemann operator on the disc with boundary values on a rotating line is onto for
-`k ≥ -1`.** For a compactly supported `C²` function `f` there is `u`, continuous on the closed
-unit disc and real differentiable on the open disc, with `∂u/∂(conj z) = f` on the open disc and
-`u w = w ^ k * conj (u w)` on the unit circle. The solution is `u = T f + h`, where `T f` is the
-Cauchy transform of `f` and `h` solves the Riemann–Hilbert problem correcting the boundary values
-of `T f`. It is unique up to the kernel `TauCeti.unitDiscCauchyRiemannKernel k`
-(`TauCeti.domRestrict_sub_mem_unitDiscCauchyRiemannKernel`). -/
+/-- *The Cauchy–Riemann operator on the disc with boundary values on a rotating line is onto for
+$`k \ge -1`.* For a compactly supported $`C^2` function {lean}`f` there is $`u`, continuous on the
+closed unit disc and real differentiable on the open disc, with
+$`\partial u/\partial(\operatorname{conj}(z)) = f` on the open disc and
+$`u(w) = w^k \cdot \operatorname{conj}(u(w))` on the unit circle. The solution is $`u = T(f) + h`,
+where $`T(f)` is the Cauchy transform of {lean}`f` and $`h` solves the Riemann–Hilbert problem
+correcting the boundary values of $`T(f)`. It is unique up to the kernel
+{lean}`TauCeti.unitDiscCauchyRiemannKernel k`
+({forward}`TauCeti.domRestrict_sub_mem_unitDiscCauchyRiemannKernel`). -/
 theorem exists_conjWirtingerDeriv_eq_and_eq_zpow_mul_conj (hk : -1 ≤ k) {f : ℂ → ℂ}
     (hc : HasCompactSupport f) (hf : ContDiff ℝ 2 f) :
     ∃ u : ℂ → ℂ, ContinuousOn u (closedBall 0 1) ∧ DifferentiableOn ℝ u (ball 0 1) ∧
@@ -621,10 +650,10 @@ theorem exists_conjWirtingerDeriv_eq_and_eq_zpow_mul_conj (hk : -1 ≤ k) {f : �
   exists_conjWirtingerDeriv_eq_and_eq_zpow_mul_conj_of_fourierCoeffOn_eq_zero hc hf
     fun _ _ _ ↦ by omega
 
-/-- **Uniqueness modulo the kernel.** Two functions, continuous on the closed unit disc and real
-differentiable on the open disc, with the same `∂/∂(conj z)` on the open disc and boundary values
-at `w = e^{iθ}` on the line `e^{ikθ/2} ℝ`, differ on the closed disc by an element of the kernel
-`TauCeti.unitDiscCauchyRiemannKernel k`. -/
+/-- *Uniqueness modulo the kernel.* Two functions, continuous on the closed unit disc and real
+differentiable on the open disc, with the same $`\partial/\partial(\operatorname{conj}(z))` on the
+open disc and boundary values at $`w = e^{i\theta}` on the line $`e^{ik\theta/2} \mathbb{R}`, differ
+on the closed disc by an element of the kernel {lean}`TauCeti.unitDiscCauchyRiemannKernel k`. -/
 theorem domRestrict_sub_mem_unitDiscCauchyRiemannKernel {u₁ u₂ : ℂ → ℂ}
     (hc₁ : ContinuousOn u₁ (closedBall 0 1)) (hc₂ : ContinuousOn u₂ (closedBall 0 1))
     (hd₁ : DifferentiableOn ℝ u₁ (ball 0 1)) (hd₂ : DifferentiableOn ℝ u₂ (ball 0 1))
@@ -637,10 +666,10 @@ theorem domRestrict_sub_mem_unitDiscCauchyRiemannKernel {u₁ u₂ : ℂ → ℂ
       (by rwa [closure_ball 0 one_ne_zero]) (by rwa [closure_ball 0 one_ne_zero]) hd₁ hd₂ heq,
       fun w hw ↦ by simp only [Pi.sub_apply, map_sub, mul_sub, ← hb₁ w hw, ← hb₂ w hw], rfl⟩
 
-/-- **Uniqueness for Maslov index three.** Two functions, continuous on the closed unit disc and
-real differentiable on the open disc, with the same `∂/∂(conj z)` on the open disc, boundary
-values `u w = w ^ 3 * conj (u w)` on the unit circle, the same centre value and the same first jet
-`∂ₛu(0)`, agree on the closed disc. -/
+/-- *Uniqueness for Maslov index three.* Two functions, continuous on the closed unit disc and real
+differentiable on the open disc, with the same $`\partial/\partial(\operatorname{conj}(z))` on the
+open disc, boundary values $`u(w) = w^3 \cdot \operatorname{conj}(u(w))` on the unit circle, the
+same centre value and the same first jet $`\partial_s u(0)`, agree on the closed disc. -/
 theorem eqOn_of_conjWirtingerDeriv_eq_of_eq_zpow_mul_conj_of_eq_of_fderiv_eq {u₁ u₂ : ℂ → ℂ}
     (hc₁ : ContinuousOn u₁ (closedBall 0 1)) (hc₂ : ContinuousOn u₂ (closedBall 0 1))
     (hd₁ : DifferentiableOn ℝ u₁ (ball 0 1)) (hd₂ : DifferentiableOn ℝ u₂ (ball 0 1))

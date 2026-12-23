@@ -7,12 +7,14 @@ module
 
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Poisson.Function
 
+set_option doc.verso true
+
 /-!
 # Decay of the normalized Schwarz integral
 
-For Lebesgue-integrable data, the norm of the normalized Schwarz integral is bounded by
-the integral of the norm divided by `π |Im z|`. The integral therefore tends to zero as
-the imaginary part tends to infinity, uniformly in the real part.
+For Lebesgue-integrable data, the norm of the normalized Schwarz integral is bounded by the integral
+of the norm divided by $`\pi |\operatorname{Im} z|`. The integral therefore tends to zero as the
+imaginary part tends to infinity, uniformly in the real part.
 -/
 
 public section
@@ -22,8 +24,8 @@ open scoped Real
 
 namespace TauCeti
 
-/-- Off the real axis the normalized Schwarz integral is bounded by the `L¹` norm of the data
-divided by `π |Im z|`. -/
+/-- Off the real axis the normalized Schwarz integral is bounded by the $`L^1` norm of the data
+divided by $`\pi |\operatorname{Im} z|`. -/
 theorem norm_upperHalfPlaneSchwarzIntegralFunNormalized_le {h : ℝ → ℂ}
     (hh : Integrable h) {z : ℂ} (hz : z.im ≠ 0) :
     ‖upperHalfPlaneSchwarzIntegralFunNormalized h z‖ ≤ (∫ x, ‖h x‖) / (π * |z.im|) := by

@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Complex.UnitDisc.Basic
 public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 
+set_option doc.verso true
+
 /-!
 # The punctured unit disc as a complex manifold
 

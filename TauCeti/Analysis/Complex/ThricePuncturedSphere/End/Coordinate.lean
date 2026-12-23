@@ -17,80 +17,105 @@ import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Logarithmic coordinates on the cylindrical ends of the thrice-punctured sphere
 
-Each end lift `cylindricalEndLift q` of the thrice-punctured sphere is a scaled exponential
-`z ↦ c_q + b_q exp (-2πz)` (`Puncture.cylindricalEndLift_eq`), with `(c_q, b_q)` equal to
-`(0, 1/2)`, `(1, -1/2)` and `(0, 2)` at `0`, `1` and `∞`. A logarithm inverts it: the end
-coordinate `ζ_q(w) = -log ((w - c_q) / b_q) / (2π)` satisfies `cylindricalEndLift q (ζ_q w) = w`
-for `w ≠ c_q` (`Puncture.cylindricalEndLift_endCoord`), and recovers a cylinder point `z` up to
-an integer multiple of `i` (`Puncture.exists_endCoord_cylindricalEndLift`), so the end lift is
-injective on every strip `t₀ ≤ Im z < t₀ + 1` (`Puncture.injOn_cylindricalEndLift`, an instance
-of `TauCeti.Complex.injOn_of_exists_eq_add_intCast_mul_I`). Its real part is the longitudinal
-coordinate `s`, a smooth function away from `c_q` (`Puncture.contDiffAt_re_endCoord`), with
-differential `v ↦ Re (v / (-2π (w - c_q)))` (`Puncture.hasFDerivAt_re_endCoord`). Its
-imaginary part is the angular coordinate `t`, with values in `[-1/2, 1/2)`
-(`Puncture.im_endCoord_mem_Ico`); it jumps by `1` across a ray, so only period-one functions
-of it are smooth (`Puncture.contMDiffAt_comp_im_endCoord`). The angular one-form `dt` of the end
-is `v ↦ Im (v / (-2π (w - c_q)))` (`Puncture.endAngularForm`), and it pulls back to `dt`
-along the end lift (`Puncture.endAngularForm_cylindricalEndLift`).
-The circle `s = x` of the end `q` has radius `‖b_q‖ exp (-2πx)` about `c_q`
-(`Puncture.endRadius`), decreasing in `x` (`Puncture.strictAnti_endRadius`), and the points of
-the end at one angle lie on one ray from `c_q`
-(`Puncture.cylindricalEndLift_sub_endCenter_eq_exp_mul`).
-The closed annulus `2 exp (2πr) ≤ ‖w‖ ≤ 2 exp (2πR)` is the image of the part `-R ≤ s ≤ -r`,
-`t ∈ [-1/2, 1/2)` of the end at `∞` (`Puncture.exists_cylindricalEndLift_inf_eq`).
+Each end lift {forward_lean (ns := TauCeti.ThricePuncturedSphere.Puncture)}`cylindricalEndLift q` of
+the thrice-punctured sphere is a scaled exponential $`z \mapsto c_q + b_q \exp(-2\pi z)`
+({forward (full := TauCeti.ThricePuncturedSphere.Puncture.cylindricalEndLift_eq)}`Puncture.cylindricalEndLift_eq`),
+with $`(c_q, b_q)` equal to $`(0, 1/2)`, $`(1, -1/2)` and $`(0, 2)` at $`0`, $`1` and $`\infty`. A
+logarithm inverts it: the end coordinate $`\zeta_q(w) = -\log ((w - c_q) / b_q) / (2\pi)` satisfies
+$`\operatorname{cylindricalEndLift}(q, \zeta_q(w)) = w` for $`w \ne c_q`
+({forward (full := TauCeti.ThricePuncturedSphere.Puncture.cylindricalEndLift_endCoord)}`Puncture.cylindricalEndLift_endCoord`),
+and recovers a cylinder point $`z` up to an integer multiple of $`i`
+({forward (full := TauCeti.ThricePuncturedSphere.Puncture.exists_endCoord_cylindricalEndLift)}`Puncture.exists_endCoord_cylindricalEndLift`),
+so the end lift is injective on every strip $`t_0 \le \operatorname{Im} z < t_0 + 1`
+({forward (full := TauCeti.ThricePuncturedSphere.Puncture.injOn_cylindricalEndLift)}`Puncture.injOn_cylindricalEndLift`,
+an instance of {name}`TauCeti.Complex.injOn_of_exists_eq_add_intCast_mul_I`). Its real part is the
+longitudinal coordinate $`s`, a smooth function away from $`c_q`
+({forward (full := TauCeti.ThricePuncturedSphere.Puncture.contDiffAt_re_endCoord)}`Puncture.contDiffAt_re_endCoord`),
+with differential $`v \mapsto \operatorname{Re} (v / (-2\pi (w - c_q)))`
+({forward (full := TauCeti.ThricePuncturedSphere.Puncture.hasFDerivAt_re_endCoord)}`Puncture.hasFDerivAt_re_endCoord`).
+Its imaginary part is the angular coordinate $`t`, with values in $`[-1/2, 1/2)`
+({forward (full := TauCeti.ThricePuncturedSphere.Puncture.im_endCoord_mem_Ico)}`Puncture.im_endCoord_mem_Ico`);
+it jumps by $`1` across a ray, so only period-one functions of it are smooth
+({forward (full := TauCeti.ThricePuncturedSphere.Puncture.contMDiffAt_comp_im_endCoord)}`Puncture.contMDiffAt_comp_im_endCoord`).
+The angular one-form $`dt` of the end is $`v \mapsto \operatorname{Im} (v / (-2\pi (w - c_q)))`
+({forward (full := TauCeti.ThricePuncturedSphere.Puncture.endAngularForm)}`Puncture.endAngularForm`),
+and it pulls back to $`dt` along the end lift
+({forward (full := TauCeti.ThricePuncturedSphere.Puncture.endAngularForm_cylindricalEndLift)}`Puncture.endAngularForm_cylindricalEndLift`).
+The circle $`s = x` of the end $`q` has radius $`\|b_q\| \exp(-2\pi x)` about $`c_q`
+({forward (full := TauCeti.ThricePuncturedSphere.Puncture.endRadius)}`Puncture.endRadius`),
+decreasing in $`x`
+({forward (full := TauCeti.ThricePuncturedSphere.Puncture.strictAnti_endRadius)}`Puncture.strictAnti_endRadius`),
+and the points of the end at one angle lie on one ray from $`c_q`
+({forward (full := TauCeti.ThricePuncturedSphere.Puncture.cylindricalEndLift_sub_endCenter_eq_exp_mul)}`Puncture.cylindricalEndLift_sub_endCenter_eq_exp_mul`).
+The closed annulus $`2 \exp(2\pi r) \le \|w\| \le 2 \exp(2\pi R)` is the image of the part
+$`-R \le s \le -r`, $`t \in [-1/2, 1/2)` of the end at $`\infty`
+({forward (full := TauCeti.ThricePuncturedSphere.Puncture.exists_cylindricalEndLift_inf_eq)}`Puncture.exists_cylindricalEndLift_inf_eq`).
 
-The ends at `0` and `1` are positive, parameterized by `s > 0`, and the end at `∞` is negative,
-parameterized by `s < 0`; `Puncture.endSign` records the sign. Points with positive signed
-longitudinal coordinate lie in the standard punctured neighborhood of the puncture
-(`Puncture.exists_mem_neighborhood_cylindricalEndLift`), hence in the thrice-punctured sphere
-(`Puncture.cylindricalEndLift_ne_zero_and_ne_one`), and the three ends have disjoint images
-(`Puncture.cylindricalEndLift_ne_cylindricalEndLift`), so a point has positive signed longitudinal
-coordinate on at most one end (`Puncture.endSign_mul_re_endCoord_nonpos`). Bounding all three signed
-longitudinal coordinates by `R` cuts out the truncation `S_R` of the thrice-punctured sphere
-(`TauCeti.ThricePuncturedSphere.truncation`), a compact set
-(`TauCeti.ThricePuncturedSphere.isCompact_truncation`) inside `S`
-(`TauCeti.ThricePuncturedSphere.truncation_subset`) over which integrals of data on `S` are
-taken; an open set on which all three are at most `R` already lies in `S_R`
-(`TauCeti.ThricePuncturedSphere.subset_truncation_of_isOpen`). Bounding them by separate heights
-`R q` gives the truncation at these heights (`TauCeti.ThricePuncturedSphere.truncationAt`), also
-compact (`TauCeti.ThricePuncturedSphere.isCompact_truncationAt`); with a smaller height on one end
-it is `S_R` cut short along a circle of that end
-(`TauCeti.ThricePuncturedSphere.truncation_inter_eq_truncationAt`). For `R ≥ 0`, `S_R` is
-`S₀ = {1/2 ≤ ‖w‖, 1/2 ≤ ‖w - 1‖, ‖w‖ ≤ 2}` (`TauCeti.ThricePuncturedSphere.mem_truncation_zero_iff`)
-together with the annuli of the three ends between the heights `0` and `R`
-(`TauCeti.ThricePuncturedSphere.truncation_eq_union`); `S₀` contains the disc of radius `1/2`
-about `-1` (`TauCeti.ThricePuncturedSphere.ball_subset_truncation_zero`). In the real coordinates
-`ℝ × ℝ ≃ ℂ` the longitudinal coordinates are measurable
-(`Puncture.measurable_re_endCoord`), and so are the truncation and its parts `±s ≤ c` on an end
-(`TauCeti.ThricePuncturedSphere.measurableSet_preimage_truncation`,
-`TauCeti.ThricePuncturedSphere.measurableSet_preimage_truncation_inter`). The truncations
-increase with `R` and exhaust `S` (`TauCeti.ThricePuncturedSphere.truncation_mono`,
-`TauCeti.ThricePuncturedSphere.iUnion_truncation`), so integrals over `S` are their limits as
-`R → ∞`. A truncation lies in the interior of every truncation at a greater height
-(`TauCeti.ThricePuncturedSphere.truncation_subset_interior_truncation`), and every compact subset
-of `S` already lies in the interior of one truncation
-(`TauCeti.ThricePuncturedSphere.exists_subset_interior_truncation`), so the interiors of the
-truncations at heights tending to infinity eventually contain it
-(`TauCeti.ThricePuncturedSphere.eventually_subset_interior_truncation`). They form an exhaustion
-of `S` by open sets with compact closures, on which local statements about maps on `S` can be
-assembled.
+The ends at $`0` and $`1` are positive, parameterized by $`s > 0`, and the end at $`\infty` is
+negative, parameterized by $`s < 0`;
+{forward (full := TauCeti.ThricePuncturedSphere.Puncture.endSign)}`Puncture.endSign` records the
+sign. Points with positive signed longitudinal coordinate lie in the standard punctured neighborhood
+of the puncture
+({forward (full := TauCeti.ThricePuncturedSphere.Puncture.exists_mem_neighborhood_cylindricalEndLift)}`Puncture.exists_mem_neighborhood_cylindricalEndLift`),
+hence in the thrice-punctured sphere
+({forward (full := TauCeti.ThricePuncturedSphere.Puncture.cylindricalEndLift_ne_zero_and_ne_one)}`Puncture.cylindricalEndLift_ne_zero_and_ne_one`),
+and the three ends have disjoint images
+({forward (full := TauCeti.ThricePuncturedSphere.Puncture.cylindricalEndLift_ne_cylindricalEndLift)}`Puncture.cylindricalEndLift_ne_cylindricalEndLift`),
+so a point has positive signed longitudinal coordinate on at most one end
+({forward (full := TauCeti.ThricePuncturedSphere.Puncture.endSign_mul_re_endCoord_nonpos)}`Puncture.endSign_mul_re_endCoord_nonpos`).
+Bounding all three signed longitudinal coordinates by $`R` cuts out the truncation $`S_R` of the
+thrice-punctured sphere ({forward}`TauCeti.ThricePuncturedSphere.truncation`), a compact set
+({forward}`TauCeti.ThricePuncturedSphere.isCompact_truncation`) inside $`S`
+({forward}`TauCeti.ThricePuncturedSphere.truncation_subset`) over which integrals of data on $`S`
+are taken; an open set on which all three are at most $`R` already lies in $`S_R`
+({forward}`TauCeti.ThricePuncturedSphere.subset_truncation_of_isOpen`). Bounding them by separate
+heights $`R(q)` gives the truncation at these heights
+({forward}`TauCeti.ThricePuncturedSphere.truncationAt`), also compact
+({forward}`TauCeti.ThricePuncturedSphere.isCompact_truncationAt`); with a smaller height on one end
+it is $`S_R` cut short along a circle of that end
+({forward}`TauCeti.ThricePuncturedSphere.truncation_inter_eq_truncationAt`). For $`R \ge 0`, $`S_R`
+is $`S_0 = \{1/2 \le \|w\|,\ 1/2 \le \|w - 1\|,\ \|w\| \le 2\}`
+({forward}`TauCeti.ThricePuncturedSphere.mem_truncation_zero_iff`) together with the annuli of the
+three ends between the heights $`0` and $`R`
+({forward}`TauCeti.ThricePuncturedSphere.truncation_eq_union`); $`S_0` contains the disc of radius
+$`1/2` about $`-1` ({forward}`TauCeti.ThricePuncturedSphere.ball_subset_truncation_zero`). In the
+real coordinates $`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}` the longitudinal coordinates are
+measurable
+({forward (full := TauCeti.ThricePuncturedSphere.Puncture.measurable_re_endCoord)}`Puncture.measurable_re_endCoord`),
+and so are the truncation and its parts $`\pm s \le c` on an end
+({forward}`TauCeti.ThricePuncturedSphere.measurableSet_preimage_truncation`,
+{forward}`TauCeti.ThricePuncturedSphere.measurableSet_preimage_truncation_inter`). The truncations
+increase with $`R` and exhaust $`S` ({forward}`TauCeti.ThricePuncturedSphere.truncation_mono`,
+{forward}`TauCeti.ThricePuncturedSphere.iUnion_truncation`), so integrals over $`S` are their limits
+as $`R \to \infty`. A truncation lies in the interior of every truncation at a greater height
+({forward}`TauCeti.ThricePuncturedSphere.truncation_subset_interior_truncation`), and every compact
+subset of $`S` already lies in the interior of one truncation
+({forward}`TauCeti.ThricePuncturedSphere.exists_subset_interior_truncation`), so the interiors of
+the truncations at heights tending to infinity eventually contain it
+({forward}`TauCeti.ThricePuncturedSphere.eventually_subset_interior_truncation`). They form an
+exhaustion of $`S` by open sets with compact closures, on which local statements about maps on $`S`
+can be assembled.
 
-Moving the end at `0` by `w ↦ (w - c) / a` gives an input end with center `c` and scale `a`.
-For a family of such ends with separated discs, a point of one disc lies off the support discs of
-the others and in `‖w‖ ≤ 2 exp (2π)` (`TauCeti.ThricePuncturedSphere.le_norm_sub_of_norm_sub_lt`,
-`TauCeti.ThricePuncturedSphere.norm_le_two_mul_exp_of_norm_sub_lt`), strict separation is an open
-condition on the centers and scales
-(`TauCeti.ThricePuncturedSphere.eventually_pairwise_add_lt_norm_sub_and_norm_add_lt`), and the
-moved point `(w - c) / a` is smooth jointly in `c`, `a` and `w` where `a ≠ 0`
-(`TauCeti.ThricePuncturedSphere.contDiffAt_sub_div`).
+Moving the end at $`0` by $`w \mapsto (w - c) / a` gives an input end with center $`c` and scale
+$`a`. For a family of such ends with separated discs, a point of one disc lies off the support discs
+of the others and in $`\|w\| \le 2 \exp (2\pi)`
+({forward}`TauCeti.ThricePuncturedSphere.le_norm_sub_of_norm_sub_lt`,
+{forward}`TauCeti.ThricePuncturedSphere.norm_le_two_mul_exp_of_norm_sub_lt`), strict separation is
+an open condition on the centers and scales
+({forward}`TauCeti.ThricePuncturedSphere.eventually_pairwise_add_lt_norm_sub_and_norm_add_lt`), and
+the moved point $`(w - c) / a` is smooth jointly in $`c`, $`a` and $`w` where $`a \ne 0`
+({forward}`TauCeti.ThricePuncturedSphere.contDiffAt_sub_div`).
 
 These coordinates are what is needed to install data prescribed on the ends, such as the
-Hamiltonian terms `H(t) dt` of Floer perturbation data, as smooth data on the punctured sphere.
-See Dusa McDuff and Dietmar Salamon, *J-holomorphic Curves and Symplectic Topology*, Chapter 4,
+Hamiltonian terms $`H(t)\,dt` of Floer perturbation data, as smooth data on the punctured sphere.
+See Dusa McDuff and Dietmar Salamon, _J-holomorphic Curves and Symplectic Topology_, Chapter 4,
 for the cylindrical end coordinates of a punctured Riemann surface.
 -/
 
@@ -101,8 +126,8 @@ open scoped Topology
 
 namespace TauCeti.ThricePuncturedSphere.Puncture
 
-/-- The sign of an end: `1` at the positive ends at `0` and `1`, parameterized by `s > 0`, and
-`-1` at the negative end at `∞`, parameterized by `s < 0`. -/
+/-- The sign of an end: $`1` at the positive ends at $`0` and $`1`, parameterized by $`s > 0`, and
+$`-1` at the negative end at $`\infty`, parameterized by $`s < 0`. -/
 def endSign : Puncture → ℝ
   | .zero => 1
   | .one => 1
@@ -118,7 +143,7 @@ def endSign : Puncture → ℝ
 @[simp] theorem abs_endSign (q : Puncture) : |q.endSign| = 1 := by
   cases q <;> simp
 
-/-- The sign of an end is `1` or `-1`. -/
+/-- The sign of an end is $`1` or $`-1`. -/
 theorem endSign_eq_one_or_eq_neg_one (q : Puncture) : q.endSign = 1 ∨ q.endSign = -1 := by
   cases q <;> simp
 
@@ -139,21 +164,22 @@ theorem endSign_eq_one_or_eq_neg_one (q : Puncture) : q.endSign = 1 ∨ q.endSig
 theorem endSign_ne_zero (q : Puncture) : q.endSign ≠ 0 := by
   cases q <;> simp
 
-/-- Bounds `|H_q| ≤ B_q` give the one-sided bounds `±h_q ≤ ±H_q` for the constants
-`h_q = ∓B_q`. -/
+/-- Bounds $`|H_q| \le B_q` give the one-sided bounds $`\pm h_q \le \pm H_q` for the constants
+$`h_q = \mp B_q`. -/
 theorem endSign_mul_neg_endSign_mul_le {V : Type*} {H : Puncture → ℝ → V → ℝ} {B : Puncture → ℝ}
     (hB : ∀ q t x, |H q t x| ≤ B q) (q : Puncture) (t : ℝ) (x : V) :
     q.endSign * -(q.endSign * B q) ≤ q.endSign * H q t x := by
   rw [mul_neg, ← mul_assoc, endSign_mul_self, one_mul]
   exact neg_le_of_abs_le (by rw [abs_mul, abs_endSign, one_mul]; exact hB q t x)
 
-/-- For the constants `h_q = ∓B_q`, the signed sum `∑ q, ε_q h_q` is `-(B_0 + B_1 + B_∞)`. -/
+/-- For the constants $`h_q = \mp B_q`, the signed sum $`\sum_q \varepsilon_q h_q` is
+$`-(B_0 + B_1 + B_{\infty})`. -/
 theorem sum_endSign_mul_neg_endSign_mul (B : Puncture → ℝ) :
     ∑ q, q.endSign * -(q.endSign * B q) = -∑ q, B q := by
   simp [mul_neg, ← mul_assoc, Finset.sum_neg_distrib]
 
-/-- The center of an end lift: `cylindricalEndLift q z - q.endCenter` is a multiple of
-`exp (-2πz)`. It is `0` at the ends at `0` and `∞`, and `1` at the end at `1`. -/
+/-- The center of an end lift: {forward_lean}`cylindricalEndLift q z - q.endCenter` is a multiple of
+$`\exp(-2\pi z)`. It is $`0` at the ends at $`0` and $`\infty`, and $`1` at the end at $`1`. -/
 def endCenter : Puncture → ℂ
   | .zero => 0
   | .one => 1
@@ -163,8 +189,8 @@ def endCenter : Puncture → ℂ
 
 @[simp] theorem endCenter_one : one.endCenter = 1 := (rfl)
 
-/-- A nonzero complex number is the center `1` of the end at `1` or a point of the thrice-punctured
-sphere `ℂ ∖ {0, 1}`. -/
+/-- A nonzero complex number is the center $`1` of the end at $`1` or a point of the
+thrice-punctured sphere $`\mathbb{C} \setminus \{0, 1\}`. -/
 theorem eq_endCenter_one_or_of_ne_zero {w : ℂ} (hw : w ≠ 0) :
     w = one.endCenter ∨ w ≠ 0 ∧ w ≠ 1 := by
   rcases eq_or_ne w 1 with h | h
@@ -173,7 +199,9 @@ theorem eq_endCenter_one_or_of_ne_zero {w : ℂ} (hw : w ≠ 0) :
 
 @[simp] theorem endCenter_inf : inf.endCenter = 0 := (rfl)
 
-/-- The scale of an end lift: `cylindricalEndLift q z = q.endCenter + q.endScale * exp (-2πz)`. -/
+/-- The scale of an end lift:
+$`\operatorname{cylindricalEndLift}(q, z) = \operatorname{endCenter}(q) + \operatorname{endScale}(q) \exp(-2\pi z)`.
+-/
 def endScale : Puncture → ℂ
   | .zero => 1 / 2
   | .one => -(1 / 2)
@@ -189,11 +217,11 @@ def endScale : Puncture → ℂ
 theorem endScale_ne_zero (q : Puncture) : q.endScale ≠ 0 := by
   cases q <;> norm_num
 
-/-- The ends at the finite punctures have scale of norm `1 / 2`. -/
+/-- The ends at the finite punctures have scale of norm $`1 / 2`. -/
 theorem norm_endScale {q : Puncture} (hq : q ≠ inf) : ‖q.endScale‖ = 1 / 2 := by
   cases q <;> simp_all
 
-/-- The doubled scale of an end at a finite puncture has norm `1`. -/
+/-- The doubled scale of an end at a finite puncture has norm $`1`. -/
 theorem norm_two_mul_endScale {q : Puncture} (hq : q ≠ inf) : ‖2 * q.endScale‖ = 1 := by
   rw [norm_mul, norm_endScale hq]
   norm_num
@@ -202,12 +230,12 @@ theorem norm_two_mul_endScale {q : Puncture} (hq : q ≠ inf) : ‖2 * q.endScal
 theorem norm_endCenter_le_one (q : Puncture) : ‖q.endCenter‖ ≤ 1 := by
   cases q <;> simp
 
-/-- The centers of the two ends at the finite punctures are at distance `1`. -/
+/-- The centers of the two ends at the finite punctures are at distance $`1`. -/
 theorem norm_endCenter_sub_endCenter {q r : Puncture} (hq : q ≠ inf) (hr : r ≠ inf)
     (hrq : r ≠ q) : ‖q.endCenter - r.endCenter‖ = 1 := by
   cases q <;> cases r <;> simp_all
 
-/-- A point at distance `d` from the center of one finite end is at distance at least `1 - d` from
+/-- A point at distance $`d` from the center of one finite end is at distance at least $`1 - d` from
 the center of the other. -/
 theorem one_sub_norm_sub_endCenter_le {q r : Puncture} (hq : q ≠ inf) (hr : r ≠ inf)
     (hrq : r ≠ q) (w : ℂ) : 1 - ‖w - q.endCenter‖ ≤ ‖w - r.endCenter‖ := by
@@ -215,17 +243,19 @@ theorem one_sub_norm_sub_endCenter_le {q r : Puncture} (hq : q ≠ inf) (hr : r 
   rwa [sub_sub_sub_cancel_left, norm_endCenter_sub_endCenter hq hr hrq, norm_sub_rev q.endCenter w]
     at h
 
-/-- The ends other than the one at `∞` are positive. -/
+/-- The ends other than the one at $`\infty` are positive. -/
 theorem endSign_eq_one {q : Puncture} (hq : q ≠ inf) : q.endSign = 1 := by
   cases q <;> simp_all
 
-/-- Two distinct inputs `q` and `r` of a pair of pants are `0` and `1`, in some order. -/
+/-- Two distinct inputs {lean}`q` and {lean}`r` of a pair of pants are $`0` and $`1`, in some order.
+-/
 theorem eq_zero_and_eq_one_or_eq_one_and_eq_zero {q r : Puncture} (hq : q ≠ inf)
     (hrq : r ≠ q) (hr : r ≠ inf) : q = zero ∧ r = one ∨ q = one ∧ r = zero := by
   revert q r
   decide
 
-/-- An end `p ≠ q` of a pair of pants with distinct inputs `q` and `r` is `r` or the output. -/
+/-- An end $`p \ne q` of a pair of pants with distinct inputs {lean}`q` and {lean}`r` is {lean}`r`
+or the output. -/
 theorem eq_or_eq_inf_of_ne {p q r : Puncture} (hq : q ≠ inf) (hrq : r ≠ q)
     (hr : r ≠ inf) (hp : p ≠ q) : p = r ∨ p = inf := by
   revert p q r
@@ -240,8 +270,8 @@ theorem ne_endCenter {w : ℂ} (hw : w ≠ 0 ∧ w ≠ 1) (q : Puncture) : w ≠
   rcases q.endCenter_eq_zero_or_eq_one with h | h <;> rw [h]
   exacts [hw.1, hw.2]
 
-/-- A point at distance less than `1` from the center of a finite end, other than the center, lies
-in the thrice-punctured sphere: it is neither `0` nor `1`. -/
+/-- A point at distance less than $`1` from the center of a finite end, other than the center, lies
+in the thrice-punctured sphere: it is neither $`0` nor $`1`. -/
 theorem ne_zero_and_ne_one_of_norm_sub_endCenter_lt {q : Puncture} (hq : q ≠ inf) {w : ℂ}
     (hc : w ≠ q.endCenter) (h : ‖w - q.endCenter‖ < 1) : w ≠ 0 ∧ w ≠ 1 := by
   refine ⟨fun h0 ↦ ?_, fun h1 ↦ ?_⟩ <;> [rw [h0] at hc h; rw [h1] at hc h] <;>
@@ -252,16 +282,17 @@ theorem cylindricalEndLift_eq (q : Puncture) (z : ℂ) :
     q.cylindricalEndLift z = q.endCenter + q.endScale * Complex.exp (-(2 * (π : ℂ)) * z) := by
   cases q <;> simp <;> ring
 
-/-- Every end lift is the end lift at `0` scaled by twice the scale of the end and centred at the
-center of the end, `φ_q(z) = c_q + 2 b_q φ₀(z)`. So for an input `q ≠ ∞` the end `q` is the input
-end of center `c_q` and scale `2 b_q` of a sphere with moving input ends. -/
+/-- Every end lift is the end lift at $`0` scaled by twice the scale of the end and centred at the
+center of the end, $`\varphi_q(z) = c_q + 2 b_q \varphi_0(z)`. So for an input $`q \ne \infty` the
+end {lean}`q` is the input end of center $`c_q` and scale $`2 b_q` of a sphere with moving input
+ends. -/
 theorem cylindricalEndLift_eq_add_mul_cylindricalEndLift_zero (q : Puncture) (z : ℂ) :
     q.cylindricalEndLift z = q.endCenter + 2 * q.endScale * zero.cylindricalEndLift z := by
   rw [cylindricalEndLift_eq, cylindricalEndLift_zero]
   ring
 
-/-- In polar form, the end lift traverses the circle of radius `‖b_q‖ exp (-2πs)` about the
-center `c_q` of the end clockwise, starting at the argument of the scale `b_q`. -/
+/-- In polar form, the end lift traverses the circle of radius $`\|b_q\| \exp(-2\pi s)` about the
+center $`c_q` of the end clockwise, starting at the argument of the scale $`b_q`. -/
 theorem cylindricalEndLift_ofReal_add_ofReal_mul_I (q : Puncture) (x t : ℝ) :
     q.cylindricalEndLift (x + t * Complex.I) =
       circleMap q.endCenter (‖q.endScale‖ * Real.exp (-(2 * π * x)))
@@ -273,8 +304,8 @@ theorem cylindricalEndLift_ofReal_add_ofReal_mul_I (q : Puncture) (x t : ℝ) :
   simp only [mul_assoc, ← Complex.exp_add]
   ring_nf
 
-/-- The derivative of an end lift at `z` is `-2π` times the displacement of its value from the
-center of the end. -/
+/-- The derivative of an end lift at {lean}`z` is $`-2\pi` times the displacement of its value from
+the center of the end. -/
 theorem deriv_cylindricalEndLift (q : Puncture) (z : ℂ) :
     deriv q.cylindricalEndLift z = -(2 * π * (q.cylindricalEndLift z - q.endCenter)) := by
   rw [(q.hasDerivAt_cylindricalEndLift z).deriv]
@@ -286,29 +317,29 @@ theorem cylindricalEndLift_sub_endCenter_ne_zero (q : Puncture) (z : ℂ) :
   rw [cylindricalEndLift_eq, add_sub_cancel_left]
   exact mul_ne_zero q.endScale_ne_zero (Complex.exp_ne_zero _)
 
-/-- The radius `‖b_q‖ exp (-2πx)` of the circle `s = x` of the end `q` about the center of the end:
-the end lift at every point of real part `x` lies at this distance from the center
-(`TauCeti.ThricePuncturedSphere.Puncture.norm_cylindricalEndLift_sub_endCenter`). -/
+/-- The radius $`\|b_q\| \exp(-2\pi x)` of the circle $`s = x` of the end {lean}`q` about the center
+of the end: the end lift at every point of real part {lean}`x` lies at this distance from the center
+({forward}`TauCeti.ThricePuncturedSphere.Puncture.norm_cylindricalEndLift_sub_endCenter`). -/
 def endRadius (q : Puncture) (x : ℝ) : ℝ := ‖q.endScale‖ * Real.exp (-(2 * π * x))
 
 theorem endRadius_def (q : Puncture) (x : ℝ) :
     q.endRadius x = ‖q.endScale‖ * Real.exp (-(2 * π * x)) :=
   (rfl)
 
-/-- The circle `s = 0` of an end has radius `‖b_q‖`. -/
+/-- The circle $`s = 0` of an end has radius $`\|b_q\|`. -/
 @[simp] theorem endRadius_zero (q : Puncture) : q.endRadius 0 = ‖q.endScale‖ := by
   simp [endRadius_def]
 
-/-- An end lift at `z` lies on the circle `s = Re z` of its end: at distance
-`‖b_q‖ exp (-2π Re z)` from the center of the end. -/
+/-- An end lift at {lean}`z` lies on the circle $`s = \operatorname{Re} z` of its end: at distance
+$`\|b_q\| \exp (-2\pi \operatorname{Re} z)` from the center of the end. -/
 theorem norm_cylindricalEndLift_sub_endCenter (q : Puncture) (z : ℂ) :
     ‖q.cylindricalEndLift z - q.endCenter‖ = q.endRadius z.re := by
   rw [cylindricalEndLift_eq, add_sub_cancel_left, norm_mul, Complex.norm_exp, endRadius_def]
   simp
 
-/-- **The points of an end at one angle lie on one ray from its center.** About the center of the
-end, the end lift at height `y` is `exp (2π (x - y))` times the end lift at height `x`, at the same
-angle `t`. -/
+/-- *The points of an end at one angle lie on one ray from its center.* About the center of the end,
+the end lift at height {lean}`y` is $`\exp (2\pi (x - y))` times the end lift at height {lean}`x`,
+at the same angle {lean}`t`. -/
 theorem cylindricalEndLift_sub_endCenter_eq_exp_mul (q : Puncture) (x y t : ℝ) :
     q.cylindricalEndLift (y + t * Complex.I) - q.endCenter =
       (Real.exp (2 * π * (x - y)) : ℂ) *
@@ -342,24 +373,24 @@ theorem strictAnti_endRadius (q : Puncture) : StrictAnti q.endRadius := fun _ _ 
     q.endRadius x < q.endRadius y ↔ y < x :=
   q.strictAnti_endRadius.lt_iff_gt
 
-/-- The circle `s = x` of a finite end has radius `exp (-2πx) / 2`. -/
+/-- The circle $`s = x` of a finite end has radius $`\exp(-2\pi x) / 2`. -/
 theorem endRadius_of_ne_inf {q : Puncture} (hq : q ≠ inf) (x : ℝ) :
     q.endRadius x = Real.exp (-(2 * π * x)) / 2 := by
   rw [endRadius_def, norm_endScale hq]
   ring
 
-/-- On the part `s ≥ 0` of a finite end, the circles have radius at most `1 / 2`. -/
+/-- On the part $`s \ge 0` of a finite end, the circles have radius at most $`1 / 2`. -/
 theorem endRadius_le_half {q : Puncture} (hq : q ≠ inf) {x : ℝ} (hx : 0 ≤ x) :
     q.endRadius x ≤ 1 / 2 :=
   ((q.endRadius_le_endRadius_iff).2 hx).trans_eq (by simp [endRadius_of_ne_inf hq])
 
-/-- On the part `s > 0` of a finite end, the circles have radius less than `1 / 2`. -/
+/-- On the part $`s > 0` of a finite end, the circles have radius less than $`1 / 2`. -/
 theorem endRadius_lt_half {q : Puncture} (hq : q ≠ inf) {x : ℝ} (hx : 0 < x) :
     q.endRadius x < 1 / 2 :=
   ((q.endRadius_lt_endRadius_iff).2 hx).trans_eq (by simp [endRadius_of_ne_inf hq])
 
-/-- On the part `s ≥ 1` of a finite end, the end lift stays within distance
-`exp (-2π) / 2 ≤ 1 / 4` of the center of the end. -/
+/-- On the part $`s \ge 1` of a finite end, the end lift stays within distance
+$`\exp (-2\pi) / 2 \le 1 / 4` of the center of the end. -/
 theorem norm_cylindricalEndLift_sub_endCenter_le_quarter {q : Puncture} (hq : q ≠ inf) {z : ℂ}
     (hz : 1 ≤ z.re) : ‖q.cylindricalEndLift z - q.endCenter‖ ≤ 1 / 4 := by
   have hexp : 2 ≤ Real.exp (2 * π) := by
@@ -372,7 +403,7 @@ theorem norm_cylindricalEndLift_sub_endCenter_le_quarter {q : Puncture} (hq : q 
         rw [endRadius_of_ne_inf hq, mul_one, Real.exp_neg]
         linarith
 
-/-- On the part `s ≤ 0` of the output end, the circles have radius at least `2`. -/
+/-- On the part $`s \le 0` of the output end, the circles have radius at least $`2`. -/
 theorem two_le_endRadius_inf {x : ℝ} (hx : x ≤ 0) : 2 ≤ inf.endRadius x :=
   (by simp : (2 : ℝ) = inf.endRadius 0).trans_le ((inf.endRadius_le_endRadius_iff).2 hx)
 
@@ -381,8 +412,8 @@ private theorem re_neg_two_pi_mul (z : ℂ) : (-(2 * (π : ℂ)) * z).re = -(2 *
   rw [show -(2 * (π : ℂ)) * z = ((-(2 * π) : ℝ) : ℂ) * z by push_cast; ring,
     Complex.re_ofReal_mul]
 
-/-- On the part `s ≥ 0` of an input end `q`, the end lift stays within distance `1` of `0` or
-`1`, hence within distance `2` of every `c ∈ [0, 1]`. -/
+/-- On the part $`s \ge 0` of an input end {lean}`q`, the end lift stays within distance $`1` of
+$`0` or $`1`, hence within distance $`2` of every $`c \in [0, 1]`. -/
 theorem norm_cylindricalEndLift_sub_le {q : Puncture} (hq : q ≠ inf) {c : ℝ}
     (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {z : ℂ} (hz : 0 ≤ z.re) :
     ‖q.cylindricalEndLift z - c‖ ≤ 2 := by
@@ -405,16 +436,16 @@ theorem norm_cylindricalEndLift_sub_le {q : Puncture} (hq : q ≠ inf) {c : ℝ}
     _ ≤ 1 + 1 := (norm_add_le _ _).trans (add_le_add hφ hc)
     _ = 2 := by norm_num
 
-/-- On the part `s ≤ -R` of the output end, the end lift stays outside the open disc of radius
-`2 exp (2πR)` about `0`. -/
+/-- On the part $`s \le -R` of the output end, the end lift stays outside the open disc of radius
+$`2 \exp(2\pi R)` about $`0`. -/
 theorem two_mul_exp_le_norm_cylindricalEndLift_inf {R : ℝ} {z : ℂ} (hz : z.re ≤ -R) :
     2 * Real.exp (2 * π * R) ≤ ‖inf.cylindricalEndLift z‖ := by
   rw [cylindricalEndLift_inf, norm_mul, Complex.norm_ofNat, Complex.norm_exp, re_neg_two_pi_mul]
   have h : 2 * π * R ≤ -(2 * π) * z.re := by nlinarith [Real.pi_pos]
   linarith [Real.exp_le_exp.2 h]
 
-/-- On the part `s > R` of the end at `0`, the end lift `φ₀(z) = exp (-2πz) / 2` scaled by a
-nonzero `a` stays in the open disc of radius `‖a‖ exp (-2πR) / 2` about `0`. -/
+/-- On the part $`s > R` of the end at $`0`, the end lift $`\varphi_0(z) = \exp(-2\pi z) / 2` scaled
+by a nonzero {lean}`a` stays in the open disc of radius $`\|a\| \exp(-2\pi R) / 2` about $`0`. -/
 theorem norm_mul_cylindricalEndLift_zero_lt {a z : ℂ} {R : ℝ} (ha : a ≠ 0) (hz : R < z.re) :
     ‖a * zero.cylindricalEndLift z‖ < ‖a‖ * Real.exp (-(2 * π * R)) / 2 := by
   have h := norm_cylindricalEndLift_sub_endCenter zero z
@@ -425,9 +456,9 @@ theorem norm_mul_cylindricalEndLift_zero_lt {a z : ℂ} {R : ℝ} (ha : a ≠ 0)
     Real.exp_lt_exp.2 (by nlinarith [Real.pi_pos])
   nlinarith [norm_pos_iff.2 ha]
 
-/-- The logarithmic end coordinate `ζ_q(w) = -log ((w - c_q) / b_q) / (2π)`. It inverts the end
-lift (`cylindricalEndLift_endCoord`); its real part is the longitudinal coordinate and its
-imaginary part an angular coordinate, determined by the point only modulo `1`. -/
+/-- The logarithmic end coordinate $`\zeta_q(w) = -\log ((w - c_q) / b_q) / (2\pi)`. It inverts the
+end lift ({forward}`cylindricalEndLift_endCoord`); its real part is the longitudinal coordinate and
+its imaginary part an angular coordinate, determined by the point only modulo $`1`. -/
 def endCoord (q : Puncture) (w : ℂ) : ℂ :=
   -Complex.log ((w - q.endCenter) / q.endScale) / (2 * π)
 
@@ -435,9 +466,10 @@ theorem endCoord_def (q : Puncture) (w : ℂ) :
     q.endCoord w = -Complex.log ((w - q.endCenter) / q.endScale) / (2 * π) :=
   (rfl)
 
-/-- Every end is the end at `0` moved by an affine map: the end coordinate of `q` at `w` is the
-end coordinate of the end at `0` at `(w - c_q) / (2 b_q)`, since the end lift of `q` is
-`z ↦ c_q + 2 b_q φ₀(z)` for the end lift `φ₀` of the end at `0`. -/
+/-- Every end is the end at $`0` moved by an affine map: the end coordinate of {lean}`q` at
+{lean}`w` is the end coordinate of the end at $`0` at $`(w - c_q) / (2 b_q)`, since the end lift of
+{lean}`q` is $`z \mapsto c_q + 2 b_q \varphi_0(z)` for the end lift $`\varphi_0` of the end at $`0`.
+-/
 theorem endCoord_zero_sub_endCenter_div (q : Puncture) (w : ℂ) :
     zero.endCoord ((w - q.endCenter) / (2 * q.endScale)) = q.endCoord w := by
   have h := q.endScale_ne_zero
@@ -451,13 +483,13 @@ theorem re_endCoord (q : Puncture) (w : ℂ) :
   rw [endCoord, ← Complex.ofReal_ofNat, ← Complex.ofReal_mul, Complex.div_ofReal_re,
     Complex.neg_re, Complex.log_re]
 
-/-- The center of an end has longitudinal coordinate `0`, the junk value of the logarithm of
-`0`. -/
+/-- The center of an end has longitudinal coordinate $`0`, the junk value of the logarithm of
+$`0`. -/
 @[simp]
 theorem re_endCoord_endCenter (q : Puncture) : (q.endCoord q.endCenter).re = 0 := by
   simp [re_endCoord]
 
-/-- Approaching the center of an end, its longitudinal coordinate tends to `∞`. -/
+/-- Approaching the center of an end, its longitudinal coordinate tends to $`\infty`. -/
 theorem tendsto_re_endCoord_nhdsNE (q : Puncture) :
     Filter.Tendsto (fun w ↦ (q.endCoord w).re) (𝓝[≠] q.endCenter) Filter.atTop := by
   have h : Filter.Tendsto (fun w ↦ ‖(w - q.endCenter) / q.endScale‖) (𝓝[≠] q.endCenter)
@@ -469,15 +501,16 @@ theorem tendsto_re_endCoord_nhdsNE (q : Puncture) :
   simpa only [re_endCoord, Function.comp_def] using (Filter.tendsto_neg_atBot_atTop.comp
     (Real.tendsto_log_nhdsGT_zero.comp h)).atTop_div_const (by positivity : 0 < 2 * π)
 
-/-- On the end at `∞` the point `1` has longitudinal coordinate `log 2 / (2π) > 0`. -/
+/-- On the end at $`\infty` the point $`1` has longitudinal coordinate $`\log 2 / (2\pi) > 0`. -/
 theorem re_endCoord_inf_one_pos : 0 < (inf.endCoord 1).re := by
   rw [re_endCoord, endCenter_inf, endScale_inf, sub_zero]
   have : ‖(1 : ℂ) / 2‖ = 2⁻¹ := by norm_num
   rw [this, Real.log_inv, neg_neg]
   exact div_pos (Real.log_pos one_lt_two) (by positivity)
 
-/-- On the closed disc `‖w‖ ≤ 2 exp (2πR)` with `R ≥ 0`, the signed longitudinal coordinate `-s` of
-the end at `∞` is at most `R`: the disc is bounded by the circle `s = -R` of that end. -/
+/-- On the closed disc $`\|w\| \le 2 \exp(2\pi R)` with $`R \ge 0`, the signed longitudinal
+coordinate $`-s` of the end at $`\infty` is at most {lean}`R`: the disc is bounded by the circle
+$`s = -R` of that end. -/
 theorem neg_re_endCoord_inf_le {R : ℝ} (hR : 0 ≤ R) {w : ℂ}
     (hw : ‖w‖ ≤ 2 * Real.exp (2 * π * R)) : -(inf.endCoord w).re ≤ R := by
   rw [re_endCoord, endCenter_inf, endScale_inf, sub_zero, neg_div, neg_neg,
@@ -487,15 +520,16 @@ theorem neg_re_endCoord_inf_le {R : ℝ} (hR : 0 ≤ R) {w : ℂ}
   · rw [Real.log_le_iff_le_exp (by simpa using hw₀), norm_div, Complex.norm_ofNat, mul_comm R]
     linarith
 
-/-- A point of the closed disc `‖w‖ ≤ 2 exp (2πρ)` lies outside the circle `s = -L/2` of the end at
-`∞` for every `L ≥ 0` with `L ≥ 2ρ`. -/
+/-- A point of the closed disc $`\|w\| \le 2 \exp(2\pi \rho)` lies outside the circle $`s = -L/2` of
+the end at $`\infty` for every $`L \ge 0` with $`L \ge 2\rho`. -/
 theorem endSign_mul_re_endCoord_inf_le {ρ L : ℝ} (hL : 0 ≤ L) (hLρ : 2 * ρ ≤ L) {w : ℂ}
     (hw : ‖w‖ ≤ 2 * Real.exp (2 * π * ρ)) : inf.endSign * (inf.endCoord w).re ≤ L / 2 := by
   rw [endSign_inf, neg_one_mul]
   exact neg_re_endCoord_inf_le (by linarith) (hw.trans (by gcongr; linarith))
 
-/-- Away from `0`, the signed longitudinal coordinate `-s` of the end at `∞` exceeds `r` exactly
-off the closed disc `‖w‖ ≤ 2 exp (2πr)` bounded by the circle `s = -r` of that end. -/
+/-- Away from $`0`, the signed longitudinal coordinate $`-s` of the end at $`\infty` exceeds
+{lean}`r` exactly off the closed disc $`\|w\| \le 2 \exp(2\pi r)` bounded by the circle $`s = -r` of
+that end. -/
 theorem lt_neg_re_endCoord_inf_iff {r : ℝ} {w : ℂ} (hw : w ≠ 0) :
     r < -(inf.endCoord w).re ↔ 2 * Real.exp (2 * π * r) < ‖w‖ := by
   rw [re_endCoord, endCenter_inf, endScale_inf, sub_zero, neg_div, neg_neg,
@@ -503,9 +537,9 @@ theorem lt_neg_re_endCoord_inf_iff {r : ℝ} {w : ℂ} (hw : w ≠ 0) :
     Real.lt_log_iff_exp_lt (by positivity), lt_div_iff₀ (by norm_num), mul_comm r]
   constructor <;> intro h <;> linarith
 
-/-- On the punctured disc `0 < ‖w - c_q‖ ≤ exp (-2πr) / 2` about the center of a positive end `q`,
-the longitudinal coordinate of that end is at least `r`: the disc is bounded by the circle `s = r`
-of the end. -/
+/-- On the punctured disc $`0 < \|w - c_q\| \le \exp(-2\pi r) / 2` about the center of a positive
+end {lean}`q`, the longitudinal coordinate of that end is at least {lean}`r`: the disc is bounded by
+the circle $`s = r` of the end. -/
 theorem le_re_endCoord_of_norm_sub_endCenter_le {q : Puncture} (hq : q ≠ inf) {r : ℝ} {w : ℂ}
     (hw : w ≠ q.endCenter) (h : ‖w - q.endCenter‖ ≤ Real.exp (-(2 * π * r)) / 2) :
     r ≤ (q.endCoord w).re := by
@@ -514,8 +548,9 @@ theorem le_re_endCoord_of_norm_sub_endCenter_le {q : Puncture} (hq : q ≠ inf) 
     Real.log_le_iff_le_exp (by positivity), div_le_iff₀ (by norm_num), mul_comm r]
   linarith
 
-/-- Away from the center of a positive end `q`, the longitudinal coordinate of that end is at most
-`r` exactly off the open disc `‖w - c_q‖ < exp (-2πr) / 2` bounded by the circle `s = r`. -/
+/-- Away from the center of a positive end {lean}`q`, the longitudinal coordinate of that end is at
+most {lean}`r` exactly off the open disc $`\|w - c_q\| < \exp(-2\pi r) / 2` bounded by the circle
+$`s = r`. -/
 theorem re_endCoord_le_iff {q : Puncture} (hq : q ≠ inf) {r : ℝ} {w : ℂ} (hw : w ≠ q.endCenter) :
     (q.endCoord w).re ≤ r ↔ Real.exp (-(2 * π * r)) / 2 ≤ ‖w - q.endCenter‖ := by
   have hd : 0 < ‖w - q.endCenter‖ := norm_pos_iff.2 (sub_ne_zero.2 hw)
@@ -523,8 +558,9 @@ theorem re_endCoord_le_iff {q : Puncture} (hq : q ≠ inf) {r : ℝ} {w : ℂ} (
     Real.le_log_iff_exp_le (by positivity), le_div_iff₀ (by norm_num), mul_comm r]
   constructor <;> intro h <;> linarith
 
-/-- Off the open disc of radius `1/2` about the center of a positive end `q`, the longitudinal
-coordinate of that end is nonpositive: the disc is bounded by the circle `s = 0` of the end. -/
+/-- Off the open disc of radius $`1/2` about the center of a positive end {lean}`q`, the
+longitudinal coordinate of that end is nonpositive: the disc is bounded by the circle $`s = 0` of
+the end. -/
 theorem re_endCoord_nonpos_of_le_norm_sub_endCenter {q : Puncture} (hq : q ≠ inf) {w : ℂ}
     (h : 1 / 2 ≤ ‖w - q.endCenter‖) : (q.endCoord w).re ≤ 0 := by
   have hn : 1 ≤ ‖(w - q.endCenter) / q.endScale‖ := by
@@ -532,9 +568,9 @@ theorem re_endCoord_nonpos_of_le_norm_sub_endCenter {q : Puncture} (hq : q ≠ i
   rw [re_endCoord, neg_div, neg_nonpos]
   exact div_nonneg (Real.log_nonneg hn) (by positivity)
 
-/-- **The part `s > 0` of a positive end is far from the other finite end.** A point of the part
-`s > 0` of the end `q ≠ ∞` lies at distance at least `exp (-2π) / 2` from the center of the other
-finite end `r`. -/
+/-- *The part $`s > 0` of a positive end is far from the other finite end.* A point of the part
+$`s > 0` of the end $`q \ne \infty` lies at distance at least $`\exp (-2\pi) / 2` from the center of
+the other finite end {lean}`r`. -/
 theorem exp_neg_two_pi_div_two_le_norm_sub_endCenter {q r : Puncture} (hq : q ≠ inf)
     (hr : r ≠ inf) (hrq : r ≠ q) {w : ℂ} (h : 0 < (q.endCoord w).re) :
     Real.exp (-(2 * π)) / 2 ≤ ‖w - r.endCenter‖ := by
@@ -543,7 +579,7 @@ theorem exp_neg_two_pi_div_two_le_norm_sub_endCenter {q r : Puncture} (hq : q �
   linarith [one_sub_norm_sub_endCenter_le hq hr hrq w,
     Real.exp_le_one_iff.2 (by linarith [Real.pi_pos] : -(2 * π) ≤ 0)]
 
-/-- **The part `s > 0` of a positive end lies in the disc `‖w‖ < 3/2`.** -/
+/-- *The part $`s > 0` of a positive end lies in the disc $`\|w\| < 3/2`.* -/
 theorem norm_lt_three_halves_of_re_endCoord_pos {q : Puncture} (hq : q ≠ inf) {w : ℂ}
     (h : 0 < (q.endCoord w).re) : ‖w‖ < 3 / 2 := by
   have hlt : ‖w - q.endCenter‖ < 1 / 2 :=
@@ -552,14 +588,14 @@ theorem norm_lt_three_halves_of_re_endCoord_pos {q : Puncture} (hq : q ≠ inf) 
   rw [sub_add_cancel] at h₁
   linarith [norm_endCenter_le_one q]
 
-/-- **The part `s > 0` of a positive end lies in the disc `‖w‖ ≤ 2 exp (2π)`.** -/
+/-- *The part $`s > 0` of a positive end lies in the disc $`\|w\| \le 2 \exp (2\pi)`.* -/
 theorem norm_le_two_mul_exp_of_re_endCoord_pos {q : Puncture} (hq : q ≠ inf) {w : ℂ}
     (h : 0 < (q.endCoord w).re) : ‖w‖ ≤ 2 * Real.exp (2 * π) := by
   linarith [norm_lt_three_halves_of_re_endCoord_pos hq h,
     Real.one_le_exp (by positivity : 0 ≤ 2 * π)]
 
-/-- Off the disc `‖w‖ < exp (-2π) / 2`, the longitudinal coordinate of the end at `0` is at most
-`1`. -/
+/-- Off the disc $`\|w\| < \exp (-2\pi) / 2`, the longitudinal coordinate of the end at $`0` is at
+most $`1`. -/
 theorem re_endCoord_zero_le_one {w : ℂ} (hw : Real.exp (-(2 * π)) / 2 ≤ ‖w‖) :
     (zero.endCoord w).re ≤ 1 := by
   have hw₀ : 0 < ‖w‖ := lt_of_lt_of_le (by positivity) hw
@@ -570,9 +606,9 @@ theorem re_endCoord_zero_le_one {w : ℂ} (hw : Real.exp (-(2 * π)) / 2 ≤ ‖
   norm_num at hlog ⊢
   linarith
 
-/-- For `L ≥ 2`, at distance at least `1/2` from `0` the longitudinal coordinate of the end at `0`
-is at most `L / 2`, so a plumbing at `0` of neck length `L` leaves the receiving datum unchanged
-there. -/
+/-- For $`L \ge 2`, at distance at least $`1/2` from $`0` the longitudinal coordinate of the end at
+$`0` is at most $`L / 2`, so a plumbing at $`0` of neck length {lean}`L` leaves the receiving datum
+unchanged there. -/
 theorem re_endCoord_zero_le_half {L : ℝ} (hL : 2 ≤ L) {w : ℂ} (hw : 1 / 2 ≤ ‖w‖) :
     (zero.endCoord w).re ≤ L / 2 := by
   have h : Real.exp (-(2 * π)) ≤ 1 := Real.exp_le_one_iff.2 (by linarith [Real.pi_pos])
@@ -634,7 +670,7 @@ theorem apply_im_endCoord_cylindricalEndLift {α : Type*} {f : ℝ → α} (hf :
   obtain ⟨k, hk⟩ := q.exists_endCoord_cylindricalEndLift z
   simpa [hk] using hf.int_mul k z.im
 
-/-- The angular coordinate takes values in the period `[-1/2, 1/2)`. -/
+/-- The angular coordinate takes values in the period $`[-1/2, 1/2)`. -/
 theorem im_endCoord_mem_Ico (q : Puncture) (w : ℂ) :
     (q.endCoord w).im ∈ Ico (-1 / 2 : ℝ) (1 / 2) := by
   have h₁ := Complex.neg_pi_lt_arg ((w - q.endCenter) / q.endScale)
@@ -642,8 +678,8 @@ theorem im_endCoord_mem_Ico (q : Puncture) (w : ℂ) :
   rw [im_endCoord, mem_Ico, le_div_iff₀ (by positivity), div_lt_iff₀ (by positivity)]
   constructor <;> linarith
 
-/-- A point of the closed annulus `2 exp (2πr) ≤ ‖w‖ ≤ 2 exp (2πR)` is the image of a point with
-`-R ≤ s ≤ -r` and `t ∈ [-1/2, 1/2)` on the output end. -/
+/-- A point of the closed annulus $`2 \exp(2\pi r) \le \|w\| \le 2 \exp(2\pi R)` is the image of a
+point with $`-R \le s \le -r` and $`t \in [-1/2, 1/2)` on the output end. -/
 theorem exists_cylindricalEndLift_inf_eq {r R : ℝ} {w : ℂ}
     (h₁ : 2 * Real.exp (2 * π * r) ≤ ‖w‖) (h₂ : ‖w‖ ≤ 2 * Real.exp (2 * π * R)) :
     ∃ z : ℂ, z.re ∈ Icc (-R) (-r) ∧ z.im ∈ Ico (-1 / 2 : ℝ) (1 / 2) ∧
@@ -662,8 +698,8 @@ theorem exists_cylindricalEndLift_inf_eq {r R : ℝ} {w : ℂ}
       Real.le_log_iff_exp_le (by positivity), le_div_iff₀ two_pos, mul_comm r]
     linarith
 
-/-- An end lift is injective on every horizontal strip `t₀ ≤ Im z < t₀ + 1` of height one: two
-points with the same image differ by an integer multiple of `i`. -/
+/-- An end lift is injective on every horizontal strip $`t_0 \le \operatorname{Im} z < t_0 + 1` of
+height one: two points with the same image differ by an integer multiple of $`i`. -/
 theorem injOn_cylindricalEndLift (q : Puncture) (t₀ : ℝ) :
     InjOn q.cylindricalEndLift {z | z.im ∈ Ico t₀ (t₀ + 1)} :=
   TauCeti.Complex.injOn_of_exists_eq_add_intCast_mul_I
@@ -688,9 +724,9 @@ variable {E G M E' G' F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Top
   [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace G']
   {I' : ModelWithCorners ℝ E' G'} [TopologicalSpace F] [ChartedSpace G' F]
 
-/-- A smooth family `f t x` of period one in `t`, evaluated at the angular coordinate of an end,
-is smooth away from the center of the end, jointly with the parameter `x` in a manifold. The
-angular coordinate itself jumps by `1` across a ray; periodicity removes the jump. -/
+/-- A smooth family $`f(t, x)` of period one in $`t`, evaluated at the angular coordinate of an end,
+is smooth away from the center of the end, jointly with the parameter {lean}`x` in a manifold. The
+angular coordinate itself jumps by $`1` across a ray; periodicity removes the jump. -/
 theorem contMDiffAt_comp_im_endCoord (q : Puncture) {n : WithTop ℕ∞} {f : ℝ → M → F}
     (hf : Function.Periodic f 1)
     (hfs : ContMDiff (𝓘(ℝ, ℝ).prod I) I' n (Function.uncurry f)) {w : ℂ}
@@ -730,8 +766,9 @@ theorem contMDiffAt_comp_im_endCoord (q : Puncture) {n : WithTop ℕ∞} {f : �
 
 end Periodic
 
-/-- The angular one-form `dt` of an end, as a covector at `w`: `v ↦ Im (v / (-2π (w - c_q)))`,
-the imaginary part of the differential of the end coordinate. -/
+/-- The angular one-form $`dt` of an end, as a covector at {lean}`w`:
+$`v \mapsto \operatorname{Im} (v / (-2\pi (w - c_q)))`, the imaginary part of the differential of
+the end coordinate. -/
 def endAngularForm (q : Puncture) (w : ℂ) : ℂ →L[ℝ] ℝ :=
   Complex.imCLM ∘L ContinuousLinearMap.mul ℝ ℂ (-(2 * π * (w - q.endCenter)))⁻¹
 
@@ -740,18 +777,18 @@ theorem endAngularForm_apply (q : Puncture) (w v : ℂ) :
     q.endAngularForm w v = ((-(2 * π * (w - q.endCenter)))⁻¹ * v).im :=
   (rfl)
 
-/-- The angular form pulls back to `dt` along the end lift: it sends the image `φ'(z) v` of a
-tangent vector `v` of the cylinder to `Im v`. -/
+/-- The angular form pulls back to $`dt` along the end lift: it sends the image $`\varphi'(z) v` of
+a tangent vector {lean}`v` of the cylinder to $`\operatorname{Im} v`. -/
 theorem endAngularForm_cylindricalEndLift (q : Puncture) (z v : ℂ) :
     q.endAngularForm (q.cylindricalEndLift z) (deriv q.cylindricalEndLift z * v) = v.im := by
   have hπ : (π : ℂ) ≠ 0 := by simp [Real.pi_ne_zero]
   rw [endAngularForm_apply, deriv_cylindricalEndLift, ← mul_assoc,
     inv_mul_cancel₀ (by simp [hπ, q.cylindricalEndLift_sub_endCenter_ne_zero z]), one_mul]
 
-/-- **The differential of the longitudinal coordinate.** Away from the center of the end, the
-longitudinal coordinate `s = Re ζ_q` has derivative `v ↦ Re (v / (-2π (w - c_q)))`, the real part
-of the differential of the end coordinate, whose imaginary part is the angular form
-(`Puncture.endAngularForm`). -/
+/-- *The differential of the longitudinal coordinate.* Away from the center of the end, the
+longitudinal coordinate $`s = \operatorname{Re} \zeta_q` has derivative
+$`v \mapsto \operatorname{Re} (v / (-2\pi (w - c_q)))`, the real part of the differential of the end
+coordinate, whose imaginary part is the angular form ({name}`Puncture.endAngularForm`). -/
 theorem hasFDerivAt_re_endCoord (q : Puncture) {w : ℂ} (hw : w ≠ q.endCenter) :
     HasFDerivAt (fun w ↦ (q.endCoord w).re)
       (Complex.reCLM ∘L ContinuousLinearMap.mul ℝ ℂ (-(2 * π * (w - q.endCenter)))⁻¹) w := by
@@ -812,10 +849,11 @@ theorem exists_mem_neighborhood_cylindricalEndLift (q : Puncture) {z : ℂ}
     rw [coe_negativeEnd_apply_mk]
     simp [Complex.re_add_im]
 
-/-- **The end lift slightly beyond height `0`.** The end lift of `q` stays in the thrice-punctured
-sphere on the half-plane `2π (±Re z) > -log 2`, which contains the circle at height `0` of the end:
-on the input ends it stays within distance `exp (-2π Re z) / 2 < 1` of the centre `0` or `1` of the
-end, and on the output end at distance `2 exp (-2π Re z) > 1` from `0`, so it never meets the other
+/-- *The end lift slightly beyond height $`0`.* The end lift of {lean}`q` stays in the
+thrice-punctured sphere on the half-plane $`2\pi (\pm \operatorname{Re} z) > -\log 2`, which
+contains the circle at height $`0` of the end: on the input ends it stays within distance
+$`\exp(-2\pi \operatorname{Re} z) / 2 < 1` of the centre $`0` or $`1` of the end, and on the output
+end at distance $`2 \exp(-2\pi \operatorname{Re} z) > 1` from $`0`, so it never meets the other
 puncture. -/
 theorem cylindricalEndLift_ne_zero_and_ne_one_of_neg_log_two_lt (q : Puncture) {z : ℂ}
     (hz : -Real.log 2 < 2 * π * (q.endSign * z.re)) :
@@ -860,7 +898,7 @@ theorem cylindricalEndLift_ne_zero_and_ne_one_of_neg_log_two_lt (q : Puncture) {
     linarith
 
 /-- A point of an end with positive signed longitudinal coordinate lies in the thrice-punctured
-sphere: it is neither `0` nor `1`. -/
+sphere: it is neither $`0` nor $`1`. -/
 theorem cylindricalEndLift_ne_zero_and_ne_one (q : Puncture) {z : ℂ}
     (hz : 0 < q.endSign * z.re) :
     q.cylindricalEndLift z ≠ 0 ∧ q.cylindricalEndLift z ≠ 1 :=
@@ -868,7 +906,7 @@ theorem cylindricalEndLift_ne_zero_and_ne_one (q : Puncture) {z : ℂ}
     nlinarith [Real.log_pos one_lt_two, Real.pi_pos])
 
 /-- A point with positive signed longitudinal coordinate on an end lies in the thrice-punctured
-sphere: it is neither `0` nor `1`. -/
+sphere: it is neither $`0` nor $`1`. -/
 theorem ne_zero_and_ne_one_of_endSign_mul_re_endCoord_pos (q : Puncture) {w : ℂ}
     (h : 0 < q.endSign * (q.endCoord w).re) : w ≠ 0 ∧ w ≠ 1 := by
   have hw : w ≠ q.endCenter := q.ne_endCenter_of_endSign_mul_re_endCoord_pos h
@@ -896,7 +934,7 @@ theorem endSign_mul_re_endCoord_nonpos {q r : Puncture} (hqr : q ≠ r) {w : ℂ
   exact cylindricalEndLift_ne_cylindricalEndLift hqr h h'
     ((q.cylindricalEndLift_endCoord hq).trans (r.cylindricalEndLift_endCoord hr).symm)
 
-/-- The finite puncture other than `c_q` lies on the part `s < 0` of the end `q`. -/
+/-- The finite puncture other than $`c_q` lies on the part $`s < 0` of the end {lean}`q`. -/
 theorem re_endCoord_lt_zero (hq : q ≠ inf) {v : ℂ} (hv : v = 0 ∨ v = 1)
     (hvq : v ≠ q.endCenter) : (q.endCoord v).re < 0 := by
   have hlog : 0 < Real.log 2 := Real.log_pos one_lt_two
@@ -913,7 +951,8 @@ theorem re_endCoord_lt_zero (hq : q ≠ inf) {v : ℂ} (hv : v = 0 ∨ v = 1)
     · simp at hvq
   · exact absurd rfl hq
 
-/-- The longitudinal coordinate of an end, in the real coordinates `ℝ × ℝ ≃ ℂ`, is measurable. -/
+/-- The longitudinal coordinate of an end, in the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`, is measurable. -/
 theorem measurable_re_endCoord (q : Puncture) :
     Measurable fun z : ℝ × ℝ ↦ (q.endCoord (Complex.equivRealProdCLM.symm z)).re := by
   simp_rw [re_endCoord]
@@ -926,10 +965,10 @@ namespace TauCeti.ThricePuncturedSphere
 
 open Puncture
 
-/-- The truncation `S_R` of the thrice-punctured sphere `S = ℂ ∖ {0, 1}`: the points of `S` at
-which the signed longitudinal coordinate `±s` of every end is at most `R`. It is `S` with the
-parts `±s > R` of its three cylindrical ends removed, and it is compact
-(`TauCeti.ThricePuncturedSphere.isCompact_truncation`). -/
+/-- The truncation $`S_R` of the thrice-punctured sphere $`S = \mathbb{C} \setminus \{0, 1\}`: the
+points of $`S` at which the signed longitudinal coordinate $`\pm s` of every end is at most
+{lean}`R`. It is $`S` with the parts $`\pm s > R` of its three cylindrical ends removed, and it is
+compact ({forward}`TauCeti.ThricePuncturedSphere.isCompact_truncation`). -/
 def truncation (R : ℝ) : Set ℂ :=
   {w | w ≠ 0 ∧ w ≠ 1 ∧ ∀ q : Puncture, q.endSign * (q.endCoord w).re ≤ R}
 
@@ -938,7 +977,7 @@ theorem mem_truncation {R : ℝ} {w : ℂ} :
     w ∈ truncation R ↔ w ≠ 0 ∧ w ≠ 1 ∧ ∀ q : Puncture, q.endSign * (q.endCoord w).re ≤ R :=
   Iff.rfl
 
-/-- For `R > 0`, the boundary circle `±s = R` of each end lies in the truncation `S_R`. -/
+/-- For $`R > 0`, the boundary circle $`\pm s = R` of each end lies in the truncation $`S_R`. -/
 theorem cylindricalEndLift_mem_truncation (r : Puncture) {R : ℝ} (hR : 0 < R) (t : ℝ) :
     r.cylindricalEndLift (↑(r.endSign * R) + ↑t * Complex.I) ∈ truncation R := by
   have hr : r.endSign * (r.endCoord (r.cylindricalEndLift (↑(r.endSign * R) + ↑t * Complex.I))).re
@@ -951,20 +990,21 @@ theorem cylindricalEndLift_mem_truncation (r : Puncture) {R : ℝ} (hR : 0 < R) 
   · exact hr.le
   · exact (endSign_mul_re_endCoord_nonpos hrq hpos).trans hR.le
 
-/-- The truncation lies in the thrice-punctured sphere `ℂ ∖ {0, 1}`. -/
+/-- The truncation lies in the thrice-punctured sphere $`\mathbb{C} \setminus \{0, 1\}`. -/
 theorem truncation_subset (R : ℝ) : truncation R ⊆ {w | w ≠ 0 ∧ w ≠ 1} :=
   fun _ hw => ⟨hw.1, hw.2.1⟩
 
-/-- A point of norm greater than `1` lies in the thrice-punctured sphere: it is neither `0` nor
-`1`. -/
+/-- A point of norm greater than $`1` lies in the thrice-punctured sphere: it is neither $`0` nor
+$`1`. -/
 theorem ne_zero_and_ne_one_of_one_lt_norm {w : ℂ} (h : 1 < ‖w‖) : w ≠ 0 ∧ w ≠ 1 :=
   ⟨by rintro rfl; norm_num at h, by rintro rfl; norm_num at h⟩
 
-/-- The truncation of the thrice-punctured sphere `S = ℂ ∖ {0, 1}` at the heights `R q`: the points
-of `S` at which the signed longitudinal coordinate `±s` of each end `q` is at most `R q`. For
-equal heights it is the truncation `S_R` (`truncationAt_const`); with a smaller height on one end
-it is the part of `S_R` cut short along a circle of that end (`truncation_inter_eq_truncationAt`),
-the shape of a pair of pants glued into a larger surface along that end. -/
+/-- The truncation of the thrice-punctured sphere $`S = \mathbb{C} \setminus \{0, 1\}` at the
+heights $`R(q)`: the points of $`S` at which the signed longitudinal coordinate $`\pm s` of each end
+$`q` is at most $`R(q)`. For equal heights it is the truncation $`S_R`
+({forward}`truncationAt_const`); with a smaller height on one end it is the part of $`S_R` cut short
+along a circle of that end ({forward}`truncation_inter_eq_truncationAt`), the shape of a pair of
+pants glued into a larger surface along that end. -/
 def truncationAt (R : Puncture → ℝ) : Set ℂ :=
   {w | w ≠ 0 ∧ w ≠ 1 ∧ ∀ q : Puncture, q.endSign * (q.endCoord w).re ≤ R q}
 
@@ -973,14 +1013,15 @@ theorem mem_truncationAt {R : Puncture → ℝ} {w : ℂ} :
     w ∈ truncationAt R ↔ w ≠ 0 ∧ w ≠ 1 ∧ ∀ q : Puncture, q.endSign * (q.endCoord w).re ≤ R q :=
   Iff.rfl
 
-/-- The truncation at equal heights `R` is the truncation `S_R`. -/
+/-- The truncation at equal heights {lean}`R` is the truncation $`S_R`. -/
 @[simp]
 theorem truncationAt_const (R : ℝ) : truncationAt (fun _ ↦ R) = truncation R := by
   ext w
   simp
 
-/-- Cutting the truncation `S_R` along the circle `±s = c` of the end `q`, for `c ≤ R`, gives the
-truncation at the height `c` on `q` and `R` on the other two ends. -/
+/-- Cutting the truncation $`S_R` along the circle $`\pm s = c` of the end {lean}`q`, for
+$`c \le R`, gives the truncation at the height {lean}`c` on {lean}`q` and {lean}`R` on the other two
+ends. -/
 theorem truncation_inter_eq_truncationAt (q : Puncture) {c R : ℝ} (hcR : c ≤ R) :
     truncation R ∩ {w | q.endSign * (q.endCoord w).re ≤ c} =
       truncationAt (Function.update (fun _ ↦ R) q c) := by
@@ -998,9 +1039,9 @@ theorem truncation_inter_eq_truncationAt (q : Puncture) {c R : ℝ} (hcR : c ≤
     · exact (by simpa using h r : r.endSign * (r.endCoord w).re ≤ c).trans hcR
     · simpa [hr] using h r
 
-/-- The truncation at heights `R` is cut out by norm inequalities: it is the closed disc
-`‖w‖ ≤ 2 exp (2π R_∞)` with the open discs of radius `exp (-2π R₀) / 2` about `0` and
-`exp (-2π R₁) / 2` about `1` removed. -/
+/-- The truncation at heights {lean}`R` is cut out by norm inequalities: it is the closed disc
+$`\|w\| \le 2 \exp (2\pi R_{\infty})` with the open discs of radius $`\exp(-2\pi R_0) / 2` about
+$`0` and $`\exp(-2\pi R_1) / 2` about $`1` removed. -/
 theorem truncationAt_eq (R : Puncture → ℝ) :
     truncationAt R = {w | Real.exp (-(2 * π * R zero)) / 2 ≤ ‖w‖} ∩
       {w | Real.exp (-(2 * π * R one)) / 2 ≤ ‖w - 1‖} ∩
@@ -1043,22 +1084,22 @@ theorem truncationAt_eq (R : Puncture → ℝ) :
     exacts [(h₀ hw₀).2 ha, (h₁ hw₁).2 hb, (h₂ hw₀).2 hc]
 
 /-- The truncation is cut out by norm inequalities: it is the closed annulus
-`exp (-2πR) / 2 ≤ ‖w‖ ≤ 2 exp (2πR)` with the open disc of radius `exp (-2πR) / 2` about `1`
-removed. -/
+$`\exp(-2\pi R) / 2 \le \|w\| \le 2 \exp(2\pi R)` with the open disc of radius $`\exp(-2\pi R) / 2`
+about $`1` removed. -/
 theorem truncation_eq (R : ℝ) :
     truncation R = {w | Real.exp (-(2 * π * R)) / 2 ≤ ‖w‖} ∩
       {w | Real.exp (-(2 * π * R)) / 2 ≤ ‖w - 1‖} ∩
         Metric.closedBall 0 (2 * Real.exp (2 * π * R)) := by
   rw [← truncationAt_const, truncationAt_eq]
 
-/-- **Membership in the truncation `S₀`.** A point lies in `S₀` exactly when it is at distance at
-least `1/2` from both inputs `0` and `1` and at distance at most `2` from `0`. -/
+/-- *Membership in the truncation $`S_0`.* A point lies in $`S_0` exactly when it is at distance at
+least $`1/2` from both inputs $`0` and $`1` and at distance at most $`2` from $`0`. -/
 theorem mem_truncation_zero_iff {w : ℂ} :
     w ∈ truncation 0 ↔ 1 / 2 ≤ ‖w‖ ∧ 1 / 2 ≤ ‖w - 1‖ ∧ ‖w‖ ≤ 2 := by
   rw [truncation_eq]
   simp [and_assoc]
 
-/-- The disc of radius `1 / 2` about `-1` lies in the truncation `S₀`. -/
+/-- The disc of radius $`1 / 2` about $`-1` lies in the truncation $`S_0`. -/
 theorem ball_subset_truncation_zero : Metric.ball (-1 : ℂ) (1 / 2) ⊆ truncation 0 := by
   intro w hw
   rw [Metric.mem_ball, dist_eq_norm, sub_neg_eq_add] at hw
@@ -1070,8 +1111,8 @@ theorem ball_subset_truncation_zero : Metric.ball (-1 : ℂ) (1 / 2) ⊆ truncat
   rw [add_sub_cancel_right, norm_one] at h₃
   exact mem_truncation_zero_iff.2 ⟨by linarith, by linarith, by linarith⟩
 
-/-- For `R ≥ 0`, the truncation `S_R` is the truncation `S₀` together with the annuli of the three
-ends between the heights `0` and `R`. -/
+/-- For $`R \ge 0`, the truncation $`S_R` is the truncation $`S_0` together with the annuli of the
+three ends between the heights $`0` and {lean}`R`. -/
 theorem truncation_eq_union {R : ℝ} (hR : 0 ≤ R) :
     truncation R = ((truncation 0 ∪ {w | 2 ≤ ‖w‖ ∧ ‖w‖ ≤ 2 * Real.exp (2 * π * R)}) ∪
       {w | Real.exp (-(2 * π * R)) / 2 ≤ ‖w‖ ∧ ‖w‖ ≤ 1 / 2}) ∪
@@ -1098,9 +1139,9 @@ theorem truncation_eq_union {R : ℝ} (hR : 0 ≤ R) :
     · exact ⟨⟨ha, by linarith⟩, by linarith⟩
     · exact ⟨⟨by linarith, ha⟩, by linarith⟩
 
-/-- The points of the disc `‖w‖ ≤ 2 exp (2πR)` outside the truncation `S_R` lie in the open disc
-`‖w‖ < 2 exp (2π)`: for `R ≥ 0` they are within `exp (-2πR) / 2 ≤ 1 / 2` of `0` or `1`, and for
-`R < 0` the disc is already smaller. -/
+/-- The points of the disc $`\|w\| \le 2 \exp(2\pi R)` outside the truncation $`S_R` lie in the open
+disc $`\|w\| < 2 \exp (2\pi)`: for $`R \ge 0` they are within $`\exp(-2\pi R) / 2 \le 1 / 2` of $`0`
+or $`1`, and for $`R < 0` the disc is already smaller. -/
 theorem closedBall_sdiff_truncation_subset_ball {R : ℝ} :
     Metric.closedBall 0 (2 * Real.exp (2 * π * R)) \ truncation R ⊆
       Metric.ball 0 (2 * Real.exp (2 * π)) := by
@@ -1122,7 +1163,8 @@ theorem closedBall_sdiff_truncation_subset_ball {R : ℝ} :
     linarith
   · linarith
 
-/-- The truncation `S_R` lies in the closed annulus `exp (-2πR) / 2 ≤ ‖w‖ ≤ 2 exp (2πR)`. -/
+/-- The truncation $`S_R` lies in the closed annulus
+$`\exp(-2\pi R) / 2 \le \|w\| \le 2 \exp(2\pi R)`. -/
 theorem truncation_subset_closedBall_sdiff_ball (R : ℝ) :
     truncation R ⊆ Metric.closedBall 0 (2 * Real.exp (2 * π * R)) \
       Metric.ball 0 (Real.exp (-(2 * π * R)) / 2) :=
@@ -1130,8 +1172,8 @@ theorem truncation_subset_closedBall_sdiff_ball (R : ℝ) :
     rw [truncation_eq] at hw
     exact ⟨hw.2, fun h => (not_le.2 (mem_ball_zero_iff.1 h)) hw.1.1⟩
 
-/-- The points of the closed annulus `exp (-2πR) / 2 ≤ ‖w‖ ≤ 2 exp (2πR)` outside the truncation
-`S_R` lie in the open disc of radius `exp (-2πR) / 2` about `1`. -/
+/-- The points of the closed annulus $`\exp(-2\pi R) / 2 \le \|w\| \le 2 \exp(2\pi R)` outside the
+truncation $`S_R` lie in the open disc of radius $`\exp(-2\pi R) / 2` about $`1`. -/
 theorem closedBall_sdiff_ball_sdiff_truncation_subset_ball (R : ℝ) :
     (Metric.closedBall 0 (2 * Real.exp (2 * π * R)) \
         Metric.ball 0 (Real.exp (-(2 * π * R)) / 2)) \ truncation R ⊆
@@ -1142,7 +1184,7 @@ theorem closedBall_sdiff_ball_sdiff_truncation_subset_ball (R : ℝ) :
   rw [truncation_eq] at hwT
   exact hwT ⟨⟨not_lt.1 fun h' => hwb (mem_ball_zero_iff.2 h'), h⟩, hwB⟩
 
-/-- The truncation at heights `R` is compact. -/
+/-- The truncation at heights {lean}`R` is compact. -/
 theorem isCompact_truncationAt (R : Puncture → ℝ) : IsCompact (truncationAt R) := by
   rw [truncationAt_eq]
   exact (isCompact_closedBall _ _).inter_left
@@ -1153,13 +1195,13 @@ theorem isCompact_truncationAt (R : Puncture → ℝ) : IsCompact (truncationAt 
 theorem isCompact_truncation (R : ℝ) : IsCompact (truncation R) :=
   truncationAt_const R ▸ isCompact_truncationAt fun _ ↦ R
 
-/-- The truncation `S_R` of the thrice-punctured sphere is measurable in the real coordinates. -/
+/-- The truncation $`S_R` of the thrice-punctured sphere is measurable in the real coordinates. -/
 theorem measurableSet_preimage_truncation (R : ℝ) :
     MeasurableSet (Complex.equivRealProdCLM.symm ⁻¹' truncation R) :=
   (Complex.equivRealProdCLM.symm.toHomeomorph.isCompact_preimage.2
     (isCompact_truncation R)).isClosed.measurableSet
 
-/-- The part `±s ≤ c` of the end `q` of the truncation `S_R` is measurable in the real
+/-- The part $`\pm s \le c` of the end {lean}`q` of the truncation $`S_R` is measurable in the real
 coordinates. -/
 theorem measurableSet_preimage_truncation_inter (q : Puncture) (R c : ℝ) :
     MeasurableSet (Complex.equivRealProdCLM.symm ⁻¹' truncation R ∩
@@ -1171,23 +1213,23 @@ theorem measurableSet_preimage_truncation_inter (q : Puncture) (R c : ℝ) :
 theorem truncation_mono : Monotone truncation := fun _ _ hRR' _ hw =>
   ⟨hw.1, hw.2.1, fun q => (hw.2.2 q).trans hRR'⟩
 
-/-- For `R ≤ R'`, the points of norm greater than `2 exp (2πR')` lie outside the truncation
-`S_R`. -/
+/-- For $`R \le R'`, the points of norm greater than $`2 \exp(2\pi R')` lie outside the truncation
+$`S_R`. -/
 theorem notMem_truncation_of_lt_norm {R R' : ℝ} (hR : R ≤ R') {w : ℂ}
     (hw : 2 * Real.exp (2 * π * R') < ‖w‖) : w ∉ truncation R := fun hmem => by
   have h := (truncation_subset_closedBall_sdiff_ball _ (truncation_mono hR hmem)).1
   rw [Metric.mem_closedBall, dist_zero_right] at h
   linarith
 
-/-- The poles `0` and `1` lie outside every truncation. -/
+/-- The poles $`0` and $`1` lie outside every truncation. -/
 theorem notMem_truncation_of_eq_zero_or_eq_one {c : ℂ} (hc : c = 0 ∨ c = 1) (R : ℝ) :
     c ∉ truncation R := fun h => by
   obtain ⟨h₀, h₁, -⟩ := mem_truncation.1 h
   rcases hc with rfl | rfl
   exacts [h₀ rfl, h₁ rfl]
 
-/-- Near a pole `c ∈ {0, 1}` and a cutoff `R₀`, the points lie outside the truncations `S_R`,
-locally uniformly in the cutoff `R`. -/
+/-- Near a pole {lean}`c ∈ ({0, 1} : Set ℂ)` and a cutoff {lean}`R₀`, the points lie outside the
+truncations $`S_R`, locally uniformly in the cutoff $`R`. -/
 theorem eventually_notMem_truncation {c : ℂ} (hc : c = 0 ∨ c = 1) (R₀ : ℝ) :
     ∀ᶠ p : ℂ × ℝ in 𝓝 (c, R₀), p.1 ∉ truncation p.2 := by
   have hR : ∀ᶠ p : ℂ × ℝ in 𝓝 (c, R₀), p.2 < R₀ + 1 :=
@@ -1198,15 +1240,16 @@ theorem eventually_notMem_truncation {c : ℂ} (hc : c = 0 ∨ c = 1) (R₀ : �
   filter_upwards [hR, hw] with p hpR hpw h
   exact hpw (truncation_mono hpR.le h)
 
-/-- An open set on which the signed longitudinal coordinate `±s` of every end is at most `R` lies
-in the truncation `S_R`: it avoids the poles `0` and `1`, near which some `±s` exceeds `R`. -/
+/-- An open set on which the signed longitudinal coordinate $`\pm s` of every end is at most
+{lean}`R` lies in the truncation $`S_R`: it avoids the poles $`0` and $`1`, near which some $`\pm s`
+exceeds {lean}`R`. -/
 theorem subset_truncation_of_isOpen {U : Set ℂ} (hU : IsOpen U) {R : ℝ}
     (h : ∀ w ∈ U, ∀ q : Puncture, q.endSign * (q.endCoord w).re ≤ R) : U ⊆ truncation R :=
   (((dense_compl_singleton (0 : ℂ)).sdiff_singleton 1).open_subset_closure_inter hU).trans <|
     closure_minimal (fun w ⟨hwU, hw₀, hw₁⟩ ↦ mem_truncation.2 ⟨hw₀, hw₁, h w hwU⟩)
       (isCompact_truncation R).isClosed
 
-/-- The truncations exhaust the thrice-punctured sphere `S = ℂ ∖ {0, 1}`. -/
+/-- The truncations exhaust the thrice-punctured sphere $`S = \mathbb{C} \setminus \{0, 1\}`. -/
 theorem iUnion_truncation : ⋃ R, truncation R = {w : ℂ | w ≠ 0 ∧ w ≠ 1} := by
   ext w
   simp only [mem_iUnion, mem_truncation, mem_ofPred_eq]
@@ -1217,8 +1260,8 @@ theorem iUnion_truncation : ⋃ R, truncation R = {w : ℂ | w ≠ 0 ∧ w ≠ 1
     obtain ⟨R, hR⟩ := Finite.bddAbove_range fun q : Puncture => q.endSign * (q.endCoord w).re
     exact ⟨R, h₀, h₁, fun q => hR ⟨q, rfl⟩⟩
 
-/-- A point of `S` whose three signed longitudinal coordinates are `< R` is an interior point of
-the truncation `S_R`. -/
+/-- A point of $`S` whose three signed longitudinal coordinates are $`< R` is an interior point of
+the truncation $`S_R`. -/
 theorem mem_interior_truncation {R : ℝ} {w : ℂ} (hw : w ≠ 0 ∧ w ≠ 1)
     (h : ∀ q : Puncture, q.endSign * (q.endCoord w).re < R) : w ∈ interior (truncation R) := by
   refine mem_interior_iff_mem_nhds.2 ?_
@@ -1228,15 +1271,15 @@ theorem mem_interior_truncation {R : ℝ} {w : ℂ} (hw : w ≠ 0 ∧ w ≠ 1)
         q.endSign).eventually (gt_mem_nhds (h q))] with w' h₀ h₁ hq
   exact ⟨h₀, h₁, fun q => (hq q).le⟩
 
-/-- A truncation `S_{R'}` at a smaller height `R' < R` lies in the interior of the truncation
-`S_R`. -/
+/-- A truncation $`S_{R'}` at a smaller height $`R' < R` lies in the interior of the truncation
+$`S_R`. -/
 theorem truncation_subset_interior_truncation {R' R : ℝ} (h : R' < R) :
     truncation R' ⊆ interior (truncation R) := fun w hw => by
   have hw' := mem_truncation.1 hw
   exact mem_interior_truncation ⟨hw'.1, hw'.2.1⟩ fun q => (hw'.2.2 q).trans_lt h
 
-/-- Every compact subset of the thrice-punctured sphere `S` lies in the interior of a
-truncation `S_R`. -/
+/-- Every compact subset of the thrice-punctured sphere $`S` lies in the interior of a
+truncation $`S_R`. -/
 theorem exists_subset_interior_truncation {C : Set ℂ} (hC : IsCompact C)
     (hCS : C ⊆ {w : ℂ | w ≠ 0 ∧ w ≠ 1}) : ∃ R : ℝ, C ⊆ interior (truncation R) := by
   have hcover : C ⊆ ⋃ n : ℕ, interior (truncation n) := fun w hw => by
@@ -1247,8 +1290,8 @@ theorem exists_subset_interior_truncation {C : Set ℂ} (hC : IsCompact C)
     (Monotone.directed_le fun _ _ h => interior_mono (truncation_mono (Nat.cast_le.2 h)))
   exact ⟨n, hn⟩
 
-/-- As the heights `T i` tend to infinity, the interiors of the truncations `S_{T i}` eventually
-contain every compact subset of the thrice-punctured sphere `S`. -/
+/-- As the heights $`T(i)` tend to infinity, the interiors of the truncations $`S_{T i}` eventually
+contain every compact subset of the thrice-punctured sphere $`S`. -/
 theorem eventually_subset_interior_truncation {ι : Type*} {l : Filter ι} {T : ι → ℝ}
     (hT : Filter.Tendsto T l Filter.atTop) {C : Set ℂ} (hC : IsCompact C)
     (hCS : C ⊆ {w : ℂ | w ≠ 0 ∧ w ≠ 1}) : ∀ᶠ i in l, C ⊆ interior (truncation (T i)) := by
@@ -1256,26 +1299,27 @@ theorem eventually_subset_interior_truncation {ι : Type*} {l : Filter ι} {T : 
   filter_upwards [hT.eventually_ge_atTop R] with i hi
   exact hR.trans (interior_mono (truncation_mono hi))
 
-/-! ### Moving input ends
+/-! ## Moving input ends
 
-An input end with center `c` and scale `a` is the end at `0` moved by `w ↦ (w - c) / a`; its
-cutoff weight `β(s₀((w - c) / a) - 1)` is supported in the disc `‖w - c‖ < ‖a‖ exp (-2π) / 2`. -/
+An input end with center $`c` and scale $`a` is the end at $`0` moved by $`w \mapsto (w - c) / a`;
+its cutoff weight $`\beta(s_0((w - c) / a) - 1)` is supported in the disc
+$`\|w - c\| < \|a\| \exp (-2\pi) / 2`. -/
 
-/-- The factor `exp (-2π)` relating the radius of the support of an input end weight to the radius
-of its end disc is less than `1`. -/
+/-- The factor $`\exp (-2\pi)` relating the radius of the support of an input end weight to the
+radius of its end disc is less than $`1`. -/
 theorem exp_neg_two_pi_lt_one : Real.exp (-(2 * π)) < 1 :=
   Real.exp_lt_one_iff.2 (by linarith [Real.pi_pos])
 
-/-- `exp (-2π) / 2 ≤ 1/3`, so the part of the end at `0` beyond the height `1` lies in the disc
-`‖w‖ < 1/3` (`TauCeti.ThricePuncturedSphere.Puncture.re_endCoord_zero_le_one`). -/
+/-- $`\exp (-2\pi) / 2 \le 1/3`, so the part of the end at $`0` beyond the height $`1` lies in the
+disc $`\|w\| < 1/3` ({name}`TauCeti.ThricePuncturedSphere.Puncture.re_endCoord_zero_le_one`). -/
 theorem exp_neg_two_pi_div_two_le_one_third : Real.exp (-(2 * π)) / 2 ≤ 1 / 3 := by
   have h₁ : 2 * π + 1 ≤ Real.exp (2 * π) := Real.add_one_le_exp _
   have h₂ : Real.exp (-(2 * π)) * Real.exp (2 * π) = 1 := by
     rw [← Real.exp_add, neg_add_cancel, Real.exp_zero]
   nlinarith [Real.two_le_pi, Real.exp_pos (-(2 * π))]
 
-/-- A point of a disc `‖w - c i‖ < r i` disjoint from discs `‖w - c j‖ < r j` containing the
-discs `‖w - c j‖ < ‖a j‖ exp (-2π) / 2` lies outside the latter discs. -/
+/-- A point of a disc {lean}`‖w - c i‖ < r i` disjoint from discs {lean}`‖w - c j‖ < r j` containing
+the discs $`\|w - c j\| < \|a j\| \exp (-2\pi) / 2` lies outside the latter discs. -/
 theorem le_norm_sub_of_norm_sub_lt {ι : Type*} {c a : ι → ℂ} {r : ι → ℝ} {i : ι}
     (hr : ∀ j, j ≠ i → ‖a j‖ * Real.exp (-(2 * π)) / 2 ≤ r j)
     (hsep : ∀ j, j ≠ i → r i + r j ≤ ‖c i - c j‖) {w : ℂ} (hw : ‖w - c i‖ < r i) (j : ι)
@@ -1284,16 +1328,16 @@ theorem le_norm_sub_of_norm_sub_lt {ι : Type*} {c a : ι → ℂ} {r : ι → �
     simpa using norm_sub_le (w - c i) (w - c j)
   linarith [hsep j hji, hr j hji, norm_sub_rev (c i) (c j)]
 
-/-- A point of a disc `‖w - c‖ < r` with `‖c‖ + r ≤ 2 exp (2π)` lies in the disc
-`‖w‖ ≤ 2 exp (2π)`. -/
+/-- A point of a disc $`\|w - c\| < r` with $`\|c\| + r \le 2 \exp (2\pi)` lies in the disc
+$`\|w\| \le 2 \exp (2\pi)`. -/
 theorem norm_le_two_mul_exp_of_norm_sub_lt {c w : ℂ} {r : ℝ}
     (hout : ‖c‖ + r ≤ 2 * Real.exp (2 * π)) (hw : ‖w - c‖ < r) : ‖w‖ ≤ 2 * Real.exp (2 * π) := by
   have h₂ : ‖w‖ ≤ ‖c‖ + ‖w - c‖ := by simpa using norm_add_le c (w - c)
   linarith
 
-/-- **Strict separation of the input discs is an open condition.** If the discs
-`‖w - c i‖ < ‖a i‖ exp (-2π) / 2` have strictly separated closures inside the open disc
-`‖w‖ < 2 exp (2π)`, the same holds at every configuration near `(c, a)`. -/
+/-- *Strict separation of the input discs is an open condition.* If the discs
+$`\|w - c i\| < \|a i\| \exp (-2\pi) / 2` have strictly separated closures inside the open disc
+$`\|w\| < 2 \exp (2\pi)`, the same holds at every configuration near $`(c, a)`. -/
 theorem eventually_pairwise_add_lt_norm_sub_and_norm_add_lt {ι : Type*} [Finite ι] {c a : ι → ℂ}
     (hsep : Pairwise fun i j =>
       ‖a i‖ * Real.exp (-(2 * π)) / 2 + ‖a j‖ * Real.exp (-(2 * π)) / 2 < ‖c i - c j‖)
@@ -1317,9 +1361,9 @@ theorem eventually_pairwise_add_lt_norm_sub_and_norm_add_lt {ι : Type*} [Finite
 variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace G]
   {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M]
 
-/-- The point `(w - c) / a` of the plane on which an input end with center `c` and scale `a` is
-modelled is `C^n` jointly in the center, the scale and the domain point `w`, at every point with
-`a ≠ 0`. -/
+/-- The point $`(w - c) / a` of the plane on which an input end with center {lean}`c` and scale
+{lean}`a` is modelled is $`C^n` jointly in the center, the scale and the domain point {lean}`w`, at
+every point with $`a \ne 0`. -/
 theorem contDiffAt_sub_div {n : WithTop ℕ∞} {c a : ℂ} (ha : a ≠ 0) (w : ℂ) :
     ContDiffAt ℝ n (fun q : (ℂ × ℂ) × ℂ => (q.2 - q.1.1) / q.1.2) ((c, a), w) := by
   have h : ContDiffAt ℂ n (fun q : (ℂ × ℂ) × ℂ => (q.2 - q.1.1) / q.1.2) ((c, a), w) := by
@@ -1327,9 +1371,9 @@ theorem contDiffAt_sub_div {n : WithTop ℕ∞} {c a : ℂ} (ha : a ≠ 0) (w : 
       (g := fun q : (ℂ × ℂ) × ℂ => q.1.2) ?_ ?_ ha <;> fun_prop
   exact h.restrict_scalars ℝ
 
-/-- The point `(w - c) / a` of the plane on which an input end with center `c` and scale `a` is
-modelled, paired with the target point, is `C^n` jointly in the center, the scale, the domain point
-`w` and the target point, at every point with `a ≠ 0`. -/
+/-- The point $`(w - c) / a` of the plane on which an input end with center {lean}`c` and scale
+{lean}`a` is modelled, paired with the target point, is $`C^n` jointly in the center, the scale, the
+domain point {lean}`w` and the target point, at every point with $`a \ne 0`. -/
 theorem contMDiffAt_sub_div_prodMk {n : WithTop ℕ∞} {c a : ℂ} (ha : a ≠ 0) (w : ℂ) (x : M) :
     ContMDiffAt (𝓘(ℝ, ℂ × ℂ).prod (𝓘(ℝ, ℂ).prod I)) (𝓘(ℝ, ℂ).prod I) n
       (fun p : (ℂ × ℂ) × (ℂ × M) => ((p.2.1 - p.1.1) / p.1.2, p.2.2)) ((c, a), (w, x)) :=
@@ -1337,7 +1381,7 @@ theorem contMDiffAt_sub_div_prodMk {n : WithTop ℕ∞} {c a : ℂ} (ha : a ≠ 
     ((c, a), (w, x)) (contMDiffAt_fst.prodMk_space (contMDiffAt_fst.comp _ contMDiffAt_snd))).prodMk
     (contMDiffAt_snd.comp _ contMDiffAt_snd)
 
-/-- Evaluating the centers and the scales of a configuration at the input `i` is smooth. -/
+/-- Evaluating the centers and the scales of a configuration at the input {lean}`i` is smooth. -/
 theorem contMDiff_apply_prodMk {ι : Type*} [Fintype ι] {n : WithTop ℕ∞} (i : ι) :
     ContMDiff (𝓘(ℝ, (ι → ℂ) × (ι → ℂ)).prod (𝓘(ℝ, ℂ).prod I))
       (𝓘(ℝ, ℂ × ℂ).prod (𝓘(ℝ, ℂ).prod I)) n

@@ -10,35 +10,46 @@ public import TauCeti.Analysis.Complex.RiemannSurface.Divisor.Cohomology.Map
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 import TauCeti.Analysis.Complex.RiemannSurface.Divisor.RiemannRoch
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Vanishing of `H¹(X, 𝒪_E)` for large `E` and surjectivity of the Mittag-Leffler map
+# Vanishing of $`H^1(X, \mathcal{O}_E)` for large $`E` and surjectivity of the Mittag-Leffler map
 
-Let `X` be a compact connected Hausdorff Riemann surface. For every divisor `D` there is a divisor
-`E ≥ D` with `H¹(X, 𝒪_E) = 0` (`exists_le_subsingleton_divisorCechCohomology_one`). Consequently
-every class of `H¹(X, 𝒪_D)` dies in some `H¹(X, 𝒪_E)`, and the Mittag-Leffler connecting map
-`PrincipalParts D → H¹(X, 𝒪_D)` is surjective (`mittagLefflerConnecting_surjective`, Forster,
-Theorem 17.3).
+Let $`X` be a compact connected Hausdorff Riemann surface. For every divisor $`D` there is a divisor
+$`E \ge D` with $`H^1(X, \mathcal{O}_E) = 0`
+({forward (full := TauCeti.RiemannSurface.exists_le_subsingleton_divisorCechCohomology_one)}`exists_le_subsingleton_divisorCechCohomology_one`).
+Consequently every class of $`H^1(X, \mathcal{O}_D)` dies in some $`H^1(X, \mathcal{O}_E)`, and the
+Mittag-Leffler connecting map $`\operatorname{PrincipalParts}(D) \to H^1(X, \mathcal{O}_D)` is
+surjective
+({forward (full := TauCeti.RiemannSurface.mittagLefflerConnecting_surjective)}`mittagLefflerConnecting_surjective`,
+Forster, Theorem 17.3).
 
 ## Proof
 
-The numbers `h¹(E)` for `E ≥ D` are bounded below, and they decrease along inclusions, which are
-surjective on `H¹` (`divisorCechCohomologyMapOfLE_one_surjective`). At a divisor `E` where `h¹`
-is least, every inclusion `H¹(𝒪_E) → H¹(𝒪_{E'})`, `E ≤ E'`, is an isomorphism. Suppose
-`H¹(𝒪_E) ≠ 0`. Choose a nonconstant meromorphic function `f`
-(`exists_meromorphicFunction_notMem_range_algebraMap`) and `E₁ ≥ E` with `(f) ≥ E - E₁`.
-Multiplication by `f` maps `H¹(𝒪_E)` to `H¹(𝒪_{E₁}) ≅ H¹(𝒪_E)`; over `ℂ` this endomorphism
-has an eigenvalue `c` with eigenvector `v ≠ 0`. Multiplication by `g = f - c`, the difference of
-multiplication by `f` and `c` times the inclusion, kills `v`. Since `g ≠ 0`, multiplication by
-`g⁻¹` maps `𝒪_{E₁}` to `𝒪_{E₂}` with `E₂ = E₁ + (g) ≥ E`, and the composite is the inclusion
-`𝒪_E → 𝒪_{E₂}`, which is injective on `H¹`. So `v = 0`, a contradiction.
+The numbers $`h^1(E)` for $`E \ge D` are bounded below, and they decrease along inclusions, which
+are surjective on $`H^1`
+({name (full := TauCeti.RiemannSurface.divisorCechCohomologyMapOfLE_one_surjective)}`divisorCechCohomologyMapOfLE_one_surjective`).
+At a divisor $`E` where $`h^1` is least, every inclusion
+$`H^1(\mathcal{O}_E) \to H^1(\mathcal{O}_{E'})`, $`E \le E'`, is an isomorphism. Suppose
+$`H^1(\mathcal{O}_E) \ne 0`. Choose a nonconstant meromorphic function $`f`
+({name (full := TauCeti.RiemannSurface.exists_meromorphicFunction_notMem_range_algebraMap)}`exists_meromorphicFunction_notMem_range_algebraMap`)
+and $`E_1 \ge E` with $`(f) \ge E - E_1`. Multiplication by $`f` maps $`H^1(\mathcal{O}_E)` to
+$`H^1(\mathcal{O}_{E_1}) \cong H^1(\mathcal{O}_E)`; over $`\mathbb{C}` this endomorphism has an
+eigenvalue $`c` with eigenvector $`v \ne 0`. Multiplication by $`g = f - c`, the difference of
+multiplication by $`f` and $`c` times the inclusion, kills $`v`. Since $`g \ne 0`, multiplication by
+$`g^{-1}` maps $`\mathcal{O}_{E_1}` to $`\mathcal{O}_{E_2}` with $`E_2 = E_1 + (g) \ge E`, and the
+composite is the inclusion $`\mathcal{O}_E \to \mathcal{O}_{E_2}`, which is injective on $`H^1`. So
+$`v = 0`, a contradiction.
 
-This avoids the quotient `H¹(𝒪_D) / ⋃_{E ≥ D} ker (H¹(𝒪_D) → H¹(𝒪_E))` of Forster's proof:
-choosing `E` with least `h¹` makes that quotient `H¹(𝒪_E)` itself.
+This avoids the quotient
+$`H^1(\mathcal{O}_D) / \bigcup_{E \ge D} \ker(H^1(\mathcal{O}_D) \to H^1(\mathcal{O}_E))` of
+Forster's proof: choosing $`E` with least $`h^1` makes that quotient $`H^1(\mathcal{O}_E)` itself.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, GTM 81, §17, Theorem 17.3 and its proof.
+* O. Forster, _Lectures on Riemann Surfaces_, GTM 81, §17, Theorem 17.3 and its proof.
 -/
 
 public noncomputable section
@@ -55,8 +66,8 @@ variable {X : Type} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(�
   [CompactSpace X] [T2Space X] [ConnectedSpace X]
 
 omit [ConnectedSpace X] in
-/-- At a divisor `E ≥ D` where `h¹` is least, every inclusion `H¹(𝒪_E) → H¹(𝒪_{E'})` is
-injective. -/
+/-- At a divisor $`E \ge D` where $`h^1` is least, every inclusion
+$`H^1(\mathcal{O}_E) \to H^1(\mathcal{O}_{E'})` is injective. -/
 private theorem exists_le_forall_injective (D : WeilDivisor X) :
     ∃ E, D ≤ E ∧ ∀ ⦃E' : WeilDivisor X⦄ (h : E ≤ E'),
       Function.Injective (divisorCechCohomologyMapOfLE h 1) := by
@@ -71,8 +82,8 @@ private theorem exists_le_forall_injective (D : WeilDivisor X) :
     (divisorCechCohomologyMapOfLE_one_surjective h)
 
 omit [T2Space X] in
-/-- Multiplication by a meromorphic function which kills a class `v` of `H¹(𝒪_E)` and is not `0`
-forces `v = 0` when all inclusions out of `E` are injective on `H¹`. -/
+/-- Multiplication by a meromorphic function which kills a class {lean}`v` of $`H^1(\mathcal{O}_E)`
+and is not $`0` forces $`v = 0` when all inclusions out of {lean}`E` are injective on $`H^1`. -/
 private theorem eq_zero_of_divisorCechCohomologyMeromorphicMul {E E₁ : WeilDivisor X}
     (hE : ∀ ⦃E' : WeilDivisor X⦄ (h : E ≤ E'),
       Function.Injective (divisorCechCohomologyMapOfLE h 1))
@@ -98,8 +109,8 @@ private theorem eq_zero_of_divisorCechCohomologyMeromorphicMul {E E₁ : WeilDiv
     at hcomp
   rw [map_zero, ← hcomp]
 
-/-- At a divisor `E` from which all inclusions are injective on `H¹`, the group `H¹(𝒪_E)`
-vanishes. -/
+/-- At a divisor {lean}`E` from which all inclusions are injective on $`H^1`, the group
+$`H^1(\mathcal{O}_E)` vanishes. -/
 private theorem subsingleton_of_forall_injective {E : WeilDivisor X}
     (hE : ∀ ⦃E' : WeilDivisor X⦄ (h : E ≤ E'),
       Function.Injective (divisorCechCohomologyMapOfLE h 1)) :
@@ -134,16 +145,16 @@ private theorem subsingleton_of_forall_injective {E : WeilDivisor X}
     sub_eq_zero]
   exact hMv
 
-/-- **`H¹(X, 𝒪_E)` vanishes for large `E`.** On a compact connected Hausdorff Riemann surface,
-every divisor `D` lies below a divisor `E` with `H¹(X, 𝒪_E) = 0`. -/
+/-- *$`H^1(X, \mathcal{O}_E)` vanishes for large $`E`.* On a compact connected Hausdorff Riemann
+surface, every divisor {lean}`D` lies below a divisor $`E` with $`H^1(X, \mathcal{O}_E) = 0`. -/
 theorem exists_le_subsingleton_divisorCechCohomology_one (D : WeilDivisor X) :
     ∃ E, D ≤ E ∧ Subsingleton (divisorCechCohomology E 1) := by
   obtain ⟨E, hDE, hE⟩ := exists_le_forall_injective D
   exact ⟨E, hDE, subsingleton_of_forall_injective hE⟩
 
-/-- **Forster, Theorem 17.3.** On a compact connected Hausdorff Riemann surface, the
-Mittag-Leffler connecting map `PrincipalParts D → H¹(X, 𝒪_D)` is surjective: every class of
-`H¹(X, 𝒪_D)` is the obstruction of a Mittag-Leffler distribution. -/
+/-- *Forster, Theorem 17.3.* On a compact connected Hausdorff Riemann surface, the Mittag-Leffler
+connecting map $`\operatorname{PrincipalParts}(D) \to H^1(X, \mathcal{O}_D)` is surjective: every
+class of $`H^1(X, \mathcal{O}_D)` is the obstruction of a Mittag-Leffler distribution. -/
 theorem mittagLefflerConnecting_surjective (D : WeilDivisor X) :
     Function.Surjective (mittagLefflerConnecting D) := by
   obtain ⟨E, hDE, hE⟩ := exists_le_subsingleton_divisorCechCohomology_one D

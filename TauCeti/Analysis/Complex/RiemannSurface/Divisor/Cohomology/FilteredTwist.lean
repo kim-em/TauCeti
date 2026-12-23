@@ -9,22 +9,26 @@ public import TauCeti.Analysis.Complex.RiemannSurface.Differential.Residue.Duali
 public import TauCeti.Topology.Sheaves.Cech.DisjointUnion
 import TauCeti.Algebra.Homology.ShortComplex.Basic
 import TauCeti.Topology.Sheaves.Cech.LongExactSequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # High twists of filtered sheaves on compact Riemann surfaces
 
-For a bundle filtered by subbundles with successive quotients `𝒪(Aᵢ)`, twisting the
-filtration by `𝒪(nD)` gives successive quotients `𝒪(Aᵢ + nD)`. The vanishing argument only
-needs these exact sequences of sheaves. They need neither split nor be exact on global sections.
+For a bundle filtered by subbundles with successive quotients $`\mathcal{O}(A_i)`, twisting the
+filtration by $`\mathcal{O}(nD)` gives successive quotients $`\mathcal{O}(A_i + nD)`. The vanishing
+argument only needs these exact sequences of sheaves. They need neither split nor be exact on global
+sections.
 
-* `TauCeti.RiemannSurface.HasTwistedDivisorFiltration` records the successive extensions.
-* `TauCeti.RiemannSurface.HasTwistedDivisorFiltration.single` gives the length-one filtration
-  of a family of twisted divisor sheaves.
-* `TauCeti.RiemannSurface.HasTwistedDivisorFiltration.of_iso` transports a filtration along
+* {forward}`TauCeti.RiemannSurface.HasTwistedDivisorFiltration` records the successive extensions.
+* {forward}`TauCeti.RiemannSurface.HasTwistedDivisorFiltration.single` gives the length-one
+  filtration of a family of twisted divisor sheaves.
+* {forward}`TauCeti.RiemannSurface.HasTwistedDivisorFiltration.of_iso` transports a filtration along
   an isomorphism at each twist.
-* `TauCeti.RiemannSurface.HasTwistedDivisorFiltration.eventually_isZero_cechCohomology_one`
+* {forward}`TauCeti.RiemannSurface.HasTwistedDivisorFiltration.eventually_isZero_cechCohomology_one`
   gives vanishing of first Čech cohomology for large twists by a divisor of positive degree.
-* `TauCeti.RiemannSurface.eventually_isZero_cechCohomology_one_sigma` allows different
+* {forward}`TauCeti.RiemannSurface.eventually_isZero_cechCohomology_one_sigma` allows different
   filtration lengths and twisting divisors on the components of a finite disjoint union.
 -/
 
@@ -39,8 +43,8 @@ namespace TauCeti.RiemannSurface
 variable {X : Type} [TopologicalSpace X] [ChartedSpace ℂ X]
 
 /-- A finite filtration of a family of sheaves with successive quotients of the form
-`𝒪(A + nD)`. Each step uses a single divisor `A` for all `n`, while the extension class
-can vary with `n`. -/
+$`\mathcal{O}(A + nD)`. Each step uses a single divisor $`A` for all $`n`, while the extension class
+can vary with $`n`. -/
 inductive HasTwistedDivisorFiltration (D : WeilDivisor X) :
     (ℕ → TopCat.Sheaf (ModuleCat.{0} ℂ) (TopCat.of X)) → Prop where
   /-- The empty filtration of a family of zero sheaves. -/
@@ -68,7 +72,7 @@ theorem HasTwistedDivisorFiltration.of_iso {D : WeilDivisor X}
       fun n ↦ ShortComplex.shortExact_of_iso ((S n).transportX₂Iso (e n)) (exactSeq n)
 
 open scoped ZeroObject in
-/-- The family `𝒪(A + nD)` has a length-one filtration with itself as the quotient. -/
+/-- The family $`\mathcal{O}(A + nD)` has a length-one filtration with itself as the quotient. -/
 theorem HasTwistedDivisorFiltration.single {D : WeilDivisor X} (A : WeilDivisor X) :
     HasTwistedDivisorFiltration D (fun n ↦ divisorSheaf (A + n • D)) := by
   refine .step (F := fun _ ↦ 0) (.zero fun _ ↦ isZero_zero _) A (fun _ ↦ 0)

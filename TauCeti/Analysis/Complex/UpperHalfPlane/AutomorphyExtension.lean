@@ -10,35 +10,42 @@ public import Mathlib.Analysis.Complex.UpperHalfPlane.ProperAction
 public import TauCeti.Analysis.Complex.UpperHalfPlane.MoebiusAction
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 import TauCeti.Algebra.Group.Subgroup.Pointwise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The automorphic extension of a local section
 
-Let `Γ' ≤ SL(2, ℝ)`, let `U ⊆ ℍ` and let `k ∈ ℤ`. A function `f` on `U` is *compatible* with the
-weight-`k` action of `Γ'` if `f (g • τ) = denom g τ ^ k * f τ` whenever `g ∈ Γ'` and both `τ` and
-`g • τ` lie in `U`. For instance, if `U` is precisely invariant, in the sense that an element of
-`Γ'` moving a point of `U` into `U` belongs to a subgroup `H`, then every `f` satisfying the
-weight-`k` transformation law for the elements of `H` on `U` is compatible. This is the situation
-of a local section of the weight-`k` automorphy sheaf on a chart of `Γ \ ℍ`, given on a
-precisely invariant disc about an elliptic point or on a horodisc at a cusp.
+Let $`\Gamma' \le \operatorname{SL}(2, \mathbb{R})`, let $`U \subseteq \mathbb{H}` and let
+$`k \in \mathbb{Z}`. A function $`f` on $`U` is _compatible_ with the weight-$`k` action of
+$`\Gamma'` if $`f(g \cdot \tau) = \operatorname{denom}(g, \tau)^k \cdot f(\tau)` whenever
+$`g \in \Gamma'` and both $`\tau` and $`g \cdot \tau` lie in $`U`. For instance, if $`U` is
+precisely invariant, in the sense that an element of $`\Gamma'` moving a point of $`U` into $`U`
+belongs to a subgroup $`H`, then every $`f` satisfying the weight-$`k` transformation law for the
+elements of $`H` on $`U` is compatible. This is the situation of a local section of the weight-$`k`
+automorphy sheaf on a chart of $`\Gamma \backslash \mathbb{H}`, given on a precisely invariant disc
+about an elliptic point or on a horodisc at a cusp.
 
-A compatible function extends uniquely to a function on the saturation `Γ' • U` satisfying the
-weight-`k` transformation law for all of `Γ'`. This file constructs that extension,
-`Subgroup.automorphyExtension Γ' U k f`, as `τ ↦ denom g τ ^ (-k) * f (g • τ)` for any `g ∈ Γ'`
-with `g • τ ∈ U`, and `0` off the saturation:
+A compatible function extends uniquely to a function on the saturation $`\Gamma' \cdot U` satisfying
+the weight-$`k` transformation law for all of $`\Gamma'`. This file constructs that extension,
+{forward_lean}`Subgroup.automorphyExtension Γ' U k f`, as
+$`\tau \mapsto \operatorname{denom}(g, \tau)^{-k} \cdot f(g \cdot \tau)` for any $`g \in \Gamma'`
+with $`g \cdot \tau \in U`, and $`0` off the saturation:
 
-* the value does not depend on the choice of `g` (`Subgroup.automorphyExtension_eq`), and on `U`
-  the extension is `f` (`Subgroup.automorphyExtension_of_mem`);
-* the extension satisfies the weight-`k` transformation law for every element of `Γ'` at every
-  point of `ℍ` (`Subgroup.automorphyExtension_smul`);
-* it is the unique such function agreeing with `f` on `U`, on the saturation
-  (`Subgroup.eqOn_automorphyExtension`), and globally among functions vanishing off the saturation
-  (`Subgroup.eq_automorphyExtension`);
-* if `U` is open and `f` is holomorphic on `U`, the extension is holomorphic on the open set
-  `Γ' • U` (`Subgroup.mdifferentiableOn_automorphyExtension`).
+* the value does not depend on the choice of $`g` ({forward}`Subgroup.automorphyExtension_eq`), and
+  on $`U` the extension is $`f` ({forward}`Subgroup.automorphyExtension_of_mem`);
+* the extension satisfies the weight-$`k` transformation law for every element of $`\Gamma'` at
+  every point of $`\mathbb{H}` ({forward}`Subgroup.automorphyExtension_smul`);
+* it is the unique such function agreeing with $`f` on $`U`, on the saturation
+  ({forward}`Subgroup.eqOn_automorphyExtension`), and globally among functions vanishing off the
+  saturation ({forward}`Subgroup.eq_automorphyExtension`);
+* if $`U` is open and $`f` is holomorphic on $`U`, the extension is holomorphic on the open set
+  $`\Gamma' \cdot U` ({forward}`Subgroup.mdifferentiableOn_automorphyExtension`).
 
-The weight-`k` transformation law for `g` on a punctured neighbourhood of `τ` extends to
-`τ` by continuity at `τ` and `g • τ` (`UpperHalfPlane.apply_smul_of_eventually_nhdsNE`).
+The weight-$`k` transformation law for $`g` on a punctured neighbourhood of $`\tau` extends to
+$`\tau` by continuity at $`\tau` and $`g \cdot \tau`
+({forward}`UpperHalfPlane.apply_smul_of_eventually_nhdsNE`).
 
 Extending the frame of the automorphy sheaf in one chart to the saturation of its domain is what
 makes it comparable with the frame of another chart on their overlap: the transition function
@@ -46,19 +53,21 @@ between the two trivializations is the coefficient of the extended frame.
 
 ## Main declarations
 
-* `Subgroup.automorphyExtension`: the automorphic extension of a compatible local section.
-* `Subgroup.automorphyExtension_eq`, `Subgroup.automorphyExtension_of_mem`: its values.
-* `Subgroup.automorphyExtension_smul`: its transformation law.
-* `Subgroup.eqOn_automorphyExtension`, `Subgroup.eq_automorphyExtension`: its uniqueness.
-* `Subgroup.mdifferentiableOn_automorphyExtension`: its holomorphy on the saturation.
-* `UpperHalfPlane.apply_smul_of_eventually_nhdsNE`: the transformation law at a point, by
+* {forward}`Subgroup.automorphyExtension`: the automorphic extension of a compatible local section.
+* {forward}`Subgroup.automorphyExtension_eq`, {forward}`Subgroup.automorphyExtension_of_mem`: its
+  values.
+* {forward}`Subgroup.automorphyExtension_smul`: its transformation law.
+* {forward}`Subgroup.eqOn_automorphyExtension`, {forward}`Subgroup.eq_automorphyExtension`: its
+  uniqueness.
+* {forward}`Subgroup.mdifferentiableOn_automorphyExtension`: its holomorphy on the saturation.
+* {forward}`UpperHalfPlane.apply_smul_of_eventually_nhdsNE`: the transformation law at a point, by
   continuity from a punctured neighbourhood.
 
 ## References
 
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, Graduate Texts in
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, Graduate Texts in
   Mathematics 228, Springer, 2005, §§2.3–2.4 and 3.1.
-* Goro Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions*, Princeton
+* Goro Shimura, _Introduction to the Arithmetic Theory of Automorphic Functions_, Princeton
   University Press, 1971, §2.1.
 -/
 
@@ -75,11 +84,14 @@ namespace Subgroup
 variable (Γ' : Subgroup SL(2, ℝ)) (U : Set ℍ) (k : ℤ) (f : ℍ → ℂ)
 
 open Classical in
-/-- **The automorphic extension of a local section.** For a function `f` on `U ⊆ ℍ` compatible
-with the weight-`k` action of `Γ' ≤ SL(2, ℝ)`, this is the function
-`τ ↦ denom g τ ^ (-k) * f (g • τ)` on the saturation `Γ' • U`, for any `g ∈ Γ'` with
-`g • τ ∈ U` (`Subgroup.automorphyExtension_eq`), extended by `0` off the saturation. It satisfies
-the weight-`k` transformation law for all of `Γ'` (`Subgroup.automorphyExtension_smul`). -/
+/-- *The automorphic extension of a local section.* For a function {lean}`f` on
+$`U \subseteq \mathbb{H}` compatible with the weight-{lean}`k` action of
+$`\Gamma' \le \operatorname{SL}(2, \mathbb{R})`, this is the function
+$`\tau \mapsto \operatorname{denom}(g, \tau)^{-k} \cdot f(g \cdot \tau)` on the saturation
+$`\Gamma' \cdot U`, for any $`g \in \Gamma'` with $`g \cdot \tau \in U`
+({forward}`Subgroup.automorphyExtension_eq`), extended by $`0` off the saturation. It satisfies the
+weight-{lean}`k` transformation law for all of {lean}`Γ'`
+({forward}`Subgroup.automorphyExtension_smul`). -/
 def automorphyExtension (τ : ℍ) : ℂ :=
   if h : ∃ g ∈ Γ', g • τ ∈ U then
     denom (Matrix.SpecialLinearGroup.mapGL ℝ h.choose) τ ^ (-k) * f (h.choose • τ)
@@ -87,7 +99,7 @@ def automorphyExtension (τ : ℍ) : ℂ :=
 
 variable {Γ' U k f}
 
-/-- Off the saturation `Γ' • U` the extension vanishes. -/
+/-- Off the saturation $`\Gamma' \cdot U` the extension vanishes. -/
 @[simp]
 theorem automorphyExtension_of_notMem {τ : ℍ} (hτ : τ ∉ (Γ' : Set SL(2, ℝ)) • U) :
     automorphyExtension Γ' U k f τ = 0 := by
@@ -98,8 +110,8 @@ variable (hf : ∀ g ∈ Γ', ∀ τ ∈ U, g • τ ∈ U →
   f (g • τ) = denom (Matrix.SpecialLinearGroup.mapGL ℝ g) τ ^ k * f τ)
 include hf
 
-/-- **The extension is well defined.** For every `g ∈ Γ'` moving `τ` into `U`, the extension at
-`τ` is `denom g τ ^ (-k) * f (g • τ)`. -/
+/-- *The extension is well defined.* For every $`g \in \Gamma'` moving {lean}`τ` into {lean}`U`, the
+extension at {lean}`τ` is {lean}`denom g τ ^ (-k) * f (g • τ)`. -/
 theorem automorphyExtension_eq {g : SL(2, ℝ)} (hg : g ∈ Γ') {τ : ℍ} (hτ : g • τ ∈ U) :
     automorphyExtension Γ' U k f τ =
       denom (Matrix.SpecialLinearGroup.mapGL ℝ g) τ ^ (-k) * f (g • τ) := by
@@ -118,15 +130,15 @@ theorem automorphyExtension_eq {g : SL(2, ℝ)} (hg : g ∈ Γ') {τ : ℍ} (hτ
     zpow_neg_mul_zpow_self k (denom_ne_zero (Matrix.SpecialLinearGroup.mapGL ℝ (g * g₀⁻¹))
       (g₀ • τ))
 
-/-- **On `U` the extension is the given function.** -/
+/-- *On {lean}`U` the extension is the given function.* -/
 @[simp]
 theorem automorphyExtension_of_mem {τ : ℍ} (hτ : τ ∈ U) :
     automorphyExtension Γ' U k f τ = f τ := by
   rw [automorphyExtension_eq hf Γ'.one_mem (by rwa [one_smul]), one_smul, map_one, denom_one,
     one_zpow, one_mul]
 
-/-- **The transformation law of the extension.** The extension satisfies the weight-`k`
-transformation law for every element of `Γ'` at every point of the upper half-plane. -/
+/-- *The transformation law of the extension.* The extension satisfies the weight-{lean}`k`
+transformation law for every element of {lean}`Γ'` at every point of the upper half-plane. -/
 theorem automorphyExtension_smul {g : SL(2, ℝ)} (hg : g ∈ Γ') (τ : ℍ) :
     automorphyExtension Γ' U k f (g • τ) =
       denom (Matrix.SpecialLinearGroup.mapGL ℝ g) τ ^ k * automorphyExtension Γ' U k f τ := by
@@ -148,9 +160,10 @@ theorem automorphyExtension_smul {g : SL(2, ℝ)} (hg : g ∈ Γ') (τ : ℍ) :
       (mem_smul_set_iff_exists_smul_mem.not.mpr hτ), mul_zero]
 
 omit hf in
-/-- **Uniqueness of the extension on the saturation.** A function satisfying the weight-`k`
-transformation law for every element of `Γ'` and agreeing with `f` on `U` agrees with the
-extension on the saturation `Γ' • U`. The compatibility of `f` follows from these hypotheses. -/
+/-- *Uniqueness of the extension on the saturation.* A function satisfying the weight-{lean}`k`
+transformation law for every element of {lean}`Γ'` and agreeing with {lean}`f` on {lean}`U` agrees
+with the extension on the saturation $`\Gamma' \cdot U`. The compatibility of {lean}`f` follows from
+these hypotheses. -/
 theorem eqOn_automorphyExtension {F : ℍ → ℂ} (hF : ∀ g ∈ Γ', ∀ τ : ℍ,
     F (g • τ) = denom (Matrix.SpecialLinearGroup.mapGL ℝ g) τ ^ k * F τ) (hFU : EqOn F f U) :
     EqOn F (automorphyExtension Γ' U k f) ((Γ' : Set SL(2, ℝ)) • U) := by
@@ -163,9 +176,9 @@ theorem eqOn_automorphyExtension {F : ℍ → ℂ} (hF : ∀ g ∈ Γ', ∀ τ :
     zpow_neg_mul_zpow_self k (denom_ne_zero _ _), one_mul]
 
 omit hf in
-/-- **Uniqueness of the extension.** A function satisfying the weight-`k` transformation law for
-every element of `Γ'`, agreeing with `f` on `U` and vanishing off the saturation `Γ' • U` is the
-extension. -/
+/-- *Uniqueness of the extension.* A function satisfying the weight-{lean}`k` transformation law for
+every element of {lean}`Γ'`, agreeing with {lean}`f` on {lean}`U` and vanishing off the saturation
+$`\Gamma' \cdot U` is the extension. -/
 theorem eq_automorphyExtension {F : ℍ → ℂ} (hF : ∀ g ∈ Γ', ∀ τ : ℍ,
     F (g • τ) = denom (Matrix.SpecialLinearGroup.mapGL ℝ g) τ ^ k * F τ) (hFU : EqOn F f U)
     (hF0 : ∀ τ ∉ (Γ' : Set SL(2, ℝ)) • U, F τ = 0) :
@@ -175,8 +188,8 @@ theorem eq_automorphyExtension {F : ℍ → ℂ} (hF : ∀ g ∈ Γ', ∀ τ : �
   · exact eqOn_automorphyExtension hF hFU hτ
   · rw [hF0 τ hτ, automorphyExtension_of_notMem hτ]
 
-/-- **The extension is holomorphic on the saturation.** If `U` is open and `f` is holomorphic on
-`U`, then the extension is holomorphic on the open set `Γ' • U`. -/
+/-- *The extension is holomorphic on the saturation.* If {lean}`U` is open and {lean}`f` is
+holomorphic on {lean}`U`, then the extension is holomorphic on the open set $`\Gamma' \cdot U`. -/
 theorem mdifferentiableOn_automorphyExtension (hU : IsOpen U)
     (hfd : MDifferentiableOn 𝓘(ℂ) 𝓘(ℂ) f U) :
     MDifferentiableOn 𝓘(ℂ) 𝓘(ℂ) (automorphyExtension Γ' U k f) ((Γ' : Set SL(2, ℝ)) • U) := by
@@ -201,9 +214,9 @@ end Subgroup
 
 namespace UpperHalfPlane
 
-/-- **The transformation law extends by continuity.** If `F` is continuous at `τ` and `g • τ` and
-satisfies the weight-`k` transformation law for `g` on a punctured neighbourhood of `τ`, then it
-satisfies the law at `τ`. -/
+/-- *The transformation law extends by continuity.* If {lean}`F` is continuous at {lean}`τ` and
+$`g \cdot \tau` and satisfies the weight-{lean}`k` transformation law for {lean}`g` on a punctured
+neighbourhood of {lean}`τ`, then it satisfies the law at {lean}`τ`. -/
 theorem apply_smul_of_eventually_nhdsNE {F : ℍ → ℂ} {g : SL(2, ℝ)} {k : ℤ} {τ : ℍ}
     (hFτ : ContinuousAt F τ) (hFgτ : ContinuousAt F (g • τ))
     (h : ∀ᶠ σ in 𝓝[≠] τ,

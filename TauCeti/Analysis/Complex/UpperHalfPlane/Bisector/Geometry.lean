@@ -12,33 +12,40 @@ import TauCeti.Analysis.Complex.NormSq
 import TauCeti.Analysis.Complex.UpperHalfPlane.Bisector.Basic
 import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.FromTo
 import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Orientation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Perpendicular bisectors and distance half-planes
 
-For distinct `p q : ℍ`, `perpBisector p q` represents the oriented geodesic bisecting the segment
-from `p` to `q`. Its open left half-plane consists of the points closer to `p`, its closed
-left half-plane consists of the points at least as close to `p`, and its line consists of the
-points equidistant from the two centres. In particular, distance dominance regions are
-geodesically convex, the geometric ingredient in convexity of Dirichlet domains. The
-equidistant locus has zero invariant area (`volume_setOf_dist_eq_dist`), as every geodesic
-line does. A closed geodesically convex set can be separated from an exterior point by
-the bisector between the point and its nearest point in the set
-(`exists_subset_closure_leftHalfPlane_of_isClosed`).
+For distinct $`p q : \mathbb{H}`, {forward_lean (ns := TauCeti.UpperHalfPlane)}`perpBisector p q`
+represents the oriented geodesic bisecting the segment from $`p` to $`q`. Its open left half-plane
+consists of the points closer to $`p`, its closed left half-plane consists of the points at least as
+close to $`p`, and its line consists of the points equidistant from the two centres. In particular,
+distance dominance regions are geodesically convex, the geometric ingredient in convexity of
+Dirichlet domains. The equidistant locus has zero invariant area
+({forward (full := TauCeti.UpperHalfPlane.volume_setOf_dist_eq_dist)}`volume_setOf_dist_eq_dist`),
+as every geodesic line does. A closed geodesically convex set can be separated from an exterior
+point by the bisector between the point and its nearest point in the set
+({forward (full := TauCeti.UpperHalfPlane.exists_subset_closure_leftHalfPlane_of_isClosed)}`exists_subset_closure_leftHalfPlane_of_isClosed`).
 
-The closed Euclidean half-planes `{z | a ≤ Re z}` and `{z | Re z ≤ b}` bounded by vertical lines,
-and the closed exteriors `{z | ρ ≤ |z - c|²}` of discs centred on the real axis, are such
-distance dominance regions, so they are geodesically convex too
-(`geodesicSegment_subset_setOf_le_re`, `geodesicSegment_subset_setOf_re_le`,
-`geodesicSegment_subset_setOf_le_normSq_sub`). Ford polygons are cut out by such sets.
+The closed Euclidean half-planes $`\{z \mid a \le \operatorname{Re} z\}` and
+$`\{z \mid \operatorname{Re} z \le b\}` bounded by vertical lines, and the closed exteriors
+$`\{z \mid \rho \le |z - c|^2\}` of discs centred on the real axis, are such distance dominance
+regions, so they are geodesically convex too
+({forward (full := TauCeti.UpperHalfPlane.geodesicSegment_subset_setOf_le_re)}`geodesicSegment_subset_setOf_le_re`,
+{forward (full := TauCeti.UpperHalfPlane.geodesicSegment_subset_setOf_re_le)}`geodesicSegment_subset_setOf_re_le`,
+{forward (full := TauCeti.UpperHalfPlane.geodesicSegment_subset_setOf_le_normSq_sub)}`geodesicSegment_subset_setOf_le_normSq_sub`).
+Ford polygons are cut out by such sets.
 
-The construction moves the segment onto the imaginary axis, dilates to its midpoint, and
-rotates by `π / 4` in `SL(2, ℝ)`, which rotates the tangent by `π / 2`.
+The construction moves the segment onto the imaginary axis, dilates to its midpoint, and rotates by
+$`\pi / 4` in $`\operatorname{SL}(2, \mathbb{R})`, which rotates the tangent by $`\pi / 2`.
 
 ## References
 
-* Alan Beardon, *The Geometry of Discrete Groups*, §9.4.
-* Svetlana Katok, *Fuchsian Groups*, §3.2.
+* Alan Beardon, _The Geometry of Discrete Groups_, §9.4.
+* Svetlana Katok, _Fuchsian Groups_, §3.2.
 -/
 
 public section
@@ -52,9 +59,9 @@ open scoped MatrixGroups Pointwise
 
 namespace TauCeti.UpperHalfPlane
 
-/-- The oriented perpendicular bisector of `p` and `q`, represented as a projective isometry.
-For distinct centres its left half-plane contains `p`. At coincident centres this is an
-arbitrary line through that point, not the equidistant locus. -/
+/-- The oriented perpendicular bisector of {lean}`p` and {lean}`q`, represented as a projective
+isometry. For distinct centres its left half-plane contains {lean}`p`. At coincident centres this is
+an arbitrary line through that point, not the equidistant locus. -/
 def perpBisector (p q : ℍ) : PSL(2, ℝ) :=
   geodesicBetween p q * ↑(dilation (dist p q / 2)) * ↑(rotation (Real.pi / 4))
 
@@ -65,10 +72,12 @@ theorem perpBisector_def (p q : ℍ) :
       geodesicBetween p q * ↑(dilation (dist p q / 2)) * ↑(rotation (Real.pi / 4)) :=
   (rfl)
 
-/-- In the imaginary-axis coordinates `w = (geodesicBetween p q)⁻¹ • z`, the difference of the
-hyperbolic cosines of the distances from `z` to `p` and `q` is explicit in `w`: it equals
-`(exp (dist p q) - 1) * (exp (-(dist p q / 2)) ^ 2 * ‖w‖ ^ 2 - 1) / (2 * w.im)`, so for `p ≠ q`
-its sign is that of `exp (-(dist p q / 2)) ^ 2 * ‖w‖ ^ 2 - 1`. -/
+/-- In the imaginary-axis coordinates $`w` = {lean}`((geodesicBetween p q)⁻¹ • z : ℍ)`, the
+difference of the hyperbolic cosines of the distances from {lean}`z` to {lean}`p` and {lean}`q` is
+explicit in $`w`: it equals
+$`(\exp(\operatorname{dist}(p, q)) - 1) \cdot (\exp(-(\operatorname{dist}(p, q) / 2))^2 \cdot \|w\|^2 - 1) / (2 \cdot \operatorname{Im}(w))`,
+so for $`p \ne q` its sign is that of $`\exp(-(\operatorname{dist}(p, q) / 2))^2 \cdot \|w\|^2 - 1`.
+-/
 private theorem cosh_dist_sub_cosh_dist_eq_of_inv_smul (p q z : ℍ) :
     Real.cosh (dist z p) - Real.cosh (dist z q) =
       (Real.exp (dist p q) - 1) * (Real.exp (-(dist p q / 2)) ^ 2 *
@@ -92,8 +101,8 @@ private theorem cosh_dist_sub_cosh_dist_eq_of_inv_smul (p q z : ℍ) :
   field_simp [hw, he0]
   linear_combination -(w.re ^ 2 + w.im ^ 2) * (Real.exp (dist p q) - 1) * ha
 
-/-- The real part of `(perpBisector p q)⁻¹ • z` is a positive multiple of
-`Real.cosh (dist z p) - Real.cosh (dist z q)`. -/
+/-- The real part of {lean}`(perpBisector p q)⁻¹ • z` is a positive multiple of
+{lean}`Real.cosh (dist z p) - Real.cosh (dist z q)`. -/
 private theorem exists_pos_re_inv_perpBisector_smul_eq {p q : ℍ} (hpq : p ≠ q) (z : ℍ) :
     ∃ κ : ℝ, 0 < κ ∧ ((perpBisector p q)⁻¹ • z : ℍ).re =
       κ * (Real.cosh (dist z p) - Real.cosh (dist z q)) := by
@@ -137,8 +146,8 @@ private theorem exists_pos_re_inv_perpBisector_smul_eq {p q : ℍ} (hpq : p ≠ 
   field_simp
 
 -- The generic half-plane membership lemmas already determine the `simp` normal form.
-/-- The points closer to `p` than to `q` form the open left half-plane of their perpendicular
-bisector. -/
+/-- The points closer to {lean}`p` than to {lean}`q` form the open left half-plane of their
+perpendicular bisector. -/
 theorem mem_leftHalfPlane_perpBisector_iff {p q : ℍ} (hpq : p ≠ q) (z : ℍ) :
     z ∈ leftHalfPlane (perpBisector p q) ↔ dist z p < dist z q := by
   obtain ⟨κ, hκ, h⟩ := exists_pos_re_inv_perpBisector_smul_eq hpq z
@@ -146,8 +155,8 @@ theorem mem_leftHalfPlane_perpBisector_iff {p q : ℍ} (hpq : p ≠ q) (z : ℍ)
   simp only [hκ, hκ.not_gt, false_and, or_false, true_and, sub_neg,
     Real.cosh_lt_cosh, abs_of_nonneg dist_nonneg]
 
-/-- The points closer to `q` than to `p` form the open right half-plane of their perpendicular
-bisector. -/
+/-- The points closer to {lean}`q` than to {lean}`p` form the open right half-plane of their
+perpendicular bisector. -/
 theorem mem_rightHalfPlane_perpBisector_iff {p q : ℍ} (hpq : p ≠ q) (z : ℍ) :
     z ∈ rightHalfPlane (perpBisector p q) ↔ dist z q < dist z p := by
   obtain ⟨κ, hκ, h⟩ := exists_pos_re_inv_perpBisector_smul_eq hpq z
@@ -161,7 +170,7 @@ theorem mem_range_geodesicLine_perpBisector_iff {p q : ℍ} (hpq : p ≠ q) (z :
   rw [mem_range_geodesicLine_iff, h, mul_eq_zero, or_iff_right hκ.ne', sub_eq_zero]
   simp only [le_antisymm_iff, Real.cosh_le_cosh, abs_of_nonneg dist_nonneg]
 
-/-- **Hyperbolic perpendicular bisectors are null.** The points of `ℍ` equidistant from two
+/-- *Hyperbolic perpendicular bisectors are null.* The points of $`\mathbb{H}` equidistant from two
 distinct points have zero invariant area. -/
 theorem volume_setOf_dist_eq_dist {p q : ℍ} (hpq : p ≠ q) :
     MeasureTheory.volume {z : ℍ | dist z p = dist z q} = 0 := by
@@ -169,13 +178,14 @@ theorem volume_setOf_dist_eq_dist {p q : ℍ} (hpq : p ≠ q) :
     Set.ext fun z ↦ (mem_range_geodesicLine_perpBisector_iff hpq z).symm
   rw [h, volume_range_geodesicLine]
 
-/-- The points at least as close to `p` as to `q` form a closed geodesic half-plane. -/
+/-- The points at least as close to {lean}`p` as to {lean}`q` form a closed geodesic half-plane. -/
 theorem mem_closure_leftHalfPlane_perpBisector_iff {p q : ℍ} (hpq : p ≠ q) (z : ℍ) :
     z ∈ closure (leftHalfPlane (perpBisector p q)) ↔ dist z p ≤ dist z q := by
   rw [closure_leftHalfPlane, mem_union, mem_leftHalfPlane_perpBisector_iff hpq,
     mem_range_geodesicLine_perpBisector_iff hpq, le_iff_lt_or_eq]
 
-/-- The points at least as close to `q` as to `p` form the opposite closed half-plane. -/
+/-- The points at least as close to {lean}`q` as to {lean}`p` form the opposite closed half-plane.
+-/
 theorem mem_closure_rightHalfPlane_perpBisector_iff {p q : ℍ} (hpq : p ≠ q) (z : ℍ) :
     z ∈ closure (rightHalfPlane (perpBisector p q)) ↔ dist z q ≤ dist z p := by
   rw [closure_rightHalfPlane, mem_union, mem_rightHalfPlane_perpBisector_iff hpq,
@@ -194,7 +204,8 @@ theorem geodesicSegment_subset_setOf_dist_le_dist {p q z w : ℍ}
         ((mem_closure_leftHalfPlane_perpBisector_iff hpq z).mpr hz)
         ((mem_closure_leftHalfPlane_perpBisector_iff hpq w).mpr hw) hu
 
-/-- Closed half-planes `{z | a ≤ z.re}` bounded by a vertical line are geodesically convex. -/
+/-- Closed half-planes $`\{z \mid a \le \operatorname{Re}(z)\}` bounded by a vertical line are
+geodesically convex. -/
 theorem geodesicSegment_subset_setOf_le_re {a : ℝ} {z w : ℍ} (hz : a ≤ z.re) (hw : a ≤ w.re) :
     geodesicSegment z w ⊆ {u : ℍ | a ≤ u.re} := by
   have key (u : ℍ) : a ≤ u.re ↔ dist u ((a + 1) +ᵥ I) ≤ dist u ((a - 1) +ᵥ I) := by
@@ -203,7 +214,8 @@ theorem geodesicSegment_subset_setOf_le_re {a : ℝ} {z w : ℍ} (hz : a ≤ z.r
   exact fun u hu ↦ (key u).2 <|
     geodesicSegment_subset_setOf_dist_le_dist ((key z).1 hz) ((key w).1 hw) hu
 
-/-- Closed half-planes `{z | z.re ≤ b}` bounded by a vertical line are geodesically convex. -/
+/-- Closed half-planes {lean}`{z : ℍ | z.re ≤ b}` bounded by a vertical line are geodesically
+convex. -/
 theorem geodesicSegment_subset_setOf_re_le {b : ℝ} {z w : ℍ} (hz : z.re ≤ b) (hw : w.re ≤ b) :
     geodesicSegment z w ⊆ {u : ℍ | u.re ≤ b} := by
   have key (u : ℍ) : u.re ≤ b ↔ dist u ((b - 1) +ᵥ I) ≤ dist u ((b + 1) +ᵥ I) := by
@@ -212,9 +224,9 @@ theorem geodesicSegment_subset_setOf_re_le {b : ℝ} {z w : ℍ} (hz : z.re ≤ 
   exact fun u hu ↦ (key u).2 <|
     geodesicSegment_subset_setOf_dist_le_dist ((key z).1 hz) ((key w).1 hw) hu
 
-/-- The closed exterior `{z | ρ ≤ |z - c|²}` of a disc centred on the real axis is geodesically
-convex: for `ρ > 0` it is the closed half-plane bounded by the semicircle of radius `√ρ` about
-`c`, and for `ρ ≤ 0` it is all of `ℍ`. -/
+/-- The closed exterior $`\{z \mid \rho \le |z - c|^2\}` of a disc centred on the real axis is
+geodesically convex: for $`\rho > 0` it is the closed half-plane bounded by the semicircle of radius
+$`\sqrt{\rho}` about {lean}`c`, and for $`\rho \le 0` it is all of $`\mathbb{H}`. -/
 theorem geodesicSegment_subset_setOf_le_normSq_sub {c ρ : ℝ} {z w : ℍ}
     (hz : ρ ≤ Complex.normSq ((z : ℂ) - c)) (hw : ρ ≤ Complex.normSq ((w : ℂ) - c)) :
     geodesicSegment z w ⊆ {u : ℍ | ρ ≤ Complex.normSq ((u : ℂ) - c)} := by

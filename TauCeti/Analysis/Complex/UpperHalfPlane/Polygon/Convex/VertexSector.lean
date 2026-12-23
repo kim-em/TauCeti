@@ -9,6 +9,9 @@ public import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Orientation
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex
 import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex.Sides
 import TauCeti.Data.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local sector at a polygon vertex
@@ -18,45 +21,45 @@ half-planes of its incoming and outgoing sides. The polygon lies in this sector 
 finite vertex, agrees with it: all the nonincident side inequalities are strict at that vertex.
 This identifies the actual local polygon pieces used when assembling tiles around a vertex.
 
-At an ideal vertex placed at `∞`, the sector is the vertical strip between the verticals through
-the two neighbouring vertices, and it has positive width. The polygon agrees with this strip
-above some height, that is, along `UpperHalfPlane.atImInfty`: every nonincident side is a
-semicircle with `∞` strictly on its left.
+At an ideal vertex placed at $`\infty`, the sector is the vertical strip between the verticals
+through the two neighbouring vertices, and it has positive width. The polygon agrees with this strip
+above some height, that is, along {name}`UpperHalfPlane.atImInfty`: every nonincident side is a
+semicircle with $`\infty` strictly on its left.
 
 The construction commutes with projective transformations and cyclic relabelling, allowing the
 same local description to be used for translated polygon tiles.
 
-At a finite vertex `z` the sector is an angular sector: measuring oriented angles at `z` from the
+At a finite vertex $`z` the sector is an angular sector: measuring oriented angles at $`z` from the
 ray towards the next vertex, the ray towards the previous vertex sits at the interior angle, and a
-point `w ≠ z` lies in the sector exactly when its oriented angle lies between `0` and the interior
-angle, and in its interior exactly when the oriented angle lies strictly between them. The
-interior angle at a finite vertex is therefore strictly between `0` and `π`. This angular
-description is what lets sectors around a vertex be added up in Poincaré's polygon
-theorem.
+point $`w \ne z` lies in the sector exactly when its oriented angle lies between $`0` and the
+interior angle, and in its interior exactly when the oriented angle lies strictly between them. The
+interior angle at a finite vertex is therefore strictly between $`0` and $`\pi`. This angular
+description is what lets sectors around a vertex be added up in Poincaré's polygon theorem.
 
 ## Main results
 
-* `ConvexPolygon.eventuallyEq_carrier_vertexSector`: near a finite vertex, the polygon agrees
-  with its vertex sector.
-* `ConvexPolygon.orientedAngle_rayToward_vertex_eq_interiorAngle`: the oriented angle at a finite
-  vertex from the outgoing to the incoming ray is the interior angle.
-* `ConvexPolygon.mem_vertexSector_iff_toReal_orientedAngle_mem_Icc`,
-  `ConvexPolygon.mem_interior_vertexSector_iff_toReal_orientedAngle_mem_Ioo`: the sector at a
-  finite vertex and its interior in angular coordinates.
-* `ConvexPolygon.mem_vertexSector_iff_of_vertex_eq_inr_infty`,
-  `ConvexPolygon.mem_interior_vertexSector_iff_of_vertex_eq_inr_infty`: the sector at a vertex
-  at `∞` is a closed vertical strip, and its interior is the open strip.
-* `ConvexPolygon.eventuallyEq_carrier_vertexSector_atImInfty`: near a vertex at `∞`, the polygon
-  is that strip.
-* `ConvexPolygon.eventually_forall_mem_side_atImInfty`: near a vertex at `∞`, the only sides are
-  the two incident to it.
-* `ConvexPolygon.not_isCompact_carrier_of_vertex_eq_inr`: a polygon with an ideal vertex is not
-  compact.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.eventuallyEq_carrier_vertexSector)}`ConvexPolygon.eventuallyEq_carrier_vertexSector`:
+  near a finite vertex, the polygon agrees with its vertex sector.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.orientedAngle_rayToward_vertex_eq_interiorAngle)}`ConvexPolygon.orientedAngle_rayToward_vertex_eq_interiorAngle`:
+  the oriented angle at a finite vertex from the outgoing to the incoming ray is the interior angle.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.mem_vertexSector_iff_toReal_orientedAngle_mem_Icc)}`ConvexPolygon.mem_vertexSector_iff_toReal_orientedAngle_mem_Icc`,
+  {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.mem_interior_vertexSector_iff_toReal_orientedAngle_mem_Ioo)}`ConvexPolygon.mem_interior_vertexSector_iff_toReal_orientedAngle_mem_Ioo`:
+  the sector at a finite vertex and its interior in angular coordinates.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.mem_vertexSector_iff_of_vertex_eq_inr_infty)}`ConvexPolygon.mem_vertexSector_iff_of_vertex_eq_inr_infty`,
+  {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.mem_interior_vertexSector_iff_of_vertex_eq_inr_infty)}`ConvexPolygon.mem_interior_vertexSector_iff_of_vertex_eq_inr_infty`:
+  the sector at a vertex at $`\infty` is a closed vertical strip, and its interior is the open
+  strip.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.eventuallyEq_carrier_vertexSector_atImInfty)}`ConvexPolygon.eventuallyEq_carrier_vertexSector_atImInfty`:
+  near a vertex at $`\infty`, the polygon is that strip.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.eventually_forall_mem_side_atImInfty)}`ConvexPolygon.eventually_forall_mem_side_atImInfty`:
+  near a vertex at $`\infty`, the only sides are the two incident to it.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.not_isCompact_carrier_of_vertex_eq_inr)}`ConvexPolygon.not_isCompact_carrier_of_vertex_eq_inr`:
+  a polygon with an ideal vertex is not compact.
 
 ## References
 
-Beardon, *The Geometry of Discrete Groups*, Chapter 9 (the local tessellation at a vertex in
-Poincaré's polygon theorem). Walkden, *Hyperbolic geometry*, §§14.2 and 19–20.
+Beardon, _The Geometry of Discrete Groups_, Chapter 9 (the local tessellation at a vertex in
+Poincaré's polygon theorem). Walkden, _Hyperbolic geometry_, §§14.2 and 19–20.
 -/
 
 public section
@@ -68,7 +71,7 @@ namespace TauCeti.UpperHalfPlane.ConvexPolygon
 
 variable {n : ℕ} [NeZero n] (P : ConvexPolygon n)
 
-/-- The closed sector bounded by the incoming and outgoing supporting geodesics at vertex `j`.
+/-- The closed sector bounded by the incoming and outgoing supporting geodesics at vertex {lean}`j`.
 At a finite vertex this is the local polygon piece. -/
 noncomputable def vertexSector (j : Fin n) : Set ℍ :=
   closure (leftHalfPlane (P.sideGeodesic (j - 1))) ∩
@@ -131,8 +134,9 @@ theorem vertexSector_rotate (k j : Fin n) :
     (P.rotate k).vertexSector j = P.vertexSector (j + k) := by
   simp only [vertexSector_def, sideGeodesic_rotate, sub_add_eq_add_sub]
 
-/-- The polygon agrees with the sector at `j` along any filter on which the open left half-plane
-of every side having `vertex j` strictly on its left is eventually entered. -/
+/-- The polygon agrees with the sector at {lean}`j` along any filter on which the open left
+half-plane of every side having $`\operatorname{vertex}(j)` strictly on its left is eventually
+entered. -/
 theorem eventuallyEq_carrier_vertexSector_of_eventually {l : Filter ℍ} {j : Fin n}
     (h : ∀ i, P.vertex j ∈ extLeftHalfPlane (P.sideGeodesic i) →
       ∀ᶠ w in l, w ∈ leftHalfPlane (P.sideGeodesic i)) :
@@ -162,9 +166,9 @@ theorem eventuallyEq_carrier_vertexSector {j : Fin n} {z : ℍ}
   rw [hz, inl_mem_extLeftHalfPlane_iff] at hi
   exact (isOpen_leftHalfPlane _).mem_nhds hi
 
-/-! ### The sector at an ideal vertex at `∞` -/
+/-! ### The sector at an ideal vertex at $`\infty` -/
 
-/-- At a vertex at `∞`, the sector is the closed vertical strip between the verticals through
+/-- At a vertex at $`\infty`, the sector is the closed vertical strip between the verticals through
 the next and the previous vertex. -/
 theorem mem_vertexSector_iff_of_vertex_eq_inr_infty {j : Fin n} (hj : P.vertex j = .inr ∞)
     (z : ℍ) :
@@ -180,7 +184,7 @@ theorem mem_vertexSector_iff_of_vertex_eq_inr_infty {j : Fin n} (hj : P.vertex j
     hnext.sideForm_eq_of_inr_infty_left, coe_re,
     sub_nonpos, sub_nonpos, and_comm]
 
-/-- At a vertex at `∞`, the interior of the sector is the open vertical strip between the
+/-- At a vertex at $`\infty`, the interior of the sector is the open vertical strip between the
 verticals through the next and the previous vertex. -/
 theorem mem_interior_vertexSector_iff_of_vertex_eq_inr_infty {j : Fin n}
     (hj : P.vertex j = .inr ∞) (z : ℍ) :
@@ -196,7 +200,7 @@ theorem mem_interior_vertexSector_iff_of_vertex_eq_inr_infty {j : Fin n}
     hnext.sideForm_eq_of_inr_infty_left, coe_re,
     sub_neg, sub_neg, and_comm]
 
-/-- At a vertex at `∞`, the vertical through the next vertex lies strictly to the left of the
+/-- At a vertex at $`\infty`, the vertical through the next vertex lies strictly to the left of the
 vertical through the previous vertex, so the sector there is a strip of positive width. -/
 theorem re_toComplex_vertex_add_one_lt_of_vertex_eq_inr_infty {j : Fin n}
     (hj : P.vertex j = .inr ∞) :
@@ -210,8 +214,8 @@ theorem re_toComplex_vertex_add_one_lt_of_vertex_eq_inr_infty {j : Fin n}
   rwa [hprev.sideForm_eq_of_inr_infty_right,
     sub_neg] at h
 
-/-- Near an ideal vertex at `∞`, the polygon agrees with the vertical strip of its vertex sector:
-above some height, the sides not incident to that vertex impose no constraint. -/
+/-- Near an ideal vertex at $`\infty`, the polygon agrees with the vertical strip of its vertex
+sector: above some height, the sides not incident to that vertex impose no constraint. -/
 theorem eventuallyEq_carrier_vertexSector_atImInfty {j : Fin n} (hj : P.vertex j = .inr ∞) :
     P.carrier =ᶠ[atImInfty] P.vertexSector j := by
   refine P.eventuallyEq_carrier_vertexSector_of_eventually fun i hi ↦ ?_
@@ -246,8 +250,8 @@ theorem exists_mem_interior_carrier_im_gt_of_vertex_eq_inr_infty {j : Fin n}
     (isOpen_lt continuous_const UpperHalfPlane.continuous_im) hwA
   exact ⟨z, hzP, hzA⟩
 
-/-- Near an ideal vertex at `∞`, the only sides of the polygon are the two incident to it: above
-some height, a point of side `i` has `i = j - 1` or `i = j`. -/
+/-- Near an ideal vertex at $`\infty`, the only sides of the polygon are the two incident to it:
+above some height, a point of side $`i` has $`i = j - 1` or $`i = j`. -/
 theorem eventually_forall_mem_side_atImInfty {j : Fin n} (hj : P.vertex j = .inr ∞) :
     ∀ᶠ w in atImInfty, ∀ i, w ∈ P.side i → i = j - 1 ∨ i = j := by
   refine Filter.eventually_all.2 fun i ↦ ?_
@@ -304,7 +308,7 @@ private theorem leftHalfPlane_sideGeodesic_sub_one_eq_rayToward {j : Fin n} {z :
   rw [← leftHalfPlane_mul_pslS,
     (isGeodesicFromTo_mul_pslS_iff.2 (isGeodesicFromTo_rayToward hne)).leftHalfPlane_eq hg]
 
-/-- At a finite vertex `z`, a point `w ≠ z` lies in the sector exactly when it is weakly
+/-- At a finite vertex {lean}`z`, a point $`w \ne z` lies in the sector exactly when it is weakly
 counterclockwise of the ray towards the next vertex and weakly clockwise of the ray towards the
 previous vertex. -/
 private theorem mem_vertexSector_iff_sign_orientedAngle {j : Fin n} {z w : ℍ}
@@ -321,8 +325,8 @@ private theorem mem_vertexSector_iff_sign_orientedAngle {j : Fin n} {z w : ℍ}
   rw [mem_vertexSector_iff, leftHalfPlane_sideGeodesic_sub_one_eq_rayToward hz,
     leftHalfPlane_sideGeodesic_eq_rayToward hz, hright, hleft]
 
-/-- At a finite vertex `z`, a point `w ≠ z` lies in the interior of the sector exactly when it is
-strictly counterclockwise of the ray towards the next vertex and strictly clockwise of the ray
+/-- At a finite vertex {lean}`z`, a point $`w \ne z` lies in the interior of the sector exactly when
+it is strictly counterclockwise of the ray towards the next vertex and strictly clockwise of the ray
 towards the previous vertex. -/
 private theorem mem_interior_vertexSector_iff_sign_orientedAngle {j : Fin n} {z w : ℍ}
     (hz : P.vertex j = .inl z) (hw : z ≠ w) :
@@ -373,9 +377,9 @@ private theorem sign_orientedAngle_rayToward_vertex {j : Fin n} {z : ℍ}
     ← leftHalfPlane_sideGeodesic_eq_rayToward hz]
   exact hCl
 
-/-- At a finite vertex `z`, the oriented angle at `z` from the ray towards the next vertex to the
-ray towards the previous vertex is the interior angle. The rays are represented by their points
-at parameter `1`. -/
+/-- At a finite vertex {lean}`z`, the oriented angle at {lean}`z` from the ray towards the next
+vertex to the ray towards the previous vertex is the interior angle. The rays are represented by
+their points at parameter $`1`. -/
 theorem orientedAngle_rayToward_vertex_eq_interiorAngle {j : Fin n} {z : ℍ}
     (hz : P.vertex j = .inl z) :
     orientedAngle z (geodesicLine (rayToward z (P.vertex (j + 1))) 1)
@@ -385,9 +389,10 @@ theorem orientedAngle_rayToward_vertex_eq_interiorAngle {j : Fin n} {z : ℍ}
   exact (Real.Angle.coe_abs_toReal_of_sign_nonneg
     (by rw [P.sign_orientedAngle_rayToward_vertex hz]; decide)).symm
 
-/-- **The vertex sector in angular coordinates.** At a finite vertex `z`, a point `w ≠ z` lies in
-the sector exactly when the oriented angle at `z` from the ray towards the next vertex to `w`
-lies between `0` and the interior angle. The ray is represented by its point at parameter `1`. -/
+/-- *The vertex sector in angular coordinates.* At a finite vertex {lean}`z`, a point $`w \ne z`
+lies in the sector exactly when the oriented angle at {lean}`z` from the ray towards the next vertex
+to {lean}`w` lies between $`0` and the interior angle. The ray is represented by its point at
+parameter $`1`. -/
 theorem mem_vertexSector_iff_toReal_orientedAngle_mem_Icc {j : Fin n} {z w : ℍ}
     (hz : P.vertex j = .inl z) (hw : z ≠ w) :
     w ∈ P.vertexSector j ↔
@@ -417,10 +422,10 @@ theorem mem_vertexSector_iff_toReal_orientedAngle_mem_Icc {j : Fin n} {z w : ℍ
   · rw [Real.Angle.toReal_coe_eq_self_iff.2 ⟨by linarith, by linarith⟩]
     exact fun h ↦ h.1.not_ge (by linarith)
 
-/-- **The interior of the vertex sector in angular coordinates.** At a finite vertex `z`, a point
-`w ≠ z` lies in the interior of the sector exactly when the oriented angle at `z` from the ray
-towards the next vertex to `w` lies strictly between `0` and the interior angle. The ray is
-represented by its point at parameter `1`. -/
+/-- *The interior of the vertex sector in angular coordinates.* At a finite vertex {lean}`z`, a
+point $`w \ne z` lies in the interior of the sector exactly when the oriented angle at {lean}`z`
+from the ray towards the next vertex to {lean}`w` lies strictly between $`0` and the interior angle.
+The ray is represented by its point at parameter $`1`. -/
 theorem mem_interior_vertexSector_iff_toReal_orientedAngle_mem_Ioo {j : Fin n} {z w : ℍ}
     (hz : P.vertex j = .inl z) (hw : z ≠ w) :
     w ∈ interior (P.vertexSector j) ↔

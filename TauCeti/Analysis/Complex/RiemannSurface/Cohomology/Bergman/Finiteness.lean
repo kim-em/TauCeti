@@ -10,42 +10,50 @@ import TauCeti.Analysis.Complex.RiemannSurface.Cohomology.Bergman.Lifting
 import TauCeti.Analysis.Complex.RiemannSurface.Cohomology.DolbeaultGluing
 import TauCeti.Analysis.Fredholm.Schwartz
 import TauCeti.Geometry.Manifold.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Finiteness of holomorphic Čech `H¹` of a chart cover
+# Finiteness of holomorphic Čech $`H^1` of a chart cover
 
-Let `X` be a Riemann surface with a finite family of holomorphic charts `e i`, and let
-`W'' ≤ W' ≤ W` be three families of opens with `closure (W'' i) ⊆ W' i`, `closure (W' i) ⊆ W i`,
-and `closure (W i)` compact inside a coordinate disc `U i` of `e i`. Cocycles are taken in the
-frames of a line bundle with holomorphic overlap scalars `g`, as in
-`TauCeti.RiemannSurface.ChartBergman`; the structure sheaf is `g = 1`.
+Let $`X` be a Riemann surface with a finite family of holomorphic charts $`e(i)`, and let
+$`W'' \le W' \le W` be three families of opens with
+$`\operatorname{closure}(W''(i)) \subseteq W'(i)`, $`\operatorname{closure}(W'(i)) \subseteq W(i)`,
+and $`\operatorname{closure}(W(i))` compact inside a coordinate disc $`U(i)` of $`e(i)`. Cocycles
+are taken in the frames of a line bundle with holomorphic overlap scalars $`g`, as set up in
+{module}`TauCeti.Analysis.Complex.RiemannSurface.Cohomology.Bergman.Cochains`; the structure sheaf
+is $`g = 1`.
 
-The middle projection of the compatible triples `(ξ, ξ', η)` (with `ξ' = ξ + δη` on `W''`) onto
-the square-integrable cocycles on `W'` is surjective (`ChartBergman.middleProjection_surjective`),
-and restriction of square-integrable cocycles from `W` to `W'` is compact
-(`ChartBergman.isCompactOperator_restrictCocycles₁`). By Schwartz's lemma
-(`ContinuousLinearMap.exists_finset_forall_eq_add_sub_of_surjective_of_isCompactOperator`),
-finitely many cocycles span modulo the cocycles `ξ' - ξ|W'`, and on `W''` each of these is the
-coboundary `δη`. Hence:
+The middle projection of the compatible triples $`(\xi, \xi', \eta)` (with
+$`\xi' = \xi + \delta\eta` on $`W''`) onto the square-integrable cocycles on $`W'` is surjective
+({name (full := TauCeti.RiemannSurface.ChartBergman.middleProjection_surjective)}`ChartBergman.middleProjection_surjective`),
+and restriction of square-integrable cocycles from $`W` to $`W'` is compact
+({name (full := TauCeti.RiemannSurface.ChartBergman.isCompactOperator_restrictCocycles₁)}`ChartBergman.isCompactOperator_restrictCocycles₁`).
+By Schwartz's lemma
+({name}`ContinuousLinearMap.exists_finset_forall_eq_add_sub_of_surjective_of_isCompactOperator`),
+finitely many cocycles span modulo the cocycles $`\xi' - \xi|W'`, and on $`W''` each of these is the
+coboundary $`\delta\eta`. Hence:
 
-* `ChartBergman.exists_finset_forall_cocycles₁_eq_add_smul_sub`: finitely many square-integrable
-  cocycles on `W'` span all square-integrable cocycles on `W'`, restricted to `W''`, up to
-  coboundaries of square-integrable zero-cochains on `W''`.
-* `ChartBergman.exists_finset_forall_cocycle_eq_add_smul_sub`: when the `W'' i` cover `X`, the
-  same finitely many cocycles span every holomorphic Čech `1`-cocycle on the `W''`, with no
-  integrability assumption, up to holomorphic coboundaries on `W''`. So the holomorphic Čech `H¹`
-  of the cover `W''`, for the structure sheaf or for a line bundle with these frames, is finite
-  dimensional.
-* `ChartBergman.finite_homology_one_cechComplex_holomorphicSectionSheaf`: for a holomorphic line
-  bundle, with `g i j` the transition scalars `Bundle.Trivialization.scalarCoordChange` between
-  holomorphic frames on discs inside their base sets, the native Čech `H¹` of the sheaf of
-  holomorphic sections on the cover `W''` is finitely generated. Native cocycles are read in the
-  frames, and realized square-integrable cocycles are native cocycles
-  (`ChartBergman.toBundleSections₁_mem_cocycles₁_iff`).
+* {forward (full := TauCeti.RiemannSurface.ChartBergman.exists_finset_forall_cocycles₁_eq_add_smul_sub)}`ChartBergman.exists_finset_forall_cocycles₁_eq_add_smul_sub`:
+  finitely many square-integrable cocycles on $`W'` span all square-integrable cocycles on $`W'`,
+  restricted to $`W''`, up to coboundaries of square-integrable zero-cochains on $`W''`.
+* {forward (full := TauCeti.RiemannSurface.ChartBergman.exists_finset_forall_cocycle_eq_add_smul_sub)}`ChartBergman.exists_finset_forall_cocycle_eq_add_smul_sub`:
+  when the $`W''(i)` cover $`X`, the same finitely many cocycles span every holomorphic Čech
+  $`1`-cocycle on the $`W''`, with no integrability assumption, up to holomorphic coboundaries on
+  $`W''`. So the holomorphic Čech $`H^1` of the cover $`W''`, for the structure sheaf or for a line
+  bundle with these frames, is finite dimensional.
+* {forward (full := TauCeti.RiemannSurface.ChartBergman.finite_homology_one_cechComplex_holomorphicSectionSheaf)}`ChartBergman.finite_homology_one_cechComplex_holomorphicSectionSheaf`:
+  for a holomorphic line bundle, with $`g(i, j)` the transition scalars
+  {name}`Bundle.Trivialization.scalarCoordChange` between holomorphic frames on discs inside their
+  base sets, the native Čech $`H^1` of the sheaf of holomorphic sections on the cover $`W''` is
+  finitely generated. Native cocycles are read in the frames, and realized square-integrable
+  cocycles are native cocycles
+  ({name (full := TauCeti.RiemannSurface.ChartBergman.toBundleSections₁_mem_cocycles₁_iff)}`ChartBergman.toBundleSections₁_mem_cocycles₁_iff`).
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, GTM 81, §14 (Theorem 14.9).
+* O. Forster, _Lectures on Riemann Surfaces_, GTM 81, §14 (Theorem 14.9).
 -/
 
 public noncomputable section
@@ -62,11 +70,13 @@ variable {X : Type u} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘
   {e : ι → OpenPartialHomeomorph X ℂ} {W W' W'' : ι → Opens X}
   {U : ι → Set X} {c : ι → ℂ} {R : ι → ℝ≥0∞}
 
-/-- **Finiteness of Bergman `H¹`** (Forster 14.9). Let `closure (W'' i) ⊆ W' i`,
-`closure (W' i) ⊆ W i`, and `closure (W i)` compact inside the coordinate disc `U i`, with the
-`W' i` covering `X`. Then finitely many square-integrable cocycles `s` on `W'` span all of them up
-to coboundaries on `W''`: every square-integrable cocycle `ξ` on `W'` is `b + δη` on the overlaps
-of `W''`, for some `b` in the span of `s` and some square-integrable zero-cochain `η` on `W''`. -/
+/-- *Finiteness of Bergman $`H^1`* (Forster 14.9). Let
+$`\operatorname{closure}(W''(i)) \subseteq W'(i)`, $`\operatorname{closure}(W'(i)) \subseteq W(i)`,
+and $`\operatorname{closure}(W(i))` compact inside the coordinate disc $`U(i)`, with the $`W'(i)`
+covering {lean}`X`. Then finitely many square-integrable cocycles $`s` on {lean}`W'` span all of
+them up to coboundaries on {lean}`W''`: every square-integrable cocycle $`\xi` on {lean}`W'` is
+$`b + \delta\eta` on the overlaps of {lean}`W''`, for some $`b` in the span of $`s` and some
+square-integrable zero-cochain $`\eta` on {lean}`W''`. -/
 theorem exists_finset_forall_cocycles₁_eq_add_smul_sub
     (g : ι → ι → X → ℂ)
     (he : ∀ i, e i ∈ IsManifold.maximalAtlas 𝓘(ℂ) 1 X)
@@ -125,13 +135,16 @@ theorem exists_finset_forall_cocycles₁_eq_add_smul_sub
     ht i j x hx, smul_eq_mul]
   ring
 
-/-- **Finiteness of holomorphic Čech `H¹` of a chart cover** (Forster 14.9). Let
-`closure (W'' i) ⊆ W' i`, `closure (W' i) ⊆ W i`, and `closure (W i)` compact inside the coordinate
-disc `U i`, with the `W'' i` covering `X`. Then finitely many square-integrable cocycles `s` on
-`W'` span the holomorphic Čech `1`-cocycles of the cover `W''` up to holomorphic coboundaries:
-every holomorphic `ζ` on the `W'' i ⊓ W'' j` with `ζ i j + g i j • ζ j k = ζ i k` is
-`b + δη` there, for some `b` in the span of `s` and holomorphic `η i` on `W'' i`. No integrability
-or boundedness of `ζ` is assumed. -/
+/-- *Finiteness of holomorphic Čech $`H^1` of a chart cover* (Forster 14.9). Let
+$`\operatorname{closure}(W''(i)) \subseteq W'(i)`, $`\operatorname{closure}(W'(i)) \subseteq W(i)`,
+and $`\operatorname{closure}(W(i))` compact inside the coordinate disc $`U(i)`, with the $`W''(i)`
+covering {lean}`X`. Then finitely many square-integrable cocycles $`s` on {lean}`W'` span the
+holomorphic Čech $`1`-cocycles of the cover {lean}`W''` up to holomorphic coboundaries: every
+holomorphic $`\zeta` on the $`W'' i \sqcap W'' j` with
+$`\zeta i j + g i j \cdot \zeta j k = \zeta i k` is $`b + \delta\eta` there, for some $`b` in the
+span of $`s` and holomorphic $`\eta i` on $`W''(i)`. No integrability or boundedness of $`\zeta` is
+assumed.
+-/
 theorem exists_finset_forall_cocycle_eq_add_smul_sub
     (g : ι → ι → X → ℂ)
     (he : ∀ i, e i ∈ IsManifold.maximalAtlas 𝓘(ℂ) 1 X)
@@ -210,10 +223,11 @@ variable {X : Type} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(�
 
 omit [IsManifold 𝓘(ℂ) 1 X] in
 include hτa in
-/-- The frame coordinates of a native Čech one-cocycle of `𝒪(L)` on a family `W` inside the base
-sets of the frames, extended by zero off the overlaps, are holomorphic functions on the overlaps
-satisfying the twisted cocycle identity `ζ i j + g i j • ζ j k = ζ i k`, where `g i j` converts
-coordinates in the frame of `j` into the frame of `i`. -/
+/-- The frame coordinates of a native Čech one-cocycle of $`\mathcal{O}(L)` on a family {lean}`W`
+inside the base sets of the frames, extended by zero off the overlaps, are holomorphic functions on
+the overlaps satisfying the twisted cocycle identity
+$`\zeta i j + g i j \cdot \zeta j k = \zeta i k`, where $`g(i, j)` converts coordinates in the frame
+of $`j` into the frame of $`i`. -/
 private theorem exists_mdifferentiableOn_eq_of_mem_cocycles₁
     (hτ : ∀ i, (W i : Set X) ⊆ (τ i).baseSet)
     (z : Topology.CechOne.cocycles₁ (holomorphicSectionSheaf 𝓘(ℂ) F V).obj W) :
@@ -254,9 +268,10 @@ private theorem exists_mdifferentiableOn_eq_of_mem_cocycles₁
     linear_combination this + hjk
 
 include hτa in
-/-- Two native Čech one-cocycles of `𝒪(L)` on a family `W` inside the base sets of the frames
-have the same class when, at every point of every overlap, their frame coordinates differ by the
-twisted coboundary `g i j • η j - η i` of holomorphic functions `η i` on the members. -/
+/-- Two native Čech one-cocycles of $`\mathcal{O}(L)` on a family {lean}`W` inside the base sets of
+the frames have the same class when, at every point of every overlap, their frame coordinates differ
+by the twisted coboundary $`g i j \cdot \eta j - \eta i` of holomorphic functions $`\eta i` on the
+members. -/
 private theorem toHomology_eq_of_forall_coordinate_eq (hτ : ∀ i, (W i : Set X) ⊆ (τ i).baseSet)
     (z z' : Topology.CechOne.cocycles₁ (holomorphicSectionSheaf 𝓘(ℂ) F V).obj W)
     (η : ι → X → ℂ) (hη : ∀ i, MDifferentiableOn 𝓘(ℂ) 𝓘(ℂ) (η i) (W i))
@@ -295,12 +310,14 @@ private theorem toHomology_eq_of_forall_coordinate_eq (hτ : ∀ i, (W i : Set X
   ring
 
 include q hτa he in
-/-- **The Čech `H¹` of `𝒪(L)` on nested frame discs is finitely generated** (Forster 14.9). Let
-`τ i` be holomorphic trivializations of a line bundle with scalar model coordinates `q i`, and let
-`closure (W'' i) ⊆ W' i`, `closure (W' i) ⊆ W i`, and `closure (W i)` compact inside the coordinate
-disc `(e i).source ∩ e i ⁻¹' eball (c i) (R i)`, which lies in the base set of `τ i`, with the
-`W'' i` covering `X`. Then the degree one Čech cohomology of the sheaf of holomorphic sections on
-the cover `W''` is a finitely generated complex vector space. -/
+/-- *The Čech $`H^1` of $`\mathcal{O}(L)` on nested frame discs is finitely generated* (Forster
+14.9). Let $`\tau i` be holomorphic trivializations of a line bundle with scalar model coordinates
+$`q(i)`, and let $`\operatorname{closure}(W''(i)) \subseteq W'(i)`,
+$`\operatorname{closure}(W'(i)) \subseteq W(i)`, and $`\operatorname{closure}(W(i))` compact inside
+the coordinate disc $`\operatorname{source}(e(i)) \cap e(i)^{-1}(\operatorname{eball}(c(i), R(i)))`,
+which lies in the base set of $`\tau i`, with the $`W''(i)` covering {lean}`X`. Then the degree one
+Čech cohomology of the sheaf of holomorphic sections on the cover {lean}`W''` is a finitely
+generated complex vector space. -/
 theorem finite_homology_one_cechComplex_holomorphicSectionSheaf [T2Space X] [Finite ι]
     {c : ι → ℂ} {R : ι → ENNReal} (hR : ∀ i, eball (c i) (R i) ⊆ (e i).target)
     (hRτ : ∀ i, (e i).source ∩ e i ⁻¹' eball (c i) (R i) ⊆ (τ i).baseSet)

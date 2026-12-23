@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Bisector.Geometry
 import Mathlib.Geometry.Euclidean.Basic
 
+set_option doc.verso true
+
 /-!
 # Intersections of perpendicular bisectors
 
@@ -17,8 +19,8 @@ sharing a segment. No discreteness or group action is required for the geometric
 
 ## References
 
-* Alan Beardon, *The Geometry of Discrete Groups*, §9.4.
-* Svetlana Katok, *Fuchsian Groups*, §3.2.
+* Alan Beardon, _The Geometry of Discrete Groups_, §9.4.
+* Svetlana Katok, _Fuchsian Groups_, §3.2.
 -/
 
 public section

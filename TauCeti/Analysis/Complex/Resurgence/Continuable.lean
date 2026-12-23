@@ -18,17 +18,17 @@ A function $`\phi : \mathbb{C} \to \mathbb{C}` is $`\Omega`-continuable
 ({forward}`TauCeti.IsOmegaContinuable`), for a set $`\Omega \subseteq \mathbb{C}` of singular
 points, when it is holomorphic on a disc $`|\xi| < r` that meets $`\Omega` at most in $`0` and its
 germ continues analytically ({name}`TauCeti.ContinuesAlong`) along every continuous path
-$`c : [0, 1] \to \mathbb{C} \setminus \Omega` that starts in that disc. When $`\Omega` is closed and discrete, these are the
-germs of resurgence theory: the Borel transforms of $`\Omega`-resurgent series. The definition
-itself puts no condition on $`\Omega`; for a general $`\Omega`, an $`\Omega`-continuable germ may
-have a natural boundary contained in $`\Omega`.
+$`c : [0, 1] \to \mathbb{C} \setminus \Omega` that starts in that disc. When $`\Omega` is closed and
+discrete, these are the germs of resurgence theory: the Borel transforms of $`\Omega`-resurgent
+series. The definition itself puts no condition on $`\Omega`; for a general $`\Omega`, an
+$`\Omega`-continuable germ may have a natural boundary contained in $`\Omega`.
 
 Continuability depends only on the germ at $`0` ({forward}`TauCeti.isOmegaContinuable_congr`). If
 some disc about $`0` meets $`\Omega` at most in $`0`, then a function holomorphic on an open set
 containing $`\mathbb{C} \setminus \Omega` and $`0` is $`\Omega`-continuable
 ({forward}`TauCeti.IsOmegaContinuable.of_differentiableOn`); for instance $`1/(1 - \xi)` is
-{lean}`({1} : Set ℂ)`-continuable. Enlarging $`\Omega` keeps a germ continuable, provided the larger set still
-leaves a punctured disc about $`0` free ({forward}`TauCeti.IsOmegaContinuable.mono`).
+{lean}`({1} : Set ℂ)`-continuable. Enlarging $`\Omega` keeps a germ continuable, provided the larger
+set still leaves a punctured disc about $`0` free ({forward}`TauCeti.IsOmegaContinuable.mono`).
 
 ## Main definitions
 
@@ -37,8 +37,8 @@ leaves a punctured disc about $`0` free ({forward}`TauCeti.IsOmegaContinuable.mo
 ## Main results
 
 * {forward}`TauCeti.IsOmegaContinuable.of_differentiableOn`: if some disc about $`0` meets $`\Omega`
-  at most in $`0`, then a function holomorphic on an open set containing both $`\mathbb{C} \setminus \Omega` and $`0` is
-  $`\Omega`-continuable.
+  at most in $`0`, then a function holomorphic on an open set containing both
+  $`\mathbb{C} \setminus \Omega` and $`0` is $`\Omega`-continuable.
 * {forward}`TauCeti.isOmegaContinuable_congr`, {forward}`TauCeti.IsOmegaContinuable.congr`:
   invariance under equality near $`0`.
 * {forward}`TauCeti.IsOmegaContinuable.mono`: monotonicity in $`\Omega`.
@@ -57,8 +57,8 @@ open scoped Topology
 namespace TauCeti
 
 /-- {lean}`ϕ` is {lean}`Ω`-continuable: holomorphic on a disc about $`0` that meets {lean}`Ω` at
-most in $`0`, and continuable ({name}`TauCeti.ContinuesAlong`) along every path in $`\mathbb{C} \setminus \Omega` that
-starts in that disc (Delabaere, Definition 3.7). -/
+most in $`0`, and continuable ({name}`TauCeti.ContinuesAlong`) along every path in
+$`\mathbb{C} \setminus \Omega` that starts in that disc (Delabaere, Definition 3.7). -/
 def IsOmegaContinuable (Ω : Set ℂ) (ϕ : ℂ → ℂ) : Prop :=
   ∃ r > (0 : ℝ), Disjoint (Metric.ball (0 : ℂ) r) (Ω \ {0}) ∧
     DifferentiableOn ℂ ϕ (Metric.ball 0 r) ∧
@@ -76,9 +76,9 @@ namespace IsOmegaContinuable
 
 variable {Ω Ω' U : Set ℂ} {ϕ ψ : ℂ → ℂ}
 
-/-- A function holomorphic on an open set {lean}`U` that contains $`\mathbb{C} \setminus \Omega` and $`0` is
-{lean}`Ω`-continuable if some disc $`|\xi| < r` meets {lean}`Ω` at most in $`0`: along a path in
-$`\mathbb{C} \setminus \Omega \subseteq U` it continues as itself. -/
+/-- A function holomorphic on an open set {lean}`U` that contains $`\mathbb{C} \setminus \Omega` and
+$`0` is {lean}`Ω`-continuable if some disc $`|\xi| < r` meets {lean}`Ω` at most in $`0`: along a
+path in $`\mathbb{C} \setminus \Omega \subseteq U` it continues as itself. -/
 theorem of_differentiableOn {r : ℝ} (hU : IsOpen U) (hϕ : DifferentiableOn ℂ ϕ U)
     (hΩU : Ωᶜ ⊆ U) (h0 : (0 : ℂ) ∈ U) (hr : 0 < r)
     (hdisj : Disjoint (ball (0 : ℂ) r) (Ω \ {0})) : IsOmegaContinuable Ω ϕ := by

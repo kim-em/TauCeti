@@ -16,37 +16,41 @@ import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
 import TauCeti.Analysis.Analytic.TaylorSeries
 import TauCeti.Analysis.Calculus.Deriv.Polynomial
 import TauCeti.Analysis.Complex.Taylor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Taylor coefficients of infinite products of monomial factors
 
-Let `K` be a subring of `ℂ`, let `c n ∈ K` be bounded and let `n ≤ e n`. The infinite product
+Let $`K` be a subring of $`\mathbb{C}`, let $`c n \in K` be bounded and let $`n \le e n`. The
+infinite product
 
-  `P(x) = ∏_{n ≥ 0} (1 - c n * x ^ e n)`
+  $`P(x) = \prod_{n \ge 0} (1 - c(n) x^{e(n)})`
 
-converges locally uniformly on the open unit disc and is analytic there, and its Taylor
-coefficients at `0` lie in `K`. Indeed the partial products are polynomials with coefficients in
-`K`, they converge locally uniformly on the disc, and the coefficient of `xᵏ` of the partial
-products stops changing once the factors have degree greater than `k`. So this eventual
-coefficient is the Taylor coefficient of `P`
-(`TendstoLocallyUniformlyOn.taylorSeries_eq_of_eventually_coeff_eq`). No closedness of `K` and
-no inverses are needed: each Taylor coefficient of `P` is a coefficient of one partial product.
+converges locally uniformly on the open unit disc and is analytic there, and its Taylor coefficients
+at $`0` lie in $`K`. Indeed the partial products are polynomials with coefficients in $`K`, they
+converge locally uniformly on the disc, and the coefficient of $`x^k` of the partial products stops
+changing once the factors have degree greater than $`k`. So this eventual coefficient is the Taylor
+coefficient of $`P` ({name}`TendstoLocallyUniformlyOn.taylorSeries_eq_of_eventually_coeff_eq`). No
+closedness of $`K` and no inverses are needed: each Taylor coefficient of $`P` is a coefficient of
+one partial product.
 
-Products of this shape are the `q`-expansions of eta products and Siegel functions, with `c n`
-roots of unity; see `TauCeti/NumberTheory/ModularForms/QExpansion/Product.lean`.
+Products of this shape are the $`q`-expansions of eta products and Siegel functions, with $`c(n)`
+roots of unity; see {module -checked}`TauCeti.NumberTheory.ModularForms.QExpansion.Product`.
 
 ## Main results
 
-* `TauCeti.hasProdLocallyUniformlyOn_ball_one_sub_mul_pow`: the product converges locally
+* {forward}`TauCeti.hasProdLocallyUniformlyOn_ball_one_sub_mul_pow`: the product converges locally
   uniformly on the open unit disc.
-* `TauCeti.analyticOnNhd_tprod_one_sub_mul_pow`: `P` is analytic on that disc.
-* `TauCeti.analyticAt_tprod_one_sub_mul_pow`: `P` is analytic at `0`.
-* `TauCeti.iteratedDeriv_tprod_one_sub_mul_pow_div_factorial_eq_coeff_prod`: the Taylor
+* {forward}`TauCeti.analyticOnNhd_tprod_one_sub_mul_pow`: $`P` is analytic on that disc.
+* {forward}`TauCeti.analyticAt_tprod_one_sub_mul_pow`: $`P` is analytic at $`0`.
+* {forward}`TauCeti.iteratedDeriv_tprod_one_sub_mul_pow_div_factorial_eq_coeff_prod`: the Taylor
   coefficients equal the stabilized coefficients of the finite partial products.
-* `TauCeti.iteratedDeriv_tprod_one_sub_mul_pow_div_factorial_mem`: the Taylor coefficients of `P`
-  at `0` lie in `K`.
-* `TauCeti.map_iteratedDeriv_tprod_one_sub_mul_pow_div_factorial`: a field embedding acts on
-  these coefficients by acting on the coefficients of the factors, without continuity.
+* {forward}`TauCeti.iteratedDeriv_tprod_one_sub_mul_pow_div_factorial_mem`: the Taylor coefficients
+  of $`P` at $`0` lie in $`K`.
+* {forward}`TauCeti.map_iteratedDeriv_tprod_one_sub_mul_pow_div_factorial`: a field embedding acts
+  on these coefficients by acting on the coefficients of the factors, without continuity.
 -/
 
 public section
@@ -58,7 +62,7 @@ namespace TauCeti
 
 variable {K : Subring ℂ} {c : ℕ → ℂ} {e : ℕ → ℕ} {B : ℝ}
 
-/-- The partial products `∏_{i < M} (1 - c i * X ^ e i)` as polynomials over `K`. -/
+/-- The partial products $`\prod_{i < M} (1 - c(i) X^{e(i)})` as polynomials over {lean}`K`. -/
 private noncomputable def partialProd (hcK : ∀ n, c n ∈ K) (e : ℕ → ℕ) (M : ℕ) : K[X] :=
   ∏ i ∈ Finset.range M, (1 - C ⟨c i, hcK i⟩ * X ^ e i)
 
@@ -73,7 +77,7 @@ private theorem eval_map_partialProd (hcK : ∀ n, c n ∈ K) (M : ℕ) (x : ℂ
   rw [map_partialProd]
   simp [Polynomial.eval_prod]
 
-/-- Once the factors have degree greater than `k`, the coefficient of `Xᵏ` of the partial
+/-- Once the factors have degree greater than {lean}`k`, the coefficient of $`X^k` of the partial
 products stops changing. -/
 private theorem coeff_partialProd_eq (hcK : ∀ n, c n ∈ K) (he : ∀ n, n ≤ e n) {k M : ℕ}
     (hkM : k + 1 ≤ M) :
@@ -85,9 +89,10 @@ private theorem coeff_partialProd_eq (hcK : ∀ n, c n ∈ K) (he : ∀ n, n ≤
     rw [← ih]
     simp [partialProd, Finset.prod_range_succ, mul_sub, ← mul_assoc, coeff_mul_X_pow', hlt]
 
-/-- **The product `∏ (1 - c n * x ^ e n)` converges locally uniformly on the open unit disc**
-when `c` is bounded and `n ≤ e n`. Compare `TauCeti.hasProdLocallyUniformlyOn_one_sub_mul_pow`
-for the `q`-Pochhammer products `∏ (1 - a * q ^ n)`. -/
+/-- *The product {lean}`fun x : ℂ ↦ ∏' n, (1 - c n * x ^ e n)` converges locally uniformly on the
+open unit disc* when {lean}`c` is bounded and $`n \le e n`. Compare
+{name (scope := "TauCeti.Analysis.SpecialFunctions.QPochhammer")}`TauCeti.hasProdLocallyUniformlyOn_one_sub_mul_pow`
+for the $`q`-Pochhammer products $`\prod_n (1 - a q^n)`. -/
 theorem hasProdLocallyUniformlyOn_ball_one_sub_mul_pow (hc : ∀ n, ‖c n‖ ≤ B)
     (he : ∀ n, n ≤ e n) :
     HasProdLocallyUniformlyOn (fun n x ↦ 1 - c n * x ^ e n)
@@ -110,16 +115,16 @@ private theorem tendstoLocallyUniformlyOn_eval_partialProd (hcK : ∀ n, c n ∈
   simpa only [eval_map_partialProd] using
     (hasProdLocallyUniformlyOn_ball_one_sub_mul_pow hc he).tendstoLocallyUniformlyOn_finsetRange
 
-/-- **The product `∏ (1 - c n * x ^ e n)` is analytic on the open unit disc** when `c` is bounded
-and `n ≤ e n`. -/
+/-- *The product {lean}`fun x : ℂ ↦ ∏' n, (1 - c n * x ^ e n)` is analytic on the open unit disc*
+when {lean}`c` is bounded and $`n \le e n`. -/
 theorem analyticOnNhd_tprod_one_sub_mul_pow (hc : ∀ n, ‖c n‖ ≤ B) (he : ∀ n, n ≤ e n) :
     AnalyticOnNhd ℂ (fun x ↦ ∏' n, (1 - c n * x ^ e n)) (Metric.ball 0 1) :=
   (hasProdLocallyUniformlyOn_ball_one_sub_mul_pow hc he).tendstoLocallyUniformlyOn_finsetRange
     |>.differentiableOn (Eventually.of_forall fun _ ↦ by fun_prop) Metric.isOpen_ball
     |>.analyticOnNhd Metric.isOpen_ball
 
-/-- **The product `∏ (1 - c n * x ^ e n)` is analytic at `0`** when `c` is bounded and
-`n ≤ e n`. -/
+/-- *The product {lean}`fun x : ℂ ↦ ∏' n, (1 - c n * x ^ e n)` is analytic at $`0`* when {lean}`c`
+is bounded and $`n \le e n`. -/
 theorem analyticAt_tprod_one_sub_mul_pow (hc : ∀ n, ‖c n‖ ≤ B) (he : ∀ n, n ≤ e n) :
     AnalyticAt ℂ (fun x ↦ ∏' n, (1 - c n * x ^ e n)) 0 :=
   analyticOnNhd_tprod_one_sub_mul_pow hc he 0 (Metric.mem_ball_self (by norm_num))
@@ -143,9 +148,9 @@ private theorem iteratedDeriv_tprod_div_factorial_eq_partialProd (hcK : ∀ n, c
   rw [← (analyticAt_tprod_one_sub_mul_pow hc he).coeff_taylorSeries_eq_iteratedDeriv_div, hT,
     PowerSeries.coeff_mk]
 
-/-- The `k`-th Taylor coefficient of `∏ (1 - c n * x ^ e n)` at zero is the coefficient of
-`Xᵏ` in the finite product over `n ≤ k`. In particular it is algebraic in these finitely many
-values of `c`, even when a coefficient map is not continuous. -/
+/-- The {lean}`k`-th Taylor coefficient of {lean}`fun x : ℂ ↦ ∏' n, (1 - c n * x ^ e n)` at zero is
+the coefficient of $`X^k` in the finite product over $`n \le k`. In particular it is algebraic in
+these finitely many values of {lean}`c`, even when a coefficient map is not continuous. -/
 theorem iteratedDeriv_tprod_one_sub_mul_pow_div_factorial_eq_coeff_prod
     (hc : ∀ n, ‖c n‖ ≤ B) (he : ∀ n, n ≤ e n) (k : ℕ) :
     iteratedDeriv k (fun x ↦ ∏' n, (1 - c n * x ^ e n)) 0 / k ! =
@@ -154,9 +159,9 @@ theorem iteratedDeriv_tprod_one_sub_mul_pow_div_factorial_eq_coeff_prod
     (fun _ ↦ Subring.mem_top _) hc he, ← Subring.coe_subtype (⊤ : Subring ℂ),
     ← coeff_map, map_partialProd]
 
-/-- **The Taylor coefficients of `∏ (1 - c n * x ^ e n)` at `0` lie in `K`** when every `c n`
-lies in the subring `K` of `ℂ`, `c` is bounded and `n ≤ e n`. The `k`-th coefficient is that of
-the partial product over `n ≤ k`. -/
+/-- *The Taylor coefficients of {lean}`fun x : ℂ ↦ ∏' n, (1 - c n * x ^ e n)` at $`0` lie in
+{lean}`K`* when every $`c(n)` lies in the subring {lean}`K` of $`\mathbb{C}`, {lean}`c` is bounded
+and $`n \le e n`. The {lean}`k`-th coefficient is that of the partial product over $`n \le k`. -/
 theorem iteratedDeriv_tprod_one_sub_mul_pow_div_factorial_mem (hcK : ∀ n, c n ∈ K)
     (hc : ∀ n, ‖c n‖ ≤ B) (he : ∀ n, n ≤ e n) (k : ℕ) :
     iteratedDeriv k (fun x ↦ ∏' n, (1 - c n * x ^ e n)) 0 / k ! ∈ K := by

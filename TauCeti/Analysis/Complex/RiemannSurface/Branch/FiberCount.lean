@@ -6,17 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Complex.RiemannSurface.Branch.Values
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting the points removed above branch values
 
-For a finite holomorphic map `f` from a compact Riemann surface to a connected
-Riemann surface, the preimage of a finite set `S` has `degree f * S.ncard` points counted
-with multiplicity. Its ordinary cardinality is smaller by the sum of `e_x - 1` over that
-preimage, where `e_x` is the local multiplicity. If `S` contains all branch values, this
-sum is the entire ramification degree:
+For a finite holomorphic map $`f` from a compact Riemann surface to a connected Riemann surface, the
+preimage of a finite set $`S` has $`\operatorname{degree}(f) \cdot |S|` points counted with
+multiplicity. Its ordinary cardinality is smaller by the sum of $`e_x - 1` over that preimage, where
+$`e_x` is the local multiplicity. If $`S` contains all branch values, this sum is the entire
+ramification degree:
 
-`(f ⁻¹' S).ncard + ramificationDegree f = degree f * S.ncard`.
+$`|f^{-1}(S)| + \operatorname{ramificationDegree}(f) = \operatorname{degree}(f) \cdot |S|`.
 
 In particular this counts the points deleted in the source when the branch values are
 deleted from the target. Together with the covering over the complement of the branch
@@ -26,16 +29,16 @@ when choosing a topological decomposition.
 
 ## Main results
 
-* `FiniteHolomorphicMap.ncard_preimage_add_ramificationDegree`: the count over a finite set
-  containing every branch value.
-* `FiniteHolomorphicMap.ncard_preimage_branchValues_add_ramificationDegree`: the count over
-  the branch values themselves.
+* {forward (full := TauCeti.RiemannSurface.FiniteHolomorphicMap.ncard_preimage_add_ramificationDegree)}`FiniteHolomorphicMap.ncard_preimage_add_ramificationDegree`:
+  the count over a finite set containing every branch value.
+* {forward (full := TauCeti.RiemannSurface.FiniteHolomorphicMap.ncard_preimage_branchValues_add_ramificationDegree)}`FiniteHolomorphicMap.ncard_preimage_branchValues_add_ramificationDegree`:
+  the count over the branch values themselves.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81,
   Springer, 1981, §17 (the topological proof of the Riemann–Hurwitz formula).
-* Rick Miranda, *Algebraic Curves and Riemann Surfaces*, Graduate Studies in Mathematics 5,
+* Rick Miranda, _Algebraic Curves and Riemann Surfaces_, Graduate Studies in Mathematics 5,
   American Mathematical Society, 1995, Chapter II §4.
 -/
 

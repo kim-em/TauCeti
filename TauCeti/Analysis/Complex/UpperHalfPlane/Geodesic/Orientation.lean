@@ -8,33 +8,46 @@ module
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.InteriorAngle
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Semicircle
 public import TauCeti.Geometry.Euclidean.Angle.Oriented.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The oriented angle between two geodesics and the side of a line
 
-`UpperHalfPlane.orientedAngle A B C` is the oriented angle at `A` from the geodesic towards `B`
-to the geodesic towards `C`, the oriented angle (`Orientation.oangle` for the standard
-orientation of `ℂ`) between the two velocities at `A`. Its absolute value is the unoriented
-`UpperHalfPlane.interiorAngle A B C` (`UpperHalfPlane.interiorAngle_eq_abs_toReal_orientedAngle`),
-it is invariant under `PSL(2, ℝ)` when `A ≠ B` and `A ≠ C` (`orientedAngle_smul`), and it is
-additive (`UpperHalfPlane.orientedAngle_add`). For a transformation fixing `A`, its angle of
-rotation is the argument of its derivative (`orientedAngle_smul_right_of_smul_eq_self`), and
-every angle is attained by points arbitrarily close to `A` (`frequently_orientedAngle_eq`). For
-`A ≠ C`, its sign is the side of the line through `A` and `B` on which `C` lies: `+1` on the left,
-`-1` on the right, `0` on the line
-(`orientedAngle_sign_eq_one_iff` and companions); in particular the angles of a nondegenerate
-triangle lie strictly between `0` and `π` (`interiorAngle_pos`, `interiorAngle_lt_pi`). The same
-sign reads off the closed half-planes via `mem_closure_leftHalfPlane_geodesicBetween_iff` and
-`mem_closure_rightHalfPlane_geodesicBetween_iff`.
+{forward_lean}`UpperHalfPlane.orientedAngle A B C` is the oriented angle at $`A` from the geodesic
+towards $`B` to the geodesic towards $`C`, the oriented angle ({name}`Orientation.oangle` for the
+standard orientation of $`\mathbb{C}`) between the two velocities at $`A`. Its absolute value is the
+unoriented {forward_lean}`UpperHalfPlane.interiorAngle A B C`
+({forward}`UpperHalfPlane.interiorAngle_eq_abs_toReal_orientedAngle`), it is invariant under
+$`\operatorname{PSL}(2, \mathbb{R})` when $`A \ne B` and $`A \ne C`
+({forward (full := TauCeti.UpperHalfPlane.orientedAngle_smul)}`orientedAngle_smul`), and it is
+additive ({forward}`UpperHalfPlane.orientedAngle_add`). For a transformation fixing $`A`, its angle
+of rotation is the argument of its derivative
+({forward (full := TauCeti.UpperHalfPlane.orientedAngle_smul_right_of_smul_eq_self)}`orientedAngle_smul_right_of_smul_eq_self`),
+and every angle is attained by points arbitrarily close to $`A`
+({forward (full := TauCeti.UpperHalfPlane.frequently_orientedAngle_eq)}`frequently_orientedAngle_eq`).
+For $`A \ne C`, its sign is the side of the line through $`A` and $`B` on which $`C` lies: $`+1` on
+the left, $`-1` on the right, $`0` on the line
+({forward (full := TauCeti.UpperHalfPlane.orientedAngle_sign_eq_one_iff)}`orientedAngle_sign_eq_one_iff`
+and companions); in particular the angles of a nondegenerate triangle lie strictly between $`0` and
+$`\pi` ({forward (full := TauCeti.UpperHalfPlane.interiorAngle_pos)}`interiorAngle_pos`,
+{forward (full := TauCeti.UpperHalfPlane.interiorAngle_lt_pi)}`interiorAngle_lt_pi`). The same sign
+reads off the closed half-planes via
+{forward (full := TauCeti.UpperHalfPlane.mem_closure_leftHalfPlane_geodesicBetween_iff)}`mem_closure_leftHalfPlane_geodesicBetween_iff`
+and
+{forward (full := TauCeti.UpperHalfPlane.mem_closure_rightHalfPlane_geodesicBetween_iff)}`mem_closure_rightHalfPlane_geodesicBetween_iff`.
 Three consequences used for polygons: orientation is cyclically invariant
-(`mem_leftHalfPlane_geodesicBetween_of_mem_leftHalfPlane`: if `C` is left of `A → B` then `A` is
-left of `B → C`, and `notMem_leftHalfPlane_geodesicBetween_of_mem_leftHalfPlane`: two points are
-not each left of the geodesic from a third towards the other), unoriented angles add when the
-middle geodesic lies between the outer two (`interiorAngle_add`), and the angular order of two
-points on the left of `A → B` is read off the side of the geodesic through the first
-(`toReal_orientedAngle_lt_iff`).
+({forward (full := TauCeti.UpperHalfPlane.mem_leftHalfPlane_geodesicBetween_of_mem_leftHalfPlane)}`mem_leftHalfPlane_geodesicBetween_of_mem_leftHalfPlane`:
+if $`C` is left of $`A \to B` then $`A` is left of $`B \to C`, and
+{forward (full := TauCeti.UpperHalfPlane.notMem_leftHalfPlane_geodesicBetween_of_mem_leftHalfPlane)}`notMem_leftHalfPlane_geodesicBetween_of_mem_leftHalfPlane`:
+two points are not each left of the geodesic from a third towards the other), unoriented angles add
+when the middle geodesic lies between the outer two
+({forward (full := TauCeti.UpperHalfPlane.interiorAngle_add)}`interiorAngle_add`), and the angular
+order of two points on the left of $`A \to B` is read off the side of the geodesic through the first
+({forward (full := TauCeti.UpperHalfPlane.toReal_orientedAngle_lt_iff)}`toReal_orientedAngle_lt_iff`).
 
-Source: Katok, *Fuchsian groups, geodesic flows…*, Clay Math. Proc. 10 (2010), Corollary 5.2
+Source: Katok, _Fuchsian groups, geodesic flows…_, Clay Math. Proc. 10 (2010), Corollary 5.2
 p. 18 (Möbius transformations preserve angles and orientation). The sign–side correspondence and
 the cyclic invariance are not stated in the sources.
 -/
@@ -52,14 +65,15 @@ open TauCeti.UpperHalfPlane
 
 attribute [local instance] Complex.finrank_real_complex_fact
 
-/-! ### The oriented angle -/
+/-! ## The oriented angle -/
 
-/-- The oriented angle at `A` from the geodesic towards `B` to the geodesic towards `C`. -/
+/-- The oriented angle at {lean}`A` from the geodesic towards {lean}`B` to the geodesic towards
+{lean}`C`. -/
 def orientedAngle (A B C : ℍ) : Real.Angle :=
   Complex.orientation.oangle (velocity (geodesicBetween A B) 0) (velocity (geodesicBetween A C) 0)
 
 -- The body of `orientedAngle` is not `@[expose]`d, so downstream modules rewrite with this.
-/-- `orientedAngle` is the oriented angle between the velocities at parameter `0`. -/
+/-- {name}`orientedAngle` is the oriented angle between the velocities at parameter $`0`. -/
 theorem orientedAngle_def (A B C : ℍ) :
     orientedAngle A B C = Complex.orientation.oangle (velocity (geodesicBetween A B) 0)
       (velocity (geodesicBetween A C) 0) := by
@@ -75,7 +89,7 @@ theorem interiorAngle_eq_abs_toReal_orientedAngle (A B C : ℍ) :
 theorem orientedAngle_rev (A B C : ℍ) : orientedAngle A C B = -orientedAngle A B C :=
   Complex.orientation.oangle_rev _ _
 
-/-- The oriented angle of a geodesic with itself is `0`. -/
+/-- The oriented angle of a geodesic with itself is $`0`. -/
 @[simp]
 theorem orientedAngle_self (A B : ℍ) : orientedAngle A B B = 0 :=
   Complex.orientation.oangle_self _
@@ -86,21 +100,22 @@ theorem orientedAngle_add (A B C D : ℍ) :
   Complex.orientation.oangle_add (velocity_ne_zero _ _) (velocity_ne_zero _ _)
     (velocity_ne_zero _ _)
 
-/-! ### The normal form: the geodesic from `A` to `B` as the imaginary axis -/
+/-! ### The normal form: the geodesic from $`A` to $`B` as the imaginary axis -/
 
-/-- The inverse of the geodesic line from `A` to `B` moves `A` to `I`. -/
+/-- The inverse of the geodesic line from {lean}`A` to {lean}`B` moves {lean}`A` to $`I`. -/
 theorem inv_geodesicBetween_smul_left (A B : ℍ) :
     (geodesicBetween A B)⁻¹ • A = UpperHalfPlane.I := by
   rw [inv_smul_eq_iff, ← geodesicLine_zero, geodesicLine_geodesicBetween_zero]
 
-/-- The inverse of the geodesic line from `A` to `B` moves `B` up the imaginary axis, to the
-point at distance `dist A B` from `I`. -/
+/-- The inverse of the geodesic line from {lean}`A` to {lean}`B` moves {lean}`B` up the imaginary
+axis, to the point at distance {lean}`dist A B` from $`I`. -/
 theorem inv_geodesicBetween_smul_right (A B : ℍ) :
     (geodesicBetween A B)⁻¹ • B = geodesicLine 1 (dist A B) := by
   rw [inv_smul_eq_iff, smul_geodesicLine, mul_one, geodesicLine_geodesicBetween_dist]
 
-/-- The geodesic line from `A` to `B` is also the line from `A` to some point `B' ≠ A` on it;
-this lets results assuming `A ≠ B` apply to `geodesicBetween A A` as well. -/
+/-- The geodesic line from {lean}`A` to {lean}`B` is also the line from {lean}`A` to some point
+$`B' \ne A` on it; this lets results assuming $`A \ne B` apply to {lean}`geodesicBetween A A` as
+well. -/
 theorem exists_ne_and_geodesicBetween_eq (A B : ℍ) :
     ∃ B' : ℍ, A ≠ B' ∧ geodesicBetween A B' = geodesicBetween A B := by
   have hne : A ≠ geodesicLine (geodesicBetween A B) 1 := fun h ↦
@@ -120,8 +135,8 @@ attribute [local instance] Complex.finrank_real_complex_fact
 
 /-! ### Invariance of the oriented angle -/
 
-/-- **Möbius transformations preserve oriented angles** at `A`, for `A ≠ B` and `A ≠ C`.
-Source: Katok, *Fuchsian groups, geodesic flows…* (Clay Math. Proc. 10), Corollary 5.2 p. 18. -/
+/-- *Möbius transformations preserve oriented angles* at {lean}`A`, for $`A \ne B` and $`A \ne C`.
+Source: Katok, _Fuchsian groups, geodesic flows…_ (Clay Math. Proc. 10), Corollary 5.2 p. 18. -/
 theorem orientedAngle_smul (h : PSL(2, ℝ)) {A B C : ℍ} (hAB : A ≠ B) (hAC : A ≠ C) :
     orientedAngle (h • A) (h • B) (h • C) = orientedAngle A B C := by
   rw [orientedAngle_def, orientedAngle_def, geodesicBetween_smul h hAB,
@@ -132,8 +147,8 @@ theorem orientedAngle_smul (h : PSL(2, ℝ)) {A B C : ℍ} (hAB : A ≠ B) (hAC 
 
 /-! ### The normal form: rotations of the imaginary axis -/
 
-/-- A transformation fixing `A` turns every geodesic from `A` through the argument of its
-derivative at `A`. The angle is read counterclockwise, in `Real.Angle`. -/
+/-- A transformation fixing {lean}`A` turns every geodesic from {lean}`A` through the argument of
+its derivative at {lean}`A`. The angle is read counterclockwise, in {name}`Real.Angle`. -/
 theorem orientedAngle_smul_right_of_smul_eq_self {q : PSL(2, ℝ)} {A B : ℍ}
     (hA : q • A = A) (hAB : A ≠ B) :
     orientedAngle A B (q • B) = (smulDeriv q A).arg := by
@@ -145,8 +160,8 @@ theorem orientedAngle_smul_right_of_smul_eq_self {q : PSL(2, ℝ)} {A B : ℍ}
     (velocity_ne_zero _ _) (mul_ne_zero (smulDeriv_ne_zero q A) (velocity_ne_zero _ _))]
   simp [Complex.arg_mul_coe_angle (smulDeriv_ne_zero q A) (velocity_ne_zero _ _)]
 
-/-- The geodesic line from `I` to a point at positive parameter on the imaginary axis rotated by
-`θ` is that rotated axis (compare `geodesicBetween_I_geodesicLine_one`). -/
+/-- The geodesic line from $`I` to a point at positive parameter on the imaginary axis rotated by
+{lean}`θ` is that rotated axis (compare {name}`geodesicBetween_I_geodesicLine_one`). -/
 theorem geodesicBetween_I_geodesicLine_rotation {t : ℝ} (ht : 0 < t) (θ : ℝ) :
     geodesicBetween UpperHalfPlane.I (geodesicLine (↑(rotation θ)) t) = ↑(rotation θ) := by
   have h0 : geodesicLine (↑(rotation θ)) 0 = UpperHalfPlane.I := by
@@ -156,9 +171,9 @@ theorem geodesicBetween_I_geodesicLine_rotation {t : ℝ} (ht : 0 < t) (θ : ℝ
   · exact geodesicLine_injective _ (h0.trans h)
   · rw [← h0, dist_geodesicLine, zero_sub, abs_neg, abs_of_pos ht]
 
-/-- The oriented angle at `I` from the geodesic towards the point `geodesicLine 1 d` of the
-imaginary axis to the geodesic towards the point `geodesicLine (rotation θ) t` of its rotation by
-`θ` is `2θ`, for `0 < d` and `0 < t`. -/
+/-- The oriented angle at $`I` from the geodesic towards the point {lean}`geodesicLine 1 d` of the
+imaginary axis to the geodesic towards the point {lean}`geodesicLine (rotation θ) t` of its rotation
+by {lean}`θ` is $`2\theta`, for $`0 < d` and $`0 < t`. -/
 theorem orientedAngle_I_geodesicLine_one_rotation {d t : ℝ} (hd : 0 < d) (ht : 0 < t) (θ : ℝ) :
     orientedAngle UpperHalfPlane.I (geodesicLine 1 d) (geodesicLine (↑(rotation θ)) t) =
       ((2 * θ : ℝ) : Real.Angle) := by
@@ -170,9 +185,9 @@ theorem orientedAngle_I_geodesicLine_one_rotation {d t : ℝ} (hd : 0 < d) (ht :
     ← Complex.ofReal_cos, ← Complex.ofReal_sin, ← Real.Angle.cos_coe, ← Real.Angle.sin_coe,
     Complex.arg_cos_add_sin_mul_I_coe_angle]
 
-/-- **Every direction at `A` is realized arbitrarily close to `A`.** For every oriented angle `φ`,
-there are points `C ≠ A` arbitrarily close to `A` whose oriented angle at `A`, measured from the
-geodesic towards `B`, is `φ`. -/
+/-- *Every direction at {lean}`A` is realized arbitrarily close to {lean}`A`.* For every oriented
+angle {lean}`φ`, there are points $`C \ne A` arbitrarily close to {lean}`A` whose oriented angle at
+{lean}`A`, measured from the geodesic towards {lean}`B`, is {lean}`φ`. -/
 theorem frequently_orientedAngle_eq (A B : ℍ) (φ : Real.Angle) :
     ∃ᶠ C in 𝓝[≠] A, orientedAngle A B C = φ := by
   refine Filter.frequently_iff.2 fun {U} hU ↦ ?_
@@ -207,8 +222,8 @@ theorem frequently_orientedAngle_eq (A B : ℍ) (φ : Real.Angle) :
 
 /-! ### The sign of the oriented angle is the side of the line -/
 
-/-- In the normal form `A = I`, `B` up the imaginary axis and `C` on the axis rotated by `θ`,
-the sign of the oriented angle is the sign of `-C.re`. -/
+/-- In the normal form $`A = I`, $`B` up the imaginary axis and $`C` on the axis rotated by
+{lean}`θ`, the sign of the oriented angle is the sign of $`-\operatorname{Re}(C)`. -/
 private theorem sign_orientedAngle_I_geodesicLine_one_rotation {d t : ℝ} (hd : 0 < d)
     (ht : 0 < t) (θ : ℝ) :
     (orientedAngle UpperHalfPlane.I (geodesicLine 1 d) (geodesicLine (↑(rotation θ)) t)).sign =
@@ -219,8 +234,8 @@ private theorem sign_orientedAngle_I_geodesicLine_one_rotation {d t : ℝ} (hd :
     sign_re_rotation_smul_mk_of_one_lt θ (Real.exp_pos t) (Real.one_lt_exp_iff.2 ht), neg_neg,
     sign_mul, sign_pos two_pos, one_mul]
 
-/-- The sign of the oriented angle is the sign of `-C.re` once the geodesic from `A` to `B` is
-moved onto the upward imaginary axis. -/
+/-- The sign of the oriented angle is the sign of {lean}`-C.re` once the geodesic from {lean}`A` to
+{lean}`B` is moved onto the upward imaginary axis. -/
 private theorem sign_orientedAngle_eq {A B C : ℍ} (hAC : A ≠ C) :
     (orientedAngle A B C).sign = SignType.sign (-((geodesicBetween A B)⁻¹ • C : ℍ).re) := by
   -- replace `B` by a point `B' ≠ A` of the same line
@@ -235,52 +250,52 @@ private theorem sign_orientedAngle_eq {A B C : ℍ} (hAC : A ≠ C) :
     ← geodesicLine_geodesicBetween_dist UpperHalfPlane.I ((geodesicBetween A B)⁻¹ • C), hθ,
     sign_orientedAngle_I_geodesicLine_one_rotation (dist_pos.2 hAB) (dist_pos.2 hIC) θ]
 
-/-- For `A ≠ C`, the sign of the oriented angle is `+1` exactly when `C` lies to the left of the
-geodesic from `A` to `B`. -/
+/-- For $`A \ne C`, the sign of the oriented angle is $`+1` exactly when {lean}`C` lies to the left
+of the geodesic from {lean}`A` to {lean}`B`. -/
 theorem orientedAngle_sign_eq_one_iff {A B C : ℍ} (hAC : A ≠ C) :
     (orientedAngle A B C).sign = 1 ↔ C ∈ leftHalfPlane (geodesicBetween A B) := by
   rw [sign_orientedAngle_eq hAC, sign_eq_one_iff, mem_leftHalfPlane_iff, neg_pos]
 
-/-- For `A ≠ C`, the sign of the oriented angle is `-1` exactly when `C` lies to the right of the
-geodesic from `A` to `B`. -/
+/-- For $`A \ne C`, the sign of the oriented angle is $`-1` exactly when {lean}`C` lies to the right
+of the geodesic from {lean}`A` to {lean}`B`. -/
 theorem orientedAngle_sign_eq_neg_one_iff {A B C : ℍ} (hAC : A ≠ C) :
     (orientedAngle A B C).sign = -1 ↔ C ∈ rightHalfPlane (geodesicBetween A B) := by
   rw [sign_orientedAngle_eq hAC, sign_eq_neg_one_iff, mem_rightHalfPlane_iff, neg_lt_zero]
 
-/-- For `A ≠ C`, the sign of the oriented angle is `0` exactly when `C` lies on the geodesic
-through `A` and `B`. -/
+/-- For $`A \ne C`, the sign of the oriented angle is $`0` exactly when {lean}`C` lies on the
+geodesic through {lean}`A` and {lean}`B`. -/
 theorem orientedAngle_sign_eq_zero_iff {A B C : ℍ} (hAC : A ≠ C) :
     (orientedAngle A B C).sign = 0 ↔ C ∈ Set.range (geodesicLine (geodesicBetween A B)) := by
   rw [sign_orientedAngle_eq hAC, sign_eq_zero_iff, mem_range_geodesicLine_iff, neg_eq_zero]
 
-/-- For `A ≠ C`, `C` lies in the closed left half-plane of the geodesic from `A` to `B` exactly
-when the oriented angle is not negative. -/
+/-- For $`A \ne C`, {lean}`C` lies in the closed left half-plane of the geodesic from {lean}`A` to
+{lean}`B` exactly when the oriented angle is not negative. -/
 theorem mem_closure_leftHalfPlane_geodesicBetween_iff {A B C : ℍ} (hAC : A ≠ C) :
     C ∈ closure (leftHalfPlane (geodesicBetween A B)) ↔ (orientedAngle A B C).sign ≠ -1 := by
   rw [mem_closure_leftHalfPlane_iff, Ne, orientedAngle_sign_eq_neg_one_iff hAC,
     mem_rightHalfPlane_iff, not_lt]
 
-/-- For `A ≠ C`, `C` lies in the closed right half-plane of the geodesic from `A` to `B` exactly
-when the oriented angle is not positive. -/
+/-- For $`A \ne C`, {lean}`C` lies in the closed right half-plane of the geodesic from {lean}`A` to
+{lean}`B` exactly when the oriented angle is not positive. -/
 theorem mem_closure_rightHalfPlane_geodesicBetween_iff {A B C : ℍ} (hAC : A ≠ C) :
     C ∈ closure (rightHalfPlane (geodesicBetween A B)) ↔ (orientedAngle A B C).sign ≠ 1 := by
   rw [mem_closure_rightHalfPlane_iff, Ne, orientedAngle_sign_eq_one_iff hAC,
     mem_leftHalfPlane_iff, not_lt]
 
-/-- The oriented angle of a nondegenerate triangle is neither `0` nor `π`. -/
+/-- The oriented angle of a nondegenerate triangle is neither $`0` nor $`\pi`. -/
 private theorem orientedAngle_ne_zero_and_ne_pi {A B C : ℍ}
     (hC : C ∉ Set.range (geodesicLine (geodesicBetween A B))) :
     orientedAngle A B C ≠ 0 ∧ orientedAngle A B C ≠ π := by
   have hAC : A ≠ C := ne_of_mem_of_not_mem (mem_range_geodesicLine_geodesicBetween_left A B) hC
   rwa [← orientedAngle_sign_eq_zero_iff hAC, Real.Angle.sign_eq_zero_iff, not_or] at hC
 
-/-- The angle at `A` of a nondegenerate triangle is strictly positive. -/
+/-- The angle at {lean}`A` of a nondegenerate triangle is strictly positive. -/
 theorem interiorAngle_pos {A B C : ℍ}
     (hC : C ∉ Set.range (geodesicLine (geodesicBetween A B))) : 0 < interiorAngle A B C := by
   rw [interiorAngle_eq_abs_toReal_orientedAngle, abs_pos, Ne, Real.Angle.toReal_eq_zero_iff]
   exact (orientedAngle_ne_zero_and_ne_pi hC).1
 
-/-- The angle at `A` of a nondegenerate triangle is strictly less than `π`. -/
+/-- The angle at {lean}`A` of a nondegenerate triangle is strictly less than $`\pi`. -/
 theorem interiorAngle_lt_pi {A B C : ℍ}
     (hC : C ∉ Set.range (geodesicLine (geodesicBetween A B))) : interiorAngle A B C < π := by
   rw [interiorAngle_eq_abs_toReal_orientedAngle, abs_lt]
@@ -319,8 +334,9 @@ theorem notMem_range_geodesicLine_of_mem_leftHalfPlane {g : PSL(2, ℝ)} {z : �
     (hz : z ∈ leftHalfPlane g) : z ∉ Set.range (geodesicLine g) :=
   Set.disjoint_left.1 (disjoint_leftHalfPlane_range_geodesicLine g) hz
 
-/-- **Orientation is cyclically invariant**: for `A ≠ B`, if `C` lies to the left of the geodesic
-from `A` to `B`, then `A` lies to the left of the geodesic from `B` to `C`. -/
+/-- *Orientation is cyclically invariant*: for $`A \ne B`, if {lean}`C` lies to the left of the
+geodesic from {lean}`A` to {lean}`B`, then {lean}`A` lies to the left of the geodesic from {lean}`B`
+to {lean}`C`. -/
 theorem mem_leftHalfPlane_geodesicBetween_of_mem_leftHalfPlane {A B C : ℍ} (hAB : A ≠ B)
     (h : C ∈ leftHalfPlane (geodesicBetween A B)) :
     A ∈ leftHalfPlane (geodesicBetween B C) := by
@@ -341,8 +357,9 @@ theorem mem_leftHalfPlane_geodesicBetween_of_mem_leftHalfPlane {A B C : ℍ} (hA
     Complex.ofReal_re, Complex.ofReal_im]
   nlinarith
 
-/-- **Orientation is cyclically invariant**: for `A ≠ B`, if `C` lies to the right of the geodesic
-from `A` to `B`, then `A` lies to the right of the geodesic from `B` to `C`. -/
+/-- *Orientation is cyclically invariant*: for $`A \ne B`, if {lean}`C` lies to the right of the
+geodesic from {lean}`A` to {lean}`B`, then {lean}`A` lies to the right of the geodesic from
+{lean}`B` to {lean}`C`. -/
 theorem mem_rightHalfPlane_geodesicBetween_of_mem_rightHalfPlane {A B C : ℍ} (hAB : A ≠ B)
     (h : C ∈ rightHalfPlane (geodesicBetween A B)) :
     A ∈ rightHalfPlane (geodesicBetween B C) := by
@@ -355,8 +372,8 @@ theorem mem_rightHalfPlane_geodesicBetween_of_mem_rightHalfPlane {A B C : ℍ} (
   rw [← leftHalfPlane_geodesicBetween_swap hCB.symm]
   exact mem_leftHalfPlane_geodesicBetween_of_mem_leftHalfPlane hAC hB
 
-/-- Two points `x` and `y` cannot each lie to the left of the geodesic from a third point `v`
-towards the other. -/
+/-- Two points {lean}`x` and {lean}`y` cannot each lie to the left of the geodesic from a third
+point {lean}`v` towards the other. -/
 theorem notMem_leftHalfPlane_geodesicBetween_of_mem_leftHalfPlane {v x y : ℍ}
     (hy : y ∈ leftHalfPlane (geodesicBetween v x)) :
     x ∉ leftHalfPlane (geodesicBetween v y) := fun hx ↦ by
@@ -368,8 +385,8 @@ theorem notMem_leftHalfPlane_geodesicBetween_of_mem_leftHalfPlane {v x y : ℍ}
   rw [orientedAngle_rev, Real.Angle.sign_neg, (orientedAngle_sign_eq_one_iff hvy).2 hy] at h
   exact absurd h (by decide)
 
-/-- Two points `x` and `y` cannot each lie to the right of the geodesic from a third point `v`
-towards the other. -/
+/-- Two points {lean}`x` and {lean}`y` cannot each lie to the right of the geodesic from a third
+point {lean}`v` towards the other. -/
 theorem notMem_rightHalfPlane_geodesicBetween_of_mem_rightHalfPlane {v x y : ℍ}
     (hy : y ∈ rightHalfPlane (geodesicBetween v x)) :
     x ∉ rightHalfPlane (geodesicBetween v y) := fun hx ↦ by
@@ -383,9 +400,10 @@ theorem notMem_rightHalfPlane_geodesicBetween_of_mem_rightHalfPlane {v x y : ℍ
 
 /-! ### Additivity of unoriented angles and the angular order -/
 
-/-- **Angles add**: if `C` and `D` lie to the left of the geodesic from `A` to `B`, and `D` lies to
-the left of the geodesic from `A` to `C`, then the angle at `A` between `B` and `D` is the sum of
-the angles between `B` and `C` and between `C` and `D`. -/
+/-- *Angles add*: if {lean}`C` and {lean}`D` lie to the left of the geodesic from {lean}`A` to
+{lean}`B`, and {lean}`D` lies to the left of the geodesic from {lean}`A` to {lean}`C`, then the
+angle at {lean}`A` between {lean}`B` and {lean}`D` is the sum of the angles between {lean}`B` and
+{lean}`C` and between {lean}`C` and {lean}`D`. -/
 theorem interiorAngle_add {A B C D : ℍ} (hC : C ∈ leftHalfPlane (geodesicBetween A B))
     (hD : D ∈ leftHalfPlane (geodesicBetween A B))
     (hCD : D ∈ leftHalfPlane (geodesicBetween A C)) :

@@ -9,48 +9,51 @@ public import TauCeti.Analysis.Complex.RiemannSurface.Cohomology.FiniteDimension
 public import TauCeti.Analysis.Complex.RiemannSurface.Divisor.FiniteDimensional
 public import TauCeti.Analysis.Complex.RiemannSurface.Divisor.PointTwist
 public import TauCeti.Topology.Sheaves.Cech.Skyscraper.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cohomology sequence of a point twist
 
-For a divisor `D` on a compact Hausdorff complex curve and a point `x`, the point-twist
+For a divisor $`D` on a compact Hausdorff complex curve and a point $`x`, the point-twist
 sequence gives the six-term exact sequence
 
-`0 → O(D)(X) → O(D+x)(X) → ℂ → H¹(O(D)) → H¹(O(D+x)) → 0`.
+$`0 \to O(D)(X) \to O(D+x)(X) \to \mathbb{C} \to H^1(O(D)) \to H^1(O(D+x)) \to 0`.
 
 This is the six-term sequence of a short exact sequence of sheaves ending in a skyscraper
-(`CategoryTheory.ShortComplex.ShortExact.skyscraperConnecting`), applied to the point-twist
-sequence, whose third term is the skyscraper with value `ℂ` at `x`.
+({name}`CategoryTheory.ShortComplex.ShortExact.skyscraperConnecting`), applied to the point-twist
+sequence, whose third term is the skyscraper with value $`\mathbb{C}` at $`x`.
 
 Here cohomology is cover-colimit Čech cohomology with complex-vector-space coefficients.
 The scalar map is the actual newly permitted coordinate coefficient, not an abstract quotient
 map. The sequence ends because a skyscraper has no positive Čech cohomology, not because of
-any assumption on the cohomological dimension of the curve. No finiteness of `H¹` is assumed
+any assumption on the cohomological dimension of the curve. No finiteness of $`H^1` is assumed
 in the exactness statements. Consequently finiteness of the first cohomology is unchanged by
-adding a point; when it is finite, adding a point raises `h⁰ - h¹` by one. These are the
+adding a point; when it is finite, adding a point raises $`h^0 - h^1` by one. These are the
 point-twist steps in the Euler-characteristic calculation for divisor sheaves.
 
-The cohomology of `O(0)` is that of the holomorphic structure sheaf
-(`TauCeti.RiemannSurface.divisorCechCohomologyZeroIso`). Since every divisor is reached from `0`
-by point twists, finiteness of `H¹(O(D))` does not depend on `D`
-(`TauCeti.RiemannSurface.finiteDimensional_divisorCechCohomology_one_iff`). On a compact Hausdorff
-Riemann surface `H¹(X, 𝒪)` is finite-dimensional
-(`TauCeti.RiemannSurface.finiteDimensional_cechCohomology_one_holomorphicStructureSheafModules`),
-so `H¹(O(D))` is finite-dimensional for every divisor
-(`TauCeti.RiemannSurface.finiteDimensional_divisorCechCohomology_one`).
+The cohomology of $`O(0)` is that of the holomorphic structure sheaf
+({forward}`TauCeti.RiemannSurface.divisorCechCohomologyZeroIso`). Since every divisor is reached
+from $`0` by point twists, finiteness of $`H^1(O(D))` does not depend on $`D`
+({forward}`TauCeti.RiemannSurface.finiteDimensional_divisorCechCohomology_one_iff`). On a compact
+Hausdorff Riemann surface $`H^1(X, \mathcal{O})` is finite-dimensional
+({name}`TauCeti.RiemannSurface.finiteDimensional_cechCohomology_one_holomorphicStructureSheafModules`),
+so $`H^1(O(D))` is finite-dimensional for every divisor
+({forward}`TauCeti.RiemannSurface.finiteDimensional_divisorCechCohomology_one`).
 
-On a compact connected curve the degree-zero cohomology of `𝒪(D)` has the dimension of its global
-sections (`TauCeti.RiemannSurface.finrank_divisorCechCohomology_zero`).
+On a compact connected curve the degree-zero cohomology of $`\mathcal{O}(D)` has the dimension of
+its global sections ({forward}`TauCeti.RiemannSurface.finrank_divisorCechCohomology_zero`).
 
-Where `D + [x]` vanishes at `x`, the new coefficient of a global section is its value at `x`
-(`TauCeti.RiemannSurface.pointTwistGlobalCoefficient_eq_apply`). For `𝒪(-[x]) → 𝒪` the constant
-sections are a right inverse of the coefficient map
-(`TauCeti.RiemannSurface.pointTwistGlobalCoefficient_pointTwistConstSection`). On a compact
-connected curve `h⁰(𝒪) = 1`, so that coefficient map is bijective.
+Where $`D + [x]` vanishes at $`x`, the new coefficient of a global section is its value at $`x`
+({forward}`TauCeti.RiemannSurface.pointTwistGlobalCoefficient_eq_apply`). For
+$`\mathcal{O}(-[x]) \to \mathcal{O}` the constant sections are a right inverse of the coefficient
+map ({forward}`TauCeti.RiemannSurface.pointTwistGlobalCoefficient_pointTwistConstSection`). On a
+compact connected curve $`h^0(\mathcal{O}) = 1`, so that coefficient map is bijective.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, GTM 81, §16.
+* O. Forster, _Lectures on Riemann Surfaces_, GTM 81, §16.
 -/
 
 public noncomputable section
@@ -84,7 +87,7 @@ instance finiteDimensional_divisorCechCohomology_zero [IsManifold 𝓘(ℂ) 1 X]
 
 variable (D : WeilDivisor X) (x : X)
 
-/-- The new coordinate coefficient of a global section of `O(D+x)`. -/
+/-- The new coordinate coefficient of a global section of $`O(D+x)`. -/
 def pointTwistGlobalCoefficient :
     (divisorSheaf (D + WeilDivisor.ofPoint x)).obj.obj (op ⊤) →ₗ[ℂ] ℂ :=
   (divisorSections.pointTwistCoefficient D ⊤ ⟨x, trivial⟩).comp
@@ -97,7 +100,7 @@ theorem pointTwistGlobalCoefficient_apply
     pointTwistGlobalCoefficient D x f = divisorSections.pointTwistCoefficient D ⊤
       ⟨x, trivial⟩ (divisorSheafSectionsEquiv _ ⊤ f) := (rfl)
 
-/-- The map on Čech cohomology induced by the inclusion `O(D) → O(D+x)`. -/
+/-- The map on Čech cohomology induced by the inclusion $`O(D) \to O(D+x)`. -/
 def pointTwistCohomologyMap (n : ℕ) :
     divisorCechCohomology D n →ₗ[ℂ] divisorCechCohomology (D + WeilDivisor.ofPoint x) n :=
   ((cechCohomology (TopCat.of X) (ModuleCat.{0} ℂ) n).map
@@ -110,23 +113,25 @@ theorem pointTwistCohomologyMap_def (n : ℕ) :
         (divisorSheafMapOfLE (WeilDivisor.le_add_ofPoint D x)).hom).hom := (rfl)
 
 variable {D x} in
-/-- Where `D + [x]` vanishes at `x`, the newly permitted coefficient at `x` of a global section of
-`𝒪(D + [x])` is its value at `x`. -/
+/-- Where $`D + [x]` vanishes at {lean}`x`, the newly permitted coefficient at {lean}`x` of a global
+section of $`\mathcal{O}(D + [x])` is its value at {lean}`x`. -/
 theorem pointTwistGlobalCoefficient_eq_apply (hD : D x = -1)
     (f : (divisorSheaf (D + WeilDivisor.ofPoint x)).obj.obj (op ⊤)) :
     pointTwistGlobalCoefficient D x f = (divisorSheafSectionsEquiv _ ⊤ f).val ⟨x, trivial⟩ :=
   divisorSections.pointTwistCoefficient_eq_apply (x := ⟨x, trivial⟩) hD _
 
-/-- The constant function `c` as a global section of `𝒪(-[x] + [x])`
-(`coe_divisorSheafSectionsEquiv_pointTwistConstSection`). It is a right inverse of the newly
-permitted coefficient at `x` (`pointTwistGlobalCoefficient_pointTwistConstSection`). -/
+/-- The constant function {lean}`c` as a global section of $`\mathcal{O}(-[x] + [x])`
+({forward}`coe_divisorSheafSectionsEquiv_pointTwistConstSection`). It is a right inverse of the
+newly permitted coefficient at {lean}`x`
+({forward}`pointTwistGlobalCoefficient_pointTwistConstSection`). -/
 def pointTwistConstSection (c : ℂ) :
     (divisorSheaf (-WeilDivisor.ofPoint x + WeilDivisor.ofPoint x)).obj.obj (op ⊤) :=
   (divisorSheafSectionsEquiv _ ⊤).symm ⟨(fun _ : X ↦ c) ∘ Subtype.val,
     comp_val_mem_divisorSections fun _ _ ↦
       (isDivisorSectionAt_iff_of_eq_zero (by simp)).2 contMDiffAt_const⟩
 
-/-- The constant section `c` of `𝒪(-[x] + [x])` is the constant function `c` on `X`. -/
+/-- The constant section {lean}`c` of $`\mathcal{O}(-[x] + [x])` is the constant function {lean}`c`
+on {lean}`X`. -/
 @[simp]
 theorem coe_divisorSheafSectionsEquiv_pointTwistConstSection (c : ℂ) :
     (divisorSheafSectionsEquiv _ ⊤ (pointTwistConstSection x c) : (⊤ : Opens X) → ℂ) =
@@ -134,8 +139,9 @@ theorem coe_divisorSheafSectionsEquiv_pointTwistConstSection (c : ℂ) :
   rw [pointTwistConstSection, LinearEquiv.apply_symm_apply]
   rfl
 
-/-- The newly permitted coefficient at `x` of the constant section `c` of `𝒪(-[x] + [x])` is `c`:
-`pointTwistConstSection x` is a right inverse of `pointTwistGlobalCoefficient (-[x]) x`. -/
+/-- The newly permitted coefficient at {lean}`x` of the constant section {lean}`c` of
+$`\mathcal{O}(-[x] + [x])` is {lean}`c`: {lean}`pointTwistConstSection x` is a right inverse of
+{lean}`pointTwistGlobalCoefficient (-WeilDivisor.ofPoint x) x`. -/
 @[simp]
 theorem pointTwistGlobalCoefficient_pointTwistConstSection (c : ℂ) :
     pointTwistGlobalCoefficient (-WeilDivisor.ofPoint x) x (pointTwistConstSection x c) = c := by
@@ -143,8 +149,8 @@ theorem pointTwistGlobalCoefficient_pointTwistConstSection (c : ℂ) :
   rw [pointTwistGlobalCoefficient_eq_apply (by simp [h₁]),
     coe_divisorSheafSectionsEquiv_pointTwistConstSection]
 
-/-- At a twist of `-[x]`, every scalar is the newly permitted coefficient of a global section of
-`𝒪(-[x] + [x])`, namely of the constant section (`pointTwistConstSection`). -/
+/-- At a twist of $`-[x]`, every scalar is the newly permitted coefficient of a global section of
+$`\mathcal{O}(-[x] + [x])`, namely of the constant section ({name}`pointTwistConstSection`). -/
 theorem pointTwistGlobalCoefficient_neg_ofPoint_surjective :
     Function.Surjective (pointTwistGlobalCoefficient (-WeilDivisor.ofPoint x) x) := fun c ↦
   ⟨pointTwistConstSection x c, pointTwistGlobalCoefficient_pointTwistConstSection x c⟩
@@ -152,8 +158,8 @@ theorem pointTwistGlobalCoefficient_neg_ofPoint_surjective :
 variable [IsManifold 𝓘(ℂ) 1 X]
 
 variable (X) in
-/-- The Čech cohomology of the divisor sheaf `𝒪(0)` is that of the structure sheaf, through the
-identification `𝒪(0) ≅ 𝒪` of sheaves. -/
+/-- The Čech cohomology of the divisor sheaf $`\mathcal{O}(0)` is that of the structure sheaf,
+through the identification $`\mathcal{O}(0) \cong \mathcal{O}` of sheaves. -/
 def divisorCechCohomologyZeroIso (n : ℕ) :
     divisorCechCohomology (0 : WeilDivisor X) n ≅
       (cechCohomology (TopCat.of X) (ModuleCat.{0} ℂ) n).obj
@@ -162,7 +168,8 @@ def divisorCechCohomologyZeroIso (n : ℕ) :
     ((sheafToPresheaf _ _).mapIso (divisorSheafZeroIso X))
 
 omit [IsManifold 𝓘(ℂ) 1 X] in
-/-- The isomorphism `Hⁿ(X, 𝒪(0)) ≅ Hⁿ(X, 𝒪)` is the map on cohomology induced by `𝒪(0) ≅ 𝒪`. -/
+/-- The isomorphism $`H^n(X, \mathcal{O}(0)) \cong H^n(X, \mathcal{O})` is the map on cohomology
+induced by $`\mathcal{O}(0) \cong \mathcal{O}`. -/
 @[simp]
 theorem divisorCechCohomologyZeroIso_hom (n : ℕ) :
     (divisorCechCohomologyZeroIso X n).hom =
@@ -170,7 +177,8 @@ theorem divisorCechCohomologyZeroIso_hom (n : ℕ) :
   (rfl)
 
 omit [IsManifold 𝓘(ℂ) 1 X] in
-/-- The inverse of `Hⁿ(X, 𝒪(0)) ≅ Hⁿ(X, 𝒪)` is the map on cohomology induced by `𝒪 ≅ 𝒪(0)`. -/
+/-- The inverse of $`H^n(X, \mathcal{O}(0)) \cong H^n(X, \mathcal{O})` is the map on cohomology
+induced by $`\mathcal{O} \cong \mathcal{O}(0)`. -/
 @[simp]
 theorem divisorCechCohomologyZeroIso_inv (n : ℕ) :
     (divisorCechCohomologyZeroIso X n).inv =
@@ -178,7 +186,7 @@ theorem divisorCechCohomologyZeroIso_inv (n : ℕ) :
   (rfl)
 
 omit [IsManifold 𝓘(ℂ) 1 X] in
-/-- `Hⁿ(X, 𝒪(0))` is finite-dimensional exactly when `Hⁿ(X, 𝒪)` is. -/
+/-- $`H^n(X, \mathcal{O}(0))` is finite-dimensional exactly when $`H^n(X, \mathcal{O})` is. -/
 theorem finiteDimensional_divisorCechCohomology_zero_iff (n : ℕ) :
     FiniteDimensional ℂ (divisorCechCohomology (0 : WeilDivisor X) n) ↔
       FiniteDimensional ℂ ((cechCohomology (TopCat.of X) (ModuleCat.{0} ℂ) n).obj
@@ -194,7 +202,7 @@ private theorem displayedPointTwist_shortExact :
 
 omit [IsManifold 𝓘(ℂ) 1 X] in
 open Classical in
-/-- The new coefficient of a global section of `O(D+x)` is its image in the global sections of the
+/-- The new coefficient of a global section of $`O(D+x)` is its image in the global sections of the
 coefficient skyscraper, read as a scalar. -/
 private theorem pointTwistGlobalCoefficient_eq_comp :
     pointTwistGlobalCoefficient D x = (ULift.moduleEquiv : ULift ℂ ≃ₗ[ℂ] ℂ).toLinearMap ∘ₗ
@@ -204,7 +212,7 @@ private theorem pointTwistGlobalCoefficient_eq_comp :
   simpa [pointTwistGlobalCoefficient, skyscraperSheafGlobalSectionsIso_hom] using
     congrArg ULift.down (pointTwistMap_app_apply_of_mem D x (U := ⊤) trivial f).symm
 
-/-- A global section of `O(D+x)` comes from `O(D)` exactly when its new coefficient vanishes. -/
+/-- A global section of $`O(D+x)` comes from $`O(D)` exactly when its new coefficient vanishes. -/
 theorem exact_pointTwist_globalSections_coefficient :
     Function.Exact ((divisorSheafMapOfLE (WeilDivisor.le_add_ofPoint D x)).hom.app (op ⊤))
       (pointTwistGlobalCoefficient D x) := by
@@ -216,8 +224,9 @@ section Compact
 
 variable [CompactSpace X] [ConnectedSpace X]
 
-/-- On a compact connected complex curve, in the six-term sequence of `𝒪(-[x]) → 𝒪`, the
-coefficient map `H⁰(𝒪(-[x] + [x])) → ℂ` is bijective. -/
+/-- On a compact connected complex curve, in the six-term sequence of
+$`\mathcal{O}(-[x]) \to \mathcal{O}`, the coefficient map
+$`H^0(\mathcal{O}(-[x] + [x])) \to \mathbb{C}` is bijective. -/
 theorem pointTwistGlobalCoefficient_neg_ofPoint_bijective :
     Function.Bijective (pointTwistGlobalCoefficient (-WeilDivisor.ofPoint x) x) := by
   have hs := pointTwistGlobalCoefficient_neg_ofPoint_surjective x
@@ -249,7 +258,7 @@ variable [CompactSpace X] [T2Space X]
 
 open Classical in
 /-- The point-twist connecting map sends a prescribed new coefficient to its obstruction to
-being realized by a global section of `O(D+x)`. -/
+being realized by a global section of $`O(D+x)`. -/
 def pointTwistConnecting : ℂ →ₗ[ℂ] divisorCechCohomology D 1 :=
   (displayedPointTwist_shortExact D x).skyscraperConnecting ∘ₗ
     (ULift.moduleEquiv : ULift ℂ ≃ₗ[ℂ] ℂ).symm.toLinearMap
@@ -271,14 +280,14 @@ theorem exact_pointTwist_coefficient_connecting :
   rw [pointTwistGlobalCoefficient_eq_comp, pointTwistConnecting, LinearEquiv.conj_exact_iff_exact]
   exact (displayedPointTwist_shortExact D x).exact_skyscraperConnecting
 
-/-- The kernel of `H¹(O(D)) → H¹(O(D+x))` consists exactly of the coefficient obstructions. -/
+/-- The kernel of $`H^1(O(D)) \to H^1(O(D+x))` consists exactly of the coefficient obstructions. -/
 theorem exact_pointTwist_connecting_cohomologyMap :
     Function.Exact (pointTwistConnecting D x) (pointTwistCohomologyMap D x 1) := by
   classical
   rw [pointTwistConnecting, LinearEquiv.precomp_exact_iff_exact]
   exact (displayedPointTwist_shortExact D x).exact_skyscraperConnecting_cechCohomology_map
 
-/-- The point-twist sequence ends at `H¹(O(D+x))`: the coefficient skyscraper has vanishing
+/-- The point-twist sequence ends at $`H^1(O(D+x))`: the coefficient skyscraper has vanishing
 positive Čech cohomology. -/
 theorem pointTwistCohomologyMap_one_surjective :
     Function.Surjective (pointTwistCohomologyMap D x 1) := by
@@ -293,8 +302,8 @@ theorem finiteDimensional_divisorCechCohomology_one_add_point_iff :
   classical
   exact (displayedPointTwist_shortExact D x).finiteDimensional_cechCohomology_one_iff
 
-/-- **Finiteness of `H¹(X, 𝒪(D))` does not depend on `D`.** No finiteness is asserted for any
-divisor. -/
+/-- *Finiteness of $`H^1(X, \mathcal{O}(D))` does not depend on {lean}`D`.* No finiteness is
+asserted for any divisor. -/
 theorem finiteDimensional_divisorCechCohomology_one_iff (D E : WeilDivisor X) :
     FiniteDimensional ℂ (divisorCechCohomology D 1) ↔
       FiniteDimensional ℂ (divisorCechCohomology E 1) := by
@@ -303,15 +312,15 @@ theorem finiteDimensional_divisorCechCohomology_one_iff (D E : WeilDivisor X) :
   exact WeilDivisor.induction_add_ofPoint Iff.rfl fun D x ↦ by
     rw [finiteDimensional_divisorCechCohomology_one_add_point_iff]
 
-/-- On a compact Hausdorff Riemann surface, `H¹(X, 𝒪(D))` is finite-dimensional for every
-divisor `D`, since `H¹(X, 𝒪)` is. -/
+/-- On a compact Hausdorff Riemann surface, $`H^1(X, \mathcal{O}(D))` is finite-dimensional for
+every divisor {lean}`D`, since $`H^1(X, \mathcal{O})` is. -/
 instance finiteDimensional_divisorCechCohomology_one (D : WeilDivisor X) :
     FiniteDimensional ℂ (divisorCechCohomology D 1) :=
   (finiteDimensional_divisorCechCohomology_one_iff D 0).mpr
     ((finiteDimensional_divisorCechCohomology_zero_iff 1).mpr inferInstance)
 
 /-- The point-twist step of the Euler characteristic calculation: on a compact connected
-Riemann surface, adding a point raises `h⁰ - h¹` by one. -/
+Riemann surface, adding a point raises $`h^0 - h^1` by one. -/
 theorem finrank_pointTwist_euler_characteristic [ConnectedSpace X] :
     (Module.finrank ℂ ((divisorSheaf (D + WeilDivisor.ofPoint x)).obj.obj (op ⊤)) : ℤ) -
         Module.finrank ℂ (divisorCechCohomology (D + WeilDivisor.ofPoint x) 1) =

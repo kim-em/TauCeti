@@ -19,86 +19,99 @@ import TauCeti.Analysis.Complex.QuadraticLeviForm
 import TauCeti.Analysis.Complex.UpperHalfPlane.Cayley
 import TauCeti.Analysis.SpecialFunctions.Log.Deriv
 import TauCeti.Topology.Compactification.OnePoint.Nhds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Siegel domain and the Cayley transform of the ball
 
-For a complex normed space `E`, the *Siegel domain* is the open set
-`𝔖 = {(u, v) ∈ E × ℂ | ρ(u, v) > 0}` cut out by the height function `ρ(u, v) = Im v - ‖u‖²`.
-The *Cayley transform*
+For a complex normed space $`E`, the _Siegel domain_ is the open set
+$`\mathfrak{S} = \{(u, v) \in E \times \mathbb{C} \mid \rho(u, v) > 0\}` cut out by the height
+function $`\rho(u, v) = \operatorname{Im} v - \|u\|^2`. The _Cayley transform_
 
-`C(w', wₙ) = ((1 - wₙ)⁻¹ • w', i (1 + wₙ) / (1 - wₙ))`
+$`C(w', w_n) = ((1 - w_n)^{-1} \cdot w', i (1 + w_n) / (1 - w_n))`
 
-is an analytic isomorphism from `{wₙ ≠ 1}` onto `{v ≠ -i}`, with inverse
-`C⁻¹(u, v) = ((2 i / (v + i)) • u, (v - i) / (v + i))`. Here points `w = (w', wₙ)` of the source
-live in `WithLp 2 (E × ℂ)`, whose norm is `‖w‖² = ‖w'‖² + ‖wₙ‖²`. The key identity is
+is an analytic isomorphism from $`\{w_n \ne 1\}` onto $`\{v \ne -i\}`, with inverse
+$`C^{-1}(u, v) = ((2 i / (v + i)) \cdot u, (v - i) / (v + i))`. Here points $`w = (w', w_n)` of the
+source live in {forward_lean}`WithLp 2 (E × ℂ)`, whose norm is $`\|w\|^2 = \|w'\|^2 + \|w_n\|^2`.
+The key identity is
 
-`ρ(C(w)) = (1 - ‖w‖²) / ‖1 - wₙ‖²`,
+$`\rho(C(w)) = (1 - \|w\|^2) / \|1 - w_n\|^2`,
 
-so `C` maps the open unit ball onto `𝔖`, the unit sphere minus the point `b₀ = (0, 1)` onto the
-boundary `{ρ = 0}`, and the closed ball minus `b₀` onto the closure `{ρ ≥ 0}`; the point `b₀` goes
-to infinity. For finite-dimensional `E`, sending `b₀` to `∞` extends `C` to a homeomorphism from
-the closed unit ball onto the closure of `𝔖` in the one-point compactification of `E × ℂ`.
+so $`C` maps the open unit ball onto $`\mathfrak{S}`, the unit sphere minus the point
+$`b_0 = (0, 1)` onto the boundary $`\{\rho = 0\}`, and the closed ball minus $`b_0` onto the closure
+$`\{\rho \ge 0\}`; the point $`b_0` goes to infinity. For finite-dimensional $`E`, sending $`b_0` to
+$`\infty` extends $`C` to a homeomorphism from the closed unit ball onto the closure of
+$`\mathfrak{S}` in the one-point compactification of $`E \times \mathbb{C}`.
 
-For `E = ℂⁿ⁻¹` with its Euclidean norm, `WithLp 2 (E × ℂ)` is `ℂⁿ` and the open unit ball is the
-bounded model of complex hyperbolic `n`-space; the Siegel domain is its unbounded model, in which
-the stabiliser of the boundary point `b₀` acts by affine maps, including the Heisenberg
-translations and the rotations `(u, v) ↦ (A u, v)` for unitary `A`, which preserve `ρ`, and the
-dilations `(u, v) ↦ (s u, s² v)`, which multiply it by `s²`. For
-`E = 0` the transform is the classical map `w ↦ i (1 + w) / (1 - w)` from the unit disc onto the
-upper half-plane.
+For $`E = \mathbb{C}^{n-1}` with its Euclidean norm, {forward_lean}`WithLp 2 (E × ℂ)` is
+$`\mathbb{C}^n` and the open unit ball is the bounded model of complex hyperbolic $`n`-space; the
+Siegel domain is its unbounded model, in which the stabiliser of the boundary point $`b_0` acts by
+affine maps, including the Heisenberg translations and the rotations $`(u, v) \mapsto (A u, v)` for
+unitary $`A`, which preserve $`\rho`, and the dilations $`(u, v) \mapsto (s u, s^2 v)`, which
+multiply it by $`s^2`. For $`E = 0` the transform is the classical map
+$`w \mapsto i (1 + w) / (1 - w)` from the unit disc onto the upper half-plane.
 
-When `E` is a complex inner product space, `-log ρ` is a Kähler potential on `𝔖`. Since
-`-log ρ(C(w)) = -log (1 - ‖w‖²) + log ‖1 - wₙ‖²` and `log ‖1 - wₙ‖²` is pluriharmonic, `C` carries
-the Kähler form `i ∂\bar∂ (-log ρ)` of `𝔖` to the Kähler form `-i ∂\bar∂ log (1 - ‖w‖²)` of the
-ball.
+When $`E` is a complex inner product space, $`-\log \rho` is a Kähler potential on $`\mathfrak{S}`.
+Since $`-\log \rho(C(w)) = -\log(1 - \|w\|^2) + \log \|1 - w_n\|^2` and $`\log \|1 - w_n\|^2` is
+pluriharmonic, $`C` carries the Kähler form $`i \partial\bar\partial (-\log \rho)` of
+$`\mathfrak{S}` to the Kähler form $`-i \partial\bar\partial \log(1 - \|w\|^2)` of the ball.
 
 ## Main definitions
 
-* `TauCeti.siegelHeight`: the height function `ρ(u, v) = Im v - ‖u‖²`.
-* `TauCeti.siegelDomain E`: the Siegel domain `{ρ > 0}` in `E × ℂ`.
-* `TauCeti.siegelCayley`: the Cayley transform, as an open partial homeomorphism from
-  `WithLp 2 (E × ℂ)` to `E × ℂ` with source `{wₙ ≠ 1}` and target `{v ≠ -i}`.
-* `TauCeti.ballHomeomorphSiegelDomain`: its restriction, a homeomorphism from the open unit ball
-  onto the Siegel domain.
-* `TauCeti.siegelCayleyOnePoint`: the Cayley transform with values in the one-point
-  compactification `OnePoint (E × ℂ)`, sending `b₀` to `∞`.
-* `TauCeti.closedBallHomeomorphClosureSiegelDomain`: for finite-dimensional `E`, its restriction,
-  a homeomorphism from the closed unit ball onto the closure of the Siegel domain in
-  `OnePoint (E × ℂ)`.
+* {forward}`TauCeti.siegelHeight`: the height function
+  $`\rho(u, v) = \operatorname{Im} v - \|u\|^2`.
+* {forward}`TauCeti.siegelDomain` of $`E`: the Siegel domain $`\{\rho > 0\}` in
+  $`E \times \mathbb{C}`.
+* {forward}`TauCeti.siegelCayley`: the Cayley transform, as an open partial homeomorphism from
+  {forward_lean}`WithLp 2 (E × ℂ)` to $`E \times \mathbb{C}` with source $`\{w_n \ne 1\}` and target
+  $`\{v \ne -i\}`.
+* {forward}`TauCeti.ballHomeomorphSiegelDomain`: its restriction, a homeomorphism from the open unit
+  ball onto the Siegel domain.
+* {forward}`TauCeti.siegelCayleyOnePoint`: the Cayley transform with values in the one-point
+  compactification {forward_lean}`OnePoint (E × ℂ)`, sending $`b_0` to $`\infty`.
+* {forward}`TauCeti.closedBallHomeomorphClosureSiegelDomain`: for finite-dimensional $`E`, its
+  restriction, a homeomorphism from the closed unit ball onto the closure of the Siegel domain in
+  {forward_lean}`OnePoint (E × ℂ)`.
 
 ## Main results
 
-* `TauCeti.siegelHeight_siegelCayley`: `ρ(C(w)) = (1 - ‖w‖²) / ‖1 - wₙ‖²`.
-* `TauCeti.one_sub_norm_sq_siegelCayley_symm`: `1 - ‖C⁻¹(p)‖² = 4 ρ(p) / ‖v + i‖²`.
-* `TauCeti.siegelCayley_image_ball`, `TauCeti.siegelCayley_image_sphere_sdiff` and
-  `TauCeti.siegelCayley_image_closedBall_sdiff`: the images of the open ball, of the sphere minus
-  `b₀` and of the closed ball minus `b₀`.
-* `TauCeti.closure_siegelDomain` and `TauCeti.frontier_siegelDomain`: the closure `{ρ ≥ 0}` and
-  the boundary `{ρ = 0}` of the Siegel domain.
-* `TauCeti.analyticOnNhd_siegelCayley` and `TauCeti.analyticOnNhd_siegelCayley_symm`: the
-  transform and its inverse are analytic, so `C` is a biholomorphism from the ball onto `𝔖`;
-  `TauCeti.contDiffAt_siegelCayley`: in particular `C` is smooth on its source.
-* `TauCeti.tendsto_siegelCayley_nhdsWithin_source` and
-  `TauCeti.tendsto_siegelCayley_symm_cobounded`: `C` sends `b₀` to infinity, and `C⁻¹` sends
-  infinity in `{ρ ≥ 0}` to `b₀`.
-* `TauCeti.continuousOn_siegelCayleyOnePoint`, `TauCeti.injOn_siegelCayleyOnePoint` and
-  `TauCeti.siegelCayleyOnePoint_image_closedBall`: the extension to the closed ball is continuous
-  and injective, with image the closure of the Siegel domain when `E` is finite-dimensional.
-* `TauCeti.leviForm_neg_log_siegelHeight_apply`: for a complex inner product space `E`, the Levi
-  form of `-log ρ`, the Hermitian metric of the Kähler form `i ∂\bar∂ (-log ρ)` of `𝔖`, in closed
-  form.
-* `TauCeti.leviForm_neg_log_siegelHeight_siegelCayley`: the Cayley transform pulls the Levi form
-  of `-log ρ` back to the Levi form of `-log (1 - ‖w‖²)`, so the Kähler forms `i ∂\bar∂ (-log ρ)` on
-  `𝔖` and `-i ∂\bar∂ log (1 - ‖w‖²)` on the ball correspond.
+* {forward}`TauCeti.siegelHeight_siegelCayley`: $`\rho(C(w)) = (1 - \|w\|^2) / \|1 - w_n\|^2`.
+* {forward}`TauCeti.one_sub_norm_sq_siegelCayley_symm`:
+  $`1 - \|C^{-1}(p)\|^2 = 4 \rho(p) / \|v + i\|^2`.
+* {forward}`TauCeti.siegelCayley_image_ball`, {forward}`TauCeti.siegelCayley_image_sphere_sdiff` and
+  {forward}`TauCeti.siegelCayley_image_closedBall_sdiff`: the images of the open ball, of the sphere
+  minus $`b_0` and of the closed ball minus $`b_0`.
+* {forward}`TauCeti.closure_siegelDomain` and {forward}`TauCeti.frontier_siegelDomain`: the closure
+  $`\{\rho \ge 0\}` and the boundary $`\{\rho = 0\}` of the Siegel domain.
+* {forward}`TauCeti.analyticOnNhd_siegelCayley` and
+  {forward}`TauCeti.analyticOnNhd_siegelCayley_symm`: the transform and its inverse are analytic, so
+  $`C` is a biholomorphism from the ball onto $`\mathfrak{S}`;
+  {forward}`TauCeti.contDiffAt_siegelCayley`: in particular $`C` is smooth on its source.
+* {forward}`TauCeti.tendsto_siegelCayley_nhdsWithin_source` and
+  {forward}`TauCeti.tendsto_siegelCayley_symm_cobounded`: $`C` sends $`b_0` to infinity, and
+  $`C^{-1}` sends infinity in $`\{\rho \ge 0\}` to $`b_0`.
+* {forward}`TauCeti.continuousOn_siegelCayleyOnePoint`,
+  {forward}`TauCeti.injOn_siegelCayleyOnePoint` and
+  {forward}`TauCeti.siegelCayleyOnePoint_image_closedBall`: the extension to the closed ball is
+  continuous and injective, with image the closure of the Siegel domain when $`E` is
+  finite-dimensional.
+* {forward}`TauCeti.leviForm_neg_log_siegelHeight_apply`: for a complex inner product space $`E`,
+  the Levi form of $`-\log \rho`, the Hermitian metric of the Kähler form
+  $`i \partial\bar\partial (-\log \rho)` of $`\mathfrak{S}`, in closed form.
+* {forward}`TauCeti.leviForm_neg_log_siegelHeight_siegelCayley`: the Cayley transform pulls the Levi
+  form of $`-\log \rho` back to the Levi form of $`-\log(1 - \|w\|^2)`, so the Kähler forms
+  $`i \partial\bar\partial (-\log \rho)` on $`\mathfrak{S}` and
+  $`-i \partial\bar\partial \log(1 - \|w\|^2)` on the ball correspond.
 
 ## References
 
-* W. M. Goldman, *Complex Hyperbolic Geometry*, Oxford University Press, 1999.
-* G. Baldi and E. Ullmo, *Special subvarieties of non-arithmetic ball quotients and Hodge theory*,
+* W. M. Goldman, _Complex Hyperbolic Geometry_, Oxford University Press, 1999.
+* G. Baldi and E. Ullmo, _Special subvarieties of non-arithmetic ball quotients and Hodge theory_,
   Ann. of Math. (2) 197 (2023), §2.
 * N. Mok, *Projective algebraicity of minimal compactifications of complex-hyperbolic space forms
-  of finite volume*, in *Perspectives in Analysis, Geometry, and Topology*, Progr. Math. 296,
+  of finite volume*, in _Perspectives in Analysis, Geometry, and Topology_, Progr. Math. 296,
   Birkhäuser, 2012.
 -/
 
@@ -113,7 +126,7 @@ variable {E : Type*} [NormedAddCommGroup E]
 
 /-! ### The Siegel domain -/
 
-/-- The height function `ρ(u, v) = Im v - ‖u‖²` of the Siegel domain. -/
+/-- The height function $`\rho(u, v) = \operatorname{Im} v - \|u\|^2` of the Siegel domain. -/
 def siegelHeight (p : E × ℂ) : ℝ := p.2.im - ‖p.1‖ ^ 2
 
 @[simp]
@@ -126,8 +139,8 @@ theorem continuous_siegelHeight : Continuous (siegelHeight : E × ℂ → ℝ) :
   (continuous_im.comp continuous_snd).sub (continuous_fst.norm.pow 2)
 
 variable (E) in
-/-- The Siegel domain `{(u, v) ∈ E × ℂ | Im v > ‖u‖²}`, the unbounded model of the unit ball of
-`WithLp 2 (E × ℂ)`. -/
+/-- The Siegel domain $`\{(u, v) \in E \times \mathbb{C} \mid \operatorname{Im} v > \|u\|^2\}`, the
+unbounded model of the unit ball of {lean}`WithLp 2 (E × ℂ)`. -/
 def siegelDomain : Set (E × ℂ) := {p | 0 < siegelHeight p}
 
 @[simp]
@@ -136,14 +149,14 @@ theorem mem_siegelDomain {p : E × ℂ} : p ∈ siegelDomain E ↔ 0 < siegelHei
 theorem isOpen_siegelDomain : IsOpen (siegelDomain E) :=
   isOpen_lt continuous_const continuous_siegelHeight
 
-/-- Moving up vertically raises the height: `ρ(u, v + i t) = ρ(u, v) + t`. -/
+/-- Moving up vertically raises the height: $`\rho(u, v + i t) = \rho(u, v) + t`. -/
 theorem siegelHeight_add_I_mul (p : E × ℂ) (t : ℝ) :
     siegelHeight (p + (0, I * t)) = siegelHeight p + t := by
   simp only [siegelHeight_def, Prod.fst_add, Prod.snd_add, add_zero, add_im, mul_im, I_re,
     ofReal_im, mul_zero, I_im, ofReal_re, one_mul, zero_add]
   ring
 
-/-- The closure of the Siegel domain is `{ρ ≥ 0}`. -/
+/-- The closure of the Siegel domain is $`\{\rho \ge 0\}`. -/
 theorem closure_siegelDomain : closure (siegelDomain E) = {p | 0 ≤ siegelHeight p} := by
   refine subset_antisymm (closure_minimal (fun p (hp : 0 < siegelHeight p) ↦ hp.le)
     (isClosed_le continuous_const continuous_siegelHeight)) fun p hp ↦ ?_
@@ -162,7 +175,7 @@ private theorem setOf_siegelHeight_nonneg_sdiff_siegelDomain :
   simp only [Set.mem_sdiff, mem_ofPred_eq, mem_siegelDomain, not_lt]
   exact ⟨fun h ↦ le_antisymm h.2 h.1, fun h ↦ ⟨h.ge, h.le⟩⟩
 
-/-- The boundary of the Siegel domain is `{ρ = 0}`. -/
+/-- The boundary of the Siegel domain is $`\{\rho = 0\}`. -/
 theorem frontier_siegelDomain : frontier (siegelDomain E) = {p | siegelHeight p = 0} := by
   rw [frontier, closure_siegelDomain, isOpen_siegelDomain.interior_eq,
     setOf_siegelHeight_nonneg_sdiff_siegelDomain]
@@ -171,7 +184,7 @@ theorem frontier_siegelDomain : frontier (siegelDomain E) = {p | siegelHeight p 
 
 variable [NormedSpace ℂ E]
 
-/-- The denominator `v + i` of the inverse transform is nonzero on its target `{v ≠ -i}`. -/
+/-- The denominator $`v + i` of the inverse transform is nonzero on its target $`\{v \ne -i\}`. -/
 private theorem add_I_ne_zero_of_ne_neg_I {v : ℂ} (hv : v ≠ -I) : v + I ≠ 0 :=
   add_eq_zero_iff_eq_neg.not.mpr hv
 
@@ -194,10 +207,11 @@ private theorem analyticAt_siegelCayley_invFun {p : E × ℂ} (hp : p.2 ≠ -I) 
     (((analyticAt_const.div (hs.add analyticAt_const) h1).smul hf).prod
       ((hs.sub analyticAt_const).div (hs.add analyticAt_const) h1))
 
-/-- The Cayley transform `C(w', wₙ) = ((1 - wₙ)⁻¹ • w', i (1 + wₙ) / (1 - wₙ))` from
-`WithLp 2 (E × ℂ)` to `E × ℂ`, as an open partial homeomorphism from `{wₙ ≠ 1}` onto
-`{v ≠ -i}`, with inverse `C⁻¹(u, v) = ((2 i / (v + i)) • u, (v - i) / (v + i))`. It maps the open
-unit ball onto the Siegel domain (`TauCeti.siegelCayley_image_ball`). -/
+/-- The Cayley transform $`C(w', w_n) = ((1 - w_n)^{-1} \cdot w', i (1 + w_n) / (1 - w_n))` from
+{lean}`WithLp 2 (E × ℂ)` to $`E \times \mathbb{C}`, as an open partial homeomorphism from
+$`\{w_n \ne 1\}` onto $`\{v \ne -i\}`, with inverse
+$`C^{-1}(u, v) = ((2 i / (v + i)) \cdot u, (v - i) / (v + i))`. It maps the open unit ball onto the
+Siegel domain ({forward}`TauCeti.siegelCayley_image_ball`). -/
 noncomputable def siegelCayley : OpenPartialHomeomorph (WithLp 2 (E × ℂ)) (E × ℂ) where
   toFun w := ((1 - w.snd)⁻¹ • w.fst, I * (1 + w.snd) / (1 - w.snd))
   invFun p := toLp 2 ((2 * I / (p.2 + I)) • p.1, (p.2 - I) / (p.2 + I))
@@ -246,23 +260,23 @@ theorem siegelCayley_target :
     (siegelCayley : OpenPartialHomeomorph (WithLp 2 (E × ℂ)) (E × ℂ)).target =
       {p | p.2 ≠ -I} := (rfl)
 
-/-- A point lies in the source of the Cayley transform exactly when `wₙ ≠ 1`. -/
+/-- A point lies in the source of the Cayley transform exactly when $`w_n \ne 1`. -/
 theorem mem_siegelCayley_source {w : WithLp 2 (E × ℂ)} :
     w ∈ siegelCayley.source ↔ w.snd ≠ 1 := Iff.rfl
 
-/-- A point lies in the target of the Cayley transform exactly when `v ≠ -i`. -/
+/-- A point lies in the target of the Cayley transform exactly when $`v \ne -i`. -/
 theorem mem_siegelCayley_target {p : E × ℂ} : p ∈ siegelCayley.target ↔ p.2 ≠ -I := Iff.rfl
 
-/-- The centre of the ball goes to the point `(0, i)` of height `1`. -/
+/-- The centre of the ball goes to the point $`(0, i)` of height $`1`. -/
 theorem siegelCayley_zero : siegelCayley (0 : WithLp 2 (E × ℂ)) = (0, I) := by
   simp
 
-/-- The point `(0, i)` of height `1` goes back to the centre of the ball. -/
+/-- The point $`(0, i)` of height $`1` goes back to the centre of the ball. -/
 theorem siegelCayley_symm_zero_I : siegelCayley.symm ((0 : E), I) = 0 := by
   simp
 
-/-- **The height of the Cayley transform**: `ρ(C(w)) = (1 - ‖w‖²) / ‖1 - wₙ‖²`. Both sides vanish
-when `wₙ = 1`. -/
+/-- *The height of the Cayley transform*: $`\rho(C(w)) = (1 - \|w\|^2) / \|1 - w_n\|^2`. Both sides
+vanish when $`w_n = 1`. -/
 theorem siegelHeight_siegelCayley (w : WithLp 2 (E × ℂ)) :
     siegelHeight (siegelCayley w) = (1 - ‖w‖ ^ 2) / ‖1 - w.snd‖ ^ 2 := by
   have him : (I * (1 + w.snd) / (1 - w.snd)).im = (1 - ‖w.snd‖ ^ 2) / ‖1 - w.snd‖ ^ 2 := by
@@ -271,7 +285,8 @@ theorem siegelHeight_siegelCayley (w : WithLp 2 (E × ℂ)) :
   field_simp
   ring
 
-/-- The inverse Cayley transform scales the height: `1 - ‖C⁻¹(u, v)‖² = 4 ρ(u, v) / ‖v + i‖²`. -/
+/-- The inverse Cayley transform scales the height:
+$`1 - \|C^{-1}(u, v)\|^2 = 4 \rho(u, v) / \|v + i\|^2`. -/
 theorem one_sub_norm_sq_siegelCayley_symm {p : E × ℂ} (hp : p.2 ≠ -I) :
     1 - ‖siegelCayley.symm p‖ ^ 2 = 4 * siegelHeight p / ‖p.2 + I‖ ^ 2 := by
   have h1 := add_I_ne_zero_of_ne_neg_I hp
@@ -285,34 +300,35 @@ theorem one_sub_norm_sq_siegelCayley_symm {p : E × ℂ} (hp : p.2 ≠ -I) :
   field_simp
   ring
 
-/-- The open unit ball lies in the source `{wₙ ≠ 1}` of the Cayley transform. -/
+/-- The open unit ball lies in the source $`\{w_n \ne 1\}` of the Cayley transform. -/
 theorem ball_subset_siegelCayley_source :
     ball (0 : WithLp 2 (E × ℂ)) 1 ⊆ siegelCayley.source :=
   fun w hw ↦ mem_siegelCayley_source.2 fun h ↦ by
     have := (WithLp.norm_snd_le E w).trans_lt (mem_ball_zero_iff.mp hw)
     simp [h] at this
 
-/-- The closed Siegel domain `{ρ ≥ 0}` lies in the target `{v ≠ -i}` of the Cayley transform. -/
+/-- The closed Siegel domain $`\{\rho \ge 0\}` lies in the target $`\{v \ne -i\}` of the Cayley
+transform. -/
 theorem setOf_siegelHeight_nonneg_subset_siegelCayley_target :
     {p : E × ℂ | 0 ≤ siegelHeight p} ⊆ siegelCayley.target := fun p hp ↦ by
   rw [mem_ofPred_eq, siegelHeight_def, sub_nonneg] at hp
   exact mem_siegelCayley_target.2 fun h ↦
     add_I_ne_zero_of_im_nonneg ((sq_nonneg _).trans hp) (by rw [h, neg_add_cancel])
 
-/-- The Siegel domain lies in the target `{v ≠ -i}` of the Cayley transform. -/
+/-- The Siegel domain lies in the target $`\{v \ne -i\}` of the Cayley transform. -/
 theorem siegelDomain_subset_siegelCayley_target : siegelDomain E ⊆ siegelCayley.target :=
   fun _ hp ↦ setOf_siegelHeight_nonneg_subset_siegelCayley_target (by
     rw [mem_ofPred_eq]
     exact le_of_lt hp)
 
-/-- The denominator `‖1 - wₙ‖²` of the height identity is positive on the source. -/
+/-- The denominator $`\|1 - w_n\|^2` of the height identity is positive on the source. -/
 private theorem norm_one_sub_snd_sq_pos {w : WithLp 2 (E × ℂ)} (hw : w ∈ siegelCayley.source) :
     0 < ‖1 - w.snd‖ ^ 2 := by
   have : 1 - w.snd ≠ 0 := sub_ne_zero_of_ne (mem_siegelCayley_source.1 hw).symm
   positivity
 
-/-- The Cayley transform maps a point `w` of its source into the closed Siegel domain exactly
-when `w` lies in the closed unit ball. -/
+/-- The Cayley transform maps a point $`w` of its source into the closed Siegel domain exactly
+when $`w` lies in the closed unit ball. -/
 theorem siegelCayley_isImage_closedBall :
     siegelCayley.IsImage (closedBall (0 : WithLp 2 (E × ℂ)) 1) {p | 0 ≤ siegelHeight p} :=
   fun w hw ↦ by
@@ -320,7 +336,7 @@ theorem siegelCayley_isImage_closedBall :
     simp only [mem_ofPred_eq, siegelHeight_siegelCayley, mem_closedBall_zero_iff]
     rw [le_div_iff₀ h1, zero_mul, sub_nonneg, sq_le_one_iff₀ (norm_nonneg w)]
 
-/-- The Cayley transform maps a point `w` of its source into the Siegel domain exactly when `w`
+/-- The Cayley transform maps a point $`w` of its source into the Siegel domain exactly when $`w`
 lies in the open unit ball. -/
 theorem siegelCayley_isImage_ball :
     siegelCayley.IsImage (ball (0 : WithLp 2 (E × ℂ)) 1) (siegelDomain E) :=
@@ -330,14 +346,14 @@ theorem siegelCayley_isImage_ball :
       div_pos_iff_of_pos_right h1, sub_pos]
     rw [sq_lt_one_iff₀ (norm_nonneg w)]
 
-/-- The Cayley transform maps a point `w` of its source to the boundary `{ρ = 0}` of the Siegel
-domain exactly when `w` lies on the unit sphere. -/
+/-- The Cayley transform maps a point $`w` of its source to the boundary $`\{\rho = 0\}` of the
+Siegel domain exactly when $`w` lies on the unit sphere. -/
 theorem siegelCayley_isImage_sphere :
     siegelCayley.IsImage (sphere (0 : WithLp 2 (E × ℂ)) 1) {p | siegelHeight p = 0} := by
   have := (siegelCayley_isImage_closedBall (E := E)).diff siegelCayley_isImage_ball
   rwa [closedBall_sdiff_ball, setOf_siegelHeight_nonneg_sdiff_siegelDomain] at this
 
-/-- **The Cayley transform maps the open unit ball onto the Siegel domain.** -/
+/-- *The Cayley transform maps the open unit ball onto the Siegel domain.* -/
 theorem siegelCayley_image_ball :
     siegelCayley '' ball (0 : WithLp 2 (E × ℂ)) 1 = siegelDomain E := by
   have := (siegelCayley_isImage_ball (E := E)).image_eq
@@ -352,7 +368,7 @@ theorem siegelCayley_symm_image_siegelDomain :
     inter_eq_right.mpr siegelDomain_subset_siegelCayley_target] at this
 
 /-- A point of the closed unit ball lies in the source of the Cayley transform exactly when it is
-not the boundary point `b₀ = (0, 1)`. -/
+not the boundary point $`b_0 = (0, 1)`. -/
 theorem mem_siegelCayley_source_iff_ne {w : WithLp 2 (E × ℂ)} (hw : ‖w‖ ≤ 1) :
     w ∈ siegelCayley.source ↔ w ≠ toLp 2 (0, 1) := by
   rw [mem_siegelCayley_source]
@@ -363,8 +379,8 @@ theorem mem_siegelCayley_source_iff_ne {w : WithLp 2 (E × ℂ)} (hw : ‖w‖ �
   have hfst : w.fst = 0 := norm_eq_zero.mp (by nlinarith [norm_nonneg w.fst])
   exact (WithLp.ext_iff 2).2 (Prod.ext hfst h')
 
-/-- On a subset `S` of the closed unit ball, the source of the Cayley transform is `S` minus
-`b₀ = (0, 1)`. -/
+/-- On a subset {lean}`S` of the closed unit ball, the source of the Cayley transform is {lean}`S`
+minus $`b_0 = (0, 1)`. -/
 private theorem siegelCayley_source_inter_of_subset_closedBall {S : Set (WithLp 2 (E × ℂ))}
     (hS : S ⊆ closedBall 0 1) : siegelCayley.source ∩ S = S \ {toLp 2 (0, 1)} := by
   ext w
@@ -372,8 +388,8 @@ private theorem siegelCayley_source_inter_of_subset_closedBall {S : Set (WithLp 
   refine and_comm.trans (and_congr_right fun h ↦ ?_)
   exact mem_siegelCayley_source_iff_ne (mem_closedBall_zero_iff.mp (hS h))
 
-/-- The Cayley transform maps the closed unit ball minus `b₀ = (0, 1)` onto the closed Siegel
-domain `{ρ ≥ 0}`. -/
+/-- The Cayley transform maps the closed unit ball minus $`b_0 = (0, 1)` onto the closed Siegel
+domain $`\{\rho \ge 0\}`. -/
 theorem siegelCayley_image_closedBall_sdiff :
     siegelCayley '' (closedBall (0 : WithLp 2 (E × ℂ)) 1 \ {toLp 2 (0, 1)}) =
       {p | 0 ≤ siegelHeight p} := by
@@ -381,8 +397,8 @@ theorem siegelCayley_image_closedBall_sdiff :
   rwa [inter_eq_right.mpr setOf_siegelHeight_nonneg_subset_siegelCayley_target,
     siegelCayley_source_inter_of_subset_closedBall subset_rfl] at this
 
-/-- The Cayley transform maps the unit sphere minus `b₀ = (0, 1)` onto the boundary `{ρ = 0}` of
-the Siegel domain. -/
+/-- The Cayley transform maps the unit sphere minus $`b_0 = (0, 1)` onto the boundary
+$`\{\rho = 0\}` of the Siegel domain. -/
 theorem siegelCayley_image_sphere_sdiff :
     siegelCayley '' (sphere (0 : WithLp 2 (E × ℂ)) 1 \ {toLp 2 (0, 1)}) =
       {p | siegelHeight p = 0} := by
@@ -408,27 +424,27 @@ theorem coe_ballHomeomorphSiegelDomain_symm_apply (p : siegelDomain E) :
 
 /-! ### Analyticity -/
 
-/-- The Cayley transform is analytic on its source `{wₙ ≠ 1}`. -/
+/-- The Cayley transform is analytic on its source $`\{w_n \ne 1\}`. -/
 theorem analyticOnNhd_siegelCayley :
     AnalyticOnNhd ℂ (siegelCayley : WithLp 2 (E × ℂ) → E × ℂ) siegelCayley.source :=
   fun _ hw ↦ analyticAt_siegelCayley_toFun (mem_siegelCayley_source.1 hw)
 
-/-- The Cayley transform is smooth on its source `{wₙ ≠ 1}`. -/
+/-- The Cayley transform is smooth on its source $`\{w_n \ne 1\}`. -/
 theorem contDiffAt_siegelCayley {n : WithTop ℕ∞} {w : WithLp 2 (E × ℂ)}
     (hw : w ∈ siegelCayley.source) :
     ContDiffAt ℂ n (siegelCayley : WithLp 2 (E × ℂ) → E × ℂ) w :=
   (analyticOnNhd_siegelCayley.contDiffOn siegelCayley.open_source.uniqueDiffOn).contDiffAt
     (siegelCayley.open_source.mem_nhds hw)
 
-/-- The inverse Cayley transform is analytic on its source `{v ≠ -i}`. -/
+/-- The inverse Cayley transform is analytic on its source $`\{v \ne -i\}`. -/
 theorem analyticOnNhd_siegelCayley_symm :
     AnalyticOnNhd ℂ (siegelCayley.symm : E × ℂ → WithLp 2 (E × ℂ)) siegelCayley.target :=
   fun _ hp ↦ analyticAt_siegelCayley_invFun (mem_siegelCayley_target.1 hp)
 
-/-! ### Behaviour at the boundary point `b₀ = (0, 1)` -/
+/-! ### Behaviour at the boundary point $`b_0 = (0, 1)` -/
 
-/-- The Cayley transform sends the boundary point `b₀ = (0, 1)` to infinity: it tends to infinity
-as `w` approaches `b₀` within its source. -/
+/-- The Cayley transform sends the boundary point $`b_0 = (0, 1)` to infinity: it tends to infinity
+as $`w` approaches $`b_0` within its source. -/
 theorem tendsto_siegelCayley_nhdsWithin_source :
     Tendsto siegelCayley (𝓝[siegelCayley.source] (toLp 2 ((0 : E), (1 : ℂ))))
       (Bornology.cobounded (E × ℂ)) := by
@@ -442,7 +458,7 @@ theorem tendsto_siegelCayley_nhdsWithin_source :
   exact (tendsto_prod_iff'.mpr ⟨tendsto_top, h⟩).mono_right le_sup_right
 
 /-- The inverse Cayley transform sends infinity in the closed Siegel domain to the boundary
-point `b₀ = (0, 1)`. -/
+point $`b_0 = (0, 1)`. -/
 theorem tendsto_siegelCayley_symm_cobounded :
     Tendsto siegelCayley.symm (Bornology.cobounded (E × ℂ) ⊓ 𝓟 {p | 0 ≤ siegelHeight p})
       (𝓝 (toLp 2 ((0 : E), (1 : ℂ)))) := by
@@ -482,11 +498,13 @@ theorem tendsto_siegelCayley_symm_cobounded :
 /-! ### The extension to the closed ball -/
 
 open scoped Classical in
-/-- The Cayley transform extended to all of `WithLp 2 (E × ℂ)` with values in the one-point
-compactification of `E × ℂ`, sending the boundary point `b₀ = (0, 1)` to `∞`. On the closed unit
-ball it is continuous and injective (`TauCeti.continuousOn_siegelCayleyOnePoint`,
-`TauCeti.injOn_siegelCayleyOnePoint`), and for finite-dimensional `E` it is a homeomorphism onto
-the closure of the Siegel domain (`TauCeti.closedBallHomeomorphClosureSiegelDomain`). -/
+/-- The Cayley transform extended to all of {lean}`WithLp 2 (E × ℂ)` with values in the one-point
+compactification of $`E \times \mathbb{C}`, sending the boundary point $`b_0 = (0, 1)` to $`\infty`.
+On the closed unit ball it is continuous and injective
+({forward}`TauCeti.continuousOn_siegelCayleyOnePoint`,
+{forward}`TauCeti.injOn_siegelCayleyOnePoint`), and for finite-dimensional {lean}`E` it is a
+homeomorphism onto the closure of the Siegel domain
+({forward}`TauCeti.closedBallHomeomorphClosureSiegelDomain`). -/
 noncomputable def siegelCayleyOnePoint (w : WithLp 2 (E × ℂ)) : OnePoint (E × ℂ) :=
   if w = toLp 2 (0, 1) then ∞ else (siegelCayley w : OnePoint (E × ℂ))
 
@@ -495,7 +513,7 @@ theorem siegelCayleyOnePoint_toLp_zero_one :
     siegelCayleyOnePoint (toLp 2 ((0 : E), (1 : ℂ))) = ∞ := by
   simp [siegelCayleyOnePoint]
 
-/-- Away from `b₀ = (0, 1)`, the extended Cayley transform is the Cayley transform. -/
+/-- Away from $`b_0 = (0, 1)`, the extended Cayley transform is the Cayley transform. -/
 theorem siegelCayleyOnePoint_of_ne {w : WithLp 2 (E × ℂ)} (hw : w ≠ toLp 2 (0, 1)) :
     siegelCayleyOnePoint w = (siegelCayley w : OnePoint (E × ℂ)) := by
   simp [siegelCayleyOnePoint, hw]
@@ -552,8 +570,8 @@ private theorem isCompact_closedBall_withLp [FiniteDimensional ℂ E] :
   have := FiniteDimensional.proper ℂ (WithLp 2 (E × ℂ))
   exact isCompact_closedBall 0 1
 
-/-- For finite-dimensional `E`, the extended Cayley transform maps the closed unit ball onto the
-closure of the Siegel domain in the one-point compactification of `E × ℂ`. -/
+/-- For finite-dimensional {lean}`E`, the extended Cayley transform maps the closed unit ball onto
+the closure of the Siegel domain in the one-point compactification of $`E \times \mathbb{C}`. -/
 theorem siegelCayleyOnePoint_image_closedBall [FiniteDimensional ℂ E] :
     siegelCayleyOnePoint '' closedBall (0 : WithLp 2 (E × ℂ)) 1 =
       closure (((↑) : E × ℂ → OnePoint (E × ℂ)) '' siegelDomain E) := by
@@ -567,10 +585,10 @@ theorem siegelCayleyOnePoint_image_closedBall [FiniteDimensional ℂ E] :
   · exact (isCompact_closedBall_withLp.image_of_continuousOn
       continuousOn_siegelCayleyOnePoint).isClosed
 
-/-- **The Cayley transform extends to the closed ball.** For finite-dimensional `E`, the extended
-Cayley transform is a homeomorphism from the closed unit ball of `WithLp 2 (E × ℂ)` onto the
-closure of the Siegel domain in the one-point compactification of `E × ℂ`, sending `b₀ = (0, 1)`
-to `∞`. -/
+/-- *The Cayley transform extends to the closed ball.* For finite-dimensional {lean}`E`, the
+extended Cayley transform is a homeomorphism from the closed unit ball of {lean}`WithLp 2 (E × ℂ)`
+onto the closure of the Siegel domain in the one-point compactification of $`E \times \mathbb{C}`,
+sending $`b_0 = (0, 1)` to $`\infty`. -/
 noncomputable def closedBallHomeomorphClosureSiegelDomain [FiniteDimensional ℂ E] :
     closedBall (0 : WithLp 2 (E × ℂ)) 1 ≃ₜ
       closure (((↑) : E × ℂ → OnePoint (E × ℂ)) '' siegelDomain E) :=
@@ -596,13 +614,13 @@ open ComplexConjugate
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
 
-/-- The height function is smooth when `F` is a complex inner product space. -/
+/-- The height function is smooth when {lean}`F` is a complex inner product space. -/
 theorem contDiff_siegelHeight {n : WithTop ℕ∞} : ContDiff ℝ n (siegelHeight : F × ℂ → ℝ) := by
   unfold siegelHeight
   exact (imCLM.contDiff.comp contDiff_snd).sub ((contDiff_norm_sq ℂ).comp contDiff_fst)
 
-/-- The complex-linear extension of the real differential of `ρ` at `(u, v)`, twice its
-`(1, 0)`-part `∂ρ`, is `(a, s) ↦ -(i s + 2 ⟪u, a⟫)`. -/
+/-- The complex-linear extension of the real differential of $`\rho` at $`(u, v)`, twice its
+$`(1, 0)`-part $`\partial\rho`, is $`(a, s) \mapsto -(i s + 2 \langle u, a \rangle)`. -/
 private theorem extendRCLike_fderiv_siegelHeight (p x : F × ℂ) :
     StrongDual.extendRCLike (𝕜 := ℂ) (fderiv ℝ siegelHeight p) x =
       -(I * x.2 + 2 * inner ℂ p.1 x.1) := by
@@ -623,8 +641,8 @@ private theorem extendRCLike_fderiv_siegelHeight (p x : F × ℂ) :
   push_cast
   linear_combination (-I) * re_add_im x.2 + (x.2.im : ℂ) * I_sq
 
-/-- **The Levi form of the height function** is minus the inner product of the `F`-components:
-`Im v` is pluriharmonic and the Levi form of `‖u‖²` is the inner product. -/
+/-- *The Levi form of the height function* is minus the inner product of the {lean}`F`-components:
+$`\operatorname{Im} v` is pluriharmonic and the Levi form of $`\|u\|^2` is the inner product. -/
 theorem leviForm_siegelHeight_apply (p x y : F × ℂ) :
     leviForm siegelHeight p x y = -inner ℂ x.1 y.1 := by
   have hre : ContDiffAt ℂ 2 (fun p : F × ℂ ↦ -I * p.2) p :=
@@ -642,11 +660,13 @@ theorem leviForm_siegelHeight_apply (p x y : F × ℂ) :
   rw [hsplit, leviForm_add hre' hnorm, leviForm_re_eq_zero hre, leviForm_neg]
   simp [hfst]
 
-/-- **The Levi form of `-log ρ`** on the Siegel domain: at a point `p = (u, v)` with `ρ(p) > 0`,
-`L(x, y) = ⟪a, a'⟫ / ρ + conj (i s + 2 ⟪u, a⟫) (i s' + 2 ⟪u, a'⟫) / (4 ρ²)` for
-`x = (a, s)` and `y = (a', s')`. For `F = 0`, where the Siegel domain is the upper half-plane,
-this is `conj s s' / (4 (Im v)²)`: the Riemannian metric `2 Re L(x, x)` of `i ∂\bar∂ (-log ρ)` is
-`(dx² + dy²) / (2 y²)`, half of the Poincaré metric. -/
+/-- *The Levi form of $`-\log \rho`* on the Siegel domain: at a point $`p = (u, v)` with
+$`\rho(p) > 0`,
+$`L(x, y) = \langle a, a' \rangle / \rho + \overline{(i s + 2 \langle u, a \rangle)} (i s' + 2 \langle u, a' \rangle) / (4 \rho^2)`
+for $`x = (a, s)` and $`y = (a', s')`. For $`F = 0`, where the Siegel domain is the upper
+half-plane, this is $`\overline{s} s' / (4 (\operatorname{Im} v)^2)`: the Riemannian metric
+$`2 \operatorname{Re} L(x, x)` of $`i \partial\bar\partial (-\log \rho)` is
+$`(dx^2 + dy^2) / (2 y^2)`, half of the Poincaré metric. -/
 theorem leviForm_neg_log_siegelHeight_apply {p : F × ℂ} (hp : 0 < siegelHeight p)
     (x y : F × ℂ) :
     leviForm (fun p ↦ -Real.log (siegelHeight p)) p x y =
@@ -665,11 +685,12 @@ theorem leviForm_neg_log_siegelHeight_apply {p : F × ℂ} (hp : 0 < siegelHeigh
   push_cast
   ring
 
-/-- **The Cayley transform pulls back the Kähler form of the Siegel domain to that of the ball.**
-For a complex inner product space `F` and `w` in the open unit ball of `WithLp 2 (F × ℂ)`, the Levi
-form of `-log ρ` at `C(w)`, evaluated on the images of `v` and `v'` under the derivative of `C` at
-`w`, is the Levi form of `-log (1 - ‖z‖²)` at `w` evaluated on `v` and `v'`. The two potentials
-differ by the pluriharmonic function `log ‖1 - wₙ‖²`. -/
+/-- *The Cayley transform pulls back the Kähler form of the Siegel domain to that of the ball.* For
+a complex inner product space {lean}`F` and {lean}`w` in the open unit ball of
+{lean}`WithLp 2 (F × ℂ)`, the Levi form of $`-\log \rho` at $`C(w)`, evaluated on the images of
+{lean}`v` and {lean}`v'` under the derivative of $`C` at {lean}`w`, is the Levi form of
+$`-\log(1 - \|z\|^2)` at {lean}`w` evaluated on {lean}`v` and {lean}`v'`. The two potentials differ
+by the pluriharmonic function $`\log \|1 - w_n\|^2`. -/
 theorem leviForm_neg_log_siegelHeight_siegelCayley {w : WithLp 2 (F × ℂ)} (hw : ‖w‖ < 1)
     (v v' : WithLp 2 (F × ℂ)) :
     leviForm (fun p ↦ -Real.log (siegelHeight p)) (siegelCayley w)

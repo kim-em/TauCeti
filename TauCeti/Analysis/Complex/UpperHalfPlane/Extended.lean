@@ -7,23 +7,32 @@ module
 
 public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 public import Mathlib.Topology.Compactification.OnePoint.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Points of `ℍ ∪ ∂ℍ` as complex numbers
+# Points of $`\mathbb{H} \cup \partial\mathbb{H}` as complex numbers
 
-Points of `ℍ ∪ ∂ℍ` are modelled as `ℍ ⊕ OnePoint ℝ`: a point of `ℍ` (`Sum.inl`) or an ideal
-point (`Sum.inr`). Every such point other than `∞` is a complex number of nonnegative imaginary
-part, `toComplex p`, and `toComplex` is injective away from `∞` (`toComplex_injOn`).
+Points of $`\mathbb{H} \cup \partial\mathbb{H}` are modelled as {forward_lean}`ℍ ⊕ OnePoint ℝ`: a
+point of $`\mathbb{H}` ({name}`Sum.inl`) or an ideal point ({name}`Sum.inr`). Every such point other
+than $`\infty` is a complex number of nonnegative imaginary part,
+{forward_lean (ns := TauCeti.UpperHalfPlane)}`toComplex p`, and
+{forward (full := TauCeti.UpperHalfPlane.toComplex)}`toComplex` is injective away from $`\infty`
+({forward (full := TauCeti.UpperHalfPlane.toComplex_injOn)}`toComplex_injOn`).
 
 ## Main declarations
 
-* `TauCeti.UpperHalfPlane.toComplex`: a point of `ℍ ⊕ OnePoint ℝ` as a complex number, with
-  `im_toComplex_nonneg` and `toComplex_injOn`.
+* {forward}`TauCeti.UpperHalfPlane.toComplex`: a point of {forward_lean}`ℍ ⊕ OnePoint ℝ` as a
+  complex number, with
+  {forward (full := TauCeti.UpperHalfPlane.im_toComplex_nonneg)}`im_toComplex_nonneg` and
+  {forward (full := TauCeti.UpperHalfPlane.toComplex_injOn)}`toComplex_injOn`.
 
 ## Source
 
-Walkden, *Hyperbolic geometry* (MATH32051 lecture notes, Manchester 2019), §7.1 (the closure
-`ℍ ∪ ∂ℍ` of the upper half-plane, with `∂ℍ = ℝ ∪ {∞}`).
+Walkden, _Hyperbolic geometry_ (MATH32051 lecture notes, Manchester 2019), §7.1 (the closure
+$`\mathbb{H} \cup \partial\mathbb{H}` of the upper half-plane, with
+$`\partial\mathbb{H} = \mathbb{R} \cup \{\infty\}`).
 -/
 
 public section
@@ -35,9 +44,9 @@ open scoped OnePoint
 
 namespace TauCeti.UpperHalfPlane
 
-/-- A point of `ℍ ∪ ∂ℍ` other than `∞`, as a complex number of nonnegative imaginary part: a
-point of `ℍ` is itself and a real ideal point `x` is `x`. The value at `∞` is `0`
-(`toComplex_inr_infty`), and carries no meaning. -/
+/-- A point of $`\mathbb{H} \cup \partial\mathbb{H}` other than $`\infty`, as a complex number of
+nonnegative imaginary part: a point of $`\mathbb{H}` is itself and a real ideal point $`x` is $`x`.
+The value at $`\infty` is $`0` ({forward}`toComplex_inr_infty`), and carries no meaning. -/
 def toComplex : ℍ ⊕ OnePoint ℝ → ℂ :=
   Sum.elim (↑) fun ξ ↦ ((OnePoint.elim ξ 0 id : ℝ) : ℂ)
 
@@ -49,18 +58,19 @@ theorem toComplex_inl (z : ℍ) : toComplex (.inl z) = z :=
 theorem toComplex_inr_coe (x : ℝ) : toComplex (.inr (x : OnePoint ℝ)) = x :=
   (rfl)
 
-/-- The junk value of `toComplex` at `∞`. -/
+/-- The junk value of {name}`toComplex` at $`\infty`. -/
 @[simp]
 theorem toComplex_inr_infty : toComplex (.inr ∞) = 0 :=
   Complex.ofReal_zero
 
-/-- The imaginary part of a point of `ℍ ∪ ∂ℍ` is nonnegative. -/
+/-- The imaginary part of a point of $`\mathbb{H} \cup \partial\mathbb{H}` is nonnegative. -/
 theorem im_toComplex_nonneg (p : ℍ ⊕ OnePoint ℝ) : 0 ≤ (toComplex p).im := by
   rcases p with z | ξ
   · exact z.im_pos.le
   · induction ξ using OnePoint.rec <;> simp
 
-/-- Two points of `ℍ ∪ ∂ℍ` other than `∞` with the same complex value are equal. -/
+/-- Two points of $`\mathbb{H} \cup \partial\mathbb{H}` other than $`\infty` with the same complex
+value are equal. -/
 theorem toComplex_injOn : Set.InjOn toComplex {p | p ≠ .inr ∞} := by
   rintro (z | ξ) hp (w | η) hq h
   · exact congrArg _ (UpperHalfPlane.coe_injective h)

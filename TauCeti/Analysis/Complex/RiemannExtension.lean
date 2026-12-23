@@ -24,9 +24,10 @@ set_option doc.verso true
 
 A holomorphic function which is locally bounded near the common zero set $`A` of a family of
 holomorphic functions on an open subset $`U` of a finite-dimensional complex normed space extends
-holomorphically across $`A`. This is the Riemann extension theorem of several complex variables;
-in dimension one, $`z \mapsto z^{-1}` on `{0}ᶜ` shows that the boundedness assumption is needed
-(`TauCeti.not_exists_differentiable_and_eqOn_inv_compl_zero`).
+holomorphically across $`A`. This is the Riemann extension theorem of several complex variables; in
+dimension one, $`z \mapsto z^{-1}` on {lean}`({0}ᶜ : Set ℂ)` shows that the boundedness assumption
+is needed
+({name (scope := "TauCeti.Analysis.Complex.Hartogs")}`TauCeti.not_exists_differentiable_and_eqOn_inv_compl_zero`).
 
 No assumption on the size of $`A` is needed. Near a point where some function of the family does not
 vanish identically, $`A` lies in a hypersurface. Near any other point, the identity theorem makes
@@ -37,13 +38,14 @@ The local statement covers any set $`A` contained in the zero set of one holomor
 that does not vanish identically near the point $`x_0`. Choose a direction $`v` along which
 $`t \mapsto h (x_0 + t \cdot v)` does not vanish identically, and a circle $`\|t\| = r` on which it
 has no zero. Then $`h (z + t \cdot v)` has no zero on that circle for all $`z` near $`x_0`, and the
-extension is the Cauchy integral `z ↦ (2πi)⁻¹ • ∮ ζ in C(0, r), ζ⁻¹ • f (z + ζ • v)`, which is
-analytic in $`z` because $`f` is analytic near the compact set swept out by the circle. It agrees
-with $`f` off $`A` because each slice $`t \mapsto f (z + t \cdot v)` extends across the discrete
-zero set of $`t \mapsto h (z + t \cdot v)` by the one-variable removable singularity theorem
-({name}`TauCeti.exists_differentiableOn_eqOn_sdiff_of_bddAbove`). This first gives agreement off the
-whole zero set of $`h`, and then off $`A` by continuity, since the zeros of $`h` have empty interior
-near $`x_0`.
+extension is the Cauchy integral
+$`z \mapsto (2\pi i)^{-1} \cdot \oint_{\zeta \in C(0, r)} \zeta^{-1} \cdot f(z + \zeta \cdot v)`,
+which is analytic in $`z` because $`f` is analytic near the compact set swept out by the circle. It
+agrees with $`f` off $`A` because each slice $`t \mapsto f (z + t \cdot v)` extends across the
+discrete zero set of $`t \mapsto h (z + t \cdot v)` by the one-variable removable singularity
+theorem ({name}`TauCeti.exists_differentiableOn_eqOn_sdiff_of_bddAbove`). This first gives agreement
+off the whole zero set of $`h`, and then off $`A` by continuity, since the zeros of $`h` have empty
+interior near $`x_0`.
 
 The parametric Cauchy integral step follows the coordinate-hyperplane case
 {name}`TauCeti.exists_analyticOnNhd_prod_eqOn` in
@@ -217,13 +219,13 @@ theorem exists_analyticAt_and_eventuallyEq_nhdsWithin_of_bddAbove {f : E → F} 
   filter_upwards [ball_mem_nhds x₀ hε] with z hz hzA using hGf ⟨hz, hzA⟩
 
 /-- *The Riemann extension theorem.* Let {lean}`U` be an open subset of a finite-dimensional complex
-normed space and `A = {z | ∀ i, g i z = 0}` the common zero set of a family of functions analytic on
-{lean}`U`. Every map into a complete complex normed space that is complex differentiable on `U \ A`
-and bounded off $`A` near every point of {lean}`U` agrees on `U \ A` with a function analytic on
-{lean}`U`.
+normed space and $`A` = {lean}`{z | ∀ i, g i z = 0}` the common zero set of a family of functions
+analytic on {lean}`U`. Every map into a complete complex normed space that is complex differentiable
+on $`U \setminus A` and bounded off $`A` near every point of {lean}`U` agrees on $`U \setminus A`
+with a function analytic on {lean}`U`.
 
-When $`A` has empty interior, `U \ A` is dense in {lean}`U` and the extension is unique on {lean}`U`
-by {name}`Set.EqOn.of_subset_closure`. -/
+When $`A` has empty interior, $`U \setminus A` is dense in {lean}`U` and the extension is unique on
+{lean}`U` by {name}`Set.EqOn.of_subset_closure`. -/
 theorem exists_analyticOnNhd_eqOn_sdiff_setOf_forall_eq_zero {ι : Type*} {g : ι → E → ℂ}
     {U : Set E} (hU : IsOpen U) (hg : ∀ i, AnalyticOnNhd ℂ (g i) U) {f : E → F}
     (hf : DifferentiableOn ℂ f (U \ {z | ∀ i, g i z = 0}))

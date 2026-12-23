@@ -10,13 +10,16 @@ import TauCeti.Analysis.Complex.RiemannSurface.FunctionField.Order
 import Mathlib.RingTheory.Polynomial.IsIntegral
 import TauCeti.RingTheory.Valuation.Root.Monic
 
+set_option doc.verso true
+
 /-!
 # Integral functions over a finite map to the sphere
 
-For a finite holomorphic map `β : X → OnePoint ℂ` from a compact connected Riemann surface,
-the integral closure of `ℂ[β]` in the meromorphic function field of `X` consists exactly of
-functions with no poles away from the fibre over infinity. This makes holomorphy on the affine
-part of `X` an algebraic condition, suitable for transport by field automorphisms.
+For a finite holomorphic map $`\beta : X \to \operatorname{OnePoint}(\mathbb{C})` from a compact
+connected Riemann surface, the integral closure of $`\mathbb{C}[\beta]` in the meromorphic function
+field of $`X` consists exactly of functions with no poles away from the fibre over infinity. This
+makes holomorphy on the affine part of $`X` an algebraic condition, suitable for transport by field
+automorphisms.
 
 The forward implication uses the order valuation at each point. For the reverse implication,
 the coefficients of the fibre polynomial are holomorphic at every finite point of the sphere,
@@ -24,9 +27,9 @@ so they are polynomials in its coordinate.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, §8, for the polynomial equation obtained from
+* Otto Forster, _Lectures on Riemann Surfaces_, §8, for the polynomial equation obtained from
   the elementary symmetric functions along the fibres of a finite map.
-* Goro Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions*, §§6.1–6.2,
+* Goro Shimura, _Introduction to the Arithmetic Theory of Automorphic Functions_, §§6.1–6.2,
   for the application to holomorphic modular functions and coefficient automorphisms.
 -/
 
@@ -40,7 +43,8 @@ namespace TauCeti.RiemannSurface.MeromorphicFunction
 variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(ℂ) 1 X]
   [ConnectedSpace X]
 
-/-- A meromorphic function integral over `ℂ[g]` has no poles at points where `g` is finite. -/
+/-- A meromorphic function integral over $`\mathbb{C}[g]` has no poles at points where {lean}`g` is
+finite. -/
 theorem apply_ne_infty_of_isIntegral_adjoin_singleton {f g : MeromorphicFunction X}
     (hf : IsIntegral (Algebra.adjoin ℂ {g}) f) {x : X} (hg : g x ≠ ∞) : f x ≠ ∞ := by
   have hA : ∀ a ∈ Algebra.adjoin ℂ ({g} : Set (MeromorphicFunction X)), a x ≠ ∞ := by
@@ -67,8 +71,8 @@ theorem apply_ne_infty_of_isIntegral_adjoin_singleton {f g : MeromorphicFunction
 variable [CompactSpace X] [T2Space X] (β : FiniteHolomorphicMap X (OnePoint ℂ))
   (f : MeromorphicFunction X)
 
-/-- A meromorphic function on a compact connected Riemann surface is integral over `ℂ[β]`
-exactly when it has no poles away from the fibre over infinity. -/
+/-- A meromorphic function on a compact connected Riemann surface is integral over
+$`\mathbb{C}[\beta]` exactly when it has no poles away from the fibre over infinity. -/
 theorem isIntegral_adjoin_comap_coordinate_iff :
     IsIntegral (Algebra.adjoin ℂ {comap β β.holomorphic β.nonconstant coordinate}) f ↔
       ∀ x, β x ≠ ∞ → f x ≠ ∞ := by

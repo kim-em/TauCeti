@@ -13,45 +13,50 @@ import TauCeti.Analysis.Analytic.Binomial
 import TauCeti.Analysis.Asymptotics.Sum.Telescoping
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.RingTheory.Binomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The coefficients of `(1 - z) ^ (-α)`: leading term and first-order rate
+# The coefficients of $`(1 - z)^{-\alpha}`: leading term and first-order rate
 
-The `n`-th Taylor coefficient of `(1 - z) ^ (-α)` at `0` is the generalized binomial coefficient
-`Ring.choose (α + n - 1) n = α (α + 1) ⋯ (α + n - 1) / n!`
-(`Complex.one_div_one_sub_cpow_hasFPowerSeriesOnBall_zero`). These coefficients are the
-comparison scale of singularity analysis: the transfer theorems compare a generating function
-with `(1 - z) ^ (-α)` near its dominant singularity, and read off the asymptotics of its
-coefficients from those of `(1 - z) ^ (-α)`.
+The $`n`-th Taylor coefficient of $`(1 - z)^{-\alpha}` at $`0` is the generalized binomial
+coefficient $`\binom{\alpha + n - 1}{n} = \alpha (\alpha + 1) \cdots (\alpha + n - 1) / n!`
+({name}`Complex.one_div_one_sub_cpow_hasFPowerSeriesOnBall_zero`). These coefficients are the
+comparison scale of singularity analysis: the transfer theorems compare a generating function with
+$`(1 - z)^{-\alpha}` near its dominant singularity, and read off the asymptotics of its coefficients
+from those of $`(1 - z)^{-\alpha}`.
 
-This file proves, for every complex `α`, that
-`Ring.choose (α + n - 1) n = n ^ (α - 1) / Γ(α) + O(n ^ (Re α - 2))`
-as `n → ∞`, the first term of the expansion of Flajolet–Sedgewick, Theorem VI.1. In particular
-`Ring.choose (α + n - 1) n ∼ n ^ (α - 1) / Γ(α)`. Here `(Γ α)⁻¹` is Lean's reciprocal of
-`Complex.Gamma`, which vanishes at `α = 0, -1, -2, …`, where both sides are `0` for large `n`.
+This file proves, for every complex $`\alpha`, that
+$`\binom{\alpha + n - 1}{n} = n^{\alpha - 1} / \Gamma(\alpha) + O(n^{\operatorname{Re} \alpha - 2})`
+as $`n \to \infty`, the first term of the expansion of Flajolet–Sedgewick, Theorem VI.1. In
+particular $`\binom{\alpha + n - 1}{n} \sim n^{\alpha - 1} / \Gamma(\alpha)`. Here
+$`(\Gamma \alpha)^{-1}` is Lean's reciprocal of {name}`Complex.Gamma`, which vanishes at
+$`\alpha = 0, -1, -2, \ldots`, where both sides are $`0` for large $`n`.
 
 The leading term is Euler's limit formula in Pochhammer form
-(`Complex.tendsto_ascPochhammer_eval_div_natCast_cpow_mul_factorial`). For the rate, the
-normalized coefficients `vₙ = Ring.choose (α + n - 1) n / n ^ (α - 1)` satisfy
-`vₙ₊₁ = vₙ (1 + 1/n) ^ (-α) (1 + α/n)`, and the binomial series shows that the last two factors
-are `1 + O(n⁻²)`. Summing the increments, `vₙ - 1/Γ(α) = O(n⁻¹)`
-(`TauCeti.isBigO_sub_of_tendsto_of_isBigO_succ_sub`).
+({name}`Complex.tendsto_ascPochhammer_eval_div_natCast_cpow_mul_factorial`). For the rate, the
+normalized coefficients $`v_n = \binom{\alpha + n - 1}{n} / n^{\alpha - 1}` satisfy
+$`v_{n+1} = v_n (1 + 1/n)^{-\alpha} (1 + \alpha/n)`, and the binomial series shows that the last two
+factors are $`1 + O(n^{-2})`. Summing the increments, $`v_n - 1/\Gamma(\alpha) = O(n^{-1})`
+({name}`TauCeti.isBigO_sub_of_tendsto_of_isBigO_succ_sub`).
 
 ## Main results
 
-* `TauCeti.tendsto_ringChoose_add_sub_one_div_cpow`:
-  `Ring.choose (α + n - 1) n / n ^ (α - 1) → 1/Γ(α)`.
-* `TauCeti.isEquivalent_ringChoose_add_sub_one`:
-  `Ring.choose (α + n - 1) n ∼ n ^ (α - 1) / Γ(α)`.
-* `TauCeti.isBigO_ringChoose_add_sub_one_sub`:
-  `Ring.choose (α + n - 1) n - n ^ (α - 1) / Γ(α) = O(n ^ (Re α - 2))`.
-* `TauCeti.isBigO_ringChoose_add_sub_one`: `Ring.choose (α + n - 1) n = O(n ^ (Re α - 1))`.
+* {forward}`TauCeti.tendsto_ringChoose_add_sub_one_div_cpow`:
+  $`\binom{\alpha + n - 1}{n} / n^{\alpha - 1} \to 1/\Gamma(\alpha)`.
+* {forward}`TauCeti.isEquivalent_ringChoose_add_sub_one`:
+  $`\binom{\alpha + n - 1}{n} \sim n^{\alpha - 1} / \Gamma(\alpha)`.
+* {forward}`TauCeti.isBigO_ringChoose_add_sub_one_sub`:
+  $`\binom{\alpha + n - 1}{n} - n^{\alpha - 1} / \Gamma(\alpha) = O(n^{\operatorname{Re} \alpha - 2})`.
+* {forward}`TauCeti.isBigO_ringChoose_add_sub_one`:
+  $`\binom{\alpha + n - 1}{n} = O(n^{\operatorname{Re} \alpha - 1})`.
 
 ## References
 
-* P. Flajolet and R. Sedgewick, *Analytic Combinatorics*, Cambridge University Press, 2009,
+* P. Flajolet and R. Sedgewick, _Analytic Combinatorics_, Cambridge University Press, 2009,
   Theorem VI.1, p. 381.
-* R. Pemantle, M. C. Wilson and S. Melczer, *Analytic Combinatorics in Several Variables*, 2nd ed.,
+* R. Pemantle, M. C. Wilson and S. Melczer, _Analytic Combinatorics in Several Variables_, 2nd ed.,
   Cambridge University Press, 2024, Lemma 3.10, p. 68.
 -/
 
@@ -62,8 +67,8 @@ open scoped Nat Topology
 
 namespace TauCeti
 
-/-- The Taylor coefficients of `(1 - z) ^ (-α)`, normalized by `n ^ (α - 1)`, tend to
-`1/Γ(α)`, for every complex `α`. -/
+/-- The Taylor coefficients of $`(1 - z)^{-\alpha}`, normalized by $`n^{\alpha - 1}`, tend to
+$`1/\Gamma(\alpha)`, for every complex {lean}`α`. -/
 theorem tendsto_ringChoose_add_sub_one_div_cpow (α : ℂ) :
     Tendsto (fun n : ℕ ↦ Ring.choose (α + n - 1) n / (n : ℂ) ^ (α - 1)) atTop
       (𝓝 (Gamma α)⁻¹) := by
@@ -71,9 +76,9 @@ theorem tendsto_ringChoose_add_sub_one_div_cpow (α : ℂ) :
   rw [← Ring.multichoose_eq, Ring.multichoose_eq_inv_factorial_mul_eval_ascPochhammer,
     inv_mul_eq_div, div_div, mul_comm]
 
-/-- **Leading term of the coefficients of `(1 - z) ^ (-α)`**:
-`Ring.choose (α + n - 1) n ∼ n ^ (α - 1) / Γ(α)` for every complex `α`. At
-`α = 0, -1, -2, …` both sides vanish for large `n`. -/
+/-- *Leading term of the coefficients of $`(1 - z)^{-\alpha}`*:
+$`\binom{\alpha + n - 1}{n} \sim n^{\alpha - 1} / \Gamma(\alpha)` for every complex {lean}`α`. At
+$`\alpha = 0, -1, -2, \ldots` both sides vanish for large $`n`. -/
 theorem isEquivalent_ringChoose_add_sub_one (α : ℂ) :
     (fun n : ℕ ↦ Ring.choose (α + n - 1) n) ~[atTop]
       fun n ↦ (n : ℂ) ^ (α - 1) * (Gamma α)⁻¹ := by
@@ -95,9 +100,9 @@ theorem isEquivalent_ringChoose_add_sub_one (α : ℂ) :
     refine this.congr' ?_
     exact Eventually.of_forall fun n ↦ by simp only [Pi.div_apply, div_div]
 
-/-- The ratio of consecutive normalized coefficients of `(1 - z) ^ (-α)`:
-`vₙ₊₁ = vₙ (1 + 1/n) ^ (-α) (1 + α/n)` for `vₙ = Ring.choose (α + n - 1) n / n ^ (α - 1)`
-and `n ≠ 0`. -/
+/-- The ratio of consecutive normalized coefficients of $`(1 - z)^{-\alpha}`:
+$`v_{n+1} = v_n (1 + 1/n)^{-\alpha} (1 + \alpha/n)` for
+$`v_n = \binom{\alpha + n - 1}{n} / n^{\alpha - 1}` and $`n \ne 0`. -/
 private theorem ringChoose_div_cpow_succ (α : ℂ) {n : ℕ} (hn : n ≠ 0) :
     Ring.choose (α + (n + 1 : ℕ) - 1) (n + 1) / ((n + 1 : ℕ) : ℂ) ^ (α - 1) =
       Ring.choose (α + n - 1) n / (n : ℂ) ^ (α - 1) *
@@ -124,8 +129,9 @@ private theorem ringChoose_div_cpow_succ (α : ℂ) {n : ℕ} (hn : n ≠ 0) :
   field_simp
   ring
 
-/-- **First-order rate for the coefficients of `(1 - z) ^ (-α)`**: for every complex `α`,
-`Ring.choose (α + n - 1) n = n ^ (α - 1) / Γ(α) + O(n ^ (Re α - 2))`. -/
+/-- *First-order rate for the coefficients of $`(1 - z)^{-\alpha}`*: for every complex {lean}`α`,
+$`\binom{\alpha + n - 1}{n} = n^{\alpha - 1} / \Gamma(\alpha) + O(n^{\operatorname{Re} \alpha - 2})`.
+-/
 theorem isBigO_ringChoose_add_sub_one_sub (α : ℂ) :
     (fun n : ℕ ↦ Ring.choose (α + n - 1) n - (n : ℂ) ^ (α - 1) * (Gamma α)⁻¹) =O[atTop]
       fun n ↦ (n : ℝ) ^ (α.re - 2) := by
@@ -164,7 +170,7 @@ theorem isBigO_ringChoose_add_sub_one_sub (α : ℂ) :
     rw [show α.re - 2 = α.re - 1 - 1 by ring, Real.rpow_sub_one (by exact_mod_cast hn) (α.re - 1),
       div_eq_mul_inv, pow_one]
 
-/-- The coefficients of `(1 - z) ^ (-α)` are `O(n ^ (Re α - 1))`. -/
+/-- The coefficients of $`(1 - z)^{-\alpha}` are $`O(n^{\operatorname{Re} \alpha - 1})`. -/
 theorem isBigO_ringChoose_add_sub_one (α : ℂ) :
     (fun n : ℕ ↦ Ring.choose (α + n - 1) n) =O[atTop] fun n ↦ (n : ℝ) ^ (α.re - 1) := by
   refine (isEquivalent_ringChoose_add_sub_one α).isBigO.trans (IsBigO.of_bound ‖(Gamma α)⁻¹‖ ?_)

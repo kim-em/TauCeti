@@ -8,26 +8,30 @@ module
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Analysis.SpecificLimits.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Iterating a map that contracts `|a - b|² / (Im a Im b)`
+# Iterating a map that contracts $`|a - b|^2 / (\operatorname{Im} a \operatorname{Im} b)`
 
-For points `a`, `b` of the upper half-plane, the quantity `|a - b|² / (Im a Im b)` is
-`4 sinh² (d(a, b) / 2)`, where `d` is the hyperbolic distance. A self-map `f` of a set `S` of the
-upper half-plane that multiplies this quantity by at most `c²`, for a constant `|c| < 1`, need
-not be a contraction for `d`, but on a set where the imaginary parts are bounded its iterates
-still converge: the consecutive steps decay geometrically, `|fⁿ(w) - fⁿ⁺¹(w)| ≤ K |c|ⁿ`.
+For points $`a`, $`b` of the upper half-plane, the quantity
+$`|a - b|^2 / (\operatorname{Im} a \operatorname{Im} b)` is $`4 \sinh^2 (d(a, b) / 2)`, where $`d`
+is the hyperbolic distance. A self-map $`f` of a set $`S` of the upper half-plane that multiplies
+this quantity by at most $`c^2`, for a constant $`|c| < 1`, need not be a contraction for $`d`, but
+on a set where the imaginary parts are bounded its iterates still converge: the consecutive steps
+decay geometrically, $`|f^n(w) - f^{n+1}(w)| \le K |c|^n`.
 
 This is the mechanism behind the convergence of the fixed-point iterations that solve the
 self-consistent equations for resolvent transforms, such as the Pastur equation
-`m = ∫ (x - z - t m)⁻¹ dν(x)`: the Cauchy–Schwarz inequality gives the contraction of the
-quantity above, and the solutions are bounded by `(Im z)⁻¹` times the mass.
+$`m = \int (x - z - t m)^{-1} \, d\nu(x)`: the Cauchy–Schwarz inequality gives the contraction of
+the quantity above, and the solutions are bounded by $`(\operatorname{Im} z)^{-1}` times the mass.
 
 ## Main results
 
-* `Complex.dist_iterate_le_of_sq_norm_sub_mul_im_le`: the steps of the iteration decay
+* {forward}`Complex.dist_iterate_le_of_sq_norm_sub_mul_im_le`: the steps of the iteration decay
   geometrically.
-* `Complex.exists_tendsto_iterate_of_sq_norm_sub_mul_im_le`: the iterates converge.
+* {forward}`Complex.exists_tendsto_iterate_of_sq_norm_sub_mul_im_le`: the iterates converge.
 -/
 
 public section
@@ -38,10 +42,12 @@ namespace Complex
 
 variable {f : ℂ → ℂ} {S : Set ℂ} {B c : ℝ} {w : ℂ}
 
-/-- Let `f` map a set `S` of the upper half-plane with imaginary parts at most `B` into itself,
-and satisfy `|f a - f b|² Im a Im b ≤ c² |a - b|² Im (f a) Im (f b)` on `S`. Then from `w ∈ S`
-the steps of the iteration decay geometrically:
-`|fⁿ(w) - fⁿ⁺¹(w)| ≤ B √(|w - f w|² / (Im w Im (f w))) |c|ⁿ`. -/
+/-- Let {lean}`f` map a set {lean}`S` of the upper half-plane with imaginary parts at most {lean}`B`
+into itself, and satisfy
+$`|f(a) - f(b)|^2 \operatorname{Im} a \operatorname{Im} b \le c^2 |a - b|^2 \operatorname{Im} f(a) \operatorname{Im} f(b)`
+on {lean}`S`. Then from $`w \in S` the steps of the iteration decay geometrically:
+$`|f^n(w) - f^{n+1}(w)| \le B \sqrt{|w - f(w)|^2 / (\operatorname{Im} w \operatorname{Im} f(w))} \, |c|^n`.
+-/
 theorem dist_iterate_le_of_sq_norm_sub_mul_im_le (hS : Set.MapsTo f S S)
     (him : ∀ a ∈ S, 0 < a.im ∧ a.im ≤ B)
     (hf : ∀ a ∈ S, ∀ b ∈ S,
@@ -91,8 +97,8 @@ theorem dist_iterate_le_of_sq_norm_sub_mul_im_le (hS : Set.MapsTo f S S)
         rw [mul_pow, mul_pow, Real.sq_sqrt hδ, ← pow_mul]
         ring
 
-/-- Under the hypotheses of `Complex.dist_iterate_le_of_sq_norm_sub_mul_im_le` with `|c| < 1`,
-the iterates of `f` from a point of `S` converge. -/
+/-- Under the hypotheses of {name}`Complex.dist_iterate_le_of_sq_norm_sub_mul_im_le` with
+$`|c| < 1`, the iterates of {lean}`f` from a point of {lean}`S` converge. -/
 theorem exists_tendsto_iterate_of_sq_norm_sub_mul_im_le (hS : Set.MapsTo f S S)
     (him : ∀ a ∈ S, 0 < a.im ∧ a.im ≤ B) (hc : |c| < 1)
     (hf : ∀ a ∈ S, ∀ b ∈ S,

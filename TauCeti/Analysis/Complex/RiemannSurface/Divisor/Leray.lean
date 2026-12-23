@@ -9,6 +9,9 @@ public import TauCeti.Analysis.Complex.RiemannSurface.Divisor.Trivialization
 public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.Leray
 public import TauCeti.Topology.Sheaves.Cohomology.Restriction
 public import TauCeti.Topology.Sheaves.Leray.Colimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Acyclic coordinate covers for divisor sheaves
@@ -18,26 +21,26 @@ cohomology for the divisor sheaf. The coordinate trivialization identifies the r
 sheaf with the holomorphic structure sheaf, whose disc acyclicity follows from the local
 Dolbeault lemma.
 
-Such discs form a neighbourhood basis. On a compact Riemann surface, every open cover
-therefore admits a finite refinement acyclic in degree one for the divisor sheaf. The
-degree-one Leray theorem then computes its first cohomology from these covers, independently
-of refinement; no acyclicity of their intersections is needed. In particular, every finite open
-cover whose members have vanishing `H¹` for `𝒪(D)` computes the degree one Čech cohomology of
-`𝒪(D)`, so `dim H¹(X, 𝒪(D))` may be computed on any such cover.
+Such discs form a neighbourhood basis. On a compact Riemann surface, every open cover therefore
+admits a finite refinement acyclic in degree one for the divisor sheaf. The degree-one Leray theorem
+then computes its first cohomology from these covers, independently of refinement; no acyclicity of
+their intersections is needed. In particular, every finite open cover whose members have vanishing
+$`H^1` for $`\mathcal{O}(D)` computes the degree one Čech cohomology of $`\mathcal{O}(D)`, so
+$`\dim H^1(X, \mathcal{O}(D))` may be computed on any such cover.
 
 ## Main results
 
-* `TauCeti.RiemannSurface.exists_finite_cover_subsingleton_H'_one_divisorSheaf`: on a compact
-  Riemann surface, every open cover has a finite refinement whose members have vanishing `H¹` for
-  the divisor sheaf.
-* `TauCeti.RiemannSurface.isIso_toCechCohomology_one_divisorSheaf`: every such finite cover
+* {forward}`TauCeti.RiemannSurface.exists_finite_cover_subsingleton_H'_one_divisorSheaf`: on a
+  compact Riemann surface, every open cover has a finite refinement whose members have vanishing
+  $`H^1` for the divisor sheaf.
+* {forward}`TauCeti.RiemannSurface.isIso_toCechCohomology_one_divisorSheaf`: every such finite cover
   computes the degree one Čech cohomology of the divisor sheaf.
-* `TauCeti.RiemannSurface.finrank_cechCohomology_one_divisorSheaf_eq_finrank_homology_cechComplex`:
-  `dim H¹(X, 𝒪(D))` is the dimension of the Čech `H¹` of any such cover.
+* {forward}`TauCeti.RiemannSurface.finrank_cechCohomology_one_divisorSheaf_eq_finrank_homology_cechComplex`:
+  $`\dim H^1(X, \mathcal{O}(D))` is the dimension of the Čech $`H^1` of any such cover.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81,
   Springer, 1981, §§12–13 and §16.
 -/
 
@@ -139,9 +142,9 @@ variable [CompactSpace X] {ι : Type} [Finite ι] (U : ι → Opens (TopCat.of X
     ((sheafCompose _ (forget₂ (ModuleCat.{0} ℂ) AddCommGrpCat.{0})).obj (divisorSheaf D)) 1 (U i)))
 
 include hU hFU in
-/-- **Finite acyclic covers compute `H¹(X, 𝒪(D))`.** On a compact Riemann surface, a finite open
-cover whose members have vanishing `H¹` for the divisor sheaf `𝒪(D)` computes its degree one Čech
-cohomology. -/
+/-- *Finite acyclic covers compute $`H^1(X, \mathcal{O}(D))`.* On a compact Riemann surface, a
+finite open cover whose members have vanishing $`H^1` for the divisor sheaf $`\mathcal{O}(D)`
+computes its degree one Čech cohomology. -/
 theorem isIso_toCechCohomology_one_divisorSheaf :
     IsIso ((toCechCohomology (ModuleCat.{0} ℂ) 1 U (IsOpenCover.mk hU)).app
       (divisorSheaf D).obj) :=
@@ -149,8 +152,8 @@ theorem isIso_toCechCohomology_one_divisorSheaf :
     (fun V hV ↦ exists_finite_cover_subsingleton_H'_one_divisorSheaf D V hV) U hU hFU
 
 include hU hFU in
-/-- On a compact Riemann surface, `H¹(X, 𝒪(D))` is finite-dimensional exactly when the Čech `H¹`
-of a finite open cover whose members have vanishing `H¹` for `𝒪(D)` is. -/
+/-- On a compact Riemann surface, $`H^1(X, \mathcal{O}(D))` is finite-dimensional exactly when the
+Čech $`H^1` of a finite open cover whose members have vanishing $`H^1` for $`\mathcal{O}(D)` is. -/
 theorem finite_cechCohomology_one_divisorSheaf_iff_finite_homology_cechComplex :
     Module.Finite ℂ ((cechCohomology (TopCat.of X) (ModuleCat.{0} ℂ) 1).obj
         (divisorSheaf D).obj) ↔
@@ -160,8 +163,8 @@ theorem finite_cechCohomology_one_divisorSheaf_iff_finite_homology_cechComplex :
     (fun V hV ↦ exists_finite_cover_subsingleton_H'_one_divisorSheaf D V hV) U hU hFU
 
 include hU hFU in
-/-- On a compact Riemann surface, `dim H¹(X, 𝒪(D))` is the dimension of the Čech `H¹` of any
-finite open cover whose members have vanishing `H¹` for `𝒪(D)`. -/
+/-- On a compact Riemann surface, $`\dim H^1(X, \mathcal{O}(D))` is the dimension of the Čech $`H^1`
+of any finite open cover whose members have vanishing $`H^1` for $`\mathcal{O}(D)`. -/
 theorem finrank_cechCohomology_one_divisorSheaf_eq_finrank_homology_cechComplex :
     Module.finrank ℂ ((cechCohomology (TopCat.of X) (ModuleCat.{0} ℂ) 1).obj
         (divisorSheaf D).obj) =

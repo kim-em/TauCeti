@@ -12,69 +12,90 @@ public import TauCeti.Analysis.Complex.UpperHalfPlane.Isometry
 public import TauCeti.Analysis.Complex.UpperHalfPlane.PSL.ConjJ
 import Mathlib.Analysis.Calculus.Deriv.Star
 import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Semicircle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reflections in hyperbolic geodesics
 
-Reflection in the imaginary axis sends `x + iy` to `-x + iy`; it is the action of Mathlib's
-`UpperHalfPlane.J : GL (Fin 2) ℝ`.  Conjugating this isometry by the projective Möbius action
-gives reflection in the oriented geodesic `geodesicLine g`.  The resulting map fixes that line
-pointwise, exchanges its right and left half-planes, and depends only on the line as a set.
+Reflection in the imaginary axis sends $`x + iy` to $`-x + iy`; it is the action of Mathlib's
+{lean}`UpperHalfPlane.J : GL (Fin 2) ℝ`. Conjugating this isometry by the projective Möbius action
+gives reflection in the oriented geodesic
+{forward_lean (ns := TauCeti.UpperHalfPlane.IsGeodesicFromTo)}`geodesicLine g`. The resulting map
+fixes that line pointwise, exchanges its right and left half-planes, and depends only on the line as
+a set.
 
 These reflections are the orientation-reversing generators used to construct hyperbolic
 reflection groups.  Products of adjacent reflections are orientation preserving and supply the
 side-pairing transformations for triangle groups.
 
-Conjugation by `J` is the automorphism `pslConjJ` of `PSL(2, ℝ)` (from
-`TauCeti/Analysis/Complex/UpperHalfPlane/PSL/ConjJ.lean`), and `J` intertwines each `g` with
-`pslConjJ g`. Hence the product of two geodesic reflections is the action of an element of
-`PSL(2, ℝ)`, `geodesicReflectionComp g h`. Since the vertices of polygons may be ideal,
-reflections are also extended to `ℍ ∪ ∂ℍ`, where `J` acts on `∂ℍ = ℝ ∪ {∞}` by `x ↦ -x`:
-`extGeodesicReflection g` fixes the line of `g` with its ideal endpoints, reverses orientation
-(the left side of the geodesic from `p` to `q` goes to the left side of the geodesic from the
-image of `q` to the image of `p`), and preserves angles. Reflecting a point `c` to the left of a
-line from `a` to `b` lands it to the left of the geodesic from `c` to `a` when the angle at `a`
-is acute; this is the convexity condition for gluing a triangle to its mirror image.
+Conjugation by $`J` is the automorphism
+{forward_lean (ns := TauCeti.UpperHalfPlane.IsGeodesicFromTo)}`pslConjJ` of
+$`\operatorname{PSL}(2, \mathbb{R})` (from
+{module}`TauCeti.Analysis.Complex.UpperHalfPlane.PSL.ConjJ`), and $`J` intertwines each $`g` with
+{forward_lean (ns := TauCeti.UpperHalfPlane.IsGeodesicFromTo)}`pslConjJ g`. Hence the product of two
+geodesic reflections is the action of an element of $`\operatorname{PSL}(2, \mathbb{R})`,
+{forward_lean (ns := TauCeti.UpperHalfPlane.IsGeodesicFromTo)}`geodesicReflectionComp g h`. Since
+the vertices of polygons may be ideal, reflections are also extended to
+$`\mathbb{H} \cup \partial\mathbb{H}`, where $`J` acts on
+$`\partial\mathbb{H} = \mathbb{R} \cup \{\infty\}` by $`x \mapsto -x`:
+{forward_lean (ns := TauCeti.UpperHalfPlane.IsGeodesicFromTo)}`extGeodesicReflection g` fixes the
+line of $`g` with its ideal endpoints, reverses orientation (the left side of the geodesic from $`p`
+to $`q` goes to the left side of the geodesic from the image of $`q` to the image of $`p`), and
+preserves angles. Reflecting a point $`c` to the left of a line from $`a` to $`b` lands it to the
+left of the geodesic from $`c` to $`a` when the angle at $`a` is acute; this is the convexity
+condition for gluing a triangle to its mirror image.
 
 ## Main declarations
 
-* `TauCeti.UpperHalfPlane.imaginaryAxisReflection`: reflection in the imaginary axis, the action
-  of `UpperHalfPlane.J`.
-* `TauCeti.UpperHalfPlane.geodesicReflection`: reflection in `geodesicLine g`, obtained by
-  conjugating `imaginaryAxisReflection` by `g`.
-* `TauCeti.UpperHalfPlane.geodesicReflection_apply_eq_smul`: it is the action of the conjugate
-  `g J g⁻¹` in `PGL(2, ℝ)`.
-* `TauCeti.UpperHalfPlane.smul_geodesicReflection`: moving a reflection by `h` gives the
+* {forward}`TauCeti.UpperHalfPlane.imaginaryAxisReflection`: reflection in the imaginary axis, the
+  action of {name}`UpperHalfPlane.J`.
+* {forward}`TauCeti.UpperHalfPlane.geodesicReflection`: reflection in
+  {forward_lean (ns := TauCeti.UpperHalfPlane.IsGeodesicFromTo)}`geodesicLine g`, obtained by
+  conjugating
+  {forward (full := TauCeti.UpperHalfPlane.imaginaryAxisReflection)}`imaginaryAxisReflection` by
+  $`g`.
+* {forward}`TauCeti.UpperHalfPlane.geodesicReflection_apply_eq_smul`: it is the action of the
+  conjugate $`g J g^{-1}` in $`\operatorname{PGL}(2, \mathbb{R})`.
+* {forward}`TauCeti.UpperHalfPlane.smul_geodesicReflection`: moving a reflection by $`h` gives the
   reflection in the moved geodesic.
-* `TauCeti.UpperHalfPlane.geodesicReflection_eq_of_range_eq`: the reflection depends only on
-  the geodesic line as a set.
-* `TauCeti.UpperHalfPlane.geodesicReflection_geodesicReflection`: a geodesic reflection is an
-  involution.
-* `TauCeti.UpperHalfPlane.geodesicReflection_apply_eq_self_iff`: its fixed-point set is exactly
-  the reflected geodesic.
-* `TauCeti.UpperHalfPlane.geodesicReflection_image_rightHalfPlane` and
-  `TauCeti.UpperHalfPlane.geodesicReflection_image_leftHalfPlane`: reflection exchanges the two
-  sides of the geodesic.
-* `TauCeti.UpperHalfPlane.extGeodesicReflection`: reflection in `geodesicLine g` on `ℍ ∪ ∂ℍ`.
-* `TauCeti.UpperHalfPlane.extGeodesicReflection_mem_extLeftHalfPlane_geodesicFromTo_iff`: a
+* {forward}`TauCeti.UpperHalfPlane.geodesicReflection_eq_of_range_eq`: the reflection depends only
+  on the geodesic line as a set.
+* {forward}`TauCeti.UpperHalfPlane.geodesicReflection_geodesicReflection`: a geodesic reflection is
+  an involution.
+* {forward}`TauCeti.UpperHalfPlane.geodesicReflection_apply_eq_self_iff`: its fixed-point set is
+  exactly the reflected geodesic.
+* {forward}`TauCeti.UpperHalfPlane.geodesicReflection_image_rightHalfPlane` and
+  {forward}`TauCeti.UpperHalfPlane.geodesicReflection_image_leftHalfPlane`: reflection exchanges the
+  two sides of the geodesic.
+* {forward}`TauCeti.UpperHalfPlane.extGeodesicReflection`: reflection in
+  {forward_lean (ns := TauCeti.UpperHalfPlane.IsGeodesicFromTo)}`geodesicLine g` on
+  $`\mathbb{H} \cup \partial\mathbb{H}`.
+* {forward}`TauCeti.UpperHalfPlane.extGeodesicReflection_mem_extLeftHalfPlane_geodesicFromTo_iff`: a
   geodesic reflection reverses orientation.
-* `TauCeti.UpperHalfPlane.vertexAngle_extGeodesicReflection`: geodesic reflections preserve
+* {forward}`TauCeti.UpperHalfPlane.vertexAngle_extGeodesicReflection`: geodesic reflections preserve
   angles.
-* `TauCeti.UpperHalfPlane.geodesicReflectionComp`: the product of two geodesic reflections, as an
-  element of `PSL(2, ℝ)` (`geodesicReflectionComp_smul`), composing by
-  `geodesicReflectionComp_mul_geodesicReflectionComp` and moving equivariantly by
-  `mul_geodesicReflectionComp_mul_inv`.
-* `TauCeti.UpperHalfPlane.isParabolic_geodesicReflectionComp_iff`: the product of the
+* {forward}`TauCeti.UpperHalfPlane.geodesicReflectionComp`: the product of two geodesic reflections,
+  as an element of $`\operatorname{PSL}(2, \mathbb{R})`
+  ({forward (full := TauCeti.UpperHalfPlane.geodesicReflectionComp_smul)}`geodesicReflectionComp_smul`),
+  composing by
+  {forward (full := TauCeti.UpperHalfPlane.geodesicReflectionComp_mul_geodesicReflectionComp)}`geodesicReflectionComp_mul_geodesicReflectionComp`
+  and moving equivariantly by
+  {forward (full := TauCeti.UpperHalfPlane.mul_geodesicReflectionComp_mul_inv)}`mul_geodesicReflectionComp_mul_inv`.
+* {forward}`TauCeti.UpperHalfPlane.isParabolic_geodesicReflectionComp_iff`: the product of the
   reflections in two lines with a common ideal endpoint is parabolic exactly when the lines are
-  distinct; for vertical lines it is a translation (`geodesicReflectionComp_upperRightHom`).
-* `TauCeti.UpperHalfPlane.extGeodesicReflection_mem_extLeftHalfPlane_geodesicFromTo_left` and
-  `TauCeti.UpperHalfPlane.extGeodesicReflection_mem_extLeftHalfPlane_geodesicFromTo_right`:
+  distinct; for vertical lines it is a translation
+  ({forward (full := TauCeti.UpperHalfPlane.geodesicReflectionComp_upperRightHom)}`geodesicReflectionComp_upperRightHom`).
+* {forward}`TauCeti.UpperHalfPlane.extGeodesicReflection_mem_extLeftHalfPlane_geodesicFromTo_left`
+  and
+  {forward}`TauCeti.UpperHalfPlane.extGeodesicReflection_mem_extLeftHalfPlane_geodesicFromTo_right`:
   reflecting across a side with an acute angle at one end.
 
 ## References
 
-* Alan Beardon, *The Geometry of Discrete Groups*, Chapter 7.
-* Svetlana Katok, *Fuchsian Groups*, §2.1.
+* Alan Beardon, _The Geometry of Discrete Groups_, Chapter 7.
+* Svetlana Katok, _Fuchsian Groups_, §2.1.
 -/
 
 public section
@@ -89,9 +110,9 @@ open scoped MatrixGroups Pointwise OnePoint Real ComplexConjugate
 
 namespace TauCeti.UpperHalfPlane
 
-/-- Reflection in the imaginary axis of the upper half-plane, `x + iy ↦ -x + iy`, packaged as
+/-- Reflection in the imaginary axis of the upper half-plane, $`x + iy \mapsto -x + iy`, packaged as
 an isometry. It is the action of Mathlib's orientation-reversing involution
-`UpperHalfPlane.J : GL (Fin 2) ℝ` (`imaginaryAxisReflection_apply`). -/
+{lean}`UpperHalfPlane.J : GL (Fin 2) ℝ` ({forward}`imaginaryAxisReflection_apply`). -/
 def imaginaryAxisReflection : ℍ ≃ᵢ ℍ where
   toFun z := J • z
   invFun z := J • z
@@ -99,7 +120,7 @@ def imaginaryAxisReflection : ℍ ≃ᵢ ℍ where
   right_inv z := by simp only [smul_smul, ← sq, J_sq, one_smul]
   isometry_toFun := isometry_smul ℍ J
 
-/-- Reflection in the imaginary axis is the action of `UpperHalfPlane.J`. -/
+/-- Reflection in the imaginary axis is the action of {name}`UpperHalfPlane.J`. -/
 theorem imaginaryAxisReflection_apply (z : ℍ) : imaginaryAxisReflection z = J • z :=
   (rfl)
 
@@ -138,14 +159,15 @@ theorem imaginaryAxisReflection_apply_eq_self_iff (z : ℍ) :
     · simp [h]
     · simp
 
-/-- Reflection in the imaginary axis commutes with the involution `pslS : z ↦ -1/z`. -/
+/-- Reflection in the imaginary axis commutes with the involution {lean}`pslS`, $`z \mapsto -1/z`.
+-/
 theorem imaginaryAxisReflection_pslS_smul (z : ℍ) :
     imaginaryAxisReflection (pslS • z) = pslS • imaginaryAxisReflection z := by
   apply UpperHalfPlane.coe_injective
   simp only [imaginaryAxisReflection_apply, coe_J_smul, pslS_smul, modular_S_smul,
     UpperHalfPlane.coe_mk, map_inv₀, map_neg, inv_neg, neg_neg]
 
-/-- Reflection in the imaginary axis commutes with the dilations `z ↦ exp s * z`. -/
+/-- Reflection in the imaginary axis commutes with the dilations $`z \mapsto \exp s \cdot z`. -/
 theorem imaginaryAxisReflection_dilation_smul (s : ℝ) (z : ℍ) :
     imaginaryAxisReflection (Matrix.SpecialLinearGroup.dilation s • z) =
       Matrix.SpecialLinearGroup.dilation s • imaginaryAxisReflection z := by
@@ -153,20 +175,21 @@ theorem imaginaryAxisReflection_dilation_smul (s : ℝ) (z : ℍ) :
   rw [imaginaryAxisReflection_apply, imaginaryAxisReflection_apply, coe_J_smul,
     coe_dilation_smul, coe_dilation_smul, coe_J_smul, map_mul, Complex.conj_ofReal, mul_neg]
 
-/-- Reflection in the oriented geodesic `geodesicLine g`, obtained by transporting reflection in
-the imaginary axis along the projective Möbius isometry `g`. -/
+/-- Reflection in the oriented geodesic {lean}`geodesicLine g`, obtained by transporting reflection
+in the imaginary axis along the projective Möbius isometry {lean}`g`. -/
 def geodesicReflection (g : PSL(2, ℝ)) : ℍ ≃ᵢ ℍ :=
   ((IsometryEquiv.constSMul g⁻¹).trans imaginaryAxisReflection).trans
     (IsometryEquiv.constSMul g)
 
-/-- Reflection in `geodesicLine g` is conjugated imaginary-axis reflection. -/
+/-- Reflection in {lean}`geodesicLine g` is conjugated imaginary-axis reflection. -/
 theorem geodesicReflection_apply (g : PSL(2, ℝ)) (z : ℍ) :
     geodesicReflection g z = g • imaginaryAxisReflection (g⁻¹ • z) :=
   (rfl)
 
-/-- Reflection in `geodesicLine g` is the action of the element `g J g⁻¹` of `PGL(2, ℝ)`, the
-conjugate of `UpperHalfPlane.J` by the image of `g`. Products of geodesic reflections are thus
-computed in `PGL(2, ℝ)`. -/
+/-- Reflection in {lean}`geodesicLine g` is the action of the element $`g J g^{-1}` of
+$`\operatorname{PGL}(2, \mathbb{R})`, the conjugate of {name}`UpperHalfPlane.J` by the image of
+{lean}`g`. Products of geodesic reflections are thus computed in
+$`\operatorname{PGL}(2, \mathbb{R})`. -/
 theorem geodesicReflection_apply_eq_smul (g : PSL(2, ℝ)) (z : ℍ) :
     geodesicReflection g z =
       (Matrix.ProjectiveSpecialLinearGroup.toPGL g * Matrix.ProjGenLinGroup.mk J *
@@ -180,7 +203,8 @@ theorem geodesicReflection_one : geodesicReflection 1 = imaginaryAxisReflection 
   ext z
   rw [geodesicReflection_apply, inv_one, one_smul, one_smul]
 
-/-- Moving a geodesic reflection by `h` gives the reflection in the moved geodesic `h * g`. -/
+/-- Moving a geodesic reflection by {lean}`h` gives the reflection in the moved geodesic
+$`h \cdot g`. -/
 @[simp]
 theorem smul_geodesicReflection (h g : PSL(2, ℝ)) (z : ℍ) :
     h • geodesicReflection g z = geodesicReflection (h * g) (h • z) := by
@@ -219,7 +243,7 @@ theorem geodesicReflection_mul_dilation (g : PSL(2, ℝ)) (s : ℝ) :
   rw [geodesicReflection_apply, geodesicReflection_apply, mul_inv_rev, mul_smul, mul_smul,
     pslMk_smul, ← imaginaryAxisReflection_dilation_smul, ← pslMk_smul, smul_inv_smul]
 
-/-- The fixed-point set of reflection in `geodesicLine g` is exactly that geodesic. -/
+/-- The fixed-point set of reflection in {lean}`geodesicLine g` is exactly that geodesic. -/
 @[simp]
 theorem geodesicReflection_apply_eq_self_iff (g : PSL(2, ℝ)) (z : ℍ) :
     geodesicReflection g z = z ↔ z ∈ Set.range (geodesicLine g) := by
@@ -234,14 +258,14 @@ theorem geodesicReflection_apply_eq_self_iff (g : PSL(2, ℝ)) (z : ℍ) :
     have hfix := (imaginaryAxisReflection_apply_eq_self_iff _).mpr hz
     rw [geodesicReflection_apply, hfix, smul_inv_smul]
 
-/-- Reflection in `geodesicLine g` fixes every point of its standard parametrisation. -/
+/-- Reflection in {lean}`geodesicLine g` fixes every point of its standard parametrisation. -/
 @[simp]
 theorem geodesicReflection_geodesicLine (g : PSL(2, ℝ)) (t : ℝ) :
     geodesicReflection g (geodesicLine g t) = geodesicLine g t :=
   (geodesicReflection_apply_eq_self_iff g _).2 (Set.mem_range_self t)
 
 /-- A geodesic reflection depends only on the geodesic line as a set, not on the representative
-`g` (which also records an orientation and a base point). -/
+{lean}`g` (which also records an orientation and a base point). -/
 theorem geodesicReflection_eq_of_range_eq {g h : PSL(2, ℝ)}
     (hgh : Set.range (geodesicLine g) = Set.range (geodesicLine h)) :
     geodesicReflection g = geodesicReflection h := by
@@ -249,7 +273,7 @@ theorem geodesicReflection_eq_of_range_eq {g h : PSL(2, ℝ)}
     ⟨s, rfl⟩ | ⟨s, rfl⟩ <;>
   simp only [geodesicReflection_mul_dilation, geodesicReflection_mul_pslS]
 
-/-- A point reflected across `geodesicLine g` lies in its left half-plane exactly when the
+/-- A point reflected across {lean}`geodesicLine g` lies in its left half-plane exactly when the
 original point lies in its right half-plane. -/
 theorem geodesicReflection_mem_leftHalfPlane_iff (g : PSL(2, ℝ)) (z : ℍ) :
     geodesicReflection g z ∈ leftHalfPlane g ↔ z ∈ rightHalfPlane g := by
@@ -257,7 +281,7 @@ theorem geodesicReflection_mem_leftHalfPlane_iff (g : PSL(2, ℝ)) (z : ℍ) :
     imaginaryAxisReflection_re, mem_rightHalfPlane_iff]
   exact neg_lt_zero
 
-/-- A point reflected across `geodesicLine g` lies in its right half-plane exactly when the
+/-- A point reflected across {lean}`geodesicLine g` lies in its right half-plane exactly when the
 original point lies in its left half-plane. -/
 theorem geodesicReflection_mem_rightHalfPlane_iff (g : PSL(2, ℝ)) (z : ℍ) :
     geodesicReflection g z ∈ rightHalfPlane g ↔ z ∈ leftHalfPlane g := by
@@ -281,29 +305,29 @@ theorem geodesicReflection_image_leftHalfPlane (g : PSL(2, ℝ)) :
   ext z
   exact geodesicReflection_mem_leftHalfPlane_iff g z
 
-/-! ### Reflection in a geodesic on `ℍ ∪ ∂ℍ` -/
+/-! ### Reflection in a geodesic on $`\mathbb{H} \cup \partial\mathbb{H}` -/
 
-/-- Reflection in the geodesic line of `g`, extended to the ideal boundary: on `ℍ` it is
-`geodesicReflection g`, and on `∂ℍ` it is the Möbius map `g J g⁻¹`, where
-`J : x ↦ -x` is reflection in the imaginary axis. It fixes the line and its two ideal endpoints
-(`IsGeodesicFromTo.extGeodesicReflection_left`) and exchanges the two sides of the line
-(`extGeodesicReflection_mem_extLeftHalfPlane_mul_pslS_iff`). -/
+/-- Reflection in the geodesic line of {lean}`g`, extended to the ideal boundary: on $`\mathbb{H}`
+it is {lean}`geodesicReflection g`, and on $`\partial\mathbb{H}` it is the Möbius map $`g J g^{-1}`,
+where $`J : x \mapsto -x` is reflection in the imaginary axis. It fixes the line and its two ideal
+endpoints ({forward}`IsGeodesicFromTo.extGeodesicReflection_left`) and exchanges the two sides of
+the line ({forward}`extGeodesicReflection_mem_extLeftHalfPlane_mul_pslS_iff`). -/
 def extGeodesicReflection (g : PSL(2, ℝ)) : ℍ ⊕ OnePoint ℝ → ℍ ⊕ OnePoint ℝ :=
   Sum.map (geodesicReflection g) fun ξ ↦ g • J • g⁻¹ • ξ
 
-/-- On `ℍ`, the extended reflection is `geodesicReflection`. -/
+/-- On $`\mathbb{H}`, the extended reflection is {name}`geodesicReflection`. -/
 @[simp]
 theorem extGeodesicReflection_inl (g : PSL(2, ℝ)) (z : ℍ) :
     extGeodesicReflection g (.inl z) = .inl (geodesicReflection g z) :=
   (rfl)
 
-/-- On the ideal boundary, the extended reflection is the Möbius map `g J g⁻¹`. -/
+/-- On the ideal boundary, the extended reflection is the Möbius map $`g J g^{-1}`. -/
 @[simp]
 theorem extGeodesicReflection_inr (g : PSL(2, ℝ)) (ξ : OnePoint ℝ) :
     extGeodesicReflection g (.inr ξ) = .inr (g • J • g⁻¹ • ξ) :=
   (rfl)
 
-/-- The extended reflection maps points of `ℍ` to points of `ℍ`. -/
+/-- The extended reflection maps points of $`\mathbb{H}` to points of $`\mathbb{H}`. -/
 @[simp]
 theorem isLeft_extGeodesicReflection (g : PSL(2, ℝ)) (p : ℍ ⊕ OnePoint ℝ) :
     (extGeodesicReflection g p).isLeft = p.isLeft := by
@@ -315,28 +339,28 @@ theorem isRight_extGeodesicReflection (g : PSL(2, ℝ)) (p : ℍ ⊕ OnePoint �
     (extGeodesicReflection g p).isRight = p.isRight := by
   rcases p with z | ξ <;> simp
 
-/-- Reflection in the geodesic line of `g` is reflection in the imaginary axis conjugated by
-`g`. -/
+/-- Reflection in the geodesic line of {lean}`g` is reflection in the imaginary axis conjugated by
+{lean}`g`. -/
 theorem extGeodesicReflection_apply (g : PSL(2, ℝ)) (p : ℍ ⊕ OnePoint ℝ) :
     extGeodesicReflection g p = g • extGeodesicReflection 1 (g⁻¹ • p) := by
   rcases p with z | ξ
   · simp [geodesicReflection_apply]
   · simp
 
-/-- Moving a reflection by `h` gives the reflection in the moved geodesic. -/
+/-- Moving a reflection by {lean}`h` gives the reflection in the moved geodesic. -/
 theorem smul_extGeodesicReflection (h g : PSL(2, ℝ)) (p : ℍ ⊕ OnePoint ℝ) :
     h • extGeodesicReflection g p = extGeodesicReflection (h * g) (h • p) := by
   rw [extGeodesicReflection_apply, extGeodesicReflection_apply (h * g), mul_inv_rev, mul_smul,
     mul_smul, inv_smul_smul, smul_smul]
 
-/-- Reflection in the imaginary axis intertwines `h` with its conjugate `pslConjJ h`. -/
+/-- Reflection in the imaginary axis intertwines {lean}`h` with its conjugate {lean}`pslConjJ h`. -/
 theorem extGeodesicReflection_one_smul (h : PSL(2, ℝ)) (p : ℍ ⊕ OnePoint ℝ) :
     extGeodesicReflection 1 (h • p) = pslConjJ h • extGeodesicReflection 1 p := by
   rcases p with z | ξ
   · simp [imaginaryAxisReflection_apply, J_smul_smul]
   · simp [J_smul_smul_onePoint]
 
-/-- Reflection in a geodesic is an involution of `ℍ ∪ ∂ℍ`. -/
+/-- Reflection in a geodesic is an involution of $`\mathbb{H} \cup \partial\mathbb{H}`. -/
 @[simp]
 theorem extGeodesicReflection_extGeodesicReflection (g : PSL(2, ℝ)) (p : ℍ ⊕ OnePoint ℝ) :
     extGeodesicReflection g (extGeodesicReflection g p) = p := by
@@ -367,7 +391,8 @@ theorem extGeodesicReflection_mul_dilation (g : PSL(2, ℝ)) (s : ℝ) :
   rw [extGeodesicReflection_apply, extGeodesicReflection_apply g, mul_inv_rev, mul_smul,
     mul_smul, extGeodesicReflection_one_smul, map_inv, pslConjJ_dilation, smul_inv_smul]
 
-/-- A geodesic reflection of `ℍ ∪ ∂ℍ` depends only on the geodesic line as a set. -/
+/-- A geodesic reflection of $`\mathbb{H} \cup \partial\mathbb{H}` depends only on the geodesic line
+as a set. -/
 theorem extGeodesicReflection_eq_of_range_eq {g h : PSL(2, ℝ)}
     (hgh : Set.range (geodesicLine g) = Set.range (geodesicLine h)) :
     extGeodesicReflection g = extGeodesicReflection h := by
@@ -375,14 +400,14 @@ theorem extGeodesicReflection_eq_of_range_eq {g h : PSL(2, ℝ)}
     ⟨s, rfl⟩ | ⟨s, rfl⟩ <;>
   simp only [extGeodesicReflection_mul_dilation, extGeodesicReflection_mul_pslS]
 
-/-- Reflection in the line of `g` fixes the point that `g` runs from. -/
+/-- Reflection in the line of {lean}`g` fixes the point that {lean}`g` runs from. -/
 theorem IsGeodesicFromTo.extGeodesicReflection_left {g : PSL(2, ℝ)} {p q : ℍ ⊕ OnePoint ℝ}
     (hg : IsGeodesicFromTo g p q) : extGeodesicReflection g p = p := by
   rcases p with z | ξ
   · rw [extGeodesicReflection_inl, (geodesicReflection_apply_eq_self_iff g z).2 hg.left_mem_range]
   · rw [extGeodesicReflection_inr, ← hg.smul_zero_eq, inv_smul_smul, J_smul_coe, neg_zero]
 
-/-- Reflection in the line of `g` fixes the point that `g` runs to. -/
+/-- Reflection in the line of {lean}`g` fixes the point that {lean}`g` runs to. -/
 theorem IsGeodesicFromTo.extGeodesicReflection_right {g : PSL(2, ℝ)} {p q : ℍ ⊕ OnePoint ℝ}
     (hg : IsGeodesicFromTo g p q) : extGeodesicReflection g q = q := by
   rcases q with w | η
@@ -411,8 +436,8 @@ private theorem extGeodesicReflection_one_mem_extLeftHalfPlane_pslS_iff (p : ℍ
         inr_mem_extLeftHalfPlane_iff, coe_mem_boundaryLeftHalfPlane_iff, sideForm_pslS,
         sideForm_one, Complex.ofReal_re, neg_neg]
 
-/-- The geodesic line of the conjugate `pslConjJ g` is the reflection in the imaginary axis of
-the geodesic line of `g`, with the same parametrisation. -/
+/-- The geodesic line of the conjugate {lean}`pslConjJ g` is the reflection in the imaginary axis of
+the geodesic line of {lean}`g`, with the same parametrisation. -/
 theorem geodesicLine_pslConjJ (g : PSL(2, ℝ)) (t : ℝ) :
     geodesicLine (pslConjJ g) t = imaginaryAxisReflection (geodesicLine g t) := by
   rw [← mul_one g, ← smul_geodesicLine, imaginaryAxisReflection_apply, J_smul_smul, mul_one,
@@ -420,8 +445,9 @@ theorem geodesicLine_pslConjJ (g : PSL(2, ℝ)) (t : ℝ) :
     (imaginaryAxisReflection_apply_eq_self_iff _).2 (by simp [geodesicLine_one_apply]),
     smul_geodesicLine, mul_one]
 
-/-- Reflection in the imaginary axis carries a geodesic line from `p` to `q` to a geodesic line
-from the reflection of `p` to the reflection of `q`, conjugated by `J`. -/
+/-- Reflection in the imaginary axis carries a geodesic line from {lean}`p` to {lean}`q` to a
+geodesic line from the reflection of {lean}`p` to the reflection of {lean}`q`, conjugated by
+{name}`J`. -/
 private theorem IsGeodesicFromTo.extGeodesicReflection_one {k : PSL(2, ℝ)}
     {p q : ℍ ⊕ OnePoint ℝ} (hk : IsGeodesicFromTo k p q) :
     IsGeodesicFromTo (pslConjJ k) (extGeodesicReflection 1 p) (extGeodesicReflection 1 q) := by
@@ -441,7 +467,7 @@ private theorem IsGeodesicFromTo.extGeodesicReflection_one {k : PSL(2, ℝ)}
     exact ⟨by rw [J_smul_smul_onePoint, J_smul_coe, neg_zero],
       by rw [J_smul_smul_onePoint, J_smul_infty]⟩
 
-/-- Reflection in the imaginary axis carries the left side of `k` onto the left side of the
+/-- Reflection in the imaginary axis carries the left side of {lean}`k` onto the left side of the
 reversed conjugate line. -/
 private theorem extGeodesicReflection_one_mem_extLeftHalfPlane_iff (k : PSL(2, ℝ))
     (r : ℍ ⊕ OnePoint ℝ) :
@@ -460,9 +486,9 @@ theorem extGeodesicReflection_mem_extLeftHalfPlane_mul_pslS_iff (g : PSL(2, ℝ)
     ← mul_one g, ← smul_extLeftHalfPlane g 1, mul_one, Set.mem_smul_set_iff_inv_smul_mem,
     extGeodesicReflection_one_mem_extLeftHalfPlane_pslS_iff]
 
-/-- **A geodesic reflection reverses orientation**: `r` is strictly to the left of the geodesic
-from `p` to `q` exactly when its reflection is strictly to the left of the geodesic from the
-reflection of `q` to the reflection of `p`. -/
+/-- *A geodesic reflection reverses orientation*: {lean}`r` is strictly to the left of the geodesic
+from {lean}`p` to {lean}`q` exactly when its reflection is strictly to the left of the geodesic from
+the reflection of {lean}`q` to the reflection of {lean}`p`. -/
 theorem extGeodesicReflection_mem_extLeftHalfPlane_geodesicFromTo_iff (g : PSL(2, ℝ))
     {p q : ℍ ⊕ OnePoint ℝ} (hpq : p ≠ q) (r : ℍ ⊕ OnePoint ℝ) :
     extGeodesicReflection g r ∈ extLeftHalfPlane
@@ -480,8 +506,9 @@ theorem extGeodesicReflection_mem_extLeftHalfPlane_geodesicFromTo_iff (g : PSL(2
     Set.smul_mem_smul_set_iff, extGeodesicReflection_one_mem_extLeftHalfPlane_iff,
     extLeftHalfPlane_geodesicFromTo_smul g⁻¹ hpq, Set.smul_mem_smul_set_iff]
 
-/-- A point of `ℍ` is weakly to the left of the geodesic from `p` to `q` exactly when its mirror
-image is weakly to the left of the geodesic from the mirror image of `q` to that of `p`. -/
+/-- A point of $`\mathbb{H}` is weakly to the left of the geodesic from {lean}`p` to {lean}`q`
+exactly when its mirror image is weakly to the left of the geodesic from the mirror image of
+{lean}`q` to that of {lean}`p`. -/
 theorem geodesicReflection_mem_closure_leftHalfPlane_geodesicFromTo_iff (g : PSL(2, ℝ))
     {p q : ℍ ⊕ OnePoint ℝ} (hpq : p ≠ q) (z : ℍ) :
     geodesicReflection g z ∈ closure (leftHalfPlane
@@ -495,7 +522,7 @@ theorem geodesicReflection_mem_closure_leftHalfPlane_geodesicFromTo_iff (g : PSL
 /-! ### Angles -/
 
 /-- Reflection in the imaginary axis conjugates velocities of geodesic lines:
-the velocity of `pslConjJ g` is `-conj` of that of `g`. -/
+the velocity of {lean}`pslConjJ g` is $`-\overline{\,\cdot\,}` of that of {lean}`g`. -/
 theorem velocity_pslConjJ (g : PSL(2, ℝ)) (t : ℝ) :
     velocity (pslConjJ g) t = -(starRingEnd ℂ) (velocity g t) := by
   have h : (fun s : ℝ ↦ (geodesicLine (pslConjJ g) s : ℂ)) =
@@ -515,8 +542,8 @@ theorem geodesicAngle_pslConjJ (g₁ g₂ : PSL(2, ℝ)) :
     InnerProductGeometry.angle_neg_neg, ← Complex.conjLIE_apply, ← Complex.conjLIE_apply]
   exact Complex.conjLIE.toLinearIsometry.angle_map _ _
 
-/-- The ray from the reflection of `A` towards the reflection of `q` is the reflection of the ray
-from `A` towards `q`. -/
+/-- The ray from the reflection of {lean}`A` towards the reflection of {lean}`q` is the reflection
+of the ray from {lean}`A` towards {lean}`q`. -/
 private theorem rayToward_geodesicReflection_one {A : ℍ} {q : ℍ ⊕ OnePoint ℝ}
     (hAq : .inl A ≠ q) :
     rayToward (geodesicReflection 1 A) (extGeodesicReflection 1 q) =
@@ -534,7 +561,8 @@ private theorem rayToward_geodesicReflection_one {A : ℍ} {q : ℍ ⊕ OnePoint
   have hs₀ : s = 0 := geodesicLine_injective _ (h₀.trans h₁.symm)
   rw [hs, hs₀, Matrix.SpecialLinearGroup.dilation_zero, QuotientGroup.mk_one, mul_one]
 
-/-- Reflection in the imaginary axis preserves angles at vertices of `ℍ ∪ ∂ℍ`. -/
+/-- Reflection in the imaginary axis preserves angles at vertices of
+$`\mathbb{H} \cup \partial\mathbb{H}`. -/
 private theorem vertexAngle_extGeodesicReflection_one {p q r : ℍ ⊕ OnePoint ℝ} (hpq : p ≠ q)
     (hpr : p ≠ r) :
     vertexAngle (extGeodesicReflection 1 p) (extGeodesicReflection 1 q)
@@ -545,7 +573,7 @@ private theorem vertexAngle_extGeodesicReflection_one {p q r : ℍ ⊕ OnePoint 
       geodesicAngle_pslConjJ]
   · rw [extGeodesicReflection_inr, vertexAngle_inr, vertexAngle_inr]
 
-/-- **Geodesic reflections preserve angles** at vertices of `ℍ ∪ ∂ℍ`. -/
+/-- *Geodesic reflections preserve angles* at vertices of $`\mathbb{H} \cup \partial\mathbb{H}`. -/
 theorem vertexAngle_extGeodesicReflection (g : PSL(2, ℝ)) {p q r : ℍ ⊕ OnePoint ℝ}
     (hpq : p ≠ q) (hpr : p ≠ r) :
     vertexAngle (extGeodesicReflection g p) (extGeodesicReflection g q)
@@ -559,10 +587,11 @@ theorem vertexAngle_extGeodesicReflection (g : PSL(2, ℝ)) {p q r : ℍ ⊕ One
 
 /-! ### Products of two reflections -/
 
-/-- The product of the reflections in the geodesic lines of `g` and of `h`, first in that of `h`:
-the orientation-preserving isometry `z ↦ geodesicReflection g (geodesicReflection h z)`, as an
-element of `PSL(2, ℝ)` (`geodesicReflectionComp_smul`), which also acts on `ℍ ∪ ∂ℍ` as the
-composite of the extended reflections. -/
+/-- The product of the reflections in the geodesic lines of {lean}`g` and of {lean}`h`, first in
+that of {lean}`h`: the orientation-preserving isometry
+{lean}`fun z : ℍ ↦ geodesicReflection g (geodesicReflection h z)`, as an element of
+$`\operatorname{PSL}(2, \mathbb{R})` ({forward}`geodesicReflectionComp_smul`), which also acts on
+$`\mathbb{H} \cup \partial\mathbb{H}` as the composite of the extended reflections. -/
 def geodesicReflectionComp (g h : PSL(2, ℝ)) : PSL(2, ℝ) :=
   g * pslConjJ (g⁻¹ * h) * h⁻¹
 
@@ -573,8 +602,8 @@ theorem geodesicReflectionComp_def (g h : PSL(2, ℝ)) :
     geodesicReflectionComp g h = g * pslConjJ (g⁻¹ * h) * h⁻¹ :=
   (rfl)
 
-/-- The product of two geodesic reflections acts on `ℍ ∪ ∂ℍ` as the composite of the
-reflections. -/
+/-- The product of two geodesic reflections acts on $`\mathbb{H} \cup \partial\mathbb{H}` as the
+composite of the reflections. -/
 theorem geodesicReflectionComp_smul_eq_extGeodesicReflection (g h : PSL(2, ℝ))
     (p : ℍ ⊕ OnePoint ℝ) :
     geodesicReflectionComp g h • p = extGeodesicReflection g (extGeodesicReflection h p) := by
@@ -582,7 +611,8 @@ theorem geodesicReflectionComp_smul_eq_extGeodesicReflection (g h : PSL(2, ℝ))
     extGeodesicReflection_one_smul, extGeodesicReflection_extGeodesicReflection, smul_smul,
     geodesicReflectionComp, mul_smul]
 
-/-- The product of two geodesic reflections acts on `ℍ` as the composite of the reflections. -/
+/-- The product of two geodesic reflections acts on $`\mathbb{H}` as the composite of the
+reflections. -/
 theorem geodesicReflectionComp_smul (g h : PSL(2, ℝ)) (z : ℍ) :
     geodesicReflectionComp g h • z = geodesicReflection g (geodesicReflection h z) := by
   have h' := geodesicReflectionComp_smul_eq_extGeodesicReflection g h (.inl z)
@@ -605,7 +635,7 @@ theorem geodesicReflectionComp_mul_geodesicReflectionComp (g h k : PSL(2, ℝ)) 
     geodesicReflectionComp g h * geodesicReflectionComp h k = geodesicReflectionComp g k := by
   simp [geodesicReflectionComp, mul_assoc]
 
-/-- Conjugating a product of reflections by `k` gives the product of the reflections in the
+/-- Conjugating a product of reflections by {lean}`k` gives the product of the reflections in the
 moved geodesics. -/
 theorem mul_geodesicReflectionComp_mul_inv (k g h : PSL(2, ℝ)) :
     k * geodesicReflectionComp g h * k⁻¹ = geodesicReflectionComp (k * g) (k * h) := by
@@ -640,8 +670,9 @@ theorem geodesicReflectionComp_mul_dilation_right (g h : PSL(2, ℝ)) (s : ℝ) 
 
 /-! ### Two geodesic lines with a common ideal endpoint -/
 
-/-- The product of the reflections in the vertical lines `Re z = a` and `Re z = b`, the geodesic
-lines of the translations by `a` and by `b`, is the translation by `2 (a - b)`. -/
+/-- The product of the reflections in the vertical lines $`\operatorname{Re} z = a` and
+$`\operatorname{Re} z = b`, the geodesic lines of the translations by {lean}`a` and by {lean}`b`, is
+the translation by {lean}`2 * (a - b)`. -/
 @[simp]
 theorem geodesicReflectionComp_upperRightHom (a b : ℝ) :
     geodesicReflectionComp (upperRightHom a) (upperRightHom b) = upperRightHom (2 * (a - b)) := by
@@ -650,9 +681,9 @@ theorem geodesicReflectionComp_upperRightHom (a b : ℝ) :
   congr 1
   ring
 
-/-- **Reflections in two lines with a common ideal endpoint.** If the geodesic lines of `g` and
-`h` have the same forward endpoint, the product of the reflections in them is parabolic exactly
-when their backward endpoints differ, that is, when the lines are distinct. -/
+/-- *Reflections in two lines with a common ideal endpoint.* If the geodesic lines of {lean}`g` and
+{lean}`h` have the same forward endpoint, the product of the reflections in them is parabolic
+exactly when their backward endpoints differ, that is, when the lines are distinct. -/
 theorem isParabolic_geodesicReflectionComp_iff {g h : PSL(2, ℝ)}
     (hgh : g • (∞ : OnePoint ℝ) = h • ∞) :
     IsParabolic (geodesicReflectionComp g h) ↔
@@ -673,8 +704,8 @@ theorem isParabolic_geodesicReflectionComp_iff {g h : PSL(2, ℝ)}
 
 /-! ### Reflecting a vertex across a side with acute angles -/
 
-/-- Reflection in the imaginary axis is `z ↦ -conj z` on points of `ℍ ∪ ∂ℍ` read as complex
-numbers. -/
+/-- Reflection in the imaginary axis is {lean}`fun z : ℂ ↦ -conj z` on points of
+$`\mathbb{H} \cup \partial\mathbb{H}` read as complex numbers. -/
 theorem toComplex_extGeodesicReflection_one (p : ℍ ⊕ OnePoint ℝ) :
     toComplex (extGeodesicReflection 1 p) = -conj (toComplex p) := by
   rcases p with z | ξ
@@ -684,9 +715,9 @@ theorem toComplex_extGeodesicReflection_one (p : ℍ ⊕ OnePoint ℝ) :
     | infty => simp
     | coe x => simp
 
-/-- In the frame where the reflecting line is the upward imaginary axis, running from `a` to `b`,
-let `c` lie to its left and let the semicircle through `c` and `a` have centre `m`. If the angle
-at `a` is acute, then `m < 0`. -/
+/-- In the frame where the reflecting line is the upward imaginary axis, running from {lean}`a` to
+{lean}`b`, let {lean}`c` lie to its left and let the semicircle through {lean}`c` and {lean}`a` have
+centre {lean}`m`. If the angle at {lean}`a` is acute, then $`m < 0`. -/
 private theorem center_neg_of_vertexAngle_lt {a b c : ℍ ⊕ OnePoint ℝ} {m ρ : ℝ}
     (hab : IsGeodesicFromTo 1 a b) (hcinf : c ≠ .inr ∞) (hainf : a ≠ .inr ∞)
     (hcre : (toComplex c).re < 0) (hare : (toComplex a).re = 0) (hρ : 0 < ρ)
@@ -715,9 +746,9 @@ private theorem center_neg_of_vertexAngle_lt {a b c : ℍ ⊕ OnePoint ℝ} {m �
     simp [Complex.normSq_apply] at ham hcm
     nlinarith
 
-/-- In the frame where the reflecting line is the upward imaginary axis, running from `a` to `b`:
-if `c` lies to its left and the angle at `a` is acute, then the mirror image of `c` lies strictly
-to the left of the geodesic from `c` to `a`. -/
+/-- In the frame where the reflecting line is the upward imaginary axis, running from {lean}`a` to
+{lean}`b`: if {lean}`c` lies to its left and the angle at {lean}`a` is acute, then the mirror image
+of {lean}`c` lies strictly to the left of the geodesic from {lean}`c` to {lean}`a`. -/
 private theorem extGeodesicReflection_one_mem_extLeftHalfPlane {a b c : ℍ ⊕ OnePoint ℝ}
     (hab : IsGeodesicFromTo 1 a b) (hc : c ∈ extLeftHalfPlane 1)
     (hangle : vertexAngle a c b < π / 2) :
@@ -767,10 +798,10 @@ private theorem extGeodesicReflection_one_mem_extLeftHalfPlane {a b c : ℍ ⊕ 
     Complex.neg_im, Complex.conj_re, Complex.conj_im, Complex.ofReal_re, Complex.ofReal_im]
   nlinarith
 
-/-- **Reflecting across a side with an acute angle.** Let the geodesic line of `g` run from `a`
-to `b`, and let `c` lie strictly to its left. If the angle at `a` between the directions to `c`
-and `b` is acute, then the mirror image of `c` in the line lies strictly to the left of the
-geodesic from `c` to `a`. -/
+/-- *Reflecting across a side with an acute angle.* Let the geodesic line of {lean}`g` run from
+{lean}`a` to {lean}`b`, and let {lean}`c` lie strictly to its left. If the angle at {lean}`a`
+between the directions to {lean}`c` and {lean}`b` is acute, then the mirror image of {lean}`c` in
+the line lies strictly to the left of the geodesic from {lean}`c` to {lean}`a`. -/
 theorem extGeodesicReflection_mem_extLeftHalfPlane_geodesicFromTo_left {g : PSL(2, ℝ)}
     {a b c : ℍ ⊕ OnePoint ℝ} (hab : IsGeodesicFromTo g a b) (hc : c ∈ extLeftHalfPlane g)
     (hangle : vertexAngle a c b < π / 2) :
@@ -787,10 +818,10 @@ theorem extGeodesicReflection_mem_extLeftHalfPlane_geodesicFromTo_left {g : PSL(
     ← extLeftHalfPlane_geodesicFromTo_smul g ((MulAction.injective g⁻¹).ne hac.symm),
     smul_inv_smul, smul_inv_smul] at h
 
-/-- **Reflecting across a side with an acute angle at its end.** Let the geodesic line of `g` run
-from `a` to `b`, and let `c` lie strictly to its left. If the angle at `b` between the directions
-to `a` and `c` is acute, then the mirror image of `c` in the line lies strictly to the left of
-the geodesic from `b` to `c`. -/
+/-- *Reflecting across a side with an acute angle at its end.* Let the geodesic line of {lean}`g`
+run from {lean}`a` to {lean}`b`, and let {lean}`c` lie strictly to its left. If the angle at
+{lean}`b` between the directions to {lean}`a` and {lean}`c` is acute, then the mirror image of
+{lean}`c` in the line lies strictly to the left of the geodesic from {lean}`b` to {lean}`c`. -/
 theorem extGeodesicReflection_mem_extLeftHalfPlane_geodesicFromTo_right {g : PSL(2, ℝ)}
     {a b c : ℍ ⊕ OnePoint ℝ} (hab : IsGeodesicFromTo g a b) (hc : c ∈ extLeftHalfPlane g)
     (hangle : vertexAngle b a c < π / 2) :

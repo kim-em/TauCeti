@@ -13,30 +13,36 @@ import TauCeti.Algebra.Polynomial.BigOperators
 import TauCeti.Analysis.Complex.Pompeiu.Discretization
 import TauCeti.Analysis.Complex.Runge.Rational.SimpleFraction
 import TauCeti.Analysis.Normed.Module.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational Runge approximation with prescribed finite poles
 
-Let `K ⊆ ℂ` be a compact set and `A ⊆ ℂ` a prescribed set of poles meeting every bounded connected
-component of `Kᶜ`. Combining simple-fraction pole pushing
-(`IsCompact.exists_rational_norm_inv_sub_lt` in
-`TauCeti.Analysis.Complex.Runge.Rational.SimpleFraction`) with discretization of the Cauchy–Pompeiu
-formula (`IsCompact.exists_norm_sub_sum_mul_sub_inv_smul_le`), this file constructs:
+Let $`K \subseteq \mathbb{C}` be a compact set and $`A \subseteq \mathbb{C}` a prescribed set of
+poles meeting every bounded connected component of $`K^c`. Combining simple-fraction pole pushing
+({name}`IsCompact.exists_rational_norm_inv_sub_lt` in
+{module}`TauCeti.Analysis.Complex.Runge.Rational.SimpleFraction`) with discretization of the
+Cauchy–Pompeiu formula ({name}`IsCompact.exists_norm_sub_sum_mul_sub_inv_smul_le`), this file
+constructs:
 
-* `IsCompact.exists_rational_norm_sub_sum_smul_le`: a fixed compact collar `L` (`K ⊆ interior L`
-  and `L ⊆ V`) and, for every `ε > 0`, a finite-rank operator with rational kernels `p i / q i`
-  (poles in `A \ K`) and nodes `ζ i ∈ interior L \ K`, satisfying an `ε * M` operator bound for
-  all `F`-valued functions holomorphic on `V` and bounded by `M` on `L`.
-* `IsCompact.exists_rational_norm_sub_sum_smul_lt`: strict `ε`-approximation of a given `F`-valued
-  function holomorphic on `U ⊇ K` by a linear combination of `f (ζ i)` with nodes `ζ i ∈ U \ K`
-  and rational kernels.
-* `IsCompact.exists_rational_norm_sub_lt`: uniform rational approximation of a scalar function
-  holomorphic near `K` by a single quotient `p / q` with poles in `A \ K`.
+* {forward}`IsCompact.exists_rational_norm_sub_sum_smul_le`: a fixed compact collar $`L`
+  ($`K \subseteq \operatorname{interior}(L)` and $`L \subseteq V`) and, for every
+  $`\varepsilon > 0`, a finite-rank operator with rational kernels $`p(i) / q(i)` (poles in
+  $`A \setminus K`) and nodes $`\zeta(i) \in \operatorname{interior}(L) \setminus K`, satisfying an
+  $`\varepsilon \cdot M` operator bound for all $`F`-valued functions holomorphic on $`V` and
+  bounded by $`M` on $`L`.
+* {forward}`IsCompact.exists_rational_norm_sub_sum_smul_lt`: strict $`\varepsilon`-approximation of
+  a given $`F`-valued function holomorphic on $`U \supseteq K` by a linear combination of
+  $`f(\zeta(i))` with nodes $`\zeta(i) \in U \setminus K` and rational kernels.
+* {forward}`IsCompact.exists_rational_norm_sub_lt`: uniform rational approximation of a scalar
+  function holomorphic near $`K` by a single quotient $`p / q` with poles in $`A \setminus K`.
 
 ## References
 
-* A. Rainer, *Advanced Complex Analysis*, Theorem 11.7, p. 29.
-* W. Rudin, *Real and Complex Analysis*, 3rd ed., Theorem 13.6.
+* A. Rainer, _Advanced Complex Analysis_, Theorem 11.7, p. 29.
+* W. Rudin, _Real and Complex Analysis_, 3rd ed., Theorem 13.6.
 -/
 
 public section
@@ -47,14 +53,17 @@ universe u
 
 namespace TauCeti
 
-/-- **Finite-rank rational Runge approximation operator.** Let `K ⊆ ℂ` be compact, `V ⊆ ℂ` an open
-neighbourhood of `K`, and `A ⊆ ℂ` a set meeting every bounded connected component of `Kᶜ`. Then
-there is a compact set `L` with `K ⊆ interior L` and `L ⊆ V` such that for every `ε > 0` there are
-finitely many points `ζ i ∈ interior L \ K` and rational kernels `p i / q i` with poles in `A \ K`
-such that every `f : ℂ → F` into a complex normed space, holomorphic on `V` and bounded by `M` on
-`L`, satisfies `‖f w - ∑ i, ((p i).eval w / (q i).eval w) • f (ζ i)‖ ≤ ε * M` for all `w ∈ K`.
-The collar `L` depends only on `K` and `V`, and the points and rational kernels depend only on `K`,
-`L`, `A`, and `ε`. -/
+/-- *Finite-rank rational Runge approximation operator.* Let $`K \subseteq \mathbb{C}` be compact,
+$`V \subseteq \mathbb{C}` an open neighbourhood of {lean}`K`, and $`A \subseteq \mathbb{C}` a set
+meeting every bounded connected component of $`K^c`. Then there is a compact set $`L` with
+$`K \subseteq \operatorname{interior}(L)` and $`L \subseteq V` such that for every
+$`\varepsilon > 0` there are finitely many points
+$`\zeta(i) \in \operatorname{interior}(L) \setminus K` and rational kernels $`p(i) / q(i)` with
+poles in {lean}`A \ K` such that every $`f : \mathbb{C} \to F` into a complex normed space,
+holomorphic on {lean}`V` and bounded by $`M` on $`L`, satisfies
+$`\left\| f(w) - \sum_i \frac{p(i)(w)}{q(i)(w)} \cdot f(\zeta(i)) \right\| \le \varepsilon \cdot M`
+for all $`w \in K`. The collar $`L` depends only on {lean}`K` and {lean}`V`, and the points and
+rational kernels depend only on {lean}`K`, $`L`, {lean}`A`, and $`\varepsilon`. -/
 theorem _root_.IsCompact.exists_rational_norm_sub_sum_smul_le {K V A : Set ℂ} (hK : IsCompact K)
     (hV : IsOpen V) (hKV : K ⊆ V)
     (hA : ∀ x ∈ filledHull K \ K, (A ∩ connectedComponentIn Kᶜ x).Nonempty) :
@@ -106,11 +115,14 @@ theorem _root_.IsCompact.exists_rational_norm_sub_sum_smul_le {K V A : Set ℂ} 
           (fun z hz ↦ hM z (interior_subset hz)) w hw) htail
     _ = ε * M := by ring
 
-/-- **Strict rational-kernel Runge approximation (vector-valued).** Let `K ⊆ ℂ` be compact, `U ⊆ ℂ`
-an open neighbourhood of `K`, `A ⊆ ℂ` a set meeting every bounded connected component of `Kᶜ`, and
-`f : ℂ → F` a function into a complex normed space holomorphic on `U`. For every `ε > 0` there are
-finitely many nodes `ζ i ∈ U \ K` and rational kernels `p i / q i` with poles in `A \ K` such that
-`‖f w - ∑ i, ((p i).eval w / (q i).eval w) • f (ζ i)‖ < ε` for all `w ∈ K`. -/
+/-- *Strict rational-kernel Runge approximation (vector-valued).* Let $`K \subseteq \mathbb{C}` be
+compact, $`U \subseteq \mathbb{C}` an open neighbourhood of {lean}`K`, $`A \subseteq \mathbb{C}` a
+set meeting every bounded connected component of $`K^c`, and $`f : \mathbb{C} \to F` a function into
+a complex normed space holomorphic on {lean}`U`. For every $`\varepsilon > 0` there are finitely
+many nodes $`\zeta(i) \in U \setminus K` and rational kernels $`p(i) / q(i)` with poles in
+{lean}`A \ K` such that
+$`\left\| f(w) - \sum_i \frac{p(i)(w)}{q(i)(w)} \cdot f(\zeta(i)) \right\| < \varepsilon` for all
+$`w \in K`. -/
 theorem _root_.IsCompact.exists_rational_norm_sub_sum_smul_lt {K U A : Set ℂ} (hK : IsCompact K)
     (hU : IsOpen U) (hKU : K ⊆ U)
     (hA : ∀ x ∈ filledHull K \ K, (A ∩ connectedComponentIn Kᶜ x).Nonempty)
@@ -131,10 +143,10 @@ theorem _root_.IsCompact.exists_rational_norm_sub_sum_smul_lt {K U A : Set ℂ} 
     nlinarith [le_max_right M₀ 0]
   exact (hle f M hf hM w hw).trans_lt hlt
 
-/-- **Rational Runge approximation with prescribed poles.** Let `K ⊆ ℂ` be compact and `A ⊆ ℂ`
-meet every bounded connected component of `Kᶜ`. Then every function holomorphic on an open
-neighbourhood `U` of `K` can be uniformly approximated on `K` by rational functions whose finite
-poles lie in `A \ K`. -/
+/-- *Rational Runge approximation with prescribed poles.* Let $`K \subseteq \mathbb{C}` be compact
+and $`A \subseteq \mathbb{C}` meet every bounded connected component of $`K^c`. Then every function
+holomorphic on an open neighbourhood {lean}`U` of {lean}`K` can be uniformly approximated on
+{lean}`K` by rational functions whose finite poles lie in {lean}`A \ K`. -/
 theorem _root_.IsCompact.exists_rational_norm_sub_lt {K U A : Set ℂ} (hK : IsCompact K)
     (hU : IsOpen U) (hKU : K ⊆ U)
     (hA : ∀ x ∈ filledHull K \ K, (A ∩ connectedComponentIn Kᶜ x).Nonempty)

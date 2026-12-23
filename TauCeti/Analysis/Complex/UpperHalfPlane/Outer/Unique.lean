@@ -9,37 +9,42 @@ public import TauCeti.Analysis.Complex.UpperHalfPlane.Outer.Basic
 import Mathlib.Analysis.Complex.AbsMax
 import Mathlib.Analysis.Complex.Convex
 import TauCeti.Analysis.Complex.UpperHalfPlane.Nontangential.Limit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundedness, uniqueness and symmetry of outer functions on the upper half-plane
 
-For a real `h ∈ L¹(Π)` let `O_h = exp (S[h])` be the outer function with boundary log-modulus `h`
-(`TauCeti.upperHalfPlaneOuter`).
+For a real $`h \in L^1(\Pi)` let $`O_h = \exp (S[h])` be the outer function with boundary
+log-modulus $`h` ({name}`TauCeti.upperHalfPlaneOuter`).
 
 ## Main results
 
-* `TauCeti.norm_upperHalfPlaneOuter_le_exp_iff`: `|O_h| ≤ e^M` on `ℂ₊` exactly when `h ≤ M`
-  almost everywhere, so `sup_{ℂ₊} |O_h| = e^{ess sup h}`; and
-  `TauCeti.exists_norm_upperHalfPlaneOuter_le_iff`: `O_h` is bounded on `ℂ₊` exactly when `h` is
-  essentially bounded above.
-* `TauCeti.exists_eqOn_mul_upperHalfPlaneOuter`: **uniqueness**, a holomorphic `F` on `ℂ₊` with
-  `|F| = exp P[h]` is `c O_h` with `|c| = 1`; `TauCeti.exists_eqOn_mul_upperHalfPlaneOuter_of_log`
-  is the form with a zero-free `F` and `log |F| = P[h]`.
-* `TauCeti.upperHalfPlaneOuter_congr_ae`: `O_h` depends only on the almost-everywhere class of `h`,
-  so two outer functions `c O_h`, `c' O_k` with the same boundary modulus `e^h = e^k` almost
-  everywhere differ by the unimodular constant `c / c'`.
-* `TauCeti.upperHalfPlaneOuter_ofReal_mul_I_eq_norm`: for even `h`, `O_h` is real and positive on
-  the imaginary axis.
+* {forward}`TauCeti.norm_upperHalfPlaneOuter_le_exp_iff`: $`|O_h| \le e^M` on $`\mathbb{C}_+`
+  exactly when $`h \le M` almost everywhere, so
+  $`\sup_{\mathbb{C}_+} |O_h| = e^{\operatorname{ess\,sup} h}`; and
+  {forward}`TauCeti.exists_norm_upperHalfPlaneOuter_le_iff`: $`O_h` is bounded on $`\mathbb{C}_+`
+  exactly when $`h` is essentially bounded above.
+* {forward}`TauCeti.exists_eqOn_mul_upperHalfPlaneOuter`: *uniqueness*, a holomorphic $`F` on
+  $`\mathbb{C}_+` with $`|F| = \exp P[h]` is $`c O_h` with $`|c| = 1`;
+  {forward}`TauCeti.exists_eqOn_mul_upperHalfPlaneOuter_of_log` is the form with a zero-free $`F`
+  and $`\log |F| = P[h]`.
+* {forward}`TauCeti.upperHalfPlaneOuter_congr_ae`: $`O_h` depends only on the almost-everywhere
+  class of $`h`, so two outer functions $`c O_h`, $`c' O_k` with the same boundary modulus
+  $`e^h = e^k` almost everywhere differ by the unimodular constant $`c / c'`.
+* {forward}`TauCeti.upperHalfPlaneOuter_ofReal_mul_I_eq_norm`: for even $`h`, $`O_h` is real and
+  positive on the imaginary axis.
 
 The converse half of the boundedness criterion uses the nontangential boundary modulus
-`|O_h(z)| → e^{h(x)}` (`TauCeti.ae_tendsto_nontangentialFilter_norm_upperHalfPlaneOuter`).
-Uniqueness: `F / O_h` is holomorphic with modulus `1` on the connected open set `ℂ₊`, hence
-constant by the maximum modulus principle. Symmetry: for even `h`, `S[h](iy)` is real
-(`TauCeti.im_upperHalfPlaneSchwarzIntegralFun_ofReal_mul_I_eq_zero`).
+$`|O_h(z)| \to e^{h(x)}` ({name}`TauCeti.ae_tendsto_nontangentialFilter_norm_upperHalfPlaneOuter`).
+Uniqueness: $`F / O_h` is holomorphic with modulus $`1` on the connected open set $`\mathbb{C}_+`,
+hence constant by the maximum modulus principle. Symmetry: for even $`h`, $`S[h](iy)` is real
+({name}`TauCeti.im_upperHalfPlaneSchwarzIntegralFun_ofReal_mul_I_eq_zero`).
 
 ## References
 
-* J. B. Garnett, *Bounded Analytic Functions*, revised 1st ed., Springer (2007), Chapter II, §4.
+* J. B. Garnett, _Bounded Analytic Functions_, revised 1st ed., Springer (2007), Chapter II, §4.
 -/
 
 public section
@@ -55,8 +60,8 @@ variable {h k : ℝ → ℝ}
 
 /-! ### Boundedness -/
 
-/-- **Bounded outer functions, sharp form.** `|O_h| ≤ e^M` on `ℂ₊` exactly when `h ≤ M` almost
-everywhere; so `sup_{ℂ₊} |O_h| = e^{ess sup h}`. -/
+/-- *Bounded outer functions, sharp form.* $`|O_h| \le e^M` on $`\mathbb{C}_+` exactly when
+$`h \le M` almost everywhere; so $`\sup_{\mathbb{C}_+} |O_h| = e^{\operatorname{ess\,sup} h}`. -/
 theorem norm_upperHalfPlaneOuter_le_exp_iff (hh : Integrable h upperHalfPlanePoissonMeasure)
     (M : ℝ) :
     (∀ z ∈ upperHalfPlaneSet, ‖upperHalfPlaneOuter h z‖ ≤ Real.exp M) ↔ ∀ᵐ x, h x ≤ M := by
@@ -67,8 +72,8 @@ theorem norm_upperHalfPlaneOuter_le_exp_iff (hh : Integrable h upperHalfPlanePoi
     ((eventually_nontangentialFilter_abs_re_sub_le 1 x one_pos).mono fun z hz ↦ hM z hz.1)
   exact Real.exp_le_exp.1 hle
 
-/-- **Bounded outer functions.** `O_h` is bounded on `ℂ₊` exactly when `h` is essentially bounded
-above. -/
+/-- *Bounded outer functions.* $`O_h` is bounded on $`\mathbb{C}_+` exactly when {lean}`h` is
+essentially bounded above. -/
 theorem exists_norm_upperHalfPlaneOuter_le_iff (hh : Integrable h upperHalfPlanePoissonMeasure) :
     (∃ C, ∀ z ∈ upperHalfPlaneSet, ‖upperHalfPlaneOuter h z‖ ≤ C) ↔ ∃ M, ∀ᵐ x, h x ≤ M := by
   refine ⟨fun ⟨C, hC⟩ ↦ ?_, fun ⟨M, hM⟩ ↦ ⟨_, (norm_upperHalfPlaneOuter_le_exp_iff hh M).2 hM⟩⟩
@@ -80,8 +85,8 @@ theorem exists_norm_upperHalfPlaneOuter_le_iff (hh : Integrable h upperHalfPlane
 
 /-! ### Uniqueness -/
 
-/-- **Uniqueness of outer functions.** A holomorphic function `F` on `ℂ₊` with
-`|F(z)| = exp P[h](z)` there is `c O_h` with `|c| = 1`. -/
+/-- *Uniqueness of outer functions.* A holomorphic function {lean}`F` on $`\mathbb{C}_+` with
+$`|F(z)| = \exp P[h](z)` there is $`c O_h` with $`|c| = 1`. -/
 theorem exists_eqOn_mul_upperHalfPlaneOuter (hh : Integrable h upperHalfPlanePoissonMeasure)
     {F : ℂ → ℂ} (hF : DifferentiableOn ℂ F upperHalfPlaneSet)
     (hnorm : ∀ z ∈ upperHalfPlaneSet,
@@ -101,8 +106,8 @@ theorem exists_eqOn_mul_upperHalfPlaneOuter (hh : Integrable h upperHalfPlanePoi
   simp only [g] at hz' ⊢
   rw [← hz', div_mul_cancel₀ _ (upperHalfPlaneOuter_ne_zero h z)]
 
-/-- **Uniqueness of outer functions, logarithmic form.** A zero-free holomorphic function `F` on
-`ℂ₊` with `log |F| = P[h]` there is `c O_h` with `|c| = 1`. -/
+/-- *Uniqueness of outer functions, logarithmic form.* A zero-free holomorphic function {lean}`F` on
+$`\mathbb{C}_+` with $`\log |F| = P[h]` there is $`c O_h` with $`|c| = 1`. -/
 theorem exists_eqOn_mul_upperHalfPlaneOuter_of_log
     (hh : Integrable h upperHalfPlanePoissonMeasure) {F : ℂ → ℂ}
     (hF : DifferentiableOn ℂ F upperHalfPlaneSet) (hF0 : ∀ z ∈ upperHalfPlaneSet, F z ≠ 0)
@@ -112,9 +117,9 @@ theorem exists_eqOn_mul_upperHalfPlaneOuter_of_log
   exists_eqOn_mul_upperHalfPlaneOuter hh hF fun z hz ↦ by
     rw [← hlog z hz, Real.exp_log (norm_pos_iff.2 (hF0 z hz))]
 
-/-- The outer function `O_h` depends only on the almost-everywhere class of `h`. In particular two
-outer functions `c O_h` and `c' O_k` with the same boundary modulus, `e^h = e^k` almost
-everywhere, differ by the unimodular constant `c / c'`. -/
+/-- The outer function $`O_h` depends only on the almost-everywhere class of {lean}`h`. In
+particular two outer functions $`c O_h` and $`c' O_k` with the same boundary modulus, $`e^h = e^k`
+almost everywhere, differ by the unimodular constant $`c / c'`. -/
 theorem upperHalfPlaneOuter_congr_ae (hhk : h =ᵐ[volume] k) :
     upperHalfPlaneOuter h = upperHalfPlaneOuter k := by
   funext z
@@ -124,8 +129,8 @@ theorem upperHalfPlaneOuter_congr_ae (hhk : h =ᵐ[volume] k) :
 
 /-! ### Even boundary data -/
 
-/-- **Outer functions of even data are positive on the imaginary axis**: for even `h`,
-`O_h(iy) = |O_h(iy)|`, a positive real. -/
+/-- *Outer functions of even data are positive on the imaginary axis*: for even {lean}`h`,
+$`O_h(iy) = |O_h(iy)|`, a positive real. -/
 theorem upperHalfPlaneOuter_ofReal_mul_I_eq_norm (heven : ∀ x, h (-x) = h x) (y : ℝ) :
     upperHalfPlaneOuter h (y * I) = ‖upperHalfPlaneOuter h (y * I)‖ := by
   rw [upperHalfPlaneOuter_def, ← re_add_im (upperHalfPlaneSchwarzIntegralFun _ _),

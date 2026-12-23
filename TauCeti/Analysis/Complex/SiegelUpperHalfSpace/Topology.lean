@@ -11,31 +11,39 @@ public import Mathlib.Topology.Algebra.MulAction
 public import Mathlib.Topology.Instances.Matrix
 public import TauCeti.Analysis.Complex.SiegelUpperHalfSpace
 import TauCeti.Analysis.Matrix.BlockFractionalLinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity and holomorphy of the action on the Siegel upper half space
 
-A real block matrix `M = [[A, B], [C, D]]` acts on complex `g × g` matrices by
-`M · Ω = (A Ω + B) (C Ω + D)⁻¹` (`TauCeti.siegelAction`), with automorphy factor `C Ω + D`
-(`TauCeti.siegelFactor`). This file proves the regularity of these maps that the slash operators
-of Siegel modular forms rest on.
+A real block matrix $`M = [[A, B], [C, D]]` acts on complex $`g \times g` matrices by
+$`M \cdot \Omega = (A \Omega + B) (C \Omega + D)^{-1}` ({name}`TauCeti.siegelAction`), with
+automorphy factor $`C \Omega + D` ({name}`TauCeti.siegelFactor`). This file proves the regularity of
+these maps that the slash operators of Siegel modular forms rest on.
 
-* **Holomorphy.** For the entrywise sup norm on matrices (`Matrix.Norms.Elementwise`), the
-  automorphy factor `Ω ↦ C Ω + D` is analytic everywhere (`TauCeti.analyticAt_siegelFactor`), and
-  the action `Ω ↦ M · Ω` is analytic at every `Ω` where `C Ω + D` is invertible
-  (`TauCeti.analyticAt_siegelAction`). For a symplectic similitude `M` with nonzero multiplier this
-  covers the whole Siegel space (`TauCeti.analyticOnNhd_siegelAction`).
-* **Continuity.** The action map `(M, Ω) ↦ M · Ω` is jointly continuous wherever the automorphy
-  factor is invertible (`ContinuousAt.siegelAction`). Hence the actions of `GSp⁺_{2g}(ℝ)`, of
-  `Sp_{2g}(ℝ)` and of `Sp_{2g}(ℤ)` on the Siegel upper half space are continuous, as
-  `ContinuousSMul` instances.
+* *Holomorphy.* For the entrywise sup norm on matrices
+  ({lit}`open scoped Matrix.Norms.Elementwise`), the automorphy factor
+  $`\Omega \mapsto C \Omega + D` is analytic everywhere
+  ({forward}`TauCeti.analyticAt_siegelFactor`), and the action $`\Omega \mapsto M \cdot \Omega` is
+  analytic at every $`\Omega` where $`C \Omega + D` is invertible
+  ({forward}`TauCeti.analyticAt_siegelAction`). For a symplectic similitude $`M` with nonzero
+  multiplier this covers the whole Siegel space ({forward}`TauCeti.analyticOnNhd_siegelAction`).
+* *Continuity.* The action map $`(M, \Omega) \mapsto M \cdot \Omega` is jointly continuous wherever
+  the automorphy factor is invertible ({forward}`ContinuousAt.siegelAction`). Hence the actions of
+  $`\mathrm{GSp}^+_{2g}(\mathbb{R})`, of $`\mathrm{Sp}_{2g}(\mathbb{R})` and of
+  $`\mathrm{Sp}_{2g}(\mathbb{Z})` on the Siegel upper half space are continuous, as
+  {name}`ContinuousSMul` instances.
 
-These are the genus-`g` analogues of the holomorphy and continuity of the Möbius action on the
-upper half plane (Mathlib's `UpperHalfPlane.instContinuousSMulGL2R` for the continuity).
+These are the genus-$`g` analogues of the holomorphy and continuity of the Möbius action on the
+upper half plane (Mathlib's
+{name (scope := "Mathlib.Analysis.Complex.UpperHalfPlane.ProperAction")}`UpperHalfPlane.instContinuousSMulGL2R`
+for the continuity).
 
 ## References
 
-* G. van der Geer, *Siegel modular forms and their applications*, in *The 1-2-3 of modular
+* G. van der Geer, _Siegel modular forms and their applications_, in *The 1-2-3 of modular
   forms*, Springer (2008), §1.
 -/
 
@@ -51,8 +59,8 @@ variable {g : ℕ}
 
 /-! ### Holomorphy -/
 
-/-- The automorphy factor `Ω ↦ C Ω + D` of a real block matrix is analytic at every complex
-`g × g` matrix. -/
+/-- The automorphy factor $`\Omega \mapsto C \Omega + D` of a real block matrix is analytic at every
+complex $`g \times g` matrix. -/
 theorem analyticAt_siegelFactor (M : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℝ)
     (Ω : Matrix (Fin g) (Fin g) ℂ) : AnalyticAt ℂ (siegelFactor M) Ω := by
   simp_rw [funext (siegelFactor_eq_blockDenom M)]
@@ -61,8 +69,9 @@ theorem analyticAt_siegelFactor (M : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) 
       (fun _ _ ↦ analyticAt_const)
       (fun k l ↦ (LinearMap.toContinuousLinearMap (entryLinearMap ℂ ℂ k l)).analyticAt Ω) i j
 
-/-- The action `Ω ↦ (A Ω + B) (C Ω + D)⁻¹` of a real block matrix is analytic at every complex
-`g × g` matrix at which the automorphy factor `C Ω + D` is invertible. -/
+/-- The action $`\Omega \mapsto (A \Omega + B) (C \Omega + D)^{-1}` of a real block matrix is
+analytic at every complex $`g \times g` matrix at which the automorphy factor $`C \Omega + D` is
+invertible. -/
 theorem analyticAt_siegelAction {M : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℝ}
     {Ω : Matrix (Fin g) (Fin g) ℂ} (h : IsUnit (siegelFactor M Ω).det) :
     AnalyticAt ℂ (siegelAction M) Ω := by
@@ -74,8 +83,8 @@ theorem analyticAt_siegelAction {M : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) 
       (fun k l ↦ (LinearMap.toContinuousLinearMap (entryLinearMap ℂ ℂ k l)).analyticAt Ω)
       h.ne_zero i j
 
-/-- **Holomorphy of the action.** A symplectic similitude `M`, with `Mᵀ J M = μ J` and `μ ≠ 0`,
-acts analytically on a neighbourhood of every point of the Siegel upper half space. -/
+/-- *Holomorphy of the action.* A symplectic similitude {lean}`M`, with $`M^T J M = \mu J` and
+$`\mu \ne 0`, acts analytically on a neighbourhood of every point of the Siegel upper half space. -/
 theorem analyticOnNhd_siegelAction {M : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℝ} {μ : ℝ}
     (hM : Mᵀ * J (Fin g) ℝ * M = μ • J (Fin g) ℝ) (hμ : μ ≠ 0) :
     AnalyticOnNhd ℂ (siegelAction M) (SiegelUpperHalfSpace g) := fun _ hΩ ↦
@@ -86,9 +95,9 @@ end TauCeti
 /-! ### Continuity -/
 
 open TauCeti in
-/-- **Joint continuity of the action.** If a real block matrix `M y` and a complex matrix `Ω y`
-depend continuously on a parameter `y`, then `M y · Ω y` is continuous at every parameter where
-the automorphy factor `C Ω + D` is invertible. -/
+/-- *Joint continuity of the action.* If a real block matrix $`M y` and a complex matrix $`\Omega y`
+depend continuously on a parameter $`y`, then $`M y \cdot \Omega y` is continuous at every parameter
+where the automorphy factor $`C \Omega + D` is invertible. -/
 theorem ContinuousAt.siegelAction {X : Type*} [TopologicalSpace X] {g : ℕ}
     {M : X → Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℝ} {Ω : X → Matrix (Fin g) (Fin g) ℂ} {x : X}
     (hM : ContinuousAt M x) (hΩ : ContinuousAt Ω x) (h : IsUnit (siegelFactor (M x) (Ω x)).det) :
@@ -103,7 +112,8 @@ namespace TauCeti.SiegelUpperHalfSpace
 
 variable {g : ℕ}
 
-/-- The action of `GSp⁺_{2g}(ℝ)` on the Siegel upper half space is jointly continuous. -/
+/-- The action of $`\mathrm{GSp}^+_{2g}(\mathbb{R})` on the Siegel upper half space is jointly
+continuous. -/
 instance : ContinuousSMul (GSpPos (Fin g) ℝ) (SiegelUpperHalfSpace g) where
   continuous_smul := by
     refine continuous_induced_rng.2 (continuous_iff_continuousAt.2 fun p ↦ ?_)
@@ -113,12 +123,13 @@ instance : ContinuousSMul (GSpPos (Fin g) ℝ) (SiegelUpperHalfSpace g) where
       (continuous_subtypeVal.comp continuous_snd).continuousAt
       (SiegelUpperHalfSpace.isUnit_det_siegelFactor p.1 p.2)
 
-/-- The action of `Sp_{2g}(ℝ)` on the Siegel upper half space is jointly continuous, as it acts
-through its inclusion in `GSp⁺_{2g}(ℝ)`. -/
+/-- The action of $`\mathrm{Sp}_{2g}(\mathbb{R})` on the Siegel upper half space is jointly
+continuous, as it acts through its inclusion in $`\mathrm{GSp}^+_{2g}(\mathbb{R})`. -/
 instance : ContinuousSMul (GLSymplectic (Fin g) ℝ) (SiegelUpperHalfSpace g) :=
   MulAction.continuousSMul_compHom (continuous_subtypeVal.subtype_mk _)
 
-/-- The action of `Sp_{2g}(ℤ)` on the Siegel upper half space is jointly continuous. -/
+/-- The action of $`\mathrm{Sp}_{2g}(\mathbb{Z})` on the Siegel upper half space is jointly
+continuous. -/
 instance : ContinuousSMul (symplecticGroup (Fin g) ℤ) (SiegelUpperHalfSpace g) where
   continuous_smul := by
     refine continuous_induced_rng.2 (continuous_iff_continuousAt.2 fun p ↦ ?_)

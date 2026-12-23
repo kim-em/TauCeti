@@ -9,6 +9,9 @@ public import TauCeti.Analysis.Complex.RiemannSurface.Ramification
 import TauCeti.Analysis.Complex.RiemannSurface.OpenMapping
 import TauCeti.Data.Set.Restrict
 public import Mathlib.Topology.Covering.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coverings away from branch values
@@ -16,14 +19,14 @@ public import Mathlib.Topology.Covering.Basic
 For a finite holomorphic map of Riemann surfaces with connected target, the branch values are the
 images of the points of local multiplicity greater than one. With compact source this is a finite
 closed set, and the map is a covering over its complement. Every fibre of this covering has
-cardinality equal to the analytic degree of the map. Conversely, a branch value cannot admit
-an evenly covered neighbourhood: a local homeomorphism has local multiplicity one. Local
-multiplicities multiply along composites, so the branch values of `g ∘ f` are the images under `g`
-of the branch values of `f` together with the branch values of `g`.
+cardinality equal to the analytic degree of the map. Conversely, a branch value cannot admit an
+evenly covered neighbourhood: a local homeomorphism has local multiplicity one. Local multiplicities
+multiply along composites, so the branch values of $`g \circ f` are the images under $`g` of the
+branch values of $`f` together with the branch values of $`g`.
 
 These results supply the unbranched covering obtained by removing neighbourhoods of branch
 values, used in the topological proof of the Riemann--Hurwitz formula. The restriction is
-Mathlib's `Set.restrictPreimage`, so the ordinary covering-map API applies without a new
+Mathlib's {name}`Set.restrictPreimage`, so the ordinary covering-map API applies without a new
 carrier or notion of covering.
 
 The covering and its sheet count use local multiplicity, finite fibres, and the analytic
@@ -32,32 +35,36 @@ Riemann--Hurwitz application, rather than for these covering results.
 
 ## Main declarations
 
-* `FiniteHolomorphicMap.branchValues`: the set of branch values.
-* `FiniteHolomorphicMap.isLocalHomeomorphOn_iff`: local homeomorphy is equivalent to local
-  multiplicity one at every point of the specified source set.
-* `FiniteHolomorphicMap.isCoveringMapOn_iff`: a map with compact source is a covering on
-  precisely the subsets disjoint from its branch values.
-* `FiniteHolomorphicMap.branchValues_eq_empty_iff`,
-  `FiniteHolomorphicMap.isCoveringMap_iff_ramificationDegree_eq_zero`: a map with compact source
-  has no branch values, equivalently is a covering map, exactly when it is unramified.
-* `FiniteHolomorphicMap.isCoveringMap_restrictPreimage_compl`: the covering obtained by
-  deleting a set containing the branch values, and its preimage.
-* `FiniteHolomorphicMap.card_fiber_eq_degree_iff`: a fibre has as many points as the degree
-  exactly when its value is not a branch value.
-* `FiniteHolomorphicMap.ncard_fiber_restrictPreimage_compl`: every fibre of this restricted
-  covering has cardinality equal to the analytic degree.
-* `FiniteHolomorphicMap.branchValues_comp`: the branch values of a composite `g ∘ f` are the
-  images under `g` of the branch values of `f` together with the branch values of `g`.
+* {forward (full := TauCeti.RiemannSurface.FiniteHolomorphicMap.branchValues)}`FiniteHolomorphicMap.branchValues`:
+  the set of branch values.
+* {forward (full := TauCeti.RiemannSurface.FiniteHolomorphicMap.isLocalHomeomorphOn_iff)}`FiniteHolomorphicMap.isLocalHomeomorphOn_iff`:
+  local homeomorphy is equivalent to local multiplicity one at every point of the specified source
+  set.
+* {forward (full := TauCeti.RiemannSurface.FiniteHolomorphicMap.isCoveringMapOn_iff)}`FiniteHolomorphicMap.isCoveringMapOn_iff`:
+  a map with compact source is a covering on precisely the subsets disjoint from its branch values.
+* {forward (full := TauCeti.RiemannSurface.FiniteHolomorphicMap.branchValues_eq_empty_iff)}`FiniteHolomorphicMap.branchValues_eq_empty_iff`,
+  {forward (full := TauCeti.RiemannSurface.FiniteHolomorphicMap.isCoveringMap_iff_ramificationDegree_eq_zero)}`FiniteHolomorphicMap.isCoveringMap_iff_ramificationDegree_eq_zero`:
+  a map with compact source has no branch values, equivalently is a covering map, exactly when it is
+  unramified.
+* {forward (full := TauCeti.RiemannSurface.FiniteHolomorphicMap.isCoveringMap_restrictPreimage_compl)}`FiniteHolomorphicMap.isCoveringMap_restrictPreimage_compl`:
+  the covering obtained by deleting a set containing the branch values, and its preimage.
+* {forward (full := TauCeti.RiemannSurface.FiniteHolomorphicMap.card_fiber_eq_degree_iff)}`FiniteHolomorphicMap.card_fiber_eq_degree_iff`:
+  a fibre has as many points as the degree exactly when its value is not a branch value.
+* {forward (full := TauCeti.RiemannSurface.FiniteHolomorphicMap.ncard_fiber_restrictPreimage_compl)}`FiniteHolomorphicMap.ncard_fiber_restrictPreimage_compl`:
+  every fibre of this restricted covering has cardinality equal to the analytic degree.
+* {forward (full := TauCeti.RiemannSurface.FiniteHolomorphicMap.branchValues_comp)}`FiniteHolomorphicMap.branchValues_comp`:
+  the branch values of a composite $`g \circ f` are the images under $`g` of the branch values of
+  $`f` together with the branch values of $`g`.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81,
   Springer, 1981, §§4 and 17.
-* Rick Miranda, *Algebraic Curves and Riemann Surfaces*, Graduate Studies in Mathematics 5,
+* Rick Miranda, _Algebraic Curves and Riemann Surfaces_, Graduate Studies in Mathematics 5,
   American Mathematical Society, 1995, Chapter II §4.
 
 The covering construction uses Mathlib's
-`IsClosedMap.isCoveringMapOn_of_isLocalHomeomorphOn`.
+{name}`IsClosedMap.isCoveringMapOn_of_isLocalHomeomorphOn`.
 -/
 
 public section
@@ -201,9 +208,9 @@ theorem ncard_fiber_restrictPreimage_compl (f : FiniteHolomorphicMap X Y) {S : S
   exact (f.card_fiber_eq_degree_iff y).2 fun hy ↦ y.property (hS hy)
 
 omit [T2Space X] in
-/-- **Branch values of a composite**: for finite holomorphic maps `f : X → Y` and `g : Y → Z`,
-with `X` compact and `Y` connected, the branch values of `g ∘ f` are the images
-under `g` of the branch values of `f` together with the branch values of `g`. -/
+/-- *Branch values of a composite*: for finite holomorphic maps $`f : X \to Y` and $`g : Y \to Z`,
+with {lean}`X` compact and {lean}`Y` connected, the branch values of $`g \circ f` are the images
+under {lean}`g` of the branch values of {lean}`f` together with the branch values of {lean}`g`. -/
 theorem branchValues_comp {Z : Type*} [TopologicalSpace Z] [ChartedSpace ℂ Z]
     [IsManifold 𝓘(ℂ) 1 Z] (g : FiniteHolomorphicMap Y Z) (f : FiniteHolomorphicMap X Y) :
     (g.comp f).branchValues = g '' f.branchValues ∪ g.branchValues := by

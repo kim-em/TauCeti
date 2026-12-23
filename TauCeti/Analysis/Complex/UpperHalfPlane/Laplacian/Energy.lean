@@ -17,45 +17,54 @@ import TauCeti.Analysis.Complex.Coordinates
 import TauCeti.Analysis.Complex.UpperHalfPlane.Smoothness
 import TauCeti.Analysis.Complex.UpperHalfPlane.SmulDeriv
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy of the hyperbolic Laplacian
 
-For functions `f, g : ℍ → ℂ`, with `g` of class `C¹` with compact support in `ℍ` and `f` of class
-`C²` near the support of `g`, the pairing of the hyperbolic Laplacian `Δ f = -y² (∂ₓ² + ∂ᵧ²) f`
-with `g` against the invariant measure `dμ = dx dy / y²` is the Euclidean Dirichlet pairing of
-their gradients:
+For functions $`f, g : \mathbb{H} \to \mathbb{C}`, with $`g` of class $`C^1` with compact support in
+$`\mathbb{H}` and $`f` of class $`C^2` near the support of $`g`, the pairing of the hyperbolic
+Laplacian $`\Delta f = -y^2 (\partial_x^2 + \partial_y^2) f` with $`g` against the invariant measure
+$`d\mu = dx\, dy / y^2` is the Euclidean Dirichlet pairing of their gradients:
 
-`∫_ℍ (Δ f) · conj g dμ = ∫_ℍ (∂ₓ f · conj (∂ₓ g) + ∂ᵧ f · conj (∂ᵧ g)) dx dy`.
+$`\int_{\mathbb{H}} (\Delta f) \cdot \operatorname{conj}(g) \, d\mu = \int_{\mathbb{H}} (\partial_x f \cdot \operatorname{conj}(\partial_x g) + \partial_y f \cdot \operatorname{conj}(\partial_y g)) \, dx\, dy`.
 
-The density `y⁻²` of `dμ` cancels the factor `y²` of `Δ`, and an integration by parts in `x` and
-in `y` produces the right side, with no boundary terms since `g` has compact support in `ℍ`.
-Derivatives are those of `f ∘ ofComplex` and `g ∘ ofComplex` on `ℂ`, viewed as a real vector
-space, and the right side is a Lebesgue integral over the open upper half-plane of `ℂ`.
+The density $`y^{-2}` of $`d\mu` cancels the factor $`y^2` of $`\Delta`, and an integration by parts
+in $`x` and in $`y` produces the right side, with no boundary terms since $`g` has compact support
+in $`\mathbb{H}`. Derivatives are those of {forward_lean (ns := UpperHalfPlane)}`f ∘ ofComplex` and
+{forward_lean (ns := UpperHalfPlane)}`g ∘ ofComplex` on $`\mathbb{C}`, viewed as a real vector
+space, and the right side is a Lebesgue integral over the open upper half-plane of $`\mathbb{C}`.
 
-Two consequences are the nonnegativity of `Δ` on compactly supported functions, whose quadratic
-form `∫ (Δ f) · conj f dμ` is the Dirichlet energy `∫ (|∂ₓ f|² + |∂ᵧ f|²) dx dy`, and its
-symmetry `∫ (Δ f) · conj g dμ = ∫ f · conj (Δ g) dμ` for `g` compactly supported and `C²` and `f`
-`C²` near the support of `g`.
-These are the identities from which the Laplacian of a quotient `Γ\ℍ` is built as a nonnegative
-self-adjoint operator. On a quotient the energy is computed on a fundamental domain, which uses
-that the Dirichlet integrand `y² (∂ₓ f · conj (∂ₓ g) + ∂ᵧ f · conj (∂ᵧ g))`, whose integral
-against `dμ` is the right side above, is invariant under every Möbius transformation
-`z ↦ g • z`, `g ∈ PSL(2, ℝ)`: the holomorphic map multiplies both gradients by its derivative
-`g'(z)`, and `Im (g • z) = |g'(z)| Im z`.
+Two consequences are the nonnegativity of $`\Delta` on compactly supported functions, whose
+quadratic form $`\int (\Delta f) \cdot \operatorname{conj}(f) \, d\mu` is the Dirichlet energy
+$`\int (|\partial_x f|^2 + |\partial_y f|^2) \, dx\, dy`, and its symmetry
+$`\int (\Delta f) \cdot \operatorname{conj}(g) \, d\mu = \int f \cdot \operatorname{conj}(\Delta g) \, d\mu`
+for $`g` compactly supported and $`C^2` and $`f` $`C^2` near the support of $`g`. These are the
+identities from which the Laplacian of a quotient $`\Gamma \backslash \mathbb{H}` is built as a
+nonnegative self-adjoint operator. On a quotient the energy is computed on a fundamental domain,
+which uses that the Dirichlet integrand
+$`y^2 (\partial_x f \cdot \operatorname{conj}(\partial_x g) + \partial_y f \cdot \operatorname{conj}(\partial_y g))`,
+whose integral against $`d\mu` is the right side above, is invariant under every Möbius
+transformation $`z \mapsto g \cdot z`, $`g \in \operatorname{PSL}(2, \mathbb{R})`: the holomorphic
+map multiplies both gradients by its derivative $`g'(z)`, and
+$`\operatorname{Im} (g \cdot z) = |g'(z)| \operatorname{Im} z`.
 
 ## Main results
 
-* `TauCeti.UpperHalfPlane.integral_hyperbolicLaplacian_mul_conj`: the energy identity
-  `∫ (Δ f) · conj g dμ = ∫ (∂ₓ f · conj (∂ₓ g) + ∂ᵧ f · conj (∂ᵧ g)) dx dy`.
-* `TauCeti.UpperHalfPlane.integral_hyperbolicLaplacian_mul_conj_self`: the quadratic form
-  `∫ (Δ f) · conj f dμ` is the real Dirichlet energy `∫ (|∂ₓ f|² + |∂ᵧ f|²) dx dy`.
-* `integral_hyperbolicLaplacian_mul_conj_eq_integral_mul_conj_hyperbolicLaplacian` (in
-  `TauCeti.UpperHalfPlane`): the symmetry `∫ (Δ f) · conj g dμ = ∫ f · conj (Δ g) dμ`.
-* `TauCeti.UpperHalfPlane.dirichletIntegrand`: the hyperbolic Dirichlet integrand, with
-  `TauCeti.UpperHalfPlane.integral_dirichletIntegrand` identifying its invariant integral with the
-  Euclidean Dirichlet pairing and `TauCeti.UpperHalfPlane.dirichletIntegrand_comp_psl_smul` its
-  Möbius invariance.
+* {forward}`TauCeti.UpperHalfPlane.integral_hyperbolicLaplacian_mul_conj`: the energy identity
+  $`\int (\Delta f) \cdot \operatorname{conj}(g) \, d\mu = \int (\partial_x f \cdot \operatorname{conj}(\partial_x g) + \partial_y f \cdot \operatorname{conj}(\partial_y g)) \, dx\, dy`.
+* {forward}`TauCeti.UpperHalfPlane.integral_hyperbolicLaplacian_mul_conj_self`: the quadratic form
+  $`\int (\Delta f) \cdot \operatorname{conj}(f) \, d\mu` is the real Dirichlet energy
+  $`\int (|\partial_x f|^2 + |\partial_y f|^2) \, dx\, dy`.
+* {forward (full := TauCeti.UpperHalfPlane.integral_hyperbolicLaplacian_mul_conj_eq_integral_mul_conj_hyperbolicLaplacian)}`integral_hyperbolicLaplacian_mul_conj_eq_integral_mul_conj_hyperbolicLaplacian`:
+  the symmetry
+  $`\int (\Delta f) \cdot \operatorname{conj}(g) \, d\mu = \int f \cdot \operatorname{conj}(\Delta g) \, d\mu`.
+* {forward}`TauCeti.UpperHalfPlane.dirichletIntegrand`: the hyperbolic Dirichlet integrand, with
+  {forward}`TauCeti.UpperHalfPlane.integral_dirichletIntegrand` identifying its invariant integral
+  with the Euclidean Dirichlet pairing and
+  {forward}`TauCeti.UpperHalfPlane.dirichletIntegrand_comp_psl_smul` its Möbius invariance.
 -/
 
 public section
@@ -70,8 +79,9 @@ namespace TauCeti.UpperHalfPlane
 
 variable {f g : ℍ → ℂ}
 
-/-- A function on `ℍ` with compact support that is `C¹` in the coordinates of `ℂ` extends by zero
-to a compactly supported `C¹` function on `ℂ`, whose support lies in the image of that of `g`. -/
+/-- A function on $`\mathbb{H}` with compact support that is $`C^1` in the coordinates of
+$`\mathbb{C}` extends by zero to a compactly supported $`C^1` function on $`\mathbb{C}`, whose
+support lies in the image of that of {lean}`g`. -/
 private theorem exists_contDiff_hasCompactSupport_eventuallyEq
     (hg : ContDiffOn ℝ 1 (g ∘ ofComplex) upperHalfPlaneSet) (hgc : HasCompactSupport g) :
     ∃ G : ℂ → ℂ, ContDiff ℝ 1 G ∧ HasCompactSupport G ∧ tsupport G ⊆ (↑) '' tsupport g ∧
@@ -89,12 +99,13 @@ private theorem exists_contDiff_hasCompactSupport_eventuallyEq
     hK.of_isClosed_subset isClosed_closure hGK, hGK, fun w hw ↦ ?_⟩
   filter_upwards [isOpen_upperHalfPlaneSet.mem_nhds hw] with x hx using indicator_of_mem hx _
 
-/-- **The energy identity for the hyperbolic Laplacian.** For `g : ℍ → ℂ` of class `C¹` with
-compact support in `ℍ` and `f : ℍ → ℂ` of class `C²` near the support of `g`,
-`∫_ℍ (Δ f) · conj g dμ = ∫_ℍ (∂ₓ f · conj (∂ₓ g) + ∂ᵧ f · conj (∂ᵧ g)) dx dy`, where
-`dμ = dx dy / y²` is the invariant measure and the derivatives are those of `f ∘ ofComplex` and
-`g ∘ ofComplex` in the directions `1` and `I`. Nothing is assumed about `f` beyond smoothness
-near the support of `g`. -/
+/-- *The energy identity for the hyperbolic Laplacian.* For $`g : \mathbb{H} \to \mathbb{C}` of
+class $`C^1` with compact support in $`\mathbb{H}` and $`f : \mathbb{H} \to \mathbb{C}` of class
+$`C^2` near the support of {lean}`g`,
+$`\int_{\mathbb{H}} (\Delta f) \cdot \operatorname{conj}(g) \, d\mu = \int_{\mathbb{H}} (\partial_x f \cdot \operatorname{conj}(\partial_x g) + \partial_y f \cdot \operatorname{conj}(\partial_y g)) \, dx\, dy`,
+where $`d\mu = dx\, dy / y^2` is the invariant measure and the derivatives are those of
+{lean}`f ∘ ofComplex` and {lean}`g ∘ ofComplex` in the directions $`1` and {name}`I`. Nothing is
+assumed about {lean}`f` beyond smoothness near the support of {lean}`g`. -/
 theorem integral_hyperbolicLaplacian_mul_conj
     (hf : ∀ z ∈ tsupport g, ContDiffAt ℝ 2 (f ∘ ofComplex) z)
     (hg : ContDiffOn ℝ 1 (g ∘ ofComplex) upperHalfPlaneSet) (hgc : HasCompactSupport g) :
@@ -142,9 +153,11 @@ theorem integral_hyperbolicLaplacian_mul_conj
     _ = _ := setIntegral_congr_fun hU fun w hw ↦ by
         simp [Fin.sum_univ_two, hB, (hGg w hw).fderiv_eq]
 
-/-- **The Dirichlet energy.** For `f : ℍ → ℂ` of class `C²` with compact support in `ℍ`, the
-quadratic form `∫_ℍ (Δ f) · conj f dμ` of the hyperbolic Laplacian is the real number
-`∫_ℍ (|∂ₓ f|² + |∂ᵧ f|²) dx dy`, the integral of a nonnegative function. -/
+/-- *The Dirichlet energy.* For $`f : \mathbb{H} \to \mathbb{C}` of class $`C^2` with compact
+support in $`\mathbb{H}`, the quadratic form
+$`\int_{\mathbb{H}} (\Delta f) \cdot \operatorname{conj}(f) \, d\mu` of the hyperbolic Laplacian is
+the real number $`\int_{\mathbb{H}} (|\partial_x f|^2 + |\partial_y f|^2) \, dx\, dy`, the integral
+of a nonnegative function. -/
 theorem integral_hyperbolicLaplacian_mul_conj_self
     (hf : ContDiffOn ℝ 2 (f ∘ ofComplex) upperHalfPlaneSet) (hfc : HasCompactSupport f) :
     ∫ z, hyperbolicLaplacian f z * conj (f z) =
@@ -157,8 +170,8 @@ theorem integral_hyperbolicLaplacian_mul_conj_self
   push_cast
   simp only [mul_conj']
 
-/-- A function on `ℍ` of class `C²` near the compact support of `g` agrees near that support with
-a compactly supported function on `ℍ` of class `C²`. -/
+/-- A function on $`\mathbb{H}` of class $`C^2` near the compact support of {lean}`g` agrees near
+that support with a compactly supported function on $`\mathbb{H}` of class $`C^2`. -/
 private theorem exists_contDiffOn_hasCompactSupport_eventuallyEq
     (hf : ∀ z ∈ tsupport g, ContDiffAt ℝ 2 (f ∘ ofComplex) z) (hgc : HasCompactSupport g) :
     ∃ f₀ : ℍ → ℂ, ContDiffOn ℝ 2 (f₀ ∘ ofComplex) upperHalfPlaneSet ∧ HasCompactSupport f₀ ∧
@@ -182,10 +195,12 @@ private theorem exists_contDiffOn_hasCompactSupport_eventuallyEq
   filter_upwards [hFf _ ⟨z, hz, rfl⟩, isOpen_upperHalfPlaneSet.mem_nhds z.im_pos] with w hw hwH
   rw [← hw, Function.comp_apply, hF₀ w hwH]
 
-/-- **The hyperbolic Laplacian is symmetric**: for `g : ℍ → ℂ` of class `C²` with compact support
-in `ℍ` and `f : ℍ → ℂ` of class `C²` near the support of `g`,
-`∫_ℍ (Δ f) · conj g dμ = ∫_ℍ f · conj (Δ g) dμ`. Both sides only see `f` near the support of `g`,
-so `f` is first replaced by a compactly supported `C²` function agreeing with it there. -/
+/-- *The hyperbolic Laplacian is symmetric*: for $`g : \mathbb{H} \to \mathbb{C}` of class $`C^2`
+with compact support in $`\mathbb{H}` and $`f : \mathbb{H} \to \mathbb{C}` of class $`C^2` near the
+support of {lean}`g`,
+$`\int_{\mathbb{H}} (\Delta f) \cdot \operatorname{conj}(g) \, d\mu = \int_{\mathbb{H}} f \cdot \operatorname{conj}(\Delta g) \, d\mu`.
+Both sides only see {lean}`f` near the support of {lean}`g`, so {lean}`f` is first replaced by a
+compactly supported $`C^2` function agreeing with it there. -/
 theorem integral_hyperbolicLaplacian_mul_conj_eq_integral_mul_conj_hyperbolicLaplacian
     (hf : ∀ z ∈ tsupport g, ContDiffAt ℝ 2 (f ∘ ofComplex) z)
     (hg : ContDiffOn ℝ 2 (g ∘ ofComplex) upperHalfPlaneSet) (hgc : HasCompactSupport g) :
@@ -219,30 +234,35 @@ section Conformal
 
 open scoped MatrixGroups
 
-/-- The hyperbolic Dirichlet integrand `y² (∂ₓ u · conj (∂ₓ v) + ∂ᵧ u · conj (∂ᵧ v))` of
-`u, v : ℍ → ℂ`, with derivatives read through `ofComplex`. Its integral against the invariant
-measure is the Euclidean Dirichlet pairing (`TauCeti.UpperHalfPlane.integral_dirichletIntegrand`).
+/-- The hyperbolic Dirichlet integrand
+$`y^2 (\partial_x u \cdot \operatorname{conj}(\partial_x v) + \partial_y u \cdot \operatorname{conj}(\partial_y v))`
+of $`u, v : \mathbb{H} \to \mathbb{C}`, with derivatives read through {name}`ofComplex`. Its
+integral against the invariant measure is the Euclidean Dirichlet pairing
+({forward}`TauCeti.UpperHalfPlane.integral_dirichletIntegrand`).
 -/
 def dirichletIntegrand (u v : ℍ → ℂ) (z : ℍ) : ℂ :=
   (z.im : ℂ) ^ 2 * (fderiv ℝ (u ∘ ofComplex) z 1 * conj (fderiv ℝ (v ∘ ofComplex) z 1) +
     fderiv ℝ (u ∘ ofComplex) z I * conj (fderiv ℝ (v ∘ ofComplex) z I))
 
-/-- The value of the Dirichlet integrand, `y² (∂ₓ u · conj (∂ₓ v) + ∂ᵧ u · conj (∂ᵧ v))`. -/
+/-- The value of the Dirichlet integrand,
+$`y^2 (\partial_x u \cdot \operatorname{conj}(\partial_x v) + \partial_y u \cdot \operatorname{conj}(\partial_y v))`.
+-/
 theorem dirichletIntegrand_apply (u v : ℍ → ℂ) (z : ℍ) :
     dirichletIntegrand u v z =
       (z.im : ℂ) ^ 2 * (fderiv ℝ (u ∘ ofComplex) z 1 * conj (fderiv ℝ (v ∘ ofComplex) z 1) +
         fderiv ℝ (u ∘ ofComplex) z I * conj (fderiv ℝ (v ∘ ofComplex) z I)) :=
   (rfl)
 
-/-- The Dirichlet integrand of `u` against `v` vanishes off the topological support of `v`. -/
+/-- The Dirichlet integrand of {lean}`u` against {lean}`v` vanishes off the topological support of
+{lean}`v`. -/
 theorem dirichletIntegrand_eq_zero_of_notMem_tsupport {u v : ℍ → ℂ} {z : ℍ}
     (hz : z ∉ tsupport v) : dirichletIntegrand u v z = 0 := by
   rw [dirichletIntegrand_apply,
     ((notMem_tsupport_iff_eventuallyEq.1 hz).comp_ofComplex).fderiv_eq]
   simp [Function.comp_def]
 
-/-- The Dirichlet integrand of a function of class `C¹` on `ℍ` against a compactly supported one
-of class `C¹` is integrable for the invariant measure. -/
+/-- The Dirichlet integrand of a function of class $`C^1` on $`\mathbb{H}` against a compactly
+supported one of class $`C^1` is integrable for the invariant measure. -/
 theorem integrable_dirichletIntegrand {u v : ℍ → ℂ}
     (hu : ContDiffOn ℝ 1 (u ∘ ofComplex) upperHalfPlaneSet)
     (hv : ContDiffOn ℝ 1 (v ∘ ofComplex) upperHalfPlaneSet) (hvc : HasCompactSupport v) :
@@ -259,8 +279,10 @@ theorem integrable_dirichletIntegrand {u v : ℍ → ℂ}
     (((hcont hu 1).mul (continuous_conj.comp (hcont hv 1))).add
       ((hcont hu I).mul (continuous_conj.comp (hcont hv I))))
 
-/-- Integrated against the invariant measure `dx dy / y²`, the Dirichlet integrand gives the
-Euclidean Dirichlet pairing `∫ (∂ₓ u · conj (∂ₓ v) + ∂ᵧ u · conj (∂ᵧ v)) dx dy`. -/
+/-- Integrated against the invariant measure $`dx dy / y^2`, the Dirichlet integrand gives the
+Euclidean Dirichlet pairing
+$`\int (\partial_x u \cdot \operatorname{conj}(\partial_x v) + \partial_y u \cdot \operatorname{conj}(\partial_y v)) \, dx\, dy`.
+-/
 theorem integral_dirichletIntegrand (u v : ℍ → ℂ) :
     ∫ z, dirichletIntegrand u v z = ∫ w in upperHalfPlaneSet,
       (fderiv ℝ (u ∘ ofComplex) w 1 * conj (fderiv ℝ (v ∘ ofComplex) w 1) +
@@ -273,12 +295,14 @@ theorem integral_dirichletIntegrand (u v : ℍ → ℂ) :
   push_cast
   field_simp
 
-/-- **Conformal invariance of the hyperbolic Dirichlet integrand.** For `g ∈ PSL(2, ℝ)` and
-functions `u, v : ℍ → ℂ` that are differentiable at `g • z`, read through `ofComplex`, the
-Dirichlet integrand of `τ ↦ u (g • τ)` and `τ ↦ v (g • τ)` at `z` is that of `u` and `v` at
-`g • z`: the holomorphic map multiplies both gradients by its derivative `g'(z)`, and
-`Im (g • z) = |g'(z)| Im z`. Integrated against the invariant measure, it gives the Dirichlet
-energy, which is therefore invariant under every Möbius transformation. -/
+/-- *Conformal invariance of the hyperbolic Dirichlet integrand.* For
+$`g \in \operatorname{PSL}(2, \mathbb{R})` and functions $`u, v : \mathbb{H} \to \mathbb{C}` that
+are differentiable at $`g \cdot z`, read through {name}`ofComplex`, the Dirichlet integrand of
+$`\tau \mapsto u (g \cdot \tau)` and $`\tau \mapsto v (g \cdot \tau)` at {lean}`z` is that of
+{lean}`u` and {lean}`v` at $`g \cdot z`: the holomorphic map multiplies both gradients by its
+derivative $`g'(z)`, and $`\operatorname{Im} (g \cdot z) = |g'(z)| \operatorname{Im} z`. Integrated
+against the invariant measure, it gives the Dirichlet energy, which is therefore invariant under
+every Möbius transformation. -/
 theorem dirichletIntegrand_comp_psl_smul (g : PSL(2, ℝ)) {u v : ℍ → ℂ} {z : ℍ}
     (hu : DifferentiableAt ℝ (u ∘ ofComplex) (g • z : ℍ))
     (hv : DifferentiableAt ℝ (v ∘ ofComplex) (g • z : ℍ)) :

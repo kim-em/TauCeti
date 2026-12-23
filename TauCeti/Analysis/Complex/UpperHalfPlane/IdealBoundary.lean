@@ -13,39 +13,48 @@ public import TauCeti.Topology.Compactification.OnePoint.Nhds
 import Mathlib.Analysis.Complex.ReImTopology
 import TauCeti.Analysis.Complex.UpperHalfPlane.Compactification
 import TauCeti.Topology.Compactification.OnePoint.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ideal boundary of a subset of the upper half-plane
 
-The ideal boundary `∂ℍ = OnePoint ℝ` sits in the Riemann sphere `OnePoint ℂ` through
-`OnePoint.map ((↑) : ℝ → ℂ)`. The *ideal boundary* `TauCeti.UpperHalfPlane.idealBoundary A` of a
-subset `A ⊆ ℍ` is the set of ideal points lying in the closure of `A` in the sphere: the points of
-`∂ℍ` at which `A` accumulates. It is the boundary part of the closure of `A` in the
-compactification `ℍ ∪ ∂ℍ`, which the Cayley transform identifies with the closed unit disc. Limit
-sets of Fuchsian groups are ideal boundaries of orbits.
+The ideal boundary $`\partial\mathbb{H} =` {lean}`OnePoint ℝ` sits in the Riemann sphere
+{lean}`OnePoint ℂ` through {lean}`OnePoint.map ((↑) : ℝ → ℂ)`. The _ideal boundary_
+{forward_lean}`TauCeti.UpperHalfPlane.idealBoundary A` of a subset $`A \subseteq \mathbb{H}` is the
+set of ideal points lying in the closure of $`A` in the sphere: the points of $`\partial\mathbb{H}`
+at which $`A` accumulates. It is the boundary part of the closure of $`A` in the compactification
+$`\mathbb{H} \cup \partial\mathbb{H}`, which the Cayley transform identifies with the closed unit
+disc. Limit sets of Fuchsian groups are ideal boundaries of orbits.
 
 ## Main statements
 
-* `UpperHalfPlane.dist_coe_ofReal_le_exp_dist_mul`: the Euclidean distance of a point of `ℍ`
-  to a real point grows at most by the factor `exp d` along a hyperbolic displacement `d`.
-* `TauCeti.UpperHalfPlane.coe_mem_idealBoundary_iff` and
-  `TauCeti.UpperHalfPlane.infty_mem_idealBoundary_iff`: a real point is in the ideal boundary of
-  `A` when `A` has points arbitrarily close to it, and `∞` is when `A` is unbounded in `ℂ`.
-* `TauCeti.UpperHalfPlane.coe_mem_idealBoundary_preimage_re_iff` computes real ideal points
-  of a set specified by its real coordinates, and `TauCeti.UpperHalfPlane.idealBoundary_univ`
-  computes the ideal boundary of the whole upper half-plane.
-* `TauCeti.UpperHalfPlane.isClosed_idealBoundary`: the ideal boundary is closed in `∂ℍ`.
-* `TauCeti.UpperHalfPlane.idealBoundary_subset_of_forall_exists_dist_le`: a set within bounded
-  hyperbolic distance of another has no more ideal boundary points, so sets at finite Hausdorff
-  distance have the same ideal boundary, and a bounded set has none
-  (`TauCeti.UpperHalfPlane.idealBoundary_eq_empty_of_isBounded`).
-* `TauCeti.UpperHalfPlane.idealBoundary_smul`: the ideal boundary is equivariant for `PSL(2, ℝ)`,
-  which acts on the sphere through `TauCeti.UpperHalfPlane.coe_smul_eq_map_smul` and
-  `TauCeti.UpperHalfPlane.map_ofReal_smul`.
+* {forward}`UpperHalfPlane.dist_coe_ofReal_le_exp_dist_mul`: the Euclidean distance of a point of
+  $`\mathbb{H}` to a real point grows at most by the factor $`\exp d` along a hyperbolic
+  displacement $`d`.
+* {forward}`TauCeti.UpperHalfPlane.coe_mem_idealBoundary_iff` and
+  {forward}`TauCeti.UpperHalfPlane.infty_mem_idealBoundary_iff`: a real point is in the ideal
+  boundary of $`A` when $`A` has points arbitrarily close to it, and $`\infty` is when $`A` is
+  unbounded in $`\mathbb{C}`.
+* {forward}`TauCeti.UpperHalfPlane.coe_mem_idealBoundary_preimage_re_iff` computes real ideal points
+  of a set specified by its real coordinates, and
+  {forward}`TauCeti.UpperHalfPlane.idealBoundary_univ` computes the ideal boundary of the whole
+  upper half-plane.
+* {forward}`TauCeti.UpperHalfPlane.isClosed_idealBoundary`: the ideal boundary is closed in
+  $`\partial\mathbb{H}`.
+* {forward}`TauCeti.UpperHalfPlane.idealBoundary_subset_of_forall_exists_dist_le`: a set within
+  bounded hyperbolic distance of another has no more ideal boundary points, so sets at finite
+  Hausdorff distance have the same ideal boundary, and a bounded set has none
+  ({forward}`TauCeti.UpperHalfPlane.idealBoundary_eq_empty_of_isBounded`).
+* {forward}`TauCeti.UpperHalfPlane.idealBoundary_smul`: the ideal boundary is equivariant for
+  $`\operatorname{PSL}(2, \mathbb{R})`, which acts on the sphere through
+  {forward}`TauCeti.UpperHalfPlane.coe_smul_eq_map_smul` and
+  {forward}`TauCeti.UpperHalfPlane.map_ofReal_smul`.
 
 ## References
 
-* W. Duke, Ö. Imamoglu and Á. Tóth, *Geometric invariants for real quadratic fields*, Ann. of
+* W. Duke, Ö. Imamoglu and Á. Tóth, _Geometric invariants for real quadratic fields_, Ann. of
   Math. 184 (2016), 949–990, §2 (limit sets as the boundary accumulation points of orbits).
 -/
 
@@ -56,8 +65,8 @@ open scoped MatrixGroups OnePoint Pointwise
 
 namespace UpperHalfPlane
 
-/-- Along a hyperbolic displacement `d`, the Euclidean distance from a point of `ℍ` to a real
-point grows at most by the factor `exp d`. -/
+/-- Along a hyperbolic displacement $`d`, the Euclidean distance from a point of $`\mathbb{H}` to a
+real point grows at most by the factor $`\exp d`. -/
 theorem dist_coe_ofReal_le_exp_dist_mul (z w : ℍ) (x : ℝ) :
     dist (z : ℂ) x ≤ Real.exp (dist z w) * dist (w : ℂ) x := by
   have him : w.im ≤ dist (w : ℂ) x := by
@@ -75,9 +84,9 @@ namespace TauCeti.UpperHalfPlane
 
 noncomputable section
 
-/-- The **ideal boundary** of a subset `A` of `ℍ`: the ideal points of `∂ℍ = OnePoint ℝ` lying in
-the closure of `A` in the Riemann sphere `OnePoint ℂ`, that is, the points of `∂ℍ` at which `A`
-accumulates. -/
+/-- The *ideal boundary* of a subset {lean}`A` of $`\mathbb{H}`: the ideal points of
+$`\partial\mathbb{H} =` {lean}`OnePoint ℝ` lying in the closure of {lean}`A` in the Riemann sphere
+{lean}`OnePoint ℂ`, that is, the points of $`\partial\mathbb{H}` at which {lean}`A` accumulates. -/
 def idealBoundary (A : Set ℍ) : Set (OnePoint ℝ) :=
   OnePoint.map ((↑) : ℝ → ℂ) ⁻¹' closure ((↑) '' (((↑) : ℍ → ℂ) '' A))
 
@@ -86,8 +95,8 @@ theorem mem_idealBoundary_iff {A : Set ℍ} {ξ : OnePoint ℝ} :
       OnePoint.map ((↑) : ℝ → ℂ) ξ ∈ closure ((↑) '' (((↑) : ℍ → ℂ) '' A)) :=
   Iff.rfl
 
-/-- A real point is in the ideal boundary of `A` exactly when `A` has points arbitrarily close to
-it in `ℂ`. -/
+/-- A real point is in the ideal boundary of {lean}`A` exactly when {lean}`A` has points arbitrarily
+close to it in $`\mathbb{C}`. -/
 theorem coe_mem_idealBoundary_iff {A : Set ℍ} {x : ℝ} :
     (x : OnePoint ℝ) ∈ idealBoundary A ↔ ∀ ε > 0, ∃ z ∈ A, dist (z : ℂ) x < ε := by
   rw [mem_idealBoundary_iff, OnePoint.map_some, ← mem_preimage,
@@ -112,7 +121,8 @@ theorem coe_mem_idealBoundary_preimage_re_iff (s : Set ℝ) {x : ℝ} :
   rw [himage, Complex.closure_reProdIm, closure_Ioi, Complex.mem_reProdIm]
   simp
 
-/-- The point `∞` is in the ideal boundary of `A` exactly when `A` is unbounded in `ℂ`. -/
+/-- The point $`\infty` is in the ideal boundary of {lean}`A` exactly when {lean}`A` is unbounded in
+$`\mathbb{C}`. -/
 theorem infty_mem_idealBoundary_iff {A : Set ℍ} :
     ∞ ∈ idealBoundary A ↔ ∀ r : ℝ, ∃ z ∈ A, r < ‖(z : ℂ)‖ := by
   rw [mem_idealBoundary_iff, OnePoint.map_infty, mem_closure_iff_nhdsWithin_neBot,
@@ -148,8 +158,8 @@ theorem idealBoundary_univ : idealBoundary (univ : Set ℍ) = univ := by
   | infty => simp
   | coe x => simp
 
-/-- If every point of `A` lies within hyperbolic distance `C` of a point of `B`, then every ideal
-point at which `A` accumulates is one at which `B` accumulates. -/
+/-- If every point of {lean}`A` lies within hyperbolic distance {lean}`C` of a point of {lean}`B`,
+then every ideal point at which {lean}`A` accumulates is one at which {lean}`B` accumulates. -/
 theorem idealBoundary_subset_of_forall_exists_dist_le {A B : Set ℍ} {C : ℝ}
     (h : ∀ z ∈ A, ∃ w ∈ B, dist z w ≤ C) : idealBoundary A ⊆ idealBoundary B := by
   intro ξ hξ
@@ -177,7 +187,7 @@ theorem idealBoundary_subset_of_forall_exists_dist_le {A B : Set ℍ} {C : ℝ}
       _ < Real.exp C * (ε / Real.exp C) := by gcongr
       _ = ε := mul_div_cancel₀ ε (Real.exp_pos C).ne'
 
-/-- A bounded subset of `ℍ` accumulates at no ideal point. -/
+/-- A bounded subset of $`\mathbb{H}` accumulates at no ideal point. -/
 theorem idealBoundary_eq_empty_of_isBounded {A : Set ℍ} (hA : IsBounded A) :
     idealBoundary A = ∅ := by
   obtain ⟨C, hC⟩ := hA.subset_closedBall UpperHalfPlane.I
@@ -190,8 +200,9 @@ theorem idealBoundary_eq_empty_of_isBounded {A : Set ℍ} (hA : IsBounded A) :
     have h := congrArg Complex.im (OnePoint.coe_injective hξ)
     simp at h
 
-/-- The inclusion of `ℍ` in the Riemann sphere intertwines the action of `SL(2, ℝ)` with the
-Möbius action of the same matrix with complex entries. -/
+/-- The inclusion of $`\mathbb{H}` in the Riemann sphere intertwines the action of
+$`\operatorname{SL}(2, \mathbb{R})` with the Möbius action of the same matrix with complex entries.
+-/
 theorem coe_smul_eq_map_smul (A : SL(2, ℝ)) (z : ℍ) :
     (((A • z : ℍ) : ℂ) : OnePoint ℂ) =
       Matrix.GeneralLinearGroup.map Complex.ofRealHom (A : GL (Fin 2) ℝ) •
@@ -200,8 +211,9 @@ theorem coe_smul_eq_map_smul (A : SL(2, ℝ)) (z : ℍ) :
   simp only [denom, Matrix.SpecialLinearGroup.coe_GL_coe_matrix] at h
   simp [OnePoint.smul_some_eq_ite, coe_specialLinearGroup_apply, h]
 
-/-- The inclusion of the ideal boundary `OnePoint ℝ` in the Riemann sphere intertwines the action
-of `PSL(2, ℝ)` with the Möbius action of a representative with complex entries. -/
+/-- The inclusion of the ideal boundary {lean}`OnePoint ℝ` in the Riemann sphere intertwines the
+action of $`\operatorname{PSL}(2, \mathbb{R})` with the Möbius action of a representative with
+complex entries. -/
 theorem map_ofReal_smul (A : SL(2, ℝ)) (ξ : OnePoint ℝ) :
     OnePoint.map ((↑) : ℝ → ℂ) ((A : PSL(2, ℝ)) • ξ) =
       Matrix.GeneralLinearGroup.map Complex.ofRealHom (A : GL (Fin 2) ℝ) •
@@ -209,8 +221,8 @@ theorem map_ofReal_smul (A : SL(2, ℝ)) (ξ : OnePoint ℝ) :
   rw [OnePoint.pslMk_smul]
   exact OnePoint.map_smul Complex.ofRealHom _ ξ
 
-/-- The ideal boundary is equivariant: the ideal points at which `g • A` accumulates are the
-`g`-translates of those at which `A` accumulates. -/
+/-- The ideal boundary is equivariant: the ideal points at which $`g \cdot A` accumulates are the
+{lean}`g`-translates of those at which {lean}`A` accumulates. -/
 theorem idealBoundary_smul (g : PSL(2, ℝ)) (A : Set ℍ) :
     idealBoundary (g • A) = g • idealBoundary A := by
   induction g using QuotientGroup.induction_on with | _ B =>

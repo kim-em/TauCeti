@@ -9,35 +9,39 @@ import Mathlib.Analysis.Normed.Module.Connected
 import TauCeti.Logic.Equiv.PartialEquiv
 import TauCeti.Topology.OpenPartialHomeomorph.Continuity
 public import TauCeti.Analysis.Complex.RiemannSurface.LocalMultiplicity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local fibre count of a holomorphic map between Riemann surfaces
 
-`TauCeti.localDegree` counts, on a disc in the complex plane, the orders of vanishing of `f - w`
-as `w` ranges over the values close to `f z₀`; it is the analytic form of the statement that a
-nonconstant holomorphic function maps a small disc onto a disc around the image of its centre,
-counted with multiplicity. This file transports that count to a map `f : X → Y` between Riemann
-surfaces, where the count is read as a sum of `TauCeti.RiemannSurface.localMultiplicity` over a
-fibre of `f` restricted to a chart neighbourhood of the point. It is the counting consequence of
-the local normal form `z ↦ z ^ m` of a nonconstant holomorphic map, obtained as a count rather
-than as a conjugacy.
+{name}`TauCeti.localDegree` counts, on a disc in the complex plane, the orders of vanishing of
+$`f - w` as $`w` ranges over the values close to $`f z_0`; it is the analytic form of the statement
+that a nonconstant holomorphic function maps a small disc onto a disc around the image of its
+centre, counted with multiplicity. This file transports that count to a map $`f : X \to Y` between
+Riemann surfaces, where the count is read as a sum of
+{name}`TauCeti.RiemannSurface.localMultiplicity` over a fibre of $`f` restricted to a chart
+neighbourhood of the point. It is the counting consequence of the local normal form $`z \mapsto z^m`
+of a nonconstant holomorphic map, obtained as a count rather than as a conjugacy.
 
 A degree read as a sum of local multiplicities over a whole fibre rests on the local statement
-recorded here: close to a point where the multiplicity of `f` is positive, every nearby fibre is
+recorded here: close to a point where the multiplicity of $`f` is positive, every nearby fibre is
 finite, nonempty, and carries exactly the multiplicity of the base point, and the neighbourhood of
 the point on which it is counted may be taken inside any prescribed neighbourhood. Nonconstancy of
-`f` near `x` is therefore spelled as the hypothesis `¬ EventuallyConst f (𝓝 x)`, which says that
-`localMultiplicity f x` is positive, so the count is a positive integer.
+$`f` near $`x` is therefore spelled as the hypothesis
+$`\neg \operatorname{EventuallyConst}(f, \mathcal{N}(x))`, which says that
+$`\operatorname{localMultiplicity}(f, x)` is positive, so the count is a positive integer.
 
 ## Main declarations
 
-* `TauCeti.RiemannSurface.exists_nhds_localMultiplicity_fiber_sum`: the local fibre count.
+* {forward}`TauCeti.RiemannSurface.exists_nhds_localMultiplicity_fiber_sum`: the local fibre count.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81,
   Springer, 1981, §10.
-* Rick Miranda, *Algebraic Curves and Riemann Surfaces*, Graduate Studies in Mathematics 5,
+* Rick Miranda, _Algebraic Curves and Riemann Surfaces_, Graduate Studies in Mathematics 5,
   American Mathematical Society, 1995, Chapter III §3.
 -/
 
@@ -55,8 +59,8 @@ variable {X Y : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] [TopologicalSpa
 
 /-! ### The local fibre count -/
 
-/-- A small disc about the chart coordinate of `x` on which the chart representative is analytic,
-stays inside the chart sources, and has `e x` as an isolated zero. -/
+/-- A small disc about the chart coordinate of {lean}`x` on which the chart representative is
+analytic, stays inside the chart sources, and has {lean}`e x` as an isolated zero. -/
 private theorem exists_radius_of_notEventuallyConst
     (he : e ∈ maximalAtlas 𝓘(ℂ) 1 X) (he' : e' ∈ maximalAtlas 𝓘(ℂ) 1 Y)
     (hx : x ∈ e.source) (hfx : f x ∈ e'.source)
@@ -119,10 +123,10 @@ private theorem exists_radius_of_notEventuallyConst
   · exact hzne (hall'' (hdist3 z hz) (by simp only [F, hcon]))
   · exact hA₁ (hdist1 z hz)
 
-/-- A closed chart ball about `e x` on which the chart representative of `f` is analytic, the
-inverse chart and `f` land in the chart sources, `e x` is the only point over `f x`, and whose open
-ball maps under `e.symm` into the open set `Ω` of differentiability, where `f` is differentiable
-near every point. -/
+/-- A closed chart ball about {lean}`e x` on which the chart representative of {lean}`f` is
+analytic, the inverse chart and {lean}`f` land in the chart sources, {lean}`e x` is the only point
+over {lean}`f x`, and whose open ball maps under {lean}`e.symm` into the open set {lean}`Ω` of
+differentiability, where {lean}`f` is differentiable near every point. -/
 private theorem exists_closedBall_chart_representative
     (he : e ∈ maximalAtlas 𝓘(ℂ) 1 X) (he' : e' ∈ maximalAtlas 𝓘(ℂ) 1 Y)
     (hx : x ∈ e.source) (hfx : f x ∈ e'.source) {Ω : Set X} (hΩ : IsOpen Ω) (hxΩ : x ∈ Ω)
@@ -153,9 +157,10 @@ private theorem exists_closedBall_chart_representative
     fun z hz => hA₀ z (hdist z hz), hcoord,
     fun z hz => Filter.eventually_of_mem (hΩ.mem_nhds (hcoord z hz).1) hΩf⟩
 
-/-- The fibre of `f` over `y'` inside a chart ball is carried by the chart `e` onto the set `S` of
-zeros of the recentred representative `e' ∘ f ∘ e.symm - e' y'`, and the sum of the local
-multiplicities of `f` over the fibre is the sum over `S` of the orders of vanishing. -/
+/-- The fibre of {lean}`f` over {lean}`y'` inside a chart ball is carried by the chart {lean}`e`
+onto the set {lean}`S` of zeros of the recentred representative
+{lean}`fun z => e' (f (e.symm z)) - e' y'`, and the sum of the local multiplicities of {lean}`f`
+over the fibre is the sum over {lean}`S` of the orders of vanishing. -/
 private theorem fiber_sum_eq_sum_of_zeros [IsManifold 𝓘(ℂ) 1 X] [IsManifold 𝓘(ℂ) 1 Y]
     (he : e ∈ maximalAtlas 𝓘(ℂ) 1 X) (he' : e' ∈ maximalAtlas 𝓘(ℂ) 1 Y)
     {r : ℝ} {y' : Y} (hy' : y' ∈ e'.source)
@@ -197,9 +202,10 @@ private theorem fiber_sum_eq_sum_of_zeros [IsManifold 𝓘(ℂ) 1 X] [IsManifold
   refine ⟨hbij, (finsum_mem_eq_of_bijOn _ hbij hval).trans ?_⟩
   rw [finsum_mem_eq_finite_toFinset_sum _ S.finite_toSet, Finset.finite_toSet_toFinset]
 
-/-- Over a value `y' ≠ f x` of the target chart close enough to `f x` that the planar count at
-`e' y'` equals `localMultiplicity f x`, the fibre of `y'` inside the chart ball is nonempty
-and finite, and the sum of the local multiplicities over it is `localMultiplicity f x`. -/
+/-- Over a value {lean}`y' ≠ f x` of the target chart close enough to {lean}`f x` that the planar
+count at {lean}`e' y'` equals {lean}`localMultiplicity f x`, the fibre of {lean}`y'` inside the
+chart ball is nonempty and finite, and the sum of the local multiplicities over it is
+{lean}`localMultiplicity f x`. -/
 private theorem fiber_count_of_ne [IsManifold 𝓘(ℂ) 1 X] [IsManifold 𝓘(ℂ) 1 Y]
     (he : e ∈ maximalAtlas 𝓘(ℂ) 1 X) (he' : e' ∈ maximalAtlas 𝓘(ℂ) 1 Y)
     (hx : x ∈ e.source) (hfx : f x ∈ e'.source) {r δ : ℝ} (hr : 0 < r)
@@ -241,10 +247,11 @@ private theorem fiber_count_of_ne [IsManifold 𝓘(ℂ) 1 X] [IsManifold 𝓘(�
   obtain ⟨x', hx', -⟩ := hbij.2.2 (Finset.mem_coe.2 hz)
   exact Set.ne_empty_iff_nonempty.2 ⟨x', hx'⟩
 
-/-- The chart form of `TauCeti.RiemannSurface.exists_nhds_localMultiplicity_fiber_sum`, read in
-arbitrary charts `e` at `x` and `e'` at `f x` of the maximal atlases, with the neighbourhood `U`
-produced inside the neighbourhood `Ω₀` of `x` on which `f` is differentiable. The public statement
-instantiates the charts with the preferred charts and `Ω₀` with the prescribed neighbourhood. -/
+/-- The chart form of {forward}`TauCeti.RiemannSurface.exists_nhds_localMultiplicity_fiber_sum`,
+read in arbitrary charts {lean}`e` at {lean}`x` and {lean}`e'` at {lean}`f x` of the maximal
+atlases, with the neighbourhood $`U` produced inside the neighbourhood {lean}`Ω₀` of {lean}`x` on
+which {lean}`f` is differentiable. The public statement instantiates the charts with the preferred
+charts and {lean}`Ω₀` with the prescribed neighbourhood. -/
 private theorem exists_nhds_localMultiplicity_fiber_sum_of_charts
     [IsManifold 𝓘(ℂ) 1 X] [IsManifold 𝓘(ℂ) 1 Y]
     (he : e ∈ maximalAtlas 𝓘(ℂ) 1 X) (he' : e' ∈ maximalAtlas 𝓘(ℂ) 1 Y)
@@ -315,17 +322,18 @@ private theorem exists_nhds_localMultiplicity_fiber_sum_of_charts
       ((localMultiplicity_pos_iff hf).mpr hne) hcount' hcentral hy'.2
       (Metric.mem_ball.1 (Set.mem_preimage.1 hy'.1))
 
-/-- **The local fibre count.** Let `f : X → Y` be differentiable at every point of a neighbourhood
-of `x` and not constant near `x`, and let `W` be any neighbourhood of `x`. There are
-neighbourhoods `U ⊆ W` of `x` and `V` of `f x` such that `x` is the only preimage of `f x` inside
-`U`, and for every `y' ∈ V` the fibre of `y'` meets `U`, is finite there, and the sum of the local
-multiplicities over it is exactly `localMultiplicity f x`.
+/-- *The local fibre count.* Let $`f : X \to Y` be differentiable at every point of a neighbourhood
+of {lean}`x` and not constant near {lean}`x`, and let {lean}`W` be any neighbourhood of {lean}`x`.
+There are neighbourhoods $`U \subseteq W` of {lean}`x` and $`V` of {lean}`f x` such that {lean}`x`
+is the only preimage of {lean}`f x` inside $`U`, and for every $`y' \in V` the fibre of $`y'` meets
+$`U`, is finite there, and the sum of the local multiplicities over it is exactly
+{lean}`localMultiplicity f x`.
 
-This is the counting consequence of the local normal form `z ↦ z ^ m` of a nonconstant
-holomorphic map, read without choosing a conjugacy: the multiplicity of `f` at `x` is the number
-of preimages of a nearby value, counted with multiplicities. That `U` can be taken inside any
-prescribed neighbourhood is what makes the counts at the finitely many points of a fibre combine
-into a count over the whole fibre. -/
+This is the counting consequence of the local normal form $`z \mapsto z^m` of a nonconstant
+holomorphic map, read without choosing a conjugacy: the multiplicity of {lean}`f` at {lean}`x` is
+the number of preimages of a nearby value, counted with multiplicities. That $`U` can be taken
+inside any prescribed neighbourhood is what makes the counts at the finitely many points of a fibre
+combine into a count over the whole fibre. -/
 theorem exists_nhds_localMultiplicity_fiber_sum
     [IsManifold 𝓘(ℂ) 1 X] [IsManifold 𝓘(ℂ) 1 Y]
     (hDiff : ∀ᶠ y in 𝓝 x, MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) f y)

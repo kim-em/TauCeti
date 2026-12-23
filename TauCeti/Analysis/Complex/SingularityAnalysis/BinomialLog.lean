@@ -11,28 +11,34 @@ import Mathlib.Analysis.Normed.Ring.InfiniteSum
 import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
 import TauCeti.Analysis.Analytic.Binomial
 import TauCeti.RingTheory.PowerSeries.Binomial.Log
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The coefficients of `(1 - z) ^ (-α) * log (1 / (1 - z))`
+# The coefficients of $`(1 - z)^{-\alpha} \cdot \log (1 / (1 - z))`
 
-The functions `(1 - z) ^ (-α)`, with Taylor coefficients `Ring.choose (α + n - 1) n`, and their
-products with powers of `log (1 / (1 - z))` are the comparison functions of singularity analysis.
-With one logarithm the coefficients are still elementary: if `α` is not one of `0, -1, -2, …`, then
-on the open unit disc
+The functions $`(1 - z)^{-\alpha}`, with Taylor coefficients
+{forward_lean (ns := TauCeti)}`Ring.choose ((α : ℂ) + (n : ℕ) - 1) n`, and their products with
+powers of $`\log (1 / (1 - z))` are the comparison functions of singularity analysis. With one
+logarithm the coefficients are still elementary: if $`\alpha` is not one of $`0, -1, -2, \ldots`,
+then on the open unit disc
 
-`(1 - z) ^ (-α) * log (1 / (1 - z)) = ∑ₙ Ring.choose (α + n - 1) n * (∑_{j < n} 1 / (j + α)) * zⁿ`
+$`(1 - z)^{-\alpha} \log \frac{1}{1 - z} = \sum_{n} \binom{\alpha + n - 1}{n} \Bigl(\sum_{j < n} \frac{1}{j + \alpha}\Bigr) z^n`
 
-(`TauCeti.hasSum_one_sub_cpow_mul_log`; Flajolet–Sedgewick, Note VI.8). The sums
-`∑_{j < n} 1 / (j + α)` are shifted harmonic numbers; for `α = 1` the coefficient of `zⁿ` is the
-harmonic number `1 + 1/2 + ⋯ + 1/n`. At `α = 0` the formula fails: the coefficients of
-`log (1 / (1 - z))` are `1 / n`, while `Ring.choose (n - 1) n = 0` for `n ≥ 1`.
+({forward}`TauCeti.hasSum_one_sub_cpow_mul_log`; Flajolet–Sedgewick, Note VI.8). The sums
+$`\sum_{j < n} 1 / (j + \alpha)` are shifted harmonic numbers; for $`\alpha = 1` the coefficient of
+$`z^n` is the harmonic number $`1 + 1/2 + \cdots + 1/n`. At $`\alpha = 0` the formula fails: the
+coefficients of $`\log (1 / (1 - z))` are $`1 / n`, while $`\binom{n - 1}{n} = 0` for
+$`n \ge 1`.
 
-The coefficient formula is the formal identity `PowerSeries.mk_multichoose_mul_mk_natCast_inv`, and
-the convergence is that of the Cauchy product of two absolutely convergent series.
+The coefficient formula is the formal identity
+{name}`PowerSeries.mk_multichoose_mul_mk_natCast_inv`, and the convergence is that of the Cauchy
+product of two absolutely convergent series.
 
 ## References
 
-* P. Flajolet and R. Sedgewick, *Analytic Combinatorics*, Cambridge University Press, 2009,
+* P. Flajolet and R. Sedgewick, _Analytic Combinatorics_, Cambridge University Press, 2009,
   Notes VI.7 and VI.8, p. 389.
 -/
 
@@ -42,10 +48,10 @@ open Complex Metric
 
 namespace TauCeti
 
-/-- **The coefficients of `(1 - z) ^ (-α) * log (1 / (1 - z))`** (Flajolet–Sedgewick, Note VI.8):
-if `α` is not one of `0, -1, -2, …`, the `n`-th Taylor coefficient is
-`Ring.choose (α + n - 1) n * ∑_{j < n} 1 / (j + α)`, and the series converges to the function on the
-open unit disc. Here `log (1 / (1 - z))` is written `-log (1 - z)`. -/
+/-- *The coefficients of {lean}`(1 - z) ^ (-α) * log (1 / (1 - z))`* (Flajolet–Sedgewick, Note
+VI.8): if {lean}`α` is not one of $`0, -1, -2, \ldots`, the $`n`-th Taylor coefficient is
+$`\binom{\alpha + n - 1}{n} \sum_{j < n} \frac{1}{j + \alpha}`, and the series converges to the
+function on the open unit disc. Here {lean}`log (1 / (1 - z))` is written $`-\log (1 - z)`. -/
 theorem hasSum_one_sub_cpow_mul_log {α : ℂ} (hα : ∀ m : ℕ, α ≠ -m) {z : ℂ}
     (hz : z ∈ ball (0 : ℂ) 1) :
     HasSum (fun n : ℕ ↦ Ring.choose (α + n - 1) n *

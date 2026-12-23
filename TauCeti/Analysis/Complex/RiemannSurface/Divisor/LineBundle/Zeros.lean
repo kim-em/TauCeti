@@ -8,17 +8,19 @@ module
 public import TauCeti.Analysis.Complex.RiemannSurface.Divisor.LineBundle.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Holomorphic.Section.Zeros
 
+set_option doc.verso true
+
 /-!
 # The divisor sheaf of the zeros of a line section
 
-A holomorphic line section with a nonzero value on a compact preconnected Riemann surface
-has finitely many zeros, each of finite order. Their multiplicities give a divisor `D`.
-The comparison `holomorphicSectionSheafIsoDivisorSheaf` then identifies the sheaf of
-holomorphic sections with `𝒪(D)` by division by this section.
+A holomorphic line section with a nonzero value on a compact preconnected Riemann surface has
+finitely many zeros, each of finite order. Their multiplicities give a divisor $`D`. The comparison
+{name}`TauCeti.RiemannSurface.holomorphicSectionSheafIsoDivisorSheaf` then identifies the sheaf of
+holomorphic sections with $`\mathcal{O}(D)` by division by this section.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, §§16, 29.
+* O. Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, §§16, 29.
 -/
 
 public section
@@ -38,8 +40,9 @@ variable {X : Type u} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘
   [FiberBundle ℂ L] [∀ x, AddCommGroup (L x)] [∀ x, Module ℂ (L x)] [VectorBundle ℂ ℂ L]
   [ContMDiffVectorBundle ω ℂ L 𝓘(ℂ)]
 
-/-- A holomorphic section `σ` of a line bundle `L` with a nonzero value presents `𝒪(L)` as
-the sheaf of the divisor whose coefficient at each point is the vanishing order of `σ`. -/
+/-- A holomorphic section {lean}`σ` of a line bundle {lean}`L` with a nonzero value presents
+$`\mathcal{O}(L)` as the sheaf of the divisor whose coefficient at each point is the vanishing order
+of {lean}`σ`. -/
 theorem exists_divisorSheaf_iso_of_section {σ : ∀ x, L x}
     (hσ : ContMDiff 𝓘(ℂ) (𝓘(ℂ).prod 𝓘(ℂ)) 1 (fun y ↦ TotalSpace.mk' ℂ y (σ y)))
     (hne : ∃ y, σ y ≠ 0) :

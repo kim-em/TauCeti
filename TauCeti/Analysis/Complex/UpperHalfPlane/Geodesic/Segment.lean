@@ -7,37 +7,48 @@ module
 
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Semicircle
 import Mathlib.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geodesic segments and the convexity of half-planes
 
-`UpperHalfPlane.geodesicSegment z w` is the geodesic segment from `z` to `w`: the image of
-`[0, dist z w]` under the geodesic line `geodesicBetween z w`. The point-keyed API lives in the
-`UpperHalfPlane` namespace (`UpperHalfPlane.mem_geodesicSegment_iff`,
-`UpperHalfPlane.geodesicSegment_comm`, `UpperHalfPlane.isCompact_geodesicSegment`, …), and
-segments transform naturally under `PSL(2, ℝ)` (`smul_geodesicSegment`).
+{forward_lean}`UpperHalfPlane.geodesicSegment z w` is the geodesic segment from $`z` to $`w`: the
+image of $`[0, \operatorname{dist}(z, w)]` under the geodesic line
+{forward_lean (ns := TauCeti.UpperHalfPlane)}`geodesicBetween z w`. The point-keyed API lives in the
+{name}`UpperHalfPlane` namespace ({forward}`UpperHalfPlane.mem_geodesicSegment_iff`,
+{forward}`UpperHalfPlane.geodesicSegment_comm`, {forward}`UpperHalfPlane.isCompact_geodesicSegment`,
+…), and segments transform naturally under $`\operatorname{PSL}(2, \mathbb{R})`
+({forward (full := TauCeti.UpperHalfPlane.smul_geodesicSegment)}`smul_geodesicSegment`).
 
-If an endpoint minimizes distance to a point along the segment, the other endpoint is at least
-as close to that endpoint as to the given point
-(`dist_le_dist_of_forall_mem_geodesicSegment`).
+If an endpoint minimizes distance to a point along the segment, the other endpoint is at least as
+close to that endpoint as to the given point
+({forward (full := TauCeti.UpperHalfPlane.dist_le_dist_of_forall_mem_geodesicSegment)}`dist_le_dist_of_forall_mem_geodesicSegment`).
 
 Along any geodesic line the real part is monotone or antitone
-(`monotone_re_geodesicLine_or_antitone`), and a segment of a semicircle between two real points
-consists of the points of the line whose real part lies between those of its ends
-(`geodesicSegment_eq_setOf_re_mem_uIcc`); the set of parameters at which a geodesic line lies in
-a given half-plane or its closure is an interval
-(`ordConnected_preimage_geodesicLine_rightHalfPlane` and companions); and half-planes and
-their closures are convex: they contain the segment between any two of their points
-(`geodesicSegment_subset_rightHalfPlane`, …, `geodesicSegment_subset_closure_leftHalfPlane`).
-Convexity is what makes the triangles and polygons bounded by such half-planes convex.
-An interior point of an interval in a closed half-plane lies in the open half-plane unless the
-supporting lines coincide (`geodesicLine_mem_leftHalfPlane_of_mem_closure`). Hence crossing a
-line on the segment from a point strictly inside a family of half-planes to a point violating
-only one of them gives a point of that line strictly inside the others
-(`exists_geodesicLine_mem_leftHalfPlane_of_notMem`).
+({forward (full := TauCeti.UpperHalfPlane.monotone_re_geodesicLine_or_antitone)}`monotone_re_geodesicLine_or_antitone`),
+and a segment of a semicircle between two real points consists of the points of the line whose real
+part lies between those of its ends
+({forward (full := TauCeti.UpperHalfPlane.geodesicSegment_eq_setOf_re_mem_uIcc)}`geodesicSegment_eq_setOf_re_mem_uIcc`);
+the set of parameters at which a geodesic line lies in a given half-plane or its closure is an
+interval
+({forward (full := TauCeti.UpperHalfPlane.ordConnected_preimage_geodesicLine_rightHalfPlane)}`ordConnected_preimage_geodesicLine_rightHalfPlane`
+and companions); and half-planes and their closures are convex: they contain the segment between any
+two of their points
+({forward (full := TauCeti.UpperHalfPlane.geodesicSegment_subset_rightHalfPlane)}`geodesicSegment_subset_rightHalfPlane`,
+…,
+{forward (full := TauCeti.UpperHalfPlane.geodesicSegment_subset_closure_leftHalfPlane)}`geodesicSegment_subset_closure_leftHalfPlane`).
+Convexity is what makes the triangles and polygons bounded by such half-planes convex. An interior
+point of an interval in a closed half-plane lies in the open half-plane unless the supporting lines
+coincide
+({forward (full := TauCeti.UpperHalfPlane.geodesicLine_mem_leftHalfPlane_of_mem_closure)}`geodesicLine_mem_leftHalfPlane_of_mem_closure`).
+Hence crossing a line on the segment from a point strictly inside a family of half-planes to a point
+violating only one of them gives a point of that line strictly inside the others
+({forward (full := TauCeti.UpperHalfPlane.exists_geodesicLine_mem_leftHalfPlane_of_notMem)}`exists_geodesicLine_mem_leftHalfPlane_of_notMem`).
 
-Source: Walkden, *Hyperbolic geometry* (MATH32051 lecture notes, Manchester 2019), §7.1 (the
-segment `[z, w]`) and Solution 14.1 (half-planes are convex); Katok, *Fuchsian groups,
+Source: Walkden, _Hyperbolic geometry_ (MATH32051 lecture notes, Manchester 2019), §7.1 (the
+segment $`[z, w]`) and Solution 14.1 (half-planes are convex); Katok, *Fuchsian groups,
 geodesic flows…*, Clay Math. Proc. 10 (2010), Theorem 3.1 p. 10 (geodesics are semicircles and
 vertical rays).
 -/
@@ -53,30 +64,30 @@ namespace UpperHalfPlane
 
 open TauCeti.UpperHalfPlane
 
-/-! ### Segments -/
+/-! ## Segments -/
 
-/-- The geodesic segment from `z` to `w`. -/
+/-- The geodesic segment from {lean}`z` to {lean}`w`. -/
 def geodesicSegment (z w : ℍ) : Set ℍ :=
   geodesicLine (geodesicBetween z w) '' Icc 0 (dist z w)
 
 -- The body of `geodesicSegment` is not `@[expose]`d, so downstream modules rewrite with this.
-/-- The geodesic segment from `z` to `w`, unfolded: the image of `[0, dist z w]` under the geodesic
-line from `z` to `w`. -/
+/-- The geodesic segment from {lean}`z` to {lean}`w`, unfolded: the image of {lean}`[0, dist z w]`
+under the geodesic line from {lean}`z` to {lean}`w`. -/
 theorem geodesicSegment_def (z w : ℍ) :
     geodesicSegment z w = geodesicLine (geodesicBetween z w) '' Icc 0 (dist z w) := by
   rfl
 
-/-- Membership in `geodesicSegment z w`. -/
+/-- Membership in {lean}`geodesicSegment z w`. -/
 theorem mem_geodesicSegment_iff (z w u : ℍ) :
     u ∈ geodesicSegment z w ↔ ∃ t ∈ Icc 0 (dist z w), geodesicLine (geodesicBetween z w) t = u :=
   Iff.rfl
 
-/-- `z` lies on the segment from `z` to `w`. -/
+/-- {lean}`z` lies on the segment from {lean}`z` to {lean}`w`. -/
 @[simp]
 theorem left_mem_geodesicSegment (z w : ℍ) : z ∈ geodesicSegment z w :=
   ⟨0, ⟨le_rfl, dist_nonneg⟩, geodesicLine_geodesicBetween_zero z w⟩
 
-/-- `w` lies on the segment from `z` to `w`. -/
+/-- {lean}`w` lies on the segment from {lean}`z` to {lean}`w`. -/
 @[simp]
 theorem right_mem_geodesicSegment (z w : ℍ) : w ∈ geodesicSegment z w :=
   ⟨dist z w, ⟨dist_nonneg, le_rfl⟩, geodesicLine_geodesicBetween_dist z w⟩
@@ -137,10 +148,10 @@ theorem geodesicSegment_geodesicLine {g : PSL(2, ℝ)} {s t : ℝ} :
     funext (geodesicLine_mul_dilation g s)
   rw [h, image_comp, image_const_add_Icc, add_zero, add_sub_cancel]
 
-/-- **Segments of a semicircular geodesic are real-part intervals.** For two points `z`, `w` of
-the geodesic line running from the real point `e₀` to the real point `e₁ > e₀`, the geodesic
-segment from `z` to `w` consists of the points of the line whose real part lies between `Re z`
-and `Re w`. -/
+/-- *Segments of a semicircular geodesic are real-part intervals.* For two points {lean}`z`,
+{lean}`w` of the geodesic line running from the real point {lean}`e₀` to the real point
+$`e_1 > e_0`, the geodesic segment from {lean}`z` to {lean}`w` consists of the points of the line
+whose real part lies between $`\operatorname{Re} z` and $`\operatorname{Re} w`. -/
 theorem geodesicSegment_eq_setOf_re_mem_uIcc {g : PSL(2, ℝ)} {e₀ e₁ : ℝ}
     (h₀ : g • ((0 : ℝ) : OnePoint ℝ) = e₀) (h₁ : g • (∞ : OnePoint ℝ) = e₁) (h : e₀ < e₁)
     {z w : ℍ} (hz : z ∈ range (geodesicLine g)) (hw : w ∈ range (geodesicLine g)) :
@@ -241,7 +252,8 @@ theorem dist_le_dist_of_forall_mem_geodesicSegment {x p q : ℍ}
 
 /-! ### The real part is monotone along a geodesic line -/
 
-/-- The real part of `geodesicLine ↑A t`, in the entries of a representative `A ∈ SL(2, ℝ)`. -/
+/-- The real part of {lean}`geodesicLine ↑A t`, in the entries of a representative
+$`A \in \operatorname{SL}(2, \mathbb{R})`. -/
 private theorem re_geodesicLine_mk (A : SL(2, ℝ)) (t : ℝ) :
     (geodesicLine (↑A : PSL(2, ℝ)) t).re =
       (A 0 0 * A 1 0 * Real.exp t ^ 2 + A 0 1 * A 1 1) /
@@ -257,7 +269,7 @@ private theorem re_geodesicLine_mk (A : SL(2, ℝ)) (t : ℝ) :
 
 /-- Along a geodesic line the real part is monotone or antitone: the line is a vertical ray or a
 semicircle centred on the real axis, traversed once.
-Source: Katok, *Fuchsian groups, geodesic flows…* (Clay Math. Proc. 10), Theorem 3.1 p. 10. -/
+Source: Katok, _Fuchsian groups, geodesic flows…_ (Clay Math. Proc. 10), Theorem 3.1 p. 10. -/
 theorem monotone_re_geodesicLine_or_antitone (g : PSL(2, ℝ)) :
     Monotone (fun t ↦ (geodesicLine g t).re) ∨ Antitone (fun t ↦ (geodesicLine g t).re) := by
   induction g using QuotientGroup.induction_on with
@@ -350,8 +362,8 @@ theorem geodesicLine_mem_leftHalfPlane_of_mem_closure {g k : PSL(2, ℝ)} {s u t
     simp only [← smul_geodesicLine] at hle
     exact unique hsu.ne (le_antisymm hs (hu0 ▸ hle))
 
-/-- Crossing the line of `L k` on the segment from a point strictly inside every half-plane of a
-family to a point violating only the half-plane of `L k` gives a point of that line strictly
+/-- Crossing the line of {lean}`L k` on the segment from a point strictly inside every half-plane of
+a family to a point violating only the half-plane of {lean}`L k` gives a point of that line strictly
 inside the other half-planes of the family. -/
 theorem exists_geodesicLine_mem_leftHalfPlane_of_notMem {ι : Type*} {t : Set ι}
     {L : ι → PSL(2, ℝ)} {p x : ℍ} (hp : ∀ j ∈ t, p ∈ leftHalfPlane (L j)) {k : ι} (hk : k ∈ t)
@@ -382,8 +394,8 @@ theorem exists_geodesicLine_mem_leftHalfPlane_of_notMem {ι : Type*} {t : Set ι
 
 /-! ### Half-planes are convex -/
 
-/-- A set containing `z` and `w` whose trace on the line from `z` to `w` is an interval of
-parameters contains the segment from `z` to `w`. -/
+/-- A set containing {lean}`z` and {lean}`w` whose trace on the line from {lean}`z` to {lean}`w` is
+an interval of parameters contains the segment from {lean}`z` to {lean}`w`. -/
 private theorem geodesicSegment_subset_of_ordConnected {S : Set ℍ} {z w : ℍ}
     (h : (geodesicLine (geodesicBetween z w) ⁻¹' S).OrdConnected) (hz : z ∈ S) (hw : w ∈ S) :
     geodesicSegment z w ⊆ S := by
@@ -393,7 +405,7 @@ private theorem geodesicSegment_subset_of_ordConnected {S : Set ℍ} {z w : ℍ}
   · simpa only [mem_preimage, geodesicLine_geodesicBetween_dist] using hw
 
 /-- Open right half-planes are convex.
-Source: Walkden, *Hyperbolic geometry* (MATH32051), Solution 14.1. -/
+Source: Walkden, _Hyperbolic geometry_ (MATH32051), Solution 14.1. -/
 theorem geodesicSegment_subset_rightHalfPlane {k : PSL(2, ℝ)} {z w : ℍ}
     (hz : z ∈ rightHalfPlane k) (hw : w ∈ rightHalfPlane k) :
     geodesicSegment z w ⊆ rightHalfPlane k :=

@@ -9,32 +9,35 @@ public import TauCeti.Analysis.Complex.RiemannSurface.LocalMultiplicity
 public import TauCeti.Analysis.Complex.LocalNormalForm
 public import TauCeti.Topology.Covering.LocalPower
 import TauCeti.Analysis.Complex.RiemannSurface.IdentityTheorem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local power coordinates for holomorphic maps of Riemann surfaces
 
-A map holomorphic and nonconstant near a point has the local expression `u ↦ u ^ m`, where
-`m` is its local multiplicity. Given any target chart at the image, we construct a source chart
+A map holomorphic and nonconstant near a point has the local expression $`u \mapsto u^m`, where
+$`m` is its local multiplicity. Given any target chart at the image, we construct a source chart
 in the maximal holomorphic atlas, centered at the source point. Subtracting the coordinate of the
 image centers the target chart. The power identity holds on the entire source chart domain,
 and that domain maps into the given target chart. It can be chosen inside any prescribed
 neighbourhood of the source point.
 
-`TauCeti.RiemannSurface.exists_chart_sub_eq_pow_localMultiplicity` gives the power form for a
-complex-valued function after subtracting its value at the centre.
+{forward}`TauCeti.RiemannSurface.exists_chart_sub_eq_pow_localMultiplicity` gives the power form for
+a complex-valued function after subtracting its value at the centre.
 
-This supplies actual biholomorphic coordinates at ramification points, rather than just a count
-of nearby fibres. They are the local models used to remove and replace branch discs in the
+This supplies actual biholomorphic coordinates at ramification points, rather than just a count of
+nearby fibres. They are the local models used to remove and replace branch discs in the
 branched-cover Euler-characteristic argument. The theorem
-`TauCeti.RiemannSurface.isLocalPowerAt_localMultiplicity` packages the same coordinates in the
-topological `TauCeti.IsLocalPowerAt` vocabulary used by branched covers. In particular, on a
-connected Riemann surface every fibre of a nonconstant holomorphic map is discrete
-(`TauCeti.RiemannSurface.eventually_apply_ne_of_ne_const`).
+{forward}`TauCeti.RiemannSurface.isLocalPowerAt_localMultiplicity` packages the same coordinates in
+the topological {name}`TauCeti.IsLocalPowerAt` vocabulary used by branched covers. In particular, on
+a connected Riemann surface every fibre of a nonconstant holomorphic map is discrete
+({forward}`TauCeti.RiemannSurface.eventually_apply_ne_of_ne_const`).
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, §2, the local normal form theorem.
-* Rick Miranda, *Algebraic Curves and Riemann Surfaces*, Chapter II, §4.
+* Otto Forster, _Lectures on Riemann Surfaces_, §2, the local normal form theorem.
+* Rick Miranda, _Algebraic Curves and Riemann Surfaces_, Chapter II, §4.
 -/
 
 public noncomputable section
@@ -48,7 +51,7 @@ variable {X Y : Type*} [TopologicalSpace X] [ChartedSpace ℂ X]
   [TopologicalSpace Y] [ChartedSpace ℂ Y]
   [IsManifold 𝓘(ℂ) 1 X] [IsManifold 𝓘(ℂ) 1 Y] {f : X → Y} {x : X}
 
-/-- **The local power-map normal form.** For any target chart at the image of a point where a
+/-- *The local power-map normal form.* For any target chart at the image of a point where a
 holomorphic map is not locally constant, there is a centered source chart in which the map is
 the power with exponent its local multiplicity. The identity holds on the whole source chart
 and its image lies in the target chart domain. The source chart can be chosen inside any
@@ -112,8 +115,9 @@ theorem exists_chart_eq_pow_localMultiplicity
     simpa only [F, c.left_inv hy.1, c.left_inv hx, b,
       OpenPartialHomeomorph.trans_apply] using h
 
-/-- A complex-valued function holomorphic and nonconstant near `x`, after subtracting its value
-at `x`, is a power in a centred holomorphic chart with source in any prescribed neighbourhood. -/
+/-- A complex-valued function holomorphic and nonconstant near {lean}`x`, after subtracting its
+value at {lean}`x`, is a power in a centred holomorphic chart with source in any prescribed
+neighbourhood. -/
 theorem exists_chart_sub_eq_pow_localMultiplicity {g : X → ℂ}
     (hg : ∀ᶠ y in 𝓝 x, MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) g y)
     (hne : ¬ EventuallyConst g (𝓝 x)) {W : Set X} (hW : W ∈ 𝓝 x) :
@@ -125,9 +129,9 @@ theorem exists_chart_sub_eq_pow_localMultiplicity {g : X → ℂ}
   refine ⟨e, he, hx, he0, heW, fun y hy ↦ ?_⟩
   simpa only [chartAt_self_eq, OpenPartialHomeomorph.refl_apply, id_eq] using (hpow y hy).2
 
-/-- A holomorphic map that is nonconstant near `x` is locally the power map whose exponent is
+/-- A holomorphic map that is nonconstant near {lean}`x` is locally the power map whose exponent is
 its local multiplicity. This is the topological local-power formulation of
-`exists_chart_eq_pow_localMultiplicity`. -/
+{name}`exists_chart_eq_pow_localMultiplicity`. -/
 theorem isLocalPowerAt_localMultiplicity
     (hf : ∀ᶠ y in 𝓝 x, MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) f y)
     (hne : ¬ EventuallyConst f (𝓝 x)) : IsLocalPowerAt f x (localMultiplicity f x) := by
@@ -153,9 +157,9 @@ theorem isLocalPowerAt_localMultiplicity
     rw [hψ]
     simpa only [e.right_inv hw] using (hpow _ hy).2
 
-/-- **Discreteness of the fibres.** On a connected Riemann surface, a holomorphic map other than the
-constant map with value `y₀` takes the value `y₀` at no point of a punctured neighbourhood of any
-point. -/
+/-- *Discreteness of the fibres.* On a connected Riemann surface, a holomorphic map other than the
+constant map with value {lean}`y₀` takes the value {lean}`y₀` at no point of a punctured
+neighbourhood of any point. -/
 theorem eventually_apply_ne_of_ne_const [PreconnectedSpace X]
     (hf : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) f) {y₀ : Y} (h : f ≠ fun _ ↦ y₀) (x : X) :
     ∀ᶠ y in 𝓝[≠] x, f y ≠ y₀ := by

@@ -17,16 +17,17 @@ set_option doc.verso true
 Let $`V` be a finite-dimensional complex normed space, $`U \subseteq V` and
 $`s \subseteq \mathbb{C}` open sets, and $`c` a point of $`\mathbb{C}`. This file proves the Riemann
 extension theorem across the coordinate hyperplane $`V \times \{c\}`: a function $`f` analytic on
-$`U \times (s \setminus \{c\})` whose slices $`z \mapsto f (w, z)` are bounded near $`c` extends to a function
-analytic on all of $`U \times s`, and the extension is unique.
+$`U \times (s \setminus \{c\})` whose slices $`z \mapsto f (w, z)` are bounded near $`c` extends to
+a function analytic on all of $`U \times s`, and the extension is unique.
 
-Only the slices of $`f` are assumed bounded, not $`f` itself near $`U \times \{c\}`. Each slice extends
-across $`c` by the one-variable removable singularity theorem
+Only the slices of $`f` are assumed bounded, not $`f` itself near $`U \times \{c\}`. Each slice
+extends across $`c` by the one-variable removable singularity theorem
 ({name}`Complex.differentiableOn_update_limUnder_of_bddAbove`), and the slice extensions together
 form the extension of $`f`. They do not give its joint analyticity: near a point $`(w_0, c)` the
-extension is written as the Cauchy integral $`(w, z) \mapsto (2\pi i)^{-1} \oint_{\zeta \in C(c, \rho)} (\zeta - z)^{-1} \cdot f(w, \zeta)`
-over a circle on which $`f` is jointly analytic, and this integral depends analytically on the
-parameter $`(w, z)` by {name}`TauCeti.analyticAt_circleIntegral`.
+extension is written as the Cauchy integral
+$`(w, z) \mapsto (2\pi i)^{-1} \oint_{\zeta \in C(c, \rho)} (\zeta - z)^{-1} \cdot f(w, \zeta)` over
+a circle on which $`f` is jointly analytic, and this integral depends analytically on the parameter
+$`(w, z)` by {name}`TauCeti.analyticAt_circleIntegral`.
 
 This extension theorem is the step of Puiseux-type arguments with parameters in which the roots of
 a polynomial with analytic coefficients, known to be analytic off a hyperplane and bounded near
@@ -41,12 +42,12 @@ holomorphy, since then $`s \mapsto u (1 / s)` vanishes near $`0`
 
 Finally, it provides one-variable removable-singularity patching across a relatively closed discrete
 subset $`E` ($`E^c \in \operatorname{codiscreteWithin}(\Omega)`): a function $`f : \mathbb{C} \to F`
-complex-differentiable on $`\Omega \setminus E` that agrees on $`\mathcal{N}[\ne] a` with a function analytic at
-$`a` for every $`a \in \Omega \cap E` agrees on $`\Omega \setminus E` with a function complex-differentiable on
-all of $`\Omega` ({forward}`TauCeti.exists_differentiableOn_eqOn_of_analyticAt_nhdsNE`). Together
-with the one-point removable singularity theorem this gives the removable singularity theorem across
-such a set, for functions bounded near it
-({forward}`TauCeti.exists_differentiableOn_eqOn_sdiff_of_bddAbove`).
+complex-differentiable on $`\Omega \setminus E` that agrees on $`\mathcal{N}[\ne] a` with a function
+analytic at $`a` for every $`a \in \Omega \cap E` agrees on $`\Omega \setminus E` with a function
+complex-differentiable on all of $`\Omega`
+({forward}`TauCeti.exists_differentiableOn_eqOn_of_analyticAt_nhdsNE`). Together with the one-point
+removable singularity theorem this gives the removable singularity theorem across such a set, for
+functions bounded near it ({forward}`TauCeti.exists_differentiableOn_eqOn_sdiff_of_bddAbove`).
 
 ## Main results
 
@@ -184,10 +185,11 @@ private theorem differentiableOn_update_limUnder_slice (hs : IsOpen s)
 variable [FiniteDimensional ℂ V]
 
 /-- *The Riemann extension theorem across a coordinate hyperplane.* Let $`U \subseteq V` and
-$`s \subseteq \mathbb{C}` be open. If {lean}`f` is analytic on $`U \times (s \setminus \{c\})` and, when $`c \in s`,
-each slice $`z \mapsto f (w, z)`, for $`w \in U`, is bounded on a punctured neighbourhood of
-{lean}`c`, then some $`g` analytic on $`U \times s` agrees with {lean}`f` on $`U \times (s \setminus \{c\})`. Such a
-$`g` is unique on $`U \times s` by {name}`eqOn_prod_of_eqOn_prod_diff_singleton`. -/
+$`s \subseteq \mathbb{C}` be open. If {lean}`f` is analytic on $`U \times (s \setminus \{c\})` and,
+when $`c \in s`, each slice $`z \mapsto f (w, z)`, for $`w \in U`, is bounded on a punctured
+neighbourhood of {lean}`c`, then some $`g` analytic on $`U \times s` agrees with {lean}`f` on
+$`U \times (s \setminus \{c\})`. Such a $`g` is unique on $`U \times s` by
+{name}`eqOn_prod_of_eqOn_prod_diff_singleton`. -/
 theorem exists_analyticOnNhd_prod_eqOn (hU : IsOpen U) (hs : IsOpen s)
     (hf : AnalyticOnNhd ℂ f (U ×ˢ (s \ {c})))
     (hb : c ∈ s → ∀ w ∈ U, ∃ t ∈ 𝓝 c, BddAbove (norm ∘ (fun z => f (w, z)) '' (t \ {c}))) :

@@ -9,36 +9,43 @@ public import TauCeti.Analysis.Complex.RiemannSurface.Divisor.Meromorphic
 public import TauCeti.Analysis.Complex.RiemannSurface.Divisor.Sphere.Basic
 import TauCeti.Analysis.Complex.RiemannSurface.Divisor.Cohomology.Map
 import TauCeti.Analysis.Complex.RiemannSurface.Divisor.RiemannRoch
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Divisor cohomology on the Riemann sphere
 
-For a divisor `D` on the Riemann sphere `ℙ¹ = OnePoint ℂ`, specializing Riemann–Roch for divisor
-sheaves (`TauCeti.RiemannSurface.finrank_divisorSheaf_euler_characteristic`) to `h¹(𝒪) = 0` shows
-that `h⁰(𝒪(D)) - h¹(𝒪(D)) = deg D + 1`. Since
-`h⁰(𝒪(D)) = 0` for `deg D < 0` and `h¹` does not increase with `D`, we obtain
+For a divisor $`D` on the Riemann sphere $`\mathbb{P}^1` = {lean}`OnePoint ℂ`, specializing
+Riemann–Roch for divisor sheaves
+({name}`TauCeti.RiemannSurface.finrank_divisorSheaf_euler_characteristic`) to
+$`h^1(\mathcal{O}) = 0` shows that $`h^0(\mathcal{O}(D)) - h^1(\mathcal{O}(D)) = \deg D + 1`. Since
+$`h^0(\mathcal{O}(D)) = 0` for $`\deg D < 0` and $`h^1` does not increase with $`D`, we obtain
 
-`h⁰(𝒪(D)) = max(deg D + 1, 0)` and `h¹(𝒪(D)) = max(-deg D - 1, 0)`.
+$`h^0(\mathcal{O}(D)) = \max(\deg D + 1, 0)` and $`h^1(\mathcal{O}(D)) = \max(-\deg D - 1, 0)`.
 
-In particular a divisor of degree `-1`, such as `-[x]`, has `(h⁰, h¹) = (0, 0)`, and a divisor of
-degree `-2` has `(h⁰, h¹) = (0, 1)`. Serre duality is not asserted for curves of higher genus.
+In particular a divisor of degree $`-1`, such as $`-[x]`, has $`(h^0, h^1) = (0, 0)`, and a divisor
+of degree $`-2` has $`(h^0, h^1) = (0, 1)`. Serre duality is not asserted for curves of higher
+genus.
 
 ## Main results
 
-All declarations are in the namespace `TauCeti.RiemannSurface`.
+All declarations are in the namespace TauCeti.RiemannSurface.
 
-* `finrank_divisorSheaf_globalSections_sub_finrank_divisorCechCohomology_one_sphere`:
-  `h⁰(𝒪(D)) - h¹(𝒪(D)) = deg D + 1`.
-* `finrank_divisorCechCohomology_one_sphere_of_neg_one_le_degree` and
-  `isZero_divisorCechCohomology_one_sphere_of_neg_one_le_degree`:
-  `h¹(𝒪(D)) = 0` for `deg D ≥ -1`.
-* `finrank_divisorSheaf_globalSections_sphere` and
-  `finrank_divisorCechCohomology_one_sphere`: the closed dimension
-  formulas.
+* {forward (full := TauCeti.RiemannSurface.finrank_divisorSheaf_globalSections_sub_finrank_divisorCechCohomology_one_sphere)}`finrank_divisorSheaf_globalSections_sub_finrank_divisorCechCohomology_one_sphere`:
+  $`h^0(\mathcal{O}(D)) - h^1(\mathcal{O}(D)) = \deg D + 1`.
+* {forward (full := TauCeti.RiemannSurface.finrank_divisorCechCohomology_one_sphere_of_neg_one_le_degree)}`finrank_divisorCechCohomology_one_sphere_of_neg_one_le_degree`
+  and
+  {forward (full := TauCeti.RiemannSurface.isZero_divisorCechCohomology_one_sphere_of_neg_one_le_degree)}`isZero_divisorCechCohomology_one_sphere_of_neg_one_le_degree`:
+  $`h^1(\mathcal{O}(D)) = 0` for $`\deg D \ge -1`.
+* {forward (full := TauCeti.RiemannSurface.finrank_divisorSheaf_globalSections_sphere)}`finrank_divisorSheaf_globalSections_sphere`
+  and
+  {forward (full := TauCeti.RiemannSurface.finrank_divisorCechCohomology_one_sphere)}`finrank_divisorCechCohomology_one_sphere`:
+  the closed dimension formulas.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
   §§16-17.
 -/
 
@@ -49,7 +56,7 @@ open TauCeti.AlgebraicGeometry
 
 namespace TauCeti.RiemannSurface
 
-/-- **Riemann–Roch on `ℙ¹`.** `h⁰(𝒪(D)) - h¹(𝒪(D)) = deg D + 1`. -/
+/-- *Riemann–Roch on $`\mathbb{P}^1`.* $`h^0(\mathcal{O}(D)) - h^1(\mathcal{O}(D)) = \deg D + 1`. -/
 theorem finrank_divisorSheaf_globalSections_sub_finrank_divisorCechCohomology_one_sphere
     (D : WeilDivisor (OnePoint ℂ)) :
     (Module.finrank ℂ ((divisorSheaf D).obj.obj (op ⊤)) : ℤ) -
@@ -59,7 +66,7 @@ theorem finrank_divisorSheaf_globalSections_sub_finrank_divisorCechCohomology_on
     finrank_divisorCechCohomology_zero_one_sphere]
   simp
 
-/-- `h¹(𝒪(D)) = 0` on `ℙ¹` when `deg D ≥ -1`. -/
+/-- $`h^1(\mathcal{O}(D)) = 0` on $`\mathbb{P}^1` when $`\deg D \ge -1`. -/
 theorem finrank_divisorCechCohomology_one_sphere_of_neg_one_le_degree
     {D : WeilDivisor (OnePoint ℂ)} (hD : -1 ≤ WeilDivisor.degree D) :
     Module.finrank ℂ (divisorCechCohomology D 1) = 0 := by
@@ -71,14 +78,15 @@ theorem finrank_divisorCechCohomology_one_sphere_of_neg_one_le_degree
   have := finrank_divisorCechCohomology_one_le_of_le hle
   omega
 
-/-- `H¹(𝒪(D))` vanishes on `ℙ¹` when `deg D ≥ -1`. -/
+/-- $`H^1(\mathcal{O}(D))` vanishes on $`\mathbb{P}^1` when $`\deg D \ge -1`. -/
 theorem isZero_divisorCechCohomology_one_sphere_of_neg_one_le_degree
     {D : WeilDivisor (OnePoint ℂ)} (hD : -1 ≤ WeilDivisor.degree D) :
     IsZero (divisorCechCohomology D 1) :=
   ModuleCat.isZero_iff_subsingleton.2 <| Module.finrank_zero_iff.1 <|
     finrank_divisorCechCohomology_one_sphere_of_neg_one_le_degree hD
 
-/-- **The dimension of `H⁰` of a divisor sheaf on `ℙ¹`.** `h⁰(𝒪(D)) = max(deg D + 1, 0)`. -/
+/-- *The dimension of $`H^0` of a divisor sheaf on $`\mathbb{P}^1`.*
+$`h^0(\mathcal{O}(D)) = \max(\deg D + 1, 0)`. -/
 @[simp]
 theorem finrank_divisorSheaf_globalSections_sphere (D : WeilDivisor (OnePoint ℂ)) :
     Module.finrank ℂ ((divisorSheaf D).obj.obj (op ⊤)) = (WeilDivisor.degree D + 1).toNat := by
@@ -89,7 +97,8 @@ theorem finrank_divisorSheaf_globalSections_sphere (D : WeilDivisor (OnePoint �
   · rw [finrank_divisorSheaf_eq_zero_of_degree_neg hD]
     omega
 
-/-- **The dimension of `H¹` of a divisor sheaf on `ℙ¹`.** `h¹(𝒪(D)) = max(-deg D - 1, 0)`. -/
+/-- *The dimension of $`H^1` of a divisor sheaf on $`\mathbb{P}^1`.*
+$`h^1(\mathcal{O}(D)) = \max(-\deg D - 1, 0)`. -/
 @[simp]
 theorem finrank_divisorCechCohomology_one_sphere (D : WeilDivisor (OnePoint ℂ)) :
     Module.finrank ℂ (divisorCechCohomology D 1) = (-WeilDivisor.degree D - 1).toNat := by

@@ -11,34 +11,39 @@ public import TauCeti.Geometry.Manifold.Algebra.Quotient
 public import Mathlib.Algebra.Module.ZLattice.Basic
 import TauCeti.Algebra.Module.ZLattice.Quotient
 import TauCeti.Analysis.Complex.RiemannSurface.FunctionField.Divisor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The holomorphic differential of a complex torus
 
-Let `L` be a lattice in `ℂ` and `X = ℂ / L` the complex torus, the orbit space
-`AddAction.orbitRel.Quotient L ℂ` with its quotient complex structure. Translations by `L` do not
-change `dz`, so `dz` descends to a `1`-form `TauCeti.RiemannSurface.torusDifferential L` on `X`:
-at the class of `z` it is the inverse of the differential of the projection `ℂ → X` at `z`, and
-its pullback to `ℂ` is `dz` (`TauCeti.RiemannSurface.pullback_torusDifferential`). In the
-coordinate given by a local inverse of the projection it is `dz`, so it is holomorphic and it
+Let $`L` be a lattice in $`\mathbb{C}` and $`X = \mathbb{C} / L` the complex torus, the orbit space
+{name}`AddAction.orbitRel.Quotient` of the action of $`L` on ℂ with its quotient complex structure.
+Translations by $`L` do not change $`dz`, so $`dz` descends to a $`1`-form
+{forward}`TauCeti.RiemannSurface.torusDifferential` of $`L` on $`X`: at the class of $`z` it is the
+inverse of the differential of the projection $`\mathbb{C} \to X` at $`z`, and its pullback to
+$`\mathbb{C}` is $`dz` ({forward}`TauCeti.RiemannSurface.pullback_torusDifferential`). In the
+coordinate given by a local inverse of the projection it is $`dz`, so it is holomorphic and it
 vanishes nowhere.
 
-On the compact torus (`IsZLattice ℝ L`) the general results for nowhere vanishing holomorphic
-`1`-forms give:
+On the compact torus ({name}`IsZLattice` for $`L` over ℝ) the general results for nowhere vanishing
+holomorphic $`1`-forms give:
 
-* `TauCeti.RiemannSurface.divisor_torusDifferential`: `div dz = 0`, so the zero divisor is
-  canonical (`TauCeti.RiemannSurface.isCanonicalDivisor_zero_torus`) and every canonical divisor
-  has degree `0` (`TauCeti.RiemannSurface.degree_eq_zero_of_isCanonicalDivisor_torus`);
-* `TauCeti.RiemannSurface.holomorphicOneForms_torus_eq_span_singleton`: every holomorphic
-  `1`-form is a constant multiple of `dz`, and
-  `TauCeti.RiemannSurface.finrank_holomorphicOneForms_torus`: `h⁰(K) = 1`.
+* {forward}`TauCeti.RiemannSurface.divisor_torusDifferential`: $`\operatorname{div} dz = 0`, so the
+  zero divisor is canonical ({forward}`TauCeti.RiemannSurface.isCanonicalDivisor_zero_torus`) and
+  every canonical divisor has degree $`0`
+  ({forward}`TauCeti.RiemannSurface.degree_eq_zero_of_isCanonicalDivisor_torus`);
+* {forward}`TauCeti.RiemannSurface.holomorphicOneForms_torus_eq_span_singleton`: every holomorphic
+  $`1`-form is a constant multiple of $`dz`, and
+  {forward}`TauCeti.RiemannSurface.finrank_holomorphicOneForms_torus`: $`h^0(K) = 1`.
 
-These are the genus-one cases of `h⁰(K) = g` and `deg K = 2g - 2`.
+These are the genus-one cases of $`h^0(K) = g` and $`\deg K = 2g - 2`.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
-  §§9 and 17 (the differential `dz` on a torus).
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
+  §§9 and 17 (the differential $`dz` on a torus).
 -/
 
 public noncomputable section
@@ -53,23 +58,25 @@ open AlgebraicGeometry
 
 variable (L : Submodule ℤ ℂ) [DiscreteTopology L]
 
-/-- The local diffeomorphism property of the projection `ℂ → ℂ / L`, at a point. -/
+/-- The local diffeomorphism property of the projection $`\mathbb{C} \to \mathbb{C} / L`, at a
+point. -/
 private theorem isLocalDiffeomorphAt_torusMk (z : ℂ) :
     IsLocalDiffeomorphAt 𝓘(ℂ) 𝓘(ℂ) 1 (Quotient.mk (AddAction.orbitRel L ℂ)) z :=
   TauCeti.isLocalDiffeomorph_addQuotientMk (I := 𝓘(ℂ)) (n := 1) z
 
-/-- **The differential `dz` on the complex torus `ℂ / L`.** At a class `x`, it is the inverse of
-the differential at a representative of `x` of the projection `ℂ → ℂ / L`; this does not depend on
-the representative (`TauCeti.RiemannSurface.torusDifferential_apply_mfderiv`). -/
+/-- *The differential $`dz` on the complex torus $`\mathbb{C} / L`.* At a class {lean}`x`, it is the
+inverse of the differential at a representative of {lean}`x` of the projection
+$`\mathbb{C} \to \mathbb{C} / L`; this does not depend on the representative
+({forward}`TauCeti.RiemannSurface.torusDifferential_apply_mfderiv`). -/
 def torusDifferential : OneForm (AddAction.orbitRel.Quotient L ℂ) := fun x ↦
   ((isLocalDiffeomorphAt_torusMk L x.out).mfderivToContinuousLinearEquiv
     one_ne_zero).symm.toContinuousLinearMap
 
 variable {L}
 
-/-- **The torus differential inverts the projection's differential**: on the differential of the
-projection `ℂ → ℂ / L` at any representative `z` of `x`, the form `torusDifferential L` at `x` is
-the identity. -/
+/-- *The torus differential inverts the projection's differential*: on the differential of the
+projection $`\mathbb{C} \to \mathbb{C} / L` at any representative {lean}`z` of {lean}`x`, the form
+{lean}`torusDifferential L` at {lean}`x` is the identity. -/
 theorem torusDifferential_apply_mfderiv {x : AddAction.orbitRel.Quotient L ℂ} {z : ℂ}
     (h : Quotient.mk (AddAction.orbitRel L ℂ) z = x) (v : ℂ) :
     torusDifferential L x (mfderiv 𝓘(ℂ) 𝓘(ℂ) (Quotient.mk (AddAction.orbitRel L ℂ)) z v) = v := by
@@ -80,7 +87,7 @@ theorem torusDifferential_apply_mfderiv {x : AddAction.orbitRel.Quotient L ℂ} 
   exact ((isLocalDiffeomorphAt_torusMk L _).mfderivToContinuousLinearEquiv
     one_ne_zero).symm_apply_apply v
 
-/-- **The pullback of the torus differential to `ℂ` is `dz`.** -/
+/-- *The pullback of the torus differential to $`\mathbb{C}` is $`dz`.* -/
 @[simp]
 theorem pullback_torusDifferential :
     (torusDifferential L).pullback (Quotient.mk (AddAction.orbitRel L ℂ)) = mvfderiv 𝓘(ℂ) id := by
@@ -100,7 +107,7 @@ theorem torusDifferential_apply_ne_zero (x : AddAction.orbitRel.Quotient L ℂ) 
   exact zero_ne_one (α := ℂ) h1
 
 /-- Near every point, the torus differential is the differential of a local inverse of the
-projection `ℂ → ℂ / L`. -/
+projection $`\mathbb{C} \to \mathbb{C} / L`. -/
 private theorem exists_eventuallyEq_mvfderiv (x : AddAction.orbitRel.Quotient L ℂ) :
     ∃ s : AddAction.orbitRel.Quotient L ℂ → ℂ,
       (∀ᶠ y in 𝓝 x, MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) s y) ∧
@@ -136,39 +143,40 @@ theorem holomorphicAt_torusDifferential (x : AddAction.orbitRel.Quotient L ℂ) 
   obtain ⟨s, hs, hω⟩ := exists_eventuallyEq_mvfderiv x
   exact (OneForm.holomorphicAt_mvfderiv hs).congr hω
 
-/-- The torus differential is a holomorphic `1`-form. -/
+/-- The torus differential is a holomorphic $`1`-form. -/
 theorem torusDifferential_mem_holomorphicOneForms :
     torusDifferential L ∈ holomorphicOneForms (AddAction.orbitRel.Quotient L ℂ) :=
   mem_holomorphicOneForms.2 holomorphicAt_torusDifferential
 
 variable [IsZLattice ℝ L]
 
-/-- **`div dz = 0` on a complex torus.** -/
+/-- *$`\operatorname{div} dz = 0` on a complex torus.* -/
 @[simp]
 theorem divisor_torusDifferential : (torusDifferential L).divisor = 0 :=
   OneForm.divisor_eq_zero_of_apply_ne_zero torusDifferential_mem_holomorphicOneForms
     torusDifferential_apply_ne_zero
 
-/-- **The zero divisor is canonical on a complex torus.** -/
+/-- *The zero divisor is canonical on a complex torus.* -/
 theorem isCanonicalDivisor_zero_torus :
     IsCanonicalDivisor (0 : WeilDivisor (AddAction.orbitRel.Quotient L ℂ)) :=
   OneForm.isCanonicalDivisor_zero_of_apply_ne_zero torusDifferential_mem_holomorphicOneForms
     torusDifferential_apply_ne_zero
 
-/-- **`deg K = 0` on a complex torus**: every canonical divisor of `ℂ / L` has degree zero. -/
+/-- *$`\deg K = 0` on a complex torus*: every canonical divisor of $`\mathbb{C} / L` has degree
+zero. -/
 theorem degree_eq_zero_of_isCanonicalDivisor_torus
     {K : WeilDivisor (AddAction.orbitRel.Quotient L ℂ)} (hK : IsCanonicalDivisor K) :
     WeilDivisor.degree K = 0 := by
   rw [MeromorphicFunction.degree_eq_of_linearlyEquivalent
     (hK.linearlyEquivalent isCanonicalDivisor_zero_torus), map_zero]
 
-/-- **Every holomorphic `1`-form on a complex torus is a constant multiple of `dz`.** -/
+/-- *Every holomorphic $`1`-form on a complex torus is a constant multiple of $`dz`.* -/
 theorem holomorphicOneForms_torus_eq_span_singleton :
     holomorphicOneForms (AddAction.orbitRel.Quotient L ℂ) = ℂ ∙ torusDifferential L :=
   OneForm.holomorphicOneForms_eq_span_singleton_of_apply_ne_zero
     torusDifferential_mem_holomorphicOneForms torusDifferential_apply_ne_zero
 
-/-- **`h⁰(K) = 1` on a complex torus**, the genus-one case of `h⁰(K) = g`. -/
+/-- *$`h^0(K) = 1` on a complex torus*, the genus-one case of $`h^0(K) = g`. -/
 theorem finrank_holomorphicOneForms_torus :
     Module.finrank ℂ (holomorphicOneForms (AddAction.orbitRel.Quotient L ℂ)) = 1 :=
   OneForm.finrank_holomorphicOneForms_eq_one_of_apply_ne_zero

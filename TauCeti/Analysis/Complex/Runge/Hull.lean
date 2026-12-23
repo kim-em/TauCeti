@@ -16,83 +16,105 @@ import TauCeti.Algebra.MvPolynomial.AevalConstX
 import TauCeti.Analysis.Normed.Module.InfDist
 import TauCeti.Topology.ConnectedComponents
 import TauCeti.Topology.MetricSpace.HausdorffDistance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic hulls in the complex plane
 
-In complex analysis on an arbitrary open set `Ω ⊆ ℂ`, a compact subset `K ⊆ Ω` forms a *Runge
-compact pair* `(Ω, K)` (`TauCeti.IsRungeCompactPair Ω K`, in
-`TauCeti.Analysis.Complex.Runge.CompactPair`) when `K` is filled in `Ω`, i.e. no connected component
-of `Ω \ K` is relatively compact in `Ω`. These are precisely the compact subsets on which every
-function holomorphic in a neighbourhood of `K` can be uniformly approximated by functions
-holomorphic on all of `Ω` (forward approximation in `TauCeti.Analysis.Complex.Runge.Basic`, and
-the domain-relative equivalence `TauCeti.isRungeCompactPair_iff_approximation` in
-`TauCeti.Analysis.Complex.Runge.Approximation`).
+In complex analysis on an arbitrary open set $`\Omega \subseteq \mathbb{C}`, a compact subset
+$`K \subseteq \Omega` forms a *Runge compact pair* $`(\Omega, K)`
+($`\operatorname{IsRungeCompactPair}(\Omega, K)`, in
+{module -checked}`TauCeti.Analysis.Complex.Runge.CompactPair`) when $`K` is filled in $`\Omega`,
+i.e. no connected component of $`\Omega \setminus K` is relatively compact in $`\Omega`. These are
+precisely the compact subsets on which every function holomorphic in a neighbourhood of $`K` can be
+uniformly approximated by functions holomorphic on all of $`\Omega` (forward approximation in
+{module -checked}`TauCeti.Analysis.Complex.Runge.Basic`, and the domain-relative equivalence
+{name (scope := "TauCeti.Analysis.Complex.Runge.Approximation")}`TauCeti.isRungeCompactPair_iff_approximation`
+in {module -checked}`TauCeti.Analysis.Complex.Runge.Approximation`).
 
-Alongside this topological condition sits the *`Ω`-holomorphic hull* `TauCeti.holomorphicHull Ω K`,
-consisting of all points `z ∈ Ω` at which every real upper bound satisfied on `K` by an
-`Ω`-holomorphic function remains valid. The hull records the points of `Ω` that cannot be separated
-from `K` by the modulus of an `Ω`-holomorphic function. By the maximum modulus principle, every
-relatively compact connected component of `Ω \ K` in `Ω` lies in `holomorphicHull Ω K`; the reverse
-inclusion (showing that `holomorphicHull Ω K` equals `K` together with the relatively compact
-components of `Ω \ K` for compact `K ⊆ Ω`, and hence that `IsRungeCompactPair Ω K` is equivalent
-to `holomorphicHull Ω K = K`) depends on Runge approximation and is proved in
-`TauCeti.Analysis.Complex.Runge.Approximation`.
+Alongside this topological condition sits the _$`\Omega`-holomorphic hull_
+{forward_lean}`TauCeti.holomorphicHull Ω K`, consisting of all points $`z \in \Omega` at which every
+real upper bound satisfied on $`K` by an $`\Omega`-holomorphic function remains valid. The hull
+records the points of $`\Omega` that cannot be separated from $`K` by the modulus of an
+$`\Omega`-holomorphic function. By the maximum modulus principle, every relatively compact connected
+component of $`\Omega \setminus K` in $`\Omega` lies in
+{forward_lean (ns := IsClosed)}`holomorphicHull Ω K`; the reverse inclusion (showing that
+{forward_lean (ns := IsClosed)}`holomorphicHull Ω K` equals $`K` together with the relatively
+compact components of $`\Omega \setminus K` for compact $`K \subseteq \Omega`, and hence that
+$`\operatorname{IsRungeCompactPair}(\Omega, K)` is equivalent to
+{forward_lean (ns := TauCeti)}`holomorphicHull Ω K = K`) depends on Runge approximation and is
+proved in {module -checked}`TauCeti.Analysis.Complex.Runge.Approximation`.
 
 Without invoking any approximation theorem, this file establishes the basic geometric, metric, and
-topological properties of `holomorphicHull Ω K`:
+topological properties of {forward_lean (ns := IsClosed)}`holomorphicHull Ω K`:
 
-* **Extensivity, normal forms, monotonicity, and idempotence**: `K ∩ Ω ⊆ holomorphicHull Ω K`,
-  `holomorphicHull Ω (K ∩ Ω) = holomorphicHull Ω K`, `holomorphicHull Ω K = ∅ ↔ Disjoint K Ω`,
-  monotonicity in both arguments, idempotence, strict modulus separation outside the hull, and the
-  compact supremum characterization `IsCompact.mem_holomorphicHull_iff_norm_le_sSup`.
-* **Distance preservation, closedness, and compactness**: for `z ∈ holomorphicHull Ω K` and
-  `ζ ∉ Ω`, testing against `w ↦ (w - ζ)⁻¹` yields `infEDist ζ K ≤ edist z ζ`, whence
-  `holomorphicHull Ω K` and `K` have the same extended and ordinary distances to `Ωᶜ` and
-  `frontier Ω` whenever `K ⊆ Ω`. Together with relative closedness
-  (`closure (holomorphicHull Ω K) ∩ Ω = holomorphicHull Ω K`) and boundedness via `id`, this shows
-  that `holomorphicHull Ω K` is closed whenever `closure K ⊆ Ω` and compact whenever `K` is bounded
-  with `closure K ⊆ Ω` (in particular for closed or compact `K ⊆ Ω`).
-* **Maximum-principle inclusion and filledness**: in an open `Ω`, every connected component of
-  `Ω \ K` whose closure is compact and contained in `Ω` has frontier in `closure K` and therefore
-  lies inside `holomorphicHull Ω K`. Combined with idempotence, `holomorphicHull Ω K` is always
-  filled in `Ω` (`IsOpen.isFilledIn_holomorphicHull`).
-* **Comparison with polynomial hulls on `ℂ`**: for `Ω = univ` and bounded `K ⊆ ℂ`, uniform Taylor
-  approximation of entire functions on disks identifies `holomorphicHull univ K` with the preimage
-  of `TauCeti.polynomialHull (Function.const ι '' K)` under the diagonal embedding
-  `Function.const ι : ℂ → (ι → ℂ)` for any nonempty index type `ι` (in particular for `ι = Fin 1`,
-  where `Function.const (Fin 1)` is `⇑(ContinuousLinearEquiv.funUnique (Fin 1) ℂ ℂ).symm`). The
-  closed unbounded line `ℝ ⊆ ℂ` has univariate polynomial hull `univ`
-  (`TauCeti.polynomialHull_image_const_range_ofReal`), whereas its entire holomorphic hull is
-  itself (proved in `TauCeti.Geometry.Manifold.Complex.Stein.Hull`), showing that boundedness is
-  essential.
+* *Extensivity, normal forms, monotonicity, and idempotence*:
+  {forward_lean (ns := TauCeti)}`K ∩ Ω ⊆ holomorphicHull Ω K`,
+  {forward_lean (ns := TauCeti)}`holomorphicHull Ω (K ∩ Ω) = holomorphicHull Ω K`,
+  {forward_lean (ns := TauCeti)}`holomorphicHull Ω K = ∅ ↔ Disjoint K Ω`, monotonicity in both
+  arguments, idempotence, strict modulus separation outside the hull, and the compact supremum
+  characterization {forward}`IsCompact.mem_holomorphicHull_iff_norm_le_sSup`.
+* *Distance preservation, closedness, and compactness*: for
+  {forward_lean (ns := TauCeti)}`z ∈ holomorphicHull Ω K` and $`\zeta \notin \Omega`, testing
+  against $`w \mapsto (w - \zeta)^{-1}` yields
+  $`\operatorname{infEDist}(\zeta, K) \le \operatorname{edist}(z, \zeta)`, whence
+  {forward_lean (ns := IsClosed)}`holomorphicHull Ω K` and $`K` have the same extended and ordinary
+  distances to $`\Omega^c` and $`\operatorname{frontier}(\Omega)` whenever $`K \subseteq \Omega`.
+  Together with relative closedness
+  ({forward_lean (ns := TauCeti)}`closure (holomorphicHull Ω K) ∩ Ω = holomorphicHull Ω K`) and
+  boundedness via {name}`id`, this shows that {forward_lean (ns := IsClosed)}`holomorphicHull Ω K`
+  is closed whenever $`\operatorname{closure}(K) \subseteq \Omega` and compact whenever $`K` is
+  bounded with $`\operatorname{closure}(K) \subseteq \Omega` (in particular for closed or compact
+  $`K \subseteq \Omega`).
+* *Maximum-principle inclusion and filledness*: in an open $`\Omega`, every connected component of
+  $`\Omega \setminus K` whose closure is compact and contained in $`\Omega` has frontier in
+  $`\operatorname{closure}(K)` and therefore lies inside
+  {forward_lean (ns := IsClosed)}`holomorphicHull Ω K`. Combined with idempotence,
+  {forward_lean (ns := IsClosed)}`holomorphicHull Ω K` is always filled in $`\Omega`
+  ({forward}`IsOpen.isFilledIn_holomorphicHull`).
+* *Comparison with polynomial hulls on $`\mathbb{C}`*: for
+  {forward_lean (ns := Set)}`Ω = (univ : Set ℂ)` and bounded $`K \subseteq \mathbb{C}`, uniform
+  Taylor approximation of entire functions on disks identifies
+  {forward_lean}`TauCeti.holomorphicHull Set.univ K` with the preimage of
+  {forward_lean}`TauCeti.polynomialHull (Function.const ι '' K)` under the diagonal embedding
+  {forward_lean}`(Function.const ι : ℂ → (ι → ℂ))` for any nonempty index type $`\iota` (in
+  particular for {forward_lean}`ι = Fin 1`, where {lean}`Function.const (Fin 1)` is
+  {lean}`⇑(ContinuousLinearEquiv.funUnique (Fin 1) ℂ ℂ).symm`). The closed unbounded line
+  $`\mathbb{R} \subseteq \mathbb{C}` has univariate polynomial hull {name (full := Set.univ)}`univ`
+  ({name}`TauCeti.polynomialHull_image_const_range_ofReal`), whereas its entire holomorphic hull is
+  itself (proved in {module -checked}`TauCeti.Geometry.Manifold.Complex.Stein.Hull`), showing that
+  boundedness is essential.
 
 Comparisons with real convex hulls and the hull computation for the real axis are developed in
-`TauCeti.Geometry.Manifold.Complex.Stein.Hull`, as consequences of the corresponding normed-space
-results.
+{module -checked}`TauCeti.Geometry.Manifold.Complex.Stein.Hull`, as consequences of the
+corresponding normed-space results.
 
 ## Main declarations
 
-* `TauCeti.holomorphicHull`: the `Ω`-holomorphic hull of `K ⊆ ℂ`.
-* `TauCeti.isClosed_holomorphicHull_of_closure_subset`, `IsClosed.holomorphicHull`,
-  `Bornology.IsBounded.holomorphicHull`,
-  `Bornology.IsBounded.isCompact_holomorphicHull_of_closure_subset`, and
-  `IsCompact.holomorphicHull`: closedness, boundedness, and compactness of the holomorphic hull.
-* `TauCeti.biInf_holomorphicHull_edist_compl` and
-  `TauCeti.sInf_image_infDist_frontier_holomorphicHull`: preservation of distances to `Ωᶜ` and
-  `frontier Ω`.
-* `IsOpen.connectedComponentIn_sdiff_subset_holomorphicHull`,
-  `IsOpen.fillIn_subset_holomorphicHull`, and
-  `IsOpen.isFilledIn_holomorphicHull`: maximum-principle inclusion of relatively compact
+* {forward}`TauCeti.holomorphicHull`: the $`\Omega`-holomorphic hull of $`K \subseteq \mathbb{C}`.
+* {forward}`TauCeti.isClosed_holomorphicHull_of_closure_subset`,
+  {forward}`IsClosed.holomorphicHull`, {forward}`Bornology.IsBounded.holomorphicHull`,
+  {forward}`Bornology.IsBounded.isCompact_holomorphicHull_of_closure_subset`, and
+  {forward}`IsCompact.holomorphicHull`: closedness, boundedness, and compactness of the holomorphic
+  hull.
+* {forward}`TauCeti.biInf_holomorphicHull_edist_compl` and
+  {forward}`TauCeti.sInf_image_infDist_frontier_holomorphicHull`: preservation of distances to
+  $`\Omega^c` and $`\operatorname{frontier}(\Omega)`.
+* {forward}`IsOpen.connectedComponentIn_sdiff_subset_holomorphicHull`,
+  {forward}`IsOpen.fillIn_subset_holomorphicHull`, and
+  {forward}`IsOpen.isFilledIn_holomorphicHull`: maximum-principle inclusion of relatively compact
   complementary components and filledness of the hull.
-* `Bornology.IsBounded.holomorphicHull_univ_eq_preimage_polynomialHull` and
-  `Bornology.IsBounded.holomorphicHull_univ_eq_self_iff_isPolynomiallyConvex`: agreement of
-  `holomorphicHull univ K` with `TauCeti.polynomialHull` for bounded `K`.
+* {forward}`Bornology.IsBounded.holomorphicHull_univ_eq_preimage_polynomialHull` and
+  {forward}`Bornology.IsBounded.holomorphicHull_univ_eq_self_iff_isPolynomiallyConvex`: agreement of
+  {forward_lean}`TauCeti.holomorphicHull Set.univ K` with {name}`TauCeti.polynomialHull` for bounded
+  $`K`.
 
 ## References
 
-* A. Rainer, *Advanced Complex Analysis*, Lemma 11.3 and Theorem 12.1.
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, 3rd ed., §1.3 and §2.7.
+* A. Rainer, _Advanced Complex Analysis_, Lemma 11.3 and Theorem 12.1.
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, 3rd ed., §1.3 and §2.7.
 -/
 
 public section
@@ -104,9 +126,9 @@ namespace TauCeti
 
 /-! ### Definition and elementary properties of the holomorphic hull -/
 
-/-- The `Ω`-holomorphic hull of `K ⊆ ℂ`: the points `z ∈ Ω` at which every real upper bound
-satisfied on `K` by an `Ω`-holomorphic function continues to hold. Quantifying over all real bounds
-`B` makes the hull of the empty set empty. -/
+/-- The {lean}`Ω`-holomorphic hull of $`K \subseteq \mathbb{C}`: the points $`z \in \Omega` at which
+every real upper bound satisfied on {lean}`K` by an {lean}`Ω`-holomorphic function continues to
+hold. Quantifying over all real bounds $`B` makes the hull of the empty set empty. -/
 def holomorphicHull (Ω K : Set ℂ) : Set ℂ :=
   {z | z ∈ Ω ∧ ∀ f : ℂ → ℂ, DifferentiableOn ℂ f Ω →
     ∀ B : ℝ, (∀ w ∈ K, ‖f w‖ ≤ B) → ‖f z‖ ≤ B}
@@ -123,26 +145,26 @@ theorem mem_holomorphicHull_iff {Ω K : Set ℂ} {z : ℂ} :
         ∀ B : ℝ, (∀ w ∈ K, ‖f w‖ ≤ B) → ‖f z‖ ≤ B :=
   (Iff.rfl)
 
-/-- The `Ω`-holomorphic hull of any set lies in `Ω`. -/
+/-- The {lean}`Ω`-holomorphic hull of any set lies in {lean}`Ω`. -/
 theorem holomorphicHull_subset_left (Ω K : Set ℂ) : holomorphicHull Ω K ⊆ Ω :=
   fun _ hz ↦ (mem_holomorphicHull_iff.mp hz).1
 
-/-- Every upper bound `B` satisfied on `K` by an `Ω`-holomorphic function `f` holds at every point
-of `holomorphicHull Ω K`. -/
+/-- Every upper bound {lean}`B` satisfied on {lean}`K` by an {lean}`Ω`-holomorphic function
+{lean}`f` holds at every point of {lean}`holomorphicHull Ω K`. -/
 theorem norm_le_of_mem_holomorphicHull {Ω K : Set ℂ} {z : ℂ} (hz : z ∈ holomorphicHull Ω K)
     {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f Ω) {B : ℝ} (hB : ∀ w ∈ K, ‖f w‖ ≤ B) :
     ‖f z‖ ≤ B :=
   (mem_holomorphicHull_iff.mp hz).2 f hf B hB
 
-/-- Every point of `K ∩ Ω` lies in `holomorphicHull Ω K`. -/
+/-- Every point of $`K \cap \Omega` lies in {lean}`holomorphicHull Ω K`. -/
 theorem inter_subset_holomorphicHull (Ω K : Set ℂ) : K ∩ Ω ⊆ holomorphicHull Ω K :=
   fun _ hz ↦ mem_holomorphicHull_iff.mpr ⟨hz.2, fun _ _ _ hB ↦ hB _ hz.1⟩
 
-/-- For `K ⊆ Ω`, `K` lies in its `Ω`-holomorphic hull. -/
+/-- For $`K \subseteq \Omega`, {lean}`K` lies in its {lean}`Ω`-holomorphic hull. -/
 theorem subset_holomorphicHull {Ω K : Set ℂ} (hKΩ : K ⊆ Ω) : K ⊆ holomorphicHull Ω K :=
   (subset_inter Subset.rfl hKΩ).trans (inter_subset_holomorphicHull Ω K)
 
-/-- Monotonicity of `holomorphicHull` in the second argument. -/
+/-- Monotonicity of {name}`holomorphicHull` in the second argument. -/
 @[gcongr]
 theorem holomorphicHull_mono {Ω K L : Set ℂ} (h : K ⊆ L) :
     holomorphicHull Ω K ⊆ holomorphicHull Ω L :=
@@ -150,7 +172,7 @@ theorem holomorphicHull_mono {Ω K L : Set ℂ} (h : K ⊆ L) :
     ⟨holomorphicHull_subset_left Ω K hz, fun _ hf _ hB ↦
       norm_le_of_mem_holomorphicHull hz hf fun w hw ↦ hB w (h hw)⟩
 
-/-- Monotonicity of `holomorphicHull` in the ambient domain `Ω`. -/
+/-- Monotonicity of {name}`holomorphicHull` in the ambient domain $`\Omega`. -/
 @[gcongr]
 theorem holomorphicHull_mono_left {Ω₁ Ω₂ K : Set ℂ} (h : Ω₁ ⊆ Ω₂) :
     holomorphicHull Ω₁ K ⊆ holomorphicHull Ω₂ K :=
@@ -177,7 +199,8 @@ theorem holomorphicHull_univ (Ω : Set ℂ) : holomorphicHull Ω univ = Ω :=
   Subset.antisymm (holomorphicHull_subset_left Ω univ)
     (by simpa using inter_subset_holomorphicHull Ω univ)
 
-/-- The `Ω`-holomorphic hull of `K` is empty if and only if `K` is disjoint from `Ω`. -/
+/-- The {lean}`Ω`-holomorphic hull of {lean}`K` is empty if and only if {lean}`K` is disjoint from
+{lean}`Ω`. -/
 @[simp]
 theorem holomorphicHull_eq_empty (Ω K : Set ℂ) : holomorphicHull Ω K = ∅ ↔ Disjoint K Ω := by
   refine ⟨fun h ↦ disjoint_iff_inter_eq_empty.mpr
@@ -191,14 +214,15 @@ theorem holomorphicHull_eq_empty (Ω K : Set ℂ) : holomorphicHull Ω K = ∅ �
     simp [g, disjoint_left.mp hdisj hw]
   exact not_le.mpr zero_lt_one (by simpa [g, holomorphicHull_subset_left Ω K hz] using hle)
 
-/-- The `Ω`-holomorphic hull of `K` is nonempty if and only if `K ∩ Ω` is nonempty. -/
+/-- The {lean}`Ω`-holomorphic hull of {lean}`K` is nonempty if and only if $`K \cap \Omega` is
+nonempty. -/
 @[simp]
 theorem holomorphicHull_nonempty_iff (Ω K : Set ℂ) :
     (holomorphicHull Ω K).Nonempty ↔ (K ∩ Ω).Nonempty := by
   rw [← ne_empty_iff_nonempty, ← ne_empty_iff_nonempty, ne_eq, ne_eq, holomorphicHull_eq_empty,
     disjoint_iff_inter_eq_empty]
 
-/-- Points of `K` outside `Ω` do not affect `holomorphicHull Ω K`. -/
+/-- Points of {lean}`K` outside {lean}`Ω` do not affect {lean}`holomorphicHull Ω K`. -/
 @[simp]
 theorem holomorphicHull_inter_self (Ω K : Set ℂ) :
     holomorphicHull Ω (K ∩ Ω) = holomorphicHull Ω K := by
@@ -218,7 +242,7 @@ theorem holomorphicHull_inter_self (Ω K : Set ℂ) :
       · simpa [g, hwΩ] using hB0
     simpa [g, holomorphicHull_subset_left Ω K hz] using hle
 
-/-- Taking the `Ω`-holomorphic hull is idempotent. -/
+/-- Taking the {lean}`Ω`-holomorphic hull is idempotent. -/
 @[simp]
 theorem holomorphicHull_holomorphicHull (Ω K : Set ℂ) :
     holomorphicHull Ω (holomorphicHull Ω K) = holomorphicHull Ω K :=
@@ -226,8 +250,8 @@ theorem holomorphicHull_holomorphicHull (Ω K : Set ℂ) :
     mem_holomorphicHull_iff.mpr ⟨holomorphicHull_subset_left Ω _ hz, fun _ hf _ hB ↦
       norm_le_of_mem_holomorphicHull hz hf fun _ hw ↦ norm_le_of_mem_holomorphicHull hw hf hB⟩
 
-/-- A point `z ∈ Ω` outside `holomorphicHull Ω K` is strictly separated from `K` by an
-`Ω`-holomorphic function of modulus `< 1` on `K` and `> 1` at `z`. -/
+/-- A point $`z \in \Omega` outside {lean}`holomorphicHull Ω K` is strictly separated from {lean}`K`
+by an {lean}`Ω`-holomorphic function of modulus $`< 1` on {lean}`K` and $`> 1` at {lean}`z`. -/
 theorem exists_differentiableOn_norm_lt_one_lt_of_notMem_holomorphicHull {Ω K : Set ℂ} {z : ℂ}
     (hzΩ : z ∈ Ω) (hz : z ∉ holomorphicHull Ω K) :
     ∃ f : ℂ → ℂ, DifferentiableOn ℂ f Ω ∧ (∀ w ∈ K, ‖f w‖ < 1) ∧ 1 < ‖f z‖ := by
@@ -250,9 +274,9 @@ theorem exists_differentiableOn_norm_lt_one_lt_of_notMem_holomorphicHull {Ω K :
   · rw [hnorm, one_lt_div (by positivity)]
     linarith
 
-/-- A subset `K ⊆ Ω` equals its `Ω`-holomorphic hull if and only if every point of `Ω \ K` is
-strictly separated from `K` by an `Ω`-holomorphic function of modulus `< 1` on `K` and `> 1` at
-the point. -/
+/-- A subset $`K \subseteq \Omega` equals its {lean}`Ω`-holomorphic hull if and only if every point
+of {lean}`Ω \ K` is strictly separated from {lean}`K` by an {lean}`Ω`-holomorphic function of
+modulus $`< 1` on {lean}`K` and $`> 1` at the point. -/
 theorem holomorphicHull_eq_self_iff_forall_mem_sdiff_exists_differentiableOn_norm_lt_one_lt
     {Ω K : Set ℂ} (hKΩ : K ⊆ Ω) :
     holomorphicHull Ω K = K ↔
@@ -263,8 +287,9 @@ theorem holomorphicHull_eq_self_iff_forall_mem_sdiff_exists_differentiableOn_nor
   obtain ⟨f, hf, hfK, hfz⟩ := h z ⟨holomorphicHull_subset_left Ω K hz, hzK⟩
   exact (norm_le_of_mem_holomorphicHull hz hf fun w hw ↦ (hfK w hw).le).not_gt hfz
 
-/-- For compact `K ⊆ Ω`, membership in `holomorphicHull Ω K` is equivalent to the supremum bound
-`‖f z‖ ≤ sSup ((‖f ·‖) '' K)` for every `Ω`-holomorphic `f` (including `K = ∅`, where `sSup ∅ = 0`).
+/-- For compact $`K \subseteq \Omega`, membership in {lean}`holomorphicHull Ω K` is equivalent to
+the supremum bound {lean}`∀ f : ℂ → ℂ, ‖f z‖ ≤ sSup ((‖f ·‖) '' K)` for every {lean}`Ω`-holomorphic
+$`f` (including $`K = \emptyset`, where {lean}`sSup ∅ = 0`).
 -/
 theorem _root_.IsCompact.mem_holomorphicHull_iff_norm_le_sSup {Ω K : Set ℂ}
     (hK : IsCompact K) (hKΩ : K ⊆ Ω) {z : ℂ} :
@@ -282,16 +307,17 @@ theorem _root_.IsCompact.mem_holomorphicHull_iff_norm_le_sSup {Ω K : Set ℂ}
       exact ⟨hzΩ, fun f hf B hB ↦
         (hz f hf).trans (csSup_le (hne.image _) (forall_mem_image.mpr hB))⟩
 
-/-- For compact `K ⊆ Ω`, every `Ω`-holomorphic function `f` satisfies
-`‖f z‖ ≤ sSup ((‖f ·‖) '' K)` at each point `z ∈ holomorphicHull Ω K`. -/
+/-- For compact $`K \subseteq \Omega`, every {lean}`Ω`-holomorphic function {lean}`f` satisfies
+{lean}`‖f z‖ ≤ sSup ((‖f ·‖) '' K)` at each point {lean}`z ∈ holomorphicHull Ω K`. -/
 theorem _root_.IsCompact.norm_le_sSup_of_mem_holomorphicHull {Ω K : Set ℂ}
     (hK : IsCompact K) (hKΩ : K ⊆ Ω) {z : ℂ} (hz : z ∈ holomorphicHull Ω K)
     {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f Ω) :
     ‖f z‖ ≤ sSup ((fun w ↦ ‖f w‖) '' K) :=
   ((hK.mem_holomorphicHull_iff_norm_le_sSup hKΩ).mp hz).2 f hf
 
-/-- If an `Ω`-holomorphic function `f` is strictly smaller in modulus at every point of a compact
-set `K ⊆ Ω` than at `z`, then `z` is not in `holomorphicHull Ω K`. -/
+/-- If an {lean}`Ω`-holomorphic function {lean}`f` is strictly smaller in modulus at every point of
+a compact set $`K \subseteq \Omega` than at {lean}`z`, then {lean}`z` is not in
+{lean}`holomorphicHull Ω K`. -/
 theorem _root_.IsCompact.notMem_holomorphicHull_of_forall_norm_lt {Ω K : Set ℂ}
     (hK : IsCompact K) (hKΩ : K ⊆ Ω) {z : ℂ} {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f Ω)
     (h : ∀ w ∈ K, ‖f w‖ < ‖f z‖) :
@@ -303,7 +329,8 @@ theorem _root_.IsCompact.notMem_holomorphicHull_of_forall_norm_lt {Ω K : Set �
 
 /-! ### Distance to the complement, relative closedness, and compactness -/
 
-/-- No point of `holomorphicHull Ω K` lies closer in extended distance to `ζ ∉ Ω` than `K` does. -/
+/-- No point of {lean}`holomorphicHull Ω K` lies closer in extended distance to
+$`\zeta \notin \Omega` than {lean}`K` does. -/
 theorem infEDist_le_edist_of_mem_holomorphicHull {Ω K : Set ℂ} {z ζ : ℂ}
     (hz : z ∈ holomorphicHull Ω K) (hζ : ζ ∉ Ω) :
     infEDist ζ K ≤ edist z ζ := by
@@ -332,15 +359,15 @@ theorem infEDist_le_edist_of_mem_holomorphicHull {Ω K : Set ℂ} {z ζ : ℂ}
   rw [norm_inv, ← dist_eq_norm] at hz_le
   exact hdm.not_ge ((inv_le_inv₀ hd_pos hm_pos).mp hz_le)
 
-/-- Ordinary-distance form of `TauCeti.infEDist_le_edist_of_mem_holomorphicHull`. -/
+/-- Ordinary-distance form of {name}`TauCeti.infEDist_le_edist_of_mem_holomorphicHull`. -/
 theorem infDist_le_dist_of_mem_holomorphicHull {Ω K : Set ℂ} {z ζ : ℂ}
     (hz : z ∈ holomorphicHull Ω K) (hζ : ζ ∉ Ω) :
     infDist ζ K ≤ dist z ζ := by
   rw [infDist, dist_edist]
   exact ENNReal.toReal_mono (edist_ne_top z ζ) (infEDist_le_edist_of_mem_holomorphicHull hz hζ)
 
-/-- For `K ⊆ Ω`, `holomorphicHull Ω K` and `K` have the same extended set distance to `Ωᶜ`
-(including `∞` when `K = ∅` or `Ω = univ`). -/
+/-- For $`K \subseteq \Omega`, {lean}`holomorphicHull Ω K` and {lean}`K` have the same extended set
+distance to $`\Omega^c` (including $`\infty` when $`K = \emptyset` or {lean}`Ω = univ`). -/
 theorem biInf_holomorphicHull_edist_compl {Ω K : Set ℂ} (hKΩ : K ⊆ Ω) :
     (⨅ z ∈ holomorphicHull Ω K, ⨅ ζ ∈ Ωᶜ, edist z ζ) = ⨅ z ∈ K, ⨅ ζ ∈ Ωᶜ, edist z ζ := by
   refine le_antisymm (biInf_mono (subset_holomorphicHull hKΩ)) ?_
@@ -349,7 +376,8 @@ theorem biInf_holomorphicHull_edist_compl {Ω K : Set ℂ} (hKΩ : K ⊆ Ω) :
   exact le_infEDist.mpr fun w hw ↦
     (iInf₂_le w hw).trans ((iInf₂_le ζ hζ).trans_eq (edist_comm w ζ))
 
-/-- For `K ⊆ Ω`, `holomorphicHull Ω K` and `K` have the same extended set distance to `frontier Ω`.
+/-- For $`K \subseteq \Omega`, {lean}`holomorphicHull Ω K` and {lean}`K` have the same extended set
+distance to {lean}`frontier Ω`.
 -/
 theorem biInf_holomorphicHull_edist_frontier {Ω K : Set ℂ} (hKΩ : K ⊆ Ω) :
     (⨅ z ∈ holomorphicHull Ω K, ⨅ ζ ∈ frontier Ω, edist z ζ) =
@@ -366,21 +394,23 @@ theorem biInf_holomorphicHull_edist_frontier {Ω K : Set ℂ} (hKΩ : K ⊆ Ω) 
     _ = ⨅ z ∈ K, ⨅ ζ ∈ frontier Ω, edist z ζ :=
       iInf_congr fun z ↦ iInf_congr fun hz ↦ (hpoint (hKΩ hz)).symm
 
-/-- For `K ⊆ Ω`, `holomorphicHull Ω K` and `K` have the same ordinary distance to `Ωᶜ`. -/
+/-- For $`K \subseteq \Omega`, {lean}`holomorphicHull Ω K` and {lean}`K` have the same ordinary
+distance to $`\Omega^c`. -/
 theorem sInf_image_infDist_compl_holomorphicHull {Ω K : Set ℂ} (hKΩ : K ⊆ Ω) :
     sInf ((fun z ↦ infDist z Ωᶜ) '' holomorphicHull Ω K) =
       sInf ((fun z ↦ infDist z Ωᶜ) '' K) := by
   rw [Metric.sInf_image_infDist_eq_toReal_biInf, Metric.sInf_image_infDist_eq_toReal_biInf,
     biInf_holomorphicHull_edist_compl hKΩ]
 
-/-- For `K ⊆ Ω`, `holomorphicHull Ω K` and `K` have the same ordinary distance to `frontier Ω`. -/
+/-- For $`K \subseteq \Omega`, {lean}`holomorphicHull Ω K` and {lean}`K` have the same ordinary
+distance to {lean}`frontier Ω`. -/
 theorem sInf_image_infDist_frontier_holomorphicHull {Ω K : Set ℂ} (hKΩ : K ⊆ Ω) :
     sInf ((fun z ↦ infDist z (frontier Ω)) '' holomorphicHull Ω K) =
       sInf ((fun z ↦ infDist z (frontier Ω)) '' K) := by
   rw [Metric.sInf_image_infDist_eq_toReal_biInf, Metric.sInf_image_infDist_eq_toReal_biInf,
     biInf_holomorphicHull_edist_frontier hKΩ]
 
-/-- The `Ω`-holomorphic hull of any set is relatively closed in `Ω`. -/
+/-- The {lean}`Ω`-holomorphic hull of any set is relatively closed in {lean}`Ω`. -/
 theorem closure_holomorphicHull_inter_eq (Ω K : Set ℂ) :
     closure (holomorphicHull Ω K) ∩ Ω = holomorphicHull Ω K := by
   refine Subset.antisymm (fun z ⟨hzcl, hzΩ⟩ ↦ mem_holomorphicHull_iff.mpr
@@ -392,7 +422,7 @@ theorem closure_holomorphicHull_inter_eq (Ω K : Set ℂ) :
   exact le_of_tendsto hcont
     (eventually_nhdsWithin_of_forall fun _ hw ↦ norm_le_of_mem_holomorphicHull hw hf hB)
 
-/-- If `K` is bounded, then `holomorphicHull Ω K` is bounded. -/
+/-- If {lean}`K` is bounded, then {lean}`holomorphicHull Ω K` is bounded. -/
 theorem _root_.Bornology.IsBounded.holomorphicHull {Ω K : Set ℂ} (hK : IsBounded K) :
     IsBounded (TauCeti.holomorphicHull Ω K) := by
   obtain ⟨R, hR⟩ := hK.subset_closedBall 0
@@ -401,7 +431,7 @@ theorem _root_.Bornology.IsBounded.holomorphicHull {Ω K : Set ℂ} (hK : IsBoun
   exact norm_le_of_mem_holomorphicHull hz differentiableOn_id (B := R) fun w hw ↦
     mem_closedBall_zero_iff.mp (hR hw)
 
-/-- If `closure K ⊆ Ω`, then `holomorphicHull Ω K` is closed in `ℂ`. -/
+/-- If {lean}`closure K ⊆ Ω`, then {lean}`holomorphicHull Ω K` is closed in $`\mathbb{C}`. -/
 theorem isClosed_holomorphicHull_of_closure_subset {Ω K : Set ℂ} (hKΩ : closure K ⊆ Ω) :
     IsClosed (holomorphicHull Ω K) := by
   -- Relative closedness handles adherence inside `Ω`, while distance preservation keeps the hull
@@ -416,28 +446,32 @@ theorem isClosed_holomorphicHull_of_closure_subset {Ω K : Set ℂ} (hKΩ : clos
   obtain ⟨w, hw, hwz⟩ := infEDist_lt_iff.mp h0
   exact hwz.not_ge ((infEDist_le_edist_of_mem_holomorphicHull hw hzΩ).trans_eq (edist_comm w z))
 
-/-- The entire holomorphic hull `holomorphicHull univ K` of any set `K ⊆ ℂ` is closed. -/
+/-- The entire holomorphic hull {lean}`holomorphicHull univ K` of any set $`K \subseteq \mathbb{C}`
+is closed. -/
 theorem isClosed_holomorphicHull_univ (K : Set ℂ) : IsClosed (holomorphicHull univ K) :=
   isClosed_holomorphicHull_of_closure_subset (subset_univ _)
 
-/-- If `K ⊆ Ω` is closed in `ℂ`, then `holomorphicHull Ω K` is closed in `ℂ`. -/
+/-- If $`K \subseteq \Omega` is closed in $`\mathbb{C}`, then {lean}`holomorphicHull Ω K` is closed
+in $`\mathbb{C}`. -/
 theorem _root_.IsClosed.holomorphicHull {Ω K : Set ℂ} (hK : IsClosed K) (hKΩ : K ⊆ Ω) :
     IsClosed (TauCeti.holomorphicHull Ω K) :=
   isClosed_holomorphicHull_of_closure_subset (hK.closure_eq.symm ▸ hKΩ)
 
-/-- If `K` is bounded and `closure K ⊆ Ω`, then `holomorphicHull Ω K` is compact. -/
+/-- If {lean}`K` is bounded and {lean}`closure K ⊆ Ω`, then {lean}`holomorphicHull Ω K` is compact.
+-/
 theorem _root_.Bornology.IsBounded.isCompact_holomorphicHull_of_closure_subset {Ω K : Set ℂ}
     (hK : IsBounded K) (hKΩ : closure K ⊆ Ω) :
     IsCompact (TauCeti.holomorphicHull Ω K) :=
   Metric.isCompact_iff_isClosed_bounded.mpr
     ⟨isClosed_holomorphicHull_of_closure_subset hKΩ, hK.holomorphicHull⟩
 
-/-- If `K ⊆ ℂ` is bounded, then its entire holomorphic hull `holomorphicHull univ K` is compact. -/
+/-- If $`K \subseteq \mathbb{C}` is bounded, then its entire holomorphic hull
+{lean}`holomorphicHull univ K` is compact. -/
 theorem _root_.Bornology.IsBounded.isCompact_holomorphicHull_univ {K : Set ℂ} (hK : IsBounded K) :
     IsCompact (TauCeti.holomorphicHull univ K) :=
   hK.isCompact_holomorphicHull_of_closure_subset (subset_univ _)
 
-/-- If `K ⊆ Ω` is compact, then `holomorphicHull Ω K` is compact. -/
+/-- If $`K \subseteq \Omega` is compact, then {lean}`holomorphicHull Ω K` is compact. -/
 theorem _root_.IsCompact.holomorphicHull {Ω K : Set ℂ} (hK : IsCompact K) (hKΩ : K ⊆ Ω) :
     IsCompact (TauCeti.holomorphicHull Ω K) :=
   hK.isBounded.isCompact_holomorphicHull_of_closure_subset (hK.isClosed.closure_eq.symm ▸ hKΩ)
@@ -450,8 +484,9 @@ namespace IsOpen
 
 open TauCeti
 
-/-- **Maximum-principle inclusion.** In an open plane set `Ω`, if the connected component `C` of
-`z` in `Ω \ K` has compact closure contained in `Ω`, then `closure C` lies in `holomorphicHull Ω K`.
+/-- *Maximum-principle inclusion.* In an open plane set {lean}`Ω`, if the connected component $`C`
+of {lean}`z` in {lean}`Ω \ K` has compact closure contained in {lean}`Ω`, then
+$`\operatorname{closure}(C)` lies in {lean}`holomorphicHull Ω K`.
 -/
 theorem closure_connectedComponentIn_sdiff_subset_holomorphicHull {Ω K : Set ℂ}
     (hΩ : IsOpen Ω) {z : ℂ} (hcpt : IsCompact (closure (connectedComponentIn (Ω \ K) z)))
@@ -469,16 +504,17 @@ theorem closure_connectedComponentIn_sdiff_subset_holomorphicHull {Ω K : Set �
         hcl hζ.1⟩
   exact norm_le_of_mem_holomorphicHull hζH hf hB
 
-/-- In an open plane set `Ω`, every connected component of `Ω \ K` whose closure is compact and
-contained in `Ω` lies in `holomorphicHull Ω K`. -/
+/-- In an open plane set {lean}`Ω`, every connected component of {lean}`Ω \ K` whose closure is
+compact and contained in {lean}`Ω` lies in {lean}`holomorphicHull Ω K`. -/
 theorem connectedComponentIn_sdiff_subset_holomorphicHull {Ω K : Set ℂ}
     (hΩ : IsOpen Ω) {z : ℂ} (hcpt : IsCompact (closure (connectedComponentIn (Ω \ K) z)))
     (hcl : closure (connectedComponentIn (Ω \ K) z) ⊆ Ω) :
     connectedComponentIn (Ω \ K) z ⊆ holomorphicHull Ω K :=
   subset_closure.trans (hΩ.closure_connectedComponentIn_sdiff_subset_holomorphicHull hcpt hcl)
 
-/-- For `K ⊆ Ω` with `Ω` open, the fill-in of `K` in `Ω` (`K` together with all relatively compact
-connected components of `Ω \ K` in `Ω`) lies inside `holomorphicHull Ω K`. -/
+/-- For $`K \subseteq \Omega` with {lean}`Ω` open, the fill-in of {lean}`K` in {lean}`Ω` ({lean}`K`
+together with all relatively compact connected components of {lean}`Ω \ K` in {lean}`Ω`) lies inside
+{lean}`holomorphicHull Ω K`. -/
 theorem fillIn_subset_holomorphicHull {Ω K : Set ℂ} (hΩ : IsOpen Ω) (hKΩ : K ⊆ Ω) :
     fillIn Ω K ⊆ holomorphicHull Ω K := fun z hz ↦ by
   rcases mem_fillIn_iff.mp hz with hzK | ⟨hz, hcpt, hcl⟩
@@ -486,7 +522,7 @@ theorem fillIn_subset_holomorphicHull {Ω K : Set ℂ} (hΩ : IsOpen Ω) (hKΩ :
   · exact hΩ.connectedComponentIn_sdiff_subset_holomorphicHull hcpt hcl
       (mem_connectedComponentIn hz)
 
-/-- The `Ω`-holomorphic hull of any set is filled in an open set `Ω`. -/
+/-- The {lean}`Ω`-holomorphic hull of any set is filled in an open set {lean}`Ω`. -/
 theorem isFilledIn_holomorphicHull {Ω : Set ℂ} (hΩ : IsOpen Ω) (K : Set ℂ) :
     IsFilledIn (holomorphicHull Ω K) Ω := by
   rw [isFilledIn_iff]
@@ -500,10 +536,11 @@ end IsOpen
 
 namespace TauCeti
 
-/-! ### Comparison with polynomial hulls on `ℂ` -/
+/-! ### Comparison with polynomial hulls on $`\mathbb{C}` -/
 
-/-- For any index type `ι` and any `K ⊆ ℂ`, `holomorphicHull univ K` lies in the preimage of
-`TauCeti.polynomialHull (Function.const ι '' K)` under `Function.const ι`. -/
+/-- For any index type {lean}`ι` and any $`K \subseteq \mathbb{C}`, {lean}`holomorphicHull univ K`
+lies in the preimage of {lean}`TauCeti.polynomialHull (Function.const ι '' K)` under
+{lean}`Function.const ι`. -/
 theorem holomorphicHull_univ_subset_preimage_polynomialHull (ι : Type*) (K : Set ℂ) :
     holomorphicHull univ K ⊆ Function.const ι ⁻¹' polynomialHull (Function.const ι '' K) := by
   intro z hz
@@ -514,11 +551,12 @@ theorem holomorphicHull_univ_subset_preimage_polynomialHull (ι : Type*) (K : Se
   refine norm_le_of_mem_holomorphicHull hz q.differentiable.differentiableOn fun w hw ↦ ?_
   simpa only [q, MvPolynomial.eval_aeval_const_X] using hc _ (mem_image_of_mem _ hw)
 
-/-- **Holomorphic hull on `ℂ` equals the polynomial hull.** For any nonempty index type `ι` (in
-particular `ι = Fin 1`, where `Function.const (Fin 1)` is
-`⇑(ContinuousLinearEquiv.funUnique (Fin 1) ℂ ℂ).symm`) and any bounded set `K ⊆ ℂ`, the entire
-holomorphic hull `holomorphicHull univ K` equals the preimage of
-`TauCeti.polynomialHull (Function.const ι '' K)` under `Function.const ι`. -/
+/-- *Holomorphic hull on $`\mathbb{C}` equals the polynomial hull.* For any nonempty index type
+{lean}`ι` (in particular {forward_lean}`ι = Fin 1`, where {lean}`Function.const (Fin 1)` is
+{lean}`⇑(ContinuousLinearEquiv.funUnique (Fin 1) ℂ ℂ).symm`) and any bounded set
+$`K \subseteq \mathbb{C}`, the entire holomorphic hull {lean}`holomorphicHull univ K` equals the
+preimage of {lean}`TauCeti.polynomialHull (Function.const ι '' K)` under {lean}`Function.const ι`.
+-/
 theorem _root_.Bornology.IsBounded.holomorphicHull_univ_eq_preimage_polynomialHull {ι : Type*}
     [Nonempty ι] {K : Set ℂ} (hK : IsBounded K) :
     TauCeti.holomorphicHull univ K =
@@ -567,8 +605,9 @@ theorem _root_.Bornology.IsBounded.holomorphicHull_univ_eq_preimage_polynomialHu
     simpa only [add_sub_cancel] using norm_add_le (p.partialSum n z) (g z - p.partialSum n z)
   linarith [hε_def]
 
-/-- For any nonempty index type `ι` and any bounded `K ⊆ ℂ`, `K` equals its entire holomorphic hull
-`holomorphicHull univ K` if and only if `Function.const ι '' K` is polynomially convex. -/
+/-- For any nonempty index type {lean}`ι` and any bounded $`K \subseteq \mathbb{C}`, {lean}`K`
+equals its entire holomorphic hull {lean}`holomorphicHull univ K` if and only if
+{lean}`Function.const ι '' K` is polynomially convex. -/
 theorem _root_.Bornology.IsBounded.holomorphicHull_univ_eq_self_iff_isPolynomiallyConvex
     {ι : Type*} [Nonempty ι] {K : Set ℂ} (hK : IsBounded K) :
     TauCeti.holomorphicHull univ K = K ↔ IsPolynomiallyConvex (Function.const ι '' K) := by

@@ -10,12 +10,15 @@ public import TauCeti.Analysis.Complex.RiemannSurface.FunctionField.Comap
 public import TauCeti.Analysis.Complex.RiemannSurface.Divisor.Basic
 public import TauCeti.Analysis.Complex.RiemannSurface.RationalFunction
 import TauCeti.AlgebraicGeometry.WeilDivisor.Degree.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degree of principal divisors on compact Riemann surfaces
 
 The divisor of a pulled-back meromorphic function is the pullback of its divisor.
-In particular, a nonconstant meromorphic function pulls the divisor `[0] - [∞]` of the
+In particular, a nonconstant meromorphic function pulls the divisor $`[0] - [\infty]` of the
 sphere coordinate back to its own principal divisor. The fibre-degree theorem then
 shows that every principal divisor has degree zero: zeros and poles have the same
 total multiplicity. Nonzero constants have zero divisor as well.
@@ -25,25 +28,26 @@ well-definedness input for taking degrees of canonical divisor classes and for
 Riemann–Roch on compact Riemann surfaces. No existence theorem for nonconstant
 meromorphic functions is needed.
 
-The same pullback computation bounds the degree of a finite holomorphic map `F : X → ℙ¹` by its
-poles. At a pole the affine part of `F` has order minus the local multiplicity, so if this order
-is at least `-D` everywhere, for an effective divisor `D`, then the fibre of `∞` counted with
-multiplicity is bounded by `D` and `deg F ≤ deg D`. For `D = n[p]`,
-`TauCeti.RiemannSurface.FiniteHolomorphicMap.singlePole_of_neg_le_meromorphicOrderAt`
-uses this pullback-divisor bound to identify the entire fibre over infinity as `{p}` and the
-order there as minus the degree.
+The same pullback computation bounds the degree of a finite holomorphic map
+$`F : X \to \mathbb{P}^1` by its poles. At a pole the affine part of $`F` has order minus the local
+multiplicity, so if this order is at least $`-D` everywhere, for an effective divisor $`D`, then the
+fibre of $`\infty` counted with multiplicity is bounded by $`D` and $`\deg F \le \deg D`. For
+$`D = n[p]`,
+{forward}`TauCeti.RiemannSurface.FiniteHolomorphicMap.singlePole_of_neg_le_meromorphicOrderAt` uses
+this pullback-divisor bound to identify the entire fibre over infinity as $`\{p\}` and the order
+there as minus the degree.
 
-Since a nonconstant meromorphic function `f` is the pullback of the sphere coordinate along itself,
-its local multiplicities are orders: at a point where `f` takes a finite value `c` the order of
-`f - c` is the local multiplicity of `f`
-(`TauCeti.RiemannSurface.MeromorphicFunction.order_sub_algebraMap_eq_localMultiplicity`), and at a
-pole the order of `f` is minus the local multiplicity
-(`TauCeti.RiemannSurface.MeromorphicFunction.order_eq_neg_localMultiplicity`).
+Since a nonconstant meromorphic function $`f` is the pullback of the sphere coordinate along itself,
+its local multiplicities are orders: at a point where $`f` takes a finite value $`c` the order of
+$`f - c` is the local multiplicity of $`f`
+({forward}`TauCeti.RiemannSurface.MeromorphicFunction.order_sub_algebraMap_eq_localMultiplicity`),
+and at a pole the order of $`f` is minus the local multiplicity
+({forward}`TauCeti.RiemannSurface.MeromorphicFunction.order_eq_neg_localMultiplicity`).
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, §§16–17 (principal divisors and degree).
-* Rick Miranda, *Algebraic Curves and Riemann Surfaces*, Chapter II §4 (degree and
+* Otto Forster, _Lectures on Riemann Surfaces_, §§16–17 (principal divisors and degree).
+* Rick Miranda, _Algebraic Curves and Riemann Surfaces_, Chapter II §4 (degree and
   multiplicities of meromorphic functions).
 -/
 
@@ -75,7 +79,7 @@ theorem order_coordinate_infty : order (∞ : OnePoint ℂ) coordinate = -1 := b
   simpa only [Pi.inv_def, id_eq, _root_.meromorphicOrderAt_id] using
     (_root_.meromorphicOrderAt_inv (f := (id : ℂ → ℂ)) (x := 0))
 
-/-- The function `z - c` on the sphere has a simple zero at `c`. -/
+/-- The function $`z - c` on the sphere has a simple zero at {lean}`c`. -/
 @[simp]
 theorem order_coordinate_sub_algebraMap (c : ℂ) :
     order (c : OnePoint ℂ)
@@ -101,8 +105,9 @@ theorem comap_coordinate (hne : ∃ x₁ x₂, f x₁ ≠ f x₂) :
     comap f f.mdifferentiable hne coordinate = f :=
   ext fun _ ↦ by rw [comap_apply, coordinate_apply]
 
-/-- **The local multiplicity at a finite value.** At a point `x` where a nonconstant meromorphic
-function `f` takes the finite value `c`, the order of `f - c` is the local multiplicity of `f`. -/
+/-- *The local multiplicity at a finite value.* At a point {lean}`x` where a nonconstant meromorphic
+function {lean}`f` takes the finite value {lean}`c`, the order of $`f - c` is the local multiplicity
+of {lean}`f`. -/
 theorem order_sub_algebraMap_eq_localMultiplicity (hne : ∃ x₁ x₂, f x₁ ≠ f x₂) {c : ℂ}
     (hx : f x = c) :
     order x (f - algebraMap ℂ (MeromorphicFunction X) c) = localMultiplicity f x := by
@@ -111,10 +116,11 @@ theorem order_sub_algebraMap_eq_localMultiplicity (hne : ∃ x₁ x₂, f x₁ �
   rwa [map_sub, comap_coordinate, AlgHom.commutes, ← order_apply, ← order_apply, hx,
     order_coordinate_sub_algebraMap, one_mul] at h
 
-/-- **The local multiplicity at a pole.** At a pole `x` of a nonconstant meromorphic function `f`,
-the order of `f` is minus the local multiplicity of `f`. This is the meromorphic-function form of
-`FiniteHolomorphicMap.meromorphicOrderAt_affineChart_comp_of_eq_infty`, without the assumption that
-the fibres of `f` are finite. -/
+/-- *The local multiplicity at a pole.* At a pole {lean}`x` of a nonconstant meromorphic function
+{lean}`f`, the order of {lean}`f` is minus the local multiplicity of {lean}`f`. This is the
+meromorphic-function form of
+{forward}`FiniteHolomorphicMap.meromorphicOrderAt_affineChart_comp_of_eq_infty`, without the
+assumption that the fibres of {lean}`f` are finite. -/
 theorem order_eq_neg_localMultiplicity (hne : ∃ x₁ x₂, f x₁ ≠ f x₂) (hx : f x = ∞) :
     order x f = ((-(localMultiplicity f x : ℤ) : ℤ) : WithTop ℤ) := by
   have h := meromorphicOrderAt_finitePart_comap (⇑f) f.mdifferentiable hne coordinate x
@@ -125,7 +131,7 @@ theorem order_eq_neg_localMultiplicity (hne : ∃ x₁ x₂, f x₁ ≠ f x₂) 
 
 end LocalMultiplicity
 
-/-- The coordinate's principal divisor is `[0] - [∞]`. -/
+/-- The coordinate's principal divisor is $`[0] - [\infty]`. -/
 theorem principalDivisor_coordinate :
     (orderSystem (OnePoint ℂ)).principalDivisor
         (Additive.ofMul (Units.mk0 coordinate coordinate_ne_zero)) =
@@ -227,8 +233,9 @@ open TauCeti.AlgebraicGeometry (WeilDivisor)
 
 variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(ℂ) 1 X]
 
-/-- **Order at a pole.** At a point `x` with `F x = ∞`, the affine part of a finite holomorphic
-map `F : X → ℙ¹` has order `-m`, where `m` is the local multiplicity of `F` at `x`. -/
+/-- *Order at a pole.* At a point {lean}`x` with {lean}`F x = ∞`, the affine part of a finite
+holomorphic map $`F : X \to \mathbb{P}^1` has order $`-m`, where $`m` is the local multiplicity of
+{lean}`F` at {lean}`x`. -/
 theorem meromorphicOrderAt_affineChart_comp_of_eq_infty
     (F : FiniteHolomorphicMap X (OnePoint ℂ)) {x : X} (hx : F x = ∞) :
     meromorphicOrderAt (fun y ↦ affineChart (F y)) x =
@@ -242,9 +249,9 @@ theorem meromorphicOrderAt_affineChart_comp_of_eq_infty
   norm_cast
   exact neg_one_mul _
 
-/-- **Poles bounded by an effective divisor.** If the affine part of a finite holomorphic map
-`F : X → ℙ¹` has order at least `-D` everywhere, for an effective divisor `D`, then the fibre of
-`∞`, counted with multiplicity, is bounded by `D`. -/
+/-- *Poles bounded by an effective divisor.* If the affine part of a finite holomorphic map
+$`F : X \to \mathbb{P}^1` has order at least $`-D` everywhere, for an effective divisor {lean}`D`,
+then the fibre of $`\infty`, counted with multiplicity, is bounded by {lean}`D`. -/
 theorem divisorPullback_ofPoint_infty_le_of_neg_le_meromorphicOrderAt
     {D : WeilDivisor X} (hD : 0 ≤ D) (F : FiniteHolomorphicMap X (OnePoint ℂ))
     (hF : ∀ x, ((-D x : ℤ) : WithTop ℤ) ≤ meromorphicOrderAt (fun y ↦ affineChart (F y)) x) :
@@ -261,9 +268,9 @@ theorem divisorPullback_ofPoint_infty_le_of_neg_le_meromorphicOrderAt
   · rw [WeilDivisor.coeff_ofPoint_of_ne hx, mul_zero]
     exact WeilDivisor.coeff_nonneg hD x
 
-/-- **Degree bound from a pole divisor.** If the affine part of a finite holomorphic map
-`F : X → ℙ¹` on a compact Riemann surface has order at least `-D` everywhere, for an effective
-divisor `D`, then `deg F ≤ deg D`. -/
+/-- *Degree bound from a pole divisor.* If the affine part of a finite holomorphic map
+$`F : X \to \mathbb{P}^1` on a compact Riemann surface has order at least $`-D` everywhere, for an
+effective divisor {lean}`D`, then $`\deg F \le \deg D`. -/
 theorem degree_le_degree_of_neg_le_meromorphicOrderAt [CompactSpace X] [T2Space X]
     {D : WeilDivisor X} (hD : 0 ≤ D) (F : FiniteHolomorphicMap X (OnePoint ℂ))
     (hF : ∀ x, ((-D x : ℤ) : WithTop ℤ) ≤ meromorphicOrderAt (fun y ↦ affineChart (F y)) x) :
@@ -272,8 +279,8 @@ theorem degree_le_degree_of_neg_le_meromorphicOrderAt [CompactSpace X] [T2Space 
   exact WeilDivisor.degree_le_of_le
     (divisorPullback_ofPoint_infty_le_of_neg_le_meromorphicOrderAt hD F hF)
 
-/-- A finite holomorphic map to the sphere whose poles are bounded by `n[p]` has exactly one
-pole, at `p`. Its order there is minus its degree, and its degree is at most `n`. -/
+/-- A finite holomorphic map to the sphere whose poles are bounded by $`n[p]` has exactly one
+pole, at {lean}`p`. Its order there is minus its degree, and its degree is at most {lean}`n`. -/
 theorem singlePole_of_neg_le_meromorphicOrderAt [CompactSpace X] [T2Space X]
     (F : FiniteHolomorphicMap X (OnePoint ℂ)) (p : X) (n : ℕ)
     (hF : ∀ x, ((-WeilDivisor.coeff (n • WeilDivisor.ofPoint p) x : ℤ) : WithTop ℤ) ≤

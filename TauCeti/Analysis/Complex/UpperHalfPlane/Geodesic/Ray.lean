@@ -8,32 +8,40 @@ module
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.FromTo
 public import TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Affine
 import TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Translation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Rays to points of `ℍ ∪ ∂ℍ`
+# Rays to points of $`\mathbb{H} \cup \partial\mathbb{H}`
 
-`UpperHalfPlane.rayToward A p` is the geodesic line leaving `A ∈ ℍ` at parameter `0` towards a
-point `p ≠ A` of `ℍ ∪ ∂ℍ`: `geodesicBetween A B` for `p = B ∈ ℍ`, and for an ideal point `ξ` the
-unique geodesic line with `A` at parameter `0` and forward endpoint `ξ`. For `p = A` it is an
-arbitrary geodesic line through `A`, and the ray interpretation needs `.inl A ≠ p`. The ray
-towards `∞` is the upward vertical `UpperHalfPlane.toPoint A` through `A`, a ray runs from its
-base point to its target, and rays are equivariant under `PSL(2, ℝ)`.
+{forward_lean}`UpperHalfPlane.rayToward A p` is the geodesic line leaving $`A \in \mathbb{H}` at
+parameter $`0` towards a point $`p \ne A` of $`\mathbb{H} \cup \partial\mathbb{H}`:
+{forward_lean (ns := TauCeti.UpperHalfPlane)}`geodesicBetween A B` for $`p = B \in \mathbb{H}`, and
+for an ideal point $`\xi` the unique geodesic line with $`A` at parameter $`0` and forward endpoint
+$`\xi`. For $`p = A` it is an arbitrary geodesic line through $`A`, and the ray interpretation needs
+{forward_lean (ns := TauCeti.UpperHalfPlane)}`(.inl A : UpperHalfPlane ⊕ _) ≠ p`. The ray towards
+$`\infty` is the upward vertical {forward_lean}`UpperHalfPlane.toPoint A` through $`A`, a ray runs
+from its base point to its target, and rays are equivariant under
+$`\operatorname{PSL}(2, \mathbb{R})`.
 
 ## Main declarations
 
-* `UpperHalfPlane.rayToward A p`: the geodesic ray from `A ∈ ℍ` towards `p ∈ ℍ ∪ ∂ℍ`, `p ≠ A`.
-* `UpperHalfPlane.rayToward_inr_infty`, `UpperHalfPlane.isGeodesicFromTo_rayToward`,
-  `TauCeti.UpperHalfPlane.rayToward_smul`: the ray towards `∞` is the upward vertical; a ray runs
-  from its base point to its target; rays are equivariant.
-* `UpperHalfPlane.rayToward_eq_geodesicBetween`: a ray is the geodesic from its base point to its
-  point at parameter `1`.
-* `TauCeti.UpperHalfPlane.rayToward_geodesicLine_inr_smul_infty`: the ray from a point of a
+* {forward_lean}`UpperHalfPlane.rayToward A p`: the geodesic ray from $`A \in \mathbb{H}` towards
+  $`p \in \mathbb{H} \cup \partial\mathbb{H}`, $`p \ne A`.
+* {forward}`UpperHalfPlane.rayToward_inr_infty`,
+  {forward}`UpperHalfPlane.isGeodesicFromTo_rayToward`,
+  {forward}`TauCeti.UpperHalfPlane.rayToward_smul`: the ray towards $`\infty` is the upward
+  vertical; a ray runs from its base point to its target; rays are equivariant.
+* {forward}`UpperHalfPlane.rayToward_eq_geodesicBetween`: a ray is the geodesic from its base point
+  to its point at parameter $`1`.
+* {forward}`TauCeti.UpperHalfPlane.rayToward_geodesicLine_inr_smul_infty`: the ray from a point of a
   geodesic line towards its forward endpoint is that line, reparametrised.
 
 ## Source
 
-Walkden, *Hyperbolic geometry* (MATH32051 lecture notes, Manchester 2019), §7.1 (the unique
-geodesic through two points of `ℍ ∪ ∂ℍ`).
+Walkden, _Hyperbolic geometry_ (MATH32051 lecture notes, Manchester 2019), §7.1 (the unique
+geodesic through two points of $`\mathbb{H} \cup \partial\mathbb{H}`).
 -/
 
 public section
@@ -46,10 +54,11 @@ open scoped MatrixGroups Pointwise OnePoint
 namespace UpperHalfPlane
 
 
-/-- The geodesic line leaving `A` at parameter `0` towards a point `p ≠ A` of `ℍ ∪ ∂ℍ`:
-`geodesicBetween A B` for `p = B ∈ ℍ`, and for an ideal point `ξ` the geodesic line with `A` at
-parameter `0` and forward endpoint `ξ`. For `p = A` it is `geodesicBetween A A`, an arbitrary
-geodesic line through `A`, with no direction towards the target. -/
+/-- The geodesic line leaving {lean}`A` at parameter $`0` towards a point $`p \ne A` of
+$`\mathbb{H} \cup \partial\mathbb{H}`: {forward_lean}`geodesicBetween A B` for
+$`p = B \in \mathbb{H}`, and for an ideal point $`\xi` the geodesic line with {lean}`A` at parameter
+$`0` and forward endpoint $`\xi`. For $`p = A` it is {lean}`geodesicBetween A A`, an arbitrary
+geodesic line through {lean}`A`, with no direction towards the target. -/
 def rayToward (A : ℍ) (p : ℍ ⊕ OnePoint ℝ) : PSL(2, ℝ) :=
   Sum.elim (geodesicBetween A) (fun ξ ↦ (exists_geodesicLine_zero_eq_and_smul_infty_eq A ξ).choose)
     p
@@ -72,7 +81,7 @@ theorem rayToward_inr_smul_infty (A : ℍ) (ξ : OnePoint ℝ) :
     rayToward A (.inr ξ) • (∞ : OnePoint ℝ) = ξ :=
   (exists_geodesicLine_zero_eq_and_smul_infty_eq A ξ).choose_spec.2
 
-/-- The ray from `A` towards `∞` is the upward vertical through `A`. -/
+/-- The ray from {lean}`A` towards $`\infty` is the upward vertical through {lean}`A`. -/
 @[simp]
 theorem rayToward_inr_infty (A : ℍ) : rayToward A (.inr ∞) = toPoint A :=
   eq_of_geodesicLine_zero_eq_of_smul_infty_eq
@@ -97,7 +106,7 @@ theorem mem_image_geodesicLine_rayToward_inr_infty_iff {A z : ℍ} :
     · rw [im_geodesicLine_toPoint, Real.exp_log hratio]
       field_simp
 
-/-- A ray from `A` towards `p ≠ A` runs from `A` to `p`. -/
+/-- A ray from {lean}`A` towards $`p \ne A` runs from {lean}`A` to {lean}`p`. -/
 theorem isGeodesicFromTo_rayToward {A : ℍ} {p : ℍ ⊕ OnePoint ℝ} (hAp : .inl A ≠ p) :
     IsGeodesicFromTo (rayToward A p) (.inl A) p := by
   rcases p with B | ξ
@@ -105,7 +114,7 @@ theorem isGeodesicFromTo_rayToward {A : ℍ} {p : ℍ ⊕ OnePoint ℝ} (hAp : .
   · exact isGeodesicFromTo_inl_inr.2
       ⟨⟨0, geodesicLine_rayToward_zero A _⟩, rayToward_inr_smul_infty A ξ⟩
 
-/-- A ray is the geodesic from its base point to its point at parameter `1`. -/
+/-- A ray is the geodesic from its base point to its point at parameter $`1`. -/
 theorem rayToward_eq_geodesicBetween (A : ℍ) (p : ℍ ⊕ OnePoint ℝ) :
     rayToward A p = geodesicBetween A (geodesicLine (rayToward A p) 1) := by
   have h₀ := geodesicLine_rayToward_zero A p
@@ -130,8 +139,8 @@ theorem rayToward_smul (h : PSL(2, ℝ)) {A : ℍ} {p : ℍ ⊕ OnePoint ℝ} (h
     · rw [geodesicLine_rayToward_zero, ← smul_geodesicLine, geodesicLine_rayToward_zero]
     · rw [rayToward_inr_smul_infty, mul_smul, rayToward_inr_smul_infty]
 
-/-- The ray from the point of a geodesic line at parameter `s` towards its forward endpoint is
-that line, reparametrised to start at `s`. -/
+/-- The ray from the point of a geodesic line at parameter {lean}`s` towards its forward endpoint is
+that line, reparametrised to start at {lean}`s`. -/
 theorem rayToward_geodesicLine_inr_smul_infty (g : PSL(2, ℝ)) (s : ℝ) :
     rayToward (geodesicLine g s) (.inr (g • (∞ : OnePoint ℝ))) =
       g * ↑(Matrix.SpecialLinearGroup.dilation s) :=

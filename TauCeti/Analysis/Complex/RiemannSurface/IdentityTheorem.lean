@@ -9,33 +9,37 @@ import Mathlib.Analysis.Analytic.Uniqueness
 import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Topology.LocallyConstant.Basic
 public import TauCeti.Geometry.Manifold.Complex.Chart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The identity theorem for Riemann surfaces
 
-A holomorphic map `f : X → Y` between Riemann surfaces which is constant near one point of a
-connected `X` is constant: this is the identity theorem for Riemann surfaces. The set of points
-near which `f` is constant is open for any map, and it is closed because the chart representative
-of `f` near a point is analytic on a disc, so that the identity theorem for analytic functions,
-`AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq`, spreads constancy near one point of the disc
-to the whole disc. On a connected `X` the set is therefore empty or everything, and in the second
-case `f` is locally constant, hence constant.
+A holomorphic map $`f : X \to Y` between Riemann surfaces which is constant near one point of a
+connected $`X` is constant: this is the identity theorem for Riemann surfaces. The set of points
+near which $`f` is constant is open for any map, and it is closed because the chart representative
+of $`f` near a point is analytic on a disc, so that the identity theorem for analytic functions,
+{name}`AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq`, spreads constancy near one point of the
+disc to the whole disc. On a connected $`X` the set is therefore empty or everything, and in the
+second case $`f` is locally constant, hence constant.
 
-The contrapositive form `TauCeti.RiemannSurface.not_eventuallyConst_of_ne` turns the hypothesis
-that `f` takes two distinct values into the pointwise nonconstancy `∀ x, ¬ EventuallyConst f (𝓝 x)`
-under which the local fibre count, the open mapping theorem and the degree are stated.
+The contrapositive form {forward}`TauCeti.RiemannSurface.not_eventuallyConst_of_ne` turns the
+hypothesis that $`f` takes two distinct values into the pointwise nonconstancy
+$`\forall x,\ \neg \operatorname{EventuallyConst}(f, \mathcal{N}(x))` under which the local fibre
+count, the open mapping theorem and the degree are stated.
 
 ## Main declarations
 
-* `TauCeti.RiemannSurface.eventually_not_eventuallyConst`: near a point at which a holomorphic map
-  is not constant, it is not constant near any point.
-* `TauCeti.RiemannSurface.apply_eq_of_eventuallyConst`: the identity theorem.
-* `TauCeti.RiemannSurface.not_eventuallyConst_of_ne`: a holomorphic map on a connected Riemann
-  surface taking two distinct values is constant near no point.
+* {forward}`TauCeti.RiemannSurface.eventually_not_eventuallyConst`: near a point at which a
+  holomorphic map is not constant, it is not constant near any point.
+* {forward}`TauCeti.RiemannSurface.apply_eq_of_eventuallyConst`: the identity theorem.
+* {forward}`TauCeti.RiemannSurface.not_eventuallyConst_of_ne`: a holomorphic map on a connected
+  Riemann surface taking two distinct values is constant near no point.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81,
   Springer, 1981, §1, Theorem 1.11.
 -/
 
@@ -50,9 +54,10 @@ namespace TauCeti.RiemannSurface
 variable {X Y : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] [TopologicalSpace Y]
   [ChartedSpace ℂ Y] [IsManifold 𝓘(ℂ) 1 X] [IsManifold 𝓘(ℂ) 1 Y] {f : X → Y}
 
-/-- A map holomorphic near `x` which is not constant near `x` is not constant near any point
-close to `x`: its chart representative is analytic on a disc about the coordinate of `x`, and
-constancy of the representative near one point of the disc would spread to the whole disc. -/
+/-- A map holomorphic near {lean}`x` which is not constant near {lean}`x` is not constant near any
+point close to {lean}`x`: its chart representative is analytic on a disc about the coordinate of
+{lean}`x`, and constancy of the representative near one point of the disc would spread to the whole
+disc. -/
 theorem eventually_not_eventuallyConst {x : X}
     (hf : ∀ᶠ y in 𝓝 x, MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) f y) (hne : ¬ EventuallyConst f (𝓝 x)) :
     ∀ᶠ x' in 𝓝 x, ¬ EventuallyConst f (𝓝 x') := by
@@ -83,7 +88,7 @@ theorem eventually_not_eventuallyConst {x : X}
     hf.self_of_nhds.continuousAt.eventually (c'.open_source.mem_nhds hc'fx)] with y hy hy'
   simp [c.left_inv hy, c'.left_inv hy']
 
-/-- **The identity theorem for Riemann surfaces.** A holomorphic map on a connected Riemann
+/-- *The identity theorem for Riemann surfaces.* A holomorphic map on a connected Riemann
 surface which is constant near one point is constant. -/
 theorem apply_eq_of_eventuallyConst [PreconnectedSpace X] (hf : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) f)
     {x : X} (hx : EventuallyConst f (𝓝 x)) (x' : X) : f x' = f x := by

@@ -11,55 +11,66 @@ public import TauCeti.LinearAlgebra.TotallyReal.Complex
 import TauCeti.Analysis.Complex.UnitDisc.Cokernel
 import TauCeti.Analysis.Complex.UnitDisc.DiagonalBoundary
 import TauCeti.Analysis.Complex.Wirtinger.Holomorphic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The disc with a constant maximal totally real boundary condition
 
-Let `E` be a finite-dimensional complex normed space and `Λ` a real subspace of `E` which is
-maximal totally real, `E = Λ ⊕ i Λ`. This file treats the Cauchy–Riemann operator `∂/∂(conj z)`
-on the closed unit disc for maps `u : ℂ → E` with the constant boundary condition
-`u(∂D) ⊆ Λ`. This is the linearization of the Cauchy–Riemann section at a constant disc `u ≡ x`
-with boundary on a totally real submanifold `L` with `T_x L = Λ`. A Lagrangian subspace of
-`ι → ℂ` is such a `Λ`, by `TauCeti.SymplecticForm.IsLagrangian.isMaximalTotallyReal_of_tames`
-applied to `TauCeti.stdComplexPiSymplecticForm_tames`.
+Let $`E` be a finite-dimensional complex normed space and $`\Lambda` a real subspace of $`E` which
+is maximal totally real, $`E = \Lambda \oplus i \Lambda`. This file treats the Cauchy–Riemann
+operator $`\partial/\partial(\operatorname{conj}(z))` on the closed unit disc for maps
+$`u : \mathbb{C} \to E` with the constant boundary condition $`u(\partial D) \subseteq \Lambda`.
+This is the linearization of the Cauchy–Riemann section at a constant disc $`u \equiv x` with
+boundary on a totally real submanifold $`L` with $`T_x L = \Lambda`. A Lagrangian subspace of
+$`\iota \to \mathbb{C}` is such a $`\Lambda`, by
+{name (scope := "TauCeti.Geometry.Symplectic.Lagrangian.TotallyReal")}`TauCeti.SymplecticForm.IsLagrangian.isMaximalTotallyReal_of_tames`
+applied to
+{name (scope := "TauCeti.Geometry.Symplectic.Complex.CoordinateSpace")}`TauCeti.stdComplexPiSymplecticForm_tames`.
 
-A real basis of `Λ` is a complex basis of `E` (`TauCeti.IsMaximalTotallyReal.complexBasis`), and
-`Λ` consists of the vectors whose coordinates in it are real
-(`TauCeti.IsMaximalTotallyReal.mem_iff_forall_conj_complexBasis_repr`). In these coordinates the
-problem splits into `n = dim_ℂ E` copies of the scalar problem with real boundary values, the
-rotating-line problem of Maslov index `0`. Its solutions are the real constants
-(`TauCeti.mem_unitDiscCauchyRiemannKernelPi_zero_iff`) and it has no cokernel
-(`TauCeti.unitDiscCauchyRiemannRange_eq_top`). Hence:
+A real basis of $`\Lambda` is a complex basis of $`E`
+({name}`TauCeti.IsMaximalTotallyReal.complexBasis`), and $`\Lambda` consists of the vectors whose
+coordinates in it are real
+({name}`TauCeti.IsMaximalTotallyReal.mem_iff_forall_conj_complexBasis_repr`). In these coordinates
+the problem splits into $`n = \dim_{\mathbb{C}} E` copies of the scalar problem with real boundary
+values, the rotating-line problem of Maslov index $`0`. Its solutions are the real constants
+({name}`TauCeti.mem_unitDiscCauchyRiemannKernelPi_zero_iff`) and it has no cokernel
+({name}`TauCeti.unitDiscCauchyRiemannRange_eq_top`). Hence:
 
-* **Kernel.** A map holomorphic on the open disc and continuous on its closure, with boundary
-  values in `Λ`, is constant on the closed disc
-  (`TauCeti.IsMaximalTotallyReal.eqOn_closedBall_const_of_diffContOnCl`). So the kernel
-  `TauCeti.unitDiscTotallyRealKernel Λ` consists of the constant maps with value in `Λ`, and
-  evaluation at the boundary point `1` is a real-linear isomorphism from it onto `Λ`
-  (`TauCeti.IsMaximalTotallyReal.unitDiscTotallyRealKernelEquiv`). Its dimension is
-  `n = n χ(D) + μ` with Maslov index `μ = 0`
-  (`TauCeti.IsMaximalTotallyReal.finrank_unitDiscTotallyRealKernel`).
-* **Surjectivity.** Every `f`, `C²` at every point of the closed disc, is `∂u/∂(conj z)` on the
-  open disc for some `u` continuous on the closed disc with `u(∂D) ⊆ Λ`, and `u 1` can be
-  prescribed in `Λ` (`TauCeti.IsMaximalTotallyReal.exists_conjWirtingerDeriv_eq_and_mem`).
-* **Uniqueness.** Two such solutions with the same `∂/∂(conj z)` and the same value at `1` agree
-  on the closed disc (`TauCeti.IsMaximalTotallyReal.eqOn_closedBall_of_conjWirtingerDeriv_eq`).
+* *Kernel.* A map holomorphic on the open disc and continuous on its closure, with boundary
+  values in $`\Lambda`, is constant on the closed disc
+  ({forward}`TauCeti.IsMaximalTotallyReal.eqOn_closedBall_const_of_diffContOnCl`). So the kernel
+  {forward}`TauCeti.unitDiscTotallyRealKernel` of $`\Lambda` consists of the constant maps with
+  value in $`\Lambda`, and evaluation at the boundary point $`1` is a real-linear isomorphism from
+  it onto $`\Lambda`
+  ({forward}`TauCeti.IsMaximalTotallyReal.unitDiscTotallyRealKernelEquiv`). Its dimension is
+  $`n = n \chi(D) + \mu` with Maslov index $`\mu = 0`
+  ({forward}`TauCeti.IsMaximalTotallyReal.finrank_unitDiscTotallyRealKernel`).
+* *Surjectivity.* Every $`f`, $`C^2` at every point of the closed disc, is
+  $`\partial u/\partial(\operatorname{conj}(z))` on the open disc for some $`u` continuous on the
+  closed disc with $`u(\partial D) \subseteq \Lambda`, and $`u(1)` can be prescribed in $`\Lambda`
+  ({forward}`TauCeti.IsMaximalTotallyReal.exists_conjWirtingerDeriv_eq_and_mem`).
+* *Uniqueness.* Two such solutions with the same $`\partial/\partial(\operatorname{conj}(z))` and
+  the same value at $`1` agree on the closed disc
+  ({forward}`TauCeti.IsMaximalTotallyReal.eqOn_closedBall_of_conjWirtingerDeriv_eq`).
 
-Together, the Cauchy–Riemann operator and evaluation at the boundary mark `1` form a bijection from
-the solutions, restricted to the closed disc, onto the data and `Λ`
-(`TauCeti.IsMaximalTotallyReal.existsUnique_conjWirtingerDeriv_eq_and_mem`).
+Together, the Cauchy–Riemann operator and evaluation at the boundary mark $`1` form a bijection from
+the solutions, restricted to the closed disc, onto the data and $`\Lambda`
+({forward}`TauCeti.IsMaximalTotallyReal.existsUnique_conjWirtingerDeriv_eq_and_mem`).
 
 ## Main definitions
 
-* `TauCeti.unitDiscTotallyRealKernel Λ`: the maps on the closed unit disc that are restrictions of
-  maps holomorphic on the open disc, continuous on its closure, with boundary values in `Λ`.
-* `TauCeti.IsMaximalTotallyReal.unitDiscTotallyRealKernelEquiv`: evaluation at `1`, as a
-  real-linear isomorphism from this kernel onto `Λ`.
+* {forward}`TauCeti.unitDiscTotallyRealKernel` of $`\Lambda`: the maps on the closed unit disc that
+  are restrictions of maps holomorphic on the open disc, continuous on its closure, with boundary
+  values in $`\Lambda`.
+* {forward}`TauCeti.IsMaximalTotallyReal.unitDiscTotallyRealKernelEquiv`: evaluation at $`1`, as a
+  real-linear isomorphism from this kernel onto $`\Lambda`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix C.1 (the Riemann–Roch theorem for the disc) and
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix C.1 (the Riemann–Roch theorem for the disc) and
   Theorem C.4.1 (the rank one problem).
 -/
 
@@ -73,11 +84,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 /-! ### The kernel -/
 
-/-- The kernel of the Cauchy–Riemann operator `∂/∂(conj z)` on the closed unit disc with the
-constant boundary condition `u(∂D) ⊆ Λ`: the maps `g` on the closed unit disc that are
-restrictions of maps `u : ℂ → E` holomorphic on the open disc and continuous on its closure, with
-`u w ∈ Λ` for `‖w‖ = 1`. For maximal totally real `Λ` it consists of the constant maps with value
-in `Λ` (`TauCeti.IsMaximalTotallyReal.mem_unitDiscTotallyRealKernel_iff`). -/
+/-- The kernel of the Cauchy–Riemann operator $`\partial/\partial(\operatorname{conj}(z))` on the
+closed unit disc with the constant boundary condition $`u(\partial D) \subseteq \Lambda`: the maps
+$`g` on the closed unit disc that are restrictions of maps $`u : \mathbb{C} \to E` holomorphic on
+the open disc and continuous on its closure, with $`u w \in \Lambda` for $`\|w\| = 1`. For maximal
+totally real {lean}`Λ` it consists of the constant maps with value in {lean}`Λ`
+({forward}`TauCeti.IsMaximalTotallyReal.mem_unitDiscTotallyRealKernel_iff`). -/
 def unitDiscTotallyRealKernel (Λ : Submodule ℝ E) : Submodule ℝ (closedBall (0 : ℂ) 1 → E) where
   carrier := {g | ∃ u : ℂ → E, DiffContOnCl ℂ u (ball 0 1) ∧
     (∀ w ∈ sphere (0 : ℂ) 1, u w ∈ Λ) ∧ (closedBall 0 1).domRestrict u = g}
@@ -91,18 +103,18 @@ def unitDiscTotallyRealKernel (Λ : Submodule ℝ E) : Submodule ℝ (closedBall
 
 variable {Λ : Submodule ℝ E} {g : closedBall (0 : ℂ) 1 → E}
 
-/-- Membership in `unitDiscTotallyRealKernel Λ`, unfolded. -/
+/-- Membership in {lean}`unitDiscTotallyRealKernel Λ`, unfolded. -/
 theorem mem_unitDiscTotallyRealKernel_iff_exists :
     g ∈ unitDiscTotallyRealKernel Λ ↔ ∃ u : ℂ → E, DiffContOnCl ℂ u (ball 0 1) ∧
       (∀ w ∈ sphere (0 : ℂ) 1, u w ∈ Λ) ∧ (closedBall 0 1).domRestrict u = g :=
   Iff.rfl
 
-/-- The constant maps with value in `Λ` lie in the kernel. -/
+/-- The constant maps with value in {lean}`Λ` lie in the kernel. -/
 theorem const_mem_unitDiscTotallyRealKernel {v : E} (hv : v ∈ Λ) :
     (fun _ => v : closedBall (0 : ℂ) 1 → E) ∈ unitDiscTotallyRealKernel Λ :=
   ⟨fun _ => v, diffContOnCl_const, fun _ _ => hv, rfl⟩
 
-/-- Elements of `unitDiscTotallyRealKernel Λ` agreeing at every point of the closed disc are
+/-- Elements of {lean}`unitDiscTotallyRealKernel Λ` agreeing at every point of the closed disc are
 equal. -/
 @[ext]
 theorem unitDiscTotallyRealKernel.ext {f g : unitDiscTotallyRealKernel Λ}
@@ -115,9 +127,9 @@ variable [FiniteDimensional ℂ E]
   (hΛ : IsMaximalTotallyReal ((LinearMap.lsmul ℂ E Complex.I).restrictScalars ℝ) Λ)
 include hΛ
 
-/-- **The kernel is the constants.** A map holomorphic on the open unit disc and continuous on its
-closure, with boundary values in a maximal totally real subspace `Λ`, is constant on the closed
-disc. -/
+/-- *The kernel is the constants.* A map holomorphic on the open unit disc and continuous on its
+closure, with boundary values in a maximal totally real subspace {lean}`Λ`, is constant on the
+closed disc. -/
 theorem eqOn_closedBall_const_of_diffContOnCl {u : ℂ → E} (hu : DiffContOnCl ℂ u (ball 0 1))
     (hb : ∀ w ∈ sphere (0 : ℂ) 1, u w ∈ Λ) : EqOn u (fun _ => u 1) (closedBall 0 1) := by
   set A := (hΛ.complexBasis (Module.finBasis ℝ Λ)).equivFunL
@@ -136,7 +148,7 @@ theorem eqOn_closedBall_const_of_diffContOnCl {u : ℂ → E} (hu : DiffContOnCl
   exact h₁.trans h₂.symm
 
 /-- The kernel of the Cauchy–Riemann operator with boundary values in a maximal totally real
-subspace `Λ` consists of the constant maps with value in `Λ`. -/
+subspace {lean}`Λ` consists of the constant maps with value in {lean}`Λ`. -/
 theorem mem_unitDiscTotallyRealKernel_iff :
     g ∈ unitDiscTotallyRealKernel Λ ↔ ∃ v ∈ Λ, g = fun _ => v := by
   refine ⟨fun ⟨u, hu, hb, hg⟩ => ⟨u 1, hb 1 (by simp), ?_⟩, fun ⟨v, hv, hg⟩ => ?_⟩
@@ -145,9 +157,9 @@ theorem mem_unitDiscTotallyRealKernel_iff :
   · rw [hg]
     exact const_mem_unitDiscTotallyRealKernel hv
 
-/-- **Evaluation at the boundary mark.** For a maximal totally real subspace `Λ`, evaluation at
-the boundary point `1` is a real-linear isomorphism from the kernel of the Cauchy–Riemann operator
-with boundary values in `Λ` onto `Λ`; its inverse sends `v` to the constant map. -/
+/-- *Evaluation at the boundary mark.* For a maximal totally real subspace {lean}`Λ`, evaluation at
+the boundary point $`1` is a real-linear isomorphism from the kernel of the Cauchy–Riemann operator
+with boundary values in {lean}`Λ` onto {lean}`Λ`; its inverse sends $`v` to the constant map. -/
 noncomputable def unitDiscTotallyRealKernelEquiv : unitDiscTotallyRealKernel Λ ≃ₗ[ℝ] Λ where
   toFun g := ⟨(g : closedBall (0 : ℂ) 1 → E) ⟨1, by simp⟩, by
     obtain ⟨v, hv, hg⟩ := hΛ.mem_unitDiscTotallyRealKernel_iff.1 g.property
@@ -179,18 +191,19 @@ theorem finiteDimensional_unitDiscTotallyRealKernel :
   hΛ.unitDiscTotallyRealKernelEquiv.symm.finiteDimensional
 
 /-- The kernel of the Cauchy–Riemann operator with boundary values in a maximal totally real
-subspace has real dimension `n = dim_ℂ E`, the index `n χ(D) + μ` for the Maslov index `μ = 0` of
-a constant boundary condition. -/
+subspace has real dimension $`n = \dim_{\mathbb{C}} E`, the index $`n \chi(D) + \mu` for the Maslov
+index $`\mu = 0` of a constant boundary condition. -/
 theorem finrank_unitDiscTotallyRealKernel :
     finrank ℝ (unitDiscTotallyRealKernel Λ) = finrank ℂ E :=
   hΛ.unitDiscTotallyRealKernelEquiv.finrank_eq.trans hΛ.finrank_eq_finrank_complex
 
 /-! ### Surjectivity and uniqueness -/
 
-/-- **Surjectivity.** For a maximal totally real subspace `Λ`, a function `f`, `C²` at every point
-of the closed unit disc, and `v ∈ Λ`, there is `u`, continuous on the closed disc and real
-differentiable on the open disc, with `∂u/∂(conj z) = f` on the open disc, boundary values in `Λ`
-and `u 1 = v`. -/
+/-- *Surjectivity.* For a maximal totally real subspace {lean}`Λ`, a function {lean}`f`, $`C^2` at
+every point of the closed unit disc, and $`v \in \Lambda`, there is $`u`, continuous on the closed
+disc and real differentiable on the open disc, with
+$`\partial u/\partial(\operatorname{conj}(z)) = f` on the open disc, boundary values in {lean}`Λ`
+and $`u(1) = v`. -/
 theorem exists_conjWirtingerDeriv_eq_and_mem {f : ℂ → E}
     (hf : ∀ z ∈ closedBall (0 : ℂ) 1, ContDiffAt ℝ 2 f z) {v : E} (hv : v ∈ Λ) :
     ∃ u : ℂ → E, ContinuousOn u (closedBall 0 1) ∧ DifferentiableOn ℝ u (ball 0 1) ∧
@@ -235,9 +248,10 @@ theorem exists_conjWirtingerDeriv_eq_and_mem {f : ℂ → E}
   · exact Λ.add_mem (hmem w hw) (Λ.sub_mem hv (hmem 1 (by simp)))
   · simp
 
-/-- **Uniqueness.** For a maximal totally real subspace `Λ`, two functions continuous on the
-closed unit disc and real differentiable on the open disc, with boundary values in `Λ`, the same
-`∂/∂(conj z)` on the open disc and the same value at `1`, agree on the closed disc. -/
+/-- *Uniqueness.* For a maximal totally real subspace {lean}`Λ`, two functions continuous on the
+closed unit disc and real differentiable on the open disc, with boundary values in {lean}`Λ`, the
+same $`\partial/\partial(\operatorname{conj}(z))` on the open disc and the same value at $`1`, agree
+on the closed disc. -/
 theorem eqOn_closedBall_of_conjWirtingerDeriv_eq {u₁ u₂ : ℂ → E}
     (hc₁ : ContinuousOn u₁ (closedBall 0 1)) (hc₂ : ContinuousOn u₂ (closedBall 0 1))
     (hd₁ : DifferentiableOn ℝ u₁ (ball 0 1)) (hd₂ : DifferentiableOn ℝ u₂ (ball 0 1))
@@ -251,11 +265,12 @@ theorem eqOn_closedBall_of_conjWirtingerDeriv_eq {u₁ u₂ : ℂ → E}
     (fun w hw => Λ.sub_mem (hb₁ w hw) (hb₂ w hw)) hz
   simpa [h₁, sub_eq_zero] using h
 
-/-- **The Cauchy–Riemann operator and evaluation at the boundary mark form a bijection.** For a
-maximal totally real subspace `Λ`, a function `f`, `C²` at every point of the closed unit disc,
-and `v ∈ Λ`, there is exactly one map `g` on the closed disc which is the restriction of a
-function `u`, continuous on the closed disc and real differentiable on the open disc, with
-`∂u/∂(conj z) = f` on the open disc, boundary values in `Λ` and `u 1 = v`. -/
+/-- *The Cauchy–Riemann operator and evaluation at the boundary mark form a bijection.* For a
+maximal totally real subspace {lean}`Λ`, a function {lean}`f`, $`C^2` at every point of the closed
+unit disc, and $`v \in \Lambda`, there is exactly one map $`g` on the closed disc which is the
+restriction of a function $`u`, continuous on the closed disc and real differentiable on the open
+disc, with $`\partial u/\partial(\operatorname{conj}(z)) = f` on the open disc, boundary values in
+{lean}`Λ` and $`u(1) = v`. -/
 theorem existsUnique_conjWirtingerDeriv_eq_and_mem {f : ℂ → E}
     (hf : ∀ z ∈ closedBall (0 : ℂ) 1, ContDiffAt ℝ 2 f z) {v : E} (hv : v ∈ Λ) :
     ∃! g : closedBall (0 : ℂ) 1 → E, ∃ u : ℂ → E, ContinuousOn u (closedBall 0 1) ∧

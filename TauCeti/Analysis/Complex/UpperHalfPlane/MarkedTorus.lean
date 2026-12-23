@@ -8,27 +8,32 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Torus.Complex
 public import TauCeti.AlgebraicTopology.Singular.Torus.PeriodLoop
 public import TauCeti.Analysis.Complex.UpperHalfPlane.PeriodPair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex tori with ordered periods
 
-For `τ : ℍ`, the quotient of `ℂ` by `ℤ + τ ℤ` has an ordered marking in first singular homology
-given by the projected segments from zero to `1` and to `τ`. A biholomorphism between such
-tori lifts to an affine map of the plane. Its induced action on periods is multiplication by
-the affine multiplier, so preservation of the first class forces this multiplier to be one.
+For $`\tau : \mathbb{H}`, the quotient of $`\mathbb{C}` by $`\mathbb{Z} + \tau \mathbb{Z}` has an
+ordered marking in first singular homology given by the projected segments from zero to $`1` and to
+$`\tau`. A biholomorphism between such tori lifts to an affine map of the plane. Its induced action
+on periods is multiplication by the affine multiplier, so preservation of the first class forces
+this multiplier to be one.
 
 ## Main declarations
 
-* `UpperHalfPlane.ComplexTorus`: the quotient by `ℤ + τ ℤ`.
-* `UpperHalfPlane.torusPeriod`, `UpperHalfPlane.torusPeriodClass`: the ordered period basis and
-  the first homology classes of its loops.
-* `UpperHalfPlane.exists_biholomorph_preserving_torusPeriodClass_iff`: ordered marking rigidity.
-* `UpperHalfPlane.not_exists_biholomorph_shear_torusPeriodClass`: nonzero shears of the marking
-  cannot be realized by biholomorphic automorphisms.
+* {forward}`UpperHalfPlane.ComplexTorus`: the quotient by $`\mathbb{Z} + \tau \mathbb{Z}`.
+* {forward}`UpperHalfPlane.torusPeriod`, {forward}`UpperHalfPlane.torusPeriodClass`: the ordered
+  period basis and the first homology classes of its loops.
+* {forward}`UpperHalfPlane.exists_biholomorph_preserving_torusPeriodClass_iff`: ordered marking
+  rigidity.
+* {forward}`UpperHalfPlane.not_exists_biholomorph_shear_torusPeriodClass`: nonzero shears of the
+  marking cannot be realized by biholomorphic automorphisms.
 
 ## References
 
-* Y. Imayoshi and M. Taniguchi, *An Introduction to Teichmüller Spaces*, §1.2.
+* Y. Imayoshi and M. Taniguchi, _An Introduction to Teichmüller Spaces_, §1.2.
 * [Ordered marked tori in Lean Low-Dimensional Topology][normalized-ordered-marked-torus].
 
 [normalized-ordered-marked-torus]: https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/Geometry/Surfaces/Euclidean/NormalizedOrderedMarkedTorus.lean
@@ -43,11 +48,11 @@ open scoped Manifold ContDiff
 
 namespace UpperHalfPlane
 
-/-- The complex torus `ℂ / (ℤ + τ ℤ)`. -/
+/-- The complex torus $`\mathbb{C} / (\mathbb{Z} + \tau \mathbb{Z})`. -/
 abbrev ComplexTorus (τ : ℍ) : Type :=
   AddAction.orbitRel.Quotient τ.periodPair.lattice ℂ
 
-/-- The integer lattice basis in marking order, first `1` and then `τ`. -/
+/-- The integer lattice basis in marking order, first $`1` and then {lean}`τ`. -/
 def torusPeriod (τ : ℍ) : Module.Basis (Fin 2) ℤ τ.periodPair.lattice :=
   τ.periodPair.latticeBasis.reindex (Equiv.swap 0 1)
 
@@ -56,21 +61,21 @@ def torusPeriod (τ : ℍ) : Module.Basis (Fin 2) ℤ τ.periodPair.lattice :=
 theorem coe_torusPeriod (τ : ℍ) (i : Fin 2) : (τ.torusPeriod i : ℂ) = ![1, (τ : ℂ)] i := by
   fin_cases i <;> simp [torusPeriod, Module.Basis.reindex_apply]
 
-/-- The first homology class of the period loop at index `i`, with `1` at index zero and
-`τ` at index one. -/
+/-- The first homology class of the period loop at index {lean}`i`, with $`1` at index zero and
+{lean}`τ` at index one. -/
 def torusPeriodClass (τ : ℍ) (i : Fin 2) :
     ((singularChains ℤ).obj (TopCat.of τ.ComplexTorus)).homology 1 :=
   τ.periodPair.lattice.toAddSubgroup.orbitRelQuotientFirstHomologyEquiv.symm (τ.torusPeriod i)
 
-/-- The marking class is represented by the projected segment from `b` to `b + τ.torusPeriod i`
-for every choice of the lift `b` of the base point. -/
+/-- The marking class is represented by the projected segment from {lean}`b` to
+{lean}`b + τ.torusPeriod i` for every choice of the lift {lean}`b` of the base point. -/
 theorem torusPeriodClass_eq_loopClass (τ : ℍ) (i : Fin 2) (b : ℂ) :
     τ.torusPeriodClass i = H₁AddEquivHomology ℤ _
       (loopClass ℤ
         (τ.periodPair.lattice.toAddSubgroup.orbitRelQuotientPeriodLoop b (τ.torusPeriod i))) :=
   τ.periodPair.lattice.toAddSubgroup.orbitRelQuotientFirstHomologyEquiv_symm_apply_eq_loopClass b _
 
-/-- The period displacement of the marked first homology class at index `i`. -/
+/-- The period displacement of the marked first homology class at index {lean}`i`. -/
 @[simp]
 theorem orbitRelQuotientFirstHomologyEquiv_torusPeriodClass (τ : ℍ) (i : Fin 2) :
     (τ.periodPair.lattice.toAddSubgroup.orbitRelQuotientFirstHomologyEquiv
@@ -78,7 +83,7 @@ theorem orbitRelQuotientFirstHomologyEquiv_torusPeriodClass (τ : ℍ) (i : Fin 
   simp [torusPeriodClass]
 
 /-- A biholomorphism preserving the first marked class preserves the displacement of every
-homology class, viewed in `ℂ` via the two lattice equivalences. -/
+homology class, viewed in $`\mathbb{C}` via the two lattice equivalences. -/
 private theorem firstHomology_displacement_eq {τ σ : ℍ}
     (φ : τ.ComplexTorus ≃ₘ^1⟮𝓘(ℂ), 𝓘(ℂ)⟯ σ.ComplexTorus)
     (hfirst : ContinuousMap.singularHomologyMap ℤ 1 φ.toHomeomorph.toContinuousMap

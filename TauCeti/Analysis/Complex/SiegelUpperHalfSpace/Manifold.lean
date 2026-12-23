@@ -13,38 +13,45 @@ public import TauCeti.LinearAlgebra.Matrix.UpperEntries
 import TauCeti.Analysis.Calculus.ContDiff.Matrix
 import TauCeti.Analysis.Complex.SiegelUpperHalfSpace.Topology
 import TauCeti.Analysis.Matrix.PosDef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Siegel upper half space as a complex manifold
 
-The Siegel upper half space `H_g` (`TauCeti.SiegelUpperHalfSpace`) is an open subset of the
-complex vector space of symmetric `g × g` matrices. A symmetric matrix is determined by its
-entries on and above the diagonal, so `H_g` embeds as an open subset of the coordinate space
-`ℂ^{g(g+1)/2}` (`TauCeti.SiegelUpperHalfSpace.Coordinates`, indexed by
-`TauCeti.upperTriangle`) by `Ω ↦ (Ω i j)_{i ≤ j}` (`Matrix.upperEntries`). The inverse on the
-image fills in the lower triangle by symmetry (`Matrix.ofUpperEntries`).
+The Siegel upper half space $`H_g` ({name}`TauCeti.SiegelUpperHalfSpace`) is an open subset of the
+complex vector space of symmetric $`g \times g` matrices. A symmetric matrix is determined by its
+entries on and above the diagonal, so $`H_g` embeds as an open subset of the coordinate space
+$`\mathbb{C}^{g(g+1)/2}` ({forward}`TauCeti.SiegelUpperHalfSpace.Coordinates`, indexed by
+{name}`TauCeti.upperTriangle`) by $`\Omega \mapsto (\Omega i j)_{i \le j}`
+({name}`Matrix.upperEntries`). The inverse on the image fills in the lower triangle by symmetry
+({name}`Matrix.ofUpperEntries`).
 
-This file gives `H_g` the complex manifold structure of this single chart, as Mathlib does for the
-upper half plane (`UpperHalfPlane`'s `ChartedSpace ℂ ℍ` instance), and proves:
+This file gives $`H_g` the complex manifold structure of this single chart, as Mathlib does for the
+upper half plane ({name}`UpperHalfPlane`'s {name}`ChartedSpace` instance over $`\mathbb{C}`),
+and proves:
 
-* `TauCeti.SiegelUpperHalfSpace.isOpenEmbedding_upperEntries`: the chart is an open embedding;
-  its image is the set of coordinates whose symmetric matrix lies in `H_g`.
-* `TauCeti.SiegelUpperHalfSpace.contMDiff_upperEntries` and
-  `TauCeti.SiegelUpperHalfSpace.contMDiff_of_contMDiff_upperEntries`: a map into `H_g` is
+* {forward}`TauCeti.SiegelUpperHalfSpace.isOpenEmbedding_upperEntries`: the chart is an open
+  embedding; its image is the set of coordinates whose symmetric matrix lies in $`H_g`.
+* {forward}`TauCeti.SiegelUpperHalfSpace.contMDiff_upperEntries` and
+  {forward}`TauCeti.SiegelUpperHalfSpace.contMDiff_of_contMDiff_upperEntries`: a map into $`H_g` is
   holomorphic exactly when its upper-triangular entries are.
-* `TauCeti.SiegelUpperHalfSpace.contMDiff_of_contDiffAt`: a map out of `H_g` is holomorphic
-  when it is given in coordinates by a holomorphic map; combined with the analyticity of
-  `Matrix.ofUpperEntries` (`Matrix.analyticAt_ofUpperEntries`) this is how holomorphy of maps out
-  of `H_g` is checked.
-* `TauCeti.SiegelUpperHalfSpace.contMDiff_siegelAction`: a real symplectic similitude with
-  positive multiplier acts on `H_g` by the holomorphic map `Ω ↦ (A Ω + B)(C Ω + D)⁻¹`.
-* The `ContMDiffConstSMul` instances: `GSp⁺_{2g}(ℝ)`, `Sp_{2g}(ℝ)` and the integral symplectic
-  group `Sp_{2g}(ℤ)` act on `H_g` by holomorphic maps.
+* {forward}`TauCeti.SiegelUpperHalfSpace.contMDiff_of_contDiffAt`: a map out of $`H_g` is
+  holomorphic when it is given in coordinates by a holomorphic map; combined with the analyticity of
+  {name}`Matrix.ofUpperEntries` ({name}`Matrix.analyticAt_ofUpperEntries`) this is how holomorphy of
+  maps out of $`H_g` is checked.
+* {forward}`TauCeti.SiegelUpperHalfSpace.contMDiff_siegelAction`: a real symplectic similitude with
+  positive multiplier acts on $`H_g` by the holomorphic map
+  $`\Omega \mapsto (A \Omega + B)(C \Omega + D)^{-1}`.
+* The {name}`ContMDiffConstSMul` instances: $`\operatorname{GSp}^+_{2g}(\mathbb{R})`,
+  $`\operatorname{Sp}_{2g}(\mathbb{R})` and the integral symplectic group
+  $`\operatorname{Sp}_{2g}(\mathbb{Z})` act on $`H_g` by holomorphic maps.
 
 ## References
 
-* C. L. Siegel, *Symplectic geometry*, Amer. J. Math. 65 (1943), 1–86, §1 and §6.
-* Christina Birkenhake and Herbert Lange, *Complex Abelian Varieties*, second edition,
+* C. L. Siegel, _Symplectic geometry_, Amer. J. Math. 65 (1943), 1–86, §1 and §6.
+* Christina Birkenhake and Herbert Lange, _Complex Abelian Varieties_, second edition,
   Grundlehren der mathematischen Wissenschaften 302, Springer, 2004, §8.1.
 -/
 
@@ -60,8 +67,8 @@ variable {g : ℕ}
 
 /-! ### Upper-triangular coordinates -/
 
-/-- The coordinate space of the Siegel upper half space: the complex entries `Ω i j` with `i ≤ j`
-of a symmetric `g × g` matrix, indexed by `TauCeti.upperTriangle g`. -/
+/-- The coordinate space of the Siegel upper half space: the complex entries $`\Omega i j` with
+$`i \le j` of a symmetric $`g \times g` matrix, indexed by {lean}`TauCeti.upperTriangle g`. -/
 abbrev Coordinates (g : ℕ) : Type := upperTriangle g → ℂ
 
 /-- A point of the Siegel upper half space is recovered from its upper-triangular entries. -/
@@ -70,9 +77,10 @@ theorem ofUpperEntries_upperEntries_coe (Ω : SiegelUpperHalfSpace g) :
     ofUpperEntries (upperEntries (Ω : Matrix (Fin g) (Fin g) ℂ)) = Ω :=
   ofUpperEntries_upperEntries (transpose_eq Ω.property)
 
-/-- At the upper-triangular coordinates of a point `Ω` of `H_g`, the automorphy factor
-`C Ω + D` of a real matrix `M` scaling `J` by a nonzero `μ` is invertible; this is the form in
-which holomorphy of the action and of the fibre maps is checked in coordinates. -/
+/-- At the upper-triangular coordinates of a point {lean}`Ω` of $`H_g`, the automorphy factor
+$`C \Omega + D` of a real matrix {lean}`M` scaling {name}`J` by a nonzero {lean}`μ` is invertible;
+this is the form in which holomorphy of the action and of the fibre maps is checked in coordinates.
+-/
 theorem isUnit_det_siegelFactor_ofUpperEntries {M : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℝ}
     {μ : ℝ} (hM : Mᵀ * J (Fin g) ℝ * M = μ • J (Fin g) ℝ) (hμ : μ ≠ 0)
     (Ω : SiegelUpperHalfSpace g) :
@@ -110,8 +118,8 @@ theorem isOpen_range_upperEntries :
   rw [mem_range_upperEntries_iff, mem_siegelUpperHalfSpace_iff, transpose_ofUpperEntries]
   simp [f]
 
-/-- **The chart of the Siegel upper half space.** The map `Ω ↦ (Ω i j)_{i ≤ j}` is an open
-embedding of `H_g` into `ℂ^{g(g+1)/2}`. -/
+/-- *The chart of the Siegel upper half space.* The map $`\Omega \mapsto (\Omega i j)_{i \le j}` is
+an open embedding of $`H_g` into $`\mathbb{C}^{g(g+1)/2}`. -/
 theorem isOpenEmbedding_upperEntries :
     IsOpenEmbedding fun Ω : SiegelUpperHalfSpace g ↦ upperEntries (Ω : Matrix (Fin g) (Fin g) ℂ) :=
   have hc : Continuous fun Ω : SiegelUpperHalfSpace g ↦
@@ -123,46 +131,47 @@ theorem isOpenEmbedding_upperEntries :
     exact funext ofUpperEntries_upperEntries_coe, isOpen_range_upperEntries⟩
 
 /-- The Siegel upper half space is locally compact, being homeomorphic to an open subset of
-`ℂ^{g(g+1)/2}`. -/
+$`\mathbb{C}^{g(g+1)/2}`. -/
 instance : LocallyCompactSpace (SiegelUpperHalfSpace g) :=
   isOpenEmbedding_upperEntries.locallyCompactSpace
 
-/-- **The complex charted space structure on `H_g`**, with the single chart
-`Ω ↦ (Ω i j)_{i ≤ j}` (`TauCeti.SiegelUpperHalfSpace.isOpenEmbedding_upperEntries`). -/
+/-- *The complex charted space structure on $`H_g`*, with the single chart
+$`\Omega \mapsto (\Omega i j)_{i \le j}`
+({name}`TauCeti.SiegelUpperHalfSpace.isOpenEmbedding_upperEntries`). -/
 noncomputable instance : ChartedSpace (Coordinates g) (SiegelUpperHalfSpace g) :=
   isOpenEmbedding_upperEntries.singletonChartedSpace
 
-/-- **The Siegel upper half space is a complex manifold.** -/
+/-- *The Siegel upper half space is a complex manifold.* -/
 instance : IsManifold 𝓘(ℂ, Coordinates g) ω (SiegelUpperHalfSpace g) :=
   isOpenEmbedding_upperEntries.isManifold_singleton
 
-/-! ### Holomorphic maps into and out of `H_g` -/
+/-! ### Holomorphic maps into and out of $`H_g` -/
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [TopologicalSpace H]
   {I : ModelWithCorners ℂ E H} [TopologicalSpace M] [ChartedSpace H M] {n : ℕ∞ω}
 
-/-- The chart `Ω ↦ (Ω i j)_{i ≤ j}` is holomorphic. -/
+/-- The chart $`\Omega \mapsto (\Omega i j)_{i \le j}` is holomorphic. -/
 theorem contMDiff_upperEntries :
     ContMDiff 𝓘(ℂ, Coordinates g) 𝓘(ℂ, Coordinates g) n
       fun Ω : SiegelUpperHalfSpace g ↦ upperEntries (Ω : Matrix (Fin g) (Fin g) ℂ) :=
   contMDiff_isOpenEmbedding isOpenEmbedding_upperEntries
 
-/-- **Holomorphic maps into `H_g`.** A map into the Siegel upper half space is `C^n` when its
+/-- *Holomorphic maps into $`H_g`.* A map into the Siegel upper half space is $`C^n` when its
 upper-triangular entries are. -/
 theorem contMDiff_of_contMDiff_upperEntries {f : M → SiegelUpperHalfSpace g}
     (hf : ContMDiff I 𝓘(ℂ, Coordinates g) n fun x ↦ upperEntries (f x : Matrix (Fin g) (Fin g) ℂ)) :
     ContMDiff I 𝓘(ℂ, Coordinates g) n f :=
   ContMDiff.of_comp_isOpenEmbedding isOpenEmbedding_upperEntries hf
 
-/-- A map into the Siegel upper half space is `C^n` exactly when its upper-triangular entries
+/-- A map into the Siegel upper half space is $`C^n` exactly when its upper-triangular entries
 are. -/
 theorem contMDiff_iff_contMDiff_upperEntries {f : M → SiegelUpperHalfSpace g} :
     ContMDiff I 𝓘(ℂ, Coordinates g) n f ↔
       ContMDiff I 𝓘(ℂ, Coordinates g) n fun x ↦ upperEntries (f x : Matrix (Fin g) (Fin g) ℂ) :=
   ⟨contMDiff_upperEntries.comp, contMDiff_of_contMDiff_upperEntries⟩
 
-/-- **Holomorphic maps out of `H_g`.** A map out of the Siegel upper half space is `C^n` if, in
-upper-triangular coordinates, it is given by a map that is `C^n` at each point of the image of
+/-- *Holomorphic maps out of $`H_g`.* A map out of the Siegel upper half space is $`C^n` if, in
+upper-triangular coordinates, it is given by a map that is $`C^n` at each point of the image of
 the chart. -/
 theorem contMDiff_of_contDiffAt {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
     {f : SiegelUpperHalfSpace g → F} (φ : Coordinates g → F)
@@ -173,9 +182,9 @@ theorem contMDiff_of_contDiffAt {F : Type*} [NormedAddCommGroup F] [NormedSpace 
   ((hφ Ω).contMDiffAt.comp Ω (contMDiff_upperEntries Ω)).congr_of_eventuallyEq
     (Filter.Eventually.of_forall hf)
 
-/-- **Holomorphic maps out of `H_g × V`.** A map out of the product of the Siegel upper half space
-with a normed space `V` is `C^n` if, in upper-triangular coordinates on the first factor, it is
-given by a map that is `C^n` at each point of the image of the chart. -/
+/-- *Holomorphic maps out of $`H_g \times V`.* A map out of the product of the Siegel upper half
+space with a normed space {lean}`V` is $`C^n` if, in upper-triangular coordinates on the first
+factor, it is given by a map that is $`C^n` at each point of the image of the chart. -/
 theorem contMDiff_prod_of_contDiffAt {V F : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
     [NormedAddCommGroup F] [NormedSpace ℂ F]
     {f : SiegelUpperHalfSpace g × V → F} (φ : Coordinates g × V → F)
@@ -191,9 +200,9 @@ theorem contMDiff_prod_of_contDiffAt {V F : Type*} [NormedAddCommGroup V] [Norme
     (Filter.Eventually.of_forall fun q ↦ hf q.1 q.2)
 
 open scoped Matrix.Norms.Elementwise in
-/-- **Holomorphy of the action of real similitudes.** A real matrix `M = [[A, B], [C, D]]` scaling
-`J` by `μ > 0` acts on the Siegel upper half space by the holomorphic map
-`Ω ↦ (A Ω + B)(C Ω + D)⁻¹`. -/
+/-- *Holomorphy of the action of real similitudes.* A real matrix $`M = [[A, B], [C, D]]` scaling
+{name}`J` by $`\mu > 0` acts on the Siegel upper half space by the holomorphic map
+$`\Omega \mapsto (A \Omega + B)(C \Omega + D)^{-1}`. -/
 theorem contMDiff_siegelAction {M : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℝ} {μ : ℝ}
     (hM : Mᵀ * J (Fin g) ℝ * M = μ • J (Fin g) ℝ) (hμ : 0 < μ) :
     ContMDiff 𝓘(ℂ, Coordinates g) 𝓘(ℂ, Coordinates g) ω fun Ω : SiegelUpperHalfSpace g ↦
@@ -208,23 +217,26 @@ theorem contMDiff_siegelAction {M : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) �
     exact analyticAt_pi_iff.1 (analyticAt_pi_iff.1 h p.val.1) p.val.2
   · rw [ofUpperEntries_upperEntries_coe]
 
-/-- **Holomorphy of the action of `GSp⁺_{2g}(ℝ)`.** Each positive real symplectic similitude acts
-on the Siegel upper half space by a holomorphic map `Ω ↦ (A Ω + B)(C Ω + D)⁻¹`. -/
+/-- *Holomorphy of the action of $`\operatorname{GSp}^+_{2g}(\mathbb{R})`.* Each positive real
+symplectic similitude acts on the Siegel upper half space by a holomorphic map
+$`\Omega \mapsto (A \Omega + B)(C \Omega + D)^{-1}`. -/
 instance : ContMDiffConstSMul 𝓘(ℂ, Coordinates g) ω (GSpPos (Fin g) ℝ)
     (SiegelUpperHalfSpace g) where
   contMDiff_const_smul γ := by
     obtain ⟨μ, hμ, hγ⟩ := GSpPos.mem_iff'.1 γ.property
     exact contMDiff_siegelAction hγ hμ
 
-/-- **Holomorphy of the action of `Sp_{2g}(ℝ)`.** Each real symplectic matrix acts on the Siegel
-upper half space by a holomorphic map `Ω ↦ (A Ω + B)(C Ω + D)⁻¹`. -/
+/-- *Holomorphy of the action of $`\operatorname{Sp}_{2g}(\mathbb{R})`.* Each real symplectic matrix
+acts on the Siegel upper half space by a holomorphic map
+$`\Omega \mapsto (A \Omega + B)(C \Omega + D)^{-1}`. -/
 instance : ContMDiffConstSMul 𝓘(ℂ, Coordinates g) ω (GLSymplectic (Fin g) ℝ)
     (SiegelUpperHalfSpace g) where
   contMDiff_const_smul γ :=
     contMDiff_const_smul (Subgroup.inclusion (GSpPos.GLSymplectic_le_GSpPos (Fin g) ℝ) γ)
 
-/-- **Holomorphy of the integral symplectic action.** Each `M ∈ Sp_{2g}(ℤ)` acts on the Siegel
-upper half space by a holomorphic map `Ω ↦ (A Ω + B)(C Ω + D)⁻¹`. -/
+/-- *Holomorphy of the integral symplectic action.* Each $`M \in \operatorname{Sp}_{2g}(\mathbb{Z})`
+acts on the Siegel upper half space by a holomorphic map
+$`\Omega \mapsto (A \Omega + B)(C \Omega + D)^{-1}`. -/
 instance : ContMDiffConstSMul 𝓘(ℂ, Coordinates g) ω (symplecticGroup (Fin g) ℤ)
     (SiegelUpperHalfSpace g) where
   contMDiff_const_smul M := by

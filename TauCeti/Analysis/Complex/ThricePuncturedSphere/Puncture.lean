@@ -10,6 +10,8 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Mul
 
+set_option doc.verso true
+
 /-!
 # Analytic inverse coordinates at the punctures
 

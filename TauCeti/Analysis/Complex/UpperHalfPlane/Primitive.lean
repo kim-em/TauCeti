@@ -9,21 +9,25 @@ public import Mathlib.Analysis.Complex.HasPrimitives
 public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 import TauCeti.Analysis.Complex.HasPrimitives.Basic
 import TauCeti.Analysis.Complex.UpperHalfPlane.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic primitives on the upper half-plane
 
-Every holomorphic function on the upper half-plane has a global primitive.  This file gives an
-explicit one: `Complex.wedgeIntegral b z f`, the integral along the horizontal-then-vertical
-polygonal path from a chosen base point `b` to `z`, deduced by specializing the product-domain
-primitive theorems of `TauCeti.Analysis.Complex.HasPrimitives.Basic` to
-`upperHalfPlaneSet = univ ×ℂ Ioi 0`.
+Every holomorphic function on the upper half-plane has a global primitive. This file gives an
+explicit one: {name}`Complex.wedgeIntegral` applied to $`b`, $`z` and $`f`, the integral along the
+horizontal-then-vertical polygonal path from a chosen base point $`b` to $`z`, deduced by
+specializing the product-domain primitive theorems of
+{module}`TauCeti.Analysis.Complex.HasPrimitives.Basic` to
+$`\operatorname{upperHalfPlaneSet} = \operatorname{univ} \times_{\mathbb{C}} \operatorname{Ioi}(0)`.
 
 ## Main results
 
-* `Complex.IsConservativeOn.wedgeIntegral_sub_wedgeIntegral_eq_of_mem_upperHalfPlane` -- wedge
-  integrals based at an upper-half-plane point are additive.
-* `DifferentiableOn.hasDerivAt_wedgeIntegral_upperHalfPlane` -- the explicit wedge integral
+* {forward}`Complex.IsConservativeOn.wedgeIntegral_sub_wedgeIntegral_eq_of_mem_upperHalfPlane` --
+  wedge integrals based at an upper-half-plane point are additive.
+* {forward}`DifferentiableOn.hasDerivAt_wedgeIntegral_upperHalfPlane` -- the explicit wedge integral
   has derivative equal to its integrand.
 -/
 

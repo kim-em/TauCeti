@@ -9,28 +9,30 @@ public import TauCeti.Analysis.Complex.RiemannSurface.Divisor.Meromorphic
 import TauCeti.Analysis.Meromorphic.PrincipalPart
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Finite-dimensional spaces of divisor sections
 
-For a divisor `D` on a compact connected Riemann surface, the global sections of `𝒪_D`
+For a divisor $`D` on a compact connected Riemann surface, the global sections of $`\mathcal{O}_D`
 form a finite-dimensional complex vector space. The result applies to arbitrary divisors,
 including those imposing zeros as well as allowing poles.
 
-A section has a principal part at each point where `D` permits a pole, with at most
-`max (D x) 0` coefficients. The resulting linear map has finite-dimensional target. Its
+A section has a principal part at each point where $`D` permits a pole, with at most
+$`\max(D(x), 0)` coefficients. The resulting linear map has finite-dimensional target. Its
 kernel embeds into the constants: a meromorphic function with no principal parts is
 holomorphic everywhere and hence constant by the maximum principle. In particular,
-`dim 𝒪_D(X) ≤ 1 + ∑ x ∈ D.support, (D x).toNat`.
+$`\dim \mathcal{O}_D(X) \le 1 + \sum_{x \in \operatorname{supp}(D)} \max(D(x), 0)`.
 
 This supplies finiteness of the degree-zero section spaces entering the Euler characteristic
 of a divisor sheaf, without using Riemann–Roch or a meromorphic map to the sphere.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, GTM 81, Springer, 1981, §§14 and 16
+* Otto Forster, _Lectures on Riemann Surfaces_, GTM 81, Springer, 1981, §§14 and 16
   (finiteness and divisor section spaces).
-* The principal-part splitting is `TauCeti.meromorphicGerms.principalPart`; the embedding
-  into meromorphic functions is `TauCeti.RiemannSurface.divisorSections.toMeromorphic`.
+* The principal-part splitting is {name}`TauCeti.meromorphicGerms.principalPart`; the embedding
+  into meromorphic functions is {name}`TauCeti.RiemannSurface.divisorSections.toMeromorphic`.
 -/
 
 public noncomputable section
@@ -131,7 +133,7 @@ instance instFiniteDimensional [CompactSpace X] (D : WeilDivisor X) :
   exact Submodule.topEquiv.finiteDimensional
 
 /-- The dimension of the global section space is at most one plus the total number of
-allowed principal-part coefficients. Negative coefficients of `D` impose zeros and do not
+allowed principal-part coefficients. Negative coefficients of {lean}`D` impose zeros and do not
 increase this bound. -/
 theorem finrank_le_one_add_sum_toNat [CompactSpace X] (D : WeilDivisor X) :
     Module.finrank ℂ (divisorSections D ⊤) ≤ 1 + ∑ x ∈ D.support, (D x).toNat := by

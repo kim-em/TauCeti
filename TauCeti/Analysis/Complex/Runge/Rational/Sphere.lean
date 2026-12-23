@@ -16,28 +16,36 @@ import TauCeti.Analysis.Normed.Field.FilledHull
 import TauCeti.Analysis.Normed.Field.Inversion
 import TauCeti.Analysis.Normed.Module.FilledHull
 import TauCeti.LinearAlgebra.Complex.Finrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riemann-sphere rational Runge approximation
 
-Let `K ⊆ ℂ` be a compact set and `A ⊆ ℂ` a prescribed set of poles meeting every connected
-component of `Kᶜ`, including the unbounded component. Choosing `a₀ ∈ A \ filledHull K`, the
-Möbius inversion `z ↦ (z - a₀)⁻¹` sends `a₀` to `∞` and `∞` to `0`, sending `A \ {a₀}` to a set
-meeting every bounded complementary component of the inverted compact set
-(`IsClosed.image_inv_sub_inter_connectedComponentIn_nonempty`). Applying finite-pole rational Runge
-approximation (`IsCompact.exists_rational_norm_sub_lt`) on the inverted domain and homogenizing the
-resulting rational function in `(z - a₀)` yields a uniform rational approximant `p / q` with
-`p.natDegree ≤ q.natDegree` and all finite poles in `A \ K`.
+Let $`K \subseteq \mathbb{C}` be a compact set and $`A \subseteq \mathbb{C}` a prescribed set of
+poles meeting every connected component of $`K^c`, including the unbounded component. Choosing
+$`a_0 \in A \setminus \operatorname{filledHull}(K)`, the Möbius inversion
+$`z \mapsto (z - a_0)^{-1}` sends $`a_0` to $`\infty` and $`\infty` to $`0`, sending
+$`A \setminus \{a_0\}` to a set meeting every bounded complementary component of the inverted
+compact set ({name}`IsClosed.image_inv_sub_inter_connectedComponentIn_nonempty`). Applying
+finite-pole rational Runge approximation ({name}`IsCompact.exists_rational_norm_sub_lt`) on the
+inverted domain and homogenizing the resulting rational function in $`(z - a_0)` yields a uniform
+rational approximant $`p / q` with
+{forward_lean}`(p : Polynomial ℂ).natDegree ≤ (q : Polynomial ℂ).natDegree` and all finite poles in
+$`A \setminus K`.
 
 ## Main results
 
-* `IsCompact.exists_rational_natDegree_le_norm_sub_lt`: uniform approximation by rational functions
-  bounded at `∞` (`p.natDegree ≤ q.natDegree`) with finite poles in `A \ K`.
+* {forward}`IsCompact.exists_rational_natDegree_le_norm_sub_lt`: uniform approximation by rational
+  functions bounded at $`\infty`
+  ({forward_lean}`(p : Polynomial ℂ).natDegree ≤ (q : Polynomial ℂ).natDegree`) with finite poles in
+  $`A \setminus K`.
 
 ## References
 
-* A. Rainer, *Advanced Complex Analysis*, Theorem 11.7, p. 29.
-* W. Rudin, *Real and Complex Analysis*, 3rd ed., Theorem 13.6.
+* A. Rainer, _Advanced Complex Analysis_, Theorem 11.7, p. 29.
+* W. Rudin, _Real and Complex Analysis_, 3rd ed., Theorem 13.6.
 -/
 
 public section
@@ -46,10 +54,12 @@ open Bornology Polynomial Set
 
 namespace TauCeti
 
-/-- **Riemann-sphere rational Runge approximation.** Let `K ⊆ ℂ` be compact and `A ⊆ ℂ` meet every
-connected component of `Kᶜ`, including the unbounded component. Then every function holomorphic on
-an open neighbourhood `U` of `K` can be uniformly approximated on `K` by rational functions `p / q`
-with `p.natDegree ≤ q.natDegree` (hence bounded at `∞`) and all finite poles in `A \ K`. -/
+/-- *Riemann-sphere rational Runge approximation.* Let $`K \subseteq \mathbb{C}` be compact and
+$`A \subseteq \mathbb{C}` meet every connected component of $`K^c`, including the unbounded
+component. Then every function holomorphic on an open neighbourhood {lean}`U` of {lean}`K` can be
+uniformly approximated on {lean}`K` by rational functions $`p / q` with
+{forward_lean}`(p : Polynomial ℂ).natDegree ≤ (q : Polynomial ℂ).natDegree` (hence bounded at
+$`\infty`) and all finite poles in {lean}`A \ K`. -/
 theorem _root_.IsCompact.exists_rational_natDegree_le_norm_sub_lt {K U A : Set ℂ} (hK : IsCompact K)
     (hU : IsOpen U) (hKU : K ⊆ U) (hA : ∀ x ∈ Kᶜ, (A ∩ connectedComponentIn Kᶜ x).Nonempty)
     {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f U) {ε : ℝ} (hε : 0 < ε) :

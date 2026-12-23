@@ -12,40 +12,45 @@ public import TauCeti.Topology.Sheaves.Cech.ClosedEmbedding
 public import TauCeti.Geometry.Manifold.Instances.Sigma
 import TauCeti.Analysis.Complex.RiemannSurface.Divisor.Sheaf.Sigma
 import TauCeti.Topology.Sheaves.Cech.DisjointUnion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Divisor cohomology on a disjoint union
 
-For a divisor `D` on `X ⊕ Y`, restriction to `Y` splits in every degree of Čech cohomology.
-The splitting extends sections by zero on `X`. It works for arbitrary coefficients of `D` on
-both summands because the preferred charts on `Y` compute the same meromorphic orders before
+For a divisor $`D` on $`X \oplus Y`, restriction to $`Y` splits in every degree of Čech cohomology.
+The splitting extends sections by zero on $`X`. It works for arbitrary coefficients of $`D` on
+both summands because the preferred charts on $`Y` compute the same meromorphic orders before
 and after the inclusion.
 
-If `D` is supported on `X`, this exhibits `H¹(Y, 𝒪)` as a summand of `H¹(X ⊕ Y, 𝒪(D))`.
-In particular, if `Y` has positive analytic genus, no multiple of a point of `X` kills
-first cohomology. This is why a high-twist vanishing theorem needs a divisor meeting
-every component.
+If $`D` is supported on $`X`, this exhibits $`H^1(Y, \mathcal{O})` as a summand of
+$`H^1(X \oplus Y, \mathcal{O}(D))`. In particular, if $`Y` has positive analytic genus, no multiple
+of a point of $`X` kills first cohomology. This is why a high-twist vanishing theorem needs a
+divisor meeting every component.
 
-For an arbitrary disjoint union, vanishing of first cohomology on every summand
-implies vanishing on the union by `subsingleton_divisorCechCohomology_one_sigma`.
+For an arbitrary disjoint union, vanishing of first cohomology on every summand implies vanishing on
+the union by
+{forward (full := TauCeti.RiemannSurface.subsingleton_divisorCechCohomology_one_sigma)}`subsingleton_divisorCechCohomology_one_sigma`.
 
 ## Main declarations
 
-* `TauCeti.RiemannSurface.divisorSheafInrRetract` splits restriction of the divisor
-  presheaf along `Sum.inr`.
-* `TauCeti.RiemannSurface.divisorCechCohomologyInrRetract` gives the induced splitting
-  in all degrees, with retraction the Čech pullback along `Sum.inr`.
-* `TauCeti.RiemannSurface.finrank_range_holomorphicCechCohomologyInrRetract` computes
-  the `Module.finrank` of the summand for a divisor missing `Y`. This equals the analytic genus
-  of `Y`, with both finranks zero when its first structure-sheaf cohomology is infinite-dimensional.
-* `TauCeti.RiemannSurface.nontrivial_divisorCechCohomology_one_of_inr_eq_zero`
-  gives nonvanishing for any divisor supported on `X` when `Y` has positive genus.
-* `TauCeti.RiemannSurface.nontrivial_divisorCechCohomology_one_nsmul_ofPoint_inl`
-  gives persistent nonvanishing for a point divisor on `X`.
+* {name}`TauCeti.RiemannSurface.divisorSheafInrRetract` splits restriction of the divisor
+  presheaf along {name}`Sum.inr`.
+* {forward}`TauCeti.RiemannSurface.divisorCechCohomologyInrRetract` gives the induced splitting
+  in all degrees, with retraction the Čech pullback along {name}`Sum.inr`.
+* {forward}`TauCeti.RiemannSurface.finrank_range_holomorphicCechCohomologyInrRetract` computes the
+  {name}`Module.finrank` of the summand for a divisor missing $`Y`. This equals the analytic genus
+  of $`Y`, with both finranks zero when its first structure-sheaf cohomology is
+  infinite-dimensional.
+* {forward}`TauCeti.RiemannSurface.nontrivial_divisorCechCohomology_one_of_inr_eq_zero`
+  gives nonvanishing for any divisor supported on $`X` when $`Y` has positive genus.
+* {forward}`TauCeti.RiemannSurface.nontrivial_divisorCechCohomology_one_nsmul_ofPoint_inl`
+  gives persistent nonvanishing for a point divisor on $`X`.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, §16 (divisor sheaves and analytic genus).
+* O. Forster, _Lectures on Riemann Surfaces_, §16 (divisor sheaves and analytic genus).
 -/
 
 public noncomputable section
@@ -77,8 +82,8 @@ end
 variable {X Y : Type} [TopologicalSpace X] [ChartedSpace ℂ X]
   [TopologicalSpace Y] [ChartedSpace ℂ Y] (D : WeilDivisor (X ⊕ Y))
 
-/-- In every degree, restriction to `Y` exhibits the cohomology of the restricted divisor
-as a retract of the cohomology of `D`. This also applies when `Y` is empty. -/
+/-- In every degree, restriction to {lean}`Y` exhibits the cohomology of the restricted divisor
+as a retract of the cohomology of {lean}`D`. This also applies when {lean}`Y` is empty. -/
 def divisorCechCohomologyInrRetract (n : ℕ) :
     Retract (divisorCechCohomology (WeilDivisor.pullback Sum.inr_injective D) n)
       (divisorCechCohomology D n) :=
@@ -158,7 +163,7 @@ theorem divisorCechCohomologyInrRetract_r_naturality (h : D ≤ E) (n : ℕ) :
       (TopCat.binaryCofan (TopCat.of X) (TopCat.of Y)).inr n _ _ _ _
       (divisorSheafInrRetract_r_naturality h))
 
-/-- If `D` misses the right summand, the cohomology of its structure sheaf splits off. -/
+/-- If {lean}`D` misses the right summand, the cohomology of its structure sheaf splits off. -/
 def holomorphicCechCohomologyInrRetract (hD : ∀ y, D (.inr y) = 0) (n : ℕ) :
     Retract ((cechCohomology (TopCat.of Y) (ModuleCat.{0} ℂ) n).obj
       (holomorphicStructureSheafModules 𝓘(ℂ) Y).obj) (divisorCechCohomology D n) :=
@@ -190,7 +195,7 @@ theorem holomorphicCechCohomologyInrRetract_r (hD : ∀ y, D (.inr y) = 0) (n : 
   simp only [holomorphicCechCohomologyInrRetract, Retract.trans_r, Retract.ofIso, Iso.symm_inv,
     eqToIso.inv, Category.assoc]
 
-/-- The `Module.finrank` of the image from the missed summand equals its analytic genus. Both
+/-- The {name}`Module.finrank` of the image from the missed summand equals its analytic genus. Both
 finranks are zero when the first cohomology of its structure sheaf is infinite-dimensional. -/
 @[simp]
 theorem finrank_range_holomorphicCechCohomologyInrRetract (hD : ∀ y, D (.inr y) = 0) :

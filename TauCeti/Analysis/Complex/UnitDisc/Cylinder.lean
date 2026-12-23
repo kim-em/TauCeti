@@ -8,13 +8,15 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
 
+set_option doc.verso true
+
 /-!
 # Period-one cylindrical coordinates on the punctured disc
 
-The punctured unit disc is a half-cylinder, with longitudinal coordinate `s > 0` and
-angular coordinate in `ℝ / ℤ`. The coordinate is `exp (-2π(s + it))` on real lifts.
-The construction uses Mathlib's polar homeomorphism `homeomorphUnitSphereProd` and
-`AddCircle.homeomorphCircle`, so the angular coordinate has period one.
+The punctured unit disc is a half-cylinder, with longitudinal coordinate $`s > 0` and angular
+coordinate in $`\mathbb{R} / \mathbb{Z}`. The coordinate is $`\exp (-2\pi(s + it))` on real lifts.
+The construction uses Mathlib's polar homeomorphism {name}`homeomorphUnitSphereProd` and
+{name}`AddCircle.homeomorphCircle`, so the angular coordinate has period one.
 -/
 
 public noncomputable section
@@ -23,7 +25,7 @@ open Set
 
 namespace TauCeti.Complex.UnitDisc
 
-/-- Exponential radial coordinate: positive cylinder length corresponds to radius in `(0,1)`.
+/-- Exponential radial coordinate: positive cylinder length corresponds to radius in $`(0,1)`.
 The normalization makes the angular period equal to one. -/
 def cylinderRadius : Ioi (0 : ℝ) ≃ₜ Ioo (0 : ℝ) 1 where
   toFun s := ⟨Real.exp (-(2 * Real.pi) * s), Real.exp_pos _,
@@ -54,8 +56,8 @@ def cylinderRadius : Ioi (0 : ℝ) ≃ₜ Ioo (0 : ℝ) 1 where
 @[simp] theorem cylinderRadius_symm_apply (r : Ioo (0 : ℝ) 1) :
     (cylinderRadius.symm r : ℝ) = -Real.log r / (2 * Real.pi) := (rfl)
 
-/-- Polar coordinates on the punctured unit disc, with radius constrained to `(0,1)`.
-This is the restriction of Mathlib's `homeomorphUnitSphereProd`. -/
+/-- Polar coordinates on the punctured unit disc, with radius constrained to $`(0,1)`.
+This is the restriction of Mathlib's {name}`homeomorphUnitSphereProd`. -/
 def puncturedPolar : ↥(Metric.ball (0 : ℂ) 1 \ {0}) ≃ₜ Circle × Ioo (0 : ℝ) 1 :=
   let source : {z : ({0}ᶜ : Set ℂ) // (z : ℂ) ∈ Metric.ball 0 1} ≃ₜ
       ↥(Metric.ball (0 : ℂ) 1 \ {0}) :=
@@ -95,7 +97,7 @@ def puncturedPolar : ↥(Metric.ball (0 : ℂ) 1 \ {0}) ≃ₜ Circle × Ioo (0 
   homeomorphUnitSphereProd_symm_apply_coe _ _
 
 /-- The period-one cylindrical parameterization of the punctured unit disc.
-Its real lift is `exp (-2π(s + it))`. -/
+Its real lift is $`\exp (-2\pi(s + it))`. -/
 def puncturedCylinder : Ioi (0 : ℝ) × AddCircle (1 : ℝ) ≃ₜ
     ↥(Metric.ball (0 : ℂ) 1 \ {0}) :=
   ((cylinderRadius.prodCongr

@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Complex.UpperHalfPlane.DirichletDomain.Basic
 public import TauCeti.MeasureTheory.Group.DirichletDomain.Compact
 
+set_option doc.verso true
+
 /-!
 # Finite bisector descriptions of bounded Dirichlet domains
 
@@ -23,10 +25,10 @@ of the finite intersection.
 
 ## References
 
-* Alan Beardon, *The Geometry of Discrete Groups*, §9.4.
-* Svetlana Katok, *Fuchsian Groups*, §3.2.
+* Alan Beardon, _The Geometry of Discrete Groups_, §9.4.
+* Svetlana Katok, _Fuchsian Groups_, §3.2.
 
-We use `TauCeti.exists_finset_dirichletDomain_inter_eq` for local finiteness and the geodesic
+We use {name}`TauCeti.exists_finset_dirichletDomain_inter_eq` for local finiteness and the geodesic
 convexity of distance-dominance regions to obtain global equality.
 -/
 

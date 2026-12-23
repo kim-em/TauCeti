@@ -9,50 +9,61 @@ public import Mathlib.Analysis.Complex.AbsMax
 public import TauCeti.Analysis.Analytic.ExtractZeros
 public import TauCeti.Analysis.Calculus.IteratedDeriv.Leibniz
 import Mathlib.Analysis.Complex.Schwarz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schwarz's lemma with prescribed zeros
 
-Let `f` be analytic on a neighbourhood of the closed disc `closedBall c T`, bounded by `M` on the
-circle `sphere c T`, and vanishing to order at least `k x` at each point `x` of a finite set `s`
-inside the open disc. Dividing out the zeros, `f = (∏ x ∈ s, (· - x) ^ k x) • g` with `g`
-analytic, and the maximum modulus principle applied to `g` gives
-`‖f z‖ ≤ M * ∏ x ∈ s, (‖z - x‖ / (T - ‖x - c‖)) ^ k x` on the closed disc.
+Let $`f` be analytic on a neighbourhood of the closed disc $`\operatorname{closedBall}(c, T)`,
+bounded by $`M` on the circle $`\operatorname{sphere}(c, T)`, and vanishing to order at least
+$`k(x)` at each point $`x` of a finite set $`s` inside the open disc. Dividing out the zeros,
+$`f = \left(\prod_{x \in s} (\cdot - x)^{k(x)}\right) \cdot g` with $`g` analytic, and the maximum
+modulus principle applied to $`g` gives
+$`\|f(z)\| \le M \cdot \prod_{x \in s} \left(\frac{\|z - x\|}{T - \|x - c\|}\right)^{k(x)}` on the
+closed disc.
 
-When the zeros and the point `z` lie in the smaller disc `closedBall c R` with `3 * R ≤ T`, every
-factor is at most `3 * R / T`, so `‖f z‖ ≤ M * (3 * R / T) ^ ∑ x ∈ s, k x`. This is the
-analytic estimate of transcendence proofs: an auxiliary function with many zeros in a small disc
-is very small there.
+When the zeros and the point $`z` lie in the smaller disc $`\operatorname{closedBall}(c, R)` with
+$`3 \cdot R \le T`, every factor is at most $`3 \cdot R / T`, so
+$`\|f(z)\| \le M \cdot (3 \cdot R / T)^{\sum_{x \in s} k(x)}`. This is the analytic estimate of
+transcendence proofs: an auxiliary function with many zeros in a small disc is very small there.
 
-At a zero `a ∈ s` itself the same quotient controls the derivative of order `k a`: since
-`f = (z - a) ^ k a • h` with `h = (∏ x ∈ s \ {a}, (· - x) ^ k x) • g`, Leibniz's rule gives
-`f⁽ᵏ⁽ᵃ⁾⁾(a) = (k a)! • h a`. This bounds the first nonvanishing derivative of an auxiliary function
-at one of its zeros, as in Gelfond's proof of the Gelfond–Schneider theorem.
+At a zero $`a \in s` itself the same quotient controls the derivative of order $`k(a)`: since
+$`f = (z - a)^k a \cdot h` with
+$`h = \left(\prod_{x \in s \setminus \{a\}} (\cdot - x)^{k(x)}\right) \cdot g`, Leibniz's rule gives
+$`f^{(k(a))}(a) = (k a)! \cdot h a`. This bounds the first nonvanishing derivative of an auxiliary
+function at one of its zeros, as in Gelfond's proof of the Gelfond–Schneider theorem.
 
-At a single centre `c` on an open disc `ball c ρ`, no continuity up to the boundary circle is
-required: if `g` is holomorphic and bounded by `M` on `ball c ρ` and vanishes to order at least `T`
-at `c`, then `‖g w‖ ≤ M * (‖w - c‖ / ρ) ^ T` throughout `ball c ρ`
-(`Complex.norm_le_mul_div_pow_of_le_analyticOrderAt`), deduced from Mathlib's higher-order Schwarz
-lemma `Complex.dist_le_mul_div_pow_of_mapsTo_ball_of_isLittleO`.
+At a single centre $`c` on an open disc $`\operatorname{ball}(c, \rho)`, no continuity up to the
+boundary circle is required: if $`g` is holomorphic and bounded by $`M` on
+$`\operatorname{ball}(c, \rho)` and vanishes to order at least $`T` at $`c`, then
+$`\|g(w)\| \le M \cdot (\|w - c\| / \rho)^T` throughout $`\operatorname{ball}(c, \rho)`
+({forward}`Complex.norm_le_mul_div_pow_of_le_analyticOrderAt`), deduced from Mathlib's higher-order
+Schwarz lemma {name}`Complex.dist_le_mul_div_pow_of_mapsTo_ball_of_isLittleO`.
 
 ## Main results
 
-* `TauCeti.norm_le_mul_prod_div_pow`: the bound by the product over the zeros.
-* `TauCeti.norm_le_mul_three_mul_div_pow`: the bound `M * (3 * R / T) ^ ∑ x ∈ s, k x`.
-* `TauCeti.norm_iteratedDeriv_le_mul_prod_div_pow`: the bound for the derivative of order `k a`
-  at a zero `a ∈ s`.
-* `Complex.norm_le_mul_div_pow_of_le_analyticOrderAt`: the bound `M * (‖w - c‖ / ρ) ^ T` on an
-  open disc for a zero of order at least `T` at the centre.
-* `TauCeti.norm_le_half_of_eq_zero_on_net`: a vector-valued sampling bound from zeros
+* {forward}`TauCeti.norm_le_mul_prod_div_pow`: the bound by the product over the zeros.
+* {forward}`TauCeti.norm_le_mul_three_mul_div_pow`: the bound
+  $`M \cdot (3 \cdot R / T)^{\sum_{x \in s} k(x)}`.
+* {forward}`TauCeti.norm_iteratedDeriv_le_mul_prod_div_pow`: the bound for the derivative of order
+  $`k(a)` at a zero $`a \in s`.
+* {forward}`Complex.norm_le_mul_div_pow_of_le_analyticOrderAt`: the bound
+  $`M \cdot (\|w - c\| / \rho)^T` on an open disc for a zero of order at least $`T` at the centre.
+* {forward}`TauCeti.norm_le_half_of_eq_zero_on_net`: a vector-valued sampling bound from zeros
   on a metric net.
 
 ## References
 
-* J.-H. Evertse, *Diophantine approximation*, lecture notes (2019), ch. 4, §4.4, Lemma 4.26.
-* M. Waldschmidt, *Diophantine approximation on linear algebraic groups*, Springer (2000), §2.2,
+* J.-H. Evertse, _Diophantine approximation_, lecture notes (2019), ch. 4, §4.4, Lemma 4.26.
+* M. Waldschmidt, _Diophantine approximation on linear algebraic groups_, Springer (2000), §2.2,
   Lemma 2.4, and §4.5, Lemma 4.13.
-* Michail Karatarakis's formalization of Baker's theorem (`mkaratarakis/mathlib4`, branch `baker`,
-  commit `1d51891b5b`, `Mathlib/NumberTheory/Transcendental/Baker/Interpolation.lean`, Apache 2.0).
+* Michail Karatarakis's formalization of Baker's theorem
+  ([mkaratarakis/mathlib4](https://github.com/mkaratarakis/mathlib4), branch
+  [baker](https://github.com/mkaratarakis/mathlib4/tree/baker), commit 1d51891b5b,
+  [Mathlib/NumberTheory/Transcendental/Baker/Interpolation.lean](https://github.com/mkaratarakis/mathlib4/blob/1d51891b5b/Mathlib/NumberTheory/Transcendental/Baker/Interpolation.lean),
+  Apache 2.0).
 -/
 
 public section
@@ -64,9 +75,9 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {f : ℂ → E} {c : ℂ} {T M : ℝ}
   {s : Finset ℂ} {k : ℂ → ℕ}
 
-/-- A vector-valued holomorphic function bounded by `C * M` on the radius-`2 * r` disc and
-vanishing on an `r / (4 * C)`-net of the closed radius-`r` disc has norm at most `M / 2` there.
-The sampling set may be infinite and the complex normed codomain need not be complete. -/
+/-- A vector-valued holomorphic function bounded by $`C \cdot M` on the radius-$`2 \cdot r` disc and
+vanishing on an $`r / (4 \cdot C)`-net of the closed radius-{lean}`r` disc has norm at most $`M / 2`
+there. The sampling set may be infinite and the complex normed codomain need not be complete. -/
 theorem norm_le_half_of_eq_zero_on_net {r C : ℝ}
     (hf : DifferentiableOn ℂ f (ball c (2 * r)))
     (hb : ∀ z ∈ ball c (2 * r), ‖f z‖ ≤ C * M)
@@ -108,17 +119,18 @@ theorem norm_le_half_of_eq_zero_on_net {r C : ℝ}
     _ = M / 4 := by field_simp
     _ ≤ M / 2 := by linarith
 
-/-- The norm of `f = (∏ x ∈ s, (· - x) ^ k x) • g` is the product of the distances to the zeros
-times the norm of the quotient. -/
+/-- The norm of {lean}`f = (∏ x ∈ s, (· - x) ^ k x) • g` is the product of the distances to the
+zeros times the norm of the quotient. -/
 private theorem norm_eq_prod_mul_of_eq_prod_pow_smul {g : ℂ → E}
     (hfg : ∀ z, f z = (∏ x ∈ s, (z - x) ^ k x) • g z) (w : ℂ) :
     ‖f w‖ = (∏ x ∈ s, ‖w - x‖ ^ k x) * ‖g w‖ := by
   rw [hfg, norm_smul, norm_prod]
   simp [norm_pow]
 
-/-- The maximum modulus step of Schwarz's lemma: if `f = (∏ x ∈ s, (· - x) ^ k x) • g` with `g`
-analytic on a neighbourhood of `closedBall c T`, `f` is bounded by `M` on `sphere c T` and every
-`x ∈ s` satisfies `‖x - c‖ < T`, then `‖g z‖ ≤ M / ∏ x ∈ s, (T - ‖x - c‖) ^ k x` on the disc. -/
+/-- The maximum modulus step of Schwarz's lemma: if {lean}`f = (∏ x ∈ s, (· - x) ^ k x) • g` with
+{lean}`g` analytic on a neighbourhood of {lean}`closedBall c T`, {lean}`f` is bounded by {lean}`M`
+on {lean}`sphere c T` and every $`x \in s` satisfies $`\|x - c\| < T`, then
+{lean}`‖g z‖ ≤ M / ∏ x ∈ s, (T - ‖x - c‖) ^ k x` on the disc. -/
 private theorem norm_le_div_prod_of_eq_prod_pow_smul (hT : 0 < T) {g : ℂ → E}
     (hg : AnalyticOnNhd ℂ g (closedBall c T)) (hfg : ∀ z, f z = (∏ x ∈ s, (z - x) ^ k x) • g z)
     (hsT : ∀ x ∈ s, ‖x - c‖ < T) (hM : ∀ w ∈ sphere c T, ‖f w‖ ≤ M) {z : ℂ}
@@ -140,10 +152,10 @@ private theorem norm_le_div_prod_of_eq_prod_pow_smul (hT : 0 < T) {g : ℂ → E
   exact Complex.norm_le_of_forall_mem_frontier_norm_le isBounded_ball
     (hg.differentiableOn.diffContOnCl_ball subset_rfl) hgM (by rwa [closure_ball c hT.ne'])
 
-/-- **Schwarz's lemma with prescribed zeros.** If `f` is analytic on a neighbourhood of
-`closedBall c T`, bounded by `M` on `sphere c T`, and vanishes to order at least `k x` at each
-point `x` of a finite set `s ⊆ ball c T`, then on `closedBall c T`
-`‖f z‖ ≤ M * ∏ x ∈ s, (‖z - x‖ / (T - ‖x - c‖)) ^ k x`. -/
+/-- *Schwarz's lemma with prescribed zeros.* If {lean}`f` is analytic on a neighbourhood of
+{lean}`closedBall c T`, bounded by {lean}`M` on {lean}`sphere c T`, and vanishes to order at least
+$`k(x)` at each point $`x` of a finite set $`s \subseteq \operatorname{ball}(c, T)`, then on
+{lean}`closedBall c T` {lean}`‖f z‖ ≤ M * ∏ x ∈ s, (‖z - x‖ / (T - ‖x - c‖)) ^ k x`. -/
 theorem norm_le_mul_prod_div_pow (hf : AnalyticOnNhd ℂ f (closedBall c T))
     (hk : ∀ x ∈ s, (k x : ℕ∞) ≤ analyticOrderAt f x) (hs : (s : Set ℂ) ⊆ ball c T)
     (hM : ∀ w ∈ sphere c T, ‖f w‖ ≤ M) {z : ℂ} (hz : z ∈ closedBall c T) :
@@ -167,10 +179,12 @@ theorem norm_le_mul_prod_div_pow (hf : AnalyticOnNhd ℂ f (closedBall c T))
         simp only [Q, div_pow, Finset.prod_div_distrib]
         ring
 
-/-- **Schwarz's lemma for the first nonvanishing derivative.** If `f` is analytic on a
-neighbourhood of `closedBall c T`, bounded by `M` on `sphere c T`, and vanishes to order at least
-`k x` at each point `x` of a finite set `s ⊆ ball c T`, then at every `a ∈ s`
-`‖f⁽ᵏ⁽ᵃ⁾⁾(a)‖ ≤ k(a)! M / (T - ‖a - c‖) ^ k(a) * ∏ x ∈ s \ {a}, (‖a - x‖ / (T - ‖x - c‖)) ^ k x`. -/
+/-- *Schwarz's lemma for the first nonvanishing derivative.* If {lean}`f` is analytic on a
+neighbourhood of {lean}`closedBall c T`, bounded by {lean}`M` on {lean}`sphere c T`, and vanishes to
+order at least $`k(x)` at each point $`x` of a finite set $`s \subseteq \operatorname{ball}(c, T)`,
+then at every $`a \in s`
+$`\|f^{(k(a))}(a)\| \le \frac{k(a)!\, M}{(T - \|a - c\|)^{k(a)}} \cdot \prod_{x \in s \setminus \{a\}} \left(\frac{\|a - x\|}{T - \|x - c\|}\right)^{k(x)}`.
+-/
 theorem norm_iteratedDeriv_le_mul_prod_div_pow (hf : AnalyticOnNhd ℂ f (closedBall c T))
     (hk : ∀ x ∈ s, (k x : ℕ∞) ≤ analyticOrderAt f x) (hs : (s : Set ℂ) ⊆ ball c T)
     (hM : ∀ w ∈ sphere c T, ‖f w‖ ≤ M) {a : ℂ} (ha : a ∈ s) :
@@ -215,10 +229,11 @@ theorem norm_iteratedDeriv_le_mul_prod_div_pow (hf : AnalyticOnNhd ℂ f (closed
         simp only [div_pow, Finset.prod_div_distrib]
         field_simp
 
-/-- **Schwarz's lemma with prescribed zeros**, in the form `M * (3 * R / T) ^ ∑ x ∈ s, k x`. If
-`f` is analytic on a neighbourhood of `closedBall c T`, bounded by `M` on `sphere c T`, and
-vanishes to order at least `k x` at each point `x` of a finite set `s ⊆ closedBall c R`, where
-`3 * R ≤ T`, then `‖f z‖ ≤ M * (3 * R / T) ^ ∑ x ∈ s, k x` on `closedBall c R`. -/
+/-- *Schwarz's lemma with prescribed zeros*, in the form {lean}`M * (3 * R / T) ^ ∑ x ∈ s, k x`. If
+{lean}`f` is analytic on a neighbourhood of {lean}`closedBall c T`, bounded by {lean}`M` on
+{lean}`sphere c T`, and vanishes to order at least $`k(x)` at each point $`x` of a finite set
+$`s \subseteq \operatorname{closedBall}(c, R)`, where $`3 \cdot R \le T`, then
+{lean}`‖f z‖ ≤ M * (3 * R / T) ^ ∑ x ∈ s, k x` on {lean}`closedBall c R`. -/
 theorem norm_le_mul_three_mul_div_pow {R : ℝ} (hf : AnalyticOnNhd ℂ f (closedBall c T))
     (hk : ∀ x ∈ s, (k x : ℕ∞) ≤ analyticOrderAt f x) (hs : (s : Set ℂ) ⊆ closedBall c R)
     (hRT : 3 * R ≤ T) (hM : ∀ w ∈ sphere c T, ‖f w‖ ≤ M) {z : ℂ}
@@ -261,10 +276,11 @@ theorem norm_le_mul_three_mul_div_pow {R : ℝ} (hf : AnalyticOnNhd ℂ f (close
 
 end TauCeti
 
-/-- **Schwarz's lemma for a zero of order `T` on an open disc.** If `g` is holomorphic and bounded
-by `M` on the open disc `Metric.ball c ρ` and vanishes to order at least `T` at the centre `c`,
-then `‖g w‖ ≤ M * (‖w - c‖ / ρ) ^ T` throughout `Metric.ball c ρ`. Unlike
-`TauCeti.norm_le_mul_prod_div_pow`, no continuity up to the boundary circle is required. -/
+/-- *Schwarz's lemma for a zero of order {lean}`T` on an open disc.* If {lean}`g` is holomorphic and
+bounded by {lean}`M` on the open disc {lean}`Metric.ball c ρ` and vanishes to order at least
+{lean}`T` at the centre {lean}`c`, then {lean}`‖g w‖ ≤ M * (‖w - c‖ / ρ) ^ T` throughout
+{lean}`Metric.ball c ρ`. Unlike {name}`TauCeti.norm_le_mul_prod_div_pow`, no continuity up to the
+boundary circle is required. -/
 theorem Complex.norm_le_mul_div_pow_of_le_analyticOrderAt {V : Type*} [NormedAddCommGroup V]
     [NormedSpace ℂ V] {g : ℂ → V} {c : ℂ} {ρ M : ℝ}
     (hd : DifferentiableOn ℂ g (Metric.ball c ρ)) (hM : ∀ w ∈ Metric.ball c ρ, ‖g w‖ ≤ M)

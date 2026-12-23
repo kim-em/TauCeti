@@ -11,35 +11,39 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Affine
 import TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Translation
 import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex.VertexSector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stabilizers of ideal vertices in locally finite tessellations
 
-Let `P` be a convex hyperbolic polygon with an ideal vertex `ξ`, and let `Γ ≤ PSL(2, ℝ)` be a
-subgroup whose translates of `P` form a locally finite family. Then every nonidentity element of
-`Γ` fixing `ξ` is parabolic.
+Let $`P` be a convex hyperbolic polygon with an ideal vertex $`\xi`, and let
+$`\Gamma \le \operatorname{PSL}(2, \mathbb{R})` be a subgroup whose translates of $`P` form a
+locally finite family. Then every nonidentity element of $`\Gamma` fixing $`\xi` is parabolic.
 
-Such an element fixes a point of the ideal boundary, so it is not elliptic. If it were
-hyperbolic, then after moving `ξ` to `∞` it would act as `z ↦ μ * z + c` with `μ ≠ 1`, and either
-it or its inverse would contract towards its second fixed point `x₀ ∈ ℝ`. Near `∞`, `P` is a
-vertical strip, and the contracting powers carry it into thinner and thinner strips approaching the
-vertical geodesic over `x₀`. So infinitely many distinct translates of `P` meet every neighbourhood
-of `x₀ + i`, contradicting local finiteness.
+Such an element fixes a point of the ideal boundary, so it is not elliptic. If it were hyperbolic,
+then after moving $`\xi` to $`\infty` it would act as $`z \mapsto \mu \cdot z + c` with
+$`\mu \ne 1`, and either it or its inverse would contract towards its second fixed point
+$`x_0 \in \mathbb{R}`. Near $`\infty`, $`P` is a vertical strip, and the contracting powers carry it
+into thinner and thinner strips approaching the vertical geodesic over $`x_0`. So infinitely many
+distinct translates of $`P` meet every neighbourhood of $`x_0 + i`, contradicting local finiteness.
 
 Applied to the cycle transformations of a side-paired polygon, this gives the parabolic cycle
 condition of Poincaré's polygon theorem at every ideal vertex of a locally finite fundamental
-polygon (`ConvexPolygon.SidePairing.isParabolic_cycleMap_of_locallyFinite`).
+polygon
+({name (scope := "TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.ParabolicCycle")}`ConvexPolygon.SidePairing.isParabolic_cycleMap_of_locallyFinite`).
 
 ## Main result
 
-* `ConvexPolygon.isParabolic_of_smul_eq_self_of_locallyFinite`: in a locally finite tessellation,
-  a nonidentity element fixing an ideal vertex is parabolic.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.isParabolic_of_smul_eq_self_of_locallyFinite)}`ConvexPolygon.isParabolic_of_smul_eq_self_of_locallyFinite`:
+  in a locally finite tessellation, a nonidentity element fixing an ideal vertex is parabolic.
 
 ## References
 
-* Alan Beardon, *The Geometry of Discrete Groups*, Graduate Texts in Mathematics 91,
+* Alan Beardon, _The Geometry of Discrete Groups_, Graduate Texts in Mathematics 91,
   Springer, 1983, Chapter 9 (locally finite fundamental domains and their cycles).
-* Svetlana Katok, *Fuchsian Groups*, Chicago Lectures in Mathematics, University of Chicago
+* Svetlana Katok, _Fuchsian Groups_, Chicago Lectures in Mathematics, University of Chicago
   Press, 1992, Chapter 4 (fundamental regions and their vertices at infinity).
 -/
 
@@ -52,10 +56,12 @@ namespace TauCeti.UpperHalfPlane.ConvexPolygon
 
 variable {n : ℕ} [NeZero n] {P : ConvexPolygon n}
 
-/-- A contracting affine map at an ideal vertex destroys local finiteness: if `g` moves the ideal
-vertex `ξ` of `P` to `∞` and `g S g⁻¹` acts as `z ↦ μ * z + c` with `μ < 1` (necessarily `0 < μ`,
-as the map preserves `ℍ`), then the translates of `P` by the powers of `S` accumulate at
-`g⁻¹ • (x₀ + i)`, where `x₀` is the fixed point of `z ↦ μ * z + c` on `ℝ`. -/
+/-- A contracting affine map at an ideal vertex destroys local finiteness: if {lean}`g` moves the
+ideal vertex {lean}`ξ` of {lean}`P` to $`\infty` and $`g S g^{-1}` acts as
+$`z \mapsto \mu \cdot z + c` with $`\mu < 1` (necessarily $`0 < \mu`, as the map preserves
+$`\mathbb{H}`), then the translates of {lean}`P` by the powers of {lean}`S` accumulate at
+$`g^{-1} \cdot (x_0 + i)`, where $`x_0` is the fixed point of $`z \mapsto \mu \cdot z + c` on
+$`\mathbb{R}`. -/
 private theorem not_locallyFinite_of_coe_conj_smul_eq {j : Fin n} {ξ : OnePoint ℝ}
     (hj : P.vertex j = .inr ξ) {g : PSL(2, ℝ)} (hg : g • ξ = ∞) {Γ : Subgroup PSL(2, ℝ)}
     {S : PSL(2, ℝ)} (hS : S ∈ Γ) {μ c : ℝ} (hμ₁ : μ < 1)
@@ -111,10 +117,10 @@ private theorem not_locallyFinite_of_coe_conj_smul_eq {j : Fin n} {ξ : OnePoint
     rw [← carrier_smul]
     exact hw (hN _ (Nat.le_add_left _ _)).2
 
-/-- **Nonidentity stabilizers of an ideal vertex are parabolic in a locally finite tessellation.**
-Let `ξ` be an ideal vertex of the convex polygon `P`, and let the translates of `P` by a subgroup
-`Γ` of `PSL(2, ℝ)` form a locally finite family. Then every nonidentity element of `Γ` fixing `ξ`
-is parabolic. -/
+/-- *Nonidentity stabilizers of an ideal vertex are parabolic in a locally finite tessellation.* Let
+{lean}`ξ` be an ideal vertex of the convex polygon {lean}`P`, and let the translates of {lean}`P` by
+a subgroup {lean}`Γ` of $`\operatorname{PSL}(2, \mathbb{R})` form a locally finite family. Then
+every nonidentity element of {lean}`Γ` fixing {lean}`ξ` is parabolic. -/
 theorem isParabolic_of_smul_eq_self_of_locallyFinite {j : Fin n} {ξ : OnePoint ℝ}
     (hj : P.vertex j = .inr ξ) {Γ : Subgroup PSL(2, ℝ)}
     (hlf : LocallyFinite fun δ : Γ ↦ (δ : PSL(2, ℝ)) • P.carrier) {γ : PSL(2, ℝ)} (hγ : γ ∈ Γ)

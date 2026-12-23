@@ -10,6 +10,8 @@ public import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.ExtSegment
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.IdealBoundary
 import TauCeti.Analysis.Complex.UpperHalfPlane.Bisector.Geometry
 
+set_option doc.verso true
+
 /-!
 # Hyperbolic convex hulls of ideal sets
 
@@ -32,7 +34,8 @@ open scoped ContDiff Manifold MatrixGroups OnePoint Pointwise
 
 namespace TauCeti.UpperHalfPlane
 
-/-- The intersection of the closed hyperbolic half-planes whose ideal boundaries contain `S`. -/
+/-- The intersection of the closed hyperbolic half-planes whose ideal boundaries contain {lean}`S`.
+-/
 def idealConvexHull (S : Set (OnePoint ℝ)) : Set ℍ :=
   ⋂ g : PSL(2, ℝ), ⋂ (_ : S ⊆ idealBoundary (closure (leftHalfPlane g))),
     closure (leftHalfPlane g)
@@ -95,7 +98,7 @@ theorem idealConvexHull_smul (g : PSL(2, ℝ)) (S : Set (OnePoint ℝ)) :
       exact (mul_left_surjective g).iInter_comp fun k : PSL(2, ℝ) ↦
         ⋂ (_ : g • S ⊆ idealBoundary (closure (leftHalfPlane k))), closure (leftHalfPlane k)
 
-/-- The geodesic piece between two points of the hull, allowing endpoints in `closure S`
+/-- The geodesic piece between two points of the hull, allowing endpoints in {lean}`closure S`
 at infinity, is contained in the hull. -/
 theorem extGeodesicSegment_subset_idealConvexHull {S : Set (OnePoint ℝ)} {p q : ℍ ⊕ OnePoint ℝ}
     (hp : Sum.elim (· ∈ idealConvexHull S) (· ∈ closure S) p)
@@ -111,7 +114,7 @@ theorem extGeodesicSegment_subset_idealConvexHull {S : Set (OnePoint ℝ)} {p q 
         (((isClosed_idealBoundary _).closure_subset_iff.2 hg) hr)
   exact extGeodesicSegment_subset_closure_leftHalfPlane (point p hp) (point q hq) hz
 
-/-- A full geodesic whose ideal endpoints lie in `closure S` lies in its ideal convex hull. -/
+/-- A full geodesic whose ideal endpoints lie in {lean}`closure S` lies in its ideal convex hull. -/
 theorem range_geodesicLine_subset_idealConvexHull {S : Set (OnePoint ℝ)} {g : PSL(2, ℝ)}
     (h₀ : g • ((0 : ℝ) : OnePoint ℝ) ∈ closure S)
     (hInf : g • (∞ : OnePoint ℝ) ∈ closure S) :

@@ -10,6 +10,8 @@ import Mathlib.Analysis.Complex.UpperHalfPlane.FixedPoints
 import TauCeti.Analysis.Complex.UpperHalfPlane.Bisector.Geometry
 import TauCeti.MeasureTheory.Group.IsometricSMul
 
+set_option doc.verso true
+
 /-!
 # Uniqueness of projective lifts for countable hyperbolic quotients
 

@@ -9,54 +9,64 @@ public import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Permut
 public import TauCeti.GroupTheory.Perm.OrbitCount.Basic
 import TauCeti.Combinatorics.ChordDiagram
 import TauCeti.Combinatorics.PermutationTriple.EulerCharacteristic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cell count of a side-paired polygon
 
-Let `σ` pair the sides of a convex hyperbolic `n`-gon `P`, with vertices in `ℍ ∪ ∂ℍ`. Gluing `P`
-along `σ`, and filling in a point at each ideal vertex cycle, gives a closed surface with a cell
-decomposition read off the polygon:
+Let $`\sigma` pair the sides of a convex hyperbolic $`n`-gon $`P`, with vertices in
+$`\mathbb{H} \cup \partial\mathbb{H}`. Gluing $`P` along $`\sigma`, and filling in a point at each
+ideal vertex cycle, gives a closed surface with a cell decomposition read off the polygon:
 
-* one `0`-cell for each finite vertex cycle, one for each ideal vertex cycle, and one at the
-  midpoint of each of the `k` self-paired sides;
-* one `1`-cell for each pair of sides, `σ.SideRepresentative`, a self-paired side being folded
-  onto its half;
-* one `2`-cell, the interior of `P`.
+* one $`0`-cell for each finite vertex cycle, one for each ideal vertex cycle, and one at the
+  midpoint of each of the $`k` self-paired sides;
+* one $`1`-cell for each pair of sides,
+  {name (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.SideRepresentative)}`SidePairing.SideRepresentative`,
+  a self-paired side being folded onto its half;
+* one $`2`-cell, the interior of $`P`.
 
-Its alternating cell count is `SidePairing.cellEulerChar`, the integer
-`V + c + k - E + 1` for `V` finite vertex cycles, `c` ideal vertex cycles and `E` pairs of sides.
-For a fundamental polygon of a Fuchsian group `Γ` this is the Euler characteristic of the
-compactified quotient `X(Γ)`; for a compact polygon this identification is
-`SidePairing.eulerChar_orbitRel_quotient_eq_cellEulerChar`.
+Its alternating cell count is
+{forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.cellEulerChar)}`SidePairing.cellEulerChar`,
+the integer $`V + c + k - E + 1` for $`V` finite vertex cycles, $`c` ideal vertex cycles and $`E`
+pairs of sides. For a fundamental polygon of a Fuchsian group $`\Gamma` this is the Euler
+characteristic of the compactified quotient $`X(\Gamma)`; for a compact polygon this identification
+is
+{name (scope := "TauCeti.Analysis.Complex.Fuchsian.Polygon.EulerCharacteristic")}`TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.eulerChar_orbitRel_quotient_eq_cellEulerChar`.
 
 This file shows, from the combinatorics of the gluing alone, that the cell count has the two
-properties of the Euler characteristic of a closed connected orientable surface: it is at most
-`2` and it is even. The vertex cycles are the cycles of the successor permutation
-`σ.next = finRotate n * σ.pair` (`next_eq_finRotate_mul`), and the pairs of sides are the orbits
-of the involution `σ.pair` (`orbitCount_pair`); both orbit counts come from the permutation
-triple of `σ`. The bound is then the boundary-count bound for a one-vertex chord diagram,
-`Equiv.Perm.orbitCount_finRotate_mul_add_orbitCount_le`: each pair of sides glued adds at most
-one vertex cycle. The parity is the multiplicativity of the sign of a
-permutation: the cell count is the Euler characteristic of the permutation triple
-`PermutationTriple.ofTwo σ.pair (finRotate n)`, which is even
-(`TauCeti.PermutationTriple.even_eulerChar`).
+properties of the Euler characteristic of a closed connected orientable surface: it is at most $`2`
+and it is even. The vertex cycles are the cycles of the successor permutation
+{forward_lean (ns := TauCeti.UpperHalfPlane)}`∀ {n : ℕ} [NeZero n] {P : ConvexPolygon n} (σ : P.SidePairing), σ.next = finRotate n * σ.pair`
+({forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.next_eq_finRotate_mul)}`next_eq_finRotate_mul`),
+and the pairs of sides are the orbits of the involution $`\operatorname{pair}_\sigma`
+({name (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.orbitCount_pair)}`orbitCount_pair`);
+both orbit counts come from the permutation triple of $`\sigma`. The bound is then the
+boundary-count bound for a one-vertex chord diagram,
+{name}`Equiv.Perm.orbitCount_finRotate_mul_add_orbitCount_le`: each pair of sides glued adds at most
+one vertex cycle. The parity is the multiplicativity of the sign of a permutation: the cell count is
+the Euler characteristic of the permutation triple
+{lean}`fun {n : ℕ} [NeZero n] {P : TauCeti.UpperHalfPlane.ConvexPolygon n} (σ : P.SidePairing) => TauCeti.PermutationTriple.ofTwo σ.pair (finRotate n)`,
+which is even ({name}`TauCeti.PermutationTriple.even_eulerChar`).
 
 ## Main definitions
 
-* `TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.cellEulerChar`: the alternating cell count
-  `V + c + k - E + 1` of the gluing of `P` along `σ`.
+* {forward}`TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.cellEulerChar`: the alternating cell
+  count $`V + c + k - E + 1` of the gluing of $`P` along $`\sigma`.
 
 ## Main results
 
-* `TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.cellEulerChar_le_two`: the cell count is at
-  most `2`.
-* `TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.even_cellEulerChar`: the cell count is even.
+* {forward}`TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.cellEulerChar_le_two`: the cell count
+  is at most $`2`.
+* {forward}`TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.even_cellEulerChar`: the cell count is
+  even.
 
 ## References
 
-* Alan Beardon, *The Geometry of Discrete Groups*, Graduate Texts in Mathematics 91, Springer,
+* Alan Beardon, _The Geometry of Discrete Groups_, Graduate Texts in Mathematics 91, Springer,
   1983, §§9.2–9.3 and 10.4 (the quotient of a fundamental polygon and its genus).
-* S. K. Lando, A. K. Zvonkin, *Graphs on Surfaces and Their Applications*, Encyclopaedia of
+* S. K. Lando, A. K. Zvonkin, _Graphs on Surfaces and Their Applications_, Encyclopaedia of
   Mathematical Sciences 141, Springer 2004, Proposition 1.5.3 (the Euler characteristic of a
   surface glued from permutations is at most two and even).
 -/
@@ -71,18 +81,18 @@ variable {n : ℕ} [NeZero n] {P : ConvexPolygon n} (σ : P.SidePairing)
 
 /-! ### The successor permutation -/
 
-/-- The side-pairing successor `j ↦ σ.pair j + 1` is the involution `σ.pair` followed by the
-rotation of the vertex indices. -/
+/-- The side-pairing successor {lean}`fun j ↦ σ.pair j + 1` is the involution {lean}`σ.pair`
+followed by the rotation of the vertex indices. -/
 theorem next_eq_finRotate_mul : σ.next = finRotate n * σ.pair := by
   ext j
   rw [next_apply, Perm.mul_apply, finRotate_apply]
 
 /-! ### The cell count -/
 
-/-- The **cell count** of the gluing of `P` along `σ`: the number `V + c + k - E + 1` of `0`-cells
-minus `1`-cells plus `2`-cells of the cell decomposition with the `V` finite vertex cycles, the
-`c` ideal vertex cycles and the midpoints of the `k` self-paired sides as vertices, the `E` pairs
-of sides as edges, and the interior of `P` as its one face. -/
+/-- The *cell count* of the gluing of {lean}`P` along {lean}`σ`: the number $`V + c + k - E + 1` of
+$`0`-cells minus $`1`-cells plus $`2`-cells of the cell decomposition with the $`V` finite vertex
+cycles, the $`c` ideal vertex cycles and the midpoints of the $`k` self-paired sides as vertices,
+the $`E` pairs of sides as edges, and the interior of {lean}`P` as its one face. -/
 noncomputable def cellEulerChar : ℤ :=
   Nat.card σ.FiniteVertexCycle + Nat.card σ.IdealVertexCycle +
     Nat.card {i : Fin n // σ.pair i = i} - Nat.card σ.SideRepresentative + 1
@@ -93,16 +103,16 @@ theorem cellEulerChar_def :
       Nat.card {i : Fin n // σ.pair i = i} - Nat.card σ.SideRepresentative + 1 :=
   (rfl)
 
-/-- The cell count through the permutations `σ.next` and `σ.pair`: it is
-`orbitCount σ.next + orbitCount σ.pair - n + 1`, the Euler characteristic of the one-vertex chord
-diagram of `σ.pair` with its boundary cycles capped. -/
+/-- The cell count through the permutations {lean}`σ.next` and {lean}`σ.pair`: it is
+{lean}`orbitCount σ.next + orbitCount σ.pair - n + 1`, the Euler characteristic of the one-vertex
+chord diagram of {lean}`σ.pair` with its boundary cycles capped. -/
 theorem cellEulerChar_eq_orbitCount :
     σ.cellEulerChar = orbitCount σ.next + orbitCount σ.pair - n + 1 := by
   have h := σ.two_mul_natCard_sideRepresentative
   rw [cellEulerChar_def, orbitCount_next, orbitCount_pair]
   omega
 
-/-- **The cell count is at most two.** Gluing the sides of a polygon in pairs leaves at most one
+/-- *The cell count is at most two.* Gluing the sides of a polygon in pairs leaves at most one
 more vertex cycle than there are pairs of sides. -/
 theorem cellEulerChar_le_two : σ.cellEulerChar ≤ 2 := by
   have h := σ.pair.orbitCount_finRotate_mul_add_orbitCount_le
@@ -110,9 +120,9 @@ theorem cellEulerChar_le_two : σ.cellEulerChar ≤ 2 := by
   rw [cellEulerChar_eq_orbitCount]
   omega
 
-/-- **The cell count is even**, as the Euler characteristic of a closed orientable surface is:
-it is the Euler characteristic of the permutation triple with components `σ.pair` and the
-rotation of the vertex indices, whose third component is `σ.next⁻¹`. -/
+/-- *The cell count is even*, as the Euler characteristic of a closed orientable surface is:
+it is the Euler characteristic of the permutation triple with components {lean}`σ.pair` and the
+rotation of the vertex indices, whose third component is {lean}`σ.next⁻¹`. -/
 theorem even_cellEulerChar : Even σ.cellEulerChar := by
   have hrot : orbitCount (finRotate n) = 1 := by simp [orbitCount_finRotate, NeZero.ne n]
   have h : σ.cellEulerChar = (PermutationTriple.ofTwo σ.pair (finRotate n)).eulerChar := by

@@ -7,24 +7,27 @@ module
 
 public import TauCeti.Analysis.Complex.RiemannSurface.Differential.Sheaf
 public import TauCeti.Analysis.Meromorphic.OrderFiltration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Coordinate germs of sections of `Ω_D`
+# Coordinate germs of sections of $`\Omega_D`
 
-Let `X` be a Riemann surface and `D` a divisor on `X`. A global section `s` of the sheaf `Ω_D`,
-read as a `1`-form, has at each point `x` a coefficient in the preferred chart at `x`; its germ is
-a meromorphic germ at `chartAt ℂ x x`, the *coordinate germ* of `s` at `x`
-(`TauCeti.RiemannSurface.differentialSections.toChartGerm`). It has the order of the `1`-form, so
-it satisfies the order bound of `Ω_D`
-(`TauCeti.RiemannSurface.differentialSections.toChartGerm_mem_orderGE`), and it does not change
-under the inclusion `Ω_D ⟶ Ω_E` for `D ≤ E`
-(`TauCeti.RiemannSurface.differentialSections.toChartGerm_differentialSheafMapOfLE`). It is how
-local germ constructions, such as residues, are applied to global sections of `Ω_D`.
+Let $`X` be a Riemann surface and $`D` a divisor on $`X`. A global section $`s` of the sheaf
+$`\Omega_D`, read as a $`1`-form, has at each point $`x` a coefficient in the preferred chart at
+$`x`; its germ is a meromorphic germ at $`\operatorname{chartAt}(\mathbb{C}, x, x)`, the _coordinate
+germ_ of $`s` at $`x` ({forward}`TauCeti.RiemannSurface.differentialSections.toChartGerm`). It has
+the order of the $`1`-form, so it satisfies the order bound of $`\Omega_D`
+({forward}`TauCeti.RiemannSurface.differentialSections.toChartGerm_mem_orderGE`), and it does not
+change under the inclusion $`\Omega_D \longrightarrow \Omega_E` for $`D \le E`
+({forward}`TauCeti.RiemannSurface.differentialSections.toChartGerm_differentialSheafMapOfLE`). It is
+how local germ constructions, such as residues, are applied to global sections of $`\Omega_D`.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
-  §§9 and 17 (differential forms in local coordinates and the sheaves `Ω_D`).
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
+  §§9 and 17 (differential forms in local coordinates and the sheaves $`\Omega_D`).
 -/
 
 public noncomputable section
@@ -39,8 +42,8 @@ open TauCeti.AlgebraicGeometry (WeilDivisor)
 variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] {D : WeilDivisor X}
 
 variable (D) in
-/-- The **coordinate germ** of a global section of `Ω_D` at `x`: the germ of its coefficient in
-the preferred chart at `x`. -/
+/-- The *coordinate germ* of a global section of $`\Omega_D` at {lean}`x`: the germ of its
+coefficient in the preferred chart at {lean}`x`. -/
 def toChartGerm (x : X) : differentialSections D ⊤ →ₗ[ℂ] meromorphicGerms ℂ (chartAt ℂ x x) where
   toFun s := meromorphicGerms.mk ((toOneForm D s).coeff (chartAt ℂ x))
     ((OneForm.meromorphicAt_def _ _).1 (isDifferentialSectionAt_toOneForm s x).meromorphicAt)
@@ -65,20 +68,21 @@ theorem coe_toChartGerm (x : X) (s : differentialSections D ⊤) :
       ((toOneForm D s).coeff (chartAt ℂ x) : ℂ → ℂ) :=
   meromorphicGerms.coe_mk _ _
 
-/-- The coordinate germ has the order of the `1`-form. -/
+/-- The coordinate germ has the order of the $`1`-form. -/
 @[simp]
 theorem order_toChartGerm (x : X) (s : differentialSections D ⊤) :
     meromorphicGerms.order (toChartGerm D x s) = (toOneForm D s).order x := by
   rw [toChartGerm_apply, meromorphicGerms.order_mk, OneForm.order_def]
 
-/-- The coordinate germ of a section of `Ω_D` satisfies the order bound of `Ω_D`. -/
+/-- The coordinate germ of a section of $`\Omega_D` satisfies the order bound of $`\Omega_D`. -/
 theorem toChartGerm_mem_orderGE (x : X) (s : differentialSections D ⊤) :
     toChartGerm D x s ∈ meromorphicGerms.orderGE (chartAt ℂ x x) (-D x) := by
   rw [meromorphicGerms.mem_orderGE, order_toChartGerm]
   exact (isDifferentialSectionAt_toOneForm s x).neg_le_order
 
-/-- If the `1`-form of a section `s` agrees with a `1`-form `θ` on a punctured neighbourhood of
-`x`, the coordinate germ of `s` at `x` is the germ of the coefficient of `θ`. -/
+/-- If the $`1`-form of a section {lean}`s` agrees with a $`1`-form {lean}`θ` on a punctured
+neighbourhood of {lean}`x`, the coordinate germ of {lean}`s` at {lean}`x` is the germ of the
+coefficient of {lean}`θ`. -/
 theorem toChartGerm_eq_mk {x : X} {s : differentialSections D ⊤} {θ : OneForm X}
     (hθ : θ.MeromorphicAt x) (h : ∀ᶠ y in 𝓝[≠] x, toOneForm D s y = θ y) :
     toChartGerm D x s =
@@ -87,8 +91,8 @@ theorem toChartGerm_eq_mk {x : X} {s : differentialSections D ⊤} {θ : OneForm
     rw [coe_toChartGerm, meromorphicGerms.coe_mk]
     exact Germ.coe_eq.2 (OneForm.coeff_chartAt_eventuallyEq h)
 
-/-- The inclusion `Ω_D ⟶ Ω_E` for `D ≤ E` does not change coordinate germs, although it changes
-the normalized values at the new poles. -/
+/-- The inclusion $`\Omega_D \longrightarrow \Omega_E` for $`D \le E` does not change coordinate
+germs, although it changes the normalized values at the new poles. -/
 theorem toChartGerm_differentialSheafMapOfLE {E : WeilDivisor X} (h : D ≤ E) (x : X)
     (s : (differentialSheaf D).obj.obj (op ⊤)) :
     toChartGerm E x (differentialSheafSectionsEquiv E ⊤

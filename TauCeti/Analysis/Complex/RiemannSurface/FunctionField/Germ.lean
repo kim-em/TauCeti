@@ -8,21 +8,24 @@ module
 public import TauCeti.Analysis.Complex.RiemannSurface.FunctionField.Order
 public import TauCeti.Analysis.Meromorphic.OrderFiltration
 import TauCeti.Geometry.Manifold.ChartedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate germs of meromorphic functions on a Riemann surface
 
-Let `X` be a connected Riemann surface. Reading the finite part of a meromorphic function `f` in
-the preferred chart at `x` gives a meromorphic germ at `chartAt ℂ x x`, the *coordinate germ* of
-`f` at `x` (`TauCeti.RiemannSurface.MeromorphicFunction.toChartGerm`). This is an algebra map
-from the field of meromorphic functions to the field of meromorphic germs, and it preserves
-orders (`TauCeti.RiemannSurface.MeromorphicFunction.order_toChartGerm`). It is how local germ
-constructions, such as principal parts and residues, are applied to global meromorphic
-functions.
+Let $`X` be a connected Riemann surface. Reading the finite part of a meromorphic function $`f` in
+the preferred chart at $`x` gives a meromorphic germ at $`\operatorname{chartAt}(\mathbb{C}, x, x)`,
+the _coordinate germ_ of $`f` at $`x`
+({forward}`TauCeti.RiemannSurface.MeromorphicFunction.toChartGerm`). This is an algebra map from the
+field of meromorphic functions to the field of meromorphic germs, and it preserves orders
+({forward}`TauCeti.RiemannSurface.MeromorphicFunction.order_toChartGerm`). It is how local germ
+constructions, such as principal parts and residues, are applied to global meromorphic functions.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
   §§1 and 16 (meromorphic functions in local coordinates).
 -/
 
@@ -36,8 +39,8 @@ namespace TauCeti.RiemannSurface.MeromorphicFunction
 variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(ℂ) 1 X]
   [ConnectedSpace X]
 
-/-- The **coordinate germ** of a meromorphic function at `x`: the germ of its finite part read
-in the preferred chart at `x`, as an algebra map to the field of meromorphic germs. -/
+/-- The *coordinate germ* of a meromorphic function at {lean}`x`: the germ of its finite part read
+in the preferred chart at {lean}`x`, as an algebra map to the field of meromorphic germs. -/
 def toChartGerm (x : X) : MeromorphicFunction X →ₐ[ℂ] meromorphicGerms ℂ (chartAt ℂ x x) where
   toFun f := meromorphicGerms.mk (f.finitePart ∘ (chartAt ℂ x).symm)
     ((meromorphicAt_def _ _).1 (f.meromorphicAt_finitePart x))

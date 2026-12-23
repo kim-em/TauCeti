@@ -12,28 +12,32 @@ public import TauCeti.Topology.FilledIn
 import TauCeti.Analysis.Calculus.Deriv.Polynomial
 import TauCeti.Analysis.Complex.PowerSeries.Approximation
 import TauCeti.Analysis.Complex.Runge.Rational.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Forward Runge approximation theorems
 
-Building on rational-kernel Runge approximation (`IsCompact.exists_rational_norm_sub_sum_smul_lt` in
-`TauCeti.Analysis.Complex.Runge.Rational.Basic`) and entire power-series truncation
-(`Differentiable.exists_polynomial_norm_sub_lt` in
-`TauCeti.Analysis.Complex.PowerSeries.Approximation`), this file provides the forward Runge
+Building on rational-kernel Runge approximation
+({name}`IsCompact.exists_rational_norm_sub_sum_smul_lt` in
+{module}`TauCeti.Analysis.Complex.Runge.Rational.Basic`) and entire power-series truncation
+({name}`Differentiable.exists_polynomial_norm_sub_lt` in
+{module}`TauCeti.Analysis.Complex.PowerSeries.Approximation`), this file provides the forward Runge
 approximation theorems without pulling in the holomorphic-hull or exhaustion machinery:
 
-* `TauCeti.IsFilledIn.exists_differentiableOn_norm_sub_lt`: vector-valued uniform Runge
-  approximation on a compact set `K` filled in an arbitrary subset `Ω ⊆ ℂ` (without requiring `Ω`
-  to be open).
-* `TauCeti.IsFilledIn.exists_polynomial_norm_sub_lt`: uniform polynomial approximation on a compact
-  set `K` filled in `ℂ`.
+* {forward}`TauCeti.IsFilledIn.exists_differentiableOn_norm_sub_lt`: vector-valued uniform Runge
+  approximation on a compact set $`K` filled in an arbitrary subset $`\Omega \subseteq \mathbb{C}`
+  (without requiring $`\Omega` to be open).
+* {forward}`TauCeti.IsFilledIn.exists_polynomial_norm_sub_lt`: uniform polynomial approximation on a
+  compact set $`K` filled in $`\mathbb{C}`.
 
 ## References
 
-* A. Rainer, *Advanced Complex Analysis*, Theorem 11.1.
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, 3rd ed.,
+* A. Rainer, _Advanced Complex Analysis_, Theorem 11.1.
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, 3rd ed.,
   Theorem 1.3.1.
-* W. Rudin, *Real and Complex Analysis*, 3rd ed., Theorem 13.5.
+* W. Rudin, _Real and Complex Analysis_, 3rd ed., Theorem 13.5.
 -/
 
 public section
@@ -42,10 +46,12 @@ open Polynomial Set
 
 namespace TauCeti
 
-/-- **Runge's approximation theorem (vector-valued, arbitrary `Ω`).** Let `K` be a compact set
-filled in `Ω ⊆ ℂ` (without requiring `Ω` to be open), and let `f : ℂ → F` be holomorphic on an
-open neighbourhood `U` of `K` with values in a complex normed space `F`. For every `ε > 0` there is
-a function `g : ℂ → F` holomorphic on `Ω` such that `‖f z - g z‖ < ε` for all `z ∈ K`. -/
+/-- *Runge's approximation theorem (vector-valued, arbitrary {lean}`Ω`).* Let {lean}`K` be a compact
+set filled in $`\Omega \subseteq \mathbb{C}` (without requiring {lean}`Ω` to be open), and let
+$`f : \mathbb{C} \to F` be holomorphic on an open neighbourhood {lean}`U` of {lean}`K` with values
+in a complex normed space {lean}`F`. For every $`\varepsilon > 0` there is a function
+$`g : \mathbb{C} \to F` holomorphic on {lean}`Ω` such that $`\|f z - g z\| < \varepsilon` for all
+$`z \in K`. -/
 theorem IsFilledIn.exists_differentiableOn_norm_sub_lt {K Ω U : Set ℂ} {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℂ F] (hfill : IsFilledIn K Ω)
     (hK : IsCompact K) (hKΩ : K ⊆ Ω) (hU : IsOpen U) (hKU : K ⊆ U) {f : ℂ → F}
@@ -58,9 +64,9 @@ theorem IsFilledIn.exists_differentiableOn_norm_sub_lt {K Ω U : Set ℂ} {F : T
   exact (Polynomial.differentiableOn_eval_div_eval
     fun z hz h0 ↦ (hqΩ i z h0).1 hz).smul_const (f (ζ i))
 
-/-- **Polynomial Runge theorem (for filled compact sets).** If `K ⊆ ℂ` is compact and filled in
-`ℂ`, every function holomorphic on an open neighbourhood `U` of `K` can be uniformly approximated on
-`K` by complex polynomials. -/
+/-- *Polynomial Runge theorem (for filled compact sets).* If $`K \subseteq \mathbb{C}` is compact
+and filled in $`\mathbb{C}`, every function holomorphic on an open neighbourhood {lean}`U` of
+{lean}`K` can be uniformly approximated on {lean}`K` by complex polynomials. -/
 theorem IsFilledIn.exists_polynomial_norm_sub_lt {K U : Set ℂ} (hfill : IsFilledIn K univ)
     (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U) {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f U)
     {ε : ℝ} (hε : 0 < ε) :

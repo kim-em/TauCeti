@@ -11,6 +11,9 @@ public import TauCeti.Geometry.Manifold.Diffeomorph.RestrictScalars
 public import TauCeti.Geometry.Manifold.SmoothAmbientIsotopic.Basic
 import TauCeti.Geometry.Diffeomorphism.Composition
 import TauCeti.Geometry.Manifold.SmoothAmbientIsotopic.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Marked Riemann surfaces and smooth equivalence
@@ -20,22 +23,23 @@ complex curve, respecting the canonical complex orientation. A biholomorphism wi
 equivalence of marked surfaces if the transported marking is smoothly isotopic to the other
 marking. For two diffeomorphisms, the ambient isotopy of their underlying smooth maps gives
 a family of diffeomorphisms by composing the time slices with the initial map. Biholomorphisms
-are represented by diffeomorphisms over `ℂ`, whose maps and inverses are both holomorphic.
-Precomposition with `φ` gives an equivalent marking exactly when the isotopy class of the
-conjugate of `φ` on the complex curve contains a biholomorphism.
+are represented by diffeomorphisms over $`\mathbb{C}`, whose maps and inverses are both holomorphic.
+Precomposition with $`\varphi` gives an equivalent marking exactly when the isotopy class of the
+conjugate of $`\varphi` on the complex curve contains a biholomorphism.
 
 ## Main declarations
 
-* `TauCeti.MarkedRiemannSurface`: a Riemann surface with an orientation-preserving marking.
-* `TauCeti.MarkedRiemannSurface.Equivalent` and `TauCeti.MarkedRiemannSurface.setoid`: smooth
-  equivalence of marked surfaces, related by `TauCeti.MarkedRiemannSurface.setoid_r_iff`.
-* `TauCeti.MarkedRiemannSurface.equivalent_precomp_iff`: the biholomorphic automorphism criterion
-  for a change of marking on a fixed Riemann surface.
+* {forward}`TauCeti.MarkedRiemannSurface`: a Riemann surface with an orientation-preserving marking.
+* {forward}`TauCeti.MarkedRiemannSurface.Equivalent` and
+  {forward}`TauCeti.MarkedRiemannSurface.setoid`: smooth equivalence of marked surfaces, related by
+  {forward}`TauCeti.MarkedRiemannSurface.setoid_r_iff`.
+* {forward}`TauCeti.MarkedRiemannSurface.equivalent_precomp_iff`: the biholomorphic automorphism
+  criterion for a change of marking on a fixed Riemann surface.
 
 ## References
 
-* Y. Imayoshi and M. Taniguchi, *An Introduction to Teichmüller Spaces*, §1.3.
-* The `Marking` and `Space` modules in
+* Y. Imayoshi and M. Taniguchi, _An Introduction to Teichmüller Spaces_, §1.3.
+* The Marking and Space modules in
   [lean-low-dimensional-topology](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/tree/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/Geometry/Teichmuller)
   provide comparison interfaces for bundling the carrier and comparing its markings.
 -/
@@ -81,7 +85,7 @@ variable {o : Manifold.Orientation I S (Fin 2)}
 
 /-- Two marked Riemann surfaces are equivalent if a biholomorphism carries the first marking to a
 smoothly isotopic representative of the second. Restriction of scalars makes both the holomorphic
-map and its holomorphic inverse smooth over `ℝ`. -/
+map and its holomorphic inverse smooth over $`\mathbb{R}`. -/
 def Equivalent (X Y : MarkedRiemannSurface.{v} o) : Prop :=
   ∃ f : X.carrier ≃ₘ⟮𝓘(ℂ, ℂ), 𝓘(ℂ, ℂ)⟯ Y.carrier,
     SmoothAmbientIsotopic (X.marking.trans (f.restrictScalars ℝ)).toContMDiffMap
@@ -151,8 +155,9 @@ theorem precomp_marking (X : MarkedRiemannSurface.{v} o) (φ : S ≃ₘ⟮I, I�
     (X.precomp φ hφ).marking = φ.trans X.marking :=
   rfl
 
-/-- Changing the marking by `φ` gives an equivalent marked surface exactly when
-`m ∘ φ ∘ m⁻¹` is smoothly isotopic to a biholomorphic automorphism of the target. -/
+/-- Changing the marking by {lean}`φ` gives an equivalent marked surface exactly when
+$`m \circ \varphi \circ m^{-1}` is smoothly isotopic to a biholomorphic automorphism of the target.
+-/
 theorem equivalent_precomp_iff (X : MarkedRiemannSurface.{v} o) (φ : S ≃ₘ⟮I, I⟯ S)
     (hφ : ∀ x, o.IsOrientationPreservingAt o φ x) :
     X.Equivalent (X.precomp φ hφ) ↔

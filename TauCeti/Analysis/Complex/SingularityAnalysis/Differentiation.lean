@@ -15,48 +15,54 @@ import TauCeti.Analysis.Complex.HolomorphicFunctions.NormalFamilies
 import TauCeti.Analysis.Complex.Sector.Bounds
 import TauCeti.Analysis.SpecialFunctions.Complex.Arg
 import TauCeti.Analysis.SpecialFunctions.Pow.Scaling
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Singular differentiation on Δ-domains
 
-If `g` is holomorphic on a Δ-domain `Δ(φ, R)` with `1 < R` and `g(z) = O(|1 - z| ^ A)` as `z → 1`
-in `Δ(φ, R)`, for a real exponent `A`, then `g′(z) = O(|1 - z| ^ (A - 1))` as `z → 1` in every
-narrower Δ-domain `Δ(φ', R)`, `φ < φ'`, and the same holds with `o` in place of `O`
-(Flajolet–Sedgewick, Theorem VI.8). Iterating, the `r`-th derivative is
-`O(|1 - z| ^ (A - r))`. This is what allows a singular expansion
-`f(z) = ∑ cⱼ (1 - z) ^ αⱼ + O(|1 - z| ^ A)` to be differentiated termwise: the remainder keeps
-its order, lowered by one for each derivative, at the price of narrowing the Δ-domain.
+If $`g` is holomorphic on a Δ-domain $`\Delta(\varphi, R)` with $`1 < R` and $`g(z) = O(|1 - z|^A)`
+as $`z \to 1` in $`\Delta(\varphi, R)`, for a real exponent $`A`, then $`g'(z) = O(|1 - z|^{A - 1})`
+as $`z \to 1` in every narrower Δ-domain $`\Delta(\varphi', R)`, $`\varphi < \varphi'`, and the same
+holds with $`o` in place of $`O` (Flajolet–Sedgewick, Theorem VI.8). Iterating, the $`r`-th
+derivative is $`O(|1 - z|^{A - r})`. This is what allows a singular expansion
+$`f(z) = \sum_j c_j (1 - z)^{\alpha_j} + O(|1 - z|^A)` to be differentiated termwise: the remainder
+keeps its order, lowered by one for each derivative, at the price of narrowing the Δ-domain.
 
 The proof is Cauchy's estimate on discs whose radius is a fixed multiple of the distance of their
-center to the vertex `1`. For `z ∈ Δ(φ', R)` near `1` the closed disc of radius `c |1 - z|` about
-`z` lies in `Δ(φ, R)`, and on it `|1 - w|` is between `|1 - z| / 2` and `2 |1 - z|`
-(`TauCeti.exists_pos_eventually_forall_mem_closedBall_mem_deltaDomain`). Under `w ↦ 1 - w`,
-and since `|arg (-x)| = π - |arg x|` (`Complex.abs_arg_neg`), the points of `Δ(φ', R)` go to
-the sector `|arg w| ≤ π - φ'`, and a point `u ≠ 1` with `‖u‖ < R` lies in `Δ(φ, R)` once `1 - u`
-is in the sector `|arg w| < π - φ`. So this is the sector statement
-`TauCeti.exists_pos_forall_mem_closedBall_abs_arg_lt` together with a radial bound.
+center to the vertex $`1`. For $`z \in \Delta(\varphi', R)` near $`1` the closed disc of radius
+$`c |1 - z|` about $`z` lies in $`\Delta(\varphi, R)`, and on it $`|1 - w|` is between
+$`|1 - z| / 2` and $`2 |1 - z|`
+({forward}`TauCeti.exists_pos_eventually_forall_mem_closedBall_mem_deltaDomain`). Under
+$`w \mapsto 1 - w`, and since $`|\arg (-x)| = \pi - |\arg x|` ({name}`Complex.abs_arg_neg`), the
+points of $`\Delta(\varphi', R)` go to the sector $`|\arg w| \le \pi - \varphi'`, and a point
+$`u \ne 1` with $`\|u\| < R` lies in $`\Delta(\varphi, R)` once $`1 - u` is in the sector
+$`|\arg w| < \pi - \varphi`. So this is the sector statement
+{name}`TauCeti.exists_pos_forall_mem_closedBall_abs_arg_lt` together with a radial bound.
 
 This is the vertex-at-a-point counterpart of Ritt's theorem on sectors at infinity,
-`Asymptotics.isBigO_deriv_of_isBigO_sector`, and the arrangement of the argument follows it: a
-Cauchy estimate with a constant independent of the function
-(`TauCeti.exists_pos_eventually_norm_deriv_le_sector`), from which the `O` and `o` forms follow.
-Those statements were adapted from the lean-DLMF project
-(<https://github.com/bjbraams/lean-DLMF>).
+{name (scope := "TauCeti.Analysis.Asymptotics.Ritt")}`Asymptotics.isBigO_deriv_of_isBigO_sector`,
+and the arrangement of the argument follows it: a Cauchy estimate with a constant independent of the
+function
+({name (scope := "TauCeti.Analysis.Complex.Sector.Deriv")}`TauCeti.exists_pos_eventually_norm_deriv_le_sector`),
+from which the $`O` and $`o` forms follow. Those statements were adapted from the lean-DLMF project
+({url}`https://github.com/bjbraams/lean-DLMF`).
 
 ## Main results
 
-* `TauCeti.exists_pos_eventually_forall_mem_closedBall_mem_deltaDomain`: discs of radius
-  `c |1 - z|` about the points `z` of `Δ(φ', R)` near `1` lie in `Δ(φ, R)`, with `|1 - w|`
-  comparable to `|1 - z|` on them.
-* `TauCeti.exists_pos_eventually_norm_deriv_le_deltaDomain`: the corresponding Cauchy estimate,
-  with a constant independent of the function.
-* `TauCeti.deriv_isBigO_of_isBigO`, `TauCeti.deriv_isLittleO_of_isLittleO`: singular
-  differentiation with `O` and with `o`.
-* `TauCeti.iteratedDeriv_isBigO_of_isBigO`: the `r`-th derivative.
+* {forward}`TauCeti.exists_pos_eventually_forall_mem_closedBall_mem_deltaDomain`: discs of radius
+  $`c |1 - z|` about the points $`z` of $`\Delta(\varphi', R)` near $`1` lie in
+  $`\Delta(\varphi, R)`, with $`|1 - w|` comparable to $`|1 - z|` on them.
+* {forward}`TauCeti.exists_pos_eventually_norm_deriv_le_deltaDomain`: the corresponding Cauchy
+  estimate, with a constant independent of the function.
+* {forward}`TauCeti.deriv_isBigO_of_isBigO`, {forward}`TauCeti.deriv_isLittleO_of_isLittleO`:
+  singular differentiation with $`O` and with $`o`.
+* {forward}`TauCeti.iteratedDeriv_isBigO_of_isBigO`: the $`r`-th derivative.
 
 ## References
 
-* P. Flajolet and R. Sedgewick, *Analytic Combinatorics*, Theorem VI.8, p. 419, proof
+* P. Flajolet and R. Sedgewick, _Analytic Combinatorics_, Theorem VI.8, p. 419, proof
   pp. 419–420.
 -/
 
@@ -69,9 +75,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {φ φ' R A : �
 
 namespace TauCeti
 
-/-- **Discs in a Δ-domain.** For `φ < φ'` and `1 < R` there is `c > 0` such that, for
-`z → 1` in the narrower Δ-domain `Δ(φ', R)`, the closed disc of radius `c |1 - z|` about `z` lies
-in `Δ(φ, R)`, and on it `|1 - u|` is between `|1 - z| / 2` and `2 |1 - z|`. -/
+/-- *Discs in a Δ-domain.* For $`\varphi < \varphi'` and $`1 < R` there is $`c > 0` such that, for
+$`z \to 1` in the narrower Δ-domain $`\Delta(\varphi', R)`, the closed disc of radius $`c |1 - z|`
+about $`z` lies in $`\Delta(\varphi, R)`, and on it $`|1 - u|` is between $`|1 - z| / 2` and
+$`2 |1 - z|`. -/
 theorem exists_pos_eventually_forall_mem_closedBall_mem_deltaDomain (hφφ' : φ < φ')
     (hR : 1 < R) :
     ∃ c > 0, ∀ᶠ z in 𝓝[deltaDomain φ' R] 1, ∀ u ∈ closedBall z (c * ‖1 - z‖),
@@ -97,10 +104,10 @@ theorem exists_pos_eventually_forall_mem_closedBall_mem_deltaDomain (hφφ' : φ
   · rw [← neg_sub, Complex.abs_arg_neg hu1]
     linarith
 
-/-- **Cauchy's estimate in a Δ-domain.** For `φ < φ'` and `1 < R` there is `K > 0` such that every
-`g` holomorphic on `Δ(φ, R)` with `‖g z‖ ≤ B |1 - z| ^ A` as `z → 1` in `Δ(φ, R)` satisfies
-`‖g′ z‖ ≤ K B |1 - z| ^ (A - 1)` as `z → 1` in `Δ(φ', R)`. The constant does not depend on `g`
-or `B`. -/
+/-- *Cauchy's estimate in a Δ-domain.* For $`\varphi < \varphi'` and $`1 < R` there is $`K > 0` such
+that every $`g` holomorphic on $`\Delta(\varphi, R)` with $`\|g z\| \le B |1 - z|^A` as $`z \to 1`
+in $`\Delta(\varphi, R)` satisfies $`\|g' z\| \le K B |1 - z|^{A - 1}` as $`z \to 1` in
+$`\Delta(\varphi', R)`. The constant does not depend on $`g` or $`B`. -/
 theorem exists_pos_eventually_norm_deriv_le_deltaDomain (hφφ' : φ < φ') (hR : 1 < R) (A : ℝ) :
     ∃ K > 0, ∀ (g : ℂ → E) (B : ℝ), DifferentiableOn ℂ g (deltaDomain φ R) →
       (∀ᶠ z in 𝓝[deltaDomain φ R] 1, ‖g z‖ ≤ B * ‖1 - z‖ ^ A) →
@@ -129,9 +136,10 @@ theorem exists_pos_eventually_norm_deriv_le_deltaDomain (hφφ' : φ < φ') (hR 
   rw [Real.rpow_sub hz1, Real.rpow_one]
   field_simp
 
-/-- **Singular differentiation** (Flajolet–Sedgewick, Theorem VI.8): if `g` is holomorphic on
-`Δ(φ, R)` with `1 < R` and `g(z) = O(|1 - z| ^ A)` as `z → 1` in `Δ(φ, R)`, then
-`g′(z) = O(|1 - z| ^ (A - 1))` as `z → 1` in every narrower Δ-domain `Δ(φ', R)`, `φ < φ'`. -/
+/-- *Singular differentiation* (Flajolet–Sedgewick, Theorem VI.8): if {lean}`g` is holomorphic on
+$`\Delta(\varphi, R)` with $`1 < R` and $`g(z) = O(|1 - z|^A)` as $`z \to 1` in
+$`\Delta(\varphi, R)`, then $`g'(z) = O(|1 - z|^{A - 1})` as $`z \to 1` in every narrower Δ-domain
+$`\Delta(\varphi', R)`, $`\varphi < \varphi'`. -/
 theorem deriv_isBigO_of_isBigO (hφφ' : φ < φ') (hR : 1 < R) {g : ℂ → E}
     (hg : DifferentiableOn ℂ g (deltaDomain φ R))
     (hO : g =O[𝓝[deltaDomain φ R] 1] fun z ↦ ‖1 - z‖ ^ A) :
@@ -144,9 +152,10 @@ theorem deriv_isBigO_of_isBigO (hφφ' : φ < φ') (hR : 1 < R) {g : ℂ → E}
     rwa [Real.norm_of_nonneg (by positivity)] at hz)] with z hz
   rwa [Real.norm_of_nonneg (by positivity)]
 
-/-- **Singular differentiation** with `o`: if `g` is holomorphic on `Δ(φ, R)` with `1 < R` and
-`g(z) = o(|1 - z| ^ A)` as `z → 1` in `Δ(φ, R)`, then `g′(z) = o(|1 - z| ^ (A - 1))` as `z → 1`
-in every narrower Δ-domain `Δ(φ', R)`, `φ < φ'`. -/
+/-- *Singular differentiation* with $`o`: if {lean}`g` is holomorphic on $`\Delta(\varphi, R)` with
+$`1 < R` and $`g(z) = o(|1 - z|^A)` as $`z \to 1` in $`\Delta(\varphi, R)`, then
+$`g'(z) = o(|1 - z|^{A - 1})` as $`z \to 1` in every narrower Δ-domain $`\Delta(\varphi', R)`,
+$`\varphi < \varphi'`. -/
 theorem deriv_isLittleO_of_isLittleO (hφφ' : φ < φ') (hR : 1 < R) {g : ℂ → E}
     (hg : DifferentiableOn ℂ g (deltaDomain φ R))
     (ho : g =o[𝓝[deltaDomain φ R] 1] fun z ↦ ‖1 - z‖ ^ A) :
@@ -159,9 +168,10 @@ theorem deriv_isLittleO_of_isLittleO (hφφ' : φ < φ') (hR : 1 < R) {g : ℂ �
   rw [Real.norm_of_nonneg (by positivity)]
   rwa [mul_div_cancel₀ _ hK.ne'] at hz
 
-/-- **Repeated singular differentiation**: if `g` is holomorphic on `Δ(φ, R)` with `1 < R` and
-`g(z) = O(|1 - z| ^ A)` as `z → 1` in `Δ(φ, R)`, then its `r`-th derivative is
-`O(|1 - z| ^ (A - r))` as `z → 1` in every narrower Δ-domain `Δ(φ', R)`, `φ < φ'`. -/
+/-- *Repeated singular differentiation*: if {lean}`g` is holomorphic on $`\Delta(\varphi, R)` with
+$`1 < R` and $`g(z) = O(|1 - z|^A)` as $`z \to 1` in $`\Delta(\varphi, R)`, then its {lean}`r`-th
+derivative is $`O(|1 - z|^{A - r})` as $`z \to 1` in every narrower Δ-domain $`\Delta(\varphi', R)`,
+$`\varphi < \varphi'`. -/
 theorem iteratedDeriv_isBigO_of_isBigO [CompleteSpace E] (hφφ' : φ < φ') (hR : 1 < R)
     {g : ℂ → E} (hg : DifferentiableOn ℂ g (deltaDomain φ R))
     (hO : g =O[𝓝[deltaDomain φ R] 1] fun z ↦ ‖1 - z‖ ^ A) (r : ℕ) :

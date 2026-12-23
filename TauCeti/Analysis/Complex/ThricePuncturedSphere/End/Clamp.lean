@@ -9,36 +9,41 @@ public import TauCeti.Analysis.Complex.RealChart
 public import TauCeti.Analysis.Complex.ThricePuncturedSphere.End.Coordinate
 public import TauCeti.Analysis.InnerProductSpace.Radial.Clamp
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radial clamps about the center of an end
 
-A radial clamp `TauCeti.radialClamp c_q a b` about the center `c_q` of an end `q` of the
-thrice-punctured sphere moves points along the rays from `c_q`, which are the lines of constant
-angle of the end. So it sends the end lift at `z` to the end lift at the point of the same angle
-on the circle whose radius is the clamped distance of `z` from the center
-(`TauCeti.ThricePuncturedSphere.Puncture.radialClamp_cylindricalEndLift_of_endRadius_eq`): read
-in the end coordinates, it changes the height alone. On the side of the circle of radius `a` where
-it is constant along its rays it sends the end lift at `z` to the end lift at the point of the same
-angle on the circle of radius `a`: for `a` the radius of the circle `s_q = h`, to the end lift at
-`h + i Im z` (`TauCeti.ThricePuncturedSphere.Puncture.radialClamp_cylindricalEndLift`), and in real
-coordinates the point `(s, t)` of the end to `(h, t)`
-(`TauCeti.ThricePuncturedSphere.Puncture.realChart_radialClamp_realChart_cylindricalEndLift`).
+A radial clamp {name}`TauCeti.radialClamp` applied to $`c_q`, $`a` and $`b` about the center $`c_q`
+of an end $`q` of the thrice-punctured sphere moves points along the rays from $`c_q`, which are the
+lines of constant angle of the end. So it sends the end lift at $`z` to the end lift at the point of
+the same angle on the circle whose radius is the clamped distance of $`z` from the center
+({forward}`TauCeti.ThricePuncturedSphere.Puncture.radialClamp_cylindricalEndLift_of_endRadius_eq`):
+read in the end coordinates, it changes the height alone. On the side of the circle of radius $`a`
+where it is constant along its rays it sends the end lift at $`z` to the end lift at the point of
+the same angle on the circle of radius $`a`: for $`a` the radius of the circle $`s_q = h`, to the
+end lift at $`h + i \operatorname{Im} z`
+({forward}`TauCeti.ThricePuncturedSphere.Puncture.radialClamp_cylindricalEndLift`), and in real
+coordinates the point $`(s, t)` of the end to $`(h, t)`
+({forward}`TauCeti.ThricePuncturedSphere.Puncture.realChart_radialClamp_realChart_cylindricalEndLift`).
 
-The height to which the clamp moves the circle at the height `s` is the clamp height
-`TauCeti.ThricePuncturedSphere.Puncture.clampHeight q a b s`, a smooth function of `s`
-(`TauCeti.ThricePuncturedSphere.Puncture.contDiff_clampHeight`) lying between `h` and `s` when
-`a` is the radius of the circle at the height `h`
-(`TauCeti.ThricePuncturedSphere.Puncture.clampHeight_mem_uIcc`), and at most `h` when the clamp is
-the identity outside a smaller circle
-(`TauCeti.ThricePuncturedSphere.Puncture.clampHeight_le`): the clamp sends the end lift at
-`z` to the end lift at `clampHeight q a b (Re z) + i Im z`
-(`TauCeti.ThricePuncturedSphere.Puncture.radialClamp_cylindricalEndLift_clampHeight`).
+The height to which the clamp moves the circle at the height $`s` is the clamp height
+{forward_lean}`TauCeti.ThricePuncturedSphere.Puncture.clampHeight q a b s`, a smooth function of
+$`s` ({forward}`TauCeti.ThricePuncturedSphere.Puncture.contDiff_clampHeight`) lying between $`h` and
+$`s` when $`a` is the radius of the circle at the height $`h`
+({forward}`TauCeti.ThricePuncturedSphere.Puncture.clampHeight_mem_uIcc`), and at most $`h` when the
+clamp is the identity outside a smaller circle
+({forward}`TauCeti.ThricePuncturedSphere.Puncture.clampHeight_le`): the clamp sends the end lift at
+$`z` to the end lift at
+$`\operatorname{clampHeight}(q, a, b, \operatorname{Re} z) + i \operatorname{Im} z`
+({forward}`TauCeti.ThricePuncturedSphere.Puncture.radialClamp_cylindricalEndLift_clampHeight`).
 
-A radial clamp about the center `0` of the output end which pulls the outside of a circle of radius
-`a > 1` onto it, and is the identity inside a circle of radius `b > 1`, keeps the thrice-punctured
-sphere `ℂ ∖ {0, 1}` in itself
-(`TauCeti.ThricePuncturedSphere.Puncture.radialClamp_endCenter_inf_ne_zero_and_ne_one`).
+A radial clamp about the center $`0` of the output end which pulls the outside of a circle of radius
+$`a > 1` onto it, and is the identity inside a circle of radius $`b > 1`, keeps the thrice-punctured
+sphere $`\mathbb{C} \setminus \{0, 1\}` in itself
+({forward}`TauCeti.ThricePuncturedSphere.Puncture.radialClamp_endCenter_inf_ne_zero_and_ne_one`).
 -/
 
 public section
@@ -49,10 +54,13 @@ namespace TauCeti.ThricePuncturedSphere.Puncture
 
 variable {q : Puncture}
 
-/-- **A radial clamp about the center of an end, on the end.** A radial clamp about the center of
-an end `q` keeps the angle of the end and moves the end lift at `z` along its ray to the distance
-`smoothLowerTruncation a b (endRadius (Re z))` from the center: to the end lift at `x + i Im z`
-for any height `x` whose circle has that radius. -/
+/-- *A radial clamp about the center of an end, on the end.* A radial clamp about the center of an
+end {lean}`q` keeps the angle of the end and moves the end lift at {lean}`z` along its ray to the
+distance
+$`\operatorname{smoothLowerTruncation}(a, b, \operatorname{endRadius}(\operatorname{Re} z))` from
+the center: to the end lift at $`x + i \operatorname{Im} z` for any height {lean}`x` whose circle
+has that radius.
+-/
 theorem radialClamp_cylindricalEndLift_of_endRadius_eq {a b x : ℝ} {z : ℂ}
     (hx : q.endRadius x = smoothLowerTruncation a b (q.endRadius z.re)) :
     radialClamp q.endCenter a b (q.cylindricalEndLift z) =
@@ -70,19 +78,19 @@ theorem radialClamp_cylindricalEndLift_of_endRadius_eq {a b x : ℝ} {z : ℂ}
   push_cast
   linear_combination 2 * (π : ℂ) * Complex.re_add_im z
 
-/-- **A radial clamp onto the circle `s_q = h` of an end.** A radial clamp about the center of an
-end `q` to the radius of the circle `s_q = h` moves each point of the end lying on the side of that
-circle where the clamp is constant along its ray onto the circle: the end lift at `z` goes to the
-end lift at `h + i Im z`. -/
+/-- *A radial clamp onto the circle $`s_q = h` of an end.* A radial clamp about the center of an end
+{lean}`q` to the radius of the circle $`s_q = h` moves each point of the end lying on the side of
+that circle where the clamp is constant along its ray onto the circle: the end lift at {lean}`z`
+goes to the end lift at $`h + i \operatorname{Im} z`. -/
 theorem radialClamp_cylindricalEndLift {h b : ℝ} {z : ℂ}
     (hz : (q.endRadius z.re - q.endRadius h) / (b - q.endRadius h) ≤ 0) :
     radialClamp q.endCenter (q.endRadius h) b (q.cylindricalEndLift z) =
       q.cylindricalEndLift (h + z.im * Complex.I) :=
   radialClamp_cylindricalEndLift_of_endRadius_eq (smoothLowerTruncation_of_div_nonpos hz).symm
 
-/-- **A radial clamp onto the circle `s_q = h` of an end, in real coordinates.** It moves the point
-`(s, t)` of the end `q`, on the side of that circle where the clamp is constant along its ray, onto
-the point `(h, t)`. -/
+/-- *A radial clamp onto the circle $`s_q = h` of an end, in real coordinates.* It moves the point
+$`(s, t)` of the end {lean}`q`, on the side of that circle where the clamp is constant along its
+ray, onto the point $`(h, t)`. -/
 theorem realChart_radialClamp_realChart_cylindricalEndLift {h b s : ℝ}
     (hs : (q.endRadius s - q.endRadius h) / (b - q.endRadius h) ≤ 0) (t : ℝ) :
     TauCeti.Complex.realChart (radialClamp q.endCenter (q.endRadius h) b)
@@ -93,7 +101,7 @@ theorem realChart_radialClamp_realChart_cylindricalEndLift {h b s : ℝ}
     ContinuousLinearEquiv.symm_apply_apply, radialClamp_cylindricalEndLift (by simpa using hs)]
   simp
 
-/-! ### The height to which a radial clamp moves a circle of an end -/
+/-! ## The height to which a radial clamp moves a circle of an end -/
 
 section ClampHeight
 
@@ -102,28 +110,30 @@ open scoped Interval
 
 variable {a b : ℝ}
 
-/-- The **clamp height**: the height of the circle of the end `q` onto which the radial clamp
-`TauCeti.radialClamp c_q a b` moves the circle at the height `s`, the circle of radius
-`smoothLowerTruncation a b (endRadius s)`. -/
+/-- The *clamp height*: the height of the circle of the end {lean}`q` onto which the radial clamp
+{name}`TauCeti.radialClamp` applied to $`c_q`, $`a` and $`b` moves the circle at the height
+{lean}`s`, the circle of radius
+$`\operatorname{smoothLowerTruncation}(a, b, \operatorname{endRadius}(s))`. -/
 noncomputable def clampHeight (q : Puncture) (a b s : ℝ) : ℝ :=
   -Real.log (smoothLowerTruncation a b (q.endRadius s) / ‖q.endScale‖) / (2 * π)
 
-/-- For a positive level `a` the clamped radius is positive. -/
+/-- For a positive level {lean}`a` the clamped radius is positive. -/
 private theorem smoothLowerTruncation_endRadius_pos (ha : 0 < a) (s : ℝ) :
     0 < smoothLowerTruncation a b (q.endRadius s) :=
   (lt_min ha (q.endRadius_pos s)).trans_le (smoothLowerTruncation_mem_uIcc a b _).1
 
-/-- For a positive level `a`, the circle at the clamp height has the clamped radius. -/
+/-- For a positive level {lean}`a`, the circle at the clamp height has the clamped radius. -/
 theorem endRadius_clampHeight (ha : 0 < a) (s : ℝ) :
     q.endRadius (q.clampHeight a b s) = smoothLowerTruncation a b (q.endRadius s) :=
   q.endRadius_neg_log_div (smoothLowerTruncation_endRadius_pos ha s)
 
-/-- The clamp height is the height `y` whose circle has the clamped radius. -/
+/-- The clamp height is the height {lean}`y` whose circle has the clamped radius. -/
 theorem clampHeight_eq_of_smoothLowerTruncation_eq (ha : 0 < a) {s y : ℝ}
     (hy : smoothLowerTruncation a b (q.endRadius s) = q.endRadius y) : q.clampHeight a b s = y :=
   q.strictAnti_endRadius.injective ((endRadius_clampHeight ha s).trans hy)
 
-/-- The clamp onto the circle at the height `h` moves the height `s` between `h` and `s`. -/
+/-- The clamp onto the circle at the height {lean}`h` moves the height {lean}`s` between {lean}`h`
+and {lean}`s`. -/
 theorem clampHeight_mem_uIcc {h : ℝ} (s : ℝ) : q.clampHeight (q.endRadius h) b s ∈ [[h, s]] := by
   have hx := endRadius_clampHeight (q := q) (b := b) (q.endRadius_pos h) s
   have hT := smoothLowerTruncation_mem_uIcc (q.endRadius h) b (q.endRadius s)
@@ -132,7 +142,7 @@ theorem clampHeight_mem_uIcc {h : ℝ} (s : ℝ) : q.clampHeight (q.endRadius h)
   rw [mem_uIcc]
   tauto
 
-/-- For a positive level `a` the clamp height is a smooth function of the height. -/
+/-- For a positive level {lean}`a` the clamp height is a smooth function of the height. -/
 theorem contDiff_clampHeight (ha : 0 < a) {n : ℕ∞} : ContDiff ℝ n (q.clampHeight a b) := by
   have hr : ContDiff ℝ n (q.endRadius) := by
     simp only [funext (endRadius_def q)]
@@ -141,15 +151,15 @@ theorem contDiff_clampHeight (ha : 0 < a) {n : ℕ∞} : ContDiff ℝ n (q.clamp
     (div_pos (smoothLowerTruncation_endRadius_pos ha s)
       (norm_pos_iff.2 q.endScale_ne_zero)).ne').neg.div_const _
 
-/-- A clamp onto the circle at the height `h` which is the identity outside the circle at a lower
-height `y` fixes the heights up to `y`. -/
+/-- A clamp onto the circle at the height {lean}`h` which is the identity outside the circle at a
+lower height {lean}`y` fixes the heights up to {lean}`y`. -/
 theorem clampHeight_eq_self_of_le {h y s : ℝ} (hyh : y < h) (hs : s ≤ y) :
     q.clampHeight (q.endRadius h) (q.endRadius y) s = s :=
   clampHeight_eq_of_smoothLowerTruncation_eq (q.endRadius_pos _) (smoothLowerTruncation_of_right_le
     ((q.endRadius_lt_endRadius_iff).2 hyh) ((q.endRadius_le_endRadius_iff).2 hs))
 
-/-- A clamp onto the circle at the height `h` which is the identity inside the circle at a greater
-height `y` fixes the heights from `y` on. -/
+/-- A clamp onto the circle at the height {lean}`h` which is the identity inside the circle at a
+greater height {lean}`y` fixes the heights from {lean}`y` on. -/
 theorem clampHeight_eq_self_of_ge {h y s : ℝ} (hhy : h < y) (hs : y ≤ s) :
     q.clampHeight (q.endRadius h) (q.endRadius y) s = s := by
   have hba := (q.endRadius_lt_endRadius_iff (x := y) (y := h)).2 hhy
@@ -158,15 +168,15 @@ theorem clampHeight_eq_self_of_ge {h y s : ℝ} (hhy : h < y) (hs : y ≤ s) :
   rw [one_le_div_of_neg (sub_neg.2 hba)]
   linarith [(q.endRadius_le_endRadius_iff (x := s) (y := y)).2 hs]
 
-/-- A clamp onto the circle at the height `h` which is the identity outside the circle at a lower
-height `y` moves the heights from `h` on to `h`. -/
+/-- A clamp onto the circle at the height {lean}`h` which is the identity outside the circle at a
+lower height {lean}`y` moves the heights from {lean}`h` on to {lean}`h`. -/
 theorem clampHeight_eq_of_ge {h y s : ℝ} (hyh : y ≤ h) (hs : h ≤ s) :
     q.clampHeight (q.endRadius h) (q.endRadius y) s = h :=
   clampHeight_eq_of_smoothLowerTruncation_eq (q.endRadius_pos _) (smoothLowerTruncation_of_le_left
     ((q.endRadius_le_endRadius_iff).2 hyh) ((q.endRadius_le_endRadius_iff).2 hs))
 
-/-- A clamp onto the circle at the height `h` which is the identity outside the circle at a lower
-height `y` moves every height to a height at most `h`. -/
+/-- A clamp onto the circle at the height {lean}`h` which is the identity outside the circle at a
+lower height {lean}`y` moves every height to a height at most {lean}`h`. -/
 theorem clampHeight_le {h y : ℝ} (hyh : y ≤ h) (s : ℝ) :
     q.clampHeight (q.endRadius h) (q.endRadius y) s ≤ h := by
   rcases le_total h s with hs | hs
@@ -175,8 +185,8 @@ theorem clampHeight_le {h y : ℝ} (hyh : y ≤ h) (s : ℝ) :
     rw [uIcc_of_ge hs] at hm
     exact hm.2
 
-/-- A clamp onto the circle at the height `h` which is the identity inside the circle at a greater
-height `y` moves the heights up to `h` to `h`. -/
+/-- A clamp onto the circle at the height {lean}`h` which is the identity inside the circle at a
+greater height {lean}`y` moves the heights up to {lean}`h` to {lean}`h`. -/
 theorem clampHeight_eq_of_le {h y s : ℝ} (hhy : h ≤ y) (hs : s ≤ h) :
     q.clampHeight (q.endRadius h) (q.endRadius y) s = h :=
   clampHeight_eq_of_smoothLowerTruncation_eq (q.endRadius_pos _)
@@ -184,8 +194,9 @@ theorem clampHeight_eq_of_le {h y s : ℝ} (hhy : h ≤ y) (hs : s ≤ h) :
       (sub_nonneg.2 ((q.endRadius_le_endRadius_iff).2 hs))
       (sub_nonpos.2 ((q.endRadius_le_endRadius_iff).2 hhy))))
 
-/-- **A radial clamp about the center of an end moves the end lift to the clamp height**: it sends
-the end lift at `z` to the end lift at `clampHeight q a b (Re z) + i Im z`. -/
+/-- *A radial clamp about the center of an end moves the end lift to the clamp height*: it sends the
+end lift at {lean}`z` to the end lift at
+$`\operatorname{clampHeight}(q, a, b, \operatorname{Re} z) + i \operatorname{Im} z`. -/
 theorem radialClamp_cylindricalEndLift_clampHeight (ha : 0 < a) (z : ℂ) :
     radialClamp q.endCenter a b (q.cylindricalEndLift z) =
       q.cylindricalEndLift (q.clampHeight a b z.re + z.im * Complex.I) :=
@@ -193,9 +204,10 @@ theorem radialClamp_cylindricalEndLift_clampHeight (ha : 0 < a) (z : ℂ) :
 
 end ClampHeight
 
-/-- A radial clamp about the center `0` of the output end which pulls the outside of a circle of
-radius `a` onto it and is the identity inside the circle of radius `b`, for `a > b > 1`, keeps the
-points of the thrice-punctured sphere `ℂ ∖ {0, 1}` in it. -/
+/-- A radial clamp about the center $`0` of the output end which pulls the outside of a circle of
+radius {lean}`a` onto it and is the identity inside the circle of radius {lean}`b`, for
+$`a > b > 1`, keeps the points of the thrice-punctured sphere $`\mathbb{C} \setminus \{0, 1\}` in
+it. -/
 theorem radialClamp_endCenter_inf_ne_zero_and_ne_one {a b : ℝ} (hb : 1 < b) (hba : b < a)
     {w : ℂ} (hw : w ≠ 0 ∧ w ≠ 1) :
     radialClamp inf.endCenter a b w ≠ 0 ∧ radialClamp inf.endCenter a b w ≠ 1 := by

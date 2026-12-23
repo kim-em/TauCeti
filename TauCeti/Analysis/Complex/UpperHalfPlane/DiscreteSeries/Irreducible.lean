@@ -15,51 +15,60 @@ import TauCeti.Analysis.Complex.UpperHalfPlane.Bergman.Nonzero
 import TauCeti.Analysis.Complex.UpperHalfPlane.Cayley
 import TauCeti.Analysis.Complex.UpperHalfPlane.Rotation
 import TauCeti.RepresentationTheory.Continuous.InvariantComplement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Irreducibility of the holomorphic discrete series
 
-Let `π_n` be the weight-`n` action of `SL(2, ℝ)` on the weighted Bergman space `A²_n` of the upper
-half-plane (`TauCeti.holomorphicDiscreteSeries`). Every closed subspace of `A²_n` invariant under
-`π_n` is `⊥` or `⊤` (`TauCeti.eq_bot_or_eq_top_of_holomorphicDiscreteSeries_mem`), so for
-`n ≥ 2`, where `A²_n ≠ 0`, the representation is topologically irreducible
-(`TauCeti.isTopologicallyIrreducible_holomorphicDiscreteSeriesContRepresentation`).
+Let $`\pi_n` be the weight-$`n` action of $`\operatorname{SL}(2, \mathbb{R})` on the weighted
+Bergman space $`A^2_n` of the upper half-plane ({name}`TauCeti.holomorphicDiscreteSeries`). Every
+closed subspace of $`A^2_n` invariant under $`\pi_n` is $`\bot` or $`\top`
+({forward}`TauCeti.eq_bot_or_eq_top_of_holomorphicDiscreteSeries_mem`), so for $`n \ge 2`, where
+$`A^2_n \ne 0`, the representation is topologically irreducible
+({forward}`TauCeti.isTopologicallyIrreducible_holomorphicDiscreteSeriesContRepresentation`).
 
-The proof uses the rotations `k_θ = rotation θ` fixing `i` and the reproducing kernel vector
-`K_i` of the point `i` (`TauCeti.discreteSeriesKernelI`), with `⟪K_i, u⟫ = u(i)`.
+The proof uses the rotations $`k_{\theta} = \operatorname{rotation}(\theta)` fixing $`i` and the
+reproducing kernel vector $`K_i` of the point $`i` ({name}`TauCeti.discreteSeriesKernelI`), with
+$`\langle K_i, u \rangle = u(i)`.
 
-* **Lowest `K`-type.** Since `j(k_θ, i) = e^{-iθ}`, the kernel vector is an eigenvector,
-  `π_n(k_θ) K_i = e^{-inθ} K_i`. If `w` satisfies the same equations, the function
-  `H(z) = w(z) (z + i) ^ n` is invariant under the rotations, because
-  `k_θ⁻¹ • z + i = e^{iθ} (z + i) / j(k_θ⁻¹, z)`. Differentiating
-  `θ ↦ H(k_θ⁻¹ • z)` at `θ = 0` gives `H'(z) (1 + z²) = 0`, so `H' = 0` off `i`, hence everywhere,
-  and `H` is constant: `w(z) = w(i) (2 i) ^ n (z + i) ^ (-n)`
-  (`TauCeti.representative_mul_add_I_pow_eq_of_forall_rotation`). So the eigenvectors are the
-  multiples of `K_i`.
-* **Schur's argument.** For a closed invariant subspace `V`, the orthogonal projection `P` onto
-  `V` commutes with `π_n` (unitary operators preserving `V` also preserve `Vᗮ`). So `P K_i` is
-  again an eigenvector, `P K_i = c K_i`, and then `⟪K_i, π_n(g) (P u - conj c u)⟫ = 0` for all `g`.
-  Since `⟪K_i, π_n(g) x⟫ = j(g⁻¹, i) ^ (-n) x(g⁻¹ • i)` and `SL(2, ℝ)` is transitive on `ℍ`,
-  this forces `P = conj c`, and as `P` is idempotent, `P = 0` or `P = 1`.
+* *Lowest $`K`-type.* Since $`j(k_{\theta}, i) = e^{-i\theta}`, the kernel vector is an eigenvector,
+  $`\pi_n(k_{\theta}) K_i = e^{-in\theta} K_i`. If $`w` satisfies the same equations, the function
+  $`H(z) = w(z) (z + i)^n` is invariant under the rotations, because
+  $`k_{\theta}^{-1} \cdot z + i = e^{i\theta} (z + i) / j(k_{\theta}^{-1}, z)`. Differentiating
+  $`\theta \mapsto H(k_{\theta}^{-1} \cdot z)` at $`\theta = 0` gives $`H'(z) (1 + z^2) = 0`, so
+  $`H' = 0` off $`i`, hence everywhere, and $`H` is constant: $`w(z) = w(i) (2 i)^n (z + i)^{-n}`
+  ({forward}`TauCeti.representative_mul_add_I_pow_eq_of_forall_rotation`). So the eigenvectors are
+  the multiples of $`K_i`.
+* *Schur's argument.* For a closed invariant subspace $`V`, the orthogonal projection $`P` onto $`V`
+  commutes with $`\pi_n` (unitary operators preserving $`V` also preserve $`V^{\perp}`). So $`P K_i`
+  is again an eigenvector, $`P K_i = c K_i`, and then
+  $`\langle K_i, \pi_n(g) (P u - \operatorname{conj}(c) u) \rangle = 0` for all $`g`. Since
+  $`\langle K_i, \pi_n(g) x \rangle = j(g^{-1}, i)^{-n} x(g^{-1} \cdot i)` and
+  $`\operatorname{SL}(2, \mathbb{R})` is transitive on $`\mathbb{H}`, this forces
+  $`P = \operatorname{conj}(c)`, and as $`P` is idempotent, $`P = 0` or $`P = 1`.
 
 ## Main results
 
-* `TauCeti.representative_mul_add_I_pow_eq_of_forall_rotation`: every vector `w` of `A²_n` with
-  `π_n(k_θ) w = e^{-inθ} w` for all `θ` is a multiple of `(z + i) ^ (-n)`.
-* `TauCeti.holomorphicDiscreteSeries_rotation_discreteSeriesKernelI`:
-  `π_n(k_θ) K_i = e^{-inθ} K_i`.
-* `TauCeti.eq_zero_of_forall_inner_discreteSeriesKernelI`: a vector `x` with
-  `⟪K_i, π_n(g) x⟫ = 0` for all `g` is zero.
-* `TauCeti.eq_bot_or_eq_top_of_holomorphicDiscreteSeries_mem`: closed invariant subspaces of
-  `A²_n` are trivial.
-* `TauCeti.isTopologicallyIrreducible_holomorphicDiscreteSeriesContRepresentation`: the
-  `ContRepresentation` `TauCeti.holomorphicDiscreteSeriesContRepresentation n` (from
-  `DiscreteSeries/Continuous.lean`) is topologically irreducible for `n ≥ 2`.
+* {forward}`TauCeti.representative_mul_add_I_pow_eq_of_forall_rotation`: every vector $`w` of
+  $`A^2_n` with $`\pi_n(k_{\theta}) w = e^{-in\theta} w` for all $`\theta` is a multiple of
+  $`(z + i)^{-n}`.
+* {forward}`TauCeti.holomorphicDiscreteSeries_rotation_discreteSeriesKernelI`:
+  $`\pi_n(k_{\theta}) K_i = e^{-in\theta} K_i`.
+* {forward}`TauCeti.eq_zero_of_forall_inner_discreteSeriesKernelI`: a vector $`x` with
+  $`\langle K_i, \pi_n(g) x \rangle = 0` for all $`g` is zero.
+* {forward}`TauCeti.eq_bot_or_eq_top_of_holomorphicDiscreteSeries_mem`: closed invariant subspaces
+  of $`A^2_n` are trivial.
+* {forward}`TauCeti.isTopologicallyIrreducible_holomorphicDiscreteSeriesContRepresentation`: the
+  {name}`ContRepresentation` {forward_lean}`TauCeti.holomorphicDiscreteSeriesContRepresentation n`
+  (from {module}`TauCeti.Analysis.Complex.UpperHalfPlane.DiscreteSeries.Continuous`) is
+  topologically irreducible for $`n \ge 2`.
 
 ## References
 
-* Goodman–de la Harpe–Jones, *Coxeter Graphs and Towers of Algebras*, §3.3, pp. 142–148
-  (the holomorphic discrete series of `PSL₂(ℝ)`).
+* Goodman–de la Harpe–Jones, _Coxeter Graphs and Towers of Algebras_, §3.3, pp. 142–148
+  (the holomorphic discrete series of $`\operatorname{PSL}_2(\mathbb{R})`).
 -/
 
 public noncomputable section
@@ -74,17 +83,17 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-! ### The lowest `K`-type -/
+/-! ### The lowest $`K`-type -/
 
-/-- `w(z) (z + i) ^ n` is holomorphic on the upper half-plane. -/
+/-- $`w(z) (z + i)^n` is holomorphic on the upper half-plane. -/
 private theorem differentiableOn_representative_mul_add_I_pow (w : discreteSeriesSpace n) :
     DifferentiableOn ℂ (fun z ↦ WeightedBergmanSpace.representative w z * (z + I) ^ n)
       upperHalfPlaneSet :=
   (WeightedBergmanSpace.differentiableOn_representative_upperHalfPlane w).mul
     (by fun_prop : Differentiable ℂ fun z : ℂ ↦ (z + I) ^ n).differentiableOn
 
-/-- If `π_n(k_θ) w = e^{-inθ} w` for every rotation, then `H(z) = w(z) (z + i) ^ n` satisfies
-`H(k_θ⁻¹ • τ) = H(τ)`. -/
+/-- If $`\pi_n(k_{\theta}) w = e^{-in\theta} w` for every rotation, then $`H(z) = w(z) (z + i)^n`
+satisfies $`H(k_{\theta}^{-1} \cdot \tau) = H(\tau)`. -/
 private theorem representative_rotation_inv_smul_mul (w : discreteSeriesSpace n)
     (hw : ∀ θ : ℝ, holomorphicDiscreteSeries n (rotation θ) w = exp (-(n * θ * I)) • w)
     (θ : ℝ) (τ : UpperHalfPlane) :
@@ -104,9 +113,10 @@ private theorem representative_rotation_inv_smul_mul (w : discreteSeriesSpace n)
   field_simp
   linear_combination (WeightedBergmanSpace.representative w τ * ((τ : ℂ) + I) ^ n) * hexp
 
-/-- If `π_n(k_θ) w = e^{-inθ} w` for every rotation, then `H(z) = w(z) (z + i) ^ n` has derivative
-zero at every point `τ ≠ i` of the upper half-plane: differentiating `θ ↦ H(k_θ⁻¹ • τ) = H(τ)` at
-`θ = 0` gives `H'(τ) (1 + τ ^ 2) = 0`. -/
+/-- If $`\pi_n(k_{\theta}) w = e^{-in\theta} w` for every rotation, then $`H(z) = w(z) (z + i)^n`
+has derivative zero at every point $`\tau \ne i` of the upper half-plane: differentiating
+$`\theta \mapsto H(k_{\theta}^{-1} \cdot \tau) = H(\tau)` at $`\theta = 0` gives
+$`H'(\tau) (1 + \tau^2) = 0`. -/
 private theorem deriv_representative_mul_add_I_pow_eq_zero (w : discreteSeriesSpace n)
     (hw : ∀ θ : ℝ, holomorphicDiscreteSeries n (rotation θ) w = exp (-(n * θ * I)) • w)
     (τ : UpperHalfPlane) (hτ : (τ : ℂ) ≠ I) :
@@ -136,9 +146,9 @@ private theorem deriv_representative_mul_add_I_pow_eq_zero (w : discreteSeriesSp
     · exact add_I_ne_zero_of_im_nonneg τ.im_pos.le h2
   exact (mul_eq_zero.1 h).resolve_right (neg_ne_zero.2 hne)
 
-/-- **The lowest `K`-type of `π_n`.** If `π_n(k_θ) w = e^{-inθ} w` for every rotation `k_θ` about
-`i`, then `w(z) (z + i) ^ n` is constant on the upper half-plane: `w` is a multiple of
-`(z + i) ^ (-n)`. -/
+/-- *The lowest $`K`-type of $`\pi_n`.* If $`\pi_n(k_{\theta}) w = e^{-in\theta} w` for every
+rotation $`k_{\theta}` about $`i`, then $`w(z) (z + i)^n` is constant on the upper half-plane:
+{lean}`w` is a multiple of $`(z + i)^{-n}`. -/
 theorem representative_mul_add_I_pow_eq_of_forall_rotation (w : discreteSeriesSpace n)
     (hw : ∀ θ : ℝ, holomorphicDiscreteSeries n (rotation θ) w = exp (-(n * θ * I)) • w)
     {z : ℂ} (hz : 0 < z.im) :
@@ -167,10 +177,10 @@ theorem representative_mul_add_I_pow_eq_of_forall_rotation (w : discreteSeriesSp
     (Set.mem_ofPred.mpr hz) hI
   simpa [hH_def, two_mul] using this
 
-/-! ### The kernel vector of `i` -/
+/-! ### The kernel vector of $`i` -/
 
-/-- A vector whose matrix coefficients against `K_i` all vanish is zero, since `SL(2, ℝ)` is
-transitive on the upper half-plane. -/
+/-- A vector whose matrix coefficients against $`K_i` all vanish is zero, since
+$`\operatorname{SL}(2, \mathbb{R})` is transitive on the upper half-plane. -/
 theorem eq_zero_of_forall_inner_discreteSeriesKernelI {x : discreteSeriesSpace n}
     (hx : ∀ g : SL(2, ℝ), ⟪discreteSeriesKernelI n, holomorphicDiscreteSeries n g x⟫_ℂ = 0) :
     x = 0 := by
@@ -183,7 +193,7 @@ theorem eq_zero_of_forall_inner_discreteSeriesKernelI {x : discreteSeriesSpace n
     simpa using denom_ne_zero (mapGL ℝ h) UpperHalfPlane.I
   exact (mul_eq_zero.1 h0).resolve_left (inv_ne_zero (pow_ne_zero n hd))
 
-/-- `K_i` spans the lowest `K`-type: `π_n(k_θ) K_i = e^{-inθ} K_i`. -/
+/-- $`K_i` spans the lowest $`K`-type: $`\pi_n(k_{\theta}) K_i = e^{-in\theta} K_i`. -/
 theorem holomorphicDiscreteSeries_rotation_discreteSeriesKernelI (θ : ℝ) :
     holomorphicDiscreteSeries n (rotation θ) (discreteSeriesKernelI n) =
       exp (-(n * θ * I)) • discreteSeriesKernelI n := by
@@ -202,8 +212,8 @@ theorem holomorphicDiscreteSeries_rotation_discreteSeriesKernelI (θ : ℝ) :
 
 /-! ### Irreducibility -/
 
-/-- The orthogonal projection onto a closed invariant subspace commutes with `π_n`, by
-`ContRepresentation.IsUnitary.starProjection_apply_comm`. -/
+/-- The orthogonal projection onto a closed invariant subspace commutes with $`\pi_n`, by
+{name}`ContRepresentation.IsUnitary.starProjection_apply_comm`. -/
 private theorem starProjection_holomorphicDiscreteSeries (V : Submodule ℂ (discreteSeriesSpace n))
     [V.HasOrthogonalProjection]
     (hinv : ∀ g : SL(2, ℝ), ∀ v ∈ V, holomorphicDiscreteSeries n g v ∈ V) (g : SL(2, ℝ))
@@ -214,8 +224,8 @@ private theorem starProjection_holomorphicDiscreteSeries (V : Submodule ℂ (dis
     isUnitary_holomorphicDiscreteSeriesContRepresentation.starProjection_apply_comm (W := V)
       (fun g v hv ↦ by simpa using hinv g v hv) g x
 
-/-- If the orthogonal projection `P` onto a closed invariant subspace maps `K_i` to `c K_i`, then
-`P` is the scalar `conj c`. -/
+/-- If the orthogonal projection $`P` onto a closed invariant subspace maps $`K_i` to $`c K_i`, then
+$`P` is the scalar {lean}`conj c`. -/
 private theorem starProjection_eq_smul_of_discreteSeriesKernelI
     (V : Submodule ℂ (discreteSeriesSpace n)) [V.HasOrthogonalProjection]
     (hinv : ∀ g : SL(2, ℝ), ∀ v ∈ V, holomorphicDiscreteSeries n g v ∈ V) {c : ℂ}
@@ -228,8 +238,8 @@ private theorem starProjection_eq_smul_of_discreteSeriesKernelI
     ← Submodule.inner_starProjection_left_eq_right, hc,
     inner_smul_left (E := discreteSeriesSpace n), sub_self]
 
-/-- The orthogonal projection onto a closed invariant subspace maps `K_i` to a multiple of `K_i`,
-by the lowest `K`-type. -/
+/-- The orthogonal projection onto a closed invariant subspace maps $`K_i` to a multiple of $`K_i`,
+by the lowest $`K`-type. -/
 private theorem exists_starProjection_discreteSeriesKernelI_eq_smul
     (V : Submodule ℂ (discreteSeriesSpace n)) [V.HasOrthogonalProjection]
     (hinv : ∀ g : SL(2, ℝ), ∀ v ∈ V, holomorphicDiscreteSeries n g v ∈ V)
@@ -253,8 +263,9 @@ private theorem exists_starProjection_discreteSeriesKernelI_eq_smul
   rw [h1, smul_eq_mul, mul_assoc, h2]
   field_simp
 
-/-- **Irreducibility of the holomorphic discrete series.** Every closed subspace of `A²_n`
-invariant under the weight-`n` action `π_n` of `SL(2, ℝ)` is `⊥` or `⊤`. -/
+/-- *Irreducibility of the holomorphic discrete series.* Every closed subspace of $`A^2_n` invariant
+under the weight-{lean}`n` action $`\pi_n` of $`\operatorname{SL}(2, \mathbb{R})` is $`\bot` or
+$`\top`. -/
 theorem eq_bot_or_eq_top_of_holomorphicDiscreteSeries_mem
     (V : Submodule ℂ (discreteSeriesSpace n))
     (hV : IsClosed (V : Set (discreteSeriesSpace n)))
@@ -284,7 +295,7 @@ theorem eq_bot_or_eq_top_of_holomorphicDiscreteSeries_mem
     have := V.starProjection_apply_mem u
     rwa [hP, h1, one_smul] at this
 
-/-- **The holomorphic discrete series is topologically irreducible** for `n ≥ 2`. -/
+/-- *The holomorphic discrete series is topologically irreducible* for $`n \ge 2`. -/
 theorem isTopologicallyIrreducible_holomorphicDiscreteSeriesContRepresentation (hn : 2 ≤ n) :
     (holomorphicDiscreteSeriesContRepresentation n).IsTopologicallyIrreducible := by
   rw [ContRepresentation.isTopologicallyIrreducible_iff_forall_closed_invariant]

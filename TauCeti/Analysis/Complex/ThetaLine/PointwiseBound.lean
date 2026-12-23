@@ -15,23 +15,28 @@ public import TauCeti.Analysis.InnerProductSpace.Euclidean.Space
 import TauCeti.Analysis.SpecialFunctions.Gaussian.MeanValue
 import TauCeti.MeasureTheory.Group.FundamentalDomain
 import TauCeti.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise bounds for Gaussian-weighted theta functions
 
-Let `f` be an entire function on `ℂ^g` whose Gaussian squared modulus `‖f u‖² e^{-‖u‖²}` is
-periodic under a full lattice `Λ`, and write `gaussianThetaMass Λ f` for the integral of that
-modulus over a fundamental domain of `Λ` (the unnormalized integral over the quotient
-`ℂ^g / Λ`). If every nonzero vector of `Λ` has squared norm at least `πh`, then
+Let $`f` be an entire function on $`\mathbb{C}^g` whose Gaussian squared modulus
+$`\|f(u)\|^2 e^{-\|u\|^2}` is periodic under a full lattice $`\Lambda`, and write
+$`\operatorname{gaussianThetaMass}(\Lambda, f)` for the integral of that modulus over a fundamental
+domain of $`\Lambda` (the unnormalized integral over the quotient $`\mathbb{C}^g / \Lambda`). If
+every nonzero vector of $`\Lambda` has squared norm at least $`\pi h`, then
 
-* `TauCeti.norm_sq_mul_exp_neg_le_mul_gaussianThetaMass` bounds the Gaussian squared modulus at
-  every point by `(4e (1 + g/h))^g` times the mass, and
-* `TauCeti.norm_sum_mul_le_of_periodic_gaussian` bounds a finite linear combination
-  `∑ αᵢ fᵢ(z)` of such functions, with lattices of the same spacing, by
-  `e^{‖z‖²/2} ∑ ‖αᵢ‖ (4e (1 + g/h))^{g/2} √(mass of fᵢ)`.
+* {forward}`TauCeti.norm_sq_mul_exp_neg_le_mul_gaussianThetaMass` bounds the Gaussian squared
+  modulus at every point by $`(4e (1 + g/h))^g` times the mass, and
+* {forward}`TauCeti.norm_sum_mul_le_of_periodic_gaussian` bounds a finite linear combination
+  $`\sum \alpha_i f_i(z)` of such functions, with lattices of the same spacing, by
+  $`e^{\|z\|^2/2} \sum \|\alpha_i\| (4e (1 + g/h))^{g/2} \sqrt{\text{mass of } f_i}`.
 
-The mass can be computed over any fundamental domain (`TauCeti.gaussianThetaMass_eq_setIntegral`)
-or on the quotient (`TauCeti.gaussianThetaMass_eq_integral`).
+The mass can be computed over any fundamental domain
+({forward}`TauCeti.gaussianThetaMass_eq_setIntegral`) or on the quotient
+({forward}`TauCeti.gaussianThetaMass_eq_integral`).
 
 -/
 
@@ -44,7 +49,7 @@ attribute [local instance] InnerProductSpace.complexToReal
 
 namespace TauCeti
 
-/-- The Gaussian mass of a theta function on the quotient by `Λ`, computed by integrating its
+/-- The Gaussian mass of a theta function on the quotient by {lean}`Λ`, computed by integrating its
 Gaussian squared modulus over a fundamental parallelepiped for ambient Euclidean volume. For a
 periodic Gaussian squared modulus this is the unnormalized quotient integral. -/
 noncomputable def gaussianThetaMass {g : ℕ} (Λ : Submodule ℤ (EuclideanSpace ℂ (Fin g)))
@@ -52,8 +57,8 @@ noncomputable def gaussianThetaMass {g : ℕ} (Λ : Submodule ℤ (EuclideanSpac
   ∫ u in ZSpan.fundamentalDomain ((Module.Free.chooseBasis ℤ Λ).ofZLatticeBasis ℝ),
     ‖f u‖ ^ 2 * Real.exp (-‖u‖ ^ 2)
 
-/-- `gaussianThetaMass Λ f` is the integral of the Gaussian squared modulus of `f` over the
-fundamental parallelepiped of the chosen basis of `Λ`. -/
+/-- {lean}`gaussianThetaMass Λ f` is the integral of the Gaussian squared modulus of {lean}`f` over
+the fundamental parallelepiped of the chosen basis of {lean}`Λ`. -/
 theorem gaussianThetaMass_def {g : ℕ} (Λ : Submodule ℤ (EuclideanSpace ℂ (Fin g)))
     [DiscreteTopology Λ] [IsZLattice ℝ Λ] (f : EuclideanSpace ℂ (Fin g) → ℂ) :
     gaussianThetaMass Λ f =
@@ -69,7 +74,7 @@ theorem gaussianThetaMass_nonneg {g : ℕ} (Λ : Submodule ℤ (EuclideanSpace �
   exact integral_nonneg fun _ ↦ by positivity
 
 /-- For a lattice-periodic Gaussian squared modulus, the Gaussian mass is its integral over any
-fundamental domain of `Λ`. -/
+fundamental domain of {lean}`Λ`. -/
 theorem gaussianThetaMass_eq_setIntegral {g : ℕ} (Λ : Submodule ℤ (EuclideanSpace ℂ (Fin g)))
     [DiscreteTopology Λ] [IsZLattice ℝ Λ] {f : EuclideanSpace ℂ (Fin g) → ℂ}
     (hper : ∀ γ : Λ, Function.Periodic (fun u ↦ ‖f u‖ ^ 2 * Real.exp (-‖u‖ ^ 2)) ↑γ)
@@ -100,9 +105,9 @@ theorem gaussianThetaMass_eq_integral {g : ℕ} (Λ : Submodule ℤ (EuclideanSp
     integral_map_of_stronglyMeasurable measurable_quotient_mk'' hmeas.stronglyMeasurable]
   simp only [gaussianThetaMass_def, hw]
 
-/-- Balls of radius `r` about the `Λ`-translates of `z` are disjoint when every nonzero vector
-of `Λ` has norm at least `2r`, so the integral of a nonnegative periodic weight over the ball
-is at most its integral over a fundamental domain. -/
+/-- Balls of radius {lean}`r` about the {lean}`Λ`-translates of {lean}`z` are disjoint when every
+nonzero vector of {lean}`Λ` has norm at least $`2r`, so the integral of a nonnegative periodic
+weight over the ball is at most its integral over a fundamental domain. -/
 private theorem setIntegral_ball_le_of_periodic {g : ℕ}
     {Λ : Submodule ℤ (EuclideanSpace ℂ (Fin g))} [DiscreteTopology Λ] [IsZLattice ℝ Λ]
     {s : Set (EuclideanSpace ℂ (Fin g))} (hs : IsAddFundamentalDomain Λ s volume)
@@ -128,8 +133,8 @@ private theorem setIntegral_ball_le_of_periodic {g : ℕ}
   simp only [Submodule.vadd_def, vadd_eq_add]
   rw [add_comm _ u, hper γ u]
 
-/-- For the radius `r` with `r ^ 2 = min (max 1 g) (h / 4)`, the ratio of the sub-mean
-exponential factor to the ball volume is at most `(4e (1 + g/h))^g`. -/
+/-- For the radius {lean}`r` with $`r^2 = \min (\max 1 g) (h / 4)`, the ratio of the sub-mean
+exponential factor to the ball volume is at most $`(4e (1 + g/h))^g`. -/
 private theorem exp_div_volume_real_ball_le {g : ℕ} (z : EuclideanSpace ℂ (Fin g)) {h r : ℝ}
     (hh : 0 < h) (hr : 0 < r) (hr_sq : r ^ 2 = min (max 1 (g : ℝ)) (h / 4)) :
     Real.exp (g : ℝ) / volume.real (ball z r) ≤ (4 * Real.exp 1 * (1 + (g : ℝ) / h)) ^ g := by
@@ -160,8 +165,8 @@ private theorem exp_div_volume_real_ball_le {g : ℕ} (z : EuclideanSpace ℂ (F
         (mul_le_mul_of_nonneg_left hratio (Real.exp_pos _).le) _
 
 /-- A theta function's Gaussian squared modulus is bounded by its Gaussian mass on the lattice
-quotient times `(4e (1 + g/h))^g`, where every nonzero vector of `Λ` has squared norm at least
-`πh`. See `gaussianThetaMass_eq_integral` for the normalization of the mass. -/
+quotient times $`(4e (1 + g/h))^g`, where every nonzero vector of {lean}`Λ` has squared norm at
+least $`\pi h`. See {name}`gaussianThetaMass_eq_integral` for the normalization of the mass. -/
 theorem norm_sq_mul_exp_neg_le_mul_gaussianThetaMass {g : ℕ}
     (Λ : Submodule ℤ (EuclideanSpace ℂ (Fin g))) [DiscreteTopology Λ] [IsZLattice ℝ Λ]
     {f : EuclideanSpace ℂ (Fin g) → ℂ} (hf : Differentiable ℂ f)
@@ -218,8 +223,8 @@ theorem norm_sq_mul_exp_neg_le_mul_gaussianThetaMass {g : ℕ}
     _ ≤ _ := mul_le_mul_of_nonneg_right (exp_div_volume_real_ball_le z hh hr hr_sq)
         (gaussianThetaMass_nonneg Λ f)
 
-/-- The unsquared form of `norm_sq_mul_exp_neg_le_mul_gaussianThetaMass`:
-`‖f z‖ ≤ (4e (1 + g/h))^{g/2} √(mass) e^{‖z‖²/2}`. -/
+/-- The unsquared form of {name}`norm_sq_mul_exp_neg_le_mul_gaussianThetaMass`:
+$`\|f(z)\| \le (4e (1 + g/h))^{g/2} \sqrt{\text{mass}}\, e^{\|z\|^2/2}`. -/
 theorem norm_le_mul_sqrt_gaussianThetaMass_mul_exp {g : ℕ}
     (Λ : Submodule ℤ (EuclideanSpace ℂ (Fin g))) [DiscreteTopology Λ] [IsZLattice ℝ Λ]
     {f : EuclideanSpace ℂ (Fin g) → ℂ} (hf : Differentiable ℂ f)
@@ -244,7 +249,7 @@ theorem norm_le_mul_sqrt_gaussianThetaMass_mul_exp {g : ℕ}
   exact (div_le_iff₀ (Real.exp_pos _)).mp hpoint
 
 /-- A finite linear combination of Gaussian-weighted theta functions with a common spacing bound
-grows at most as `exp (‖z‖² / 2)` times the sum of the scaled Gaussian `L²` norms. -/
+grows at most as $`\exp(\|z\|^2 / 2)` times the sum of the scaled Gaussian $`L^2` norms. -/
 theorem norm_sum_mul_le_of_periodic_gaussian {ι : Type*} (s : Finset ι) {g : ℕ}
     (Λ : ι → Submodule ℤ (EuclideanSpace ℂ (Fin g)))
     [∀ i, DiscreteTopology (Λ i)] [∀ i, IsZLattice ℝ (Λ i)]

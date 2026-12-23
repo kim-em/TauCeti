@@ -19,6 +19,9 @@ import TauCeti.Analysis.Sobolev.W1p.RotatedGradient
 import TauCeti.Analysis.Sobolev.W1p.VanishingBoundary
 import TauCeti.Analysis.Sobolev.Poincare.Wirtinger.W1p
 import TauCeti.Analysis.Sobolev.FiniteMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The real-trace Sobolev Cauchy–Riemann operator on the disc
@@ -26,10 +29,10 @@ import TauCeti.Analysis.Sobolev.FiniteMeasure
 The real and imaginary parts of a section are represented by scalar Sobolev jets. The imaginary
 part is in the closure of the compactly supported test functions, so the boundary condition is
 real trace. The conjugate Wirtinger derivative is a bounded real-linear map into complex
-`L²` of the open disc.
+$`L^2` of the open disc.
 
 The real and imaginary weak gradients are orthogonal after rotating the imaginary gradient by
-`I` (`TauCeti.W1p.inner_gradient_compLpL_I_smul_gradient_eq_zero`). The
+$`I` ({name}`TauCeti.W1p.inner_gradient_compLpL_I_smul_gradient_eq_zero`). The
 resulting energy identity and Poincaré inequalities give closed range on taking the real part
 with zero mean. The Hölder disc problem supplies solutions for a dense class of right-hand sides.
 The full operator is surjective, its kernel is the real constants, and its real Fredholm index
@@ -37,16 +40,16 @@ is one.
 
 ## Main declarations
 
-* `TauCeti.sobolevConjWirtingerDerivL`: the real-trace operator and its weak derivative
-  interpretation in `TauCeti.hasWeakConjWirtingerDerivOn_sobolevConjWirtingerDerivL`.
-* `TauCeti.four_mul_norm_sobolevConjWirtingerDerivL_sq`: the `L²` energy identity.
-* `TauCeti.sobolevConjWirtingerDerivL_surjective`,
-  `TauCeti.sobolevConjWirtingerDerivKerEquiv` and
-  `TauCeti.index_sobolevConjWirtingerDerivL`: solvability, kernel and index.
+* {forward}`TauCeti.sobolevConjWirtingerDerivL`: the real-trace operator and its weak derivative
+  interpretation in {forward}`TauCeti.hasWeakConjWirtingerDerivOn_sobolevConjWirtingerDerivL`.
+* {forward}`TauCeti.four_mul_norm_sobolevConjWirtingerDerivL_sq`: the $`L^2` energy identity.
+* {forward}`TauCeti.sobolevConjWirtingerDerivL_surjective`,
+  {forward}`TauCeti.sobolevConjWirtingerDerivKerEquiv` and
+  {forward}`TauCeti.index_sobolevConjWirtingerDerivL`: solvability, kernel and index.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS,
   Theorem C.1.10 (i) and (ii), proved as Theorem C.2.3: this file is the disc model with real
   boundary condition.
 -/
@@ -66,7 +69,7 @@ local notation "H" => W1p volume D 2
 
 local notation "X" => (H × W1p0 volume D 2)
 
-/-- Multiplication by `I`, as a real-linear map. -/
+/-- Multiplication by {name}`I`, as a real-linear map. -/
 private abbrev rotate : ℂ →L[ℝ] ℂ :=
   Complex.I • ContinuousLinearMap.id ℝ ℂ
 
@@ -75,7 +78,7 @@ private def imaginaryL : X →L[ℝ] H :=
     (ContinuousLinearMap.snd ℝ H (W1p0 volume D 2))
 
 /-- The conjugate Wirtinger derivative of a real-trace Sobolev section, with the standard
-factor `1 / 2`. -/
+factor $`1 / 2`. -/
 def sobolevConjWirtingerDerivL : X →L[ℝ] Lp ℂ 2 μ :=
   (2 : ℝ)⁻¹ • (W1p.gradient.comp (ContinuousLinearMap.fst ℝ H (W1p0 volume D 2)) +
     (rotate.compLpL 2 μ).comp (W1p.gradient.comp imaginaryL))
@@ -92,7 +95,7 @@ private theorem sobolevConjWirtingerDerivL_apply (u : X) :
       (2 : ℝ)⁻¹ • (W1p.gradient u.1 + rotate.compLpL 2 μ (W1p.gradient (u.2 : H))) := by
   simp [sobolevConjWirtingerDerivL, imaginaryL]
 
-/-- The coordinates of `(1 / 2) (a + I b)`. -/
+/-- The coordinates of {lean}`(1 / 2 : ℝ) • (a + I * b)`. -/
 private theorem re_two_inv_smul_add_I_mul (a b : ℂ) :
     ((2 : ℝ)⁻¹ • (a + Complex.I * b)).re = (a.re - b.im) / 2 := by
   simp [Complex.real_smul]
@@ -103,7 +106,7 @@ private theorem im_two_inv_smul_add_I_mul (a b : ℂ) :
   simp [Complex.real_smul]
   ring
 
-/-- The `L²` energy of the disc operator is one quarter of the sum of the energies of the
+/-- The $`L^2` energy of the disc operator is one quarter of the sum of the energies of the
 real and imaginary weak gradients. -/
 theorem four_mul_norm_sobolevConjWirtingerDerivL_sq (u : X) :
     4 * ‖sobolevConjWirtingerDerivL u‖ ^ 2 =
@@ -243,8 +246,8 @@ theorem sobolevConjWirtingerDerivL_eq_zero_iff (u : X) :
     rw [hc]
     simp [sobolevConjWirtingerDerivL_apply]
 
-/-- A real-linear reading `ℓ ∘ u` of a map `u` that is `C¹` on the disc, with value and
-derivative continuous up to the circle, is in `W^{1,2}` of the disc with its classical
+/-- A real-linear reading $`\mathcal{l} \circ u` of a map {lean}`u` that is $`C^1` on the disc, with
+value and derivative continuous up to the circle, is in $`W^{1,2}` of the disc with its classical
 gradient. -/
 private theorem exists_w1p_clm_comp (ℓ : ℂ →L[ℝ] ℝ) {u : ℂ → ℂ} {u' : ℂ → ℂ →L[ℝ] ℂ}
     (hu : ContinuousOn u (closedBall 0 1)) (hDu : ContinuousOn u' (closedBall 0 1))
@@ -303,7 +306,7 @@ private theorem exists_sobolevConjWirtingerDerivL_eq_of_holderOnWith
     simp [re_gradient_eq_fderiv_apply_one, im_gradient_eq_fderiv_apply_I, (hre z hz).fderiv,
       (him z hz).fderiv] <;> ring
 
-/-- The real-trace Sobolev disc operator is onto complex `L²`. -/
+/-- The real-trace Sobolev disc operator is onto complex $`L^2`. -/
 theorem sobolevConjWirtingerDerivL_surjective : Function.Surjective sobolevConjWirtingerDerivL := by
   have hh : Set.range (TestFunction.ambientToLp ℝ 2 μ : 𝓓(D, ℂ) →L[ℝ] Lp ℂ 2 μ) ⊆
       Set.range sobolevConjWirtingerDerivL := by
@@ -330,7 +333,7 @@ private theorem kerMean_apply (u : sobolevConjWirtingerDerivL.ker) :
   simp only [kerMean, LinearMap.smul_apply, LinearMap.comp_apply, Submodule.subtype_apply,
     ContinuousLinearMap.coe_coe, ContinuousLinearMap.coe_fst', smul_eq_mul]
 
-/-- The constant section with real value `c` as an element of the kernel. -/
+/-- The constant section with real value {lean}`c` as an element of the kernel. -/
 private def constKer (c : ℝ) : sobolevConjWirtingerDerivL.ker :=
   ⟨(W1p.const c, 0),
     LinearMap.mem_ker.mpr ((sobolevConjWirtingerDerivL_eq_zero_iff _).mpr ⟨c, rfl⟩)⟩
@@ -377,7 +380,7 @@ theorem isFredholm_sobolevConjWirtingerDerivL : sobolevConjWirtingerDerivL.IsFre
   exact ContinuousLinearMap.IsFredholm.of_surjective (K := ℝ) (E := X)
     (F := Lp ℂ 2 μ) (T := sobolevConjWirtingerDerivL) sobolevConjWirtingerDerivL_surjective
 
-/-- The real Fredholm index of the real-trace Sobolev disc operator is `1`. -/
+/-- The real Fredholm index of the real-trace Sobolev disc operator is $`1`. -/
 theorem index_sobolevConjWirtingerDerivL : sobolevConjWirtingerDerivL.index = 1 := by
   rw [sobolevConjWirtingerDerivL.index_of_surjective sobolevConjWirtingerDerivL_surjective,
     sobolevConjWirtingerDerivKerEquiv.finrank_eq, finrank_self, Nat.cast_one]

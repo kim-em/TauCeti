@@ -14,20 +14,23 @@ import Mathlib.Algebra.Order.ToIntervalMod
 import Mathlib.Order.Interval.Set.Union
 import Mathlib.Order.SuccPred.IntervalSucc
 import TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Translation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local tiling at a parabolic ideal vertex cycle
 
-Let `ξ` be an ideal vertex of a side-paired convex polygon `P`. Following the side pairings from
-`ξ` pulls `P` back to tiles `(partialCycleMap j m)⁻¹ • P`, all having `ξ` as an ideal vertex.
-After moving `ξ` to `∞`, each tile agrees, above some height, with a vertical strip, and
-consecutive strips share a vertical side
-(`ConvexPolygon.SidePairing.inv_partialCycleMap_succ_smul_vertex_sub_one`). After a full cycle
-the tile is moved by the cycle transformation, which fixes `ξ`.
+Let $`\xi` be an ideal vertex of a side-paired convex polygon $`P`. Following the side pairings from
+$`\xi` pulls $`P` back to tiles $`\operatorname{partialCycleMap}(j, m)^{-1} \cdot P`, all having
+$`\xi` as an ideal vertex. After moving $`\xi` to $`\infty`, each tile agrees, above some height,
+with a vertical strip, and consecutive strips share a vertical side
+({name (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.inv_partialCycleMap_succ_smul_vertex_sub_one)}`ConvexPolygon.SidePairing.inv_partialCycleMap_succ_smul_vertex_sub_one`).
+After a full cycle the tile is moved by the cycle transformation, which fixes $`\xi`.
 
 If that cycle transformation is parabolic, it is conjugate to a translation, and the strips of one
 cycle exactly fill a period of it. Its integer powers then move these finitely many tiles so that
-they cover a whole horodisc at `ξ`. This is the local tessellation at an ideal vertex in
+they cover a whole horodisc at $`\xi`. This is the local tessellation at an ideal vertex in
 Poincaré's polygon theorem, whose hypothesis at ideal cycles is exactly that their
 transformations are parabolic. Neither discreteness nor a fundamental-domain hypothesis is
 assumed.
@@ -37,34 +40,38 @@ disjoint interiors, however often the cycle is traversed, and so do their transl
 the cycle transformation. Unlike at a finite vertex, no angle condition is involved. When the
 cycle transformation is parabolic, these tiles therefore tessellate a horodisc at the vertex.
 
-An ideal cycle transformation is never the identity. It fixes a boundary point, so it is
-parabolic or hyperbolic. If a group containing it has locally finite translates of `P`, then it
-is parabolic (`ConvexPolygon.isParabolic_of_smul_eq_self_of_locallyFinite`). So the parabolic
-cycle condition holds at every ideal vertex of a locally finite fundamental polygon.
+An ideal cycle transformation is never the identity. It fixes a boundary point, so it is parabolic
+or hyperbolic. If a group containing it has locally finite translates of $`P`, then it is parabolic
+({name (full := TauCeti.UpperHalfPlane.ConvexPolygon.isParabolic_of_smul_eq_self_of_locallyFinite)}`ConvexPolygon.isParabolic_of_smul_eq_self_of_locallyFinite`).
+So the parabolic cycle condition holds at every ideal vertex of a locally finite fundamental
+polygon.
 
 ## Main results
 
-* `ConvexPolygon.SidePairing.strictAnti_re_toComplex_smul_vertex_sub_one`: in a coordinate
-  moving an ideal vertex to `∞`, the strips of its cycle move strictly to the left.
-* `SidePairing.pairwise_disjoint_inv_partialCycleMap_smul_interior_carrier_of_vertex_eq_inr`:
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.strictAnti_re_toComplex_smul_vertex_sub_one)}`ConvexPolygon.SidePairing.strictAnti_re_toComplex_smul_vertex_sub_one`:
+  in a coordinate moving an ideal vertex to $`\infty`, the strips of its cycle move strictly to the
+  left.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.pairwise_disjoint_inv_partialCycleMap_smul_interior_carrier_of_vertex_eq_inr)}`SidePairing.pairwise_disjoint_inv_partialCycleMap_smul_interior_carrier_of_vertex_eq_inr`:
   the tiles met along an ideal vertex cycle have pairwise disjoint interiors.
-* `ConvexPolygon.SidePairing.partialCycleMap_injective_of_vertex_eq_inr`: the partial cycle maps
-  at an ideal vertex are pairwise distinct.
-* `ConvexPolygon.SidePairing.cycleMap_ne_one_of_vertex_eq_inr`: an ideal cycle transformation is
-  not the identity.
-* `ConvexPolygon.SidePairing.isParabolic_cycleMap_of_locallyFinite`: an ideal cycle
-  transformation is parabolic when a group containing it has locally finite translates of `P`.
-* `ConvexPolygon.SidePairing.exists_pos_conj_cycleMap_eq_upperRightHom`: the parabolic cycle
-  transformation is a positive translation in every scaling sending its vertex to infinity.
-* `ConvexPolygon.SidePairing.exists_setOf_lt_im_smul_subset_iUnion_smul_carrier`: at an ideal
-  vertex with parabolic cycle transformation, the tiles of the cycle and their translates by
-  powers of the cycle transformation cover a horodisc.
-* `SidePairing.pairwiseDisjoint_cycleMap_zpow_mul_inv_partialCycleMap_smul_interior_carrier`:
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.partialCycleMap_injective_of_vertex_eq_inr)}`ConvexPolygon.SidePairing.partialCycleMap_injective_of_vertex_eq_inr`:
+  the partial cycle maps at an ideal vertex are pairwise distinct.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.cycleMap_ne_one_of_vertex_eq_inr)}`ConvexPolygon.SidePairing.cycleMap_ne_one_of_vertex_eq_inr`:
+  an ideal cycle transformation is not the identity.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.isParabolic_cycleMap_of_locallyFinite)}`ConvexPolygon.SidePairing.isParabolic_cycleMap_of_locallyFinite`:
+  an ideal cycle transformation is parabolic when a group containing it has locally finite
+  translates of $`P`.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.exists_pos_conj_cycleMap_eq_upperRightHom)}`ConvexPolygon.SidePairing.exists_pos_conj_cycleMap_eq_upperRightHom`:
+  the parabolic cycle transformation is a positive translation in every scaling sending its vertex
+  to infinity.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.exists_setOf_lt_im_smul_subset_iUnion_smul_carrier)}`ConvexPolygon.SidePairing.exists_setOf_lt_im_smul_subset_iUnion_smul_carrier`:
+  at an ideal vertex with parabolic cycle transformation, the tiles of the cycle and their
+  translates by powers of the cycle transformation cover a horodisc.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.pairwiseDisjoint_cycleMap_zpow_mul_inv_partialCycleMap_smul_interior_carrier)}`SidePairing.pairwiseDisjoint_cycleMap_zpow_mul_inv_partialCycleMap_smul_interior_carrier`:
   these tiles have pairwise disjoint interiors.
 
 ## References
 
-Beardon, *The Geometry of Discrete Groups*, Chapter 9. Walkden, *Hyperbolic geometry*
+Beardon, _The Geometry of Discrete Groups_, Chapter 9. Walkden, _Hyperbolic geometry_
 (MATH32051 lecture notes, Manchester 2019), §§17.2 and 19–20 (parabolic cycles and the local
 tessellation in Poincaré's polygon theorem). Maskit, *On Poincaré's theorem for fundamental
 polygons*, Adv. Math. 7 (1971), 219–230.
@@ -79,17 +86,18 @@ namespace TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing
 
 variable {n : ℕ} [NeZero n] {P : ConvexPolygon n} (σ : P.SidePairing)
 
-/-- In a coordinate `g` moving an ideal vertex to `∞`, every tile of its cycle has its
-corresponding vertex at `∞`. -/
+/-- In a coordinate {lean}`g` moving an ideal vertex to $`\infty`, every tile of its cycle has its
+corresponding vertex at $`\infty`. -/
 theorem mul_inv_partialCycleMap_smul_vertex {j : Fin n} {ξ : OnePoint ℝ}
     (hj : P.vertex j = .inr ξ) {g : PSL(2, ℝ)} (hg : g • ξ = ∞) (m : ℕ) :
     ((g * (σ.partialCycleMap j m)⁻¹) • P).vertex (σ.next^[m] j) = .inr ∞ := by
   rw [vertex_smul, mul_smul, ← σ.partialCycleMap_smul_vertex, inv_smul_smul, hj, Sum.smul_inr, hg]
 
-/-- **The strips of an ideal cycle move strictly to the left.** Let `vertex j = ξ` be ideal and
-let `g` carry `ξ` to `∞`. In the coordinate `g`, the tile `(partialCycleMap j m)⁻¹ • P` is near
-`∞` the vertical strip ending on the right at the vertex before `next^[m] j`. The real part of
-that vertex strictly decreases with `m`. -/
+/-- *The strips of an ideal cycle move strictly to the left.* Let $`\operatorname{vertex}(j) = \xi`
+be ideal and let {lean}`g` carry {lean}`ξ` to $`\infty`. In the coordinate {lean}`g`, the tile
+$`\operatorname{partialCycleMap}(j, m)^{-1} \cdot P` is near $`\infty` the vertical strip ending on
+the right at the vertex before $`\operatorname{next}^{m}(j)`. The real part of that vertex strictly
+decreases with $`m`. -/
 theorem strictAnti_re_toComplex_smul_vertex_sub_one {j : Fin n} {ξ : OnePoint ℝ}
     (hj : P.vertex j = .inr ξ) {g : PSL(2, ℝ)} (hg : g • ξ = ∞) :
     StrictAnti fun m : ℕ ↦
@@ -100,7 +108,7 @@ theorem strictAnti_re_toComplex_smul_vertex_sub_one {j : Fin n} {ξ : OnePoint �
     ((g * (σ.partialCycleMap j m)⁻¹) • P).re_toComplex_vertex_add_one_lt_of_vertex_eq_inr_infty
       (σ.mul_inv_partialCycleMap_smul_vertex hj hg m)
 
-/-- **An ideal cycle transformation is not the identity**: going once around the cycle moves the
+/-- *An ideal cycle transformation is not the identity*: going once around the cycle moves the
 strips of its tiles strictly to the left. -/
 theorem cycleMap_ne_one_of_vertex_eq_inr {j : Fin n} {ξ : OnePoint ℝ}
     (hj : P.vertex j = .inr ξ) : σ.cycleMap j ≠ 1 := by
@@ -112,9 +120,9 @@ theorem cycleMap_ne_one_of_vertex_eq_inr {j : Fin n} {ξ : OnePoint ℝ}
     Function.iterate_zero_apply] at hlt
   exact lt_irrefl _ hlt
 
-/-- In a coordinate `g` moving an ideal vertex to `∞`, the interior of the `m`-th pulled-back
-sector of its cycle is the open vertical strip whose right edge is that of the strip of tile `m`
-and whose left edge is that of tile `m + 1`. -/
+/-- In a coordinate {lean}`g` moving an ideal vertex to $`\infty`, the interior of the {lean}`m`-th
+pulled-back sector of its cycle is the open vertical strip whose right edge is that of the strip of
+tile {lean}`m` and whose left edge is that of tile $`m + 1`. -/
 private theorem mem_smul_inv_partialCycleMap_smul_interior_vertexSector_iff {j : Fin n}
     {ξ : OnePoint ℝ} (hj : P.vertex j = .inr ξ) {g : PSL(2, ℝ)} (hg : g • ξ = ∞) (m : ℕ)
     (w : ℍ) :
@@ -127,11 +135,11 @@ private theorem mem_smul_inv_partialCycleMap_smul_interior_vertexSector_iff {j :
       (σ.mul_inv_partialCycleMap_smul_vertex hj hg m)]
   simp only [vertex_smul, mul_smul, σ.inv_partialCycleMap_succ_smul_vertex_sub_one]
 
-/-- **The sectors of an ideal vertex cycle do not overlap.** Pulling the sectors at the vertices
-of the cycle through an ideal vertex back along the partial cycle maps gives sectors at that
-vertex with pairwise disjoint interiors, however many times the cycle is traversed. Unlike at a
-finite vertex, no angle condition is needed: after moving the vertex to `∞`, these interiors are
-open vertical strips moving strictly to the left. -/
+/-- *The sectors of an ideal vertex cycle do not overlap.* Pulling the sectors at the vertices of
+the cycle through an ideal vertex back along the partial cycle maps gives sectors at that vertex
+with pairwise disjoint interiors, however many times the cycle is traversed. Unlike at a finite
+vertex, no angle condition is needed: after moving the vertex to $`\infty`, these interiors are open
+vertical strips moving strictly to the left. -/
 theorem pairwise_disjoint_inv_partialCycleMap_smul_interior_vertexSector_of_vertex_eq_inr
     {j : Fin n} {ξ : OnePoint ℝ} (hj : P.vertex j = .inr ξ) :
     Pairwise (Disjoint on fun m : ℕ ↦
@@ -148,9 +156,9 @@ theorem pairwise_disjoint_inv_partialCycleMap_smul_interior_vertexSector_of_vert
     simp only [σ.mem_smul_inv_partialCycleMap_smul_interior_vertexSector_iff hj hg,
       mem_preimage, mem_Ioo, Order.succ_eq_add_one]
 
-/-- **The tiles of an ideal vertex cycle do not overlap.** The tiles `(partialCycleMap j m)⁻¹ • P`
-obtained by following the side pairings from an ideal vertex have pairwise disjoint interiors,
-for all `m`. -/
+/-- *The tiles of an ideal vertex cycle do not overlap.* The tiles
+$`\operatorname{partialCycleMap}(j, m)^{-1} \cdot P` obtained by following the side pairings from an
+ideal vertex have pairwise disjoint interiors, for all $`m`. -/
 theorem pairwise_disjoint_inv_partialCycleMap_smul_interior_carrier_of_vertex_eq_inr
     {j : Fin n} {ξ : OnePoint ℝ} (hj : P.vertex j = .inr ξ) :
     Pairwise (Disjoint on fun m : ℕ ↦ (σ.partialCycleMap j m)⁻¹ • interior P.carrier) :=
@@ -169,9 +177,10 @@ theorem partialCycleMap_injective_of_vertex_eq_inr {j : Fin n} {ξ : OnePoint �
   rw [onFun, h] at hdisj
   exact Set.disjoint_left.1 hdisj (Set.smul_mem_smul_set hw) (Set.smul_mem_smul_set hw)
 
-/-- **Ideal cycle transformations of a locally finite tessellation are parabolic.** If a subgroup
-`Γ` of `PSL(2, ℝ)` contains the cycle transformation at the ideal vertex `vertex j` and its
-translates of `P` form a locally finite family, then this cycle transformation is parabolic. -/
+/-- *Ideal cycle transformations of a locally finite tessellation are parabolic.* If a subgroup
+{lean}`Γ` of $`\operatorname{PSL}(2, \mathbb{R})` contains the cycle transformation at the ideal
+vertex $`\operatorname{vertex}(j)` and its translates of {lean}`P` form a locally finite family,
+then this cycle transformation is parabolic. -/
 theorem isParabolic_cycleMap_of_locallyFinite {j : Fin n} {ξ : OnePoint ℝ}
     (hj : P.vertex j = .inr ξ) {Γ : Subgroup PSL(2, ℝ)} (hT : σ.cycleMap j ∈ Γ)
     (hlf : LocallyFinite fun γ : Γ ↦ (γ : PSL(2, ℝ)) • P.carrier) :
@@ -179,8 +188,8 @@ theorem isParabolic_cycleMap_of_locallyFinite {j : Fin n} {ξ : OnePoint ℝ}
   P.isParabolic_of_smul_eq_self_of_locallyFinite hj hlf hT
     (σ.cycleMap_smul_eq_self_of_vertex_eq_inr hj) (σ.cycleMap_ne_one_of_vertex_eq_inr hj)
 
-/-- If the conjugated cycle transformation is translation by `w`, the inverse full cycle
-shifts the real part of the preceding vertex by `-w`. -/
+/-- If the conjugated cycle transformation is translation by {lean}`w`, the inverse full cycle
+shifts the real part of the preceding vertex by $`-w`. -/
 private theorem re_toComplex_inv_partialCycleMap_cycleLength_smul_vertex_sub_one {j : Fin n}
     {ξ : OnePoint ℝ} (hj : P.vertex j = .inr ξ) {g : PSL(2, ℝ)} (hg : g • ξ = ∞)
     {w : ℝ} (hw : g * σ.cycleMap j * g⁻¹ = upperRightHom w) :
@@ -212,10 +221,11 @@ theorem exists_pos_conj_cycleMap_eq_upperRightHom {j : Fin n} {ξ : OnePoint ℝ
     σ.re_toComplex_inv_partialCycleMap_cycleLength_smul_vertex_sub_one hj hg hw] at hlt
   exact ⟨w, by linarith, hw⟩
 
-/-- **The local tiling at a parabolic ideal vertex.** Let `vertex j = ξ` be ideal with parabolic
-cycle transformation `T`, and let `g` carry `ξ` to `∞`. Then above some height in the coordinate
-`g`, every point lies in a tile `(T ^ k * (partialCycleMap j m)⁻¹) • P` with `k ∈ ℤ` and `m`
-less than the cycle length. That is, these tiles cover a horodisc at `ξ`. -/
+/-- *The local tiling at a parabolic ideal vertex.* Let $`\operatorname{vertex}(j) = \xi` be ideal
+with parabolic cycle transformation $`T`, and let {lean}`g` carry {lean}`ξ` to $`\infty`. Then above
+some height in the coordinate {lean}`g`, every point lies in a tile
+$`(T^{k} \operatorname{partialCycleMap}(j, m)^{-1}) \cdot P` with $`k \in \mathbb{Z}` and $`m` less
+than the cycle length. That is, these tiles cover a horodisc at {lean}`ξ`. -/
 theorem exists_setOf_lt_im_smul_subset_iUnion_smul_carrier {j : Fin n} {ξ : OnePoint ℝ}
     (hj : P.vertex j = .inr ξ) (hpar : IsParabolic (σ.cycleMap j)) {g : PSL(2, ℝ)}
     (hg : g • ξ = ∞) :
@@ -271,10 +281,11 @@ theorem exists_setOf_lt_im_smul_subset_iUnion_smul_carrier {j : Fin n} {ξ : One
   rw [mem_smul_set_iff_inv_smul_mem, mul_inv_rev, inv_inv, mul_smul, ← zpow_neg]
   exact hwQ
 
-/-- **The local tiling at an ideal vertex has no overlaps.** Let `vertex j` be ideal with cycle
-transformation `T`. The tiles `(T ^ k * (partialCycleMap j m)⁻¹) • P`, for `k ∈ ℤ` and `m` less
-than the cycle length, have pairwise disjoint interiors. When `T` is parabolic these tiles also
-cover a horodisc at the vertex (`exists_setOf_lt_im_smul_subset_iUnion_smul_carrier`), so they
+/-- *The local tiling at an ideal vertex has no overlaps.* Let $`\operatorname{vertex}(j)` be ideal
+with cycle transformation $`T`. The tiles
+$`(T^{k} \operatorname{partialCycleMap}(j, m)^{-1}) \cdot P`, for $`k \in \mathbb{Z}` and $`m` less
+than the cycle length, have pairwise disjoint interiors. When $`T` is parabolic these tiles also
+cover a horodisc at the vertex ({name}`exists_setOf_lt_im_smul_subset_iUnion_smul_carrier`), so they
 tessellate it. -/
 theorem pairwiseDisjoint_cycleMap_zpow_mul_inv_partialCycleMap_smul_interior_carrier
     {j : Fin n} {ξ : OnePoint ℝ} (hj : P.vertex j = .inr ξ) :

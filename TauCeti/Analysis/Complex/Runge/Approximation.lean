@@ -18,52 +18,62 @@ import TauCeti.Analysis.Complex.Runge.SimpleFraction
 import TauCeti.Analysis.Normed.Module.FilledHull
 import TauCeti.Analysis.Normed.Module.FilledIn
 import TauCeti.LinearAlgebra.Complex.Finrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Runge's approximation theorem and holomorphic hulls
 
 This file proves Runge's approximation theorem in its domain-relative form on open subsets
-`Ω ⊆ ℂ`: a compact subset `K ⊆ Ω` admits uniform approximation of neighbourhood-holomorphic
-functions by `Ω`-holomorphic functions if and only if `(Ω, K)` is a Runge compact pair, i.e. no
-connected component of `Ω \ K` is relatively compact in `Ω`
-(`TauCeti.isRungeCompactPair_iff_approximation`). Together with the explicit filled compact
-exhaustions `TauCeti.filledExhaustion Ω` (`TauCeti.Analysis.Normed.Module.Exhaustion`), these
-equivalences provide the compact-to-global patching step for constructing global holomorphic
-functions on arbitrary open plane sets.
+$`\Omega \subseteq \mathbb{C}`: a compact subset $`K \subseteq \Omega` admits uniform approximation
+of neighbourhood-holomorphic functions by $`\Omega`-holomorphic functions if and only if
+$`(\Omega, K)` is a Runge compact pair, i.e. no connected component of
+{forward_lean}`(Ω \ K : Set ℂ)` is relatively compact in $`\Omega`
+({forward}`TauCeti.isRungeCompactPair_iff_approximation`). Together with the explicit filled compact
+exhaustions $`\operatorname{filledExhaustion}(\Omega)`
+({module}`TauCeti.Analysis.Normed.Module.Exhaustion`), these equivalences provide the
+compact-to-global patching step for constructing global holomorphic functions on arbitrary open
+plane sets.
 
-Building on the forward approximation theorems in `TauCeti.Analysis.Complex.Runge.Basic`, we
-identify `TauCeti.holomorphicHull Ω K` with `TauCeti.fillIn Ω K`, the union of `K` and all
-relatively compact connected components of `Ω \ K` in `Ω` (`TauCeti.holomorphicHull_eq_fill`),
-establishing `holomorphicHull Ω K = K ↔ IsFilledIn K Ω`. Specializing to `Ω = Set.univ` links
-`TauCeti.holomorphicHull Set.univ K = TauCeti.filledHull K`, polynomial convexity in dimension one,
-and uniform polynomial approximation on compact sets with connected complement.
+Building on the forward approximation theorems in {module}`TauCeti.Analysis.Complex.Runge.Basic`, we
+identify {forward_lean}`TauCeti.holomorphicHull Ω K` with $`\operatorname{fillIn}(\Omega, K)`, the
+union of $`K` and all relatively compact connected components of {forward_lean}`(Ω \ K : Set ℂ)` in
+$`\Omega` ({forward}`TauCeti.holomorphicHull_eq_fill`), establishing
+{forward_lean (ns := TauCeti)}`holomorphicHull Ω K = K ↔ IsFilledIn K Ω`. Specializing to
+{forward_lean}`Ω = Set.univ` links
+{forward_lean}`TauCeti.holomorphicHull Set.univ K = TauCeti.filledHull K`, polynomial convexity in
+dimension one, and uniform polynomial approximation on compact sets with connected complement.
 
 ## Main results
 
-* `IsOpen.isRungeCompactPair_holomorphicHull`, `IsOpen.isRungeCompactPair_filledExhaustion`, and
-  `IsOpen.exists_subset_interior_and_isRungeCompactPair`: holomorphic hulls of compact subsets and
-  stages of `TauCeti.filledExhaustion` form Runge compact pairs with `Ω`, which absorb every compact
-  subset of `Ω` into their interior.
-* `TauCeti.differentiableOn_tsum_of_forall_norm_le_filledExhaustion`: a series of holomorphic
-  functions whose `k`-th term is bounded on the `k`-th stage by a summable sequence has a
-  holomorphic sum.
-* `TauCeti.isRungeCompactPair_iff_approximation`: the full domain-relative Runge equivalence.
-* `TauCeti.holomorphicHull_eq_fill` and `TauCeti.holomorphicHull_eq_self_iff_isFilledIn`:
-  topological characterization of `TauCeti.holomorphicHull Ω K` for open `Ω` and compact `K ⊆ Ω`.
-* `TauCeti.isRungeCompactPair_iff_holomorphicHull_eq` and
-  `TauCeti.isRungeCompactPair_iff_forall_mem_sdiff_exists_differentiableOn_norm_lt_one_lt`:
+* {forward}`IsOpen.isRungeCompactPair_holomorphicHull`,
+  {forward}`IsOpen.isRungeCompactPair_filledExhaustion`, and
+  {forward}`IsOpen.exists_subset_interior_and_isRungeCompactPair`: holomorphic hulls of compact
+  subsets and stages of {name}`TauCeti.filledExhaustion` form Runge compact pairs with $`\Omega`,
+  which absorb every compact subset of $`\Omega` into their interior.
+* {forward}`TauCeti.differentiableOn_tsum_of_forall_norm_le_filledExhaustion`: a series of
+  holomorphic functions whose $`k`-th term is bounded on the $`k`-th stage by a summable sequence
+  has a holomorphic sum.
+* {forward}`TauCeti.isRungeCompactPair_iff_approximation`: the full domain-relative Runge
+  equivalence.
+* {forward}`TauCeti.holomorphicHull_eq_fill` and
+  {forward}`TauCeti.holomorphicHull_eq_self_iff_isFilledIn`: topological characterization of
+  {forward_lean}`TauCeti.holomorphicHull Ω K` for open $`\Omega` and compact $`K \subseteq \Omega`.
+* {forward}`TauCeti.isRungeCompactPair_iff_holomorphicHull_eq` and
+  {forward}`TauCeti.isRungeCompactPair_iff_forall_mem_sdiff_exists_differentiableOn_norm_lt_one_lt`:
   holomorphic-hull and strict point-separation criteria for Runge compact pairs.
-* `TauCeti.holomorphicHull_univ_eq_filledHull`,
-  `IsCompact.isPolynomiallyConvex_image_const_iff_isConnected_compl`, and
-  `IsCompact.isConnected_compl_iff_forall_differentiableOn_exists_polynomial_norm_sub_lt`:
-  specialization to `Ω = Set.univ` and the polynomial Runge theorem on `ℂ`.
+* {forward}`TauCeti.holomorphicHull_univ_eq_filledHull`,
+  {forward}`IsCompact.isPolynomiallyConvex_image_const_iff_isConnected_compl`, and
+  {forward}`IsCompact.isConnected_compl_iff_forall_differentiableOn_exists_polynomial_norm_sub_lt`:
+  specialization to {forward_lean}`Ω = Set.univ` and the polynomial Runge theorem on $`\mathbb{C}`.
 
 ## References
 
-* A. Rainer, *Advanced Complex Analysis*, §11 (Theorem 11.1, Lemma 11.3, Theorem 11.7).
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, 3rd ed.,
+* A. Rainer, _Advanced Complex Analysis_, §11 (Theorem 11.1, Lemma 11.3, Theorem 11.7).
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, 3rd ed.,
   Theorems 1.3.1 and 1.3.9.
-* W. Rudin, *Real and Complex Analysis*, 3rd ed., Theorem 13.5.
+* W. Rudin, _Real and Complex Analysis_, 3rd ed., Theorem 13.5.
 -/
 
 public section
@@ -73,24 +83,24 @@ open scoped NNReal Topology
 
 namespace TauCeti
 
-/-- For an open set `Ω ⊆ ℂ` and compact `K ⊆ Ω`, `holomorphicHull Ω K` forms a Runge compact pair
-with `Ω`. -/
+/-- For an open set $`\Omega \subseteq \mathbb{C}` and compact $`K \subseteq \Omega`,
+{lean}`holomorphicHull Ω K` forms a Runge compact pair with {lean}`Ω`. -/
 theorem _root_.IsOpen.isRungeCompactPair_holomorphicHull {Ω K : Set ℂ} (hΩ : IsOpen Ω)
     (hK : IsCompact K) (hKΩ : K ⊆ Ω) :
     IsRungeCompactPair Ω (holomorphicHull Ω K) :=
   isRungeCompactPair_iff.mpr
     ⟨hΩ, hK.holomorphicHull hKΩ, holomorphicHull_subset_left Ω K, hΩ.isFilledIn_holomorphicHull K⟩
 
-/-- Every stage of `TauCeti.filledExhaustion Ω` forms a Runge compact pair with an open
-`Ω ⊆ ℂ`. -/
+/-- Every stage of {lean}`TauCeti.filledExhaustion Ω` forms a Runge compact pair with an open
+$`\Omega \subseteq \mathbb{C}`. -/
 theorem _root_.IsOpen.isRungeCompactPair_filledExhaustion {Ω : Set ℂ} (hΩ : IsOpen Ω) (n : ℕ) :
     IsRungeCompactPair Ω (filledExhaustion Ω n) :=
   isRungeCompactPair_iff.mpr
     ⟨hΩ, isCompact_filledExhaustion Ω n, filledExhaustion_subset Ω n,
       hΩ.isFilledIn_filledExhaustion n⟩
 
-/-- Every compact subset `K` of an open plane set `Ω` lies inside the interior of a compact `L`
-forming a Runge compact pair `(Ω, L)`. -/
+/-- Every compact subset {lean}`K` of an open plane set {lean}`Ω` lies inside the interior of a
+compact $`L` forming a Runge compact pair $`(\Omega, L)`. -/
 theorem _root_.IsOpen.exists_subset_interior_and_isRungeCompactPair {Ω K : Set ℂ}
     (hΩ : IsOpen Ω) (hK : IsCompact K) (hKΩ : K ⊆ Ω) :
     ∃ L, K ⊆ interior L ∧ IsRungeCompactPair Ω L := by
@@ -99,11 +109,11 @@ theorem _root_.IsOpen.exists_subset_interior_and_isRungeCompactPair {Ω K : Set 
 
 /-! ### Domain-relative Runge theorem and holomorphic hulls -/
 
-/-- A series of functions holomorphic on an open set `Y ⊆ Ω`, whose `k`-th term is bounded by
-`u k` on the stage `filledExhaustion Ω k` for a summable `u`, has a holomorphic sum on `Y`: each
-compact subset of `Y` lies in all but finitely many stages, so the series converges locally
-uniformly on `Y`. This is how Runge corrections chosen stage by stage sum to a holomorphic
-function. -/
+/-- A series of functions holomorphic on an open set $`Y \subseteq \Omega`, whose $`k`-th term is
+bounded by $`u(k)` on the stage $`\operatorname{filledExhaustion}(\Omega, k)` for a summable
+{lean}`u`, has a holomorphic sum on {lean}`Y`: each compact subset of {lean}`Y` lies in all but
+finitely many stages, so the series converges locally uniformly on {lean}`Y`. This is how Runge
+corrections chosen stage by stage sum to a holomorphic function. -/
 theorem differentiableOn_tsum_of_forall_norm_le_filledExhaustion {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F] {Ω Y : Set ℂ} (hY : IsOpen Y)
     (hYΩ : Y ⊆ Ω) {t : ℕ → ℂ → F} {u : ℕ → ℝ} (hu : Summable u)
@@ -120,9 +130,10 @@ theorem differentiableOn_tsum_of_forall_norm_le_filledExhaustion {F : Type*}
   filter_upwards [Filter.eventually_ge_atTop j] with k hk z hz
   exact hb k z (filledExhaustion_mono hk (interior_subset (hj hz)))
 
-/-- **Runge's approximation theorem** (domain-relative form): for compact `K ⊆ Ω` with `Ω ⊆ ℂ`
-open, `IsRungeCompactPair Ω K` holds if and only if every function holomorphic on an open
-neighbourhood `U ⊇ K` can be uniformly approximated on `K` by functions holomorphic on `Ω`. -/
+/-- *Runge's approximation theorem* (domain-relative form): for compact $`K \subseteq \Omega` with
+$`\Omega \subseteq \mathbb{C}` open, {lean}`IsRungeCompactPair Ω K` holds if and only if every
+function holomorphic on an open neighbourhood $`U \supseteq K` can be uniformly approximated on
+{lean}`K` by functions holomorphic on {lean}`Ω`. -/
 theorem isRungeCompactPair_iff_approximation {Ω K : Set ℂ}
     (hΩ : IsOpen Ω) (hK : IsCompact K) (hKΩ : K ⊆ Ω) :
     IsRungeCompactPair Ω K ↔
@@ -139,9 +150,9 @@ theorem isRungeCompactPair_iff_approximation {Ω K : Set ℂ}
       happrox {a}ᶜ isOpen_compl_singleton (fun z hz hza ↦ ha.2 (hza ▸ hz)) _
         ((differentiableOn_id.sub_const a).inv fun _ hz ↦ sub_ne_zero.2 hz)⟩
 
-/-- For an open set `Ω ⊆ ℂ` and a compact subset `K ⊆ Ω`, `holomorphicHull Ω K` coincides with
-`TauCeti.fillIn Ω K`, the union of `K` and all connected components of `Ω \ K` whose closures are
-compact subsets of `Ω`. -/
+/-- For an open set $`\Omega \subseteq \mathbb{C}` and a compact subset $`K \subseteq \Omega`,
+{lean}`holomorphicHull Ω K` coincides with {lean}`TauCeti.fillIn Ω K`, the union of {lean}`K` and
+all connected components of {lean}`Ω \ K` whose closures are compact subsets of {lean}`Ω`. -/
 theorem holomorphicHull_eq_fill {Ω K : Set ℂ}
     (hΩ : IsOpen Ω) (hK : IsCompact K) (hKΩ : K ⊆ Ω) :
     holomorphicHull Ω K = fillIn Ω K := by
@@ -192,15 +203,15 @@ theorem holomorphicHull_eq_fill {Ω K : Set ℂ}
     simpa only [sub_add_cancel, norm_one] using norm_add_le ((1 : ℂ) - g z) (g z)
   linarith
 
-/-- For compact `K ⊆ Ω` with `Ω` open, `holomorphicHull Ω K = K` if and only if `K` is filled in
-`Ω`. -/
+/-- For compact $`K \subseteq \Omega` with {lean}`Ω` open, {lean}`holomorphicHull Ω K = K` if and
+only if {lean}`K` is filled in {lean}`Ω`. -/
 theorem holomorphicHull_eq_self_iff_isFilledIn {Ω K : Set ℂ}
     (hΩ : IsOpen Ω) (hK : IsCompact K) (hKΩ : K ⊆ Ω) :
     holomorphicHull Ω K = K ↔ IsFilledIn K Ω := by
   rw [holomorphicHull_eq_fill hΩ hK hKΩ, fillIn_eq_self_iff_isFilledIn]
 
-/-- For an open set `Ω ⊆ ℂ` and a compact set `K ⊆ ℂ`, `IsRungeCompactPair Ω K` holds if and only
-if `holomorphicHull Ω K = K`. -/
+/-- For an open set $`\Omega \subseteq \mathbb{C}` and a compact set $`K \subseteq \mathbb{C}`,
+{lean}`IsRungeCompactPair Ω K` holds if and only if {lean}`holomorphicHull Ω K = K`. -/
 theorem isRungeCompactPair_iff_holomorphicHull_eq {Ω K : Set ℂ}
     (hΩ : IsOpen Ω) (hK : IsCompact K) :
     IsRungeCompactPair Ω K ↔ holomorphicHull Ω K = K := by
@@ -210,9 +221,11 @@ theorem isRungeCompactPair_iff_holomorphicHull_eq {Ω K : Set ℂ}
   exact isRungeCompactPair_iff.mpr ⟨hΩ, hK, hKΩ,
     (holomorphicHull_eq_self_iff_isFilledIn hΩ hK hKΩ).mp h⟩
 
-/-- Point-separation criterion for Runge compact pairs: for an open set `Ω ⊆ ℂ` and a compact
-subset `K ⊆ Ω`, `IsRungeCompactPair Ω K` holds if and only if every `z ∈ Ω \ K` is strictly
-separated from `K` by an `Ω`-holomorphic function of modulus `< 1` on `K` and `> 1` at `z`. -/
+/-- Point-separation criterion for Runge compact pairs: for an open set
+$`\Omega \subseteq \mathbb{C}` and a compact subset $`K \subseteq \Omega`,
+{lean}`IsRungeCompactPair Ω K` holds if and only if every $`z \in \Omega \setminus K` is strictly
+separated from {lean}`K` by an {lean}`Ω`-holomorphic function of modulus $`< 1` on {lean}`K` and
+$`> 1` at $`z`. -/
 theorem isRungeCompactPair_iff_forall_mem_sdiff_exists_differentiableOn_norm_lt_one_lt
     {Ω K : Set ℂ} (hΩ : IsOpen Ω) (hK : IsCompact K) (hKΩ : K ⊆ Ω) :
     IsRungeCompactPair Ω K ↔
@@ -220,21 +233,23 @@ theorem isRungeCompactPair_iff_forall_mem_sdiff_exists_differentiableOn_norm_lt_
   rw [isRungeCompactPair_iff_holomorphicHull_eq hΩ hK,
     holomorphicHull_eq_self_iff_forall_mem_sdiff_exists_differentiableOn_norm_lt_one_lt hKΩ]
 
-/-- Every stage of `TauCeti.filledExhaustion Ω` equals its own holomorphic hull in `Ω`. -/
+/-- Every stage of {lean}`TauCeti.filledExhaustion Ω` equals its own holomorphic hull in {lean}`Ω`.
+-/
 @[simp]
 theorem holomorphicHull_filledExhaustion {Ω : Set ℂ} (hΩ : IsOpen Ω) (n : ℕ) :
     holomorphicHull Ω (filledExhaustion Ω n) = filledExhaustion Ω n :=
   (isRungeCompactPair_iff_holomorphicHull_eq hΩ (isCompact_filledExhaustion Ω n)).mp
     (hΩ.isRungeCompactPair_filledExhaustion n)
 
-/-- For compact `K ⊆ ℂ`, the entire holomorphic hull `holomorphicHull Set.univ K` equals the
-topological filled hull `TauCeti.filledHull K`. -/
+/-- For compact $`K \subseteq \mathbb{C}`, the entire holomorphic hull
+{lean}`holomorphicHull Set.univ K` equals the topological filled hull {lean}`TauCeti.filledHull K`.
+-/
 theorem holomorphicHull_univ_eq_filledHull {K : Set ℂ} (hK : IsCompact K) :
     holomorphicHull Set.univ K = filledHull K := by
   rw [holomorphicHull_eq_fill isOpen_univ hK (subset_univ K), fillIn_univ]
 
-/-- For compact `K ⊆ ℂ` and any nonempty index type `ι`, `Function.const ι '' K` is polynomially
-convex if and only if `Kᶜ` is connected. -/
+/-- For compact $`K \subseteq \mathbb{C}` and any nonempty index type {lean}`ι`,
+{lean}`Function.const ι '' K` is polynomially convex if and only if $`K^c` is connected. -/
 theorem _root_.IsCompact.isPolynomiallyConvex_image_const_iff_isConnected_compl
     {ι : Type*} [Nonempty ι] {K : Set ℂ} (hK : IsCompact K) :
     IsPolynomiallyConvex (Function.const ι '' K) ↔ IsConnected Kᶜ := by
@@ -242,9 +257,9 @@ theorem _root_.IsCompact.isPolynomiallyConvex_image_const_iff_isConnected_compl
     holomorphicHull_univ_eq_filledHull hK,
     filledHull_eq_self_iff_isConnected_compl Complex.one_lt_rank_real_complex hK.isBounded]
 
-/-- **Polynomial Runge theorem**: a compact set `K ⊆ ℂ` has connected complement `Kᶜ` if and only
-if every holomorphic function on an open neighbourhood `U ⊇ K` can be approximated uniformly on `K`
-by polynomials `p : Polynomial ℂ`. -/
+/-- *Polynomial Runge theorem*: a compact set $`K \subseteq \mathbb{C}` has connected complement
+$`K^c` if and only if every holomorphic function on an open neighbourhood $`U \supseteq K` can be
+approximated uniformly on {lean}`K` by polynomials $`p` in {lean}`Polynomial ℂ`. -/
 theorem _root_.IsCompact.isConnected_compl_iff_forall_differentiableOn_exists_polynomial_norm_sub_lt
     {K : Set ℂ} (hK : IsCompact K) :
     IsConnected Kᶜ ↔

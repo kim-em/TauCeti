@@ -11,46 +11,58 @@ import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.GaussBonnet
 import TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Height
 import TauCeti.Analysis.Complex.UpperHalfPlane.SemicircleHeight
 import TauCeti.Data.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Truncating a convex polygon at its ideal vertices
 
-A convex hyperbolic polygon with ideal vertices is not compact: it runs off to the boundary of `ℍ`
-at each ideal vertex. This file proves that this is the only way in which it fails to be compact.
-Removing from the carrier an open horodisc at each ideal vertex, of arbitrary size, leaves a
-compact set (`ConvexPolygon.isCompact_carrier_diff_iUnion`).
+A convex hyperbolic polygon with ideal vertices is not compact: it runs off to the boundary of
+$`\mathbb{H}` at each ideal vertex. This file proves that this is the only way in which it fails to
+be compact. Removing from the carrier an open horodisc at each ideal vertex, of arbitrary size,
+leaves a compact set
+({forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.isCompact_carrier_diff_iUnion)}`ConvexPolygon.isCompact_carrier_diff_iUnion`).
 
-The set removed at an ideal vertex `ξ` is described by an element `g ∈ PSL(2, ℝ)` with
-`g • ξ = ∞` and a real threshold `A`, as `{z | A < Im (g • z)}`. For `A > 0` this is an open
-horodisc at `ξ`; for `A ≤ 0` it is all of `ℍ`, and the theorem then holds trivially, so it is
-stated for every real `A`. For a cusp datum of a Fuchsian group this set is the horodisc
-`TauCeti.Subgroup.CuspDatum.horodisc` at the cusp, with `g` the scaling of the datum.
-This is the compactness of the truncated fundamental polygon that feeds the compactness criterion
-`Subgroup.CompactifiedQuotient.compactSpace_of_compact_truncations` for cusp compactifications.
+The set removed at an ideal vertex $`\xi` is described by an element
+$`g \in \operatorname{PSL}(2, \mathbb{R})` with $`g \cdot \xi = \infty` and a real threshold $`A`,
+as $`\{z \mid A < \operatorname{Im}(g \cdot z)\}`. For $`A > 0` this is an open horodisc at $`\xi`;
+for $`A \le 0` it is all of $`\mathbb{H}`, and the theorem then holds trivially, so it is stated for
+every real $`A`. For a cusp datum of a Fuchsian group this set is the horodisc
+{name (scope := "TauCeti.Analysis.Complex.Fuchsian.Cusp.Horodisc")}`TauCeti.Subgroup.CuspDatum.horodisc`
+at the cusp, with $`g` the scaling of the datum. This is the compactness of the truncated
+fundamental polygon that feeds the compactness criterion
+{name (scope := "TauCeti.Analysis.Complex.Fuchsian.Compactification.Compactness")}`TauCeti.Subgroup.CompactifiedQuotient.compactSpace_of_compact_truncations`
+for cusp compactifications.
 
 ## Proof
 
-The statement is invariant under `PSL(2, ℝ)` and under relabelling the vertices, so either all
-vertices lie in `ℍ`, and the carrier is compact already, or `vertex 0` is `∞` and the set removed
-there is `{z | A < Im z}`. In the second case the carrier lies in a vertical strip, and is the union
-of the triangles `∞, vertex k, vertex (k + 1)` of the fan from `∞`, each of them the region above a
-semicircle of centre `m` and radius `ρ` (`ConvexPolygon.exists_carrier_inter_strip_eq`). Above such
-a semicircle, between its centre and a finite endpoint `p`, the height is at least `Im p`. Between
-its centre and a real endpoint `x` it satisfies `ρ |Re z - x| ≤ (Im z)²`, so that a point outside a
-horodisc at `x`, where `Im z ≤ K |z - x|²`, has height at least `min ρ (1 / (2K))`. These two
-estimates are `im_le_im_of_normSq_sub_le` and `min_le_im_of_sq_sub_eq`.
-Every truncated triangle therefore lies in a compact rectangle of `ℍ`.
+The statement is invariant under $`\operatorname{PSL}(2, \mathbb{R})` and under relabelling the
+vertices, so either all vertices lie in $`\mathbb{H}`, and the carrier is compact already, or
+$`\operatorname{vertex}(0)` is $`\infty` and the set removed there is
+$`\{z \mid A < \operatorname{Im} z\}`. In the second case the carrier lies in a vertical strip, and
+is the union of the triangles $`\infty, \operatorname{vertex}(k), \operatorname{vertex}(k + 1)` of
+the fan from $`\infty`, each of them the region above a semicircle of centre $`m` and radius $`\rho`
+({name (full := TauCeti.UpperHalfPlane.ConvexPolygon.exists_carrier_inter_strip_eq)}`ConvexPolygon.exists_carrier_inter_strip_eq`).
+Above such a semicircle, between its centre and a finite endpoint $`p`, the height is at least
+$`\operatorname{Im} p`. Between its centre and a real endpoint $`x` it satisfies
+$`\rho |\operatorname{Re} z - x| \le (\operatorname{Im} z)^2`, so that a point outside a horodisc at
+$`x`, where $`\operatorname{Im} z \le K |z - x|^2`, has height at least $`\min \rho (1 / (2K))`.
+These two estimates are
+{name (full := TauCeti.UpperHalfPlane.im_le_im_of_normSq_sub_le)}`im_le_im_of_normSq_sub_le` and
+{name (full := TauCeti.UpperHalfPlane.min_le_im_of_sq_sub_eq)}`min_le_im_of_sq_sub_eq`. Every
+truncated triangle therefore lies in a compact rectangle of $`\mathbb{H}`.
 
 ## Main result
 
-* `ConvexPolygon.isCompact_carrier_diff_iUnion`: a convex polygon minus open horodiscs at its
-  ideal vertices is compact.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.isCompact_carrier_diff_iUnion)}`ConvexPolygon.isCompact_carrier_diff_iUnion`:
+  a convex polygon minus open horodiscs at its ideal vertices is compact.
 
 ## References
 
-* Svetlana Katok, *Fuchsian Groups*, Chicago Lectures in Mathematics, University of Chicago
+* Svetlana Katok, _Fuchsian Groups_, Chicago Lectures in Mathematics, University of Chicago
   Press, 1992, §4.2 (a fundamental region minus cusp neighbourhoods is compact).
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, Graduate Texts in
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, Graduate Texts in
   Mathematics 228, Springer, 2005, §2.4.
 -/
 
@@ -79,11 +91,11 @@ private theorem mem_carrier_diff_iUnion_iff (g : Fin n → PSL(2, ℝ)) (A : Fin
       z ∈ P.carrier ∧ ∀ i, (P.vertex i).isRight → (g i • z).im ≤ A i := by
   simp only [mem_sdiff, mem_iUnion, mem_ofPred_eq, not_exists, not_lt]
 
-/-! ### A polygon with an ideal vertex at `∞` -/
+/-! ### A polygon with an ideal vertex at $`\infty` -/
 
-/-- If `vertex 0` is `∞`, then near any other vertex `k`, above a semicircle through `vertex k`
-and between `vertex k` and the centre of the semicircle, the points outside the horodiscs have
-heights bounded below. -/
+/-- If $`\operatorname{vertex}(0)` is $`\infty`, then near any other vertex {lean}`k`, above a
+semicircle through $`\operatorname{vertex}(k)` and between $`\operatorname{vertex}(k)` and the
+centre of the semicircle, the points outside the horodiscs have heights bounded below. -/
 private theorem exists_pos_le_im_of_vertex (h₀ : P.vertex 0 = .inr ∞) {g : Fin n → PSL(2, ℝ)}
     (hg : ∀ i ξ, P.vertex i = .inr ξ → g i • ξ = ∞) (A : Fin n → ℝ) {k : Fin n} (hk : k ≠ 0)
     {m ρ : ℝ} (hρ : 0 < ρ) (hkm : Complex.normSq (toComplex (P.vertex k) - m) = ρ ^ 2) :
@@ -114,8 +126,9 @@ private theorem exists_pos_le_im_of_vertex (h₀ : P.vertex 0 = .inr ∞) {g : F
           mul_le_mul_of_nonneg_right (le_max_left _ _) hN.le
         _ = max (A k) 1 * c * Complex.normSq ((z : ℂ) - x) := by ring
 
-/-- If `vertex 0` is `∞`, the points of the triangle of the fan from `∞` with vertices `vertex k`
-and `vertex (k + 1)` that lie outside the horodiscs have heights bounded below. -/
+/-- If $`\operatorname{vertex}(0)` is $`\infty`, the points of the triangle of the fan from
+$`\infty` with vertices $`\operatorname{vertex}(k)` and $`\operatorname{vertex}(k + 1)` that lie
+outside the horodiscs have heights bounded below. -/
 private theorem exists_pos_le_im_of_strip (h₀ : P.vertex 0 = .inr ∞) {g : Fin n → PSL(2, ℝ)}
     (hg : ∀ i ξ, P.vertex i = .inr ξ → g i • ξ = ∞) (A : Fin n → ℝ) {k : Fin n} (hk : k ≠ 0)
     (hk' : k + 1 ≠ 0) :
@@ -135,8 +148,9 @@ private theorem exists_pos_le_im_of_strip (h₀ : P.vertex 0 = .inr ∞) {g : Fi
       (h₂ z htr hρz (mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.2 hle') (sub_nonneg.2 hm)))
 
 open Fin.NatCast in
-/-- If `vertex 0` is `∞`, every point of the carrier lies between the verticals through
-`vertex k` and `vertex (k + 1)` for some `k` with `k ≠ 0` and `k + 1 ≠ 0`. -/
+/-- If $`\operatorname{vertex}(0)` is $`\infty`, every point of the carrier lies between the
+verticals through $`\operatorname{vertex}(k)` and $`\operatorname{vertex}(k + 1)` for some $`k` with
+$`k \ne 0` and $`k + 1 \ne 0`. -/
 private theorem exists_re_mem_strip (h₀ : P.vertex 0 = .inr ∞) {z : ℍ} (hz : z ∈ P.carrier) :
     ∃ k : Fin n, k ≠ 0 ∧ k + 1 ≠ 0 ∧ (toComplex (P.vertex k)).re ≤ z.re ∧
       z.re ≤ (toComplex (P.vertex (k + 1))).re := by
@@ -163,8 +177,8 @@ private theorem exists_re_mem_strip (h₀ : P.vertex 0 = .inr ∞) {z : ℍ} (hz
     exact Fin.natCast_ne_zero (by omega) (by omega)
   · simpa [x] using hk
 
-/-- The truncation theorem for a convex polygon whose `vertex 0` is `∞`, with the set removed at `∞`
-in its standard form `{z | A 0 < Im z}`. -/
+/-- The truncation theorem for a convex polygon whose $`\operatorname{vertex}(0)` is $`\infty`, with
+the set removed at $`\infty` in its standard form $`\{z \mid A(0) < \operatorname{Im} z\}`. -/
 private theorem isCompact_carrier_diff_iUnion_of_vertex_zero (h₀ : P.vertex 0 = .inr ∞)
     {g : Fin n → PSL(2, ℝ)} (hg : ∀ i ξ, P.vertex i = .inr ξ → g i • ξ = ∞) (hg₀ : g 0 = 1)
     (A : Fin n → ℝ) :
@@ -191,11 +205,13 @@ private theorem isCompact_carrier_diff_iUnion_of_vertex_zero (h₀ : P.vertex 0 
 
 /-! ### The truncation theorem -/
 
-/-- **A convex polygon truncated at its ideal vertices is compact.** For each ideal vertex
-`vertex i = ξ` of a convex polygon `P`, let `g i ∈ PSL(2, ℝ)` carry `ξ` to `∞`, and let
-`A i` be any real number. For `A i > 0` the set `{z | A i < Im (g i • z)}` is an open horodisc at
-`ξ`, and for `A i ≤ 0` it is all of `ℍ`. Then the carrier of `P` minus these sets is compact. The
-values of `g i` and `A i` at the vertices in `ℍ` play no role. -/
+/-- *A convex polygon truncated at its ideal vertices is compact.* For each ideal vertex
+$`\operatorname{vertex}(i) = \xi` of a convex polygon {lean}`P`, let
+$`g i \in \operatorname{PSL}(2, \mathbb{R})` carry $`\xi` to $`\infty`, and let $`A(i)` be any real
+number. For $`A(i) > 0` the set $`\{z \mid A(i) < \operatorname{Im}(g(i) \cdot z)\}` is an open
+horodisc at $`\xi`, and for $`A i \le 0` it is all of $`\mathbb{H}`. Then the carrier of {lean}`P`
+minus these sets is compact. The values of $`g(i)` and $`A(i)` at the vertices in $`\mathbb{H}` play
+no role. -/
 theorem isCompact_carrier_diff_iUnion (g : Fin n → PSL(2, ℝ))
     (hg : ∀ i ξ, P.vertex i = .inr ξ → g i • ξ = ∞) (A : Fin n → ℝ) :
     IsCompact (P.carrier \ ⋃ i, ⋃ (_ : (P.vertex i).isRight), {z : ℍ | A i < (g i • z).im}) := by

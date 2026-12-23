@@ -7,33 +7,37 @@ module
 
 public import TauCeti.Analysis.Complex.RiemannSurface.Differential.Pullback
 public import TauCeti.Analysis.Complex.RiemannSurface.Differential.Sphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The canonical-divisor form of Riemann–Hurwitz
 
-Let `f : X → Y` be a finite holomorphic map of compact Riemann surfaces and `ω` a `1`-form on
-`Y` which is meromorphic and of finite order everywhere. Its pullback `f*ω` is again meromorphic
-and of finite order everywhere, and `div(f*ω) = f*(div ω) + R_f`
-(`TauCeti.RiemannSurface.OneForm.divisor_pullback`). Taking degrees,
+Let $`f : X \to Y` be a finite holomorphic map of compact Riemann surfaces and $`\omega` a $`1`-form
+on $`Y` which is meromorphic and of finite order everywhere. Its pullback $`f\cdot\omega` is again
+meromorphic and of finite order everywhere, and
+$`\operatorname{div}(f\cdot\omega) = f\cdot(\operatorname{div}(\omega)) + R_f`
+({name}`TauCeti.RiemannSurface.OneForm.divisor_pullback`). Taking degrees,
 
-`deg div(f*ω) = deg f · deg div ω + deg R_f`
+$`\deg \operatorname{div}(f^*\omega) = \deg f \cdot \deg \operatorname{div} \omega + \deg R_f`
 
-(`TauCeti.RiemannSurface.OneForm.degree_divisor_pullback`). Hence `f*K + R_f` is a canonical
-divisor of `X` for every canonical divisor `K` of `Y`
-(`TauCeti.RiemannSurface.IsCanonicalDivisor.divisorPullback_add_ramificationDivisor`).
+({name}`TauCeti.RiemannSurface.OneForm.degree_divisor_pullback`). Hence $`f\cdot K + R_f` is a
+canonical divisor of $`X` for every canonical divisor $`K` of $`Y`
+({forward}`TauCeti.RiemannSurface.IsCanonicalDivisor.divisorPullback_add_ramificationDivisor`).
 
-For a map to the Riemann sphere, pulling back the canonical divisor `-2[∞]` of `dz` gives a
-canonical divisor of `X` of degree `-2 deg f + deg R_f`
-(`exists_isCanonicalDivisor_degree_eq_neg_two_mul_degree_add_ramificationDegree` in the namespace
-`TauCeti.RiemannSurface.FiniteHolomorphicMap`). Once all canonical divisors are known to have the
-same degree `2g - 2`, this is the analytic Riemann–Hurwitz formula `2g - 2 = -2 deg f + deg R_f`;
-that comparison is not made here.
+For a map to the Riemann sphere, pulling back the canonical divisor $`-2[\infty]` of $`dz` gives a
+canonical divisor of $`X` of degree $`-2 \deg f + \deg R_f`
+({forward (full := TauCeti.RiemannSurface.FiniteHolomorphicMap.exists_isCanonicalDivisor_degree_eq_neg_two_mul_degree_add_ramificationDegree)}`exists_isCanonicalDivisor_degree_eq_neg_two_mul_degree_add_ramificationDegree`
+in the namespace {name}`TauCeti.RiemannSurface.FiniteHolomorphicMap`). Once all canonical divisors
+are known to have the same degree $`2g - 2`, this is the analytic Riemann–Hurwitz formula
+$`2g - 2 = -2 \deg f + \deg R_f`; that comparison is not made here.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
   §17 (the canonical divisor and the Riemann–Hurwitz formula).
-* Rick Miranda, *Algebraic Curves and Riemann Surfaces*, Graduate Studies in Mathematics 5,
+* Rick Miranda, _Algebraic Curves and Riemann Surfaces_, Graduate Studies in Mathematics 5,
   American Mathematical Society, 1995, Chapter IV §2 (the pullback of a canonical divisor) and
   Chapter V §1.
 -/
@@ -54,7 +58,7 @@ namespace OneForm
 
 variable [CompactSpace X]
 
-/-- The divisor of the pullback of a `1`-form meromorphic and of finite order everywhere by a
+/-- The divisor of the pullback of a $`1`-form meromorphic and of finite order everywhere by a
 holomorphic map which is nowhere locally constant is canonical. -/
 theorem isCanonicalDivisor_divisor_pullback (ω : OneForm Y) {f : X → Y}
     (hω : ∀ y, ω.MeromorphicAt y) (hω₀ : ∀ y, ω.order y ≠ ⊤)
@@ -67,9 +71,9 @@ end OneForm
 
 variable [CompactSpace X] [CompactSpace Y]
 
-/-- **Pullback of a canonical divisor.** If `K` is a canonical divisor of `Y` and `f : X → Y`
-is a finite holomorphic map of compact Riemann surfaces, then `f*K + R_f` is a canonical divisor
-of `X`, where `R_f` is the ramification divisor. -/
+/-- *Pullback of a canonical divisor.* If {lean}`K` is a canonical divisor of {lean}`Y` and
+$`f : X \to Y` is a finite holomorphic map of compact Riemann surfaces, then $`f\cdot K + R_f` is a
+canonical divisor of {lean}`X`, where $`R_f` is the ramification divisor. -/
 theorem IsCanonicalDivisor.divisorPullback_add_ramificationDivisor {K : WeilDivisor Y}
     (hK : IsCanonicalDivisor K) (f : FiniteHolomorphicMap X Y) :
     IsCanonicalDivisor (divisorPullback f K + ramificationDivisor f) := by
@@ -81,9 +85,9 @@ variable [T2Space X]
 
 namespace FiniteHolomorphicMap
 
-/-- **Riemann–Hurwitz for a canonical divisor.** A finite holomorphic map `f` from a compact
-Riemann surface to the Riemann sphere gives the canonical divisor `f*(-2[∞]) + R_f` of degree
-`-2 deg f + deg R_f`. -/
+/-- *Riemann–Hurwitz for a canonical divisor.* A finite holomorphic map {lean}`f` from a compact
+Riemann surface to the Riemann sphere gives the canonical divisor $`f\cdot(-2[\infty]) + R_f` of
+degree $`-2 \deg f + \deg R_f`. -/
 theorem exists_isCanonicalDivisor_degree_eq_neg_two_mul_degree_add_ramificationDegree
     (f : FiniteHolomorphicMap X (OnePoint ℂ)) :
     ∃ K : WeilDivisor X, IsCanonicalDivisor K ∧

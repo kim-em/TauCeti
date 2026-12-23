@@ -10,55 +10,67 @@ public import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex
 import TauCeti.Analysis.Complex.Basic
 import TauCeti.Analysis.Complex.NormSq
 import TauCeti.Data.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A convex polygon with an ideal vertex at `∞`
+# A convex polygon with an ideal vertex at $`\infty`
 
-Let `P` be a convex polygon whose vertex `0` is the ideal point `∞`. Its sides from `∞` to
-`vertex 1` and from `vertex (-1)` back to `∞` are vertical lines, and every other side runs along
-a semicircle with `∞` on its left, from left to right. Writing `xᵢ` for the real part of
-`toComplex (vertex i)`, which is the real coordinate of `vertex i` for `i ≠ 0` (for `i = 0` it is
-the junk value `0`), the real parts `x₁ < ⋯ < xₙ₋₁` increase strictly and the carrier lies
-between the verticals through `vertex 1` and `vertex (-1)`. Between the verticals through
-`vertex i` and `vertex (i + 1)`, for `i ≠ 0, -1`, the carrier is the hyperbolic triangle with
-vertices `∞`, `vertex i` and `vertex (i + 1)`: the region above the semicircle of the side `i`.
-These triangles form the fan of diagonals from the ideal vertex `∞`, and the interior angle of
-`P` at each vertex other than `∞`, `vertex 1` and `vertex (-1)` is the sum of the angles of the
-two triangles of the fan meeting there.
+Let $`P` be a convex polygon whose vertex $`0` is the ideal point $`\infty`. Its sides from
+$`\infty` to $`\operatorname{vertex}(1)` and from $`\operatorname{vertex}(-1)` back to $`\infty` are
+vertical lines, and every other side runs along a semicircle with $`\infty` on its left, from left
+to right. Writing $`x_i` for the real part of $`\operatorname{toComplex}(\operatorname{vertex}(i))`,
+which is the real coordinate of $`\operatorname{vertex}(i)` for $`i \ne 0` (for $`i = 0` it is the
+junk value $`0`), the real parts $`x_1 < \cdots < x_{n-1}` increase strictly and the carrier lies
+between the verticals through $`\operatorname{vertex}(1)` and $`\operatorname{vertex}(-1)`. Between
+the verticals through $`\operatorname{vertex}(i)` and $`\operatorname{vertex}(i + 1)`, for
+$`i \ne 0, -1`, the carrier is the hyperbolic triangle with vertices $`\infty`,
+$`\operatorname{vertex}(i)` and $`\operatorname{vertex}(i + 1)`: the region above the semicircle of
+the side $`i`. These triangles form the fan of diagonals from the ideal vertex $`\infty`, and the
+interior angle of $`P` at each vertex other than $`\infty`, $`\operatorname{vertex}(1)` and
+$`\operatorname{vertex}(-1)` is the sum of the angles of the two triangles of the fan meeting there.
 
 ## Main results
 
-* `ConvexPolygon.sideForm_sideGeodesic_zero_of_vertex_zero`,
-  `ConvexPolygon.sideForm_sideGeodesic_neg_one_of_vertex_zero`: the two sides at `∞` lie on
-  vertical lines.
-* `ConvexPolygon.exists_sideForm_sideGeodesic_eq_of_vertex_zero`,
-  `ConvexPolygon.re_toComplex_vertex_lt_of_vertex_zero`: every other side is a semicircle with
-  `∞` on its left, running from left to right.
-* `ConvexPolygon.re_toComplex_vertex_lt_of_lt`: the real parts of `vertex 1, …, vertex (n - 1)`
-  increase strictly.
-* `ConvexPolygon.re_toComplex_vertex_one_le_of_mem_carrier`,
-  `ConvexPolygon.re_le_re_toComplex_vertex_neg_one_of_mem_carrier`: the carrier lies between the
-  verticals through `vertex 1` and `vertex (-1)`.
-* `ConvexPolygon.exists_carrier_inter_strip_eq`: between the verticals through `vertex i` and
-  `vertex (i + 1)`, the carrier is the region above the semicircle of the side `i`
-  (`idealRegionAbove`).
-* `ConvexPolygon.volume_carrier_inter_strip`: the area of this triangle is `π` minus its angles at
-  `vertex i` and `vertex (i + 1)`, which sum to at most `π`
-  (`ConvexPolygon.vertexAngle_add_vertexAngle_le_pi_of_vertex_zero`).
-* `ConvexPolygon.interiorAngle_eq_add_of_vertex_zero`: the upward vertical splits the interior
-  angle at a vertex other than `∞`, `vertex 1` and `vertex (-1)` into the angles of the two
-  adjacent triangles.
-* `ConvexPolygon.exists_vertex_zero_eq_infty`,
-  `ConvexPolygon.exists_vertex_zero_eq_infty_of_not_forall_eq_inl`: a convex polygon with an
-  ideal vertex has the area and angle sum of a convex polygon whose `vertex 0` is `∞`.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.sideForm_sideGeodesic_zero_of_vertex_zero)}`ConvexPolygon.sideForm_sideGeodesic_zero_of_vertex_zero`,
+  {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.sideForm_sideGeodesic_neg_one_of_vertex_zero)}`ConvexPolygon.sideForm_sideGeodesic_neg_one_of_vertex_zero`:
+  the two sides at $`\infty` lie on vertical lines.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.exists_sideForm_sideGeodesic_eq_of_vertex_zero)}`ConvexPolygon.exists_sideForm_sideGeodesic_eq_of_vertex_zero`,
+  {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.re_toComplex_vertex_lt_of_vertex_zero)}`ConvexPolygon.re_toComplex_vertex_lt_of_vertex_zero`:
+  every other side is a semicircle with $`\infty` on its left, running from left to right.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.re_toComplex_vertex_lt_of_lt)}`ConvexPolygon.re_toComplex_vertex_lt_of_lt`:
+  the real parts of $`\operatorname{vertex}(1), \ldots, \operatorname{vertex}(n - 1)` increase
+  strictly.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.re_toComplex_vertex_one_le_of_mem_carrier)}`ConvexPolygon.re_toComplex_vertex_one_le_of_mem_carrier`,
+  {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.re_le_re_toComplex_vertex_neg_one_of_mem_carrier)}`ConvexPolygon.re_le_re_toComplex_vertex_neg_one_of_mem_carrier`:
+  the carrier lies between the verticals through $`\operatorname{vertex}(1)` and
+  $`\operatorname{vertex}(-1)`.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.exists_carrier_inter_strip_eq)}`ConvexPolygon.exists_carrier_inter_strip_eq`:
+  between the verticals through $`\operatorname{vertex}(i)` and $`\operatorname{vertex}(i + 1)`, the
+  carrier is the region above the semicircle of the side $`i`
+  ({forward_lean (ns := TauCeti.UpperHalfPlane.ConvexPolygon)}`idealRegionAbove`).
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.volume_carrier_inter_strip)}`ConvexPolygon.volume_carrier_inter_strip`:
+  the area of this triangle is $`\pi` minus its angles at $`\operatorname{vertex}(i)` and
+  $`\operatorname{vertex}(i + 1)`, which sum to at most $`\pi`
+  ({forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.vertexAngle_add_vertexAngle_le_pi_of_vertex_zero)}`ConvexPolygon.vertexAngle_add_vertexAngle_le_pi_of_vertex_zero`).
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.interiorAngle_eq_add_of_vertex_zero)}`ConvexPolygon.interiorAngle_eq_add_of_vertex_zero`:
+  the upward vertical splits the interior angle at a vertex other than $`\infty`,
+  $`\operatorname{vertex}(1)` and $`\operatorname{vertex}(-1)` into the angles of the two adjacent
+  triangles.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.exists_vertex_zero_eq_infty)}`ConvexPolygon.exists_vertex_zero_eq_infty`,
+  {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.exists_vertex_zero_eq_infty_of_not_forall_eq_inl)}`ConvexPolygon.exists_vertex_zero_eq_infty_of_not_forall_eq_inl`:
+  a convex polygon with an ideal vertex has the area and angle sum of a convex polygon whose
+  $`\operatorname{vertex}(0)` is $`\infty`.
 
 ## Source
 
-Walkden, *Hyperbolic geometry* (MATH32051 lecture notes, Manchester 2019), the proof of
-Theorem 7.2.1 in the case of a vertex on `∂ℍ` (map it to `∞`; the other two vertices lie on a
-semicircle; the area is `∫ₐᵇ dx / √(1 - x²) = π - (α + β)`), and Theorem 7.2.2 ("Cut up P into
-triangles. Apply Theorem 7.2.1 to each triangle and then sum the areas."); Katok, *Fuchsian
-groups, geodesic flows…*, Clay Math. Proc. 10 (2010), §5, proof of Theorem 5.4.
+Walkden, _Hyperbolic geometry_ (MATH32051 lecture notes, Manchester 2019), the proof of Theorem
+7.2.1 in the case of a vertex on $`\partial\mathbb{H}` (map it to $`\infty`; the other two vertices
+lie on a semicircle; the area is $`\int_a^b \frac{dx}{\sqrt{1 - x^2}} = \pi - (\alpha + \beta)`),
+and Theorem 7.2.2 ("Cut up P into triangles. Apply Theorem 7.2.1 to each triangle and then sum the
+areas."); Katok, *Fuchsian groups, geodesic flows…*, Clay Math. Proc. 10 (2010), §5, proof of
+Theorem 5.4.
 -/
 
 public section
@@ -76,44 +88,49 @@ variable {n : ℕ} [NeZero n] (P : ConvexPolygon n)
 
 /-! ### The sides -/
 
-/-- If `vertex 0` is `∞`, no other vertex is. -/
+/-- If $`\operatorname{vertex}(0)` is $`\infty`, no other vertex is. -/
 theorem vertex_ne_inr_infty_of_vertex_zero (h₀ : P.vertex 0 = .inr ∞) {i : Fin n} (hi : i ≠ 0) :
     P.vertex i ≠ .inr ∞ := by
   rw [← h₀]
   exact P.vertex_injective.ne hi
 
-/-- If `vertex 0` is `∞`, the side from `∞` down to `vertex 1` is the vertical line through
-`vertex 1`, with side form `x₁ - Re z`. -/
+/-- If $`\operatorname{vertex}(0)` is $`\infty`, the side from $`\infty` down to
+$`\operatorname{vertex}(1)` is the vertical line through $`\operatorname{vertex}(1)`, with side form
+$`x_1 - \operatorname{Re} z`. -/
 theorem sideForm_sideGeodesic_zero_of_vertex_zero (h₀ : P.vertex 0 = .inr ∞) (z : ℂ) :
     sideForm (P.sideGeodesic 0) z = (toComplex (P.vertex 1)).re - z.re := by
   have hg := P.isGeodesicFromTo_sideGeodesic 0
   rw [h₀, zero_add] at hg
   exact hg.sideForm_eq_of_inr_infty_left z
 
-/-- If `vertex 0` is `∞`, the side from `vertex (-1)` up to `∞` is the vertical line through
-`vertex (-1)`, with side form `Re z - xₙ₋₁`. -/
+/-- If $`\operatorname{vertex}(0)` is $`\infty`, the side from $`\operatorname{vertex}(-1)` up to
+$`\infty` is the vertical line through $`\operatorname{vertex}(-1)`, with side form
+$`\operatorname{Re} z - x_{n-1}`. -/
 theorem sideForm_sideGeodesic_neg_one_of_vertex_zero (h₀ : P.vertex 0 = .inr ∞) (z : ℂ) :
     sideForm (P.sideGeodesic (-1)) z = z.re - (toComplex (P.vertex (-1))).re := by
   have hg := P.isGeodesicFromTo_sideGeodesic (-1)
   rw [neg_add_cancel, h₀] at hg
   exact hg.sideForm_eq_of_inr_infty_right z
 
-/-- If `vertex 0` is `∞`, it lies strictly to the left of every side not ending at it. -/
+/-- If $`\operatorname{vertex}(0)` is $`\infty`, it lies strictly to the left of every side not
+ending at it. -/
 theorem infty_mem_boundaryLeftHalfPlane_sideGeodesic_of_vertex_zero (h₀ : P.vertex 0 = .inr ∞)
     {i : Fin n} (hi : i ≠ 0) (hi' : i + 1 ≠ 0) :
     (∞ : OnePoint ℝ) ∈ boundaryLeftHalfPlane (P.sideGeodesic i) := by
   have h := P.vertex_mem_extLeftHalfPlane_sideGeodesic hi.symm hi'.symm
   rwa [h₀, inr_mem_extLeftHalfPlane_iff] at h
 
-/-- If `vertex 0` is `∞`, every side not ending at `∞` runs from left to right. -/
+/-- If $`\operatorname{vertex}(0)` is $`\infty`, every side not ending at $`\infty` runs from left
+to right. -/
 theorem re_toComplex_vertex_lt_of_vertex_zero (h₀ : P.vertex 0 = .inr ∞) {i : Fin n}
     (hi : i ≠ 0) (hi' : i + 1 ≠ 0) :
     (toComplex (P.vertex i)).re < (toComplex (P.vertex (i + 1))).re :=
   (P.isGeodesicFromTo_sideGeodesic i).re_toComplex_lt
     (P.infty_mem_boundaryLeftHalfPlane_sideGeodesic_of_vertex_zero h₀ hi hi')
 
-/-- If `vertex 0` is `∞`, every side not ending at `∞` is a semicircle with `∞` on its left: its
-side form is a positive multiple of `ρ² - |z - m|²` for its centre `m` and radius `ρ > 0`. -/
+/-- If $`\operatorname{vertex}(0)` is $`\infty`, every side not ending at $`\infty` is a semicircle
+with $`\infty` on its left: its side form is a positive multiple of $`\rho^2 - |z - m|^2` for its
+centre $`m` and radius $`\rho > 0`. -/
 theorem exists_sideForm_sideGeodesic_eq_of_vertex_zero (h₀ : P.vertex 0 = .inr ∞) {i : Fin n}
     (hi : i ≠ 0) (hi' : i + 1 ≠ 0) :
     ∃ m ρ κ : ℝ, 0 < ρ ∧ 0 < κ ∧
@@ -122,7 +139,8 @@ theorem exists_sideForm_sideGeodesic_eq_of_vertex_zero (h₀ : P.vertex 0 = .inr
     (P.infty_mem_boundaryLeftHalfPlane_sideGeodesic_of_vertex_zero h₀ hi hi')
 
 open Fin.NatCast in
-/-- If `vertex 0` is `∞`, the real parts of `vertex 1, …, vertex (n - 1)` increase strictly. -/
+/-- If $`\operatorname{vertex}(0)` is $`\infty`, the real parts of
+$`\operatorname{vertex}(1), \ldots, \operatorname{vertex}(n - 1)` increase strictly. -/
 theorem re_toComplex_vertex_lt_of_lt (h₀ : P.vertex 0 = .inr ∞) {i j : Fin n} (hi : i ≠ 0)
     (hij : i < j) : (toComplex (P.vertex i)).re < (toComplex (P.vertex j)).re := by
   -- induction on the value of `j`, through the cast `ℕ → Fin n`
@@ -142,14 +160,16 @@ theorem re_toComplex_vertex_lt_of_lt (h₀ : P.vertex 0 = .inr ∞) {i j : Fin n
   have h := key (Fin.lt_def.1 hij) j.isLt
   rwa [Fin.cast_val_eq_self] at h
 
-/-- If `vertex 0` is `∞`, the real parts increase along `vertex 1, …, vertex (n - 1)`. -/
+/-- If $`\operatorname{vertex}(0)` is $`\infty`, the real parts increase along
+$`\operatorname{vertex}(1), \ldots, \operatorname{vertex}(n - 1)`. -/
 private theorem re_toComplex_vertex_le_of_le (h₀ : P.vertex 0 = .inr ∞) {i j : Fin n}
     (hi : i ≠ 0) (hij : i ≤ j) : (toComplex (P.vertex i)).re ≤ (toComplex (P.vertex j)).re := by
   rcases hij.eq_or_lt with rfl | h
   · exact le_rfl
   · exact (P.re_toComplex_vertex_lt_of_lt h₀ hi h).le
 
-/-- If `vertex 0` is `∞`, `vertex 1` has the smallest real part among the other vertices. -/
+/-- If $`\operatorname{vertex}(0)` is $`\infty`, $`\operatorname{vertex}(1)` has the smallest real
+part among the other vertices. -/
 private theorem re_toComplex_vertex_one_le (h₀ : P.vertex 0 = .inr ∞) {i : Fin n} (hi : i ≠ 0) :
     (toComplex (P.vertex 1)).re ≤ (toComplex (P.vertex i)).re := by
   have hn := P.three_le
@@ -159,7 +179,8 @@ private theorem re_toComplex_vertex_one_le (h₀ : P.vertex 0 = .inr ∞) {i : F
     (Fin.le_def.2 (by omega))
 
 open Fin.NatCast in
-/-- If `vertex 0` is `∞`, `vertex (-1)` has the largest real part among the other vertices. -/
+/-- If $`\operatorname{vertex}(0)` is $`\infty`, $`\operatorname{vertex}(-1)` has the largest real
+part among the other vertices. -/
 private theorem re_toComplex_vertex_le_neg_one (h₀ : P.vertex 0 = .inr ∞) {i : Fin n}
     (hi : i ≠ 0) : (toComplex (P.vertex i)).re ≤ (toComplex (P.vertex (-1))).re := by
   -- `-1` is the cast of `n - 1`, the largest element of `Fin n`
@@ -171,20 +192,22 @@ private theorem re_toComplex_vertex_le_neg_one (h₀ : P.vertex 0 = .inr ∞) {i
 
 /-! ### The carrier -/
 
-/-- If `vertex 0` is `∞`, the carrier lies to the right of the vertical through `vertex 1`. -/
+/-- If $`\operatorname{vertex}(0)` is $`\infty`, the carrier lies to the right of the vertical
+through $`\operatorname{vertex}(1)`. -/
 theorem re_toComplex_vertex_one_le_of_mem_carrier (h₀ : P.vertex 0 = .inr ∞) {z : ℍ}
     (hz : z ∈ P.carrier) : (toComplex (P.vertex 1)).re ≤ z.re := by
   have h := (P.mem_carrier_iff_sideForm_nonpos z).1 hz 0
   rwa [P.sideForm_sideGeodesic_zero_of_vertex_zero h₀, sub_nonpos, coe_re] at h
 
-/-- If `vertex 0` is `∞`, the carrier lies to the left of the vertical through `vertex (-1)`. -/
+/-- If $`\operatorname{vertex}(0)` is $`\infty`, the carrier lies to the left of the vertical
+through $`\operatorname{vertex}(-1)`. -/
 theorem re_le_re_toComplex_vertex_neg_one_of_mem_carrier (h₀ : P.vertex 0 = .inr ∞) {z : ℍ}
     (hz : z ∈ P.carrier) : z.re ≤ (toComplex (P.vertex (-1))).re := by
   have h := (P.mem_carrier_iff_sideForm_nonpos z).1 hz (-1)
   rwa [P.sideForm_sideGeodesic_neg_one_of_vertex_zero h₀, sub_nonpos, coe_re] at h
 
-/-- If `vertex 0` is `∞`, the endpoints of an side `i` not ending at `∞` lie on its
-semicircle. -/
+/-- If $`\operatorname{vertex}(0)` is $`\infty`, the endpoints of an side {lean}`i` not ending at
+$`\infty` lie on its semicircle. -/
 private theorem normSq_sub_eq_of_sideForm_sideGeodesic_eq (h₀ : P.vertex 0 = .inr ∞) {i : Fin n}
     (hi : i ≠ 0) (hi' : i + 1 ≠ 0) {m ρ κ : ℝ} (hκ : κ ≠ 0)
     (hform : ∀ z : ℂ, sideForm (P.sideGeodesic i) z = κ * (ρ ^ 2 - Complex.normSq (z - m))) :
@@ -198,8 +221,9 @@ private theorem normSq_sub_eq_of_sideForm_sideGeodesic_eq (h₀ : P.vertex 0 = .
     hon ((P.isGeodesicFromTo_sideGeodesic i).sideForm_toComplex_right
       (P.vertex_ne_inr_infty_of_vertex_zero h₀ hi'))⟩
 
-/-- If `vertex 0` is `∞`, a point between the verticals through `vertex i` and `vertex (i + 1)`
-and above the semicircle through them lies in the closed left half-plane of every side. -/
+/-- If $`\operatorname{vertex}(0)` is $`\infty`, a point between the verticals through
+$`\operatorname{vertex}(i)` and $`\operatorname{vertex}(i + 1)` and above the semicircle through
+them lies in the closed left half-plane of every side. -/
 private theorem sideForm_sideGeodesic_nonpos_of_mem_idealRegionAbove (h₀ : P.vertex 0 = .inr ∞)
     {i : Fin n} (hi : i ≠ 0) (hi' : i + 1 ≠ 0) {m ρ : ℝ}
     (hi₁ : Complex.normSq (toComplex (P.vertex i) - m) = ρ ^ 2)
@@ -226,9 +250,10 @@ private theorem sideForm_sideGeodesic_nonpos_of_mem_idealRegionAbove (h₀ : P.v
   exact mul_nonpos_of_nonneg_of_nonpos hκ'.le (sub_nonpos.2
     (Complex.le_normSq_sub_of_le_normSq_sub hi₁ hi₂ (hout hi) (hout hi') hz hz₁ hz₂))
 
-/-- **The triangles of the fan from `∞`.** If `vertex 0` is `∞`, then between the verticals
-through `vertex i` and `vertex (i + 1)`, for an side `i` not ending at `∞`, the carrier is the
-region above the semicircle of that side, of centre `m` and radius `ρ`, through both vertices.
+/-- *The triangles of the fan from $`\infty`.* If $`\operatorname{vertex}(0)` is $`\infty`, then
+between the verticals through $`\operatorname{vertex}(i)` and $`\operatorname{vertex}(i + 1)`, for
+an side {lean}`i` not ending at $`\infty`, the carrier is the region above the semicircle of that
+side, of centre $`m` and radius {name}`ρ`, through both vertices.
 
 The centre and radius are shared by the four conclusions, which are therefore stated together. -/
 theorem exists_carrier_inter_strip_eq (h₀ : P.vertex 0 = .inr ∞) {i : Fin n} (hi : i ≠ 0)
@@ -251,11 +276,12 @@ theorem exists_carrier_inter_strip_eq (h₀ : P.vertex 0 = .inr ∞) {i : Fin n}
   · obtain ⟨hz₁, hz₂, -⟩ := (mem_idealRegionAbove_iff _ _ _ _ z).1 hz
     exact ⟨hz₁, hz₂⟩
 
-/-- **Gauss–Bonnet for the triangles of the fan from `∞`.** If `vertex 0` is `∞`, the part of
-the carrier between the verticals through `vertex i` and `vertex (i + 1)`, for an side `i` not
-ending at `∞`, has area `π` minus the angles at `vertex i` and `vertex (i + 1)` of the triangle
-with vertices `∞`, `vertex i`, `vertex (i + 1)`. That part of the carrier is this triangle by
-`exists_carrier_inter_strip_eq`. -/
+/-- *Gauss–Bonnet for the triangles of the fan from $`\infty`.* If $`\operatorname{vertex}(0)` is
+$`\infty`, the part of the carrier between the verticals through $`\operatorname{vertex}(i)` and
+$`\operatorname{vertex}(i + 1)`, for an side {lean}`i` not ending at $`\infty`, has area $`\pi`
+minus the angles at $`\operatorname{vertex}(i)` and $`\operatorname{vertex}(i + 1)` of the triangle
+with vertices $`\infty`, $`\operatorname{vertex}(i)`, $`\operatorname{vertex}(i + 1)`. That part of
+the carrier is this triangle by {name}`exists_carrier_inter_strip_eq`. -/
 theorem volume_carrier_inter_strip (h₀ : P.vertex 0 = .inr ∞) {i : Fin n} (hi : i ≠ 0)
     (hi' : i + 1 ≠ 0) :
     volume (P.carrier ∩ {z | (toComplex (P.vertex i)).re ≤ z.re ∧
@@ -276,7 +302,7 @@ theorem volume_carrier_inter_strip (h₀ : P.vertex 0 = .inr ∞) {i : Fin n} (h
   congr 1
   ring
 
-/-- The two finite angles of a triangle of the fan from `∞` sum to at most `π`. -/
+/-- The two finite angles of a triangle of the fan from $`\infty` sum to at most $`\pi`. -/
 theorem vertexAngle_add_vertexAngle_le_pi_of_vertex_zero (h₀ : P.vertex 0 = .inr ∞) {i : Fin n}
     (hi : i ≠ 0) (hi' : i + 1 ≠ 0) :
     vertexAngle (P.vertex i) (.inr ∞) (P.vertex (i + 1)) +
@@ -292,9 +318,9 @@ theorem vertexAngle_add_vertexAngle_le_pi_of_vertex_zero (h₀ : P.vertex 0 = .i
 
 /-! ### The interior angles -/
 
-/-- If `vertex 0` is `∞`, the interior angle at a vertex other than `∞`, `vertex 1` and
-`vertex (-1)` is split by the upward vertical into the angles of the two triangles of the fan from
-`∞` meeting there. -/
+/-- If $`\operatorname{vertex}(0)` is $`\infty`, the interior angle at a vertex other than
+$`\infty`, $`\operatorname{vertex}(1)` and $`\operatorname{vertex}(-1)` is split by the upward
+vertical into the angles of the two triangles of the fan from $`\infty` meeting there. -/
 theorem interiorAngle_eq_add_of_vertex_zero (h₀ : P.vertex 0 = .inr ∞) {i : Fin n} (hi : i ≠ 0)
     (hi₁ : i - 1 ≠ 0) (hi' : i + 1 ≠ 0) :
     P.interiorAngle i = vertexAngle (P.vertex i) (P.vertex (i - 1)) (.inr ∞) +
@@ -323,10 +349,10 @@ theorem interiorAngle_eq_add_of_vertex_zero (h₀ : P.vertex 0 = .inr ∞) {i : 
     exact vertexAngle_eq_add_of_mem_circles hA₁ hp₁ hA₂ hq₂ hpA hAq
       (sub_neg.1 (neg_of_mul_neg_right hp₂ hκ₂.le))
 
-/-! ### Moving an ideal vertex to `∞` -/
+/-! ### Moving an ideal vertex to $`\infty` -/
 
-/-- A convex polygon whose vertex `i` is an ideal point `ξ` has the area and angle sum of some
-convex polygon with `vertex 0 = ∞`. -/
+/-- A convex polygon whose vertex {lean}`i` is an ideal point {lean}`ξ` has the area and angle sum
+of some convex polygon with $`\operatorname{vertex}(0) = \infty`. -/
 theorem exists_vertex_zero_eq_infty {i : Fin n} {ξ : OnePoint ℝ} (hi : P.vertex i = .inr ξ) :
     ∃ Q : ConvexPolygon n, Q.vertex 0 = .inr ∞ ∧ volume Q.carrier = volume P.carrier ∧
       ∑ j, Q.interiorAngle j = ∑ j, P.interiorAngle j := by
@@ -337,8 +363,8 @@ theorem exists_vertex_zero_eq_infty {i : Fin n} {ξ : OnePoint ℝ} (hi : P.vert
   · simp_rw [interiorAngle_smul]
     exact P.sum_interiorAngle_rotate i
 
-/-- A convex polygon some vertex of which does not lie in `ℍ` has the area and angle sum of some
-convex polygon with `vertex 0 = ∞`. -/
+/-- A convex polygon some vertex of which does not lie in $`\mathbb{H}` has the area and angle sum
+of some convex polygon with $`\operatorname{vertex}(0) = \infty`. -/
 theorem exists_vertex_zero_eq_infty_of_not_forall_eq_inl
     (h : ¬∀ i, ∃ z : ℍ, P.vertex i = .inl z) :
     ∃ Q : ConvexPolygon n, Q.vertex 0 = .inr ∞ ∧ volume Q.carrier = volume P.carrier ∧

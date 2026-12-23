@@ -8,26 +8,30 @@ module
 public import TauCeti.Analysis.Complex.RiemannSurface.Divisor.Cohomology.Basic
 import TauCeti.Analysis.Complex.RiemannSurface.Divisor.Cohomology.Map
 import TauCeti.Analysis.Complex.RiemannSurface.Divisor.Meromorphic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The degree bound for global sections of divisor sheaves
 
-Let `X` be a compact connected Riemann surface and write `h⁰(D)` for the dimension of the global
-sections of the divisor sheaf `𝒪(D)`. Adding a point `x` raises `h⁰ - h¹` by one
-(`TauCeti.RiemannSurface.finrank_pointTwist_euler_characteristic`) and does not raise `h¹`
-(`TauCeti.RiemannSurface.finrank_divisorCechCohomology_one_le_of_le`), so it raises `h⁰` by at
-most one. Removing `deg D + 1` copies of a point from `D` leaves a divisor of negative degree,
-which has no global sections, so `h⁰(D) ≤ deg D + 1` whenever `deg D ≥ -1`.
+Let $`X` be a compact connected Riemann surface and write $`h^0(D)` for the dimension of the global
+sections of the divisor sheaf $`\mathcal{O}(D)`. Adding a point $`x` raises $`h^0 - h^1` by one
+({name}`TauCeti.RiemannSurface.finrank_pointTwist_euler_characteristic`) and does not raise $`h^1`
+({name}`TauCeti.RiemannSurface.finrank_divisorCechCohomology_one_le_of_le`), so it raises $`h^0` by
+at most one. Removing $`\deg D + 1` copies of a point from $`D` leaves a divisor of negative degree,
+which has no global sections, so $`h^0(D) \le \deg D + 1` whenever $`\deg D \ge -1`.
 
 ## Main results
 
-* `TauCeti.RiemannSurface.finrank_divisorSheaf_add_nsmul_ofPoint_le`: `h⁰(D + m x) ≤ h⁰(D) + m`.
-* `TauCeti.RiemannSurface.finrank_divisorSheaf_le_toNat_degree_add_one`: `h⁰(D) ≤ deg D + 1`,
-  read as `0` when `deg D + 1 < 0`.
+* {forward}`TauCeti.RiemannSurface.finrank_divisorSheaf_add_nsmul_ofPoint_le`:
+  $`h^0(D + m x) \le h^0(D) + m`.
+* {forward}`TauCeti.RiemannSurface.finrank_divisorSheaf_le_toNat_degree_add_one`:
+  $`h^0(D) \le \deg D + 1`, read as $`0` when $`\deg D + 1 < 0`.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, GTM 81, §16.
+* O. Forster, _Lectures on Riemann Surfaces_, GTM 81, §16.
 -/
 
 public section
@@ -41,8 +45,8 @@ namespace TauCeti.RiemannSurface
 variable {X : Type} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(ℂ) 1 X]
   [CompactSpace X] [T2Space X] [ConnectedSpace X]
 
-/-- **Adding a point raises `h⁰` by at most one**: `h⁰(D + x) ≤ h⁰(D) + 1`, since adding a point
-raises `h⁰ - h¹` by one and does not raise `h¹`. -/
+/-- *Adding a point raises $`h^0` by at most one*: $`h^0(D + x) \le h^0(D) + 1`, since adding a
+point raises $`h^0 - h^1` by one and does not raise $`h^1`. -/
 theorem finrank_divisorSheaf_add_ofPoint_le (D : WeilDivisor X) (x : X) :
     Module.finrank ℂ ((divisorSheaf (D + WeilDivisor.ofPoint x)).obj.obj (op ⊤)) ≤
       Module.finrank ℂ ((divisorSheaf D).obj.obj (op ⊤)) + 1 := by
@@ -51,7 +55,7 @@ theorem finrank_divisorSheaf_add_ofPoint_le (D : WeilDivisor X) (x : X) :
     (le_add_of_nonneg_right (WeilDivisor.ofPoint_nonneg x) : D ≤ D + WeilDivisor.ofPoint x)
   omega
 
-/-- **Adding `m` points raises `h⁰` by at most `m`**: `h⁰(D + m x) ≤ h⁰(D) + m`. -/
+/-- *Adding {lean}`m` points raises $`h^0` by at most {lean}`m`*: $`h^0(D + m x) \le h^0(D) + m`. -/
 theorem finrank_divisorSheaf_add_nsmul_ofPoint_le (D : WeilDivisor X) (x : X) (m : ℕ) :
     Module.finrank ℂ ((divisorSheaf (D + m • WeilDivisor.ofPoint x)).obj.obj (op ⊤)) ≤
       Module.finrank ℂ ((divisorSheaf D).obj.obj (op ⊤)) + m := by
@@ -61,9 +65,9 @@ theorem finrank_divisorSheaf_add_nsmul_ofPoint_le (D : WeilDivisor X) (x : X) (m
     rw [succ_nsmul, ← add_assoc]
     exact (finrank_divisorSheaf_add_ofPoint_le _ x).trans (by omega)
 
-/-- **`h⁰(D) ≤ deg D + 1`**, where the right side is read as `0` when `deg D + 1 < 0`: removing
-`deg D + 1` copies of a point leaves a divisor of negative degree, with no global sections, and
-adding each copy back raises `h⁰` by at most one. -/
+/-- *$`h^0(D) \le \deg D + 1`*, where the right side is read as $`0` when $`\deg D + 1 < 0`:
+removing $`\deg D + 1` copies of a point leaves a divisor of negative degree, with no global
+sections, and adding each copy back raises $`h^0` by at most one. -/
 theorem finrank_divisorSheaf_le_toNat_degree_add_one (D : WeilDivisor X) :
     Module.finrank ℂ ((divisorSheaf D).obj.obj (op ⊤)) ≤ (WeilDivisor.degree D + 1).toNat := by
   obtain ⟨x⟩ := ConnectedSpace.toNonempty (α := X)

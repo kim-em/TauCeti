@@ -6,55 +6,72 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Complex.ThricePuncturedSphere.End.Coordinate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exchange of the finite punctures in end coordinates
 
-The holomorphic involution `σ(w) = 1 - w` of the thrice-punctured sphere `S = ℂ ∖ {0, 1}`
-(`TauCeti.ThricePuncturedSphere.mob01`) exchanges the two finite punctures and fixes `∞`. This file
-records how it acts on the cylindrical end coordinates of `S`.
+The holomorphic involution $`\sigma(w) = 1 - w` of the thrice-punctured sphere
+$`S = \mathbb{C} \setminus \{0, 1\}` ({name}`TauCeti.ThricePuncturedSphere.mob01`) exchanges the two
+finite punctures and fixes $`\infty`. This file records how it acts on the cylindrical end
+coordinates of $`S`.
 
-On the two input ends `σ` is exact: it carries the end lift of `0` to the end lift of `1` and back
-(`Puncture.one_sub_cylindricalEndLift_zero`, `Puncture.one_sub_cylindricalEndLift_one`), so it
-exchanges the end coordinates of `0` and `1` (`Puncture.endCoord_zero_one_sub`,
-`Puncture.endCoord_one_one_sub`). Since `dσ = -1`, it exchanges the angular forms up to sign
-(`Puncture.endAngularForm_zero_one_sub`, `Puncture.endAngularForm_one_one_sub`).
+On the two input ends $`\sigma` is exact: it carries the end lift of $`0` to the end lift of $`1`
+and back
+({forward (full := TauCeti.ThricePuncturedSphere.Puncture.one_sub_cylindricalEndLift_zero)}`Puncture.one_sub_cylindricalEndLift_zero`,
+{forward (full := TauCeti.ThricePuncturedSphere.Puncture.one_sub_cylindricalEndLift_one)}`Puncture.one_sub_cylindricalEndLift_one`),
+so it exchanges the end coordinates of $`0` and $`1`
+({forward (full := TauCeti.ThricePuncturedSphere.Puncture.endCoord_zero_one_sub)}`Puncture.endCoord_zero_one_sub`,
+{forward (full := TauCeti.ThricePuncturedSphere.Puncture.endCoord_one_one_sub)}`Puncture.endCoord_one_one_sub`).
+Since $`d\sigma = -1`, it exchanges the angular forms up to sign
+({forward (full := TauCeti.ThricePuncturedSphere.Puncture.endAngularForm_zero_one_sub)}`Puncture.endAngularForm_zero_one_sub`,
+{forward (full := TauCeti.ThricePuncturedSphere.Puncture.endAngularForm_one_one_sub)}`Puncture.endAngularForm_one_one_sub`).
 
-At `∞` the end lift `φ_∞(z) = 2 exp (-2πz)` is centred at `0`, not at the fixed point `1/2` of
-`σ`. The part of `σ` that acts on this end is the half turn `w ↦ -w`, which is a half-period
-rotation of the cylinder: `φ_∞(z + i/2) = -φ_∞(z)`
-(`Puncture.cylindricalEndLift_inf_add_I_div_two`). It preserves the longitudinal coordinate
-(`Puncture.re_endCoord_inf_neg`), shifts the angular coordinate by `1/2` modulo `1`
-(`Puncture.exists_endCoord_inf_neg`), and reverses the angular form
-(`Puncture.endAngularForm_inf_neg`). The remaining translation by `1` moves the centre of the
-output end; it is absorbed by the input-exchange family of Floer perturbation data. The domain
-of the member of that family whose output end is recentred at `c` is truncated by
-`TauCeti.ThricePuncturedSphere.exchangeTruncation c R`: the closed disc `‖w - c‖ ≤ 2 exp (2πR)`,
-bounded by the circle `s = -R` of the recentred output end, with the parts `s > R` of the two input
-ends removed. It is a compact subset of `S`, measurable in real coordinates
-(`TauCeti.ThricePuncturedSphere.isCompact_exchangeTruncation`,
-`TauCeti.ThricePuncturedSphere.measurableSet_preimage_exchangeTruncation`,
-`TauCeti.ThricePuncturedSphere.exchangeTruncation_subset`), and for `c = 0` it is the truncation
-`S_R` (`TauCeti.ThricePuncturedSphere.exchangeTruncation_zero`). These truncations increase with
-`R` and exhaust `S` (`TauCeti.ThricePuncturedSphere.exchangeTruncation_mono`,
-`TauCeti.ThricePuncturedSphere.iUnion_exchangeTruncation`).
+At $`\infty` the end lift $`\varphi_{\infty}(z) = 2 \exp(-2\pi z)` is centred at $`0`, not at the
+fixed point $`1/2` of $`\sigma`. The part of $`\sigma` that acts on this end is the half turn
+$`w \mapsto -w`, which is a half-period rotation of the cylinder:
+$`\varphi_{\infty}(z + i/2) = -\varphi_{\infty}(z)`
+({forward (full := TauCeti.ThricePuncturedSphere.Puncture.cylindricalEndLift_inf_add_I_div_two)}`Puncture.cylindricalEndLift_inf_add_I_div_two`).
+It preserves the longitudinal coordinate
+({forward (full := TauCeti.ThricePuncturedSphere.Puncture.re_endCoord_inf_neg)}`Puncture.re_endCoord_inf_neg`),
+shifts the angular coordinate by $`1/2` modulo $`1`
+({forward (full := TauCeti.ThricePuncturedSphere.Puncture.exists_endCoord_inf_neg)}`Puncture.exists_endCoord_inf_neg`),
+and reverses the angular form
+({forward (full := TauCeti.ThricePuncturedSphere.Puncture.endAngularForm_inf_neg)}`Puncture.endAngularForm_inf_neg`).
+The remaining translation by $`1` moves the centre of the output end; it is absorbed by the
+input-exchange family of Floer perturbation data. The domain of the member of that family whose
+output end is recentred at $`c` is truncated by
+{forward_lean}`TauCeti.ThricePuncturedSphere.exchangeTruncation c R`: the closed disc
+$`\|w - c\| \le 2 \exp(2\pi R)`, bounded by the circle $`s = -R` of the recentred output end, with
+the parts $`s > R` of the two input ends removed. It is a compact subset of $`S`, measurable in real
+coordinates ({forward}`TauCeti.ThricePuncturedSphere.isCompact_exchangeTruncation`,
+{forward}`TauCeti.ThricePuncturedSphere.measurableSet_preimage_exchangeTruncation`,
+{forward}`TauCeti.ThricePuncturedSphere.exchangeTruncation_subset`), and for $`c = 0` it is the
+truncation $`S_R` ({forward}`TauCeti.ThricePuncturedSphere.exchangeTruncation_zero`). These
+truncations increase with $`R` and exhaust $`S`
+({forward}`TauCeti.ThricePuncturedSphere.exchangeTruncation_mono`,
+{forward}`TauCeti.ThricePuncturedSphere.iUnion_exchangeTruncation`).
 
-Capping the input at `0` by a plane fills in the puncture at `0`, and the domain `ℂ ∖ {1}` of the
-capped family is truncated by `TauCeti.ThricePuncturedSphere.cappedExchangeTruncation c R`: the same
-closed disc with only the part `s > R` of the input end at `1` removed. It is a compact subset of
-`ℂ ∖ {1}` (`TauCeti.ThricePuncturedSphere.isCompact_cappedExchangeTruncation`,
-`TauCeti.ThricePuncturedSphere.cappedExchangeTruncation_subset`). These capped truncations
-increase with `R` and exhaust `ℂ ∖ {1}`
-(`TauCeti.ThricePuncturedSphere.cappedExchangeTruncation_mono`,
-`TauCeti.ThricePuncturedSphere.iUnion_cappedExchangeTruncation`). For `|c| ≤ 1` and `R ≥ 0` it is
-the disjoint union of the truncation with recentred output end and the open disc of radius
-`exp (-2πR) / 2` about `0` that the latter leaves out
-(`TauCeti.ThricePuncturedSphere.cappedExchangeTruncation_eq_union`,
-`TauCeti.ThricePuncturedSphere.disjoint_exchangeTruncation_ball`).
+Capping the input at $`0` by a plane fills in the puncture at $`0`, and the domain
+$`\mathbb{C} \setminus \{1\}` of the capped family is truncated by
+{forward_lean}`TauCeti.ThricePuncturedSphere.cappedExchangeTruncation c R`: the same closed disc
+with only the part $`s > R` of the input end at $`1` removed. It is a compact subset of
+$`\mathbb{C} \setminus \{1\}`
+({forward}`TauCeti.ThricePuncturedSphere.isCompact_cappedExchangeTruncation`,
+{forward}`TauCeti.ThricePuncturedSphere.cappedExchangeTruncation_subset`). These capped truncations
+increase with $`R` and exhaust $`\mathbb{C} \setminus \{1\}`
+({forward}`TauCeti.ThricePuncturedSphere.cappedExchangeTruncation_mono`,
+{forward}`TauCeti.ThricePuncturedSphere.iUnion_cappedExchangeTruncation`). For $`|c| \le 1` and
+$`R \ge 0` it is the disjoint union of the truncation with recentred output end and the open disc of
+radius $`\exp(-2\pi R) / 2` about $`0` that the latter leaves out
+({forward}`TauCeti.ThricePuncturedSphere.cappedExchangeTruncation_eq_union`,
+{forward}`TauCeti.ThricePuncturedSphere.disjoint_exchangeTruncation_ball`).
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the graded commutativity of the pair-of-pants product.
 -/
 
@@ -64,35 +81,38 @@ open Real
 
 namespace TauCeti.ThricePuncturedSphere.Puncture
 
-/-- The exchange `w ↦ 1 - w` carries the end lift of `0` to the end lift of `1`. -/
+/-- The exchange $`w \mapsto 1 - w` carries the end lift of $`0` to the end lift of $`1`. -/
 theorem one_sub_cylindricalEndLift_zero (z : ℂ) :
     1 - zero.cylindricalEndLift z = one.cylindricalEndLift z := by
   simp
 
-/-- The exchange `w ↦ 1 - w` carries the end lift of `1` to the end lift of `0`. -/
+/-- The exchange $`w \mapsto 1 - w` carries the end lift of $`1` to the end lift of $`0`. -/
 theorem one_sub_cylindricalEndLift_one (z : ℂ) :
     1 - one.cylindricalEndLift z = zero.cylindricalEndLift z := by
   simp
 
-/-- The half-period rotation of the end at `∞` is the half turn `w ↦ -w` of the plane. -/
+/-- The half-period rotation of the end at $`\infty` is the half turn $`w \mapsto -w` of the plane.
+-/
 theorem cylindricalEndLift_inf_add_I_div_two (z : ℂ) :
     inf.cylindricalEndLift (z + Complex.I / 2) = -inf.cylindricalEndLift z := by
   have h : -(2 * (π : ℂ)) * (z + Complex.I / 2) = -(2 * π) * z + -(π * Complex.I) := by ring
   simp only [cylindricalEndLift_inf, h, Complex.exp_add, Complex.exp_neg, Complex.exp_pi_mul_I]
   ring
 
-/-- In end coordinates the exchange `w ↦ 1 - w` turns the end at `1` into the end at `0`. -/
+/-- In end coordinates the exchange $`w \mapsto 1 - w` turns the end at $`1` into the end at $`0`.
+-/
 theorem endCoord_zero_one_sub (w : ℂ) : zero.endCoord (1 - w) = one.endCoord w := by
   simp only [endCoord_def, endCenter_zero, endCenter_one, endScale_zero, endScale_one]
   congr 3
   ring
 
-/-- In end coordinates the exchange `w ↦ 1 - w` turns the end at `0` into the end at `1`. -/
+/-- In end coordinates the exchange $`w \mapsto 1 - w` turns the end at $`0` into the end at $`1`.
+-/
 theorem endCoord_one_one_sub (w : ℂ) : one.endCoord (1 - w) = zero.endCoord w := by
   simpa using (endCoord_zero_one_sub (1 - w)).symm
 
-/-- The exchange `w ↦ 1 - w` reverses the angular forms of the two finite ends, since its
-derivative is `-1`: `σ^* dt_0 = dt_1`. -/
+/-- The exchange $`w \mapsto 1 - w` reverses the angular forms of the two finite ends, since its
+derivative is $`-1`: $`\sigma^* dt_0 = dt_1`. -/
 theorem endAngularForm_zero_one_sub (w : ℂ) :
     zero.endAngularForm (1 - w) = -one.endAngularForm w := by
   ext v
@@ -102,24 +122,24 @@ theorem endAngularForm_zero_one_sub (w : ℂ) :
   rw [endAngularForm_apply, h, neg_apply, endAngularForm_apply]
   simp
 
-/-- The exchange `w ↦ 1 - w` reverses the angular forms of the two finite ends, since its
-derivative is `-1`: `σ^* dt_1 = dt_0`. -/
+/-- The exchange $`w \mapsto 1 - w` reverses the angular forms of the two finite ends, since its
+derivative is $`-1`: $`\sigma^* dt_1 = dt_0`. -/
 theorem endAngularForm_one_one_sub (w : ℂ) :
     one.endAngularForm (1 - w) = -zero.endAngularForm w := by
   rw [← neg_neg (one.endAngularForm (1 - w)), ← endAngularForm_zero_one_sub, sub_sub_cancel]
 
-/-- The half turn `w ↦ -w` reverses the angular form of the end at `∞`. -/
+/-- The half turn $`w \mapsto -w` reverses the angular form of the end at $`\infty`. -/
 theorem endAngularForm_inf_neg (w : ℂ) : inf.endAngularForm (-w) = -inf.endAngularForm w := by
   ext v
   simp [endAngularForm_apply]
 
-/-- The half turn `w ↦ -w` preserves the longitudinal coordinate of the end at `∞`. -/
+/-- The half turn $`w \mapsto -w` preserves the longitudinal coordinate of the end at $`\infty`. -/
 @[simp]
 theorem re_endCoord_inf_neg (w : ℂ) : (inf.endCoord (-w)).re = (inf.endCoord w).re := by
   simp [re_endCoord, neg_div]
 
-/-- The half turn `w ↦ -w` rotates the end at `∞` by half a period: away from its centre it adds
-`1/2` to the angular coordinate, modulo `1`. -/
+/-- The half turn $`w \mapsto -w` rotates the end at $`\infty` by half a period: away from its
+centre it adds $`1/2` to the angular coordinate, modulo $`1`. -/
 theorem exists_endCoord_inf_neg {w : ℂ} (hw : w ≠ 0) :
     ∃ k : ℤ, inf.endCoord (-w) = inf.endCoord w + (1 / 2 + k) * Complex.I := by
   have hw' : w ≠ inf.endCenter := by simpa using hw
@@ -129,8 +149,8 @@ theorem exists_endCoord_inf_neg {w : ℂ} (hw : w ≠ 0) :
   rw [hk]
   ring
 
-/-- Away from the centre of the end at `∞`, a function of period one takes the same value at the
-angular coordinate of `w` as at the angular coordinate of `-w` shifted by `1/2`. -/
+/-- Away from the centre of the end at $`\infty`, a function of period one takes the same value at
+the angular coordinate of {lean}`w` as at the angular coordinate of $`-w` shifted by $`1/2`. -/
 theorem apply_im_endCoord_inf_neg_add_half {α : Type*} {f : ℝ → α} (hf : Function.Periodic f 1)
     {w : ℂ} (hw : w ≠ 0) : f ((inf.endCoord (-w)).im + 1 / 2) = f (inf.endCoord w).im := by
   obtain ⟨k, hk⟩ := exists_endCoord_inf_neg hw
@@ -146,8 +166,8 @@ namespace TauCeti.ThricePuncturedSphere
 
 open Puncture
 
-/-- A point at distance at least `r + 1/2` from a real number `c` within distance `r` of both
-inputs `0` and `1` is at distance at least `1/2` from both inputs. -/
+/-- A point at distance at least $`r + 1/2` from a real number {lean}`c` within distance {lean}`r`
+of both inputs $`0` and $`1` is at distance at least $`1/2` from both inputs. -/
 theorem half_le_norm_of_le_norm_sub {c r : ℝ} (h₀ : |c| ≤ r) (h₁ : |c - 1| ≤ r) {w : ℂ}
     (hw : r + 1 / 2 ≤ ‖w - c‖) : 1 / 2 ≤ ‖w‖ ∧ 1 / 2 ≤ ‖w - 1‖ := by
   have hc₁ : ‖(c : ℂ) - 1‖ = |c - 1| := by
@@ -158,10 +178,10 @@ theorem half_le_norm_of_le_norm_sub {c r : ℝ} (h₀ : |c| ≤ r) (h₁ : |c - 
   rw [sub_sub_sub_cancel_right, hc₁] at hw₁
   constructor <;> linarith
 
-/-- The truncation of the thrice-punctured sphere `S = ℂ ∖ {0, 1}` with its output end recentred
-at `c`: the closed disc `‖w - c‖ ≤ 2 exp (2πR)`, bounded by the circle `s = -R` of the end at `∞`
-translated by `c`, with the open discs of radius `exp (-2πR) / 2` about `0` and `1`, the parts
-`s > R` of the two input ends, removed. -/
+/-- The truncation of the thrice-punctured sphere $`S = \mathbb{C} \setminus \{0, 1\}` with its
+output end recentred at {lean}`c`: the closed disc $`\|w - c\| \le 2 \exp(2\pi R)`, bounded by the
+circle $`s = -R` of the end at $`\infty` translated by {lean}`c`, with the open discs of radius
+$`\exp(-2\pi R) / 2` about $`0` and $`1`, the parts $`s > R` of the two input ends, removed. -/
 noncomputable def exchangeTruncation (c R : ℝ) : Set ℂ :=
   {w | Real.exp (-(2 * π * R)) / 2 ≤ ‖w‖} ∩ {w | Real.exp (-(2 * π * R)) / 2 ≤ ‖w - 1‖} ∩
     Metric.closedBall (c : ℂ) (2 * Real.exp (2 * π * R))
@@ -172,7 +192,7 @@ theorem mem_exchangeTruncation {c R : ℝ} {w : ℂ} :
       Real.exp (-(2 * π * R)) / 2 ≤ ‖w - 1‖ ∧ ‖w - c‖ ≤ 2 * Real.exp (2 * π * R) := by
   simp [exchangeTruncation, dist_eq_norm, and_assoc]
 
-/-- Without recentring, the truncation is the truncation `S_R` of the thrice-punctured sphere. -/
+/-- Without recentring, the truncation is the truncation $`S_R` of the thrice-punctured sphere. -/
 @[simp]
 theorem exchangeTruncation_zero (R : ℝ) : exchangeTruncation 0 R = truncation R := by
   rw [truncation_eq, exchangeTruncation, Complex.ofReal_zero]
@@ -194,17 +214,17 @@ theorem measurableSet_preimage_exchangeTruncation (c R : ℝ) :
     Complex.equivRealProdCLM.symm.continuous).measurableSet
 
 /-- The truncation with recentred output end lies in the thrice-punctured sphere
-`S = ℂ ∖ {0, 1}`. -/
+$`S = \mathbb{C} \setminus \{0, 1\}`. -/
 theorem exchangeTruncation_subset (c R : ℝ) : exchangeTruncation c R ⊆ {w | w ≠ 0 ∧ w ≠ 1} := by
   intro w hw
   obtain ⟨h₀, h₁, -⟩ := mem_exchangeTruncation.1 hw
   have hr : 0 < Real.exp (-(2 * π * R)) / 2 := by positivity
   exact ⟨fun h ↦ by simp [h] at h₀; linarith, fun h ↦ by simp [h] at h₁; linarith⟩
 
-/-- The truncation of the sphere `ℂ ∖ {1}` obtained by capping the input at `0`, with its output
-end recentred at `c`: the closed disc `‖w - c‖ ≤ 2 exp (2πR)`, bounded by the circle `s = -R` of
-the end at `∞` translated by `c`, with the open disc of radius `exp (-2πR) / 2` about `1`, the part
-`s > R` of the input end at `1`, removed. -/
+/-- The truncation of the sphere $`\mathbb{C} \setminus \{1\}` obtained by capping the input at
+$`0`, with its output end recentred at {lean}`c`: the closed disc $`\|w - c\| \le 2 \exp(2\pi R)`,
+bounded by the circle $`s = -R` of the end at $`\infty` translated by {lean}`c`, with the open disc
+of radius $`\exp(-2\pi R) / 2` about $`1`, the part $`s > R` of the input end at $`1`, removed. -/
 noncomputable def cappedExchangeTruncation (c R : ℝ) : Set ℂ :=
   {w | Real.exp (-(2 * π * R)) / 2 ≤ ‖w - 1‖} ∩
     Metric.closedBall (c : ℂ) (2 * Real.exp (2 * π * R))
@@ -226,7 +246,7 @@ theorem isCompact_cappedExchangeTruncation (c R : ℝ) :
   Metric.isCompact_of_isClosed_isBounded (isClosed_cappedExchangeTruncation c R)
     (Metric.isBounded_closedBall.subset Set.inter_subset_right)
 
-/-- The capped truncation lies in the capped sphere `ℂ ∖ {1}`. -/
+/-- The capped truncation lies in the capped sphere $`\mathbb{C} \setminus \{1\}`. -/
 theorem cappedExchangeTruncation_subset (c R : ℝ) : cappedExchangeTruncation c R ⊆ {w | w ≠ 1} :=
   fun w hw h ↦ by
     have h₁ := (mem_cappedExchangeTruncation.1 hw).1
@@ -243,7 +263,7 @@ theorem cappedExchangeTruncation_mono (c : ℝ) : Monotone (cappedExchangeTrunca
   have hout : Real.exp (2 * π * R) ≤ Real.exp (2 * π * R') := Real.exp_le_exp.2 hπ
   exact mem_cappedExchangeTruncation.2 ⟨by linarith, by linarith⟩
 
-/-- The capped truncations exhaust the capped sphere `ℂ ∖ {1}`. -/
+/-- The capped truncations exhaust the capped sphere $`\mathbb{C} \setminus \{1\}`. -/
 theorem iUnion_cappedExchangeTruncation (c : ℝ) :
     ⋃ R, cappedExchangeTruncation c R = {w : ℂ | w ≠ 1} := by
   refine Set.Subset.antisymm (Set.iUnion_subset (cappedExchangeTruncation_subset c)) ?_
@@ -259,8 +279,8 @@ theorem iUnion_cappedExchangeTruncation (c : ℝ) :
     ((hin.eventually (ge_mem_nhds (norm_pos_iff.2 (sub_ne_zero.2 h₁)))).and hout).exists
   exact Set.mem_iUnion.2 ⟨R, mem_cappedExchangeTruncation.2 ⟨hR₁, hRc⟩⟩
 
-/-- For `|c| ≤ 1` and `R ≥ 0`, the capped truncation is the truncation with recentred output end
-together with the disc of radius `exp (-2πR) / 2` about the capped puncture `0`. -/
+/-- For $`|c| \le 1` and $`R \ge 0`, the capped truncation is the truncation with recentred output
+end together with the disc of radius $`\exp(-2\pi R) / 2` about the capped puncture $`0`. -/
 theorem cappedExchangeTruncation_eq_union {c R : ℝ} (hc : |c| ≤ 1) (hR : 0 ≤ R) :
     cappedExchangeTruncation c R =
       exchangeTruncation c R ∪ Metric.ball 0 (Real.exp (-(2 * π * R)) / 2) := by
@@ -283,8 +303,8 @@ theorem cappedExchangeTruncation_eq_union {c R : ℝ} (hc : |c| ≤ 1) (hR : 0 �
       have hwc : ‖w - c‖ ≤ ‖w‖ + ‖(c : ℂ)‖ := norm_sub_le _ _
       constructor <;> linarith
 
-/-- The truncation with recentred output end does not meet the disc of radius `exp (-2πR) / 2`
-about `0`. -/
+/-- The truncation with recentred output end does not meet the disc of radius $`\exp(-2\pi R) / 2`
+about $`0`. -/
 theorem disjoint_exchangeTruncation_ball (c R : ℝ) :
     Disjoint (exchangeTruncation c R) (Metric.ball 0 (Real.exp (-(2 * π * R)) / 2)) :=
   Set.disjoint_left.2 fun w hw hw' ↦ by
@@ -302,7 +322,7 @@ theorem exchangeTruncation_mono (c : ℝ) : Monotone (exchangeTruncation c) := b
   exact mem_exchangeTruncation.2 ⟨by linarith, by linarith, by linarith⟩
 
 /-- The truncations with recentred output end exhaust the thrice-punctured sphere
-`S = ℂ ∖ {0, 1}`. -/
+$`S = \mathbb{C} \setminus \{0, 1\}`. -/
 theorem iUnion_exchangeTruncation (c : ℝ) :
     ⋃ R, exchangeTruncation c R = {w : ℂ | w ≠ 0 ∧ w ≠ 1} := by
   refine Set.Subset.antisymm (Set.iUnion_subset (exchangeTruncation_subset c)) ?_

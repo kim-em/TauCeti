@@ -14,41 +14,47 @@ import Mathlib.RingTheory.RootsOfUnity.Complex
 import TauCeti.Analysis.Normed.Module.Ball
 import TauCeti.Analysis.Normed.Module.Connected
 import TauCeti.Topology.Connected.FiniteFamily
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Labelled branches permuted by a rotation, and their orbits
 
-Let `u₁, …, u_m : ℂ → X` be branches listing an unordered `m`-tuple of points of `X` that depends
-on `ζ` only through `ζⁿ`, such as the roots of a polynomial family at the parameter `x + ζⁿ`, or
-the points of a curve in a symmetric power at `x + ζⁿ`. If the branches are continuous on a disc
-`ball 0 ρ` and take distinct values off its centre, then the rotation `ζ ↦ c ζ` by an `n`-th root
-of unity permutes them: there is a permutation `σ` of the labels with `u_(σʲ i)(ζ) = u_i(cʲ ζ)`
-on the whole disc, centre included (`TauCeti.exists_perm_pow_apply_eq_of_map_eq`,
-`TauCeti.exists_perm_pow_apply_eq_of_map_eq_pow`). The same holds for branches on `U ×ˢ ball 0 ρ`
-depending on a parameter in a preconnected set `U`
-(`TauCeti.exists_perm_apply_eq_apply_mul_of_map_eq`). The base point of these connectedness
-arguments is the real point `ρ / 2` of the punctured disc
-(`TauCeti.ofReal_half_mem_ball_sdiff_zero`).
+Let $`u_1, \ldots, u_m : \mathbb{C} \to X` be branches listing an unordered $`m`-tuple of points of
+$`X` that depends on $`\zeta` only through $`\zeta^n`, such as the roots of a polynomial family at
+the parameter $`x + \zeta^n`, or the points of a curve in a symmetric power at $`x + \zeta^n`. If
+the branches are continuous on a disc $`\operatorname{ball}(0, \rho)` and take distinct values off
+its centre, then the rotation $`\zeta \mapsto c \zeta` by an $`n`-th root of unity permutes them:
+there is a permutation $`\sigma` of the labels with $`u_{\sigma^j i}(\zeta) = u_i(c^j \zeta)` on the
+whole disc, centre included ({forward}`TauCeti.exists_perm_pow_apply_eq_of_map_eq`,
+{forward}`TauCeti.exists_perm_pow_apply_eq_of_map_eq_pow`). The same holds for branches on
+$`U \times \operatorname{ball}(0, \rho)` depending on a parameter in a preconnected set $`U`
+({forward}`TauCeti.exists_perm_apply_eq_apply_mul_of_map_eq`). The base point of these connectedness
+arguments is the real point $`\rho / 2` of the punctured disc
+({forward}`TauCeti.ofReal_half_mem_ball_sdiff_zero`).
 
-When `c` is a primitive `n`-th root of unity, the cycles of `σ` are the local branches of the
-`m`-tuple at the centre. Along a cycle of length `k`, the branch `u_a` is invariant under the
-rotations by the `(n / k)`-th roots of unity, so it factors through `ζ ↦ ζ^(n / k)` by its descent
-`v = TauCeti.descendPow (n / k) u_a`:
+When $`c` is a primitive $`n`-th root of unity, the cycles of $`\sigma` are the local branches of
+the $`m`-tuple at the centre. Along a cycle of length $`k`, the branch $`u_a` is invariant under the
+rotations by the $`(n / k)`-th roots of unity, so it factors through $`\zeta \mapsto \zeta^{n / k}`
+by its descent $`v`, the image of $`u_a` under {forward}`TauCeti.descendPow` with exponent $`n / k`:
 
-* `k` divides `n` (`TauCeti.minimalPeriod_dvd_and_pos_and_div_ne_zero`), and `u_a` is invariant
-  under the `(n / k)`-th roots of unity
-  (`TauCeti.apply_rootsOfUnity_smul_eq_of_apply_pow_eq`);
-* the `m`-tuple at `ζ` consists, with multiplicity, of the values of the descended branches at
-  the `k`-th roots of `ζⁿ`, one cycle at a time
-  (`TauCeti.map_univ_eq_sum_map_nthRoots_descendPow`);
-* each `t ↦ (tᵏ, v(t))` is injective (`TauCeti.injOn_pow_descendPow`), and the descended branches
-  of different cycles meet only over `t = 0` (`TauCeti.pow_descendPow_ne_of_not_sameCycle`).
+* $`k` divides $`n` ({forward}`TauCeti.minimalPeriod_dvd_and_pos_and_div_ne_zero`), and $`u_a` is
+  invariant under the $`(n / k)`-th roots of unity
+  ({forward}`TauCeti.apply_rootsOfUnity_smul_eq_of_apply_pow_eq`);
+* the $`m`-tuple at $`\zeta` consists, with multiplicity, of the values of the descended branches at
+  the $`k`-th roots of $`\zeta^n`, one cycle at a time
+  ({forward}`TauCeti.map_univ_eq_sum_map_nthRoots_descendPow`);
+* each $`t \mapsto (t^k, v(t))` is injective ({forward}`TauCeti.injOn_pow_descendPow`), and the
+  descended branches of different cycles meet only over $`t = 0`
+  ({forward}`TauCeti.pow_descendPow_ne_of_not_sameCycle`).
 
-Together these give the normalization of such an `m`-tuple across a collision at the centre
-(`TauCeti.eq_sum_map_nthRoots_descendPow`). It is used for the roots of the Newton coefficient
-equation in `TauCeti.Analysis.Complex.Wirtinger.Root.Normalization` and for holomorphic curves in
-a symmetric power in `TauCeti.Geometry.Manifold.SymmetricPower.Puiseux`; the parametrized
-permutation is used for Puiseux splittings in `TauCeti.Analysis.Polynomial.Puiseux.Contact`.
+Together these give the normalization of such an $`m`-tuple across a collision at the centre
+({forward}`TauCeti.eq_sum_map_nthRoots_descendPow`). It is used for the roots of the Newton
+coefficient equation in {module -checked}`TauCeti.Analysis.Complex.Wirtinger.Root.Normalization` and
+for holomorphic curves in a symmetric power in
+{module -checked}`TauCeti.Geometry.Manifold.SymmetricPower.Puiseux`; the parametrized permutation is
+used for Puiseux splittings in {module -checked}`TauCeti.Analysis.Polynomial.Puiseux.Contact`.
 -/
 
 public section
@@ -59,18 +65,20 @@ namespace TauCeti
 
 variable {X : Type*} {m n : ℕ} {ρ : ℝ} {c : ℂ} {u : Fin m → ℂ → X} {σ : Equiv.Perm (Fin m)}
 
-/-- For `0 < ρ`, the real point `ρ / 2` lies in the punctured disc of radius `ρ` about `0`. -/
+/-- For $`0 < \rho`, the real point $`\rho / 2` lies in the punctured disc of radius {lean}`ρ` about
+$`0`. -/
 theorem ofReal_half_mem_ball_sdiff_zero (hρ : 0 < ρ) :
     ((ρ / 2 : ℝ) : ℂ) ∈ ball (0 : ℂ) ρ \ {0} := by
   refine ⟨?_, by simpa using hρ.ne'⟩
   rw [mem_ball_zero_iff, Complex.norm_real, Real.norm_of_nonneg (by positivity)]
   linarith
 
-/-- **Rotation permutes labelled branches over a parameter set.** Let `u_i` be continuous branches
-on `U ×ˢ ball 0 ρ`, for a preconnected `U`, with values in a Hausdorff space and distinct off
-`U ×ˢ {0}`, and suppose that rotating the disc coordinate by `c`, with `‖c‖ = 1`, does not change
-the unordered tuple of their values. Then there is a permutation `σ` of the labels with
-`u_(σ i)(x, ζ) = u_i(x, c ζ)` on the whole of `U ×ˢ ball 0 ρ`, including `U ×ˢ {0}`. -/
+/-- *Rotation permutes labelled branches over a parameter set.* Let $`u_i` be continuous branches on
+{lean}`U ×ˢ ball 0 ρ`, for a preconnected {lean}`U`, with values in a Hausdorff space and distinct
+off {lean}`U ×ˢ {0}`, and suppose that rotating the disc coordinate by {lean}`c`, with $`\|c\| = 1`,
+does not change the unordered tuple of their values. Then there is a permutation $`\sigma` of the
+labels with $`u_{\sigma i}(x, \zeta) = u_i(x, c \zeta)` on the whole of {lean}`U ×ˢ ball 0 ρ`,
+including {lean}`U ×ˢ {0}`. -/
 theorem exists_perm_apply_eq_apply_mul_of_map_eq {E : Type*} [TopologicalSpace E]
     [TopologicalSpace X] [T2Space X] {U : Set E} {u : Fin m → E × ℂ → X} (hU : IsPreconnected U)
     (hρ : 0 < ρ) (hc : ‖c‖ = 1) (huc : ∀ i, ContinuousOn (u i) (U ×ˢ ball 0 ρ))
@@ -121,11 +129,11 @@ theorem exists_perm_apply_eq_apply_mul_of_map_eq {E : Type*} [TopologicalSpace E
   exact ⟨Equiv.ofBijective p (Finite.injective_iff_bijective.1 hpinj), fun i ↦
     (hS i).of_subset_closure (huc _) (huκ i) hST hdense⟩
 
-/-- **Rotation permutes labelled branches.** Let `u_i` be continuous branches on `ball 0 ρ` with
-values in a Hausdorff space, distinct off the centre, and suppose that rotating the parameter by
-`c`, with `‖c‖ = 1`, does not change the unordered tuple of their values. Then there is a
-permutation `σ` of the labels with `u_(σʲ i)(ζ) = u_i(cʲ ζ)` on the whole disc, centre
-included. -/
+/-- *Rotation permutes labelled branches.* Let $`u_i` be continuous branches on {lean}`ball 0 ρ`
+with values in a Hausdorff space, distinct off the centre, and suppose that rotating the parameter
+by {lean}`c`, with $`\|c\| = 1`, does not change the unordered tuple of their values. Then there is
+a permutation $`\sigma` of the labels with $`u_{\sigma^j i}(\zeta) = u_i(c^j \zeta)` on the whole
+disc, centre included. -/
 theorem exists_perm_pow_apply_eq_of_map_eq [TopologicalSpace X] [T2Space X] (hρ : 0 < ρ)
     (hc : ‖c‖ = 1) (huc : ∀ i, ContinuousOn (u i) (ball 0 ρ))
     (hinj : ∀ ζ ∈ ball (0 : ℂ) ρ, ζ ≠ 0 → Function.Injective fun i ↦ u i ζ)
@@ -147,10 +155,11 @@ theorem exists_perm_pow_apply_eq_of_map_eq [TopologicalSpace X] [T2Space X] (hρ
     intro i ζ hζ
     rw [pow_succ, Equiv.Perm.mul_apply, ih _ ζ hζ, hσ' i _ (hcball j hζ), pow_succ', mul_assoc]
 
-/-- **Rotation permutes branches listing a tuple of `ζⁿ`.** Let `u_i` be continuous branches on
-`ball 0 ρ` with values in a Hausdorff space, distinct off the centre, listing a tuple `g(ζⁿ)` that
-depends on `ζ` only through `ζⁿ`. Then the rotation by an `n`-th root of unity `c` permutes them:
-there is a permutation `σ` of the labels with `u_(σʲ i)(ζ) = u_i(cʲ ζ)` on the whole disc. -/
+/-- *Rotation permutes branches listing a tuple of $`\zeta^n`.* Let $`u_i` be continuous branches on
+{lean}`ball 0 ρ` with values in a Hausdorff space, distinct off the centre, listing a tuple
+$`g(\zeta^n)` that depends on $`\zeta` only through $`\zeta^n`. Then the rotation by an {lean}`n`-th
+root of unity {lean}`c` permutes them: there is a permutation $`\sigma` of the labels with
+$`u_{\sigma^j i}(\zeta) = u_i(c^j \zeta)` on the whole disc. -/
 theorem exists_perm_pow_apply_eq_of_map_eq_pow [TopologicalSpace X] [T2Space X]
     {g : ℂ → Multiset X} (hρ : 0 < ρ) (hc : c ^ n = 1) (hn : n ≠ 0)
     (huc : ∀ i, ContinuousOn (u i) (ball 0 ρ))
@@ -161,9 +170,9 @@ theorem exists_perm_pow_apply_eq_of_map_eq_pow [TopologicalSpace X] [T2Space X]
   exists_perm_pow_apply_eq_of_map_eq hρ hc1 huc hinj fun ζ hζ ↦ by
     rw [← hg ζ hζ, ← hg _ (by simpa [hc1] using hζ), mul_pow, hc, one_mul]
 
-/-- Under a rotation of the labels as in `TauCeti.exists_perm_pow_apply_eq_of_map_eq`, by a
-primitive `n`-th root of unity, every label comes back to itself after `n` rotations: the length
-`k` of its cycle divides `n`, and `k` and `n / k` are positive. -/
+/-- Under a rotation of the labels as in {name}`TauCeti.exists_perm_pow_apply_eq_of_map_eq`, by a
+primitive {lean}`n`-th root of unity, every label comes back to itself after {lean}`n` rotations:
+the length $`k` of its cycle divides {lean}`n`, and $`k` and $`n / k` are positive. -/
 theorem minimalPeriod_dvd_and_pos_and_div_ne_zero (hρ : 0 < ρ) (hc : IsPrimitiveRoot c n)
     (hn : n ≠ 0) (hσ : ∀ j i, ∀ ζ ∈ ball (0 : ℂ) ρ, u ((σ ^ j) i) ζ = u i (c ^ j * ζ))
     (hinj : ∀ ζ ∈ ball (0 : ℂ) ρ, ζ ≠ 0 → Function.Injective fun i ↦ u i ζ) (i : Fin m) :
@@ -178,8 +187,9 @@ theorem minimalPeriod_dvd_and_pos_and_div_ne_zero (hρ : 0 < ρ) (hc : IsPrimiti
   have hk0 := Nat.pos_of_dvd_of_pos hk (Nat.pos_of_ne_zero hn)
   exact ⟨hk, hk0, (Nat.div_pos (Nat.le_of_dvd (Nat.pos_of_ne_zero hn) hk) hk0).ne'⟩
 
-/-- Two parameters `ζ ≠ 0` and `ζ'` with the same `n`-th power differ by a rotation `cʲ`; if the
-labels `a` and `a'` carry the same value at them, then `σʲ` carries `a'` to `a`. -/
+/-- Two parameters $`\zeta \ne 0` and {lean}`ζ'` with the same {lean}`n`-th power differ by a
+rotation $`c^j`; if the labels {lean}`a` and {lean}`a'` carry the same value at them, then
+$`\sigma^j` carries {lean}`a'` to {lean}`a`. -/
 theorem exists_pow_apply_eq_and_eq_mul_of_apply_eq (hc : IsPrimitiveRoot c n) (hn : n ≠ 0)
     (hσ : ∀ j i, ∀ ζ ∈ ball (0 : ℂ) ρ, u ((σ ^ j) i) ζ = u i (c ^ j * ζ))
     (hinj : ∀ ζ ∈ ball (0 : ℂ) ρ, ζ ≠ 0 → Function.Injective fun i ↦ u i ζ) {a a' : Fin m}
@@ -194,9 +204,10 @@ theorem exists_pow_apply_eq_and_eq_mul_of_apply_eq (hc : IsPrimitiveRoot c n) (h
   simp only
   rw [hσ j a' ζ hζ, ← hζ', h]
 
-/-- **The branch of a cycle is invariant.** With `k` the length of the cycle of `a`, the branch
-`u_a` is invariant under the rotations by the `(n / k)`-th roots of unity: they are the powers of
-`cᵏ`, and `σᵏ` fixes `a`. So `u_a` descends through `ζ ↦ ζ^(n / k)` (`TauCeti.descendPow`). -/
+/-- *The branch of a cycle is invariant.* With $`k` the length of the cycle of {lean}`a`, the branch
+$`u_a` is invariant under the rotations by the $`(n / k)`-th roots of unity: they are the powers of
+$`c^k`, and $`\sigma^k` fixes {lean}`a`. So $`u_a` descends through $`\zeta \mapsto \zeta^{n / k}`
+({name}`TauCeti.descendPow`). -/
 theorem apply_rootsOfUnity_smul_eq_of_apply_pow_eq (hρ : 0 < ρ) (hc : IsPrimitiveRoot c n)
     (hn : n ≠ 0) (hσ : ∀ j i, ∀ ζ ∈ ball (0 : ℂ) ρ, u ((σ ^ j) i) ζ = u i (c ^ j * ζ))
     (hinj : ∀ ζ ∈ ball (0 : ℂ) ρ, ζ ≠ 0 → Function.Injective fun i ↦ u i ζ) (a : Fin m)
@@ -212,9 +223,10 @@ theorem apply_rootsOfUnity_smul_eq_of_apply_pow_eq (hρ : 0 < ρ) (hc : IsPrimit
     ← Equiv.Perm.smul_def, (MulAction.pow_smul_eq_iff_minimalPeriod_dvd (a := σ) (b := a)
       (n := Function.minimalPeriod σ a * j)).2 (dvd_mul_right _ j)]
 
-/-- The descended branch of `a` reads `u_a` on the disc `ball 0 ρⁿ`: each `t` there is `ζᵈ` for
-some `ζ ∈ ball 0 ρ`, `d = n / k` with `k` the length of the cycle of `a`, and then `tᵏ = ζⁿ` and
-the descended branch takes the value `u_a(ζ)` at `t`. -/
+/-- The descended branch of {lean}`a` reads $`u_a` on the disc $`\operatorname{ball}(0, \rho^n)`:
+each {lean}`t` there is $`\zeta^d` for some {forward_lean}`ζ ∈ ball 0 ρ`, $`d = n / k` with $`k` the
+length of the cycle of {lean}`a`, and then $`t^k = \zeta^n` and the descended branch takes the value
+$`u_a(\zeta)` at {lean}`t`. -/
 theorem exists_pow_eq_and_descendPow_eq (hρ : 0 < ρ) (hρ1 : ρ ≤ 1) (hc : IsPrimitiveRoot c n)
     (hn : n ≠ 0) (hσ : ∀ j i, ∀ ζ ∈ ball (0 : ℂ) ρ, u ((σ ^ j) i) ζ = u i (c ^ j * ζ))
     (hinj : ∀ ζ ∈ ball (0 : ℂ) ρ, ζ ≠ 0 → Function.Injective fun i ↦ u i ζ) (a : Fin m)
@@ -229,10 +241,11 @@ theorem exists_pow_eq_and_descendPow_eq (hρ : 0 < ρ) (hρ1 : ρ ≤ 1) (hc : I
   rw [← pow_mul,
     Nat.div_mul_cancel (minimalPeriod_dvd_and_pos_and_div_ne_zero hρ hc hn hσ hinj a).1]
 
-/-- **Distinct descended branches do not meet off the centre, and each is injective.** If the
-descended branches of labels `a` and `a'` take the same value at points `t ≠ 0` and `t'` of
-`ball 0 ρⁿ` with `tᵏ = t'ᵏ'`, for the cycle lengths `k` and `k'`, then `a` and `a'` lie on the
-same cycle of `σ`, and if `a = a'` then `t = t'`. -/
+/-- *Distinct descended branches do not meet off the centre, and each is injective.* If the
+descended branches of labels {lean}`a` and {lean}`a'` take the same value at points $`t \ne 0` and
+{lean}`t'` of $`\operatorname{ball}(0, \rho^n)` with $`t^k = t'^{k'}`, for the cycle lengths $`k`
+and $`k'`, then {lean}`a` and {lean}`a'` lie on the same cycle of {lean}`σ`, and if $`a = a'` then
+$`t = t'`. -/
 theorem sameCycle_and_eq_of_descendPow_eq (hρ : 0 < ρ) (hρ1 : ρ ≤ 1)
     (hc : IsPrimitiveRoot c n) (hn : n ≠ 0)
     (hσ : ∀ j i, ∀ ζ ∈ ball (0 : ℂ) ρ, u ((σ ^ j) i) ζ = u i (c ^ j * ζ))
@@ -263,8 +276,9 @@ theorem sameCycle_and_eq_of_descendPow_eq (hρ : 0 < ρ) (hρ1 : ρ ≤ 1)
     Nat.mul_div_cancel' (minimalPeriod_dvd_and_pos_and_div_ne_zero hρ hc hn hσ hinj a').1,
     hc.pow_eq_one, one_pow, one_mul]
 
-/-- **The descended branch of a cycle is injective.** With `k` the length of the cycle of `a`, the
-map `t ↦ (tᵏ, v(t))`, `v` the descended branch of `a`, is injective on `ball 0 ρⁿ`. -/
+/-- *The descended branch of a cycle is injective.* With $`k` the length of the cycle of {lean}`a`,
+the map $`t \mapsto (t^k, v(t))`, $`v` the descended branch of {lean}`a`, is injective on
+$`\operatorname{ball}(0, \rho^n)`. -/
 theorem injOn_pow_descendPow (hρ : 0 < ρ) (hρ1 : ρ ≤ 1) (hc : IsPrimitiveRoot c n) (hn : n ≠ 0)
     (hσ : ∀ j i, ∀ ζ ∈ ball (0 : ℂ) ρ, u ((σ ^ j) i) ζ = u i (c ^ j * ζ))
     (hinj : ∀ ζ ∈ ball (0 : ℂ) ρ, ζ ≠ 0 → Function.Injective fun i ↦ u i ζ)
@@ -279,9 +293,10 @@ theorem injOn_pow_descendPow (hρ : 0 < ρ) (hρ1 : ρ ≤ 1) (hc : IsPrimitiveR
   exact ((sameCycle_and_eq_of_descendPow_eq hρ hρ1 hc hn hσ hinj ht ht' ht0 hpow.symm
     hv.symm).2 rfl).symm
 
-/-- **Descended branches of distinct cycles meet only over the centre.** If `a` and `a'` lie on
-distinct cycles of `σ`, of lengths `k` and `k'`, then the maps `t ↦ (tᵏ, v(t))` and
-`t ↦ (tᵏ', v'(t))` of their descended branches take no common value at a point `t ≠ 0`. -/
+/-- *Descended branches of distinct cycles meet only over the centre.* If {lean}`a` and {lean}`a'`
+lie on distinct cycles of {lean}`σ`, of lengths $`k` and $`k'`, then the maps
+$`t \mapsto (t^k, v(t))` and $`t \mapsto (t^{k'}, v'(t))` of their descended branches take no common
+value at a point $`t \ne 0`. -/
 theorem pow_descendPow_ne_of_not_sameCycle (hρ : 0 < ρ) (hρ1 : ρ ≤ 1)
     (hc : IsPrimitiveRoot c n) (hn : n ≠ 0)
     (hσ : ∀ j i, ∀ ζ ∈ ball (0 : ℂ) ρ, u ((σ ^ j) i) ζ = u i (c ^ j * ζ))
@@ -293,9 +308,10 @@ theorem pow_descendPow_ne_of_not_sameCycle (hρ : 0 < ρ) (hρ1 : ρ ≤ 1)
   fun htt' ↦ haa' (sameCycle_and_eq_of_descendPow_eq hρ hρ1 hc hn hσ hinj ht ht' ht0
     (Prod.ext_iff.1 htt').1.symm (Prod.ext_iff.1 htt').2.symm).1
 
-/-- **The descended branches list the tuple.** For `ζ ∈ ball 0 ρ`, the values of the branches at
-`ζ` are, with multiplicity, the values of the descended branches at the `k`-th roots of `ζⁿ`, over
-the cycles of `σ` with representatives `q.out` and lengths `k`. -/
+/-- *The descended branches list the tuple.* For {lean}`ζ ∈ ball 0 ρ`, the values of the branches at
+{lean}`ζ` are, with multiplicity, the values of the descended branches at the $`k`-th roots of
+$`\zeta^n`, over the cycles of {lean}`σ` with representatives {name}`Quotient.out` of $`q` and
+lengths $`k`. -/
 theorem map_univ_eq_sum_map_nthRoots_descendPow
     [Fintype (Quotient (Equiv.Perm.SameCycle.setoid σ))]
     (hρ : 0 < ρ) (hc : IsPrimitiveRoot c n) (hn : n ≠ 0)
@@ -323,8 +339,8 @@ theorem map_univ_eq_sum_map_nthRoots_descendPow
     descendPow_pow (apply_rootsOfUnity_smul_eq_of_apply_pow_eq hρ hc hn hσ hinj _ hcζ),
     hσ j _ ζ hζ]
 
-/-- A `k`-th root of a point of the disc of radius `δⁿ` about `0`, for `0 ≤ δ ≤ 1` and
-`0 < k ≤ n`, lies in the disc of radius `δ`. -/
+/-- A {lean}`k`-th root of a point of the disc of radius $`\delta^n` about $`0`, for
+$`0 \le \delta \le 1` and $`0 < k \le n`, lies in the disc of radius {lean}`δ`. -/
 theorem mem_ball_of_mem_nthRoots {δ : ℝ} {k : ℕ} {s τ : ℂ} (hδ : 0 ≤ δ) (hδ1 : δ ≤ 1)
     (hk : 0 < k) (hkn : k ≤ n) (hs : s ∈ ball (0 : ℂ) (δ ^ n)) (hτ : τ ∈ nthRoots k s) :
     τ ∈ ball (0 : ℂ) δ := by
@@ -334,18 +350,20 @@ theorem mem_ball_of_mem_nthRoots {δ : ℝ} {k : ℕ} {s τ : ℂ} (hδ : 0 ≤ 
   exact (pow_lt_pow_iff_left₀ (norm_nonneg τ) hδ hk.ne').1
     (hs.trans_le (pow_le_pow_of_le_one hδ hδ1 hkn))
 
-/-- **The normalization of a tuple listed by rotated branches.** Let the branches `u_i` list the
-tuple `g(ζⁿ)` on `ball 0 ρ`, `0 < ρ ≤ 1`, with distinct values off the centre, and let the
-rotation by a primitive `n`-th root of unity `c` act on their labels by `σ`. For a cycle `q` of
-`σ`, with representative `q.out`, let `k_q` be its length and `v_q` the descended branch
-`TauCeti.descendPow (n / k_q) u_(q.out)`. Then, for `0 < δ ≤ ρⁿ`:
+/-- *The normalization of a tuple listed by rotated branches.* Let the branches $`u_i` list the
+tuple $`g(\zeta^n)` on {lean}`ball 0 ρ`, $`0 < \rho \le 1`, with distinct values off the centre, and
+let the rotation by a primitive {lean}`n`-th root of unity {lean}`c` act on their labels by
+{lean}`σ`. For a cycle $`q` of {lean}`σ`, with representative {name}`Quotient.out` of $`q`, let
+$`k_q` be its length and $`v_q` the descended branch the image of $`u` at the representative of $`q`
+under {name}`TauCeti.descendPow` with exponent $`n / k_q`. Then, for $`0 < \delta \le \rho^n`:
 
-* every `k_q` is positive, and the `k_q` sum to `m`;
-* for `s ∈ ball 0 (δ ^ (m + 1))`, `g(s)` consists, with multiplicity, of the values `v_q(τ)` at
-  the `k_q`-th roots `τ` of `s`, over all cycles `q`, and these roots lie in `ball 0 δ`;
-* for `τ ∈ ball 0 δ`, `v_q(τ)` is a point of `g(τ ^ k_q)`;
-* each `τ ↦ (τ ^ k_q, v_q(τ))` is injective on `ball 0 δ`, and those of distinct cycles meet
-  only over `0`. -/
+* every $`k_q` is positive, and the $`k_q` sum to {lean}`m`;
+* for {forward_lean}`s ∈ ball 0 (δ ^ (m + 1))`, $`g(s)` consists, with multiplicity, of the values
+  $`v_q(\tau)` at the $`k_q`-th roots $`\tau` of $`s`, over all cycles $`q`, and these roots lie in
+  {lean}`ball 0 δ`;
+* for {forward_lean}`τ ∈ ball 0 δ`, $`v_q(\tau)` is a point of $`g(\tau^k_q)`;
+* each $`\tau \mapsto (\tau^k_q, v_q(\tau))` is injective on {lean}`ball 0 δ`, and those of distinct
+  cycles meet only over $`0`. -/
 theorem eq_sum_map_nthRoots_descendPow [Fintype (Quotient (Equiv.Perm.SameCycle.setoid σ))]
     {g : ℂ → Multiset X} {δ : ℝ} (hρ : 0 < ρ) (hρ1 : ρ ≤ 1) (hc : IsPrimitiveRoot c n)
     (hn : n ≠ 0) (hσ : ∀ j i, ∀ ζ ∈ ball (0 : ℂ) ρ, u ((σ ^ j) i) ζ = u i (c ^ j * ζ))

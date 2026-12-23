@@ -11,32 +11,38 @@ import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Mathlib.RingTheory.RootsOfUnity.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The power map `z ↦ z ^ d` is `d`-to-one up to a null set
+# The power map $`z \mapsto z^d` is $`d`-to-one up to a null set
 
-For `d ≠ 0` the map `z ↦ z ^ d` of the complex plane is, away from a set of measure zero, a
-`d`-sheeted map onto the slit plane `Complex.slitPlane`. Its sheets are the sectors
+For $`d \ne 0` the map $`z \mapsto z^d` of the complex plane is, away from a set of measure zero, a
+$`d`-sheeted map onto the slit plane {name}`Complex.slitPlane`. Its sheets are the sectors
 
-`S k = {z | z ^ d ∈ slitPlane ∧ ζ ^ k * (z ^ d) ^ (1 / d) = z}`, `k < d`,
+$`S(k) = \{z \mid z^d \in \operatorname{slitPlane} \wedge \zeta^k \cdot (z^d)^{1 / d} = z\}`,
+$`k < d`,
 
-where `ζ = exp (2 π i / d)` and `(z ^ d) ^ (1 / d)` is the principal `d`-th root. On each sector
-the power map is injective with image the whole slit plane, the sectors are pairwise disjoint and
-measurable, and together they contain every `z` with `z ^ d ∈ slitPlane`
-(`TauCeti.exists_pairwise_disjoint_injOn_pow_image_eq_slitPlane`). The remaining points, those with
-`z ^ d` a nonpositive real number, lie on the real lines through `0` spanned by
-`exp (π i / d) * ζ ^ k`, `k < d`, so they form a null set
-(`TauCeti.volume_setOf_pow_notMem_slitPlane`).
+where $`\zeta = \exp(2 \pi i / d)` and $`(z^d)^{1 / d}` is the principal $`d`-th root. On each
+sector the power map is injective with image the whole slit plane, the sectors are pairwise disjoint
+and measurable, and together they contain every $`z` with
+{forward_lean (ns := TauCeti)}`(z : ℂ) ^ d ∈ Complex.slitPlane`
+({forward}`TauCeti.exists_pairwise_disjoint_injOn_pow_image_eq_slitPlane`). The remaining points,
+those with $`z^d` a nonpositive real number, lie on the real lines through $`0` spanned by
+$`\exp(\pi(i) / d) \cdot \zeta^k`, $`k < d`, so they form a null set
+({forward}`TauCeti.volume_setOf_pow_notMem_slitPlane`).
 
 This is the decomposition behind the change of variables formula for the branched cover
-`z ↦ z ^ d`: an integral over the preimage of a set `t` is `d` times an integral over `t`, one
-copy for each sheet.
+$`z \mapsto z^d`: an integral over the preimage of a set $`t` is $`d` times an integral over $`t`,
+one copy for each sheet.
 
 ## Main results
 
-* `TauCeti.volume_setOf_pow_notMem_slitPlane`: the points `z` with `z ^ d ∉ slitPlane` form a null
-  set.
-* `TauCeti.exists_pairwise_disjoint_injOn_pow_image_eq_slitPlane`: the sector decomposition.
+* {forward}`TauCeti.volume_setOf_pow_notMem_slitPlane`: the points $`z` with
+  {forward_lean (ns := TauCeti)}`(z : ℂ) ^ d ∉ Complex.slitPlane` form a null set.
+* {forward}`TauCeti.exists_pairwise_disjoint_injOn_pow_image_eq_slitPlane`: the sector
+  decomposition.
 -/
 
 public section
@@ -46,8 +52,8 @@ open scoped Real ComplexOrder
 
 namespace TauCeti
 
-/-- The points `z` of the complex plane at which `z ^ d` is a nonpositive real number form a null
-set: for `d ≠ 0` they lie on finitely many real lines through `0`, and for `d = 0` there are
+/-- The points $`z` of the complex plane at which $`z^d` is a nonpositive real number form a null
+set: for $`d \ne 0` they lie on finitely many real lines through $`0`, and for $`d = 0` there are
 none. -/
 theorem volume_setOf_pow_notMem_slitPlane (d : ℕ) :
     volume {z : ℂ | z ^ d ∉ slitPlane} = 0 := by
@@ -99,10 +105,10 @@ theorem volume_setOf_pow_notMem_slitPlane (d : ℕ) :
   rw [h, finrank_top, Complex.finrank_real_complex] at h₁
   simp at h₁
 
-/-- **The sheets of `z ↦ z ^ d`.** For `d ≠ 0` there are `d` pairwise disjoint measurable sets
-`S k`, on each of which `z ↦ z ^ d` is injective with image the slit plane, which together contain
-every `z` with `z ^ d` in the slit plane. By `TauCeti.volume_setOf_pow_notMem_slitPlane` the
-points they miss form a null set. -/
+/-- *The sheets of $`z \mapsto z^d`.* For $`d \ne 0` there are {lean}`d` pairwise disjoint
+measurable sets $`S(k)`, on each of which $`z \mapsto z^d` is injective with image the slit plane,
+which together contain every $`z` with $`z^d` in the slit plane. By
+{name}`TauCeti.volume_setOf_pow_notMem_slitPlane` the points they miss form a null set. -/
 theorem exists_pairwise_disjoint_injOn_pow_image_eq_slitPlane {d : ℕ} (hd : d ≠ 0) :
     ∃ S : Fin d → Set ℂ, (∀ k, MeasurableSet (S k)) ∧ Pairwise (Disjoint on S) ∧
       (∀ k, InjOn (· ^ d) (S k)) ∧ (∀ k, (· ^ d) '' S k = slitPlane) ∧

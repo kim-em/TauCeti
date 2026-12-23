@@ -12,10 +12,12 @@ import Mathlib.LinearAlgebra.Pi
 import TauCeti.Analysis.Complex.RiemannSurface.Meromorphic.Sum
 import TauCeti.Geometry.Manifold.ContMDiff.Sum
 
+set_option doc.verso true
+
 /-!
 # Divisor sheaves on a disjoint union
 
-For a divisor on `X ⊕ Y`, a section of the restricted divisor on `Y` extends by zero on `X`.
+For a divisor on $`X \oplus Y`, a section of the restricted divisor on $`Y` extends by zero on $`X`.
 Extension and restriction split the divisor presheaf along the right inclusion and commute
 with enlarging the divisor bound.
 -/
@@ -70,7 +72,7 @@ the restricted function and the pulled-back divisor. -/
     exact ⟨meromorphicAt_sum_inr_iff.mpr a, by rwa [← hd, meromorphicOrderAt_sum_inr],
       fun h ↦ contMDiffAt_sum_inr_iff.mpr (c (hd ▸ h)), fun h ↦ d (hd ▸ h)⟩
 
-/-! ### Extension by zero and restriction of sections -/
+/-! ## Extension by zero and restriction of sections -/
 
 private def extendInr (U : Opens (X ⊕ Y)) :
     divisorSections (WeilDivisor.pullback Sum.inr_injective D)
@@ -193,8 +195,8 @@ private theorem restrictApp_naturality {U V : (Opens (X ⊕ Y))ᵒᵖ} (h : U �
   exact (congrFun (divisorSheafSectionsEquiv_map D h.unop f) ⟨.inr y, hy⟩).trans
     (restrictApp_inr D U.unop f y (h.unop.le hy)).symm
 
-/-- The pushforward of the divisor presheaf on `Y` is a retract of the divisor presheaf
-on `X ⊕ Y`, by extension by zero and restriction. -/
+/-- The pushforward of the divisor presheaf on {lean}`Y` is a retract of the divisor presheaf
+on $`X \oplus Y`, by extension by zero and restriction. -/
 def divisorSheafInrRetract :
     Retract ((TopCat.Presheaf.pushforward (ModuleCat.{u} ℂ)
       (TopCat.binaryCofan (TopCat.of X) (TopCat.of Y)).inr).obj
@@ -239,7 +241,7 @@ theorem divisorSheafInrRetract_i_app_inr (U : Opens (X ⊕ Y))
       ⟨.inr y, hy⟩ = (divisorSheafSectionsEquiv _ _ f).val ⟨y, hy⟩ :=
   extendApp_inr D U f y hy
 
-/-- Restriction to the right summand evaluates the section at its image under `Sum.inr`. -/
+/-- Restriction to the right summand evaluates the section at its image under {name}`Sum.inr`. -/
 @[simp↓]
 theorem divisorSheafInrRetract_r_app (U : Opens (X ⊕ Y))
     (f : (divisorSheaf D).obj.obj (op U)) (y : Y) (hy : Sum.inr y ∈ U) :

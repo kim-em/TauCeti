@@ -16,8 +16,9 @@ set_option doc.verso true
 # Axis-parallel segments and rectangles in the complex plane
 
 This file collects elementary facts about Mathlib's closed rectangle
-{forward_lean}`Complex.Rectangle z w` ($`[[\operatorname{re}(z), \operatorname{re}(w)]] \times_{\mathbb{C}} [[\operatorname{im}(z), \operatorname{im}(w)]]`) and about horizontal and
-vertical segments, the edges of such rectangles.
+{forward_lean}`Complex.Rectangle z w`
+($`[[\operatorname{re}(z), \operatorname{re}(w)]] \times_{\mathbb{C}} [[\operatorname{im}(z), \operatorname{im}(w)]]`)
+and about horizontal and vertical segments, the edges of such rectangles.
 
 ## Main results
 

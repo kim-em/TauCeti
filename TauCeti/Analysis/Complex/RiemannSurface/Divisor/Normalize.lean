@@ -7,27 +7,31 @@ module
 
 public import TauCeti.Analysis.Complex.RiemannSurface.Divisor.Sheaf
 public import TauCeti.Analysis.Complex.RiemannSurface.SphereMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalized representatives of divisor sections
 
-A section of the divisor sheaf `𝒪_E` is represented by a function whose values are pinned at every
-point (`TauCeti.RiemannSurface.IsDivisorSectionAt`): it is holomorphic where `E x ≤ 0` and `0`
-where `E x > 0`. A meromorphic function `g` has no value at its poles, and its values at removable
-singularities are arbitrary. `TauCeti.RiemannSurface.toDivisorSection E g` fills the removable
-singularities of `g` and sets its values at the poles allowed by `E` to `0`.
+A section of the divisor sheaf $`\mathcal{O}_E` is represented by a function whose values are pinned
+at every point ({name}`TauCeti.RiemannSurface.IsDivisorSectionAt`): it is holomorphic where
+$`E x \le 0` and $`0` where $`E x > 0`. A meromorphic function $`g` has no value at its poles, and
+its values at removable singularities are arbitrary.
+{forward}`TauCeti.RiemannSurface.toDivisorSection` applied to $`E` and $`g` fills the removable
+singularities of $`g` and sets its values at the poles allowed by $`E` to $`0`.
 
-Off a closed discrete set it agrees with `g`
-(`TauCeti.RiemannSurface.toDivisorSection_eventuallyEq`), and if `g` is meromorphic at `x` with
-order at least `-E x`, it is a local section of `𝒪_E` at `x`
-(`TauCeti.RiemannSurface.isDivisorSectionAt_toDivisorSection`). This normalizes products by
-meromorphic functions in the local trivializations of divisor sheaves, and quotients of
-meromorphic `1`-forms in the identification of differential sheaves with divisor sheaves.
+Off a closed discrete set it agrees with $`g`
+({forward}`TauCeti.RiemannSurface.toDivisorSection_eventuallyEq`), and if $`g` is meromorphic at
+$`x` with order at least $`-E x`, it is a local section of $`\mathcal{O}_E` at $`x`
+({forward}`TauCeti.RiemannSurface.isDivisorSectionAt_toDivisorSection`). This normalizes products by
+meromorphic functions in the local trivializations of divisor sheaves, and quotients of meromorphic
+$`1`-forms in the identification of differential sheaves with divisor sheaves.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81,
-  Springer, 1981, §16 (the sheaves `𝒪_D`).
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81,
+  Springer, 1981, §16 (the sheaves $`\mathcal{O}_D`).
 -/
 
 public noncomputable section
@@ -44,27 +48,27 @@ universe u
 variable {X : Type u} [TopologicalSpace X] [ChartedSpace ℂ X]
   {E : WeilDivisor X} {g : X → ℂ} {x : X}
 
-/-- The function `g` normalized as a section of `𝒪_E`: removable singularities are filled, and
-the values at the poles allowed by `E` are `0`. -/
+/-- The function {lean}`g` normalized as a section of $`\mathcal{O}_E`: removable singularities are
+filled, and the values at the poles allowed by {lean}`E` are $`0`. -/
 def toDivisorSection (E : WeilDivisor X) (g : X → ℂ) : X → ℂ :=
   {y | E y ≤ 0}.indicator fun y ↦ affineChart (sphereMap g y)
 
 omit [ChartedSpace ℂ X] in
-/-- The value of `toDivisorSection E g` at `y` is the filled value of `g` if `E y ≤ 0`, and `0`
-otherwise. -/
+/-- The value of {lean}`toDivisorSection E g` at {lean}`y` is the filled value of {lean}`g` if
+{lean}`E y ≤ 0`, and $`0` otherwise. -/
 theorem toDivisorSection_apply (E : WeilDivisor X) (g : X → ℂ) (y : X) :
     toDivisorSection E g y = if E y ≤ 0 then affineChart (sphereMap g y) else 0 := by
   simp [toDivisorSection, Set.indicator]
 
 omit [ChartedSpace ℂ X] in
-/-- The value of `toDivisorSection E g` at `x` only depends on `g` on a punctured neighbourhood
-of `x`. -/
+/-- The value of {lean}`toDivisorSection E g` at {lean}`x` only depends on {lean}`g` on a punctured
+neighbourhood of {lean}`x`. -/
 theorem toDivisorSection_congr_nhdsNE {g' : X → ℂ} (h : g =ᶠ[𝓝[≠] x] g') :
     toDivisorSection E g x = toDivisorSection E g' x := by
   simp only [toDivisorSection_apply, sphereMap_congr_nhdsNE h]
 
-/-- Normalizing a function meromorphic at `x` does not change it on a punctured neighbourhood
-of `x`. -/
+/-- Normalizing a function meromorphic at {lean}`x` does not change it on a punctured neighbourhood
+of {lean}`x`. -/
 theorem toDivisorSection_eventuallyEq (E : WeilDivisor X) (hg : MeromorphicAt g x) :
     toDivisorSection E g =ᶠ[𝓝[≠] x] g := by
   have := ChartedSpace.t1Space ℂ X
@@ -72,8 +76,8 @@ theorem toDivisorSection_eventuallyEq (E : WeilDivisor X) (hg : MeromorphicAt g 
     with y hy heq
   simp [toDivisorSection, hy, heq]
 
-/-- A function meromorphic at `x` with order at least `-E x` becomes a local section of `𝒪_E` at
-`x` once normalized. -/
+/-- A function meromorphic at {lean}`x` with order at least {lean}`-E x` becomes a local section of
+$`\mathcal{O}_E` at {lean}`x` once normalized. -/
 theorem isDivisorSectionAt_toDivisorSection (hg : MeromorphicAt g x)
     (ho : ((-E x : ℤ) : WithTop ℤ) ≤ meromorphicOrderAt g x) :
     IsDivisorSectionAt E (toDivisorSection E g) x := by

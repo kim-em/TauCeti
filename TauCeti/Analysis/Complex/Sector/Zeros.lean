@@ -17,90 +17,107 @@ import TauCeti.Analysis.Complex.Conformal.Rouche
 import TauCeti.Analysis.Normed.Group.BallSphere
 import TauCeti.Data.Set.Card
 import TauCeti.Order.Northcott.Enumeration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polar-ordered enumeration of zeros in complex sectors
 
-Complex zeros in an open angular sector `z ≠ 0`, `θ₁ < arg z < θ₂` do not carry the linear order of
-`ℝ`, so enumerating them requires fixing a tie-breaking order on equal-modulus circles. Because
-`Complex.ext_norm_arg` recovers every complex number from its norm and principal argument in
-`(-π, π]`, the polar-lexicographic relation `Complex.polarLt` (`‖w‖ < ‖z‖`, or equal norms and
-`arg w < arg z`) is a strict total order on `ℂ` (`IsStrictTotalOrder ℂ Complex.polarLt`).
+Complex zeros in an open angular sector $`z \ne 0`, $`\theta_1 < \arg z < \theta_2` do not carry the
+linear order of $`\mathbb{R}`, so enumerating them requires fixing a tie-breaking order on
+equal-modulus circles. Because {name}`Complex.ext_norm_arg` recovers every complex number from its
+norm and principal argument in $`(-\pi, \pi]`, the polar-lexicographic relation
+{name}`Complex.polarLt` ($`\|w\| < \|z\|`, or equal norms and $`\arg w < \arg z`) is a strict total
+order on $`\mathbb{C}` ({lean}`IsStrictTotalOrder ℂ Complex.polarLt`).
 
-Whenever a function `f : ℂ → ℂ` has only finitely many sector zeros
-`TauCeti.sectorZeros θ₁ θ₂ f` in each closed disc `Metric.closedBall 0 R` — in particular whenever
-`f` is entire and not identically zero — every `polarLt`-initial segment of
-`sectorZeros θ₁ θ₂ f` is finite. This makes the 1-indexed epsilon selector
-`TauCeti.sectorZero θ₁ θ₂ f k` canonical:
+Whenever a function $`f : \mathbb{C} \to \mathbb{C}` has only finitely many sector zeros
+{forward_lean}`TauCeti.sectorZeros θ₁ θ₂ f` in each closed disc
+{forward_lean}`Metric.closedBall 0 R` — in particular whenever $`f` is entire and not identically
+zero — every {name (full := Complex.polarLt)}`polarLt`-initial segment of
+{forward_lean (ns := TauCeti)}`sectorZeros θ₁ θ₂ f` is finite. This makes the 1-indexed epsilon
+selector {forward_lean}`TauCeti.sectorZero θ₁ θ₂ f k` canonical:
 
-* under local norm-finiteness, every `z ∈ sectorZeros θ₁ θ₂ f` equals `sectorZero θ₁ θ₂ f k` at
-  rank `k = {w ∈ sectorZeros θ₁ θ₂ f | w.polarLt z}.ncard + 1`, with no hypothesis that the sector
-  contains infinitely many zeros (`TauCeti.exists_sectorZero_eq`);
-* under local norm-finiteness, for `1 ≤ k` with `(k : ℕ∞) ≤ (sectorZeros θ₁ θ₂ f).encard`,
-  `sectorZero θ₁ θ₂ f k` attains its defining predicate (`TauCeti.sectorZero_spec_of_le_encard`),
-  is strictly `Complex.polarLt`-monotone and bijective onto `sectorZeros θ₁ θ₂ f` on such
-  indices (`TauCeti.polarLt_sectorZero_of_lt_of_le_encard`, `TauCeti.injOn_sectorZero`,
-  `TauCeti.bijOn_sectorZero`), gives a unique index in that range for each sector zero
-  (`TauCeti.existsUnique_sectorZero_eq`), and has nondecreasing norms
-  (`TauCeti.norm_sectorZero_le_norm_sectorZero_of_le_encard`);
-* when `sectorZeros θ₁ θ₂ f` is additionally infinite, these properties hold for all `k ≥ 1`, every
-  sector zero appears at a unique positive index (`TauCeti.existsUnique_sectorZero_eq_of_infinite`),
-  and `‖sectorZero θ₁ θ₂ f k‖ → ∞` as `k → ∞` (`TauCeti.tendsto_norm_sectorZero_atTop`);
-* when Rouché or annular comparison discs `Metric.ball (c n) (r n)` in strictly separated annuli
-  `‖c n‖ + r n < ‖c (n + 1)‖ - r (n + 1)` isolate single zeros inside the open sector
-  `z ≠ 0 ∧ θ₁ < arg z < θ₂` and exhaust all sector zeros of norm at least
-  `R₀ ≤ ‖c 0‖ - r 0`, the enumeration lands inside those discs as zeros of `f` from index
-  `k₀ = {w ∈ sectorZeros θ₁ θ₂ f | ‖w‖ < R₀}.ncard + 1` onward and its norms are strictly
-  increasing for all `k ≥ k₀` (`TauCeti.sectorZero_mem_ball_of_annular_discs`,
-  `TauCeti.sectorZero_mem_ball_of_rouche`).
+* under local norm-finiteness, every {forward_lean (ns := TauCeti)}`z ∈ sectorZeros θ₁ θ₂ f` equals
+  {forward_lean (ns := TauCeti)}`sectorZero θ₁ θ₂ f k` at rank
+  {forward_lean (ns := TauCeti)}`k = {w ∈ sectorZeros θ₁ θ₂ f | w.polarLt z}.ncard + 1`, with no
+  hypothesis that the sector contains infinitely many zeros
+  ({forward}`TauCeti.exists_sectorZero_eq`);
+* under local norm-finiteness, for $`1 \le k` with
+  {forward_lean (ns := TauCeti)}`(k : ℕ∞) ≤ (sectorZeros θ₁ θ₂ f).encard`,
+  {forward_lean (ns := TauCeti)}`sectorZero θ₁ θ₂ f k` attains its defining predicate
+  ({forward}`TauCeti.sectorZero_spec_of_le_encard`), is strictly {name}`Complex.polarLt`-monotone
+  and bijective onto {forward_lean (ns := TauCeti)}`sectorZeros θ₁ θ₂ f` on such indices
+  ({forward}`TauCeti.polarLt_sectorZero_of_lt_of_le_encard`, {forward}`TauCeti.injOn_sectorZero`,
+  {forward}`TauCeti.bijOn_sectorZero`), gives a unique index in that range for each sector zero
+  ({forward}`TauCeti.existsUnique_sectorZero_eq`), and has nondecreasing norms
+  ({forward}`TauCeti.norm_sectorZero_le_norm_sectorZero_of_le_encard`);
+* when {forward_lean (ns := TauCeti)}`sectorZeros θ₁ θ₂ f` is additionally infinite, these
+  properties hold for all $`k \ge 1`, every sector zero appears at a unique positive index
+  ({forward}`TauCeti.existsUnique_sectorZero_eq_of_infinite`), and
+  $`\|\operatorname{sectorZero}(\theta_1, \theta_2, f, k)\| \to \infty` as $`k \to \infty`
+  ({forward}`TauCeti.tendsto_norm_sectorZero_atTop`);
+* when Rouché or annular comparison discs
+  {forward_lean}`Metric.ball ((c : ℕ → ℂ) n) ((r : ℕ → ℝ) n)` in strictly separated annuli
+  $`\|c n\| + r n < \|c (n + 1)\| - r (n + 1)` isolate single zeros inside the open sector
+  $`z \ne 0 \land \theta_1 < \arg z < \theta_2` and exhaust all sector zeros of norm at least
+  $`R_0 \le \|c 0\| - r 0`, the enumeration lands inside those discs as zeros of $`f` from index
+  {forward_lean (ns := TauCeti)}`k₀ = {w ∈ sectorZeros θ₁ θ₂ f | ‖w‖ < R₀}.ncard + 1` onward and its
+  norms are strictly increasing for all $`k \ge k_0`
+  ({forward}`TauCeti.sectorZero_mem_ball_of_annular_discs`,
+  {forward}`TauCeti.sectorZero_mem_ball_of_rouche`).
 
-The last section evaluates `sectorZero` explicitly on the ray comparison model
-`z ↦ cos (exp (-i θ) * z)` along any ray `-π ≤ θ₁ < θ < θ₂ ≤ π` whose open sector excludes the
-opposite ray (`θ - θ₁ ≤ π`, `θ₂ - θ ≤ π`) (`TauCeti.sectorZero_cos_cexp_neg_mul_I_mul`).
+The last section evaluates {forward (full := TauCeti.sectorZero)}`sectorZero` explicitly on the ray
+comparison model $`z \mapsto \cos(\exp(-i \theta) \cdot z)` along any ray
+$`-\pi \le \theta_1 < \theta < \theta_2 \le \pi` whose open sector excludes the opposite ray
+($`\theta - \theta_1 \le \pi`, $`\theta_2 - \theta \le \pi`)
+({forward}`TauCeti.sectorZero_cos_cexp_neg_mul_I_mul`).
 -/
 
 public section
 
 open Complex Metric Set Filter
 
-/-! ### Polar-ordered enumeration of zeros in an open sector -/
+/-! ## Polar-ordered enumeration of zeros in an open sector -/
 
 namespace TauCeti
 
-/-- The set of nonzero zeros of `f : ℂ → ℂ` in the open angular sector `θ₁ < arg z < θ₂`. -/
+/-- The set of nonzero zeros of $`f : \mathbb{C} \to \mathbb{C}` in the open angular sector
+$`\theta_1 < \arg z < \theta_2`. -/
 def sectorZeros (θ₁ θ₂ : ℝ) (f : ℂ → ℂ) : Set ℂ :=
   {z : ℂ | z ≠ 0 ∧ θ₁ < z.arg ∧ z.arg < θ₂ ∧ f z = 0}
 
-/-- Membership criterion for `TauCeti.sectorZeros`. -/
+/-- Membership criterion for {name}`TauCeti.sectorZeros`. -/
 @[simp]
 theorem mem_sectorZeros_iff {θ₁ θ₂ : ℝ} {f : ℂ → ℂ} {z : ℂ} :
     z ∈ sectorZeros θ₁ θ₂ f ↔ z ≠ 0 ∧ θ₁ < z.arg ∧ z.arg < θ₂ ∧ f z = 0 :=
   Iff.rfl
 
-/-- The `k`-th zero (`k ≥ 1`) of `f : ℂ → ℂ` in `sectorZeros θ₁ θ₂ f`, ordered by `Complex.polarLt`
-via `Classical.epsilon`. When `f` is locally norm-finite in the sector and `(k : ℕ∞)` is at most
-`(sectorZeros θ₁ θ₂ f).encard`, `sectorZero θ₁ θ₂ f k` attains this specification
-(`TauCeti.sectorZero_spec_of_le_encard`). At `k = 0`, it equals the value at `k = 1`
-(`TauCeti.sectorZero_zero`). -/
+/-- The {lean}`k`-th zero ($`k \ge 1`) of $`f : \mathbb{C} \to \mathbb{C}` in
+{lean}`sectorZeros θ₁ θ₂ f`, ordered by {name}`Complex.polarLt` via {name}`Classical.epsilon`. When
+{lean}`f` is locally norm-finite in the sector and {lean}`(k : ℕ∞)` is at most
+{lean}`(sectorZeros θ₁ θ₂ f).encard`, {lean}`sectorZero θ₁ θ₂ f k` attains this specification
+({forward}`TauCeti.sectorZero_spec_of_le_encard`). At $`k = 0`, it equals the value at $`k = 1`
+({forward}`TauCeti.sectorZero_zero`). -/
 noncomputable def sectorZero (θ₁ θ₂ : ℝ) (f : ℂ → ℂ) (k : ℕ) : ℂ :=
   Classical.epsilon fun z : ℂ =>
     z ∈ sectorZeros θ₁ θ₂ f ∧ {w ∈ sectorZeros θ₁ θ₂ f | w.polarLt z}.ncard = k - 1
 
-/-- Defining expression for `TauCeti.sectorZero`. -/
+/-- Defining expression for {name}`TauCeti.sectorZero`. -/
 theorem sectorZero_def (θ₁ θ₂ : ℝ) (f : ℂ → ℂ) (k : ℕ) :
     sectorZero θ₁ θ₂ f k =
       Classical.epsilon fun z : ℂ =>
         z ∈ sectorZeros θ₁ θ₂ f ∧ {w ∈ sectorZeros θ₁ θ₂ f | w.polarLt z}.ncard = k - 1 :=
   (rfl)
 
-/-- At index `0`, `TauCeti.sectorZero` coincides with its value at index `1`. -/
+/-- At index $`0`, {name}`TauCeti.sectorZero` coincides with its value at index $`1`. -/
 @[simp]
 theorem sectorZero_zero (θ₁ θ₂ : ℝ) (f : ℂ → ℂ) :
     sectorZero θ₁ θ₂ f 0 = sectorZero θ₁ θ₂ f 1 := by
   simp only [sectorZero_def, Nat.zero_sub, Nat.sub_self]
 
 /-- An entire function that is not identically zero has only finitely many sector zeros of norm at
-most `R` in any open sector `z ≠ 0`, `θ₁ < arg z < θ₂`. -/
+most {lean}`R` in any open sector $`z \ne 0`, $`\theta_1 < \arg z < \theta_2`. -/
 theorem finite_sectorZeros_of_differentiable {θ₁ θ₂ : ℝ} {f : ℂ → ℂ}
     (hf : Differentiable ℂ f) (hne : ∃ z₀ : ℂ, f z₀ ≠ 0) (R : ℝ) :
     {z ∈ sectorZeros θ₁ θ₂ f | ‖z‖ ≤ R}.Finite := by
@@ -114,15 +131,16 @@ section LocallyFinite
 
 variable {θ₁ θ₂ : ℝ} {f : ℂ → ℂ}
 
-/-- Every `Complex.polarLt`-initial segment of a locally norm-finite sector zero set is finite. -/
+/-- Every {name}`Complex.polarLt`-initial segment of a locally norm-finite sector zero set is
+finite. -/
 theorem finite_sectorZeroInit
     (hfin : ∀ R : ℝ, {z ∈ sectorZeros θ₁ θ₂ f | ‖z‖ ≤ R}.Finite)
     (z : ℂ) :
     {w ∈ sectorZeros θ₁ θ₂ f | w.polarLt z}.Finite :=
   (hfin ‖z‖).subset fun _ hw => ⟨hw.1, hw.2.norm_le⟩
 
-/-- Under local norm-finiteness, if `z ∈ sectorZeros θ₁ θ₂ f` has initial-segment cardinality
-`k - 1`, then `sectorZero θ₁ θ₂ f k = z`. -/
+/-- Under local norm-finiteness, if {lean}`z ∈ sectorZeros θ₁ θ₂ f` has initial-segment cardinality
+$`k - 1`, then {lean}`sectorZero θ₁ θ₂ f k = z`. -/
 theorem sectorZero_eq_of_ncard
     (hfin : ∀ R : ℝ, {z ∈ sectorZeros θ₁ θ₂ f | ‖z‖ ≤ R}.Finite)
     {z : ℂ} {k : ℕ} (hz : z ∈ sectorZeros θ₁ θ₂ f)
@@ -141,10 +159,10 @@ theorem sectorZero_eq_of_ncard
       simpa only [Complex.polarLt_iff_toLex_norm_arg] using finite_sectorZeroInit hfin a)
     hPe.1 hz hEq
 
-/-- **Completeness of `sectorZero` under local norm-finiteness.** When `f` has finitely many sector
-zeros in every closed ball, every `z ∈ sectorZeros θ₁ θ₂ f` appears in the sequence
-`sectorZero θ₁ θ₂ f k` at a positive index `k ≥ 1`, without assuming that `f` has infinitely many
-zeros in the sector. -/
+/-- *Completeness of {name}`sectorZero` under local norm-finiteness.* When {lean}`f` has finitely
+many sector zeros in every closed ball, every {lean}`z ∈ sectorZeros θ₁ θ₂ f` appears in the
+sequence {forward_lean}`sectorZero θ₁ θ₂ f k` at a positive index $`k \ge 1`, without assuming that
+{lean}`f` has infinitely many zeros in the sector. -/
 theorem exists_sectorZero_eq
     (hfin : ∀ R : ℝ, {z ∈ sectorZeros θ₁ θ₂ f | ‖z‖ ≤ R}.Finite)
     {z : ℂ} (hz : z ∈ sectorZeros θ₁ θ₂ f) :
@@ -153,8 +171,8 @@ theorem exists_sectorZero_eq
     Nat.le_add_left 1 _,
     sectorZero_eq_of_ncard hfin hz rfl⟩
 
-/-- When `1 ≤ k` and the sector zero set has extended cardinality at least `k`, some zero in the
-sector has initial-segment cardinality `k - 1`. -/
+/-- When $`1 \le k` and the sector zero set has extended cardinality at least {lean}`k`, some zero
+in the sector has initial-segment cardinality $`k - 1`. -/
 private theorem exists_mem_sectorZeros_ncard_eq
     (hfin : ∀ R : ℝ, {z ∈ sectorZeros θ₁ θ₂ f | ‖z‖ ≤ R}.Finite)
     {k : ℕ} (hk : 1 ≤ k)
@@ -168,8 +186,9 @@ private theorem exists_mem_sectorZeros_ncard_eq
         simpa only [Complex.polarLt_iff_toLex_norm_arg] using finite_sectorZeroInit hfin a)
       (lt_of_lt_of_le (by exact_mod_cast Nat.sub_lt hk Nat.zero_lt_one) hle)
 
-/-- Under local norm-finiteness, when `1 ≤ k` and `(k : ℕ∞) ≤ (sectorZeros θ₁ θ₂ f).encard`,
-the epsilon `sectorZero θ₁ θ₂ f k` attains its defining predicate. -/
+/-- Under local norm-finiteness, when $`1 \le k` and
+{lean}`(k : ℕ∞) ≤ (sectorZeros θ₁ θ₂ f).encard`, the epsilon {lean}`sectorZero θ₁ θ₂ f k` attains
+its defining predicate. -/
 theorem sectorZero_spec_of_le_encard
     (hfin : ∀ R : ℝ, {z ∈ sectorZeros θ₁ θ₂ f | ‖z‖ ≤ R}.Finite)
     {k : ℕ} (hk : 1 ≤ k)
@@ -178,8 +197,9 @@ theorem sectorZero_spec_of_le_encard
       {w ∈ sectorZeros θ₁ θ₂ f | w.polarLt (sectorZero θ₁ θ₂ f k)}.ncard = k - 1 :=
   Classical.epsilon_spec (exists_mem_sectorZeros_ncard_eq hfin hk hle)
 
-/-- Under local norm-finiteness, `sectorZero θ₁ θ₂ f` is strictly increasing with respect to
-`Complex.polarLt` for `1 ≤ j < k` whenever `(k : ℕ∞)` is at most the sector zero cardinality. -/
+/-- Under local norm-finiteness, {lean}`sectorZero θ₁ θ₂ f` is strictly increasing with respect to
+{name}`Complex.polarLt` for $`1 \le j < k` whenever {lean}`(k : ℕ∞)` is at most the sector zero
+cardinality. -/
 theorem polarLt_sectorZero_of_lt_of_le_encard
     (hfin : ∀ R : ℝ, {z ∈ sectorZeros θ₁ θ₂ f | ‖z‖ ≤ R}.Finite)
     {j k : ℕ} (hj : 1 ≤ j) (hjk : j < k)
@@ -199,8 +219,8 @@ theorem polarLt_sectorZero_of_lt_of_le_encard
     rw [Complex.toLex_norm_arg_injective heq, hspec_j.2] at hcard
     omega
 
-/-- Under local norm-finiteness, `sectorZero θ₁ θ₂ f` is injective on positive indices at most the
-extended cardinality of the sector zero set. -/
+/-- Under local norm-finiteness, {lean}`sectorZero θ₁ θ₂ f` is injective on positive indices at most
+the extended cardinality of the sector zero set. -/
 theorem injOn_sectorZero
     (hfin : ∀ R : ℝ, {z ∈ sectorZeros θ₁ θ₂ f | ‖z‖ ≤ R}.Finite) :
     Set.InjOn (sectorZero θ₁ θ₂ f)
@@ -211,8 +231,9 @@ theorem injOn_sectorZero
       (polarLt_sectorZero_of_lt_of_le_encard hfin hj.1 hjk hk.2)
   exact fun _ hj _ hk hEq => hmono.injOn hj hk (congrArg (fun z => toLex (‖z‖, z.arg)) hEq)
 
-/-- Under local norm-finiteness, `sectorZero θ₁ θ₂ f` restricts to a bijection from
-`{k : ℕ | 1 ≤ k ∧ (k : ℕ∞) ≤ (sectorZeros θ₁ θ₂ f).encard}` onto `sectorZeros θ₁ θ₂ f`. -/
+/-- Under local norm-finiteness, {lean}`sectorZero θ₁ θ₂ f` restricts to a bijection from
+{lean}`{k : ℕ | 1 ≤ k ∧ (k : ℕ∞) ≤ (sectorZeros θ₁ θ₂ f).encard}` onto {lean}`sectorZeros θ₁ θ₂ f`.
+-/
 theorem bijOn_sectorZero
     (hfin : ∀ R : ℝ, {z ∈ sectorZeros θ₁ θ₂ f | ‖z‖ ≤ R}.Finite) :
     Set.BijOn (sectorZero θ₁ θ₂ f)
@@ -236,8 +257,8 @@ theorem bijOn_sectorZero
           (Set.encard_insert_of_notMem hz_not).symm
     _ ≤ (sectorZeros θ₁ θ₂ f).encard := Set.encard_le_encard hsub
 
-/-- Under local norm-finiteness, every `z ∈ sectorZeros θ₁ θ₂ f` appears at a *unique* positive
-index `k` with `1 ≤ k` and `(k : ℕ∞) ≤ (sectorZeros θ₁ θ₂ f).encard`. -/
+/-- Under local norm-finiteness, every {lean}`z ∈ sectorZeros θ₁ θ₂ f` appears at a _unique_
+positive index $`k` with $`1 \le k` and {forward_lean}`(k : ℕ∞) ≤ (sectorZeros θ₁ θ₂ f).encard`. -/
 theorem existsUnique_sectorZero_eq
     (hfin : ∀ R : ℝ, {z ∈ sectorZeros θ₁ θ₂ f | ‖z‖ ≤ R}.Finite)
     {z : ℂ} (hz : z ∈ sectorZeros θ₁ θ₂ f) :
@@ -247,8 +268,8 @@ theorem existsUnique_sectorZero_eq
   exact ⟨k, ⟨hk.1, hk.2, hk_eq⟩, fun m ⟨hm₁, hm₂, hm_eq⟩ =>
     (bijOn_sectorZero hfin).injOn ⟨hm₁, hm₂⟩ hk (hm_eq.trans hk_eq.symm)⟩
 
-/-- Under local norm-finiteness, the norms `‖sectorZero θ₁ θ₂ f ·‖` are nondecreasing for
-`1 ≤ j ≤ k` whenever `(k : ℕ∞)` is at most the sector zero cardinality. -/
+/-- Under local norm-finiteness, the norms {lean}`(‖sectorZero θ₁ θ₂ f ·‖)` are nondecreasing for
+$`1 \le j \le k` whenever {lean}`(k : ℕ∞)` is at most the sector zero cardinality. -/
 theorem norm_sectorZero_le_norm_sectorZero_of_le_encard
     (hfin : ∀ R : ℝ, {z ∈ sectorZeros θ₁ θ₂ f | ‖z‖ ≤ R}.Finite)
     {j k : ℕ} (hj : 1 ≤ j) (hjk : j ≤ k)
@@ -260,8 +281,8 @@ theorem norm_sectorZero_le_norm_sectorZero_of_le_encard
 
 /-! ### Properties when the sector zero set is infinite -/
 
-/-- When `sectorZeros θ₁ θ₂ f` is infinite (and locally finite by norm), `sectorZero θ₁ θ₂ f k`
-attains its defining predicate for every `k ≥ 1`. -/
+/-- When {lean}`sectorZeros θ₁ θ₂ f` is infinite (and locally finite by norm),
+{lean}`sectorZero θ₁ θ₂ f k` attains its defining predicate for every $`k \ge 1`. -/
 theorem sectorZero_spec_of_infinite
     (hfin : ∀ R : ℝ, {z ∈ sectorZeros θ₁ θ₂ f | ‖z‖ ≤ R}.Finite)
     (hinf : (sectorZeros θ₁ θ₂ f).Infinite)
@@ -270,8 +291,8 @@ theorem sectorZero_spec_of_infinite
       {w ∈ sectorZeros θ₁ θ₂ f | w.polarLt (sectorZero θ₁ θ₂ f k)}.ncard = k - 1 :=
   sectorZero_spec_of_le_encard hfin hk (by simp [hinf.encard_eq])
 
-/-- Under local norm-finiteness and `Infinite`, `sectorZero θ₁ θ₂ f` is strictly increasing with
-respect to `Complex.polarLt` on `{k | 1 ≤ k}`. -/
+/-- Under local norm-finiteness and {name}`Infinite`, {lean}`sectorZero θ₁ θ₂ f` is strictly
+increasing with respect to {name}`Complex.polarLt` on {lean}`{k | 1 ≤ k}`. -/
 theorem polarLt_sectorZero_of_lt
     (hfin : ∀ R : ℝ, {z ∈ sectorZeros θ₁ θ₂ f | ‖z‖ ≤ R}.Finite)
     (hinf : (sectorZeros θ₁ θ₂ f).Infinite)
@@ -279,7 +300,8 @@ theorem polarLt_sectorZero_of_lt
     (sectorZero θ₁ θ₂ f j).polarLt (sectorZero θ₁ θ₂ f k) :=
   polarLt_sectorZero_of_lt_of_le_encard hfin hj hjk (by simp [hinf.encard_eq])
 
-/-- Under local norm-finiteness and `Infinite`, `sectorZero θ₁ θ₂ f` is injective on `Set.Ici 1`. -/
+/-- Under local norm-finiteness and {name}`Infinite`, {lean}`sectorZero θ₁ θ₂ f` is injective on
+{lean}`Set.Ici 1`. -/
 theorem injOn_sectorZero_Ici
     (hfin : ∀ R : ℝ, {z ∈ sectorZeros θ₁ θ₂ f | ‖z‖ ≤ R}.Finite)
     (hinf : (sectorZeros θ₁ θ₂ f).Infinite) :
@@ -287,8 +309,8 @@ theorem injOn_sectorZero_Ici
   refine (injOn_sectorZero hfin).mono fun k hk => ?_
   exact ⟨hk, by simp [hinf.encard_eq]⟩
 
-/-- Under local norm-finiteness and `Infinite`, every `z ∈ sectorZeros θ₁ θ₂ f` appears at a
-*unique* positive index `k ≥ 1`. -/
+/-- Under local norm-finiteness and {name}`Infinite`, every {lean}`z ∈ sectorZeros θ₁ θ₂ f` appears
+at a _unique_ positive index $`k \ge 1`. -/
 theorem existsUnique_sectorZero_eq_of_infinite
     (hfin : ∀ R : ℝ, {z ∈ sectorZeros θ₁ θ₂ f | ‖z‖ ≤ R}.Finite)
     (hinf : (sectorZeros θ₁ θ₂ f).Infinite)
@@ -296,8 +318,8 @@ theorem existsUnique_sectorZero_eq_of_infinite
     ∃! k : ℕ, 1 ≤ k ∧ sectorZero θ₁ θ₂ f k = z := by
   simpa [hinf.encard_eq] using existsUnique_sectorZero_eq hfin hz
 
-/-- Under local norm-finiteness and `Infinite`, the norms `‖sectorZero θ₁ θ₂ f k‖` are
-nondecreasing for `k ≥ 1`. -/
+/-- Under local norm-finiteness and {name}`Infinite`, the norms {lean}`‖sectorZero θ₁ θ₂ f k‖` are
+nondecreasing for $`k \ge 1`. -/
 theorem norm_sectorZero_le_norm_sectorZero
     (hfin : ∀ R : ℝ, {z ∈ sectorZeros θ₁ θ₂ f | ‖z‖ ≤ R}.Finite)
     (hinf : (sectorZeros θ₁ θ₂ f).Infinite)
@@ -305,7 +327,8 @@ theorem norm_sectorZero_le_norm_sectorZero
     ‖sectorZero θ₁ θ₂ f j‖ ≤ ‖sectorZero θ₁ θ₂ f k‖ :=
   norm_sectorZero_le_norm_sectorZero_of_le_encard hfin hj hjk (by simp [hinf.encard_eq])
 
-/-- Under local norm-finiteness and `Infinite`, `‖sectorZero θ₁ θ₂ f k‖ → ∞` as `k → ∞`. -/
+/-- Under local norm-finiteness and {name}`Infinite`,
+$`\|\operatorname{sectorZero}(\theta_1, \theta_2, f, k)\| \to \infty` as $`k \to \infty`. -/
 theorem tendsto_norm_sectorZero_atTop
     (hfin : ∀ R : ℝ, {z ∈ sectorZeros θ₁ θ₂ f | ‖z‖ ≤ R}.Finite)
     (hinf : (sectorZeros θ₁ θ₂ f).Infinite) :
@@ -339,8 +362,9 @@ private theorem sectorZero_add_eq_of_tail
   simp_rw [← Complex.polarLt_iff_toLex_norm_arg] at hcard
   exact sectorZero_eq_of_ncard hfin (hzS n) (by omega)
 
-/-- A sequence of annularly separated discs inside the open sector `z ≠ 0`, `θ₁ < arg z < θ₂`, each
-containing a zero of `f`, forces `sectorZeros θ₁ θ₂ f` to be infinite. -/
+/-- A sequence of annularly separated discs inside the open sector $`z \ne 0`,
+$`\theta_1 < \arg z < \theta_2`, each containing a zero of {lean}`f`, forces
+{lean}`sectorZeros θ₁ θ₂ f` to be infinite. -/
 theorem infinite_sectorZeros_of_annular_discs {c : ℕ → ℂ} {r : ℕ → ℝ}
     (hsub : ∀ n, ∀ z ∈ ball (c n) (r n), z ≠ 0 ∧ θ₁ < z.arg ∧ z.arg < θ₂)
     (hsep : ∀ n, ‖c n‖ + r n < ‖c (n + 1)‖ - r (n + 1))
@@ -354,12 +378,13 @@ theorem infinite_sectorZeros_of_annular_discs {c : ℕ → ℂ} {r : ℕ → ℝ
     exact ⟨(hsub n _ (hz_ball n)).1, (hsub n _ (hz_ball n)).2.1, (hsub n _ (hz_ball n)).2.2,
       hz_zero n⟩
 
-/-- **Annular disc localization of `sectorZero`.** Under local norm-finiteness, suppose
-`ball (c n) (r n)` lies in the open sector `z ≠ 0`, `θ₁ < arg z < θ₂`, satisfies
-`‖c n‖ + r n < ‖c (n + 1)‖ - r (n + 1)`, contains a unique zero of `f`, and that every zero in
-`sectorZeros θ₁ θ₂ f` of norm at least `R₀` (`R₀ ≤ ‖c 0‖ - r 0`) belongs to one of these discs.
-Setting `k₀ = {w ∈ sectorZeros θ₁ θ₂ f | ‖w‖ < R₀}.ncard + 1`, the `(k₀ + n)`-th sector zero lies
-in `ball (c n) (r n)` and satisfies `f (...) = 0` for every `n : ℕ`. -/
+/-- *Annular disc localization of {name}`sectorZero`.* Under local norm-finiteness, suppose
+{lean}`ball (c n) (r n)` lies in the open sector $`z \ne 0`, $`\theta_1 < \arg z < \theta_2`,
+satisfies {lean}`‖c n‖ + r n < ‖c (n + 1)‖ - r (n + 1)`, contains a unique zero of {lean}`f`, and
+that every zero in {lean}`sectorZeros θ₁ θ₂ f` of norm at least {lean}`R₀`
+({lean}`R₀ ≤ ‖c 0‖ - r 0`) belongs to one of these discs. Setting
+{forward_lean}`k₀ = {w ∈ sectorZeros θ₁ θ₂ f | ‖w‖ < R₀}.ncard + 1`, the $`(k_0 + n)`-th sector zero
+lies in {lean}`ball (c n) (r n)` and satisfies $`f(\ldots) = 0` for every $`n : \mathbb{N}`. -/
 theorem sectorZero_mem_ball_of_annular_discs {c : ℕ → ℂ} {r : ℕ → ℝ} {R₀ : ℝ}
     (hfin : ∀ R : ℝ, {z ∈ sectorZeros θ₁ θ₂ f | ‖z‖ ≤ R}.Finite)
     (hsub : ∀ n, ∀ z ∈ ball (c n) (r n), z ≠ 0 ∧ θ₁ < z.arg ∧ z.arg < θ₂)
@@ -393,8 +418,8 @@ theorem sectorZero_mem_ball_of_annular_discs {c : ℕ → ℂ} {r : ℕ → ℝ}
       ⟨m, (hz_spec m).2 w ⟨hwm, (mem_sectorZeros_iff.mp hwS).2.2.2⟩⟩) n
   exact hEq.symm ▸ (hz_spec n).1
 
-/-- Under the hypotheses of `TauCeti.sectorZero_mem_ball_of_annular_discs`, the norms
-`‖sectorZero θ₁ θ₂ f k‖` are **strictly** increasing from `k₀` onward. -/
+/-- Under the hypotheses of {name}`TauCeti.sectorZero_mem_ball_of_annular_discs`, the norms
+{lean}`‖sectorZero θ₁ θ₂ f k‖` are *strictly* increasing from $`k_0` onward. -/
 theorem norm_sectorZero_lt_succ_of_annular_discs {c : ℕ → ℂ} {r : ℕ → ℝ} {R₀ : ℝ}
     (hfin : ∀ R : ℝ, {z ∈ sectorZeros θ₁ θ₂ f | ‖z‖ ≤ R}.Finite)
     (hsub : ∀ n, ∀ z ∈ ball (c n) (r n), z ≠ 0 ∧ θ₁ < z.arg ∧ z.arg < θ₂)
@@ -412,15 +437,17 @@ theorem norm_sectorZero_lt_succ_of_annular_discs {c : ℕ → ℂ} {r : ℕ → 
   rw [hk_eq, Nat.add_assoc k₀ n 1]
   exact hstrict (Nat.lt_succ_self n)
 
-/-- **Rouché annular localization of `sectorZero`.** Under local norm-finiteness, let `g` be a
-comparison function having a unique zero in each disc `ball (c n) (r n)` with nonvanishing
-derivative there, and let `f` satisfy the symmetric Rouché bound `‖f z - g z‖ < ‖f z‖ + ‖g z‖` on
-each circle `sphere (c n) (r n)`. If the discs lie in the open sector `z ≠ 0`, `θ₁ < arg z < θ₂`,
-sit in strictly separated annuli, and cover all zeros in `sectorZeros θ₁ θ₂ f` of norm at least
-`R₀ ≤ ‖c 0‖ - r 0`, then from index `k₀ = {w ∈ sectorZeros θ₁ θ₂ f | ‖w‖ < R₀}.ncard + 1`
-onward, `sectorZero θ₁ θ₂ f (k₀ + n)` lies in `ball (c n) (r n)`, satisfies `f (...) = 0` and
-`deriv f (...) ≠ 0`, and `‖sectorZero θ₁ θ₂ f k‖ < ‖sectorZero θ₁ θ₂ f (k + 1)‖` for all
-`k ≥ k₀`. -/
+/-- *Rouché annular localization of {name}`sectorZero`.* Under local norm-finiteness, let {lean}`g`
+be a comparison function having a unique zero in each disc $`\operatorname{ball}(c(n), r(n))` with
+nonvanishing derivative there, and let {lean}`f` satisfy the symmetric Rouché bound
+$`\|f z - g z\| < \|f z\| + \|g z\|` on each circle $`\operatorname{sphere}(c(n), r(n))`. If the
+discs lie in the open sector $`z \ne 0`, $`\theta_1 < \arg z < \theta_2`, sit in strictly separated
+annuli, and cover all zeros in {lean}`sectorZeros θ₁ θ₂ f` of norm at least
+{lean}`R₀ ≤ ‖c 0‖ - r 0`, then from index
+{forward_lean}`k₀ = {w ∈ sectorZeros θ₁ θ₂ f | ‖w‖ < R₀}.ncard + 1` onward,
+{forward_lean}`sectorZero θ₁ θ₂ f (k₀ + n)` lies in $`\operatorname{ball}(c(n), r(n))`, satisfies
+$`f(\ldots) = 0` and $`\operatorname{deriv}(f)(\ldots) \ne 0`, and
+{forward_lean}`‖sectorZero θ₁ θ₂ f k‖ < ‖sectorZero θ₁ θ₂ f (k + 1)‖` for all $`k \ge k_0`. -/
 theorem sectorZero_mem_ball_of_rouche {g : ℂ → ℂ} {c : ℕ → ℂ} {r : ℕ → ℝ} {R₀ : ℝ}
     (hfin : ∀ R : ℝ, {z ∈ sectorZeros θ₁ θ₂ f | ‖z‖ ≤ R}.Finite)
     (hf_an : ∀ n, AnalyticOnNhd ℂ f (closedBall (c n) (r n)))
@@ -456,7 +483,8 @@ end LocallyFinite
 
 section RotatedCosine
 
-/-- The `n`-th positive-ray zero `((n + 1/2) π) exp(i θ)` of `z ↦ cos (exp (-i θ) * z)`. -/
+/-- The {lean}`n`-th positive-ray zero $`((n + 1/2) \pi) \exp(i \theta)` of
+$`z \mapsto \cos(\exp(-i \theta) \cdot z)`. -/
 private noncomputable def rotatedCosZero (θ : ℝ) (n : ℕ) : ℂ :=
   circleMap 0 (((n : ℝ) + 1 / 2) * Real.pi) θ
 
@@ -473,9 +501,10 @@ private theorem arg_rotatedCosZero {θ : ℝ} (hθ₀ : -Real.pi < θ) (hθ₁ :
   rw [rotatedCosZero, circleMap_zero, Complex.arg_ofReal_mul hpos, Complex.arg_exp_mul_I]
   exact toIocMod_eq_self Real.two_pi_pos |>.mpr ⟨by linarith, by linarith⟩
 
-/-- Classification of the sector zeros of `z ↦ cos (exp (-i θ) * z)` when
-`-π ≤ θ₁ < θ < θ₂ ≤ π` with `θ - θ₁ ≤ π` and `θ₂ - θ ≤ π`: they are precisely
-`rotatedCosZero θ n` for `n : ℕ`. -/
+/-- Classification of the sector zeros of $`z \mapsto \cos(\exp(-i \theta) \cdot z)` when
+$`-\pi \le \theta_1 < \theta < \theta_2 \le \pi` with $`\theta - \theta_1 \le \pi` and
+$`\theta_2 - \theta \le \pi`: they are precisely $`\operatorname{rotatedCosZero}(\theta, n)` for
+$`n : \mathbb{N}`. -/
 private theorem mem_sectorZeros_cos_iff {θ₁ θ₂ θ : ℝ}
     (hθ₁ : -Real.pi ≤ θ₁) (h₁ : θ₁ < θ) (h₂ : θ < θ₂) (hθ₂ : θ₂ ≤ Real.pi)
     (hlo : θ - θ₁ ≤ Real.pi) (hhi : θ₂ - θ ≤ Real.pi) {z : ℂ} :
@@ -527,10 +556,11 @@ private theorem mem_sectorZeros_cos_iff {θ₁ θ₂ θ : ℝ}
     simp
     ring
 
-/-- **Explicit sector-zero enumeration for a rotated cosine.** For `-π ≤ θ₁ < θ < θ₂ ≤ π` with
-`θ - θ₁ ≤ π` and `θ₂ - θ ≤ π`, and for every `k ≥ 1`, the `k`-th zero of
-`z ↦ cos (exp (-i θ) * z)` in the open sector `z ≠ 0`, `θ₁ < arg z < θ₂` is
-`((k - 1 / 2) * π) * exp (i θ)`. -/
+/-- *Explicit sector-zero enumeration for a rotated cosine.* For
+$`-\pi \le \theta_1 < \theta < \theta_2 \le \pi` with $`\theta - \theta_1 \le \pi` and
+$`\theta_2 - \theta \le \pi`, and for every $`k \ge 1`, the {lean}`k`-th zero of
+$`z \mapsto \cos(\exp(-i \theta) \cdot z)` in the open sector $`z \ne 0`,
+$`\theta_1 < \arg z < \theta_2` is $`((k - 1 / 2) \cdot \pi) \cdot \exp(i(\theta))`. -/
 theorem sectorZero_cos_cexp_neg_mul_I_mul {θ₁ θ₂ θ : ℝ}
     (hθ₁ : -Real.pi ≤ θ₁) (h₁ : θ₁ < θ) (h₂ : θ < θ₂) (hθ₂ : θ₂ ≤ Real.pi)
     (hlo : θ - θ₁ ≤ Real.pi) (hhi : θ₂ - θ ≤ Real.pi)

@@ -8,26 +8,32 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.RingTheory.RootsOfUnity.Complex
 import TauCeti.RingTheory.RootsOfUnity.Orthogonality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The solutions of `z ^ n = (−1) ^ c`
+# The solutions of $`z^n = (-1)^c`
 
-For `n ≠ 0` and `c ∈ {0, 1}` the `n` complex solutions of `z ^ n = (−1) ^ c` are the twisted
-roots `e^{πic/n} ζ^j`, `j ∈ [0, n)`, for the primitive root `ζ = e^{2πi/n}`: the twist factor
-`e^{πic/n}` is one solution, and multiplying it by the `n`-th roots of unity gives all of them.
-For `c = 0` these are the `n`-th roots of unity, and for `c = 1` the `n`-th roots of `−1`.
+For $`n \ne 0` and $`c \in \{0, 1\}` the $`n` complex solutions of $`z^n = (-1)^c` are the twisted
+roots $`e^{\pi i c/n} \zeta^j`, $`j \in [0, n)`, for the primitive root $`\zeta = e^{2\pi i/n}`: the
+twist factor $`e^{\pi i c/n}` is one solution, and multiplying it by the $`n`-th roots of unity
+gives all of them. For $`c = 0` these are the $`n`-th roots of unity, and for $`c = 1` the $`n`-th
+roots of $`-1`.
 
 ## Main definitions
 
-* `TauCeti.twistedRoot n c j`: the `j`-th solution `e^{πi(c + 2j)/n}` of `z^n = (−1)^c`.
+* {forward_lean}`TauCeti.twistedRoot n c j`: the $`j`-th solution $`e^{\pi i(c + 2j)/n}` of
+  $`z^n = (-1)^c`.
 
 ## Main statements
 
-* `TauCeti.exp_pi_mul_I_mul_div_pow`: `e^{πic/n}` solves `z^n = (−1)^c`.
-* `TauCeti.twistedRoot_pow`, `TauCeti.twistedRoot_injective`, `TauCeti.range_twistedRoot`: the
-  `twistedRoot n c j` are the `n` distinct solutions of `z^n = (−1)^c`.
-* `TauCeti.sum_twistedRoot_pow_mul_inv_pow`: the twisted characters are orthogonal,
-  `∑_j z(j)^u z(j)^{−v} = n [u = v]` for `u, v ∈ [0, n)`.
+* {forward}`TauCeti.exp_pi_mul_I_mul_div_pow`: $`e^{\pi i c/n}` solves $`z^n = (-1)^c`.
+* {forward}`TauCeti.twistedRoot_pow`, {forward}`TauCeti.twistedRoot_injective`,
+  {forward}`TauCeti.range_twistedRoot`: the {forward_lean (ns := TauCeti)}`twistedRoot n c j` are
+  the $`n` distinct solutions of $`z^n = (-1)^c`.
+* {forward}`TauCeti.sum_twistedRoot_pow_mul_inv_pow`: the twisted characters are orthogonal,
+  $`\sum_j z(j)^u z(j)^{-v} = n [u = v]` for $`u, v \in [0, n)`.
 -/
 
 public section
@@ -36,13 +42,14 @@ open Complex Real
 
 namespace TauCeti
 
-/-- The twist factor `e^{πic/n}` solves `z^n = (−1)^c`. -/
+/-- The twist factor $`e^{\pi i c/n}` solves $`z^n = (-1)^c`. -/
 theorem exp_pi_mul_I_mul_div_pow (c : ℕ) {n : ℕ} (hn : n ≠ 0) :
     exp (π * I * c / n) ^ n = (-1) ^ c := by
   rw [← Complex.exp_natCast_mul, mul_div_cancel₀ _ (Nat.cast_ne_zero.2 hn), mul_comm,
     Complex.exp_natCast_mul, exp_pi_mul_I]
 
-/-- The `j`-th solution `e^{πic/n} ζ^j`, `ζ = e^{2πi/n}`, of `z^n = (−1)^c`. -/
+/-- The {lean}`j`-th solution $`e^{\pi i c/n} \zeta^j`, $`\zeta = e^{2\pi i/n}`, of $`z^n = (-1)^c`.
+-/
 noncomputable def twistedRoot (n : ℕ) (c : Fin 2) (j : Fin n) : ℂ :=
   exp (π * I * (c : ℕ) / n) * exp (2 * π * I / n) ^ (j : ℕ)
 
@@ -50,7 +57,7 @@ theorem twistedRoot_def (n : ℕ) (c : Fin 2) (j : Fin n) :
     twistedRoot n c j = exp (π * I * (c : ℕ) / n) * exp (2 * π * I / n) ^ (j : ℕ) :=
   (rfl)
 
-/-- **`twistedRoot n c j` solves `z^n = (−1)^c`.** -/
+/-- *{lean}`twistedRoot n c j` solves $`z^n = (-1)^c`.* -/
 @[simp]
 theorem twistedRoot_pow {n : ℕ} (c : Fin 2) (j : Fin n) :
     twistedRoot n c j ^ n = (-1) ^ (c : ℕ) := by
@@ -63,17 +70,17 @@ theorem twistedRoot_pow {n : ℕ} (c : Fin 2) (j : Fin n) :
 theorem twistedRoot_ne_zero (n : ℕ) (c : Fin 2) (j : Fin n) : twistedRoot n c j ≠ 0 :=
   mul_ne_zero (exp_ne_zero _) (pow_ne_zero _ (exp_ne_zero _))
 
-/-- The twisted root of `z^1 = (−1)^c` is `(−1)^c`. -/
+/-- The twisted root of $`z^1 = (-1)^c` is $`(-1)^c`. -/
 theorem twistedRoot_one_left (c : Fin 2) (j : Fin 1) : twistedRoot 1 c j = (-1) ^ (c : ℕ) := by
   rw [← pow_one (twistedRoot 1 c j), twistedRoot_pow]
 
-/-- Without twist, `twistedRoot n 0 j = ζ^j` is the `j`-th power of the primitive root
-`ζ = e^{2πi/n}`. -/
+/-- Without twist, $`\operatorname{twistedRoot}(n, 0, j) = \zeta^j` is the {lean}`j`-th power of the
+primitive root $`\zeta = e^{2\pi i/n}`. -/
 theorem twistedRoot_zero_middle (n : ℕ) (j : Fin n) :
     twistedRoot n 0 j = exp (2 * π * I / n) ^ (j : ℕ) := by
   simp [twistedRoot_def]
 
-/-- **The `n` twisted roots are distinct.** -/
+/-- *The {lean}`n` twisted roots are distinct.* -/
 theorem twistedRoot_injective {n : ℕ} (c : Fin 2) :
     Function.Injective (twistedRoot n c) := by
   intro i j h
@@ -81,7 +88,7 @@ theorem twistedRoot_injective {n : ℕ} (c : Fin 2) :
   exact Fin.ext ((isPrimitiveRoot_exp n i.pos.ne').pow_inj i.isLt j.isLt
     (mul_left_cancel₀ (exp_ne_zero _) h))
 
-/-- **The twisted roots are all the solutions of `z^n = (−1)^c`.** -/
+/-- *The twisted roots are all the solutions of $`z^n = (-1)^c`.* -/
 theorem range_twistedRoot {n : ℕ} [NeZero n] (c : Fin 2) :
     Set.range (twistedRoot n c) = {z | z ^ n = (-1) ^ (c : ℕ)} := by
   refine Set.Subset.antisymm (Set.range_subset_iff.2 (twistedRoot_pow c)) fun z hz => ?_
@@ -91,8 +98,8 @@ theorem range_twistedRoot {n : ℕ} [NeZero n] (c : Fin 2) :
     (by rw [div_pow, Set.mem_ofPred.1 hz, hr, div_self (pow_ne_zero _ (by norm_num))])
   exact ⟨⟨i, hi⟩, by rw [twistedRoot_def, h, mul_div_cancel₀ _ (Complex.exp_ne_zero _)]⟩
 
-/-- **The twisted characters are orthogonal.** For `u, v ∈ [0, n)`, the sum over the `n` twisted
-roots `z^n = (−1)^c` of `z^u z^{−v}` is `n` if `u = v` and `0` otherwise. -/
+/-- *The twisted characters are orthogonal.* For $`u, v \in [0, n)`, the sum over the {lean}`n`
+twisted roots $`z^n = (-1)^c` of $`z^u z^{-v}` is {lean}`n` if $`u = v` and $`0` otherwise. -/
 theorem sum_twistedRoot_pow_mul_inv_pow {n : ℕ} (c : Fin 2) (u v : Fin n) :
     ∑ j : Fin n, twistedRoot n c j ^ (u : ℕ) * (twistedRoot n c j ^ (v : ℕ))⁻¹ =
       if u = v then (n : ℂ) else 0 := by

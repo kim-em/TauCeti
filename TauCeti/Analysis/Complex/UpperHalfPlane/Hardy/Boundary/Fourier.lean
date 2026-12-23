@@ -8,19 +8,21 @@ public import TauCeti.Analysis.Complex.UpperHalfPlane.Hardy.Boundary.Basic
 public import TauCeti.Analysis.Fourier.L2Multiplier.Basic
 import TauCeti.Analysis.Complex.UpperHalfPlane.Poisson.Fourier
 
+set_option doc.verso true
+
 /-!
 # Fourier representation of upper half-plane Hardy slices
 
 For a Hardy function with a measurable quadratic boundary trace, each positive-height slice is
 the convolution of the trace with the Poisson kernel at that height. So its Fourier transform is
 the Fourier transform of the trace multiplied by the Fourier transform of the kernel, the
-exponential `exp (-2π y |ξ|)`.
+exponential $`\exp (-2\pi y |\xi|)`.
 
 ## References
 
-* L. Mauth, *On pointwise convergence of the non-linear Fourier transform*, arXiv:2210.12286
+* L. Mauth, _On pointwise convergence of the non-linear Fourier transform_, arXiv:2210.12286
   (2022), Lemma 1.
-* J. B. Garnett, *Bounded Analytic Functions*, revised first edition, Springer (2007), Chapter II.
+* J. B. Garnett, _Bounded Analytic Functions_, revised first edition, Springer (2007), Chapter II.
 -/
 
 public section
@@ -31,7 +33,7 @@ open scoped ENNReal NNReal FourierTransform Topology
 namespace TauCeti
 
 /-- The Fourier transform of each positive Hardy slice is the boundary transform times
-the Poisson exponential multiplier. Both Fourier transforms here are the `L²` transform. -/
+the Poisson exponential multiplier. Both Fourier transforms here are the $`L^2` transform. -/
 theorem MemUpperHalfPlaneHardy.coeFn_fourier_slice_of_ae_tendsto
     {F : ℂ → ℂ} {f : ℝ → ℂ} (hF : MemUpperHalfPlaneHardy 2 F) (hf : MemLp f 2 volume)
     (hlim : ∀ᵐ x : ℝ, Tendsto (fun y : ℝ ↦ F (x + y * I)) (𝓝[>] 0) (𝓝 (f x)))

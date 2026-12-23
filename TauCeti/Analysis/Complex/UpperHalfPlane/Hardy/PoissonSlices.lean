@@ -12,6 +12,8 @@ import TauCeti.Analysis.Complex.UpperHalfPlane.Poisson.Contraction
 import TauCeti.Analysis.Complex.UpperHalfPlane.Topology
 import Mathlib.Topology.Order.Monotone
 
+set_option doc.verso true
+
 /-!
 # Poisson representation of Hardy slices
 
@@ -67,7 +69,7 @@ theorem MemUpperHalfPlaneHardy.eq_upperHalfPlanePoissonIntegralFun_slice
     (hd.mono hsub) hnorm hz
   rwa [hbd] at hG
 
-/-- For a half-plane Hardy function, horizontal `L^p` norms are nonincreasing in
+/-- For a half-plane Hardy function, horizontal $`L^p` norms are nonincreasing in
 the positive height. -/
 theorem MemUpperHalfPlaneHardy.antitoneOn_eLpNorm_slice
     (hF : MemUpperHalfPlaneHardy (ENNReal.ofReal p) F) (hp : 1 ≤ p) :

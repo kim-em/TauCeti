@@ -6,15 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Complex.UpperHalfPlane.DirichletDomain.UnboundedFaces
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite face covers of hyperbolic Dirichlet domains
 
-A finite closed-half-plane description of a Dirichlet domain gives a finite cover of its
-boundary by equality faces (`frontier_dirichletDomain_eq_biUnion_dirichletFace_of_eq_iInter`).
-By `exists_dirichletFace_eq_extGeodesicSegment` from the unbounded-face classification, every
-nonempty face in this cover is a single extended geodesic segment: a bounded segment, a ray with
-one ideal endpoint, or a complete geodesic with two ideal endpoints.
+A finite closed-half-plane description of a Dirichlet domain gives a finite cover of its boundary by
+equality faces
+({forward (full := TauCeti.UpperHalfPlane.frontier_dirichletDomain_eq_biUnion_dirichletFace_of_eq_iInter)}`frontier_dirichletDomain_eq_biUnion_dirichletFace_of_eq_iInter`).
+By
+{name (full := TauCeti.UpperHalfPlane.exists_dirichletFace_eq_extGeodesicSegment)}`exists_dirichletFace_eq_extGeodesicSegment`
+from the unbounded-face classification, every nonempty face in this cover is a single extended
+geodesic segment: a bounded segment, a ray with one ideal endpoint, or a complete geodesic with two
+ideal endpoints.
 
 Together these results turn finite distance constraints into the finite geodesic boundary data
 needed to enumerate the sides and vertices of a Dirichlet polygon. Redundant constraints are
@@ -22,8 +28,8 @@ allowed: a selected face may be empty or may consist of a single point.
 
 ## References
 
-* Alan Beardon, *The Geometry of Discrete Groups*, §9.4.
-* Svetlana Katok, *Fuchsian Groups*, §3.2.
+* Alan Beardon, _The Geometry of Discrete Groups_, §9.4.
+* Svetlana Katok, _Fuchsian Groups_, §3.2.
 -/
 
 public section

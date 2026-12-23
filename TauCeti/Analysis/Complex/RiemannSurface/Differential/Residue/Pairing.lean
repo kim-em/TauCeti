@@ -12,46 +12,54 @@ public import TauCeti.Analysis.Complex.RiemannSurface.Divisor.PrincipalParts
 public import TauCeti.Analysis.Meromorphic.ResiduePairing
 import TauCeti.Analysis.Meromorphic.PointTwist
 import TauCeti.Analysis.Complex.RiemannSurface.Differential.Residue.Theorem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The residue pairing of principal parts with differentials
 
-Let `X` be a Riemann surface and `D` a divisor on `X`. A Mittag-Leffler distribution
-`μ = (μ_x)` relative to `D` (`TauCeti.RiemannSurface.PrincipalParts D`) pairs with a global
-section `ω` of `Ω_{-D}`, a meromorphic `1`-form with `div ω ≥ D`, by
-`⟨μ, ω⟩ = ∑_x Res_x(φ_x ω)`, where `φ_x` is any meromorphic germ representing `μ_x`
-(`TauCeti.RiemannSurface.PrincipalParts.residuePairing`). This does not depend on the
-representatives: changing `φ_x` by a germ of order at least `-D x` changes `φ_x ω` by a germ
-of order at least `0`, which has residue `0`
-(`TauCeti.meromorphicGerms.residue_mul_eq_zero_of_mem_orderGE`).
+Let $`X` be a Riemann surface and $`D` a divisor on $`X`. A Mittag-Leffler distribution
+$`\mu = (\mu_x)` relative to $`D` ({name}`TauCeti.RiemannSurface.PrincipalParts` $`D`) pairs with a
+global section $`\omega` of $`\Omega_{-D}`, a meromorphic $`1`-form with
+$`\operatorname{div}(\omega) \ge D`, by
+$`\langle\mu, \omega\rangle = \sum_x \operatorname{Res}_x(\varphi_x \omega)`, where $`\varphi_x` is
+any meromorphic germ representing $`\mu_x`
+({forward}`TauCeti.RiemannSurface.PrincipalParts.residuePairing`). This does not depend on the
+representatives: changing $`\varphi_x` by a germ of order at least $`-D(x)` changes
+$`\varphi_x \omega` by a germ of order at least $`0`, which has residue $`0`
+({name}`TauCeti.meromorphicGerms.residue_mul_eq_zero_of_mem_orderGE`).
 
-For the principal parts of a meromorphic function `f` on a compact connected surface, the
-pairing is the finite sum of the residues of the meromorphic `1`-form `f ω` over any finite
-set containing the poles of `f` and the support of `D`
-(`TauCeti.RiemannSurface.PrincipalParts.residuePairing_principalParts`). By the residue theorem
-(`TauCeti.RiemannSurface.OneForm.sum_residue_eq_zero_of_support_subset`) this sum vanishes on a
-compact Hausdorff surface
-(`TauCeti.RiemannSurface.PrincipalParts.residuePairing_comp_principalParts`), which is how
-the pairing descends to `H¹(X, 𝒪_D) × H⁰(X, Ω_{-D}) → ℂ` in Serre duality (Forster, §17). The
-pairing is compatible with the projection `PrincipalParts D → PrincipalParts E` and the inclusion
-`Ω_{-E} ⟶ Ω_{-D}` for `D ≤ E` (`TauCeti.RiemannSurface.PrincipalParts.residuePairing_mapOfLE`).
-It is balanced for multiplication by a meromorphic function `f` with `ord f ≥ D - E`: pairing
-`f μ` with `ω` is pairing `μ` with `f ω`, where `f ω` is the normalized product
-(`TauCeti.RiemannSurface.differentialSections.meromorphicMul`,
-`TauCeti.RiemannSurface.PrincipalParts.residuePairing_meromorphicMul`).
+For the principal parts of a meromorphic function $`f` on a compact connected surface, the pairing
+is the finite sum of the residues of the meromorphic $`1`-form $`f \omega` over any finite set
+containing the poles of $`f` and the support of $`D`
+({forward}`TauCeti.RiemannSurface.PrincipalParts.residuePairing_principalParts`). By the residue
+theorem ({name}`TauCeti.RiemannSurface.OneForm.sum_residue_eq_zero_of_support_subset`) this sum
+vanishes on a compact Hausdorff surface
+({forward}`TauCeti.RiemannSurface.PrincipalParts.residuePairing_comp_principalParts`), which is how
+the pairing descends to $`H^1(X, \mathcal{O}_D) \times H^0(X, \Omega_{-D}) \to \mathbb{C}` in Serre
+duality (Forster, §17). The pairing is compatible with the projection
+$`\operatorname{PrincipalParts}(D) \to \operatorname{PrincipalParts}(E)` and the inclusion
+$`\Omega_{-E} \longrightarrow \Omega_{-D}` for $`D \le E`
+({forward}`TauCeti.RiemannSurface.PrincipalParts.residuePairing_mapOfLE`). It is balanced for
+multiplication by a meromorphic function $`f` with $`\operatorname{ord} f \ge D - E`: pairing
+$`f \mu` with $`\omega` is pairing $`\mu` with $`f \omega`, where $`f \omega` is the normalized
+product ({name}`TauCeti.RiemannSurface.differentialSections.meromorphicMul`,
+{forward}`TauCeti.RiemannSurface.PrincipalParts.residuePairing_meromorphicMul`).
 
-The local core of the injectivity of the Serre duality map (Forster, Theorem 17.6) is that a
-nonzero `ω` pairs nontrivially with a principal part supported at any prescribed point `a` on a
-connected surface: if `ω` has order `n` at `a`, the class of the coordinate power `z^(-n-1)`
-pairs with `ω` to a nonzero multiple of the leading coefficient of `ω`
-(`TauCeti.RiemannSurface.PrincipalParts.residuePairing_single_coordinate_zpow_ne_zero`). So a
-section of `Ω_{-D}` is determined by its pairings
-(`TauCeti.RiemannSurface.PrincipalParts.residuePairing_flip_injective`).
+The local core of the injectivity of the Serre duality map (Forster, Theorem 17.6) is that a nonzero
+$`\omega` pairs nontrivially with a principal part supported at any prescribed point $`a` on a
+connected surface: if $`\omega` has order $`n` at $`a`, the class of the coordinate power
+$`z^{-n-1}` pairs with $`\omega` to a nonzero multiple of the leading coefficient of $`\omega`
+({forward}`TauCeti.RiemannSurface.PrincipalParts.residuePairing_single_coordinate_zpow_ne_zero`). So
+a section of $`\Omega_{-D}` is determined by its pairings
+({forward}`TauCeti.RiemannSurface.PrincipalParts.residuePairing_flip_injective`).
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
-  §17 (the residue pairing `H¹(X, 𝒪_D) × H⁰(X, Ω_{-D}) → ℂ` on Mittag-Leffler distributions).
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
+  §17 (the residue pairing $`H^1(X, \mathcal{O}_D) \times H^0(X, \Omega_{-D}) \to \mathbb{C}` on
+  Mittag-Leffler distributions).
 -/
 
 public noncomputable section
@@ -70,7 +78,7 @@ namespace differentialSections
 variable {D : WeilDivisor X}
 
 /-- The residue of the product of the coordinate germs of a meromorphic function and a section
-of `Ω_D` is the residue of the `1`-form `f s`. -/
+of $`\Omega_D` is the residue of the $`1`-form $`f s`. -/
 theorem residue_toChartGerm_mul [IsManifold 𝓘(ℂ) 1 X] [ConnectedSpace X]
     (f : MeromorphicFunction X) (x : X) (s : differentialSections D ⊤) :
     meromorphicGerms.residue _ (f.toChartGerm x * toChartGerm D x s) =
@@ -90,10 +98,10 @@ namespace LocalPrincipalPart
 variable {D : WeilDivisor X}
 
 variable (D) in
-/-- The **local residue pairing** at `x` of principal parts relative to `D` with global sections
-of `Ω_{-D}`: the residue at `x` of the product of a representative germ with the coordinate germ
-of the `1`-form. It is well defined because a germ of order at least `-D x` times a germ of order
-at least `D x` has residue `0`. -/
+/-- The *local residue pairing* at {lean}`x` of principal parts relative to {lean}`D` with global
+sections of $`\Omega_{-D}`: the residue at {lean}`x` of the product of a representative germ with
+the coordinate germ of the $`1`-form. It is well defined because a germ of order at least
+{lean}`-D x` times a germ of order at least {lean}`D x` has residue $`0`. -/
 def residuePairing (x : X) :
     LocalPrincipalPart D x →ₗ[ℂ] differentialSections (-D) ⊤ →ₗ[ℂ] ℂ :=
   (meromorphicGerms.orderGE (chartAt ℂ x x) (-D x)).liftQ
@@ -121,9 +129,9 @@ variable {D : WeilDivisor X}
 
 open scoped Classical in
 variable (D) in
-/-- The **residue pairing** of Mittag-Leffler distributions relative to `D` with global sections
-of `Ω_{-D}`: `⟨μ, ω⟩ = ∑_x Res_x(φ_x ω)` for representatives `φ_x` of `μ_x`, a finite sum since
-`μ` has finite support. -/
+/-- The *residue pairing* of Mittag-Leffler distributions relative to {lean}`D` with global sections
+of $`\Omega_{-D}`: $`\langle\mu, \omega\rangle = \sum_x \operatorname{Res}_x(\varphi_x \omega)` for
+representatives $`\varphi_x` of $`\mu_x`, a finite sum since $`\mu` has finite support. -/
 def residuePairing : PrincipalParts D →ₗ[ℂ] differentialSections (-D) ⊤ →ₗ[ℂ] ℂ :=
   DFinsupp.lsum ℕ (LocalPrincipalPart.residuePairing D)
 
@@ -149,10 +157,10 @@ theorem residuePairing_single [DecidableEq X] (x : X) (m : LocalPrincipalPart D 
   rw [residuePairing_eq_sum _ _ {x} fun y hy ↦ DFinsupp.single_eq_of_ne
       (Finset.notMem_singleton.1 hy), Finset.sum_singleton, DFinsupp.single_eq_same]
 
-/-- **The residue pairing on principal parts of a meromorphic function.** On a compact connected
-Riemann surface, pairing the principal parts of `f` relative to `D` with `ω ∈ H⁰(X, Ω_{-D})`
-gives the sum of the residues of the `1`-form `f ω` over any finite set containing the poles of
-`f` and the support of `D`. -/
+/-- *The residue pairing on principal parts of a meromorphic function.* On a compact connected
+Riemann surface, pairing the principal parts of {lean}`f` relative to {lean}`D` with
+$`\omega \in H^0(X, \Omega_{-D})` gives the sum of the residues of the $`1`-form $`f \omega` over
+any finite set containing the poles of {lean}`f` and the support of {lean}`D`. -/
 theorem residuePairing_principalParts [IsManifold 𝓘(ℂ) 1 X] [ConnectedSpace X] [CompactSpace X]
     (f : MeromorphicFunction X) (ω : differentialSections (-D) ⊤) (S : Finset X)
     (hf : {x | f x = ∞} ⊆ S) (hD : D.support ⊆ S) :
@@ -164,9 +172,10 @@ theorem residuePairing_principalParts [IsManifold 𝓘(ℂ) 1 X] [ConnectedSpace
   rw [MeromorphicFunction.principalParts_apply, LocalPrincipalPart.residuePairing_mk,
     differentialSections.residue_toChartGerm_mul]
 
-/-- Away from the poles of a meromorphic function `f` and the support of `D`, the `1`-form `f ω`
-has residue `0` for every `ω ∈ H⁰(X, Ω_{-D})`: its residue there is the local residue pairing with
-the principal part of `f` at that point, which vanishes. -/
+/-- Away from the poles of a meromorphic function {lean}`f` and the support of {lean}`D`, the
+$`1`-form $`f \omega` has residue $`0` for every $`\omega \in H^0(X, \Omega_{-D})`: its residue
+there is the local residue pairing with the principal part of {lean}`f` at that point, which
+vanishes. -/
 theorem residue_finitePart_smul_toOneForm_eq_zero [IsManifold 𝓘(ℂ) 1 X] [ConnectedSpace X]
     [CompactSpace X] (f : MeromorphicFunction X) (ω : differentialSections (-D) ⊤) {x : X}
     (hf : f x ≠ ∞) (hD : D x = 0) :
@@ -176,10 +185,11 @@ theorem residue_finitePart_smul_toOneForm_eq_zero [IsManifold 𝓘(ℂ) 1 X] [Co
   rwa [MeromorphicFunction.principalParts_apply, LocalPrincipalPart.residuePairing_mk,
     differentialSections.residue_toChartGerm_mul, map_zero, LinearMap.zero_apply] at h
 
-/-- **The residue pairing vanishes on the principal parts of a meromorphic function.** On a compact
-connected Riemann surface, the residue pairing of the principal parts of a meromorphic function `f`
-relative to `D` with any `ω ∈ H⁰(X, Ω_{-D})` is `0`: by `residuePairing_principalParts` it is the
-sum of the residues of the meromorphic `1`-form `f ω`, which vanishes by the residue theorem. -/
+/-- *The residue pairing vanishes on the principal parts of a meromorphic function.* On a compact
+connected Riemann surface, the residue pairing of the principal parts of a meromorphic function
+{lean}`f` relative to {lean}`D` with any $`\omega \in H^0(X, \Omega_{-D})` is $`0`: by
+{name}`residuePairing_principalParts` it is the sum of the residues of the meromorphic $`1`-form
+$`f \omega`, which vanishes by the residue theorem. -/
 @[simp]
 theorem residuePairing_principalParts_eq_zero [IsManifold 𝓘(ℂ) 1 X] [ConnectedSpace X]
     [CompactSpace X] [T2Space X] (f : MeromorphicFunction X) (ω : differentialSections (-D) ⊤) :
@@ -197,16 +207,17 @@ theorem residuePairing_principalParts_eq_zero [IsManifold 𝓘(ℂ) 1 X] [Connec
     (Finsupp.notMem_support_iff.1 fun h ↦ hxS (hD h)))
 
 /-- The residue pairing kills the principal parts of meromorphic functions, so it descends to the
-cokernel of `MeromorphicFunction.principalParts D`. -/
+cokernel of {lean}`MeromorphicFunction.principalParts D`. -/
 @[simp]
 theorem residuePairing_comp_principalParts [IsManifold 𝓘(ℂ) 1 X] [ConnectedSpace X]
     [CompactSpace X] [T2Space X] (D : WeilDivisor X) :
     residuePairing D ∘ₗ MeromorphicFunction.principalParts D = 0 :=
   LinearMap.ext fun f ↦ LinearMap.ext fun ω ↦ residuePairing_principalParts_eq_zero f ω
 
-/-- **Compatibility with increasing the divisor, on coordinate germs.** For `D ≤ E`, if
-`ω ∈ H⁰(X, Ω_{-E})` and `η ∈ H⁰(X, Ω_{-D})` have the same coordinate germs, pairing the projection
-of `μ` to principal parts relative to `E` with `ω` is pairing `μ` with `η`. -/
+/-- *Compatibility with increasing the divisor, on coordinate germs.* For $`D \le E`, if
+$`\omega \in H^0(X, \Omega_{-E})` and $`\eta \in H^0(X, \Omega_{-D})` have the same coordinate
+germs, pairing the projection of {lean}`μ` to principal parts relative to {lean}`E` with {lean}`ω`
+is pairing {lean}`μ` with {lean}`η`. -/
 theorem residuePairing_mapOfLE_of_toChartGerm_eq {E : WeilDivisor X} (h : D ≤ E)
     (μ : PrincipalParts D) {ω : differentialSections (-E) ⊤} {η : differentialSections (-D) ⊤}
     (hωη : ∀ x, differentialSections.toChartGerm (-E) x ω =
@@ -223,9 +234,9 @@ theorem residuePairing_mapOfLE_of_toChartGerm_eq {E : WeilDivisor X} (h : D ≤ 
     rw [LocalPrincipalPart.mapOfLE_mk, LocalPrincipalPart.residuePairing_mk,
       LocalPrincipalPart.residuePairing_mk, hωη]
 
-/-- **Compatibility with increasing the divisor.** For `D ≤ E`, pairing the projection of `μ` to
-principal parts relative to `E` with `ω ∈ H⁰(X, Ω_{-E})` is pairing `μ` with the image of `ω`
-under the inclusion `Ω_{-E} ⟶ Ω_{-D}`. -/
+/-- *Compatibility with increasing the divisor.* For $`D \le E`, pairing the projection of {lean}`μ`
+to principal parts relative to {lean}`E` with $`\omega \in H^0(X, \Omega_{-E})` is pairing {lean}`μ`
+with the image of {lean}`ω` under the inclusion $`\Omega_{-E} \longrightarrow \Omega_{-D}`. -/
 theorem residuePairing_mapOfLE {E : WeilDivisor X} (h : D ≤ E) (μ : PrincipalParts D)
     (ω : (differentialSheaf (-E)).obj.obj (op ⊤)) :
     residuePairing E (mapOfLE h μ) (differentialSheafSectionsEquiv (-E) ⊤ ω) =
@@ -234,10 +245,10 @@ theorem residuePairing_mapOfLE {E : WeilDivisor X} (h : D ≤ E) (μ : Principal
   residuePairing_mapOfLE_of_toChartGerm_eq h μ fun x ↦
     (differentialSections.toChartGerm_differentialSheafMapOfLE _ x ω).symm
 
-/-- **The local core of Forster 17.6.** If a global section `ω` of `Ω_{-D}` has order `n` at
-`a`, it pairs nontrivially with the principal part at `a` of the coordinate power `z^(-n-1)`:
-the product has order exactly `-1`. For a section of `Ω_{-D}` one has `n = D a + k` with
-`k ≥ 0`, so this is the principal part of `z^(-(D a + k) - 1)`. -/
+/-- *The local core of Forster 17.6.* If a global section {lean}`ω` of $`\Omega_{-D}` has order
+{lean}`n` at {lean}`a`, it pairs nontrivially with the principal part at {lean}`a` of the coordinate
+power $`z^{-n-1}`: the product has order exactly $`-1`. For a section of $`\Omega_{-D}` one has
+$`n = D(a) + k` with $`k \ge 0`, so this is the principal part of $`z^{-(D a + k) - 1}`. -/
 theorem residuePairing_single_coordinate_zpow_ne_zero [DecidableEq X]
     (ω : differentialSections (-D) ⊤) {a : X} {n : ℤ}
     (hn : (differentialSections.toOneForm (-D) ω).order a = n) :
@@ -254,8 +265,8 @@ theorem residuePairing_single_coordinate_zpow_ne_zero [DecidableEq X]
     WithTop.coe_le_coe] at h0
   omega
 
-/-- **A nonzero differential pairs nontrivially with principal parts at every point.** On a
-connected Riemann surface, a nonzero global section of `Ω_{-D}` pairs nontrivially with some
+/-- *A nonzero differential pairs nontrivially with principal parts at every point.* On a
+connected Riemann surface, a nonzero global section of $`\Omega_{-D}` pairs nontrivially with some
 principal part supported at any prescribed point. -/
 theorem exists_residuePairing_single_ne_zero [IsManifold 𝓘(ℂ) 1 X] [PreconnectedSpace X]
     [DecidableEq X]
@@ -265,10 +276,10 @@ theorem exists_residuePairing_single_ne_zero [IsManifold 𝓘(ℂ) 1 X] [Preconn
     (differentialSections.order_toOneForm_ne_top hω a)
   exact ⟨_, residuePairing_single_coordinate_zpow_ne_zero ω hn.symm⟩
 
-/-- **The residue pairing is nondegenerate in the differential.** On a Riemann surface, a global
-section of `Ω_{-D}` is determined by its residue pairings with Mittag-Leffler distributions
-relative to `D`: a nonzero section has finite order at some point `a`, and pairs nontrivially with
-a principal part at `a`. -/
+/-- *The residue pairing is nondegenerate in the differential.* On a Riemann surface, a global
+section of $`\Omega_{-D}` is determined by its residue pairings with Mittag-Leffler distributions
+relative to {lean}`D`: a nonzero section has finite order at some point $`a`, and pairs nontrivially
+with a principal part at $`a`. -/
 theorem residuePairing_flip_injective [IsManifold 𝓘(ℂ) 1 X] :
     Function.Injective (residuePairing D).flip := by
   classical
@@ -292,9 +303,10 @@ variable [IsManifold 𝓘(ℂ) 1 X] [ConnectedSpace X] {D E : WeilDivisor X}
 
 namespace PrincipalParts
 
-/-- **The residue pairing is balanced for multiplication by meromorphic functions.** If
-`ord f ≥ D - E`, pairing `f μ` with `ω ∈ H⁰(X, Ω_{-E})` is pairing `μ` with `f ω ∈ H⁰(X, Ω_{-D})`:
-both are the residues of `f φ_x ω`. -/
+/-- *The residue pairing is balanced for multiplication by meromorphic functions.* If
+$`\operatorname{ord} f \ge D - E`, pairing $`f \mu` with $`\omega \in H^0(X, \Omega_{-E})` is
+pairing {lean}`μ` with $`f \omega \in H^0(X, \Omega_{-D})`: both are the residues of
+$`f \varphi_x \omega`. -/
 theorem residuePairing_meromorphicMul (f : MeromorphicFunction X)
     (hf : ∀ x, ((D x - E x : ℤ) : WithTop ℤ) ≤ MeromorphicFunction.order x f)
     (μ : PrincipalParts D) (ω : differentialSections (-E) ⊤) :

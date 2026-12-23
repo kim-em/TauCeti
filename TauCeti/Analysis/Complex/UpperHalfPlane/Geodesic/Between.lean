@@ -8,23 +8,33 @@ module
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Rotation
 import TauCeti.Analysis.Complex.UpperHalfPlane.Stabilizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The geodesic line through two points of the upper half-plane
 
-`geodesicBetween z w` is a parametrised geodesic line with `z` at parameter `0` and `w` at
-parameter `dist z w`. For distinct `z` and `w` it is the unique such line
-(`eq_geodesicBetween_of_geodesicLine_eq`), because an element of `PSL(2, ℝ)` fixing two distinct
-points is the identity, and so it transforms naturally under the action (`geodesicBetween_smul`).
-For `z = w` the two conditions only fix the starting point, and `geodesicBetween z z` is an
-arbitrary chosen line through `z`; every statement about direction therefore assumes `z ≠ w`.
-Reparametrisation is right multiplication by the dilations `dilation s : z ↦ exp s * z`
-(`geodesicLine_mul_dilation`) and by `pslS` (`geodesicLine_mul_pslS`); together they give the
-reversed line `geodesicBetween w z`.
+{forward_lean (ns := TauCeti.UpperHalfPlane)}`geodesicBetween z w` is a parametrised geodesic line
+with $`z` at parameter $`0` and $`w` at parameter $`\operatorname{dist}(z, w)`. For distinct $`z`
+and $`w` it is the unique such line
+({forward (full := TauCeti.UpperHalfPlane.eq_geodesicBetween_of_geodesicLine_eq)}`eq_geodesicBetween_of_geodesicLine_eq`),
+because an element of $`\operatorname{PSL}(2, \mathbb{R})` fixing two distinct points is the
+identity, and so it transforms naturally under the action
+({forward (full := TauCeti.UpperHalfPlane.geodesicBetween_smul)}`geodesicBetween_smul`). For
+$`z = w` the two conditions only fix the starting point, and
+{forward_lean (ns := TauCeti.UpperHalfPlane)}`geodesicBetween z z` is an arbitrary chosen line
+through $`z`; every statement about direction therefore assumes $`z \ne w`. Reparametrisation is
+right multiplication by the dilations {forward (full := TauCeti.UpperHalfPlane.dilation)}`dilation`
+$`s`, acting by $`z \mapsto \exp(s) \cdot z`
+({name (full := TauCeti.UpperHalfPlane.geodesicLine_mul_dilation)}`geodesicLine_mul_dilation`) and
+by {forward_lean (ns := TauCeti.UpperHalfPlane)}`pslS`
+({name (full := TauCeti.UpperHalfPlane.geodesicLine_mul_pslS)}`geodesicLine_mul_pslS`); together
+they give the reversed line {forward_lean (ns := TauCeti.UpperHalfPlane)}`geodesicBetween w z`.
 
 Source: Katok, *Fuchsian groups, geodesic flows on surfaces of constant negative curvature and
 symbolic coding of geodesics*, Clay Math. Proc. 10 (2010), §3 p. 10 (Theorem 3.1 and the
-remark after it: any two points of `ℍ` are joined by a unique geodesic).
+remark after it: any two points of $`\mathbb{H}` are joined by a unique geodesic).
 -/
 
 public section
@@ -38,37 +48,40 @@ namespace TauCeti.UpperHalfPlane
 
 open Matrix.SpecialLinearGroup (rotation dilation)
 
-/-- A geodesic line from `z` to `w`: `z` sits at parameter `0` and `w` at parameter `dist z w`.
-For `z ≠ w` this determines the line (`eq_geodesicBetween_of_geodesicLine_eq`); for `z = w` it is
-an arbitrary chosen line through `z`. -/
+/-- A geodesic line from {lean}`z` to {lean}`w`: {lean}`z` sits at parameter $`0` and {lean}`w` at
+parameter {lean}`dist z w`. For $`z \ne w` this determines the line
+({forward}`eq_geodesicBetween_of_geodesicLine_eq`); for $`z = w` it is an arbitrary chosen line
+through {lean}`z`. -/
 def geodesicBetween (z w : ℍ) : PSL(2, ℝ) :=
   Classical.choose (exists_geodesicLine_zero_eq_and_dist_eq z w)
 
-/-- The geodesic line from `z` to `w` starts at `z`. -/
+/-- The geodesic line from {lean}`z` to {lean}`w` starts at {lean}`z`. -/
 @[simp]
 theorem geodesicLine_geodesicBetween_zero (z w : ℍ) :
     geodesicLine (geodesicBetween z w) 0 = z :=
   (Classical.choose_spec (exists_geodesicLine_zero_eq_and_dist_eq z w)).1
 
-/-- The geodesic line from `z` to `w` reaches `w` at parameter `dist z w`. -/
+/-- The geodesic line from {lean}`z` to {lean}`w` reaches {lean}`w` at parameter {lean}`dist z w`.
+-/
 @[simp]
 theorem geodesicLine_geodesicBetween_dist (z w : ℍ) :
     geodesicLine (geodesicBetween z w) (dist z w) = w :=
   (Classical.choose_spec (exists_geodesicLine_zero_eq_and_dist_eq z w)).2
 
-/-- `z` lies on the geodesic line from `z` to `w`. -/
+/-- {lean}`z` lies on the geodesic line from {lean}`z` to {lean}`w`. -/
 theorem mem_range_geodesicLine_geodesicBetween_left (z w : ℍ) :
     z ∈ Set.range (geodesicLine (geodesicBetween z w)) :=
   ⟨0, geodesicLine_geodesicBetween_zero z w⟩
 
-/-- `w` lies on the geodesic line from `z` to `w`. -/
+/-- {lean}`w` lies on the geodesic line from {lean}`z` to {lean}`w`. -/
 theorem mem_range_geodesicLine_geodesicBetween_right (z w : ℍ) :
     w ∈ Set.range (geodesicLine (geodesicBetween z w)) :=
   ⟨dist z w, geodesicLine_geodesicBetween_dist z w⟩
 
-/-- **Uniqueness of the geodesic through two distinct points**: for `z ≠ w`, a parametrised
-geodesic line with `z` at parameter `0` and `w` at parameter `dist z w` is `geodesicBetween z w`.
-(For `z = w` the two conditions coincide and do not determine the line.) -/
+/-- *Uniqueness of the geodesic through two distinct points*: for $`z \ne w`, a parametrised
+geodesic line with {lean}`z` at parameter $`0` and {lean}`w` at parameter {lean}`dist z w` is
+{lean}`geodesicBetween z w`. (For $`z = w` the two conditions coincide and do not determine the
+line.) -/
 theorem eq_geodesicBetween_of_geodesicLine_eq {g : PSL(2, ℝ)} {z w : ℍ} (hzw : z ≠ w)
     (h0 : geodesicLine g 0 = z) (hd : geodesicLine g (dist z w) = w) :
     g = geodesicBetween z w := by
@@ -93,8 +106,8 @@ theorem geodesicBetween_smul (h : PSL(2, ℝ)) {z w : ℍ} (hzw : z ≠ w) :
   · rw [← smul_geodesicLine, geodesicLine_geodesicBetween_zero]
   · rw [(isometry_smul ℍ h).dist_eq, ← smul_geodesicLine, geodesicLine_geodesicBetween_dist]
 
-/-- The geodesic line from `w` back to `z` is the line from `z` to `w`, shifted to start at `w`
-and reversed. -/
+/-- The geodesic line from {lean}`w` back to {lean}`z` is the line from {lean}`z` to {lean}`w`,
+shifted to start at {lean}`w` and reversed. -/
 theorem geodesicBetween_swap {z w : ℍ} (hzw : z ≠ w) :
     geodesicBetween w z = geodesicBetween z w * ↑(dilation (dist z w)) * pslS := by
   symm
@@ -104,7 +117,8 @@ theorem geodesicBetween_swap {z w : ℍ} (hzw : z ≠ w) :
   · rw [geodesicLine_mul_pslS, geodesicLine_mul_dilation, dist_comm, add_neg_cancel,
       geodesicLine_geodesicBetween_zero]
 
-/-- The geodesic lines from `z` to `w` and from `w` to `z` have the same image. -/
+/-- The geodesic lines from {lean}`z` to {lean}`w` and from {lean}`w` to {lean}`z` have the same
+image. -/
 theorem range_geodesicLine_geodesicBetween_swap (z w : ℍ) :
     Set.range (geodesicLine (geodesicBetween w z)) =
       Set.range (geodesicLine (geodesicBetween z w)) := by
@@ -112,8 +126,8 @@ theorem range_geodesicLine_geodesicBetween_swap (z w : ℍ) :
   · rfl
   rw [geodesicBetween_swap hzw, range_geodesicLine_mul_pslS, range_geodesicLine_mul_dilation]
 
-/-- The geodesic line from `geodesicLine g s` to a later point `geodesicLine g t` of the same line
-is the line `g`, reparametrised to start at parameter `s`. -/
+/-- The geodesic line from {lean}`geodesicLine g s` to a later point {lean}`geodesicLine g t` of the
+same line is the line {lean}`g`, reparametrised to start at parameter {lean}`s`. -/
 theorem geodesicBetween_geodesicLine_of_lt (g : PSL(2, ℝ)) {s t : ℝ} (hst : s < t) :
     geodesicBetween (geodesicLine g s) (geodesicLine g t) = g * ↑(dilation s) := by
   symm
@@ -143,7 +157,7 @@ theorem range_geodesicLine_eq_of_mem {g h : PSL(2, ℝ)} {z w : ℍ} (hzw : z �
   (range_geodesicLine_geodesicBetween_of_mem hz hw hzw).symm.trans
     (range_geodesicLine_geodesicBetween_of_mem hz' hw' hzw)
 
-/-- The geodesic line from `I` up the imaginary axis is the identity's. -/
+/-- The geodesic line from $`I` up the imaginary axis is the identity's. -/
 theorem geodesicBetween_I_geodesicLine_one {d : ℝ} (hd : 0 < d) :
     geodesicBetween UpperHalfPlane.I (geodesicLine 1 d) = 1 := by
   have h0 : geodesicLine 1 0 = UpperHalfPlane.I := by rw [geodesicLine_zero, one_smul]
@@ -152,14 +166,14 @@ theorem geodesicBetween_I_geodesicLine_one {d : ℝ} (hd : 0 < d) :
   · exact geodesicLine_injective 1 (h0.trans h)
   · rw [← h0, dist_geodesicLine, zero_sub, abs_neg, abs_of_pos hd]
 
-/-- The geodesic line from `I` to any point is a rotation of the imaginary axis. -/
+/-- The geodesic line from $`I` to any point is a rotation of the imaginary axis. -/
 theorem exists_geodesicBetween_I_eq_rotation (z : ℍ) :
     ∃ θ : ℝ, geodesicBetween UpperHalfPlane.I z = ↑(rotation θ) :=
   exists_rotation_eq_of_smul_I_eq_I
     (by rw [← geodesicLine_zero, geodesicLine_geodesicBetween_zero])
 
-/-- A line through a point `geodesicLine g t₀` of the line `g` and a point `C` off it meets the
-line `g` only at the parameter `t₀`. -/
+/-- A line through a point {lean}`geodesicLine g t₀` of the line {lean}`g` and a point {lean}`C` off
+it meets the line {lean}`g` only at the parameter {lean}`t₀`. -/
 theorem eq_of_mem_range_geodesicLine {g k : PSL(2, ℝ)} {C : ℍ}
     (hC : C ∉ Set.range (geodesicLine g)) (hCk : C ∈ Set.range (geodesicLine k)) {t₀ s : ℝ}
     (h₀ : geodesicLine g t₀ ∈ Set.range (geodesicLine k))

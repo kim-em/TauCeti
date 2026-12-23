@@ -8,41 +8,46 @@ module
 public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
 public import TauCeti.Analysis.Complex.RiemannSurface.FunctionField.Order
 import Mathlib.RingTheory.Valuation.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Meromorphic functions holomorphic on a subset of a Riemann surface
 
-Let `X` be a connected Riemann surface and `s` a subset of `X`. The meromorphic functions on `X`
-with no pole in `s` form a `ℂ`-subalgebra of the field `M(X)` of meromorphic functions
-(`TauCeti.RiemannSurface.MeromorphicFunction.holomorphicSubalgebra`). For `s` open this is the
-ring of meromorphic functions on `X` whose restriction to `s` is holomorphic; for instance, on a
-compactified modular curve `X_Γ` and `s` the image of the upper half-plane, it is the ring of
-modular functions holomorphic on the open modular curve `Y_Γ`.
+Let $`X` be a connected Riemann surface and $`s` a subset of $`X`. The meromorphic functions on $`X`
+with no pole in $`s` form a $`\mathbb{C}`-subalgebra of the field $`M(X)` of meromorphic functions
+({forward}`TauCeti.RiemannSurface.MeromorphicFunction.holomorphicSubalgebra`). For $`s` open this is
+the ring of meromorphic functions on $`X` whose restriction to $`s` is holomorphic; for instance, on
+a compactified modular curve $`X_{\Gamma}` and $`s` the image of the upper half-plane, it is the
+ring of modular functions holomorphic on the open modular curve $`Y_{\Gamma}`.
 
-At each point `x` the order `ord_x` is an additive valuation on `M(X)`, and `f` has no pole at
-`x` exactly when `ord_x f ≥ 0`. So this subalgebra is the intersection, over `x ∈ s`, of the
-valuation rings of the `ord_x`. Valuation rings are integrally closed, hence so is the
-intersection: a meromorphic function integral over a subalgebra of functions holomorphic on `s`
-is itself holomorphic on `s`
-(`TauCeti.RiemannSurface.MeromorphicFunction.mem_holomorphicSubalgebra_of_isIntegral`). Concretely,
-if `f ⁿ + a_{n-1} f ^ (n-1) + ⋯ + a₀ = 0` with every `aᵢ` finite at `x`, then `f` is finite at `x`.
+At each point $`x` the order $`\operatorname{ord}_x` is an additive valuation on $`M(X)`, and $`f`
+has no pole at $`x` exactly when $`\operatorname{ord}_x f \ge 0`. So this subalgebra is the
+intersection, over $`x \in s`, of the valuation rings of the $`\operatorname{ord}_x`. Valuation
+rings are integrally closed, hence so is the intersection: a meromorphic function integral over a
+subalgebra of functions holomorphic on $`s` is itself holomorphic on $`s`
+({forward}`TauCeti.RiemannSurface.MeromorphicFunction.mem_holomorphicSubalgebra_of_isIntegral`).
+Concretely, if $`f^n + a_{n-1} f^{n-1} + \cdots + a_0 = 0` with every $`a_i` finite at $`x`, then
+$`f` is finite at $`x`.
 
 ## Main declarations
 
-* `TauCeti.RiemannSurface.MeromorphicFunction.holomorphicSubalgebra`: the meromorphic functions
-  without poles in `s`, characterized by
-  `TauCeti.RiemannSurface.MeromorphicFunction.mem_holomorphicSubalgebra`.
-* `TauCeti.RiemannSurface.MeromorphicFunction.evalFiniteOn`: evaluation at a point of `s` as a
-  complex algebra homomorphism.
-* `TauCeti.RiemannSurface.MeromorphicFunction.mem_holomorphicSubalgebra_of_isIntegral`: integral
-  dependence over functions holomorphic on `s` preserves holomorphy on `s`.
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.holomorphicSubalgebra`: the meromorphic
+  functions without poles in $`s`, characterized by
+  {forward}`TauCeti.RiemannSurface.MeromorphicFunction.mem_holomorphicSubalgebra`.
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.evalFiniteOn`: evaluation at a point of $`s`
+  as a complex algebra homomorphism.
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.mem_holomorphicSubalgebra_of_isIntegral`:
+  integral dependence over functions holomorphic on $`s` preserves holomorphy on $`s`.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
   §§1, 8.
-* Mathlib's `Valuation.Integers.isIntegral_iff_v_le_one` in
-  `Mathlib/RingTheory/Valuation/Integral.lean`, applied to the valuations `ord_x`.
+* Mathlib's {name}`Valuation.Integers.isIntegral_iff_v_le_one` in
+  {module}`Mathlib.RingTheory.Valuation.Integral`, applied to the valuations
+  $`\operatorname{ord}_x`.
 -/
 
 public noncomputable section
@@ -57,8 +62,8 @@ variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(
   [ConnectedSpace X] {s : Set X} {f : MeromorphicFunction X}
 
 variable (s) in
-/-- The **meromorphic functions holomorphic on `s`**: the `ℂ`-subalgebra of the meromorphic
-functions on `X` with no pole in `s`. -/
+/-- The *meromorphic functions holomorphic on {lean}`s`*: the $`\mathbb{C}`-subalgebra of the
+meromorphic functions on {lean}`X` with no pole in {lean}`s`. -/
 def holomorphicSubalgebra : Subalgebra ℂ (MeromorphicFunction X) where
   carrier := {f | ∀ x ∈ s, f x ≠ ∞}
   mul_mem' {f g} hf hg x hx := by
@@ -72,12 +77,12 @@ def holomorphicSubalgebra : Subalgebra ℂ (MeromorphicFunction X) where
 
 -- Not `@[simp]`: unfolding membership would pre-empt the `simp` lemmas stating that pullbacks and
 -- automorphisms preserve the subalgebra.
-/-- A meromorphic function is holomorphic on `s` exactly when it has no pole in `s`. -/
+/-- A meromorphic function is holomorphic on {lean}`s` exactly when it has no pole in {lean}`s`. -/
 theorem mem_holomorphicSubalgebra : f ∈ holomorphicSubalgebra s ↔ ∀ x ∈ s, f x ≠ ∞ :=
   Iff.rfl
 
-/-- Evaluation at a point of `s` as a complex algebra homomorphism on meromorphic functions
-holomorphic on `s`. -/
+/-- Evaluation at a point of {lean}`s` as a complex algebra homomorphism on meromorphic functions
+holomorphic on {lean}`s`. -/
 def evalFiniteOn {x : X} (hx : x ∈ s) : holomorphicSubalgebra s →ₐ[ℂ] ℂ where
   toFun f := (f : MeromorphicFunction X).finitePart x
   map_zero' := by simp
@@ -90,8 +95,8 @@ def evalFiniteOn {x : X} (hx : x ∈ s) : holomorphicSubalgebra s →ₐ[ℂ] �
 theorem evalFiniteOn_apply {x : X} (hx : x ∈ s) (f : holomorphicSubalgebra s) :
     evalFiniteOn hx f = (f : MeromorphicFunction X).finitePart x := by simp [evalFiniteOn]
 
-/-- **Integral dependence preserves holomorphy.** A meromorphic function integral over a
-subalgebra of meromorphic functions holomorphic on `s` is holomorphic on `s`. -/
+/-- *Integral dependence preserves holomorphy.* A meromorphic function integral over a
+subalgebra of meromorphic functions holomorphic on {lean}`s` is holomorphic on {lean}`s`. -/
 theorem mem_holomorphicSubalgebra_of_isIntegral {A : Subalgebra ℂ (MeromorphicFunction X)}
     (hA : A ≤ holomorphicSubalgebra s) (hf : IsIntegral A f) : f ∈ holomorphicSubalgebra s := by
   intro x hx

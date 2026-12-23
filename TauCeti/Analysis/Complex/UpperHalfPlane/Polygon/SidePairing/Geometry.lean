@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Basic
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex.Sides
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separation across paired polygon sides
@@ -26,23 +29,26 @@ coverage by all translates, require additional hypotheses.
 
 ## Main results
 
-* `ConvexPolygon.SidePairing.map_smul_leftHalfPlane`: the supporting half-planes are exchanged.
-* `ConvexPolygon.SidePairing.disjoint_smul_carrier_interior_carrier`: the paired translate misses
-  the interior of the original polygon.
-* `ConvexPolygon.SidePairing.inter_smul_carrier_subset_range_sideGeodesic`: intersections occur
-  only on the supporting geodesic of the paired side.
-* `ConvexPolygon.SidePairing.map_injective`: distinct sides have distinct side-pairing maps.
-* `ConvexPolygon.SidePairing.mem_interior_union_smul_carrier`: local coverage when the other
-  side inequalities in both tiles are strict.
-* `ConvexPolygon.SidePairing.mem_interior_union_smul_carrier_of_mem_side`: local coverage at
-  every nonendpoint point of a paired side, with no additional inequalities assumed.
-* `ConvexPolygon.SidePairing.exists_mem_side_mem_interior_union_inv_smul_carrier`: local
-  coverage at every boundary point of the polygon other than a finite vertex.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.map_smul_leftHalfPlane)}`ConvexPolygon.SidePairing.map_smul_leftHalfPlane`:
+  the supporting half-planes are exchanged.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.disjoint_smul_carrier_interior_carrier)}`ConvexPolygon.SidePairing.disjoint_smul_carrier_interior_carrier`:
+  the paired translate misses the interior of the original polygon.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.inter_smul_carrier_subset_range_sideGeodesic)}`ConvexPolygon.SidePairing.inter_smul_carrier_subset_range_sideGeodesic`:
+  intersections occur only on the supporting geodesic of the paired side.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.map_injective)}`ConvexPolygon.SidePairing.map_injective`:
+  distinct sides have distinct side-pairing maps.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.mem_interior_union_smul_carrier)}`ConvexPolygon.SidePairing.mem_interior_union_smul_carrier`:
+  local coverage when the other side inequalities in both tiles are strict.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.mem_interior_union_smul_carrier_of_mem_side)}`ConvexPolygon.SidePairing.mem_interior_union_smul_carrier_of_mem_side`:
+  local coverage at every nonendpoint point of a paired side, with no additional inequalities
+  assumed.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.exists_mem_side_mem_interior_union_inv_smul_carrier)}`ConvexPolygon.SidePairing.exists_mem_side_mem_interior_union_inv_smul_carrier`:
+  local coverage at every boundary point of the polygon other than a finite vertex.
 
 ## References
 
-Walkden, *Hyperbolic geometry* (MATH32052 lecture notes, Manchester 2019), §16.1 (orientation
-of side pairings) and §§19–20 (Poincaré's theorem). Beardon, *The Geometry of Discrete Groups*,
+Walkden, _Hyperbolic geometry_ (MATH32052 lecture notes, Manchester 2019), §16.1 (orientation
+of side pairings) and §§19–20 (Poincaré's theorem). Beardon, _The Geometry of Discrete Groups_,
 Chapter 9.
 -/
 
@@ -162,9 +168,9 @@ theorem mem_interior_union_smul_carrier (i : Fin n) {z : ℍ}
         Set.mem_smul_set_iff_inv_smul_mem] at hright
     · exact subset_closure (hwinv j hj)
 
-/-- Distinct sides have distinct side-pairing maps: the translate of the polygon by the map of
-side `i` meets the polygon only on the supporting geodesic of `pair i`, which contains no other
-side. -/
+/-- Distinct sides have distinct side-pairing maps: the translate of the polygon by the map of side
+$`i` meets the polygon only on the supporting geodesic of $`\operatorname{pair}(i)`, which contains
+no other side. -/
 theorem map_injective : Function.Injective σ.map := by
   intro i i' h
   obtain ⟨z, hz, hzp, hzq⟩ := P.exists_mem_side_ne_endpoints (σ.pair i')
@@ -195,8 +201,9 @@ theorem mem_interior_union_smul_carrier_of_mem_side (i : Fin n) {z : ℍ}
     (fun _ hj ↦ P.mem_leftHalfPlane_of_mem_side hz hzp hzq hj)
     (fun _ hj ↦ P.mem_leftHalfPlane_of_mem_side hzinv hpinv hqinv hj)
 
-/-- A boundary point of the polygon other than a finite vertex lies on a side `k`, and the polygon
-and its translate `(map k)⁻¹ • P` across that side together contain a neighbourhood of it. -/
+/-- A boundary point of the polygon other than a finite vertex lies on a side $`k`, and the polygon
+and its translate {lean}`fun k => (σ.map k)⁻¹ • P.carrier` across that side together contain a
+neighbourhood of it. -/
 theorem exists_mem_side_mem_interior_union_inv_smul_carrier {z : ℍ} (hz : z ∈ P.carrier)
     (hzi : z ∉ interior P.carrier) (hv : ∀ i, P.vertex i ≠ .inl z) :
     ∃ k, z ∈ P.side k ∧ z ∈ interior (P.carrier ∪ (σ.map k)⁻¹ • P.carrier) := by
@@ -208,8 +215,8 @@ theorem exists_mem_side_mem_interior_union_inv_smul_carrier {z : ℍ} (hz : z �
   rw [map_pair] at h
   exact ⟨k, hk, h⟩
 
-/-- The side-pairing map carries a point of side `i` other than its endpoints to a point which is
-not a finite vertex. -/
+/-- The side-pairing map carries a point of side {lean}`i` other than its endpoints to a point which
+is not a finite vertex. -/
 theorem vertex_ne_inl_map_smul {i : Fin n} {x : ℍ} (hi : x ∈ P.side i) (hp : P.vertex i ≠ .inl x)
     (hq : P.vertex (i + 1) ≠ .inl x) (l : Fin n) : P.vertex l ≠ .inl (σ.map i • x) := by
   intro hl

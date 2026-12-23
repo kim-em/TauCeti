@@ -12,57 +12,66 @@ import TauCeti.Analysis.Complex.RiemannSurface.OpenMapping
 import TauCeti.Geometry.Manifold.ChartedSpace
 import TauCeti.Topology.OpenPartialHomeomorph.Continuity
 import TauCeti.Topology.Perfect
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pulling meromorphic functions back along nonconstant holomorphic maps
 
-Let `φ : X → Y` be a nonconstant holomorphic map between connected Riemann surfaces. Composing a
-meromorphic function `f : Y → OnePoint ℂ` with `φ` gives a holomorphic map `f ∘ φ : X → OnePoint ℂ`,
-and this is again a meromorphic function on `X`: it is not the constant map `∞`, because by the open
-mapping theorem the image of `φ` contains a neighbourhood of each of its points, while the poles of
-`f` are isolated. The pullback `f ↦ f ∘ φ` respects the field operations, since these are
-characterized by their values away from the poles, and so it is a homomorphism of `ℂ`-algebras
-`TauCeti.RiemannSurface.MeromorphicFunction.comap φ : M(Y) →ₐ[ℂ] M(X)`, injective because `M(Y)`
-is a field. Pullback is functorial: it sends the identity to the identity and a composite to the
-composite in the opposite order. Pulling back along a biholomorphism is therefore an isomorphism of
-function fields (`TauCeti.RiemannSurface.MeromorphicFunction.comapAlgEquiv`), with inverse the
-pullback along the inverse biholomorphism; for automorphisms of `X` this is how a group acting on
-`X` by biholomorphisms acts on `M(X)`.
+Let $`\varphi : X \to Y` be a nonconstant holomorphic map between connected Riemann surfaces.
+Composing a meromorphic function $`f : Y \to \operatorname{OnePoint}(\mathbb{C})` with $`\varphi`
+gives a holomorphic map $`f \circ \varphi : X \to \operatorname{OnePoint}(\mathbb{C})`, and this is
+again a meromorphic function on $`X`: it is not the constant map $`\infty`, because by the open
+mapping theorem the image of $`\varphi` contains a neighbourhood of each of its points, while the
+poles of $`f` are isolated. The pullback $`f \mapsto f \circ \varphi` respects the field operations,
+since these are characterized by their values away from the poles, and so it is a homomorphism of
+$`\mathbb{C}`-algebras $`\operatorname{comap}(\varphi) : M(Y) \to M(X)`
+({forward}`TauCeti.RiemannSurface.MeromorphicFunction.comap`), injective because $`M(Y)` is a
+field. Pullback is functorial: it sends the identity to the identity and a composite to the
+composite in the opposite order. Pulling back along a biholomorphism is therefore an isomorphism
+of function fields
+({forward}`TauCeti.RiemannSurface.MeromorphicFunction.comapAlgEquiv`), with inverse the pullback
+along the inverse biholomorphism; for automorphisms of $`X` this is how a group acting on $`X` by
+biholomorphisms acts on $`M(X)`.
 
-For a nonconstant holomorphic `β : X → OnePoint ℂ` on a connected Riemann surface `X`, this is the
-embedding `M(OnePoint ℂ) ↪ M(X)` of the function field of the Riemann sphere into that of `X`.
-Composed with the classical identification of `M(OnePoint ℂ)` with the rational function field
-`ℂ(t)`, it is the embedding `ℂ(t) ↪ M(X)` induced by `β`.
+For a nonconstant holomorphic $`\beta : X \to \operatorname{OnePoint}(\mathbb{C})` on a connected
+Riemann surface $`X`, this is the embedding
+$`M(\operatorname{OnePoint}(\mathbb{C})) \hookrightarrow M(X)` of the function field of the Riemann
+sphere into that of $`X`. Composed with the classical identification of
+$`M(\operatorname{OnePoint}(\mathbb{C}))` with the rational function field $`\mathbb{C}(t)`, it is
+the embedding $`\mathbb{C}(t) \hookrightarrow M(X)` induced by $`\beta`.
 
-Orders of vanishing pull back with the local multiplicity of `φ` as a factor: the order of
-`f ∘ φ` at `x` is the order of `f` at `φ x` times the local multiplicity of `φ` at `x`
-(`TauCeti.RiemannSurface.MeromorphicFunction.meromorphicOrderAt_finitePart_comap`). This is the
-relation between the valuations of `M(X)` and of `M(Y)` at points lying over one another.
+Orders of vanishing pull back with the local multiplicity of $`\varphi` as a factor: the order of
+$`f \circ \varphi` at $`x` is the order of $`f` at $`\varphi x` times the local multiplicity of
+$`\varphi` at $`x`
+({forward}`TauCeti.RiemannSurface.MeromorphicFunction.meromorphicOrderAt_finitePart_comap`). This is
+the relation between the valuations of $`M(X)` and of $`M(Y)` at points lying over one another.
 
 ## Main definitions
 
-* `TauCeti.RiemannSurface.MeromorphicFunction.comap`: the pullback `f ↦ f ∘ φ` of meromorphic
-  functions along a nonconstant holomorphic map of connected Riemann surfaces, as a homomorphism
-  of `ℂ`-algebras.
-* `TauCeti.RiemannSurface.MeromorphicFunction.comapAlgEquiv`: the pullback along a biholomorphism,
-  as an isomorphism of `ℂ`-algebras.
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.comap`: the pullback
+  $`f \mapsto f \circ \varphi` of meromorphic functions along a nonconstant holomorphic map of
+  connected Riemann surfaces, as a homomorphism of $`\mathbb{C}`-algebras.
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.comapAlgEquiv`: the pullback along a
+  biholomorphism, as an isomorphism of $`\mathbb{C}`-algebras.
 
 ## Main results
 
-* `TauCeti.RiemannSurface.MeromorphicFunction.comap_injective`: the pullback is injective.
-* `TauCeti.RiemannSurface.MeromorphicFunction.comap_id` and
-  `TauCeti.RiemannSurface.MeromorphicFunction.comap_comp`: functoriality, and
-  `TauCeti.RiemannSurface.MeromorphicFunction.comapAlgEquiv_refl` and
-  `TauCeti.RiemannSurface.MeromorphicFunction.comapAlgEquiv_trans` for biholomorphisms.
-* `TauCeti.RiemannSurface.MeromorphicFunction.meromorphicOrderAt_finitePart_comap`: the order of a
-  pullback.
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.comap_injective`: the pullback is injective.
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.comap_id` and
+  {forward}`TauCeti.RiemannSurface.MeromorphicFunction.comap_comp`: functoriality, and
+  {forward}`TauCeti.RiemannSurface.MeromorphicFunction.comapAlgEquiv_refl` and
+  {forward}`TauCeti.RiemannSurface.MeromorphicFunction.comapAlgEquiv_trans` for biholomorphisms.
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.meromorphicOrderAt_finitePart_comap`: the
+  order of a pullback.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
   §8 (the pullback of meromorphic functions along a nonconstant holomorphic map, a monomorphism of
   fields).
-* Rick Miranda, *Algebraic Curves and Riemann Surfaces*, Graduate Studies in Mathematics 5,
+* Rick Miranda, _Algebraic Curves and Riemann Surfaces_, Graduate Studies in Mathematics 5,
   American Mathematical Society, 1995, Chapter II §4 (pullbacks of meromorphic functions and the
   order of a pullback).
 -/
@@ -88,7 +97,7 @@ variable [PreconnectedSpace X] [PreconnectedSpace Y] (φ : X → Y)
 
 include hφ hne in
 /-- A meromorphic function on a connected Riemann surface, composed with a nonconstant holomorphic
-map from a connected Riemann surface, is not the constant map `∞`: by the open mapping theorem
+map from a connected Riemann surface, is not the constant map $`\infty`: by the open mapping theorem
 the image of the map is a neighbourhood of each of its points, and these punctured neighbourhoods
 contain points which are not poles. -/
 private theorem comp_ne_infty (f : MeromorphicFunction Y) : ⇑f ∘ φ ≠ fun _ ↦ ∞ := by
@@ -111,8 +120,9 @@ variable [ConnectedSpace X] [ConnectedSpace Y] (φ : X → Y)
   (hφ : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) φ) (hne : ∃ x₁ x₂, φ x₁ ≠ φ x₂)
 
 include hφ hne in
-/-- The **pullback** of meromorphic functions along a nonconstant holomorphic map `φ : X → Y` of
-connected Riemann surfaces, as a homomorphism of `ℂ`-algebras `M(Y) →ₐ[ℂ] M(X)`, `f ↦ f ∘ φ`. -/
+/-- The *pullback* of meromorphic functions along a nonconstant holomorphic map $`\varphi : X \to Y`
+of connected Riemann surfaces, as a homomorphism of $`\mathbb{C}`-algebras from $`M(Y)` to $`M(X)`,
+$`f \mapsto f \circ \varphi`. -/
 def comap : MeromorphicFunction Y →ₐ[ℂ] MeromorphicFunction X where
   toFun f :=
     { toFun := f ∘ φ
@@ -139,8 +149,8 @@ theorem finitePart_comap (f : MeromorphicFunction Y) :
     (comap φ hφ hne f).finitePart = f.finitePart ∘ φ :=
   funext fun _ ↦ by simp only [finitePart_def, comap_apply, comp_apply]
 
-/-- **The order of a pullback.** The order of `f ∘ φ` at `x` is the order of `f` at `φ x` times
-the local multiplicity of `φ` at `x`. -/
+/-- *The order of a pullback.* The order of $`f \circ \varphi` at {lean}`x` is the order of
+{lean}`f` at {lean}`φ x` times the local multiplicity of {lean}`φ` at {lean}`x`. -/
 theorem meromorphicOrderAt_finitePart_comap (f : MeromorphicFunction Y) (x : X) :
     meromorphicOrderAt (comap φ hφ hne f).finitePart x =
       meromorphicOrderAt f.finitePart (φ x) * localMultiplicity φ x := by
@@ -149,7 +159,7 @@ theorem meromorphicOrderAt_finitePart_comap (f : MeromorphicFunction Y) (x : X) 
   exact meromorphicOrderAt_comp (f.meromorphicAt_finitePart (φ x)) (.of_forall fun y ↦ hφ y)
     (not_eventuallyConst_of_ne hφ h x)
 
-/-- **The pullback is a field embedding.** Pulling meromorphic functions back along a
+/-- *The pullback is a field embedding.* Pulling meromorphic functions back along a
 nonconstant holomorphic map of connected Riemann surfaces is injective. -/
 theorem comap_injective : Injective (comap φ hφ hne) :=
   (comap φ hφ hne).toRingHom.injective
@@ -160,15 +170,16 @@ theorem comap_id (hne : ∃ x₁ x₂ : Y, x₁ ≠ x₂) :
     comap id mdifferentiable_id hne = AlgHom.id ℂ (MeromorphicFunction Y) :=
   (rfl)
 
-/-- Pulling back along `ψ` and then along `φ` is pulling back along `ψ ∘ φ`. -/
+/-- Pulling back along {lean}`ψ` and then along {lean}`φ` is pulling back along
+$`\psi \circ \varphi`. -/
 theorem comap_comap [ConnectedSpace Z] {ψ : Y → Z} (hψ : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) ψ)
     (hψne : ∃ y₁ y₂, ψ y₁ ≠ ψ y₂) (hψφne : ∃ x₁ x₂, ψ (φ x₁) ≠ ψ (φ x₂))
     (f : MeromorphicFunction Z) :
     comap φ hφ hne (comap ψ hψ hψne f) = comap (ψ ∘ φ) (hψ.comp hφ) hψφne f :=
   (rfl)
 
-/-- **Functoriality of the pullback.** Pulling back along `ψ ∘ φ` is pulling back along `ψ` and
-then along `φ`. -/
+/-- *Functoriality of the pullback.* Pulling back along $`\psi \circ \varphi` is pulling back along
+{lean}`ψ` and then along {lean}`φ`. -/
 theorem comap_comp [ConnectedSpace Z] {ψ : Y → Z} (hψ : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) ψ)
     (hψne : ∃ y₁ y₂, ψ y₁ ≠ ψ y₂) (hψφne : ∃ x₁ x₂, ψ (φ x₁) ≠ ψ (φ x₂)) :
     comap (ψ ∘ φ) (hψ.comp hφ) hψφne = (comap φ hφ hne).comp (comap ψ hψ hψne) :=
@@ -182,9 +193,10 @@ section ComapAlgEquiv
 
 variable [ConnectedSpace X] [ConnectedSpace Y] [ConnectedSpace Z]
 
-/-- The pullback of meromorphic functions along a biholomorphism `e : X ≃ Y` of connected Riemann
-surfaces, as an isomorphism of `ℂ`-algebras `M(Y) ≃ₐ[ℂ] M(X)`, `f ↦ f ∘ e`. Its inverse is the
-pullback along the inverse biholomorphism (`comapAlgEquiv_symm`). -/
+/-- The pullback of meromorphic functions along a biholomorphism $`e : X \simeq Y` of connected
+Riemann surfaces, as an isomorphism of $`\mathbb{C}`-algebras $`M(Y) \simeq_{\mathbb{C}} M(X)`,
+$`f \mapsto f \circ e`. Its inverse is the pullback along the inverse biholomorphism
+({forward}`comapAlgEquiv_symm`). -/
 def comapAlgEquiv (e : Diffeomorph 𝓘(ℂ) 𝓘(ℂ) X Y (⊤ : ℕ∞)) :
     MeromorphicFunction Y ≃ₐ[ℂ] MeromorphicFunction X :=
   -- a connected Riemann surface has two distinct points, which a biholomorphism separates
@@ -198,27 +210,28 @@ def comapAlgEquiv (e : Diffeomorph 𝓘(ℂ) 𝓘(ℂ) X Y (⊤ : ℕ∞)) :
 
 variable (e : Diffeomorph 𝓘(ℂ) 𝓘(ℂ) X Y (⊤ : ℕ∞))
 
-/-- The pullback along a biholomorphism, as a homomorphism of `ℂ`-algebras, is the pullback
-`comap`. -/
+/-- The pullback along a biholomorphism, as a homomorphism of $`\mathbb{C}`-algebras, is the
+pullback {name}`comap`. -/
 theorem toAlgHom_comapAlgEquiv (hne : ∃ x₁ x₂ : X, e x₁ ≠ e x₂) :
     (comapAlgEquiv e : MeromorphicFunction Y →ₐ[ℂ] MeromorphicFunction X) =
       comap e (e.mdifferentiable (by simp)) hne :=
   (rfl)
 
-/-- The pullback of `f` along a biholomorphism `e` takes the value of `f` at the image point. -/
+/-- The pullback of {lean}`f` along a biholomorphism {lean}`e` takes the value of {lean}`f` at the
+image point. -/
 @[simp]
 theorem comapAlgEquiv_apply (f : MeromorphicFunction Y) (x : X) :
     comapAlgEquiv e f x = f (e x) :=
   (rfl)
 
-/-- The finite part of the pullback of `f` along a biholomorphism `e` is the finite part of `f`
-composed with `e`. -/
+/-- The finite part of the pullback of {lean}`f` along a biholomorphism {lean}`e` is the finite part
+of {lean}`f` composed with {lean}`e`. -/
 @[simp]
 theorem finitePart_comapAlgEquiv (f : MeromorphicFunction Y) :
     (comapAlgEquiv e f).finitePart = f.finitePart ∘ e :=
   funext fun _ ↦ by simp only [finitePart_def, comapAlgEquiv_apply, comp_apply]
 
-/-- The inverse of the pullback along `e` is the pullback along `e.symm`. -/
+/-- The inverse of the pullback along {lean}`e` is the pullback along {lean}`e.symm`. -/
 @[simp]
 theorem comapAlgEquiv_symm : (comapAlgEquiv e).symm = comapAlgEquiv e.symm :=
   (rfl)
@@ -229,8 +242,8 @@ theorem comapAlgEquiv_refl :
     comapAlgEquiv (Diffeomorph.refl 𝓘(ℂ) X _) = AlgEquiv.refl :=
   AlgEquiv.ext fun _ ↦ ext fun _ ↦ (rfl)
 
-/-- **Functoriality of the pullback along biholomorphisms.** Pulling back along `e.trans e'` is
-pulling back along `e'` and then along `e`. -/
+/-- *Functoriality of the pullback along biholomorphisms.* Pulling back along {lean}`e.trans e'` is
+pulling back along {lean}`e'` and then along {lean}`e`. -/
 theorem comapAlgEquiv_trans (e' : Diffeomorph 𝓘(ℂ) 𝓘(ℂ) Y Z (⊤ : ℕ∞)) :
     comapAlgEquiv (e.trans e') = (comapAlgEquiv e').trans (comapAlgEquiv e) :=
   AlgEquiv.ext fun _ ↦ ext fun _ ↦ (rfl)

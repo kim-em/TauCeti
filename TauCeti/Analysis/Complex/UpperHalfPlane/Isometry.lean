@@ -9,38 +9,49 @@ public import TauCeti.Analysis.Complex.UpperHalfPlane.ProperAction
 import Mathlib.Analysis.Complex.UpperHalfPlane.FixedPoints
 import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic
 import TauCeti.Topology.MetricSpace.IsometricSMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The isometry group of the upper half-plane is `PGL(2, ℝ)`
+# The isometry group of the upper half-plane is $`\operatorname{PGL}(2, \mathbb{R})`
 
-Mathlib's action `UpperHalfPlane.glAction` of `GL(2, ℝ)` on `ℍ` sends `z` to `(az + b)/(cz + d)`
-when `det g > 0` and to `(a conj z + b)/(c conj z + d)` when `det g < 0`. Mathlib proves that
-`SL(2, ℝ)` acts by isometries of the hyperbolic distance, and the `IsIsometricSMul` instances of
-`TauCeti.Analysis.Complex.UpperHalfPlane.ProperAction` extend that to the whole of `GL(2, ℝ)`,
-including the orientation-reversing, antiholomorphic elements of negative determinant, and to
-`PGL(2, ℝ)`. Among these, `UpperHalfPlane.J = diag(-1, 1)` acts by the reflection `z ↦ -conj z` in
-the imaginary axis (`TauCeti.UpperHalfPlane.isometry_J_smul`).
+Mathlib's action {name}`UpperHalfPlane.glAction` of $`\operatorname{GL}(2, \mathbb{R})` on
+$`\mathbb{H}` sends $`z` to $`(az + b)/(cz + d)` when $`\det g > 0` and to
+$`(a \operatorname{conj}(z) + b)/(c \operatorname{conj}(z) + d)` when $`\det g < 0`. Mathlib proves
+that $`\operatorname{SL}(2, \mathbb{R})` acts by isometries of the hyperbolic distance, and the
+{name}`IsIsometricSMul` instances of {module}`TauCeti.Analysis.Complex.UpperHalfPlane.ProperAction`
+extend that to the whole of $`\operatorname{GL}(2, \mathbb{R})`, including the
+orientation-reversing, antiholomorphic elements of negative determinant, and to
+$`\operatorname{PGL}(2, \mathbb{R})`. Among these, {name}`UpperHalfPlane.J`
+$`= \operatorname{diag}(-1, 1)` acts by the reflection $`z \mapsto -\operatorname{conj}(z)` in the
+imaginary axis ({name}`TauCeti.UpperHalfPlane.isometry_J_smul`).
 
-Conversely, every map `f : ℍ → ℍ` preserving the hyperbolic distance, with no differentiability or
-surjectivity assumed, is the action of exactly one element of `PGL(2, ℝ)`. Composing with an element
-of `PSL(2, ℝ)` that moves `f i` and `f (2i)` back to `i` and `2i`, one obtains an isometry fixing
-both points. By `UpperHalfPlane.cosh_dist`, the distances from a point `x + iy` to `i` and to `2i`
-determine `y` and `x²`, so this isometry is `z ↦ z` or `z ↦ -conj z` at each point. After
-composing with `J` if necessary, it also fixes `1 + i`, and the distance to `1 + i` then determines
-the sign of `x`. Uniqueness is the faithfulness of the action. Hence the action identifies
-`PGL(2, ℝ)` with the group `ℍ ≃ᵢ ℍ` of distance-preserving bijections of `ℍ`.
+Conversely, every map $`f : \mathbb{H} \to \mathbb{H}` preserving the hyperbolic distance, with no
+differentiability or surjectivity assumed, is the action of exactly one element of
+$`\operatorname{PGL}(2, \mathbb{R})`. Composing with an element of
+$`\operatorname{PSL}(2, \mathbb{R})` that moves $`f(i)` and $`f(2i)` back to $`i` and $`2i`, one
+obtains an isometry fixing both points. By {name}`UpperHalfPlane.cosh_dist`, the distances from a
+point $`x + iy` to $`i` and to $`2i` determine $`y` and $`x^2`, so this isometry is $`z \mapsto z`
+or $`z \mapsto -\operatorname{conj}(z)` at each point. After composing with $`J` if necessary, it
+also fixes $`1 + i`, and the distance to $`1 + i` then determines the sign of $`x`. Uniqueness is
+the faithfulness of the action. Hence the action identifies $`\operatorname{PGL}(2, \mathbb{R})`
+with the group $`\mathbb{H} \simeq_{\mathrm{i}} \mathbb{H}` of distance-preserving bijections of
+$`\mathbb{H}`.
 
 ## Main declarations
 
-* `Isometry.exists_pgl_smul_eq` and `Isometry.existsUnique_pgl_smul_eq`: every isometry
-  `ℍ → ℍ` is the action of exactly one element of `PGL(2, ℝ)`.
-* `TauCeti.UpperHalfPlane.pglEquivIsometryEquiv`: the group isomorphism `PGL(2, ℝ) ≃* (ℍ ≃ᵢ ℍ)`.
+* {forward}`Isometry.exists_pgl_smul_eq` and {forward}`Isometry.existsUnique_pgl_smul_eq`: every
+  isometry $`\mathbb{H} \to \mathbb{H}` is the action of exactly one element of
+  $`\operatorname{PGL}(2, \mathbb{R})`.
+* {forward}`TauCeti.UpperHalfPlane.pglEquivIsometryEquiv`: the group isomorphism
+  $`\operatorname{PGL}(2, \mathbb{R}) \simeq_{*} (\mathbb{H} \simeq_{\mathrm{i}} \mathbb{H})`.
 
 ## References
 
-* Svetlana Katok, *Fuchsian Groups*, §1.1.
-* Alan Beardon, *The Geometry of Discrete Groups*, §7.2.
-* John Voight, *Quaternion Algebras*, Springer GTM 288 (2021), Lemma 33.4.11 and
+* Svetlana Katok, _Fuchsian Groups_, §1.1.
+* Alan Beardon, _The Geometry of Discrete Groups_, §7.2.
+* John Voight, _Quaternion Algebras_, Springer GTM 288 (2021), Lemma 33.4.11 and
   Theorem 33.5.5.
 -/
 
@@ -54,8 +65,9 @@ open scoped MatrixGroups
 
 namespace TauCeti.UpperHalfPlane
 
-/-- For a fixed point `p`, the hyperbolic distance from `p` determines
-`((re - p.re)² + im² + p.im²) / im`, by `UpperHalfPlane.cosh_dist'`. -/
+/-- For a fixed point {lean}`p`, the hyperbolic distance from {lean}`p` determines
+$`((\operatorname{re} - \operatorname{re}(p))^2 + \operatorname{im}^2 + \operatorname{im}(p)^2) / \operatorname{im}`,
+by {name}`UpperHalfPlane.cosh_dist'`. -/
 private lemma sq_div_im_eq_of_dist_eq {p z w : ℍ} (h : dist w p = dist z p) :
     ((w.re - p.re) ^ 2 + w.im ^ 2 + p.im ^ 2) / w.im =
       ((z.re - p.re) ^ 2 + z.im ^ 2 + p.im ^ 2) / z.im := by
@@ -64,10 +76,10 @@ private lemma sq_div_im_eq_of_dist_eq {p z w : ℍ} (h : dist w p = dist z p) :
   field_simp at hc ⊢
   linarith
 
-/-- The point `2i`. -/
+/-- The point $`2i`. -/
 private def twoI : ℍ := ⟨⟨0, 2⟩, two_pos⟩
 
-/-- The point `1 + i`. -/
+/-- The point $`1 + i`. -/
 private def oneAddI : ℍ := ⟨⟨1, 1⟩, one_pos⟩
 
 @[simp] private lemma twoI_re : twoI.re = 0 := rfl
@@ -75,7 +87,8 @@ private def oneAddI : ℍ := ⟨⟨1, 1⟩, one_pos⟩
 @[simp] private lemma oneAddI_re : oneAddI.re = 1 := rfl
 @[simp] private lemma oneAddI_im : oneAddI.im = 1 := rfl
 
-/-- The hyperbolic distances from a point `x + iy` to `i` and to `2i` determine `y` and `x²`. -/
+/-- The hyperbolic distances from a point $`x + iy` to $`i` and to $`2i` determine $`y` and $`x^2`.
+-/
 private lemma im_eq_and_re_sq_eq_of_dist_eq {z w : ℍ} (hI : dist w I = dist z I)
     (h2 : dist w twoI = dist z twoI) : w.im = z.im ∧ w.re ^ 2 = z.re ^ 2 := by
   have h₁ := sq_div_im_eq_of_dist_eq hI
@@ -89,7 +102,8 @@ private lemma im_eq_and_re_sq_eq_of_dist_eq {z w : ℍ} (hI : dist w I = dist z 
   have h : (w.re ^ 2 - z.re ^ 2) * z.im = 0 := by linear_combination h₁
   linear_combination (mul_eq_zero.1 h).resolve_right hz.ne'
 
-/-- A point of `ℍ` is determined by its hyperbolic distances to `i`, `2i` and `1 + i`. -/
+/-- A point of $`\mathbb{H}` is determined by its hyperbolic distances to $`i`, $`2i` and $`1 + i`.
+-/
 private lemma eq_of_dist_eq {z w : ℍ} (hI : dist w I = dist z I)
     (h2 : dist w twoI = dist z twoI) (h11 : dist w oneAddI = dist z oneAddI) : w = z := by
   obtain ⟨him, hre⟩ := im_eq_and_re_sq_eq_of_dist_eq hI h2
@@ -107,8 +121,8 @@ private lemma geodesicLine_one_log_two : geodesicLine 1 (Real.log 2) = twoI :=
   coe_injective (coe_geodesicLine_one_log two_pos)
 
 open Matrix.ProjectiveSpecialLinearGroup in
-/-- Every map of the upper half-plane preserving the hyperbolic distance is the action of an
-element of `PGL(2, ℝ)`. Neither surjectivity nor differentiability is assumed. -/
+/-- Every map of the upper half-plane preserving the hyperbolic distance is the action of an element
+of $`\operatorname{PGL}(2, \mathbb{R})`. Neither surjectivity nor differentiability is assumed. -/
 theorem _root_.Isometry.exists_pgl_smul_eq {f : ℍ → ℍ} (hf : Isometry f) :
     ∃ c : PGL(2, ℝ), ∀ z, c • z = f z := by
   -- move `f i` and `f (2i)` back to `i` and `2i` by an element `h` of `PSL(2, ℝ)`
@@ -142,15 +156,16 @@ theorem _root_.Isometry.exists_pgl_smul_eq {f : ℍ → ℍ} (hf : Isometry f) :
   simp [smul_smul]
 
 /-- Every map of the upper half-plane preserving the hyperbolic distance is the action of exactly
-one element of `PGL(2, ℝ)`. -/
+one element of $`\operatorname{PGL}(2, \mathbb{R})`. -/
 theorem _root_.Isometry.existsUnique_pgl_smul_eq {f : ℍ → ℍ} (hf : Isometry f) :
     ∃! c : PGL(2, ℝ), ∀ z, c • z = f z := by
   obtain ⟨c, hc⟩ := hf.exists_pgl_smul_eq
   exact ⟨c, hc, fun c' hc' ↦ eq_of_smul_eq_smul fun z ↦ (hc' z).trans (hc z).symm⟩
 
-/-- The isometry group `ℍ ≃ᵢ ℍ` of the upper half-plane, for the hyperbolic distance, is
-`PGL(2, ℝ)` acting by `UpperHalfPlane.glAction`: Möbius transformations for positive determinant
-and their compositions with `z ↦ -conj z` for negative determinant. -/
+/-- The isometry group {lean}`ℍ ≃ᵢ ℍ` of the upper half-plane, for the hyperbolic distance, is
+$`\operatorname{PGL}(2, \mathbb{R})` acting by {name}`UpperHalfPlane.glAction`: Möbius
+transformations for positive determinant and their compositions with
+$`z \mapsto -\operatorname{conj}(z)` for negative determinant. -/
 def pglEquivIsometryEquiv : PGL(2, ℝ) ≃* (ℍ ≃ᵢ ℍ) :=
   MulEquiv.ofBijective (IsometryEquiv.constSMulHom PGL(2, ℝ) ℍ)
     -- stated as `Function.Bijective` so that `MulEquiv.ofBijective_apply` applies by `simp`
@@ -159,19 +174,21 @@ def pglEquivIsometryEquiv : PGL(2, ℝ) ≃* (ℍ ≃ᵢ ℍ) :=
         fun f ↦ f.isometry.exists_pgl_smul_eq.imp fun _ hc ↦ IsometryEquiv.ext fun z ↦ by
           simpa using hc z⟩)
 
-/-- `pglEquivIsometryEquiv c` is the action of `c` on `ℍ`. -/
+/-- {lean}`pglEquivIsometryEquiv c` is the action of {lean}`c` on $`\mathbb{H}`. -/
 @[simp]
 theorem pglEquivIsometryEquiv_apply (c : PGL(2, ℝ)) (z : ℍ) :
     pglEquivIsometryEquiv c z = c • z := by
   simp [pglEquivIsometryEquiv]
 
-/-- The inverse of the isometry `pglEquivIsometryEquiv c` is the action of `c⁻¹` on `ℍ`. -/
+/-- The inverse of the isometry {lean}`pglEquivIsometryEquiv c` is the action of $`c^{-1}` on
+$`\mathbb{H}`. -/
 @[simp]
 theorem pglEquivIsometryEquiv_symm_apply (c : PGL(2, ℝ)) (z : ℍ) :
     (pglEquivIsometryEquiv c).symm z = c⁻¹ • z := by
   rw [IsometryEquiv.symm_apply_eq, pglEquivIsometryEquiv_apply, smul_inv_smul]
 
-/-- The element of `PGL(2, ℝ)` attached to an isometry acts on `ℍ` as that isometry. -/
+/-- The element of $`\operatorname{PGL}(2, \mathbb{R})` attached to an isometry acts on
+$`\mathbb{H}` as that isometry. -/
 @[simp]
 theorem pglEquivIsometryEquiv_symm_smul (f : ℍ ≃ᵢ ℍ) (z : ℍ) :
     pglEquivIsometryEquiv.symm f • z = f z := by

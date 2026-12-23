@@ -18,7 +18,7 @@ set_option doc.verso true
 
 Since every homeomorphism over the sphere is holomorphic, the automorphisms of a pair are the deck
 transformations of its Belyi map ({forward}`TauCeti.AnalyticBelyiPair.isoMulEquivDeck`). These
-restrict to the deck transformations of the attached cover of `ℂ ∖ {0, 1}`
+restrict to the deck transformations of the attached cover of $`\mathbb{C} \setminus \{0, 1\}`
 ({forward}`TauCeti.AnalyticBelyiPair.isoMulEquivDeckRestrict`), and those are the automorphisms of
 its monodromy triple. So the automorphism group of a pair is the automorphism group of its monodromy
 triple, for any numbering of the fibre over $`1/2`
@@ -28,11 +28,12 @@ automorphisms as its degree exactly when its triple is regular.
 ## Main declarations
 
 * {forward}`TauCeti.AnalyticBelyiPair.Iso.natCard_dvd_degree`: the order of the automorphism group
-  `P.Iso P` divides the degree of $`P`.
+  {name (full := TauCeti.AnalyticBelyiPair.Iso)}`Iso` of $`P` with itself divides the degree of
+  $`P`.
 * {forward}`TauCeti.AnalyticBelyiPair.isoMulEquivDeck`: the automorphisms of a pair are the deck
   transformations of its Belyi map.
 * {forward}`TauCeti.AnalyticBelyiPair.isoMulEquivDeckRestrict`: the automorphisms of a pair are the
-  deck transformations of its cover of `ℂ ∖ {0, 1}`.
+  deck transformations of its cover of $`\mathbb{C} \setminus \{0, 1\}`.
 * {forward}`TauCeti.AnalyticBelyiPair.isoMulEquivAutomorphismGroup`: the automorphism group of a
   pair is the automorphism group of its monodromy triple.
 * {forward}`TauCeti.AnalyticBelyiPair.isRegular_monodromyTriple_iff_natCard_iso`: the monodromy
@@ -183,7 +184,8 @@ theorem Iso.natCard_iso_eq (e : P.Iso Q) :
 variable (P)
 
 /-- *The automorphisms of an analytic Belyi pair are the deck transformations of its cover of
-`ℂ ∖ {0, 1}`.* An automorphism goes to its restriction to the points over `ℂ ∖ {0, 1}`
+$`\mathbb{C} \setminus \{0, 1\}`.* An automorphism goes to its restriction to the points over
+$`\mathbb{C} \setminus \{0, 1\}`
 ({forward}`TauCeti.AnalyticBelyiPair.coe_isoMulEquivDeckRestrict_apply`). It is the composite of
 {name}`TauCeti.AnalyticBelyiPair.isoMulEquivDeck` and the restriction of deck transformations of the
 underlying topological branched cover ({name}`TauCeti.TopBranchedCover.deckMulEquivDeckRestrict`).
@@ -193,8 +195,8 @@ def isoMulEquivDeckRestrict : P.Iso P ≃* deck P.restrict :=
     (P.toTopBranchedCover rfl).deckMulEquivDeckRestrict.trans <|
       MulEquiv.subgroupCongr (congrArg deck (P.restrict_toTopBranchedCover rfl))
 
-/-- The deck transformation of the cover of `ℂ ∖ {0, 1}` attached to an automorphism of a pair is
-the automorphism. -/
+/-- The deck transformation of the cover of $`\mathbb{C} \setminus \{0, 1\}` attached to an
+automorphism of a pair is the automorphism. -/
 @[simp]
 theorem coe_isoMulEquivDeckRestrict_apply (e : P.Iso P) (x : P.β ⁻¹' range toOnePoint) :
     ((P.isoMulEquivDeckRestrict e : P.β ⁻¹' range toOnePoint ≃ₜ P.β ⁻¹' range toOnePoint) x :
@@ -202,8 +204,9 @@ theorem coe_isoMulEquivDeckRestrict_apply (e : P.Iso P) (x : P.β ⁻¹' range t
   (TopBranchedCover.coe_deckMulEquivDeckRestrict_apply _ _ _).trans <|
     congrFun (P.coe_isoMulEquivDeck_apply e) _
 
-/-- The automorphism of a pair attached to a deck transformation of its cover of `ℂ ∖ {0, 1}` is
-the deck transformation over `ℂ ∖ {0, 1}`. -/
+/-- The automorphism of a pair attached to a deck transformation of its cover of
+$`\mathbb{C} \setminus \{0, 1\}` is the deck transformation over $`\mathbb{C} \setminus \{0, 1\}`.
+-/
 @[simp]
 theorem coe_isoMulEquivDeckRestrict_symm_apply (ψ : deck P.restrict)
     (x : P.β ⁻¹' range toOnePoint) :
@@ -223,9 +226,9 @@ triple*, for any numbering {lean}`ν` of the fibre over $`1/2`. An automorphism 
 permutation it induces on the labels
 ({forward}`TauCeti.AnalyticBelyiPair.coe_isoMulEquivAutomorphismGroup_apply`). It is the composite
 of three identifications: automorphisms of the pair are the deck transformations of the Belyi map,
-these restrict to the deck transformations of the cover of `ℂ ∖ {0, 1}` attached to the pair
-({name}`TauCeti.TopBranchedCover.deckMulEquivDeckRestrict`), and those are the automorphisms of its
-monodromy triple ({name}`IsCoveringMap.deckMulEquivAutomorphismGroup`). -/
+these restrict to the deck transformations of the cover of $`\mathbb{C} \setminus \{0, 1\}` attached
+to the pair ({name}`TauCeti.TopBranchedCover.deckMulEquivDeckRestrict`), and those are the
+automorphisms of its monodromy triple ({name}`IsCoveringMap.deckMulEquivAutomorphismGroup`). -/
 noncomputable def isoMulEquivAutomorphismGroup :
     P.Iso P ≃* (P.isCoveringMap_restrict.monodromyTriple ν).automorphismGroup :=
   P.isoMulEquivDeckRestrict.trans <| P.isCoveringMap_restrict.deckMulEquivAutomorphismGroup ν
@@ -308,7 +311,8 @@ def IsoClassIsRegular (n : ℕ) : Quotient (isoSetoid.{u} n) → Prop :=
 @[simp] theorem isoClassIsRegular_mk {n : ℕ} (P : {P : AnalyticBelyiPair.{u} // degree P.β = n}) :
     IsoClassIsRegular n ⟦P⟧ ↔ P.val.IsRegular := Iff.rfl
 
-/-- Forgetting the complex structure matches {name}`isoClassNatCardAut` with `natCardDeck`. -/
+/-- Forgetting the complex structure matches {name}`isoClassNatCardAut` with
+{name}`TauCeti.TopBranchedCover.IsoClass.natCardDeck`. -/
 @[simp] theorem natCardDeck_toTopBranchedCoverIsoClass {n : ℕ} (P : Quotient (isoSetoid.{u} n)) :
     (toTopBranchedCoverIsoClass n P).natCardDeck = isoClassNatCardAut n P :=
   Quotient.inductionOn P fun P ↦ by

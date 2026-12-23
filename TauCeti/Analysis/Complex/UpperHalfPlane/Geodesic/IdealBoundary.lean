@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.FromTo
 public import TauCeti.Analysis.Complex.UpperHalfPlane.IdealBoundary
 
+set_option doc.verso true
+
 /-!
 # Ideal boundaries of geodesic lines and half-planes
 
@@ -86,8 +88,8 @@ theorem mem_idealBoundary_closure_leftHalfPlane_iff {g : PSL(2, ℝ)} {ξ : OneP
   conv_rhs => rw [← mul_one g, ← smul_extClosedLeftHalfPlane]
   rw [Set.mem_smul_set_iff_inv_smul_mem, Sum.smul_inr]
 
-/-- For a geodesic from `a` to `b` with `a < b`, the closed left half-plane has the
-complement of the open real interval `(a,b)` as its ideal boundary. -/
+/-- For a geodesic from {lean}`a` to {lean}`b` with $`a < b`, the closed left half-plane has the
+complement of the open real interval $`(a,b)` as its ideal boundary. -/
 theorem idealBoundary_closure_leftHalfPlane_eq_compl_image_coe_Ioo {g : PSL(2, ℝ)} {a b : ℝ}
     (hab : a < b) (ha : g • ((0 : ℝ) : OnePoint ℝ) = a) (hb : g • (∞ : OnePoint ℝ) = b) :
     idealBoundary (closure (leftHalfPlane g)) = (((↑) : ℝ → OnePoint ℝ) '' Ioo a b)ᶜ := by

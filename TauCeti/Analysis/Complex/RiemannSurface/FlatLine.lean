@@ -15,68 +15,76 @@ import TauCeti.GroupTheory.GroupAction.Free
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Elementary
 import TauCeti.RingTheory.Polynomial.Vieta
 import TauCeti.Topology.Discrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact holomorphic curves in a flat line over a complex torus
 
-Let `L ⊆ ℂ` be a full lattice and `ψ : L → S¹` a unitary character. The flat line `N` of holonomy
-`ψ` over the complex torus `ℂ / L` is the orbit space of `ℂ × ℂ` under the free, properly
-discontinuous action `ω +ᵥ (z, v) = (z + ω, ψ ω v)` of `L` (`TauCeti.FlatLine`; the action is
-carried by the type synonym `TauCeti.FlatLineLattice ψ` of `L`). It is a complex manifold of
-dimension two, the orbit projection `ℂ × ℂ → N` is a local biholomorphism
-(`TauCeti.isLocalDiffeomorph_addQuotientMk`), and `[(z, v)] ↦ [z]` is a holomorphic projection
-`N → ℂ / L` (`TauCeti.FlatLine.proj`, `TauCeti.FlatLine.contMDiff_proj`) with zero section
-`{[(z, 0)]}`. Two representatives give the same point exactly when they differ by the action
-(`TauCeti.FlatLine.mk_eq_mk_iff`).
+Let $`L \subseteq \mathbb{C}` be a full lattice and $`\psi : L \to S^1` a unitary character. The
+flat line $`N` of holonomy $`\psi` over the complex torus $`\mathbb{C} / L` is the orbit space of
+$`\mathbb{C} \times \mathbb{C}` under the free, properly discontinuous action
+$`\omega +_{\mathrm{v}} (z, v) = (z + \omega, \psi(\omega) v)` of $`L` ({forward}`TauCeti.FlatLine`;
+the action is carried by the type synonym {forward_lean}`TauCeti.FlatLineLattice ψ` of $`L`). It is
+a complex manifold of dimension two, the orbit projection $`\mathbb{C} \times \mathbb{C} \to N` is a
+local biholomorphism ({name}`TauCeti.isLocalDiffeomorph_addQuotientMk`), and $`[(z, v)] \mapsto [z]`
+is a holomorphic projection $`N \to \mathbb{C} / L` ({forward}`TauCeti.FlatLine.proj`,
+{forward}`TauCeti.FlatLine.contMDiff_proj`) with zero section $`\{[(z, 0)]\}`. Two representatives
+give the same point exactly when they differ by the action
+({forward}`TauCeti.FlatLine.mk_eq_mk_iff`).
 
-The main result is that when `ψ` has infinite order, so that no positive power `N ^ j` is a trivial
-line, every nonconstant holomorphic map `u` from a compact connected Riemann surface into `N` lies
-on the zero section (`TauCeti.FlatLine.exists_eq_mk_zero_of_mdifferentiable`). The projection `f` of
-`u` to the torus is either constant, and then `u` lies in one fibre `ℂ` and is constant by the
-maximum principle, or a branched covering of some degree `m`. In the second case, choose a lift
-`z ∈ ℂ` of a point of the torus; every point `x` of the fibre of `f` over `[z]` has a fibre
-coordinate `v` with `u x = [(z, v)]`. The elementary symmetric functions `e_j(z)` of these
-coordinates, counted with the local multiplicities of `f`, are holomorphic in `z`, also across the
-branch values of `f`
-(`TauCeti.RiemannSurface.analyticAt_esymm_map_fiberMultiset`). Moving the lift by a lattice vector
-`ω` multiplies every coordinate by `ψ ω`, so `e_j(z + ω) = ψ(ω) ^ j e_j(z)`: each `e_j` is a
-holomorphic section of the nontrivial flat line `N ^ j`, hence vanishes
-(`Differentiable.eq_zero_of_add_eq_smul`). Then `∏ (W - v) = Wᵐ`, and every fibre coordinate is `0`.
+The main result is that when $`\psi` has infinite order, so that no positive power $`N^j` is a
+trivial line, every nonconstant holomorphic map $`u` from a compact connected Riemann surface into
+$`N` lies on the zero section ({forward}`TauCeti.FlatLine.exists_eq_mk_zero_of_mdifferentiable`).
+The projection $`f` of $`u` to the torus is either constant, and then $`u` lies in one fibre
+$`\mathbb{C}` and is constant by the maximum principle, or a branched covering of some degree $`m`.
+In the second case, choose a lift $`z \in \mathbb{C}` of a point of the torus; every point $`x` of
+the fibre of $`f` over $`[z]` has a fibre coordinate $`v` with $`u(x) = [(z, v)]`. The elementary
+symmetric functions $`e_j(z)` of these coordinates, counted with the local multiplicities of $`f`,
+are holomorphic in $`z`, also across the branch values of $`f`
+({name}`TauCeti.RiemannSurface.analyticAt_esymm_map_fiberMultiset`). Moving the lift by a lattice
+vector $`\omega` multiplies every coordinate by $`\psi \omega`, so
+$`e_j(z + \omega) = \psi(\omega)^j e_j(z)`: each $`e_j` is a holomorphic section of the nontrivial
+flat line $`N^j`, hence vanishes ({name}`Differentiable.eq_zero_of_add_eq_smul`). Then
+$`\prod (W - v) = W^m`, and every fibre coordinate is $`0`.
 
-The hypothesis holds as soon as one holonomy `ψ ω₀` has infinite order, for instance for the
-holonomy `exp (2π i c ω)` of a homomorphism `c : L → ℝ` taking an irrational value. A flat line
-with such holonomy is the model of the normal bundle of an embedded square-zero torus in
-Taubes's count of pseudoholomorphic curves in symplectic four-manifolds, with an integrable
-complex structure on a neighbourhood of the torus. In that model the theorem says that the only
-compact holomorphic curves near the torus are the torus itself and its branched covers. Some
-condition on `ψ` is needed: if `ψ ^ k = 1`, the curves `{vᵏ = c}`, `c ≠ 0`, are compact and miss
-the zero section.
+The hypothesis holds as soon as one holonomy $`\psi \omega_0` has infinite order, for instance for
+the holonomy $`\exp(2\pi i c(\omega))` of a homomorphism $`c : L \to \mathbb{R}` taking an
+irrational value. A flat line with such holonomy is the model of the normal bundle of an embedded
+square-zero torus in Taubes's count of pseudoholomorphic curves in symplectic four-manifolds, with
+an integrable complex structure on a neighbourhood of the torus. In that model the theorem says that
+the only compact holomorphic curves near the torus are the torus itself and its branched covers.
+Some condition on $`\psi` is needed: if $`\psi^k = 1`, the curves $`\{v^k = c\}`, $`c \ne 0`, are
+compact and miss the zero section.
 
 ## Main definitions
 
-* `TauCeti.FlatLine ψ`: the total space of the flat line of holonomy `ψ` over `ℂ / L`.
-* `TauCeti.FlatLine.proj`: its projection to the torus.
-* `TauCeti.FlatLine.fiberCoord`: the fibre coordinate of a point over a lift of its base point.
+* {forward_lean}`TauCeti.FlatLine ψ`: the total space of the flat line of holonomy $`\psi` over
+  $`\mathbb{C} / L`.
+* {forward}`TauCeti.FlatLine.proj`: its projection to the torus.
+* {forward}`TauCeti.FlatLine.fiberCoord`: the fibre coordinate of a point over a lift of its base
+  point.
 
 ## Main results
 
-* `TauCeti.FlatLine.contMDiff_proj`: the projection is holomorphic.
-* `TauCeti.FlatLine.contMDiffAt_fiberCoord`: the fibre coordinate over a continuous lift of the
-  base point is as regular as the map into the flat line.
-* `TauCeti.FlatLine.contDiff_fiberCoord_self`: the fibre coordinate of a `C^n` map lying over the
-  projection `ℂ → ℂ / L` is `C^n`.
-* `TauCeti.FlatLine.exists_eq_mk_zero_of_mdifferentiable`: compact holomorphic curves in a flat
-  line of infinite order lie on the zero section.
+* {forward}`TauCeti.FlatLine.contMDiff_proj`: the projection is holomorphic.
+* {forward}`TauCeti.FlatLine.contMDiffAt_fiberCoord`: the fibre coordinate over a continuous lift of
+  the base point is as regular as the map into the flat line.
+* {forward}`TauCeti.FlatLine.contDiff_fiberCoord_self`: the fibre coordinate of a $`C^n` map lying
+  over the projection $`\mathbb{C} \to \mathbb{C} / L` is $`C^n`.
+* {forward}`TauCeti.FlatLine.exists_eq_mk_zero_of_mdifferentiable`: compact holomorphic curves in a
+  flat line of infinite order lie on the zero section.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
   §8 (elementary symmetric functions of the values of a function along the fibres of a branched
   covering).
-* Christina Birkenhake and Herbert Lange, *Complex Abelian Varieties*, second edition,
+* Christina Birkenhake and Herbert Lange, _Complex Abelian Varieties_, second edition,
   Grundlehren der mathematischen Wissenschaften 302, Springer, 2004, Chapter 2 (flat line bundles
   on complex tori and their sections).
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
   44 (1996), 818–893 (square-zero tori and the flat model of their normal bundles).
 -/
 
@@ -91,16 +99,17 @@ namespace TauCeti
 
 variable {L : Submodule ℤ ℂ} (ψ : AddChar L Circle)
 
-/-- The lattice `L`, acting on `ℂ × ℂ` through the unitary character `ψ` by
-`ω +ᵥ (z, v) = (z + ω, ψ ω v)`. The orbit space of this action is the total space of the flat
-line of holonomy `ψ` over the torus `ℂ / L` (`TauCeti.FlatLine`). -/
+/-- The lattice {lean}`L`, acting on $`\mathbb{C} \times \mathbb{C}` through the unitary character
+$`\psi` by $`\omega +_{\mathrm{v}} (z, v) = (z + \omega, \psi(\omega) v)`. The orbit space of this
+action is the total space of the flat line of holonomy $`\psi` over the torus $`\mathbb{C} / L`
+({forward}`TauCeti.FlatLine`). -/
 def FlatLineLattice (_ψ : AddChar L Circle) : Type := L
 
 namespace FlatLineLattice
 
 instance : AddCommGroup (FlatLineLattice ψ) := inferInstanceAs (AddCommGroup L)
 
-/-- The lattice vector underlying an element of `FlatLineLattice ψ`. -/
+/-- The lattice vector underlying an element of {lean}`FlatLineLattice ψ`. -/
 def toLattice : FlatLineLattice ψ ≃+ L := AddEquiv.refl _
 
 instance : AddAction (FlatLineLattice ψ) (ℂ × ℂ) where
@@ -122,8 +131,8 @@ theorem vadd_def (ω : FlatLineLattice ψ) (p : ℂ × ℂ) :
     ω +ᵥ p = (p.1 + (toLattice ψ ω : ℂ), (ψ (toLattice ψ ω) : ℂ) * p.2) :=
   (rfl)
 
-/-- The first projection `(z, v) ↦ z`, equivariant from the action of `FlatLineLattice ψ` to the
-translation action of `L` on `ℂ`. -/
+/-- The first projection $`(z, v) \mapsto z`, equivariant from the action of
+{lean}`FlatLineLattice ψ` to the translation action of {lean}`L` on $`\mathbb{C}`. -/
 def fstHom : ℂ × ℂ →ₑ[toLattice ψ] ℂ where
   toFun := Prod.fst
   map_vadd' ω p := by simp [Submodule.vadd_def, add_comm]
@@ -132,7 +141,8 @@ def fstHom : ℂ × ℂ →ₑ[toLattice ψ] ℂ where
 theorem fstHom_apply (p : ℂ × ℂ) : fstHom ψ p = p.1 :=
   (rfl)
 
-/-- The action is free: already its first coordinate, a translation by `ω`, determines `ω`. -/
+/-- The action is free: already its first coordinate, a translation by $`\omega`, determines
+$`\omega`. -/
 instance : IsCancelVAdd (FlatLineLattice ψ) (ℂ × ℂ) :=
   (fstHom ψ).isCancelVAdd (toLattice ψ).injective
 
@@ -156,24 +166,26 @@ instance (n : WithTop ℕ∞) : ContMDiffConstVAdd 𝓘(ℝ, ℂ × ℂ) n (Flat
     fun_prop⟩
 
 /-- The action is properly discontinuous because its first coordinate is the translation action
-of the discrete lattice `L` on `ℂ`. -/
+of the discrete lattice {lean}`L` on $`\mathbb{C}`. -/
 instance [DiscreteTopology L] : ProperlyDiscontinuousVAdd (FlatLineLattice ψ) (ℂ × ℂ) :=
   (fstHom ψ).properlyDiscontinuousVAdd (toLattice ψ).injective continuous_fst
 
 end FlatLineLattice
 
-/-- The total space of the flat unitary line of holonomy `ψ` over the complex torus `ℂ / L`: the
-orbit space of `ℂ × ℂ` under `ω +ᵥ (z, v) = (z + ω, ψ ω v)`. For a full lattice `L` it is a
+/-- The total space of the flat unitary line of holonomy {lean}`ψ` over the complex torus
+$`\mathbb{C} / L`: the orbit space of $`\mathbb{C} \times \mathbb{C}` under
+$`\omega +_{\mathrm{v}} (z, v) = (z + \omega, \psi(\omega) v)`. For a full lattice {lean}`L` it is a
 complex manifold of dimension two, and the orbit projection is a local biholomorphism
-(`AddAction.instIsManifoldQuotient`, `TauCeti.isLocalDiffeomorph_addQuotientMk`). -/
+({name}`AddAction.instIsManifoldQuotient`, {name}`TauCeti.isLocalDiffeomorph_addQuotientMk`). -/
 abbrev FlatLine := AddAction.orbitRel.Quotient (FlatLineLattice ψ) (ℂ × ℂ)
 
 namespace FlatLine
 
 variable {ψ}
 
-/-- Two points `p` and `q` of `ℂ × ℂ` represent the same point of the flat line exactly when
-`p = (q.1 + ω, ψ ω q.2)` for a lattice vector `ω`. -/
+/-- Two points {lean}`p` and {lean}`q` of $`\mathbb{C} \times \mathbb{C}` represent the same point
+of the flat line exactly when $`p = (q_1 + \omega, \psi(\omega) q_2)` for a lattice vector
+$`\omega`. -/
 theorem mk_eq_mk_iff {p q : ℂ × ℂ} :
     (Quotient.mk _ p : FlatLine ψ) = Quotient.mk _ q ↔
       ∃ ω : L, p.1 = q.1 + ω ∧ p.2 = (ψ ω : ℂ) * q.2 := by
@@ -183,12 +195,14 @@ theorem mk_eq_mk_iff {p q : ℂ × ℂ} :
   · simpa [Prod.ext_iff, eq_comm] using h
   · simpa [Prod.ext_iff, eq_comm] using h
 
-/-- The point `(z + ω, ψ ω v)` represents the same point of the flat line as `(z, v)`. -/
+/-- The point $`(z + \omega, \psi \omega v)` represents the same point of the flat line as
+$`(z, v)`. -/
 theorem mk_add_mul (z v : ℂ) (ω : L) :
     (Quotient.mk _ (z + ω, (ψ ω : ℂ) * v) : FlatLine ψ) = Quotient.mk _ (z, v) :=
   mk_eq_mk_iff.2 ⟨ω, rfl, rfl⟩
 
-/-- The projection of the flat line to the torus `ℂ / L`, induced by `(z, v) ↦ z`. -/
+/-- The projection of the flat line to the torus $`\mathbb{C} / L`, induced by $`(z, v) \mapsto z`.
+-/
 def proj : FlatLine ψ → AddAction.orbitRel.Quotient L ℂ :=
   Quotient.lift (fun p ↦ Quotient.mk _ p.1) fun p q ⟨ω, h⟩ ↦
     L.orbitRelQuotient_mk_eq_mk_iff.2 (by simp [← h])
@@ -198,7 +212,8 @@ theorem proj_mk (p : ℂ × ℂ) :
     proj (Quotient.mk _ p : FlatLine ψ) = Quotient.mk (AddAction.orbitRel L ℂ) p.1 :=
   (rfl)
 
-/-- A point of the flat line over `[z]` has a representative `(z, v)` over the lift `z` itself. -/
+/-- A point of the flat line over $`[z]` has a representative $`(z, v)` over the lift {lean}`z`
+itself. -/
 theorem exists_eq_mk_of_proj_eq {x : FlatLine ψ} {z : ℂ}
     (hx : proj x = Quotient.mk (AddAction.orbitRel L ℂ) z) :
     ∃ v, x = Quotient.mk _ (z, v) := by
@@ -223,13 +238,14 @@ theorem contMDiff_proj (n : WithTop ℕ∞) : ContMDiff 𝓘(ℂ, ℂ × ℂ) �
 /-! ### The fibre coordinate over a lift of the base point -/
 
 open Classical in
-/-- The fibre coordinate of a point `x` of the flat line over a lift `z ∈ ℂ` of its base point: the
-unique `v` with `x = [(z, v)]`, and `0` if `x` does not lie over `[z]`. -/
+/-- The fibre coordinate of a point {lean}`x` of the flat line over a lift $`z \in \mathbb{C}` of
+its base point: the unique $`v` with $`x = [(z, v)]`, and $`0` if {lean}`x` does not lie over
+$`[z]`. -/
 def fiberCoord (z : ℂ) (x : FlatLine ψ) : ℂ :=
   if h : ∃ v, x = Quotient.mk _ (z, v) then h.choose else 0
 
 omit [DiscreteTopology L] in
-/-- The fibre coordinate of `[(z, v)]` over the lift `z` of its base point is `v`. -/
+/-- The fibre coordinate of $`[(z, v)]` over the lift {lean}`z` of its base point is {lean}`v`. -/
 @[simp]
 theorem fiberCoord_mk (z v : ℂ) :
     fiberCoord z (Quotient.mk _ (z, v) : FlatLine ψ) = v := by
@@ -240,7 +256,8 @@ theorem fiberCoord_mk (z v : ℂ) :
   simpa [hω] using h₂
 
 omit [DiscreteTopology L] in
-/-- A point `x` lying over `[z]` is `[(z, v)]` for its fibre coordinate `v` over the lift `z`. -/
+/-- A point {lean}`x` lying over $`[z]` is $`[(z, v)]` for its fibre coordinate $`v` over the lift
+{lean}`z`. -/
 theorem mk_fiberCoord {z : ℂ} {x : FlatLine ψ}
     (hx : proj x = Quotient.mk (AddAction.orbitRel L ℂ) z) :
     Quotient.mk _ (z, fiberCoord z x) = x := by
@@ -249,27 +266,28 @@ theorem mk_fiberCoord {z : ℂ} {x : FlatLine ψ}
   exact h.choose_spec.symm
 
 omit [DiscreteTopology L] in
-/-- The fibre coordinate of `[(z, v)]` over the lift `z + ω` of its base point, for a lattice vector
-`ω`, is `ψ ω * v`. -/
+/-- The fibre coordinate of $`[(z, v)]` over the lift $`z + \omega` of its base point, for a lattice
+vector {lean}`ω`, is {lean}`ψ ω * v`. -/
 @[simp]
 theorem fiberCoord_add_mk (z v : ℂ) (ω : L) :
     fiberCoord (z + ω) (Quotient.mk _ (z, v) : FlatLine ψ) = ψ ω * v := by
   rw [← mk_add_mul z v ω, fiberCoord_mk]
 
 omit [DiscreteTopology L] in
-/-- Moving the lift of the base point by a lattice vector `ω` multiplies the fibre coordinate by the
-holonomy `ψ ω`. -/
+/-- Moving the lift of the base point by a lattice vector {lean}`ω` multiplies the fibre coordinate
+by the holonomy {lean}`ψ ω`. -/
 theorem fiberCoord_add {z : ℂ} {x : FlatLine ψ}
     (hx : proj x = Quotient.mk (AddAction.orbitRel L ℂ) z) (ω : L) :
     fiberCoord (z + ω) x = ψ ω * fiberCoord z x := by
   conv_lhs => rw [← mk_fiberCoord hx]
   rw [fiberCoord_add_mk]
 
-/-- **Locally, the fibre coordinate is a holonomy multiple of a chart coordinate.** Let `u` be a map
-into the flat line, continuous at `x`, and `z` a lift of its base point near `x`, continuous at `x`.
-Then for one lattice vector `ω`, near `x` the fibre coordinate of `u x'` over `z x'` is `ψ ω` times
-the second coordinate of `u x'` in the chart of the flat line at `u x`: the first coordinate of
-that chart differs from `z` by a lattice vector, which is constant near `x`. -/
+/-- *Locally, the fibre coordinate is a holonomy multiple of a chart coordinate.* Let {lean}`u` be a
+map into the flat line, continuous at {lean}`x`, and {lean}`z` a lift of its base point near
+{lean}`x`, continuous at {lean}`x`. Then for one lattice vector $`\omega`, near {lean}`x` the fibre
+coordinate of $`u(x')` over $`z(x')` is $`\psi \omega` times the second coordinate of $`u(x')` in
+the chart of the flat line at {lean}`u x`: the first coordinate of that chart differs from {lean}`z`
+by a lattice vector, which is constant near {lean}`x`. -/
 theorem exists_eventually_fiberCoord_eq {X : Type*} [TopologicalSpace X] {u : X → FlatLine ψ}
     {z : X → ℂ} {x : X} (hu : ContinuousAt u x) (hz : ContinuousAt z x)
     (hb : ∀ᶠ x' in 𝓝 x, proj (u x') = Quotient.mk (AddAction.orbitRel L ℂ) (z x')) :
@@ -293,11 +311,12 @@ theorem exists_eventually_fiberCoord_eq {X : Type*} [TopologicalSpace X] {u : X 
   generalize c (u x') = p at h₁ h₂ ⊢
   rw [h₂, ← h₁, fiberCoord_add_mk]
 
-/-- **The fibre coordinate is holomorphic over a chart of the torus.** Let `u` be a map into the
-flat line, holomorphic at `x`, and let `e` be a chart of the torus whose source contains the base
-point of `u x`. Then the fibre coordinate of `u` over the lift `e (proj (u x'))` of the base point
-is holomorphic at `x`: near `x` it is `ψ ω` times the second coordinate of a holomorphic lift of
-`u` to `ℂ × ℂ`, for a fixed lattice vector `ω`. -/
+/-- *The fibre coordinate is holomorphic over a chart of the torus.* Let {lean}`u` be a map into the
+flat line, holomorphic at {lean}`x`, and let {lean}`e` be a chart of the torus whose source contains
+the base point of {lean}`u x`. Then the fibre coordinate of {lean}`u` over the lift
+$`e(\operatorname{proj}(u(x')))` of the base point is holomorphic at {lean}`x`: near {lean}`x` it is
+$`\psi \omega` times the second coordinate of a holomorphic lift of {lean}`u` to
+$`\mathbb{C} \times \mathbb{C}`, for a fixed lattice vector $`\omega`. -/
 private theorem mdifferentiableAt_fiberCoord {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X]
     {u : X → FlatLine ψ} {x : X} (hu : MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ, ℂ × ℂ) u x)
     {e : OpenPartialHomeomorph (AddAction.orbitRel.Quotient L ℂ) ℂ}
@@ -316,12 +335,13 @@ private theorem mdifferentiableAt_fiberCoord {X : Type*} [TopologicalSpace X] [C
   exact (DifferentiableAt.mdifferentiableAt ((differentiableAt_const _).mul
     differentiableAt_snd)).comp (g := fun p : ℂ × ℂ ↦ (ψ ω : ℂ) * p.2) x hlift
 
-/-- **The fibre coordinate over a continuous lift is smooth.** Let `u` be a map into the flat line
-and `z` a lift of its base point near `x`, continuous at `x`, such as a fixed lift `z₀` of a
-constant base point or the identity lift of a map lying over the projection `ℂ → ℂ / L`. If `u` is
-`C^n` at `x` for the underlying real manifold structure, so is its fibre coordinate over the lift
-`z`: near `x` it is `ψ ω` times the second coordinate of `u` in a chart of the flat line, for a
-fixed lattice vector `ω`. -/
+/-- *The fibre coordinate over a continuous lift is smooth.* Let {lean}`u` be a map into the flat
+line and {lean}`z` a lift of its base point near {lean}`x`, continuous at {lean}`x`, such as a fixed
+lift $`z_0` of a constant base point or the identity lift of a map lying over the projection
+$`\mathbb{C} \to \mathbb{C} / L`. If {lean}`u` is $`C^n` at {lean}`x` for the underlying real
+manifold structure, so is its fibre coordinate over the lift {lean}`z`: near {lean}`x` it is
+$`\psi \omega` times the second coordinate of {lean}`u` in a chart of the flat line, for a fixed
+lattice vector $`\omega`. -/
 theorem contMDiffAt_fiberCoord {X EX HX : Type*} [TopologicalSpace X] [NormedAddCommGroup EX]
     [NormedSpace ℝ EX] [TopologicalSpace HX] {IX : ModelWithCorners ℝ EX HX} [ChartedSpace HX X]
     {n : WithTop ℕ∞} {u : X → FlatLine ψ} {z : X → ℂ} {x : X}
@@ -337,10 +357,10 @@ theorem contMDiffAt_fiberCoord {X EX HX : Type*} [TopologicalSpace X] [NormedAdd
   exact (contMDiffAt_iff_contDiffAt.2 ((contDiffAt_const (c := (ψ ω : ℂ))).mul
     contDiffAt_snd)).comp (g := fun p : ℂ × ℂ ↦ (ψ ω : ℂ) * p.2) x hlift
 
-/-- **The fibre coordinate of a map over the projection is as regular as the map.** If
-`u : ℂ → N` is `C^n` for the real manifold structures and lies over the projection `ℂ → ℂ / L`,
-`proj (u z) = [z]`, then its fibre coordinate `z ↦ fiberCoord z (u z)` over the identity lift is
-`C^n`. -/
+/-- *The fibre coordinate of a map over the projection is as regular as the map.* If
+$`u : \mathbb{C} \to N` is $`C^n` for the real manifold structures and lies over the projection
+$`\mathbb{C} \to \mathbb{C} / L`, $`\operatorname{proj}(u(z)) = [z]`, then its fibre coordinate
+{lean}`fun z ↦ fiberCoord z (u z)` over the identity lift is $`C^n`. -/
 theorem contDiff_fiberCoord_self {n : WithTop ℕ∞} {u : ℂ → FlatLine ψ}
     (hu : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ × ℂ) n u)
     (hb : ∀ z, proj (u z) = Quotient.mk (AddAction.orbitRel L ℂ) z) :
@@ -360,9 +380,9 @@ private theorem mdifferentiable_proj_comp (hu : MDifferentiable 𝓘(ℂ) 𝓘(�
 
 omit [T2Space X] in
 /-- A nonconstant holomorphic map from a compact connected Riemann surface to the flat line has a
-projection to the torus which is constant near no point: otherwise the projection is constant,
-the fibre coordinate of `u` over a fixed lift of its value is a holomorphic function on the compact
-surface `X`, hence constant, and so is `u`. -/
+projection to the torus which is constant near no point: otherwise the projection is constant, the
+fibre coordinate of {lean}`u` over a fixed lift of its value is a holomorphic function on the
+compact surface {lean}`X`, hence constant, and so is {lean}`u`. -/
 private theorem not_eventuallyConst_proj_comp (hu : MDifferentiable 𝓘(ℂ) 𝓘(ℂ, ℂ × ℂ) u)
     (hne : ∃ x x', u x ≠ u x') (x₁ : X) : ¬EventuallyConst (fun x ↦ proj (u x)) (𝓝 x₁) := by
   intro hx₁
@@ -379,15 +399,16 @@ private theorem not_eventuallyConst_proj_comp (hu : MDifferentiable 𝓘(ℂ) �
   obtain ⟨x, x', hxx'⟩ := hne
   exact hxx' (by rw [← hmk x, ← hmk x', hg.apply_eq_of_compactSpace x x'])
 
-/-- The `j`-th elementary symmetric function of the fibre coordinates over `z` of the points of `u`
-lying over `[z]`, counted with the local multiplicities of the projection of `u` to the torus. -/
+/-- The {lean}`j`-th elementary symmetric function of the fibre coordinates over {lean}`z` of the
+points of {lean}`u` lying over $`[z]`, counted with the local multiplicities of the projection of
+{lean}`u` to the torus. -/
 private def fiberEsymm (u : X → FlatLine ψ) (j : ℕ) (z : ℂ) : ℂ :=
   ((RiemannSurface.fiberMultiset (fun x ↦ proj (u x)) (Quotient.mk _ z)).map
     fun x ↦ fiberCoord z (u x)).esymm j
 
 omit [IsManifold 𝓘(ℂ) 1 X] [CompactSpace X] [T2Space X] [ConnectedSpace X] in
-/-- The symmetric functions of the fibre coordinates are quasi-periodic with multiplier `ψ ^ j`:
-they are holomorphic sections of the `j`-th power of the flat line. -/
+/-- The symmetric functions of the fibre coordinates are quasi-periodic with multiplier $`\psi^j`:
+they are holomorphic sections of the {lean}`j`-th power of the flat line. -/
 private theorem fiberEsymm_add (hfin : ∀ y, ((fun x ↦ proj (u x)) ⁻¹' {y}).Finite) (j : ℕ)
     (z : ℂ) (ω : L) : fiberEsymm u j (z + ω) = (ψ ω : ℂ) ^ j * fiberEsymm u j z := by
   have hz : (Quotient.mk (AddAction.orbitRel L ℂ) (z + ω)) = Quotient.mk _ z :=
@@ -398,9 +419,10 @@ private theorem fiberEsymm_add (hfin : ∀ y, ((fun x ↦ proj (u x)) ⁻¹' {y}
   exact fiberCoord_add ((RiemannSurface.mem_fiberMultiset (hfin _)).1 hx).1 ω
 
 /-- The symmetric functions of the fibre coordinates are entire. Near the coordinate of a chart of
-the torus at `[z₀]`, they are the elementary symmetric functions of a holomorphic function along the
-fibres of the projection of `u`, which are holomorphic across branch values; the coordinate is a
-translate of `z₀` by a lattice vector, and quasi-periodicity moves the conclusion to `z₀`. -/
+the torus at $`[z_0]`, they are the elementary symmetric functions of a holomorphic function along
+the fibres of the projection of {lean}`u`, which are holomorphic across branch values; the
+coordinate is a translate of $`z_0` by a lattice vector, and quasi-periodicity moves the conclusion
+to $`z_0`. -/
 private theorem differentiable_fiberEsymm (hu : MDifferentiable 𝓘(ℂ) 𝓘(ℂ, ℂ × ℂ) u)
     (hne : ∃ x x', u x ≠ u x') (j : ℕ) : Differentiable ℂ (fiberEsymm u j) := by
   intro z₀
@@ -438,11 +460,12 @@ private theorem differentiable_fiberEsymm (hu : MDifferentiable 𝓘(ℂ) 𝓘(�
   exact (differentiableAt_const _).mul (DifferentiableAt.comp (g := fiberEsymm u j)
     (f := fun z ↦ z + (γ : ℂ)) z₀ hd (differentiableAt_id.add_const _))
 
-/-- **A compact holomorphic curve in a flat line of infinite order lies on the zero section.** Let
-`ψ` be a unitary character of a full lattice `L` of infinite order, so that no positive power of
-the flat line `N` of `ψ` over the torus `ℂ / L` is trivial; this holds as soon as one holonomy
-`ψ ω₀` has infinite order. Let `u : X → N` be a nonconstant holomorphic map from a compact
-connected Riemann surface. Then every point of `u` lies on the zero section `{[(z, 0)]}`. -/
+/-- *A compact holomorphic curve in a flat line of infinite order lies on the zero section.* Let
+{lean}`ψ` be a unitary character of a full lattice {lean}`L` of infinite order, so that no positive
+power of the flat line $`N` of {lean}`ψ` over the torus $`\mathbb{C} / L` is trivial; this holds as
+soon as one holonomy $`\psi \omega_0` has infinite order. Let $`u : X \to N` be a nonconstant
+holomorphic map from a compact connected Riemann surface. Then every point of {lean}`u` lies on the
+zero section $`\{[(z, 0)]\}`. -/
 theorem exists_eq_mk_zero_of_mdifferentiable [IsZLattice ℝ L]
     (hu : MDifferentiable 𝓘(ℂ) 𝓘(ℂ, ℂ × ℂ) u) (hne : ∃ x x', u x ≠ u x') (hψ : ¬IsOfFinOrder ψ)
     (x : X) :

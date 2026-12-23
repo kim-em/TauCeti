@@ -12,77 +12,98 @@ public import TauCeti.Analysis.SpecialFunctions.Elliptic.Weierstrass.Zeta
 import Mathlib.LinearAlgebra.FreeModule.Finite.CardQuotient
 import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Defs
 import TauCeti.Analysis.SpecialFunctions.Exp.Periodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The period lattice of a point of the upper half-plane
 
-A point `z` of the upper half-plane determines the period pair `(z, 1)`
-(`UpperHalfPlane.periodPair`), whose lattice is `ℤ z + ℤ`. With `q = e^(2π i z)`, the exponential
-map `x ↦ e^(2π i x)` identifies `ℂ / (ℤ z + ℤ)` with `ℂˣ / q^ℤ`
-(`UpperHalfPlane.latticeQuotientEquivZPowers`).
+A point $`z` of the upper half-plane determines the period pair $`(z, 1)`
+({forward}`UpperHalfPlane.periodPair`), whose lattice is $`\mathbb{Z} z + \mathbb{Z}`. With
+$`q = e^{2\pi i z}`, the exponential map $`x \mapsto e^{2\pi i x}` identifies
+$`\mathbb{C} / (\mathbb{Z} z + \mathbb{Z})` with $`\mathbb{C}^x / q^{\mathbb{Z}}`
+({forward}`UpperHalfPlane.latticeQuotientEquivZPowers`).
 
-Under `γ ∈ SL(2, ℤ)` the lattice of `γ z` is `(c z + d)⁻¹ (ℤ z + ℤ)`
-(`UpperHalfPlane.div_denom_mem_lattice_periodPair_smul_iff`,
-`UpperHalfPlane.lattice_periodPair_smul`), and conversely two lattices `ℤ z + ℤ` and `ℤ z' + ℤ` are
-homothetic only if `z` and `z'` lie in the same `SL(2, ℤ)`-orbit
-(`UpperHalfPlane.exists_smul_eq_and_denom_eq_of_lattice_periodPair_eq`).
+Under $`\gamma \in \operatorname{SL}(2, \mathbb{Z})` the lattice of $`\gamma z` is
+$`(c z + d)^{-1} (\mathbb{Z} z + \mathbb{Z})`
+({forward}`UpperHalfPlane.div_denom_mem_lattice_periodPair_smul_iff`,
+{forward}`UpperHalfPlane.lattice_periodPair_smul`), and conversely two lattices
+$`\mathbb{Z} z + \mathbb{Z}` and $`\mathbb{Z} z' + \mathbb{Z}` are homothetic only if $`z` and $`z'`
+lie in the same $`\operatorname{SL}(2, \mathbb{Z})`-orbit
+({forward}`UpperHalfPlane.exists_smul_eq_and_denom_eq_of_lattice_periodPair_eq`).
 
-More generally, `ℂˣ` acts on period pairs by rescaling, `c • (ω₁, ω₂) = (c ω₁, c ω₂)`, with
-lattice `c Λ`; this multiplies the lattice sums `G n` by `c⁻ⁿ`, `℘(c z)` by `c⁻²`, `℘'(c z)` by
-`c⁻³`, `℘''(c z)` by `c⁻⁴`, and `ζ(c z)` and the quasi-periods by `c⁻¹`, and every lattice is a
-rescaling of `ℤ τ + ℤ` for some `τ` in the upper half-plane. For `c Λ ⊆ Λ'` the index `[Λ' : c Λ]`
-is the absolute value of the determinant of `c` in the two lattice bases, so it is finite.
+More generally, $`\mathbb{C}^x` acts on period pairs by rescaling,
+$`c \cdot (\omega_1, \omega_2) = (c \omega_1, c \omega_2)`, with lattice $`c \Lambda`; this
+multiplies the lattice sums {forward_lean (ns := PeriodPair)}`G n` by $`c^{-n}`, $`\mathcal{P}(c z)`
+by $`c^{-2}`, $`\mathcal{P}'(c z)` by $`c^{-3}`, $`\mathcal{P}''(c z)` by $`c^{-4}`, and
+$`\zeta(c z)` and the quasi-periods by $`c^{-1}`, and every lattice is a rescaling of
+$`\mathbb{Z} \tau + \mathbb{Z}` for some $`\tau` in the upper half-plane. For
+$`c \Lambda \subseteq \Lambda'` the index $`[\Lambda' : c \Lambda]` is the absolute value of the
+determinant of $`c` in the two lattice bases, so it is finite.
 
 For the lattice series over integer pairs, row sums, and holomorphicity of division values, see
-`TauCeti.Analysis.Complex.UpperHalfPlane.PeriodPair.Series`. For homothety classes and complex
-multiplier orders, see `TauCeti.Analysis.Complex.UpperHalfPlane.PeriodPair.Homothety`.
+{module -checked}`TauCeti.Analysis.Complex.UpperHalfPlane.PeriodPair.Series`. For homothety classes
+and complex multiplier orders, see
+{module -checked}`TauCeti.Analysis.Complex.UpperHalfPlane.PeriodPair.Homothety`.
 
 ## Main definitions
 
-* `UpperHalfPlane.periodPair`: the period pair `(z, 1)`.
-* `UpperHalfPlane.latticeQuotientEquivZPowers`: for `q = e^(2π i z)`, the map `x ↦ e^(2π i x)`
-  induces `ℂ / (ℤ z + ℤ) ≃ ℂˣ / q^ℤ`.
-* `PeriodPair.instMulActionUnitsComplex`: the rescaling action `c • (ω₁, ω₂) = (c ω₁, c ω₂)`.
-* `PeriodPair.latticeSMulEquiv`: multiplication by `c` from the lattice of `L` to that of `c • L`.
+* {forward}`UpperHalfPlane.periodPair`: the period pair $`(z, 1)`.
+* {forward}`UpperHalfPlane.latticeQuotientEquivZPowers`: for $`q = e^{2\pi i z}`, the map
+  $`x \mapsto e^{2\pi i x}` induces
+  $`\mathbb{C} / (\mathbb{Z} z + \mathbb{Z}) \simeq \mathbb{C}^x / q^{\mathbb{Z}}`.
+* {forward}`PeriodPair.instMulActionUnitsComplex`: the rescaling action
+  $`c \cdot (\omega_1, \omega_2) = (c \omega_1, c \omega_2)`.
+* {forward}`PeriodPair.latticeSMulEquiv`: multiplication by $`c` from the lattice of $`L` to that of
+  $`c \cdot L`.
 
 ## Main results
 
-* `UpperHalfPlane.weierstrassP_periodPair_div_eq_val`: the division value
-  `℘((b₀ z + b₁) / N; ℤ z + ℤ)` depends only on `b ∈ ℤ²` modulo `N`.
-* `UpperHalfPlane.mem_zpowers_iff_mem_lattice_periodPair`,
-  `UpperHalfPlane.exists_cexp_eq_zpow_iff_mem_lattice_periodPair`: for `q = e^(2π i z)`, the map
-  `x ↦ e^(2π i x)` carries exactly the lattice `ℤ z + ℤ` into `q^ℤ`.
-* `UpperHalfPlane.intCast_mul_smul_add_intCast`: the lattice points of `γ z` in terms of those
-  of `z`.
-* `UpperHalfPlane.div_denom_mem_lattice_periodPair_smul_iff`: the lattice of `γ z` is
-  `(c z + d)⁻¹` times that of `z`.
-* `PeriodPair.lattice_smul`: the lattice of `c • L` is `c Λ`.
-* `PeriodPair.relIndex_lattice_smul_eq_natAbs`, `PeriodPair.relIndex_lattice_smul_ne_zero`: for
-  `c Λ ⊆ Λ'`, the index `[Λ' : c Λ]` is the absolute value of the determinant of the integer
-  matrix of `c` in the two lattice bases, and is finite.
-* `PeriodPair.relIndex_div_mul_mem_lattice`: with `n = [Λ' : c Λ]`, `(n / c) Λ' ⊆ Λ`.
-* `PeriodPair.G_smul`, `PeriodPair.g₂_smul`, `PeriodPair.g₃_smul`,
-  `PeriodPair.weierstrassP_smul`, `PeriodPair.derivWeierstrassP_smul`,
-  `PeriodPair.deriv_derivWeierstrassP_smul`: rescaling the lattice by `c` rescales `G n` by `c⁻ⁿ`,
-  `℘` by `c⁻²`, `℘'` by `c⁻³` and `℘''` by `c⁻⁴`.
-* `PeriodPair.weierstrassZeta_smul`, `PeriodPair.quasiPeriod_smul`: rescaling the lattice by `c`
-  rescales `ζ` and the quasi-periods by `c⁻¹`.
-* `PeriodPair.G_eq_of_lattice_eq`, `PeriodPair.weierstrassP_eq_of_lattice_eq`,
-  `PeriodPair.derivWeierstrassP_eq_of_lattice_eq`: the lattice sums, `℘` and `℘'` depend only on
-  the lattice.
-* `PeriodPair.lattice_smul_eq_self_of_pow_eq_one`: if a primitive `n`-th root of unity preserves a
-  lattice, so does every `n`-th root of unity.
-* `PeriodPair.exists_lattice_eq_smul_periodPair`: every lattice is homothetic to `ℤ τ + ℤ`.
-* `UpperHalfPlane.lattice_periodPair_smul`: the lattice of `γ z` is `(c z + d)⁻¹ (ℤ z + ℤ)`, as a
-  rescaled period pair.
-* `UpperHalfPlane.intCast_mul_add_intCast_eq_zero_iff`: `z` and `1` are linearly independent
-  over `ℤ`.
-* `UpperHalfPlane.exists_smul_eq_and_denom_eq_of_lattice_periodPair_eq`: homothetic lattices
-  `ℤ z + ℤ` and `ℤ z' + ℤ` are related by `SL(2, ℤ)`.
-* `UpperHalfPlane.lattice_I_smul_periodPair_I`, `UpperHalfPlane.lattice_ρ_smul_periodPair_ρ`: the
-  lattices `ℤ i + ℤ` and `ℤ ρ + ℤ` are preserved by multiplication by `i` and by `ρ`.
-* `TauCeti.contMDiff_periodPair_periodMap_apply`: the periods `m τ(y) + k` of a `C^n` map
-  `τ : Y → ℍ` are `C^n`.
+* {forward}`UpperHalfPlane.weierstrassP_periodPair_div_eq_val`: the division value
+  $`\wp((b_0 z + b_1) / N; \mathbb{Z} z + \mathbb{Z})` depends only on $`b \in \mathbb{Z}^2` modulo
+  $`N`.
+* {forward}`UpperHalfPlane.mem_zpowers_iff_mem_lattice_periodPair`,
+  {forward}`UpperHalfPlane.exists_cexp_eq_zpow_iff_mem_lattice_periodPair`: for $`q = e^{2\pi i z}`,
+  the map $`x \mapsto e^{2\pi i x}` carries exactly the lattice $`\mathbb{Z} z + \mathbb{Z}` into
+  $`q^{\mathbb{Z}}`.
+* {forward}`UpperHalfPlane.intCast_mul_smul_add_intCast`: the lattice points of $`\gamma z` in terms
+  of those of $`z`.
+* {forward}`UpperHalfPlane.div_denom_mem_lattice_periodPair_smul_iff`: the lattice of $`\gamma z` is
+  $`(c z + d)^{-1}` times that of $`z`.
+* {forward}`PeriodPair.lattice_smul`: the lattice of $`c \cdot L` is $`c \Lambda`.
+* {forward}`PeriodPair.relIndex_lattice_smul_eq_natAbs`,
+  {forward}`PeriodPair.relIndex_lattice_smul_ne_zero`: for $`c \Lambda \subseteq \Lambda'`, the
+  index $`[\Lambda' : c \Lambda]` is the absolute value of the determinant of the integer matrix of
+  $`c` in the two lattice bases, and is finite.
+* {forward}`PeriodPair.relIndex_div_mul_mem_lattice`: with $`n = [\Lambda' : c \Lambda]`,
+  $`(n / c) \Lambda' \subseteq \Lambda`.
+* {forward}`PeriodPair.G_smul`, {forward}`PeriodPair.g₂_smul`, {forward}`PeriodPair.g₃_smul`,
+  {forward}`PeriodPair.weierstrassP_smul`, {forward}`PeriodPair.derivWeierstrassP_smul`,
+  {forward}`PeriodPair.deriv_derivWeierstrassP_smul`: rescaling the lattice by $`c` rescales
+  {forward_lean (ns := PeriodPair)}`G n` by $`c^{-n}`, {forward_lean}`℘` by $`c^{-2}`,
+  {forward_lean}`℘'` by $`c^{-3}` and {forward_lean}`℘''` by $`c^{-4}`.
+* {forward}`PeriodPair.weierstrassZeta_smul`, {forward}`PeriodPair.quasiPeriod_smul`: rescaling the
+  lattice by $`c` rescales $`\zeta` and the quasi-periods by $`c^{-1}`.
+* {forward}`PeriodPair.G_eq_of_lattice_eq`, {forward}`PeriodPair.weierstrassP_eq_of_lattice_eq`,
+  {forward}`PeriodPair.derivWeierstrassP_eq_of_lattice_eq`: the lattice sums, {forward_lean}`℘` and
+  {forward_lean}`℘'` depend only on the lattice.
+* {forward}`PeriodPair.lattice_smul_eq_self_of_pow_eq_one`: if a primitive $`n`-th root of unity
+  preserves a lattice, so does every $`n`-th root of unity.
+* {forward}`PeriodPair.exists_lattice_eq_smul_periodPair`: every lattice is homothetic to
+  $`\mathbb{Z} \tau + \mathbb{Z}`.
+* {forward}`UpperHalfPlane.lattice_periodPair_smul`: the lattice of $`\gamma z` is
+  $`(c z + d)^{-1} (\mathbb{Z} z + \mathbb{Z})`, as a rescaled period pair.
+* {forward}`UpperHalfPlane.intCast_mul_add_intCast_eq_zero_iff`: $`z` and $`1` are linearly
+  independent over $`\mathbb{Z}`.
+* {forward}`UpperHalfPlane.exists_smul_eq_and_denom_eq_of_lattice_periodPair_eq`: homothetic
+  lattices $`\mathbb{Z} z + \mathbb{Z}` and $`\mathbb{Z} z' + \mathbb{Z}` are related by
+  $`\operatorname{SL}(2, \mathbb{Z})`.
+* {forward}`UpperHalfPlane.lattice_I_smul_periodPair_I`,
+  {forward}`UpperHalfPlane.lattice_ρ_smul_periodPair_ρ`: the lattices $`\mathbb{Z} i + \mathbb{Z}`
+  and $`\mathbb{Z} \rho + \mathbb{Z}` are preserved by multiplication by $`i` and by $`\rho`.
+* {forward}`TauCeti.contMDiff_periodPair_periodMap_apply`: the periods $`m \tau(y) + k` of a $`C^n`
+  map $`\tau : Y \to \mathbb{H}` are $`C^n`.
 -/
 
 public section
@@ -94,7 +115,8 @@ open scoped MatrixGroups Real
 
 namespace UpperHalfPlane
 
-/-- The period pair `(z, 1)` of a point `z` of the upper half-plane; its lattice is `ℤ z + ℤ`. -/
+/-- The period pair $`(z, 1)` of a point {lean}`z` of the upper half-plane; its lattice is
+$`\mathbb{Z} z + \mathbb{Z}`. -/
 def periodPair (z : ℍ) : PeriodPair where
   ω₁ := z
   ω₂ := 1
@@ -114,18 +136,20 @@ lemma periodPair_ω₁ (z : ℍ) : z.periodPair.ω₁ = z := (rfl)
 @[simp]
 lemma periodPair_ω₂ (z : ℍ) : z.periodPair.ω₂ = 1 := (rfl)
 
-/-- The period ratio `1 / τ` of `(τ, 1)` has negative imaginary part. -/
+/-- The period ratio $`1 / \tau` of $`(\tau, 1)` has negative imaginary part. -/
 lemma periodPair_im_div_neg (τ : ℍ) : (τ.periodPair.ω₂ / τ.periodPair.ω₁).im < 0 := by
   simpa [one_div] using τ.im_inv_neg_coe_pos
 
-/-- The points `m z + n` with `m n : ℤ` lie in the lattice of `z.periodPair`. -/
+/-- The points {lean}`(m : ℂ) * z + n` with $`m n : \mathbb{Z}` lie in the lattice of
+{lean}`z.periodPair`. -/
 lemma intCast_mul_add_intCast_mem_lattice_periodPair (z : ℍ) (m n : ℤ) :
     (m : ℂ) * z + n ∈ z.periodPair.lattice :=
   mem_lattice.mpr ⟨m, n, by simp⟩
 
-/-- **The division values of `℘` depend only on the residue class.** For `b ∈ ℤ²`, the value
-`℘((b₀ z + b₁) / N; ℤ z + ℤ)` is the value at the least nonnegative residues of `b` modulo `N`:
-the two division points differ by a lattice vector. For `N = 0` both sides are `℘(0)`. -/
+/-- *The division values of {forward_lean}`℘` depend only on the residue class.* For
+$`b \in \mathbb{Z}^2`, the value $`\wp((b_0 z + b_1) / N; \mathbb{Z} z + \mathbb{Z})` is the value
+at the least nonnegative residues of {lean}`b` modulo {lean}`N`: the two division points differ by a
+lattice vector. For $`N = 0` both sides are $`\mathcal{P}(0)`. -/
 theorem weierstrassP_periodPair_div_eq_val {N : ℕ} (b : Fin 2 → ℤ) (z : ℍ) :
     ℘[z.periodPair] (((b 0 : ℂ) * z + b 1) / N) =
       ℘[z.periodPair] (((b 0 : ZMod N).val * (z : ℂ) + (b 1 : ZMod N).val) / N) := by
@@ -139,8 +163,9 @@ theorem weierstrassP_periodPair_div_eq_val {N : ℕ} (b : Fin 2 → ℤ) (z : �
   push_cast [periodPair_ω₁, periodPair_ω₂]
   ring
 
-/-- **The lattice `ℤ z + ℤ` and the powers of `q`**: with `q = e^(2π i z)` and `t = e^(2π i x)`,
-the unit `t` is an integer power of `q` exactly when `x ∈ ℤ z + ℤ`. -/
+/-- *The lattice $`\mathbb{Z} z + \mathbb{Z}` and the powers of {lean}`q`*: with $`q = e^{2\pi i z}`
+and $`t = e^{2\pi i x}`, the unit {lean}`t` is an integer power of {lean}`q` exactly when
+$`x \in \mathbb{Z} z + \mathbb{Z}`. -/
 theorem mem_zpowers_iff_mem_lattice_periodPair (z : ℍ) {x : ℂ} {q t : ℂˣ}
     (hq : (q : ℂ) = cexp (2 * π * Complex.I * z)) (ht : (t : ℂ) = cexp (2 * π * Complex.I * x)) :
     t ∈ Subgroup.zpowers q ↔ x ∈ z.periodPair.lattice := by
@@ -161,8 +186,9 @@ theorem mem_zpowers_iff_mem_lattice_periodPair (z : ℍ) {x : ℂ} {q t : ℂˣ}
         m * (2 * π * Complex.I * z) + n * (2 * π * Complex.I) by ring, Complex.exp_add,
       Complex.exp_int_mul_two_pi_mul_I, mul_one]
 
-/-- `e^(2π i x)` is an integer power of `q = e^(2π i z)` exactly when `x ∈ ℤ z + ℤ`: the form of
-`UpperHalfPlane.mem_zpowers_iff_mem_lattice_periodPair` for complex numbers. -/
+/-- $`e^{2\pi i x}` is an integer power of $`q = e^{2\pi i z}` exactly when
+$`x \in \mathbb{Z} z + \mathbb{Z}`: the form of
+{name}`UpperHalfPlane.mem_zpowers_iff_mem_lattice_periodPair` for complex numbers. -/
 theorem exists_cexp_eq_zpow_iff_mem_lattice_periodPair (z : ℍ) (x : ℂ) :
     (∃ k : ℤ, cexp (2 * π * I * x) = cexp (2 * π * I * z) ^ k) ↔ x ∈ z.periodPair.lattice := by
   rw [← mem_zpowers_iff_mem_lattice_periodPair z (q := Units.mk0 _ (exp_ne_zero (2 * π * I * z)))
@@ -181,13 +207,15 @@ theorem lattice_periodPair_eq_of_exp_two_pi_I_eq {τ τ' : ℍ}
   exact (mem_zpowers_iff_mem_lattice_periodPair τ (q := q) (t := t) rfl rfl).symm.trans
     (mem_zpowers_iff_mem_lattice_periodPair τ' (q := q) (t := t) h rfl)
 
-/-- Every class of `ℂˣ / q^ℤ` is represented by an exponential `e^(2π i x)`. -/
+/-- Every class of $`\mathbb{C}^x / q^{\mathbb{Z}}` is represented by an exponential
+$`e^{2\pi i x}`. -/
 private lemma surjective_mk_comp_expTwoPiIMulHom (q : ℂˣ) :
     Function.Surjective ((QuotientGroup.mk' (Subgroup.zpowers q)).toAdditive.comp
       TauCeti.expTwoPiIMulHom) :=
   (QuotientGroup.mk'_surjective _).comp TauCeti.surjective_expTwoPiIMulHom
 
-/-- The exponential `e^(2π i x)` is a power of `q = e^(2π i z)` exactly when `x ∈ ℤ z + ℤ`. -/
+/-- The exponential $`e^{2\pi i x}` is a power of $`q = e^{2\pi i z}` exactly when
+$`x \in \mathbb{Z} z + \mathbb{Z}`. -/
 private lemma lattice_eq_ker_expTwoPiIMulHom (z : ℍ) {q : ℂˣ}
     (hq : (q : ℂ) = cexp (2 * π * Complex.I * z)) :
     z.periodPair.lattice.toAddSubgroup = ((QuotientGroup.mk' (Subgroup.zpowers q)).toAdditive.comp
@@ -198,9 +226,11 @@ private lemma lattice_eq_ker_expTwoPiIMulHom (z : ℍ) {q : ℂˣ}
     QuotientGroup.eq_one_iff, mem_zpowers_iff_mem_lattice_periodPair z hq rfl]
   rfl
 
-/-- **The exponential uniformisation `ℂ / (ℤ z + ℤ) ≃ ℂˣ / q^ℤ`.** For `z ∈ ℍ` and
-`q = e^(2π i z)`, the map `x ↦ e^(2π i x)` induces an isomorphism from the quotient of `ℂ` by the
-lattice `ℤ z + ℤ` onto the quotient of `ℂˣ` by the powers of `q`, written additively. -/
+/-- *The exponential uniformisation
+$`\mathbb{C} / (\mathbb{Z} z + \mathbb{Z}) \simeq \mathbb{C}^x / q^{\mathbb{Z}}`.* For
+$`z \in \mathbb{H}` and $`q = e^{2\pi i z}`, the map $`x \mapsto e^{2\pi i x}` induces an
+isomorphism from the quotient of $`\mathbb{C}` by the lattice $`\mathbb{Z} z + \mathbb{Z}` onto the
+quotient of $`\mathbb{C}^x` by the powers of {lean}`q`, written additively. -/
 def latticeQuotientEquivZPowers (z : ℍ) {q : ℂˣ} (hq : (q : ℂ) = cexp (2 * π * Complex.I * z)) :
     (ℂ ⧸ z.periodPair.lattice.toAddSubgroup) ≃+ Additive (ℂˣ ⧸ Subgroup.zpowers q) :=
   -- naming the codomain lets the additive structure of `Additive (ℂˣ ⧸ q^ℤ)` unify directly
@@ -208,8 +238,8 @@ def latticeQuotientEquivZPowers (z : ℍ) {q : ℂˣ} (hq : (q : ℂ) = cexp (2 
     (surjective_mk_comp_expTwoPiIMulHom q)
     (lattice_eq_ker_expTwoPiIMulHom z hq)
 
-/-- `UpperHalfPlane.latticeQuotientEquivZPowers` sends the class of `x` to the class of
-`e^(2π i x)`. -/
+/-- {name}`UpperHalfPlane.latticeQuotientEquivZPowers` sends the class of {lean}`x` to the class of
+$`e^{2\pi i x}`. -/
 @[simp]
 theorem latticeQuotientEquivZPowers_mk (z : ℍ) {q : ℂˣ}
     (hq : (q : ℂ) = cexp (2 * π * Complex.I * z)) (x : ℂ) :
@@ -219,8 +249,8 @@ theorem latticeQuotientEquivZPowers_mk (z : ℍ) {q : ℂˣ}
     TauCeti.expTwoPiIMulHom_apply, MonoidHom.toAdditive_apply_apply, toMul_ofMul,
     QuotientGroup.mk'_apply]
 
-/-- The inverse of `UpperHalfPlane.latticeQuotientEquivZPowers` sends the class of `e^(2π i x)` to
-the class of `x`. -/
+/-- The inverse of {name}`UpperHalfPlane.latticeQuotientEquivZPowers` sends the class of
+$`e^{2\pi i x}` to the class of {lean}`x`. -/
 @[simp]
 theorem latticeQuotientEquivZPowers_symm_ofMul (z : ℍ) {q : ℂˣ}
     (hq : (q : ℂ) = cexp (2 * π * Complex.I * z)) (x : ℂ) :
@@ -228,8 +258,8 @@ theorem latticeQuotientEquivZPowers_symm_ofMul (z : ℍ) {q : ℂˣ}
         (.ofMul ↑(Units.mk0 (cexp (2 * π * Complex.I * x)) (Complex.exp_ne_zero _))) = x := by
   rw [AddEquiv.symm_apply_eq, latticeQuotientEquivZPowers_mk]
 
-/-- In the coordinates of `γ z`, the lattice point `y₀ γz + y₁` is `(y γ)₀ z + (y γ)₁` divided by
-`c z + d`. -/
+/-- In the coordinates of $`\gamma z`, the lattice point $`y_0 \gamma z + y_1` is
+$`(y \gamma)_0 z + (y \gamma)_1` divided by $`c z + d`. -/
 lemma intCast_mul_smul_add_intCast (γ : SL(2, ℤ)) (z : ℍ) (y : Fin 2 → ℤ) :
     (y 0 : ℂ) * ↑(γ • z) + y 1 =
       (((y ᵥ* (γ : Matrix (Fin 2) (Fin 2) ℤ)) 0 : ℂ) * z +
@@ -237,7 +267,7 @@ lemma intCast_mul_smul_add_intCast (γ : SL(2, ℤ)) (z : ℍ) (y : Fin 2 → �
   simpa [EisensteinSeries.eisSummand, div_eq_inv_mul] using
     EisensteinSeries.eisSummand_SL2_apply (-1) y γ z
 
-/-- The lattice of `γ z` is `(c z + d)⁻¹` times that of `z`. -/
+/-- The lattice of $`\gamma z` is $`(c z + d)^{-1}` times that of {lean}`z`. -/
 lemma div_denom_mem_lattice_periodPair_smul_iff (γ : SL(2, ℤ)) (z : ℍ) (x : ℂ) :
     x / denom γ z ∈ (γ • z).periodPair.lattice ↔ x ∈ z.periodPair.lattice := by
   have hD := denom_ne_zero γ z
@@ -276,8 +306,9 @@ lemma ext {L L' : PeriodPair} (h₁ : L.ω₁ = L'.ω₁) (h₂ : L.ω₂ = L'.�
   cases L'
   congr
 
-/-- Multiplying a period pair by a nonzero complex number: `c • (ω₁, ω₂) = (c ω₁, c ω₂)`. Its
-lattice is `c Λ` (`PeriodPair.lattice_smul`). -/
+/-- Multiplying a period pair by a nonzero complex number:
+$`c \cdot (\omega_1, \omega_2) = (c \omega_1, c \omega_2)`. Its lattice is $`c \Lambda`
+({forward}`PeriodPair.lattice_smul`). -/
 instance instSMulUnitsComplex : SMul ℂˣ PeriodPair where
   smul c L :=
     { ω₁ := c * L.ω₁
@@ -296,16 +327,17 @@ lemma smul_ω₁ : (c • L).ω₁ = c * L.ω₁ := rfl
 @[simp]
 lemma smul_ω₂ : (c • L).ω₂ = c * L.ω₂ := rfl
 
-/-- The rescaling action of `ℂˣ` on period pairs. -/
+/-- The rescaling action of $`\mathbb{C}^x` on period pairs. -/
 instance instMulActionUnitsComplex : MulAction ℂˣ PeriodPair where
   one_smul L := by ext <;> simp
   mul_smul c d L := by ext <;> simp [mul_assoc]
 
-/-- The lattice of `c • L` is the image of the lattice of `L` under multiplication by `c`. -/
+/-- The lattice of $`c \cdot L` is the image of the lattice of {lean}`L` under multiplication by
+{lean}`c`. -/
 lemma lattice_smul : (c • L).lattice = L.lattice.map (LinearMap.mulLeft ℤ (c : ℂ)) := by
   simp [lattice, Submodule.map_span]
 
-/-- Multiplication by `c` identifies the lattices of `L` and of `c • L`. -/
+/-- Multiplication by {lean}`c` identifies the lattices of {lean}`L` and of $`c \cdot L`. -/
 def latticeSMulEquiv : L.lattice ≃ₗ[ℤ] (c • L).lattice :=
   (Submodule.equivMapOfInjective _ (mul_right_injective₀ c.ne_zero) L.lattice).trans
     (LinearEquiv.ofEq _ _ (L.lattice_smul c).symm)
@@ -320,12 +352,13 @@ lemma mul_mem_lattice_smul_iff {x : ℂ} : (c : ℂ) * x ∈ (c • L).lattice �
   rw [lattice_smul, Submodule.mem_map]
   exact ⟨fun ⟨y, hy, hyx⟩ ↦ mul_right_injective₀ c.ne_zero hyx ▸ hy, fun h ↦ ⟨x, h, rfl⟩⟩
 
-/-- The lattice of `c • L` consists of the products `c w` with `w` in the lattice of `L`. -/
+/-- The lattice of $`c \cdot L` consists of the products $`c w` with $`w` in the lattice of
+{lean}`L`. -/
 lemma mem_lattice_smul_iff {z : ℂ} : z ∈ (c • L).lattice ↔ ∃ w ∈ L.lattice, (c : ℂ) * w = z := by
   simp [lattice_smul]
 
-/-- **The index as a determinant.** If `c ω₁ = a ω₁' + b ω₂'` and `c ω₂ = e ω₁' + f ω₂'`, then
-`[Λ' : c Λ] = |a f - b e|`. -/
+/-- *The index as a determinant.* If $`c \omega_1 = a \omega_1' + b \omega_2'` and
+$`c \omega_2 = e \omega_1' + f \omega_2'`, then $`[\Lambda' : c \Lambda] = |a f - b e|`. -/
 theorem relIndex_lattice_smul_eq_natAbs {L L' : PeriodPair} (c : ℂˣ) {a b e f : ℤ}
     (hab : (a : ℂ) * L'.ω₁ + b * L'.ω₂ = c * L.ω₁)
     (hef : (e : ℂ) * L'.ω₁ + f * L'.ω₂ = c * L.ω₂) :
@@ -352,8 +385,8 @@ theorem relIndex_lattice_smul_eq_natAbs {L L' : PeriodPair} (c : ℂˣ) {a b e f
     (by simp only [φ, LinearEquiv.ofEq_symm, LinearEquiv.coe_ofEq_apply]; simpa using hef)
   rw [h₁, h₂, h₃, h₄, mul_comm e b]
 
-/-- Rescaling both lattices by the same `c` does not change their relative index:
-`[c Λ' : c Λ] = [Λ' : Λ]`. -/
+/-- Rescaling both lattices by the same {lean}`c` does not change their relative index:
+$`[c \Lambda' : c \Lambda] = [\Lambda' : \Lambda]`. -/
 @[simp]
 theorem relIndex_lattice_smul_lattice_smul (L L' : PeriodPair) (c : ℂˣ) :
     (c • L).lattice.toAddSubgroup.relIndex (c • L').lattice.toAddSubgroup =
@@ -361,7 +394,8 @@ theorem relIndex_lattice_smul_lattice_smul (L L' : PeriodPair) (c : ℂˣ) :
   rw [lattice_smul, lattice_smul, Submodule.map_toAddSubgroup, Submodule.map_toAddSubgroup]
   exact AddSubgroup.relIndex_map_map_of_injective _ _ (mul_right_injective₀ c.ne_zero)
 
-/-- **The index is finite.** For `c ≠ 0` with `c Λ ⊆ Λ'`, the index `[Λ' : c Λ]` is finite. -/
+/-- *The index is finite.* For $`c \ne 0` with $`c \Lambda \subseteq \Lambda'`, the index
+$`[\Lambda' : c \Lambda]` is finite. -/
 theorem relIndex_lattice_smul_ne_zero {L L' : PeriodPair} (c : ℂˣ)
     (h : ∀ z ∈ L.lattice, (c : ℂ) * z ∈ L'.lattice) :
     (c • L).lattice.toAddSubgroup.relIndex L'.lattice.toAddSubgroup ≠ 0 := by
@@ -383,7 +417,8 @@ theorem relIndex_lattice_smul_ne_zero {L L' : PeriodPair} (c : ℂˣ)
   have hc : (c : ℂ) * L.ω₁ = 0 := by rw [← hab, ha', hb']; ring
   exact mul_ne_zero c.ne_zero (by simpa using L.indep.ne_zero 0) hc
 
-/-- With `n = [Λ' : c Λ]`, multiplication by `n / c` maps `Λ'` into `Λ`. -/
+/-- With $`n = [\Lambda' : c \Lambda]`, multiplication by $`n / c` maps $`\Lambda'` into $`\Lambda`.
+-/
 lemma relIndex_div_mul_mem_lattice {L L' : PeriodPair} (c : ℂˣ) {z : ℂ} (hz : z ∈ L'.lattice) :
     ((c • L).lattice.toAddSubgroup.relIndex L'.lattice.toAddSubgroup / (c : ℂ)) * z ∈
       L.lattice := by
@@ -394,13 +429,13 @@ lemma relIndex_div_mul_mem_lattice {L L' : PeriodPair} (c : ℂˣ) {z : ℂ} (hz
     field_simp [c.ne_zero]
   rwa [Submodule.mem_toAddSubgroup, nsmul_eq_mul, key, mul_mem_lattice_smul_iff] at hn
 
-/-- With `n = [Λ' : c Λ]`, the scalar `n / c` is nonzero. -/
+/-- With $`n = [\Lambda' : c \Lambda]`, the scalar $`n / c` is nonzero. -/
 lemma relIndex_div_ne_zero {L L' : PeriodPair} (c : ℂˣ)
     (h : ∀ z ∈ L.lattice, (c : ℂ) * z ∈ L'.lattice) :
     ((c • L).lattice.toAddSubgroup.relIndex L'.lattice.toAddSubgroup / (c : ℂ)) ≠ 0 :=
   div_ne_zero (Nat.cast_ne_zero.mpr (relIndex_lattice_smul_ne_zero c h)) c.ne_zero
 
-/-- The lattice sums `G n` are homogeneous of degree `-n` in the lattice. -/
+/-- The lattice sums {forward_lean}`G n` are homogeneous of degree $`-n` in the lattice. -/
 @[simp]
 lemma G_smul (n : ℕ) : (c • L).G n = L.G n / (c : ℂ) ^ n := by
   rw [G, G, ← (L.latticeSMulEquiv c).toEquiv.tsum_eq, div_eq_mul_inv, ← tsum_mul_right]
@@ -414,7 +449,7 @@ lemma g₂_smul : (c • L).g₂ = L.g₂ / (c : ℂ) ^ 4 := by
 lemma g₃_smul : (c • L).g₃ = L.g₃ / (c : ℂ) ^ 6 := by
   rw [g₃, g₃, G_smul, mul_div_assoc]
 
-/-- `℘(c z; c Λ) = c⁻² ℘(z; Λ)`. -/
+/-- $`\wp(c z; c \Lambda) = c^{-2} \wp(z; \Lambda)`. -/
 @[simp]
 lemma weierstrassP_smul (z : ℂ) : ℘[c • L] (c * z) = ℘[L] z / (c : ℂ) ^ 2 := by
   rw [weierstrassP, weierstrassP, ← (L.latticeSMulEquiv c).toEquiv.tsum_eq, div_eq_mul_inv,
@@ -423,7 +458,7 @@ lemma weierstrassP_smul (z : ℂ) : ℘[c • L] (c * z) = ℘[L] z / (c : ℂ) 
   simp only [LinearEquiv.coe_toEquiv, coe_latticeSMulEquiv, ← mul_sub, mul_pow, one_div, mul_inv]
   ring
 
-/-- `℘'(c z; c Λ) = c⁻³ ℘'(z; Λ)`. -/
+/-- $`\wp'(c z; c \Lambda) = c^{-3} \wp'(z; \Lambda)`. -/
 @[simp]
 lemma derivWeierstrassP_smul (z : ℂ) : ℘'[c • L] (c * z) = ℘'[L] z / (c : ℂ) ^ 3 := by
   rw [derivWeierstrassP, derivWeierstrassP, ← (L.latticeSMulEquiv c).toEquiv.tsum_eq,
@@ -433,7 +468,7 @@ lemma derivWeierstrassP_smul (z : ℂ) : ℘'[c • L] (c * z) = ℘'[L] z / (c 
     mul_inv]
   ring
 
-/-- `℘''(c z; c Λ) = c⁻⁴ ℘''(z; Λ)`. -/
+/-- $`\wp''(c z; c \Lambda) = c^{-4} \wp''(z; \Lambda)`. -/
 @[simp]
 lemma deriv_derivWeierstrassP_smul (z : ℂ) :
     deriv ℘'[c • L] (c * z) = deriv ℘'[L] z / (c : ℂ) ^ 4 := by
@@ -443,7 +478,7 @@ lemma deriv_derivWeierstrassP_smul (z : ℂ) :
   rw [h, deriv_div_const, deriv_comp_mul_left, smul_eq_mul, inv_mul_cancel_left₀ c.ne_zero]
   field_simp
 
-/-- `ζ(c z; c Λ) = c⁻¹ ζ(z; Λ)`. -/
+/-- $`\zeta(c z; c \Lambda) = c^{-1} \zeta(z; \Lambda)`. -/
 @[simp]
 lemma weierstrassZeta_smul (z : ℂ) :
     (c • L).weierstrassZeta (c * z) = L.weierstrassZeta z / c := by
@@ -454,24 +489,25 @@ lemma weierstrassZeta_smul (z : ℂ) :
     mul_pow]
   field_simp
 
-/-- The quasi-period of `c l` in `c Λ` is `c⁻¹` times that of `l` in `Λ`. -/
+/-- The quasi-period of $`c l` in $`c \Lambda` is $`c^{-1}` times that of {lean}`l` in $`\Lambda`.
+-/
 @[simp]
 lemma quasiPeriod_smul (l : L.lattice) :
     (c • L).quasiPeriod (L.latticeSMulEquiv c l) = L.quasiPeriod l / c := by
   rw [← weierstrassZeta_coe, coe_latticeSMulEquiv, weierstrassZeta_smul, weierstrassZeta_coe]
 
-/-- The lattice sums `G n` depend only on the lattice, not on the chosen basis. -/
+/-- The lattice sums {forward_lean}`G n` depend only on the lattice, not on the chosen basis. -/
 lemma G_eq_of_lattice_eq {L L' : PeriodPair} (h : L.lattice = L'.lattice) : L.G = L'.G := by
   ext n
   rw [G, G, h]
 
-/-- `℘` depends only on the lattice, not on the chosen basis. -/
+/-- {forward_lean}`℘` depends only on the lattice, not on the chosen basis. -/
 lemma weierstrassP_eq_of_lattice_eq {L L' : PeriodPair} (h : L.lattice = L'.lattice) :
     ℘[L] = ℘[L'] := by
   ext z
   rw [weierstrassP, weierstrassP, h]
 
-/-- `℘'` depends only on the lattice, not on the chosen basis. -/
+/-- {forward_lean}`℘'` depends only on the lattice, not on the chosen basis. -/
 lemma derivWeierstrassP_eq_of_lattice_eq {L L' : PeriodPair} (h : L.lattice = L'.lattice) :
     ℘'[L] = ℘'[L'] := by
   ext z
@@ -482,13 +518,13 @@ lemma lattice_smul_eq_of_lattice_eq {L L' : PeriodPair} (h : L.lattice = L'.latt
     (c • L).lattice = (c • L').lattice := by
   rw [lattice_smul, lattice_smul, h]
 
-/-- The invariants `g₂` and `g₃` depend only on the lattice. -/
+/-- The invariants {name}`g₂` and {name}`g₃` depend only on the lattice. -/
 lemma g₂_eq_and_g₃_eq_of_lattice_eq {L L' : PeriodPair} (h : L.lattice = L'.lattice) :
     L.g₂ = L'.g₂ ∧ L.g₃ = L'.g₃ := by
   simp [g₂, g₃, G_eq_of_lattice_eq h]
 
-/-- If `Λ` is homothetic to a lattice preserved by multiplication by `c`, then `Λ` is preserved by
-multiplication by `c`. -/
+/-- If $`\Lambda` is homothetic to a lattice preserved by multiplication by {lean}`c`, then
+$`\Lambda` is preserved by multiplication by {lean}`c`. -/
 lemma lattice_smul_eq_self_of_lattice_eq_smul {L L₀ : PeriodPair} {c d : ℂˣ}
     (hd : L.lattice = (d • L₀).lattice) (hc : (c • L₀).lattice = L₀.lattice) :
     (c • L).lattice = L.lattice := by
@@ -507,8 +543,8 @@ lemma lattice_neg_one_smul (L : PeriodPair) : ((-1 : ℂˣ) • L).lattice = L.l
   conv_lhs => rw [hx]
   rw [mul_mem_lattice_smul_iff, neg_mem_iff]
 
-/-- If multiplication by a primitive `n`-th root of unity `ζ` preserves a lattice, then so does
-multiplication by every `n`-th root of unity. -/
+/-- If multiplication by a primitive {lean}`n`-th root of unity {lean}`ζ` preserves a lattice, then
+so does multiplication by every {lean}`n`-th root of unity. -/
 lemma lattice_smul_eq_self_of_pow_eq_one {ζ c : ℂˣ} {n : ℕ} [NeZero n]
     (hζ : IsPrimitiveRoot (ζ : ℂ) n) (hL : (ζ • L).lattice = L.lattice)
     (hc : (c : ℂ) ^ n = 1) : (c • L).lattice = L.lattice := by
@@ -520,7 +556,7 @@ lemma lattice_smul_eq_self_of_pow_eq_one {ζ c : ℂˣ} {n : ℕ} [NeZero n]
   have hi' : c = ζ ^ i := Units.ext (by rw [Units.val_pow_eq_pow_val, hi])
   rw [hi', key]
 
-/-- Every lattice is preserved by multiplication by a square root of unity `c = ±1`. -/
+/-- Every lattice is preserved by multiplication by a square root of unity $`c = \pm1`. -/
 lemma lattice_smul_eq_self_of_sq_eq_one {c : ℂˣ} (hc : (c : ℂ) ^ 2 = 1) :
     (c • L).lattice = L.lattice :=
   lattice_smul_eq_self_of_pow_eq_one (ζ := -1)
@@ -549,8 +585,9 @@ lemma im_ω₂_div_ω₁_ne_zero : (L.ω₂ / L.ω₁).im ≠ 0 := by
   exact div_ne_zero L.im_ω₁_div_ω₂_ne_zero
     (Complex.normSq_pos.mpr (div_ne_zero L.ω₁_ne_zero L.ω₂_ne_zero)).ne'
 
-/-- **Every lattice is homothetic to `ℤ τ + ℤ`** for some `τ` in the upper half-plane: take
-`τ = ω₁ / ω₂` or `τ = ω₂ / ω₁`, whichever has positive imaginary part. -/
+/-- *Every lattice is homothetic to $`\mathbb{Z} \tau + \mathbb{Z}`* for some $`\tau` in the upper
+half-plane: take $`\tau = \omega_1 / \omega_2` or $`\tau = \omega_2 / \omega_1`, whichever has
+positive imaginary part. -/
 lemma exists_lattice_eq_smul_periodPair :
     ∃ (c : ℂˣ) (τ : ℍ), L.lattice = (c • τ.periodPair).lattice := by
   rcases L.im_ω₁_div_ω₂_ne_zero.lt_or_gt with h | h
@@ -568,7 +605,8 @@ end PeriodPair
 
 namespace UpperHalfPlane
 
-/-- For `γ ∈ SL(2, ℤ)` the lattice `ℤ γz + ℤ` is `(c z + d)⁻¹ (ℤ z + ℤ)`. -/
+/-- For $`\gamma \in \operatorname{SL}(2, \mathbb{Z})` the lattice
+$`\mathbb{Z} \gamma z + \mathbb{Z}` is $`(c z + d)^{-1} (\mathbb{Z} z + \mathbb{Z})`. -/
 lemma lattice_periodPair_smul (γ : SL(2, ℤ)) (z : ℍ) :
     (γ • z).periodPair.lattice =
       ((Units.mk0 (denom γ z) (denom_ne_zero γ z))⁻¹ • z.periodPair).lattice := by
@@ -578,7 +616,9 @@ lemma lattice_periodPair_smul (γ : SL(2, ℤ)) (z : ℍ) :
   rw [hx, PeriodPair.mul_mem_lattice_smul_iff, ← div_denom_mem_lattice_periodPair_smul_iff γ z]
   simp [u, mul_div_cancel_left₀ _ (denom_ne_zero γ z)]
 
-/-- An integer combination `m z + n` of `z ∈ ℍ` and `1` vanishes only if `m = n = 0`. -/
+/-- An integer combination {lean}`(m : ℂ) * z + n` of $`z \in \mathbb{H}` and $`1` vanishes only if
+$`m = n = 0`.
+-/
 lemma intCast_mul_add_intCast_eq_zero_iff {z : ℍ} {m n : ℤ} :
     (m : ℂ) * z + n = 0 ↔ m = 0 ∧ n = 0 := by
   refine ⟨fun h ↦ ?_, fun ⟨hm, hn⟩ ↦ by simp [hm, hn]⟩
@@ -586,9 +626,11 @@ lemma intCast_mul_add_intCast_eq_zero_iff {z : ℍ} {m n : ℤ} :
     simpa [Complex.real_smul] using h)
   exact_mod_cast this
 
-/-- **Homothetic lattices `ℤ z + ℤ` are related by `SL(2, ℤ)`**: if `ℤ z' + ℤ = c (ℤ z + ℤ)`, then
-`z = γ z'` for some `γ ∈ SL(2, ℤ)` with `c = c_γ z' + d_γ`. This is the converse of
-`UpperHalfPlane.lattice_periodPair_smul`. -/
+/-- *Homothetic lattices $`\mathbb{Z} z + \mathbb{Z}` are related by
+$`\operatorname{SL}(2, \mathbb{Z})`*: if
+$`\mathbb{Z} z' + \mathbb{Z} = c (\mathbb{Z} z + \mathbb{Z})`, then $`z = \gamma z'` for some
+$`\gamma \in \operatorname{SL}(2, \mathbb{Z})` with $`c = c_{\gamma} z' + d_{\gamma}`. This is the
+converse of {name}`UpperHalfPlane.lattice_periodPair_smul`. -/
 theorem exists_smul_eq_and_denom_eq_of_lattice_periodPair_eq {z z' : ℍ} {c : ℂˣ}
     (h : z'.periodPair.lattice = (c • z.periodPair).lattice) :
     ∃ γ : SL(2, ℤ), γ • z' = z ∧ denom γ z' = c := by
@@ -636,7 +678,7 @@ theorem exists_smul_eq_and_denom_eq_of_lattice_periodPair_eq {z z' : ℍ} {c : �
   rw [coe_specialLinearGroup_apply]
   simpa [γ, hcd, mul_div_cancel_left₀ _ hc₀] using congrArg (· / (c : ℂ)) hab
 
-/-- The lattice `ℤ i + ℤ` is preserved by multiplication by `i`. -/
+/-- The lattice $`\mathbb{Z} i + \mathbb{Z}` is preserved by multiplication by $`i`. -/
 lemma lattice_I_smul_periodPair_I :
     (Units.mk0 Complex.I I_ne_zero • UpperHalfPlane.I.periodPair).lattice =
       UpperHalfPlane.I.periodPair.lattice := by
@@ -648,7 +690,8 @@ lemma lattice_I_smul_periodPair_I :
   · exact ⟨⟨0, -1, by simp⟩, ⟨1, 0, by simp⟩⟩
   · exact ⟨⟨0, 1, by simp⟩, ⟨-1, 0, by simp⟩⟩
 
-/-- The lattice `ℤ ρ + ℤ`, `ρ = (-1 + √-3) / 2`, is preserved by multiplication by `ρ`. -/
+/-- The lattice $`\mathbb{Z} \rho + \mathbb{Z}`, $`\rho = (-1 + \sqrt{-}3) / 2`, is preserved by
+multiplication by {name}`ρ`. -/
 lemma lattice_ρ_smul_periodPair_ρ :
     (Units.mk0 (ρ : ℂ) ρ.ne_zero • ρ.periodPair).lattice = ρ.periodPair.lattice := by
   simp only [lattice, smul_ω₁, smul_ω₂, periodPair_ω₁, periodPair_ω₂, Units.val_mk0, mul_one]
@@ -668,7 +711,8 @@ variable {EY : Type*} [NormedAddCommGroup EY] [NormedSpace ℂ EY] {H : Type*} [
   {I : ModelWithCorners ℂ EY H} {Y : Type*} [TopologicalSpace Y] [ChartedSpace H Y]
   {n : WithTop ℕ∞}
 
-/-- The periods `m τ(y) + k` of the lattices `ℤ τ(y) + ℤ` of a `C^n` map `τ : Y → ℍ` are `C^n`. -/
+/-- The periods $`m \tau(y) + k` of the lattices $`\mathbb{Z} \tau(y) + \mathbb{Z}` of a $`C^n` map
+$`\tau : Y \to \mathbb{H}` are $`C^n`. -/
 theorem contMDiff_periodPair_periodMap_apply {τ : Y → ℍ}
     (hτ : ContMDiff I 𝓘(ℂ) n fun y ↦ (τ y : ℂ)) (l : ℤ × ℤ) :
     ContMDiff I 𝓘(ℂ) n fun y ↦ (τ y).periodPair.periodMap l :=

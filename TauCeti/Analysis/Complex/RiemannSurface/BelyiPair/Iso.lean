@@ -8,41 +8,46 @@ module
 public import TauCeti.Analysis.Complex.RiemannSurface.BelyiPair.Basic
 
 import TauCeti.Geometry.Manifold.Complex.Analytic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isomorphisms of analytic Belyi pairs
 
 An isomorphism of analytic Belyi pairs is a biholomorphism of their surfaces over the sphere
-(`TauCeti.AnalyticBelyiPair.Iso`). It restricts to an isomorphism of the attached covers of
-`ℂ ∖ {0, 1}`, so isomorphic pairs have the same degree and isomorphic monodromy triples, and the
-permutation triple is a well-defined function of the isomorphism class of a pair of degree `n`
-(`TauCeti.AnalyticBelyiPair.toIsoClass`). This is the map from analytic Belyi pairs to permutation
-triples through which the analytic Riemann existence theorem for three-point covers compares the
-two classifications.
+({forward}`TauCeti.AnalyticBelyiPair.Iso`). It restricts to an isomorphism of the attached covers of
+$`\mathbb{C} \setminus \{0, 1\}`, so isomorphic pairs have the same degree and isomorphic monodromy
+triples, and the permutation triple is a well-defined function of the isomorphism class of a pair of
+degree $`n` ({forward}`TauCeti.AnalyticBelyiPair.toIsoClass`). This is the map from analytic Belyi
+pairs to permutation triples through which the analytic Riemann existence theorem for three-point
+covers compares the two classifications.
 
 ## Main declarations
 
-* `TauCeti.AnalyticBelyiPair.Iso`: isomorphisms of analytic Belyi pairs, with
-  `TauCeti.AnalyticBelyiPair.Iso.restrict` the isomorphism of the attached covers of `ℂ ∖ {0, 1}`.
-* `TauCeti.AnalyticBelyiPair.Iso.degree_eq` and
-  `TauCeti.AnalyticBelyiPair.Iso.isoClass_monodromyTriple_eq`: isomorphic pairs have the same
-  degree and isomorphic monodromy triples.
-* `TauCeti.AnalyticBelyiPair.isoSetoid`, `TauCeti.AnalyticBelyiPair.toIsoClass`: isomorphism of
-  pairs of degree `n`, and the permutation triple of an isomorphism class of such pairs.
-* `TauCeti.AnalyticBelyiPair.Iso.eq_of_apply_eq`: an isomorphism of pairs is determined by the
-  image of one point over `ℂ ∖ {0, 1}`.
-* `TauCeti.AnalyticBelyiPair.Iso.natCard_le_degree`: the cardinality `Nat.card (P.Iso Q)` is at most
-  the degree of `Q`.
-* `TauCeti.AnalyticBelyiPair.toTopBranchedCoverIsoClass`: the map induced by
-  `TauCeti.AnalyticBelyiPair.toTopBranchedCover`, sending the class of an analytic Belyi pair to
-  the class of its underlying topological branched cover.
-* `TauCeti.AnalyticBelyiPair.Iso.ofHomeomorph`: a homeomorphism over the sphere is an isomorphism
-  of analytic Belyi pairs.
-* `TauCeti.AnalyticBelyiPair.toTopBranchedCoverIsoClass_injective`: analytic Belyi pairs with
-  isomorphic underlying topological branched covers are isomorphic.
-* `TauCeti.AnalyticBelyiPair.isoOfDegreeEqOne`,
-  `TauCeti.AnalyticBelyiPair.degree_β_eq_one_iff_nonempty_iso`: pairs of degree one are isomorphic
-  to each other and to the trivial pair.
+* {forward}`TauCeti.AnalyticBelyiPair.Iso`: isomorphisms of analytic Belyi pairs, with
+  {forward}`TauCeti.AnalyticBelyiPair.Iso.restrict` the isomorphism of the attached covers of
+  $`\mathbb{C} \setminus \{0, 1\}`.
+* {forward}`TauCeti.AnalyticBelyiPair.Iso.degree_eq` and
+  {forward}`TauCeti.AnalyticBelyiPair.Iso.isoClass_monodromyTriple_eq`: isomorphic pairs have the
+  same degree and isomorphic monodromy triples.
+* {forward}`TauCeti.AnalyticBelyiPair.isoSetoid`, {forward}`TauCeti.AnalyticBelyiPair.toIsoClass`:
+  isomorphism of pairs of degree $`n`, and the permutation triple of an isomorphism class of such
+  pairs.
+* {forward}`TauCeti.AnalyticBelyiPair.Iso.eq_of_apply_eq`: an isomorphism of pairs is determined by
+  the image of one point over $`\mathbb{C} \setminus \{0, 1\}`.
+* {forward}`TauCeti.AnalyticBelyiPair.Iso.natCard_le_degree`: the cardinality {name}`Nat.card` of
+  {forward}`TauCeti.AnalyticBelyiPair.Iso` from $`P` to $`Q` is at most the degree of $`Q`.
+* {forward}`TauCeti.AnalyticBelyiPair.toTopBranchedCoverIsoClass`: the map induced by
+  {name}`TauCeti.AnalyticBelyiPair.toTopBranchedCover`, sending the class of an analytic Belyi pair
+  to the class of its underlying topological branched cover.
+* {forward}`TauCeti.AnalyticBelyiPair.Iso.ofHomeomorph`: a homeomorphism over the sphere is an
+  isomorphism of analytic Belyi pairs.
+* {forward}`TauCeti.AnalyticBelyiPair.toTopBranchedCoverIsoClass_injective`: analytic Belyi pairs
+  with isomorphic underlying topological branched covers are isomorphic.
+* {forward}`TauCeti.AnalyticBelyiPair.isoOfDegreeEqOne`,
+  {forward}`TauCeti.AnalyticBelyiPair.degree_β_eq_one_iff_nonempty_iso`: pairs of degree one are
+  isomorphic to each other and to the trivial pair.
 -/
 
 public noncomputable section
@@ -58,9 +63,9 @@ namespace TauCeti
 open RiemannSurface ThricePuncturedSphere
 
 open scoped ContDiff in
-/-- An **isomorphism of analytic Belyi pairs** `P ≅ Q`: a biholomorphism of the Riemann surfaces
-`P.X ≃ Q.X` lying over the Riemann sphere, that is, carrying the Belyi map of `Q` back to the
-Belyi map of `P`. -/
+/-- An *isomorphism of analytic Belyi pairs* $`P \cong Q`: a biholomorphism of the Riemann surfaces
+{lean}`P.X ≃ Q.X` lying over the Riemann sphere, that is, carrying the Belyi map of {lean}`Q` back
+to the Belyi map of {lean}`P`. -/
 structure AnalyticBelyiPair.Iso (P : AnalyticBelyiPair.{u}) (Q : AnalyticBelyiPair.{v}) :
     Type (max u v) where
   /-- The underlying biholomorphism of Riemann surfaces. -/
@@ -172,8 +177,8 @@ theorem coe_toHomeomorph (e : P.Iso Q) : ⇑e.toHomeomorph = e :=
 @[simp] theorem coe_toHomeomorph_symm (e : P.Iso Q) : ⇑e.toHomeomorph.symm = e.symm :=
   Diffeomorph.coe_toHomeomorph_symm e.toDiffeomorph
 
-/-- **A homeomorphism over the sphere is an isomorphism of analytic Belyi pairs**: it is
-holomorphic by `TauCeti.AnalyticBelyiPair.mdifferentiable_of_β`, hence so is its inverse. -/
+/-- *A homeomorphism over the sphere is an isomorphism of analytic Belyi pairs*: it is
+holomorphic by {name}`TauCeti.AnalyticBelyiPair.mdifferentiable_of_β`, hence so is its inverse. -/
 def ofHomeomorph (e : P.X ≃ₜ Q.X) (he : ∀ x, Q.β (e x) = P.β x) : P.Iso Q where
   toDiffeomorph :=
     have hf := mdifferentiable_of_β e.continuous he
@@ -187,9 +192,9 @@ theorem coe_ofHomeomorph (e : P.X ≃ₜ Q.X) (he : ∀ x, Q.β (e x) = P.β x) 
     ⇑(ofHomeomorph e he) = e :=
   (rfl)
 
-/-- The isomorphism of covers of `ℂ ∖ {0, 1}` underlying an isomorphism of analytic Belyi pairs:
-its restriction to the points over the thrice-punctured sphere, which commutes with the restricted
-Belyi maps (`TauCeti.AnalyticBelyiPair.Iso.restrict_restrict`). -/
+/-- The isomorphism of covers of $`\mathbb{C} \setminus \{0, 1\}` underlying an isomorphism of
+analytic Belyi pairs: its restriction to the points over the thrice-punctured sphere, which commutes
+with the restricted Belyi maps ({forward}`TauCeti.AnalyticBelyiPair.Iso.restrict_restrict`). -/
 def restrict (e : P.Iso Q) : P.β ⁻¹' range toOnePoint ≃ₜ Q.β ⁻¹' range toOnePoint :=
   e.toHomeomorph.subtype fun x ↦ by simp
 
@@ -199,7 +204,7 @@ theorem coe_restrict_apply (e : P.Iso Q) (x : P.β ⁻¹' range toOnePoint) :
   (rfl)
 
 /-- The restriction of an isomorphism of analytic Belyi pairs is a map of covers over
-`ℂ ∖ {0, 1}`. -/
+$`\mathbb{C} \setminus \{0, 1\}`. -/
 @[simp]
 theorem restrict_restrict (e : P.Iso Q) (x : P.β ⁻¹' range toOnePoint) :
     Q.restrict (e.restrict x) = P.restrict x := by
@@ -207,11 +212,11 @@ theorem restrict_restrict (e : P.Iso Q) (x : P.β ⁻¹' range toOnePoint) :
   simp only [toOnePoint_apply, coe_restrict_apply, AnalyticBelyiPair.coe_restrict_apply, β_apply]
 
 /-- The restriction of an isomorphism of analytic Belyi pairs is a map of covers over
-`ℂ ∖ {0, 1}`. -/
+$`\mathbb{C} \setminus \{0, 1\}`. -/
 theorem restrict_comp_restrict (e : P.Iso Q) : Q.restrict ∘ e.restrict = P.restrict :=
   funext e.restrict_restrict
 
-/-- **Isomorphic analytic Belyi pairs have the same degree.** -/
+/-- *Isomorphic analytic Belyi pairs have the same degree.* -/
 theorem degree_eq (e : P.Iso Q) : degree P.β = degree Q.β := by
   rw [← P.ncard_restrict_preimage_singleton basePt, ← Q.ncard_restrict_preimage_singleton basePt,
     ← e.restrict_comp_restrict, preimage_comp, ncard_preimage_of_injective_subset_range
@@ -237,7 +242,8 @@ theorem toTopBranchedCover_toHomeomorph (e : P.Iso Q) {n : ℕ} (hP : degree P.�
 
 end
 
-/-- Isomorphic analytic Belyi pairs have the same ramification partitions over `0`, `1` and `∞`. -/
+/-- Isomorphic analytic Belyi pairs have the same ramification partitions over $`0`, $`1` and
+$`\infty`. -/
 theorem ramificationPartitions_eq (e : P.Iso Q) :
     P.ramificationPartitions = Q.ramificationPartitions := by
   have hmult (x : P.X) : localMultiplicity Q.β (e x) = localMultiplicity P.β x := by
@@ -256,8 +262,8 @@ theorem ramificationPartitions_eq (e : P.Iso Q) :
     exact Multiset.map_congr rfl fun x _ ↦ hmult x
   simp only [ramificationPartitions_def, hfiber]
 
-/-- **Isomorphic analytic Belyi pairs have isomorphic monodromy triples**, whatever the
-numberings of the fibres over `1/2`. -/
+/-- *Isomorphic analytic Belyi pairs have isomorphic monodromy triples*, whatever the
+numberings of the fibres over $`1/2`. -/
 theorem isoClass_monodromyTriple_eq {n : ℕ} (e : P.Iso Q) (ν : P.restrict ⁻¹' {basePt} ≃ Fin n)
     (ν' : Q.restrict ⁻¹' {basePt} ≃ Fin n) :
     PermutationTriple.IsoClass.mk (Q.isCoveringMap_restrict.monodromyTriple ν') =
@@ -267,8 +273,8 @@ theorem isoClass_monodromyTriple_eq {n : ℕ} (e : P.Iso Q) (ν : P.restrict ⁻
 
 /-! ### Rigidity and finiteness of isomorphisms -/
 
-/-- **An isomorphism of analytic Belyi pairs is determined by the image of one point** over
-`ℂ ∖ {0, 1}`. -/
+/-- *An isomorphism of analytic Belyi pairs is determined by the image of one point* over
+$`\mathbb{C} \setminus \{0, 1\}`. -/
 theorem eq_of_apply_eq {e e' : P.Iso Q} (x : P.β ⁻¹' range toOnePoint) (h : e x = e' x) :
     e = e' :=
   DFunLike.coe_injective <| eq_of_β_of_apply_eq e.toHomeomorph.continuous
@@ -292,7 +298,7 @@ end AnalyticBelyiPair.Iso
 
 namespace AnalyticBelyiPair
 
-/-- Isomorphism of analytic Belyi pairs of degree `n`, as an equivalence relation. -/
+/-- Isomorphism of analytic Belyi pairs of degree {lean}`n`, as an equivalence relation. -/
 def isoSetoid (n : ℕ) : Setoid {P : AnalyticBelyiPair.{u} // degree P.β = n} where
   r P Q := Nonempty (P.val.Iso Q.val)
   iseqv := ⟨fun P ↦ ⟨Iso.refl P.val⟩, fun ⟨e⟩ ↦ ⟨e.symm⟩, fun ⟨e⟩ ⟨e'⟩ ↦ ⟨e.trans e'⟩⟩
@@ -301,18 +307,18 @@ theorem isoSetoid_r {n : ℕ} {P Q : {P : AnalyticBelyiPair.{u} // degree P.β =
     (isoSetoid n).r P Q ↔ Nonempty (P.val.Iso Q.val) :=
   Iff.rfl
 
-/-- **The permutation triple of an isomorphism class of analytic Belyi pairs** of degree `n`: the
-isomorphism class of the monodromy triple of any representative, for any numbering of its fibre
-over `1/2` (`TauCeti.AnalyticBelyiPair.toIsoClass_mk`). It is well defined because isomorphic
-pairs have isomorphic monodromy triples
-(`TauCeti.AnalyticBelyiPair.Iso.isoClass_monodromyTriple_eq`). -/
+/-- *The permutation triple of an isomorphism class of analytic Belyi pairs* of degree {lean}`n`:
+the isomorphism class of the monodromy triple of any representative, for any numbering of its fibre
+over $`1/2` ({forward}`TauCeti.AnalyticBelyiPair.toIsoClass_mk`). It is well defined because
+isomorphic pairs have isomorphic monodromy triples
+({name}`TauCeti.AnalyticBelyiPair.Iso.isoClass_monodromyTriple_eq`). -/
 def toIsoClass (n : ℕ) : Quotient (isoSetoid.{u} n) → PermutationTriple.IsoClass n :=
   Quotient.lift
     (fun P ↦ .mk (P.val.isCoveringMap_restrict.monodromyTriple
       ((P.val.nonempty_restrict_preimage_singleton_equiv basePt).some.trans (finCongr P.property))))
     fun _ _ ⟨e⟩ ↦ (e.isoClass_monodromyTriple_eq _ _).symm
 
-/-- **The topological branched cover of an isomorphism class of analytic Belyi pairs.** This is
+/-- *The topological branched cover of an isomorphism class of analytic Belyi pairs.* This is
 the analytic-to-topological map in the classification of Belyi pairs: it forgets the complex
 structure and retains the same map to the sphere. -/
 def toTopBranchedCoverIsoClass (n : ℕ) : Quotient (isoSetoid.{u} n) → TopBranchedCover.IsoClass n :=
@@ -326,9 +332,10 @@ branched cover. -/
     toTopBranchedCoverIsoClass n ⟦P⟧ =
       TopBranchedCover.IsoClass.mk (P.val.toTopBranchedCover P.property) := (rfl)
 
-/-- **Analytic Belyi pairs are determined by their underlying topological branched covers**: two
-analytic Belyi pairs of degree `n` whose topological branched covers are isomorphic are isomorphic,
-since a homeomorphism over the sphere is holomorphic (`TauCeti.AnalyticBelyiPair.Iso.ofHomeomorph`).
+/-- *Analytic Belyi pairs are determined by their underlying topological branched covers*: two
+analytic Belyi pairs of degree {lean}`n` whose topological branched covers are isomorphic are
+isomorphic, since a homeomorphism over the sphere is holomorphic
+({name}`TauCeti.AnalyticBelyiPair.Iso.ofHomeomorph`).
 -/
 theorem toTopBranchedCoverIsoClass_injective (n : ℕ) :
     Injective (toTopBranchedCoverIsoClass.{u} n) := by
@@ -336,25 +343,28 @@ theorem toTopBranchedCoverIsoClass_injective (n : ℕ) :
   obtain ⟨e⟩ := TopBranchedCover.IsoClass.mk_eq_mk_iff.1 h
   exact Quotient.sound ⟨.ofHomeomorph e.toHomeomorph e.π_apply⟩
 
-/-- The permutation triple of the class of an analytic Belyi pair of degree `n` is the class of
-its monodromy triple, for any numbering of the fibre over `1/2`. -/
+/-- The permutation triple of the class of an analytic Belyi pair of degree {lean}`n` is the class
+of its monodromy triple, for any numbering of the fibre over $`1/2`. -/
 theorem toIsoClass_mk {n : ℕ} (P : {P : AnalyticBelyiPair.{u} // degree P.β = n})
     (ν : P.val.restrict ⁻¹' {basePt} ≃ Fin n) :
     toIsoClass n ⟦P⟧ = .mk (P.val.isCoveringMap_restrict.monodromyTriple ν) := by
   rw [toIsoClass, Quotient.lift_mk]
   exact P.val.isCoveringMap_restrict.isoClass_monodromyTriple_eq _ _
 
-/-- The ordered triple of ramification partitions over `0`, `1` and `∞` on `isoSetoid`. -/
+/-- The ordered triple of ramification partitions over $`0`, $`1` and $`\infty` on
+{name}`isoSetoid`. -/
 def isoClassRamificationPartitions (n : ℕ) :
     Quotient (isoSetoid.{u} n) → Multiset ℕ × Multiset ℕ × Multiset ℕ :=
   Quotient.lift (fun P ↦ P.val.ramificationPartitions) fun _ _ ⟨e⟩ ↦ e.ramificationPartitions_eq
 
-/-- Evaluating `isoClassRamificationPartitions` on `⟦P⟧` gives `P.val.ramificationPartitions`. -/
+/-- Evaluating {name}`isoClassRamificationPartitions` on {lean}`⟦P⟧` gives
+{lean}`P.val.ramificationPartitions`. -/
 @[simp] theorem isoClassRamificationPartitions_mk {n : ℕ}
     (P : {P : AnalyticBelyiPair.{u} // degree P.β = n}) :
     isoClassRamificationPartitions n ⟦P⟧ = P.val.ramificationPartitions := (rfl)
 
-/-- Forgetting the complex structure preserves the ramification partitions over `0`, `1` and `∞`. -/
+/-- Forgetting the complex structure preserves the ramification partitions over $`0`, $`1` and
+$`\infty`. -/
 @[simp] theorem ramificationPartitions_toTopBranchedCoverIsoClass {n : ℕ}
     (P : Quotient (isoSetoid.{u} n)) :
     (toTopBranchedCoverIsoClass n P).ramificationPartitions = isoClassRamificationPartitions n P :=
@@ -362,7 +372,7 @@ def isoClassRamificationPartitions (n : ℕ) :
 
 /-! ### Pairs of degree one -/
 
-/-- **Analytic Belyi pairs of degree one are isomorphic**: each Belyi map is then a biholomorphism
+/-- *Analytic Belyi pairs of degree one are isomorphic*: each Belyi map is then a biholomorphism
 onto the sphere. -/
 def isoOfDegreeEqOne {P : AnalyticBelyiPair.{u}} {Q : AnalyticBelyiPair.{v}} (hP : degree P.β = 1)
     (hQ : degree Q.β = 1) : P.Iso Q where
@@ -372,7 +382,7 @@ def isoOfDegreeEqOne {P : AnalyticBelyiPair.{u}} {Q : AnalyticBelyiPair.{v}} (hP
     rw [biholomorphOfDegreeEqOne_toFun] at h
     simpa only [Diffeomorph.coe_trans, comp_apply, biholomorphOfDegreeEqOne_toFun] using h
 
-/-- **An analytic Belyi pair has degree one exactly when it is trivial**, that is, isomorphic to
+/-- *An analytic Belyi pair has degree one exactly when it is trivial*, that is, isomorphic to
 the identity of the sphere. -/
 theorem degree_β_eq_one_iff_nonempty_iso {P : AnalyticBelyiPair.{u}} :
     degree P.β = 1 ↔ Nonempty (P.Iso (pow one_ne_zero)) :=

@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Elliptic
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Vertex.Stabilizer
 
+set_option doc.verso true
+
 /-!
 # Intersecting translates of a fundamental polygon
 
@@ -24,9 +26,9 @@ intersections occur in finite vertex cycles. No local finiteness or discreteness
 
 ## References
 
-* Alan Beardon, *The Geometry of Discrete Groups*, Chapter 9.
-* Svetlana Katok, *Fuchsian Groups*, Chapter 3.
-* A. M. Macbeath, *Groups of homeomorphisms of a simply connected space*,
+* Alan Beardon, _The Geometry of Discrete Groups_, Chapter 9.
+* Svetlana Katok, _Fuchsian Groups_, Chapter 3.
+* A. M. Macbeath, _Groups of homeomorphisms of a simply connected space_,
   Ann. of Math. (2) 79 (1964), 473–488.
 -/
 
@@ -40,9 +42,9 @@ namespace TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing
 variable {n : ℕ} [NeZero n] {P : ConvexPolygon n} (σ : P.SidePairing)
   {Γ : Subgroup PSL(2, ℝ)}
 
-/-- A translate meets the polygon in `ℍ` exactly when its transformation is the identity,
+/-- A translate meets the polygon in $`\mathbb{H}` exactly when its transformation is the identity,
 a side-pairing map, or an inverse partial cycle product at a finite vertex before one full turn.
-Ideal-vertex contacts alone do not give an intersection in `ℍ`. -/
+Ideal-vertex contacts alone do not give an intersection in $`\mathbb{H}`. -/
 theorem inter_smul_carrier_nonempty_iff (hmap : ∀ i, σ.map i ∈ Γ)
     (hdisj : ∀ γ : Γ, γ ≠ 1 →
       Disjoint ((γ : PSL(2, ℝ)) • interior P.carrier) (interior P.carrier))
@@ -75,7 +77,7 @@ theorem inter_smul_carrier_nonempty_iff (hmap : ∀ i, σ.map i ∈ Γ)
     · exact ⟨z, P.vertex_mem_carrier hj,
         (σ.mem_smul_carrier_iff_exists_inv_partialCycleMap_eq hj hmap hdisj hg).2 hm⟩
 
-/-- Only finitely many translates of the polygon meet it in `ℍ`. This also holds for
+/-- Only finitely many translates of the polygon meet it in $`\mathbb{H}`. This also holds for
 polygons with ideal vertices; it does not assert local finiteness at the ideal boundary. -/
 theorem finite_setOf_inter_smul_carrier_nonempty (hmap : ∀ i, σ.map i ∈ Γ)
     (hdisj : ∀ γ : Γ, γ ≠ 1 →

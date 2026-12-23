@@ -10,59 +10,63 @@ public import TauCeti.Analysis.Complex.RiemannSurface.FunctionField
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import TauCeti.Analysis.Meromorphic.FactorizedRational
 import TauCeti.Topology.Compactification.OnePoint.Nhds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The meromorphic functions on the Riemann sphere are the rational functions
 
-The coordinate `z` of the Riemann sphere `OnePoint ℂ`, that is the identity map, is a meromorphic
-function with a simple pole at `∞` (`TauCeti.RiemannSurface.MeromorphicFunction.coordinate`). A
-polynomial `p` evaluated at it is the meromorphic function whose value at a finite point `z` is
-`p(z)`, and it vanishes identically only when `p = 0`. So evaluation at the coordinate extends to
-the field of rational functions, and this file shows that it is an isomorphism of `ℂ`-algebras
+The coordinate $`z` of the Riemann sphere {lean}`OnePoint ℂ`, that is the identity map, is a
+meromorphic function with a simple pole at $`\infty`
+({forward}`TauCeti.RiemannSurface.MeromorphicFunction.coordinate`). A polynomial $`p` evaluated at
+it is the meromorphic function whose value at a finite point $`z` is $`p(z)`, and it vanishes
+identically only when $`p = 0`. So evaluation at the coordinate extends to the field of rational
+functions, and this file shows that it is an isomorphism of $`\mathbb{C}`-algebras
 
-```text
+```
 ℂ(X) ≃ₐ[ℂ] M(OnePoint ℂ),        X ↦ z
 ```
 
-(`TauCeti.RiemannSurface.MeromorphicFunction.ratFuncEquiv`): every meromorphic function on the
-Riemann sphere is a rational function of the coordinate.
+({forward}`TauCeti.RiemannSurface.MeromorphicFunction.ratFuncEquiv`): every meromorphic function on
+the Riemann sphere is a rational function of the coordinate.
 
-Surjectivity is the classical argument with the divisor. A nonzero meromorphic function `f` on the
-sphere has finitely many zeros and poles, since the sphere is compact. On `ℂ` its finite part is
-therefore the product of `∏ (z - u) ^ d(u)`, over its finitely many zeros and poles `u` with
-`d(u)` the order of `f` at `u`, and an analytic function `g` without zeros
-(`MeromorphicOn.extract_zeros_poles`). The quotient `G` of `f` by the rational function
-`∏ (z - u) ^ d(u)` is then finite and nonzero at every point of `ℂ`. If `G` is finite at `∞` it
-has no poles, and if `G` has a pole at `∞` then `1 / G` has none; in both cases the maximum
-principle on the compact sphere
-(`TauCeti.RiemannSurface.MeromorphicFunction.exists_algebraMap_eq_of_forall_ne_infty`) shows that
-`G` is constant, so `f` is rational.
+Surjectivity is the classical argument with the divisor. A nonzero meromorphic function $`f` on the
+sphere has finitely many zeros and poles, since the sphere is compact. On $`\mathbb{C}` its finite
+part is therefore the product of $`\prod (z - u)^{d(u)}`, over its finitely many zeros and poles
+$`u` with $`d(u)` the order of $`f` at $`u`, and an analytic function $`g` without zeros
+({name}`MeromorphicOn.extract_zeros_poles`). The quotient $`G` of $`f` by the rational function
+$`\prod (z - u)^{d(u)}` is then finite and nonzero at every point of $`\mathbb{C}`. If $`G` is
+finite at $`\infty` it has no poles, and if $`G` has a pole at $`\infty` then $`1 / G` has none; in
+both cases the maximum principle on the compact sphere
+({name}`TauCeti.RiemannSurface.MeromorphicFunction.exists_algebraMap_eq_of_forall_ne_infty`) shows
+that $`G` is constant, so $`f` is rational.
 
 This identifies the field of meromorphic functions on the sphere with the rational function field
-`ℂ(t)`, the base field over which the meromorphic functions on a compact Riemann surface with a
-nonconstant holomorphic map to the sphere are studied algebraically.
+$`\mathbb{C}(t)`, the base field over which the meromorphic functions on a compact Riemann surface
+with a nonconstant holomorphic map to the sphere are studied algebraically.
 
 ## Main definitions
 
-* `TauCeti.RiemannSurface.MeromorphicFunction.coordinate`: the coordinate `z` of the Riemann sphere
-  as a meromorphic function.
-* `TauCeti.RiemannSurface.MeromorphicFunction.ratFuncEquiv`: the isomorphism of `ℂ`-algebras
-  between the rational functions over `ℂ` and the meromorphic functions on the Riemann sphere,
-  sending `X` to the coordinate.
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.coordinate`: the coordinate $`z` of the
+  Riemann sphere as a meromorphic function.
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.ratFuncEquiv`: the isomorphism of
+  $`\mathbb{C}`-algebras between the rational functions over $`\mathbb{C}` and the meromorphic
+  functions on the Riemann sphere, sending $`X` to the coordinate.
 
 ## Main results
 
-* `TauCeti.RiemannSurface.MeromorphicFunction.aeval_coordinate_apply_coe`: a polynomial evaluated
-  at the coordinate takes the value `p(z)` at a finite point `z`.
-* `TauCeti.RiemannSurface.MeromorphicFunction.ratFuncEquiv_apply_coe`: the meromorphic function of
-  a rational function `r` takes the value `r(z)` at every finite point `z` at which the denominator
-  of `r` does not vanish.
-* `TauCeti.RiemannSurface.MeromorphicFunction.exists_ne_zero_apply_eq_zero`: every point of the
-  Riemann sphere is a zero of a nonzero meromorphic function.
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.aeval_coordinate_apply_coe`: a polynomial
+  evaluated at the coordinate takes the value $`p(z)` at a finite point $`z`.
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.ratFuncEquiv_apply_coe`: the meromorphic
+  function of a rational function $`r` takes the value $`r(z)` at every finite point $`z` at which
+  the denominator of $`r` does not vanish.
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.exists_ne_zero_apply_eq_zero`: every point of
+  the Riemann sphere is a zero of a nonzero meromorphic function.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
   §2, Theorem 2.9 (the meromorphic functions on the Riemann sphere are the rational functions).
 * Ernesto Girondo and Gabino González-Diez, *Introduction to Compact Riemann Surfaces and Dessins
   d'Enfants*, London Mathematical Society Student Texts 79, Cambridge University Press, 2012,
@@ -77,8 +81,8 @@ namespace TauCeti.RiemannSurface.MeromorphicFunction
 
 /-! ### The coordinate and polynomials -/
 
-/-- The coordinate `z` of the Riemann sphere: the identity map of `OnePoint ℂ`, as a meromorphic
-function. It has a simple pole at `∞`. -/
+/-- The coordinate $`z` of the Riemann sphere: the identity map of {lean}`OnePoint ℂ`, as a
+meromorphic function. It has a simple pole at $`\infty`. -/
 def coordinate : MeromorphicFunction (OnePoint ℂ) where
   toFun := id
   mdifferentiable' := mdifferentiable_id
@@ -101,15 +105,15 @@ theorem finitePart_coordinate : coordinate.finitePart = (affineChart : OnePoint 
   funext x
   simp [finitePart_def]
 
-/-- A polynomial `p` evaluated at the coordinate of the Riemann sphere takes the value `p(z)` at a
-finite point `z`. -/
+/-- A polynomial {lean}`p` evaluated at the coordinate of the Riemann sphere takes the value $`p(z)`
+at a finite point {lean}`z`. -/
 @[simp]
 theorem aeval_coordinate_apply_coe (p : ℂ[X]) (z : ℂ) :
     aeval coordinate p (z : OnePoint ℂ) = ↑(p.eval z) :=
   aeval_apply_of_eq_coe (coordinate_apply _) p
 
 /-- Evaluation of polynomials at the coordinate of the Riemann sphere is injective: a nonzero
-polynomial does not vanish at every point of `ℂ`. -/
+polynomial does not vanish at every point of $`\mathbb{C}`. -/
 private theorem aeval_coordinate_injective :
     Injective (aeval coordinate : ℂ[X] →ₐ[ℂ] MeromorphicFunction (OnePoint ℂ)) := by
   refine (injective_iff_map_eq_zero _).2 fun p hp ↦ Polynomial.funext fun z ↦ ?_
@@ -130,8 +134,8 @@ private theorem ofRatFunc_algebraMap (p : ℂ[X]) :
 
 /-! ### Every meromorphic function on the sphere is rational -/
 
-/-- At a finite point `y` outside a finite set `s`, the product of the `(z - u) ^ n u` over `u ∈ s`
-takes the value `∏ (y - u) ^ n u`. -/
+/-- At a finite point {lean}`y` outside a finite set {lean}`s`, the product of the $`(z - u)^n u`
+over $`u \in s` takes the value {lean}`∏ u ∈ s, (y - u) ^ n u`. -/
 private theorem prod_coordinate_sub_zpow_apply (s : Finset ℂ) (n : ℂ → ℤ) {y : ℂ} (hy : y ∉ s) :
     (∏ u ∈ s, (coordinate - algebraMap ℂ _ u) ^ n u) (y : OnePoint ℂ) =
       ↑(∏ u ∈ s, (y - u) ^ n u) :=
@@ -139,7 +143,7 @@ private theorem prod_coordinate_sub_zpow_apply (s : Finset ℂ) (n : ℂ → ℤ
     (sub_apply_of_eq_coe (coordinate_apply _) (congrFun (coe_algebraMap u) _))
     (sub_ne_zero.2 fun h : y = u ↦ hy (h ▸ hu)) _
 
-/-- The finite part of a meromorphic function on the Riemann sphere, read on `ℂ`. -/
+/-- The finite part of a meromorphic function on the Riemann sphere, read on $`\mathbb{C}`. -/
 private abbrev finitePartCoe (f : MeromorphicFunction (OnePoint ℂ)) : ℂ → ℂ :=
   fun z ↦ f.finitePart z
 
@@ -147,8 +151,8 @@ private theorem meromorphicOn_finitePartCoe (f : MeromorphicFunction (OnePoint �
     MeromorphicOn (finitePartCoe f) univ := fun z _ ↦ by
   simpa [comp_def] using (meromorphicAt_def _ _).1 (f.meromorphicAt_finitePart z)
 
-/-- The zeros and poles on `ℂ` of the finite part of a nonzero meromorphic function on the Riemann
-sphere are among its finitely many zeros and poles on the sphere. -/
+/-- The zeros and poles on $`\mathbb{C}` of the finite part of a nonzero meromorphic function on the
+Riemann sphere are among its finitely many zeros and poles on the sphere. -/
 private theorem finite_support_divisor_finitePartCoe {f : MeromorphicFunction (OnePoint ℂ)}
     (hf : f ≠ 0) : (MeromorphicOn.divisor (finitePartCoe f) univ).support.Finite := by
   refine (((finite_setOf_eq_zero hf).union f.finite_setOf_eq_infty).preimage
@@ -166,8 +170,8 @@ private theorem finite_support_divisor_finitePartCoe {f : MeromorphicFunction (O
       nhdsWithin_le_nhds⟩
   simp [MeromorphicOn.divisor_apply (meromorphicOn_finitePartCoe f) (mem_univ u), hord] at hu
 
-/-- The finite part of a nonzero meromorphic function on the Riemann sphere, read on `ℂ`, does not
-vanish identically near any point. -/
+/-- The finite part of a nonzero meromorphic function on the Riemann sphere, read on $`\mathbb{C}`,
+does not vanish identically near any point. -/
 private theorem meromorphicOrderAt_finitePartCoe_ne_top {f : MeromorphicFunction (OnePoint ℂ)}
     (hf : f ≠ 0) (u : ℂ) : _root_.meromorphicOrderAt (finitePartCoe f) u ≠ ⊤ := fun h ↦ by
   obtain ⟨y, hy⟩ := (((OnePoint.tendsto_coe_nhdsNE u).eventually
@@ -175,13 +179,13 @@ private theorem meromorphicOrderAt_finitePartCoe_ne_top {f : MeromorphicFunction
     (_root_.meromorphicOrderAt_eq_top_iff.1 h)).exists
   exact hy.1 hy.2
 
-/-- At a point `y` outside a finite set `s`, the product of the `(y - u) ^ n u` over `u ∈ s` does
-not vanish. -/
+/-- At a point {lean}`y` outside a finite set {lean}`s`, the product of the $`(y - u)^n u` over
+$`u \in s` does not vanish. -/
 private theorem prod_sub_zpow_ne_zero {s : Finset ℂ} (n : ℂ → ℤ) {y : ℂ} (hy : y ∉ s) :
     ∏ u ∈ s, (y - u) ^ n u ≠ 0 :=
   Finset.prod_ne_zero_iff.2 fun _ hu ↦ zpow_ne_zero _ (sub_ne_zero.2 fun h ↦ hy (h ▸ hu))
 
-/-- The product of the `(z - u) ^ n u` over a finite set of `u` is a nonzero meromorphic
+/-- The product of the $`(z - u)^n u` over a finite set of $`u` is a nonzero meromorphic
 function. -/
 private theorem prod_coordinate_sub_zpow_ne_zero (s : Finset ℂ) (n : ℂ → ℤ) :
     ∏ u ∈ s, (coordinate - algebraMap ℂ (MeromorphicFunction (OnePoint ℂ)) u) ^ n u ≠ 0 := by
@@ -192,9 +196,9 @@ private theorem prod_coordinate_sub_zpow_ne_zero (s : Finset ℂ) (n : ℂ → �
   rw [h, coe_zero] at this
   exact prod_sub_zpow_ne_zero n hy (coe_injective this).symm
 
-/-- If on `ℂ` the finite part of `f` is `∏ (z - u) ^ d(u)` times an analytic function `g`, away
-from a codiscrete set, then the quotient of `f` by the rational function `∏ (z - u) ^ d(u)` agrees
-with `g` at every point of `ℂ`. -/
+/-- If on $`\mathbb{C}` the finite part of {lean}`f` is $`\prod (z - u)^{d(u)}` times an analytic
+function {lean}`g`, away from a codiscrete set, then the quotient of {lean}`f` by the rational
+function $`\prod (z - u)^{d(u)}` agrees with {lean}`g` at every point of $`\mathbb{C}`. -/
 private theorem mul_inv_prod_coordinate_sub_zpow_apply {f : MeromorphicFunction (OnePoint ℂ)}
     {d : ℂ → ℤ} (hd : d.support.Finite) {g : ℂ → ℂ} (hg : AnalyticOnNhd ℂ g univ)
     (hfg : finitePartCoe f =ᶠ[codiscreteWithin univ] (∏ᶠ u, (· - u) ^ d u) • g) (z : ℂ) :
@@ -222,8 +226,8 @@ private theorem mul_inv_prod_coordinate_sub_zpow_apply {f : MeromorphicFunction 
   · rw [OnePoint.nhdsNE_coe_eq, eventually_map]
     simpa [affineChart_coe] using hev
 
-/-- **Every meromorphic function on the Riemann sphere is a rational function of the
-coordinate.** -/
+/-- *Every meromorphic function on the Riemann sphere is a rational function of the
+coordinate.* -/
 private theorem ofRatFunc_surjective : Surjective ofRatFunc := by
   classical
   let S := ofRatFunc.fieldRange
@@ -254,28 +258,28 @@ private theorem ofRatFunc_surjective : Surjective ofRatFunc := by
   have hGS : G ∈ S := hc ▸ algebraMap_mem S c
   simpa [G, mul_assoc, inv_mul_cancel₀ hφne] using mul_mem hGS hφS
 
-/-- **The meromorphic functions on the Riemann sphere are the rational functions.** Evaluation at
-the coordinate `z` is an isomorphism of `ℂ`-algebras from the field of rational functions over `ℂ`
-to the field of meromorphic functions on the Riemann sphere. -/
+/-- *The meromorphic functions on the Riemann sphere are the rational functions.* Evaluation at the
+coordinate $`z` is an isomorphism of $`\mathbb{C}`-algebras from the field of rational functions
+over $`\mathbb{C}` to the field of meromorphic functions on the Riemann sphere. -/
 def ratFuncEquiv : RatFunc ℂ ≃ₐ[ℂ] MeromorphicFunction (OnePoint ℂ) :=
   AlgEquiv.ofBijective ofRatFunc ⟨ofRatFunc.toRingHom.injective, ofRatFunc_surjective⟩
 
 private theorem ratFuncEquiv_apply (r : RatFunc ℂ) : ratFuncEquiv r = ofRatFunc r :=
   AlgEquiv.ofBijective_apply _ _ r
 
-/-- On polynomials, the isomorphism `ratFuncEquiv` is evaluation at the coordinate. -/
+/-- On polynomials, the isomorphism {name}`ratFuncEquiv` is evaluation at the coordinate. -/
 @[simp]
 theorem ratFuncEquiv_algebraMap (p : ℂ[X]) :
     ratFuncEquiv (algebraMap ℂ[X] (RatFunc ℂ) p) = aeval coordinate p := by
   rw [ratFuncEquiv_apply, ofRatFunc_algebraMap]
 
-/-- The isomorphism `ratFuncEquiv` sends the variable `X` to the coordinate. -/
+/-- The isomorphism {name}`ratFuncEquiv` sends the variable {name}`X` to the coordinate. -/
 @[simp]
 theorem ratFuncEquiv_X : ratFuncEquiv RatFunc.X = coordinate := by
   simpa using ratFuncEquiv_algebraMap Polynomial.X
 
-/-- The meromorphic function of a rational function `r` takes the value `r(z)` at every finite
-point `z` at which the denominator of `r` does not vanish. -/
+/-- The meromorphic function of a rational function {lean}`r` takes the value $`r(z)` at every
+finite point {lean}`z` at which the denominator of {lean}`r` does not vanish. -/
 theorem ratFuncEquiv_apply_coe (r : RatFunc ℂ) {z : ℂ} (hz : r.denom.eval z ≠ 0) :
     ratFuncEquiv r z = ↑(r.eval (RingHom.id ℂ) z) := by
   have hnum := aeval_coordinate_apply_coe r.num z
@@ -325,7 +329,7 @@ theorem exists_aeval_coordinate_eq_iff (f : MeromorphicFunction (OnePoint ℂ)) 
 /-! ### Zeros -/
 
 /-- Every point of the Riemann sphere is a zero of a nonzero meromorphic function: a finite point
-`t` is a zero of `z - t`, and `∞` is a zero of `1 / z`. -/
+$`t` is a zero of $`z - t`, and $`\infty` is a zero of $`1 / z`. -/
 theorem exists_ne_zero_apply_eq_zero (y : OnePoint ℂ) :
     ∃ u : MeromorphicFunction (OnePoint ℂ), u ≠ 0 ∧ u y = ((0 : ℂ) : OnePoint ℂ) := by
   induction y using OnePoint.rec with

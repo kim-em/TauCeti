@@ -10,34 +10,47 @@ public import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Between
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.FromTo
 public import TauCeti.Analysis.Complex.UpperHalfPlane.HalfPlane
 public import TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The geodesic through two points as a semicircle
 
-This file makes the classical description of the geodesics of `ℍ` quantitative, for the geodesic
-`geodesicBetween P Q` from `P` to `Q`. The affine map
-`UpperHalfPlane.toPoint P : z ↦ P.im * z + P.re` sends `I` to `P`, so `geodesicBetween P Q` is
-`toPoint P` followed by a rotation of the imaginary axis
-(`exists_geodesicBetween_eq_toPoint_mul_rotation`); the half-planes of a rotated axis are given
-by an explicit quadratic form (`mem_rightHalfPlane_rotation_iff`).
+This file makes the classical description of the geodesics of $`\mathbb{H}` quantitative, for the
+geodesic {forward_lean (ns := TauCeti.UpperHalfPlane.IsGeodesicFromTo)}`geodesicBetween P Q` from
+$`P` to $`Q`. The affine map {forward}`UpperHalfPlane.toPoint`
+$`P : z \mapsto \operatorname{im}(P) \cdot z + \operatorname{re}(P)` sends $`I` to $`P`, so
+{forward_lean (ns := TauCeti.UpperHalfPlane.IsGeodesicFromTo)}`geodesicBetween P Q` is
+{forward_lean (ns := UpperHalfPlane)}`toPoint P` followed by a rotation of the imaginary axis
+({forward (full := TauCeti.UpperHalfPlane.exists_geodesicBetween_eq_toPoint_mul_rotation)}`exists_geodesicBetween_eq_toPoint_mul_rotation`);
+the half-planes of a rotated axis are given by an explicit quadratic form
+({forward (full := TauCeti.UpperHalfPlane.mem_rightHalfPlane_rotation_iff)}`mem_rightHalfPlane_rotation_iff`).
 
-When `P.re ≠ Q.re`, the geodesic through `P` and `Q` is the semicircle centred at
-`UpperHalfPlane.circleCenter P Q` on the real axis, which passes through both points
-(`UpperHalfPlane.normSq_sub_circleCenter`, `mem_range_geodesicLine_geodesicBetween_iff_of_re_ne`),
-and it is the only such point of the real axis (`UpperHalfPlane.circleCenter_eq_of_normSq_eq`);
-its right half-plane is the inside of that disc when `Q` is to the right of `P` and the outside
-when `Q` is to the left (`mem_rightHalfPlane_geodesicBetween_iff_of_re_lt`,
-`mem_rightHalfPlane_geodesicBetween_iff_of_lt_re`), and its velocity at `P` is tangent to the
-semicircle, oriented clockwise exactly when `Q` is to the right of `P`
-(`exists_velocity_geodesicBetween_zero_eq`). When `P.re = Q.re` the geodesic is the vertical line
-through `P` (`geodesicBetween_eq_toPoint_of_re_eq`,
-`mem_rightHalfPlane_geodesicBetween_iff_of_re_eq`,
-`exists_velocity_geodesicBetween_zero_eq_of_re_eq`). Conversely, a geodesic line running between
-two points (other than `∞`) of a circle centred on the real axis, with distinct real parts, lies
-on that circle (`IsGeodesicFromTo.normSq_geodesicLine_sub`).
+When {forward_lean (ns := UpperHalfPlane)}`(P : UpperHalfPlane).re ≠ (Q : UpperHalfPlane).re`, the
+geodesic through $`P` and $`Q` is the semicircle centred at
+{forward_lean}`UpperHalfPlane.circleCenter P Q` on the real axis, which passes through both points
+({forward}`UpperHalfPlane.normSq_sub_circleCenter`,
+{forward (full := TauCeti.UpperHalfPlane.mem_range_geodesicLine_geodesicBetween_iff_of_re_ne)}`mem_range_geodesicLine_geodesicBetween_iff_of_re_ne`),
+and it is the only such point of the real axis
+({forward}`UpperHalfPlane.circleCenter_eq_of_normSq_eq`); its right half-plane is the inside of that
+disc when $`Q` is to the right of $`P` and the outside when $`Q` is to the left
+({forward (full := TauCeti.UpperHalfPlane.mem_rightHalfPlane_geodesicBetween_iff_of_re_lt)}`mem_rightHalfPlane_geodesicBetween_iff_of_re_lt`,
+{forward (full := TauCeti.UpperHalfPlane.mem_rightHalfPlane_geodesicBetween_iff_of_lt_re)}`mem_rightHalfPlane_geodesicBetween_iff_of_lt_re`),
+and its velocity at $`P` is tangent to the semicircle, oriented clockwise exactly when $`Q` is to
+the right of $`P`
+({forward (full := TauCeti.UpperHalfPlane.exists_velocity_geodesicBetween_zero_eq)}`exists_velocity_geodesicBetween_zero_eq`).
+When {forward_lean (ns := UpperHalfPlane)}`(P : UpperHalfPlane).re = (Q : UpperHalfPlane).re` the
+geodesic is the vertical line through $`P`
+({forward (full := TauCeti.UpperHalfPlane.geodesicBetween_eq_toPoint_of_re_eq)}`geodesicBetween_eq_toPoint_of_re_eq`,
+{forward (full := TauCeti.UpperHalfPlane.mem_rightHalfPlane_geodesicBetween_iff_of_re_eq)}`mem_rightHalfPlane_geodesicBetween_iff_of_re_eq`,
+{forward (full := TauCeti.UpperHalfPlane.exists_velocity_geodesicBetween_zero_eq_of_re_eq)}`exists_velocity_geodesicBetween_zero_eq_of_re_eq`).
+Conversely, a geodesic line running between two points (other than $`\infty`) of a circle centred on
+the real axis, with distinct real parts, lies on that circle
+({forward (full := TauCeti.UpperHalfPlane.IsGeodesicFromTo.normSq_geodesicLine_sub)}`IsGeodesicFromTo.normSq_geodesicLine_sub`).
 
-Source: Katok, *Fuchsian groups, geodesic flows…*, Clay Math. Proc. 10 (2010), §3 Theorem 3.1
-(p. 10): the geodesics in `ℍ` are the semicircles and the rays orthogonal to the real axis.
+Source: Katok, _Fuchsian groups, geodesic flows…_, Clay Math. Proc. 10 (2010), §3 Theorem 3.1 (p.
+10): the geodesics in $`\mathbb{H}` are the semicircles and the rays orthogonal to the real axis.
 -/
 
 public section
@@ -51,9 +64,9 @@ namespace TauCeti.UpperHalfPlane
 
 open Matrix.SpecialLinearGroup (rotation dilation)
 
-/-! ### The half-planes of a rotated axis, explicitly -/
+/-! ## The half-planes of a rotated axis, explicitly -/
 
-/-- The real part after the inverse rotation by `θ`, as a quadratic form in the point: the
+/-- The real part after the inverse rotation by {lean}`θ`, as a quadratic form in the point: the
 numerator vanishes exactly on the rotated imaginary axis. -/
 theorem re_rotation_inv_smul (θ : ℝ) (w : ℍ) :
     (((↑(rotation θ) : PSL(2, ℝ))⁻¹ • w : ℍ)).re =
@@ -72,7 +85,7 @@ theorem re_rotation_inv_smul (θ : ℝ) (w : ℍ) :
     UpperHalfPlane.coe_re, UpperHalfPlane.coe_im]
   ring
 
-/-- The denominator of `re_rotation_inv_smul` is positive. -/
+/-- The denominator of {name}`re_rotation_inv_smul` is positive. -/
 theorem normSq_sin_mul_add_cos_pos (θ : ℝ) (w : ℍ) :
     0 < Complex.normSq ((Real.sin θ : ℂ) * w + Real.cos θ) := by
   refine Complex.normSq_pos.2 fun h ↦ ?_
@@ -87,7 +100,7 @@ theorem mem_rightHalfPlane_rotation_iff (θ : ℝ) (w : ℍ) :
   rw [mem_rightHalfPlane_iff, re_rotation_inv_smul, div_pos_iff_of_pos_right
     (normSq_sin_mul_add_cos_pos θ w)]
 
-/-- The real part of a point of the rotated axis, at height `y` before rotating. -/
+/-- The real part of a point of the rotated axis, at height {lean}`y` before rotating. -/
 theorem re_rotation_smul_mk (θ y : ℝ) (hy : 0 < y) :
     (rotation θ • UpperHalfPlane.mk ⟨0, y⟩ hy).re =
       Real.sin θ * Real.cos θ * (1 - y ^ 2) /
@@ -114,8 +127,8 @@ open TauCeti.UpperHalfPlane
 
 /-! ### The centre of the semicircle through two points -/
 
-/-- A point of `ℍ` lies strictly between the two ends of any semicircle through it: its real part
-is within less than the radius `|P - c|` of the centre `c`. -/
+/-- A point of $`\mathbb{H}` lies strictly between the two ends of any semicircle through it: its
+real part is within less than the radius $`|P - c|` of the centre {lean}`c`. -/
 theorem abs_re_sub_lt_sqrt_normSq (P : ℍ) (c : ℝ) :
     |P.re - c| < Real.sqrt (Complex.normSq ((P : ℂ) - c)) := by
   rw [Real.lt_sqrt (abs_nonneg _), sq_abs, Complex.normSq_apply]
@@ -123,12 +136,13 @@ theorem abs_re_sub_lt_sqrt_normSq (P : ℍ) (c : ℝ) :
     UpperHalfPlane.coe_re, UpperHalfPlane.coe_im]
   nlinarith [P.im_pos]
 
-/-- The centre on the real axis of the semicircle through `P` and `Q`, when `P.re ≠ Q.re`. -/
+/-- The centre on the real axis of the semicircle through {lean}`P` and {lean}`Q`, when
+{lean}`P.re ≠ Q.re`. -/
 def circleCenter (P Q : ℍ) : ℝ :=
   (Complex.normSq (Q : ℂ) - Complex.normSq (P : ℂ)) / (2 * (Q.re - P.re))
 
 -- The body of `circleCenter` is not `@[expose]`d; downstream modules rewrite with this equation.
-/-- The centre of the semicircle through `P` and `Q`, as a formula. -/
+/-- The centre of the semicircle through {lean}`P` and {lean}`Q`, as a formula. -/
 theorem circleCenter_def (P Q : ℍ) :
     circleCenter P Q = (Complex.normSq (Q : ℂ) - Complex.normSq (P : ℂ)) / (2 * (Q.re - P.re)) := by
   rfl
@@ -149,8 +163,8 @@ theorem normSq_sub_circleCenter {P Q : ℍ} (hPQ : P.re ≠ Q.re) :
     Complex.ofReal_im, sub_zero, UpperHalfPlane.coe_re, UpperHalfPlane.coe_im] at hcc ⊢
   linear_combination -hcc
 
-/-- A point `m` of the real axis equidistant from `P` and `Q`, with `P.re ≠ Q.re`, is the centre
-of the semicircle through `P` and `Q`. -/
+/-- A point {lean}`m` of the real axis equidistant from {lean}`P` and {lean}`Q`, with
+{lean}`P.re ≠ Q.re`, is the centre of the semicircle through {lean}`P` and {lean}`Q`. -/
 theorem circleCenter_eq_of_normSq_eq {P Q : ℍ} {m : ℝ} (hPQ : P.re ≠ Q.re)
     (h : Complex.normSq ((P : ℂ) - m) = Complex.normSq ((Q : ℂ) - m)) : circleCenter P Q = m := by
   rw [circleCenter, div_eq_iff (mul_ne_zero two_ne_zero (sub_ne_zero.2 (Ne.symm hPQ)))]
@@ -158,8 +172,9 @@ theorem circleCenter_eq_of_normSq_eq {P Q : ℍ} {m : ℝ} (hPQ : P.re ≠ Q.re)
     Complex.ofReal_im, sub_zero, UpperHalfPlane.coe_re, UpperHalfPlane.coe_im] at h ⊢
   linear_combination -h
 
-/-- A point `B = i s` of the imaginary axis and a point `C` off that axis, both on the circle of
-centre `c` and radius `ρ`, where `ρ² = c² + s²`: the circle through `B` and `C` has centre `c`. -/
+/-- A point $`B = i s` of the imaginary axis and a point {lean}`C` off that axis, both on the circle
+of centre {lean}`c` and radius {name}`ρ`, where $`\rho^2 = c^2 + s^2`: the circle through {lean}`B`
+and {lean}`C` has centre {lean}`c`. -/
 theorem circleCenter_eq_of_re_eq_zero {B C : ℍ} {s c ρ : ℝ} (hB : (B : ℂ) = ⟨0, s⟩)
     (hC : C.re ≠ 0) (hρ : ρ ^ 2 = c ^ 2 + s ^ 2) (hCc : Complex.normSq ((C : ℂ) - c) = ρ ^ 2) :
     Complex.normSq ((B : ℂ) - c) = ρ ^ 2 ∧ circleCenter B C = c := by
@@ -179,8 +194,8 @@ open Matrix.SpecialLinearGroup (rotation dilation)
 
 /-! ### The geodesic through two points as a semicircle -/
 
-/-- The geodesic from `P` to `Q` is the normalising map of `P` followed by a rotation of the
-imaginary axis. -/
+/-- The geodesic from {lean}`P` to {lean}`Q` is the normalising map of {lean}`P` followed by a
+rotation of the imaginary axis. -/
 theorem exists_geodesicBetween_eq_toPoint_mul_rotation {P Q : ℍ} (hPQ : P ≠ Q) :
     ∃ θ : ℝ, geodesicBetween P Q = toPoint P * ↑(rotation θ) ∧
       UpperHalfPlane.I ≠ (toPoint P)⁻¹ • Q ∧
@@ -193,8 +208,9 @@ theorem exists_geodesicBetween_eq_toPoint_mul_rotation {P Q : ℍ} (hPQ : P ≠ 
   refine ⟨θ, ?_, hne, hθ⟩
   rw [← hθ, ← geodesicBetween_smul (toPoint P) hne, toPoint_smul_I, smul_inv_smul]
 
-/-- A point of the rotated imaginary axis above `I`, that is `rotation θ • i·y` with `1 < y`, has
-real part of the sign opposite to that of `sin θ cos θ`. -/
+/-- A point of the rotated imaginary axis above $`I`, that is
+$`\operatorname{rotation}(\theta) \cdot i\cdot y` with $`1 < y`, has real part of the sign opposite
+to that of $`\sin \theta \cos \theta`. -/
 theorem sign_re_rotation_smul_mk_of_one_lt (θ : ℝ) {y : ℝ} (hy₀ : 0 < y) (hy : 1 < y) :
     SignType.sign (rotation θ • UpperHalfPlane.mk ⟨0, y⟩ hy₀).re =
       -SignType.sign (Real.sin θ * Real.cos θ) := by
@@ -211,8 +227,9 @@ theorem sign_re_rotation_smul_mk_of_one_lt (θ : ℝ) {y : ℝ} (hy₀ : 0 < y) 
   rw [re_rotation_smul_mk, h, Left.sign_neg, sign_mul (Real.sin θ * Real.cos θ),
     sign_pos (div_pos (by linarith) hN), mul_one]
 
-/-- A point of the rotated imaginary axis above `I`, that is `rotation θ • i·y` with `1 < y`, and
-with nonzero real part has `sin θ cos θ` of the sign opposite to that of its real part. -/
+/-- A point of the rotated imaginary axis above $`I`, that is
+$`\operatorname{rotation}(\theta) \cdot i\cdot y` with $`1 < y`, and with nonzero real part has
+$`\sin \theta \cos \theta` of the sign opposite to that of its real part. -/
 theorem sin_mul_cos_mul_re_rotation_smul_mk_neg (θ : ℝ) {y : ℝ} (hy₀ : 0 < y) (hy : 1 < y)
     (hz : (rotation θ • UpperHalfPlane.mk ⟨0, y⟩ hy₀).re ≠ 0) :
     Real.sin θ * Real.cos θ * (rotation θ • UpperHalfPlane.mk ⟨0, y⟩ hy₀).re < 0 := by
@@ -225,9 +242,10 @@ theorem sin_mul_cos_mul_re_rotation_smul_mk_neg (θ : ℝ) {y : ℝ} (hy₀ : 0 
   · rw [sign_pos h] at hsign
     exact mul_neg_of_pos_of_neg h (sign_eq_neg_one_iff.1 hsign)
 
-/-- The semicircle case: the geodesic from `P` to `Q` is `toPoint P` followed by a rotation
-by an angle `θ`, whose sign is opposite to that of `Q.re - P.re`, and the centre of the
-semicircle through `P` and `Q` is `P.re - cos 2θ / sin 2θ · P.im`. -/
+/-- The semicircle case: the geodesic from {lean}`P` to {lean}`Q` is {lean}`toPoint P` followed by a
+rotation by an angle $`\theta`, whose sign is opposite to that of {lean}`Q.re - P.re`, and the
+centre of the semicircle through {lean}`P` and {lean}`Q` is
+$`\operatorname{re}(P) - \frac{\cos 2\theta}{\sin 2\theta} \cdot \operatorname{im}(P)`. -/
 theorem exists_rotation_of_re_ne {P Q : ℍ} (hPQ : P.re ≠ Q.re) :
     ∃ θ : ℝ, geodesicBetween P Q = toPoint P * ↑(rotation θ) ∧
       0 < Real.sin θ * Real.cos θ * (P.re - Q.re) ∧
@@ -287,9 +305,10 @@ theorem exists_rotation_of_re_ne {P Q : ℍ} (hPQ : P.re ≠ Q.re) :
     linear_combination α * hcc + hE1'
   exact ⟨θ, hgb, hE2, hc⟩
 
-/-- The semicircle case: after applying the inverse of the geodesic from `P` to `Q`, the real
-part of a point is a positive multiple of `(P.re - Q.re) · (|z - c|² - |P - c|²)`, where `c` is
-the centre of the semicircle through `P` and `Q`. -/
+/-- The semicircle case: after applying the inverse of the geodesic from {lean}`P` to {lean}`Q`, the
+real part of a point is a positive multiple of
+$`(\operatorname{re}(P) - \operatorname{re}(Q)) \cdot (|z - c|^2 - |P - c|^2)`, where $`c` is the
+centre of the semicircle through {lean}`P` and {lean}`Q`. -/
 theorem exists_re_inv_geodesicBetween_smul_eq {P Q : ℍ} (hPQ : P.re ≠ Q.re) (z : ℍ) :
     ∃ κ : ℝ, 0 < κ ∧ ((geodesicBetween P Q)⁻¹ • z : ℍ).re =
       κ * ((P.re - Q.re) * (Complex.normSq ((z : ℂ) - circleCenter P Q) -
@@ -317,9 +336,9 @@ theorem exists_re_inv_geodesicBetween_smul_eq {P Q : ℍ} (hPQ : P.re ≠ Q.re) 
     div_pos hE2 (by positivity), ?_⟩
   field_simp
 
-/-- The semicircle case of the description of the half-planes of `geodesicBetween P Q`: the
-right half-plane is the inside of the disc through `P` and `Q` centred on the real axis when
-`Q` is to the right of `P`, and the outside when it is to the left. -/
+/-- The semicircle case of the description of the half-planes of {lean}`geodesicBetween P Q`: the
+right half-plane is the inside of the disc through {lean}`P` and {lean}`Q` centred on the real axis
+when {lean}`Q` is to the right of {lean}`P`, and the outside when it is to the left. -/
 theorem mem_rightHalfPlane_geodesicBetween_iff_of_re_ne {P Q : ℍ} (hPQ : P.re ≠ Q.re) (z : ℍ) :
     z ∈ rightHalfPlane (geodesicBetween P Q) ↔
       0 < (P.re - Q.re) * (Complex.normSq ((z : ℂ) - circleCenter P Q) -
@@ -327,7 +346,7 @@ theorem mem_rightHalfPlane_geodesicBetween_iff_of_re_ne {P Q : ℍ} (hPQ : P.re 
   obtain ⟨κ, hκ, h⟩ := exists_re_inv_geodesicBetween_smul_eq hPQ z
   rw [mem_rightHalfPlane_iff, h, mul_pos_iff_of_pos_left hκ]
 
-/-- The left half-plane of the geodesic from `P` to `Q`, in the semicircle case. -/
+/-- The left half-plane of the geodesic from {lean}`P` to {lean}`Q`, in the semicircle case. -/
 theorem mem_leftHalfPlane_geodesicBetween_iff_of_re_ne {P Q : ℍ} (hPQ : P.re ≠ Q.re) (z : ℍ) :
     z ∈ leftHalfPlane (geodesicBetween P Q) ↔
       (P.re - Q.re) * (Complex.normSq ((z : ℂ) - circleCenter P Q) -
@@ -336,8 +355,8 @@ theorem mem_leftHalfPlane_geodesicBetween_iff_of_re_ne {P Q : ℍ} (hPQ : P.re �
   rw [mem_leftHalfPlane_iff, h]
   exact ⟨fun h ↦ neg_of_mul_neg_right h hκ.le, fun h ↦ mul_neg_of_pos_of_neg hκ h⟩
 
-/-- The geodesic through `P` and `Q`, as a set, is the semicircle through them centred on the
-real axis. -/
+/-- The geodesic through {lean}`P` and {lean}`Q`, as a set, is the semicircle through them centred
+on the real axis. -/
 theorem mem_range_geodesicLine_geodesicBetween_iff_of_re_ne {P Q : ℍ} (hPQ : P.re ≠ Q.re)
     (z : ℍ) :
     z ∈ Set.range (geodesicLine (geodesicBetween P Q)) ↔
@@ -347,8 +366,8 @@ theorem mem_range_geodesicLine_geodesicBetween_iff_of_re_ne {P Q : ℍ} (hPQ : P
   rw [mem_range_geodesicLine_iff, h, mul_eq_zero, mul_eq_zero, sub_eq_zero, sub_eq_zero]
   simp [hκ.ne', hPQ]
 
-/-- The geodesic from `P` to a point `Q` to its right runs clockwise along the semicircle through
-them, so its right half-plane is the inside of the disc. -/
+/-- The geodesic from {lean}`P` to a point {lean}`Q` to its right runs clockwise along the
+semicircle through them, so its right half-plane is the inside of the disc. -/
 theorem mem_rightHalfPlane_geodesicBetween_iff_of_re_lt {P Q : ℍ} (hPQ : P.re < Q.re) (z : ℍ) :
     z ∈ rightHalfPlane (geodesicBetween P Q) ↔
       Complex.normSq ((z : ℂ) - circleCenter P Q) <
@@ -356,8 +375,8 @@ theorem mem_rightHalfPlane_geodesicBetween_iff_of_re_lt {P Q : ℍ} (hPQ : P.re 
   rw [mem_rightHalfPlane_geodesicBetween_iff_of_re_ne hPQ.ne, ← neg_mul_neg, neg_sub, neg_sub,
     mul_pos_iff_of_pos_left (sub_pos.2 hPQ), sub_pos]
 
-/-- The geodesic from `P` to a point `Q` to its left runs counterclockwise along the semicircle
-through them, so its right half-plane is the outside of the disc. -/
+/-- The geodesic from {lean}`P` to a point {lean}`Q` to its left runs counterclockwise along the
+semicircle through them, so its right half-plane is the outside of the disc. -/
 theorem mem_rightHalfPlane_geodesicBetween_iff_of_lt_re {P Q : ℍ} (hPQ : Q.re < P.re) (z : ℍ) :
     z ∈ rightHalfPlane (geodesicBetween P Q) ↔
       Complex.normSq ((P : ℂ) - circleCenter P Q) <
@@ -365,7 +384,8 @@ theorem mem_rightHalfPlane_geodesicBetween_iff_of_lt_re {P Q : ℍ} (hPQ : Q.re 
   rw [mem_rightHalfPlane_geodesicBetween_iff_of_re_ne hPQ.ne',
     mul_pos_iff_of_pos_left (sub_pos.2 hPQ), sub_pos]
 
-/-- The geodesic from `P` up to a point `Q` above it is the vertical line through `P`. -/
+/-- The geodesic from {lean}`P` up to a point {lean}`Q` above it is the vertical line through
+{lean}`P`. -/
 theorem geodesicBetween_eq_toPoint_of_re_eq {P Q : ℍ} (h : P.re = Q.re) (hPQ : P.im < Q.im) :
     geodesicBetween P Q = toPoint P := by
   symm
@@ -381,16 +401,17 @@ theorem geodesicBetween_eq_toPoint_of_re_eq {P Q : ℍ} (h : P.re = Q.re) (hPQ :
     · simp
       field_simp
 
-/-- The geodesic from `P` up to a point `Q` above it is a vertical line; its right half-plane is
-the side of larger real part. -/
+/-- The geodesic from {lean}`P` up to a point {lean}`Q` above it is a vertical line; its right
+half-plane is the side of larger real part. -/
 theorem mem_rightHalfPlane_geodesicBetween_iff_of_re_eq {P Q : ℍ} (h : P.re = Q.re)
     (hPQ : P.im < Q.im) (z : ℍ) :
     z ∈ rightHalfPlane (geodesicBetween P Q) ↔ P.re < z.re := by
   rw [geodesicBetween_eq_toPoint_of_re_eq h hPQ, mem_rightHalfPlane_iff, re_toPoint_inv_smul,
     div_pos_iff_of_pos_right P.im_pos, sub_pos]
 
-/-- The velocity at `P` of the geodesic from `P` to `Q` is tangent to the semicircle through
-them, with the clockwise orientation exactly when `Q` is to the right of `P`. -/
+/-- The velocity at {lean}`P` of the geodesic from {lean}`P` to {lean}`Q` is tangent to the
+semicircle through them, with the clockwise orientation exactly when {lean}`Q` is to the right of
+{lean}`P`. -/
 theorem exists_velocity_geodesicBetween_zero_eq {P Q : ℍ} (hPQ : P.re ≠ Q.re) :
     ∃ μ : ℝ, μ * (Q.re - P.re) < 0 ∧
       velocity (geodesicBetween P Q) 0 = μ * (Complex.I * ((P : ℂ) - circleCenter P Q)) := by
@@ -418,8 +439,8 @@ theorem exists_velocity_geodesicBetween_zero_eq {P Q : ℍ} (hPQ : P.re ≠ Q.re
       field_simp
       ring
 
-/-- The velocity at `P` of the vertical geodesic from `P` to `Q` points up exactly when `Q` is
-above `P`. -/
+/-- The velocity at {lean}`P` of the vertical geodesic from {lean}`P` to {lean}`Q` points up exactly
+when {lean}`Q` is above {lean}`P`. -/
 theorem exists_velocity_geodesicBetween_zero_eq_of_re_eq {P Q : ℍ} (h : P.re = Q.re)
     (hPQ : P ≠ Q) :
     ∃ μ : ℝ, 0 < μ ∧ velocity (geodesicBetween P Q) 0 = (μ * (Q.im - P.im)) * Complex.I := by
@@ -444,8 +465,8 @@ theorem exists_velocity_geodesicBetween_zero_eq_of_re_eq {P Q : ℍ} (h : P.re =
 
 /-! ### Geodesic lines through two points of a semicircle -/
 
-/-- A geodesic line running between two points (other than `∞`) of a circle centred on the real
-axis, with distinct real parts, lies on that circle. -/
+/-- A geodesic line running between two points (other than $`\infty`) of a circle centred on the
+real axis, with distinct real parts, lies on that circle. -/
 theorem IsGeodesicFromTo.normSq_geodesicLine_sub {g : PSL(2, ℝ)} {p q : ℍ ⊕ OnePoint ℝ} {m r : ℝ}
     (hg : IsGeodesicFromTo g p q) (hp : p ≠ .inr ∞) (hq : q ≠ .inr ∞)
     (hpm : Complex.normSq (toComplex p - m) = r) (hqm : Complex.normSq (toComplex q - m) = r)

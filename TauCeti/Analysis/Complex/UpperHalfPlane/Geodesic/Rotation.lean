@@ -7,15 +7,19 @@ module
 
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.Angle
 
+set_option doc.verso true
+
 /-!
 # Geodesic angles under rotation about the base point
 
 The sine of the angle with the imaginary axis has the same square as the sine of twice the
 matrix rotation parameter. When this sine is zero, the rotated line has the same range.
 
-The comparison and the degenerate case follow the rotation argument in PaperLib under
-Apache 2.0. [Public adaptation](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/External/PaperLib/Geometry/Hyperbolic/CollarInequality.lean#L336),
-[original file](https://github.com/google-deepmind/formal-papers/blob/e40841e338ca701766205118b02a9f4339ceef94/PaperLib/Geometry/Hyperbolic/CollarInequality.lean).
+The comparison and the degenerate case follow the rotation argument in PaperLib under Apache 2.0.
+[Public
+adaptation](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/External/PaperLib/Geometry/Hyperbolic/CollarInequality.lean#L336),
+[original
+file](https://github.com/google-deepmind/formal-papers/blob/e40841e338ca701766205118b02a9f4339ceef94/PaperLib/Geometry/Hyperbolic/CollarInequality.lean).
 -/
 
 public section

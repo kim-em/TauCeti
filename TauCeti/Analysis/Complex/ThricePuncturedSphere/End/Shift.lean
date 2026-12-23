@@ -8,47 +8,52 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.AffineMap
 public import TauCeti.Analysis.Complex.ThricePuncturedSphere.End.Coordinate
 public import TauCeti.Analysis.Complex.RealChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translations along the ends of the thrice-punctured sphere
 
-Each end lift of the thrice-punctured sphere `S = ℂ ∖ {0, 1}` is a scaled exponential
-`z ↦ c_q + b_q exp (-2πz)` about the center `c_q` of the end
-(`TauCeti.ThricePuncturedSphere.Puncture.cylindricalEndLift_eq`). Translating the end coordinate
-`z` by `L` towards the puncture, that is by `±L` with the sign `±` of the end, is therefore the
-affine map
+Each end lift of the thrice-punctured sphere $`S = \mathbb{C} \setminus \{0, 1\}` is a scaled
+exponential $`z \mapsto c_q + b_q \exp(-2\pi z)` about the center $`c_q` of the end
+({name}`TauCeti.ThricePuncturedSphere.Puncture.cylindricalEndLift_eq`). Translating the end
+coordinate $`z` by $`L` towards the puncture, that is by $`\pm L` with the sign $`\pm` of the end,
+is therefore the affine map
 
-`χ_{q,L}(w) = c_q + e^{-2π (±L)} (w - c_q)`
+$`\chi_{q,L}(w) = c_q + e^{-2\pi (\pm L)} (w - c_q)`
 
-(`TauCeti.ThricePuncturedSphere.Puncture.endShift`): a contraction towards `0` or `1` on an input
-end, and a dilation about `0` on the output end at `∞`. It sends the point with end coordinate `z`
-to the point with end coordinate `z ± L`
-(`TauCeti.ThricePuncturedSphere.Puncture.cylindricalEndLift_add_endSign_mul`,
-`TauCeti.ThricePuncturedSphere.Puncture.endCoord_endShift`), and it fixes the center of the end.
+({forward}`TauCeti.ThricePuncturedSphere.Puncture.endShift`): a contraction towards $`0` or $`1` on
+an input end, and a dilation about $`0` on the output end at $`\infty`. It sends the point with end
+coordinate $`z` to the point with end coordinate $`z \pm L`
+({forward}`TauCeti.ThricePuncturedSphere.Puncture.cylindricalEndLift_add_endSign_mul`,
+{forward}`TauCeti.ThricePuncturedSphere.Puncture.endCoord_endShift`), and it fixes the center of the
+end.
 
 Perturbation data on spheres with long necks along the ends, such as the data of the capped
 comparison family of Floer theory, are translates of fixed data beyond the necks. Reading a map
-through `χ_{q,L}` is how the piece of such a sphere beyond the neck at `q` is seen in coordinates
-that do not depend on `L`.
+through $`\chi_{q,L}` is how the piece of such a sphere beyond the neck at $`q` is seen in
+coordinates that do not depend on $`L`.
 
 ## Main definitions
 
-* `TauCeti.ThricePuncturedSphere.Puncture.endShift q L`: the translation by `±L` along the end `q`.
+* {forward_lean}`TauCeti.ThricePuncturedSphere.Puncture.endShift q L`: the translation by $`\pm L`
+  along the end $`q`.
 
 ## Main results
 
-* `TauCeti.ThricePuncturedSphere.Puncture.cylindricalEndLift_add_endSign_mul`: the end lift of a
-  translated end coordinate.
-* `TauCeti.ThricePuncturedSphere.Puncture.endCoord_endShift`: the end coordinate of a translated
-  point; `TauCeti.ThricePuncturedSphere.Puncture.im_endCoord_endShift`: its angular coordinate is
-  unchanged.
-* `endShift_ne_zero_and_ne_one_of_endSign_mul_re_endCoord_pos` in the namespace
-  `TauCeti.ThricePuncturedSphere.Puncture`: translating by `L ≥ 0` keeps the part `±s > 0` of an
-  end inside the thrice-punctured sphere.
-* `TauCeti.ThricePuncturedSphere.Puncture.hasDerivAt_endShift`: the translation is affine with the
-  positive real derivative `e^{-2π (±L)}`.
-* `TauCeti.ThricePuncturedSphere.pairwise_disjoint_elim_image_realChart_endShift`: a window of a
-  truncation and windows beyond the collars translated along the ends past the truncation are
+* {forward}`TauCeti.ThricePuncturedSphere.Puncture.cylindricalEndLift_add_endSign_mul`: the end lift
+  of a translated end coordinate.
+* {forward}`TauCeti.ThricePuncturedSphere.Puncture.endCoord_endShift`: the end coordinate of a
+  translated point; {forward}`TauCeti.ThricePuncturedSphere.Puncture.im_endCoord_endShift`: its
+  angular coordinate is unchanged.
+* {forward (full := TauCeti.ThricePuncturedSphere.Puncture.endShift_ne_zero_and_ne_one_of_endSign_mul_re_endCoord_pos)}`endShift_ne_zero_and_ne_one_of_endSign_mul_re_endCoord_pos`
+  in the namespace {name}`TauCeti.ThricePuncturedSphere.Puncture`: translating by $`L \ge 0` keeps
+  the part $`\pm s > 0` of an end inside the thrice-punctured sphere.
+* {forward}`TauCeti.ThricePuncturedSphere.Puncture.hasDerivAt_endShift`: the translation is affine
+  with the positive real derivative $`e^{-2\pi (\pm L)}`.
+* {forward}`TauCeti.ThricePuncturedSphere.pairwise_disjoint_elim_image_realChart_endShift`: a window
+  of a truncation and windows beyond the collars translated along the ends past the truncation are
   pairwise disjoint, as needed to add up the energies of the pieces of a long-neck limit.
 -/
 
@@ -61,10 +66,11 @@ namespace TauCeti.ThricePuncturedSphere
 
 namespace Puncture
 
-/-- The translation by `±L` along the end `q`, where `±` is the sign of the end: the homothety
-`w ↦ c_q + e^{-2π (±L)} (w - c_q)` with center the center `c_q` of the end (`AffineMap.homothety`).
-It sends the point with end coordinate `z` to the point with end coordinate `z ± L`
-(`TauCeti.ThricePuncturedSphere.Puncture.cylindricalEndLift_add_endSign_mul`). -/
+/-- The translation by $`\pm L` along the end {lean}`q`, where $`\pm` is the sign of the end: the
+homothety $`w \mapsto c_q + e^{-2\pi (\pm L)} (w - c_q)` with center the center $`c_q` of the end
+({name}`AffineMap.homothety`). It sends the point with end coordinate $`z` to the point with end
+coordinate $`z \pm L`
+({forward}`TauCeti.ThricePuncturedSphere.Puncture.cylindricalEndLift_add_endSign_mul`). -/
 noncomputable def endShift (q : Puncture) (L : ℝ) : ℂ → ℂ :=
   AffineMap.homothety q.endCenter (Real.exp (-(2 * π * (q.endSign * L))) : ℂ)
 
@@ -84,7 +90,7 @@ theorem endShift_apply (q : Puncture) (L : ℝ) (w : ℂ) :
 theorem endShift_endCenter (q : Puncture) (L : ℝ) : q.endShift L q.endCenter = q.endCenter :=
   AffineMap.homothety_apply_same _ _
 
-/-- Translating by `0` is the identity. -/
+/-- Translating by $`0` is the identity. -/
 @[simp]
 theorem endShift_zero (q : Puncture) : q.endShift 0 = id := by
   rw [endShift, mul_zero, mul_zero, neg_zero, Real.exp_zero, Complex.ofReal_one,
@@ -98,7 +104,7 @@ theorem endShift_endShift (q : Puncture) (L L' : ℝ) (w : ℂ) :
     ← Real.exp_add, show -(2 * π * (q.endSign * L)) + -(2 * π * (q.endSign * L')) =
       -(2 * π * (q.endSign * (L + L'))) by ring]
 
-/-- The translation is affine with the positive real derivative `e^{-2π (±L)}`. -/
+/-- The translation is affine with the positive real derivative $`e^{-2\pi (\pm L)}`. -/
 theorem hasDerivAt_endShift (q : Puncture) (L : ℝ) (w : ℂ) :
     HasDerivAt (q.endShift L) (Real.exp (-(2 * π * (q.endSign * L))) : ℂ) w := by
   simpa [endShift, AffineMap.homothety_linear] using
@@ -119,8 +125,8 @@ theorem contDiff_realChart_endShift (q : Puncture) (L : ℝ) {n : WithTop ℕ∞
     ContDiff ℝ n (realChart (q.endShift L)) :=
   contDiff_realChart (q.contDiff_endShift L)
 
-/-- **The translation in end coordinates.** The point with end coordinate `z ± L` on the end `q`
-is the translate of the point with end coordinate `z`. -/
+/-- *The translation in end coordinates.* The point with end coordinate $`z \pm L` on the end
+{lean}`q` is the translate of the point with end coordinate {lean}`z`. -/
 theorem cylindricalEndLift_add_endSign_mul (q : Puncture) (L : ℝ) (z : ℂ) :
     q.cylindricalEndLift (z + ↑(q.endSign * L)) = q.endShift L (q.cylindricalEndLift z) := by
   rw [cylindricalEndLift_eq, cylindricalEndLift_eq, endShift_apply, add_sub_cancel_left,
@@ -128,8 +134,8 @@ theorem cylindricalEndLift_add_endSign_mul (q : Puncture) (L : ℝ) (z : ℂ) :
   push_cast
   ring_nf
 
-/-- The chain rule for the translation: the derivative of the end lift at `z ± L` is
-`e^{-2π (±L)}` times its derivative at `z`. -/
+/-- The chain rule for the translation: the derivative of the end lift at $`z \pm L` is
+$`e^{-2\pi (\pm L)}` times its derivative at {lean}`z`. -/
 theorem deriv_cylindricalEndLift_add_endSign_mul (q : Puncture) (L : ℝ) (z : ℂ) :
     deriv q.cylindricalEndLift (z + ↑(q.endSign * L)) =
       (Real.exp (-(2 * π * (q.endSign * L))) : ℂ) * deriv q.cylindricalEndLift z := by
@@ -137,10 +143,10 @@ theorem deriv_cylindricalEndLift_add_endSign_mul (q : Puncture) (L : ℝ) (z : �
     endShift_apply]
   ring
 
-/-- **The end coordinate of a translated point.** Away from the center of the end, translating a
-point by `±L` along the end `q` adds `±L` to its end coordinate. No integer shift of the angular
-coordinate occurs, since the translation multiplies the displacement from the center by a positive
-real number. -/
+/-- *The end coordinate of a translated point.* Away from the center of the end, translating a point
+by $`\pm L` along the end {lean}`q` adds $`\pm L` to its end coordinate. No integer shift of the
+angular coordinate occurs, since the translation multiplies the displacement from the center by a
+positive real number. -/
 theorem endCoord_endShift (q : Puncture) (L : ℝ) {w : ℂ} (hw : w ≠ q.endCenter) :
     q.endCoord (q.endShift L w) = q.endCoord w + ↑(q.endSign * L) := by
   have h : (w - q.endCenter) / q.endScale ≠ 0 :=
@@ -154,21 +160,21 @@ theorem endCoord_endShift (q : Puncture) (L : ℝ) {w : ℂ} (hw : w ≠ q.endCe
   push_cast
   ring
 
-/-- Translating a point by `±L` along the end `q` adds `L` to its signed longitudinal coordinate
-`±s`. -/
+/-- Translating a point by $`\pm L` along the end {lean}`q` adds {lean}`L` to its signed
+longitudinal coordinate $`\pm s`. -/
 theorem endSign_mul_re_endCoord_endShift (q : Puncture) (L : ℝ) {w : ℂ} (hw : w ≠ q.endCenter) :
     q.endSign * (q.endCoord (q.endShift L w)).re = q.endSign * (q.endCoord w).re + L := by
   rw [endCoord_endShift q L hw, Complex.add_re, Complex.ofReal_re, mul_add,
     endSign_mul_endSign_mul]
 
-/-- Translating a point along the end `q` does not change its angular coordinate `t`. -/
+/-- Translating a point along the end {lean}`q` does not change its angular coordinate $`t`. -/
 theorem im_endCoord_endShift (q : Puncture) (L : ℝ) {w : ℂ} (hw : w ≠ q.endCenter) :
     (q.endCoord (q.endShift L w)).im = (q.endCoord w).im := by
   rw [endCoord_endShift q L hw, Complex.add_im, Complex.ofReal_im, add_zero]
 
-/-- Translating by `L ≥ 0` along the end `q` keeps the part `±s > 0` of the end inside the
-thrice-punctured sphere: the translate of a point with positive signed longitudinal coordinate is
-neither `0` nor `1`. -/
+/-- Translating by $`L \ge 0` along the end {lean}`q` keeps the part $`\pm s > 0` of the end inside
+the thrice-punctured sphere: the translate of a point with positive signed longitudinal coordinate
+is neither $`0` nor $`1`. -/
 theorem endShift_ne_zero_and_ne_one_of_endSign_mul_re_endCoord_pos (q : Puncture) {L : ℝ}
     (hL : 0 ≤ L) {w : ℂ} (hw : 0 < q.endSign * (q.endCoord w).re) :
     q.endShift L w ≠ 0 ∧ q.endShift L w ≠ 1 :=
@@ -181,11 +187,12 @@ end Puncture
 open _root_.Complex (equivRealProdCLM)
 open TauCeti.Complex (equivRealProdCLM_symm_realChart)
 
-/-- **Translated windows beyond the truncation are disjoint.** Let `Ω` lie in the truncation
-`S_T`, and for each end `q` let `Ω'_q` consist of points whose signed longitudinal coordinate on
-`q` is at least `2`, translated along `q` by `ℓ_q > -2` with `T < ℓ_q + 2`. Then `Ω` and the
-translated windows are pairwise disjoint: the translated window of the end `q` lies on the part
-`±s ≥ ℓ_q + 2 > T` of that end, and on the part `±s ≤ 0` of every other end. -/
+/-- *Translated windows beyond the truncation are disjoint.* Let {lean}`Ω` lie in the truncation
+$`S_T`, and for each end $`q` let $`\Omega'_q` consist of points whose signed longitudinal
+coordinate on $`q` is at least $`2`, translated along $`q` by $`\mathcal{l}_q > -2` with
+$`T < \mathcal{l}_q + 2`. Then {lean}`Ω` and the translated windows are pairwise disjoint: the
+translated window of the end $`q` lies on the part $`\pm s \ge \mathcal{l}_q + 2 > T` of that end,
+and on the part $`\pm s \le 0` of every other end. -/
 theorem pairwise_disjoint_elim_image_realChart_endShift {T : ℝ} {ℓ : Puncture → ℝ}
     (hℓ : ∀ q, 0 < ℓ q + 2) (hTℓ : ∀ q, T < ℓ q + 2) {Ω : Set (ℝ × ℝ)}
     (hΩT : Ω ⊆ equivRealProdCLM.symm ⁻¹' truncation T) {Ω' : Puncture → Set (ℝ × ℝ)}

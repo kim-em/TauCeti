@@ -8,28 +8,31 @@ module
 public import TauCeti.Analysis.Complex.RiemannSurface.Differential.Canonical.Degree
 public import TauCeti.Analysis.Complex.RiemannSurface.Divisor.Meromorphic
 public import TauCeti.Analysis.Complex.RiemannSurface.Divisor.Sphere.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Canonical divisors of the Riemann sphere and `h¹(𝒪)`
+# Canonical divisors of the Riemann sphere and $`h^1(\mathcal{O})`
 
-Every canonical divisor `K` of `ℙ¹ = OnePoint ℂ`, for example `-2[∞]`
-(`TauCeti.RiemannSurface.isCanonicalDivisor_neg_two_infty`), has degree `-2`
-(`TauCeti.RiemannSurface.IsCanonicalDivisor.degree_eq_neg_two_of_sphere`), which is
-`2 h¹(𝒪) - 2`. Having negative degree, it has no nonzero global sections, so `h⁰(K) = h¹(𝒪)`,
-both being zero.
+Every canonical divisor $`K` of $`\mathbb{P}^1` = {lean}`OnePoint ℂ`, for example $`-2[\infty]`
+({name}`TauCeti.RiemannSurface.isCanonicalDivisor_neg_two_infty`), has degree $`-2`
+({name}`TauCeti.RiemannSurface.IsCanonicalDivisor.degree_eq_neg_two_of_sphere`), which is
+$`2 h^1(\mathcal{O}) - 2`. Having negative degree, it has no nonzero global sections, so
+$`h^0(K) = h^1(\mathcal{O})`, both being zero.
 
 ## Main results
 
-All declarations are in the namespace `TauCeti.RiemannSurface.IsCanonicalDivisor`.
+All declarations are in the namespace {name}`TauCeti.RiemannSurface.IsCanonicalDivisor`.
 
-* `finrank_divisorSheaf_globalSections_eq_finrank_divisorCechCohomology_zero_one_of_sphere`:
-  every canonical divisor `K` of `ℙ¹` has `h⁰(K) = h¹(𝒪)`.
-* `degree_eq_two_mul_finrank_divisorCechCohomology_zero_one_sub_two_of_sphere`:
-  every canonical divisor `K` of `ℙ¹` has `deg K = 2 h¹(𝒪) - 2`.
+* {forward (full := TauCeti.RiemannSurface.IsCanonicalDivisor.finrank_divisorSheaf_globalSections_eq_finrank_divisorCechCohomology_zero_one_of_sphere)}`finrank_divisorSheaf_globalSections_eq_finrank_divisorCechCohomology_zero_one_of_sphere`:
+  every canonical divisor $`K` of $`\mathbb{P}^1` has $`h^0(K) = h^1(\mathcal{O})`.
+* {forward (full := TauCeti.RiemannSurface.IsCanonicalDivisor.degree_eq_two_mul_finrank_divisorCechCohomology_zero_one_sub_two_of_sphere)}`degree_eq_two_mul_finrank_divisorCechCohomology_zero_one_sub_two_of_sphere`:
+  every canonical divisor $`K` of $`\mathbb{P}^1` has $`\deg K = 2 h^1(\mathcal{O}) - 2`.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
   §17.
 -/
 
@@ -42,7 +45,8 @@ namespace TauCeti.RiemannSurface
 
 namespace IsCanonicalDivisor
 
-/-- Every canonical divisor `K` of `ℙ¹` has `h⁰(K) = h¹(𝒪)`, both being zero. -/
+/-- Every canonical divisor {lean}`K` of $`\mathbb{P}^1` has $`h^0(K) = h^1(\mathcal{O})`, both
+being zero. -/
 theorem finrank_divisorSheaf_globalSections_eq_finrank_divisorCechCohomology_zero_one_of_sphere
     {K : WeilDivisor (OnePoint ℂ)} (hK : IsCanonicalDivisor K) :
     Module.finrank ℂ ((divisorSheaf K).obj.obj (op ⊤)) =
@@ -50,8 +54,8 @@ theorem finrank_divisorSheaf_globalSections_eq_finrank_divisorCechCohomology_zer
   rw [finrank_divisorSheaf_eq_zero_of_degree_neg (by simp [hK.degree_eq_neg_two_of_sphere]),
     finrank_divisorCechCohomology_zero_one_sphere]
 
-/-- Every canonical divisor of `ℙ¹` has degree `2 h¹(𝒪) - 2`, the value `-2` for
-`h¹(𝒪) = 0`. -/
+/-- Every canonical divisor of $`\mathbb{P}^1` has degree $`2 h^1(\mathcal{O}) - 2`, the value $`-2`
+for $`h^1(\mathcal{O}) = 0`. -/
 theorem degree_eq_two_mul_finrank_divisorCechCohomology_zero_one_sub_two_of_sphere
     {K : WeilDivisor (OnePoint ℂ)} (hK : IsCanonicalDivisor K) :
     WeilDivisor.degree K =

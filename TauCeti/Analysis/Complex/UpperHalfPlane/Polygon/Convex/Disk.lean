@@ -10,6 +10,8 @@ public import TauCeti.Analysis.Complex.UpperHalfPlane.Parabola
 import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.GaussBonnet
 import Mathlib.Analysis.Convex.GaugeRescale
 
+set_option doc.verso true
+
 /-!
 # Compact hyperbolic polygons are closed disks
 
@@ -20,7 +22,7 @@ sides as the boundary on which side identifications can be attached.
 
 Parabolic coordinates turn the polygon into a compact Euclidean convex set with nonempty
 interior. We apply Mathlib's
-`exists_homeomorph_image_interior_closure_frontier_eq_unitBall` (gauge rescaling, by
+{name}`exists_homeomorph_image_interior_closure_frontier_eq_unitBall` (gauge rescaling, by
 Yury Kudryashov), rather than choosing a triangulation or invoking surface classification.
 No assertion about quotients or ideal vertices is made here.
 -/
@@ -49,7 +51,7 @@ namespace CompactConvexPolygon
 
 variable {n : ℕ} [NeZero n] (P : CompactConvexPolygon n)
 
-/-- **A compact hyperbolic polygon is a closed disk, with its sides as boundary.** There is a
+/-- *A compact hyperbolic polygon is a closed disk, with its sides as boundary.* There is a
 homeomorphism carrying precisely the interior points to the open unit disk and precisely the
 points on sides to the unit circle. In particular the boundary correspondence is with the
 actual geometric sides, not an unspecified topological circle. -/

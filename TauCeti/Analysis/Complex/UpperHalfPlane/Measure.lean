@@ -10,43 +10,55 @@ public import TauCeti.MeasureTheory.Group.QuasiInvariant
 import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 import TauCeti.Analysis.Complex.NormSq
 import TauCeti.Analysis.SpecialFunctions.ImproperIntegrals
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The invariant measure on `ℍ` and the Lebesgue measure on `ℂ`
+# The invariant measure on $`\mathbb{H}` and the Lebesgue measure on $`\mathbb{C}`
 
-Comparison of Mathlib's invariant measure `volume : Measure ℍ` (`dx dy / y²`) with the
-pullback of the Lebesgue measure along the embedding `ℍ ↪ ℂ`: the two are mutually
-absolutely continuous, since the density `(Im τ)⁻²` is everywhere positive. Consequently
-the invariant measure is positive on nonempty open sets, and preimages of Lebesgue-null
-subsets of `ℂ` are null in `ℍ`. Conversely the Lebesgue measure is the invariant measure
-weighted by `(Im τ)²`, so it is not invariant under `GL(2, ℝ)` but quasi-invariant: its translate
-by `g` has density `(Im (g⁻¹ • τ) / Im τ)²`, which for `g ∈ SL(2, ℝ)` is `|a - c τ|⁻⁴`.
+Comparison of Mathlib's invariant measure
+{lean}`(MeasureTheory.volume : MeasureTheory.Measure UpperHalfPlane)` ($`dx dy / y^2`) with the
+pullback of the Lebesgue measure along the embedding $`\mathbb{H} \hookrightarrow \mathbb{C}`: the
+two are mutually absolutely continuous, since the density $`(\operatorname{Im} \tau)^{-2}` is
+everywhere positive. Consequently the invariant measure is positive on nonempty open sets, and
+preimages of Lebesgue-null subsets of $`\mathbb{C}` are null in $`\mathbb{H}`. Conversely the
+Lebesgue measure is the invariant measure weighted by $`(\operatorname{Im} \tau)^2`, so it is not
+invariant under $`\operatorname{GL}(2, \mathbb{R})` but quasi-invariant: its translate by $`g` has
+density $`(\operatorname{Im} (g^{-1} \cdot \tau) / \operatorname{Im} \tau)^2`, which for
+$`g \in \operatorname{SL}(2, \mathbb{R})` is $`|a - c \tau|^{-4}`.
 
 ## Main results
 
-* `UpperHalfPlane.volume_absolutelyContinuous_comap`,
-  `UpperHalfPlane.comap_absolutelyContinuous_volume`: mutual absolute continuity.
-* the `IsOpenPosMeasure` instance for `volume : Measure ℍ`.
-* `UpperHalfPlane.volume_preimage_coe_null`: preimages of Lebesgue-null sets are null.
-* `UpperHalfPlane.integral_eq_setIntegral_inv_im_sq_smul`: the invariant integral of `φ` is the
-  Lebesgue integral of `(Im w)⁻² φ(w)` over the upper half-plane of `ℂ`.
-* `UpperHalfPlane.lintegral_eq_setLIntegral_inv_im_sq_mul`: the same for lower Lebesgue integrals
-  of arbitrary functions `φ : ℍ → ℝ≥0∞`.
-* the `NullSingletonClass` instance for `volume : Measure ℍ`: points, hence countable sets, are
-  null.
-* `UpperHalfPlane.volume_setOf_re_mem_and_lt_im`: for `A > 0`, the region
-  `{re z ∈ S, A < im z}` has invariant measure `volume S * ENNReal.ofReal A⁻¹`.
-* `UpperHalfPlane.comap_coe_volume_eq_withDensity`: the pulled-back Lebesgue measure is the
-  invariant measure weighted by `(Im τ)²`.
-* `UpperHalfPlane.isQuasiInvariantWith_comap_coe_volume`: the pulled-back Lebesgue measure is
-  quasi-invariant under `GL(2, ℝ)`, with density `ρ(g, τ) = (Im (g⁻¹ • τ) / Im τ)²`.
-* `UpperHalfPlane.isQuasiInvariantWith_comap_coe_volume_specialLinearGroup`: for
-  `g = [[a, b], [c, d]] ∈ SL(2, ℝ)` this density is `|a - c τ|⁻⁴`, the Jacobian of `g⁻¹`.
+* {forward}`UpperHalfPlane.volume_absolutelyContinuous_comap`,
+  {forward}`UpperHalfPlane.comap_absolutelyContinuous_volume`: mutual absolute continuity.
+* the {name}`MeasureTheory.Measure.IsOpenPosMeasure` instance for
+  {lean}`(MeasureTheory.volume : MeasureTheory.Measure UpperHalfPlane)`.
+* {forward}`UpperHalfPlane.volume_preimage_coe_null`: preimages of Lebesgue-null sets are null.
+* {forward}`UpperHalfPlane.integral_eq_setIntegral_inv_im_sq_smul`: the invariant integral of
+  $`\varphi` is the Lebesgue integral of $`(\operatorname{Im} w)^{-2} \varphi(w)` over the upper
+  half-plane of $`\mathbb{C}`.
+* {forward}`UpperHalfPlane.lintegral_eq_setLIntegral_inv_im_sq_mul`: the same for lower Lebesgue
+  integrals of arbitrary functions $`\varphi : \mathbb{H} \to \mathbb{R}\ge0\infty`.
+* the {name}`MeasureTheory.NullSingletonClass` instance for
+  {lean}`(MeasureTheory.volume : MeasureTheory.Measure UpperHalfPlane)`: points,
+  hence countable sets, are null.
+* {forward}`UpperHalfPlane.volume_setOf_re_mem_and_lt_im`: for $`A > 0`, the region
+  $`\{\operatorname{re} z \in S,\ A < \operatorname{im} z\}` has invariant measure
+  {forward_lean (ns := UpperHalfPlane)}`MeasureTheory.volume (S : Set ℝ) * ENNReal.ofReal (A : ℝ)⁻¹`.
+* {forward}`UpperHalfPlane.comap_coe_volume_eq_withDensity`: the pulled-back Lebesgue measure is the
+  invariant measure weighted by $`(\operatorname{Im} \tau)^2`.
+* {forward}`UpperHalfPlane.isQuasiInvariantWith_comap_coe_volume`: the pulled-back Lebesgue measure
+  is quasi-invariant under $`\operatorname{GL}(2, \mathbb{R})`, with density
+  $`\rho(g, \tau) = (\operatorname{Im} (g^{-1} \cdot \tau) / \operatorname{Im} \tau)^2`.
+* {forward}`UpperHalfPlane.isQuasiInvariantWith_comap_coe_volume_specialLinearGroup`: for
+  $`g = [[a, b], [c, d]] \in \operatorname{SL}(2, \mathbb{R})` this density is $`|a - c \tau|^{-4}`,
+  the Jacobian of $`g^{-1}`.
 
 Split out of the Petersson inner-product development ported from the AINTLIB
-`LeanModularForms` project
-(<https://github.com/CBirkbeck/AINTLIB/tree/main/projects/LeanModularForms>,
-`Modularforms/PeterssonInnerProduct.lean`, Chris Birkbeck).
+LeanModularForms project
+({url}`https://github.com/CBirkbeck/AINTLIB/tree/main/projects/LeanModularForms`,
+file Modularforms/PeterssonInnerProduct.lean, Chris Birkbeck).
 -/
 
 public section
@@ -59,7 +71,7 @@ open scoped NNReal ENNReal MatrixGroups
 
 namespace UpperHalfPlane
 
-/-- The extension of the identity on the upper half-plane to all of `ℂ` is measurable. -/
+/-- The extension of the identity on the upper half-plane to all of $`\mathbb{C}` is measurable. -/
 @[fun_prop]
 theorem measurable_ofComplex : Measurable ofComplex := by
   classical
@@ -72,19 +84,21 @@ theorem measurable_ofComplex : Measurable ofComplex := by
   exact measurable_id.piecewise (isOpen_lt continuous_const Complex.continuous_im).measurableSet
     measurable_const
 
-/-- The pullback of the Lebesgue measure along `ℍ ↪ ℂ` is positive on nonempty open sets. -/
+/-- The pullback of the Lebesgue measure along $`\mathbb{H} \hookrightarrow \mathbb{C}` is positive
+on nonempty open sets. -/
 instance : IsOpenPosMeasure (Measure.comap UpperHalfPlane.coe (volume : Measure ℂ)) :=
   IsOpenPosMeasure.comap volume isOpenEmbedding_coe
 
 /-- The invariant measure is absolutely continuous w.r.t. the pullback of the Lebesgue
-measure along `ℍ ↪ ℂ`. -/
+measure along $`\mathbb{H} \hookrightarrow \mathbb{C}`. -/
 theorem volume_absolutelyContinuous_comap :
     (volume : Measure ℍ) ≪ Measure.comap UpperHalfPlane.coe volume := by
   rw [volume_def]
   exact withDensity_absolutelyContinuous _ _
 
-/-- The pullback of the Lebesgue measure along `ℍ ↪ ℂ` is absolutely continuous w.r.t. the
-invariant measure, since the density `(Im τ)⁻²` is everywhere positive on `ℍ`. -/
+/-- The pullback of the Lebesgue measure along $`\mathbb{H} \hookrightarrow \mathbb{C}` is
+absolutely continuous w.r.t. the invariant measure, since the density
+$`(\operatorname{Im} \tau)^{-2}` is everywhere positive on $`\mathbb{H}`. -/
 theorem comap_absolutelyContinuous_volume :
     Measure.comap UpperHalfPlane.coe (volume : Measure ℂ) ≪ (volume : Measure ℍ) := by
   rw [volume_def]
@@ -96,23 +110,24 @@ theorem comap_absolutelyContinuous_volume :
 instance : IsOpenPosMeasure (volume : Measure ℍ) :=
   comap_absolutelyContinuous_volume.isOpenPosMeasure
 
-/-- If a subset of `ℂ` has zero Lebesgue measure, its preimage in `ℍ` has zero invariant
-measure. -/
+/-- If a subset of $`\mathbb{C}` has zero Lebesgue measure, its preimage in $`\mathbb{H}` has zero
+invariant measure. -/
 theorem volume_preimage_coe_null {S : Set ℂ} (hS : volume S = 0) :
     (volume : Measure ℍ) (UpperHalfPlane.coe ⁻¹' S) = 0 := by
   refine volume_absolutelyContinuous_comap ?_
   rw [isOpenEmbedding_coe.measurableEmbedding.comap_apply]
   exact measure_mono_null (image_preimage_subset _ _) hS
 
-/-- Points of `ℍ` have zero invariant measure. -/
+/-- Points of $`\mathbb{H}` have zero invariant measure. -/
 instance : NullSingletonClass (volume : Measure ℍ) where
   measure_singleton τ := by
     have h := volume_preimage_coe_null (measure_singleton (τ : ℂ))
     rwa [← image_singleton, isOpenEmbedding_coe.injective.preimage_image] at h
 
-/-- **The invariant integral as a Lebesgue integral.** For every `φ : ℍ → E`, the integral of
-`φ` against the invariant measure `dx dy / y²` is the Lebesgue integral over the open upper
-half-plane of `ℂ` of `φ` read through `UpperHalfPlane.ofComplex`, weighted by `(Im w)⁻²`. -/
+/-- *The invariant integral as a Lebesgue integral.* For every $`\varphi : \mathbb{H} \to E`, the
+integral of {lean}`φ` against the invariant measure $`dx dy / y^2` is the Lebesgue integral over the
+open upper half-plane of $`\mathbb{C}` of {lean}`φ` read through {name}`UpperHalfPlane.ofComplex`,
+weighted by $`(\operatorname{Im} w)^{-2}`. -/
 theorem integral_eq_setIntegral_inv_im_sq_smul {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (φ : ℍ → E) :
     ∫ z, φ z = ∫ w in upperHalfPlaneSet, (w.im ^ 2)⁻¹ • φ (ofComplex w) := by
@@ -122,10 +137,11 @@ theorem integral_eq_setIntegral_inv_im_sq_smul {E : Type*} [NormedAddCommGroup E
     simp [ofComplex_apply, NNReal.smul_def]
   · fun_prop
 
-/-- **The invariant lintegral as a Lebesgue integral.** For every `φ : ℍ → ℝ≥0∞`, measurable or
-not, the integral of `φ` against the invariant measure `dx dy / y²` is the Lebesgue integral over
-the open upper half-plane of `ℂ` of `φ` read through `UpperHalfPlane.ofComplex`, weighted by
-`(Im w)⁻²`. -/
+/-- *The invariant lintegral as a Lebesgue integral.* For every
+$`\varphi : \mathbb{H} \to \mathbb{R}\ge0\infty`, measurable or not, the integral of {lean}`φ`
+against the invariant measure $`dx dy / y^2` is the Lebesgue integral over the open upper half-plane
+of $`\mathbb{C}` of {lean}`φ` read through {name}`UpperHalfPlane.ofComplex`, weighted by
+$`(\operatorname{Im} w)^{-2}`. -/
 theorem lintegral_eq_setLIntegral_inv_im_sq_mul (φ : ℍ → ℝ≥0∞) :
     ∫⁻ z, φ z = ∫⁻ w in upperHalfPlaneSet, ENNReal.ofReal (w.im ^ 2)⁻¹ * φ (ofComplex w) := by
   rw [volume_def, lintegral_withDensity_eq_lintegral_mul_non_measurable _ (by fun_prop)
@@ -134,8 +150,8 @@ theorem lintegral_eq_setLIntegral_inv_im_sq_mul (φ : ℍ → ℝ≥0∞) :
   refine lintegral_congr fun τ ↦ ?_
   simp [ofComplex_apply, ← ENNReal.ofReal_coe_nnreal]
 
-/-- The region of `ℍ` lying above the height `A > 0` and over a set `S` of real parts has
-invariant measure `volume S * ENNReal.ofReal A⁻¹`. -/
+/-- The region of $`\mathbb{H}` lying above the height $`A > 0` and over a set {lean}`S` of real
+parts has invariant measure {lean}`volume S * ENNReal.ofReal A⁻¹`. -/
 theorem volume_setOf_re_mem_and_lt_im (S : Set ℝ) {A : ℝ} (hA : 0 < A) :
     volume {z : ℍ | z.re ∈ S ∧ A < z.im} = volume S * ENNReal.ofReal A⁻¹ := by
   have himage : (↑) '' {z : ℍ | z.re ∈ S ∧ A < z.im} =
@@ -152,8 +168,8 @@ theorem volume_setOf_re_mem_and_lt_im (S : Set ℝ) {A : ℝ} (hA : 0 < A) :
   simp only
   rw [TauCeti.lintegral_Ioi_inv_sq hA, setLIntegral_const, mul_comm]
 
-/-- The pullback of the Lebesgue measure along `ℍ ↪ ℂ` is the invariant measure weighted by
-`(Im τ)²`. -/
+/-- The pullback of the Lebesgue measure along $`\mathbb{H} \hookrightarrow \mathbb{C}` is the
+invariant measure weighted by $`(\operatorname{Im} \tau)^2`. -/
 theorem comap_coe_volume_eq_withDensity :
     Measure.comap UpperHalfPlane.coe (volume : Measure ℂ) =
       (volume : Measure ℍ).withDensity fun τ ↦ ENNReal.ofReal (τ.im ^ 2) := by
@@ -163,8 +179,10 @@ theorem comap_coe_volume_eq_withDensity :
   simp [← ENNReal.ofReal_coe_nnreal, ← ENNReal.ofReal_mul (inv_nonneg.2 (sq_nonneg τ.im)),
     τ.im_pos.ne']
 
-/-- **The Lebesgue measure on `ℍ` is quasi-invariant under `GL(2, ℝ)`**, with density
-`ρ(g, τ) = (Im (g⁻¹ • τ) / Im τ)²`: pushing it forward by `g` weights it by this ratio. -/
+/-- *The Lebesgue measure on $`\mathbb{H}` is quasi-invariant under
+$`\operatorname{GL}(2, \mathbb{R})`*, with density
+$`\rho(g, \tau) = (\operatorname{Im} (g^{-1} \cdot \tau) / \operatorname{Im} \tau)^2`: pushing it
+forward by {lean}`g` weights it by this ratio. -/
 theorem isQuasiInvariantWith_comap_coe_volume :
     (Measure.comap UpperHalfPlane.coe (volume : Measure ℂ)).IsQuasiInvariantWith
       fun (g : GL (Fin 2) ℝ) τ ↦ ENNReal.ofReal ((g⁻¹ • τ).im / τ.im) ^ 2 := by
@@ -177,8 +195,9 @@ theorem isQuasiInvariantWith_comap_coe_volume :
     rw [← ENNReal.ofReal_div_of_pos (by positivity), ← ENNReal.ofReal_pow (by positivity),
       div_pow]
 
-/-- **The Lebesgue measure on `ℍ` is quasi-invariant under `SL(2, ℝ)`**: for
-`g = [[a, b], [c, d]]` the translate by `g` has density `ρ(g, τ) = |a - c τ|⁻⁴`. -/
+/-- *The Lebesgue measure on $`\mathbb{H}` is quasi-invariant under
+$`\operatorname{SL}(2, \mathbb{R})`*: for $`g = [[a, b], [c, d]]` the translate by {lean}`g` has
+density $`\rho(g, \tau) = |a - c \tau|^{-4}`. -/
 theorem isQuasiInvariantWith_comap_coe_volume_specialLinearGroup :
     (Measure.comap UpperHalfPlane.coe (volume : Measure ℂ)).IsQuasiInvariantWith
       fun (g : SL(2, ℝ)) τ ↦ (‖(g 0 0 : ℂ) - g 1 0 * τ‖ₑ ^ 4)⁻¹ := by

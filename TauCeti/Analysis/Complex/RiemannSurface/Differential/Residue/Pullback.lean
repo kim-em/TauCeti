@@ -7,38 +7,42 @@ module
 
 public import TauCeti.Analysis.Complex.RiemannSurface.Differential.Pullback
 public import TauCeti.Analysis.Complex.RiemannSurface.Differential.Residue.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Residues of pulled-back `1`-forms
+# Residues of pulled-back $`1`-forms
 
-Let `f : X → Y` be a holomorphic map of Riemann surfaces and `ω` a `1`-form on `Y`. Pullback
-multiplies the residue by the local multiplicity:
+Let $`f : X \to Y` be a holomorphic map of Riemann surfaces and $`\omega` a $`1`-form on $`Y`.
+Pullback multiplies the residue by the local multiplicity:
 
-`Res_x (f^* ω) = m_x(f) · Res_{f x} ω`
-(`TauCeti.RiemannSurface.OneForm.residue_pullback`).
+$`\operatorname{Res}_x (f^* \omega) = m_x(f) \cdot \operatorname{Res}_{f(x)} \omega`
+({forward}`TauCeti.RiemannSurface.OneForm.residue_pullback`).
 
-In charts at `x` and `f x` write `ω = a(w) dw` and let `g` be the coordinate representative of
-`f`. Then `f^* ω = a(g(z)) g'(z) dz`, and near `x` the map `g` is an `m_x(f)`-fold branched cover in
-the local normal form `g(x) + z ^ m`, each of whose sheets contributes `Res_{f x} ω`. The
-computation is the branched change of variables for residues
-(`TauCeti.Contour.residue_comp_mul_deriv_eq_analyticOrderNatAt_mul`), with the local multiplicity
-as the order of vanishing of `g − g(x)`. No nonconstancy hypothesis is needed: if `f` is constant
-near `x`, both sides vanish. Nor is any hypothesis on `ω`: if its coefficient is not differentiable
-on a punctured neighbourhood of the coordinate of `f x`, both residues are the junk value `0`.
+In charts at $`x` and $`f(x)` write $`\omega = a(w) dw` and let $`g` be the coordinate
+representative of $`f`. Then $`f^* \omega = a(g(z)) g'(z) \, dz`, and near $`x` the map $`g` is an
+$`m_x(f)`-fold branched cover in the local normal form $`g(x) + z^m`, each of whose sheets
+contributes $`\operatorname{Res}_{f x} \omega`. The computation is the branched change of variables
+for residues ({name}`TauCeti.Contour.residue_comp_mul_deriv_eq_analyticOrderNatAt_mul`), with the
+local multiplicity as the order of vanishing of $`g - g(x)`. No nonconstancy hypothesis is needed:
+if $`f` is constant near $`x`, both sides vanish. Nor is any hypothesis on $`\omega`: if its
+coefficient is not differentiable on a punctured neighbourhood of the coordinate of $`f(x)`, both
+residues are the junk value $`0`.
 
 Summing over a finite fibre gives the fibre formula
-`∑_{x ∈ f⁻¹ y} Res_x (f^* ω) = (∑_{x ∈ f⁻¹ y} m_x(f)) · Res_y ω`
-(`TauCeti.RiemannSurface.OneForm.sum_residue_pullback_eq_fiberMultiplicitySum_mul`), which for a
-finite holomorphic map from a compact Riemann surface to a connected one is
-`∑_{x ∈ f⁻¹ y} Res_x (f^* ω) = deg f · Res_y ω`
-(`TauCeti.RiemannSurface.OneForm.sum_residue_pullback_eq_degree_mul`).
+$`\sum_{x \in f^{-1}(y)} \operatorname{Res}_x (f^* \omega) = \left(\sum_{x \in f^{-1}(y)} m_x(f)\right) \cdot \operatorname{Res}_y \omega`
+({forward}`TauCeti.RiemannSurface.OneForm.sum_residue_pullback_eq_fiberMultiplicitySum_mul`), which
+for a finite holomorphic map from a compact Riemann surface to a connected one is
+$`\sum_{x \in f^{-1}(y)} \operatorname{Res}_x (f^* \omega) = \deg f \cdot \operatorname{Res}_y \omega`
+({forward}`TauCeti.RiemannSurface.OneForm.sum_residue_pullback_eq_degree_mul`).
 
 ## References
 
-* Rick Miranda, *Algebraic Curves and Riemann Surfaces*, Graduate Studies in Mathematics 5,
-  American Mathematical Society, 1995, Chapter IV §1 (pullback of meromorphic `1`-forms and its
+* Rick Miranda, _Algebraic Curves and Riemann Surfaces_, Graduate Studies in Mathematics 5,
+  American Mathematical Society, 1995, Chapter IV §1 (pullback of meromorphic $`1`-forms and its
   effect on orders and residues).
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
   §9 (the residue of a meromorphic differential form).
 -/
 
@@ -53,9 +57,10 @@ namespace TauCeti.RiemannSurface.OneForm
 variable {X Y : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(ℂ) 1 X]
   [TopologicalSpace Y] [ChartedSpace ℂ Y] [IsManifold 𝓘(ℂ) 1 Y] {ω : OneForm Y}
 
-/-- **Residue of a pulled-back `1`-form.** If `f` is holomorphic near `x`, then for every `1`-form
-`ω` the residue of `f^* ω` at `x` is the local multiplicity of `f` at `x` times the residue of `ω`
-at `f x`. If `f` is constant near `x`, both sides vanish. -/
+/-- *Residue of a pulled-back $`1`-form.* If {lean}`f` is holomorphic near {lean}`x`, then for every
+$`1`-form {lean}`ω` the residue of {lean}`ω.pullback f` at {lean}`x` is the local multiplicity of
+{lean}`f` at {lean}`x` times the residue of {lean}`ω` at {lean}`f x`. If {lean}`f` is constant near
+{lean}`x`, both sides vanish. -/
 theorem residue_pullback {f : X → Y} {x : X} (hf : ∀ᶠ y in 𝓝 x, MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) f y) :
     (ω.pullback f).residue x = localMultiplicity f x * ω.residue (f x) := by
   have hcx := (chartAt ℂ x).left_inv (mem_chart_source ℂ x)
@@ -68,9 +73,10 @@ theorem residue_pullback {f : X → Y} {x : X} (hf : ∀ᶠ y in 𝓝 x, MDiffer
     residue_def]
   exact h
 
-/-- **Fibre sum of residues of a pulled-back `1`-form.** If the fibre of `f` over `y` is finite and
-`f` is holomorphic near each of its points, then for every `1`-form `ω` the residues of `f^* ω`
-over the fibre add up to the fibre multiplicity sum of `f` at `y` times the residue of `ω` at `y`.
+/-- *Fibre sum of residues of a pulled-back $`1`-form.* If the fibre of {lean}`f` over {lean}`y` is
+finite and {lean}`f` is holomorphic near each of its points, then for every $`1`-form {lean}`ω` the
+residues of {lean}`ω.pullback f` over the fibre add up to the fibre multiplicity sum of {lean}`f` at
+{lean}`y` times the residue of {lean}`ω` at {lean}`y`.
 -/
 theorem sum_residue_pullback_eq_fiberMultiplicitySum_mul {f : X → Y} {y : Y}
     (hy : (f ⁻¹' {y}).Finite)
@@ -82,9 +88,11 @@ theorem sum_residue_pullback_eq_fiberMultiplicitySum_mul {f : X → Y} {y : Y}
   rw [mem_singleton_iff] at hx'
   rw [residue_pullback (hf x (hy.mem_toFinset.1 hx)), hx']
 
-/-- **Fibre sum of residues for a finite holomorphic map.** For a finite holomorphic map `f` from
-a compact Riemann surface to a connected Riemann surface and every `1`-form `ω` on the target,
-`∑_{x ∈ f⁻¹ y} Res_x (f^* ω) = deg f · Res_y ω`. -/
+/-- *Fibre sum of residues for a finite holomorphic map.* For a finite holomorphic map {lean}`f`
+from a compact Riemann surface to a connected Riemann surface and every $`1`-form {lean}`ω` on the
+target,
+$`\sum_{x \in f^{-1}(y)} \operatorname{Res}_x (f^* \omega) = \deg f \cdot \operatorname{Res}_y \omega`.
+-/
 theorem sum_residue_pullback_eq_degree_mul [CompactSpace X] [T2Space X] [T2Space Y]
     [PreconnectedSpace Y] (f : FiniteHolomorphicMap X Y) (y : Y) :
     ∑ x ∈ (f.finite_fiber y).toFinset, (ω.pullback f).residue x = degree f * ω.residue y := by

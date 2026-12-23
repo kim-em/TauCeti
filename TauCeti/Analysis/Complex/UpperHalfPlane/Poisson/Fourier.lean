@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Complex.UpperHalfPlane.Poisson.Basic
 public import Mathlib.Analysis.Fourier.FourierTransform
 import TauCeti.Probability.Distributions.Cauchy.Basic
 
+set_option doc.verso true
+
 /-!
 # Fourier multiplier of the upper half-plane Poisson kernel
 
@@ -18,7 +20,7 @@ Cauchy distribution.
 
 ## References
 
-* J. B. Garnett, *Bounded Analytic Functions*, revised first edition, Springer (2007), Chapter II.
+* J. B. Garnett, _Bounded Analytic Functions_, revised first edition, Springer (2007), Chapter II.
 -/
 
 public section
@@ -28,8 +30,8 @@ open scoped FourierTransform NNReal
 
 namespace TauCeti
 
-/-- The Fourier multiplier of the Poisson kernel at height `y` is the two-sided
-exponential with rate `2 π y`. -/
+/-- The Fourier multiplier of the Poisson kernel at height {lean}`y` is the two-sided
+exponential with rate $`2 \pi y`. -/
 theorem fourier_upperHalfPlanePoissonKernel_mul_I {y : ℝ} (hy : 0 < y) (ξ : ℝ) :
     𝓕 (fun x : ℝ ↦ (upperHalfPlanePoissonKernel ((y : ℂ) * I) x : ℂ)) ξ =
       (Real.exp (-(2 * Real.pi * y * |ξ|)) : ℂ) := by

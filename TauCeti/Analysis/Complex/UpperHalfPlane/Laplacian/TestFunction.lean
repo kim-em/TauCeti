@@ -11,25 +11,29 @@ public import TauCeti.Analysis.Complex.UpperHalfPlane.Laplacian.Basic
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Topology
 public import TauCeti.Analysis.Distribution.TestFunction.Integral
 import TauCeti.Analysis.Complex.UpperHalfPlane.Smoothness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The hyperbolic Laplacian of test functions on the upper half-plane
 
-A test function `φ ∈ 𝓓(ℍ, ℂ)`, a smooth function on `ℂ` with compact support in the upper
-half-plane, restricts to a compactly supported continuous function on `ℍ`, and so does its
-hyperbolic Laplacian `Δ φ = -y² (∂ₓ² + ∂ᵧ²) φ`. This file packages both as linear maps
-`𝓓(ℍ, ℂ) → C_c(ℍ, ℂ)`.
+A test function $`\varphi \in \mathcal{D}(\mathbb{H}, \mathbb{C})`, a smooth function on
+$`\mathbb{C}` with compact support in the upper half-plane, restricts to a compactly supported
+continuous function on $`\mathbb{H}`, and so does its hyperbolic Laplacian
+$`\Delta \varphi = -y^2 (\partial_x^2 + \partial_y^2) \varphi`. This file packages both as linear
+maps $`\mathcal{D}(\mathbb{H}, \mathbb{C}) \to C_c(\mathbb{H}, \mathbb{C})`.
 
 ## Main declarations
 
-* `TauCeti.UpperHalfPlane.restrictTestFunction`: a test function on `ℍ` as a compactly supported
-  continuous function on `ℍ`.
-* `TauCeti.UpperHalfPlane.hyperbolicLaplacianTestFunction`: the hyperbolic Laplacian of a test
-  function, as a compactly supported continuous function on `ℍ`.
+* {forward}`TauCeti.UpperHalfPlane.restrictTestFunction`: a test function on $`\mathbb{H}` as a
+  compactly supported continuous function on $`\mathbb{H}`.
+* {forward}`TauCeti.UpperHalfPlane.hyperbolicLaplacianTestFunction`: the hyperbolic Laplacian of a
+  test function, as a compactly supported continuous function on $`\mathbb{H}`.
 
 ## References
 
-* H. Iwaniec, *Spectral Methods of Automorphic Forms*, second edition, Graduate Studies in
+* H. Iwaniec, _Spectral Methods of Automorphic Forms_, second edition, Graduate Studies in
   Mathematics 53, American Mathematical Society, 2002, §1.2.
 -/
 
@@ -45,18 +49,19 @@ namespace TauCeti.UpperHalfPlane
 
 variable {n : ℕ∞}
 
-/-- **A test function on `ℍ` as a compactly supported continuous function on `ℍ`**: the
-restriction `z ↦ φ z` of a test function `φ ∈ 𝓓^{n}(ℍ, ℂ)`, whose support is a compact subset
-of the upper half-plane. It is `TestFunction.toCompactlySupportedContinuousMap` read on `ℍ`
-through `TauCeti.homeomorphUpperHalfPlaneOpens`. -/
+/-- *A test function on $`\mathbb{H}` as a compactly supported continuous function on
+$`\mathbb{H}`*: the restriction $`z \mapsto \varphi z` of a test function
+$`\varphi \in \mathcal{D}^n(\mathbb{H}, \mathbb{C})`, whose support is a compact subset of the upper
+half-plane. It is {name}`TestFunction.toCompactlySupportedContinuousMap` read on $`\mathbb{H}`
+through {name}`TauCeti.homeomorphUpperHalfPlaneOpens`. -/
 def restrictTestFunction : 𝓓^{n}(upperHalfPlaneOpens, ℂ) →ₗ[ℂ] C_c(ℍ, ℂ) where
   toFun φ := φ.toCompactlySupportedContinuousMap.comp homeomorphUpperHalfPlaneOpens.toCocompactMap
   map_add' _ _ := by ext; simp
   map_smul' _ _ := by ext; simp
 
-/-- `TauCeti.UpperHalfPlane.restrictTestFunction` is the restriction to
-`TauCeti.upperHalfPlaneOpens` given by `TestFunction.toCompactlySupportedContinuousMap`, transported
-to `ℍ` along `TauCeti.homeomorphUpperHalfPlaneOpens`. -/
+/-- {name}`TauCeti.UpperHalfPlane.restrictTestFunction` is the restriction to
+{name}`TauCeti.upperHalfPlaneOpens` given by {name}`TestFunction.toCompactlySupportedContinuousMap`,
+transported to $`\mathbb{H}` along {name}`TauCeti.homeomorphUpperHalfPlaneOpens`. -/
 theorem restrictTestFunction_eq_comp (φ : 𝓓^{n}(upperHalfPlaneOpens, ℂ)) :
     restrictTestFunction φ =
       φ.toCompactlySupportedContinuousMap.comp homeomorphUpperHalfPlaneOpens.toCocompactMap :=
@@ -67,21 +72,24 @@ theorem restrictTestFunction_apply (φ : 𝓓^{n}(upperHalfPlaneOpens, ℂ)) (z 
     restrictTestFunction φ z = φ z := by
   simp [restrictTestFunction_eq_comp]
 
-/-- The restriction of a test function of class `Cⁿ` on `ℍ` is of class `Cⁿ` on `ℍ`: read through
-`ofComplex`, it is the test function itself on the upper half-plane. -/
+/-- The restriction of a test function of class $`C^n` on $`\mathbb{H}` is of class $`C^n` on
+$`\mathbb{H}`: read through {name}`ofComplex`, it is the test function itself on the upper
+half-plane. -/
 theorem contDiffOn_restrictTestFunction_comp_ofComplex (φ : 𝓓^{n}(upperHalfPlaneOpens, ℂ)) :
     ContDiffOn ℝ n (restrictTestFunction φ ∘ ofComplex) upperHalfPlaneSet :=
   φ.contDiff.contDiffOn.congr fun w hw ↦ by
     simp [ofComplex_apply_of_im_pos (show 0 < w.im from hw)]
 
-/-- The restriction of a smooth test function on `ℍ` is of class `C²` on `ℍ`. -/
+/-- The restriction of a smooth test function on $`\mathbb{H}` is of class $`C^2` on $`\mathbb{H}`.
+-/
 theorem contDiffOn_two_restrictTestFunction_comp_ofComplex
     (φ : 𝓓(upperHalfPlaneOpens, ℂ)) :
     ContDiffOn ℝ 2 (restrictTestFunction φ ∘ ofComplex) upperHalfPlaneSet :=
   (contDiffOn_restrictTestFunction_comp_ofComplex φ).of_le (by simp)
 
-/-- **The hyperbolic Laplacian of a test function on `ℍ`**, as a compactly supported continuous
-function on `ℍ`: `Δ φ = -y² (∂ₓ² + ∂ᵧ²) φ` for a smooth `φ` with compact support in `ℍ`. -/
+/-- *The hyperbolic Laplacian of a test function on $`\mathbb{H}`*, as a compactly supported
+continuous function on $`\mathbb{H}`: $`\Delta \varphi = -y^2 (\partial_x^2 + \partial_y^2) \varphi`
+for a smooth $`\varphi` with compact support in $`\mathbb{H}`. -/
 def hyperbolicLaplacianTestFunction : 𝓓(upperHalfPlaneOpens, ℂ) →ₗ[ℂ] C_c(ℍ, ℂ) where
   toFun φ :=
     ⟨⟨hyperbolicLaplacian (restrictTestFunction φ),

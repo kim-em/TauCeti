@@ -8,31 +8,34 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import TauCeti.Analysis.SpecialFunctions.Complex.Arg
 import TauCeti.Analysis.SpecialFunctions.Complex.Log.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Principal powers of `z - x` on the upper half-plane
+# Principal powers of $`z - x` on the upper half-plane
 
-For a real number `x`, the difference `z - x` of an upper-half-plane point and `x` again has
-positive imaginary part, hence lies in `Complex.slitPlane`.  The principal power
-`(z - x) ^ (r : ℂ)` is therefore holomorphic and nonvanishing there.
+For a real number $`x`, the difference $`z - x` of an upper-half-plane point and $`x` again has
+positive imaginary part, hence lies in {name}`Complex.slitPlane`.  The principal power
+$`(z - x)^{r : \mathbb{C}}` is therefore holomorphic and nonvanishing there.
 
-Negating the base, replacing `z - x` by `x - z`, multiplies the power by the constant
-`exp (π r i)` -- unimodular when `r` is real -- because the two bases lie on opposite sides of the
-real axis.
+Negating the base, replacing $`z - x` by $`x - z`, multiplies the power by the constant
+$`\exp(\pi(r, i))` -- unimodular when $`r` is real -- because the two bases lie on opposite sides of
+the real axis.
 
 Principal powers also commute with division of two upper-half-plane points: their arguments
-differ by less than `π`, so their quotient introduces no branch jump.
+differ by less than $`\pi`, so their quotient introduces no branch jump.
 
 These are the basic branch facts for a factor of a product of principal powers with real base
 points, such as the Schwarz--Christoffel integrand.
 
 ## Main results
 
-* `TauCeti.sub_ofReal_mem_slitPlane_of_im_pos`
-* `TauCeti.differentiableAt_sub_cpow_of_im_pos`
-* `TauCeti.sub_cpow_ne_zero_of_im_pos`
-* `TauCeti.sub_cpow_eq_exp_mul_sub_cpow_of_im_pos`
-* `TauCeti.div_cpow_of_im_pos`
+* {forward}`TauCeti.sub_ofReal_mem_slitPlane_of_im_pos`
+* {forward}`TauCeti.differentiableAt_sub_cpow_of_im_pos`
+* {forward}`TauCeti.sub_cpow_ne_zero_of_im_pos`
+* {forward}`TauCeti.sub_cpow_eq_exp_mul_sub_cpow_of_im_pos`
+* {forward}`TauCeti.div_cpow_of_im_pos`
 -/
 
 public section
@@ -42,7 +45,7 @@ open Complex
 namespace TauCeti
 
 /-- Principal complex powers commute with division when both bases have positive imaginary
-part. Their arguments differ by less than `π`, so the quotient introduces no branch jump. -/
+part. Their arguments differ by less than $`\pi`, so the quotient introduces no branch jump. -/
 lemma div_cpow_of_im_pos {x y : ℂ} (hx : 0 < x.im) (hy : 0 < y.im) (r : ℂ) :
     (x / y) ^ r = x ^ r / y ^ r := by
   have hx0 : x ≠ 0 := fun h => by simp [h] at hx
@@ -59,15 +62,15 @@ lemma sub_ofReal_mem_slitPlane_of_im_pos {z : ℂ} (hz : 0 < z.im) (x : ℝ) :
     z - (x : ℂ) ∈ slitPlane := by
   simp [slitPlane, hz.ne']
 
-/-- The principal power `(z - x) ^ (r : ℂ)` with real base point `x` and real exponent `r` is
-differentiable at every point with positive imaginary part. -/
+/-- The principal power $`(z - x)^{r : \mathbb{C}}` with real base point {lean}`x` and real exponent
+{lean}`r` is differentiable at every point with positive imaginary part. -/
 lemma differentiableAt_sub_cpow_of_im_pos {z : ℂ} (hz : 0 < z.im) (x r : ℝ) :
     DifferentiableAt ℂ (fun w : ℂ => (w - (x : ℂ)) ^ (r : ℂ)) z :=
   (differentiableAt_id.sub_const (x : ℂ)).cpow_const
     (sub_ofReal_mem_slitPlane_of_im_pos hz x)
 
-/-- The principal power `(z - x) ^ (r : ℂ)` with real base point `x` and real exponent `r` does
-not vanish at a point with positive imaginary part. -/
+/-- The principal power $`(z - x)^{r : \mathbb{C}}` with real base point {lean}`x` and real exponent
+{lean}`r` does not vanish at a point with positive imaginary part. -/
 lemma sub_cpow_ne_zero_of_im_pos {z : ℂ} (hz : 0 < z.im) (x r : ℝ) :
     (z - (x : ℂ)) ^ (r : ℂ) ≠ 0 := by
   rw [Complex.cpow_ne_zero_iff]
@@ -78,9 +81,9 @@ lemma sub_cpow_ne_zero_of_im_pos {z : ℂ} (hz : 0 < z.im) (x r : ℝ) :
   exact hz.ne' this
 
 /-- Negating the base of a principal power with real base point multiplies it by the factor
-`exp (π r i)`, unimodular for a real exponent `r`.  At a point with positive imaginary part the two
-bases `z - x` and `x - z` lie on opposite sides of the real axis, so their arguments differ by `π`
-and neither meets the branch cut of the other. -/
+$`\exp(\pi(r, i))`, unimodular for a real exponent {lean}`r`. At a point with positive imaginary
+part the two bases $`z - x` and $`x - z` lie on opposite sides of the real axis, so their arguments
+differ by $`\pi` and neither meets the branch cut of the other. -/
 lemma sub_cpow_eq_exp_mul_sub_cpow_of_im_pos {z : ℂ} (hz : 0 < z.im) (x : ℝ) (r : ℂ) :
     (z - (x : ℂ)) ^ r = Complex.exp ((Real.pi : ℂ) * r * I) * ((x : ℂ) - z) ^ r := by
   have him : ((x : ℂ) - z).im < 0 := by simpa using hz

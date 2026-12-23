@@ -13,37 +13,46 @@ import Mathlib.Analysis.Complex.CauchyIntegral
 import TauCeti.Analysis.Calculus.FDeriv.RestrictScalars
 import TauCeti.Analysis.Complex.Parameter.Deriv
 import TauCeti.Analysis.Complex.Runge.Operator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-rank Runge operators with parameters
 
-The finite-rank Runge operator `TauCeti.IsFilledIn.exists_differentiableOn_norm_sub_sum_smul_le`
-(`TauCeti.Analysis.Complex.Runge.Operator`) approximates every vector-valued function `f`
-holomorphic on an open set `U`, at the points of a compact set `K`, by `A f = ∑ j, g j · • f (ζ j)`
-within `ε` times any bound for `f` on a compact set `L`. Here the nodes `ζ j ∈ U` and the
-functions `g j`, holomorphic on an open set `Ω` (the Runge domain), do not depend on `f`. This file
-applies such an operator, fibrewise, to families of functions depending on parameters.
+The finite-rank Runge operator
+{name}`TauCeti.IsFilledIn.exists_differentiableOn_norm_sub_sum_smul_le`
+({module}`TauCeti.Analysis.Complex.Runge.Operator`) approximates every vector-valued function $`f`
+holomorphic on an open set $`U`, at the points of a compact set $`K`, by
+$`A f = \sum_j g j(\cdot) \bullet f(\zeta j)` within $`\varepsilon` times any bound for $`f` on a
+compact set $`L`. Here the nodes $`\zeta j \in U` and the functions $`g j`, holomorphic on an open
+set $`\Omega` (the Runge domain), do not depend on $`f`. This file applies such an operator,
+fibrewise, to families of functions depending on parameters.
 
-* `TauCeti.contDiffOn_sum_smul_apply`: applied to a family `h (x, ·)` depending on a parameter `x`
-  in a normed space over a field `𝕜` such as `ℝ` or `ℂ`, of which `ℂ` is a normed algebra, the
-  operator yields a family on `S ×ˢ Ω` as regular in `(x, z)` as `h` is in `x`. For `𝕜 = ℝ`
-  this is joint smoothness, and for `𝕜 = ℂ` joint holomorphy when `h` is holomorphic in the
-  parameters.
-* `TauCeti.norm_iteratedFDeriv_sub_sum_smul_le`: if `h` is jointly `C^n` and holomorphic in its
-  complex variable, then on `K` every parameter derivative of `h - A h` of order `k < n` is at
-  most `ε` times any bound for the same derivative of `h` on `L`. Parameter derivatives commute with
-  `A`, whose data do not depend on the parameter (Mathlib's `iteratedFDeriv_fun_sum_apply` and
-  `iteratedFDeriv_const_smul_apply'`), and they are again holomorphic in the complex variable
-  (`ContDiffOn.differentiableOn_iteratedFDeriv_slice`), so the vector-valued operator estimate
+* {forward}`TauCeti.contDiffOn_sum_smul_apply`: applied to a family $`h (x, \cdot)` depending on a
+  parameter $`x` in a normed space over a field $`\mathbb{k}` such as $`\mathbb{R}` or
+  $`\mathbb{C}`, of which $`\mathbb{C}` is a normed algebra, the operator yields a family on
+  {forward_lean}`S ×ˢ Ω` as regular in $`(x, z)` as $`h` is in $`x`. For $`\mathbb{k} = \mathbb{R}`
+  this is joint smoothness, and for $`\mathbb{k} = \mathbb{C}` joint holomorphy when $`h` is
+  holomorphic in the parameters.
+* {forward}`TauCeti.norm_iteratedFDeriv_sub_sum_smul_le`: if $`h` is jointly $`C^n` and holomorphic
+  in its complex variable, then on $`K` every parameter derivative of $`h - A h` of order $`k < n`
+  is at most $`\varepsilon` times any bound for the same derivative of $`h` on $`L`. Parameter
+  derivatives commute with $`A`, whose data do not depend on the parameter (Mathlib's
+  {name}`iteratedFDeriv_fun_sum_apply` and {name}`iteratedFDeriv_const_smul_apply'`), and they are
+  again holomorphic in the complex variable
+  ({name}`ContDiffOn.differentiableOn_iteratedFDeriv_slice`), so the vector-valued operator estimate
   applies directly to them.
-* `TauCeti.norm_iteratedFDeriv_sub_sum_smul_apply_le`: the same estimate for the values of these
-  derivatives in fixed directions `m : Fin k → X`, with the bound on `L` taken for the same
-  directions. Evaluation at `m` commutes with complex scalars, so it is again holomorphic in the
-  complex variable. For coordinate vectors `m` this is the estimate
-  `sup_K ‖∂^α (h - A h)‖ ≤ ε sup_L ‖∂^α h‖` for every partial derivative `∂^α` of order `k`.
-* `TauCeti.exists_finite_rank_runge_operator_with_param`: a finite-rank Runge operator whose
-  directional estimate holds for all parameter derivatives of all smooth families of holomorphic
-  functions, with data independent of the family, the order, the point and the directions.
+* {forward}`TauCeti.norm_iteratedFDeriv_sub_sum_smul_apply_le`: the same estimate for the values of
+  these derivatives in fixed directions {forward_lean (ns := TauCeti)}`m : Fin k → X`, with the
+  bound on $`L` taken for the same directions. Evaluation at $`m` commutes with complex scalars, so
+  it is again holomorphic in the complex variable. For coordinate vectors $`m` this is the estimate
+  $`\sup_K \|\partial^\alpha (h - A h)\| \le \varepsilon \sup_L \|\partial^\alpha h\|` for every
+  partial derivative $`\partial^\alpha` of order $`k`.
+* {forward}`TauCeti.exists_finite_rank_runge_operator_with_param`: a finite-rank Runge operator
+  whose directional estimate holds for all parameter derivatives of all smooth families of
+  holomorphic functions, with data independent of the family, the order, the point and the
+  directions.
 
 These estimates control all parameter derivatives of the Runge corrections when solutions of
 the inhomogeneous Cauchy–Riemann equation depending smoothly or holomorphically on parameters
@@ -51,8 +60,8 @@ are built by exhaustion.
 
 ## References
 
-* A. Rainer, *Advanced Complex Analysis*, Theorems 10.3, 11.1 and 12.2.
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, 3rd ed.,
+* A. Rainer, _Advanced Complex Analysis_, Theorems 10.3, 11.1 and 12.2.
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, 3rd ed.,
   Theorem 1.3.1.
 
 The parametric estimates follow the parametric Runge operators of Tau Ceti pull request 43183.
@@ -69,10 +78,11 @@ namespace TauCeti
 variable {ι : Type*} [Fintype ι] {G : Type u} [NormedAddCommGroup G] [NormedSpace ℂ G]
   {U L K : Set ℂ} {ζ : ι → ℂ} {g : ι → ℂ → ℂ} {ε : ℝ}
 
-/-- **Regularity of the finite-rank Runge operator with parameters.** For a family `h (x, ·)`
-whose values at the nodes `ζ j` are `C^n` over `𝕜` in a parameter `x ∈ S`, where `ℂ` is a normed
-`𝕜`-algebra, and functions `g j` holomorphic on an open set `Ω`, the family
-`(x, z) ↦ ∑ j, g j z • h (x, ζ j)` is `C^n` on `S ×ˢ Ω`. -/
+/-- *Regularity of the finite-rank Runge operator with parameters.* For a family $`h (x, \cdot)`
+whose values at the nodes $`\zeta j` are $`C^n` over {lean}`𝕜` in a parameter $`x \in S`, where
+$`\mathbb{C}` is a normed {lean}`𝕜`-algebra, and functions $`g j` holomorphic on an open set
+{lean}`Ω`, the family $`(x, z) \mapsto \sum_j g j(z) \bullet h(x, \zeta j)` is $`C^n` on
+{lean}`S ×ˢ Ω`. -/
 theorem contDiffOn_sum_smul_apply {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NormedAlgebra 𝕜 ℂ]
     {X : Type*} [NormedAddCommGroup X] [NormedSpace 𝕜 X] [NormedSpace 𝕜 G] [IsScalarTower 𝕜 ℂ G]
     {S : Set X} {Ω : Set ℂ} {h : X × ℂ → G} {n : WithTop ℕ∞} (hΩ : IsOpen Ω)
@@ -83,13 +93,15 @@ theorem contDiffOn_sum_smul_apply {𝕜 : Type*} [NontriviallyNormedField 𝕜] 
       |>.comp contDiffOn_snd fun _ hp ↦ hp.2
   · exact (hh j).comp contDiffOn_fst fun _ hp ↦ hp.1
 
-/-- **Parameter derivatives under the finite-rank Runge operator.** Let `h : X × ℂ → G` be `C^n`
-on `S ×ˢ U` for open sets `S` and `U`, and holomorphic in its complex variable on `U`. If nodes
-`ζ j ∈ U` and functions `g j` approximate every `(X [×k]→L[ℝ] G)`-valued function holomorphic on
-`U` at the points of `K ⊆ U` within `ε` times any bound for it on `L`, then for `k < n`, every
-`x ∈ S` and every `z ∈ K`, the `k`-th parameter derivative at `x` of `h - A h` at `z`, where
-`A h (x, z) = ∑ j, g j z • h (x, ζ j)`, has norm at most `ε * B` for any bound `B` on `L` for the
-`k`-th parameter derivative of `h` at `x`. -/
+/-- *Parameter derivatives under the finite-rank Runge operator.* Let
+$`h : X \times \mathbb{C} \to G` be $`C^n` on {lean}`S ×ˢ U` for open sets {lean}`S` and {lean}`U`,
+and holomorphic in its complex variable on {lean}`U`. If nodes $`\zeta j \in U` and functions $`g j`
+approximate every {lean}`(X [×k]→L[ℝ] G)`-valued function holomorphic on {lean}`U` at the points of
+$`K \subseteq U` within {lean}`ε` times any bound for it on {lean}`L`, then for $`k < n`, every
+$`x \in S` and every $`z \in K`, the {lean}`k`-th parameter derivative at {lean}`x` of $`h - A h` at
+{lean}`z`, where $`A h(x, z) = \sum_j g j(z) \bullet h(x, \zeta j)`, has norm at most
+$`\varepsilon \cdot B` for any bound {lean}`B` on {lean}`L` for the {lean}`k`-th parameter
+derivative of {lean}`h` at {lean}`x`. -/
 theorem norm_iteratedFDeriv_sub_sum_smul_le {X : Type*} [NormedAddCommGroup X]
     [NormedSpace ℝ X] {S : Set X} {h : X × ℂ → G} {n : WithTop ℕ∞} {k : ℕ}
     (hA : ∀ f : ℂ → (X [×k]→L[ℝ] G), DifferentiableOn ℂ f U → ∀ B : ℝ,
@@ -111,12 +123,13 @@ theorem norm_iteratedFDeriv_sub_sum_smul_le {X : Type*} [NormedAddCommGroup X]
   exact hA _ (hh.differentiableOn_iteratedFDeriv_slice (h := fun x z ↦ h (x, z)) hS hU hhol hk hx)
     B hhB z hz
 
-/-- **Parameter derivatives under the finite-rank Runge operator, in fixed directions.** Under
-the hypotheses of `TauCeti.norm_iteratedFDeriv_sub_sum_smul_le` (with operator estimate for
-`G`-valued functions), for directions `m : Fin k → X` the value at `m` of the `k`-th parameter
-derivative at `x` of `h - A h` at `z ∈ K` has norm at most `ε * B` for any bound `B` on `L` for
-the value at `m` of the `k`-th parameter derivative of `h` at `x`. For coordinate vectors `m` this
-is the estimate for a partial derivative of order `k`. -/
+/-- *Parameter derivatives under the finite-rank Runge operator, in fixed directions.* Under the
+hypotheses of {name}`TauCeti.norm_iteratedFDeriv_sub_sum_smul_le` (with operator estimate for
+{lean}`G`-valued functions), for directions {lean}`m : Fin k → X` the value at {lean}`m` of the
+{lean}`k`-th parameter derivative at {lean}`x` of $`h - A h` at $`z \in K` has norm at most
+$`\varepsilon \cdot B` for any bound {lean}`B` on {lean}`L` for the value at {lean}`m` of the
+{lean}`k`-th parameter derivative of {lean}`h` at {lean}`x`. For coordinate vectors {lean}`m` this
+is the estimate for a partial derivative of order {lean}`k`. -/
 theorem norm_iteratedFDeriv_sub_sum_smul_apply_le {X : Type*} [NormedAddCommGroup X]
     [NormedSpace ℝ X] {S : Set X} {h : X × ℂ → G} {n : WithTop ℕ∞}
     (hA : ∀ f : ℂ → G, DifferentiableOn ℂ f U → ∀ B : ℝ, (∀ y ∈ L, ‖f y‖ ≤ B) →
@@ -143,17 +156,19 @@ theorem norm_iteratedFDeriv_sub_sum_smul_apply_le {X : Type*} [NormedAddCommGrou
       (hh.differentiableOn_iteratedFDeriv_slice (h := fun x z ↦ h (x, z)) hS hU hhol hk hx))
     B hhB z hz
 
-/-- **The finite-rank Runge operator on smooth families of holomorphic functions.** For a Runge
-compact pair `(Ω, K)` and an open neighbourhood `U ⊇ K`, there is a compact neighbourhood `L` of
-`K` inside `U ∩ Ω` such that for every `ε > 0` there are nodes `ζ j ∈ interior L` and
-`Ω`-holomorphic functions `g j` with the following property. For every family `h : X × ℂ → G`,
-jointly `C^n` on `S ×ˢ U` with `S` open and holomorphic in its complex variable on `U`, every `k`
-with `k + 1 ≤ n`, every `x ∈ S` and all directions `m : Fin k → X`, the value at `m` of the
-`k`-th parameter derivative of `h - A h`, where `A h (x, z) = ∑ j, g j z • h (x, ζ j)`, is
-bounded on `K` by `ε` times any bound on `L` of the value at `m` of the same derivative of `h`.
-For coordinate vectors `m` this bounds each partial derivative of order `k` of `h - A h` by `ε`
-times the supremum on `L` of the same partial derivative of `h`. The data do not depend on the
-family. -/
+/-- *The finite-rank Runge operator on smooth families of holomorphic functions.* For a Runge
+compact pair $`(\Omega, K)` and an open neighbourhood $`U \supseteq K`, there is a compact
+neighbourhood $`L` of {lean}`K` inside $`U \cap \Omega` such that for every $`\varepsilon > 0` there
+are nodes $`\zeta(j) \in \operatorname{interior}(L)` and {lean}`Ω`-holomorphic functions $`g j` with
+the following property. For every family $`h : X \times \mathbb{C} \to G`, jointly $`C^n` on
+{forward_lean}`S ×ˢ U` with $`S` open and holomorphic in its complex variable on {lean}`U`, every
+$`k` with $`k + 1 \le n`, every $`x \in S` and all directions
+{forward_lean (ns := TauCeti)}`m : Fin k → X`, the value at $`m` of the $`k`-th parameter derivative
+of $`h - A h`, where $`A h(x, z) = \sum_j g j(z) \bullet h(x, \zeta j)`, is bounded on {lean}`K` by
+$`\varepsilon` times any bound on $`L` of the value at $`m` of the same derivative of $`h`. For
+coordinate vectors $`m` this bounds each partial derivative of order $`k` of $`h - A h` by
+$`\varepsilon` times the supremum on $`L` of the same partial derivative of $`h`. The data do not
+depend on the family. -/
 theorem exists_finite_rank_runge_operator_with_param {X : Type*} [NormedAddCommGroup X]
     [NormedSpace ℝ X] {Ω : Set ℂ} (hRunge : IsRungeCompactPair Ω K) (hU : IsOpen U)
     (hKU : K ⊆ U) :

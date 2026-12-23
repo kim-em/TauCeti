@@ -13,68 +13,84 @@ public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Dilation
 
 import TauCeti.Analysis.Complex.UpperHalfPlane.Manifold
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The derivative of the `PSL(2, ℝ)`- and `GL(2, ℝ)`-actions on the upper half-plane
+# The derivative of the $`\operatorname{PSL}(2, \mathbb{R})`- and
+$`\operatorname{GL}(2, \mathbb{R})`-actions on the upper half-plane
 
 A Möbius transformation of the upper half-plane is holomorphic, with derivative
-`det g / denom g z ^ 2` at `z`, where `denom g z = c * z + d` is Mathlib's automorphy factor
-(`UpperHalfPlane.hasStrictDerivAt_smul`). A representative in `SL(2, ℝ)` has determinant `1`, so
-the derivative is `(denom g z ^ 2)⁻¹`; squaring the automorphy factor cancels the sign ambiguity
-of the representative, so this depends only on the class in `PSL(2, ℝ)`. That well-defined
-derivative is `Matrix.ProjectiveSpecialLinearGroup.smulDeriv`, the quantity the effective
-projective action attaches to a point.
+$`\det g / \operatorname{denom}(g, z)^2` at $`z`, where
+{forward_lean (ns := UpperHalfPlane)}`denom g z = c * z + d` is Mathlib's automorphy factor
+({name}`UpperHalfPlane.hasStrictDerivAt_smul`). A representative in
+$`\operatorname{SL}(2, \mathbb{R})` has determinant $`1`, so the derivative is
+{forward_lean (ns := UpperHalfPlane)}`(denom g z ^ 2)⁻¹`; squaring the automorphy factor cancels the
+sign ambiguity of the representative, so this depends only on the class in
+$`\operatorname{PSL}(2, \mathbb{R})`. That well-defined derivative is
+{forward}`Matrix.ProjectiveSpecialLinearGroup.smulDeriv`, the quantity the effective projective
+action attaches to a point.
 
 By the chain rule the derivative is a cocycle for the action
-(`Matrix.ProjectiveSpecialLinearGroup.smulDeriv_mul`); restricted to the stabilizer of a point
-it therefore becomes a character, which is what governs the stabilizers of a discrete subgroup.
+({forward}`Matrix.ProjectiveSpecialLinearGroup.smulDeriv_mul`); restricted to the stabilizer of a
+point it therefore becomes a character, which is what governs the stabilizers of a discrete
+subgroup.
 
-Viewing `ℍ` as a real manifold, every `g ∈ GL(2, ℝ)` acts, antiholomorphically when
-`det g < 0`, with real derivative Mathlib's `UpperHalfPlane.smulFDeriv g z`: multiplication by
-`det g/(cz + d)²`, followed by complex conjugation when `det g < 0`. It multiplies every length by
-`|det g|/|cz + d|²`, which is the ratio `Im(g • z)/Im z` by `UpperHalfPlane.im_smul_eq_div_normSq`.
+Viewing $`\mathbb{H}` as a real manifold, every $`g \in \operatorname{GL}(2, \mathbb{R})` acts,
+antiholomorphically when $`\det g < 0`, with real derivative Mathlib's
+{forward_lean}`UpperHalfPlane.smulFDeriv g z`: multiplication by $`\det g/(cz + d)^2`, followed by
+complex conjugation when $`\det g < 0`. It multiplies every length by $`|\det g|/|cz + d|^2`, which
+is the ratio $`\operatorname{Im}(g \cdot z)/\operatorname{Im} z` by
+{name}`UpperHalfPlane.im_smul_eq_div_normSq`.
 
 ## Main declarations
 
-* `Matrix.ProjectiveSpecialLinearGroup.smulDeriv`: the derivative at `z : ℍ` of the Möbius
-  transformation attached to `q : PSL(2, ℝ)`.
-* `Matrix.ProjectiveSpecialLinearGroup.hasStrictDerivAt_coe_smul` and
-  `Matrix.ProjectiveSpecialLinearGroup.deriv_coe_smul`: it is the complex derivative of that
-  transformation, read through Mathlib's partial inverse `UpperHalfPlane.ofComplex` of the
-  inclusion `ℍ → ℂ`.
-* `Matrix.ProjectiveSpecialLinearGroup.deriv_smul_mul_smulDeriv_of_eventuallyEq`: the derivative
-  of a function invariant under a Möbius transformation.
-* `UpperHalfPlane.comp_ofComplex_comp_coe_smul_ofComplex`: composing `f ∘ ofComplex` with the
-  Möbius transformation `w ↦ g • ofComplex w` of `ℂ` gives `τ ↦ f (g • τ)` read through
-  `ofComplex`.
-* `TauCeti.UpperHalfPlane.contDiffAt_comp_psl_smul`: precomposition with the Möbius
-  transformation of `g ∈ PSL(2, ℝ)` preserves regularity of class `Cⁿ`, read through `ofComplex`.
-* `Matrix.ProjectiveSpecialLinearGroup.smulDeriv_mul`: the chain rule
-  `(q₁ * q₂)' z = q₁' (q₂ • z) * q₂' z`, and
-  `Matrix.ProjectiveSpecialLinearGroup.smulDeriv_inv` for the inverse.
-* `Matrix.ProjectiveSpecialLinearGroup.norm_smulDeriv_of_smul_eq_self`: the derivative at a
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.smulDeriv`: the derivative at $`z : \mathbb{H}` of
+  the Möbius transformation attached to $`q : \operatorname{PSL}(2, \mathbb{R})`.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.hasStrictDerivAt_coe_smul` and
+  {forward}`Matrix.ProjectiveSpecialLinearGroup.deriv_coe_smul`: it is the complex derivative of
+  that transformation, read through Mathlib's partial inverse {name}`UpperHalfPlane.ofComplex` of
+  the inclusion $`\mathbb{H} \to \mathbb{C}`.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.deriv_smul_mul_smulDeriv_of_eventuallyEq`: the
+  derivative of a function invariant under a Möbius transformation.
+* {forward}`UpperHalfPlane.comp_ofComplex_comp_coe_smul_ofComplex`: composing
+  {forward_lean (ns := UpperHalfPlane)}`f ∘ ofComplex` with the Möbius transformation
+  {forward_lean (ns := UpperHalfPlane)}`fun w ↦ (g : GL (Fin 2) ℝ) • ofComplex w` of $`\mathbb{C}`
+  gives $`\tau \mapsto f (g \cdot \tau)` read through
+  {forward_lean (ns := UpperHalfPlane)}`ofComplex`.
+* {forward}`TauCeti.UpperHalfPlane.contDiffAt_comp_psl_smul`: precomposition with the Möbius
+  transformation of $`g \in \operatorname{PSL}(2, \mathbb{R})` preserves regularity of class $`C^n`,
+  read through {forward_lean (ns := UpperHalfPlane)}`ofComplex`.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.smulDeriv_mul`: the chain rule
+  $`(q_1 \cdot q_2)' z = q_1' (q_2 \cdot z) \cdot q_2' z`, and
+  {forward}`Matrix.ProjectiveSpecialLinearGroup.smulDeriv_inv` for the inverse.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.norm_smulDeriv_of_smul_eq_self`: the derivative at a
   fixed point is unimodular, so a transformation fixing a point rotates about it.
-* `Matrix.SpecialLinearGroup.conj_denom_eq_inv_of_smul_eq_self`: at a fixed point of
-  `g ∈ SL(2, ℝ)` the automorphy factor is unimodular, so its conjugate is its inverse.
-* `Matrix.SpecialLinearGroup.sq_add_sq_eq_one_of_smul_eq_self`: the same unimodularity in
-  coordinates, `(g₁₀ Re z + g₁₁)² + (g₁₀ Im z)² = 1`.
-* `Matrix.SpecialLinearGroup.im_smul_vadd_I`: the height formula
-  `Im (g • (x + i)) = 1 / ((g₁₀ x + g₁₁)² + g₁₀²)`.
-* `Matrix.ProjectiveSpecialLinearGroup.smulDeriv_dilation`: the dilation `z ↦ exp s * z` has
-  derivative `exp s`.
-* `Matrix.GeneralLinearGroup.tangentSpaceCastModel_mfderiv_smul`: in model coordinates, the
-  differential of the action of `g ∈ GL(2, ℝ)` is `UpperHalfPlane.smulFDeriv`; its smoothness is
-  `TauCeti.UpperHalfPlane.instContMDiffConstSMulGLReal`.
-* `Matrix.GeneralLinearGroup.norm_smulFDeriv_apply` and
-  `Matrix.GeneralLinearGroup.inner_smulFDeriv_apply`:
-  `UpperHalfPlane.smulFDeriv g z` multiplies lengths by `Im(g • z)/Im z` and real inner products
-  by `(Im(g • z)/Im z)²`.
+* {forward}`Matrix.SpecialLinearGroup.conj_denom_eq_inv_of_smul_eq_self`: at a fixed point of
+  $`g \in \operatorname{SL}(2, \mathbb{R})` the automorphy factor is unimodular, so its conjugate is
+  its inverse.
+* {forward}`Matrix.SpecialLinearGroup.sq_add_sq_eq_one_of_smul_eq_self`: the same unimodularity in
+  coordinates, $`(g_{10} \operatorname{Re} z + g_{11})^2 + (g_{10} \operatorname{Im} z)^2 = 1`.
+* {forward}`Matrix.SpecialLinearGroup.im_smul_vadd_I`: the height formula
+  $`\operatorname{Im} (g \cdot (x + i)) = 1 / ((g_{10} x + g_{11})^2 + g_{10}^2)`.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.smulDeriv_dilation`: the dilation
+  $`z \mapsto \exp s \cdot z` has derivative $`\exp s`.
+* {forward}`Matrix.GeneralLinearGroup.tangentSpaceCastModel_mfderiv_smul`: in model coordinates, the
+  differential of the action of $`g \in \operatorname{GL}(2, \mathbb{R})` is
+  {name}`UpperHalfPlane.smulFDeriv`; its smoothness is
+  {name}`TauCeti.UpperHalfPlane.instContMDiffConstSMulGLReal`.
+* {forward}`Matrix.GeneralLinearGroup.norm_smulFDeriv_apply` and
+  {forward}`Matrix.GeneralLinearGroup.inner_smulFDeriv_apply`:
+  {forward_lean}`UpperHalfPlane.smulFDeriv g z` multiplies lengths by
+  $`\operatorname{Im}(g \cdot z)/\operatorname{Im} z` and real inner products by
+  $`(\operatorname{Im}(g \cdot z)/\operatorname{Im} z)^2`.
 
 ## References
 
-* Alan Beardon, *The Geometry of Discrete Groups*, Graduate Texts in Mathematics 91,
+* Alan Beardon, _The Geometry of Discrete Groups_, Graduate Texts in Mathematics 91,
   Springer, 1983, Chapter 7.
-* Svetlana Katok, *Fuchsian Groups*, Chicago Lectures in Mathematics, University of
+* Svetlana Katok, _Fuchsian Groups_, Chicago Lectures in Mathematics, University of
   Chicago Press, 1992, §§2.1–2.4.
 -/
 
@@ -89,15 +105,15 @@ open scoped MatrixGroups
 namespace Matrix.SpecialLinearGroup
 
 /-- The automorphy factor changes sign along with its matrix, so squaring it gives a function of
-the class in `PSL(2, ℝ)`. -/
+the class in $`\operatorname{PSL}(2, \mathbb{R})`. -/
 theorem denom_mapGL_neg (g : SL(2, ℝ)) (z : ℂ) :
     denom (mapGL ℝ (-g)) z = -denom (mapGL ℝ g) z := by
   simp [denom]
   ring
 
-/-- **The automorphy factor at a fixed point is unimodular.** The imaginary part of `g • z` is
-`im z` divided by the squared modulus of the automorphy factor, so fixing `z` forces that
-modulus to be `1`. -/
+/-- *The automorphy factor at a fixed point is unimodular.* The imaginary part of $`g \cdot z` is
+{lean}`im z` divided by the squared modulus of the automorphy factor, so fixing {lean}`z` forces
+that modulus to be $`1`. -/
 theorem normSq_denom_eq_one_of_smul_eq_self {g : SL(2, ℝ)} {z : ℍ} (hz : g • z = z) :
     Complex.normSq (denom (mapGL ℝ g) (z : ℂ)) = 1 := by
   have him := UpperHalfPlane.im_smul_eq_div_normSq (mapGL ℝ g) z
@@ -110,24 +126,25 @@ theorem normSq_denom_eq_one_of_smul_eq_self {g : SL(2, ℝ)} {z : ℍ} (hz : g �
 
 open scoped ComplexConjugate in
 /-- At a fixed point the automorphy factor is unimodular
-(`Matrix.SpecialLinearGroup.normSq_denom_eq_one_of_smul_eq_self`), so its conjugate is its
+({name}`Matrix.SpecialLinearGroup.normSq_denom_eq_one_of_smul_eq_self`), so its conjugate is its
 inverse. -/
 theorem conj_denom_eq_inv_of_smul_eq_self {g : SL(2, ℝ)} {z : ℍ} (hz : g • z = z) :
     conj (denom (mapGL ℝ g) (z : ℂ)) = (denom (mapGL ℝ g) (z : ℂ))⁻¹ :=
   eq_inv_of_mul_eq_one_left <| by
     rw [mul_comm, Complex.mul_conj, normSq_denom_eq_one_of_smul_eq_self hz, Complex.ofReal_one]
 
-/-- At a point `z` fixed by `g ∈ SL(2, ℝ)`, the automorphy factor has modulus `1`
-(`Matrix.SpecialLinearGroup.normSq_denom_eq_one_of_smul_eq_self`), in coordinates
-`(g₁₀ Re z + g₁₁)² + (g₁₀ Im z)² = 1`. -/
+/-- At a point {lean}`z` fixed by $`g \in \operatorname{SL}(2, \mathbb{R})`, the automorphy factor
+has modulus $`1` ({name}`Matrix.SpecialLinearGroup.normSq_denom_eq_one_of_smul_eq_self`), in
+coordinates $`(g_{10} \operatorname{Re} z + g_{11})^2 + (g_{10} \operatorname{Im} z)^2 = 1`. -/
 theorem sq_add_sq_eq_one_of_smul_eq_self {g : SL(2, ℝ)} {z : ℍ} (hz : g • z = z) :
     (g 1 0 * z.re + g 1 1) ^ 2 + (g 1 0 * z.im) ^ 2 = 1 := by
   have h := normSq_denom_eq_one_of_smul_eq_self hz
   simp [denom, Complex.normSq_apply] at h
   linear_combination h
 
-/-- The height formula at `x + i`: for `g ∈ SL(2, ℝ)` with lower row `(g₁₀, g₁₁)`,
-`Im (g • (x + i)) = 1 / ((g₁₀ x + g₁₁)² + g₁₀²)`. -/
+/-- The height formula at $`x + i`: for $`g \in \operatorname{SL}(2, \mathbb{R})` with lower row
+$`(g_{10}, g_{11})`,
+$`\operatorname{Im} (g \cdot (x + i)) = 1 / ((g_{10} x + g_{11})^2 + g_{10}^2)`. -/
 theorem im_smul_vadd_I (g : SL(2, ℝ)) (x : ℝ) :
     (g • (x +ᵥ UpperHalfPlane.I)).im = 1 / ((g 1 0 * x + g 1 1) ^ 2 + g 1 0 ^ 2) := by
   simp [UpperHalfPlane.im_smul_eq_div_normSq, denom, Complex.normSq_apply, ← mapGL_smul]
@@ -137,10 +154,11 @@ end Matrix.SpecialLinearGroup
 
 namespace Matrix.ProjectiveSpecialLinearGroup
 
-/-- The derivative at `z : ℍ` of the Möbius transformation of the upper half-plane attached to
-`q : PSL(2, ℝ)`; see `Matrix.ProjectiveSpecialLinearGroup.deriv_coe_smul`. On a representative
-`g : SL(2, ℝ)` it is `(denom g z ^ 2)⁻¹`, independent of the representative by
-`Matrix.SpecialLinearGroup.denom_mapGL_neg`. -/
+/-- The derivative at $`z : \mathbb{H}` of the Möbius transformation of the upper half-plane
+attached to $`q : \operatorname{PSL}(2, \mathbb{R})`; see
+{forward}`Matrix.ProjectiveSpecialLinearGroup.deriv_coe_smul`. On a representative
+$`g : \operatorname{SL}(2, \mathbb{R})` it is {forward_lean}`(denom g z ^ 2)⁻¹`, independent of the
+representative by {name}`Matrix.SpecialLinearGroup.denom_mapGL_neg`. -/
 def smulDeriv (q : PSL(2, ℝ)) (z : ℍ) : ℂ :=
   Quotient.liftOn' q (fun g : SL(2, ℝ) ↦ (denom (mapGL ℝ g) (z : ℂ) ^ 2)⁻¹) <| by
     rintro a b hab
@@ -167,14 +185,14 @@ end Matrix.SpecialLinearGroup
 
 namespace Matrix.ProjectiveSpecialLinearGroup
 
-/-- A Möbius transformation of `ℍ` has nowhere vanishing derivative. -/
+/-- A Möbius transformation of $`\mathbb{H}` has nowhere vanishing derivative. -/
 @[simp]
 theorem smulDeriv_ne_zero (q : PSL(2, ℝ)) (z : ℍ) : smulDeriv q z ≠ 0 := by
   induction q using QuotientGroup.induction_on with | _ g =>
   simp [denom_ne_zero]
 
-/-- **A Möbius transformation of `ℍ` fixing a point is a rotation there**: its derivative at a
-fixed point has modulus one. -/
+/-- *A Möbius transformation of $`\mathbb{H}` fixing a point is a rotation there*: its derivative at
+a fixed point has modulus one. -/
 theorem norm_smulDeriv_of_smul_eq_self {q : PSL(2, ℝ)} {z : ℍ} (hz : q • z = z) :
     ‖smulDeriv q z‖ = 1 := by
   induction q using QuotientGroup.induction_on with | _ g =>
@@ -183,14 +201,15 @@ theorem norm_smulDeriv_of_smul_eq_self {q : PSL(2, ℝ)} {z : ℍ} (hz : q • z
   rw [Complex.normSq_eq_norm_sq] at h
   rw [smulDeriv_coe, norm_inv, norm_pow, h, inv_one]
 
-/-- The identity transformation has derivative `1`. -/
+/-- The identity transformation has derivative $`1`. -/
 @[simp]
 theorem smulDeriv_one (z : ℍ) : smulDeriv 1 z = 1 := by
   have h : ((1 : SL(2, ℝ)) : PSL(2, ℝ)) = 1 := map_one (QuotientGroup.mk' _)
   rw [← h, smulDeriv_coe]
   simp
 
-/-- **The chain rule for the `PSL(2, ℝ)`-action**: the derivative is a cocycle. -/
+/-- *The chain rule for the $`\operatorname{PSL}(2, \mathbb{R})`-action*: the derivative is a
+cocycle. -/
 @[simp]
 theorem smulDeriv_mul (q₁ q₂ : PSL(2, ℝ)) (z : ℍ) :
     smulDeriv (q₁ * q₂) z = smulDeriv q₁ (q₂ • z) * smulDeriv q₂ z := by
@@ -212,9 +231,10 @@ theorem smulDeriv_inv (q : PSL(2, ℝ)) (z : ℍ) :
   refine eq_inv_of_mul_eq_one_left ?_
   rw [← smulDeriv_mul, inv_mul_cancel, smulDeriv_one]
 
-/-- **`smulDeriv` is the derivative of the Möbius transformation.** The transformation is read
-on `ℂ` through Mathlib's partial inverse `UpperHalfPlane.ofComplex` of the inclusion `ℍ → ℂ`,
-which is the identity on the upper half-plane and so does not affect the derivative there. -/
+/-- *{name}`smulDeriv` is the derivative of the Möbius transformation.* The transformation is read
+on $`\mathbb{C}` through Mathlib's partial inverse {name}`UpperHalfPlane.ofComplex` of the inclusion
+$`\mathbb{H} \to \mathbb{C}`, which is the identity on the upper half-plane and so does not affect
+the derivative there. -/
 theorem hasStrictDerivAt_coe_smul (q : PSL(2, ℝ)) (z : ℍ) :
     HasStrictDerivAt (fun w : ℂ ↦ ((q • ofComplex w : ℍ) : ℂ)) (smulDeriv q z) (z : ℂ) := by
   induction q using QuotientGroup.induction_on with | _ g =>
@@ -227,17 +247,18 @@ theorem hasStrictDerivAt_coe_smul (q : PSL(2, ℝ)) (z : ℍ) :
   rw [hfun, smulDeriv_coe]
   simpa [one_div] using h
 
-/-- The derivative of a Möbius transformation of `ℍ`, in the form `deriv`. -/
+/-- The derivative of a Möbius transformation of $`\mathbb{H}`, in the form {name}`deriv`. -/
 @[simp]
 theorem deriv_coe_smul (q : PSL(2, ℝ)) (z : ℍ) :
     deriv (fun w : ℂ ↦ ((q • ofComplex w : ℍ) : ℂ)) (z : ℂ) = smulDeriv q z :=
   (hasStrictDerivAt_coe_smul q z).hasDerivAt.deriv
 
-/-- **The derivative of an invariant function.** If a function `W` on `ℂ` is unchanged near `z`
-by the Möbius transformation attached to `q`, read on `ℂ` through `UpperHalfPlane.ofComplex`, then
-by the chain rule its derivative at `z` is its derivative at `q • z` times `smulDeriv q z`. (If `W`
-is not differentiable at `q • z`, then by invariance it is not differentiable at `z` either, and
-both sides vanish.) -/
+/-- *The derivative of an invariant function.* If a function {lean}`W` on $`\mathbb{C}` is unchanged
+near {lean}`z` by the Möbius transformation attached to {lean}`q`, read on $`\mathbb{C}` through
+{name}`UpperHalfPlane.ofComplex`, then by the chain rule its derivative at {lean}`z` is its
+derivative at $`q \cdot z` times {lean}`smulDeriv q z`. (If {lean}`W` is not differentiable at
+$`q \cdot z`, then by invariance it is not differentiable at {lean}`z` either, and both sides
+vanish.) -/
 theorem deriv_smul_mul_smulDeriv_of_eventuallyEq {W : ℂ → ℂ} (q : PSL(2, ℝ)) {z : ℍ}
     (hW : (fun w : ℂ ↦ W ((q • ofComplex w : ℍ) : ℂ)) =ᶠ[nhds (z : ℂ)] W) :
     deriv W ((q • z : ℍ) : ℂ) * smulDeriv q z = deriv W z := by
@@ -263,7 +284,7 @@ theorem deriv_smul_mul_smulDeriv_of_eventuallyEq {W : ℂ → ℂ} (q : PSL(2, �
     rw [deriv_zero_of_not_differentiableAt hd, deriv_zero_of_not_differentiableAt hz, zero_mul]
 
 -- Not `@[simp]`: `smulDeriv_coe` rewrites the left-hand side first. Use it via `rw`.
-/-- The derivative of the dilation `z ↦ exp s * z` is `exp s`. -/
+/-- The derivative of the dilation $`z \mapsto \exp s \cdot z` is $`\exp s`. -/
 theorem smulDeriv_dilation (s : ℝ) (z : ℍ) : smulDeriv (↑(dilation s)) z = Real.exp s := by
   rw [smulDeriv_coe]
   simp only [denom, mapGL_coe_matrix, map_apply_coe, Matrix.map_apply,
@@ -285,7 +306,8 @@ open Manifold
 open scoped Manifold
 
 /-- In the model coordinates of the inclusion chart, the differential of the action of
-`g ∈ GL(2, ℝ)` on `ℍ` is Mathlib's real derivative `UpperHalfPlane.smulFDeriv g z`. -/
+$`g \in \operatorname{GL}(2, \mathbb{R})` on $`\mathbb{H}` is Mathlib's real derivative
+{lean}`UpperHalfPlane.smulFDeriv g z`. -/
 theorem tangentSpaceCastModel_mfderiv_smul (g : GL (Fin 2) ℝ) (z : ℍ)
     (v : TangentSpace 𝓘(ℝ, ℂ) z) :
     tangentSpaceCastModel 𝓘(ℝ, ℂ) (g • z) (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (g • ·) z v) =
@@ -304,8 +326,8 @@ theorem tangentSpaceCastModel_mfderiv_smul (g : GL (Fin 2) ℝ) (z : ℍ)
   have hchart : extChartAt 𝓘(ℝ, ℂ) z z = (z : ℂ) := by simp
   rw [hchart, hlocal.fderiv_eq, (hasStrictFDerivAt_smul g z).hasFDerivAt.fderiv]
 
-/-- The real derivative of the action of `g ∈ GL(2, ℝ)` multiplies lengths by
-`Im(g • z)/Im z`. -/
+/-- The real derivative of the action of $`g \in \operatorname{GL}(2, \mathbb{R})` multiplies
+lengths by $`\operatorname{Im}(g \cdot z)/\operatorname{Im} z`. -/
 theorem norm_smulFDeriv_apply (g : GL (Fin 2) ℝ) (z : ℍ) (v : ℂ) :
     ‖smulFDeriv g z v‖ = (g • z).im / z.im * ‖v‖ := by
   have hz := z.im_pos.ne'
@@ -313,8 +335,8 @@ theorem norm_smulFDeriv_apply (g : GL (Fin 2) ℝ) (z : ℍ) (v : ℂ) :
   rw [im_smul_eq_div_normSq, Complex.normSq_eq_norm_sq]
   simp [smulFDeriv, norm_σ, norm_pow, field]
 
-/-- The real derivative of the action of `g ∈ GL(2, ℝ)` multiplies real inner products by
-`(Im(g • z)/Im z)²`. -/
+/-- The real derivative of the action of $`g \in \operatorname{GL}(2, \mathbb{R})` multiplies real
+inner products by $`(\operatorname{Im}(g \cdot z)/\operatorname{Im} z)^2`. -/
 theorem inner_smulFDeriv_apply (g : GL (Fin 2) ℝ) (z : ℍ) (v w : ℂ) :
     inner ℝ (smulFDeriv g z v) (smulFDeriv g z w) = ((g • z).im / z.im) ^ 2 * inner ℝ v w := by
   rw [real_inner_eq_norm_add_mul_self_sub_norm_mul_self_sub_norm_mul_self_div_two,
@@ -326,8 +348,9 @@ end Matrix.GeneralLinearGroup
 
 namespace UpperHalfPlane
 
-/-- Composing `f ∘ ofComplex` with the Möbius transformation `w ↦ g • ofComplex w`, read through
-`ofComplex`, gives `τ ↦ f (g • τ)` read through `ofComplex`. -/
+/-- Composing {lean}`f ∘ ofComplex` with the Möbius transformation
+{forward_lean (ns := UpperHalfPlane)}`fun w ↦ (g : GL (Fin 2) ℝ) • ofComplex w`, read through
+{name}`ofComplex`, gives $`\tau \mapsto f (g \cdot \tau)` read through {name}`ofComplex`. -/
 theorem comp_ofComplex_comp_coe_smul_ofComplex {g : GL (Fin 2) ℝ} (f : ℍ → ℂ) :
     (f ∘ ofComplex) ∘ (fun w ↦ ((g • ofComplex w : ℍ) : ℂ)) =
       (fun τ ↦ f (g • τ)) ∘ ofComplex := by
@@ -338,8 +361,9 @@ end UpperHalfPlane
 
 namespace TauCeti.UpperHalfPlane
 
-/-- If `f` is `Cⁿ` at `g • z`, read through `ofComplex`, then so is `τ ↦ f (g • τ)` at `z`, for
-every `g ∈ PSL(2, ℝ)`. -/
+/-- If {lean}`f` is $`C^n` at $`g \cdot z`, read through {name}`ofComplex`, then so is
+$`\tau \mapsto f (g \cdot \tau)` at {lean}`z`, for every $`g \in \operatorname{PSL}(2, \mathbb{R})`.
+-/
 theorem contDiffAt_comp_psl_smul {n : WithTop ℕ∞} (g : PSL(2, ℝ)) {f : ℍ → ℂ} {z : ℍ}
     (hf : ContDiffAt ℝ n (f ∘ ofComplex) (g • z : ℍ)) :
     ContDiffAt ℝ n ((fun τ ↦ f (g • τ)) ∘ ofComplex) z := by

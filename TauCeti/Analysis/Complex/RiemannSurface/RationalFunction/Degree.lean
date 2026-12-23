@@ -7,29 +7,33 @@ module
 
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 public import TauCeti.Analysis.Complex.RiemannSurface.RationalFunction.Branch
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The degree of a rational map of the Riemann sphere
 
-A rational function `r = P / Q` over `ℂ`, with `P` and `Q` coprime and `Q` monic (Mathlib's
-`RatFunc.num` and `RatFunc.denom`), is a holomorphic map of the Riemann sphere
-(`TauCeti.RiemannSurface.MeromorphicFunction.ratFuncEquiv`). Its degree is the larger of the degrees
-`p` of `P` and `q` of `Q` (`TauCeti.RiemannSurface.degree_ratFuncEquiv`).
+A rational function $`r = P / Q` over $`\mathbb{C}`, with $`P` and $`Q` coprime and $`Q` monic
+(Mathlib's {name}`RatFunc.num` and {name}`RatFunc.denom`), is a holomorphic map of the Riemann
+sphere ({name}`TauCeti.RiemannSurface.MeromorphicFunction.ratFuncEquiv`). Its degree is the larger
+of the degrees $`p` of $`P` and $`q` of $`Q`
+({forward}`TauCeti.RiemannSurface.degree_ratFuncEquiv`).
 
-The degree is the sum of the local multiplicities over the fibre of `∞`. The finite points of this
-fibre are the roots of `Q`, each with local multiplicity its multiplicity as a root of `Q`, so they
-contribute `q`, since `ℂ` is algebraically closed. The point `∞` lies in the fibre exactly when
-`p > q`, with local multiplicity `p - q`. In all cases the sum is `max p q`. For a constant `r`
-both sides are `0`.
+The degree is the sum of the local multiplicities over the fibre of $`\infty`. The finite points of
+this fibre are the roots of $`Q`, each with local multiplicity its multiplicity as a root of $`Q`,
+so they contribute $`q`, since $`\mathbb{C}` is algebraically closed. The point $`\infty` lies in
+the fibre exactly when $`p > q`, with local multiplicity $`p - q`. In all cases the sum is
+$`\max(p, q)`. For a constant $`r` both sides are $`0`.
 
 ## Main results
 
-* `TauCeti.RiemannSurface.degree_ratFuncEquiv`: the degree of the rational map of `r` is
-  `max (deg r.num) (deg r.denom)`.
+* {forward}`TauCeti.RiemannSurface.degree_ratFuncEquiv`: the degree of the rational map of $`r` is
+  $`\max(\deg(\operatorname{num}(r)), \deg(\operatorname{denom}(r)))`.
 
 ## References
 
-* Rick Miranda, *Algebraic Curves and Riemann Surfaces*, Graduate Studies in Mathematics 5,
+* Rick Miranda, _Algebraic Curves and Riemann Surfaces_, Graduate Studies in Mathematics 5,
   American Mathematical Society, 1995, Chapter II §4 (the degree of a rational map of the sphere).
 -/
 
@@ -42,7 +46,7 @@ namespace TauCeti.RiemannSurface
 
 open MeromorphicFunction FiniteHolomorphicMap
 
-/-- **The degree of a rational map of the Riemann sphere** is the larger of the degrees of the
+/-- *The degree of a rational map of the Riemann sphere* is the larger of the degrees of the
 numerator and the denominator of the rational function. -/
 @[simp]
 theorem degree_ratFuncEquiv (r : RatFunc ℂ) :

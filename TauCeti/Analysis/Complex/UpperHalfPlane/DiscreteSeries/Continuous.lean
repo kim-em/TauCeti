@@ -11,39 +11,50 @@ public import TauCeti.Analysis.InnerProductSpace.StrongUnitary.Basic
 public import TauCeti.RepresentationTheory.Continuous.Unitary.StronglyContinuous
 public import Mathlib.Topology.Algebra.Group.Matrix
 import Mathlib.Analysis.Complex.UpperHalfPlane.ProperAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strong continuity of the holomorphic discrete series
 
-The weight-`n` action `π_n` of `SL(2, ℝ)` on the weighted Bergman space `A²_n` of the upper
-half-plane (`TauCeti.holomorphicDiscreteSeries`) is strongly continuous: every orbit
-`g ↦ π_n(g) u` is continuous. Together with unitarity this makes `π_n` a unitary representation of
-the locally compact group `SL(2, ℝ)`, and for even `n` of `PSL(2, ℝ)`. For `n ≥ 2` this is the
-holomorphic discrete series; for `n ≤ 1` the space `A²_n` is zero.
+The weight-$`n` action $`\pi_n` of $`\operatorname{SL}(2, \mathbb{R})` on the weighted Bergman space
+$`A^2_n` of the upper half-plane ({name}`TauCeti.holomorphicDiscreteSeries`) is strongly continuous:
+every orbit $`g \mapsto \pi_n(g) u` is continuous. Together with unitarity this makes $`\pi_n` a
+unitary representation of the locally compact group $`\operatorname{SL}(2, \mathbb{R})`, and for
+even $`n` of $`\operatorname{PSL}(2, \mathbb{R})`. For $`n \ge 2` this is the holomorphic discrete
+series; for $`n \le 1` the space $`A^2_n` is zero.
 
-The proof goes through the reproducing kernel. Pairing with the kernel vector `K_τ` of a point
-`τ ∈ ℍ` evaluates at `τ`, so `⟪K_τ, π_n(g) u⟫ = j(g⁻¹, τ) ^ (-n) u(g⁻¹ • τ)`, which is continuous
-in `g` because `u` is holomorphic on `ℍ` and `SL(2, ℝ)` acts continuously. The kernel vectors span
-a dense subspace (`RKHS.kerFun_dense`), and continuity of a unitary family is tested on matrix
-coefficients against a set with dense span
-(`TauCeti.StrongUnitary.continuous_iff_forall_continuous_inner_of_dense_span`).
+The proof goes through the reproducing kernel. Pairing with the kernel vector $`K_{\tau}` of a point
+$`\tau \in \mathbb{H}` evaluates at $`\tau`, so
+$`\langle K_{\tau}, \pi_n(g) u \rangle = j(g^{-1}, \tau)^{-n} u(g^{-1} \cdot \tau)`, which is
+continuous in $`g` because $`u` is holomorphic on $`\mathbb{H}` and
+$`\operatorname{SL}(2, \mathbb{R})` acts continuously. The kernel vectors span a dense subspace
+({name}`RKHS.kerFun_dense`), and continuity of a unitary family is tested on matrix coefficients
+against a set with dense span
+({name}`TauCeti.StrongUnitary.continuous_iff_forall_continuous_inner_of_dense_span`).
 
 ## Main results
 
-* `TauCeti.holomorphicDiscreteSeriesStrongUnitary n : SL(2, ℝ) →* StrongUnitary ℂ A²_n` with
-  `TauCeti.continuous_holomorphicDiscreteSeriesStrongUnitary`, continuity for the strong operator
-  topology, and the same for `PSL(2, ℝ)` and even `n`
-  (`TauCeti.continuous_holomorphicDiscreteSeriesPSL_apply`,
-  `TauCeti.continuous_holomorphicDiscreteSeriesPSLStrongUnitary`).
-* `TauCeti.continuous_inner_holomorphicDiscreteSeries`: the matrix coefficients are continuous.
-* `TauCeti.continuous_holomorphicDiscreteSeries_apply`: the orbits `g ↦ π_n(g) u` are continuous.
-* `TauCeti.holomorphicDiscreteSeriesContRepresentation n`: `π_n` as a `ContRepresentation`, which
-  is unitary (`TauCeti.isUnitary_holomorphicDiscreteSeriesContRepresentation`).
+* {forward_lean (ns := TauCeti)}`(holomorphicDiscreteSeriesStrongUnitary n :
+  Matrix.SpecialLinearGroup (Fin 2) ℝ →* StrongUnitary ℂ (discreteSeriesSpace n))` with
+  {forward}`TauCeti.continuous_holomorphicDiscreteSeriesStrongUnitary`, continuity for the strong
+  operator topology, and the same for $`\operatorname{PSL}(2, \mathbb{R})` and even $`n`
+  ({forward}`TauCeti.continuous_holomorphicDiscreteSeriesPSL_apply`,
+  {forward}`TauCeti.continuous_holomorphicDiscreteSeriesPSLStrongUnitary`).
+* {forward}`TauCeti.continuous_inner_holomorphicDiscreteSeries`: the matrix coefficients are
+  continuous.
+* {forward}`TauCeti.continuous_holomorphicDiscreteSeries_apply`: the orbits $`g \mapsto \pi_n(g) u`
+  are continuous.
+* {forward_lean}`TauCeti.holomorphicDiscreteSeriesContRepresentation n`: $`\pi_n` as a
+  {name}`ContRepresentation`, which is unitary
+  ({forward}`TauCeti.isUnitary_holomorphicDiscreteSeriesContRepresentation`).
 
 ## References
 
-* Goodman–de la Harpe–Jones, *Coxeter Graphs and Towers of Algebras*, §3.3, pp. 142–148
-  (square-integrable representations and the holomorphic discrete series of `PSL₂(ℝ)`).
+* Goodman–de la Harpe–Jones, _Coxeter Graphs and Towers of Algebras_, §3.3, pp. 142–148
+  (square-integrable representations and the holomorphic discrete series of
+  $`\operatorname{PSL}_2(\mathbb{R})`).
 -/
 
 public noncomputable section
@@ -55,8 +66,9 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- For a point `τ ∈ ℍ`, the value `(π_n(g) u)(τ) = j(g⁻¹, τ) ^ (-n) u(g⁻¹ • τ)` is continuous in
-`g ∈ SL(2, ℝ)`. -/
+/-- For a point $`\tau \in \mathbb{H}`, the value
+$`(\pi_n(g) u)(\tau) = j(g^{-1}, \tau)^{-n} u(g^{-1} \cdot \tau)` is continuous in
+$`g \in \operatorname{SL}(2, \mathbb{R})`. -/
 theorem continuous_representative_holomorphicDiscreteSeries (u : discreteSeriesSpace n) (τ : ℍ) :
     Continuous fun g : SL(2, ℝ) ↦
       WeightedBergmanSpace.representative (holomorphicDiscreteSeries n g u) τ := by
@@ -71,7 +83,8 @@ theorem continuous_representative_holomorphicDiscreteSeries (u : discreteSeriesS
     |>.comp_continuous (continuous_coe.comp (continuous_inv.smul continuous_const))
       fun g ↦ (g⁻¹ • τ).im_pos
 
-/-- Pairing with a kernel vector: `g ↦ ⟪K_τ, π_n(g) u⟫ = (π_n(g) u)(τ)` is continuous. -/
+/-- Pairing with a kernel vector:
+$`g \mapsto \langle K_{\tau}, \pi_n(g) u \rangle = (\pi_n(g) u)(\tau)` is continuous. -/
 private theorem continuous_inner_kerFun (u : discreteSeriesSpace n) (τ : upperHalfPlaneOpens)
     (c : ℂ) :
     Continuous fun g : SL(2, ℝ) ↦
@@ -82,9 +95,10 @@ private theorem continuous_inner_kerFun (u : discreteSeriesSpace n) (τ : upperH
   rw [coe_homeomorphUpperHalfPlaneOpens_symm_apply] at h
   exact continuous_const.inner h
 
-/-- **The weight-`n` action of `SL(2, ℝ)` on `A²_n`** as a homomorphism to the unitary group of
-`A²_n` with its strong operator topology. For `n ≥ 2` this is the holomorphic discrete series of
-weight `n`; for `n ≤ 1` the space `A²_n` is zero. -/
+/-- *The weight-{lean}`n` action of $`\operatorname{SL}(2, \mathbb{R})` on $`A^2_n`* as a
+homomorphism to the unitary group of $`A^2_n` with its strong operator topology. For $`n \ge 2` this
+is the holomorphic discrete series of weight {lean}`n`; for $`n \le 1` the space $`A^2_n` is zero.
+-/
 def holomorphicDiscreteSeriesStrongUnitary (n : ℕ) :
     SL(2, ℝ) →* StrongUnitary ℂ (discreteSeriesSpace n) :=
   StrongUnitary.linearIsometryEquiv.symm.toMonoidHom.comp (holomorphicDiscreteSeries n)
@@ -94,7 +108,7 @@ theorem holomorphicDiscreteSeriesStrongUnitary_apply (g : SL(2, ℝ)) (u : discr
     holomorphicDiscreteSeriesStrongUnitary n g u = holomorphicDiscreteSeries n g u :=
   StrongUnitary.linearIsometryEquiv_symm_apply _ _
 
-/-- **Strong continuity of the holomorphic discrete series**: `π_n` is continuous into the unitary
+/-- *Strong continuity of the holomorphic discrete series*: $`\pi_n` is continuous into the unitary
 group with the strong operator topology. -/
 theorem continuous_holomorphicDiscreteSeriesStrongUnitary (n : ℕ) :
     Continuous (holomorphicDiscreteSeriesStrongUnitary n) := by
@@ -103,14 +117,15 @@ theorem continuous_holomorphicDiscreteSeriesStrongUnitary (n : ℕ) :
   rintro _ ⟨τ, c, rfl⟩ u
   simpa using continuous_inner_kerFun u τ c
 
-/-- **Weak continuity.** Every matrix coefficient `g ↦ ⟪ξ, π_n(g) u⟫` is continuous. -/
+/-- *Weak continuity.* Every matrix coefficient $`g \mapsto \langle \xi, \pi_n(g) u \rangle` is
+continuous. -/
 theorem continuous_inner_holomorphicDiscreteSeries (ξ u : discreteSeriesSpace n) :
     Continuous fun g : SL(2, ℝ) ↦ ⟪ξ, holomorphicDiscreteSeries n g u⟫_ℂ := by
   simpa using
     StrongUnitary.continuous_iff_forall_continuous_inner.1
       (continuous_holomorphicDiscreteSeriesStrongUnitary n) ξ u
 
-/-- **Strong continuity of the holomorphic discrete series**: every orbit `g ↦ π_n(g) u` is
+/-- *Strong continuity of the holomorphic discrete series*: every orbit $`g \mapsto \pi_n(g) u` is
 continuous. -/
 theorem continuous_holomorphicDiscreteSeries_apply (u : discreteSeriesSpace n) :
     Continuous fun g : SL(2, ℝ) ↦ holomorphicDiscreteSeries n g u := by
@@ -118,14 +133,14 @@ theorem continuous_holomorphicDiscreteSeries_apply (u : discreteSeriesSpace n) :
     (StrongUnitary.continuous_iff_forall_continuous.1
       (continuous_holomorphicDiscreteSeriesStrongUnitary n)) u
 
-/-- **The holomorphic discrete series as a continuous representation**: the weight-`n` action of
-`SL(2, ℝ)` on `A²_n` by continuous linear maps, obtained from
-`TauCeti.holomorphicDiscreteSeriesStrongUnitary n`. -/
+/-- *The holomorphic discrete series as a continuous representation*: the weight-{lean}`n` action of
+$`\operatorname{SL}(2, \mathbb{R})` on $`A^2_n` by continuous linear maps, obtained from
+{lean}`TauCeti.holomorphicDiscreteSeriesStrongUnitary n`. -/
 def holomorphicDiscreteSeriesContRepresentation (n : ℕ) :
     ContRepresentation ℂ SL(2, ℝ) (discreteSeriesSpace n) :=
   StrongUnitary.toContRepresentation (holomorphicDiscreteSeriesStrongUnitary n)
 
-/-- `TauCeti.holomorphicDiscreteSeriesContRepresentation n g` acts as `π_n(g)`. -/
+/-- {lean}`TauCeti.holomorphicDiscreteSeriesContRepresentation n g` acts as $`\pi_n(g)`. -/
 @[simp]
 theorem holomorphicDiscreteSeriesContRepresentation_apply (g : SL(2, ℝ))
     (u : discreteSeriesSpace n) :
@@ -133,14 +148,15 @@ theorem holomorphicDiscreteSeriesContRepresentation_apply (g : SL(2, ℝ))
   rw [holomorphicDiscreteSeriesContRepresentation, StrongUnitary.toContRepresentation_apply_apply,
     holomorphicDiscreteSeriesStrongUnitary_apply]
 
-/-- `TauCeti.holomorphicDiscreteSeriesContRepresentation n` is unitary. -/
+/-- {lean}`TauCeti.holomorphicDiscreteSeriesContRepresentation n` is unitary. -/
 theorem isUnitary_holomorphicDiscreteSeriesContRepresentation :
     (holomorphicDiscreteSeriesContRepresentation n).IsUnitary :=
   StrongUnitary.isUnitary_toContRepresentation _
 
-/-- **The weight-`n` action of `PSL(2, ℝ)` on `A²_n`** for even `n`, as a homomorphism to the
-unitary group of `A²_n` with its strong operator topology. For `n ≥ 2` this is the holomorphic
-discrete series of `PSL(2, ℝ)`; for `n = 0` the space `A²_n` is zero. -/
+/-- *The weight-{lean}`n` action of $`\operatorname{PSL}(2, \mathbb{R})` on $`A^2_n`* for even
+{lean}`n`, as a homomorphism to the unitary group of $`A^2_n` with its strong operator topology. For
+$`n \ge 2` this is the holomorphic discrete series of $`\operatorname{PSL}(2, \mathbb{R})`; for
+$`n = 0` the space $`A^2_n` is zero. -/
 def holomorphicDiscreteSeriesPSLStrongUnitary (n : ℕ) (hn : Even n) :
     PSL(2, ℝ) →* StrongUnitary ℂ (discreteSeriesSpace n) :=
   StrongUnitary.linearIsometryEquiv.symm.toMonoidHom.comp (holomorphicDiscreteSeriesPSL n hn)
@@ -151,8 +167,8 @@ theorem holomorphicDiscreteSeriesPSLStrongUnitary_apply (hn : Even n) (g : PSL(2
     holomorphicDiscreteSeriesPSLStrongUnitary n hn g u = holomorphicDiscreteSeriesPSL n hn g u :=
   StrongUnitary.linearIsometryEquiv_symm_apply _ _
 
-/-- For even `n`, the representation of `PSL(2, ℝ)` (with the quotient topology) is strongly
-continuous. -/
+/-- For even {lean}`n`, the representation of $`\operatorname{PSL}(2, \mathbb{R})` (with the
+quotient topology) is strongly continuous. -/
 theorem continuous_holomorphicDiscreteSeriesPSLStrongUnitary (hn : Even n) :
     Continuous (holomorphicDiscreteSeriesPSLStrongUnitary n hn) := by
   refine (QuotientGroup.isQuotientMap_mk (Subgroup.center SL(2, ℝ))).continuous_iff.2 ?_
@@ -160,7 +176,8 @@ theorem continuous_holomorphicDiscreteSeriesPSLStrongUnitary (hn : Even n) :
   ext g u
   simp
 
-/-- For even `n`, every orbit `g ↦ π_n(g) u` of `PSL(2, ℝ)` is continuous. -/
+/-- For even {lean}`n`, every orbit $`g \mapsto \pi_n(g) u` of $`\operatorname{PSL}(2, \mathbb{R})`
+is continuous. -/
 theorem continuous_holomorphicDiscreteSeriesPSL_apply (hn : Even n) (u : discreteSeriesSpace n) :
     Continuous fun g : PSL(2, ℝ) ↦ holomorphicDiscreteSeriesPSL n hn g u := by
   simpa using

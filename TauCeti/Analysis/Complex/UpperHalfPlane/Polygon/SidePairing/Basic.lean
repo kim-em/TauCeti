@@ -10,70 +10,84 @@ public import Mathlib.GroupTheory.Perm.Cycle.Basic
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex
 import TauCeti.Analysis.Complex.UpperHalfPlane.Stabilizer
 import TauCeti.Data.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Side pairings and vertex cycles of a convex hyperbolic polygon
 
-A side pairing of a convex polygon `P` is an involution `pair` of its sides together with,
-for each side `i`, an element `map i` of `PSL(2, ℝ)` carrying side `i` onto side `pair i` with the
-orientation reversed: `vertex i ↦ vertex (pair i + 1)` and `vertex (i + 1) ↦ vertex (pair i)`, the
-map of the paired side being the inverse. Following a vertex `j` through the pairing of the side
-leaving it, then switching to the other side at the image vertex, is the permutation
-`next : j ↦ pair j + 1` of the vertices. Its orbits are the vertex cycles, and the product of the
-side-pairing maps along a cycle is the cycle transformation.
+A side pairing of a convex polygon $`P` is an involution
+{forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.pair)}`pair` of its sides
+together with, for each side $`i`, an element $`\operatorname{map}(i)` of
+$`\operatorname{PSL}(2, \mathbb{R})` carrying side $`i` onto side $`\operatorname{pair}(i)` with the
+orientation reversed:
+$`\operatorname{vertex}(i) \mapsto \operatorname{vertex}(\operatorname{pair}(i) + 1)` and
+$`\operatorname{vertex}(i + 1) \mapsto \operatorname{vertex}(\operatorname{pair}(i))`, the map of
+the paired side being the inverse. Following a vertex $`j` through the pairing of the side leaving
+it, then switching to the other side at the image vertex, is the permutation
+$`\operatorname{next} : j \mapsto \operatorname{pair}(j) + 1` of the vertices. Its orbits are the
+vertex cycles, and the product of the side-pairing maps along a cycle is the cycle transformation.
 
 Vertices may be finite or ideal, so the paired sides may be segments, rays, or full geodesic
 lines. No Fuchsian group appears: these are the standalone definitions and their elementary
-properties. Going around a cycle `k` times gives the `k`-th power of the cycle transformation.
+properties. Going around a cycle $`k` times gives the $`k`-th power of the cycle transformation.
 
-At a finite vertex cycle, the relation `m · sum = 2π` between the order of a cycle transformation
-and the angle sum needs the polygon to be a fundamental domain, and is proved in
-`TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Vertex.Stabilizer`.
+At a finite vertex cycle, the relation $`m \cdot \mathrm{sum} = 2\pi` between the order of a cycle
+transformation and the angle sum needs the polygon to be a fundamental domain, and is proved in
+{module -checked}`TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Vertex.Stabilizer`.
 
 ## Main definitions
 
-* `ConvexPolygon.SidePairing`: a side pairing of a convex polygon.
-* `ConvexPolygon.SidePairing.next`: the successor of a vertex along its cycle,
-  `j ↦ pair j + 1`.
-* `ConvexPolygon.SidePairing.cycleLength`: the length of the vertex cycle through `j`.
-* `ConvexPolygon.SidePairing.partialCycleMap`: the product of the first `m` side-pairing maps
-  along the cycle starting at `j`.
-* `ConvexPolygon.SidePairing.cycleMap`: the cycle transformation at the vertex `j`.
-* `ConvexPolygon.SidePairing.cycle`: the vertex cycle through `j`, as a `Finset`.
-* `ConvexPolygon.SidePairing.cycleAngleSum`: the sum of the interior angles along a cycle.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing)}`ConvexPolygon.SidePairing`: a
+  side pairing of a convex polygon.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.next)}`ConvexPolygon.SidePairing.next`:
+  the successor of a vertex along its cycle, $`j \mapsto \operatorname{pair}(j) + 1`.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.cycleLength)}`ConvexPolygon.SidePairing.cycleLength`:
+  the length of the vertex cycle through $`j`.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.partialCycleMap)}`ConvexPolygon.SidePairing.partialCycleMap`:
+  the product of the first $`m` side-pairing maps along the cycle starting at $`j`.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.cycleMap)}`ConvexPolygon.SidePairing.cycleMap`:
+  the cycle transformation at the vertex $`j`.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.cycle)}`ConvexPolygon.SidePairing.cycle`:
+  the vertex cycle through $`j`, as a {name}`Finset`.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.cycleAngleSum)}`ConvexPolygon.SidePairing.cycleAngleSum`:
+  the sum of the interior angles along a cycle.
 
 ## Main results
 
-* `ConvexPolygon.SidePairing.map_smul_side`: the side-pairing map carries side `i` onto side
-  `pair i`.
-* `ConvexPolygon.SidePairing.map_ne_one`: a side-pairing map is not the identity.
-* `ConvexPolygon.SidePairing.cycleMap_smul_vertex`: the cycle transformation at `j` fixes
-  `vertex j`.
-* `ConvexPolygon.SidePairing.cycleMap_next`: the cycle transformations at the vertices of one
-  cycle are conjugate.
-* `ConvexPolygon.SidePairing.partialCycleMap_mul_cycleLength`: `k` circuits of a cycle give the
-  `k`-th power of the cycle transformation.
-* `ConvexPolygon.SidePairing.isElliptic_of_cycleMap_eq`: a nonidentity cycle transformation at
-  a vertex in `ℍ` is elliptic.
-* `ConvexPolygon.SidePairing.card_cycle`: the vertex cycle through `j` has `cycleLength j`
-  vertices.
-* `ConvexPolygon.SidePairing.cycleAngleSum_next`,
-  `ConvexPolygon.SidePairing.cycleAngleSum_nonneg`: the angle sum does not depend on the
-  starting vertex of the cycle, and is nonnegative.
-* `ConvexPolygon.SidePairing.sum_range_mul_cycleLength_interiorAngle`: `t` circuits of a cycle
-  have total angle `t` times the angle sum.
-* `ConvexPolygon.SidePairing.finsum_eq_sum_div_cycleLength`: a sum over vertex cycles as a sum
-  over vertices, each weighted by the inverse length of its cycle;
-  `finsum_eq_sum_ite_div_cycleLength` is the same over all vertices, for a function given
-  vertex by vertex.
-* `ConvexPolygon.SidePairing.sum_sum_cycle_div_cycleLength`: summing a function over each
-  cycle, weighted by the inverse cycle length, recovers its sum over all vertices.
-* `ConvexPolygon.SidePairing.sum_cycleAngleSum_div_cycleLength`: the angle sum of the polygon is
-  the sum of the angle sums of its vertex cycles.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.map_smul_side)}`ConvexPolygon.SidePairing.map_smul_side`:
+  the side-pairing map carries side $`i` onto side $`\operatorname{pair}(i)`.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.map_ne_one)}`ConvexPolygon.SidePairing.map_ne_one`:
+  a side-pairing map is not the identity.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.cycleMap_smul_vertex)}`ConvexPolygon.SidePairing.cycleMap_smul_vertex`:
+  the cycle transformation at $`j` fixes $`\operatorname{vertex}(j)`.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.cycleMap_next)}`ConvexPolygon.SidePairing.cycleMap_next`:
+  the cycle transformations at the vertices of one cycle are conjugate.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.partialCycleMap_mul_cycleLength)}`ConvexPolygon.SidePairing.partialCycleMap_mul_cycleLength`:
+  $`k` circuits of a cycle give the $`k`-th power of the cycle transformation.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.isElliptic_of_cycleMap_eq)}`ConvexPolygon.SidePairing.isElliptic_of_cycleMap_eq`:
+  a nonidentity cycle transformation at a vertex in $`\mathbb{H}` is elliptic.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.card_cycle)}`ConvexPolygon.SidePairing.card_cycle`:
+  the vertex cycle through $`j` has $`\operatorname{cycleLength}(j)` vertices.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.cycleAngleSum_next)}`ConvexPolygon.SidePairing.cycleAngleSum_next`,
+  {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.cycleAngleSum_nonneg)}`ConvexPolygon.SidePairing.cycleAngleSum_nonneg`:
+  the angle sum does not depend on the starting vertex of the cycle, and is nonnegative.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.sum_range_mul_cycleLength_interiorAngle)}`ConvexPolygon.SidePairing.sum_range_mul_cycleLength_interiorAngle`:
+  $`t` circuits of a cycle have total angle $`t` times the angle sum.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.finsum_eq_sum_div_cycleLength)}`ConvexPolygon.SidePairing.finsum_eq_sum_div_cycleLength`:
+  a sum over vertex cycles as a sum over vertices, each weighted by the inverse length of its cycle;
+  {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.finsum_eq_sum_ite_div_cycleLength)}`finsum_eq_sum_ite_div_cycleLength`
+  is the same over all vertices, for a function given vertex by vertex.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.sum_sum_cycle_div_cycleLength)}`ConvexPolygon.SidePairing.sum_sum_cycle_div_cycleLength`:
+  summing a function over each cycle, weighted by the inverse cycle length, recovers its sum over
+  all vertices.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.sum_cycleAngleSum_div_cycleLength)}`ConvexPolygon.SidePairing.sum_cycleAngleSum_div_cycleLength`:
+  the angle sum of the polygon is the sum of the angle sums of its vertex cycles.
 
 ## Source
 
-Walkden, *Hyperbolic geometry* (MATH32051 lecture notes, Manchester 2019), §16.1 (side-pairing
+Walkden, _Hyperbolic geometry_ (MATH32051 lecture notes, Manchester 2019), §16.1 (side-pairing
 transformations), §17.1 (elliptic cycles and elliptic cycle transformations; Remarks 1–2 and the
 paragraph after Exercise 17.1: an elliptic cycle transformation fixes its vertex, hence is
 elliptic or the identity), §17.3 (the angle sum along an elliptic cycle).
@@ -92,23 +106,25 @@ namespace ConvexPolygon
 
 variable {n : ℕ} [NeZero n]
 
-/-- A side pairing of the convex polygon `P`: an involution `pair` of the sides (side `i`
-runs from `vertex i` to `vertex (i + 1)`) and, for each side `i`, an element `map i` of `PSL(2, ℝ)`
-carrying side `i` onto side `pair i` with the orientation reversed, the map of the paired side being
+/-- A side pairing of the convex polygon {lean}`P`: an involution
+{forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.pair)}`pair` of the sides (side
+$`i` runs from $`\operatorname{vertex}(i)` to $`\operatorname{vertex}(i + 1)`) and, for each side
+$`i`, an element $`\operatorname{map}(i)` of $`\operatorname{PSL}(2, \mathbb{R})` carrying side $`i`
+onto side $`\operatorname{pair}(i)` with the orientation reversed, the map of the paired side being
 the inverse. A side may be paired with itself. -/
 @[ext]
 structure SidePairing (P : ConvexPolygon n) where
-  /-- The side paired with side `i`. -/
+  /-- The side paired with side $`i`. -/
   pair : Equiv.Perm (Fin n)
   /-- Pairing is an involution. -/
   pair_pair : ∀ i, pair (pair i) = i
-  /-- The transformation carrying side `i` onto side `pair i`. -/
+  /-- The transformation carrying side $`i` onto side $`\operatorname{pair}(i)`. -/
   map : Fin n → PSL(2, ℝ)
   /-- The transformation of the paired side is the inverse. -/
   map_pair : ∀ i, map (pair i) = (map i)⁻¹
-  /-- The start of side `i` goes to the end of side `pair i`. -/
+  /-- The start of side {lean}`i` goes to the end of side $`\operatorname{pair}(i)`. -/
   map_smul_vertex : ∀ i, map i • P.vertex i = P.vertex (pair i + 1)
-  /-- The end of side `i` goes to the start of side `pair i`. -/
+  /-- The end of side {lean}`i` goes to the start of side $`\operatorname{pair}(i)`. -/
   map_smul_vertex_add_one : ∀ i, map i • P.vertex (i + 1) = P.vertex (pair i)
 
 namespace SidePairing
@@ -128,22 +144,25 @@ theorem pair_involutive : Function.Involutive σ.pair :=
 theorem pair_symm : σ.pair.symm = σ.pair :=
   Equiv.ext fun i ↦ σ.pair.symm_apply_eq.2 (σ.pair_pair i).symm
 
-/-- The map of the paired side carries the end of side `pair i` back to the start of side `i`. -/
+/-- The map of the paired side carries the end of side $`\operatorname{pair}(i)` back to the start
+of side {lean}`i`. -/
 theorem map_pair_smul_vertex (i : Fin n) :
     σ.map (σ.pair i) • P.vertex (σ.pair i + 1) = P.vertex i := by
   rw [σ.map_pair, inv_smul_eq_iff, σ.map_smul_vertex]
 
-/-- The map of the paired side carries the start of side `pair i` back to the end of side `i`. -/
+/-- The map of the paired side carries the start of side $`\operatorname{pair}(i)` back to the end
+of side {lean}`i`. -/
 theorem map_pair_smul_vertex_add_one (i : Fin n) :
     σ.map (σ.pair i) • P.vertex (σ.pair i) = P.vertex (i + 1) := by
   rw [σ.map_pair, inv_smul_eq_iff, σ.map_smul_vertex_add_one]
 
-/-- The side-pairing map carries side `i` onto side `pair i`. -/
+/-- The side-pairing map carries side {lean}`i` onto side $`\operatorname{pair}(i)`. -/
 theorem map_smul_side (i : Fin n) : σ.map i • P.side i = P.side (σ.pair i) := by
   rw [side_def, side_def, smul_extGeodesicSegment, σ.map_smul_vertex, σ.map_smul_vertex_add_one,
     extGeodesicSegment_comm]
 
-/-- The side-pairing map carries a point of side `i` to a point of side `pair i`. -/
+/-- The side-pairing map carries a point of side {lean}`i` to a point of side
+$`\operatorname{pair}(i)`. -/
 theorem map_smul_mem_side {i : Fin n} {x : ℍ} (hx : x ∈ P.side i) :
     σ.map i • x ∈ P.side (σ.pair i) :=
   σ.map_smul_side i ▸ smul_mem_smul_set hx
@@ -160,21 +179,22 @@ theorem map_ne_one (i : Fin n) : σ.map i ≠ 1 := by
 /-! ### The vertex successor -/
 
 /-- The successor of a vertex along the cycles: the end of the side paired with the side leaving
-it, `j ↦ pair j + 1`. -/
+it, $`j \mapsto \operatorname{pair}(j) + 1`. -/
 def next : Equiv.Perm (Fin n) :=
   σ.pair.trans (Equiv.addRight 1)
 
-/-- The successor of `j` is `pair j + 1`. -/
+/-- The successor of {lean}`j` is $`\operatorname{pair}(j) + 1`. -/
 @[simp]
 theorem next_apply (j : Fin n) : σ.next j = σ.pair j + 1 :=
   (rfl)
 
-/-- The predecessor of `j` is the pair of the side ending at `j`. -/
+/-- The predecessor of {lean}`j` is the pair of the side ending at {lean}`j`. -/
 @[simp]
 theorem next_symm_apply (j : Fin n) : σ.next.symm j = σ.pair (j - 1) := by
   simp [next, sub_eq_add_neg]
 
-/-- The side-pairing map of the side leaving `j` carries `vertex j` to the successor vertex. -/
+/-- The side-pairing map of the side leaving {lean}`j` carries $`\operatorname{vertex}(j)` to the
+successor vertex. -/
 theorem map_smul_vertex_eq_next (j : Fin n) : σ.map j • P.vertex j = P.vertex (σ.next j) :=
   σ.map_smul_vertex j
 
@@ -184,8 +204,9 @@ theorem mem_periodicPts_next (j : Fin n) : j ∈ Function.periodicPts σ.next :=
 
 /-! ### Cycle transformations -/
 
-/-- The product of the first `m` side-pairing maps along the cycle starting at `j`:
-`map (next^[m-1] j) * ⋯ * map (next j) * map j`. -/
+/-- The product of the first $`m` side-pairing maps along the cycle starting at {lean}`j`:
+$`\operatorname{map}(\operatorname{next}^{m-1}(j)) \cdots \operatorname{map}(\operatorname{next}(j)) \cdot \operatorname{map}(j)`.
+-/
 def partialCycleMap (j : Fin n) : ℕ → PSL(2, ℝ)
   | 0 => 1
   | m + 1 => σ.map (σ.next^[m] j) * partialCycleMap j m
@@ -201,7 +222,8 @@ theorem partialCycleMap_succ (j : Fin n) (m : ℕ) :
   (rfl)
 
 /-- The partial products can also be peeled off at the start: the first map applied is the
-side-pairing map of the side leaving `j`, followed by the partial product from `next j`. -/
+side-pairing map of the side leaving {lean}`j`, followed by the partial product from
+{lean}`σ.next j`. -/
 theorem partialCycleMap_succ' (j : Fin n) (m : ℕ) :
     σ.partialCycleMap j (m + 1) = σ.partialCycleMap (σ.next j) m * σ.map j := by
   induction m with
@@ -209,8 +231,10 @@ theorem partialCycleMap_succ' (j : Fin n) (m : ℕ) :
   | succ m ih =>
     rw [partialCycleMap_succ, ih, partialCycleMap_succ, Function.iterate_succ_apply, mul_assoc]
 
-/-- The partial products are multiplicative along the cycle: the first `a + b` maps from `j` are
-the first `a` maps from `j`, followed by the first `b` maps from `next^[a] j`. -/
+/-- The partial products are multiplicative along the cycle: the first $`a + b` maps from {lean}`j`
+are the first {lean}`a` maps from {lean}`j`, followed by the first {lean}`b` maps from
+{lean}`σ.next^[a] j`.
+-/
 theorem partialCycleMap_add (j : Fin n) (a b : ℕ) :
     σ.partialCycleMap j (a + b) = σ.partialCycleMap (σ.next^[a] j) b * σ.partialCycleMap j a := by
   induction b with
@@ -226,8 +250,8 @@ theorem partialCycleMap_mem {Γ : Subgroup PSL(2, ℝ)} (hmap : ∀ i, σ.map i 
   | zero => exact Γ.one_mem
   | succ m ih => exact Γ.mul_mem (hmap _) ih
 
-/-- The partial product of the first `m` side-pairing maps carries `vertex j` to the vertex at
-the `m`-th successor of `j`. -/
+/-- The partial product of the first {lean}`m` side-pairing maps carries $`\operatorname{vertex}(j)`
+to the vertex at the {lean}`m`-th successor of {lean}`j`. -/
 theorem partialCycleMap_smul_vertex (j : Fin n) (m : ℕ) :
     σ.partialCycleMap j m • P.vertex j = P.vertex (σ.next^[m] j) := by
   induction m with
@@ -240,16 +264,17 @@ theorem vertex_next_iterate_eq_inl {j : Fin n} {x : ℍ} (hx : P.vertex j = .inl
     P.vertex (σ.next^[m] j) = .inl (σ.partialCycleMap j m • x) := by
   rw [← σ.partialCycleMap_smul_vertex, hx, Sum.smul_inl]
 
-/-- Consecutive tiles `(partialCycleMap j m)⁻¹ • P` along a vertex cycle share a side: pulled back
-to the initial vertex, the vertex before the cycle vertex in tile `m + 1` is the vertex after it
-in tile `m`. -/
+/-- Consecutive tiles {lean}`(σ.partialCycleMap j m)⁻¹ • P` along a vertex cycle share a side:
+pulled back to the initial vertex, the vertex before the cycle vertex in tile $`m + 1` is the vertex
+after it in tile {lean}`m`. -/
 theorem inv_partialCycleMap_succ_smul_vertex_sub_one (j : Fin n) (m : ℕ) :
     (σ.partialCycleMap j (m + 1))⁻¹ • P.vertex (σ.next^[m + 1] j - 1) =
       (σ.partialCycleMap j m)⁻¹ • P.vertex (σ.next^[m] j + 1) := by
   rw [partialCycleMap_succ, mul_inv_rev, mul_smul, Function.iterate_succ_apply', next_apply,
     add_sub_cancel_right, ← σ.map_smul_vertex_add_one, inv_smul_smul]
 
-/-- The length of the vertex cycle through `j`: the minimal period of `j` under the successor. -/
+/-- The length of the vertex cycle through {lean}`j`: the minimal period of {lean}`j` under the
+successor. -/
 def cycleLength (j : Fin n) : ℕ :=
   Function.minimalPeriod σ.next j
 
@@ -262,7 +287,7 @@ theorem cycleLength_def (j : Fin n) : σ.cycleLength j = Function.minimalPeriod 
 theorem cycleLength_pos (j : Fin n) : 0 < σ.cycleLength j :=
   Function.minimalPeriod_pos_of_mem_periodicPts (σ.mem_periodicPts_next j)
 
-/-- A cycle has at most `n` vertices. -/
+/-- A cycle has at most {lean}`n` vertices. -/
 theorem cycleLength_le (j : Fin n) : σ.cycleLength j ≤ n :=
   by
   simpa [cycleLength] using Function.minimalPeriod_le_card (f := σ.next) (x := j)
@@ -271,7 +296,7 @@ theorem cycleLength_le (j : Fin n) : σ.cycleLength j ≤ n :=
 theorem cycleLength_next (j : Fin n) : σ.cycleLength (σ.next j) = σ.cycleLength j :=
   Function.minimalPeriod_apply (σ.mem_periodicPts_next j)
 
-/-- The cycle length is constant along a cycle, in the simp-normal form of `next`. -/
+/-- The cycle length is constant along a cycle, in the simp-normal form of {name}`next`. -/
 @[simp]
 theorem cycleLength_pair_add_one (j : Fin n) : σ.cycleLength (σ.pair j + 1) = σ.cycleLength j := by
   rw [← next_apply, cycleLength_next]
@@ -280,13 +305,13 @@ theorem cycleLength_pair_add_one (j : Fin n) : σ.cycleLength (σ.pair j + 1) = 
 theorem next_iterate_cycleLength (j : Fin n) : σ.next^[σ.cycleLength j] j = j :=
   Function.iterate_minimalPeriod
 
-/-- Going `k` times around the cycle returns to the starting vertex. -/
+/-- Going {lean}`k` times around the cycle returns to the starting vertex. -/
 theorem next_iterate_mul_cycleLength (j : Fin n) (k : ℕ) :
     σ.next^[k * σ.cycleLength j] j = j :=
   ((Function.isPeriodicPt_minimalPeriod σ.next j).const_mul k).eq
 
-/-- **The cycle transformation** at the vertex `j`: the product of the side-pairing maps along the
-vertex cycle through `j`, starting with the side leaving `j`. -/
+/-- *The cycle transformation* at the vertex {lean}`j`: the product of the side-pairing maps along
+the vertex cycle through {lean}`j`, starting with the side leaving {lean}`j`. -/
 def cycleMap (j : Fin n) : PSL(2, ℝ) :=
   σ.partialCycleMap j (σ.cycleLength j)
 
@@ -295,8 +320,8 @@ def cycleMap (j : Fin n) : PSL(2, ℝ) :=
 theorem cycleMap_def (j : Fin n) : σ.cycleMap j = σ.partialCycleMap j (σ.cycleLength j) :=
   (rfl)
 
-/-- Going `k` times around the cycle through `j` gives the `k`-th power of the cycle
-transformation. -/
+/-- Going {lean}`k` times around the cycle through {lean}`j` gives the {lean}`k`-th power of the
+cycle transformation. -/
 theorem partialCycleMap_mul_cycleLength (j : Fin n) (k : ℕ) :
     σ.partialCycleMap j (k * σ.cycleLength j) = σ.cycleMap j ^ k := by
   induction k with
@@ -305,30 +330,30 @@ theorem partialCycleMap_mul_cycleLength (j : Fin n) (k : ℕ) :
     rw [Nat.succ_mul, partialCycleMap_add, next_iterate_mul_cycleLength, ih, ← cycleMap_def,
       pow_succ']
 
-/-- Going `k` times around the cycle through `j` and then `m` further steps is the `k`-th power
-of the cycle transformation followed by the first `m` side-pairing maps. -/
+/-- Going {lean}`k` times around the cycle through {lean}`j` and then {lean}`m` further steps is the
+{lean}`k`-th power of the cycle transformation followed by the first {lean}`m` side-pairing maps. -/
 theorem partialCycleMap_mul_cycleLength_add (j : Fin n) (k m : ℕ) :
     σ.partialCycleMap j (k * σ.cycleLength j + m) = σ.partialCycleMap j m * σ.cycleMap j ^ k := by
   rw [partialCycleMap_add, next_iterate_mul_cycleLength, partialCycleMap_mul_cycleLength]
 
-/-- After `orderOf (cycleMap j)` circuits of the cycle through `j` the partial cycle products
-start again. -/
+/-- After $`\operatorname{orderOf}(\operatorname{cycleMap}(j))` circuits of the cycle through
+{lean}`j` the partial cycle products start again. -/
 theorem partialCycleMap_mul_orderOf_mul_cycleLength_add (j : Fin n) (q r : ℕ) :
     σ.partialCycleMap j (q * (orderOf (σ.cycleMap j) * σ.cycleLength j) + r) =
       σ.partialCycleMap j r := by
   rw [← mul_assoc, σ.partialCycleMap_mul_cycleLength_add, mul_comm q, pow_mul,
     pow_orderOf_eq_one, one_pow, mul_one]
 
-/-- The partial cycle products at `j` are periodic with period `orderOf (cycleMap j)` times the
-cycle length. -/
+/-- The partial cycle products at {lean}`j` are periodic with period
+$`\operatorname{orderOf}(\operatorname{cycleMap}(j))` times the cycle length. -/
 theorem partialCycleMap_mod_orderOf_mul_cycleLength (j : Fin n) (m : ℕ) :
     σ.partialCycleMap j (m % (orderOf (σ.cycleMap j) * σ.cycleLength j)) =
       σ.partialCycleMap j m := by
   conv_rhs => rw [← Nat.div_add_mod' m (orderOf (σ.cycleMap j) * σ.cycleLength j)]
   rw [partialCycleMap_mul_orderOf_mul_cycleLength_add]
 
-/-- When the cycle transformation at `j` has finite order, the inverse of a partial cycle product
-at `j` is a partial cycle product at the vertex it reaches. -/
+/-- When the cycle transformation at {lean}`j` has finite order, the inverse of a partial cycle
+product at {lean}`j` is a partial cycle product at the vertex it reaches. -/
 theorem exists_partialCycleMap_eq_inv {j : Fin n} (hj : 0 < orderOf (σ.cycleMap j)) (m : ℕ) :
     ∃ m', σ.partialCycleMap (σ.next^[m] j) m' = (σ.partialCycleMap j m)⁻¹ := by
   set T := orderOf (σ.cycleMap j) * σ.cycleLength j
@@ -344,20 +369,20 @@ theorem cycleMap_mem {Γ : Subgroup PSL(2, ℝ)} (hmap : ∀ i, σ.map i ∈ Γ)
     σ.cycleMap j ∈ Γ :=
   σ.partialCycleMap_mem hmap j _
 
-/-- **The cycle transformation at `j` fixes `vertex j`.** -/
+/-- *The cycle transformation at {lean}`j` fixes $`\operatorname{vertex}(j)`.* -/
 theorem cycleMap_smul_vertex (j : Fin n) : σ.cycleMap j • P.vertex j = P.vertex j := by
   rw [cycleMap, partialCycleMap_smul_vertex, next_iterate_cycleLength]
 
-/-- **The cycle transformations along a cycle are conjugate**: the one at the successor of `j` is
-the conjugate of the one at `j` by the side-pairing map of the side leaving `j`. -/
+/-- *The cycle transformations along a cycle are conjugate*: the one at the successor of {lean}`j`
+is the conjugate of the one at {lean}`j` by the side-pairing map of the side leaving {lean}`j`. -/
 theorem cycleMap_next (j : Fin n) :
     σ.cycleMap (σ.next j) = σ.map j * σ.cycleMap j * (σ.map j)⁻¹ := by
   refine eq_mul_inv_of_mul_eq ?_
   rw [cycleMap, cycleMap, cycleLength_next, ← partialCycleMap_succ', partialCycleMap_succ,
     next_iterate_cycleLength]
 
-/-- The cycle transformation at the predecessor of `j` is the conjugate of the one at `j` by the
-inverse of the side-pairing map of the side leaving the predecessor. -/
+/-- The cycle transformation at the predecessor of {lean}`j` is the conjugate of the one at
+{lean}`j` by the inverse of the side-pairing map of the side leaving the predecessor. -/
 theorem cycleMap_next_symm (j : Fin n) :
     σ.cycleMap (σ.next.symm j) =
       (σ.map (σ.next.symm j))⁻¹ * σ.cycleMap j * σ.map (σ.next.symm j) := by
@@ -365,7 +390,7 @@ theorem cycleMap_next_symm (j : Fin n) :
   rw [Equiv.apply_symm_apply] at h
   simp [h, mul_assoc]
 
-/-- A nonidentity cycle transformation at a vertex in `ℍ` is elliptic. Ideal vertices are
+/-- A nonidentity cycle transformation at a vertex in $`\mathbb{H}` is elliptic. Ideal vertices are
 excluded: their cycle transformations instead fix a point of the projective boundary. -/
 theorem isElliptic_of_cycleMap_eq {j : Fin n} {z : ℍ} (hz : P.vertex j = .inl z)
     (hj : σ.cycleMap j ≠ 1) {g : SL(2, ℝ)} (hg : (↑g : PSL(2, ℝ)) = σ.cycleMap j) :
@@ -377,17 +402,18 @@ theorem isElliptic_of_cycleMap_eq {j : Fin n} {z : ℍ} (hz : P.vertex j = .inl 
 
 /-! ### Vertex cycles and angle sums -/
 
-/-- The vertex cycle through `j`: the orbit of `j` under the successor. -/
+/-- The vertex cycle through {lean}`j`: the orbit of {lean}`j` under the successor. -/
 def cycle (j : Fin n) : Finset (Fin n) :=
   Finset.univ.filter fun i ↦ σ.next.SameCycle j i
 
-/-- A vertex `i` is on the cycle through `j` if and only if it is in the same cycle of the
-successor permutation. -/
+/-- A vertex {lean}`i` is on the cycle through {lean}`j` if and only if it is in the same cycle of
+the successor permutation. -/
 @[simp]
 theorem mem_cycle_iff_sameCycle (j i : Fin n) : i ∈ σ.cycle j ↔ σ.next.SameCycle j i := by
   simp only [cycle, Finset.mem_filter, Finset.mem_univ, true_and]
 
-/-- A vertex `i` is on the cycle through `j` if and only if it is an iterated successor of `j`. -/
+/-- A vertex {lean}`i` is on the cycle through {lean}`j` if and only if it is an iterated successor
+of {lean}`j`. -/
 theorem mem_cycle_iff (j i : Fin n) : i ∈ σ.cycle j ↔ ∃ m, σ.next^[m] j = i := by
   simp only [mem_cycle_iff_sameCycle, ← Equiv.Perm.coe_pow]
   exact ⟨Equiv.Perm.SameCycle.exists_nat_pow_eq, fun ⟨m, hm⟩ ↦
@@ -403,12 +429,14 @@ theorem cycle_next (j : Fin n) : σ.cycle (σ.next j) = σ.cycle j := by
   simp only [mem_cycle_iff_sameCycle]
   exact Equiv.Perm.sameCycle_apply_left
 
-/-- The cycle does not depend on the starting vertex, in the simp-normal form of `next`. -/
+/-- The cycle does not depend on the starting vertex, in the simp-normal form of {name}`next`. -/
 @[simp]
 theorem cycle_pair_add_one (j : Fin n) : σ.cycle (σ.pair j + 1) = σ.cycle j := by
   rw [← next_apply, cycle_next]
 
-/-- The cycle through `j` is enumerated by the first `cycleLength j` successors of `j`. -/
+/-- The cycle through {lean}`j` is enumerated by the first $`\operatorname{cycleLength}(j)`
+successors of {lean}`j`.
+-/
 theorem cycle_eq_image (j : Fin n) :
     σ.cycle j = (Finset.range (σ.cycleLength j)).image fun m ↦ σ.next^[m] j := by
   ext i
@@ -420,7 +448,7 @@ theorem cycle_eq_image (j : Fin n) :
   · rintro ⟨m, -, h⟩
     exact ⟨m, h⟩
 
-/-- The number of vertices on the cycle through `j` is its length. -/
+/-- The number of vertices on the cycle through {lean}`j` is its length. -/
 theorem card_cycle (j : Fin n) : (σ.cycle j).card = σ.cycleLength j := by
   rw [cycle_eq_image, Finset.card_image_of_injOn (Finset.coe_range _ ▸
     Function.iterate_injOn_Iio_minimalPeriod), Finset.card_range]
@@ -483,8 +511,8 @@ theorem cycleMap_eq_one_iff_of_mem_cycle {j i : Fin n} (hi : i ∈ σ.cycle j) :
   rw [← orderOf_eq_one_iff, ← orderOf_eq_one_iff (x := σ.cycleMap j),
     σ.orderOf_cycleMap_eq_of_mem_cycle hi]
 
-/-- **Summing over vertex cycles.** Let `p` be a property of vertices that is constant along
-cycles. A function on the cycles of the vertices satisfying `p` sums to the sum over these
+/-- *Summing over vertex cycles.* Let {lean}`p` be a property of vertices that is constant along
+cycles. A function on the cycles of the vertices satisfying {lean}`p` sums to the sum over these
 vertices of its value on the cycle through each, divided by the length of that cycle. -/
 theorem finsum_eq_sum_div_cycleLength {K : Type*} [Semifield K] [CharZero K]
     {p : Fin n → Prop} [DecidablePred p] (hp : ∀ {j i}, i ∈ σ.cycle j → (p i ↔ p j))
@@ -515,9 +543,9 @@ theorem finsum_eq_sum_div_cycleLength {K : Type*} [Semifield K] [CharZero K]
         exact congrArg (· / (σ.cycleLength a : K)) (congrArg g i.property),
     Finset.sum_const, Finset.card_univ, hcard, nsmul_eq_mul, mul_div_cancel₀ _ hL]
 
-/-- **Summing over vertex cycles, vertex by vertex.** If a function on the cycles of the vertices
-satisfying `p` is given at the cycle through `i` by `f i`, its sum is the sum over all vertices `i`
-satisfying `p` of `f i` divided by the length of the cycle through `i`. -/
+/-- *Summing over vertex cycles, vertex by vertex.* If a function on the cycles of the vertices
+satisfying {lean}`p` is given at the cycle through $`i` by $`f(i)`, its sum is the sum over all
+vertices $`i` satisfying {lean}`p` of $`f(i)` divided by the length of the cycle through $`i`. -/
 theorem finsum_eq_sum_ite_div_cycleLength {K : Type*} [Semifield K] [CharZero K]
     {p : Fin n → Prop} [DecidablePred p] (hp : ∀ {j i}, i ∈ σ.cycle j → (p i ↔ p j))
     (g : Quotient (Setoid.comap Subtype.val (Equiv.Perm.SameCycle.setoid σ.next) :
@@ -539,8 +567,8 @@ theorem sum_sum_cycle_div_cycleLength {K : Type*} [DivisionSemiring K] [CharZero
   rw [Finset.sum_congr rfl fun j hj ↦ by rw [σ.cycleLength_eq_of_mem_cycle hj], Finset.sum_const,
     card_cycle, nsmul_eq_mul, Nat.cast_comm, div_mul_cancel₀ _ hL]
 
-/-- The angle sum along the vertex cycle through `j`: the sum of the interior angles of `P` at
-the vertices of the cycle. -/
+/-- The angle sum along the vertex cycle through {lean}`j`: the sum of the interior angles of
+{lean}`P` at the vertices of the cycle. -/
 def cycleAngleSum (j : Fin n) : ℝ :=
   ∑ i ∈ σ.cycle j, P.interiorAngle i
 
@@ -553,7 +581,8 @@ theorem cycleAngleSum_def (j : Fin n) : σ.cycleAngleSum j = ∑ i ∈ σ.cycle 
 theorem cycleAngleSum_next (j : Fin n) : σ.cycleAngleSum (σ.next j) = σ.cycleAngleSum j := by
   rw [cycleAngleSum, cycleAngleSum, cycle_next]
 
-/-- The angle sum does not depend on the starting vertex, in the simp-normal form of `next`. -/
+/-- The angle sum does not depend on the starting vertex, in the simp-normal form of {name}`next`.
+-/
 @[simp]
 theorem cycleAngleSum_pair_add_one (j : Fin n) :
     σ.cycleAngleSum (σ.pair j + 1) = σ.cycleAngleSum j := by
@@ -570,8 +599,9 @@ theorem cycleAngleSum_pos_of_isLeft_vertex {j : Fin n} (hj : (P.vertex j).isLeft
   exact Finset.sum_pos' (fun i _ ↦ P.interiorAngle_nonneg i)
     ⟨j, σ.self_mem_cycle j, P.interiorAngle_pos_of_isLeft_vertex hj⟩
 
-/-- The angle condition `orderOf (cycleMap j) * cycleAngleSum j = 2π` forces the cycle
-transformation to have finite order. -/
+/-- The angle condition
+$`\operatorname{orderOf}(\operatorname{cycleMap}(j)) \cdot \operatorname{cycleAngleSum}(j) = 2\pi`
+forces the cycle transformation to have finite order. -/
 theorem orderOf_cycleMap_ne_zero_of_mul_cycleAngleSum_eq {j : Fin n}
     (hcyc : (orderOf (σ.cycleMap j) : ℝ) * σ.cycleAngleSum j = 2 * π) :
     orderOf (σ.cycleMap j) ≠ 0 := by
@@ -579,15 +609,16 @@ theorem orderOf_cycleMap_ne_zero_of_mul_cycleAngleSum_eq {j : Fin n}
   rw [h0, Nat.cast_zero, zero_mul] at hcyc
   exact Real.two_pi_pos.ne hcyc
 
-/-- The angle sum as a sum over the first `cycleLength j` successors of `j`. -/
+/-- The angle sum as a sum over the first $`\operatorname{cycleLength}(j)` successors of {lean}`j`.
+-/
 theorem cycleAngleSum_eq_sum_range (j : Fin n) :
     σ.cycleAngleSum j =
       ∑ m ∈ Finset.range (σ.cycleLength j), P.interiorAngle (σ.next^[m] j) := by
   rw [cycleAngleSum, cycle_eq_image, Finset.sum_image (Finset.coe_range _ ▸
     Function.iterate_injOn_Iio_minimalPeriod)]
 
-/-- Summing the interior angles over `t` circuits of the cycle through `j` gives `t` times its
-angle sum. -/
+/-- Summing the interior angles over {lean}`t` circuits of the cycle through {lean}`j` gives
+{lean}`t` times its angle sum. -/
 theorem sum_range_mul_cycleLength_interiorAngle (j : Fin n) (t : ℕ) :
     ∑ m ∈ Finset.range (t * σ.cycleLength j), P.interiorAngle (σ.next^[m] j) =
       t * σ.cycleAngleSum j := by
@@ -600,9 +631,9 @@ theorem sum_range_mul_cycleLength_interiorAngle (j : Fin n) (t : ℕ) :
     refine Finset.sum_congr rfl fun l _ ↦ ?_
     rw [add_comm, Function.iterate_add_apply, next_iterate_mul_cycleLength]
 
-/-- **The angle sum of a polygon is the sum of its cycle angle sums.** Each cycle is counted once:
-the term at a vertex `j` is the cycle angle sum divided by the number `cycleLength j` of
-vertices on that cycle. -/
+/-- *The angle sum of a polygon is the sum of its cycle angle sums.* Each cycle is counted once: the
+term at a vertex $`j` is the cycle angle sum divided by the number $`\operatorname{cycleLength}(j)`
+of vertices on that cycle. -/
 theorem sum_cycleAngleSum_div_cycleLength :
     ∑ j, σ.cycleAngleSum j / σ.cycleLength j = ∑ i, P.interiorAngle i := by
   simp_rw [cycleAngleSum_def]

@@ -6,48 +6,52 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Complex.RiemannSurface.Genus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Branched covers of a surface of genus one
 
-Let `f : X → Y` be a finite holomorphic map from a compact Riemann surface to a connected Riemann
-surface whose Euler characteristic is `0`, such as a one-dimensional complex torus. The
-Riemann–Hurwitz formula `χ(X) = deg f · χ(Y) - R(f)`
-(`FiniteHolomorphicMap.eulerChar_eq_degree_mul_eulerChar_sub_ramificationDegree`)
-loses its degree term, and the Euler characteristic of the source is minus the ramification
-degree:
+Let $`f : X \to Y` be a finite holomorphic map from a compact Riemann surface to a connected Riemann
+surface whose Euler characteristic is $`0`, such as a one-dimensional complex torus. The
+Riemann–Hurwitz formula $`\chi(X) = \deg f \cdot \chi(Y) - R(f)`
+({name (full := TauCeti.RiemannSurface.FiniteHolomorphicMap.eulerChar_eq_degree_mul_eulerChar_sub_ramificationDegree)}`FiniteHolomorphicMap.eulerChar_eq_degree_mul_eulerChar_sub_ramificationDegree`)
+loses its degree term, and the Euler characteristic of the source is minus the ramification degree:
 
-`χ(X) = -R(f)`.
+$`\chi(X) = -R(f)`.
 
-Since `R(f) ≥ 0`, the source has `χ(X) ≤ 0`, so its genus is at least one: a compact Riemann
-surface of genus zero admits no nonconstant holomorphic map to a surface of genus one. Moreover
-`f` is unramified exactly when `χ(X) = 0`, and a finite holomorphic map with compact source is
-unramified exactly when it is a covering map
-(`TauCeti.RiemannSurface.FiniteHolomorphicMap.isCoveringMap_iff_ramificationDegree_eq_zero`).
-When `X` is connected, `χ(X) = 2 - 2 · genus X`
-(`TauCeti.RiemannSurface.eulerChar_eq_two_sub_two_mul_genus`), so this reads
-`R(f) = 2 genus X - 2`, and `f` is a covering map exactly when `X` has genus one.
+Since $`R(f) \ge 0`, the source has $`\chi(X) \le 0`, so its genus is at least one: a compact
+Riemann surface of genus zero admits no nonconstant holomorphic map to a surface of genus one.
+Moreover $`f` is unramified exactly when $`\chi(X) = 0`, and a finite holomorphic map with compact
+source is unramified exactly when it is a covering map
+({name}`TauCeti.RiemannSurface.FiniteHolomorphicMap.isCoveringMap_iff_ramificationDegree_eq_zero`).
+When $`X` is connected, $`\chi(X) = 2 - 2 \cdot \operatorname{genus}(X)`
+({name}`TauCeti.RiemannSurface.eulerChar_eq_two_sub_two_mul_genus`), so this reads
+$`R(f) = 2 \cdot \operatorname{genus}(X) - 2`, and $`f` is a covering map exactly when $`X` has
+genus one.
 
-This is the Riemann–Hurwitz step in the analysis of curves near a pseudoholomorphic torus: a
-compact holomorphic curve projecting with positive degree onto a torus, and of genus at most one,
-is an unbranched covering of it
-(`FiniteHolomorphicMap.isCoveringMap_and_genus_eq_one_and_singularity_eq_zero_of_le_zero`).
+This is the Riemann–Hurwitz step in the analysis of curves near a pseudoholomorphic torus: a compact
+holomorphic curve projecting with positive degree onto a torus, and of genus at most one, is an
+unbranched covering of it
+({name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Torus.Cover.Basic")}`TauCeti.RiemannSurface.FiniteHolomorphicMap.isCoveringMap_and_genus_eq_one_and_singularity_eq_zero_of_le_zero`).
 
 ## Main results
 
-* `TauCeti.RiemannSurface.FiniteHolomorphicMap.eulerChar_eq_neg_ramificationDegree`:
-  `χ(X) = -R(f)` over a target with `χ(Y) = 0`.
-* `TauCeti.RiemannSurface.FiniteHolomorphicMap.one_le_genus`: the source has genus at least one.
-* `TauCeti.RiemannSurface.FiniteHolomorphicMap.isCoveringMap_iff_eulerChar_eq_zero`: `f` is a
-  covering map exactly when `χ(X) = 0`.
-* `TauCeti.RiemannSurface.FiniteHolomorphicMap.isCoveringMap_iff_genus_eq_one`: `f` is then a
-  covering map exactly when `X` has genus one.
+* {forward}`TauCeti.RiemannSurface.FiniteHolomorphicMap.eulerChar_eq_neg_ramificationDegree`:
+  $`\chi(X) = -R(f)` over a target with $`\chi(Y) = 0`.
+* {forward}`TauCeti.RiemannSurface.FiniteHolomorphicMap.one_le_genus`: the source has genus at least
+  one.
+* {forward}`TauCeti.RiemannSurface.FiniteHolomorphicMap.isCoveringMap_iff_eulerChar_eq_zero`: $`f`
+  is a covering map exactly when $`\chi(X) = 0`.
+* {forward}`TauCeti.RiemannSurface.FiniteHolomorphicMap.isCoveringMap_iff_genus_eq_one`: $`f` is
+  then a covering map exactly when $`X` has genus one.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81,
   Springer, 1981, §17 (the Riemann–Hurwitz formula).
-* Rick Miranda, *Algebraic Curves and Riemann Surfaces*, Graduate Studies in Mathematics 5,
+* Rick Miranda, _Algebraic Curves and Riemann Surfaces_, Graduate Studies in Mathematics 5,
   American Mathematical Society, 1995, Chapter II §4.
 -/
 
@@ -66,8 +70,9 @@ variable {X Y : Type u} [TopologicalSpace X] [ChartedSpace ℂ X]
   [FiniteCWType X] [FiniteCWType Y]
   (f : FiniteHolomorphicMap X Y)
 
-/-- **Riemann–Hurwitz over a surface of Euler characteristic zero.** If `X` and `Y` have finite
-CW type and `χ(Y) = 0`, then `χ(X) = -R(f)`, where `R(f)` is the ramification degree. -/
+/-- *Riemann–Hurwitz over a surface of Euler characteristic zero.* If {lean}`X` and {lean}`Y` have
+finite CW type and $`\chi(Y) = 0`, then $`\chi(X) = -R(f)`, where $`R(f)` is the ramification
+degree. -/
 theorem eulerChar_eq_neg_ramificationDegree (hY : eulerChar Y = 0) :
     eulerChar X = -ramificationDegree f := by
   rw [f.eulerChar_eq_degree_mul_eulerChar_sub_ramificationDegree, hY, mul_zero, zero_sub]
@@ -88,7 +93,7 @@ theorem isCoveringMap_iff_eulerChar_eq_zero (hY : eulerChar Y = 0) :
   omega
 
 /-- A finite holomorphic map from a compact connected Riemann surface to a surface of Euler
-characteristic zero is a covering map exactly when `X` has genus one. -/
+characteristic zero is a covering map exactly when {lean}`X` has genus one. -/
 theorem isCoveringMap_iff_genus_eq_one [ConnectedSpace X] (hY : eulerChar Y = 0) :
     IsCoveringMap f ↔ genus X = 1 := by
   rw [f.isCoveringMap_iff_eulerChar_eq_zero hY, eulerChar_eq_two_sub_two_mul_genus X]

@@ -14,42 +14,47 @@ import TauCeti.Analysis.Complex.UpperHalfPlane.Nontangential.Cayley
 import TauCeti.Analysis.Complex.UpperHalfPlane.Poisson.Cayley
 import TauCeti.Analysis.Complex.UpperHalfPlane.Poisson.Covariance
 import TauCeti.Analysis.SpecialFunctions.Complex.CircleMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logarithmic bound for bounded holomorphic functions on the half-plane
 
-Let `F` be holomorphic and bounded on the upper half-plane `ℂ₊`, with boundary function
-`F* = TauCeti.upperHalfPlaneBoundaryFun F`. Then `log |F*|` is integrable for the Poisson measure
-`Π = dx / (1 + x ^ 2)`
-(`TauCeti.integrable_upperHalfPlanePoissonMeasure_log_norm_upperHalfPlaneBoundaryFun`), and at
-every `z ∈ ℂ₊` with `F z ≠ 0`,
-`log |F(z)| ≤ P[log |F*|](z) = ∫ P(z, x) log |F*(x)| dx`
-(`TauCeti.log_norm_le_integral_upperHalfPlanePoissonKernel_mul_log_norm`,
-`TauCeti.log_norm_le_re_upperHalfPlanePoissonIntegralFun`). For a function continuous and nonzero
-on the closed half-plane and with bounded reciprocal there, the bound is an equality
-(`TauCeti.log_norm_eq_integral_upperHalfPlanePoissonKernel_mul_log_norm_of_bdd_inv`).
+Let $`F` be holomorphic and bounded on the upper half-plane $`\mathbb{C}_+`, with boundary function
+$`F^* = ` {name}`TauCeti.upperHalfPlaneBoundaryFun` $`F`. Then $`\log |F\cdot|` is integrable for
+the Poisson measure $`\Pi = dx / (1 + x^2)`
+({forward}`TauCeti.integrable_upperHalfPlanePoissonMeasure_log_norm_upperHalfPlaneBoundaryFun`), and
+at every $`z \in \mathbb{C}_+` with $`F z \ne 0`,
+$`\log |F(z)| \le P[\log |F^*|](z) = \int P(z, x) \log |F^*(x)| \, dx`
+({forward}`TauCeti.log_norm_le_integral_upperHalfPlanePoissonKernel_mul_log_norm`,
+{forward}`TauCeti.log_norm_le_re_upperHalfPlanePoissonIntegralFun`). For a function continuous and
+nonzero on the closed half-plane and with bounded reciprocal there, the bound is an equality
+({forward}`TauCeti.log_norm_eq_integral_upperHalfPlanePoissonKernel_mul_log_norm_of_bdd_inv`).
 
-With Lean's convention `log 0 = 0`, the integrability holds for every bounded holomorphic `F`; for
-`F ≢ 0` it is the statement `log |F*| ∈ L¹(Π)` (uniqueness,
-`TauCeti.eqOn_zero_of_upperHalfPlaneBoundaryFun_eq_zero`, shows that then `F* ≠ 0` almost
-everywhere). The bound is stated where `F z ≠ 0`; at a zero of `F` its left side is `-∞`.
+With Lean's convention $`\log 0 = 0`, the integrability holds for every bounded holomorphic $`F`;
+for $`F \not\equiv 0` it is the statement $`\log |F\cdot| \in L^1(\Pi)` (uniqueness,
+{name (scope := "TauCeti.Analysis.Complex.UpperHalfPlane.Poisson.Boundary.Uniqueness")}`TauCeti.eqOn_zero_of_upperHalfPlaneBoundaryFun_eq_zero`,
+shows that then $`F^* \ne 0` almost everywhere). The bound is stated where $`F z \ne 0`; at a zero
+of $`F` its left side is $`-\infty`.
 
 The proof transports Jensen's inequality for radial limits,
-`TauCeti.log_norm_le_circleAverage_log_norm_of_tendsto_circleMap`, through the Cayley transform.
-The inverse Cayley transform carries the radius of the disc ending at `ζ = (x - i)/(x + i)` into
-every cone at `x` (`TauCeti.tendsto_I_mul_one_add_div_one_sub_nontangentialFilter`), so the radial
-limits of the transported function exist at almost every angle
-(`TauCeti.ae_tendsto_circleMap_upperHalfPlaneBoundaryFun`). The substitution
-`θ = π + 2 arctan x` (`TauCeti.cayleyAngle`), under which `e^{iθ} = (x - i)/(x + i)` and
-`dθ = 2 dx / (1 + x ^ 2)`, turns the circle average into the Poisson integral at `i`
-(`TauCeti.circleAverage_comp_inverseCayleyCoord`). The affine maps `z ↦ a + b z`, `b > 0`, move
-the pole `i` to any `z ∈ ℂ₊`: they preserve nontangential approach
-(`TauCeti.tendsto_add_mul_nontangentialFilter`), hence boundary functions
-(`TauCeti.upperHalfPlaneBoundaryFun_comp_add_mul_ae_eq`).
+{name}`TauCeti.log_norm_le_circleAverage_log_norm_of_tendsto_circleMap`, through the Cayley
+transform. The inverse Cayley transform carries the radius of the disc ending at
+$`\zeta = (x - i)/(x + i)` into every cone at $`x`
+({name}`TauCeti.tendsto_I_mul_one_add_div_one_sub_nontangentialFilter`), so the radial limits of the
+transported function exist at almost every angle
+({forward}`TauCeti.ae_tendsto_circleMap_upperHalfPlaneBoundaryFun`). The substitution
+$`\theta = \pi + 2 \arctan x` ({name}`TauCeti.cayleyAngle`), under which
+$`e^{i\theta} = (x - i)/(x + i)` and $`d\theta = 2 \, dx / (1 + x^2)`, turns the circle average into
+the Poisson integral at $`i` ({name}`TauCeti.circleAverage_comp_inverseCayleyCoord`). The affine
+maps $`z \mapsto a + b z`, $`b > 0`, move the pole $`i` to any $`z \in \mathbb{C}_+`: they preserve
+nontangential approach ({name}`TauCeti.tendsto_add_mul_nontangentialFilter`), hence boundary
+functions ({name}`TauCeti.upperHalfPlaneBoundaryFun_comp_add_mul_ae_eq`).
 
 ## References
 
-* J. B. Garnett, *Bounded Analytic Functions*, revised 1st ed., Springer (2007), Chapter II.
+* J. B. Garnett, _Bounded Analytic Functions_, revised 1st ed., Springer (2007), Chapter II.
 -/
 
 public section
@@ -67,9 +72,10 @@ variable {F : ℂ → ℂ} {S : ℝ}
 
 /-! ### The Cayley transform of the boundary -/
 
-/-- **Radial limits of the Cayley transport.** If `F` is holomorphic and bounded on `ℂ₊`, then
-for almost every angle `θ`, `F(i (1 + w)/(1 - w))` tends to `F*(x)` as `w = r e^{iθ}` runs along
-the radius, `r → 1⁻`, where `x` is the inverse Cayley coordinate of `e^{iθ}`. -/
+/-- *Radial limits of the Cayley transport.* If {lean}`F` is holomorphic and bounded on
+$`\mathbb{C}_+`, then for almost every angle $`\theta`, $`F(i(1 + w)/(1 - w))` tends to $`F\cdot(x)`
+as $`w = r e^{i\theta}` runs along the radius, $`r \to 1^-`, where $`x` is the inverse Cayley
+coordinate of $`e^{i\theta}`. -/
 theorem ae_tendsto_circleMap_upperHalfPlaneBoundaryFun
     (hF : DifferentiableOn ℂ F upperHalfPlaneSet) (hS : ∀ z ∈ upperHalfPlaneSet, ‖F z‖ ≤ S) :
     ∀ᵐ θ : ℝ, Tendsto (fun r ↦ F (I * (1 + circleMap 0 r θ) / (1 - circleMap 0 r θ))) (𝓝[<] 1)
@@ -111,9 +117,9 @@ theorem ae_tendsto_circleMap_upperHalfPlaneBoundaryFun
 
 /-! ### The logarithmic bound -/
 
-/-- The transport of `F` to the unit disc, its bound, and Jensen's data: the circle average of
-`log |F*|` along the inverse Cayley coordinate is integrable and bounds `log |F(i)|` when
-`F(i) ≠ 0`. -/
+/-- The transport of {lean}`F` to the unit disc, its bound, and Jensen's data: the circle average of
+$`\log |F\cdot|` along the inverse Cayley coordinate is integrable and bounds $`\log |F(i)|` when
+$`F(i) \ne 0`. -/
 private theorem jensen_cayley (hF : DifferentiableOn ℂ F upperHalfPlaneSet)
     (hS : ∀ z ∈ upperHalfPlaneSet, ‖F z‖ ≤ S) :
     CircleIntegrable (fun w ↦ Real.log ‖upperHalfPlaneBoundaryFun F (inverseCayleyCoord w)‖) 0 1 ∧
@@ -130,15 +136,15 @@ private theorem jensen_cayley (hF : DifferentiableOn ℂ F upperHalfPlaneSet)
       hF.comp_I_mul_one_add_div_one_sub hgS (by simpa only [add_zero, sub_zero, mul_one, div_one])
       hlim
 
-/-- **`log |F*| ∈ L¹(Π)`.** If `F` is holomorphic and bounded on `ℂ₊`, then `log |F*|` is
-integrable for the Poisson measure `dx / (1 + x ^ 2)`. (With `log 0 = 0` this needs no hypothesis
-`F ≢ 0`.) -/
+/-- *$`\log |F\cdot| \in L^1(\Pi)`.* If {lean}`F` is holomorphic and bounded on $`\mathbb{C}_+`,
+then $`\log |F\cdot|` is integrable for the Poisson measure $`dx / (1 + x^2)`. (With
+{lean}`log 0 = 0` this needs no hypothesis $`F \not\equiv 0`.) -/
 theorem integrable_upperHalfPlanePoissonMeasure_log_norm_upperHalfPlaneBoundaryFun
     (hF : DifferentiableOn ℂ F upperHalfPlaneSet) (hS : ∀ z ∈ upperHalfPlaneSet, ‖F z‖ ≤ S) :
     Integrable (fun x ↦ Real.log ‖upperHalfPlaneBoundaryFun F x‖) upperHalfPlanePoissonMeasure :=
   integrable_upperHalfPlanePoissonMeasure_of_circleIntegrable (jensen_cayley hF hS).1
 
-/-- The logarithmic bound at the pole `i`. -/
+/-- The logarithmic bound at the pole $`i`. -/
 private theorem log_norm_le_integral_I (hF : DifferentiableOn ℂ F upperHalfPlaneSet)
     (hS : ∀ z ∈ upperHalfPlaneSet, ‖F z‖ ≤ S) (hFI : F I ≠ 0) :
     Real.log ‖F I‖ ≤
@@ -146,8 +152,9 @@ private theorem log_norm_le_integral_I (hF : DifferentiableOn ℂ F upperHalfPla
   ((jensen_cayley hF hS).2 hFI).trans_eq
     (circleAverage_comp_inverseCayleyCoord fun x ↦ Real.log ‖upperHalfPlaneBoundaryFun F x‖)
 
-/-- **The logarithmic bound.** If `F` is holomorphic and bounded on `ℂ₊` and `F z ≠ 0` at
-`z ∈ ℂ₊`, then `log |F(z)| ≤ ∫ P(z, x) log |F*(x)| dx`. -/
+/-- *The logarithmic bound.* If {lean}`F` is holomorphic and bounded on $`\mathbb{C}_+` and
+{lean}`F z ≠ 0` at $`z \in \mathbb{C}_+`, then $`\log |F(z)| \le \int P(z, x) \log |F^*(x)| \, dx`.
+-/
 theorem log_norm_le_integral_upperHalfPlanePoissonKernel_mul_log_norm
     (hF : DifferentiableOn ℂ F upperHalfPlaneSet) (hS : ∀ z ∈ upperHalfPlaneSet, ‖F z‖ ≤ S)
     {z : ℂ} (hz : z ∈ upperHalfPlaneSet) (hFz : F z ≠ 0) :
@@ -182,8 +189,9 @@ theorem log_norm_le_integral_upperHalfPlanePoissonKernel_mul_log_norm
     integral_add_left_eq_self K a]
   simp [abs_of_pos hb, hb.ne']
 
-/-- **The logarithmic bound, as a Poisson integral.** If `F` is holomorphic and bounded on `ℂ₊`
-and `F z ≠ 0` at `z ∈ ℂ₊`, then `log |F(z)| ≤ Re P[log |F*|](z)`. -/
+/-- *The logarithmic bound, as a Poisson integral.* If {lean}`F` is holomorphic and bounded on
+$`\mathbb{C}_+` and {lean}`F z ≠ 0` at $`z \in \mathbb{C}_+`, then
+$`\log |F(z)| \le \operatorname{Re} P[\log |F\cdot|](z)`. -/
 theorem log_norm_le_re_upperHalfPlanePoissonIntegralFun
     (hF : DifferentiableOn ℂ F upperHalfPlaneSet) (hS : ∀ z ∈ upperHalfPlaneSet, ‖F z‖ ≤ S)
     {z : ℂ} (hz : z ∈ upperHalfPlaneSet) (hFz : F z ≠ 0) :

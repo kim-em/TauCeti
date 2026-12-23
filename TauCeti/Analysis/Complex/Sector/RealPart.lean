@@ -9,28 +9,32 @@ public import Mathlib.Analysis.Asymptotics.Theta
 public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 
 import TauCeti.Analysis.SpecialFunctions.Pow.Sector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The real part on a closed sector about the positive real axis
 
-On the closed sector `|arg z| ≤ θ`, with `0 ≤ θ ≤ π`, the real part is at least `‖z‖ cos θ`
-(`TauCeti.arg_mem_Icc_iff_norm_mul_cos_le_re`). For `θ < π / 2` the constant `cos θ` is
-positive, so on the sector the real part and the norm are comparable, and the real part tends to
-`+∞` as `z → ∞` in the sector. This is how a Laplace integral `∫ e^{-zt} q(t) dt`,
-whose estimates are in terms of `re z`, is controlled in a sector.
+On the closed sector $`|\arg z| \le \theta`, with $`0 \le \theta \le \pi`, the real part is at least
+$`\|z\| \cos \theta` ({name}`TauCeti.arg_mem_Icc_iff_norm_mul_cos_le_re`). For $`\theta < \pi / 2`
+the constant $`\cos \theta` is positive, so on the sector the real part and the norm are comparable,
+and the real part tends to $`+\infty` as $`z \to \infty` in the sector. This is how a Laplace
+integral $`\int e^{-zt} q(t) \, dt`, whose estimates are in terms of $`\operatorname{re} z`, is
+controlled in a sector.
 
 ## Main results
 
-* `TauCeti.isTheta_re_norm_principal_abs_arg_le`: for `θ < π / 2`, `re z = Θ(‖z‖)` on the sector
-  `|arg z| ≤ θ`.
-* `TauCeti.tendsto_re_cobounded_inf_principal_abs_arg_le`: for `θ < π / 2`, `re z → +∞` as
-  `z → ∞` in the sector `|arg z| ≤ θ`.
-* `TauCeti.re_add_sq_pos`: the open sector `|Im z| < Re z`, written `0 < Re z²` and `0 < Re z`,
-  is closed under addition.
+* {forward}`TauCeti.isTheta_re_norm_principal_abs_arg_le`: for $`\theta < \pi / 2`,
+  $`re z = \Theta(\|z\|)` on the sector $`|\arg z| \le \theta`.
+* {forward}`TauCeti.tendsto_re_cobounded_inf_principal_abs_arg_le`: for $`\theta < \pi / 2`,
+  $`re z \to +\infty` as $`z \to \infty` in the sector $`|\arg z| \le \theta`.
+* {forward}`TauCeti.re_add_sq_pos`: the open sector $`|\operatorname{Im} z| < \operatorname{Re} z`,
+  written $`0 < \operatorname{Re} z^2` and $`0 < \operatorname{Re} z`, is closed under addition.
 
-The comparison is adapted from the lean-DLMF project (<https://github.com/bjbraams/lean-DLMF>),
-file `DLMFMathlib/Analysis/Asymptotics/WatsonSector.lean`, where the sector is written
-`δ ‖z‖ ≤ re z` (`Asymptotics.sectorAtTop`).
+The comparison is adapted from the lean-DLMF project ({url}`https://github.com/bjbraams/lean-DLMF`),
+file DLMFMathlib/Analysis/Asymptotics/WatsonSector.lean, where the sector is written
+$`\delta \|z\| \le re z` (the lean-DLMF definition Asymptotics.sectorAtTop).
 -/
 
 public section
@@ -39,8 +43,8 @@ open Filter Asymptotics Bornology Real Complex
 
 namespace TauCeti
 
-/-- On the closed sector `|arg z| ≤ θ` with `θ < π / 2`, the real part is comparable to the
-norm: `re z = Θ(‖z‖)`. -/
+/-- On the closed sector $`|\arg z| \le \theta` with $`\theta < \pi / 2`, the real part is
+comparable to the norm: $`re z = \Theta(\|z\|)`. -/
 theorem isTheta_re_norm_principal_abs_arg_le {θ : ℝ} (hθ : θ < π / 2) :
     (fun z : ℂ => z.re) =Θ[𝓟 {z | |arg z| ≤ θ}] fun z => ‖z‖ := by
   -- on the sector, `|arg z| ≤ max θ 0` and `cos (max θ 0) > 0`
@@ -58,7 +62,8 @@ theorem isTheta_re_norm_principal_abs_arg_le {θ : ℝ} (hθ : θ < π / 2) :
       inv_mul_eq_div, le_div_iff₀ hcos]
     exact h
 
-/-- For `θ < π / 2`, the real part tends to `+∞` as `z → ∞` in the closed sector `|arg z| ≤ θ`. -/
+/-- For $`\theta < \pi / 2`, the real part tends to $`+\infty` as $`z \to \infty` in the closed
+sector $`|\arg z| \le \theta`. -/
 theorem tendsto_re_cobounded_inf_principal_abs_arg_le {θ : ℝ} (hθ : θ < π / 2) :
     Tendsto re (cobounded ℂ ⊓ 𝓟 {z | |arg z| ≤ θ}) atTop := by
   have h := ((isTheta_re_norm_principal_abs_arg_le hθ).mono inf_le_right).tendsto_norm_atTop_iff.mpr
@@ -67,8 +72,8 @@ theorem tendsto_re_cobounded_inf_principal_abs_arg_le {θ : ℝ} (hθ : θ < π 
   -- on the sector the real part is nonnegative, so it is its own norm
   exact Real.norm_of_nonneg (abs_arg_le_pi_div_two_iff.mp (hz.trans hθ.le))
 
-/-- The open sector `|Im z| < Re z`, written `0 < Re z²` and `0 < Re z`, is closed under
-addition. -/
+/-- The open sector $`|\operatorname{Im} z| < \operatorname{Re} z`, written
+$`0 < \operatorname{Re} z^2` and $`0 < \operatorname{Re} z`, is closed under addition. -/
 theorem re_add_sq_pos {a b : ℂ} (ha : 0 < (a ^ 2).re) (ha' : 0 < a.re) (hb : 0 < (b ^ 2).re)
     (hb' : 0 < b.re) : 0 < ((a + b) ^ 2).re := by
   have hre (z : ℂ) : (z ^ 2).re = z.re ^ 2 - z.im ^ 2 := by simp [sq]

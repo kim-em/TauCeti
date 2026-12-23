@@ -11,46 +11,61 @@ public import Mathlib.Analysis.Complex.UpperHalfPlane.Measure
 public import Mathlib.NumberTheory.ModularForms.SlashActions
 import Mathlib.NumberTheory.ModularForms.Petersson
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The holomorphic discrete series action on weighted Bergman spaces
 
-For a natural number `n` let `A²_n` be the weighted Bergman space of the upper half-plane for the
-measure `y ^ (n - 2) dx dy`, `weightedBergmanSpace ℂ upperHalfPlaneOpens
-(upperHalfPlaneWeightedMeasure (n - 2))`. With the automorphy factor `j(g, z) = c z + d`
-(Mathlib's `UpperHalfPlane.denom`) of `g = [[a, b], [c, d]]`, an element `g ∈ SL(2, ℝ)` acts on
-functions by the inverse-matrix convention
+For a natural number $`n` let $`A^2_n` be the weighted Bergman space of the upper half-plane for the
+measure $`y^{n - 2} dx dy`,
+{forward_lean (ns := TauCeti.DiscreteSeries)}`weightedBergmanSpace ℂ upperHalfPlaneOpens (upperHalfPlaneWeightedMeasure (n - 2))`.
+With the automorphy factor $`j(g, z) = c z + d` (Mathlib's {name}`UpperHalfPlane.denom`) of
+$`g = [[a, b], [c, d]]`, an element $`g \in \operatorname{SL}(2, \mathbb{R})` acts on functions by
+the inverse-matrix convention
 
-`(π_n(g) f)(z) = j(g⁻¹, z) ^ (-n) f(g⁻¹ • z)`
+$`(\pi_n(g) f)(z) = j(g^{-1}, z)^{-n} f(g^{-1} \cdot z)`
 
-(`TauCeti.discreteSeriesFun`). On the upper half-plane this is Mathlib's weight-`n` slash action
-`f ∣[n] g⁻¹`, so `π_n(g h) = π_n(g) π_n(h)` there by the slash action law, which encodes the
-cocycle relation of `j`. Mathlib's `petersson_slash` gives
-`y ^ n |π_n(g) f(z)|² = Im(g⁻¹ • z) ^ n |f(g⁻¹ • z)|²`, so the weight
-`y ^ (n - 2) dx dy = y ^ n · (y ^ (-2) dx dy)` and the `SL(2, ℝ)`-invariance of the hyperbolic
-measure `y ^ (-2) dx dy` (from `TauCeti/Analysis/Complex/UpperHalfPlane/PSL/Action.lean`, derived
-from Mathlib's `GL(2, ℝ)`-invariance) give `‖π_n(g) f‖ = ‖f‖`. So, for every `n`, the weight-`n`
-action `π_n` is a group homomorphism from `SL(2, ℝ)` to the linear isometric automorphisms of
-`A²_n` (`TauCeti.holomorphicDiscreteSeries`). The center `{±1}` acts by `(±1) ^ n`, so for even
-`n` the representation descends to `PSL(2, ℝ)` (`TauCeti.holomorphicDiscreteSeriesPSL`).
+({forward}`TauCeti.discreteSeriesFun`). On the upper half-plane this is Mathlib's weight-$`n` slash
+action $`f \mid[n] g^{-1}`, so $`\pi_n(g h) = \pi_n(g) \pi_n(h)` there by the slash action law,
+which encodes the cocycle relation of $`j`. Mathlib's
+{name (full := UpperHalfPlane.petersson_slash)}`petersson_slash` gives
+$`y^n |\pi_n(g) f(z)|^2 = \operatorname{Im}(g^{-1} \cdot z)^n |f(g^{-1} \cdot z)|^2`, so the weight
+$`y^{n - 2} dx dy = y^n \cdot (y^{-2} dx dy)` and the $`\operatorname{SL}(2, \mathbb{R})`-invariance
+of the hyperbolic measure $`y^{-2} dx dy` (from
+{module}`TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Action`, derived from Mathlib's
+$`\operatorname{GL}(2, \mathbb{R})`-invariance) give $`\|\pi_n(g) f\| = \|f\|`. So, for every $`n`,
+the weight-$`n` action $`\pi_n` is a group homomorphism from $`\operatorname{SL}(2, \mathbb{R})` to
+the linear isometric automorphisms of $`A^2_n` ({forward}`TauCeti.holomorphicDiscreteSeries`). The
+center $`\{\pm 1\}` acts by $`(\pm1)^n`, so for even $`n` the representation descends to
+$`\operatorname{PSL}(2, \mathbb{R})` ({forward}`TauCeti.holomorphicDiscreteSeriesPSL`).
 
-Only for `n ≥ 2` is this the holomorphic discrete series: for `n ≤ 1` the space `A²_n` is zero,
-so `π_n` is the trivial action on the zero space. Neither the vanishing for `n ≤ 1` nor the
-nonvanishing of `A²_n` for `n ≥ 2` is proved in this file.
+Only for $`n \ge 2` is this the holomorphic discrete series: for $`n \le 1` the space $`A^2_n` is
+zero, so $`\pi_n` is the trivial action on the zero space. Neither the vanishing for $`n \le 1` nor
+the nonvanishing of $`A^2_n` for $`n \ge 2` is proved in this file.
 
 ## Main results
 
-* `TauCeti.discreteSeriesFun_coe_eq_slash`: on `ℍ` the action is Mathlib's slash action of `g⁻¹`.
-* `TauCeti.discreteSeriesFun_mul`, `TauCeti.discreteSeriesFun_one`: the action law on `ℍ`.
-* `TauCeti.differentiableOn_discreteSeriesFun`: the action preserves holomorphy on `ℍ`.
-* `TauCeti.eLpNorm_discreteSeriesFun`: the action preserves the norm of `L²(y ^ (n - 2) dx dy)`.
-* `TauCeti.holomorphicDiscreteSeries n : SL(2, ℝ) →* (A²_n ≃ₗᵢ[ℂ] A²_n)` and its descent
-  `TauCeti.holomorphicDiscreteSeriesPSL` to `PSL(2, ℝ)` for even `n`.
+* {forward}`TauCeti.discreteSeriesFun_coe_eq_slash`: on $`\mathbb{H}` the action is Mathlib's slash
+  action of $`g^{-1}`.
+* {forward}`TauCeti.discreteSeriesFun_mul`, {forward}`TauCeti.discreteSeriesFun_one`: the action law
+  on $`\mathbb{H}`.
+* {forward}`TauCeti.differentiableOn_discreteSeriesFun`: the action preserves holomorphy on
+  $`\mathbb{H}`.
+* {forward}`TauCeti.eLpNorm_discreteSeriesFun`: the action preserves the norm of
+  $`L^2(y^{n - 2} dx dy)`.
+* {forward}`TauCeti.holomorphicDiscreteSeries` $`n`, a monoid homomorphism
+  $`\operatorname{SL}(2, \mathbb{R}) \to^{*} (A^2_n \simeq_{\ell i}[\mathbb{C}] A^2_n)` into the
+  linear isometric equivalences of $`A^2_n`, and its descent
+  {forward}`TauCeti.holomorphicDiscreteSeriesPSL` to $`\operatorname{PSL}(2, \mathbb{R})` for even
+  $`n`.
 
 ## References
 
-* Goodman–de la Harpe–Jones, *Coxeter Graphs and Towers of Algebras*, §3.3, pp. 142–148
-  (square-integrable representations and the holomorphic discrete series of `PSL₂(ℝ)`).
+* Goodman–de la Harpe–Jones, _Coxeter Graphs and Towers of Algebras_, §3.3, pp. 142–148
+  (square-integrable representations and the holomorphic discrete series of
+  $`\operatorname{PSL}_2(\mathbb{R})`).
 -/
 
 public noncomputable section
@@ -60,14 +75,15 @@ open scoped ENNReal NNReal MatrixGroups ModularForm Manifold
 
 namespace TauCeti
 
-/-- The holomorphic discrete series action of weight `n` on functions on the upper half-plane:
-`(π_n(g) f)(z) = j(g⁻¹, z) ^ (-n) f(g⁻¹ • z)`, with the automorphy factor
-`j(g, z) = denom g z = c z + d` and the Möbius map `g⁻¹ • z = num g⁻¹ z / denom g⁻¹ z`, read on
-all of `ℂ` (only the values on the upper half-plane matter). -/
+/-- The holomorphic discrete series action of weight {lean}`n` on functions on the upper half-plane:
+$`(\pi_n(g) f)(z) = j(g^{-1}, z)^{-n} f(g^{-1} \cdot z)`, with the automorphy factor
+$`j(g, z) = \operatorname{denom}(g, z) = c(z) + d` and the Möbius map
+$`g^{-1} \cdot z = \operatorname{num}(g^{-1}, z) / \operatorname{denom}(g^{-1}, z)`, read on all of
+$`\mathbb{C}` (only the values on the upper half-plane matter). -/
 def discreteSeriesFun (n : ℕ) (g : SL(2, ℝ)) (f : ℂ → ℂ) (z : ℂ) : ℂ :=
   (denom (mapGL ℝ g⁻¹) z ^ n)⁻¹ * f (num (mapGL ℝ g⁻¹) z / denom (mapGL ℝ g⁻¹) z)
 
-/-- Unfolding lemma for `TauCeti.discreteSeriesFun`. -/
+/-- Unfolding lemma for {name}`TauCeti.discreteSeriesFun`. -/
 theorem discreteSeriesFun_def (n : ℕ) (g : SL(2, ℝ)) (f : ℂ → ℂ) (z : ℂ) :
     discreteSeriesFun n g f z =
       (denom (mapGL ℝ g⁻¹) z ^ n)⁻¹ * f (num (mapGL ℝ g⁻¹) z / denom (mapGL ℝ g⁻¹) z) :=
@@ -75,13 +91,13 @@ theorem discreteSeriesFun_def (n : ℕ) (g : SL(2, ℝ)) (f : ℂ → ℂ) (z : 
 
 variable {n : ℕ}
 
-/-- On the upper half-plane, `(π_n(g) f)(τ) = j(g⁻¹, τ) ^ (-n) f(g⁻¹ • τ)`. -/
+/-- On the upper half-plane, $`(\pi_n(g) f)(\tau) = j(g^{-1}, \tau)^{-n} f(g^{-1} \cdot \tau)`. -/
 theorem discreteSeriesFun_coe (g : SL(2, ℝ)) (f : ℂ → ℂ) (τ : ℍ) :
     discreteSeriesFun n g f τ = (denom (mapGL ℝ g⁻¹) τ ^ n)⁻¹ * f ↑(g⁻¹ • τ) := by
   rw [discreteSeriesFun_def, ← mapGL_smul, coe_smul_of_det_pos (val_det_mapGL_pos ℝ g⁻¹)]
 
-/-- On the upper half-plane, `π_n(g) f` is Mathlib's weight-`n` slash action of `g⁻¹ ∈ GL(2, ℝ)`
-on the restriction of `f` to `ℍ`. -/
+/-- On the upper half-plane, $`\pi_n(g) f` is Mathlib's weight-{lean}`n` slash action of
+$`g^{-1} \in \operatorname{GL}(2, \mathbb{R})` on the restriction of {lean}`f` to $`\mathbb{H}`. -/
 theorem discreteSeriesFun_coe_eq_slash (g : SL(2, ℝ)) (f : ℂ → ℂ) (τ : ℍ) :
     discreteSeriesFun n g f τ = ((f ∘ ((↑) : ℍ → ℂ)) ∣[(n : ℤ)] mapGL ℝ g⁻¹) τ := by
   rw [discreteSeriesFun_coe, ModularForm.slash_apply,
@@ -92,8 +108,8 @@ theorem discreteSeriesFun_coe_eq_slash (g : SL(2, ℝ)) (f : ℂ → ℂ) (τ : 
 theorem discreteSeriesFun_one (f : ℂ → ℂ) (τ : ℍ) : discreteSeriesFun n 1 f τ = f τ := by
   rw [discreteSeriesFun_coe_eq_slash, inv_one, map_one, SlashAction.slash_one, Function.comp_apply]
 
-/-- **The action law** `π_n(g h) = π_n(g) π_n(h)` on the upper half-plane, from the slash action
-law `f ∣[n] (h⁻¹ g⁻¹) = (f ∣[n] h⁻¹) ∣[n] g⁻¹`. -/
+/-- *The action law* $`\pi_n(g h) = \pi_n(g) \pi_n(h)` on the upper half-plane, from the slash
+action law $`f \mid[n] (h^{-1} g^{-1}) = (f \mid[n] h^{-1}) \mid[n] g^{-1}`. -/
 theorem discreteSeriesFun_mul (g h : SL(2, ℝ)) (f : ℂ → ℂ) (τ : ℍ) :
     discreteSeriesFun n (g * h) f τ = discreteSeriesFun n g (discreteSeriesFun n h f) τ := by
   have hh : discreteSeriesFun n h f ∘ ((↑) : ℍ → ℂ) = (f ∘ (↑)) ∣[(n : ℤ)] mapGL ℝ h⁻¹ :=
@@ -112,8 +128,9 @@ theorem differentiableOn_discreteSeriesFun (g : SL(2, ℝ)) {f : ℂ → ℂ}
   rw [Function.comp_apply, ofComplex_apply_of_im_pos hz]
   exact discreteSeriesFun_coe_eq_slash g f ⟨z, hz⟩
 
-/-- The pointwise form of unitarity: `y ^ n |π_n(g) f(τ)|² = Im(g⁻¹ • τ) ^ n |f(g⁻¹ • τ)|²`,
-from Mathlib's `petersson_slash`. -/
+/-- The pointwise form of unitarity:
+$`y^n |\pi_n(g) f(\tau)|^2 = \operatorname{Im}(g^{-1} \cdot \tau)^n |f(g^{-1} \cdot \tau)|^2`, from
+Mathlib's {name}`petersson_slash`. -/
 theorem ofReal_im_pow_mul_enorm_discreteSeriesFun_sq (g : SL(2, ℝ)) (f : ℂ → ℂ) (τ : ℍ) :
     ENNReal.ofReal (τ.im ^ n) * ‖discreteSeriesFun n g f τ‖ₑ ^ 2 =
       ENNReal.ofReal ((g⁻¹ • τ).im ^ n) * ‖f ↑(g⁻¹ • τ)‖ₑ ^ 2 := by
@@ -126,7 +143,7 @@ theorem ofReal_im_pow_mul_enorm_discreteSeriesFun_sq (g : SL(2, ℝ)) (f : ℂ �
   simp only [← ofReal_norm, ← ENNReal.ofReal_pow (norm_nonneg _),
     ← ENNReal.ofReal_mul (pow_nonneg (UpperHalfPlane.im_pos _).le _), h']
 
-/-- **Unitarity, integrated form**: the action preserves `∫ |f|² y ^ (n - 2) dx dy`. -/
+/-- *Unitarity, integrated form*: the action preserves $`\int |f|^2 y^{n - 2} \, dx \, dy`. -/
 theorem lintegral_enorm_discreteSeriesFun_sq (g : SL(2, ℝ)) (f : ℂ → ℂ) :
     ∫⁻ z, ‖discreteSeriesFun n g f z‖ₑ ^ 2 ∂upperHalfPlaneWeightedMeasure (n - 2) =
       ∫⁻ z, ‖f z‖ₑ ^ 2 ∂upperHalfPlaneWeightedMeasure (n - 2) := by
@@ -137,7 +154,7 @@ theorem lintegral_enorm_discreteSeriesFun_sq (g : SL(2, ℝ)) (f : ℂ → ℂ) 
     (MeasurableEquiv.smul g⁻¹).measurableEmbedding
     fun τ ↦ ENNReal.ofReal (τ.im ^ n) * ‖f τ‖ₑ ^ 2
 
-/-- **Unitarity**: the action preserves the norm of `L²(y ^ (n - 2) dx dy)` on functions
+/-- *Unitarity*: the action preserves the norm of $`L^2(y^{n - 2} dx dy)` on functions
 holomorphic on the upper half-plane. -/
 theorem eLpNorm_discreteSeriesFun (g : SL(2, ℝ)) {f : ℂ → ℂ}
     (hf : DifferentiableOn ℂ f upperHalfPlaneSet) :
@@ -151,7 +168,7 @@ theorem eLpNorm_discreteSeriesFun (g : SL(2, ℝ)) {f : ℂ → ℂ}
   simp only [ENNReal.toReal_ofNat, ENNReal.rpow_two, lintegral_enorm_discreteSeriesFun_sq]
 
 /-- The action carries functions holomorphic on the upper half-plane and square integrable for
-`y ^ (n - 2) dx dy` to square-integrable functions. -/
+$`y^{n - 2} dx dy` to square-integrable functions. -/
 theorem memLp_discreteSeriesFun (g : SL(2, ℝ)) {f : ℂ → ℂ}
     (hf : DifferentiableOn ℂ f upperHalfPlaneSet)
     (hm : MemLp f 2 (upperHalfPlaneWeightedMeasure (n - 2))) :
@@ -159,9 +176,10 @@ theorem memLp_discreteSeriesFun (g : SL(2, ℝ)) {f : ℂ → ℂ}
   rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero, eLpNorm_discreteSeriesFun g hf]
   exact (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).1 hm
 
-/-- The weighted Bergman space `A²_n` of the upper half-plane for `y ^ (n - 2) dx dy`, on which
-`SL(2, ℝ)` acts with weight `n`; for `n ≥ 2` this is the holomorphic discrete series of weight
-`n`, while for `n ≤ 1` the space is zero (neither fact is proved here). -/
+/-- The weighted Bergman space $`A^2_n` of the upper half-plane for $`y^{n - 2} dx dy`, on which
+$`\operatorname{SL}(2, \mathbb{R})` acts with weight {lean}`n`; for $`n \ge 2` this is the
+holomorphic discrete series of weight {lean}`n`, while for $`n \le 1` the space is zero (neither
+fact is proved here). -/
 abbrev discreteSeriesSpace (n : ℕ) :
     Submodule ℂ (Lp ℂ 2 (upperHalfPlaneWeightedMeasure (n - 2))) :=
   weightedBergmanSpace ℂ upperHalfPlaneOpens (upperHalfPlaneWeightedMeasure (n - 2))
@@ -170,8 +188,8 @@ namespace DiscreteSeries
 
 open WeightedBergmanSpace
 
-/-- The action of `g ∈ SL(2, ℝ)` on `A²_n`, as a map of the space; a construction step for
-`TauCeti.holomorphicDiscreteSeries`. -/
+/-- The action of $`g \in \operatorname{SL}(2, \mathbb{R})` on $`A^2_n`, as a map of the space; a
+construction step for {forward}`TauCeti.holomorphicDiscreteSeries`. -/
 private def actFun (n : ℕ) (g : SL(2, ℝ)) (u : discreteSeriesSpace n) : discreteSeriesSpace n :=
   of (discreteSeriesFun n g (representative u))
     (coe_upperHalfPlaneOpens ▸
@@ -180,14 +198,14 @@ private def actFun (n : ℕ) (g : SL(2, ℝ)) (u : discreteSeriesSpace n) : disc
       ((Lp.memLp (u : Lp ℂ 2 (upperHalfPlaneWeightedMeasure ((n : ℝ) - 2)))).ae_eq
         (coeFn_ae_eq_representative u)))
 
-/-- The holomorphic representative of `π_n(g) u` is `j(g⁻¹, τ) ^ (-n) u(g⁻¹ • τ)` on the upper
-half-plane. -/
+/-- The holomorphic representative of $`\pi_n(g) u` is $`j(g^{-1}, \tau)^{-n} u(g^{-1} \cdot \tau)`
+on the upper half-plane. -/
 private theorem representative_actFun (g : SL(2, ℝ)) (u : discreteSeriesSpace n) (τ : ℍ) :
     representative (actFun n g u) τ =
       (denom (mapGL ℝ g⁻¹) τ ^ n)⁻¹ * representative u ↑(g⁻¹ • τ) := by
   rw [actFun, representative_of _ _ _ (mem_upperHalfPlaneOpens.2 τ.im_pos), discreteSeriesFun_coe]
 
-/-- The action of `g ∈ SL(2, ℝ)` on `A²_n`, as a linear map. -/
+/-- The action of $`g \in \operatorname{SL}(2, \mathbb{R})` on $`A^2_n`, as a linear map. -/
 private def actLinearMap (n : ℕ) (g : SL(2, ℝ)) :
     discreteSeriesSpace n →ₗ[ℂ] discreteSeriesSpace n where
   toFun := actFun n g
@@ -196,13 +214,13 @@ private def actLinearMap (n : ℕ) (g : SL(2, ℝ)) :
   map_smul' c u := ext_upperHalfPlane fun τ ↦ by
     simp [representative_actFun, representative_smul, UpperHalfPlane.im_pos, mul_left_comm]
 
-/-- `actLinearMap n g` applies `actFun n g`. -/
+/-- {lean}`actLinearMap n g` applies {lean}`actFun n g`. -/
 private theorem actLinearMap_apply (g : SL(2, ℝ)) (u : discreteSeriesSpace n) :
     actLinearMap n g u = actFun n g u :=
   rfl
 
-/-- The holomorphic representative of `π_n(g) u` is `π_n(g)` of the representative of `u`, on the
-upper half-plane. -/
+/-- The holomorphic representative of $`\pi_n(g) u` is $`\pi_n(g)` of the representative of
+{lean}`u`, on the upper half-plane. -/
 private theorem representative_actLinearMap (g : SL(2, ℝ)) (u : discreteSeriesSpace n) (τ : ℍ) :
     representative (actLinearMap n g u) τ = discreteSeriesFun n g (representative u) τ := by
   rw [discreteSeriesFun_coe, actLinearMap_apply, representative_actFun]
@@ -214,12 +232,12 @@ private theorem norm_actLinearMap (g : SL(2, ℝ)) (u : discreteSeriesSpace n) :
     eLpNorm_discreteSeriesFun g (differentiableOn_representative_upperHalfPlane u),
     eLpNorm_representative, ENNReal.toReal_ofReal (norm_nonneg u)]
 
-/-- The identity acts trivially on `A²_n`. -/
+/-- The identity acts trivially on $`A^2_n`. -/
 private theorem actLinearMap_one (u : discreteSeriesSpace n) : actLinearMap n 1 u = u :=
   ext_upperHalfPlane fun z ↦ by
     rw [representative_actLinearMap, discreteSeriesFun_one]
 
-/-- The action law on `A²_n`. -/
+/-- The action law on $`A^2_n`. -/
 private theorem actLinearMap_mul (g h : SL(2, ℝ)) (u : discreteSeriesSpace n) :
     actLinearMap n (g * h) u = actLinearMap n g (actLinearMap n h u) :=
   ext_upperHalfPlane fun z ↦ by
@@ -229,10 +247,11 @@ private theorem actLinearMap_mul (g h : SL(2, ℝ)) (u : discreteSeriesSpace n) 
 end DiscreteSeries
 
 open DiscreteSeries in
-/-- **The weight-`n` action of `SL(2, ℝ)` on `A²_n`** as a group homomorphism from `SL(2, ℝ)` to
-the linear isometric automorphisms of `A²_n`: `(π_n(g) f)(z) = j(g⁻¹, z) ^ (-n) f(g⁻¹ • z)`.
-For `n ≥ 2` this is the holomorphic discrete series of weight `n`; for `n ≤ 1` the space `A²_n`
-is zero, so the action is trivial. Nonvanishing of `A²_n` for `n ≥ 2` is not proved here. -/
+/-- *The weight-{lean}`n` action of $`\operatorname{SL}(2, \mathbb{R})` on $`A^2_n`* as a group
+homomorphism from $`\operatorname{SL}(2, \mathbb{R})` to the linear isometric automorphisms of
+$`A^2_n`: $`(\pi_n(g) f)(z) = j(g^{-1}, z)^{-n} f(g^{-1} \cdot z)`. For $`n \ge 2` this is the
+holomorphic discrete series of weight {lean}`n`; for $`n \le 1` the space $`A^2_n` is zero, so the
+action is trivial. Nonvanishing of $`A^2_n` for $`n \ge 2` is not proved here. -/
 def holomorphicDiscreteSeries (n : ℕ) :
     SL(2, ℝ) →* (discreteSeriesSpace n ≃ₗᵢ[ℂ] discreteSeriesSpace n) where
   toFun g :=
@@ -247,8 +266,8 @@ def holomorphicDiscreteSeries (n : ℕ) :
   map_one' := LinearIsometryEquiv.ext actLinearMap_one
   map_mul' g h := LinearIsometryEquiv.ext (actLinearMap_mul g h)
 
-/-- On the upper half-plane, the holomorphic representative of `π_n(g) u` is
-`j(g⁻¹, τ) ^ (-n) u(g⁻¹ • τ)`. -/
+/-- On the upper half-plane, the holomorphic representative of $`\pi_n(g) u` is
+$`j(g^{-1}, \tau)^{-n} u(g^{-1} \cdot \tau)`. -/
 @[simp]
 theorem representative_holomorphicDiscreteSeries (g : SL(2, ℝ)) (u : discreteSeriesSpace n)
     (τ : ℍ) :
@@ -258,8 +277,8 @@ theorem representative_holomorphicDiscreteSeries (g : SL(2, ℝ)) (u : discreteS
     LinearIsometryEquiv.coe_mk, LinearEquiv.coe_ofLinearMap, DiscreteSeries.actLinearMap,
     LinearMap.coe_mk, AddHom.coe_mk, DiscreteSeries.representative_actFun]
 
-/-- For even `n`, the center `{±1}` of `SL(2, ℝ)` acts trivially: `-1` acts by Mathlib's
-`f ∣[n] (-1) = (-1) ^ n f`. -/
+/-- For even {lean}`n`, the center $`\{\pm 1\}` of $`\operatorname{SL}(2, \mathbb{R})` acts
+trivially: $`-1` acts by Mathlib's $`f \mid[n] (-1) = (-1)^n f`. -/
 theorem holomorphicDiscreteSeries_eq_one_of_mem_center (hn : Even n) {c : SL(2, ℝ)}
     (hc : c ∈ Subgroup.center SL(2, ℝ)) : holomorphicDiscreteSeries n c = 1 := by
   obtain ⟨r, hr, hrc⟩ := Matrix.SpecialLinearGroup.mem_center_iff.mp hc
@@ -275,15 +294,16 @@ theorem holomorphicDiscreteSeries_eq_one_of_mem_center (hn : Even n) {c : SL(2, 
     discreteSeriesFun_coe_eq_slash, hc', ModularForm.slash_neg_one]
   simp [Even.neg_one_zpow ((Int.even_natCast n).2 hn)]
 
-/-- **The holomorphic discrete series of `PSL(2, ℝ)`** of even weight `n` (for `n ≥ 2`; the space
-is zero for `n = 0`): the descent of `TauCeti.holomorphicDiscreteSeries n` along the central
-quotient. -/
+/-- *The holomorphic discrete series of $`\operatorname{PSL}(2, \mathbb{R})`* of even weight
+{lean}`n` (for $`n \ge 2`; the space is zero for $`n = 0`): the descent of
+{lean}`TauCeti.holomorphicDiscreteSeries n` along the central quotient. -/
 def holomorphicDiscreteSeriesPSL (n : ℕ) (hn : Even n) :
     PSL(2, ℝ) →* (discreteSeriesSpace n ≃ₗᵢ[ℂ] discreteSeriesSpace n) :=
   QuotientGroup.lift _ (holomorphicDiscreteSeries n) fun _ hc ↦
     holomorphicDiscreteSeries_eq_one_of_mem_center hn hc
 
-/-- The `PSL(2, ℝ)` representation agrees with the `SL(2, ℝ)` one on representatives. -/
+/-- The $`\operatorname{PSL}(2, \mathbb{R})` representation agrees with the
+$`\operatorname{SL}(2, \mathbb{R})` one on representatives. -/
 @[simp]
 theorem holomorphicDiscreteSeriesPSL_mk (hn : Even n) (g : SL(2, ℝ)) :
     holomorphicDiscreteSeriesPSL n hn (QuotientGroup.mk g) = holomorphicDiscreteSeries n g :=

@@ -9,21 +9,25 @@ public import Mathlib.Analysis.Complex.UpperHalfPlane.Topology
 public import Mathlib.Analysis.Complex.UpperHalfPlane.FunctionsBoundedAtInfty
 public import Mathlib.Analysis.Analytic.IsolatedZeros
 public import Mathlib.Tactic.Linarith
+
+set_option doc.verso true
 /-!
 # Identity theorems for vector-valued analytic functions on the upper half plane
 
 Functions into a complex normed space whose canonical extensions are analytic on the
 open upper half plane are equal if they agree on a set accumulating at some point τ of that
-upper half plane, frequently in 𝓝[≠] τ. Agreement above
-a given real height and eventual equality along `UpperHalfPlane.atImInfty`
+upper half plane, frequently in 𝓝\[≠\] τ. Agreement above
+a given real height and eventual equality along {name}`UpperHalfPlane.atImInfty`
 also determines equality on the entire upper half plane.
 
-The frequent-equality proof adapts Mathlib `UpperHalfPlane.eq_zero_of_frequently`
+The frequent-equality proof adapts Mathlib
+{name (scope := "Mathlib.Analysis.Complex.UpperHalfPlane.Manifold")}`UpperHalfPlane.eq_zero_of_frequently`
 to equality of functions with values in an arbitrary complex normed space.
 
-The `AnalyticOnNhd` statements require no completeness assumption. For
-manifold-holomorphic functions into a complete complex normed space, obtain the analytic
-canonical extensions pointwise using `TauCeti.UpperHalfPlane.analyticAt_comp_ofComplex`
+The {name}`AnalyticOnNhd` statements require no completeness assumption. For manifold-holomorphic
+functions into a complete complex normed space, obtain the analytic canonical extensions pointwise
+using
+{name (scope := "TauCeti.Analysis.Complex.UpperHalfPlane.Manifold")}`TauCeti.UpperHalfPlane.analyticAt_comp_ofComplex`
 from the upper-half-plane manifold module, then apply these identity theorems.
 -/
 public section
@@ -31,7 +35,7 @@ namespace TauCeti.UpperHalfPlane
 open Filter Topology
 
 /-- Agreement on a set accumulating at some upper-half-plane point τ, frequently in
-`𝓝[≠] τ`, determines analytic functions. -/
+$`\mathcal{N}[\ne] \tau`, determines analytic functions. -/
 theorem eq_of_frequently_eq {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     {f g : UpperHalfPlane → E} {τ : UpperHalfPlane}
     (hf : AnalyticOnNhd ℂ (f ∘ UpperHalfPlane.ofComplex) UpperHalfPlane.upperHalfPlaneSet)
@@ -60,8 +64,8 @@ theorem eq_of_eventuallyEq {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E
     (hc : f =ᶠ[𝓝 τ] g) : f = g :=
   eq_of_frequently_eq hf hg (hc.filter_mono nhdsWithin_le_nhds).frequently
 
-/-- Functions with analytic canonical extensions that agree wherever `R < im τ`,
-for a fixed real height `R`, are equal. -/
+/-- Functions with analytic canonical extensions that agree wherever $`R < im \tau`,
+for a fixed real height {lean}`R`, are equal. -/
 theorem eq_of_forall_im_gt_eq {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     {f g : UpperHalfPlane → E} (R : ℝ)
     (hf : AnalyticOnNhd ℂ (f ∘ UpperHalfPlane.ofComplex) UpperHalfPlane.upperHalfPlaneSet)

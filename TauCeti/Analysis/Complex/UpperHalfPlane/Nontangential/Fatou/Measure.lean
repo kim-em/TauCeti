@@ -7,52 +7,60 @@ module
 
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Nontangential.Fatou.Basic
 import Mathlib.MeasureTheory.Covering.Besicovitch
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fatou's theorem for Poisson integrals of measures
 
-Let `ν` be a Poisson-finite measure on `ℝ`, with Lebesgue decomposition
-`ν = w dx + ν_s`, where `w = dν / dx` is the Radon–Nikodym derivative and `ν_s` the singular
-part. For almost every `x`, the Poisson integral `P[ν](z)` tends to `w(x)` as `z → x`
-nontangentially; in particular `P[ν_s] → 0` nontangentially almost everywhere. Off one null set
-this holds through the cones `Γ^α_∞(x)` of every aperture `α`.
+Let $`\nu` be a Poisson-finite measure on $`\mathbb{R}`, with Lebesgue decomposition
+$`\nu = w dx + \nu_s`, where $`w = d\nu / dx` is the Radon–Nikodym derivative and $`\nu_s` the
+singular part. For almost every $`x`, the Poisson integral $`P[\nu](z)` tends to $`w(x)` as
+$`z \to x` nontangentially; in particular $`P[\nu_s] \to 0` nontangentially almost everywhere. Off
+one null set this holds through the cones $`\Gamma^{\alpha}_{\infty}(x)` of every aperture
+$`\alpha`.
 
-The absolutely continuous part is Fatou's theorem for functions in `L¹(Π)`
-(`TauCeti.ae_tendsto_nontangentialFilter_upperHalfPlanePoissonIntegralFun`). For the singular
-part, the proof works at every `x` with `ν_s(B(x, r)) / |B(x, r)| → 0` as `r → 0⁺`, which holds
-almost everywhere by the Besicovitch differentiation theorem since `dν_s / dx = 0` almost
-everywhere. At such a point split `ν_s` into its parts on the closed ball `B(x, δ)` and off it.
+The absolutely continuous part is Fatou's theorem for functions in $`L^1(\Pi)`
+({name}`TauCeti.ae_tendsto_nontangentialFilter_upperHalfPlanePoissonIntegralFun`). For the singular
+part, the proof works at every $`x` with $`\nu_s(B(x, r)) / |B(x, r)| \to 0` as $`r \to 0^+`, which
+holds almost everywhere by the Besicovitch differentiation theorem since $`d\nu_s / dx = 0` almost
+everywhere. At such a point split $`\nu_s` into its parts on the closed ball $`B(x, \delta)` and off
+it.
 
-* Near part. The superlevel sets of the Poisson kernel at a pole `x + iy` are balls centred at
-  `x`, so the layer cake formula bounds its Poisson integral by any `M` with
-  `μ(B(x, r)) ≤ M |B(x, r)|` for all `r > 0`
-  (`TauCeti.upperHalfPlanePoissonLIntegral_le_of_measure_ball_le`). On the cone the Poisson
-  integral is at most `max 2 (1 + 2 α ^ 2)` times that at the vertical pole of the same height
-  (`TauCeti.upperHalfPlanePoissonLIntegral_le_mul_of_mem_nontangentialCone`).
-* Far part. For `|Re z - x| ≤ δ / 2` and `|s - x| > δ`, `P(z, s) ≤ K Im z / (1 + s ^ 2)`
-  (`TauCeti.upperHalfPlanePoissonKernel_le_of_lt_abs_sub`), so the far part is at most
-  `K Im z ∫ dν / (1 + s ^ 2)`, which tends to `0`.
+* Near part. The superlevel sets of the Poisson kernel at a pole $`x + iy` are balls centred at
+  $`x`, so the layer cake formula bounds its Poisson integral by any $`M` with
+  $`\mu(B(x, r)) \le M |B(x, r)|` for all $`r > 0`
+  ({name}`TauCeti.upperHalfPlanePoissonLIntegral_le_of_measure_ball_le`). On the cone the Poisson
+  integral is at most $`\max 2 (1 + 2 \alpha^2)` times that at the vertical pole of the same height
+  ({name}`TauCeti.upperHalfPlanePoissonLIntegral_le_mul_of_mem_nontangentialCone`).
+* Far part. For $`|\operatorname{Re} z - x| \le \delta / 2` and $`|s - x| > \delta`,
+  $`P(z, s) \le K \operatorname{Im} z / (1 + s^2)`
+  ({name}`TauCeti.upperHalfPlanePoissonKernel_le_of_lt_abs_sub`), so the far part is at most
+  $`K \operatorname{Im} z \int d\nu / (1 + s^2)`, which tends to $`0`.
 
 ## Main results
 
-* `TauCeti.upperHalfPlanePoissonLIntegral_restrict_closedBall_le`: the Poisson integral at a
-  vertical pole over `x` of the restriction of `ν` to `B(x, δ)` is at most any `M` bounding the
-  ball averages of `ν` around `x` up to radius `δ`.
-* `TauCeti.tendsto_nontangentialFilter_upperHalfPlanePoissonIntegral_zero_of_tendsto`: if
-  `ν(B(x, r)) / |B(x, r)| → 0`, then `P[ν] → 0` nontangentially at `x`.
-* `TauCeti.ae_tendsto_nontangentialFilter_upperHalfPlanePoissonIntegral_of_mutuallySingular`,
-  `TauCeti.ae_tendsto_nontangentialFilter_upperHalfPlanePoissonIntegral_singularPart`: for `μ`
-  singular with respect to Lebesgue measure, in particular for `ν_s`, `P[μ] → 0` nontangentially
-  almost everywhere.
-* `TauCeti.ae_tendsto_nontangentialFilter_upperHalfPlanePoissonIntegral`: **Fatou's theorem for
-  measures**: `P[ν] → dν / dx` nontangentially almost everywhere, through cones of every aperture.
-* `TauCeti.ae_tendsto_nontangentialFilter_of_eq_mul_im_add_upperHalfPlanePoissonIntegral`: the
-  same for every `u = β Im + P[ν]` on the upper half-plane, since `β Im z → 0` nontangentially.
+* {forward}`TauCeti.upperHalfPlanePoissonLIntegral_restrict_closedBall_le`: the Poisson integral at
+  a vertical pole over $`x` of the restriction of $`\nu` to $`B(x, \delta)` is at most any $`M`
+  bounding the ball averages of $`\nu` around $`x` up to radius $`\delta`.
+* {forward}`TauCeti.tendsto_nontangentialFilter_upperHalfPlanePoissonIntegral_zero_of_tendsto`: if
+  $`\nu(B(x, r)) / |B(x, r)| \to 0`, then $`P[\nu] \to 0` nontangentially at $`x`.
+* {forward}`TauCeti.ae_tendsto_nontangentialFilter_upperHalfPlanePoissonIntegral_of_mutuallySingular`,
+  {forward}`TauCeti.ae_tendsto_nontangentialFilter_upperHalfPlanePoissonIntegral_singularPart`: for
+  $`\mu` singular with respect to Lebesgue measure, in particular for $`\nu_s`, $`P[\mu] \to 0`
+  nontangentially almost everywhere.
+* {forward}`TauCeti.ae_tendsto_nontangentialFilter_upperHalfPlanePoissonIntegral`: *Fatou's theorem
+  for measures*: $`P[\nu] \to d\nu / dx` nontangentially almost everywhere, through cones of every
+  aperture.
+* {forward}`TauCeti.ae_tendsto_nontangentialFilter_of_eq_mul_im_add_upperHalfPlanePoissonIntegral`:
+  the same for every $`u = \beta \operatorname{Im} + P[\nu]` on the upper half-plane, since
+  $`\beta \operatorname{Im} z \to 0` nontangentially.
 
 ## References
 
-* J. B. Garnett, *Bounded Analytic Functions*, revised 1st ed., Springer (2007), Chapter I, §§3-5.
-* L. Mauth, *On pointwise convergence of the non-linear Fourier transform*, arXiv:2210.12286
+* J. B. Garnett, _Bounded Analytic Functions_, revised 1st ed., Springer (2007), Chapter I, §§3-5.
+* L. Mauth, _On pointwise convergence of the non-linear Fourier transform_, arXiv:2210.12286
   (2022), Lemmas 4 and 7.
 -/
 
@@ -66,8 +74,9 @@ open Complex MeasureTheory Filter Metric Set Topology
 
 open scoped ENNReal NNReal Real
 
-/-- **The near part.** If `ν(B(x, r)) ≤ M |B(x, r)|` for `0 < r ≤ δ`, then the extended Poisson
-integral of the restriction of `ν` to `B(x, δ)` is at most `M` at every vertical pole `x + iy`. -/
+/-- *The near part.* If $`\nu(B(x, r)) \le M |B(x, r)|` for $`0 < r \le \delta`, then the extended
+Poisson integral of the restriction of {lean}`ν` to $`B(x, \delta)` is at most {lean}`M` at every
+vertical pole $`x + iy`. -/
 theorem upperHalfPlanePoissonLIntegral_restrict_closedBall_le {ν : Measure ℝ} {x δ : ℝ}
     {M : ℝ≥0∞} (hδ : 0 < δ)
     (hM : ∀ r ∈ Ioc 0 δ, ν (closedBall x r) ≤ M * volume (closedBall x r)) (y : ℝ) :
@@ -87,10 +96,11 @@ theorem upperHalfPlanePoissonLIntegral_restrict_closedBall_le {ν : Measure ℝ}
           rw [Real.volume_closedBall, Real.volume_ball]
           gcongr
 
-/-- **The far part.** If `|Re z - x| ≤ δ / 2`, the integral of the Poisson kernel `P(z, ·)` against
-`ν` off `B(x, δ)` is at most `Im z · K ∫ dν / (1 + s ^ 2)`, with the constant
-`K = 4 (2 + (1 + 2 x ^ 2) / δ ^ 2) / π` of
-`TauCeti.upperHalfPlanePoissonKernel_le_of_lt_abs_sub`. -/
+/-- *The far part.* If $`|\operatorname{Re} z - x| \le \delta / 2`, the integral of the Poisson
+kernel $`P(z, \cdot)` against {lean}`ν` off $`B(x, \delta)` is at most
+$`\operatorname{Im} z \cdot K \int d\nu / (1 + s^2)`, with the constant
+$`K = 4 (2 + (1 + 2 x^2) / \delta^2) / \pi` of
+{name}`TauCeti.upperHalfPlanePoissonKernel_le_of_lt_abs_sub`. -/
 theorem setLIntegral_compl_closedBall_upperHalfPlanePoissonKernel_le (ν : Measure ℝ) {z : ℂ}
     {x δ : ℝ} (hδ : 0 < δ) (hzx : |z.re - x| ≤ δ / 2) :
     ∫⁻ s in (closedBall x δ)ᶜ, ENNReal.ofReal (upperHalfPlanePoissonKernel z s) ∂ν ≤
@@ -105,9 +115,10 @@ theorem setLIntegral_compl_closedBall_upperHalfPlanePoissonKernel_le (ν : Measu
   rw [← ENNReal.ofReal_mul' (by positivity)]
   exact ENNReal.ofReal_le_ofReal (upperHalfPlanePoissonKernel_le_of_lt_abs_sub hz hδ hzx hs')
 
-/-- **Vanishing nontangential limits at points of zero density.** Let `ν` be Poisson-finite and let
-`x` be a point where `ν(B(x, r)) / |B(x, r)| → 0` as `r → 0⁺`. Then the extended Poisson integral
-`P[ν](z) → 0` as `z → x` nontangentially, through the cones `Γ^α_∞(x)` of every aperture `α`. -/
+/-- *Vanishing nontangential limits at points of zero density.* Let {lean}`ν` be Poisson-finite and
+let {lean}`x` be a point where $`\nu(B(x, r)) / |B(x, r)| \to 0` as $`r \to 0^+`. Then the extended
+Poisson integral $`P[\nu](z) \to 0` as $`z \to x` nontangentially, through the cones
+$`\Gamma^{\alpha}_{\infty}(x)` of every aperture {lean}`α`. -/
 theorem tendsto_nontangentialFilter_upperHalfPlanePoissonLIntegral_zero_of_tendsto
     {ν : Measure ℝ} (hν : IsPoissonFinite ν) {x : ℝ}
     (hx : Tendsto (fun r => ν (closedBall x r) / volume (closedBall x r)) (𝓝[>] 0) (𝓝 0))
@@ -152,10 +163,10 @@ theorem tendsto_nontangentialFilter_upperHalfPlanePoissonLIntegral_zero_of_tends
             hzfar
     _ = ε := ENNReal.add_halves ε
 
-/-- **Vanishing nontangential limits at points of zero density.** Let `x` be a point where
-`ν(B(x, r)) / |B(x, r)| → 0` as `r → 0⁺`. Then `P[ν](z) → 0` as `z → x` nontangentially, through
-the cones `Γ^α_∞(x)` of every aperture `α`. For `ν` not Poisson-finite, `P[ν]` is the junk value
-`0`. -/
+/-- *Vanishing nontangential limits at points of zero density.* Let {lean}`x` be a point where
+$`\nu(B(x, r)) / |B(x, r)| \to 0` as $`r \to 0^+`. Then $`P[\nu](z) \to 0` as $`z \to x`
+nontangentially, through the cones $`\Gamma^{\alpha}_{\infty}(x)` of every aperture {lean}`α`. For
+{lean}`ν` not Poisson-finite, $`P[\nu]` is the junk value $`0`. -/
 theorem tendsto_nontangentialFilter_upperHalfPlanePoissonIntegral_zero_of_tendsto
     {ν : Measure ℝ} {x : ℝ}
     (hx : Tendsto (fun r => ν (closedBall x r) / volume (closedBall x r)) (𝓝[>] 0) (𝓝 0))
@@ -173,9 +184,9 @@ theorem tendsto_nontangentialFilter_upperHalfPlanePoissonIntegral_zero_of_tendst
   rw [Function.comp_apply, ← ofReal_upperHalfPlanePoissonIntegral hν,
     ENNReal.toReal_ofReal (upperHalfPlanePoissonIntegral_nonneg ν hz0.le)]
 
-/-- **Singular measures have vanishing nontangential limits.** For a measure `μ` singular with
-respect to Lebesgue measure, `P[μ](z) → 0` as `z → x` nontangentially at almost every `x`, through
-the cones of every aperture. -/
+/-- *Singular measures have vanishing nontangential limits.* For a measure {lean}`μ` singular with
+respect to Lebesgue measure, $`P[\mu](z) \to 0` as $`z \to x` nontangentially at almost every $`x`,
+through the cones of every aperture. -/
 theorem ae_tendsto_nontangentialFilter_upperHalfPlanePoissonIntegral_of_mutuallySingular
     {μ : Measure ℝ} (hμ : μ ⟂ₘ volume) :
     ∀ᵐ x, ∀ α : ℝ, Tendsto (upperHalfPlanePoissonIntegral μ) (nontangentialFilter α x) (𝓝 0) := by
@@ -189,9 +200,9 @@ theorem ae_tendsto_nontangentialFilter_upperHalfPlanePoissonIntegral_of_mutually
   rw [hx0, Pi.zero_apply] at hx
   exact tendsto_nontangentialFilter_upperHalfPlanePoissonIntegral_zero_of_tendsto hx α
 
-/-- **The singular part has vanishing nontangential limits.** The Poisson integral of the singular
-part `ν_s` of a measure `ν` with respect to Lebesgue measure tends to `0` nontangentially at almost
-every `x`, through the cones of every aperture. -/
+/-- *The singular part has vanishing nontangential limits.* The Poisson integral of the singular
+part $`\nu_s` of a measure {lean}`ν` with respect to Lebesgue measure tends to $`0` nontangentially
+at almost every $`x`, through the cones of every aperture. -/
 theorem ae_tendsto_nontangentialFilter_upperHalfPlanePoissonIntegral_singularPart
     (ν : Measure ℝ) :
     ∀ᵐ x, ∀ α : ℝ, Tendsto (upperHalfPlanePoissonIntegral (ν.singularPart volume))
@@ -199,10 +210,11 @@ theorem ae_tendsto_nontangentialFilter_upperHalfPlanePoissonIntegral_singularPar
   ae_tendsto_nontangentialFilter_upperHalfPlanePoissonIntegral_of_mutuallySingular
     (ν.mutuallySingular_singularPart volume)
 
-/-- **Fatou's theorem for Poisson integrals of measures.** Let `ν` be a Poisson-finite measure on
-`ℝ`, with Lebesgue decomposition `ν = w dx + ν_s`, `w = dν / dx`. For almost every `x`,
-`P[ν](z) → w(x)` as `z → x` nontangentially; the null set does not depend on the aperture, so off
-it the limits through the cones `Γ^α_∞(x)` exist and equal `w(x)` for every `α`. -/
+/-- *Fatou's theorem for Poisson integrals of measures.* Let {lean}`ν` be a Poisson-finite measure
+on $`\mathbb{R}`, with Lebesgue decomposition $`\nu = w dx + \nu_s`, $`w = d\nu / dx`. For almost
+every $`x`, $`P[\nu](z) \to w(x)` as $`z \to x` nontangentially; the null set does not depend on the
+aperture, so off it the limits through the cones $`\Gamma^{\alpha}_{\infty}(x)` exist and equal
+$`w(x)` for every $`\alpha`. -/
 theorem ae_tendsto_nontangentialFilter_upperHalfPlanePoissonIntegral
     {ν : Measure ℝ} (hν : IsPoissonFinite ν) :
     ∀ᵐ x, ∀ α : ℝ, Tendsto (upperHalfPlanePoissonIntegral ν) (nontangentialFilter α x)
@@ -246,9 +258,10 @@ theorem ae_tendsto_nontangentialFilter_upperHalfPlanePoissonIntegral
   rw [integral_add_measure (hνs.integrable_upperHalfPlanePoissonKernel z)
     (hac.integrable_upperHalfPlanePoissonKernel z)]
 
-/-- **Fatou's theorem for `β Im + P[ν]`.** If `u = β Im + P[ν]` on the upper half-plane for a
-Poisson-finite measure `ν`, then at almost every `x`, `u(z) → dν / dx (x)` as `z → x`
-nontangentially, through the cones of every aperture. -/
+/-- *Fatou's theorem for $`\beta \operatorname{Im} + P[\nu]`.* If
+$`u = \beta \operatorname{Im} + P[\nu]` on the upper half-plane for a Poisson-finite measure
+{lean}`ν`, then at almost every $`x`, $`u(z) \to d\nu / dx (x)` as $`z \to x` nontangentially,
+through the cones of every aperture. -/
 theorem ae_tendsto_nontangentialFilter_of_eq_mul_im_add_upperHalfPlanePoissonIntegral
     {u : ℂ → ℝ} {ν : Measure ℝ} (hν : IsPoissonFinite ν) {β : ℝ}
     (h : ∀ z ∈ UpperHalfPlane.upperHalfPlaneSet,

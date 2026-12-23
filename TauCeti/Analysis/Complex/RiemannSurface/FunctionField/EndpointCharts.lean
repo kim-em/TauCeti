@@ -11,20 +11,31 @@ public import TauCeti.Geometry.Manifold.Instances.OnePoint.InvChart
 import TauCeti.Geometry.Manifold.Diffeomorph.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Meromorphic functions on the two standard charts of the Riemann sphere
 
-The Riemann sphere `OnePoint ℂ` is covered by the affine chart `ℂ` and the inverted chart
-`ℙ¹ \ {0}` (`OnePoint.complZero ℂ`), which is biholomorphic to `ℂ` via `w ↦ w⁻¹`
-(`OnePoint.invChartDiffeomorph`).
-This file equips the meromorphic function fields on both charts with the multiplicative rescaling
-automorphisms `z ↦ q z` (`rescalePlane` and `rescaleComplZero`), the rational embeddings
-(`restrictRatFuncPlane` and `restrictRatFuncComplZero`), the endpoint germ maps at `0` and `∞`
-(via `toChartGerm`), and restrictions to the punctured plane `ℂˣ`.
+The Riemann sphere {lean}`OnePoint ℂ` is covered by the affine chart $`\mathbb{C}` and the inverted
+chart $`\mathbb{P}^1 \setminus \{0\}` ({lean}`OnePoint.complZero ℂ`), which is biholomorphic to
+$`\mathbb{C}` via $`w \mapsto w^{-1}` ({name}`OnePoint.invChartDiffeomorph`). This file equips the
+meromorphic function fields on both charts with the multiplicative rescaling automorphisms
+$`z \mapsto q z`
+({forward (full := TauCeti.RiemannSurface.MeromorphicFunction.rescalePlane)}`rescalePlane` and
+{forward (full := TauCeti.RiemannSurface.MeromorphicFunction.rescaleComplZero)}`rescaleComplZero`),
+the rational embeddings
+({forward (full := TauCeti.RiemannSurface.MeromorphicFunction.restrictRatFuncPlane)}`restrictRatFuncPlane`
+and
+{forward (full := TauCeti.RiemannSurface.MeromorphicFunction.restrictRatFuncComplZero)}`restrictRatFuncComplZero`),
+the endpoint germ maps at $`0` and $`\infty` (via
+{name (full := TauCeti.RiemannSurface.MeromorphicFunction.toChartGerm)}`toChartGerm`), and
+restrictions to the punctured plane $`\mathbb{C}^x`.
 
-Two meromorphic functions on `ℂ` and `ℙ¹ \ {0}` that agree on `ℂˣ` glue to a unique rational
-function (`existsUnique_ratFunc_of_restrict_eq`).
+Two meromorphic functions on $`\mathbb{C}` and $`\mathbb{P}^1 \setminus \{0\}` that agree on
+$`\mathbb{C}^x` glue to a unique rational function
+({forward (full := TauCeti.RiemannSurface.MeromorphicFunction.existsUnique_ratFunc_of_restrict_eq)}`existsUnique_ratFunc_of_restrict_eq`).
 -/
 
 public noncomputable section
@@ -34,9 +45,10 @@ open scoped ContDiff Manifold
 
 namespace TauCeti.RiemannSurface.MeromorphicFunction
 
-/-! ### Rescaling, rational functions, and germs on `ℂ` -/
+/-! ## Rescaling, rational functions, and germs on $`\mathbb{C}` -/
 
-/-- Pullback along multiplication by `q` on `ℂ`, as an automorphism of `MeromorphicFunction ℂ`. -/
+/-- Pullback along multiplication by $`q` on $`\mathbb{C}`, as an automorphism of
+{lean}`MeromorphicFunction ℂ`. -/
 def rescalePlane : ℂˣ →* (MeromorphicFunction ℂ ≃ₐ[ℂ] MeromorphicFunction ℂ) where
   toFun q := comapAlgEquiv (Diffeomorph.smul 𝓘(ℂ) 𝓘(ℂ) (⊤ : ℕ∞) q)
   map_one' := AlgEquiv.ext fun f ↦ ext fun z ↦ by simp [AlgEquiv.one_apply]
@@ -47,17 +59,18 @@ def rescalePlane : ℂˣ →* (MeromorphicFunction ℂ ≃ₐ[ℂ] MeromorphicFu
 theorem rescalePlane_apply (q : ℂˣ) (f : MeromorphicFunction ℂ) (z : ℂ) :
     rescalePlane q f z = f (q * z) := by simp [rescalePlane, Units.smul_def, smul_eq_mul]
 
-/-- The inverse of rescaling on `ℂ` by `q` is rescaling by `q⁻¹`. -/
+/-- The inverse of rescaling on $`\mathbb{C}` by {lean}`q` is rescaling by $`q^{-1}`. -/
 theorem rescalePlane_symm (q : ℂˣ) : (rescalePlane q).symm = rescalePlane q⁻¹ := by
   rw [← AlgEquiv.aut_inv, ← map_inv]
 
-/-- Evaluating the inverse rescaling on `ℂ` at `z` evaluates at `q⁻¹ * z`. -/
+/-- Evaluating the inverse rescaling on $`\mathbb{C}` at {lean}`z` evaluates at $`q^{-1} \cdot z`.
+-/
 @[simp]
 theorem rescalePlane_symm_apply (q : ℂˣ) (f : MeromorphicFunction ℂ) (z : ℂ) :
     (rescalePlane q).symm f z = f ((q : ℂ)⁻¹ * z) := by
   rw [rescalePlane_symm, rescalePlane_apply, Units.val_inv_eq_inv_val]
 
-/-- Restriction of a rational function on `OnePoint ℂ` to the affine chart `ℂ`. -/
+/-- Restriction of a rational function on {lean}`OnePoint ℂ` to the affine chart $`\mathbb{C}`. -/
 def restrictRatFuncPlane : RatFunc ℂ →ₐ[ℂ] MeromorphicFunction ℂ :=
   (comap (fun z : ℂ ↦ (z : OnePoint ℂ))
     ((OnePoint.contMDiff_coe (𝕜 := ℂ)).mdifferentiable (by simp))
@@ -68,7 +81,8 @@ def restrictRatFuncPlane : RatFunc ℂ →ₐ[ℂ] MeromorphicFunction ℂ :=
 theorem restrictRatFuncPlane_apply (r : RatFunc ℂ) (z : ℂ) :
     restrictRatFuncPlane r z = ratFuncEquiv r z := by simp [restrictRatFuncPlane]
 
-/-- Restriction of a meromorphic function on `ℂ` to the punctured plane `ℂˣ`. -/
+/-- Restriction of a meromorphic function on $`\mathbb{C}` to the punctured plane $`\mathbb{C}^x`.
+-/
 def restrictPlaneToUnits : MeromorphicFunction ℂ →ₐ[ℂ] MeromorphicFunction ℂˣ :=
   comap (Units.val : ℂˣ → ℂ)
     ((Units.contMDiff_val (n := (⊤ : ℕ∞))).mdifferentiable (by simp))
@@ -109,7 +123,8 @@ theorem germAtZero_apply (f : MeromorphicFunction ℂ) :
   rw [meromorphicGerms.mk_eq_mk_iff]
   exact .of_forall fun z ↦ by simp [chartAt_self_eq]
 
-/-- The germ at `0` of `ofMeromorphic` on `ℂ` is the germ of the defining function. -/
+/-- The germ at $`0` of {name}`ofMeromorphic` on $`\mathbb{C}` is the germ of the defining function.
+-/
 theorem germAtZero_ofMeromorphic (h : ℂ → ℂ) (hh : ∀ z, _root_.MeromorphicAt h z) :
     germAtZero (ofMeromorphic fun z ↦ meromorphicAt_iff_meromorphicAt.2 (hh z)) =
       meromorphicGerms.mk h (hh 0) := by
@@ -135,17 +150,17 @@ theorem germAtZero_restrictRatFuncPlane (r : RatFunc ℂ) :
   rw [← hr, cast_toChartGerm, germAtZero_apply, meromorphicGerms.mk_eq_mk_iff]
   exact .of_forall fun z ↦ by simp [finitePart_def, OnePoint.chartAt_coe]
 
-/-- Restricting a rational function to `ℂ` and taking its germ at `0` agrees with
-`meromorphicGerms.ofRatFunc 0`. -/
+/-- Restricting a rational function to $`\mathbb{C}` and taking its germ at $`0` agrees with
+{lean}`meromorphicGerms.ofRatFunc (0 : ℂ)`. -/
 @[simp]
 theorem germAtZero_comp_restrictRatFuncPlane :
     germAtZero.comp restrictRatFuncPlane = meromorphicGerms.ofRatFunc 0 :=
   AlgHom.ext germAtZero_restrictRatFuncPlane
 
-/-! ### Rescaling, rational functions, and germs on `ℙ¹ \ {0}` -/
+/-! ### Rescaling, rational functions, and germs on $`\mathbb{P}^1 \setminus \{0\}` -/
 
-/-- Identification of meromorphic functions on `OnePoint.complZero ℂ` with meromorphic functions
-on `ℂ` via the inverted chart. -/
+/-- Identification of meromorphic functions on {lean}`OnePoint.complZero ℂ` with meromorphic
+functions on $`\mathbb{C}` via the inverted chart. -/
 def complZeroEquivPlane : MeromorphicFunction (complZero ℂ) ≃ₐ[ℂ] MeromorphicFunction ℂ :=
   comapAlgEquiv (invChartDiffeomorph (⊤ : ℕ∞)).symm
 
@@ -178,8 +193,8 @@ theorem germAtInfty_eq (f : MeromorphicFunction (complZero ℂ)) :
     nhdsWithin_le_nhds] with w hw
   simp [Function.comp_apply, hw, complZeroEquivPlane]
 
-/-- Pullback along `z ↦ q z` on `OnePoint.complZero ℂ`, acting as `w ↦ q⁻¹ w` in the
-inverted chart. -/
+/-- Pullback along $`z \mapsto q z` on {lean}`OnePoint.complZero ℂ`, acting as $`w \mapsto q^{-1} w`
+in the inverted chart. -/
 def rescaleComplZero :
     ℂˣ →* (MeromorphicFunction (complZero ℂ) ≃ₐ[ℂ] MeromorphicFunction (complZero ℂ)) :=
   (AlgEquiv.autCongr complZeroEquivPlane.symm).toMonoidHom.comp (rescalePlane.comp invMonoidHom)
@@ -199,25 +214,26 @@ theorem rescaleComplZero_apply_unitsToComplZero (q : ℂˣ) (f : MeromorphicFunc
   rw [← heval, complZeroEquivPlane_rescaleComplZero, rescalePlane_apply, ← heval f]
   simp [mul_comm]
 
-/-- Rescaling on `OnePoint.complZero ℂ` fixes the value at infinity. -/
+/-- Rescaling on {lean}`OnePoint.complZero ℂ` fixes the value at infinity. -/
 @[simp]
 theorem rescaleComplZero_apply_inftyComplZero (q : ℂˣ) (f : MeromorphicFunction (complZero ℂ)) :
     rescaleComplZero q f inftyComplZero = f inftyComplZero := by
   simp [rescaleComplZero]
 
-/-- The inverse of rescaling on `OnePoint.complZero ℂ` by `q` is rescaling by `q⁻¹`. -/
+/-- The inverse of rescaling on {lean}`OnePoint.complZero ℂ` by {lean}`q` is rescaling by $`q^{-1}`.
+-/
 theorem rescaleComplZero_symm (q : ℂˣ) :
     (rescaleComplZero q).symm = rescaleComplZero q⁻¹ := by rw [← AlgEquiv.aut_inv, ← map_inv]
 
-/-- Evaluating the inverse rescaling on `OnePoint.complZero ℂ` at a finite nonzero point `z`
-evaluates at `q⁻¹ * z`. -/
+/-- Evaluating the inverse rescaling on {lean}`OnePoint.complZero ℂ` at a finite nonzero point
+{lean}`z` evaluates at $`q^{-1} \cdot z`. -/
 @[simp]
 theorem rescaleComplZero_symm_apply_unitsToComplZero (q : ℂˣ)
     (f : MeromorphicFunction (complZero ℂ)) (z : ℂˣ) :
     (rescaleComplZero q).symm f (unitsToComplZero z) = f (unitsToComplZero (q⁻¹ * z)) := by
   rw [rescaleComplZero_symm, rescaleComplZero_apply_unitsToComplZero]
 
-/-- The inverse rescaling on `OnePoint.complZero ℂ` fixes the value at infinity. -/
+/-- The inverse rescaling on {lean}`OnePoint.complZero ℂ` fixes the value at infinity. -/
 @[simp]
 theorem rescaleComplZero_symm_apply_inftyComplZero (q : ℂˣ)
     (f : MeromorphicFunction (complZero ℂ)) :
@@ -237,7 +253,7 @@ theorem germAtZero_complZeroEquivPlane_rescaleComplZero_inv (q : ℂˣ)
       meromorphicGerms.rescale q (germAtInfty f) := by
   rw [← germAtInfty_eq, germAtInfty_rescaleComplZero, inv_inv]
 
-/-- Restriction of a rational function on `OnePoint ℂ` to `OnePoint.complZero ℂ`. -/
+/-- Restriction of a rational function on {lean}`OnePoint ℂ` to {lean}`OnePoint.complZero ℂ`. -/
 def restrictRatFuncComplZero : RatFunc ℂ →ₐ[ℂ] MeromorphicFunction (complZero ℂ) :=
   (comap (Subtype.val : complZero ℂ → OnePoint ℂ)
     ((contMDiff_subtypeVal (n := (⊤ : ℕ∞))).mdifferentiable (by simp))
@@ -248,7 +264,8 @@ def restrictRatFuncComplZero : RatFunc ℂ →ₐ[ℂ] MeromorphicFunction (comp
 theorem restrictRatFuncComplZero_apply (r : RatFunc ℂ) (x : complZero ℂ) :
     restrictRatFuncComplZero r x = ratFuncEquiv r x.val := by simp [restrictRatFuncComplZero]
 
-/-- Restriction of a meromorphic function on `OnePoint.complZero ℂ` to the punctured plane `ℂˣ`. -/
+/-- Restriction of a meromorphic function on {lean}`OnePoint.complZero ℂ` to the punctured plane
+$`\mathbb{C}^x`. -/
 def restrictComplZeroToUnits : MeromorphicFunction (complZero ℂ) →ₐ[ℂ] MeromorphicFunction ℂˣ :=
   comapInv.toAlgHom.comp (restrictPlaneToUnits.comp complZeroEquivPlane.toAlgHom)
 
@@ -285,14 +302,14 @@ theorem germAtInfty_restrictRatFuncComplZero (r : RatFunc ℂ) :
     nhdsWithin_le_nhds] with w hw
   simp [finitePart_def, Function.comp_apply, hw, OnePoint.chartAt_infty]
 
-/-- Restricting a rational function to `ℙ¹ \ {0}` and taking its germ at `∞` agrees with
-`meromorphicGerms.ofRatFuncAtInfty`. -/
+/-- Restricting a rational function to $`\mathbb{P}^1 \setminus \{0\}` and taking its germ at
+$`\infty` agrees with {name}`meromorphicGerms.ofRatFuncAtInfty`. -/
 @[simp]
 theorem germAtInfty_comp_restrictRatFuncComplZero :
     germAtInfty.comp restrictRatFuncComplZero = meromorphicGerms.ofRatFuncAtInfty :=
   AlgHom.ext germAtInfty_restrictRatFuncComplZero
 
-/-! ### Gluing over `ℂˣ` into `RatFunc ℂ` -/
+/-! ### Gluing over $`\mathbb{C}^x` into {lean}`RatFunc ℂ` -/
 
 private theorem gluePlaneComplZero_compl
     {f₀ : MeromorphicFunction ℂ} {fInfty : MeromorphicFunction (complZero ℂ)}
@@ -330,8 +347,9 @@ private theorem mdifferentiable_gluePlaneComplZero
     simpa [g] using (hd.mdifferentiableAt_comp_iff (g := g) one_ne_zero).mp
       (heq.symm ▸ f₀.mdifferentiable z)
 
-/-- Two meromorphic functions on `ℂ` and `ℙ¹ \ {0}` whose restrictions to `ℂˣ` coincide glue
-to a unique rational function on the Riemann sphere. -/
+/-- Two meromorphic functions on $`\mathbb{C}` and $`\mathbb{P}^1 \setminus \{0\}` whose
+restrictions to $`\mathbb{C}^x` coincide glue to a unique rational function on the Riemann sphere.
+-/
 theorem existsUnique_ratFunc_of_restrict_eq
     {f₀ : MeromorphicFunction ℂ} {fInfty : MeromorphicFunction (complZero ℂ)}
     (h : restrictPlaneToUnits f₀ = restrictComplZeroToUnits fInfty) :

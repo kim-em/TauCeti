@@ -8,22 +8,26 @@ module
 public import TauCeti.Analysis.Complex.RiemannSurface.Differential.Germ
 public import TauCeti.Analysis.Complex.RiemannSurface.Differential.Twist
 public import TauCeti.Analysis.Complex.RiemannSurface.FunctionField.Germ
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Multiplication of sections of `Ω_D` by meromorphic functions
+# Multiplication of sections of $`\Omega_D` by meromorphic functions
 
-Let `X` be a connected Riemann surface and `f` a meromorphic function on `X` with `ord f ≥ D - E`
-for divisors `D` and `E`. Multiplying a global section `s` of `Ω_D` by `f` and normalizing gives
-a global section of `Ω_E` (`TauCeti.RiemannSurface.differentialSections.meromorphicMul`). Off a
-closed discrete set it is the `1`-form `f s`
-(`TauCeti.RiemannSurface.differentialSections.toOneForm_meromorphicMul_eventuallyEq`), and its
-coordinate germs are the products of those of `f` and `s`
-(`TauCeti.RiemannSurface.differentialSections.toChartGerm_meromorphicMul`).
+Let $`X` be a connected Riemann surface and $`f` a meromorphic function on $`X` with
+$`\operatorname{ord} f \ge D - E` for divisors $`D` and $`E`. Multiplying a global section $`s` of
+$`\Omega_D` by $`f` and normalizing gives a global section of $`\Omega_E`
+({forward}`TauCeti.RiemannSurface.differentialSections.meromorphicMul`). Off a closed discrete set
+it is the $`1`-form $`f s`
+({forward}`TauCeti.RiemannSurface.differentialSections.toOneForm_meromorphicMul_eventuallyEq`), and
+its coordinate germs are the products of those of $`f` and $`s`
+({forward}`TauCeti.RiemannSurface.differentialSections.toChartGerm_meromorphicMul`).
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
-  §§16-17 (the sheaves `Ω_D`).
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
+  §§16-17 (the sheaves $`\Omega_D`).
 -/
 
 public noncomputable section
@@ -41,14 +45,14 @@ variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(
 namespace differentialSections
 
 omit [ConnectedSpace X] in
-/-- The product of a meromorphic function with a global section of `Ω_D` is meromorphic. -/
+/-- The product of a meromorphic function with a global section of $`\Omega_D` is meromorphic. -/
 theorem meromorphicAt_finitePart_smul_toOneForm (f : MeromorphicFunction X)
     (s : differentialSections D ⊤) (x : X) : (f.finitePart • toOneForm D s).MeromorphicAt x :=
   OneForm.MeromorphicAt.smul (f.meromorphicAt_finitePart x)
     (isDifferentialSectionAt_toOneForm s x).meromorphicAt
 
-/-- If `ord f ≥ D - E`, the product of `f` with a global section of `Ω_D` has order at least
-`-E`. -/
+/-- If $`\operatorname{ord} f \ge D - E`, the product of {lean}`f` with a global section of
+$`\Omega_D` has order at least $`-E`. -/
 theorem neg_le_order_finitePart_smul_toOneForm {f : MeromorphicFunction X}
     (hf : ∀ x, ((D x - E x : ℤ) : WithTop ℤ) ≤ MeromorphicFunction.order x f)
     (s : differentialSections D ⊤) (x : X) :
@@ -60,8 +64,10 @@ theorem neg_le_order_finitePart_smul_toOneForm {f : MeromorphicFunction X}
         ring
     _ ≤ _ := add_le_add (hf x) (isDifferentialSectionAt_toOneForm s x).neg_le_order
 
-/-- **Multiplication of global sections of `Ω_D` by a meromorphic function** `f` with
-`ord f ≥ D - E`, landing in `Ω_E`: the normalization of the `1`-form `f s`. -/
+/-- *Multiplication of global sections of $`\Omega_D` by a meromorphic function* {lean}`f` with
+$`\operatorname{ord} f \ge D - E`, landing in $`\Omega_E`: the normalization of the $`1`-form
+$`f s`.
+-/
 def meromorphicMul (f : MeromorphicFunction X)
     (hf : ∀ x, ((D x - E x : ℤ) : WithTop ℤ) ≤ MeromorphicFunction.order x f) :
     differentialSections D ⊤ →ₗ[ℂ] differentialSections E ⊤ where
@@ -82,14 +88,15 @@ def meromorphicMul (f : MeromorphicFunction X)
     rw [h₁, map_smul, map_smul, RingHom.id_apply, Pi.smul_apply c, h₂]
     exact smul_comm (f.finitePart y) c (toOneForm D s y)
 
-/-- Off a closed discrete set, `meromorphicMul f hf s` is the `1`-form `f s`. -/
+/-- Off a closed discrete set, {lean}`meromorphicMul f hf s` is the $`1`-form $`f s`. -/
 theorem toOneForm_meromorphicMul_eventuallyEq (f : MeromorphicFunction X)
     (hf : ∀ x, ((D x - E x : ℤ) : WithTop ℤ) ≤ MeromorphicFunction.order x f)
     (s : differentialSections D ⊤) (x : X) :
     ∀ᶠ y in 𝓝[≠] x, toOneForm E (meromorphicMul f hf s) y = (f.finitePart • toOneForm D s) y :=
   toOneForm_normalize_eventuallyEq _ _ x
 
-/-- The coordinate germ of `f s` is the product of the coordinate germs of `f` and `s`. -/
+/-- The coordinate germ of $`f s` is the product of the coordinate germs of {lean}`f` and {lean}`s`.
+-/
 @[simp]
 theorem toChartGerm_meromorphicMul (f : MeromorphicFunction X)
     (hf : ∀ x, ((D x - E x : ℤ) : WithTop ℤ) ≤ MeromorphicFunction.order x f)

@@ -13,56 +13,60 @@ public import Mathlib.Analysis.Complex.UpperHalfPlane.Manifold
 public import TauCeti.Analysis.Complex.UnitDisc.PuncturedManifold
 public import Mathlib.Topology.Maps.Strict.Basic
 import TauCeti.Topology.LimUnder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local coordinate at a cusp
 
-For a positive width `w`, the usual local coordinate
-`z ↦ exp (2 π i z / w)` maps the upper half-plane onto the punctured unit disc. Its fibres
-are exactly the orbits of the translation subgroup `w ℤ`. Consequently it identifies the orbit
-quotient of the upper half-plane by these translations with the punctured unit disc.
+For a positive width $`w`, the usual local coordinate $`z \mapsto \exp(2 \pi i z / w)` maps the
+upper half-plane onto the punctured unit disc. Its fibres are exactly the orbits of the translation
+subgroup $`w \mathbb{Z}`. Consequently it identifies the orbit quotient of the upper half-plane by
+these translations with the punctured unit disc.
 
 A periodic function need only be holomorphic above some height for boundedness to make its
 q-extension analytic at zero. This permits applying the same coordinate to functions with
 interior poles. Likewise periodicity is only needed above that height, which permits applying it
 to functions defined only on a horodisc, such as local sections near a cusp.
 
-The construction reuses Mathlib's `Function.Periodic.qParam`; in particular, the normalization
-of `2 π i / w` agrees with the local parameter used for modular-form q-expansions. The analytic
-extension criterion uses `Function.Periodic.differentiableAt_cuspFunction_zero` and Mathlib's
+The construction reuses Mathlib's {name}`Function.Periodic.qParam`; in particular, the normalization
+of $`2 \pi i / w` agrees with the local parameter used for modular-form q-expansions. The analytic
+extension criterion uses {name}`Function.Periodic.differentiableAt_cuspFunction_zero` and Mathlib's
 removable singularity theorem.
 
 ## Main declarations
 
-* `TauCeti.UpperHalfPlane.qParamPuncturedUnitDisc`: the width-`w` q-parameter with its range
-  bundled.
-* `TauCeti.UpperHalfPlane.invQParamUpperHalfPlane`: a chosen logarithmic lift/right inverse,
-  valued in the upper half-plane.
-* `TauCeti.UpperHalfPlane.hasStrictDerivAt_invQParam`: strict derivative of the logarithmic
+* {forward}`TauCeti.UpperHalfPlane.qParamPuncturedUnitDisc`: the width-$`w` q-parameter with its
+  range bundled.
+* {forward}`TauCeti.UpperHalfPlane.invQParamUpperHalfPlane`: a chosen logarithmic lift/right
+  inverse, valued in the upper half-plane.
+* {forward}`TauCeti.UpperHalfPlane.hasStrictDerivAt_invQParam`: strict derivative of the logarithmic
   coordinate on the slit plane.
-* `TauCeti.UpperHalfPlane.map_invQParam_nhds`: nonzero-width logarithmic coordinates map
+* {forward}`TauCeti.UpperHalfPlane.map_invQParam_nhds`: nonzero-width logarithmic coordinates map
   slit-plane neighborhoods onto neighborhoods.
-* `TauCeti.UpperHalfPlane.exists_qParam_eq_iff`: the q-parameter takes exactly the values in the
-  punctured unit disc on the upper half-plane.
-* `TauCeti.UpperHalfPlane.qParamPuncturedUnitDisc_eq_iff`: two lifts have the same q-parameter
-  exactly when they differ by an integral multiple of the width.
-* `TauCeti.UpperHalfPlane.cuspTranslationQuotientHomeomorph`: the resulting homeomorphism from
-  the translation-orbit quotient to the punctured unit disc.
-* `TauCeti.UpperHalfPlane.analyticAt_cuspFunction_zero_of_eventually_mdifferentiableAt`: bounded
-  functions holomorphic sufficiently high have a removable q-singularity.
-* `TauCeti.UpperHalfPlane.cuspFunction_qParam_of_lt_im`,
-  `TauCeti.UpperHalfPlane.eqOn_cuspFunction_of_lt_im` and
-  `TauCeti.UpperHalfPlane.differentiableOn_cuspFunction_of_lt_im`: a function periodic only above
-  a height `A ≥ 0`, as on a horodisc, has a q-extension which recovers it there and depends only
-  on its values there; if it is moreover holomorphic above that height and bounded at `i∞`, the
-  q-extension is holomorphic on the disc of radius `exp (-2 * π * A / w)`, including at `q = 0`.
-* `TauCeti.UpperHalfPlane.differentiableAt_cuspFunction_qParam_of_lt_im`: the pointwise form
-  away from `q = 0`, at a point above the height at which the function is holomorphic.
+* {forward}`TauCeti.UpperHalfPlane.exists_qParam_eq_iff`: the q-parameter takes exactly the values
+  in the punctured unit disc on the upper half-plane.
+* {forward}`TauCeti.UpperHalfPlane.qParamPuncturedUnitDisc_eq_iff`: two lifts have the same
+  q-parameter exactly when they differ by an integral multiple of the width.
+* {forward}`TauCeti.UpperHalfPlane.cuspTranslationQuotientHomeomorph`: the resulting homeomorphism
+  from the translation-orbit quotient to the punctured unit disc.
+* {forward}`TauCeti.UpperHalfPlane.analyticAt_cuspFunction_zero_of_eventually_mdifferentiableAt`:
+  bounded functions holomorphic sufficiently high have a removable q-singularity.
+* {forward}`TauCeti.UpperHalfPlane.cuspFunction_qParam_of_lt_im`,
+  {forward}`TauCeti.UpperHalfPlane.eqOn_cuspFunction_of_lt_im` and
+  {forward}`TauCeti.UpperHalfPlane.differentiableOn_cuspFunction_of_lt_im`: a function periodic only
+  above a height $`A \ge 0`, as on a horodisc, has a q-extension which recovers it there and depends
+  only on its values there; if it is moreover holomorphic above that height and bounded at
+  $`i\infty`, the q-extension is holomorphic on the disc of radius
+  $`\exp (-2 \cdot \pi \cdot A / w)`, including at $`q = 0`.
+* {forward}`TauCeti.UpperHalfPlane.differentiableAt_cuspFunction_qParam_of_lt_im`: the pointwise
+  form away from $`q = 0`, at a point above the height at which the function is holomorphic.
 
 ## References
 
-* Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, §2.4.
-* Otto Forster, *Lectures on Riemann Surfaces*, §19.
+* Fred Diamond and Jerry Shurman, _A First Course in Modular Forms_, §2.4.
+* Otto Forster, _Lectures on Riemann Surfaces_, §19.
 -/
 
 public noncomputable section
@@ -92,7 +96,7 @@ theorem analyticAt_cuspFunction_zero_of_eventually_mdifferentiableAt {f : ℍ �
     (Function.Periodic.differentiableAt_cuspFunction_zero hw hper hdiff
       (hbounded.comp_tendsto tendsto_comap_im_ofComplex)).continuousAt
 
-/-- A function periodic above a height `A` is recovered from its q-extension at every point
+/-- A function periodic above a height {lean}`A` is recovered from its q-extension at every point
 above that height. -/
 theorem cuspFunction_qParam_of_lt_im {f : ℍ → ℂ} {w A : ℝ} (hw : 0 < w)
     (hper : ∀ z : ℍ, A < z.im → f (w +ᵥ z) = f z) {z : ℍ} (hz : A < z.im) :
@@ -123,8 +127,8 @@ theorem cuspFunction_qParam_of_lt_im {f : ℍ → ℂ} {w A : ℝ} (hw : 0 < w)
   ext
   simp [add_comm]
 
-/-- Two functions which agree above a height `A` have q-extensions which agree on the disc of
-the corresponding radius `exp (-2 * π * A / w)`, including at `q = 0`. -/
+/-- Two functions which agree above a height {lean}`A` have q-extensions which agree on the disc of
+the corresponding radius {lean}`exp (-2 * π * A / w)`, including at $`q = 0`. -/
 theorem eqOn_cuspFunction_of_lt_im {f g : ℍ → ℂ} {w A : ℝ} (hw : 0 < w)
     (hfg : ∀ z : ℍ, A < z.im → f z = g z) :
     Set.EqOn (Function.Periodic.cuspFunction w (f ∘ ofComplex))
@@ -158,8 +162,8 @@ theorem eqOn_cuspFunction_of_lt_im {f g : ℍ → ℂ} {w A : ℝ} (hw : 0 < w)
     Function.Periodic.cuspFunction_zero_eq_limUnder_nhds_ne]
   exact Filter.limUnder_congr heq
 
-/-- **The q-extension of a function periodic above a height is holomorphic at the q-parameter of
-every point above that height at which the function is holomorphic.** -/
+/-- *The q-extension of a function periodic above a height is holomorphic at the q-parameter of
+every point above that height at which the function is holomorphic.* -/
 theorem differentiableAt_cuspFunction_qParam_of_lt_im {f : ℍ → ℂ} {w A : ℝ} (hw : 0 < w)
     (hper : ∀ z : ℍ, A < z.im → f (w +ᵥ z) = f z) {z : ℍ} (hz : A < z.im)
     (hf : MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) f z) :
@@ -181,9 +185,10 @@ theorem differentiableAt_cuspFunction_qParam_of_lt_im {f : ℍ → ℂ} {w A : �
     ((eqOn_cuspFunction_of_lt_im hw hfg).eventuallyEq_of_mem (Metric.isOpen_ball.mem_nhds hq))
   simpa using _root_.UpperHalfPlane.mdifferentiableAt_iff.mp hgz
 
-/-- **The q-extension of a function periodic and holomorphic above a height.** If `f` is periodic
-of period `w > 0` and holomorphic above a height `A ≥ 0`, and bounded at `i∞`, then its q-extension
-is holomorphic on the disc of radius `exp (-2 * π * A / w)`, including at `q = 0`. -/
+/-- *The q-extension of a function periodic and holomorphic above a height.* If {lean}`f` is
+periodic of period $`w > 0` and holomorphic above a height $`A \ge 0`, and bounded at $`i\infty`,
+then its q-extension is holomorphic on the disc of radius {lean}`exp (-2 * π * A / w)`, including at
+$`q = 0`. -/
 theorem differentiableOn_cuspFunction_of_lt_im {f : ℍ → ℂ} {w A : ℝ} (hw : 0 < w) (hA : 0 ≤ A)
     (hper : ∀ z : ℍ, A < z.im → f (w +ᵥ z) = f z)
     (hhol : ∀ z : ℍ, A < z.im → MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) f z)
@@ -257,7 +262,8 @@ theorem qParamPuncturedUnitDisc_invQParamUpperHalfPlane (w : ℝ) (hw : 0 < w)
   exact Function.Periodic.qParam_right_inv hw.ne' fun h ↦
     q.property (Complex.UnitDisc.coe_injective h)
 
-/-- The strict derivative of the logarithmic cusp coordinate `invQParam w` on the slit plane. -/
+/-- The strict derivative of the logarithmic cusp coordinate $`\operatorname{invQParam}(w)` on the
+slit plane. -/
 theorem hasStrictDerivAt_invQParam (w : ℝ) {q : ℂ} (hq : q ∈ Complex.slitPlane) :
     HasStrictDerivAt (Function.Periodic.invQParam w)
       ((w : ℂ) / (2 * Real.pi * Complex.I) * q⁻¹) q := by
@@ -288,9 +294,10 @@ theorem qParamPuncturedUnitDisc_surjective (w : ℝ) (hw : 0 < w) :
     Function.Surjective (qParamPuncturedUnitDisc w hw) := fun q ↦
   ⟨invQParamUpperHalfPlane w hw q, qParamPuncturedUnitDisc_invQParamUpperHalfPlane w hw q⟩
 
-/-- The width-`w` q-parameter takes the value `q` on the upper half-plane exactly when `q` lies in
-the punctured unit disc: the unbundled form of `qParamPuncturedUnitDisc_surjective`. For `w = 1`
-this says `q = e^{2π i τ}` for some `τ ∈ ℍ` exactly when `q ≠ 0` and `‖q‖ < 1`. -/
+/-- The width-{lean}`w` q-parameter takes the value {lean}`q` on the upper half-plane exactly when
+{lean}`q` lies in the punctured unit disc: the unbundled form of
+{name}`qParamPuncturedUnitDisc_surjective`. For $`w = 1` this says $`q = e^{2\pi i \tau}` for some
+$`\tau \in \mathbb{H}` exactly when $`q \ne 0` and $`\|q\| < 1`. -/
 @[simp]
 theorem exists_qParam_eq_iff {w : ℝ} (hw : 0 < w) {q : ℂ} :
     (∃ τ : ℍ, 𝔢 w τ = q) ↔ q ≠ 0 ∧ ‖q‖ < 1 := by
@@ -340,14 +347,14 @@ theorem image_qParamPuncturedUnitDisc_setOf_lt_im (w : ℝ) (hw : 0 < w) (A : �
     obtain ⟨z, rfl⟩ := qParamPuncturedUnitDisc_surjective w hw q
     exact ⟨z, (norm_qParamPuncturedUnitDisc_lt_iff w hw A z).mp hq, rfl⟩
 
-/-- The q-parameter of positive width, as a function on `ℍ`, tends to zero through nonzero
+/-- The q-parameter of positive width, as a function on $`\mathbb{H}`, tends to zero through nonzero
 values as the height tends to infinity. -/
 theorem tendsto_qParam_atImInfty {w : ℝ} (hw : 0 < w) :
     Tendsto (fun z : ℍ ↦ 𝔢 w z) atImInfty (𝓝[≠] 0) :=
   (Function.Periodic.qParam_tendsto hw).comp tendsto_coe_atImInfty
 
-/-- The q-parameter of positive width, as a function on `ℍ`, maps the filter at `i∞` onto the
-punctured neighbourhood of zero. -/
+/-- The q-parameter of positive width, as a function on $`\mathbb{H}`, maps the filter at $`i\infty`
+onto the punctured neighbourhood of zero. -/
 theorem map_qParam_atImInfty {w : ℝ} (hw : 0 < w) :
     Filter.map (fun z : ℍ ↦ 𝔢 w z) atImInfty = 𝓝[≠] 0 := by
   refine le_antisymm (tendsto_qParam_atImInfty hw) fun s hs ↦ ?_
@@ -365,9 +372,9 @@ theorem tendsto_qParamPuncturedUnitDisc (w : ℝ) (hw : 0 < w) :
       atImInfty (𝓝[≠] 0) := by
   simpa only [coe_qParamPuncturedUnitDisc] using tendsto_qParam_atImInfty hw
 
-/-- Multiplying by the `k`th integer power of the q-parameter is bounded at `i∞` exactly when
-the original function satisfies the opposing exponential bound. For positive width,
-nonnegative `k` controls growth, while negative `k` controls decay. -/
+/-- Multiplying by the {lean}`k`th integer power of the q-parameter is bounded at $`i\infty` exactly
+when the original function satisfies the opposing exponential bound. For positive width, nonnegative
+{lean}`k` controls growth, while negative {lean}`k` controls decay. -/
 theorem isBoundedAtImInfty_qParam_zpow_mul_iff (w : ℝ) (k : ℤ) {f : ℍ → ℂ} :
     (IsBoundedAtImInfty fun z ↦ Function.Periodic.qParam w z ^ k * f z) ↔
       f =O[atImInfty] fun z ↦ Real.exp (2 * Real.pi * (k : ℝ) * z.im / w) := by
@@ -383,7 +390,7 @@ theorem isBoundedAtImInfty_qParam_zpow_mul_iff (w : ℝ) (k : ℤ) {f : ℍ → 
     Pi.one_apply, norm_one, mul_one, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _),
     ← div_eq_inv_mul, div_le_iff₀ (Real.exp_pos _)]
 
-/-- Two points of the upper half-plane have the same width-`w` q-parameter exactly when one is
+/-- Two points of the upper half-plane have the same width-{lean}`w` q-parameter exactly when one is
 an integral-width translate of the other. -/
 theorem qParamPuncturedUnitDisc_eq_iff (w : ℝ) (hw : 0 < w) (z z' : ℍ) :
     qParamPuncturedUnitDisc w hw z = qParamPuncturedUnitDisc w hw z' ↔

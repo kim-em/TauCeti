@@ -10,12 +10,14 @@ public import TauCeti.Geometry.Manifold.Instances.Sigma
 import TauCeti.Analysis.Complex.RiemannSurface.Differential.Residue.Duality
 import TauCeti.Analysis.Complex.RiemannSurface.Divisor.Cohomology.DisjointUnion
 
+set_option doc.verso true
+
 /-!
 # High twists of a divisor sheaf on a disjoint union
 
 On a disjoint union of compact connected Riemann surfaces, the first Čech cohomology of
-`𝒪(A + nD)` vanishes for all sufficiently large `n` if `D` has positive degree on every
-summand. This follows from the degree bound on each summand. The support of `D` already
+$`\mathcal{O}(A + nD)` vanishes for all sufficiently large $`n` if $`D` has positive degree on every
+summand. This follows from the degree bound on each summand. The support of $`D` already
 forces the index type to be finite, so one threshold works for all the summands.
 -/
 
@@ -32,7 +34,7 @@ variable {ι : Type} {X : ι → Type} [∀ i, TopologicalSpace (X i)] [∀ i, C
 variable [∀ i, IsManifold 𝓘(ℂ) 1 (X i)] [∀ i, CompactSpace (X i)]
   [∀ i, T2Space (X i)] [∀ i, PreconnectedSpace (X i)]
 
-/-- Vanishing of first cohomology for a divisor of degree greater than `2g - 2`
+/-- Vanishing of first cohomology for a divisor of degree greater than $`2g - 2`
 on every summand, with the genus computed on that summand. -/
 theorem subsingleton_divisorCechCohomology_one_sigma_of_degree_gt
     {A : WeilDivisor (Σ i, X i)}

@@ -8,82 +8,101 @@ module
 public import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.ConjJ.Basic
 import TauCeti.Algebra.Field.LinearFractional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Möbius-action conjugation at a positive determinant
 
-Mathlib's `UpperHalfPlane.σ` sends a matrix `g : GL(2, ℝ)` to the automorphism of `ℂ` which is
-the identity when `det g` is positive and complex conjugation otherwise. It is the twist that
-makes the Möbius action of a negative-determinant matrix antiholomorphic, and it is carried
-through the weight-`k` slash action of a general real matrix.
+Mathlib's {name}`UpperHalfPlane.σ` sends a matrix $`g : \operatorname{GL}(2, \mathbb{R})` to the
+automorphism of $`\mathbb{C}` which is the identity when $`\det g` is positive and complex
+conjugation otherwise. It is the twist that makes the Möbius action of a negative-determinant matrix
+antiholomorphic, and it is carried through the weight-$`k` slash action of a general real matrix.
 
-Positive determinant is the case everything in this project works in — congruence subgroups,
-the semigroups `Δ₀(N)` of the Hecke theory, and the scaling matrices `diag(d, 1)` all consist
-of matrices of positive determinant — so the conjugation is invariably trivial and every
-computation begins by discharging it. This file names that branch, so `σ` need never be
+Positive determinant is the case everything in this project works in — congruence subgroups, the
+semigroups $`\Delta_0(N)` of the Hecke theory, and the scaling matrices $`\operatorname{diag}(d, 1)`
+all consist of matrices of positive determinant — so the conjugation is invariably trivial and every
+computation begins by discharging it. This file names that branch, so $`\sigma` need never be
 unfolded by hand.
 
 ## Main results
 
-* `UpperHalfPlane.σ_eq_refl_of_det_pos`: `σ g = ContinuousAlgEquiv.refl ℝ ℂ` for `0 < det g`.
-* `UpperHalfPlane.smul_eq_smul_of_coe_eq_smul`: matrices in `GL(2, ℝ)` differing by a nonzero
-  scalar act identically on `ℍ`.
-* `UpperHalfPlane.ofReal_mul_add_eq_zero_iff`: `m z + n = 0` for real `m`, `n` and `z ∈ ℍ` only
-  when `m = n = 0`, the `iff` form of Mathlib's `UpperHalfPlane.linear_ne_zero`.
-* `UpperHalfPlane.num_sub_smul_mul_denom`: the difference formula
-  `g • z - g • τ = det g · (z - τ) / ((cz + d)(cτ + d))` for `det g > 0`, with the denominator of
-  `g • z` cleared.
-* `UpperHalfPlane.coe_smul_of_apply_zero_one_eq_zero`: an upper triangular element
-  `!![a, b; 0, a⁻¹]` of `SL(2, ℝ)` acts on `ℍ` by `τ ↦ a ^ 2 * τ + a * b`.
-* `UpperHalfPlane.J_smul_re`, `UpperHalfPlane.J_smul_im`, `UpperHalfPlane.J_smul_J_smul`: the
-  involution `J : z ↦ -conj z` negates the real part, preserves the imaginary part, and is an
-  involution of `ℍ`.
-* `Matrix.SpecialLinearGroup.J_mul_mapGL_mul_J`, `Matrix.SpecialLinearGroup.J_mul_mapGL`:
-  conjugation by `J` realizes `conjJ` on the image of `SL(2, R)` in `GL(2, ℝ)`.
-* `ModularGroup.sl_smul_set`: the `SL(2, ℤ)`-action on subsets of `ℍ` is the `GL(2, ℝ)`-action
-  along the coercion, the pointwise-image counterpart of Mathlib's `ModularGroup.sl_moeb`.
-* `ModularGroup.smul_eq_smul_of_eq_or_eq_neg`: elements of `SL(2, ℤ)` that agree up to sign act
-  alike on `ℍ`.
-* `Matrix.SpecialLinearGroup.toGL_smul`, `Matrix.SpecialLinearGroup.mapGL_smul`: the
-  `SL(2, ℝ)`- and `SL(2, R)`-actions on `ℍ` agree with the `GL(2, ℝ)`-action of the underlying
-  matrix, generalizing Mathlib's `ModularGroup.sl_moeb`.
-* `Matrix.SpecialLinearGroup.map_intCastRingHom_smul`: an integral matrix acts on `ℍ` as its
-  image in `SL(2, ℝ)`.
-* `UpperHalfPlane.coe_specialLinearGroup_int_apply`: an integral matrix `!![a, b; c, d]` acts on
-  `ℍ ⊆ ℂ` by `τ ↦ (aτ + b) / (cτ + d)`, its entries cast from `ℤ`.
-* `UpperHalfPlane.num_mul`, `UpperHalfPlane.moebius_mul`: off the real line, the numerator of a
-  raw Möbius transformation is a cocycle like `UpperHalfPlane.denom_cocycle`, so raw Möbius
-  transformations compose like their matrices; `UpperHalfPlane.moebius_im_ne_zero`: they keep
-  the imaginary part nonzero.
-* `UpperHalfPlane.σ_apply_of_det_pos`, `UpperHalfPlane.σ_apply_of_det_neg`: the automorphism
-  `UpperHalfPlane.σ g` is the identity or complex conjugation according to the sign of `det g`.
-* `Matrix.SpecialLinearGroup.denom_mapGL_mul`: the automorphy factor is a cocycle for the
-  `SL(2, R)`-action.
-* `ModularGroup.denom_mapGL`: the automorphy factor of `(a b; c d) ∈ SL(2, ℤ)` is `c z + d`.
-* `TauCeti.UpperHalfPlane.transformationLawSubgroup`: by that cocycle law, the elements of
-  `SL(2, ℝ)` for which a function satisfies the weight-`k` transformation law on all of `ℍ` form a
-  subgroup, so that the law need only be checked on generators.
-* `TauCeti.sub_ofReal_ne_zero_of_mem_upperHalfPlaneSet`: a point of the upper half-plane differs
-  from every real number.
-* `TauCeti.bijOn_sub_div_sub_upperHalfPlaneSet`: an ordered pair of real prevertices gives
+* {forward}`UpperHalfPlane.σ_eq_refl_of_det_pos`:
+  {forward_lean (ns := UpperHalfPlane)}`σ g = ContinuousAlgEquiv.refl ℝ ℂ` for $`0 < \det g`.
+* {forward}`UpperHalfPlane.smul_eq_smul_of_coe_eq_smul`: matrices in
+  $`\operatorname{GL}(2, \mathbb{R})` differing by a nonzero scalar act identically on
+  $`\mathbb{H}`.
+* {forward}`UpperHalfPlane.ofReal_mul_add_eq_zero_iff`: $`m z + n = 0` for real $`m`, $`n` and
+  $`z \in \mathbb{H}` only when $`m = n = 0`, the iff form of Mathlib's
+  {name}`UpperHalfPlane.linear_ne_zero`.
+* {forward}`UpperHalfPlane.num_sub_smul_mul_denom`: the difference formula
+  $`g \cdot z - g \cdot \tau = \det g \cdot (z - \tau) / ((c z + d)(c \tau + d))` for $`\det g > 0`,
+  with the denominator of $`g \cdot z` cleared.
+* {forward}`UpperHalfPlane.coe_smul_of_apply_zero_one_eq_zero`: an upper triangular element
+  $`\begin{pmatrix} a & b \\ 0 & a^{-1} \end{pmatrix}` of $`\operatorname{SL}(2, \mathbb{R})` acts
+  on $`\mathbb{H}` by $`\tau \mapsto a^2 \cdot \tau + a \cdot b`.
+* {forward}`UpperHalfPlane.J_smul_re`, {forward}`UpperHalfPlane.J_smul_im`,
+  {forward}`UpperHalfPlane.J_smul_J_smul`: the involution $`J : z \mapsto -\operatorname{conj}(z)`
+  negates the real part, preserves the imaginary part, and is an involution of $`\mathbb{H}`.
+* {forward}`Matrix.SpecialLinearGroup.J_mul_mapGL_mul_J`,
+  {forward}`Matrix.SpecialLinearGroup.J_mul_mapGL`: conjugation by $`J` realizes
+  {name (full := Matrix.SpecialLinearGroup.conjJ)}`conjJ` on the image of $`\operatorname{SL}(2, R)`
+  in $`\operatorname{GL}(2, \mathbb{R})`.
+* {forward}`ModularGroup.sl_smul_set`: the $`\operatorname{SL}(2, \mathbb{Z})`-action on subsets of
+  $`\mathbb{H}` is the $`\operatorname{GL}(2, \mathbb{R})`-action along the coercion, the
+  pointwise-image counterpart of Mathlib's {name}`ModularGroup.sl_moeb`.
+* {forward}`ModularGroup.smul_eq_smul_of_eq_or_eq_neg`: elements of
+  $`\operatorname{SL}(2, \mathbb{Z})` that agree up to sign act alike on $`\mathbb{H}`.
+* {forward}`Matrix.SpecialLinearGroup.toGL_smul`, {forward}`Matrix.SpecialLinearGroup.mapGL_smul`:
+  the $`\operatorname{SL}(2, \mathbb{R})`- and $`\operatorname{SL}(2, R)`-actions on $`\mathbb{H}`
+  agree with the $`\operatorname{GL}(2, \mathbb{R})`-action of the underlying matrix, generalizing
+  Mathlib's {name}`ModularGroup.sl_moeb`.
+* {forward}`Matrix.SpecialLinearGroup.map_intCastRingHom_smul`: an integral matrix acts on
+  $`\mathbb{H}` as its image in $`\operatorname{SL}(2, \mathbb{R})`.
+* {forward}`UpperHalfPlane.coe_specialLinearGroup_int_apply`: an integral matrix
+  {forward_lean}`!![a, b; c, d]` acts on $`\mathbb{H} \subseteq \mathbb{C}` by
+  $`\tau \mapsto (a \tau + b) / (c \tau + d)`, its entries cast from $`\mathbb{Z}`.
+* {forward}`UpperHalfPlane.num_mul`, {forward}`UpperHalfPlane.moebius_mul`: off the real line, the
+  numerator of a raw Möbius transformation is a cocycle like {name}`UpperHalfPlane.denom_cocycle`,
+  so raw Möbius transformations compose like their matrices;
+  {forward}`UpperHalfPlane.moebius_im_ne_zero`: they keep the imaginary part nonzero.
+* {forward}`UpperHalfPlane.σ_apply_of_det_pos`, {forward}`UpperHalfPlane.σ_apply_of_det_neg`: the
+  automorphism {forward_lean}`UpperHalfPlane.σ g` is the identity or complex conjugation according
+  to the sign of $`\det g`.
+* {forward}`Matrix.SpecialLinearGroup.denom_mapGL_mul`: the automorphy factor is a cocycle for the
+  $`\operatorname{SL}(2, R)`-action.
+* {forward}`ModularGroup.denom_mapGL`: the automorphy factor of
+  $`\begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \operatorname{SL}(2, \mathbb{Z})` is
+  $`c z + d`.
+* {forward}`TauCeti.UpperHalfPlane.transformationLawSubgroup`: by that cocycle law, the elements of
+  $`\operatorname{SL}(2, \mathbb{R})` for which a function satisfies the weight-$`k` transformation
+  law on all of $`\mathbb{H}` form a subgroup, so that the law need only be checked on generators.
+* {forward}`TauCeti.sub_ofReal_ne_zero_of_mem_upperHalfPlaneSet`: a point of the upper half-plane
+  differs from every real number.
+* {forward}`TauCeti.bijOn_sub_div_sub_upperHalfPlaneSet`: an ordered pair of real prevertices gives
   a fractional-linear bijection of the upper half-plane.
-* `TauCeti.im_neg_one_div_pos`: the inversion `S : τ ↦ -1/τ` maps a complex number with positive
-  imaginary part to one with positive imaginary part.
-* `ModularGroup.re_S_smul`, `ModularGroup.S_smul_S_smul`: the inversion `S` negates the real
-  part up to a `normSq` factor, and is an involution of `ℍ`.
-* `ModularGroup.coe_S_smul`, `ModularGroup.coe_T_smul`: `S` and `T` act on `ℍ ⊆ ℂ` by
-  `τ ↦ -1 / τ` and `τ ↦ τ + 1`.
-* `ModularGroup.sq_smul_smul_eq_vadd_S_smul_vadd`: for `g = !![a, b; c, d] ∈ SL(2, ℤ)` with
-  `c ≠ 0`, `c² (g • τ) = a c - 1 / (τ + d / c)`.
+* {forward}`TauCeti.im_neg_one_div_pos`: the inversion $`S : \tau \mapsto -1/\tau` maps a complex
+  number with positive imaginary part to one with positive imaginary part.
+* {forward}`ModularGroup.re_S_smul`, {forward}`ModularGroup.S_smul_S_smul`: the inversion $`S`
+  negates the real part up to a {name}`Complex.normSq` factor, and is an involution of
+  $`\mathbb{H}`.
+* {forward}`ModularGroup.coe_S_smul`, {forward}`ModularGroup.coe_T_smul`: $`S` and $`T` act on
+  $`\mathbb{H} \subseteq \mathbb{C}` by $`\tau \mapsto -1 / \tau` and $`\tau \mapsto \tau + 1`.
+* {forward}`ModularGroup.sq_smul_smul_eq_vadd_S_smul_vadd`: for
+  $`g = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \operatorname{SL}(2, \mathbb{Z})` with
+  $`c \ne 0`, $`c^2 (g \cdot \tau) = a c - 1 / (\tau + d / c)`.
 
 ## Provenance
 
-The statement and its role follow AINTLIB's `sigma_eq_id_of_pos_det` in the `LeanModularForms`
-project
-([`LeanModularForms/HeckeRIngs/GL2/HeckeAction.lean`](https://github.com/CBirkbeck/AINTLIB),
-commit `2baa76f742bdb4fb8ee323fabba41203bd390e08`, Apache-2.0, Chris Birkbeck), where it
-discharges the `σ` branch for the Hecke slash action. The proof is written against the current
-pin — `if_pos` is deprecated here in favour of `ite_eq_left`.
+The statement and its role follow AINTLIB's lemma that $`\sigma` is the identity for positive
+determinant in the LeanModularForms project
+([LeanModularForms/HeckeRIngs/GL2/HeckeAction.lean](https://github.com/CBirkbeck/AINTLIB), commit
+[2baa76f742bdb4fb8ee323fabba41203bd390e08][AINTLIB-2baa76f], Apache-2.0, Chris Birkbeck), where it
+discharges the $`\sigma` branch for the Hecke slash action. The proof is written against the current
+pin — {name}`if_pos` is deprecated here in favour of {name}`ite_eq_left`.
+
+[AINTLIB-2baa76f]: https://github.com/CBirkbeck/AINTLIB/tree/2baa76f742bdb4fb8ee323fabba41203bd390e08
 -/
 
 public section
@@ -94,21 +113,23 @@ open scoped MatrixGroups Pointwise ComplexConjugate
 
 namespace UpperHalfPlane
 
-/-- The Möbius-action conjugation `σ` is the identity on matrices of positive determinant:
-that is the branch its definition picks. On the other branch `σ` is complex conjugation, which
+/-- The Möbius-action conjugation {name}`σ` is the identity on matrices of positive determinant:
+that is the branch its definition picks. On the other branch {name}`σ` is complex conjugation, which
 is where the antiholomorphic behaviour of a negative-determinant Möbius transformation comes
 from.
 
-The hypothesis is stated with `Matrix.det` of the underlying matrix rather than with the
-`ℝˣ`-valued `GeneralLinearGroup.det`: the two agree by
-`Matrix.GeneralLinearGroup.val_det_apply`, which is `simp`, so only this form is in simp-normal
-form and only this form makes the lemma usable as a conditional `simp` rule. -/
+The hypothesis is stated with {name}`Matrix.det` of the underlying matrix rather than with the
+$`\mathbb{R}^x`-valued {name (full := Matrix.GeneralLinearGroup.det)}`GeneralLinearGroup.det`: the
+two agree by {name}`Matrix.GeneralLinearGroup.val_det_apply`, which is {tactic}`simp`, so only this
+form is in simp-normal form and only this form makes the lemma usable as a conditional
+{tactic}`simp` rule. -/
 @[simp]
 lemma σ_eq_refl_of_det_pos {g : GL (Fin 2) ℝ}
     (hg : 0 < (g : Matrix (Fin 2) (Fin 2) ℝ).det) : σ g = ContinuousAlgEquiv.refl ℝ ℂ :=
   ite_eq_left (by rwa [Matrix.GeneralLinearGroup.val_det_apply])
 
-/-- The `SL(2, ℝ)`-action on `ℍ` is the `GL(2, ℝ)`-action of the underlying matrix. -/
+/-- The $`\operatorname{SL}(2, \mathbb{R})`-action on $`\mathbb{H}` is the
+$`\operatorname{GL}(2, \mathbb{R})`-action of the underlying matrix. -/
 @[simp]
 theorem _root_.Matrix.SpecialLinearGroup.toGL_smul (g : SL(2, ℝ)) (τ : ℍ) :
     Matrix.SpecialLinearGroup.toGL g • τ = g • τ := by
@@ -118,27 +139,30 @@ theorem _root_.Matrix.SpecialLinearGroup.toGL_smul (g : SL(2, ℝ)) (τ : ℍ) :
     simp [Matrix.SpecialLinearGroup.mapGL_coe_matrix]
   rw [MulAction.compHom_smul_def, h]
 
-/-- The `SL(2, R)`-action on `ℍ` is the `GL(2, ℝ)`-action of its image under
-`Matrix.SpecialLinearGroup.mapGL`. -/
+/-- The $`\operatorname{SL}(2, R)`-action on $`\mathbb{H}` is the
+$`\operatorname{GL}(2, \mathbb{R})`-action of its image under
+{name}`Matrix.SpecialLinearGroup.mapGL`. -/
 theorem _root_.Matrix.SpecialLinearGroup.mapGL_smul {R : Type*} [CommRing R] [Algebra R ℝ]
     (g : SL(2, R)) (τ : ℍ) :
     Matrix.SpecialLinearGroup.mapGL ℝ g • τ = g • τ :=
   (MulAction.compHom_smul_def _ _ _).symm
 
-/-- An integral matrix acts on `ℍ` as its image in `SL(2, ℝ)`. -/
+/-- An integral matrix acts on $`\mathbb{H}` as its image in $`\operatorname{SL}(2, \mathbb{R})`. -/
 theorem _root_.Matrix.SpecialLinearGroup.map_intCastRingHom_smul (g : SL(2, ℤ)) (τ : ℍ) :
     Matrix.SpecialLinearGroup.map (Int.castRingHom ℝ) g • τ = g • τ := by
   ext1
   simp [coe_specialLinearGroup_apply]
 
-/-- An integral matrix `!![a, b; c, d]` acts on `ℍ ⊆ ℂ` by `τ ↦ (aτ + b) / (cτ + d)`, its entries
-cast from `ℤ`: `coe_specialLinearGroup_apply` at `R = ℤ`. -/
+/-- An integral matrix {forward_lean}`!![a, b; c, d]` acts on $`\mathbb{H} \subseteq \mathbb{C}` by
+$`\tau \mapsto (a \tau + b) / (c \tau + d)`, its entries cast from $`\mathbb{Z}`:
+{name}`coe_specialLinearGroup_apply` at $`R = \mathbb{Z}`. -/
 theorem coe_specialLinearGroup_int_apply (g : SL(2, ℤ)) (τ : ℍ) :
     ((g • τ : ℍ) : ℂ) = ((g 0 0 : ℂ) * τ + g 0 1) / ((g 1 0 : ℂ) * τ + g 1 1) := by
   simp [coe_specialLinearGroup_apply]
 
-/-- The automorphy factor is a cocycle for the `SL(2, R)`-action on `ℍ`:
-`denom (a * b) τ = denom a (b • τ) * denom b τ`. -/
+/-- The automorphy factor is a cocycle for the $`\operatorname{SL}(2, R)`-action on $`\mathbb{H}`:
+$`\operatorname{denom}(a \cdot b, \tau) = \operatorname{denom}(a, b \cdot \tau) \cdot \operatorname{denom}(b, \tau)`.
+-/
 theorem _root_.Matrix.SpecialLinearGroup.denom_mapGL_mul {R : Type*} [CommRing R] [Algebra R ℝ]
     (a b : SL(2, R)) (τ : ℍ) :
     denom (Matrix.SpecialLinearGroup.mapGL ℝ (a * b)) τ =
@@ -148,8 +172,9 @@ theorem _root_.Matrix.SpecialLinearGroup.denom_mapGL_mul {R : Type*} [CommRing R
     σ_eq_refl_of_det_pos (by rw [← Matrix.GeneralLinearGroup.val_det_apply]; simp),
     ContinuousAlgEquiv.refl_apply, Matrix.SpecialLinearGroup.mapGL_smul]
 
-/-- At a fixed point `τ` of `g`, the automorphy factor of `g ^ n` is the `n`-th power of that of
-`g`, by the cocycle relation `Matrix.SpecialLinearGroup.denom_mapGL_mul`. -/
+/-- At a fixed point {lean}`τ` of {lean}`g`, the automorphy factor of $`g^n` is the {lean}`n`-th
+power of that of {lean}`g`, by the cocycle relation
+{name}`Matrix.SpecialLinearGroup.denom_mapGL_mul`. -/
 theorem _root_.Matrix.SpecialLinearGroup.denom_mapGL_pow_of_smul_eq_self {R : Type*} [CommRing R]
     [Algebra R ℝ] {g : SL(2, R)} {τ : ℍ} (hgτ : g • τ = τ) (n : ℕ) :
     denom (Matrix.SpecialLinearGroup.mapGL ℝ (g ^ n)) τ =
@@ -158,22 +183,26 @@ theorem _root_.Matrix.SpecialLinearGroup.denom_mapGL_pow_of_smul_eq_self {R : Ty
   | zero => simp
   | succ n ih => rw [pow_succ, Matrix.SpecialLinearGroup.denom_mapGL_mul, hgτ, ih, pow_succ]
 
-/-- The orientation-reversing involution `J : z ↦ -conj z` negates the real part. -/
+/-- The orientation-reversing involution $`J : z \mapsto -\operatorname{conj}(z)` negates the real
+part. -/
 @[simp]
 theorem J_smul_re (τ : ℍ) : (J • τ).re = -τ.re := by
   rw [← coe_re, coe_J_smul, Complex.neg_re, Complex.conj_re, coe_re]
 
-/-- The orientation-reversing involution `J : z ↦ -conj z` preserves the imaginary part. -/
+/-- The orientation-reversing involution $`J : z \mapsto -\operatorname{conj}(z)` preserves the
+imaginary part. -/
 @[simp]
 theorem J_smul_im (τ : ℍ) : (J • τ).im = τ.im := by
   rw [← coe_im, coe_J_smul, Complex.neg_im, Complex.conj_im, neg_neg, coe_im]
 
-/-- The map `J : z ↦ -conj z` is an involution of `ℍ`, as `J ^ 2 = 1`. -/
+/-- The map $`J : z \mapsto -\operatorname{conj}(z)` is an involution of $`\mathbb{H}`, as
+$`J^2 = 1`. -/
 @[simp]
 theorem J_smul_J_smul (τ : ℍ) : J • J • τ = τ := by
   rw [← mul_smul, ← sq, J_sq, one_smul]
 
-/-- Conjugation by `J` realizes `conjJ` on the image of `SL(2, R)` in `GL(2, ℝ)`. -/
+/-- Conjugation by {name}`J` realizes {name (full := Matrix.SpecialLinearGroup.conjJ)}`conjJ` on the
+image of $`\operatorname{SL}(2, R)` in $`\operatorname{GL}(2, \mathbb{R})`. -/
 theorem _root_.Matrix.SpecialLinearGroup.J_mul_mapGL_mul_J {R : Type*} [CommRing R]
     [Algebra R ℝ] (γ : SL(2, R)) :
     J * Matrix.SpecialLinearGroup.mapGL ℝ γ * J =
@@ -183,25 +212,28 @@ theorem _root_.Matrix.SpecialLinearGroup.J_mul_mapGL_mul_J {R : Type*} [CommRing
     simp [J, Matrix.SpecialLinearGroup.mapGL_coe_matrix, Matrix.mul_apply, Fin.sum_univ_two,
       Matrix.vecMul, dotProduct]
 
-/-- `J` intertwines the image of `γ ∈ SL(2, R)` in `GL(2, ℝ)` with that of `conjJ γ`. -/
+/-- {name}`J` intertwines the image of $`\gamma \in \operatorname{SL}(2, R)` in
+$`\operatorname{GL}(2, \mathbb{R})` with that of $`\operatorname{conjJ}(\gamma)`. -/
 theorem _root_.Matrix.SpecialLinearGroup.J_mul_mapGL {R : Type*} [CommRing R] [Algebra R ℝ]
     (γ : SL(2, R)) :
     J * Matrix.SpecialLinearGroup.mapGL ℝ γ =
       Matrix.SpecialLinearGroup.mapGL ℝ (Matrix.SpecialLinearGroup.conjJ γ) * J := by
   rw [← Matrix.SpecialLinearGroup.J_mul_mapGL_mul_J, mul_assoc, ← sq, J_sq, mul_one]
 
-/-- A real linear combination `m z + n` of a point `z` of the upper half-plane and `1` vanishes only
-when both coefficients do, as `z` is not real: the `iff` form of `UpperHalfPlane.linear_ne_zero`. -/
+/-- A real linear combination $`m z + n` of a point {lean}`z` of the upper half-plane and $`1`
+vanishes only when both coefficients do, as {lean}`z` is not real: the iff form of
+{name}`UpperHalfPlane.linear_ne_zero`. -/
 theorem ofReal_mul_add_eq_zero_iff (z : ℍ) {m n : ℝ} : (m : ℂ) * z + n = 0 ↔ m = 0 ∧ n = 0 := by
   refine ⟨fun h ↦ ?_, fun h ↦ by simp [h]⟩
   -- the imaginary part `m (im z)` of `m z + n` vanishes only for `m = 0`
   obtain rfl : m = 0 := by simpa [z.im_ne_zero] using congrArg Complex.im h
   simpa using h
 
-/-- For `g = !![a, b; c, d]` of positive determinant,
-`(az + b) - (g • τ)(cz + d) = det g · (z - τ) / (cτ + d)`: dividing by `cz + d` gives the
-difference formula `g • z - g • τ = det g · (z - τ) / ((cz + d)(cτ + d))`, in the form that
-clears the denominator of `g • z`. -/
+/-- For {forward_lean}`g = !![a, b; c, d]` of positive determinant,
+$`(a z + b) - (g \cdot \tau)(c z + d) = \det g \cdot (z - \tau) / (c \tau + d)`: dividing by
+$`c z + d` gives the difference formula
+$`g \cdot z - g \cdot \tau = \det g \cdot (z - \tau) / ((c z + d)(c \tau + d))`, in the form that
+clears the denominator of $`g \cdot z`. -/
 theorem num_sub_smul_mul_denom {g : GL (Fin 2) ℝ} (hg : 0 < (g : Matrix (Fin 2) (Fin 2) ℝ).det)
     (τ z : ℍ) :
     num g z - (g • τ : ℍ) * denom g z =
@@ -212,19 +244,22 @@ theorem num_sub_smul_mul_denom {g : GL (Fin 2) ℝ} (hg : 0 < (g : Matrix (Fin 2
   simp only [num, denom, Matrix.det_fin_two, Complex.ofReal_sub, Complex.ofReal_mul]
   ring
 
-/-- **The displacement between two images under a matrix of positive determinant**: the
-displacement of `g • τ` from `g • z` is that of `τ` from `z` scaled by
-`det g / (denom g τ * denom g z)`. -/
+/-- *The displacement between two images under a matrix of positive determinant*: the
+displacement of $`g \cdot \tau` from $`g \cdot z` is that of {lean}`τ` from {lean}`z` scaled by
+$`\det g / (\operatorname{denom}(g, \tau) \cdot \operatorname{denom}(g, z))`. -/
 theorem coe_smul_sub_coe_smul {g : GL (Fin 2) ℝ} (hdet : 0 < g.det.val) (z τ : ℍ) :
     ((g • τ : ℍ) : ℂ) - (g • z : ℍ) = g.det.val * ((τ : ℂ) - z) / (denom g τ * denom g z) := by
   rw [coe_smul_of_det_pos hdet τ, div_sub' (denom_ne_zero g τ), mul_comm (denom g τ),
     num_sub_smul_mul_denom (by rwa [← Matrix.GeneralLinearGroup.val_det_apply]) z τ, div_div,
     mul_comm (denom g z), Matrix.GeneralLinearGroup.val_det_apply]
 
-/-- **The displacement from `conj (g • z)` under a matrix of positive determinant**: the
-displacement of `g • τ` from `conj (g • z)` is that of `τ` from `conj z` scaled by
-`det g / (denom g τ * conj (denom g z))`. Since `g` has real entries, its Möbius transformation
-carries `conj z` to `conj (g • z)`, and this is the difference formula at `conj z`. -/
+/-- *The displacement from $`\operatorname{conj}(g \cdot z)` under a matrix of positive
+determinant*: the displacement of $`g \cdot \tau` from $`\operatorname{conj}(g \cdot z)` is that of
+{lean}`τ` from $`\operatorname{conj}(z)` scaled by
+$`\det g / (\operatorname{denom}(g, \tau) \cdot \operatorname{conj}(\operatorname{denom}(g, z)))`.
+Since {lean}`g` has real entries, its Möbius transformation carries $`\operatorname{conj}(z)` to
+$`\operatorname{conj}(g \cdot z)`, and this is the difference formula at $`\operatorname{conj}(z)`.
+-/
 theorem coe_smul_sub_conj_smul {g : GL (Fin 2) ℝ} (hdet : 0 < g.det.val) (z τ : ℍ) :
     ((g • τ : ℍ) : ℂ) - conj ((g • z : ℍ) : ℂ) =
       g.det.val * ((τ : ℂ) - conj (z : ℂ)) / (denom g τ * conj (denom g z)) := by
@@ -235,9 +270,10 @@ theorem coe_smul_sub_conj_smul {g : GL (Fin 2) ℝ} (hdet : 0 < g.det.val) (z τ
   rw [TauCeti.moebius_sub_moebius hj hjτ]
   simp [Matrix.det_fin_two]
 
-/-- **An upper triangular element of `SL(2, ℝ)` acts on `ℍ` by a real affine map**: if
-`g = !![a, b; 0, a⁻¹]`, then `g • τ = a ^ 2 * τ + a * b`. This is the explicit form of Mathlib's
-`UpperHalfPlane.exists_SL2_smul_eq_of_apply_zero_one_eq_zero`. -/
+/-- *An upper triangular element of $`\operatorname{SL}(2, \mathbb{R})` acts on $`\mathbb{H}` by a
+real affine map*: if $`g = \begin{pmatrix} a & b \\ 0 & a^{-1} \end{pmatrix}`, then
+$`g \cdot \tau = a^2 \cdot \tau + a \cdot b`. This is the explicit form of Mathlib's
+{name}`UpperHalfPlane.exists_SL2_smul_eq_of_apply_zero_one_eq_zero`. -/
 theorem coe_smul_of_apply_zero_one_eq_zero {g : SL(2, ℝ)} (hg : g 1 0 = 0) (τ : ℍ) :
     ((g • τ : ℍ) : ℂ) = (g 0 0 : ℂ) ^ 2 * τ + g 0 0 * g 0 1 := by
   have hdet : (g 0 0 : ℂ) * g 1 1 = 1 := by
@@ -250,9 +286,9 @@ theorem coe_smul_of_apply_zero_one_eq_zero {g : SL(2, ℝ)} (hg : g 1 0 = 0) (τ
   field_simp
   linear_combination (-((g 0 0 : ℂ) * τ + g 0 1)) * hdet
 
-/-- Scalar action invariance for `GL (Fin 2) ℝ`: a matrix that is a scalar multiple of another
-acts identically on `ℍ`, through Mathlib's scalar-matrix action `glScalar_smul`. The scalar is
-necessarily nonzero, since an invertible matrix is not zero. -/
+/-- Scalar action invariance for {lean}`GL (Fin 2) ℝ`: a matrix that is a scalar multiple of another
+acts identically on $`\mathbb{H}`, through Mathlib's scalar-matrix action {name}`glScalar_smul`. The
+scalar is necessarily nonzero, since an invertible matrix is not zero. -/
 lemma smul_eq_smul_of_coe_eq_smul {g h : GL (Fin 2) ℝ} {c : ℝ}
     (h_eq : ((h : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) =
       c • ((g : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ))
@@ -269,15 +305,16 @@ lemma smul_eq_smul_of_coe_eq_smul {g h : GL (Fin 2) ℝ} {c : ℝ}
     simp [Matrix.scalar, Matrix.diagonal_mul]
   rw [h_mul, mul_smul, glScalar_smul]
 
-/-- A raw Möbius transformation `z ↦ (a z + b) / (c z + d)` of `GL(2, ℝ)` keeps the imaginary
-part of a non-real complex number nonzero. -/
+/-- A raw Möbius transformation $`z \mapsto (a z + b) / (c z + d)` of
+$`\operatorname{GL}(2, \mathbb{R})` keeps the imaginary part of a non-real complex number nonzero.
+-/
 theorem moebius_im_ne_zero (g : GL (Fin 2) ℝ) {z : ℂ} (hz : z.im ≠ 0) :
     (num g z / denom g z).im ≠ 0 := by
   rw [moebius_im]
   exact div_ne_zero (mul_ne_zero g.det.ne_zero hz) (normSq_denom_ne_zero g hz)
 
 /-- The numerator of a raw Möbius transformation transforms like the denominator: this is
-the companion of `UpperHalfPlane.denom_cocycle`. -/
+the companion of {name}`UpperHalfPlane.denom_cocycle`. -/
 theorem num_mul (g h : GL (Fin 2) ℝ) {z : ℂ} (hz : z.im ≠ 0) :
     num (g * h) z = num g (num h z / denom h z) * denom h z := by
   have hd := denom_ne_zero_of_im h hz
@@ -286,20 +323,21 @@ theorem num_mul (g h : GL (Fin 2) ℝ) {z : ℂ} (hz : z.im ≠ 0) :
   field_simp
   ring
 
-/-- Raw Möbius transformations `z ↦ (a z + b) / (c z + d)` of `GL(2, ℝ)` compose on non-real
-complex numbers like the matrices. -/
+/-- Raw Möbius transformations $`z \mapsto (a z + b) / (c z + d)` of
+$`\operatorname{GL}(2, \mathbb{R})` compose on non-real complex numbers like the matrices. -/
 theorem moebius_mul (g h : GL (Fin 2) ℝ) {z : ℂ} (hz : z.im ≠ 0) :
     num (g * h) z / denom (g * h) z =
       num g (num h z / denom h z) / denom g (num h z / denom h z) := by
   rw [num_mul g h hz, denom_cocycle g h hz,
     mul_div_mul_right _ _ (denom_ne_zero_of_im h hz)]
 
-/-- For positive determinant, the automorphism `UpperHalfPlane.σ g` of `ℂ` is the identity. -/
+/-- For positive determinant, the automorphism {lean}`UpperHalfPlane.σ g` of $`\mathbb{C}` is the
+identity. -/
 theorem σ_apply_of_det_pos {g : GL (Fin 2) ℝ} (hg : 0 < g.det.val) (z : ℂ) : σ g z = z := by
   rw [σ, ite_eq_left hg, ContinuousAlgEquiv.refl_apply]
 
-/-- For negative determinant, the automorphism `UpperHalfPlane.σ g` of `ℂ` is complex
-conjugation. -/
+/-- For negative determinant, the automorphism {lean}`UpperHalfPlane.σ g` of $`\mathbb{C}` is
+complex conjugation. -/
 theorem σ_apply_of_det_neg {g : GL (Fin 2) ℝ} (hg : g.det.val < 0) (z : ℂ) :
     σ g z = conj z := by
   rw [σ, ite_eq_right hg.not_gt, Complex.conjCAE_apply]
@@ -308,10 +346,11 @@ end UpperHalfPlane
 
 namespace TauCeti.UpperHalfPlane
 
-/-- **The subgroup of the transformation law.** The elements `g ∈ SL(2, ℝ)` for which `f`
-satisfies the weight-`k` transformation law `f (g • τ) = denom g τ ^ k * f τ` on all of `ℍ` form
-a subgroup, by the cocycle law of the automorphy factor
-(`Matrix.SpecialLinearGroup.denom_mapGL_mul`). -/
+/-- *The subgroup of the transformation law.* The elements $`g \in \operatorname{SL}(2, \mathbb{R})`
+for which {lean}`f` satisfies the weight-{lean}`k` transformation law
+$`f(g \cdot \tau) = \operatorname{denom}(g, \tau)^k \cdot f(\tau)` on all of $`\mathbb{H}` form a
+subgroup, by the cocycle law of the automorphy factor
+({name}`Matrix.SpecialLinearGroup.denom_mapGL_mul`). -/
 def transformationLawSubgroup (k : ℤ) (f : ℍ → ℂ) : Subgroup SL(2, ℝ) where
   carrier := {g | ∀ τ : ℍ, f (g • τ) = denom (Matrix.SpecialLinearGroup.mapGL ℝ g) τ ^ k * f τ}
   mul_mem' {a b} ha hb τ := by
@@ -335,24 +374,28 @@ end TauCeti.UpperHalfPlane
 
 namespace ModularGroup
 
-/-- **The `SL(2, ℤ)`-action on subsets of `ℍ` is the `GL(2, ℝ)`-action along the coercion**, the
-pointwise-image counterpart of `ModularGroup.sl_moeb`. This is useful as a rewrite even though
-the two actions are definitionally equal. -/
+/-- *The $`\operatorname{SL}(2, \mathbb{Z})`-action on subsets of $`\mathbb{H}` is the
+$`\operatorname{GL}(2, \mathbb{R})`-action along the coercion*, the pointwise-image counterpart of
+{name}`ModularGroup.sl_moeb`. This is useful as a rewrite even though the two actions are
+definitionally equal. -/
 @[simp]
 theorem sl_smul_set (γ : SL(2, ℤ)) (S : Set ℍ) : γ • S = (γ : GL (Fin 2) ℝ) • S := (rfl)
 
-/-- The automorphy factor of the image of `γ = (a b; c d) ∈ SL(2, ℤ)` in `GL(2, ℝ)` under
-`Matrix.SpecialLinearGroup.mapGL` is `c z + d`, the `mapGL` counterpart of Mathlib's
-`ModularGroup.denom_apply`. -/
+/-- The automorphy factor of the image of
+$`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \operatorname{SL}(2, \mathbb{Z})` in
+$`\operatorname{GL}(2, \mathbb{R})` under {name}`Matrix.SpecialLinearGroup.mapGL` is $`c z + d`, the
+{name (full := Matrix.SpecialLinearGroup.mapGL)}`mapGL` counterpart of Mathlib's
+{name}`ModularGroup.denom_apply`. -/
 theorem denom_mapGL (γ : SL(2, ℤ)) (z : ℂ) :
     denom (Matrix.SpecialLinearGroup.mapGL ℝ γ) z = (γ 1 0 : ℂ) * z + γ 1 1 := by
   simp only [denom, Matrix.SpecialLinearGroup.mapGL_coe_matrix, algebraMap_int_eq,
     Matrix.SpecialLinearGroup.map_apply_coe, Int.coe_castRingHom, Matrix.map_apply,
     Complex.ofReal_intCast]
 
-/-- Elements of `SL(2, ℤ)` that agree up to sign act alike on `ℍ`, since `-1` acts trivially
-(`ModularGroup.SL_neg_smul`). This absorbs the sign ambiguity `g = k ∨ g = -k` in the cases of
-Mathlib's classification `ModularGroup.cases_of_mem_fd_smul_mem_fd`. -/
+/-- Elements of $`\operatorname{SL}(2, \mathbb{Z})` that agree up to sign act alike on
+$`\mathbb{H}`, since $`-1` acts trivially ({name}`ModularGroup.SL_neg_smul`). This absorbs the sign
+ambiguity $`g = k \lor g = -k` in the cases of Mathlib's classification
+{name (scope := "Mathlib.NumberTheory.Modular")}`ModularGroup.cases_of_mem_fd_smul_mem_fd`. -/
 theorem smul_eq_smul_of_eq_or_eq_neg {g k : SL(2, ℤ)} {z : ℍ} (hg : g = k ∨ g = -k) :
     g • z = k • z :=
   hg.elim (· ▸ rfl) (· ▸ SL_neg_smul _ _)
@@ -360,7 +403,7 @@ theorem smul_eq_smul_of_eq_or_eq_neg {g k : SL(2, ℤ)} {z : ℍ} (hg : g = k �
 -- Not `@[simp]`: the simpNF linter rewrites the stated LHS through the unconditional simp lemma
 -- `ModularGroup.sl_moeb` to the `GL (Fin 2) ℝ`-lifted action, which is not how call sites state
 -- the `S`-action.
-/-- The inversion `S` negates the real part of every point and divides by its norm-square. -/
+/-- The inversion {name}`S` negates the real part of every point and divides by its norm-square. -/
 lemma re_S_smul (p : ℍ) : (S • p).re = -p.re / Complex.normSq (p : ℂ) := by
   rw [modular_S_smul]
   simp [Complex.inv_re]
@@ -369,25 +412,28 @@ lemma re_S_smul (p : ℍ) : (S • p).re = -p.re / Complex.normSq (p : ℂ) := b
 -- Not `@[simp]`: the simpNF linter rewrites the stated LHS through the unconditional simp
 -- lemma `ModularGroup.sl_moeb` to the `GL (Fin 2) ℝ`-lifted double action, the same reason
 -- `re_S_smul` above is not tagged.
-/-- The inversion `S` is an involution of `ℍ`. -/
+/-- The inversion {name}`S` is an involution of $`\mathbb{H}`. -/
 lemma S_smul_S_smul (p : ℍ) : S • (S • p) = p := by
   rw [← SL_neg_smul, ← S_inv, inv_smul_smul]
 
 -- Not `@[simp]`, for the same reason as `re_S_smul` above.
-/-- The inversion `S` acts on `ℍ ⊆ ℂ` by `τ ↦ -1 / τ`. -/
+/-- The inversion {name}`S` acts on $`\mathbb{H} \subseteq \mathbb{C}` by $`\tau \mapsto -1 / \tau`.
+-/
 lemma coe_S_smul (τ : ℍ) : ((S • τ : ℍ) : ℂ) = -1 / τ := by
   rw [modular_S_smul, coe_mk, neg_div, one_div, inv_neg]
 
 -- Not `@[simp]`, for the same reason as `re_S_smul` above.
-/-- The translation `T` acts on `ℍ ⊆ ℂ` by `τ ↦ τ + 1`. -/
+/-- The translation {name}`T` acts on $`\mathbb{H} \subseteq \mathbb{C}` by
+$`\tau \mapsto \tau + 1`. -/
 lemma coe_T_smul (τ : ℍ) : ((T • τ : ℍ) : ℂ) = τ + 1 := by
   rw [modular_T_smul, coe_vadd, add_comm, Complex.ofReal_one]
 
-/-- For `g = !![a, b; c, d] ∈ SL(2, ℤ)` with `c ≠ 0`, scaling `g • τ` by `c²` gives
-`a c - 1 / (τ + d / c)`: in terms of the actions on `ℍ`,
-`c² • (g • τ) = a c +ᵥ S • (d / c +ᵥ τ)`. This is an explicit form of Mathlib's
-`UpperHalfPlane.exists_SL2_smul_eq_of_apply_zero_one_ne_zero`, adapted to reading `g • τ` near
-the cusp `a / c` at the scale `c²`. -/
+/-- For $`g = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \operatorname{SL}(2, \mathbb{Z})`
+with $`c \ne 0`, scaling $`g \cdot \tau` by $`c^2` gives $`a c - 1 / (\tau + d / c)`: in terms of
+the actions on $`\mathbb{H}`, $`c^2 \cdot (g \cdot \tau) = a c +_{v} S \cdot (d / c +_{v} \tau)`.
+This is an explicit form of Mathlib's
+{name}`UpperHalfPlane.exists_SL2_smul_eq_of_apply_zero_one_ne_zero`, adapted to reading
+$`g \cdot \tau` near the cusp $`a / c` at the scale $`c^2`. -/
 theorem sq_smul_smul_eq_vadd_S_smul_vadd (g : SL(2, ℤ)) (hc : g 1 0 ≠ 0) (τ : ℍ) :
     (⟨(g 1 0 : ℝ) ^ 2, sq_pos_of_ne_zero (Int.cast_ne_zero.mpr hc)⟩ : {r : ℝ // 0 < r}) •
         (g • τ) =
@@ -411,8 +457,8 @@ theorem sq_smul_smul_eq_vadd_S_smul_vadd (g : SL(2, ℤ)) (hc : g 1 0 ≠ 0) (τ
   linear_combination -hdet
 
 open Matrix.SpecialLinearGroup in
-/-- The bottom row of `(S * T * S⁻¹) ^ r` in `SL₂(ℤ)` has entries `-r` and `1`, so its automorphy
-factor at `z` is `-r z + 1`. -/
+/-- The bottom row of $`(S \cdot T \cdot S^{-1})^r` in $`\operatorname{SL}_2(\mathbb{Z})` has
+entries $`-r` and $`1`, so its automorphy factor at {lean}`z` is $`-r z + 1`. -/
 theorem denom_mapGL_STS_inv_pow (r : ℕ) (z : ℍ) :
     denom (mapGL ℝ ((S * T * S⁻¹ : SL(2, ℤ)) ^ r)) z = -(r : ℂ) * z + 1 := by
   let g : SL(2, ℤ) := (S * T * S⁻¹ : SL(2, ℤ)) ^ r
@@ -433,8 +479,8 @@ theorem denom_mapGL_STS_inv_pow (r : ℕ) (z : ℍ) :
   simp [algebraMap_int_eq]
 
 open Matrix.SpecialLinearGroup in
-/-- The denominators of `(S T S⁻¹) ^ (n * m)` at a point `z` are pairwise distinct as `m` varies,
-for `n > 0`. -/
+/-- The denominators of $`(S T S^{-1})^{n \cdot m}` at a point {lean}`z` are pairwise distinct as
+$`m` varies, for $`n > 0`. -/
 theorem denom_mapGL_STS_inv_pow_injective {n : ℕ} (hn : 0 < n) (z : ℍ) :
     Function.Injective fun m : ℕ ↦ denom (mapGL ℝ ((S * T * S⁻¹ : SL(2, ℤ)) ^ (n * m))) z :=
   fun m₁ m₂ hm ↦ by
@@ -451,14 +497,14 @@ namespace TauCeti
 
 open Complex Function Set
 
-/-- A point of the upper half-plane differs from every real number: the `upperHalfPlaneSet` form
-of Mathlib's `UpperHalfPlane.ne_ofReal`. -/
+/-- A point of the upper half-plane differs from every real number: the {name}`upperHalfPlaneSet`
+form of Mathlib's {name}`UpperHalfPlane.ne_ofReal`. -/
 theorem sub_ofReal_ne_zero_of_mem_upperHalfPlaneSet {w : ℂ} (hw : w ∈ upperHalfPlaneSet)
     (p : ℝ) : w - p ≠ 0 :=
   sub_ne_zero.mpr (UpperHalfPlane.ne_ofReal ⟨w, hw⟩ p)
 
-/-- For `p < q`, the real fractional-linear transformation sending `p` to infinity
-and `q` to zero preserves the upper half-plane bijectively. -/
+/-- For $`p < q`, the real fractional-linear transformation sending {lean}`p` to infinity
+and {lean}`q` to zero preserves the upper half-plane bijectively. -/
 theorem bijOn_sub_div_sub_upperHalfPlaneSet {p q : ℝ} (hpq : p < q) :
     BijOn (fun z : ℂ => (z - (q : ℂ)) / (z - (p : ℂ)))
       upperHalfPlaneSet upperHalfPlaneSet := by
@@ -477,7 +523,8 @@ theorem bijOn_sub_div_sub_upperHalfPlaneSet {p q : ℝ} (hpq : p < q) :
   simpa only [UpperHalfPlane.range_coe] using
     hsemi.bijOn_range (MulAction.toPerm g).bijective UpperHalfPlane.coe_injective
 
-/-- `S : τ ↦ -1/τ` preserves the upper half-plane: `0 < (-1/τ).im` whenever `0 < τ.im`. -/
+/-- $`S : \tau \mapsto -1/\tau` preserves the upper half-plane: {lean}`0 < (-1/τ).im` whenever
+{lean}`0 < τ.im`. -/
 theorem im_neg_one_div_pos {τ : ℂ} (hτ : 0 < τ.im) : 0 < (-1 / τ).im := by
   simpa [neg_div, inv_neg] using UpperHalfPlane.im_inv_neg_coe_pos ⟨τ, hτ⟩
 

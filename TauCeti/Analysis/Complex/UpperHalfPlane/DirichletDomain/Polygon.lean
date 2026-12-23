@@ -13,16 +13,19 @@ public import TauCeti.Topology.Algebra.GroupAction.FreeLocus
 import TauCeti.Analysis.Complex.UpperHalfPlane.DirichletDomain.Faces
 import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex.Sides
 import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.HalfPlaneIntersection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact Dirichlet polygons
 
-A bounded hyperbolic Dirichlet domain of a properly discontinuous action on `ℍ` is the carrier of
-a compact convex polygon. Each side of the polygon is a Dirichlet face `dirichletFace p g`: the
-part of the domain on the perpendicular bisector of the centre `p` and a translate `g • p ≠ p`,
-with the domain on the side of `p`. In particular, for an isometric action with compact orbit
-space every Dirichlet domain is a compact convex polygon. This enumerates the vertices and sides
-of a compact Dirichlet polygon.
+A bounded hyperbolic Dirichlet domain of a properly discontinuous action on $`\mathbb{H}` is the
+carrier of a compact convex polygon. Each side of the polygon is a Dirichlet face
+$`\operatorname{dirichletFace}(p, g)`: the part of the domain on the perpendicular bisector of the
+centre $`p` and a translate $`g \cdot p \ne p`, with the domain on the side of $`p`. In particular,
+for an isometric action with compact orbit space every Dirichlet domain is a compact convex polygon.
+This enumerates the vertices and sides of a compact Dirichlet polygon.
 
 Conversely, for any convex polygon, possibly with ideal vertices, whose carrier is a Dirichlet
 domain, the sides are exactly the Dirichlet faces with two distinct points indexed by elements
@@ -30,23 +33,23 @@ moving the centre. A side lies in the boundary, which is covered by the locally 
 some face contains two of its points and hence lies on its supporting line.
 
 The statements combine the finite bisector descriptions of
-`TauCeti.UpperHalfPlane.exists_finset_dirichletDomain_eq_iInter_closure_leftHalfPlane` with
-`TauCeti.UpperHalfPlane.exists_compactConvexPolygon_carrier_eq_iInter_closure_leftHalfPlane`.
+{name}`TauCeti.UpperHalfPlane.exists_finset_dirichletDomain_eq_iInter_closure_leftHalfPlane` with
+{name}`TauCeti.UpperHalfPlane.exists_compactConvexPolygon_carrier_eq_iInter_closure_leftHalfPlane`.
 
 ## Main results
 
-* `TauCeti.UpperHalfPlane.exists_compactConvexPolygon_carrier_eq_dirichletDomain`: a bounded
-  Dirichlet domain is a compact convex polygon whose sides are Dirichlet faces.
-* `TauCeti.UpperHalfPlane.exists_compactConvexPolygon_carrier_eq_dirichletDomain_of_compactSpace`:
+* {forward}`TauCeti.UpperHalfPlane.exists_compactConvexPolygon_carrier_eq_dirichletDomain`: a
+  bounded Dirichlet domain is a compact convex polygon whose sides are Dirichlet faces.
+* {forward}`TauCeti.UpperHalfPlane.exists_compactConvexPolygon_carrier_eq_dirichletDomain_of_compactSpace`:
   the same for every Dirichlet domain of an isometric action with compact orbit space.
-* `TauCeti.UpperHalfPlane.ConvexPolygon.exists_side_eq_dirichletFace` and
-  `TauCeti.UpperHalfPlane.ConvexPolygon.exists_side_eq_dirichletFace_of_nontrivial`: the sides of
-  a Dirichlet polygon are its nondegenerate Dirichlet faces.
+* {forward}`TauCeti.UpperHalfPlane.ConvexPolygon.exists_side_eq_dirichletFace` and
+  {forward}`TauCeti.UpperHalfPlane.ConvexPolygon.exists_side_eq_dirichletFace_of_nontrivial`: the
+  sides of a Dirichlet polygon are its nondegenerate Dirichlet faces.
 
 ## References
 
-* Alan Beardon, *The Geometry of Discrete Groups*, §9.4.
-* Svetlana Katok, *Fuchsian Groups*, §3.2.
+* Alan Beardon, _The Geometry of Discrete Groups_, §9.4.
+* Svetlana Katok, _Fuchsian Groups_, §3.2.
 -/
 
 public section
@@ -58,10 +61,10 @@ namespace TauCeti.UpperHalfPlane
 
 variable {G : Type*}
 
-/-- **A bounded Dirichlet domain is a compact convex polygon.** For a properly discontinuous
-action on `ℍ`, a bounded Dirichlet domain centred at `p` is the carrier of a compact convex
-polygon. Each side is the Dirichlet face of an element `g` moving `p`, and the polygon lies on the
-side of `p` of the perpendicular bisector of `p` and `g • p`. -/
+/-- *A bounded Dirichlet domain is a compact convex polygon.* For a properly discontinuous action on
+$`\mathbb{H}`, a bounded Dirichlet domain centred at {lean}`p` is the carrier of a compact convex
+polygon. Each side is the Dirichlet face of an element $`g` moving {lean}`p`, and the polygon lies
+on the side of {lean}`p` of the perpendicular bisector of {lean}`p` and $`g \cdot p`. -/
 theorem exists_compactConvexPolygon_carrier_eq_dirichletDomain [SMul G ℍ]
     [ProperlyDiscontinuousSMul G ℍ] {p : ℍ} (hb : Bornology.IsBounded (dirichletDomain G p)) :
     ∃ (n : ℕ) (_ : NeZero n) (P : CompactConvexPolygon n), P.carrier = dirichletDomain G p ∧
@@ -87,9 +90,10 @@ theorem exists_compactConvexPolygon_carrier_eq_dirichletDomain [SMul G ℍ]
 
 variable (G)
 
-/-- **Dirichlet polygons of cocompact actions.** For a properly discontinuous isometric action on
-`ℍ` with compact orbit space, every Dirichlet domain is the carrier of a compact convex polygon
-whose sides are Dirichlet faces, as in `exists_compactConvexPolygon_carrier_eq_dirichletDomain`. -/
+/-- *Dirichlet polygons of cocompact actions.* For a properly discontinuous isometric action on
+$`\mathbb{H}` with compact orbit space, every Dirichlet domain is the carrier of a compact convex
+polygon whose sides are Dirichlet faces, as in
+{name}`exists_compactConvexPolygon_carrier_eq_dirichletDomain`. -/
 theorem exists_compactConvexPolygon_carrier_eq_dirichletDomain_of_compactSpace [Group G]
     [MulAction G ℍ] [IsIsometricSMul G ℍ] [ProperlyDiscontinuousSMul G ℍ]
     [CompactSpace (MulAction.orbitRel.Quotient G ℍ)] (p : ℍ) :
@@ -107,7 +111,7 @@ section ConvexPolygon
 variable {G} [SMul G ℍ] [ProperlyDiscontinuousSMul G ℍ] {n : ℕ} [NeZero n] {P : ConvexPolygon n}
   {p : ℍ}
 
-/-- **Nondegenerate Dirichlet faces are sides.** If a convex polygon, possibly with ideal vertices,
+/-- *Nondegenerate Dirichlet faces are sides.* If a convex polygon, possibly with ideal vertices,
 is a Dirichlet domain, then every Dirichlet face with two distinct points, indexed by an element
 moving the centre, is one of its sides. -/
 theorem ConvexPolygon.exists_side_eq_dirichletFace_of_nontrivial
@@ -124,7 +128,7 @@ theorem ConvexPolygon.exists_side_eq_dirichletFace_of_nontrivial
   obtain ⟨j, hj⟩ := P.exists_range_sideGeodesic_eq hk hxy hx hy
   exact ⟨j, by rw [← hj, P.carrier_inter_range_sideGeodesic]⟩
 
-/-- **Sides of a Dirichlet polygon are Dirichlet faces.** If a convex polygon, possibly with
+/-- *Sides of a Dirichlet polygon are Dirichlet faces.* If a convex polygon, possibly with
 ideal vertices, is a Dirichlet domain, then each of its sides is the Dirichlet face of an element
 moving the centre. -/
 theorem ConvexPolygon.exists_side_eq_dirichletFace (hP : P.carrier = dirichletDomain G p)

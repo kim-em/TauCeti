@@ -10,22 +10,24 @@ import Mathlib.RingTheory.RootsOfUnity.Complex
 import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Ideal
 import TauCeti.Analysis.Complex.UpperHalfPlane.Stabilizer
 
+set_option doc.verso true
+
 /-!
 # Exact orders of finite vertex-cycle transformations
 
 The derivative of a side-pairing cycle transformation at its finite vertex is
-`exp (i * cycleAngleSum)`. Thus a cycle with angle sum `2π / t` has transformation of exact
-order `t`, including `t = 1`, and a cycle with angle sum less than `2π` has a nonidentity
-transformation. This supplies the finite-cycle relations used in polygon presentations.
-Neither discreteness nor a fundamental-domain assumption is needed: the angle condition alone
-determines this order. The converse angle condition for a fundamental polygon
+$`\exp(i \cdot \operatorname{cycleAngleSum})`. Thus a cycle with angle sum $`2\pi / t` has
+transformation of exact order $`t`, including $`t = 1`, and a cycle with angle sum less than $`2\pi`
+has a nonidentity transformation. This supplies the finite-cycle relations used in polygon
+presentations. Neither discreteness nor a fundamental-domain assumption is needed: the angle
+condition alone determines this order. The converse angle condition for a fundamental polygon
 requires no-overlap and is proved in
-`TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Vertex.Stabilizer`.
+{module -checked}`TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Vertex.Stabilizer`.
 
 ## References
 
-* Alan Beardon, *The Geometry of Discrete Groups*, Chapter 9.
-* Svetlana Katok, *Fuchsian Groups*, Chapter 3.
+* Alan Beardon, _The Geometry of Discrete Groups_, Chapter 9.
+* Svetlana Katok, _Fuchsian Groups_, Chapter 3.
 -/
 
 public section
@@ -53,8 +55,9 @@ theorem smulDeriv_cycleMap {j : Fin n} {z : ℍ} (hz : P.vertex j = .inl z) :
     simp only [← Complex.ofReal_cos, ← Complex.ofReal_sin, ← Real.Angle.cos_coe,
       ← Real.Angle.sin_coe, Complex.arg_cos_add_sin_mul_I_coe_angle]
 
-/-- If the angle sum at a finite vertex cycle is `2π / t`, its cycle transformation has exact
-order `t`. In particular, the relation cannot be shortened to a proper divisor of `t`. -/
+/-- If the angle sum at a finite vertex cycle is $`2\pi / t`, its cycle transformation has exact
+order {lean}`t`. In particular, the relation cannot be shortened to a proper divisor of {lean}`t`.
+-/
 theorem orderOf_cycleMap_of_cycleAngleSum {j : Fin n} {z : ℍ}
     (hz : P.vertex j = .inl z) {t : ℕ}
     (hangle : σ.cycleAngleSum j = 2 * π / t) : orderOf (σ.cycleMap j) = t := by
@@ -81,8 +84,8 @@ theorem orderOf_cycleMap_of_cycleAngleSum {j : Fin n} {z : ℍ}
   rw [he]
   exact (Complex.isPrimitiveRoot_exp t ht).eq_orderOf.symm
 
-/-- If the `M`-th tile around a finite vertex returns to the vertex after angles summing to `2π`,
-then the order of the cycle transformation times the cycle angle sum is `2π`. -/
+/-- If the {lean}`M`-th tile around a finite vertex returns to the vertex after angles summing to
+$`2\pi`, then the order of the cycle transformation times the cycle angle sum is $`2\pi`. -/
 theorem orderOf_cycleMap_mul_cycleAngleSum_of_sum_eq_two_pi {j : Fin n} {M : ℕ}
     (hjM : σ.next^[M] j = j)
     (hk' : ∑ l ∈ Finset.range M, P.interiorAngle (σ.next^[l] j) = 2 * π) :
@@ -105,9 +108,9 @@ theorem orderOf_cycleMap_mul_cycleAngleSum_of_sum_eq_two_pi {j : Fin n} {M : ℕ
     (eq_div_of_mul_eq ht (by rw [mul_comm]; exact hSt))]
   exact hSt
 
-/-- A finite vertex cycle whose angle sum is less than `2π` has a nonidentity cycle
+/-- A finite vertex cycle whose angle sum is less than $`2\pi` has a nonidentity cycle
 transformation: its derivative at the vertex is the rotation by that angle sum, which lies
-strictly between `0` and `2π`. -/
+strictly between $`0` and $`2\pi`. -/
 theorem cycleMap_ne_one_of_cycleAngleSum_lt {j : Fin n} (hj : (P.vertex j).isLeft)
     (hangle : σ.cycleAngleSum j < 2 * π) : σ.cycleMap j ≠ 1 := by
   intro h

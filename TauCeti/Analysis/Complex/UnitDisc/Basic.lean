@@ -10,45 +10,50 @@ public import Mathlib.Analysis.Normed.Module.Connected
 public import Mathlib.Topology.EMetricSpace.Paracompact
 import Mathlib.Analysis.Normed.Module.RCLike.Real
 import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic API for the complex unit disc
 
-This file collects small API lemmas for Mathlib's `Complex.UnitDisc` and
-`Complex.UnitClosedDisc`.
+This file collects small API lemmas for Mathlib's {name}`Complex.UnitDisc` and
+{name}`Complex.UnitClosedDisc`.
 
-* The `Circle` action on the disc: it fixes the origin and preserves nonzero points
-  (`Complex.UnitDisc.circle_smul_zero`, `Complex.UnitDisc.circle_smul_eq_zero`), it is jointly
-  continuous, a rotation is determined by its value at any one nonzero point
-  (`Complex.UnitDisc.circle_smul_left_injective`), and hence the circle acts faithfully on the
-  disc, which is nontrivial.
-* Compactness of the disc points of Euclidean norm at most `ρ < 1`
-  (`Complex.UnitDisc.isCompact_setOf_norm_le`), and openness of those of norm less than `ρ`
-  (`Complex.UnitDisc.isOpen_setOf_norm_lt`). Conversely, every compact subset of the disc lies in
-  the disc points of norm less than some `ρ₀ < 1`, and then also below any `ρ` between `ρ₀` and `1`
-  (`Complex.UnitDisc.exists_forall_norm_lt_of_isCompact`).
-* The inclusion of the open unit disc into `ℂ` is an open embedding
-  (`Complex.UnitDisc.isOpenEmbedding_coe`), so the open unit disc is Hausdorff; it is connected
-  (`Complex.UnitDisc.instConnectedSpace`) and not compact
-  (`Complex.UnitDisc.instNoncompactSpace`); it is contractible, metrizable and paracompact
-  (`Complex.UnitDisc.instContractibleSpace`, `Complex.UnitDisc.instParacompactSpace`), so vector
-  bundles pulled back to it are trivial. It is homeomorphic to the subtype
-  `Metric.ball 0 1` it is a type synonym of (`Complex.UnitDisc.homeomorphBall`). A point outside
-  a set of the disc with closed image in `ℂ` is the centre of a round disc missing that set
-  (`Complex.UnitDisc.exists_pos_forall_notMem_ball`); in particular every point of the disc is
-  isolated from the other points of a finite subset
-  (`Complex.UnitDisc.exists_pos_forall_mem_ball_eq`).
+* The {name}`Circle` action on the disc: it fixes the origin and preserves nonzero points
+  ({forward}`Complex.UnitDisc.circle_smul_zero`, {forward}`Complex.UnitDisc.circle_smul_eq_zero`),
+  it is jointly continuous, a rotation is determined by its value at any one nonzero point
+  ({forward}`Complex.UnitDisc.circle_smul_left_injective`), and hence the circle acts faithfully on
+  the disc, which is nontrivial.
+* Compactness of the disc points of Euclidean norm at most $`\rho < 1`
+  ({forward}`Complex.UnitDisc.isCompact_setOf_norm_le`), and openness of those of norm less than
+  $`\rho` ({forward}`Complex.UnitDisc.isOpen_setOf_norm_lt`). Conversely, every compact subset of
+  the disc lies in the disc points of norm less than some $`\rho_0 < 1`, and then also below any
+  $`\rho` between $`\rho_0` and $`1`
+  ({forward}`Complex.UnitDisc.exists_forall_norm_lt_of_isCompact`).
+* The inclusion of the open unit disc into $`\mathbb{C}` is an open embedding
+  ({forward}`Complex.UnitDisc.isOpenEmbedding_coe`), so the open unit disc is Hausdorff; it is
+  connected ({forward}`Complex.UnitDisc.instConnectedSpace`) and not compact
+  ({forward}`Complex.UnitDisc.instNoncompactSpace`); it is contractible, metrizable and paracompact
+  ({forward}`Complex.UnitDisc.instContractibleSpace`,
+  {forward}`Complex.UnitDisc.instParacompactSpace`), so vector bundles pulled back to it are
+  trivial. It is homeomorphic to the subtype {lean}`Metric.ball 0 1` it is a type synonym of
+  ({forward}`Complex.UnitDisc.homeomorphBall`). A point outside a set of the disc with closed image
+  in $`\mathbb{C}` is the centre of a round disc missing that set
+  ({forward}`Complex.UnitDisc.exists_pos_forall_notMem_ball`); in particular every point of the disc
+  is isolated from the other points of a finite subset
+  ({forward}`Complex.UnitDisc.exists_pos_forall_mem_ball_eq`).
 * Every point of the closed unit disc is a limit of points of the open disc: its neighbourhood
-  filter pulled back to the disc is nontrivial (`Complex.UnitDisc.comap_coe_nhds_neBot`).
-* The closed unit disc `Complex.UnitClosedDisc` is a compact, contractible, second countable
-  Hausdorff space, homeomorphic to the subtype `Metric.closedBall 0 1` it is a type synonym of
-  (`Complex.UnitClosedDisc.homeomorphClosedBall`).
-* Transport between a self-map of the bundled disc and a scalar representative `ℂ → ℂ` of it:
-  such a representative maps `Metric.ball 0 1` into itself
-  (`TauCeti.mapsTo_ball_of_forall_unitDisc_coe_eq`), and bijectively onto itself when the bundled
-  map is an equivalence (`TauCeti.bijOn_ball_of_unitDiscEquiv`).
-* The slit-plane criterion `TauCeti.one_sub_div_mem_slitPlane` for a disc point and a circle
-  point.
+  filter pulled back to the disc is nontrivial ({forward}`Complex.UnitDisc.comap_coe_nhds_neBot`).
+* The closed unit disc {name}`Complex.UnitClosedDisc` is a compact, contractible, second countable
+  Hausdorff space, homeomorphic to the subtype {lean}`Metric.closedBall 0 1` it is a type synonym of
+  ({forward}`Complex.UnitClosedDisc.homeomorphClosedBall`).
+* Transport between a self-map of the bundled disc and a scalar representative
+  $`\mathbb{C} \to \mathbb{C}` of it: such a representative maps {lean}`Metric.ball 0 1` into itself
+  ({forward}`TauCeti.mapsTo_ball_of_forall_unitDisc_coe_eq`), and bijectively onto itself when the
+  bundled map is an equivalence ({forward}`TauCeti.bijOn_ball_of_unitDiscEquiv`).
+* The slit-plane criterion {forward}`TauCeti.one_sub_div_mem_slitPlane` for a disc point and a
+  circle point.
 -/
 
 public section
@@ -58,40 +63,42 @@ open scoped Complex.UnitDisc
 
 namespace Complex.UnitDisc
 
-/-- Rotating the disc origin by a circle element fixes it. This is the `smul_zero`
-normalization for Mathlib's `Circle` action on `Complex.UnitDisc`, which is a bare
-`MulAction` and so does not get the generic `smul_zero` simp lemma. -/
+/-- Rotating the disc origin by a circle element fixes it. This is the {name}`smul_zero`
+normalization for Mathlib's {name}`Circle` action on {name}`Complex.UnitDisc`, which is a bare
+{name}`MulAction` and so does not get the generic {name}`smul_zero` simp lemma. -/
 @[simp]
 lemma circle_smul_zero (u : Circle) : u • (0 : 𝔻) = 0 := by
   ext
   simp
 
 /-- A circle rotation of a disc point vanishes exactly when the point does. This is the
-`smul_eq_zero` normalization for Mathlib's `Circle` action on `Complex.UnitDisc`. -/
+{name}`smul_eq_zero` normalization for Mathlib's {name}`Circle` action on {name}`Complex.UnitDisc`.
+-/
 @[simp]
 lemma circle_smul_eq_zero (u : Circle) {z : 𝔻} : u • z = 0 ↔ z = 0 := by
   simp [← coe_eq_zero]
 
-/-- The set of unit-disc points of Euclidean norm at most `ρ < 1` is compact: it is the preimage
-of the closed Euclidean ball of radius `ρ`, which the hypothesis `ρ < 1` places inside the open
-disc. -/
+/-- The set of unit-disc points of Euclidean norm at most $`\rho < 1` is compact: it is the preimage
+of the closed Euclidean ball of radius {lean}`ρ`, which the hypothesis $`\rho < 1` places inside the
+open disc. -/
 lemma isCompact_setOf_norm_le {ρ : ℝ} (hρ : ρ < 1) : IsCompact {z : 𝔻 | ‖(z : ℂ)‖ ≤ ρ} := by
   convert isEmbedding_coe.isInducing.isCompact_preimage' (isCompact_closedBall (0 : ℂ) ρ) _
   · simp
   · exact fun w hw => ⟨mk w ((mem_closedBall_zero_iff.1 hw).trans_lt hρ), rfl⟩
 
-/-- The set of unit-disc points of Euclidean norm less than `ρ` is open. -/
+/-- The set of unit-disc points of Euclidean norm less than {lean}`ρ` is open. -/
 lemma isOpen_setOf_norm_lt (ρ : ℝ) : IsOpen {z : 𝔻 | ‖(z : ℂ)‖ < ρ} :=
   isOpen_lt continuous_coe.norm continuous_const
 
-/-- Multiplying a unit-disc point by `w` with `‖w‖ < R` lands in the ball of radius `R`
-about `0`. -/
+/-- Multiplying a unit-disc point by {lean}`w` with $`\|w\| < R` lands in the ball of radius
+{lean}`R` about $`0`. -/
 theorem mul_coe_mem_ball {w : ℂ} {R : ℝ} (hw : ‖w‖ < R) (z : 𝔻) : w * z ∈ ball (0 : ℂ) R := by
   rw [mem_ball_zero_iff, norm_mul]
   exact (mul_le_of_le_one_right (norm_nonneg w) z.norm_lt_one.le).trans_lt hw
 
-/-- A compact subset of `𝔻` lies in the open disc of some radius `0 ≤ ρ₀ < 1` about `0`. The
-statement also provides a radius `ρ` strictly between `ρ₀` and `1`, at which to cut off. -/
+/-- A compact subset of $`\mathbb{D}` lies in the open disc of some radius $`0 \le \rho_0 < 1` about
+$`0`. The statement also provides a radius $`\rho` strictly between $`\rho_0` and $`1`, at which to
+cut off. -/
 theorem exists_forall_norm_lt_of_isCompact {K : Set 𝔻} (hK : IsCompact K) :
     ∃ ρ₀ ρ, 0 ≤ ρ₀ ∧ ρ₀ < ρ ∧ ρ < 1 ∧ ∀ z ∈ K, ‖(z : ℂ)‖ < ρ₀ := by
   obtain ⟨ρ₀, hρ₀, hKρ₀⟩ := exists_pos_lt_subset_ball zero_lt_one
@@ -100,12 +107,12 @@ theorem exists_forall_norm_lt_of_isCompact {K : Set 𝔻} (hK : IsCompact K) :
   obtain ⟨ρ, hρ₀ρ, hρ₁⟩ := exists_between hρ₀.2
   exact ⟨ρ₀, ρ, hρ₀.1.le, hρ₀ρ, hρ₁, fun z hz ↦ mem_ball_zero_iff.1 (hKρ₀ ⟨z, hz, rfl⟩)⟩
 
-/-- The inclusion of the open unit disc into `ℂ` is an open embedding. -/
+/-- The inclusion of the open unit disc into $`\mathbb{C}` is an open embedding. -/
 theorem isOpenEmbedding_coe : Topology.IsOpenEmbedding ((↑) : 𝔻 → ℂ) :=
   isOpen_ball.isOpenEmbedding_subtypeVal
 
 /-- A point of the closed unit disc is a limit of points of the open disc: its neighbourhood
-filter, pulled back to `𝔻`, is nontrivial. -/
+filter, pulled back to $`\mathbb{D}`, is nontrivial. -/
 theorem comap_coe_nhds_neBot {w : ℂ} (hw : ‖w‖ ≤ 1) :
     (Filter.comap ((↑) : 𝔻 → ℂ) (nhds w)).NeBot :=
   (mem_closure_iff_comap_neBot (s := ball (0 : ℂ) 1)).1
@@ -119,8 +126,8 @@ instance instT2Space : T2Space 𝔻 :=
 instance instConnectedSpace : ConnectedSpace 𝔻 :=
   Subtype.connectedSpace (isConnected_ball zero_lt_one)
 
-/-- The open unit disc is not compact: otherwise its image `Metric.ball 0 1` would be a nonempty
-clopen subset of `ℂ`, hence all of `ℂ`. -/
+/-- The open unit disc is not compact: otherwise its image {lean}`Metric.ball 0 1` would be a
+nonempty clopen subset of $`\mathbb{C}`, hence all of $`\mathbb{C}`. -/
 instance instNoncompactSpace : NoncompactSpace 𝔻 := by
   refine ⟨fun h ↦ ?_⟩
   have hrange : range ((↑) : 𝔻 → ℂ) = ball (0 : ℂ) 1 :=
@@ -132,15 +139,16 @@ instance instNoncompactSpace : NoncompactSpace 𝔻 := by
     (IsClopen.eq_univ ⟨hcl, isOpen_ball⟩ ⟨0, mem_ball_self one_pos⟩).symm ▸ mem_univ _
   simp at h1
 
-/-- If `K ⊆ 𝔻` has closed image in `ℂ` and `z ∉ K`, some round disc `B(z, R)` misses `K`. -/
+/-- If $`K \subseteq \mathbb{D}` has closed image in $`\mathbb{C}` and $`z \notin K`, some round
+disc $`B(z, R)` misses {lean}`K`. -/
 theorem exists_pos_forall_notMem_ball {K : Set 𝔻} (hK : IsClosed (((↑) : 𝔻 → ℂ) '' K))
     {z : 𝔻} (hz : z ∉ K) : ∃ R > 0, ∀ w ∈ K, (w : ℂ) ∉ ball (z : ℂ) R := by
   obtain ⟨R, hR, hRK⟩ := Metric.isOpen_iff.1 hK.isOpen_compl (z : ℂ) fun ⟨w, hw, hwz⟩ ↦
     hz (coe_injective hwz ▸ hw)
   exact ⟨R, hR, fun w hw hwb ↦ hRK hwb ⟨w, hw, rfl⟩⟩
 
-/-- Every point `z` of the unit disc has a round neighbourhood `B(z, R)` containing no point of a
-finite set `s ⊆ 𝔻` other than `z`. -/
+/-- Every point {lean}`z` of the unit disc has a round neighbourhood $`B(z, R)` containing no point
+of a finite set $`s \subseteq \mathbb{D}` other than {lean}`z`. -/
 theorem exists_pos_forall_mem_ball_eq (z : 𝔻) (s : Finset 𝔻) :
     ∃ R > 0, ∀ w ∈ s, (w : ℂ) ∈ ball (z : ℂ) R → w = z := by
   classical
@@ -152,24 +160,24 @@ theorem exists_pos_forall_mem_ball_eq (z : 𝔻) (s : Finset 𝔻) :
 instance instContinuousSMulCircle : ContinuousSMul Circle 𝔻 :=
   inferInstanceAs <| ContinuousSMul (sphere (0 : ℂ) 1) (ball (0 : ℂ) 1)
 
-/-- The open unit disc has more than one point: `0` and `1 / 2` are both in it. -/
+/-- The open unit disc has more than one point: $`0` and $`1 / 2` are both in it. -/
 instance instNontrivial : Nontrivial 𝔻 :=
   ⟨⟨mk 2⁻¹ (by norm_num), 0, by simp⟩⟩
 
-/-- **A rotation is determined by its value at a single nonzero point of the disc.** Multiplication
-by a nonzero complex number is injective, and the disc inherits that from `ℂ`. -/
+/-- *A rotation is determined by its value at a single nonzero point of the disc.* Multiplication
+by a nonzero complex number is injective, and the disc inherits that from $`\mathbb{C}`. -/
 theorem circle_smul_left_injective {z : 𝔻} (hz : z ≠ 0) :
     Function.Injective fun u : Circle => u • z := fun u v h => by
   simpa [← coe_inj, ← Circle.coe_inj, hz] using h
 
-/-- **The circle acts faithfully on the unit disc.** Only the trivial rotation fixes the whole
+/-- *The circle acts faithfully on the unit disc.* Only the trivial rotation fixes the whole
 disc, because the disc contains a nonzero point. -/
 instance instFaithfulSMulCircle : FaithfulSMul Circle 𝔻 where
   eq_of_smul_eq_smul h := by
     obtain ⟨z, hz⟩ := exists_ne (0 : 𝔻)
     exact circle_smul_left_injective hz (h z)
 
-/-- The identity, from the open unit disc to the subtype `ball (0 : ℂ) 1` it is a type synonym
+/-- The identity, from the open unit disc to the subtype {lean}`ball (0 : ℂ) 1` it is a type synonym
 of. -/
 noncomputable def homeomorphBall : 𝔻 ≃ₜ ball (0 : ℂ) 1 :=
   Homeomorph.refl _
@@ -187,7 +195,7 @@ instance instContractibleSpace : ContractibleSpace 𝔻 :=
   have := contractibleSpace_ball (x := (0 : ℂ)) zero_lt_one
   homeomorphBall.contractibleSpace
 
-/-- The open unit disc is metrizable, as a subspace of `ℂ`. -/
+/-- The open unit disc is metrizable, as a subspace of $`\mathbb{C}`. -/
 instance instMetrizableSpace : TopologicalSpace.MetrizableSpace 𝔻 :=
   isEmbedding_coe.metrizableSpace
 
@@ -200,7 +208,7 @@ end Complex.UnitDisc
 
 namespace Complex.UnitClosedDisc
 
-/-- The identity, from the closed unit disc to the subtype `closedBall (0 : ℂ) 1` it is a type
+/-- The identity, from the closed unit disc to the subtype {lean}`closedBall (0 : ℂ) 1` it is a type
 synonym of. -/
 noncomputable def homeomorphClosedBall : 𝕔𝔻 ≃ₜ closedBall (0 : ℂ) 1 :=
   Homeomorph.refl _
@@ -237,8 +245,8 @@ namespace TauCeti
 
 open Complex
 
-/-- For `w` on the unit circle and `ζ` in the open unit disc, `1 - ζ / w` lies in the slit plane,
-since `ζ / w` has norm less than one. -/
+/-- For {lean}`w` on the unit circle and {lean}`ζ` in the open unit disc, $`1 - \zeta / w` lies in
+the slit plane, since $`\zeta / w` has norm less than one. -/
 theorem one_sub_div_mem_slitPlane (w : Circle) {ζ : ℂ} (hζ : ζ ∈ ball (0 : ℂ) 1) :
     1 - ζ / w ∈ slitPlane := by
   rw [sub_eq_add_neg]
@@ -251,8 +259,8 @@ lemma mapsTo_ball_of_forall_unitDisc_coe_eq {e : 𝔻 → 𝔻} {f : ℂ → ℂ
   lift w to 𝔻 using mem_ball_zero_iff.1 hw
   simpa [← hf] using (e w).norm_lt_one
 
-/-- A self-equivalence of `Complex.UnitDisc`, read through a scalar representative, is a bijection
-of `Metric.ball 0 1` onto itself. -/
+/-- A self-equivalence of {name}`Complex.UnitDisc`, read through a scalar representative, is a
+bijection of {lean}`Metric.ball 0 1` onto itself. -/
 lemma bijOn_ball_of_unitDiscEquiv (E : 𝔻 ≃ 𝔻) {φ : ℂ → ℂ} (hφ : ∀ z : 𝔻, (E z : ℂ) = φ z) :
     BijOn φ (ball (0 : ℂ) 1) (ball (0 : ℂ) 1) := by
   refine ⟨mapsTo_ball_of_forall_unitDisc_coe_eq hφ, fun w₁ h₁ w₂ h₂ h => ?_, fun v hv => ?_⟩

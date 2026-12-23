@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Complex.UpperHalfPlane.DirichletDomain.Faces
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Bisector.Intersection
 
+set_option doc.verso true
+
 /-!
 # Regular points of Dirichlet faces
 
@@ -23,8 +25,8 @@ fixing the centre are excluded, and different elements with the same orbit centr
 
 ## References
 
-* Alan Beardon, *The Geometry of Discrete Groups*, §9.4.
-* Svetlana Katok, *Fuchsian Groups*, §3.2.
+* Alan Beardon, _The Geometry of Discrete Groups_, §9.4.
+* Svetlana Katok, _Fuchsian Groups_, §3.2.
 -/
 
 public section

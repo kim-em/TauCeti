@@ -8,20 +8,24 @@ module
 public import Mathlib.Analysis.Complex.Exponential
 import Mathlib.RingTheory.RootsOfUnity.Complex
 import TauCeti.Analysis.SpecialFunctions.Complex.CircleAddChar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The distance from `1` to a real multiple of a root of unity
+# The distance from $`1` to a real multiple of a root of unity
 
-Let `z ≠ 1` be a complex `m`-th root of unity. The points `z y` with a real number `y ≥ 0` form a
-ray which does not contain `1`. This file bounds the distance `‖1 - z‖` from below by `4 / m` and
-the distance `‖1 - z y‖` by `2 / m`. It also compares the distances for two values of `y`.
+Let $`z \ne 1` be a complex $`m`-th root of unity. The points $`z y` with a real number $`y \ge 0`
+form a ray which does not contain $`1`. This file bounds the distance $`\|1 - z\|` from below by
+$`4 / m` and the distance $`\|1 - z y\|` by $`2 / m`. It also compares the distances for two values
+of $`y`.
 
 ## Main results
 
-* `Complex.four_div_natCast_le_norm_one_sub`: `4 / m ≤ ‖1 - z‖`.
-* `Complex.two_div_natCast_le_norm_one_sub_mul`: `2 / m ≤ ‖1 - z y‖` for `y ≥ 0`.
-* `Complex.norm_one_sub_mul_le_mul_exp`: `‖1 - z v‖ ≤ ‖1 - z y‖ exp(m (y - v))` for `v ≤ y` and
-  `0 ≤ y`.
+* {forward}`Complex.four_div_natCast_le_norm_one_sub`: $`4 / m \le \|1 - z\|`.
+* {forward}`Complex.two_div_natCast_le_norm_one_sub_mul`: $`2 / m \le \|1 - z y\|` for $`y \ge 0`.
+* {forward}`Complex.norm_one_sub_mul_le_mul_exp`: $`\|1 - z v\| \le \|1 - z y\| \exp(m (y - v))` for
+  $`v \le y` and $`0 \le y`.
 -/
 
 public section
@@ -30,8 +34,8 @@ namespace Complex
 
 variable {m : ℕ}
 
-/-- An `m`-th root of unity `z ≠ 1` satisfies `4 / m ≤ ‖1 - z‖`. This is
-`ZMod.le_norm_stdAddChar_sub_one` for a root of unity which is given by its equation. -/
+/-- An {lean}`m`-th root of unity $`z \ne 1` satisfies $`4 / m \le \|1 - z\|`. This is
+{name}`ZMod.le_norm_stdAddChar_sub_one` for a root of unity which is given by its equation. -/
 theorem four_div_natCast_le_norm_one_sub {z : ℂ} (hz : z ^ m = 1) (hz₁ : z ≠ 1) :
     (4 : ℝ) / m ≤ ‖1 - z‖ := by
   rcases eq_or_ne m 0 with rfl | hm
@@ -53,7 +57,8 @@ theorem four_div_natCast_le_norm_one_sub {z : ℂ} (hz : z ^ m = 1) (hz₁ : z �
     _ ≤ ‖ZMod.stdAddChar (i : ZMod m) - 1‖ := ZMod.le_norm_stdAddChar_sub_one _
     _ = ‖1 - z‖ := by rw [hchar, norm_sub_rev]
 
-/-- An `m`-th root of unity `z ≠ 1` satisfies `2 / m ≤ ‖1 - z y‖` for every real `y ≥ 0`. -/
+/-- An {lean}`m`-th root of unity $`z \ne 1` satisfies $`2 / m \le \|1 - z y\|` for every real
+$`y \ge 0`. -/
 theorem two_div_natCast_le_norm_one_sub_mul {z : ℂ} (hz : z ^ m = 1) (hz₁ : z ≠ 1) {y : ℝ}
     (hy : 0 ≤ y) : (2 : ℝ) / m ≤ ‖1 - z * y‖ := by
   rcases eq_or_ne m 0 with rfl | hm
@@ -75,8 +80,9 @@ theorem two_div_natCast_le_norm_one_sub_mul {z : ℂ} (hz : z ^ m = 1) (hz₁ : 
     exact (four_div_natCast_le_norm_one_sub hz hz₁).trans htwo
   linarith
 
-/-- Let `z ≠ 1` be an `m`-th root of unity and let `v ≤ y` be real numbers with `0 ≤ y`. Then the
-norm of `1 - z v` is at most `exp(m (y - v))` times the norm of `1 - z y`. -/
+/-- Let $`z \ne 1` be an {lean}`m`-th root of unity and let $`v \le y` be real numbers with
+$`0 \le y`. Then the norm of {lean}`1 - z * v` is at most $`\exp(m(y - v))` times the norm of
+{lean}`1 - z * y`. -/
 theorem norm_one_sub_mul_le_mul_exp {z : ℂ} (hm : m ≠ 0) (hz : z ^ m = 1) (hz₁ : z ≠ 1) {v y : ℝ}
     (hy : 0 ≤ y) (hvy : v ≤ y) :
     ‖1 - z * v‖ ≤ ‖1 - z * y‖ * Real.exp (m * (y - v)) := by

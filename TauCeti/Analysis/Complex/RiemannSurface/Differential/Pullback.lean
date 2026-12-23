@@ -8,27 +8,30 @@ module
 public import TauCeti.Analysis.Complex.RiemannSurface.Differential.Divisor
 public import TauCeti.Analysis.Complex.RiemannSurface.Ramification
 
+set_option doc.verso true
+
 /-!
 # Pullback of meromorphic differentials
 
 Pullback of a complex covector field is composition with the manifold derivative. In local
-coordinates it sends `a(w) dw` to `a(f(z)) f'(z) dz`. Consequently, for a holomorphic map of
-local multiplicity `e > 0`,
+coordinates it sends $`a(w)\,dw` to $`a(f(z))\,f'(z)\,dz`. Consequently, for a holomorphic map of
+local multiplicity $`e > 0`,
 
-`ord_x(f*ω) = e * ord_(f x)(ω) + e - 1`.
+$`\operatorname{ord}_x(f\cdot\omega) = e \cdot \operatorname{ord}_{f x}(\omega) + e - 1`.
 
 On compact surfaces this gives the divisor identity
-`div(f*ω) = f*(div ω) + R_f`, the canonical-divisor input to analytic Riemann–Hurwitz, and
-taking degrees, `deg div(f*ω) = deg f · deg div ω + deg R_f`.
-The local statements require neither compactness nor connectedness; the divisor identity
-requires finite order of the target differential, since the divisor of the zero differential
-does not obey that identity.
+$`\operatorname{div}(f\cdot\omega) = f\cdot(\operatorname{div}(\omega)) + R_f`, the
+canonical-divisor input to analytic Riemann–Hurwitz, and taking degrees,
+$`\deg\operatorname{div}(f^*\omega) = \deg f \cdot \deg\operatorname{div}(\omega) + \deg R_f`. The
+local statements require neither compactness nor connectedness; the divisor identity requires finite
+order of the target differential, since the divisor of the zero differential does not obey that
+identity.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, GTM 81, §§9, 17: pullback of differentials
+* O. Forster, _Lectures on Riemann Surfaces_, GTM 81, §§9, 17: pullback of differentials
   and the ramification contribution to the canonical divisor.
-* R. Miranda, *Algebraic Curves and Riemann Surfaces*, Chapter IV §2: the local order
+* R. Miranda, _Algebraic Curves and Riemann Surfaces_, Chapter IV §2: the local order
   formula for pullback of a meromorphic differential.
 -/
 
@@ -213,8 +216,8 @@ theorem HolomorphicAt.pullback {ω : OneForm Y} {f : X → Y} {x : X}
   apply (holomorphicAt_def _ x).mpr
   exact ((hω'.comp hg).mul hg.deriv).congr (coeff_pullback_eventuallyEq ω hf).symm
 
-/-- **The ramification formula for differentials.** If `f` is holomorphic and nonconstant near
-`x`, pullback multiplies the order by its local multiplicity `e` and adds `e - 1`. -/
+/-- *The ramification formula for differentials.* If {lean}`f` is holomorphic and nonconstant near
+{lean}`x`, pullback multiplies the order by its local multiplicity $`e` and adds $`e - 1`. -/
 theorem order_pullback {ω : OneForm Y} {f : X → Y} {x : X}
     (hω : ω.MeromorphicAt (f x))
     (hf : ∀ᶠ y in 𝓝 x, MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) f y)
@@ -249,8 +252,8 @@ theorem order_pullback {ω : OneForm Y} {f : X → Y} {x : X}
     ← natCast_localMultiplicity hf.self_of_nhds.continuousAt hnc, ENat.map_natCast,
     WithTop.coe_natCast, order_def]
 
-/-- The pullback of a `1`-form meromorphic and of finite order at `f x` by a map holomorphic and
-nonconstant near `x` has finite order at `x`. -/
+/-- The pullback of a $`1`-form meromorphic and of finite order at {lean}`f x` by a map holomorphic
+and nonconstant near {lean}`x` has finite order at {lean}`x`. -/
 theorem order_pullback_ne_top {ω : OneForm Y} {f : X → Y} {x : X}
     (hω : ω.MeromorphicAt (f x)) (hω₀ : ω.order (f x) ≠ ⊤)
     (hf : ∀ᶠ y in 𝓝 x, MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) f y)
@@ -265,12 +268,13 @@ section Compact
 variable [CompactSpace X] [CompactSpace Y]
 
 omit [IsManifold 𝓘(ℂ) 1 X] [CompactSpace X] in
-/-- The preimage under a finite holomorphic map of the support of the divisor of `ω` is finite. -/
+/-- The preimage under a finite holomorphic map of the support of the divisor of {lean}`ω` is
+finite. -/
 theorem finite_preimage_support_divisor (f : FiniteHolomorphicMap X Y) (ω : OneForm Y) :
     (f ⁻¹' (ω.divisor.support : Set Y)).Finite :=
   ω.divisor.support.finite_toSet.preimage' fun y _ ↦ f.finite_fiber y
 
-/-- **The divisor formula for pullback of a meromorphic differential.** The correction to
+/-- *The divisor formula for pullback of a meromorphic differential.* The correction to
 pullback of its divisor is exactly the ramification divisor of the map. -/
 theorem divisor_pullback (ω : OneForm Y) (f : FiniteHolomorphicMap X Y)
     (hω : ∀ y, ω.MeromorphicAt y) (hω₀ : ∀ y, ω.order y ≠ ⊤) :
@@ -287,9 +291,9 @@ theorem divisor_pullback (ω : OneForm Y) (f : FiniteHolomorphicMap X Y)
     WithTop.untop₀_coe]
   ring
 
-/-- **Degree of the divisor of a pulled-back differential.** For a finite holomorphic map `f`
-of compact Riemann surfaces and a `1`-form `ω` meromorphic and of finite order everywhere,
-`deg div(f*ω) = deg f · deg div ω + deg R_f`. -/
+/-- *Degree of the divisor of a pulled-back differential.* For a finite holomorphic map {lean}`f`
+of compact Riemann surfaces and a $`1`-form {lean}`ω` meromorphic and of finite order everywhere,
+$`\deg\operatorname{div}(f^*\omega) = \deg f \cdot \deg\operatorname{div}(\omega) + \deg R_f`. -/
 theorem degree_divisor_pullback [T2Space X] [T2Space Y] [PreconnectedSpace Y] (ω : OneForm Y)
     (f : FiniteHolomorphicMap X Y) (hω : ∀ y, ω.MeromorphicAt y) (hω₀ : ∀ y, ω.order y ≠ ⊤) :
     AlgebraicGeometry.WeilDivisor.degree (ω.pullback f).divisor =

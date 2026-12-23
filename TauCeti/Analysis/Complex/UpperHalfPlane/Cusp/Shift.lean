@@ -10,25 +10,30 @@ public import Mathlib.Analysis.Meromorphic.TrailingCoefficient
 public import TauCeti.Analysis.Complex.VerticalStrip.AtImInfty
 import TauCeti.Analysis.Complex.Periodic.Basic
 
+set_option doc.verso true
+
 /-!
 # Complex shifts of meromorphic germs at a cusp
 
-Let `g` be meromorphic at `0` in the cusp coordinate `q = Periodic.qParam h τ` of width `h > 0`,
-and let `r` be a complex shift. The shifted pullback is
-`complexShiftCuspPullback h r g τ = Periodic.qParam h (r * τ) * g (Periodic.qParam h τ)`.
-All criteria in this file concern `Im τ → ∞` inside a closed vertical strip `a ≤ Re τ ≤ b`
-with `a ≤ b`, recorded as the filter `atImInftyInStrip a b`. The strip need not be a period
-strip: for example `a = -1/2`, `b = 1/2` covers Mathlib's fundamental domain.
+Let $`g` be meromorphic at $`0` in the cusp coordinate
+{forward_lean (ns := TauCeti.UpperHalfPlane)}`q = Function.Periodic.qParam h τ` of width $`h > 0`,
+and let $`r` be a complex shift. The shifted pullback is
+{forward_lean (ns := TauCeti.UpperHalfPlane)}`complexShiftCuspPullback h r g τ =
+Function.Periodic.qParam h (r * τ) * g (Function.Periodic.qParam h τ)`. All criteria in this file
+concern $`\operatorname{Im} \tau \to \infty` inside a closed vertical strip
+$`a \le \operatorname{Re} \tau \le b` with $`a \le b`, recorded as the filter
+$`\operatorname{atImInftyInStrip}(a, b)`. The strip need not be a period strip: for example
+$`a = -1/2`, $`b = 1/2` covers Mathlib's fundamental domain.
 
-If `meromorphicOrderAt g 0 = n₀`, then the shifted pullback is
-* bounded exactly when `0 ≤ Re (n₀ + r)`;
-* tends to zero exactly when `0 < Re (n₀ + r)`;
-* when `Re (n₀ + r) = 0`, has a limit exactly when `n₀ + r = 0`, and the limit is then
-  `meromorphicTrailingCoeffAt g 0`.
+If $`\operatorname{meromorphicOrderAt}(g, 0) = n_0`, then the shifted pullback is
+* bounded exactly when $`0 \le \operatorname{Re} (n_0 + r)`;
+* tends to zero exactly when $`0 < \operatorname{Re} (n_0 + r)`;
+* when $`\operatorname{Re} (n_0 + r) = 0`, has a limit exactly when $`n_0 + r = 0`, and the limit is
+  then $`\operatorname{meromorphicTrailingCoeffAt}(g, 0)`.
 
-The zero germ (`meromorphicOrderAt g 0 = ⊤`) pulls back to an eventually zero function. The
-coordinatewise versions for finite vectors of germs are stated with Mathlib's meromorphic order
-and trailing coefficient.
+The zero germ ($`\operatorname{meromorphicOrderAt}(g, 0) = \top`) pulls back to an eventually zero
+function. The coordinatewise versions for finite vectors of germs are stated with Mathlib's
+meromorphic order and trailing coefficient.
 -/
 
 open scoped Topology Real
@@ -44,14 +49,14 @@ public section
 
 noncomputable section
 
-/-- The cusp coordinate of width `h` tends to the punctured neighbourhood of `0` along
-`atImInftyInStrip a b`. -/
+/-- The cusp coordinate of width {lean}`h` tends to the punctured neighbourhood of $`0` along
+{lean}`atImInftyInStrip a b`. -/
 theorem tendsto_qParam_atImInftyInStrip {h : ℝ} (hh : 0 < h) (a b : ℝ) :
     Tendsto (Periodic.qParam h) (atImInftyInStrip a b) (𝓝[≠] 0) :=
   (Periodic.qParam_tendsto hh).mono_left (atImInftyInStrip_le_comap_im a b)
 
 /-- On the closed strip, the horizontal part of the exponent is bounded by
-`|s.im| * max |a| |b|`. -/
+{lean}`|s.im| * max |a| |b|`. -/
 private theorem neg_im_mul_re_le {a b : ℝ} {τ : ℂ} (hτ : τ ∈ verticalClosedStrip a b) (s : ℂ) :
     -(s.im * τ.re) ≤ |s.im| * max |a| |b| := by
   obtain ⟨ha, hb⟩ := hτ
@@ -123,8 +128,8 @@ theorem boundedAtFilter_qParam_mul_iff {h : ℝ} (hh : 0 < h) {a b : ℝ} (hab :
   simp only [norm_qParam_mul]
   rw [Real.isBigO_exp_comp_one, isBoundedUnder_exponent_iff hh hab]
 
-/-- The pullback of a germ `g` by the width-`h` cusp coordinate, multiplied by the complex
-shift `Periodic.qParam h (r * τ) = exp (2 * π * I * r * τ / h)`. -/
+/-- The pullback of a germ {lean}`g` by the width-{lean}`h` cusp coordinate, multiplied by the
+complex shift {lean}`Periodic.qParam h (r * τ) = Complex.exp (2 * π * I * r * τ / h)`. -/
 def complexShiftCuspPullback (h : ℝ) (r : ℂ) (g : ℂ → ℂ) (τ : ℂ) : ℂ :=
   Periodic.qParam h (r * τ) * g (Periodic.qParam h τ)
 
@@ -146,8 +151,8 @@ theorem tendsto_complexShiftCuspPullback_zero_of_meromorphicOrderAt_eq_top {g : 
     Tendsto (complexShiftCuspPullback h r g) (atImInftyInStrip a b) (𝓝 0) :=
   tendsto_const_nhds.congr' (complexShiftCuspPullback_eventuallyEq_zero hg hh a b r).symm
 
-/-- A germ of finite order `n₀` pulls back to a shifted monomial of exponent `n₀ + r` times a
-function tending to the nonzero trailing coefficient. -/
+/-- A germ of finite order {lean}`n₀` pulls back to a shifted monomial of exponent $`n_0 + r` times
+a function tending to the nonzero trailing coefficient. -/
 private theorem exists_eventuallyEq_complexShiftCuspPullback {g : ℂ → ℂ}
     (hg : MeromorphicAt g 0) {n₀ : ℤ} (hn : meromorphicOrderAt g 0 = n₀) {h : ℝ}
     (hh : 0 < h) (a b : ℝ) (r : ℂ) :
@@ -165,8 +170,8 @@ private theorem exists_eventuallyEq_complexShiftCuspPullback {g : ℂ → ℂ}
   congr 2
   ring
 
-/-- **Boundedness criterion.** A germ of finite order `n₀` has bounded shifted pullback inside
-the strip exactly when `0 ≤ Re (n₀ + r)`. -/
+/-- *Boundedness criterion.* A germ of finite order {lean}`n₀` has bounded shifted pullback inside
+the strip exactly when $`0 \le \operatorname{Re} (n_0 + r)`. -/
 theorem boundedAtFilter_complexShiftCuspPullback_iff {g : ℂ → ℂ} (hg : MeromorphicAt g 0)
     {n₀ : ℤ} (hn : meromorphicOrderAt g 0 = n₀) {h : ℝ} (hh : 0 < h) {a b : ℝ} (hab : a ≤ b)
     (r : ℂ) :
@@ -201,8 +206,8 @@ private theorem not_tendsto_complexShiftCuspPullback_zero {g : ℂ → ℂ} (hg 
   exact hu0 (norm_eq_zero.1 ((mul_eq_zero.1 (tendsto_nhds_unique h2 h1)).resolve_left
     (Real.exp_pos _).ne'))
 
-/-- **Vanishing criterion.** A germ of finite order `n₀` has shifted pullback tending to zero
-inside the strip exactly when `0 < Re (n₀ + r)`. -/
+/-- *Vanishing criterion.* A germ of finite order {lean}`n₀` has shifted pullback tending to zero
+inside the strip exactly when $`0 < \operatorname{Re} (n_0 + r)`. -/
 theorem tendsto_complexShiftCuspPullback_zero_iff {g : ℂ → ℂ} (hg : MeromorphicAt g 0)
     {n₀ : ℤ} (hn : meromorphicOrderAt g 0 = n₀) {h : ℝ} (hh : 0 < h) {a b : ℝ} (hab : a ≤ b)
     (r : ℂ) :
@@ -215,7 +220,7 @@ theorem tendsto_complexShiftCuspPullback_zero_iff {g : ℂ → ℂ} (hg : Meromo
   · obtain ⟨u, -, -, hut, heq⟩ := exists_eventuallyEq_complexShiftCuspPullback hg hn hh a b r
     simpa using ((tendsto_qParam_mul_atImInftyInStrip hh hs).mul hut).congr' heq.symm
 
-/-- When `n₀ + r = 0`, the shifted pullback of a germ of order `n₀` tends to its trailing
+/-- When $`n_0 + r = 0`, the shifted pullback of a germ of order {lean}`n₀` tends to its trailing
 coefficient. -/
 theorem tendsto_complexShiftCuspPullback_meromorphicTrailingCoeffAt {g : ℂ → ℂ}
     (hg : MeromorphicAt g 0) {n₀ : ℤ} (hn : meromorphicOrderAt g 0 = n₀) {h : ℝ}
@@ -227,7 +232,8 @@ theorem tendsto_complexShiftCuspPullback_meromorphicTrailingCoeffAt {g : ℂ →
   refine hut.congr' (heq.trans (.of_forall fun τ ↦ ?_)).symm
   simp [hs, Periodic.qParam]
 
-/-- For real `s.re = 0`, the shifted monomial at height `h / |s.im| * x` is a pure phase. -/
+/-- For real {lean}`s.re = 0`, the shifted monomial at height {lean}`h / |s.im| * x` is a pure
+phase. -/
 private theorem qParam_mul_I_mul_ofReal {h : ℝ} (hh : h ≠ 0) {s : ℂ} (hsre : s.re = 0)
     (x : ℝ) :
     Periodic.qParam h (s * (I * ((h / |s.im| * x : ℝ) : ℂ))) =
@@ -240,8 +246,8 @@ private theorem qParam_mul_I_mul_ofReal {h : ℝ} (hh : h ≠ 0) {s : ℂ} (hsre
   push_cast
   ring
 
-/-- Shifting the height parameter by an integer does not change a phase `exp (2πi k x)` with
-`k = ±1`. -/
+/-- Shifting the height parameter by an integer does not change a phase $`\exp(2\pi i k x)` with
+$`k = \pm1`. -/
 private theorem exp_phase_add_nat {k : ℝ} (hk : k = 1 ∨ k = -1) (n : ℕ) (t : ℝ) :
     Complex.exp (-(2 * π * I * ((k * (n + t) : ℝ) : ℂ))) =
       Complex.exp (-(2 * π * I * ((k * t : ℝ) : ℂ))) := by
@@ -252,8 +258,8 @@ private theorem exp_phase_add_nat {k : ℝ} (hk : k = 1 ∨ k = -1) (n : ℕ) (t
       m * (2 * π * I) + -(2 * π * I * ((k * t : ℝ) : ℂ)) by rw [hm]; push_cast; ring,
     Complex.exp_add, Complex.exp_int_mul_two_pi_mul_I, one_mul]
 
-/-- **Finite-limit criterion.** If `Re (n₀ + r) = 0`, the shifted pullback of a germ of order
-`n₀` has a limit inside the strip exactly when `n₀ + r = 0`. -/
+/-- *Finite-limit criterion.* If $`\operatorname{Re} (n_0 + r) = 0`, the shifted pullback of a germ
+of order {lean}`n₀` has a limit inside the strip exactly when $`n_0 + r = 0`. -/
 theorem exists_tendsto_complexShiftCuspPullback_iff {g : ℂ → ℂ} (hg : MeromorphicAt g 0)
     {n₀ : ℤ} (hn : meromorphicOrderAt g 0 = n₀) {h : ℝ} (hh : 0 < h) {a b : ℝ} (hab : a ≤ b)
     (r : ℂ) (hre : ((n₀ : ℂ) + r).re = 0) :
@@ -298,7 +304,7 @@ theorem exists_tendsto_complexShiftCuspPullback_iff {g : ℂ → ℂ} (hg : Mero
   exact hu0 ((mul_eq_zero.1 (h0.symm.trans (CharZero.eq_neg_self_iff.1 h1))).resolve_left
     (Periodic.qParam_ne_zero _))
 
-/-- The coordinatewise shifted pullback `complexShiftCuspPullback h (r i) (g i)`. -/
+/-- The coordinatewise shifted pullback {lean}`fun i ↦ complexShiftCuspPullback h (r i) (g i) τ`. -/
 def complexShiftCuspVector {ι : Type*} (h : ℝ) (r : ι → ℂ) (g : ι → ℂ → ℂ) (τ : ℂ) :
     ι → ℂ :=
   fun i ↦ complexShiftCuspPullback h (r i) (g i) τ
@@ -308,8 +314,8 @@ def complexShiftCuspVector {ι : Type*} (h : ℝ) (r : ι → ℂ) (g : ι → �
     complexShiftCuspVector h r g τ i = complexShiftCuspPullback h (r i) (g i) τ :=
   (rfl)
 
-/-- Reduces a coordinatewise order condition at a germ of finite order `n` to the condition at
-`n`. -/
+/-- Reduces a coordinatewise order condition at a germ of finite order {lean}`n` to the condition at
+{lean}`n`. -/
 private theorem forall_meromorphicOrderAt_eq_iff {g : ℂ → ℂ} {n : ℤ}
     (hn : meromorphicOrderAt g 0 = n) {P : ℤ → Prop} :
     (∀ m : ℤ, meromorphicOrderAt g 0 = m → P m) ↔ P n :=
@@ -321,7 +327,7 @@ private theorem forall_meromorphicOrderAt_eq_of_top {g : ℂ → ℂ}
   fun _ hm ↦ (WithTop.top_ne_coe (hg.symm.trans hm)).elim
 
 /-- A finite vector of meromorphic germs has bounded shifted pullback exactly when every
-coordinate of finite order `n` satisfies `0 ≤ Re (n + r i)`. -/
+coordinate of finite order $`n` satisfies $`0 \le \operatorname{Re}(n + r(i))`. -/
 theorem boundedAtFilter_complexShiftCuspVector_iff {ι : Type*} [Fintype ι] {g : ι → ℂ → ℂ}
     (hg : ∀ i, MeromorphicAt (g i) 0) {h : ℝ} (hh : 0 < h) {a b : ℝ} (hab : a ≤ b)
     (r : ι → ℂ) :
@@ -337,7 +343,7 @@ theorem boundedAtFilter_complexShiftCuspVector_iff {ι : Type*} [Fintype ι] {g 
     exact boundedAtFilter_complexShiftCuspPullback_iff (hg i) hn.symm hh hab (r i)
 
 /-- A vector of meromorphic germs has shifted pullback tending to zero exactly when every
-coordinate of finite order `n` satisfies `0 < Re (n + r i)`. -/
+coordinate of finite order $`n` satisfies $`0 < \operatorname{Re}(n + r(i))`. -/
 theorem tendsto_complexShiftCuspVector_zero_iff {ι : Type*} {g : ι → ℂ → ℂ}
     (hg : ∀ i, MeromorphicAt (g i) 0) {h : ℝ} (hh : 0 < h) {a b : ℝ} (hab : a ≤ b)
     (r : ι → ℂ) :
@@ -352,7 +358,7 @@ theorem tendsto_complexShiftCuspVector_zero_iff {ι : Type*} {g : ι → ℂ →
     rw [forall_meromorphicOrderAt_eq_iff hn.symm]
     exact tendsto_complexShiftCuspPullback_zero_iff (hg i) hn.symm hh hab (r i)
 
-/-- If every coordinate of finite order `n` satisfies `n + r i = 0`, the shifted vector tends
+/-- If every coordinate of finite order $`n` satisfies $`n + r(i) = 0`, the shifted vector tends
 to the vector of trailing coefficients. -/
 theorem tendsto_complexShiftCuspVector_meromorphicTrailingCoeffAt {ι : Type*}
     {g : ι → ℂ → ℂ} (hg : ∀ i, MeromorphicAt (g i) 0) {h : ℝ} (hh : 0 < h) (a b : ℝ)
@@ -368,8 +374,8 @@ theorem tendsto_complexShiftCuspVector_meromorphicTrailingCoeffAt {ι : Type*}
     exact tendsto_complexShiftCuspPullback_meromorphicTrailingCoeffAt (hg i) hn.symm hh a b
       (r i) (hs i n hn.symm)
 
-/-- If every coordinate of finite order `n` satisfies `Re (n + r i) = 0`, the shifted vector has
-a limit exactly when every such coordinate satisfies `n + r i = 0`. -/
+/-- If every coordinate of finite order $`n` satisfies $`\operatorname{Re}(n + r(i)) = 0`, the
+shifted vector has a limit exactly when every such coordinate satisfies $`n + r(i) = 0`. -/
 theorem exists_tendsto_complexShiftCuspVector_iff {ι : Type*} {g : ι → ℂ → ℂ}
     (hg : ∀ i, MeromorphicAt (g i) 0) {h : ℝ} (hh : 0 < h) {a b : ℝ} (hab : a ≤ b)
     {r : ι → ℂ}
@@ -382,7 +388,7 @@ theorem exists_tendsto_complexShiftCuspVector_iff {ι : Type*} {g : ι → ℂ �
     ⟨L i, ?_⟩
   exact tendsto_pi_nhds.1 hL i
 
-/-- Under the hypotheses of `exists_tendsto_complexShiftCuspVector_iff`, any limit of the
+/-- Under the hypotheses of {name}`exists_tendsto_complexShiftCuspVector_iff`, any limit of the
 shifted vector is the vector of trailing coefficients. -/
 theorem eq_meromorphicTrailingCoeffAt_of_tendsto_complexShiftCuspVector {ι : Type*}
     {g : ι → ℂ → ℂ} (hg : ∀ i, MeromorphicAt (g i) 0) {h : ℝ} (hh : 0 < h) {a b : ℝ}

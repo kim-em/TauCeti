@@ -8,15 +8,19 @@ module
 public import TauCeti.Analysis.Complex.UpperHalfPlane.DirichletDomain.Faces
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Geodesic.ExtSegment
 public import TauCeti.Topology.Order.Interval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unbounded faces of hyperbolic Dirichlet domains
 
-An unbounded equality face of a hyperbolic Dirichlet domain is either a geodesic ray or a
-complete geodesic line. In the ray case the face has one finite endpoint and one ideal endpoint;
-in the line case both endpoints are ideal. This supplies the unbounded sides and ideal vertices
-needed when assembling a cuspidal Dirichlet polygon. Combined with the bounded case, every
-nonempty face is one extended geodesic segment (`exists_dirichletFace_eq_extGeodesicSegment`).
+An unbounded equality face of a hyperbolic Dirichlet domain is either a geodesic ray or a complete
+geodesic line. In the ray case the face has one finite endpoint and one ideal endpoint; in the line
+case both endpoints are ideal. This supplies the unbounded sides and ideal vertices needed when
+assembling a cuspidal Dirichlet polygon. Combined with the bounded case, every nonempty face is one
+extended geodesic segment
+({forward (full := TauCeti.UpperHalfPlane.exists_dirichletFace_eq_extGeodesicSegment)}`exists_dirichletFace_eq_extGeodesicSegment`).
 
 The result does not assume finite covolume or finite-sidedness. It applies to an individual face
 for any family of translates of the centre: the face is a closed order-connected interval in its
@@ -24,8 +28,8 @@ supporting geodesic, and unboundedness determines which kind of extended segment
 
 ## References
 
-* Alan Beardon, *The Geometry of Discrete Groups*, §9.4.
-* Svetlana Katok, *Fuchsian Groups*, §3.2.
+* Alan Beardon, _The Geometry of Discrete Groups_, §9.4.
+* Svetlana Katok, _Fuchsian Groups_, §3.2.
 -/
 
 public section

@@ -7,11 +7,15 @@ module
 
 public import TauCeti.Analysis.Complex.RiemannSurface.Degree
 public import TauCeti.GroupTheory.Perm.OrbitCount.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cycle-type comparisons for fibres of finite holomorphic maps
 
-Compares local multiplicities on a fibre with `fullCycleType` and `orbitCount` of a permutation.
+Compares local multiplicities on a fibre with {name}`Equiv.Perm.fullCycleType` and
+{forward_lean (ns := TauCeti.RiemannSurface.FiniteHolomorphicMap)}`orbitCount` of a permutation.
 -/
 
 public section
@@ -24,7 +28,8 @@ variable {X Y : Type*} [TopologicalSpace X] [ChartedSpace ℂ X]
   [TopologicalSpace Y] [ChartedSpace ℂ Y] {α : Type*} [Fintype α] [DecidableEq α]
   (f : FiniteHolomorphicMap X Y) {y : Y} {σ : Equiv.Perm α}
 
-/-- If local multiplicities over `y` match `fullCycleType σ`, `(f ⁻¹' {y}).ncard = orbitCount σ`. -/
+/-- If local multiplicities over {lean}`y` match $`\operatorname{fullCycleType}(\sigma)`,
+{lean}`(f ⁻¹' {y}).ncard = orbitCount σ`. -/
 theorem ncard_preimage_singleton_eq_orbitCount
     (h : (f.finite_fiber y).toFinset.val.map (localMultiplicity f) = Equiv.Perm.fullCycleType σ) :
     (f ⁻¹' {y}).ncard = orbitCount σ :=

@@ -8,20 +8,25 @@ module
 public import TauCeti.Analysis.Complex.RiemannSurface.Differential.Residue.Basic
 public import TauCeti.Analysis.Complex.RiemannSurface.Differential.Sphere
 import TauCeti.Analysis.Contour.Residue.SimplePole
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Residues of `dz / z` on the Riemann sphere
+# Residues of $`dz / z` on the Riemann sphere
 
-The `1`-form `dz / z` on the Riemann sphere `OnePoint ℂ` has residue `1` at `0`
-(`TauCeti.RiemannSurface.OneForm.residue_inv_smul_sphereCoordinateDifferential_zero`) and `-1` at
-`∞` (`TauCeti.RiemannSurface.OneForm.residue_inv_smul_sphereCoordinateDifferential_infty`), the
-residue at `∞` being read in the inverted chart `w = 1/z`, where `dz / z = -dw / w`. The two
+The $`1`-form $`dz / z` on the Riemann sphere {lean}`OnePoint ℂ` has residue $`1` at $`0`
+({forward}`TauCeti.RiemannSurface.OneForm.residue_inv_smul_sphereCoordinateDifferential_zero`) and
+$`-1` at $`\infty`
+({forward}`TauCeti.RiemannSurface.OneForm.residue_inv_smul_sphereCoordinateDifferential_infty`), the
+residue at $`\infty` being read in the inverted chart $`w = 1/z`, where $`dz / z = -dw / w`. The two
 residues add up to zero, as the residue theorem on a compact Riemann surface
-(`TauCeti.RiemannSurface.OneForm.sum_residue_eq_zero`) requires.
+({name (scope := "TauCeti.Analysis.Complex.RiemannSurface.Differential.Residue.Theorem")}`TauCeti.RiemannSurface.OneForm.sum_residue_eq_zero`)
+requires.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
   §10 (the residue theorem).
 -/
 
@@ -33,9 +38,9 @@ open scoped Manifold
 
 namespace TauCeti.RiemannSurface.OneForm
 
-/-! ### Check: the form `dz / z` on the sphere -/
+/-! ### Check: the form $`dz / z` on the sphere -/
 
-/-- The `1`-form `dz / z` on the sphere, in the affine and inverted charts. -/
+/-- The $`1`-form $`dz / z` on the sphere, in the affine and inverted charts. -/
 private theorem coeff_inv_smul_sphereCoordinateDifferential_invChart {w : ℂ} (hw : w ≠ 0) :
     (((affineChart : OnePoint ℂ → ℂ))⁻¹ • sphereCoordinateDifferential).coeff invChart w =
       -w⁻¹ := by
@@ -44,7 +49,7 @@ private theorem coeff_inv_smul_sphereCoordinateDifferential_invChart {w : ℂ} (
     invChart_symm_of_ne_zero hw, affineChart_coe, inv_inv]
   field_simp
 
-/-- The form `dz / z` has residue `1` at `0`. -/
+/-- The form $`dz / z` has residue $`1` at $`0`. -/
 theorem residue_inv_smul_sphereCoordinateDifferential_zero :
     (((affineChart : OnePoint ℂ → ℂ))⁻¹ • sphereCoordinateDifferential).residue
       ((0 : ℂ) : OnePoint ℂ) = 1 := by
@@ -56,7 +61,7 @@ theorem residue_inv_smul_sphereCoordinateDifferential_zero :
     simp
   rw [this, Contour.residue_sub_inv]
 
-/-- The form `dz / z` has residue `-1` at `∞`. -/
+/-- The form $`dz / z` has residue $`-1` at $`\infty`. -/
 theorem residue_inv_smul_sphereCoordinateDifferential_infty :
     (((affineChart : OnePoint ℂ → ℂ))⁻¹ • sphereCoordinateDifferential).residue ∞ = -1 := by
   rw [residue_def, chartAt_infty, invChart_infty,

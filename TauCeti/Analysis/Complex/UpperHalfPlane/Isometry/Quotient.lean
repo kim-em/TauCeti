@@ -16,28 +16,32 @@ import TauCeti.Analysis.Convex.Lipschitz
 import TauCeti.Topology.Algebra.ConstMulAction.TorsionFree
 import TauCeti.Topology.Covering.Quotient.Lift
 
+set_option doc.verso true
+
 /-!
 # Lifting isometries of hyperbolic quotients
 
-Every isometry between the metric orbit spaces of discrete torsion-free subgroups
-of `PGL(2, ℝ)` lifts to a projective real isometry of the upper half-plane. The lift
-conjugates the source subgroup onto the target, and any other lift differs by left
-multiplication by an element of the target subgroup. Orientation-reversing classes
-are included, and no compactness or smoothness hypothesis is required.
+Every isometry between the metric orbit spaces of discrete torsion-free subgroups of
+$`\operatorname{PGL}(2, \mathbb{R})` lifts to a projective real isometry of the upper half-plane.
+The lift conjugates the source subgroup onto the target, and any other lift differs by left
+multiplication by an element of the target subgroup. Orientation-reversing classes are included, and
+no compactness or smoothness hypothesis is required.
 
-Discrete projective subgroups act properly discontinuously because their positive
-determinant part has index at most two and pulls back to a discrete subgroup of
-`PSL(2, ℝ)`. Torsion-freeness then makes the orbit projections covering maps.
-The universal-cover comparison gives a homeomorphism lifting the quotient isometry.
-Local preservation of distance, integrated along hyperbolic geodesics for this
-homeomorphism and its inverse, makes the lift isometric. The projective isometry
-classification identifies it with an element of `PGL(2, ℝ)`.
+Discrete projective subgroups act properly discontinuously because their positive determinant part
+has index at most two and pulls back to a discrete subgroup of $`\operatorname{PSL}(2, \mathbb{R})`.
+Torsion-freeness then makes the orbit projections covering maps. The universal-cover comparison
+gives a homeomorphism lifting the quotient isometry. Local preservation of distance, integrated
+along hyperbolic geodesics for this homeomorphism and its inverse, makes the lift isometric. The
+projective isometry classification identifies it with an element of
+$`\operatorname{PGL}(2, \mathbb{R})`.
 
 The covering and deck comparison follows the Apache 2.0 formalization
 [shuxuezhuyi/lean-low-dimensional-topology](https://github.com/shuxuezhuyi/lean-low-dimensional-topology),
-revision `87c21bb4fc1850e4008020b21dc35b8d2e913655`; the adapted steps are credited in
-`TauCeti.Topology.Algebra.ConstMulAction.TorsionFree` and
-`TauCeti.Topology.Covering.Quotient.Lift`.
+revision [87c21bb4fc1850e4008020b21dc35b8d2e913655][leanlowdimensionaltopology-87c21bb]; the adapted
+steps are credited in {module}`TauCeti.Topology.Algebra.ConstMulAction.TorsionFree` and
+{module}`TauCeti.Topology.Covering.Quotient.Lift`.
+
+[leanlowdimensionaltopology-87c21bb]: https://github.com/shuxuezhuyi/lean-low-dimensional-topology/tree/87c21bb4fc1850e4008020b21dc35b8d2e913655
 -/
 
 public section

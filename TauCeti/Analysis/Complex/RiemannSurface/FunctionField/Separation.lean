@@ -8,32 +8,35 @@ module
 public import TauCeti.Analysis.Complex.RiemannSurface.FunctionField
 import Mathlib.Algebra.Module.Submodule.Union
 import TauCeti.Analysis.Complex.RiemannSurface.FunctionField.Holomorphic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separating finitely many points by one meromorphic function
 
-Let `X` be a connected Riemann surface and `s` a finite set of points of `X`. If every two
-distinct points of `s` are separated by some meromorphic function, then a single meromorphic
-function separates all of them at once, and it can be chosen without poles on `s`
-(`TauCeti.RiemannSurface.MeromorphicFunction.exists_forall_ne_infty_and_injOn`).
+Let $`X` be a connected Riemann surface and $`s` a finite set of points of $`X`. If every two
+distinct points of $`s` are separated by some meromorphic function, then a single meromorphic
+function separates all of them at once, and it can be chosen without poles on $`s`
+({forward}`TauCeti.RiemannSurface.MeromorphicFunction.exists_forall_ne_infty_and_injOn`).
 
-The pairwise separators may have poles on `s`. Each is first replaced by `(g - c)⁻¹` for a
-constant `c` that `g` does not take on `s`; this has no poles on `s` and still separates the same
-two points. The meromorphic functions without poles on `s` form a `ℂ`-subspace
-(`TauCeti.RiemannSurface.MeromorphicFunction.holomorphicSubalgebra s`) on which evaluation
-at a point of `s` is linear, and each pair `x ≠ y` of points of `s` gives the nonzero linear form
-`f ↦ f(x) - f(y)` on it. A vector space over an infinite field is not a finite union of proper
-subspaces (`Module.Dual.exists_forall_ne_zero_of_forall_exists`), so a generic linear combination
-of the separators avoids the kernels of all these forms at once.
+The pairwise separators may have poles on $`s`. Each is first replaced by $`(g - c)^{-1}` for a
+constant $`c` that $`g` does not take on $`s`; this has no poles on $`s` and still separates the
+same two points. The meromorphic functions without poles on $`s` form a $`\mathbb{C}`-subspace
+({name}`TauCeti.RiemannSurface.MeromorphicFunction.holomorphicSubalgebra` of $`s`) on which
+evaluation at a point of $`s` is linear, and each pair $`x \ne y` of points of $`s` gives the
+nonzero linear form $`f \mapsto f(x) - f(y)` on it. A vector space over an infinite field is not a
+finite union of proper subspaces ({name}`Module.Dual.exists_forall_ne_zero_of_forall_exists`), so a
+generic linear combination of the separators avoids the kernels of all these forms at once.
 
-This is the fibre-separation step of the degree theorem for `M(X) / ℂ(t)`: a meromorphic function
-taking `n` distinct values on an unbranched fibre of a degree-`n` map to the sphere has degree `n`
-over `ℂ(t)`.
+This is the fibre-separation step of the degree theorem for $`M(X) / \mathbb{C}(t)`: a meromorphic
+function taking $`n` distinct values on an unbranched fibre of a degree-$`n` map to the sphere has
+degree $`n` over $`\mathbb{C}(t)`.
 
 ## Main results
 
-* `TauCeti.RiemannSurface.MeromorphicFunction.exists_forall_ne_infty_and_injOn`: finitely many
-  pairwise separated points are separated by one meromorphic function without poles at them.
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.exists_forall_ne_infty_and_injOn`: finitely
+  many pairwise separated points are separated by one meromorphic function without poles at them.
 -/
 
 public noncomputable section
@@ -47,8 +50,8 @@ namespace TauCeti.RiemannSurface.MeromorphicFunction
 variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(ℂ) 1 X]
   [ConnectedSpace X] {s : Set X}
 
-/-- A separator of two points of a finite set `s` can be replaced by one without poles on `s`:
-`(g - c)⁻¹`, for a constant `c` that `g` does not take on `s`. -/
+/-- A separator of two points of a finite set {lean}`s` can be replaced by one without poles on
+{lean}`s`: $`(g - c)^{-1}`, for a constant $`c` that {lean}`g` does not take on {lean}`s`. -/
 private theorem exists_forall_ne_infty_and_ne (hs : s.Finite) {x y : X} (hx : x ∈ s)
     (hy : y ∈ s) {g : MeromorphicFunction X} (hg : g x ≠ g y) :
     ∃ h : MeromorphicFunction X, (∀ z ∈ s, h z ≠ ∞) ∧ h x ≠ h y := by
@@ -81,10 +84,10 @@ private theorem exists_forall_ne_infty_and_ne (hs : s.Finite) {x y : X} (hx : x 
     rw [hfin x hx a ha.symm, hfin y hy b hb.symm, Ne, coe_eq_coe, inv_inj, sub_left_inj]
     exact fun h ↦ hg (by rw [← ha, ← hb, h])
 
-/-- **Separating finitely many points by one meromorphic function.** On a connected Riemann
-surface, if every two distinct points of a finite set `s` are separated by some meromorphic
-function, then a single meromorphic function without poles on `s` takes pairwise distinct values
-at the points of `s`. -/
+/-- *Separating finitely many points by one meromorphic function.* On a connected Riemann surface,
+if every two distinct points of a finite set {lean}`s` are separated by some meromorphic function,
+then a single meromorphic function without poles on {lean}`s` takes pairwise distinct values at the
+points of {lean}`s`. -/
 theorem exists_forall_ne_infty_and_injOn (hs : s.Finite)
     (hsep : s.Pairwise fun x y ↦ ∃ g : MeromorphicFunction X, g x ≠ g y) :
     ∃ f : MeromorphicFunction X, (∀ x ∈ s, f x ≠ ∞) ∧ s.InjOn f := by

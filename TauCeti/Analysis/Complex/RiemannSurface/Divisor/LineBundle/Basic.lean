@@ -15,44 +15,51 @@ import TauCeti.Geometry.Manifold.VectorBundle.LocalFrame
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Coordinates
 import TauCeti.Topology.ContinuousOn.PuncturedNhds
 import TauCeti.Topology.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sheaf of a line bundle with a meromorphic section is a divisor sheaf
 
-Let `L` be a holomorphic line bundle on a Riemann surface `X`, and let `s` be a section of `L`
-which is meromorphic everywhere: at each point `x`, the coordinate of `s` in the trivialization of
-`L` at `x` is meromorphic at `x`. Suppose its order there is `D x` for a divisor `D`. Division by
-`s` identifies the sheaf `𝒪(L)` of holomorphic sections of `L` with the sheaf `𝒪_D` of
-meromorphic functions with divisor at least `-D`
-(`TauCeti.RiemannSurface.holomorphicSectionSheafIsoDivisorSheaf`): a section `t` goes to the
-function `t / s`, and a function `f` goes back to the section `f s`.
+Let $`L` be a holomorphic line bundle on a Riemann surface $`X`, and let $`s` be a section of $`L`
+which is meromorphic everywhere: at each point $`x`, the coordinate of $`s` in the trivialization of
+$`L` at $`x` is meromorphic at $`x`. Suppose its order there is $`D(x)` for a divisor $`D`. Division
+by $`s` identifies the sheaf $`\mathcal{O}(L)` of holomorphic sections of $`L` with the sheaf
+$`\mathcal{O}_D` of meromorphic functions with divisor at least $`-D`
+({forward}`TauCeti.RiemannSurface.holomorphicSectionSheafIsoDivisorSheaf`): a section $`t` goes to
+the function $`t / s`, and a function $`f` goes back to the section $`f s`.
 
-The ratio of two vectors of a fibre of `L` is the same in every trivialization
-(`Bundle.Trivialization.coordRatio_eq_coordRatio`), so `t / s` is a function on `X`, read at each
-point in the trivialization there (`Bundle.Trivialization.coordRatio`). Only the values of `s` off
-a closed discrete set matter: both maps fill in removable singularities, and the map to `𝒪_D`
-resets the values at the poles allowed by `D`.
-Off a closed discrete set they are the pointwise operations `t ↦ t / s` and `f ↦ f s`
-(`TauCeti.RiemannSurface.holomorphicSectionsEquivDivisorSections_smul` and
-`TauCeti.RiemannSurface.holomorphicSectionsEquivDivisorSections_symm_apply`).
+The ratio of two vectors of a fibre of $`L` is the same in every trivialization
+({name}`Bundle.Trivialization.coordRatio_eq_coordRatio`), so $`t / s` is a function on $`X`, read at
+each point in the trivialization there ({name}`Bundle.Trivialization.coordRatio`). Only the values
+of $`s` off a closed discrete set matter: both maps fill in removable singularities, and the map to
+$`\mathcal{O}_D` resets the values at the poles allowed by $`D`. Off a closed discrete set they are
+the pointwise operations $`t \mapsto t / s` and $`f \mapsto f s`
+({forward}`TauCeti.RiemannSurface.holomorphicSectionsEquivDivisorSections_smul` and
+{forward}`TauCeti.RiemannSurface.holomorphicSectionsEquivDivisorSections_symm_apply`).
 
 ## Main definitions
 
-* `TauCeti.RiemannSurface.holomorphicSectionsEquivDivisorSections`: division by `s` on sections
-  over an open set.
-* `TauCeti.RiemannSurface.holomorphicSectionSheafIsoDivisorSheaf`: the isomorphism `𝒪(L) ≅ 𝒪_D`.
+* {forward}`TauCeti.RiemannSurface.holomorphicSectionsEquivDivisorSections`: division by $`s` on
+  sections over an open set.
+* {forward}`TauCeti.RiemannSurface.holomorphicSectionSheafIsoDivisorSheaf`: the isomorphism
+  $`\mathcal{O}(L) \cong \mathcal{O}_D`.
 
 ## Implementation notes
 
-The construction follows `TauCeti/Analysis/Complex/RiemannSurface/Differential/Twist.lean`, where
-division by a meromorphic `1`-form identifies `Ω_D` with `𝒪_E`, on sections
-(`TauCeti.RiemannSurface.differentialSectionsEquivDivisorSections`) and as sheaves
-(`TauCeti.RiemannSurface.differentialSheafIsoDivisorSheaf`). As there, the inverse laws are
-checked on punctured neighbourhoods (`TauCeti.RiemannSurface.divisorSections_ext_nhdsNE`).
+The construction follows
+{module -checked}`TauCeti.Analysis.Complex.RiemannSurface.Differential.Twist`, where division by a
+meromorphic $`1`-form identifies $`\Omega_D` with $`\mathcal{O}_E`, on sections
+({name (scope := "TauCeti.Analysis.Complex.RiemannSurface.Differential.Twist")}`TauCeti.RiemannSurface.differentialSectionsEquivDivisorSections`)
+and as sheaves
+({name (scope := "TauCeti.Analysis.Complex.RiemannSurface.Differential.Twist")}`TauCeti.RiemannSurface.differentialSheafIsoDivisorSheaf`).
+As there, the inverse laws are checked on punctured neighbourhoods
+({name}`TauCeti.RiemannSurface.divisorSections_ext_nhdsNE`).
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
   §29 (the sheaf of a divisor as the sheaf of a line bundle with a meromorphic section).
 -/
 
@@ -78,14 +85,14 @@ section Fibre
 
 omit [IsManifold 𝓘(ℂ) 1 X]
 
-/-- The product of a function `f` and a section `s`, read at `y` in the trivialization at `y`,
-with its removable singularity at `y` filled in. -/
+/-- The product of a function {lean}`f` and a section {lean}`s`, read at {lean}`y` in the
+trivialization at {lean}`y`, with its removable singularity at {lean}`y` filled in. -/
 private def multiplyValue (s : ∀ x, L x) (f : X → ℂ) (y : X) : L y :=
   (trivializationAt ℂ L y).symm y
     (OnePoint.affineChart (sphereMap (fun z ↦ f z * (trivializationAt ℂ L y ⟨z, s z⟩).2) y))
 
-/-- At a point where `f` and the coordinate of `s` are continuous, `multiplyValue s f` is
-`f • s`. -/
+/-- At a point where {lean}`f` and the coordinate of {lean}`s` are continuous,
+{lean}`multiplyValue s f` is $`f \cdot s`. -/
 private theorem multiplyValue_eq_smul {s : ∀ x, L x} {f : X → ℂ} {y : X}
     (hf : ContinuousAt f y) (hs : ContinuousAt (fun z ↦ (trivializationAt ℂ L y ⟨z, s z⟩).2) y) :
     multiplyValue s f y = f y • s y := by
@@ -102,7 +109,8 @@ section Sections
 variable [ContMDiffVectorBundle ω ℂ L 𝓘(ℂ)] {s : ∀ x, L x} {D : WeilDivisor X} {U : Opens X}
 
 omit [IsManifold 𝓘(ℂ) 1 X] [ContMDiffVectorBundle ω ℂ L 𝓘(ℂ)] in
-/-- A holomorphic section over `U`, extended by zero, is holomorphic near every point of `U`. -/
+/-- A holomorphic section over {lean}`U`, extended by zero, is holomorphic near every point of
+{lean}`U`. -/
 private theorem eventually_contMDiffAt_extend
     (t : (holomorphicSectionSheaf 𝓘(ℂ) ℂ L).obj.obj (op U)) {x : X} (hx : x ∈ U) :
     ∀ᶠ y in 𝓝 x, ContMDiffAt 𝓘(ℂ) (𝓘(ℂ).prod 𝓘(ℂ, ℂ)) ω
@@ -115,12 +123,12 @@ variable (hs : ∀ x, MeromorphicAt (fun z ↦ (trivializationAt ℂ L x ⟨z, s
 include hs hD
 
 omit [IsManifold 𝓘(ℂ) 1 X] [ContMDiffVectorBundle ω ℂ L 𝓘(ℂ)] in
-/-- The section `s` does not vanish on a punctured neighbourhood of any point. -/
+/-- The section {lean}`s` does not vanish on a punctured neighbourhood of any point. -/
 private theorem eventually_ne_zero (x : X) : ∀ᶠ y in 𝓝[≠] x, s y ≠ 0 :=
   eventually_ne_zero_of_meromorphicOrderAt_ne_top (hs x) (by rw [hD x]; exact WithTop.coe_ne_top)
 
-/-- The quotient by `s` of a section holomorphic near `x` is meromorphic at `x`, with order at
-least `-D x`. -/
+/-- The quotient by {lean}`s` of a section holomorphic near {lean}`x` is meromorphic at {lean}`x`,
+with order at least {lean}`-D x`. -/
 private theorem meromorphicAt_coordRatio {t : ∀ x, L x} {x : X}
     (ht : ∀ᶠ y in 𝓝 x,
       ContMDiffAt 𝓘(ℂ) (𝓘(ℂ).prod 𝓘(ℂ, ℂ)) ω (fun z ↦ TotalSpace.mk' ℂ z (t z)) y) :
@@ -146,8 +154,8 @@ private theorem meromorphicAt_coordRatio {t : ∀ x, L x} {x : X}
     (by simpa using meromorphicOrderAt_nonneg_of_continuousAt hc.self_of_nhds.continuousAt)
     (by rw [meromorphicOrderAt_inv, hD x]; simp)
 
-/-- If `f` is a local section of `𝒪_D` near `x`, then `multiplyValue s f` is a section of `L`
-which is holomorphic at `x`. -/
+/-- If {lean}`f` is a local section of $`\mathcal{O}_D` near {lean}`x`, then
+{lean}`multiplyValue s f` is a section of {lean}`L` which is holomorphic at {lean}`x`. -/
 private theorem contMDiffAt_multiplyValue {f : X → ℂ} {x : X}
     (hf : ∀ᶠ y in 𝓝 x, IsDivisorSectionAt D f y) :
     ContMDiffAt 𝓘(ℂ) (𝓘(ℂ).prod 𝓘(ℂ, ℂ)) ω
@@ -177,7 +185,8 @@ private theorem contMDiffAt_multiplyValue {f : X → ℂ} {x : X}
   · simp only [multiplyValue, ← he, e.apply_mk_symm hx]
     rfl
 
-/-- Division of a holomorphic section of `L` over `U` by `s`, as a section of `𝒪_D`. -/
+/-- Division of a holomorphic section of {lean}`L` over {lean}`U` by {lean}`s`, as a section of
+$`\mathcal{O}_D`. -/
 private def divideSection (t : (holomorphicSectionSheaf 𝓘(ℂ) ℂ L).obj.obj (op U)) :
     divisorSections D U :=
   ⟨toDivisorSection D (fun y ↦ (trivializationAt ℂ L y).coordRatio (s y)
@@ -186,8 +195,8 @@ private def divideSection (t : (holomorphicSectionSheaf 𝓘(ℂ) ℂ L).obj.obj
       (meromorphicAt_coordRatio hs hD (eventually_contMDiffAt_extend t hx)).elim
         isDivisorSectionAt_toDivisorSection⟩
 
-/-- Off a closed discrete subset of `U`, `divideSection t` is `t / s`: `(t / s) s = t` on a
-punctured neighbourhood of every point of `U`. -/
+/-- Off a closed discrete subset of {lean}`U`, {name}`divideSection` applied to {lean}`t` is
+$`t / s`: $`(t / s)\, s = t` on a punctured neighbourhood of every point of {lean}`U`. -/
 private theorem toDivisorSection_coordRatio_smul_eventuallyEq
     (t : (holomorphicSectionSheaf 𝓘(ℂ) ℂ L).obj.obj (op U)) {x : X} (hx : x ∈ U) :
     ∀ᶠ y in 𝓝[≠] x, toDivisorSection D (fun z ↦ (trivializationAt ℂ L z).coordRatio (s z)
@@ -205,7 +214,8 @@ private theorem divideSection_smul_eventuallyEq
     (toDivisorSection_coordRatio_smul_eventuallyEq hs hD t x.property)] with y hy
   exact hy.trans (extendSectionByZero_apply_coe _ y)
 
-/-- Multiplication of a section of `𝒪_D` over `U` by `s`, as a holomorphic section of `L`. -/
+/-- Multiplication of a section of $`\mathcal{O}_D` over {lean}`U` by {lean}`s`, as a holomorphic
+section of {lean}`L`. -/
 private def multiplySection (f : divisorSections D U) :
     (holomorphicSectionSheaf 𝓘(ℂ) ℂ L).obj.obj (op U) :=
   ofContMDiff (fun y : U ↦ multiplyValue s (Subtype.val.extend f.val 0) y) fun x ↦
@@ -219,8 +229,8 @@ private theorem multiplySection_apply (f : divisorSections D U) (y : U) :
   ofContMDiff_apply _ _ y
 
 omit hD in
-/-- Off a closed discrete subset of `U`, `multiplySection f` is `f s`: the two agree on a
-punctured neighbourhood of every point of `U`. -/
+/-- Off a closed discrete subset of {lean}`U`, {name}`multiplySection` applied to {lean}`f` is
+$`f s`: the two agree on a punctured neighbourhood of every point of {lean}`U`. -/
 private theorem multiplyValue_extend_eventuallyEq (f : divisorSections D U) {x : X} (hx : x ∈ U) :
     ∀ᶠ y in 𝓝[≠] x, multiplyValue s (Subtype.val.extend f.val 0) y =
       Subtype.val.extend f.val 0 y • s y := by
@@ -241,12 +251,13 @@ omit [IsManifold 𝓘(ℂ) 1 X] [ContMDiffVectorBundle ω ℂ L 𝓘(ℂ)] in
 private theorem eventually_apply_ne_zero (x : U) : ∀ᶠ y : U in 𝓝[≠] x, s y ≠ 0 :=
   (tendsto_subtype_val_nhdsNE x).eventually (eventually_ne_zero hs hD x)
 
-/-- **Division by `s` on sections.** If `s` is a section of a holomorphic line bundle `L` which
-is meromorphic everywhere, with order `D x` at every point `x`, then `t ↦ t / s` identifies the
-holomorphic sections of `L` over `U` with the sections of `𝒪_D` over `U`. Off a closed discrete
-set it is the pointwise quotient
-(`TauCeti.RiemannSurface.holomorphicSectionsEquivDivisorSections_smul`), and its inverse is
-`f ↦ f s` (`TauCeti.RiemannSurface.holomorphicSectionsEquivDivisorSections_symm_apply`). -/
+/-- *Division by {lean}`s` on sections.* If {lean}`s` is a section of a holomorphic line bundle
+{lean}`L` which is meromorphic everywhere, with order $`D(x)` at every point $`x`, then
+$`t \mapsto t / s` identifies the holomorphic sections of {lean}`L` over {lean}`U` with the sections
+of $`\mathcal{O}_D` over {lean}`U`. Off a closed discrete set it is the pointwise quotient
+({forward}`TauCeti.RiemannSurface.holomorphicSectionsEquivDivisorSections_smul`), and its inverse is
+$`f \mapsto f s`
+({forward}`TauCeti.RiemannSurface.holomorphicSectionsEquivDivisorSections_symm_apply`). -/
 def holomorphicSectionsEquivDivisorSections (U : Opens X) :
     (holomorphicSectionSheaf 𝓘(ℂ) ℂ L).obj.obj (op U) ≃ₗ[ℂ] divisorSections D U where
   toFun := divideSection hs hD
@@ -276,21 +287,22 @@ def holomorphicSectionsEquivDivisorSections (U : Opens X) :
       with y h₁ h₂ hne
     exact smul_left_injective ℂ hne (h₁.trans h₂)
 
-/-- Off a closed discrete set, `holomorphicSectionsEquivDivisorSections` is the quotient by `s`:
-`(t / s) s = t`. -/
+/-- Off a closed discrete set, {name}`holomorphicSectionsEquivDivisorSections` is the quotient by
+{lean}`s`: $`(t / s)\, s = t`. -/
 theorem holomorphicSectionsEquivDivisorSections_smul
     (t : (holomorphicSectionSheaf 𝓘(ℂ) ℂ L).obj.obj (op U)) :
     ∀ᶠ y in codiscrete U, (holomorphicSectionsEquivDivisorSections hs hD U t).val y • s y = t y :=
   eventually_codiscrete_iff_forall_eventually_nhdsNE.2 (divideSection_smul_eventuallyEq hs hD t)
 
-/-- Off a closed discrete set, the inverse of `holomorphicSectionsEquivDivisorSections` is
-multiplication by `s`. -/
+/-- Off a closed discrete set, the inverse of {name}`holomorphicSectionsEquivDivisorSections` is
+multiplication by {lean}`s`. -/
 theorem holomorphicSectionsEquivDivisorSections_symm_apply (f : divisorSections D U) :
     ∀ᶠ y in codiscrete U, (holomorphicSectionsEquivDivisorSections hs hD U).symm f y =
       f.val y • s y :=
   eventually_codiscrete_iff_forall_eventually_nhdsNE.2 (multiplySection_eventuallyEq hs hD f)
 
-/-- `holomorphicSectionsEquivDivisorSections` commutes with restriction to a smaller open set. -/
+/-- {name}`holomorphicSectionsEquivDivisorSections` commutes with restriction to a smaller open set.
+-/
 private theorem holomorphicSectionsEquivDivisorSections_restrict {W : Opens X} (i : W ⟶ U)
     (t : (holomorphicSectionSheaf 𝓘(ℂ) ℂ L).obj.obj (op U)) :
     (holomorphicSectionsEquivDivisorSections hs hD W
@@ -312,7 +324,8 @@ section Sheaf
 
 variable [ContMDiffVectorBundle ω ℂ L 𝓘(ℂ)] {s : ∀ x, L x} {D : WeilDivisor X}
 
-/-- The component of `holomorphicSectionSheafIsoDivisorSheaf` on the sections over `U`. -/
+/-- The component of {forward}`holomorphicSectionSheafIsoDivisorSheaf` on the sections over
+{lean}`U`. -/
 private def holomorphicSectionSheafIsoDivisorSheafComponent
     (hs : ∀ x, MeromorphicAt (fun z ↦ (trivializationAt ℂ L x ⟨z, s z⟩).2) x)
     (hD : ∀ x, meromorphicOrderAt (fun z ↦ (trivializationAt ℂ L x ⟨z, s z⟩).2) x = D x)
@@ -321,11 +334,11 @@ private def holomorphicSectionSheafIsoDivisorSheafComponent
   ((holomorphicSectionsEquivDivisorSections hs hD U).trans
     (divisorSheafSectionsEquiv D U).symm).toModuleIso
 
-/-- **`𝒪(L) ≅ 𝒪_D` by division by a meromorphic section.** Let `s` be a section of a holomorphic
-line bundle `L` whose coordinate in the trivialization at each point `x` is meromorphic at `x`,
-of order `D x`. Then `t ↦ t / s` is an isomorphism from the sheaf of holomorphic sections of `L`
-to the sheaf `𝒪_D` of meromorphic functions with divisor at least `-D`, with inverse
-`f ↦ f s`. -/
+/-- *$`\mathcal{O}(L) \cong \mathcal{O}_D` by division by a meromorphic section.* Let {lean}`s` be a
+section of a holomorphic line bundle {lean}`L` whose coordinate in the trivialization at each point
+$`x` is meromorphic at $`x`, of order $`D(x)`. Then $`t \mapsto t / s` is an isomorphism from the
+sheaf of holomorphic sections of {lean}`L` to the sheaf $`\mathcal{O}_D` of meromorphic functions
+with divisor at least $`-D`, with inverse $`f \mapsto f s`. -/
 def holomorphicSectionSheafIsoDivisorSheaf (s : ∀ x, L x)
     (hs : ∀ x, MeromorphicAt (fun z ↦ (trivializationAt ℂ L x ⟨z, s z⟩).2) x)
     (hD : ∀ x, meromorphicOrderAt (fun z ↦ (trivializationAt ℂ L x ⟨z, s z⟩).2) x = D x) :
@@ -353,8 +366,8 @@ def holomorphicSectionSheafIsoDivisorSheaf (s : ∀ x, L x)
 variable (hs : ∀ x, MeromorphicAt (fun z ↦ (trivializationAt ℂ L x ⟨z, s z⟩).2) x)
   (hD : ∀ x, meromorphicOrderAt (fun z ↦ (trivializationAt ℂ L x ⟨z, s z⟩).2) x = D x)
 
-/-- On sections, `holomorphicSectionSheafIsoDivisorSheaf` is
-`holomorphicSectionsEquivDivisorSections`. -/
+/-- On sections, {name}`holomorphicSectionSheafIsoDivisorSheaf` is
+{name}`holomorphicSectionsEquivDivisorSections`. -/
 @[simp]
 theorem holomorphicSectionSheafIsoDivisorSheaf_hom_app (U : Opens X)
     (t : (holomorphicSectionSheaf 𝓘(ℂ) ℂ L).obj.obj (op U)) :
@@ -363,8 +376,8 @@ theorem holomorphicSectionSheafIsoDivisorSheaf_hom_app (U : Opens X)
       holomorphicSectionsEquivDivisorSections hs hD U t :=
   (divisorSheafSectionsEquiv D U).apply_symm_apply _
 
-/-- On sections, the inverse of `holomorphicSectionSheafIsoDivisorSheaf` is the inverse of
-`holomorphicSectionsEquivDivisorSections`. -/
+/-- On sections, the inverse of {name}`holomorphicSectionSheafIsoDivisorSheaf` is the inverse of
+{name}`holomorphicSectionsEquivDivisorSections`. -/
 @[simp]
 theorem holomorphicSectionSheafIsoDivisorSheaf_inv_app (U : Opens X)
     (f : (divisorSheaf D).obj.obj (op U)) :

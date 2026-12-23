@@ -9,19 +9,23 @@ public import TauCeti.Analysis.Complex.SiegelDomain
 public import TauCeti.Geometry.Symplectic.Complex.ImInner.Basic
 public import TauCeti.Topology.Algebra.Group.Heisenberg.Basic
 public import TauCeti.Topology.Algebra.Group.Heisenberg.Bilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Heisenberg translations of the Siegel domain
 
 In the Siegel model of the complex ball, the translations fixing infinity act simply
-transitively on each horosphere. We use horizontal coordinate `a` and vertical coordinate `t`
+transitively on each horosphere. We use horizontal coordinate $`a` and vertical coordinate $`t`
 for the translation
-`(u, v) ↦ (u + a, v + 2i ⟪a, u⟫ + i ‖a‖² + t)`.
+$`(u, v) \mapsto (u + a, v + 2i \langle a, u \rangle + i \|a\|^2 + t)`.
 With the inner product linear in the second variable, the real part of the cross term is
-`-2 Im ⟪a, u⟫`. Thus the group is the bilinear extension of
-`-2 • (imInnerSymplecticForm E).toBilinForm` from
-`TauCeti.GroupTheory.SpecificGroups.Heisenberg.Bilinear`. The vertical translations form
-the centre and, for nonzero horizontal space, the commutator subgroup.
+$`-2 \operatorname{Im} \langle a, u \rangle`. Thus the group is the bilinear extension, from
+{module}`TauCeti.GroupTheory.SpecificGroups.Heisenberg.Bilinear`, of $`-2` times the bilinear
+form ({name}`TauCeti.SymplecticForm.toBilinForm`) of {name}`TauCeti.imInnerSymplecticForm`.
+The vertical translations form the centre and, for nonzero horizontal space, the commutator
+subgroup.
 
 ## References
 
@@ -42,8 +46,9 @@ attribute [local instance] trivialMulDistribMulAction
 
 variable (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℂ E]
 
-/-- The Heisenberg group acting on the Siegel domain over `E`. The bilinear extension stores
-the central coordinate first. Use `SiegelHeisenberg.of a t` for the geometric order. -/
+/-- The Heisenberg group acting on the Siegel domain over {lean}`E`. The bilinear extension stores
+the central coordinate first. Use {forward}`TauCeti.SiegelHeisenberg.of` $`a` $`t` for the geometric
+order. -/
 noncomputable abbrev SiegelHeisenberg :=
   ((-2 : ℝ) • (imInnerSymplecticForm E).toBilinForm).bilinearFactorSet.Extension
 
@@ -57,7 +62,7 @@ instance : IsTopologicalGroup (SiegelHeisenberg E) := by
 
 variable {E}
 
-/-- Translation by `a` horizontally with real vertical parameter `t`. -/
+/-- Translation by {lean}`a` horizontally with real vertical parameter {lean}`t`. -/
 def of (a : E) (t : ℝ) : SiegelHeisenberg E := ⟨ofAdd t, ofAdd a⟩
 
 @[simp] theorem of_left (a : E) (t : ℝ) : (of a t).left = ofAdd t := (rfl)
@@ -76,7 +81,8 @@ def of (a : E) (t : ℝ) : SiegelHeisenberg E := ⟨ofAdd t, ofAdd a⟩
 @[simp] theorem of_eq_one_iff {a : E} {t : ℝ} : of a t = 1 ↔ a = 0 ∧ t = 0 := by
   rw [← of_zero_zero, of_inj]
 
-/-- Composition of translations includes the real part of the cross term `2i ⟪a, b⟫`. -/
+/-- Composition of translations includes the real part of the cross term $`2i \langle a, b \rangle`.
+-/
 @[simp] theorem of_mul_of (a b : E) (t s : ℝ) :
     of a t * of b s = of (a + b) (t + s - 2 * (⟪a, b⟫_ℂ).im) := by
   refine FactorSet.Extension.ext (toAdd.injective ?_) (toAdd.injective ?_)
@@ -88,7 +94,8 @@ def of (a : E) (t : ℝ) : SiegelHeisenberg E := ⟨ofAdd t, ofAdd a⟩
   rw [HeisenbergGroup.Bilinear.bilinearExtension_inv]
   simp [of]
 
-/-- The commutator of two translations is vertical, with parameter `-4 Im ⟪a, b⟫`. -/
+/-- The commutator of two translations is vertical, with parameter
+$`-4 \operatorname{Im} \langle a, b \rangle`. -/
 theorem commutatorElement_of_of (a b : E) (t s : ℝ) :
     ⁅of a t, of b s⁆ = of 0 (-4 * (⟪a, b⟫_ℂ).im) := by
   rw [HeisenbergGroup.Bilinear.bilinearExtension_commutatorElement_eq_inl]
@@ -134,8 +141,8 @@ theorem commutator_eq_center [Nontrivial E] :
 
 /-! ### Horospherical coordinates -/
 
-/-- Coordinates `(n, ρ)` on the ambient space. Each level of the height function is a copy
-of the Heisenberg group, with origin `(0, iρ)`. The Siegel domain corresponds to `ρ > 0`. -/
+/-- Coordinates $`(n, \rho)` on the ambient space. Each level of the height function is a copy
+of the Heisenberg group, with origin $`(0, i\rho)`. The Siegel domain corresponds to $`\rho > 0`. -/
 noncomputable def horosphericalCoords : E × ℂ ≃ₜ SiegelHeisenberg E × ℝ where
   toFun p := (of p.1 p.2.re, siegelHeight p)
   invFun p := (p.1.right.toAdd, (p.1.left.toAdd : ℂ) + (p.2 + ‖p.1.right.toAdd‖ ^ 2 : ℝ) * I)
@@ -164,7 +171,7 @@ noncomputable def horosphericalCoords : E × ℂ ≃ₜ SiegelHeisenberg E × �
       (g.right.toAdd, (g.left.toAdd : ℂ) + (c + ‖g.right.toAdd‖ ^ 2 : ℝ) * I) := (rfl)
 
 /-- Left multiplication in horospherical coordinates acts on the ambient space.
-The holomorphic translation formula is `of_smul`. -/
+The holomorphic translation formula is {forward}`of_smul`. -/
 noncomputable instance : SMul (SiegelHeisenberg E) (E × ℂ) where
   smul g p := horosphericalCoords.symm (g * (horosphericalCoords p).1, (horosphericalCoords p).2)
 
@@ -172,7 +179,7 @@ theorem horosphericalCoords_smul (g : SiegelHeisenberg E) (p : E × ℂ) :
     horosphericalCoords (g • p) = (g * (horosphericalCoords p).1, siegelHeight p) :=
   horosphericalCoords.apply_symm_apply _
 
-/-- Translations preserve height, including at the finite boundary `ρ = 0`. -/
+/-- Translations preserve height, including at the finite boundary $`\rho = 0`. -/
 @[simp] theorem siegelHeight_smul (g : SiegelHeisenberg E) (p : E × ℂ) :
     siegelHeight (g • p) = siegelHeight p :=
   congrArg Prod.snd (horosphericalCoords_smul g p)
@@ -191,7 +198,7 @@ instance : ContinuousSMul (SiegelHeisenberg E) (E × ℂ) where
     simp only [Function.comp_def, horosphericalCoords_smul]
     fun_prop
 
-/-- The affine formula for Heisenberg translations. The inner product is linear in `p.1`. -/
+/-- The affine formula for Heisenberg translations. The inner product is linear in {lean}`p.1`. -/
 theorem of_smul (a : E) (t : ℝ) (p : E × ℂ) :
     of a t • p = (p.1 + a, p.2 + 2 * I * ⟪a, p.1⟫_ℂ + I * ‖a‖ ^ 2 + t) := by
   apply horosphericalCoords.injective
@@ -264,8 +271,8 @@ theorem existsUnique_smul_eq_iff (p q : E × ℂ) :
 /-! ### The real Heisenberg group in complex dimension two -/
 
 /-- For the complex two-ball the translation group is the real Heisenberg group. The
-central coordinate changes by a factor `-1/4` and the quadratic correction `xy/2`, converting
-the alternating cocycle to `(x, y), (x', y') ↦ x y'`. -/
+central coordinate changes by a factor $`-1/4` and the quadratic correction $`xy/2`, converting
+the alternating cocycle to $`(x, y), (x', y') \mapsto x y'`. -/
 noncomputable def equivRealHeisenberg : SiegelHeisenberg ℂ ≃ₜ* HeisenbergGroup ℝ where
   toFun g := ⟨g.right.toAdd.re, g.right.toAdd.im,
     -g.left.toAdd / 4 + g.right.toAdd.re * g.right.toAdd.im / 2⟩

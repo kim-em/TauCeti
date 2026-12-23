@@ -12,46 +12,54 @@ import Mathlib.Analysis.Meromorphic.NormalForm
 import TauCeti.Geometry.Manifold.ChartedSpace
 import TauCeti.Geometry.Manifold.Complex.Analytic
 import TauCeti.Topology.OpenPartialHomeomorph.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Meromorphic functions as holomorphic maps to the Riemann sphere
 
-A meromorphic function `f : X → ℂ` on a Riemann surface `X` is the same thing as a holomorphic map
-`X → OnePoint ℂ` to the Riemann sphere which is not identically `∞`. This file constructs the
-forward direction. The map `TauCeti.RiemannSurface.sphereMap f` sends `x` to the limit of `f y` in
-`OnePoint ℂ` as `y` tends to `x` with `y ≠ x`. Thus it agrees with `f` at every point where `f` is
-continuous (`TauCeti.RiemannSurface.sphereMap_of_continuousAt`). For a meromorphic `f` it is `∞`
-exactly at the poles (`TauCeti.RiemannSurface.sphereMap_eq_infty_iff`). At a removable
-singularity it takes the limiting value, whatever value `f` itself was given there
-(`TauCeti.RiemannSurface.sphereMap_eq_coe_iff`).
+A meromorphic function $`f : X \to \mathbb{C}` on a Riemann surface $`X` is the same thing as a
+holomorphic map {forward_lean}`X → OnePoint ℂ` to the Riemann sphere which is not identically
+$`\infty`. This file constructs the forward direction. The map
+{forward}`TauCeti.RiemannSurface.sphereMap` applied to $`f` sends $`x` to the limit of $`f(y)` in
+{lean}`OnePoint ℂ` as $`y` tends to $`x` with $`y \ne x`. Thus it agrees with $`f` at every point
+where $`f` is continuous ({forward}`TauCeti.RiemannSurface.sphereMap_of_continuousAt`). For a
+meromorphic $`f` it is $`\infty` exactly at the poles
+({forward}`TauCeti.RiemannSurface.sphereMap_eq_infty_iff`). At a removable singularity it takes the
+limiting value, whatever value $`f` itself was given there
+({forward}`TauCeti.RiemannSurface.sphereMap_eq_coe_iff`).
 
 Holomorphy is checked in the two charts of the sphere
-(`TauCeti.RiemannSurface.mdifferentiableAt_sphereMap`). Away from the poles, the map read in the
-affine chart is the normal form of `f`, which is holomorphic by the removable singularity theorem.
-At a pole, it is read in the inverted chart as the normal form of the reciprocal `1 / f`. That
-function vanishes at the pole and is again holomorphic there.
+({forward}`TauCeti.RiemannSurface.mdifferentiableAt_sphereMap`). Away from the poles, the map read
+in the affine chart is the normal form of $`f`, which is holomorphic by the removable singularity
+theorem. At a pole, it is read in the inverted chart as the normal form of the reciprocal $`1 / f`.
+That function vanishes at the pole and is again holomorphic there.
 
-On a compact connected Riemann surface, a meromorphic function which is not constant near some
-point therefore gives a finite holomorphic map to the sphere
-(`TauCeti.RiemannSurface.FiniteHolomorphicMap.ofMeromorphic`), with finite fibres. This is the
-route from the existence of nonconstant meromorphic functions, as produced by the Riemann–Roch
+On a compact connected Riemann surface, a meromorphic function which is not constant near some point
+therefore gives a finite holomorphic map to the sphere
+({forward}`TauCeti.RiemannSurface.FiniteHolomorphicMap.ofMeromorphic`), with finite fibres. This is
+the route from the existence of nonconstant meromorphic functions, as produced by the Riemann–Roch
 theorem, to the degree theory of finite holomorphic maps.
 
 ## Main declarations
 
-* `TauCeti.RiemannSurface.sphereMap`: the map to the Riemann sphere defined by `f : X → ℂ`.
-* `TauCeti.RiemannSurface.sphereMap_of_continuousAt`,
-  `TauCeti.RiemannSurface.eventually_sphereMap_eq`, `TauCeti.RiemannSurface.sphereMap_eq_coe_iff`
-  and `TauCeti.RiemannSurface.sphereMap_eq_infty_iff`: its values.
-* `TauCeti.RiemannSurface.mdifferentiableAt_sphereMap` and
-  `TauCeti.RiemannSurface.mdifferentiable_sphereMap`: it is holomorphic when `f` is meromorphic.
-* `TauCeti.RiemannSurface.FiniteHolomorphicMap.ofMeromorphic`: the finite holomorphic map to the
-  sphere defined by a meromorphic function which is not constant near some point, on a compact
-  connected Riemann surface.
+* {forward}`TauCeti.RiemannSurface.sphereMap`: the map to the Riemann sphere defined by
+  $`f : X \to \mathbb{C}`.
+* {forward}`TauCeti.RiemannSurface.sphereMap_of_continuousAt`,
+  {forward}`TauCeti.RiemannSurface.eventually_sphereMap_eq`,
+  {forward}`TauCeti.RiemannSurface.sphereMap_eq_coe_iff` and
+  {forward}`TauCeti.RiemannSurface.sphereMap_eq_infty_iff`: its values.
+* {forward}`TauCeti.RiemannSurface.mdifferentiableAt_sphereMap` and
+  {forward}`TauCeti.RiemannSurface.mdifferentiable_sphereMap`: it is holomorphic when $`f` is
+  meromorphic.
+* {forward}`TauCeti.RiemannSurface.FiniteHolomorphicMap.ofMeromorphic`: the finite holomorphic map
+  to the sphere defined by a meromorphic function which is not constant near some point, on a
+  compact connected Riemann surface.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
   §1, Theorem 1.15.
 -/
 
@@ -74,13 +82,13 @@ theorem meromorphicOrderAt_affineChart_infty :
   convert h using 1 <;> simp [Pi.inv_def, Function.id_def]
 
 /-- Every integer power of the inverted coordinate is meromorphic on its chart, that is, away
-from `0`. -/
+from $`0`. -/
 theorem meromorphicAt_invChart_zpow {y : OnePoint ℂ} (hy : y ≠ ((0 : ℂ) : OnePoint ℂ)) (m : ℤ) :
     TauCeti.RiemannSurface.MeromorphicAt (fun y ↦ invChart y ^ m) y := by
   simpa using invChart.meromorphicAt_coordinate_zpow invChart_mem_maximalAtlas 0 m
     (by simpa [invChart_source] using hy)
 
-/-- The `m`-th power of the inverted coordinate has order `m` at `∞`. -/
+/-- The {lean}`m`-th power of the inverted coordinate has order {lean}`m` at $`\infty`. -/
 @[simp]
 theorem meromorphicOrderAt_invChart_zpow_infty (m : ℤ) :
     TauCeti.RiemannSurface.meromorphicOrderAt (fun y ↦ invChart y ^ m) (∞ : OnePoint ℂ) = m := by
@@ -88,7 +96,7 @@ theorem meromorphicOrderAt_invChart_zpow_infty (m : ℤ) :
     (x := (∞ : OnePoint ℂ)) (by simp [invChart_source, infty_ne_coe])
   simpa using h
 
-/-- Every power of the inverted coordinate has order `0` at the finite nonzero points. -/
+/-- Every power of the inverted coordinate has order $`0` at the finite nonzero points. -/
 theorem meromorphicOrderAt_invChart_zpow_coe {t : ℂ} (ht : t ≠ 0) (m : ℤ) :
     TauCeti.RiemannSurface.meromorphicOrderAt (fun y ↦ invChart y ^ m) (t : OnePoint ℂ) = 0 := by
   have h := invChart.meromorphicOrderAt_coordinate_zpow invChart_mem_maximalAtlas 0 m
@@ -101,13 +109,14 @@ namespace TauCeti.RiemannSurface
 
 variable {X : Type*} [TopologicalSpace X] {f : X → ℂ} {x : X}
 
-/-- The map to the Riemann sphere `OnePoint ℂ` defined by a function `f : X → ℂ`, typically on a
-Riemann surface: its value at `x` is the limit of `f y` in `OnePoint ℂ` as `y` tends to `x` with
-`y ≠ x`. It agrees with `f` wherever `f` is continuous
-(`TauCeti.RiemannSurface.sphereMap_of_continuousAt`). When `f` is meromorphic it is `∞` exactly
-at the poles of `f` (`TauCeti.RiemannSurface.sphereMap_eq_infty_iff`), and it is holomorphic
-(`TauCeti.RiemannSurface.mdifferentiable_sphereMap`). Where the limit does not exist, the value
-is junk. -/
+/-- The map to the Riemann sphere {lean}`OnePoint ℂ` defined by a function $`f : X \to \mathbb{C}`,
+typically on a Riemann surface: its value at {lean}`x` is the limit of $`f(y)` in {lean}`OnePoint ℂ`
+as $`y` tends to {lean}`x` with $`y \ne x`. It agrees with {lean}`f` wherever {lean}`f` is
+continuous ({forward}`TauCeti.RiemannSurface.sphereMap_of_continuousAt`). When {lean}`f` is
+meromorphic it is $`\infty` exactly at the poles of {lean}`f`
+({forward}`TauCeti.RiemannSurface.sphereMap_eq_infty_iff`), and it is holomorphic
+({forward}`TauCeti.RiemannSurface.mdifferentiable_sphereMap`). Where the limit does not exist, the
+value is junk. -/
 def sphereMap (f : X → ℂ) (x : X) : OnePoint ℂ :=
   limUnder (𝓝[≠] x) fun y ↦ (f y : OnePoint ℂ)
 
@@ -115,7 +124,8 @@ theorem sphereMap_def (f : X → ℂ) (x : X) :
     sphereMap f x = limUnder (𝓝[≠] x) fun y ↦ (f y : OnePoint ℂ) :=
   (rfl)
 
-/-- The value of `sphereMap f` at `x` only depends on `f` on a punctured neighbourhood of `x`. -/
+/-- The value of {lean}`sphereMap f` at {lean}`x` only depends on {lean}`f` on a punctured
+neighbourhood of {lean}`x`. -/
 theorem sphereMap_congr_nhdsNE {f' : X → ℂ} (h : f =ᶠ[𝓝[≠] x] f') :
     sphereMap f x = sphereMap f' x := by
   have hc : (fun y ↦ (f y : OnePoint ℂ)) =ᶠ[𝓝[≠] x] fun y ↦ (f' y : OnePoint ℂ) := h.fun_comp _
@@ -125,20 +135,21 @@ theorem sphereMap_congr_nhdsNE {f' : X → ℂ} (h : f =ᶠ[𝓝[≠] x] f') :
 
 variable [ChartedSpace ℂ X]
 
-/-- The value of `sphereMap f` at `x` is any limit of `f` at `x` in the Riemann sphere. -/
+/-- The value of {lean}`sphereMap f` at {lean}`x` is any limit of {lean}`f` at {lean}`x` in the
+Riemann sphere. -/
 theorem sphereMap_eq_of_tendsto {c : OnePoint ℂ}
     (h : Tendsto (fun y ↦ (f y : OnePoint ℂ)) (𝓝[≠] x) (𝓝 c)) : sphereMap f x = c :=
   have := (chartAt ℂ x).nhdsNE_neBot (mem_chart_source ℂ x)
   h.limUnder_eq
 
-/-- The value of `sphereMap f` at `x` is the value at `x` of any map continuous at `x` which agrees
-with `f` on a punctured neighbourhood of `x`. -/
+/-- The value of {lean}`sphereMap f` at {lean}`x` is the value at {lean}`x` of any map continuous at
+{lean}`x` which agrees with {lean}`f` on a punctured neighbourhood of {lean}`x`. -/
 theorem sphereMap_eq_of_eventuallyEq {k : X → OnePoint ℂ}
     (h : (fun y ↦ (f y : OnePoint ℂ)) =ᶠ[𝓝[≠] x] k) (hk : ContinuousAt k x) :
     sphereMap f x = k x :=
   sphereMap_eq_of_tendsto ((hk.tendsto.mono_left nhdsWithin_le_nhds).congr' h.symm)
 
-/-- `sphereMap f` agrees with `f` at every point where `f` is continuous. -/
+/-- {lean}`sphereMap f` agrees with {lean}`f` at every point where {lean}`f` is continuous. -/
 theorem sphereMap_of_continuousAt (hf : ContinuousAt f x) : sphereMap f x = f x :=
   sphereMap_eq_of_tendsto ((continuous_coe.continuousAt.comp hf).tendsto.mono_left
     nhdsWithin_le_nhds)
@@ -148,8 +159,9 @@ theorem sphereMap_of_continuousAt (hf : ContinuousAt f x) : sphereMap f x = f x 
 theorem sphereMap_const (c : ℂ) : sphereMap (fun _ : X ↦ c) = fun _ ↦ (c : OnePoint ℂ) :=
   funext fun _ ↦ sphereMap_of_continuousAt continuousAt_const
 
-/-- If `f` agrees on a punctured neighbourhood of `x` with a map `k` which is continuous near
-`x`, then `sphereMap f` agrees with `k` on a whole neighbourhood of `x`. -/
+/-- If {lean}`f` agrees on a punctured neighbourhood of {lean}`x` with a map {lean}`k` which is
+continuous near {lean}`x`, then {lean}`sphereMap f` agrees with {lean}`k` on a whole neighbourhood
+of {lean}`x`. -/
 private theorem sphereMap_eventuallyEq {k : X → OnePoint ℂ}
     (h : (fun y ↦ (f y : OnePoint ℂ)) =ᶠ[𝓝[≠] x] k) (hk : ∀ᶠ y in 𝓝 x, ContinuousAt k y) :
     sphereMap f =ᶠ[𝓝 x] k := by
@@ -165,10 +177,11 @@ private theorem sphereMap_eventuallyEq {k : X → OnePoint ℂ}
 
 /-! ### The local picture in one variable -/
 
-/-- A function `g` of one complex variable meromorphic at `z₀` agrees, on a punctured
-neighbourhood of `z₀`, with a map to the sphere which is holomorphic near `z₀` and takes the value
-`∞` at `z₀` exactly when `g` has a pole there. Away from a pole the map is the normal form of `g`;
-at a pole it is the normal form of `1 / g`, read in the inverted chart. -/
+/-- A function {lean}`g` of one complex variable meromorphic at {lean}`z₀` agrees, on a punctured
+neighbourhood of {lean}`z₀`, with a map to the sphere which is holomorphic near {lean}`z₀` and takes
+the value $`\infty` at {lean}`z₀` exactly when {lean}`g` has a pole there. Away from a pole the map
+is the normal form of {lean}`g`; at a pole it is the normal form of $`1 / g`, read in the inverted
+chart. -/
 private theorem exists_mdifferentiableAt_eventuallyEq {g : ℂ → ℂ} {z₀ : ℂ}
     (hg : _root_.MeromorphicAt g z₀) :
     ∃ Φ : ℂ → OnePoint ℂ, (∀ᶠ w in 𝓝 z₀, MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) Φ w) ∧
@@ -205,9 +218,9 @@ private theorem exists_mdifferentiableAt_eventuallyEq {g : ℂ → ℂ} {z₀ : 
 
 /-! ### Holomorphy -/
 
-/-- Near a point where `f` is meromorphic, `sphereMap f` is the composite of the chart with a map
-to the sphere which is holomorphic near the coordinate of the point, and `f` agrees with this
-composite on a punctured neighbourhood. -/
+/-- Near a point where {lean}`f` is meromorphic, {lean}`sphereMap f` is the composite of the chart
+with a map to the sphere which is holomorphic near the coordinate of the point, and {lean}`f` agrees
+with this composite on a punctured neighbourhood. -/
 private theorem exists_eventuallyEq_comp_chartAt (hf : MeromorphicAt f x) :
     ∃ Φ : ℂ → OnePoint ℂ, (∀ᶠ z in 𝓝 (chartAt ℂ x x), MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) Φ z) ∧
       (fun y ↦ (f y : OnePoint ℂ)) =ᶠ[𝓝[≠] x] Φ ∘ chartAt ℂ x ∧
@@ -228,8 +241,8 @@ private theorem exists_eventuallyEq_comp_chartAt (hf : MeromorphicAt f x) :
   exact ⟨Φ, hΦ, hfeq, sphereMap_eventuallyEq hfeq hcont, hinf⟩
 
 open scoped ContDiff in
-/-- **Meromorphic functions are holomorphic maps to the Riemann sphere.** If `f` is meromorphic at
-`x`, then `sphereMap f` is holomorphic at `x`. -/
+/-- *Meromorphic functions are holomorphic maps to the Riemann sphere.* If {lean}`f` is meromorphic
+at {lean}`x`, then {lean}`sphereMap f` is holomorphic at {lean}`x`. -/
 theorem mdifferentiableAt_sphereMap (hf : MeromorphicAt f x) :
     MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) (sphereMap f) x := by
   obtain ⟨Φ, hΦ, -, heq, -⟩ := exists_eventuallyEq_comp_chartAt hf
@@ -237,20 +250,22 @@ theorem mdifferentiableAt_sphereMap (hf : MeromorphicAt f x) :
     ((contMDiffAt_extChartAt (I := 𝓘(ℂ)) (n := ω) (x := x)).mdifferentiableAt
       (by simp))).congr_of_eventuallyEq heq
 
-/-- **Meromorphic functions are holomorphic maps to the Riemann sphere.** If `f` is meromorphic at
-every point, then `sphereMap f` is holomorphic. -/
+/-- *Meromorphic functions are holomorphic maps to the Riemann sphere.* If {lean}`f` is meromorphic
+at every point, then {lean}`sphereMap f` is holomorphic. -/
 theorem mdifferentiable_sphereMap (hf : ∀ x, MeromorphicAt f x) :
     MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (sphereMap f) :=
   fun x ↦ mdifferentiableAt_sphereMap (hf x)
 
-/-- Near a point where `f` is meromorphic, `sphereMap f` agrees with `f` away from the point. -/
+/-- Near a point where {lean}`f` is meromorphic, {lean}`sphereMap f` agrees with {lean}`f` away from
+the point. -/
 theorem eventually_sphereMap_eq (hf : MeromorphicAt f x) :
     ∀ᶠ y in 𝓝[≠] x, sphereMap f y = f y := by
   obtain ⟨Φ, -, hfeq, heq, -⟩ := exists_eventuallyEq_comp_chartAt hf
   filter_upwards [hfeq, nhdsWithin_le_nhds heq] with y hy hy'
   rw [hy, hy']
 
-/-- At a point where `f` is meromorphic, `sphereMap f` is `∞` exactly when `f` has a pole. -/
+/-- At a point where {lean}`f` is meromorphic, {lean}`sphereMap f` is $`\infty` exactly when
+{lean}`f` has a pole. -/
 theorem sphereMap_eq_infty_iff (hf : MeromorphicAt f x) :
     sphereMap f x = ∞ ↔ meromorphicOrderAt f x < 0 := by
   obtain ⟨Φ, -, -, heq, hinf⟩ := exists_eventuallyEq_comp_chartAt hf
@@ -282,8 +297,8 @@ theorem contMDiffAt_affineChart_sphereMap (hf : MeromorphicAt f x)
   exact (hh.comp x (contMDiffAt_extChartAt (I := 𝓘(ℂ)) (n := ω) (x := x))).congr_of_eventuallyEq
     (heq.mono fun y hy ↦ by simp [hy])
 
-/-- At a point where `f` is meromorphic, `sphereMap f` takes a finite value `c` exactly when `f`
-tends to `c` on punctured neighbourhoods of the point. -/
+/-- At a point where {lean}`f` is meromorphic, {lean}`sphereMap f` takes a finite value {lean}`c`
+exactly when {lean}`f` tends to {lean}`c` on punctured neighbourhoods of the point. -/
 theorem sphereMap_eq_coe_iff (hf : MeromorphicAt f x) {c : ℂ} :
     sphereMap f x = c ↔ Tendsto f (𝓝[≠] x) (𝓝 c) := by
   refine ⟨fun h ↦ ?_, fun h ↦ sphereMap_eq_of_tendsto ((continuous_coe.tendsto c).comp h)⟩
@@ -293,8 +308,8 @@ theorem sphereMap_eq_coe_iff (hf : MeromorphicAt f x) {c : ℂ} :
 
 /-! ### Finite holomorphic maps to the sphere -/
 
-/-- If `f` is meromorphic and not constant near `x₀`, then `sphereMap f` takes two distinct
-values. -/
+/-- If {lean}`f` is meromorphic and not constant near {lean}`x₀`, then {lean}`sphereMap f` takes two
+distinct values. -/
 private theorem exists_sphereMap_ne (hf : ∀ x, MeromorphicAt f x) {x₀ : X}
     (hx₀ : ¬ EventuallyConst f (𝓝[≠] x₀)) : ∃ x x', sphereMap f x ≠ sphereMap f x' := by
   have := (chartAt ℂ x₀).nhdsNE_neBot (mem_chart_source ℂ x₀)
@@ -306,9 +321,9 @@ private theorem exists_sphereMap_ne (hf : ∀ x, MeromorphicAt f x) {x₀ : X}
 
 variable [IsManifold 𝓘(ℂ) 1 X] [CompactSpace X] [PreconnectedSpace X]
 
-/-- **The finite holomorphic map defined by a meromorphic function.** On a compact connected
-Riemann surface, a meromorphic function which is not constant near some point `x₀` defines the
-finite holomorphic map `TauCeti.RiemannSurface.sphereMap f` to the Riemann sphere. -/
+/-- *The finite holomorphic map defined by a meromorphic function.* On a compact connected
+Riemann surface, a meromorphic function which is not constant near some point {lean}`x₀` defines the
+finite holomorphic map {lean}`TauCeti.RiemannSurface.sphereMap f` to the Riemann sphere. -/
 def FiniteHolomorphicMap.ofMeromorphic (hf : ∀ x, MeromorphicAt f x) {x₀ : X}
     (hx₀ : ¬ EventuallyConst f (𝓝[≠] x₀)) : FiniteHolomorphicMap X (OnePoint ℂ) :=
   .ofMDifferentiable (mdifferentiable_sphereMap hf) (exists_sphereMap_ne hf hx₀)

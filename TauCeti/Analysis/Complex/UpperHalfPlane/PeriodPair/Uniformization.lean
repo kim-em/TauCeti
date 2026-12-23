@@ -14,21 +14,25 @@ public import TauCeti.Topology.Algebra.Group.DiscontinuousSubgroup
 import TauCeti.Algebra.Module.ZLattice.Quotient
 import TauCeti.Analysis.Complex.UpperHalfPlane.Cusp.Coordinate
 import TauCeti.Analysis.SpecialFunctions.Exp.Periodic.Manifold
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic uniformization of the multiplicative elliptic quotient
 
-For a complex unit `q` of norm less than one, `UpperHalfPlane.latticeQuotientDiffeomorphZPowers`
-identifies the torus of periods `1, τ` with the multiplicative quotient by exponentiation,
-giving the quotient its compactness instance. The construction uses the discreteness of the
-powers of `q` from `TauCeti.instDiscreteTopologyZPowersOfNormLtOne` and the local biholomorphism
-property of the coset projection from `Subgroup.isLocalDiffeomorph_quotientMk`. The normalized
-period lattice is independent of the logarithm choice by
-`UpperHalfPlane.lattice_periodPair_eq_of_exp_two_pi_I_eq`.
+For a complex unit $`q` of norm less than one,
+{forward}`UpperHalfPlane.latticeQuotientDiffeomorphZPowers` identifies the torus of periods
+$`1, \tau` with the multiplicative quotient by exponentiation, giving the quotient its compactness
+instance. The construction uses the discreteness of the powers of $`q` from
+{name}`TauCeti.instDiscreteTopologyZPowersOfNormLtOne` and the local biholomorphism property of the
+coset projection from {name}`Subgroup.isLocalDiffeomorph_quotientMk`. The normalized period lattice
+is independent of the logarithm choice by
+{name}`UpperHalfPlane.lattice_periodPair_eq_of_exp_two_pi_I_eq`.
 
 ## References
 
-* J. Sauloy, *Galois theory of fuchsian q-difference equations*, §1.2.
+* J. Sauloy, _Galois theory of fuchsian q-difference equations_, §1.2.
 -/
 
 public noncomputable section
@@ -59,8 +63,8 @@ private theorem isLocalDiffeomorph_latticeQuotientEquivZPowers (τ : ℍ)
   exact (TauCeti.isLocalDiffeomorph_expTwoPiIMulHom x).comp
     (hg := (Subgroup.zpowers q).isLocalDiffeomorph_quotientMk (e x))
 
-/-- Exponentiation by `2πi` identifies the complex torus of periods `1, τ` with the native
-coset space of the multiplicative shift `q = exp (2πi τ)`, as complex manifolds. -/
+/-- Exponentiation by $`2\pi i` identifies the complex torus of periods $`1, \tau` with the native
+coset space of the multiplicative shift $`q = \exp(2\pi i \tau)`, as complex manifolds. -/
 def latticeQuotientDiffeomorphZPowers (τ : ℍ) (hq : (q : ℂ) = cexp (2 * π * I * τ)) :
     (ℂ ⧸ τ.periodPair.lattice.toAddSubgroup) ≃ₘ^ω⟮𝓘(ℂ), 𝓘(ℂ)⟯
       (ℂˣ ⧸ Subgroup.zpowers q) :=

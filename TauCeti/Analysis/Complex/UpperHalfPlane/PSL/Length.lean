@@ -11,21 +11,24 @@ public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Dilation
 public import TauCeti.Topology.MetricSpace.TranslationLength
 
 import TauCeti.Analysis.Complex.UpperHalfPlane.Displacement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translation length in the upper half-plane
 
 This file computes the translation length of a dilation for the isometric action of
-`PSL(2, ℝ)` on the upper half-plane.
-For a conjugate dilation, the displacement is minimized at the corresponding translate of `I`
-and equals the absolute value of the dilation's shift
-(`TauCeti.translationLength_conj`, `translationLength_dilation`).
+$`\operatorname{PSL}(2, \mathbb{R})` on the upper half-plane. For a conjugate dilation, the
+displacement is minimized at the corresponding translate of $`I` and equals the absolute value of
+the dilation's shift ({name}`TauCeti.translationLength_conj`,
+{forward (full := Matrix.ProjectiveSpecialLinearGroup.translationLength_dilation)}`translationLength_dilation`).
 
-The dilation computation follows
-GeodesicReflection.lean, originally from Google DeepMind formal-papers and distributed
-under Apache 2.0.
-[dilation computation](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/External/PaperLib/Geometry/Hyperbolic/GeodesicReflection.lean#L111-L123),
-[original file](https://github.com/google-deepmind/formal-papers/blob/e40841e338ca701766205118b02a9f4339ceef94/PaperLib/Geometry/Hyperbolic/GeodesicReflection.lean).
+The dilation computation follows GeodesicReflection.lean, originally from Google DeepMind
+formal-papers and distributed under Apache 2.0. [dilation
+computation](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/External/PaperLib/Geometry/Hyperbolic/GeodesicReflection.lean#L111-L123),
+[original
+file](https://github.com/google-deepmind/formal-papers/blob/e40841e338ca701766205118b02a9f4339ceef94/PaperLib/Geometry/Hyperbolic/GeodesicReflection.lean).
 -/
 
 public section

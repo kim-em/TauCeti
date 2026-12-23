@@ -18,43 +18,59 @@ import TauCeti.LinearAlgebra.Matrix.Exponential.Kronecker
 import TauCeti.LinearAlgebra.Matrix.Exponential.Transpose
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
 import TauCeti.LinearAlgebra.Matrix.Kronecker.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Meromorphic fundamental solutions of constant q-difference systems
 
-For a nonzero complex parameter `q` with `‖(q : ℂ)‖ < 1` and an invertible constant matrix
-`C : GL n ℂ`, write `C = Cₛ Cᵤ` for its multiplicative Jordan–Chevalley decomposition with
-`Cₛ = C.semisimplePart` semisimple and `Cᵤ = C.unipotentPart` unipotent. This file constructs
-the meromorphic fundamental solution `E_C ∈ GL n (MeromorphicFunction ℂˣ)` solving the constant
-`q`-difference system `σ_q E_C = C E_C`:
+For a nonzero complex parameter $`q` with $`\|(q : \mathbb{C})\| < 1` and an invertible constant
+matrix $`C : \operatorname{GL} n \mathbb{C}`, write $`C = C_s C_u` for its multiplicative
+Jordan–Chevalley decomposition with $`C_s = \operatorname{semisimplePart}(C)` semisimple and
+$`C_u = \operatorname{unipotentPart}(C)` unipotent. This file constructs the meromorphic fundamental
+solution $`E_C` in
+{forward_lean (ns := TauCeti.RiemannSurface.MeromorphicFunction)}`GL n (MeromorphicFunction ℂˣ)`
+solving the constant $`q`-difference system $`\sigma_q E_C = C E_C`:
 
-* `constantSemisimpleSolution q hq C`: acts on each generalized `c`-eigenspace of `C` (and of
-  `Cₛ`) by the `q`-character `qCharFun q hq c`.
-* `constantUnipotentSolution q hq C`: the finite matrix exponential
-  `IsNilpotent.exp (qLogFun q hq • (IsNilpotent.log Cᵤ).map (algebraMap ℂ _))`.
-* `constantFundamentalSolution q hq C`: their commuting product `E_C = E_{Cₛ} E_{Cᵤ}`, solving
-  `map (rescale q).toRingHom E_C = map (algebraMap ℂ _) C * E_C`.
+* {forward (full := TauCeti.RiemannSurface.MeromorphicFunction.constantSemisimpleSolution)}`constantSemisimpleSolution`
+  applied to $`q`, $`hq`, $`C`: acts on each generalized $`c`-eigenspace of $`C` (and of $`C_s`) by
+  the $`q`-character {name (full := TauCeti.RiemannSurface.MeromorphicFunction.qCharFun)}`qCharFun`
+  applied to $`q`, $`hq`, $`c`.
+* {forward (full := TauCeti.RiemannSurface.MeromorphicFunction.constantUnipotentSolution)}`constantUnipotentSolution`
+  applied to $`q`, $`hq`, $`C`: the finite matrix exponential (with {name}`IsNilpotent.exp`
+  and {name}`IsNilpotent.log`)
+  $`\exp(\operatorname{qLogFun}(q, hq) \cdot \operatorname{map}(\operatorname{algebraMap}(\mathbb{C}, \_), \log C_u))`.
+* {forward (full := TauCeti.RiemannSurface.MeromorphicFunction.constantFundamentalSolution)}`constantFundamentalSolution`
+  applied to $`q`, $`hq`, $`C`: their commuting product $`E_C = E_{C_s} E_{C_u}`, solving
+  $`\operatorname{map}(\operatorname{rescale}(q), E_C) = \operatorname{map}(\operatorname{algebraMap}(\mathbb{C}, \_), C) \cdot E_C`.
 
 It also establishes:
 
 * special cases for the identity, semisimple, unipotent, diagonal, scalar, and square-zero
-  unipotent matrices (such as a `2 × 2` unipotent Jordan block);
-* equivariance under conjugation (`constantFundamentalSolution_conj`) and compatibility with
-  block-diagonal sums (`constantFundamentalSolution_fromBlocksGL`);
+  unipotent matrices (such as a $`2 \times 2` unipotent Jordan block);
+* equivariance under conjugation
+  ({forward (full := TauCeti.RiemannSurface.MeromorphicFunction.constantFundamentalSolution_conj)}`constantFundamentalSolution_conj`)
+  and compatibility with block-diagonal sums
+  ({forward (full := TauCeti.RiemannSurface.MeromorphicFunction.constantFundamentalSolution_fromBlocksGL)}`constantFundamentalSolution_fromBlocksGL`);
 * tensor (Kronecker) comparison with the explicit elliptic character factor
-  `constantTensorEllipticFactor q hq C D`, which acts on `v ⊗ w` for generalized eigenvectors
-  with eigenvalues `c, d` by `qCharEllipticFactorFun q hq c d` and descends to the elliptic
-  quotient `ℂˣ ⧸ Subgroup.zpowers q`;
+  {forward (full := TauCeti.RiemannSurface.MeromorphicFunction.constantTensorEllipticFactor)}`constantTensorEllipticFactor`
+  applied to $`q`, $`hq`, $`C`, $`D`, which acts on $`v \otimes w` for generalized eigenvectors with
+  eigenvalues $`c, d` by
+  {name (full := TauCeti.RiemannSurface.MeromorphicFunction.qCharEllipticFactorFun)}`qCharEllipticFactorFun`
+  applied to $`q`, $`hq`, $`c`, $`d` and descends to the elliptic quotient
+  {forward_lean}`ℂˣ ⧸ Subgroup.zpowers q`;
 * dual (inverse transpose) comparison with the explicit elliptic character factor
-  `constantDualEllipticFactor q hq C`, which acts on generalized `c`-eigenvectors of `Cᵀ` by
-  `qCharEllipticFactorFun q hq c c⁻¹` and descends to the elliptic quotient
-  `ℂˣ ⧸ Subgroup.zpowers q`.
+  {forward (full := TauCeti.RiemannSurface.MeromorphicFunction.constantDualEllipticFactor)}`constantDualEllipticFactor`
+  applied to $`q`, $`hq`, $`C`, which acts on generalized $`c`-eigenvectors of $`C^T` by
+  $`\operatorname{qCharEllipticFactorFun}(q, hq, c, c^{-1})` and descends to the elliptic quotient
+  {forward_lean}`ℂˣ ⧸ Subgroup.zpowers q`.
 
 ## References
 
 * J. Sauloy, *Systèmes aux q-différences singuliers réguliers : classification, matrice de
-  connexion et monodromie*, Ann. Inst. Fourier **50** (2000), §1.1.2.
-* J. Sauloy, *Galois theory of fuchsian q-difference equations*, Ann. Sci. École Norm. Sup. **36**
+  connexion et monodromie*, Ann. Inst. Fourier *50* (2000), §1.1.2.
+* J. Sauloy, _Galois theory of fuchsian q-difference equations_, Ann. Sci. École Norm. Sup. *36*
   (2003), §1.2.
 -/
 
@@ -125,8 +141,9 @@ private theorem isNilpotent_log_unipotentPart_map (C : GL n ℂ) :
 /-! ### Semisimple factor -/
 
 /-- The semisimple factor of the constant-system fundamental solution: the invertible meromorphic
-matrix acting on each generalized `c`-eigenspace of `C` (and `C.semisimplePart`) by
-`qCharFun q hq c`. -/
+matrix acting on each generalized $`c`-eigenspace of {lean}`C` (and {lean}`C.semisimplePart`) by
+{name (full := TauCeti.RiemannSurface.MeromorphicFunction.qCharFun)}`qCharFun` applied to $`q`,
+$`hq`, $`c`. -/
 def constantSemisimpleSolution (C : GL n ℂ) : GL n 𝓜 :=
   Matrix.scalarOnGL (C.semisimplePart : Matrix n n ℂ) (iSup_maxGenEigenspace_eq_top _)
     (qCharOrZero q hq) fun _ hμ ↦ isUnit_qCharOrZero_of_hasEigenvalue q hq C.semisimplePart hμ
@@ -136,8 +153,8 @@ private theorem coe_constantSemisimpleSolution (C : GL n ℂ) :
       (C.semisimplePart : Matrix n n ℂ).scalarOn (qCharOrZero q hq) :=
   Matrix.coe_scalarOnGL _ _ _ _
 
-/-- `constantSemisimpleSolution` acts on each generalized `c`-eigenvector of `C` by
-`qCharFun q hq c`. -/
+/-- {name}`constantSemisimpleSolution` acts on each generalized {lean}`c`-eigenvector of {lean}`C`
+by {lean}`qCharFun q hq c`. -/
 theorem coe_constantSemisimpleSolution_mulVec_of_mem_maxGenEigenspace (C : GL n ℂ)
     {c : ℂˣ} {v : n → ℂ} (hv : v ∈ maxGenEigenspace (C : Matrix n n ℂ).mulVecLin (c : ℂ)) :
     (constantSemisimpleSolution q hq C : Matrix n n 𝓜) *ᵥ (algebraMap ℂ 𝓜 ∘ v) =
@@ -146,8 +163,8 @@ theorem coe_constantSemisimpleSolution_mulVec_of_mem_maxGenEigenspace (C : GL n 
   exact Matrix.scalarOn_mulVec_of_mem_maxGenEigenspace (iSup_maxGenEigenspace_eq_top _) _
     ((GeneralLinearGroup.maxGenEigenspace_semisimplePart C (c : ℂ)).symm ▸ hv)
 
-/-- `constantSemisimpleSolution` acts on each `c`-eigenvector of `C.semisimplePart` by
-`qCharFun q hq c`. -/
+/-- {name}`constantSemisimpleSolution` acts on each {lean}`c`-eigenvector of
+{lean}`C.semisimplePart` by {lean}`qCharFun q hq c`. -/
 theorem coe_constantSemisimpleSolution_mulVec_of_mulVec_eq_smul (C : GL n ℂ)
     {c : ℂˣ} {v : n → ℂ} (hv : (C.semisimplePart : Matrix n n ℂ) *ᵥ v = (c : ℂ) • v) :
     (constantSemisimpleSolution q hq C : Matrix n n 𝓜) *ᵥ (algebraMap ℂ 𝓜 ∘ v) =
@@ -155,8 +172,10 @@ theorem coe_constantSemisimpleSolution_mulVec_of_mulVec_eq_smul (C : GL n ℂ)
   rw [coe_constantSemisimpleSolution, ← qCharOrZero_coe q hq c]
   exact Matrix.scalarOn_mulVec_of_mulVec_eq_smul (iSup_maxGenEigenspace_eq_top _) _ hv
 
-/-- A meromorphic matrix equals `constantSemisimpleSolution q hq C` if and only if it acts by
-`qCharFun q hq c` on every generalized `c`-eigenvector of `C` for every `c : ℂˣ`. -/
+/-- A meromorphic matrix equals {lean}`constantSemisimpleSolution q hq C` if and only if it acts by
+{name (full := TauCeti.RiemannSurface.MeromorphicFunction.qCharFun)}`qCharFun` applied to $`q`,
+$`hq`, $`c` on every generalized $`c`-eigenvector of {lean}`C` for every $`c : \mathbb{C}^x`.
+-/
 theorem eq_constantSemisimpleSolution_iff (C : GL n ℂ) (M : Matrix n n 𝓜) :
     M = (constantSemisimpleSolution q hq C : Matrix n n 𝓜) ↔
       ∀ (c : ℂˣ) (v : n → ℂ),
@@ -180,7 +199,7 @@ theorem constantSemisimpleSolution_one :
     Units.val_one, ← map_one (Matrix.scalar n), Matrix.scalarOn_scalar, hq1, map_one,
     Units.val_one]
 
-/-- Passing to `C.semisimplePart` leaves `constantSemisimpleSolution` unchanged. -/
+/-- Passing to {lean}`C.semisimplePart` leaves {name}`constantSemisimpleSolution` unchanged. -/
 @[simp]
 theorem constantSemisimpleSolution_semisimplePart (C : GL n ℂ) :
     constantSemisimpleSolution q hq C.semisimplePart = constantSemisimpleSolution q hq C := by
@@ -195,7 +214,7 @@ theorem constantSemisimpleSolution_eq_one_of_isUnipotent {C : GL n ℂ}
     GeneralLinearGroup.semisimplePart_eq_one_of_isUnipotent hC,
     constantSemisimpleSolution_one]
 
-/-- `constantSemisimpleSolution q hq C` solves `σ_q Y = Cₛ Y`. -/
+/-- {lean}`constantSemisimpleSolution q hq C` solves $`\sigma_q Y = C_s Y`. -/
 @[simp]
 theorem map_rescale_constantSemisimpleSolution (C : GL n ℂ) :
     GeneralLinearGroup.map (rescale q) (constantSemisimpleSolution q hq C) =
@@ -217,11 +236,11 @@ theorem map_rescale_constantSemisimpleSolution (C : GL n ℂ) :
 /-! ### Unipotent factor -/
 
 /-- The unipotent factor of the constant-system fundamental solution:
-`exp (ℓ_q • log Cᵤ)` over `MeromorphicFunction ℂˣ`. -/
+$`\exp(\mathcal{l}_q \cdot \log C_u)` over {lean}`MeromorphicFunction ℂˣ`. -/
 def constantUnipotentSolution (C : GL n ℂ) : GL n 𝓜 :=
   TauCeti.nilpotentExpUnit (isNilpotent_log_unipotentPart_map q hq C)
 
-/-- The underlying matrix of `constantUnipotentSolution q hq C`. -/
+/-- The underlying matrix of {lean}`constantUnipotentSolution q hq C`. -/
 theorem coe_constantUnipotentSolution (C : GL n ℂ) :
     (constantUnipotentSolution q hq C : Matrix n n 𝓜) =
       IsNilpotent.exp (qLogFun q hq • (IsNilpotent.log (C.unipotentPart : Matrix n n ℂ)).map
@@ -245,7 +264,7 @@ theorem constantUnipotentSolution_one :
     Units.val_one, IsNilpotent.log_one, Matrix.map_zero _ (map_zero _), smul_zero_matrix,
     IsNilpotent.exp_zero, Units.val_one]
 
-/-- Passing to `C.unipotentPart` leaves `constantUnipotentSolution` unchanged. -/
+/-- Passing to {lean}`C.unipotentPart` leaves {name}`constantUnipotentSolution` unchanged. -/
 @[simp]
 theorem constantUnipotentSolution_unipotentPart (C : GL n ℂ) :
     constantUnipotentSolution q hq C.unipotentPart = constantUnipotentSolution q hq C := by
@@ -260,7 +279,7 @@ theorem constantUnipotentSolution_eq_one_of_isSemisimple {C : GL n ℂ}
     GeneralLinearGroup.unipotentPart_eq_one_of_isSemisimple hC,
     constantUnipotentSolution_one]
 
-/-- `constantUnipotentSolution q hq C` solves `σ_q Y = Cᵤ Y`. -/
+/-- {lean}`constantUnipotentSolution q hq C` solves $`\sigma_q Y = C_u Y`. -/
 @[simp]
 theorem map_rescale_constantUnipotentSolution (C : GL n ℂ) :
     GeneralLinearGroup.map (rescale q) (constantUnipotentSolution q hq C) =
@@ -289,14 +308,14 @@ theorem map_rescale_constantUnipotentSolution (C : GL n ℂ) :
     RingHom.mapMatrix_apply, hmap_smul,
     IsNilpotent.exp_add_of_commute hcomm hN (hN.smul (qLogFun q hq)), hCu]
 
-/-! ### The fundamental solution `E_C` -/
+/-! ### The fundamental solution $`E_C` -/
 
-/-- The meromorphic fundamental solution `E_C = E_{Cₛ} E_{Cᵤ}` of the constant `q`-difference
-system `σ_q Y = C Y`. -/
+/-- The meromorphic fundamental solution $`E_C = E_{C_s} E_{C_u}` of the constant
+{lean}`q`-difference system $`\sigma_q Y = C Y`. -/
 def constantFundamentalSolution (C : GL n ℂ) : GL n 𝓜 :=
   constantSemisimpleSolution q hq C * constantUnipotentSolution q hq C
 
-/-- Defining formula for `constantFundamentalSolution`. -/
+/-- Defining formula for {name}`constantFundamentalSolution`. -/
 theorem constantFundamentalSolution_def (C : GL n ℂ) :
     constantFundamentalSolution q hq C =
       constantSemisimpleSolution q hq C * constantUnipotentSolution q hq C :=
@@ -309,7 +328,7 @@ private theorem commute_scalarOn_constantUnipotentSolution (C : GL n ℂ) {A : M
   exact (commute_smul_matrix (Matrix.commute_map_scalarOn h φ).symm
     (qLogFun q hq)).nilpotentExp_right
 
-/-- The semisimple and unipotent factors of `constantFundamentalSolution` commute. -/
+/-- The semisimple and unipotent factors of {name}`constantFundamentalSolution` commute. -/
 theorem commute_constantSemisimpleSolution_constantUnipotentSolution (C : GL n ℂ) :
     Commute (constantSemisimpleSolution q hq C) (constantUnipotentSolution q hq C) := by
   apply Units.ext
@@ -317,7 +336,7 @@ theorem commute_constantSemisimpleSolution_constantUnipotentSolution (C : GL n �
   exact commute_scalarOn_constantUnipotentSolution q hq C
     (GeneralLinearGroup.commute_semisimplePart_log_unipotentPart C).symm _
 
-/-- `constantFundamentalSolution q hq C` solves `σ_q E_C = C E_C`. -/
+/-- {lean}`constantFundamentalSolution q hq C` solves $`\sigma_q E_C = C E_C`. -/
 @[simp]
 theorem map_rescale_constantFundamentalSolution (C : GL n ℂ) :
     GeneralLinearGroup.map (rescale q) (constantFundamentalSolution q hq C) =
@@ -341,14 +360,14 @@ theorem constantFundamentalSolution_one :
     constantFundamentalSolution q hq (1 : GL n ℂ) = 1 := by
   simp [constantFundamentalSolution_def]
 
-/-- For a semisimple matrix, `E_C` reduces to its semisimple factor. -/
+/-- For a semisimple matrix, $`E_C` reduces to its semisimple factor. -/
 theorem constantFundamentalSolution_of_isSemisimple {C : GL n ℂ}
     (hC : IsSemisimple (C : Matrix n n ℂ).mulVecLin) :
     constantFundamentalSolution q hq C = constantSemisimpleSolution q hq C := by
   rw [constantFundamentalSolution_def, constantUnipotentSolution_eq_one_of_isSemisimple q hq hC,
     mul_one]
 
-/-- For a unipotent matrix, `E_C` reduces to its unipotent factor. -/
+/-- For a unipotent matrix, $`E_C` reduces to its unipotent factor. -/
 theorem constantFundamentalSolution_of_isUnipotent {C : GL n ℂ}
     (hC : IsNilpotent ((C : Matrix n n ℂ) - 1)) :
     constantFundamentalSolution q hq C = constantUnipotentSolution q hq C := by
@@ -356,7 +375,7 @@ theorem constantFundamentalSolution_of_isUnipotent {C : GL n ℂ}
     one_mul]
 
 /-- The fundamental solution of a diagonal constant system is the diagonal matrix of
-`q`-characters. -/
+{lean}`q`-characters. -/
 @[simp]
 theorem constantFundamentalSolution_diagonal (d : n → ℂˣ) :
     constantFundamentalSolution q hq (GeneralLinearGroup.diagonal d) =
@@ -374,15 +393,15 @@ theorem constantFundamentalSolution_diagonal (d : n → ℂˣ) :
   exact qCharOrZero_coe q hq (d i)
 
 /-- The fundamental solution of a scalar constant system is the scalar matrix of the
-corresponding `q`-character. -/
+corresponding {lean}`q`-character. -/
 @[simp]
 theorem constantFundamentalSolution_scalar (c : ℂˣ) :
     constantFundamentalSolution q hq (GeneralLinearGroup.scalar n c) =
       GeneralLinearGroup.scalar n (Units.mk0 (qCharFun q hq c) (qCharFun_ne_zero q hq c)) := by
   rw [← TauCeti.diagGL_const, constantFundamentalSolution_diagonal, TauCeti.diagGL_const]
 
-/-- For a unipotent matrix `C` with `(C - 1) ^ 2 = 0` (for example a `2 × 2` unipotent Jordan
-block), `E_C = 1 + ℓ_q • (C - 1)`. -/
+/-- For a unipotent matrix {lean}`C` with $`(C - 1)^2 = 0` (for example a $`2 \times 2` unipotent
+Jordan block), $`E_C = 1 + \mathcal{l}_q \cdot (C - 1)`. -/
 theorem coe_constantFundamentalSolution_of_sub_one_sq_eq_zero {C : GL n ℂ}
     (hC : ((C : Matrix n n ℂ) - 1) ^ 2 = 0) :
     (constantFundamentalSolution q hq C : Matrix n n 𝓜) =
@@ -398,7 +417,7 @@ theorem coe_constantFundamentalSolution_of_sub_one_sq_eq_zero {C : GL n ℂ}
 
 /-! ### Conjugacy and direct sums -/
 
-/-- `constantSemisimpleSolution` is conjugation-equivariant. -/
+/-- {name}`constantSemisimpleSolution` is conjugation-equivariant. -/
 @[simp]
 theorem constantSemisimpleSolution_conj (P C : GL n ℂ) :
     constantSemisimpleSolution q hq (P * C * P⁻¹) =
@@ -408,7 +427,7 @@ theorem constantSemisimpleSolution_conj (P C : GL n ℂ) :
   simp only [coe_constantSemisimpleSolution, GeneralLinearGroup.semisimplePart_conj,
     Units.val_mul, ← map_inv, GeneralLinearGroup.val_map_apply, Matrix.scalarOn_conj]
 
-/-- `constantUnipotentSolution` is conjugation-equivariant. -/
+/-- {name}`constantUnipotentSolution` is conjugation-equivariant. -/
 @[simp]
 theorem constantUnipotentSolution_conj (P C : GL n ℂ) :
     constantUnipotentSolution q hq (P * C * P⁻¹) =
@@ -430,7 +449,7 @@ theorem constantUnipotentSolution_conj (P C : GL n ℂ) :
   exact (IsNilpotent.exp_smul (ConjAct.toConjAct Pm)
     (isNilpotent_log_unipotentPart_map q hq C))
 
-/-- `constantFundamentalSolution` is conjugation-equivariant. -/
+/-- {name}`constantFundamentalSolution` is conjugation-equivariant. -/
 @[simp]
 theorem constantFundamentalSolution_conj (P C : GL n ℂ) :
     constantFundamentalSolution q hq (P * C * P⁻¹) =
@@ -440,7 +459,7 @@ theorem constantFundamentalSolution_conj (P C : GL n ℂ) :
     constantUnipotentSolution_conj, constantFundamentalSolution_def]
   simp only [mul_assoc, inv_mul_cancel_left]
 
-/-- `constantSemisimpleSolution` is computed blockwise on block-diagonal matrices. -/
+/-- {name}`constantSemisimpleSolution` is computed blockwise on block-diagonal matrices. -/
 @[simp]
 theorem constantSemisimpleSolution_fromBlocksGL (C : GL m ℂ) (D : GL n ℂ) :
     constantSemisimpleSolution q hq (TauCeti.fromBlocksGL (C, D)) =
@@ -452,7 +471,7 @@ theorem constantSemisimpleSolution_fromBlocksGL (C : GL m ℂ) (D : GL n ℂ) :
     Matrix.scalarOn_fromBlocks (iSup_maxGenEigenspace_eq_top _) (iSup_maxGenEigenspace_eq_top _),
     TauCeti.coe_fromBlocksGL, coe_constantSemisimpleSolution, coe_constantSemisimpleSolution]
 
-/-- `constantUnipotentSolution` is computed blockwise on block-diagonal matrices. -/
+/-- {name}`constantUnipotentSolution` is computed blockwise on block-diagonal matrices. -/
 @[simp]
 theorem constantUnipotentSolution_fromBlocksGL (C : GL m ℂ) (D : GL n ℂ) :
     constantUnipotentSolution q hq (TauCeti.fromBlocksGL (C, D)) =
@@ -469,7 +488,7 @@ theorem constantUnipotentSolution_fromBlocksGL (C : GL m ℂ) (D : GL n ℂ) :
   simp only [smul_zero_matrix, IsNilpotent.exp_fromBlocks_diagonal hlogC hlogD,
     TauCeti.coe_fromBlocksGL, coe_constantUnipotentSolution]
 
-/-- `constantFundamentalSolution` is computed blockwise on block-diagonal matrices. -/
+/-- {name}`constantFundamentalSolution` is computed blockwise on block-diagonal matrices. -/
 @[simp]
 theorem constantFundamentalSolution_fromBlocksGL (C : GL m ℂ) (D : GL n ℂ) :
     constantFundamentalSolution q hq (TauCeti.fromBlocksGL (C, D)) =
@@ -480,7 +499,7 @@ theorem constantFundamentalSolution_fromBlocksGL (C : GL m ℂ) (D : GL n ℂ) :
 
 /-! ### Tensor (Kronecker) comparison -/
 
-/-- `constantUnipotentSolution` preserves Kronecker products. -/
+/-- {name}`constantUnipotentSolution` preserves Kronecker products. -/
 @[simp]
 theorem constantUnipotentSolution_kroneckerHom (C : GL m ℂ) (D : GL n ℂ) :
     constantUnipotentSolution q hq (GeneralLinearGroup.kroneckerHom (C, D)) =
@@ -502,13 +521,13 @@ theorem constantUnipotentSolution_kroneckerHom (C : GL m ℂ) (D : GL n ℂ) :
     hdist (qLogFun q hq), Matrix.nilpotentExp_kronecker_one_add_one_kronecker hlogC hlogD,
     GeneralLinearGroup.coe_kroneckerHom, coe_constantUnipotentSolution]
 
-/-- The elliptic comparison matrix relating `E_C ⊗ₖ E_D` and `E_{C ⊗ₖ D}`. -/
+/-- The elliptic comparison matrix relating $`E_C \otimes_k E_D` and $`E_{C \otimes_k D}`. -/
 def constantTensorEllipticFactor (C : GL m ℂ) (D : GL n ℂ) : GL (m × n) 𝓜 :=
   GeneralLinearGroup.kroneckerHom (constantSemisimpleSolution q hq C,
     constantSemisimpleSolution q hq D) *
     (constantSemisimpleSolution q hq (GeneralLinearGroup.kroneckerHom (C, D)))⁻¹
 
-/-- Defining formula for `constantTensorEllipticFactor`. -/
+/-- Defining formula for {name}`constantTensorEllipticFactor`. -/
 theorem constantTensorEllipticFactor_def (C : GL m ℂ) (D : GL n ℂ) :
     constantTensorEllipticFactor q hq C D =
       GeneralLinearGroup.kroneckerHom (constantSemisimpleSolution q hq C,
@@ -543,8 +562,8 @@ private theorem semisimpleSolution_kroneckerHom_mulVec
     (C.semisimplePart_mulVec_eq_smul_of_mem_maxGenEigenspace hv)
     (D.semisimplePart_mulVec_eq_smul_of_mem_maxGenEigenspace hw)
 
-/-- On the tensor product of generalized `c`- and `d`-eigenvectors of `C` and `D`, the tensor
-elliptic comparison factor acts by `qCharEllipticFactorFun q hq c d`. -/
+/-- On the tensor product of generalized {lean}`c`- and {lean}`d`-eigenvectors of {lean}`C` and
+{lean}`D`, the tensor elliptic comparison factor acts by {lean}`qCharEllipticFactorFun q hq c d`. -/
 theorem coe_constantTensorEllipticFactor_mulVec_of_mem_maxGenEigenspace
     (C : GL m ℂ) (D : GL n ℂ) {c d : ℂˣ} {v : m → ℂ} {w : n → ℂ}
     (hv : v ∈ maxGenEigenspace (C : Matrix m m ℂ).mulVecLin (c : ℂ))
@@ -563,8 +582,9 @@ theorem coe_constantTensorEllipticFactor_mulVec_of_mem_maxGenEigenspace
     kroneckerHom_semisimpleSolutions_mulVec q hq C D hv hw, smul_smul,
     qCharEllipticFactorFun_def, div_eq_inv_mul]
 
-/-- A matrix equals `constantTensorEllipticFactor q hq C D` if and only if it acts by
-`qCharEllipticFactorFun q hq c d` on all tensor products of generalized eigenvectors. -/
+/-- A matrix equals {lean}`constantTensorEllipticFactor q hq C D` if and only if it acts by
+{name (full := TauCeti.RiemannSurface.MeromorphicFunction.qCharEllipticFactorFun)}`qCharEllipticFactorFun`
+applied to $`q`, $`hq`, $`c`, $`d` on all tensor products of generalized eigenvectors. -/
 theorem eq_constantTensorEllipticFactor_iff (C : GL m ℂ) (D : GL n ℂ)
     (M : Matrix (m × n) (m × n) 𝓜) :
     M = (constantTensorEllipticFactor q hq C D : Matrix (m × n) (m × n) 𝓜) ↔
@@ -611,7 +631,7 @@ private theorem commute_unipotent_constantTensorEllipticFactor (C : GL m ℂ) (D
   exact h2.mul_right
     (commute_constantSemisimpleSolution_constantUnipotentSolution q hq _).symm.inv_right
 
-/-- The tensor elliptic comparison factor commutes with `E_{C ⊗ₖ D}`. -/
+/-- The tensor elliptic comparison factor commutes with $`E_{C \otimes_k D}`. -/
 theorem commute_constantFundamentalSolution_kroneckerHom_constantTensorEllipticFactor
     (C : GL m ℂ) (D : GL n ℂ) :
     Commute (constantFundamentalSolution q hq (GeneralLinearGroup.kroneckerHom (C, D)))
@@ -621,7 +641,7 @@ theorem commute_constantFundamentalSolution_kroneckerHom_constantTensorEllipticF
     (commute_unipotent_constantTensorEllipticFactor q hq C D)
 
 /-- Tensor (Kronecker) comparison for constant-system fundamental solutions:
-`E_C ⊗ₖ E_D = E_{C ⊗ₖ D} * constantTensorEllipticFactor q hq C D`. -/
+$`E_C \otimes_k E_D = E_{C \otimes_k D} \cdot` {lean}`constantTensorEllipticFactor q hq C D`. -/
 theorem kroneckerHom_constantFundamentalSolution (C : GL m ℂ) (D : GL n ℂ) :
     GeneralLinearGroup.kroneckerHom (constantFundamentalSolution q hq C,
         constantFundamentalSolution q hq D) =
@@ -647,7 +667,7 @@ theorem kroneckerHom_constantFundamentalSolution (C : GL m ℂ) (D : GL n ℂ) :
           constantTensorEllipticFactor q hq C D := by
           rw [mul_assoc, hcomm_u.symm.eq, ← mul_assoc, constantFundamentalSolution_def]
 
-/-- The tensor elliptic comparison factor is fixed by `rescale q`. -/
+/-- The tensor elliptic comparison factor is fixed by {lean}`rescale q`. -/
 @[simp]
 theorem map_rescale_constantTensorEllipticFactor (C : GL m ℂ) (D : GL n ℂ) :
     GeneralLinearGroup.map (rescale q) (constantTensorEllipticFactor q hq C D) =
@@ -668,7 +688,7 @@ theorem map_rescale_constantTensorEllipticFactor (C : GL m ℂ) (D : GL n ℂ) :
       h1 h2
 
 /-- The tensor elliptic comparison factor descends to the elliptic quotient
-`ℂˣ ⧸ Subgroup.zpowers q`. -/
+{lean}`ℂˣ ⧸ Subgroup.zpowers q`. -/
 theorem constantTensorEllipticFactor_mem_range_map_comapQuotientZPowers
     (q : ℂˣ) [Fact (‖(q : ℂ)‖ < 1)] (C : GL m ℂ) (D : GL n ℂ) :
     constantTensorEllipticFactor q Fact.out C D ∈
@@ -678,7 +698,7 @@ theorem constantTensorEllipticFactor_mem_range_map_comapQuotientZPowers
 
 /-! ### Dual (inverse transpose) comparison -/
 
-/-- `constantUnipotentSolution` commutes with inverse transpose. -/
+/-- {name}`constantUnipotentSolution` commutes with inverse transpose. -/
 @[simp]
 theorem constantUnipotentSolution_inverseTranspose (C : GL n ℂ) :
     constantUnipotentSolution q hq (GeneralLinearGroup.inverseTranspose C) =
@@ -691,12 +711,12 @@ theorem constantUnipotentSolution_inverseTranspose (C : GL n ℂ) :
     ← Matrix.transpose_smul, ← Matrix.transpose_neg, Matrix.nilpotentExp_transpose]
   simp only [GeneralLinearGroup.coe_inverseTranspose, coe_inv_constantUnipotentSolution]
 
-/-- The elliptic comparison matrix relating `E_{C⁻ᵀ}` and `(E_C)⁻ᵀ`. -/
+/-- The elliptic comparison matrix relating $`E_{C^{-T}}` and $`(E_C)^{-T}`. -/
 def constantDualEllipticFactor (C : GL n ℂ) : GL n 𝓜 :=
   (GeneralLinearGroup.inverseTranspose (constantSemisimpleSolution q hq C))⁻¹ *
     constantSemisimpleSolution q hq (GeneralLinearGroup.inverseTranspose C)
 
-/-- Defining formula for `constantDualEllipticFactor`. -/
+/-- Defining formula for {name}`constantDualEllipticFactor`. -/
 theorem constantDualEllipticFactor_def (C : GL n ℂ) :
     constantDualEllipticFactor q hq C =
       (GeneralLinearGroup.inverseTranspose (constantSemisimpleSolution q hq C))⁻¹ *
@@ -716,8 +736,8 @@ private theorem coe_constantDualEllipticFactor_eq_scalarOn (C : GL n ℂ) :
     GeneralLinearGroup.coe_inverseTranspose, hinv_s, ← Matrix.scalarOn_mul]
   rw [Pi.mul_def]
 
-/-- On each generalized `c`-eigenvector of `Cᵀ`, the dual elliptic comparison factor acts by
-`qCharEllipticFactorFun q hq c c⁻¹`. -/
+/-- On each generalized {lean}`c`-eigenvector of $`C^T`, the dual elliptic comparison factor acts by
+{lean}`qCharEllipticFactorFun q hq c c⁻¹`. -/
 theorem coe_constantDualEllipticFactor_mulVec_of_mem_maxGenEigenspace (C : GL n ℂ) {c : ℂˣ}
     {w : n → ℂ} (hw : w ∈ maxGenEigenspace (C : Matrix n n ℂ)ᵀ.mulVecLin (c : ℂ)) :
     (constantDualEllipticFactor q hq C : Matrix n n 𝓜) *ᵥ (algebraMap ℂ 𝓜 ∘ w) =
@@ -732,8 +752,9 @@ theorem coe_constantDualEllipticFactor_mulVec_of_mem_maxGenEigenspace (C : GL n 
       qCharFun_mul_qCharFun, mul_inv_cancel, qCharFun_one, mul_one]
   rw [hval]
 
-/-- A matrix equals `constantDualEllipticFactor q hq C` if and only if it acts by
-`qCharEllipticFactorFun q hq c c⁻¹` on every generalized `c`-eigenvector of `Cᵀ`. -/
+/-- A matrix equals {lean}`constantDualEllipticFactor q hq C` if and only if it acts by
+$`\operatorname{qCharEllipticFactorFun}(q, hq, c, c^{-1})` on every generalized $`c`-eigenvector of
+$`C^T`. -/
 theorem eq_constantDualEllipticFactor_iff (C : GL n ℂ) (M : Matrix n n 𝓜) :
     M = (constantDualEllipticFactor q hq C : Matrix n n 𝓜) ↔
       ∀ (c : ℂˣ) (w : n → ℂ),
@@ -763,7 +784,7 @@ private theorem commute_unipotent_constantDualEllipticFactor (C : GL n ℂ) :
   rw [Units.val_mul, Units.val_mul, coe_constantDualEllipticFactor_eq_scalarOn]
   exact (commute_scalarOn_constantUnipotentSolution q hq _ hcomm_log _).symm
 
-/-- The dual elliptic comparison factor commutes with `E_{C⁻ᵀ}`. -/
+/-- The dual elliptic comparison factor commutes with $`E_{C^{-T}}`. -/
 theorem commute_constantFundamentalSolution_inverseTranspose_constantDualEllipticFactor
     (C : GL n ℂ) :
     Commute (constantFundamentalSolution q hq (GeneralLinearGroup.inverseTranspose C))
@@ -780,7 +801,7 @@ theorem commute_constantFundamentalSolution_inverseTranspose_constantDualEllipti
   exact h1.mul_left (commute_unipotent_constantDualEllipticFactor q hq C)
 
 /-- Dual (inverse transpose) comparison for constant-system fundamental solutions:
-`E_{C⁻ᵀ} = (E_C)⁻ᵀ * constantDualEllipticFactor q hq C`. -/
+$`E_{C^{-T}} = (E_C)^{-T} \cdot` {lean}`constantDualEllipticFactor q hq C`. -/
 theorem constantFundamentalSolution_inverseTranspose (C : GL n ℂ) :
     constantFundamentalSolution q hq (GeneralLinearGroup.inverseTranspose C) =
       GeneralLinearGroup.inverseTranspose (constantFundamentalSolution q hq C) *
@@ -801,7 +822,7 @@ theorem inverseTranspose_constantFundamentalSolution (C : GL n ℂ) :
         (constantDualEllipticFactor q hq C)⁻¹ :=
   eq_mul_inv_of_mul_eq (constantFundamentalSolution_inverseTranspose q hq C).symm
 
-/-- The dual elliptic comparison factor is fixed by `rescale q`. -/
+/-- The dual elliptic comparison factor is fixed by {lean}`rescale q`. -/
 @[simp]
 theorem map_rescale_constantDualEllipticFactor (C : GL n ℂ) :
     GeneralLinearGroup.map (rescale q) (constantDualEllipticFactor q hq C) =
@@ -820,7 +841,7 @@ theorem map_rescale_constantDualEllipticFactor (C : GL n ℂ) :
       h2 h1
 
 /-- The dual elliptic comparison factor descends to the elliptic quotient
-`ℂˣ ⧸ Subgroup.zpowers q`. -/
+{lean}`ℂˣ ⧸ Subgroup.zpowers q`. -/
 theorem constantDualEllipticFactor_mem_range_map_comapQuotientZPowers
     (q : ℂˣ) [Fact (‖(q : ℂ)‖ < 1)] (C : GL n ℂ) :
     constantDualEllipticFactor q Fact.out C ∈

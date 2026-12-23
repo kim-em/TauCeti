@@ -13,57 +13,84 @@ public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Congr
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Curvature
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Distance
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Polarization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The upper half-plane and half-space metrics
 
-The coordinate map `x + iy ↦ (x, y)` identifies the Poincaré metric on the complex upper
-half-plane with the two-dimensional upper half-space metric. The identification is a
-Riemannian isometry (`TauCeti.UpperHalfPlane.upperHalfSpaceIsometry`): its differential preserves
-the Euclidean inner product and its base map preserves height, so both tensors are the same
-Euclidean tensor divided by squared height.
+The coordinate map $`x + iy \mapsto (x, y)` identifies the Poincaré metric on the complex upper
+half-plane with the two-dimensional upper half-space metric. The identification is a Riemannian
+isometry ({forward}`TauCeti.UpperHalfPlane.upperHalfSpaceIsometry`): its differential preserves the
+Euclidean inner product and its base map preserves height, so both tensors are the same Euclidean
+tensor divided by squared height.
 
-Once `TauCeti.isRiemannianManifold_upperHalfPlane` identifies Mathlib's hyperbolic distance on `ℍ`
-with the Riemannian distance of the Poincaré metric, `upperHalfSpaceIsometry` upgrades to:
+Once {name}`TauCeti.isRiemannianManifold_upperHalfPlane` identifies Mathlib's hyperbolic distance on
+$`\mathbb{H}` with the Riemannian distance of the Poincaré metric,
+{forward (full := TauCeti.UpperHalfPlane.upperHalfSpaceIsometry)}`upperHalfSpaceIsometry` upgrades
+to:
 
-* **Transported isometry-group actions (`glToUpperHalfSpaceIsom`, `pglToUpperHalfSpaceIsom`,
-  `slToUpperHalfSpaceIsom`, `pslToUpperHalfSpaceIsom`):** conjugating `glToIsom` along
-  `upperHalfSpaceIsometry.isomCongr` transports the `GL(2, ℝ)`, `PGL(2, ℝ)`, `SL(2, R)`, and
-  `PSL(2, R)` actions to smooth Riemannian isometries of `UpperHalfSpace ℝ`.
-* **Metric comparison (`upperHalfSpaceIsometryEquiv`):** equipping `UpperHalfSpace ℝ` with
-  `TauCeti.MetricSpace.ofRiemannianMetric`, `upperHalfSpaceIsometry` induces an isometric
-  equivalence `ℍ ≃ᵢ UpperHalfSpace ℝ` with Mathlib's hyperbolic metric on `ℍ`.
-* **Curvature and `HyperbolicMetric` (`UpperHalfPlane.curvatureTensor_eq`,
-  `TauCeti.UpperHalfPlane.hyperbolicMetric`, `TauCeti.UpperHalfPlane.isHyperbolic`):** transporting
-  the half-space curvature tensor along `upperHalfSpaceIsometry` proves that the Poincaré metric has
-  constant curvature `−1`, and combining this with completeness packages it as a
-  `TauCeti.HyperbolicMetric`.
+* *Transported isometry-group actions
+  ({forward (full := TauCeti.UpperHalfPlane.glToUpperHalfSpaceIsom)}`glToUpperHalfSpaceIsom`,
+  {forward (full := TauCeti.UpperHalfPlane.pglToUpperHalfSpaceIsom)}`pglToUpperHalfSpaceIsom`,
+  {forward (full := TauCeti.UpperHalfPlane.slToUpperHalfSpaceIsom)}`slToUpperHalfSpaceIsom`,
+  {forward (full := TauCeti.UpperHalfPlane.pslToUpperHalfSpaceIsom)}`pslToUpperHalfSpaceIsom`):*
+  conjugating {forward_lean (ns := TauCeti.UpperHalfPlane)}`glToIsom` along
+  {forward_lean (ns := TauCeti.UpperHalfPlane)}`upperHalfSpaceIsometry.isomCongr` transports the
+  $`\operatorname{GL}(2, \mathbb{R})`, $`\operatorname{PGL}(2, \mathbb{R})`,
+  $`\operatorname{SL}(2, R)`, and $`\operatorname{PSL}(2, R)` actions to smooth Riemannian
+  isometries of {forward_lean (ns := TauCeti.UpperHalfPlane)}`UpperHalfSpace ℝ`.
+* *Metric comparison
+  ({forward}`TauCeti.UpperHalfPlane.upperHalfSpaceIsometryEquiv`):*
+  equipping {forward_lean (ns := TauCeti.UpperHalfPlane)}`UpperHalfSpace ℝ` with
+  {name}`TauCeti.MetricSpace.ofRiemannianMetric`,
+  {forward (full := TauCeti.UpperHalfPlane.upperHalfSpaceIsometry)}`upperHalfSpaceIsometry` induces
+  an isometric equivalence $`\mathbb{H} \simeq_{i} \operatorname{UpperHalfSpace}(\mathbb{R})` with
+  Mathlib's hyperbolic metric on $`\mathbb{H}`.
+* *Curvature and {name (full := TauCeti.HyperbolicMetric)}`HyperbolicMetric`
+  ({forward}`UpperHalfPlane.curvatureTensor_eq`, {forward}`TauCeti.UpperHalfPlane.hyperbolicMetric`,
+  {forward}`TauCeti.UpperHalfPlane.isHyperbolic`):* transporting the half-space curvature tensor
+  along {forward (full := TauCeti.UpperHalfPlane.upperHalfSpaceIsometry)}`upperHalfSpaceIsometry`
+  proves that the Poincaré metric has constant curvature $`-1`, and combining this with completeness
+  packages it as a {name}`TauCeti.HyperbolicMetric`.
 
 ## Main definitions
 
-* `TauCeti.UpperHalfPlane.upperHalfSpaceIsometry`: the smooth Riemannian isometry
-  `ℍ → UpperHalfSpace ℝ` given by `x + iy ↦ (x, y)`.
-* `TauCeti.UpperHalfPlane.hyperbolicMetric`: the Poincaré metric on `ℍ` packaged as a
-  `TauCeti.HyperbolicMetric`.
-* `TauCeti.UpperHalfPlane.glToUpperHalfSpaceIsom`, `pglToUpperHalfSpaceIsom`,
-  `slToUpperHalfSpaceIsom`, `pslToUpperHalfSpaceIsom`: transported homomorphisms from `GL(2, ℝ)`,
-  `PGL(2, ℝ)`, `SL(2, R)`, and `PSL(2, R)` into `Isom 𝓘(ℝ, WithLp 2 (ℝ × ℝ)) (UpperHalfSpace ℝ)`.
-* `TauCeti.UpperHalfPlane.upperHalfSpaceIsometryEquiv`: the metric equivalence
-  `ℍ ≃ᵢ UpperHalfSpace ℝ` when `UpperHalfSpace ℝ` carries `TauCeti.MetricSpace.ofRiemannianMetric`.
+* {forward}`TauCeti.UpperHalfPlane.upperHalfSpaceIsometry`: the smooth Riemannian isometry
+  {forward_lean (ns := TauCeti.UpperHalfPlane)}`ℍ → UpperHalfSpace ℝ` given by
+  $`x + iy \mapsto (x, y)`.
+* {forward}`TauCeti.UpperHalfPlane.hyperbolicMetric`: the Poincaré metric on $`\mathbb{H}` packaged
+  as a {name}`TauCeti.HyperbolicMetric`.
+* {forward}`TauCeti.UpperHalfPlane.glToUpperHalfSpaceIsom`,
+  {forward (full := TauCeti.UpperHalfPlane.pglToUpperHalfSpaceIsom)}`pglToUpperHalfSpaceIsom`,
+  {forward (full := TauCeti.UpperHalfPlane.slToUpperHalfSpaceIsom)}`slToUpperHalfSpaceIsom`,
+  {forward (full := TauCeti.UpperHalfPlane.pslToUpperHalfSpaceIsom)}`pslToUpperHalfSpaceIsom`:
+  transported homomorphisms from $`\operatorname{GL}(2, \mathbb{R})`,
+  $`\operatorname{PGL}(2, \mathbb{R})`, $`\operatorname{SL}(2, R)`, and $`\operatorname{PSL}(2, R)`
+  into
+  {forward_lean (ns := TauCeti.UpperHalfPlane)}`Isom 𝓘(ℝ, WithLp 2 (ℝ × ℝ)) (UpperHalfSpace ℝ)`.
+* {forward}`TauCeti.UpperHalfPlane.upperHalfSpaceIsometryEquiv`: the metric equivalence
+  $`\mathbb{H} \simeq_{i} \operatorname{UpperHalfSpace}(\mathbb{R})` when
+  {forward_lean (ns := TauCeti.UpperHalfPlane)}`UpperHalfSpace ℝ` carries
+  {name}`TauCeti.MetricSpace.ofRiemannianMetric`.
 
 ## Main results
 
-* `TauCeti.UpperHalfPlane.hasConstantSectionalCurvature` and
-  `UpperHalfPlane.curvatureTensor_eq`: constant curvature `−1` of the Poincaré metric.
-* `TauCeti.UpperHalfPlane.isHyperbolic`: `IsHyperbolic (I := 𝓘(ℝ, ℂ)) (M := ℍ)`.
-* `TauCeti.UpperHalfPlane.riemannianEDist_eq_edist_upperHalfSpaceIsometry_symm`: comparison of
-  Mathlib's hyperbolic distance on `ℍ` with `riemannianEDist` on `UpperHalfSpace ℝ`.
+* {forward}`TauCeti.UpperHalfPlane.hasConstantSectionalCurvature` and
+  {forward}`UpperHalfPlane.curvatureTensor_eq`: constant curvature $`-1` of the Poincaré metric.
+* {forward}`TauCeti.UpperHalfPlane.isHyperbolic`:
+  {forward_lean (ns := TauCeti.UpperHalfPlane)}`IsHyperbolic (I := 𝓘(ℝ, ℂ)) (M := ℍ)`.
+* {forward}`TauCeti.UpperHalfPlane.riemannianEDist_eq_edist_upperHalfSpaceIsometry_symm`: comparison
+  of Mathlib's hyperbolic distance on $`\mathbb{H}` with
+  {name (full := Manifold.riemannianEDist)}`riemannianEDist` on
+  {forward_lean (ns := TauCeti.UpperHalfPlane)}`UpperHalfSpace ℝ`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 3
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 3
   (the upper half-plane and upper half-space models).
-* Svetlana Katok, *Fuchsian Groups*, University of Chicago Press (1992), §§1.1–1.2.
+* Svetlana Katok, _Fuchsian Groups_, University of Chicago Press (1992), §§1.1–1.2.
 -/
 
 public section
@@ -129,7 +156,7 @@ private theorem differential_halfSpaceEquiv (z : ℍ) (v : TangentSpace 𝓘(ℝ
   rw [z.tangentSpaceCastModel_mfderiv_apply hmdiff v, hfderiv.fderiv]
   simp
 
-/-- The coordinate identification `x + iy ↦ (x, y)` is a Riemannian isometry from the
+/-- The coordinate identification $`x + iy \mapsto (x, y)` is a Riemannian isometry from the
 Poincaré upper half-plane to the two-dimensional hyperbolic upper half-space. -/
 def upperHalfSpaceIsometry :
     RiemannianIsometry 𝓘(ℝ, ℂ) 𝓘(ℝ, WithLp 2 (ℝ × ℝ)) ℍ (UpperHalfSpace ℝ) where
@@ -162,7 +189,7 @@ theorem _root_.UpperHalfPlane.height_upperHalfSpaceIsometry_apply (z : ℍ) :
     UpperHalfSpace.height (upperHalfSpaceIsometry z) = z.im :=
   height_halfSpaceEquiv z
 
-/-- The inverse identification sends `(x, y)` to `x + iy`. -/
+/-- The inverse identification sends $`(x, y)` to $`x + iy`. -/
 @[simp]
 theorem coe_upperHalfSpaceIsometry_symm_apply (p : UpperHalfSpace ℝ) :
     (upperHalfSpaceIsometry.symm p : ℂ) =
@@ -204,15 +231,15 @@ theorem _root_.UpperHalfPlane.tangentSpaceCastModel_mfderiv_upperHalfSpaceIsomet
 
 open scoped MatrixGroups
 
-/-- The Poincaré metric on the upper half-plane has constant sectional curvature `−1`. -/
+/-- The Poincaré metric on the upper half-plane has constant sectional curvature $`-1`. -/
 theorem hasConstantSectionalCurvature :
     (leviCivitaConnection 𝓘(ℝ, ℂ) ℍ).HasConstantSectionalCurvature
       (isMetricCompatible_leviCivitaConnection 𝓘(ℝ, ℂ)) (-1) :=
   (upperHalfSpaceIsometry.hasConstantSectionalCurvature_iff (-1)).mp
     UpperHalfSpace.hasConstantSectionalCurvature
 
-/-- The Riemann curvature tensor of the Poincaré metric on `ℍ` is the constant-curvature tensor
-with parameter `−1`. -/
+/-- The Riemann curvature tensor of the Poincaré metric on $`\mathbb{H}` is the constant-curvature
+tensor with parameter $`-1`. -/
 @[simp]
 theorem _root_.UpperHalfPlane.curvatureTensor_eq (z : ℍ)
     (u v w : TangentSpace 𝓘(ℝ, ℂ) z) :
@@ -221,7 +248,8 @@ theorem _root_.UpperHalfPlane.curvatureTensor_eq (z : ℍ)
   (hasConstantSectionalCurvature.hasSectionalCurvatureAt z).curvatureTensor_eq_smul_inner_sub
     (torsion_leviCivitaConnection_eq_zero 𝓘(ℝ, ℂ)) u v w
 
-/-- The Poincaré metric on `ℍ` packaged as a complete smooth metric of constant curvature `−1`. -/
+/-- The Poincaré metric on $`\mathbb{H}` packaged as a complete smooth metric of constant curvature
+$`-1`. -/
 def hyperbolicMetric : HyperbolicMetric (I := 𝓘(ℝ, ℂ)) (M := ℍ) where
   metric := poincareRiemannianMetric
   complete := completeSpace_of_riemannianMetric
@@ -229,8 +257,8 @@ def hyperbolicMetric : HyperbolicMetric (I := 𝓘(ℝ, ℂ)) (M := ℍ) where
     (ContMDiffRiemannianMetric.isConstantCurvatureTensor_iff_of_riemannianBundle_eq rfl (-1)).2
       _root_.UpperHalfPlane.curvatureTensor_eq
 
-/-- The underlying smooth metric of `TauCeti.UpperHalfPlane.hyperbolicMetric` is
-`poincareRiemannianMetric`. -/
+/-- The underlying smooth metric of {name}`TauCeti.UpperHalfPlane.hyperbolicMetric` is
+{name}`poincareRiemannianMetric`. -/
 @[simp]
 theorem hyperbolicMetric_metric : hyperbolicMetric.metric = poincareRiemannianMetric := (rfl)
 
@@ -239,83 +267,94 @@ hyperbolic metric. -/
 theorem isHyperbolic : IsHyperbolic (I := 𝓘(ℝ, ℂ)) (M := ℍ) :=
   TauCeti.isHyperbolic_iff.mpr ⟨hyperbolicMetric⟩
 
-/-! ### Transported matrix-group actions on `UpperHalfSpace ℝ` -/
+/-! ### Transported matrix-group actions on {lean}`UpperHalfSpace ℝ` -/
 
-/-- The group homomorphism from `GL(2, ℝ)` into the Riemannian isometry group of
-`UpperHalfSpace ℝ`, obtained by conjugating `glToIsom` along `upperHalfSpaceIsometry`. -/
+/-- The group homomorphism from $`\operatorname{GL}(2, \mathbb{R})` into the Riemannian isometry
+group of {lean}`UpperHalfSpace ℝ`, obtained by conjugating {name}`glToIsom` along
+{name}`upperHalfSpaceIsometry`. -/
 def glToUpperHalfSpaceIsom :
     GL (Fin 2) ℝ →* Isom 𝓘(ℝ, WithLp 2 (ℝ × ℝ)) (UpperHalfSpace ℝ) :=
   upperHalfSpaceIsometry.isomCongr.toMonoidHom.comp glToIsom
 
-/-- `glToUpperHalfSpaceIsom` is `glToIsom` conjugated by `upperHalfSpaceIsometry.isomCongr`. -/
+/-- {name}`glToUpperHalfSpaceIsom` is {name}`glToIsom` conjugated by
+{lean}`upperHalfSpaceIsometry.isomCongr`. -/
 theorem glToUpperHalfSpaceIsom_def :
     glToUpperHalfSpaceIsom = upperHalfSpaceIsometry.isomCongr.toMonoidHom.comp glToIsom := (rfl)
 
-/-- Pointwise formula for `glToUpperHalfSpaceIsom` on `UpperHalfSpace ℝ`. -/
+/-- Pointwise formula for {name}`glToUpperHalfSpaceIsom` on {lean}`UpperHalfSpace ℝ`. -/
 @[simp]
 theorem glToUpperHalfSpaceIsom_apply (g : GL (Fin 2) ℝ) (p : UpperHalfSpace ℝ) :
     glToUpperHalfSpaceIsom g p = upperHalfSpaceIsometry (g • upperHalfSpaceIsometry.symm p) := by
   simp [glToUpperHalfSpaceIsom_def]
 
-/-- Pointwise formula for the inverse of `glToUpperHalfSpaceIsom g` on `UpperHalfSpace ℝ`. -/
+/-- Pointwise formula for the inverse of {lean}`glToUpperHalfSpaceIsom g` on
+{lean}`UpperHalfSpace ℝ`. -/
 @[simp]
 theorem glToUpperHalfSpaceIsom_symm_apply (g : GL (Fin 2) ℝ) (p : UpperHalfSpace ℝ) :
     (glToUpperHalfSpaceIsom g).symm p =
       upperHalfSpaceIsometry (g⁻¹ • upperHalfSpaceIsometry.symm p) := by
   rw [← RiemannianIsometry.inv_apply, ← map_inv, glToUpperHalfSpaceIsom_apply]
 
-/-- The group homomorphism from `PGL(2, ℝ)` into the Riemannian isometry group of
-`UpperHalfSpace ℝ`, obtained by conjugating `pglToIsom` along `upperHalfSpaceIsometry`. -/
+/-- The group homomorphism from $`\operatorname{PGL}(2, \mathbb{R})` into the Riemannian isometry
+group of {lean}`UpperHalfSpace ℝ`, obtained by conjugating {name}`pglToIsom` along
+{name}`upperHalfSpaceIsometry`. -/
 def pglToUpperHalfSpaceIsom :
     PGL(2, ℝ) →* Isom 𝓘(ℝ, WithLp 2 (ℝ × ℝ)) (UpperHalfSpace ℝ) :=
   upperHalfSpaceIsometry.isomCongr.toMonoidHom.comp pglToIsom
 
-/-- `pglToUpperHalfSpaceIsom` is `pglToIsom` conjugated by `upperHalfSpaceIsometry.isomCongr`. -/
+/-- {name}`pglToUpperHalfSpaceIsom` is {name}`pglToIsom` conjugated by
+{lean}`upperHalfSpaceIsometry.isomCongr`. -/
 theorem pglToUpperHalfSpaceIsom_def :
     pglToUpperHalfSpaceIsom = upperHalfSpaceIsometry.isomCongr.toMonoidHom.comp pglToIsom := (rfl)
 
-/-- Pointwise formula for `pglToUpperHalfSpaceIsom` on `UpperHalfSpace ℝ`. -/
+/-- Pointwise formula for {name}`pglToUpperHalfSpaceIsom` on {lean}`UpperHalfSpace ℝ`. -/
 @[simp]
 theorem pglToUpperHalfSpaceIsom_apply (q : PGL(2, ℝ)) (p : UpperHalfSpace ℝ) :
     pglToUpperHalfSpaceIsom q p = upperHalfSpaceIsometry (q • upperHalfSpaceIsometry.symm p) := by
   simp [pglToUpperHalfSpaceIsom_def]
 
-/-- Pointwise formula for the inverse of `pglToUpperHalfSpaceIsom q` on `UpperHalfSpace ℝ`. -/
+/-- Pointwise formula for the inverse of {lean}`pglToUpperHalfSpaceIsom q` on
+{lean}`UpperHalfSpace ℝ`. -/
 @[simp]
 theorem pglToUpperHalfSpaceIsom_symm_apply (q : PGL(2, ℝ)) (p : UpperHalfSpace ℝ) :
     (pglToUpperHalfSpaceIsom q).symm p =
       upperHalfSpaceIsometry (q⁻¹ • upperHalfSpaceIsometry.symm p) := by
   rw [← RiemannianIsometry.inv_apply, ← map_inv, pglToUpperHalfSpaceIsom_apply]
 
-/-- `pglToUpperHalfSpaceIsom` extends `glToUpperHalfSpaceIsom` along `GL(2, ℝ) →* PGL(2, ℝ)`. -/
+/-- {name}`pglToUpperHalfSpaceIsom` extends {name}`glToUpperHalfSpaceIsom` along the quotient
+homomorphism from $`\operatorname{GL}(2, \mathbb{R})` to $`\operatorname{PGL}(2, \mathbb{R})`. -/
 @[simp]
 theorem pglToUpperHalfSpaceIsom_mk (g : GL (Fin 2) ℝ) :
     pglToUpperHalfSpaceIsom (Matrix.ProjGenLinGroup.mk g) = glToUpperHalfSpaceIsom g := by
   simp [pglToUpperHalfSpaceIsom_def, glToUpperHalfSpaceIsom_def]
 
-/-- `PGL(2, ℝ)` embeds faithfully into the Riemannian isometry group of `UpperHalfSpace ℝ`. -/
+/-- $`\operatorname{PGL}(2, \mathbb{R})` embeds faithfully into the Riemannian isometry group of
+{lean}`UpperHalfSpace ℝ`. -/
 theorem pglToUpperHalfSpaceIsom_injective : Function.Injective pglToUpperHalfSpaceIsom :=
   upperHalfSpaceIsometry.isomCongr.injective.comp pglToIsom_injective
 
-/-- The group homomorphism from `SL(2, R)` into the Riemannian isometry group of
-`UpperHalfSpace ℝ`, obtained by conjugating `slToIsom` along `upperHalfSpaceIsometry`. -/
+/-- The group homomorphism from $`\operatorname{SL}(2, R)` into the Riemannian isometry group of
+{lean}`UpperHalfSpace ℝ`, obtained by conjugating {name}`slToIsom` along
+{name}`upperHalfSpaceIsometry`. -/
 def slToUpperHalfSpaceIsom {R : Type*} [CommRing R] [Algebra R ℝ] :
     SL(2, R) →* Isom 𝓘(ℝ, WithLp 2 (ℝ × ℝ)) (UpperHalfSpace ℝ) :=
   upperHalfSpaceIsometry.isomCongr.toMonoidHom.comp slToIsom
 
-/-- `slToUpperHalfSpaceIsom` is `slToIsom` conjugated by `upperHalfSpaceIsometry.isomCongr`. -/
+/-- {name}`slToUpperHalfSpaceIsom` is {name}`slToIsom` conjugated by
+{lean}`upperHalfSpaceIsometry.isomCongr`. -/
 theorem slToUpperHalfSpaceIsom_def {R : Type*} [CommRing R] [Algebra R ℝ] :
     slToUpperHalfSpaceIsom (R := R) =
       upperHalfSpaceIsometry.isomCongr.toMonoidHom.comp slToIsom := (rfl)
 
-/-- Pointwise formula for `slToUpperHalfSpaceIsom` on `UpperHalfSpace ℝ`. -/
+/-- Pointwise formula for {name}`slToUpperHalfSpaceIsom` on {lean}`UpperHalfSpace ℝ`. -/
 @[simp]
 theorem slToUpperHalfSpaceIsom_apply {R : Type*} [CommRing R] [Algebra R ℝ]
     (g : SL(2, R)) (p : UpperHalfSpace ℝ) :
     slToUpperHalfSpaceIsom g p = upperHalfSpaceIsometry (g • upperHalfSpaceIsometry.symm p) := by
   simp [slToUpperHalfSpaceIsom_def]
 
-/-- Pointwise formula for the inverse of `slToUpperHalfSpaceIsom g` on `UpperHalfSpace ℝ`. -/
+/-- Pointwise formula for the inverse of {lean}`slToUpperHalfSpaceIsom g` on
+{lean}`UpperHalfSpace ℝ`. -/
 @[simp]
 theorem slToUpperHalfSpaceIsom_symm_apply {R : Type*} [CommRing R] [Algebra R ℝ]
     (g : SL(2, R)) (p : UpperHalfSpace ℝ) :
@@ -323,31 +362,35 @@ theorem slToUpperHalfSpaceIsom_symm_apply {R : Type*} [CommRing R] [Algebra R �
       upperHalfSpaceIsometry (g⁻¹ • upperHalfSpaceIsometry.symm p) := by
   rw [← RiemannianIsometry.inv_apply, ← map_inv, slToUpperHalfSpaceIsom_apply]
 
-/-- Restricting `glToUpperHalfSpaceIsom` along `mapGL ℝ` gives `slToUpperHalfSpaceIsom`. -/
+/-- Restricting {name}`glToUpperHalfSpaceIsom` along $`\operatorname{mapGL}(\mathbb{R})` gives
+{name}`slToUpperHalfSpaceIsom`. -/
 @[simp]
 theorem glToUpperHalfSpaceIsom_mapGL {R : Type*} [CommRing R] [Algebra R ℝ] (g : SL(2, R)) :
     glToUpperHalfSpaceIsom (Matrix.SpecialLinearGroup.mapGL ℝ g) = slToUpperHalfSpaceIsom g := by
   simp [glToUpperHalfSpaceIsom_def, slToUpperHalfSpaceIsom_def]
 
-/-- The group homomorphism from `PSL(2, R)` into the Riemannian isometry group of
-`UpperHalfSpace ℝ`, obtained by conjugating `pslToIsom` along `upperHalfSpaceIsometry`. -/
+/-- The group homomorphism from $`\operatorname{PSL}(2, R)` into the Riemannian isometry group of
+{lean}`UpperHalfSpace ℝ`, obtained by conjugating {name}`pslToIsom` along
+{name}`upperHalfSpaceIsometry`. -/
 def pslToUpperHalfSpaceIsom {R : Type*} [CommRing R] [Algebra R ℝ] :
     PSL(2, R) →* Isom 𝓘(ℝ, WithLp 2 (ℝ × ℝ)) (UpperHalfSpace ℝ) :=
   upperHalfSpaceIsometry.isomCongr.toMonoidHom.comp pslToIsom
 
-/-- `pslToUpperHalfSpaceIsom` is `pslToIsom` conjugated by `upperHalfSpaceIsometry.isomCongr`. -/
+/-- {name}`pslToUpperHalfSpaceIsom` is {name}`pslToIsom` conjugated by
+{lean}`upperHalfSpaceIsometry.isomCongr`. -/
 theorem pslToUpperHalfSpaceIsom_def {R : Type*} [CommRing R] [Algebra R ℝ] :
     pslToUpperHalfSpaceIsom (R := R) =
       upperHalfSpaceIsometry.isomCongr.toMonoidHom.comp pslToIsom := (rfl)
 
-/-- Pointwise formula for `pslToUpperHalfSpaceIsom` on `UpperHalfSpace ℝ`. -/
+/-- Pointwise formula for {name}`pslToUpperHalfSpaceIsom` on {lean}`UpperHalfSpace ℝ`. -/
 @[simp]
 theorem pslToUpperHalfSpaceIsom_apply {R : Type*} [CommRing R] [Algebra R ℝ]
     (q : PSL(2, R)) (p : UpperHalfSpace ℝ) :
     pslToUpperHalfSpaceIsom q p = upperHalfSpaceIsometry (q • upperHalfSpaceIsometry.symm p) := by
   simp [pslToUpperHalfSpaceIsom_def]
 
-/-- Pointwise formula for the inverse of `pslToUpperHalfSpaceIsom q` on `UpperHalfSpace ℝ`. -/
+/-- Pointwise formula for the inverse of {lean}`pslToUpperHalfSpaceIsom q` on
+{lean}`UpperHalfSpace ℝ`. -/
 @[simp]
 theorem pslToUpperHalfSpaceIsom_symm_apply {R : Type*} [CommRing R] [Algebra R ℝ]
     (q : PSL(2, R)) (p : UpperHalfSpace ℝ) :
@@ -355,38 +398,43 @@ theorem pslToUpperHalfSpaceIsom_symm_apply {R : Type*} [CommRing R] [Algebra R �
       upperHalfSpaceIsometry (q⁻¹ • upperHalfSpaceIsometry.symm p) := by
   rw [← RiemannianIsometry.inv_apply, ← map_inv, pslToUpperHalfSpaceIsom_apply]
 
-/-- `pslToUpperHalfSpaceIsom` sends the class of `g : SL(2, R)` to `slToUpperHalfSpaceIsom g`. -/
+/-- {name}`pslToUpperHalfSpaceIsom` sends the class of $`g : \operatorname{SL}(2, R)` to
+{lean}`slToUpperHalfSpaceIsom g`. -/
 @[simp]
 theorem pslToUpperHalfSpaceIsom_mk {R : Type*} [CommRing R] [Algebra R ℝ] (g : SL(2, R)) :
     pslToUpperHalfSpaceIsom (g : PSL(2, R)) = slToUpperHalfSpaceIsom g := by
   simp [pslToUpperHalfSpaceIsom_def, slToUpperHalfSpaceIsom_def]
 
-/-- Restricting `pglToUpperHalfSpaceIsom` along the canonical inclusion
-`toPGL : PSL(2, ℝ) →* PGL(2, ℝ)` gives `pslToUpperHalfSpaceIsom`. -/
+/-- Restricting {name}`pglToUpperHalfSpaceIsom` along the canonical inclusion
+{lean}`(Matrix.ProjectiveSpecialLinearGroup.toPGL : PSL(2, ℝ) →* PGL(2, ℝ))` gives
+{name}`pslToUpperHalfSpaceIsom`. -/
 @[simp]
 theorem pglToUpperHalfSpaceIsom_toPGL (q : PSL(2, ℝ)) :
     pglToUpperHalfSpaceIsom (Matrix.ProjectiveSpecialLinearGroup.toPGL q) =
       pslToUpperHalfSpaceIsom q := by
   simp [pglToUpperHalfSpaceIsom_def, pslToUpperHalfSpaceIsom_def, ← pglToIsom_toPGL]
 
-/-- Whenever `PSL(2, R)` acts faithfully on `ℍ`, `pslToUpperHalfSpaceIsom` is injective. -/
+/-- Whenever $`\operatorname{PSL}(2, R)` acts faithfully on $`\mathbb{H}`,
+{name}`pslToUpperHalfSpaceIsom` is injective. -/
 theorem pslToUpperHalfSpaceIsom_injective {R : Type*} [CommRing R] [Algebra R ℝ]
     [FaithfulSMul PSL(2, R) ℍ] : Function.Injective (pslToUpperHalfSpaceIsom (R := R)) :=
   upperHalfSpaceIsometry.isomCongr.injective.comp pslToIsom_injective
 
-/-! ### Metric comparison between `ℍ` and `UpperHalfSpace ℝ` -/
+/-! ### Metric comparison between $`\mathbb{H}` and {lean}`UpperHalfSpace ℝ` -/
 
-/-- The Riemannian extended distance on `UpperHalfSpace ℝ` equals Mathlib's `edist` pulled back
-along `upperHalfSpaceIsometry.symm`. -/
+/-- The Riemannian extended distance on {lean}`UpperHalfSpace ℝ` equals Mathlib's {name}`edist`
+pulled back along {lean}`upperHalfSpaceIsometry.symm`. -/
 theorem riemannianEDist_eq_edist_upperHalfSpaceIsometry_symm (p q : UpperHalfSpace ℝ) :
     Manifold.riemannianEDist 𝓘(ℝ, WithLp 2 (ℝ × ℝ)) p q =
       edist (upperHalfSpaceIsometry.symm p) (upperHalfSpaceIsometry.symm q) :=
   (upperHalfSpaceIsometry.symm.riemannianEDist_eq p q).symm.trans
     (_root_.UpperHalfPlane.riemannianEDist_eq_edist _ _)
 
-/-- Equipping `UpperHalfSpace ℝ` with its Riemannian metric-space structure
-`TauCeti.MetricSpace.ofRiemannianMetric`, the coordinate identification `upperHalfSpaceIsometry` is
-an isometric equivalence `ℍ ≃ᵢ UpperHalfSpace ℝ` with Mathlib's hyperbolic metric on `ℍ`. -/
+/-- Equipping {lean}`UpperHalfSpace ℝ` with its Riemannian metric-space structure
+{name}`TauCeti.MetricSpace.ofRiemannianMetric`, the coordinate identification
+{name}`upperHalfSpaceIsometry` is an isometric equivalence
+$`\mathbb{H} \simeq_{i} \operatorname{UpperHalfSpace}(\mathbb{R})` with Mathlib's hyperbolic metric
+on $`\mathbb{H}`. -/
 def upperHalfSpaceIsometryEquiv :
     letI : MetricSpace (UpperHalfSpace ℝ) :=
       MetricSpace.ofRiemannianMetric 𝓘(ℝ, WithLp 2 (ℝ × ℝ)) (UpperHalfSpace ℝ)
@@ -395,7 +443,8 @@ def upperHalfSpaceIsometryEquiv :
     MetricSpace.ofRiemannianMetric 𝓘(ℝ, WithLp 2 (ℝ × ℝ)) (UpperHalfSpace ℝ)
   (upperHalfSpaceIsometry : ℍ ≃ᵢ UpperHalfSpace ℝ)
 
-/-- `upperHalfSpaceIsometryEquiv` has the same forward map as `upperHalfSpaceIsometry`. -/
+/-- {name}`upperHalfSpaceIsometryEquiv` has the same forward map as {name}`upperHalfSpaceIsometry`.
+-/
 @[simp]
 theorem _root_.UpperHalfPlane.upperHalfSpaceIsometryEquiv_apply (z : ℍ) :
     (letI : MetricSpace (UpperHalfSpace ℝ) :=
@@ -405,7 +454,8 @@ theorem _root_.UpperHalfPlane.upperHalfSpaceIsometryEquiv_apply (z : ℍ) :
     MetricSpace.ofRiemannianMetric 𝓘(ℝ, WithLp 2 (ℝ × ℝ)) (UpperHalfSpace ℝ)
   rw [upperHalfSpaceIsometryEquiv, IsometryClass.coe_coe]
 
-/-- `upperHalfSpaceIsometryEquiv.symm` has the same map as `upperHalfSpaceIsometry.symm`. -/
+/-- The inverse ({name}`IsometryEquiv.symm`) of {name}`upperHalfSpaceIsometryEquiv` has the same map
+as {lean}`upperHalfSpaceIsometry.symm`. -/
 @[simp]
 theorem upperHalfSpaceIsometryEquiv_symm_apply (p : UpperHalfSpace ℝ) :
     (letI : MetricSpace (UpperHalfSpace ℝ) :=

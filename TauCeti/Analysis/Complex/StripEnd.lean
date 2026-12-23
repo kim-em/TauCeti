@@ -13,42 +13,52 @@ import Mathlib.Analysis.Convex.PathConnected
 import Mathlib.Analysis.Normed.Module.Convex
 import TauCeti.Topology.Maps.Proper.CompactlyGenerated
 import TauCeti.Topology.Sym.Metric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unordered fibres at the ends and on the boundary lines of the strip
 
-Let `u` map a bounded set `Ω` of `ℂ` into a horizontal strip `{z | z.im ∈ s}` with `s` convex, such
-as the open strip `0 < Im z < 1` or the closed strip `0 ≤ Im z ≤ 1`, continuously on the closure of
-`Ω` away from four points `p₁`, `q₁`, `p₂`, `q₂` of its closure, with `Re u → -∞` at `p₁` and `p₂`
-and `Re u → ∞` at `q₁` and `q₂`. If `v` is a continuous map from the strip to `Sym ℂ 2` whose
-value at `z` consists of the points of `Ω` over `z`, then `v z` tends to the pair `{p₁, p₂}` as
-`Re z → -∞` and to `{q₁, q₂}` as `Re z → ∞`. This is how the holomorphic maps to `Sym² ℂ` given by
-the unordered fibres of a double cover of the strip, as for a rectangle, converge at the ends.
+Let $`u` map a bounded set $`\Omega` of $`\mathbb{C}` into a horizontal strip
+$`\{z \mid \operatorname{Im} z \in s\}` with $`s` convex, such as the open strip
+$`0 < \operatorname{Im} z < 1` or the closed strip $`0 \le \operatorname{Im} z \le 1`, continuously
+on the closure of $`\Omega` away from four points $`p_1`, $`q_1`, $`p_2`, $`q_2` of its closure,
+with $`\operatorname{Re} u \to -\infty` at $`p_1` and $`p_2` and $`\operatorname{Re} u \to \infty`
+at $`q_1` and $`q_2`. If $`v` is a continuous map from the strip to {lean}`Sym ℂ 2` whose value at
+$`z` consists of the points of $`\Omega` over $`z`, then $`v(z)` tends to the pair $`\{p_1, p_2\}`
+as $`\operatorname{Re} z \to -\infty` and to $`\{q_1, q_2\}` as $`\operatorname{Re} z \to \infty`.
+This is how the holomorphic maps to $`\operatorname{Sym}^2 \mathbb{C}` given by the unordered fibres
+of a double cover of the strip, as for a rectangle, converge at the ends.
 
-Such a map `v` also extends continuously to the boundary lines of the strip, when the fibres over
-them are pairs of distinct points. Let `u` be continuous on a set `K`, with the points of `K` over
-any compact set forming a compact set and every point of `K` a limit of points of `K` over the open
-strip. If `v` is continuous on the open strip and its value at every point `z` of the closed strip
-consists of the points of `K` over `z`, two distinct points when `z` is on a boundary line, then `v`
-is continuous on the closed strip. For a rectangle `K` is its closure with the corners removed.
+Such a map $`v` also extends continuously to the boundary lines of the strip, when the fibres over
+them are pairs of distinct points. Let $`u` be continuous on a set $`K`, with the points of $`K`
+over any compact set forming a compact set and every point of $`K` a limit of points of $`K` over
+the open strip. If $`v` is continuous on the open strip and its value at every point $`z` of the
+closed strip consists of the points of $`K` over $`z`, two distinct points when $`z` is on a
+boundary line, then $`v` is continuous on the closed strip. For a rectangle $`K` is its closure with
+the corners removed.
 
 ## Main results
 
-* `TauCeti.exists_forall_re_lt_mem_union_ball`: the points of `Ω` at which `Re u` is very negative
-  lie near `p₁` or `p₂`.
-* `TauCeti.tendsto_comap_re_atBot_of_mem_iff`: `v z` tends to `{p₁, p₂}` as `Re z → -∞`.
-* `TauCeti.tendsto_comap_re_atTop_of_mem_iff`: `v z` tends to `{q₁, q₂}` as `Re z → ∞`.
-* `TauCeti.continuousOn_of_mem_iff_of_nodup`: `v` is continuous on the closed strip.
+* {forward}`TauCeti.exists_forall_re_lt_mem_union_ball`: the points of $`\Omega` at which
+  $`\operatorname{Re} u` is very negative lie near $`p_1` or $`p_2`.
+* {forward}`TauCeti.tendsto_comap_re_atBot_of_mem_iff`: $`v(z)` tends to $`\{p_1, p_2\}` as
+  $`\operatorname{Re} z \to -\infty`.
+* {forward}`TauCeti.tendsto_comap_re_atTop_of_mem_iff`: $`v(z)` tends to $`\{q_1, q_2\}` as
+  $`\operatorname{Re} z \to \infty`.
+* {forward}`TauCeti.continuousOn_of_mem_iff_of_nodup`: $`v` is continuous on the closed strip.
 
-The proof at `Re z → -∞` counts the points of `v z` near each corner with a continuous function
-equal to `1` near `p₁` and to `0` near `p₂`. For `Re z` very negative both points of `v z` lie near
-`{p₁, p₂}`, and this count is a continuous function of `z` with values in `{0, 1, 2}`, hence
-constant; points of `Ω` close to `p₁` and close to `p₂` show that the constant is `1`
-(`TauCeti.exists_mem_ball_eq_pair`). The end `Re z → ∞` follows by the reflection `z ↦ -conj z`,
-which preserves the strip and exchanges its ends. Near a point `ζ₀` of a boundary line, with
-`v ζ₀ = {a, b}`, the same count shows that over the open strip near `ζ₀` one point of `v z` lies
-near `a` and the other near `b`; by compactness the points of `K` over the closed strip near `ζ₀`
-lie near `a` or `b`, and passing to the limit gives one near each of them.
+The proof at $`\operatorname{Re} z \to -\infty` counts the points of $`v(z)` near each corner with a
+continuous function equal to $`1` near $`p_1` and to $`0` near $`p_2`. For $`\operatorname{Re} z`
+very negative both points of $`v(z)` lie near $`\{p_1, p_2\}`, and this count is a continuous
+function of $`z` with values in $`\{0, 1, 2\}`, hence constant; points of $`\Omega` close to $`p_1`
+and close to $`p_2` show that the constant is $`1` ({name}`TauCeti.exists_mem_ball_eq_pair`). The
+end $`\operatorname{Re} z \to \infty` follows by the reflection $`z \mapsto -\overline{z}`, which
+preserves the strip and exchanges its ends. Near a point $`\zeta_0` of a boundary line, with
+$`v(\zeta_0) = \{a, b\}`, the same count shows that over the open strip near $`\zeta_0` one point of
+$`v(z)` lies near $`a` and the other near $`b`; by compactness the points of $`K` over the closed
+strip near $`\zeta_0` lie near $`a` or $`b`, and passing to the limit gives one near each of them.
 -/
 
 public section
@@ -59,9 +69,10 @@ open scoped ComplexConjugate
 
 namespace TauCeti
 
-/-- Let `u` be continuous on the closure of a bounded set `Ω` away from four points, with
-`Re u → ∞` at `q₁` and `q₂`. Then the points of `Ω` at which `Re u` is very negative lie within
-`r` of `p₁` or of `p₂`. -/
+/-- Let {lean}`u` be continuous on the closure of a bounded set {lean}`Ω` away from four points,
+with $`\operatorname{Re} u \to \infty` at {lean}`q₁` and {lean}`q₂`. Then the points of {lean}`Ω` at
+which $`\operatorname{Re} u` is very negative lie within {lean}`r` of {lean}`p₁` or of {lean}`p₂`.
+-/
 theorem exists_forall_re_lt_mem_union_ball {Ω : Set ℂ} (hΩb : Bornology.IsBounded Ω)
     {p₁ q₁ p₂ q₂ : ℂ} (hΩC : Ω ⊆ closure Ω \ {p₁, q₁, p₂, q₂}) {u : ℂ → ℂ}
     (hu : ContinuousOn u (closure Ω \ {p₁, q₁, p₂, q₂}))
@@ -96,10 +107,11 @@ theorem exists_forall_re_lt_mem_union_ball {Ω : Set ℂ} (hΩb : Bornology.IsBo
   have hMw : M ≤ (u w).re := hM ⟨w, hwK, rfl⟩
   linarith [min_le_left M 0]
 
-/-- Along the end `Re z → -∞` of a horizontal strip `{z | z.im ∈ s}`, `s` convex, such as the
-open strip `0 < Im z < 1` or the closed strip `0 ≤ Im z ≤ 1`, the unordered fibres `v z = u⁻¹(z)`
-of a map `u` from a bounded set `Ω` to the strip tend to the corners `p₁` and `p₂` at which
-`Re u → -∞`. -/
+/-- Along the end $`\operatorname{Re} z \to -\infty` of a horizontal strip
+$`\{z \mid \operatorname{Im} z \in s\}`, {lean}`s` convex, such as the open strip
+$`0 < \operatorname{Im} z < 1` or the closed strip $`0 \le \operatorname{Im} z \le 1`, the unordered
+fibres $`v z = u^{-1}(z)` of a map {lean}`u` from a bounded set {lean}`Ω` to the strip tend to the
+corners {lean}`p₁` and {lean}`p₂` at which $`\operatorname{Re} u \to -\infty`. -/
 theorem tendsto_comap_re_atBot_of_mem_iff {Ω : Set ℂ} (hΩb : Bornology.IsBounded Ω)
     {p₁ q₁ p₂ q₂ : ℂ} (hp₁ : p₁ ∈ closure Ω) (hp₂ : p₂ ∈ closure Ω)
     (hΩC : Disjoint Ω {p₁, q₁, p₂, q₂}) (hp : p₁ ≠ p₂) {u : ℂ → ℂ}
@@ -151,10 +163,12 @@ theorem tendsto_comap_re_atBot_of_mem_iff {Ω : Set ℂ} (hΩb : Bornology.IsBou
   simp only [hab, Sym.coe_cons, Sym.coe_nil, Multiset.insert_eq_cons]
   exact .cons (ha.trans_le (min_le_left _ _)) (.cons (hb.trans_le (min_le_left _ _)) .zero)
 
-/-- Along the end `Re z → ∞` of a horizontal strip `{z | z.im ∈ s}`, `s` convex, the unordered
-fibres `v z = u⁻¹(z)` of a map `u` from a bounded set `Ω` to the strip tend to the corners `q₁`
-and `q₂` at which `Re u → ∞`. This follows from `TauCeti.tendsto_comap_re_atBot_of_mem_iff` by the
-reflection `z ↦ -conj z`, which preserves the strip and exchanges its ends. -/
+/-- Along the end $`\operatorname{Re} z \to \infty` of a horizontal strip
+$`\{z \mid \operatorname{Im} z \in s\}`, {lean}`s` convex, the unordered fibres $`v z = u^{-1}(z)`
+of a map {lean}`u` from a bounded set {lean}`Ω` to the strip tend to the corners {lean}`q₁` and
+{lean}`q₂` at which $`\operatorname{Re} u \to \infty`. This follows from
+{name}`TauCeti.tendsto_comap_re_atBot_of_mem_iff` by the reflection $`z \mapsto -\overline{z}`,
+which preserves the strip and exchanges its ends. -/
 theorem tendsto_comap_re_atTop_of_mem_iff {Ω : Set ℂ} (hΩb : Bornology.IsBounded Ω)
     {p₁ q₁ p₂ q₂ : ℂ} (hq₁ : q₁ ∈ closure Ω) (hq₂ : q₂ ∈ closure Ω)
     (hΩC : Disjoint Ω {p₁, q₁, p₂, q₂}) (hq : q₁ ≠ q₂) {u : ℂ → ℂ}
@@ -196,14 +210,16 @@ theorem tendsto_comap_re_atTop_of_mem_iff {Ω : Set ℂ} (hΩb : Bornology.IsBou
 
 /-! ### Up to the boundary lines -/
 
-/-- The points of the closed strip `0 ≤ Im z ≤ 1` outside the open strip `0 < Im z < 1` are those
-of its two boundary lines `Im z = 0` and `Im z = 1`. -/
+/-- The points of the closed strip $`0 \le \operatorname{Im} z \le 1` outside the open strip
+$`0 < \operatorname{Im} z < 1` are those of its two boundary lines $`\operatorname{Im} z = 0` and
+$`\operatorname{Im} z = 1`. -/
 theorem im_mem_Icc_sdiff_Ioo_iff {z : ℂ} :
     z.im ∈ Icc (0 : ℝ) 1 \ Ioo 0 1 ↔ z.im = 0 ∨ z.im = 1 := by
   rw [Icc_sdiff_Ioo_same zero_le_one, mem_insert_iff, mem_singleton_iff]
 
-/-- A point `c` of `K` is a limit of points of `K` over the open strip, so for every `δ, r > 0` some
-`v z`, with `z` in the open strip within `δ` of `u c`, has a point within `r` of `c`. -/
+/-- A point {lean}`c` of {lean}`K` is a limit of points of {lean}`K` over the open strip, so for
+every $`\delta, r > 0` some $`v(z)`, with $`z` in the open strip within {lean}`δ` of {lean}`u c`,
+has a point within {lean}`r` of {lean}`c`. -/
 private theorem exists_mem_inter_ball_mem_ball {K : Set ℂ} {u : ℂ → ℂ} (hu : ContinuousOn u K)
     (hKS : K ⊆ closure (K ∩ u ⁻¹' {z | z.im ∈ Ioo 0 1})) {v : ℂ → Sym ℂ 2}
     (hvu : ∀ z ∈ {z : ℂ | z.im ∈ Icc 0 1}, ∀ w, w ∈ v z ↔ w ∈ K ∧ u w = z) {c : ℂ} (hcK : c ∈ K)
@@ -215,10 +231,10 @@ private theorem exists_mem_inter_ball_mem_ball {K : Set ℂ} {u : ℂ → ℂ} (
   exact ⟨u w, ⟨hwS, hρu hwK (hwc.trans_le (min_le_left _ _))⟩, w,
     (hvu _ (Ioo_subset_Icc_self hwS) w).2 ⟨hwK, rfl⟩, hwc.trans_le (min_le_right _ _)⟩
 
-/-- Passing to the limit: if over every point of the open strip within `δ` of `ζ₀` some point of
-`v z` is within `r` of `c`, then over every point `z` of the closed strip within `δ` of `ζ₀` some
-point of `K` over `z` is within distance `r` of `c`, since the points of `K` over a compact set form
-a compact set. -/
+/-- Passing to the limit: if over every point of the open strip within {lean}`δ` of {lean}`ζ₀` some
+point of {lean}`v z` is within {lean}`r` of {lean}`c`, then over every point {lean}`z` of the closed
+strip within {lean}`δ` of {lean}`ζ₀` some point of {lean}`K` over {lean}`z` is within distance
+{lean}`r` of {lean}`c`, since the points of {lean}`K` over a compact set form a compact set. -/
 private theorem exists_mem_closedBall_of_forall_inter_ball {K : Set ℂ} {u : ℂ → ℂ}
     (hu : ContinuousOn u K) (hK : ∀ L, IsCompact L → IsCompact (K ∩ u ⁻¹' L))
     {v : ℂ → Sym ℂ 2} (hvu : ∀ z ∈ {z : ℂ | z.im ∈ Icc 0 1}, ∀ w, w ∈ v z ↔ w ∈ K ∧ u w = z)
@@ -239,10 +255,11 @@ private theorem exists_mem_closedBall_of_forall_inter_ball {K : Set ℂ} {u : �
   obtain ⟨w, ⟨⟨hwK, -⟩, hwc⟩, rfl⟩ := closure_minimal hDG hG hzD
   exact ⟨w, hwK, rfl, hwc⟩
 
-/-- Continuity of `v` within the closed strip at a point `ζ₀` over which `v` is a pair of distinct
-points `a` and `b`: the points of `K` over points near `ζ₀` lie near `a` or `b`, by compactness;
-over the open strip there is one near each, by `TauCeti.exists_mem_ball_eq_pair`, and passing to the
-limit gives one near each over the closed strip. -/
+/-- Continuity of {lean}`v` within the closed strip at a point {lean}`ζ₀` over which {lean}`v` is a
+pair of distinct points {lean}`a` and {lean}`b`: the points of {lean}`K` over points near {lean}`ζ₀`
+lie near {lean}`a` or {lean}`b`, by compactness; over the open strip there is one near each, by
+{name}`TauCeti.exists_mem_ball_eq_pair`, and passing to the limit gives one near each over the
+closed strip. -/
 private theorem continuousWithinAt_of_coe_eq_pair {K : Set ℂ} {u : ℂ → ℂ} (hu : ContinuousOn u K)
     (hK : ∀ L, IsCompact L → IsCompact (K ∩ u ⁻¹' L))
     (hKS : K ⊆ closure (K ∩ u ⁻¹' {z | z.im ∈ Ioo 0 1})) {v : ℂ → Sym ℂ 2}
@@ -303,12 +320,13 @@ private theorem continuousWithinAt_of_coe_eq_pair {K : Set ℂ} {u : ℂ → ℂ
   subst h
   linarith [dist_triangle_right a b wa, min_le_right ε (dist a b / 3), dist_pos.2 hne]
 
-/-- **Unordered fibres up to the boundary lines of the strip.** Let `u` be continuous on a set
-`K` of the plane, with the points of `K` over any compact set forming a compact set, and every
-point of `K` a limit of points of `K` sent into the open strip `0 < Im z < 1`. Let `v` be a map to
-`Sym ℂ 2`, continuous on the open strip, such that for every `z` in the closed strip
-`0 ≤ Im z ≤ 1` the points of `v z` are those of `K` over `z`, and such that over the boundary lines
-the two points of `v z` are distinct. Then `v` is continuous on the closed strip. -/
+/-- *Unordered fibres up to the boundary lines of the strip.* Let {lean}`u` be continuous on a set
+{lean}`K` of the plane, with the points of {lean}`K` over any compact set forming a compact set, and
+every point of {lean}`K` a limit of points of {lean}`K` sent into the open strip
+$`0 < \operatorname{Im} z < 1`. Let {lean}`v` be a map to {lean}`Sym ℂ 2`, continuous on the open
+strip, such that for every $`z` in the closed strip $`0 \le \operatorname{Im} z \le 1` the points of
+$`v(z)` are those of {lean}`K` over $`z`, and such that over the boundary lines the two points of
+$`v(z)` are distinct. Then {lean}`v` is continuous on the closed strip. -/
 theorem continuousOn_of_mem_iff_of_nodup {K : Set ℂ} {u : ℂ → ℂ} (hu : ContinuousOn u K)
     (hK : ∀ L, IsCompact L → IsCompact (K ∩ u ⁻¹' L))
     (hKS : K ⊆ closure (K ∩ u ⁻¹' {z | z.im ∈ Ioo 0 1})) {v : ℂ → Sym ℂ 2}

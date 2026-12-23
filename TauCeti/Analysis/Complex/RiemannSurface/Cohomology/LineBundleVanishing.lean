@@ -11,21 +11,23 @@ import TauCeti.Analysis.Complex.RiemannSurface.Differential.Residue.Duality
 import TauCeti.Analysis.Complex.RiemannSurface.Divisor.LineBundle.Zeros
 import TauCeti.Topology.Sheaves.GlobalSections
 
+set_option doc.verso true
+
 /-!
 # Vanishing of first cohomology for high point twists of a line bundle
 
-On a compact connected Riemann surface of analytic genus `g`, a holomorphic line bundle `L`
-has trivial first Čech cohomology when `χ(L) = h⁰(L) - h¹(L) ≥ g`. Indeed, if `h¹(L) > 0`,
-then `h⁰(L) > 0`. The zeros of a nonzero section present the sheaf of sections as a divisor
-sheaf. Riemann–Roch gives the degree of this divisor as `χ(L) + g - 1 ≥ 2g - 1`, so divisor
-vanishing gives a contradiction. This also covers the case `χ(L) = g = 0`.
+On a compact connected Riemann surface of analytic genus $`g`, a holomorphic line bundle $`L`
+has trivial first Čech cohomology when $`\chi(L) = h^0(L) - h^1(L) \ge g`. Indeed, if $`h^1(L) > 0`,
+then $`h^0(L) > 0`. The zeros of a nonzero section present the sheaf of sections as a divisor
+sheaf. Riemann–Roch gives the degree of this divisor as $`\chi(L) + g - 1 \ge 2g - 1`, so divisor
+vanishing gives a contradiction. This also covers the case $`\chi(L) = g = 0`.
 
-Each point twist raises `χ` by one. Thus `H¹(L((n + 1) p)) = 0` as soon as
-`χ(L) + n + 1 ≥ g`, with the same bound for every point `p`.
+Each point twist raises $`\chi` by one. Thus $`H^1(L((n + 1) p)) = 0` as soon as
+$`\chi(L) + n + 1 \ge g`, with the same bound for every point $`p`.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, §§16–17.
+* O. Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, §§16–17.
 -/
 
 public section
@@ -71,8 +73,8 @@ theorem subsingleton_holomorphicSectionCechCohomology_one_of_analyticGenus_le
     subsingleton_divisorCechCohomology_one_of_degree_gt (by omega)
   exact h₁ (hcoh.trans ((Module.finrank_zero_iff (R := ℂ)).mpr hv))
 
-/-- Twisting a line bundle at a point `n + 1` times kills first Čech cohomology once
-`χ(L) + n + 1 ≥ g`. For a bundle of degree `d` this is the bound `d + n + 1 > 2g - 2`. -/
+/-- Twisting a line bundle at a point $`n + 1` times kills first Čech cohomology once
+$`\chi(L) + n + 1 \ge g`. For a bundle of degree $`d` this is the bound $`d + n + 1 > 2g - 2`. -/
 theorem subsingleton_holomorphicSectionCechCohomology_one_iteratedPointTwist (p : X) {n : ℕ}
     (hn : (analyticGenus X : ℤ) ≤
       (finrank ℂ ((holomorphicSectionSheaf 𝓘(ℂ) ℂ L).obj.obj (op ⊤)) : ℤ) -
@@ -83,8 +85,8 @@ theorem subsingleton_holomorphicSectionCechCohomology_one_iteratedPointTwist (p 
   rwa [holomorphicSectionCechCohomology.finrank_iteratedPointTwist_euler_characteristic,
     finrank_self, Nat.cast_one, mul_one]
 
-/-- For all sufficiently large `n`, the first Čech cohomology of `L((n + 1) p)` vanishes
-simultaneously for every point `p`. -/
+/-- For all sufficiently large $`n`, the first Čech cohomology of $`L((n + 1) p)` vanishes
+simultaneously for every point $`p`. -/
 theorem eventually_subsingleton_holomorphicSectionCechCohomology_one_iteratedPointTwist :
     ∀ᶠ n : ℕ in atTop, ∀ p : X, Subsingleton (holomorphicSectionCechCohomology 𝓘(ℂ) ℂ
       (iteratedPointTwistCore ℂ L p n).Fiber 1) := by

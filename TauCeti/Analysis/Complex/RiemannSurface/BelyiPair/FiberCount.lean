@@ -16,15 +16,16 @@ set_option doc.verso true
 /-!
 # Marked-fibre counting for analytic Belyi pairs
 
-Counts the points of `P.X` over `{0, 1, ∞}` in terms of the degree, the ramification degree,
-and the three individual fibres over $`0`, $`1` and $`\infty`.
+Counts the points of {forward_lean (ns := TauCeti)}`(P : AnalyticBelyiPair).X` over
+$`\{0, 1, \infty\}` in terms of the degree, the ramification degree, and the three individual fibres
+over $`0`, $`1` and $`\infty`.
 
 ## Main results
 
 * {forward}`TauCeti.AnalyticBelyiPair.ncard_preimage_marked_add_ramificationDegree_β`:
-  `(P.β ⁻¹' marked).ncard + ramificationDegree P.β = 3 * degree P.β`.
-* {forward}`TauCeti.AnalyticBelyiPair.ncard_preimage_marked`: splits `(P.β ⁻¹' marked).ncard` into
-  the fibres over $`0`, $`1` and $`\infty`.
+  $`\#\,\beta^{-1}(\mathrm{marked}) + \operatorname{ramificationDegree}(\beta) = 3 \cdot \operatorname{degree}(\beta)`.
+* {forward}`TauCeti.AnalyticBelyiPair.ncard_preimage_marked`: splits
+  $`\#\,\beta^{-1}(\mathrm{marked})` into the fibres over $`0`, $`1` and $`\infty`.
 
 ## References
 

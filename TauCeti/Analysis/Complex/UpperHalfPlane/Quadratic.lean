@@ -7,36 +7,43 @@ module
 
 public import TauCeti.Analysis.Complex.UpperHalfPlane.PeriodPair.Homothety
 public import TauCeti.Algebra.QuadraticAlgebra.PeriodMatrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multipliers of a principal quadratic period lattice
 
-If `τ ∈ ℍ` satisfies `τ² + Bτ + C = 0` with integral coefficients, the lattice
-`ℤ τ + ℤ` is a subalgebra of `ℂ`. It is exactly the ring of complex scalars preserving that
-lattice, and evaluation at `τ` identifies it with `QuadraticAlgebra ℤ (-C) (-B)`.
-More generally, for any `τ ∈ ℍ` the left order of `ℤ τ + ℤ` is strictly larger than `ℤ` (`⊥`) if
-and only if `τ` satisfies an integral quadratic equation `a τ² + b τ + c = 0` with `a > 0`
-(`UpperHalfPlane.leftOrder_lattice_periodPair_ne_bot_iff`); when `(a, b, c)` generate the unit
-ideal of `ℤ`, the left order is `ℤ + ℤ(a τ) = ℤ[a τ]`.
-These are scalar endomorphisms of the lattice; no algebraic elliptic-curve comparison is asserted.
+If $`\tau \in \mathbb{H}` satisfies $`\tau^2 + B\tau + C = 0` with integral coefficients, the
+lattice $`\mathbb{Z} \tau + \mathbb{Z}` is a subalgebra of $`\mathbb{C}`. It is exactly the ring of
+complex scalars preserving that lattice, and evaluation at $`\tau` identifies it with
+{forward_lean}`QuadraticAlgebra ℤ (-C) (-B)`. More generally, for any $`\tau \in \mathbb{H}` the
+left order of $`\mathbb{Z} \tau + \mathbb{Z}` is strictly larger than $`\mathbb{Z}` ($`\bot`) if and
+only if $`\tau` satisfies an integral quadratic equation $`a \tau^2 + b \tau + c = 0` with $`a > 0`
+({forward}`UpperHalfPlane.leftOrder_lattice_periodPair_ne_bot_iff`); when $`(a, b, c)` generate the
+unit ideal of $`\mathbb{Z}`, the left order is
+$`\mathbb{Z} + \mathbb{Z}(a \tau) = \mathbb{Z}[a \tau]`. These are scalar endomorphisms of the
+lattice; no algebraic elliptic-curve comparison is asserted.
 
-The multiplication matrix uses row coordinates in the ordered periods `(τ, 1)`, as for division
-points of a complex torus. Thus multiplication by `t + sτ` sends a row `r` to
-`r * !![t - B*s, -C*s; s, t]`. The construction reuses the native regular representation of
-`QuadraticAlgebra`, reversing its basis `(1, ω)` and transposing to the row convention.
+The multiplication matrix uses row coordinates in the ordered periods $`(\tau, 1)`, as for division
+points of a complex torus. Thus multiplication by $`t + s\tau` sends a row $`r` to
+{forward_lean}`r * !![t - B*s, -C*s; s, t]`. The construction reuses the native regular
+representation of {name}`QuadraticAlgebra`, reversing its basis $`(1, \omega)` and transposing to
+the row convention.
 
-The same matrices describe the stabilizer of `τ` in `SL(2, ℤ)`: an element of `SL(2, ℤ)` fixes `τ`
-under Möbius transformations exactly when it is the multiplication matrix of an element of
-`ℤ[τ]` (`UpperHalfPlane.smul_eq_self_iff_exists_coe_eq_periodMulMatrix`), since `τ` is the
-eigenvalue of that matrix on the column vector `(τ, 1)`.
+The same matrices describe the stabilizer of $`\tau` in $`\operatorname{SL}(2, \mathbb{Z})`: an
+element of $`\operatorname{SL}(2, \mathbb{Z})` fixes $`\tau` under Möbius transformations exactly
+when it is the multiplication matrix of an element of $`\mathbb{Z}[\tau]`
+({forward}`UpperHalfPlane.smul_eq_self_iff_exists_coe_eq_periodMulMatrix`), since $`\tau` is the
+eigenvalue of that matrix on the column vector $`(\tau, 1)`.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, Chapter 11, for the lattice description of complex
+* D. A. Cox, _Primes of the Form x² + ny²_, Chapter 11, for the lattice description of complex
   multiplication.
-* J. H. Silverman, *The Arithmetic of Elliptic Curves*, 2nd ed., Graduate Texts in Mathematics
+* J. H. Silverman, _The Arithmetic of Elliptic Curves_, 2nd ed., Graduate Texts in Mathematics
   106, Springer, 2009, Theorem VI.6.1.
-* D. H. Shin, *Generation of class fields by Siegel-Ramachandra invariants*, §2, for the
+* D. H. Shin, _Generation of class fields by Siegel-Ramachandra invariants_, §2, for the
   multiplication matrices in the row-coordinate convention.
 -/
 
@@ -62,7 +69,8 @@ theorem mul_mem_lattice_periodPair_of_quadratic
   push_cast
   linear_combination -(m : ℂ) * p * hτ
 
-/-- The integral quadratic order carried by the principal lattice `ℤ τ + ℤ`. -/
+/-- The integral quadratic order carried by the principal lattice $`\mathbb{Z} \tau + \mathbb{Z}`.
+-/
 def quadraticOrder (hτ : (τ : ℂ) ^ 2 + B * τ + C = 0) : Subalgebra ℤ ℂ :=
   τ.periodPair.lattice.toSubalgebra (by simpa using τ.periodPair.ω₂_mem_lattice)
     (fun _ _ hx hy ↦ τ.mul_mem_lattice_periodPair_of_quadratic hτ hx hy)
@@ -81,7 +89,7 @@ theorem mem_quadraticOrder_iff_mul_mem (hτ : (τ : ℂ) ^ 2 + B * τ + C = 0) (
   · intro hx
     simpa using hx 1 (by simpa using τ.periodPair.ω₂_mem_lattice)
 
-/-- Evaluation at `τ` identifies its quadratic algebra with its integral period order. -/
+/-- Evaluation at {lean}`τ` identifies its quadratic algebra with its integral period order. -/
 def quadraticOrderEquiv (hτ : (τ : ℂ) ^ 2 + B * τ + C = 0) :
     QuadraticAlgebra ℤ (-C) (-B) ≃ₐ[ℤ] τ.quadraticOrder hτ := by
   let u : τ.quadraticOrder hτ := ⟨τ, by simpa using τ.periodPair.ω₁_mem_lattice⟩
@@ -102,7 +110,7 @@ def quadraticOrderEquiv (hτ : (τ : ℂ) ^ 2 + B * τ + C = 0) :
     refine ⟨⟨t, s⟩, Subtype.ext ?_⟩
     simpa [f, u, QuadraticAlgebra.lift_apply_apply, add_comm] using hst
 
-/-- Evaluation is `t + sτ` in the native coordinates `(t,s)` of the quadratic algebra. -/
+/-- Evaluation is $`t + s\tau` in the native coordinates $`(t,s)` of the quadratic algebra. -/
 @[simp↓]
 theorem coe_quadraticOrderEquiv (hτ : (τ : ℂ) ^ 2 + B * τ + C = 0)
     (z : QuadraticAlgebra ℤ (-C) (-B)) :
@@ -110,7 +118,7 @@ theorem coe_quadraticOrderEquiv (hτ : (τ : ℂ) ^ 2 + B * τ + C = 0)
   dsimp only [quadraticOrderEquiv, AlgEquiv.ofBijective, RingEquiv.ofBijective]
   simp [QuadraticAlgebra.lift_apply_apply]
 
-/-- The inverse coordinates recover the unique expression `t + sτ`. -/
+/-- The inverse coordinates recover the unique expression $`t + s\tau`. -/
 theorem quadraticOrderEquiv_symm_apply_eq_iff (hτ : (τ : ℂ) ^ 2 + B * τ + C = 0)
     (x : τ.quadraticOrder hτ) (z : QuadraticAlgebra ℤ (-C) (-B)) :
     (τ.quadraticOrderEquiv hτ).symm x = z ↔ (x : ℂ) = z.re + z.im * τ := by
@@ -133,9 +141,10 @@ section Stabilizer
 
 open scoped MatrixGroups
 
-/-- **The stabilizer of a monic quadratic point, entrywise.** If `τ² + B τ + C = 0`, then
-`γ ∈ SL(2, ℤ)` fixes `τ` exactly when its entries satisfy `γ₀₀ = γ₁₁ - B γ₁₀` and
-`γ₀₁ = -C γ₁₀`, that is, when it has the shape `!![t - B s, -C s; s, t]`. -/
+/-- *The stabilizer of a monic quadratic point, entrywise.* If $`\tau^2 + B \tau + C = 0`, then
+$`\gamma \in \operatorname{SL}(2, \mathbb{Z})` fixes {lean}`τ` exactly when its entries satisfy
+$`\gamma_{00} = \gamma_{11} - B \gamma_{10}` and $`\gamma_{01} = -C \gamma_{10}`, that is, when it
+has the shape $`\begin{pmatrix} t - B s & -C s \\ s & t \end{pmatrix}`. -/
 theorem smul_eq_self_iff_of_quadratic (hτ : (τ : ℂ) ^ 2 + B * τ + C = 0) (γ : SL(2, ℤ)) :
     γ • τ = τ ↔ γ 0 0 = γ 1 1 - B * γ 1 0 ∧ γ 0 1 = -C * γ 1 0 := by
   have hden : (γ 1 0 : ℂ) * τ + γ 1 1 ≠ 0 := by
@@ -155,9 +164,11 @@ theorem smul_eq_self_iff_of_quadratic (hτ : (τ : ℂ) ^ 2 + B * τ + C = 0) (�
   rw [key, intCast_mul_add_intCast_eq_zero_iff]
   omega
 
-/-- **The stabilizer of a monic quadratic point is the group of its multiplication matrices.** If
-`τ² + B τ + C = 0`, then `γ ∈ SL(2, ℤ)` fixes `τ` exactly when it is the multiplication matrix of
-some `z ∈ QuadraticAlgebra ℤ (-C) (-B)`, that is, of the element `z.re + z.im τ` of `ℤ[τ]`. -/
+/-- *The stabilizer of a monic quadratic point is the group of its multiplication matrices.* If
+$`\tau^2 + B \tau + C = 0`, then $`\gamma \in \operatorname{SL}(2, \mathbb{Z})` fixes {lean}`τ`
+exactly when it is the multiplication matrix of some $`z` in {lean}`QuadraticAlgebra ℤ (-C) (-B)`,
+that is, of the element $`\operatorname{re}(z) + \operatorname{im}(z)\,\tau` of $`\mathbb{Z}[\tau]`.
+-/
 theorem smul_eq_self_iff_exists_coe_eq_periodMulMatrix (hτ : (τ : ℂ) ^ 2 + B * τ + C = 0)
     (γ : SL(2, ℤ)) :
     γ • τ = τ ↔ ∃ z : QuadraticAlgebra ℤ (-C) (-B),
@@ -177,8 +188,8 @@ end Stabilizer
 
 section LeftOrder
 
-/-- If `(a : ℂ) * τ² + b * τ + c = 0` for integers `a, b, c`, then `(a : ℂ) * τ` preserves the
-lattice `ℤ τ + ℤ`. -/
+/-- If $`(a : \mathbb{C}) \cdot \tau^2 + b \cdot \tau + c = 0` for integers $`a, b, c`, then
+$`(a : \mathbb{C}) \cdot \tau` preserves the lattice $`\mathbb{Z} \tau + \mathbb{Z}`. -/
 theorem intCast_mul_mem_leftOrder_lattice_periodPair_of_quadratic {τ : ℍ} {a b c : ℤ}
     (hrel : (a : ℂ) * (τ : ℂ) ^ 2 + b * (τ : ℂ) + c = 0) :
     (a : ℂ) * (τ : ℂ) ∈ τ.periodPair.lattice.leftOrder := by
@@ -188,9 +199,10 @@ theorem intCast_mul_mem_leftOrder_lattice_periodPair_of_quadratic {τ : ℍ} {a 
     push_cast; linear_combination hrel
   exact hmul ▸ intCast_mul_add_intCast_mem_lattice_periodPair τ (-b) (-c)
 
-/-- **Complex multiplication dichotomy for `ℤ τ + ℤ`** (Silverman, *AEC*, Theorem VI.6.1):
-the multiplier order of `ℤ τ + ℤ` is strictly larger than `ℤ` if and only if `τ` satisfies an
-integral quadratic equation `a τ² + b τ + c = 0` with `a > 0`. -/
+/-- *Complex multiplication dichotomy for $`\mathbb{Z} \tau + \mathbb{Z}`* (Silverman, _AEC_,
+Theorem VI.6.1): the multiplier order of $`\mathbb{Z} \tau + \mathbb{Z}` is strictly larger than
+$`\mathbb{Z}` if and only if {lean}`τ` satisfies an integral quadratic equation
+$`a \tau^2 + b \tau + c = 0` with $`a > 0`. -/
 theorem leftOrder_lattice_periodPair_ne_bot_iff {τ : ℍ} :
     τ.periodPair.lattice.leftOrder ≠ ⊥ ↔
       ∃ a b c : ℤ, 0 < a ∧ (a : ℂ) * (τ : ℂ) ^ 2 + b * (τ : ℂ) + c = 0 := by
@@ -214,16 +226,17 @@ theorem leftOrder_lattice_periodPair_ne_bot_iff {τ : ℍ} :
       zero_mul, add_zero, coe_im] at him
     exact (mul_pos (Int.cast_pos.mpr ha) τ.im_pos).ne him
 
-/-- The multiplier order of `ℤ τ + ℤ` is `ℤ` (`⊥`) if and only if `τ` satisfies no nontrivial
-integral quadratic equation. -/
+/-- The multiplier order of $`\mathbb{Z} \tau + \mathbb{Z}` is $`\mathbb{Z}` ($`\bot`) if and only
+if {lean}`τ` satisfies no nontrivial integral quadratic equation. -/
 theorem leftOrder_lattice_periodPair_eq_bot_iff {τ : ℍ} :
     τ.periodPair.lattice.leftOrder = ⊥ ↔
       ∀ a b c : ℤ, 0 < a → (a : ℂ) * (τ : ℂ) ^ 2 + b * (τ : ℂ) + c ≠ 0 := by
   rw [← not_iff_not, ← ne_eq, leftOrder_lattice_periodPair_ne_bot_iff]; push Not; rfl
 
-/-- **Exact multiplier order of an imaginary quadratic lattice**: if `τ ∈ ℍ` satisfies an integral
-quadratic relation `a τ² + b τ + c = 0` whose coefficients `(a, b, c)` generate the unit ideal of
-`ℤ`, then the multipliers of `ℤ τ + ℤ` are precisely the integral combinations `m + k (a τ)`. -/
+/-- *Exact multiplier order of an imaginary quadratic lattice*: if $`\tau \in \mathbb{H}` satisfies
+an integral quadratic relation $`a \tau^2 + b \tau + c = 0` whose coefficients $`(a, b, c)` generate
+the unit ideal of $`\mathbb{Z}`, then the multipliers of $`\mathbb{Z} \tau + \mathbb{Z}` are
+precisely the integral combinations $`m + k(a \tau)`. -/
 theorem mem_leftOrder_lattice_periodPair_iff_of_quadratic_of_linearCombination_eq_one
     {τ : ℍ} {a b c : ℤ} (hrel : (a : ℂ) * (τ : ℂ) ^ 2 + b * (τ : ℂ) + c = 0)
     (hprim : ∃ u v w : ℤ, u * a + v * b + w * c = 1) {x : ℂ} :
@@ -249,8 +262,9 @@ theorem mem_leftOrder_lattice_periodPair_iff_of_quadratic_of_linearCombination_e
     simpa [zsmul_eq_mul] using add_mem (τ.periodPair.lattice.leftOrder.algebraMap_mem m)
       (τ.periodPair.lattice.leftOrder.smul_mem hθ k)
 
-/-- If `τ ∈ ℍ` satisfies a primitive integral quadratic relation `a τ² + b τ + c = 0`, then the
-left order of `ℤ τ + ℤ` is `ℤ[a τ]`. -/
+/-- If $`\tau \in \mathbb{H}` satisfies a primitive integral quadratic relation
+$`a \tau^2 + b \tau + c = 0`, then the left order of $`\mathbb{Z} \tau + \mathbb{Z}` is
+$`\mathbb{Z}[a \tau]`. -/
 theorem leftOrder_lattice_periodPair_eq_adjoin_of_quadratic_of_linearCombination_eq_one
     {τ : ℍ} {a b c : ℤ} (hrel : (a : ℂ) * (τ : ℂ) ^ 2 + b * (τ : ℂ) + c = 0)
     (hprim : ∃ u v w : ℤ, u * a + v * b + w * c = 1) :
@@ -264,8 +278,8 @@ theorem leftOrder_lattice_periodPair_eq_adjoin_of_quadratic_of_linearCombination
   simpa [zsmul_eq_mul] using add_mem (S.algebraMap_mem m)
     (S.smul_mem (Algebra.subset_adjoin (Set.mem_singleton _)) k)
 
-/-- For a monic quadratic point `τ² + B τ + C = 0`, the left order of `ℤ τ + ℤ` agrees with
-`UpperHalfPlane.quadraticOrder`. -/
+/-- For a monic quadratic point $`\tau^2 + B \tau + C = 0`, the left order of
+$`\mathbb{Z} \tau + \mathbb{Z}` agrees with {name}`UpperHalfPlane.quadraticOrder`. -/
 theorem leftOrder_lattice_periodPair_eq_quadraticOrder {τ : ℍ} {B C : ℤ}
     (hτ : (τ : ℂ) ^ 2 + B * τ + C = 0) : τ.periodPair.lattice.leftOrder = τ.quadraticOrder hτ :=
   Subalgebra.ext fun x ↦ Submodule.mem_leftOrder_iff.trans

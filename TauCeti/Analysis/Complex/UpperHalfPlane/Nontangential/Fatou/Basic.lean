@@ -8,44 +8,50 @@ module
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Nontangential.Limit
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Poisson.Function
 import TauCeti.MeasureTheory.Covering.DensityTheorem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Fatou's theorem for Poisson integrals of functions in `L¹(Π)`
+# Fatou's theorem for Poisson integrals of functions in $`L^1(\Pi)`
 
-For `h : ℝ → ℂ` integrable for the Poisson measure `Π = dx / (1 + x ^ 2)`, the Poisson integral
-`P[h](z) = ∫ P(z, s) h(s) ds` tends to `h(x)` as `z → x` nontangentially, for almost every `x`.
-The exceptional null set does not depend on the aperture: off one null set, the limits through the
-cones `Γ^α_∞(x)` exist and equal `h(x)` for every `α`.
+For $`h : \mathbb{R} \to \mathbb{C}` integrable for the Poisson measure $`\Pi = dx / (1 + x^2)`, the
+Poisson integral $`P[h](z) = \int P(z, s) h(s) \, ds` tends to $`h(x)` as $`z \to x`
+nontangentially, for almost every $`x`. The exceptional null set does not depend on the aperture:
+off one null set, the limits through the cones $`\Gamma^{\alpha}_{\infty}(x)` exist and equal
+$`h(x)` for every $`\alpha`.
 
-The proof works at every Lebesgue point `x` of `h`, which is a condition on `x` alone. Write
-`P[h](z) - h(x) = ∫ P(z, s) (h(s) - h(x)) ds` and split `h - h(x)` into its parts on the closed
-ball `B(x, δ)` and off it.
+The proof works at every Lebesgue point $`x` of $`h`, which is a condition on $`x` alone. Write
+$`P[h](z) - h(x) = \int P(z, s) (h(s) - h(x)) \, ds` and split $`h - h(x)` into its parts on the
+closed ball $`B(x, \delta)` and off it.
 
-* Near part. On the cone `Γ^α_∞(x)` the Poisson integral of `|g| dx` is at most
-  `max 2 (1 + 2 α ^ 2)` times the Hardy–Littlewood maximal function `M g(x)`
-  (`TauCeti.nontangentialMaximalFunction_upperHalfPlanePoissonLIntegral_le`), and for `g` the part
-  of `h - h(x)` on `B(x, δ)`, `M g(x)` is at most the largest average of `|h - h(x)|` over the
-  balls `B(x, r)`, `0 < r ≤ δ` (`TauCeti.maximalFunction_indicator_closedBall_le`), which is small
-  for small `δ` at a Lebesgue point.
-* Far part. For `|Re z - x| ≤ δ / 2` and `|s - x| > δ`, `P(z, s) ≤ K Im z / (1 + s ^ 2)` with `K`
-  depending on `x` and `δ` (`TauCeti.upperHalfPlanePoissonKernel_le_of_lt_abs_sub`), so the far
-  part is at most `K Im z ∫ |h - h(x)| dΠ`, which tends to `0`.
+* Near part. On the cone $`\Gamma^{\alpha}_{\infty}(x)` the Poisson integral of $`|g| \, dx` is at
+  most $`\max 2 (1 + 2 \alpha^2)` times the Hardy–Littlewood maximal function $`M g(x)`
+  ({name}`TauCeti.nontangentialMaximalFunction_upperHalfPlanePoissonLIntegral_le`), and for $`g` the
+  part of $`h - h(x)` on $`B(x, \delta)`, $`M g(x)` is at most the largest average of $`|h - h(x)|`
+  over the balls $`B(x, r)`, $`0 < r \le \delta`
+  ({name}`TauCeti.maximalFunction_indicator_closedBall_le`), which is small for small $`\delta` at a
+  Lebesgue point.
+* Far part. For $`|\operatorname{Re} z - x| \le \delta / 2` and $`|s - x| > \delta`,
+  $`P(z, s) \le K \operatorname{Im} z / (1 + s^2)` with $`K` depending on $`x` and $`\delta`
+  ({name}`TauCeti.upperHalfPlanePoissonKernel_le_of_lt_abs_sub`), so the far part is at most
+  $`K \operatorname{Im} z \int |h - h(x)| \, d\Pi`, which tends to $`0`.
 
 ## Main results
 
-* `TauCeti.tendsto_nontangentialFilter_upperHalfPlanePoissonIntegralFun_of_tendsto`: at a
-  Lebesgue point `x` of `h ∈ L¹(Π)`, `P[h] → h(x)` nontangentially, through cones of every
+* {forward}`TauCeti.tendsto_nontangentialFilter_upperHalfPlanePoissonIntegralFun_of_tendsto`: at a
+  Lebesgue point $`x` of $`h \in L^1(\Pi)`, $`P[h] \to h(x)` nontangentially, through cones of every
   aperture.
-* `TauCeti.ae_tendsto_nontangentialFilter_upperHalfPlanePoissonIntegralFun`: **Fatou's theorem**
-  for `h ∈ L¹(Π)`: for almost every `x`, `P[h] → h(x)` nontangentially through cones of every
-  aperture.
-* `TauCeti.ae_tendsto_vertical_upperHalfPlanePoissonIntegralFun`: in particular
-  `P[h](x + i t) → h(x)` as `t → 0⁺` for almost every `x`.
+* {forward}`TauCeti.ae_tendsto_nontangentialFilter_upperHalfPlanePoissonIntegralFun`: *Fatou's
+  theorem* for $`h \in L^1(\Pi)`: for almost every $`x`, $`P[h] \to h(x)` nontangentially through
+  cones of every aperture.
+* {forward}`TauCeti.ae_tendsto_vertical_upperHalfPlanePoissonIntegralFun`: in particular
+  $`P[h](x + i t) \to h(x)` as $`t \to 0^+` for almost every $`x`.
 
 ## References
 
-* J. B. Garnett, *Bounded Analytic Functions*, revised 1st ed., Springer (2007), Chapter I, §§3-5.
-* L. Mauth, *On pointwise convergence of the non-linear Fourier transform*, arXiv:2210.12286
+* J. B. Garnett, _Bounded Analytic Functions_, revised 1st ed., Springer (2007), Chapter I, §§3-5.
+* L. Mauth, _On pointwise convergence of the non-linear Fourier transform_, arXiv:2210.12286
   (2022), Lemmas 4 and 7.
 -/
 
@@ -59,10 +65,10 @@ open Complex MeasureTheory Filter Metric Set Topology
 
 open scoped ENNReal Real
 
-/-- **The near and far bound.** Let `h ∈ L¹(Π)` and let `z` be in the cone `Γ^α_∞(x)`, with
-`P(z, s) ≤ c / (1 + s ^ 2)` whenever `|s - x| > δ`. Then `‖P[h](z) - h(x)‖` is at most
-`max 2 (1 + 2 α ^ 2)` times the maximal function at `x` of `h - h(x)` truncated to `B(x, δ)`, plus
-`c ∫ |h - h(x)| dΠ`. -/
+/-- *The near and far bound.* Let $`h \in L^1(\Pi)` and let {lean}`z` be in the cone
+$`\Gamma^{\alpha}_{\infty}(x)`, with $`P(z, s) \le c / (1 + s^2)` whenever $`|s - x| > \delta`. Then
+$`\|P[h](z) - h(x)\|` is at most $`\max 2 (1 + 2 \alpha^2)` times the maximal function at {lean}`x`
+of $`h - h(x)` truncated to $`B(x, \delta)`, plus $`c \int |h - h(x)| \, d\Pi`. -/
 theorem enorm_upperHalfPlanePoissonIntegralFun_sub_le {h : ℝ → ℂ}
     (hh : Integrable h upperHalfPlanePoissonMeasure) {α x δ c : ℝ} {z : ℂ}
     (hz : z ∈ nontangentialCone α ⊤ x)
@@ -107,9 +113,10 @@ theorem enorm_upperHalfPlanePoissonIntegralFun_sub_le {h : ℝ → ℂ}
         (lintegral_indicator_compl_mul_upperHalfPlanePoissonKernel_le fun s hs =>
           hc s (by simpa [Real.dist_eq] using hs))
 
-/-- **Fatou's theorem at a Lebesgue point.** Let `h ∈ L¹(Π)` and let `x` be a Lebesgue point of
-`h`: the averages of `‖h - h(x)‖` over the closed balls `B(x, r)` tend to `0` as `r → 0⁺`. Then
-`P[h](z) → h(x)` as `z → x` nontangentially, through the cones `Γ^α_∞(x)` of every aperture `α`. -/
+/-- *Fatou's theorem at a Lebesgue point.* Let $`h \in L^1(\Pi)` and let {lean}`x` be a Lebesgue
+point of {lean}`h`: the averages of $`\|h - h(x)\|` over the closed balls $`B(x, r)` tend to $`0` as
+$`r \to 0^+`. Then $`P[h](z) \to h(x)` as $`z \to x` nontangentially, through the cones
+$`\Gamma^{\alpha}_{\infty}(x)` of every aperture {lean}`α`. -/
 theorem tendsto_nontangentialFilter_upperHalfPlanePoissonIntegralFun_of_tendsto {h : ℝ → ℂ}
     (hh : Integrable h upperHalfPlanePoissonMeasure) {x : ℝ}
     (hx : Tendsto (fun r => (∫⁻ y in closedBall x r, ‖h y - h x‖ₑ) / volume (closedBall x r))
@@ -153,10 +160,11 @@ theorem tendsto_nontangentialFilter_upperHalfPlanePoissonIntegralFun_of_tendsto 
     _ = ε' := ENNReal.add_halves _
     _ < ε := hε'ε
 
-/-- **Fatou's theorem for Poisson integrals of functions in `L¹(Π)`.** For `h : ℝ → ℂ` integrable
-for the Poisson measure, for almost every `x`, `P[h](z) → h(x)` as `z → x` nontangentially; the
-null set does not depend on the aperture, so off it the limits through the cones `Γ^α_∞(x)` exist
-and equal `h(x)` for every `α`. -/
+/-- *Fatou's theorem for Poisson integrals of functions in $`L^1(\Pi)`.* For
+$`h : \mathbb{R} \to \mathbb{C}` integrable for the Poisson measure, for almost every $`x`,
+$`P[h](z) \to h(x)` as $`z \to x` nontangentially; the null set does not depend on the aperture, so
+off it the limits through the cones $`\Gamma^{\alpha}_{\infty}(x)` exist and equal $`h(x)` for every
+$`\alpha`. -/
 theorem ae_tendsto_nontangentialFilter_upperHalfPlanePoissonIntegralFun {h : ℝ → ℂ}
     (hh : Integrable h upperHalfPlanePoissonMeasure) :
     ∀ᵐ x, ∀ α : ℝ,
@@ -165,8 +173,8 @@ theorem ae_tendsto_nontangentialFilter_upperHalfPlanePoissonIntegralFun {h : ℝ
     (locallyIntegrable_of_integrable_upperHalfPlanePoissonMeasure hh)] with x hx α
   exact tendsto_nontangentialFilter_upperHalfPlanePoissonIntegralFun_of_tendsto hh hx α
 
-/-- **Vertical boundary values.** For `h : ℝ → ℂ` integrable for the Poisson measure,
-`P[h](x + i t) → h(x)` as `t → 0⁺` for almost every `x`. -/
+/-- *Vertical boundary values.* For $`h : \mathbb{R} \to \mathbb{C}` integrable for the Poisson
+measure, $`P[h](x + i t) \to h(x)` as $`t \to 0^+` for almost every $`x`. -/
 theorem ae_tendsto_vertical_upperHalfPlanePoissonIntegralFun {h : ℝ → ℂ}
     (hh : Integrable h upperHalfPlanePoissonMeasure) :
     ∀ᵐ x : ℝ, Tendsto (fun t : ℝ => upperHalfPlanePoissonIntegralFun h ((x : ℂ) + t * I))

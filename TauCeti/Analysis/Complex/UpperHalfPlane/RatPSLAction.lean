@@ -9,41 +9,52 @@ public import TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Action
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
 -- supplies `UpperHalfPlane.forall_smul_eq_self_iff_mem_center`, which identifies the kernel
 import Mathlib.Analysis.Complex.UpperHalfPlane.FixedPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rational projective action on the upper half-plane
 
-`GL(2, ℚ)⁺` does not act on `ℍ`; `PSL(2, ℝ)` does. This file supplies the homomorphism
-between them, `ratPosToPSL2R`, and identifies its kernel on the determinant-one locus.
+$`\operatorname{GL}(2, \mathbb{Q})^+` does not act on $`\mathbb{H}`;
+$`\operatorname{PSL}(2, \mathbb{R})` does. This file supplies the homomorphism between them,
+{forward (full := TauCeti.ratPosToPSL2R)}`ratPosToPSL2R`, and identifies its kernel on the
+determinant-one locus.
 
-Hecke operators are indexed by double cosets of matrices with *rational* entries, so every
-geometric statement about them has to be pushed along such a homomorphism before Mathlib's
-`ℍ`-API applies. The change of scalars `GL(2, ℚ) →* GL(2, ℝ)` alone will not do: it is
-injective, so it keeps `-1`, which acts trivially on `ℍ`. Anything demanding a *faithful*
-action — `MeasureTheory.IsFundamentalDomain` in particular, whose a.e.-disjointness clause
-is `Pairwise` over group elements — is then unsatisfiable. Passing to `PSL(2, ℝ)` collapses
-exactly the scalars, and `eq_one_or_neg_one_of_mem_ratPosToPSL2R_ker_of_det_eq_one` says that on the
-determinant-one locus nothing else is lost: an element of the kernel with determinant one is
-`±1`. (Only that containment is proved here; the converse, that `±1` do lie in the kernel, is not
-needed by any consumer and is not claimed.)
+Hecke operators are indexed by double cosets of matrices with _rational_ entries, so every geometric
+statement about them has to be pushed along such a homomorphism before Mathlib's $`\mathbb{H}`-API
+applies. The change of scalars (a monoid homomorphism from $`\operatorname{GL}(2, \mathbb{Q})` to
+$`\operatorname{GL}(2, \mathbb{R})`) alone will not do: it is injective, so it keeps $`-1`, which
+acts trivially on $`\mathbb{H}`. Anything demanding a _faithful_ action —
+{name (scope := "Mathlib.MeasureTheory.Group.FundamentalDomain")}`MeasureTheory.IsFundamentalDomain`
+in particular, whose a.e.-disjointness clause is {name}`Pairwise` over group elements — is then
+unsatisfiable. Passing to $`\operatorname{PSL}(2, \mathbb{R})` collapses exactly the scalars, and
+{forward (full := TauCeti.eq_one_or_neg_one_of_mem_ratPosToPSL2R_ker_of_det_eq_one)}`eq_one_or_neg_one_of_mem_ratPosToPSL2R_ker_of_det_eq_one`
+says that on the determinant-one locus nothing else is lost: an element of the kernel with
+determinant one is $`\pm1`. (Only that containment is proved here; the converse, that $`\pm1` do lie
+in the kernel, is not needed by any consumer and is not claimed.)
 
 ## Main definitions
 
-* `TauCeti.ratPosToRealPos`: the change of scalars `GL(2, ℚ)⁺ →* GL(2, ℝ)⁺`.
-* `TauCeti.ratPosToPSL2R`: the composite `GL(2, ℚ)⁺ →* GL(2, ℝ)⁺ →* PSL(2, ℝ)`.
+* {forward}`TauCeti.ratPosToRealPos`: the change of scalars (a monoid homomorphism from
+  $`\operatorname{GL}(2, \mathbb{Q})^+` to $`\operatorname{GL}(2, \mathbb{R})^+`).
+* {forward}`TauCeti.ratPosToPSL2R`: the composite of monoid homomorphisms
+  $`\operatorname{GL}(2, \mathbb{Q})^+ \to \operatorname{GL}(2, \mathbb{R})^+ \to \operatorname{PSL}(2, \mathbb{R})`.
 
 ## Main results
 
-* `UpperHalfPlane.ratPosToPSL2R_smul`: `ratPosToPSL2R g` acts on `ℍ` as the real matrix does.
-* `TauCeti.eq_one_or_neg_one_of_mem_ratPosToPSL2R_ker_of_det_eq_one`: an element of
-  `ker ratPosToPSL2R` with determinant one is `±1` — a containment, not an identification.
-* `TauCeti.ratPosToPSL2R_ker_inf_le`: the consequence consumers apply —
-  `ker ratPosToPSL2R ⊓ H ≤ Γ` whenever `H` lies in the determinant-one locus and `-1 ∈ Γ`, which
-  holds of every `Γ₀(N)`.
+* {forward}`UpperHalfPlane.ratPosToPSL2R_smul`: {forward_lean (ns := TauCeti)}`ratPosToPSL2R g` acts
+  on $`\mathbb{H}` as the real matrix does.
+* {forward}`TauCeti.eq_one_or_neg_one_of_mem_ratPosToPSL2R_ker_of_det_eq_one`: an element of
+  {forward_lean (ns := TauCeti)}`MonoidHom.ker ratPosToPSL2R` with determinant one is $`\pm1` — a
+  containment, not an identification.
+* {forward}`TauCeti.ratPosToPSL2R_ker_inf_le`: the consequence consumers apply —
+  {forward_lean (ns := TauCeti)}`MonoidHom.ker ratPosToPSL2R ⊓ H ≤ Γ` whenever $`H` lies in the
+  determinant-one locus and $`-1 \in \Gamma`, which holds of every $`\Gamma_0(N)`.
 
 ## References
 
-* [DS] Diamond–Shurman, *A First Course in Modular Forms*, §5.5
+* \[DS\] Diamond–Shurman, _A First Course in Modular Forms_, §5.5
 -/
 
 public section
@@ -54,16 +65,16 @@ open scoped MatrixGroups
 
 namespace TauCeti
 
-/-- The change of scalars `GL(2, ℚ)⁺ →* GL(2, ℝ)⁺`, the restriction of
-`Matrix.GeneralLinearGroup.map (algebraMap ℚ ℝ)` to the positive-determinant subgroups. Its
-underlying `GL (Fin 2) ℝ` matrix is that map applied to `g` definitionally, so a goal mixing
-the two spellings closes by `rfl`. -/
+/-- The change of scalars {lean}`GL(2, ℚ)⁺ →* GL(2, ℝ)⁺`, the restriction of
+{lean}`(Matrix.GeneralLinearGroup.map (algebraMap ℚ ℝ) : GL (Fin 2) ℚ →* GL (Fin 2) ℝ)` to the
+positive-determinant subgroups. Its underlying {lean}`GL (Fin 2) ℝ` matrix is that map applied to
+$`g` definitionally, so a goal mixing the two spellings closes by {name}`rfl`. -/
 noncomputable def ratPosToRealPos : GL(2, ℚ)⁺ →* GL(2, ℝ)⁺ :=
   (Matrix.GeneralLinearGroup.map (algebraMap ℚ ℝ)).restrict fun _ ↦
     (Matrix.GeneralLinearGroup.map_mem_glpos_iff Rat.cast_strictMono.monotone).mpr
 
-/-- The underlying `GL (Fin 2) ℝ` matrix of `ratPosToRealPos g` is the entrywise change of
-scalars `ℚ → ℝ` applied to `g`. -/
+/-- The underlying {lean}`GL (Fin 2) ℝ` matrix of {lean}`ratPosToRealPos g` is the entrywise change
+of scalars $`\mathbb{Q} \to \mathbb{R}` applied to {lean}`g`. -/
 -- `by rfl`, not `rfl`: `ratPosToRealPos` is not `@[expose]`, so a theorem exported from this
 -- module cannot unfold it in term mode.
 @[simp]
@@ -71,15 +82,18 @@ theorem coe_ratPosToRealPos (g : GL(2, ℚ)⁺) :
     (ratPosToRealPos g : GL (Fin 2) ℝ) =
       Matrix.GeneralLinearGroup.map (algebraMap ℚ ℝ) (g : GL (Fin 2) ℚ) := by rfl
 
-/-- **The rational projective action.** `GL(2, ℚ)⁺` acts on `ℍ` through `PSL(2, ℝ)`: the change
-of scalars `ratPosToRealPos` followed by the projectivization `Matrix.GLPos.toPSL`. Compute the
-action with `UpperHalfPlane.ratPosToPSL2R_smul`; unlike `ratPosToRealPos` this map is
-deliberately *not* injective, as it collapses the scalar matrices, which act trivially on `ℍ`. -/
+/-- *The rational projective action.* $`\operatorname{GL}(2, \mathbb{Q})^+` acts on $`\mathbb{H}`
+through $`\operatorname{PSL}(2, \mathbb{R})`: the change of scalars {name}`ratPosToRealPos` followed
+by the projectivization {name}`Matrix.GLPos.toPSL`. Compute the action with
+{forward}`UpperHalfPlane.ratPosToPSL2R_smul`; unlike {name}`ratPosToRealPos` this map is
+deliberately _not_ injective, as it collapses the scalar matrices, which act trivially on
+$`\mathbb{H}`. -/
 noncomputable def ratPosToPSL2R : GL(2, ℚ)⁺ →* PSL(2, ℝ) := Matrix.GLPos.toPSL.comp ratPosToRealPos
 
-/-- `ratPosToPSL2R g` acts on `ℍ` exactly as the real matrix `g` does. Rewriting with this
-turns a goal about the `PSL(2, ℝ)`-action into one about Mathlib's `GL(2, ℝ)`-action on `ℍ`;
-it is the `ℚ`-coefficient counterpart of `Matrix.GLPos.toPSL_smul`. -/
+/-- {lean}`ratPosToPSL2R g` acts on $`\mathbb{H}` exactly as the real matrix {lean}`g` does.
+Rewriting with this turns a goal about the $`\operatorname{PSL}(2, \mathbb{R})`-action into one
+about Mathlib's $`\operatorname{GL}(2, \mathbb{R})`-action on $`\mathbb{H}`; it is the
+$`\mathbb{Q}`-coefficient counterpart of {name}`Matrix.GLPos.toPSL_smul`. -/
 @[simp]
 theorem _root_.UpperHalfPlane.ratPosToPSL2R_smul (g : GL(2, ℚ)⁺) (τ : ℍ) :
     ratPosToPSL2R g • τ =
@@ -89,11 +103,13 @@ theorem _root_.UpperHalfPlane.ratPosToPSL2R_smul (g : GL(2, ℚ)⁺) (τ : ℍ) 
   -- the last step is `coe_ratPosToRealPos` under the action, not a definitional unfolding
   exact congrArg (fun m : GL (Fin 2) ℝ ↦ m • τ) (coe_ratPosToRealPos g)
 
-/-- An element of `ker ratPosToPSL2R` has central real image.
+/-- An element of {forward_lean (ns := TauCeti)}`MonoidHom.ker ratPosToPSL2R` has central real
+image.
 
-Central in `GL (Fin 2) ℝ` means scalar (`Matrix.GeneralLinearGroup.center_eq_range_scalar`), so
-this alone pins the image down only up to a scalar; adding determinant one cuts it to `±1` —
-that stronger form is `eq_one_or_neg_one_of_mem_ratPosToPSL2R_ker_of_det_eq_one`. -/
+Central in {lean}`GL (Fin 2) ℝ` means scalar
+({name}`Matrix.GeneralLinearGroup.center_eq_range_scalar`), so this alone pins the image down only
+up to a scalar; adding determinant one cuts it to $`\pm1` — that stronger form is
+{forward}`eq_one_or_neg_one_of_mem_ratPosToPSL2R_ker_of_det_eq_one`. -/
 theorem map_mem_center_of_mem_ratPosToPSL2R_ker {g : GL(2, ℚ)⁺} (hg : g ∈ ratPosToPSL2R.ker) :
     Matrix.GeneralLinearGroup.map (algebraMap ℚ ℝ) (g : GL (Fin 2) ℚ) ∈ Subgroup.center
       (GL (Fin 2) ℝ) :=
@@ -101,13 +117,13 @@ theorem map_mem_center_of_mem_ratPosToPSL2R_ker {g : GL(2, ℚ)⁺} (hg : g ∈ 
   UpperHalfPlane.forall_smul_eq_self_iff_mem_center.mp fun τ ↦ by
     rw [← ratPosToPSL2R_smul, MonoidHom.mem_ker.mp hg, one_smul]
 
-/-- **On the determinant-one locus, a kernel element is `±1`.**
+/-- *On the determinant-one locus, a kernel element is $`\pm1`.*
 
-This is one containment only; nothing here says `±1` lie in the kernel, and no consumer needs
-that. Use it to discharge `ratPosToPSL2R.ker ⊓ H ≤ Γ` whenever `H` lies in the determinant-one
-locus and `Γ` contains `±1` — every `Γ₀(N)`, in particular. Without `hdet` only
-`map_mem_center_of_mem_ratPosToPSL2R_ker` is available, and that pins the image down to a
-scalar, no further. -/
+This is one containment only; nothing here says $`\pm1` lie in the kernel, and no consumer needs
+that. Use it to discharge {forward_lean}`ratPosToPSL2R.ker ⊓ H ≤ Γ` whenever $`H` lies in the
+determinant-one locus and $`\Gamma` contains $`\pm1` — every $`\Gamma_0(N)`, in particular. Without
+{lean}`hdet` only {name}`map_mem_center_of_mem_ratPosToPSL2R_ker` is available, and that pins the
+image down to a scalar, no further. -/
 theorem eq_one_or_neg_one_of_mem_ratPosToPSL2R_ker_of_det_eq_one {g : GL(2, ℚ)⁺}
     (hg : g ∈ ratPosToPSL2R.ker)
     (hdet : ((g : GL (Fin 2) ℚ) : Matrix (Fin 2) (Fin 2) ℚ).det = 1) :
@@ -126,24 +142,26 @@ theorem eq_one_or_neg_one_of_mem_ratPosToPSL2R_ker_of_det_eq_one {g : GL(2, ℚ)
     exact Matrix.GeneralLinearGroup.map_injective (algebraMap ℚ ℝ).injective <| by
       simpa [Units.ext_iff, ← RingHom.mapMatrix_apply, -Matrix.scalar_apply] using hcs.symm
 
-/-- **The kernel meets the determinant-one locus inside any `Γ` containing `-1`.**
+/-- *The kernel meets the determinant-one locus inside any {lean}`Γ` containing $`-1`.*
 
-This is the consequence of `eq_one_or_neg_one_of_mem_ratPosToPSL2R_ker_of_det_eq_one` that
-consumers actually apply: it is the `hker` hypothesis of the Hecke-coset tiling
-`HeckeRing.GL2.isFundamentalDomain_iUnion_rightCosetRep_smul`, and without it every call site
+This is the consequence of {name}`eq_one_or_neg_one_of_mem_ratPosToPSL2R_ker_of_det_eq_one` that
+consumers actually apply: it is the kernel hypothesis of the Hecke-coset tiling
+in the Hecke-ring library for $`\operatorname{GL}_2`, and without it every call site
 repeats the same two-case split.
 
-Only `-1 ∈ Γ` is asked for; the `1` branch is discharged internally by `Γ.one_mem`. Every
-`Γ₀(N)` contains `-1`, whose lower-left entry is zero. **`Γ₁(N)` does not**, except at `N ∣ 2`:
-`-1` has diagonal `(-1, -1)` and `Γ₁(N)` asks for `≡ (1, 1)`. A consumer whose `Γ` is a `Γ₁(N)`
-therefore cannot use this lemma at `N ≥ 3`, and indeed `ker ratPosToPSL2R ⊓ H ≤ Γ₁(N)` is false
-there, since `-1` lies in the kernel.
+Only $`-1 \in \Gamma` is asked for; the $`1` branch is discharged internally by {lean}`Γ.one_mem`.
+Every $`\Gamma_0(N)` contains $`-1`, whose lower-left entry is zero. *$`\Gamma_1(N)` does not*,
+except at $`N \mid 2`: $`-1` has diagonal $`(-1, -1)` and $`\Gamma_1(N)` asks for $`\equiv (1, 1)`.
+A consumer whose {lean}`Γ` is a $`\Gamma_1(N)` therefore cannot use this lemma at $`N \ge 3`, and
+indeed $`\ker(\operatorname{ratPosToPSL2R}) \cap H \le \Gamma_1(N)` is false there, since $`-1` lies
+in the kernel.
 
-The form a consumer actually wants is `Γ.withCenter`, which adjoins the centre and so contains
-`-1` for every `Γ`. That is the shape the Petersson layer works in — `peterssonInnerCosets` sums
-over `SL(2, ℤ) ⧸ Γ.withCenter` — so the hypothesis is satisfiable exactly where it is needed.
+The form a consumer actually wants is {lean}`Γ.withCenter`, which adjoins the centre and so contains
+$`-1` for every {lean}`Γ`. That is the shape the Petersson layer works in — the Petersson inner
+product over cosets sums over $`\operatorname{SL}(2, \mathbb{Z})` modulo {lean}`Γ.withCenter` — so
+the hypothesis is satisfiable exactly where it is needed.
 
-`hH` is stated on the underlying matrix because that is the form in which the determinant
+{lean}`hH` is stated on the underlying matrix because that is the form in which the determinant
 condition defining the locus arrives. -/
 theorem ratPosToPSL2R_ker_inf_le {H Γ : Subgroup GL(2, ℚ)⁺}
     (hH : ∀ g ∈ H, ((g : GL (Fin 2) ℚ) : Matrix (Fin 2) (Fin 2) ℚ).det = 1)

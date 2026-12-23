@@ -10,46 +10,53 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 
 import TauCeti.Analysis.Normed.Group.NearbyNorm
 import TauCeti.Analysis.SpecialFunctions.Pow.Sector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Δ-domains
 
-A Δ-domain is an open disc of radius `R` from which a closed sector with vertex `1`, opening away
+A Δ-domain is an open disc of radius $`R` from which a closed sector with vertex $`1`, opening away
 from the origin, has been removed:
-`Δ(φ, R) = {z | ‖z‖ < R, z ≠ 1, φ < |arg (z - 1)|}`. For `0 < φ < π / 2` and `R > 1` this is the
-domain on which the transfer theorems of singularity analysis assume a generating function to be
-holomorphic: it contains the open unit disc and reaches beyond the unit circle everywhere except
-near the singularity `1`. The Δ-domain at a point `ζ` is the image of `Δ(φ, R)` under `z ↦ ζ z`,
-written as the preimage `{z | z / ζ ∈ Δ(φ, R)}`.
+$`\Delta(\varphi, R) = \{z \mid \|z\| < R,\ z \ne 1,\ \varphi < |\arg(z - 1)|\}`. For
+$`0 < \varphi < \pi / 2` and $`R > 1` this is the domain on which the transfer theorems of
+singularity analysis assume a generating function to be holomorphic: it contains the open unit disc
+and reaches beyond the unit circle everywhere except near the singularity $`1`. The Δ-domain at a
+point $`\zeta` is the image of $`\Delta(\varphi, R)` under $`z \mapsto \zeta z`, written as the
+preimage $`\{z \mid z / \zeta \in \Delta(\varphi, R)\}`.
 
-This file proves the geometry that contour arguments on Δ-domains use. A Δ-domain is open for
-all parameters, is star-shaped about `0` for `0 ≤ φ` (so that Cauchy's integral formula on
-star-shaped domains applies to it), contains the open unit disc for `φ ≤ π / 2` and `1 ≤ R`, and
-has the singularity `1` in its closure for `φ < π` and `1 ≤ R`. For `0 ≤ φ ≤ π` the domain is
-also described without the discontinuous argument, by the continuous strict inequality
-`(z - 1).re < ‖z - 1‖ * cos φ` (`TauCeti.mem_deltaDomain_iff_re_lt`).
+This file proves the geometry that contour arguments on Δ-domains use. A Δ-domain is open for all
+parameters, is star-shaped about $`0` for $`0 \le \varphi` (so that Cauchy's integral formula on
+star-shaped domains applies to it), contains the open unit disc for $`\varphi \le \pi / 2` and
+$`1 \le R`, and has the singularity $`1` in its closure for $`\varphi < \pi` and $`1 \le R`. For
+$`0 \le \varphi \le \pi` the domain is also described without the discontinuous argument, by the
+continuous strict inequality $`\operatorname{Re}(z - 1) < \|z - 1\| \cos \varphi`
+({forward}`TauCeti.mem_deltaDomain_iff_re_lt`).
 
 ## Main definitions
 
-* `TauCeti.deltaDomain φ R`: the Δ-domain `Δ(φ, R)` at `1`.
-* `TauCeti.deltaDomainAt ζ φ R`: the Δ-domain at `ζ`.
+* {forward_lean}`TauCeti.deltaDomain φ R`: the Δ-domain $`\Delta(\varphi, R)` at $`1`.
+* {forward_lean}`TauCeti.deltaDomainAt ζ φ R`: the Δ-domain at $`\zeta`.
 
 ## Main results
 
-* `TauCeti.isOpen_deltaDomain`, `TauCeti.starConvex_deltaDomain`,
-  `TauCeti.ball_subset_deltaDomain`, `TauCeti.one_mem_closure_deltaDomain`, and their
-  conjunction `TauCeti.deltaDomain_basic`.
-* `TauCeti.deltaDomainAt_eq_image`: for `ζ ≠ 0`, the Δ-domain at `ζ` is the image of `Δ(φ, R)`
-  under multiplication by `ζ`; `TauCeti.isOpen_deltaDomainAt`,
-  `TauCeti.starConvex_deltaDomainAt`, `TauCeti.ball_subset_deltaDomainAt` and
-  `TauCeti.mem_closure_deltaDomainAt` transport the geometry.
-* `TauCeti.exists_pos_closedBall_subset_deltaDomain`: near `1`, a narrower Δ-domain `Δ(φ', R)`,
-  `φ < φ'`, keeps the closed discs of radius `κ ‖1 - z‖` about its points inside `Δ(φ, R)`.
+* {forward}`TauCeti.isOpen_deltaDomain`, {forward}`TauCeti.starConvex_deltaDomain`,
+  {forward}`TauCeti.ball_subset_deltaDomain`, {forward}`TauCeti.one_mem_closure_deltaDomain`, and
+  their conjunction {forward}`TauCeti.deltaDomain_basic`.
+* {forward}`TauCeti.deltaDomainAt_eq_image`: for $`\zeta \ne 0`, the Δ-domain at $`\zeta` is the
+  image of $`\Delta(\varphi, R)` under multiplication by $`\zeta`;
+  {forward}`TauCeti.isOpen_deltaDomainAt`, {forward}`TauCeti.starConvex_deltaDomainAt`,
+  {forward}`TauCeti.ball_subset_deltaDomainAt` and {forward}`TauCeti.mem_closure_deltaDomainAt`
+  transport the geometry.
+* {forward}`TauCeti.exists_pos_closedBall_subset_deltaDomain`: near $`1`, a narrower Δ-domain
+  $`\Delta(\varphi', R)`, $`\varphi < \varphi'`, keeps the closed discs of radius
+  $`\kappa \|1 - z\|` about its points inside $`\Delta(\varphi, R)`.
 
 ## References
 
-* P. Flajolet and R. Sedgewick, *Analytic Combinatorics*, Definition VI.1, p. 389.
-* R. Pemantle, M. C. Wilson and S. Melczer, *Analytic Combinatorics in Several Variables*,
+* P. Flajolet and R. Sedgewick, _Analytic Combinatorics_, Definition VI.1, p. 389.
+* R. Pemantle, M. C. Wilson and S. Melczer, _Analytic Combinatorics in Several Variables_,
   §3.4, p. 71.
 -/
 
@@ -60,33 +67,36 @@ open scoped Real
 
 namespace TauCeti
 
-/-- The Δ-domain `Δ(φ, R) = {z | ‖z‖ < R, z ≠ 1, φ < |arg (z - 1)|}`: the open disc of radius `R`
-with the closed sector `{1 + w | |arg w| ≤ φ}` removed (Flajolet–Sedgewick, Definition VI.1). It is
-a Δ-domain at `1` in the sense of singularity analysis when `0 < φ < π / 2` and `1 < R`. -/
+/-- The Δ-domain $`\Delta(\varphi, R) = \{z \mid \|z\| < R,\ z \ne 1,\ \varphi < |\arg(z - 1)|\}`:
+the open disc of radius {lean}`R` with the closed sector $`\{1 + w \mid |\arg w| \le \varphi\}`
+removed (Flajolet–Sedgewick, Definition VI.1). It is a Δ-domain at $`1` in the sense of singularity
+analysis when $`0 < \varphi < \pi / 2` and $`1 < R`. -/
 def deltaDomain (φ R : ℝ) : Set ℂ :=
   {z | ‖z‖ < R ∧ z ≠ 1 ∧ φ < |arg (z - 1)|}
 
-/-- The Δ-domain at `ζ`, `{z | z / ζ ∈ Δ(φ, R)}`. For `ζ ≠ 0` it is the image of `Δ(φ, R)` under
-`z ↦ ζ z` (`TauCeti.deltaDomainAt_eq_image`). For `ζ = 0` it is `univ` or `∅`, since `z / 0 = 0`. -/
+/-- The Δ-domain at {lean}`ζ`, $`\{z \mid z / \zeta \in \Delta(\varphi, R)\}`. For $`\zeta \ne 0` it
+is the image of $`\Delta(\varphi, R)` under $`z \mapsto \zeta z`
+({forward}`TauCeti.deltaDomainAt_eq_image`). For $`\zeta = 0` it is {name}`univ` or
+{lean}`(∅ : Set ℂ)`, since $`z / 0 = 0`. -/
 def deltaDomainAt (ζ : ℂ) (φ R : ℝ) : Set ℂ :=
   {z | z / ζ ∈ deltaDomain φ R}
 
 variable {φ φ' R R' x : ℝ} {z w ζ : ℂ}
 
-/-- Membership in `Δ(φ, R)`, unfolded. -/
+/-- Membership in $`\Delta(\varphi, R)`, unfolded. -/
 @[simp]
 theorem mem_deltaDomain : z ∈ deltaDomain φ R ↔ ‖z‖ < R ∧ z ≠ 1 ∧ φ < |arg (z - 1)| :=
   Iff.rfl
 
-/-- Membership in the Δ-domain at `ζ`, unfolded. -/
+/-- Membership in the Δ-domain at {lean}`ζ`, unfolded. -/
 @[simp]
 theorem mem_deltaDomainAt : z ∈ deltaDomainAt ζ φ R ↔ z / ζ ∈ deltaDomain φ R :=
   Iff.rfl
 
-/-! ### The Δ-domain at `1` -/
+/-! ### The Δ-domain at $`1` -/
 
-/-- For `0 ≤ φ` the condition `z ≠ 1` in `Δ(φ, R)` is implied by the angle condition, because
-`arg 0 = 0`. -/
+/-- For $`0 \le \varphi` the condition $`z \ne 1` in $`\Delta(\varphi, R)` is implied by the angle
+condition, because {lean}`arg 0 = 0`. -/
 theorem mem_deltaDomain_iff_of_nonneg (hφ : 0 ≤ φ) :
     z ∈ deltaDomain φ R ↔ ‖z‖ < R ∧ φ < |arg (z - 1)| := by
   refine ⟨fun h ↦ ⟨h.1, h.2.2⟩, fun h ↦ ⟨h.1, ?_, h.2⟩⟩
@@ -94,16 +104,18 @@ theorem mem_deltaDomain_iff_of_nonneg (hφ : 0 ≤ φ) :
   simp only [sub_self, arg_zero, abs_zero] at h
   linarith [h.2]
 
-/-- For `0 ≤ φ ≤ π`, membership in `Δ(φ, R)` is a strict inequality between continuous functions:
-`z - 1` lies outside the closed cone `{w | ‖w‖ * cos φ ≤ w.re}`. -/
+/-- For $`0 \le \varphi \le \pi`, membership in $`\Delta(\varphi, R)` is a strict inequality between
+continuous functions: $`z - 1` lies outside the closed cone
+{lean}`{w : ℂ | ‖w‖ * Real.cos φ ≤ w.re}`. -/
 theorem mem_deltaDomain_iff_re_lt (hφ : 0 ≤ φ) (hφπ : φ ≤ π) :
     z ∈ deltaDomain φ R ↔ ‖z‖ < R ∧ (z - 1).re < ‖z - 1‖ * Real.cos φ := by
   rw [mem_deltaDomain_iff_of_nonneg hφ]
   refine and_congr_right' ?_
   rw [← not_le, ← not_le, abs_le, ← mem_Icc, arg_mem_Icc_iff_norm_mul_cos_le_re ⟨hφ, hφπ⟩]
 
-/-- For `0 ≤ φ`, `Δ(φ, R)` avoids the ray `[1, ∞)`: `1 - z` lies in the slit plane, so that the
-principal powers and logarithm of `1 - z` are holomorphic on `Δ(φ, R)`. -/
+/-- For $`0 \le \varphi`, $`\Delta(\varphi, R)` avoids the ray $`[1, \infty)`: $`1 - z` lies in the
+slit plane, so that the principal powers and logarithm of $`1 - z` are holomorphic on
+$`\Delta(\varphi, R)`. -/
 theorem one_sub_mem_slitPlane_of_mem_deltaDomain (hφ : 0 ≤ φ) (hz : z ∈ deltaDomain φ R) :
     1 - z ∈ slitPlane := by
   have harg : arg (z - 1) ≠ 0 := fun h ↦ by
@@ -116,24 +128,26 @@ theorem one_sub_mem_slitPlane_of_mem_deltaDomain (hφ : 0 ≤ φ) (hz : z ∈ de
   · exact Or.inl (by simpa using h)
   · exact Or.inr (by simpa using h)
 
-/-- `Δ(φ, R)` is empty for `π ≤ φ`, since `|arg| ≤ π`. -/
+/-- $`\Delta(\varphi, R)` is empty for $`\pi \le \varphi`, since $`|\arg| \le \pi`. -/
 theorem deltaDomain_eq_empty (hφ : π ≤ φ) : deltaDomain φ R = ∅ :=
   eq_empty_of_forall_notMem fun _ hz ↦ (hz.2.2.trans_le (abs_arg_le_pi _)).not_ge hφ
 
-/-- For `φ < 0` the angle condition is void and `Δ(φ, R)` is the disc of radius `R` punctured
-at `1`; this degenerate case is not star-shaped about `0` when `1 < R`. -/
+/-- For $`\varphi < 0` the angle condition is void and $`\Delta(\varphi, R)` is the disc of radius
+{lean}`R` punctured at $`1`; this degenerate case is not star-shaped about $`0` when $`1 < R`. -/
 theorem deltaDomain_of_neg (hφ : φ < 0) : deltaDomain φ R = ball 0 R \ {1} := by
   ext z
   simp only [mem_deltaDomain, mem_sdiff, mem_ball_zero_iff, mem_singleton_iff]
   exact ⟨fun h ↦ ⟨h.1, h.2.1⟩, fun h ↦ ⟨h.1, h.2, hφ.trans_le (abs_nonneg _)⟩⟩
 
-/-- `Δ(φ, R)` is antitone in the angle `φ` and monotone in the radius `R`. -/
+/-- $`\Delta(\varphi, R)` is antitone in the angle {lean}`φ` and monotone in the radius {lean}`R`.
+-/
 theorem deltaDomain_subset_deltaDomain (hφ : φ' ≤ φ) (hR : R ≤ R') :
     deltaDomain φ R ⊆ deltaDomain φ' R' :=
   fun _ hz ↦ ⟨hz.1.trans_le hR, hz.2.1, hφ.trans_lt hz.2.2⟩
 
-/-- A real point `x < 1` with `|x| < R` lies in `Δ(φ, R)` for every `φ < π`, since
-`arg (x - 1) = π`. In particular `0` and `-1` lie in `Δ(φ, R)` once `1 < R`. -/
+/-- A real point $`x < 1` with $`|x| < R` lies in $`\Delta(\varphi, R)` for every $`\varphi < \pi`,
+since {lean}`arg (x - 1) = π`. In particular $`0` and $`-1` lie in $`\Delta(\varphi, R)` once
+$`1 < R`. -/
 theorem ofReal_mem_deltaDomain (hφ : φ < π) (hx : x < 1) (hxR : |x| < R) :
     (x : ℂ) ∈ deltaDomain φ R := by
   have harg : arg ((x : ℂ) - 1) = π := by
@@ -142,11 +156,11 @@ theorem ofReal_mem_deltaDomain (hφ : φ < π) (hx : x < 1) (hxR : |x| < R) :
   · exact_mod_cast hx.ne
   · rwa [harg, abs_of_pos Real.pi_pos]
 
-/-- `0 ∈ Δ(φ, R)` for `φ < π` and `0 < R`. -/
+/-- $`0 \in \Delta(\varphi, R)` for $`\varphi < \pi` and $`0 < R`. -/
 theorem zero_mem_deltaDomain (hφ : φ < π) (hR : 0 < R) : (0 : ℂ) ∈ deltaDomain φ R := by
   simpa using ofReal_mem_deltaDomain (x := 0) hφ zero_lt_one (by simpa using hR)
 
-/-- `Δ(φ, R)` is open, for all `φ` and `R`. -/
+/-- $`\Delta(\varphi, R)` is open, for all {lean}`φ` and {lean}`R`. -/
 theorem isOpen_deltaDomain (φ R : ℝ) : IsOpen (deltaDomain φ R) := by
   rcases lt_or_ge φ 0 with hφ | hφ
   · rw [deltaDomain_of_neg hφ]
@@ -162,9 +176,10 @@ theorem isOpen_deltaDomain (φ R : ℝ) : IsOpen (deltaDomain φ R) := by
   · rw [deltaDomain_eq_empty hφπ.le]
     exact isOpen_empty
 
-/-- For `0 ≤ φ`, `Δ(φ, R)` is star-shaped about `0`. For `π / 2 ≤ φ` it is even convex, being the
-intersection of a disc with a convex open sector; for `φ < 0` it is the punctured disc of
-`TauCeti.deltaDomain_of_neg`, which is not star-shaped about `0` when `1 < R`. -/
+/-- For $`0 \le \varphi`, $`\Delta(\varphi, R)` is star-shaped about $`0`. For
+$`\pi / 2 \le \varphi` it is even convex, being the intersection of a disc with a convex open
+sector; for $`\varphi < 0` it is the punctured disc of {name}`TauCeti.deltaDomain_of_neg`, which is
+not star-shaped about $`0` when $`1 < R`. -/
 theorem starConvex_deltaDomain (hφ : 0 ≤ φ) : StarConvex ℝ 0 (deltaDomain φ R) := by
   rcases le_or_gt π φ with hπ | hφπ
   · rw [deltaDomain_eq_empty hπ]
@@ -199,8 +214,8 @@ theorem starConvex_deltaDomain (hφ : 0 ≤ φ) : StarConvex ℝ 0 (deltaDomain 
   · nlinarith [mul_le_mul_of_nonneg_right hlow hc]
   · nlinarith [mul_le_mul_of_nonpos_right hup hc.le]
 
-/-- For `φ ≤ π / 2` and `1 ≤ R`, `Δ(φ, R)` contains the open unit disc: there
-`(z - 1).re < 0`, so `|arg (z - 1)| > π / 2`. -/
+/-- For $`\varphi \le \pi / 2` and $`1 \le R`, $`\Delta(\varphi, R)` contains the open unit disc:
+there $`\operatorname{Re}(z - 1) < 0`, so $`|\arg (z - 1)| > \pi / 2`. -/
 theorem ball_subset_deltaDomain (hφ : φ ≤ π / 2) (hR : 1 ≤ R) :
     ball (0 : ℂ) 1 ⊆ deltaDomain φ R := by
   intro z hz
@@ -211,8 +226,8 @@ theorem ball_subset_deltaDomain (hφ : φ ≤ π / 2) (hR : 1 ≤ R) :
   refine ⟨hz.trans_le hR, fun h ↦ by simp [h] at hz, ?_⟩
   exact hφ.trans_lt (not_le.mp fun h ↦ (abs_arg_le_pi_div_two_iff.mp h).not_gt hre)
 
-/-- For `φ < π` and `1 ≤ R`, the vertex `1` lies in the closure of `Δ(φ, R)`: it is the limit of
-the real points `1 - t`, `t → 0⁺`. -/
+/-- For $`\varphi < \pi` and $`1 \le R`, the vertex $`1` lies in the closure of
+$`\Delta(\varphi, R)`: it is the limit of the real points $`1 - t`, $`t \to 0^+`. -/
 theorem one_mem_closure_deltaDomain (hφ : φ < π) (hR : 1 ≤ R) :
     (1 : ℂ) ∈ closure (deltaDomain φ R) := by
   have hseg : MapsTo ((↑) : ℝ → ℂ) (Ioo 0 1) (deltaDomain φ R) := fun x hx ↦
@@ -222,9 +237,9 @@ theorem one_mem_closure_deltaDomain (hφ : φ < π) (hR : 1 ≤ R) :
     exact right_mem_Icc.mpr zero_le_one
   simpa using map_mem_closure continuous_ofReal h1 hseg
 
-/-- **Basic geometry of Δ-domains.** For `0 ≤ φ ≤ π / 2` and `1 ≤ R`, `Δ(φ, R)` is open,
-star-shaped about `0`, contains the open unit disc and has `1` in its closure
-(Flajolet–Sedgewick, Definition VI.1). -/
+/-- *Basic geometry of Δ-domains.* For $`0 \le \varphi \le \pi / 2` and $`1 \le R`,
+$`\Delta(\varphi, R)` is open, star-shaped about $`0`, contains the open unit disc and has $`1` in
+its closure (Flajolet–Sedgewick, Definition VI.1). -/
 theorem deltaDomain_basic (hφ : 0 ≤ φ) (hφ' : φ ≤ π / 2) (hR : 1 ≤ R) :
     IsOpen (deltaDomain φ R) ∧ StarConvex ℝ 0 (deltaDomain φ R) ∧
       ball (0 : ℂ) 1 ⊆ deltaDomain φ R ∧ (1 : ℂ) ∈ closure (deltaDomain φ R) :=
@@ -233,34 +248,37 @@ theorem deltaDomain_basic (hφ : 0 ≤ φ) (hφ' : φ ≤ π / 2) (hR : 1 ≤ R)
 
 /-! ### The Δ-domain at a point -/
 
-/-- The Δ-domain at `ζ` is the preimage of `Δ(φ, R)` under `z ↦ z / ζ`. -/
+/-- The Δ-domain at {lean}`ζ` is the preimage of $`\Delta(\varphi, R)` under $`z \mapsto z / \zeta`.
+-/
 theorem deltaDomainAt_eq_preimage : deltaDomainAt ζ φ R = (· / ζ) ⁻¹' deltaDomain φ R :=
   ext fun _ ↦ mem_deltaDomainAt
 
-/-- The Δ-domain at `1` is `Δ(φ, R)`. -/
+/-- The Δ-domain at $`1` is $`\Delta(\varphi, R)`. -/
 @[simp]
 theorem deltaDomainAt_one : deltaDomainAt 1 φ R = deltaDomain φ R := by
   ext z
   simp only [mem_deltaDomainAt, div_one]
 
-/-- Since `z / 0 = 0`, the Δ-domain at `0` is everything as soon as `0 ∈ Δ(φ, R)`, which holds for
-`φ < π` and `0 < R`. -/
+/-- Since $`z / 0 = 0`, the Δ-domain at $`0` is everything as soon as $`0 \in \Delta(\varphi, R)`,
+which holds for $`\varphi < \pi` and $`0 < R`. -/
 theorem deltaDomainAt_zero (hφ : φ < π) (hR : 0 < R) : deltaDomainAt 0 φ R = univ :=
   eq_univ_of_forall fun z ↦ by
     rw [mem_deltaDomainAt, div_zero]
     exact zero_mem_deltaDomain hφ hR
 
-/-- The Δ-domain at `ζ` is empty for `π ≤ φ`, for every `ζ`. -/
+/-- The Δ-domain at {lean}`ζ` is empty for $`\pi \le \varphi`, for every {lean}`ζ`. -/
 theorem deltaDomainAt_eq_empty (hφ : π ≤ φ) : deltaDomainAt ζ φ R = ∅ := by
   rw [deltaDomainAt_eq_preimage, deltaDomain_eq_empty hφ, preimage_empty]
 
-/-- For `ζ ≠ 0`, `ζ w` lies in the Δ-domain at `ζ` exactly when `w ∈ Δ(φ, R)`; this is how a
-function on the Δ-domain at `ζ` is rescaled to one on `Δ(φ, R)`. -/
+/-- For $`\zeta \ne 0`, $`\zeta w` lies in the Δ-domain at {lean}`ζ` exactly when
+$`w \in \Delta(\varphi, R)`; this is how a function on the Δ-domain at {lean}`ζ` is rescaled to one
+on $`\Delta(\varphi, R)`. -/
 theorem mul_mem_deltaDomainAt_iff (hζ : ζ ≠ 0) :
     ζ * w ∈ deltaDomainAt ζ φ R ↔ w ∈ deltaDomain φ R := by
   rw [mem_deltaDomainAt, mul_div_cancel_left₀ w hζ]
 
-/-- For `ζ ≠ 0`, the Δ-domain at `ζ` is the image of `Δ(φ, R)` under `z ↦ ζ z`. -/
+/-- For $`\zeta \ne 0`, the Δ-domain at {lean}`ζ` is the image of $`\Delta(\varphi, R)` under
+$`z \mapsto \zeta z`. -/
 theorem deltaDomainAt_eq_image (hζ : ζ ≠ 0) :
     deltaDomainAt ζ φ R = (ζ * ·) '' deltaDomain φ R := by
   ext z
@@ -268,17 +286,18 @@ theorem deltaDomainAt_eq_image (hζ : ζ ≠ 0) :
   rintro ⟨w, hw, rfl⟩
   exact (mul_mem_deltaDomainAt_iff hζ).mpr hw
 
-/-- The Δ-domain at `ζ` is antitone in the angle `φ` and monotone in the radius `R`. -/
+/-- The Δ-domain at {lean}`ζ` is antitone in the angle {lean}`φ` and monotone in the radius
+{lean}`R`. -/
 theorem deltaDomainAt_subset_deltaDomainAt (hφ : φ' ≤ φ) (hR : R ≤ R') :
     deltaDomainAt ζ φ R ⊆ deltaDomainAt ζ φ' R' :=
   fun _ hz ↦ deltaDomain_subset_deltaDomain hφ hR hz
 
-/-- The Δ-domain at `ζ` is open, for all `ζ`, `φ` and `R`. -/
+/-- The Δ-domain at {lean}`ζ` is open, for all {lean}`ζ`, {lean}`φ` and {lean}`R`. -/
 theorem isOpen_deltaDomainAt (ζ : ℂ) (φ R : ℝ) : IsOpen (deltaDomainAt ζ φ R) := by
   rw [deltaDomainAt_eq_preimage]
   exact (isOpen_deltaDomain φ R).preimage (continuous_id.div_const ζ)
 
-/-- For `0 ≤ φ`, the Δ-domain at `ζ` is star-shaped about `0`. -/
+/-- For $`0 \le \varphi`, the Δ-domain at {lean}`ζ` is star-shaped about $`0`. -/
 theorem starConvex_deltaDomainAt (hφ : 0 ≤ φ) :
     StarConvex ℝ 0 (deltaDomainAt ζ φ R) := by
   have hlin : IsLinearMap ℝ fun z : ℂ ↦ z / ζ :=
@@ -286,7 +305,8 @@ theorem starConvex_deltaDomainAt (hφ : 0 ≤ φ) :
   rw [deltaDomainAt_eq_preimage]
   exact StarConvex.is_linear_preimage (by simpa using starConvex_deltaDomain hφ) hlin
 
-/-- For `φ ≤ π / 2` and `1 ≤ R`, the Δ-domain at `ζ` contains the open disc of radius `‖ζ‖`. -/
+/-- For $`\varphi \le \pi / 2` and $`1 \le R`, the Δ-domain at {lean}`ζ` contains the open disc of
+radius $`\|\zeta\|`. -/
 theorem ball_subset_deltaDomainAt (hφ : φ ≤ π / 2) (hR : 1 ≤ R) :
     ball (0 : ℂ) ‖ζ‖ ⊆ deltaDomainAt ζ φ R := by
   intro z hz
@@ -296,7 +316,8 @@ theorem ball_subset_deltaDomainAt (hφ : φ ≤ π / 2) (hR : 1 ≤ R) :
   rw [mem_ball_zero_iff, norm_div, div_lt_one hζ]
   exact hz
 
-/-- For `φ < π` and `1 ≤ R`, the point `ζ` lies in the closure of the Δ-domain at `ζ`. -/
+/-- For $`\varphi < \pi` and $`1 \le R`, the point {lean}`ζ` lies in the closure of the Δ-domain at
+{lean}`ζ`. -/
 theorem mem_closure_deltaDomainAt (hφ : φ < π) (hR : 1 ≤ R) :
     ζ ∈ closure (deltaDomainAt ζ φ R) := by
   rcases eq_or_ne ζ 0 with rfl | hζ
@@ -307,9 +328,9 @@ theorem mem_closure_deltaDomainAt (hφ : φ < π) (hR : 1 ≤ R) :
 
 /-! ### Discs inside a Δ-domain -/
 
-/-- **Discs in a Δ-domain.** For `φ < φ'` and `1 < R` there are `0 < κ ≤ 1 / 2` and `δ > 0` such
-that the closed disc of radius `κ ‖1 - z‖` about every point `z` of `Δ(φ', R)` with
-`‖1 - z‖ < δ` lies in `Δ(φ, R)`. -/
+/-- *Discs in a Δ-domain.* For $`\varphi < \varphi'` and $`1 < R` there are $`0 < \kappa \le 1 / 2`
+and $`\delta > 0` such that the closed disc of radius $`\kappa \|1 - z\|` about every point $`z` of
+$`\Delta(\varphi', R)` with $`\|1 - z\| < \delta` lies in $`\Delta(\varphi, R)`. -/
 theorem exists_pos_closedBall_subset_deltaDomain (hφ : φ < φ') (hR : 1 < R) :
     ∃ κ > 0, κ ≤ 1 / 2 ∧ ∃ δ > 0, ∀ z ∈ deltaDomain φ' R, ‖1 - z‖ < δ →
       closedBall z (κ * ‖1 - z‖) ⊆ deltaDomain φ R := by

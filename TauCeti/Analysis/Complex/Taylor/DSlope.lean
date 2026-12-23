@@ -15,36 +15,41 @@ public import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cauchy estimates for divided differences
 
-Let `f` take values in a complex Banach space and let `a` be inside the disc of radius `R`
-about `c`. On the boundary, division by `z - a` costs at most the reciprocal of
-`R - dist a c`, the distance from `a` to the circle. This gives a Cauchy estimate for the
-derivatives of the holomorphic divided difference `dslope f a` at `c`.
+Let $`f` take values in a complex Banach space and let $`a` be inside the disc of radius $`R` about
+$`c`. On the boundary, division by $`z - a` costs at most the reciprocal of
+$`R - \operatorname{dist}(a, c)`, the distance from $`a` to the circle. This gives a Cauchy estimate
+for the derivatives of the holomorphic divided difference $`\operatorname{dslope}(f, a)` at $`c`.
 
 ## Main results
 
-* `TauCeti.Complex.norm_iteratedDeriv_dslope_le_of_forall_mem_sphere` uses the boundary oscillation
-  about the value at the anchor.
-* `TauCeti.Complex.norm_scaled_taylorCoeff_dslope_le` uses a bound on the boundary values of the
-  original function and gives the geometric gain.
-* `TauCeti.Complex.norm_scaled_taylorCoeff_dslope_le_exp` gives its exponential form.
+* {forward}`TauCeti.Complex.norm_iteratedDeriv_dslope_le_of_forall_mem_sphere` uses the boundary
+  oscillation about the value at the anchor.
+* {forward}`TauCeti.Complex.norm_scaled_taylorCoeff_dslope_le` uses a bound on the boundary values
+  of the original function and gives the geometric gain.
+* {forward}`TauCeti.Complex.norm_scaled_taylorCoeff_dslope_le_exp` gives its exponential form.
 
 ## Specialization
 
-For `a = 1`, `c = 1 + H`, and `R = H + η` with `0 < η ≤ H`, the gap is `η`. In this
-case the geometric factor is `(H / (H + η)) ^ (k + 1)`, and the exponential factor is
-`exp (-(k + 1) * η / (H + η))`. Since `R ≤ 2 * H`, the prefactor is at most
-`4 * M * H / η` and the exponential factor is at most `exp (-(k + 1) * η / (2 * H))`.
+For $`a = 1`, $`c = 1 + H`, and $`R = H + \eta` with $`0 < \eta \le H`, the gap is $`\eta`. In this
+case the geometric factor is $`(H / (H + \eta))^{k + 1}`, and the exponential factor is
+$`\exp (-(k + 1) \cdot \eta / (H + \eta))`. Since $`R \le 2 \cdot H`, the prefactor is at most
+$`4 \cdot M \cdot H / \eta` and the exponential factor is at most
+$`\exp (-(k + 1) \cdot \eta / (2 \cdot H))`.
 
 ## References
 
-* [FormalProof] L. Alpöge, Lean formalization of the Riemann hypothesis for Dirichlet
-  L-functions, <https://github.com/leanprover-community/riemann-hypothesis>.
-  These estimates generalize `New.norm_iteratedDeriv_dslope_le` and
-  `New.norm_taylorCoeff_dslope_le` in `rh-new/src/Lib/Analytic/PrimeNumberTheorem/Tauberian.lean`.
+* \[FormalProof\] L. Alpöge, Lean formalization of the Riemann hypothesis for Dirichlet L-functions,
+  {url}`https://github.com/leanprover-community/riemann-hypothesis`. These estimates generalize the
+  source's lemma New.norm\_iteratedDeriv\_dslope\_le and the source's lemma
+  New.norm\_taylorCoeff\_dslope\_le in the source file
+  rh-new/src/Lib/Analytic/PrimeNumberTheorem/Tauberian.lean.
 -/
 
 @[expose] public section
@@ -78,9 +83,9 @@ theorem norm_iteratedDeriv_dslope_le_of_forall_mem_sphere {E : Type*}
     _ = ‖f z - f a‖ := by rw [← norm_smul, sub_smul_dslope]
     _ ≤ B := hB z hz
 
-/-- The Taylor coefficient of the divided difference, scaled by `(c - a) ^ (k + 1)`,
-has a bound with a geometric factor in `dist a c / R`. The only norm bound assumed is on
-`‖f‖` over the circle `sphere c R`. -/
+/-- The Taylor coefficient of the divided difference, scaled by $`(c - a)^{k + 1}`,
+has a bound with a geometric factor in {lean}`dist a c / R`. The only norm bound assumed is on
+$`\|f\|` over the circle {lean}`sphere c R`. -/
 theorem norm_scaled_taylorCoeff_dslope_le {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
     {f : ℂ → E} {a c : ℂ} {R M : ℝ}
@@ -107,7 +112,7 @@ theorem norm_scaled_taylorCoeff_dslope_le {E : Type*}
       field_simp [hR.ne', hgap.ne']
 
 /-- Exponential form of the bound for the scaled Taylor coefficient. The decay is controlled by
-the ratio of the gap `R - dist a c` to the radius. -/
+the ratio of the gap {lean}`R - dist a c` to the radius. -/
 theorem norm_scaled_taylorCoeff_dslope_le_exp {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
     {f : ℂ → E} {a c : ℂ} {R M : ℝ}

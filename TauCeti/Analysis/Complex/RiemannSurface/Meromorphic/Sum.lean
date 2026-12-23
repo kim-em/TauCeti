@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Complex.RiemannSurface.Meromorphic.OpenEmbedding
 
+set_option doc.verso true
+
 /-!
 # Meromorphy on a disjoint union
 

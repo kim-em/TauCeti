@@ -55,8 +55,8 @@ def deckMulEquivRibbonGraphAut :
     deck P.β ≃* (P.isCoveringMap_restrict.monodromyTriple ν).ribbonGraph.Aut :=
   P.isoMulEquivDeck.symm.trans (P.isoMulEquivRibbonGraphAut ν)
 
-/-- On edges ({lean}`Fin n`), {name}`deckMulEquivRibbonGraphAut` acts via `isoMulEquivDeck.symm` on
-$`1/2`. -/
+/-- On edges ({lean}`Fin n`), {name}`deckMulEquivRibbonGraphAut` acts via
+{lean}`P.isoMulEquivDeck.symm` on $`1/2`. -/
 @[simp] theorem deckMulEquivRibbonGraphAut_apply_edge (φ : deck P.β) (i : Fin n) :
     (P.deckMulEquivRibbonGraphAut ν φ).edge i = ν (P.isoMulEquivDeck.symm φ • ν.symm i) :=
   P.isoMulEquivRibbonGraphAut_apply_edge ν (P.isoMulEquivDeck.symm φ) i

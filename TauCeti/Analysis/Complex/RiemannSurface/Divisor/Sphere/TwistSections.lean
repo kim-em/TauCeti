@@ -8,18 +8,20 @@ module
 public import TauCeti.Geometry.Manifold.Instances.OnePoint.LineBundle.Sections
 public import TauCeti.Geometry.Manifold.Projectivization.LineBundle.Cohomology
 
+set_option doc.verso true
+
 /-!
 # Divisor-sheaf sections of the native sphere twist
 
-The two frames of the native line `𝒪(k)` on the Riemann sphere agree with those of
-the projectivization twist under `OnePoint.equivProjectivization`, which is analytic in
+The two frames of the native line $`\mathcal{O}(k)` on the Riemann sphere agree with those of
+the projectivization twist under {name}`OnePoint.equivProjectivization`, which is analytic in
 both directions.
 Transporting the actual sections in those frames identifies the native holomorphic
-sections with the divisor-sheaf sections of `k[∞]` via the existing sheaf isomorphism.
+sections with the divisor-sheaf sections of $`k[\infty]` via the existing sheaf isomorphism.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, Springer, 1981, §§16–17.
+* O. Forster, _Lectures on Riemann Surfaces_, Springer, 1981, §§16–17.
 -/
 
 public noncomputable section
@@ -243,7 +245,7 @@ private theorem divisorSectionsEquivProjective_apply {k : ℤ}
     asIso_hom]
 
 /-- The actual global sections of the holomorphic twist are the normalized global sections
-of the divisor sheaf of `k[∞]`. -/
+of the divisor sheaf of $`k[\infty]`. -/
 def holomorphicTwistSectionsEquivDivisorSections (k : ℤ) :
     holomorphicTwistSections k ≃ₗ[ℂ] divisorSections (k • WeilDivisor.ofPoint (∞ : 𝕊)) ⊤ :=
   (sphereSectionsEquivProjective k).trans (divisorSectionsEquivProjective k).symm
@@ -324,7 +326,7 @@ theorem holomorphicTwistSectionsEquivDivisorSections_apply_infty {k : ℤ}
   · simp [hk, holomorphicTwistSectionsEquivDivisorSections_apply_infty_of_pos hk s]
 
 /-- Away from inverted coordinate zero, the inverse reads the affine divisor section
-multiplied by the native transition `w^k`. -/
+multiplied by the native transition $`w^k`. -/
 theorem twistInvCoeff_holomorphicTwistSectionsEquivDivisorSections_symm_of_ne_zero {k : ℤ}
     (f : divisorSections (k • WeilDivisor.ofPoint (∞ : 𝕊)) ⊤) {w : ℂ} (hw : w ≠ 0) :
     twistInvCoeff k ((holomorphicTwistSectionsEquivDivisorSections k).symm f).val w =

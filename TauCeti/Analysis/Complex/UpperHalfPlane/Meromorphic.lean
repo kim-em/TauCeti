@@ -8,15 +8,18 @@ module
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Manifold
 public import TauCeti.Analysis.Complex.RiemannSurface.Meromorphic
 
+set_option doc.verso true
+
 /-!
 # Meromorphic functions on the upper half-plane
 
-A function `f : ℍ → E` is meromorphic at `τ`, as a function on the Riemann surface `ℍ`
-(`TauCeti.RiemannSurface.MeromorphicAt`), exactly when its extension `f ∘ ofComplex` to `ℂ` is
-meromorphic at `τ` in the sense of Mathlib's `MeromorphicAt`, and the two orders at `τ` agree.
-This is the form in which orders of modular functions, stated for `f ∘ ofComplex`, enter the
-theory of Riemann surfaces, in the same way as `UpperHalfPlane.mdifferentiableAt_iff` does for
-holomorphy.
+A function $`f : \mathbb{H} \to E` is meromorphic at $`\tau`, as a function on the Riemann surface
+$`\mathbb{H}` ({name}`TauCeti.RiemannSurface.MeromorphicAt`), exactly when its extension
+{forward_lean (ns := UpperHalfPlane)}`f ∘ ofComplex` to $`\mathbb{C}` is meromorphic at $`\tau` in
+the sense of Mathlib's {name}`MeromorphicAt`, and the two orders at $`\tau` agree. This is the form
+in which orders of modular functions, stated for
+{forward_lean (ns := UpperHalfPlane)}`f ∘ ofComplex`, enter the theory of Riemann surfaces, in the
+same way as {name}`UpperHalfPlane.mdifferentiableAt_iff` does for holomorphy.
 -/
 
 public section
@@ -29,16 +32,16 @@ namespace TauCeti.UpperHalfPlane
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {f : ℍ → E} {τ : ℍ}
 
-/-- A function on the upper half-plane is meromorphic at `τ` exactly when its extension by
-`ofComplex` is meromorphic at `τ`. -/
+/-- A function on the upper half-plane is meromorphic at {lean}`τ` exactly when its extension by
+{name}`ofComplex` is meromorphic at {lean}`τ`. -/
 theorem meromorphicAt_iff_meromorphicAt_comp_ofComplex :
     RiemannSurface.MeromorphicAt f τ ↔ MeromorphicAt (f ∘ ofComplex) τ := by
   rw [RiemannSurface.meromorphicAt_def]
   exact MeromorphicAt.meromorphicAt_congr
     ((comp_chartAt_symm_eventuallyEq f τ).filter_mono nhdsWithin_le_nhds)
 
-/-- The order of a function on the upper half-plane at `τ` is the meromorphic order of its
-extension by `ofComplex` at `τ`. -/
+/-- The order of a function on the upper half-plane at {lean}`τ` is the meromorphic order of its
+extension by {name}`ofComplex` at {lean}`τ`. -/
 theorem meromorphicOrderAt_eq_meromorphicOrderAt_comp_ofComplex :
     RiemannSurface.meromorphicOrderAt f τ = meromorphicOrderAt (f ∘ ofComplex) τ := by
   rw [RiemannSurface.meromorphicOrderAt_def]

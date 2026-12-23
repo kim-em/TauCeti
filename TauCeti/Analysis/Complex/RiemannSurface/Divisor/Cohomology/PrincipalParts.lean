@@ -10,52 +10,65 @@ public import TauCeti.Analysis.Complex.RiemannSurface.Divisor.PrincipalParts
 public import TauCeti.Topology.Sheaves.Cech.Flasque
 public import Mathlib.Topology.Sheaves.LocallySurjective
 import Mathlib.Topology.Sheaves.SheafOfFunctions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The principal-parts sequence of a divisor inclusion
 
-For divisors `D ≤ E` on a Riemann surface, this file constructs the short exact sequence of
+For divisors $`D \le E` on a Riemann surface, this file constructs the short exact sequence of
 sheaves of complex vector spaces
 
-`0 → 𝒪_D → 𝒪_E → 𝒫_{D,E} → 0`,
+$`0 \to \mathcal{O}_D \to \mathcal{O}_E \to \mathcal{P}_{D,E} \to 0`,
 
-whose quotient `𝒫_{D,E}` is the sheaf of principal parts relative to `D` with poles bounded by
-`E`. Its sections over `U` are the families, indexed by the points `x ∈ U`, of germs of order at
-least `-E x` modulo those of order at least `-D x`
-(`TauCeti.RiemannSurface.LocalPrincipalPart.boundedBy`). These fibres vanish off the finite
-support of `E - D`, so `𝒫_{D,E}` is the finite direct sum of the skyscraper sheaves at the points
-of `E - D`; the dependent-function description makes it flasque without a biproduct calculation.
-For `E = D + x` it is the point-twist sequence of
-`TauCeti/Analysis/Complex/RiemannSurface/Divisor/PointTwist.lean`, with the scalar coefficient
-replaced by the class of the coordinate germ. Negative coefficients are allowed, and no
-compactness is needed for the sheaf sequence.
+whose quotient $`\mathcal{P}_{D,E}` is the sheaf of principal parts relative to $`D` with poles
+bounded by $`E`. Its sections over $`U` are the families, indexed by the points $`x \in U`, of germs
+of order at least $`-E(x)` modulo those of order at least $`-D(x)`
+({name}`TauCeti.RiemannSurface.LocalPrincipalPart.boundedBy`). These fibres vanish off the finite
+support of $`E - D`, so $`\mathcal{P}_{D,E}` is the finite direct sum of the skyscraper sheaves at
+the points of $`E - D`; the dependent-function description makes it flasque without a biproduct
+calculation. For $`E = D + x` it is the point-twist sequence of
+{module}`TauCeti.Analysis.Complex.RiemannSurface.Divisor.PointTwist`, with the scalar coefficient
+replaced by the class of the coordinate germ. Negative coefficients are allowed, and no compactness
+is needed for the sheaf sequence.
 
 On a compact Hausdorff Riemann surface, the Čech long exact sequence and the vanishing of the
-first Čech cohomology of the flasque sheaf `𝒫_{D,E}` give the six-term exact sequence
+first Čech cohomology of the flasque sheaf $`\mathcal{P}_{D,E}` give the six-term exact sequence
 
-`0 → H⁰(𝒪_D) → H⁰(𝒪_E) → ∏_x 𝒫_{D,E,x} → H¹(𝒪_D) → H¹(𝒪_E) → 0`.
+$`0 \to H^0(\mathcal{O}_D) \to H^0(\mathcal{O}_E) \to \prod_x \mathcal{P}_{D,E,x} \to H^1(\mathcal{O}_D) \to H^1(\mathcal{O}_E) \to 0`.
 
-Its connecting map `TauCeti.RiemannSurface.principalPartsConnecting` sends a family of principal
-parts bounded by `E` to the obstruction to realizing it by a global section of `𝒪_E`. This is the
-finite-level form of the Mittag-Leffler connecting map `PrincipalParts D → H¹(X, 𝒪_D)` of
-Forster, Theorem 17.3.
+Its connecting map {forward}`TauCeti.RiemannSurface.principalPartsConnecting` sends a family of
+principal parts bounded by $`E` to the obstruction to realizing it by a global section of
+$`\mathcal{O}_E`. This is the finite-level form of the Mittag-Leffler connecting map
+$`\operatorname{PrincipalParts}(D) \to H^1(X, \mathcal{O}_D)` of Forster, Theorem 17.3.
 
 ## Main declarations
 
-* `principalPartsSheaf D E` and its flasqueness `isFlasque_principalPartsSheaf`.
-* `principalPartsMap D E : 𝒪_E ⟶ principalPartsSheaf D E`, taking principal parts.
-* `principalPartsSequence_shortExact`: the short exact sequence of sheaves.
-* `exact_globalSections_principalParts`, `exact_principalParts_connecting`,
-  `exact_principalPartsConnecting_cohomologyMap`: exactness of the six-term sequence.
-* `principalPartsSequenceMap`: the morphism of principal-parts sequences induced by `D ≤ D'` and
-  `E ≤ E'`, and the naturality of the connecting maps `principalPartsConnecting_naturality`.
-* `principalPartsSequenceMeromorphicMul`: the morphism of principal-parts sequences given by
-  multiplication by a meromorphic function `f` with `ord f ≥ D - D'` and `ord f ≥ E - E'`, and the
-  naturality of the connecting maps `principalPartsConnecting_meromorphicMul`.
+* {forward}`TauCeti.RiemannSurface.principalPartsSheaf` $`D` $`E` and its flasqueness
+  {forward (full := TauCeti.RiemannSurface.isFlasque_principalPartsSheaf)}`isFlasque_principalPartsSheaf`.
+* {forward (full := TauCeti.RiemannSurface.principalPartsMap)}`principalPartsMap` $`D` $`E`, the
+  morphism $`\mathcal{O}_E \to \mathcal{P}_{D,E}` into
+  {forward}`TauCeti.RiemannSurface.principalPartsSheaf` $`D` $`E` taking principal parts.
+* {forward (full := TauCeti.RiemannSurface.principalPartsSequence_shortExact)}`principalPartsSequence_shortExact`:
+  the short exact sequence of sheaves.
+* {forward (full := TauCeti.RiemannSurface.exact_globalSections_principalParts)}`exact_globalSections_principalParts`,
+  {forward (full := TauCeti.RiemannSurface.exact_principalParts_connecting)}`exact_principalParts_connecting`,
+  {forward (full := TauCeti.RiemannSurface.exact_principalPartsConnecting_cohomologyMap)}`exact_principalPartsConnecting_cohomologyMap`:
+  exactness of the six-term sequence.
+* {forward (full := TauCeti.RiemannSurface.principalPartsSequenceMap)}`principalPartsSequenceMap`:
+  the morphism of principal-parts sequences induced by $`D \le D'` and $`E \le E'`, and the
+  naturality of the connecting maps
+  {forward (full := TauCeti.RiemannSurface.principalPartsConnecting_naturality)}`principalPartsConnecting_naturality`.
+* {forward (full := TauCeti.RiemannSurface.principalPartsSequenceMeromorphicMul)}`principalPartsSequenceMeromorphicMul`:
+  the morphism of principal-parts sequences given by multiplication by a meromorphic function $`f`
+  with $`\operatorname{ord} f \ge D - D'` and $`\operatorname{ord} f \ge E - E'`, and the naturality
+  of the connecting maps
+  {forward (full := TauCeti.RiemannSurface.principalPartsConnecting_meromorphicMul)}`principalPartsConnecting_meromorphicMul`.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, GTM 81, §§16-17.
+* O. Forster, _Lectures on Riemann Surfaces_, GTM 81, §§16-17.
 -/
 
 public noncomputable section
@@ -78,7 +91,7 @@ open LocalPrincipalPart
 
 variable (D E : WeilDivisor X)
 
-/-- The presheaf of families of principal parts relative to `D` bounded by `E`. -/
+/-- The presheaf of families of principal parts relative to {lean}`D` bounded by {lean}`E`. -/
 private def principalPartsPresheaf : TopCat.Presheaf (ModuleCat.{u} ℂ) (TopCat.of X) where
   obj U := ModuleCat.of ℂ (∀ x : U.unop, boundedBy D E x.val)
   map h := ModuleCat.ofHom
@@ -88,9 +101,10 @@ private def principalPartsPresheaf : TopCat.Presheaf (ModuleCat.{u} ℂ) (TopCat
   map_id _ := rfl
   map_comp _ _ := rfl
 
-/-- The **sheaf of principal parts** relative to `D` with poles bounded by `E`. Its sections over
-`U` are the families of local principal parts `LocalPrincipalPart.boundedBy D E x` at the points
-of `U`, which vanish off the support of `E - D`. -/
+/-- The *sheaf of principal parts* relative to {lean}`D` with poles bounded by {lean}`E`. Its
+sections over $`U` are the families of local principal parts
+{lean}`LocalPrincipalPart.boundedBy D E` $`x` at the points of $`U`, which vanish off the support of
+$`E - D`. -/
 def principalPartsSheaf : TopCat.Sheaf (ModuleCat.{u} ℂ) (TopCat.of X) where
   obj := principalPartsPresheaf D E
   property := by
@@ -99,7 +113,8 @@ def principalPartsSheaf : TopCat.Sheaf (ModuleCat.{u} ℂ) (TopCat.of X) where
     exact TopCat.Presheaf.isSheaf_of_iso (NatIso.ofComponents (fun _ ↦ (Equiv.refl _).toIso)
       fun _ ↦ rfl) (TopCat.Presheaf.toTypes_isSheaf (TopCat.of X) fun x ↦ boundedBy D E x)
 
-/-- Read a section of the principal-parts sheaf over `U` as a family of local principal parts. -/
+/-- Read a section of the principal-parts sheaf over {lean}`U` as a family of local principal parts.
+-/
 def principalPartsSheafSectionsEquiv (U : Opens X) :
     (principalPartsSheaf D E).obj.obj (op U) ≃ₗ[ℂ] ∀ x : U, boundedBy D E x.val :=
   LinearEquiv.refl ℂ _
@@ -122,21 +137,22 @@ instance isFlasque_principalPartsSheaf :
     funext x
     exact dite_eq_left x.property
 
-/-- The principal parts of a section of `𝒪_E` relative to `D`. -/
+/-- The principal parts of a section of $`\mathcal{O}_E` relative to {lean}`D`. -/
 def divisorSections.principalParts (U : Opens X) :
     divisorSections E U →ₗ[ℂ] ∀ x : U, boundedBy D E x.val :=
   LinearMap.pi fun x ↦ (((meromorphicGerms.orderGE (chartAt ℂ x.val x.val) (-D x.val)).mkQ).comp
     (divisorSections.toChartGerm E U x)).codRestrict _ fun f ↦
       mk_mem_boundedBy (divisorSections.toChartGerm_mem_orderGE f x)
 
-/-- The principal part of a section at `x` is the class of its coordinate germ. -/
+/-- The principal part of a section at {lean}`x` is the class of its coordinate germ. -/
 @[simp]
 theorem divisorSections.coe_principalParts_apply (U : Opens X) (f : divisorSections E U)
     (x : U) :
     (divisorSections.principalParts D E U f x : LocalPrincipalPart D x.val) =
       Submodule.Quotient.mk (divisorSections.toChartGerm E U x f) := (rfl)
 
-/-- The morphism `𝒪_E ⟶ 𝒫_{D,E}` taking principal parts relative to `D`. -/
+/-- The morphism $`\mathcal{O}_E \longrightarrow \mathcal{P}_{D,E}` taking principal parts relative
+to {lean}`D`. -/
 def principalPartsMap : divisorSheaf E ⟶ principalPartsSheaf D E where
   hom.app U := ModuleCat.ofHom ((divisorSections.principalParts D E U.unop).comp
     (divisorSheafSectionsEquiv E U.unop).toLinearMap)
@@ -160,7 +176,7 @@ def principalPartsMap : divisorSheaf E ⟶ principalPartsSheaf D E where
     rw [hs, divisorSections.coe_principalParts_apply, divisorSections.coe_principalParts_apply,
       divisorSections.toChartGerm_restrict]
 
-/-- The principal parts of a section of `𝒪_E`, read pointwise. -/
+/-- The principal parts of a section of $`\mathcal{O}_E`, read pointwise. -/
 @[simp]
 theorem principalPartsMap_app_apply (U : Opens X) (f : (divisorSheaf E).obj.obj (op U)) (x : U) :
     (principalPartsSheafSectionsEquiv D E U ((principalPartsMap D E).hom.app (op U) f) x :
@@ -170,7 +186,8 @@ theorem principalPartsMap_app_apply (U : Opens X) (f : (divisorSheaf E).obj.obj 
 
 variable {D E}
 
-/-- The inclusion `𝒪_D ⟶ 𝒪_E` followed by taking principal parts relative to `D` is zero. -/
+/-- The inclusion $`\mathcal{O}_D \longrightarrow \mathcal{O}_E` followed by taking principal parts
+relative to {lean}`D` is zero. -/
 @[reassoc (attr := simp)]
 theorem divisorSheafMapOfLE_comp_principalPartsMap (h : D ≤ E) :
     divisorSheafMapOfLE h ≫ principalPartsMap D E = 0 := by
@@ -189,8 +206,8 @@ theorem divisorSheafMapOfLE_comp_principalPartsMap (h : D ≤ E) :
   rw [divisorSections.toChartGerm_mapOfLE, Submodule.Quotient.mk_eq_zero]
   exact divisorSections.toChartGerm_mem_orderGE _ x
 
-/-- A section of `𝒪_E` whose principal parts relative to `D` vanish satisfies the order bound of
-`𝒪_D` at every point. -/
+/-- A section of $`\mathcal{O}_E` whose principal parts relative to {lean}`D` vanish satisfies the
+order bound of $`\mathcal{O}_D` at every point. -/
 private theorem neg_le_order_of_principalPartsMap_eq_zero {U : Opens X}
     (f : (divisorSheaf E).obj.obj (op U)) (hf : (principalPartsMap D E).hom.app (op U) f = 0)
     (y : U) :
@@ -206,7 +223,9 @@ section LocalLifting
 
 variable [IsManifold 𝓘(ℂ) 1 X]
 
-/-- The **principal-parts sequence** `𝒪_D ⟶ 𝒪_E ⟶ 𝒫_{D,E}` of a divisor inclusion `D ≤ E`. -/
+/-- The *principal-parts sequence*
+$`\mathcal{O}_D \longrightarrow \mathcal{O}_E \longrightarrow \mathcal{P}_{D,E}` of a divisor
+inclusion $`D \le E`. -/
 @[expose] def principalPartsSequence (h : D ≤ E) :
     ShortComplex (TopCat.Sheaf (ModuleCat.{u} ℂ) (TopCat.of X)) :=
   ShortComplex.mk (divisorSheafMapOfLE h) (principalPartsMap D E)
@@ -223,13 +242,13 @@ theorem principalPartsSequence_g (h : D ≤ E) :
     (principalPartsSequence h).g = principalPartsMap D E := (rfl)
 
 omit [IsManifold 𝓘(ℂ) 1 X] in
-/-- The first object of the principal-parts sequence is the divisor sheaf of `D`. -/
+/-- The first object of the principal-parts sequence is the divisor sheaf of {lean}`D`. -/
 @[simp]
 theorem principalPartsSequence_X₁ (h : D ≤ E) :
     (principalPartsSequence h).X₁ = divisorSheaf D := (rfl)
 
 omit [IsManifold 𝓘(ℂ) 1 X] in
-/-- The middle object of the principal-parts sequence is the divisor sheaf of `E`. -/
+/-- The middle object of the principal-parts sequence is the divisor sheaf of {lean}`E`. -/
 @[simp]
 theorem principalPartsSequence_X₂ (h : D ≤ E) :
     (principalPartsSequence h).X₂ = divisorSheaf E := (rfl)
@@ -240,14 +259,14 @@ omit [IsManifold 𝓘(ℂ) 1 X] in
 theorem principalPartsSequence_X₃ (h : D ≤ E) :
     (principalPartsSequence h).X₃ = principalPartsSheaf D E := (rfl)
 
-/-- **Exactness in the middle of the principal-parts sequence**: a section of `𝒪_E` with zero
-principal parts relative to `D` comes locally from `𝒪_D`. -/
+/-- *Exactness in the middle of the principal-parts sequence*: a section of $`\mathcal{O}_E` with
+zero principal parts relative to {lean}`D` comes locally from $`\mathcal{O}_D`. -/
 theorem principalPartsSequence_exact (h : D ≤ E) : (principalPartsSequence h).Exact :=
   exact_divisorSheafMapOfLE_of_neg_le_order h _ _ neg_le_order_of_principalPartsMap_eq_zero
 
-/-- Principal parts bounded by `E` are prescribed locally by sections of `𝒪_E`: near a point
-`y` a coordinate representative realizes the principal part at `y`, and the other points of the
-finite support of `E - D` are removed. -/
+/-- Principal parts bounded by {lean}`E` are prescribed locally by sections of $`\mathcal{O}_E`:
+near a point $`y` a coordinate representative realizes the principal part at $`y`, and the other
+points of the finite support of $`E - D` are removed. -/
 theorem principalPartsMap_isLocallySurjective :
     TopCat.Presheaf.IsLocallySurjective (principalPartsMap D E).hom := by
   classical
@@ -305,8 +324,9 @@ instance principalPartsMap_epi : Epi (principalPartsMap D E) := by
     principalPartsMap_isLocallySurjective
   infer_instance
 
-/-- **The principal-parts short exact sequence** `0 → 𝒪_D → 𝒪_E → 𝒫_{D,E} → 0` of a divisor
-inclusion `D ≤ E` on a Riemann surface. -/
+/-- *The principal-parts short exact sequence*
+$`0 \to \mathcal{O}_D \to \mathcal{O}_E \to \mathcal{P}_{D,E} \to 0` of a divisor inclusion
+$`D \le E` on a Riemann surface. -/
 theorem principalPartsSequence_shortExact (h : D ≤ E) :
     (principalPartsSequence h).ShortExact := by
   have : Mono (principalPartsSequence h).f := inferInstanceAs (Mono (divisorSheafMapOfLE h))
@@ -314,8 +334,8 @@ theorem principalPartsSequence_shortExact (h : D ≤ E) :
   exact { exact := principalPartsSequence_exact h }
 
 variable (D E) in
-/-- Families of principal parts over the whole space, indexed by the open set `⊤` or by the
-points of `X`. -/
+/-- Families of principal parts over the whole space, indexed by the open set {lean}`(⊤ : Opens X)`
+or by the points of {lean}`X`. -/
 def principalPartsTopEquiv :
     (∀ x : (⊤ : Opens X), boundedBy D E x.val) ≃ₗ[ℂ] ∀ x : X, boundedBy D E x where
   toFun s x := s ⟨x, trivial⟩
@@ -336,7 +356,7 @@ theorem principalPartsTopEquiv_symm_apply (μ : ∀ x : X, boundedBy D E x) (x :
     (principalPartsTopEquiv D E).symm μ x = μ x.val := (rfl)
 
 variable (D E) in
-/-- The principal parts relative to `D` of a global section of `𝒪_E`. -/
+/-- The principal parts relative to {lean}`D` of a global section of $`\mathcal{O}_E`. -/
 def globalPrincipalParts : (divisorSheaf E).obj.obj (op ⊤) →ₗ[ℂ] ∀ x : X, boundedBy D E x :=
   ((principalPartsSheafSectionsEquiv D E ⊤).trans (principalPartsTopEquiv D E)).toLinearMap ∘ₗ
     ((principalPartsMap D E).hom.app (op ⊤)).hom
@@ -348,8 +368,8 @@ theorem coe_globalPrincipalParts_apply (f : (divisorSheaf E).obj.obj (op ⊤)) (
       Submodule.Quotient.mk (divisorSections.toChartGerm E ⊤ ⟨x, trivial⟩
         (divisorSheafSectionsEquiv E ⊤ f)) := (rfl)
 
-/-- A global section of `𝒪_E` comes from `𝒪_D` exactly when its principal parts relative to
-`D` vanish. -/
+/-- A global section of $`\mathcal{O}_E` comes from $`\mathcal{O}_D` exactly when its principal
+parts relative to {lean}`D` vanish. -/
 theorem exact_globalSections_principalParts (h : D ≤ E) :
     Function.Exact ((divisorSheafMapOfLE h).hom.app (op ⊤)) (globalPrincipalParts D E) := by
   have hS := principalPartsSequence_shortExact h
@@ -369,15 +389,16 @@ section Functoriality
 
 variable {D' E' : WeilDivisor X}
 
-/-- The map of sections over `U` underlying `principalPartsSheafMap`. -/
+/-- The map of sections over {lean}`U` underlying {forward}`principalPartsSheafMap`. -/
 private def principalPartsSheafMapApp (hD : D ≤ D') (hE : E ≤ E') (U : Opens X) :
     (principalPartsSheaf D E).obj.obj (op U) →ₗ[ℂ] (principalPartsSheaf D' E').obj.obj (op U) :=
   (principalPartsSheafSectionsEquiv D' E' U).symm.toLinearMap ∘ₗ
     LinearMap.piMap (fun x : U ↦ boundedByMapOfLE hD (hE x.val)) ∘ₗ
       (principalPartsSheafSectionsEquiv D E U).toLinearMap
 
-/-- The morphism of principal-parts sheaves `𝒫_{D,E} ⟶ 𝒫_{D',E'}` for `D ≤ D'` and `E ≤ E'`,
-projecting each local principal part from `D` to `D'`. -/
+/-- The morphism of principal-parts sheaves $`\mathcal{P}_{D,E} \longrightarrow \mathcal{P}_{D',E'}`
+for $`D \le D'` and $`E \le E'`, projecting each local principal part from {lean}`D` to {lean}`D'`.
+-/
 def principalPartsSheafMap (hD : D ≤ D') (hE : E ≤ E') :
     principalPartsSheaf D E ⟶ principalPartsSheaf D' E' where
   hom.app U := ModuleCat.ofHom (principalPartsSheafMapApp hD hE U.unop)
@@ -393,8 +414,8 @@ theorem principalPartsSheafMap_app_apply (hD : D ≤ D') (hE : E ≤ E') (U : Op
       LocalPrincipalPart.mapOfLE hD x.val (principalPartsSheafSectionsEquiv D E U s x) :=
   coe_boundedByMapOfLE_apply hD (hE x.val) (principalPartsSheafSectionsEquiv D E U s x)
 
-/-- The principal parts of a section of `𝒪_E`, projected to `D'`, are the principal parts of its
-image in `𝒪_{E'}`. -/
+/-- The principal parts of a section of $`\mathcal{O}_E`, projected to {lean}`D'`, are the principal
+parts of its image in $`\mathcal{O}_{E'}`. -/
 @[reassoc]
 theorem principalPartsMap_comp_principalPartsSheafMap (hD : D ≤ D') (hE : E ≤ E') :
     principalPartsMap D E ≫ principalPartsSheafMap hD hE =
@@ -407,8 +428,8 @@ theorem principalPartsMap_comp_principalPartsSheafMap (hD : D ≤ D') (hE : E �
   exact (principalPartsSheafMap_app_apply hD hE U _ x).trans <| (mapOfLE_mk hD x.val _).trans <|
     congrArg Submodule.Quotient.mk (divisorSections.toChartGerm_mapOfLE hE f x).symm
 
-/-- The **morphism of principal-parts sequences** induced by `D ≤ D'` and `E ≤ E'`: the divisor
-inclusions on `𝒪_D` and `𝒪_E`, and the projection of principal parts. -/
+/-- The *morphism of principal-parts sequences* induced by $`D \le D'` and $`E \le E'`: the divisor
+inclusions on $`\mathcal{O}_D` and $`\mathcal{O}_E`, and the projection of principal parts. -/
 def principalPartsSequenceMap (hDE : D ≤ E) (hDE' : D' ≤ E') (hD : D ≤ D') (hE : E ≤ E') :
     principalPartsSequence hDE ⟶ principalPartsSequence hDE' where
   τ₁ := divisorSheafMapOfLE hD
@@ -436,7 +457,7 @@ section MeromorphicMul
 variable [IsManifold 𝓘(ℂ) 1 X] [ConnectedSpace X] {D' E' : WeilDivisor X}
   {f : MeromorphicFunction X}
 
-/-- The map of sections over `U` underlying `principalPartsSheafMeromorphicMul`. -/
+/-- The map of sections over {lean}`U` underlying {forward}`principalPartsSheafMeromorphicMul`. -/
 private def principalPartsSheafMeromorphicMulApp (f : MeromorphicFunction X)
     (hD : ∀ x, ((D x - D' x : ℤ) : WithTop ℤ) ≤ MeromorphicFunction.order x f)
     (hE : ∀ x, ((E x - E' x : ℤ) : WithTop ℤ) ≤ MeromorphicFunction.order x f) (U : Opens X) :
@@ -445,8 +466,9 @@ private def principalPartsSheafMeromorphicMulApp (f : MeromorphicFunction X)
     LinearMap.piMap (fun x : U ↦ boundedByMeromorphicMul f (hD x.val) (hE x.val)) ∘ₗ
       (principalPartsSheafSectionsEquiv D E U).toLinearMap
 
-/-- The morphism of principal-parts sheaves `𝒫_{D,E} ⟶ 𝒫_{D',E'}` given by multiplying each local
-principal part by a meromorphic function `f` with `ord f ≥ D - D'` and `ord f ≥ E - E'`. -/
+/-- The morphism of principal-parts sheaves $`\mathcal{P}_{D,E} \longrightarrow \mathcal{P}_{D',E'}`
+given by multiplying each local principal part by a meromorphic function {lean}`f` with
+$`\operatorname{ord} f \ge D - D'` and $`\operatorname{ord} f \ge E - E'`. -/
 def principalPartsSheafMeromorphicMul (f : MeromorphicFunction X)
     (hD : ∀ x, ((D x - D' x : ℤ) : WithTop ℤ) ≤ MeromorphicFunction.order x f)
     (hE : ∀ x, ((E x - E' x : ℤ) : WithTop ℤ) ≤ MeromorphicFunction.order x f) :
@@ -469,7 +491,7 @@ theorem principalPartsSheafMeromorphicMul_app_apply
   coe_boundedByMeromorphicMul_apply (hD x.val) (hE x.val)
     (principalPartsSheafSectionsEquiv D E U s x)
 
-/-- Taking principal parts commutes with multiplication by `f`. -/
+/-- Taking principal parts commutes with multiplication by {lean}`f`. -/
 @[reassoc]
 theorem principalPartsMap_comp_principalPartsSheafMeromorphicMul
     (hD : ∀ x, ((D x - D' x : ℤ) : WithTop ℤ) ≤ MeromorphicFunction.order x f)
@@ -485,9 +507,9 @@ theorem principalPartsMap_comp_principalPartsSheafMeromorphicMul
     (meromorphicMul_mk f x.val (hD x.val) _).trans <| congrArg Submodule.Quotient.mk
       (divisorSections.toChartGerm_divisorSheafMeromorphicMul f hE s x).symm
 
-/-- The **morphism of principal-parts sequences** given by multiplication by a meromorphic
-function `f` with `ord f ≥ D - D'` and `ord f ≥ E - E'`, on `𝒪_D`, on `𝒪_E` and on principal
-parts. -/
+/-- The *morphism of principal-parts sequences* given by multiplication by a meromorphic function
+{lean}`f` with $`\operatorname{ord} f \ge D - D'` and $`\operatorname{ord} f \ge E - E'`, on
+$`\mathcal{O}_D`, on $`\mathcal{O}_E` and on principal parts. -/
 def principalPartsSequenceMeromorphicMul (hDE : D ≤ E) (hDE' : D' ≤ E')
     (f : MeromorphicFunction X)
     (hD : ∀ x, ((D x - D' x : ℤ) : WithTop ℤ) ≤ MeromorphicFunction.order x f)
@@ -532,8 +554,8 @@ variable {X : Type} [TopologicalSpace X] [ChartedSpace ℂ X] {D E : WeilDivisor
 open LocalPrincipalPart
 
 variable (D E) in
-/-- Families of principal parts bounded by `E` identify with the degree-zero Čech cohomology of
-the principal-parts sheaf. -/
+/-- Families of principal parts bounded by {lean}`E` identify with the degree-zero Čech cohomology
+of the principal-parts sheaf. -/
 def principalPartsCechIso : ModuleCat.of ℂ (∀ x : X, boundedBy D E x) ≅
     (cechCohomology (TopCat.of X) (ModuleCat.{0} ℂ) 0).obj (principalPartsSheaf D E).obj :=
   (principalPartsTopEquiv D E).symm.toModuleIso ≪≫
@@ -593,9 +615,9 @@ private theorem globalPrincipalParts_augmentation :
 
 variable [CompactSpace X] [T2Space X]
 
-/-- The **connecting map of the principal-parts sequence**: a family of principal parts relative
-to `D` with poles bounded by `E` is sent to its obstruction in `H¹(X, 𝒪_D)` to being the family of
-principal parts of a global section of `𝒪_E`. -/
+/-- The *connecting map of the principal-parts sequence*: a family of principal parts relative to
+{lean}`D` with poles bounded by {lean}`E` is sent to its obstruction in $`H^1(X, \mathcal{O}_D)` to
+being the family of principal parts of a global section of $`\mathcal{O}_E`. -/
 def principalPartsConnecting (h : D ≤ E) :
     (∀ x : X, boundedBy D E x) →ₗ[ℂ] divisorCechCohomology D 1 :=
   ((principalPartsCechIso D E).hom ≫
@@ -607,8 +629,8 @@ theorem principalPartsConnecting_def (h : D ≤ E) :
     principalPartsConnecting h = ((principalPartsCechIso D E).hom ≫
       (principalPartsSequence_shortExact h).cechCohomologyδ 0).hom := (rfl)
 
-/-- A family of principal parts bounded by `E` is the family of principal parts of a global
-section of `𝒪_E` if and only if its connecting obstruction vanishes. -/
+/-- A family of principal parts bounded by {lean}`E` is the family of principal parts of a global
+section of $`\mathcal{O}_E` if and only if its connecting obstruction vanishes. -/
 theorem exact_principalParts_connecting (h : D ≤ E) :
     Function.Exact (globalPrincipalParts D E) (principalPartsConnecting h) := by
   have he := (ShortComplex.ShortExact.moduleCat_exact_iff_function_exact _).mp
@@ -620,8 +642,8 @@ theorem exact_principalParts_connecting (h : D ≤ E) :
     (congrArg ModuleCat.Hom.hom globalPrincipalParts_augmentation).symm
     (by rfl)).mp he
 
-/-- The kernel of `H¹(𝒪_D) → H¹(𝒪_E)` consists exactly of the connecting obstructions of
-principal parts bounded by `E`. -/
+/-- The kernel of $`H^1(\mathcal{O}_D) \to H^1(\mathcal{O}_E)` consists exactly of the connecting
+obstructions of principal parts bounded by {lean}`E`. -/
 theorem exact_principalPartsConnecting_cohomologyMap (h : D ≤ E) :
     Function.Exact (principalPartsConnecting h) (divisorCechCohomologyMapOfLE h 1) := by
   have he := (ShortComplex.ShortExact.moduleCat_exact_iff_function_exact _).mp
@@ -648,7 +670,7 @@ private theorem principalPartsConnecting_naturality_of_hom (hDE : D ≤ E) (hDE'
   exact (congrArg ((principalPartsSequence_shortExact hDE').cechCohomologyδ 0).hom
     (principalPartsCechIso_naturality φ.τ₃ g hφ c).symm).trans h.symm
 
-/-- **Naturality of the principal-parts connecting maps** in `D ≤ D'` and `E ≤ E'`. -/
+/-- *Naturality of the principal-parts connecting maps* in $`D \le D'` and $`E \le E'`. -/
 theorem principalPartsConnecting_naturality (hDE : D ≤ E) (hDE' : D' ≤ E') (hD : D ≤ D')
     (hE : E ≤ E') (c : ∀ x : X, boundedBy D E x) :
     principalPartsConnecting hDE' (PrincipalParts.boundedFamilyMap hD hE c) =
@@ -668,8 +690,9 @@ theorem principalPartsConnecting_boundedFamilyMap_refl (hDE : D ≤ E) (hEE' : E
   rw [principalPartsConnecting_naturality hDE (hDE.trans hEE') le_rfl hEE',
     divisorCechCohomologyMapOfLE_refl, LinearMap.id_apply]
 
-/-- **Naturality of the principal-parts connecting maps under multiplication** by a meromorphic
-function `f` with `ord f ≥ D - D'` and `ord f ≥ E - E'`. -/
+/-- *Naturality of the principal-parts connecting maps under multiplication* by a meromorphic
+function {lean}`f` with $`\operatorname{ord} f \ge D - D'` and $`\operatorname{ord} f \ge E - E'`.
+-/
 theorem principalPartsConnecting_meromorphicMul [ConnectedSpace X] (hDE : D ≤ E) (hDE' : D' ≤ E')
     {f : MeromorphicFunction X}
     (hD : ∀ x, ((D x - D' x : ℤ) : WithTop ℤ) ≤ MeromorphicFunction.order x f)
@@ -687,8 +710,9 @@ theorem principalPartsConnecting_meromorphicMul [ConnectedSpace X] (hDE : D ≤ 
           (fun y ↦ principalPartsSheafSectionsEquiv D E ⊤ s ⟨y, trivial⟩) x).symm) c
 
 omit [IsManifold 𝓘(ℂ) 1 X] [T2Space X] in
-/-- The principal-parts sheaf has no first Čech cohomology, so the sequence ends with the
-surjection `H¹(𝒪_D) → H¹(𝒪_E)` (`divisorCechCohomologyMapOfLE_one_surjective`). -/
+/-- The principal-parts sheaf has no first Čech cohomology, so the sequence ends with the surjection
+$`H^1(\mathcal{O}_D) \to H^1(\mathcal{O}_E)` ({name}`divisorCechCohomologyMapOfLE_one_surjective`).
+-/
 theorem isZero_cechCohomology_one_principalPartsSheaf :
     IsZero ((cechCohomology (TopCat.of X) (ModuleCat.{0} ℂ) 1).obj
       (principalPartsSheaf D E).obj) :=

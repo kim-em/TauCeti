@@ -12,35 +12,42 @@ import Mathlib.Analysis.Normed.Ring.InfiniteSum
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.Analysis.Analytic.OfScalars
 import TauCeti.Analysis.SpecialFunctions.Beta.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minors and the Borel convolution
 
-The *minor* of a formal power series `∑ aₙ xⁿ` is the series `∑ a_{n+1} ξⁿ / n!`: its formal
-Borel transform of level one, `xⁿ⁺¹ ↦ ξⁿ / n!`, with the constant term `a₀` left out. The
-*convolution* of two functions of `ξ` along the segment from `0` to `ξ` is
-`(ϕ ∗ ψ)(ξ) = ∫₀^ξ ϕ(η) ψ(ξ - η) dη`, written here as the integral over `t ∈ [0, 1]` of
-`ξ ϕ(t ξ) ψ((1 - t) ξ)`.
+The _minor_ of a formal power series $`\sum a_n x^n` is the series $`\sum a_{n+1} \xi^n / n!`: its
+formal Borel transform of level one, $`x^{n+1} \mapsto \xi^n / n!`, with the constant term $`a_0`
+left out. The _convolution_ of two functions of $`\xi` along the segment from $`0` to $`\xi` is
+$`(\phi * \psi)(\xi) = \int_0^\xi \phi(\eta) \psi(\xi - \eta) \, d\eta`, written here as the
+integral over $`t \in [0, 1]` of $`\xi \phi(t \xi) \psi((1 - t) \xi)`.
 
 The Borel transform turns products into convolutions. For power series this is the coefficient
-identity `∫₀¹ tᵖ (1 - t)^q dt = p! q! / (p + q + 1)!`: if `∑ αₙ ξⁿ` and `∑ βₙ ξⁿ` converge to
-`ϕ` and `ψ` on a disc, then `ϕ ∗ ψ` is the sum there of the series with coefficient
-`∑_{p + q = n} α_p β_q p! q! / (n + 1)!` at `ξⁿ⁺¹`. Consequently, if the minors of `a` and `b`
-converge to `ϕ` and `ψ` on a disc, the minor of the Cauchy product of `a` and `b` converges
-there to `a₀ ψ + b₀ ϕ + ϕ ∗ ψ`.
+identity $`\int_0^1 t^p (1 - t)^q \, dt = p! q! / (p + q + 1)!`: if $`\sum \alpha_n \xi^n` and
+$`\sum \beta_n \xi^n` converge to $`\phi` and $`\psi` on a disc, then $`\phi * \psi` is the sum
+there of the series with coefficient $`\sum_{p + q = n} \alpha_p \beta_q p! q! / (n + 1)!` at
+$`\xi^{n+1}`. Consequently, if the minors of $`a` and $`b` converge to $`\phi` and $`\psi` on a
+disc, the minor of the Cauchy product of $`a` and $`b` converges there to
+$`a_0 \psi + b_0 \phi + \phi * \psi`.
 
 ## Main definitions
 
-* `TauCeti.minor a`: the coefficients `a (n + 1) / n!` of the minor of `∑ aₙ xⁿ`.
-* `TauCeti.borelConv ϕ ψ`: the convolution `ξ ↦ ∫ t in 0..1, ξ * (ϕ (t * ξ) * ψ ((1 - t) * ξ))`.
+* {forward_lean}`TauCeti.minor a`: the coefficients $`a(n + 1) / n!` of the minor of
+  $`\sum a_n x^n`.
+* {forward_lean}`TauCeti.borelConv ϕ ψ`: the convolution
+  $`\xi \mapsto \int_0^1 \xi \phi(t \xi) \psi((1 - t) \xi) \, dt`.
 
 ## Main results
 
-* `TauCeti.hasSum_borelConv`, `TauCeti.hasSum_borelConv_antidiagonal`: the convolution of the
-  sums of two power series on a disc, as the sum of a double series and as a power series.
-* `TauCeti.hasSum_minor_mul`: the minor of a Cauchy product converges to
-  `a 0 * ψ ξ + b 0 * ϕ ξ + borelConv ϕ ψ ξ`.
-* `TauCeti.borelConv_comm`: the convolution is commutative.
+* {forward}`TauCeti.hasSum_borelConv`, {forward}`TauCeti.hasSum_borelConv_antidiagonal`: the
+  convolution of the sums of two power series on a disc, as the sum of a double series and as a
+  power series.
+* {forward}`TauCeti.hasSum_minor_mul`: the minor of a Cauchy product converges to
+  $`a(0) \cdot \psi(\xi) + b(0) \cdot \phi(\xi) + \operatorname{borelConv}(\phi, \psi, \xi)`.
+* {forward}`TauCeti.borelConv_comm`: the convolution is commutative.
 
 ## References
 
@@ -61,8 +68,8 @@ namespace TauCeti
 
 /-! ### Minors -/
 
-/-- The minor of the formal power series `∑ aₙ xⁿ`: the coefficient sequence `a (n + 1) / n!` of
-its formal Borel transform `xⁿ⁺¹ ↦ ξⁿ / n!`, without the constant term. -/
+/-- The minor of the formal power series $`\sum a_n x^n`: the coefficient sequence $`a(n + 1) / n!`
+of its formal Borel transform $`x^{n+1} \mapsto \xi^n / n!`, without the constant term. -/
 noncomputable def minor (a : ℕ → ℂ) (n : ℕ) : ℂ :=
   a (n + 1) / n !
 
@@ -77,8 +84,9 @@ private theorem minor_cauchyProduct_zero (a b : ℕ → ℂ) :
       a 0 * minor b 0 + b 0 * minor a 0 := by
   simp [sum_range_succ, mul_comm]
 
-/-- The minor of the Cauchy product of `a` and `b` at a positive index: the two terms with the
-constant coefficients `a 0` and `b 0`, and the convolution of the minors of `a` and `b`. -/
+/-- The minor of the Cauchy product of {lean}`a` and {lean}`b` at a positive index: the two terms
+with the constant coefficients {lean}`a 0` and {lean}`b 0`, and the convolution of the minors of
+{lean}`a` and {lean}`b`. -/
 private theorem minor_cauchyProduct_succ (a b : ℕ → ℂ) (n : ℕ) :
     minor (fun m ↦ ∑ i ∈ range (m + 1), a i * b (m - i)) (n + 1) =
       a 0 * minor b (n + 1) + b 0 * minor a (n + 1) +
@@ -99,8 +107,9 @@ private theorem minor_cauchyProduct_succ (a b : ℕ → ℂ) (n : ℕ) :
 
 /-! ### The convolution -/
 
-/-- The convolution `(ϕ ∗ ψ)(ξ) = ∫₀^ξ ϕ(η) ψ(ξ - η) dη` along the segment from `0` to `ξ`,
-parametrised by `η = t ξ` with `t ∈ [0, 1]`. It is `0` where the integrand is not integrable. -/
+/-- The convolution $`(\phi * \psi)(\xi) = \int_0^\xi \phi(\eta) \psi(\xi - \eta) \, d\eta` along
+the segment from $`0` to {lean}`ξ`, parametrised by $`\eta = t \xi` with $`t \in [0, 1]`. It is $`0`
+where the integrand is not integrable. -/
 noncomputable def borelConv (ϕ ψ : ℂ → ℂ) (ξ : ℂ) : ℂ :=
   ∫ t in (0 : ℝ)..1, ξ * (ϕ (t * ξ) * ψ ((1 - t) * ξ))
 
@@ -127,9 +136,10 @@ private theorem integral_mul_pow_mul_pow (c d ξ : ℂ) (p q : ℕ) :
   rw [← integral_pow_mul_one_sub_pow, ← intervalIntegral.integral_const_mul]
   exact intervalIntegral.integral_congr fun t _ ↦ by simp only [mul_pow]; ring
 
-/-- **The convolution of two power series, as a double series.** If `∑ αₙ ξⁿ` and `∑ βₙ ξⁿ`
-converge to `ϕ` and `ψ` on the disc of radius `R`, then on that disc the convolution of `ϕ` and
-`ψ` is the sum over `(p, q)` of `α_p β_q ξ^(p + q + 1) p! q! / (p + q + 1)!`. -/
+/-- *The convolution of two power series, as a double series.* If $`\sum \alpha_n \xi^n` and
+$`\sum \beta_n \xi^n` converge to {lean}`ϕ` and {lean}`ψ` on the disc of radius {lean}`R`, then on
+that disc the convolution of {lean}`ϕ` and {lean}`ψ` is the sum over $`(p, q)` of
+$`\alpha_p \beta_q \xi^{p + q + 1} p! q! / (p + q + 1)!`. -/
 theorem hasSum_borelConv {α β : ℕ → ℂ} {ϕ ψ : ℂ → ℂ} {R : ℝ}
     (hϕ : ∀ ξ ∈ Metric.ball (0 : ℂ) R, HasSum (fun n ↦ α n * ξ ^ n) (ϕ ξ))
     (hψ : ∀ ξ ∈ Metric.ball (0 : ℂ) R, HasSum (fun n ↦ β n * ξ ^ n) (ψ ξ)) {ξ : ℂ}
@@ -173,10 +183,10 @@ theorem hasSum_borelConv {α β : ℕ → ℂ} {ϕ ψ : ℂ → ℂ} {R : ℝ}
     have hs := summable_mul_of_summable_norm (hϕ _ h₁.1).summable.norm (hψ _ h₂.1).summable.norm
     exact ((hϕ _ h₁.1).mul (hψ _ h₂.1) hs).mul_left ξ
 
-/-- **The convolution of two power series, as a power series.** If `∑ αₙ ξⁿ` and `∑ βₙ ξⁿ`
-converge to `ϕ` and `ψ` on the disc of radius `R`, then on that disc the convolution of `ϕ` and
-`ψ` is the sum of the power series with coefficient `∑_{p + q = n} α_p β_q p! q! / (n + 1)!` at
-`ξ ^ (n + 1)`. -/
+/-- *The convolution of two power series, as a power series.* If $`\sum \alpha_n \xi^n` and
+$`\sum \beta_n \xi^n` converge to {lean}`ϕ` and {lean}`ψ` on the disc of radius {lean}`R`, then on
+that disc the convolution of {lean}`ϕ` and {lean}`ψ` is the sum of the power series with coefficient
+$`\sum_{p + q = n} \alpha_p \beta_q p! q! / (n + 1)!` at $`\xi^{n + 1}`. -/
 theorem hasSum_borelConv_antidiagonal {α β : ℕ → ℂ} {ϕ ψ : ℂ → ℂ} {R : ℝ}
     (hϕ : ∀ ξ ∈ Metric.ball (0 : ℂ) R, HasSum (fun n ↦ α n * ξ ^ n) (ϕ ξ))
     (hψ : ∀ ξ ∈ Metric.ball (0 : ℂ) R, HasSum (fun n ↦ β n * ξ ^ n) (ψ ξ)) {ξ : ℂ}
@@ -196,10 +206,10 @@ theorem hasSum_borelConv_antidiagonal {α β : ℕ → ℂ} {ϕ ψ : ℂ → ℂ
   rw [mem_antidiagonal.1 hpq]
   ring
 
-/-- **The minor of a product.** If the minors of `a` and `b` converge to `ϕ` and `ψ` on the disc
-of radius `R`, then the minor of the Cauchy product of `a` and `b` converges on that disc to
-`a 0 * ψ ξ + b 0 * ϕ ξ + borelConv ϕ ψ ξ`: the convolution of the minors, and the two terms
-with the constant coefficients. -/
+/-- *The minor of a product.* If the minors of {lean}`a` and {lean}`b` converge to {lean}`ϕ` and
+{lean}`ψ` on the disc of radius {lean}`R`, then the minor of the Cauchy product of {lean}`a` and
+{lean}`b` converges on that disc to {lean}`a 0 * ψ ξ + b 0 * ϕ ξ + borelConv ϕ ψ ξ`: the convolution
+of the minors, and the two terms with the constant coefficients. -/
 theorem hasSum_minor_mul {a b : ℕ → ℂ} {ϕ ψ : ℂ → ℂ} {R : ℝ}
     (hϕ : ∀ ξ ∈ Metric.ball (0 : ℂ) R, HasSum (fun n ↦ minor a n * ξ ^ n) (ϕ ξ))
     (hψ : ∀ ξ ∈ Metric.ball (0 : ℂ) R, HasSum (fun n ↦ minor b n * ξ ^ n) (ψ ξ)) :

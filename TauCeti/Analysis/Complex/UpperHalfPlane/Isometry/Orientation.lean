@@ -11,46 +11,55 @@ import Mathlib.FieldTheory.IsRealClosed.Real
 import TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Manifold
 import TauCeti.LinearAlgebra.Complex.Determinant
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.ProjGenLinGroup.SignDet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The orientation-preserving isometries of the upper half-plane are `PSL(2, ℝ)`
+# The orientation-preserving isometries of the upper half-plane are
+$`\operatorname{PSL}(2, \mathbb{R})`
 
-Every isometry of the upper half-plane `ℍ` for the hyperbolic distance is the action of exactly
-one element of `PGL(2, ℝ)` (`Isometry.existsUnique_pgl_smul_eq`). This file identifies, among
-them, the orientation-preserving and the holomorphic ones with the image of `PSL(2, ℝ)` under
-Mathlib's injective `Matrix.ProjectiveSpecialLinearGroup.toPGL`, which is the set of classes of
-positive determinant (`Matrix.ProjGenLinGroup.ker_signDet`). The classes of negative determinant
-act by orientation-reversing maps, through complex conjugation.
+Every isometry of the upper half-plane $`\mathbb{H}` for the hyperbolic distance is the action of
+exactly one element of $`\operatorname{PGL}(2, \mathbb{R})`
+({name}`Isometry.existsUnique_pgl_smul_eq`). This file identifies, among them, the
+orientation-preserving and the holomorphic ones with the image of
+$`\operatorname{PSL}(2, \mathbb{R})` under Mathlib's injective
+{name}`Matrix.ProjectiveSpecialLinearGroup.toPGL`, which is the set of classes of positive
+determinant ({name}`Matrix.ProjGenLinGroup.ker_signDet`). The classes of negative determinant act by
+orientation-reversing maps, through complex conjugation.
 
-Orientation is read from the real Jacobian: the map `w ↦ c • ofComplex w` of `ℂ`, which agrees
-with the action of `c` on the open upper half-plane, has a real derivative at each `τ ∈ ℍ`, and
-the sign of its determinant is the sign of the determinant of `c`
-(`TauCeti.UpperHalfPlane.sign_det_fderiv_pgl_smul`), by Mathlib's formula
-`UpperHalfPlane.det_smulFDeriv`. A map that is complex differentiable at `τ` has a complex-linear
-derivative there, whose real determinant is `|f'(τ)|² ≥ 0`, so an element of negative
-determinant is holomorphic at no point of `ℍ`. Conversely `PSL(2, ℝ)` acts by holomorphic maps.
+Orientation is read from the real Jacobian: the map $`w \mapsto c \cdot \operatorname{ofComplex}(w)`
+of $`\mathbb{C}`, which agrees with the action of $`c` on the open upper half-plane, has a real
+derivative at each $`\tau \in \mathbb{H}`, and the sign of its determinant is the sign of the
+determinant of $`c` ({forward}`TauCeti.UpperHalfPlane.sign_det_fderiv_pgl_smul`), by Mathlib's
+formula {name}`UpperHalfPlane.det_smulFDeriv`. A map that is complex differentiable at $`\tau` has a
+complex-linear derivative there, whose real determinant is $`|f'(\tau)|^2 \ge 0`, so an element of
+negative determinant is holomorphic at no point of $`\mathbb{H}`. Conversely
+$`\operatorname{PSL}(2, \mathbb{R})` acts by holomorphic maps.
 
 ## Main results
 
-* `TauCeti.UpperHalfPlane.sign_det_fderiv_pgl_smul`: the sign of the real Jacobian of the action
-  of `c : PGL(2, ℝ)` at any point is `Matrix.ProjGenLinGroup.signDet c`.
-* `TauCeti.UpperHalfPlane.det_fderiv_pgl_smul_pos_iff` and
-  `TauCeti.UpperHalfPlane.det_fderiv_pgl_smul_neg_iff`: `c` preserves orientation at a point
-  exactly when it lies in `PSL(2, ℝ)`, and reverses it exactly when it does not.
-* `TauCeti.UpperHalfPlane.mdifferentiableAt_pgl_smul_iff` and
-  `TauCeti.UpperHalfPlane.mdifferentiable_pgl_smul_iff`: `c` acts holomorphically, at one point
-  or everywhere, exactly when it lies in `PSL(2, ℝ)`.
-* `Isometry.exists_psl_smul_eq_iff_det_fderiv_pos`,
-  `Isometry.exists_psl_smul_eq_iff_mdifferentiableAt` and
-  `Isometry.exists_psl_smul_eq_iff_mdifferentiable`: an isometry of `ℍ` is the action of an
-  element of `PSL(2, ℝ)` exactly when it preserves orientation at some point, exactly when it is
-  holomorphic at some point, and exactly when it is holomorphic.
+* {forward}`TauCeti.UpperHalfPlane.sign_det_fderiv_pgl_smul`: the sign of the real Jacobian of the
+  action of $`c : \operatorname{PGL}(2, \mathbb{R})` at any point is
+  {name}`Matrix.ProjGenLinGroup.signDet` of $`c`.
+* {forward}`TauCeti.UpperHalfPlane.det_fderiv_pgl_smul_pos_iff` and
+  {forward}`TauCeti.UpperHalfPlane.det_fderiv_pgl_smul_neg_iff`: $`c` preserves orientation at a
+  point exactly when it lies in $`\operatorname{PSL}(2, \mathbb{R})`, and reverses it exactly when
+  it does not.
+* {forward}`TauCeti.UpperHalfPlane.mdifferentiableAt_pgl_smul_iff` and
+  {forward}`TauCeti.UpperHalfPlane.mdifferentiable_pgl_smul_iff`: $`c` acts holomorphically, at one
+  point or everywhere, exactly when it lies in $`\operatorname{PSL}(2, \mathbb{R})`.
+* {forward}`Isometry.exists_psl_smul_eq_iff_det_fderiv_pos`,
+  {forward}`Isometry.exists_psl_smul_eq_iff_mdifferentiableAt` and
+  {forward}`Isometry.exists_psl_smul_eq_iff_mdifferentiable`: an isometry of $`\mathbb{H}` is the
+  action of an element of $`\operatorname{PSL}(2, \mathbb{R})` exactly when it preserves orientation
+  at some point, exactly when it is holomorphic at some point, and exactly when it is holomorphic.
 
 ## References
 
-* Svetlana Katok, *Fuchsian Groups*, Chicago Lectures in Mathematics, University of Chicago
+* Svetlana Katok, _Fuchsian Groups_, Chicago Lectures in Mathematics, University of Chicago
   Press, 1992, Chapter 1.
-* Alan Beardon, *The Geometry of Discrete Groups*, Graduate Texts in Mathematics 91, Springer,
+* Alan Beardon, _The Geometry of Discrete Groups_, Graduate Texts in Mathematics 91, Springer,
   1983, §7.1.
 -/
 
@@ -64,8 +73,9 @@ open scoped MatrixGroups Manifold
 
 namespace TauCeti.UpperHalfPlane
 
-/-- The sign of the real Jacobian at `τ` of the action of `c : PGL(2, ℝ)` on `ℍ`, read on `ℂ`
-through `UpperHalfPlane.ofComplex`, is the sign of the determinant of `c`. -/
+/-- The sign of the real Jacobian at {lean}`τ` of the action of
+$`c : \operatorname{PGL}(2, \mathbb{R})` on $`\mathbb{H}`, read on $`\mathbb{C}` through
+{name}`UpperHalfPlane.ofComplex`, is the sign of the determinant of {lean}`c`. -/
 theorem sign_det_fderiv_pgl_smul (c : PGL(2, ℝ)) (τ : ℍ) :
     SignType.sign (fderiv ℝ (fun w : ℂ ↦ ((c • ofComplex w : ℍ) : ℂ)) τ).det =
       ProjGenLinGroup.signDet c := by
@@ -85,16 +95,17 @@ theorem sign_det_fderiv_pgl_smul (c : PGL(2, ℝ)) (τ : ℍ) :
     · rw [GeneralLinearGroup.val_det_apply] at h
       simp [sign_pos h]
 
-/-- The action of `c : PGL(2, ℝ)` on `ℍ` preserves orientation at `τ` exactly when `c` lies in
-the image of `PSL(2, ℝ)`. -/
+/-- The action of $`c : \operatorname{PGL}(2, \mathbb{R})` on $`\mathbb{H}` preserves orientation at
+{lean}`τ` exactly when {lean}`c` lies in the image of $`\operatorname{PSL}(2, \mathbb{R})`. -/
 theorem det_fderiv_pgl_smul_pos_iff (c : PGL(2, ℝ)) (τ : ℍ) :
     0 < (fderiv ℝ (fun w : ℂ ↦ ((c • ofComplex w : ℍ) : ℂ)) τ).det ↔
       c ∈ (ProjectiveSpecialLinearGroup.toPGL (n := Fin 2) (R := ℝ)).range := by
   rw [← ProjGenLinGroup.ker_signDet (R := ℝ), MonoidHom.mem_ker, ← Units.val_eq_one,
     ← sign_det_fderiv_pgl_smul c τ, sign_eq_one_iff]
 
-/-- The action of `c : PGL(2, ℝ)` on `ℍ` reverses orientation at `τ` exactly when `c` does not
-lie in the image of `PSL(2, ℝ)`. -/
+/-- The action of $`c : \operatorname{PGL}(2, \mathbb{R})` on $`\mathbb{H}` reverses orientation at
+{lean}`τ` exactly when {lean}`c` does not lie in the image of $`\operatorname{PSL}(2, \mathbb{R})`.
+-/
 theorem det_fderiv_pgl_smul_neg_iff (c : PGL(2, ℝ)) (τ : ℍ) :
     (fderiv ℝ (fun w : ℂ ↦ ((c • ofComplex w : ℍ) : ℂ)) τ).det < 0 ↔
       c ∉ (ProjectiveSpecialLinearGroup.toPGL (n := Fin 2) (R := ℝ)).range := by
@@ -104,8 +115,8 @@ theorem det_fderiv_pgl_smul_neg_iff (c : PGL(2, ℝ)) (τ : ℍ) :
   · exact absurd hs (ProjGenLinGroup.signDet c).ne_zero
   all_goals simp
 
-/-- The action of `c : PGL(2, ℝ)` on `ℍ` is holomorphic at `τ` exactly when `c` lies in the
-image of `PSL(2, ℝ)`. -/
+/-- The action of $`c : \operatorname{PGL}(2, \mathbb{R})` on $`\mathbb{H}` is holomorphic at
+{lean}`τ` exactly when {lean}`c` lies in the image of $`\operatorname{PSL}(2, \mathbb{R})`. -/
 theorem mdifferentiableAt_pgl_smul_iff (c : PGL(2, ℝ)) (τ : ℍ) :
     MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) (c • · : ℍ → ℍ) τ ↔
       c ∈ (ProjectiveSpecialLinearGroup.toPGL (n := Fin 2) (R := ℝ)).range := by
@@ -122,8 +133,8 @@ theorem mdifferentiableAt_pgl_smul_iff (c : PGL(2, ℝ)) (τ : ℍ) :
     simp_rw [toPGL_smul]
     exact (contMDiff_const_smul (n := 1) q).mdifferentiableAt one_ne_zero
 
-/-- The action of `c : PGL(2, ℝ)` on `ℍ` is holomorphic exactly when `c` lies in the image of
-`PSL(2, ℝ)`. -/
+/-- The action of $`c : \operatorname{PGL}(2, \mathbb{R})` on $`\mathbb{H}` is holomorphic exactly
+when {lean}`c` lies in the image of $`\operatorname{PSL}(2, \mathbb{R})`. -/
 theorem mdifferentiable_pgl_smul_iff (c : PGL(2, ℝ)) :
     MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (c • · : ℍ → ℍ) ↔
       c ∈ (ProjectiveSpecialLinearGroup.toPGL (n := Fin 2) (R := ℝ)).range :=
@@ -138,8 +149,9 @@ namespace Isometry
 
 variable {f : ℍ → ℍ}
 
-/-- An isometry of `ℍ` is the action of an element of `PSL(2, ℝ)` exactly when it preserves
-orientation at a point `τ`, read through its real Jacobian on `ℂ`. -/
+/-- An isometry of $`\mathbb{H}` is the action of an element of $`\operatorname{PSL}(2, \mathbb{R})`
+exactly when it preserves orientation at a point {lean}`τ`, read through its real Jacobian on
+$`\mathbb{C}`. -/
 theorem exists_psl_smul_eq_iff_det_fderiv_pos (hf : Isometry f) (τ : ℍ) :
     (∃ q : PSL(2, ℝ), ∀ z, q • z = f z) ↔
       0 < (fderiv ℝ (fun w : ℂ ↦ (f (ofComplex w) : ℂ)) τ).det := by
@@ -147,16 +159,16 @@ theorem exists_psl_smul_eq_iff_det_fderiv_pos (hf : Isometry f) (τ : ℍ) :
   obtain rfl : (c • · : ℍ → ℍ) = f := funext hc
   rw [exists_psl_smul_eq_iff_mem_range, det_fderiv_pgl_smul_pos_iff]
 
-/-- An isometry of `ℍ` is the action of an element of `PSL(2, ℝ)` exactly when it is holomorphic
-at a point `τ`. -/
+/-- An isometry of $`\mathbb{H}` is the action of an element of $`\operatorname{PSL}(2, \mathbb{R})`
+exactly when it is holomorphic at a point {lean}`τ`. -/
 theorem exists_psl_smul_eq_iff_mdifferentiableAt (hf : Isometry f) (τ : ℍ) :
     (∃ q : PSL(2, ℝ), ∀ z, q • z = f z) ↔ MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) f τ := by
   obtain ⟨c, hc⟩ := hf.exists_pgl_smul_eq
   obtain rfl : (c • · : ℍ → ℍ) = f := funext hc
   rw [exists_psl_smul_eq_iff_mem_range, mdifferentiableAt_pgl_smul_iff]
 
-/-- The holomorphic isometries of `ℍ` are exactly the actions of the elements of
-`PSL(2, ℝ)`. -/
+/-- The holomorphic isometries of $`\mathbb{H}` are exactly the actions of the elements of
+$`\operatorname{PSL}(2, \mathbb{R})`. -/
 theorem exists_psl_smul_eq_iff_mdifferentiable (hf : Isometry f) :
     (∃ q : PSL(2, ℝ), ∀ z, q • z = f z) ↔ MDifferentiable 𝓘(ℂ) 𝓘(ℂ) f := by
   obtain ⟨c, hc⟩ := hf.exists_pgl_smul_eq

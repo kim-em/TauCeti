@@ -14,24 +14,28 @@ import TauCeti.Algebra.Group.Hom.Defs
 import TauCeti.FieldTheory.Galois.FixedField
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The function field of the multiplicative elliptic quotient
 
-The pullback from the quotient of the punctured complex plane by the powers of a contracting
-unit `q` identifies its meromorphic functions with the fixed field of the shift `f(z) ↦ f(qz)`.
+The pullback from the quotient of the punctured complex plane by the powers of a contracting unit
+$`q` identifies its meromorphic functions with the fixed field of the shift $`f(z) \mapsto f(qz)`.
 Invariance makes a function constant on each fibre of the projection. Holomorphy of the descended
 map to the Riemann sphere follows from the local biholomorphism property of the projection.
 
 Consequently an invertible matrix of meromorphic functions on the punctured plane descends to the
 elliptic quotient exactly when it is fixed by the shift
-(`mem_range_map_comapQuotientZPowers_iff`), and two fundamental solutions of the same
-`q`-difference system `σ_q Y = A Y` differ by right multiplication by such a matrix
-(`map_rescale_eq_mul_iff_existsUnique_elliptic`).
+({forward (full := TauCeti.RiemannSurface.MeromorphicFunction.mem_range_map_comapQuotientZPowers_iff)}`mem_range_map_comapQuotientZPowers_iff`),
+and two fundamental solutions of the same $`q`-difference system $`\sigma_q Y = A Y` differ by right
+multiplication by such a matrix
+({forward (full := TauCeti.RiemannSurface.MeromorphicFunction.map_rescale_eq_mul_iff_existsUnique_elliptic)}`map_rescale_eq_mul_iff_existsUnique_elliptic`).
 
 ## References
 
-* J. Sauloy, *Galois theory of fuchsian q-difference equations*, §1.2.
+* J. Sauloy, _Galois theory of fuchsian q-difference equations_, §1.2.
 -/
 
 public noncomputable section
@@ -141,8 +145,8 @@ local notation "𝓜" => MeromorphicFunction ℂˣ
 
 section EllipticDescent
 
-/-- A meromorphic function on `ℂˣ` lies in the range of pullback from the elliptic quotient
-`ℂˣ ⧸ Subgroup.zpowers q` if and only if it is fixed by `rescale q`. -/
+/-- A meromorphic function on $`\mathbb{C}^x` lies in the range of pullback from the elliptic
+quotient {lean}`ℂˣ ⧸ Subgroup.zpowers q` if and only if it is fixed by {lean}`rescale q`. -/
 theorem mem_range_comapQuotientZPowers_iff (f : 𝓜) :
     f ∈ (comapQuotientZPowers q).toRingHom.range ↔ rescale q f = f := by
   rw [RingHom.mem_range, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom,
@@ -151,8 +155,8 @@ theorem mem_range_comapQuotientZPowers_iff (f : 𝓜) :
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- An invertible matrix over `𝓜` comes from the elliptic quotient
-`ℂˣ ⧸ Subgroup.zpowers q` if and only if it is fixed by `rescale q`. -/
+/-- An invertible matrix over $`\mathcal{M}` comes from the elliptic quotient
+{lean}`ℂˣ ⧸ Subgroup.zpowers q` if and only if it is fixed by {lean}`rescale q`. -/
 theorem mem_range_map_comapQuotientZPowers_iff (P : GL n (𝓜)) :
     P ∈ (Matrix.GeneralLinearGroup.map (n := n) (comapQuotientZPowers q).toRingHom).range ↔
       Matrix.GeneralLinearGroup.map (rescale q).toRingHom P = P := by
@@ -169,8 +173,9 @@ section Freedom
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- Two fundamental solutions of `σ_q Y = A Y` differ by right multiplication by a unique
-invertible matrix of meromorphic functions on the elliptic quotient `ℂˣ ⧸ Subgroup.zpowers q`. -/
+/-- Two fundamental solutions of $`\sigma_q Y = A Y` differ by right multiplication by a unique
+invertible matrix of meromorphic functions on the elliptic quotient {lean}`ℂˣ ⧸ Subgroup.zpowers q`.
+-/
 theorem map_rescale_eq_mul_iff_existsUnique_elliptic {A Y Y' : GL n (𝓜)}
     (hY : Matrix.GeneralLinearGroup.map (rescale q).toRingHom Y = A * Y) :
     Matrix.GeneralLinearGroup.map (rescale q).toRingHom Y' = A * Y' ↔

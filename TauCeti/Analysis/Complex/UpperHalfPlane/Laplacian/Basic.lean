@@ -19,69 +19,81 @@ import TauCeti.Analysis.Complex.UpperHalfPlane.SmulDeriv
 import TauCeti.Analysis.Complex.Wirtinger.Laplacian
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 import TauCeti.NumberTheory.ModularForms.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The hyperbolic Laplacian and the weight-`k` Laplacians on the upper half-plane
+# The hyperbolic Laplacian and the weight-$`k` Laplacians on the upper half-plane
 
-For `f : ℍ → ℂ` and `z = x + iy ∈ ℍ`, the **hyperbolic Laplacian** is the nonnegative operator
+For $`f : \mathbb{H} \to \mathbb{C}` and $`z = x + iy \in \mathbb{H}`, the *hyperbolic Laplacian* is
+the nonnegative operator
 
-`Δ f = -y² (∂ₓ² + ∂ᵧ²) f`,
+$`\Delta f = -y^2 (\partial_x^2 + \partial_y^2) f`,
 
-and for a real weight `k` the **weight-`k` Laplacian** is
+and for a real weight $`k` the *weight-$`k` Laplacian* is
 
-`Δ_k f = -y² (∂ₓ² + ∂ᵧ²) f + i k y (∂ₓ + i ∂ᵧ) f`,
+$`\Delta_k f = -y^2 (\partial_x^2 + \partial_y^2) f + i k y (\partial_x + i \partial_y) f`,
 
-so that `Δ₀ = Δ`. The first-order operator `∂ₓ + i ∂ᵧ` is twice the conjugate Wirtinger
-derivative `\bar∂` (`TauCeti.conjWirtingerDeriv`), which is how it enters the definition: it
-annihilates holomorphic functions, and after a holomorphic map with derivative `a` it picks up
-the factor `conj a`. Derivatives are taken of `f ∘ ofComplex`, the function on `ℂ` obtained through
-Mathlib's partial inverse `UpperHalfPlane.ofComplex` of the inclusion `ℍ → ℂ`, with `ℂ` viewed as a
-two-dimensional real inner product space; the junk values of `ofComplex` off `ℍ` do not matter,
-since all derivatives are taken at points of the open set `ℍ`. This is the sign convention under
-which the Laplace eigenvalues of Maass forms are nonnegative; the operator `y² (∂ₓ² + ∂ᵧ²)` of
-the opposite convention is `-Δ`.
+so that $`\Delta_0 = \Delta`. The first-order operator $`\partial_x + i \partial_y` is twice the
+conjugate Wirtinger derivative $`\bar\partial` ({name}`TauCeti.conjWirtingerDeriv`), which is how it
+enters the definition: it annihilates holomorphic functions, and after a holomorphic map with
+derivative $`a` it picks up the factor $`\operatorname{conj}(a)`. Derivatives are taken of
+$`f \circ \operatorname{ofComplex}`, the function on $`\mathbb{C}` obtained through Mathlib's
+partial inverse {name}`UpperHalfPlane.ofComplex` of the inclusion $`\mathbb{H} \to \mathbb{C}`, with
+$`\mathbb{C}` viewed as a two-dimensional real inner product space; the junk values of
+{name (full := UpperHalfPlane.ofComplex)}`ofComplex` off $`\mathbb{H}` do not matter, since all
+derivatives are taken at points of the open set $`\mathbb{H}`. This is the sign convention under
+which the Laplace eigenvalues of Maass forms are nonnegative; the operator
+$`y^2 (\partial_x^2 + \partial_y^2)` of the opposite convention is $`-\Delta`.
 
 The main results are:
 
-* the power law `Δ_k y^s = s (1 - k - s) y^s` for every complex `s`, in particular
-  `Δ y^s = s (1 - s) y^s`;
-* the invariance of `Δ` under every isometry `τ ↦ g • τ` of `ℍ`, `Δ (f ∘ g) = (Δ f) ∘ g` for
-  `g ∈ GL(2, ℝ)`, including the orientation-reversing reflection `τ ↦ -conj τ`;
-* for an integral weight `k` and `g` with `det g > 0`, the commutation of `Δ_k` with the
-  weight-`k` slash action `f ↦ f ∣[k] g`.
+* the power law $`\Delta_k y^s = s (1 - k - s) y^s` for every complex $`s`, in particular
+  $`\Delta y^s = s (1 - s) y^s`;
+* the invariance of $`\Delta` under every isometry $`\tau \mapsto g \cdot \tau` of $`\mathbb{H}`,
+  $`\Delta (f \circ g) = (\Delta f) \circ g` for $`g \in \operatorname{GL}(2, \mathbb{R})`,
+  including the orientation-reversing reflection $`\tau \mapsto -\operatorname{conj}(\tau)`;
+* for an integral weight $`k` and $`g` with $`\det g > 0`, the commutation of $`\Delta_k` with the
+  weight-$`k` slash action $`f \mapsto f \mid[k] g`.
 
-For `det g > 0` the commutation follows from the conformal covariance of the planar Laplacian
-under the holomorphic map `τ ↦ g • τ`, whose derivative is `det g / (cτ + d)²`, together with
-`Im (g • τ) = det g · Im τ / |cτ + d|²` and the product rule for the holomorphic automorphy
-factor `(cτ + d)^(-k)`. The invariance of `Δ` for `det g < 0` reduces to that case through the
-reflection `J • τ = -conj τ`, which commutes with `Δ`.
+For $`\det g > 0` the commutation follows from the conformal covariance of the planar Laplacian
+under the holomorphic map $`\tau \mapsto g \cdot \tau`, whose derivative is
+$`\det g / (c\tau + d)^2`, together with
+$`\operatorname{Im}(g \cdot \tau) = \det g \cdot \operatorname{Im}(\tau) / |c\tau + d|^2` and the
+product rule for the holomorphic automorphy factor $`(c\tau + d)^{-k}`. The invariance of $`\Delta`
+for $`\det g < 0` reduces to that case through the reflection
+$`J \cdot \tau = -\operatorname{conj}(\tau)`, which commutes with $`\Delta`.
 
 ## Main declarations
 
-* `TauCeti.UpperHalfPlane.hyperbolicLaplacian`: the hyperbolic Laplacian `Δ`.
-* `TauCeti.UpperHalfPlane.weightLaplacian`: the weight-`k` Laplacian `Δ_k`.
-* `TauCeti.UpperHalfPlane.hyperbolicLaplacian_congr_nhds`: `Δ f` at `z` only depends on `f`
-  near `z`, so `Δ` does not enlarge supports
-  (`TauCeti.UpperHalfPlane.tsupport_hyperbolicLaplacian_subset`).
-* `TauCeti.UpperHalfPlane.weightLaplacian_im_cpow`: `Δ_k y^s = s (1 - k - s) y^s`.
-* `TauCeti.UpperHalfPlane.hyperbolicLaplacian_im_cpow`: `Δ y^s = s (1 - s) y^s`.
-* `TauCeti.UpperHalfPlane.hyperbolicLaplacian_comp_J_smul`: `Δ (f ∘ J) = (Δ f) ∘ J` for the
-  reflection `J • τ = -conj τ`.
-* `TauCeti.UpperHalfPlane.hyperbolicLaplacian_comp_smul`: `Δ (f ∘ g) = (Δ f) ∘ g` for every
-  `g ∈ GL(2, ℝ)`, and `TauCeti.UpperHalfPlane.hyperbolicLaplacian_comp_psl_smul` for every
-  `g ∈ PSL(2, ℝ)`.
-* `TauCeti.UpperHalfPlane.hyperbolicLaplacian_fun_sum`: `Δ` of a finite sum of `C²` functions.
-* `TauCeti.UpperHalfPlane.continuous_hyperbolicLaplacian`: `Δ f` is continuous for `f` of class
-  `C²` on `ℍ`.
-* `TauCeti.UpperHalfPlane.weightLaplacian_slash`: `Δ_k (f ∣[k] g) = (Δ_k f) ∣[k] g` for
-  `det g > 0`.
+* {forward}`TauCeti.UpperHalfPlane.hyperbolicLaplacian`: the hyperbolic Laplacian $`\Delta`.
+* {forward}`TauCeti.UpperHalfPlane.weightLaplacian`: the weight-$`k` Laplacian $`\Delta_k`.
+* {forward}`TauCeti.UpperHalfPlane.hyperbolicLaplacian_congr_nhds`: $`\Delta f` at $`z` only depends
+  on $`f` near $`z`, so $`\Delta` does not enlarge supports
+  ({forward}`TauCeti.UpperHalfPlane.tsupport_hyperbolicLaplacian_subset`).
+* {forward}`TauCeti.UpperHalfPlane.weightLaplacian_im_cpow`: $`\Delta_k y^s = s (1 - k - s) y^s`.
+* {forward}`TauCeti.UpperHalfPlane.hyperbolicLaplacian_im_cpow`: $`\Delta y^s = s (1 - s) y^s`.
+* {forward}`TauCeti.UpperHalfPlane.hyperbolicLaplacian_comp_J_smul`:
+  $`\Delta (f \circ J) = (\Delta f) \circ J` for the reflection
+  $`J \cdot \tau = -\operatorname{conj}(\tau)`.
+* {forward}`TauCeti.UpperHalfPlane.hyperbolicLaplacian_comp_smul`:
+  $`\Delta (f \circ g) = (\Delta f) \circ g` for every $`g \in \operatorname{GL}(2, \mathbb{R})`,
+  and {forward}`TauCeti.UpperHalfPlane.hyperbolicLaplacian_comp_psl_smul` for every
+  $`g \in \operatorname{PSL}(2, \mathbb{R})`.
+* {forward}`TauCeti.UpperHalfPlane.hyperbolicLaplacian_fun_sum`: $`\Delta` of a finite sum of $`C^2`
+  functions.
+* {forward}`TauCeti.UpperHalfPlane.continuous_hyperbolicLaplacian`: $`\Delta f` is continuous for
+  $`f` of class $`C^2` on $`\mathbb{H}`.
+* {forward}`TauCeti.UpperHalfPlane.weightLaplacian_slash`:
+  $`\Delta_k (f \mid[k] g) = (\Delta_k f) \mid[k] g` for $`\det g > 0`.
 
 ## References
 
-* H. Iwaniec, *Spectral Methods of Automorphic Forms*, second edition, Section 1.2 (the
+* H. Iwaniec, _Spectral Methods of Automorphic Forms_, second edition, Section 1.2 (the
   Laplacian of the upper half-plane and its invariance).
-* J. H. Bruinier and J. Funke, *On two geometric theta lifts*, Duke Math. J. **125** (2004),
-  Section 3, equation (3.1) (the weight-`k` Laplacian).
+* J. H. Bruinier and J. Funke, _On two geometric theta lifts_, Duke Math. J. *125* (2004),
+  Section 3, equation (3.1) (the weight-$`k` Laplacian).
 -/
 
 public section
@@ -94,17 +106,20 @@ open scoped ModularForm
 
 namespace TauCeti.UpperHalfPlane
 
-/-- The **hyperbolic Laplacian** `Δ f = -y² (∂ₓ² + ∂ᵧ²) f` of `f : ℍ → ℂ` at `z = x + iy`,
-with the sign convention making it a nonnegative operator. The Euclidean Laplacian is that of
-`f ∘ ofComplex` on `ℂ`, viewed as a real inner product space. -/
+/-- The *hyperbolic Laplacian* $`\Delta f = -y^2 (\partial_x^2 + \partial_y^2) f` of
+$`f : \mathbb{H} \to \mathbb{C}` at $`z = x + iy`, with the sign convention making it a nonnegative
+operator. The Euclidean Laplacian is that of {lean}`f ∘ ofComplex` on $`\mathbb{C}`, viewed as a
+real inner product space. -/
 def hyperbolicLaplacian (f : ℍ → ℂ) (z : ℍ) : ℂ :=
   -((z.im : ℂ) ^ 2) * Δ (f ∘ ofComplex) (z : ℂ)
 
-/-- The **weight-`k` Laplacian** `Δ_k f = -y² (∂ₓ² + ∂ᵧ²) f + i k y (∂ₓ + i ∂ᵧ) f` of
-`f : ℍ → ℂ` at `z = x + iy`, for a real weight `k`, with `∂ₓ + i ∂ᵧ = 2 \bar∂` written through the
-conjugate Wirtinger derivative (`TauCeti.UpperHalfPlane.weightLaplacian_eq_fderiv` gives the
-coordinate form). Its weight-`0` case is the hyperbolic Laplacian
-(`TauCeti.UpperHalfPlane.weightLaplacian_zero`). -/
+/-- The *weight-{lean}`k` Laplacian*
+$`\Delta_k f = -y^2 (\partial_x^2 + \partial_y^2) f + i k y (\partial_x + i \partial_y) f` of
+$`f : \mathbb{H} \to \mathbb{C}` at $`z = x + iy`, for a real weight {lean}`k`, with
+$`\partial_x + i \partial_y = 2 \bar\partial` written through the conjugate Wirtinger derivative
+({forward}`TauCeti.UpperHalfPlane.weightLaplacian_eq_fderiv` gives the coordinate form). Its
+weight-$`0` case is the hyperbolic Laplacian
+({forward}`TauCeti.UpperHalfPlane.weightLaplacian_zero`). -/
 def weightLaplacian (k : ℝ) (f : ℍ → ℂ) (z : ℍ) : ℂ :=
   hyperbolicLaplacian f z + 2 * I * k * z.im * conjWirtingerDeriv (f ∘ ofComplex) z 1
 
@@ -113,14 +128,14 @@ theorem hyperbolicLaplacian_apply (f : ℍ → ℂ) (z : ℍ) :
     hyperbolicLaplacian f z = -((z.im : ℂ) ^ 2) * Δ (f ∘ ofComplex) (z : ℂ) :=
   (rfl)
 
-/-- The defining formula of the weight-`k` Laplacian. -/
+/-- The defining formula of the weight-{lean}`k` Laplacian. -/
 theorem weightLaplacian_apply (k : ℝ) (f : ℍ → ℂ) (z : ℍ) :
     weightLaplacian k f z =
       hyperbolicLaplacian f z + 2 * I * k * z.im * conjWirtingerDeriv (f ∘ ofComplex) z 1 :=
   (rfl)
 
-/-- The weight-`k` Laplacian in coordinates:
-`Δ_k f = -y² (∂ₓ² + ∂ᵧ²) f + i k y (∂ₓ + i ∂ᵧ) f`. -/
+/-- The weight-{lean}`k` Laplacian in coordinates:
+$`\Delta_k f = -y^2 (\partial_x^2 + \partial_y^2) f + i k y (\partial_x + i \partial_y) f`. -/
 theorem weightLaplacian_eq_fderiv (k : ℝ) (f : ℍ → ℂ) (z : ℍ) :
     weightLaplacian k f z = hyperbolicLaplacian f z +
       I * k * z.im * (fderiv ℝ (f ∘ ofComplex) z 1 + I * fderiv ℝ (f ∘ ofComplex) z I) := by
@@ -129,7 +144,7 @@ theorem weightLaplacian_eq_fderiv (k : ℝ) (f : ℍ → ℂ) (z : ℍ) :
   rw [weightLaplacian_apply, h]
   ring
 
-/-- The weight-`0` Laplacian is the hyperbolic Laplacian. -/
+/-- The weight-$`0` Laplacian is the hyperbolic Laplacian. -/
 @[simp]
 theorem weightLaplacian_zero (f : ℍ → ℂ) : weightLaplacian 0 f = hyperbolicLaplacian f := by
   ext z
@@ -141,7 +156,7 @@ theorem hyperbolicLaplacian_const (c : ℂ) : hyperbolicLaplacian (fun _ ↦ c) 
   ext z
   simp [hyperbolicLaplacian_apply, Function.comp_def]
 
-/-- The weight-`k` Laplacian annihilates constants. -/
+/-- The weight-{lean}`k` Laplacian annihilates constants. -/
 @[simp]
 theorem weightLaplacian_const (k : ℝ) (c : ℂ) : weightLaplacian k (fun _ ↦ c) = 0 := by
   ext z
@@ -151,12 +166,13 @@ section Local
 
 variable {f f₀ : ℍ → ℂ} {z : ℍ}
 
-/-- **Locality of the hyperbolic Laplacian**: `Δ f` at `z` only depends on `f` near `z`. -/
+/-- *Locality of the hyperbolic Laplacian*: $`\Delta f` at {lean}`z` only depends on {lean}`f` near
+{lean}`z`. -/
 theorem hyperbolicLaplacian_congr_nhds (h : f ∘ ofComplex =ᶠ[𝓝 (z : ℂ)] f₀ ∘ ofComplex) :
     hyperbolicLaplacian f z = hyperbolicLaplacian f₀ z := by
   rw [hyperbolicLaplacian_apply, hyperbolicLaplacian_apply, (laplacian_congr_nhds h).self_of_nhds]
 
-/-- The hyperbolic Laplacian of `f` vanishes off the topological support of `f`. -/
+/-- The hyperbolic Laplacian of {lean}`f` vanishes off the topological support of {lean}`f`. -/
 theorem hyperbolicLaplacian_eq_zero_of_notMem_tsupport (hz : z ∉ tsupport f) :
     hyperbolicLaplacian f z = 0 := by
   have h : f ∘ ofComplex =ᶠ[𝓝 (z : ℂ)] (fun _ : ℍ ↦ (0 : ℂ)) ∘ ofComplex :=
@@ -169,8 +185,8 @@ theorem tsupport_hyperbolicLaplacian_subset (f : ℍ → ℂ) :
   closure_minimal (Function.support_subset_iff'.2 fun _ ↦
     hyperbolicLaplacian_eq_zero_of_notMem_tsupport) (isClosed_tsupport f)
 
-/-- The hyperbolic Laplacian of a function that is `C²` on `ℍ`, read through `ofComplex`, is
-continuous. -/
+/-- The hyperbolic Laplacian of a function that is $`C^2` on $`\mathbb{H}`, read through
+{name}`ofComplex`, is continuous. -/
 theorem continuous_hyperbolicLaplacian
     (hf : ContDiffOn ℝ 2 (f ∘ ofComplex) upperHalfPlaneSet) :
     Continuous (hyperbolicLaplacian f) := by
@@ -186,14 +202,14 @@ section Linear
 
 variable {f g : ℍ → ℂ} {z : ℍ}
 
-/-- The hyperbolic Laplacian is additive on functions that are `C²` at the point. -/
+/-- The hyperbolic Laplacian is additive on functions that are $`C^2` at the point. -/
 theorem hyperbolicLaplacian_add (hf : ContDiffAt ℝ 2 (f ∘ ofComplex) z)
     (hg : ContDiffAt ℝ 2 (g ∘ ofComplex) z) :
     hyperbolicLaplacian (f + g) z = hyperbolicLaplacian f z + hyperbolicLaplacian g z := by
   rw [hyperbolicLaplacian_apply, hyperbolicLaplacian_apply, hyperbolicLaplacian_apply,
     Pi.add_comp, hf.laplacian_add hg, mul_add]
 
-/-- The hyperbolic Laplacian commutes with complex scalars on functions that are `C²` at the
+/-- The hyperbolic Laplacian commutes with complex scalars on functions that are $`C^2` at the
 point. -/
 theorem hyperbolicLaplacian_const_smul (c : ℂ) (hf : ContDiffAt ℝ 2 (f ∘ ofComplex) z) :
     hyperbolicLaplacian (c • f) z = c * hyperbolicLaplacian f z := by
@@ -201,7 +217,7 @@ theorem hyperbolicLaplacian_const_smul (c : ℂ) (hf : ContDiffAt ℝ 2 (f ∘ o
     smul_eq_mul]
   ring
 
-/-- The hyperbolic Laplacian of a finite sum of functions that are `C²` at the point is the sum
+/-- The hyperbolic Laplacian of a finite sum of functions that are $`C^2` at the point is the sum
 of their Laplacians. -/
 theorem hyperbolicLaplacian_fun_sum {ι : Type*} {s : Finset ι} {f : ι → ℍ → ℂ}
     (hf : ∀ i ∈ s, ContDiffAt ℝ 2 (f i ∘ ofComplex) z) :
@@ -210,7 +226,7 @@ theorem hyperbolicLaplacian_fun_sum {ι : Type*} {s : Finset ι} {f : ι → ℍ
   congr 1
   exact laplacian_fun_sum hf
 
-/-- The weight-`k` Laplacian is additive on functions that are `C²` at the point. -/
+/-- The weight-{lean}`k` Laplacian is additive on functions that are $`C^2` at the point. -/
 theorem weightLaplacian_add {k : ℝ} (hf : ContDiffAt ℝ 2 (f ∘ ofComplex) z)
     (hg : ContDiffAt ℝ 2 (g ∘ ofComplex) z) :
     weightLaplacian k (f + g) z = weightLaplacian k f z + weightLaplacian k g z := by
@@ -219,7 +235,7 @@ theorem weightLaplacian_add {k : ℝ} (hf : ContDiffAt ℝ 2 (f ∘ ofComplex) z
       (hf.differentiableAt (by norm_num)) (hg.differentiableAt (by norm_num)), add_apply]
   ring
 
-/-- The weight-`k` Laplacian commutes with complex scalars on functions that are `C²` at the
+/-- The weight-{lean}`k` Laplacian commutes with complex scalars on functions that are $`C^2` at the
 point. -/
 theorem weightLaplacian_const_smul {k : ℝ} (c : ℂ) (hf : ContDiffAt ℝ 2 (f ∘ ofComplex) z) :
     weightLaplacian k (c • f) z = c * weightLaplacian k f z := by
@@ -231,16 +247,16 @@ end Linear
 
 section Power
 
-/-- On `ℍ`, the function `τ ↦ (Im τ)^s`, read through `ofComplex`, is `w ↦ (Im w)^s` near every
-point of `ℍ`. -/
+/-- On $`\mathbb{H}`, the function $`\tau \mapsto (\operatorname{Im} \tau)^s`, read through
+{name}`ofComplex`, is $`w \mapsto (\operatorname{Im} w)^s` near every point of $`\mathbb{H}`. -/
 private theorem im_cpow_comp_ofComplex_eventuallyEq (s : ℂ) (z : ℍ) :
     (fun τ : ℍ ↦ (τ.im : ℂ) ^ s) ∘ ofComplex =ᶠ[𝓝 (z : ℂ)] fun w ↦ (w.im : ℂ) ^ s := by
   rw [← isOpenEmbedding_coe.map_nhds_eq, eventuallyEq_map]
   filter_upwards with τ
   simp [ofComplex_apply]
 
-/-- **The power law for the weight-`k` Laplacian**: `Δ_k y^s = s (1 - k - s) y^s` for every
-complex `s`. -/
+/-- *The power law for the weight-{lean}`k` Laplacian*: $`\Delta_k y^s = s (1 - k - s) y^s` for
+every complex {lean}`s`. -/
 theorem weightLaplacian_im_cpow (k : ℝ) (s : ℂ) (z : ℍ) :
     weightLaplacian k (fun τ ↦ (τ.im : ℂ) ^ s) z = s * (1 - k - s) * (z.im : ℂ) ^ s := by
   set φ' : ℝ → ℂ := fun t ↦ s * (t : ℂ) ^ (s - 1)
@@ -284,8 +300,8 @@ theorem weightLaplacian_im_cpow (k : ℝ) (s : ℂ) (z : ℍ) :
   field_simp
   linear_combination (s * (z.im : ℂ) ^ s * k) * I_sq
 
-/-- **The power law for the hyperbolic Laplacian**: `Δ y^s = s (1 - s) y^s` for every complex
-`s`. -/
+/-- *The power law for the hyperbolic Laplacian*: $`\Delta y^s = s (1 - s) y^s` for every complex
+{lean}`s`. -/
 theorem hyperbolicLaplacian_im_cpow (s : ℂ) (z : ℍ) :
     hyperbolicLaplacian (fun τ ↦ (τ.im : ℂ) ^ s) z = s * (1 - s) * (z.im : ℂ) ^ s := by
   simpa using weightLaplacian_im_cpow 0 s z
@@ -296,13 +312,14 @@ section Slash
 
 variable {g : GL (Fin 2) ℝ}
 
-/-- The Möbius transformation read through `ofComplex` sends a point of `ℍ` to its image. -/
+/-- The Möbius transformation read through {name}`ofComplex` sends a point of $`\mathbb{H}` to its
+image. -/
 private theorem coe_smul_ofComplex_coe (z : ℍ) :
     ((g • ofComplex (z : ℂ) : ℍ) : ℂ) = ((g • z : ℍ) : ℂ) := by
   rw [ofComplex_apply]
 
-/-- The squared norm of the derivative `det g / (cz + d)²` of the Möbius transformation read
-through `ofComplex`. -/
+/-- The squared norm of the derivative $`\det g / (cz + d)^2` of the Möbius transformation read
+through {name}`ofComplex`. -/
 private theorem norm_deriv_coe_smul_ofComplex_sq (hg : 0 < (g : Matrix (Fin 2) (Fin 2) ℝ).det)
     (z : ℍ) :
     ‖deriv (fun w ↦ ((g • ofComplex w : ℍ) : ℂ)) z‖ ^ 2 =
@@ -310,8 +327,9 @@ private theorem norm_deriv_coe_smul_ofComplex_sq (hg : 0 < (g : Matrix (Fin 2) (
   rw [deriv_smul hg z, norm_div, norm_pow, Complex.norm_real, Real.norm_of_nonneg hg.le,
     ← Complex.normSq_eq_norm_sq]
 
-/-- Möbius invariance of the hyperbolic Laplacian for `g ∈ GL(2, ℝ)` with positive determinant,
-from the conformal covariance of the planar Laplacian under the holomorphic map `τ ↦ g • τ`. -/
+/-- Möbius invariance of the hyperbolic Laplacian for $`g \in \operatorname{GL}(2, \mathbb{R})` with
+positive determinant, from the conformal covariance of the planar Laplacian under the holomorphic
+map $`\tau \mapsto g \cdot \tau`. -/
 private theorem hyperbolicLaplacian_comp_smul_of_det_pos
     (hg : 0 < (g : Matrix (Fin 2) (Fin 2) ℝ).det)
     {f : ℍ → ℂ} {z : ℍ} (hf : ContDiffAt ℝ 2 (f ∘ ofComplex) (g • z : ℍ)) :
@@ -326,8 +344,9 @@ private theorem hyperbolicLaplacian_comp_smul_of_det_pos
   push_cast
   field_simp
 
-/-- Read through `ofComplex`, the reflection `τ ↦ J • τ = -conj τ` is the linear isometry
-`w ↦ -conj w` of `ℂ` near every point of `ℍ`. -/
+/-- Read through {name}`ofComplex`, the reflection
+$`\tau \mapsto J \cdot \tau = -\operatorname{conj}(\tau)` is the linear isometry
+$`w \mapsto -\operatorname{conj}(w)` of $`\mathbb{C}` near every point of $`\mathbb{H}`. -/
 private theorem comp_J_smul_comp_ofComplex_eventuallyEq (f : ℍ → ℂ) (z : ℍ) :
     (fun τ ↦ f (J • τ)) ∘ ofComplex =ᶠ[𝓝 (z : ℂ)]
       (f ∘ ofComplex) ∘ (conjLIE.trans (LinearIsometryEquiv.neg ℝ)) := by
@@ -335,9 +354,10 @@ private theorem comp_J_smul_comp_ofComplex_eventuallyEq (f : ℍ → ℂ) (z : �
   filter_upwards with τ
   simp [ofComplex_apply, ← J_smul]
 
-/-- **The reflection commutes with the hyperbolic Laplacian**: for the orientation-reversing
-isometry `τ ↦ J • τ = -conj τ` of `ℍ`, `Δ (f ∘ J) = (Δ f) ∘ J` for every `f : ℍ → ℂ`. In
-coordinates `τ = x + iy` the reflection is `x ↦ -x`, which fixes `y` and the Euclidean
+/-- *The reflection commutes with the hyperbolic Laplacian*: for the orientation-reversing isometry
+$`\tau \mapsto J \cdot \tau = -\operatorname{conj}(\tau)` of $`\mathbb{H}`,
+$`\Delta (f \circ J) = (\Delta f) \circ J` for every $`f : \mathbb{H} \to \mathbb{C}`. In
+coordinates $`\tau = x + iy` the reflection is $`x \mapsto -x`, which fixes $`y` and the Euclidean
 Laplacian. -/
 @[simp]
 theorem hyperbolicLaplacian_comp_J_smul (f : ℍ → ℂ) (z : ℍ) :
@@ -347,10 +367,11 @@ theorem hyperbolicLaplacian_comp_J_smul (f : ℍ → ℂ) (z : ℍ) :
     laplacian_comp_linearIsometryEquiv_right, Function.comp_apply, coe_J_smul, J_smul_im]
   simp
 
-/-- **Isometry invariance of the hyperbolic Laplacian**: for every `g ∈ GL(2, ℝ)`,
-`Δ (f ∘ g) = (Δ f) ∘ g` at every point where `f` is `C²`. For `det g > 0` this is Möbius
-invariance; for `det g < 0` the map `τ ↦ g • τ` is the orientation-preserving `g J` composed with
-the reflection `J` (`TauCeti.UpperHalfPlane.hyperbolicLaplacian_comp_J_smul`). -/
+/-- *Isometry invariance of the hyperbolic Laplacian*: for every
+$`g \in \operatorname{GL}(2, \mathbb{R})`, $`\Delta (f \circ g) = (\Delta f) \circ g` at every point
+where {lean}`f` is $`C^2`. For $`\det g > 0` this is Möbius invariance; for $`\det g < 0` the map
+$`\tau \mapsto g \cdot \tau` is the orientation-preserving {lean}`g * J` composed with the
+reflection {name}`J` ({name}`TauCeti.UpperHalfPlane.hyperbolicLaplacian_comp_J_smul`). -/
 theorem hyperbolicLaplacian_comp_smul {f : ℍ → ℂ} {z : ℍ}
     (hf : ContDiffAt ℝ 2 (f ∘ ofComplex) (g • z : ℍ)) :
     hyperbolicLaplacian (fun τ ↦ f (g • τ)) z = hyperbolicLaplacian f (g • z) := by
@@ -368,9 +389,10 @@ theorem hyperbolicLaplacian_comp_smul {f : ℍ → ℂ} {z : ℍ}
       hyperbolicLaplacian_comp_smul_of_det_pos hgJ hf]
   · exact hyperbolicLaplacian_comp_smul_of_det_pos hg hf
 
-/-- The first-order coefficients in `Δ_k (f ∣[k] g)` match those of `(Δ_k f) ∣[k] g`: with
-`D = cz + d`, the derivative `det g / D²` of the Möbius transformation and the derivative
-`-k c D^(-k - 1)` of the automorphy factor combine through `D - conj D = 2 i c y`. -/
+/-- The first-order coefficients in $`\Delta_k (f \mid[k] g)` match those of
+$`(\Delta_k f) \mid[k] g`: with $`D = cz + d`, the derivative $`\det g / D^2` of the Möbius
+transformation and the derivative $`-k c D^{-k - 1}` of the automorphy factor combine through
+$`D - \operatorname{conj}(D) = 2 i c y`. -/
 private theorem slash_firstOrder_coeff (k : ℤ) (z : ℍ) :
     -(z.im : ℂ) ^ 2 * 2 * (-(k : ℂ) * (g 1 0 : ℂ) * (denom g z)⁻¹) *
         ((g : Matrix (Fin 2) (Fin 2) ℝ).det / (starRingEnd ℂ) (denom g z) ^ 2) +
@@ -389,9 +411,10 @@ private theorem slash_firstOrder_coeff (k : ℤ) (z : ℍ) :
   linear_combination ((k : ℂ) * (g : Matrix (Fin 2) (Fin 2) ℝ).det * I) * hrel +
     (2 * (k : ℂ) * (g : Matrix (Fin 2) (Fin 2) ℝ).det * (g 1 0 : ℂ) * z.im) * I_sq
 
-/-- **The weight-`k` Laplacian commutes with the weight-`k` slash action** of every
-`g ∈ GL(2, ℝ)` with positive determinant: for an integral weight `k`,
-`Δ_k (f ∣[k] g) = (Δ_k f) ∣[k] g` at every point where `f` is `C²`. -/
+/-- *The weight-{lean}`k` Laplacian commutes with the weight-{lean}`k` slash action* of every
+$`g \in \operatorname{GL}(2, \mathbb{R})` with positive determinant: for an integral weight
+{lean}`k`, $`\Delta_k (f \mid[k] g) = (\Delta_k f) \mid[k] g` at every point where {lean}`f` is
+$`C^2`. -/
 theorem weightLaplacian_slash (hg : 0 < (g : Matrix (Fin 2) (Fin 2) ℝ).det) (k : ℤ)
     {f : ℍ → ℂ} {z : ℍ} (hf : ContDiffAt ℝ 2 (f ∘ ofComplex) (g • z : ℍ)) :
     weightLaplacian k (f ∣[k] g) z = (weightLaplacian k f ∣[k] g) z := by
@@ -451,8 +474,8 @@ section PSL
 
 open scoped MatrixGroups
 
-/-- **Möbius invariance of the hyperbolic Laplacian for `PSL(2, ℝ)`**: `Δ (f ∘ g) = (Δ f) ∘ g`
-at every point where `f` is `C²`. -/
+/-- *Möbius invariance of the hyperbolic Laplacian for $`\operatorname{PSL}(2, \mathbb{R})`*:
+$`\Delta (f \circ g) = (\Delta f) \circ g` at every point where {lean}`f` is $`C^2`. -/
 theorem hyperbolicLaplacian_comp_psl_smul (g : PSL(2, ℝ)) {f : ℍ → ℂ} {z : ℍ}
     (hf : ContDiffAt ℝ 2 (f ∘ ofComplex) (g • z : ℍ)) :
     hyperbolicLaplacian (fun τ ↦ f (g • τ)) z = hyperbolicLaplacian f (g • z) := by
@@ -464,7 +487,8 @@ end PSL
 
 end TauCeti.UpperHalfPlane
 
-/-- The hyperbolic Laplacian of a compactly supported function on `ℍ` is compactly supported. -/
+/-- The hyperbolic Laplacian of a compactly supported function on $`\mathbb{H}` is compactly
+supported. -/
 theorem HasCompactSupport.hyperbolicLaplacian {f : ℍ → ℂ} (hf : HasCompactSupport f) :
     HasCompactSupport (TauCeti.UpperHalfPlane.hyperbolicLaplacian f) :=
   hf.mono' <|

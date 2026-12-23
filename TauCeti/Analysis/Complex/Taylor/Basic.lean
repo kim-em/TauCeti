@@ -10,28 +10,33 @@ public import TauCeti.Analysis.Analytic.OfScalars
 public import TauCeti.Analysis.Analytic.TaylorSeries
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 import TauCeti.Analysis.Complex.IteratedDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formal power series on open extended discs for holomorphic functions
 
-Mathlib's `Complex.hasSum_taylorSeries_on_eball` shows that the Taylor series around `z₀` of a
-Banach-space-valued holomorphic function on `Metric.eball z₀ r` (`r ≤ ∞`) sums pointwise to `f`
-throughout that open extended disc. Packaging this with term decay on every smaller radius yields
-`HasFPowerSeriesOnBall` on the entire open extended disc `Metric.eball z₀ r` for `0 < r`
-(`DifferentiableOn.hasFPowerSeriesOnBall_eball` and the scalar specialization
-`DifferentiableOn.hasFPowerSeriesOnBall_ofScalars_eball`), without requiring continuity on the
-boundary or a finite radius. We also record uniqueness of entire functions from their formal Taylor
-series at a point (`Differentiable.eq_of_taylorSeries_eq`, adapted from
-`grh/src/Lib/General/Analysis/MeanValueAndTaylor.lean` of `lsernau/grh-lean`,
+Mathlib's {name}`Complex.hasSum_taylorSeries_on_eball` shows that the Taylor series around $`z_0` of
+a Banach-space-valued holomorphic function on $`\operatorname{eball}(z_0, r)` ($`r \le \infty`) sums
+pointwise to $`f` throughout that open extended disc. Packaging this with term decay on every
+smaller radius yields {name}`HasFPowerSeriesOnBall` on the entire open extended disc
+$`\operatorname{eball}(z_0, r)` for $`0 < r`
+({forward}`DifferentiableOn.hasFPowerSeriesOnBall_eball` and the scalar specialization
+{forward}`DifferentiableOn.hasFPowerSeriesOnBall_ofScalars_eball`), without requiring continuity on
+the boundary or a finite radius. We also record uniqueness of entire functions from their formal
+Taylor series at a point ({forward}`Differentiable.eq_of_taylorSeries_eq`, adapted from
+[grh/src/Lib/General/Analysis/MeanValueAndTaylor.lean](https://github.com/lsernau/grh-lean/blob/main/grh/src/Lib/General/Analysis/MeanValueAndTaylor.lean)
+of [lsernau/grh-lean](https://github.com/lsernau/grh-lean),
 https://github.com/lsernau/grh-lean/blob/main/grh/src/Lib/General/Analysis/MeanValueAndTaylor.lean,
 Apache 2.0, Copyright 2026 Anthropic, PBC).
 
 Weierstrass's theorem makes Taylor coefficients continuous under locally uniform convergence of
-holomorphic functions (`TendstoLocallyUniformlyOn.tendsto_coeff_taylorSeries`). Hence a formal
-power series whose coefficients are eventually those of the approximants is the Taylor series of
-the limit (`TendstoLocallyUniformlyOn.taylorSeries_eq_of_eventually_coeff_eq`): this transfers
-formal identities, such as coefficientwise limits of finite products and sums, to holomorphic
-functions.
+holomorphic functions ({forward}`TendstoLocallyUniformlyOn.tendsto_coeff_taylorSeries`). Hence a
+formal power series whose coefficients are eventually those of the approximants is the Taylor series
+of the limit ({forward}`TendstoLocallyUniformlyOn.taylorSeries_eq_of_eventually_coeff_eq`): this
+transfers formal identities, such as coefficientwise limits of finite products and sums, to
+holomorphic functions.
 -/
 
 public section
@@ -40,8 +45,8 @@ open Filter Metric Topology
 open scoped ENNReal NNReal Nat
 
 /-- A Banach-space-valued function that is complex differentiable on an open extended disc
-`Metric.eball z₀ r` (`0 < r ≤ ∞`) admits its iterated-derivative Taylor series as a
-`HasFPowerSeriesOnBall` on the full disc `Metric.eball z₀ r`. -/
+{lean}`Metric.eball z₀ r` ($`0 < r \le \infty`) admits its iterated-derivative Taylor series as a
+{name}`HasFPowerSeriesOnBall` on the full disc {lean}`Metric.eball z₀ r`. -/
 theorem DifferentiableOn.hasFPowerSeriesOnBall_eball
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
     {f : ℂ → E} {z₀ : ℂ} {r : ℝ≥0∞}
@@ -68,10 +73,11 @@ theorem DifferentiableOn.hasFPowerSeriesOnBall_eball
   refine (TauCeti.mkPiRingSeries ℂ c).le_radius_of_tendsto (htend.congr fun n ↦ ?_)
   simp [norm_smul, mul_comm]
 
-/-- A scalar function `f : ℂ → ℂ` that is complex differentiable on an open extended disc
-`Metric.eball z₀ r` (`0 < r ≤ ∞`) admits its scalar iterated-derivative Taylor series
-`FormalMultilinearSeries.ofScalars ℂ (fun n ↦ (n ! : ℂ)⁻¹ * iteratedDeriv n f z₀)` on the full disc
-`Metric.eball z₀ r`. -/
+/-- A scalar function $`f : \mathbb{C} \to \mathbb{C}` that is complex differentiable on an open
+extended disc {lean}`Metric.eball z₀ r` ($`0 < r \le \infty`) admits its scalar iterated-derivative
+Taylor series
+{lean}`FormalMultilinearSeries.ofScalars ℂ (fun n ↦ (n ! : ℂ)⁻¹ * iteratedDeriv n f z₀)` on the full
+disc {lean}`Metric.eball z₀ r`. -/
 theorem DifferentiableOn.hasFPowerSeriesOnBall_ofScalars_eball
     {f : ℂ → ℂ} {z₀ : ℂ} {r : ℝ≥0∞}
     (hf : DifferentiableOn ℂ f (Metric.eball z₀ r)) (hr : 0 < r) :
@@ -80,15 +86,16 @@ theorem DifferentiableOn.hasFPowerSeriesOnBall_ofScalars_eball
   simpa only [smul_eq_mul, TauCeti.mkPiRingSeries_eq_ofScalars] using
     hf.hasFPowerSeriesOnBall_eball hr
 
-/-- **Uniqueness of entire functions from their Taylor series.** Two entire functions `f, g : ℂ → A`
-with the same formal Taylor series at a point `a : ℂ` are equal everywhere. -/
+/-- *Uniqueness of entire functions from their Taylor series.* Two entire functions
+$`f, g : \mathbb{C} \to A` with the same formal Taylor series at a point $`a : \mathbb{C}` are equal
+everywhere. -/
 theorem Differentiable.eq_of_taylorSeries_eq {A : Type*} [NormedRing A] [NormedAlgebra ℂ A]
     [CompleteSpace A] {f g : ℂ → A} {a : ℂ} (hf : Differentiable ℂ f) (hg : Differentiable ℂ g)
     (h : TauCeti.taylorSeries f a = TauCeti.taylorSeries g a) : f = g :=
   AnalyticOnNhd.eq_of_taylorSeries_eq (fun z _ ↦ hf.analyticAt z) (fun z _ ↦ hg.analyticAt z) h
 
-/-- An entire function `f : ℂ → ℂ` is even if and only if `PowerSeries.rescale (-1)` fixes its
-Taylor series at `0`. -/
+/-- An entire function $`f : \mathbb{C} \to \mathbb{C}` is even if and only if
+{lean}`PowerSeries.rescale (-1)` fixes its Taylor series at $`0`. -/
 theorem Differentiable.even_iff_rescale_taylorSeries_eq {f : ℂ → ℂ} (hf : Differentiable ℂ f) :
     f.Even ↔
       PowerSeries.rescale (-1 : ℂ) (TauCeti.taylorSeries f 0) = TauCeti.taylorSeries f 0 := by
@@ -100,9 +107,9 @@ theorem Differentiable.even_iff_rescale_taylorSeries_eq {f : ℂ → ℂ} (hf : 
   exact ⟨fun h ↦ congrArg (TauCeti.taylorSeries · 0) (funext h),
     fun h ↦ congrFun <| (hf.comp differentiable_neg).eq_of_taylorSeries_eq hf h⟩
 
-/-- **Taylor coefficients of a locally uniform limit.** If holomorphic maps `F n` converge to `f`
-locally uniformly on an open set `U ⊆ ℂ`, then at every `a ∈ U` each Taylor coefficient of `F n`
-converges to the corresponding Taylor coefficient of `f`. -/
+/-- *Taylor coefficients of a locally uniform limit.* If holomorphic maps $`F(n)` converge to
+{lean}`f` locally uniformly on an open set $`U \subseteq \mathbb{C}`, then at every $`a \in U` each
+Taylor coefficient of $`F(n)` converges to the corresponding Taylor coefficient of {lean}`f`. -/
 theorem TendstoLocallyUniformlyOn.tendsto_coeff_taylorSeries {A : Type*} [NormedRing A]
     [NormedAlgebra ℂ A] [CompleteSpace A] {ι : Type*} {l : Filter ι} [l.NeBot] {F : ι → ℂ → A}
     {f : ℂ → A} {U : Set ℂ} {a : ℂ} (hf : TendstoLocallyUniformlyOn F f l U)
@@ -115,10 +122,10 @@ theorem TendstoLocallyUniformlyOn.tendsto_coeff_taylorSeries {A : Type*} [Normed
   filter_upwards [hF] with n hn
   rw [(hn.analyticAt (hU.mem_nhds ha)).coeff_taylorSeries_eq_inv_factorial_smul_iteratedDeriv]
 
-/-- **Formal identities pass to locally uniform limits.** If holomorphic maps `F n` converge to `f`
-locally uniformly on an open set `U ⊆ ℂ` containing `a`, and every coefficient of the formal power
-series `P` is eventually the corresponding Taylor coefficient of `F n` at `a`, then `P` is the
-Taylor series of `f` at `a`. -/
+/-- *Formal identities pass to locally uniform limits.* If holomorphic maps $`F(n)` converge to
+{lean}`f` locally uniformly on an open set $`U \subseteq \mathbb{C}` containing {lean}`a`, and every
+coefficient of the formal power series {lean}`P` is eventually the corresponding Taylor coefficient
+of $`F(n)` at {lean}`a`, then {lean}`P` is the Taylor series of {lean}`f` at {lean}`a`. -/
 theorem TendstoLocallyUniformlyOn.taylorSeries_eq_of_eventually_coeff_eq {A : Type*}
     [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A] {ι : Type*} {l : Filter ι} [l.NeBot]
     {F : ι → ℂ → A} {f : ℂ → A} {U : Set ℂ} {a : ℂ} {P : PowerSeries A}

@@ -9,22 +9,29 @@ public import TauCeti.Analysis.Complex.UpperHalfPlane.SmulDeriv
 public import TauCeti.Topology.Compactification.OnePoint.ProjectiveLine
 import Mathlib.Analysis.SpecificLimits.Basic
 import TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Translation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Affine maps of the upper half-plane: dilations and moving `I` to a given point
+# Affine maps of the upper half-plane: dilations and moving $`I` to a given point
 
-The dilation `Matrix.SpecialLinearGroup.dilation s` acts on `ℍ` as `z ↦ exp s * z`
-(`TauCeti.UpperHalfPlane.coe_dilation_smul`). For `P : ℍ`, the affine map
-`UpperHalfPlane.toPoint P : z ↦ P.im * z + P.re` is the element of `PSL(2, ℝ)` given by a dilation
-followed by a real translation; it sends `I` to `P` (`UpperHalfPlane.toPoint_smul_I`). This file
-records its action, the action of its inverse, and its derivative.
+The dilation {forward_lean}`Matrix.SpecialLinearGroup.dilation s` acts on $`\mathbb{H}` as
+$`z \mapsto \exp s \cdot z` ({forward}`TauCeti.UpperHalfPlane.coe_dilation_smul`). For
+$`P : \mathbb{H}`, the affine map {forward}`UpperHalfPlane.toPoint`
+$`P : z \mapsto \operatorname{im}(P) \cdot z + \operatorname{re}(P)` is the element of
+$`\operatorname{PSL}(2, \mathbb{R})` given by a dilation followed by a real translation; it sends
+$`I` to $`P` ({forward}`UpperHalfPlane.toPoint_smul_I`). This file records its action, the action of
+its inverse, and its derivative.
 
-Conversely, every element of `PSL(2, ℝ)` fixing the ideal point `∞` acts on `ℍ` as an affine map
-`z ↦ μ * z + c` with `μ > 0` (`TauCeti.UpperHalfPlane.exists_coe_smul_eq_mul_add_of_smul_infty`).
-For `μ ≠ 1` its powers act by `z ↦ x₀ + μ ^ k * (z - x₀)` with `x₀ = c / (1 - μ)`
-(`TauCeti.UpperHalfPlane.coe_pow_smul_eq_of_coe_smul_eq`). For `0 < μ < 1`, the `k`-th power sends
-the point at real part `u` and height `μ⁻¹ ^ k` to a point converging to the point at height `1`
-above the fixed point `x₀` (`TauCeti.UpperHalfPlane.tendsto_pow_smul_of_coe_smul_eq`).
+Conversely, every element of $`\operatorname{PSL}(2, \mathbb{R})` fixing the ideal point $`\infty`
+acts on $`\mathbb{H}` as an affine map $`z \mapsto \mu \cdot z + c` with $`\mu > 0`
+({forward}`TauCeti.UpperHalfPlane.exists_coe_smul_eq_mul_add_of_smul_infty`). For $`\mu \ne 1` its
+powers act by $`z \mapsto x_0 + \mu^k \cdot (z - x_0)` with $`x_0 = c / (1 - \mu)`
+({forward}`TauCeti.UpperHalfPlane.coe_pow_smul_eq_of_coe_smul_eq`). For $`0 < \mu < 1`, the $`k`-th
+power sends the point at real part $`u` and height $`{\mu^{-1}}^k` to a point converging to the
+point at height $`1` above the fixed point $`x_0`
+({forward}`TauCeti.UpperHalfPlane.tendsto_pow_smul_of_coe_smul_eq`).
 -/
 
 public section
@@ -38,14 +45,15 @@ open Matrix.SpecialLinearGroup (dilation)
 
 namespace TauCeti.UpperHalfPlane
 
-/-- The multiplier of an affine action on `ℍ` is positive: if `h ∈ PSL(2, ℝ)` acts as
-`z ↦ μ * z + c`, then `h • I` lies in `ℍ` and has imaginary part `μ`. -/
+/-- The multiplier of an affine action on $`\mathbb{H}` is positive: if
+$`h \in \operatorname{PSL}(2, \mathbb{R})` acts as $`z \mapsto \mu \cdot z + c`, then $`h \cdot I`
+lies in $`\mathbb{H}` and has imaginary part {lean}`μ`. -/
 theorem pos_of_coe_smul_eq {h : PSL(2, ℝ)} {μ c : ℝ}
     (hz : ∀ z : ℍ, ((h • z : ℍ) : ℂ) = μ * z + c) : 0 < μ := by
   have him : (((h • UpperHalfPlane.I : ℍ) : ℂ)).im = μ := by simp [hz]
   exact him ▸ (h • UpperHalfPlane.I).coe_im_pos
 
-/-- `dilation s` acts on `ℍ` as `z ↦ exp s * z`. -/
+/-- {lean}`dilation s` acts on $`\mathbb{H}` as $`z \mapsto \exp s \cdot z`. -/
 theorem coe_dilation_smul (s : ℝ) (z : ℍ) : ((dilation s • z : ℍ) : ℂ) = Real.exp s * z := by
   rw [UpperHalfPlane.coe_specialLinearGroup_apply]
   simp only [Matrix.SpecialLinearGroup.coe_dilation, Matrix.of_apply, Matrix.cons_val',
@@ -58,9 +66,10 @@ theorem coe_dilation_smul (s : ℝ) (z : ℍ) : ((dilation s • z : ℍ) : ℂ)
   push_cast
   field_simp
 
-/-- **Elements fixing `∞` are affine.** An element of `PSL(2, ℝ)` fixing the ideal point `∞` acts
-on `ℍ` as `z ↦ μ * z + c` for some real `μ > 0` and `c`: the class of `!![a, b; 0, a⁻¹]` acts by
-`μ = a ^ 2` and `c = a * b`. -/
+/-- *Elements fixing $`\infty` are affine.* An element of $`\operatorname{PSL}(2, \mathbb{R})`
+fixing the ideal point $`\infty` acts on $`\mathbb{H}` as $`z \mapsto \mu \cdot z + c` for some real
+$`\mu > 0` and $`c`: the class of $`\begin{pmatrix} a & b \\ 0 & a^{-1} \end{pmatrix}` acts by
+$`\mu = a^2` and $`c = a \cdot b`. -/
 theorem exists_coe_smul_eq_mul_add_of_smul_infty {g : PSL(2, ℝ)}
     (hg : g • (∞ : OnePoint ℝ) = ∞) :
     ∃ μ : ℝ, 0 < μ ∧ ∃ c : ℝ, ∀ z : ℍ, ((g • z : ℍ) : ℂ) = μ * z + c := by
@@ -78,9 +87,10 @@ theorem exists_coe_smul_eq_mul_add_of_smul_infty {g : PSL(2, ℝ)}
   push_cast
   linear_combination -(A 0 0 * (z : ℂ) + A 0 1) * hdetC
 
-/-- **Powers of an affine element.** If `h ∈ PSL(2, ℝ)` acts on `ℍ` as `z ↦ μ * z + c` with
-`μ ≠ 1`, then `h ^ k` acts as `z ↦ x₀ + μ ^ k * (z - x₀)`, where `x₀ = c / (1 - μ)` is the fixed
-point of `z ↦ μ * z + c` on `ℝ`. -/
+/-- *Powers of an affine element.* If $`h \in \operatorname{PSL}(2, \mathbb{R})` acts on
+$`\mathbb{H}` as $`z \mapsto \mu \cdot z + c` with $`\mu \ne 1`, then $`h^k` acts as
+$`z \mapsto x_0 + \mu^k \cdot (z - x_0)`, where $`x_0 = c / (1 - \mu)` is the fixed point of
+$`z \mapsto \mu \cdot z + c` on $`\mathbb{R}`. -/
 theorem coe_pow_smul_eq_of_coe_smul_eq {h : PSL(2, ℝ)} {μ c : ℝ} (hμ : μ ≠ 1)
     (hz : ∀ z : ℍ, ((h • z : ℍ) : ℂ) = μ * z + c) (k : ℕ) (z : ℍ) :
     ((h ^ k • z : ℍ) : ℂ) =
@@ -97,10 +107,11 @@ theorem coe_pow_smul_eq_of_coe_smul_eq {h : PSL(2, ℝ)} {μ c : ℝ} (hμ : μ 
     push_cast
     linear_combination hx₀'
 
-/-- **Powers of a contracting affine element.** If `h ∈ PSL(2, ℝ)` acts on `ℍ` as `z ↦ μ * z + c`
-with `μ < 1` (necessarily `0 < μ`, as `h` preserves `ℍ`), then the images of points at real part
-`u` and height `μ⁻¹ ^ k` under `h ^ k` tend to the point at height `1` over the fixed point
-`c / (1 - μ)`. -/
+/-- *Powers of a contracting affine element.* If $`h \in \operatorname{PSL}(2, \mathbb{R})` acts on
+$`\mathbb{H}` as $`z \mapsto \mu \cdot z + c` with $`\mu < 1` (necessarily $`0 < \mu`, as {lean}`h`
+preserves $`\mathbb{H}`), then the images of points at real part {lean}`u` and height
+$`{\mu^{-1}}^k` under $`h^k` tend to the point at height $`1` over the fixed point $`c / (1 - \mu)`.
+-/
 theorem tendsto_pow_smul_of_coe_smul_eq {h : PSL(2, ℝ)} {μ c : ℝ} (hμ₁ : μ < 1)
     (hz : ∀ z : ℍ, ((h • z : ℍ) : ℂ) = μ * z + c) (u : ℝ) (w : ℕ → ℍ)
     (hw : ∀ k, (w k : ℂ) = u + ((μ⁻¹ ^ k : ℝ) : ℂ) * Complex.I) (z₀ : ℍ)
@@ -127,22 +138,24 @@ end TauCeti.UpperHalfPlane
 
 namespace UpperHalfPlane
 
-/-- The affine map `z ↦ P.im * z + P.re`, an element of `PSL(2, ℝ)` sending `I` to `P`. -/
+/-- The affine map {lean}`fun z : ℂ => (P.im : ℂ) * z + P.re`, an element of
+$`\operatorname{PSL}(2, \mathbb{R})` sending $`I` to {lean}`P`. -/
 def toPoint (P : ℍ) : PSL(2, ℝ) := upperRightHom P.re * ↑(dilation (Real.log P.im))
 
-/-- `toPoint P` acts on `ℍ` as `z ↦ P.im * z + P.re`. -/
+/-- {lean}`toPoint P` acts on $`\mathbb{H}` as {lean}`fun z : ℂ => (P.im : ℂ) * z + P.re`. -/
 theorem coe_toPoint_smul (P z : ℍ) : ((toPoint P • z : ℍ) : ℂ) = P.im * z + P.re := by
   rw [toPoint, mul_smul, UpperHalfPlane.pslMk_smul, TauCeti.UpperHalfPlane.upperRightHom_smul,
     UpperHalfPlane.coe_vadd, coe_dilation_smul, Real.exp_log P.im_pos, add_comm]
 
-/-- `toPoint P` sends `I` to `P`. -/
+/-- {lean}`toPoint P` sends $`I` to {lean}`P`. -/
 @[simp]
 theorem toPoint_smul_I (P : ℍ) : toPoint P • UpperHalfPlane.I = P := by
   apply UpperHalfPlane.coe_injective
   rw [coe_toPoint_smul, UpperHalfPlane.coe_I]
   apply Complex.ext <;> simp
 
-/-- The inverse of `toPoint P` acts on `ℍ` as `z ↦ (z - P.re) / P.im`. -/
+/-- The inverse of {lean}`toPoint P` acts on $`\mathbb{H}` as
+{lean}`fun z : ℂ => (z - P.re) / P.im`. -/
 theorem coe_toPoint_inv_smul (P z : ℍ) :
     (((toPoint P)⁻¹ • z : ℍ) : ℂ) = ((z : ℂ) - P.re) / P.im := by
   have h := coe_toPoint_smul P ((toPoint P)⁻¹ • z)
@@ -150,18 +163,18 @@ theorem coe_toPoint_inv_smul (P z : ℍ) :
   rw [eq_div_iff (by exact_mod_cast P.im_pos.ne')]
   linear_combination -h
 
-/-- The derivative of the affine map `toPoint P` is `P.im`. -/
+/-- The derivative of the affine map {lean}`toPoint P` is {lean}`P.im`. -/
 theorem smulDeriv_toPoint (P z : ℍ) : smulDeriv (toPoint P) z = P.im := by
   rw [toPoint, smulDeriv_mul, smulDeriv_upperRightHom, smulDeriv_dilation, Real.exp_log P.im_pos,
     one_mul]
 
-/-- The real part of the normalised point `(toPoint P)⁻¹ • z`. -/
+/-- The real part of the normalised point {lean}`(toPoint P)⁻¹ • z`. -/
 theorem re_toPoint_inv_smul (P z : ℍ) : ((toPoint P)⁻¹ • z : ℍ).re = (z.re - P.re) / P.im := by
   rw [← UpperHalfPlane.coe_re, coe_toPoint_inv_smul, div_eq_mul_inv, ← Complex.ofReal_inv,
     Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, mul_zero, sub_zero, Complex.sub_re,
     Complex.ofReal_re, UpperHalfPlane.coe_re, div_eq_mul_inv]
 
-/-- The norm-square of the normalised point `(toPoint P)⁻¹ • z`. -/
+/-- The norm-square of the normalised point {lean}`(toPoint P)⁻¹ • z`. -/
 theorem normSq_toPoint_inv_smul (P z : ℍ) :
     Complex.normSq (((toPoint P)⁻¹ • z : ℍ) : ℂ) = Complex.normSq ((z : ℂ) - P.re) / P.im ^ 2 := by
   rw [coe_toPoint_inv_smul, map_div₀, Complex.normSq_ofReal, sq]

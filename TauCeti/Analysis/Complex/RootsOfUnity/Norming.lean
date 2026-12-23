@@ -10,16 +10,18 @@ import Mathlib.Algebra.Order.Round
 import TauCeti.Analysis.Complex.RootsOfUnity.Circle
 import TauCeti.Analysis.SpecialFunctions.Complex.Arg
 
+set_option doc.verso true
+
 /-!
 # Norming by a finite phase grid
 
-Among the `J`-th roots of unity there is a rotation of any complex number whose real
-part is at least `cos (π / J)` times its norm. This discretization of phase alignment
+Among the $`J`-th roots of unity there is a rotation of any complex number whose real
+part is at least $`\cos (\pi / J)` times its norm. This discretization of phase alignment
 gives quantitative embeddings of finite complex ℓ¹ spaces into supremum spaces.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   §7.1, pp. 60–61.
 -/
 
@@ -29,8 +31,8 @@ open scoped Real
 
 namespace Complex
 
-/-- A `J`-th root of unity rotates `z` to within angle `π / J` of the nonnegative
-real axis, so its real part recovers at least `cos (π / J)` of the norm. -/
+/-- A {lean}`J`-th root of unity rotates {lean}`z` to within angle $`\pi / J` of the nonnegative
+real axis, so its real part recovers at least {lean}`cos (π / J)` of the norm. -/
 theorem exists_cos_mul_norm_le_re_circleExp_mul (z : ℂ) {J : ℕ} (hJ : 0 < J) :
     ∃ k : Fin J, Real.cos (π / J) * ‖z‖ ≤
       ((Circle.exp (2 * π * k / J) : ℂ) * z).re := by

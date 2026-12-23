@@ -12,51 +12,70 @@ import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex.NormalForm
 import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex.Sides
 import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.GaussBonnet
 import TauCeti.Data.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gauss–Bonnet formula for convex hyperbolic polygons with ideal vertices
 
-The invariant area of a convex hyperbolic polygon with `n` vertices in `ℍ ∪ ∂ℍ` and interior
-angles `α₀, …, αₙ₋₁` (with `αᵢ = 0` at an ideal vertex) is `(n - 2) π - (α₀ + ⋯ + αₙ₋₁)`
-(`ConvexPolygon.volume_carrier`). In particular the area is finite
-(`ConvexPolygon.volume_carrier_ne_top`), the angle sum is less than `(n - 2) π`
-(`ConvexPolygon.sum_interiorAngle_lt`), an ideal polygon has area `(n - 2) π`, and an ideal
-triangle has area `π`.
+The invariant area of a convex hyperbolic polygon with $`n` vertices in
+$`\mathbb{H} \cup \partial\mathbb{H}` and interior angles $`\alpha_0, \ldots, \alpha_{n-1}` (with
+$`\alpha_i = 0` at an ideal vertex) is $`(n - 2) \pi - (\alpha_0 + \cdots + \alpha_{n-1})`
+({forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.volume_carrier)}`ConvexPolygon.volume_carrier`).
+In particular the area is finite
+({forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.volume_carrier_ne_top)}`ConvexPolygon.volume_carrier_ne_top`),
+the angle sum is less than $`(n - 2) \pi`
+({forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.sum_interiorAngle_lt)}`ConvexPolygon.sum_interiorAngle_lt`),
+an ideal polygon has area $`(n - 2) \pi`, and an ideal triangle has area $`\pi`.
 
 A polygon without ideal vertices is a compact convex polygon, whose area is
-`CompactConvexPolygon.volume_carrier`. A polygon with an ideal vertex has the area and angle sum
-of a convex polygon whose `vertex 0` is `∞` (`ConvexPolygon.exists_vertex_zero_eq_infty`). For
-such a polygon the area of the part of the carrier to the left of the vertical through `vertex k`
-is the sum of the areas of the first `k - 1` triangles of the fan from `∞`
-(`ConvexPolygon.volume_carrier_inter_re_le_of_vertex_zero`), and the angle sum is the sum of
-the finite angles of these triangles (`ConvexPolygon.sum_interiorAngle_eq_of_vertex_zero`). In
-these statements the vertices are indexed by natural numbers `k`, cast to `Fin n` under
-`open Fin.NatCast`.
+{name (full := TauCeti.UpperHalfPlane.CompactConvexPolygon.volume_carrier)}`CompactConvexPolygon.volume_carrier`.
+A polygon with an ideal vertex has the area and angle sum of a convex polygon whose
+$`\operatorname{vertex}(0)` is $`\infty`
+({name (full := TauCeti.UpperHalfPlane.ConvexPolygon.exists_vertex_zero_eq_infty)}`ConvexPolygon.exists_vertex_zero_eq_infty`).
+For such a polygon the area of the part of the carrier to the left of the vertical through
+$`\operatorname{vertex}(k)` is the sum of the areas of the first $`k - 1` triangles of the fan from
+$`\infty`
+({forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.volume_carrier_inter_re_le_of_vertex_zero)}`ConvexPolygon.volume_carrier_inter_re_le_of_vertex_zero`),
+and the angle sum is the sum of the finite angles of these triangles
+({forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.sum_interiorAngle_eq_of_vertex_zero)}`ConvexPolygon.sum_interiorAngle_eq_of_vertex_zero`).
+In these statements the vertices are indexed by natural numbers $`k`, cast to {forward_lean}`Fin n`
+under {syntax command}`open Fin.NatCast`.
 
 ## Main results
 
-* `ConvexPolygon.volume_carrier`: **Gauss–Bonnet for convex polygons with ideal vertices**.
-* `ConvexPolygon.volume_carrier_ne_top`, `ConvexPolygon.toReal_volume_carrier`: the area is
-  finite, equal to the angular defect.
-* `ConvexPolygon.sum_interiorAngle_le`, `ConvexPolygon.sum_interiorAngle_lt`: the angular defect
-  is nonnegative, and in fact positive.
-* `ConvexPolygon.exists_interiorAngle_rotate_lt_pi_div_two`: after relabelling the vertices
-  cyclically, every triangle has acute angles at the ends of side `0`.
-* `ConvexPolygon.volume_carrier_of_forall_eq_inr`: an ideal polygon has area `(n - 2) π`;
-  `ConvexPolygon.volume_carrier_three_of_forall_eq_inr`: an ideal triangle has area `π`.
-* `ConvexPolygon.volume_carrier_three_of_vertex_one_of_vertex_two`: a triangle with two ideal
-  vertices has area `π - α`, for its angle `α` at the third vertex.
-* `volume_rightHalfPlane`, `volume_leftHalfPlane`: by contrast, a half-plane has infinite area.
-* `ConvexPolygon.carrier_subset_closure_leftHalfPlane_of_forall`: the hull property, which follows
-  from finiteness of the area: the carrier lies in every closed half-plane containing the
-  vertices.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.volume_carrier)}`ConvexPolygon.volume_carrier`:
+  *Gauss–Bonnet for convex polygons with ideal vertices*.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.volume_carrier_ne_top)}`ConvexPolygon.volume_carrier_ne_top`,
+  {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.toReal_volume_carrier)}`ConvexPolygon.toReal_volume_carrier`:
+  the area is finite, equal to the angular defect.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.sum_interiorAngle_le)}`ConvexPolygon.sum_interiorAngle_le`,
+  {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.sum_interiorAngle_lt)}`ConvexPolygon.sum_interiorAngle_lt`:
+  the angular defect is nonnegative, and in fact positive.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.exists_interiorAngle_rotate_lt_pi_div_two)}`ConvexPolygon.exists_interiorAngle_rotate_lt_pi_div_two`:
+  after relabelling the vertices cyclically, every triangle has acute angles at the ends of side
+  $`0`.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.volume_carrier_of_forall_eq_inr)}`ConvexPolygon.volume_carrier_of_forall_eq_inr`:
+  an ideal polygon has area $`(n - 2) \pi`;
+  {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.volume_carrier_three_of_forall_eq_inr)}`ConvexPolygon.volume_carrier_three_of_forall_eq_inr`:
+  an ideal triangle has area $`\pi`.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.volume_carrier_three_of_vertex_one_of_vertex_two)}`ConvexPolygon.volume_carrier_three_of_vertex_one_of_vertex_two`:
+  a triangle with two ideal vertices has area $`\pi - \alpha`, for its angle $`\alpha` at the third
+  vertex.
+* {forward (full := TauCeti.UpperHalfPlane.volume_rightHalfPlane)}`volume_rightHalfPlane`,
+  {forward (full := TauCeti.UpperHalfPlane.volume_leftHalfPlane)}`volume_leftHalfPlane`: by
+  contrast, a half-plane has infinite area.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.carrier_subset_closure_leftHalfPlane_of_forall)}`ConvexPolygon.carrier_subset_closure_leftHalfPlane_of_forall`:
+  the hull property, which follows from finiteness of the area: the carrier lies in every closed
+  half-plane containing the vertices.
 
 ## Source
 
-Walkden, *Hyperbolic geometry* (MATH32051 lecture notes, Manchester 2019), Theorem 7.2.1 and
-Remark 2 after it (an ideal triangle has area `π`), Theorem 7.2.2 and its proof ("Cut up P into
+Walkden, _Hyperbolic geometry_ (MATH32051 lecture notes, Manchester 2019), Theorem 7.2.1 and
+Remark 2 after it (an ideal triangle has area $`\pi`), Theorem 7.2.2 and its proof ("Cut up P into
 triangles. Apply Theorem 7.2.1 to each triangle and then sum the areas."), with ideal vertices as
-in §7.1; Katok, *Fuchsian groups, geodesic flows…*, Clay Math. Proc. 10 (2010), Theorem 5.4.
+in §7.1; Katok, _Fuchsian groups, geodesic flows…_, Clay Math. Proc. 10 (2010), Theorem 5.4.
 -/
 
 public section
@@ -87,10 +106,11 @@ namespace ConvexPolygon
 
 variable {n : ℕ} [NeZero n] (P : ConvexPolygon n)
 
-/-! ### A polygon with an ideal vertex at `∞` -/
+/-! ### A polygon with an ideal vertex at $`\infty` -/
 
-/-- If `vertex 0` is `∞`, the angle sum is the sum of the finite angles of the triangles of the
-fan from `∞`, indexed by the casts to `Fin n` of the natural numbers `1 ≤ k < n - 1`. -/
+/-- If $`\operatorname{vertex}(0)` is $`\infty`, the angle sum is the sum of the finite angles of
+the triangles of the fan from $`\infty`, indexed by the casts to {lean}`Fin n` of the natural
+numbers $`1 \le k < n - 1`. -/
 theorem sum_interiorAngle_eq_of_vertex_zero (h₀ : P.vertex 0 = .inr ∞) :
     ∑ i, P.interiorAngle i = ∑ k ∈ Finset.Ico 1 (n - 1),
       (vertexAngle (P.vertex k) (.inr ∞) (P.vertex (k + 1)) +
@@ -123,7 +143,7 @@ theorem sum_interiorAngle_eq_of_vertex_zero (h₀ : P.vertex 0 = .inr ∞) :
   · -- at `vertex (N + 2)`, the next vertex is `∞`
     rw [interiorAngle_def, ← Nat.cast_add_one, Fin.natCast_self, h₀]
 
-/-- The area of a triangle of the fan from `∞`, for an index cast from `ℕ`. -/
+/-- The area of a triangle of the fan from $`\infty`, for an index cast from $`\mathbb{N}`. -/
 private theorem volume_carrier_inter_strip_natCast (h₀ : P.vertex 0 = .inr ∞) {k : ℕ}
     (hk : k ≠ 0) (hkn : k + 1 < n) :
     volume (P.carrier ∩ {z | (toComplex (P.vertex k)).re ≤ z.re ∧
@@ -133,8 +153,8 @@ private theorem volume_carrier_inter_strip_natCast (h₀ : P.vertex 0 = .inr ∞
   P.volume_carrier_inter_strip h₀ (Fin.natCast_ne_zero hk (by omega))
     (by rw [← Nat.cast_add_one]; exact Fin.natCast_ne_zero k.succ_ne_zero hkn)
 
-/-- The two finite angles of a triangle of the fan from `∞`, for an index cast from `ℕ`, sum to
-at most `π`. -/
+/-- The two finite angles of a triangle of the fan from $`\infty`, for an index cast from
+$`\mathbb{N}`, sum to at most $`\pi`. -/
 private theorem vertexAngle_add_vertexAngle_le_pi_natCast (h₀ : P.vertex 0 = .inr ∞) {k : ℕ}
     (hk : k ≠ 0) (hkn : k + 1 < n) :
     vertexAngle (P.vertex k) (.inr ∞) (P.vertex (k + 1)) +
@@ -142,8 +162,9 @@ private theorem vertexAngle_add_vertexAngle_le_pi_natCast (h₀ : P.vertex 0 = .
   P.vertexAngle_add_vertexAngle_le_pi_of_vertex_zero h₀ (Fin.natCast_ne_zero hk (by omega))
     (by rw [← Nat.cast_add_one]; exact Fin.natCast_ne_zero k.succ_ne_zero hkn)
 
-/-- If `vertex 0` is `∞`, the part of the carrier to the left of the vertical through
-`vertex (k + 1)` is cut by the vertical through `vertex k` into two parts whose areas add up. -/
+/-- If $`\operatorname{vertex}(0)` is $`\infty`, the part of the carrier to the left of the vertical
+through $`\operatorname{vertex}(k + 1)` is cut by the vertical through $`\operatorname{vertex}(k)`
+into two parts whose areas add up. -/
 private theorem volume_carrier_inter_re_le_add_one (h₀ : P.vertex 0 = .inr ∞) {k : ℕ}
     (hk : k ≠ 0) (hkn : k + 1 < n) :
     volume (P.carrier ∩ {z | z.re ≤ (toComplex (P.vertex (k + 1))).re}) =
@@ -172,10 +193,11 @@ private theorem volume_carrier_inter_re_le_add_one (h₀ : P.vertex 0 = .inr ∞
     measure_mono_null (fun z hz ↦ le_antisymm hz.1.2 hz.2.2.1) (volume_setOf_re_eq x)
   rw [hsplit, measure_union₀ hmeas.nullMeasurableSet hdisj]
 
-/-- If `vertex 0` is `∞`, the area of the part of the carrier to the left of the vertical through
-`vertex k`, for `0 < k < n`, is the sum of the areas `π - αⱼ - βⱼ` of the first `k - 1` triangles
-of the fan from `∞`, where `αⱼ`, `βⱼ` are the angles of the `j`-th triangle at `vertex j` and
-`vertex (j + 1)`. -/
+/-- If $`\operatorname{vertex}(0)` is $`\infty`, the area of the part of the carrier to the left of
+the vertical through $`\operatorname{vertex}(k)`, for $`0 < k < n`, is the sum of the areas
+$`\pi - \alpha_j - \beta_j` of the first $`k - 1` triangles of the fan from $`\infty`, where
+$`\alpha_j`, $`\beta_j` are the angles of the $`j`-th triangle at $`\operatorname{vertex}(j)` and
+$`\operatorname{vertex}(j + 1)`. -/
 theorem volume_carrier_inter_re_le_of_vertex_zero (h₀ : P.vertex 0 = .inr ∞) {k : ℕ}
     (hk : k ≠ 0) (hkn : k < n) :
     volume (P.carrier ∩ {z | z.re ≤ (toComplex (P.vertex k)).re}) =
@@ -204,7 +226,7 @@ theorem volume_carrier_inter_re_le_of_vertex_zero (h₀ : P.vertex 0 = .inr ∞)
         (by linarith [P.vertexAngle_add_vertexAngle_le_pi_natCast h₀ hk₀ hkn]),
       Finset.sum_Ico_succ_top hk₁]
 
-/-- The Gauss–Bonnet formula for a convex polygon whose `vertex 0` is `∞`. -/
+/-- The Gauss–Bonnet formula for a convex polygon whose $`\operatorname{vertex}(0)` is $`\infty`. -/
 theorem volume_carrier_of_vertex_zero (h₀ : P.vertex 0 = .inr ∞) :
     volume P.carrier = ENNReal.ofReal ((n - 2) * π - ∑ i, P.interiorAngle i) := by
   have hn := P.three_le
@@ -223,10 +245,10 @@ theorem volume_carrier_of_vertex_zero (h₀ : P.vertex 0 = .inr ∞) :
 
 /-! ### Gauss–Bonnet -/
 
-/-- **The Gauss–Bonnet formula for convex hyperbolic polygons with ideal vertices**: the area of
-a convex polygon with `n` vertices in `ℍ ∪ ∂ℍ` is `(n - 2) π` minus the sum of its interior
-angles, the angle at an ideal vertex being `0`.
-Source: Walkden, *Hyperbolic geometry* (MATH32051), Theorem 7.2.2 and §7.1. -/
+/-- *The Gauss–Bonnet formula for convex hyperbolic polygons with ideal vertices*: the area of a
+convex polygon with {lean}`n` vertices in $`\mathbb{H} \cup \partial\mathbb{H}` is $`(n - 2) \pi`
+minus the sum of its interior angles, the angle at an ideal vertex being $`0`. Source: Walkden,
+_Hyperbolic geometry_ (MATH32051), Theorem 7.2.2 and §7.1. -/
 theorem volume_carrier :
     volume P.carrier = ENNReal.ofReal ((n - 2) * π - ∑ i, P.interiorAngle i) := by
   by_cases h : ∀ i, ∃ z : ℍ, P.vertex i = .inl z
@@ -239,7 +261,7 @@ theorem volume_carrier :
     exact Q.volume_carrier_of_vertex_zero hQ₀
 
 /-- The angular defect of a convex polygon is positive: the sum of its interior angles is less
-than `(n - 2) π`, since the carrier has nonempty interior and hence positive area. -/
+than $`(n - 2) \pi`, since the carrier has nonempty interior and hence positive area. -/
 theorem sum_interiorAngle_lt : ∑ i, P.interiorAngle i < (n - 2) * π := by
   have hpos : 0 < volume P.carrier :=
     (isOpen_interior.measure_pos volume P.nonempty_interior_carrier).trans_le
@@ -247,13 +269,13 @@ theorem sum_interiorAngle_lt : ∑ i, P.interiorAngle i < (n - 2) * π := by
   rwa [volume_carrier, ENNReal.ofReal_pos, sub_pos] at hpos
 
 /-- The angular defect of a convex polygon is nonnegative: the sum of its interior angles is at
-most `(n - 2) π`. -/
+most $`(n - 2) \pi`. -/
 theorem sum_interiorAngle_le : ∑ i, P.interiorAngle i ≤ (n - 2) * π :=
   P.sum_interiorAngle_lt.le
 
-/-- **Some side of a triangle has acute angles at both ends.** The angles of a hyperbolic triangle
-add up to less than `π`, so at most one of them is at least `π / 2`. Relabelling the vertices so
-that this side is side `0`, the triangle can be doubled across it. -/
+/-- *Some side of a triangle has acute angles at both ends.* The angles of a hyperbolic triangle add
+up to less than $`\pi`, so at most one of them is at least $`\pi / 2`. Relabelling the vertices so
+that this side is side $`0`, the triangle can be doubled across it. -/
 theorem exists_interiorAngle_rotate_lt_pi_div_two (P : ConvexPolygon 3) :
     ∃ k : Fin 3, (P.rotate k).interiorAngle 0 < π / 2 ∧ (P.rotate k).interiorAngle 1 < π / 2 := by
   have hsum := P.sum_interiorAngle_lt
@@ -278,10 +300,10 @@ theorem toReal_volume_carrier :
     (volume P.carrier).toReal = (n - 2) * π - ∑ i, P.interiorAngle i := by
   rw [volume_carrier, ENNReal.toReal_ofReal (sub_nonneg.2 P.sum_interiorAngle_le)]
 
-/-- **The carrier lies in every closed half-plane containing the vertices.** If every vertex of a
-convex polygon, finite or ideal, is weakly to the left of `geodesicLine g`, then so is the whole
-carrier: otherwise the carrier, whose boundary is made of sides lying in the closed half-plane,
-would contain the whole open right half-plane, which has infinite area. -/
+/-- *The carrier lies in every closed half-plane containing the vertices.* If every vertex of a
+convex polygon, finite or ideal, is weakly to the left of {lean}`geodesicLine g`, then so is the
+whole carrier: otherwise the carrier, whose boundary is made of sides lying in the closed
+half-plane, would contain the whole open right half-plane, which has infinite area. -/
 theorem carrier_subset_closure_leftHalfPlane_of_forall {g : PSL(2, ℝ)}
     (h : ∀ i, P.vertex i ∈ extClosedLeftHalfPlane g) : P.carrier ⊆ closure (leftHalfPlane g) := by
   -- the boundary of the carrier is the union of the sides, which lie in the closed half-plane
@@ -314,22 +336,23 @@ theorem carrier_subset_closure_leftHalfPlane_of_forall {g : PSL(2, ℝ)}
   rw [volume_rightHalfPlane] at hle
   exact P.volume_carrier_ne_top (top_le_iff.1 hle)
 
-/-- An ideal polygon, with all `n` vertices on `∂ℍ`, has area `(n - 2) π`. -/
+/-- An ideal polygon, with all {lean}`n` vertices on $`\partial\mathbb{H}`, has area $`(n - 2) \pi`.
+-/
 theorem volume_carrier_of_forall_eq_inr (h : ∀ i, ∃ ξ : OnePoint ℝ, P.vertex i = .inr ξ) :
     volume P.carrier = ENNReal.ofReal ((n - 2) * π) := by
   rw [volume_carrier, Finset.sum_eq_zero fun i _ ↦
     P.interiorAngle_eq_zero_of_vertex_eq_inr (h i).choose_spec, sub_zero]
 
-/-- **An ideal triangle has area `π`.**
-Source: Walkden, *Hyperbolic geometry* (MATH32051), Remark 2 after Theorem 7.2.1. -/
+/-- *An ideal triangle has area $`\pi`.*
+Source: Walkden, _Hyperbolic geometry_ (MATH32051), Remark 2 after Theorem 7.2.1. -/
 theorem volume_carrier_three_of_forall_eq_inr (P : ConvexPolygon 3)
     (h : ∀ i, ∃ ξ : OnePoint ℝ, P.vertex i = .inr ξ) :
     volume P.carrier = ENNReal.ofReal π := by
   rw [P.volume_carrier_of_forall_eq_inr h]
   norm_num
 
-/-- A triangle with two ideal vertices has area `π - α`, for its angle `α` at the third
-vertex. -/
+/-- A triangle with two ideal vertices has area $`\pi - \alpha`, for its angle $`\alpha` at the
+third vertex. -/
 theorem volume_carrier_three_of_vertex_one_of_vertex_two (P : ConvexPolygon 3) {ξ η : OnePoint ℝ}
     (h₁ : P.vertex 1 = .inr ξ) (h₂ : P.vertex 2 = .inr η) :
     volume P.carrier = ENNReal.ofReal (π - P.interiorAngle 0) := by

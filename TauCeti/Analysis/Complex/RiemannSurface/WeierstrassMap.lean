@@ -15,54 +15,61 @@ import TauCeti.Analysis.Complex.RiemannSurface.FunctionField.Divisor
 import TauCeti.Analysis.SpecialFunctions.Elliptic.Period.Pair
 import TauCeti.Analysis.SpecialFunctions.Elliptic.Torus
 import TauCeti.Geometry.Manifold.Instances.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Weierstrass `℘` function as a degree-two map from a torus to the sphere
+# The Weierstrass {forward_lean}`℘` function as a degree-two map from a torus to the sphere
 
-Let `L` be a period pair and `X = ℂ / L` the complex torus, the orbit space
-`AddAction.orbitRel.Quotient L.lattice ℂ` with its quotient complex structure. The Weierstrass
-function `℘` is elliptic, so it descends to `PeriodPair.torusWeierstrassP L : X → ℂ`, a meromorphic
-function on `X` (`PeriodPair.meromorphicAt_torusWeierstrassP`) with a double pole at the class of
-`0` and no other poles. So it defines a finite holomorphic map
-`PeriodPair.weierstrassSphereMap L : X → ℙ¹` to the Riemann sphere whose only point over `∞` is
-the class of `0`.
+Let $`L` be a period pair and $`X = \mathbb{C} / L` the complex torus, the orbit space the quotient
+{name}`AddAction.orbitRel.Quotient` of $`\mathbb{C}` by the action of the lattice
+{name}`PeriodPair.lattice` of $`L` with its quotient complex structure. The Weierstrass function
+{forward_lean}`℘` is elliptic, so it descends to
+{forward_lean}`PeriodPair.torusWeierstrassP L`$`\colon X \to \mathbb{C}`, a meromorphic function on
+$`X` ({forward}`PeriodPair.meromorphicAt_torusWeierstrassP`) with a double pole at the class of $`0`
+and no other poles. So it defines a finite holomorphic map
+{forward_lean}`PeriodPair.weierstrassSphereMap L`$`\colon X \to \mathbb{P}^1` to the Riemann
+sphere whose only point over $`\infty` is the class of $`0`.
 
-The double pole gives local multiplicity `2` over `∞`
-(`PeriodPair.localMultiplicity_weierstrassSphereMap_zero`), so the map has degree `2`
-(`PeriodPair.degree_weierstrassSphereMap`). The zero divisor is canonical on `X`, so
-Riemann–Hurwitz over the sphere, `deg K = -2 deg f + deg R_f`, gives ramification degree `4`
-(`PeriodPair.ramificationDegree_weierstrassSphereMap`). Since `℘` is even and periodic, the map
-is invariant under `x ↦ -x` and so is not injective near any of the four half-period points
-`0, ω₁/2, ω₂/2, (ω₁ + ω₂)/2` (`PeriodPair.torusHalfPeriods`). These are four distinct points
-(`PeriodPair.ncard_torusHalfPeriods`), so the ramification degree `4` forces simple ramification
-at each of them and nowhere else
-(`PeriodPair.setOf_one_lt_localMultiplicity_weierstrassSphereMap`).
+The double pole gives local multiplicity $`2` over $`\infty`
+({forward}`PeriodPair.localMultiplicity_weierstrassSphereMap_zero`), so the map has degree $`2`
+({forward}`PeriodPair.degree_weierstrassSphereMap`). The zero divisor is canonical on $`X`, so
+Riemann–Hurwitz over the sphere, $`\deg K = -2 \deg f + \deg R_f`, gives ramification degree $`4`
+({forward}`PeriodPair.ramificationDegree_weierstrassSphereMap`). Since {forward_lean}`℘` is even and
+periodic, the map is invariant under $`x \mapsto -x` and so is not injective near any of the four
+half-period points $`0, \omega_1/2, \omega_2/2, (\omega_1 + \omega_2)/2`
+({forward}`PeriodPair.torusHalfPeriods`). These are four distinct points
+({forward}`PeriodPair.ncard_torusHalfPeriods`), so the ramification degree $`4` forces simple
+ramification at each of them and nowhere else
+({forward}`PeriodPair.setOf_one_lt_localMultiplicity_weierstrassSphereMap`).
 
 This is the genus-one Check of the canonical-divisor form of Riemann–Hurwitz: a degree-two map
-from a torus branched at four points gives `0 = -2 · 2 + 4`, where `0` is the degree of every
+from a torus branched at four points gives $`0 = -2 \cdot 2 + 4`, where $`0` is the degree of every
 canonical divisor of the torus. The comparison with the analytic and topological genus is not
 made here.
 
 ## Main declarations
 
-* `PeriodPair.torusWeierstrassP`: `℘` on the torus `ℂ / L`.
-* `PeriodPair.weierstrassSphereMap`: the finite holomorphic map `ℂ / L → ℙ¹` defined by `℘`.
-* `PeriodPair.weierstrassSphereMap_eq_infty_iff`: its only pole is the class of `0`.
-* `PeriodPair.mk_mem_torusHalfPeriods_iff` and
-  `PeriodPair.mem_torusHalfPeriods_iff_two_nsmul_eq_zero`: the half-period points are the classes
-  of the points `z` with `2 z ∈ L`, that is, the `2`-torsion points of the torus.
-* `PeriodPair.degree_weierstrassSphereMap`: it has degree `2`.
-* `PeriodPair.ramificationDegree_weierstrassSphereMap`: it has ramification degree `4`.
-* `PeriodPair.localMultiplicity_weierstrassSphereMap_of_mem` and
-  `PeriodPair.localMultiplicity_weierstrassSphereMap_of_notMem`: it has local multiplicity `2`
-  at the four half-period points and `1` everywhere else.
+* {forward}`PeriodPair.torusWeierstrassP`: {forward_lean}`℘` on the torus $`\mathbb{C} / L`.
+* {forward}`PeriodPair.weierstrassSphereMap`: the finite holomorphic map
+  $`\mathbb{C} / L \to \mathbb{P}^1` defined by {forward_lean}`℘`.
+* {forward}`PeriodPair.weierstrassSphereMap_eq_infty_iff`: its only pole is the class of $`0`.
+* {forward}`PeriodPair.mk_mem_torusHalfPeriods_iff` and
+  {forward}`PeriodPair.mem_torusHalfPeriods_iff_two_nsmul_eq_zero`: the half-period points are the
+  classes of the points $`z` with $`2 z \in L`, that is, the $`2`-torsion points of the torus.
+* {forward}`PeriodPair.degree_weierstrassSphereMap`: it has degree $`2`.
+* {forward}`PeriodPair.ramificationDegree_weierstrassSphereMap`: it has ramification degree $`4`.
+* {forward}`PeriodPair.localMultiplicity_weierstrassSphereMap_of_mem` and
+  {forward}`PeriodPair.localMultiplicity_weierstrassSphereMap_of_notMem`: it has local multiplicity
+  $`2` at the four half-period points and $`1` everywhere else.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
   §17 (the Riemann–Hurwitz formula).
-* Rick Miranda, *Algebraic Curves and Riemann Surfaces*, Graduate Studies in Mathematics 5,
-  American Mathematical Society, 1995, Chapter III §1 (the Weierstrass `℘` function as a map to
+* Rick Miranda, _Algebraic Curves and Riemann Surfaces_, Graduate Studies in Mathematics 5, American
+  Mathematical Society, 1995, Chapter III §1 (the Weierstrass {forward_lean}`℘` function as a map to
   the sphere).
 -/
 
@@ -83,8 +90,8 @@ local notation "mk" => Quotient.mk (AddAction.orbitRel L.lattice ℂ)
 
 /-! ### The Weierstrass function on the torus -/
 
-/-- **The Weierstrass function on the torus** `ℂ / L`: the descent of the elliptic function
-`℘[L]`. Its value at the class of `0` is the junk value `℘[L] 0 = 0`. -/
+/-- *The Weierstrass function on the torus* $`\mathbb{C} / L`: the descent of the elliptic function
+$`\mathcal{P}[L]`. Its value at the class of $`0` is the junk value $`\mathcal{P}[L] 0 = 0`. -/
 def torusWeierstrassP : AddAction.orbitRel.Quotient L.lattice ℂ → ℂ :=
   TauCeti.AddAction.orbitRelQuotientLift ℘[L]
     (map_vadd_of_periodic L.isEllipticFunction_weierstrassP.periodic)
@@ -93,12 +100,12 @@ def torusWeierstrassP : AddAction.orbitRel.Quotient L.lattice ℂ → ℂ :=
 theorem torusWeierstrassP_mk (z : ℂ) : L.torusWeierstrassP (mk z) = ℘[L] z :=
   TauCeti.AddAction.orbitRelQuotientLift_mk z
 
-/-- The Weierstrass function on the torus pulls back to `℘[L]` on `ℂ`. -/
+/-- The Weierstrass function on the torus pulls back to $`\mathcal{P}[L]` on $`\mathbb{C}`. -/
 @[simp]
 theorem torusWeierstrassP_comp_mk : L.torusWeierstrassP ∘ mk = ℘[L] :=
   TauCeti.AddAction.orbitRelQuotientLift_comp_mk
 
-/-- The Weierstrass function on the torus takes the junk value `0` at the class of `0`. -/
+/-- The Weierstrass function on the torus takes the junk value $`0` at the class of $`0`. -/
 @[simp]
 theorem torusWeierstrassP_zero : L.torusWeierstrassP 0 = 0 := by
   rw [← Submodule.orbitRelQuotient_mk_zero L.lattice, torusWeierstrassP_mk, weierstrassP_zero]
@@ -116,7 +123,7 @@ theorem meromorphicAt_torusWeierstrassP (x : AddAction.orbitRel.Quotient L.latti
     MeromorphicAt L.torusWeierstrassP x :=
   L.isEllipticFunction_weierstrassP.meromorphicAt_orbitRelQuotientLift x
 
-/-- **`℘` has a double pole at the class of `0`.** -/
+/-- *{forward_lean}`℘` has a double pole at the class of $`0`.* -/
 @[simp]
 theorem meromorphicOrderAt_torusWeierstrassP_zero :
     meromorphicOrderAt L.torusWeierstrassP 0 = -2 := by
@@ -124,7 +131,7 @@ theorem meromorphicOrderAt_torusWeierstrassP_zero :
     torusWeierstrassP_comp_mk]
   exact L.order_weierstrassP 0 (zero_mem _)
 
-/-- Away from the class of `0`, the Weierstrass function on the torus is continuous. -/
+/-- Away from the class of $`0`, the Weierstrass function on the torus is continuous. -/
 theorem continuousAt_torusWeierstrassP {x : AddAction.orbitRel.Quotient L.lattice ℂ}
     (hx : x ≠ 0) : ContinuousAt L.torusWeierstrassP x := by
   have hmem : chartAt ℂ x x ∉ L.lattice := by
@@ -134,7 +141,7 @@ theorem continuousAt_torusWeierstrassP {x : AddAction.orbitRel.Quotient L.lattic
   exact ((L.analyticOnNhd_weierstrassP _ hmem).continuousAt).comp
     ((chartAt ℂ x).continuousAt (mem_chart_source ℂ x))
 
-/-- The Weierstrass function on the torus is not constant near the class of `0`. -/
+/-- The Weierstrass function on the torus is not constant near the class of $`0`. -/
 theorem not_eventuallyConst_torusWeierstrassP :
     ¬ EventuallyConst L.torusWeierstrassP (𝓝[≠] 0) :=
   not_eventuallyConst_of_meromorphicOrderAt_ne_zero
@@ -143,8 +150,8 @@ theorem not_eventuallyConst_torusWeierstrassP :
 
 /-! ### The map to the sphere -/
 
-/-- **The Weierstrass map** `ℂ / L → ℙ¹`: the finite holomorphic map to the Riemann sphere defined
-by the Weierstrass function on the torus. -/
+/-- *The Weierstrass map* $`\mathbb{C} / L \to \mathbb{P}^1`: the finite holomorphic map to the
+Riemann sphere defined by the Weierstrass function on the torus. -/
 def weierstrassSphereMap :
     FiniteHolomorphicMap (AddAction.orbitRel.Quotient L.lattice ℂ) (OnePoint ℂ) :=
   .ofMeromorphic L.meromorphicAt_torusWeierstrassP L.not_eventuallyConst_torusWeierstrassP
@@ -153,7 +160,7 @@ theorem coe_weierstrassSphereMap :
     ⇑L.weierstrassSphereMap = sphereMap L.torusWeierstrassP :=
   FiniteHolomorphicMap.coe_ofMeromorphic _ _
 
-/-- **The only pole of `℘` on the torus is the class of `0`.** -/
+/-- *The only pole of {forward_lean}`℘` on the torus is the class of $`0`.* -/
 @[simp]
 theorem weierstrassSphereMap_eq_infty_iff {x : AddAction.orbitRel.Quotient L.lattice ℂ} :
     L.weierstrassSphereMap x = ∞ ↔ x = 0 := by
@@ -162,17 +169,17 @@ theorem weierstrassSphereMap_eq_infty_iff {x : AddAction.orbitRel.Quotient L.lat
   by_contra hx
   exact (meromorphicOrderAt_nonneg_of_continuousAt (L.continuousAt_torusWeierstrassP hx)).not_gt h
 
-/-- Away from the class of `0`, the Weierstrass map takes the value of `℘`. -/
+/-- Away from the class of $`0`, the Weierstrass map takes the value of {forward_lean}`℘`. -/
 @[simp]
 theorem weierstrassSphereMap_of_ne_zero {x : AddAction.orbitRel.Quotient L.lattice ℂ}
     (hx : x ≠ 0) : L.weierstrassSphereMap x = L.torusWeierstrassP x := by
   rw [coe_weierstrassSphereMap, sphereMap_of_continuousAt (L.continuousAt_torusWeierstrassP hx)]
 
-/-- The Weierstrass map sends the class of `0` to `∞`. -/
+/-- The Weierstrass map sends the class of $`0` to $`\infty`. -/
 theorem weierstrassSphereMap_zero : L.weierstrassSphereMap 0 = ∞ :=
   L.weierstrassSphereMap_eq_infty_iff.2 rfl
 
-/-- The Weierstrass map is invariant under `x ↦ -x`. -/
+/-- The Weierstrass map is invariant under $`x \mapsto -x`. -/
 @[simp]
 theorem weierstrassSphereMap_neg (x : AddAction.orbitRel.Quotient L.lattice ℂ) :
     L.weierstrassSphereMap (-x) = L.weierstrassSphereMap x := by
@@ -181,8 +188,8 @@ theorem weierstrassSphereMap_neg (x : AddAction.orbitRel.Quotient L.lattice ℂ)
   · rw [L.weierstrassSphereMap_of_ne_zero (neg_ne_zero.2 hx), L.weierstrassSphereMap_of_ne_zero hx,
       torusWeierstrassP_neg]
 
-/-- **The Weierstrass map has local multiplicity `2` at the class of `0`**, the order of the pole
-of `℘`. -/
+/-- *The Weierstrass map has local multiplicity $`2` at the class of $`0`*, the order of the pole
+of {forward_lean}`℘`. -/
 theorem localMultiplicity_weierstrassSphereMap_zero :
     localMultiplicity L.weierstrassSphereMap 0 = 2 := by
   have h := L.weierstrassSphereMap.meromorphicOrderAt_affineChart_comp_of_eq_infty
@@ -198,7 +205,7 @@ theorem localMultiplicity_weierstrassSphereMap_zero :
   have := WithTop.coe_injective h'
   omega
 
-/-- **The Weierstrass map has degree `2`.** -/
+/-- *The Weierstrass map has degree $`2`.* -/
 @[simp]
 theorem degree_weierstrassSphereMap : degree L.weierstrassSphereMap = 2 := by
   have hfib : L.weierstrassSphereMap ⁻¹' {∞} = {0} := by
@@ -207,8 +214,8 @@ theorem degree_weierstrassSphereMap : degree L.weierstrassSphereMap = 2 := by
   rw [degree_eq_localMultiplicity_of_preimage_eq_singleton _ hfib,
     localMultiplicity_weierstrassSphereMap_zero]
 
-/-- **The Weierstrass map has ramification degree `4`**, by Riemann–Hurwitz over the sphere for
-the canonical divisor `0` of the torus. -/
+/-- *The Weierstrass map has ramification degree $`4`*, by Riemann–Hurwitz over the sphere for
+the canonical divisor $`0` of the torus. -/
 @[simp]
 theorem ramificationDegree_weierstrassSphereMap :
     ramificationDegree L.weierstrassSphereMap = 4 := by
@@ -219,7 +226,8 @@ theorem ramificationDegree_weierstrassSphereMap :
 
 /-! ### The branch points -/
 
-/-- The four **half-period points** `0`, `ω₁/2`, `ω₂/2`, `(ω₁ + ω₂)/2` of the torus `ℂ / L`. -/
+/-- The four *half-period points* $`0`, $`\omega_1/2`, $`\omega_2/2`, $`(\omega_1 + \omega_2)/2` of
+the torus $`\mathbb{C} / L`. -/
 def torusHalfPeriods : Set (AddAction.orbitRel.Quotient L.lattice ℂ) :=
   {0, mk (L.ω₁ / 2), mk (L.ω₂ / 2), mk ((L.ω₁ + L.ω₂) / 2)}
 
@@ -227,15 +235,16 @@ theorem torusHalfPeriods_def :
     L.torusHalfPeriods = {0, mk (L.ω₁ / 2), mk (L.ω₂ / 2), mk ((L.ω₁ + L.ω₂) / 2)} :=
   (rfl)
 
-/-- A point of the torus is a half-period point when it is one of the four classes `0`, `ω₁/2`,
-`ω₂/2`, `(ω₁ + ω₂)/2`. -/
+/-- A point of the torus is a half-period point when it is one of the four classes $`0`,
+$`\omega_1/2`, $`\omega_2/2`, $`(\omega_1 + \omega_2)/2`. -/
 @[simp]
 theorem mem_torusHalfPeriods_iff {x : AddAction.orbitRel.Quotient L.lattice ℂ} :
     x ∈ L.torusHalfPeriods ↔
       x = 0 ∨ x = mk (L.ω₁ / 2) ∨ x = mk (L.ω₂ / 2) ∨ x = mk ((L.ω₁ + L.ω₂) / 2) :=
   .rfl
 
-/-- A rational combination `α ω₁ + β ω₂` with a non-integral coefficient is not a period. -/
+/-- A rational combination $`\alpha \omega_1 + \beta \omega_2` with a non-integral coefficient is
+not a period. -/
 private theorem rat_combination_notMem {α β : ℚ} (h : α.den ≠ 1 ∨ β.den ≠ 1) {z : ℂ}
     (hz : z = α * L.ω₁ + β * L.ω₂) : z ∉ L.lattice := by
   rw [hz, mul_ω₁_add_mul_ω₂_mem_lattice]
@@ -263,7 +272,7 @@ theorem ncard_torusHalfPeriods : L.torusHalfPeriods.ncard = 4 := by
   rw [torusHalfPeriods, ncard_insert_of_notMem (by simp [h₁, h₂, h₃]),
     ncard_insert_of_notMem (by simp [h₄, h₅]), ncard_pair h₆]
 
-/-- The half-period points are the classes of the points `h` with `2 h ∈ L`. -/
+/-- The half-period points are the classes of the points $`h` with $`2 h \in L`. -/
 private theorem two_mul_mem_lattice_of_mem_torusHalfPeriods
     {x : AddAction.orbitRel.Quotient L.lattice ℂ} (hx : x ∈ L.torusHalfPeriods) :
     ∃ h : ℂ, 2 * h ∈ L.lattice ∧ mk h = x := by
@@ -273,7 +282,7 @@ private theorem two_mul_mem_lattice_of_mem_torusHalfPeriods
   · exact ⟨_, by simpa [mul_div_cancel₀] using L.ω₂_mem_lattice, rfl⟩
   · exact ⟨_, by simpa [mul_div_cancel₀] using add_mem L.ω₁_mem_lattice L.ω₂_mem_lattice, rfl⟩
 
-/-- **The half-period points are the classes of the points `z` with `2 z ∈ L`.** -/
+/-- *The half-period points are the classes of the points {lean}`z` with $`2 z \in L`.* -/
 theorem mk_mem_torusHalfPeriods_iff (z : ℂ) : mk z ∈ L.torusHalfPeriods ↔ 2 * z ∈ L.lattice := by
   refine ⟨fun hz ↦ ?_, fun hz ↦ ?_⟩
   · obtain ⟨h, h2, hh⟩ := L.two_mul_mem_lattice_of_mem_torusHalfPeriods hz
@@ -300,16 +309,17 @@ theorem mk_mem_torusHalfPeriods_iff (z : ℂ) : mk z ∈ L.torusHalfPeriods ↔ 
   · exact Or.inr (Or.inl (congrArg mk (by ring)))
   · exact Or.inr (Or.inr (Or.inr (congrArg mk (by ring))))
 
-/-- **The half-period points are the `2`-torsion points of the torus.** -/
+/-- *The half-period points are the $`2`-torsion points of the torus.* -/
 theorem mem_torusHalfPeriods_iff_two_nsmul_eq_zero (x : AddAction.orbitRel.Quotient L.lattice ℂ) :
     x ∈ L.torusHalfPeriods ↔ 2 • x = 0 := by
   obtain ⟨z, rfl⟩ := Quotient.mk_surjective x
   rw [mk_mem_torusHalfPeriods_iff, two_nsmul, ← Submodule.orbitRelQuotient_mk_add,
     Submodule.orbitRelQuotient_mk_eq_zero_iff, two_mul]
 
-/-- **The Weierstrass map is ramified at a nonzero half-period point.** Since `℘` is even and
-periodic, it takes the same value at `z` and at `2 h - z`, and these have distinct classes for
-`z ≠ h` near `h`, so the map is injective on no neighbourhood of the class of `h`. -/
+/-- *The Weierstrass map is ramified at a nonzero half-period point.* Since {forward_lean}`℘` is
+even and periodic, it takes the same value at $`z` and at $`2h - z`, and these have distinct classes
+for $`z \ne h` near {lean}`h`, so the map is injective on no neighbourhood of the class of
+{lean}`h`. -/
 private theorem one_lt_localMultiplicity_weierstrassSphereMap_of_two_mul_mem {h : ℂ}
     (h2 : 2 * h ∈ L.lattice) (hh : h ∉ L.lattice) :
     1 < localMultiplicity L.weierstrassSphereMap (mk h) := by
@@ -355,7 +365,7 @@ private theorem one_lt_localMultiplicity_weierstrassSphereMap_of_mem
     (by rwa [Submodule.orbitRelQuotient_mk_eq_zero_iff] at hx0)
 
 open Classical in
-/-- The ramification degree `4` is concentrated at the four half-period points, one at each. -/
+/-- The ramification degree $`4` is concentrated at the four half-period points, one at each. -/
 private theorem localMultiplicity_weierstrassSphereMap_sub_one (x :
     AddAction.orbitRel.Quotient L.lattice ℂ) :
     localMultiplicity L.weierstrassSphereMap x - 1 = if x ∈ L.torusHalfPeriods then 1 else 0 := by
@@ -386,7 +396,7 @@ private theorem localMultiplicity_weierstrassSphereMap_sub_one (x :
     · exact Finset.sum_eq_zero_iff.1 hrest x (Finset.mem_sdiff.2 ⟨hxs, fun h ↦ hx ((ht x).1 h)⟩)
     · simpa [s, g] using hxs
 
-/-- **The Weierstrass map has local multiplicity `2` at each half-period point.** -/
+/-- *The Weierstrass map has local multiplicity $`2` at each half-period point.* -/
 @[simp]
 theorem localMultiplicity_weierstrassSphereMap_of_mem
     {x : AddAction.orbitRel.Quotient L.lattice ℂ} (hx : x ∈ L.torusHalfPeriods) :
@@ -395,7 +405,7 @@ theorem localMultiplicity_weierstrassSphereMap_of_mem
   simp only [hx, ↓reduceIte] at h
   omega
 
-/-- **The Weierstrass map is unramified away from the half-period points.** -/
+/-- *The Weierstrass map is unramified away from the half-period points.* -/
 @[simp]
 theorem localMultiplicity_weierstrassSphereMap_of_notMem
     {x : AddAction.orbitRel.Quotient L.lattice ℂ} (hx : x ∉ L.torusHalfPeriods) :
@@ -405,7 +415,7 @@ theorem localMultiplicity_weierstrassSphereMap_of_notMem
   simp only [hx, ↓reduceIte] at h
   omega
 
-/-- **The branch points of the Weierstrass map are the four half-period points.** -/
+/-- *The branch points of the Weierstrass map are the four half-period points.* -/
 @[simp]
 theorem setOf_one_lt_localMultiplicity_weierstrassSphereMap :
     {x | 1 < localMultiplicity L.weierstrassSphereMap x} = L.torusHalfPeriods := by
@@ -414,7 +424,7 @@ theorem setOf_one_lt_localMultiplicity_weierstrassSphereMap :
   · simp [hx, localMultiplicity_weierstrassSphereMap_of_mem]
   · simp [hx, localMultiplicity_weierstrassSphereMap_of_notMem]
 
-/-- **The genus-one Check of Riemann–Hurwitz.** The Weierstrass map is a degree-two map from the
+/-- *The genus-one Check of Riemann–Hurwitz.* The Weierstrass map is a degree-two map from the
 torus to the sphere, branched at four points, and every canonical divisor `K` of the torus
 satisfies `deg K = -2 deg f + deg R_f` as `0 = -2 · 2 + 4`. -/
 example {K : WeilDivisor (AddAction.orbitRel.Quotient L.lattice ℂ)} (hK : IsCanonicalDivisor K) :

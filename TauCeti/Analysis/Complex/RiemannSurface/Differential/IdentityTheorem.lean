@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Complex.RiemannSurface.Differential.Basic
 
+set_option doc.verso true
+
 /-!
 # Unique continuation for holomorphic differentials
 
@@ -19,7 +21,7 @@ to the coefficient of the differential in each chart.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, §§1 and 9, for unique continuation in charts.
+* O. Forster, _Lectures on Riemann Surfaces_, §§1 and 9, for unique continuation in charts.
 -/
 
 public section
@@ -78,7 +80,7 @@ theorem HolomorphicAt.apply_eq_zero_of_order_eq_top {x : X} (hω : ω.Holomorphi
   rw [← (coeff_eq_iff ω (chart_mem_maximalAtlas x) (mem_chart_source ℂ x)).1 rfl,
     hc, zero_smul]
 
-/-- **Unique continuation.** On a connected surface, a holomorphic differential has infinite
+/-- *Unique continuation.* On a connected surface, a holomorphic differential has infinite
 order at a point exactly when it is the zero differential. -/
 @[simp]
 theorem order_eq_top_iff_eq_zero [PreconnectedSpace X] (hω : ∀ x, ω.HolomorphicAt x) (x : X) :

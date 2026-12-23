@@ -10,51 +10,63 @@ public import TauCeti.Analysis.Complex.HolomorphicFunctions.Bergman.Kernel
 public import TauCeti.MeasureTheory.Measure.Haar.Matrix.SpecialLinearTwo
 import TauCeti.Analysis.Complex.UpperHalfPlane.DiscreteSeries.Continuous
 import TauCeti.MeasureTheory.Group.Lattice.SpecialLinearTwo.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Square integrability of the holomorphic discrete series
 
-Let `π_n` be the weight-`n` action of `SL(2, ℝ)` on the weighted Bergman space `A²_n` of the upper
-half-plane (`TauCeti.holomorphicDiscreteSeries`), and let `K_i ∈ A²_n` be the reproducing kernel
-vector of the point `i`, so that `⟪K_i, u⟫ = u(i)`. For the Haar measure on `SL(2, ℝ)` normalized
-as in `Matrix.SpecialLinearGroup.instMeasureSpaceSL2R` (hyperbolic area on `ℍ` and mass one on the
-stabilizer of `i`), the matrix coefficient `g ↦ ⟪K_i, π_n(g) u⟫` is square integrable with
+Let $`\pi_n` be the weight-$`n` action of $`\operatorname{SL}(2, \mathbb{R})` on the weighted
+Bergman space $`A^2_n` of the upper half-plane ({name}`TauCeti.holomorphicDiscreteSeries`), and let
+$`K_i \in A^2_n` be the reproducing kernel vector of the point $`i`, so that
+$`\langle K_i, u \rangle = u(i)`. For the Haar measure on $`\operatorname{SL}(2, \mathbb{R})`
+normalized as in {name}`Matrix.SpecialLinearGroup.instMeasureSpaceSL2R` (hyperbolic area on
+$`\mathbb{H}` and mass one on the stabilizer of $`i`), the matrix coefficient
+$`g \mapsto \langle K_i, \pi_n(g) u \rangle` is square integrable with
 
-`∫ |⟪K_i, π_n(g) u⟫|² dg = ‖u‖²`
+$`\int |\langle K_i, \pi_n(g) u \rangle|^2 \, dg = \|u\|^2`
 
-for every `u ∈ A²_n` (`TauCeti.eLpNorm_inner_discreteSeriesKernelI`). So the matrix
-coefficients of `π_n` against `K_i` are square integrable
-(`TauCeti.memLp_inner_discreteSeriesKernelI`, using the strong continuity of `π_n`), and the
-coefficient map `u ↦ ⟪K_i, π_n(·) u⟫` is a linear isometry of `A²_n` into `L²(SL(2, ℝ))`
-(`TauCeti.discreteSeriesKernelICoeff`). For `n ≤ 1` the space `A²_n` is zero, so the
-statement is empty there; nonvanishing of `A²_n` and irreducibility of `π_n` for `n ≥ 2`, and
-square integrability of the general coefficients `⟪v, π_n(·) u⟫`, are not proved here.
+for every $`u \in A^2_n` ({forward}`TauCeti.eLpNorm_inner_discreteSeriesKernelI`). So the matrix
+coefficients of $`\pi_n` against $`K_i` are square integrable
+({forward}`TauCeti.memLp_inner_discreteSeriesKernelI`, using the strong continuity of $`\pi_n`), and
+the coefficient map $`u \mapsto \langle K_i, \pi_n(\cdot) u \rangle` is a linear isometry of
+$`A^2_n` into $`L^2(\operatorname{SL}(2, \mathbb{R}))`
+({forward}`TauCeti.discreteSeriesKernelICoeff`). For $`n \le 1` the space $`A^2_n` is zero, so the
+statement is empty there; nonvanishing of $`A^2_n` and irreducibility of $`\pi_n` for $`n \ge 2`,
+and square integrability of the general coefficients $`\langle v, \pi_n(\cdot) u \rangle`, are not
+proved here.
 
-The proof is a change of variables. Since `Im(g • i) = |j(g, i)| ^ (-2)`, the value
-`(π_n(g⁻¹) u)(i) = j(g, i) ^ (-n) u(g • i)` satisfies
-`|(π_n(g⁻¹) u)(i)|² = Im(g • i) ^ n |u(g • i)|²`, a function of `g • i` alone. The orbit map
-`g ↦ g • i` carries the Haar measure to the hyperbolic area `y ^ (-2) dx dy`
-(`Matrix.SpecialLinearGroup.measurePreserving_smul_I`), so the integral over `SL(2, ℝ)` is
-`∫_ℍ y ^ n |u|² y ^ (-2) dx dy = ‖u‖²`; the Haar measure is inversion invariant, which
-turns `π_n(g⁻¹)` into `π_n(g)`.
+The proof is a change of variables. Since $`\operatorname{Im}(g \cdot i) = |j(g, i)|^{-2}`, the
+value $`(\pi_n(g^{-1}) u)(i) = j(g, i)^{-n} u(g \cdot i)` satisfies
+$`|(\pi_n(g^{-1}) u)(i)|^2 = \operatorname{Im}(g \cdot i)^n |u(g \cdot i)|^2`, a function of
+$`g \cdot i` alone. The orbit map $`g \mapsto g \cdot i` carries the Haar measure to the hyperbolic
+area $`y^{-2} dx dy` ({name}`Matrix.SpecialLinearGroup.measurePreserving_smul_I`), so the integral
+over $`\operatorname{SL}(2, \mathbb{R})` is
+$`\int_{\mathbb{H}} y^n |u|^2 y^{-2} \, dx \, dy = \|u\|^2`; the Haar measure is inversion
+invariant, which turns $`\pi_n(g^{-1})` into $`\pi_n(g)`.
 
 ## Main results
 
-* `TauCeti.inner_discreteSeriesKernelI_holomorphicDiscreteSeries`: the matrix coefficients of `K_i`
-  are `⟪K_i, π_n(g) x⟫ = j(g⁻¹, i) ^ (-n) x(g⁻¹ • i)`.
-* `TauCeti.discreteSeriesKernelI_eq_zero_iff`: `K_i = 0` if and only if `K(i, i) = 0`.
-* `TauCeti.lintegral_enorm_discreteSeriesFun_inv_I_sq`: for `f` continuous on `ℍ`,
-  `∫ |(π_n(g⁻¹) f)(i)|² dg = ∫ |f|² y ^ (n - 2) dx dy`.
-* `TauCeti.lintegral_enorm_inner_discreteSeriesKernelI_sq` and
-  `TauCeti.eLpNorm_inner_discreteSeriesKernelI`: `‖⟪K_i, π_n(·) u⟫‖_{L²} = ‖u‖`.
-* `TauCeti.memLp_inner_discreteSeriesKernelI`: `⟪K_i, π_n(·) u⟫ ∈ L²(SL(2, ℝ))`.
-* `TauCeti.discreteSeriesKernelICoeff n : A²_n →ₗᵢ[ℂ] L²(SL(2, ℝ))`, the coefficient map
-  `u ↦ ⟪K_i, π_n(·) u⟫`.
+* {forward}`TauCeti.inner_discreteSeriesKernelI_holomorphicDiscreteSeries`: the matrix coefficients
+  of $`K_i` are $`\langle K_i, \pi_n(g) x \rangle = j(g^{-1}, i)^{-n} x(g^{-1} \cdot i)`.
+* {forward}`TauCeti.discreteSeriesKernelI_eq_zero_iff`: $`K_i = 0` if and only if $`K(i, i) = 0`.
+* {forward}`TauCeti.lintegral_enorm_discreteSeriesFun_inv_I_sq`: for $`f` continuous on
+  $`\mathbb{H}`, $`\int |(\pi_n(g^{-1}) f)(i)|^2 \, dg = \int |f|^2 y^{n - 2} \, dx \, dy`.
+* {forward}`TauCeti.lintegral_enorm_inner_discreteSeriesKernelI_sq` and
+  {forward}`TauCeti.eLpNorm_inner_discreteSeriesKernelI`:
+  $`\|\langle K_i, \pi_n(\cdot) u \rangle\|_{L^2} = \|u\|`.
+* {forward}`TauCeti.memLp_inner_discreteSeriesKernelI`:
+  $`\langle K_i, \pi_n(\cdot) u \rangle \in L^2(\operatorname{SL}(2, \mathbb{R}))`.
+* {forward}`TauCeti.discreteSeriesKernelICoeff`, the $`\mathbb{C}`-linear isometry
+  $`A^2_n \to L^2(\operatorname{SL}(2, \mathbb{R}))` given by the coefficient map
+  $`u \mapsto \langle K_i, \pi_n(\cdot) u \rangle`.
 
 ## References
 
-* Goodman–de la Harpe–Jones, *Coxeter Graphs and Towers of Algebras*, §3.3, pp. 142–148
-  (square-integrable representations and the holomorphic discrete series of `PSL₂(ℝ)`).
+* Goodman–de la Harpe–Jones, _Coxeter Graphs and Towers of Algebras_, §3.3, pp. 142–148
+  (square-integrable representations and the holomorphic discrete series of
+  $`\operatorname{PSL}_2(\mathbb{R})`).
 -/
 
 public noncomputable section
@@ -66,15 +78,17 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- At the point `i`, `|(π_n(g⁻¹) f)(i)|² = Im(g • i) ^ n |f(g • i)|²`. -/
+/-- At the point $`i`,
+$`|(\pi_n(g^{-1}) f)(i)|^2 = \operatorname{Im}(g \cdot i)^n |f(g \cdot i)|^2`. -/
 theorem enorm_discreteSeriesFun_inv_I_sq (g : SL(2, ℝ)) (f : ℂ → ℂ) :
     ‖discreteSeriesFun n g⁻¹ f (UpperHalfPlane.I : ℂ)‖ₑ ^ 2 =
       ENNReal.ofReal ((g • UpperHalfPlane.I).im ^ n) * ‖f ↑(g • UpperHalfPlane.I)‖ₑ ^ 2 := by
   simpa using ofReal_im_pow_mul_enorm_discreteSeriesFun_sq (n := n) g⁻¹ f UpperHalfPlane.I
 
-/-- **Change of variables to the upper half-plane.** For `f` continuous on `ℍ`,
-`∫ |(π_n(g⁻¹) f)(i)|² dg = ∫ |f|² y ^ (n - 2) dx dy`, for the Haar measure of `SL(2, ℝ)` that the
-orbit map `g ↦ g • i` carries to the hyperbolic area. -/
+/-- *Change of variables to the upper half-plane.* For {lean}`f` continuous on $`\mathbb{H}`,
+$`\int |(\pi_n(g^{-1}) f)(i)|^2 \, dg = \int |f|^2 y^{n - 2} \, dx \, dy`, for the Haar measure of
+$`\operatorname{SL}(2, \mathbb{R})` that the orbit map $`g \mapsto g \cdot i` carries to the
+hyperbolic area. -/
 theorem lintegral_enorm_discreteSeriesFun_inv_I_sq {f : ℂ → ℂ}
     (hf : ContinuousOn f UpperHalfPlane.upperHalfPlaneSet) :
     ∫⁻ g : SL(2, ℝ), ‖discreteSeriesFun n g⁻¹ f (UpperHalfPlane.I : ℂ)‖ₑ ^ 2 =
@@ -89,29 +103,30 @@ theorem lintegral_enorm_discreteSeriesFun_inv_I_sq {f : ℂ → ℂ}
     (((UpperHalfPlane.continuous_im.pow n).measurable.ennreal_ofReal).mul
       (hcont.measurable.eNorm.pow_const 2))
 
-/-- The reproducing kernel vector `K_i ∈ A²_n` of the point `i`, characterized by
-`⟪K_i, u⟫ = u(i)` (`TauCeti.inner_discreteSeriesKernelI`). -/
+/-- The reproducing kernel vector $`K_i \in A^2_n` of the point $`i`, characterized by
+$`\langle K_i, u \rangle = u(i)` ({forward}`TauCeti.inner_discreteSeriesKernelI`). -/
 def discreteSeriesKernelI (n : ℕ) : discreteSeriesSpace n :=
   RKHS.kerFun (discreteSeriesSpace n) ⟨Complex.I, mem_upperHalfPlaneOpens.2 (by simp)⟩ 1
 
-/-- Unfolding lemma for `TauCeti.discreteSeriesKernelI`. -/
+/-- Unfolding lemma for {name}`TauCeti.discreteSeriesKernelI`. -/
 theorem discreteSeriesKernelI_def (n : ℕ) :
     discreteSeriesKernelI n =
       RKHS.kerFun (discreteSeriesSpace n) ⟨Complex.I, mem_upperHalfPlaneOpens.2 (by simp)⟩ 1 :=
   (rfl)
 
-/-- The reproducing property of `K_i`: `⟪K_i, u⟫ = u(i)`. -/
+/-- The reproducing property of $`K_i`: $`\langle K_i, u \rangle = u(i)`. -/
 theorem inner_discreteSeriesKernelI (u : discreteSeriesSpace n) :
     ⟪discreteSeriesKernelI n, u⟫_ℂ = WeightedBergmanSpace.representative u Complex.I :=
   WeightedBergmanSpace.kerFun_one_inner _ u
 
-/-- `K_i` vanishes exactly when its value at `i` does. -/
+/-- $`K_i` vanishes exactly when its value at $`i` does. -/
 theorem discreteSeriesKernelI_eq_zero_iff :
     discreteSeriesKernelI n = 0 ↔
       WeightedBergmanSpace.representative (discreteSeriesKernelI n) Complex.I = 0 := by
   rw [← inner_self_eq_zero (𝕜 := ℂ), inner_discreteSeriesKernelI]
 
-/-- The matrix coefficients of `K_i` are `⟪K_i, π_n(g) x⟫ = j(g⁻¹, i) ^ (-n) x(g⁻¹ • i)`. -/
+/-- The matrix coefficients of $`K_i` are
+$`\langle K_i, \pi_n(g) x \rangle = j(g^{-1}, i)^{-n} x(g^{-1} \cdot i)`. -/
 theorem inner_discreteSeriesKernelI_holomorphicDiscreteSeries (g : SL(2, ℝ))
     (x : discreteSeriesSpace n) :
     ⟪discreteSeriesKernelI n, holomorphicDiscreteSeries n g x⟫_ℂ =
@@ -120,8 +135,9 @@ theorem inner_discreteSeriesKernelI_holomorphicDiscreteSeries (g : SL(2, ℝ))
   rw [inner_discreteSeriesKernelI]
   exact representative_holomorphicDiscreteSeries g x UpperHalfPlane.I
 
-/-- **Square integrability of the `K_i` matrix coefficients**, integral form: for the kernel
-vector `K_i` of the point `i`, `∫ |⟪K_i, π_n(g) u⟫|² dg = ∫ |u|² y ^ (n - 2) dx dy`. -/
+/-- *Square integrability of the $`K_i` matrix coefficients*, integral form: for the kernel vector
+$`K_i` of the point $`i`,
+$`\int |\langle K_i, \pi_n(g) u \rangle|^2 \, dg = \int |u|^2 y^{n - 2} \, dx \, dy`. -/
 theorem lintegral_enorm_inner_discreteSeriesKernelI_sq (u : discreteSeriesSpace n) :
     ∫⁻ g : SL(2, ℝ),
         ‖⟪discreteSeriesKernelI n, holomorphicDiscreteSeries n g u⟫_ℂ‖ₑ ^ 2 =
@@ -138,11 +154,13 @@ theorem lintegral_enorm_inner_discreteSeriesKernelI_sq (u : discreteSeriesSpace 
   exact lintegral_enorm_discreteSeriesFun_inv_I_sq
     (WeightedBergmanSpace.differentiableOn_representative_upperHalfPlane u).continuousOn
 
-/-- **Square integrability of the `K_i` matrix coefficients**: for the kernel vector `K_i` of the
-point `i`, the matrix coefficient `g ↦ ⟪K_i, π_n(g) u⟫` has `L²` norm `‖u‖` for the Haar measure of
-`SL(2, ℝ)` normalized by the hyperbolic area of `ℍ` and mass one on the stabilizer of `i`. So the
-coefficient map `u ↦ ⟪K_i, π_n(·) u⟫` is an isometry of `A²_n` into `L²(SL(2, ℝ))`; this is
-trivial when `A²_n = 0`, and nonvanishing of `A²_n` is not proved here. -/
+/-- *Square integrability of the $`K_i` matrix coefficients*: for the kernel vector $`K_i` of the
+point $`i`, the matrix coefficient $`g \mapsto \langle K_i, \pi_n(g) u \rangle` has $`L^2` norm
+$`\|u\|` for the Haar measure of $`\operatorname{SL}(2, \mathbb{R})` normalized by the hyperbolic
+area of $`\mathbb{H}` and mass one on the stabilizer of $`i`. So the coefficient map
+$`u \mapsto \langle K_i, \pi_n(\cdot) u \rangle` is an isometry of $`A^2_n` into
+$`L^2(\operatorname{SL}(2, \mathbb{R}))`; this is trivial when $`A^2_n = 0`, and nonvanishing of
+$`A^2_n` is not proved here. -/
 theorem eLpNorm_inner_discreteSeriesKernelI (u : discreteSeriesSpace n) :
     eLpNorm (fun g : SL(2, ℝ) ↦
         ⟪discreteSeriesKernelI n, holomorphicDiscreteSeries n g u⟫_ℂ) 2
@@ -155,8 +173,9 @@ theorem eLpNorm_inner_discreteSeriesKernelI (u : discreteSeriesSpace n) :
     ← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]
   norm_num
 
-/-- **Square integrability of the `K_i` matrix coefficients**, `MemLp` form: the matrix
-coefficient `g ↦ ⟪K_i, π_n(g) u⟫` lies in `L²(SL(2, ℝ))`. -/
+/-- *Square integrability of the $`K_i` matrix coefficients*, {name}`MemLp` form: the matrix
+coefficient $`g \mapsto \langle K_i, \pi_n(g) u \rangle` lies in
+$`L^2(\operatorname{SL}(2, \mathbb{R}))`. -/
 theorem memLp_inner_discreteSeriesKernelI (u : discreteSeriesSpace n) :
     MemLp (fun g : SL(2, ℝ) ↦ ⟪discreteSeriesKernelI n, holomorphicDiscreteSeries n g u⟫_ℂ) 2
       volume :=
@@ -164,9 +183,9 @@ theorem memLp_inner_discreteSeriesKernelI (u : discreteSeriesSpace n) :
     rw [eLpNorm_inner_discreteSeriesKernelI]
     exact ENNReal.ofReal_lt_top)
 
-/-- **The coefficient map** `u ↦ ⟪K_i, π_n(·) u⟫` of the kernel vector `K_i`, as a linear isometry
-of `A²_n` into `L²(SL(2, ℝ))` for the Haar measure normalized as in
-`Matrix.SpecialLinearGroup.instMeasureSpaceSL2R`. -/
+/-- *The coefficient map* $`u \mapsto \langle K_i, \pi_n(\cdot) u \rangle` of the kernel vector
+$`K_i`, as a linear isometry of $`A^2_n` into $`L^2(\operatorname{SL}(2, \mathbb{R}))` for the Haar
+measure normalized as in {name}`Matrix.SpecialLinearGroup.instMeasureSpaceSL2R`. -/
 def discreteSeriesKernelICoeff (n : ℕ) :
     discreteSeriesSpace n →ₗᵢ[ℂ] Lp ℂ 2 (volume : Measure SL(2, ℝ)) where
   toFun u := (memLp_inner_discreteSeriesKernelI u).toLp _
@@ -182,7 +201,8 @@ def discreteSeriesKernelICoeff (n : ℕ) :
     rw [LinearMap.coe_mk, AddHom.coe_mk, Lp.norm_toLp, eLpNorm_inner_discreteSeriesKernelI,
       ENNReal.toReal_ofReal (norm_nonneg u)]
 
-/-- `TauCeti.discreteSeriesKernelICoeff n u` is the class of `g ↦ ⟪K_i, π_n(g) u⟫`. -/
+/-- {lean}`TauCeti.discreteSeriesKernelICoeff n u` is the class of
+$`g \mapsto \langle K_i, \pi_n(g) u \rangle`. -/
 theorem coeFn_discreteSeriesKernelICoeff (u : discreteSeriesSpace n) :
     discreteSeriesKernelICoeff n u =ᵐ[volume]
       fun g : SL(2, ℝ) ↦ ⟪discreteSeriesKernelI n, holomorphicDiscreteSeries n g u⟫_ℂ :=

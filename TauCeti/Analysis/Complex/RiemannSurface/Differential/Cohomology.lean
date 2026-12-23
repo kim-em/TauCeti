@@ -11,61 +11,68 @@ public import TauCeti.Topology.Sheaves.Cech.Colimit
 import TauCeti.Analysis.Complex.RiemannSurface.Differential.FiniteDimensional
 import TauCeti.Analysis.Complex.RiemannSurface.Differential.Sphere
 import TauCeti.Topology.Sheaves.GlobalSections
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Čech cohomology of differential sheaves
 
-Let `ω` be a `1`-form on a compact Riemann surface `X` which is meromorphic and of finite order
-everywhere, and let `K = div ω`. Division by `ω` identifies the sheaf `Ω_D` of meromorphic
-`1`-forms with divisor at least `-D` with the divisor sheaf `𝒪_(D + K)`
-(`TauCeti.RiemannSurface.differentialSheafIsoDivisorSheafAdd`). Čech cohomology is a functor of
-the coefficient presheaf, so this isomorphism of sheaves induces isomorphisms
-`Hⁿ(X, Ω_D) ≅ Hⁿ(X, 𝒪_(D + K))` in every degree `n`
-(`TauCeti.RiemannSurface.differentialSheafCechCohomologyIso`). These are the identifications
-through which Serre duality `H¹(X, 𝒪_D)^* ≅ H⁰(X, Ω_(-D))` and `h⁰(K) = dim H¹(X, 𝒪)` pass between
-differentials and divisor sheaves.
+Let $`\omega` be a $`1`-form on a compact Riemann surface $`X` which is meromorphic and of finite
+order everywhere, and let $`K = \operatorname{div}(\omega)`. Division by $`\omega` identifies the
+sheaf $`\Omega_D` of meromorphic $`1`-forms with divisor at least $`-D` with the divisor sheaf
+$`\mathcal{O}_{D + K}` ({name}`TauCeti.RiemannSurface.differentialSheafIsoDivisorSheafAdd`). Čech
+cohomology is a functor of the coefficient presheaf, so this isomorphism of sheaves induces
+isomorphisms $`H^n(X, \Omega_D) \cong H^n(X, \mathcal{O}_{D + K})` in every degree $`n`
+({forward}`TauCeti.RiemannSurface.differentialSheafCechCohomologyIso`). These are the
+identifications through which Serre duality $`H^1(X, \mathcal{O}_D)^* \cong H^0(X, \Omega_{-D})` and
+$`h^0(K) = \dim H^1(X, \mathcal{O})` pass between differentials and divisor sheaves.
 
-In degree `0` the isomorphism is the map of global sections `η ↦ η / ω`, read through the
-identification of degree `0` Čech cohomology of a sheaf with its global sections; this is
-`TauCeti.Topology.cechCohomologyZeroIso_hom_naturality` after rewriting with
-`TauCeti.RiemannSurface.differentialSheafCechCohomologyIso_hom`. In particular `H⁰(X, Ω_D)` is
-finite-dimensional on a compact connected surface, with no nonzero meromorphic `1`-form assumed
-to exist
-(`TauCeti.RiemannSurface.finiteDimensional_cechCohomology_zero_differentialSheaf`). That a
-nonzero meromorphic `1`-form exists is not proved here, so `ω` is a hypothesis of
-`TauCeti.RiemannSurface.differentialSheafCechCohomologyIso`.
+In degree $`0` the isomorphism is the map of global sections $`\eta \mapsto \eta / \omega`, read
+through the identification of degree $`0` Čech cohomology of a sheaf with its global sections; this
+is {name}`TauCeti.Topology.cechCohomologyZeroIso_hom_naturality` after rewriting with
+{forward}`TauCeti.RiemannSurface.differentialSheafCechCohomologyIso_hom`. In particular
+$`H^0(X, \Omega_D)` is finite-dimensional on a compact connected surface, with no nonzero
+meromorphic $`1`-form assumed to exist
+({forward}`TauCeti.RiemannSurface.finiteDimensional_cechCohomology_zero_differentialSheaf`). That a
+nonzero meromorphic $`1`-form exists is not proved here, so $`\omega` is a hypothesis of
+{forward}`TauCeti.RiemannSurface.differentialSheafCechCohomologyIso`.
 
-Only the existence of a `1`-form which is meromorphic and of finite order everywhere, that is, of
-a canonical divisor (`TauCeti.RiemannSurface.IsCanonicalDivisor`), is needed for the existence of
-the comparison: for every canonical divisor `K` the cohomology of `Ω_D` is isomorphic to that of
-`𝒪_(D + K)`
-(`nonempty_iso_cechCohomology_differentialSheaf_divisorSheaf_add_of_isCanonicalDivisor`);
-on the Riemann sphere, `div dz = -2[∞]`, so `Ω_D` has the cohomology of `𝒪_(D - 2[∞])`
-(`nonempty_iso_cechCohomology_differentialSheaf_divisorSheaf_add_neg_two_infty`). These
-statements only assert that an isomorphism exists; the isomorphisms induced by different
-choices of `ω` are not compared here.
-A finite holomorphic map to the Riemann sphere supplies a canonical divisor, by pulling back
-`dz` (see `TauCeti.Analysis.Complex.RiemannSurface.Differential.RiemannHurwitz`).
+Only the existence of a $`1`-form which is meromorphic and of finite order everywhere, that is, of a
+canonical divisor ({name}`TauCeti.RiemannSurface.IsCanonicalDivisor`), is needed for the existence
+of the comparison: for every canonical divisor $`K` the cohomology of $`\Omega_D` is isomorphic to
+that of $`\mathcal{O}_{D + K}`
+({forward (full := TauCeti.RiemannSurface.nonempty_iso_cechCohomology_differentialSheaf_divisorSheaf_add_of_isCanonicalDivisor)}`nonempty_iso_cechCohomology_differentialSheaf_divisorSheaf_add_of_isCanonicalDivisor`);
+on the Riemann sphere, $`\operatorname{div}(dz) = -2[\infty]`, so $`\Omega_D` has the cohomology of
+$`\mathcal{O}_{D - 2[\infty]}`
+({forward (full := TauCeti.RiemannSurface.nonempty_iso_cechCohomology_differentialSheaf_divisorSheaf_add_neg_two_infty)}`nonempty_iso_cechCohomology_differentialSheaf_divisorSheaf_add_neg_two_infty`).
+These statements only assert that an isomorphism exists; the isomorphisms induced by different
+choices of $`\omega` are not compared here. A finite holomorphic map to the Riemann sphere supplies
+a canonical divisor, by pulling back $`dz` (see
+{module -checked}`TauCeti.Analysis.Complex.RiemannSurface.Differential.RiemannHurwitz`).
 
 ## Main definitions
 
-* `TauCeti.RiemannSurface.differentialSheafCechCohomologyIso`: `Hⁿ(X, Ω_D) ≅ Hⁿ(X, 𝒪_(D + K))`.
+* {forward}`TauCeti.RiemannSurface.differentialSheafCechCohomologyIso`:
+  $`H^n(X, \Omega_D) \cong H^n(X, \mathcal{O}_{D + K})`.
 
 ## Main results
 
-* `TauCeti.RiemannSurface.finiteDimensional_cechCohomology_zero_differentialSheaf`: `H⁰(X, Ω_D)`
-  is finite-dimensional on a compact connected surface.
-* `nonempty_iso_cechCohomology_differentialSheaf_divisorSheaf_add_of_isCanonicalDivisor`:
-  `Hⁿ(X, Ω_D) ≅ Hⁿ(X, 𝒪_(D + K))` for every canonical divisor `K` of a compact surface.
-* `IsCanonicalDivisor.finrank_differentialSections_eq`: `h⁰(Ω_D) = h⁰(𝒪_(D + K))` for every
-  canonical divisor `K`.
-* `nonempty_iso_cechCohomology_differentialSheaf_divisorSheaf_add_neg_two_infty`:
-  `Hⁿ(ℙ¹, Ω_D) ≅ Hⁿ(ℙ¹, 𝒪_(D - 2[∞]))` on the Riemann sphere.
+* {forward}`TauCeti.RiemannSurface.finiteDimensional_cechCohomology_zero_differentialSheaf`:
+  $`H^0(X, \Omega_D)` is finite-dimensional on a compact connected surface.
+* {forward (full := TauCeti.RiemannSurface.nonempty_iso_cechCohomology_differentialSheaf_divisorSheaf_add_of_isCanonicalDivisor)}`nonempty_iso_cechCohomology_differentialSheaf_divisorSheaf_add_of_isCanonicalDivisor`:
+  $`H^n(X, \Omega_D) \cong H^n(X, \mathcal{O}_{D + K})` for every canonical divisor $`K` of a
+  compact surface.
+* {forward (full := TauCeti.RiemannSurface.IsCanonicalDivisor.finrank_differentialSections_eq)}`IsCanonicalDivisor.finrank_differentialSections_eq`:
+  $`h^0(\Omega_D) = h^0(\mathcal{O}_{D + K})` for every canonical divisor $`K`.
+* {forward (full := TauCeti.RiemannSurface.nonempty_iso_cechCohomology_differentialSheaf_divisorSheaf_add_neg_two_infty)}`nonempty_iso_cechCohomology_differentialSheaf_divisorSheaf_add_neg_two_infty`:
+  $`H^n(\mathbb{P}^1, \Omega_D) \cong H^n(\mathbb{P}^1, \mathcal{O}_{D - 2[\infty]})` on the Riemann
+  sphere.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
-  §17 (the sheaves `Ω_D`, `Ω_D ≅ 𝒪_(D + K)` and their cohomology).
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
+  §17 (the sheaves $`\Omega_D`, $`\Omega_D \cong \mathcal{O}_{D + K}` and their cohomology).
 -/
 
 public noncomputable section
@@ -84,10 +91,11 @@ section Iso
 variable {X : Type u} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(ℂ) 1 X]
   [CompactSpace X]
 
-/-- **`Hⁿ(X, Ω_D) ≅ Hⁿ(X, 𝒪_(D + div ω))`.** On a compact Riemann surface, a `1`-form `ω` which
-is meromorphic and of finite order everywhere identifies the degree `n` Čech cohomology of the
-sheaf `Ω_D` with that of the divisor sheaf of `D + div ω`. It is the map induced on Čech
-cohomology by division by `ω` (`TauCeti.RiemannSurface.differentialSheafIsoDivisorSheafAdd`). -/
+/-- *$`H^n(X, \Omega_D) \cong H^n(X, \mathcal{O}_{D + \operatorname{div}(\omega)})`.* On a compact
+Riemann surface, a $`1`-form {lean}`ω` which is meromorphic and of finite order everywhere
+identifies the degree {lean}`n` Čech cohomology of the sheaf $`\Omega_D` with that of the divisor
+sheaf of $`D + \operatorname{div}(\omega)`. It is the map induced on Čech cohomology by division by
+{lean}`ω` ({name}`TauCeti.RiemannSurface.differentialSheafIsoDivisorSheafAdd`). -/
 def differentialSheafCechCohomologyIso (ω : OneForm X) (hω : ∀ x, ω.MeromorphicAt x)
     (hω₀ : ∀ x, ω.order x ≠ ⊤) (D : WeilDivisor X) (n : ℕ) :
     (Topology.cechCohomology (TopCat.of X) (ModuleCat.{u} ℂ) n).obj (differentialSheaf D).obj ≅
@@ -99,8 +107,9 @@ def differentialSheafCechCohomologyIso (ω : OneForm X) (hω : ∀ x, ω.Meromor
 variable {ω : OneForm X} (hω : ∀ x, ω.MeromorphicAt x) (hω₀ : ∀ x, ω.order x ≠ ⊤)
   (D : WeilDivisor X)
 
-/-- The isomorphism `Hⁿ(X, Ω_D) ≅ Hⁿ(X, 𝒪_(D + div ω))` is the map induced on Čech cohomology by
-the isomorphism of sheaves `Ω_D ≅ 𝒪_(D + div ω)`. -/
+/-- The isomorphism $`H^n(X, \Omega_D) \cong H^n(X, \mathcal{O}_{D + \operatorname{div}(\omega)})`
+is the map induced on Čech cohomology by the isomorphism of sheaves
+$`\Omega_D \cong \mathcal{O}_{D + \operatorname{div}(\omega)}`. -/
 @[simp]
 theorem differentialSheafCechCohomologyIso_hom (n : ℕ) :
     (differentialSheafCechCohomologyIso ω hω hω₀ D n).hom =
@@ -108,8 +117,9 @@ theorem differentialSheafCechCohomologyIso_hom (n : ℕ) :
         (differentialSheafIsoDivisorSheafAdd ω hω hω₀ D).hom.hom :=
   (rfl)
 
-/-- The inverse of `Hⁿ(X, Ω_D) ≅ Hⁿ(X, 𝒪_(D + div ω))` is the map induced on Čech cohomology by
-multiplication by `ω`, the inverse of `Ω_D ≅ 𝒪_(D + div ω)`. -/
+/-- The inverse of $`H^n(X, \Omega_D) \cong H^n(X, \mathcal{O}_{D + \operatorname{div}(\omega)})` is
+the map induced on Čech cohomology by multiplication by {lean}`ω`, the inverse of
+$`\Omega_D \cong \mathcal{O}_{D + \operatorname{div}(\omega)}`. -/
 @[simp]
 theorem differentialSheafCechCohomologyIso_inv (n : ℕ) :
     (differentialSheafCechCohomologyIso ω hω hω₀ D n).inv =
@@ -117,9 +127,10 @@ theorem differentialSheafCechCohomologyIso_inv (n : ℕ) :
         (differentialSheafIsoDivisorSheafAdd ω hω hω₀ D).inv.hom :=
   (rfl)
 
-/-- **`H⁰(X, Ω_D)` is finite-dimensional.** On a compact connected Riemann surface the degree `0`
-Čech cohomology of `Ω_D` is finite-dimensional for every divisor `D`, since it is the space of
-global sections of `Ω_D`. No nonzero meromorphic `1`-form is assumed to exist. -/
+/-- *$`H^0(X, \Omega_D)` is finite-dimensional.* On a compact connected Riemann surface the degree
+$`0` Čech cohomology of $`\Omega_D` is finite-dimensional for every divisor {lean}`D`, since it is
+the space of global sections of $`\Omega_D`. No nonzero meromorphic $`1`-form is assumed to exist.
+-/
 instance finiteDimensional_cechCohomology_zero_differentialSheaf [ConnectedSpace X] :
     FiniteDimensional ℂ
       ((Topology.cechCohomology (TopCat.of X) (ModuleCat.{u} ℂ) 0).obj
@@ -133,9 +144,10 @@ section Canonical
 variable {X : Type u} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(ℂ) 1 X]
   [CompactSpace X]
 
-/-- **`Hⁿ(X, Ω_D) ≅ Hⁿ(X, 𝒪_(D + K))` for every canonical divisor `K`.** On a compact Riemann
-surface, if `K` is the divisor of some `1`-form meromorphic and of finite order everywhere, the
-degree `n` Čech cohomology of `Ω_D` is isomorphic to that of the divisor sheaf of `D + K`. -/
+/-- *$`H^n(X, \Omega_D) \cong H^n(X, \mathcal{O}_{D + K})` for every canonical divisor {lean}`K`.*
+On a compact Riemann surface, if {lean}`K` is the divisor of some $`1`-form meromorphic and of
+finite order everywhere, the degree {lean}`n` Čech cohomology of $`\Omega_D` is isomorphic to that
+of the divisor sheaf of $`D + K`. -/
 theorem nonempty_iso_cechCohomology_differentialSheaf_divisorSheaf_add_of_isCanonicalDivisor
     {K : WeilDivisor X} (hK : IsCanonicalDivisor K) (D : WeilDivisor X) (n : ℕ) :
     Nonempty ((Topology.cechCohomology (TopCat.of X) (ModuleCat.{u} ℂ) n).obj
@@ -145,8 +157,8 @@ theorem nonempty_iso_cechCohomology_differentialSheaf_divisorSheaf_add_of_isCano
   obtain ⟨ω, hω, hω₀, rfl⟩ := hK.exists_divisor_eq
   exact ⟨differentialSheafCechCohomologyIso ω hω hω₀ D n⟩
 
-/-- On a compact Riemann surface, the global sections of `Ω_D` have the dimension of the global
-sections of `𝒪_(D + K)` for every canonical divisor `K`. -/
+/-- On a compact Riemann surface, the global sections of $`\Omega_D` have the dimension of the
+global sections of $`\mathcal{O}_{D + K}` for every canonical divisor {lean}`K`. -/
 theorem IsCanonicalDivisor.finrank_differentialSections_eq {K : WeilDivisor X}
     (hK : IsCanonicalDivisor K) (D : WeilDivisor X) :
     Module.finrank ℂ (differentialSections D ⊤) =
@@ -158,9 +170,10 @@ theorem IsCanonicalDivisor.finrank_differentialSections_eq {K : WeilDivisor X}
 end Canonical
 
 open OnePoint in
-/-- **`Hⁿ(ℙ¹, Ω_D) ≅ Hⁿ(ℙ¹, 𝒪_(D - 2[∞]))`.** Since `div dz = -2[∞]`, the sheaf `Ω_D` on the
-Riemann sphere `OnePoint ℂ` has the Čech cohomology of the divisor sheaf of `D - 2[∞]` in every
-degree. -/
+/-- *$`H^n(\mathbb{P}^1, \Omega_D) \cong H^n(\mathbb{P}^1, \mathcal{O}_{D - 2[\infty]})`.* Since
+$`\operatorname{div}(dz) = -2[\infty]`, the sheaf $`\Omega_D` on the Riemann sphere
+{lean}`OnePoint ℂ` has the Čech cohomology of the divisor sheaf of $`D - 2[\infty]` in every degree.
+-/
 theorem nonempty_iso_cechCohomology_differentialSheaf_divisorSheaf_add_neg_two_infty
     (D : WeilDivisor (OnePoint ℂ)) (n : ℕ) :
     Nonempty ((Topology.cechCohomology (TopCat.of (OnePoint ℂ)) (ModuleCat.{0} ℂ) n).obj

@@ -14,88 +14,96 @@ import Mathlib.RingTheory.Polynomial.Vieta
 import TauCeti.Analysis.Complex.RiemannSurface.FunctionField.Order
 import TauCeti.Analysis.Complex.RiemannSurface.FunctionField.Separation
 import TauCeti.RingTheory.Polynomial.Monic.OfCoeff.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The degree of a meromorphic function over `ℂ(t)`
+# The degree of a meromorphic function over $`\mathbb{C}(t)`
 
-Let `X` be a compact connected Riemann surface and `β : X → OnePoint ℂ` a finite holomorphic map of
-degree `n`. Pulling back along `β` embeds the field `M(OnePoint ℂ) ≅ ℂ(t)` of rational functions
-into the field `M(X)` of meromorphic functions on `X`
-(`TauCeti.RiemannSurface.MeromorphicFunction.comap`). This file proves the first half of the degree
-theorem for this extension: **every meromorphic function `f` on `X` is a root of a monic polynomial
-of degree `n` over `ℂ(t)`**
-(`TauCeti.RiemannSurface.MeromorphicFunction.exists_monic_natDegree_eq_degree_eval₂_eq_zero`),
-so it is integral of degree at most `n` over `ℂ(t)`
-(`TauCeti.RiemannSurface.MeromorphicFunction.isIntegral_ratFunc` and
-`TauCeti.RiemannSurface.MeromorphicFunction.natDegree_minpoly_ratFunc_le`).
+Let $`X` be a compact connected Riemann surface and
+$`\beta : X \to \operatorname{OnePoint}(\mathbb{C})` a finite holomorphic map of degree $`n`.
+Pulling back along $`\beta` embeds the field
+$`M(\operatorname{OnePoint}(\mathbb{C})) \cong \mathbb{C}(t)` of rational functions into the field
+$`M(X)` of meromorphic functions on $`X` ({name}`TauCeti.RiemannSurface.MeromorphicFunction.comap`).
+This file proves the first half of the degree theorem for this extension: *every meromorphic
+function $`f` on $`X` is a root of a monic polynomial of degree $`n` over $`\mathbb{C}(t)`*
+({forward}`TauCeti.RiemannSurface.MeromorphicFunction.exists_monic_natDegree_eq_degree_eval₂_eq_zero`),
+so it is integral of degree at most $`n` over $`\mathbb{C}(t)`
+({forward}`TauCeti.RiemannSurface.MeromorphicFunction.isIntegral_ratFunc` and
+{forward}`TauCeti.RiemannSurface.MeromorphicFunction.natDegree_minpoly_ratFunc_le`).
 
 The polynomial is the classical one,
 
-```text
+```
 P(T) = ∏ (T - f(x)) = Tⁿ - c₁ Tⁿ⁻¹ + ⋯ + (-1)ⁿ cₙ ,     the product over the fibre of β over t,
 ```
 
-the fibre being counted with multiplicities (`TauCeti.RiemannSurface.fiberMultiset`), so that its
-coefficients are, up to sign, the elementary symmetric functions `c_k(t)` of the values of `f` along
-the fibres of `β`. At every point of the sphere over which `f` has no poles, these are holomorphic
-(`TauCeti.RiemannSurface.analyticAt_esymm_map_fiberMultiset`), including at the branch values of
-`β`. Over a point `t₀` where `f` has poles, choose a rational function `u` vanishing at `t₀`. For
-`N` large, `f · (u ∘ β) ^ N` has no poles over `t₀`, and near `t₀` the `k`-th symmetric function of
-its values is `u ^ (N k)` times that of `f`. So `c_k` is meromorphic at `t₀` too, and each `c_k` is
-a meromorphic function on the sphere, that is, a rational function. Finally `P(f)` vanishes at every
-point `x` whose fibre carries no pole of `f`, since `f(x)` is one of the values in the product, and
-these points are all but finitely many. So `P(f) = 0` in `M(X)`.
+the fibre being counted with multiplicities ({name}`TauCeti.RiemannSurface.fiberMultiset`), so that
+its coefficients are, up to sign, the elementary symmetric functions $`c_k(t)` of the values of $`f`
+along the fibres of $`\beta`. At every point of the sphere over which $`f` has no poles, these are
+holomorphic ({name}`TauCeti.RiemannSurface.analyticAt_esymm_map_fiberMultiset`), including at the
+branch values of $`\beta`. Over a point $`t_0` where $`f` has poles, choose a rational function $`u`
+vanishing at $`t_0`. For $`N` large, $`f \cdot (u \circ \beta)^N` has no poles over $`t_0`, and near
+$`t_0` the $`k`-th symmetric function of its values is $`u^{N k}` times that of $`f`. So $`c_k` is
+meromorphic at $`t_0` too, and each $`c_k` is a meromorphic function on the sphere, that is, a
+rational function. Finally $`P(f)` vanishes at every point $`x` whose fibre carries no pole of $`f`,
+since $`f(x)` is one of the values in the product, and these points are all but finitely many. So
+$`P(f) = 0` in $`M(X)`.
 
-Conversely, the values of `f` along a fibre bound its degree from below. If `f` takes `k` pairwise
-distinct finite values at points of the fibre of `β` over `t₀`, then every nonzero polynomial over
-`ℂ(t)` vanishing at `f` has degree at least `k`
-(`TauCeti.RiemannSurface.MeromorphicFunction.ncard_le_natDegree_of_eval₂_eq_zero`): divide it by a
-coefficient of least order at `t₀`, so that all its coefficients are finite at `t₀` and one of them
-is `1`. Their values at `t₀` then form a nonzero polynomial over `ℂ` which has the `k` values of
-`f` as roots. In particular, a function separating the `n` points of an unbranched fibre has degree
-exactly `n` over `ℂ(t)`, and such a function exists as soon as the points of that fibre are
-pairwise separated by meromorphic functions
-(`TauCeti.RiemannSurface.MeromorphicFunction.exists_natDegree_minpoly_ratFunc_eq_degree`).
+Conversely, the values of $`f` along a fibre bound its degree from below. If $`f` takes $`k`
+pairwise distinct finite values at points of the fibre of $`\beta` over $`t_0`, then every nonzero
+polynomial over $`\mathbb{C}(t)` vanishing at $`f` has degree at least $`k`
+({forward}`TauCeti.RiemannSurface.MeromorphicFunction.ncard_le_natDegree_of_eval₂_eq_zero`): divide
+it by a coefficient of least order at $`t_0`, so that all its coefficients are finite at $`t_0` and
+one of them is $`1`. Their values at $`t_0` then form a nonzero polynomial over $`\mathbb{C}` which
+has the $`k` values of $`f` as roots. In particular, a function separating the $`n` points of an
+unbranched fibre has degree exactly $`n` over $`\mathbb{C}(t)`, and such a function exists as soon
+as the points of that fibre are pairwise separated by meromorphic functions
+({forward}`TauCeti.RiemannSurface.MeromorphicFunction.exists_natDegree_minpoly_ratFunc_eq_degree`).
 
-Finally, the first symmetric function, the trace `c₁`, shows that a meromorphic function `f`
-taking a single value along all but finitely many fibres of `β` is a pullback along `β`: off
-finitely many fibres, `c₁` takes the value `deg β · f(x)` at `β x`, so `f` is the pullback of
-`c₁ / deg β`
-(`TauCeti.RiemannSurface.MeromorphicFunction.exists_comap_eq_of_eventually_subsingleton_image`).
+Finally, the first symmetric function, the trace $`c_1`, shows that a meromorphic function $`f`
+taking a single value along all but finitely many fibres of $`\beta` is a pullback along $`\beta`:
+off finitely many fibres, $`c_1` takes the value $`\deg \beta \cdot f(x)` at $`\beta x`, so $`f` is
+the pullback of $`c_1 / \deg \beta`
+({forward}`TauCeti.RiemannSurface.MeromorphicFunction.exists_comap_eq_of_eventually_subsingleton_image`).
 
 ## Main results
 
-* `TauCeti.RiemannSurface.MeromorphicFunction.meromorphicAt_esymm_map_finitePart_fiberMultiset`:
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.meromorphicAt_esymm_map_finitePart_fiberMultiset`:
   the elementary symmetric functions of the values of a meromorphic function along the fibres of
-  `β` are meromorphic on the sphere.
-* `TauCeti.RiemannSurface.MeromorphicFunction.exists_monic_natDegree_eq_degree_eval₂_eq_zero`:
-  a meromorphic function on `X` is a root of a monic polynomial of degree `deg β` over
-  `M(OnePoint ℂ)`, pulled back along `β`.
-* `TauCeti.RiemannSurface.MeromorphicFunction.exists_comap_eq_of_eventually_subsingleton_image`:
-  a meromorphic function constant along all but finitely many fibres of `β` is a pullback along
-  `β`.
-* `TauCeti.RiemannSurface.MeromorphicFunction.isIntegral_ratFunc` and
-  `TauCeti.RiemannSurface.MeromorphicFunction.natDegree_minpoly_ratFunc_le`: for the
-  `ℂ(t)`-algebra structure on `M(X)` given by `β`, every meromorphic function is integral, of degree
-  at most `deg β`.
-* `TauCeti.RiemannSurface.MeromorphicFunction.ncard_le_natDegree_of_eval₂_eq_zero` and
-  `TauCeti.RiemannSurface.MeromorphicFunction.ncard_le_natDegree_minpoly_ratFunc`: a function
-  taking `k` distinct finite values along one fibre of `β` has degree at least `k` over `ℂ(t)`.
-* `TauCeti.RiemannSurface.MeromorphicFunction.natDegree_minpoly_ratFunc_eq_degree`: a function
-  separating the points of an unbranched fibre has degree exactly `deg β` over `ℂ(t)`.
-* `TauCeti.RiemannSurface.MeromorphicFunction.exists_natDegree_minpoly_ratFunc_eq_degree`: if the
-  points of an unbranched fibre are pairwise separated by meromorphic functions, some meromorphic
-  function has degree exactly `deg β` over `ℂ(t)`.
+  $`\beta` are meromorphic on the sphere.
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.exists_monic_natDegree_eq_degree_eval₂_eq_zero`:
+  a meromorphic function on $`X` is a root of a monic polynomial of degree $`\deg \beta` over
+  $`M(\operatorname{OnePoint}(\mathbb{C}))`, pulled back along $`\beta`.
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.exists_comap_eq_of_eventually_subsingleton_image`:
+  a meromorphic function constant along all but finitely many fibres of $`\beta` is a pullback along
+  $`\beta`.
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.isIntegral_ratFunc` and
+  {forward}`TauCeti.RiemannSurface.MeromorphicFunction.natDegree_minpoly_ratFunc_le`: for the
+  $`\mathbb{C}(t)`-algebra structure on $`M(X)` given by $`\beta`, every meromorphic function is
+  integral, of degree at most $`\deg \beta`.
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.ncard_le_natDegree_of_eval₂_eq_zero` and
+  {forward}`TauCeti.RiemannSurface.MeromorphicFunction.ncard_le_natDegree_minpoly_ratFunc`: a
+  function taking $`k` distinct finite values along one fibre of $`\beta` has degree at least $`k`
+  over $`\mathbb{C}(t)`.
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.natDegree_minpoly_ratFunc_eq_degree`: a
+  function separating the points of an unbranched fibre has degree exactly $`\deg \beta` over
+  $`\mathbb{C}(t)`.
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.exists_natDegree_minpoly_ratFunc_eq_degree`:
+  if the points of an unbranched fibre are pairwise separated by meromorphic functions, some
+  meromorphic function has degree exactly $`\deg \beta` over $`\mathbb{C}(t)`.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
-  §8, Theorem 8.2 and Corollary 8.3 (a meromorphic function on `X` satisfies a polynomial equation
-  of degree `deg β` over `ℳ(Y)`, with the elementary symmetric functions of its values along the
-  fibres as coefficients).
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
+  §8, Theorem 8.2 and Corollary 8.3 (a meromorphic function on $`X` satisfies a polynomial equation
+  of degree $`\deg \beta` over $`\mathcal{M}(Y)`, with the elementary symmetric functions of its
+  values along the fibres as coefficients).
 * Ernesto Girondo and Gabino González-Diez, *Introduction to Compact Riemann Surfaces and Dessins
   d'Enfants*, London Mathematical Society Student Texts 79, Cambridge University Press, 2012,
-  Proposition 1.89 (the upper bound) and Corollary 1.93 (the equality `[M(S) : ℂ(f)] = deg f`).
+  Proposition 1.89 (the upper bound) and Corollary 1.93 (the equality
+  $`[M(S) : \mathbb{C}(f)] = \deg f`).
 -/
 
 public noncomputable section
@@ -113,8 +121,9 @@ variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(
 /-! ### Symmetric functions of the values along the fibres -/
 
 omit [ConnectedSpace X] in
-/-- Over a point of the sphere whose fibre carries no pole of `f`, each elementary symmetric
-function of the values of `f` along the fibres of `β` is holomorphic, read in the chart there. -/
+/-- Over a point of the sphere whose fibre carries no pole of {lean}`f`, each elementary symmetric
+function of the values of {lean}`f` along the fibres of {lean}`β` is holomorphic, read in the chart
+there. -/
 private theorem analyticAt_esymm {y₀ : OnePoint ℂ} (hy₀ : ∀ x ∈ β ⁻¹' {y₀}, f x ≠ ∞) (k : ℕ) :
     AnalyticAt ℂ ((fun y ↦ ((fiberMultiset β y).map f.finitePart).esymm k) ∘
       (chartAt ℂ y₀).symm) (chartAt ℂ y₀ y₀) :=
@@ -125,8 +134,8 @@ private theorem analyticAt_esymm {y₀ : OnePoint ℂ} (hy₀ : ∀ x ∈ β ⁻
       exact mdifferentiableAt_finitePart hx') k
 
 omit [ConnectedSpace X] in
-/-- Over a point of the sphere whose fibre carries no pole of `f`, each elementary symmetric
-function of the values of `f` along the fibres of `β` is continuous. -/
+/-- Over a point of the sphere whose fibre carries no pole of {lean}`f`, each elementary symmetric
+function of the values of {lean}`f` along the fibres of {lean}`β` is continuous. -/
 private theorem continuousAt_esymm {y₀ : OnePoint ℂ} (hy₀ : ∀ x ∈ β ⁻¹' {y₀}, f x ≠ ∞) (k : ℕ) :
     ContinuousAt (fun y ↦ ((fiberMultiset β y).map f.finitePart).esymm k) y₀ := by
   refine ((analyticAt_esymm β f hy₀ k).continuousAt.comp
@@ -135,8 +144,8 @@ private theorem continuousAt_esymm {y₀ : OnePoint ℂ} (hy₀ : ∀ x ∈ β �
   simp only [Function.comp_apply, (chartAt ℂ y₀).left_inv hy]
 
 omit [CompactSpace X] [T2Space X] in
-/-- Multiplying `f` by a high power of the pullback of a function vanishing at `y₀` removes the
-poles of `f` over `y₀`. -/
+/-- Multiplying {lean}`f` by a high power of the pullback of a function vanishing at {lean}`y₀`
+removes the poles of {lean}`f` over {lean}`y₀`. -/
 private theorem exists_mul_comap_pow_ne_infty {u : MeromorphicFunction (OnePoint ℂ)}
     {y₀ : OnePoint ℂ} (hu₀ : u y₀ = ((0 : ℂ) : OnePoint ℂ)) :
     ∃ N : ℕ, ∀ x ∈ β ⁻¹' {y₀}, (f * comap β β.holomorphic β.nonconstant (u ^ N)) x ≠ ∞ := by
@@ -172,10 +181,10 @@ private theorem exists_mul_comap_pow_ne_infty {u : MeromorphicFunction (OnePoint
   obtain ⟨N, hN⟩ := ((β.finite_fiber y₀).eventually_all.2 hev).exists
   exact ⟨N, hN⟩
 
-/-- **The elementary symmetric functions of the values along the fibres are meromorphic on the
-sphere.** Each elementary symmetric function of the values of a meromorphic function `f` along the
-fibres of `β`, counted with multiplicity, is meromorphic at every point of the sphere, poles of `f`
-and branch values of `β` included. -/
+/-- *The elementary symmetric functions of the values along the fibres are meromorphic on the
+sphere.* Each elementary symmetric function of the values of a meromorphic function {lean}`f` along
+the fibres of {lean}`β`, counted with multiplicity, is meromorphic at every point of the sphere,
+poles of {lean}`f` and branch values of {lean}`β` included. -/
 theorem meromorphicAt_esymm_map_finitePart_fiberMultiset (k : ℕ) (y₀ : OnePoint ℂ) :
     MeromorphicAt (fun y ↦ ((fiberMultiset β y).map f.finitePart).esymm k) y₀ := by
   obtain ⟨u, hu, hu₀⟩ := exists_ne_zero_apply_eq_zero y₀
@@ -204,19 +213,19 @@ theorem meromorphicAt_esymm_map_finitePart_fiberMultiset (k : ℕ) (y₀ : OnePo
 
 /-! ### The polynomial equation -/
 
-/-- The polynomial `∏ (T - f(x))` over the fibre multiset of `y`. -/
+/-- The polynomial $`\prod (T - f(x))` over the fibre multiset of {lean}`y`. -/
 private def fiberPolynomial (y : OnePoint ℂ) : ℂ[X] :=
   (((fiberMultiset β y).map f.finitePart).map fun v ↦ Polynomial.X - C v).prod
 
 omit [ConnectedSpace X] in
-/-- The fibre polynomial has `deg β` roots, counted with multiplicity. -/
+/-- The fibre polynomial has $`\deg \beta` roots, counted with multiplicity. -/
 private theorem card_map_finitePart_fiberMultiset (y : OnePoint ℂ) :
     Multiset.card ((fiberMultiset β y).map f.finitePart) = degree β := by
   rw [Multiset.card_map, β.card_fiberMultiset]
 
 omit [ConnectedSpace X] in
 /-- The coefficients of the fibre polynomial are, up to sign, the elementary symmetric functions
-of the values of `f` along the fibre. -/
+of the values of {lean}`f` along the fibre. -/
 private theorem coeff_fiberPolynomial {i : ℕ} (hi : i ≤ degree β) :
     (fun y ↦ (fiberPolynomial β f y).coeff i) = fun y ↦
       (-1) ^ (degree β - i) * ((fiberMultiset β y).map f.finitePart).esymm (degree β - i) := by
@@ -230,8 +239,8 @@ private theorem meromorphicAt_coeff_fiberPolynomial {i : ℕ} (hi : i ≤ degree
   rw [coeff_fiberPolynomial β f hi]
   exact (meromorphicAt_const _ y).mul (meromorphicAt_esymm_map_finitePart_fiberMultiset β f _ y)
 
-/-- Over a fibre carrying no pole of `f`, the meromorphic function given by a coefficient of the
-fibre polynomial takes the value of that coefficient. -/
+/-- Over a fibre carrying no pole of {lean}`f`, the meromorphic function given by a coefficient of
+the fibre polynomial takes the value of that coefficient. -/
 private theorem ofMeromorphic_coeff_fiberPolynomial_apply {i : ℕ} (hi : i ≤ degree β)
     {y : OnePoint ℂ} (hy : ∀ x ∈ β ⁻¹' {y}, f x ≠ ∞) :
     ofMeromorphic (meromorphicAt_coeff_fiberPolynomial β f hi) y =
@@ -240,7 +249,7 @@ private theorem ofMeromorphic_coeff_fiberPolynomial_apply {i : ℕ} (hi : i ≤ 
   rw [coeff_fiberPolynomial β f hi]
   exact continuousAt_const.mul (continuousAt_esymm β f hy _)
 
-/-- The monic polynomial with the fibre-polynomial coefficients annihilates `f`. -/
+/-- The monic polynomial with the fibre-polynomial coefficients annihilates {lean}`f`. -/
 private theorem eval₂_monicOfCoeff_fiber_eq_zero
     (A : Fin (degree β) → MeromorphicFunction (OnePoint ℂ))
     (hA : ∀ y, (∀ x ∈ β ⁻¹' {y}, f x ≠ ∞) → ∀ i : Fin (degree β),
@@ -285,12 +294,13 @@ private theorem eval₂_monicOfCoeff_fiber_eq_zero
   exact Multiset.mem_map_of_mem _ ((mem_fiberMultiset (β.finite_fiber (β x))).2
     ⟨rfl, localMultiplicity_pos β x⟩)
 
-/-- **The polynomial equation of a meromorphic function over `ℂ(t)`.** A meromorphic function
-`f` on a compact connected Riemann surface `X` is a root of a monic polynomial of degree `deg β`
-whose coefficients are meromorphic functions on the sphere, pulled back along a finite holomorphic
-map `β : X → OnePoint ℂ`. One such polynomial, built in the proof, has as coefficients, up to
-sign, the elementary symmetric functions of the values of `f` along the fibres of `β`.
-Its coefficients have no poles over any fibre on which `f` has no poles. -/
+/-- *The polynomial equation of a meromorphic function over $`\mathbb{C}(t)`.* A meromorphic
+function {lean}`f` on a compact connected Riemann surface {name}`X` is a root of a monic polynomial
+of degree $`\deg \beta` whose coefficients are meromorphic functions on the sphere, pulled back
+along a finite holomorphic map {lean}`β : X → OnePoint ℂ`. One such polynomial, built in the proof,
+has as coefficients, up to sign, the elementary symmetric functions of the values of {lean}`f` along
+the fibres of {lean}`β`. Its coefficients have no poles over any fibre on which {lean}`f` has no
+poles. -/
 theorem exists_monic_natDegree_eq_degree_eval₂_eq_zero :
     ∃ p : (MeromorphicFunction (OnePoint ℂ))[X], p.Monic ∧ p.natDegree = degree β ∧
       p.eval₂ (comap β β.holomorphic β.nonconstant).toRingHom f = 0 ∧
@@ -316,9 +326,10 @@ theorem exists_monic_natDegree_eq_degree_eval₂_eq_zero :
 
 /-! ### Functions constant along the fibres are pullbacks -/
 
-/-- **A meromorphic function constant along the fibres of `β` is a pullback along `β`.** If a
-meromorphic function `f` on `X` takes a single value along all but finitely many fibres of `β`,
-then `f` is the pullback along `β` of a meromorphic function on the sphere. -/
+/-- *A meromorphic function constant along the fibres of {lean}`β` is a pullback along {lean}`β`.*
+If a meromorphic function {lean}`f` on {name}`X` takes a single value along all but finitely many
+fibres of {lean}`β`, then {lean}`f` is the pullback along {lean}`β` of a meromorphic function on the
+sphere. -/
 theorem exists_comap_eq_of_eventually_subsingleton_image
     (hf : ∀ᶠ y in cofinite, (f '' (β ⁻¹' {y})).Subsingleton) :
     ∃ g : MeromorphicFunction (OnePoint ℂ), comap β β.holomorphic β.nonconstant g = f := by
@@ -351,9 +362,9 @@ theorem exists_comap_eq_of_eventually_subsingleton_image
 
 /-! ### Distinct values along a fibre bound the degree from below -/
 
-/-- Multiplying a nonzero polynomial over `M(OnePoint ℂ)` by the inverse of a coefficient of least
-order at `y₀` gives a polynomial whose coefficients are all finite at `y₀`, one of them being
-`1`. -/
+/-- Multiplying a nonzero polynomial over $`M(\operatorname{OnePoint}(\mathbb{C}))` by the inverse
+of a coefficient of least order at {lean}`y₀` gives a polynomial whose coefficients are all finite
+at {lean}`y₀`, one of them being $`1`. -/
 private theorem exists_coeff_C_mul_eq_one_and_forall_ne_infty
     {p : (MeromorphicFunction (OnePoint ℂ))[X]} (hp : p ≠ 0) (y₀ : OnePoint ℂ) :
     ∃ c : MeromorphicFunction (OnePoint ℂ), ∃ j : ℕ,
@@ -374,10 +385,11 @@ private theorem exists_coeff_C_mul_eq_one_and_forall_ne_infty
   omega
 
 omit [CompactSpace X] [T2Space X] in
-/-- **Distinct values along a fibre bound the degree from below.** If a meromorphic function `f`
-on `X` takes pairwise distinct finite values at the points of a set `s` lying in one fibre of `β`,
-then every nonzero polynomial over `M(OnePoint ℂ)` which, pulled back along `β`, vanishes at `f`
-has degree at least the number of points of `s`. The fibre may be branched, and may lie over `∞`. -/
+/-- *Distinct values along a fibre bound the degree from below.* If a meromorphic function {lean}`f`
+on {name}`X` takes pairwise distinct finite values at the points of a set {lean}`s` lying in one
+fibre of {lean}`β`, then every nonzero polynomial over $`M(\operatorname{OnePoint}(\mathbb{C}))`
+which, pulled back along {lean}`β`, vanishes at {lean}`f` has degree at least the number of points
+of {lean}`s`. The fibre may be branched, and may lie over $`\infty`. -/
 theorem ncard_le_natDegree_of_eval₂_eq_zero {p : (MeromorphicFunction (OnePoint ℂ))[X]}
     (hp : p ≠ 0) (hpf : p.eval₂ (comap β β.holomorphic β.nonconstant).toRingHom f = 0)
     {y₀ : OnePoint ℂ} {s : Set X} (hs : s ⊆ β ⁻¹' {y₀}) (hf : ∀ x ∈ s, f x ≠ ∞)
@@ -423,14 +435,15 @@ variable [Algebra (RatFunc ℂ) (MeromorphicFunction X)]
 include h
 
 omit [CompactSpace X] [T2Space X] in
-/-- For the `ℂ(t)`-algebra structure on `M(X)` given by pullback along `β`, the constants act
-through `ℂ(t)`. -/
+/-- For the $`\mathbb{C}(t)`-algebra structure on $`M(X)` given by pullback along {lean}`β`, the
+constants act through $`\mathbb{C}(t)`. -/
 theorem isScalarTower_ratFunc : IsScalarTower ℂ (RatFunc ℂ) (MeromorphicFunction X) :=
   .of_algebraMap_eq fun c ↦ by
     rw [h]
     exact (((comap β β.holomorphic β.nonconstant).comp ratFuncEquiv.toAlgHom).commutes c).symm
 
-/-- The polynomial equation of `f`, transported to `ℂ(t)` along `ratFuncEquiv`. -/
+/-- The polynomial equation of {lean}`f`, transported to $`\mathbb{C}(t)` along
+{name}`ratFuncEquiv`. -/
 private theorem exists_monic_natDegree_eq_degree_aeval_eq_zero :
     ∃ q : (RatFunc ℂ)[X], q.Monic ∧ q.natDegree = degree β ∧ aeval f q = 0 := by
   obtain ⟨p, hp, hdeg, hpf, -⟩ := exists_monic_natDegree_eq_degree_eval₂_eq_zero β f
@@ -441,26 +454,28 @@ private theorem exists_monic_natDegree_eq_degree_aeval_eq_zero :
   · rw [natDegree_map_eq_of_injective (RingHom.injective _), hdeg]
   · rw [aeval_def, eval₂_map, hcomp, hpf]
 
-/-- **Every meromorphic function is integral over `ℂ(t)`.** For the `ℂ(t)`-algebra structure on the
-field of meromorphic functions of a compact connected Riemann surface `X` given by pulling back
-along a finite holomorphic map `β : X → OnePoint ℂ`, every meromorphic function is integral. -/
+/-- *Every meromorphic function is integral over $`\mathbb{C}(t)`.* For the $`\mathbb{C}(t)`-algebra
+structure on the field of meromorphic functions of a compact connected Riemann surface {name}`X`
+given by pulling back along a finite holomorphic map {lean}`β : X → OnePoint ℂ`, every meromorphic
+function is integral. -/
 theorem isIntegral_ratFunc : IsIntegral (RatFunc ℂ) f := by
   obtain ⟨q, hq, -, hqf⟩ := exists_monic_natDegree_eq_degree_aeval_eq_zero β f h
   exact ⟨q, hq, hqf⟩
 
-/-- **Every meromorphic function has degree at most `deg β` over `ℂ(t)`.** For the `ℂ(t)`-algebra
-structure on the field of meromorphic functions of a compact connected Riemann surface `X` given by
-pulling back along a finite holomorphic map `β : X → OnePoint ℂ`, the minimal polynomial of every
-meromorphic function has degree at most the degree of `β`. -/
+/-- *Every meromorphic function has degree at most $`\deg \beta` over $`\mathbb{C}(t)`.* For the
+$`\mathbb{C}(t)`-algebra structure on the field of meromorphic functions of a compact connected
+Riemann surface {name}`X` given by pulling back along a finite holomorphic map
+{lean}`β : X → OnePoint ℂ`, the minimal polynomial of every meromorphic function has degree at most
+the degree of {lean}`β`. -/
 theorem natDegree_minpoly_ratFunc_le : (minpoly (RatFunc ℂ) f).natDegree ≤ degree β := by
   obtain ⟨q, hq, hdeg, hqf⟩ := exists_monic_natDegree_eq_degree_aeval_eq_zero β f h
   exact hdeg ▸ natDegree_le_natDegree (minpoly.min _ _ hq hqf)
 
 
-/-- **Distinct values along a fibre bound the degree over `ℂ(t)` from below.** If a meromorphic
-function `f` takes pairwise distinct finite values at the points of a set `s` lying in one fibre
-of `β`, then its minimal polynomial over `ℂ(t)` has degree at least the number of points of
-`s`. -/
+/-- *Distinct values along a fibre bound the degree over $`\mathbb{C}(t)` from below.* If a
+meromorphic function {lean}`f` takes pairwise distinct finite values at the points of a set
+{lean}`s` lying in one fibre of {lean}`β`, then its minimal polynomial over $`\mathbb{C}(t)` has
+degree at least the number of points of {lean}`s`. -/
 theorem ncard_le_natDegree_minpoly_ratFunc {y₀ : OnePoint ℂ} {s : Set X} (hs : s ⊆ β ⁻¹' {y₀})
     (hf : ∀ x ∈ s, f x ≠ ∞) (hinj : s.InjOn f) :
     s.ncard ≤ (minpoly (RatFunc ℂ) f).natDegree := by
@@ -474,10 +489,10 @@ theorem ncard_le_natDegree_minpoly_ratFunc {y₀ : OnePoint ℂ} {s : Set X} (hs
     (by rw [eval₂_map, hcomp, ← aeval_def, minpoly.aeval]) hs hf hinj
   rwa [natDegree_map_eq_of_injective (RingHom.injective _)] at hle
 
-/-- **A function separating an unbranched fibre has degree `deg β` over `ℂ(t)`.** If a
-meromorphic function `f` has no poles on the fibre of `β` over a point `y₀` which is not a branch
-value, and takes pairwise distinct values at the points of that fibre, then its minimal polynomial
-over `ℂ(t)` has degree exactly the degree of `β`. -/
+/-- *A function separating an unbranched fibre has degree $`\deg \beta` over $`\mathbb{C}(t)`.* If a
+meromorphic function {lean}`f` has no poles on the fibre of {lean}`β` over a point {lean}`y₀` which
+is not a branch value, and takes pairwise distinct values at the points of that fibre, then its
+minimal polynomial over $`\mathbb{C}(t)` has degree exactly the degree of {lean}`β`. -/
 theorem natDegree_minpoly_ratFunc_eq_degree {y₀ : OnePoint ℂ} (hy₀ : y₀ ∉ β.branchValues)
     (hf : ∀ x ∈ β ⁻¹' {y₀}, f x ≠ ∞) (hinj : (β ⁻¹' {y₀}).InjOn f) :
     (minpoly (RatFunc ℂ) f).natDegree = degree β := by
@@ -485,10 +500,10 @@ theorem natDegree_minpoly_ratFunc_eq_degree {y₀ : OnePoint ℂ} (hy₀ : y₀ 
   rw [← (β.card_fiber_eq_degree_iff y₀).2 hy₀, ← Set.ncard_eq_toFinset_card _ (β.finite_fiber y₀)]
   exact ncard_le_natDegree_minpoly_ratFunc β f h subset_rfl hf hinj
 
-/-- **A separating function of degree `deg β`.** If the points of the fibre of `β` over a point
-`y₀` which is not a branch value are pairwise separated by meromorphic functions, then some
-meromorphic function on `X` has minimal polynomial of degree exactly the degree of `β` over
-`ℂ(t)`. -/
+/-- *A separating function of degree $`\deg \beta`.* If the points of the fibre of {lean}`β` over a
+point {lean}`y₀` which is not a branch value are pairwise separated by meromorphic functions, then
+some meromorphic function on {name}`X` has minimal polynomial of degree exactly the degree of
+{lean}`β` over $`\mathbb{C}(t)`. -/
 theorem exists_natDegree_minpoly_ratFunc_eq_degree {y₀ : OnePoint ℂ} (hy₀ : y₀ ∉ β.branchValues)
     (hsep : (β ⁻¹' {y₀}).Pairwise fun x x' ↦ ∃ g : MeromorphicFunction X, g x ≠ g x') :
     ∃ f : MeromorphicFunction X, (minpoly (RatFunc ℂ) f).natDegree = degree β := by

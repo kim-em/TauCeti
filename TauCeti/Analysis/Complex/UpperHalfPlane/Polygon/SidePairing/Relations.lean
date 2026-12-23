@@ -7,36 +7,46 @@ module
 
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Basic
 public import Mathlib.GroupTheory.FreeGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relations associated to a side pairing
 
-A side pairing of a hyperbolic polygon determines a homomorphism from the free group on its
-sides to `PSL(2, ℝ)`. Two families of words are intrinsic to the pairing. The side word at
-`i` says that the maps attached to `i` and its paired side are inverse. The cycle word at a
-vertex is the ordered product of side generators encountered while following the vertex cycle.
+A side pairing of a hyperbolic polygon determines a homomorphism from the free group on its sides to
+$`\operatorname{PSL}(2, \mathbb{R})`. Two families of words are intrinsic to the pairing. The side
+word at $`i` says that the maps attached to $`i` and its paired side are inverse. The cycle word at
+a vertex is the ordered product of side generators encountered while following the vertex cycle.
 
 This file defines those words and proves their exact evaluations. Thus every side word is a
-relation, while the `t`-th power of a cycle word is a relation exactly when the corresponding
-cycle transformation has order dividing `t`. These are the algebraic relators used in the
+relation, while the $`t`-th power of a cycle word is a relation exactly when the corresponding
+cycle transformation has order dividing $`t`. These are the algebraic relators used in the
 presentation part of the Poincaré polygon theorem.
 
 ## Main definitions
 
-* `SidePairing.pairingHom`: evaluation of free side words by the side-pairing maps.
-* `SidePairing.sideRelator`: the inverse-pair relation for a side.
-* `SidePairing.partialCycleWord` and `SidePairing.cycleWord`: the words read along a vertex cycle.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.pairingHom)}`SidePairing.pairingHom`:
+  evaluation of free side words by the side-pairing maps.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.sideRelator)}`SidePairing.sideRelator`:
+  the inverse-pair relation for a side.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.partialCycleWord)}`SidePairing.partialCycleWord`
+  and
+  {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.cycleWord)}`SidePairing.cycleWord`:
+  the words read along a vertex cycle.
 
 ## Main results
 
-* `SidePairing.cycleWord_next`: the cycle words at the vertices of one cycle are conjugate.
-* `SidePairing.cycleWord_pow_mem_ker_iff`: the `t`-th power of a cycle word is a relation exactly
-  when the order of the cycle transformation divides `t`.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.cycleWord_next)}`SidePairing.cycleWord_next`:
+  the cycle words at the vertices of one cycle are conjugate.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.cycleWord_pow_mem_ker_iff)}`SidePairing.cycleWord_pow_mem_ker_iff`:
+  the $`t`-th power of a cycle word is a relation exactly when the order of the cycle transformation
+  divides $`t`.
 
 ## References
 
-* Alan Beardon, *The Geometry of Discrete Groups*, Chapter 9.
-* Svetlana Katok, *Fuchsian Groups*, Chapter 3.
+* Alan Beardon, _The Geometry of Discrete Groups_, Chapter 9.
+* Svetlana Katok, _Fuchsian Groups_, Chapter 3.
 -/
 
 public section
@@ -74,8 +84,8 @@ theorem sideRelator_def (i : Fin n) :
 theorem pairingHom_sideRelator (i : Fin n) : sigma.pairingHom (sigma.sideRelator i) = 1 := by
   simp [sideRelator]
 
-/-- The word in side generators encountered during the first `m` steps of the vertex cycle
-starting at `j`. Its multiplication order matches `partialCycleMap`. -/
+/-- The word in side generators encountered during the first $`m` steps of the vertex cycle
+starting at {lean}`j`. Its multiplication order matches {name}`partialCycleMap`. -/
 def partialCycleWord (sigma : P.SidePairing) (j : Fin n) : ℕ → FreeGroup (Fin n)
   | 0 => 1
   | m + 1 => FreeGroup.of (sigma.next^[m] j) * partialCycleWord sigma j m
@@ -100,8 +110,9 @@ theorem partialCycleWord_succ' (j : Fin n) (m : ℕ) :
   | succ m ih =>
     rw [partialCycleWord_succ, ih, partialCycleWord_succ, Function.iterate_succ_apply, mul_assoc]
 
-/-- The partial cycle words are multiplicative along the cycle: the first `a + b` generators from
-`j` are the first `a` generators from `j`, followed by the first `b` from `next^[a] j`. -/
+/-- The partial cycle words are multiplicative along the cycle: the first $`a + b` generators from
+{lean}`j` are the first {lean}`a` generators from {lean}`j`, followed by the first {lean}`b` from
+{lean}`sigma.next^[a] j`. -/
 theorem partialCycleWord_add (j : Fin n) (a b : ℕ) :
     sigma.partialCycleWord j (a + b) =
       sigma.partialCycleWord (sigma.next^[a] j) b * sigma.partialCycleWord j a := by
@@ -120,7 +131,7 @@ theorem pairingHom_partialCycleWord (j : Fin n) (m : ℕ) :
   | succ m ih => simp only [partialCycleWord_succ, map_mul, pairingHom_of, ih,
       partialCycleMap_succ]
 
-/-- The cycle word at `j`, obtained by reading the side generators through one minimal vertex
+/-- The cycle word at {lean}`j`, obtained by reading the side generators through one minimal vertex
 cycle. -/
 def cycleWord (j : Fin n) : FreeGroup (Fin n) :=
   sigma.partialCycleWord j (sigma.cycleLength j)
@@ -136,7 +147,8 @@ theorem pairingHom_cycleWord (j : Fin n) :
     sigma.pairingHom (sigma.cycleWord j) = sigma.cycleMap j := by
   rw [cycleWord_def, pairingHom_partialCycleWord, cycleMap_def]
 
-/-- Going `k` times around the cycle through `j` gives the `k`-th power of the cycle word. -/
+/-- Going {lean}`k` times around the cycle through {lean}`j` gives the {lean}`k`-th power of the
+cycle word. -/
 theorem partialCycleWord_mul_cycleLength (j : Fin n) (k : ℕ) :
     sigma.partialCycleWord j (k * sigma.cycleLength j) = sigma.cycleWord j ^ k := by
   induction k with
@@ -145,8 +157,8 @@ theorem partialCycleWord_mul_cycleLength (j : Fin n) (k : ℕ) :
     rw [Nat.succ_mul, partialCycleWord_add, next_iterate_mul_cycleLength, ih, ← cycleWord_def,
       pow_succ']
 
-/-- **The cycle words along a cycle are conjugate**: the one at the successor of `j` is the
-conjugate of the one at `j` by the generator of the side leaving `j`. -/
+/-- *The cycle words along a cycle are conjugate*: the one at the successor of {lean}`j` is the
+conjugate of the one at {lean}`j` by the generator of the side leaving {lean}`j`. -/
 theorem cycleWord_next (j : Fin n) :
     sigma.cycleWord (sigma.next j) =
       FreeGroup.of j * sigma.cycleWord j * (FreeGroup.of j)⁻¹ := by
@@ -166,8 +178,8 @@ theorem isConj_cycleWord_of_mem_cycle {j i : Fin n} (hi : i ∈ sigma.cycle j) :
     rw [Function.iterate_succ_apply', cycleWord_next]
     exact ih.trans (isConj_iff.mpr ⟨_, rfl⟩)
 
-/-- The `t`-th power of a cycle word is a relation exactly when the order of the cycle
-transformation divides `t`. -/
+/-- The {lean}`t`-th power of a cycle word is a relation exactly when the order of the cycle
+transformation divides {lean}`t`. -/
 theorem cycleWord_pow_mem_ker_iff (j : Fin n) (t : ℕ) :
     sigma.cycleWord j ^ t ∈ sigma.pairingHom.ker ↔ orderOf (sigma.cycleMap j) ∣ t := by
   rw [orderOf_dvd_iff_pow_eq_one, MonoidHom.mem_ker, map_pow, pairingHom_cycleWord]

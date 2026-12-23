@@ -13,25 +13,37 @@ public import TauCeti.FieldTheory.RatFunc.Mobius
 import Mathlib.GroupTheory.OrderOfElement
 import TauCeti.Geometry.Manifold.Algebra.LieGroup
 import TauCeti.Topology.ContinuousOn.PuncturedNhds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rescaling meromorphic functions on the punctured complex plane
 
-Multiplication by a nonzero complex number `q` is a biholomorphism of the punctured plane.
-Pullback using `MeromorphicFunction.comapAlgEquiv` gives the automorphism `f(z) ↦ f(qz)`
-of its meromorphic function field; these rescalings compose multiplicatively and commute
-(`rescale_rescale`, `rescale_comm`). The action extends rescaling on rational functions via
-`MeromorphicFunction.ratFuncEquiv` and restriction from the Riemann sphere.
+Multiplication by a nonzero complex number $`q` is a biholomorphism of the punctured plane. Pullback
+using
+{name (full := TauCeti.RiemannSurface.MeromorphicFunction.comapAlgEquiv)}`MeromorphicFunction.comapAlgEquiv`
+gives the automorphism $`f(z) \mapsto f(qz)` of its meromorphic function field; these rescalings
+compose multiplicatively and commute
+({forward (full := TauCeti.RiemannSurface.MeromorphicFunction.rescale_rescale)}`rescale_rescale`,
+{forward (full := TauCeti.RiemannSurface.MeromorphicFunction.rescale_comm)}`rescale_comm`). The
+action extends rescaling on rational functions via
+{name (full := TauCeti.RiemannSurface.MeromorphicFunction.ratFuncEquiv)}`MeromorphicFunction.ratFuncEquiv`
+and restriction from the Riemann sphere.
 
 The fixed functions are precisely those constant on the multiplicative orbits of the
-shift, the invariance condition for descent to the elliptic quotient when `‖q‖ < 1`.
-Inverting the punctured-plane coordinate conjugates rescaling by `q` to rescaling by `q⁻¹`.
+shift, the invariance condition for descent to the elliptic quotient when $`\|q\| < 1`.
+Inverting the punctured-plane coordinate conjugates rescaling by $`q` to rescaling by $`q^{-1}`.
 The field of meromorphic functions on the punctured plane has characteristic zero
-(`TauCeti.RiemannSurface.MeromorphicFunction.instCharZeroUnits`).
+({forward}`TauCeti.RiemannSurface.MeromorphicFunction.instCharZeroUnits`).
 
-A function `ℂ → ℂ` meromorphic on `ℂ ∖ {0}` lifts to an element of `MeromorphicFunction ℂˣ`
-via `ofMeromorphicOnUnits`, together with its value and finite-part lemmas and compatibility
-with `rescale` (`rescale_ofMeromorphicOnUnits`).
+A function $`\mathbb{C} \to \mathbb{C}` meromorphic on $`\mathbb{C} \setminus \{0\}` lifts to an
+element of {forward_lean (ns := TauCeti.RiemannSurface.MeromorphicFunction)}`MeromorphicFunction ℂˣ`
+via
+{forward (full := TauCeti.RiemannSurface.MeromorphicFunction.ofMeromorphicOnUnits)}`ofMeromorphicOnUnits`,
+together with its value and finite-part lemmas and compatibility with
+{forward (full := TauCeti.RiemannSurface.MeromorphicFunction.rescale)}`rescale`
+({forward (full := TauCeti.RiemannSurface.MeromorphicFunction.rescale_ofMeromorphicOnUnits)}`rescale_ofMeromorphicOnUnits`).
 -/
 
 public noncomputable section
@@ -42,8 +54,9 @@ namespace TauCeti.RiemannSurface.MeromorphicFunction
 
 -- Stated for `ℂˣ` only: a global `CharZero (MeromorphicFunction X)` instance changes how
 -- `map_smul` elaborates for algebra maps between other meromorphic function fields.
-/-- Meromorphic functions on `ℂˣ` have characteristic zero, since the constants `ℂ` embed into
-them. This provides the rational algebra structure used by finite matrix `exp` and `log`. -/
+/-- Meromorphic functions on $`\mathbb{C}^x` have characteristic zero, since the constants
+$`\mathbb{C}` embed into them. This provides the rational algebra structure used by finite matrix
+$`\exp` and $`\log`. -/
 instance instCharZeroUnits : CharZero (MeromorphicFunction ℂˣ) :=
   charZero_of_injective_algebraMap (algebraMap ℂ (MeromorphicFunction ℂˣ)).injective
 
@@ -56,20 +69,21 @@ def rescale : ℂˣ →* (MeromorphicFunction ℂˣ ≃ₐ[ℂ] MeromorphicFunct
   map_mul' q r := AlgEquiv.ext fun f ↦ ext fun z ↦ by
     simp [comapAlgEquiv_apply, AlgEquiv.mul_apply, smul_eq_mul, mul_left_comm, mul_assoc]
 
-/-- The value of the rescaled meromorphic function at `z` is its original value at `q * z`. -/
+/-- The value of the rescaled meromorphic function at {lean}`z` is its original value at
+$`q \cdot z`. -/
 @[simp]
 theorem rescale_apply (q : ℂˣ) (f : MeromorphicFunction ℂˣ) (z : ℂˣ) :
     rescale q f z = f (q * z) := by
   simp [rescale, smul_eq_mul]
 
-/-- The inverse of rescaling by `q` is rescaling by `q⁻¹`. -/
+/-- The inverse of rescaling by {lean}`q` is rescaling by $`q^{-1}`. -/
 -- Not `@[simp]`: `map_inv` and `AlgEquiv.coe_inv` rewrite `rescale q⁻¹ f` back to
 -- `(rescale q).symm f`, so simp evaluates inverse rescaling via `rescale_symm_apply` instead.
 theorem rescale_symm (q : ℂˣ) : (rescale q).symm = rescale q⁻¹ := by
   rw [← AlgEquiv.aut_inv, ← map_inv]
 
-/-- The value of the inverse-rescaled meromorphic function at `z` is its original value at
-`q⁻¹ * z`. -/
+/-- The value of the inverse-rescaled meromorphic function at {lean}`z` is its original value at
+$`q^{-1} \cdot z`. -/
 @[simp]
 theorem rescale_symm_apply (q : ℂˣ) (f : MeromorphicFunction ℂˣ) (z : ℂˣ) :
     (rescale q).symm f z = f (q⁻¹ * z) := by
@@ -144,7 +158,7 @@ theorem rescale_restrictRatFunc_X (c : ℂˣ) :
   rw [rescale_restrictRatFunc, RatFunc.rescale_X, map_mul, ← _root_.RatFunc.algebraMap_eq_C,
     AlgHom.commutes]
 
-/-- The punctured-plane coordinate `restrictRatFunc RatFunc.X` is nonzero. -/
+/-- The punctured-plane coordinate {lean}`restrictRatFunc RatFunc.X` is nonzero. -/
 theorem restrictRatFunc_X_ne_zero : restrictRatFunc RatFunc.X ≠ 0 :=
   (map_ne_zero restrictRatFunc).mpr RatFunc.X_ne_zero
 
@@ -188,8 +202,9 @@ section OfMeromorphicOnUnits
 
 open Filter Topology
 
-/-- A function `h : ℂ → ℂ` composed with `Units.val : ℂˣ → ℂ` is meromorphic at `z₀ : ℂˣ` on the
-Riemann surface `ℂˣ` if and only if `h` is meromorphic at `(z₀ : ℂ)` in `ℂ`. -/
+/-- A function $`h : \mathbb{C} \to \mathbb{C}` composed with {lean}`Units.val : ℂˣ → ℂ` is
+meromorphic at $`z_0 : \mathbb{C}^x` on the Riemann surface $`\mathbb{C}^x` if and only if {lean}`h`
+is meromorphic at $`(z_0 : \mathbb{C})` in $`\mathbb{C}`. -/
 theorem meromorphicAt_comp_unitsVal_iff {h : ℂ → ℂ} {z₀ : ℂˣ} :
     TauCeti.RiemannSurface.MeromorphicAt (fun z : ℂˣ ↦ h z) z₀ ↔
       _root_.MeromorphicAt h (z₀ : ℂ) := by
@@ -199,41 +214,44 @@ theorem meromorphicAt_comp_unitsVal_iff {h : ℂ → ℂ} {z₀ : ℂˣ} :
     ((chartAt ℂ z₀).map_source (mem_chart_source ℂ z₀)))] with w hw
   simp only [Function.comp_apply, ← Units.chartAt_apply (a := z₀), (chartAt ℂ z₀).right_inv hw]
 
-/-- The meromorphic function on `ℂˣ` defined by a function `h : ℂ → ℂ` that is meromorphic at
-every nonzero complex number. -/
+/-- The meromorphic function on $`\mathbb{C}^x` defined by a function
+$`h : \mathbb{C} \to \mathbb{C}` that is meromorphic at every nonzero complex number. -/
 def ofMeromorphicOnUnits {h : ℂ → ℂ} (hh : ∀ z : ℂ, z ≠ 0 → _root_.MeromorphicAt h z) :
     MeromorphicFunction ℂˣ :=
   ofMeromorphic fun z ↦ meromorphicAt_comp_unitsVal_iff.2 (hh z z.ne_zero)
 
-/-- The punctured-plane lift is the meromorphic lift of the function restricted to `ℂˣ`. -/
+/-- The punctured-plane lift is the meromorphic lift of the function restricted to $`\mathbb{C}^x`.
+-/
 theorem ofMeromorphicOnUnits_def {h : ℂ → ℂ}
     (hh : ∀ z : ℂ, z ≠ 0 → _root_.MeromorphicAt h z) :
     ofMeromorphicOnUnits hh =
       ofMeromorphic (fun z : ℂˣ ↦ meromorphicAt_comp_unitsVal_iff.2 (hh z z.ne_zero)) :=
   (rfl)
 
-/-- The finite part of `ofMeromorphicOnUnits hh` agrees with `h ∘ Units.val` on a punctured
-neighbourhood of every `z : ℂˣ`. -/
+/-- The finite part of {lean}`ofMeromorphicOnUnits hh` agrees with {lean}`h ∘ Units.val` on a
+punctured neighbourhood of every $`z : \mathbb{C}^x`. -/
 theorem finitePart_ofMeromorphicOnUnits_eventuallyEq {h : ℂ → ℂ}
     (hh : ∀ z : ℂ, z ≠ 0 → _root_.MeromorphicAt h z) (z : ℂˣ) :
     (ofMeromorphicOnUnits hh).finitePart =ᶠ[𝓝[≠] z] fun w : ℂˣ ↦ h w :=
   finitePart_ofMeromorphic_eventuallyEq _ z
 
-/-- At a point `z : ℂˣ` where `h : ℂ → ℂ` is continuous at `(z : ℂ)`, `ofMeromorphicOnUnits hh`
-takes the value `h z`. -/
+/-- At a point $`z : \mathbb{C}^x` where $`h : \mathbb{C} \to \mathbb{C}` is continuous at
+$`(z : \mathbb{C})`, {lean}`ofMeromorphicOnUnits hh` takes the value {lean}`h z`. -/
 theorem ofMeromorphicOnUnits_apply_of_continuousAt {h : ℂ → ℂ}
     (hh : ∀ z : ℂ, z ≠ 0 → _root_.MeromorphicAt h z) {z : ℂˣ} (hc : ContinuousAt h (z : ℂ)) :
     ofMeromorphicOnUnits hh z = h z :=
   ofMeromorphic_apply_of_continuousAt _ (hc.comp Units.continuous_val.continuousAt)
 
-/-- The finite part of `rescale q f` at `z` is the finite part of `f` evaluated at `q * z`. -/
+/-- The finite part of {lean}`rescale q f` at {lean}`z` is the finite part of {lean}`f` evaluated at
+$`q \cdot z`. -/
 @[simp]
 theorem finitePart_rescale (q : ℂˣ) (f : MeromorphicFunction ℂˣ) (z : ℂˣ) :
     (rescale q f).finitePart z = f.finitePart (q * z) := by
   simp only [finitePart_def, rescale_apply]
 
-/-- Pullback along `rescale q` acts on `ofMeromorphicOnUnits` by composing the underlying function
-with multiplication by `q` up to punctured-neighbourhood equality on `ℂˣ`. -/
+/-- Pullback along {lean}`rescale q` acts on {name}`ofMeromorphicOnUnits` by composing the
+underlying function with multiplication by {lean}`q` up to punctured-neighbourhood equality on
+$`\mathbb{C}^x`. -/
 theorem rescale_ofMeromorphicOnUnits (q : ℂˣ) {h₁ h₂ : ℂ → ℂ}
     (hh₁ : ∀ z : ℂ, z ≠ 0 → _root_.MeromorphicAt h₁ z)
     (hh₂ : ∀ z : ℂ, z ≠ 0 → _root_.MeromorphicAt h₂ z)

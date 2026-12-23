@@ -15,41 +15,46 @@ import Mathlib.Analysis.Normed.Group.FunctionSeries
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.Compactness.LocallyCompact
 import TauCeti.Analysis.Normed.Group.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform limits of holomorphic maps on a complex normed space
 
-Mathlib's `TendstoLocallyUniformlyOn.differentiableOn` shows that a locally uniform limit of
-holomorphic functions on an open subset of `ℂ` is holomorphic; its proof uses the Cauchy integral
-formula on circles. This file proves the corresponding statement for uniform limits on an open
-subset of an arbitrary complex normed space `V`, with values in a complex Banach space `E`
-(`TendstoUniformlyOn.differentiableOn`). It is the input needed to see that bounded holomorphic
-functions form a closed subspace of the bounded continuous functions. On a locally compact, that is
-finite-dimensional, domain such as `ℂⁿ`, locally uniform convergence is uniform on compact
-neighbourhoods, so locally uniform limits of holomorphic maps are holomorphic as well
-(`TendstoLocallyUniformlyOn.differentiableOn_of_locallyCompactSpace`); this identifies the limits
-produced by Montel's theorem in several variables.
+Mathlib's
+{name (scope := "Mathlib.Analysis.Complex.LocallyUniformLimit")}`TendstoLocallyUniformlyOn.differentiableOn`
+shows that a locally uniform limit of holomorphic functions on an open subset of $`\mathbb{C}` is
+holomorphic; its proof uses the Cauchy integral formula on circles. This file proves the
+corresponding statement for uniform limits on an open subset of an arbitrary complex normed space
+$`V`, with values in a complex Banach space $`E` ({forward}`TendstoUniformlyOn.differentiableOn`).
+It is the input needed to see that bounded holomorphic functions form a closed subspace of the
+bounded continuous functions. On a locally compact, that is finite-dimensional, domain such as
+$`\mathbb{C}^n`, locally uniform convergence is uniform on compact neighbourhoods, so locally
+uniform limits of holomorphic maps are holomorphic as well
+({forward}`TendstoLocallyUniformlyOn.differentiableOn_of_locallyCompactSpace`); this identifies the
+limits produced by Montel's theorem in several variables.
 
 ## Main results
 
-* `TauCeti.norm_fderiv_le_of_forall_mem_ball_norm_le`: if `‖f‖ ≤ M` on `ball c r`, then
-  `‖fderiv ℂ f c‖ ≤ 2 * M / r`.
-* `TendstoUniformlyOn.differentiableOn`: a uniform limit of holomorphic maps on an open set is
-  holomorphic.
-* `TendstoLocallyUniformlyOn.differentiableOn_of_locallyCompactSpace`: on a locally compact
+* {forward}`TauCeti.norm_fderiv_le_of_forall_mem_ball_norm_le`: if $`\|f\| \le M` on
+  $`\operatorname{ball}(c, r)`, then $`\|\operatorname{fderiv}(\mathbb{C}, f, c)\| \le 2 M / r`.
+* {forward}`TendstoUniformlyOn.differentiableOn`: a uniform limit of holomorphic maps on an open set
+  is holomorphic.
+* {forward}`TendstoLocallyUniformlyOn.differentiableOn_of_locallyCompactSpace`: on a locally compact
   complex normed space, a locally uniform limit of holomorphic maps on an open set is holomorphic.
-* `IsOpen.differentiableOn_tsum_pow_smul_of_bound`: a power series with holomorphic coefficients
-  and a uniform coefficient bound is jointly holomorphic on a common disc.
-* `IsOpen.exists_differentiableOn_eqOn_add_tsum`: the telescoping step in exhaustion proofs of
-  the `\bar∂`-lemma. Local solutions `h k` whose consecutive differences are holomorphic on an open
-  set `U`, corrected by holomorphic approximations `P k` of these differences, converge to a
-  function that is `h m` plus a holomorphic function on `U`.
-* `TauCeti.exists_differentiableOn_eqOn_add_tsum`: the same step on growing balls, with entire
-  corrections.
+* {forward}`IsOpen.differentiableOn_tsum_pow_smul_of_bound`: a power series with holomorphic
+  coefficients and a uniform coefficient bound is jointly holomorphic on a common disc.
+* {forward}`IsOpen.exists_differentiableOn_eqOn_add_tsum`: the telescoping step in exhaustion proofs
+  of the $`\bar\partial`-lemma. Local solutions $`h(k)` whose consecutive differences are
+  holomorphic on an open set $`U`, corrected by holomorphic approximations $`P(k)` of these
+  differences, converge to a function that is $`h(m)` plus a holomorphic function on $`U`.
+* {forward}`TauCeti.exists_differentiableOn_eqOn_add_tsum`: the same step on growing balls, with
+  entire corrections.
 
 ## References
 
-* J. Mujica, *Complex Analysis in Banach Spaces*, North-Holland Mathematics Studies **120**,
+* J. Mujica, _Complex Analysis in Banach Spaces_, North-Holland Mathematics Studies *120*,
   North-Holland, 1986.
 -/
 
@@ -62,8 +67,8 @@ variable {V E ι : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddC
 
 namespace TauCeti
 
-/-- **Cauchy's estimate on a ball in a complex normed space.** If `f` is holomorphic on
-`ball c r` and bounded there by `M`, then `‖fderiv ℂ f c‖ ≤ 2 * M / r`. -/
+/-- *Cauchy's estimate on a ball in a complex normed space.* If {lean}`f` is holomorphic on
+{lean}`ball c r` and bounded there by {lean}`M`, then {lean}`‖fderiv ℂ f c‖ ≤ 2 * M / r`. -/
 theorem norm_fderiv_le_of_forall_mem_ball_norm_le {f : V → E} {c : V} {r M : ℝ}
     (hd : DifferentiableOn ℂ f (ball c r)) (hr : 0 < r) (hM : ∀ y ∈ ball c r, ‖f y‖ ≤ M) :
     ‖fderiv ℂ f c‖ ≤ 2 * M / r :=
@@ -72,12 +77,13 @@ theorem norm_fderiv_le_of_forall_mem_ball_norm_le {f : V → E} {c : V} {r M : �
 
 end TauCeti
 
-/-- **A uniform limit of holomorphic maps is holomorphic.** If holomorphic maps `F n` on an open
-subset `U` of a complex normed space converge uniformly on `U` to `f`, with values in a complex
-Banach space, then `f` is holomorphic on `U`.
+/-- *A uniform limit of holomorphic maps is holomorphic.* If holomorphic maps $`F(n)` on an open
+subset {lean}`U` of a complex normed space converge uniformly on {lean}`U` to {lean}`f`, with values
+in a complex Banach space, then {lean}`f` is holomorphic on {lean}`U`.
 
 This is the analogue, for domains in an arbitrary complex normed space, of Mathlib's
-`TendstoLocallyUniformlyOn.differentiableOn` for domains in `ℂ`. -/
+{name (scope := "Mathlib.Analysis.Complex.LocallyUniformLimit")}`TendstoLocallyUniformlyOn.differentiableOn`
+for domains in $`\mathbb{C}`. -/
 theorem TendstoUniformlyOn.differentiableOn [CompleteSpace E] {l : Filter ι} [l.NeBot]
     {F : ι → V → E} {f : V → E} {U : Set V} (hf : TendstoUniformlyOn F f l U)
     (hF : ∀ᶠ n in l, DifferentiableOn ℂ (F n) U) (hU : IsOpen U) : DifferentiableOn ℂ f U := by
@@ -120,12 +126,14 @@ theorem TendstoUniformlyOn.differentiableOn [CompleteSpace E] {l : Filter ι} [l
     (eventually_of_mem (hU.mem_nhds hx) fun y hy => hf.tendsto_at hy)).differentiableAt
     |>.differentiableWithinAt
 
-/-- **A locally uniform limit of holomorphic maps is holomorphic.** If holomorphic maps `F n` on an
-open subset `U` of a locally compact complex normed space, such as `ℂⁿ`, converge locally uniformly
-on `U` to `f`, with values in a complex Banach space, then `f` is holomorphic on `U`.
+/-- *A locally uniform limit of holomorphic maps is holomorphic.* If holomorphic maps $`F(n)` on an
+open subset {lean}`U` of a locally compact complex normed space, such as $`\mathbb{C}^n`, converge
+locally uniformly on {lean}`U` to {lean}`f`, with values in a complex Banach space, then {lean}`f`
+is holomorphic on {lean}`U`.
 
 This is the analogue, for domains in a finite-dimensional complex normed space, of Mathlib's
-`TendstoLocallyUniformlyOn.differentiableOn` for domains in `ℂ`. -/
+{name (scope := "Mathlib.Analysis.Complex.LocallyUniformLimit")}`TendstoLocallyUniformlyOn.differentiableOn`
+for domains in $`\mathbb{C}`. -/
 theorem TendstoLocallyUniformlyOn.differentiableOn_of_locallyCompactSpace [LocallyCompactSpace V]
     [CompleteSpace E] {l : Filter ι} [l.NeBot] {F : ι → V → E} {f : V → E} {U : Set V}
     (hf : TendstoLocallyUniformlyOn F f l U) (hF : ∀ᶠ n in l, DifferentiableOn ℂ (F n) U)
@@ -142,8 +150,10 @@ theorem TendstoLocallyUniformlyOn.differentiableOn_of_locallyCompactSpace [Local
 
 namespace TauCeti
 
-/-- A power series with holomorphic coefficients on an open parameter set is jointly holomorphic
-on the product of that set and the disc of radius `t` if `‖c n s‖ * t ^ n` is uniformly bounded. -/
+/-- A power series with holomorphic coefficients on an open parameter set is jointly holomorphic on
+the product of that set and the disc of radius {lean}`t` if $`\|c(n, s)\| \cdot t^n` is uniformly
+bounded.
+-/
 theorem _root_.IsOpen.differentiableOn_tsum_pow_smul_of_bound [CompleteSpace E]
     {U : Set V} (hU : IsOpen U) {c : ℕ → V → E} {t M : ℝ} (ht : 0 < t)
     (hdiff : ∀ n, DifferentiableOn ℂ (c n) U)
@@ -174,10 +184,10 @@ theorem _root_.IsOpen.differentiableOn_tsum_pow_smul_of_bound [CompleteSpace E]
   have hd := htend.differentiableOn (Eventually.of_forall hpart) hu
   exact (hd.differentiableAt (hu.mem_nhds ⟨mem_ball_zero_iff.mpr hzr, hs⟩)).differentiableWithinAt
 
-/-- **Telescoping step.** If consecutive differences `h (k + 1) - h k`, from the `m`-th on, are
-holomorphic on an open set `U` of a complex normed space and are approximated within `2⁻ᵏ` on `U`
-by functions `P k` holomorphic on `U`, then on `U` the corrected limit
-`h 0 + ∑' k, (h (k + 1) - h k - P k)` is `h m` plus a holomorphic function. -/
+/-- *Telescoping step.* If consecutive differences $`h(k + 1) - h(k)`, from the {lean}`m`-th on, are
+holomorphic on an open set {lean}`U` of a complex normed space and are approximated within $`2^{-k}`
+on {lean}`U` by functions $`P(k)` holomorphic on {lean}`U`, then on {lean}`U` the corrected limit
+{lean}`h 0 + ∑' k, (h (k + 1) - h k - P k)` is {lean}`h m` plus a holomorphic function. -/
 theorem _root_.IsOpen.exists_differentiableOn_eqOn_add_tsum [CompleteSpace E] {h P : ℕ → V → E}
     {U : Set V} (hU : IsOpen U) {m : ℕ} (hP : ∀ k, DifferentiableOn ℂ (P k) U)
     (hdiff : ∀ k, m ≤ k → DifferentiableOn ℂ (h (k + 1) - h k) U)
@@ -200,10 +210,11 @@ theorem _root_.IsOpen.exists_differentiableOn_eqOn_add_tsum [CompleteSpace E] {h
     rw [← hs.sum_add_tsum_nat_add m, htel]
     abel
 
-/-- **Telescoping step on growing balls.** If consecutive differences `h (k + 1) - h k` are
-holomorphic on the growing balls `ball c (r k)` of a complex normed space and are approximated
-within `2⁻ᵏ` on `closedBall c (r k)` by entire functions `P k`, then on `ball c (r m)` the corrected
-limit `h 0 + ∑' k, (h (k + 1) - h k - P k)` is `h m` plus a holomorphic function. -/
+/-- *Telescoping step on growing balls.* If consecutive differences $`h(k + 1) - h(k)` are
+holomorphic on the growing balls $`\operatorname{ball}(c, r(k))` of a complex normed space and are
+approximated within $`2^{-k}` on $`\operatorname{closedBall}(c, r(k))` by entire functions $`P(k)`,
+then on {lean}`ball c (r m)` the corrected limit {lean}`h 0 + ∑' k, (h (k + 1) - h k - P k)` is
+{lean}`h m` plus a holomorphic function. -/
 theorem exists_differentiableOn_eqOn_add_tsum [CompleteSpace E] {h P : ℕ → V → E} {c : V}
     {r : ℕ → ℝ} (hr : Monotone r) (hP : ∀ k, Differentiable ℂ (P k))
     (hdiff : ∀ k, DifferentiableOn ℂ (h (k + 1) - h k) (ball c (r k)))

@@ -6,33 +6,38 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Complex.RiemannSurface.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The map `z ↦ 4z(1 - z)` of the Riemann sphere
+# The map $`z \mapsto 4z(1 - z)` of the Riemann sphere
 
-The polynomial `4X(1 - X)` has degree `2`, so its extension to the Riemann sphere `OnePoint ℂ`,
-sending `∞` to `∞`, is a holomorphic map of degree `2`. Its only finite critical point is `1/2`,
-with critical value `1`, so its branch values are `1` and `∞`. Its fibre over `0` is the two points
-`0` and `1`, where it is unramified; its fibres over `1` and `∞` are the single points `1/2` and
-`∞`, where it is ramified of index `2`. So its ramification partitions over `0`, `1` and `∞` are
-`[1, 1]`, `[2]` and `[2]`. All of this is read off from the general facts about polynomial maps of
-the sphere in `TauCeti.Analysis.Complex.RiemannSurface.Polynomial`.
+The polynomial $`4X(1 - X)` has degree $`2`, so its extension to the Riemann sphere
+{lean}`OnePoint ℂ`, sending $`\infty` to $`\infty`, is a holomorphic map of degree $`2`. Its only
+finite critical point is $`1/2`, with critical value $`1`, so its branch values are $`1` and
+$`\infty`. Its fibre over $`0` is the two points $`0` and $`1`, where it is unramified; its fibres
+over $`1` and $`\infty` are the single points $`1/2` and $`\infty`, where it is ramified of index
+$`2`. So its ramification partitions over $`0`, $`1` and $`\infty` are $`[1, 1]`, $`[2]` and $`[2]`.
+All of this is read off from the general facts about polynomial maps of the sphere in
+{module}`TauCeti.Analysis.Complex.RiemannSurface.Polynomial`.
 
-This is the map `z ↦ (1 - T₂(1 - 2z)) / 2` for the Chebyshev polynomial `T₂ = 2x² - 1`, one of the
-basic examples of a Belyi map.
+This is the map $`z \mapsto (1 - T_2(1 - 2z)) / 2` for the Chebyshev polynomial $`T_2 = 2x^2 - 1`,
+one of the basic examples of a Belyi map.
 
 ## Main declarations
 
-* `TauCeti.RiemannSurface.degree_onePointMap_four_mul_mul_one_sub`: the map has degree `2`.
-* `TauCeti.RiemannSurface.preimage_onePointMap_four_mul_mul_one_sub_zero` and
-  `TauCeti.RiemannSurface.preimage_onePointMap_four_mul_mul_one_sub_one`: its fibres are `{0, 1}`
-  over `0` and `{1/2}` over `1`.
-* `TauCeti.RiemannSurface.localMultiplicity_onePointMap_four_mul_mul_one_sub_coe_of_ne`,
-  `TauCeti.RiemannSurface.localMultiplicity_onePointMap_four_mul_mul_one_sub_half` and
-  `TauCeti.RiemannSurface.localMultiplicity_onePointMap_four_mul_mul_one_sub_infty`: its local
-  multiplicity is `1` away from `1/2` and `∞`, and `2` at those two points.
-* `TauCeti.RiemannSurface.branchValues_spherePolynomial_four_mul_X_mul_one_sub_X`: its branch
-  values are `1` and `∞`.
+* {forward}`TauCeti.RiemannSurface.degree_onePointMap_four_mul_mul_one_sub`: the map has degree
+  $`2`.
+* {forward}`TauCeti.RiemannSurface.preimage_onePointMap_four_mul_mul_one_sub_zero` and
+  {forward}`TauCeti.RiemannSurface.preimage_onePointMap_four_mul_mul_one_sub_one`: its fibres are
+  $`\{0, 1\}` over $`0` and $`\{1/2\}` over $`1`.
+* {forward}`TauCeti.RiemannSurface.localMultiplicity_onePointMap_four_mul_mul_one_sub_coe_of_ne`,
+  {forward}`TauCeti.RiemannSurface.localMultiplicity_onePointMap_four_mul_mul_one_sub_half` and
+  {forward}`TauCeti.RiemannSurface.localMultiplicity_onePointMap_four_mul_mul_one_sub_infty`: its
+  local multiplicity is $`1` away from $`1/2` and $`\infty`, and $`2` at those two points.
+* {forward}`TauCeti.RiemannSurface.branchValues_spherePolynomial_four_mul_X_mul_one_sub_X`: its
+  branch values are $`1` and $`\infty`.
 -/
 
 public noncomputable section
@@ -41,22 +46,23 @@ open OnePoint Polynomial Set
 
 namespace TauCeti.RiemannSurface
 
-/-- The polynomial `4X(1 - X)` has degree `2`. -/
+/-- The polynomial $`4X(1 - X)` has degree $`2`. -/
 theorem natDegree_four_mul_X_mul_one_sub_X : (C 4 * X * (1 - X) : ℂ[X]).natDegree = 2 := by
   compute_degree!
 
-/-- The polynomial `4X(1 - X)` is nonconstant. -/
+/-- The polynomial $`4X(1 - X)` is nonconstant. -/
 theorem natDegree_four_mul_X_mul_one_sub_X_pos : 0 < (C 4 * X * (1 - X) : ℂ[X]).natDegree := by
   rw [natDegree_four_mul_X_mul_one_sub_X]
   exact two_pos
 
-/-- The extension of `4X(1 - X)` to the Riemann sphere is the extension of `z ↦ 4z(1 - z)`. -/
+/-- The extension of $`4X(1 - X)` to the Riemann sphere is the extension of $`z \mapsto 4z(1 - z)`.
+-/
 theorem onePointMap_eval_four_mul_X_mul_one_sub_X :
     (OnePoint.map fun z : ℂ ↦ (C 4 * X * (1 - X) : ℂ[X]).eval z) =
       OnePoint.map fun z : ℂ ↦ 4 * z * (1 - z) := by
   simp
 
-/-- The derivative `4 - 8z` of `4z(1 - z)` vanishes only at `1/2`. -/
+/-- The derivative $`4 - 8z` of $`4z(1 - z)` vanishes only at $`1/2`. -/
 theorem isRoot_derivative_four_mul_X_mul_one_sub_X_iff {z : ℂ} :
     (derivative (C 4 * X * (1 - X) : ℂ[X])).IsRoot z ↔ z = 2⁻¹ := by
   have hd : (derivative (C 4 * X * (1 - X) : ℂ[X])).eval z = 4 - 8 * z := by
@@ -67,14 +73,14 @@ theorem isRoot_derivative_four_mul_X_mul_one_sub_X_iff {z : ℂ} :
   · linear_combination (-1 / 8 : ℂ) * h
   · linear_combination (-8 : ℂ) * h
 
-/-- The map `z ↦ 4z(1 - z)` of the Riemann sphere has degree `2`. -/
+/-- The map $`z \mapsto 4z(1 - z)` of the Riemann sphere has degree $`2`. -/
 @[simp]
 theorem degree_onePointMap_four_mul_mul_one_sub :
     degree (OnePoint.map fun z : ℂ ↦ 4 * z * (1 - z)) = 2 := by
   rw [← onePointMap_eval_four_mul_X_mul_one_sub_X,
     degree_onePointMap_eval, natDegree_four_mul_X_mul_one_sub_X]
 
-/-- The fibre of `z ↦ 4z(1 - z)` over `0` consists of the two points `0` and `1`. -/
+/-- The fibre of $`z \mapsto 4z(1 - z)` over $`0` consists of the two points $`0` and $`1`. -/
 theorem preimage_onePointMap_four_mul_mul_one_sub_zero :
     (OnePoint.map fun z : ℂ ↦ 4 * z * (1 - z)) ⁻¹' {((0 : ℂ) : OnePoint ℂ)} =
       {((0 : ℂ) : OnePoint ℂ), ((1 : ℂ) : OnePoint ℂ)} := by
@@ -83,7 +89,7 @@ theorem preimage_onePointMap_four_mul_mul_one_sub_zero :
   | infty => simp
   | coe z => simp [sub_eq_zero, eq_comm (a := (1 : ℂ))]
 
-/-- The fibre of `z ↦ 4z(1 - z)` over `1` is the single point `1/2`. -/
+/-- The fibre of $`z \mapsto 4z(1 - z)` over $`1` is the single point $`1/2`. -/
 theorem preimage_onePointMap_four_mul_mul_one_sub_one :
     (OnePoint.map fun z : ℂ ↦ 4 * z * (1 - z)) ⁻¹' {((1 : ℂ) : OnePoint ℂ)} =
       {((2⁻¹ : ℂ) : OnePoint ℂ)} := by
@@ -99,15 +105,15 @@ theorem preimage_onePointMap_four_mul_mul_one_sub_one :
     · rintro rfl
       norm_num
 
-/-- The map `z ↦ 4z(1 - z)` is unramified away from `1/2` and `∞`, in particular at the two points
-`0` and `1` over `0`. -/
+/-- The map $`z \mapsto 4z(1 - z)` is unramified away from $`1/2` and $`\infty`, in particular at
+the two points $`0` and $`1` over $`0`. -/
 theorem localMultiplicity_onePointMap_four_mul_mul_one_sub_coe_of_ne {z : ℂ} (hz : z ≠ 2⁻¹) :
     localMultiplicity (OnePoint.map fun z : ℂ ↦ 4 * z * (1 - z)) (z : OnePoint ℂ) = 1 := by
   rw [← onePointMap_eval_four_mul_X_mul_one_sub_X]
   exact localMultiplicity_onePointMap_eval_coe_of_not_isRoot
     (isRoot_derivative_four_mul_X_mul_one_sub_X_iff.not.2 hz)
 
-/-- The map `z ↦ 4z(1 - z)` is ramified of index `2` at `1/2`, the only point over `1`. -/
+/-- The map $`z \mapsto 4z(1 - z)` is ramified of index $`2` at $`1/2`, the only point over $`1`. -/
 @[simp]
 theorem localMultiplicity_onePointMap_four_mul_mul_one_sub_half :
     localMultiplicity (OnePoint.map fun z : ℂ ↦ 4 * z * (1 - z)) ((2⁻¹ : ℂ) : OnePoint ℂ) = 2 := by
@@ -120,15 +126,16 @@ theorem localMultiplicity_onePointMap_four_mul_mul_one_sub_half :
     localMultiplicity_onePointMap_eval_coe, h,
     rootMultiplicity_mul_X_sub_C_pow (by simp), rootMultiplicity_C, zero_add]
 
-/-- The map `z ↦ 4z(1 - z)` is ramified of index `2` at `∞`, the only point over `∞`. -/
+/-- The map $`z \mapsto 4z(1 - z)` is ramified of index $`2` at $`\infty`, the only point over
+$`\infty`. -/
 @[simp]
 theorem localMultiplicity_onePointMap_four_mul_mul_one_sub_infty :
     localMultiplicity (OnePoint.map fun z : ℂ ↦ 4 * z * (1 - z)) (∞ : OnePoint ℂ) = 2 := by
   rw [← onePointMap_eval_four_mul_X_mul_one_sub_X,
     localMultiplicity_onePointMap_eval_infty, natDegree_four_mul_X_mul_one_sub_X]
 
-/-- The branch values of `z ↦ 4z(1 - z)` are exactly `1` and `∞`: its only finite critical point
-is `1/2`, with critical value `1`. -/
+/-- The branch values of $`z \mapsto 4z(1 - z)` are exactly $`1` and $`\infty`: its only finite
+critical point is $`1/2`, with critical value $`1`. -/
 theorem branchValues_spherePolynomial_four_mul_X_mul_one_sub_X :
     (FiniteHolomorphicMap.spherePolynomial natDegree_four_mul_X_mul_one_sub_X_pos).branchValues =
       {((1 : ℂ) : OnePoint ℂ), ∞} := by

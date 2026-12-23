@@ -13,45 +13,49 @@ import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.Data.Set.Pairwise
 import TauCeti.Logic.Equiv.Set
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transverse target cuts along families of sphere maps
 
-A sphere component `u : ℂ → X`, with a special point at `∞`, is stabilized by the full preimage
-`u⁻¹(D)` of a target cut `D` that it meets transversally (`TauCeti.IsTransverseCutAt`): the points
-of `u⁻¹(D)` are added to the domain as an unordered set of further marked points, which is finite
-(`TauCeti.finite_preimage_of_isTransverseCutAt`) and makes the isotropy of `u` finite
-(`TauCeti.card_markedIsotropy_dvd_factorial`). A chart of a moduli space of such maps around `u`
-uses one stabilization for all the maps `u p` of a family near `u = u p₀`. For this the number of
-cut points must not change along the family, the cut points must move continuously, and every
-nearby map must still meet `D` transversally. This file proves that this holds near `p₀`.
+A sphere component $`u : \mathbb{C} \to X`, with a special point at $`\infty`, is stabilized by the
+full preimage $`u^{-1}(D)` of a target cut $`D` that it meets transversally
+({name}`TauCeti.IsTransverseCutAt`): the points of $`u^{-1}(D)` are added to the domain as an
+unordered set of further marked points, which is finite
+({name}`TauCeti.finite_preimage_of_isTransverseCutAt`) and makes the isotropy of $`u` finite
+({name}`TauCeti.card_markedIsotropy_dvd_factorial`). A chart of a moduli space of such maps around
+$`u` uses one stabilization for all the maps $`u p` of a family near $`u = u p_0`. For this the
+number of cut points must not change along the family, the cut points must move continuously, and
+every nearby map must still meet $`D` transversally. This file proves that this holds near $`p_0`.
 
-The cut `D` is closed and is cut out near every point of `u p₀⁻¹(D)` by a local defining function:
-near `u p₀ z` it is the zero set of a function `g` with values in `ℂ`, such that the compositions
-`g ∘ u p` are differentiable with derivatives depending continuously on `(p, w)` and the
-derivative of `g ∘ u p₀` at `z` is invertible. Near `z` the cut points of `u p` are then the zeros
-of `g ∘ u p`, and by the persistence of nondegenerate zeros
-(`IsCompact.eventually_exists_equiv_sep_eq_zero`) each map `u p` near `u p₀` has exactly one cut
-point near `z`, at which it is again transverse. Away from these points neither `u p₀` nor `u p`
-for `p` near `p₀` meets `D`: near `∞` by the hypothesis that, for `p` near `p₀`, the maps `u p` do
-not meet `D` outside a common compact set (uniformly near `∞`), and on that compact set by
-continuity. Hence:
+The cut $`D` is closed and is cut out near every point of $`u p_0^{-1}(D)` by a local defining
+function: near $`u p_0 z` it is the zero set of a function $`g` with values in $`\mathbb{C}`, such
+that the compositions $`g \circ u p` are differentiable with derivatives depending continuously on
+$`(p, w)` and the derivative of $`g \circ u p_0` at $`z` is invertible. Near $`z` the cut points of
+$`u p` are then the zeros of $`g \circ u p`, and by the persistence of nondegenerate zeros
+({name}`IsCompact.eventually_exists_equiv_sep_eq_zero`) each map $`u p` near $`u p_0` has exactly
+one cut point near $`z`, at which it is again transverse. Away from these points neither $`u p_0`
+nor $`u p` for $`p` near $`p_0` meets $`D`: near $`\infty` by the hypothesis that, for $`p` near
+$`p_0`, the maps $`u p` do not meet $`D` outside a common compact set (uniformly near $`\infty`),
+and on that compact set by continuity. Hence:
 
-* every map `u p` with `p` near `p₀` meets `D` transversally at each of its cut points, and its cut
-  points are in a bijection with those of `u p₀` moving each by at most any prescribed `ε > 0`
-  (`TauCeti.eventually_isTransverseCutAt_and_exists_equiv_preimage`);
+* every map $`u p` with $`p` near $`p_0` meets $`D` transversally at each of its cut points, and its
+  cut points are in a bijection with those of $`u p_0` moving each by at most any prescribed
+  $`\varepsilon > 0` ({forward}`TauCeti.eventually_isTransverseCutAt_and_exists_equiv_preimage`);
 * the number of cut points is finite and locally constant
-  (`TauCeti.eventually_finite_preimage_and_ncard_eq`);
-* if the marked points `M` of the component together with the cut points of `u p₀` contain two
-  distinct points, the isotropy of every `u p` near `u p₀` is finite of order dividing
-  `|u p₀⁻¹(D)|!` (`TauCeti.eventually_card_markedIsotropy_dvd_factorial`), the same bound for the
-  whole family.
+  ({forward}`TauCeti.eventually_finite_preimage_and_ncard_eq`);
+* if the marked points $`M` of the component together with the cut points of $`u p_0` contain two
+  distinct points, the isotropy of every $`u p` near $`u p_0` is finite of order dividing
+  $`|u p_0^{-1}(D)|!` ({forward}`TauCeti.eventually_card_markedIsotropy_dvd_factorial`), the same
+  bound for the whole family.
 
-The hypothesis on the cut points of `u p₀` is `TauCeti.IsTransverseCutFamilyAt`. It holds for maps
-into a manifold `M` depending in `C¹` on a parameter in a normed space, with `D` cut out by `C¹`
-local defining functions `g` whose differentials composed with those of `u p₀` are injective at
-the cut points (`TauCeti.isTransverseCutFamilyAt_of_contMDiffOn`), which is transversality of
-`u p₀` to a codimension-two submanifold `D`.
+The hypothesis on the cut points of $`u p_0` is {forward}`TauCeti.IsTransverseCutFamilyAt`. It holds
+for maps into a manifold $`M` depending in $`C^1` on a parameter in a normed space, with $`D` cut
+out by $`C^1` local defining functions $`g` whose differentials composed with those of $`u p_0` are
+injective at the cut points ({forward}`TauCeti.isTransverseCutFamilyAt_of_contMDiffOn`), which is
+transversality of $`u p_0` to a codimension-two submanifold $`D`.
 
 ## References
 
@@ -61,7 +65,7 @@ the cut points (`TauCeti.isTransverseCutFamilyAt_of_contMDiffOn`), which is tran
 * K. Cieliebak and K. Mohnke, *Symplectic hypersurfaces and transversality in Gromov–Witten
   theory*, J. Symplectic Geom. 5 (2007), 281–356, Section 6, on the stabilization of domains by
   transverse preimages of a hypersurface along families of maps.
-* V. Guillemin and A. Pollack, *Differential topology*, Prentice-Hall, 1974, Chapter 1, §6, on
+* V. Guillemin and A. Pollack, _Differential topology_, Prentice-Hall, 1974, Chapter 1, §6, on
   the stability of transversality.
 -/
 
@@ -79,22 +83,23 @@ section General
 variable {P X : Type*} [TopologicalSpace P] [TopologicalSpace X] {u : P → ℂ → X} {s : Set P}
   {p₀ : P} {D : Set X}
 
-/-- The data used to follow a cut point `z` of `u p₀` along the family `u` over the parameters `s`:
-near `u p₀ z` the set `D` is the zero set of a continuous function `g : X → ℂ` on an open set `W`,
-the compositions `g ∘ u p`, `p ∈ s`, are differentiable at the points that `u p` maps into `W`,
-with derivatives continuous in `(p, w)` there, and the derivative of `g ∘ u p₀` at `z` is
-invertible. It implies that `u p₀` meets `D` transversally at `z`
-(`TauCeti.IsTransverseCutFamilyAt.isTransverseCutAt`), and it holds for `C¹` families of maps
-into a manifold and `C¹` local defining functions
-(`TauCeti.isTransverseCutFamilyAt_of_contMDiffOn`). -/
+/-- The data used to follow a cut point {lean}`z` of {lean}`u p₀` along the family {lean}`u` over
+the parameters {lean}`s`: near {lean}`u p₀ z` the set {lean}`D` is the zero set of a continuous
+function $`g : X \to \mathbb{C}` on an open set $`W`, the compositions $`g \circ u p`, $`p \in s`,
+are differentiable at the points that $`u p` maps into $`W`, with derivatives continuous in
+$`(p, w)` there, and the derivative of $`g \circ u p_0` at {lean}`z` is invertible. It implies that
+{lean}`u p₀` meets {lean}`D` transversally at {lean}`z`
+({forward}`TauCeti.IsTransverseCutFamilyAt.isTransverseCutAt`), and it holds for $`C^1` families of
+maps into a manifold and $`C^1` local defining functions
+({forward}`TauCeti.isTransverseCutFamilyAt_of_contMDiffOn`). -/
 def IsTransverseCutFamilyAt (u : P → ℂ → X) (s : Set P) (D : Set X) (p₀ : P) (z : ℂ) : Prop :=
   ∃ (W : Set X) (g : X → ℂ), IsOpen W ∧ u p₀ z ∈ W ∧ (∀ x ∈ W, x ∈ D ↔ g x = 0) ∧
     ContinuousOn g W ∧ (∀ p ∈ s, ∀ w, u p w ∈ W → DifferentiableAt ℝ (g ∘ u p) w) ∧
     ContinuousOn (fun q : P × ℂ ↦ fderiv ℝ (g ∘ u q.1) q.2) {q | q.1 ∈ s ∧ u q.1 q.2 ∈ W} ∧
     (fderiv ℝ (g ∘ u p₀) z).IsInvertible
 
-/-- Unfold `IsTransverseCutFamilyAt u s D p₀ z` into the local defining function `g` of `D` on
-the open set `W` and the regularity of the compositions `g ∘ u p`. -/
+/-- Unfold {lean}`IsTransverseCutFamilyAt u s D p₀ z` into the local defining function $`g` of
+{lean}`D` on the open set $`W` and the regularity of the compositions $`g \circ u p`. -/
 theorem isTransverseCutFamilyAt_iff {z : ℂ} : IsTransverseCutFamilyAt u s D p₀ z ↔
     ∃ (W : Set X) (g : X → ℂ), IsOpen W ∧ u p₀ z ∈ W ∧ (∀ x ∈ W, x ∈ D ↔ g x = 0) ∧
       ContinuousOn g W ∧ (∀ p ∈ s, ∀ w, u p w ∈ W → DifferentiableAt ℝ (g ∘ u p) w) ∧
@@ -102,17 +107,18 @@ theorem isTransverseCutFamilyAt_iff {z : ℂ} : IsTransverseCutFamilyAt u s D p�
       (fderiv ℝ (g ∘ u p₀) z).IsInvertible :=
   Iff.rfl
 
-/-- A cut point that can be followed along the family is a transverse cut point of `u p₀`. -/
+/-- A cut point that can be followed along the family is a transverse cut point of {lean}`u p₀`. -/
 theorem IsTransverseCutFamilyAt.isTransverseCutAt {z : ℂ} (hp₀ : p₀ ∈ s)
     (h : IsTransverseCutFamilyAt u s D p₀ z) : IsTransverseCutAt (u p₀) D z := by
   obtain ⟨W, g, hW, hzW, hWD, -, hgd, -, hinv⟩ := h
   exact .of_isInvertible_fderiv (eventually_of_mem (hW.mem_nhds hzW) hWD) (hgd p₀ hp₀ z hzW) hinv
 
-/-- **The cut point near a transverse cut point persists.** Let `D` be cut out by `g` on an open
-set `W`, with `g ∘ u p` differentiable where `u p` takes values in `W` and its derivative continuous
-in `(p, w)`, and let `z` be the only cut point of `u p₀` in a closed ball `B` around `z` which
-`u p` maps into `W` for all `p ∈ s` near `p₀`, with `g ∘ u p₀` of invertible derivative at `z`.
-Then for `p ∈ s` near `p₀` the map `u p` has exactly one cut point in `B`, at which it meets `D`
+/-- *The cut point near a transverse cut point persists.* Let {lean}`D` be cut out by {lean}`g` on
+an open set {lean}`W`, with $`g \circ u p` differentiable where $`u p` takes values in {lean}`W` and
+its derivative continuous in $`(p, w)`, and let {lean}`z` be the only cut point of {lean}`u p₀` in a
+closed ball $`B` around {lean}`z` which $`u p` maps into {lean}`W` for all $`p \in s` near
+{lean}`p₀`, with {lean}`g ∘ u p₀` of invertible derivative at {lean}`z`. Then for $`p \in s` near
+{lean}`p₀` the map $`u p` has exactly one cut point in $`B`, at which it meets {lean}`D`
 transversally. -/
 private theorem eventually_exists_inter_closedBall_eq_singleton (hp₀ : p₀ ∈ s)
     (hu : ContinuousOn (Function.uncurry u) (s ×ˢ univ)) {W : Set X} {g : X → ℂ}
@@ -154,10 +160,11 @@ private theorem eventually_exists_inter_closedBall_eq_singleton (hp₀ : p₀ �
     subst hw'
     exact ⟨ball_subset_interior_closedBall (mem_ball_self hr), hz⟩
 
-/-- **Assembling the cut points.** If every cut point of `v` lies in one of the closed balls of
-radius `r` around the points of `Z`, which are pairwise disjoint, and `v` has exactly one cut point
-in each of these balls, at which it meets `D` transversally, then `v` meets `D` transversally at
-each of its cut points, and these are in a bijection with `Z` moving each point by at most `r`. -/
+/-- *Assembling the cut points.* If every cut point of {lean}`v` lies in one of the closed balls of
+radius {lean}`r` around the points of {lean}`Z`, which are pairwise disjoint, and {lean}`v` has
+exactly one cut point in each of these balls, at which it meets {lean}`D` transversally, then
+{lean}`v` meets {lean}`D` transversally at each of its cut points, and these are in a bijection with
+{lean}`Z` moving each point by at most {lean}`r`. -/
 private theorem isTransverseCutAt_and_exists_equiv {v : ℂ → X} {Z : Set ℂ} {r : ℝ}
     (hdisj : Z.PairwiseDisjoint fun z ↦ closedBall z r)
     (hcover : ∀ w ∈ v ⁻¹' D, ∃ z ∈ Z, w ∈ closedBall z r)
@@ -175,14 +182,15 @@ private theorem isTransverseCutAt_and_exists_equiv {v : ℂ → X} {Z : Set ℂ}
   · rw [BijOn.equiv_apply]
     exact mem_closedBall.1 (hψmem z z.property).2
 
-/-- **Transverse target cuts persist along families of sphere maps.** Let `u p : ℂ → X` be maps,
-continuous jointly in `(p, z)` for `p ∈ s`, that for `p` near `p₀` do not meet the closed set `D`
-outside a common compact set (uniformly near `∞`), and suppose that every cut point of `u p₀` can
-be followed along the family (`TauCeti.IsTransverseCutFamilyAt`): near it `D` is the zero set of a
-function `g` such that the compositions `g ∘ u p` vary in `C¹` with `p` and `g ∘ u p₀` has
-invertible derivative there. Then for every `ε > 0` and every `p ∈ s` near `p₀`, the map `u p`
-meets `D` transversally at each of its cut points, and these are in a bijection with the cut points
-of `u p₀` moving each by at most `ε`. -/
+/-- *Transverse target cuts persist along families of sphere maps.* Let $`u p : \mathbb{C} \to X` be
+maps, continuous jointly in $`(p, z)` for $`p \in s`, that for $`p` near {lean}`p₀` do not meet the
+closed set {lean}`D` outside a common compact set (uniformly near $`\infty`), and suppose that every
+cut point of {lean}`u p₀` can be followed along the family
+({name}`TauCeti.IsTransverseCutFamilyAt`): near it {lean}`D` is the zero set of a function $`g` such
+that the compositions $`g \circ u p` vary in $`C^1` with $`p` and $`g \circ u p_0` has invertible
+derivative there. Then for every $`\varepsilon > 0` and every $`p \in s` near {lean}`p₀`, the map
+$`u p` meets {lean}`D` transversally at each of its cut points, and these are in a bijection with
+the cut points of {lean}`u p₀` moving each by at most {lean}`ε`. -/
 theorem eventually_isTransverseCutAt_and_exists_equiv_preimage (hD : IsClosed D) (hp₀ : p₀ ∈ s)
     (hu : ContinuousOn (Function.uncurry u) (s ×ˢ univ))
     (hinf : ∀ᶠ q in 𝓝[s] p₀ ×ˢ cocompact ℂ, Function.uncurry u q ∉ D)
@@ -234,9 +242,9 @@ theorem eventually_isTransverseCutAt_and_exists_equiv_preimage (hD : IsClosed D)
   by_contra! hcon
   exact hpaway w ⟨hwC, by simpa using fun z hz hwz ↦ hcon z hz (ball_subset_closedBall hwz)⟩ hw
 
-/-- **The number of transverse cut points is locally constant along a family.** Under the
-hypotheses of `TauCeti.eventually_isTransverseCutAt_and_exists_equiv_preimage`, for `p ∈ s` near
-`p₀` the map `u p` has finitely many cut points, as many as `u p₀`. -/
+/-- *The number of transverse cut points is locally constant along a family.* Under the hypotheses
+of {name}`TauCeti.eventually_isTransverseCutAt_and_exists_equiv_preimage`, for $`p \in s` near
+{lean}`p₀` the map $`u p` has finitely many cut points, as many as {lean}`u p₀`. -/
 theorem eventually_finite_preimage_and_ncard_eq (hD : IsClosed D) (hp₀ : p₀ ∈ s)
     (hu : ContinuousOn (Function.uncurry u) (s ×ˢ univ))
     (hinf : ∀ᶠ q in 𝓝[s] p₀ ×ˢ cocompact ℂ, Function.uncurry u q ∉ D)
@@ -251,11 +259,11 @@ theorem eventually_finite_preimage_and_ncard_eq (hD : IsClosed D) (hp₀ : p₀ 
   have := hZ.to_subtype
   exact ⟨Set.finite_coe_iff.1 (Finite.of_equiv _ e), (Set.ncard_congr' e).symm⟩
 
-/-- **The isotropy bound of the stabilization holds along a family.** Under the hypotheses of
-`TauCeti.eventually_isTransverseCutAt_and_exists_equiv_preimage`, if the marked points `M` of the
-sphere component together with the cut points of `u p₀` contain two distinct points, then for
-`p ∈ s` near `p₀` the isotropy of `u p` with the marked points `M` is finite of order dividing
-`|u p₀⁻¹(D)|!`. -/
+/-- *The isotropy bound of the stabilization holds along a family.* Under the hypotheses of
+{name}`TauCeti.eventually_isTransverseCutAt_and_exists_equiv_preimage`, if the marked points
+{lean}`M` of the sphere component together with the cut points of {lean}`u p₀` contain two distinct
+points, then for $`p \in s` near {lean}`p₀` the isotropy of $`u p` with the marked points {lean}`M`
+is finite of order dividing $`|u p_0^{-1}(D)|!`. -/
 theorem eventually_card_markedIsotropy_dvd_factorial (hD : IsClosed D) (hp₀ : p₀ ∈ s)
     (hu : ContinuousOn (Function.uncurry u) (s ×ˢ univ))
     (hinf : ∀ᶠ q in 𝓝[s] p₀ ×ˢ cocompact ℂ, Function.uncurry u q ∉ D)
@@ -288,12 +296,14 @@ variable {E H M Q : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologic
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [NormedAddCommGroup Q] [NormedSpace ℝ Q] {u : Q → ℂ → M} {s U : Set Q} {q₀ : Q} {D : Set M}
 
-/-- **Cut points of `C¹` families of maps into a manifold can be followed.** Let `u q : ℂ → M` be
-maps into a manifold depending on a parameter `q` in an open set `U` of a normed space, with
-`(q, z) ↦ u q z` of class `C¹` on `U × ℂ`, and let `z` be a cut point of `u q₀`, `q₀ ∈ s ⊆ U`.
-If near `u q₀ z` the set `D` is the zero set of a `C¹` function `g` on an open set `W`, with
-`dg ∘ d(u q₀)` injective at `z`, then the cut point `z` can be followed along the family. The
-derivative of `g ∘ u q` at `w` is that of `g ∘ uncurry u` at `(q, w)` restricted to `ℂ`. -/
+/-- *Cut points of $`C^1` families of maps into a manifold can be followed.* Let
+$`u q : \mathbb{C} \to M` be maps into a manifold depending on a parameter $`q` in an open set
+{lean}`U` of a normed space, with $`(q, z) \mapsto u q z` of class $`C^1` on $`U \times \mathbb{C}`,
+and let {lean}`z` be a cut point of {lean}`u q₀`, $`q_0 \in s \subseteq U`. If near {lean}`u q₀ z`
+the set {lean}`D` is the zero set of a $`C^1` function {lean}`g` on an open set {lean}`W`, with
+$`dg \circ d(u q_0)` injective at {lean}`z`, then the cut point {lean}`z` can be followed along the
+family. The derivative of $`g \circ u q` at $`w` is that of $`g \circ \operatorname{uncurry}(u)` at
+$`(q, w)` restricted to $`\mathbb{C}`. -/
 theorem isTransverseCutFamilyAt_of_contMDiffOn (hU : IsOpen U) (hsU : s ⊆ U) (hq₀ : q₀ ∈ s)
     (hu : ContMDiffOn 𝓘(ℝ, Q × ℂ) I 1 (Function.uncurry u) (U ×ˢ univ)) {W : Set M}
     {g : M → ℂ} (hW : IsOpen W) (hWD : ∀ x ∈ W, x ∈ D ↔ g x = 0)

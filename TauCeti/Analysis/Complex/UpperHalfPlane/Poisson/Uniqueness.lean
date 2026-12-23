@@ -7,31 +7,37 @@ module
 
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Poisson.Basic
 import Mathlib.Analysis.Complex.OpenMapping
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of the Poisson representation of a positive harmonic function
 
-A nonnegative harmonic function `u` on the upper half-plane `ℂ₊` is `u(z) = c Im z + P[ν](z)` for
-a constant `c` and a Poisson-finite measure `ν` (Garnett, *Bounded analytic functions*, Ch. I §3).
-This file proves that the pair `(c, ν)` is unique
-(`TauCeti.eq_and_eq_of_mul_im_add_upperHalfPlanePoissonIntegral_eq`).
+A nonnegative harmonic function $`u` on the upper half-plane $`\mathbb{C}_+` is
+$`u(z) = c \operatorname{Im} z + P[\nu](z)` for a constant $`c` and a Poisson-finite measure $`\nu`
+(Garnett, _Bounded analytic functions_, Ch. I §3). This file proves that the pair $`(c, \nu)` is
+unique ({forward}`TauCeti.eq_and_eq_of_mul_im_add_upperHalfPlanePoissonIntegral_eq`).
 
-For a representation `(c, ν)` the function `F(z) = c z + i S[ν](z)`, with `S[ν]` the Schwarz
-integral, is holomorphic on `ℂ₊` with imaginary part `c Im z + P[ν](z)` and real part `0` at `i`.
-Two such functions with the same imaginary part differ by a holomorphic function with real values,
-which is constant by the open mapping theorem, hence zero. Since
-`i S[ν](z) = (1 / π) ∫ ((x - z)⁻¹ - x / (1 + x ^ 2)) dν(x)`
-(`TauCeti.I_mul_upperHalfPlaneSchwarzIntegral`), uniqueness of the Herglotz
-representation (`TauCeti.eq_and_eq_of_eq_subtractedResolventKernel_add`,
-`TauCeti.eq_of_eq_subtractedResolventKernel_add`) gives `c = c'` and `ν / π = ν' / π`.
+For a representation $`(c, \nu)` the function $`F(z) = c z + i S[\nu](z)`, with $`S[\nu]` the
+Schwarz integral, is holomorphic on $`\mathbb{C}_+` with imaginary part
+$`c \operatorname{Im} z + P[\nu](z)` and real part $`0` at $`i`. Two such functions with the same
+imaginary part differ by a holomorphic function with real values, which is constant by the open
+mapping theorem, hence zero. Since
+$`i S[\nu](z) = \frac{1}{\pi} \int \left((x - z)^{-1} - \frac{x}{1 + x^2}\right) \, d\nu(x)`
+({name}`TauCeti.I_mul_upperHalfPlaneSchwarzIntegral`), uniqueness of the Herglotz representation
+({name}`TauCeti.eq_and_eq_of_eq_subtractedResolventKernel_add`,
+{name}`TauCeti.eq_of_eq_subtractedResolventKernel_add`) gives $`c = c'` and
+$`\nu / \pi = \nu' / \pi`.
 
 ## Main results
 
-* `TauCeti.eq_and_eq_of_mul_im_add_upperHalfPlanePoissonIntegral_eq`: uniqueness of `(c, ν)`.
+* {forward}`TauCeti.eq_and_eq_of_mul_im_add_upperHalfPlanePoissonIntegral_eq`: uniqueness of
+  $`(c, \nu)`.
 
 ## References
 
-* J. B. Garnett, *Bounded analytic functions*, Ch. I, §3.
+* J. B. Garnett, _Bounded analytic functions_, Ch. I, §3.
 -/
 
 public section
@@ -42,7 +48,7 @@ open scoped Real ENNReal
 
 namespace TauCeti
 
-/-- The function `F(z) = c z + i S[ν](z)` attached to a representation `(c, ν)`. -/
+/-- The function $`F(z) = c z + i S[\nu](z)` attached to a representation $`(c, \nu)`. -/
 private noncomputable def reprFun (c : ℝ) (ν : Measure ℝ) (z : ℂ) : ℂ :=
   c * z + I * upperHalfPlaneSchwarzIntegral ν z
 
@@ -58,16 +64,16 @@ private theorem im_reprFun (c : ℝ) (ν : Measure ℝ) (z : ℂ) :
 private theorem re_reprFun_I (c : ℝ) (ν : Measure ℝ) : (reprFun c ν I).re = 0 := by
   simp [reprFun]
 
-/-- `F(z) = c z + (1 / π) ∫ ((x - z)⁻¹ - x / (1 + x ^ 2)) dν(x)`, a Herglotz representation with
-measure `ν / π`. -/
+/-- $`F(z) = c z + \frac{1}{\pi} \int \left((x - z)^{-1} - \frac{x}{1 + x^2}\right) \, d\nu(x)`, a
+Herglotz representation with measure $`\nu / \pi`. -/
 private theorem reprFun_eq (c : ℝ) (ν : Measure ℝ) (z : ℂ) :
     reprFun c ν z = (0 : ℝ) + c * z + ∫ x, subtractedResolventKernel z x
       ∂(ENNReal.ofReal π⁻¹ • ν) := by
   rw [reprFun, I_mul_upperHalfPlaneSchwarzIntegral, ofReal_zero, zero_add]
 
-/-- **Uniqueness of the Poisson representation of a positive harmonic function.** If
-`c Im z + P[ν](z) = c' Im z + P[ν'](z)` on the upper half-plane for Poisson-finite measures `ν`
-and `ν'`, then `c = c'` and `ν = ν'`. -/
+/-- *Uniqueness of the Poisson representation of a positive harmonic function.* If
+$`c \operatorname{Im} z + P[\nu](z) = c' \operatorname{Im} z + P[\nu'](z)` on the upper half-plane
+for Poisson-finite measures {lean}`ν` and {lean}`ν'`, then $`c = c'` and $`\nu = \nu'`. -/
 theorem eq_and_eq_of_mul_im_add_upperHalfPlanePoissonIntegral_eq {c c' : ℝ} {ν ν' : Measure ℝ}
     (hν : IsPoissonFinite ν) (hν' : IsPoissonFinite ν')
     (h : ∀ z ∈ UpperHalfPlane.upperHalfPlaneSet,

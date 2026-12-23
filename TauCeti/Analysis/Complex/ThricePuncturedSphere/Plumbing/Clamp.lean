@@ -7,26 +7,30 @@ module
 
 public import TauCeti.Analysis.Complex.ThricePuncturedSphere.End.Clamp
 public import TauCeti.Analysis.Complex.ThricePuncturedSphere.Plumbing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radial clamps about the center of an end of the plumbed sphere
 
-A radial clamp `TauCeti.radialClamp c_q a b` about the center `c_q` of an end `q` of the
-thrice-punctured sphere moves points along the lines of constant angle of the end
-(`TauCeti.ThricePuncturedSphere.Puncture.radialClamp_cylindricalEndLift`).
+A radial clamp {name}`TauCeti.radialClamp` $`c_q` $`a` $`b` about the center $`c_q` of an end $`q`
+of the thrice-punctured sphere moves points along the lines of constant angle of the end
+({name}`TauCeti.ThricePuncturedSphere.Puncture.radialClamp_cylindricalEndLift`).
 
-For a finite end `q`, the circles `s_q = h` with `h ≤ L - 1` enclose the extra puncture `ψ(1)` of
-the plumbed four-punctured sphere `ℂ ∖ {0, 1, ψ(1)}`, `ψ` the plumbing map
-(`TauCeti.ThricePuncturedSphere.Puncture.plumbingMap`). A radial clamp about `c_q` which pushes
-the disc inside such a circle onto it, and is the identity outside a circle of radius less than
-`1/2`, carries the receiving pair of pants `ℂ ∖ {0, 1}` into the plumbed sphere
-(`TauCeti.ThricePuncturedSphere.Puncture.radialClamp_mem_plumbedSphere`); the plumbing map followed
-by a radial clamp which pulls the outside of a circle of radius less than `1/2` onto it, and is the
-identity inside such a circle, carries the inserted pair of pants into the plumbed sphere
-(`TauCeti.ThricePuncturedSphere.Puncture.radialClamp_plumbingMap_mem_plumbedSphere`). These clamps
-turn maps of the plumbed sphere into maps of the two pairs of pants. The second clamp, composed
-with the plumbing map, is continuous on the whole plane
-(`TauCeti.ThricePuncturedSphere.Puncture.continuous_realChart_radialClamp_plumbingMap`).
+For a finite end $`q`, the circles $`s_q = h` with $`h \le L - 1` enclose the extra puncture
+$`\psi(1)` of the plumbed four-punctured sphere $`\mathbb{C} \setminus \{0, 1, \psi(1)\}`, $`\psi`
+the plumbing map ({name}`TauCeti.ThricePuncturedSphere.Puncture.plumbingMap`). A radial clamp about
+$`c_q` which pushes the disc inside such a circle onto it, and is the identity outside a circle of
+radius less than $`1/2`, carries the receiving pair of pants $`\mathbb{C} \setminus \{0, 1\}` into
+the plumbed sphere
+({forward}`TauCeti.ThricePuncturedSphere.Puncture.radialClamp_mem_plumbedSphere`); the plumbing map
+followed by a radial clamp which pulls the outside of a circle of radius less than $`1/2` onto it,
+and is the identity inside such a circle, carries the inserted pair of pants into the plumbed sphere
+({forward}`TauCeti.ThricePuncturedSphere.Puncture.radialClamp_plumbingMap_mem_plumbedSphere`). These
+clamps turn maps of the plumbed sphere into maps of the two pairs of pants. The second clamp,
+composed with the plumbing map, is continuous on the whole plane
+({forward}`TauCeti.ThricePuncturedSphere.Puncture.continuous_realChart_radialClamp_plumbingMap`).
 -/
 
 public section
@@ -37,12 +41,12 @@ namespace TauCeti.ThricePuncturedSphere.Puncture
 
 variable {q : Puncture} {L : ℝ}
 
-/-- **A radial clamp onto a circle about a finite end keeps the receiving pair of pants in the
-plumbed sphere.** Let `q` be a finite end and `a < b < 1/2` radii with `a` at least the radius of
-the circle `s_q = L - 1`, which encloses `ψ(1)`. The radial clamp about the center `c_q` which
-pushes the disc of radius `a` onto its boundary circle and is the identity outside the circle of
-radius `b` sends every point of `ℂ ∖ {0, 1}` into the plumbed four-punctured sphere
-`ℂ ∖ {0, 1, ψ(1)}`. -/
+/-- *A radial clamp onto a circle about a finite end keeps the receiving pair of pants in the
+plumbed sphere.* Let {lean}`q` be a finite end and $`a < b < 1/2` radii with {lean}`a` at least the
+radius of the circle $`s_q = L - 1`, which encloses $`\psi(1)`. The radial clamp about the center
+$`c_q` which pushes the disc of radius {lean}`a` onto its boundary circle and is the identity
+outside the circle of radius {lean}`b` sends every point of $`\mathbb{C} \setminus \{0, 1\}` into
+the plumbed four-punctured sphere $`\mathbb{C} \setminus \{0, 1, \psi(1)\}`. -/
 theorem radialClamp_mem_plumbedSphere (hq : q ≠ inf) {a b : ℝ}
     (ha : q.endRadius (L - 1) ≤ a) (hab : a < b) (hb : b < 1 / 2) {w : ℂ}
     (hw : w ≠ 0 ∧ w ≠ 1) :
@@ -67,12 +71,13 @@ theorem radialClamp_mem_plumbedSphere (hq : q ≠ inf) {a b : ℝ}
       (ne_zero_and_ne_one_of_norm_sub_endCenter_lt hq (radialClamp_ne_of_pos hwc hpos) (by
         rw [hn]; linarith))) (by rw [hn]; linarith [hg.1])
 
-/-- **A radial clamp onto a circle about a finite end keeps the plumbed-in pair of pants in the
-plumbed sphere.** Let `q` be a finite end and `b < a < 1/2` radii with `b` at least the radius of
-the circle `s_q = L - 1`, which encloses `ψ(1)`. The plumbing map `ψ` followed by the radial clamp
-about the center `c_q` which pulls the outside of the circle of radius `a` onto that circle and is
-the identity inside the circle of radius `b` sends every point of `ℂ ∖ {0, 1}` into the plumbed
-four-punctured sphere `ℂ ∖ {0, 1, ψ(1)}`. -/
+/-- *A radial clamp onto a circle about a finite end keeps the plumbed-in pair of pants in the
+plumbed sphere.* Let {lean}`q` be a finite end and $`b < a < 1/2` radii with {lean}`b` at least the
+radius of the circle $`s_q = L - 1`, which encloses $`\psi(1)`. The plumbing map $`\psi` followed by
+the radial clamp about the center $`c_q` which pulls the outside of the circle of radius {lean}`a`
+onto that circle and is the identity inside the circle of radius {lean}`b` sends every point of
+$`\mathbb{C} \setminus \{0, 1\}` into the plumbed four-punctured sphere
+$`\mathbb{C} \setminus \{0, 1, \psi(1)\}`. -/
 theorem radialClamp_plumbingMap_mem_plumbedSphere (hq : q ≠ inf) {a b : ℝ}
     (hb : q.endRadius (L - 1) ≤ b) (hba : b < a) (ha : a < 1 / 2) {w : ℂ}
     (hw : w ≠ 0 ∧ w ≠ 1) :
@@ -99,9 +104,9 @@ theorem radialClamp_plumbingMap_mem_plumbedSphere (hq : q ≠ inf) {a b : ℝ}
       (ne_zero_and_ne_one_of_norm_sub_endCenter_lt hq (radialClamp_ne_of_pos hpc hpos)
         (by rw [hn]; linarith [hg.2]))) (by rw [hn]; linarith)
 
-/-- **The plumbing map followed by the radial clamp of the inserted half is continuous** in the
-real chart. The clamp about the center `c_q` which pulls the outside of the circle `s_q = L/2` onto
-it and is the identity inside the circle `s_q = L/2 + 1` is continuous, its center included. -/
+/-- *The plumbing map followed by the radial clamp of the inserted half is continuous* in the real
+chart. The clamp about the center $`c_q` which pulls the outside of the circle $`s_q = L/2` onto it
+and is the identity inside the circle $`s_q = L/2 + 1` is continuous, its center included. -/
 theorem continuous_realChart_radialClamp_plumbingMap (q : Puncture) (L : ℝ) :
     Continuous (TauCeti.Complex.realChart (radialClamp q.endCenter (q.endRadius (L / 2))
       (q.endRadius (L / 2 + 1)) ∘ q.plumbingMap L)) := by

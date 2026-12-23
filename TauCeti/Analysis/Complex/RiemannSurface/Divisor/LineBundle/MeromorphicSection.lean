@@ -14,57 +14,65 @@ import TauCeti.Analysis.Complex.RiemannSurface.Cohomology.MeromorphicSection
 import TauCeti.Geometry.Manifold.ChartedSpace
 import TauCeti.Geometry.Manifold.VectorBundle.Holomorphic.Section.Meromorphic
 import TauCeti.Topology.Sheaves.GlobalSections
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Meromorphic sections and the degree of a holomorphic line bundle
 
-Let `L` be a holomorphic line bundle on a compact connected Hausdorff Riemann surface `X`. This file
-shows that `L` has a meromorphic section with a divisor, so that its sheaf of holomorphic sections
-is a divisor sheaf `𝒪_D`, and that the degree of `D` depends only on `L`.
+Let $`L` be a holomorphic line bundle on a compact connected Hausdorff Riemann surface $`X`. This
+file shows that $`L` has a meromorphic section with a divisor, so that its sheaf of holomorphic
+sections is a divisor sheaf $`\mathcal{O}_D`, and that the degree of $`D` depends only on $`L`.
 
-A section `s` of `L` is *meromorphic* when its coordinate in the trivialization of `L` at each
-point `x` is meromorphic at `x`. If this coordinate has finite order at one point, then it has
+A section $`s` of $`L` is _meromorphic_ when its coordinate in the trivialization of $`L` at each
+point $`x` is meromorphic at $`x`. If this coordinate has finite order at one point, then it has
 finite order everywhere, and the orders vanish off a finite set
-(`TauCeti.RiemannSurface.exists_meromorphicOrderAt_trivializationAt_eq`), so they are the
-coefficients of a divisor `D`, the divisor of `s`. Indeed the points of order `⊤` are those near
-which `s` vanishes; they form a clopen set, and near a point of finite order `s` is holomorphic and
-nonzero off that point, so of order `0`.
+({forward}`TauCeti.RiemannSurface.exists_meromorphicOrderAt_trivializationAt_eq`), so they are the
+coefficients of a divisor $`D`, the divisor of $`s`. Indeed the points of order $`\top` are those
+near which $`s` vanishes; they form a clopen set, and near a point of finite order $`s` is
+holomorphic and nonzero off that point, so of order $`0`.
 
-The point-twist staircase gives `L` a nonzero holomorphic section over the complement of a point
-`p` which is meromorphic at `p`
-(`TauCeti.RiemannSurface.exists_ne_zero_meromorphicAt_trivializationAt`).
-Extended by zero at `p`, it is a meromorphic section with a divisor
-(`TauCeti.RiemannSurface.exists_section_meromorphicOrderAt_trivializationAt_eq`), and division by it
-identifies `𝒪(L) ≅ 𝒪_D` (`TauCeti.RiemannSurface.exists_divisorSheaf_iso`,
-through `TauCeti.RiemannSurface.holomorphicSectionSheafIsoDivisorSheaf`).
+The point-twist staircase gives $`L` a nonzero holomorphic section over the complement of a point
+$`p` which is meromorphic at $`p`
+({name}`TauCeti.RiemannSurface.exists_ne_zero_meromorphicAt_trivializationAt`). Extended by zero at
+$`p`, it is a meromorphic section with a divisor
+({forward}`TauCeti.RiemannSurface.exists_section_meromorphicOrderAt_trivializationAt_eq`), and
+division by it identifies $`\mathcal{O}(L) \cong \mathcal{O}_D`
+({forward}`TauCeti.RiemannSurface.exists_divisorSheaf_iso`, through
+{name}`TauCeti.RiemannSurface.holomorphicSectionSheafIsoDivisorSheaf`).
 
 Divisors with isomorphic divisor sheaves have the same degree
-(`TauCeti.RiemannSurface.degree_eq_of_divisorSheaf_iso`). So the **degree** of `L`
-(`TauCeti.RiemannSurface.lineBundleDegree`), the degree of any divisor `D` with `𝒪(L) ≅ 𝒪_D`, is
-well defined (`TauCeti.RiemannSurface.lineBundleDegree_eq`); in particular it is the degree of the
-divisor of every meromorphic section of `L`
-(`TauCeti.RiemannSurface.lineBundleDegree_eq_degree_of_meromorphicOrderAt_eq`). Riemann–Roch for
-divisor sheaves becomes Riemann–Roch for line bundles,
-`h⁰(L) - h¹(L) = deg L + 1 - g_an`
-(`TauCeti.RiemannSurface.finrank_holomorphicSectionSheaf_euler_characteristic`), and each point
-twist raises the degree by one (`TauCeti.RiemannSurface.lineBundleDegree_iteratedPointTwist`).
+({name}`TauCeti.RiemannSurface.degree_eq_of_divisorSheaf_iso`). So the *degree* of $`L`
+({forward}`TauCeti.RiemannSurface.lineBundleDegree`), the degree of any divisor $`D` with
+$`\mathcal{O}(L) \cong \mathcal{O}_D`, is well defined
+({forward}`TauCeti.RiemannSurface.lineBundleDegree_eq`); in particular it is the degree of the
+divisor of every meromorphic section of $`L`
+({forward}`TauCeti.RiemannSurface.lineBundleDegree_eq_degree_of_meromorphicOrderAt_eq`).
+Riemann–Roch for divisor sheaves becomes Riemann–Roch for line bundles,
+$`h^0(L) - h^1(L) = \deg L + 1 - g_{\mathrm{an}}`
+({forward}`TauCeti.RiemannSurface.finrank_holomorphicSectionSheaf_euler_characteristic`), and each
+point twist raises the degree by one
+({forward}`TauCeti.RiemannSurface.lineBundleDegree_iteratedPointTwist`).
 
 ## Main declarations
 
-* `TauCeti.RiemannSurface.exists_meromorphicOrderAt_trivializationAt_eq`: the orders of a
+* {forward}`TauCeti.RiemannSurface.exists_meromorphicOrderAt_trivializationAt_eq`: the orders of a
   meromorphic section, finite at one point, form a divisor.
-* `TauCeti.RiemannSurface.exists_section_meromorphicOrderAt_trivializationAt_eq`: every
+* {forward}`TauCeti.RiemannSurface.exists_section_meromorphicOrderAt_trivializationAt_eq`: every
   holomorphic line bundle has a meromorphic section with a divisor.
-* `TauCeti.RiemannSurface.exists_divisorSheaf_iso`: `𝒪(L) ≅ 𝒪_D` for some divisor `D`.
-* `TauCeti.RiemannSurface.lineBundleDegree`: the degree of a holomorphic line bundle, with
-  `TauCeti.RiemannSurface.lineBundleDegree_eq`.
-* `TauCeti.RiemannSurface.finrank_holomorphicSectionSheaf_euler_characteristic`: Riemann–Roch
-  for holomorphic line bundles.
-* `TauCeti.RiemannSurface.lineBundleDegree_iteratedPointTwist`: `deg L((n + 1) p) = deg L + n + 1`.
+* {forward}`TauCeti.RiemannSurface.exists_divisorSheaf_iso`: $`\mathcal{O}(L) \cong \mathcal{O}_D`
+  for some divisor $`D`.
+* {forward}`TauCeti.RiemannSurface.lineBundleDegree`: the degree of a holomorphic line bundle, with
+  {forward}`TauCeti.RiemannSurface.lineBundleDegree_eq`.
+* {forward}`TauCeti.RiemannSurface.finrank_holomorphicSectionSheaf_euler_characteristic`:
+  Riemann–Roch for holomorphic line bundles.
+* {forward}`TauCeti.RiemannSurface.lineBundleDegree_iteratedPointTwist`:
+  $`\deg L((n + 1) p) = \deg L + n + 1`.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, §§16, 29.
+* O. Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, §§16, 29.
 -/
 
 public noncomputable section
@@ -84,10 +92,10 @@ variable {X : Type} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(�
 
 /-! ### The divisor of a meromorphic section -/
 
-/-- **The divisor of a meromorphic section.** On a compact connected Riemann surface, let `s` be a
-section of a holomorphic line bundle `L` whose coordinate in the trivialization at each point `x`
-is meromorphic at `x`. If this coordinate has finite order at one point, then the orders at all
-points are the coefficients of a divisor `D`. -/
+/-- *The divisor of a meromorphic section.* On a compact connected Riemann surface, let {lean}`s` be
+a section of a holomorphic line bundle {lean}`L` whose coordinate in the trivialization at each
+point $`x` is meromorphic at $`x`. If this coordinate has finite order at one point, then the orders
+at all points are the coefficients of a divisor $`D`. -/
 theorem exists_meromorphicOrderAt_trivializationAt_eq [CompactSpace X] [PreconnectedSpace X]
     {s : ∀ x, L x} (hs : ∀ x, MeromorphicAt (fun z ↦ (trivializationAt ℂ L x ⟨z, s z⟩).2) x)
     {x₀ : X} (h₀ : meromorphicOrderAt (fun z ↦ (trivializationAt ℂ L x₀ ⟨z, s z⟩).2) x₀ ≠ ⊤) :
@@ -128,10 +136,10 @@ theorem exists_meromorphicOrderAt_trivializationAt_eq [CompactSpace X] [Preconne
   exact ⟨Finsupp.ofSupportFinite _ hsupp, fun x ↦ by
     rw [Finsupp.ofSupportFinite_coe, WithTop.coe_untop]⟩
 
-/-- **A holomorphic line bundle has a meromorphic section.** On a compact connected Hausdorff
-Riemann surface, every holomorphic line bundle `L` has a section `s` whose coordinate in the
-trivialization at each point `x` is meromorphic at `x`, with orders the coefficients of a
-divisor `D`, the divisor of `s`. -/
+/-- *A holomorphic line bundle has a meromorphic section.* On a compact connected Hausdorff
+Riemann surface, every holomorphic line bundle {lean}`L` has a section $`s` whose coordinate in the
+trivialization at each point $`x` is meromorphic at $`x`, with orders the coefficients of a
+divisor $`D`, the divisor of $`s`. -/
 theorem exists_section_meromorphicOrderAt_trivializationAt_eq [CompactSpace X] [T2Space X]
     [ConnectedSpace X] :
     ∃ (s : ∀ x, L x) (D : WeilDivisor X),
@@ -164,9 +172,10 @@ theorem exists_section_meromorphicOrderAt_trivializationAt_eq [CompactSpace X] [
     exact WithTop.zero_ne_top
   exact ⟨_, D, hs, hD⟩
 
-/-- **A holomorphic line bundle is a divisor sheaf.** On a compact connected Hausdorff Riemann
-surface, the sheaf of holomorphic sections of every holomorphic line bundle `L` is isomorphic to
-the divisor sheaf `𝒪_D` of some divisor `D`: the divisor of a meromorphic section of `L`. -/
+/-- *A holomorphic line bundle is a divisor sheaf.* On a compact connected Hausdorff Riemann
+surface, the sheaf of holomorphic sections of every holomorphic line bundle {lean}`L` is isomorphic
+to the divisor sheaf $`\mathcal{O}_D` of some divisor $`D`: the divisor of a meromorphic section of
+{lean}`L`. -/
 theorem exists_divisorSheaf_iso [CompactSpace X] [T2Space X] [ConnectedSpace X] :
     ∃ D : WeilDivisor X, Nonempty (holomorphicSectionSheaf 𝓘(ℂ) ℂ L ≅ divisorSheaf D) := by
   obtain ⟨s, D, hs, hD⟩ := exists_section_meromorphicOrderAt_trivializationAt_eq (L := L)
@@ -177,14 +186,16 @@ theorem exists_divisorSheaf_iso [CompactSpace X] [T2Space X] [ConnectedSpace X] 
 variable [CompactSpace X] [T2Space X] [ConnectedSpace X]
 
 variable (L) in
-/-- The **degree** of a holomorphic line bundle `L` on a compact connected Hausdorff Riemann
-surface: the degree of a divisor `D` with `𝒪(L) ≅ 𝒪_D`, for instance the divisor of a meromorphic
-section of `L`. Every such divisor has this degree (`TauCeti.RiemannSurface.lineBundleDegree_eq`).
+/-- The *degree* of a holomorphic line bundle {lean}`L` on a compact connected Hausdorff Riemann
+surface: the degree of a divisor $`D` with $`\mathcal{O}(L) \cong \mathcal{O}_D`, for instance the
+divisor of a meromorphic section of {lean}`L`. Every such divisor has this degree
+({forward}`TauCeti.RiemannSurface.lineBundleDegree_eq`).
 -/
 def lineBundleDegree : ℤ :=
   WeilDivisor.degree (exists_divisorSheaf_iso (L := L)).choose
 
-/-- Every divisor `D` with `𝒪(L) ≅ 𝒪_D` has the degree of `L`. -/
+/-- Every divisor {lean}`D` with $`\mathcal{O}(L) \cong \mathcal{O}_D` has the degree of {lean}`L`.
+-/
 theorem lineBundleDegree_eq {D : WeilDivisor X}
     (e : holomorphicSectionSheaf 𝓘(ℂ) ℂ L ≅ divisorSheaf D) :
     lineBundleDegree L = WeilDivisor.degree D :=
@@ -197,9 +208,9 @@ theorem lineBundleDegree_trivial : lineBundleDegree (Trivial X ℂ) = 0 := by
   rw [lineBundleDegree_eq
     (holomorphicSectionSheaf.trivialIso 𝓘(ℂ) X ≪≫ (divisorSheafZeroIso X).symm), map_zero]
 
-/-- **The degree of a line bundle is the degree of the divisor of any meromorphic section.** If
-the coordinate of a section `s` of `L` in the trivialization at each point `x` is meromorphic at
-`x`, of order `D x` for a divisor `D`, then `deg L = deg D`. -/
+/-- *The degree of a line bundle is the degree of the divisor of any meromorphic section.* If the
+coordinate of a section {lean}`s` of {lean}`L` in the trivialization at each point $`x` is
+meromorphic at $`x`, of order $`D(x)` for a divisor {lean}`D`, then $`\deg L = \deg D`. -/
 theorem lineBundleDegree_eq_degree_of_meromorphicOrderAt_eq {s : ∀ x, L x} {D : WeilDivisor X}
     (hs : ∀ x, MeromorphicAt (fun z ↦ (trivializationAt ℂ L x ⟨z, s z⟩).2) x)
     (hD : ∀ x, meromorphicOrderAt (fun z ↦ (trivializationAt ℂ L x ⟨z, s z⟩).2) x = D x) :
@@ -207,8 +218,9 @@ theorem lineBundleDegree_eq_degree_of_meromorphicOrderAt_eq {s : ∀ x, L x} {D 
   lineBundleDegree_eq (holomorphicSectionSheafIsoDivisorSheaf s hs hD)
 
 variable (L) in
-/-- **Riemann–Roch for holomorphic line bundles.** On a compact connected Hausdorff Riemann
-surface, every holomorphic line bundle `L` satisfies `h⁰(L) - h¹(L) = deg L + 1 - g_an`. -/
+/-- *Riemann–Roch for holomorphic line bundles.* On a compact connected Hausdorff Riemann surface,
+every holomorphic line bundle {lean}`L` satisfies $`h^0(L) - h^1(L) = \deg L + 1 - g_{\mathrm{an}}`.
+-/
 theorem finrank_holomorphicSectionSheaf_euler_characteristic :
     (finrank ℂ ((holomorphicSectionSheaf 𝓘(ℂ) ℂ L).obj.obj (op ⊤)) : ℤ) -
         finrank ℂ (holomorphicSectionCechCohomology 𝓘(ℂ) ℂ L 1) =
@@ -221,8 +233,8 @@ theorem finrank_holomorphicSectionSheaf_euler_characteristic :
 local instance instIsManifoldAnalyticMeromorphicSection : IsManifold 𝓘(ℂ) ω X :=
   IsManifold.of_ne_zero ω one_ne_zero inferInstance
 
-/-- Twisting a holomorphic line bundle `n + 1` times at a point raises its degree by `n + 1`:
-`deg L((n + 1) p) = deg L + n + 1`. -/
+/-- Twisting a holomorphic line bundle $`n + 1` times at a point raises its degree by $`n + 1`:
+$`\deg L((n + 1) p) = \deg L + n + 1`. -/
 @[simp]
 theorem lineBundleDegree_iteratedPointTwist (p : X) (n : ℕ) :
     lineBundleDegree (iteratedPointTwistCore ℂ L p n).Fiber = lineBundleDegree L + (n + 1) := by

@@ -10,61 +10,72 @@ public import TauCeti.LinearAlgebra.Matrix.Realify
 import Mathlib.GroupTheory.GroupAction.Transitive
 import TauCeti.Analysis.Matrix.Sqrt
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Unitary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Siegel upper half space as a homogeneous space of `Sp_{2g}(ℝ)`
+# The Siegel upper half space as a homogeneous space of $`\operatorname{Sp}_{2g}(\mathbb{R})`
 
-The real symplectic group `Sp_{2g}(ℝ) = TauCeti.GLSymplectic (Fin g) ℝ` acts on the Siegel upper
-half space `H_g` (`TauCeti.SiegelUpperHalfSpace g`) through its inclusion in `GSp⁺_{2g}(ℝ)`. This
-file shows that the action is transitive and computes the stabilizer of the base point `i·1`
-(`TauCeti.SiegelUpperHalfSpace.basePoint`), so that `H_g ≅ Sp_{2g}(ℝ) / U(g)`.
+The real symplectic group $`\operatorname{Sp}_{2g}(\mathbb{R})` =
+{forward_lean}`TauCeti.GLSymplectic (Fin g) ℝ` acts on the Siegel upper half space $`H_g`
+({forward_lean}`TauCeti.SiegelUpperHalfSpace g`) through its inclusion in
+$`\operatorname{GSp}^+_{2g}(\mathbb{R})`. This file shows that the action is transitive and computes
+the stabilizer of the base point $`i\cdot1` ({name}`TauCeti.SiegelUpperHalfSpace.basePoint`), so
+that $`H_g \cong \operatorname{Sp}_{2g}(\mathbb{R}) / U(g)`.
 
-*Transitivity.* Write `Ω ∈ H_g` as `Ω = X + i Y` with `X`, `Y` real symmetric and `Y` positive
-definite, and factor `Y = C Cᵀ` with `C` invertible. The Levi element `m(C) = diag(C, C⁻ᵀ)` sends
-`i·1` to `C (i·1) Cᵀ = i Y`, and the translation `[[1, X], [0, 1]]` then sends `i Y` to
-`X + i Y = Ω` (`TauCeti.SiegelUpperHalfSpace.exists_smul_basePoint_eq`). Hence both
-`Sp_{2g}(ℝ)` and `GSp⁺_{2g}(ℝ)` act pretransitively.
+_Transitivity._ Write $`\Omega \in H_g` as $`\Omega = X + i Y` with $`X`, $`Y` real symmetric and
+$`Y` positive definite, and factor $`Y = C C^T` with $`C` invertible. The Levi element
+$`m(C) = \operatorname{diag}(C, C^{-T})` sends $`i\cdot1` to $`C (i\cdot1) C^T = i Y`, and the
+translation $`[[1, X], [0, 1]]` then sends $`i Y` to $`X + i Y = \Omega`
+({forward}`TauCeti.SiegelUpperHalfSpace.exists_smul_basePoint_eq`). Hence both
+$`\operatorname{Sp}_{2g}(\mathbb{R})` and $`\operatorname{GSp}^+_{2g}(\mathbb{R})` act
+pretransitively.
 
-*The stabilizer.* A real block matrix `M = [[A, B], [C, D]]` with `C i + D` invertible fixes `i·1`
-exactly when `A i + B = i (C i + D)`, that is when `D = A` and `C = -B`
-(`TauCeti.siegelAction_I_smul_one_eq_iff`). The automorphy factor at the base point is
-`j(M, i·1) = C i + D`, whose realification `x + i y ↦ (x, y)` (`Matrix.realify`) is
-`[[D, -C], [C, D]]` (`TauCeti.realify_siegelFactor_I_smul_one`). So an element `k` of the
-stabilizer is the realification of `j(k, i·1) = A - i B`, and the symplectic condition on `k`
-is the unitarity of `j(k, i·1)` (`Matrix.realify_mem_symplecticGroup_iff`). This gives the group
-isomorphism `k ↦ j(k, i·1)` from the stabilizer of `i·1` in `Sp_{2g}(ℝ)` onto the unitary group
-`U(g)`, with inverse the realification
-(`TauCeti.SiegelUpperHalfSpace.stabilizerBasePointEquiv`). Inside `GL_{2g}(ℝ)` the stabilizer is
-therefore the group `Sp_{2g}(ℝ) ∩ O(2g)` of orthogonal symplectic matrices
-(`TauCeti.SiegelUpperHalfSpace.map_subtype_stabilizer_basePoint`), a maximal compact subgroup of
-`Sp_{2g}(ℝ)` (`TauCeti.GLSymplectic.maximal_isCompact_unitarySubgroup`).
+_The stabilizer._ A real block matrix $`M = [[A, B], [C, D]]` with $`C i + D` invertible fixes
+$`i\cdot1` exactly when $`A i + B = i (C i + D)`, that is when $`D = A` and $`C = -B`
+({name}`TauCeti.siegelAction_I_smul_one_eq_iff`). The automorphy factor at the base point is
+$`j(M, i\cdot1) = C i + D`, whose realification $`x + i y \mapsto (x, y)` ({name}`Matrix.realify`)
+is $`[[D, -C], [C, D]]` ({forward}`TauCeti.realify_siegelFactor_I_smul_one`). So an element $`k` of
+the stabilizer is the realification of $`j(k, i\cdot1) = A - i B`, and the symplectic condition on
+$`k` is the unitarity of $`j(k, i\cdot1)` ({name}`Matrix.realify_mem_symplecticGroup_iff`). This
+gives the group isomorphism $`k \mapsto j(k, i\cdot1)` from the stabilizer of $`i\cdot1` in
+$`\operatorname{Sp}_{2g}(\mathbb{R})` onto the unitary group $`U(g)`, with inverse the realification
+({forward}`TauCeti.SiegelUpperHalfSpace.stabilizerBasePointEquiv`). Inside
+$`\operatorname{GL}_{2g}(\mathbb{R})` the stabilizer is therefore the group
+$`\operatorname{Sp}_{2g}(\mathbb{R}) \cap O(2g)` of orthogonal symplectic matrices
+({forward}`TauCeti.SiegelUpperHalfSpace.map_subtype_stabilizer_basePoint`), a maximal compact
+subgroup of $`\operatorname{Sp}_{2g}(\mathbb{R})`
+({name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.MaximalCompact")}`TauCeti.GLSymplectic.maximal_isCompact_unitarySubgroup`).
 
-The base point, the action of `Sp_{2g}(ℝ)` and the fixed-point condition at `i·1` are in
-`TauCeti.Analysis.Complex.SiegelUpperHalfSpace`.
+The base point, the action of $`\operatorname{Sp}_{2g}(\mathbb{R})` and the fixed-point condition at
+$`i\cdot1` are in {module}`TauCeti.Analysis.Complex.SiegelUpperHalfSpace`.
 
 ## Main definitions
 
-* `TauCeti.SiegelUpperHalfSpace.stabilizerBasePointEquiv`: the stabilizer of `i·1` in
-  `Sp_{2g}(ℝ)` is isomorphic to `U(g)` through `k ↦ j(k, i·1)`.
+* {forward}`TauCeti.SiegelUpperHalfSpace.stabilizerBasePointEquiv`: the stabilizer of $`i\cdot1` in
+  $`\operatorname{Sp}_{2g}(\mathbb{R})` is isomorphic to $`U(g)` through $`k \mapsto j(k, i\cdot1)`.
 
 ## Main results
 
-* `TauCeti.SiegelUpperHalfSpace.exists_smul_basePoint_eq`: every point of `H_g` is `γ · (i·1)`
-  for some `γ ∈ Sp_{2g}(ℝ)`; the `MulAction.IsPretransitive` instances for `Sp_{2g}(ℝ)` and
-  `GSp⁺_{2g}(ℝ)` follow.
-* `TauCeti.SiegelUpperHalfSpace.mem_stabilizer_basePoint_iff`: the stabilizer of `i·1` in
-  `Sp_{2g}(ℝ)` consists of the matrices `[[A, B], [-B, A]]`.
-* `TauCeti.SiegelUpperHalfSpace.siegelFactor_basePoint_mem_unitaryGroup`: on the stabilizer, the
-  automorphy factor `j(k, i·1)` is unitary.
-* `TauCeti.SiegelUpperHalfSpace.map_subtype_stabilizer_basePoint`: in `GL_{2g}(ℝ)`, the stabilizer
-  of `i·1` is `Sp_{2g}(ℝ) ∩ O(2g)`.
+* {forward}`TauCeti.SiegelUpperHalfSpace.exists_smul_basePoint_eq`: every point of $`H_g` is
+  $`\gamma \cdot (i\cdot1)` for some $`\gamma \in \operatorname{Sp}_{2g}(\mathbb{R})`; the
+  {name}`MulAction.IsPretransitive` instances for $`\operatorname{Sp}_{2g}(\mathbb{R})` and
+  $`\operatorname{GSp}^+_{2g}(\mathbb{R})` follow.
+* {forward}`TauCeti.SiegelUpperHalfSpace.mem_stabilizer_basePoint_iff`: the stabilizer of $`i\cdot1`
+  in $`\operatorname{Sp}_{2g}(\mathbb{R})` consists of the matrices $`[[A, B], [-B, A]]`.
+* {forward}`TauCeti.SiegelUpperHalfSpace.siegelFactor_basePoint_mem_unitaryGroup`: on the
+  stabilizer, the automorphy factor $`j(k, i\cdot1)` is unitary.
+* {forward}`TauCeti.SiegelUpperHalfSpace.map_subtype_stabilizer_basePoint`: in
+  $`\operatorname{GL}_{2g}(\mathbb{R})`, the stabilizer of $`i\cdot1` is
+  $`\operatorname{Sp}_{2g}(\mathbb{R}) \cap O(2g)`.
 
 ## References
 
-* G. van der Geer, *Siegel modular forms and their applications*, in *The 1-2-3 of modular
-  forms*, Springer (2008), §2: the transitivity of `Sp_{2g}(ℝ)` on `H_g` and the stabilizer
-  `U(g)` of `i·1`.
-* C. L. Siegel, *Symplectic geometry*, Amer. J. Math. 65 (1943), 1–86.
+* G. van der Geer, _Siegel modular forms and their applications_, in *The 1-2-3 of modular forms*,
+  Springer (2008), §2: the transitivity of $`\operatorname{Sp}_{2g}(\mathbb{R})` on $`H_g` and the
+  stabilizer $`U(g)` of $`i\cdot1`.
+* C. L. Siegel, _Symplectic geometry_, Amer. J. Math. 65 (1943), 1–86.
 -/
 
 public section
@@ -75,12 +86,12 @@ namespace TauCeti
 
 variable {g : ℕ}
 
-/-! ### The realified automorphy factor at `i·1` -/
+/-! ### The realified automorphy factor at $`i\cdot1` -/
 
 section BasePoint
 
-/-- **The realification of the automorphy factor at `i·1`.** The real and imaginary parts of
-`j(M, i·1) = C i + D` are `D` and `C`, so its realification is `[[D, -C], [C, D]]`. -/
+/-- *The realification of the automorphy factor at $`i\cdot1`.* The real and imaginary parts of
+$`j(M, i\cdot1) = C i + D` are $`D` and $`C`, so its realification is $`[[D, -C], [C, D]]`. -/
 theorem realify_siegelFactor_I_smul_one (M : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℝ) :
     (siegelFactor M (I • 1)).realify =
       fromBlocks M.toBlocks₂₂ (-M.toBlocks₂₁) M.toBlocks₂₁ M.toBlocks₂₂ := by
@@ -92,9 +103,10 @@ namespace SiegelUpperHalfSpace
 
 /-! ### Transitivity -/
 
-/-- **`Sp_{2g}(ℝ)` acts transitively on the Siegel upper half space.** Every `Ω = X + i Y` in
-`H_g` is `γ · (i·1)` with `γ = [[1, X], [0, 1]] · diag(C, C⁻ᵀ)` for any invertible `C` with
-`C Cᵀ = Y`. -/
+/-- *$`\operatorname{Sp}_{2g}(\mathbb{R})` acts transitively on the Siegel upper half space.* Every
+$`\Omega = X + i Y` in $`H_g` is $`\gamma \cdot (i\cdot1)` with
+$`\gamma = [[1, X], [0, 1]] \cdot \operatorname{diag}(C, C^{-T})` for any invertible $`C` with
+$`C C^T = Y`. -/
 theorem exists_smul_basePoint_eq (Ω : SiegelUpperHalfSpace g) :
     ∃ γ : GLSymplectic (Fin g) ℝ, γ • basePoint = Ω := by
   set X := (Ω : Matrix (Fin g) (Fin g) ℂ).map Complex.re
@@ -122,8 +134,8 @@ instance : MulAction.IsPretransitive (GSpPos (Fin g) ℝ) (SiegelUpperHalfSpace 
 
 /-! ### The stabilizer of the base point -/
 
-/-- **The stabilizer of the base point.** An element `k = [[A, B], [C, D]]` of `Sp_{2g}(ℝ)` fixes
-`i·1` exactly when `D = A` and `C = -B`. -/
+/-- *The stabilizer of the base point.* An element $`k = [[A, B], [C, D]]` of
+$`\operatorname{Sp}_{2g}(\mathbb{R})` fixes $`i\cdot1` exactly when $`D = A` and $`C = -B`. -/
 theorem mem_stabilizer_basePoint_iff {k : GLSymplectic (Fin g) ℝ} :
     k ∈ MulAction.stabilizer (GLSymplectic (Fin g) ℝ) (basePoint : SiegelUpperHalfSpace g) ↔
       ((k : GL (Fin g ⊕ Fin g) ℝ) : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℝ).toBlocks₂₂ =
@@ -138,8 +150,8 @@ theorem mem_stabilizer_basePoint_iff {k : GLSymplectic (Fin g) ℝ} :
 
 variable {k : GLSymplectic (Fin g) ℝ}
 
-/-- An element `k` of the stabilizer of `i·1` is the realification of its automorphy factor
-`j(k, i·1) = A - i B`. -/
+/-- An element {lean}`k` of the stabilizer of $`i\cdot1` is the realification of its automorphy
+factor $`j(k, i\cdot1) = A - i B`. -/
 theorem realify_siegelFactor_basePoint
     (hk : k ∈ MulAction.stabilizer (GLSymplectic (Fin g) ℝ) (basePoint : SiegelUpperHalfSpace g)) :
     (siegelFactor (k : GL (Fin g ⊕ Fin g) ℝ) (I • 1)).realify =
@@ -149,8 +161,8 @@ theorem realify_siegelFactor_basePoint
     Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℝ)]
   rw [realify_siegelFactor_I_smul_one, hD, hC, neg_neg]
 
-/-- **The automorphy factor is unitary on the stabilizer**: for `k` in the stabilizer of `i·1`
-in `Sp_{2g}(ℝ)`, `j(k, i·1)` lies in `U(g)`. -/
+/-- *The automorphy factor is unitary on the stabilizer*: for {lean}`k` in the stabilizer of
+$`i\cdot1` in $`\operatorname{Sp}_{2g}(\mathbb{R})`, $`j(k, i\cdot1)` lies in $`U(g)`. -/
 theorem siegelFactor_basePoint_mem_unitaryGroup
     (hk : k ∈ MulAction.stabilizer (GLSymplectic (Fin g) ℝ) (basePoint : SiegelUpperHalfSpace g)) :
     siegelFactor (k : GL (Fin g ⊕ Fin g) ℝ) (I • 1) ∈ unitaryGroup (Fin g) ℂ := by
@@ -158,15 +170,15 @@ theorem siegelFactor_basePoint_mem_unitaryGroup
     ← GLSymplectic.mem_iff_mem_symplecticGroup]
   exact k.property
 
-/-- The automorphy factor at `i·1` of the realification of a matrix is that matrix. -/
+/-- The automorphy factor at $`i\cdot1` of the realification of a matrix is that matrix. -/
 theorem siegelFactor_realify_I_smul_one (u : Matrix (Fin g) (Fin g) ℂ) :
     siegelFactor u.realify (I • 1) = u := by
   ext i j
   apply Complex.ext <;> simp [siegelFactor_I_smul_one]
 
-/-- **The stabilizer of `i·1` in `Sp_{2g}(ℝ)` is the unitary group `U(g)`.** The isomorphism sends
-`k = [[A, B], [-B, A]]` to its automorphy factor `j(k, i·1) = A - i B`; its inverse is the
-realification `Matrix.realify`. -/
+/-- *The stabilizer of $`i\cdot1` in $`\operatorname{Sp}_{2g}(\mathbb{R})` is the unitary group
+$`U(g)`.* The isomorphism sends $`k = [[A, B], [-B, A]]` to its automorphy factor
+$`j(k, i\cdot1) = A - i B`; its inverse is the realification {name}`Matrix.realify`. -/
 noncomputable def stabilizerBasePointEquiv :
     MulAction.stabilizer (GLSymplectic (Fin g) ℝ) (basePoint : SiegelUpperHalfSpace g) ≃*
       unitaryGroup (Fin g) ℂ where
@@ -198,8 +210,9 @@ theorem coe_stabilizerBasePointEquiv_apply
       siegelFactor ((k : GLSymplectic (Fin g) ℝ) : GL (Fin g ⊕ Fin g) ℝ) (I • 1) :=
   (rfl)
 
-/-- The element of the stabilizer of `i·1` corresponding to `u ∈ U(g)` is the realification
-`[[Re u, -Im u], [Im u, Re u]]` of `u`. -/
+/-- The element of the stabilizer of $`i\cdot1` corresponding to $`u \in U(g)` is the realification
+$`[[\operatorname{Re} u, -\operatorname{Im} u], [\operatorname{Im} u, \operatorname{Re} u]]` of
+{lean}`u`. -/
 @[simp]
 theorem coe_stabilizerBasePointEquiv_symm_apply (u : unitaryGroup (Fin g) ℂ) :
     ((((stabilizerBasePointEquiv.symm u :
@@ -208,8 +221,9 @@ theorem coe_stabilizerBasePointEquiv_symm_apply (u : unitaryGroup (Fin g) ℂ) :
         Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℝ) = (u : Matrix (Fin g) (Fin g) ℂ).realify :=
   (GeneralLinearGroup.coe_realify _).trans (congrArg Matrix.realify (Unitary.val_toUnits_apply u))
 
-/-- **The stabilizer of `i·1` is `Sp_{2g}(ℝ) ∩ O(2g)`**: inside `GL_{2g}(ℝ)`, the elements of
-`Sp_{2g}(ℝ)` fixing the base point are exactly the orthogonal symplectic matrices. -/
+/-- *The stabilizer of $`i\cdot1` is $`\operatorname{Sp}_{2g}(\mathbb{R}) \cap O(2g)`*: inside
+$`\operatorname{GL}_{2g}(\mathbb{R})`, the elements of $`\operatorname{Sp}_{2g}(\mathbb{R})` fixing
+the base point are exactly the orthogonal symplectic matrices. -/
 theorem map_subtype_stabilizer_basePoint :
     (MulAction.stabilizer (GLSymplectic (Fin g) ℝ) (basePoint : SiegelUpperHalfSpace g)).map
         (GLSymplectic (Fin g) ℝ).subtype =

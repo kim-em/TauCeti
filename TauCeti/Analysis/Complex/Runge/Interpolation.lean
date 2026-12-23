@@ -14,31 +14,36 @@ import TauCeti.Analysis.Analytic.HermiteInterpolation
 import TauCeti.Analysis.Calculus.Deriv.Polynomial
 import TauCeti.Analysis.Calculus.IteratedDeriv.Leibniz
 import TauCeti.Analysis.Complex.Runge.Rational.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Runge approximation with finite-jet interpolation
 
-Let `K` be a compact set filled in an arbitrary subset `Ω ⊆ ℂ` (without requiring `Ω` to be open),
-let `f : ℂ → ℂ` be holomorphic on an open neighbourhood `U` of `K`, and let `S ⊆ Ω` be a finite
-set with orders `m : ℂ → ℕ`. Every `ε > 0` admits a function `g` holomorphic on `Ω` satisfying
-`‖f z - g z‖ < ε` on `K` and matching the finite jets `iteratedDeriv k g a = iteratedDeriv k f a`
-for all `a ∈ S` and `k < m a`
-(`TauCeti.IsFilledIn.exists_differentiableOn_norm_sub_lt_and_iteratedDeriv_eq`).
+Let $`K` be a compact set filled in an arbitrary subset $`\Omega \subseteq \mathbb{C}` (without
+requiring $`\Omega` to be open), let $`f : \mathbb{C} \to \mathbb{C}` be holomorphic on an open
+neighbourhood $`U` of $`K`, and let $`S \subseteq \Omega` be a finite set with orders
+$`m : \mathbb{C} \to \mathbb{N}`. Every $`\varepsilon > 0` admits a function $`g` holomorphic on
+$`\Omega` satisfying $`\|f z - g z\| < \varepsilon` on $`K` and matching the finite jets
+$`\operatorname{iteratedDeriv}(k, g, a) = \operatorname{iteratedDeriv}(k, f, a)` for all $`a \in S`
+and $`k < m(a)`
+({forward}`TauCeti.IsFilledIn.exists_differentiableOn_norm_sub_lt_and_iteratedDeriv_eq`).
 
-The proof factors `f - P = (∏ a ∈ S, (z - a) ^ m a) * q` via
-`AnalyticOnNhd.exists_polynomial_sub_eq_prod_pow_mul_and_iteratedDeriv_eq`, approximates the
-analytic quotient `q` on `K` using rational Runge approximation
-(`IsCompact.exists_rational_norm_sub_lt`), and verifies jet vanishing for the remainder via
-`TauCeti.iteratedDeriv_prod_pow_sub_smul_eq_zero`.
+The proof factors $`f - P = \left(\prod_{a \in S} (z - a)^{m(a)}\right) \cdot q` via
+{name}`AnalyticOnNhd.exists_polynomial_sub_eq_prod_pow_mul_and_iteratedDeriv_eq`, approximates the
+analytic quotient $`q` on $`K` using rational Runge approximation
+({name}`IsCompact.exists_rational_norm_sub_lt`), and verifies jet vanishing for the remainder via
+{name}`TauCeti.iteratedDeriv_prod_pow_sub_smul_eq_zero`.
 
 ## Main results
 
-* `TauCeti.IsFilledIn.exists_differentiableOn_norm_sub_lt_and_iteratedDeriv_eq`: Runge
-  approximation matching prescribed finite jets at finitely many points of `Ω`.
+* {forward}`TauCeti.IsFilledIn.exists_differentiableOn_norm_sub_lt_and_iteratedDeriv_eq`: Runge
+  approximation matching prescribed finite jets at finitely many points of $`\Omega`.
 
 ## References
 
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, 3rd ed., §1.3 / §2.7.
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, 3rd ed., §1.3 / §2.7.
 -/
 
 public section
@@ -47,11 +52,14 @@ open Set
 
 namespace TauCeti
 
-/-- **Runge approximation with finite-jet interpolation.** Let `K` be a compact set filled in
-`Ω ⊆ ℂ` (without requiring `Ω` to be open), let `f : ℂ → ℂ` be holomorphic on an open neighbourhood
-`U` of `K`, and let `S ⊆ Ω` be a finite set with orders `m : ℂ → ℕ`. For every `ε > 0` there is a
-function `g : ℂ → ℂ` holomorphic on `Ω` such that `‖f z - g z‖ < ε` on `K` and
-`iteratedDeriv k g a = iteratedDeriv k f a` for all `a ∈ S` and `k < m a`. -/
+/-- *Runge approximation with finite-jet interpolation.* Let {lean}`K` be a compact set filled in
+$`\Omega \subseteq \mathbb{C}` (without requiring {lean}`Ω` to be open), let
+$`f : \mathbb{C} \to \mathbb{C}` be holomorphic on an open neighbourhood {lean}`U` of {lean}`K`, and
+let $`S \subseteq \Omega` be a finite set with orders $`m : \mathbb{C} \to \mathbb{N}`. For every
+$`\varepsilon > 0` there is a function $`g : \mathbb{C} \to \mathbb{C}` holomorphic on {lean}`Ω`
+such that $`\|f z - g z\| < \varepsilon` on {lean}`K` and
+$`\operatorname{iteratedDeriv}(k, g, a) = \operatorname{iteratedDeriv}(k, f, a)` for all $`a \in S`
+and $`k < m(a)`. -/
 theorem IsFilledIn.exists_differentiableOn_norm_sub_lt_and_iteratedDeriv_eq
     {K Ω U : Set ℂ} (hfill : IsFilledIn K Ω) (hK : IsCompact K)
     (hKΩ : K ⊆ Ω) (hU : IsOpen U) (hKU : K ⊆ U) {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f U)

@@ -7,47 +7,53 @@ module
 
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Nontangential
 import Mathlib.Analysis.Normed.Group.Indicator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak and strong type bounds for the nontangential maximal function of Poisson integrals
 
-The nontangential maximal function of the Poisson integral of `|g| dx` is dominated by a multiple
-of the Hardy–Littlewood maximal function of `g`
-(`TauCeti.nontangentialMaximalFunction_upperHalfPlanePoissonLIntegral_le`), so the maximal
-inequalities on `ℝ` transfer to it:
+The nontangential maximal function of the Poisson integral of $`|g|\,dx` is dominated by a multiple
+of the Hardy–Littlewood maximal function of $`g`
+({name}`TauCeti.nontangentialMaximalFunction_upperHalfPlanePoissonLIntegral_le`), so the maximal
+inequalities on $`\mathbb{R}` transfer to it:
 
-* **Strong type.** For `1 < p`, `∫ (M^α_h P[|g| dx]) ^ p ≤ C ^ p K_p ∫ |g| ^ p`, where
-  `C = max 2 (1 + 2 α ^ 2)` (`3` for `α = 1`) and `K_p = maximalFunctionConst 1 p` is the constant
-  of the strong type bound for the maximal function on `ℝ`.
-* **Weak type.** `t |{M^α_h P[|g| dx] > t}| ≤ 4 C ∫ |g|`.
+* *Strong type.* For $`1 < p`, $`\int (M^\alpha_h P[|g|\,dx])^p \le C^p K_p \int |g|^p`, where
+  $`C = \max 2 (1 + 2 \alpha^2)` ($`3` for $`\alpha = 1`) and
+  $`K_p = \operatorname{maximalFunctionConst}(1, p)` is the constant of the strong type bound for
+  the maximal function on $`\mathbb{R}`.
+* *Weak type.* $`t\,|\{M^\alpha_h P[|g|\,dx] > t\}| \le 4 C \int |g|`.
 
-For `g ∈ L¹(Π)`, where `Π = dx / (1 + x ^ 2)` is the Poisson measure, the maximal function need not
-be finite, and the bound is localised:
+For $`g \in L^1(\Pi)`, where $`\Pi = dx / (1 + x^2)` is the Poisson measure, the maximal function
+need not be finite, and the bound is localised:
 
-* **Localisation.** For `|x| ≤ R` and `z` in the cone `Γ_1(x) = {|Re z - x| < Im z < 1}`,
-  `P[|g| dx](z) ≤ 3 M(g 1_{[-R-2, R+2]})(x) + (2 (R + 2) ^ 2 / π) ‖g‖_{L¹(Π)}`.
-* **Local weak type.** There is `C_R`, depending only on `R`, with
-  `t |{x ∈ [-R, R] : M_1 P[|g| dx](x) > t}| ≤ C_R ‖g‖_{L¹(Π)}`.
+* *Localisation.* For $`|x| \le R` and $`z` in the cone
+  $`\Gamma_1(x) = \{|\operatorname{Re} z - x| < \operatorname{Im} z < 1\}`,
+  $`P[|g| dx](z) \le 3 M(g 1_{[-R-2, R+2]})(x) + (2 (R + 2)^2 / \pi) \|g\|_{L^1(\Pi)}`.
+* *Local weak type.* There is $`C_R`, depending only on $`R`, with
+  $`t\,|\{x \in [-R, R] : M_1 P[|g|\,dx](x) > t\}| \le C_R \|g\|_{L^1(\Pi)}`.
 
 ## Main results
 
-* `TauCeti.lintegral_rpow_nontangentialMaximalFunction_upperHalfPlanePoissonLIntegral_le`: the
-  strong type bound.
-* `TauCeti.mul_volume_lt_nontangentialMaximalFunction_upperHalfPlanePoissonLIntegral_le`: the
-  weak type bound.
-* `TauCeti.nontangentialMaximalFunction_one_one_upperHalfPlanePoissonLIntegral_le`: the
-  localisation for functions in `L¹(Π)`.
-* `TauCeti.exists_mul_volume_lt_nontangentialMaximalFunction_upperHalfPlanePoissonLIntegral_le`:
-  the local weak type bound for functions in `L¹(Π)`.
+* {forward}`TauCeti.lintegral_rpow_nontangentialMaximalFunction_upperHalfPlanePoissonLIntegral_le`:
+  the strong type bound.
+* {forward}`TauCeti.mul_volume_lt_nontangentialMaximalFunction_upperHalfPlanePoissonLIntegral_le`:
+  the weak type bound.
+* {forward}`TauCeti.nontangentialMaximalFunction_one_one_upperHalfPlanePoissonLIntegral_le`: the
+  localisation for functions in $`L^1(\Pi)`.
+* {forward}`TauCeti.exists_mul_volume_lt_nontangentialMaximalFunction_upperHalfPlanePoissonLIntegral_le`:
+  the local weak type bound for functions in $`L^1(\Pi)`.
 
-Each of these has a counterpart, named with `upperHalfPlanePoissonIntegral` in place of
-`upperHalfPlanePoissonLIntegral`, for the Poisson integral `P[‖g‖ dx]`, whose norm is at most the
-extended Poisson integral on the closed upper half-plane.
+Each of these has a counterpart, named with
+{forward_lean (ns := TauCeti)}`upperHalfPlanePoissonIntegral` in place of
+{forward_lean (ns := TauCeti)}`upperHalfPlanePoissonLIntegral`, for the Poisson integral
+$`P[\|g\| dx]`, whose norm is at most the extended Poisson integral on the closed upper half-plane.
 
 ## References
 
-* J. B. Garnett, *Bounded Analytic Functions*, revised 1st ed., Springer (2007), Chapter I, §4.
-* L. Mauth, *On pointwise convergence of the non-linear Fourier transform*, arXiv:2210.12286
+* J. B. Garnett, _Bounded Analytic Functions_, revised 1st ed., Springer (2007), Chapter I, §4.
+* L. Mauth, _On pointwise convergence of the non-linear Fourier transform_, arXiv:2210.12286
   (2022), Lemmas 5 and 6 and Corollary 1.
 -/
 
@@ -65,9 +71,10 @@ section Global
 
 variable {F : Type*} [ENorm F]
 
-/-- **The strong type bound for the nontangential maximal function.** For `1 < p`,
-`∫ (M^α_h P[|g| dx]) ^ p ≤ C ^ p K_p ∫ |g| ^ p` with `C = max 2 (1 + 2 α ^ 2)` and `K_p` the
-constant of the strong type bound for the Hardy–Littlewood maximal function on `ℝ`. -/
+/-- *The strong type bound for the nontangential maximal function.* For $`1 < p`,
+$`\int (M^\alpha_h P[|g|\,dx])^p \le C^p K_p \int |g|^p` with $`C = \max 2 (1 + 2 \alpha^2)` and
+$`K_p` the constant of the strong type bound for the Hardy–Littlewood maximal function on
+$`\mathbb{R}`. -/
 theorem lintegral_rpow_nontangentialMaximalFunction_upperHalfPlanePoissonLIntegral_le (α : ℝ)
     (h : ℝ≥0∞) {g : ℝ → F} (hg : AEMeasurable (fun x => ‖g x‖ₑ)) {p : ℝ} (hp : 1 < p) :
     ∫⁻ x, nontangentialMaximalFunction α h
@@ -89,9 +96,10 @@ theorem lintegral_rpow_nontangentialMaximalFunction_upperHalfPlanePoissonLIntegr
         simpa using lintegral_rpow_maximalFunction_le volume hg hp
     _ = C ^ p * maximalFunctionConst 1 p * ∫⁻ x, ‖g x‖ₑ ^ p := (mul_assoc _ _ _).symm
 
-/-- **The strong type bound for the nontangential maximal function.** For `1 < p`,
-`∫ (M^α_h P[‖g‖ dx]) ^ p ≤ C ^ p K_p ∫ |g| ^ p` with `C = max 2 (1 + 2 α ^ 2)` and `K_p` the
-constant of the strong type bound for the Hardy–Littlewood maximal function on `ℝ`. -/
+/-- *The strong type bound for the nontangential maximal function.* For $`1 < p`,
+$`\int (M^\alpha_h P[\|g\|\,dx])^p \le C^p K_p \int |g|^p` with $`C = \max 2 (1 + 2 \alpha^2)` and
+$`K_p` the constant of the strong type bound for the Hardy–Littlewood maximal function on
+$`\mathbb{R}`. -/
 theorem lintegral_rpow_nontangentialMaximalFunction_upperHalfPlanePoissonIntegral_le (α : ℝ)
     (h : ℝ≥0∞) {g : ℝ → F} (hg : AEMeasurable (fun x => ‖g x‖ₑ)) {p : ℝ} (hp : 1 < p) :
     ∫⁻ x, nontangentialMaximalFunction α h
@@ -103,8 +111,8 @@ theorem lintegral_rpow_nontangentialMaximalFunction_upperHalfPlanePoissonIntegra
       α h _ x) (by linarith)).trans
     (lintegral_rpow_nontangentialMaximalFunction_upperHalfPlanePoissonLIntegral_le α h hg hp)
 
-/-- **The strong type bound for aperture one.** For `1 < p`,
-`∫ (M_h P[|g| dx]) ^ p ≤ 3 ^ p K_p ∫ |g| ^ p`. -/
+/-- *The strong type bound for aperture one.* For $`1 < p`,
+$`\int (M_h P[|g|\,dx])^p \le 3^p K_p \int |g|^p`. -/
 theorem lintegral_rpow_nontangentialMaximalFunction_one_upperHalfPlanePoissonLIntegral_le
     (h : ℝ≥0∞) {g : ℝ → F} (hg : AEMeasurable (fun x => ‖g x‖ₑ)) {p : ℝ} (hp : 1 < p) :
     ∫⁻ x, nontangentialMaximalFunction 1 h
@@ -114,8 +122,8 @@ theorem lintegral_rpow_nontangentialMaximalFunction_one_upperHalfPlanePoissonLIn
   simpa only [h3] using
     lintegral_rpow_nontangentialMaximalFunction_upperHalfPlanePoissonLIntegral_le 1 h hg hp
 
-/-- **The strong type bound for aperture one.** For `1 < p`,
-`∫ (M_h P[‖g‖ dx]) ^ p ≤ 3 ^ p K_p ∫ |g| ^ p`. -/
+/-- *The strong type bound for aperture one.* For $`1 < p`,
+$`\int (M_h P[\|g\|\,dx])^p \le 3^p K_p \int |g|^p`. -/
 theorem lintegral_rpow_nontangentialMaximalFunction_one_upperHalfPlanePoissonIntegral_le
     (h : ℝ≥0∞) {g : ℝ → F} (hg : AEMeasurable (fun x => ‖g x‖ₑ)) {p : ℝ} (hp : 1 < p) :
     ∫⁻ x, nontangentialMaximalFunction 1 h
@@ -125,8 +133,8 @@ theorem lintegral_rpow_nontangentialMaximalFunction_one_upperHalfPlanePoissonInt
   simpa only [h3] using
     lintegral_rpow_nontangentialMaximalFunction_upperHalfPlanePoissonIntegral_le 1 h hg hp
 
-/-- **The weak type bound for the nontangential maximal function.**
-`t |{M^α_h P[|g| dx] > t}| ≤ 4 C ∫ |g|` with `C = max 2 (1 + 2 α ^ 2)`. -/
+/-- *The weak type bound for the nontangential maximal function.*
+$`t\,|\{M^\alpha_h P[|g|\,dx] > t\}| \le 4 C \int |g|` with $`C = \max 2 (1 + 2 \alpha^2)`. -/
 theorem mul_volume_lt_nontangentialMaximalFunction_upperHalfPlanePoissonLIntegral_le (α : ℝ)
     (h : ℝ≥0∞) (g : ℝ → F) (t : ℝ≥0∞) :
     t * volume {x | t < nontangentialMaximalFunction α h
@@ -152,8 +160,8 @@ theorem mul_volume_lt_nontangentialMaximalFunction_upperHalfPlanePoissonLIntegra
         simpa using mul_measure_lt_maximalFunction_le volume g (t / C)
     _ = 4 * C * ∫⁻ x, ‖g x‖ₑ := by ring
 
-/-- **The weak type bound for the nontangential maximal function.**
-`t |{M^α_h P[‖g‖ dx] > t}| ≤ 4 C ∫ |g|` with `C = max 2 (1 + 2 α ^ 2)`. -/
+/-- *The weak type bound for the nontangential maximal function.*
+$`t\,|\{M^\alpha_h P[\|g\|\,dx] > t\}| \le 4 C \int |g|` with $`C = \max 2 (1 + 2 \alpha^2)`. -/
 theorem mul_volume_lt_nontangentialMaximalFunction_upperHalfPlanePoissonIntegral_le (α : ℝ)
     (h : ℝ≥0∞) (g : ℝ → F) (t : ℝ≥0∞) :
     t * volume {x | t < nontangentialMaximalFunction α h
@@ -168,9 +176,9 @@ end Global
 
 section Local
 
-/-- Away from `[-R - 2, R + 2]`, the Poisson kernel with pole in the cone `Γ_1(x)` over a point
-`|x| ≤ R` is dominated by the density of the Poisson measure:
-`P(z, s) ≤ 2 (R + 2) ^ 2 / π · (1 + s ^ 2)⁻¹`. -/
+/-- Away from $`[-R - 2, R + 2]`, the Poisson kernel with pole in the cone $`\Gamma_1(x)` over a
+point $`|x| \le R` is dominated by the density of the Poisson measure:
+$`P(z, s) \le 2 (R + 2)^2 / \pi \cdot (1 + s^2)^{-1}`. -/
 theorem upperHalfPlanePoissonKernel_le_of_mem_nontangentialCone_one {R x : ℝ} (hx : |x| ≤ R)
     {z : ℂ} (hz : z ∈ nontangentialCone 1 1 x) {s : ℝ} (hs : R + 2 ≤ |s|) :
     upperHalfPlanePoissonKernel z s ≤ 2 * (R + 2) ^ 2 / π * (1 + s ^ 2)⁻¹ := by
@@ -211,9 +219,10 @@ theorem upperHalfPlanePoissonKernel_le_of_mem_nontangentialCone_one {R x : ℝ} 
 
 variable {F : Type*} [TopologicalSpace F] [ESeminormedAddMonoid F]
 
-/-- **Localisation of the Poisson integral of a function in `L¹(Π)`.** For `|x| ≤ R` and `z` in the
-cone `Γ_1(x)`, `P[|g| dx](z) ≤ 3 M(g 1_{[-R-2, R+2]})(x) + 2 (R + 2) ^ 2 / π · ∫ |g| dΠ`, where
-`Π = dx / (1 + x ^ 2)` is the Poisson measure. -/
+/-- *Localisation of the Poisson integral of a function in $`L^1(\Pi)`.* For $`|x| \le R` and
+{lean}`z` in the cone $`\Gamma_1(x)`,
+$`P[|g|\,dx](z) \le 3 M(g 1_{[-R-2, R+2]})(x) + 2 (R + 2)^2 / \pi \cdot \int |g|\,d\Pi`, where
+$`\Pi = dx / (1 + x^2)` is the Poisson measure. -/
 theorem upperHalfPlanePoissonLIntegral_le_of_mem_nontangentialCone_one {g : ℝ → F}
     (hg : AEMeasurable (fun s => ‖g s‖ₑ)) {R x : ℝ} (hx : |x| ≤ R) {z : ℂ}
     (hz : z ∈ nontangentialCone 1 1 x) :
@@ -257,9 +266,10 @@ theorem upperHalfPlanePoissonLIntegral_le_of_mem_nontangentialCone_one {g : ℝ 
       · rw [abs_of_pos (by linarith)]; linarith
     exact upperHalfPlanePoissonKernel_le_of_mem_nontangentialCone_one hx hz hs'
 
-/-- **Localisation of the nontangential maximal function.** For `g ∈ L¹(Π)` and `|x| ≤ R`,
-`M_1 P[|g| dx](x) ≤ 3 M(g 1_{[-R-2, R+2]})(x) + 2 (R + 2) ^ 2 / π · ∫ |g| dΠ`, where `M_1` is the
-nontangential maximal function over cones `Γ_1(x)` of aperture and height one. -/
+/-- *Localisation of the nontangential maximal function.* For $`g \in L^1(\Pi)` and $`|x| \le R`,
+$`M_1 P[|g|\,dx](x) \le 3 M(g 1_{[-R-2, R+2]})(x) + 2 (R + 2)^2 / \pi \cdot \int |g|\,d\Pi`, where
+$`M_1` is the nontangential maximal function over cones $`\Gamma_1(x)` of aperture and height one.
+-/
 theorem nontangentialMaximalFunction_one_one_upperHalfPlanePoissonLIntegral_le {g : ℝ → F}
     (hg : AEMeasurable (fun s => ‖g s‖ₑ)) {R x : ℝ} (hx : |x| ≤ R) :
     nontangentialMaximalFunction 1 1
@@ -270,9 +280,10 @@ theorem nontangentialMaximalFunction_one_one_upperHalfPlanePoissonLIntegral_le {
   nontangentialMaximalFunction_le_iff.2 fun _ hz => by
     simpa using upperHalfPlanePoissonLIntegral_le_of_mem_nontangentialCone_one hg hx hz
 
-/-- **Localisation of the nontangential maximal function.** For `g ∈ L¹(Π)` and `|x| ≤ R`,
-`M_1 P[‖g‖ dx](x) ≤ 3 M(g 1_{[-R-2, R+2]})(x) + 2 (R + 2) ^ 2 / π · ∫ |g| dΠ`, where `M_1` is the
-nontangential maximal function over cones `Γ_1(x)` of aperture and height one. -/
+/-- *Localisation of the nontangential maximal function.* For $`g \in L^1(\Pi)` and $`|x| \le R`,
+$`M_1 P[\|g\|\,dx](x) \le 3 M(g 1_{[-R-2, R+2]})(x) + 2 (R + 2)^2 / \pi \cdot \int |g|\,d\Pi`, where
+$`M_1` is the nontangential maximal function over cones $`\Gamma_1(x)` of aperture and height one.
+-/
 theorem nontangentialMaximalFunction_one_one_upperHalfPlanePoissonIntegral_le {g : ℝ → F}
     (hg : AEMeasurable (fun s => ‖g s‖ₑ)) {R x : ℝ} (hx : |x| ≤ R) :
     nontangentialMaximalFunction 1 1
@@ -284,8 +295,8 @@ theorem nontangentialMaximalFunction_one_one_upperHalfPlanePoissonIntegral_le {g
     1 1 _ x).trans
     (nontangentialMaximalFunction_one_one_upperHalfPlanePoissonLIntegral_le hg hx)
 
-/-- A point of `[-R, R]` where `M_1 P[|g| dx] > t` has `M(g 1_{[-R-2, R+2]}) > t / 2 / 3` or
-`2 (R + 2) ^ 2 / π · ∫ |g| dΠ > t / 2`. -/
+/-- A point of $`[-R, R]` where $`M_1 P[|g| dx] > t` has $`M(g 1_{[-R-2, R+2]}) > t / 2 / 3` or
+$`2 (R + 2)^2 / \pi \cdot \int |g|\,d\Pi > t / 2`. -/
 private theorem lt_maximalFunction_or_lt_of_lt {g : ℝ → F} (hg : AEMeasurable (fun s => ‖g s‖ₑ))
     {R x : ℝ} (hxR : x ∈ Icc (-R) R) {t : ℝ≥0∞}
     (hx : t < nontangentialMaximalFunction 1 1
@@ -304,9 +315,10 @@ private theorem lt_maximalFunction_or_lt_of_lt {g : ℝ → F} (hg : AEMeasurabl
   rw [ENNReal.add_halves] at this
   exact lt_irrefl _ this
 
-/-- **The local weak type bound for functions in `L¹(Π)`.** For `R` there is a constant `C_R`,
-depending only on `R`, such that `t |{x ∈ [-R, R] : M_1 P[|g| dx](x) > t}| ≤ C_R ∫ |g| dΠ` for
-every `g` with `‖g‖ₑ` a.e.-measurable and every `t`. -/
+/-- *The local weak type bound for functions in $`L^1(\Pi)`.* For {lean}`R` there is a constant
+$`C_R`, depending only on {lean}`R`, such that
+$`t\,|\{x \in [-R, R] : M_1 P[|g|\,dx](x) > t\}| \le C_R \int |g|\,d\Pi` for every $`g` with
+$`\|g\|_e` a.e.-measurable and every $`t`. -/
 theorem exists_mul_volume_lt_nontangentialMaximalFunction_upperHalfPlanePoissonLIntegral_le
     (R : ℝ) : ∃ C : ℝ≥0∞, C ≠ ∞ ∧ ∀ g : ℝ → F, AEMeasurable (fun s => ‖g s‖ₑ) → ∀ t : ℝ≥0∞,
       t * volume {x ∈ Icc (-R) R | t < nontangentialMaximalFunction 1 1
@@ -355,9 +367,10 @@ theorem exists_mul_volume_lt_nontangentialMaximalFunction_upperHalfPlanePoissonL
     _ ≤ 24 * d * N + 2 * c * volume (Icc (-R) R) * N := add_le_add hA hB
     _ = (24 * d + 2 * c * volume (Icc (-R) R)) * N := by ring
 
-/-- **The local weak type bound for functions in `L¹(Π)`.** For `R` there is a constant `C_R`,
-depending only on `R`, such that `t |{x ∈ [-R, R] : M_1 P[‖g‖ dx](x) > t}| ≤ C_R ∫ |g| dΠ` for
-every `g` with `‖g‖ₑ` a.e.-measurable and every `t`. -/
+/-- *The local weak type bound for functions in $`L^1(\Pi)`.* For {lean}`R` there is a constant
+$`C_R`, depending only on {lean}`R`, such that
+$`t\,|\{x \in [-R, R] : M_1 P[\|g\|\,dx](x) > t\}| \le C_R \int |g|\,d\Pi` for every $`g` with
+$`\|g\|_e` a.e.-measurable and every $`t`. -/
 theorem exists_mul_volume_lt_nontangentialMaximalFunction_upperHalfPlanePoissonIntegral_le
     (R : ℝ) : ∃ C : ℝ≥0∞, C ≠ ∞ ∧ ∀ g : ℝ → F, AEMeasurable (fun s => ‖g s‖ₑ) → ∀ t : ℝ≥0∞,
       t * volume {x ∈ Icc (-R) R | t < nontangentialMaximalFunction 1 1

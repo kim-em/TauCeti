@@ -6,18 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Complex.RiemannSurface.FlatLine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The flat line of the trivial character
 
-The flat line `TauCeti.FlatLine ψ` over the torus `ℂ / L` is the orbit space of `ℂ × ℂ` under
-`γ +ᵥ (z, v) = (z + γ, ψ γ v)`. For the trivial character `ψ = 1` the lattice acts on the first
-factor only, so the flat line is the product line `(ℂ / L) × ℂ`, by `[(z, v)] ↦ ([z], v)`
-(`TauCeti.FlatLine.prodDiffeomorph`).
+The flat line {forward_lean}`TauCeti.FlatLine ψ` over the torus $`\mathbb{C} / L` is the orbit space
+of $`\mathbb{C} \times \mathbb{C}` under
+$`\gamma \mathbin{+_{\mathrm{v}}} (z, v) = (z + \gamma, \psi(\gamma)(v))`. For the trivial character
+$`\psi = 1` the lattice acts on the first factor only, so the flat line is the product line
+$`(\mathbb{C} / L) \times \mathbb{C}`, by $`[(z, v)] \mapsto ([z], v)`
+({forward}`TauCeti.FlatLine.prodDiffeomorph`).
 
 ## Main definitions
 
-* `TauCeti.FlatLine.prodDiffeomorph`: the flat line of the trivial character is `(ℂ / L) × ℂ`.
+* {forward}`TauCeti.FlatLine.prodDiffeomorph`: the flat line of the trivial character is
+  $`(\mathbb{C} / L) \times \mathbb{C}`.
 -/
 
 public noncomputable section
@@ -30,7 +36,7 @@ namespace FlatLine
 
 variable {L : Submodule ℤ ℂ}
 
-/-- The map `([z], v) ↦ [(z, v)]` from the product line to the flat line of the trivial
+/-- The map $`([z], v) \mapsto [(z, v)]` from the product line to the flat line of the trivial
 character. -/
 private def ofProd (x : AddAction.orbitRel.Quotient L ℂ × ℂ) : FlatLine (1 : AddChar L Circle) :=
   Quotient.lift (fun z ↦ (Quotient.mk _ (z, x.2) : FlatLine (1 : AddChar L Circle)))
@@ -43,8 +49,8 @@ private theorem ofProd_mk (z w : ℂ) :
 
 variable [DiscreteTopology L] {n : WithTop ℕ∞}
 
-/-- **The flat line of the trivial character is the product line** `(ℂ / L) × ℂ`, by
-`[(z, v)] ↦ ([z], v)`. -/
+/-- *The flat line of the trivial character is the product line*
+$`(\mathbb{C} / L) \times \mathbb{C}`, by $`[(z, v)] \mapsto ([z], v)`. -/
 def prodDiffeomorph :
     FlatLine (1 : AddChar L Circle) ≃ₘ^n⟮𝓘(ℝ, ℂ × ℂ), 𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)⟯
       AddAction.orbitRel.Quotient L ℂ × ℂ where
@@ -82,14 +88,14 @@ def prodDiffeomorph :
     exact h.comp (contMDiff_snd.prodMk contMDiff_fst)
 
 /-- The identification of the flat line of the trivial character with the product line sends
-`[(z, v)]` to `([z], v)`. -/
+$`[(z, v)]` to $`([z], v)`. -/
 @[simp]
 theorem prodDiffeomorph_mk (p : ℂ × ℂ) :
     prodDiffeomorph (n := n) (Quotient.mk _ p : FlatLine (1 : AddChar L Circle)) =
       (Quotient.mk _ p.1, p.2) :=
   (rfl)
 
-/-- The inverse identification sends `([z], w)` to `[(z, w)]`. -/
+/-- The inverse identification sends $`([z], w)` to $`[(z, w)]`. -/
 @[simp]
 theorem prodDiffeomorph_symm_mk (z w : ℂ) :
     (prodDiffeomorph (n := n) (L := L)).symm (Quotient.mk _ z, w) = Quotient.mk _ (z, w) :=

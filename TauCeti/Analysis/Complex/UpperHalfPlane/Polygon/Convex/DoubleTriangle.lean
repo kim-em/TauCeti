@@ -10,41 +10,53 @@ public import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex
 import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex.GaussBonnet
 import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex.VertexSector
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Angle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The double of a hyperbolic triangle
 
-Let `P` be a convex hyperbolic triangle, with vertices in `ℍ ∪ ∂ℍ`, whose interior angles at the
-two ends `P 0`, `P 1` of side `0` are acute. Reflecting `P` in the geodesic line of side `0` gives
-a second triangle, and together they form the convex quadrilateral `P.doubleTriangle` with
-vertices `P 0`, `P 2'`, `P 1`, `P 2`, where `P 2'` is the mirror image of `P 2`
-(`ConvexPolygon.carrier_doubleTriangle`). The acute angles are what makes it strictly convex at
-`P 0` and `P 1`. Its interior angles there are twice those of `P`, and at `P 2` and its
-mirror image they equal the angle of `P` at `P 2`. Another side of `P` can be doubled by first
-relabelling the vertices with `ConvexPolygon.rotate`.
+Let $`P` be a convex hyperbolic triangle, with vertices in $`\mathbb{H} \cup \partial\mathbb{H}`,
+whose interior angles at the two ends $`P(0)`, $`P(1)` of side $`0` are acute. Reflecting $`P` in
+the geodesic line of side $`0` gives a second triangle, and together they form the convex
+quadrilateral
+{forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.doubleTriangle)}`TauCeti.UpperHalfPlane.ConvexPolygon.doubleTriangle`
+of $`P` with vertices $`P(0)`, $`P(2')`, $`P(1)`, $`P(2)`, where $`P(2')` is the mirror image of
+$`P(2)`
+({forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.carrier_doubleTriangle)}`ConvexPolygon.carrier_doubleTriangle`).
+The acute angles are what makes it strictly convex at $`P(0)` and $`P(1)`. Its interior angles there
+are twice those of $`P`, and at $`P(2)` and its mirror image they equal the angle of $`P` at
+$`P(2)`. Another side of $`P` can be doubled by first relabelling the vertices with
+{name (full := TauCeti.UpperHalfPlane.ConvexPolygon.rotate)}`ConvexPolygon.rotate`.
 
 Its side pairing by products of reflections, used to construct hyperbolic triangle groups, is
-`ConvexPolygon.doubleTriangleSidePairing` in
-`TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.DoubleTriangle`.
+{name (scope := "TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.DoubleTriangle")}`TauCeti.UpperHalfPlane.ConvexPolygon.doubleTriangleSidePairing`
+in {module -checked}`TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.DoubleTriangle`.
 
 ## Main declarations
 
-* `ConvexPolygon.extGeodesicReflection_sideGeodesic_vertex` and
-  `ConvexPolygon.extGeodesicReflection_sideGeodesic_vertex_of_add_one_eq`: the reflection in a
-  side of a convex polygon fixes the ends of that side.
-* `ConvexPolygon.doubleTriangle`: the double of a triangle across side `0`.
-* `ConvexPolygon.carrier_doubleTriangle`: it is the union of the triangle and its mirror image.
-* `ConvexPolygon.isRight_doubleTriangle_vertex`, `ConvexPolygon.isLeft_doubleTriangle_vertex`: a
-  vertex of the double is ideal or finite as the vertex of `P` it comes from is.
-* `ConvexPolygon.interiorAngle_doubleTriangle_zero`,
-  `ConvexPolygon.interiorAngle_doubleTriangle_two`: the angles at `P 0` and `P 1` double.
-* `ConvexPolygon.interiorAngle_doubleTriangle_one`,
-  `ConvexPolygon.interiorAngle_doubleTriangle_three`: the angles at `P 2` and at its mirror image
-  are the angle of `P` at `P 2`.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.extGeodesicReflection_sideGeodesic_vertex)}`ConvexPolygon.extGeodesicReflection_sideGeodesic_vertex`
+  and
+  {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.extGeodesicReflection_sideGeodesic_vertex_of_add_one_eq)}`ConvexPolygon.extGeodesicReflection_sideGeodesic_vertex_of_add_one_eq`:
+  the reflection in a side of a convex polygon fixes the ends of that side.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.doubleTriangle)}`ConvexPolygon.doubleTriangle`:
+  the double of a triangle across side $`0`.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.carrier_doubleTriangle)}`ConvexPolygon.carrier_doubleTriangle`:
+  it is the union of the triangle and its mirror image.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.isRight_doubleTriangle_vertex)}`ConvexPolygon.isRight_doubleTriangle_vertex`,
+  {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.isLeft_doubleTriangle_vertex)}`ConvexPolygon.isLeft_doubleTriangle_vertex`:
+  a vertex of the double is ideal or finite as the vertex of $`P` it comes from is.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.interiorAngle_doubleTriangle_zero)}`ConvexPolygon.interiorAngle_doubleTriangle_zero`,
+  {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.interiorAngle_doubleTriangle_two)}`ConvexPolygon.interiorAngle_doubleTriangle_two`:
+  the angles at $`P(0)` and $`P(1)` double.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.interiorAngle_doubleTriangle_one)}`ConvexPolygon.interiorAngle_doubleTriangle_one`,
+  {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.interiorAngle_doubleTriangle_three)}`ConvexPolygon.interiorAngle_doubleTriangle_three`:
+  the angles at $`P(2)` and at its mirror image are the angle of $`P` at $`P(2)`.
 
 ## References
 
-* Alan Beardon, *The Geometry of Discrete Groups*, Graduate Texts in Mathematics 91, Springer,
+* Alan Beardon, _The Geometry of Discrete Groups_, Graduate Texts in Mathematics 91, Springer,
   1983, §10.6 (the fundamental polygon of a triangle group is the union of the triangle and one
   of its reflections).
 -/
@@ -66,8 +78,8 @@ theorem extGeodesicReflection_sideGeodesic_vertex {n : ℕ} [NeZero n] (P : Conv
   (P.isGeodesicFromTo_sideGeodesic i).extGeodesicReflection_left
 
 /-- The reflection in the line of a side of a convex polygon fixes the final vertex of that
-side. The index of that vertex is a separate variable, so that `simp` can use this lemma for
-explicit indices such as `P.vertex 2` and side `1`. -/
+side. The index of that vertex is a separate variable, so that {tactic}`simp` can use this lemma for
+explicit indices such as {lean}`P.vertex 2` and side $`1`. -/
 @[simp]
 theorem extGeodesicReflection_sideGeodesic_vertex_of_add_one_eq {n : ℕ} [NeZero n]
     (P : ConvexPolygon n) {i j : Fin n} (h : i + 1 = j) :
@@ -76,10 +88,10 @@ theorem extGeodesicReflection_sideGeodesic_vertex_of_add_one_eq {n : ℕ} [NeZer
 
 variable (P : ConvexPolygon 3)
 
-/-- **The double of a triangle across a side.** For a triangle `P` whose angles at the ends of
-side `0` are acute, the convex quadrilateral with vertices `P 0`, the mirror image of `P 2` in
-side `0`, `P 1` and `P 2`, in this counterclockwise order. Its carrier is the union of `P` and
-its mirror image (`carrier_doubleTriangle`). -/
+/-- *The double of a triangle across a side.* For a triangle {lean}`P` whose angles at the ends of
+side $`0` are acute, the convex quadrilateral with vertices $`P(0)`, the mirror image of $`P(2)` in
+side $`0`, $`P(1)` and $`P(2)`, in this counterclockwise order. Its carrier is the union of
+{lean}`P` and its mirror image ({forward}`carrier_doubleTriangle`). -/
 def doubleTriangle (h₀ : P.interiorAngle 0 < π / 2) (h₁ : P.interiorAngle 1 < π / 2) :
     ConvexPolygon 4 where
   vertex := ![P.vertex 0, extGeodesicReflection (P.sideGeodesic 0) (P.vertex 2), P.vertex 1,
@@ -139,15 +151,17 @@ theorem doubleTriangle_vertex :
       extGeodesicReflection (P.sideGeodesic 0) (P.vertex 2), P.vertex 1, P.vertex 2] :=
   (rfl)
 
-/-- A vertex of the double is ideal exactly when the vertex of `P` it comes from is: the vertices
-`P 0`, `P 2'`, `P 1`, `P 2` of the double come from the vertices `0`, `2`, `1`, `2` of `P`. -/
+/-- A vertex of the double is ideal exactly when the vertex of {lean}`P` it comes from is: the
+vertices $`P(0)`, $`P(2')`, $`P(1)`, $`P(2)` of the double come from the vertices $`0`, $`2`, $`1`,
+$`2` of {lean}`P`. -/
 theorem isRight_doubleTriangle_vertex (j : Fin 4) :
     ((P.doubleTriangle h₀ h₁).vertex j).isRight =
       (P.vertex ((![0, 2, 1, 2] : Fin 4 → Fin 3) j)).isRight := by
   fin_cases j <;> simp
 
-/-- A vertex of the double is finite exactly when the vertex of `P` it comes from is: the vertices
-`P 0`, `P 2'`, `P 1`, `P 2` of the double come from the vertices `0`, `2`, `1`, `2` of `P`. -/
+/-- A vertex of the double is finite exactly when the vertex of {lean}`P` it comes from is: the
+vertices $`P(0)`, $`P(2')`, $`P(1)`, $`P(2)` of the double come from the vertices $`0`, $`2`, $`1`,
+$`2` of {lean}`P`. -/
 theorem isLeft_doubleTriangle_vertex (j : Fin 4) :
     ((P.doubleTriangle h₀ h₁).vertex j).isLeft =
       (P.vertex ((![0, 2, 1, 2] : Fin 4 → Fin 3) j)).isLeft := by
@@ -165,8 +179,8 @@ private theorem carrier_subset_carrier_doubleTriangle :
   rw [hl]
   exact Q.vertex_mem_extClosedLeftHalfPlane_sideGeodesic i l
 
-/-- The double of a triangle is symmetric under the reflection in side `0`, which exchanges the
-two sides at `P 0` and the two sides at `P 1`. -/
+/-- The double of a triangle is symmetric under the reflection in side $`0`, which exchanges the
+two sides at $`P(0)` and the two sides at $`P(1)`. -/
 private theorem geodesicReflection_mem_carrier_doubleTriangle {z : ℍ}
     (hz : z ∈ (P.doubleTriangle h₀ h₁).carrier) :
     geodesicReflection (P.sideGeodesic 0) z ∈ (P.doubleTriangle h₀ h₁).carrier := by
@@ -197,7 +211,7 @@ private theorem geodesicReflection_mem_carrier_doubleTriangle {z : ℍ}
   · simpa [hρρ] using (f₁ (ρ z)).1 (by simpa [hρρ] using hz 1)
   · simpa [hρρ] using (f₀ (ρ z)).1 (by simpa [hρρ] using hz 0)
 
-/-- **The double of a triangle is the union of the triangle and its mirror image** in side `0`. -/
+/-- *The double of a triangle is the union of the triangle and its mirror image* in side $`0`. -/
 theorem carrier_doubleTriangle :
     (P.doubleTriangle h₀ h₁).carrier =
       P.carrier ∪ geodesicReflection (P.sideGeodesic 0) '' P.carrier := by
@@ -231,7 +245,7 @@ theorem carrier_doubleTriangle :
 
 /-! ### Interior angles -/
 
-/-- Reflection in side `0` preserves the triangle angle at either end of that side. -/
+/-- Reflection in side $`0` preserves the triangle angle at either end of that side. -/
 private theorem vertexAngle_sideZero_reflected_vertex {i : Fin 3} (hi : i = 0 ∨ i = 1) :
     vertexAngle (P.vertex i) (extGeodesicReflection (P.sideGeodesic 0) (P.vertex 2))
       (P.vertex (1 - i)) = P.interiorAngle i := by
@@ -250,8 +264,8 @@ private theorem vertexAngle_sideZero_reflected_vertex {i : Fin 3} (hi : i = 0 �
   rw [hρ, interiorAngle_def]
   rcases hi with rfl | rfl <;> simp [hnegOne, vertexAngle_comm]
 
-/-- **The angle of the double at `P 0` is twice that of `P`**: the ray towards `P 1` bisects it,
-the reflection in side `0` exchanging its two halves. -/
+/-- *The angle of the double at $`P(0)` is twice that of {lean}`P`*: the ray towards $`P(1)` bisects
+it, the reflection in side $`0` exchanging its two halves. -/
 @[simp]
 theorem interiorAngle_doubleTriangle_zero :
     (P.doubleTriangle h₀ h₁).interiorAngle 0 = 2 * P.interiorAngle 0 := by
@@ -280,8 +294,8 @@ theorem interiorAngle_doubleTriangle_zero :
     rw [Q.interiorAngle_eq_zero_of_vertex_eq_inr hQξ, P.interiorAngle_eq_zero_of_vertex_eq_inr hz,
       mul_zero]
 
-/-- **The angle of the double at `P 1` is twice that of `P`**: the ray towards `P 0` bisects it,
-the reflection in side `0` exchanging its two halves. -/
+/-- *The angle of the double at $`P(1)` is twice that of {lean}`P`*: the ray towards $`P(0)` bisects
+it, the reflection in side $`0` exchanging its two halves. -/
 @[simp]
 theorem interiorAngle_doubleTriangle_two :
     (P.doubleTriangle h₀ h₁).interiorAngle 2 = 2 * P.interiorAngle 1 := by
@@ -309,7 +323,7 @@ theorem interiorAngle_doubleTriangle_two :
     rw [Q.interiorAngle_eq_zero_of_vertex_eq_inr hQξ, P.interiorAngle_eq_zero_of_vertex_eq_inr hz,
       mul_zero]
 
-/-- The angle of the double at the mirror image of `P 2` is the angle of `P` at `P 2`. -/
+/-- The angle of the double at the mirror image of $`P(2)` is the angle of {lean}`P` at $`P(2)`. -/
 @[simp]
 theorem interiorAngle_doubleTriangle_one :
     (P.doubleTriangle h₀ h₁).interiorAngle 1 = P.interiorAngle 2 := by
@@ -321,7 +335,7 @@ theorem interiorAngle_doubleTriangle_one :
   rw [interiorAngle_def, interiorAngle_def]
   simpa [vertexAngle_comm] using hρ
 
-/-- The angle of the double at `P 2` is the angle of `P` there. -/
+/-- The angle of the double at $`P(2)` is the angle of {lean}`P` there. -/
 @[simp]
 theorem interiorAngle_doubleTriangle_three :
     (P.doubleTriangle h₀ h₁).interiorAngle 3 = P.interiorAngle 2 := by

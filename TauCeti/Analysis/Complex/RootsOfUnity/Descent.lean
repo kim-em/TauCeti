@@ -14,48 +14,56 @@ public import Mathlib.Geometry.Manifold.MFDeriv.Basic
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Descent of rotation-invariant functions through `u ↦ u ^ m`
+# Descent of rotation-invariant functions through $`u \mapsto u^m`
 
-The group `rootsOfUnity m ℂ` of `m`-th roots of unity acts on `ℂ` by rotations, and
-`u ↦ u ^ m` is the orbit map of this action (`SubMulAction.rootsOfUnityQuotientHomeomorph`).
-This file shows that the orbit map is also the quotient map holomorphically: a function invariant
-under the rotations factors as `f u = g (u ^ m)`, where `g` is holomorphic, analytic, or
-meromorphic whenever `f` is, and the orders of vanishing satisfy `ord₀ f = m * ord₀ g`.
+The group {forward_lean}`rootsOfUnity m ℂ` of $`m`-th roots of unity acts on $`\mathbb{C}` by
+rotations, and $`u \mapsto u^m` is the orbit map of this action
+({name}`SubMulAction.rootsOfUnityQuotientHomeomorph`). This file shows that the orbit map is also
+the quotient map holomorphically: a function invariant under the rotations factors as
+$`f u = g (u^m)`, where $`g` is holomorphic, analytic, or meromorphic whenever $`f` is, and the
+orders of vanishing satisfy $`\operatorname{ord}_0 f = m \cdot \operatorname{ord}_0 g`.
 
 This is the local model for descending invariant functions to the quotient of a Riemann surface
-at a point whose stabilizer is cyclic of order `m`. In a coordinate centred at the fixed point in
-which a generator acts by a primitive `m`-th root of unity, an invariant function descends to the
-quotient coordinate `w = u ^ m`, and its order at the fixed point is `m` times the order of the
+at a point whose stabilizer is cyclic of order $`m`. In a coordinate centred at the fixed point in
+which a generator acts by a primitive $`m`-th root of unity, an invariant function descends to the
+quotient coordinate $`w = u^m`, and its order at the fixed point is $`m` times the order of the
 descended function.
 
-The descended function `TauCeti.descendPow m f` evaluates `f` at the principal `m`-th root
-`w ^ (1 / m)`. It satisfies `descendPow m f (u ^ m) = f u` at every point `u` at which `f` is
-invariant under the rotations (`TauCeti.descendPow_pow`), and it undoes pulling back along
-`u ↦ u ^ m` (`TauCeti.descendPow_comp_pow`), so the choice of branch is invisible in the results.
+The descended function {forward}`TauCeti.descendPow` applied to $`m` and $`f` evaluates $`f` at the
+principal $`m`-th root $`w^{1 / m}`. It satisfies $`\operatorname{descendPow}(m, f)(u^m) = f(u)` at
+every point $`u` at which $`f` is invariant under the rotations ({forward}`TauCeti.descendPow_pow`),
+and it undoes pulling back along $`u \mapsto u^m` ({forward}`TauCeti.descendPow_comp_pow`), so the
+choice of branch is invisible in the results.
 
 ## Main declarations
 
-* `TauCeti.descendPow`: the descent of a function through `u ↦ u ^ m`.
-* `TauCeti.descendPow_pow`: `descendPow m f (u ^ m) = f u` when `f` is invariant at `u`.
-* `TauCeti.eq_descendPow_iff`: the criterion for a globally invariant function to factor
+* {forward}`TauCeti.descendPow`: the descent of a function through $`u \mapsto u^m`.
+* {forward}`TauCeti.descendPow_pow`: $`\operatorname{descendPow}(m, f)(u^m) = f(u)` when $`f` is
+  invariant at $`u`.
+* {forward}`TauCeti.eq_descendPow_iff`: the criterion for a globally invariant function to factor
   through the power map.
-* `TauCeti.continuousOn_descendPow`: the descent of a function continuous and invariant on an
-  open set `s` is continuous on `(· ^ m) '' s`.
-* `TauCeti.differentiableOn_descendPow`: the descent of a function holomorphic and invariant on
-  an open set `s` is holomorphic on the open set `(· ^ m) '' s`.
-* `TauCeti.mdifferentiableOn_descendPow`: the same for maps into a complex manifold.
-* `TauCeti.analyticAt_descendPow` and `TauCeti.meromorphicAt_descendPow`: the descent of a function
-  analytic, respectively meromorphic, at `0` and invariant near `0` is analytic, respectively
-  meromorphic, at `0`.
-* `TauCeti.analyticOrderAt_descendPow_mul` and `TauCeti.meromorphicOrderAt_descendPow_mul`: the
-  order of `f` at `0` is `m` times the order of its descent at `0`.
+* {forward}`TauCeti.continuousOn_descendPow`: the descent of a function continuous and invariant on
+  an open set $`s` is continuous on {forward_lean (ns := TauCeti)}`(· ^ m) '' (s : Set ℂ)`.
+* {forward}`TauCeti.differentiableOn_descendPow`: the descent of a function holomorphic and
+  invariant on an open set $`s` is holomorphic on the open set
+  {forward_lean (ns := TauCeti)}`(· ^ m) '' (s : Set ℂ)`.
+* {forward}`TauCeti.mdifferentiableOn_descendPow`: the same for maps into a complex manifold.
+* {forward}`TauCeti.analyticAt_descendPow` and {forward}`TauCeti.meromorphicAt_descendPow`: the
+  descent of a function analytic, respectively meromorphic, at $`0` and invariant near $`0` is
+  analytic, respectively meromorphic, at $`0`.
+* {forward}`TauCeti.analyticOrderAt_descendPow_mul` and
+  {forward}`TauCeti.meromorphicOrderAt_descendPow_mul`: the order of $`f` at $`0` is $`m` times the
+  order of its descent at $`0`.
 
 ## References
 
-* Hershel M. Farkas and Irwin Kra, *Riemann Surfaces*, second edition, Chapter I §§4–5.
-* Rick Miranda, *Algebraic Curves and Riemann Surfaces*, Chapter III §3.
+* Hershel M. Farkas and Irwin Kra, _Riemann Surfaces_, second edition, Chapter I §§4–5.
+* Rick Miranda, _Algebraic Curves and Riemann Surfaces_, Chapter III §3.
 -/
 
 public section
@@ -67,11 +75,11 @@ namespace TauCeti
 
 variable {E : Type*} {m : ℕ}
 
-/-- The descent of a function `f : ℂ → E` through `u ↦ u ^ m`: its value at `w` is the value of
-`f` at the principal `m`-th root of `w`, for nonzero `m`. When `f` is invariant under the
-`m`-th roots of unity on a set `s`, this is the function on `(· ^ m) '' s` through which `f`
-factors on `s`
-(`TauCeti.descendPow_pow`). -/
+/-- The descent of a function $`f : \mathbb{C} \to E` through $`u \mapsto u^m`: its value at
+{lean}`w` is the value of {lean}`f` at the principal {lean}`m`-th root of {lean}`w`, for nonzero
+{lean}`m`. When {lean}`f` is invariant under the {lean}`m`-th roots of unity on a set $`s`, this is
+the function on {forward_lean (ns := TauCeti)}`(· ^ m) '' (s : Set ℂ)` through which {lean}`f`
+factors on $`s` ({forward}`TauCeti.descendPow_pow`). -/
 noncomputable def descendPow (m : ℕ) [NeZero m] (f : ℂ → E) (w : ℂ) : E :=
   f (w ^ (((⟨m, Nat.pos_of_neZero m⟩ : ℕ+) : ℂ)⁻¹))
 
@@ -81,33 +89,33 @@ theorem descendPow_apply {m : ℕ} [NeZero m] (f : ℂ → E) (w : ℂ) :
 
 variable [NeZero m]
 
-/-- Descending a function pulled back along `u ↦ u ^ m` recovers the function. -/
+/-- Descending a function pulled back along $`u \mapsto u^m` recovers the function. -/
 @[simp]
 theorem descendPow_comp_pow (g : ℂ → E) : descendPow m (fun u ↦ g (u ^ m)) = g := by
   funext w
   rw [descendPow_apply, Complex.cpow_nat_inv_pow w (NeZero.ne m)]
 
-/-- Descent through `u ↦ u ^ m` is linear over functions pulled back along `u ↦ u ^ m`. -/
+/-- Descent through $`u \mapsto u^m` is linear over functions pulled back along $`u \mapsto u^m`. -/
 @[simp]
 theorem descendPow_smul_comp_pow [SMul ℂ E] (φ : ℂ → ℂ) (f : ℂ → E) :
     descendPow m (fun u ↦ φ (u ^ m) • f u) = fun w ↦ φ w • descendPow m f w := by
   funext w
   rw [descendPow_apply, descendPow_apply, Complex.cpow_nat_inv_pow w (NeZero.ne m)]
 
-/-- The descent of a constant function through `u ↦ u ^ m` is that constant function. -/
+/-- The descent of a constant function through $`u \mapsto u^m` is that constant function. -/
 @[simp]
 theorem descendPow_const (c : E) : descendPow m (fun _ : ℂ ↦ c) = fun _ ↦ c := by
   funext w
   rw [descendPow_apply]
 
-/-- Descent through `u ↦ u ^ m` acts componentwise on pairs. -/
+/-- Descent through $`u \mapsto u^m` acts componentwise on pairs. -/
 theorem descendPow_prodMk {F : Type*} (f : ℂ → E) (g : ℂ → F) :
     descendPow m (fun u ↦ (f u, g u)) = fun w ↦ (descendPow m f w, descendPow m g w) := by
   funext w
   rw [descendPow_apply, descendPow_apply, descendPow_apply]
 
-/-- If `f` takes the same value at all rotations of `u` by `m`-th roots of unity, then the descent
-of `f` takes that value at `u ^ m`. -/
+/-- If {lean}`f` takes the same value at all rotations of {lean}`u` by {lean}`m`-th roots of unity,
+then the descent of {lean}`f` takes that value at $`u^m`. -/
 @[simp]
 theorem descendPow_pow {f : ℂ → E} {u : ℂ} (hf : ∀ ζ : rootsOfUnity m ℂ, f (ζ • u) = f u) :
     descendPow m f (u ^ m) = f u := by
@@ -116,7 +124,7 @@ theorem descendPow_pow {f : ℂ → E} {u : ℂ} (hf : ∀ ζ : rootsOfUnity m �
   rw [descendPow_apply, ← hζ, hf ζ]
 
 /-- For a globally rotation-invariant function, a function is its descent precisely when its
-pullback along `u ↦ u ^ m` is the original function. -/
+pullback along $`u \mapsto u^m` is the original function. -/
 theorem eq_descendPow_iff {f g : ℂ → E}
     (hf : ∀ u, ∀ ζ : rootsOfUnity m ℂ, f (ζ • u) = f u) :
     g = descendPow m f ↔ ∀ u, g (u ^ m) = f u := by
@@ -128,15 +136,16 @@ theorem eq_descendPow_iff {f g : ℂ → E}
     obtain ⟨u, rfl⟩ := (Complex.isOpenQuotientMap_pow m).surjective w
     rw [h u, descendPow_pow (hf u)]
 
-/-- A function invariant under the `m`-th roots of unity on a punctured neighbourhood of `0`
-agrees near `0` with the pullback of its descent along `u ↦ u ^ m`. -/
+/-- A function invariant under the {lean}`m`-th roots of unity on a punctured neighbourhood of $`0`
+agrees near $`0` with the pullback of its descent along $`u \mapsto u^m`. -/
 theorem descendPow_pow_eventuallyEq {f : ℂ → E}
     (hf : ∀ᶠ u in 𝓝[≠] 0, ∀ ζ : rootsOfUnity m ℂ, f (ζ • u) = f u) :
     (fun u ↦ descendPow m f (u ^ m)) =ᶠ[𝓝 0] f := by
   exact (eventually_rootsOfUnity_invariant_nhds_of_nhdsNE hf).mono fun _ hu ↦ descendPow_pow hu
 
-/-- Away from `0`, the descent of a function invariant under the `m`-th roots of unity near `u` is
-complex differentiable at `u ^ m` when the function is complex differentiable at `u`. -/
+/-- Away from $`0`, the descent of a function invariant under the {lean}`m`-th roots of unity near
+{lean}`u` is complex differentiable at $`u^m` when the function is complex differentiable at
+{lean}`u`. -/
 theorem differentiableAt_descendPow_pow [AddCommGroup E] [Module ℂ E] [TopologicalSpace E]
     [ContinuousAdd E] [ContinuousSMul ℂ E] {f : ℂ → E} {u : ℂ}
     (hf : ∀ᶠ v in 𝓝 u, ∀ ζ : rootsOfUnity m ℂ, f (ζ • v) = f v) (hu : u ≠ 0)
@@ -152,8 +161,9 @@ theorem differentiableAt_descendPow_pow [AddCommGroup E] [Module ℂ E] [Topolog
   exact ((by rwa [hρw] : DifferentiableAt ℂ f (ρ (u ^ m))).comp _
     hρ.differentiableAt).congr_of_eventuallyEq heq
 
-/-- The descent of a function continuous on an open set `s` and invariant under the `m`-th roots
-of unity at every point of `s` is continuous on `(· ^ m) '' s`, since `u ↦ u ^ m` is an open map. -/
+/-- The descent of a function continuous on an open set {lean}`s` and invariant under the
+{lean}`m`-th roots of unity at every point of {lean}`s` is continuous on {lean}`(· ^ m) '' s`, since
+$`u \mapsto u^m` is an open map. -/
 theorem continuousOn_descendPow [TopologicalSpace E] {s : Set ℂ} {f : ℂ → E} (hs : IsOpen s)
     (hfc : ContinuousOn f s) (hf : ∀ u ∈ s, ∀ ζ : rootsOfUnity m ℂ, f (ζ • u) = f u) :
     ContinuousOn (descendPow m f) ((· ^ m) '' s) := by
@@ -165,8 +175,9 @@ theorem continuousOn_descendPow [TopologicalSpace E] {s : Set ℂ} {f : ℂ → 
 
 variable [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- The descent of a function holomorphic on an open set `s` and invariant under the `m`-th roots
-of unity at every point of `s` is holomorphic on the open set `(· ^ m) '' s`. -/
+/-- The descent of a function holomorphic on an open set {lean}`s` and invariant under the
+{lean}`m`-th roots of unity at every point of {lean}`s` is holomorphic on the open set
+{lean}`(· ^ m) '' s`. -/
 theorem differentiableOn_descendPow [CompleteSpace E] {s : Set ℂ} {f : ℂ → E} (hs : IsOpen s)
     (hfd : DifferentiableOn ℂ f s) (hf : ∀ u ∈ s, ∀ ζ : rootsOfUnity m ℂ, f (ζ • u) = f u) :
     DifferentiableOn ℂ (descendPow m f) ((· ^ m) '' s) := by
@@ -193,8 +204,9 @@ theorem differentiableOn_descendPow [CompleteSpace E] {s : Set ℂ} {f : ℂ →
       hroot0).congr (.of_forall fun w ↦ (descendPow_apply f w).symm)
   · rwa [sdiff_singleton_eq_self h0] at hoff
 
-/-- The descent of a holomorphic map into a complex manifold, invariant under the `m`-th roots of
-unity at every point of an open set `s`, is holomorphic on the open set `(· ^ m) '' s`. -/
+/-- The descent of a holomorphic map into a complex manifold, invariant under the {lean}`m`-th roots
+of unity at every point of an open set {lean}`s`, is holomorphic on the open set
+{lean}`(· ^ m) '' s`. -/
 theorem mdifferentiableOn_descendPow [CompleteSpace E] {M : Type*} [TopologicalSpace M]
     [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) 1 M] {s : Set ℂ} {f : ℂ → M} (hs : IsOpen s)
     (hfd : MDifferentiableOn 𝓘(ℂ) 𝓘(ℂ, E) f s)
@@ -222,8 +234,8 @@ theorem mdifferentiableOn_descendPow [CompleteSpace E] {M : Type*} [TopologicalS
     mdifferentiableAt_iff_differentiableAt.2
       (hd.differentiableAt ((hopen t ht).mem_nhds ⟨u, ⟨hu, mem_chart_source E (f u)⟩, rfl⟩))⟩
 
-/-- The descent of a function analytic at `0` and invariant under the `m`-th roots of unity near
-`0` is analytic at `0`. -/
+/-- The descent of a function analytic at $`0` and invariant under the {lean}`m`-th roots of unity
+near $`0` is analytic at $`0`. -/
 theorem analyticAt_descendPow [CompleteSpace E] {f : ℂ → E} (hfa : AnalyticAt ℂ f 0)
     (hf : ∀ᶠ u in 𝓝[≠] 0, ∀ ζ : rootsOfUnity m ℂ, f (ζ • u) = f u) :
     AnalyticAt ℂ (descendPow m f) 0 := by
@@ -234,8 +246,8 @@ theorem analyticAt_descendPow [CompleteSpace E] {f : ℂ → E} (hfa : AnalyticA
   rw [image_pow_ball hr.le] at hd
   exact hd.analyticAt (Metric.ball_mem_nhds 0 (pow_pos hr m))
 
-/-- The descent of a function meromorphic at `0` and invariant under the `m`-th roots of unity
-near `0` is meromorphic at `0`. -/
+/-- The descent of a function meromorphic at $`0` and invariant under the {lean}`m`-th roots of
+unity near $`0` is meromorphic at $`0`. -/
 theorem meromorphicAt_descendPow [CompleteSpace E] {f : ℂ → E} (hfm : MeromorphicAt f 0)
     (hf : ∀ᶠ u in 𝓝[≠] 0, ∀ ζ : rootsOfUnity m ℂ, f (ζ • u) = f u) :
     MeromorphicAt (descendPow m f) 0 := by
@@ -253,16 +265,16 @@ theorem meromorphicAt_descendPow [CompleteSpace E] {f : ℂ → E} (hfm : Meromo
   rw [descendPow_smul_comp_pow (· ^ n) f] at hd
   exact ⟨n, by simpa using hd⟩
 
-/-- The order of vanishing at `0` of a function analytic at `0` and invariant under the `m`-th
-roots of unity near `0` is `m` times the order of vanishing of its descent. -/
+/-- The order of vanishing at $`0` of a function analytic at $`0` and invariant under the
+{lean}`m`-th roots of unity near $`0` is {lean}`m` times the order of vanishing of its descent. -/
 theorem analyticOrderAt_descendPow_mul [CompleteSpace E] {f : ℂ → E} (hfa : AnalyticAt ℂ f 0)
     (hf : ∀ᶠ u in 𝓝[≠] 0, ∀ ζ : rootsOfUnity m ℂ, f (ζ • u) = f u) :
     analyticOrderAt (descendPow m f) 0 * m = analyticOrderAt f 0 := by
   rw [← analyticOrderAt_comp_pow_zero (analyticAt_descendPow hfa hf) (Nat.pos_of_neZero m),
     analyticOrderAt_congr (descendPow_pow_eventuallyEq hf)]
 
-/-- The meromorphic order at `0` of a function meromorphic at `0` and invariant under the `m`-th
-roots of unity near `0` is `m` times the meromorphic order of its descent. -/
+/-- The meromorphic order at $`0` of a function meromorphic at $`0` and invariant under the
+{lean}`m`-th roots of unity near $`0` is {lean}`m` times the meromorphic order of its descent. -/
 theorem meromorphicOrderAt_descendPow_mul [CompleteSpace E] {f : ℂ → E} (hfm : MeromorphicAt f 0)
     (hf : ∀ᶠ u in 𝓝[≠] 0, ∀ ζ : rootsOfUnity m ℂ, f (ζ • u) = f u) :
     meromorphicOrderAt (descendPow m f) 0 * m = meromorphicOrderAt f 0 := by

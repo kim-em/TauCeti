@@ -13,72 +13,96 @@ public import TauCeti.Topology.OpenPartialHomeomorph.ChartOpens
 public import TauCeti.Topology.Sheaves.Cech.Cocycle.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.Opens
 import TauCeti.Geometry.Manifold.Complex.StructureSheaf.Coordinate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Square-integrable holomorphic Čech cochains on a Riemann surface
 
-Let `X` be a Riemann surface with a finite family of holomorphic charts `e i` and opens
-`W i ⊆ (e i).source`. A holomorphic Čech one-cochain of the cover `W` assigns to every ordered
-pair `(i, j)`, repetitions allowed, a holomorphic function on `W i ∩ W j`. Reading it in the
-first chart `e i` gives a holomorphic function on the plane open
-`(e i).imageOpens (W i ⊓ W j) = e i (W i ∩ W j)`. The square-integrable ones form the
-Bergman space of that plane open, and the finite product of these Bergman spaces is the Banach
-space of square-integrable one-cochains. Zero-cochains are read in the chart of their index.
+Let $`X` be a Riemann surface with a finite family of holomorphic charts $`e(i)` and opens
+$`W(i) \subseteq \operatorname{source}(e(i))`. A holomorphic Čech one-cochain of the cover $`W`
+assigns to every ordered pair $`(i, j)`, repetitions allowed, a holomorphic function on
+$`W i \cap W j`. Reading it in the first chart $`e(i)` gives a holomorphic function on the plane
+open $`\operatorname{imageOpens}(e(i), W(i) \sqcap W(j)) = e(i)(W(i) \cap W(j))`. The
+square-integrable ones form the Bergman space of that plane open, and the finite product of these
+Bergman spaces is the Banach space of square-integrable one-cochains. Zero-cochains are read in the
+chart of their index.
 
-The cochain spaces and their cocycle conditions are stated for coordinates in local frames of a
-line bundle: overlap scalars `g i j : X → ℂ` convert coordinates in the frame of `j` into the frame
-of `i` on `W i ∩ W j`, and a component indexed by `(i, j)` is read in the frame of `i`. The
-structure sheaf `𝒪` is the case `g = 1`. No regularity of `g` is needed, because all conditions
-are point evaluations.
+The cochain spaces and their cocycle conditions are stated for coordinates in local frames of a line
+bundle: overlap scalars $`g i j : X \to \mathbb{C}` convert coordinates in the frame of $`j` into
+the frame of $`i` on $`W i \cap W j`, and a component indexed by $`(i, j)` is read in the frame of
+$`i`. The structure sheaf $`\mathcal{O}` is the case $`g = 1`. No regularity of $`g` is needed,
+because all conditions are point evaluations.
 
 * A coordinate change need not preserve Lebesgue measure, and the hypotheses here do not guarantee
   that the Čech differential is a bounded map between the chart-read Bergman products. The cocycle
   condition is therefore stated as the vanishing of continuous point evaluations
-  (`WeightedBergmanSpace.evalCLM`) on triple overlaps, which needs no such bound; `cocycles₁` is
-  closed and complete.
-* For a smaller family `W' i ⊆ W i` with the same charts, componentwise Bergman restriction
-  (`BergmanSpace.restrictPi`, `BergmanSpace.restrictPi₂`) preserves cocycles and is a compact
-  operator when every `closure (W' i)` is compact and lies in `W i`
-  (`isCompactOperator_restrictCocycles₁`).
-* For three nested families `W'' ≤ W' ≤ W` with the same charts, `compatibleTriples` is the space of
-  `(ξ, ξ', η)`, with `ξ` and `ξ'` square-integrable cocycles on `W` and `W'` and `η` a
-  square-integrable zero-cochain on `W''`, such that `ξ' = ξ + δη` on `W''`. The Čech coboundary
-  converts `ηⱼ` into the frame of `i`: in chart coordinates `(δη)ᵢⱼ` is
-  `g i j x * ηⱼ (e j x) - ηᵢ (e i x)`, which is `ηⱼ - ηᵢ` for `g = 1`. It is closed, hence
-  complete (`isClosed_compatibleTriples`).
+  ({name (full := TauCeti.WeightedBergmanSpace.evalCLM)}`WeightedBergmanSpace.evalCLM`) on triple
+  overlaps, which needs no such bound;
+  {forward (full := TauCeti.RiemannSurface.ChartBergman.cocycles₁)}`cocycles₁` is closed and
+  complete.
+* For a smaller family $`W' i \subseteq W i` with the same charts, componentwise Bergman restriction
+  ({name (full := TauCeti.BergmanSpace.restrictPi)}`BergmanSpace.restrictPi`,
+  {name (full := TauCeti.BergmanSpace.restrictPi₂)}`BergmanSpace.restrictPi₂`) preserves cocycles
+  and is a compact operator when every $`\operatorname{closure}(W'(i))` is compact and lies in
+  $`W(i)`
+  ({forward (full := TauCeti.RiemannSurface.ChartBergman.isCompactOperator_restrictCocycles₁)}`isCompactOperator_restrictCocycles₁`).
+* For three nested families $`W'' \le W' \le W` with the same charts,
+  {forward (full := TauCeti.RiemannSurface.ChartBergman.compatibleTriples)}`compatibleTriples` is
+  the space of $`(\xi, \xi', \eta)`, with $`\xi` and $`\xi'` square-integrable cocycles on $`W` and
+  $`W'` and $`\eta` a square-integrable zero-cochain on $`W''`, such that $`\xi' = \xi + \delta\eta`
+  on $`W''`. The Čech coboundary converts $`\eta_j` into the frame of $`i`: in chart coordinates
+  $`(\delta\eta)_{ij}` is $`g(i, j, x) \cdot \eta_j(e(j, x)) - \eta_i(e(i, x))`, which is
+  $`\eta_j - \eta_i` for $`g = 1`. It is closed, hence complete
+  ({forward (full := TauCeti.RiemannSurface.ChartBergman.isClosed_compatibleTriples)}`isClosed_compatibleTriples`).
 
 For the structure sheaf, these spaces are realized with its native holomorphic sections.
 
-* `chartSection` sends a Bergman class read in a chart to the native section of the structure sheaf
-  with the same values; it is complex linear and injective. `toSections₀` and `toSections₁` are the
+* {forward (full := TauCeti.RiemannSurface.chartSection)}`chartSection` sends a Bergman class read
+  in a chart to the native section of the structure sheaf with the same values; it is complex linear
+  and injective. {forward (full := TauCeti.RiemannSurface.ChartBergman.toSections₀)}`toSections₀`
+  and {forward (full := TauCeti.RiemannSurface.ChartBergman.toSections₁)}`toSections₁` are the
   resulting injective realizations of cochains as families of native sections.
-* For `g = 1`, membership in `cocycles₁` is the native cocycle identity of section values
-  (`mem_cocycles₁_iff_toSections₁`), restriction is the native restriction of sections
-  (`toSections₁_restrictCochains₁`), and membership in `compatibleTriples` is the native
-  coboundary identity (`mem_compatibleTriples_iff_toSections`).
+* For $`g = 1`, membership in
+  {forward (full := TauCeti.RiemannSurface.ChartBergman.cocycles₁)}`cocycles₁` is the native cocycle
+  identity of section values
+  ({forward (full := TauCeti.RiemannSurface.ChartBergman.mem_cocycles₁_iff_toSections₁)}`mem_cocycles₁_iff_toSections₁`),
+  restriction is the native restriction of sections
+  ({forward (full := TauCeti.RiemannSurface.ChartBergman.toSections₁_restrictCochains₁)}`toSections₁_restrictCochains₁`),
+  and membership in
+  {forward (full := TauCeti.RiemannSurface.ChartBergman.compatibleTriples)}`compatibleTriples` is
+  the native coboundary identity
+  ({forward (full := TauCeti.RiemannSurface.ChartBergman.mem_compatibleTriples_iff_toSections)}`mem_compatibleTriples_iff_toSections`).
 
-For a holomorphic line bundle with any normed rank-one model, actual holomorphic frames and
-scalar model coordinates give the injective realizations `toBundleSections₀` and
-`toBundleSections₁`. Their native cocycle and coboundary identities use the actual
-`Bundle.Trivialization.scalarCoordChange` factors and native presheaf restrictions; in
-particular a realized one-cochain is a native Čech cocycle exactly when it lies in `cocycles₁`
-(`toBundleSections₁_mem_cocycles₁_iff`).
-`Bundle.Trivialization.bergmanRestriction` reads a section on a larger open as a Bergman class
-only after compact shrinking; `bundleSections₁ToBergman` shrinks both overlap indices. The
-round trips recover restrictions. No unbounded frame change is asserted to induce a Bergman
-isomorphism, and no arbitrary section is asserted to be square-integrable up to the boundary
-of its original domain.
+For a holomorphic line bundle with any normed rank-one model, actual holomorphic frames and scalar
+model coordinates give the injective realizations
+{forward (full := TauCeti.RiemannSurface.ChartBergman.toBundleSections₀)}`toBundleSections₀` and
+{forward (full := TauCeti.RiemannSurface.ChartBergman.toBundleSections₁)}`toBundleSections₁`. Their
+native cocycle and coboundary identities use the actual
+{name}`Bundle.Trivialization.scalarCoordChange` factors and native presheaf restrictions; in
+particular a realized one-cochain is a native Čech cocycle exactly when it lies in
+{forward (full := TauCeti.RiemannSurface.ChartBergman.cocycles₁)}`cocycles₁`
+({forward (full := TauCeti.RiemannSurface.ChartBergman.toBundleSections₁_mem_cocycles₁_iff)}`toBundleSections₁_mem_cocycles₁_iff`).
+{forward}`Bundle.Trivialization.bergmanRestriction` reads a section on a larger open as a Bergman
+class only after compact shrinking;
+{forward (full := TauCeti.RiemannSurface.ChartBergman.bundleSections₁ToBergman)}`bundleSections₁ToBergman`
+shrinks both overlap indices. The round trips recover restrictions. No unbounded frame change is
+asserted to induce a Bergman isomorphism, and no arbitrary section is asserted to be
+square-integrable up to the boundary of its original domain.
 
-The continuous linear `outerProjection` and `middleProjection` retain the outer and the middle
-cocycle of a compatible triple.
-Compact holomorphic realization identifies functions and cocycles with their native Bergman
-classes. `Bergman.Lifting` proves surjectivity and uniform bounded lifting of the middle projection.
-These Banach spaces and compact restrictions enter the analytic finiteness argument for `H¹`.
+The continuous linear
+{forward (full := TauCeti.RiemannSurface.ChartBergman.outerProjection)}`outerProjection` and
+{forward (full := TauCeti.RiemannSurface.ChartBergman.middleProjection)}`middleProjection` retain
+the outer and the middle cocycle of a compatible triple. Compact holomorphic realization identifies
+functions and cocycles with their native Bergman classes. The Bergman lifting module proves
+surjectivity and uniform bounded lifting of the middle projection. These Banach spaces and compact
+restrictions enter the analytic finiteness argument for $`H^1`.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, GTM 81, §14.
-* J. Wehler, *Riemann Surfaces*, lecture notes, LMU München, 2019, Chapter 7.
+* O. Forster, _Lectures on Riemann Surfaces_, GTM 81, §14.
+* J. Wehler, _Riemann Surfaces_, lecture notes, LMU München, 2019, Chapter 7.
 -/
 
 public noncomputable section
@@ -98,7 +122,7 @@ namespace ChartBergman
 variable {X : Type*} [TopologicalSpace X] {ι : Type*} {e : ι → OpenPartialHomeomorph X ℂ}
   {W W' W'' : ι → Opens X}
 
-/-- Overlaps `W i ⊓ W j` lie in the source of the first chart. -/
+/-- Overlaps {lean}`W i ⊓ W j` lie in the source of the first chart. -/
 theorem inf_subset_source (hW : ∀ i, (W i : Set X) ⊆ (e i).source) (i j : ι) :
     ((W i ⊓ W j : Opens X) : Set X) ⊆ (e i).source :=
   fun _ hx ↦ hW i hx.1
@@ -108,7 +132,7 @@ theorem subset_source_of_le (hW : ∀ i, (W i : Set X) ⊆ (e i).source) (h : �
     (i : ι) : (W' i : Set X) ⊆ (e i).source :=
   (SetLike.coe_subset_coe.2 (h i)).trans (hW i)
 
-/-- The projection of a one-cochain to its component on the overlap `W i ⊓ W j`. -/
+/-- The projection of a one-cochain to its component on the overlap {lean}`W i ⊓ W j`. -/
 def proj₁ (i j : ι) :
     ((i j : ι) → bergmanSpace ℂ ((e i).imageOpens (W i ⊓ W j))) →L[ℂ]
       bergmanSpace ℂ ((e i).imageOpens (W i ⊓ W j)) :=
@@ -122,9 +146,10 @@ theorem proj₁_apply (ξ : (i j : ι) → bergmanSpace ℂ ((e i).imageOpens (W
 
 variable (g : ι → ι → X → ℂ) (hW : ∀ i, (W i : Set X) ⊆ (e i).source)
 
-/-- The Čech coboundary `ξⱼₖ - ξᵢₖ + ξᵢⱼ` of a one-cochain at a point `x` of a triple overlap, in
-the frame of `i`: each component is evaluated in its own first chart, and the component `ξⱼₖ`,
-read in the frame of `j`, is converted by the factor `g i j x`. -/
+/-- The Čech coboundary $`\xi_{jk} - \xi_{ik} + \xi_{ij}` of a one-cochain at a point {lean}`x` of a
+triple overlap, in the frame of {lean}`i`: each component is evaluated in its own first chart, and
+the component $`\xi_{jk}`, read in the frame of {lean}`j`, is converted by the factor
+{lean}`g i j x`. -/
 private def cocycleEval (i j k : ι) {x : X} (hx : x ∈ W i ⊓ W j ⊓ W k) :
     ((i j : ι) → bergmanSpace ℂ ((e i).imageOpens (W i ⊓ W j))) →L[ℂ] ℂ :=
   g i j x • (WeightedBergmanSpace.evalCLM
@@ -134,7 +159,7 @@ private def cocycleEval (i j k : ι) {x : X} (hx : x ∈ W i ⊓ W j ⊓ W k) :
     (WeightedBergmanSpace.evalCLM (map_mem_imageOpens (hW i hx.1.1) hx.1)).comp (proj₁ i j)
 
 /-- The square-integrable holomorphic Čech one-cocycles of the chart family, for the overlap
-scalars `g`. -/
+scalars {lean}`g`. -/
 def cocycles₁ : Submodule ℂ ((i j : ι) → bergmanSpace ℂ ((e i).imageOpens (W i ⊓ W j))) :=
   ⨅ (i) (j) (k) (x) (hx : x ∈ W i ⊓ W j ⊓ W k),
     LinearMap.ker (cocycleEval g hW i j k hx : _ →ₗ[ℂ] ℂ)
@@ -235,8 +260,8 @@ variable [Finite ι]
 
 omit g in
 include hW in
-/-- If each `closure (W' i)` is compact and lies in `W i`, restriction of one-cochains is a compact
-operator. -/
+/-- If each $`\operatorname{closure}(W'(i))` is compact and lies in $`W(i)`, restriction of
+one-cochains is a compact operator. -/
 theorem isCompactOperator_restrictCochains₁ (hK : ∀ i, IsCompact (closure (W' i : Set X)))
     (hKW : ∀ i, closure (W' i : Set X) ⊆ W i) :
     IsCompactOperator (restrictCochains₁ (e := e) fun i ↦ subset_closure.trans (hKW i)) := by
@@ -251,8 +276,8 @@ theorem isCompactOperator_restrictCochains₁ (hK : ∀ i, IsCompact (closure (W
     (fun i j ↦ isCompact_closure_imageOpens (hKij i j) (hKe i j))
     fun i j ↦ closure_imageOpens_subset (hKij i j) (hKe i j) (hKWij i j)
 
-/-- If each `closure (W' i)` is compact and lies in `W i`, restriction of square-integrable
-cocycles is a compact operator. -/
+/-- If each $`\operatorname{closure}(W'(i))` is compact and lies in $`W(i)`, restriction of
+square-integrable cocycles is a compact operator. -/
 theorem isCompactOperator_restrictCocycles₁ (hK : ∀ i, IsCompact (closure (W' i : Set X)))
     (hKW : ∀ i, closure (W' i : Set X) ⊆ W i) :
     IsCompactOperator (restrictCocycles₁ g hW fun i ↦ subset_closure.trans (hKW i)) :=
@@ -266,9 +291,10 @@ end Compact
 
 variable (h' : ∀ i, W' i ≤ W i) (h'' : ∀ i, W'' i ≤ W' i)
 
-/-- The defect of `ξ' = ξ + δη` at a point of an overlap `W'' i ⊓ W'' j`, in the frame of `i`, as
-a continuous linear functional of the triple of cochains `(ξ, ξ', η)`; the component `ηⱼ`, read in
-the frame of `j`, is converted by the factor `g i j x`. -/
+/-- The defect of $`\xi' = \xi + \delta\eta` at a point of an overlap {lean}`W'' i ⊓ W'' j`, in the
+frame of {lean}`i`, as a continuous linear functional of the triple of cochains
+$`(\xi, \xi', \eta)`; the component $`\eta_j`, read in the frame of {lean}`j`, is converted by the
+factor {lean}`g i j x`. -/
 private def tripleEval (i j : ι) {x : X} (hx : x ∈ W'' i ⊓ W'' j) :
     (((i j : ι) → bergmanSpace ℂ ((e i).imageOpens (W i ⊓ W j))) ×
       ((i j : ι) → bergmanSpace ℂ ((e i).imageOpens (W' i ⊓ W' j))) ×
@@ -287,10 +313,11 @@ private def tripleEval (i j : ι) {x : X} (hx : x ∈ W'' i ⊓ W'' j) :
       ((ContinuousLinearMap.proj i).comp
         ((ContinuousLinearMap.snd ℂ _ _).comp (ContinuousLinearMap.snd ℂ _ _)))
 
-/-- The compatible triples `(ξ, ξ', η)` for overlap scalars `g`: square-integrable cocycles `ξ` on
-`W` and `ξ'` on `W'`, and a square-integrable zero-cochain `η` on `W''`, with `ξ' = ξ + δη` on
-`W''`. Here `ηⱼ` is converted into the frame of `i` by `g i j`, so `(δη)ᵢⱼ` is
-`g i j * ηⱼ - ηᵢ` in chart coordinates. -/
+/-- The compatible triples $`(\xi, \xi', \eta)` for overlap scalars {lean}`g`: square-integrable
+cocycles $`\xi` on {lean}`W` and $`\xi'` on {lean}`W'`, and a square-integrable zero-cochain $`\eta`
+on {lean}`W''`, with $`\xi' = \xi + \delta\eta` on {lean}`W''`. Here $`\eta_j` is converted into the
+frame of $`i` by $`g(i, j)`, so $`(\delta\eta)_{ij}` is $`g(i, j) \cdot \eta_j - \eta_i` in chart
+coordinates. -/
 def compatibleTriples :
     Submodule ℂ (((i j : ι) → bergmanSpace ℂ ((e i).imageOpens (W i ⊓ W j))) ×
       ((i j : ι) → bergmanSpace ℂ ((e i).imageOpens (W' i ⊓ W' j))) ×
@@ -299,9 +326,9 @@ def compatibleTriples :
     ⨅ (i) (j) (x) (hx : x ∈ W'' i ⊓ W'' j),
       LinearMap.ker (tripleEval g hW h' h'' i j hx : _ →ₗ[ℂ] ℂ)
 
-/-- A triple is compatible when `ξ` and `ξ'` are cocycles and the chart-read representatives
-satisfy `ξ'ᵢⱼ (eᵢ x) = ξᵢⱼ (eᵢ x) + gᵢⱼ x * ηⱼ (eⱼ x) - ηᵢ (eᵢ x)`, in the frame of `i`, at every
-point `x` of every overlap of `W''`. -/
+/-- A triple is compatible when $`\xi` and $`\xi'` are cocycles and the chart-read representatives
+satisfy $`\xi'_{ij}(e_i(x)) = \xi_{ij}(e_i(x)) + g_{ij}(x) \cdot \eta_j(e_j(x)) - \eta_i(e_i(x))`,
+in the frame of $`i`, at every point $`x` of every overlap of {lean}`W''`. -/
 theorem mem_compatibleTriples_iff
     {t : ((i j : ι) → bergmanSpace ℂ ((e i).imageOpens (W i ⊓ W j))) ×
       ((i j : ι) → bergmanSpace ℂ ((e i).imageOpens (W' i ⊓ W' j))) ×
@@ -451,8 +478,8 @@ end ChartBergman
 variable {X : Type} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(ℂ) 1 X]
   {e : OpenPartialHomeomorph X ℂ} {V V' : Opens X}
 
-/-- A Bergman class on the plane open read from `V ⊆ e.source`, as the native holomorphic section
-`x ↦ u (e x)` of the structure sheaf over `V`. -/
+/-- A Bergman class on the plane open read from {lean}`(V : Set X) ⊆ e.source`, as the native
+holomorphic section $`x \mapsto u(e(x))` of the structure sheaf over {lean}`V`. -/
 def chartSection (he : e ∈ IsManifold.maximalAtlas 𝓘(ℂ) 1 X) (hV : (V : Set X) ⊆ e.source) :
     bergmanSpace ℂ (e.imageOpens V) →ₗ[ℂ]
       (holomorphicStructureSheafModules 𝓘(ℂ) X).obj.obj (op V) where
@@ -505,13 +532,14 @@ namespace ChartBergman
 variable {ι : Type*} {e : ι → OpenPartialHomeomorph X ℂ} {W W' W'' : ι → Opens X}
   (he : ∀ i, e i ∈ IsManifold.maximalAtlas 𝓘(ℂ) 1 X) (hW : ∀ i, (W i : Set X) ⊆ (e i).source)
 
-/-- Square-integrable zero-cochains realized as native sections over the `W i`. -/
+/-- Square-integrable zero-cochains realized as native sections over the $`W(i)`. -/
 def toSections₀ :
     ((i : ι) → bergmanSpace ℂ ((e i).imageOpens (W i))) →ₗ[ℂ]
       ((i : ι) → (holomorphicStructureSheafModules 𝓘(ℂ) X).obj.obj (op (W i))) :=
   LinearMap.piMap fun i ↦ chartSection (he i) (hW i)
 
-/-- Square-integrable one-cochains realized as native sections over the overlaps `W i ⊓ W j`. -/
+/-- Square-integrable one-cochains realized as native sections over the overlaps $`W i \sqcap W j`.
+-/
 def toSections₁ :
     ((i j : ι) → bergmanSpace ℂ ((e i).imageOpens (W i ⊓ W j))) →ₗ[ℂ]
       ((i j : ι) → (holomorphicStructureSheafModules 𝓘(ℂ) X).obj.obj (op (W i ⊓ W j))) :=
@@ -538,7 +566,7 @@ theorem toSections₁_injective : Function.Injective (toSections₁ he hW) :=
   fun _ _ h ↦ funext fun i ↦ funext fun j ↦
     chartSection_injective (he i) (inf_subset_source hW i j) (congrFun (congrFun h i) j)
 
-/-- For the structure sheaf (`g = 1`), the cocycle condition is the native cocycle identity for
+/-- For the structure sheaf ($`g = 1`), the cocycle condition is the native cocycle identity for
 the realized sections. -/
 theorem mem_cocycles₁_iff_toSections₁
     {ξ : (i j : ι) → bergmanSpace ℂ ((e i).imageOpens (W i ⊓ W j))} :
@@ -569,9 +597,9 @@ theorem toSections₁_restrictCochains₁ (h : ∀ i, W' i ≤ W i)
   (congrArg (chartSection (he i) _) (restrictCochains₁_apply h ξ i j)).trans
     (chartSection_restrict (he i) (inf_subset_source hW i j) _ (ξ i j))
 
-/-- For the structure sheaf (`g = 1`), a triple is compatible when `ξ` and `ξ'` are cocycles and
-the native sections satisfy `ξ' = ξ + δη` over each overlap `W'' i ⊓ W'' j`, with
-`(δη)ᵢⱼ = ηⱼ - ηᵢ`. -/
+/-- For the structure sheaf ($`g = 1`), a triple is compatible when $`\xi` and $`\xi'` are cocycles
+and the native sections satisfy $`\xi' = \xi + \delta\eta` over each overlap $`W'' i \sqcap W'' j`,
+with $`(\delta\eta)_{ij} = \eta_j - \eta_i`. -/
 theorem mem_compatibleTriples_iff_toSections (h' : ∀ i, W' i ≤ W i) (h'' : ∀ i, W'' i ≤ W' i)
     {t : ((i j : ι) → bergmanSpace ℂ ((e i).imageOpens (W i ⊓ W j))) ×
       ((i j : ι) → bergmanSpace ℂ ((e i).imageOpens (W' i ⊓ W' j))) ×
@@ -938,7 +966,7 @@ theorem toBundleSections₁_restrictCochains₁ (h : ∀ i, W' i ≤ W i)
         (inf_subset_source hW i j) _ _ (ξ i j))
 
 /-- The native cocycle identity has exactly the scalar transition factors computed from the
-actual holomorphic frames. The scalar for `(i,j)` converts frame `j` into frame `i`. -/
+actual holomorphic frames. The scalar for $`(i,j)` converts frame $`j` into frame $`i`. -/
 theorem mem_cocycles₁_iff_toBundleSections₁_apply
     {ξ : (i j : ι) → bergmanSpace ℂ ((e i).imageOpens (W i ⊓ W j))} :
     ξ ∈ cocycles₁ (fun i j ↦ (τ j).scalarCoordChange (τ i) (q j) (q i)) hW ↔

@@ -11,54 +11,61 @@ import Mathlib.Topology.Maps.Proper.Basic
 import TauCeti.FieldTheory.FunctionField.Place.OfValuationSubring
 import TauCeti.Geometry.Manifold.ChartedSpace
 import TauCeti.Topology.Perfect
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebra maps of function fields come from maps of points
 
-Let `X` and `Y` be compact connected Riemann surfaces and `σ : M(Y) →ₐ[ℂ] M(X)` a homomorphism of
-`ℂ`-algebras between their fields of meromorphic functions. This file shows that `σ` comes from a
-map of points `X → Y` (`TauCeti.RiemannSurface.MeromorphicFunction.pointMap`), the unique map `φ`
-with `g (φ x) = σ g x` for every meromorphic function `g` on `Y` and every point `x` of `X`.
+Let $`X` and $`Y` be compact connected Riemann surfaces and $`\sigma` from $`M(Y)` to $`M(X)` a
+homomorphism of $`\mathbb{C}`-algebras between their fields of meromorphic functions. This file
+shows that $`\sigma` comes from a map of points $`X \to Y`
+({forward}`TauCeti.RiemannSurface.MeromorphicFunction.pointMap`), the unique map $`\varphi` with
+$`g(\varphi(x)) = \sigma(g)(x)` for every meromorphic function $`g` on $`Y` and every point $`x` of
+$`X`.
 
-The point `φ x` is found through places. The meromorphic functions on `Y` which `σ` sends to
-functions without a pole at `x` form a valuation subring of `M(Y)` containing the constants. It is
-not all of `M(Y)`: if `g` is not constant and `σ g` takes the finite value `c` at `x`, then
-`σ ((g - c)⁻¹) = (σ g - c)⁻¹` has a pole at `x`. It is therefore the valuation ring of a place of
-`M(Y)` (Stichtenoth, Theorem 1.1.13), and every place of `M(Y)` is the place at a point of `Y`
-(`TauCeti.RiemannSurface.MeromorphicFunction.place_surjective`). At that point every `g` takes
-the value of `σ g` at `x`, because a value of a meromorphic function is read off from which
-translates of it have a pole.
+The point $`\varphi x` is found through places. The meromorphic functions on $`Y` which $`\sigma`
+sends to functions without a pole at $`x` form a valuation subring of $`M(Y)` containing the
+constants. It is not all of $`M(Y)`: if $`g` is not constant and $`\sigma g` takes the finite value
+$`c` at $`x`, then $`\sigma ((g - c)^{-1}) = (\sigma g - c)^{-1}` has a pole at $`x`. It is
+therefore the valuation ring of a place of $`M(Y)` (Stichtenoth, Theorem 1.1.13), and every place of
+$`M(Y)` is the place at a point of $`Y`
+({name}`TauCeti.RiemannSurface.MeromorphicFunction.place_surjective`). At that point every $`g`
+takes the value of $`\sigma g` at $`x`, because a value of a meromorphic function is read off from
+which translates of it have a pole.
 
-Meromorphic functions separate the points of `Y`, so `φ x` is the only point with this property,
-and the graph of `φ` is the closed set of pairs `(x, y)` with `g y = σ g x` for all `g`. A map into
-a compact space with closed graph is continuous, so `φ` is continuous. When `φ` is holomorphic, `σ`
-is the pullback of meromorphic functions along it
-(`TauCeti.RiemannSurface.MeromorphicFunction.comap_pointMap`). Conversely the point map of the
-pullback along a nonconstant holomorphic map is that map, and point maps are functorial.
+Meromorphic functions separate the points of $`Y`, so $`\varphi x` is the only point with this
+property, and the graph of $`\varphi` is the closed set of pairs $`(x, y)` with $`g y = \sigma g x`
+for all $`g`. A map into a compact space with closed graph is continuous, so $`\varphi` is
+continuous. When $`\varphi` is holomorphic, $`\sigma` is the pullback of meromorphic functions along
+it ({forward}`TauCeti.RiemannSurface.MeromorphicFunction.comap_pointMap`). Conversely the point map
+of the pullback along a nonconstant holomorphic map is that map, and point maps are functorial.
 
 ## Main definitions
 
-* `TauCeti.RiemannSurface.MeromorphicFunction.pointMap`: the map of points `X → Y` induced by a
-  homomorphism of `ℂ`-algebras `M(Y) →ₐ[ℂ] M(X)`.
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.pointMap`: the map of points $`X \to Y`
+  induced by a homomorphism of $`\mathbb{C}`-algebras from $`M(Y)` to $`M(X)`.
 
 ## Main results
 
-* `TauCeti.RiemannSurface.MeromorphicFunction.apply_pointMap` and
-  `TauCeti.RiemannSurface.MeromorphicFunction.pointMap_eq_iff`: the defining property of the point
-  map, and its uniqueness.
-* `TauCeti.RiemannSurface.MeromorphicFunction.continuous_pointMap`: the point map is continuous.
-* `TauCeti.RiemannSurface.MeromorphicFunction.comap_pointMap` and
-  `TauCeti.RiemannSurface.MeromorphicFunction.pointMap_comap`: pulling back along the point map
-  recovers the algebra map, and the point map of a pullback is the map pulled back along.
-* `TauCeti.RiemannSurface.MeromorphicFunction.pointMap_id` and
-  `TauCeti.RiemannSurface.MeromorphicFunction.pointMap_comp`: functoriality.
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.apply_pointMap` and
+  {forward}`TauCeti.RiemannSurface.MeromorphicFunction.pointMap_eq_iff`: the defining property of
+  the point map, and its uniqueness.
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.continuous_pointMap`: the point map is
+  continuous.
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.comap_pointMap` and
+  {forward}`TauCeti.RiemannSurface.MeromorphicFunction.pointMap_comap`: pulling back along the point
+  map recovers the algebra map, and the point map of a pullback is the map pulled back along.
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.pointMap_id` and
+  {forward}`TauCeti.RiemannSurface.MeromorphicFunction.pointMap_comp`: functoriality.
 
 ## References
 
 * E. Girondo and G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins
   d'Enfants*, LMS Student Texts 79, CUP, 2012, Proposition 1.95 (compact Riemann surfaces and
-  function fields of one variable over `ℂ` are equivalent categories).
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+  function fields of one variable over $`\mathbb{C}` are equivalent categories).
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Theorem 1.1.13 (a proper valuation subring containing the constants is the valuation ring of a
   place).
 -/
@@ -80,24 +87,25 @@ variable {X Y Z : Type}
   (σ : MeromorphicFunction Y →ₐ[ℂ] MeromorphicFunction X)
 
 omit [CompactSpace Y] [T2Space Y] in
-/-- The meromorphic functions on `Y` in the valuation ring of the place at `x` contracted along `σ`
-are those `g` for which `σ g` has no pole at `x`. -/
+/-- The meromorphic functions on {lean}`Y` in the valuation ring of the place at {lean}`x`
+contracted along {lean}`σ` are those {lean}`g` for which {lean}`σ g` has no pole at {lean}`x`. -/
 private theorem mem_comap_integers_place_iff {x : X} {g : MeromorphicFunction Y} :
     g ∈ (place x).integers.comap σ.toRingHom ↔ σ g x ≠ ∞ :=
   mem_integers_place_iff
 
 omit [CompactSpace X] [T2Space X] [CompactSpace Y] [T2Space Y] in
-/-- If `σ g` takes the finite value `c` at `x` and `g` is not the constant `c`, then
-`σ ((g - c)⁻¹) = (σ g - c)⁻¹` has a pole at `x`. -/
+/-- If {lean}`σ g` takes the finite value {lean}`c` at {lean}`x` and {lean}`g` is not the constant
+{lean}`c`, then $`\sigma ((g - c)^{-1}) = (\sigma g - c)^{-1}` has a pole at {lean}`x`. -/
 private theorem map_inv_sub_algebraMap_apply_eq_infty {g : MeromorphicFunction Y} {x : X} {c : ℂ}
     (hc : σ g x = c) (hne : g - algebraMap ℂ _ c ≠ 0) : σ (g - algebraMap ℂ _ c)⁻¹ x = ∞ := by
   rw [map_inv₀, inv_apply_eq_infty_iff ((map_ne_zero σ).mpr hne), map_sub, AlgHom.commutes]
   exact sub_algebraMap_apply_eq_zero hc
 
-/-- If the valuation ring of the place at `y` consists of the meromorphic functions `g` on `Y` for
-which `σ g` has no pole at `x`, then every `g` takes at `y` the value of `σ g` at `x`. If `g`
-is not constantly `c`, the value `c` is recognized by the pole of `(g - c)⁻¹`, which `σ` carries to
-the pole of `(σ g - c)⁻¹`. -/
+/-- If the valuation ring of the place at {lean}`y` consists of the meromorphic functions {lean}`g`
+on {lean}`Y` for which {lean}`σ g` has no pole at {lean}`x`, then every {lean}`g` takes at {lean}`y`
+the value of {lean}`σ g` at {lean}`x`. If {lean}`g` is not constantly $`c`, the value $`c` is
+recognized by the pole of $`(g - c)^{-1}`, which {lean}`σ` carries to the pole of
+$`(\sigma g - c)^{-1}`. -/
 theorem _root_.AlgHom.apply_eq_of_integers_place_eq {x : X} {y : Y}
     (h : (place y).integers = (place x).integers.comap σ.toRingHom) (g : MeromorphicFunction Y) :
     g y = σ g x := by
@@ -117,9 +125,9 @@ theorem _root_.AlgHom.apply_eq_of_integers_place_eq {x : X} {y : Y}
     exact map_inv_sub_algebraMap_apply_eq_infty σ hc.symm hg
   simpa using add_apply_of_eq_coe hzero (congrFun (coe_algebraMap (X := Y) c) y)
 
-/-- **An algebra map of function fields sends each point to a point.** For every point `x` of
-`X` there is a point `y` of `Y` at which each meromorphic function `g` on `Y` takes the value of
-`σ g` at `x`. -/
+/-- *An algebra map of function fields sends each point to a point.* For every point {lean}`x` of
+{lean}`X` there is a point $`y` of {lean}`Y` at which each meromorphic function $`g` on {lean}`Y`
+takes the value of $`\sigma g` at {lean}`x`. -/
 theorem exists_forall_apply_eq (x : X) : ∃ y : Y, ∀ g : MeromorphicFunction Y, g y = σ g x := by
   have hk : ∀ c : ℂ, algebraMap ℂ (MeromorphicFunction Y) c ∈
       (place x).integers.comap σ.toRingHom := fun c ↦ by
@@ -143,28 +151,29 @@ theorem exists_forall_apply_eq (x : X) : ∃ y : Y, ∀ g : MeromorphicFunction 
   exact ⟨placeEquiv.symm Q,
     σ.apply_eq_of_integers_place_eq (by rw [place_placeEquiv_symm, hQ])⟩
 
-/-- **The map of points induced by an algebra map of function fields.** For a homomorphism of
-`ℂ`-algebras `σ : M(Y) →ₐ[ℂ] M(X)`, the point `pointMap σ x` of `Y` is the unique point at which
-each meromorphic function `g` on `Y` takes the value of `σ g` at `x`
-(`TauCeti.RiemannSurface.MeromorphicFunction.pointMap_eq_iff`). -/
+/-- *The map of points induced by an algebra map of function fields.* For a homomorphism of
+$`\mathbb{C}`-algebras $`\sigma` from $`M(Y)` to $`M(X)`, the point {lean}`pointMap σ x` of
+{lean}`Y` is the unique point at which each meromorphic function $`g` on {lean}`Y` takes the value
+of $`\sigma g` at {lean}`x` ({forward}`TauCeti.RiemannSurface.MeromorphicFunction.pointMap_eq_iff`).
+-/
 def pointMap (x : X) : Y :=
   (exists_forall_apply_eq σ x).choose
 
-/-- **The defining property of the point map**: `g (pointMap σ x) = σ g x`. -/
+/-- *The defining property of the point map*: {lean}`g (pointMap σ x) = σ g x`. -/
 @[simp]
 theorem apply_pointMap (g : MeromorphicFunction Y) (x : X) : g (pointMap σ x) = σ g x :=
   (exists_forall_apply_eq σ x).choose_spec g
 
 /-- The point map is characterized by its defining property, since meromorphic functions separate
-the points of `Y`. -/
+the points of {lean}`Y`. -/
 theorem pointMap_eq_iff {x : X} {y : Y} :
     pointMap σ x = y ↔ ∀ g : MeromorphicFunction Y, g y = σ g x := by
   refine ⟨fun h g ↦ h ▸ apply_pointMap σ g x, fun h ↦ by_contra fun hne ↦ ?_⟩
   obtain ⟨g, hg⟩ := exists_apply_ne_apply_of_ne hne
   exact hg ((apply_pointMap σ g x).trans (h g).symm)
 
-/-- **The point map is continuous.** Its graph is the closed set of pairs `(x, y)` with
-`g y = σ g x` for every meromorphic function `g` on `Y`, and `Y` is compact. -/
+/-- *The point map is continuous.* Its graph is the closed set of pairs $`(x, y)` with
+$`g y = \sigma g x` for every meromorphic function $`g` on {lean}`Y`, and {lean}`Y` is compact. -/
 theorem continuous_pointMap : Continuous (pointMap σ) := by
   refine continuous_of_isClosed_graph ?_
   have hgraph : (pointMap σ).graph =
@@ -175,8 +184,9 @@ theorem continuous_pointMap : Continuous (pointMap σ) := by
   exact isClosed_iInter fun g ↦
     isClosed_eq (g.continuous.comp continuous_snd) ((σ g).continuous.comp continuous_fst)
 
-/-- The point map takes two distinct values: if it were constant with value `y`, then for a
-meromorphic function `g` with a pole at `y` the function `σ g` would be the constant `∞`. -/
+/-- The point map takes two distinct values: if it were constant with value $`y`, then for a
+meromorphic function $`g` with a pole at $`y` the function $`\sigma g` would be the constant
+$`\infty`. -/
 theorem exists_pointMap_ne : ∃ x₁ x₂ : X, pointMap σ x₁ ≠ pointMap σ x₂ := by
   by_contra! h
   obtain ⟨x₀⟩ := ‹ConnectedSpace X›.toNonempty
@@ -184,7 +194,7 @@ theorem exists_pointMap_ne : ∃ x₁ x₂ : X, pointMap σ x₁ ≠ pointMap σ
   refine (σ g).coe_ne_infty (funext fun x ↦ ?_)
   rw [← apply_pointMap, h x x₀, hg]
 
-/-- **An algebra map of function fields is the pullback along its point map**, once the point map
+/-- *An algebra map of function fields is the pullback along its point map*, once the point map
 is known to be holomorphic. -/
 theorem comap_pointMap (hφ : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (pointMap σ))
     (hne : ∃ x₁ x₂, pointMap σ x₁ ≠ pointMap σ x₂) : comap (pointMap σ) hφ hne = σ :=
@@ -201,7 +211,7 @@ theorem pointMap_comap (φ : X → Y) (hφ : MDifferentiable 𝓘(ℂ) 𝓘(ℂ)
 theorem pointMap_id : pointMap (AlgHom.id ℂ (MeromorphicFunction X)) = id :=
   funext fun _ ↦ (pointMap_eq_iff _).mpr fun _ ↦ (rfl)
 
-/-- **Functoriality of the point map**: the point map of a composite of algebra maps is the
+/-- *Functoriality of the point map*: the point map of a composite of algebra maps is the
 composite of their point maps, in the opposite order. -/
 @[simp]
 theorem pointMap_comp (τ : MeromorphicFunction Z →ₐ[ℂ] MeromorphicFunction Y) :

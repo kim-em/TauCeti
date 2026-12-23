@@ -13,39 +13,45 @@ import TauCeti.Analysis.Complex.UpperHalfPlane.Topology
 import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
 import TauCeti.MeasureTheory.Measure.Decomposition.RNDeriv
 import TauCeti.MeasureTheory.Measure.Vague
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded harmonic and holomorphic functions on the upper half-plane are Poisson integrals
 
-A bounded harmonic function `u` on the upper half-plane `ℂ₊` is the Poisson integral of a bounded
-measurable function on `ℝ`: if `|u| ≤ S` on `ℂ₊`, there is a measurable `w : ℝ → ℝ` with `|w| ≤ S`
-and `u(z) = ∫ P(z, x) w(x) dx` on `ℂ₊`
-(`TauCeti.exists_eq_integral_upperHalfPlanePoissonKernel_mul_of_abs_le`). Applied to the real and
-imaginary parts, a bounded holomorphic function `F` on `ℂ₊` is the Poisson integral `P[w]` of a
-bounded measurable `w : ℝ → ℂ` (`TauCeti.exists_eq_upperHalfPlanePoissonIntegralFun_of_norm_le`).
-Thus every bounded holomorphic `F` is the Poisson integral of some bounded measurable boundary
-density; identifying this density with the nontangential limit `F*`, which would give
-`F = P[F*]`, needs Fatou's theorem and is not proved here.
+A bounded harmonic function $`u` on the upper half-plane $`\mathbb{C}_+` is the Poisson integral of
+a bounded measurable function on $`\mathbb{R}`: if $`|u| \le S` on $`\mathbb{C}_+`, there is a
+measurable $`w : \mathbb{R} \to \mathbb{R}` with $`|w| \le S` and $`u(z) = \int P(z, x)\, w(x)\, dx`
+on $`\mathbb{C}_+`
+({forward}`TauCeti.exists_eq_integral_upperHalfPlanePoissonKernel_mul_of_abs_le`). Applied to the
+real and imaginary parts, a bounded holomorphic function $`F` on $`\mathbb{C}_+` is the Poisson
+integral $`P[w]` of a bounded measurable $`w : \mathbb{R} \to \mathbb{C}`
+({forward}`TauCeti.exists_eq_upperHalfPlanePoissonIntegralFun_of_norm_le`). Thus every bounded
+holomorphic $`F` is the Poisson integral of some bounded measurable boundary density; identifying
+this density with the nontangential limit $`F^*`, which would give $`F = P[F^*]`, needs Fatou's
+theorem and is not proved here.
 
 The proof goes through the representation of nonnegative harmonic functions,
-`TauCeti.exists_eq_mul_im_add_upperHalfPlanePoissonIntegral`. The function `v = u + S` is harmonic
-and takes values in `[0, 2S]`, so `v = c Im z + P[ν]` with `c ≥ 0` and `ν` Poisson-finite.
+{name}`TauCeti.exists_eq_mul_im_add_upperHalfPlanePoissonIntegral`. The function $`v = u + S` is
+harmonic and takes values in $`[0, 2S]`, so $`v = c \operatorname{Im} z + P[\nu]` with $`c \ge 0`
+and $`\nu` Poisson-finite.
 
-* `c = 0`, since `c = lim v(iy) / y`
-  (`TauCeti.tendsto_div_of_eq_mul_im_add_upperHalfPlanePoissonIntegral`) and
-  `0 ≤ v(iy) / y ≤ 2S / y`.
-* `ν ≤ 2S · dx`: `ν` is the vague limit of the measures `v(x + iy) dx`
-  (`TauCeti.tendsto_integral_mul_of_eq_mul_im_add_upperHalfPlanePoissonIntegral`), whose densities
-  are at most `2S`, so `ν(K) ≤ 2S |V|` for every compact `K` and open `V ⊇ K`
-  (`IsCompact.measure_le_of_tendsto_integral`), hence `ν(K) ≤ 2S |K|` by outer regularity, and
-  `ν(A) ≤ 2S |A|` for every Borel `A` by inner regularity of `ν`.
-* Hence `ν = h dx` with `0 ≤ h ≤ 2S` (the Radon–Nikodym derivative of `ν`,
-  `MeasureTheory.Measure.exists_eq_withDensity_of_le_smul`), and
-  `u = P[h] - S = P[h - S]` since the Poisson kernel has integral `1`.
+* $`c = 0`, since $`c = \lim v(iy) / y`
+  ({name}`TauCeti.tendsto_div_of_eq_mul_im_add_upperHalfPlanePoissonIntegral`) and
+  $`0 \le v(iy) / y \le 2S / y`.
+* $`\nu \le 2S \cdot dx`: $`\nu` is the vague limit of the measures $`v(x + iy)\, dx`
+  ({name}`TauCeti.tendsto_integral_mul_of_eq_mul_im_add_upperHalfPlanePoissonIntegral`), whose
+  densities are at most $`2S`, so $`\nu(K) \le 2S |V|` for every compact $`K` and open
+  $`V \supseteq K` ({name}`IsCompact.measure_le_of_tendsto_integral`), hence $`\nu(K) \le 2S |K|` by
+  outer regularity, and $`\nu(A) \le 2S |A|` for every Borel $`A` by inner regularity of $`\nu`.
+* Hence $`\nu = h dx` with $`0 \le h \le 2S` (the Radon–Nikodym derivative of $`\nu`,
+  {name}`MeasureTheory.Measure.exists_eq_withDensity_of_le_smul`), and
+  $`u = P[h] - S = P[h - S]` since the Poisson kernel has integral $`1`.
 
 ## References
 
-* J. B. Garnett, *Bounded Analytic Functions*, revised 1st ed., Springer (2007), Chapter I, §3.
+* J. B. Garnett, _Bounded Analytic Functions_, revised 1st ed., Springer (2007), Chapter I, §3.
 -/
 
 public section
@@ -60,12 +66,13 @@ namespace TauCeti
 
 variable {v : ℂ → ℝ} {M c : ℝ} {ν : Measure ℝ}
 
-/-- A point `y i` of the imaginary axis with `y > 0` lies in the upper half-plane. -/
+/-- A point $`y i` of the imaginary axis with $`y > 0` lies in the upper half-plane. -/
 private theorem mul_I_mem_upperHalfPlaneSet {y : ℝ} (hy : 0 < y) :
     (y : ℂ) * I ∈ upperHalfPlaneSet := by
   simpa using hy
 
-/-- If `v = c Im + P[ν]` is bounded on `ℂ₊`, the linear coefficient `c` vanishes. -/
+/-- If $`v = c \operatorname{Im} + P[\nu]` is bounded on $`\mathbb{C}_+`, the linear coefficient
+{lean}`c` vanishes. -/
 private theorem coeff_eq_zero_of_le
     (hrep : ∀ z ∈ upperHalfPlaneSet, v z = c * z.im + upperHalfPlanePoissonIntegral ν z)
     (hv : ∀ z ∈ upperHalfPlaneSet, 0 ≤ v z ∧ v z ≤ M) : c = 0 := by
@@ -78,8 +85,8 @@ private theorem coeff_eq_zero_of_le
   · filter_upwards [eventually_gt_atTop 0] with y hy
     exact div_le_div_of_nonneg_right (hv _ (mul_I_mem_upperHalfPlaneSet hy)).2 hy.le
 
-/-- If `v = c Im + P[ν]` takes values in `[0, M]` on `ℂ₊`, then `ν(K) ≤ M |K|` for every compact
-`K`. -/
+/-- If $`v = c \operatorname{Im} + P[\nu]` takes values in $`[0, M]` on $`\mathbb{C}_+`, then
+$`\nu(K) \le M |K|` for every compact {lean}`K`. -/
 private theorem measure_le_of_isCompact (hu : HarmonicOnNhd v upperHalfPlaneSet)
     (hν : IsPoissonFinite ν)
     (hrep : ∀ z ∈ upperHalfPlaneSet, v z = c * z.im + upperHalfPlanePoissonIntegral ν z)
@@ -122,9 +129,9 @@ private theorem measure_le_of_isCompact (hu : HarmonicOnNhd v upperHalfPlaneSet)
           ≤ (ENNReal.ofReal M + 1) * (ε / (ENNReal.ofReal M + 1)) := by gcongr; simp
         _ = ε := ENNReal.mul_div_cancel (by simp) (by simp)
 
-/-- **Bounded harmonic functions are Poisson integrals.** If `u` is harmonic on the upper
-half-plane with `|u| ≤ S` there, then `u(z) = ∫ P(z, x) w(x) dx` on `ℂ₊` for a measurable
-`w : ℝ → ℝ` with `|w| ≤ S`. -/
+/-- *Bounded harmonic functions are Poisson integrals.* If {lean}`u` is harmonic on the upper
+half-plane with $`|u| \le S` there, then $`u(z) = \int P(z, x)\, w(x)\, dx` on $`\mathbb{C}_+` for a
+measurable $`w : \mathbb{R} \to \mathbb{R}` with $`|w| \le S`. -/
 theorem exists_eq_integral_upperHalfPlanePoissonKernel_mul_of_abs_le {u : ℂ → ℝ} {S : ℝ}
     (hu : HarmonicOnNhd u upperHalfPlaneSet) (hS : ∀ z ∈ upperHalfPlaneSet, |u z| ≤ S) :
     ∃ w : ℝ → ℝ, Measurable w ∧ (∀ x, |w x| ≤ S) ∧
@@ -170,9 +177,10 @@ theorem exists_eq_integral_upperHalfPlanePoissonKernel_mul_of_abs_le {u : ℂ �
     rw [integral_sub hhint (hint.mul_const S), integral_mul_const,
       integral_upperHalfPlanePoissonKernel hz', one_mul]
 
-/-- **Bounded holomorphic functions are Poisson integrals.** If `F` is holomorphic on the upper
-half-plane with `‖F‖ ≤ S` there, then `F = P[w]` on `ℂ₊` for a measurable `w : ℝ → ℂ` whose real
-and imaginary parts are bounded by `S`; in particular `w` is integrable for the Poisson measure. -/
+/-- *Bounded holomorphic functions are Poisson integrals.* If {lean}`F` is holomorphic on the upper
+half-plane with $`\|F\| \le S` there, then $`F = P[w]` on $`\mathbb{C}_+` for a measurable
+$`w : \mathbb{R} \to \mathbb{C}` whose real and imaginary parts are bounded by {lean}`S`; in
+particular $`w` is integrable for the Poisson measure. -/
 theorem exists_eq_upperHalfPlanePoissonIntegralFun_of_norm_le {F : ℂ → ℂ} {S : ℝ}
     (hF : DifferentiableOn ℂ F upperHalfPlaneSet) (hS : ∀ z ∈ upperHalfPlaneSet, ‖F z‖ ≤ S) :
     ∃ w : ℝ → ℂ, Measurable w ∧ (∀ x, |(w x).re| ≤ S ∧ |(w x).im| ≤ S) ∧

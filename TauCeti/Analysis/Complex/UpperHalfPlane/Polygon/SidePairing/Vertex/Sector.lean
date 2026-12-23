@@ -8,61 +8,65 @@ module
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex.VertexSector
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Geometry
 import Mathlib.Order.Interval.Set.Union
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local polygon pieces around a vertex cycle
 
-Following the side pairings from vertex `j` transports it to `next^[m] j` by
-`partialCycleMap j m`. Pulling the polygon at that vertex back by the inverse partial product
-therefore gives a tile meeting the original vertex. Near a finite vertex, any finite union of
-these tiles agrees with the union of their pulled-back vertex sectors. In particular, the
-sector union contains a neighbourhood exactly when the tile union does. This reduces local
-vertex coverage to the angular geometry of the incident sectors, without assuming a cycle
-angle condition or coverage.
+Following the side pairings from vertex $`j` transports it to $`\operatorname{next}^{m}(j)` by
+$`\operatorname{partialCycleMap}(j, m)`. Pulling the polygon at that vertex back by the inverse
+partial product therefore gives a tile meeting the original vertex. Near a finite vertex, any finite
+union of these tiles agrees with the union of their pulled-back vertex sectors. In particular, the
+sector union contains a neighbourhood exactly when the tile union does. This reduces local vertex
+coverage to the angular geometry of the incident sectors, without assuming a cycle angle condition
+or coverage.
 
 Consecutive sectors lie on opposite sides of their common supporting geodesic. The construction
 allows partial products extending beyond a full cycle, as needed when several circuits are
 required around an elliptic vertex.
 
 In the common coordinate at a finite vertex, consecutive pulled-back sectors share a boundary ray
-and turn clockwise by the successive interior angles. Once these angles add up to at least `2π`
-the sectors cover all of `ℍ`, so the tiles cover a neighbourhood of the vertex. This is the local
-tessellation at a finite vertex in Poincaré's polygon theorem; for a cycle it applies after `t`
-circuits whenever `t` times the angle sum is at least `2π`, in particular for an elliptic cycle
-with angle sum `2π / t`.
+and turn clockwise by the successive interior angles. Once these angles add up to at least $`2\pi`
+the sectors cover all of $`\mathbb{H}`, so the tiles cover a neighbourhood of the vertex. This is
+the local tessellation at a finite vertex in Poincaré's polygon theorem; for a cycle it applies
+after $`t` circuits whenever $`t` times the angle sum is at least $`2\pi`, in particular for an
+elliptic cycle with angle sum $`2\pi / t`.
 
-Conversely, while the angles add up to at most `2π`, the pulled-back sectors turn through at
-most a full circle, so their interiors, and hence the interiors of the tiles, are pairwise
-disjoint; in particular the partial cycle maps involved are distinct. For an elliptic cycle with
-angle sum `2π / t`, the tiles met along `t` circuits therefore cover a neighbourhood of the vertex
-without overlapping. This local no-overlap at finite vertices is needed to derive, from the cycle
-conditions alone, that the translates of the polygon have disjoint interiors.
+Conversely, while the angles add up to at most $`2\pi`, the pulled-back sectors turn through at most
+a full circle, so their interiors, and hence the interiors of the tiles, are pairwise disjoint; in
+particular the partial cycle maps involved are distinct. For an elliptic cycle with angle sum
+$`2\pi / t`, the tiles met along $`t` circuits therefore cover a neighbourhood of the vertex without
+overlapping. This local no-overlap at finite vertices is needed to derive, from the cycle conditions
+alone, that the translates of the polygon have disjoint interiors.
 
 ## Main results
 
-* `SidePairing.mem_interior_iUnion_inv_partialCycleMap_smul_carrier_iff`: the tiles cover a
-  neighbourhood of a finite vertex exactly when their pulled-back sectors do.
-* `SidePairing.orientedAngle_rayToward_inv_partialCycleMap_smul_vertex`: in the common
-  coordinate at a finite vertex, the incoming ray of the `m`-th tile has turned clockwise
-  through the first `m` angles.
-* `SidePairing.arg_smulDeriv_cycleMap`: the rotation angle of a finite vertex cycle is its
-  angle sum modulo `2π`.
-* `SidePairing.iUnion_inv_partialCycleMap_smul_vertexSector_eq_univ`: sectors with total angle at
-  least `2π` cover `ℍ`.
-* `SidePairing.mem_interior_iUnion_inv_partialCycleMap_smul_carrier_of_le_mul_cycleAngleSum`:
-  `t` circuits of a finite vertex cycle with total angle at least `2π` cover a neighbourhood of
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.mem_interior_iUnion_inv_partialCycleMap_smul_carrier_iff)}`SidePairing.mem_interior_iUnion_inv_partialCycleMap_smul_carrier_iff`:
+  the tiles cover a neighbourhood of a finite vertex exactly when their pulled-back sectors do.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.orientedAngle_rayToward_inv_partialCycleMap_smul_vertex)}`SidePairing.orientedAngle_rayToward_inv_partialCycleMap_smul_vertex`:
+  in the common coordinate at a finite vertex, the incoming ray of the $`m`-th tile has turned
+  clockwise through the first $`m` angles.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.arg_smulDeriv_cycleMap)}`SidePairing.arg_smulDeriv_cycleMap`:
+  the rotation angle of a finite vertex cycle is its angle sum modulo $`2\pi`.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.iUnion_inv_partialCycleMap_smul_vertexSector_eq_univ)}`SidePairing.iUnion_inv_partialCycleMap_smul_vertexSector_eq_univ`:
+  sectors with total angle at least $`2\pi` cover $`\mathbb{H}`.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.mem_interior_iUnion_inv_partialCycleMap_smul_carrier_of_le_mul_cycleAngleSum)}`SidePairing.mem_interior_iUnion_inv_partialCycleMap_smul_carrier_of_le_mul_cycleAngleSum`:
+  $`t` circuits of a finite vertex cycle with total angle at least $`2\pi` cover a neighbourhood of
   the vertex.
-* `SidePairing.pairwiseDisjoint_inv_partialCycleMap_smul_interior_vertexSector`,
-  `SidePairing.pairwiseDisjoint_inv_partialCycleMap_smul_interior_carrier`: pulled-back sectors and
-  tiles with total angle at most `2π` have pairwise disjoint interiors.
-* `SidePairing.injOn_partialCycleMap`: the corresponding partial cycle maps are distinct.
-* `SidePairing.pairwiseDisjoint_inv_partialCycleMap_smul_interior_carrier_of_mul_cycleAngleSum_le`:
-  `t` circuits of a finite vertex cycle with total angle at most `2π` give tiles with pairwise
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.pairwiseDisjoint_inv_partialCycleMap_smul_interior_vertexSector)}`SidePairing.pairwiseDisjoint_inv_partialCycleMap_smul_interior_vertexSector`,
+  {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.pairwiseDisjoint_inv_partialCycleMap_smul_interior_carrier)}`SidePairing.pairwiseDisjoint_inv_partialCycleMap_smul_interior_carrier`:
+  pulled-back sectors and tiles with total angle at most $`2\pi` have pairwise disjoint interiors.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.injOn_partialCycleMap)}`SidePairing.injOn_partialCycleMap`:
+  the corresponding partial cycle maps are distinct.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.pairwiseDisjoint_inv_partialCycleMap_smul_interior_carrier_of_mul_cycleAngleSum_le)}`SidePairing.pairwiseDisjoint_inv_partialCycleMap_smul_interior_carrier_of_mul_cycleAngleSum_le`:
+  $`t` circuits of a finite vertex cycle with total angle at most $`2\pi` give tiles with pairwise
   disjoint interiors.
 
 ## References
 
-Beardon, *The Geometry of Discrete Groups*, Chapter 9. Walkden, *Hyperbolic geometry*,
+Beardon, _The Geometry of Discrete Groups_, Chapter 9. Walkden, _Hyperbolic geometry_,
 §§17 and 19–20 (vertex cycles and the local tessellation in Poincaré's polygon theorem).
 -/
 
@@ -107,7 +111,8 @@ theorem disjoint_inv_partialCycleMap_smul_vertexSector_succ_interior (j : Fin n)
     Set.disjoint_smul_set]
   exact σ.disjoint_inv_map_smul_vertexSector_next_interior_vertexSector (σ.next^[m] j)
 
-/-- The tile at step `m` of a cycle through a finite vertex `z` has `z` as its vertex. -/
+/-- The tile at step {lean}`m` of a cycle through a finite vertex {lean}`z` has {lean}`z` as its
+vertex. -/
 theorem inv_partialCycleMap_smul_vertex {j : Fin n} {z : ℍ} (hz : P.vertex j = .inl z)
     (m : ℕ) : ((σ.partialCycleMap j m)⁻¹ • P).vertex (σ.next^[m] j) = .inl z := by
   rw [vertex_smul, ← σ.partialCycleMap_smul_vertex j m, inv_smul_smul, hz]
@@ -142,8 +147,9 @@ theorem mem_interior_iUnion_inv_partialCycleMap_smul_carrier_iff {j : Fin n} {z 
 
 /-! ### Coverage of a neighbourhood of a finite vertex -/
 
-/-- In the common coordinate at a finite vertex, the incoming ray of the `m`-th tile is reached
-from the incoming ray of the first tile by turning clockwise through the first `m` angles. -/
+/-- In the common coordinate at a finite vertex, the incoming ray of the {lean}`m`-th tile is
+reached from the incoming ray of the first tile by turning clockwise through the first {lean}`m`
+angles. -/
 theorem orientedAngle_rayToward_inv_partialCycleMap_smul_vertex {j : Fin n} {z : ℍ}
     (hz : P.vertex j = .inl z) (m : ℕ) :
     orientedAngle z (geodesicLine (rayToward z (P.vertex (j - 1))) 1)
@@ -166,8 +172,9 @@ theorem orientedAngle_rayToward_inv_partialCycleMap_smul_vertex {j : Fin n} {z :
       orientedAngle_rev, h, Finset.sum_range_succ]
     simp only [neg_add, Real.Angle.coe_add, Real.Angle.coe_neg]
 
-/-- In the common coordinate at a finite vertex, the outgoing ray of the `m`-th tile is reached
-from the incoming ray of the first tile by turning clockwise through the first `m + 1` angles. -/
+/-- In the common coordinate at a finite vertex, the outgoing ray of the {lean}`m`-th tile is
+reached from the incoming ray of the first tile by turning clockwise through the first $`m + 1`
+angles. -/
 private theorem orientedAngle_rayToward_inv_partialCycleMap_smul_vertex_add_one {j : Fin n}
     {z : ℍ} (hz : P.vertex j = .inl z) (m : ℕ) :
     orientedAngle z (geodesicLine (rayToward z (P.vertex (j - 1))) 1)
@@ -180,9 +187,9 @@ private theorem orientedAngle_rayToward_inv_partialCycleMap_smul_vertex_add_one 
       by simpa only [vertex_smul] using σ.inv_partialCycleMap_succ_smul_vertex_sub_one j m)]
   exact σ.orientedAngle_rayToward_inv_partialCycleMap_smul_vertex hz (m + 1)
 
-/-- In the common coordinate at a finite vertex, the angle of `w` measured from the outgoing ray of
-the `m`-th tile is its angle measured from the incoming ray of the first tile, plus the first
-`m + 1` angles. -/
+/-- In the common coordinate at a finite vertex, the angle of {lean}`w` measured from the outgoing
+ray of the {lean}`m`-th tile is its angle measured from the incoming ray of the first tile, plus the
+first $`m + 1` angles. -/
 theorem orientedAngle_rayToward_inv_partialCycleMap_smul_vertex_add_one_left {j : Fin n}
     {z : ℍ} (hz : P.vertex j = .inl z) (m : ℕ) (w : ℍ) :
     orientedAngle z (geodesicLine (rayToward z
@@ -194,7 +201,7 @@ theorem orientedAngle_rayToward_inv_partialCycleMap_smul_vertex_add_one_left {j 
     neg_neg, add_comm]
 
 /-- The cycle transformation at a finite vertex rotates its tangent space counterclockwise
-through the cycle angle sum, modulo `2π`. This does not require discreteness or no-overlap. -/
+through the cycle angle sum, modulo $`2\pi`. This does not require discreteness or no-overlap. -/
 theorem arg_smulDeriv_cycleMap {j : Fin n} {z : ℍ} (hz : P.vertex j = .inl z) :
     ((Matrix.ProjectiveSpecialLinearGroup.smulDeriv (σ.cycleMap j) z).arg : Real.Angle) =
       (σ.cycleAngleSum j : Real.Angle) := by
@@ -222,10 +229,11 @@ theorem arg_smulDeriv_cycleMap {j : Fin n} {z : ℍ} (hz : P.vertex j = .inl z) 
     ← σ.cycleAngleSum_eq_sum_range, Real.Angle.coe_neg] at hangle
   exact neg_injective hangle
 
-/-- **The vertex sectors along a cycle cover the plane once their angles reach `2π`.** Pull back
-the sectors of the vertices `next^[m] j`, `m < r`, to the finite vertex `z = vertex j` by the
-inverse partial cycle maps. If their interior angles sum to at least `2π`, these sectors turn
-around `z` through a full circle, so their union is all of `ℍ`. -/
+/-- *The vertex sectors along a cycle cover the plane once their angles reach $`2\pi`.* Pull back
+the sectors of the vertices $`\operatorname{next}^{m}(j)`, $`m < r`, to the finite vertex
+$`z = \operatorname{vertex}(j)` by the inverse partial cycle maps. If their interior angles sum to
+at least $`2\pi`, these sectors turn around {lean}`z` through a full circle, so their union is all
+of $`\mathbb{H}`. -/
 theorem iUnion_inv_partialCycleMap_smul_vertexSector_eq_univ {j : Fin n} {z : ℍ}
     (hz : P.vertex j = .inl z) {r : ℕ}
     (hr : 2 * π ≤ ∑ m ∈ Finset.range r, P.interiorAngle (σ.next^[m] j)) :
@@ -272,9 +280,10 @@ theorem iUnion_inv_partialCycleMap_smul_vertexSector_eq_univ {j : Fin n} {z : �
       (σ.inv_partialCycleMap_smul_vertex hz m) hw, interiorAngle_smul, hangle]
   exact ⟨by linarith, by linarith⟩
 
-/-- **Local coverage at a finite vertex.** If the interior angles at the first `r` vertices of
-the cycle through a finite vertex `z = vertex j` sum to at least `2π`, then the pulled-back tiles
-`(partialCycleMap j m)⁻¹ • P`, `m < r`, cover a neighbourhood of `z`. -/
+/-- *Local coverage at a finite vertex.* If the interior angles at the first {lean}`r` vertices of
+the cycle through a finite vertex $`z = \operatorname{vertex}(j)` sum to at least $`2\pi`, then the
+pulled-back tiles $`\operatorname{partialCycleMap}(j, m)^{-1} \cdot P`, $`m < r`, cover a
+neighbourhood of {lean}`z`. -/
 theorem mem_interior_iUnion_inv_partialCycleMap_smul_carrier {j : Fin n} {z : ℍ}
     (hz : P.vertex j = .inl z) {r : ℕ}
     (hr : 2 * π ≤ ∑ m ∈ Finset.range r, P.interiorAngle (σ.next^[m] j)) :
@@ -283,10 +292,10 @@ theorem mem_interior_iUnion_inv_partialCycleMap_smul_carrier {j : Fin n} {z : �
     σ.iUnion_inv_partialCycleMap_smul_vertexSector_eq_univ hz hr, interior_univ]
   exact Set.mem_univ z
 
-/-- **Local coverage at a finite vertex cycle.** If `t` circuits of the cycle through a finite
-vertex `z = vertex j` have total angle at least `2π`, then the tiles met along those circuits
-cover a neighbourhood of `z`. This is the case of an elliptic cycle whose angle sum is `2π / t`
-in Poincaré's polygon theorem. -/
+/-- *Local coverage at a finite vertex cycle.* If {lean}`t` circuits of the cycle through a finite
+vertex $`z = \operatorname{vertex}(j)` have total angle at least $`2\pi`, then the tiles met along
+those circuits cover a neighbourhood of {lean}`z`. This is the case of an elliptic cycle whose angle
+sum is $`2\pi / t` in Poincaré's polygon theorem. -/
 theorem mem_interior_iUnion_inv_partialCycleMap_smul_carrier_of_le_mul_cycleAngleSum
     {j : Fin n} {z : ℍ} (hz : P.vertex j = .inl z) {t : ℕ} (ht : 2 * π ≤ t * σ.cycleAngleSum j) :
     z ∈ interior (⋃ m ∈ Finset.range (t * σ.cycleLength j),
@@ -296,10 +305,10 @@ theorem mem_interior_iUnion_inv_partialCycleMap_smul_carrier_of_le_mul_cycleAngl
 
 /-! ### Disjointness of the tiles around a finite vertex -/
 
-/-- **The interior of a pulled-back sector in the common coordinate.** At a finite vertex `z`, a
-point `w ≠ z` is interior to the `m`-th pulled-back sector exactly when it lies clockwise of the
-incoming ray of the first tile by an angle strictly between the sums of the first `m` and the
-first `m + 1` interior angles. -/
+/-- *The interior of a pulled-back sector in the common coordinate.* At a finite vertex {lean}`z`, a
+point $`w \ne z` is interior to the {lean}`m`-th pulled-back sector exactly when it lies clockwise
+of the incoming ray of the first tile by an angle strictly between the sums of the first {lean}`m`
+and the first $`m + 1` interior angles. -/
 theorem mem_inv_partialCycleMap_smul_interior_vertexSector_iff {j : Fin n} {z w : ℍ}
     (hz : P.vertex j = .inl z) (hw : z ≠ w) (m : ℕ) :
     w ∈ (σ.partialCycleMap j m)⁻¹ • interior (P.vertexSector (σ.next^[m] j)) ↔
@@ -329,7 +338,7 @@ theorem mem_inv_partialCycleMap_smul_interior_vertexSector_iff {j : Fin n} {z w 
     exact ⟨by linarith [hx.2], by linarith [hx.1]⟩
 
 /-- Two pulled-back sectors at a finite vertex whose interior angles, up to the later one, sum to
-at most `2π` have disjoint interiors. -/
+at most $`2\pi` have disjoint interiors. -/
 private theorem disjoint_inv_partialCycleMap_smul_interior_vertexSector_of_lt {j : Fin n}
     {z : ℍ} (hz : P.vertex j = .inl z) {m m' : ℕ} (hmm' : m < m')
     (hm' : ∑ l ∈ Finset.range (m' + 1), P.interiorAngle (σ.next^[l] j) ≤ 2 * π) :
@@ -358,10 +367,11 @@ private theorem disjoint_inv_partialCycleMap_smul_interior_vertexSector_of_lt {j
   have : k < (1 : ℤ) := by exact_mod_cast hk₁
   omega
 
-/-- **The vertex sectors along a cycle do not overlap while their angles stay within `2π`.**
-Pull back the sectors of the vertices `next^[m] j`, `m < r`, to the finite vertex `z = vertex j`
-by the inverse partial cycle maps. If their interior angles sum to at most `2π`, these sectors
-turn around `z` through at most a full circle, so their interiors are pairwise disjoint. -/
+/-- *The vertex sectors along a cycle do not overlap while their angles stay within $`2\pi`.* Pull
+back the sectors of the vertices $`\operatorname{next}^{m}(j)`, $`m < r`, to the finite vertex
+$`z = \operatorname{vertex}(j)` by the inverse partial cycle maps. If their interior angles sum to
+at most $`2\pi`, these sectors turn around {lean}`z` through at most a full circle, so their
+interiors are pairwise disjoint. -/
 theorem pairwiseDisjoint_inv_partialCycleMap_smul_interior_vertexSector {j : Fin n} {z : ℍ}
     (hz : P.vertex j = .inl z) {r : ℕ}
     (hr : ∑ m ∈ Finset.range r, P.interiorAngle (σ.next^[m] j) ≤ 2 * π) :
@@ -378,9 +388,10 @@ theorem pairwiseDisjoint_inv_partialCycleMap_smul_interior_vertexSector {j : Fin
   · exact σ.disjoint_inv_partialCycleMap_smul_interior_vertexSector_of_lt hz h (hle hm')
   · exact (σ.disjoint_inv_partialCycleMap_smul_interior_vertexSector_of_lt hz h (hle hm)).symm
 
-/-- **Local no-overlap at a finite vertex.** If the interior angles at the first `r` vertices of
-the cycle through a finite vertex `z = vertex j` sum to at most `2π`, then the pulled-back tiles
-`(partialCycleMap j m)⁻¹ • P`, `m < r`, have pairwise disjoint interiors. -/
+/-- *Local no-overlap at a finite vertex.* If the interior angles at the first {lean}`r` vertices of
+the cycle through a finite vertex $`z = \operatorname{vertex}(j)` sum to at most $`2\pi`, then the
+pulled-back tiles $`\operatorname{partialCycleMap}(j, m)^{-1} \cdot P`, $`m < r`, have pairwise
+disjoint interiors. -/
 theorem pairwiseDisjoint_inv_partialCycleMap_smul_interior_carrier {j : Fin n} {z : ℍ}
     (hz : P.vertex j = .inl z) {r : ℕ}
     (hr : ∑ m ∈ Finset.range r, P.interiorAngle (σ.next^[m] j) ≤ 2 * π) :
@@ -389,9 +400,9 @@ theorem pairwiseDisjoint_inv_partialCycleMap_smul_interior_carrier {j : Fin n} {
   (σ.pairwiseDisjoint_inv_partialCycleMap_smul_interior_vertexSector hz hr).mono fun _ ↦
     Set.smul_set_mono (interior_mono (P.carrier_subset_vertexSector _))
 
-/-- The tiles around a finite vertex are distinct while their angles stay within `2π`: the
-partial cycle maps `partialCycleMap j m`, `m < r`, are pairwise distinct when the interior angles
-at the first `r` vertices of the cycle sum to at most `2π`. -/
+/-- The tiles around a finite vertex are distinct while their angles stay within $`2\pi`: the
+partial cycle maps $`\operatorname{partialCycleMap}(j, m)`, $`m < r`, are pairwise distinct when the
+interior angles at the first {lean}`r` vertices of the cycle sum to at most $`2\pi`. -/
 theorem injOn_partialCycleMap {j : Fin n} {z : ℍ} (hz : P.vertex j = .inl z) {r : ℕ}
     (hr : ∑ m ∈ Finset.range r, P.interiorAngle (σ.next^[m] j) ≤ 2 * π) :
     Set.InjOn (σ.partialCycleMap j) (Finset.range r : Set ℕ) := by
@@ -404,11 +415,11 @@ theorem injOn_partialCycleMap {j : Fin n} {z : ℍ} (hz : P.vertex j = .inl z) {
   rw [h] at hdisj
   exact Set.disjoint_left.1 hdisj (Set.smul_mem_smul_set hw) (Set.smul_mem_smul_set hw)
 
-/-- **Local no-overlap at a finite vertex cycle.** If `t` circuits of the cycle through a finite
-vertex `z = vertex j` have total angle at most `2π`, then the tiles met along those circuits have
-pairwise disjoint interiors. For an elliptic cycle whose angle sum is `2π / t`, these tiles also
-cover a neighbourhood of `z`, by
-`mem_interior_iUnion_inv_partialCycleMap_smul_carrier_of_le_mul_cycleAngleSum`. -/
+/-- *Local no-overlap at a finite vertex cycle.* If {lean}`t` circuits of the cycle through a finite
+vertex $`z = \operatorname{vertex}(j)` have total angle at most $`2\pi`, then the tiles met along
+those circuits have pairwise disjoint interiors. For an elliptic cycle whose angle sum is
+$`2\pi / t`, these tiles also cover a neighbourhood of {lean}`z`, by
+{name}`mem_interior_iUnion_inv_partialCycleMap_smul_carrier_of_le_mul_cycleAngleSum`. -/
 theorem pairwiseDisjoint_inv_partialCycleMap_smul_interior_carrier_of_mul_cycleAngleSum_le
     {j : Fin n} {z : ℍ} (hz : P.vertex j = .inl z) {t : ℕ}
     (ht : t * σ.cycleAngleSum j ≤ 2 * π) :

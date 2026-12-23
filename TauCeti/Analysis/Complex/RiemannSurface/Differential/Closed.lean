@@ -8,12 +8,14 @@ module
 public import TauCeti.Analysis.Complex.RiemannSurface.Differential.RealForm
 import Mathlib.Analysis.Complex.Conformal
 
+set_option doc.verso true
+
 /-!
 # Closed complex-linear one-forms on Riemann surfaces
 
-A `C¹` complex-linear one-form on a Riemann surface is holomorphic if its exterior derivative
-vanishes. In a chart, the exterior derivative of `f dz` on the pair `(1, i)` is
-`i df(1) - df(i)`, so closedness gives the Cauchy–Riemann equation for the coefficient.
+A $`C^1` complex-linear one-form on a Riemann surface is holomorphic if its exterior derivative
+vanishes. In a chart, the exterior derivative of $`f\, dz` on the pair $`(1, i)` is
+$`i\, df(1) - df(i)`, so closedness gives the Cauchy–Riemann equation for the coefficient.
 -/
 
 public section
@@ -27,7 +29,7 @@ namespace TauCeti.RiemannSurface.OneForm
 variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(ℂ) 2 X]
   {ω : OneForm X}
 
-/-- A complex-linear one-form with a `C¹` real form is holomorphic if its exterior derivative
+/-- A complex-linear one-form with a $`C^1` real form is holomorphic if its exterior derivative
 vanishes. -/
 theorem holomorphicAt_of_mextDeriv_toRoughForm_eq_zero
     (hω : IsSmoothForm 𝓘(ℝ, ℂ) 1 ω.toRoughForm) (hclosed : mextDeriv ω.toRoughForm = 0)

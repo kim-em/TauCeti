@@ -16,46 +16,53 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Integration.BoundarylessStokes
 import TauCeti.Geometry.Manifold.DifferentialForm.MapCoeff
 import TauCeti.Topology.OpenPartialHomeomorph.Composition
 import TauCeti.Topology.OpenPartialHomeomorph.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The residue theorem on a compact Riemann surface
 
-Let `X` be a compact Riemann surface and `ω` a `1`-form meromorphic at every point of `X`. Then
-the residues of `ω` add up to zero (`TauCeti.RiemannSurface.OneForm.sum_residue_eq_zero`):
+Let $`X` be a compact Riemann surface and $`\omega` a $`1`-form meromorphic at every point of $`X`.
+Then the residues of $`\omega` add up to zero
+({forward}`TauCeti.RiemannSurface.OneForm.sum_residue_eq_zero`):
 
-`∑_{x ∈ supp (div ω)} Res_x ω = 0`.
+$`\sum_{x \in \operatorname{supp}(\operatorname{div} \omega)} \operatorname{Res}_x \omega = 0`.
 
 Equivalently, the sum of the residues over any finite set containing the points of nonzero residue
-vanishes (`TauCeti.RiemannSurface.OneForm.sum_residue_eq_zero_of_support_subset`), and so does the
-`finsum` of the residues (`TauCeti.RiemannSurface.OneForm.finsum_residue_eq_zero`). More generally,
-for a `1`-form holomorphic outside a finite set `s`, whose points may be essential singularities,
-the residues over `s` add up to zero
-(`TauCeti.RiemannSurface.OneForm.sum_residue_eq_zero_of_forall_notMem`).
+vanishes ({forward}`TauCeti.RiemannSurface.OneForm.sum_residue_eq_zero_of_support_subset`), and so
+does the {name}`finsum` of the residues
+({forward}`TauCeti.RiemannSurface.OneForm.finsum_residue_eq_zero`). More generally, for a $`1`-form
+holomorphic outside a finite set $`s`, whose points may be essential singularities, the residues
+over $`s` add up to zero
+({forward}`TauCeti.RiemannSurface.OneForm.sum_residue_eq_zero_of_forall_notMem`).
 
-The proof is Forster's (Theorem 10.21), by Stokes' theorem. The points where `ω` is not holomorphic
-form a finite set (`TauCeti.RiemannSurface.OneForm.finite_setOf_not_holomorphicAt`). Around each
-such point `p` choose a closed coordinate disc, the discs pairwise disjoint, and a smooth cutoff
-`χ_p`, equal to `1` near `p` and supported in the disc. With `ψ = 1 - Σ_p χ_p`, the real form of
-`ψ ω` is smooth (`TauCeti.RiemannSurface.OneForm.isSmoothForm_smul_toRoughForm`), so the integral
-over `X` of its exterior derivative vanishes, for the real and imaginary parts alike
-(`TauCeti.integralTopForm_mextDeriv_eq_zero`). This exterior derivative is supported in the discs,
-and in the disc about `p` it is `d((1 - χ_p) f dz)` with `ω = f dz`. Its integral there is a planar
-integral (`TauCeti.integralTopForm_reindex_complexManifoldOrientation_eq_integral`), equal to
-`2πi · Res_p ω`
-(`TauCeti.RiemannSurface.OneForm.integral_extDeriv_one_sub_mul_coeff_smul_dzForm_eq_residue`).
+The proof is Forster's (Theorem 10.21), by Stokes' theorem. The points where $`\omega` is not
+holomorphic form a finite set
+({name}`TauCeti.RiemannSurface.OneForm.finite_setOf_not_holomorphicAt`). Around each such point $`p`
+choose a closed coordinate disc, the discs pairwise disjoint, and a smooth cutoff $`\chi_p`, equal
+to $`1` near $`p` and supported in the disc. With $`\psi = 1 - \Sigma_p \chi_p`, the real form of
+$`\psi \omega` is smooth ({name}`TauCeti.RiemannSurface.OneForm.isSmoothForm_smul_toRoughForm`), so
+the integral over $`X` of its exterior derivative vanishes, for the real and imaginary parts alike
+({name}`TauCeti.integralTopForm_mextDeriv_eq_zero`). This exterior derivative is supported in the
+discs, and in the disc about $`p` it is $`d((1 - \chi_p) f dz)` with $`\omega = f dz`. Its integral
+there is a planar integral
+({name}`TauCeti.integralTopForm_reindex_complexManifoldOrientation_eq_integral`), equal to
+$`2\pi i \cdot \operatorname{Res}_p \omega`
+({name}`TauCeti.RiemannSurface.OneForm.integral_extDeriv_one_sub_mul_coeff_smul_dzForm_eq_residue`).
 
-The Hausdorff hypothesis cannot be dropped: on the Riemann sphere with the point `∞` doubled, which
-is compact but not Hausdorff, the `1`-form `dz / z` has residue `1` at `0` and `-1` at each copy
-of `∞`.
+The Hausdorff hypothesis cannot be dropped: on the Riemann sphere with the point $`\infty` doubled,
+which is compact but not Hausdorff, the $`1`-form $`dz / z` has residue $`1` at $`0` and $`-1` at
+each copy of $`\infty`.
 
-As a consequence, the residue pairing of the principal parts of a meromorphic function with a
-global section of `Ω_{-D}` vanishes
-(`TauCeti.RiemannSurface.PrincipalParts.residuePairing_principalParts_eq_zero`, in
-`TauCeti/Analysis/Complex/RiemannSurface/Differential/Residue/Pairing.lean`).
+As a consequence, the residue pairing of the principal parts of a meromorphic function with a global
+section of $`\Omega_{-D}` vanishes
+({name (scope := "TauCeti.Analysis.Complex.RiemannSurface.Differential.Residue.Pairing")}`TauCeti.RiemannSurface.PrincipalParts.residuePairing_principalParts_eq_zero`,
+in {module -checked}`TauCeti.Analysis.Complex.RiemannSurface.Differential.Residue.Pairing`).
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
   Theorem 10.21 (the residue theorem).
 -/
 
@@ -75,8 +82,8 @@ section Pole
 
 variable {p : X} {R : ℝ}
 
-/-- On a coordinate disc about `p` over which `ω` is holomorphic away from `p`, the coefficient of
-`ω` is analytic away from the centre. -/
+/-- On a coordinate disc about {lean}`p` over which {lean}`ω` is holomorphic away from {lean}`p`,
+the coefficient of {lean}`ω` is analytic away from the centre. -/
 theorem analyticAt_coeff_chartAt
     (hsub : closedBall (chartAt ℂ p p) R ⊆ (chartAt ℂ p).target)
     (hhol : ∀ y ∈ (chartAt ℂ p).source, chartAt ℂ p y ∈ closedBall (chartAt ℂ p p) R → y ≠ p →
@@ -89,8 +96,8 @@ theorem analyticAt_coeff_chartAt
       fun h ↦ hzc ?_)
   rw [← (chartAt ℂ p).right_inv hzt, h]
 
-/-- Outside the support of the cutoff `χ`, the form `(1 - χ) f dz` is closed on the disc, where
-`ω = f dz` is holomorphic away from `p`. -/
+/-- Outside the support of the cutoff {lean}`χ`, the form $`(1 - \chi) f dz` is closed on the disc,
+where $`\omega = f dz` is holomorphic away from {lean}`p`. -/
 theorem extDeriv_one_sub_mul_coeff_eq_zero {χ : ContDiffBump (chartAt ℂ p p)}
     (hsub : closedBall (chartAt ℂ p p) R ⊆ (chartAt ℂ p).target)
     (hhol : ∀ y ∈ (chartAt ℂ p).source, chartAt ℂ p y ∈ closedBall (chartAt ℂ p p) R → y ≠ p →
@@ -110,7 +117,7 @@ theorem extDeriv_one_sub_mul_coeff_eq_zero {χ : ContDiffBump (chartAt ℂ p p)}
   rw [hev.extDeriv_eq]
   exact (analyticAt_coeff_chartAt hsub hhol hz hzc).differentiableAt.extDeriv_smul_dzForm
 
-/-- The coefficient of `d((1 - χ) f dz)` on the basis `1, i` is integrable on the disc. -/
+/-- The coefficient of $`d((1 - \chi) f dz)` on the basis $`1, i` is integrable on the disc. -/
 theorem integrableOn_extDeriv_one_sub_mul_coeff {χ : ContDiffBump (chartAt ℂ p p)}
     (hsub : closedBall (chartAt ℂ p p) R ⊆ (chartAt ℂ p).target)
     (hhol : ∀ y ∈ (chartAt ℂ p).source, chartAt ℂ p y ∈ closedBall (chartAt ℂ p p) R → y ≠ p →
@@ -124,8 +131,8 @@ theorem integrableOn_extDeriv_one_sub_mul_coeff {χ : ContDiffBump (chartAt ℂ 
   · exact .inr (hzc ▸ χ.eventuallyEq_one)
   · exact .inl ((analyticAt_coeff_chartAt hsub hhol hz hzc).contDiffAt.restrict_scalars ℝ)
 
-/-- In the chart at `p`, the coefficient of `θ · L(d(ψ ω))` is `L (d((1 - χ) f dz))` on the disc
-and `0` outside it. -/
+/-- In the chart at {lean}`p`, the coefficient of $`\theta \cdot L(d(\psi \omega))` is
+$`L (d((1 - \chi) f dz))` on the disc and $`0` outside it. -/
 theorem indicator_inChartAt_smul_mapCoeff_mextDeriv (L : ℂ →L[ℝ] ℝ)
     {χ θ : ContDiffBump (chartAt ℂ p p)}
     (hsub : closedBall (chartAt ℂ p p) R ⊆ (chartAt ℂ p).target)
@@ -170,9 +177,10 @@ theorem indicator_inChartAt_smul_mapCoeff_mextDeriv (L : ℂ →L[ℝ] ℝ)
       simp
     · rw [indicator_of_notMem hzc]
 
-/-- Let `θ` be a bump supported in the coordinate disc of radius `R` about `p`, over which `ω` is
-holomorphic away from `p` and `ψ = 1 - χ`. Off the closed disc of radius `χ.rOut`, the integrand
-`θ · L(d(ψ ω))`, with `θ` read in the chart at `p`, vanishes. -/
+/-- Let {lean}`θ` be a bump supported in the coordinate disc of radius {lean}`R` about {lean}`p`,
+over which {lean}`ω` is holomorphic away from {lean}`p` and $`\psi = 1 - \chi`. Off the closed disc
+of radius {lean}`χ.rOut`, the integrand $`\theta \cdot L(d(\psi \omega))`, with {lean}`θ` read in
+the chart at {lean}`p`, vanishes. -/
 private theorem indicator_smul_mapCoeff_mextDeriv_eq_zero (L : ℂ →L[ℝ] ℝ)
     {χ θ : ContDiffBump (chartAt ℂ p p)}
     (hhol : ∀ y ∈ (chartAt ℂ p).source, chartAt ℂ p y ∈ closedBall (chartAt ℂ p p) R → y ≠ p →
@@ -203,9 +211,11 @@ private theorem indicator_smul_mapCoeff_mextDeriv_eq_zero (L : ℂ →L[ℝ] ℝ
     simp [h0]
   rw [hmap, smul_zero]
 
-/-- Two bumps and cutoffs as in `integralTopForm_smul_mapCoeff_mextDeriv_eq`, on coordinate discs of
-radii `r ≤ R` about `p`, give the same integrand: on the closed disc of radius `χ.rOut` both bumps
-are `1` and the cutoffs agree near each point, and off it both integrands vanish. -/
+/-- Two bumps and cutoffs as in
+{forward}`TauCeti.RiemannSurface.OneForm.integralTopForm_smul_mapCoeff_mextDeriv_eq`, on coordinate
+discs of radii $`r \le R` about {lean}`p`, give the same integrand: on the closed disc of radius
+{lean}`χ.rOut` both bumps are $`1` and the cutoffs agree near each point, and off it both integrands
+vanish. -/
 private theorem indicator_smul_mapCoeff_mextDeriv_eq (L : ℂ →L[ℝ] ℝ)
     {χ θ θ' : ContDiffBump (chartAt ℂ p p)} {r : ℝ}
     (hhol : ∀ y ∈ (chartAt ℂ p).source, chartAt ℂ p y ∈ closedBall (chartAt ℂ p p) R → y ≠ p →
@@ -240,9 +250,10 @@ private theorem indicator_smul_mapCoeff_mextDeriv_eq (L : ℂ →L[ℝ] ℝ)
     indicator_smul_mapCoeff_mextDeriv_eq_zero L (fun y hy hyr ↦ hhol y hy
       (closedBall_subset_closedBall hrR hyr)) hθ'r hψ'χ hx']
 
-/-- The contribution of one isolated singularity, for a smooth cutoff `ψ` vanishing near the points
-where `ω` is not holomorphic: the case of `integralTopForm_smul_mapCoeff_mextDeriv_eq` that the
-chart computation handles directly. -/
+/-- The contribution of one isolated singularity, for a smooth cutoff {lean}`ψ` vanishing near the
+points where {lean}`ω` is not holomorphic: the case of
+{forward}`TauCeti.RiemannSurface.OneForm.integralTopForm_smul_mapCoeff_mextDeriv_eq` that the chart
+computation handles directly. -/
 private theorem integralTopForm_smul_mapCoeff_mextDeriv_eq_of_contMDiff (L : ℂ →L[ℝ] ℝ)
     {χ θ : ContDiffBump (chartAt ℂ p p)}
     (hsub : closedBall (chartAt ℂ p p) R ⊆ (chartAt ℂ p).target)
@@ -290,11 +301,12 @@ private theorem integralTopForm_smul_mapCoeff_mextDeriv_eq_of_contMDiff (L : ℂ
   rw [mem_sphere.1 hz]
   exact hχθ.trans (θ.rIn_lt_rOut.le.trans hθR)
 
-/-- Let `θX` be the bump `θ` read in the chart at `p`, with support closing up in the chart's
-source, and supported in a coordinate disc of radius `R` over which `ω` is holomorphic away from
-`p`. For `χ.rOut < r < θ.rOut` there is a smooth function `ψ'` on `X`, with `ω` holomorphic on its
-support, equal to `1 - χ` on the coordinate disc of radius `r`: the product of `1 - χ` with a bump
-of radii `r` and `(r + θ.rOut) / 2`, read in the chart. -/
+/-- Let {lean}`θX` be the bump {lean}`θ` read in the chart at {lean}`p`, with support closing up in
+the chart's source, and supported in a coordinate disc of radius {lean}`R` over which {lean}`ω` is
+holomorphic away from {lean}`p`. For {lean}`χ.rOut < r` and {lean}`r < θ.rOut` there is a smooth
+function $`\psi'` on {lean}`X`, with {lean}`ω` holomorphic on its support, equal to $`1 - \chi` on
+the coordinate disc of radius {lean}`r`: the product of $`1 - \chi` with a bump of radii {lean}`r`
+and {lean}`(r + θ.rOut) / 2`, read in the chart. -/
 private theorem exists_contMDiff_eq_one_sub {χ θ : ContDiffBump (chartAt ℂ p p)}
     (hsub : closedBall (chartAt ℂ p p) R ⊆ (chartAt ℂ p).target)
     (hhol : ∀ y ∈ (chartAt ℂ p).source, chartAt ℂ p y ∈ closedBall (chartAt ℂ p p) R → y ≠ p →
@@ -340,10 +352,12 @@ private theorem exists_contMDiff_eq_one_sub {χ θ : ContDiffBump (chartAt ℂ p
     rw [indicator_of_mem ((chartAt ℂ p).map_target hzt), comp_apply,
       (chartAt ℂ p).right_inv hzt, ζ.one_of_mem_closedBall (ball_subset_closedBall hz), mul_one]
 
-/-- **The contribution of one isolated singularity.** Let `ψ` be equal to `1 - χ` on a coordinate
-disc of radius `R` about `p`, over which `ω` is holomorphic away from `p`, and let `θ` be a bump
-equal to `1` on the support of `χ` and supported in that disc. Then the integral of `θ · L(d(ψ ω))`
-is `L (2πi · Res_p ω)`, for every real-linear functional `L`. Off the disc `ψ` is arbitrary. -/
+/-- *The contribution of one isolated singularity.* Let {lean}`ψ` be equal to $`1 - \chi` on a
+coordinate disc of radius {lean}`R` about {lean}`p`, over which {lean}`ω` is holomorphic away from
+{lean}`p`, and let {lean}`θ` be a bump equal to $`1` on the support of {lean}`χ` and supported in
+that disc. Then the integral of $`\theta \cdot L(d(\psi \omega))` is
+$`L(2\pi i \cdot \operatorname{Res}_p \omega)`, for every real-linear functional {lean}`L`. Off the
+disc {lean}`ψ` is arbitrary. -/
 theorem integralTopForm_smul_mapCoeff_mextDeriv_eq (L : ℂ →L[ℝ] ℝ)
     {χ θ : ContDiffBump (chartAt ℂ p p)}
     (hsub : closedBall (chartAt ℂ p p) R ⊆ (chartAt ℂ p).target)
@@ -393,8 +407,8 @@ section Cutoff
 
 omit [IsManifold 𝓘(ℂ) 1 X]
 
-/-- Coordinate discs about the points of a finite set `s`: closed discs of radius `R p` in the
-preferred charts, lying over pairwise disjoint open neighbourhoods `U p`. -/
+/-- Coordinate discs about the points of a finite set {lean}`s`: closed discs of radius $`R(p)` in
+the preferred charts, lying over pairwise disjoint open neighbourhoods $`U(p)`. -/
 structure PoleDiscs (s : Finset X) where
   /-- The disjoint neighbourhoods. -/
   U : X → Set X
@@ -431,14 +445,14 @@ theorem closedBall_half_subset_target (p : X) :
   (closedBall_subset_closedBall (half_le_self (d.R_pos p).le)).trans
     (d.closedBall_subset_target p)
 
-/-- The cutoff about `p`: `1` on the coordinate disc of radius `R p / 4`, supported in the disc of
-radius `R p / 2`. -/
+/-- The cutoff about {lean}`p`: $`1` on the coordinate disc of radius $`R(p) / 4`, supported in the
+disc of radius $`R(p) / 2`. -/
 def χ (p : X) : SmoothBumpFunction 𝓘(ℝ, ℂ) p :=
   SmoothBumpFunction.ofClosedBallSubset p (r := d.R p / 4) (r' := d.R p / 2)
     (by linarith [d.R_pos p]) (by linarith [d.R_pos p]) (d.closedBall_half_subset_target p)
 
-/-- The localizing bump about `p`: `1` on the coordinate disc of radius `R p / 2`, supported in
-the disc of radius `R p`. -/
+/-- The localizing bump about {lean}`p`: $`1` on the coordinate disc of radius $`R(p) / 2`,
+supported in the disc of radius $`R(p)`. -/
 def θ (p : X) : SmoothBumpFunction 𝓘(ℝ, ℂ) p :=
   SmoothBumpFunction.ofClosedBallSubset p (r := d.R p / 2) (r' := d.R p)
     (by linarith [d.R_pos p]) (by linarith [d.R_pos p]) (d.closedBall_subset_target p)
@@ -455,17 +469,17 @@ theorem θ_rIn (p : X) : (d.θ p).rIn = d.R p / 2 :=
 theorem θ_rOut (p : X) : (d.θ p).rOut = d.R p :=
   SmoothBumpFunction.ofClosedBallSubset_rOut _ _ _ _
 
-/-- The global cutoff `1 - Σ_p χ_p`, vanishing near the points of `s`. -/
+/-- The global cutoff $`1 - \Sigma_p \chi_p`, vanishing near the points of {lean}`s`. -/
 def ψ (x : X) : ℝ :=
   1 - ∑ q ∈ s, d.χ q x
 
-/-- The image of the coordinate disc of radius `r ≤ R p` lies in `U p`. -/
+/-- The image of the coordinate disc of radius $`r \le R p` lies in $`U(p)`. -/
 theorem symm_image_subset (p : X) {r : ℝ} (hr : r ≤ d.R p) :
     (chartAt ℂ p).symm '' closedBall (chartAt ℂ p p) r ⊆ d.U p := by
   rintro _ ⟨z, hz, rfl⟩
   exact (d.closedBall_subset p (closedBall_subset_closedBall hr hz)).2
 
-/-- A function supported in `U q` vanishes on `U p` for distinct points `p, q ∈ s`. -/
+/-- A function supported in $`U(q)` vanishes on $`U(p)` for distinct points $`p, q \in s`. -/
 theorem eq_zero_of_tsupport_subset {p q : X} (hp : p ∈ s) (hq : q ∈ s) (hqp : q ≠ p)
     {f : X → ℝ} (hf : tsupport f ⊆ d.U q) {x : X} (hx : x ∈ d.U p) : f x = 0 :=
   notMem_support.1 fun h ↦
@@ -533,8 +547,8 @@ theorem holomorphicAt_of_mem_disc {p : X} (hp : p ∈ s) {y : X} (hy : y ∈ (ch
   by_contra hne
   exact (d.disjoint_U hys hp hne).ne_of_mem (d.mem_U y) hyU rfl
 
-/-- The exterior derivative of `ψ ω` is supported in the supports of the cutoffs `χ_p`, where the
-localizing bumps are `1`: it is the sum of its products with the bumps `θ_p`. -/
+/-- The exterior derivative of $`\psi \omega` is supported in the supports of the cutoffs $`\chi_p`,
+where the localizing bumps are $`1`: it is the sum of its products with the bumps $`\theta_p`. -/
 theorem sum_θ_smul_mapCoeff_mextDeriv [IsManifold 𝓘(ℂ) 1 X] (L : ℂ →L[ℝ] ℝ) :
     (∑ p ∈ s, fun x ↦
         d.θ p x • RoughForm.mapCoeff L (mextDeriv fun x ↦ d.ψ x • ω.toRoughForm x) x) =
@@ -578,8 +592,8 @@ variable [CompactSpace X] [T2Space X]
 
 open IsManifold MeasureTheory Metric in
 open scoped Real Topology TauCeti.ComplexManifold in
-/-- **The residue theorem**, for a finite set `s` outside which `ω` is holomorphic. The points of
-`s` may be singularities of `ω` of any kind: removable, poles or essential. -/
+/-- *The residue theorem*, for a finite set {lean}`s` outside which {lean}`ω` is holomorphic. The
+points of {lean}`s` may be singularities of {lean}`ω` of any kind: removable, poles or essential. -/
 theorem sum_residue_eq_zero_of_forall_notMem (s : Finset X) (hs : ∀ x ∉ s, ω.HolomorphicAt x) :
     ∑ x ∈ s, ω.residue x = 0 := by
   have : IsManifold 𝓘(ℝ, ℂ) (⊤ : ℕ∞) X := IsManifold.restrictScalars_of_ne_zero _ one_ne_zero ‹_›
@@ -610,9 +624,9 @@ theorem sum_residue_eq_zero_of_forall_notMem (s : Finset X) (hs : ∀ x ∉ s, �
     Complex.ext (by simpa using key reCLM) (by simpa using key imCLM)
   exact (mul_eq_zero.1 h0).resolve_left (by simp [Real.pi_ne_zero, I_ne_zero])
 
-/-- **The residue theorem on a compact Riemann surface** (Forster, Theorem 10.21). The sum of the
-residues of a `1`-form meromorphic everywhere over any finite set containing the points of nonzero
-residue is `0`. -/
+/-- *The residue theorem on a compact Riemann surface* (Forster, Theorem 10.21). The sum of the
+residues of a $`1`-form meromorphic everywhere over any finite set containing the points of nonzero
+residue is $`0`. -/
 theorem sum_residue_eq_zero_of_support_subset (hω : ∀ x, ω.MeromorphicAt x) {s : Finset X}
     (hs : support ω.residue ⊆ s) : ∑ x ∈ s, ω.residue x = 0 := by
   classical
@@ -623,9 +637,9 @@ theorem sum_residue_eq_zero_of_support_subset (hω : ∀ x, ω.MeromorphicAt x) 
       HolomorphicAt.residue_eq_zero (by simpa [t] using hx)]
   exact sum_residue_eq_zero_of_forall_notMem t fun x hx ↦ by simpa [t] using hx
 
-/-- **The residue theorem on a compact Riemann surface** (Forster, Theorem 10.21). The residues of
-a `1`-form meromorphic everywhere add up to zero. A `1`-form that is not meromorphic everywhere has
-divisor the junk value `0`, so the sum is empty. -/
+/-- *The residue theorem on a compact Riemann surface* (Forster, Theorem 10.21). The residues of a
+$`1`-form meromorphic everywhere add up to zero. A $`1`-form that is not meromorphic everywhere has
+divisor the junk value $`0`, so the sum is empty. -/
 @[simp]
 theorem sum_residue_eq_zero : ∑ x ∈ ω.divisor.support, ω.residue x = 0 := by
   by_cases hω : ∀ x, ω.MeromorphicAt x
@@ -634,12 +648,12 @@ theorem sum_residue_eq_zero : ∑ x ∈ ω.divisor.support, ω.residue x = 0 := 
       exact hx (residue_eq_zero_of_notMem_support hω h)
   · rw [divisor_of_not_forall_meromorphicAt hω, Finsupp.support_zero, Finset.sum_empty]
 
-/-- **The residue theorem on a compact Riemann surface**, as a `finsum`. -/
+/-- *The residue theorem on a compact Riemann surface*, as a {name}`finsum`. -/
 theorem finsum_residue_eq_zero (hω : ∀ x, ω.MeromorphicAt x) : ∑ᶠ x, ω.residue x = 0 := by
   rw [finsum_eq_sum _ (finite_support_residue hω)]
   exact sum_residue_eq_zero_of_support_subset hω (by simp)
 
-/-- **Check.** The residue theorem on the Riemann sphere is a special case. -/
+/-- *Check.* The residue theorem on the Riemann sphere is a special case. -/
 example {ω : OneForm (OnePoint ℂ)} : ∑ x ∈ ω.divisor.support, ω.residue x = 0 :=
   sum_residue_eq_zero
 

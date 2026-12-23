@@ -10,6 +10,8 @@ import TauCeti.Analysis.Complex.RiemannSurface.Cohomology.DolbeaultGluing
 import Mathlib.Analysis.Normed.Operator.Banach
 import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso true
+
 /-!
 # Uniform lifting of Bergman cocycles through compatible triples
 
@@ -20,7 +22,7 @@ cocycle in its native norm.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, GTM 81, §14.
+* O. Forster, _Lectures on Riemann Surfaces_, GTM 81, §14.
 -/
 
 public noncomputable section
@@ -165,8 +167,8 @@ theorem exists_uniform_middle_lift [Fintype ι]
     (F := cocycles₁ (e := e) (W := W') g (subset_source_of_le hW h')) T hT
 
 omit [Finite ι] in
-/-- Positive coordinate balls at radii `r, 2r, 3r, 4r, 5r` give uniformly bounded native lifts.
-The radius-`2r` cover normalizes the transition factors; the middle family has radius `3r`. -/
+/-- Positive coordinate balls at radii $`r, 2r, 3r, 4r, 5r` give uniformly bounded native lifts.
+The radius-$`2r` cover normalizes the transition factors; the middle family has radius $`3r`. -/
 theorem exists_uniform_middle_lift_preimageBall [Fintype ι]
     (e : ι → OpenPartialHomeomorph X ℂ) (c : ι → ℂ) (r : ι → ℝ)
     (g : ι → ι → X → ℂ)

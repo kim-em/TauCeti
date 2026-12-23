@@ -9,29 +9,38 @@ public import TauCeti.Analysis.Complex.RiemannSurface.FunctionField.EllipticQuot
 public import TauCeti.Analysis.SpecialFunctions.MultiplicativeTheta
 import TauCeti.FieldTheory.Galois.FixedField
 import TauCeti.Topology.ContinuousOn.PuncturedNhds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplicative theta, characters, and q-logarithm in the meromorphic function field
 
-This file lifts the analytic functions `TauCeti.multTheta`, `TauCeti.qChar`,
-`TauCeti.qCharEllipticFactor`, and `TauCeti.qLog` from `ℂˣ → ℂ` to elements of
-`TauCeti.RiemannSurface.MeromorphicFunction ℂˣ`, for any parameter `q : ℂˣ` with `‖(q : ℂ)‖ < 1`:
+This file lifts the analytic functions {name}`TauCeti.multTheta`, {name}`TauCeti.qChar`,
+{name}`TauCeti.qCharEllipticFactor`, and {name}`TauCeti.qLog` from $`\mathbb{C}^x \to \mathbb{C}` to
+elements of {lean}`TauCeti.RiemannSurface.MeromorphicFunction ℂˣ`, for any parameter
+$`q : \mathbb{C}^x` with $`\|(q : \mathbb{C})\| < 1`:
 
-* `multThetaFun q hq`: the multiplicative theta function `Θ_q`, satisfying
-  `rescale q (multThetaFun q hq) = (restrictRatFunc RatFunc.X)⁻¹ * multThetaFun q hq`.
-* `qCharFun q hq c`: the `q`-character `e_c = Θ_q / rescale c Θ_q`, solving
-  `rescale q (qCharFun q hq c) = algebraMap ℂ _ c * qCharFun q hq c` and the parameter shift
-  `qCharFun q hq (q * c) = algebraMap ℂ _ c * restrictRatFunc RatFunc.X * qCharFun q hq c`.
-* `qCharEllipticFactorFun q hq c d`: the tensor comparison factor `e_c e_d / e_{c d}`, which is
-  `rescale q`-invariant and therefore descends to the multiplicative elliptic quotient
-  `ℂˣ ⧸ Subgroup.zpowers q`.
-* `qLogFun q hq`: the `q`-logarithm `ℓ_q`, solving `rescale q (qLogFun q hq) = qLogFun q hq + 1`.
+* $`\operatorname{multThetaFun}(q, hq)`: the multiplicative theta function $`\Theta_q`, satisfying
+  $`\operatorname{rescale}(q, \operatorname{multThetaFun}(q, hq)) = (\operatorname{restrictRatFunc}(X))^{-1} \cdot \operatorname{multThetaFun}(q, hq)`.
+* $`\operatorname{qCharFun}(q, hq, c)`: the $`q`-character
+  $`e_c = \Theta_q / \operatorname{rescale}(c, \Theta_q)`, solving
+  $`\operatorname{rescale}(q, \operatorname{qCharFun}(q, hq, c)) = c \cdot \operatorname{qCharFun}(q, hq, c)`
+  and the parameter shift
+  $`\operatorname{qCharFun}(q, hq, q c) = c \cdot \operatorname{restrictRatFunc}(X) \cdot \operatorname{qCharFun}(q, hq, c)`.
+* $`\operatorname{qCharEllipticFactorFun}(q, hq, c, d)`: the tensor comparison factor
+  $`e_c e_d / e_{c d}`, which is
+  {forward_lean (ns := TauCeti.RiemannSurface.MeromorphicFunction)}`rescale q`-invariant and
+  therefore descends to the multiplicative elliptic quotient
+  {forward_lean}`ℂˣ ⧸ Subgroup.zpowers q`.
+* $`\operatorname{qLogFun}(q, hq)`: the $`q`-logarithm $`\mathcal{l}_q`, solving
+  $`\operatorname{rescale}(q, \operatorname{qLogFun}(q, hq)) = \operatorname{qLogFun}(q, hq) + 1`.
 
 ## References
 
 * J. Sauloy, *Systèmes aux q-différences singuliers réguliers : classification, matrice de
   connexion et monodromie*, Ann. Inst. Fourier 50 (2000), §1.1.2.
-* J. Sauloy, *Galois theory of fuchsian q-difference equations*, Ann. Sci. École Norm. Sup. 36
+* J. Sauloy, _Galois theory of fuchsian q-difference equations_, Ann. Sci. École Norm. Sup. 36
   (2003), §1.2.2.
 -/
 
@@ -45,23 +54,24 @@ variable (q : ℂˣ) (hq : ‖(q : ℂ)‖ < 1)
 
 /-! ### Multiplicative theta function -/
 
-/-- The multiplicative theta function `Θ_q` as a meromorphic function on `ℂˣ`. -/
+/-- The multiplicative theta function $`\Theta_q` as a meromorphic function on $`\mathbb{C}^x`. -/
 def multThetaFun : MeromorphicFunction ℂˣ :=
   ofMeromorphicOnUnits fun z hz ↦ (analyticOnNhd_multTheta hq z hz).meromorphicAt
 
-/-- Since `Θ_q` is holomorphic on `ℂˣ`, `multThetaFun` takes the finite value `multTheta q z`
-at every point `z : ℂˣ`. -/
+/-- Since $`\Theta_q` is holomorphic on $`\mathbb{C}^x`, {name}`multThetaFun` takes the finite value
+$`\operatorname{multTheta}(q, z)` at every point $`z : \mathbb{C}^x`. -/
 theorem multThetaFun_apply (z : ℂˣ) :
     multThetaFun q hq z = multTheta (q : ℂ) z :=
   ofMeromorphicOnUnits_apply_of_continuousAt _ (analyticOnNhd_multTheta hq z z.ne_zero).continuousAt
 
-/-- At every `z : ℂˣ`, the finite part of `multThetaFun` is `multTheta q z`. -/
+/-- At every $`z : \mathbb{C}^x`, the finite part of {name}`multThetaFun` is
+$`\operatorname{multTheta}(q, z)`. -/
 @[simp]
 theorem finitePart_multThetaFun (z : ℂˣ) :
     (multThetaFun q hq).finitePart z = multTheta (q : ℂ) z :=
   finitePart_of_eq_coe (multThetaFun_apply q hq z)
 
-/-- The multiplicative theta function is nonzero in `MeromorphicFunction ℂˣ`. -/
+/-- The multiplicative theta function is nonzero in {lean}`MeromorphicFunction ℂˣ`. -/
 @[simp]
 theorem multThetaFun_ne_zero : multThetaFun q hq ≠ 0 := by
   intro hz
@@ -71,7 +81,7 @@ theorem multThetaFun_ne_zero : multThetaFun q hq ≠ 0 := by
   exact multTheta_one_ne_zero hq h'
 
 /-- Shift equation for the multiplicative theta function:
-`rescale q (multThetaFun q hq) = (restrictRatFunc RatFunc.X)⁻¹ * multThetaFun q hq`. -/
+{lean}`rescale q (multThetaFun q hq) = (restrictRatFunc RatFunc.X)⁻¹ * multThetaFun q hq`. -/
 @[simp]
 theorem rescale_multThetaFun :
     rescale q (multThetaFun q hq) = (restrictRatFunc RatFunc.X)⁻¹ * multThetaFun q hq := by
@@ -83,29 +93,32 @@ theorem rescale_multThetaFun :
     multTheta_mul_left q.ne_zero w.ne_zero, hw1, Pi.mul_apply, hw2, Pi.inv_apply,
     finitePart_restrictRatFunc_X, finitePart_multThetaFun]
 
-/-! ### The q-character `e_c` -/
+/-! ### The q-character $`e_c` -/
 
-/-- The `q`-character `e_c(z) = Θ_q(z) / Θ_q(c z)` in `MeromorphicFunction ℂˣ`. -/
+/-- The {lean}`q`-character $`e_c(z) = \Theta_q(z) / \Theta_q(c z)` in
+{lean}`MeromorphicFunction ℂˣ`. -/
 def qCharFun (c : ℂˣ) : MeromorphicFunction ℂˣ :=
   multThetaFun q hq / rescale c (multThetaFun q hq)
 
-/-- Defining formula for `qCharFun`. -/
+/-- Defining formula for {name}`qCharFun`. -/
 theorem qCharFun_def (c : ℂˣ) :
     qCharFun q hq c = multThetaFun q hq / rescale c (multThetaFun q hq) :=
   (rfl)
 
-/-- For every `c : ℂˣ`, `qCharFun q hq c` is nonzero in `MeromorphicFunction ℂˣ`. -/
+/-- For every $`c : \mathbb{C}^x`, {lean}`qCharFun q hq c` is nonzero in
+{lean}`MeromorphicFunction ℂˣ`. -/
 @[simp]
 theorem qCharFun_ne_zero (c : ℂˣ) : qCharFun q hq c ≠ 0 :=
   div_ne_zero (multThetaFun_ne_zero q hq)
     ((map_ne_zero (rescale c)).mpr (multThetaFun_ne_zero q hq))
 
-/-- At `c = 1`, the `q`-character is `1`. -/
+/-- At $`c = 1`, the {lean}`q`-character is $`1`. -/
 @[simp]
 theorem qCharFun_one : qCharFun q hq 1 = 1 := by
   simp [qCharFun]
 
-/-- Identification of `qCharFun` with `ofMeromorphicOnUnits` applied to `TauCeti.qChar`. -/
+/-- Identification of {name}`qCharFun` with {name}`ofMeromorphicOnUnits` applied to
+{name}`TauCeti.qChar`. -/
 theorem qCharFun_eq_ofMeromorphicOnUnits (c : ℂˣ) :
     qCharFun q hq c = ofMeromorphicOnUnits fun z hz ↦ meromorphicOn_qChar hq c.ne_zero z hz := by
   have hθ (z : ℂ) (hz : z ≠ 0) : _root_.MeromorphicAt (multTheta (q : ℂ)) z :=
@@ -120,15 +133,16 @@ theorem qCharFun_eq_ofMeromorphicOnUnits (c : ℂˣ) :
   exact ofMeromorphic_congr _ _ fun _ ↦ Eventually.of_forall fun w ↦ by
     simp [qChar_def, div_eq_mul_inv]
 
-/-- Where the denominator `Θ_q(c z)` is nonzero, `qCharFun` evaluates to `qChar q c z`. -/
+/-- Where the denominator $`\Theta_q(c z)` is nonzero, {name}`qCharFun` evaluates to
+$`\operatorname{qChar}(q, c, z)`. -/
 theorem qCharFun_apply_of_ne_zero (c : ℂˣ) {z : ℂˣ} (hcz : multTheta (q : ℂ) (c * z) ≠ 0) :
     qCharFun q hq c z = qChar (q : ℂ) c z := by
   rw [qCharFun_eq_ofMeromorphicOnUnits]
   exact ofMeromorphicOnUnits_apply_of_continuousAt _
     (analyticAt_qChar hq c.ne_zero z.ne_zero hcz).continuousAt
 
-/-- Shift equation for `qCharFun`:
-`rescale q (qCharFun q hq c) = algebraMap ℂ _ c * qCharFun q hq c`. -/
+/-- Shift equation for {name}`qCharFun`:
+{lean}`rescale q (qCharFun q hq c) = algebraMap ℂ _ c * qCharFun q hq c`. -/
 @[simp]
 theorem rescale_qCharFun (c : ℂˣ) :
     rescale q (qCharFun q hq c) =
@@ -138,8 +152,8 @@ theorem rescale_qCharFun (c : ℂˣ) :
   field_simp [multThetaFun_ne_zero q hq, restrictRatFunc_X_ne_zero]
   exact div_self restrictRatFunc_X_ne_zero
 
-/-- Parameter-shift equation for `qCharFun`:
-`qCharFun q hq (q * c) = algebraMap ℂ _ c * restrictRatFunc RatFunc.X * qCharFun q hq c`. -/
+/-- Parameter-shift equation for {name}`qCharFun`:
+{lean}`qCharFun q hq (q * c) = algebraMap ℂ _ c * restrictRatFunc RatFunc.X * qCharFun q hq c`. -/
 theorem qCharFun_mul_param_left (c : ℂˣ) :
     qCharFun q hq (q * c) =
       algebraMap ℂ (MeromorphicFunction ℂˣ) (c : ℂ) * restrictRatFunc RatFunc.X *
@@ -148,50 +162,50 @@ theorem qCharFun_mul_param_left (c : ℂˣ) :
     rescale_restrictRatFunc_X, qCharFun_def]
   field_simp [multThetaFun_ne_zero q hq, restrictRatFunc_X_ne_zero]
 
-/-! ### The elliptic comparison factor `e_c e_d / e_{c d}` -/
+/-! ### The elliptic comparison factor $`e_c e_d / e_{c d}` -/
 
-/-- The elliptic factor `e_c e_d / e_{c d}` in `MeromorphicFunction ℂˣ`. -/
+/-- The elliptic factor $`e_c e_d / e_{c d}` in {lean}`MeromorphicFunction ℂˣ`. -/
 def qCharEllipticFactorFun (c d : ℂˣ) : MeromorphicFunction ℂˣ :=
   qCharFun q hq c * qCharFun q hq d / qCharFun q hq (c * d)
 
-/-- Defining formula for `qCharEllipticFactorFun`. -/
+/-- Defining formula for {name}`qCharEllipticFactorFun`. -/
 theorem qCharEllipticFactorFun_def (c d : ℂˣ) :
     qCharEllipticFactorFun q hq c d = qCharFun q hq c * qCharFun q hq d / qCharFun q hq (c * d) :=
   (rfl)
 
-/-- Every elliptic comparison factor `qCharEllipticFactorFun` is nonzero. -/
+/-- Every elliptic comparison factor {name}`qCharEllipticFactorFun` is nonzero. -/
 @[simp]
 theorem qCharEllipticFactorFun_ne_zero (c d : ℂˣ) :
     qCharEllipticFactorFun q hq c d ≠ 0 :=
   div_ne_zero (mul_ne_zero (qCharFun_ne_zero q hq c) (qCharFun_ne_zero q hq d))
     (qCharFun_ne_zero q hq (c * d))
 
-/-- Symmetry of the elliptic comparison factor in `c` and `d`. -/
+/-- Symmetry of the elliptic comparison factor in {lean}`c` and {lean}`d`. -/
 theorem qCharEllipticFactorFun_comm (c d : ℂˣ) :
     qCharEllipticFactorFun q hq c d = qCharEllipticFactorFun q hq d c := by
   rw [qCharEllipticFactorFun_def, qCharEllipticFactorFun_def, mul_comm c d,
     mul_comm (qCharFun q hq c)]
 
-/-- At `c = 1`, the elliptic comparison factor is `1`. -/
+/-- At $`c = 1`, the elliptic comparison factor is $`1`. -/
 @[simp]
 theorem qCharEllipticFactorFun_one_left (d : ℂˣ) :
     qCharEllipticFactorFun q hq 1 d = 1 := by
   simp [qCharEllipticFactorFun_def]
 
-/-- At `d = 1`, the elliptic comparison factor is `1`. -/
+/-- At $`d = 1`, the elliptic comparison factor is $`1`. -/
 @[simp]
 theorem qCharEllipticFactorFun_one_right (c : ℂˣ) :
     qCharEllipticFactorFun q hq c 1 = 1 := by
   simp [qCharEllipticFactorFun_def]
 
-/-- Tensor product comparison for two `q`-characters in `MeromorphicFunction ℂˣ`. -/
+/-- Tensor product comparison for two {lean}`q`-characters in {lean}`MeromorphicFunction ℂˣ`. -/
 theorem qCharFun_mul_qCharFun (c d : ℂˣ) :
     qCharFun q hq c * qCharFun q hq d =
       qCharEllipticFactorFun q hq c d * qCharFun q hq (c * d) := by
   rw [qCharEllipticFactorFun_def, div_mul_cancel₀ _ (qCharFun_ne_zero q hq (c * d))]
 
-/-- Identification of `qCharEllipticFactorFun` with `ofMeromorphicOnUnits` applied to
-`TauCeti.qCharEllipticFactor`. -/
+/-- Identification of {name}`qCharEllipticFactorFun` with {name}`ofMeromorphicOnUnits` applied to
+{name}`TauCeti.qCharEllipticFactor`. -/
 theorem qCharEllipticFactorFun_eq_ofMeromorphicOnUnits (c d : ℂˣ) :
     qCharEllipticFactorFun q hq c d =
       ofMeromorphicOnUnits fun z hz ↦
@@ -201,7 +215,7 @@ theorem qCharEllipticFactorFun_eq_ofMeromorphicOnUnits (c d : ℂˣ) :
   exact ofMeromorphic_congr _ _ fun _ ↦ Eventually.of_forall fun w ↦ by
     simp [qCharEllipticFactor_def, div_eq_mul_inv]
 
-/-- The elliptic comparison factor is invariant under `rescale q`. -/
+/-- The elliptic comparison factor is invariant under {lean}`rescale q`. -/
 @[simp]
 theorem rescale_qCharEllipticFactorFun (c d : ℂˣ) :
     rescale q (qCharEllipticFactorFun q hq c d) = qCharEllipticFactorFun q hq c d := by
@@ -212,30 +226,32 @@ theorem rescale_qCharEllipticFactorFun (c d : ℂˣ) :
   field_simp
 
 /-- The elliptic comparison factor descends to the multiplicative elliptic quotient
-`ℂˣ ⧸ Subgroup.zpowers q`. -/
+{lean}`ℂˣ ⧸ Subgroup.zpowers q`. -/
 theorem qCharEllipticFactorFun_mem_fieldRange_comapQuotientZPowers
     (q : ℂˣ) [Fact (‖(q : ℂ)‖ < 1)] (c d : ℂˣ) :
     qCharEllipticFactorFun q Fact.out c d ∈ (comapQuotientZPowers q).fieldRange := by
   rw [fieldRange_comapQuotientZPowers, IntermediateField.mem_fixedField_zpowers_iff]
   exact rescale_qCharEllipticFactorFun q Fact.out c d
 
-/-! ### The q-logarithm `ℓ_q` -/
+/-! ### The q-logarithm $`\mathcal{l}_q` -/
 
-/-- The `q`-logarithm `ℓ_q(z) = -z Θ_q'(z) / Θ_q(z)` as a meromorphic function on `ℂˣ`. -/
+/-- The {lean}`q`-logarithm $`\mathcal{l}_q(z) = -z \Theta_q'(z) / \Theta_q(z)` as a meromorphic
+function on $`\mathbb{C}^x`. -/
 def qLogFun : MeromorphicFunction ℂˣ :=
   ofMeromorphicOnUnits fun z hz ↦ meromorphicOn_qLog hq z hz
 
-/-- Identification of `qLogFun` with the meromorphic lift of `TauCeti.qLog`. -/
+/-- Identification of {name}`qLogFun` with the meromorphic lift of {name}`TauCeti.qLog`. -/
 theorem qLogFun_eq_ofMeromorphicOnUnits :
     qLogFun q hq = ofMeromorphicOnUnits fun z hz ↦ meromorphicOn_qLog hq z hz :=
   (rfl)
 
-/-- Away from the zeros of `Θ_q`, `qLogFun` evaluates to `qLog q z`. -/
+/-- Away from the zeros of $`\Theta_q`, {name}`qLogFun` evaluates to {lean}`qLog q z`. -/
 theorem qLogFun_apply_of_ne_zero {z : ℂˣ} (hθ : multTheta (q : ℂ) z ≠ 0) :
     qLogFun q hq z = qLog q z :=
   ofMeromorphicOnUnits_apply_of_continuousAt _ (analyticAt_qLog hq z.ne_zero hθ).continuousAt
 
-/-- Shift equation for the `q`-logarithm: `rescale q (qLogFun q hq) = qLogFun q hq + 1`. -/
+/-- Shift equation for the {lean}`q`-logarithm: {lean}`rescale q (qLogFun q hq) = qLogFun q hq + 1`.
+-/
 @[simp]
 theorem rescale_qLogFun :
     rescale q (qLogFun q hq) = qLogFun q hq + 1 := by

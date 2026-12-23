@@ -11,78 +11,84 @@ import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import TauCeti.Analysis.Calculus.Deriv.Const
 import TauCeti.Geometry.Manifold.Flow.TimeDependent.Orientation
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moving the input ends of a sphere along a path of configurations
 
-A sphere with moving input ends has input punctures at centers `c i ∈ ℂ` with nonzero scales
-`a i`, the input end `i` being the image of the end lift `z ↦ c i + a i φ₀(z)`, and an output end
-at `∞`. Let `τ ↦ (c τ, a τ)` be a `C²` path of such configurations along which the discs
-`‖w - c τ i‖ < ‖a τ i‖ / 2` stay pairwise disjoint and inside a fixed disc `‖w‖ ≤ R`. This file
-constructs a family of homeomorphisms `Φ_{s,t}` of `ℂ` carrying the configuration at `s` to the
-configuration at `t` end by end:
+A sphere with moving input ends has input punctures at centers $`c i \in \mathbb{C}` with nonzero
+scales $`a i`, the input end $`i` being the image of the end lift
+$`z \mapsto c i + a i \varphi_0(z)`, and an output end at $`\infty`. Let
+$`\tau \mapsto (c \tau, a \tau)` be a $`C^2` path of such configurations along which the discs
+$`\|w - c \tau i\| < \|a \tau i\| / 2` stay pairwise disjoint and inside a fixed disc
+$`\|w\| \le R`. This file constructs a family of homeomorphisms $`\Phi_{s,t}` of $`\mathbb{C}`
+carrying the configuration at $`s` to the configuration at $`t` end by end:
 
-`Φ_{s,t} (c s i + a s i v) = c t i + a t i v` for `‖v‖ ≤ 1 / 4`
+$`\Phi_{s,t} (c s i + a s i v) = c t i + a t i v` for $`\|v\| \le 1 / 4`
 
-(`TauCeti.ThricePuncturedSphere.configurationFlow_add_mul`), equal to the identity on
-`‖w‖ > R` (`TauCeti.ThricePuncturedSphere.configurationFlow_of_lt_norm`), with inverse `Φ_{t,s}`
-(`TauCeti.ThricePuncturedSphere.configurationFlow_configurationFlow`), jointly continuous in
-both times and the point (`TauCeti.ThricePuncturedSphere.continuous_configurationFlow`), and the
-identity while the configuration does not move
-(`TauCeti.ThricePuncturedSphere.configurationFlow_eq_self_of_forall_mem_uIcc`). In
-particular `Φ_{s,t}` carries the sphere minus the centers at `s` onto the sphere minus the centers
-at `t` (`TauCeti.ThricePuncturedSphere.configurationFlow_ne_iff`), and the part
-`re z ≥ log 2 / (2π)` of the input end `i` at time `s` onto the same part of the input end `i` at
-time `t`, point by point in the end coordinates. So a map `u` of the sphere at `t` whose loops
-converge along its ends gives the map `u ∘ Φ_{s,t}` of the sphere at `s` with the same loops along
-the same ends, and a family of maps over a moving configuration becomes a family of maps of one
-fixed sphere.
+({forward}`TauCeti.ThricePuncturedSphere.configurationFlow_add_mul`), equal to the identity on
+$`\|w\| > R` ({forward}`TauCeti.ThricePuncturedSphere.configurationFlow_of_lt_norm`), with inverse
+$`\Phi_{t,s}` ({forward}`TauCeti.ThricePuncturedSphere.configurationFlow_configurationFlow`),
+jointly continuous in both times and the point
+({forward}`TauCeti.ThricePuncturedSphere.continuous_configurationFlow`), and the identity while the
+configuration does not move
+({forward}`TauCeti.ThricePuncturedSphere.configurationFlow_eq_self_of_forall_mem_uIcc`). In
+particular $`\Phi_{s,t}` carries the sphere minus the centers at $`s` onto the sphere minus the
+centers at $`t` ({forward}`TauCeti.ThricePuncturedSphere.configurationFlow_ne_iff`), and the part
+$`re z \ge \log 2 / (2\pi)` of the input end $`i` at time $`s` onto the same part of the input end
+$`i` at time $`t`, point by point in the end coordinates. So a map $`u` of the sphere at $`t` whose
+loops converge along its ends gives the map $`u \circ \Phi_{s,t}` of the sphere at $`s` with the
+same loops along the same ends, and a family of maps over a moving configuration becomes a family of
+maps of one fixed sphere.
 
-`Φ_{s,t}` is the time-dependent flow (`TauCeti.timeDependentFlowOf`) of the field
-`TauCeti.ThricePuncturedSphere.configurationField`,
+$`\Phi_{s,t}` is the time-dependent flow ({name}`TauCeti.timeDependentFlowOf`) of the field
+{forward}`TauCeti.ThricePuncturedSphere.configurationField`,
 
-`X τ w = ∑ i, χ_i(τ, w) (c_i'(τ) + a_i'(τ) / a_i(τ) (w - c_i(τ)))`,
+$`X(\tau, w) = \sum_i \chi_i(\tau, w) \left(c_i'(\tau) + \frac{a_i'(\tau)}{a_i(\tau)} (w - c_i(\tau))\right)`,
 
-where the cutoff `χ_i` is the smooth transition `β(2 - 16 ‖w - c_i‖² / ‖a_i‖²)`, which is `1` on
-`‖w - c_i‖ ≤ ‖a_i‖ / 4` and vanishes on `‖w - c_i‖ ≥ ‖a_i‖ / 2`. The field vanishes outside the
-disc of radius `R` at every time, so its flow is complete; on the disc `‖w - c_i‖ ≤ ‖a_i‖ / 4` it
-is the affine field whose solutions are the curves `τ ↦ c_i(τ) + a_i(τ) v`, which therefore are
-the curves of the flow.
+where the cutoff $`\chi_i` is the smooth transition $`\beta(2 - 16 \|w - c_i\|^2 / \|a_i\|^2)`,
+which is $`1` on $`\|w - c_i\| \le \|a_i\| / 4` and vanishes on $`\|w - c_i\| \ge \|a_i\| / 2`. The
+field vanishes outside the disc of radius $`R` at every time, so its flow is complete; on the disc
+$`\|w - c_i\| \le \|a_i\| / 4` it is the affine field whose solutions are the curves
+$`\tau \mapsto c_i(\tau) + a_i(\tau) v`, which therefore are the curves of the flow.
 
-This is the isotopy extension theorem made explicit for the affine motion of finitely many discs,
-by the same integration of a cut-off velocity field. The general theorem,
-`TauCeti.SmoothIsotopy.exists_diffeotopy_apply_eq`, gives a diffeotopy on compact parts of the
-source after a change of time on `[0, 1]`; here the time is the parameter `τ ∈ ℝ` of the path
-itself, the motion is exactly affine on the closed inner discs, and the flow is the identity
-outside a prescribed disc, which is what reading maps of spheres with moving ends on one fixed
-sphere uses.
+This is the isotopy extension theorem made explicit for the affine motion of finitely many discs, by
+the same integration of a cut-off velocity field. The general theorem,
+{name (scope := "TauCeti.Geometry.Manifold.SmoothIsotopy.Extension")}`TauCeti.SmoothIsotopy.exists_diffeotopy_apply_eq`,
+gives a diffeotopy on compact parts of the source after a change of time on $`[0, 1]`; here the time
+is the parameter $`\tau \in \mathbb{R}` of the path itself, the motion is exactly affine on the
+closed inner discs, and the flow is the identity outside a prescribed disc, which is what reading
+maps of spheres with moving ends on one fixed sphere uses.
 
 ## Main definitions
 
-* `TauCeti.ThricePuncturedSphere.configurationField`: the field moving the input discs.
-* `TauCeti.ThricePuncturedSphere.configurationFlow`: its time-dependent flow `Φ_{s,t}`.
+* {forward}`TauCeti.ThricePuncturedSphere.configurationField`: the field moving the input discs.
+* {forward}`TauCeti.ThricePuncturedSphere.configurationFlow`: its time-dependent flow $`\Phi_{s,t}`.
 
 ## Main results
 
-* `TauCeti.ThricePuncturedSphere.configurationFlow_add_mul`: `Φ_{s,t}` is affine on the inner
-  input discs, carrying the configuration at `s` to that at `t`.
-* `TauCeti.ThricePuncturedSphere.configurationFlow_of_lt_norm`: it is the identity outside the
-  disc of radius `R`.
-* `TauCeti.ThricePuncturedSphere.configurationFlow_trans`, `configurationFlow_configurationFlow`:
-  `Φ_{t,u} ∘ Φ_{s,t} = Φ_{s,u}`, so `Φ_{t,s}` inverts it.
-* `TauCeti.ThricePuncturedSphere.configurationFlow_ne_iff`: it carries the complement of the
-  centers at `s` onto the complement of the centers at `t`.
-* `TauCeti.ThricePuncturedSphere.continuous_configurationFlow`: it is jointly continuous.
-* `TauCeti.ThricePuncturedSphere.contDiff_configurationFlow`,
-  `TauCeti.ThricePuncturedSphere.det_fderiv_configurationFlow_pos`: each `Φ_{s,t}` is `C¹` with
-  positive Jacobian determinant, so maps of the spheres can be compared through it by the change
-  of variables formula.
-* `TauCeti.ThricePuncturedSphere.configurationFlow_eq_self_of_forall_mem_uIcc`: it is the identity
-  between two times between which the configuration does not move.
+* {forward}`TauCeti.ThricePuncturedSphere.configurationFlow_add_mul`: $`\Phi_{s,t}` is affine on the
+  inner input discs, carrying the configuration at $`s` to that at $`t`.
+* {forward}`TauCeti.ThricePuncturedSphere.configurationFlow_of_lt_norm`: it is the identity outside
+  the disc of radius $`R`.
+* {forward}`TauCeti.ThricePuncturedSphere.configurationFlow_trans`,
+  {forward (full := TauCeti.ThricePuncturedSphere.configurationFlow_configurationFlow)}`configurationFlow_configurationFlow`:
+  $`\Phi_{t,u} \circ \Phi_{s,t} = \Phi_{s,u}`, so $`\Phi_{t,s}` inverts it.
+* {forward}`TauCeti.ThricePuncturedSphere.configurationFlow_ne_iff`: it carries the complement of
+  the centers at $`s` onto the complement of the centers at $`t`.
+* {forward}`TauCeti.ThricePuncturedSphere.continuous_configurationFlow`: it is jointly continuous.
+* {forward}`TauCeti.ThricePuncturedSphere.contDiff_configurationFlow`,
+  {forward}`TauCeti.ThricePuncturedSphere.det_fderiv_configurationFlow_pos`: each $`\Phi_{s,t}` is
+  $`C^1` with positive Jacobian determinant, so maps of the spheres can be compared through it by
+  the change of variables formula.
+* {forward}`TauCeti.ThricePuncturedSphere.configurationFlow_eq_self_of_forall_mem_uIcc`: it is the
+  identity between two times between which the configuration does not move.
 
 ## References
 
-* M. W. Hirsch, *Differential Topology*, Springer GTM 33 (1976), Chapter 8, §1 (isotopy extension
+* M. W. Hirsch, _Differential Topology_, Springer GTM 33 (1976), Chapter 8, §1 (isotopy extension
   by compactly supported time-dependent vector fields).
 -/
 
@@ -97,13 +103,13 @@ namespace TauCeti.ThricePuncturedSphere
 
 /-! ### The cutoff of an input disc -/
 
-/-- **The cutoff of an input disc** of center `c` and scale `a`: the smooth transition
-`β(2 - 16 ‖w - c‖² / ‖a‖²)`, which is `1` on `‖w - c‖ ≤ ‖a‖ / 4` and `0` on
-`‖w - c‖ ≥ ‖a‖ / 2`. -/
+/-- *The cutoff of an input disc* of center {lean}`c` and scale {lean}`a`: the smooth transition
+$`\beta(2 - 16 \|w - c\|^2 / \|a\|^2)`, which is $`1` on $`\|w - c\| \le \|a\| / 4` and $`0` on
+$`\|w - c\| \ge \|a\| / 2`. -/
 private def inputDiscCutoff (c a w : ℂ) : ℝ :=
   smoothTransition (2 - 16 * (‖w - c‖ ^ 2 / ‖a‖ ^ 2))
 
-/-- The cutoff of an input disc is `1` on the disc `‖w - c‖ ≤ ‖a‖ / 4`. -/
+/-- The cutoff of an input disc is $`1` on the disc $`\|w - c\| \le \|a\| / 4`. -/
 private theorem inputDiscCutoff_eq_one {c a w : ℂ} (h : ‖w - c‖ ≤ ‖a‖ / 4) :
     inputDiscCutoff c a w = 1 := by
   refine smoothTransition.one_of_one_le ?_
@@ -116,7 +122,7 @@ private theorem inputDiscCutoff_eq_one {c a w : ℂ} (h : ‖w - c‖ ≤ ‖a�
     linarith
   linarith
 
-/-- The cutoff of an input disc of nonzero scale vanishes off the disc `‖w - c‖ < ‖a‖ / 2`. -/
+/-- The cutoff of an input disc of nonzero scale vanishes off the disc $`\|w - c\| < \|a\| / 2`. -/
 private theorem inputDiscCutoff_eq_zero {c a w : ℂ} (ha : a ≠ 0) (h : ‖a‖ / 2 ≤ ‖w - c‖) :
     inputDiscCutoff c a w = 0 := by
   refine smoothTransition.zero_of_nonpos ?_
@@ -131,17 +137,17 @@ private theorem inputDiscCutoff_eq_zero {c a w : ℂ} (ha : a ≠ 0) (h : ‖a�
 
 variable {ι : Type*} [Fintype ι] {c a : ℝ → ι → ℂ} {R τ : ℝ}
 
-/-- **The field moving the input discs** of a path of configurations `τ ↦ (c τ, a τ)`:
-`X τ w = ∑ i, χ_i(τ, w) (c_i'(τ) + a_i'(τ) / a_i(τ) (w - c_i(τ)))`, with `χ_i` the cutoff of the
-input disc `i` at time `τ` (`TauCeti.ThricePuncturedSphere.inputDiscCutoff`). On the disc
-`‖w - c_i‖ ≤ ‖a_i‖ / 4` it is the velocity field of the affine motion `w ↦ c_i + a_i v` of that
-disc. -/
+/-- *The field moving the input discs* of a path of configurations $`\tau \mapsto (c \tau, a \tau)`:
+$`X(\tau, w) = \sum_i \chi_i(\tau, w) \left(c_i'(\tau) + \frac{a_i'(\tau)}{a_i(\tau)} (w - c_i(\tau))\right)`,
+with $`\chi_i` the cutoff of the input disc $`i` at time {lean}`τ`
+({name}`TauCeti.ThricePuncturedSphere.inputDiscCutoff`). On the disc $`\|w - c_i\| \le \|a_i\| / 4`
+it is the velocity field of the affine motion $`w \mapsto c_i + a_i v` of that disc. -/
 def configurationField (c a : ℝ → ι → ℂ) (τ : ℝ) (w : ℂ) : ℂ :=
   ∑ i, inputDiscCutoff (c τ i) (a τ i) w •
     (deriv (fun σ ↦ c σ i) τ + deriv (fun σ ↦ a σ i) τ / a τ i * (w - c τ i))
 
-/-- **The field moving the input discs vanishes outside the disc of radius `R`** containing every
-input disc `‖w - c_i‖ < ‖a_i‖ / 2`. -/
+/-- *The field moving the input discs vanishes outside the disc of radius {lean}`R`* containing
+every input disc $`\|w - c_i\| < \|a_i\| / 2`. -/
 theorem configurationField_eq_zero_of_lt_norm (ha₀ : ∀ τ i, a τ i ≠ 0)
     (hR : ∀ τ i, ‖c τ i‖ + ‖a τ i‖ / 2 ≤ R) {w : ℂ} (hw : R < ‖w‖) :
     configurationField c a τ w = 0 := by
@@ -150,9 +156,9 @@ theorem configurationField_eq_zero_of_lt_norm (ha₀ : ∀ τ i, a τ i ≠ 0)
   have := norm_sub_norm_le w (c τ i)
   linarith [hR τ i]
 
-/-- **On the inner input disc the field is the velocity of the affine motion of that disc.** If the
-discs `‖w - c_j‖ < ‖a_j‖ / 2` are pairwise disjoint at time `τ`, then at the point
-`c_i + a_i v` with `‖v‖ ≤ 1 / 4` the field is `c_i' + a_i' v`. -/
+/-- *On the inner input disc the field is the velocity of the affine motion of that disc.* If the
+discs $`\|w - c_j\| < \|a_j\| / 2` are pairwise disjoint at time {lean}`τ`, then at the point
+$`c_i + a_i v` with $`\|v\| \le 1 / 4` the field is $`c_i' + a_i' v`. -/
 theorem configurationField_add_mul (ha₀ : ∀ i, a τ i ≠ 0)
     (hsep : Pairwise fun i j ↦ ‖a τ i‖ / 2 + ‖a τ j‖ / 2 ≤ ‖c τ i - c τ j‖) (i : ι) {v : ℂ}
     (hv : ‖v‖ ≤ 1 / 4) :
@@ -174,7 +180,7 @@ theorem configurationField_add_mul (ha₀ : ∀ i, a τ i ≠ 0)
     linarith [norm_nonneg (a τ i)]
   · exact fun h ↦ absurd (Finset.mem_univ i) h
 
-/-- **The field moving the input discs is `C¹`** jointly in the time and the point, for a `C²`
+/-- *The field moving the input discs is $`C^1`* jointly in the time and the point, for a $`C^2`
 path of configurations with nonzero scales. -/
 theorem contDiff_configurationField (hc : ContDiff ℝ 2 c) (ha : ContDiff ℝ 2 a)
     (ha₀ : ∀ τ i, a τ i ≠ 0) :
@@ -196,7 +202,8 @@ theorem contDiff_configurationField (hc : ContDiff ℝ 2 c) (ha : ContDiff ℝ 2
   simp_rw [div_eq_mul_inv]
   exact (ha'.comp contDiff_fst).mul (ha₁.inv fun p ↦ ha₀ p.1 i)
 
-/-- The field moving the input discs, read as a section of the tangent bundle of `ℂ`, is `C¹`. -/
+/-- The field moving the input discs, read as a section of the tangent bundle of $`\mathbb{C}`, is
+$`C^1`. -/
 theorem contMDiff_configurationField (hc : ContDiff ℝ 2 c) (ha : ContDiff ℝ 2 a)
     (ha₀ : ∀ τ i, a τ i ≠ 0) :
     ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℂ)) 𝓘(ℝ, ℂ).tangent 1
@@ -207,8 +214,8 @@ theorem contMDiff_configurationField (hc : ContDiff ℝ 2 c) (ha : ContDiff ℝ 
 
 /-! ### The flow moving the input discs -/
 
-/-- **The flow moving the input discs**: the time-dependent flow `Φ_{s,t}` of
-`TauCeti.ThricePuncturedSphere.configurationField` from time `s` to time `t`. -/
+/-- *The flow moving the input discs*: the time-dependent flow $`\Phi_{s,t}` of
+{name}`TauCeti.ThricePuncturedSphere.configurationField` from time {lean}`s` to time {lean}`t`. -/
 def configurationFlow (c a : ℝ → ι → ℂ) (s t : ℝ) (w : ℂ) : ℂ :=
   timeDependentFlowOf (I := 𝓘(ℝ, ℂ)) (configurationField c a) s t w
 
@@ -229,40 +236,40 @@ variable (hc : ContDiff ℝ 2 c) (ha : ContDiff ℝ 2 a) (ha₀ : ∀ τ i, a τ
 include hc ha ha₀ hR
 
 /-- The suspension of the field moving the input discs is complete: the field vanishes outside the
-disc of radius `R` at every time. -/
+disc of radius {lean}`R` at every time. -/
 theorem isCompleteVectorField_timeDependentSuspensionField_configurationField :
     IsCompleteVectorField (timeDependentSuspensionField (I := 𝓘(ℝ, ℂ)) (configurationField c a)) :=
   isCompleteVectorField_timeDependentSuspensionField (contMDiff_configurationField hc ha ha₀)
     (isCompact_closedBall (0 : ℂ) R) fun _ w hw ↦
       configurationField_eq_zero_of_lt_norm ha₀ hR (by simpa using hw)
 
-/-- **The flow moving the input discs is the identity outside the disc of radius `R`.** -/
+/-- *The flow moving the input discs is the identity outside the disc of radius {lean}`R`.* -/
 theorem configurationFlow_of_lt_norm {w : ℂ} (hw : R < ‖w‖) (s t : ℝ) :
     configurationFlow c a s t w = w :=
   timeDependentFlowOf_eq_self_of_forall_eq_zero (contMDiff_configurationField hc ha ha₀)
     (fun _ ↦ configurationField_eq_zero_of_lt_norm ha₀ hR hw) s t
 
-/-- **Flowing the input discs from `s` to `t` and then from `t` to `u` is flowing them from `s`
-to `u`.** -/
+/-- *Flowing the input discs from {lean}`s` to {lean}`t` and then from {lean}`t` to {lean}`u` is
+flowing them from {lean}`s` to {lean}`u`.* -/
 theorem configurationFlow_trans (s t u : ℝ) (w : ℂ) :
     configurationFlow c a t u (configurationFlow c a s t w) = configurationFlow c a s u w :=
   timeDependentFlowOf_trans
     (isCompleteVectorField_timeDependentSuspensionField_configurationField hc ha ha₀ hR)
     (contMDiff_configurationField hc ha ha₀) s t u w
 
-/-- **The flow moving the input discs is inverted by the flow backwards.** -/
+/-- *The flow moving the input discs is inverted by the flow backwards.* -/
 theorem configurationFlow_configurationFlow (s t : ℝ) (w : ℂ) :
     configurationFlow c a t s (configurationFlow c a s t w) = w := by
   rw [configurationFlow_trans hc ha ha₀ hR, configurationFlow_self]
 
-/-- **The flow moving the input discs is jointly continuous** in both times and the point. -/
+/-- *The flow moving the input discs is jointly continuous* in both times and the point. -/
 theorem continuous_configurationFlow :
     Continuous fun p : (ℝ × ℝ) × ℂ ↦ configurationFlow c a p.1.1 p.1.2 p.2 :=
   (contMDiff_timeDependentFlowOf
       (isCompleteVectorField_timeDependentSuspensionField_configurationField hc ha ha₀ hR) le_rfl
     (contMDiff_configurationField hc ha ha₀)).continuous
 
-/-- **The flow moving the input discs is `C¹`** in the point, for fixed times. -/
+/-- *The flow moving the input discs is $`C^1`* in the point, for fixed times. -/
 theorem contDiff_configurationFlow (s t : ℝ) : ContDiff ℝ 1 (configurationFlow c a s t) := by
   rw [funext (configurationFlow_def c a s t)]
   have h := (contMDiff_timeDependentFlowOf
@@ -271,7 +278,7 @@ theorem contDiff_configurationFlow (s t : ℝ) : ContDiff ℝ 1 (configurationFl
       ((contMDiff_const (c := (s, t))).prodMk contMDiff_id)
   exact_mod_cast contMDiff_iff_contDiff.1 h
 
-/-- **The flow moving the input discs preserves orientation**: its Jacobian determinant is positive
+/-- *The flow moving the input discs preserves orientation*: its Jacobian determinant is positive
 at every point, between any two times. -/
 theorem det_fderiv_configurationFlow_pos (s t : ℝ) (w : ℂ) :
     0 < (fderiv ℝ (configurationFlow c a s t) w).det := by
@@ -281,10 +288,10 @@ theorem det_fderiv_configurationFlow_pos (s t : ℝ) (w : ℂ) :
     (contMDiff_configurationField hc ha ha₀) s t w
 
 omit hR in
-/-- **The flow moving the input discs is affine on the inner input discs.** If the discs
-`‖w - c_i‖ < ‖a_i‖ / 2` stay pairwise disjoint, then for `‖v‖ ≤ 1 / 4` the flow from `s` to `t`
-carries `c_i(s) + a_i(s) v` to `c_i(t) + a_i(t) v`: the curve `τ ↦ c_i(τ) + a_i(τ) v` solves the
-equation of the field. -/
+/-- *The flow moving the input discs is affine on the inner input discs.* If the discs
+$`\|w - c_i\| < \|a_i\| / 2` stay pairwise disjoint, then for $`\|v\| \le 1 / 4` the flow from
+{lean}`s` to {lean}`t` carries $`c_i(s) + a_i(s) v` to $`c_i(t) + a_i(t) v`: the curve
+$`\tau \mapsto c_i(\tau) + a_i(\tau) v` solves the equation of the field. -/
 theorem configurationFlow_add_mul
     (hsep : ∀ τ, Pairwise fun i j ↦ ‖a τ i‖ / 2 + ‖a τ j‖ / 2 ≤ ‖c τ i - c τ j‖) (i : ι)
     {v : ℂ} (hv : ‖v‖ ≤ 1 / 4) (s t : ℝ) :
@@ -300,14 +307,15 @@ theorem configurationFlow_add_mul
   exact h.hasFDerivAt.hasMFDerivAt
 
 omit hR in
-/-- **The flow moving the input discs carries the centers at `s` to the centers at `t`.** -/
+/-- *The flow moving the input discs carries the centers at {lean}`s` to the centers at {lean}`t`.*
+-/
 theorem configurationFlow_center
     (hsep : ∀ τ, Pairwise fun i j ↦ ‖a τ i‖ / 2 + ‖a τ j‖ / 2 ≤ ‖c τ i - c τ j‖) (i : ι)
     (s t : ℝ) : configurationFlow c a s t (c s i) = c t i := by
   simpa using configurationFlow_add_mul hc ha ha₀ hsep i (v := 0) (by norm_num) s t
 
-/-- **The flow moving the input discs carries the sphere minus the centers at `s` onto the sphere
-minus the centers at `t`.** -/
+/-- *The flow moving the input discs carries the sphere minus the centers at {lean}`s` onto the
+sphere minus the centers at {lean}`t`.* -/
 theorem configurationFlow_ne_iff
     (hsep : ∀ τ, Pairwise fun i j ↦ ‖a τ i‖ / 2 + ‖a τ j‖ / 2 ≤ ‖c τ i - c τ j‖) (s t : ℝ)
     (w : ℂ) : (∀ i, configurationFlow c a s t w ≠ c t i) ↔ ∀ i, w ≠ c s i := by
@@ -317,10 +325,10 @@ theorem configurationFlow_ne_iff
   · rw [h, configurationFlow_center hc ha ha₀ hsep]
 
 omit hR in
-/-- **The flow moving the input discs is the identity while the configuration is constant.** If
-`c` and `a` are constant between the times `s` and `t`, then the flow from `s` to `t` is the
-identity: the velocities `c_i'` and `a_i'` vanish between them, also at `s` and `t`
-themselves. -/
+/-- *The flow moving the input discs is the identity while the configuration is constant.* If
+{lean}`c` and {lean}`a` are constant between the times {lean}`s` and {lean}`t`, then the flow from
+{lean}`s` to {lean}`t` is the identity: the velocities $`c_i'` and $`a_i'` vanish between them, also
+at {lean}`s` and {lean}`t` themselves. -/
 theorem configurationFlow_eq_self_of_forall_mem_uIcc {s t : ℝ}
     (hcs : ∀ σ ∈ uIcc s t, c σ = c s) (has : ∀ σ ∈ uIcc s t, a σ = a s) (w : ℂ) :
     configurationFlow c a s t w = w := by

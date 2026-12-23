@@ -23,15 +23,16 @@ set_option doc.verso true
 An *analytic Belyi pair* $`(X, \beta)` is a compact connected Riemann surface
 {forward (full := TauCeti.AnalyticBelyiPair.X)}`X` together with a nonconstant holomorphic map
 $`\beta : X \to \mathbb{P}^1(\mathbb{C})` to the Riemann sphere {lean}`OnePoint ℂ` whose branch
-values lie in `{0, 1, ∞}`; {forward (full := TauCeti.AnalyticBelyiPair.β)}`β` is then a _Belyi map_.
-Equivalently, {forward (full := TauCeti.AnalyticBelyiPair.β)}`β` is a covering map over the
-complement of `{0, 1, ∞}` ({forward}`TauCeti.AnalyticBelyiPair.isCoveringMapOn`, and the constructor
-{forward}`TauCeti.AnalyticBelyiPair.ofIsCoveringMapOn`), since a finite holomorphic map of a compact
-surface is a covering exactly away from its branch values.
+values lie in $`\{0, 1, \infty\}`; {forward (full := TauCeti.AnalyticBelyiPair.β)}`β` is then a
+_Belyi map_. Equivalently, {forward (full := TauCeti.AnalyticBelyiPair.β)}`β` is a covering map over
+the complement of $`\{0, 1, \infty\}` ({forward}`TauCeti.AnalyticBelyiPair.isCoveringMapOn`, and the
+constructor {forward}`TauCeti.AnalyticBelyiPair.ofIsCoveringMapOn`), since a finite holomorphic map
+of a compact surface is a covering exactly away from its branch values.
 
 Restricting {forward (full := TauCeti.AnalyticBelyiPair.β)}`β` over the thrice-punctured sphere
-`ℂ ∖ {0, 1}` gives a finite covering map {forward}`TauCeti.AnalyticBelyiPair.restrict`, of degree
-the degree of {forward (full := TauCeti.AnalyticBelyiPair.β)}`β`. Its total space, the surface
+$`\mathbb{C} \setminus \{0, 1\}` gives a finite covering map
+{forward}`TauCeti.AnalyticBelyiPair.restrict`, of degree the degree of
+{forward (full := TauCeti.AnalyticBelyiPair.β)}`β`. Its total space, the surface
 {forward (full := TauCeti.AnalyticBelyiPair.X)}`X` with the finitely many points over $`0`, $`1` and
 $`\infty` removed, is path connected. Its monodromy triple, for any numbering of the fibre over the
 basepoint $`1/2`, is therefore a connected permutation triple of that degree, and its isomorphism
@@ -42,16 +43,17 @@ compared with permutation triples and dessins d'enfants.
 ## Main declarations
 
 * {forward}`TauCeti.AnalyticBelyiPair`: the carrier, a compact connected Riemann surface with a
-  finite holomorphic map to the sphere whose branch values lie in `{0, 1, ∞}`.
+  finite holomorphic map to the sphere whose branch values lie in $`\{0, 1, \infty\}`.
 * {forward}`TauCeti.AnalyticBelyiPair.ofIsCoveringMapOn`: a nonconstant holomorphic map to the
-  sphere that is a covering map over the complement of `{0, 1, ∞}` is a Belyi map.
+  sphere that is a covering map over the complement of $`\{0, 1, \infty\}` is a Belyi map.
 * {forward}`TauCeti.AnalyticBelyiPair.ncard_preimage_singleton`: the fibres of
-  {forward (full := TauCeti.AnalyticBelyiPair.β)}`β` away from `{0, 1, ∞}` have as many points as
-  the degree.
+  {forward (full := TauCeti.AnalyticBelyiPair.β)}`β` away from $`\{0, 1, \infty\}` have as many
+  points as the degree.
 * {forward}`TauCeti.AnalyticBelyiPair.restrict`,
   {forward}`TauCeti.AnalyticBelyiPair.isCoveringMap_restrict`: the restriction of
-  {forward (full := TauCeti.AnalyticBelyiPair.β)}`β` over `ℂ ∖ {0, 1}` is a covering map, with
-  {forward}`TauCeti.AnalyticBelyiPair.ncard_restrict_preimage_singleton` points in each fibre.
+  {forward (full := TauCeti.AnalyticBelyiPair.β)}`β` over $`\mathbb{C} \setminus \{0, 1\}` is a
+  covering map, with {forward}`TauCeti.AnalyticBelyiPair.ncard_restrict_preimage_singleton` points
+  in each fibre.
 * {forward}`TauCeti.AnalyticBelyiPair.instPathConnectedSpacePreimageRange`: the total space of this
   cover is path connected.
 * {forward}`TauCeti.AnalyticBelyiPair.isoClass`, {forward}`TauCeti.AnalyticBelyiPair.isoClass_eq`:
@@ -106,14 +108,14 @@ open RiemannSurface ThricePuncturedSphere
 open scoped ContDiff in
 /-- An *analytic Belyi pair*: a compact connected Riemann surface
 {forward (full := TauCeti.AnalyticBelyiPair.X)}`X`, carried by the unbundled instances on its type,
-together with a finite holomorphic map `β : X → OnePoint ℂ` to the Riemann sphere, the *Belyi map*,
-all of whose branch values lie in `{0, 1, ∞}`.
+together with a finite holomorphic map $`\beta : X \to \operatorname{OnePoint}(\mathbb{C})` to the
+Riemann sphere, the *Belyi map*, all of whose branch values lie in $`\{0, 1, \infty\}`.
 
 On a compact connected surface every nonconstant holomorphic map is finite, so
 {forward (full := TauCeti.AnalyticBelyiPair.β)}`β` is just a nonconstant holomorphic map
 ({forward}`TauCeti.AnalyticBelyiPair.ofIsCoveringMapOn` builds a pair from these data). The
 condition on the branch values says that {forward (full := TauCeti.AnalyticBelyiPair.β)}`β` is a
-covering map over the complement of `{0, 1, ∞}`
+covering map over the complement of $`\{0, 1, \infty\}`
 ({forward}`TauCeti.AnalyticBelyiPair.isCoveringMapOn`). -/
 structure AnalyticBelyiPair : Type (u + 1) where
   /-- The Riemann surface of the pair. -/
@@ -144,7 +146,7 @@ instance : IsEmpty {P : AnalyticBelyiPair.{u} // degree P.β = 0} :=
 /-! ### Belyi maps as coverings -/
 
 /-- The Belyi map of an analytic Belyi pair is a covering map over the complement of
-`{0, 1, ∞}`. -/
+$`\{0, 1, \infty\}`. -/
 theorem isCoveringMapOn :
     IsCoveringMapOn P.β ({((0 : ℂ) : OnePoint ℂ), ((1 : ℂ) : OnePoint ℂ), ∞}ᶜ) :=
   (P.β.isCoveringMapOn_iff _).2 <| compl_subset_compl.2 fun _ hy ↦ by
@@ -152,7 +154,7 @@ theorem isCoveringMapOn :
 
 open scoped ContDiff in
 /-- An analytic Belyi pair from a nonconstant holomorphic map {lean}`f` from a compact connected
-Riemann surface to the sphere which is a covering map over the complement of `{0, 1, ∞}`. -/
+Riemann surface to the sphere which is a covering map over the complement of $`\{0, 1, \infty\}`. -/
 -- The body is exposed so that the surface of the pair is `X` by definition.
 @[expose]
 def ofIsCoveringMapOn (X : Type u) [TopologicalSpace X] [ChartedSpace ℂ X]
@@ -179,7 +181,7 @@ theorem coe_β_ofIsCoveringMapOn (X : Type u) [TopologicalSpace X] [ChartedSpace
     ⇑(ofIsCoveringMapOn X hf hne hcov).β = f :=
   FiniteHolomorphicMap.coe_ofMDifferentiable hf hne
 
-/-- Away from `{0, 1, ∞}`, every fibre of the Belyi map has as many points as its degree. -/
+/-- Away from $`\{0, 1, \infty\}`, every fibre of the Belyi map has as many points as its degree. -/
 theorem ncard_preimage_singleton {y : OnePoint ℂ}
     (hy : y ∉ ({((0 : ℂ) : OnePoint ℂ), ((1 : ℂ) : OnePoint ℂ), ∞} : Set (OnePoint ℂ))) :
     (P.β ⁻¹' {y}).ncard = degree P.β := by
@@ -302,8 +304,9 @@ theorem mdifferentiable_of_β {P : AnalyticBelyiPair.{u}} {Q : AnalyticBelyiPair
 /-! ### The cover of the thrice-punctured sphere -/
 
 /-- The Belyi map restricted to the points of {name}`X` over the thrice-punctured sphere
-`ℂ ∖ {0, 1}`, as a map to `ℂ ∖ {0, 1}`: this is the finite cover of the thrice-punctured sphere
-attached to the pair ({forward}`TauCeti.AnalyticBelyiPair.isCoveringMap_restrict`). -/
+$`\mathbb{C} \setminus \{0, 1\}`, as a map to $`\mathbb{C} \setminus \{0, 1\}`: this is the finite
+cover of the thrice-punctured sphere attached to the pair
+({forward}`TauCeti.AnalyticBelyiPair.isCoveringMap_restrict`). -/
 def restrict : P.β ⁻¹' range toOnePoint → ThricePuncturedSphere :=
   restrictOver P.β
 
@@ -314,7 +317,7 @@ theorem coe_restrict_apply (x : P.β ⁻¹' range toOnePoint) :
   coe_restrictOver_apply P.β x
 
 /-- *The cover attached to an analytic Belyi pair.* The Belyi map restricted over the
-thrice-punctured sphere `ℂ ∖ {0, 1}` is a covering map. -/
+thrice-punctured sphere $`\mathbb{C} \setminus \{0, 1\}` is a covering map. -/
 theorem isCoveringMap_restrict : IsCoveringMap P.restrict :=
   isCoveringMap_restrictOver <| by
     convert P.isCoveringMapOn using 1
@@ -322,7 +325,7 @@ theorem isCoveringMap_restrict : IsCoveringMap P.restrict :=
     simp only [mem_compl_iff, mem_marked, mem_insert_iff, mem_singleton_iff]
 
 /-- The unbranched cover of the topological branched cover underlying a pair is the cover of
-`ℂ ∖ {0, 1}` attached to the pair. -/
+$`\mathbb{C} \setminus \{0, 1\}` attached to the pair. -/
 @[simp]
 theorem restrict_toTopBranchedCover {n : ℕ} (hdegree : degree P.β = n) :
     (P.toTopBranchedCover hdegree).restrict = P.restrict :=
@@ -331,19 +334,20 @@ theorem restrict_toTopBranchedCover {n : ℕ} (hdegree : degree P.β = n) :
   funext fun z ↦ Subtype.ext <| OnePoint.coe_injective <|
     ((P.toTopBranchedCover hdegree).coe_restrict_apply z).trans (P.coe_restrict_apply z).symm
 
-/-- The points of {name}`X` over a point {lean}`z` of `ℂ ∖ {0, 1}` are the fibre of the Belyi map
-over {lean}`z`. -/
+/-- The points of {name}`X` over a point {lean}`z` of $`\mathbb{C} \setminus \{0, 1\}` are the fibre
+of the Belyi map over {lean}`z`. -/
 theorem image_val_restrict_preimage_singleton (z : ThricePuncturedSphere) :
     (↑) '' (P.restrict ⁻¹' {z}) = P.β ⁻¹' {toOnePoint z} :=
   image_val_restrictOver_preimage_singleton P.β z
 
-/-- Every fibre of the cover of `ℂ ∖ {0, 1}` attached to an analytic Belyi pair is finite. -/
+/-- Every fibre of the cover of $`\mathbb{C} \setminus \{0, 1\}` attached to an analytic Belyi pair
+is finite. -/
 theorem finite_restrict_preimage_singleton (z : ThricePuncturedSphere) :
     (P.restrict ⁻¹' {z}).Finite :=
   finite_restrictOver_preimage_singleton P.β (P.β.finite_fiber _)
 
-/-- The cover of `ℂ ∖ {0, 1}` attached to an analytic Belyi pair has as many sheets as the degree
-of the Belyi map. -/
+/-- The cover of $`\mathbb{C} \setminus \{0, 1\}` attached to an analytic Belyi pair has as many
+sheets as the degree of the Belyi map. -/
 theorem ncard_restrict_preimage_singleton (z : ThricePuncturedSphere) :
     (P.restrict ⁻¹' {z}).ncard = degree P.β := by
   rw [restrict, ncard_restrictOver_preimage_singleton]
@@ -353,15 +357,15 @@ theorem ncard_restrict_preimage_singleton (z : ThricePuncturedSphere) :
     exact mem_range_self z
   simpa only [mem_compl_iff, mem_marked, mem_insert_iff, mem_singleton_iff] using hz
 
-/-- A numbering of a fibre of the cover of `ℂ ∖ {0, 1}` attached to an analytic Belyi pair by
-{lean}`Fin n` determines the degree of the pair: it is {lean}`n`. -/
+/-- A numbering of a fibre of the cover of $`\mathbb{C} \setminus \{0, 1\}` attached to an analytic
+Belyi pair by {lean}`Fin n` determines the degree of the pair: it is {lean}`n`. -/
 theorem degree_β_eq_of_restrict_preimage_singleton_equiv {z : ThricePuncturedSphere} {n : ℕ}
     (ν : P.restrict ⁻¹' {z} ≃ Fin n) : degree P.β = n := by
   rw [← P.ncard_restrict_preimage_singleton z, ← Nat.card_coe_set_eq, Nat.card_congr ν,
     Nat.card_fin]
 
-/-- Every fibre of the cover of `ℂ ∖ {0, 1}` attached to an analytic Belyi pair can be numbered by
-{lean}`Fin (degree P.β)`. -/
+/-- Every fibre of the cover of $`\mathbb{C} \setminus \{0, 1\}` attached to an analytic Belyi pair
+can be numbered by {lean}`Fin (degree P.β)`. -/
 theorem nonempty_restrict_preimage_singleton_equiv (z : ThricePuncturedSphere) :
     Nonempty (P.restrict ⁻¹' {z} ≃ Fin (degree P.β)) := by
   have := (P.finite_restrict_preimage_singleton z).to_subtype
@@ -370,9 +374,10 @@ theorem nonempty_restrict_preimage_singleton_equiv (z : ThricePuncturedSphere) :
 
 /-! ### The monodromy triple -/
 
-/-- *The permutation triple of an analytic Belyi pair*, up to isomorphism: the isomorphism class
-of the monodromy triple of the cover of `ℂ ∖ {0, 1}` attached to the pair. It is computed by any
-numbering of the fibre over $`1/2` ({forward}`TauCeti.AnalyticBelyiPair.isoClass_eq`). -/
+/-- *The permutation triple of an analytic Belyi pair*, up to isomorphism: the isomorphism class of
+the monodromy triple of the cover of $`\mathbb{C} \setminus \{0, 1\}` attached to the pair. It is
+computed by any numbering of the fibre over $`1/2`
+({forward}`TauCeti.AnalyticBelyiPair.isoClass_eq`). -/
 def isoClass : PermutationTriple.IsoClass (degree P.β) :=
   .mk (P.isCoveringMap_restrict.monodromyTriple
     (P.nonempty_restrict_preimage_singleton_equiv basePt).some)
@@ -383,9 +388,9 @@ theorem isoClass_eq (ν : P.restrict ⁻¹' {basePt} ≃ Fin (degree P.β)) :
     P.isoClass = .mk (P.isCoveringMap_restrict.monodromyTriple ν) :=
   P.isCoveringMap_restrict.isoClass_monodromyTriple_eq _ _
 
-/-- The cover of `ℂ ∖ {0, 1}` attached to a pair and the unbranched part of the topological branched
-cover underlying the pair have isomorphic monodromy triples, whatever the numberings of their
-fibres. -/
+/-- The cover of $`\mathbb{C} \setminus \{0, 1\}` attached to a pair and the unbranched part of the
+topological branched cover underlying the pair have isomorphic monodromy triples, whatever the
+numberings of their fibres. -/
 theorem isoClass_monodromyTriple_toTopBranchedCover {n : ℕ} (hdegree : degree P.β = n)
     (ν : P.restrict ⁻¹' {basePt} ≃ Fin n)
     (ν' : (P.toTopBranchedCover hdegree).restrict ⁻¹' {basePt} ≃ Fin n) :

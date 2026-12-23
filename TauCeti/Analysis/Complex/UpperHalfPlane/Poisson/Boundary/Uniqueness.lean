@@ -11,29 +11,35 @@ import Mathlib.MeasureTheory.Function.Jacobian
 import TauCeti.Analysis.Complex.Radial.Uniqueness
 import TauCeti.Analysis.Complex.UpperHalfPlane.Cayley
 import TauCeti.Analysis.Complex.UpperHalfPlane.Nontangential.Cayley
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness for boundary functions of bounded holomorphic functions on the half-plane
 
-If the boundary function `F*` of a bounded holomorphic function `F` on the upper half-plane `ℂ₊`
-vanishes on a set of positive measure, then `F` vanishes on `ℂ₊`
-(`TauCeti.eqOn_zero_of_upperHalfPlaneBoundaryFun_eq_zero`); more generally, if `F* = c` on a set of
-positive measure then `F = c` (`TauCeti.eqOn_const_of_upperHalfPlaneBoundaryFun_eq`).
+If the boundary function $`F^*` of a bounded holomorphic function $`F` on the upper half-plane
+$`\mathbb{C}_+` vanishes on a set of positive measure, then $`F` vanishes on $`\mathbb{C}_+`
+({forward}`TauCeti.eqOn_zero_of_upperHalfPlaneBoundaryFun_eq_zero`); more generally, if $`F^* = c`
+on a set of positive measure then $`F = c`
+({forward}`TauCeti.eqOn_const_of_upperHalfPlaneBoundaryFun_eq`).
 
 The proof transports the F. and M. Riesz uniqueness theorem on the disc,
-`TauCeti.eqOn_const_ball_of_tendsto_circleMap`, through the Cayley transform. The inverse Cayley
-transform `w ↦ i (1 + w) / (1 - w)` maps the radius of the unit disc ending at
-`ζ = (x - i) / (x + i)` to an arc ending at `x`, inside every cone at `x` near `x`
-(`TauCeti.tendsto_I_mul_one_add_div_one_sub_nontangentialFilter`): along it
-`|Re z - x| = |x| (1 - r) / (1 + r) · Im z`. So the radial limits of `F` transported to the disc
-are the nontangential limits of `F`. The point `ζ` is `e^{iθ}` for the Cayley angle
-`θ = π + 2 arctan x` (`TauCeti.exp_cayleyAngle_mul_I`), and `θ ↦ tan ((θ - π) / 2)` is
-differentiable on `(0, 2π)`, so these angles form a set of positive measure when the points `x` do.
+{name}`TauCeti.eqOn_const_ball_of_tendsto_circleMap`, through the Cayley transform. The inverse
+Cayley transform $`w \mapsto i (1 + w) / (1 - w)` maps the radius of the unit disc ending at
+$`\zeta = (x - i) / (x + i)` to an arc ending at $`x`, inside every cone at $`x` near $`x`
+({name}`TauCeti.tendsto_I_mul_one_add_div_one_sub_nontangentialFilter`): along it
+$`|\operatorname{Re} z - x| = |x| (1 - r) / (1 + r) \cdot \operatorname{Im} z`. So the radial limits
+of $`F` transported to the disc are the nontangential limits of $`F`. The point $`\zeta` is
+$`e^{i\theta}` for the Cayley angle $`\theta = \pi + 2 \arctan x`
+({name}`TauCeti.exp_cayleyAngle_mul_I`), and $`\theta \mapsto \tan ((\theta - \pi) / 2)` is
+differentiable on $`(0, 2\pi)`, so these angles form a set of positive measure when the points $`x`
+do.
 
 ## References
 
-* J. B. Garnett, *Bounded Analytic Functions*, revised 1st ed., Springer (2007), Chapter II.
-* F. Riesz and M. Riesz, *Über die Randwerte einer analytischen Funktion*, Quatrième Congrès des
+* J. B. Garnett, _Bounded Analytic Functions_, revised 1st ed., Springer (2007), Chapter II.
+* F. Riesz and M. Riesz, _Über die Randwerte einer analytischen Funktion_, Quatrième Congrès des
   Mathématiciens Scandinaves, Stockholm (1916), 27–44.
 -/
 
@@ -47,9 +53,9 @@ open UpperHalfPlane (upperHalfPlaneSet)
 
 namespace TauCeti
 
-/-- **Uniqueness for boundary functions.** If `F` is holomorphic and bounded on `ℂ₊` and its
-boundary function `F*` equals `c` almost everywhere on a set `A` of positive measure, then `F` is
-the constant `c` on `ℂ₊`. -/
+/-- *Uniqueness for boundary functions.* If {lean}`F` is holomorphic and bounded on $`\mathbb{C}_+`
+and its boundary function $`F^*` equals {lean}`c` almost everywhere on a set {lean}`A` of positive
+measure, then {lean}`F` is the constant {lean}`c` on $`\mathbb{C}_+`. -/
 theorem eqOn_const_of_upperHalfPlaneBoundaryFun_eq {F : ℂ → ℂ} {S : ℝ} {A : Set ℝ} {c : ℂ}
     (hF : DifferentiableOn ℂ F upperHalfPlaneSet) (hS : ∀ z ∈ upperHalfPlaneSet, ‖F z‖ ≤ S)
     (hA : volume A ≠ 0) (hFA : ∀ᵐ x, x ∈ A → upperHalfPlaneBoundaryFun F x = c) :
@@ -87,9 +93,9 @@ theorem eqOn_const_of_upperHalfPlaneBoundaryFun_eq {F : ℂ → ℂ} {S : ℝ} {
   have := hgc (bijOn_sub_I_div_add_I_upperHalfPlaneSet.mapsTo hz)
   simpa [g, I_mul_one_add_sub_I_div_add_I_div_one_sub hzI] using this
 
-/-- **Uniqueness for boundary functions**, the case `c = 0`. If `F` is holomorphic and bounded on
-`ℂ₊` and its boundary function `F*` vanishes almost everywhere on a set of positive measure, then
-`F ≡ 0` on `ℂ₊`. -/
+/-- *Uniqueness for boundary functions*, the case $`c = 0`. If {lean}`F` is holomorphic and bounded
+on $`\mathbb{C}_+` and its boundary function $`F^*` vanishes almost everywhere on a set of positive
+measure, then $`F \equiv 0` on $`\mathbb{C}_+`. -/
 theorem eqOn_zero_of_upperHalfPlaneBoundaryFun_eq_zero {F : ℂ → ℂ} {S : ℝ} {A : Set ℝ}
     (hF : DifferentiableOn ℂ F upperHalfPlaneSet) (hS : ∀ z ∈ upperHalfPlaneSet, ‖F z‖ ≤ S)
     (hA : volume A ≠ 0) (hFA : ∀ᵐ x, x ∈ A → upperHalfPlaneBoundaryFun F x = 0) :

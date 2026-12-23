@@ -11,6 +11,9 @@ public import TauCeti.Analysis.Complex.RiemannSurface.SphereMap
 public import Mathlib.Topology.Sheaves.Functors
 public import Mathlib.CategoryTheory.Linear.FunctorCategory
 import TauCeti.Topology.ContinuousOn.PuncturedNhds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local trivializations of divisor sheaves
@@ -21,14 +24,18 @@ only at its centre, multiplication by a power of the centered coordinate gives t
 trivialization. These are isomorphisms of the actual sheaves, compatible with restriction to
 arbitrary smaller opens, which need not be connected.
 
-Multiplication by a function meromorphic on all of `X`, whose order at each point is the
-difference `D - E` of two divisors, gives an isomorphism `divisorSheaf D ≅ divisorSheaf E` on
-the whole surface (`divisorSheafGlobalMulIso`). It depends only on the punctured germs of the
-multiplier, and is compatible with inverses and products of multipliers. This is used for the
-invariance of divisor sheaves under linear equivalence. If the order of the multiplier is only
-bounded below by `D - E`, multiplication is still a morphism `divisorSheaf D ⟶ divisorSheaf E`
-(`divisorSheafGlobalMul`). It is additive in the multiplier, is `c` times the inclusion
-`𝒪_D ⟶ 𝒪_E` for a constant multiplier `c`, and commutes with the inclusions of divisor sheaves.
+Multiplication by a function meromorphic on all of $`X`, whose order at each point is the difference
+$`D - E` of two divisors, gives an isomorphism
+$`\operatorname{divisorSheaf}(D) \cong \operatorname{divisorSheaf}(E)` on the whole surface
+({forward (full := TauCeti.RiemannSurface.divisorSheafGlobalMulIso)}`divisorSheafGlobalMulIso`). It
+depends only on the punctured germs of the multiplier, and is compatible with inverses and products
+of multipliers. This is used for the invariance of divisor sheaves under linear equivalence. If the
+order of the multiplier is only bounded below by $`D - E`, multiplication is still a morphism
+$`\operatorname{divisorSheaf}(D) \longrightarrow \operatorname{divisorSheaf}(E)`
+({forward (full := TauCeti.RiemannSurface.divisorSheafGlobalMul)}`divisorSheafGlobalMul`). It is
+additive in the multiplier, is $`c` times the inclusion
+$`\mathcal{O}_D \longrightarrow \mathcal{O}_E` for a constant multiplier $`c`, and commutes with the
+inclusions of divisor sheaves.
 
 Divisor sections have normalized values at allowed poles. Consequently multiplication is
 followed by filling removable singularities and then restoring these normalized values. This
@@ -36,7 +43,7 @@ step is essential for the inverse map even when the divisor has a negative coeff
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81,
   Springer, 1981, §16 (the locally free sheaf associated with a divisor).
 -/
 
@@ -107,8 +114,8 @@ private theorem inverse_order {D E : WeilDivisor X} {h : X → ℂ} {x : X}
   norm_cast
   linarith
 
-/-- Multiplication by `h` on the sections of divisor sheaves over `U`, as a morphism of complex
-vector spaces. -/
+/-- Multiplication by {lean}`h` on the sections of divisor sheaves over {lean}`U`, as a morphism of
+complex vector spaces. -/
 private def multiplyHom {D E : WeilDivisor X} {U : Opens X} (h : X → ℂ)
     (hh : ∀ x ∈ U, MeromorphicAt h x)
     (ho : ∀ x ∈ U, ((D x - E x : ℤ) : WithTop ℤ) ≤ meromorphicOrderAt h x) :
@@ -163,7 +170,7 @@ private theorem multiplyHom_naturality {D E : WeilDivisor X} {V W : Opens X}
   rw [divisorSheafSectionsEquiv_map, multiplyHom_apply]
   exact hy.trans ((congrArg (h (y : X) * ·) hres).trans hy'.symm)
 
-/-- Multiplication by `k` undoes multiplication by `h` if `k h = 1` on punctured
+/-- Multiplication by {lean}`k` undoes multiplication by {lean}`h` if {lean}`k * h = 1` on punctured
 neighbourhoods. -/
 private theorem multiplyHom_comp_multiplyHom {D E : WeilDivisor X} {U : Opens X} {h k : X → ℂ}
     (hh : ∀ x ∈ U, MeromorphicAt h x)
@@ -290,8 +297,8 @@ private theorem divisorSheaf_hom_ext_nhdsNE {D E : WeilDivisor X}
 
 /-! ### Multiplication morphisms -/
 
-/-- A constant multiplier satisfies the order bound `D - E` of a multiplication `𝒪_D ⟶ 𝒪_E`
-when `D ≤ E`. -/
+/-- A constant multiplier satisfies the order bound $`D - E` of a multiplication
+$`\mathcal{O}_D \longrightarrow \mathcal{O}_E` when $`D \le E`. -/
 theorem sub_le_meromorphicOrderAt_const {D E : WeilDivisor X} (hDE : D ≤ E) (c : ℂ) (x : X) :
     ((D x - E x : ℤ) : WithTop ℤ) ≤ meromorphicOrderAt (fun _ ↦ c) x := by
   classical
@@ -300,8 +307,8 @@ theorem sub_le_meromorphicOrderAt_const {D E : WeilDivisor X} (hDE : D ≤ E) (c
   · exact le_top
   · exact_mod_cast sub_nonpos.2 (hDE x)
 
-/-- Order bounds of multipliers add up along products: if `h` and `k` satisfy the bounds `D - E`
-and `E - F` at `x`, then `h * k` satisfies the bound `D - F`. -/
+/-- Order bounds of multipliers add up along products: if {lean}`h` and {lean}`k` satisfy the bounds
+$`D - E` and $`E - F` at {lean}`x`, then $`h \cdot k` satisfies the bound $`D - F`. -/
 theorem sub_le_meromorphicOrderAt_mul {D E F : WeilDivisor X} {h k : X → ℂ} {x : X}
     (hh : MeromorphicAt h x) (hk : MeromorphicAt k x)
     (ho : ((D x - E x : ℤ) : WithTop ℤ) ≤ meromorphicOrderAt h x)
@@ -310,18 +317,19 @@ theorem sub_le_meromorphicOrderAt_mul {D E F : WeilDivisor X} {h k : X → ℂ} 
   rw [meromorphicOrderAt_mul hh hk, ← sub_add_sub_cancel (D x) (E x) (F x), WithTop.coe_add]
   exact add_le_add ho hok
 
-/-- **Multiplication by a meromorphic function as a morphism `𝒪_D ⟶ 𝒪_E`.** If `h` is meromorphic
-at every point and its order at each point is at least the difference of the coefficients of `D`
-and `E`, multiplication by `h` sends sections of `𝒪_D` to sections of `𝒪_E`. Sections are
-normalized after multiplication. Unlike for `divisorSheafGlobalMulIso`, the order of `h` may
-exceed `D - E`, and `h` may be zero. -/
+/-- *Multiplication by a meromorphic function as a morphism
+$`\mathcal{O}_D \longrightarrow \mathcal{O}_E`.* If {lean}`h` is meromorphic at every point and its
+order at each point is at least the difference of the coefficients of {lean}`D` and {lean}`E`,
+multiplication by {lean}`h` sends sections of $`\mathcal{O}_D` to sections of $`\mathcal{O}_E`.
+Sections are normalized after multiplication. Unlike for {forward}`divisorSheafGlobalMulIso`, the
+order of {lean}`h` may exceed $`D - E`, and {lean}`h` may be zero. -/
 def divisorSheafGlobalMul (D E : WeilDivisor X) (h : X → ℂ) (hh : ∀ x, MeromorphicAt h x)
     (ho : ∀ x, ((D x - E x : ℤ) : WithTop ℤ) ≤ meromorphicOrderAt h x) :
     divisorSheaf D ⟶ divisorSheaf E where
   hom.app U := multiplyHom (U := U.unop) h (fun x _ ↦ hh x) fun x _ ↦ ho x
   hom.naturality _ _ i := multiplyHom_naturality i.unop h _ _ _ _
 
-/-- The sheaf components of `divisorSheafGlobalMul` are the multiplication morphisms. -/
+/-- The sheaf components of {name}`divisorSheafGlobalMul` are the multiplication morphisms. -/
 private theorem divisorSheafGlobalMul_hom_app_eq {D E : WeilDivisor X} (h : X → ℂ)
     (hh : ∀ x, MeromorphicAt h x)
     (ho : ∀ x, ((D x - E x : ℤ) : WithTop ℤ) ≤ meromorphicOrderAt h x) (U : Opens X) :
@@ -329,7 +337,7 @@ private theorem divisorSheafGlobalMul_hom_app_eq {D E : WeilDivisor X} (h : X �
       multiplyHom h (fun x _ ↦ hh x) fun x _ ↦ ho x :=
   rfl
 
-/-- The section map of `divisorSheafGlobalMul` multiplies meromorphic representatives, fills
+/-- The section map of {name}`divisorSheafGlobalMul` multiplies meromorphic representatives, fills
 removable singularities and sets the values at the target's allowed poles to zero. -/
 theorem divisorSheafGlobalMul_hom_app {D E : WeilDivisor X} (h : X → ℂ)
     (hh : ∀ x, MeromorphicAt h x)
@@ -341,8 +349,8 @@ theorem divisorSheafGlobalMul_hom_app {D E : WeilDivisor X} (h : X → ℂ)
   rw [divisorSheafGlobalMul_hom_app_eq]
   exact multiplyHom_apply_val h _ _ f
 
-/-- On a punctured neighbourhood of each point, the section map of `divisorSheafGlobalMul` is
-pointwise multiplication by `h`. -/
+/-- On a punctured neighbourhood of each point, the section map of {name}`divisorSheafGlobalMul` is
+pointwise multiplication by {lean}`h`. -/
 theorem divisorSheafGlobalMul_hom_app_eventuallyEq {D E : WeilDivisor X} (h : X → ℂ)
     (hh : ∀ x, MeromorphicAt h x)
     (ho : ∀ x, ((D x - E x : ℤ) : WithTop ℤ) ≤ meromorphicOrderAt h x) (U : Opens X)
@@ -352,7 +360,7 @@ theorem divisorSheafGlobalMul_hom_app_eventuallyEq {D E : WeilDivisor X} (h : X 
   rw [divisorSheafGlobalMul_hom_app_eq, multiplyHom_apply]
   exact multiplySection_eventuallyEq h _ _ _ x
 
-/-- `divisorSheafGlobalMul` depends only on the punctured germs of the multiplier. -/
+/-- {name}`divisorSheafGlobalMul` depends only on the punctured germs of the multiplier. -/
 theorem divisorSheafGlobalMul_congr {D E : WeilDivisor X} {h k : X → ℂ}
     (hh : ∀ x, MeromorphicAt h x)
     (ho : ∀ x, ((D x - E x : ℤ) : WithTop ℤ) ≤ meromorphicOrderAt h x)
@@ -366,7 +374,8 @@ theorem divisorSheafGlobalMul_congr {D E : WeilDivisor X} {h k : X → ℂ}
     (tendsto_subtype_val_nhdsNE x).eventually (heq x)] with y hy hy' hhk
   rw [hy, hy', hhk]
 
-/-- **Composition.** Multiplying by `h` and then by `k` is multiplication by `h * k`. -/
+/-- *Composition.* Multiplying by {lean}`h` and then by {lean}`k` is multiplication by $`h \cdot k`.
+-/
 @[reassoc (attr := simp)]
 theorem divisorSheafGlobalMul_comp {D E F : WeilDivisor X} {h k : X → ℂ}
     (hh : ∀ x, MeromorphicAt h x)
@@ -386,8 +395,9 @@ theorem divisorSheafGlobalMul_comp {D E F : WeilDivisor X} {h k : X → ℂ}
 
 /-- Multiplication by a function meromorphic at every point, whose order at each point is the
 difference of the coefficients of two divisors, identifies their sheaves on the whole surface.
-Sections are normalized after multiplication. Unlike `divisorSheafMulIso`, no open subset or
-pullback is involved, so the isomorphism can be pushed through any functor of sheaves on `X`. -/
+Sections are normalized after multiplication. Unlike {name}`divisorSheafMulIso`, no open subset or
+pullback is involved, so the isomorphism can be pushed through any functor of sheaves on {lean}`X`.
+-/
 def divisorSheafGlobalMulIso (D E : WeilDivisor X) (h : X → ℂ) (hh : ∀ x, MeromorphicAt h x)
     (ho : ∀ x, meromorphicOrderAt h x = ((D x - E x : ℤ) : WithTop ℤ)) :
     divisorSheaf D ≅ divisorSheaf E := by
@@ -397,7 +407,7 @@ def divisorSheafGlobalMulIso (D E : WeilDivisor X) (h : X → ℂ) (hh : ∀ x, 
   intro V W i
   exact multiplyHom_naturality i.unop h _ _ _ _
 
-/-- The forward map of `divisorSheafGlobalMulIso` is the multiplication morphism. -/
+/-- The forward map of {name}`divisorSheafGlobalMulIso` is the multiplication morphism. -/
 theorem divisorSheafGlobalMulIso_hom {D E : WeilDivisor X} (h : X → ℂ)
     (hh : ∀ x, MeromorphicAt h x)
     (ho : ∀ x, meromorphicOrderAt h x = ((D x - E x : ℤ) : WithTop ℤ)) :
@@ -408,7 +418,7 @@ theorem divisorSheafGlobalMulIso_hom {D E : WeilDivisor X} (h : X → ℂ)
   funext U
   rfl
 
-/-- The inverse sheaf components of `divisorSheafGlobalMulIso` are multiplication by the
+/-- The inverse sheaf components of {name}`divisorSheafGlobalMulIso` are multiplication by the
 reciprocal of the generator. -/
 private theorem divisorSheafGlobalMulIso_inv_hom_app {D E : WeilDivisor X} (h : X → ℂ)
     (hh : ∀ x, MeromorphicAt h x)
@@ -417,7 +427,7 @@ private theorem divisorSheafGlobalMulIso_inv_hom_app {D E : WeilDivisor X} (h : 
       multiplyHom h⁻¹ (fun x _ ↦ (hh x).inv) fun x _ ↦ inverse_order (ho x) :=
   rfl
 
-/-- The forward section map of `divisorSheafGlobalMulIso` multiplies meromorphic
+/-- The forward section map of {name}`divisorSheafGlobalMulIso` multiplies meromorphic
 representatives, fills removable singularities and sets the values at the target's allowed
 poles to zero. -/
 theorem divisorSheafGlobalMulIso_hom_app {D E : WeilDivisor X} (h : X → ℂ)
@@ -431,7 +441,7 @@ theorem divisorSheafGlobalMulIso_hom_app {D E : WeilDivisor X} (h : X → ℂ)
   rw [divisorSheafGlobalMulIso_hom]
   exact divisorSheafGlobalMul_hom_app h hh _ U f
 
-/-- The inverse section map of `divisorSheafGlobalMulIso` multiplies by the reciprocal of the
+/-- The inverse section map of {name}`divisorSheafGlobalMulIso` multiplies by the reciprocal of the
 generator, with the same normalization. -/
 theorem divisorSheafGlobalMulIso_inv_app {D E : WeilDivisor X} (h : X → ℂ)
     (hh : ∀ x, MeromorphicAt h x)
@@ -445,7 +455,7 @@ theorem divisorSheafGlobalMulIso_inv_app {D E : WeilDivisor X} (h : X → ℂ)
   exact multiplyHom_apply_val h⁻¹ _ _ f
 
 /-- On a punctured neighbourhood of each point, the forward section map of
-`divisorSheafGlobalMulIso` is pointwise multiplication by the generator. -/
+{name}`divisorSheafGlobalMulIso` is pointwise multiplication by the generator. -/
 theorem divisorSheafGlobalMulIso_hom_app_eventuallyEq {D E : WeilDivisor X} (h : X → ℂ)
     (hh : ∀ x, MeromorphicAt h x)
     (ho : ∀ x, meromorphicOrderAt h x = ((D x - E x : ℤ) : WithTop ℤ)) (U : Opens X)
@@ -457,7 +467,7 @@ theorem divisorSheafGlobalMulIso_hom_app_eventuallyEq {D E : WeilDivisor X} (h :
   exact divisorSheafGlobalMul_hom_app_eventuallyEq h hh _ U f x
 
 /-- On a punctured neighbourhood of each point, the inverse section map of
-`divisorSheafGlobalMulIso` is pointwise multiplication by the reciprocal of the generator. -/
+{name}`divisorSheafGlobalMulIso` is pointwise multiplication by the reciprocal of the generator. -/
 theorem divisorSheafGlobalMulIso_inv_app_eventuallyEq {D E : WeilDivisor X} (h : X → ℂ)
     (hh : ∀ x, MeromorphicAt h x)
     (ho : ∀ x, meromorphicOrderAt h x = ((D x - E x : ℤ) : WithTop ℤ)) (U : Opens X)
@@ -468,7 +478,7 @@ theorem divisorSheafGlobalMulIso_inv_app_eventuallyEq {D E : WeilDivisor X} (h :
   rw [divisorSheafGlobalMulIso_inv_hom_app, multiplyHom_apply]
   exact multiplySection_eventuallyEq h⁻¹ _ _ _ x
 
-/-- `divisorSheafGlobalMulIso` depends only on the punctured germs of its generator. -/
+/-- {name}`divisorSheafGlobalMulIso` depends only on the punctured germs of its generator. -/
 theorem divisorSheafGlobalMulIso_congr {D E : WeilDivisor X} {h k : X → ℂ}
     (hh : ∀ x, MeromorphicAt h x)
     (ho : ∀ x, meromorphicOrderAt h x = ((D x - E x : ℤ) : WithTop ℤ))
@@ -480,7 +490,7 @@ theorem divisorSheafGlobalMulIso_congr {D E : WeilDivisor X} {h k : X → ℂ}
   rw [divisorSheafGlobalMulIso_hom, divisorSheafGlobalMulIso_hom]
   exact divisorSheafGlobalMul_congr _ _ _ _ heq
 
-/-- Multiplication by a generator which is `1` on punctured neighbourhoods is the identity of
+/-- Multiplication by a generator which is $`1` on punctured neighbourhoods is the identity of
 the divisor sheaf. -/
 theorem divisorSheafGlobalMulIso_eq_refl {D : WeilDivisor X} {h : X → ℂ}
     (hh : ∀ x, MeromorphicAt h x)
@@ -492,8 +502,8 @@ theorem divisorSheafGlobalMulIso_eq_refl {D : WeilDivisor X} {h : X → ℂ}
     (tendsto_subtype_val_nhdsNE x).eventually (h₁ x)] with y hy hy₁
   simp [hy, hy₁]
 
-/-- The inverse of multiplication by `h` is multiplication by any generator which agrees with
-`h⁻¹` on punctured neighbourhoods. -/
+/-- The inverse of multiplication by {lean}`h` is multiplication by any generator which agrees with
+$`h^{-1}` on punctured neighbourhoods. -/
 theorem divisorSheafGlobalMulIso_symm {D E : WeilDivisor X} {h k : X → ℂ}
     (hh : ∀ x, MeromorphicAt h x)
     (ho : ∀ x, meromorphicOrderAt h x = ((D x - E x : ℤ) : WithTop ℤ))
@@ -507,8 +517,8 @@ theorem divisorSheafGlobalMulIso_symm {D E : WeilDivisor X} {h k : X → ℂ}
     (tendsto_subtype_val_nhdsNE x).eventually (heq x)] with y hy hy' hkh
   rw [Iso.symm_hom, hy, hy', hkh, Pi.inv_apply]
 
-/-- Composing multiplication by `h` and by `g` is multiplication by any generator which agrees
-with `h * g` on punctured neighbourhoods. -/
+/-- Composing multiplication by {lean}`h` and by {lean}`g` is multiplication by any generator which
+agrees with $`h \cdot g` on punctured neighbourhoods. -/
 theorem divisorSheafGlobalMulIso_trans {D E F : WeilDivisor X} {h g k : X → ℂ}
     (hh : ∀ x, MeromorphicAt h x)
     (ho : ∀ x, meromorphicOrderAt h x = ((D x - E x : ℤ) : WithTop ℤ))
@@ -524,8 +534,8 @@ theorem divisorSheafGlobalMulIso_trans {D E F : WeilDivisor X} {h g k : X → �
     divisorSheafGlobalMulIso_hom, divisorSheafGlobalMul_comp]
   exact divisorSheafGlobalMul_congr _ _ _ _ fun x ↦ (heq x).symm
 
-/-- **Additivity in the multiplier.** The multiplication morphisms by `h` and by `k` add up to
-the multiplication morphism by `h + k`. -/
+/-- *Additivity in the multiplier.* The multiplication morphisms by {lean}`h` and by {lean}`k` add
+up to the multiplication morphism by $`h + k`. -/
 theorem divisorSheafGlobalMul_add {D E : WeilDivisor X} {h k : X → ℂ}
     (hh : ∀ x, MeromorphicAt h x)
     (ho : ∀ x, ((D x - E x : ℤ) : WithTop ℤ) ≤ meromorphicOrderAt h x)
@@ -542,8 +552,9 @@ theorem divisorSheafGlobalMul_add {D E : WeilDivisor X} {h k : X → ℂ}
     Submodule.coe_add, Pi.add_apply]
   rw [hy'', hy, hy', Pi.add_apply, add_mul]
 
-/-- **Constant multipliers.** For `D ≤ E`, multiplication by a constant `c` is `c` times the
-inclusion `𝒪_D ⟶ 𝒪_E`. The scalar multiple is taken in the `ℂ`-linear category of presheaves. -/
+/-- *Constant multipliers.* For $`D \le E`, multiplication by a constant {lean}`c` is {lean}`c`
+times the inclusion $`\mathcal{O}_D \longrightarrow \mathcal{O}_E`. The scalar multiple is taken in
+the $`\mathbb{C}`-linear category of presheaves. -/
 theorem divisorSheafGlobalMul_const_hom {D E : WeilDivisor X} (hDE : D ≤ E) (c : ℂ) :
     (divisorSheafGlobalMul D E (fun _ ↦ c) (fun x ↦ meromorphicAt_const c x)
       (sub_le_meromorphicOrderAt_const hDE c)).hom = c • (divisorSheafMapOfLE hDE).hom := by
@@ -555,7 +566,8 @@ theorem divisorSheafGlobalMul_const_hom {D E : WeilDivisor X} (hDE : D ≤ E) (c
   rw [hy, hy', smul_eq_mul]
 
 /-- Multiplication morphisms commute with the inclusions of divisor sheaves in the source:
-restricting multiplication by `h` along `𝒪_D ⟶ 𝒪_{D'}` is multiplication by `h` on `𝒪_D`. -/
+restricting multiplication by {lean}`h` along $`\mathcal{O}_D \longrightarrow \mathcal{O}_{D'}` is
+multiplication by {lean}`h` on $`\mathcal{O}_D`. -/
 @[reassoc (attr := simp)]
 theorem divisorSheafMapOfLE_comp_divisorSheafGlobalMul {D D' E : WeilDivisor X} (hDD' : D ≤ D')
     (h : X → ℂ) (hh : ∀ x, MeromorphicAt h x)
@@ -570,8 +582,9 @@ theorem divisorSheafMapOfLE_comp_divisorSheafGlobalMul {D D' E : WeilDivisor X} 
     divisorSheafGlobalMul_hom_app_eventuallyEq h hh _ U f x] with y hy hy' hy''
   rw [hy, hy', hy'']
 
-/-- Multiplication morphisms commute with the inclusions of divisor sheaves in the target:
-following multiplication by `h` with `𝒪_E ⟶ 𝒪_{E'}` is multiplication by `h` into `𝒪_{E'}`. -/
+/-- Multiplication morphisms commute with the inclusions of divisor sheaves in the target: following
+multiplication by {lean}`h` with $`\mathcal{O}_E \longrightarrow \mathcal{O}_{E'}` is multiplication
+by {lean}`h` into $`\mathcal{O}_{E'}`. -/
 @[reassoc (attr := simp)]
 theorem divisorSheafGlobalMul_comp_divisorSheafMapOfLE {D E E' : WeilDivisor X} (h : X → ℂ)
     (hh : ∀ x, MeromorphicAt h x)

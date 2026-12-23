@@ -16,52 +16,62 @@ import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import TauCeti.Analysis.Analytic.OfScalars
 import TauCeti.Analysis.Complex.SlitPlane
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logarithmic factor and the standard functions of singularity analysis
 
 The standard scale of singularity analysis is the family of functions
-`(1 - z) ^ (-α) * λ(z) ^ β`, where `λ(z) = z⁻¹ log (1 / (1 - z))` is the logarithmic factor
-(Flajolet–Sedgewick, (29) of Chapter VI). The transfer theorems compare a generating function with
-finitely many members of this family near its dominant singularities, and read off the asymptotics
-of its coefficients from the coefficients of those members.
+$`(1 - z)^{-\alpha} \lambda(z)^{\beta}`, where $`\lambda(z) = z^{-1} \log (1 / (1 - z))` is the
+logarithmic factor (Flajolet–Sedgewick, (29) of Chapter VI). The transfer theorems compare a
+generating function with finitely many members of this family near its dominant singularities, and
+read off the asymptotics of its coefficients from the coefficients of those members.
 
-This file defines `λ`, with its removable value `λ(0) = 1`, the functions of the standard scale and
-their Taylor coefficients, and proves the properties of `λ` that the standard scale needs:
-* `λ` is holomorphic on `{z | 1 - z ∈ slitPlane}`, the plane slit along `[1, ∞)`;
-* `λ(z) = ∫₀¹ (1 - t z)⁻¹ dt` there, so that `λ` has positive real part on the half-plane
-  `re z < 1`, in particular on the closed unit disc minus `1`;
-* `λ(z) = ∑ zⁿ / (n + 1)` on the open unit disc;
-* `λ` has positive real part on the slit disc `{‖z‖ < R, 1 - z ∈ slitPlane}` for some `R > 1`:
-  near `1` the factor `-log (1 - z)` is large with bounded imaginary part.
+This file defines $`\lambda`, with its removable value $`\lambda(0) = 1`, the functions of the
+standard scale and their Taylor coefficients, and proves the properties of $`\lambda` that the
+standard scale needs:
+* $`\lambda` is holomorphic on {lean}`{z : ℂ | 1 - z ∈ Complex.slitPlane}`, the plane slit along
+  $`[1, \infty)`;
+* $`\lambda(z) = \int_0^1 (1 - t z)^{-1} \, dt` there, so that $`\lambda` has positive real part on
+  the half-plane $`\operatorname{re} z < 1`, in particular on the closed unit disc minus $`1`;
+* $`\lambda(z) = \sum z^n / (n + 1)` on the open unit disc;
+* $`\lambda` has positive real part on the slit disc
+  $`\{\|z\| < R, 1 - z \in \operatorname{slitPlane}\}` for some $`R > 1`: near $`1` the factor
+  $`-\log (1 - z)` is large with bounded imaginary part.
 
-Consequently every function `(1 - z) ^ (-α) * λ(z) ^ β` of the standard scale is holomorphic on the
-open unit disc and on the Δ-domains `Δ(φ, R)` for `0 ≤ φ` and this `R > 1`, and its Taylor
-coefficients at `0` are the coefficients of any power series that represents it near `0`.
+Consequently every function $`(1 - z)^{-\alpha} \lambda(z)^{\beta}` of the standard scale is
+holomorphic on the open unit disc and on the Δ-domains $`\Delta(\varphi, R)` for $`0 \le \varphi`
+and this $`R > 1`, and its Taylor coefficients at $`0` are the coefficients of any power series that
+represents it near $`0`.
 
 ## Main definitions
 
-* `TauCeti.logFactor`: the logarithmic factor `λ`.
-* `TauCeti.standardFn α β`: the function `(1 - z) ^ (-α) * λ(z) ^ β`.
-* `TauCeti.standardCoeff α β n`: its `n`-th Taylor coefficient at `0`.
+* {forward}`TauCeti.logFactor`: the logarithmic factor $`\lambda`.
+* {forward_lean}`TauCeti.standardFn α β`: the function $`(1 - z)^{-\alpha} \lambda(z)^{\beta}`.
+* {forward_lean}`TauCeti.standardCoeff α β n`: its $`n`-th Taylor coefficient at $`0`.
 
 ## Main results
 
-* `TauCeti.differentiableOn_logFactor`, `TauCeti.re_logFactor_pos`, `TauCeti.hasSum_logFactor`
-  and their conjunction `TauCeti.logFactor_basic`.
-* `TauCeti.logFactor_eq_integral`: the integral representation of `λ`.
-* `TauCeti.exists_one_lt_re_logFactor_pos`: positivity of the real part beyond the unit circle.
-* `TauCeti.differentiableOn_standardFn_ball`,
-  `TauCeti.exists_one_lt_differentiableOn_standardFn_deltaDomain`: holomorphy of the standard
-  functions on the unit disc and on Δ-domains.
-* `TauCeti.standardCoeff_eq_of_hasSum`: the Taylor coefficients of `standardFn α β` are the
-  coefficients of any power series representing it on a disc about `0`; for instance
-  `standardCoeff α 0 n = Ring.choose (α + n - 1) n` and `standardCoeff 0 1 n = 1 / (n + 1)`.
+* {forward}`TauCeti.differentiableOn_logFactor`, {forward}`TauCeti.re_logFactor_pos`,
+  {forward}`TauCeti.hasSum_logFactor` and their conjunction {forward}`TauCeti.logFactor_basic`.
+* {forward}`TauCeti.logFactor_eq_integral`: the integral representation of $`\lambda`.
+* {forward}`TauCeti.exists_one_lt_re_logFactor_pos`: positivity of the real part beyond the unit
+  circle.
+* {forward}`TauCeti.differentiableOn_standardFn_ball`,
+  {forward}`TauCeti.exists_one_lt_differentiableOn_standardFn_deltaDomain`: holomorphy of the
+  standard functions on the unit disc and on Δ-domains.
+* {forward}`TauCeti.standardCoeff_eq_of_hasSum`: the Taylor coefficients of
+  {forward_lean (ns := TauCeti)}`standardFn α β` are the coefficients of any power series
+  representing it on a disc about $`0`; for instance
+  {forward_lean (ns := TauCeti)}`standardCoeff α 0 n = Ring.choose (α + n - 1) n` and
+  {forward_lean (ns := TauCeti)}`standardCoeff 0 1 n = 1 / (n + 1)`.
 
 ## References
 
-* P. Flajolet and R. Sedgewick, *Analytic Combinatorics*, §VI.2, (29), p. 393.
-* R. Pemantle, M. C. Wilson and S. Melczer, *Analytic Combinatorics in Several Variables*,
+* P. Flajolet and R. Sedgewick, _Analytic Combinatorics_, §VI.2, (29), p. 393.
+* R. Pemantle, M. C. Wilson and S. Melczer, _Analytic Combinatorics in Several Variables_,
   §3.4, p. 71.
 -/
 
@@ -72,19 +82,21 @@ open scoped Real
 
 namespace TauCeti
 
-/-- The logarithmic factor `λ(z) = z⁻¹ log (1 / (1 - z)) = -log (1 - z) / z` of singularity
-analysis, with its removable value `λ(0) = 1` (Flajolet–Sedgewick, (29) of Chapter VI). It is
-holomorphic off the ray `[1, ∞)` (`TauCeti.differentiableOn_logFactor`). -/
+/-- The logarithmic factor $`\lambda(z) = z^{-1} \log (1 / (1 - z)) = -\log (1 - z) / z` of
+singularity analysis, with its removable value $`\lambda(0) = 1` (Flajolet–Sedgewick, (29) of
+Chapter VI). It is holomorphic off the ray $`[1, \infty)`
+({forward}`TauCeti.differentiableOn_logFactor`). -/
 noncomputable def logFactor (z : ℂ) : ℂ :=
   if z = 0 then 1 else -log (1 - z) / z
 
-/-- The functions `(1 - z) ^ (-α) * λ(z) ^ β` of the standard scale of singularity analysis, with
-principal complex powers. -/
+/-- The functions $`(1 - z)^{-\alpha} \lambda(z)^{\beta}` of the standard scale of singularity
+analysis, with principal complex powers. -/
 noncomputable def standardFn (α β z : ℂ) : ℂ :=
   (1 - z) ^ (-α) * logFactor z ^ β
 
-/-- The Taylor coefficients `iteratedDeriv n (standardFn α β) 0 / n!` of the standard function
-`(1 - z) ^ (-α) * λ(z) ^ β` at `0`. -/
+/-- The Taylor coefficients
+$`\operatorname{iteratedDeriv}(n, \operatorname{standardFn}(\alpha, \beta), 0) / n!` of the standard
+function $`(1 - z)^{-\alpha} \lambda(z)^{\beta}` at $`0`. -/
 noncomputable def standardCoeff (α β : ℂ) (n : ℕ) : ℂ :=
   iteratedDeriv n (standardFn α β) 0 / n.factorial
 
@@ -99,8 +111,8 @@ theorem logFactor_zero : logFactor 0 = 1 := by
 theorem logFactor_of_ne_zero (hz : z ≠ 0) : logFactor z = -log (1 - z) / z := by
   simp [logFactor, hz]
 
-/-- `λ` is the difference quotient of `-log (1 - z)` at `0`; this exhibits `λ(0) = 1` as the
-removable value. -/
+/-- $`\lambda` is the difference quotient of $`-\log (1 - z)` at $`0`; this exhibits
+$`\lambda(0) = 1` as the removable value. -/
 theorem logFactor_eq_dslope : logFactor = dslope (fun z ↦ -log (1 - z)) 0 := by
   ext z
   rcases eq_or_ne z 0 with rfl | hz
@@ -112,13 +124,13 @@ theorem logFactor_eq_dslope : logFactor = dslope (fun z ↦ -log (1 - z)) 0 := b
   · rw [logFactor_of_ne_zero hz, dslope_of_ne _ hz, slope_def_field]
     simp
 
-/-- `λ` is holomorphic off the ray `[1, ∞)`. -/
+/-- $`\lambda` is holomorphic off the ray $`[1, \infty)`. -/
 theorem differentiableOn_logFactor : DifferentiableOn ℂ logFactor {z | 1 - z ∈ slitPlane} := by
   rw [logFactor_eq_dslope, differentiableOn_dslope
     (isOpen_setOf_one_sub_mem_slitPlane.mem_nhds (by simp))]
   exact fun z hz ↦ ((differentiableAt_id.const_sub 1).clog hz).neg.differentiableWithinAt
 
-/-- The Taylor series `λ(z) = ∑ zⁿ / (n + 1)` on the open unit disc. -/
+/-- The Taylor series $`\lambda(z) = \sum z^n / (n + 1)` on the open unit disc. -/
 theorem hasSum_logFactor (hz : ‖z‖ < 1) :
     HasSum (fun n : ℕ ↦ z ^ n / (n + 1)) (logFactor z) := by
   rcases eq_or_ne z 0 with rfl | hz0
@@ -130,7 +142,8 @@ theorem hasSum_logFactor (hz : ‖z‖ < 1) :
     rw [pow_succ]
     field_simp
 
-/-- The integral representation `λ(z) = ∫₀¹ (1 - t z)⁻¹ dt` off the ray `[1, ∞)`. -/
+/-- The integral representation $`\lambda(z) = \int_0^1 (1 - t z)^{-1} \, dt` off the ray
+$`[1, \infty)`. -/
 theorem logFactor_eq_integral (hz : 1 - z ∈ slitPlane) :
     logFactor z = ∫ t : ℝ in 0..1, (1 - t * z)⁻¹ := by
   rcases eq_or_ne z 0 with rfl | hz0
@@ -139,7 +152,7 @@ theorem logFactor_eq_integral (hz : 1 - z ∈ slitPlane) :
       mul_div_cancel_left₀ _ hz0]
     simp only [real_smul]
 
-/-- On the half-plane `re z < 1`, `λ` has positive real part. -/
+/-- On the half-plane {lean}`re z < 1`, $`\lambda` has positive real part. -/
 theorem re_logFactor_pos_of_re_lt_one (hz : z.re < 1) : 0 < (logFactor z).re := by
   have hre (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) : 0 < (1 - t * z).re := by
     have : t * z.re < 1 := by
@@ -159,13 +172,13 @@ theorem re_logFactor_pos_of_re_lt_one (hz : z.re < 1) : 0 < (logFactor z).re := 
   exact div_pos (hre t (Ioo_subset_Icc_self ht))
     (normSq_pos.2 fun h ↦ by simpa [h] using hre t (Ioo_subset_Icc_self ht))
 
-/-- On the closed unit disc minus `1`, `λ` has positive real part. -/
+/-- On the closed unit disc minus $`1`, $`\lambda` has positive real part. -/
 theorem re_logFactor_pos (hz : ‖z‖ ≤ 1) (hz1 : z ≠ 1) : 0 < (logFactor z).re :=
   re_logFactor_pos_of_re_lt_one (by simpa using re_one_sub_pos hz hz1)
 
-/-- **The logarithmic factor.** `λ` is holomorphic off the ray `[1, ∞)`, has positive real part on
-the closed unit disc minus `1`, and has the Taylor series `∑ zⁿ / (n + 1)` on the open unit disc
-(Flajolet–Sedgewick, (29) of Chapter VI). -/
+/-- *The logarithmic factor.* $`\lambda` is holomorphic off the ray $`[1, \infty)`, has positive
+real part on the closed unit disc minus $`1`, and has the Taylor series $`\sum z^n / (n + 1)` on the
+open unit disc (Flajolet–Sedgewick, (29) of Chapter VI). -/
 theorem logFactor_basic :
     DifferentiableOn ℂ logFactor {z | 1 - z ∈ slitPlane} ∧
       (∀ z : ℂ, ‖z‖ ≤ 1 → z ≠ 1 → 0 < (logFactor z).re) ∧
@@ -173,8 +186,9 @@ theorem logFactor_basic :
   ⟨differentiableOn_logFactor, fun _ ↦ re_logFactor_pos,
     fun _ hz ↦ hasSum_logFactor (mem_ball_zero_iff.1 hz)⟩
 
-/-- Near `1`, off the ray `[1, ∞)`, `λ` has positive real part: writing `w = 1 - z`, the real part
-`-log ‖w‖` of `-log w` dominates its imaginary part `-arg w`, which is at most `π`. -/
+/-- Near $`1`, off the ray $`[1, \infty)`, $`\lambda` has positive real part: writing $`w = 1 - z`,
+the real part $`-\log \|w\|` of $`-\log w` dominates its imaginary part $`-\arg w`, which is at most
+$`\pi`. -/
 private theorem re_logFactor_pos_of_norm_one_sub_le (hz : 1 - z ∈ slitPlane)
     (hz6 : ‖1 - z‖ ≤ 1 / 6) : 0 < (logFactor z).re := by
   have hw : 0 < ‖1 - z‖ := norm_pos_iff.2 (slitPlane_ne_zero hz)
@@ -200,9 +214,10 @@ private theorem re_logFactor_pos_of_norm_one_sub_le (hz : 1 - z ∈ slitPlane)
     _ ≤ (1 - ‖1 - z‖) ^ 2 := pow_le_pow_left₀ (by norm_num) (by linarith) 2
   linarith [abs_le.1 him]
 
-/-- **Positivity of `re λ` beyond the unit circle.** There is `R > 1` such that `λ` has positive
-real part on the slit disc `{z | ‖z‖ < R, 1 - z ∈ slitPlane}`, which contains the closed unit
-disc minus `1` and the Δ-domains `Δ(φ, R)` for `0 ≤ φ`. -/
+/-- *Positivity of $`\operatorname{re} \lambda` beyond the unit circle.* There is $`R > 1` such that
+$`\lambda` has positive real part on the slit disc
+$`\{z \mid \|z\| < R, 1 - z \in \operatorname{slitPlane}\}`, which contains the closed unit disc
+minus $`1` and the Δ-domains $`\Delta(\varphi, R)` for $`0 \le \varphi`. -/
 theorem exists_one_lt_re_logFactor_pos :
     ∃ R, 1 < R ∧ ∀ z : ℂ, ‖z‖ < R → 1 - z ∈ slitPlane → 0 < (logFactor z).re := by
   refine ⟨1 + 1 / 100, by norm_num, fun z hzR hz ↦ ?_⟩
@@ -238,8 +253,8 @@ theorem standardFn_zero_one : standardFn 0 1 = logFactor := by
   ext z
   simp [standardFn_apply]
 
-/-- The standard function `(1 - z) ^ (-α) * λ(z) ^ β` is holomorphic wherever both `1 - z` and
-`λ(z)` lie in the slit plane. -/
+/-- The standard function $`(1 - z)^{-\alpha} \lambda(z)^{\beta}` is holomorphic wherever both
+$`1 - z` and $`\lambda(z)` lie in the slit plane. -/
 theorem differentiableOn_standardFn (α β : ℂ) :
     DifferentiableOn ℂ (standardFn α β) {z | 1 - z ∈ slitPlane ∧ logFactor z ∈ slitPlane} := by
   have hl : DifferentiableOn ℂ logFactor {z | 1 - z ∈ slitPlane ∧ logFactor z ∈ slitPlane} :=
@@ -256,8 +271,9 @@ theorem differentiableOn_standardFn_ball (α β : ℂ) :
     exact ⟨one_sub_mem_slitPlane_of_norm_lt_one hz, mem_slitPlane_iff.2 <| Or.inl <|
       re_logFactor_pos hz.le fun h ↦ by simp [h] at hz⟩
 
-/-- **The standard functions on Δ-domains.** There is `R > 1` such that every standard function
-`(1 - z) ^ (-α) * λ(z) ^ β` is holomorphic on the Δ-domain `Δ(φ, R)` for every `φ ≥ 0`. -/
+/-- *The standard functions on Δ-domains.* There is $`R > 1` such that every standard function
+$`(1 - z)^{-\alpha} \lambda(z)^{\beta}` is holomorphic on the Δ-domain $`\Delta(\varphi, R)` for
+every $`\varphi \ge 0`. -/
 theorem exists_one_lt_differentiableOn_standardFn_deltaDomain :
     ∃ R, 1 < R ∧ ∀ (α β : ℂ) {φ : ℝ}, 0 ≤ φ →
       DifferentiableOn ℂ (standardFn α β) (deltaDomain φ R) := by
@@ -269,7 +285,7 @@ theorem exists_one_lt_differentiableOn_standardFn_deltaDomain :
 /-! ### The Taylor coefficients of the standard functions -/
 
 /-- The Taylor coefficients of a standard function are the coefficients of any power series
-representing it on a disc about `0`. -/
+representing it on a disc about $`0`. -/
 theorem standardCoeff_eq_of_hasSum {a : ℕ → ℂ} {r : ℝ} (hr : 0 < r)
     (ha : ∀ z ∈ ball (0 : ℂ) r, HasSum (fun n ↦ a n * z ^ n) (standardFn α β z)) (n : ℕ) :
     standardCoeff α β n = a n := by
@@ -280,8 +296,8 @@ theorem standardCoeff_eq_of_hasSum {a : ℕ → ℂ} {r : ℝ} (hr : 0 < r)
   rw [standardCoeff_def, smul_eq_mul, smul_eq_mul, sub_zero]
   ring
 
-/-- Without logarithmic factor, the Taylor coefficients of `(1 - z) ^ (-α)` are the generalized
-binomial coefficients `Ring.choose (α + n - 1) n`. -/
+/-- Without logarithmic factor, the Taylor coefficients of $`(1 - z)^{-\alpha}` are the generalized
+binomial coefficients {lean}`Ring.choose (α + n - 1) n`. -/
 @[simp]
 theorem standardCoeff_zero_right (α : ℂ) (n : ℕ) :
     standardCoeff α 0 n = Ring.choose (α + n - 1) n := by
@@ -293,7 +309,7 @@ theorem standardCoeff_zero_right (α : ℂ) (n : ℕ) :
   rw [standardFn_zero_right, cpow_neg, inv_eq_one_div]
   simpa only [smul_eq_mul] using h
 
-/-- The Taylor coefficients of `λ` are `1 / (n + 1)`. -/
+/-- The Taylor coefficients of $`\lambda` are $`1 / (n + 1)`. -/
 @[simp]
 theorem standardCoeff_zero_one (n : ℕ) : standardCoeff 0 1 n = 1 / (n + 1) := by
   refine standardCoeff_eq_of_hasSum (a := fun n : ℕ ↦ 1 / (n + 1 : ℂ)) one_pos (fun z hz ↦ ?_) n

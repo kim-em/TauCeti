@@ -8,6 +8,9 @@ module
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Presentation
 import TauCeti.GroupTheory.Presentation.Tietze
 import TauCeti.GroupTheory.PresentedGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One generator per paired side
@@ -18,19 +21,20 @@ pair is eliminated. A side paired with itself retains its generator and its squa
 such sides cannot simply be discarded. The remaining relators are the finite-vertex cycle
 relations with this substitution performed.
 
-`SidePairing.sidePresentationEquiv` identifies the resulting presentation with the original
-polygon presentation. `SidePairing.sidePresentationEquivGroup` identifies it with the acting
-group when the polygon has locally finite translates and disjoint translated interiors.
-The generator and word formulas specify the maps in both directions.
+{forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.sidePresentationEquiv)}`SidePairing.sidePresentationEquiv`
+identifies the resulting presentation with the original polygon presentation.
+{forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.sidePresentationEquivGroup)}`SidePairing.sidePresentationEquivGroup`
+identifies it with the acting group when the polygon has locally finite translates and disjoint
+translated interiors. The generator and word formulas specify the maps in both directions.
 
-The construction uses `PresentedGroup.eliminateGenerators`, the Tietze transformation that
+The construction uses {name}`PresentedGroup.eliminateGenerators`, the Tietze transformation that
 substitutes defining words for auxiliary generators.
 
 ## References
 
-* Alan Beardon, *The Geometry of Discrete Groups*, Chapter 9.
-* Svetlana Katok, *Fuchsian Groups*, Chapters 3–4.
-* R. C. Lyndon and P. E. Schupp, *Combinatorial Group Theory*, Chapter II, §2.
+* Alan Beardon, _The Geometry of Discrete Groups_, Chapter 9.
+* Svetlana Katok, _Fuchsian Groups_, Chapters 3–4.
+* R. C. Lyndon and P. E. Schupp, _Combinatorial Group Theory_, Chapter II, §2.
 -/
 
 public section
@@ -192,7 +196,7 @@ private theorem substituted_relators_eq :
   rw [← image_comp]
   rfl
 
-/-- **Elimination of inverse-paired side generators.** The original polygon presentation is
+/-- *Elimination of inverse-paired side generators.* The original polygon presentation is
 isomorphic to the presentation with one generator per side pair, square relations for
 self-paired sides, and the substituted finite-vertex cycle relations. -/
 def sidePresentationEquiv : σ.RelatorQuotient ≃* σ.SidePresentation :=
@@ -235,7 +239,7 @@ theorem sidePresentationEquiv_symm_mk (w : FreeGroup σ.SideRepresentative) :
     exact σ.sidePresentationEquiv_symm_of i
   exact DFunLike.congr_fun h w
 
-/-- **The polygon presentation with one generator per paired side.** For a locally finite
+/-- *The polygon presentation with one generator per paired side.* For a locally finite
 fundamental polygon, the reduced presentation is the actual acting group. -/
 def sidePresentationEquivGroup {Γ : Subgroup PSL(2, ℝ)}
     (hmap : ∀ i, σ.map i ∈ Γ)

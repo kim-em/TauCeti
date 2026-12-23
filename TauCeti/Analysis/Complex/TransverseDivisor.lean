@@ -12,65 +12,73 @@ import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
 import TauCeti.Analysis.Complex.RemovableSingularity
 import TauCeti.Analysis.Polynomial.Monic.RootBound
 import TauCeti.RingTheory.Polynomial.PrescribedPowerSums
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic divisors confined in the transverse direction
 
-Let `E` be a complex normed space, the *base*, and let `f : E × ℂ → ℂ` be holomorphic. For each
-base point `x`, the transverse slice `w ↦ f (x, w)` is an entire function of one variable, with
-its divisor of zeros. Suppose the zeros are **confined**: `f (x, w) ≠ 0` whenever `‖w‖ ≥ K`, for
-one constant `K` and every `x`. Then the transverse divisor does not depend on the base point:
-there is a single multiset `s` of points of the open disc of radius `K` such that the order of
-vanishing of every slice `w ↦ f (x, w)` at every `w` is the multiplicity of `w` in `s`
-(`Differentiable.exists_forall_analyticOrderAt_eq_count`).
+Let $`E` be a complex normed space, the _base_, and let $`f : E \times \mathbb{C} \to \mathbb{C}` be
+holomorphic. For each base point $`x`, the transverse slice $`w \mapsto f (x, w)` is an entire
+function of one variable, with its divisor of zeros. Suppose the zeros are *confined*:
+$`f (x, w) \ne 0` whenever $`\|w\| \ge K`, for one constant $`K` and every $`x`. Then the transverse
+divisor does not depend on the base point: there is a single multiset $`s` of points of the open
+disc of radius $`K` such that the order of vanishing of every slice $`w \mapsto f (x, w)` at every
+$`w` is the multiplicity of $`w` in $`s`
+({forward}`Differentiable.exists_forall_analyticOrderAt_eq_count`).
 
-This is the classification step for the holomorphic zero divisors that arise as rescaled limits
-of Seiberg–Witten solutions along a pseudoholomorphic curve. In Taubes's analysis such a limit
-lives on `ℂ_base × ℂ_normal`, its zero divisor is holomorphic and confined to a bounded normal
-disc, and the conclusion here says that the divisor is the product of `ℂ_base` with a fixed
-divisor of `ℂ_normal`. A confined holomorphic divisor of `ℂ × ℂ` is therefore never a nontrivial
-holomorphic family of plane divisors.
+This is the classification step for the holomorphic zero divisors that arise as rescaled limits of
+Seiberg–Witten solutions along a pseudoholomorphic curve. In Taubes's analysis such a limit lives on
+$`\mathbb{C}_{\mathrm{base}} \times \mathbb{C}_{\mathrm{normal}}`, its zero divisor is holomorphic
+and confined to a bounded normal disc, and the conclusion here says that the divisor is the product
+of $`\mathbb{C}_{\mathrm{base}}` with a fixed divisor of $`\mathbb{C}_{\mathrm{normal}}`. A confined
+holomorphic divisor of $`\mathbb{C} \times \mathbb{C}` is therefore never a nontrivial holomorphic
+family of plane divisors.
 
-Restricting `f` to the complex line through `0` and `x` reduces the statement to a base `ℂ`, where
-a holomorphic function is analytic (`DifferentiableOn.analyticOnNhd_of_finiteDimensional`). For an
-analytic `f`, the proof is the classical one through symmetric functions. Choose `R > K`. For each
-`x`, the `k`-th power sum of the zeros of the slice in the disc of radius `R` is the contour
-integral `(2πi)⁻¹ ∮ ζᵏ ∂_w f (x, ζ) / f (x, ζ)`
-(`TauCeti.Contour.sum_map_pow_zeroMultiset_eq_circleIntegral_fderiv`), which is holomorphic in `x`
-(`TauCeti.Contour.differentiableAt_sum_map_pow_zeroMultiset`). For `k = 0` it is
-the number of zeros, which is therefore constant, say `N`. The `k`-th power sum is then bounded by
-`N Rᵏ`, so it is constant by Liouville's theorem. By Newton's identities the power sums determine
-the multiset of zeros (`TauCeti.roots_newtonPolynomial_sum_map_pow`).
+Restricting $`f` to the complex line through $`0` and $`x` reduces the statement to a base
+$`\mathbb{C}`, where a holomorphic function is analytic
+({name}`DifferentiableOn.analyticOnNhd_of_finiteDimensional`). For an analytic $`f`, the proof is
+the classical one through symmetric functions. Choose $`R > K`. For each $`x`, the $`k`-th power sum
+of the zeros of the slice in the disc of radius $`R` is the contour integral
+$`(2\pi i)^{-1} \oint \zeta^k \, \partial_w f(x, \zeta) / f(x, \zeta)`
+({name}`TauCeti.Contour.sum_map_pow_zeroMultiset_eq_circleIntegral_fderiv`), which is holomorphic in
+$`x` ({name}`TauCeti.Contour.differentiableAt_sum_map_pow_zeroMultiset`). For $`k = 0` it is the
+number of zeros, which is therefore constant, say $`N`. The $`k`-th power sum is then bounded by
+$`N R^k`, so it is constant by Liouville's theorem. By Newton's identities the power sums determine
+the multiset of zeros ({name}`TauCeti.roots_newtonPolynomial_sum_map_pow`).
 
-When the base is finite-dimensional, a holomorphic `f` whose transverse divisor is a fixed multiset
-`s` is divisible by the polynomial with that divisor: `f (x, w) = ∏_{a ∈ s} (w - a) * u (x, w)` for
-a holomorphic `u` with no zeros (`Differentiable.exists_eq_prod_sub_mul`). The roots are divided
-out one at a time. If `f` vanishes on the hyperplane `E × {c}`, the quotient `f (x, w) / (w - c)`
-has bounded slices near `c`, since each slice is differentiable at `c`, so it extends
-holomorphically across the hyperplane by the Riemann extension theorem
-`TauCeti.exists_analyticOnNhd_prod_eqOn` (`Differentiable.exists_differentiable_eq_sub_mul`). The
-order of vanishing of each slice drops by one at `c` and is unchanged elsewhere.
+When the base is finite-dimensional, a holomorphic $`f` whose transverse divisor is a fixed multiset
+$`s` is divisible by the polynomial with that divisor:
+$`f(x, w) = \prod_{a \in s} (w - a) \cdot u(x, w)` for a holomorphic $`u` with no zeros
+({forward}`Differentiable.exists_eq_prod_sub_mul`). The roots are divided out one at a time. If $`f`
+vanishes on the hyperplane $`E \times \{c\}`, the quotient $`f(x, w) / (w - c)` has bounded slices
+near $`c`, since each slice is differentiable at $`c`, so it extends holomorphically across the
+hyperplane by the Riemann extension theorem {name}`TauCeti.exists_analyticOnNhd_prod_eqOn`
+({forward}`Differentiable.exists_differentiable_eq_sub_mul`). The order of vanishing of each slice
+drops by one at $`c` and is unchanged elsewhere.
 
 ## Main results
 
-* `Differentiable.exists_forall_analyticOrderAt_eq_count`: a holomorphic function on `E × ℂ` whose
-  zeros are confined to `‖w‖ < K` has a base-independent transverse divisor, given by a multiset of
-  points of norm less than `K`.
-* `Differentiable.analyticOrderAt_eq_of_forall_le_norm_ne_zero`: the same conclusion, comparing the
-  slices over two base points.
-* `Differentiable.exists_differentiable_eq_sub_mul`: a holomorphic function on `E × ℂ` vanishing on
-  `E × {c}` is `w - c` times a holomorphic function.
-* `Differentiable.exists_differentiable_eq_apply_sub_mul`: more generally, a holomorphic function
-  on a finite-dimensional `E` vanishing on an affine hyperplane `L z = c` is `L z - c` times a
-  holomorphic function.
-* `Differentiable.exists_eq_prod_sub_mul`: a holomorphic function on `E × ℂ` whose transverse
-  divisor is a multiset `s` is `∏_{a ∈ s} (w - a)` times a holomorphic function with no zeros.
+* {forward}`Differentiable.exists_forall_analyticOrderAt_eq_count`: a holomorphic function on
+  $`E \times \mathbb{C}` whose zeros are confined to $`\|w\| < K` has a base-independent transverse
+  divisor, given by a multiset of points of norm less than $`K`.
+* {forward}`Differentiable.analyticOrderAt_eq_of_forall_le_norm_ne_zero`: the same conclusion,
+  comparing the slices over two base points.
+* {forward}`Differentiable.exists_differentiable_eq_sub_mul`: a holomorphic function on
+  $`E \times \mathbb{C}` vanishing on $`E \times \{c\}` is $`w - c` times a holomorphic function.
+* {forward}`Differentiable.exists_differentiable_eq_apply_sub_mul`: more generally, a holomorphic
+  function on a finite-dimensional $`E` vanishing on an affine hyperplane $`L(z) = c` is $`L(z) - c`
+  times a holomorphic function.
+* {forward}`Differentiable.exists_eq_prod_sub_mul`: a holomorphic function on $`E \times \mathbb{C}`
+  whose transverse divisor is a multiset $`s` is $`\prod_{a \in s} (w - a)` times a holomorphic
+  function with no zeros.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, §6.1, for the
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, §6.1, for the
   symmetric functions of the zeros of a holomorphic family.
 -/
 
@@ -82,7 +90,8 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- The case of `Differentiable.exists_forall_analyticOrderAt_eq_count` where `f` is analytic. -/
+/-- The case of {forward}`Differentiable.exists_forall_analyticOrderAt_eq_count` where {lean}`f` is
+analytic. -/
 private theorem exists_forall_analyticOrderAt_eq_count_of_analyticOnNhd {f : E × ℂ → ℂ}
     (hf : AnalyticOnNhd ℂ f univ)
     {K : ℝ} (hK : ∀ x w, K ≤ ‖w‖ → f (x, w) ≠ 0) :
@@ -138,10 +147,11 @@ namespace Differentiable
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- **Base-independence of a confined transverse divisor.** Let `f : E × ℂ → ℂ` be holomorphic,
-and suppose that `f (x, w) ≠ 0` whenever `K ≤ ‖w‖`. Then there is a multiset `s` of points of
-norm less than `K` such that for every base point `x` and every `w`, the order of vanishing of
-`w ↦ f (x, w)` at `w` is the multiplicity of `w` in `s`. -/
+/-- *Base-independence of a confined transverse divisor.* Let
+$`f : E \times \mathbb{C} \to \mathbb{C}` be holomorphic, and suppose that $`f (x, w) \ne 0`
+whenever $`K \le \|w\|`. Then there is a multiset $`s` of points of norm less than {lean}`K` such
+that for every base point $`x` and every $`w`, the order of vanishing of $`w \mapsto f (x, w)` at
+$`w` is the multiplicity of $`w` in $`s`. -/
 theorem exists_forall_analyticOrderAt_eq_count {f : E × ℂ → ℂ} (hf : Differentiable ℂ f)
     {K : ℝ} (hK : ∀ x w, K ≤ ‖w‖ → f (x, w) ≠ 0) :
     ∃ s : Multiset ℂ, (∀ a ∈ s, ‖a‖ < K) ∧
@@ -162,9 +172,10 @@ theorem exists_forall_analyticOrderAt_eq_count {f : E × ℂ → ℂ} (hf : Diff
   obtain ⟨s, hsK, hs⟩ := hline 0
   exact ⟨s, hsK, fun x w ↦ (hbase x w).trans (by simpa using hs 0 w)⟩
 
-/-- **Base-independence of a confined transverse divisor, pairwise form.** If `f : E × ℂ → ℂ` is
-holomorphic and `f (x, w) ≠ 0` whenever `K ≤ ‖w‖`, then the slices `w ↦ f (x, w)` and
-`w ↦ f (y, w)` over any two base points have the same order of vanishing at every point. -/
+/-- *Base-independence of a confined transverse divisor, pairwise form.* If
+$`f : E \times \mathbb{C} \to \mathbb{C}` is holomorphic and {lean}`f (x, w) ≠ 0` whenever
+$`K \le \|w\|`, then the slices $`w \mapsto f (x, w)` and $`w \mapsto f (y, w)` over any two base
+points have the same order of vanishing at every point. -/
 theorem analyticOrderAt_eq_of_forall_le_norm_ne_zero {f : E × ℂ → ℂ}
     (hf : Differentiable ℂ f) {K : ℝ} (hK : ∀ x w, K ≤ ‖w‖ → f (x, w) ≠ 0) (x y : E)
     (w : ℂ) :
@@ -176,9 +187,9 @@ theorem analyticOrderAt_eq_of_forall_le_norm_ne_zero {f : E × ℂ → ℂ}
 
 variable [FiniteDimensional ℂ E]
 
-/-- **Division by `w - c`.** If `f : E × ℂ → ℂ` is holomorphic on the product of a
-finite-dimensional complex space with `ℂ` and vanishes on the hyperplane `E × {c}`, then
-`f (x, w) = (w - c) * g (x, w)` for a holomorphic `g`. -/
+/-- *Division by $`w - c`.* If $`f : E \times \mathbb{C} \to \mathbb{C}` is holomorphic on the
+product of a finite-dimensional complex space with $`\mathbb{C}` and vanishes on the hyperplane
+$`E \times \{c\}`, then $`f(x, w) = (w - c) \cdot g(x, w)` for a holomorphic $`g`. -/
 theorem exists_differentiable_eq_sub_mul {f : E × ℂ → ℂ} (hf : Differentiable ℂ f) {c : ℂ}
     (hc : ∀ x, f (x, c) = 0) :
     ∃ g : E × ℂ → ℂ, Differentiable ℂ g ∧ ∀ p, f p = (p.2 - c) * g p := by
@@ -207,10 +218,10 @@ theorem exists_differentiable_eq_sub_mul {f : E × ℂ → ℂ} (hf : Differenti
   · rw [hgf (⟨trivial, trivial, hw⟩ : (x, w) ∈ univ ×ˢ (univ \ {c})),
       mul_div_cancel₀ _ (sub_ne_zero.2 hw)]
 
-/-- **Division by an affine functional.** If `f : E → ℂ` is holomorphic on a finite-dimensional
-complex space and vanishes on the affine hyperplane `L z = c` of a continuous linear functional `L`,
-then `f z = (L z - c) * g z` for a holomorphic `g`. For `L = 0` the hyperplane is empty or all of
-`E`, and `g` is `-f / c` or `0`. -/
+/-- *Division by an affine functional.* If $`f : E \to \mathbb{C}` is holomorphic on a
+finite-dimensional complex space and vanishes on the affine hyperplane $`L(z) = c` of a continuous
+linear functional {lean}`L`, then $`f(z) = (L(z) - c) \cdot g(z)` for a holomorphic $`g`. For
+$`L = 0` the hyperplane is empty or all of {lean}`E`, and $`g` is $`-f / c` or $`0`. -/
 theorem exists_differentiable_eq_apply_sub_mul {f : E → ℂ} (hf : Differentiable ℂ f)
     (L : StrongDual ℂ E) {c : ℂ} (hc : ∀ z, L z = c → f z = 0) :
     ∃ g : E → ℂ, Differentiable ℂ g ∧ ∀ z, f z = (L z - c) * g z := by
@@ -229,10 +240,11 @@ theorem exists_differentiable_eq_apply_sub_mul {f : E → ℂ} (hf : Differentia
   refine ⟨fun z ↦ G (z, L z), hG.comp (by fun_prop), fun z ↦ ?_⟩
   simpa using hFG (z, L z)
 
-/-- **Division by a base-independent transverse divisor.** Let `f : E × ℂ → ℂ` be holomorphic,
-with `E` finite-dimensional, and suppose that for every base point `x` the order of vanishing of
-the slice `w ↦ f (x, w)` at each `w` is the multiplicity of `w` in a fixed multiset `s`. Then
-`f (x, w) = ∏_{a ∈ s} (w - a) * u (x, w)` for a holomorphic `u` with no zeros. -/
+/-- *Division by a base-independent transverse divisor.* Let
+$`f : E \times \mathbb{C} \to \mathbb{C}` be holomorphic, with {lean}`E` finite-dimensional, and
+suppose that for every base point $`x` the order of vanishing of the slice $`w \mapsto f (x, w)` at
+each $`w` is the multiplicity of $`w` in a fixed multiset {lean}`s`. Then
+$`f(x, w) = \prod_{a \in s} (w - a) \cdot u(x, w)` for a holomorphic $`u` with no zeros. -/
 theorem exists_eq_prod_sub_mul {f : E × ℂ → ℂ} (hf : Differentiable ℂ f) {s : Multiset ℂ}
     (hs : ∀ x w, analyticOrderAt (fun w ↦ f (x, w)) w = s.count w) :
     ∃ u : E × ℂ → ℂ, Differentiable ℂ u ∧ (∀ p, u p ≠ 0) ∧

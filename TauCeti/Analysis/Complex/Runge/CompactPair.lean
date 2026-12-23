@@ -9,25 +9,33 @@ public import Mathlib.Analysis.Complex.Basic
 public import TauCeti.Topology.FilledIn
 import Mathlib.Analysis.LocallyConvex.WithSeminorms
 import Mathlib.Analysis.Normed.Module.Convex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Runge compact pairs in the complex plane
 
-A **Runge compact pair** `TauCeti.IsRungeCompactPair Ω K` consists of an open set `Ω ⊆ ℂ` and a
-compact subset `K ⊆ Ω` that is filled in `Ω` (`TauCeti.IsFilledIn K Ω`, meaning no connected
-component of `Ω \ K` is relatively compact in `Ω`). This predicate packages the domain-relative
-Runge hypothesis used in `TauCeti.Analysis.Complex.Runge.Approximation` and
-`TauCeti.Analysis.Complex.Runge.ZeroFree`, together with its projection and empty-set API.
+A *Runge compact pair* {forward_lean}`TauCeti.IsRungeCompactPair Ω K` consists of an open set
+$`\Omega \subseteq \mathbb{C}` and a compact subset $`K \subseteq \Omega` that is filled in
+$`\Omega` ({forward_lean (ns := TauCeti)}`TauCeti.IsFilledIn (K : Set ℂ) (Ω : Set ℂ)`, meaning no
+connected component of $`\Omega \setminus K` is relatively compact in $`\Omega`). This predicate
+packages the domain-relative Runge hypothesis used in
+{module -checked}`TauCeti.Analysis.Complex.Runge.Approximation` and
+{module -checked}`TauCeti.Analysis.Complex.Runge.ZeroFree`, together with its projection and
+empty-set API.
 
 ## Main declarations
 
-* `TauCeti.IsRungeCompactPair`: predicate asserting `IsOpen Ω`, `IsCompact K`, `K ⊆ Ω`, and
-  `TauCeti.IsFilledIn K Ω`, with projection eliminators and `@[simp]` empty-set normal forms.
+* {forward}`TauCeti.IsRungeCompactPair`: predicate asserting {forward_lean}`IsOpen (Ω : Set ℂ)`,
+  {forward_lean}`IsCompact (K : Set ℂ)`, $`K \subseteq \Omega`, and
+  {forward_lean (ns := TauCeti)}`TauCeti.IsFilledIn (K : Set ℂ) (Ω : Set ℂ)`, with projection
+  eliminators and {attr}`@[simp]` empty-set normal forms.
 
 ## References
 
-* A. Rainer, *Advanced Complex Analysis*, Theorems 10.3 and 11.1.
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, 3rd ed.,
+* A. Rainer, _Advanced Complex Analysis_, Theorems 10.3 and 11.1.
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, 3rd ed.,
   Theorem 1.3.9.
 -/
 
@@ -37,12 +45,13 @@ open Set
 
 namespace TauCeti
 
-/-- A **Runge compact pair**: an open set `Ω ⊆ ℂ` and a compact subset `K ⊆ Ω` that is filled in
-`Ω` (no connected component of `Ω \ K` has compact closure contained in `Ω`). -/
+/-- A *Runge compact pair*: an open set $`\Omega \subseteq \mathbb{C}` and a compact subset
+$`K \subseteq \Omega` that is filled in {lean}`Ω` (no connected component of {lean}`Ω \ K` has
+compact closure contained in {lean}`Ω`). -/
 def IsRungeCompactPair (Ω K : Set ℂ) : Prop :=
   IsOpen Ω ∧ IsCompact K ∧ K ⊆ Ω ∧ IsFilledIn K Ω
 
-/-- Unfolding `TauCeti.IsRungeCompactPair`. -/
+/-- Unfolding {name}`TauCeti.IsRungeCompactPair`. -/
 theorem isRungeCompactPair_iff {Ω K : Set ℂ} :
     IsRungeCompactPair Ω K ↔ IsOpen Ω ∧ IsCompact K ∧ K ⊆ Ω ∧ IsFilledIn K Ω :=
   (Iff.rfl)
@@ -67,7 +76,7 @@ protected theorem IsRungeCompactPair.isFilledIn {Ω K : Set ℂ} (h : IsRungeCom
     IsFilledIn K Ω :=
   h.2.2.2
 
-/-- The empty set forms a Runge compact pair with `Ω` if and only if `Ω` is open. -/
+/-- The empty set forms a Runge compact pair with {lean}`Ω` if and only if {lean}`Ω` is open. -/
 @[simp]
 theorem isRungeCompactPair_empty_right {Ω : Set ℂ} :
     IsRungeCompactPair Ω ∅ ↔ IsOpen Ω := by
@@ -78,7 +87,8 @@ theorem isRungeCompactPair_empty_right {Ω : Set ℂ} :
       (by simpa using NormedSpace.unbounded_univ ℂ ℂ)]
   simp
 
-/-- A set `K` forms a Runge compact pair with `∅` if and only if `K = ∅`. -/
+/-- A set {lean}`K` forms a Runge compact pair with {lean}`(∅ : Set ℂ)` if and only if
+$`K = \emptyset`. -/
 @[simp]
 theorem isRungeCompactPair_empty_left {K : Set ℂ} :
     IsRungeCompactPair ∅ K ↔ K = ∅ :=

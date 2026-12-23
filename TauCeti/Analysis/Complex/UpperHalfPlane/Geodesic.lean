@@ -10,68 +10,94 @@ public import TauCeti.Analysis.Complex.UpperHalfPlane.ProperAction
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Dilation
 public import TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Affine
 import TauCeti.Analysis.Complex.UpperHalfPlane.Rotation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geodesic lines in the upper half-plane, transported from the imaginary axis
 
-Mathlib's `UpperHalfPlane.isometry_vertical_line` already exhibits the imaginary axis, in its
-upward unit-speed parametrisation `t ↦ mk ⟨0, exp t⟩ _`, as a geodesic line, and Tau Ceti's
-`IsIsometricSMul PSL(2, ℝ) ℍ` (`ProperAction.lean`) already gives the isometric action of the
-group Fuchsian groups are subgroups of. The first part of this file composes the two: the
-`PSL(2, ℝ)`-translate of the imaginary axis by any `g` is again a geodesic line, and every one of
-these is unit-speed (`isometry_geodesicLine`), hence injective (`geodesicLine_injective`) and at
-explicit distance `|s - t|` between its parameters (`dist_geodesicLine`).
+Mathlib's {name}`UpperHalfPlane.isometry_vertical_line` already exhibits the imaginary axis, in its
+upward unit-speed parametrisation $`t \mapsto \operatorname{mk}(\langle 0, \exp(t) \rangle)`, as a
+geodesic line, and Tau Ceti's
+$`\operatorname{IsIsometricSMul}(\operatorname{PSL}(2, \mathbb{R}), \mathbb{H})`
+({module}`TauCeti.Analysis.Complex.UpperHalfPlane.ProperAction`) already gives the isometric action
+of the group Fuchsian groups are subgroups of. The first part of this file composes the two: the
+$`\operatorname{PSL}(2, \mathbb{R})`-translate of the imaginary axis by any $`g` is again a geodesic
+line, and every one of these is unit-speed
+({forward (full := TauCeti.UpperHalfPlane.isometry_geodesicLine)}`isometry_geodesicLine`), hence
+injective
+({forward (full := TauCeti.UpperHalfPlane.geodesicLine_injective)}`geodesicLine_injective`) and at
+explicit distance $`|s - t|` between its parameters
+({forward (full := TauCeti.UpperHalfPlane.dist_geodesicLine)}`dist_geodesicLine`).
 
-This is the transport step behind the classical description of hyperbolic geodesics in `ℍ` as
-vertical lines and semicircles centred on the real axis: as a *set*, the image of the map
-`geodesicLine g` is the `g`-translate of the imaginary axis, which is a vertical line when the
-representing matrix's lower-left entry `g 1 0` or lower-right entry `g 1 1` is `0` (equivalently,
-`g` sends one of the imaginary axis's two boundary points, `0` and the point at infinity, to the
-point at infinity) and a semicircle centred on the real axis otherwise. That case split is not
-proved here.
+This is the transport step behind the classical description of hyperbolic geodesics in $`\mathbb{H}`
+as vertical lines and semicircles centred on the real axis: as a _set_, the image of the map
+{forward_lean (ns := TauCeti.UpperHalfPlane)}`geodesicLine g` is the $`g`-translate of the imaginary
+axis, which is a vertical line when the representing matrix's lower-left entry $`g(1, 0)` or
+lower-right entry $`g(1, 1)` is $`0` (equivalently, $`g` sends one of the imaginary axis's two
+boundary points, $`0` and the point at infinity, to the point at infinity) and a semicircle centred
+on the real axis otherwise. That case split is not proved here.
 
-The second part is two-point transitivity: any two points `z`, `w` lie on a common geodesic line,
-with `z` at parameter `0` and `w` at parameter `dist z w`
-(`exists_geodesicLine_zero_eq_and_dist_eq`). Transitivity of the action puts `z` at `I`; a
-rotation about `I` (`Rotation.lean`) then moves `w` onto the imaginary axis, which is the geodesic
-line of the identity (`range_geodesicLine_one`), and if `w` lands below `I` the involution `pslS`
-reverses the axis (`geodesicLine_mul_pslS`).
+The second part is two-point transitivity: any two points $`z`, $`w` lie on a common geodesic line,
+with $`z` at parameter $`0` and $`w` at parameter $`\operatorname{dist}(z, w)`
+({forward (full := TauCeti.UpperHalfPlane.exists_geodesicLine_zero_eq_and_dist_eq)}`exists_geodesicLine_zero_eq_and_dist_eq`).
+Transitivity of the action puts $`z` at $`I`; a rotation about $`I`
+({module}`TauCeti.Analysis.Complex.UpperHalfPlane.Rotation`) then moves $`w` onto the imaginary
+axis, which is the geodesic line of the identity
+({forward (full := TauCeti.UpperHalfPlane.range_geodesicLine_one)}`range_geodesicLine_one`), and if
+$`w` lands below $`I` the involution {forward_lean (ns := TauCeti.UpperHalfPlane)}`pslS` reverses
+the axis ({forward (full := TauCeti.UpperHalfPlane.geodesicLine_mul_pslS)}`geodesicLine_mul_pslS`).
 
 ## Main declarations
 
-* `TauCeti.UpperHalfPlane.geodesicLine g` — the imaginary axis in its upward unit-speed
-  parametrisation, moved by `g`: the map `t ↦ g • UpperHalfPlane.mk ⟨0, exp t⟩ _`.
-  `geodesicLine_one_apply`, `coe_geodesicLine_one`, and `geodesicLine_zero` give its value at
-  `g = 1` and at `t = 0`.
-* `TauCeti.UpperHalfPlane.isometry_geodesicLine` — `geodesicLine g` is an isometric embedding
-  of `ℝ`, hence injective (`geodesicLine_injective`).
-* `TauCeti.UpperHalfPlane.dist_geodesicLine` — the distance between two of its points is
-  `|s - t|`.
-* `TauCeti.UpperHalfPlane.smul_geodesicLine` — further translating a geodesic line by `h` gives
-  the geodesic line of `h * g`, pointwise (`log_im_inv_smul_geodesicLine` recovers the arc-length
-  parameter via `log ∘ Im` after moving back by `g⁻¹`);
-  `TauCeti.UpperHalfPlane.smul_range_geodesicLine` is the same fact at the level of the line as a
-  set, so these lines are permuted, not merely mapped into each other, by the `PSL(2, ℝ)`-action.
-* `TauCeti.UpperHalfPlane.exists_geodesicLine_zero_eq` — a geodesic line through any prescribed
-  point of `ℍ`.
-* `TauCeti.UpperHalfPlane.range_geodesicLine_one` and `TauCeti.UpperHalfPlane.range_geodesicLine`
-  — every geodesic line, as a set, is a `g`-translate of the imaginary axis `{z | z.re = 0}`.
-* `TauCeti.UpperHalfPlane.mem_range_geodesicLine_iff` — membership test for a geodesic line,
-  without unfolding the smul-image.
-* `TauCeti.UpperHalfPlane.geodesicLine_mul_pslS` — multiplying the representative by `pslS`
-  reverses the parametrisation of a geodesic line; `range_geodesicLine_mul_pslS` is the same fact
-  at the level of the line as a set, which is unchanged.
-* `TauCeti.UpperHalfPlane.geodesicLine_mul_dilation` — multiplying the representative by the
-  dilation `Matrix.SpecialLinearGroup.dilation s` shifts the parameter by `s`;
-  `range_geodesicLine_mul_dilation` is the same fact at the level of the line as a set, which is
-  unchanged. `geodesicLine_one_eq_dilation_smul_I` is the underlying description of the imaginary
-  axis as the orbit of `I` under the dilations.
-* `TauCeti.UpperHalfPlane.exists_geodesicLine_zero_eq_and_dist_eq` — two-point transitivity:
-  a geodesic line with `z` at parameter `0` and `w` at parameter `dist z w`, for any `z`, `w`;
-  `exists_mem_range_geodesicLine_and_mem_range` is the same at the level of the line as a set.
-* `UpperHalfPlane.re_geodesicLine_toPoint`, `UpperHalfPlane.im_geodesicLine_toPoint`: the
-  upward vertical `geodesicLine (toPoint A)` keeps the real part of `A` and has height
-  `Im A · exp t`.
+* {forward_lean}`TauCeti.UpperHalfPlane.geodesicLine g` — the imaginary axis in its upward
+  unit-speed parametrisation, moved by $`g`: the map
+  $`t \mapsto g \cdot \operatorname{mk}(\langle 0, \exp(t) \rangle)`.
+  {forward (full := TauCeti.UpperHalfPlane.geodesicLine_one_apply)}`geodesicLine_one_apply`,
+  {forward (full := TauCeti.UpperHalfPlane.coe_geodesicLine_one)}`coe_geodesicLine_one`, and
+  {forward (full := TauCeti.UpperHalfPlane.geodesicLine_zero)}`geodesicLine_zero` give its value at
+  $`g = 1` and at $`t = 0`.
+* {forward}`TauCeti.UpperHalfPlane.isometry_geodesicLine` —
+  {forward_lean (ns := TauCeti.UpperHalfPlane)}`geodesicLine g` is an isometric embedding of
+  $`\mathbb{R}`, hence injective
+  ({forward (full := TauCeti.UpperHalfPlane.geodesicLine_injective)}`geodesicLine_injective`).
+* {forward}`TauCeti.UpperHalfPlane.dist_geodesicLine` — the distance between two of its points is
+  $`|s - t|`.
+* {forward}`TauCeti.UpperHalfPlane.smul_geodesicLine` — further translating a geodesic line by $`h`
+  gives the geodesic line of $`h \cdot g`, pointwise
+  ({forward (full := TauCeti.UpperHalfPlane.log_im_inv_smul_geodesicLine)}`log_im_inv_smul_geodesicLine`
+  recovers the arc-length parameter via $`\log \circ \operatorname{Im}` after moving back by
+  $`g^{-1}`); {forward}`TauCeti.UpperHalfPlane.smul_range_geodesicLine` is the same fact at the
+  level of the line as a set, so these lines are permuted, not merely mapped into each other, by the
+  $`\operatorname{PSL}(2, \mathbb{R})`-action.
+* {forward}`TauCeti.UpperHalfPlane.exists_geodesicLine_zero_eq` — a geodesic line through any
+  prescribed point of $`\mathbb{H}`.
+* {forward}`TauCeti.UpperHalfPlane.range_geodesicLine_one` and
+  {forward}`TauCeti.UpperHalfPlane.range_geodesicLine` — every geodesic line, as a set, is a
+  $`g`-translate of the imaginary axis {lean}`{z : UpperHalfPlane | z.re = 0}`.
+* {forward}`TauCeti.UpperHalfPlane.mem_range_geodesicLine_iff` — membership test for a geodesic
+  line, without unfolding the smul-image.
+* {forward}`TauCeti.UpperHalfPlane.geodesicLine_mul_pslS` — multiplying the representative by
+  {forward_lean (ns := TauCeti.UpperHalfPlane)}`pslS` reverses the parametrisation of a geodesic
+  line;
+  {forward (full := TauCeti.UpperHalfPlane.range_geodesicLine_mul_pslS)}`range_geodesicLine_mul_pslS`
+  is the same fact at the level of the line as a set, which is unchanged.
+* {forward}`TauCeti.UpperHalfPlane.geodesicLine_mul_dilation` — multiplying the representative by
+  the dilation {forward_lean}`Matrix.SpecialLinearGroup.dilation s` shifts the parameter by $`s`;
+  {forward (full := TauCeti.UpperHalfPlane.range_geodesicLine_mul_dilation)}`range_geodesicLine_mul_dilation`
+  is the same fact at the level of the line as a set, which is unchanged.
+  {forward (full := TauCeti.UpperHalfPlane.geodesicLine_one_eq_dilation_smul_I)}`geodesicLine_one_eq_dilation_smul_I`
+  is the underlying description of the imaginary axis as the orbit of $`I` under the dilations.
+* {forward}`TauCeti.UpperHalfPlane.exists_geodesicLine_zero_eq_and_dist_eq` — two-point
+  transitivity: a geodesic line with $`z` at parameter $`0` and $`w` at parameter
+  $`\operatorname{dist}(z, w)`, for any $`z`, $`w`;
+  {forward (full := TauCeti.UpperHalfPlane.exists_mem_range_geodesicLine_and_mem_range)}`exists_mem_range_geodesicLine_and_mem_range`
+  is the same at the level of the line as a set.
+* {forward}`UpperHalfPlane.re_geodesicLine_toPoint`,
+  {forward}`UpperHalfPlane.im_geodesicLine_toPoint`: the upward vertical
+  $`\operatorname{geodesicLine}(\operatorname{toPoint}(A))` keeps the real part of $`A` and has
+  height $`\operatorname{Im} A \cdot \exp t`.
 -/
 
 public section
@@ -85,7 +111,7 @@ namespace TauCeti.UpperHalfPlane
 
 /-! ### Geodesic lines as translates of the imaginary axis -/
 
-/-- The geodesic line obtained by moving the (upward, unit-speed) imaginary axis by `g`. -/
+/-- The geodesic line obtained by moving the (upward, unit-speed) imaginary axis by {lean}`g`. -/
 def geodesicLine (g : PSL(2, ℝ)) (t : ℝ) : ℍ :=
   g • UpperHalfPlane.mk ⟨0, Real.exp t⟩ (Real.exp_pos t)
 
@@ -98,13 +124,13 @@ theorem geodesicLine_one_apply (t : ℝ) :
     geodesicLine (1 : PSL(2, ℝ)) t = UpperHalfPlane.mk ⟨0, Real.exp t⟩ (Real.exp_pos t) := by
   simp [geodesicLine_def]
 
-/-- In complex coordinates, `geodesicLine 1 t` is `exp t * I`. -/
+/-- In complex coordinates, {lean}`geodesicLine 1 t` is $`\exp t \cdot I`. -/
 theorem coe_geodesicLine_one (t : ℝ) :
     (geodesicLine (1 : PSL(2, ℝ)) t : ℂ) = Real.exp t * Complex.I := by
   rw [geodesicLine_one_apply, UpperHalfPlane.coe_mk]
   apply Complex.ext <;> simp [Complex.exp_ofReal_re]
 
-/-- The point `i t` of the imaginary axis, as `geodesicLine 1 (log t)`, for `t > 0`. -/
+/-- The point $`i t` of the imaginary axis, as {lean}`geodesicLine 1 (Real.log t)`, for $`t > 0`. -/
 theorem coe_geodesicLine_one_log {t : ℝ} (ht : 0 < t) :
     (geodesicLine (1 : PSL(2, ℝ)) (Real.log t) : ℂ) = ⟨0, t⟩ := by
   rw [geodesicLine_one_apply, UpperHalfPlane.coe_mk, Real.exp_log ht]
@@ -125,32 +151,34 @@ theorem geodesicLine_zero (g : PSL(2, ℝ)) : geodesicLine g 0 = g • UpperHalf
   congr 1
   simp [UpperHalfPlane.ext_iff, UpperHalfPlane.coe_I, Complex.ext_iff]
 
-/-- Translating a geodesic line by `h` gives the geodesic line of `h * g`, pointwise. -/
+/-- Translating a geodesic line by {lean}`h` gives the geodesic line of $`h \cdot g`, pointwise. -/
 @[simp]
 theorem smul_geodesicLine (h g : PSL(2, ℝ)) (t : ℝ) :
     h • geodesicLine g t = geodesicLine (h * g) t := by
   simp [geodesicLine_def, mul_smul]
 
-/-- Moving `geodesicLine g t` back to the imaginary axis by `g⁻¹` and taking `log ∘ Im` recovers
-the arc-length parameter `t`. -/
+/-- Moving {lean}`geodesicLine g t` back to the imaginary axis by $`g^{-1}` and taking
+$`\log \circ \operatorname{Im}` recovers the arc-length parameter {lean}`t`. -/
 theorem log_im_inv_smul_geodesicLine (g : PSL(2, ℝ)) (t : ℝ) :
     Real.log (g⁻¹ • geodesicLine g t).im = t := by
   simp [smul_geodesicLine, geodesicLine_one_apply]
 
-/-- The same fact as `smul_geodesicLine`, at the level of the line as a set: the `PSL(2, ℝ)`-action
-permutes these lines rather than merely mapping into their union. -/
+/-- The same fact as {name}`smul_geodesicLine`, at the level of the line as a set: the
+$`\operatorname{PSL}(2, \mathbb{R})`-action permutes these lines rather than merely mapping into
+their union. -/
 @[simp]
 theorem smul_range_geodesicLine (h g : PSL(2, ℝ)) :
     h • Set.range (geodesicLine g) = Set.range (geodesicLine (h * g)) := by
   rw [Set.smul_set_range]
   simp [smul_geodesicLine]
 
-/-- A geodesic line through any prescribed point, at its own parameter `0`. -/
+/-- A geodesic line through any prescribed point, at its own parameter $`0`. -/
 theorem exists_geodesicLine_zero_eq (z : ℍ) : ∃ g : PSL(2, ℝ), geodesicLine g 0 = z := by
   obtain ⟨g, hg⟩ := MulAction.exists_smul_eq PSL(2, ℝ) UpperHalfPlane.I z
   exact ⟨g, by rw [geodesicLine_zero, hg]⟩
 
-/-- The geodesic line of the identity, as a set, is the imaginary axis `{z | z.re = 0}`. -/
+/-- The geodesic line of the identity, as a set, is the imaginary axis
+{lean}`{z : UpperHalfPlane | z.re = 0}`. -/
 theorem range_geodesicLine_one :
     Set.range (geodesicLine (1 : PSL(2, ℝ))) = {z : ℍ | z.re = 0} := by
   ext z
@@ -163,7 +191,7 @@ theorem range_geodesicLine_one :
     · simp [geodesicLine_one_apply, hz]
     · simp [geodesicLine_one_apply, Real.exp_log z.im_pos]
 
-/-- Every geodesic line, as a set, is a `g`-translate of the imaginary axis. -/
+/-- Every geodesic line, as a set, is a {lean}`g`-translate of the imaginary axis. -/
 theorem range_geodesicLine (g : PSL(2, ℝ)) :
     Set.range (geodesicLine g) = g • {z : ℍ | z.re = 0} := by
   rw [← range_geodesicLine_one, smul_range_geodesicLine, mul_one]
@@ -172,13 +200,14 @@ theorem range_geodesicLine (g : PSL(2, ℝ)) :
 -- term first; at `@[simp high]` it regresses the self-membership goal
 -- `geodesicLine g t ∈ Set.range (geodesicLine g)` into the harder
 -- `(g⁻¹ • geodesicLine g t).re = 0`. Use it via `rw`.
-/-- A point `z` lies on the geodesic line of `g` iff `g⁻¹ • z` lies on the imaginary axis. -/
+/-- A point {lean}`z` lies on the geodesic line of {lean}`g` iff $`g^{-1} \cdot z` lies on the
+imaginary axis. -/
 theorem mem_range_geodesicLine_iff (g : PSL(2, ℝ)) (z : ℍ) :
     z ∈ Set.range (geodesicLine g) ↔ (g⁻¹ • z : ℍ).re = 0 := by
   rw [range_geodesicLine, Set.mem_smul_set_iff_inv_smul_mem, Set.mem_ofPred_eq]
 
-/-- Multiplying the representative by `pslS` reverses the parametrisation of a geodesic line:
-`z ↦ -1/z` runs the upward imaginary axis downward. -/
+/-- Multiplying the representative by {name}`pslS` reverses the parametrisation of a geodesic line:
+$`z \mapsto -1/z` runs the upward imaginary axis downward. -/
 @[simp]
 theorem geodesicLine_mul_pslS (g : PSL(2, ℝ)) (t : ℝ) :
     geodesicLine (g * pslS) t = geodesicLine g (-t) := by
@@ -190,9 +219,9 @@ theorem geodesicLine_mul_pslS (g : PSL(2, ℝ)) (t : ℝ) :
     simp [Real.exp_neg, Real.exp_ne_zero]
   rw [← smul_geodesicLine, h, smul_geodesicLine, mul_one]
 
-/-- The geodesic lines of `g` and `g * pslS` have the same image: `z ↦ -1/z` fixes the
-imaginary axis setwise, reversing its direction. (The two half-planes it bounds are swapped
-instead.) -/
+/-- The geodesic lines of {lean}`g` and {lean}`g * pslS` have the same image: $`z \mapsto -1/z`
+fixes the imaginary axis setwise, reversing its direction. (The two half-planes it bounds are
+swapped instead.) -/
 @[simp]
 theorem range_geodesicLine_mul_pslS (g : PSL(2, ℝ)) :
     Set.range (geodesicLine (g * pslS)) = Set.range (geodesicLine g) := by
@@ -203,7 +232,7 @@ theorem range_geodesicLine_mul_pslS (g : PSL(2, ℝ)) :
 
 open Matrix.SpecialLinearGroup (dilation)
 
-/-- The imaginary axis is the orbit of `I` under the dilations. -/
+/-- The imaginary axis is the orbit of $`I` under the dilations. -/
 theorem geodesicLine_one_eq_dilation_smul_I (t : ℝ) :
     geodesicLine 1 t = dilation t • UpperHalfPlane.I := by
   apply UpperHalfPlane.coe_injective
@@ -231,9 +260,9 @@ theorem range_geodesicLine_mul_dilation (g : PSL(2, ℝ)) (s : ℝ) :
 
 /-! ### Two-point transitivity -/
 
-/-- Any two points `z`, `w` lie on a common geodesic line, `z` at parameter `0` and `w` at a
-nonnegative parameter; the parameter is identified as `dist z w` in
-`exists_geodesicLine_zero_eq_and_dist_eq`. -/
+/-- Any two points {lean}`z`, {lean}`w` lie on a common geodesic line, {lean}`z` at parameter $`0`
+and {lean}`w` at a nonnegative parameter; the parameter is identified as {lean}`dist z w` in
+{forward}`exists_geodesicLine_zero_eq_and_dist_eq`. -/
 private theorem exists_nonneg_geodesicLine_zero_eq_and_apply_eq (z w : ℍ) :
     ∃ g : PSL(2, ℝ), ∃ t : ℝ, 0 ≤ t ∧ geodesicLine g 0 = z ∧ geodesicLine g t = w := by
   obtain ⟨h, hz⟩ := MulAction.exists_smul_eq PSL(2, ℝ) z UpperHalfPlane.I
@@ -257,8 +286,9 @@ private theorem exists_nonneg_geodesicLine_zero_eq_and_apply_eq (z w : ℍ) :
     · rw [geodesicLine_mul_pslS, neg_zero, geodesicLine_zero, ← hkz, inv_smul_smul]
     · rw [geodesicLine_mul_pslS, neg_neg, ← mul_one k⁻¹, ← smul_geodesicLine, ht, inv_smul_smul]
 
-/-- **Two-point transitivity on parametrised geodesic lines.** Any two points `z`, `w` lie on a
-common geodesic line, with `z` at parameter `0` and `w` at parameter `dist z w`. -/
+/-- *Two-point transitivity on parametrised geodesic lines.* Any two points {lean}`z`, {lean}`w` lie
+on a common geodesic line, with {lean}`z` at parameter $`0` and {lean}`w` at parameter
+{lean}`dist z w`. -/
 theorem exists_geodesicLine_zero_eq_and_dist_eq (z w : ℍ) :
     ∃ g : PSL(2, ℝ), geodesicLine g 0 = z ∧ geodesicLine g (dist z w) = w := by
   obtain ⟨g, t, ht, hz, hw⟩ := exists_nonneg_geodesicLine_zero_eq_and_apply_eq z w
@@ -277,14 +307,15 @@ namespace UpperHalfPlane
 
 open TauCeti.UpperHalfPlane
 
-/-- The upward vertical through `A` keeps the real part of `A`. -/
+/-- The upward vertical through {lean}`A` keeps the real part of {lean}`A`. -/
 @[simp]
 theorem re_geodesicLine_toPoint (A : ℍ) (t : ℝ) : (geodesicLine (toPoint A) t).re = A.re := by
   rw [← coe_re, ← mul_one (toPoint A), ← smul_geodesicLine, coe_toPoint_smul,
     geodesicLine_one_apply]
   simp only [Complex.add_re, Complex.re_ofReal_mul, Complex.ofReal_re, mul_zero, zero_add]
 
-/-- The upward vertical through `A` reaches height `Im A · exp t` at parameter `t`. -/
+/-- The upward vertical through {lean}`A` reaches height $`\operatorname{Im} A \cdot \exp t` at
+parameter {lean}`t`. -/
 @[simp]
 theorem im_geodesicLine_toPoint (A : ℍ) (t : ℝ) :
     (geodesicLine (toPoint A) t).im = A.im * Real.exp t := by

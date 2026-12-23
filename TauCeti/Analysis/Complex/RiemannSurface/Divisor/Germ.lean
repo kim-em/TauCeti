@@ -15,29 +15,34 @@ public import TauCeti.Algebra.Category.ModuleCat.FilteredColimits
 import TauCeti.Geometry.Manifold.ChartedSpace
 import TauCeti.Geometry.Manifold.ContMDiff.Analytic
 import TauCeti.Geometry.Manifold.Complex.Analytic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate germs of divisor sections
 
-Local divisor sections are normalized to zero at permitted poles. This file compares them
-with meromorphic coordinate germs, whose values at their centre are discarded. The comparison
-is linear, satisfies the divisor order bound, and commutes with restriction and native divisor
-inclusions despite their normalization of newly permitted poles. For a global section it is the
-coordinate germ of the associated meromorphic function
-(`MeromorphicFunction.toChartGerm_toMeromorphic`).
+Local divisor sections are normalized to zero at permitted poles. This file compares them with
+meromorphic coordinate germs, whose values at their centre are discarded. The comparison is linear,
+satisfies the divisor order bound, and commutes with restriction and native divisor inclusions
+despite their normalization of newly permitted poles. For a global section it is the coordinate germ
+of the associated meromorphic function
+({forward (full := TauCeti.RiemannSurface.MeromorphicFunction.toChartGerm_toMeromorphic)}`MeromorphicFunction.toChartGerm_toMeromorphic`).
 
 The local divisor-section condition persists on a neighbourhood. Every meromorphic function
-satisfying its order bound has a normalized representative at the centre: allowed poles are
-pinned to zero, and otherwise the removable singularity is filled holomorphically. Two normalized
-representatives of the same punctured germ have the same full germ. Consequently a local section
-of `𝒪_E` satisfying the order bound of `D ≤ E` lifts locally through the divisor inclusion
-(`exists_divisorSheafMapOfLE_app_eq`), so any sheaf map out of `𝒪_E` whose kernel sections
-satisfy that bound completes the inclusion to a sequence exact in the middle
-(`exact_divisorSheafMapOfLE_of_neg_le_order`).
+satisfying its order bound has a normalized representative at the centre: allowed poles are pinned
+to zero, and otherwise the removable singularity is filled holomorphically. Two normalized
+representatives of the same punctured germ have the same full germ. Consequently a local section of
+$`\mathcal{O}_E` satisfying the order bound of $`D \le E` lifts locally through the divisor
+inclusion
+({forward (full := TauCeti.RiemannSurface.exists_divisorSheafMapOfLE_app_eq)}`exists_divisorSheafMapOfLE_app_eq`),
+so any sheaf map out of $`\mathcal{O}_E` whose kernel sections satisfy that bound completes the
+inclusion to a sequence exact in the middle
+({forward (full := TauCeti.RiemannSurface.exact_divisorSheafMapOfLE_of_neg_le_order)}`exact_divisorSheafMapOfLE_of_neg_le_order`).
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, GTM 81, §§1 and16.
+* O. Forster, _Lectures on Riemann Surfaces_, GTM 81, §§1 and16.
 -/
 
 public noncomputable section
@@ -275,8 +280,9 @@ theorem exists_section_toChartGerm_eq (D : WeilDivisor X) (x : X)
       ((hFg.symm.comp_tendsto (tendsto_chartAt_symm_nhdsNE x)).trans hchart)
 
 
-/-- A local section of `𝒪_E` whose germ at `y` satisfies the order bound of a smaller divisor `D`
-lifts near `y` through the divisor inclusion, including its normalization at allowed poles. -/
+/-- A local section of $`\mathcal{O}_E` whose germ at {lean}`y` satisfies the order bound of a
+smaller divisor {lean}`D` lifts near {lean}`y` through the divisor inclusion, including its
+normalization at allowed poles. -/
 theorem exists_divisorSheafMapOfLE_app_eq {D E : WeilDivisor X} (h : D ≤ E) (U : Opens X)
     (f : (divisorSheaf E).obj.obj (op U)) (y : U)
     (hb : ((-D y.val : ℤ) : WithTop ℤ) ≤ meromorphicOrderAt
@@ -315,9 +321,10 @@ theorem exists_divisorSheafMapOfLE_app_eq {D E : WeilDivisor X} (h : D ≤ E) (U
       Subtype.val_injective.extend_apply (divisorSheafSectionsEquiv E U f).val
         (0 : X → ℂ) (⟨z.val, hVU z.property⟩ : U)
 
-/-- **Exactness through the divisor inclusion.** If every section of `𝒪_E` annihilated by a sheaf
-map `g` satisfies the order bound of `D ≤ E` at every point, then `𝒪_D ⟶ 𝒪_E ⟶ G` is exact: such
-a section comes locally from `𝒪_D`. -/
+/-- *Exactness through the divisor inclusion.* If every section of $`\mathcal{O}_E` annihilated by a
+sheaf map {lean}`g` satisfies the order bound of $`D \le E` at every point, then
+$`\mathcal{O}_D \longrightarrow \mathcal{O}_E \longrightarrow G` is exact: such a section comes
+locally from $`\mathcal{O}_D`. -/
 theorem exact_divisorSheafMapOfLE_of_neg_le_order {D E : WeilDivisor X} (h : D ≤ E)
     {G : TopCat.Sheaf (ModuleCat.{u} ℂ) (TopCat.of X)} (g : divisorSheaf E ⟶ G)
     (w : divisorSheafMapOfLE h ≫ g = 0)
@@ -354,8 +361,8 @@ section Meromorphic
 
 variable [IsManifold 𝓘(ℂ) 1 X] [ConnectedSpace X] {E : WeilDivisor X}
 
-/-- The coordinate germ of the meromorphic function of a global section of `𝒪_E` is the coordinate
-germ of the section. -/
+/-- The coordinate germ of the meromorphic function of a global section of $`\mathcal{O}_E` is the
+coordinate germ of the section. -/
 theorem MeromorphicFunction.toChartGerm_toMeromorphic (s : divisorSections E ⊤) (x : X) :
     MeromorphicFunction.toChartGerm x (divisorSections.toMeromorphic E s) =
       divisorSections.toChartGerm E ⊤ ⟨x, trivial⟩ s := by

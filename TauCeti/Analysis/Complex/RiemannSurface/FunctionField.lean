@@ -10,74 +10,78 @@ import Mathlib.Geometry.Manifold.Complex
 import TauCeti.Analysis.Complex.RiemannSurface.LocalNormalForm
 import TauCeti.Topology.OpenPartialHomeomorph.Continuity
 import TauCeti.Geometry.Manifold.Complex.Analytic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The field of meromorphic functions on a connected Riemann surface
 
-A meromorphic function on a Riemann surface `X` is a holomorphic map `f : X → OnePoint ℂ` to the
-Riemann sphere which is not the constant map `∞`
-(`TauCeti.RiemannSurface.MeromorphicFunction X`). This file makes these functions a field when `X`
-is connected, and a `ℂ`-algebra through the constant functions.
+A meromorphic function on a Riemann surface $`X` is a holomorphic map
+$`f : X \to \operatorname{OnePoint}(\mathbb{C})` to the Riemann sphere which is not the constant map
+$`\infty` ({forward}`TauCeti.RiemannSurface.MeromorphicFunction` of $`X`). This file makes these
+functions a field when $`X` is connected, and a $`\mathbb{C}`-algebra through the constant
+functions.
 
 The operations are not defined pointwise, since a sum or product of two maps to the sphere has no
-meaning at the common poles. Instead, `f` is read in the affine chart of the sphere as a function
-`f.finitePart : X → ℂ`, which agrees with `f` away from the poles and is meromorphic in the sense of
-`TauCeti.RiemannSurface.MeromorphicAt` at every point
-(`TauCeti.RiemannSurface.MeromorphicFunction.meromorphicAt_finitePart`). The pointwise sum of two
-finite parts is again meromorphic, and `TauCeti.RiemannSurface.sphereMap` turns it back into a
-holomorphic map to the sphere, filling in the removable singularities and poles. This defines
-`f + g`, and likewise `f * g`, `-f`, `f - g` and `f⁻¹`.
+meaning at the common poles. Instead, $`f` is read in the affine chart of the sphere as a function
+$`\operatorname{finitePart}(f) : X \to \mathbb{C}`, which agrees with $`f` away from the poles and
+is meromorphic in the sense of {name}`TauCeti.RiemannSurface.MeromorphicAt` at every point
+({forward}`TauCeti.RiemannSurface.MeromorphicFunction.meromorphicAt_finitePart`). The pointwise sum
+of two finite parts is again meromorphic, and {name}`TauCeti.RiemannSurface.sphereMap` turns it back
+into a holomorphic map to the sphere, filling in the removable singularities and poles. This defines
+$`f + g`, and likewise $`f \cdot g`, $`-f`, $`f - g` and $`f^{-1}`.
 
-Each operation is characterized by its values off the poles: for instance `f + g` is the unique
-meromorphic function whose value at every point where `f` and `g` are finite is the sum of their
-values (`TauCeti.RiemannSurface.MeromorphicFunction.eq_add_iff`). By continuity, a meromorphic
-function is determined by its values on the punctured neighbourhoods of the points
-(`TauCeti.RiemannSurface.MeromorphicFunction.eq_of_eventually_apply_eq`), and by the identity
-theorem the poles of a meromorphic function on a connected Riemann surface are isolated
-(`TauCeti.RiemannSurface.MeromorphicFunction.eventually_ne_infty`), so the points where `f` and `g`
-are finite fill a punctured neighbourhood of every point. In the same way a meromorphic function
-on a connected Riemann surface is determined by the germs of its finite part on these punctured
-neighbourhoods. The meromorphic functions therefore embed into a commutative ring compatibly with
-the operations, which gives the commutative ring structure. The zeros of a nonzero meromorphic
-function are isolated as well, so its finite part is eventually nonzero on every punctured
-neighbourhood and its inverse is a multiplicative inverse.
+Each operation is characterized by its values off the poles: for instance $`f + g` is the unique
+meromorphic function whose value at every point where $`f` and $`g` are finite is the sum of their
+values ({forward}`TauCeti.RiemannSurface.MeromorphicFunction.eq_add_iff`). By continuity, a
+meromorphic function is determined by its values on the punctured neighbourhoods of the points
+({forward}`TauCeti.RiemannSurface.MeromorphicFunction.eq_of_eventually_apply_eq`), and by the
+identity theorem the poles of a meromorphic function on a connected Riemann surface are isolated
+({forward}`TauCeti.RiemannSurface.MeromorphicFunction.eventually_ne_infty`), so the points where
+$`f` and $`g` are finite fill a punctured neighbourhood of every point. In the same way a
+meromorphic function on a connected Riemann surface is determined by the germs of its finite part on
+these punctured neighbourhoods. The meromorphic functions therefore embed into a commutative ring
+compatibly with the operations, which gives the commutative ring structure. The zeros of a nonzero
+meromorphic function are isolated as well, so its finite part is eventually nonzero on every
+punctured neighbourhood and its inverse is a multiplicative inverse.
 
 ## Main definitions
 
-* `TauCeti.RiemannSurface.MeromorphicFunction X`: the meromorphic functions on `X`, as holomorphic
-  maps to the Riemann sphere which are not identically `∞`.
-* `TauCeti.RiemannSurface.MeromorphicFunction.finitePart`: a meromorphic function read in the
-  affine chart of the sphere, with value `0` at the poles.
-* `TauCeti.RiemannSurface.MeromorphicFunction.ofMeromorphic`: the meromorphic function defined by
-  a function `X → ℂ` meromorphic at every point.
-* `TauCeti.RiemannSurface.MeromorphicFunction.instField` and
-  `TauCeti.RiemannSurface.MeromorphicFunction.instAlgebra`: the field and `ℂ`-algebra structures
-  on a connected Riemann surface.
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction` of $`X`: the meromorphic functions on $`X`,
+  as holomorphic maps to the Riemann sphere which are not identically $`\infty`.
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.finitePart`: a meromorphic function read in
+  the affine chart of the sphere, with value $`0` at the poles.
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.ofMeromorphic`: the meromorphic function
+  defined by a function $`X \to \mathbb{C}` meromorphic at every point.
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.instField` and
+  {forward}`TauCeti.RiemannSurface.MeromorphicFunction.instAlgebra`: the field and
+  $`\mathbb{C}`-algebra structures on a connected Riemann surface.
 
 ## Main results
 
-* `TauCeti.RiemannSurface.MeromorphicFunction.sphereMap_finitePart`: a meromorphic function is
-  recovered from its finite part by `TauCeti.RiemannSurface.sphereMap`.
-* `TauCeti.RiemannSurface.MeromorphicFunction.eq_add_iff`,
-  `TauCeti.RiemannSurface.MeromorphicFunction.eq_mul_iff`,
-  `TauCeti.RiemannSurface.MeromorphicFunction.eq_neg_iff` and
-  `TauCeti.RiemannSurface.MeromorphicFunction.eq_inv_iff`: the defining properties of the
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.sphereMap_finitePart`: a meromorphic function
+  is recovered from its finite part by {name}`TauCeti.RiemannSurface.sphereMap`.
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.eq_add_iff`,
+  {forward}`TauCeti.RiemannSurface.MeromorphicFunction.eq_mul_iff`,
+  {forward}`TauCeti.RiemannSurface.MeromorphicFunction.eq_neg_iff` and
+  {forward}`TauCeti.RiemannSurface.MeromorphicFunction.eq_inv_iff`: the defining properties of the
   operations.
-* `TauCeti.RiemannSurface.MeromorphicFunction.inv_apply_of_eq_infty`: the inverse of a meromorphic
-  function vanishes at its poles.
-* `TauCeti.RiemannSurface.MeromorphicFunction.finite_setOf_eq_infty`: on a compact preconnected
-  Riemann surface, a meromorphic function has finitely many poles.
-* `TauCeti.RiemannSurface.MeromorphicFunction.finite_setOf_eq_zero`: on a compact connected Riemann
-  surface, a nonzero meromorphic function has finitely many zeros.
-* `TauCeti.RiemannSurface.MeromorphicFunction.exists_algebraMap_eq_of_forall_ne_infty`:
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.inv_apply_of_eq_infty`: the inverse of a
+  meromorphic function vanishes at its poles.
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.finite_setOf_eq_infty`: on a compact
+  preconnected Riemann surface, a meromorphic function has finitely many poles.
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.finite_setOf_eq_zero`: on a compact connected
+  Riemann surface, a nonzero meromorphic function has finitely many zeros.
+* {forward}`TauCeti.RiemannSurface.MeromorphicFunction.exists_algebraMap_eq_of_forall_ne_infty`:
   a meromorphic function without poles on a compact connected Riemann surface is constant.
-* `MeromorphicFunction.exists_algebraMap_eq_of_forall_ne_ne_infty_of_forall_ne_ne_zero`: a
-  meromorphic function with neither zeros nor poles off one point of a compact connected Riemann
+* {forward (full := TauCeti.RiemannSurface.MeromorphicFunction.exists_algebraMap_eq_of_forall_ne_ne_infty_of_forall_ne_ne_zero)}`MeromorphicFunction.exists_algebraMap_eq_of_forall_ne_ne_infty_of_forall_ne_ne_zero`:
+  a meromorphic function with neither zeros nor poles off one point of a compact connected Riemann
   surface is constant.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
   §1, 1.12 to 1.16.
 * Ernesto Girondo and Gabino González-Diez, *Introduction to Compact Riemann Surfaces and Dessins
   d'Enfants*, London Mathematical Society Student Texts 79, Cambridge University Press, 2012,
@@ -94,9 +98,9 @@ namespace TauCeti.RiemannSurface
 
 variable (X : Type*) [TopologicalSpace X] [ChartedSpace ℂ X]
 
-/-- A **meromorphic function** on a Riemann surface `X`: a holomorphic map `X → OnePoint ℂ` to the
-Riemann sphere which is not the constant map `∞`. On a connected `X` these form a field
-(`TauCeti.RiemannSurface.MeromorphicFunction.instField`). -/
+/-- A *meromorphic function* on a Riemann surface {lean}`X`: a holomorphic map
+{lean}`X → OnePoint ℂ` to the Riemann sphere which is not the constant map $`\infty`. On a connected
+{lean}`X` these form a field ({forward}`TauCeti.RiemannSurface.MeromorphicFunction.instField`). -/
 structure MeromorphicFunction where
   /-- The underlying map to the Riemann sphere. -/
   toFun : X → OnePoint ℂ
@@ -126,7 +130,7 @@ theorem ext (h : ∀ x, f x = g x) : f = g :=
 theorem mdifferentiable (f : MeromorphicFunction X) : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) f :=
   f.mdifferentiable'
 
-/-- A meromorphic function is not the constant map `∞`. -/
+/-- A meromorphic function is not the constant map $`\infty`. -/
 theorem coe_ne_infty (f : MeromorphicFunction X) : ⇑f ≠ fun _ ↦ ∞ :=
   f.ne_infty'
 
@@ -135,8 +139,8 @@ theorem continuous (f : MeromorphicFunction X) : Continuous f :=
 
 /-! ### The finite part -/
 
-/-- A meromorphic function read in the affine chart of the Riemann sphere: its value at `x` is
-`f x` when this is finite, and `0` at a pole of `f`. -/
+/-- A meromorphic function read in the affine chart of the Riemann sphere: its value at {lean}`x` is
+{lean}`f x` when this is finite, and $`0` at a pole of {lean}`f`. -/
 def finitePart (f : MeromorphicFunction X) (x : X) : ℂ :=
   affineChart (f x)
 
@@ -172,31 +176,31 @@ theorem contMDiffAt_finitePart [IsManifold 𝓘(ℂ) 1 X] (h : f x ≠ (∞ : On
   filter_upwards [f.continuous.continuousAt.eventually (isOpen_ne.mem_nhds h)] with y hy
   exact f.mdifferentiableAt_finitePart hy
 
-/-- The value of a meromorphic function at `x` is the limit at `x`, along the punctured
-neighbourhoods of `x`, of any map to the sphere that agrees with it near `x`. -/
+/-- The value of a meromorphic function at {lean}`x` is the limit at {lean}`x`, along the punctured
+neighbourhoods of {lean}`x`, of any map to the sphere that agrees with it near {lean}`x`. -/
 theorem apply_eq_of_tendsto {φ : X → OnePoint ℂ} {c : OnePoint ℂ} (hφ : Tendsto φ (𝓝[≠] x) (𝓝 c))
     (h : ∀ᶠ y in 𝓝[≠] x, f y = φ y) : f x = c := by
   have := (chartAt ℂ x).nhdsNE_neBot (mem_chart_source ℂ x)
   exact tendsto_nhds_unique_of_eventuallyEq (f.continuous.continuousAt.mono_left
     nhdsWithin_le_nhds) hφ h
 
-/-- **Uniqueness of meromorphic functions.** Two meromorphic functions which agree on a punctured
+/-- *Uniqueness of meromorphic functions.* Two meromorphic functions which agree on a punctured
 neighbourhood of every point are equal. -/
 theorem eq_of_eventually_apply_eq (h : ∀ x, ∀ᶠ y in 𝓝[≠] x, f y = g y) : f = g :=
   ext fun x ↦ apply_eq_of_tendsto (g.continuous.continuousAt.mono_left nhdsWithin_le_nhds) (h x)
 
-/-- To show that `f` equals `g`, it suffices to compare their values at the points satisfying a
-property `p` which holds on a punctured neighbourhood of every point, such as being a pole of
-neither of two given meromorphic functions. -/
+/-- To show that {lean}`f` equals {lean}`g`, it suffices to compare their values at the points
+satisfying a property {lean}`p` which holds on a punctured neighbourhood of every point, such as
+being a pole of neither of two given meromorphic functions. -/
 theorem eq_of_forall_apply_eq {p : X → Prop} (hp : ∀ x, ∀ᶠ y in 𝓝[≠] x, p y)
     (h : ∀ x, p x → f x = g x) : f = g :=
   eq_of_eventually_apply_eq fun x ↦ (hp x).mono h
 
 variable [IsManifold 𝓘(ℂ) 1 X]
 
-/-- The finite part of a meromorphic function is meromorphic at every point. Away from the poles
-it is holomorphic; near a pole it is the reciprocal of the holomorphic function reading `f` in the
-inverted chart of the sphere. -/
+/-- The finite part of a meromorphic function is meromorphic at every point. Away from the poles it
+is holomorphic; near a pole it is the reciprocal of the holomorphic function reading {lean}`f` in
+the inverted chart of the sphere. -/
 theorem meromorphicAt_finitePart (f : MeromorphicFunction X) (x : X) :
     MeromorphicAt f.finitePart x := by
   have hmd {e : OpenPartialHomeomorph (OnePoint ℂ) ℂ} (he : e ∈ atlas ℂ (OnePoint ℂ))
@@ -216,7 +220,7 @@ section Preconnected
 
 variable [PreconnectedSpace X]
 
-/-- **The poles of a meromorphic function are isolated.** On a connected Riemann surface, a
+/-- *The poles of a meromorphic function are isolated.* On a connected Riemann surface, a
 meromorphic function is finite at every point of a punctured neighbourhood of any point. -/
 theorem eventually_ne_infty (f : MeromorphicFunction X) (x : X) : ∀ᶠ y in 𝓝[≠] x, f y ≠ ∞ :=
   eventually_apply_ne_of_ne_const f.mdifferentiable f.coe_ne_infty x
@@ -236,7 +240,7 @@ theorem eq_of_eventuallyEq_finitePart (h : ∀ x, f.finitePart =ᶠ[𝓝[≠] x]
   filter_upwards [h x, f.eventually_ne_infty x, g.eventually_ne_infty x] with y hy hf hg
   rw [← coe_finitePart hf, ← coe_finitePart hg, hy]
 
-/-- **A meromorphic function on a compact preconnected Riemann surface has finitely many poles.** -/
+/-- *A meromorphic function on a compact preconnected Riemann surface has finitely many poles.* -/
 theorem finite_setOf_eq_infty [CompactSpace X] (f : MeromorphicFunction X) :
     {x | f x = ∞}.Finite := by
   have h : {x | f x ≠ ∞} ∈ Filter.codiscrete X :=
@@ -246,7 +250,7 @@ theorem finite_setOf_eq_infty [CompactSpace X] (f : MeromorphicFunction X) :
 
 end Preconnected
 
-/-! ### Meromorphic functions from functions `X → ℂ` -/
+/-! ### Meromorphic functions from functions $`X \to \mathbb{C}` -/
 
 section OfMeromorphic
 
@@ -254,9 +258,10 @@ omit [IsManifold 𝓘(ℂ) 1 X]
 
 variable [Nonempty X] {h : X → ℂ} (hh : ∀ x, MeromorphicAt h x)
 
-/-- The meromorphic function on a nonempty Riemann surface defined by a function `h : X → ℂ`
-meromorphic at every point: the holomorphic map `TauCeti.RiemannSurface.sphereMap h` to the Riemann
-sphere, which agrees with `h` on a punctured neighbourhood of every point. -/
+/-- The meromorphic function on a nonempty Riemann surface defined by a function
+$`h : X \to \mathbb{C}` meromorphic at every point: the holomorphic map
+{lean}`TauCeti.RiemannSurface.sphereMap h` to the Riemann sphere, which agrees with {lean}`h` on a
+punctured neighbourhood of every point. -/
 def ofMeromorphic : MeromorphicFunction X where
   toFun := sphereMap h
   mdifferentiable' := mdifferentiable_sphereMap hh
@@ -270,20 +275,20 @@ def ofMeromorphic : MeromorphicFunction X where
 theorem coe_ofMeromorphic : ⇑(ofMeromorphic hh) = sphereMap h :=
   (rfl)
 
-/-- The finite part of `TauCeti.RiemannSurface.MeromorphicFunction.ofMeromorphic hh` agrees with
-`h` on a punctured neighbourhood of every point. -/
+/-- The finite part of {lean}`TauCeti.RiemannSurface.MeromorphicFunction.ofMeromorphic hh` agrees
+with {lean}`h` on a punctured neighbourhood of every point. -/
 theorem finitePart_ofMeromorphic_eventuallyEq (x : X) :
     (ofMeromorphic hh).finitePart =ᶠ[𝓝[≠] x] h :=
   affineChart_sphereMap_eventuallyEq (hh x)
 
-/-- At a point where `h` is continuous,
-`TauCeti.RiemannSurface.MeromorphicFunction.ofMeromorphic hh` takes the value of `h`. -/
+/-- At a point where {lean}`h` is continuous,
+{lean}`TauCeti.RiemannSurface.MeromorphicFunction.ofMeromorphic hh` takes the value of {lean}`h`. -/
 theorem ofMeromorphic_apply_of_continuousAt (hc : ContinuousAt h x) :
     ofMeromorphic hh x = h x :=
   sphereMap_of_continuousAt hc
 
-/-- `TauCeti.RiemannSurface.MeromorphicFunction.ofMeromorphic hh` depends only on the values of `h`
-on a punctured neighbourhood of every point. -/
+/-- {lean}`TauCeti.RiemannSurface.MeromorphicFunction.ofMeromorphic hh` depends only on the values
+of {lean}`h` on a punctured neighbourhood of every point. -/
 theorem ofMeromorphic_congr {k : X → ℂ} (hk : ∀ x, MeromorphicAt k x)
     (hhk : ∀ x, h =ᶠ[𝓝[≠] x] k) : ofMeromorphic hh = ofMeromorphic hk :=
   eq_of_eventually_apply_eq fun x ↦ by
@@ -291,9 +296,10 @@ theorem ofMeromorphic_congr {k : X → ℂ} (hk : ∀ x, MeromorphicAt k x)
       with y hhy hky hy
     rw [coe_ofMeromorphic, coe_ofMeromorphic, hhy, hky, hy]
 
-/-- A meromorphic function `k` equals `TauCeti.RiemannSurface.MeromorphicFunction.ofMeromorphic hh`
-if and only if it agrees with `h` at the points satisfying a property `p` which holds on a
-punctured neighbourhood of every point and at which `h` is continuous. -/
+/-- A meromorphic function {lean}`k` equals
+{lean}`TauCeti.RiemannSurface.MeromorphicFunction.ofMeromorphic hh` if and only if it agrees with
+{lean}`h` at the points satisfying a property {lean}`p` which holds on a punctured neighbourhood of
+every point and at which {lean}`h` is continuous. -/
 theorem eq_ofMeromorphic_iff {p : X → Prop} (hp : ∀ x, ∀ᶠ y in 𝓝[≠] x, p y)
     (hc : ∀ x, p x → ContinuousAt h x) {k : MeromorphicFunction X} :
     k = ofMeromorphic hh ↔ ∀ x, p x → k x = h x := by
@@ -375,26 +381,26 @@ omit [IsManifold 𝓘(ℂ) 1 X] in
 theorem finitePart_one : (1 : MeromorphicFunction X).finitePart = 1 :=
   funext fun _ ↦ finitePart_of_eq_coe (congrFun coe_one _)
 
-/-- The finite part of `f + g` agrees with the sum of the finite parts of `f` and `g` on a
-punctured neighbourhood of every point. -/
+/-- The finite part of $`f + g` agrees with the sum of the finite parts of {lean}`f` and {lean}`g`
+on a punctured neighbourhood of every point. -/
 theorem finitePart_add_eventuallyEq (f g : MeromorphicFunction X) (x : X) :
     (f + g).finitePart =ᶠ[𝓝[≠] x] f.finitePart + g.finitePart :=
   finitePart_ofMeromorphic_eventuallyEq _ x
 
-/-- The finite part of `f * g` agrees with the product of the finite parts of `f` and `g` on a
-punctured neighbourhood of every point. -/
+/-- The finite part of $`f \cdot g` agrees with the product of the finite parts of {lean}`f` and
+{lean}`g` on a punctured neighbourhood of every point. -/
 theorem finitePart_mul_eventuallyEq (f g : MeromorphicFunction X) (x : X) :
     (f * g).finitePart =ᶠ[𝓝[≠] x] f.finitePart * g.finitePart :=
   finitePart_ofMeromorphic_eventuallyEq _ x
 
-/-- The finite part of `-f` agrees with the negative of the finite part of `f` on a punctured
+/-- The finite part of $`-f` agrees with the negative of the finite part of {lean}`f` on a punctured
 neighbourhood of every point. -/
 theorem finitePart_neg_eventuallyEq (f : MeromorphicFunction X) (x : X) :
     (-f).finitePart =ᶠ[𝓝[≠] x] -f.finitePart :=
   finitePart_ofMeromorphic_eventuallyEq _ x
 
-/-- The finite part of `f⁻¹` agrees with the inverse of the finite part of `f` on a punctured
-neighbourhood of every point. -/
+/-- The finite part of $`f^{-1}` agrees with the inverse of the finite part of {lean}`f` on a
+punctured neighbourhood of every point. -/
 theorem finitePart_inv_eventuallyEq (f : MeromorphicFunction X) (x : X) :
     f⁻¹.finitePart =ᶠ[𝓝[≠] x] f.finitePart⁻¹ :=
   finitePart_ofMeromorphic_eventuallyEq _ x
@@ -455,34 +461,34 @@ instance instField : Field (MeromorphicFunction X) where
 
 /-! ### The defining properties of the operations -/
 
-/-- **The defining property of addition.** On a connected Riemann surface, `f + g` is the unique
-meromorphic function whose value at every point where `f` and `g` are both finite is the sum of
-their values. -/
+/-- *The defining property of addition.* On a connected Riemann surface, $`f + g` is the unique
+meromorphic function whose value at every point where {lean}`f` and {lean}`g` are both finite is the
+sum of their values. -/
 theorem eq_add_iff {k : MeromorphicFunction X} :
     k = f + g ↔ ∀ x, f x ≠ ∞ → g x ≠ ∞ → k x = ↑(f.finitePart x + g.finitePart x) :=
   (eq_ofMeromorphic_iff _ (fun x ↦ (f.eventually_ne_infty x).and (g.eventually_ne_infty x))
     fun _ hy ↦ (continuousAt_finitePart hy.1).add (continuousAt_finitePart hy.2)).trans
     (forall_congr' fun _ ↦ and_imp)
 
-/-- **The defining property of multiplication.** On a connected Riemann surface, `f * g` is the
-unique meromorphic function whose value at every point where `f` and `g` are both finite is the
-product of their values. -/
+/-- *The defining property of multiplication.* On a connected Riemann surface, $`f \cdot g` is the
+unique meromorphic function whose value at every point where {lean}`f` and {lean}`g` are both finite
+is the product of their values. -/
 theorem eq_mul_iff {k : MeromorphicFunction X} :
     k = f * g ↔ ∀ x, f x ≠ ∞ → g x ≠ ∞ → k x = ↑(f.finitePart x * g.finitePart x) :=
   (eq_ofMeromorphic_iff _ (fun x ↦ (f.eventually_ne_infty x).and (g.eventually_ne_infty x))
     fun _ hy ↦ (continuousAt_finitePart hy.1).mul (continuousAt_finitePart hy.2)).trans
     (forall_congr' fun _ ↦ and_imp)
 
-/-- **The defining property of negation.** On a connected Riemann surface, `-f` is the unique
-meromorphic function whose value at every point where `f` is finite is the negative of the value of
-`f`. -/
+/-- *The defining property of negation.* On a connected Riemann surface, $`-f` is the unique
+meromorphic function whose value at every point where {lean}`f` is finite is the negative of the
+value of {lean}`f`. -/
 theorem eq_neg_iff {k : MeromorphicFunction X} :
     k = -f ↔ ∀ x, f x ≠ ∞ → k x = ↑(-f.finitePart x) :=
   eq_ofMeromorphic_iff _ f.eventually_ne_infty fun _ hy ↦ (continuousAt_finitePart hy).neg
 
-/-- **The defining property of the inverse.** On a connected Riemann surface, the inverse of a
-nonzero meromorphic function `f` is the unique meromorphic function whose value at every point
-where `f` is finite and nonzero is the inverse of the value of `f`. -/
+/-- *The defining property of the inverse.* On a connected Riemann surface, the inverse of a
+nonzero meromorphic function {lean}`f` is the unique meromorphic function whose value at every point
+where {lean}`f` is finite and nonzero is the inverse of the value of {lean}`f`. -/
 theorem eq_inv_iff (hf : f ≠ 0) {k : MeromorphicFunction X} :
     k = f⁻¹ ↔ ∀ x, f x ≠ ∞ → f x ≠ ((0 : ℂ) : OnePoint ℂ) → k x = ↑(f.finitePart x)⁻¹ := by
   refine (eq_ofMeromorphic_iff _ (p := fun y ↦ f y ≠ ∞ ∧ f y ≠ ((0 : ℂ) : OnePoint ℂ))
@@ -491,10 +497,10 @@ theorem eq_inv_iff (hf : f ≠ 0) {k : MeromorphicFunction X} :
     exact ⟨hy, fun h ↦ hy0 (finitePart_of_eq_coe h)⟩
   · exact (continuousAt_finitePart hy.1).inv₀ fun h ↦ hy.2 (by rw [← coe_finitePart hy.1, h])
 
-/-! ### The `ℂ`-algebra structure -/
+/-! ### The $`\mathbb{C}`-algebra structure -/
 
-/-- The meromorphic functions on a connected Riemann surface form a `ℂ`-algebra, `ℂ` acting
-through the constant functions. -/
+/-- The meromorphic functions on a connected Riemann surface form a $`\mathbb{C}`-algebra,
+$`\mathbb{C}` acting through the constant functions. -/
 instance instAlgebra : Algebra ℂ (MeromorphicFunction X) :=
   RingHom.toAlgebra
     { toFun c := ofMeromorphic fun _ ↦ meromorphicAt_const c _
@@ -514,8 +520,8 @@ theorem coe_algebraMap (c : ℂ) :
     ⇑(algebraMap ℂ (MeromorphicFunction X) c) = fun _ ↦ (c : OnePoint ℂ) :=
   sphereMap_const c
 
-/-- A meromorphic function whose difference with the constant `c` is zero takes the value `c`
-everywhere. -/
+/-- A meromorphic function whose difference with the constant {lean}`c` is zero takes the value
+{lean}`c` everywhere. -/
 theorem apply_eq_of_sub_algebraMap_eq_zero {c : ℂ} (h : f - algebraMap ℂ _ c = 0) (x : X) :
     f x = c := by
   rw [sub_eq_zero.mp h, coe_algebraMap]
@@ -539,13 +545,14 @@ theorem finitePart_algebraMap (c : ℂ) :
     (algebraMap ℂ (MeromorphicFunction X) c).finitePart = fun _ ↦ c :=
   funext fun _ ↦ finitePart_of_eq_coe (congrFun (coe_algebraMap c) _)
 
-/-! ### `ofMeromorphic` and the operations
+/-! ### {forward}`ofMeromorphic` and the operations
 
-On a connected Riemann surface, `TauCeti.RiemannSurface.MeromorphicFunction.ofMeromorphic` sends
-constants, sums, products, negatives, differences, inverses and powers of functions `X → ℂ` to the
-corresponding operations on meromorphic functions. Apart from the constants, these lemmas are not
-simp lemmas: their left-hand sides do not determine the meromorphy proofs of the operands, so `simp`
-could not discharge them. Instantiate them instead, as in `simp [ofMeromorphic_add hh hk]`. -/
+On a connected Riemann surface, {forward}`TauCeti.RiemannSurface.MeromorphicFunction.ofMeromorphic`
+sends constants, sums, products, negatives, differences, inverses and powers of functions
+$`X \to \mathbb{C}` to the corresponding operations on meromorphic functions. Apart from the
+constants, these lemmas are not simp lemmas: their left-hand sides do not determine the meromorphy
+proofs of the operands, so {tactic}`simp` could not discharge them. Instantiate them instead, as in
+{tactic}`simp [ofMeromorphic_add hh hk]`. -/
 
 section OfMeromorphicOperations
 
@@ -587,78 +594,86 @@ end OfMeromorphicOperations
 
 At a point where the operands are finite, the operations on meromorphic functions are computed
 pointwise. Each operation has two forms: one for operands known to be finite, in terms of their
-finite parts, and one (`_of_eq_coe`) for operands with known finite values. At a pole of `f`, its
+finite parts, and one for operands with known finite values, such as
+{forward}`TauCeti.RiemannSurface.MeromorphicFunction.add_apply_of_eq_coe` and
+{forward}`TauCeti.RiemannSurface.MeromorphicFunction.mul_apply_of_eq_coe`. At a pole of $`f`, its
 inverse vanishes. -/
 
-/-- At a point where `f` and `g` are finite, `f + g` takes the sum of their values. -/
+/-- At a point where {lean}`f` and {lean}`g` are finite, $`f + g` takes the sum of their values. -/
 theorem add_apply (hf : f x ≠ ∞) (hg : g x ≠ ∞) :
     (f + g) x = ↑(f.finitePart x + g.finitePart x) :=
   eq_add_iff.1 rfl x hf hg
 
-/-- If `f` and `g` take the values `a` and `b` at `x`, then `f + g` takes the value `a + b`. -/
+/-- If {lean}`f` and {lean}`g` take the values {lean}`a` and {lean}`b` at {lean}`x`, then $`f + g`
+takes the value $`a + b`. -/
 theorem add_apply_of_eq_coe {a b : ℂ} (hf : f x = a) (hg : g x = b) : (f + g) x = ↑(a + b) := by
   rw [add_apply (by simp [hf]) (by simp [hg]), finitePart_of_eq_coe hf, finitePart_of_eq_coe hg]
 
-/-- At a point where `f` and `g` are finite, `f * g` takes the product of their values. -/
+/-- At a point where {lean}`f` and {lean}`g` are finite, $`f \cdot g` takes the product of their
+values. -/
 theorem mul_apply (hf : f x ≠ ∞) (hg : g x ≠ ∞) :
     (f * g) x = ↑(f.finitePart x * g.finitePart x) :=
   eq_mul_iff.1 rfl x hf hg
 
-/-- If `f` and `g` take the values `a` and `b` at `x`, then `f * g` takes the value `a * b`. -/
+/-- If {lean}`f` and {lean}`g` take the values {lean}`a` and {lean}`b` at {lean}`x`, then
+$`f \cdot g` takes the value $`a \cdot b`. -/
 theorem mul_apply_of_eq_coe {a b : ℂ} (hf : f x = a) (hg : g x = b) : (f * g) x = ↑(a * b) := by
   rw [mul_apply (by simp [hf]) (by simp [hg]), finitePart_of_eq_coe hf, finitePart_of_eq_coe hg]
 
-/-- At a point where `f` is finite, `-f` takes the negative of its value. -/
+/-- At a point where {lean}`f` is finite, $`-f` takes the negative of its value. -/
 theorem neg_apply (hf : f x ≠ ∞) : (-f) x = ↑(-f.finitePart x) :=
   eq_neg_iff.1 rfl x hf
 
-/-- If `f` takes the value `a` at `x`, then `-f` takes the value `-a`. -/
+/-- If {lean}`f` takes the value {lean}`a` at {lean}`x`, then $`-f` takes the value $`-a`. -/
 theorem neg_apply_of_eq_coe {a : ℂ} (hf : f x = a) : (-f) x = ↑(-a) := by
   rw [neg_apply (by simp [hf]), finitePart_of_eq_coe hf]
 
-/-- If `f` and `g` take the values `a` and `b` at `x`, then `f - g` takes the value `a - b`. -/
+/-- If {lean}`f` and {lean}`g` take the values {lean}`a` and {lean}`b` at {lean}`x`, then $`f - g`
+takes the value $`a - b`. -/
 theorem sub_apply_of_eq_coe {a b : ℂ} (hf : f x = a) (hg : g x = b) : (f - g) x = ↑(a - b) := by
   rw [sub_eq_add_neg, add_apply_of_eq_coe hf (neg_apply_of_eq_coe hg), sub_eq_add_neg]
 
-/-- At a point where `f` and `g` are finite, `f - g` takes the difference of their values. -/
+/-- At a point where {lean}`f` and {lean}`g` are finite, $`f - g` takes the difference of their
+values. -/
 theorem sub_apply (hf : f x ≠ ∞) (hg : g x ≠ ∞) :
     (f - g) x = ↑(f.finitePart x - g.finitePart x) :=
   sub_apply_of_eq_coe (coe_finitePart hf).symm (coe_finitePart hg).symm
 
-/-- A meromorphic function taking the finite value `c` at `x` minus the constant `c` vanishes
-at `x`. -/
+/-- A meromorphic function taking the finite value {lean}`c` at {lean}`x` minus the constant
+{lean}`c` vanishes at {lean}`x`. -/
 theorem sub_algebraMap_apply_eq_zero {c : ℂ} (hc : f x = c) :
     (f - algebraMap ℂ _ c) x = ((0 : ℂ) : OnePoint ℂ) := by
   rw [sub_apply_of_eq_coe hc (by rw [coe_algebraMap]), sub_self]
 
-/-- At a point where `f` is finite and nonzero, `f⁻¹` takes the inverse of its value. -/
+/-- At a point where {lean}`f` is finite and nonzero, $`f^{-1}` takes the inverse of its value. -/
 theorem inv_apply (hf : f x ≠ ∞) (hf0 : f x ≠ ((0 : ℂ) : OnePoint ℂ)) :
     f⁻¹ x = ↑(f.finitePart x)⁻¹ := by
   refine (eq_inv_iff (fun h ↦ hf0 ?_)).1 rfl x hf hf0
   rw [h, coe_zero]
 
-/-- If `f` takes a nonzero value `a` at `x`, then `f⁻¹` takes the value `a⁻¹`. -/
+/-- If {lean}`f` takes a nonzero value {lean}`a` at {lean}`x`, then $`f^{-1}` takes the value
+$`a^{-1}`. -/
 theorem inv_apply_of_eq_coe {a : ℂ} (hf : f x = a) (ha : a ≠ 0) : f⁻¹ x = ↑a⁻¹ := by
   rw [inv_apply (by simp [hf]) (by simpa [hf] using ha), finitePart_of_eq_coe hf]
 
-/-- If `f` and `g` take the values `a` and `b ≠ 0` at `x`, then `f / g` takes the value
-`a / b`. -/
+/-- If {lean}`f` and {lean}`g` take the values {lean}`a` and $`b \ne 0` at {lean}`x`, then $`f / g`
+takes the value $`a / b`. -/
 theorem div_apply_of_eq_coe {a b : ℂ} (hf : f x = a) (hg : g x = b) (hb : b ≠ 0) :
     (f / g) x = ↑(a / b) := by
   rw [div_eq_mul_inv, mul_apply_of_eq_coe hf (inv_apply_of_eq_coe hg hb), div_eq_mul_inv]
 
-/-- If `f` takes the value `a` at `x`, then `f ^ n` takes the value `a ^ n`. -/
+/-- If {lean}`f` takes the value {lean}`a` at {lean}`x`, then $`f^n` takes the value $`a^n`. -/
 theorem pow_apply_of_eq_coe {a : ℂ} (hf : f x = a) (n : ℕ) : (f ^ n) x = ↑(a ^ n) := by
   induction n with
   | zero => simp
   | succ n ih => rw [pow_succ, mul_apply_of_eq_coe ih hf, pow_succ]
 
-/-- At a point where `f` is finite, `f ^ n` takes the `n`-th power of its value. -/
+/-- At a point where {lean}`f` is finite, $`f^n` takes the {lean}`n`-th power of its value. -/
 theorem pow_apply (hf : f x ≠ ∞) (n : ℕ) : (f ^ n) x = ↑(f.finitePart x ^ n) :=
   pow_apply_of_eq_coe (coe_finitePart hf).symm n
 
-/-- If `f` takes a nonzero value `a` at `x`, then `f ^ n` takes the value `a ^ n`, for every
-integer `n`. -/
+/-- If {lean}`f` takes a nonzero value {lean}`a` at {lean}`x`, then $`f^n` takes the value $`a^n`,
+for every integer {lean}`n`. -/
 theorem zpow_apply_of_eq_coe {a : ℂ} (hf : f x = a) (ha : a ≠ 0) (n : ℤ) :
     (f ^ n) x = ↑(a ^ n) := by
   obtain ⟨m, rfl | rfl⟩ := Int.eq_nat_or_neg n
@@ -666,15 +681,15 @@ theorem zpow_apply_of_eq_coe {a : ℂ} (hf : f x = a) (ha : a ≠ 0) (n : ℤ) :
   · rw [zpow_neg, zpow_natCast, inv_apply_of_eq_coe (pow_apply_of_eq_coe hf m) (pow_ne_zero _ ha),
       zpow_neg, zpow_natCast]
 
-/-- At a point where `f` is finite and nonzero, `f ^ n` takes the `n`-th power of its value, for
-every integer `n`. -/
+/-- At a point where {lean}`f` is finite and nonzero, $`f^n` takes the {lean}`n`-th power of its
+value, for every integer {lean}`n`. -/
 theorem zpow_apply (hf : f x ≠ ∞) (hf0 : f x ≠ ((0 : ℂ) : OnePoint ℂ)) (n : ℤ) :
     (f ^ n) x = ↑(f.finitePart x ^ n) :=
   zpow_apply_of_eq_coe (coe_finitePart hf).symm
     (fun h0 ↦ hf0 (by rw [← coe_finitePart hf, h0])) n
 
-/-- If each `f i` takes the value `a i` at `x`, then the product of the `f i` takes the product of
-the `a i`. -/
+/-- If each $`f(i)` takes the value $`a(i)` at {lean}`x`, then the product of the $`f(i)` takes the
+product of the $`a(i)`. -/
 theorem prod_apply_of_eq_coe {ι : Type*} {s : Finset ι} {f : ι → MeromorphicFunction X}
     {a : ι → ℂ} (hf : ∀ i ∈ s, f i x = a i) : (∏ i ∈ s, f i) x = ↑(∏ i ∈ s, a i) := by
   classical
@@ -685,14 +700,14 @@ theorem prod_apply_of_eq_coe {ι : Type*} {s : Finset ι} {f : ι → Meromorphi
       mul_apply_of_eq_coe (hf i (Finset.mem_insert_self i s))
         (ih fun j hj ↦ hf j (Finset.mem_insert_of_mem hj))]
 
-/-- At a point where each `f i` is finite, the product of the `f i` takes the product of their
+/-- At a point where each $`f(i)` is finite, the product of the $`f(i)` takes the product of their
 values. -/
 theorem prod_apply {ι : Type*} {s : Finset ι} {f : ι → MeromorphicFunction X}
     (hf : ∀ i ∈ s, f i x ≠ ∞) : (∏ i ∈ s, f i) x = ↑(∏ i ∈ s, (f i).finitePart x) :=
   prod_apply_of_eq_coe fun i hi ↦ (coe_finitePart (hf i hi)).symm
 
-/-- If each `f i` takes the value `a i` at `x`, then the sum of the `f i` takes the sum of the
-`a i`. -/
+/-- If each $`f(i)` takes the value $`a(i)` at {lean}`x`, then the sum of the $`f(i)` takes the sum
+of the $`a(i)`. -/
 theorem sum_apply_of_eq_coe {ι : Type*} {s : Finset ι} {f : ι → MeromorphicFunction X}
     {a : ι → ℂ} (hf : ∀ i ∈ s, f i x = a i) : (∑ i ∈ s, f i) x = ↑(∑ i ∈ s, a i) := by
   classical
@@ -703,13 +718,14 @@ theorem sum_apply_of_eq_coe {ι : Type*} {s : Finset ι} {f : ι → Meromorphic
       add_apply_of_eq_coe (hf i (Finset.mem_insert_self i s))
         (ih fun j hj ↦ hf j (Finset.mem_insert_of_mem hj))]
 
-/-- At a point where each `f i` is finite, the sum of the `f i` takes the sum of their values. -/
+/-- At a point where each $`f(i)` is finite, the sum of the $`f(i)` takes the sum of their values.
+-/
 theorem sum_apply {ι : Type*} {s : Finset ι} {f : ι → MeromorphicFunction X}
     (hf : ∀ i ∈ s, f i x ≠ ∞) : (∑ i ∈ s, f i) x = ↑(∑ i ∈ s, (f i).finitePart x) :=
   sum_apply_of_eq_coe fun i hi ↦ (coe_finitePart (hf i hi)).symm
 
-/-- If `f` takes the value `a` at `x`, then the polynomial `p` evaluated at `f` takes the value
-`p(a)` at `x`. -/
+/-- If {lean}`f` takes the value {lean}`a` at {lean}`x`, then the polynomial {lean}`p` evaluated at
+{lean}`f` takes the value $`p(a)` at {lean}`x`. -/
 theorem aeval_apply_of_eq_coe {a : ℂ} (hf : f x = a) (p : Polynomial ℂ) :
     Polynomial.aeval f p x = ↑(p.eval a) := by
   induction p using Polynomial.induction_on with
@@ -719,14 +735,14 @@ theorem aeval_apply_of_eq_coe {a : ℂ} (hf : f x = a) (p : Polynomial ℂ) :
     rw [pow_succ, ← mul_assoc, map_mul, Polynomial.aeval_X, mul_apply_of_eq_coe h hf]
     simp [mul_assoc]
 
-/-- At a point where `f` is finite, a polynomial evaluated at `f` takes the value of the
-polynomial at `f.finitePart x`. -/
+/-- At a point where {lean}`f` is finite, a polynomial evaluated at {lean}`f` takes the value of the
+polynomial at {lean}`f.finitePart x`. -/
 theorem aeval_apply (hf : f x ≠ ∞) (p : Polynomial ℂ) :
     Polynomial.aeval f p x = ↑(p.eval (f.finitePart x)) :=
   aeval_apply_of_eq_coe (coe_finitePart hf).symm p
 
-/-- **The inverse vanishes at the poles.** At a pole of `f`, the meromorphic function `f⁻¹`
-takes the value `0`. -/
+/-- *The inverse vanishes at the poles.* At a pole of {lean}`f`, the meromorphic function $`f^{-1}`
+takes the value $`0`. -/
 theorem inv_apply_of_eq_infty (hf : f x = ∞) : f⁻¹ x = ((0 : ℂ) : OnePoint ℂ) := by
   -- Near the pole, `f⁻¹` is `f` read in the inverted chart of the sphere, which is continuous
   -- at `∞` with value `0`.
@@ -744,9 +760,9 @@ theorem inv_apply_of_eq_infty (hf : f x = ∞) : f⁻¹ x = ((0 : ℂ) : OnePoin
   filter_upwards [f.eventually_ne_infty x, nhdsWithin_le_nhds hne0] with y hy hy0
   rw [inv_apply hy hy0, finitePart_def, ← inv_invChart, inv_inv]
 
-/-- At a point where `f` is finite and `g` does not vanish, `f / g` takes the quotient of their
-finite parts. This includes the poles of `g`, where both sides vanish, the right-hand side by the
-convention `a / 0 = 0`. -/
+/-- At a point where {lean}`f` is finite and {lean}`g` does not vanish, $`f / g` takes the quotient
+of their finite parts. This includes the poles of {lean}`g`, where both sides vanish, the right-hand
+side by the convention $`a / 0 = 0`. -/
 theorem div_apply (hf : f x ≠ ∞) (hg : g x ≠ ((0 : ℂ) : OnePoint ℂ)) :
     (f / g) x = ↑(f.finitePart x / g.finitePart x) := by
   by_cases hg' : g x = ∞
@@ -755,8 +771,8 @@ theorem div_apply (hf : f x ≠ ∞) (hg : g x ≠ ((0 : ℂ) : OnePoint ℂ)) :
   · exact div_apply_of_eq_coe (coe_finitePart hf).symm (coe_finitePart hg').symm
       fun h ↦ hg (by rw [← coe_finitePart hg', h])
 
-/-- **The inverse has a pole exactly at the zeros.** For a nonzero meromorphic function `f`, the
-function `f⁻¹` has a pole at `x` exactly when `f` vanishes at `x`. -/
+/-- *The inverse has a pole exactly at the zeros.* For a nonzero meromorphic function {lean}`f`, the
+function $`f^{-1}` has a pole at {lean}`x` exactly when {lean}`f` vanishes at {lean}`x`. -/
 theorem inv_apply_eq_infty_iff (hf : f ≠ 0) : f⁻¹ x = ∞ ↔ f x = ((0 : ℂ) : OnePoint ℂ) := by
   refine ⟨fun h ↦ by simpa using inv_apply_of_eq_infty h, fun h ↦ by_contra fun hinf ↦ ?_⟩
   obtain ⟨a, ha⟩ := OnePoint.ne_infty_iff_exists.mp hinf
@@ -770,8 +786,8 @@ section Compact
 
 variable [CompactSpace X]
 
-/-- **A nonzero meromorphic function on a compact connected Riemann surface has finitely many
-zeros.** -/
+/-- *A nonzero meromorphic function on a compact connected Riemann surface has finitely many
+zeros.* -/
 theorem finite_setOf_eq_zero (hf : f ≠ 0) : {x | f x = ((0 : ℂ) : OnePoint ℂ)}.Finite := by
   have h : {x | f x ≠ ((0 : ℂ) : OnePoint ℂ)} ∈ Filter.codiscrete X := by
     refine eventually_codiscrete_iff_forall_eventually_nhdsNE.2 fun x ↦ ?_
@@ -780,7 +796,7 @@ theorem finite_setOf_eq_zero (hf : f ≠ 0) : {x | f x = ((0 : ℂ) : OnePoint �
   exact (isCompact_univ.finite_sdiff_of_mem_codiscreteWithin h).subset fun y hy ↦
     ⟨mem_univ y, (· hy)⟩
 
-/-- **A meromorphic function without poles on a compact connected Riemann surface is constant.**
+/-- *A meromorphic function without poles on a compact connected Riemann surface is constant.*
 This is a consequence of the maximum principle. -/
 theorem exists_algebraMap_eq_of_forall_ne_infty (h : ∀ x, f x ≠ ∞) :
     ∃ c : ℂ, algebraMap ℂ (MeromorphicFunction X) c = f := by
@@ -789,7 +805,7 @@ theorem exists_algebraMap_eq_of_forall_ne_infty (h : ∀ x, f x ≠ ∞) :
   refine ⟨c, ext fun x ↦ ?_⟩
   rw [coe_algebraMap, ← coe_finitePart (h x), hc, Function.const_apply]
 
-/-- **A meromorphic function with neither zeros nor poles off one point is constant** on a
+/-- *A meromorphic function with neither zeros nor poles off one point is constant* on a
 compact connected Riemann surface. -/
 theorem exists_algebraMap_eq_of_forall_ne_ne_infty_of_forall_ne_ne_zero (x₀ : X)
     (hinf : ∀ x ≠ x₀, f x ≠ ∞) (h0 : ∀ x ≠ x₀, f x ≠ ((0 : ℂ) : OnePoint ℂ)) :

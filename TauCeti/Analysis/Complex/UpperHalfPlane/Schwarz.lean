@@ -9,29 +9,34 @@ public import Mathlib.Analysis.Complex.UpperHalfPlane.FunctionsBoundedAtInfty
 public import Mathlib.Analysis.Complex.UpperHalfPlane.Manifold
 import Mathlib.Analysis.Complex.Schwarz
 import TauCeti.NumberTheory.ModularForms.QExpansion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schwarz lemma at the cusp
 
-A periodic holomorphic function `f : ℍ → ℂ` of period `h > 0` that converges to a cusp value `c`
-at `i∞` and satisfies a global bound `‖f z - c‖ ≤ M` obeys the quantitative exponential decay
-bound `‖f τ - c‖ ≤ M * Real.exp (-(2 * Real.pi * τ.im / h))`
-(`TauCeti.UpperHalfPlane.norm_sub_le_mul_exp_of_periodic`).
+A periodic holomorphic function $`f : \mathbb{H} \to \mathbb{C}` of period $`h > 0` that converges
+to a cusp value $`c` at $`i\infty` and satisfies a global bound $`\|f z - c\| \le M` obeys the
+quantitative exponential decay bound
+$`\|f(\tau) - c\| \le M \exp\left(-\frac{2 \pi \operatorname{Im}(\tau)}{h}\right)`
+({forward}`TauCeti.UpperHalfPlane.norm_sub_le_mul_exp_of_periodic`).
 
-This upgrades qualitative decay at a cusp into an explicit rate in `τ.im`, and is used to bound
-values and locate peaks of automorphic functions away from cusps.
+This upgrades qualitative decay at a cusp into an explicit rate in $`\operatorname{Im}(\tau)`, and
+is used to bound values and locate peaks of automorphic functions away from cusps.
 
 ## Main results
 
-* `TauCeti.UpperHalfPlane.norm_sub_le_mul_exp_of_periodic`: Schwarz lemma at the cusp for any
-  period `h > 0`, arbitrary cusp limit `c : ℂ`, and any `τ : ℍ`.
+* {forward}`TauCeti.UpperHalfPlane.norm_sub_le_mul_exp_of_periodic`: Schwarz lemma at the cusp for
+  any period $`h > 0`, arbitrary cusp limit $`c : \mathbb{C}`, and any $`\tau : \mathbb{H}`.
 
 ## Attribution
 
-Adapted from `New.Rows.norm_I_le_of_periodic` in
-`src/Lib/DiscreteSeries/Holomorphic/PeaksAwayFromCusp.lean` of `grh-lean`
+Adapted from the source's lemma New.Rows.norm\_I\_le\_of\_periodic in
+the source file src/Lib/DiscreteSeries/Holomorphic/PeaksAwayFromCusp.lean of grh-lean
 (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), generalized to
-arbitrary period `h > 0`, arbitrary cusp limit `c : ℂ`, and arbitrary point `τ : ℍ`.
+arbitrary period $`h > 0`, arbitrary cusp limit $`c : \mathbb{C}`, and arbitrary point
+$`\tau : \mathbb{H}`.
 -/
 
 public section
@@ -40,9 +45,10 @@ open _root_.UpperHalfPlane
 
 namespace TauCeti.UpperHalfPlane
 
-/-- **Schwarz lemma at the cusp.** A holomorphic function `f : ℍ → ℂ` of period `h > 0` tending
-to `c : ℂ` along `atImInfty` and satisfying `‖f z - c‖ ≤ M` for all `z : ℍ` obeys
-`‖f τ - c‖ ≤ M * Real.exp (-(2 * Real.pi * τ.im / h))` for every `τ : ℍ`. -/
+/-- *Schwarz lemma at the cusp.* A holomorphic function $`f : \mathbb{H} \to \mathbb{C}` of period
+$`h > 0` tending to $`c : \mathbb{C}` along {name}`atImInfty` and satisfying $`\|f z - c\| \le M`
+for all $`z : \mathbb{H}` obeys {lean}`‖f τ - c‖ ≤ M * Real.exp (-(2 * Real.pi * τ.im / h))` for
+every $`\tau : \mathbb{H}`. -/
 theorem norm_sub_le_mul_exp_of_periodic {f : ℍ → ℂ} {h M : ℝ} {c : ℂ} (hh : 0 < h)
     (hf_per : Function.Periodic (f ∘ ofComplex) h)
     (hf_hol : MDifferentiable (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) f)

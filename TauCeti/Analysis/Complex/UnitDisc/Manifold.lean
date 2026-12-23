@@ -7,15 +7,19 @@ module
 
 public import TauCeti.Analysis.Complex.UnitDisc.Basic
 public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The open unit disc as a complex manifold
 
-The open unit disc `𝔻` is an open subset of `ℂ`, so it is a charted space modelled on `ℂ` with a
-single chart, its inclusion into `ℂ` (`Complex.UnitDisc.instChartedSpace`), and a complex analytic
-manifold (`Complex.UnitDisc.instIsManifold`). This is the structure
-needed to speak of homological orientations of `𝔻` and of degrees of proper self-maps of `𝔻`.
-The extended chart at every point is the inclusion (`Complex.UnitDisc.extChartAt_eq_coe`).
+The open unit disc $`\mathbb{D}` is an open subset of $`\mathbb{C}`, so it is a charted space
+modelled on $`\mathbb{C}` with a single chart, its inclusion into $`\mathbb{C}`
+({forward}`Complex.UnitDisc.instChartedSpace`), and a complex analytic manifold
+({forward}`Complex.UnitDisc.instIsManifold`). This is the structure needed to speak of homological
+orientations of $`\mathbb{D}` and of degrees of proper self-maps of $`\mathbb{D}`. The extended
+chart at every point is the inclusion ({forward}`Complex.UnitDisc.extChartAt_eq_coe`).
 -/
 
 public noncomputable section
@@ -24,8 +28,8 @@ open scoped Complex.UnitDisc Manifold ContDiff
 
 namespace Complex.UnitDisc
 
-/-- The open unit disc is a charted space modelled on `ℂ`, with its inclusion into `ℂ` as its
-single chart. -/
+/-- The open unit disc is a charted space modelled on $`\mathbb{C}`, with its inclusion into
+$`\mathbb{C}` as its single chart. -/
 instance instChartedSpace : ChartedSpace ℂ 𝔻 :=
   isOpenEmbedding_coe.singletonChartedSpace
 
@@ -33,7 +37,7 @@ instance instChartedSpace : ChartedSpace ℂ 𝔻 :=
 instance instIsManifold : IsManifold 𝓘(ℂ) ω 𝔻 :=
   isOpenEmbedding_coe.isManifold_singleton
 
-/-- The extended chart of the open unit disc at any point is its inclusion into `ℂ`. -/
+/-- The extended chart of the open unit disc at any point is its inclusion into $`\mathbb{C}`. -/
 theorem extChartAt_eq_coe (z : 𝔻) : ⇑(extChartAt 𝓘(ℂ) z) = ((↑) : 𝔻 → ℂ) := by
   rw [extChartAt_coe, isOpenEmbedding_coe.singletonChartedSpace_chartAt_eq,
     modelWithCornersSelf_coe, Function.id_comp]

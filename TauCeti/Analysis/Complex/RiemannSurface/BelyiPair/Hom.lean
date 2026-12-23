@@ -6,30 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Complex.RiemannSurface.BelyiPair.Iso
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of analytic Belyi pairs
 
-A morphism of analytic Belyi pairs `P → Q` is a holomorphic map of surfaces over the sphere
-(`TauCeti.AnalyticBelyiPair.Hom`); as for isomorphisms, every continuous map over the sphere is
-one. A morphism is a finite holomorphic map, hence surjective, and the degrees multiply along it,
-so the degree of `Q` divides that of `P`. A morphism between pairs of the same degree has degree
-one, so it is an isomorphism (`TauCeti.AnalyticBelyiPair.Hom.toIso`). A morphism restricts to a
-map of the attached covers of `ℂ ∖ {0, 1}`, and so it intertwines the monodromy triples on the
-fibres over `1/2`.
+A morphism of analytic Belyi pairs $`P \to Q` is a holomorphic map of surfaces over the sphere
+({forward}`TauCeti.AnalyticBelyiPair.Hom`); as for isomorphisms, every continuous map over the
+sphere is one. A morphism is a finite holomorphic map, hence surjective, and the degrees multiply
+along it, so the degree of $`Q` divides that of $`P`. A morphism between pairs of the same degree
+has degree one, so it is an isomorphism ({forward}`TauCeti.AnalyticBelyiPair.Hom.toIso`). A morphism
+restricts to a map of the attached covers of $`\mathbb{C} \setminus \{0, 1\}`, and so it intertwines
+the monodromy triples on the fibres over $`1/2`.
 
 ## Main declarations
 
-* `TauCeti.AnalyticBelyiPair.Hom`: morphisms of analytic Belyi pairs, with
-  `TauCeti.AnalyticBelyiPair.Hom.ofContinuous`, `TauCeti.AnalyticBelyiPair.Hom.surjective`,
-  `TauCeti.AnalyticBelyiPair.Hom.degree_β_eq_mul_degree` (degrees multiply),
-  `TauCeti.AnalyticBelyiPair.Hom.toIso` (a morphism between pairs of the same degree is an
-  isomorphism) and `TauCeti.AnalyticBelyiPair.Hom.semiconj_component_monodromyTriple` (a morphism
-  intertwines the monodromy triples).
-* `TauCeti.AnalyticBelyiPair.Hom.eq_of_apply_eq`, `TauCeti.AnalyticBelyiPair.Hom.natCard_le_degree`:
-  the image of one point over the thrice-punctured sphere determines the morphism. The number of
-  morphisms is bounded by the target degree.
-* `TauCeti.AnalyticBelyiPair.homPowOne`: the Belyi map, as the unique morphism to the trivial pair.
+* {forward}`TauCeti.AnalyticBelyiPair.Hom`: morphisms of analytic Belyi pairs, with
+  {forward}`TauCeti.AnalyticBelyiPair.Hom.ofContinuous`,
+  {forward}`TauCeti.AnalyticBelyiPair.Hom.surjective`,
+  {forward}`TauCeti.AnalyticBelyiPair.Hom.degree_β_eq_mul_degree` (degrees multiply),
+  {forward}`TauCeti.AnalyticBelyiPair.Hom.toIso` (a morphism between pairs of the same degree is an
+  isomorphism) and {forward}`TauCeti.AnalyticBelyiPair.Hom.semiconj_component_monodromyTriple` (a
+  morphism intertwines the monodromy triples).
+* {forward}`TauCeti.AnalyticBelyiPair.Hom.eq_of_apply_eq`,
+  {forward}`TauCeti.AnalyticBelyiPair.Hom.natCard_le_degree`: the image of one point over the
+  thrice-punctured sphere determines the morphism. The number of morphisms is bounded by the target
+  degree.
+* {forward}`TauCeti.AnalyticBelyiPair.homPowOne`: the Belyi map, as the unique morphism to the
+  trivial pair.
 -/
 
 public noncomputable section
@@ -44,10 +50,10 @@ namespace TauCeti
 
 open RiemannSurface ThricePuncturedSphere
 
-/-- A **morphism of analytic Belyi pairs** `P → Q`: a holomorphic map of Riemann surfaces
-`P.X → Q.X` lying over the Riemann sphere, that is, carrying the Belyi map of `Q` back to the
-Belyi map of `P`. Every continuous map over the sphere is one
-(`TauCeti.AnalyticBelyiPair.Hom.ofContinuous`). -/
+/-- A *morphism of analytic Belyi pairs* $`P \to Q`: a holomorphic map of Riemann surfaces
+{lean}`P.X → Q.X` lying over the Riemann sphere, that is, carrying the Belyi map of {lean}`Q` back
+to the Belyi map of {lean}`P`. Every continuous map over the sphere is one
+({forward}`TauCeti.AnalyticBelyiPair.Hom.ofContinuous`). -/
 structure AnalyticBelyiPair.Hom (P : AnalyticBelyiPair.{u}) (Q : AnalyticBelyiPair.{v}) :
     Type (max u v) where
   /-- The underlying map of Riemann surfaces. -/
@@ -109,8 +115,8 @@ instance : Finite (P.Hom Q) :=
 theorem natCard_le_degree : Nat.card (P.Hom Q) ≤ degree Q.β := by
   simpa using Nat.card_le_card_of_injective _ (nonempty_embedding (P := P) (Q := Q)).some.injective
 
-/-- **A continuous map over the sphere is a morphism of analytic Belyi pairs**: it is holomorphic
-by `TauCeti.AnalyticBelyiPair.mdifferentiable_of_β`. -/
+/-- *A continuous map over the sphere is a morphism of analytic Belyi pairs*: it is holomorphic
+by {name}`TauCeti.AnalyticBelyiPair.mdifferentiable_of_β`. -/
 def ofContinuous {f : P.X → Q.X} (hf : Continuous f) (hβ : ∀ x, Q.β (f x) = P.β x) :
     P.Hom Q where
   toFun := f
@@ -168,11 +174,11 @@ def toFiniteHolomorphicMap (f : P.Hom Q) : FiniteHolomorphicMap P.X Q.X :=
 theorem coe_toFiniteHolomorphicMap (f : P.Hom Q) : ⇑f.toFiniteHolomorphicMap = f :=
   FiniteHolomorphicMap.coe_ofMDifferentiable _ _
 
-/-- **A morphism of analytic Belyi pairs is surjective.** -/
+/-- *A morphism of analytic Belyi pairs is surjective.* -/
 theorem surjective (f : P.Hom Q) : Surjective f := by
   simpa using f.toFiniteHolomorphicMap.surjective
 
-/-- **Degrees multiply along a morphism of analytic Belyi pairs**: the degree of the Belyi map of
+/-- *Degrees multiply along a morphism of analytic Belyi pairs*: the degree of the Belyi map of
 the source is the degree of the Belyi map of the target times the degree of the morphism. -/
 theorem degree_β_eq_mul_degree (f : P.Hom Q) : degree P.β = degree Q.β * degree f := by
   have h := degree_comp Q.β f.toFiniteHolomorphicMap
@@ -188,8 +194,8 @@ same degree. -/
 theorem degree_eq_one_iff (f : P.Hom Q) : degree f = 1 ↔ degree P.β = degree Q.β := by
   rw [f.degree_β_eq_mul_degree, Nat.mul_eq_left (degree_pos Q.β).ne']
 
-/-- **A morphism between analytic Belyi pairs of the same degree is an isomorphism**: it has
-degree one (`TauCeti.AnalyticBelyiPair.Hom.degree_eq_one_iff`), so it is a biholomorphism. -/
+/-- *A morphism between analytic Belyi pairs of the same degree is an isomorphism*: it has
+degree one ({name}`TauCeti.AnalyticBelyiPair.Hom.degree_eq_one_iff`), so it is a biholomorphism. -/
 def toIso (f : P.Hom Q) (h : degree P.β = degree Q.β) :
     P.Iso Q where
   toDiffeomorph := biholomorphOfDegreeEqOne f.toFiniteHolomorphicMap <| by
@@ -203,9 +209,9 @@ theorem coe_toIso (f : P.Hom Q) (h : degree P.β = degree Q.β) :
     ⇑(f.toIso h) = f :=
   (biholomorphOfDegreeEqOne_toFun _ _).trans f.coe_toFiniteHolomorphicMap
 
-/-- The map of covers of `ℂ ∖ {0, 1}` underlying a morphism of analytic Belyi pairs: its
-restriction to the points over the thrice-punctured sphere, which commutes with the restricted
-Belyi maps (`TauCeti.AnalyticBelyiPair.Hom.restrict_restrict`). -/
+/-- The map of covers of $`\mathbb{C} \setminus \{0, 1\}` underlying a morphism of analytic Belyi
+pairs: its restriction to the points over the thrice-punctured sphere, which commutes with the
+restricted Belyi maps ({forward}`TauCeti.AnalyticBelyiPair.Hom.restrict_restrict`). -/
 def restrict (f : P.Hom Q) : C(P.β ⁻¹' range toOnePoint, Q.β ⁻¹' range toOnePoint) :=
   have hf : MapsTo f (P.β ⁻¹' range toOnePoint) (Q.β ⁻¹' range toOnePoint) := fun x hx ↦ by
     rwa [mem_preimage, f.β_apply]
@@ -217,7 +223,7 @@ theorem coe_restrict_apply (f : P.Hom Q) (x : P.β ⁻¹' range toOnePoint) :
   (rfl)
 
 /-- The restriction of a morphism of analytic Belyi pairs is a map of covers over
-`ℂ ∖ {0, 1}`. -/
+$`\mathbb{C} \setminus \{0, 1\}`. -/
 @[simp]
 theorem restrict_restrict (f : P.Hom Q) (x : P.β ⁻¹' range toOnePoint) :
     Q.restrict (f.restrict x) = P.restrict x := by
@@ -225,13 +231,15 @@ theorem restrict_restrict (f : P.Hom Q) (x : P.β ⁻¹' range toOnePoint) :
   simp only [toOnePoint_apply, AnalyticBelyiPair.coe_restrict_apply, coe_restrict_apply, β_apply]
 
 /-- The restriction of a morphism of analytic Belyi pairs is a map of covers over
-`ℂ ∖ {0, 1}`. -/
+$`\mathbb{C} \setminus \{0, 1\}`. -/
 theorem restrict_comp_restrict (f : P.Hom Q) : Q.restrict ∘ f.restrict = P.restrict :=
   funext f.restrict_restrict
 
-/-- **A morphism of analytic Belyi pairs intertwines the monodromy triples.** Read through
-numberings `ν` and `ν'` of the fibres over `1/2`, the map a morphism `f : P → Q` induces between
-these fibres carries `σ0`, `σ1` and `σinf` of the monodromy triple of `P` to those of `Q`. -/
+/-- *A morphism of analytic Belyi pairs intertwines the monodromy triples.* Read through numberings
+{lean}`ν` and {lean}`ν'` of the fibres over $`1/2`, the map a morphism $`f : P \to Q` induces
+between these fibres carries {forward_lean}`σ0`, {forward_lean}`σ1` and
+{name (full := TauCeti.PermutationTriple.σinf)}`σinf` of the monodromy triple of {lean}`P` to those
+of {lean}`Q`. -/
 theorem semiconj_component_monodromyTriple {n m : ℕ} (f : P.Hom Q)
     (ν : P.restrict ⁻¹' {basePt} ≃ Fin n) (ν' : Q.restrict ⁻¹' {basePt} ≃ Fin m) (j : Fin 3) :
     Semiconj (ν' ∘ fiberMap f.restrict f.restrict_comp_restrict basePt ∘ ν.symm)
@@ -240,7 +248,7 @@ theorem semiconj_component_monodromyTriple {n m : ℕ} (f : P.Hom Q)
   P.isCoveringMap_restrict.semiconj_component_monodromyTriple ν Q.isCoveringMap_restrict ν'
     f.restrict f.restrict_comp_restrict j
 
-/-- **Morphisms into a pair of degree one are unique**: the Belyi map of the target is then
+/-- *Morphisms into a pair of degree one are unique*: the Belyi map of the target is then
 injective, and every morphism lies over it. -/
 theorem subsingleton_of_degree_eq_one (hQ : degree Q.β = 1) : Subsingleton (P.Hom Q) := by
   have hinj : Injective Q.β := by
@@ -294,8 +302,8 @@ theorem AnalyticBelyiPair.Iso.toIso_toHom (e : P.Iso Q) :
 namespace AnalyticBelyiPair
 
 /-- The Belyi map of an analytic Belyi pair, as its morphism to the trivial pair
-`pow one_ne_zero`, the identity of the sphere. It is the unique such morphism, so the trivial pair
-is terminal. -/
+{lean}`pow one_ne_zero`, the identity of the sphere. It is the unique such morphism, so the trivial
+pair is terminal. -/
 def homPowOne (P : AnalyticBelyiPair.{u}) : P.Hom (pow one_ne_zero) where
   toFun := P.β
   holomorphic := P.β.holomorphic
@@ -307,7 +315,7 @@ def homPowOne (P : AnalyticBelyiPair.{u}) : P.Hom (pow one_ne_zero) where
 theorem coe_homPowOne (P : AnalyticBelyiPair.{u}) : ⇑P.homPowOne = P.β :=
   (rfl)
 
-/-- **The trivial pair is terminal**: the Belyi map is the unique morphism from an analytic Belyi
+/-- *The trivial pair is terminal*: the Belyi map is the unique morphism from an analytic Belyi
 pair to the trivial pair, the identity of the sphere. -/
 instance (P : AnalyticBelyiPair.{u}) : Unique (P.Hom (pow one_ne_zero)) where
   default := P.homPowOne

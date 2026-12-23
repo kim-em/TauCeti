@@ -20,23 +20,24 @@ import Mathlib.Basic.Real.ConjExponents
 import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
 import Mathlib.MeasureTheory.Function.LpSpace.Complete
 
+set_option doc.verso true
+
 /-!
 # Vertical traces of upper half-plane Hardy functions
 
-For an exponent `1 < p < ∞`, weak compactness in the reflexive space `L^p` extracts a boundary
-function from the bounded family of horizontal slices. The function is the Poisson integral of
-that boundary function, since the Poisson integral at a point is the Hölder pairing with the
-Poisson kernel.
-Fatou's theorem gives its nontangential trace, and Poisson contraction and the lower
-semicontinuity of the slice norm give equality of the Hardy and boundary norms. Each positive
-slice is then the convolution of the trace with a dilation of the Poisson kernel at `i`, so the
-slices converge to the trace in `L^p`.
+For an exponent $`1 < p < \infty`, weak compactness in the reflexive space $`L^p` extracts a
+boundary function from the bounded family of horizontal slices. The function is the Poisson integral
+of that boundary function, since the Poisson integral at a point is the Hölder pairing with the
+Poisson kernel. Fatou's theorem gives its nontangential trace, and Poisson contraction and the lower
+semicontinuity of the slice norm give equality of the Hardy and boundary norms. Each positive slice
+is then the convolution of the trace with a dilation of the Poisson kernel at $`i`, so the slices
+converge to the trace in $`L^p`.
 
 ## References
 
-* L. Mauth, *On pointwise convergence of the non-linear Fourier transform*, arXiv:2210.12286
+* L. Mauth, _On pointwise convergence of the non-linear Fourier transform_, arXiv:2210.12286
   (2022), Lemma 1.
-* J. B. Garnett, *Bounded Analytic Functions*, revised first edition, Springer (2007), Chapter II.
+* J. B. Garnett, _Bounded Analytic Functions_, revised first edition, Springer (2007), Chapter II.
 -/
 
 public section
@@ -82,7 +83,7 @@ theorem MemUpperHalfPlaneHardy.eLpNorm_le_of_ae_tendsto_slice (hF : MemUpperHalf
     filter_upwards [self_mem_nhdsWithin] with y hy
     simp only [g, ite_eq_left (mem_Ioi.mp hy)]
 
-/-- An almost-everywhere vertical trace of a Hardy function of exponent `p` lies in `L^p`. -/
+/-- An almost-everywhere vertical trace of a Hardy function of exponent {lean}`p` lies in $`L^p`. -/
 theorem MemUpperHalfPlaneHardy.memLp_of_ae_tendsto_slice (hF : MemUpperHalfPlaneHardy p F)
     (hp : p ≠ 0) (hlim : ∀ᵐ x : ℝ, Tendsto (fun y : ℝ ↦ F (x + y * I)) (𝓝[>] 0) (𝓝 (f x))) :
     MemLp f p volume :=
@@ -91,8 +92,8 @@ theorem MemUpperHalfPlaneHardy.memLp_of_ae_tendsto_slice (hF : MemUpperHalfPlane
 
 open _root_.UpperHalfPlane (upperHalfPlaneSet)
 
-/-- For `1 < p < ∞`, every upper-half-plane Hardy function of exponent `p` is the Poisson
-integral of a boundary function in `L^p`. -/
+/-- For $`1 < p < \infty`, every upper-half-plane Hardy function of exponent {lean}`p` is the
+Poisson integral of a boundary function in $`L^p`. -/
 theorem MemUpperHalfPlaneHardy.exists_eqOn_upperHalfPlanePoissonIntegralFun
     (hF : MemUpperHalfPlaneHardy p F) (hp : 1 < p) (hp_top : p ≠ ∞) :
     ∃ f : Lp ℂ p (volume : Measure ℝ),
@@ -158,8 +159,8 @@ private theorem upperHalfPlaneHardyNorm_eq_eLpNorm_of_poisson
 
 namespace MemUpperHalfPlaneHardy
 
-/-- For `1 < p < ∞`, every `H^p` function has nontangential boundary values in `L^p`, is their
-Poisson integral, and has the same norm as its boundary function. -/
+/-- For $`1 < p < \infty`, every $`H^p` function has nontangential boundary values in $`L^p`, is
+their Poisson integral, and has the same norm as its boundary function. -/
 theorem exists_eqOn_upperHalfPlanePoissonIntegralFun_and_tendsto_nontangentialFilter
     (hF : MemUpperHalfPlaneHardy p F) (hp : 1 < p) (hp_top : p ≠ ∞) :
     ∃ f : Lp ℂ p (volume : Measure ℝ),
@@ -182,7 +183,7 @@ theorem exists_eqOn_upperHalfPlanePoissonIntegralFun_and_tendsto_nontangentialFi
     hlim.mono fun x hx ↦ tendsto_vertical_of_tendsto_nontangentialFilter zero_lt_one (hx 1)
   exact ⟨f, hEq, hlim, upperHalfPlaneHardyNorm_eq_eLpNorm_of_poisson hF hp.le hEq hv⟩
 
-/-- For `1 < p < ∞`, any almost-everywhere vertical trace of an `H^p` function
+/-- For $`1 < p < \infty`, any almost-everywhere vertical trace of an $`H^p` function
 reproduces it by the Poisson integral. -/
 theorem eq_upperHalfPlanePoissonIntegralFun_of_ae_tendsto_slice
     (hF : MemUpperHalfPlaneHardy p F) (hp : 1 < p) (hp_top : p ≠ ∞)
@@ -197,7 +198,7 @@ theorem eq_upperHalfPlanePoissonIntegralFun_of_ae_tendsto_slice
       (tendsto_vertical_of_tendsto_nontangentialFilter zero_lt_one (hx 1)) hf
   exact (hg hz).trans (upperHalfPlanePoissonIntegralFun_congr_ae he z)
 
-/-- For `1 < p < ∞`, the `H^p` norm is the `L^p` norm of any almost-everywhere vertical
+/-- For $`1 < p < \infty`, the $`H^p` norm is the $`L^p` norm of any almost-everywhere vertical
 trace. -/
 theorem upperHalfPlaneHardyNorm_eq_eLpNorm_of_ae_tendsto_slice
     (hF : MemUpperHalfPlaneHardy p F) (hp : 1 < p) (hp_top : p ≠ ∞)
@@ -206,8 +207,8 @@ theorem upperHalfPlaneHardyNorm_eq_eLpNorm_of_ae_tendsto_slice
   upperHalfPlaneHardyNorm_eq_eLpNorm_of_poisson hF hp.le
     (fun _ hz ↦ hF.eq_upperHalfPlanePoissonIntegralFun_of_ae_tendsto_slice hp hp_top hlim hz) hlim
 
-/-- For `1 < p < ∞`, each positive slice of an `H^p` function with an `L^p` vertical trace `f`
-is, in `L^p`, the convolution of `f` with the Poisson kernel at that height. -/
+/-- For $`1 < p < \infty`, each positive slice of an $`H^p` function with an $`L^p` vertical trace
+{lean}`f` is, in $`L^p`, the convolution of {lean}`f` with the Poisson kernel at that height. -/
 theorem toLp_slice_eq_convolutionLp [Fact (1 ≤ p)] (hF : MemUpperHalfPlaneHardy p F)
     (hp : 1 < p) (hp_top : p ≠ ∞) (hf : MemLp f p volume)
     (hlim : ∀ᵐ x : ℝ, Tendsto (fun y : ℝ ↦ F (x + y * I)) (𝓝[>] 0) (𝓝 (f x)))
@@ -223,7 +224,7 @@ theorem toLp_slice_eq_convolutionLp [Fact (1 ≤ p)] (hF : MemUpperHalfPlaneHard
   exact hF.eq_upperHalfPlanePoissonIntegralFun_of_ae_tendsto_slice hp hp_top hlim
     (add_mul_I_mem_upperHalfPlaneSet x hy)
 
-/-- For `1 < p < ∞`, the positive slices of an `H^p` function converge in `L^p` to any
+/-- For $`1 < p < \infty`, the positive slices of an $`H^p` function converge in $`L^p` to any
 almost-everywhere vertical trace. -/
 theorem tendsto_eLpNorm_sub_of_ae_tendsto_slice
     (hF : MemUpperHalfPlaneHardy p F) (hp : 1 < p) (hp_top : p ≠ ∞)

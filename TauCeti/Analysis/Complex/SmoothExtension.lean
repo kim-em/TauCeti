@@ -13,22 +13,26 @@ import Mathlib.Analysis.Calculus.ContDiff.RestrictScalars
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.Complex.Taylor.CauchyEstimate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform smooth extensions of bounded holomorphic maps
 
 A holomorphic map on a ball is only defined there, but many real-variable arguments, such as
 integration by parts on the whole space, need a globally smooth function with controlled
-derivatives. `TauCeti.exists_contDiff_extension_of_analyticOnNhd_ball` provides one: for
-`r < R`, every holomorphic map `f` on `ball 0 R` with `‖f‖ ≤ M` agrees near `closedBall 0 r`
-with a `C^N` map `f'` on the whole space whose real derivatives of order at most `N` are bounded
-by a constant `D` depending only on `N`, `r`, `R` and `M`.
+derivatives. {forward}`TauCeti.exists_contDiff_extension_of_analyticOnNhd_ball` provides one: for
+$`r < R`, every holomorphic map $`f` on $`\operatorname{ball}(0, R)` with $`\|f\| \le M` agrees near
+$`\operatorname{closedBall}(0, r)` with a $`C^N` map $`f'` on the whole space whose real derivatives
+of order at most $`N` are bounded by a constant $`D` depending only on $`N`, $`r`, $`R` and $`M`.
 
-The extension is `χ • f` for a fixed smooth cutoff `χ` between `closedBall 0 r` and a ball of
-intermediate radius (`TauCeti.exists_contDiff_cutoff_closedBall_ball_with_bounds`). The Cauchy
-estimates `TauCeti.exists_norm_iteratedFDeriv_le_of_analyticOnNhd_ball` bound the complex, hence
-the real, derivatives of `f` on the support of `χ` uniformly in `f`, and the Leibniz rule
-(`TauCeti.norm_iteratedFDeriv_smul_le_of_uniform_bounds`) bounds those of the product.
+The extension is $`\chi \cdot f` for a fixed smooth cutoff $`\chi` between
+$`\operatorname{closedBall}(0, r)` and a ball of intermediate radius
+({name}`TauCeti.exists_contDiff_cutoff_closedBall_ball_with_bounds`). The Cauchy estimates
+{name}`TauCeti.exists_norm_iteratedFDeriv_le_of_analyticOnNhd_ball` bound the complex, hence the
+real, derivatives of $`f` on the support of $`\chi` uniformly in $`f`, and the Leibniz rule
+({name}`TauCeti.norm_iteratedFDeriv_smul_le_of_uniform_bounds`) bounds those of the product.
 -/
 
 public section
@@ -43,10 +47,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedSpace ℂ F] [IsScalarTower ℝ ℂ F]
   [CompleteSpace F]
 
-/-- **Uniform smooth extension of bounded holomorphic maps.** For `r < R` and a bound `M`, there is
-a constant `D` such that every holomorphic map on `ball 0 R` bounded by `M` agrees near every point
-of `closedBall 0 r` with a globally `C^N` map whose real derivatives of order at most `N` are
-bounded by `D`. -/
+/-- *Uniform smooth extension of bounded holomorphic maps.* For $`r < R` and a bound {lean}`M`,
+there is a constant $`D` such that every holomorphic map on {lean}`ball 0 R` bounded by {lean}`M`
+agrees near every point of {lean}`closedBall 0 r` with a globally $`C^N` map whose real derivatives
+of order at most {lean}`N` are bounded by $`D`. -/
 theorem exists_contDiff_extension_of_analyticOnNhd_ball (N : ℕ) {r R : ℝ} (hrR : r < R) (M : ℝ) :
     ∃ D : ℝ, 0 ≤ D ∧ ∀ f : E → F, AnalyticOnNhd ℂ f (ball 0 R) →
       (∀ x ∈ ball 0 R, ‖f x‖ ≤ M) →

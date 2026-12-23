@@ -11,27 +11,30 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Topology.Order.ProjIcc
 import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Analytic dependence of integrals along the segment `[0, z]`
+# Analytic dependence of integrals along the segment $`[0, z]`
 
-If `f` is holomorphic on a set `U` that is star-convex about `0`, then the segment from `0` to any
-`z ∈ U` lies in `U`, and averaging `f` along it against a weight integrable on `[0, 1]` gives a
-holomorphic function of `z`:
+If $`f` is holomorphic on a set $`U` that is star-convex about $`0`, then the segment from $`0` to
+any $`z \in U` lies in $`U`, and averaging $`f` along it against a weight integrable on $`[0, 1]`
+gives a holomorphic function of $`z`:
 
-```text
+```
 z ↦ ∫₀¹ g(t) f(z t) dt.
 ```
 
-The weight may be singular at the endpoints, as the Beta weight `t^{a-1} (1 - t)^{b-a-1}` of
+The weight may be singular at the endpoints, as the Beta weight $`t^{a-1} (1 - t)^{b-a-1}` of
 Euler's integral for the hypergeometric functions is. This is the compact-parameter theorem
-`TauCeti.analyticAt_integral_smul` applied to the kernel `(z, y) ↦ f (z y)` on the compact set
-`[0, 1] ⊆ ℂ`.
+{name}`TauCeti.analyticAt_integral_smul` applied to the kernel $`(z, y) \mapsto f(z y)` on the
+compact set $`[0, 1] \subseteq \mathbb{C}`.
 
 ## Main results
 
-* `TauCeti.analyticOnNhd_intervalIntegral_smul_comp_mul_ofReal`: `z ↦ ∫₀¹ g(t) • f(z t) dt` is
-  analytic on `U`.
+* {forward}`TauCeti.analyticOnNhd_intervalIntegral_smul_comp_mul_ofReal`:
+  $`z \mapsto \int_0^1 g(t) \bullet f(z t)\, dt` is analytic on $`U`.
 -/
 
 public section
@@ -42,9 +45,9 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- **Analytic dependence of an integral along the segment `[0, z]`.** If `f` is analytic on a set
-`U` that is star-convex about `0`, then for every weight `g` integrable on `[0, 1]` the integral
-`z ↦ ∫₀¹ g(t) • f(z t) dt` is analytic on `U`. -/
+/-- *Analytic dependence of an integral along the segment $`[0, z]`.* If {lean}`f` is analytic on a
+set {lean}`U` that is star-convex about $`0`, then for every weight {lean}`g` integrable on
+$`[0, 1]` the integral $`z \mapsto \int_0^1 g(t) \bullet f(z t)\, dt` is analytic on {lean}`U`. -/
 theorem analyticOnNhd_intervalIntegral_smul_comp_mul_ofReal {f : ℂ → E} {U : Set ℂ}
     (hU : StarConvex ℝ 0 U) (hf : AnalyticOnNhd ℂ f U) {g : ℝ → ℂ}
     (hg : IntervalIntegrable g volume 0 1) :

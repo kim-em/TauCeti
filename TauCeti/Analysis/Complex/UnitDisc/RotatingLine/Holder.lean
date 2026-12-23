@@ -22,54 +22,63 @@ import TauCeti.Analysis.Holder.MeanValue
 import TauCeti.Analysis.Normed.Module.Ball.HolderExtension
 import TauCeti.Analysis.Normed.Operator.Holder
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The disc problem with rotating-line boundary values and Hölder forcing
 
-Fix an integer `k`. This file solves the inhomogeneous Cauchy–Riemann equation on the closed unit
-disc with boundary values on the rotating lines `e^{ikθ/2} ℝ`,
+Fix an integer $`k`. This file solves the inhomogeneous Cauchy–Riemann equation on the closed unit
+disc with boundary values on the rotating lines $`e^{ik\theta/2} \mathbb{R}`,
 
-`∂u/∂(conj z) = f` on the open disc, `u w = w ^ k * conj (u w)` on the unit circle,
+$`\partial u/\partial(\operatorname{conj}(z)) = f` on the open disc,
+$`u(w) = w^k \cdot \operatorname{conj}(u(w))` on the unit circle,
 
-for forcing `f` that is only `α`-Hölder on the closed disc, `0 < α < 1`, and finds solutions of
-class `C^{1,α}` up to the boundary: `u` is `α`-Hölder on the closed disc, real differentiable on
-the open disc, and its real derivative extends from the open disc to an `α`-Hölder field on the
-closed disc.
+for forcing $`f` that is only $`\alpha`-Hölder on the closed disc, $`0 < \alpha < 1`, and finds
+solutions of class $`C^{1,\alpha}` up to the boundary: $`u` is $`\alpha`-Hölder on the closed disc,
+real differentiable on the open disc, and its real derivative extends from the open disc to an
+$`\alpha`-Hölder field on the closed disc.
 
-**Existence.** The problem is solvable exactly when `∫_{|z| < 1} Re (v f) = 0` for every adjoint
-solution `v` of `TauCeti.unitDiscAdjointKernel k`
-(`TauCeti.integral_ball_re_mul_eq_zero_of_conjWirtingerDeriv_eq_of_holderOnWith` for necessity,
-`exists_conjWirtingerDeriv_eq_and_eq_zpow_mul_conj_of_holderOnWith_of_forall_integral_eq_zero`
-for existence); for `k ≥ -1` there are no adjoint solutions and it is always solvable
-(`TauCeti.exists_conjWirtingerDeriv_eq_and_eq_zpow_mul_conj_of_holderOnWith`). The forcing is
-extended from the closed disc to a compactly supported Hölder source `g`
-(`HolderOnWith.exists_holderWith_eqOn_closedBall`), whose Cauchy transform
-`T g w = π⁻¹ ∫ (w - z)⁻¹ g z` is `C¹` with `α`-Hölder derivative and inverts `∂/∂(conj z)`. The
-boundary defect `φ w = w ^ k * conj (T g w) - T g w` then has an `α`-Hölder derivative along the
-rotations of the circle, and the orthogonality of `f` to the adjoint solutions makes its Fourier
-coefficients vanish in the range `k < n < 0`
-(`TauCeti.fourierCoeffOn_eq_zero_of_forall_integral_ball_re_mul_conjWirtingerDeriv_eq_zero`). So
-the Riemann–Hilbert problem `h - w ^ k * conj h = φ` has a holomorphic solution `h` whose
-derivative is `α`-Hölder up to the boundary
-(`TauCeti.exists_holderOnWith_closedBall_deriv_sub_zpow_mul_conj_eq_of_fourierCoeffOn_eq_zero`),
-and `u = T g + h`. Necessity is Green's formula against the primitive `T g`
-(`TauCeti.integral_ball_re_mul_conjWirtingerDeriv_eq_zero_of_conjWirtingerDeriv_eq`).
+*Existence.* The problem is solvable exactly when $`\int_{|z| < 1} \operatorname{Re}(v f) = 0` for
+every adjoint solution $`v` of {forward_lean}`TauCeti.unitDiscAdjointKernel k`
+({forward}`TauCeti.integral_ball_re_mul_eq_zero_of_conjWirtingerDeriv_eq_of_holderOnWith` for
+necessity,
+{forward (full := TauCeti.exists_conjWirtingerDeriv_eq_and_eq_zpow_mul_conj_of_holderOnWith_of_forall_integral_eq_zero)}`exists_conjWirtingerDeriv_eq_and_eq_zpow_mul_conj_of_holderOnWith_of_forall_integral_eq_zero`
+for existence); for $`k \ge -1` there are no adjoint solutions and it is always solvable
+({forward}`TauCeti.exists_conjWirtingerDeriv_eq_and_eq_zpow_mul_conj_of_holderOnWith`). The forcing
+is extended from the closed disc to a compactly supported Hölder source $`g`
+({name}`HolderOnWith.exists_holderWith_eqOn_closedBall`), whose Cauchy transform
+$`T(g, w) = \pi^{-1} \int (w - z)^{-1} g(z)` is $`C^1` with $`\alpha`-Hölder derivative and inverts
+$`\partial/\partial(\operatorname{conj}(z))`. The boundary defect
+$`\varphi(w) = w^k \cdot \operatorname{conj}(T(g, w)) - T(g, w)` then has an $`\alpha`-Hölder
+derivative along the rotations of the circle, and the orthogonality of $`f` to the adjoint solutions
+makes its Fourier coefficients vanish in the range $`k < n < 0`
+({name}`TauCeti.fourierCoeffOn_eq_zero_of_forall_integral_ball_re_mul_conjWirtingerDeriv_eq_zero`).
+So the Riemann–Hilbert problem $`h - w^k \cdot \operatorname{conj}(h) = \varphi` has a holomorphic
+solution $`h` whose derivative is $`\alpha`-Hölder up to the boundary
+({name}`TauCeti.exists_holderOnWith_closedBall_deriv_sub_zpow_mul_conj_eq_of_fourierCoeffOn_eq_zero`),
+and $`u = T(g) + h`. Necessity is Green's formula against the primitive $`T(g)`
+({name}`TauCeti.integral_ball_re_mul_conjWirtingerDeriv_eq_zero_of_conjWirtingerDeriv_eq`).
 
-**The augmented problem.** For `k ≥ 3` the kernel contains
-`a₀ + a₁ z + conj a₁ z^(k-1) + conj a₀ z^k`, whose centre value is `a₀` and whose first derivative
-at the centre is `a₁`. Adding it prescribes the centre value `u 0` and the first jet `∂ₛu(0)`,
-the real derivative of `u` at `0` in the direction `1`
-(`TauCeti.exists_conjWirtingerDeriv_eq_and_eq_zpow_mul_conj_and_eq_and_fderiv_eq_of_holderOnWith`).
-For `k = 3`, the normalization of the real-boundary disc problem in the linear theory of
+*The augmented problem.* For $`k \ge 3` the kernel contains
+$`a_0 + a_1(z) + \operatorname{conj}(a_1, z)^{k-1} + \operatorname{conj}(a_0, z)^k`, whose centre
+value is $`a_0` and whose first derivative at the centre is $`a_1`. Adding it prescribes the centre
+value $`u(0)` and the first jet $`\partial_s u(0)`, the real derivative of $`u` at $`0` in the
+direction $`1`
+({forward}`TauCeti.exists_conjWirtingerDeriv_eq_and_eq_zpow_mul_conj_and_eq_and_fderiv_eq_of_holderOnWith`).
+For $`k = 3`, the normalization of the real-boundary disc problem in the linear theory of
 holomorphic discs, the kernel is exactly these cubics, so the solution is unique
-(`TauCeti.eqOn_of_conjWirtingerDeriv_eq_of_eq_zpow_mul_conj_of_eq_of_fderiv_eq`). Together, for
-Maslov index three the map `u ↦ (∂u/∂(conj z), u 0, ∂ₛu(0))` from the `C^{1,α}` functions with
-these boundary values to `C^α` forcing and two complex numbers is bijective.
+({name}`TauCeti.eqOn_of_conjWirtingerDeriv_eq_of_eq_zpow_mul_conj_of_eq_of_fderiv_eq`). Together,
+for Maslov index three the map
+$`u \mapsto (\partial u/\partial(\operatorname{conj}(z)), u(0), \partial_s u(0))` from the
+$`C^{1,\alpha}` functions with these boundary values to $`C^{\alpha}` forcing and two complex
+numbers is bijective.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix C (the boundary value problem on the disc,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix C (the boundary value problem on the disc,
   Theorem C.4.1, solved by the Cauchy transform followed by a Riemann–Hilbert correction).
 -/
 
@@ -82,12 +91,13 @@ namespace TauCeti
 open Complex Metric Set
 open scoped ComplexConjugate NNReal
 
-/-! ### The boundary defect of a `C^{1,α}` function -/
+/-! ### The boundary defect of a $`C^{1,\alpha}` function -/
 
-/-- **The derivative of the boundary defect along the rotations.** Let `T` be real differentiable
-at each point of the unit circle, with `T` and its derivative `α`-Hölder on the circle. Then the
-boundary defect `φ w = w ^ k * conj (T w) - T w` has at each point `w` of the circle a derivative
-`v w` along the rotations `t ↦ φ (e^{it} w)`, and `v` is `α`-Hölder on the circle. -/
+/-- *The derivative of the boundary defect along the rotations.* Let {lean}`T` be real
+differentiable at each point of the unit circle, with {lean}`T` and its derivative {lean}`α`-Hölder
+on the circle. Then the boundary defect $`\varphi(w) = w^k \cdot \operatorname{conj}(T(w)) - T(w)`
+has at each point $`w` of the circle a derivative $`v(w)` along the rotations
+$`t \mapsto \varphi (e^{it} w)`, and $`v` is {lean}`α`-Hölder on the circle. -/
 private theorem exists_hasDerivAt_zpow_mul_conj_sub_holderOnWith (k : ℤ) {T : ℂ → ℂ}
     (hT : ∀ w ∈ sphere (0 : ℂ) 1, DifferentiableAt ℝ T w) {α C D : ℝ≥0} (hα0 : 0 < α)
     (hα1 : α ≤ 1) (hTH : HolderOnWith C α T (sphere 0 1))
@@ -129,9 +139,9 @@ private theorem exists_hasDerivAt_zpow_mul_conj_sub_holderOnWith (k : ℤ) {T : 
   rw [hγ0, Complex.star_def] at hd
   exact hd
 
-/-- **Adding a holomorphic map.** Adding a map `p` holomorphic on an open set `U` to a map `u`
-real differentiable on `U` keeps it real differentiable on `U`, adds the real derivatives and leaves
-`∂u/∂(conj z)` unchanged. -/
+/-- *Adding a holomorphic map.* Adding a map {lean}`p` holomorphic on an open set {lean}`U` to a map
+{lean}`u` real differentiable on {lean}`U` keeps it real differentiable on {lean}`U`, adds the real
+derivatives and leaves $`\partial u/\partial(\operatorname{conj}(z))` unchanged. -/
 private theorem differentiableOn_add_and_fderiv_add_and_conjWirtingerDeriv_add {U : Set ℂ}
     (hU : IsOpen U) {u p : ℂ → ℂ} (hu : DifferentiableOn ℝ u U) (hp : DifferentiableOn ℂ p U) :
     DifferentiableOn ℝ (u + p) U ∧
@@ -144,10 +154,10 @@ private theorem differentiableOn_add_and_fderiv_add_and_conjWirtingerDeriv_add {
   rw [add_comm u p]
   exact congr($((hpD z hz).conjWirtingerDeriv_add_left (f := u)) 1)
 
-/-- **A `C^{1,α}` primitive of Hölder forcing.** For `0 < α < 1` and `f` `α`-Hölder on the closed
-unit disc there is `T`, real `C¹` near the closed disc with `α`-Hölder derivative on it, with
-`∂T/∂(conj z) = f` on the open disc: the Cauchy transform of a compactly supported Hölder
-extension of `f`. -/
+/-- *A $`C^{1,\alpha}` primitive of Hölder forcing.* For $`0 < \alpha < 1` and {lean}`f`
+{lean}`α`-Hölder on the closed unit disc there is $`T`, real $`C^1` near the closed disc with
+{lean}`α`-Hölder derivative on it, with $`\partial T/\partial(\operatorname{conj}(z)) = f` on the
+open disc: the Cauchy transform of a compactly supported Hölder extension of {lean}`f`. -/
 private theorem exists_contDiffAt_holderOnWith_fderiv_conjWirtingerDeriv_eq {α C : ℝ≥0}
     (hα0 : 0 < α) (hα1 : α < 1) {f : ℂ → ℂ} (hf : HolderOnWith C α f (closedBall 0 1)) :
     ∃ T : ℂ → ℂ, (∀ z ∈ closedBall (0 : ℂ) 1, ContDiffAt ℝ 1 T z) ∧
@@ -164,12 +174,13 @@ private theorem exists_contDiffAt_holderOnWith_fderiv_conjWirtingerDeriv_eq {α 
 
 /-! ### The orthogonality condition -/
 
-/-- **Adjoint solutions annihilate the image of Hölder forcing.** Let `0 < α < 1`, let `f` be
-`α`-Hölder on the closed unit disc, and let `u` be continuous on the closed disc and real
-differentiable on the open disc, with `∂u/∂(conj z) = f` on the open disc and boundary values on
-the rotating lines, `u w = w ^ k * conj (u w)` on the unit circle. Then
-`∫_{|z| < 1} Re (v f) = 0` for every `v` restricting on the closed disc to an adjoint solution of
-`TauCeti.unitDiscAdjointKernel k`. No regularity of `u` at the boundary is assumed. -/
+/-- *Adjoint solutions annihilate the image of Hölder forcing.* Let $`0 < \alpha < 1`, let {lean}`f`
+be {lean}`α`-Hölder on the closed unit disc, and let {lean}`u` be continuous on the closed disc and
+real differentiable on the open disc, with $`\partial u/\partial(\operatorname{conj}(z)) = f` on the
+open disc and boundary values on the rotating lines, $`u(w) = w^k \cdot \operatorname{conj}(u(w))`
+on the unit circle. Then $`\int_{|z| < 1} \operatorname{Re}(v f) = 0` for every {lean}`v`
+restricting on the closed disc to an adjoint solution of {lean}`TauCeti.unitDiscAdjointKernel k`. No
+regularity of {lean}`u` at the boundary is assumed. -/
 theorem integral_ball_re_mul_eq_zero_of_conjWirtingerDeriv_eq_of_holderOnWith {k : ℤ}
     {α C : ℝ≥0} (hα0 : 0 < α) (hα1 : α < 1) {f u v : ℂ → ℂ}
     (hf : HolderOnWith C α f (closedBall 0 1)) (huc : ContinuousOn u (closedBall 0 1))
@@ -185,15 +196,17 @@ theorem integral_ball_re_mul_eq_zero_of_conjWirtingerDeriv_eq_of_holderOnWith {k
 
 /-! ### Existence -/
 
-/-- **The disc problem with rotating-line boundary values is solvable for Hölder forcing
-orthogonal to the adjoint solutions.** Let `k` be any integer, `0 < α < 1`, and let `f` be
-`α`-Hölder on the closed unit disc with `∫_{|z| < 1} Re (v f) = 0` for every adjoint solution `v`
-of `TauCeti.unitDiscAdjointKernel k`. Then there is `u`, `α`-Hölder on the closed disc and real
-differentiable on the open disc, whose real derivative extends from the open disc to an
-`α`-Hölder field on the closed disc, with `∂u/∂(conj z) = f` on the open disc and boundary values
-`u(e^{iθ}) ∈ e^{ikθ/2} ℝ`, that is `u w = w ^ k * conj (u w)` on the unit circle. The orthogonality
-is also necessary
-(`TauCeti.integral_ball_re_mul_eq_zero_of_conjWirtingerDeriv_eq_of_holderOnWith`). -/
+/-- *The disc problem with rotating-line boundary values is solvable for Hölder forcing orthogonal
+to the adjoint solutions.* Let {lean}`k` be any integer, $`0 < \alpha < 1`, and let {lean}`f` be
+{lean}`α`-Hölder on the closed unit disc with $`\int_{|z| < 1} \operatorname{Re}(v f) = 0` for every
+adjoint solution $`v` of {lean}`TauCeti.unitDiscAdjointKernel k`. Then there is $`u`,
+{lean}`α`-Hölder on the closed disc and real differentiable on the open disc, whose real derivative
+extends from the open disc to an {lean}`α`-Hölder field on the closed disc, with
+$`\partial u/\partial(\operatorname{conj}(z)) = f` on the open disc and boundary values
+$`u(e^{i\theta}) \in e^{ik\theta/2} \mathbb{R}`, that is
+$`u(w) = w^k \cdot \operatorname{conj}(u(w))` on the unit circle. The orthogonality is also
+necessary ({name}`TauCeti.integral_ball_re_mul_eq_zero_of_conjWirtingerDeriv_eq_of_holderOnWith`).
+-/
 theorem
     exists_conjWirtingerDeriv_eq_and_eq_zpow_mul_conj_of_holderOnWith_of_forall_integral_eq_zero
     {k : ℤ} {α C : ℝ≥0} (hα0 : 0 < α) (hα1 : α < 1) {f : ℂ → ℂ}
@@ -242,14 +255,15 @@ theorem
     simp only [Pi.add_apply, map_add, mul_add]
     linear_combination this
 
-/-- **The disc problem with rotating-line boundary values is solvable for Hölder forcing.** Let
-`k ≥ -1`, `0 < α < 1`, and let `f` be `α`-Hölder on the closed unit disc. Then there is `u`,
-`α`-Hölder on the closed disc and real differentiable on the open disc, whose real derivative
-extends from the open disc to an `α`-Hölder field on the closed disc, with `∂u/∂(conj z) = f` on
-the open disc and boundary values `u(e^{iθ}) ∈ e^{ikθ/2} ℝ`, that is `u w = w ^ k * conj (u w)` on
-the unit circle. For `k ≥ -1` there are no adjoint solutions
-(`TauCeti.unitDiscAdjointKernel_eq_bot`), so the orthogonality condition of the existence theorem
-for general `k` is empty. -/
+/-- *The disc problem with rotating-line boundary values is solvable for Hölder forcing.* Let
+$`k \ge -1`, $`0 < \alpha < 1`, and let {lean}`f` be {lean}`α`-Hölder on the closed unit disc. Then
+there is $`u`, {lean}`α`-Hölder on the closed disc and real differentiable on the open disc, whose
+real derivative extends from the open disc to an {lean}`α`-Hölder field on the closed disc, with
+$`\partial u/\partial(\operatorname{conj}(z)) = f` on the open disc and boundary values
+$`u(e^{i\theta}) \in e^{ik\theta/2} \mathbb{R}`, that is
+$`u(w) = w^k \cdot \operatorname{conj}(u(w))` on the unit circle. For $`k \ge -1` there are no
+adjoint solutions ({name}`TauCeti.unitDiscAdjointKernel_eq_bot`), so the orthogonality condition of
+the existence theorem for general {lean}`k` is empty. -/
 theorem exists_conjWirtingerDeriv_eq_and_eq_zpow_mul_conj_of_holderOnWith {k : ℤ} (hk : -1 ≤ k)
     {α C : ℝ≥0} (hα0 : 0 < α) (hα1 : α < 1) {f : ℂ → ℂ}
     (hf : HolderOnWith C α f (closedBall 0 1)) :
@@ -265,13 +279,14 @@ theorem exists_conjWirtingerDeriv_eq_and_eq_zpow_mul_conj_of_holderOnWith {k : �
         rw [show v z = 0 from congrFun hv ⟨z, ball_subset_closedBall hz⟩, zero_mul]]
       simp
 
-/-- **Prescribing the centre value and the first jet.** Let `k ≥ 3`, `0 < α < 1`, let `f` be
-`α`-Hölder on the closed unit disc, and let `a b : ℂ`. Then there is `u`, `α`-Hölder on the closed
-disc and real differentiable on the open disc, whose real derivative extends from the open disc
-to an `α`-Hölder field on the closed disc, with `∂u/∂(conj z) = f` on the open disc, boundary
-values `u w = w ^ k * conj (u w)` on the unit circle, centre value `u 0 = a` and first jet
-`∂ₛu(0) = b`. For `k = 3` the solution is unique
-(`TauCeti.eqOn_of_conjWirtingerDeriv_eq_of_eq_zpow_mul_conj_of_eq_of_fderiv_eq`). -/
+/-- *Prescribing the centre value and the first jet.* Let $`k \ge 3`, $`0 < \alpha < 1`, let
+{lean}`f` be {lean}`α`-Hölder on the closed unit disc, and let $`a b : \mathbb{C}`. Then there is
+$`u`, {lean}`α`-Hölder on the closed disc and real differentiable on the open disc, whose real
+derivative extends from the open disc to an {lean}`α`-Hölder field on the closed disc, with
+$`\partial u/\partial(\operatorname{conj}(z)) = f` on the open disc, boundary values
+$`u(w) = w^k \cdot \operatorname{conj}(u(w))` on the unit circle, centre value $`u(0) = a` and first
+jet $`\partial_s u(0) = b`. For $`k = 3` the solution is unique
+({name}`TauCeti.eqOn_of_conjWirtingerDeriv_eq_of_eq_zpow_mul_conj_of_eq_of_fderiv_eq`). -/
 theorem exists_conjWirtingerDeriv_eq_and_eq_zpow_mul_conj_and_eq_and_fderiv_eq_of_holderOnWith
     {k : ℤ} (hk : 3 ≤ k) {α C : ℝ≥0} (hα0 : 0 < α) (hα1 : α < 1) {f : ℂ → ℂ}
     (hf : HolderOnWith C α f (closedBall 0 1)) (a b : ℂ) :

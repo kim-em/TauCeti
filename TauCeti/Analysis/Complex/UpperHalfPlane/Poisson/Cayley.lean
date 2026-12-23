@@ -10,21 +10,25 @@ public import TauCeti.Analysis.Complex.UpperHalfPlane.Poisson.Basic
 public import Mathlib.MeasureTheory.Integral.CircleAverage
 import Mathlib.MeasureTheory.Function.JacobianOneDim
 import TauCeti.Analysis.SpecialFunctions.Complex.CircleMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Poisson integral at `i` as a circle average
+# The Poisson integral at $`i` as a circle average
 
-The substitution `θ = π + 2 arctan x` (`TauCeti.cayleyAngle`), under which
-`e^{iθ} = (x - i)/(x + i)` and `dθ = 2 dx / (1 + x ^ 2)`, carries the unit circle onto the real
-line. Under it, the circle average of `h ∘ inverseCayleyCoord` over the unit circle is the Poisson
-integral `∫ P(i, x) h(x) dx` at `i` (`TauCeti.circleAverage_comp_inverseCayleyCoord`), and
-circle integrability of `h ∘ inverseCayleyCoord` gives integrability of `h` for the Poisson measure
-`dx / (1 + x ^ 2)` (`TauCeti.integrable_upperHalfPlanePoissonMeasure_of_circleIntegrable`).
+The substitution $`\theta = \pi + 2 \arctan x` ({name}`TauCeti.cayleyAngle`), under which
+$`e^{i\theta} = (x - i)/(x + i)` and $`d\theta = 2\, dx / (1 + x^2)`, carries the unit circle onto
+the real line. Under it, the circle average of $`h \circ \operatorname{inverseCayleyCoord}` over the
+unit circle is the Poisson integral $`\int P(i, x) h(x)\, dx` at $`i`
+({forward}`TauCeti.circleAverage_comp_inverseCayleyCoord`), and circle integrability of
+$`h \circ \operatorname{inverseCayleyCoord}` gives integrability of $`h` for the Poisson measure
+$`dx / (1 + x^2)` ({forward}`TauCeti.integrable_upperHalfPlanePoissonMeasure_of_circleIntegrable`).
 
-For a finite circle measure `μ`, the real part of its Herglotz transform at the Cayley point
-`(z - i) / (z + i)` is the Poisson representation `μ {1} Im z + π P[ν](z)`, where
-`dν = (1 + x ^ 2) dρ` for the Cayley pushforward `ρ` of `μ`
-(`MeasureTheory.Measure.im_I_mul_herglotzTransform_cayley_eq`).
+For a finite circle measure $`\mu`, the real part of its Herglotz transform at the Cayley point
+$`(z - i) / (z + i)` is the Poisson representation $`\mu\{1\} \operatorname{Im} z + \pi P[\nu](z)`,
+where $`d\nu = (1 + x^2)\, d\rho` for the Cayley pushforward $`\rho` of $`\mu`
+({forward}`MeasureTheory.Measure.im_I_mul_herglotzTransform_cayley_eq`).
 -/
 
 public section
@@ -39,8 +43,9 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **The Cayley change of variables.** For `h : ℝ → E`, the circle average of
-`h ∘ inverseCayleyCoord` over the unit circle is the Poisson integral `∫ P(i, x) h(x) dx` at `i`. -/
+/-- *The Cayley change of variables.* For $`h : \mathbb{R} \to E`, the circle average of
+{lean}`h ∘ inverseCayleyCoord` over the unit circle is the Poisson integral
+$`\int P(i, x) h(x)\, dx` at $`i`. -/
 theorem circleAverage_comp_inverseCayleyCoord (h : ℝ → E) :
     circleAverage (fun w ↦ h (inverseCayleyCoord w)) 0 1 =
       ∫ x, upperHalfPlanePoissonKernel I x • h x := by
@@ -57,8 +62,9 @@ theorem circleAverage_comp_inverseCayleyCoord (h : ℝ → E) :
   congr 1
   field_simp
 
-/-- **Integrability under the Cayley change of variables.** If `h ∘ inverseCayleyCoord` is
-integrable on the unit circle, then `h` is integrable for the Poisson measure `dx / (1 + x ^ 2)`. -/
+/-- *Integrability under the Cayley change of variables.* If {lean}`h ∘ inverseCayleyCoord` is
+integrable on the unit circle, then {lean}`h` is integrable for the Poisson measure
+$`dx / (1 + x^2)`. -/
 theorem integrable_upperHalfPlanePoissonMeasure_of_circleIntegrable {h : ℝ → E}
     (hh : CircleIntegrable (fun w ↦ h (inverseCayleyCoord w)) 0 1) :
     Integrable h upperHalfPlanePoissonMeasure := by
@@ -78,7 +84,7 @@ theorem integrable_upperHalfPlanePoissonMeasure_of_circleIntegrable {h : ℝ →
 
 /-- The imaginary Cayley Herglotz expression is the Poisson representation with linear
 coefficient equal to the mass of the missing boundary point, and with measure
-`dν = (1 + x ^ 2) dρ` for the Cayley pushforward `ρ`. -/
+$`d\nu = (1 + x^2)\, d\rho` for the Cayley pushforward $`\rho`. -/
 theorem _root_.MeasureTheory.Measure.im_I_mul_herglotzTransform_cayley_eq (μ : Measure Circle)
     [IsFiniteMeasure μ] {z : ℂ} (hz : z ∈ UpperHalfPlane.upperHalfPlaneSet) :
     (I * μ.herglotzTransform ((z - I) / (z + I))).im =

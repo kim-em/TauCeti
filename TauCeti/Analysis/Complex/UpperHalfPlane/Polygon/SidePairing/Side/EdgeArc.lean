@@ -7,29 +7,40 @@ module
 
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.SidePairing.Elliptic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Open-interval parametrization of polygon edges and half-edges
 
-Let `σ` pair the sides of a convex hyperbolic `n`-gon `P`, whose vertices may lie either in `ℍ` or
-on `∂ℍ = OnePoint ℝ`. Mapping the geodesic parameter through `Real.arctan` yields a bounded angle
-interval `(α, β) ⊆ (-(π / 2), π / 2)` for bounded segments, rays, and bi-infinite geodesics alike.
-Composing the affine map `(-1, 1) → (α, β)` with `Real.tan` and `geodesicLine (P.sideGeodesic i)`
-produces `σ.edgeArc i : ℝ → ℍ`, carrying the open side when `σ.pair i ≠ i` and the open half-side
-up to `σ.selfPairedSideFixedPoint` when `σ.pair i = i`.
+Let $`\sigma` pair the sides of a convex hyperbolic $`n`-gon $`P`, whose vertices may lie either in
+$`\mathbb{H}` or on $`\partial\mathbb{H} =` {lean}`OnePoint ℝ`. Mapping the geodesic parameter
+through {name}`Real.arctan` yields a bounded angle interval
+$`(\alpha, \beta) \subseteq (-(\pi / 2), \pi / 2)` for bounded segments, rays, and bi-infinite
+geodesics alike. Composing the affine map $`(-1, 1) \to (\alpha, \beta)` with {name}`Real.tan` and
+{name}`TauCeti.UpperHalfPlane.geodesicLine` applied to
+{name}`TauCeti.UpperHalfPlane.ConvexPolygon.sideGeodesic` of $`P` at $`i` produces
+$`\operatorname{edgeArc}_\sigma(i) : \mathbb{R} \to \mathbb{H}`, carrying the open side when
+$`\operatorname{pair}_\sigma(i) \neq i` and the open half-side up to the fixed point of the
+self-paired side when $`\operatorname{pair}_\sigma(i) = i`.
 
 ## Main definitions and results
 
-* `ConvexPolygon.SidePairing.edgeArc`: the open `1`-cell arc `ℝ → ℍ` on `Ioo (-1 : ℝ) 1`.
-* `ConvexPolygon.SidePairing.continuousOn_edgeArc`, `ConvexPolygon.SidePairing.injOn_edgeArc`:
-  continuity and injectivity on `Ioo (-1) 1`.
-* `ConvexPolygon.SidePairing.mem_image_edgeArc_or_selfPaired_of_mem_side`: coverage of `P.side j`
-  away from finite vertices.
-* `ConvexPolygon.SidePairing.tendsto_edgeArc_neg_one_of_eq_inl`,
-  `ConvexPolygon.SidePairing.tendsto_edgeArc_neg_one_atImInfty_of_eq_inr`,
-  `ConvexPolygon.SidePairing.tendsto_edgeArc_one_of_pair_eq`,
-  `ConvexPolygon.SidePairing.tendsto_edgeArc_one_of_eq_inl`, and
-  `ConvexPolygon.SidePairing.tendsto_edgeArc_one_atImInfty_of_eq_inr`: endpoint limits at `±1`.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.edgeArc)}`ConvexPolygon.SidePairing.edgeArc`:
+  the open $`1`-cell arc $`\mathbb{R} \to \mathbb{H}` on {lean}`Set.Ioo (-1 : ℝ) 1`.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.continuousOn_edgeArc)}`ConvexPolygon.SidePairing.continuousOn_edgeArc`,
+  {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.injOn_edgeArc)}`ConvexPolygon.SidePairing.injOn_edgeArc`:
+  continuity and injectivity on {lean}`Set.Ioo (-1 : ℝ) 1`.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.mem_image_edgeArc_or_selfPaired_of_mem_side)}`ConvexPolygon.SidePairing.mem_image_edgeArc_or_selfPaired_of_mem_side`:
+  coverage of $`\operatorname{side}_P(j)` away from finite vertices.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.tendsto_edgeArc_neg_one_of_eq_inl)}`ConvexPolygon.SidePairing.tendsto_edgeArc_neg_one_of_eq_inl`,
+  {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.tendsto_edgeArc_neg_one_atImInfty_of_eq_inr)}`ConvexPolygon.SidePairing.tendsto_edgeArc_neg_one_atImInfty_of_eq_inr`,
+  {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.tendsto_edgeArc_one_of_pair_eq)}`ConvexPolygon.SidePairing.tendsto_edgeArc_one_of_pair_eq`,
+  {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.tendsto_edgeArc_one_of_eq_inl)}`ConvexPolygon.SidePairing.tendsto_edgeArc_one_of_eq_inl`,
+  and
+  {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.tendsto_edgeArc_one_atImInfty_of_eq_inr)}`ConvexPolygon.SidePairing.tendsto_edgeArc_one_atImInfty_of_eq_inr`:
+  endpoint limits at $`\pm1`.
 -/
 
 public section
@@ -117,7 +128,7 @@ private theorem midParam_eq_avg {i : Fin n} (hi : σ.pair i = i) {v : ℍ}
       geodesicLine_endParam hw]
   linarith [geodesicLine_injective _ h1]
 
-/-! ### Uniform angle intervals via `Real.arctan` -/
+/-! ### Uniform angle intervals via {name}`Real.arctan` -/
 
 private def startAngle (P : ConvexPolygon n) (i : Fin n) : ℝ :=
   if (P.vertex i).isLeft then Real.arctan (startParam P i) else -(π / 2)
@@ -222,7 +233,7 @@ private theorem mem_side_and_ne_endpoints_iff {i : Fin n} {z : ℍ} :
     rw [P.side_def, hp, hq, ← h0, ← hinf, ← range_geodesicLine_eq_extGeodesicSegment]
     simp [Real.neg_pi_div_two_lt_arctan, Real.arctan_lt_pi_div_two]
 
-/-! ### The public `edgeArc` API -/
+/-! ### The public {forward}`edgeArc` API -/
 
 private def edgeAngle (i : Fin n) (u : ℝ) : ℝ :=
   (startAngle P i + σ.edgeEndAngle i) / 2 + (σ.edgeEndAngle i - startAngle P i) / 2 * u
@@ -233,10 +244,11 @@ private theorem edgeAngle_neg_one (i : Fin n) : σ.edgeAngle i (-1) = startAngle
 private theorem edgeAngle_one (i : Fin n) : σ.edgeAngle i 1 = σ.edgeEndAngle i := by
   unfold edgeAngle; ring
 
-/-- The open `1`-cell arc carried by side `i` of `(P, σ)`, parametrized on `Ioo (-1 : ℝ) 1` along
-`P.sideGeodesic i`. When `σ.pair i ≠ i`, its image on `Ioo (-1) 1` is `P.side i` minus any finite
-endpoints; when `σ.pair i = i`, its image is the open half-side between `P.vertex i` and
-`σ.selfPairedSideFixedPoint ⟨i, hi⟩`. -/
+/-- The open $`1`-cell arc carried by side {lean}`i` of $`(P, \sigma)`, parametrized on
+{lean}`Ioo (-1 : ℝ) 1` along {lean}`P.sideGeodesic i`. When {lean}`σ.pair i ≠ i`, its image on
+{lean}`Ioo (-1) 1` is {lean}`P.side i` minus any finite endpoints; when {lean}`σ.pair i = i`, its
+image is the open half-side between {lean}`P.vertex i` and
+{lean}`fun hi : σ.pair i = i => σ.selfPairedSideFixedPoint ⟨i, hi⟩`. -/
 def edgeArc (i : Fin n) (u : ℝ) : ℍ :=
   geodesicLine (P.sideGeodesic i) (Real.tan (σ.edgeAngle i u))
 
@@ -266,13 +278,13 @@ private theorem geodesicLine_mem_image_edgeArc {i : Fin n} {t : ℝ}
 private theorem continuous_edgeAngle (i : Fin n) : Continuous (σ.edgeAngle i) := by
   unfold edgeAngle; fun_prop
 
-/-- `σ.edgeArc i` is continuous on `Ioo (-1) 1`. -/
+/-- {lean}`σ.edgeArc i` is continuous on {lean}`Ioo (-1) 1`. -/
 theorem continuousOn_edgeArc (i : Fin n) : ContinuousOn (σ.edgeArc i) (Ioo (-1) 1) :=
   (isometry_geodesicLine _).continuous.comp_continuousOn <|
     Real.continuousOn_tan_Ioo.comp (σ.continuous_edgeAngle i).continuousOn
       fun _ hu ↦ σ.edgeAngle_mem_tan_domain i hu
 
-/-- `σ.edgeArc i` is injective on `Ioo (-1) 1`. -/
+/-- {lean}`σ.edgeArc i` is injective on {lean}`Ioo (-1) 1`. -/
 theorem injOn_edgeArc (i : Fin n) : InjOn (σ.edgeArc i) (Ioo (-1) 1) := by
   have hinj : Function.Injective (σ.edgeAngle i) := fun u v h ↦ by
     unfold edgeAngle at h
@@ -295,16 +307,17 @@ private theorem edgeArc_props (i : Fin n) {u : ℝ} (hu : u ∈ Ioo (-1) 1) :
     exacts [hne₁ hk, hne₂ hk]
   · rw [htan]; simpa [edgeEndAngle, hi] using hθ.2
 
-/-- Every point of `σ.edgeArc i` on `Ioo (-1) 1` lies on `P.side i`. -/
+/-- Every point of {lean}`σ.edgeArc i` on {lean}`Ioo (-1) 1` lies on {lean}`P.side i`. -/
 theorem edgeArc_mem_side (i : Fin n) {u : ℝ} (hu : u ∈ Ioo (-1) 1) : σ.edgeArc i u ∈ P.side i :=
   (σ.edgeArc_props i hu).1
 
-/-- No point of `σ.edgeArc i` on `Ioo (-1) 1` is a finite vertex of `P`. -/
+/-- No point of {lean}`σ.edgeArc i` on {lean}`Ioo (-1) 1` is a finite vertex of {lean}`P`. -/
 theorem vertex_ne_inl_edgeArc (i : Fin n) {u : ℝ} (hu : u ∈ Ioo (-1) 1) (k : Fin n) :
     P.vertex k ≠ .inl (σ.edgeArc i u) :=
   (σ.edgeArc_props i hu).2.1 k
 
-/-- No point of `σ.edgeArc i` on `Ioo (-1) 1` equals the fixed point of a self-paired side. -/
+/-- No point of {lean}`σ.edgeArc i` on {lean}`Ioo (-1) 1` equals the fixed point of a self-paired
+side. -/
 theorem edgeArc_ne_selfPairedSideFixedPoint (i : Fin n) {u : ℝ} (hu : u ∈ Ioo (-1) 1)
     (j : {k : Fin n // σ.pair k = k}) :
     σ.edgeArc i u ≠ σ.selfPairedSideFixedPoint j := by
@@ -315,8 +328,8 @@ theorem edgeArc_ne_selfPairedSideFixedPoint (i : Fin n) {u : ℝ} (hu : u ∈ Io
   rw [edgeArc, ← σ.geodesicLine_midParam j.property] at h
   exact (hmid j.property).ne (geodesicLine_injective _ h)
 
-/-- No side-paired image `σ.map i • σ.edgeArc i u` (`u ∈ Ioo (-1) 1`) equals the fixed point of a
-self-paired side. -/
+/-- No side-paired image {lean}`σ.map i • σ.edgeArc i u` ({lean}`u ∈ Ioo (-1) 1`) equals the fixed
+point of a self-paired side. -/
 theorem map_smul_edgeArc_ne_selfPairedSideFixedPoint (i : Fin n) {u : ℝ} (hu : u ∈ Ioo (-1) 1)
     (j : {k : Fin n // σ.pair k = k}) :
     σ.map i • σ.edgeArc i u ≠ σ.selfPairedSideFixedPoint j := by
@@ -332,7 +345,8 @@ theorem map_smul_edgeArc_ne_selfPairedSideFixedPoint (i : Fin n) {u : ℝ} (hu :
     σ.map_smul_geodesicLine_of_pair_eq hii] at h
   linarith [geodesicLine_injective _ h, hmid hii]
 
-/-- The image of `Ioo (-1) 1` under `σ.edgeArc i` is disjoint from its image under `σ.map i`. -/
+/-- The image of {lean}`Ioo (-1) 1` under {lean}`σ.edgeArc i` is disjoint from its image under
+{lean}`σ.map i`. -/
 theorem map_smul_edgeArc_ne_edgeArc (i : Fin n) {u v : ℝ}
     (hu : u ∈ Ioo (-1) 1) (hv : v ∈ Ioo (-1) 1) :
     σ.map i • σ.edgeArc i u ≠ σ.edgeArc i v := by
@@ -345,9 +359,10 @@ theorem map_smul_edgeArc_ne_edgeArc (i : Fin n) {u v : ℝ}
   rw [edgeArc, edgeArc, σ.map_smul_geodesicLine_of_pair_eq hi] at h
   linarith [geodesicLine_injective _ h, hmidu hi, hmidv hi]
 
-/-- Every point of `P.side j` away from its finite endpoints lies on `σ.edgeArc j '' Ioo (-1) 1`,
-equals `σ.selfPairedSideFixedPoint ⟨j, hj⟩`, or is sent into `σ.edgeArc j '' Ioo (-1) 1` by
-`σ.map j`. -/
+/-- Every point of {lean}`P.side j` away from its finite endpoints lies on
+{lean}`σ.edgeArc j '' Ioo (-1) 1`, equals
+{lean}`fun hj : σ.pair j = j => σ.selfPairedSideFixedPoint ⟨j, hj⟩`, or is sent into
+{lean}`σ.edgeArc j '' Ioo (-1) 1` by {lean}`σ.map j`. -/
 theorem mem_image_edgeArc_or_selfPaired_of_mem_side {j : Fin n} {z : ℍ}
     (hz : z ∈ P.side j) (hzp : P.vertex j ≠ .inl z) (hzq : P.vertex (j + 1) ≠ .inl z) :
     z ∈ σ.edgeArc j '' Ioo (-1) 1 ∨
@@ -395,15 +410,17 @@ private theorem tendsto_edgeArc_of_tendsto_arctan {i : Fin n} {c t : ℝ}
       (Ioo_mem_nhds (Real.neg_pi_div_two_lt_arctan t) (Real.arctan_lt_pi_div_two t))).tendsto
   exact ((isometry_geodesicLine _).continuous.tendsto t).comp (htan.comp h)
 
-/-- At a finite starting vertex `P.vertex i = .inl v`, `σ.edgeArc i u → v` as `u → -1` within
-`Ioo (-1) 1`. -/
+/-- At a finite starting vertex {lean}`P.vertex i = .inl v`, {lean}`σ.edgeArc i`$`(u) \to v` as
+$`u \to -1` within {lean}`Ioo (-1) 1`. -/
 theorem tendsto_edgeArc_neg_one_of_eq_inl {i : Fin n} {v : ℍ} (hv : P.vertex i = .inl v) :
     Filter.Tendsto (σ.edgeArc i) (𝓝[Ioo (-1) 1] (-1)) (𝓝 v) :=
   geodesicLine_startParam hv ▸ σ.tendsto_edgeArc_of_tendsto_arctan
     ((startAngle_of_eq_inl hv ▸ σ.tendsto_edgeAngle_neg_one i).mono_right nhdsWithin_le_nhds)
 
-/-- At an ideal starting vertex `P.vertex i = .inr ξ` sent to `∞` by `g : PSL(2, ℝ)`, the horodisc
-height `(g • σ.edgeArc i u).im` tends to `∞` as `u → -1` within `Ioo (-1) 1`. -/
+/-- At an ideal starting vertex {lean}`P.vertex i = .inr ξ` sent to $`\infty` by
+$`g : \operatorname{PSL}(2, \mathbb{R})`, the horodisc height
+{lean}`fun u => (g • σ.edgeArc i u).im` tends to $`\infty` as $`u \to -1` within {lean}`Ioo (-1) 1`.
+-/
 theorem tendsto_edgeArc_neg_one_atImInfty_of_eq_inr {i : Fin n} {ξ : OnePoint ℝ} {g : PSL(2, ℝ)}
     (hξ : P.vertex i = .inr ξ) (hg : g • ξ = ∞) :
     Filter.Tendsto (σ.edgeArc i) (𝓝[Ioo (-1) 1] (-1))
@@ -419,24 +436,25 @@ theorem tendsto_edgeArc_neg_one_atImInfty_of_eq_inr {i : Fin n} {ξ : OnePoint �
   exact him.comp <| Real.tendsto_tan_neg_pi_div_two.comp
     (startAngle_of_eq_inr hξ ▸ σ.tendsto_edgeAngle_neg_one i)
 
-/-- On a self-paired side `i`, `σ.edgeArc i u → σ.selfPairedSideFixedPoint ⟨i, hi⟩` as `u → 1`
-within `Ioo (-1) 1`. -/
+/-- On a self-paired side {lean}`i`, {lean}`σ.edgeArc i`$`(u) \to`
+{lean}`σ.selfPairedSideFixedPoint ⟨i, hi⟩` as $`u \to 1` within {lean}`Ioo (-1) 1`. -/
 theorem tendsto_edgeArc_one_of_pair_eq {i : Fin n} (hi : σ.pair i = i) :
     Filter.Tendsto (σ.edgeArc i) (𝓝[Ioo (-1) 1] 1)
       (𝓝 (σ.selfPairedSideFixedPoint ⟨i, hi⟩)) :=
   σ.geodesicLine_midParam hi ▸ σ.tendsto_edgeArc_of_tendsto_arctan
     ((σ.edgeEndAngle_of_pair_eq hi ▸ σ.tendsto_edgeAngle_one i).mono_right nhdsWithin_le_nhds)
 
-/-- On a non-self-paired side `i` with finite end vertex `P.vertex (i + 1) = .inl w`,
-`σ.edgeArc i u → w` as `u → 1` within `Ioo (-1) 1`. -/
+/-- On a non-self-paired side {lean}`i` with finite end vertex {lean}`P.vertex (i + 1) = .inl w`,
+{lean}`σ.edgeArc i`$`(u) \to w` as $`u \to 1` within {lean}`Ioo (-1) 1`. -/
 theorem tendsto_edgeArc_one_of_eq_inl {i : Fin n} {w : ℍ} (hi : σ.pair i ≠ i)
     (hw : P.vertex (i + 1) = .inl w) :
     Filter.Tendsto (σ.edgeArc i) (𝓝[Ioo (-1) 1] 1) (𝓝 w) :=
   geodesicLine_endParam hw ▸ σ.tendsto_edgeArc_of_tendsto_arctan
     ((σ.edgeEndAngle_of_eq_inl hi hw ▸ σ.tendsto_edgeAngle_one i).mono_right nhdsWithin_le_nhds)
 
-/-- On a non-self-paired side `i` with ideal end vertex `P.vertex (i + 1) = .inr η` sent to `∞`
-by `g : PSL(2, ℝ)`, `(g • σ.edgeArc i u).im → ∞` as `u → 1` within `Ioo (-1) 1`. -/
+/-- On a non-self-paired side {lean}`i` with ideal end vertex {lean}`P.vertex (i + 1) = .inr η` sent
+to $`\infty` by $`g : \operatorname{PSL}(2, \mathbb{R})`, {lean}`fun u => (g • σ.edgeArc i u).im`
+$`\to \infty` as $`u \to 1` within {lean}`Ioo (-1) 1`. -/
 theorem tendsto_edgeArc_one_atImInfty_of_eq_inr {i : Fin n} {η : OnePoint ℝ} {g : PSL(2, ℝ)}
     (hi : σ.pair i ≠ i) (hη : P.vertex (i + 1) = .inr η) (hg : g • η = ∞) :
     Filter.Tendsto (σ.edgeArc i) (𝓝[Ioo (-1) 1] 1)

@@ -8,15 +8,17 @@ module
 public import Mathlib.Analysis.Complex.UpperHalfPlane.Manifold
 public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 
+set_option doc.verso true
+
 /-!
 # Holomorphy on finite products of upper half-planes
 
 The coordinatewise inclusion of a finite product of upper half-planes into complex coordinate
 space is holomorphic. Its inverse on the open product half-plane is coordinatewise
-`UpperHalfPlane.ofComplex`. Consequently a function on the product is holomorphic exactly when
+{name}`UpperHalfPlane.ofComplex`. Consequently a function on the product is holomorphic exactly when
 its extension by this inverse is complex differentiable on that open set.
 
-This is the finite-product counterpart of Mathlib's `UpperHalfPlane.mdifferentiable_iff`.
+This is the finite-product counterpart of Mathlib's {name}`UpperHalfPlane.mdifferentiable_iff`.
 It lets analytic constructions on a polyhalf-plane use the product manifold structure without
 choosing an ordering of the coordinates.
 -/
@@ -36,7 +38,7 @@ theorem mdifferentiable_pi_coe :
   exact mdifferentiable_pi_space_iff.mpr fun _ ↦
     mdifferentiable_coe.comp mdifferentiable_apply
 
-/-- Coordinatewise `ofComplex` is holomorphic where every coordinate has positive imaginary
+/-- Coordinatewise {name}`ofComplex` is holomorphic where every coordinate has positive imaginary
 part. -/
 theorem mdifferentiableAt_pi_ofComplex {z : ι → ℂ} (hz : ∀ i, 0 < (z i).im) :
     MDifferentiableAt 𝓘(ℂ, ι → ℂ) (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℂ))
@@ -45,7 +47,7 @@ theorem mdifferentiableAt_pi_ofComplex {z : ι → ℂ} (hz : ∀ i, 0 < (z i).i
     (mdifferentiableAt_ofComplex (hz i)).comp z (differentiableAt_apply i z).mdifferentiableAt
 
 /-- Holomorphy on the product manifold agrees with complex differentiability of the
-coordinatewise `ofComplex` extension on the open product half-plane. -/
+coordinatewise {name}`ofComplex` extension on the open product half-plane. -/
 theorem mdifferentiable_pi_iff_differentiableOn
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {f : (ι → ℍ) → E} :
     MDifferentiable (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℂ)) 𝓘(ℂ, E) f ↔

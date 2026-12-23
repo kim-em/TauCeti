@@ -12,6 +12,8 @@ import TauCeti.Analysis.Complex.Angle
 import TauCeti.Analysis.Contour.Winding.RealIntegral.Argument
 import TauCeti.Analysis.SpecialFunctions.Complex.Arg
 
+set_option doc.verso true
+
 /-!
 # Turning of complex directions along a triangle
 
@@ -19,7 +21,7 @@ In a chart frame aligned with the first edge, that edge has positive real direct
 edge and the reversed third edge have directions in the upper half-plane. This puts their angular
 increments in a common branch of the argument. At the vertex where those edges meet, their
 directions differ by a positive real number. The two angular increments, taken with the boundary
-orientation, and the three exterior turns then sum to `2π`.
+orientation, and the three exterior turns then sum to $`2\pi`.
 
 ## References
 
@@ -33,7 +35,7 @@ open Set MeasureTheory
 open scoped Interval
 
 /-- The angular integrals along the second edge and the reverse of the third edge, with signs
-chosen for a counterclockwise boundary, and the three exterior turns sum to `2π`. The directions
+chosen for a counterclockwise boundary, and the three exterior turns sum to $`2\pi`. The directions
 of the first edge are positive real and contribute zero angular increment. At the common vertex of
 the other two edges, the direction of the second is the direction of the reversed third minus
 a positive real number. -/
@@ -54,8 +56,8 @@ public theorem integral_im_div_sub_add_triangle_turn_eq_two_pi
 
 open InnerProductGeometry
 
-/-- The triangle turning formula with each exterior turn expressed as the supplement of its
-interior angle. The two positive real numbers `rA` and `rB` give the first edge's tangent
+/-- The triangle turning formula with each exterior turn expressed as the supplement of its interior
+angle. The two positive real numbers {lean}`rA` and {lean}`rB` give the first edge's tangent
 direction at its initial and terminal vertex, respectively. -/
 public theorem integral_im_div_sub_add_triangle_exteriorAngle_eq_two_pi
     {z₁ z₂ : ℝ → ℂ} {rA rB r : ℝ}

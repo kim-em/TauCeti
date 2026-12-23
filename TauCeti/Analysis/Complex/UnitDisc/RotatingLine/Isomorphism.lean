@@ -12,52 +12,61 @@ public import TauCeti.Analysis.Normed.Module.Ball.Opens
 import TauCeti.Analysis.Complex.UnitDisc.RiemannHilbert
 import TauCeti.Analysis.Complex.UnitDisc.RotatingLine.Holder
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The augmented Cauchy–Riemann operator with rotating-line boundary values is an isomorphism
 
-Let `D` be the open unit disc and `0 < α < 1`. For an integer `k`, the elements `u` of the Hölder
-space `C^{1,α}(D)` whose continuous extension to the closed disc takes boundary values on the
-rotating lines `e^{ikθ/2} ℝ`, that is `u w = w ^ k * conj (u w)` on the unit circle, form a closed
-real subspace `X_k` of `C^{1,α}(D)` (`TauCeti.rotatingLineSubspace`), hence a Banach space. The
-augmented Cauchy–Riemann operator
+Let $`D` be the open unit disc and $`0 < \alpha < 1`. For an integer $`k`, the elements $`u` of the
+Hölder space $`C^{1,\alpha}(D)` whose continuous extension to the closed disc takes boundary values
+on the rotating lines $`e^{ik\theta/2} \mathbb{R}`, that is
+$`u(w) = w^k \cdot \operatorname{conj}(u(w))` on the unit circle, form a closed real subspace $`X_k`
+of $`C^{1,\alpha}(D)` ({forward}`TauCeti.rotatingLineSubspace`), hence a Banach space. The augmented
+Cauchy–Riemann operator
 
-`u ↦ (∂u/∂(conj z), u 0, ∂ₛu(0))`
+$`u \mapsto (\partial u/\partial(\operatorname{conj}(z)), u(0), \partial_s u(0))`
 
-is a continuous linear map from `C^{1,α}(D, F)` to `C^{0,α}(D, F) × F × F` for any complex normed
-space `F` (`TauCeti.augmentedConjWirtingerDerivL`), where `∂ₛu(0)` is the real derivative of `u`
-at the centre in the direction `1`. For `F = ℂ` and on `X_k` with `k ≥ 3` it is onto: the
-rotating-line problem with `α`-Hölder forcing has `C^{1,α}` solutions with prescribed centre
-value and first jet. For the normalization `k = 3` it is also injective, since then the kernel of
-`∂/∂(conj z)` with these boundary values consists of the cubics
-`a₀ + a₁ z + conj a₁ z² + conj a₀ z³`, which are determined by their centre value and first jet.
-By the open mapping theorem the augmented operator is therefore a Banach isomorphism
-`X_3 ≃L[ℝ] C^{0,α}(D) × ℂ × ℂ` (`TauCeti.rotatingLineAugmentedEquiv`), and its inverse gives the
-a priori estimate
-`‖u‖_{C^{1,α}} ≤ C (‖∂u/∂(conj z)‖_{C^α} + |u 0| + |∂ₛu(0)|)` on `X_3`
-(`TauCeti.exists_norm_le_mul_norm_augmentedConjWirtingerDerivL`). With zero forcing its inverse is
-explicit: the solution with centre value `a` and first jet `b` is the cubic
-`a + b z + conj b z² + conj a z³` (`TauCeti.extend_rotatingLineAugmentedEquiv_symm_zero`). This is
-the rank-one case of the normalized real-boundary disc solver of the linear theory of holomorphic
-discs.
+is a continuous linear map from $`C^{1,\alpha}(D, F)` to $`C^{0,\alpha}(D, F) \times F \times F` for
+any complex normed space $`F` ({forward}`TauCeti.augmentedConjWirtingerDerivL`), where
+$`\partial_s u(0)` is the real derivative of $`u` at the centre in the direction $`1`. For
+$`F = \mathbb{C}` and on $`X_k` with $`k \ge 3` it is onto: the rotating-line problem with
+$`\alpha`-Hölder forcing has $`C^{1,\alpha}` solutions with prescribed centre value and first jet.
+For the normalization $`k = 3` it is also injective, since then the kernel of
+$`\partial/\partial(\operatorname{conj}(z))` with these boundary values consists of the cubics
+$`a_0 + a_1(z) + \operatorname{conj}(a_1, z^2) + \operatorname{conj}(a_0, z^3)`, which are
+determined by their centre value and first jet. By the open mapping theorem the augmented operator
+is therefore a Banach isomorphism (a continuous $`\mathbb{R}`-linear equivalence) from $`X_3` to
+$`C^{0,\alpha}(D) \times \mathbb{C} \times \mathbb{C}`
+({forward}`TauCeti.rotatingLineAugmentedEquiv`), and its inverse gives the a priori estimate
+$`\|u\|_{C^{1,\alpha}} \le C (\|\partial u/\partial(\operatorname{conj}(z))\|_{C^\alpha} + |u(0)| + |\partial_s u(0)|)`
+on $`X_3` ({forward}`TauCeti.exists_norm_le_mul_norm_augmentedConjWirtingerDerivL`). With zero
+forcing its inverse is explicit: the solution with centre value $`a` and first jet $`b` is the cubic
+$`a + b(z) + \operatorname{conj}(b, z^2) + \operatorname{conj}(a, z^3)`
+({forward}`TauCeti.extend_rotatingLineAugmentedEquiv_symm_zero`). This is the rank-one case of the
+normalized real-boundary disc solver of the linear theory of holomorphic discs.
 
 ## Main declarations
 
-* `TauCeti.rotatingLineSubspace`: the closed subspace `X_k` of `C^{1,α}(D)`, with
-  `TauCeti.mem_rotatingLineSubspace_iff`.
-* `TauCeti.augmentedConjWirtingerDerivL`: the augmented operator
-  `C^{1,α}(D, F) →L[ℝ] C^{0,α}(D, F) × F × F`, which commutes with postcomposition by complex-linear
-  maps (`TauCeti.augmentedConjWirtingerDerivL_compLeftL`).
-* `TauCeti.exists_mem_rotatingLineSubspace_augmentedConjWirtingerDerivL_eq`: surjectivity on
-  `X_k` for `k ≥ 3`.
-* `TauCeti.injOn_augmentedConjWirtingerDerivL`: injectivity on `X_3`.
-* `TauCeti.rotatingLineAugmentedEquiv`: the Banach isomorphism `X_3 ≃L[ℝ] C^{0,α}(D) × ℂ × ℂ`.
-* `TauCeti.extend_rotatingLineAugmentedEquiv_symm_zero`: its inverse on zero forcing.
+* {forward}`TauCeti.rotatingLineSubspace`: the closed subspace $`X_k` of $`C^{1,\alpha}(D)`, with
+  {forward}`TauCeti.mem_rotatingLineSubspace_iff`.
+* {forward}`TauCeti.augmentedConjWirtingerDerivL`: the augmented operator as a continuous
+  $`\mathbb{R}`-linear map from $`C^{1,\alpha}(D, F)` to $`C^{0,\alpha}(D, F) \times F \times F`,
+  which commutes with postcomposition by complex-linear maps
+  ({forward}`TauCeti.augmentedConjWirtingerDerivL_compLeftL`).
+* {forward}`TauCeti.exists_mem_rotatingLineSubspace_augmentedConjWirtingerDerivL_eq`: surjectivity
+  on $`X_k` for $`k \ge 3`.
+* {forward}`TauCeti.injOn_augmentedConjWirtingerDerivL`: injectivity on $`X_3`.
+* {forward}`TauCeti.rotatingLineAugmentedEquiv`: the Banach isomorphism (a continuous
+  $`\mathbb{R}`-linear equivalence) from $`X_3` to
+  $`C^{0,\alpha}(D) \times \mathbb{C} \times \mathbb{C}`.
+* {forward}`TauCeti.extend_rotatingLineAugmentedEquiv_symm_zero`: its inverse on zero forcing.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix C (the boundary value problem on the disc).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix C (the boundary value problem on the disc).
 -/
 
 public section
@@ -73,9 +82,10 @@ open scoped ComplexConjugate NNReal
 
 variable {k : ℤ} {α : ℝ≥0}
 
-/-- The closed subspace of `C^{1,α}(D)`, for the open unit disc `D`, of the elements `u` whose
-continuous extension to the closed disc takes its boundary values on the rotating lines
-`e^{ikθ/2} ℝ`, that is `u w = w ^ k * conj (u w)` for `w` on the unit circle. -/
+/-- The closed subspace of $`C^{1,\alpha}(D)`, for the open unit disc $`D`, of the elements $`u`
+whose continuous extension to the closed disc takes its boundary values on the rotating lines
+$`e^{ik\theta/2} \mathbb{R}`, that is $`u(w) = w^k \cdot \operatorname{conj}(u(w))` for $`w` on the
+unit circle. -/
 def rotatingLineSubspace (k : ℤ) (α : ℝ≥0) :
     Submodule ℝ (CkHolderSpaceOn 1 α (unitBallOpens ℂ) ℂ) :=
   ⨅ w : sphere (0 : ℂ) 1, ((ContinuousLinearMap.id ℝ ℂ -
@@ -83,14 +93,15 @@ def rotatingLineSubspace (k : ℤ) (α : ℝ≥0) :
       closureEvalL (k := 0) (convex_unitBallOpens ℂ)
         (closure_unitBallOpens ℂ ▸ sphere_subset_closedBall w.property)).ker
 
-/-- An element of `C^{1,α}(D)` lies in `rotatingLineSubspace k α` exactly when its extension to
-the closed disc satisfies `u w = w ^ k * conj (u w)` on the unit circle. -/
+/-- An element of $`C^{1,\alpha}(D)` lies in {lean}`rotatingLineSubspace k α` exactly when its
+extension to the closed disc satisfies $`u(w) = w^k \cdot \operatorname{conj}(u(w))` on the unit
+circle. -/
 theorem mem_rotatingLineSubspace_iff {u : CkHolderSpaceOn 1 α (unitBallOpens ℂ) ℂ} :
     u ∈ rotatingLineSubspace k α ↔
       ∀ w ∈ sphere (0 : ℂ) 1, u.closureExtend w = w ^ k * conj (u.closureExtend w) := by
   simp [rotatingLineSubspace, Submodule.mem_iInf, sub_eq_zero]
 
-/-- The rotating-line boundary condition defines a closed subspace of `C^{1,α}(D)`: it is an
+/-- The rotating-line boundary condition defines a closed subspace of $`C^{1,\alpha}(D)`: it is an
 intersection of kernels of continuous linear functionals. -/
 theorem isClosed_rotatingLineSubspace (k : ℤ) (α : ℝ≥0) :
     IsClosed (rotatingLineSubspace k α : Set (CkHolderSpaceOn 1 α (unitBallOpens ℂ) ℂ)) := by
@@ -108,9 +119,10 @@ section augmented
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
 
 variable (α F) in
-/-- The augmented Cauchy–Riemann operator `u ↦ (∂u/∂(conj z), u 0, ∂ₛu(0))` on `C^{1,α}(D, F)`,
-for the open unit disc `D` and a complex normed space `F`, where `∂ₛu(0)` is the real derivative
-of `u` at the centre in the direction `1`. -/
+/-- The augmented Cauchy–Riemann operator
+$`u \mapsto (\partial u/\partial(\operatorname{conj}(z)), u(0), \partial_s u(0))` on
+$`C^{1,\alpha}(D, F)`, for the open unit disc $`D` and a complex normed space {lean}`F`, where
+$`\partial_s u(0)` is the real derivative of $`u` at the centre in the direction $`1`. -/
 def augmentedConjWirtingerDerivL :
     CkHolderSpaceOn 1 α (unitBallOpens ℂ) F →L[ℝ] HolderSpace α (unitBallOpens ℂ) F × F × F :=
   (conjWirtingerDerivL α (unitBallOpens ℂ) F).prod
@@ -121,7 +133,7 @@ def augmentedConjWirtingerDerivL :
           iteratedFDerivL (k := 1) 1))
 
 /-- The components of the augmented operator: the conjugate Wirtinger derivative, the centre
-value and the first jet `∂ₛu(0)`. -/
+value and the first jet $`\partial_s u(0)`. -/
 @[simp]
 theorem augmentedConjWirtingerDerivL_apply (u : CkHolderSpaceOn 1 α (unitBallOpens ℂ) F) :
     augmentedConjWirtingerDerivL α F u =
@@ -135,8 +147,8 @@ theorem augmentedConjWirtingerDerivL_apply (u : CkHolderSpaceOn 1 α (unitBallOp
   rw [iteratedFDerivL_apply, ← h]
   simp
 
-/-- The augmented operator commutes with postcomposition by a continuous complex-linear map `L`:
-each of its three components is mapped by `L`. -/
+/-- The augmented operator commutes with postcomposition by a continuous complex-linear map
+{lean}`L`: each of its three components is mapped by {lean}`L`. -/
 theorem augmentedConjWirtingerDerivL_compLeftL {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℂ G] (L : F →L[ℂ] G) (u : CkHolderSpaceOn 1 α (unitBallOpens ℂ) F) :
     augmentedConjWirtingerDerivL α G (compLeftL (L.restrictScalars ℝ) u) =
@@ -154,12 +166,13 @@ theorem augmentedConjWirtingerDerivL_compLeftL {G : Type*} [NormedAddCommGroup G
 
 end augmented
 
-/-! ### Elements of `X_k` from functions on the closed disc -/
+/-! ### Elements of $`X_k` from functions on the closed disc -/
 
-/-- A function `u` on the plane that is `α`-Hölder on the closed unit disc, real differentiable on
-the open disc with an `α`-Hölder derivative field on the closed disc, and satisfies the
-rotating-line boundary condition `u w = w ^ k * conj (u w)` on the unit circle, gives an element
-of `X_k` agreeing with `u` near every point of the open disc. -/
+/-- A function {lean}`u` on the plane that is {lean}`α`-Hölder on the closed unit disc, real
+differentiable on the open disc with an {lean}`α`-Hölder derivative field on the closed disc, and
+satisfies the rotating-line boundary condition $`u(w) = w^k \cdot \operatorname{conj}(u(w))` on the
+unit circle, gives an element of $`X_k` agreeing with {lean}`u` near every point of the open disc.
+-/
 theorem exists_mem_rotatingLineSubspace_eventuallyEq (hα0 : 0 < α) {u : ℂ → ℂ} {K : ℝ≥0}
     (huH : HolderOnWith K α u (closedBall 0 1)) (hud : DifferentiableOn ℝ u (ball 0 1))
     {u' : ℂ → ℂ →L[ℝ] ℂ} {K' : ℝ≥0} (hu'H : HolderOnWith K' α u' (closedBall 0 1))
@@ -185,10 +198,11 @@ theorem exists_mem_rotatingLineSubspace_eventuallyEq (hα0 : 0 < α) {u : ℂ �
 
 /-! ### Surjectivity -/
 
-/-- **Existence with prescribed centre value and first jet.** Let `k ≥ 3` and `0 < α < 1`. For
-every `α`-Hölder forcing `f` on the open unit disc and all `a b : ℂ`, some element `u` of
-`C^{1,α}(D)` with boundary values on the rotating lines `e^{ikθ/2} ℝ` has `∂u/∂(conj z) = f`,
-`u 0 = a` and `∂ₛu(0) = b`. -/
+/-- *Existence with prescribed centre value and first jet.* Let $`k \ge 3` and $`0 < \alpha < 1`.
+For every {lean}`α`-Hölder forcing $`f` on the open unit disc and all $`a b : \mathbb{C}`, some
+element $`u` of $`C^{1,\alpha}(D)` with boundary values on the rotating lines
+$`e^{ik\theta/2} \mathbb{R}` has $`\partial u/\partial(\operatorname{conj}(z)) = f`, $`u(0) = a` and
+$`\partial_s u(0) = b`. -/
 theorem exists_mem_rotatingLineSubspace_augmentedConjWirtingerDerivL_eq (hk : 3 ≤ k)
     (hα0 : 0 < α) (hα1 : α < 1) (y : HolderSpace α (unitBallOpens ℂ) ℂ × ℂ × ℂ) :
     ∃ u ∈ rotatingLineSubspace k α, augmentedConjWirtingerDerivL α ℂ u = y := by
@@ -210,9 +224,9 @@ theorem exists_mem_rotatingLineSubspace_augmentedConjWirtingerDerivL_eq (hk : 3 
 
 /-! ### Injectivity -/
 
-/-- **Uniqueness for Maslov index three.** On the elements of `C^{1,α}(D)` with boundary values on
-the rotating lines `e^{3iθ/2} ℝ`, the augmented operator `u ↦ (∂u/∂(conj z), u 0, ∂ₛu(0))` is
-injective. -/
+/-- *Uniqueness for Maslov index three.* On the elements of $`C^{1,\alpha}(D)` with boundary values
+on the rotating lines $`e^{3i\theta/2} \mathbb{R}`, the augmented operator
+$`u \mapsto (\partial u/\partial(\operatorname{conj}(z)), u(0), \partial_s u(0))` is injective. -/
 theorem injOn_augmentedConjWirtingerDerivL :
     InjOn (augmentedConjWirtingerDerivL α ℂ) (rotatingLineSubspace 3 α) := by
   intro u hu v hv huv
@@ -243,10 +257,10 @@ theorem injOn_augmentedConjWirtingerDerivL :
 
 /-! ### The Banach isomorphism -/
 
-/-- **The normalized real-boundary disc solver.** For `0 < α < 1`, the augmented Cauchy–Riemann
-operator `u ↦ (∂u/∂(conj z), u 0, ∂ₛu(0))` is a Banach isomorphism from the elements of
-`C^{1,α}(D)` with boundary values on the rotating lines `e^{3iθ/2} ℝ` onto
-`C^{0,α}(D) × ℂ × ℂ`. -/
+/-- *The normalized real-boundary disc solver.* For $`0 < \alpha < 1`, the augmented Cauchy–Riemann
+operator $`u \mapsto (\partial u/\partial(\operatorname{conj}(z)), u(0), \partial_s u(0))` is a
+Banach isomorphism from the elements of $`C^{1,\alpha}(D)` with boundary values on the rotating
+lines $`e^{3i\theta/2} \mathbb{R}` onto $`C^{0,\alpha}(D) \times \mathbb{C} \times \mathbb{C}`. -/
 def rotatingLineAugmentedEquiv (hα0 : 0 < α) (hα1 : α < 1) :
     rotatingLineSubspace 3 α ≃L[ℝ] HolderSpace α (unitBallOpens ℂ) ℂ × ℂ × ℂ :=
   ContinuousLinearEquiv.ofBijective
@@ -258,7 +272,7 @@ def rotatingLineAugmentedEquiv (hα0 : 0 < α) (hα1 : α < 1) :
         exists_mem_rotatingLineSubspace_augmentedConjWirtingerDerivL_eq le_rfl hα0 hα1 y
       exact ⟨⟨u, hu⟩, rfl⟩)
 
-/-- The isomorphism `TauCeti.rotatingLineAugmentedEquiv` is the augmented operator. -/
+/-- The isomorphism {name}`TauCeti.rotatingLineAugmentedEquiv` is the augmented operator. -/
 @[simp]
 theorem rotatingLineAugmentedEquiv_apply (hα0 : 0 < α) (hα1 : α < 1)
     (u : rotatingLineSubspace 3 α) :
@@ -267,10 +281,11 @@ theorem rotatingLineAugmentedEquiv_apply (hα0 : 0 < α) (hα1 : α < 1)
 
 /-! ### The solutions with zero forcing -/
 
-/-- **The kernel of the normalized disc problem.** For `0 < α < 1` and `a b : ℂ`, the solution
-`u ∈ C^{1,α}(D)` with boundary values on the rotating lines `e^{3iθ/2} ℝ`, zero forcing
-`∂u/∂(conj z) = 0`, centre value `u 0 = a` and first jet `∂ₛu(0) = b` is the cubic
-`a + b z + conj b z² + conj a z³` on the open disc. -/
+/-- *The kernel of the normalized disc problem.* For $`0 < \alpha < 1` and $`a b : \mathbb{C}`, the
+solution $`u \in C^{1,\alpha}(D)` with boundary values on the rotating lines
+$`e^{3i\theta/2} \mathbb{R}`, zero forcing $`\partial u/\partial(\operatorname{conj}(z)) = 0`,
+centre value $`u(0) = a` and first jet $`\partial_s u(0) = b` is the cubic
+$`a + b(z) + \operatorname{conj}(b, z^2) + \operatorname{conj}(a, z^3)` on the open disc. -/
 @[simp]
 theorem extend_rotatingLineAugmentedEquiv_symm_zero (hα0 : 0 < α) (hα1 : α < 1) (a b : ℂ)
     {z : ℂ} (hz : z ∈ ball (0 : ℂ) 1) :
@@ -298,9 +313,10 @@ theorem extend_rotatingLineAugmentedEquiv_symm_zero (hα0 : 0 < α) (hα1 : α <
     hu.eqOn_cubic_of_eq_zpow_mul_conj (mem_rotatingLineSubspace_iff.1 V.property)
       (ball_subset_closedBall hz), hderiv, hcl0.eq_of_nhds, h0]
 
-/-- **The Schauder estimate for the normalized disc problem.** For `0 < α < 1` there is a constant
-`C` such that every element `u` of `C^{1,α}(D)` with boundary values on the rotating lines
-`e^{3iθ/2} ℝ` satisfies `‖u‖ ≤ C ‖(∂u/∂(conj z), u 0, ∂ₛu(0))‖`. -/
+/-- *The Schauder estimate for the normalized disc problem.* For $`0 < \alpha < 1` there is a
+constant $`C` such that every element $`u` of $`C^{1,\alpha}(D)` with boundary values on the
+rotating lines $`e^{3i\theta/2} \mathbb{R}` satisfies
+$`\|u\| \le C \|(\partial u/\partial(\operatorname{conj}(z)), u(0), \partial_s u(0))\|`. -/
 theorem exists_norm_le_mul_norm_augmentedConjWirtingerDerivL (hα0 : 0 < α) (hα1 : α < 1) :
     ∃ C, ∀ u ∈ rotatingLineSubspace 3 α, ‖u‖ ≤ C * ‖augmentedConjWirtingerDerivL α ℂ u‖ := by
   set e := rotatingLineAugmentedEquiv hα0 hα1

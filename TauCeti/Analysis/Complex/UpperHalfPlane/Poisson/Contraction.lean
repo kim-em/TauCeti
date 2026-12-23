@@ -9,12 +9,14 @@ public import Mathlib.Analysis.Convolution
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Poisson.Function
 import TauCeti.Analysis.Convolution.Young
 
+set_option doc.verso true
+
 /-!
 # Horizontal contraction of the half-plane Poisson integral
 
 At a positive height, the half-plane Poisson integral is convolution with the
 corresponding Poisson kernel on the real line. Its mass is one, so Young's inequality
-gives a contraction on `L^p` for `1 ≤ p ≤ ∞`.
+gives a contraction on $`L^p` for $`1 \le p \le \infty`.
 -/
 
 public section
@@ -41,7 +43,7 @@ theorem upperHalfPlanePoissonIntegralFun_add_mul_I_eq_convolution (h : ℝ → �
     rw [h0, ← neg_sub x t, neg_sq]
   rw [hk, flip_apply, lsmul_apply]
 
-/-- The Poisson integral is an `L^p) contraction on each line above the real axis. -/
+/-- The Poisson integral is an $`L^p` contraction on each line above the real axis. -/
 theorem eLpNorm_upperHalfPlanePoissonIntegralFun_add_mul_I_le {h : ℝ → ℂ}
     (hh : AEStronglyMeasurable h) {p : ℝ≥0∞} (hp : 1 ≤ p) {y : ℝ} (hy : 0 < y) :
     eLpNorm (fun x : ℝ ↦ upperHalfPlanePoissonIntegralFun h (x + y * I)) p volume ≤

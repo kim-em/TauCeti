@@ -15,34 +15,39 @@ import TauCeti.Analysis.Complex.JensenFormula
 import TauCeti.Analysis.Complex.UpperHalfPlane.Topology
 import TauCeti.MeasureTheory.Integral.Lebesgue.ReProdIm
 import TauCeti.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hardy spaces of the upper half-plane
 
-For `0 < p < ∞`, the **Hardy space** `H^p(ℂ₊)` consists of the holomorphic functions `F` on the
-upper half-plane `ℂ₊` with
-`‖F‖_p = sup_{y > 0} ‖F(· + iy)‖_{L^p(ℝ)} < ∞`
-(`TauCeti.upperHalfPlaneHardyNorm`, `TauCeti.MemUpperHalfPlaneHardy`); `H²(ℂ₊)` is the case
-`p = 2`.
+For $`0 < p < \infty`, the *Hardy space* $`H^p(\mathbb{C}_+)` consists of the holomorphic functions
+$`F` on the upper half-plane $`\mathbb{C}_+` with
+$`\|F\|_p = \sup_{y > 0} \|F(\cdot + iy)\|_{L^p(\mathbb{R})} < \infty`
+({forward}`TauCeti.upperHalfPlaneHardyNorm`, {forward}`TauCeti.MemUpperHalfPlaneHardy`);
+$`H^2(\mathbb{C}_+)` is the case $`p = 2`.
 
 ## Main results
 
-* `TauCeti.lintegral_rpow_eNorm_le_upperHalfPlaneHardyNorm_rpow`: on every horizontal line
-  `Im z = y > 0`, `∫ |F(x + iy)|^p dx ≤ ‖F‖_p^p`.
-* `TauCeti.MemUpperHalfPlaneHardy.rpow_norm_le`: the **point bound**
-  `|F(z)|^p ≤ 2 ‖F‖_p^p / (π Im z)` for `F ∈ H^p(ℂ₊)`, `0 < p < ∞` and `z ∈ ℂ₊`.
-* `TauCeti.not_memUpperHalfPlaneHardy_const`: a nonzero constant is in no `H^p(ℂ₊)`, `0 < p < ∞`.
+* {forward}`TauCeti.lintegral_rpow_eNorm_le_upperHalfPlaneHardyNorm_rpow`: on every horizontal line
+  $`\operatorname{Im} z = y > 0`, $`\int |F(x + iy)|^p \, dx \le \|F\|_p^p`.
+* {forward}`TauCeti.MemUpperHalfPlaneHardy.rpow_norm_le`: the *point bound*
+  $`|F(z)|^p \le 2 \|F\|_p^p / (\pi \operatorname{Im} z)` for $`F \in H^p(\mathbb{C}_+)`,
+  $`0 < p < \infty` and $`z \in \mathbb{C}_+`.
+* {forward}`TauCeti.not_memUpperHalfPlaneHardy_const`: a nonzero constant is in no
+  $`H^p(\mathbb{C}_+)`, $`0 < p < \infty`.
 
-The point bound: for `0 < r < Im z`, the sub-mean-value inequality for `|F|^p` on the disc
-`D(z, r)` (`AnalyticOnNhd.norm_rpow_le_setAverage_ball`, valid for every `0 < p` since
-`log |F|` is subharmonic) bounds `|F(z)|^p` by the mean of `|F|^p` over the disc. The disc lies in
-the strip `|Im w - Im z| < r`, on which Tonelli's theorem bounds the integral of `|F|^p` by
-`2r ‖F‖_p^p` (`TauCeti.setLIntegral_reProdIm_le`). So `|F(z)|^p ≤ 2 ‖F‖_p^p / (π r)`; let
-`r → Im z`.
+The point bound: for $`0 < r < \operatorname{Im} z`, the sub-mean-value inequality for $`|F|^p` on
+the disc $`D(z, r)` ({name}`AnalyticOnNhd.norm_rpow_le_setAverage_ball`, valid for every $`0 < p`
+since $`\log |F|` is subharmonic) bounds $`|F(z)|^p` by the mean of $`|F|^p` over the disc. The disc
+lies in the strip $`|\operatorname{Im} w - \operatorname{Im} z| < r`, on which Tonelli's theorem
+bounds the integral of $`|F|^p` by $`2r \|F\|_p^p` ({name}`TauCeti.setLIntegral_reProdIm_le`). So
+$`|F(z)|^p \le 2 \|F\|_p^p / (\pi r)`; let $`r \to \operatorname{Im} z`.
 
 ## References
 
-* L. Mauth, *On pointwise convergence of the non-linear Fourier transform*, arXiv:2210.12286,
+* L. Mauth, _On pointwise convergence of the non-linear Fourier transform_, arXiv:2210.12286,
   Lemma 2.
 -/
 
@@ -58,22 +63,22 @@ namespace TauCeti
 
 /-! ### The Hardy norm -/
 
-/-- The **Hardy norm** `‖F‖_p = sup_{y > 0} ‖F(· + iy)‖_{L^p(ℝ)}` of `F : ℂ → ℂ` on the upper
-half-plane, with values in `[0, ∞]`. -/
+/-- The *Hardy norm* $`\|F\|_p = \sup_{y > 0} \|F(\cdot + iy)\|_{L^p(\mathbb{R})}` of
+$`F : \mathbb{C} \to \mathbb{C}` on the upper half-plane, with values in $`[0, \infty]`. -/
 def upperHalfPlaneHardyNorm (p : ℝ≥0∞) (F : ℂ → ℂ) : ℝ≥0∞ :=
   ⨆ (y : ℝ) (_ : 0 < y), eLpNorm (fun x : ℝ ↦ F (x + y * I)) p
 
-/-- The defining formula of `TauCeti.upperHalfPlaneHardyNorm`. -/
+/-- The defining formula of {name}`TauCeti.upperHalfPlaneHardyNorm`. -/
 theorem upperHalfPlaneHardyNorm_def (p : ℝ≥0∞) (F : ℂ → ℂ) :
     upperHalfPlaneHardyNorm p F = ⨆ (y : ℝ) (_ : 0 < y), eLpNorm (fun x : ℝ ↦ F (x + y * I)) p :=
   (rfl)
 
-/-- The **Hardy space** `H^p(ℂ₊)`: `F` is holomorphic on the upper half-plane and its Hardy norm
-`sup_{y > 0} ‖F(· + iy)‖_{L^p(ℝ)}` is finite. -/
+/-- The *Hardy space* $`H^p(\mathbb{C}_+)`: {lean}`F` is holomorphic on the upper half-plane and its
+Hardy norm $`\sup_{y > 0} \|F(\cdot + iy)\|_{L^p(\mathbb{R})}` is finite. -/
 def MemUpperHalfPlaneHardy (p : ℝ≥0∞) (F : ℂ → ℂ) : Prop :=
   DifferentiableOn ℂ F upperHalfPlaneSet ∧ upperHalfPlaneHardyNorm p F < ∞
 
-/-- The defining formula of `TauCeti.MemUpperHalfPlaneHardy`. -/
+/-- The defining formula of {name}`TauCeti.MemUpperHalfPlaneHardy`. -/
 theorem memUpperHalfPlaneHardy_iff (p : ℝ≥0∞) (F : ℂ → ℂ) :
     MemUpperHalfPlaneHardy p F ↔
       DifferentiableOn ℂ F upperHalfPlaneSet ∧ upperHalfPlaneHardyNorm p F < ∞ :=
@@ -81,17 +86,18 @@ theorem memUpperHalfPlaneHardy_iff (p : ℝ≥0∞) (F : ℂ → ℂ) :
 
 variable {p : ℝ≥0∞} {F : ℂ → ℂ}
 
-/-- A function in `H^p(ℂ₊)` is holomorphic on the upper half-plane. -/
+/-- A function in $`H^p(\mathbb{C}_+)` is holomorphic on the upper half-plane. -/
 theorem MemUpperHalfPlaneHardy.differentiableOn (hF : MemUpperHalfPlaneHardy p F) :
     DifferentiableOn ℂ F upperHalfPlaneSet :=
   hF.1
 
-/-- A function in `H^p(ℂ₊)` has finite Hardy norm. -/
+/-- A function in $`H^p(\mathbb{C}_+)` has finite Hardy norm. -/
 theorem MemUpperHalfPlaneHardy.upperHalfPlaneHardyNorm_lt_top (hF : MemUpperHalfPlaneHardy p F) :
     upperHalfPlaneHardyNorm p F < ∞ :=
   hF.2
 
-/-- The `L^p` norm of `F` on each horizontal line in `ℂ₊` is at most the Hardy norm. -/
+/-- The $`L^p` norm of {lean}`F` on each horizontal line in $`\mathbb{C}_+` is at most the Hardy
+norm. -/
 theorem eLpNorm_le_upperHalfPlaneHardyNorm (p : ℝ≥0∞) {y : ℝ} (hy : 0 < y) :
     eLpNorm (fun x : ℝ ↦ F (x + y * I)) p ≤ upperHalfPlaneHardyNorm p F :=
   le_iSup₂ (f := fun (y : ℝ) (_ : 0 < y) ↦ eLpNorm (fun x : ℝ ↦ F (x + y * I)) p) y hy
@@ -108,19 +114,20 @@ theorem MemUpperHalfPlaneHardy.memLp_slice (hF : MemUpperHalfPlaneHardy p F) (hp
   (memLp_iff_eLpNorm_of_ne_zero hp).mpr ((eLpNorm_le_upperHalfPlaneHardyNorm p hy).trans_lt
     hF.upperHalfPlaneHardyNorm_lt_top)
 
-/-- The Hardy norm is at most `C` iff the `L^p` norm of `F` on every horizontal line in `ℂ₊` is. -/
+/-- The Hardy norm is at most {lean}`C` iff the $`L^p` norm of {lean}`F` on every horizontal line in
+$`\mathbb{C}_+` is. -/
 theorem upperHalfPlaneHardyNorm_le_iff {C : ℝ≥0∞} :
     upperHalfPlaneHardyNorm p F ≤ C ↔ ∀ y : ℝ, 0 < y → eLpNorm (fun x : ℝ ↦ F (x + y * I)) p ≤ C :=
   iSup₂_le_iff
 
-/-- A function holomorphic on `ℂ₊` whose `L^p` norms on the horizontal lines in `ℂ₊` are bounded
-by a finite `C` is in `H^p(ℂ₊)`. -/
+/-- A function holomorphic on $`\mathbb{C}_+` whose $`L^p` norms on the horizontal lines in
+$`\mathbb{C}_+` are bounded by a finite {lean}`C` is in $`H^p(\mathbb{C}_+)`. -/
 theorem MemUpperHalfPlaneHardy.of_eLpNorm_le (hF : DifferentiableOn ℂ F upperHalfPlaneSet)
     {C : ℝ≥0∞} (hC : C < ∞) (h : ∀ y : ℝ, 0 < y → eLpNorm (fun x : ℝ ↦ F (x + y * I)) p ≤ C) :
     MemUpperHalfPlaneHardy p F :=
   ⟨hF, (upperHalfPlaneHardyNorm_le_iff.2 h).trans_lt hC⟩
 
-/-- The Hardy norm depends only on the values of `F` on the upper half-plane. -/
+/-- The Hardy norm depends only on the values of {lean}`F` on the upper half-plane. -/
 theorem upperHalfPlaneHardyNorm_congr {G : ℂ → ℂ} (h : EqOn F G upperHalfPlaneSet) :
     upperHalfPlaneHardyNorm p F = upperHalfPlaneHardyNorm p G := by
   simp only [upperHalfPlaneHardyNorm_def]
@@ -128,13 +135,14 @@ theorem upperHalfPlaneHardyNorm_congr {G : ℂ → ℂ} (h : EqOn F G upperHalfP
     congrArg (fun g : ℝ → ℂ ↦ eLpNorm g p) (funext fun x ↦ h ?_)
   simpa using hy
 
-/-- Membership in `H^p(ℂ₊)` depends only on the values of `F` on the upper half-plane. -/
+/-- Membership in $`H^p(\mathbb{C}_+)` depends only on the values of {lean}`F` on the upper
+half-plane. -/
 theorem MemUpperHalfPlaneHardy.congr {G : ℂ → ℂ} (hF : MemUpperHalfPlaneHardy p F)
     (h : EqOn F G upperHalfPlaneSet) : MemUpperHalfPlaneHardy p G :=
   ⟨hF.differentiableOn.congr fun _ hz ↦ (h hz).symm,
     upperHalfPlaneHardyNorm_congr h ▸ hF.upperHalfPlaneHardyNorm_lt_top⟩
 
-/-- Functions agreeing on the upper half-plane are in `H^p(ℂ₊)` together. -/
+/-- Functions agreeing on the upper half-plane are in $`H^p(\mathbb{C}_+)` together. -/
 theorem memUpperHalfPlaneHardy_congr {G : ℂ → ℂ} (h : EqOn F G upperHalfPlaneSet) :
     MemUpperHalfPlaneHardy p F ↔ MemUpperHalfPlaneHardy p G :=
   ⟨fun hF ↦ hF.congr h, fun hG ↦ hG.congr h.symm⟩
@@ -144,11 +152,12 @@ theorem memUpperHalfPlaneHardy_congr {G : ℂ → ℂ} (h : EqOn F G upperHalfPl
 theorem upperHalfPlaneHardyNorm_zero (p : ℝ≥0∞) : upperHalfPlaneHardyNorm p 0 = 0 :=
   le_antisymm (upperHalfPlaneHardyNorm_le_iff.2 fun _ _ ↦ by simp) bot_le
 
-/-- The zero function is in `H^p(ℂ₊)`. -/
+/-- The zero function is in $`H^p(\mathbb{C}_+)`. -/
 theorem memUpperHalfPlaneHardy_zero (p : ℝ≥0∞) : MemUpperHalfPlaneHardy p 0 :=
   ⟨differentiableOn_const 0, by simp⟩
 
-/-- On every horizontal line `Im z = y > 0`, `∫ |F(x + iy)|^p dx ≤ ‖F‖_p^p`. -/
+/-- On every horizontal line $`\operatorname{Im} z = y > 0`,
+$`\int |F(x + iy)|^p \, dx \le \|F\|_p^p`. -/
 theorem lintegral_rpow_eNorm_le_upperHalfPlaneHardyNorm_rpow {p : ℝ} (hp : 0 < p) {y : ℝ}
     (hy : 0 < y) :
     ∫⁻ x : ℝ, ‖F (x + y * I)‖ₑ ^ p ≤ upperHalfPlaneHardyNorm (ENNReal.ofReal p) F ^ p := by
@@ -164,7 +173,9 @@ theorem lintegral_rpow_eNorm_le_upperHalfPlaneHardyNorm_rpow {p : ℝ} (hp : 0 <
 
 /-! ### The point bound -/
 
-/-- The point bound at a radius: for `0 < r < Im z`, `|F(z)|^p ≤ 2 ‖F‖_p^p / (π r)`. -/
+/-- The point bound at a radius: for $`0 < r < \operatorname{Im} z`,
+$`|F(z)|^p \le 2 \|F\|_p^p / (\pi r)`.
+-/
 private theorem rpow_norm_le_of_lt {p : ℝ} (hp : 0 < p)
     (hF : MemUpperHalfPlaneHardy (ENNReal.ofReal p) F) {z : ℂ} {r : ℝ} (hr : 0 < r)
     (hrz : r < z.im) :
@@ -209,8 +220,8 @@ private theorem rpow_norm_le_of_lt {p : ℝ} (hp : 0 < p)
     _ ≤ (π * r ^ 2)⁻¹ * (2 * r * H.toReal ^ p) := by gcongr
     _ = 2 * H.toReal ^ p / (π * r) := by field_simp
 
-/-- **The point bound in `H^p(ℂ₊)`.** For `0 < p < ∞`, `F ∈ H^p(ℂ₊)` and `z ∈ ℂ₊`,
-`|F(z)|^p ≤ 2 ‖F‖_p^p / (π Im z)`. -/
+/-- *The point bound in $`H^p(\mathbb{C}_+)`.* For $`0 < p < \infty`, $`F \in H^p(\mathbb{C}_+)` and
+$`z \in \mathbb{C}_+`, $`|F(z)|^p \le 2 \|F\|_p^p / (\pi \operatorname{Im} z)`. -/
 theorem MemUpperHalfPlaneHardy.rpow_norm_le {p : ℝ} (hp : 0 < p)
     (hF : MemUpperHalfPlaneHardy (ENNReal.ofReal p) F) {z : ℂ} (hz : 0 < z.im) :
     ‖F z‖ ^ p ≤
@@ -225,8 +236,8 @@ theorem MemUpperHalfPlaneHardy.rpow_norm_le {p : ℝ} (hp : 0 < p)
 
 /-! ### Checks -/
 
-/-- **A nonzero constant is not in `H^p(ℂ₊)`** for `0 < p < ∞`: its `L^p` norm on every horizontal
-line is infinite. -/
+/-- *A nonzero constant is not in $`H^p(\mathbb{C}_+)`* for $`0 < p < \infty`: its $`L^p` norm on
+every horizontal line is infinite. -/
 theorem not_memUpperHalfPlaneHardy_const {p : ℝ≥0∞} (hp0 : p ≠ 0) (hp : p ≠ ∞) {c : ℂ}
     (hc : c ≠ 0) : ¬ MemUpperHalfPlaneHardy p (fun _ ↦ c) := by
   rintro ⟨-, hlt⟩

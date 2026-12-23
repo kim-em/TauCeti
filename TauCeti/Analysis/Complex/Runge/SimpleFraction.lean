@@ -12,37 +12,43 @@ import Mathlib.Analysis.Complex.AbsMax
 import TauCeti.Analysis.Calculus.Deriv.Polynomial
 import TauCeti.Analysis.Complex.Runge.Rational.SimpleFraction
 import TauCeti.Topology.ConnectedComponents
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Runge approximation of simple fractions
 
-If a compact set `K` is filled in a subset `Ω` of the complex plane (without requiring `Ω` to be
-open), every simple fraction with pole outside `K` is uniformly approximable on `K` by functions
-holomorphic on `Ω`. Neither `K` nor `Ω` needs to be connected. Conversely, if `Ω` is open and every
-simple fraction `(z - a)⁻¹` with `a ∈ Ω \ K` is uniformly approximable on `K` by functions
-holomorphic on `Ω` (without requiring `K` to be compact or closed), then `K` is filled in `Ω`.
+If a compact set $`K` is filled in a subset $`\Omega` of the complex plane (without requiring
+$`\Omega` to be open), every simple fraction with pole outside $`K` is uniformly approximable on
+$`K` by functions holomorphic on $`\Omega`. Neither $`K` nor $`\Omega` needs to be connected.
+Conversely, if $`\Omega` is open and every simple fraction $`(z - a)^{-1}` with
+$`a \in \Omega \setminus K` is uniformly approximable on $`K` by functions holomorphic on $`\Omega`
+(without requiring $`K` to be compact or closed), then $`K` is filled in $`\Omega`.
 
-The forward proof delegates to `IsCompact.exists_rational_norm_inv_sub_lt` with poles in `Ωᶜ`,
-converting filledness into the pole-set condition via
-`TauCeti.IsFilledIn.compl_inter_connectedComponentIn_nonempty`.
+The forward proof delegates to {name}`IsCompact.exists_rational_norm_inv_sub_lt` with poles in
+$`\Omega^c`, converting filledness into the pole-set condition via
+{name}`TauCeti.IsFilledIn.compl_inter_connectedComponentIn_nonempty`.
 
-Conversely, if a component `C` of `Ω \ K` is relatively compact in `Ω`, its frontier lies in `K`.
-For `a ∈ C`, an approximation `g` of `(z - a)⁻¹` on `K` makes `(z - a) g(z) - 1` small on `K`,
-hence on `C` by the maximum modulus principle, which fails at `z = a`.
+Conversely, if a component $`C` of $`\Omega \setminus K` is relatively compact in $`\Omega`, its
+frontier lies in $`K`. For $`a \in C`, an approximation $`g` of $`(z - a)^{-1}` on $`K` makes
+$`(z - a) g(z) - 1` small on $`K`, hence on $`C` by the maximum modulus principle, which fails at
+$`z = a`.
 
 ## Main results
 
-* `TauCeti.IsFilledIn.exists_differentiableOn_norm_inv_sub_lt`: uniform approximation of `(z - a)⁻¹`
-  on a compact set `K` filled in an arbitrary `Ω ⊆ ℂ`.
-* `TauCeti.isFilledIn_of_forall_exists_differentiableOn_norm_inv_sub_lt`: conversely, if the
-  simple fractions with poles in `Ω \ K` are so approximable, then `K` is filled in `Ω`.
-* `TauCeti.isFilledIn_iff_forall_exists_differentiableOn_norm_inv_sub_lt`: the resulting
-  characterisation of compact sets filled in `Ω`.
+* {forward}`TauCeti.IsFilledIn.exists_differentiableOn_norm_inv_sub_lt`: uniform approximation of
+  $`(z - a)^{-1}` on a compact set $`K` filled in an arbitrary $`\Omega \subseteq \mathbb{C}`.
+* {forward}`TauCeti.isFilledIn_of_forall_exists_differentiableOn_norm_inv_sub_lt`: conversely, if
+  the simple fractions with poles in $`\Omega \setminus K` are so approximable, then $`K` is filled
+  in $`\Omega`.
+* {forward}`TauCeti.isFilledIn_iff_forall_exists_differentiableOn_norm_inv_sub_lt`: the resulting
+  characterisation of compact sets filled in $`\Omega`.
 
 ## References
 
-* A. Rainer, *Advanced Complex Analysis*, Theorem 11.1.
-* W. Rudin, *Real and Complex Analysis*, 3rd ed., Theorem 13.9.
+* A. Rainer, _Advanced Complex Analysis_, Theorem 11.1.
+* W. Rudin, _Real and Complex Analysis_, 3rd ed., Theorem 13.9.
 -/
 
 public section
@@ -54,9 +60,10 @@ namespace TauCeti
 
 variable {K Ω : Set ℂ}
 
-/-- **Runge approximation for a simple fraction.** On a compact set `K` filled in `Ω ⊆ ℂ`
-(without requiring `Ω` to be open), a simple fraction whose pole avoids `K` is uniformly
-approximable on `K` by functions holomorphic on all of `Ω`. -/
+/-- *Runge approximation for a simple fraction.* On a compact set {lean}`K` filled in
+$`\Omega \subseteq \mathbb{C}` (without requiring {lean}`Ω` to be open), a simple fraction whose
+pole avoids {lean}`K` is uniformly approximable on {lean}`K` by functions holomorphic on all of
+{lean}`Ω`. -/
 theorem IsFilledIn.exists_differentiableOn_norm_inv_sub_lt (hfill : IsFilledIn K Ω)
     (hK : IsCompact K) (hKΩ : K ⊆ Ω) {a : ℂ} (ha : a ∉ K) {ε : ℝ} (hε : 0 < ε) :
     ∃ g : ℂ → ℂ, DifferentiableOn ℂ g Ω ∧ ∀ z ∈ K, ‖(z - a)⁻¹ - g z‖ < ε := by
@@ -65,9 +72,10 @@ theorem IsFilledIn.exists_differentiableOn_norm_inv_sub_lt (hfill : IsFilledIn K
   refine ⟨fun z => p.eval z / q.eval z, ?_, hlt⟩
   exact Polynomial.differentiableOn_eval_div_eval fun z hz h0 => (hqΩ z h0).1 hz
 
-/-- **The converse of Runge's theorem for simple fractions.** Let `K ⊆ ℂ` be any set and `Ω ⊆ ℂ`
-open. If for every `a ∈ Ω \ K` the simple fraction `z ↦ (z - a)⁻¹` is a uniform limit on `K` of
-functions holomorphic on `Ω`, then `K` is filled in `Ω`. -/
+/-- *The converse of Runge's theorem for simple fractions.* Let $`K \subseteq \mathbb{C}` be any set
+and $`\Omega \subseteq \mathbb{C}` open. If for every $`a \in \Omega \setminus K` the simple
+fraction $`z \mapsto (z - a)^{-1}` is a uniform limit on {lean}`K` of functions holomorphic on
+{lean}`Ω`, then {lean}`K` is filled in {lean}`Ω`. -/
 theorem isFilledIn_of_forall_exists_differentiableOn_norm_inv_sub_lt (hΩ : IsOpen Ω)
     (h : ∀ a ∈ Ω \ K, ∀ ε > 0, ∃ g : ℂ → ℂ, DifferentiableOn ℂ g Ω ∧
       ∀ z ∈ K, ‖(z - a)⁻¹ - g z‖ < ε) :
@@ -118,9 +126,10 @@ theorem isFilledIn_of_forall_exists_differentiableOn_norm_inv_sub_lt (hΩ : IsOp
   have hR'1 : R' / (R' + 1) < 1 := (div_lt_one (by positivity)).2 (lt_add_one R')
   linarith
 
-/-- **Runge's theorem for simple fractions, characterisation.** A compact subset `K` of an open set
-`Ω ⊆ ℂ` is filled in `Ω` if and only if, for every `a ∈ Ω \ K`, the simple fraction
-`z ↦ (z - a)⁻¹` is a uniform limit on `K` of functions holomorphic on `Ω`. -/
+/-- *Runge's theorem for simple fractions, characterisation.* A compact subset {lean}`K` of an open
+set $`\Omega \subseteq \mathbb{C}` is filled in {lean}`Ω` if and only if, for every
+$`a \in \Omega \setminus K`, the simple fraction $`z \mapsto (z - a)^{-1}` is a uniform limit on
+{lean}`K` of functions holomorphic on {lean}`Ω`. -/
 theorem isFilledIn_iff_forall_exists_differentiableOn_norm_inv_sub_lt (hΩ : IsOpen Ω)
     (hK : IsCompact K) (hKΩ : K ⊆ Ω) :
     IsFilledIn K Ω ↔ ∀ a ∈ Ω \ K, ∀ ε > 0, ∃ g : ℂ → ℂ, DifferentiableOn ℂ g Ω ∧

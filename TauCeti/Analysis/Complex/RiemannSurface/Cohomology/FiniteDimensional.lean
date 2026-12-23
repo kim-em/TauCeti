@@ -10,47 +10,53 @@ public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.LineBundle.Leray
 import TauCeti.Analysis.Complex.RiemannSurface.Cohomology.Bergman.Finiteness
 import TauCeti.Geometry.Manifold.CoordinateBall
 import TauCeti.Geometry.Manifold.VectorBundle.MaximalAtlas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Finite dimensionality of `H¹(X, 𝒪(L))` on a compact Riemann surface
+# Finite dimensionality of $`H^1(X, \mathcal{O}(L))` on a compact Riemann surface
 
-Let `L` be a holomorphic line bundle, with any normed rank-one model `F`, on a compact Hausdorff
-Riemann surface `X`. The first Čech cohomology `H¹(X, 𝒪(L))` of its sheaf of holomorphic sections
-is a finite-dimensional complex vector space (Forster, Theorem 14.9 and §29). For the trivial line
-bundle this is the finite dimensionality of `H¹(X, 𝒪)` for the holomorphic structure sheaf.
+Let $`L` be a holomorphic line bundle, with any normed rank-one model $`F`, on a compact Hausdorff
+Riemann surface $`X`. The first Čech cohomology $`H^1(X, \mathcal{O}(L))` of its sheaf of
+holomorphic sections is a finite-dimensional complex vector space (Forster, Theorem 14.9 and §29).
+For the trivial line bundle this is the finite dimensionality of $`H^1(X, \mathcal{O})` for the
+holomorphic structure sheaf.
 
-The proof combines two inputs, with Čech cochains read in holomorphic frames of `L`.
+The proof combines two inputs, with Čech cochains read in holomorphic frames of $`L`.
 
 * On a coordinate disc contained in the base set of a holomorphic trivialization, the sheaf
-  `𝒪(L)` is isomorphic to `𝒪` (`Bundle.Trivialization.holomorphicSectionSheafIso`), so such discs
-  are acyclic for `𝒪(L)` (`TauCeti.Geometry.Manifold.Complex.StructureSheaf.LineBundle.Leray`).
+  $`\mathcal{O}(L)` is isomorphic to $`\mathcal{O}`
+  ({name}`Bundle.Trivialization.holomorphicSectionSheafIso`), so such discs are acyclic for
+  $`\mathcal{O}(L)` ({module}`TauCeti.Geometry.Manifold.Complex.StructureSheaf.LineBundle.Leray`).
   They form a neighbourhood basis, so on a compact surface the degree-one Leray theorem computes
-  `H¹(X, 𝒪(L))` on every finite cover by opens with vanishing `H¹`.
-* The Bergman-space argument of `TauCeti.RiemannSurface.ChartBergman`, with the overlap scalars
-  `g i j` the actual transition functions between the frames: for three nested families
-  `W'' ≤ W' ≤ W` of frame discs with relatively compact closures, finitely many square-integrable
-  cocycles on `W'` span every holomorphic Čech `1`-cocycle on `W''` up to holomorphic coboundaries
-  (`ChartBergman.exists_finset_forall_cocycle_eq_add_smul_sub`). Read through the native sections
-  of `𝒪(L)` and the classical description of degree one Čech cohomology of a cover
-  (`TauCeti.Topology.CechOne`), this says that the Čech `H¹` of the cover `W''` is finitely
-  generated (`ChartBergman.finite_homology_one_cechComplex_holomorphicSectionSheaf`, in
-  `TauCeti.Analysis.Complex.RiemannSurface.Cohomology.Bergman.Finiteness`).
+  $`H^1(X, \mathcal{O}(L))` on every finite cover by opens with vanishing $`H^1`.
+* The Bergman-space argument of the ChartBergman namespace, with the overlap scalars $`g(i, j)` the
+  actual transition functions between the frames: for three nested families $`W'' \le W' \le W` of
+  frame discs with relatively compact closures, finitely many square-integrable cocycles on $`W'`
+  span every holomorphic Čech $`1`-cocycle on $`W''` up to holomorphic coboundaries
+  ({name (full := TauCeti.RiemannSurface.ChartBergman.exists_finset_forall_cocycle_eq_add_smul_sub)}`ChartBergman.exists_finset_forall_cocycle_eq_add_smul_sub`).
+  Read through the native sections of $`\mathcal{O}(L)` and the classical description of degree one
+  Čech cohomology of a cover (the CechOne file of the topology library), this says that the Čech
+  $`H^1` of the cover $`W''` is finitely generated
+  ({name (full := TauCeti.RiemannSurface.ChartBergman.finite_homology_one_cechComplex_holomorphicSectionSheaf)}`ChartBergman.finite_homology_one_cechComplex_holomorphicSectionSheaf`,
+  in {module}`TauCeti.Analysis.Complex.RiemannSurface.Cohomology.Bergman.Finiteness`).
 
-A finite cover by coordinate balls `(e i).preimageBall (c i) (r i)` whose concentric balls of
-radius `8 r i` are still coordinate balls inside the base set of a trivialization
-(`TauCeti.exists_finite_preimageBall_cover_baseSet`) gives such nested families, with radii
-`r i < 2 r i < 4 r i < 8 r i`.
+A finite cover by coordinate balls $`\operatorname{preimageBall}(e(i), c(i), r(i))` whose concentric
+balls of radius $`8 r(i)` are still coordinate balls inside the base set of a trivialization
+({name}`TauCeti.exists_finite_preimageBall_cover_baseSet`) gives such nested families, with radii
+$`r(i) < 2 r(i) < 4 r(i) < 8 r(i)`.
 
 ## Main results
 
-* `TauCeti.RiemannSurface.finiteDimensional_holomorphicSectionCechCohomology_one`:
-  `H¹(X, 𝒪(L))` is finite-dimensional on every compact Hausdorff Riemann surface.
-* `TauCeti.RiemannSurface.finiteDimensional_cechCohomology_one_holomorphicStructureSheafModules`:
-  `H¹(X, 𝒪)` is finite-dimensional on every compact Hausdorff Riemann surface.
+* {forward}`TauCeti.RiemannSurface.finiteDimensional_holomorphicSectionCechCohomology_one`:
+  $`H^1(X, \mathcal{O}(L))` is finite-dimensional on every compact Hausdorff Riemann surface.
+* {forward}`TauCeti.RiemannSurface.finiteDimensional_cechCohomology_one_holomorphicStructureSheafModules`:
+  $`H^1(X, \mathcal{O})` is finite-dimensional on every compact Hausdorff Riemann surface.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, GTM 81, §§12–14 (Theorem 14.9) and §29.
+* O. Forster, _Lectures on Riemann Surfaces_, GTM 81, §§12–14 (Theorem 14.9) and §29.
 -/
 
 public noncomputable section
@@ -66,9 +72,9 @@ variable {X : Type} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(�
 
 namespace TauCeti.RiemannSurface
 
-/-- **Finiteness of `H¹(X, 𝒪(L))`** (Forster 14.9, §29). On a compact Hausdorff Riemann surface,
-the first Čech cohomology of the sheaf of holomorphic sections of a holomorphic line bundle, with
-any normed rank-one model, is a finite-dimensional complex vector space. -/
+/-- *Finiteness of $`H^1(X, \mathcal{O}(L))`* (Forster 14.9, §29). On a compact Hausdorff Riemann
+surface, the first Čech cohomology of the sheaf of holomorphic sections of a holomorphic line
+bundle, with any normed rank-one model, is a finite-dimensional complex vector space. -/
 theorem finiteDimensional_holomorphicSectionCechCohomology_one [CompactSpace X] [T2Space X]
     (hF : Module.finrank ℂ F = 1) :
     FiniteDimensional ℂ (holomorphicSectionCechCohomology 𝓘(ℂ) F V 1) := by
@@ -120,7 +126,7 @@ theorem finiteDimensional_holomorphicSectionCechCohomology_one [CompactSpace X] 
   exact (τ i).subsingleton_H'_one_holomorphicSectionSheaf_chart_eball q (hτa i) (he i) hT
     (by simpa only [one_mul] using hτ i 1 (by norm_num))
 
-/-- **Finiteness of `H¹(X, 𝒪(L))` for line bundles with model fibre `ℂ`.** -/
+/-- *Finiteness of $`H^1(X, \mathcal{O}(L))` for line bundles with model fibre $`\mathbb{C}`.* -/
 instance finiteDimensional_holomorphicSectionCechCohomology_one_complex
     {L : X → Type} [TopologicalSpace (TotalSpace ℂ L)] [∀ x, AddCommGroup (L x)]
     [∀ x, Module ℂ (L x)] [∀ x, TopologicalSpace (L x)] [FiberBundle ℂ L] [VectorBundle ℂ ℂ L]
@@ -128,9 +134,9 @@ instance finiteDimensional_holomorphicSectionCechCohomology_one_complex
     FiniteDimensional ℂ (holomorphicSectionCechCohomology 𝓘(ℂ) ℂ L 1) :=
   finiteDimensional_holomorphicSectionCechCohomology_one (Module.finrank_self ℂ)
 
-/-- **Finiteness of `H¹(X, 𝒪)`** (Forster 14.9). On a compact Hausdorff Riemann surface the first
-Čech cohomology of the holomorphic structure sheaf is a finite-dimensional complex vector space:
-it is the cohomology of the trivial line bundle. -/
+/-- *Finiteness of $`H^1(X, \mathcal{O})`* (Forster 14.9). On a compact Hausdorff Riemann surface
+the first Čech cohomology of the holomorphic structure sheaf is a finite-dimensional complex vector
+space: it is the cohomology of the trivial line bundle. -/
 instance finiteDimensional_cechCohomology_one_holomorphicStructureSheafModules [CompactSpace X]
     [T2Space X] :
     FiniteDimensional ℂ ((Topology.cechCohomology (TopCat.of X) (ModuleCat.{0} ℂ) 1).obj

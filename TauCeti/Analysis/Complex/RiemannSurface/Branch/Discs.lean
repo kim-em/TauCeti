@@ -10,29 +10,33 @@ public import TauCeti.Analysis.Complex.RiemannSurface.Degree
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.Logic.Equiv.PartialEquiv
 
+set_option doc.verso true
+
 /-!
 # Discs above a branch value
 
-For a holomorphic map from a compact Riemann surface which is constant near no point, a
-sufficiently small coordinate disc in the target has its entire preimage in disjoint power
-coordinates around the points of the central fibre. The preimages of both the open and the
-closed target disc are exactly the unions of the corresponding source discs. The source radii
-satisfy `rₓ ^ mₓ = δ`, where `mₓ` is the local multiplicity and `δ` the common target radius.
-The closed discs lie inside the coordinate domains, so they are compact embedded discs.
+For a holomorphic map from a compact Riemann surface which is constant near no point, a sufficiently
+small coordinate disc in the target has its entire preimage in disjoint power coordinates around the
+points of the central fibre. The preimages of both the open and the closed target disc are exactly
+the unions of the corresponding source discs. The source radii satisfy $`r_x^{m_x} = \delta`, where
+$`m_x` is the local multiplicity and $`\delta` the common target radius. The closed discs lie inside
+the coordinate domains, so they are compact embedded discs.
 
 These neighbourhoods permit excision of discs around branch values while retaining the full
 preimage, as needed for the topological branched-cover Euler-characteristic formula. Source
 coordinates can be chosen inside independently prescribed neighbourhoods, and the target
 coordinate is arbitrary. Neither connectedness of the target nor surjectivity is required.
 
-The construction combines `exists_chart_eq_pow_localMultiplicity` with compactness of the
-complement of the finitely many source charts. This is also the separation argument used in
-`RiemannSurface.FiberMultiset` to assemble local fibre multisets.
+The construction combines
+{name (full := TauCeti.RiemannSurface.exists_chart_eq_pow_localMultiplicity)}`exists_chart_eq_pow_localMultiplicity`
+with compactness of the complement of the finitely many source charts. This is also the separation
+argument used in the fibre multiset construction for Riemann surfaces to assemble local fibre
+multisets.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, §§4 and 17.
-* Rick Miranda, *Algebraic Curves and Riemann Surfaces*, Chapter II, §4.
+* Otto Forster, _Lectures on Riemann Surfaces_, §§4 and 17.
+* Rick Miranda, _Algebraic Curves and Riemann Surfaces_, Chapter II, §4.
 -/
 
 public noncomputable section
@@ -47,12 +51,12 @@ variable {X Y : Type*} [TopologicalSpace X] [ChartedSpace ℂ X]
   [IsManifold 𝓘(ℂ) 1 X] [IsManifold 𝓘(ℂ) 1 Y]
   [CompactSpace X] [T2Space X] [T2Space Y] {f : X → Y}
 
-/-- **Disjoint power coordinates over a whole disc.** In any target chart at `y`, a sufficiently
-small disc and its closure lift to disjoint coordinate discs around the points of `f ⁻¹' {y}`.
-The map on each disc is the power of exponent `localMultiplicity f x`; the radii satisfy
-`rₓ ^ localMultiplicity f x = δ`. The closed discs are contained in the chart domains, and
-both preimage equalities account for every point upstairs. Each source chart can be chosen
-inside its prescribed neighbourhood `W x`. -/
+/-- *Disjoint power coordinates over a whole disc.* In any target chart at {lean}`y`, a sufficiently
+small disc and its closure lift to disjoint coordinate discs around the points of {lean}`f ⁻¹' {y}`.
+The map on each disc is the power of exponent $`\operatorname{localMultiplicity}(f, x)`; the radii
+satisfy $`r_x^{\operatorname{localMultiplicity}(f, x)} = \delta`. The closed discs are contained in
+the chart domains, and both preimage equalities account for every point upstairs. Each source chart
+can be chosen inside its prescribed neighbourhood $`W(x)`. -/
 theorem exists_disjoint_power_charts
     (hf : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) f) (hne : ∀ x, ¬ EventuallyConst f (𝓝 x))
     {y : Y} {e' : OpenPartialHomeomorph Y ℂ}

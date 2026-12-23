@@ -10,6 +10,8 @@ public import Mathlib.NumberTheory.ModularForms.QExpansion
 public import Mathlib.RingTheory.PowerSeries.Order
 public import Mathlib.Analysis.Analytic.Order
 
+set_option doc.verso true
+
 /-!
 # Analytic order and q-expansion order
 
@@ -18,11 +20,11 @@ order of its cusp function at zero, whenever that cusp function is analytic ther
 comparison applies both to periodic functions and to twisted functions used to construct
 Laurent expansions at cusps, including the zero germ with infinite order.
 
-Mathlib's `UpperHalfPlane.analyticOrderAt_eq_qExpansion_order` is the special case of a periodic,
-holomorphic function bounded at infinity, where analyticity of the cusp function is automatic.
-For such a function, Mathlib's `UpperHalfPlane.orderAtInfty_eq_qExpansion_order` relates the
-order at `i ∞` to the order of the `q`-expansion; this file reads off the latter as a natural
-number from the former.
+Mathlib's {name}`UpperHalfPlane.analyticOrderAt_eq_qExpansion_order` is the special case of a
+periodic, holomorphic function bounded at infinity, where analyticity of the cusp function is
+automatic. For such a function, Mathlib's {name}`UpperHalfPlane.orderAtInfty_eq_qExpansion_order`
+relates the order at $`i \infty` to the order of the $`q`-expansion; this file reads off the latter
+as a natural number from the former.
 
 ## References
 
@@ -40,7 +42,8 @@ namespace TauCeti
 
 variable {h : ℝ}
 
-/-- The order of the `q`-expansion equals the analytic order of the `cuspFunction` at `0`. -/
+/-- The order of the $`q`-expansion equals the analytic order of the {name}`cuspFunction` at $`0`.
+-/
 lemma qExpansion_order_eq_analyticOrderAt_cuspFunction {f : ℍ → ℂ}
     (hf : AnalyticAt ℂ (cuspFunction h f) 0) :
     (qExpansion h f).order = analyticOrderAt (cuspFunction h f) 0 := by
@@ -48,8 +51,8 @@ lemma qExpansion_order_eq_analyticOrderAt_cuspFunction {f : ℍ → ℂ}
   rw [natCast_le_analyticOrderAt_iff_iteratedDeriv_eq_zero hf, PowerSeries.nat_le_order_iff]
   simp [qExpansion_coeff, Nat.factorial_ne_zero]
 
-/-- If an `h`-periodic holomorphic function bounded at `i ∞` has order `n / h` at `i ∞`, then
-its `q`-expansion at period `h` vanishes to order exactly `n`. -/
+/-- If an {lean}`h`-periodic holomorphic function bounded at $`i \infty` has order $`n / h` at
+$`i \infty`, then its $`q`-expansion at period {lean}`h` vanishes to order exactly {lean}`n`. -/
 lemma qExpansion_order_eq_of_orderAtInfty_eq {f : ℍ → ℂ} {n : ℕ} (hh : 0 < h)
     (hfper : Function.Periodic (f ∘ ofComplex) h) (hfhol : MDiff f)
     (hfbdd : IsBoundedAtImInfty f) (hf : orderAtInfty f = ((n / h : ℝ) : EReal)) :

@@ -9,34 +9,42 @@ public import TauCeti.Analysis.Complex.UnitDisc.Basic
 public import Mathlib.Topology.ContinuousMap.Basic
 import Mathlib.Analysis.Normed.Module.RCLike.Real
 import TauCeti.Topology.Compactness.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Round subdiscs of the open unit disc
 
-A round disc `B(c, r)` with `‖c‖ + r ≤ 1` lies in `𝔻`, and the affine map `z ↦ c + r z` parametrizes
-it by `𝔻` (`TauCeti.Complex.UnitDisc.subdisc`), with inverse `w ↦ (w - c) / r`
-(`TauCeti.Complex.UnitDisc.coe_subdisc_sub_div`); read in `ℂ` it is the restriction of the affine
-homeomorphism `affineHomeomorph` of `ℂ` (`TauCeti.Complex.UnitDisc.coe_comp_subdisc`), hence an open
-embedding (`TauCeti.Complex.UnitDisc.isOpenEmbedding_coe_comp_subdisc`), and so an open embedding of
-`𝔻` into itself (`TauCeti.Complex.UnitDisc.isOpenEmbedding_subdisc`). These maps compose like affine
-maps (`TauCeti.Complex.UnitDisc.subdisc_comp_subdisc`). If a compact subset `K` of `𝔻` meets no
-point of the circle `‖z - c‖ = r`, then the points of `𝔻` that `subdisc c r` sends into `K` form a
-compact set (`TauCeti.Complex.UnitDisc.isCompact_subdisc_preimage`): they are the rescaled points of
-`K` inside the disc, and the points of `K` in `B(c, r)` are its points at distance at most `r` from
-`c`, a compact set. This is what makes the restriction of a disc map to a round subdisc again a map
-with compact preimage of a closed set, as in the theory of positive cohomology assignments. In
-particular, if finitely many pairwise disjoint round discs contain a compact set, its preimage under
-each of their subdisc maps is compact
-(`TauCeti.Complex.UnitDisc.isCompact_subdisc_preimage_of_subset_iUnion`). Concentric discs
-correspond under `subdisc c r` to discs about `0`: `subdisc c r` sends `w` into `B(c, r t)` exactly
-when `‖w‖ < t` (`TauCeti.Complex.UnitDisc.coe_subdisc_mem_ball_mul_iff`).
+A round disc $`B(c, r)` with $`\|c\| + r \le 1` lies in $`\mathbb{D}`, and the affine map
+$`z \mapsto c + r z` parametrizes it by $`\mathbb{D}` ({forward}`TauCeti.Complex.UnitDisc.subdisc`),
+with inverse $`w \mapsto (w - c) / r` ({forward}`TauCeti.Complex.UnitDisc.coe_subdisc_sub_div`);
+read in $`\mathbb{C}` it is the restriction of the affine homeomorphism {name}`affineHomeomorph` of
+$`\mathbb{C}` ({forward}`TauCeti.Complex.UnitDisc.coe_comp_subdisc`), hence an open embedding
+({forward}`TauCeti.Complex.UnitDisc.isOpenEmbedding_coe_comp_subdisc`), and so an open embedding of
+$`\mathbb{D}` into itself ({forward}`TauCeti.Complex.UnitDisc.isOpenEmbedding_subdisc`). These maps
+compose like affine maps ({forward}`TauCeti.Complex.UnitDisc.subdisc_comp_subdisc`). If a compact
+subset $`K` of $`\mathbb{D}` meets no point of the circle $`\|z - c\| = r`, then the points of
+$`\mathbb{D}` that {forward_lean (ns := TauCeti.Complex.UnitDisc)}`subdisc c r` sends into $`K` form
+a compact set ({forward}`TauCeti.Complex.UnitDisc.isCompact_subdisc_preimage`): they are the
+rescaled points of $`K` inside the disc, and the points of $`K` in $`B(c, r)` are its points at
+distance at most $`r` from $`c`, a compact set. This is what makes the restriction of a disc map to
+a round subdisc again a map with compact preimage of a closed set, as in the theory of positive
+cohomology assignments. In particular, if finitely many pairwise disjoint round discs contain a
+compact set, its preimage under each of their subdisc maps is compact
+({forward}`TauCeti.Complex.UnitDisc.isCompact_subdisc_preimage_of_subset_iUnion`). Concentric discs
+correspond under {forward_lean (ns := TauCeti.Complex.UnitDisc)}`subdisc c r` to discs about $`0`:
+{forward_lean (ns := TauCeti.Complex.UnitDisc)}`subdisc c r` sends $`w` into $`B(c, r t)` exactly
+when $`\|w\| < t` ({forward}`TauCeti.Complex.UnitDisc.coe_subdisc_mem_ball_mul_iff`).
 
-Points of a finite subset of `𝔻` can be isolated in pairwise disjoint round discs inside `𝔻`, on
-which a function continuous at these points varies arbitrarily little
-(`Complex.UnitDisc.exists_isolating_radius`), and a point isolated among the points of any
-property is isolated by a round disc (`Complex.UnitDisc.exists_pos_forall_eq_of_eventually_nhdsNE`).
-A continuous map into `𝔻` with values in `B(c, r)` factors through `subdisc c r`
-(`TauCeti.Complex.UnitDisc.exists_subdisc_comp_eq`).
+Points of a finite subset of $`\mathbb{D}` can be isolated in pairwise disjoint round discs inside
+$`\mathbb{D}`, on which a function continuous at these points varies arbitrarily little
+({forward}`Complex.UnitDisc.exists_isolating_radius`), and a point isolated among the points of any
+property is isolated by a round disc
+({forward}`Complex.UnitDisc.exists_pos_forall_eq_of_eventually_nhdsNE`). A continuous map into
+$`\mathbb{D}` with values in $`B(c, r)` factors through
+{forward_lean (ns := TauCeti.Complex.UnitDisc)}`subdisc c r`
+({forward}`TauCeti.Complex.UnitDisc.exists_subdisc_comp_eq`).
 -/
 
 public section
@@ -48,7 +56,8 @@ open scoped Complex.UnitDisc
 
 namespace Complex.UnitDisc
 
-/-- If `‖c‖ + r ≤ 1` and `r > 0`, then `c + r z` lies in the open unit disc for every `z ∈ 𝔻`. -/
+/-- If $`\|c\| + r \le 1` and $`r > 0`, then {lean}`c + r * (z : ℂ)` lies in the open unit disc for
+every $`z \in \mathbb{D}`. -/
 theorem norm_add_mul_lt_one {c : ℂ} {r : ℝ} (hc : ‖c‖ + r ≤ 1) (hr : 0 < r) (z : 𝔻) :
     ‖c + r * (z : ℂ)‖ < 1 := by
   calc ‖c + r * (z : ℂ)‖ ≤ ‖c‖ + r * ‖(z : ℂ)‖ := by
@@ -56,8 +65,9 @@ theorem norm_add_mul_lt_one {c : ℂ} {r : ℝ} (hc : ‖c‖ + r ≤ 1) (hr : 0
     _ < ‖c‖ + r * 1 := by gcongr; exact z.norm_lt_one
     _ ≤ 1 := by linarith
 
-/-- Every point `z` of the unit disc is the centre of round discs `B(z, r) ⊆ 𝔻` of every small
-enough radius: for `ε > 0` there is such a radius `0 < r < ε`. -/
+/-- Every point {lean}`z` of the unit disc is the centre of round discs
+$`B(z, r) \subseteq \mathbb{D}` of every small enough radius: for $`\varepsilon > 0` there is such a
+radius $`0 < r < \varepsilon`. -/
 theorem exists_pos_lt_and_norm_add_le_one (z : 𝔻) {ε : ℝ} (hε : 0 < ε) :
     ∃ r, 0 < r ∧ r < ε ∧ ‖(z : ℂ)‖ + r ≤ 1 := by
   have hz := z.norm_lt_one
@@ -65,8 +75,8 @@ theorem exists_pos_lt_and_norm_add_le_one (z : 𝔻) {ε : ℝ} (hε : 0 < ε) :
     (min_le_left _ _).trans_lt (by linarith), ?_⟩
   linarith [min_le_right (ε / 2) (1 - ‖(z : ℂ)‖)]
 
-/-- A function continuous at a point `z` of the disc is uniformly close to its value at `z` on a
-round disc about `z`. -/
+/-- A function continuous at a point {lean}`z` of the disc is uniformly close to its value at
+{lean}`z` on a round disc about {lean}`z`. -/
 theorem exists_pos_forall_dist_lt {F : Type*} [PseudoMetricSpace F] {g : 𝔻 → F} {z : 𝔻}
     (hg : ContinuousAt g z) {δ : ℝ} (hδ : 0 < δ) :
     ∃ ρ > 0, ∀ x : 𝔻, (x : ℂ) ∈ ball (z : ℂ) ρ → dist (g x) (g z) < δ := by
@@ -76,8 +86,8 @@ theorem exists_pos_forall_dist_lt {F : Type*} [PseudoMetricSpace F] {g : 𝔻 �
   obtain ⟨ρ, hρ, hball⟩ := Metric.mem_nhds_iff.1 ht
   exact ⟨ρ, hρ, fun x hx ↦ hts (hball hx)⟩
 
-/-- A point `z` of the disc near which no other point satisfies `p` is isolated among the points
-satisfying `p` by a round disc about `z`. -/
+/-- A point {lean}`z` of the disc near which no other point satisfies {lean}`p` is isolated among
+the points satisfying {lean}`p` by a round disc about {lean}`z`. -/
 theorem exists_pos_forall_eq_of_eventually_nhdsNE {p : 𝔻 → Prop} {z : 𝔻}
     (h : ∀ᶠ v in 𝓝[≠] z, ¬p v) : ∃ R > 0, ∀ v, p v → (v : ℂ) ∈ ball (z : ℂ) R → v = z := by
   rw [eventually_nhdsWithin_iff, isEmbedding_coe.isInducing.nhds_eq_comap,
@@ -85,9 +95,10 @@ theorem exists_pos_forall_eq_of_eventually_nhdsNE {p : 𝔻 → Prop} {z : 𝔻}
   obtain ⟨R, hR, hball⟩ := Metric.eventually_nhds_iff.1 h
   exact ⟨R, hR, fun v hv hvb ↦ by_contra fun hne ↦ hball (mem_ball.1 hvb) v rfl hne hv⟩
 
-/-- **Isolating radii.** Around the points of a finite set `s₀ ⊆ 𝔻` there are round discs
-`B(z, r z) ⊆ 𝔻`, pairwise disjoint and isolating each point of `s₀` even at twice the radius, on
-which a function continuous at the points of `s₀` varies by less than a given `δ > 0`. -/
+/-- *Isolating radii.* Around the points of a finite set $`s_0 \subseteq \mathbb{D}` there are round
+discs $`B(z, r z) \subseteq \mathbb{D}`, pairwise disjoint and isolating each point of {lean}`s₀`
+even at twice the radius, on which a function continuous at the points of {lean}`s₀` varies by less
+than a given $`\delta > 0`. -/
 theorem exists_isolating_radius {F : Type*} [PseudoMetricSpace F] (s₀ : Finset 𝔻)
     {g : 𝔻 → F} (hg : ∀ z ∈ s₀, ContinuousAt g z) {δ : ℝ} (hδ : 0 < δ) :
     ∃ r : 𝔻 → ℝ, (∀ z, 0 < r z) ∧ (∀ z : 𝔻, ‖(z : ℂ)‖ + r z ≤ 1) ∧
@@ -128,9 +139,9 @@ open Complex.UnitDisc
 
 namespace TauCeti.Complex.UnitDisc
 
-/-- The **round subdisc map** `z ↦ c + r z`, parametrizing the disc `B(c, r)` of `ℂ` by the open
-unit disc. It is defined when `B(c, r)` lies in the unit disc, that is when `‖c‖ + r ≤ 1`, and
-`r > 0`. -/
+/-- The *round subdisc map* $`z \mapsto c + r z`, parametrizing the disc $`B(c, r)` of $`\mathbb{C}`
+by the open unit disc. It is defined when $`B(c, r)` lies in the unit disc, that is when
+$`\|c\| + r \le 1`, and $`r > 0`. -/
 def subdisc (c : ℂ) (r : ℝ) (hc : ‖c‖ + r ≤ 1) (hr : 0 < r) : C(𝔻, 𝔻) where
   toFun z := mk (c + r * z) (norm_add_mul_lt_one hc hr z)
   continuous_toFun := by
@@ -143,33 +154,35 @@ variable {c c' : ℂ} {r r' : ℝ} {hc : ‖c‖ + r ≤ 1} {hr : 0 < r}
 theorem coe_subdisc_apply (z : 𝔻) : (subdisc c r hc hr z : ℂ) = c + r * z :=
   (rfl)
 
-/-- The round subdisc map of the disc `B(z, r)` about a point `z` of `𝔻` sends the centre `0` to
-`z`. -/
+/-- The round subdisc map of the disc $`B(z, r)` about a point {lean}`z` of $`\mathbb{D}` sends the
+centre $`0` to {lean}`z`. -/
 @[simp]
 theorem subdisc_zero {z : 𝔻} {hc : ‖(z : ℂ)‖ + r ≤ 1} : subdisc (z : ℂ) r hc hr 0 = z :=
   coe_injective (by simp)
 
-/-- The round subdisc map `subdisc c r`, read in `ℂ`, is the restriction to `𝔻` of the affine
-homeomorphism `w ↦ r w + c` of `ℂ` (`affineHomeomorph`). -/
+/-- The round subdisc map {lean}`subdisc c r`, read in $`\mathbb{C}`, is the restriction to
+$`\mathbb{D}` of the affine homeomorphism $`w \mapsto r w + c` of $`\mathbb{C}`
+({name}`affineHomeomorph`). -/
 theorem coe_comp_subdisc :
     ((↑) : 𝔻 → ℂ) ∘ subdisc c r hc hr =
       affineHomeomorph (r : ℂ) c (Complex.ofReal_ne_zero.2 hr.ne') ∘ (↑) := by
   ext z
   simp [add_comm]
 
-/-- The round subdisc map `subdisc c r`, read in `ℂ`, is an open embedding: it is the restriction
-to `𝔻` of the affine homeomorphism `w ↦ c + r w` of `ℂ`. -/
+/-- The round subdisc map {lean}`subdisc c r`, read in $`\mathbb{C}`, is an open embedding: it is
+the restriction to $`\mathbb{D}` of the affine homeomorphism $`w \mapsto c + r w` of $`\mathbb{C}`.
+-/
 theorem isOpenEmbedding_coe_comp_subdisc :
     IsOpenEmbedding (((↑) : 𝔻 → ℂ) ∘ subdisc c r hc hr) := by
   rw [coe_comp_subdisc]
   exact (affineHomeomorph _ _ _).isOpenEmbedding.comp isOpenEmbedding_coe
 
-/-- The round subdisc map `subdisc c r` is an open embedding of the unit disc into itself. -/
+/-- The round subdisc map {lean}`subdisc c r` is an open embedding of the unit disc into itself. -/
 theorem isOpenEmbedding_subdisc : IsOpenEmbedding (subdisc c r hc hr) :=
   (IsOpenEmbedding.of_comp_iff _ isOpenEmbedding_coe).1 isOpenEmbedding_coe_comp_subdisc
 
-/-- A point of the unit disc lies in the image of `subdisc c r` exactly when it lies in the disc
-`B(c, r)`. -/
+/-- A point of the unit disc lies in the image of {lean}`subdisc c r` exactly when it lies in the
+disc $`B(c, r)`. -/
 theorem mem_range_subdisc {w : 𝔻} : w ∈ range (subdisc c r hc hr) ↔ (w : ℂ) ∈ ball c r := by
   constructor
   · rintro ⟨z, rfl⟩
@@ -188,13 +201,14 @@ theorem disjoint_range_subdisc {hc' : ‖c'‖ + r' ≤ 1} {hr' : 0 < r'}
   Set.disjoint_left.2 fun _ hz hz' ↦
     Set.disjoint_left.1 h (mem_range_subdisc.1 hz) (mem_range_subdisc.1 hz')
 
-/-- The round subdisc map `subdisc c r` is inverted by `w ↦ (w - c) / r`. -/
+/-- The round subdisc map {lean}`subdisc c r` is inverted by $`w \mapsto (w - c) / r`. -/
 theorem coe_subdisc_sub_div (z : 𝔻) : ((subdisc c r hc hr z : ℂ) - c) / r = z := by
   have hr0 : (r : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 hr.ne'
   simp [mul_div_cancel_left₀ _ hr0]
 
-/-- **Factorization through a round subdisc.** A continuous map into `𝔻` with values in the disc
-`B(c, r)` factors through the round subdisc map `z ↦ c + r z`, by `x ↦ (f x - c) / r`. -/
+/-- *Factorization through a round subdisc.* A continuous map into $`\mathbb{D}` with values in the
+disc $`B(c, r)` factors through the round subdisc map $`z \mapsto c + r z`, by
+$`x \mapsto (f x - c) / r`. -/
 theorem exists_subdisc_comp_eq {X : Type*} [TopologicalSpace X] (f : C(X, 𝔻))
     (hf : ∀ x, (f x : ℂ) ∈ ball c r) : ∃ φ : C(X, 𝔻), (subdisc c r hc hr).comp φ = f := by
   have hr0 : (r : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 hr.ne'
@@ -209,12 +223,13 @@ theorem exists_subdisc_comp_eq {X : Type*} [TopologicalSpace X] (f : C(X, 𝔻))
     field_simp
     ring
 
-/-- The round subdisc map `subdisc c r` is injective. -/
+/-- The round subdisc map {lean}`subdisc c r` is injective. -/
 theorem subdisc_injective : Function.Injective (subdisc c r hc hr) :=
   isOpenEmbedding_coe_comp_subdisc.injective.of_comp
 
 /-- Round subdisc maps compose like the affine maps they are:
-`subdisc c r ∘ subdisc c' r' = subdisc (c + r c') (r r')`. -/
+$`\operatorname{subdisc}(c, r) \circ \operatorname{subdisc}(c', r') = \operatorname{subdisc}(c + r c', r r')`.
+-/
 theorem subdisc_comp_subdisc {hc' : ‖c'‖ + r' ≤ 1} {hr' : 0 < r'}
     (h : ‖c + r * c'‖ + r * r' ≤ 1) :
     (subdisc c r hc hr).comp (subdisc c' r' hc' hr') =
@@ -223,8 +238,8 @@ theorem subdisc_comp_subdisc {hc' : ‖c'‖ + r' ≤ 1} {hr' : 0 < r'}
   simp only [ContinuousMap.comp_apply, coe_subdisc_apply, Complex.ofReal_mul]
   ring
 
-/-- The image in `ℂ` of the points of `𝔻` sent by `subdisc c r` into a set `K ⊆ 𝔻` is the rescaled
-part of `K` inside `B(c, r)`. -/
+/-- The image in $`\mathbb{C}` of the points of $`\mathbb{D}` sent by {lean}`subdisc c r` into a set
+$`K \subseteq \mathbb{D}` is the rescaled part of {lean}`K` inside $`B(c, r)`. -/
 theorem image_coe_subdisc_preimage (K : Set 𝔻) :
     (↑) '' (subdisc c r hc hr ⁻¹' K) =
       (fun w : ℂ ↦ (w - c) / r) '' ((↑) '' K ∩ ball c r) := by
@@ -237,8 +252,8 @@ theorem image_coe_subdisc_preimage (K : Set 𝔻) :
     obtain ⟨z, rfl⟩ := (mem_range_subdisc (hc := hc) (hr := hr)).2 hwb
     exact ⟨z, hw, (coe_subdisc_sub_div z).symm⟩
 
-/-- If a compact set `K` of the unit disc has no point on the circle `‖z - c‖ = r`, then the
-points of `𝔻` that `subdisc c r` sends into `K` form a compact set. -/
+/-- If a compact set {lean}`K` of the unit disc has no point on the circle $`\|z - c\| = r`, then
+the points of $`\mathbb{D}` that {lean}`subdisc c r` sends into {lean}`K` form a compact set. -/
 theorem isCompact_subdisc_preimage {K : Set 𝔻} (hK : IsCompact K)
     (hKs : ∀ z ∈ K, ‖(z : ℂ) - c‖ ≠ r) : IsCompact (subdisc c r hc hr ⁻¹' K) := by
   rw [isEmbedding_coe.isCompact_iff, image_coe_subdisc_preimage]
@@ -252,17 +267,18 @@ theorem isCompact_subdisc_preimage {K : Set 𝔻} (hK : IsCompact K)
   exact ((hK.image continuous_coe).inter_right isClosed_closedBall).image
     ((continuous_id.sub continuous_const).div_const _)
 
-/-- The round subdisc map `subdisc c r` sends `w` into the concentric disc of radius `r t` exactly
-when `‖w‖ < t`. -/
+/-- The round subdisc map {lean}`subdisc c r` sends {lean}`w` into the concentric disc of radius
+{lean}`r * t` exactly when $`\|w\| < t`. -/
 theorem coe_subdisc_mem_ball_mul_iff (w : 𝔻) (t : ℝ) :
     (subdisc c r hc hr w : ℂ) ∈ ball c (r * t) ↔ ‖(w : ℂ)‖ < t := by
   rw [coe_subdisc_apply]
   simp [dist_eq_norm, abs_of_pos hr, mul_lt_mul_iff_right₀ hr]
 
-/-- If finitely many pairwise disjoint round discs `B(cⱼ, rⱼ) ⊆ 𝔻` contain a compact set `K ⊆ 𝔻`,
-then the points of `𝔻` that each `subdisc cⱼ rⱼ` sends into `K` form a compact set: they are the
-preimage of the part of `K` in `B(cᵢ, rᵢ)`, which is compact
-(`IsCompact.preimage_of_subset_iUnion_range`). -/
+/-- If finitely many pairwise disjoint round discs $`B(c_j, r_j) \subseteq \mathbb{D}` contain a
+compact set $`K \subseteq \mathbb{D}`, then the points of $`\mathbb{D}` that each
+{forward_lean}`subdisc cⱼ rⱼ` sends into {lean}`K` form a compact set: they are the preimage of the
+part of {lean}`K` in $`B(c_i, r_i)`, which is compact
+({name}`IsCompact.preimage_of_subset_iUnion_range`). -/
 theorem isCompact_subdisc_preimage_of_subset_iUnion {ι : Type*} {c : ι → ℂ} {r : ι → ℝ}
     (hc : ∀ i, ‖c i‖ + r i ≤ 1) (hr : ∀ i, 0 < r i)
     (hdisj : Pairwise fun i j ↦ Disjoint (ball (c i) (r i)) (ball (c j) (r j))) {K : Set 𝔻}

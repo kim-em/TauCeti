@@ -10,44 +10,55 @@ import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex.GaussBonnet
 import TauCeti.Analysis.Complex.UpperHalfPlane.Triangle
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Bounds
 import TauCeti.Topology.Circle.Metric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hyperbolic triangles with prescribed angles
 
-For real numbers `α, β, γ ≥ 0` with `α + β + γ < π` there is a convex hyperbolic triangle, with
-vertices in `ℍ ∪ ∂ℍ`, whose interior angles are `α`, `β` and `γ`; by
-`ConvexPolygon.interiorAngle_eq_zero_iff`, a vertex is ideal exactly when its angle is `0`.
-Conversely, by Gauss–Bonnet, the angles of every convex hyperbolic triangle are of this form
-(`ConvexPolygon.exists_interiorAngle_eq_iff`).
+For real numbers $`\alpha, \beta, \gamma \ge 0` with $`\alpha + \beta + \gamma < \pi` there is a
+convex hyperbolic triangle, with vertices in $`\mathbb{H} \cup \partial\mathbb{H}`, whose interior
+angles are $`\alpha`, $`\beta` and $`\gamma`; by
+{name (full := TauCeti.UpperHalfPlane.ConvexPolygon.interiorAngle_eq_zero_iff)}`ConvexPolygon.interiorAngle_eq_zero_iff`,
+a vertex is ideal exactly when its angle is $`0`. Conversely, by Gauss–Bonnet, the angles of every
+convex hyperbolic triangle are of this form
+({forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.exists_interiorAngle_eq_iff)}`ConvexPolygon.exists_interiorAngle_eq_iff`).
 
 The triangle is written down explicitly in one of two normal forms.
 
-* If one angle vanishes, the corresponding vertex is `∞`, and the other two vertices lie on the
-  unit semicircle at the points of argument `π - α` and `β` (at the ideal points `-1`, `1` when
-  these angles vanish). Their angles are computed by `vertexAngle_infty_of_re_lt` and
-  `vertexAngle_infty_of_lt_re`.
-* If all three angles are positive and `β ≤ π / 2`, the vertices are `I`, a point `C` to the
-  right of the imaginary axis, and `i e^d` with `cosh d = (cos α cos β + cos γ) / (sin α sin β)`,
-  which exceeds `1` exactly because `α + β + γ < π`: this is the hyperbolic law of cosines for
-  the side opposite `C`. The sides through `C` lie on the semicircles of centres `cot α` and
-  `-e^d cot β` and radii `1 / sin α` and `e^d / sin β`, whose radius vectors at `C` make the angle
-  `γ`. The angles are computed by `UpperHalfPlane.interiorAngle_of_normal_form` and its
-  companions. At most one angle of a triangle exceeds `π / 2`, so a cyclic relabelling puts any
-  triangle without ideal vertices in this form.
+* If one angle vanishes, the corresponding vertex is $`\infty`, and the other two vertices lie on
+  the unit semicircle at the points of argument $`\pi - \alpha` and $`\beta` (at the ideal points
+  $`-1`, $`1` when these angles vanish). Their angles are computed by
+  {name (full := TauCeti.UpperHalfPlane.vertexAngle_infty_of_re_lt)}`vertexAngle_infty_of_re_lt` and
+  {name (full := TauCeti.UpperHalfPlane.vertexAngle_infty_of_lt_re)}`vertexAngle_infty_of_lt_re`.
+* If all three angles are positive and $`\beta \le \pi / 2`, the vertices are $`I`, a point $`C` to
+  the right of the imaginary axis, and $`i e^d` with
+  $`\cosh d = (\cos \alpha \cos \beta + \cos \gamma) / (\sin \alpha \sin \beta)`, which exceeds $`1`
+  exactly because $`\alpha + \beta + \gamma < \pi`: this is the hyperbolic law of cosines for the
+  side opposite $`C`. The sides through $`C` lie on the semicircles of centres
+  $`\operatorname{cot}(\alpha)` and $`-e^d \operatorname{cot}(\beta)` and radii $`1 / \sin \alpha`
+  and $`e^d / \sin \beta`, whose radius vectors at $`C` make the angle $`\gamma`. The angles are
+  computed by
+  {name (full := TauCeti.UpperHalfPlane.interiorAngle_of_normal_form)}`UpperHalfPlane.interiorAngle_of_normal_form`
+  and its companions. At most one angle of a triangle exceeds $`\pi / 2`, so a cyclic relabelling
+  puts any triangle without ideal vertices in this form.
 
 ## Main results
 
-* `ConvexPolygon.triangleInfty`: the convex triangle with vertices `p`, `q` and `∞`, for
-  `Re p < Re q`.
-* `ConvexPolygon.exists_interiorAngle_eq_iff`: the angle triples of convex hyperbolic triangles
-  are exactly the nonnegative triples with sum less than `π`.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.triangleInfty)}`ConvexPolygon.triangleInfty`:
+  the convex triangle with vertices $`p`, $`q` and $`\infty`, for
+  $`\operatorname{Re} p < \operatorname{Re} q`.
+* {forward (full := TauCeti.UpperHalfPlane.ConvexPolygon.exists_interiorAngle_eq_iff)}`ConvexPolygon.exists_interiorAngle_eq_iff`:
+  the angle triples of convex hyperbolic triangles are exactly the nonnegative triples with sum less
+  than $`\pi`.
 
 ## References
 
-* Alan Beardon, *The Geometry of Discrete Groups*, Graduate Texts in Mathematics 91, Springer,
+* Alan Beardon, _The Geometry of Discrete Groups_, Graduate Texts in Mathematics 91, Springer,
   1983, Chapter 7 (the trigonometry of hyperbolic triangles, and the existence of a triangle with
-  any prescribed angles of sum less than `π`).
-* Svetlana Katok, *Fuchsian Groups*, Chicago Lectures in Mathematics, University of Chicago
+  any prescribed angles of sum less than $`\pi`).
+* Svetlana Katok, _Fuchsian Groups_, Chicago Lectures in Mathematics, University of Chicago
   Press, 1992, Chapter 1 (hyperbolic trigonometry, including the cosine rule for angles).
 -/
 
@@ -60,10 +71,11 @@ open scoped MatrixGroups OnePoint Real
 
 namespace TauCeti.UpperHalfPlane
 
-/-! ### A triangle with an ideal vertex at `∞` -/
+/-! ### A triangle with an ideal vertex at $`\infty` -/
 
-/-- The point of the upper unit semicircle of argument `θ ∈ [0, π]`, as a point of `ℍ ∪ ∂ℍ`:
-it lies in `ℍ` for `0 < θ < π`, and is the ideal point `cos θ = ±1` otherwise. -/
+/-- The point of the upper unit semicircle of argument $`\theta \in [0, \pi]`, as a point of
+$`\mathbb{H} \cup \partial\mathbb{H}`: it lies in $`\mathbb{H}` for $`0 < \theta < \pi`, and is the
+ideal point $`\cos \theta = \pm1` otherwise. -/
 private theorem exists_re_toComplex_eq_cos {θ : ℝ} (h₀ : 0 ≤ θ) (hπ : θ ≤ π) :
     ∃ p : ℍ ⊕ OnePoint ℝ, p ≠ .inr ∞ ∧ (toComplex p).re = Real.cos θ ∧
       Complex.normSq (toComplex p - ((0 : ℝ) : ℂ)) = 1 ^ 2 := by
@@ -80,8 +92,9 @@ private theorem exists_re_toComplex_eq_cos {θ : ℝ} (h₀ : 0 ≤ θ) (hπ : �
     · rw [toComplex_inr_coe, Complex.ofReal_zero, sub_zero, Complex.normSq_ofReal]
       linear_combination hθ + Real.sin θ * hs
 
-/-- The convex triangle with vertices `p`, `q` and the ideal vertex `∞`, listed counterclockwise,
-for points `p, q ≠ ∞` of `ℍ ∪ ∂ℍ` with `Re p < Re q`. -/
+/-- The convex triangle with vertices {lean}`p`, {lean}`q` and the ideal vertex $`\infty`, listed
+counterclockwise, for points $`p, q \ne \infty` of $`\mathbb{H} \cup \partial\mathbb{H}` with
+$`\operatorname{Re} p < \operatorname{Re} q`. -/
 def ConvexPolygon.triangleInfty {p q : ℍ ⊕ OnePoint ℝ} (hp : p ≠ .inr ∞) (hq : q ≠ .inr ∞)
     (hlt : (toComplex p).re < (toComplex q).re) : ConvexPolygon 3 where
   vertex := ![p, q, .inr ∞]
@@ -107,15 +120,15 @@ def ConvexPolygon.triangleInfty {p q : ℍ ⊕ OnePoint ℝ} (hp : p ≠ .inr �
       linarith
     fin_cases i <;> fin_cases j <;> simp [h₀, h₁, h₂] at hji hji' ⊢
 
-/-- The vertices of `ConvexPolygon.triangleInfty` are `p`, `q` and `∞`. -/
+/-- The vertices of {name}`ConvexPolygon.triangleInfty` are {lean}`p`, {lean}`q` and $`\infty`. -/
 @[simp]
 theorem ConvexPolygon.vertex_triangleInfty {p q : ℍ ⊕ OnePoint ℝ} (hp : p ≠ .inr ∞)
     (hq : q ≠ .inr ∞) (hlt : (toComplex p).re < (toComplex q).re) :
     (ConvexPolygon.triangleInfty hp hq hlt).vertex = ![p, q, .inr ∞] :=
   (rfl)
 
-/-- For `α, β ≥ 0` with `α + β < π` there is a convex triangle with angles `α` and `β` at its
-first two vertices and the ideal vertex `∞` third. -/
+/-- For $`\alpha, \beta \ge 0` with $`\alpha + \beta < \pi` there is a convex triangle with angles
+{lean}`α` and {lean}`β` at its first two vertices and the ideal vertex $`\infty` third. -/
 private theorem exists_convexPolygon_three_vertex_two_eq_infty {α β : ℝ} (hα : 0 ≤ α)
     (hβ : 0 ≤ β) (h : α + β < π) :
     ∃ P : ConvexPolygon 3, P.interiorAngle 0 = α ∧ P.interiorAngle 1 = β ∧
@@ -144,11 +157,13 @@ private theorem exists_convexPolygon_three_vertex_two_eq_infty {α β : ℝ} (h�
 
 /-! ### A triangle with three finite vertices -/
 
-/-- The data of the two semicircles through the third vertex `C`: for `α > 0`, `β ∈ (0, π / 2]`
-and `γ > 0` with `α + β + γ < π`, there are `t > 1`, centres `c₁ > c₂` and radii `ρ₁, ρ₂ > 0` with
-`ρ₁² = c₁² + 1` (the semicircle through `I`) and `ρ₂² = c₂² + t²` (the one through `i t`), such
-that the radius vectors at an intersection point make the angle `γ`
-(`(c₁ - c₂)² = ρ₁² + ρ₂² - 2 ρ₁ ρ₂ cos γ`), with `c₁ / ρ₁ = cos α` and `c₂ / ρ₂ = -cos β`. -/
+/-- The data of the two semicircles through the third vertex $`C`: for $`\alpha > 0`,
+$`\beta \in (0, \pi / 2]` and $`\gamma > 0` with $`\alpha + \beta + \gamma < \pi`, there are
+$`t > 1`, centres $`c_1 > c_2` and radii $`\rho_1, \rho_2 > 0` with $`\rho_1^2 = c_1^2 + 1` (the
+semicircle through $`I`) and $`\rho_2^2 = c_2^2 + t^2` (the one through $`i t`), such that the
+radius vectors at an intersection point make the angle {lean}`γ`
+($`(c_1 - c_2)^2 = \rho_1^2 + \rho_2^2 - 2 \rho_1 \rho_2 \cos \gamma`), with
+$`c_1 / \rho_1 = \cos \alpha` and $`c_2 / \rho_2 = -\cos \beta`. -/
 private theorem exists_circles_of_angles {α β γ : ℝ} (hα : 0 < α) (hβ : 0 < β)
     (hβ' : β ≤ π / 2) (hγ : 0 < γ) (h : α + β + γ < π) :
     ∃ t c₁ c₂ ρ₁ ρ₂ : ℝ, 1 < t ∧ 0 < ρ₁ ∧ 0 < ρ₂ ∧ ρ₁ ^ 2 = c₁ ^ 2 + 1 ∧ ρ₂ ^ 2 = c₂ ^ 2 + t ^ 2 ∧
@@ -182,9 +197,9 @@ private theorem exists_circles_of_angles {α β γ : ℝ} (hα : 0 < α) (hβ : 
   · field_simp
   · field_simp
 
-/-- The third vertex `C` of the triangle in normal form: the point where the semicircles of
-centres `c₁`, `c₂` and radii `ρ₁`, `ρ₂` meet at the angle `γ`. It lies to the right of the
-imaginary axis, since `t > 1`. -/
+/-- The third vertex $`C` of the triangle in normal form: the point where the semicircles of centres
+{lean}`c₁`, {lean}`c₂` and radii {lean}`ρ₁`, {lean}`ρ₂` meet at the angle {lean}`γ`. It lies to the
+right of the imaginary axis, since $`t > 1`. -/
 private theorem exists_third_vertex {c₁ c₂ ρ₁ ρ₂ t γ : ℝ} (ht : 1 < t) (hρ₁ : 0 < ρ₁)
     (hρ₂ : 0 < ρ₂) (hγ : 0 < γ) (hγπ : γ < π) (hρc₁ : ρ₁ ^ 2 = c₁ ^ 2 + 1)
     (hρc₂ : ρ₂ ^ 2 = c₂ ^ 2 + t ^ 2) (hD : 0 < c₁ - c₂)
@@ -204,8 +219,9 @@ private theorem exists_third_vertex {c₁ c₂ ρ₁ ρ₂ t γ : ℝ} (ht : 1 <
     simp only [Complex.sub_re, Complex.sub_im, Complex.ofReal_re, Complex.ofReal_im]
     linear_combination h₂
 
-/-- For `α > 0`, `β ∈ (0, π / 2]` and `γ > 0` with `α + β + γ < π` there is a compact convex
-triangle with angles `α`, `γ` and `β` at its three vertices. -/
+/-- For $`\alpha > 0`, $`\beta \in (0, \pi / 2]` and $`\gamma > 0` with
+$`\alpha + \beta + \gamma < \pi` there is a compact convex triangle with angles {lean}`α`, {lean}`γ`
+and {lean}`β` at its three vertices. -/
 private theorem exists_compactConvexPolygon_three {α β γ : ℝ} (hα : 0 < α)
     (hβ : 0 < β) (hβ' : β ≤ π / 2) (hγ : 0 < γ) (h : α + β + γ < π) :
     ∃ P : CompactConvexPolygon 3,
@@ -253,7 +269,8 @@ private theorem exists_compactConvexPolygon_three {α β γ : ℝ} (hα : 0 < α
 
 namespace ConvexPolygon
 
-/-- A triangle with the angles `α`, `β`, `γ` gives one with the angles `β`, `γ`, `α`. -/
+/-- A triangle with the angles {lean}`α`, {lean}`β`, {lean}`γ` gives one with the angles {lean}`β`,
+{lean}`γ`, {lean}`α`. -/
 private theorem exists_interiorAngle_eq_rotate {α β γ : ℝ}
     (h : ∃ P : ConvexPolygon 3,
       P.interiorAngle 0 = α ∧ P.interiorAngle 1 = β ∧ P.interiorAngle 2 = γ) :
@@ -266,10 +283,10 @@ private theorem exists_interiorAngle_eq_rotate {α β γ : ℝ}
     by rw [interiorAngle_rotate, h₁₂, hγ],
     by rw [interiorAngle_rotate, h₂₀, hα]⟩
 
-/-- **Hyperbolic triangles with prescribed angles.** Three real numbers are the interior angles of
-a convex hyperbolic triangle, with vertices in `ℍ ∪ ∂ℍ`, exactly when they are nonnegative with
-sum less than `π`. By `ConvexPolygon.interiorAngle_eq_zero_iff`, the ideal vertices of such a
-triangle are those with angle `0`. -/
+/-- *Hyperbolic triangles with prescribed angles.* Three real numbers are the interior angles of a
+convex hyperbolic triangle, with vertices in $`\mathbb{H} \cup \partial\mathbb{H}`, exactly when
+they are nonnegative with sum less than $`\pi`. By {name}`ConvexPolygon.interiorAngle_eq_zero_iff`,
+the ideal vertices of such a triangle are those with angle $`0`. -/
 theorem exists_interiorAngle_eq_iff {α β γ : ℝ} :
     (∃ P : ConvexPolygon 3,
       P.interiorAngle 0 = α ∧ P.interiorAngle 1 = β ∧ P.interiorAngle 2 = γ) ↔

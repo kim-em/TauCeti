@@ -13,72 +13,79 @@ import TauCeti.Geometry.Manifold.ChartedSpace
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 import TauCeti.Topology.ContinuousOn.PuncturedNhds
 import TauCeti.Topology.Sheaves.GlobalSections
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The sheaf `𝒪_D` of a divisor on a Riemann surface
+# The sheaf $`\mathcal{O}_D` of a divisor on a Riemann surface
 
-Let `X` be a Riemann surface and `D` a divisor on `X`, a finite formal integer sum of points
-(`TauCeti.AlgebraicGeometry.WeilDivisor`). The sheaf `𝒪_D` assigns to an open set `U` the
-meromorphic functions `f` on `U` with `ord_x f ≥ -D x` at every `x ∈ U`: poles of order at most
-`D x` are allowed where `D x > 0`, and zeros of order at least `-D x` are required where
-`D x < 0`. These are the sheaves whose cohomology enters the Riemann–Roch theorem; `𝒪_0` is the
-structure sheaf, and for `D ≤ E` there is an inclusion `𝒪_D ⟶ 𝒪_E`.
+Let $`X` be a Riemann surface and $`D` a divisor on $`X`, a finite formal integer sum of points
+({name}`TauCeti.AlgebraicGeometry.WeilDivisor`). The sheaf $`\mathcal{O}_D` assigns to an open set
+$`U` the meromorphic functions $`f` on $`U` with $`\operatorname{ord}_x f \ge -D x` at every
+$`x \in U`: poles of order at most $`D(x)` are allowed where $`D(x) > 0`, and zeros of order at
+least $`-D(x)` are required where $`D(x) < 0`. These are the sheaves whose cohomology enters the
+Riemann–Roch theorem; $`\mathcal{O}_0` is the structure sheaf, and for $`D \le E` there is an
+inclusion $`\mathcal{O}_D \longrightarrow \mathcal{O}_E`.
 
 ## Representing sections by functions
 
-A meromorphic function has no value at a pole. A section of `𝒪_D` over `U` is therefore
-represented by an honest function `U → ℂ`, normalized as follows
-(`TauCeti.RiemannSurface.IsDivisorSectionAt`): near each point it is meromorphic with order at
-least `-D x`, at the points where `D x ≤ 0` it is holomorphic, and at the finitely many points
-where `D x > 0` its value is `0`. Values are pinned at every point, so a section is determined by
-the meromorphic function it represents: two sections agreeing outside a closed discrete set are
-equal (`TauCeti.RiemannSurface.eq_of_eventuallyEq_codiscrete`), and so are two sections agreeing
-on a punctured neighbourhood of every point (`TauCeti.RiemannSurface.divisorSections_ext_nhdsNE`).
-(That every meromorphic function
-with divisor at least `-D` on `U` has such a normalized representative is not proved in this
-file.) The normalization does not depend
-on the function, so these functions form a complex vector space under the pointwise operations, and
-a sheaf: the defining condition is local, and the sheaf is Mathlib's sheaf of functions satisfying
-a local predicate (`TopCat.subsheafToTypes`).
+A meromorphic function has no value at a pole. A section of $`\mathcal{O}_D` over $`U` is therefore
+represented by an honest function $`U \to \mathbb{C}`, normalized as follows
+({forward}`TauCeti.RiemannSurface.IsDivisorSectionAt`): near each point it is meromorphic with order
+at least $`-D(x)`, at the points where $`D x \le 0` it is holomorphic, and at the finitely many
+points where $`D(x) > 0` its value is $`0`. Values are pinned at every point, so a section is
+determined by the meromorphic function it represents: two sections agreeing outside a closed
+discrete set are equal ({forward}`TauCeti.RiemannSurface.eq_of_eventuallyEq_codiscrete`), and so are
+two sections agreeing on a punctured neighbourhood of every point
+({forward}`TauCeti.RiemannSurface.divisorSections_ext_nhdsNE`). (That every meromorphic function
+with divisor at least $`-D` on $`U` has such a normalized representative is not proved in this
+file.) The normalization does not depend on the function, so these functions form a complex vector
+space under the pointwise operations, and a sheaf: the defining condition is local, and the sheaf is
+Mathlib's sheaf of functions satisfying a local predicate ({name}`TopCat.subsheafToTypes`).
 
-With this normalization the inclusion `𝒪_D ⟶ 𝒪_E` for `D ≤ E` is not literally the identity of
-functions: it sets to `0` the values at the new poles allowed by `E`, where a section of `𝒪_D`
-may be holomorphic with a nonzero value (`TauCeti.RiemannSurface.divisorSheafMapOfLE_app`). It is
-injective on sections, and functorial in the divisor.
+With this normalization the inclusion $`\mathcal{O}_D \longrightarrow \mathcal{O}_E` for $`D \le E`
+is not literally the identity of functions: it sets to $`0` the values at the new poles allowed by
+$`E`, where a section of $`\mathcal{O}_D` may be holomorphic with a nonzero value
+({forward}`TauCeti.RiemannSurface.divisorSheafMapOfLE_app`). It is injective on sections, and
+functorial in the divisor.
 
 ## Main definitions
 
-* `TauCeti.RiemannSurface.IsDivisorSectionAt D f x`: `f : X → ℂ` is a local section of `𝒪_D`
-  at `x`.
-* `TauCeti.RiemannSurface.divisorSections D U`: the complex vector space of sections of `𝒪_D` over
-  an open set `U`, as functions on `U`.
-* `TauCeti.RiemannSurface.divisorSheaf D`: the sheaf `𝒪_D` of complex vector spaces.
-* `TauCeti.RiemannSurface.divisorSheafZeroIso`: `𝒪_0` is the holomorphic structure sheaf
-  `TauCeti.holomorphicStructureSheafModules`.
-* `TauCeti.RiemannSurface.divisorSheafMapOfLE`: the inclusion `𝒪_D ⟶ 𝒪_E` for `D ≤ E`, a
-  monomorphism.
+* {forward}`TauCeti.RiemannSurface.IsDivisorSectionAt` $`D` $`f` $`x`: $`f : X \to \mathbb{C}` is a
+  local section of $`\mathcal{O}_D` at $`x`.
+* {forward}`TauCeti.RiemannSurface.divisorSections` $`D` $`U`: the complex vector space of sections
+  of $`\mathcal{O}_D` over an open set $`U`, as functions on $`U`.
+* {forward}`TauCeti.RiemannSurface.divisorSheaf` $`D`: the sheaf $`\mathcal{O}_D` of complex vector
+  spaces.
+* {forward}`TauCeti.RiemannSurface.divisorSheafZeroIso`: $`\mathcal{O}_0` is the holomorphic
+  structure sheaf {name}`TauCeti.holomorphicStructureSheafModules`.
+* {forward}`TauCeti.RiemannSurface.divisorSheafMapOfLE`: the inclusion
+  $`\mathcal{O}_D \longrightarrow \mathcal{O}_E` for $`D \le E`, a monomorphism.
 
 ## Main results
 
-* `TauCeti.RiemannSurface.isDivisorSectionAt_iff_of_eq_zero` and
-  `TauCeti.RiemannSurface.mem_divisorSections_iff_contMDiff`: away from the support of `D`, the
-  sections of `𝒪_D` are the holomorphic functions.
-* `TauCeti.RiemannSurface.eq_of_eventuallyEq_codiscrete`: sections of `𝒪_D` are determined by
-  their values outside a closed discrete set.
-* `TauCeti.RiemannSurface.divisorSheafMapOfLE_app_injective`, `divisorSheafMapOfLE_refl` and
-  `divisorSheafMapOfLE_comp`: the inclusions are injective and functorial.
-* `TauCeti.RiemannSurface.divisorSheafMapOfLE_app_eventuallyEq`: away from isolated points, the
-  inclusions do not change the values of sections.
-* `TauCeti.RiemannSurface.finrank_divisorSheaf_zero`: `h⁰(0) = 1` on a compact connected
+* {forward}`TauCeti.RiemannSurface.isDivisorSectionAt_iff_of_eq_zero` and
+  {forward}`TauCeti.RiemannSurface.mem_divisorSections_iff_contMDiff`: away from the support of
+  $`D`, the sections of $`\mathcal{O}_D` are the holomorphic functions.
+* {forward}`TauCeti.RiemannSurface.eq_of_eventuallyEq_codiscrete`: sections of $`\mathcal{O}_D` are
+  determined by their values outside a closed discrete set.
+* {forward}`TauCeti.RiemannSurface.divisorSheafMapOfLE_app_injective`,
+  {forward (full := TauCeti.RiemannSurface.divisorSheafMapOfLE_refl)}`divisorSheafMapOfLE_refl` and
+  {forward (full := TauCeti.RiemannSurface.divisorSheafMapOfLE_comp)}`divisorSheafMapOfLE_comp`: the
+  inclusions are injective and functorial.
+* {forward}`TauCeti.RiemannSurface.divisorSheafMapOfLE_app_eventuallyEq`: away from isolated points,
+  the inclusions do not change the values of sections.
+* {forward}`TauCeti.RiemannSurface.finrank_divisorSheaf_zero`: $`h^0(0) = 1` on a compact connected
   Riemann surface.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
-  §16 (divisors, the sheaves `𝒪_D` and their inclusions).
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
+  §16 (divisors, the sheaves $`\mathcal{O}_D` and their inclusions).
 * The sheaf of vector spaces is assembled from a sheaf of types of functions as in
-  `smoothSheafCommRing` in `Mathlib/Geometry/Manifold/Sheaf/Smooth.lean`, by Heather Macbeth and
-  Adam Topaz.
+  {name (scope := "Mathlib.Geometry.Manifold.Sheaf.Smooth")}`smoothSheafCommRing` in
+  {module -checked}`Mathlib.Geometry.Manifold.Sheaf.Smooth`, by Heather Macbeth and Adam Topaz.
 -/
 
 public noncomputable section
@@ -96,25 +103,25 @@ section
 
 variable {X : Type u} [TopologicalSpace X] [ChartedSpace ℂ X]
 
-/-- A function `f : X → ℂ` is a *local section of `𝒪_D` at `x`* when it is meromorphic at `x`
-with order at least `-D x`, it is holomorphic at `x` when `D x ≤ 0`, and it takes the value `0`
-at `x` when `0 < D x`. -/
+/-- A function $`f : X \to \mathbb{C}` is a _local section of $`\mathcal{O}_D` at {lean}`x`_ when it
+is meromorphic at {lean}`x` with order at least {lean}`-D x`, it is holomorphic at {lean}`x` when
+{lean}`D x ≤ 0`, and it takes the value $`0` at {lean}`x` when {lean}`0 < D x`. -/
 structure IsDivisorSectionAt (D : WeilDivisor X) (f : X → ℂ) (x : X) : Prop where
-  /-- The function is meromorphic at `x`. -/
+  /-- The function is meromorphic at {lean}`x`. -/
   meromorphicAt : MeromorphicAt f x
-  /-- The order at `x` is at least `-D x`: a pole of order at most `D x` when `0 < D x`, a zero
-  of order at least `-D x` when `D x < 0`. -/
+  /-- The order at {lean}`x` is at least {lean}`-D x`: a pole of order at most {lean}`D x` when
+  {lean}`0 < D x`, a zero of order at least {lean}`-D x` when {lean}`D x < 0`. -/
   neg_le_meromorphicOrderAt : ((-D x : ℤ) : WithTop ℤ) ≤ meromorphicOrderAt f x
-  /-- Where `D` allows no pole, the function is holomorphic at `x`. -/
+  /-- Where {lean}`D` allows no pole, the function is holomorphic at {lean}`x`. -/
   contMDiffAt : D x ≤ 0 → ContMDiffAt 𝓘(ℂ) 𝓘(ℂ) ω f x
-  /-- Where `D` allows a pole, the value at `x` is the normalized value `0`. -/
+  /-- Where {lean}`D` allows a pole, the value at {lean}`x` is the normalized value $`0`. -/
   apply_eq_zero : 0 < D x → f x = 0
 
 namespace IsDivisorSectionAt
 
 variable {D : WeilDivisor X} {f g : X → ℂ} {x : X}
 
-/-- Being a local section of `𝒪_D` at `x` only depends on the germ at `x`. -/
+/-- Being a local section of $`\mathcal{O}_D` at {lean}`x` only depends on the germ at {lean}`x`. -/
 theorem congr (hf : IsDivisorSectionAt D f x) (h : f =ᶠ[𝓝 x] g) : IsDivisorSectionAt D g x where
   meromorphicAt := hf.meromorphicAt.congr (h.filter_mono nhdsWithin_le_nhds)
   neg_le_meromorphicOrderAt :=
@@ -123,7 +130,7 @@ theorem congr (hf : IsDivisorSectionAt D f x) (h : f =ᶠ[𝓝 x] g) : IsDivisor
   apply_eq_zero hD := h.self_of_nhds ▸ hf.apply_eq_zero hD
 
 variable (D x) in
-/-- The zero function is a local section of `𝒪_D`. -/
+/-- The zero function is a local section of $`\mathcal{O}_D`. -/
 theorem zero : IsDivisorSectionAt D 0 x where
   meromorphicAt := meromorphicAt_const 0 x
   neg_le_meromorphicOrderAt := by
@@ -135,7 +142,7 @@ theorem zero : IsDivisorSectionAt D 0 x where
   contMDiffAt _ := contMDiffAt_const
   apply_eq_zero _ := rfl
 
-/-- Local sections of `𝒪_D` are closed under addition. -/
+/-- Local sections of $`\mathcal{O}_D` are closed under addition. -/
 theorem add (hf : IsDivisorSectionAt D f x) (hg : IsDivisorSectionAt D g x) :
     IsDivisorSectionAt D (f + g) x where
   meromorphicAt := hf.meromorphicAt.add hg.meromorphicAt
@@ -144,7 +151,7 @@ theorem add (hf : IsDivisorSectionAt D f x) (hg : IsDivisorSectionAt D g x) :
   contMDiffAt hD := (hf.contMDiffAt hD).add (hg.contMDiffAt hD)
   apply_eq_zero hD := by simp [hf.apply_eq_zero hD, hg.apply_eq_zero hD]
 
-/-- Local sections of `𝒪_D` are closed under multiplication by constants. -/
+/-- Local sections of $`\mathcal{O}_D` are closed under multiplication by constants. -/
 theorem const_smul (hf : IsDivisorSectionAt D f x) (c : ℂ) : IsDivisorSectionAt D (c • f) x := by
   rcases eq_or_ne c 0 with rfl | hc
   · simpa using zero D x
@@ -156,8 +163,8 @@ theorem const_smul (hf : IsDivisorSectionAt D f x) (c : ℂ) : IsDivisorSectionA
       (contMDiffAt_const (c := c) : ContMDiffAt 𝓘(ℂ) 𝓘(ℂ) ω _ x).smul (hf.contMDiffAt hD)
     apply_eq_zero := fun hD ↦ by simp [hf.apply_eq_zero hD] }
 
-/-- **Increasing the divisor.** For `D ≤ E`, a local section of `𝒪_D` gives a local section of
-`𝒪_E` after its values at the poles allowed by `E` are set to `0`. -/
+/-- *Increasing the divisor.* For $`D \le E`, a local section of $`\mathcal{O}_D` gives a local
+section of $`\mathcal{O}_E` after its values at the poles allowed by {lean}`E` are set to $`0`. -/
 theorem indicator (hf : IsDivisorSectionAt D f x) {E : WeilDivisor X} (h : D ≤ E) :
     IsDivisorSectionAt E ({y | E y ≤ 0}.indicator f) x := by
   have hev : {y | E y ≤ 0}.indicator f =ᶠ[𝓝[≠] x] f := by
@@ -177,7 +184,8 @@ theorem indicator (hf : IsDivisorSectionAt D f x) {E : WeilDivisor X} (h : D ≤
 
 end IsDivisorSectionAt
 
-/-- Away from the support of `D`, the local sections of `𝒪_D` are the holomorphic germs. -/
+/-- Away from the support of {lean}`D`, the local sections of $`\mathcal{O}_D` are the holomorphic
+germs. -/
 theorem isDivisorSectionAt_iff_of_eq_zero {D : WeilDivisor X} {f : X → ℂ} {x : X}
     (hD : D x = 0) :
     IsDivisorSectionAt D f x ↔ ContMDiffAt 𝓘(ℂ) 𝓘(ℂ) ω f x := by
@@ -190,8 +198,9 @@ theorem isDivisorSectionAt_iff_of_eq_zero {D : WeilDivisor X} {f : X → ℂ} {x
     contMDiffAt := fun _ ↦ hf
     apply_eq_zero := fun h ↦ absurd hD h.ne' }
 
-/-- The sections of `𝒪_D` over an open set `U`, as functions on `U`: near each point of `U` they
-agree with a local section of `𝒪_D` in the sense of `IsDivisorSectionAt`. -/
+/-- The sections of $`\mathcal{O}_D` over an open set {lean}`U`, as functions on {lean}`U`: near
+each point of {lean}`U` they agree with a local section of $`\mathcal{O}_D` in the sense of
+{name}`IsDivisorSectionAt`. -/
 def divisorSections (D : WeilDivisor X) (U : Opens X) : Submodule ℂ (U → ℂ) where
   carrier := {f | ∀ x : U, ∃ g : X → ℂ, IsDivisorSectionAt D g x ∧ f =ᶠ[𝓝 x] g ∘ Subtype.val}
   zero_mem' x := ⟨0, .zero D x, EventuallyEq.rfl⟩
@@ -205,21 +214,21 @@ def divisorSections (D : WeilDivisor X) (U : Opens X) : Submodule ℂ (U → ℂ
 
 variable {D : WeilDivisor X}
 
-/-- Membership in `divisorSections D U`: near every point of `U` the function agrees with a local
-section of `𝒪_D` on `X`. -/
+/-- Membership in {lean}`divisorSections D U`: near every point of {lean}`U` the function agrees
+with a local section of $`\mathcal{O}_D` on {lean}`X`. -/
 theorem mem_divisorSections_iff {U : Opens X} {f : U → ℂ} :
     f ∈ divisorSections D U ↔
       ∀ x : U, ∃ g : X → ℂ, IsDivisorSectionAt D g x ∧ f =ᶠ[𝓝 x] g ∘ Subtype.val :=
   Iff.rfl
 
-/-- A function on `X` which is a local section of `𝒪_D` at every point of `U` restricts to a section
-of `𝒪_D` over `U`. -/
+/-- A function on {lean}`X` which is a local section of $`\mathcal{O}_D` at every point of {lean}`U`
+restricts to a section of $`\mathcal{O}_D` over {lean}`U`. -/
 theorem comp_val_mem_divisorSections {U : Opens X} {g : X → ℂ}
     (hg : ∀ x ∈ U, IsDivisorSectionAt D g x) : g ∘ Subtype.val ∈ divisorSections D U :=
   fun x ↦ ⟨g, hg x x.property, EventuallyEq.rfl⟩
 
-/-- A section of `𝒪_D` over `U`, extended by zero to `X`, is a local section of `𝒪_D` at every
-point of `U`. -/
+/-- A section of $`\mathcal{O}_D` over {lean}`U`, extended by zero to {lean}`X`, is a local section
+of $`\mathcal{O}_D` at every point of {lean}`U`. -/
 theorem isDivisorSectionAt_extend {U : Opens X} {f : U → ℂ} (hf : f ∈ divisorSections D U)
     (x : U) : IsDivisorSectionAt D (Subtype.val.extend f 0) x := by
   obtain ⟨g, hg, e⟩ := hf x
@@ -237,20 +246,20 @@ theorem divisorSections.isDivisorSectionAt (f : divisorSections D ⊤) (x : X) :
     simpa using (Subtype.val_injective.extend_apply f.val 0
       (⟨y, trivial⟩ : (⊤ : Opens X))))
 
-/-- Sections of `𝒪_D` restrict to smaller open sets. -/
+/-- Sections of $`\mathcal{O}_D` restrict to smaller open sets. -/
 theorem comp_inclusion_mem_divisorSections {U V : Opens X} (h : V ≤ U) {f : U → ℂ}
     (hf : f ∈ divisorSections D U) : f ∘ Opens.inclusion h ∈ divisorSections D V := by
   intro x
   obtain ⟨g, hg, e⟩ := hf (Opens.inclusion h x)
   exact ⟨g, hg, ((continuous_inclusion h).tendsto x).eventually e⟩
 
-/-- A section of `𝒪_D` vanishes at the poles allowed by `D`. -/
+/-- A section of $`\mathcal{O}_D` vanishes at the poles allowed by {lean}`D`. -/
 theorem apply_eq_zero_of_mem_divisorSections {U : Opens X} {f : U → ℂ}
     (hf : f ∈ divisorSections D U) {x : U} (hx : 0 < D x) : f x = 0 := by
   obtain ⟨g, hg, e⟩ := hf x
   rw [e.self_of_nhds, Function.comp_apply, hg.apply_eq_zero hx]
 
-/-- Membership in `divisorSections D U` is local on `U`. -/
+/-- Membership in {lean}`divisorSections D U` is local on {lean}`U`. -/
 private theorem mem_divisorSections_of_local {U : Opens X} (f : U → ℂ)
     (hf : ∀ x : U, ∃ (V : Opens X) (_ : x.val ∈ V) (i : V ⟶ U),
       f ∘ Opens.inclusion i.le ∈ divisorSections D V) : f ∈ divisorSections D U := by
@@ -263,21 +272,21 @@ private theorem mem_divisorSections_of_local {U : Opens X} (f : U → ℂ)
   rw [← hmap]
   exact e
 
-/-- Membership in `divisorSections` as a local predicate on functions. -/
+/-- Membership in {name}`divisorSections` as a local predicate on functions. -/
 private def divisorLocalPredicate (D : WeilDivisor X) :
     TopCat.LocalPredicate (fun _ : TopCat.of X ↦ ℂ) where
   pred {U} f := f ∈ divisorSections D U
   res {_ _} i _ hf := comp_inclusion_mem_divisorSections i.le hf
   locality {_} f hf := mem_divisorSections_of_local f hf
 
-/-- Restriction of sections of `𝒪_D` to a smaller open set. -/
+/-- Restriction of sections of $`\mathcal{O}_D` to a smaller open set. -/
 private def divisorRestrict (D : WeilDivisor X) {U V : Opens X} (i : V ⟶ U) :
     divisorSections D U →ₗ[ℂ] divisorSections D V where
   toFun f := ⟨f.val ∘ Opens.inclusion i.le, comp_inclusion_mem_divisorSections i.le f.property⟩
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-/-- The presheaf of complex vector spaces of sections of `𝒪_D`. -/
+/-- The presheaf of complex vector spaces of sections of $`\mathcal{O}_D`. -/
 private def divisorPresheaf (D : WeilDivisor X) :
     TopCat.Presheaf (ModuleCat.{u} ℂ) (TopCat.of X) where
   obj U := ModuleCat.of ℂ (divisorSections D U.unop)
@@ -290,9 +299,9 @@ private def divisorPresheaf (D : WeilDivisor X) :
     rfl
 
 variable (D) in
-/-- The sheaf `𝒪_D` of a divisor `D` on a Riemann surface, as a sheaf of complex vector spaces.
-Its sections over `U` are the functions of `divisorSections D U`: the normalized representatives
-of meromorphic functions on `U` with divisor at least `-D`. -/
+/-- The sheaf $`\mathcal{O}_D` of a divisor {lean}`D` on a Riemann surface, as a sheaf of complex
+vector spaces. Its sections over $`U` are the functions of {name}`divisorSections` {lean}`D` $`U`:
+the normalized representatives of meromorphic functions on $`U` with divisor at least $`-D`. -/
 def divisorSheaf : TopCat.Sheaf (ModuleCat.{u} ℂ) (TopCat.of X) where
   obj := divisorPresheaf D
   property := by
@@ -301,24 +310,27 @@ def divisorSheaf : TopCat.Sheaf (ModuleCat.{u} ℂ) (TopCat.of X) where
     exact TopCat.Presheaf.isSheaf_of_iso (NatIso.ofComponents (fun _ ↦ (Equiv.refl _).toIso)
       fun _ ↦ rfl) (TopCat.subsheafToTypes (divisorLocalPredicate D)).property
 
-/-- The sections of `𝒪_D` over `U` are the sections of the submodule `divisorSections D U`. -/
+/-- The sections of $`\mathcal{O}_D` over {lean}`U` are the sections of the submodule
+{lean}`divisorSections D U`. -/
 theorem divisorSheaf_obj (D : WeilDivisor X) (U : Opens X) :
     (divisorSheaf D).obj.obj (op U) = ModuleCat.of ℂ (divisorSections D U) := (rfl)
 
-/-- Read a section of `𝒪_D` over `U` as a function on `U` in `divisorSections D U`. -/
+/-- Read a section of $`\mathcal{O}_D` over {lean}`U` as a function on {lean}`U` in
+{lean}`divisorSections D U`. -/
 def divisorSheafSectionsEquiv (D : WeilDivisor X) (U : Opens X) :
     (divisorSheaf D).obj.obj (op U) ≃ₗ[ℂ] divisorSections D U :=
   LinearEquiv.refl ℂ _
 
-/-- Restriction of sections of `𝒪_D` is restriction of functions. -/
+/-- Restriction of sections of $`\mathcal{O}_D` is restriction of functions. -/
 @[simp]
 theorem divisorSheafSectionsEquiv_map (D : WeilDivisor X) {U V : Opens X} (h : V ⟶ U)
     (f : (divisorSheaf D).obj.obj (op U)) :
     (divisorSheafSectionsEquiv D V ((divisorSheaf D).obj.map h.op f)).val =
       (divisorSheafSectionsEquiv D U f).val ∘ Opens.inclusion h.le := (rfl)
 
-/-- **Sections of `𝒪_D` are meromorphic functions up to discrete sets.** Two sections of `𝒪_D`
-over `U` which agree outside a closed discrete subset of `U` are equal. -/
+/-- *Sections of $`\mathcal{O}_D` are meromorphic functions up to discrete sets.* Two sections of
+$`\mathcal{O}_D` over {lean}`U` which agree outside a closed discrete subset of {lean}`U` are equal.
+-/
 theorem eq_of_eventuallyEq_codiscrete {U : Opens X} {f g : U → ℂ}
     (hf : f ∈ divisorSections D U) (hg : g ∈ divisorSections D U)
     (h : f =ᶠ[codiscrete U] g) : f = g := by
@@ -338,15 +350,15 @@ theorem eq_of_eventuallyEq_codiscrete {U : Opens X} {f g : U → ℂ}
       ((eventuallyEq_codiscreteWithin_iff_forall_eventually_nhdsNE.1 h x (mem_univ _)).mono
         fun y hy ↦ hy (mem_univ y))
 
-/-- Two sections of `𝒪_D` over `U` which agree on a punctured neighbourhood of every point of `U`
-are equal. -/
+/-- Two sections of $`\mathcal{O}_D` over {lean}`U` which agree on a punctured neighbourhood of
+every point of {lean}`U` are equal. -/
 theorem divisorSections_ext_nhdsNE {U : Opens X} {f g : divisorSections D U}
     (h : ∀ x : U, ∀ᶠ y in 𝓝[≠] x, f.val y = g.val y) : f = g :=
   Subtype.ext (eq_of_eventuallyEq_codiscrete f.property g.property
     (eventually_codiscrete_iff_forall_eventually_nhdsNE.2 h))
 
-/-- On an open set disjoint from the support of `D`, the sections of `𝒪_D` are the holomorphic
-functions. -/
+/-- On an open set disjoint from the support of {lean}`D`, the sections of $`\mathcal{O}_D` are the
+holomorphic functions. -/
 theorem mem_divisorSections_iff_contMDiff {U : Opens X} (hU : ∀ x ∈ U, D x = 0) {f : U → ℂ} :
     f ∈ divisorSections D U ↔ ContMDiff 𝓘(ℂ) 𝓘(ℂ) ω f := by
   refine ⟨fun hf x ↦ ?_, fun hf x ↦ ?_⟩
@@ -360,8 +372,8 @@ theorem mem_divisorSections_iff_contMDiff {U : Opens X} (hU : ∀ x ∈ U, D x =
 
 /-! ### Increasing the divisor -/
 
-/-- For `D ≤ E`, a section of `𝒪_D` gives a section of `𝒪_E` after its values at the poles
-allowed by `E` are set to `0`. -/
+/-- For $`D \le E`, a section of $`\mathcal{O}_D` gives a section of $`\mathcal{O}_E` after its
+values at the poles allowed by {lean}`E` are set to $`0`. -/
 theorem indicator_mem_divisorSections {E : WeilDivisor X} (h : D ≤ E) {U : Opens X} {f : U → ℂ}
     (hf : f ∈ divisorSections D U) : {y : U | E y ≤ 0}.indicator f ∈ divisorSections E U := by
   intro x
@@ -372,16 +384,16 @@ theorem indicator_mem_divisorSections {E : WeilDivisor X} (h : D ≤ E) {U : Ope
   · simp [hy', hy]
   · simp [hy']
 
-/-- The map `𝒪_D(U) → 𝒪_E(U)` for `D ≤ E`. -/
+/-- The map $`\mathcal{O}_D(U) \to \mathcal{O}_E(U)` for $`D \le E`. -/
 private def divisorSectionsMapOfLE {E : WeilDivisor X} (h : D ≤ E) (U : Opens X) :
     divisorSections D U →ₗ[ℂ] divisorSections E U where
   toFun f := ⟨{y : U | E y ≤ 0}.indicator f.val, indicator_mem_divisorSections h f.property⟩
   map_add' f g := Subtype.ext (Set.indicator_add _ f.val g.val)
   map_smul' c f := Subtype.ext (Set.indicator_const_smul _ c f.val)
 
-/-- **The inclusion `𝒪_D ⟶ 𝒪_E` for `D ≤ E`.** On sections it is the identity on meromorphic
-functions; as functions, the values at the poles allowed by `E` are set to `0`
-(`divisorSheafMapOfLE_app`). -/
+/-- *The inclusion $`\mathcal{O}_D \longrightarrow \mathcal{O}_E` for $`D \le E`.* On sections it is
+the identity on meromorphic functions; as functions, the values at the poles allowed by {lean}`E`
+are set to $`0` ({forward}`divisorSheafMapOfLE_app`). -/
 def divisorSheafMapOfLE {E : WeilDivisor X} (h : D ≤ E) : divisorSheaf D ⟶ divisorSheaf E where
   hom.app U := ModuleCat.ofHom (divisorSectionsMapOfLE h U.unop)
   hom.naturality _ _ _ := by
@@ -393,16 +405,16 @@ def divisorSheafMapOfLE {E : WeilDivisor X} (h : D ≤ E) : divisorSheaf D ⟶ d
     rfl
 
 -- Index past the unexposed section carriers, so that simp applies the lemma downstream.
-/-- The map of sections underlying `divisorSheafMapOfLE`. -/
+/-- The map of sections underlying {name}`divisorSheafMapOfLE`. -/
 @[simp]
 theorem divisorSheafMapOfLE_app {E : WeilDivisor X} (h : D ≤ E) (U : Opens X)
     (f : (divisorSheaf D).obj.obj (op U)) :
     (no_index (divisorSheafSectionsEquiv E U ((divisorSheafMapOfLE h).hom.app (op U) f))).val =
       {y : U | E y ≤ 0}.indicator (divisorSheafSectionsEquiv D U f).val := (rfl)
 
-/-- On a punctured neighbourhood of each point, the inclusion `𝒪_D ⟶ 𝒪_E` does not change the
-values of a section: the values it sets to `0` lie at the isolated points of the support of
-`E`. -/
+/-- On a punctured neighbourhood of each point, the inclusion
+$`\mathcal{O}_D \longrightarrow \mathcal{O}_E` does not change the values of a section: the values
+it sets to $`0` lie at the isolated points of the support of {lean}`E`. -/
 theorem divisorSheafMapOfLE_app_eventuallyEq {E : WeilDivisor X} (h : D ≤ E) (U : Opens X)
     (f : (divisorSheaf D).obj.obj (op U)) (x : U) :
     (divisorSheafSectionsEquiv E U ((divisorSheafMapOfLE h).hom.app (op U) f)).val =ᶠ[𝓝[≠] x]
@@ -413,7 +425,7 @@ theorem divisorSheafMapOfLE_app_eventuallyEq {E : WeilDivisor X} (h : D ≤ E) (
   rw [divisorSheafMapOfLE_app]
   exact Set.indicator_of_mem (s := {y : U | E y ≤ 0}) hy.le _
 
-/-- The inclusion `𝒪_D ⟶ 𝒪_E` is injective on sections. -/
+/-- The inclusion $`\mathcal{O}_D \longrightarrow \mathcal{O}_E` is injective on sections. -/
 theorem divisorSheafMapOfLE_app_injective {E : WeilDivisor X} (h : D ≤ E) (U : Opens X) :
     Function.Injective ((divisorSheafMapOfLE h).hom.app (op U)) := by
   intro f g hfg
@@ -426,7 +438,7 @@ theorem divisorSheafMapOfLE_app_injective {E : WeilDivisor X} (h : D ≤ E) (U :
     divisorSheafMapOfLE_app_eventuallyEq h U g x] with y hf hg _
   rw [← hf, ← hg, hfg]
 
-/-- The map `𝒪_D ⟶ 𝒪_D` is the identity. -/
+/-- The map $`\mathcal{O}_D \longrightarrow \mathcal{O}_D` is the identity. -/
 @[simp]
 theorem divisorSheafMapOfLE_refl : divisorSheafMapOfLE (le_refl D) = 𝟙 (divisorSheaf D) := by
   apply Sheaf.hom_ext
@@ -445,7 +457,7 @@ theorem divisorSheafMapOfLE_refl : divisorSheafMapOfLE (le_refl D) = 𝟙 (divis
       (apply_eq_zero_of_mem_divisorSections (divisorSheafSectionsEquiv D U.unop f).property
         (not_le.1 hy)).symm
 
-/-- The maps `𝒪_D ⟶ 𝒪_E` compose. -/
+/-- The maps $`\mathcal{O}_D \longrightarrow \mathcal{O}_E` compose. -/
 @[reassoc (attr := simp)]
 theorem divisorSheafMapOfLE_comp {E F : WeilDivisor X} (hDE : D ≤ E) (hEF : E ≤ F) :
     divisorSheafMapOfLE hDE ≫ divisorSheafMapOfLE hEF = divisorSheafMapOfLE (hDE.trans hEF) := by
@@ -462,7 +474,7 @@ theorem divisorSheafMapOfLE_comp {E F : WeilDivisor X} (hDE : D ≤ E) (hEF : E 
   congr 1
   exact Set.inter_eq_left.2 fun z hz ↦ (hEF z).trans hz
 
-/-- The map `𝒪_D ⟶ 𝒪_E` is a monomorphism of sheaves. -/
+/-- The map $`\mathcal{O}_D \longrightarrow \mathcal{O}_E` is a monomorphism of sheaves. -/
 instance divisorSheafMapOfLE_mono {E : WeilDivisor X} (h : D ≤ E) :
     Mono (divisorSheafMapOfLE h) := by
   have (U : (Opens X)ᵒᵖ) : Mono ((divisorSheafMapOfLE h).hom.app U) :=
@@ -478,7 +490,8 @@ section Zero
 
 variable {X : Type} [TopologicalSpace X] [ChartedSpace ℂ X]
 
-/-- The sections of `𝒪_0` over `U` are the holomorphic sections of the structure sheaf. -/
+/-- The sections of $`\mathcal{O}_0` over {lean}`U` are the holomorphic sections of the structure
+sheaf. -/
 private def divisorSectionsZeroEquiv (U : Opens X) :
     divisorSections (0 : WeilDivisor X) U ≃ₗ[ℂ]
       (holomorphicStructureSheafModules 𝓘(ℂ) X).obj.obj (op U) where
@@ -492,8 +505,8 @@ private def divisorSectionsZeroEquiv (U : Opens X) :
   right_inv s := holomorphicStructureSheafModules.ext fun _ ↦ by simp
 
 variable (X) in
-/-- **`𝒪_0` is the structure sheaf.** The sheaf of the zero divisor is the sheaf of holomorphic
-functions. -/
+/-- *$`\mathcal{O}_0` is the structure sheaf.* The sheaf of the zero divisor is the sheaf of
+holomorphic functions. -/
 def divisorSheafZeroIso :
     divisorSheaf (0 : WeilDivisor X) ≅ holomorphicStructureSheafModules 𝓘(ℂ) X :=
   (fullyFaithfulSheafToPresheaf _ _).preimageIso <| NatIso.ofComponents
@@ -512,7 +525,8 @@ def divisorSheafZeroIso :
 
 -- Through the unexposed section carriers, simp uses this lemma when it is given its arguments,
 -- as in simp only [divisorSheafZeroIso_hom_app_apply U f x].
-/-- The isomorphism `𝒪_0 ≅ 𝒪` does not change the underlying functions of sections. -/
+/-- The isomorphism $`\mathcal{O}_0 \cong \mathcal{O}` does not change the underlying functions of
+sections. -/
 @[simp]
 theorem divisorSheafZeroIso_hom_app_apply (U : Opens X)
     (f : (divisorSheaf (0 : WeilDivisor X)).obj.obj (op U)) (x : U) :
@@ -521,8 +535,8 @@ theorem divisorSheafZeroIso_hom_app_apply (U : Opens X)
   holomorphicStructureSheafModules.ofContMDiff_apply _ _ x
 
 -- Index past the unexposed section carriers, so that simp applies the lemma downstream.
-/-- The inverse of the isomorphism `𝒪_0 ≅ 𝒪` does not change the underlying functions of
-sections. -/
+/-- The inverse of the isomorphism $`\mathcal{O}_0 \cong \mathcal{O}` does not change the underlying
+functions of sections. -/
 @[simp]
 theorem divisorSheafZeroIso_inv_app_apply (U : Opens X)
     (s : (holomorphicStructureSheafModules 𝓘(ℂ) X).obj.obj (op U)) :
@@ -530,8 +544,8 @@ theorem divisorSheafZeroIso_inv_app_apply (U : Opens X)
       s :=
   (rfl)
 
-/-- **`h⁰(0) = 1`.** On a compact connected Riemann surface the global sections of `𝒪_0` form a
-one-dimensional complex vector space. -/
+/-- *$`h^0(0) = 1`.* On a compact connected Riemann surface the global sections of $`\mathcal{O}_0`
+form a one-dimensional complex vector space. -/
 @[simp]
 theorem finrank_divisorSheaf_zero [IsManifold 𝓘(ℂ) 1 X] [CompactSpace X] [ConnectedSpace X] :
     Module.finrank ℂ ((divisorSheaf (0 : WeilDivisor X)).obj.obj (op ⊤)) = 1 :=

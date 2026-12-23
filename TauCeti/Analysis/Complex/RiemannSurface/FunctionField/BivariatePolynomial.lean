@@ -10,19 +10,22 @@ public import Mathlib.Algebra.Polynomial.Bivariate
 import TauCeti.Analysis.Complex.RiemannSurface.FunctionField.Holomorphic
 import TauCeti.Algebra.Polynomial.Bivariate.Basic
 
+set_option doc.verso true
+
 /-!
 # Evaluation of a bivariate polynomial in meromorphic functions
 
 At a point where two meromorphic functions on a connected Riemann surface take finite values,
 evaluation commutes with substitution into a bivariate polynomial over a commutative semiring
-acting on `ℂ`.
+acting on $`\mathbb{C}`.
 
 ## Provenance
 
-Xiangmiao Yin's [`evalJLevelHol_apply`](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/ModularFunctionField.lean#L55-L62)
-evaluates a polynomial at the pair of holomorphic functions `j` and `levelJ`.
-Here evaluation on the holomorphic subalgebra gives the formula for any pair of meromorphic
-functions finite at the point.
+Xiangmiao Yin's
+[evalJLevelHol\_apply](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/ModularFunctionField.lean#L55-L62)
+evaluates a polynomial at the pair of holomorphic functions $`j` and $`\operatorname{levelJ}`. Here
+evaluation on the holomorphic subalgebra gives the formula for any pair of meromorphic functions
+finite at the point.
 -/
 
 public noncomputable section
